@@ -56,7 +56,7 @@
 - `execution_environment`;
 - `started_at`, `completed_at`, если доступны;
 - `operation_status`;
-- `verification_status);
+- `verification_status`;
 - `observed_difficulties`;
 - `manual_changes`.
 
