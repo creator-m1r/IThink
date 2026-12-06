@@ -35,7 +35,7 @@ IThink — не утверждение, что мозг работает как 
 - [05. Рабочая тетрадь](docs/human-thought-algorithms/05_WORKBOOK.md)
 - [06. Глоссарий и научные ограничения](docs/human-thought-algorithms/06_GLOSSARY_AND_LIMITS.md)
 
-## Архитектура и проверка
+## Архитектура и проверка\n\n- [IThink Origami — человекочитаемая модель исполняемого мышления](docs/architecture/00_IThink_ORIGAMI.md) — основополагающий принцип бумажного исполнения и инженерной декомпозиции.\n
 
 - [Базовая модель данных](docs/architecture/01_CORE_DATA_MODEL.md) — источники, леммы, понятия, связи, гипотезы, проверки и решения.
 - [Стандарт описания алгоритмов](docs/architecture/02_ALGORITHM_SPECIFICATION.md) — единый формат для каждого практического рецепта.
