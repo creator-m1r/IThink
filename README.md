@@ -45,6 +45,11 @@ IThink — не утверждение, что мозг работает как 
 
 ## Архитектура и проверка
 
+- [00T — научное исследование, экспериментирование и получение новых знаний](docs/architecture/00T_SCIENTIFIC_RESEARCH_EXPERIMENTATION_AND_KNOWLEDGE_DISCOVERY.md) — базовый исследовательский цикл и расширения A01–A70.
+- [00T-1 — самостоятельное обнаружение закономерностей и открытие новых знаний](docs/architecture/00T_DISCOVERY_OF_NOVEL_KNOWLEDGE_PATTERNS_AND_THEORIES.md) — алгоритмы A41–A52.
+- [00T-2 — причинные структуры, коллективная проверка и обновление модели мира](docs/architecture/00T-2_CAUSAL_STRUCTURES_MULTIAGENT_VALIDATION_AND_WORLD_MODEL_UPDATE.md) — алгоритмы A53–A70.
+
+
 - [IThink Origami — человекочитаемая модель исполняемого мышления](docs/architecture/00_IThink_ORIGAMI.md) — основополагающий принцип бумажного исполнения и инженерной декомпозиции.
 - [Универсальность и человеческое исполнение](docs/architecture/00A_UNIVERSALITY_AND_HUMAN_EXECUTION.md) — междисциплинарность, понятность для неспециалиста, развёрнутый результат, библиотека памяти и запрет чёрных ящиков.
 - [Исследовательская программа и нейросимвольный подход](docs/architecture/00B_RESEARCH_PROGRAM_AND_NEUROSYMBOLIC_APPROACH.md) — ручное исследование операций, экспертный вклад, проверка версий и путь к объяснимой алгоритмической системе.
