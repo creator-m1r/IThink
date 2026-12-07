@@ -45,6 +45,7 @@ IThink — не утверждение, что мозг работает как 
 
 ## Архитектура и проверка
 - [00T-3 — автономная организация исследований и адаптивное планирование экспериментов](docs/architecture/00T-3_AUTONOMOUS_RESEARCH_ORCHESTRATION_AND_ADAPTIVE_EXPERIMENT_PLANNING.md) — алгоритмы A71–A90.
+- [00T-4 — долговременная исследовательская память и накопление опыта](docs/architecture/00T-4_LONG_TERM_RESEARCH_MEMORY_AND_EXPERIENCE_ACCUMULATION.md) — алгоритмы A91–A110.
 
 
 - [00T — научное исследование, экспериментирование и получение новых знаний](docs/architecture/00T_SCIENTIFIC_RESEARCH_EXPERIMENTATION_AND_KNOWLEDGE_DISCOVERY.md) — базовый исследовательский цикл и расширения A01–A70.
