@@ -353,7 +353,7 @@ AL-033 — policy/preference governance; AL-032 — utility/risk evaluation; AL-
 
 Разделы 1–10 задают назначение, границы и contracts; шаги 1–4; тесты T-001—T-012. Разделы 11–20 задают capability baseline, retention и forgetting; шаги 5–9; тесты T-013—T-030. Разделы 21–35 задают data governance и методы обучения; шаги 10–16; тесты T-031—T-058. Разделы 36–49 задают transfer, agent sharing и artifact lineage; шаги 17–21; тесты T-059—T-078. Разделы 50–70 задают evaluation, governance, deployment, rollback, security и audit; шаги 22–30; тесты T-079—T-100. Каждая проверка должна иметь trace link к capability, requirement, artifact и evidence.
 
-## 88. Пошаговая процедура AL-AR04-034
+## 86. Пошаговая процедура AL-AR04-034
 
 ### Нормативный алгоритм: 30 шагов
 
@@ -791,7 +791,7 @@ AL-033 — policy/preference governance; AL-032 — utility/risk evaluation; AL-
 
 **Восстановление:** остановить promotion, сохранить run/artifact для анализа, восстановить достоверный baseline, пересобрать наборы или конфигурацию, повторить оценку и зафиксировать исправление без перезаписи истории.
 
-## 89. Инварианты AL-AR04-034
+## 87. Инварианты AL-AR04-034
 
 1. Каждое обновление имеет уникальный UpdateRequest ID, owner, scope и risk class.
 2. До обучения зафиксирован baseline artifact и его digest.
