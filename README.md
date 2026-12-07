@@ -44,6 +44,8 @@ IThink — не утверждение, что мозг работает как 
 - [06. Глоссарий и научные ограничения](docs/human-thought-algorithms/06_GLOSSARY_AND_LIMITS.md)
 
 ## Архитектура и проверка
+- [00T-3 — автономная организация исследований и адаптивное планирование экспериментов](docs/architecture/00T-3_AUTONOMOUS_RESEARCH_ORCHESTRATION_AND_ADAPTIVE_EXPERIMENT_PLANNING.md) — алгоритмы A71–A90.
+
 
 - [00T — научное исследование, экспериментирование и получение новых знаний](docs/architecture/00T_SCIENTIFIC_RESEARCH_EXPERIMENTATION_AND_KNOWLEDGE_DISCOVERY.md) — базовый исследовательский цикл и расширения A01–A70.
 - [00T-1 — самостоятельное обнаружение закономерностей и открытие новых знаний](docs/architecture/00T_DISCOVERY_OF_NOVEL_KNOWLEDGE_PATTERNS_AND_THEORIES.md) — алгоритмы A41–A52.
