@@ -310,9 +310,9 @@ L1: спецификация и контракты. L2: локальный evide
 
 AL-037 формирует проверяемый синтез и ограниченные утверждения. Он не объявляет универсальную истину, не скрывает разногласия и не изменяет модель. Подтверждённые в пределах scope знания передаются как кандидаты в AL-034; неподтверждённые, противоречивые и непригодные результаты остаются в реестре с объяснением статуса.
 
-## 75. Пошаговая процедура
+## 76. Пошаговая процедура
 
-### 75.1. Нормативная процедура синтеза
+### 76.1. Нормативная процедура синтеза
 
 #### Шаг 1. Открытие SynthesisCase
 
@@ -554,9 +554,9 @@ AL-037 формирует проверяемый синтез и огранич�
 
 **Критерий перехода:** предусловия выполнены; результат записан; provenance и audit event сохранены. При невыполнении — quarantine, defer, reject или controlled retry согласно причине.
 
-## 76. Инварианты AL-037
+## 77. Инварианты AL-037
 
-### 76.1. Нормативный перечень инвариантов
+### 77.1. Нормативный перечень инвариантов
 
 1. Первичные evidence items никогда не перезаписываются агрегированным выводом.
 2. Каждое evidence item имеет устойчивый ID и provenance либо явно ограниченный статус unknown.
@@ -621,13 +621,13 @@ AL-037 формирует проверяемый синтез и огранич�
 61. Отсутствие найденного counterexample не доказывает универсальность claim.
 62. Любое принятие claim ограничено явно описанным scope.
 
-## 77. Тестовая стратегия и набор сценариев
+## 78. Тестовая стратегия и набор сценариев
 
-### 77.1. Общие правила
+### 78.1. Общие правила
 
 Тесты должны покрывать unit, integration, property-based, adversarial, regression, reproducibility, privacy, security, statistical validation и human-review workflows. Для количественных методов применяются synthetic datasets с известным ground truth, а также независимые реальные datasets с правами использования. Holdout datasets не используются для настройки synthesis engine. Ни один тестовый сценарий сам по себе не доказывает работоспособность реализации.
 
-### 77.2. Сценарии T-001—T-100
+### 78.2. Сценарии T-001—T-100
 
 **T-001 — Дублирующий dataset в двух публикациях.** Обнаружить общий source hash/lineage; не учитывать как две независимые выборки.
 
@@ -838,7 +838,7 @@ AL-037 формирует проверяемый синтез и огранич�
 **T-104 — Проверка сохранения отрицательных результатов.** Все negative/null/inconclusive outcomes доступны в evidence ledger.
 
 
-## 78. Критерии приёмки
+## 79. Критерии приёмки
 
 1. Каждый claim имеет операциональное определение, scope и falsification conditions.
 2. Все evidence items имеют ID, provenance, rights status и quality state.
@@ -855,7 +855,7 @@ AL-037 формирует проверяемый синтез и огранич�
 13. Любой hard failure блокирует acceptance.
 14. Все события аудируются; версии и прежние выводы сохраняются.
 
-## 79. Матрица статусов
+## 80. Матрица статусов
 
 | Статус | Значение | Разрешённое использование |
 |---|---|---|
@@ -869,7 +869,7 @@ AL-037 формирует проверяемый синтез и огранич�
 | DEFERRED | Отложен по ресурсам/правам/приоритету | Пересмотр по trigger |
 | SUPERSEDED | Заменён новой версией | Сохранять для истории |
 
-## 80. Структура EvidenceSynthesisPackage
+## 81. Структура EvidenceSynthesisPackage
 
 - synthesis_id, version, parent_version, created_at, algorithm_version;
 - request_id, requester, owner, risk_tier, target_claims;
@@ -887,22 +887,22 @@ AL-037 формирует проверяемый синтез и огранич�
 - knowledge_artifacts, AL034_handoff_status;
 - audit_trail, limitations, recheck_triggers.
 
-## 81. Контракт ClaimAssessment
+## 82. Контракт ClaimAssessment
 
 ClaimAssessment содержит claim_id/version; status; exact wording; domain; conditions; support vector; refutation vector; evidence IDs; independence groups; quality profile; uncertainty profile; heterogeneity; causal classification; bias risks; counterexamples; sensitivity; applicability boundary; reviewer decisions; unresolved issues; permitted use; prohibited extrapolations; expiry/recheck trigger. Поле confidence не может существовать без определения того, что именно оценивается и на каких данных оно калибровано.
 
-## 82. Контракт KnowledgeIntegrationRequest
+## 83. Контракт KnowledgeIntegrationRequest
 
 Запрос в AL-034 включает KnowledgeArtifact; evidence graph root; synthesis manifest; source hashes; claim scope; uncertainty; known failure conditions; regression tests; required holdout; review approvals; privacy constraints; update rationale; rollback trigger; superseded knowledge references. AL-034 самостоятельно выполняет governance, compatibility, validation, deployment decision и rollback. AL-037 не может обойти этот маршрут.
 
-## 83. Мониторинг после интеграции
+## 84. Мониторинг после интеграции
 
 После handoff система отслеживает новые противоречия, drift условий, появление новых версий оборудования/ПО, истечение calibration, новые counterexamples, ухудшение прогнозной калибровки и изменения нормативных требований. Trigger открывает новый SynthesisCase или re-evaluation request. Мониторинг не переписывает прошлую версию знания.
 
-## 84. Ограничения и открытые инженерные вопросы
+## 85. Ограничения и открытые инженерные вопросы
 
 Автоматическая семантическая нормализация может ошибаться; независимость источников часто невозможно установить полностью; meta-analysis при малом числе исследований нестабилен; causal identification зависит от недоказуемых допущений; закрытые datasets ограничивают воспроизводимость; domain boundaries могут быть многомерными; автоматическая оценка риска bias не заменяет эксперта. Для каждой реализации требуется явно определить поддерживаемые типы данных, методы, ограничения и область валидации.
 
-## 70. Итоговая граница зрелости и статус
+## 86. Итоговая граница зрелости и статус
 
 AL-AR04-037 завершён на уровне L1 как спецификация. Документ определяет архитектуру и нормативные контракты, но не утверждает, что программные компоненты уже реализованы, что реальные исследования проведены или что научные claims проекта прошли эмпирическую проверку. Переход к L2+ требует реализации, набора benchmark datasets, проверки статистических движков, тестирования dependency detection, независимого review и подтверждения reproducibility. Главный результат алгоритма — не единый ответ, а проверяемая карта свидетельств, утверждений, противоречий, неопределённостей и границ знания.
