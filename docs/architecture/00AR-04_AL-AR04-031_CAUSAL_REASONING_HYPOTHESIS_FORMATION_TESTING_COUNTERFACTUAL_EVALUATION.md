@@ -915,425 +915,6 @@ Interpretation label должен различать IDENTIFIED_COUNTERFACTUAL, 
 
 Процедура может возвращаться к шагам 2–15 при изменении границы системы, обнаружении новой переменной, ошибке измерения или альтернативной структуре. После получения результатов допускается возврат к шагам 13–21 с сохранением прежних версий. Любой возврат регистрируется как revision event.
 
-## 87. Псевдокод верхнего уровня
-
-Вход: observation set O, system boundary B, causal question Q, source lineage L, safety policy S.
-
-1. validate_scope(B); if invalid -> NEEDS_SCOPE.
-2. validate_question(Q); if undefined_estimand -> NEEDS_OPERATIONALIZATION.
-3. register_variables(O, B); preserve_raw_measurements().
-4. verify_lineage(L); classify_measurement_quality().
-5. align_temporal_order(); record_clock_uncertainty().
-6. generate_hypothesis_set(Q, domain_knowledge, O).
-7. construct_candidate_graphs(); mark_assumed_edges().
-8. identify_confounders_mediators_colliders_selection().
-9. test_reverse_causality_and_feedback_models().
-10. define_estimand(Q).
-11. evaluate_identifiability(candidate_graphs, design, assumptions).
-12. if NON_IDENTIFIABLE -> produce_bounds_or_request_data_or_stop().
-13. choose_design_and_estimator(); run_safety_gate(S).
-14. register_protocol_before_confirmatory_data().
-15. execute_or_analyze_existing_data_with_lineage().
-16. validate_data_quality_and_protocol_deviations().
-17. estimate_effect_and_uncertainty().
-18. run_sensitivity_and_negative_controls().
-19. compare_preregistered_predictions_across_hypotheses().
-20. revise_graph_and_hypotheses_without_erasing_history().
-21. if SCM_valid_for_counterfactual -> abduct_action_predict().
-22. label_counterfactual_identification_status().
-23. evaluate_transportability_and_scope().
-24. produce_explanation_with_evidence_and_limits().
-25. handoff_only_within_permissions_and_scope().
-26. preserve_all_artifacts_and_review_triggers().
-
-Каждый вызов возвращает structured status и audit event. Ошибка критической валидации не обходится автоматическим fallback к более слабому методу без изменения статуса и раскрытия последствий.
-
-## 88. Модель состояний анализа
-
-CausalAnalysisState:
-- CREATED;
-- SCOPE_PENDING;
-- QUESTION_PENDING;
-- VARIABLE_MODEL_PENDING;
-- EVIDENCE_VALIDATION;
-- HYPOTHESIS_GENERATION;
-- GRAPH_CONSTRUCTION;
-- ASSUMPTION_REVIEW;
-- IDENTIFICATION_CHECK;
-- DESIGN_SELECTION;
-- SAFETY_REVIEW;
-- PROTOCOL_REGISTERED;
-- DATA_COLLECTION;
-- DATA_VALIDATION;
-- ESTIMATION;
-- SENSITIVITY_ANALYSIS;
-- COUNTERFACTUAL_ANALYSIS;
-- TRANSPORTABILITY_REVIEW;
-- EXPLANATION;
-- HANDOFF_PENDING;
-- COMPLETE_WITH_LIMITS;
-- INCONCLUSIVE;
-- NON_IDENTIFIABLE;
-- BLOCKED;
-- REQUIRES_HUMAN_REVIEW;
-- ARCHIVED.
-
-Переходы являются versioned events с actor, timestamp quality, prior state, next state, guard result, evidence refs и reason. COMPLETE_WITH_LIMITS не равен «причина доказана»; он означает, что процедура завершена в обозначенных пределах.
-
-## 89. Каталог отказов и восстановления
-
-**F-001. Correlation-as-causation.** Обнаружение: нет идентификации или альтернатив. Восстановление: построить DAG alternatives и проверить смешение.
-
-**F-002. Reverse causality.** Обнаружение: временная структура неоднозначна. Восстановление: лаги, повторные измерения, интервенция или неопределённый direction.
-
-**F-003. Hidden confounder.** Обнаружение: чувствительность и domain review. Восстановление: дополнительные данные, bounds, ограничение вывода.
-
-**F-004. Collider adjustment.** Обнаружение: conditioning path в DAG. Восстановление: пересчитать adjustment set.
-
-**F-005. Mediator overadjustment.** Обнаружение: post-treatment covariate в adjustment. Восстановление: определить total/direct effect отдельно.
-
-**F-006. Selection bias.** Обнаружение: отбор зависит от exposure/outcome. Восстановление: моделировать selection process.
-
-**F-007. Measurement error.** Обнаружение: калибровка, replicate, cross-sensor mismatch. Восстановление: measurement model и sensitivity.
-
-**F-008. Missing-not-at-random.** Обнаружение: missingness linked to unobserved values. Восстановление: pattern-mixture/selection sensitivity, bound or qualify.
-
-**F-009. Positivity violation.** Обнаружение: отсутствие overlap. Восстановление: сузить estimand, collect data, avoid extrapolation.
-
-**F-010. Model misspecification.** Обнаружение: residual pattern, poor predictive checks, alternate functional forms. Восстановление: compare models and validate out-of-sample.
-
-**F-011. Multiple testing.** Обнаружение: unregistered outcomes/subgroups. Восстановление: mark exploratory, multiplicity control and replication.
-
-**F-012. Optional stopping.** Обнаружение: repeated peeking without plan. Восстановление: document, use valid sequential method or new confirmatory study.
-
-**F-013. Protocol drift.** Обнаружение: mismatch protocol/run. Восстановление: deviation record and separate analysis.
-
-**F-014. Pseudoreplication.** Обнаружение: dependence ignored. Восстановление: cluster-aware design/model.
-
-**F-015. Contamination/interference.** Обнаружение: units affect each other. Восстановление: redefine unit, cluster randomization or interference model.
-
-**F-016. Weak instrument.** Обнаружение: weak first stage. Восстановление: weak-IV robust inference or abandon instrument.
-
-**F-017. Invalid exclusion restriction.** Обнаружение: plausible direct path. Восстановление: alternative identification strategy.
-
-**F-018. Simulation overclaim.** Обнаружение: synthetic output cited as empirical fact. Восстановление: label simulation and validate against independent data.
-
-**F-019. Counterfactual overclaim.** Обнаружение: model scenario reported as observed truth. Восстановление: correct interpretation label and assumptions.
-
-**F-020. Unsafe intervention.** Обнаружение: failed risk gate. Восстановление: stop, isolate, human review and safe alternative.
-
-**F-021. Data leakage.** Обнаружение: test outcome used during model selection. Восстановление: new holdout or independent validation.
-
-**F-022. Transport failure.** Обнаружение: environment/mechanism mismatch. Восстановление: domain validation and restrict scope.
-
-**F-023. Agent consensus illusion.** Обнаружение: shared provenance across agents. Восстановление: lineage-aware independence evaluation.
-
-**F-024. Graph cycle error.** Обнаружение: directed cycle in static DAG. Восстановление: temporal unrolling or dynamic model.
-
-**F-025. Hidden assumption.** Обнаружение: conclusion depends on undocumented condition. Восстановление: assumption register and re-evaluate.
-
-**F-026. Data provenance loss.** Обнаружение: raw-to-derived chain broken. Восстановление: quarantine result or restore source lineage.
-
-**F-027. Conflicting estimands.** Обнаружение: studies answer different questions. Восстановление: harmonize definitions or keep separate.
-
-**F-028. Simpson reversal.** Обнаружение: aggregate and stratified effects differ. Восстановление: inspect composition, confounding and estimand.
-
-**F-029. Ecological fallacy.** Обнаружение: aggregate relation attributed to individuals. Восстановление: collect unit-level evidence or limit inference.
-
-**F-030. Mechanism storytelling.** Обнаружение: intermediate variables unmeasured and mechanism asserted. Восстановление: downgrade to hypothesis and design mechanism test.
-
-Каждый incident содержит severity, affected hypotheses, affected decisions, detection evidence, containment, recovery action, owner and review trigger.
-
-## 90. Метрики и наблюдаемость
-
-Метрики должны отражать качество причинного процесса, а не только статистическую производительность:
-- hypothesis diversity and coverage;
-- fraction of claims with explicit estimand;
-- graph assumption completeness;
-- proportion of edges with evidence lineage;
-- proportion of variables with operational definitions;
-- measurement calibration coverage;
-- missingness characterization coverage;
-- identification status distribution;
-- positivity/overlap diagnostics;
-- protocol preregistration coverage;
-- protocol deviation rate;
-- primary outcome completeness;
-- negative result retention;
-- replication success rate;
-- sensitivity robustness range;
-- counterfactual identification status distribution;
-- prediction calibration under intervention;
-- transportability validation coverage;
-- causal explanation auditability;
-- unresolved confounder count;
-- model revision frequency;
-- time to detect model misspecification;
-- physical intervention safety incidents;
-- agent evidence independence ratio;
-- reproducibility success rate;
-- downstream decision retraction rate.
-
-Нельзя оптимизировать одну метрику, например долю «подтверждённых» гипотез: это создаёт стимул завышать выводы. Метрики интерпретируются в контексте сложности задач, дизайна, выборки и области применимости.
-
-## 91. Инварианты AL-AR04-031
-
-1. Наблюдение и причинная интерпретация хранятся раздельно.
-2. Каждое причинное утверждение связано с определённой областью применимости.
-3. Каждая переменная имеет операциональное определение либо статус unknown.
-4. Каждое критическое измерение имеет происхождение или явную lineage gap.
-5. Временное предшествование не считается достаточным доказательством причинности.
-6. Корреляция не повышает причинный класс утверждения сама по себе.
-7. Для причинного вопроса задаётся exposure, comparator, outcome и time horizon.
-8. Estimand определяется до выбора estimator.
-9. Конкурирующие гипотезы сохраняются, если данные не различают их.
-10. Неизвестная причина остаётся допустимым состоянием.
-11. Причинный граф не скрывает неизвестные узлы и предполагаемые рёбра.
-12. DAG не содержит направленных циклов в пределах одного временного среза.
-13. Обратная связь представляется динамической моделью или временным разворачиванием.
-14. Ребро графа имеет механизм, контекст, происхождение и статус.
-15. Отсутствие ребра не трактуется как доказанное отсутствие связи без соответствующего теста.
-16. Confounder, mediator и collider не взаимозаменяемы.
-17. Корректировка на ковариаты имеет причинное обоснование.
-18. Post-treatment variable не корректируется автоматически при оценке общего эффекта.
-19. Selection mechanism рассматривается как часть модели при наличии отбора.
-20. Наблюдательное условие X=x не подменяет do(X=x).
-21. Идентифицируемость проверяется до причинной оценки.
-22. Неидентифицируемый точечный эффект не маскируется числом регрессии.
-23. Предпосылки идентификации перечисляются явно.
-24. Positivity/overlap проверяется для выбранной популяции.
-25. Измерительная ошибка учитывается или раскрывается как ограничение.
-26. Отсутствие записи не считается отсутствием события.
-27. Псевдорепликация не используется как независимая выборка.
-28. Interference между единицами не игнорируется без явного предположения.
-29. Эксперимент имеет протокол и критерии интерпретации.
-30. Первичный исход задаётся до подтверждающего анализа.
-31. Отклонения от протокола не скрываются.
-32. Отрицательные результаты сохраняются.
-33. Exploratory analysis не переименовывается в confirmatory постфактум.
-34. Множественные сравнения и optional stopping раскрываются.
-35. Рандомизация не объявляется гарантией отсутствия всех смещений.
-36. Инструментальная переменная требует содержательной проверки предпосылок.
-37. Отрицательные контроли не считаются универсальным доказательством отсутствия bias.
-38. Sensitivity analysis не представляется доказательством отсутствия скрытого смешения.
-39. Симуляционные данные отделены от эмпирических наблюдений.
-40. Цифровой двойник валидируется на независимых данных в пределах заявленной области.
-41. Контрфактический исход не обозначается как фактическое наблюдение.
-42. Контрфактический расчёт сохраняет модель, предпосылки и abduction context.
-43. Контрфактическая идентифицируемость маркируется отдельно.
-44. Модельная симуляция не повышает автоматически класс причинного утверждения.
-45. Перенос причинного эффекта требует проверки различий сред.
-46. Средний эффект не считается универсальным для каждой единицы.
-47. Гетерогенность и подгруппы не выбираются скрытно после анализа.
-48. Причинный механизм не объявляется установленным без соответствующих свидетельств.
-49. Несколько агентов с общим источником не считаются независимыми подтверждениями.
-50. Голосование агентов не заменяет причинный анализ.
-51. История графа и гипотез не перезаписывается без revision record.
-52. Каждая оценка имеет uncertainty representation.
-53. Неопределённость структуры отделена от неопределённости параметров.
-54. Передача в планирование не является разрешением на физическое действие.
-55. Опасное вмешательство блокируется safety gate и необходимым человеческим разрешением.
-56. Фактическое состояние оборудования подтверждается физическими наблюдениями, а не только журналом ПО.
-57. Все критические результаты имеют воспроизводимую вычислительную lineage.
-58. Вывод ограничивается теми условиями, для которых выполнена проверка.
-59. При недостатке данных алгоритм имеет право остановиться без причинного вывода.
-60. Статус L1 не трактуется как доказательство реализации или эффективности.
-
-## 94. Критерии приёмки документа
-
-Документ принимается как L1-спецификация, если:
-- паспорт, назначение, область и ограничения определены;
-- входы, выходы, предварительные условия и процедура раскрыты;
-- все 30 шагов имеют действие, вопрос, запись, критерий перехода, ошибку и восстановление;
-- формальные различения observation/association/intervention/counterfactual представлены;
-- графовая и структурная модели определены;
-- идентифицируемость отделена от оценивания;
-- экспериментальные и наблюдательные дизайны различены;
-- безопасность физического вмешательства описана;
-- контрфактическая семантика не переобещает;
-- есть контракты данных, состояния, отказов, метрики, инварианты и тестовые сценарии;
-- примеры MIR и Rita конкретизируют использование без выдуманных измерений;
-- открытые вопросы и научные основания указаны;
-- сохранена трассируемость со связанными алгоритмами.
-
-Приёмка текста не означает исполнения тестов, готовности реализации или доказанной причинной компетентности системы.
-
-## 95. Уровни зрелости и критерии перехода
-
-**L0 — идея:** сформулирована задача и предполагаемый механизм.
-
-**L1 — спецификация описана:** определены входы, выходы, процедуры, ограничения, проверки и контракты. Текущий статус данного документа.
-
-**L2 — воспроизводим:** независимый исполнитель может построить граф, сформулировать estimand, проверить предпосылки и выполнить процедуру на согласованном наборе задач; имеются fixtures и точные схемы.
-
-**L3 — пилотно проверен:** реализован прототип, проведены испытания на синтетических и реальных данных, задокументированы дефекты, ошибки и ограничения.
-
-**L4 — сравнительно оценён:** алгоритм сравнен с альтернативами на заранее определённых задачах и метриках, включая отрицательные и adversarial cases.
-
-**L5 — подтверждён в обозначенных условиях:** результаты воспроизведены независимыми исполнителями и подтверждены на достаточном наборе задач; границы применимости и режимы отказа описаны.
-
-Переход между уровнями требует доказательств и не выполняется автоматически по завершении документа.
-
-## 96. Практический пример MIR: диагностика качества хлебопекарной линии
-
-**Сценарий.** На выходе линии часть изделий имеет неоднородную геометрию. Наблюдение: распределение размеров готового изделия стало шире по сравнению с ранее зарегистрированным режимом. Это описание не устанавливает причину.
-
-**Возможные гипотезы:**
-- H1: изменение влажности теста влияет на формование;
-- H2: температура теста меняет реологические свойства;
-- H3: износ или люфт механизма формования изменяет геометрию;
-- H4: нестабильная скорость подачи создаёт переменную нагрузку;
-- H5: партия сырья является общей причиной изменений влажности и формуемости;
-- H6: датчик или метод измерения геометрии изменился;
-- H7: несколько факторов взаимодействуют.
-
-**Переменные:** партия сырья, влажность, температура теста, скорость подачи, усилие/зазор формующего узла, состояние механизма, операторский режим, геометрия изделия, калибровка измерительного устройства.
-
-**Причинная структура.** Партия сырья может влиять на влажность и реологию; скорость подачи может влиять на нагрузку механизма; износ механизма может менять зазор; все эти пути потенциально влияют на геометрию. Измерительная система формирует наблюдаемое значение отдельно от физической геометрии.
-
-**Различающий план.** Сначала проверить калибровку и повторяемость измерения, затем провести безопасный стендовый контроль механизма и собрать синхронные данные по партии, влажности, температуре, скорости и геометрии. Если возможно и безопасно, варьировать один управляемый параметр в заранее зарегистрированном диапазоне, удерживая остальные условия или блокируя их.
-
-**Контрфактический вопрос.** Какой была бы геометрия изделий из той же партии и в сопоставимом режиме, если бы зазор формующего узла был установлен на альтернативное значение? Это требует корректной SCM и данных о механизме; симуляция CAD/CAE сама по себе не доказывает фактический контрфактический исход.
-
-**Ограничение.** В примере не приводятся реальные измерения, коэффициенты, результаты эксперимента или доказанная причина. Все гипотезы являются иллюстративными.
-
-## 97. Практический пример MIR: регрессия в CAD и вычислительном ядре
-
-**Сценарий.** После обновления CAD-подсистемы время перестроения сборки увеличилось. Само совпадение с обновлением не доказывает, что причиной является конкретный commit.
-
-**Гипотезы:** изменение алгоритма tessellation; рост числа пересечений или сложных B-Rep операций; ухудшение кэширования; изменение порядка задач; конкурентная блокировка; изменение драйвера или конфигурации GPU; иной тестовый набор; тепловой throttling.
-
-**Дизайн.** Зафиксировать commit, compiler, flags, model corpus, machine state, thermal metrics, driver, runtime configuration, random seeds и benchmark protocol. Выполнить controlled A/B на одной среде, затем профилировать отдельные участки и проверить взаимодействия.
-
-**Различающие проверки.** Если регрессия связана с tessellation, изменение геометрического набора и профиль CPU/GPU должны давать определённый паттерн. Если причина — contention, распределение задержек и lock traces покажут иной паттерн. Если причина — тепловой режим, повторные прогоны после охлаждения и мониторинг частот изменят результат.
-
-**Контрфактический сценарий.** Что произошло бы с тем же benchmark corpus на той же конфигурации, если бы использовалась предыдущая версия подсистемы? Для сильного вывода необходим воспроизводимый A/B и контроль окружения; сравнение двух случайных запусков не достаточно.
-
-**Результат.** Система выдаёт причинный отчёт с графом, гипотезами, измерениями, commit lineage, доверительными диапазонами и ограничениями. Никакая причина не назначается заранее.
-
-## 98. Практический пример Rita: обучение на результатах собственных действий
-
-Rita может анализировать, почему выбранный план не достиг цели. Но последовательность «действие → результат» сама по себе не устанавливает, что действие вызвало результат.
-
-Для каждого действия сохраняются:
-- цель и критерий успеха;
-- исходное состояние;
-- выбранный план;
-- альтернативы, которые не были выбраны;
-- действия других агентов;
-- внешние события;
-- версия инструментов и данных;
-- наблюдаемый результат;
-- отклонения и побочные эффекты;
-- причинная гипотеза;
-- независимая проверка.
-
-Если несколько факторов менялись одновременно, система не должна приписывать весь результат последнему действию. Она строит альтернативные объяснения и определяет, какое контролируемое изменение в следующем безопасном запуске позволит их различить.
-
-Самообучение ограничивается обновлением моделей и предложениями экспериментов. Изменение системных политик, прав доступа, целей и критических механизмов исполнения требует отдельного разрешения и проверки. Временная гипотеза не становится постоянным правилом без подтверждения.
-
-## 99. Научные основания и методологические источники
-
-Базовые научные направления:
-- Judea Pearl — structural causal models, do-calculus, causal diagrams, counterfactual reasoning.
-- Miguel A. Hernán and James M. Robins — Causal Inference: What If; potential outcomes, target trial emulation, longitudinal causal inference.
-- Peter Spirtes, Clark Glymour, Richard Scheines — Causation, Prediction, and Search; causal discovery and graphical models.
-- Jonas Peters, Dominik Janzing, Bernhard Schölkopf — Elements of Causal Inference; causal learning and invariance.
-- Donald Rubin — potential outcomes framework and causal inference.
-- Guido Imbens and Donald Rubin — Causal Inference for Statistics, Social, and Biomedical Sciences.
-- James Robins — g-methods and time-varying confounding.
-- Austin Bradford Hill — considerations for assessing causal relationships; historical heuristics, not a proof checklist.
-- NIST engineering and measurement guidance may inform calibration, uncertainty and experimental practice, but does not replace causal identification theory.
-
-Источники не являются утверждением, что каждый метод одинаково применим ко всем инженерным задачам. Перед практической реализацией требуется уточнить издание, формулировку теоремы, предпосылки, область применения и библиографические данные. Данный документ — инженерная систематизация, а не замена научным первоисточникам.
-
-## 100. Открытые вопросы и исследовательская программа
-
-1. Как формально объединить качественные механистические графы и количественные SCM без ложной точности?
-2. Как хранить альтернативные причинные графы и эквивалентные структуры в масштабируемой памяти?
-3. Как обнаруживать изменения причинного механизма (concept drift) и отличать их от изменения распределения данных?
-4. Как переносить причинные выводы между цифровым двойником и физическим оборудованием с количественной оценкой domain gap?
-5. Как учитывать interference между машинами, агентами, операторами и партиями?
-6. Как формализовать причинные объяснения для последовательностей действий с неполной наблюдаемостью?
-7. Как отделять epistemic uncertainty от aleatoric uncertainty в причинных моделях и симуляциях?
-8. Как проверять причинные выводы, полученные несколькими агентами с частично общими источниками?
-9. Как выбирать эксперименты с ограниченным бюджетом и жёсткими safety constraints?
-10. Как строить проверяемые индивидуальные контрфактические объяснения, не преувеличивая идентифицируемость?
-11. Как представлять причинную неопределённость в пользовательском интерфейсе MIR 4D?
-12. Какие тестовые наборы позволяют проверить причинную компетентность системы, а не способность воспроизводить известные формулировки?
-13. Как избежать утечки тестовых ответов при обучении и оценке?
-14. Как валидировать объяснения на инженерных системах, где эксперимент дорог и опасен?
-15. Как установить критерии независимой экспертной проверки и репликации?
-
-Открытые вопросы не считаются решёнными наличием данного списка. Каждый вопрос должен получить отдельный исследовательский протокол и критерии завершения.
-
-## 101. Следующие этапы реализации
-
-Рекомендуемая последовательность:
-1. Зафиксировать schema contracts и сериализацию CausalAnalysisRecord, VariableDefinition, CausalGraph, HypothesisRecord, ExperimentProtocol и CounterfactualRecord.
-2. Создать библиотеку графовых проверок: DAG validation, ancestor/descendant, back-door path analysis, collider detection, temporal unrolling.
-3. Реализовать реестр estimand и assumption registry.
-4. Интегрировать одну проверенную библиотеку причинного анализа, сохраняя происхождение кода и версий.
-5. Создать синтетические fixtures с известными SCM, confounders, colliders, mediators, selection bias и feedback.
-6. Создать observational benchmark и отдельный interventional benchmark.
-7. Добавить тесты идентифицируемости и sensitivity analysis.
-8. Реализовать protocol registry и audit trail.
-9. Добавить simulation provenance и отделение synthetic/empirical evidence.
-10. Реализовать безопасный workflow для стендовых экспериментов с человеческим подтверждением.
-11. Проверить интеграцию с AL-030, AL-029, AL-015, AL-016, AL-027 и AL-028.
-12. Провести независимую оценку на заранее закрытом наборе причинных задач.
-
-Каждый этап должен иметь issue, owner, acceptance criteria, tests, risk assessment и versioned result. До реализации нельзя заявлять о причинной компетентности Rita.
-
-## 102. История изменений
-
-| Версия | Дата | Изменение | Основание | Проверка |
-|---|---|---|---|---|
-| 1.0 | 2026-12-07 | Первичная инженерная спецификация причинного рассуждения, гипотез, экспериментов и контрфактической оценки | Продолжение архитектуры AL-AR04 | Структурная проверка документа; реализация и эмпирические испытания не заявляются |
-
-
-## 103. Итоговая архитектурная позиция
-
-AL-AR04-031 задаёт дисциплину причинного объяснения: система обязана разделять наблюдение, ассоциацию, причинную гипотезу, идентифицированный эффект, механизм и контрфактический сценарий. Она строит конкурирующие модели, раскрывает предпосылки, проверяет идентифицируемость, выбирает различающие эксперименты, сохраняет отрицательные результаты и ограничивает перенос выводов.
-
-Ключевое архитектурное требование: **Rita не должна путать объяснение, которое согласуется с данными, с объяснением, которое данные действительно позволяют отличить от альтернатив.**
-
-Алгоритм не гарантирует, что причинная структура будет найдена, что все скрытые факторы известны или что контрфактический исход идентифицируем. Его корректное поведение при недостатке информации — показать границы знания, предложить безопасную проверку или отказаться от причинного вывода.
-
-AL-031 не доказывает наличие у Rita сознания, универсального интеллекта, автономной воли или научной компетентности. Он описывает инженерную процедуру, реализация и эффективность которой должны быть отдельно проверены.
-
-## 104. Связанные алгоритмы и границы ответственности
-
-- **AL-AR04-030:** происхождение данных, доказательств, lineage и межузловое доверие.
-- **AL-AR04-029:** синхронизация, причинная доставка событий и восстановление распределённого состояния.
-- **AL-AR04-028:** исполнение планов, распределение задач и runtime coordination.
-- **AL-AR04-027:** преобразование целей в планы и адаптивное планирование.
-- **AL-AR04-026:** управление когнитивными целями и переключением.
-- **AL-AR04-024:** рабочая память и активный контекст.
-- **AL-AR04-023:** консолидация опыта и управляемое забывание.
-- **AL-AR04-022:** анализ завершённого исполнения и извлечение опыта.
-- **AL-AR04-021:** мониторинг исполнения и самокоррекция.
-- **AL-AR04-016:** калибровка уверенности и эпистемическая неопределённость.
-- **AL-AR04-015:** пересмотр убеждений во времени.
-- **AL-AR04-014:** мониторинг актуальности знаний.
-- **AL-AR04-013:** интегрированная проверка знаний.
-- **AL-AR04-010:** безопасные повторы и идемпотентность.
-- **00AA:** ресурсное планирование.
-- **00AB:** обработка ошибок и восстановление целостности.
-- **00AE:** коллективный интеллект.
-
-AL-031 не заменяет ни один из этих алгоритмов. Он отвечает за причинную модель, причинный вопрос, гипотезы, идентифицируемость, экспериментальную проверку и контрфактическую семантику. Происхождение данных, полномочия, физическое исполнение, безопасность и распределённая согласованность остаются ответственностью связанных компонентов.
-
-## 105. Заключение и статус
-
-**Текущий статус: L1 — инженерная спецификация описана.**
-
-Документ определяет входы, выходы, предварительные условия, терминологию, формальные модели, 30 шагов процедуры, контракты, метрики, ошибки, восстановление, 60 инвариантов и 100 тестовых сценариев. Тестовые сценарии являются планом проверки; они не запускались в рамках создания этого документа.
-
-Переход к L2 требует схем данных, тестовых fixtures и независимого исполнения. Переход к L3 требует прототипа и фактических испытаний. Переход к L4/L5 требует сравнительной и независимой проверки на обозначенных классах задач.
-
-**Итог:** AL-AR04-031 добавляет в архитектуру IThink явный причинный слой между проверенными знаниями и планированием действий. Он не обещает безошибочное понимание причин, а устанавливает процедуру, с помощью которой причинные утверждения могут быть построены, ограничены, проверены, пересмотрены или отклонены.
-
 ## 57. Шаг 1. Зарегистрировать явление
 
 **Действие:** записать наблюдаемое событие нейтральным языком, отделив его от объяснения. Зафиксировать исходные данные, время, источник, контекст, частоту и последствия.
@@ -1754,6 +1335,230 @@ AL-031 не заменяет ни один из этих алгоритмов. �
 
 **Восстановление:** восстановить артефакты из журналов и связать каждое утверждение с источником; при невозможности явно отметить unrecoverable evidence.
 
+## 87. Псевдокод верхнего уровня
+
+Вход: observation set O, system boundary B, causal question Q, source lineage L, safety policy S.
+
+1. validate_scope(B); if invalid -> NEEDS_SCOPE.
+2. validate_question(Q); if undefined_estimand -> NEEDS_OPERATIONALIZATION.
+3. register_variables(O, B); preserve_raw_measurements().
+4. verify_lineage(L); classify_measurement_quality().
+5. align_temporal_order(); record_clock_uncertainty().
+6. generate_hypothesis_set(Q, domain_knowledge, O).
+7. construct_candidate_graphs(); mark_assumed_edges().
+8. identify_confounders_mediators_colliders_selection().
+9. test_reverse_causality_and_feedback_models().
+10. define_estimand(Q).
+11. evaluate_identifiability(candidate_graphs, design, assumptions).
+12. if NON_IDENTIFIABLE -> produce_bounds_or_request_data_or_stop().
+13. choose_design_and_estimator(); run_safety_gate(S).
+14. register_protocol_before_confirmatory_data().
+15. execute_or_analyze_existing_data_with_lineage().
+16. validate_data_quality_and_protocol_deviations().
+17. estimate_effect_and_uncertainty().
+18. run_sensitivity_and_negative_controls().
+19. compare_preregistered_predictions_across_hypotheses().
+20. revise_graph_and_hypotheses_without_erasing_history().
+21. if SCM_valid_for_counterfactual -> abduct_action_predict().
+22. label_counterfactual_identification_status().
+23. evaluate_transportability_and_scope().
+24. produce_explanation_with_evidence_and_limits().
+25. handoff_only_within_permissions_and_scope().
+26. preserve_all_artifacts_and_review_triggers().
+
+Каждый вызов возвращает structured status и audit event. Ошибка критической валидации не обходится автоматическим fallback к более слабому методу без изменения статуса и раскрытия последствий.
+
+## 88. Модель состояний анализа
+
+CausalAnalysisState:
+- CREATED;
+- SCOPE_PENDING;
+- QUESTION_PENDING;
+- VARIABLE_MODEL_PENDING;
+- EVIDENCE_VALIDATION;
+- HYPOTHESIS_GENERATION;
+- GRAPH_CONSTRUCTION;
+- ASSUMPTION_REVIEW;
+- IDENTIFICATION_CHECK;
+- DESIGN_SELECTION;
+- SAFETY_REVIEW;
+- PROTOCOL_REGISTERED;
+- DATA_COLLECTION;
+- DATA_VALIDATION;
+- ESTIMATION;
+- SENSITIVITY_ANALYSIS;
+- COUNTERFACTUAL_ANALYSIS;
+- TRANSPORTABILITY_REVIEW;
+- EXPLANATION;
+- HANDOFF_PENDING;
+- COMPLETE_WITH_LIMITS;
+- INCONCLUSIVE;
+- NON_IDENTIFIABLE;
+- BLOCKED;
+- REQUIRES_HUMAN_REVIEW;
+- ARCHIVED.
+
+Переходы являются versioned events с actor, timestamp quality, prior state, next state, guard result, evidence refs и reason. COMPLETE_WITH_LIMITS не равен «причина доказана»; он означает, что процедура завершена в обозначенных пределах.
+
+## 89. Каталог отказов и восстановления
+
+**F-001. Correlation-as-causation.** Обнаружение: нет идентификации или альтернатив. Восстановление: построить DAG alternatives и проверить смешение.
+
+**F-002. Reverse causality.** Обнаружение: временная структура неоднозначна. Восстановление: лаги, повторные измерения, интервенция или неопределённый direction.
+
+**F-003. Hidden confounder.** Обнаружение: чувствительность и domain review. Восстановление: дополнительные данные, bounds, ограничение вывода.
+
+**F-004. Collider adjustment.** Обнаружение: conditioning path в DAG. Восстановление: пересчитать adjustment set.
+
+**F-005. Mediator overadjustment.** Обнаружение: post-treatment covariate в adjustment. Восстановление: определить total/direct effect отдельно.
+
+**F-006. Selection bias.** Обнаружение: отбор зависит от exposure/outcome. Восстановление: моделировать selection process.
+
+**F-007. Measurement error.** Обнаружение: калибровка, replicate, cross-sensor mismatch. Восстановление: measurement model и sensitivity.
+
+**F-008. Missing-not-at-random.** Обнаружение: missingness linked to unobserved values. Восстановление: pattern-mixture/selection sensitivity, bound or qualify.
+
+**F-009. Positivity violation.** Обнаружение: отсутствие overlap. Восстановление: сузить estimand, collect data, avoid extrapolation.
+
+**F-010. Model misspecification.** Обнаружение: residual pattern, poor predictive checks, alternate functional forms. Восстановление: compare models and validate out-of-sample.
+
+**F-011. Multiple testing.** Обнаружение: unregistered outcomes/subgroups. Восстановление: mark exploratory, multiplicity control and replication.
+
+**F-012. Optional stopping.** Обнаружение: repeated peeking without plan. Восстановление: document, use valid sequential method or new confirmatory study.
+
+**F-013. Protocol drift.** Обнаружение: mismatch protocol/run. Восстановление: deviation record and separate analysis.
+
+**F-014. Pseudoreplication.** Обнаружение: dependence ignored. Восстановление: cluster-aware design/model.
+
+**F-015. Contamination/interference.** Обнаружение: units affect each other. Восстановление: redefine unit, cluster randomization or interference model.
+
+**F-016. Weak instrument.** Обнаружение: weak first stage. Восстановление: weak-IV robust inference or abandon instrument.
+
+**F-017. Invalid exclusion restriction.** Обнаружение: plausible direct path. Восстановление: alternative identification strategy.
+
+**F-018. Simulation overclaim.** Обнаружение: synthetic output cited as empirical fact. Восстановление: label simulation and validate against independent data.
+
+**F-019. Counterfactual overclaim.** Обнаружение: model scenario reported as observed truth. Восстановление: correct interpretation label and assumptions.
+
+**F-020. Unsafe intervention.** Обнаружение: failed risk gate. Восстановление: stop, isolate, human review and safe alternative.
+
+**F-021. Data leakage.** Обнаружение: test outcome used during model selection. Восстановление: new holdout or independent validation.
+
+**F-022. Transport failure.** Обнаружение: environment/mechanism mismatch. Восстановление: domain validation and restrict scope.
+
+**F-023. Agent consensus illusion.** Обнаружение: shared provenance across agents. Восстановление: lineage-aware independence evaluation.
+
+**F-024. Graph cycle error.** Обнаружение: directed cycle in static DAG. Восстановление: temporal unrolling or dynamic model.
+
+**F-025. Hidden assumption.** Обнаружение: conclusion depends on undocumented condition. Восстановление: assumption register and re-evaluate.
+
+**F-026. Data provenance loss.** Обнаружение: raw-to-derived chain broken. Восстановление: quarantine result or restore source lineage.
+
+**F-027. Conflicting estimands.** Обнаружение: studies answer different questions. Восстановление: harmonize definitions or keep separate.
+
+**F-028. Simpson reversal.** Обнаружение: aggregate and stratified effects differ. Восстановление: inspect composition, confounding and estimand.
+
+**F-029. Ecological fallacy.** Обнаружение: aggregate relation attributed to individuals. Восстановление: collect unit-level evidence or limit inference.
+
+**F-030. Mechanism storytelling.** Обнаружение: intermediate variables unmeasured and mechanism asserted. Восстановление: downgrade to hypothesis and design mechanism test.
+
+Каждый incident содержит severity, affected hypotheses, affected decisions, detection evidence, containment, recovery action, owner and review trigger.
+
+## 90. Метрики и наблюдаемость
+
+Метрики должны отражать качество причинного процесса, а не только статистическую производительность:
+- hypothesis diversity and coverage;
+- fraction of claims with explicit estimand;
+- graph assumption completeness;
+- proportion of edges with evidence lineage;
+- proportion of variables with operational definitions;
+- measurement calibration coverage;
+- missingness characterization coverage;
+- identification status distribution;
+- positivity/overlap diagnostics;
+- protocol preregistration coverage;
+- protocol deviation rate;
+- primary outcome completeness;
+- negative result retention;
+- replication success rate;
+- sensitivity robustness range;
+- counterfactual identification status distribution;
+- prediction calibration under intervention;
+- transportability validation coverage;
+- causal explanation auditability;
+- unresolved confounder count;
+- model revision frequency;
+- time to detect model misspecification;
+- physical intervention safety incidents;
+- agent evidence independence ratio;
+- reproducibility success rate;
+- downstream decision retraction rate.
+
+Нельзя оптимизировать одну метрику, например долю «подтверждённых» гипотез: это создаёт стимул завышать выводы. Метрики интерпретируются в контексте сложности задач, дизайна, выборки и области применимости.
+
+## 91. Инварианты AL-AR04-031
+
+1. Наблюдение и причинная интерпретация хранятся раздельно.
+2. Каждое причинное утверждение связано с определённой областью применимости.
+3. Каждая переменная имеет операциональное определение либо статус unknown.
+4. Каждое критическое измерение имеет происхождение или явную lineage gap.
+5. Временное предшествование не считается достаточным доказательством причинности.
+6. Корреляция не повышает причинный класс утверждения сама по себе.
+7. Для причинного вопроса задаётся exposure, comparator, outcome и time horizon.
+8. Estimand определяется до выбора estimator.
+9. Конкурирующие гипотезы сохраняются, если данные не различают их.
+10. Неизвестная причина остаётся допустимым состоянием.
+11. Причинный граф не скрывает неизвестные узлы и предполагаемые рёбра.
+12. DAG не содержит направленных циклов в пределах одного временного среза.
+13. Обратная связь представляется динамической моделью или временным разворачиванием.
+14. Ребро графа имеет механизм, контекст, происхождение и статус.
+15. Отсутствие ребра не трактуется как доказанное отсутствие связи без соответствующего теста.
+16. Confounder, mediator и collider не взаимозаменяемы.
+17. Корректировка на ковариаты имеет причинное обоснование.
+18. Post-treatment variable не корректируется автоматически при оценке общего эффекта.
+19. Selection mechanism рассматривается как часть модели при наличии отбора.
+20. Наблюдательное условие X=x не подменяет do(X=x).
+21. Идентифицируемость проверяется до причинной оценки.
+22. Неидентифицируемый точечный эффект не маскируется числом регрессии.
+23. Предпосылки идентификации перечисляются явно.
+24. Positivity/overlap проверяется для выбранной популяции.
+25. Измерительная ошибка учитывается или раскрывается как ограничение.
+26. Отсутствие записи не считается отсутствием события.
+27. Псевдорепликация не используется как независимая выборка.
+28. Interference между единицами не игнорируется без явного предположения.
+29. Эксперимент имеет протокол и критерии интерпретации.
+30. Первичный исход задаётся до подтверждающего анализа.
+31. Отклонения от протокола не скрываются.
+32. Отрицательные результаты сохраняются.
+33. Exploratory analysis не переименовывается в confirmatory постфактум.
+34. Множественные сравнения и optional stopping раскрываются.
+35. Рандомизация не объявляется гарантией отсутствия всех смещений.
+36. Инструментальная переменная требует содержательной проверки предпосылок.
+37. Отрицательные контроли не считаются универсальным доказательством отсутствия bias.
+38. Sensitivity analysis не представляется доказательством отсутствия скрытого смешения.
+39. Симуляционные данные отделены от эмпирических наблюдений.
+40. Цифровой двойник валидируется на независимых данных в пределах заявленной области.
+41. Контрфактический исход не обозначается как фактическое наблюдение.
+42. Контрфактический расчёт сохраняет модель, предпосылки и abduction context.
+43. Контрфактическая идентифицируемость маркируется отдельно.
+44. Модельная симуляция не повышает автоматически класс причинного утверждения.
+45. Перенос причинного эффекта требует проверки различий сред.
+46. Средний эффект не считается универсальным для каждой единицы.
+47. Гетерогенность и подгруппы не выбираются скрытно после анализа.
+48. Причинный механизм не объявляется установленным без соответствующих свидетельств.
+49. Несколько агентов с общим источником не считаются независимыми подтверждениями.
+50. Голосование агентов не заменяет причинный анализ.
+51. История графа и гипотез не перезаписывается без revision record.
+52. Каждая оценка имеет uncertainty representation.
+53. Неопределённость структуры отделена от неопределённости параметров.
+54. Передача в планирование не является разрешением на физическое действие.
+55. Опасное вмешательство блокируется safety gate и необходимым человеческим разрешением.
+56. Фактическое состояние оборудования подтверждается физическими наблюдениями, а не только журналом ПО.
+57. Все критические результаты имеют воспроизводимую вычислительную lineage.
+58. Вывод ограничивается теми условиями, для которых выполнена проверка.
+59. При недостатке данных алгоритм имеет право остановиться без причинного вывода.
+60. Статус L1 не трактуется как доказательство реализации или эффективности.
+
 ## 92. Тестовые сценарии AL-AR04-031
 
 Каждый сценарий описывает требуемое поведение спецификации. Наличие сценария не означает, что он уже реализован или исполнен.
@@ -1987,7 +1792,202 @@ AL-031 не заменяет ни один из этих алгоритмов. �
 | Transportability | 46 | T-088—T-091 |
 | Distributed agents and memory | 47–49 | T-092—T-095 |
 | Data lineage and contracts | 50–55 | T-096—T-100 |
-| Procedure and recovery | 56–90 | T-001—T-100 |
-| Invariants | 91 | T-001—T-100 |
+| Procedure and recovery | 56–90 | T-001—T-106 |
+| Invariants | 91 | T-001—T-106 |
 
+
+## 94. Критерии приёмки документа
+
+Документ принимается как L1-спецификация, если:
+- паспорт, назначение, область и ограничения определены;
+- входы, выходы, предварительные условия и процедура раскрыты;
+- все 30 шагов имеют действие, вопрос, запись, критерий перехода, ошибку и восстановление;
+- формальные различения observation/association/intervention/counterfactual представлены;
+- графовая и структурная модели определены;
+- идентифицируемость отделена от оценивания;
+- экспериментальные и наблюдательные дизайны различены;
+- безопасность физического вмешательства описана;
+- контрфактическая семантика не переобещает;
+- есть контракты данных, состояния, отказов, метрики, инварианты и тестовые сценарии;
+- примеры MIR и Rita конкретизируют использование без выдуманных измерений;
+- открытые вопросы и научные основания указаны;
+- сохранена трассируемость со связанными алгоритмами.
+
+Приёмка текста не означает исполнения тестов, готовности реализации или доказанной причинной компетентности системы.
+
+## 95. Уровни зрелости и критерии перехода
+
+**L0 — идея:** сформулирована задача и предполагаемый механизм.
+
+**L1 — спецификация описана:** определены входы, выходы, процедуры, ограничения, проверки и контракты. Текущий статус данного документа.
+
+**L2 — воспроизводим:** независимый исполнитель может построить граф, сформулировать estimand, проверить предпосылки и выполнить процедуру на согласованном наборе задач; имеются fixtures и точные схемы.
+
+**L3 — пилотно проверен:** реализован прототип, проведены испытания на синтетических и реальных данных, задокументированы дефекты, ошибки и ограничения.
+
+**L4 — сравнительно оценён:** алгоритм сравнен с альтернативами на заранее определённых задачах и метриках, включая отрицательные и adversarial cases.
+
+**L5 — подтверждён в обозначенных условиях:** результаты воспроизведены независимыми исполнителями и подтверждены на достаточном наборе задач; границы применимости и режимы отказа описаны.
+
+Переход между уровнями требует доказательств и не выполняется автоматически по завершении документа.
+
+## 96. Практический пример MIR: диагностика качества хлебопекарной линии
+
+**Сценарий.** На выходе линии часть изделий имеет неоднородную геометрию. Наблюдение: распределение размеров готового изделия стало шире по сравнению с ранее зарегистрированным режимом. Это описание не устанавливает причину.
+
+**Возможные гипотезы:**
+- H1: изменение влажности теста влияет на формование;
+- H2: температура теста меняет реологические свойства;
+- H3: износ или люфт механизма формования изменяет геометрию;
+- H4: нестабильная скорость подачи создаёт переменную нагрузку;
+- H5: партия сырья является общей причиной изменений влажности и формуемости;
+- H6: датчик или метод измерения геометрии изменился;
+- H7: несколько факторов взаимодействуют.
+
+**Переменные:** партия сырья, влажность, температура теста, скорость подачи, усилие/зазор формующего узла, состояние механизма, операторский режим, геометрия изделия, калибровка измерительного устройства.
+
+**Причинная структура.** Партия сырья может влиять на влажность и реологию; скорость подачи может влиять на нагрузку механизма; износ механизма может менять зазор; все эти пути потенциально влияют на геометрию. Измерительная система формирует наблюдаемое значение отдельно от физической геометрии.
+
+**Различающий план.** Сначала проверить калибровку и повторяемость измерения, затем провести безопасный стендовый контроль механизма и собрать синхронные данные по партии, влажности, температуре, скорости и геометрии. Если возможно и безопасно, варьировать один управляемый параметр в заранее зарегистрированном диапазоне, удерживая остальные условия или блокируя их.
+
+**Контрфактический вопрос.** Какой была бы геометрия изделий из той же партии и в сопоставимом режиме, если бы зазор формующего узла был установлен на альтернативное значение? Это требует корректной SCM и данных о механизме; симуляция CAD/CAE сама по себе не доказывает фактический контрфактический исход.
+
+**Ограничение.** В примере не приводятся реальные измерения, коэффициенты, результаты эксперимента или доказанная причина. Все гипотезы являются иллюстративными.
+
+## 97. Практический пример MIR: регрессия в CAD и вычислительном ядре
+
+**Сценарий.** После обновления CAD-подсистемы время перестроения сборки увеличилось. Само совпадение с обновлением не доказывает, что причиной является конкретный commit.
+
+**Гипотезы:** изменение алгоритма tessellation; рост числа пересечений или сложных B-Rep операций; ухудшение кэширования; изменение порядка задач; конкурентная блокировка; изменение драйвера или конфигурации GPU; иной тестовый набор; тепловой throttling.
+
+**Дизайн.** Зафиксировать commit, compiler, flags, model corpus, machine state, thermal metrics, driver, runtime configuration, random seeds и benchmark protocol. Выполнить controlled A/B на одной среде, затем профилировать отдельные участки и проверить взаимодействия.
+
+**Различающие проверки.** Если регрессия связана с tessellation, изменение геометрического набора и профиль CPU/GPU должны давать определённый паттерн. Если причина — contention, распределение задержек и lock traces покажут иной паттерн. Если причина — тепловой режим, повторные прогоны после охлаждения и мониторинг частот изменят результат.
+
+**Контрфактический сценарий.** Что произошло бы с тем же benchmark corpus на той же конфигурации, если бы использовалась предыдущая версия подсистемы? Для сильного вывода необходим воспроизводимый A/B и контроль окружения; сравнение двух случайных запусков не достаточно.
+
+**Результат.** Система выдаёт причинный отчёт с графом, гипотезами, измерениями, commit lineage, доверительными диапазонами и ограничениями. Никакая причина не назначается заранее.
+
+## 98. Практический пример Rita: обучение на результатах собственных действий
+
+Rita может анализировать, почему выбранный план не достиг цели. Но последовательность «действие → результат» сама по себе не устанавливает, что действие вызвало результат.
+
+Для каждого действия сохраняются:
+- цель и критерий успеха;
+- исходное состояние;
+- выбранный план;
+- альтернативы, которые не были выбраны;
+- действия других агентов;
+- внешние события;
+- версия инструментов и данных;
+- наблюдаемый результат;
+- отклонения и побочные эффекты;
+- причинная гипотеза;
+- независимая проверка.
+
+Если несколько факторов менялись одновременно, система не должна приписывать весь результат последнему действию. Она строит альтернативные объяснения и определяет, какое контролируемое изменение в следующем безопасном запуске позволит их различить.
+
+Самообучение ограничивается обновлением моделей и предложениями экспериментов. Изменение системных политик, прав доступа, целей и критических механизмов исполнения требует отдельного разрешения и проверки. Временная гипотеза не становится постоянным правилом без подтверждения.
+
+## 99. Научные основания и методологические источники
+
+Базовые научные направления:
+- Judea Pearl — structural causal models, do-calculus, causal diagrams, counterfactual reasoning.
+- Miguel A. Hernán and James M. Robins — Causal Inference: What If; potential outcomes, target trial emulation, longitudinal causal inference.
+- Peter Spirtes, Clark Glymour, Richard Scheines — Causation, Prediction, and Search; causal discovery and graphical models.
+- Jonas Peters, Dominik Janzing, Bernhard Schölkopf — Elements of Causal Inference; causal learning and invariance.
+- Donald Rubin — potential outcomes framework and causal inference.
+- Guido Imbens and Donald Rubin — Causal Inference for Statistics, Social, and Biomedical Sciences.
+- James Robins — g-methods and time-varying confounding.
+- Austin Bradford Hill — considerations for assessing causal relationships; historical heuristics, not a proof checklist.
+- NIST engineering and measurement guidance may inform calibration, uncertainty and experimental practice, but does not replace causal identification theory.
+
+Источники не являются утверждением, что каждый метод одинаково применим ко всем инженерным задачам. Перед практической реализацией требуется уточнить издание, формулировку теоремы, предпосылки, область применения и библиографические данные. Данный документ — инженерная систематизация, а не замена научным первоисточникам.
+
+## 100. Открытые вопросы и исследовательская программа
+
+1. Как формально объединить качественные механистические графы и количественные SCM без ложной точности?
+2. Как хранить альтернативные причинные графы и эквивалентные структуры в масштабируемой памяти?
+3. Как обнаруживать изменения причинного механизма (concept drift) и отличать их от изменения распределения данных?
+4. Как переносить причинные выводы между цифровым двойником и физическим оборудованием с количественной оценкой domain gap?
+5. Как учитывать interference между машинами, агентами, операторами и партиями?
+6. Как формализовать причинные объяснения для последовательностей действий с неполной наблюдаемостью?
+7. Как отделять epistemic uncertainty от aleatoric uncertainty в причинных моделях и симуляциях?
+8. Как проверять причинные выводы, полученные несколькими агентами с частично общими источниками?
+9. Как выбирать эксперименты с ограниченным бюджетом и жёсткими safety constraints?
+10. Как строить проверяемые индивидуальные контрфактические объяснения, не преувеличивая идентифицируемость?
+11. Как представлять причинную неопределённость в пользовательском интерфейсе MIR 4D?
+12. Какие тестовые наборы позволяют проверить причинную компетентность системы, а не способность воспроизводить известные формулировки?
+13. Как избежать утечки тестовых ответов при обучении и оценке?
+14. Как валидировать объяснения на инженерных системах, где эксперимент дорог и опасен?
+15. Как установить критерии независимой экспертной проверки и репликации?
+
+Открытые вопросы не считаются решёнными наличием данного списка. Каждый вопрос должен получить отдельный исследовательский протокол и критерии завершения.
+
+## 101. Следующие этапы реализации
+
+Рекомендуемая последовательность:
+1. Зафиксировать schema contracts и сериализацию CausalAnalysisRecord, VariableDefinition, CausalGraph, HypothesisRecord, ExperimentProtocol и CounterfactualRecord.
+2. Создать библиотеку графовых проверок: DAG validation, ancestor/descendant, back-door path analysis, collider detection, temporal unrolling.
+3. Реализовать реестр estimand и assumption registry.
+4. Интегрировать одну проверенную библиотеку причинного анализа, сохраняя происхождение кода и версий.
+5. Создать синтетические fixtures с известными SCM, confounders, colliders, mediators, selection bias и feedback.
+6. Создать observational benchmark и отдельный interventional benchmark.
+7. Добавить тесты идентифицируемости и sensitivity analysis.
+8. Реализовать protocol registry и audit trail.
+9. Добавить simulation provenance и отделение synthetic/empirical evidence.
+10. Реализовать безопасный workflow для стендовых экспериментов с человеческим подтверждением.
+11. Проверить интеграцию с AL-030, AL-029, AL-015, AL-016, AL-027 и AL-028.
+12. Провести независимую оценку на заранее закрытом наборе причинных задач.
+
+Каждый этап должен иметь issue, owner, acceptance criteria, tests, risk assessment и versioned result. До реализации нельзя заявлять о причинной компетентности Rita.
+
+## 102. История изменений
+
+| Версия | Дата | Изменение | Основание | Проверка |
+|---|---|---|---|---|
+| 1.0 | 2026-12-07 | Первичная инженерная спецификация причинного рассуждения, гипотез, экспериментов и контрфактической оценки | Продолжение архитектуры AL-AR04 | Структурная проверка документа; реализация и эмпирические испытания не заявляются |
+
+
+## 103. Итоговая архитектурная позиция
+
+AL-AR04-031 задаёт дисциплину причинного объяснения: система обязана разделять наблюдение, ассоциацию, причинную гипотезу, идентифицированный эффект, механизм и контрфактический сценарий. Она строит конкурирующие модели, раскрывает предпосылки, проверяет идентифицируемость, выбирает различающие эксперименты, сохраняет отрицательные результаты и ограничивает перенос выводов.
+
+Ключевое архитектурное требование: **Rita не должна путать объяснение, которое согласуется с данными, с объяснением, которое данные действительно позволяют отличить от альтернатив.**
+
+Алгоритм не гарантирует, что причинная структура будет найдена, что все скрытые факторы известны или что контрфактический исход идентифицируем. Его корректное поведение при недостатке информации — показать границы знания, предложить безопасную проверку или отказаться от причинного вывода.
+
+AL-031 не доказывает наличие у Rita сознания, универсального интеллекта, автономной воли или научной компетентности. Он описывает инженерную процедуру, реализация и эффективность которой должны быть отдельно проверены.
+
+## 104. Связанные алгоритмы и границы ответственности
+
+- **AL-AR04-030:** происхождение данных, доказательств, lineage и межузловое доверие.
+- **AL-AR04-029:** синхронизация, причинная доставка событий и восстановление распределённого состояния.
+- **AL-AR04-028:** исполнение планов, распределение задач и runtime coordination.
+- **AL-AR04-027:** преобразование целей в планы и адаптивное планирование.
+- **AL-AR04-026:** управление когнитивными целями и переключением.
+- **AL-AR04-024:** рабочая память и активный контекст.
+- **AL-AR04-023:** консолидация опыта и управляемое забывание.
+- **AL-AR04-022:** анализ завершённого исполнения и извлечение опыта.
+- **AL-AR04-021:** мониторинг исполнения и самокоррекция.
+- **AL-AR04-016:** калибровка уверенности и эпистемическая неопределённость.
+- **AL-AR04-015:** пересмотр убеждений во времени.
+- **AL-AR04-014:** мониторинг актуальности знаний.
+- **AL-AR04-013:** интегрированная проверка знаний.
+- **AL-AR04-010:** безопасные повторы и идемпотентность.
+- **00AA:** ресурсное планирование.
+- **00AB:** обработка ошибок и восстановление целостности.
+- **00AE:** коллективный интеллект.
+
+AL-031 не заменяет ни один из этих алгоритмов. Он отвечает за причинную модель, причинный вопрос, гипотезы, идентифицируемость, экспериментальную проверку и контрфактическую семантику. Происхождение данных, полномочия, физическое исполнение, безопасность и распределённая согласованность остаются ответственностью связанных компонентов.
+
+## 105. Заключение и статус
+
+**Текущий статус: L1 — инженерная спецификация описана.**
+
+Документ определяет входы, выходы, предварительные условия, терминологию, формальные модели, 30 шагов процедуры, контракты, метрики, ошибки, восстановление, 60 инвариантов и 100 тестовых сценариев. Тестовые сценарии являются планом проверки; они не запускались в рамках создания этого документа.
+
+Переход к L2 требует схем данных, тестовых fixtures и независимого исполнения. Переход к L3 требует прототипа и фактических испытаний. Переход к L4/L5 требует сравнительной и независимой проверки на обозначенных классах задач.
+
+**Итог:** AL-AR04-031 добавляет в архитектуру IThink явный причинный слой между проверенными знаниями и планированием действий. Он не обещает безошибочное понимание причин, а устанавливает процедуру, с помощью которой причинные утверждения могут быть построены, ограничены, проверены, пересмотрены или отклонены.
 
