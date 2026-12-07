@@ -49,9 +49,10 @@ DOCS = ROOT / "docs"
 # Patterns
 # --------------------------------------------------------------------------- #
 
-PASSPORT_ID = re.compile(r"^##\s+(00[A-Z]+-A\d{2})\.\s*(.+?)\s*$")
-DOC_PREFIX = re.compile(r"^(00[A-Z]+)_")
-ID_REF = re.compile(r"\b00[A-Z]+-A\d{2}\b")
+PASSPORT_ID = re.compile(r"^##\s+(00[A-Z]+-A\d{2,3})\.\s*(.+?)\s*$")
+# Volume files are named like 00T-2_TOPIC.md and belong to prefix 00T.
+DOC_PREFIX = re.compile(r"^(00[A-Z]+)(?:-\d+)?_")
+ID_REF = re.compile(r"\b00[A-Z]+-A\d{2,3}\b")
 LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
 H1 = re.compile(r"^#\s+(.+?)\s*$")
 H2 = re.compile(r"^##\s+")
@@ -61,7 +62,7 @@ APPENDIX_HEADING = re.compile(r"^#\s+(Приложение|Appendix)", re.IGNORE
 # An algorithm heading may carry section numbering before the ID:
 #   "## 00I-A01. Title"  and  "## 17.1. 00F-A03 — Title"  are both accepted.
 ALGO_HEADING = re.compile(
-    r"^#{2,4}\s+(?:\d+(?:\.\d+)*\.?\s+)?(00[A-Z]+-A\d{2})\b"
+    r"^#{2,4}\s+(?:\d+(?:\.\d+)*\.?\s+)?(00[A-Z]+-A\d{2,3})\b"
 )
 
 # Any "**Label:**" or "### N. Label" line becomes a field label.
@@ -341,9 +342,9 @@ class Validator:
         procedures answer to the same ID, which is the defect this check
         exists for.
         """
-        bare = re.compile(r"^#{2,4}\s+A(\d{2})\.")
+        bare = re.compile(r"^#{2,4}\s+A(\d{2,3})\.")
         by_prefix: dict[str, list[tuple[Path, set[int]]]] = {}
-        bare_by_doc: dict[Path, int] = {}
+        bare_by_doc: dict[Path, tuple[str, list[int]]] = {}
 
         for path in self.files:
             if path.parent.name != "architecture":
@@ -355,16 +356,16 @@ class Validator:
                 continue
             prefix = m.group(1)
             ids: set[int] = set()
-            bare_count = 0
+            local_ids: list[int] = []
             for line in self.read(path):
                 h = ALGO_HEADING.match(line)
                 if h and h.group(1).startswith(prefix + "-A"):
-                    ids.add(int(h.group(1)[-2:]))
-                elif bare.match(line):
-                    bare_count += 1
+                    ids.add(int(h.group(1).rsplit("-A", 1)[1]))
+                elif (bm := bare.match(line)):
+                    local_ids.append(int(bm.group(1)))
             by_prefix.setdefault(prefix, []).append((path, ids))
-            if bare_count:
-                bare_by_doc[path] = bare_count
+            if local_ids:
+                bare_by_doc[path] = (prefix, local_ids)
 
         for prefix, docs in by_prefix.items():
             if len(docs) < 2:
@@ -392,16 +393,26 @@ class Validator:
                      f"{prefix}-A{lo:02d}–A{hi:02d}; two different procedures "
                      f"cannot answer to the same ID")
 
-        # W7: local IDs that cannot be prefixed automatically.
-        for path, count in bare_by_doc.items():
-            m = DOC_PREFIX.match(path.name)
-            prefix = m.group(1) if m else "?"
+        # W7: bare local IDs that cannot be prefixed automatically because the
+        # resulting global ID is already defined by another document. A shared
+        # prefix alone is not a defect: volumes of one module may own disjoint
+        # ranges. Only a real collision blocks the mechanical repair.
+        for path, (prefix, local_ids) in bare_by_doc.items():
+            others: set[int] = set()
+            for other, ids2 in by_prefix.get(prefix, []):
+                if other != path:
+                    others |= ids2
+            clashes = sorted({n for n in local_ids} & others)
+            if not clashes:
+                continue
+            span = (f"{prefix}-A{clashes[0]:02d}" if len(clashes) == 1
+                    else f"{prefix}-A{clashes[0]:02d}–A{clashes[-1]:02d}")
             self.add("warning", "W7", path, 1,
-                     f"{count} algorithm heading(s) use a local ID (### A##.) "
-                     f"while prefix {prefix} is already claimed by another "
-                     f"document, so automatic prefixing would create a duplicate; "
-                     f"the document needs its own number or an explicit volume "
-                     f"rule, which is an owner decision")
+                     f"{len(local_ids)} algorithm heading(s) use a local ID "
+                     f"(### A##.) and {len(clashes)} of them ({span}) are already "
+                     f"defined by another document, so automatic prefixing would "
+                     f"create a duplicate; the document needs its own number or an "
+                     f"explicit volume rule, which is an owner decision")
 
     def check_document_headers(self) -> None:
         """E6: architecture documents must declare version and status."""
@@ -453,8 +464,13 @@ class Validator:
 
     def check_declared_ranges(self) -> None:
         """E8: a range announced in prose must actually contain definitions."""
-        heading = re.compile(r"^#{2,4}\s+(?:\d+(?:\.\d+)*\.?\s+)?00[A-Z]+-A(\d{2})\b")
-        range_re = re.compile(r"(00[A-Z]+)-A(\d{2})\s*[–—-]\s*(?:00[A-Z]+-)?A(\d{2})\b")
+        heading = re.compile(r"^#{2,4}\s+(?:\d+(?:\.\d+)*\.?\s+)?00[A-Z]+-A(\d{2,3})\b")
+        range_re = re.compile(r"(00[A-Z]+)-A(\d{2,3})\s*[–—-]\s*(?:00[A-Z]+-)?A(\d{2,3})\b")
+
+        # A volume may announce a range that is defined in a sibling volume of
+        # the same module (00AP announces 00AP-2's A71-A105). Definitions
+        # anywhere in the corpus satisfy the announcement.
+        self.collect_defined_ids()
 
         for path in self.files:
             if path.parent.name != "architecture":
@@ -469,15 +485,43 @@ class Validator:
                 if (m := heading.match(line))
             }
 
+            # A volume header often declares its range without the module
+            # prefix ("**Диапазон:** A71–A90"). Such a range belongs to the
+            # document's own prefix and must be verified like a prefixed one;
+            # otherwise a volume may announce algorithms it never defines.
+            header_field = re.compile(
+                r"\*\*(?:Диапазон|Идентификаторы):?\*\*:?(.*)$"
+            )
+            bare_range = re.compile(
+                r"(?<![\w-])A(\d{2,3})\s*[–—-]\s*(?:A)?(\d{2,3})\b"
+            )
+
             debt_ranges: list[tuple[int, int, int]] = []
+            checked: set[tuple[int, int]] = set()
             for i, line in enumerate(lines, 1):
-                for m in range_re.finditer(line):
-                    ref_prefix, lo, hi = m.group(1), int(m.group(2)), int(m.group(3))
+                ranges: list[tuple[str, int, int]] = [
+                    (m.group(1), int(m.group(2)), int(m.group(3)))
+                    for m in range_re.finditer(line)
+                ]
+                if i <= 25 and own_prefix:
+                    field = header_field.search(line)
+                    if field:
+                        ranges += [
+                            (own_prefix, int(m.group(1)), int(m.group(2)))
+                            for m in bare_range.finditer(field.group(1))
+                        ]
+                for ref_prefix, lo, hi in ranges:
                     if ref_prefix != own_prefix or lo < 1:
                         continue
                     if lo > hi:
                         lo, hi = hi, lo
-                    missing = [n for n in range(lo, hi + 1) if n not in defined]
+                    if (lo, hi) in checked:
+                        continue
+                    checked.add((lo, hi))
+                    missing = [
+                        n for n in range(lo, hi + 1)
+                        if n not in defined and f"{ref_prefix}-A{n:02d}" not in self.defined_ids
+                    ]
                     if not missing:
                         continue
                     # A line that says the range is not written announces a
@@ -557,6 +601,54 @@ class Validator:
                      f"{len(refs)} reference(s) to undefined algorithm ID(s) "
                      f"{span} (prefix {prefix})")
 
+    def check_route_edges(self) -> None:
+        """E10: every node of a declared route must be a defined algorithm.
+
+        A route such as "A41 → A42 → A43" is the only place where the corpus
+        states how procedures hand work to each other. If a node is not defined,
+        the route orders the reader to execute a procedure that does not exist.
+        The check resolves bare IDs against the volume prefix (00T-2 is 00T), so
+        a route in 00T-2 may legitimately use A55 and A61.
+        """
+        self.collect_defined_ids()
+        chain = re.compile(
+            r"(?:00[A-Z]+-)?A\d{2,3}(?!\d)"
+            r"(?:\s*→\s*(?:00[A-Z]+-)?A\d{2,3}(?!\d))+"
+        )
+        node = re.compile(r"(?:00[A-Z]+-)?A\d{2,3}(?!\d)")
+        overlong = re.compile(r"(?:00[A-Z]+-)?A\d{4,}(?!\d)")
+
+        for path in self.files:
+            if path.parent.name != "architecture":
+                continue
+            if path.name.endswith("_ALGORITHM_PASSPORTS.md"):
+                continue
+            m = DOC_PREFIX.match(path.name)
+            if not m:
+                continue
+            prefix = m.group(1)
+            reported: set[str] = set()
+            for i, line in enumerate(self.read(path), 1):
+                if "→" not in line:
+                    continue
+                for bad in overlong.findall(line):
+                    self.add("error", "E10", path, i,
+                             f"route chain contains '{bad}', which is not a "
+                             f"valid algorithm ID form (two or three digits)")
+                for ch in chain.findall(line):
+                    for raw in node.findall(ch):
+                        if raw.startswith("00"):
+                            aid = raw
+                        else:
+                            aid = f"{prefix}-A{int(raw[1:]):02d}"
+                        if aid in self.defined_ids or aid in reported:
+                            continue
+                        reported.add(aid)
+                        self.add("error", "E10", path, i,
+                                 f"route chain '{ch}' uses {aid}, which no "
+                                 f"document defines; the route orders an "
+                                 f"execution of a non-existent procedure")
+
     def check_maturity_declared(self) -> None:
         """W5: standard 02 5 requires an explicit maturity level."""
         for path in self.passport_files:
@@ -603,6 +695,7 @@ class Validator:
         self.check_document_headers()
         self.check_duplicate_definitions()
         self.check_declared_ranges()
+        self.check_route_edges()
         self.check_references()
         self.check_maturity_declared()
         self.check_duplicate_documents()
@@ -637,7 +730,7 @@ def plan_prefix_fix(v: "Validator") -> list[tuple[Path, int, str, str]]:
     deleted or reworded; only the ID prefix is added.
     """
     existing: set[str] = set(v.defined_ids)
-    bare = re.compile(r"^(#{2,4}\s+)A(\d{2})(\.\s*)")
+    bare = re.compile(r"^(#{2,4}\s+)A(\d{2,3})(\.\s*)")
     plan: list[tuple[Path, int, str, str]] = []
     claimed: set[str] = set()
 
