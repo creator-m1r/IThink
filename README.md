@@ -48,6 +48,7 @@ IThink — не утверждение, что мозг работает как 
 - [00T-4 — долговременная исследовательская память и накопление опыта](docs/architecture/00T-4_LONG_TERM_RESEARCH_MEMORY_AND_EXPERIENCE_ACCUMULATION.md) — алгоритмы A91–A110.
 - [00T-5 — построение модели мира и её непрерывный пересмотр](docs/architecture/00T-5_WORLD_MODEL_CONSTRUCTION_AND_CONTINUOUS_REVISION.md) — алгоритмы A111–A130.
 - [00T-6 — восприятие и активное получение информации](docs/architecture/00T-6_PERCEPTION_AND_ACTIVE_INFORMATION_ACQUISITION.md) — алгоритмы A131–A150.
+- [00T-7 — внимание, приоритеты и распределение когнитивных ресурсов](docs/architecture/00T-7_ATTENTION_PRIORITY_AND_COGNITIVE_RESOURCE_ALLOCATION.md) — алгоритмы A151–A170.
 
 
 - [00T — научное исследование, экспериментирование и получение новых знаний](docs/architecture/00T_SCIENTIFIC_RESEARCH_EXPERIMENTATION_AND_KNOWLEDGE_DISCOVERY.md) — базовый исследовательский цикл и расширения A01–A70.
