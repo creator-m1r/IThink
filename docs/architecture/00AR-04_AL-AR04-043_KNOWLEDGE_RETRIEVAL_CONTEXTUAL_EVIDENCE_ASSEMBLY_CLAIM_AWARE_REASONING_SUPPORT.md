@@ -1974,20 +1974,22 @@ AL-043 должен извлечь протокол калибровки, кон
 
 | Требование | Процедурные шаги | Инварианты | Тестовые группы |
 |---|---:|---|---|
-| Сохранение запроса и контекста | 01–06 | INV-001, INV-041–045 | T-001–T-026 |
-| Контролируемое извлечение и индексация | 07–11 | INV-007, INV-042–046, INV-075–077 | T-027–T-037 |
-| Доступ и tenant isolation | 02, 12 | INV-029–032, INV-069 | T-038–T-046 |
-| Lifecycle AL-042 | 13 | INV-011–020, INV-080 | T-047–T-068 |
-| Entity, scope и temporal match | 03, 08, 14–16 | INV-021–028 | T-069–T-088 |
-| Provenance и evidence lineage | 17–19 | INV-033–040 | T-089–T-100 |
-| Ranking, diversity и graph | 20–21 | INV-005–006, INV-039, INV-065–067 | T-101–T-112 |
-| Контрсвидетельства и uncertainty | 22–24 | INV-046–055 | T-113–T-127 |
-| Sufficiency, abstention и safety | 25–27 | INV-056–060, INV-078–079 | T-128–T-145 |
-| Packet, citations и compression | 28–30 | INV-057–064 | T-146–T-160 |
-| Snapshot, cache и distribution | 09–10, 30–32 | INV-068–076 | T-161–T-177 |
-| Security, poisoning и privacy | 02, 12, 30 | INV-029–032, INV-070–074 | T-178–T-185 |
-| Handoff и интеграции | 32 | INV-078–085 | T-186–T-195 |
-| MIR domain examples | 15–29 | INV-021–055 | T-196–T-209 |
+| Запрос, TaskContext, intent и декомпозиция | 01, 03–06 | INV-041–045, INV-056 | T-001–T-026 |
+| Нормализация, entity resolution и query expansion | 07–09 | INV-021–028, INV-042–045 | T-017–T-028, T-069–T-070 |
+| Hybrid retrieval, индексация и candidate coverage | 10–12 | INV-007, INV-075–077 | T-001–T-010, T-027–T-038 |
+| Access control, tenant isolation и лицензии | 02, 13, 17 | INV-029–032, INV-069–070 | T-039–T-047, T-159–T-164 |
+| Lifecycle AL-042 и revision integrity | 12, 14 | INV-011–020, INV-080 | T-048–T-068 |
+| Scope, entity, temporal validity и provenance | 08, 15–18 | INV-021–035 | T-069–T-082, T-098–T-116 |
+| Evidence type, lineage и независимость | 18–19 | INV-033–040 | T-071–T-085, T-111–T-121 |
+| Ranking, diversity и graph traversal | 20–22 | INV-005–006, INV-065–067 | T-006–T-008, T-128–T-135 |
+| Контрсвидетельства, конфликты и uncertainty | 23–25 | INV-046–055 | T-083–T-097, T-117–T-127 |
+| Coverage, sufficiency, abstention и safety | 26–28 | INV-056–060, INV-078–079 | T-168–T-175, T-194–T-196 |
+| Packet, citations, compression и reproducibility | 29–32 | INV-057–064 | T-122–T-149 |
+| Cache, invalidation и distributed consistency | 10, 30–33 | INV-068–076 | T-043–T-045, T-150–T-158, T-190–T-193 |
+| Injection, poisoning и privacy | 02, 13, 30–32 | INV-029–032, INV-070–074 | T-159–T-164 |
+| Handoff и интеграции с AL-024/025/034/038/039/042 | 33 | INV-078–085 | T-165–T-175, T-190–T-193 |
+| MIR/MIR 4D и распределённые агенты | 15–33 | INV-021–055, INV-065–076 | T-176–T-189 |
+| Контроль завершения и зрелости | 01–33 | INV-086–100 | T-190–T-204 |
 
 ## 90. Критерии документальной приёмки
 
