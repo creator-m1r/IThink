@@ -1,0 +1,31 @@
+name: structural validation
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate IThink documentation structure
+        # Fails on hidden contradictions (E-codes). Disclosed debt (D-codes)
+        # and template warnings (W-codes) are reported but do not fail the run.
+        # Report: docs/experiments/14_AUTOMATED_STRUCTURAL_VALIDATION.md
+        run: python3 tools/validate.py
+
+      - name: Upload machine-readable report
+        if: always()
+        run: python3 tools/validate.py --json > validation-report.json || true
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: validation-report
+          path: validation-report.json

@@ -1,0 +1,468 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ithink.local/schema/ithink_core_data_model.schema.json",
+  "title": "IThink core data model",
+  "description": "Machine-readable form of docs/architecture/01_CORE_DATA_MODEL.md v0.1. This schema adds a verifiable representation of the entities; it does not replace or simplify the normative document. When the two disagree, 01_CORE_DATA_MODEL.md wins.",
+  "version": "0.1",
+  "type": "object",
+  "$defs": {
+    "identifier": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:-]+$"
+    },
+    "nonEmptyString": {
+      "type": "string",
+      "minLength": 1
+    },
+    "stringList": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/nonEmptyString" }
+    },
+    "lemmaKind": {
+      "description": "01_CORE_DATA_MODEL.md 2.2: the list is open, an explicitly named type is allowed.",
+      "type": "string",
+      "enum": [
+        "факт",
+        "определение",
+        "наблюдение",
+        "гипотеза",
+        "оценка",
+        "инструкция",
+        "вопрос",
+        "иной"
+      ]
+    },
+    "lemmaStatus": {
+      "type": "string",
+      "enum": [
+        "необработана",
+        "понята",
+        "проверяется",
+        "подтверждена",
+        "оспаривается",
+        "отклонена"
+      ]
+    },
+    "authorPosition": {
+      "type": "string",
+      "enum": ["утверждает", "предполагает", "цитирует", "критикует"]
+    },
+    "relationType": {
+      "description": "01_CORE_DATA_MODEL.md 2.4: correlation, temporal sequence and causation are distinct relations and must not be collapsed.",
+      "type": "string",
+      "enum": [
+        "сходство",
+        "различие",
+        "часть–целое",
+        "принадлежность к классу",
+        "последовательность во времени",
+        "условие",
+        "корреляция",
+        "причинная связь",
+        "противоречие",
+        "подтверждение",
+        "опровержение"
+      ]
+    },
+    "relationStatus": {
+      "type": "string",
+      "enum": ["предложена", "проверяется", "подтверждена", "оспаривается"]
+    },
+    "confidence": {
+      "description": "01_CORE_DATA_MODEL.md 5: a numeric confidence is allowed only when the scale is defined. Free text is therefore required alongside.",
+      "type": "object",
+      "properties": {
+        "level": { "type": ["number", "null"] },
+        "scale": { "type": ["string", "null"] },
+        "explanation": { "$ref": "#/$defs/nonEmptyString" }
+      },
+      "required": ["explanation"],
+      "additionalProperties": false
+    },
+
+    "source": {
+      "type": "object",
+      "properties": {
+        "source_id": { "$ref": "#/$defs/identifier" },
+        "title": { "$ref": "#/$defs/nonEmptyString" },
+        "author": { "type": ["string", "null"] },
+        "source_type": {
+          "type": "string",
+          "enum": [
+            "книга",
+            "статья",
+            "наблюдение",
+            "эксперимент",
+            "разговор",
+            "документ",
+            "иной"
+          ]
+        },
+        "locator": { "$ref": "#/$defs/nonEmptyString" },
+        "date": { "type": ["string", "null"] },
+        "access_date": { "type": ["string", "null"] },
+        "notes": { "type": ["string", "null"] }
+      },
+      "required": [
+        "source_id",
+        "title",
+        "source_type",
+        "locator",
+        "access_date"
+      ],
+      "additionalProperties": false
+    },
+
+    "lemma": {
+      "type": "object",
+      "properties": {
+        "lemma_id": { "$ref": "#/$defs/identifier" },
+        "statement": { "$ref": "#/$defs/nonEmptyString" },
+        "source_id": { "$ref": "#/$defs/identifier" },
+        "locator": { "$ref": "#/$defs/nonEmptyString" },
+        "kind": { "$ref": "#/$defs/lemmaKind" },
+        "kind_other": { "type": ["string", "null"] },
+        "conditions": { "$ref": "#/$defs/stringList" },
+        "context": { "$ref": "#/$defs/nonEmptyString" },
+        "author_position": { "$ref": "#/$defs/authorPosition" },
+        "confidence": { "$ref": "#/$defs/confidence" },
+        "status": { "$ref": "#/$defs/lemmaStatus" },
+        "relations": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/identifier" }
+        }
+      },
+      "required": [
+        "lemma_id",
+        "statement",
+        "source_id",
+        "locator",
+        "kind",
+        "context",
+        "author_position",
+        "confidence",
+        "status"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "description": "An explicitly named lemma type must be supplied when kind is 'иной'.",
+          "if": {
+            "properties": { "kind": { "const": "иной" } },
+            "required": ["kind"]
+          },
+          "then": {
+            "required": ["kind_other"],
+            "properties": { "kind_other": { "$ref": "#/$defs/nonEmptyString" } }
+          }
+        }
+      ]
+    },
+
+    "concept": {
+      "type": "object",
+      "properties": {
+        "concept_id": { "$ref": "#/$defs/identifier" },
+        "name": { "$ref": "#/$defs/nonEmptyString" },
+        "definition": { "$ref": "#/$defs/nonEmptyString" },
+        "included_lemmas": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/identifier" }
+        },
+        "excluded_meanings": { "$ref": "#/$defs/stringList" },
+        "examples": { "$ref": "#/$defs/stringList" },
+        "open_questions": { "$ref": "#/$defs/stringList" }
+      },
+      "required": ["concept_id", "name", "definition", "included_lemmas"],
+      "additionalProperties": false
+    },
+
+    "relation": {
+      "type": "object",
+      "properties": {
+        "relation_id": { "$ref": "#/$defs/identifier" },
+        "from": { "$ref": "#/$defs/identifier" },
+        "type": { "$ref": "#/$defs/relationType" },
+        "to": { "$ref": "#/$defs/identifier" },
+        "basis": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/identifier" }
+        },
+        "conditions": { "$ref": "#/$defs/stringList" },
+        "status": { "$ref": "#/$defs/relationStatus" }
+      },
+      "required": ["relation_id", "from", "type", "to", "basis", "status"],
+      "additionalProperties": false
+    },
+
+    "hypothesis": {
+      "type": "object",
+      "properties": {
+        "hypothesis_id": { "$ref": "#/$defs/identifier" },
+        "statement": { "$ref": "#/$defs/nonEmptyString" },
+        "explains": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/identifier" }
+        },
+        "assumptions": { "$ref": "#/$defs/stringList" },
+        "predictions": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/nonEmptyString" }
+        },
+        "possible_refutations": {
+          "description": "01_CORE_DATA_MODEL.md 2.5: a hypothesis must state what could refute it.",
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/nonEmptyString" }
+        },
+        "supporting_evidence": { "$ref": "#/$defs/stringList" },
+        "contrary_evidence": { "$ref": "#/$defs/stringList" },
+        "status": { "$ref": "#/$defs/lemmaStatus" },
+        "uncertainty": { "$ref": "#/$defs/nonEmptyString" }
+      },
+      "required": [
+        "hypothesis_id",
+        "statement",
+        "explains",
+        "possible_refutations",
+        "status",
+        "uncertainty"
+      ],
+      "additionalProperties": false
+    },
+
+    "test": {
+      "type": "object",
+      "properties": {
+        "test_id": { "$ref": "#/$defs/identifier" },
+        "question": { "$ref": "#/$defs/nonEmptyString" },
+        "method": { "$ref": "#/$defs/nonEmptyString" },
+        "expected_observation": { "$ref": "#/$defs/nonEmptyString" },
+        "actual_observation": { "type": ["string", "null"] },
+        "limitations": { "$ref": "#/$defs/stringList" },
+        "result": {
+          "type": "string",
+          "enum": ["в пользу", "против", "неопределённо", "не проводился"]
+        },
+        "date": { "type": ["string", "null"] }
+      },
+      "required": [
+        "test_id",
+        "question",
+        "method",
+        "expected_observation",
+        "result"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "description": "A test that was actually run must record the observed data.",
+          "if": {
+            "properties": { "result": { "const": "не проводился" } },
+            "required": ["result"]
+          },
+          "else": {
+            "required": ["actual_observation"]
+          }
+        }
+      ]
+    },
+
+    "decision": {
+      "type": "object",
+      "properties": {
+        "decision_id": { "$ref": "#/$defs/identifier" },
+        "question": { "$ref": "#/$defs/nonEmptyString" },
+        "options": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/nonEmptyString" }
+        },
+        "criteria": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/nonEmptyString" }
+        },
+        "constraints": { "$ref": "#/$defs/stringList" },
+        "chosen_option": {
+          "description": "01_CORE_DATA_MODEL.md 2.7: a reasoned refusal to choose is a valid decision.",
+          "type": ["string", "null"]
+        },
+        "reasons": { "$ref": "#/$defs/nonEmptyString" },
+        "risks": { "$ref": "#/$defs/stringList" },
+        "uncertainties": { "$ref": "#/$defs/stringList" },
+        "review_conditions": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/nonEmptyString" }
+        }
+      },
+      "required": [
+        "decision_id",
+        "question",
+        "options",
+        "criteria",
+        "reasons",
+        "review_conditions"
+      ],
+      "additionalProperties": false
+    },
+
+    "operation": {
+      "type": "object",
+      "properties": {
+        "operation_id": { "$ref": "#/$defs/identifier" },
+        "algorithm_id": {
+          "type": "string",
+          "pattern": "^00[A-Z]+-A[0-9]{2}$"
+        },
+        "algorithm_version": { "$ref": "#/$defs/nonEmptyString" },
+        "input_ids": { "$ref": "#/$defs/stringList" },
+        "actions_performed": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/nonEmptyString" }
+        },
+        "output_ids": { "$ref": "#/$defs/stringList" },
+        "observed_difficulties": { "$ref": "#/$defs/stringList" },
+        "manual_changes": { "$ref": "#/$defs/stringList" },
+        "timestamp": { "$ref": "#/$defs/nonEmptyString" }
+      },
+      "required": [
+        "operation_id",
+        "algorithm_id",
+        "algorithm_version",
+        "input_ids",
+        "actions_performed",
+        "timestamp"
+      ],
+      "additionalProperties": false
+    },
+
+    "passport": {
+      "description": "Machine-readable form of the mandatory sections in docs/architecture/02_ALGORITHM_SPECIFICATION.md 2.1-2.11.",
+      "type": "object",
+      "properties": {
+        "algorithm_id": {
+          "type": "string",
+          "pattern": "^00[A-Z]+-A[0-9]{2}$"
+        },
+        "title": { "$ref": "#/$defs/nonEmptyString" },
+        "version": { "$ref": "#/$defs/nonEmptyString" },
+        "date": { "type": ["string", "null"] },
+        "status": {
+          "type": "string",
+          "enum": [
+            "идея",
+            "черновик",
+            "тестируется",
+            "проверен в ограниченных условиях",
+            "пересматривается",
+            "архивный"
+          ]
+        },
+        "maturity": {
+          "description": "02_ALGORITHM_SPECIFICATION.md 5. Maturity is a development state, not a claim of scientific truth.",
+          "type": "string",
+          "enum": ["L0", "L1", "L2", "L3", "L4", "L5"]
+        },
+        "related": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^00[A-Z]+(-A[0-9]{2})?$"
+          }
+        },
+        "purpose": { "$ref": "#/$defs/nonEmptyString" },
+        "apply_when": { "$ref": "#/$defs/nonEmptyString" },
+        "do_not_apply_when": { "$ref": "#/$defs/nonEmptyString" },
+        "input": { "$ref": "#/$defs/nonEmptyString" },
+        "output": { "$ref": "#/$defs/nonEmptyString" },
+        "preconditions": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/nonEmptyString" }
+        },
+        "steps": {
+          "description": "02_ALGORITHM_SPECIFICATION.md 2.6: every step carries action, question, record, transition criterion, error and recovery.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "properties": {
+              "action": { "$ref": "#/$defs/nonEmptyString" },
+              "question": { "$ref": "#/$defs/nonEmptyString" },
+              "record": { "$ref": "#/$defs/nonEmptyString" },
+              "transition_criterion": { "$ref": "#/$defs/nonEmptyString" },
+              "possible_error": { "$ref": "#/$defs/nonEmptyString" },
+              "recovery": { "$ref": "#/$defs/nonEmptyString" }
+            },
+            "required": [
+              "action",
+              "question",
+              "record",
+              "transition_criterion",
+              "possible_error",
+              "recovery"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "result_check": { "$ref": "#/$defs/nonEmptyString" },
+        "limitations": { "$ref": "#/$defs/nonEmptyString" },
+        "example": { "$ref": "#/$defs/nonEmptyString" },
+        "sources": {
+          "type": "object",
+          "properties": {
+            "scientific": { "$ref": "#/$defs/stringList" },
+            "methodical": { "$ref": "#/$defs/stringList" },
+            "hypotheses": { "$ref": "#/$defs/stringList" },
+            "unconfirmed": { "$ref": "#/$defs/stringList" }
+          },
+          "required": ["methodical"],
+          "additionalProperties": false
+        },
+        "history": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "properties": {
+              "version": { "$ref": "#/$defs/nonEmptyString" },
+              "change": { "$ref": "#/$defs/nonEmptyString" },
+              "reason": { "$ref": "#/$defs/nonEmptyString" },
+              "check_result": { "$ref": "#/$defs/nonEmptyString" }
+            },
+            "required": ["version", "change"],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "algorithm_id",
+        "title",
+        "version",
+        "status",
+        "maturity",
+        "purpose",
+        "apply_when",
+        "do_not_apply_when",
+        "input",
+        "output",
+        "preconditions",
+        "steps",
+        "result_check",
+        "limitations",
+        "example",
+        "sources",
+        "history"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
