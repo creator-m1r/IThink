@@ -51,6 +51,7 @@ IThink — не утверждение, что мозг работает как 
 - [00T-7 — внимание, приоритеты и распределение когнитивных ресурсов](docs/architecture/00T-7_ATTENTION_PRIORITY_AND_COGNITIVE_RESOURCE_ALLOCATION.md) — алгоритмы A151–A170.
 - [00T-8 — метапознание и мониторинг собственного мышления](docs/architecture/00T-8_METACOGNITION_AND_SELF_MONITORING.md) — алгоритмы A171–A190.
 - [00T-9 — образование понятий, абстрагирование и обобщение знаний](docs/architecture/00T-9_CONCEPT_FORMATION_ABSTRACTION_AND_GENERALIZATION.md) — алгоритмы A191–A210.
+- [00T-10 — заземление понятий в восприятии, действиях и опыте](docs/architecture/00T-10_GROUNDING_CONCEPTS_IN_PERCEPTION_ACTION_AND_EXPERIENCE.md) — алгоритмы A211–A230.
 
 
 - [00T — научное исследование, экспериментирование и получение новых знаний](docs/architecture/00T_SCIENTIFIC_RESEARCH_EXPERIMENTATION_AND_KNOWLEDGE_DISCOVERY.md) — базовый исследовательский цикл и расширения A01–A70.
