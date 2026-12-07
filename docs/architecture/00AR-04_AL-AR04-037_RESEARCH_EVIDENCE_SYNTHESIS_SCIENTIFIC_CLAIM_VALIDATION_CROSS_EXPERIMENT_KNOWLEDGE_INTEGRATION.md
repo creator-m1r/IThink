@@ -627,7 +627,7 @@ AL-037 формирует проверяемый синтез и огранич�
 
 Тесты должны покрывать unit, integration, property-based, adversarial, regression, reproducibility, privacy, security, statistical validation и human-review workflows. Для количественных методов применяются synthetic datasets с известным ground truth, а также независимые реальные datasets с правами использования. Holdout datasets не используются для настройки synthesis engine. Ни один тестовый сценарий сам по себе не доказывает работоспособность реализации.
 
-### 78.2. Сценарии T-001—T-100
+### 78.2. Сценарии T-001—T-104
 
 **T-001 — Дублирующий dataset в двух публикациях.** Обнаружить общий source hash/lineage; не учитывать как две независимые выборки.
 
