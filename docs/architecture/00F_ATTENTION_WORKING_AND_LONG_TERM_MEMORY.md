@@ -6,6 +6,8 @@
 
 **Связанные документы:** 00_IThink_ORIGAMI.md, 00A_UNIVERSALITY_AND_HUMAN_EXECUTION.md, 00B_RESEARCH_PROGRAM_AND_NEUROSYMBOLIC_APPROACH.md, 00C_FUNCTIONAL_SYSTEMS_AND_EXECUTION_INDEPENDENCE.md, 00E_END_TO_END_FUNCTIONAL_THINKING_CYCLE.md, 01_CORE_DATA_MODEL.md, 02_ALGORITHM_SPECIFICATION.md, 01_VALIDATION_PROTOCOL.md.
 
+> **Единая когнитивная система:** все описанные здесь операции принадлежат одной Cognitive Identity IThink и используют общую иерархию целей, согласованное рабочее состояние и единую логическую долговременную память. Разделение на функциональные области не означает разделения на самостоятельные разумы. Внешние люди, модели и организации остаются внешними источниками/участниками. Контракт интеграции задаёт AL-AR04-073 и Конституция единого разума.
+
 ---
 
 ## 1. Почему нужна эта спецификация
