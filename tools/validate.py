@@ -29,7 +29,7 @@ Exit codes: 0 = clean (or warnings only), 1 = errors found.
 Known limits
 ------------
 * It checks presence and shape, not semantic correctness of a step.
-* It cannot detect a procedure that is formally complete but practically useless.
+* It does not semantically validate the unified cognitive identity, shared Working State, or single Long-Term Memory contracts; see docs/architecture/00_UNIFIED_MIND_ARCHITECTURE_CONSTITUTION.md and docs/experiments/16_REPOSITORY_UNIFIED_MIND_CONSISTENCY_AUDIT.md.\n* It cannot detect a procedure that is formally complete but practically useless.
   That is what docs/experiments/01_VALIDATION_PROTOCOL.md is for.
 """
 
