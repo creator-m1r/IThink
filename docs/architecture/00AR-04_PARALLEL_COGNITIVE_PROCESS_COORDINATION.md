@@ -45,21 +45,21 @@
 - `FAILED` — исполнение завершилось ошибкой.
 - `QUARANTINED` — исполнитель или его результат изолирован до проверки безопасности/целостности.
 
-Переходы между состояниями должны проверяться конечным автоматом. Нельзя переводить `RUNNING` прямо в `ACCEPTED` без передачи результата и проверки.
+Эти состояния относятся к техническим экземплярам исполнения навыков внутри одного runtime, а не к самостоятельным агентам. Переходы между состояниями должны проверяться конечным автоматом. Нельзя переводить `RUNNING` прямо в `ACCEPTED` без передачи результата и проверки.
 
-## 4. Общая модель группы
+## 4. Общая модель плана параллельного исполнения
 
-Группа задаётся структурой:
+План параллельного исполнения задаётся структурой:
 
 ```text
-CognitiveGroup {
-  group_id
-  group_version
+CognitiveExecutionPlan {
+  execution_plan_id
+  plan_version
   task_id
   task_version
-  coordinator_id
+  controller_function_id
   objective
-  members[]
+  execution_instances[]
   work_items[]
   dependency_graph
   resource_budget
@@ -71,11 +71,11 @@ CognitiveGroup {
 }
 ```
 
-Каждый участник группы:
+Каждый технический экземпляр исполнения:
 
 ```text
-Member {
-  executor_id
+ExecutionInstance {
+  execution_instance_id
   role
   declared_capabilities[]
   verified_capabilities[]
@@ -90,17 +90,20 @@ Member {
 }
 ```
 
-Компетенция, заявленная самим исполнителем, не должна автоматически считаться подтверждённой. Координатор различает декларацию возможностей, ранее проверенные результаты и подтверждение на текущей задаче.
+Компетенция, заявленная самим исполнителем или адаптером исполнения, не должна автоматически считаться подтверждённой. Контур управления различает декларацию возможностей, ранее проверенные результаты и подтверждение на текущей задаче.
 
-## 5. AL-AR04-007. Динамическое управление группами исполнителей
+**Ключевое ограничение модели данных:** `CognitiveExecutionPlan` — это план параллельного исполнения одной задачи одной Cognitive Identity. `ExecutionInstance` — краткоживущий технический экземпляр выполнения конкретного skill/work item, а не агент с собственной идентичностью. `controller_function_id` указывает на функцию управления runtime, а не на отдельного координатора-субъекта. Все экземпляры используют общую версию контекста и возвращают результаты в единое рабочее состояние.
+
+
+## 5. AL-AR04-007. Динамическое управление параллельным исполнением навыков
 
 ### 5.1. Паспорт
 
 - **ID:** AL-AR04-007
-- **Название:** Динамическое управление группами исполнителей
+- **Название:** Динамическое управление параллельным исполнением навыков
 - **Версия:** 0.1
 - **Статус:** L1 — описан
-- **Назначение:** создавать, изменять и завершать группу исполнителей в ответ на структуру задачи, доступные компетенции, зависимости, ресурсы и фактическое состояние исполнения.
+- **Назначение:** создавать, изменять и завершать план параллельного исполнения в ответ на структуру задачи, доступные компетенции, зависимости, ресурсы и фактическое состояние исполнения.
 - **Связанные алгоритмы:** AL-AR04-001–006; алгоритмы управления ресурсами 00AA; обработки ошибок 00AB; распределённого взаимодействия 00AE.
 - **Предпосылка:** ID и содержание AL-AR04-001–006 должны быть сохранены в исходном нормативном месте; этот документ не переопределяет их.
 
@@ -205,9 +208,9 @@ Member {
 
 #### Шаг 6. Создание группы и фиксация исходного состояния
 
-- **Действие:** создать уникальный `group_id`, зафиксировать `group_version=1`, версии задачи, контекста, графа и политик.
+- **Действие:** создать уникальный `execution_plan_id`, зафиксировать `plan_version=1`, версии задачи, контекста, графа и политик.
 - **Вопрос:** можно ли восстановить, кто, когда и на каком основании вошёл в группу?
-- **Запись:** начальный снимок группы и событие `GROUP_CREATED`.
+- **Запись:** начальный снимок группы и событие `EXECUTION_PLAN_CREATED`.
 - **Критерий перехода:** снимок сохранён до выдачи заданий.
 - **Возможная ошибка:** исполнители стартуют до фиксации общей версии.
 - **Восстановление:** приостановить запуск, создать согласованный снимок, аннулировать назначения со ссылкой на неизвестную версию.
@@ -333,7 +336,7 @@ function manage_group(task, executor_registry, policy, budget):
 
         candidates.append(select_with_documented_objective(eligible, role))
 
-    group = create_group_snapshot(
+    group = create_execution_plan_snapshot(
         task_version=task.version,
         context_version=task.context_version,
         graph=work_graph,
@@ -355,30 +358,30 @@ function manage_group(task, executor_registry, policy, budget):
         )
         persist_event("ASSIGNMENT_CREATED", assignment)
 
-    while group.has_open_work():
-        events = collect_execution_events(group)
-        update_states_from_verified_events(group, events)
-        detect_stale_context(group)
-        detect_resource_pressure(group)
-        detect_conflicts_and_overlaps(group)
+    while plan.has_open_work():
+        events = collect_execution_events(plan)
+        update_states_from_verified_events(plan, events)
+        detect_stale_context(plan)
+        detect_resource_pressure(plan)
+        detect_conflicts_and_overlaps(plan)
 
         if task_or_dependency_changed(events):
             affected = compute_affected_work_items(events, work_graph)
             invalidate_only_stale_derivatives(affected)
-            update_graph_and_group_version(group, events)
+            update_graph_and_plan_version(group, events)
 
         if executor_failed_or_unavailable(events):
             freeze_affected_assignments()
             preserve_partial_outputs()
             recover_or_reassign_with_new_version()
 
-        if group_change_is_justified(events):
+        if execution_set_change_is_justified(events):
             plan = produce_change_plan_with_impact_analysis()
             require_policy_check(plan)
             apply_change_atomically(plan)
-            persist_event("GROUP_MEMBERSHIP_CHANGED", plan)
+            persist_event("EXECUTION_SET_CHANGED", plan)
 
-        for result in newly_submitted_results(group):
+        for result in newly_submitted_results(plan):
             mark_state(result, "VALIDATING")
             verdict = validate_against_contract(result)
             if verdict.pass:
@@ -387,11 +390,11 @@ function manage_group(task, executor_registry, policy, budget):
                 mark_state(result, "REJECTED")
                 preserve_feedback_and_provenance(result)
 
-    integration = integrate_accepted_results(group)
+    integration = integrate_accepted_results(plan)
     verify_global_invariants(integration)
-    report = create_final_report(group, integration)
+    report = create_final_report(plan, integration)
     persist(report)
-    close_group_only_if_no_untracked_work(group)
+    close_plan_only_if_no_untracked_work(group)
     return report
 ```
 
