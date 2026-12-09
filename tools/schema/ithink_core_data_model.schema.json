@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://ithink.local/schema/ithink_core_data_model.schema.json",
   "title": "IThink core data model",
-  "description": "Machine-readable form of docs/architecture/01_CORE_DATA_MODEL.md v0.1. This schema adds a verifiable representation of the entities; it does not replace or simplify the normative document. When the two disagree, 01_CORE_DATA_MODEL.md wins.",
+  "description": "Machine-readable form of docs/architecture/01_CORE_DATA_MODEL.md v0.1. Represents knowledge records and relations used by one unified IThink cognitive identity; it is not a model of independent internal agents or separate skill memories. This schema adds a verifiable representation of entities; it does not replace or simplify the normative document. When the two disagree, 01_CORE_DATA_MODEL.md wins. Runtime identity, skill invocation and shared-state contracts are specified in docs/architecture/00_UNIFIED_MIND_ARCHITECTURE_CONSTITUTION.md and AL-AR04-073.",
   "version": "0.1",
   "type": "object",
   "$defs": {
