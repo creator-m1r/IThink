@@ -15,6 +15,10 @@
 | [03_RESEARCH_AND_VALIDATION.md](03_RESEARCH_AND_VALIDATION.md) | Программа исследований, испытаний и научной проверки |
 | [04_UNIFIED_SEQUENTIAL_PATH.md](04_UNIFIED_SEQUENTIAL_PATH.md) | **Единый последовательный путь** — циклы «исследование → перенос в спецификацию → ручная проверка → фиксация» |
 
+Нормативная архитектура:
+- [Конституция единого разума](../architecture/00_UNIFIED_MIND_ARCHITECTURE_CONSTITUTION.md) — единая идентичность, цели, рабочее состояние, память и навыки.
+- [Аудит согласованности](../experiments/16_REPOSITORY_UNIFIED_MIND_CONSISTENCY_AUDIT.md) — статус миграции и следующие проверки.
+
 Связанные разделы:
 - [docs/sources/](../sources/) — система учёта источников, уровней уверенности и научных оснований
 - [docs/architecture/](../architecture/) — текущая архитектурная спецификация
