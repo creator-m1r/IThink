@@ -3,10 +3,10 @@
 **Версия:** 1.0  
 **Статус:** архитектурная спецификация алгоритмов-кандидатов; реализация и предметная валидация не заявляются.  
 **Дата:** 2026-12-06  
-**Назначение:** расширить 00T и 00T-1 процедурами поиска скрытых причинных структур, динамических зависимостей, переноса закономерностей, независимой коллективной проверки, синтеза свидетельств и контролируемого обновления модели мира.  
+**Назначение:** расширить 00T и 00T-1 процедурами поиска скрытых причинных структур, динамических зависимостей, переноса закономерностей, независимой внешней проверки, синтеза свидетельств и контролируемого обновления модели мира.  
 **Идентификаторы:** 00T-A53–A70. Предшествующие A01–A52 сохраняются.  
 **Нормативное правило:** `ITHINK_NO_SIMPLIFICATION = TRUE`. Документ добавляет новые процедуры и не заменяет, не сокращает и не переписывает предыдущие тома.  
-**Связи:** [00T — базовая исследовательская спецификация](00T_SCIENTIFIC_RESEARCH_EXPERIMENTATION_AND_KNOWLEDGE_DISCOVERY.md), [00T-1 — самостоятельное обнаружение закономерностей](00T_DISCOVERY_OF_NOVEL_KNOWLEDGE_PATTERNS_AND_THEORIES.md), [00I — логическое и причинное рассуждение](00I_LOGICAL_AND_CAUSAL_REASONING_EVIDENCE.md), [00AG — причинная модель мира](00AG_CAUSAL_WORLD_MODEL_PHYSICAL_LAWS_SPATIOTEMPORAL_REPRESENTATIONS_AND_REALITY_DYNAMICS.md), [00AR — единая карта интерфейсов](00AR_UNIFIED_INTERFACE_MAP_AND_FUNCTIONAL_SYSTEM_INTERACTION.md), [00AP — машинное самообучение](00AP_MACHINE_SELF_LEARNING_CONTINUAL_ADAPTATION_AND_SAFE_MODEL_UPDATING.md), [00AP-1 — обучение на опыте и других агентах](00AP_EXPERIENCE_DRIVEN_AND_MULTI_AGENT_LEARNING.md), [AGENTS.md](../../AGENTS.md).
+**Связи:** [00T — базовая исследовательская спецификация](00T_SCIENTIFIC_RESEARCH_EXPERIMENTATION_AND_KNOWLEDGE_DISCOVERY.md), [00T-1 — самостоятельное обнаружение закономерностей](00T_DISCOVERY_OF_NOVEL_KNOWLEDGE_PATTERNS_AND_THEORIES.md), [00I — логическое и причинное рассуждение](00I_LOGICAL_AND_CAUSAL_REASONING_EVIDENCE.md), [00AG — причинная модель мира](00AG_CAUSAL_WORLD_MODEL_PHYSICAL_LAWS_SPATIOTEMPORAL_REPRESENTATIONS_AND_REALITY_DYNAMICS.md), [00AR — единая карта интерфейсов](00AR_UNIFIED_INTERFACE_MAP_AND_FUNCTIONAL_SYSTEM_INTERACTION.md), [00AP — машинное самообучение](00AP_MACHINE_SELF_LEARNING_CONTINUAL_ADAPTATION_AND_SAFE_MODEL_UPDATING.md), [00AP-1 — архивный материал об обучении на опыте и внешних результатах](00AP_EXPERIENCE_DRIVEN_AND_MULTI_AGENT_LEARNING.md), [AGENTS.md](../../AGENTS.md).
 
 ---
 
