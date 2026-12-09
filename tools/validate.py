@@ -29,7 +29,8 @@ Exit codes: 0 = clean (or warnings only), 1 = errors found.
 Known limits
 ------------
 * It checks presence and shape, not semantic correctness of a step.
-* It does not semantically validate the unified cognitive identity, shared Working State, or single Long-Term Memory contracts; see docs/architecture/00_UNIFIED_MIND_ARCHITECTURE_CONSTITUTION.md and docs/experiments/16_REPOSITORY_UNIFIED_MIND_CONSISTENCY_AUDIT.md.\n* It cannot detect a procedure that is formally complete but practically useless.
+* It does not semantically validate the unified cognitive identity, shared Working State, or single Long-Term Memory contracts; see docs/architecture/00_UNIFIED_MIND_ARCHITECTURE_CONSTITUTION.md and docs/experiments/16_REPOSITORY_UNIFIED_MIND_CONSISTENCY_AUDIT.md.
+* It cannot detect a procedure that is formally complete but practically useless.
   That is what docs/experiments/01_VALIDATION_PROTOCOL.md is for.
 """
 
@@ -67,7 +68,9 @@ ALGO_HEADING = re.compile(
 
 # Any "**Label:**" or "### N. Label" line becomes a field label.
 FIELD_LABEL = re.compile(
-    r"(?:\*\*([^*\n]{2,70}?):\*\*)|(?:^#{2,4}\s*(?:\d+\.\s*)?([^\n#]{2,90}?)\s*$)",
+    r"(?:\*\*([^*
+]{2,70}?):\*\*)|(?:^#{2,4}\s*(?:\d+\.\s*)?([^
+#]{2,90}?)\s*$)",
     re.MULTILINE,
 )
 
@@ -219,7 +222,8 @@ class Validator:
             for aid, start, body in self.split_passports(lines):
                 labels = {
                     (a or b).strip().lower()
-                    for a, b in FIELD_LABEL.findall("\n".join(body))
+                    for a, b in FIELD_LABEL.findall("
+".join(body))
                     if (a or b)
                 }
                 missing = tuple(
@@ -246,7 +250,8 @@ class Validator:
             affected: list[str] = []
             fields_hit: set[str] = set()
             for aid, start, body in self.split_passports(lines):
-                text = "\n".join(body)
+                text = "
+".join(body)
                 hit = False
                 for field in STEP_FIELDS:
                     pattern = re.compile(
@@ -419,7 +424,8 @@ class Validator:
         for path in self.files:
             if path.parent.name != "architecture":
                 continue
-            head = "\n".join(self.read(path)[:20])
+            head = "
+".join(self.read(path)[:20])
             has_version = "**Версия" in head or re.search(r"верси[яи]\s*:?\s*\d", head, re.I)
             has_status = "**Статус" in head or re.search(r"статус\s*:", head, re.I)
             missing = []
@@ -652,7 +658,8 @@ class Validator:
     def check_maturity_declared(self) -> None:
         """W5: standard 02 5 requires an explicit maturity level."""
         for path in self.passport_files:
-            text = "\n".join(self.read(path)[:30]).lower()
+            text = "
+".join(self.read(path)[:30]).lower()
             if "независимые исполнения" not in text and "зрелост" not in text:
                 self.add("warning", "W5", path, 1,
                          "passport set does not declare a maturity level "
@@ -711,7 +718,8 @@ def report_human(findings: list[Finding]) -> None:
     }
 
     print(f"IThink structural validation — {len(groups['ERROR'])} error(s), "
-          f"{len(groups['WARNING'])} warning(s), {len(groups['NOTE'])} note(s)\n")
+          f"{len(groups['WARNING'])} warning(s), {len(groups['NOTE'])} note(s)
+")
     for level, group in groups.items():
         if not group:
             continue
@@ -761,7 +769,9 @@ def apply_prefix_fix(plan: list[tuple[Path, int, str, str]]) -> None:
     for path, edits in by_file.items():
         lines = path.read_text(encoding="utf-8").splitlines(keepends=True)
         for line_no, new in edits.items():
-            ending = "\n" if lines[line_no - 1].endswith("\n") else ""
+            ending = "
+" if lines[line_no - 1].endswith("
+") else ""
             lines[line_no - 1] = new + ending
         path.write_text("".join(lines), encoding="utf-8")
 
@@ -782,7 +792,8 @@ def main() -> int:
     if args.fix:
         plan = plan_prefix_fix(v)
         files = {p for p, *_ in plan}
-        print(f"ID-prefix repair plan: {len(plan)} heading(s) in {len(files)} file(s)\n")
+        print(f"ID-prefix repair plan: {len(plan)} heading(s) in {len(files)} file(s)
+")
         for path, line_no, old, new in plan[:20]:
             print(f"{path.relative_to(ROOT)}:{line_no}")
             print(f"   - {old.strip()}")
@@ -791,9 +802,11 @@ def main() -> int:
             print(f"... and {len(plan) - 20} more")
         if args.apply:
             apply_prefix_fix(plan)
-            print(f"\nApplied {len(plan)} repair(s). Re-run without --fix to verify.")
+            print(f"
+Applied {len(plan)} repair(s). Re-run without --fix to verify.")
         else:
-            print("\nDry run. Pass --fix --apply to write.")
+            print("
+Dry run. Pass --fix --apply to write.")
         return 0
 
     errors = sum(1 for f in v.findings if f.level == "error")
