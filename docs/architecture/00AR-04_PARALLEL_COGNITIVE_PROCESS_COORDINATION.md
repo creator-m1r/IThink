@@ -336,7 +336,7 @@ function manage_group(task, executor_registry, policy, budget):
 
         candidates.append(select_with_documented_objective(eligible, role))
 
-    group = create_execution_plan_snapshot(
+    plan = create_execution_plan_snapshot(
         task_version=task.version,
         context_version=task.context_version,
         graph=work_graph,
@@ -345,7 +345,7 @@ function manage_group(task, executor_registry, policy, budget):
         policy=policy,
         budget=budget
     )
-    persist(group)
+    persist(plan)
 
     for work_item in topologically_ready_items(work_graph):
         executor = assign_owner(work_item, candidates)
