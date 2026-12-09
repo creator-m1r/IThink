@@ -2,7 +2,7 @@
 
 **ID:** AL-AR04-044 · **Версия:** 1.0 · **Дата:** 2026-12-07 · **Статус:** L1 — инженерная спецификация
 **Предыдущий этап:** AL-AR04-043 · **Семейство:** AR-04
-**Нормативные правила:** `ITHINK_NO_SIMPLIFICATION = TRUE`; [AGENTS.md](../../../AGENTS.md); [стандарт алгоритмов](../../02_ALGORITHM_SPECIFICATION.md).
+**Нормативные правила:** `ITHINK_NO_SIMPLIFICATION = TRUE`; [AGENTS.md](../../AGENTS.md); [стандарт алгоритмов](02_ALGORITHM_SPECIFICATION.md).
 
 ## Архитектурное резюме
 
