@@ -1,7 +1,9 @@
 # AL-AR04-103 — Unified Communication, Language Grounding, Shared Reference & Meaning Negotiation Governance
 
 **Document class:** AL-AR04 / substrate-independent cognitive algorithm specification  
-**Status:** Research-to-engineering specification; hypotheses and implementation contracts are explicitly separated.  
+**Версия (Version):** 1.0  
+**Статус (Status):** Research-to-engineering specification; hypotheses and implementation contracts are explicitly separated.  
+**История версии:** 1.0 — исходная спецификация; заголовок приведён к требованию валидатора о наличии версии и статуса, содержание не изменено.  
 **Predecessors:** AL-AR04-097 (evidence integration), AL-AR04-098 (concept formation), AL-AR04-099 (analogical mapping), AL-AR04-100 (causal explanation and counterfactuals), AL-AR04-101 (causal planning and action selection), AL-AR04-102 (social cognition and joint coordination).  
 **Next:** AL-AR04-104 — Teaching, Explanation, Instruction Following & Knowledge Transmission Governance.
 
