@@ -1,73 +1,47 @@
 # Научные якоря: от мозга и познания к переносимым алгоритмам
 
-**Версия:** 0.2  
-**Дата обновления:** 2026-12-10  
-**Назначение:** функциональные зёрна научных рамок → алгоритмы IThink (бумага / ЭВМ).
+**Версия:** 0.3  
+**Дата обновления:** 2026-12-10
 
 ---
 
-## 1. Hierarchical Predictive Processing / Predictive Coding
+## 1. Predictive Processing / Predictive Coding
+→ `11_PREDICTIVE_LOOP` · полезность B · био-идентичность C/D
 
-**Зерно:** иерархия моделей; предсказания сверху вниз; ошибки снизу вверх; обновление.
-
-**В IThink:** `11_PREDICTIVE_LOOP.md`  
-**Уровень полезности процедуры:** кандидат B · **био-идентичность:** C/D
-
----
-
-## 2. Global Neuronal Workspace / Global Workspace
-
-**Зерно:** модули + отбор + усиление + broadcast глобальной доступности.
-
-**В IThink:** `12_WORKSPACE_BROADCAST.md`  
-**Уровень:** B (фокус/выдача) · C/D (нейронный ignition)
-
----
+## 2. Global Neuronal Workspace
+→ `12_WORKSPACE_BROADCAST` · B / C-D
 
 ## 3. Cognitive architectures (ACT-R, Soar, Common Model)
+→ `10`, `13`, `15`, `18` · B
 
-**Зерно:** задачно-независимые модули, WM, declarative/procedural, decision cycle.
+## 4. Basal ganglia–inspired selection (функционально)
+→ `13` Go/NoGo, RPE, explore–exploit · B эвристика
 
-**В IThink:** MVP, `10_COGNITIVE_PRIMITIVES`, `13_MODULAR_ROUTING...`  
-**Уровень:** B
-
----
-
-## 4. Basal ganglia–inspired action selection (функционально)
-
-**Зерно:** конкурентный отбор действий; Go/NoGo оценки; сигнал «лучше/хуже ожидаемого» (RPE); explore–exploit при неопределённости.
-
-**В IThink:** `13_MODULAR_ROUTING_AND_ACTION_SELECTION.md`  
-**Переносим:** алгоритм выбора и обновления политики.  
-**Не переносим:** обязательную схему D1/D2 и точную динамику DA.  
-**Уровень:** B как инженерная эвристика · C/D как био-копия
-
----
-
-## 5. Complementary Learning Systems (McClelland, McNaughton, O’Reilly)
-
-**Зерно:** быстрый эпизодический след + медленная интеграция структуры; interleaved обучение, чтобы не разрушать старое знание.
-
-**В IThink:** `14_COMPLEMENTARY_MEMORY_AND_LEARNING.md`  
-**Уровень:** B для разделения режимов памяти · C/D для буквальной анатомии
-
----
+## 5. Complementary Learning Systems
+→ `14` episodic / structured · B
 
 ## 6. Comparative WM / attention
+→ `09`, `16` · B для лимитов и отбора
 
-**Зерно:** сходные функциональные ограничения отбора и удержания у разных видов.
+## 7. Value, RPE, preferred outcomes; somatic markers (функционально)
+→ `17_VALUE_AND_PREFERENCE` · B для явных P · C+ для «меток»
 
-**В IThink:** `09_WORKING_MEMORY_AND_COGNITIVE_LOAD.md`  
-**Уровень:** B для substrate-independent лимитов
+## 8. Hierarchical goals / options (HRL + goal stack)
+→ `18_HIERARCHICAL_GOALS_AND_OPTIONS` · B
+
+## 9. Theory of Mind / social prediction (функционально)
+→ `19_OTHER_MODEL_TOM` · B для perspective split и false belief representation · C для видовых параллелей
+
+## 10. Metacognition (monitoring & control)
+→ `20_SELF_MODEL_AND_METACOGNITION` · B для audit/control цикла · C/D для нейронных коррелятов
 
 ---
 
-## 7. Правило цитирования
+## Правило цитирования
 
-1. Функциональное зерно.  
-2. Шаг рецепта.  
-3. Статус (ориентир / гипотеза / подтверждённая полезность).  
-4. Не писать «мозг = этот numbered list».
+1. Функциональное зерно  
+2. Шаг рецепта  
+3. Статус уверенности  
+4. Не «мозг = numbered list»
 
-См. `docs/architecture/00BA_FUNCTIONAL_UNIFIED_BRAIN_ALGORITHMS.md`  
-`docs/sources/00_EVIDENCE_LEVELS_AND_CONFIDENCE.md`
+См. `docs/architecture/00BA_FUNCTIONAL_UNIFIED_BRAIN_ALGORITHMS.md`
