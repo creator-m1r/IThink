@@ -1,7 +1,8 @@
 # AL-AR04-106 — Unified Attention Allocation, Task Arbitration, Working-Memory Scheduling & Cognitive Resource Governance
 
 **Document class:** AL-AR04 / substrate-independent cognitive algorithm specification  
-**Status:** Research-to-engineering specification. Empirical observations, theoretical interpretations, engineering hypotheses, and implementation decisions are explicitly separated.  
+**Версия (Version):** 1.0  
+**Статус (Status):** Research-to-engineering specification. Empirical observations, theoretical interpretations, engineering hypotheses, and implementation decisions are explicitly separated.  
 **Cognitive ownership:** One IThink cognitive identity, one global goal hierarchy, one versioned Working State, one logical Long-Term Memory, one world model, and one executive-control authority. Internal functions and concurrent executions are not independent minds.  
 **Predecessors:** AL-AR04-097 (evidence integration and belief revision), AL-AR04-098 (concept formation and abstraction), AL-AR04-099 (analogical mapping and structural transfer), AL-AR04-100 (causal explanation and counterfactual modeling), AL-AR04-101 (causal planning and action selection), AL-AR04-102 (social cognition and joint coordination), AL-AR04-103 (communication and shared meaning), AL-AR04-104 (teaching and knowledge transmission), AL-AR04-105 (metacognition and confidence calibration).  
 **Normative architecture:** [Unified Mind Architecture Constitution](00_UNIFIED_MIND_ARCHITECTURE_CONSTITUTION.md).  
