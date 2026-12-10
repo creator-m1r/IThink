@@ -4,7 +4,7 @@
 **Версия (Version):** 1.0  
 **Статус (Status):** Research-to-engineering specification. Empirical observations, theoretical interpretations, and engineering hypotheses are explicitly separated.  
 **Predecessors:** AL-AR04-097 (evidence integration and belief revision), AL-AR04-098 (concept formation and abstraction), AL-AR04-099 (analogical mapping and structural transfer), AL-AR04-100 (causal explanation and counterfactual modeling), AL-AR04-101 (causal planning and action selection), AL-AR04-102 (social cognition and joint coordination), AL-AR04-103 (communication and shared meaning), AL-AR04-104 (teaching, instruction following, and knowledge transmission).  
-**Next:** AL-AR04-106 — Unified Open-Ended Inquiry, Theory Competition & Discovery Governance. The previously proposed attention-allocation specification is reserved as AL-AR04-109.
+**Next:** AL-AR04-106 — Unified Open-Ended Inquiry, Theory Competition & Discovery Governance. The previously proposed attention-allocation specification is reserved as AL-AR04-109. *Correction (2026-12-10): the attention-allocation specification was received as AL-AR04-106, collided with inquiry, and was renumbered to AL-AR04-111; AL-AR04-109 is the attention-economy specification. The reservation statement above is retained as the historical record of the earlier decision.*
 
 ---
 

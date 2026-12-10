@@ -1,4 +1,4 @@
-# AL-AR04-106 — Unified Attention Allocation, Task Arbitration, Working-Memory Scheduling & Cognitive Resource Governance
+# AL-AR04-111 — Unified Attention Allocation, Task Arbitration, Working-Memory Scheduling & Cognitive Resource Governance
 
 **Document class:** AL-AR04 / substrate-independent cognitive algorithm specification  
 **Версия (Version):** 1.0  
@@ -7,7 +7,8 @@
 **Predecessors:** AL-AR04-097 (evidence integration and belief revision), AL-AR04-098 (concept formation and abstraction), AL-AR04-099 (analogical mapping and structural transfer), AL-AR04-100 (causal explanation and counterfactual modeling), AL-AR04-101 (causal planning and action selection), AL-AR04-102 (social cognition and joint coordination), AL-AR04-103 (communication and shared meaning), AL-AR04-104 (teaching and knowledge transmission), AL-AR04-105 (metacognition and confidence calibration).  
 **Normative architecture:** [Unified Mind Architecture Constitution](00_UNIFIED_MIND_ARCHITECTURE_CONSTITUTION.md).  
 **Mandatory project rule:** [AGENTS.md — ITHINK_NO_SIMPLIFICATION = TRUE](../../AGENTS.md).  
-**Next:** AL-AR04-107 — proposed: Unified Cognitive State Representation, Situation Awareness, State Estimation & World-Model Synchronization Governance.
+**Next:** AL-AR04-113 — proposed: Unified Cognitive State Representation, Situation Awareness, State Estimation & World-Model Synchronization Governance. (AL-AR04-112 is declared by AL-AR04-110; AL-AR04-111 was assigned to this document during the 2026-12-10 collision resolution, so 113 is the next free number.)
+**Renumbering note (2026-12-10):** this document was received as AL-AR04-106 and collided with AL-AR04-106 (open-ended inquiry). The owner decided to keep 106 for inquiry and assign 111 here. Only identifiers were rewritten (`AL-AR04-106`→`AL-AR04-111`, `AL106-Axx`→`AL111-Axx`) plus this note and the Next pointer; no procedure, step, invariant, test or evidence level was removed or reworded.
 
 ---
 
@@ -216,7 +217,7 @@ Allowed values include `EXTERNAL_SENSORY`, `INTERNAL_MEMORY`, `INTERNAL_THOUGHT`
 
 ---
 
-## 6. Algorithm AL106-A01 — Candidate generation and event qualification
+## 6. Algorithm AL111-A01 — Candidate generation and event qualification
 
 **Purpose:** Convert incoming events and internally generated requests into traceable attention candidates without equating every input with a task.
 
@@ -242,7 +243,7 @@ Allowed values include `EXTERNAL_SENSORY`, `INTERNAL_MEMORY`, `INTERNAL_THOUGHT`
 
 ---
 
-## 7. Algorithm AL106-A02 — Goal-conditioned relevance estimation
+## 7. Algorithm AL111-A02 — Goal-conditioned relevance estimation
 
 **Purpose:** Estimate how a candidate relates to the current goal hierarchy without confusing semantic association with operational relevance.
 
@@ -261,7 +262,7 @@ Allowed values include `EXTERNAL_SENSORY`, `INTERNAL_MEMORY`, `INTERNAL_THOUGHT`
 
 ---
 
-## 8. Algorithm AL106-A03 — Exogenous capture detection and endogenous orienting
+## 8. Algorithm AL111-A03 — Exogenous capture detection and endogenous orienting
 
 **Purpose:** Distinguish externally triggered attentional shifts from goal-directed selection.
 
@@ -280,7 +281,7 @@ Allowed values include `EXTERNAL_SENSORY`, `INTERNAL_MEMORY`, `INTERNAL_THOUGHT`
 
 ---
 
-## 9. Algorithm AL106-A04 — Priority arbitration under competing demands
+## 9. Algorithm AL111-A04 — Priority arbitration under competing demands
 
 **Purpose:** Select a next operation using explicit constraints and inspectable priorities.
 
@@ -304,7 +305,7 @@ Allowed values include `EXTERNAL_SENSORY`, `INTERNAL_MEMORY`, `INTERNAL_THOUGHT`
 
 ---
 
-## 10. Algorithm AL106-A05 — Safety-critical interruption arbitration
+## 10. Algorithm AL111-A05 — Safety-critical interruption arbitration
 
 1. Receive an interruption request and identify its source.
 2. Validate source integrity and authority; an untrusted message cannot declare itself an emergency.
@@ -321,7 +322,7 @@ Allowed values include `EXTERNAL_SENSORY`, `INTERNAL_MEMORY`, `INTERNAL_THOUGHT`
 
 ---
 
-## 11. Algorithm AL106-A06 — Sustained attention and vigilance scheduling
+## 11. Algorithm AL111-A06 — Sustained attention and vigilance scheduling
 
 1. Define the monitored signal, target class, event rate, response requirement, and acceptable miss/false-alarm rates.
 2. Record task duration, elapsed time, sampling intervals, and environmental conditions.
@@ -338,7 +339,7 @@ Allowed values include `EXTERNAL_SENSORY`, `INTERNAL_MEMORY`, `INTERNAL_THOUGHT`
 
 ---
 
-## 12. Algorithm AL106-A07 — Selective filtering and distractor control
+## 12. Algorithm AL111-A07 — Selective filtering and distractor control
 
 1. Identify the target features and the distractor classes from the current task contract.
 2. Estimate target–distractor similarity and likely interference.
@@ -355,7 +356,7 @@ Allowed values include `EXTERNAL_SENSORY`, `INTERNAL_MEMORY`, `INTERNAL_THOUGHT`
 
 ---
 
-## 13. Algorithm AL106-A08 — Working-memory admission and encoding
+## 13. Algorithm AL111-A08 — Working-memory admission and encoding
 
 1. Receive a selected candidate and its source/provenance record.
 2. Check whether the active task requires temporary retention, transformation, comparison, or later use.
@@ -372,7 +373,7 @@ Allowed values include `EXTERNAL_SENSORY`, `INTERNAL_MEMORY`, `INTERNAL_THOUGHT`
 
 ---
 
-## 14. Algorithm AL106-A09 — Active maintenance and refresh
+## 14. Algorithm AL111-A09 — Active maintenance and refresh
 
 1. Identify items required by the active task's next operations.
 2. Determine which items need active availability and which can be retrieved on demand.
@@ -389,7 +390,7 @@ Allowed values include `EXTERNAL_SENSORY`, `INTERNAL_MEMORY`, `INTERNAL_THOUGHT`
 
 ---
 
-## 15. Algorithm AL106-A10 — Working-memory update and selective gating
+## 15. Algorithm AL111-A10 — Working-memory update and selective gating
 
 1. Receive a candidate update with task ID, state version, evidence, and proposed target representation.
 2. Verify that the target item still exists and that the update refers to the current version.
@@ -406,7 +407,7 @@ Allowed values include `EXTERNAL_SENSORY`, `INTERNAL_MEMORY`, `INTERNAL_THOUGHT`
 
 ---
 
-## 16. Algorithm AL106-A11 — Interference detection and resolution
+## 16. Algorithm AL111-A11 — Interference detection and resolution
 
 1. Detect competing items, task sets, cues, or memories that may activate incompatible responses.
 2. Identify whether the conflict is representational, semantic, temporal, goal-related, response-related, or resource-related.
@@ -423,7 +424,7 @@ Allowed values include `EXTERNAL_SENSORY`, `INTERNAL_MEMORY`, `INTERNAL_THOUGHT`
 
 ---
 
-## 17. Algorithm AL106-A12 — Task-set installation and goal shielding
+## 17. Algorithm AL111-A12 — Task-set installation and goal shielding
 
 1. Load the task contract and verify its version, authority, goal links, and completion criteria.
 2. Extract the active rule, target definition, response mapping, allowed tools, constraints, and stop conditions.
@@ -440,7 +441,7 @@ Allowed values include `EXTERNAL_SENSORY`, `INTERNAL_MEMORY`, `INTERNAL_THOUGHT`
 
 ---
 
-## 18. Algorithm AL106-A13 — Task-switch detection and preparation
+## 18. Algorithm AL111-A13 — Task-switch detection and preparation
 
 1. Detect a possible switch trigger: goal change, rule change, deadline, new evidence, safety event, task completion, or authorized request.
 2. Verify that the trigger is relevant and not merely a repeated distractor.
@@ -457,7 +458,7 @@ Allowed values include `EXTERNAL_SENSORY`, `INTERNAL_MEMORY`, `INTERNAL_THOUGHT`
 
 ---
 
-## 19. Algorithm AL106-A14 — Task suspension and interruption capture
+## 19. Algorithm AL111-A14 — Task suspension and interruption capture
 
 1. Receive a valid interruption decision.
 2. Identify the last consistent checkpoint and all in-flight operations.
@@ -474,7 +475,7 @@ Allowed values include `EXTERNAL_SENSORY`, `INTERNAL_MEMORY`, `INTERNAL_THOUGHT`
 
 ---
 
-## 20. Algorithm AL106-A15 — Task resumption and context reconstruction
+## 20. Algorithm AL111-A15 — Task resumption and context reconstruction
 
 1. Receive a resumption request and retrieve the exact suspension record.
 2. Verify task identity, checkpoint integrity, state version, and authority.
@@ -493,7 +494,7 @@ Allowed values include `EXTERNAL_SENSORY`, `INTERNAL_MEMORY`, `INTERNAL_THOUGHT`
 
 ---
 
-## 21. Algorithm AL106-A16 — Multi-task scheduling and concurrency admission
+## 21. Algorithm AL111-A16 — Multi-task scheduling and concurrency admission
 
 1. Collect ready tasks and their dependency graphs.
 2. Separate independent tasks from tasks sharing mutable state, tools, resources, or safety constraints.
@@ -510,7 +511,7 @@ Allowed values include `EXTERNAL_SENSORY`, `INTERNAL_MEMORY`, `INTERNAL_THOUGHT`
 
 ---
 
-## 22. Algorithm AL106-A17 — Resource budgeting and adaptive effort
+## 22. Algorithm AL111-A17 — Resource budgeting and adaptive effort
 
 1. Define the resource dimensions relevant to the task.
 2. Measure current availability and uncertainty for each dimension.
@@ -527,7 +528,7 @@ Allowed values include `EXTERNAL_SENSORY`, `INTERNAL_MEMORY`, `INTERNAL_THOUGHT`
 
 ---
 
-## 23. Algorithm AL106-A18 — Internal attention and memory/thought selection
+## 23. Algorithm AL111-A18 — Internal attention and memory/thought selection
 
 1. Register an internal candidate with its generating process and source context.
 2. Identify whether the candidate is a retrieved memory, spontaneous thought, planned simulation, prediction error, or self-monitoring signal.
@@ -544,7 +545,7 @@ Allowed values include `EXTERNAL_SENSORY`, `INTERNAL_MEMORY`, `INTERNAL_THOUGHT`
 
 ---
 
-## 24. Algorithm AL106-A19 — Attention under uncertainty and information seeking
+## 24. Algorithm AL111-A19 — Attention under uncertainty and information seeking
 
 1. Identify which uncertainty affects the current choice, task state, or safety.
 2. Determine whether the uncertainty is epistemic, measurement-related, model-related, or irreducible under current conditions.
@@ -561,7 +562,7 @@ Allowed values include `EXTERNAL_SENSORY`, `INTERNAL_MEMORY`, `INTERNAL_THOUGHT`
 
 ---
 
-## 25. Algorithm AL106-A20 — Arousal, effort, and state-dependent performance estimation
+## 25. Algorithm AL111-A20 — Arousal, effort, and state-dependent performance estimation
 
 1. Collect permitted indicators of readiness and performance state.
 2. Distinguish direct measurements from behavioral proxies and self-reports.
@@ -578,7 +579,7 @@ Allowed values include `EXTERNAL_SENSORY`, `INTERNAL_MEMORY`, `INTERNAL_THOUGHT`
 
 ---
 
-## 26. Algorithm AL106-A21 — Social and joint attention coordination
+## 26. Algorithm AL111-A21 — Social and joint attention coordination
 
 1. Identify whether a signal is an intentional cue, gaze direction, gesture, shared object reference, instruction, or incidental movement.
 2. Estimate the referent and the other participant's likely attention target without assuming access to their private state.
@@ -595,7 +596,7 @@ Allowed values include `EXTERNAL_SENSORY`, `INTERNAL_MEMORY`, `INTERNAL_THOUGHT`
 
 ---
 
-## 27. Algorithm AL106-A22 — Fatigue, sleep, and recovery-aware scheduling
+## 27. Algorithm AL111-A22 — Fatigue, sleep, and recovery-aware scheduling
 
 1. Determine whether the task depends on sustained monitoring, rapid response, precise memory, or high-consequence judgment.
 2. Collect only authorized and relevant sleep, time-on-task, break, and performance information.
@@ -612,7 +613,7 @@ Allowed values include `EXTERNAL_SENSORY`, `INTERNAL_MEMORY`, `INTERNAL_THOUGHT`
 
 ---
 
-## 28. Algorithm AL106-A23 — Cross-substrate implementation and conformance
+## 28. Algorithm AL111-A23 — Cross-substrate implementation and conformance
 
 1. Define the target behavior and task contract independently of implementation.
 2. Identify the substrate: human procedure, animal experimental paradigm, CPU program, distributed runtime, robot, or hybrid system.
@@ -629,7 +630,7 @@ Allowed values include `EXTERNAL_SENSORY`, `INTERNAL_MEMORY`, `INTERNAL_THOUGHT`
 
 ---
 
-## 29. Algorithm AL106-A24 — Close attention episode and update control policy
+## 29. Algorithm AL111-A24 — Close attention episode and update control policy
 
 1. Identify the episode boundary: task completion, explicit switch, stable disengagement, or controlled stop.
 2. Collect the candidate set, selected targets, task-set transitions, working-memory updates, resource snapshots, and outcomes.
@@ -1315,7 +1316,7 @@ The bibliography records sources used to ground the functional decomposition. Cl
 
 ## 42. Completion criteria and next research step
 
-AL-AR04-106 is complete as a research-to-engineering specification only when:
+AL-AR04-111 is complete as a research-to-engineering specification only when:
 - all 24 algorithms have executable-level inputs, state transitions, outputs, and failure branches;
 - all 22 schemas have stable semantics and versioning rules;
 - all 35 invariants are represented in implementation tests or explicitly marked not yet implemented;
