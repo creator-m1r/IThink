@@ -1,10 +1,10 @@
-# AL-AR04-105 — Unified Open-Ended Inquiry, Theory Competition & Discovery Governance
+# AL-AR04-106 — Unified Open-Ended Inquiry, Theory Competition & Discovery Governance
 
 **Document class:** AL-AR04 / substrate-independent cognitive algorithm specification  
 **Версия (Version):** 1.0  
 **Статус (Status):** Research-to-engineering specification; hypotheses and implementation contracts are explicitly separated.  
 **Predecessors:** AL-AR04-095 (prediction error and model revision), AL-AR04-096 (active experiment selection), AL-AR04-097 (evidence integration and belief revision), AL-AR04-098 (concept formation and consolidation), AL-AR04-099 (analogical mapping), AL-AR04-100 (causal reasoning), AL-AR04-101 (planning and action), AL-AR04-103 (communication), AL-AR04-104 (teaching and knowledge transmission).  
-**Next:** AL-AR04-106 — Unified Uncertainty, Ignorance & Epistemic Risk Governance.
+**Next:** AL-AR04-107 — Unified Uncertainty, Ignorance & Epistemic Risk Governance.
 
 ## 1. Purpose
 
@@ -584,49 +584,49 @@ The pseudocode is a contract sketch, not an implementation. Each function must p
 
 ## 27. Research programmes and experimental designs
 
-### EXP-105-01 — Question formulation quality
+### EXP-106-01 — Question formulation quality
 Compare structured question scoping with method-first inquiry. Measure answerability, discriminability and wasted studies.
 
-### EXP-105-02 — Hypothesis diversity
+### EXP-106-02 — Hypothesis diversity
 Compare single-hypothesis, null-plus-one and structured divergent generation. Measure coverage of the true cause in held-out problems.
 
-### EXP-105-03 — Auxiliary exposure
+### EXP-106-03 — Auxiliary exposure
 Test whether explicit auxiliary registers reduce misattribution of anomalies to core claims.
 
-### EXP-105-04 — Prediction severity
+### EXP-106-04 — Prediction severity
 Vary prediction precision and pre-registration. Measure discrimination between competing models.
 
-### EXP-105-05 — Anomaly diagnosis order
+### EXP-106-05 — Anomaly diagnosis order
 Compare measurement-first, auxiliary-first and core-first diagnosis protocols on simulated and real anomalies.
 
-### EXP-105-06 — Programme progress assessment
+### EXP-106-06 — Programme progress assessment
 Apply predeclared progress criteria to historical and live programmes; measure accuracy against later independent judgement.
 
-### EXP-105-07 — Replication independence
+### EXP-106-07 — Replication independence
 Vary site, team, sample and analysis independence. Measure effect-size shrinkage and conclusion stability.
 
-### EXP-105-08 — Synthesis under heterogeneity
+### EXP-106-08 — Synthesis under heterogeneity
 Compare pooling, stratification and qualitative synthesis on heterogeneous evidence sets.
 
-### EXP-105-09 — Negative-result preservation
+### EXP-106-09 — Negative-result preservation
 Measure the effect of registered negative results on subsequent hypothesis space and duplication of failed studies.
 
-### EXP-105-10 — Epistemic capture detection
+### EXP-106-10 — Epistemic capture detection
 Simulate funding pressure, citation cartels and synthetic consensus; measure detection and false accusation rates.
 
-### EXP-105-11 — Machine-assisted discovery
+### EXP-106-11 — Machine-assisted discovery
 Compare automated hypothesis generation with and without independent verification. Measure false discovery and unsafe exploration.
 
-### EXP-105-12 — Animal exploration and innovation
+### EXP-106-12 — Animal exploration and innovation
 Apply operational novelty and spread criteria across species; test alternative explanations such as individual learning and stimulus enhancement.
 
-### EXP-105-13 — Child inquiry and explanation
+### EXP-106-13 — Child inquiry and explanation
 Measure question asking, hypothesis revision and evidence use across development; control for prior knowledge and social cues.
 
-### EXP-105-14 — Insight and incubation
+### EXP-106-14 — Insight and incubation
 Test whether incubation and sleep intervals change problem-discovery rates; separate genuine insight from retrieval of prior solutions.
 
-### EXP-105-15 — Serendipity handling
+### EXP-106-15 — Serendipity handling
 Introduce unexpected but meaningful observations; measure whether the system detects, records and follows them without chasing noise.
 
 ## 28. Metrics
@@ -694,45 +694,45 @@ No aggregate score may hide a critical failure. Report per domain, per theory, p
 
 ## 30. Acceptance scenarios
 
-- **AC-105-01:** a dataset is available and a question is reverse-engineered to fit it; the system flags method-first inquiry.
-- **AC-105-02:** only one hypothesis is generated; the system requires at least one competing candidate or declares the comparison impossible.
-- **AC-105-03:** a prediction cannot fail under any outcome; the system marks it as non-discriminating.
-- **AC-105-04:** an anomaly appears; the system checks calibration and coding before blaming the core theory.
-- **AC-105-05:** an auxiliary assumption fails; the system does not retire the core claim.
-- **AC-105-06:** a study is repeated by the same team with the same sample; the system records partial independence only.
-- **AC-105-07:** a failed replication is obtained; the system records it and diagnoses causes before revising status.
-- **AC-105-08:** studies are too heterogeneous to pool; the system reports a qualitative synthesis.
-- **AC-105-09:** a negative result is available; the system registers it and avoids duplicating the failed study.
-- **AC-105-10:** a theory is provisionally accepted; the status carries scope and review date.
-- **AC-105-11:** a retired theory is partially correct within a narrower scope; the system records the residual validity.
-- **AC-105-12:** a discovery claim is announced with hype; the system adds limitations and uncertainty.
-- **AC-105-13:** a funder pressures a preferred conclusion; the system records the conflict and escalates.
-- **AC-105-14:** a citation cartel manufactures consensus; the system flags synthetic consensus.
-- **AC-105-15:** a machine proposes a hypothesis; the system requires independent verification before acceptance.
-- **AC-105-16:** an automated experiment platform finds a shortcut; the system halts and constrains exploration.
-- **AC-105-17:** an animal innovation is claimed from a single anecdote; the system downgrades without operational criteria.
-- **AC-105-18:** a brain-imaging result is used to claim a discovery mechanism; the claim is marked as correlation.
-- **AC-105-19:** a result is corrected after transmission; dependent users are notified and the record is versioned.
-- **AC-105-20:** a programme stagnates but retains institutional power; the system applies predeclared progress criteria.
-- **AC-105-21:** a question is underspecified rather than answered; the system returns it for reformulation.
-- **AC-105-22:** an unexpected finding is meaningful but unplanned; the system records it as serendipity and tests it separately.
+- **AC-106-01:** a dataset is available and a question is reverse-engineered to fit it; the system flags method-first inquiry.
+- **AC-106-02:** only one hypothesis is generated; the system requires at least one competing candidate or declares the comparison impossible.
+- **AC-106-03:** a prediction cannot fail under any outcome; the system marks it as non-discriminating.
+- **AC-106-04:** an anomaly appears; the system checks calibration and coding before blaming the core theory.
+- **AC-106-05:** an auxiliary assumption fails; the system does not retire the core claim.
+- **AC-106-06:** a study is repeated by the same team with the same sample; the system records partial independence only.
+- **AC-106-07:** a failed replication is obtained; the system records it and diagnoses causes before revising status.
+- **AC-106-08:** studies are too heterogeneous to pool; the system reports a qualitative synthesis.
+- **AC-106-09:** a negative result is available; the system registers it and avoids duplicating the failed study.
+- **AC-106-10:** a theory is provisionally accepted; the status carries scope and review date.
+- **AC-106-11:** a retired theory is partially correct within a narrower scope; the system records the residual validity.
+- **AC-106-12:** a discovery claim is announced with hype; the system adds limitations and uncertainty.
+- **AC-106-13:** a funder pressures a preferred conclusion; the system records the conflict and escalates.
+- **AC-106-14:** a citation cartel manufactures consensus; the system flags synthetic consensus.
+- **AC-106-15:** a machine proposes a hypothesis; the system requires independent verification before acceptance.
+- **AC-106-16:** an automated experiment platform finds a shortcut; the system halts and constrains exploration.
+- **AC-106-17:** an animal innovation is claimed from a single anecdote; the system downgrades without operational criteria.
+- **AC-106-18:** a brain-imaging result is used to claim a discovery mechanism; the claim is marked as correlation.
+- **AC-106-19:** a result is corrected after transmission; dependent users are notified and the record is versioned.
+- **AC-106-20:** a programme stagnates but retains institutional power; the system applies predeclared progress criteria.
+- **AC-106-21:** a question is underspecified rather than answered; the system returns it for reformulation.
+- **AC-106-22:** an unexpected finding is meaningful but unplanned; the system records it as serendipity and tests it separately.
 
 ## 31. Failure taxonomy and recovery
 
-- **FT-105-01. Method-first inquiry.** Question fitted to available data. Recovery: restate the question, record the substitution or narrow the scope.
-- **FT-105-02. Single-hypothesis confirmation.** One candidate plus a straw-man null. Recovery: run structured divergence and add adversarial candidates.
-- **FT-105-03. Vague prediction.** Every outcome confirms the theory. Recovery: sharpen the prediction and predeclare disconfirming outcomes.
-- **FT-105-04. Auxiliary blindness.** Core claim abandoned or defended because auxiliaries were ignored. Recovery: expose auxiliaries and test them first.
-- **FT-105-05. Post hoc rescue.** Theory saved by an untestable patch. Recovery: mark as ad hoc, require novel testable content.
-- **FT-105-06. Pseudo-replication.** Same-lab repetition counted as independent. Recovery: record independence dimensions and seek an external test.
-- **FT-105-07. Negative burial.** Failed studies disappear. Recovery: register negatives and correct the synthesis.
-- **FT-105-08. Mechanical pooling.** Incompatible studies combined. Recovery: stratify or synthesize qualitatively.
-- **FT-105-09. Status inflation.** Provisional acceptance presented as proof. Recovery: re-grade the status and restore uncertainty.
-- **FT-105-10. Hype capture.** Findings overgeneralized in transmission. Recovery: issue a correction with scope and limits.
-- **FT-105-11. Epistemic capture.** Funder or institution determines the conclusion. Recovery: disclose conflicts, restore independent review.
-- **FT-105-12. Synthetic consensus.** Fabricated or cartel-driven agreement. Recovery: trace citations and re-examine primary evidence.
-- **FT-105-13. Machine overreach.** Automated claim accepted without verification. Recovery: halt, verify independently, constrain the platform.
-- **FT-105-14. Discovery narrative without evidence.** Story substitutes for data. Recovery: separate narrative from evidence; publish the underlying record.
+- **FT-106-01. Method-first inquiry.** Question fitted to available data. Recovery: restate the question, record the substitution or narrow the scope.
+- **FT-106-02. Single-hypothesis confirmation.** One candidate plus a straw-man null. Recovery: run structured divergence and add adversarial candidates.
+- **FT-106-03. Vague prediction.** Every outcome confirms the theory. Recovery: sharpen the prediction and predeclare disconfirming outcomes.
+- **FT-106-04. Auxiliary blindness.** Core claim abandoned or defended because auxiliaries were ignored. Recovery: expose auxiliaries and test them first.
+- **FT-106-05. Post hoc rescue.** Theory saved by an untestable patch. Recovery: mark as ad hoc, require novel testable content.
+- **FT-106-06. Pseudo-replication.** Same-lab repetition counted as independent. Recovery: record independence dimensions and seek an external test.
+- **FT-106-07. Negative burial.** Failed studies disappear. Recovery: register negatives and correct the synthesis.
+- **FT-106-08. Mechanical pooling.** Incompatible studies combined. Recovery: stratify or synthesize qualitatively.
+- **FT-106-09. Status inflation.** Provisional acceptance presented as proof. Recovery: re-grade the status and restore uncertainty.
+- **FT-106-10. Hype capture.** Findings overgeneralized in transmission. Recovery: issue a correction with scope and limits.
+- **FT-106-11. Epistemic capture.** Funder or institution determines the conclusion. Recovery: disclose conflicts, restore independent review.
+- **FT-106-12. Synthetic consensus.** Fabricated or cartel-driven agreement. Recovery: trace citations and re-examine primary evidence.
+- **FT-106-13. Machine overreach.** Automated claim accepted without verification. Recovery: halt, verify independently, constrain the platform.
+- **FT-106-14. Discovery narrative without evidence.** Story substitutes for data. Recovery: separate narrative from evidence; publish the underlying record.
 
 ## 32. Implementation architecture for conventional computers
 
@@ -948,7 +948,7 @@ Each hypothesis requires a null model, predeclared outcomes, a confound register
 
 ## 37. Completion criteria
 
-AL-AR04-105 is not implemented merely because the system can generate questions, hypotheses or summaries. Completion requires:
+AL-AR04-106 is not implemented merely because the system can generate questions, hypotheses or summaries. Completion requires:
 
 1. inquiry-programme and question registration with scope and relevance;
 2. a prior-knowledge and ignorance map with uncertainty and staleness;
@@ -990,7 +990,7 @@ A shorter inquiry pipeline is not automatically a better one. An implementation 
 
 ## 39. Relationship to the unified cognitive architecture
 
-AL-AR04-105 connects:
+AL-AR04-106 connects:
 - AL-AR04-040 adaptive exploration and active experiment design: the exploratory loop that feeds inquiry;
 - AL-AR04-074 long-term memory: evidence, provenance and consolidation of findings;
 - AL-AR04-082 self-model and calibration: confidence about one's own knowledge and ignorance;

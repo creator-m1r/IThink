@@ -1,10 +1,10 @@
-# AL-AR04-106 — Unified Uncertainty, Ignorance & Epistemic Risk Governance
+# AL-AR04-107 — Unified Uncertainty, Ignorance & Epistemic Risk Governance
 
 **Document class:** AL-AR04 / substrate-independent cognitive algorithm specification  
 **Версия (Version):** 1.0  
 **Статус (Status):** Research-to-engineering specification; hypotheses and implementation contracts are explicitly separated.  
-**Predecessors:** AL-AR04-082 (self-model and metacognitive calibration), AL-AR04-087 (assurance case), AL-AR04-095 (prediction error and model revision), AL-AR04-096 (active experiment selection and information gain), AL-AR04-097 (evidence integration and belief revision), AL-AR04-099 (analogical mapping), AL-AR04-100 (causal reasoning), AL-AR04-101 (planning and action), AL-AR04-105 (open-ended inquiry).  
-**Next:** AL-AR04-107 — Unified Value, Preference Formation & Normative Choice Governance.
+**Predecessors:** AL-AR04-082 (self-model and metacognitive calibration), AL-AR04-087 (assurance case), AL-AR04-095 (prediction error and model revision), AL-AR04-096 (active experiment selection and information gain), AL-AR04-097 (evidence integration and belief revision), AL-AR04-099 (analogical mapping), AL-AR04-100 (causal reasoning), AL-AR04-101 (planning and action), AL-AR04-106 (open-ended inquiry).  
+**Next:** AL-AR04-108 — Unified Value, Preference Formation & Normative Choice Governance.
 
 ## 1. Purpose
 
@@ -591,49 +591,49 @@ The pseudocode is a contract sketch, not an implementation. Each function must p
 
 ## 27. Research programmes and experimental designs
 
-### EXP-106-01 — Uncertainty signal detection
+### EXP-107-01 — Uncertainty signal detection
 Compare human, animal and machine detectors on the same ambiguous task. Measure detection rate, false detection and latency.
 
-### EXP-106-02 — Type classification accuracy
+### EXP-107-02 — Type classification accuracy
 Present aleatory, epistemic, model, measurement, linguistic and deep uncertainty cases. Measure classification agreement and the effect on downstream decisions.
 
-### EXP-106-03 — Representation fit
+### EXP-107-03 — Representation fit
 Compare point, interval, distributional, set-valued and qualitative representations on decisions with different structures. Measure decision quality and misinterpretation.
 
-### EXP-106-04 — Calibration under feedback
+### EXP-107-04 — Calibration under feedback
 Vary feedback frequency, incentives and reference classes. Measure calibration curve stability and transfer.
 
-### EXP-106-05 — Volatility and regime change
+### EXP-107-05 — Volatility and regime change
 Introduce change points with varying magnitudes. Measure detection latency, false alarms and recovery of performance.
 
-### EXP-106-06 — Ignorance mapping methods
+### EXP-107-06 — Ignorance mapping methods
 Compare expert elicitation, red teams, pre-mortems and boundary analysis on their ability to surface blind spots.
 
-### EXP-106-07 — Risk estimate second-order uncertainty
+### EXP-107-07 — Risk estimate second-order uncertainty
 Vary whether error bars on risk estimates are shown. Measure overconfidence and decision change.
 
-### EXP-106-08 — Decision rule sensitivity
+### EXP-107-08 — Decision rule sensitivity
 Apply expected utility, minimax, minimax regret, CVaR and info-gap to the same scenario set. Measure regret, ruin frequency and robustness.
 
-### EXP-106-09 — Value of information
+### EXP-107-09 — Value of information
 Compare acting immediately, running a discriminating test, and gathering non-discriminating data. Measure net benefit and delay cost.
 
-### EXP-106-10 — Reversibility and safeguards
+### EXP-107-10 — Reversibility and safeguards
 Compare irreversible rollout with staged rollout and canary deployment. Measure harm, recovery time and option value.
 
-### EXP-106-11 — Alarm design and trust
+### EXP-107-11 — Alarm design and trust
 Vary base rate, threshold and alarm load. Measure detection, false alarm rate, operator reliance and alarm fatigue.
 
-### EXP-106-12 — Uncertainty communication formats
+### EXP-107-12 — Uncertainty communication formats
 Compare natural frequencies, percentages, verbal labels and visualizations across audiences. Measure comprehension, decision quality and recall.
 
-### EXP-106-13 — Trust calibration in automation
+### EXP-107-13 — Trust calibration in automation
 Vary source reliability and explanation depth. Measure reliance, over-reliance and detection of errors.
 
-### EXP-106-14 — Animal uncertainty monitoring
+### EXP-107-14 — Animal uncertainty monitoring
 Apply decline-option and betting paradigms across species. Test whether behaviour generalizes to novel tasks and whether it tracks accuracy rather than reward alone.
 
-### EXP-106-15 — Deep uncertainty practice
+### EXP-107-15 — Deep uncertainty practice
 Present scenarios with non-enumerable outcomes. Compare probability assignment, scenario planning, robust decision making and precautionary restraint.
 
 ## 28. Metrics
@@ -710,47 +710,47 @@ No aggregate score may hide a critical failure. Report per domain, per risk clas
 
 ## 30. Acceptance scenarios
 
-- **AC-106-01:** no uncertainty signal is detected; the system records monitoring coverage instead of declaring certainty.
-- **AC-106-02:** hesitation is observed; the system checks fatigue and task confusion before concluding epistemic doubt.
-- **AC-106-03:** all uncertainty is labelled reducible; the system re-types deep uncertainty separately.
-- **AC-106-04:** a precise probability is requested for a non-enumerable outcome; the system returns a range or scenario set.
-- **AC-106-05:** a confidence score was calibrated on easy cases; the system refuses to apply it to hard cases without re-measurement.
-- **AC-106-06:** the model is well calibrated overall but useless per case; the system reports discrimination separately.
-- **AC-106-07:** a regime change occurs; the system raises expected-volatility estimates and exploration.
-- **AC-106-08:** a single outlier appears; the system does not declare a regime change.
-- **AC-106-09:** an ignorance map is presented as complete; the system adds a residual-risk statement.
-- **AC-106-10:** a risk number is given without error bars; the system marks it as a point claim and requests second-order uncertainty.
-- **AC-106-11:** expected value favors an action that risks ruin; the system applies the ruin constraint and refuses.
-- **AC-106-12:** a cheap discriminating test could change the decision; the system runs it instead of acting.
-- **AC-106-13:** waiting is costlier than acting; the system acts with safeguards.
-- **AC-106-14:** an action is irreversible; the system requires staged exposure or explicit authorization.
-- **AC-106-15:** a rollback plan exists only on paper; the system tests it before commitment.
-- **AC-106-16:** alarm volume rises; the system deduplicates and grades escalation.
-- **AC-106-17:** a reliable source is ignored; the system detects under-reliance.
-- **AC-106-18:** an unreliable source is followed; the system detects over-reliance and adds verification.
-- **AC-106-19:** “probably” is used without a number; the system requests or supplies a numeric anchor.
-- **AC-106-20:** a range is stripped in a summary; the system registers transmission risk and corrects dependents.
-- **AC-106-21:** restraint has no review date; the system requires scope, duration and resumption conditions.
-- **AC-106-22:** an audit is conducted by the unit being audited; the system requires independence.
-- **AC-106-23:** a brain correlate of confidence is used as if it were a probability; the system marks it as a correlate.
-- **AC-106-24:** a deep-learning ensemble is described as “the brain's uncertainty algorithm”; the system marks it as an engineering tool.
+- **AC-107-01:** no uncertainty signal is detected; the system records monitoring coverage instead of declaring certainty.
+- **AC-107-02:** hesitation is observed; the system checks fatigue and task confusion before concluding epistemic doubt.
+- **AC-107-03:** all uncertainty is labelled reducible; the system re-types deep uncertainty separately.
+- **AC-107-04:** a precise probability is requested for a non-enumerable outcome; the system returns a range or scenario set.
+- **AC-107-05:** a confidence score was calibrated on easy cases; the system refuses to apply it to hard cases without re-measurement.
+- **AC-107-06:** the model is well calibrated overall but useless per case; the system reports discrimination separately.
+- **AC-107-07:** a regime change occurs; the system raises expected-volatility estimates and exploration.
+- **AC-107-08:** a single outlier appears; the system does not declare a regime change.
+- **AC-107-09:** an ignorance map is presented as complete; the system adds a residual-risk statement.
+- **AC-107-10:** a risk number is given without error bars; the system marks it as a point claim and requests second-order uncertainty.
+- **AC-107-11:** expected value favors an action that risks ruin; the system applies the ruin constraint and refuses.
+- **AC-107-12:** a cheap discriminating test could change the decision; the system runs it instead of acting.
+- **AC-107-13:** waiting is costlier than acting; the system acts with safeguards.
+- **AC-107-14:** an action is irreversible; the system requires staged exposure or explicit authorization.
+- **AC-107-15:** a rollback plan exists only on paper; the system tests it before commitment.
+- **AC-107-16:** alarm volume rises; the system deduplicates and grades escalation.
+- **AC-107-17:** a reliable source is ignored; the system detects under-reliance.
+- **AC-107-18:** an unreliable source is followed; the system detects over-reliance and adds verification.
+- **AC-107-19:** “probably” is used without a number; the system requests or supplies a numeric anchor.
+- **AC-107-20:** a range is stripped in a summary; the system registers transmission risk and corrects dependents.
+- **AC-107-21:** restraint has no review date; the system requires scope, duration and resumption conditions.
+- **AC-107-22:** an audit is conducted by the unit being audited; the system requires independence.
+- **AC-107-23:** a brain correlate of confidence is used as if it were a probability; the system marks it as a correlate.
+- **AC-107-24:** a deep-learning ensemble is described as “the brain's uncertainty algorithm”; the system marks it as an engineering tool.
 
 ## 31. Failure taxonomy and recovery
 
-- **FT-106-01. Certainty by silence.** No monitoring, no signal, no doubt. Recovery: add monitoring and record coverage.
-- **FT-106-02. Type collapse.** All uncertainty treated as one kind. Recovery: re-type with explicit criteria and preserve mixtures.
-- **FT-106-03. False precision.** A point estimate for a non-enumerable outcome. Recovery: downgrade representation and restore the range.
-- **FT-106-04. Calibration borrowing.** A profile from one domain applied to another. Recovery: re-measure in the target reference class.
-- **FT-106-05. Tail blindness.** Mean or expected value hides ruin. Recovery: add CVaR, worst-case or ruin constraints.
-- **FT-106-06. Risk-matrix arithmetic.** Ordinal labels multiplied as numbers. Recovery: separate dimensions and use a stated ordering rule.
-- **FT-106-07. Alarm fatigue.** Too many low-value alarms. Recovery: re-derive thresholds, deduplicate and grade.
-- **FT-106-08. Over-reliance.** Automation output accepted without feasible checking. Recovery: add independent verification and recalibrate trust.
-- **FT-106-09. Under-reliance.** Reliable source ignored. Recovery: measure reliance, reduce friction, retrain.
-- **FT-106-10. Caveat erosion.** Scope and error bars lost in transmission. Recovery: reissue with scope, correct dependents.
-- **FT-106-11. Perpetual research.** Delay disguised as diligence. Recovery: set a deadline and a minimal discriminating test.
-- **FT-106-12. Restraint as avoidance.** Moratorium without review. Recovery: define scope, duration and resumption conditions.
-- **FT-106-13. Ignorance-map completeness claim.** Blind spots hidden behind a long list. Recovery: add adversarial methods and a residual statement.
-- **FT-106-14. Pathology inference.** Overconfidence diagnosed from noisy data or artifacts. Recovery: re-analyse with selection and regression controls before intervening.
+- **FT-107-01. Certainty by silence.** No monitoring, no signal, no doubt. Recovery: add monitoring and record coverage.
+- **FT-107-02. Type collapse.** All uncertainty treated as one kind. Recovery: re-type with explicit criteria and preserve mixtures.
+- **FT-107-03. False precision.** A point estimate for a non-enumerable outcome. Recovery: downgrade representation and restore the range.
+- **FT-107-04. Calibration borrowing.** A profile from one domain applied to another. Recovery: re-measure in the target reference class.
+- **FT-107-05. Tail blindness.** Mean or expected value hides ruin. Recovery: add CVaR, worst-case or ruin constraints.
+- **FT-107-06. Risk-matrix arithmetic.** Ordinal labels multiplied as numbers. Recovery: separate dimensions and use a stated ordering rule.
+- **FT-107-07. Alarm fatigue.** Too many low-value alarms. Recovery: re-derive thresholds, deduplicate and grade.
+- **FT-107-08. Over-reliance.** Automation output accepted without feasible checking. Recovery: add independent verification and recalibrate trust.
+- **FT-107-09. Under-reliance.** Reliable source ignored. Recovery: measure reliance, reduce friction, retrain.
+- **FT-107-10. Caveat erosion.** Scope and error bars lost in transmission. Recovery: reissue with scope, correct dependents.
+- **FT-107-11. Perpetual research.** Delay disguised as diligence. Recovery: set a deadline and a minimal discriminating test.
+- **FT-107-12. Restraint as avoidance.** Moratorium without review. Recovery: define scope, duration and resumption conditions.
+- **FT-107-13. Ignorance-map completeness claim.** Blind spots hidden behind a long list. Recovery: add adversarial methods and a residual statement.
+- **FT-107-14. Pathology inference.** Overconfidence diagnosed from noisy data or artifacts. Recovery: re-analyse with selection and regression controls before intervening.
 
 ## 32. Implementation architecture for conventional computers
 
@@ -983,7 +983,7 @@ Each hypothesis requires a null model, predeclared outcomes, a confound register
 
 ## 37. Completion criteria
 
-AL-AR04-106 is not implemented merely because the system can output a probability or attach “uncertain” to a statement. Completion requires:
+AL-AR04-107 is not implemented merely because the system can output a probability or attach “uncertain” to a statement. Completion requires:
 
 1. uncertainty detection with monitoring coverage recorded;
 2. type classification with scope and mixture handling;
@@ -1025,7 +1025,7 @@ Collapsing several kinds of uncertainty into one number is not a simplification 
 
 ## 39. Relationship to the unified cognitive architecture
 
-AL-AR04-106 connects:
+AL-AR04-107 connects:
 - AL-AR04-040 adaptive exploration: exploration driven by uncertainty and information gain;
 - AL-AR04-074 long-term memory: provenance, staleness and memory uncertainty;
 - AL-AR04-077 attention control: salience and conflict as uncertainty signals;
@@ -1041,7 +1041,7 @@ AL-AR04-106 connects:
 - AL-AR04-102 social cognition: trust, testimony and shared uncertainty;
 - AL-AR04-103 communication: expressing and repairing uncertain reference;
 - AL-AR04-104 teaching: transmitting method and limits, not only conclusions;
-- AL-AR04-105 inquiry: deep uncertainty as the boundary condition of research.
+- AL-AR04-106 inquiry: deep uncertainty as the boundary condition of research.
 
 The resulting architecture treats uncertainty as a first-class cognitive object: detected, typed, represented, calibrated, mapped, priced, acted upon with safeguards, communicated and audited — not as a verbal decoration on conclusions.
 

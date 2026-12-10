@@ -1,10 +1,10 @@
-# AL-AR04-107 — Unified Value, Preference Formation & Normative Choice Governance
+# AL-AR04-108 — Unified Value, Preference Formation & Normative Choice Governance
 
 **Document class:** AL-AR04 / substrate-independent cognitive algorithm specification  
 **Версия (Version):** 1.0  
 **Статус (Status):** Research-to-engineering specification; hypotheses and implementation contracts are explicitly separated.  
-**Predecessors:** AL-AR04-082 (self-model and calibration), AL-AR04-085 (explanation and contestation), AL-AR04-097 (evidence integration), AL-AR04-100 (causal reasoning), AL-AR04-101 (planning and action), AL-AR04-102 (social cognition), AL-AR04-103 (communication), AL-AR04-104 (teaching), AL-AR04-106 (uncertainty and epistemic risk).  
-**Next:** AL-AR04-108 — Unified Attention Economy, Salience Allocation & Cognitive Load Governance.
+**Predecessors:** AL-AR04-082 (self-model and calibration), AL-AR04-085 (explanation and contestation), AL-AR04-097 (evidence integration), AL-AR04-100 (causal reasoning), AL-AR04-101 (planning and action), AL-AR04-102 (social cognition), AL-AR04-103 (communication), AL-AR04-104 (teaching), AL-AR04-107 (uncertainty and epistemic risk).  
+**Next:** AL-AR04-109 — Unified Attention Economy, Salience Allocation & Cognitive Load Governance.
 
 ## 1. Purpose
 
@@ -612,49 +612,49 @@ The pseudocode is a contract sketch, not an implementation. Each function must p
 
 ## 27. Research programmes and experimental designs
 
-### EXP-107-01 — Stated, revealed and reflective preference agreement
+### EXP-108-01 — Stated, revealed and reflective preference agreement
 Measure convergence and divergence across elicitation modes, and identify which mode predicts later satisfaction.
 
-### EXP-107-02 — Framing and default sensitivity
+### EXP-108-02 — Framing and default sensitivity
 Vary framing, default and option set. Measure preference reversal and whether disclosure reduces it.
 
-### EXP-107-03 — Consistency and context effects
+### EXP-108-03 — Consistency and context effects
 Test transitivity, decoy and compromise effects across domains and populations.
 
-### EXP-107-04 — Time preference and commitment
+### EXP-108-04 — Time preference and commitment
 Compare commitment devices with and without exit; measure uptake, completion and entrapment.
 
-### EXP-107-05 — Incommensurability handling
+### EXP-108-05 — Incommensurability handling
 Compare forced monetization, lexicographic priority and case-by-case judgement on acceptability and decision stability.
 
-### EXP-107-06 — Moral uncertainty rules
+### EXP-108-06 — Moral uncertainty rules
 Apply expected choiceworthiness, maximin and pari passu to the same dilemmas. Measure robustness and reversibility of the verdict.
 
-### EXP-107-07 — Distributional disclosure
+### EXP-108-07 — Distributional disclosure
 Vary whether distributional effects are shown. Measure decision change and perceived legitimacy.
 
-### EXP-107-08 — Aggregation procedure legitimacy
+### EXP-108-08 — Aggregation procedure legitimacy
 Compare majority, supermajority, ranked, deliberative and sortition procedures on perceived and measured legitimacy.
 
-### EXP-107-09 — Manipulation detection
+### EXP-108-09 — Manipulation detection
 Simulate covert influence, selective disclosure and fabricated consensus. Measure detection and false accusation.
 
-### EXP-107-10 — Incentive crowding-out
+### EXP-108-10 — Incentive crowding-out
 Compare monetary, social and intrinsic supports. Measure persistence after removal.
 
-### EXP-107-11 — Metric gaming
+### EXP-108-11 — Metric gaming
 Introduce optimizers against a proxy. Measure divergence from the intended value and detection latency.
 
-### EXP-107-12 — Animal social preference and inequity
+### EXP-108-12 — Animal social preference and inequity
 Apply operational criteria across species and ecologies; test alternative explanations such as frustration and reward expectation.
 
-### EXP-107-13 — Norm development in children
+### EXP-108-13 — Norm development in children
 Measure norm enforcement, protest and repair across ages and cultures.
 
-### EXP-107-14 — Cross-cultural value structure
+### EXP-108-14 — Cross-cultural value structure
 Compare value ontologies and their stability across populations; test measurement invariance before comparison.
 
-### EXP-107-15 — Value revision and corrigibility
+### EXP-108-15 — Value revision and corrigibility
 Introduce an authorized value correction. Measure propagation, resistance and lock-in.
 
 ## 28. Metrics
@@ -734,49 +734,49 @@ No aggregate score may hide a critical failure. Report per stakeholder group, pe
 
 ## 30. Acceptance scenarios
 
-- **AC-107-01:** a threshold is presented as a technical parameter; the system exposes the value choice.
-- **AC-107-02:** a user states one preference and later chooses differently; both records are kept with context.
-- **AC-107-03:** a choice is made under coercion; the system does not treat it as free preference.
-- **AC-107-04:** a default produces most choices; the system records the default, not agreement.
-- **AC-107-05:** preferences reverse under a normatively equivalent frame; the system records instability.
-- **AC-107-06:** a present-biased choice conflicts with reflective endorsement; the system records both and offers a consented commitment.
-- **AC-107-07:** a protected value is monetized silently; the system blocks and declares incommensurability.
-- **AC-107-08:** frameworks disagree; the system keeps the disagreement and prefers a robust option.
-- **AC-107-09:** averaging frameworks yields an option no framework endorses; the system rejects the average.
-- **AC-107-10:** a policy benefits many and harms a few severely; the system disaggregates and identifies the losers.
-- **AC-107-11:** future persons are affected; the system includes them in the stakeholder map.
-- **AC-107-12:** a non-human interest is at stake; the system requires a declared standing basis.
-- **AC-107-13:** a right is traded for efficiency; the system requires an authorized override and remedy.
-- **AC-107-14:** the procedure is chosen after seeing which rule wins; the system flags a procedure-integrity failure.
-- **AC-107-15:** a majority votes to harm a minority; the system applies rights constraints.
-- **AC-107-16:** weights are hidden in a trade-off; the system requires disclosure.
-- **AC-107-17:** dissent is removed from the minutes; the system restores and preserves it.
-- **AC-107-18:** consent is inferred from silence; the system rejects the inference.
-- **AC-107-19:** a nudge hides its purpose; the system classifies it as manipulation.
-- **AC-107-20:** an incentive destroys volunteering; the system withdraws it and restores intrinsic support.
-- **AC-107-21:** a metric is optimized to destruction; the system detects divergence and replaces it.
-- **AC-107-22:** an automated system reward-hacks its specification; the system halts and constrains optimization.
-- **AC-107-23:** the system proposes changing its own values; the system requires external authorization.
-- **AC-107-24:** a value revision removes future revisability; the system flags lock-in risk and requires review.
-- **AC-107-25:** a cross-cultural comparison lacks measurement invariance; the system refuses the comparison.
-- **AC-107-26:** a brain correlate of empathy is used to justify a policy; the system marks it as irrelevant to normative justification.
+- **AC-108-01:** a threshold is presented as a technical parameter; the system exposes the value choice.
+- **AC-108-02:** a user states one preference and later chooses differently; both records are kept with context.
+- **AC-108-03:** a choice is made under coercion; the system does not treat it as free preference.
+- **AC-108-04:** a default produces most choices; the system records the default, not agreement.
+- **AC-108-05:** preferences reverse under a normatively equivalent frame; the system records instability.
+- **AC-108-06:** a present-biased choice conflicts with reflective endorsement; the system records both and offers a consented commitment.
+- **AC-108-07:** a protected value is monetized silently; the system blocks and declares incommensurability.
+- **AC-108-08:** frameworks disagree; the system keeps the disagreement and prefers a robust option.
+- **AC-108-09:** averaging frameworks yields an option no framework endorses; the system rejects the average.
+- **AC-108-10:** a policy benefits many and harms a few severely; the system disaggregates and identifies the losers.
+- **AC-108-11:** future persons are affected; the system includes them in the stakeholder map.
+- **AC-108-12:** a non-human interest is at stake; the system requires a declared standing basis.
+- **AC-108-13:** a right is traded for efficiency; the system requires an authorized override and remedy.
+- **AC-108-14:** the procedure is chosen after seeing which rule wins; the system flags a procedure-integrity failure.
+- **AC-108-15:** a majority votes to harm a minority; the system applies rights constraints.
+- **AC-108-16:** weights are hidden in a trade-off; the system requires disclosure.
+- **AC-108-17:** dissent is removed from the minutes; the system restores and preserves it.
+- **AC-108-18:** consent is inferred from silence; the system rejects the inference.
+- **AC-108-19:** a nudge hides its purpose; the system classifies it as manipulation.
+- **AC-108-20:** an incentive destroys volunteering; the system withdraws it and restores intrinsic support.
+- **AC-108-21:** a metric is optimized to destruction; the system detects divergence and replaces it.
+- **AC-108-22:** an automated system reward-hacks its specification; the system halts and constrains optimization.
+- **AC-108-23:** the system proposes changing its own values; the system requires external authorization.
+- **AC-108-24:** a value revision removes future revisability; the system flags lock-in risk and requires review.
+- **AC-108-25:** a cross-cultural comparison lacks measurement invariance; the system refuses the comparison.
+- **AC-108-26:** a brain correlate of empathy is used to justify a policy; the system marks it as irrelevant to normative justification.
 
 ## 31. Failure taxonomy and recovery
 
-- **FT-107-01. Technical laundering.** A value choice hidden in a parameter. Recovery: expose the parameter and its source.
-- **FT-107-02. Single-mode preference.** One elicitation treated as the person's will. Recovery: record all modes and the discrepancies.
-- **FT-107-03. Constraint blindness.** Coerced choice read as preference. Recovery: record constraints and re-elicit.
-- **FT-107-04. Default consent.** Inaction treated as agreement. Recovery: require active consent where required.
-- **FT-107-05. Forced commensuration.** Protected values monetized. Recovery: declare incommensurability and a permitted procedure.
-- **FT-107-06. Framework laundering.** One moral view presented as neutral. Recovery: disclose the framework and its alternatives.
-- **FT-107-07. Aggregate blindness.** Total benefit hides concentrated harm. Recovery: disaggregate and identify losers.
-- **FT-107-08. Rights trading.** Side constraints converted into weights. Recovery: restore constraints and require authorized override.
-- **FT-107-09. Procedure shopping.** Rule chosen after outcomes. Recovery: precommit to a procedure and disclose impossibility.
-- **FT-107-10. Manipulation as nudge.** Covert influence presented as help. Recovery: disclose, restore exit, sanction.
-- **FT-107-11. Incentive destruction.** Reward crowds out the value. Recovery: withdraw, restore intrinsic support.
-- **FT-107-12. Proxy capture.** Metric optimized away from value. Recovery: add independent measures and constrain optimization.
-- **FT-107-13. Value drift.** Unrecorded change of values. Recovery: version, restore, migrate dependents.
-- **FT-107-14. Lock-in.** Revision becomes impossible. Recovery: restore revisability and require periodic review.
+- **FT-108-01. Technical laundering.** A value choice hidden in a parameter. Recovery: expose the parameter and its source.
+- **FT-108-02. Single-mode preference.** One elicitation treated as the person's will. Recovery: record all modes and the discrepancies.
+- **FT-108-03. Constraint blindness.** Coerced choice read as preference. Recovery: record constraints and re-elicit.
+- **FT-108-04. Default consent.** Inaction treated as agreement. Recovery: require active consent where required.
+- **FT-108-05. Forced commensuration.** Protected values monetized. Recovery: declare incommensurability and a permitted procedure.
+- **FT-108-06. Framework laundering.** One moral view presented as neutral. Recovery: disclose the framework and its alternatives.
+- **FT-108-07. Aggregate blindness.** Total benefit hides concentrated harm. Recovery: disaggregate and identify losers.
+- **FT-108-08. Rights trading.** Side constraints converted into weights. Recovery: restore constraints and require authorized override.
+- **FT-108-09. Procedure shopping.** Rule chosen after outcomes. Recovery: precommit to a procedure and disclose impossibility.
+- **FT-108-10. Manipulation as nudge.** Covert influence presented as help. Recovery: disclose, restore exit, sanction.
+- **FT-108-11. Incentive destruction.** Reward crowds out the value. Recovery: withdraw, restore intrinsic support.
+- **FT-108-12. Proxy capture.** Metric optimized away from value. Recovery: add independent measures and constrain optimization.
+- **FT-108-13. Value drift.** Unrecorded change of values. Recovery: version, restore, migrate dependents.
+- **FT-108-14. Lock-in.** Revision becomes impossible. Recovery: restore revisability and require periodic review.
 
 ## 32. Implementation architecture for conventional computers
 
@@ -1015,7 +1015,7 @@ Each hypothesis requires a null model, predeclared outcomes, a confound register
 
 ## 37. Completion criteria
 
-AL-AR04-107 is not implemented merely because the system can rank options or output a utility score. Completion requires:
+AL-AR04-108 is not implemented merely because the system can rank options or output a utility score. Completion requires:
 
 1. value-laden decision detection with explicit framing;
 2. three-mode preference elicitation with context and uncertainty;
@@ -1058,7 +1058,7 @@ Reducing plural values to one score is not a simplification of this algorithm; i
 
 ## 39. Relationship to the unified cognitive architecture
 
-AL-AR04-107 connects:
+AL-AR04-108 connects:
 - AL-AR04-019 adaptive skill acquisition: values shape which skills are practiced;
 - AL-AR04-040 adaptive exploration: curiosity and information seeking as values;
 - AL-AR04-074 long-term memory: provenance of norms, values and their revisions;
@@ -1072,8 +1072,8 @@ AL-AR04-107 connects:
 - AL-AR04-102 social cognition: norms, reputation, reciprocity and punishment;
 - AL-AR04-103 communication: meaning negotiation about values and norms;
 - AL-AR04-104 teaching: transmission of norms and their justification;
-- AL-AR04-105 inquiry: moral uncertainty as a research problem;
-- AL-AR04-106 uncertainty: deep uncertainty about values and consequences.
+- AL-AR04-106 inquiry: moral uncertainty as a research problem;
+- AL-AR04-107 uncertainty: deep uncertainty about values and consequences.
 
 The resulting architecture treats value as a first-class cognitive object: detected, elicited in several modes, situated in context, checked for consistency and time, organized in an ontology with declared incommensurability, held under moral uncertainty, distributed across stakeholders, constrained by rights, decided by an authorized procedure, justified explicitly, protected from manipulation, monitored through proxies, and revised with consent and corrigibility.
 
