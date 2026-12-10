@@ -1,0 +1,2 @@
+/Users/sergejstepovoj/Desktop/IThink/build/CMakeFiles/edit_cache.dir
+/Users/sergejstepovoj/Desktop/IThink/build/CMakeFiles/rebuild_cache.dir

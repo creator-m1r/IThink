@@ -1,6 +1,7 @@
 # Конституция единого разума IThink
 
 **Статус:** нормативная архитектурная спецификация репозитория.  
+**Версия:** 1.0  
 **Приоритет:** обязательный принцип для архитектурных документов, алгоритмов, схем, примеров, планов и реализаций IThink.  
 **Связанные документы:** [AGENTS.md](../../AGENTS.md), [AL-AR04-073](00AR-04_AL-AR04-073_UNIFIED_COGNITIVE_RUNTIME_FUNCTIONAL_SKILL_INVOCATION_SHARED_STATE_LONG_TERM_MEMORY.md), [единая карта интерфейсов](00AR_UNIFIED_INTERFACE_MAP_AND_FUNCTIONAL_SYSTEM_INTERACTION.md).
 
