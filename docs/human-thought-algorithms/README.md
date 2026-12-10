@@ -1,35 +1,27 @@
 # Алгоритмы человеческого мышления
 
-**Статус:** v1.1-draft  
+**Статус:** v1.2-draft  
 **Назначение:** проверяемое мышление + функциональные алгоритмы единого мозга (бумага → ЭВМ → AGI-каркас).
 
 ## Центр
 
-- [15 Cognitive Cycle](15_UNIFIED_COGNITIVE_CYCLE.md)  
-- [00BB AGI Runtime Map](../architecture/00BB_AGI_RUNTIME_MODULE_MAP.md)  
-- [00BA Theory](../architecture/00BA_FUNCTIONAL_UNIFIED_BRAIN_ALGORITHMS.md)
+[15 Cognitive Cycle](15_UNIFIED_COGNITIVE_CYCLE.md) · [00BB Runtime](../architecture/00BB_AGI_RUNTIME_MODULE_MAP.md) · [00BA Theory](../architecture/00BA_FUNCTIONAL_UNIFIED_BRAIN_ALGORITHMS.md)
 
 ## Рецепты единого мозга
 
 | # | Файл | Зерно |
 |---|------|-------|
 | 07 | [Альтернативы](07_ALTERNATIVE_MODELS_AND_COUNTEREXAMPLES.md) | Mental models |
-| 09 | [Нагрузка](09_WORKING_MEMORY_AND_COGNITIVE_LOAD.md) | WM |
-| 10 | [Примитивы](10_COGNITIVE_PRIMITIVES.md) | Ops |
+| 09–10 | [Нагрузка](09_WORKING_MEMORY_AND_COGNITIVE_LOAD.md) · [Примитивы](10_COGNITIVE_PRIMITIVES.md) | WM / ops |
 | 11 | [Predictive Loop](11_PREDICTIVE_LOOP.md) | Predictive coding |
-| 12 | [Workspace](12_WORKSPACE_BROADCAST.md) | Global workspace |
-| 13 | [Router / Action](13_MODULAR_ROUTING_AND_ACTION_SELECTION.md) | Selection |
+| 12–13 | [Workspace](12_WORKSPACE_BROADCAST.md) · [Router](13_MODULAR_ROUTING_AND_ACTION_SELECTION.md) | GWT / selection |
 | 14 | [Memory](14_COMPLEMENTARY_MEMORY_AND_LEARNING.md) | CLS |
-| 15 | [Cognitive Cycle](15_UNIFIED_COGNITIVE_CYCLE.md) | Tick |
-| 16 | [Attention](16_ATTENTION_AS_SELECTION.md) | Selection |
-| 17 | [Value](17_VALUE_AND_PREFERENCE.md) | Preferences |
-| 18 | [Goals / Options](18_HIERARCHICAL_GOALS_AND_OPTIONS.md) | Hierarchy |
-| 19 | [ToM](19_OTHER_MODEL_TOM.md) | Other model |
-| 20 | [Meta](20_SELF_MODEL_AND_METACOGNITION.md) | Monitoring |
-| 21 | [Language](21_COMMUNICATION_AND_LANGUAGE.md) | Speech acts |
-| 22 | [Curiosity](22_CURIOSITY_AND_EPISTEMIC_DRIVE.md) | Epistemic value |
-| 23 | [Action–Effect](23_ACTION_EFFECT_GROUNDING.md) | Grounding |
-| 24 | [Conflict Control](24_CONFLICT_MONITORING_AND_CONTROL.md) | Cognitive control |
+| 15–16 | [Cycle](15_UNIFIED_COGNITIVE_CYCLE.md) · [Attention](16_ATTENTION_AS_SELECTION.md) | Tick / select |
+| 17–18 | [Value](17_VALUE_AND_PREFERENCE.md) · [Goals](18_HIERARCHICAL_GOALS_AND_OPTIONS.md) | P / stack |
+| 19–21 | [ToM](19_OTHER_MODEL_TOM.md) · [Meta](20_SELF_MODEL_AND_METACOGNITION.md) · [Language](21_COMMUNICATION_AND_LANGUAGE.md) | Social / reflective |
+| 22–24 | [Curiosity](22_CURIOSITY_AND_EPISTEMIC_DRIVE.md) · [Action–Effect](23_ACTION_EFFECT_GROUNDING.md) · [Conflict](24_CONFLICT_MONITORING_AND_CONTROL.md) | Explore / ground / control |
+| 25 | [Dual Control](25_DUAL_CONTROL_HABIT_AND_GOAL.md) | Habit vs goal-directed |
+| 26 | [Events / Situation](26_EVENT_SEGMENTATION_AND_SITUATION_MODEL.md) | EST / situation model |
 
 ## Базовый контур
 
