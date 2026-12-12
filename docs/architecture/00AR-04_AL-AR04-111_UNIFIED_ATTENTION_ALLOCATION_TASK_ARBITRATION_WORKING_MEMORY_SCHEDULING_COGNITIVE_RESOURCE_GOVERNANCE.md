@@ -8,6 +8,8 @@
 **Normative architecture:** [Unified Mind Architecture Constitution](00_UNIFIED_MIND_ARCHITECTURE_CONSTITUTION.md).  
 **Mandatory project rule:** [AGENTS.md — ITHINK_NO_SIMPLIFICATION = TRUE](../../AGENTS.md).  
 **Next:** AL-AR04-113 — proposed: Unified Cognitive State Representation, Situation Awareness, State Estimation & World-Model Synchronization Governance. (AL-AR04-112 is declared by AL-AR04-110; AL-AR04-111 was assigned to this document during the 2026-12-10 collision resolution, so 113 is the next free number.)
+
+**Status update (2026-12-12):** AL-AR04-113 is now written — [Unified Cognitive State Representation, Situation Awareness, State Estimation and World-Model Synchronization Governance](00AR-04_AL-AR04-113_UNIFIED_COGNITIVE_STATE_REPRESENTATION_SITUATION_AWARENESS_WORLD_MODEL_SYNCHRONIZATION_GOVERNANCE.md). It declares AL-AR04-115 as the next document; AL-AR04-114 remains reserved by AL-AR04-112.
 **Renumbering note (2026-12-10):** this document was received as AL-AR04-106 and collided with AL-AR04-106 (open-ended inquiry). The owner decided to keep 106 for inquiry and assign 111 here. Only identifiers were rewritten (`AL-AR04-106`→`AL-AR04-111`, `AL106-Axx`→`AL111-Axx`) plus this note and the Next pointer; no procedure, step, invariant, test or evidence level was removed or reworded.
 
 ---
