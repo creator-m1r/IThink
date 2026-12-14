@@ -38,5 +38,7 @@
 ГОСТ Р 2.051-2023 — https://protect.gost.ru/
 ГОСТ Р 2.052-2024 — https://protect.gost.ru/
 ГОСТ Р 2.053-2023 — https://protect.gost.ru/
+ГОСТ Р 2.056-2024 — https://protect.gost.ru/gost/details/8b21934f-82b1-41d9-9996-78a3534405db
+ГОСТ Р 2.057-2024 — https://protect.gost.ru/gost/details/d9b70578-ac78-4e17-aae9-a5380b6dd099
 ISO 16792 — https://www.iso.org/standards.html
 Каталог ISO/TC 10 — https://www.iso.org/committee/45986/x/catalogue/
