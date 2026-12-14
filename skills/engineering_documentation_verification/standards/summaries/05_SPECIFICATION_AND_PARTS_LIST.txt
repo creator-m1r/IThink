@@ -39,5 +39,5 @@
 ГОСТ Р 2.102-2023 — https://protect.gost.ru/gost/details/3742b2a6-b776-412e-95ed-2a2a4471cca4
 ГОСТ Р 2.106-2019 — https://protect.gost.ru/gost/details/a65c2b20-2cfb-4326-abd5-3aad62db747c
 ГОСТ Р 2.053-2023 — https://protect.gost.ru/
-ISO 7573:2008 — https://www.iso.org/standard/39187.html
+ISO 7573:2008 — https://www.iso.org/standard/43883.html
 ISO 6433:2012 — https://www.iso.org/standard/53591.html
