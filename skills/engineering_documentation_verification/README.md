@@ -1,0 +1,14 @@
+# Проверка конструкторской документации
+
+Навык для нормоконтроля и технической проверки полного комплекта КД.
+
+- Спецификация навыка: [SKILL.md](SKILL.md)
+- Реестр нормативных документов: [standards/README.md](standards/README.md)
+- ГОСТ: [standards/GOST/README.md](standards/GOST/README.md)
+- ЕСКД: [standards/ESKD/README.md](standards/ESKD/README.md)
+- ISO: [standards/ISO/README.md](standards/ISO/README.md)
+- Процедуры: [procedures/README.md](procedures/README.md)
+- Контрольные листы: [checklists/README.md](checklists/README.md)
+- Тестовые случаи: [test_cases/README.md](test_cases/README.md)
+
+Нормативная база должна перепроверяться перед каждым применением. Реестр не является подтверждением того, что все перечисленные документы применимы к любому изделию.
