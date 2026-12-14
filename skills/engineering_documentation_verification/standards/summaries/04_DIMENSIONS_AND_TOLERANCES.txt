@@ -44,5 +44,6 @@
 ГОСТ Р 2.309-2026 (принят; дата введения должна быть проверена по карточке) — https://protect.gost.ru/
 ГОСТ 2.309-73 — https://protect.gost.ru/
 ГОСТ 2.310-2022 — https://protect.gost.ru/
-ГОСТ 2.316-2008 — https://protect.gost.ru/
+ГОСТ Р 2.316-2023 — https://protect.gost.ru/gost/details/25054f20-f35a-45ff-8d1f-1c198c35ea06
+Поправка к ГОСТ Р 2.316-2023 — https://protect.gost.ru/gost/changesdetails/bece6e11-4dff-4a3d-ab99-5bb9b691c2e6
 ISO 129-1:2018 — https://www.iso.org/standard/64007.html
