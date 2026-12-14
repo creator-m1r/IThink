@@ -20,6 +20,15 @@
 10_ELECTRONIC_PRODUCT_DEFINITION.txt — электронная КД, модели и структура изделия.
 11_ISO_REFERENCE_MAP.txt — международные стандарты и сопоставление областей.
 12_AUTOMATED_CHECKING_RULES.txt — правила применения справочника в автоматической проверке.
+13_NORM_CONTROL_PROCESS.txt — воспроизводимый процесс нормоконтроля.
+14_STANDARD_APPLICABILITY_AND_VERSIONING.txt — применимость и редакции стандартов.
+15_DRAWING_CHECK_RULES.txt — машинные проверки чертежей.
+16_SPECIFICATION_CHECK_RULES.txt — проверки спецификаций и состава.
+17_ELECTRICAL_GRAPH_CHECK_RULES.txt — графовые проверки электрических схем.
+18_MODEL_STRUCTURE_CHECK_RULES.txt — проверки электронных моделей.
+19_EVIDENCE_AND_REPORTING.txt — доказательства и отчёт.
+20_TEST_CASE_TEMPLATE.txt — шаблон тест-кейсов.
+21_NORMATIVE_CHANGE_REGISTER.txt — реестр изменений стандартов.
 
 Принцип использования
 1. Сначала определить тип изделия, стадию разработки, назначение документа и договорную/отраслевую нормативную базу.
