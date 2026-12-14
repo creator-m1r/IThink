@@ -39,7 +39,9 @@
 
 Нормативные оригиналы
 ГОСТ 2.307-2011 — https://protect.gost.ru/
-ГОСТ 2.308-2011 — https://protect.gost.ru/
+ГОСТ Р 2.308-2023 — https://protect.gost.ru/
+ГОСТ Р 2.307-2026 (принят; дата введения должна быть проверена по карточке) — https://protect.gost.ru/
+ГОСТ Р 2.309-2026 (принят; дата введения должна быть проверена по карточке) — https://protect.gost.ru/
 ГОСТ 2.309-73 — https://protect.gost.ru/
 ГОСТ 2.310-2022 — https://protect.gost.ru/
 ГОСТ 2.316-2008 — https://protect.gost.ru/
