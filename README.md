@@ -67,6 +67,7 @@ IThink — не утверждение, что мозг работает как 
 - [00T-11 — динамическая модель мира и внутреннее представление изменяющейся реальности](docs/architecture/00T-11_DYNAMIC_WORLD_MODEL_AND_INTERNAL_REPRESENTATION_OF_REALITY.md) — алгоритмы A231–A250.
 - [00T-12 — модельно-ориентированное действие и обучение на последствиях вмешательств](docs/architecture/00T-12_MODEL_BASED_ACTION_AND_LEARNING_FROM_INTERVENTIONS.md) — алгоритмы A251–A270.
 - [00T-13 — формирование навыков, обучение действиям и развитие компетенций](docs/architecture/00T-13_SKILL_FORMATION_LEARNING_AND_COMPETENCE_DEVELOPMENT.md) — алгоритмы A271–A290.
+- [00T-14 — временное назначение причинного вклада и обучение по отсроченным последствиям](docs/architecture/00T-14_TEMPORAL_CREDIT_ASSIGNMENT_AND_DELAYED_OUTCOMES.md) — алгоритмы A291–A310.
 
 
 - [00T — научное исследование, экспериментирование и получение новых знаний](docs/architecture/00T_SCIENTIFIC_RESEARCH_EXPERIMENTATION_AND_KNOWLEDGE_DISCOVERY.md) — базовый исследовательский цикл и расширения A01–A70.
