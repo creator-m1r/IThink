@@ -7,7 +7,7 @@
 
 [15 Cycle](15_UNIFIED_COGNITIVE_CYCLE.md) · [00BB Runtime](../architecture/00BB_AGI_RUNTIME_MODULE_MAP.md) · [00BA Theory](../architecture/00BA_FUNCTIONAL_UNIFIED_BRAIN_ALGORITHMS.md)
 
-## Рецепты единого мозга (07–43)
+## Рецепты единого мозга (07–44)
 
 | # | Файл | Зерно |
 |---|------|-------|
@@ -35,6 +35,7 @@
 | 41 | [Проверка границ применимости, покрытия и устойчивости сформированного знания](41_KNOWLEDGE_VALIDITY_ENVELOPE_AND_APPLICABILITY_BOUNDARIES.md) | Knowledge validation / conformal prediction / OOD / selective prediction |
 | 42 | [Пересмотр понятий и моделей знаний при изменении среды и накоплении противоречащего опыта](42_VERSIONED_CONCEPT_AND_KNOWLEDGE_MODEL_REVISION.md) | Continual learning / concept drift / model revision / stability–plasticity |
 | 43 | [Обнаружение скрытых переменных и восстановление структуры наблюдаемой системы](43_HIDDEN_VARIABLE_AND_LATENT_STRUCTURE_DISCOVERY.md) | Latent state learning / system identification / observability / identifiability / causal representation |
+| 44 | [Обнаружение, проверка и композиция причинных механизмов](44_DISCOVERY_AND_COMPOSITION_OF_CAUSAL_MECHANISMS.md) | Causal mechanism discovery / invariant mechanisms / symbolic regression / compositional causal models / counterfactuals |
 
 ## Базовый контур
 
