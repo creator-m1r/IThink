@@ -791,3 +791,62 @@ AL-36 обнаруживает границы событий через predicti
 - Сквозная интеграция AL-36/39/40/41 → AL-42 → AL-14 не выполнена.
 - Статус алгоритма остаётся L1.
 - Новый номер AL-AR04 не назначен; контрольный gate раздела 20 остаётся в силе.
+
+
+## 28. Дополнение: обнаружение скрытых переменных и латентной структуры — алгоритм 43
+
+### 28.1. Разграничение с существующими алгоритмами
+
+AL-36 обнаруживает границы событий через prediction error и uncertainty; AL-37 проверяет причинные гипотезы через вмешательства; AL-39 диагностирует расхождения по трассам; AL-40 выбирает информационно ценные проверки; AL-41 валидирует область применимости; AL-42 пересматривает понятия и версии модели. Однако эти алгоритмы не задают единого протокола поиска отсутствующих переменных/состояний, проверки наблюдаемости и идентифицируемости, сравнения наблюдательно эквивалентных структур и проектирования дополнительных измерений для различения таких структур. AL-43 связывает эти действия в отдельный жизненный цикл.
+
+### 28.2. Научные основания
+
+В каталог добавлены:
+1. Pillonetto, Chen & Ljung (2026), *A unified view of system identification in the learning era*, Nature Reviews Electrical Engineering.
+2. Hızlı et al. (2025), *Identifying latent state transitions in non-linear dynamical systems*, ICLR 2025.
+3. Varici et al. (2025), *Score-based Causal Representation Learning: Linear and General Transformations*, JMLR 26(112).
+4. Li, Kaba & Ravanbakhsh (2025), *On the Identifiability of Causal Abstractions*, AISTATS 2025.
+5. Kubik et al. (2026), *About identifiability and observability for a class of dynamical systems*, Automatica 188, 112955.
+6. Sivaranjani et al. (2026), *Control-oriented system identification: Classical, learning, and physics-informed approaches*, Annual Reviews in Control 62, 101067.
+7. *Unsupervised state-learning for multivariate time series data: a survey and practical guidelines* (2026), Artificial Intelligence Review.
+8. Lee, Jin & Aragam (2026), *Beyond identifiability: Learning causal representations with few environments and finite samples*, arXiv:2603.25796 (preprint).
+9. *Unifying Perspectives on Linear Hidden Causal Representation Learning* (2026), Fundamental Research.
+10. Chen et al. (2025), *Fine-grained multivariate time series anomaly detection via causal inference*, Knowledge-Based Systems.
+
+Подтверждённые переносимые положения:
+- системная идентификация требует учитывать шум, конечность данных, сложность модели и предсказательную устойчивость;
+- восстановление скрытых состояний и причинных представлений опирается на конкретные предположения;
+- наблюдаемость и идентифицируемость — разные свойства;
+- некоторые структуры можно восстановить лишь с точностью до абстракции/класса эквивалентности;
+- интервенционные данные могут давать информацию, недоступную из пассивных наблюдений, но требуют условий безопасности и идентифицируемости.
+
+Нельзя переносить как универсальные гарантии: результаты одного класса динамических моделей, линейных преобразований, конкретного набора вмешательств или отдельного benchmark.
+
+### 28.3. Созданный практический алгоритм 43
+
+Создан файл `docs/human-thought-algorithms/43_HIDDEN_VARIABLE_AND_LATENT_STRUCTURE_DISCOVERY.md`, версия 1.0, статус L1.
+
+Содержание:
+- quality gate наблюдений и baseline model;
+- остаточный анализ и временная структура;
+- генерация конкурирующих гипотез скрытых переменных;
+- альтернативные структурные модели;
+- отдельная проверка observability, structural identifiability и practical identifiability;
+- разделение descriptive latent factors и causal latent hypotheses;
+- проектирование различающих измерений и безопасных вмешательств через AL-40/37;
+- контроль сложности, устойчивости и независимая критика;
+- паспорт скрытой переменной и версионированное обновление;
+- 24 инварианта и 15 экспериментальных программ EXP-43-01–15.
+
+Индекс обновлён до 43; научный каталог дополнен разделом 18.
+
+### 28.4. Открытые проверки
+
+- EXP-43-01–15 не выполнялись.
+- На синтетических системах IThink не проверял восстановление латентных состояний.
+- Observability/identifiability анализ для конкретной модели IThink не проводился.
+- Причинные представления и интервенционные сценарии не реализованы.
+- Сравнение латентных моделей и контроль сложности не выполнялись.
+- Сквозная интеграция AL-26/34/36/37/39/40/41/42 → AL-43 не выполнена.
+- Статус алгоритма остаётся L1.
+- Новый номер AL-AR04 не назначен; контрольный gate раздела 20 остаётся в силе.
