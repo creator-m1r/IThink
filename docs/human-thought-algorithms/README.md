@@ -7,7 +7,7 @@
 
 [15 Cycle](15_UNIFIED_COGNITIVE_CYCLE.md) · [00BB Runtime](../architecture/00BB_AGI_RUNTIME_MODULE_MAP.md) · [00BA Theory](../architecture/00BA_FUNCTIONAL_UNIFIED_BRAIN_ALGORITHMS.md)
 
-## Рецепты единого мозга (07–54)
+## Рецепты единого мозга (07–55)
 
 | # | Файл | Зерно |
 |---|------|-------|
@@ -48,6 +48,8 @@
 | 53 | [Локализация причин невыполнимости плана и построение проверяемых вариантов исправления](53_LOCALIZATION_OF_PLAN_INFEASIBILITY_AND_CONSTRAINT_PRESERVING_REPAIR.md) | Plan diagnosis / model repair / conflict sets / hitting sets / counterexamples / invariant-preserving repair |
 
 | 54 | [Проверка устойчивости вывода к составу, порядку и группировке свидетельств](54_EVIDENCE_COMPOSITION_ORDER_AND_GROUPING_ROBUSTNESS.md) | Evidence robustness / flip rate / order sensitivity / grouping / duplicate amplification / lineage |
+
+| 55 | [Обнаружение динамической зависимости источников и частичной независимости свидетельств](55_DYNAMIC_SOURCE_DEPENDENCE_AND_PARTIAL_INDEPENDENCE_DISCOVERY.md) | Dynamic source dependence / partial independence / temporal dependency graph / common-cause alternatives |
 
 ## Базовый контур
 
