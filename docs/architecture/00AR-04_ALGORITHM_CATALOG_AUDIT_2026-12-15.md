@@ -738,3 +738,56 @@ AL-121 содержит:
 - Сквозная интеграция AL-34/36/39/40 → AL-41 → AL-14 не выполнена.
 - Статус алгоритма остаётся L1.
 - Новый номер AL-AR04 не назначен; контрольный gate раздела 20 остаётся в силе.
+
+
+## 27. Дополнение: пересмотр понятий и моделей знаний — алгоритм 42
+
+### 27.1. Разграничение с существующими алгоритмами
+
+AL-36 обнаруживает границы событий через prediction error и uncertainty; AL-39 диагностирует расхождения и рассматривает counterexample-guided repair; AL-40 выбирает следующее познавательное действие; AL-41 проверяет область применимости и валидность версии знания. Эти алгоритмы по отдельности не задают полный жизненный цикл пересмотра понятий и модели знания под нестационарным потоком: классификацию типа и локальности drift, различение изменения измерения/распределения/механизма, выбор операции над онтологией, проверку stability–plasticity, replay старых режимов и неизменяемую историю версий. Алгоритм 42 связывает эти операции в контролируемый процесс.
+
+### 27.2. Научные основания
+
+Проверены:
+1. Yang et al. (2026), *Continual learning: A systematic literature review*, Neural Networks 195, 108226; систематический обзор 189 peer-reviewed работ, рассматривает catastrophic forgetting и stability–plasticity.
+2. Yang et al. (2026), *A survey of processing methods for different types of concept drift*, Data & Knowledge Engineering 161, 102525; таксономия single/multiple/group, real/virtual, abrupt/gradual/recurrent/local drift.
+3. Cabrera Martin et al. (2026), *Evolving Machine Learning in Non-Stationary Environments*, Applied Artificial Intelligence 40(1), 2707047; обзор 147 работ, объединяющий drift, forgetting и adaptation.
+4. Yang et al. (2025), *Detecting and rationalizing concept drift*, Expert Systems with Applications 260, 125365; feature-level explanation с NOTEARS и анализ причинных отношений в рассмотренных задачах.
+5. Fathima et al. (2025), *Adaptive memory replay for network intrusion detection*, Computer Networks 272, 111712; task-aware replay в конкретной области NIDS.
+6. Tran et al. (2025/2026), *Concept drift detection in image data stream*, Artificial Intelligence Review 59, 33.
+7. Lukats et al. (2025), *A benchmark and survey of fully unsupervised concept drift detectors on real-world data streams*, International Journal of Data Science and Analytics 19, 1–31.
+8. Harrington et al. (2026), *When Does Continual Learning Require Learning*, arXiv:2607.07847; preprint о разных осях изменений и способах обновления context/parameters/memory.
+9. Yang, Fan & Li (2025), *Advances in continual learning: A comprehensive review*, Expert Systems with Applications 294, 128739.
+
+Публикации подтверждают существование методов обнаружения drift, continual learning, replay и оценки забывания в конкретных постановках. Они не доказывают, что один detector определяет семантическое изменение любого понятия, что feature-level explanation всегда причинна или что replay сохраняет всё прежнее знание.
+
+### 27.3. Созданный практический алгоритм 42
+
+Создан файл `docs/human-thought-algorithms/42_VERSIONED_CONCEPT_AND_KNOWLEDGE_MODEL_REVISION.md`, версия 1.0, статус L1.
+
+Содержание:
+- immutable baseline snapshot и quality gate новых свидетельств;
+- сравнение прогнозов с фактическими исходами;
+- обнаружение и классификация abrupt/gradual/incremental/recurring/local и virtual/real drift;
+- локализация изменений и конкурирующие объяснения;
+- отдельная причинная проверка;
+- различающие эксперименты через AL-40;
+- операции add/update/split/merge/redefine/narrow/deprecate/no-change;
+- replay старых режимов и раздельная оценка adaptation/retention;
+- semantic integrity, независимая критика, version ledger и rollback;
+- повторная валидация через AL-41;
+- 24 инварианта и 15 экспериментальных программ EXP-42-01–15.
+
+Индекс обновлён до 42; научный каталог дополнен разделом 17.
+
+### 27.4. Открытые проверки
+
+- EXP-42-01–15 не выполнялись.
+- Benchmark drift detection для IThink не запускался.
+- Причинные изменения не подтверждались вмешательствами.
+- Сравнение replay-стратегий не выполнялось.
+- Stability–plasticity и catastrophic forgetting на задачах IThink не измерялись.
+- Автоматический revision engine и rollback не реализованы.
+- Сквозная интеграция AL-36/39/40/41 → AL-42 → AL-14 не выполнена.
+- Статус алгоритма остаётся L1.
+- Новый номер AL-AR04 не назначен; контрольный gate раздела 20 остаётся в силе.
