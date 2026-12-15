@@ -1,0 +1,144 @@
+[
+  {
+    "case_id": "T01_VALID_ACCEPT",
+    "input": {
+      "measured_value": 12,
+      "limit_value": 15,
+      "unit": "mm",
+      "uncertainty": 0.2,
+      "comparator": "<",
+      "context": "dimension_inspection"
+    },
+    "expected": "ACCEPT"
+  },
+  {
+    "case_id": "T02_VALID_REJECT",
+    "input": {
+      "measured_value": 16,
+      "limit_value": 15,
+      "unit": "mm",
+      "uncertainty": 0.2,
+      "comparator": "<",
+      "context": "dimension_inspection"
+    },
+    "expected": "REJECT"
+  },
+  {
+    "case_id": "T03_BOUNDARY_UNCERTAIN",
+    "input": {
+      "measured_value": 14.95,
+      "limit_value": 15,
+      "unit": "mm",
+      "uncertainty": 0.1,
+      "comparator": "<",
+      "context": "dimension_inspection"
+    },
+    "expected": "ABSTAIN"
+  },
+  {
+    "case_id": "T04_UNIT_CONVERSION",
+    "input": {
+      "measured_value": 1.2,
+      "limit_value": 1.5,
+      "unit": "cm",
+      "uncertainty": 0.01,
+      "comparator": "<",
+      "context": "dimension_inspection"
+    },
+    "expected": "ACCEPT"
+  },
+  {
+    "case_id": "T05_MISSING_LIMIT",
+    "input": {
+      "measured_value": 12,
+      "unit": "mm",
+      "uncertainty": 0.2,
+      "comparator": "<",
+      "context": "dimension_inspection"
+    },
+    "expected": "INCOMPLETE"
+  },
+  {
+    "case_id": "T06_OUT_OF_DOMAIN",
+    "input": {
+      "measured_value": 120,
+      "limit_value": 150,
+      "unit": "mm",
+      "uncertainty": 1,
+      "comparator": "<",
+      "context": "dimension_inspection"
+    },
+    "expected": "OUT_OF_DOMAIN"
+  },
+  {
+    "case_id": "T07_NEGATIVE_UNCERTAINTY",
+    "input": {
+      "measured_value": 12,
+      "limit_value": 15,
+      "unit": "mm",
+      "uncertainty": -0.2,
+      "comparator": "<",
+      "context": "dimension_inspection"
+    },
+    "expected": "CONSTRAINT_VIOLATION"
+  },
+  {
+    "case_id": "T08_UNKNOWN_COMPARATOR",
+    "input": {
+      "measured_value": 12,
+      "limit_value": 15,
+      "unit": "mm",
+      "uncertainty": 0.2,
+      "comparator": "?",
+      "context": "dimension_inspection"
+    },
+    "expected": "INVALID_TYPE"
+  },
+  {
+    "case_id": "T09_WRONG_CONTEXT",
+    "input": {
+      "measured_value": 12,
+      "limit_value": 15,
+      "unit": "mm",
+      "uncertainty": 0.2,
+      "comparator": "<",
+      "context": "chemical_analysis"
+    },
+    "expected": "OUT_OF_DOMAIN"
+  },
+  {
+    "case_id": "T10_DIMENSION_MISMATCH",
+    "input": {
+      "measured_value": 12,
+      "limit_value": 15,
+      "unit": "g",
+      "uncertainty": 0.2,
+      "comparator": "<",
+      "context": "dimension_inspection"
+    },
+    "expected": "INVALID_TYPE"
+  },
+  {
+    "case_id": "T11_UNCERTAINTY_EXCEEDS_LIMIT",
+    "input": {
+      "measured_value": 12,
+      "limit_value": 0.1,
+      "unit": "mm",
+      "uncertainty": 0.2,
+      "comparator": "<",
+      "context": "dimension_inspection"
+    },
+    "expected": "CONSTRAINT_VIOLATION"
+  },
+  {
+    "case_id": "T12_MISSING_UNCERTAINTY",
+    "input": {
+      "measured_value": 12,
+      "limit_value": 15,
+      "unit": "mm",
+      "comparator": "<",
+      "context": "dimension_inspection"
+    },
+    "expected": "INCOMPLETE"
+  }
+]
