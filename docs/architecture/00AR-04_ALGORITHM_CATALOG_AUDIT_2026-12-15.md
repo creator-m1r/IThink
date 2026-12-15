@@ -1,6 +1,6 @@
 # Аудит каталога алгоритмов IThink — 2026-12-15
 
-**Версия:** 1.5  
+**Версия:** 1.6  
 **Статус:** структурный аудит; проверка дерева и выборочных документов выполнена, полное построчное доказательство эквивалентности и независимое исполнение всех алгоритмов не заявляются.  
 
 **Объект:** ветка main репозитория creator-m1r/IThink.
@@ -1020,5 +1020,61 @@ AL-46 не повторяет AL-44: он не ищет первичный ме�
 - Переносимость причинных механизмов IThink не проверялась.
 - Независимое воспроизведение не выполнялось.
 - Программная реализация AL-46 не заявляется.
+- Статус остаётся L1.
+- Новый номер AL-AR04 не назначен; контрольный gate раздела 20 остаётся обязательным.
+
+
+## 32. Дополнение: обратные связи, циклическая причинность и динамические режимы — алгоритм 47
+
+### 32.1. Разграничение с существующими алгоритмами
+
+AL-43 восстанавливает скрытые состояния и оценивает наблюдаемость/идентифицируемость; AL-44 обнаруживает локальные причинные механизмы и их композицию; AL-46 проверяет межсредовую инвариантность. Эти алгоритмы не задают полного цикла восстановления замкнутых причинных контуров, разделения лаговых и одновременных рёбер, поиска strongly connected components, анализа задержек, динамических режимов и устойчивости.
+
+AL-47 не считает SCC или двустороннюю корреляцию доказательством реальной обратной связи. Он строит конкурирующие динамические модели, проверяет альтернативы (общий драйвер, скрытое состояние, измерительная задержка, контроллер), сохраняет неопределённость и отдельно оценивает причинную структуру и устойчивость.
+
+### 32.2. Научные основания
+
+В раздел 22 научного каталога добавлены:
+1. Jin et al. (2025), *Directed Cyclic Graphs for Simultaneous Discovery of Time-Lagged and Instantaneous Causality from Longitudinal Data Using Instrumental Variables*, JMLR 26(22).
+2. Allione, Del Tatto & Laio (2025), *Linear Scaling Causal Discovery from High-Dimensional Time Series by Dynamical Community Detection*, Physical Review Letters 135, 047401.
+3. Nathaniel et al. (2025), *Deep Koopman operators for causal discovery*, Communications Physics 8, 513.
+4. Maadi & Cripps (2026), *Bayesian Causal Discovery in Directed Cyclic Graphs with Closed-Form Lag Bayes Factors*, UAI 2026, PMLR 337.
+5. Pillonetto, Chen & Ljung (2026), *A unified view of system identification in the learning era*, Nature Reviews Electrical Engineering.
+6. Zhang et al. (2026), *System identification for complex dynamical systems: a survey*, Complex Engineering Systems.
+7. Sivaranjani et al. (2026), *Control-oriented system identification: Classical, learning, and physics-informed approaches*, Annual Reviews in Control.
+8. Paldino & Bontempi (2026), *Causal discovery in multivariate time series through mutual information featurization*, International Journal of Forecasting.
+9. Wang et al. (2024), *A survey of causal discovery based on functional causal model*, Engineering Applications of Artificial Intelligence.
+
+Подтверждённые положения:
+- циклические причинные графы можно исследовать при явных предпосылках; инструменты/инструментальная информация могут быть важны для идентификации;
+- временные и одновременные связи требуют раздельного представления;
+- взаимно влияющие переменные могут формировать динамические сообщества для иерархической агрегации;
+- nonlinear feedback, timescale mixing и nonstationarity ограничивают простые методы временной причинности;
+- Koopman-подходы исследуют нелинейную динамику через обучаемое представление, но зависят от качества представления и данных;
+- идентификация, оценка состояния и управление взаимозависимы; пригодность для краткосрочного прогноза не равна гарантии устойчивости/безопасности управления.
+
+### 32.3. Созданный практический алгоритм 47
+
+Создан файл `docs/human-thought-algorithms/47_FEEDBACK_LOOPS_CYCLIC_CAUSALITY_AND_DYNAMIC_REGIMES.md`, версия 1.0, статус L1.
+
+Содержание:
+- 36 последовательных шагов от границ системы и временного разрешения до динамической модели и фальсификации;
+- 8 структур данных: SystemBoundaryRecord, TemporalMeasurementProfile, DynamicEdgeRecord, FeedbackLoopRecord, StronglyConnectedComponentMap, DynamicRegimeRecord, DynamicModelRecord, DynamicSystemKnowledgeRecord;
+- 28 инвариантов;
+- 12 классов ошибок и восстановительных действий;
+- 16 метрик;
+- 16 экспериментальных программ EXP-47-01–16;
+- отдельное разделение лаговых/мгновенных связей, SCC, петлевых путей, задержек, динамических сообществ, режимов и устойчивости.
+
+Индекс обновлён до 47; научный каталог дополнен разделом 22.
+
+### 32.4. Открытые проверки
+
+- EXP-47-01–16 не выполнялись.
+- Алгоритм не запускался на синтетических или реальных временных рядах IThink.
+- Качество восстановления циклических графов, лагов и режимов не измерялось.
+- Анализ устойчивости конкретной системы IThink не проводился.
+- Вмешательства и независимое воспроизведение не выполнялись.
+- Программная реализация AL-47 не заявляется.
 - Статус остаётся L1.
 - Новый номер AL-AR04 не назначен; контрольный gate раздела 20 остаётся обязательным.
