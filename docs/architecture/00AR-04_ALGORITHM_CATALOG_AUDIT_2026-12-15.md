@@ -684,3 +684,57 @@ AL-121 содержит:
 - Сквозная интеграция AL-22 → AL-40 → AL-37/39 → AL-14 не выполнена.
 - Статус алгоритма остаётся L1.
 - Новый номер AL-AR04 не назначен; контрольный gate раздела 20 остаётся в силе.
+
+
+## 26. Дополнение: проверка границ применимости и устойчивости знания — алгоритм 41
+
+### 26.1. Аудит существующих связей
+
+Проверены алгоритмы 34, 36, 39 и 40, а также научный каталог. Алгоритмы 34 и 35 дают инварианты и контрактные проверки; 36 отслеживает ошибку предсказания и неопределённость; 39 диагностирует отклонения и контрпримеры; 40 выбирает следующее познавательное действие. Однако эти элементы не образуют полного claim-level протокола, который одновременно фиксирует applicability domain, покрытие условий, разделение независимых данных, калибровку, conformal assumptions, OOD/shift audit, selective risk и повторную валидацию. Алгоритм 41 закрывает именно этот контур.
+
+### 26.2. Исследовательские основания
+
+Проверены:
+1. Kwon & Kim (2026), *Conformal selective prediction with cost aware deferral for safe clinical triage under distribution shift*, Scientific Reports 16, 10016. Авторы объединяют калибровку, conformal prediction и deferral по ожидаемой стоимости в конкретной задаче клинического триажа.
+2. *Uncertainty quantification of surrogate models using conformal prediction* (2026), Machine Learning: Science and Technology. Исследуются conformal error bars для surrogate models и пространственно-временных выходов.
+3. Nanopoulos & Buza (2025), *Conformal prediction for out-of-distribution time-series classification*, Applied Intelligence 55, 823.
+4. Lu & Ishwaran (2026), *General OOD detection via model-aware and subspace-aware variable priority*, Knowledge and Information Systems 68, 250.
+5. Paplhám et al. (2026), *Evaluating Epistemic Uncertainty: Beyond OOD Detection and Active Learning*, arXiv:2607.14817. Обсуждается оценка epistemic uncertainty через reducible error/regret.
+6. Jürgens et al. (2025), *A calibration test for evaluating set-based epistemic uncertainty representations*, Machine Learning 114, 202.
+7. Sokol, Moniz & Chawla (2026), *Conformalized selective regression*.
+8. Moussa (2026), *Auditing conformal prediction under distribution shift: a detectability boundary, exact label-budget design, and repair*. Работа подчёркивает границу обнаружимости: unlabeled target inputs не позволяют подтвердить coverage при произвольном изменении P(Y|X).
+9. *Beyond uncertainty in modern active learning for trustworthy AI* (2026), Frontiers in Artificial Intelligence, критический обзор методов и ограничений active learning.
+
+Публикации подтверждают конкретные методы и результаты в определённых задачах и при оговорённых предположениях. Они не доказывают абсолютную полноту знания, универсальную OOD-детекцию или гарантированное сохранение coverage при произвольном distribution shift.
+
+### 26.3. Созданный практический алгоритм 41
+
+Создан файл `docs/human-thought-algorithms/41_KNOWLEDGE_VALIDITY_ENVELOPE_AND_APPLICABILITY_BOUNDARIES.md`, версия 1.0, статус L1.
+
+Содержание:
+- разложение знания на проверяемые claims;
+- явное описание applicability domain;
+- матрица evidence coverage;
+- аудит разделения данных и независимости источников;
+- раздельная оценка epistemic/aleatoric uncertainty;
+- калибровка вероятностных прогнозов;
+- conformal prediction и условия статистических гарантий;
+- OOD detection и анализ distribution/concept shift;
+- selective risk, abstention и передача человеку;
+- стресс-тесты, контрпримеры и временной drift;
+- Knowledge Validity Envelope;
+- 24 инварианта и 15 экспериментальных программ EXP-41-01–15.
+
+Индекс обновлён до 41; научный каталог дополнен разделом 16.
+
+### 26.4. Открытые проверки
+
+- EXP-41-01–15 не выполнялись.
+- Независимая разметка applicability domain не проводилась.
+- Калибровка и conformal coverage на независимых данных не измерялись.
+- OOD/concept-shift тесты не выполнялись.
+- Selective risk–coverage curve для IThink не построена.
+- Механизм abstention/deferral не реализован.
+- Сквозная интеграция AL-34/36/39/40 → AL-41 → AL-14 не выполнена.
+- Статус алгоритма остаётся L1.
+- Новый номер AL-AR04 не назначен; контрольный gate раздела 20 остаётся в силе.
