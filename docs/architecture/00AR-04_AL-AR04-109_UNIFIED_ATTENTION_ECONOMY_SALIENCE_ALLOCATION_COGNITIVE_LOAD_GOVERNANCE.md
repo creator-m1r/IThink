@@ -1,8 +1,8 @@
 # AL-AR04-109 — Unified Attention Economy, Salience Allocation & Cognitive Load Governance
 
 **Document class:** AL-AR04 / substrate-independent cognitive algorithm specification  
-**Версия (Version):** 1.0  
-**Статус (Status):** Research-to-engineering specification; hypotheses and implementation contracts are explicitly separated.  
+**Версия (Version):** 1.1  
+**Статус (Status):** Research-to-engineering specification; hypotheses and implementation contracts are explicitly separated.  **История версии:** 1.0 — исходная спецификация, 18 алгоритмов; 1.1 — исследовательское расширение, Algorithms 19–24, EXP-109-15–20 и источники 2025–2026 годов. Исходные разделы 1–39 и Algorithms 1–18 сохранены.  
 **Predecessors:** AL-AR04-040 (adaptive exploration and curiosity), AL-AR04-074 (long-term memory fabric), AL-AR04-082 (self-model and metacognitive calibration), AL-AR04-095 (prediction error and model revision), AL-AR04-096 (active experiment selection), AL-AR04-097 (evidence integration), AL-AR04-098 (concept formation), AL-AR04-101 (planning and action), AL-AR04-102 (social cognition), AL-AR04-103 (communication), AL-AR04-104 (teaching and knowledge transmission), AL-AR04-107 (uncertainty and epistemic risk), AL-AR04-108 (value, preference and normative choice).  
 **Next:** AL-AR04-110 — to be declared after continuity review.
 
