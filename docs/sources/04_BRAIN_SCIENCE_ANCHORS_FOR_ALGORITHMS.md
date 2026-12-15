@@ -45,3 +45,14 @@
 4. Не «мозг = numbered list»
 
 См. `docs/architecture/00BA_FUNCTIONAL_UNIFIED_BRAIN_ALGORITHMS.md`
+
+
+## 11. Event Segmentation: prediction error и prediction uncertainty
+→ `26_EVENT_SEGMENTATION_AND_SITUATION_MODEL` · расширение `36_DUAL_SIGNAL_EVENT_BOUNDARY_AND_MODEL_REVISION`
+
+- *Multiple event segmentation mechanisms in the human brain* (2026), eLife: https://pmc.ncbi.nlm.nih.gov/articles/PMC13341109/ . Вычислительное моделирование и fMRI; исследуются отдельно error-driven и uncertainty-driven границы. Поддерживает различение сигналов в исследованной задаче, не доказывает алгоритм IThink.
+- Shim, W. M. et al. (2026), *Constructing events across perception, action, and thought*, Trends in Neurosciences. DOI: https://doi.org/10.1016/j.tins.2026.10.002 . Обзор внешних и внутренних границ событий в восприятии, действии, мышлении и памяти.
+- Furutachi, S. & Hofer, S. B. (2026), *Rethinking Predictive Processing*, Annual Review of Neuroscience, 49, 471–494. DOI: https://doi.org/10.1146/annurev-neuro-102124-031410 . Обзор эмпирических ограничений и неоднозначностей интерпретации prediction error.
+- Zacks, J. M. et al. (2007), *Event perception: A mind-brain perspective*. Psychological Bulletin, 133(2), 273–293. DOI: https://doi.org/10.1037/0033-2909.133.2.273 . Базовая рамка Event Segmentation Theory.
+
+**Разделение уровней:** PE и PU — разные вычислительные сигналы; конкретная матрица решений, пороги и внутренние триггеры алгоритма 36 — инженерная гипотеза IThink, нуждающаяся в отдельной проверке.
