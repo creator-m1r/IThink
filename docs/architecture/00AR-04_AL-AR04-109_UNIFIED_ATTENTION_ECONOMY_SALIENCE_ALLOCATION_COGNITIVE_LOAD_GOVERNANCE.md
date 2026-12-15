@@ -1215,3 +1215,242 @@ AL-AR04-109 connects:
 The resulting architecture treats attention as a first-class governed resource: demands are registered with attribution, capacity is estimated with uncertainty, salience is computed per channel and never conflated with value, selection is tested rather than assumed, switching carries a charged cost and a verified resumption point, load is decomposed and reduced without deleting correctness-relevant structure, overload produces declared and reversible degradation, vigilance is maintained structurally rather than by exhortation, allocation across agents respects floors, interruptions pass a published gate, capture is audited independently, and the policy that governs all of this is versioned, evaluated and reversible.
 
 **Final principle:** attention is governed correctly only when the system can show what demanded processing and on whose authority, what capacity it assumed and with what uncertainty, which channels made a signal salient and which value ranking disagreed with them, what was selected and what was suppressed with what measured effect, what a switch cost and where work can be resumed, how load was decomposed and what was preserved when it was reduced, what degradation was declared and which guarantee it affected, how vigilance was maintained and with what evidence of restoration, who received attention and who was starved, which interruptions were admitted and at what measured price, who audited the capture and what was remedied, and how the whole policy can be corrected. Engagement, absorption and a clean utilisation figure are not substitutes for value. Similarity to human or animal attention behaviour is a research claim to be tested, never a shortcut to claiming consciousness, subjective experience or phenomenal attention.
+
+
+---
+
+## 40. 2025–2026 research extension — selection history, predictive context, attention-state transitions and effort regulation
+
+**Version:** 1.1 addendum  
+**Purpose:** add research-derived operations not separately represented in v1.0. The original sections 1–39 and Algorithms 1–18 remain unchanged. The extension does not claim that the new findings validate the whole architecture.
+
+### 40.1. Gap analysis
+
+The v1.0 specification already covers capacity budgets, salience channels, priority conflict, selection/filtering, switching and resumption, cognitive load, overload, vigilance, mind-wandering, multi-agent allocation, interruptions, capture, deep work, exploration/exploitation, salience-value misalignment and policy revision.
+
+The literature update reveals narrower gaps:
+1. selection history is not identical to current reward or physical salience; learned priority can persist and interact with goals;
+2. some extra-target information can predict target location or timing and reduce attentional uncertainty;
+3. attention state can be described along two independent axes: external/internal and on-task/off-task;
+4. cognitive demand, appraisal, regulation and outcome must be separated before describing informational stress;
+5. attention control contributes to working-memory task performance, but the constructs must not be collapsed;
+6. reducing choice demand can speed decisions without improving choice quality, consistent with effort conservation rather than automatic performance gain.
+
+These gaps justify six supplementary algorithms. They refine rather than replace the original procedures.
+
+### 40.2. Algorithm 19 — Separate current goals, physical salience and selection history
+
+**Input:** task goal, candidate signals, physical features, prior selections, reward history and context.  
+**Output:** SelectionInfluenceProfile with independent goal, bottom-up and history components.
+
+**Procedure:**
+1. Record the current task goal and its authorization separately from candidate stimulus features.
+2. Estimate physical salience without using the history of previous selections.
+3. Reconstruct selection history from timestamped observations, not retrospective self-explanation alone.
+4. Record the reward, feedback or predictive outcome associated with prior selection.
+5. Estimate the current goal-directed contribution to selection.
+6. Estimate stimulus-driven contribution under conditions where goal relevance is controlled.
+7. Estimate selection-history contribution under conditions where current reward and physical salience are controlled.
+8. Test whether a previously selected or rewarded feature continues to attract priority after the task or reward contingency changes.
+9. Test interactions among goal, physical salience and selection history; do not assume additive effects.
+10. Record the context and persistence interval for each effect.
+11. Do not treat a history-driven selection as irrational by default; it may be an efficient learned shortcut in a stable environment.
+12. Mark the effect as maladaptive only when it systematically harms the current objective or violates a protected constraint.
+13. Update the selection policy only after held-out testing and preserve the prior policy.
+
+**Failure branches:** history is confused with current reward; physical salience is used as a proxy for learned priority; one task's history is transferred to a different context; all persistence is labelled bias.
+
+**Recovery:** run a factorial test that independently varies goal, physical salience and learned history; narrow the policy scope; preserve both successful and failed transfer cases.
+
+**Verification:** train attention toward a rewarded cue, reverse the contingency, change the task goal and test selection persistence, adaptation speed, false capture and missed relevant signals.
+
+**Evidence boundary:** Theeuwes (2025) reviews top-down, bottom-up and selection-history influences; Anderson et al. (2025/2026) describe how selection history shapes strategic attention; Le Pelley (2026) reviews reward learning as a source of attentional prioritization. These reviews support separating mechanisms, not one universal weighting formula.
+
+### 40.3. Algorithm 20 — Validate predictive extra-target context before filtering it
+
+**Input:** target definition, candidate context cues, event history, current task and privacy/access constraints.  
+**Output:** PredictiveContextCueRecord with validated scope, expiry and processing cost.
+
+**Procedure:**
+1. Define the target event and the prediction horizon.
+2. Identify contextual signals that are not themselves target features but may predict target presence, location, timing or state.
+3. Record each cue's provenance and whether it is legitimately available to the system.
+4. Estimate the cue-target relationship on a training sample.
+5. Evaluate incremental predictive value against a target-only baseline on held-out episodes.
+6. Use shuffled, counterfactual or matched controls to test whether the cue is merely correlated through a data-collection artifact.
+7. Measure whether using the cue improves detection, search time or error rate; report all three separately.
+8. Estimate the computational, privacy and attention cost of retaining the cue.
+9. Keep only cues with demonstrated incremental utility or a justified safety role.
+10. Attach the cue to a bounded context and expiry condition.
+11. Monitor distribution shift and revoke the cue when its predictive relationship no longer holds.
+12. Do not equate "task-irrelevant" with "informationally useless".
+13. Do not use the finding to justify indiscriminate background surveillance or collection.
+
+**Failure branches:** cue works only in training; spurious correlation is treated as stable; predictive context is retained without authorization; processing costs exceed benefit.
+
+**Recovery:** remove or restrict the cue, obtain a new held-out evaluation and re-check permissions.
+
+**Verification:** compare target-only, target-plus-valid-cue, target-plus-shuffled-cue and target-plus-spurious-cue conditions across changed contexts.
+
+**Evidence boundary:** Geng et al. (2026) review evidence that some extra-target information carries target-predictive signals that can reduce attentional uncertainty. The result supports testing auxiliary context, not collecting every available signal.
+
+### 40.4. Algorithm 21 — Represent attention state on independent direction and goal-relevance axes
+
+**Input:** current task, external input stream, internal retrieval/simulation events and state observations.  
+**Output:** AttentionStateVector with separate direction and task-relevance coordinates.
+
+**Procedure:**
+1. Estimate direction independently: external, internal or mixed.
+2. Estimate goal relation independently: on-task, off-task, transitional or unknown.
+3. Do not infer off-task from internal attention; memory retrieval and planning can be on-task.
+4. Do not infer on-task from external attention; an external distraction can be off-task.
+5. Record the current task state and the evidence used to classify it.
+6. Estimate the value of continued external sampling.
+7. Estimate the value of internal retrieval, simulation or reflection.
+8. Estimate opportunity cost and transition cost for each possible state change.
+9. Permit transitional or ambiguous states when evidence is insufficient.
+10. Use task outcomes to validate state classifications; do not treat a label as its own evidence.
+11. Preserve the time series so transitions can be studied, not only isolated state labels.
+12. Keep any neural or physiological interpretation separate from behavioral state annotation.
+
+**Failure branches:** internal equals distraction; external equals task focus; transition states are forced into a binary label; theoretical neurochemical mapping is treated as established operational fact.
+
+**Recovery:** restore the two-axis representation, allow UNKNOWN/TRANSITION and re-evaluate with independent task evidence.
+
+**Verification:** test a matrix of external-on-task, external-off-task, internal-on-task, internal-off-task and transition cases; compare independent annotators and task outcomes.
+
+**Evidence boundary:** Verschooren et al. (2026) propose a two-axis framework for external/internal and on-task/off-task states, with transitions shaped by goal value and opportunity cost. Their proposed neuromodulatory mappings remain a theoretical framework, not a required implementation.
+
+### 40.5. Algorithm 22 — Separate informational demand, appraisal, regulation and outcome
+
+**Input:** time series of information characteristics, task conditions, agent appraisal, regulatory actions and outcomes.  
+**Output:** InformationalDemandProfile with four separately recorded stages.
+
+**Procedure:**
+1. Measure informational demand features: complexity, uncertainty, density, rate of change, ambiguity, urgency and emotional salience.
+2. Record prior knowledge, controllability, available resources and task importance.
+3. Record appraisal or interpretation of the demand separately from its objective features.
+4. Record regulatory response: filtering, increased effort, task switching, help seeking, withdrawal, pacing or recovery.
+5. Record outcomes separately: performance, errors, subjective report, physiological indicators and delayed effects.
+6. Distinguish a transient high-demand episode from sustained demand requiring repeated regulation.
+7. Check whether regulation preserves performance at increased effort or whether performance itself deteriorates.
+8. Consider alternative explanations including sleep pressure, illness, interface design, motivation and environmental stressors where relevant and authorized.
+9. Do not diagnose stress, fatigue or a clinical condition from information volume, one questionnaire or one physiological measure.
+10. Test whether the proposed informational-stress construct adds predictive value beyond established measures of cognitive load, workload, fatigue and stress.
+11. Evaluate recovery after demand reduction or a change in regulation strategy.
+12. Preserve null results and evidence that the proposed construct adds no explanatory value.
+
+**Failure branches:** demand is labelled stress without appraisal; all workload is called overload; disengagement is treated as recovery; a narrative synthesis is presented as a validated syndrome.
+
+**Recovery:** separate the four stages, restore construct-specific measures and downgrade unsupported labels.
+
+**Verification:** longitudinal design with baseline, demand manipulation, appraisal, regulation, performance, recovery and comparison against established workload/stress instruments.
+
+**Evidence boundary:** the 2026 Frontiers in Network Physiology article is a narrative conceptual synthesis. It explicitly distinguishes informational demand from a possible stress-related regulatory response and calls for further operational testing. This algorithm preserves that uncertainty rather than treating informational stress as a settled diagnostic construct.
+
+### 40.6. Algorithm 23 — Test attention control and working-memory capacity as related but distinct constructs
+
+**Input:** task performance, working-memory task measures, attention-control measures, interference conditions and task structure.  
+**Output:** AttentionControlWMCProfile with competing explanatory models.
+
+**Procedure:**
+1. Define the target cognitive ability and the tasks used to measure it.
+2. Select working-memory measures and attention-control measures separately.
+3. Record task impurity: each task may require perception, language, strategy, motivation and motor response in addition to the target construct.
+4. Measure goal maintenance, interference management and inhibition under controlled conditions.
+5. Measure storage/manipulation demands independently where possible.
+6. Test whether attention-control measures explain variance in complex-task performance beyond working-memory measures.
+7. Test the reverse possibility: whether working-memory measures explain unique variance beyond attention-control measures.
+8. Compare alternative models on held-out tasks and populations.
+9. Do not conclude that working memory is reducible to attention control from shared predictive variance.
+10. Do not assume a single fixed working-memory capacity across all materials, strategies and task conditions.
+11. Report the task domain and population for every inferred relationship.
+12. Update the architecture only when independent evidence supports the proposed separation.
+
+**Failure branches:** correlation is treated as identity; one test score is called general capacity; shared task demands inflate the relationship; findings from one population are universalized.
+
+**Recovery:** use multiple tasks, model task impurity, compare competing models and restrict claims to tested populations.
+
+**Verification:** compare storage-only, attention-control-only and combined models across perception, learning, problem solving, retrieval and multitasking tasks.
+
+**Evidence boundary:** Lee and Engle (2026) review evidence that attention control may explain a substantial part of working-memory capacity's predictive power across several domains. The review does not establish that working memory is simply attention control or that storage/manipulation processes are absent.
+
+### 40.7. Algorithm 24 — Detect effort conservation when reduced demand does not improve choice quality
+
+**Input:** choice-set size, filtering/shortlist intervention, decision latency, search behavior and outcome quality.  
+**Output:** ChoiceEffortAllocationRecord.
+
+**Procedure:**
+1. Define choice quality before the intervention: accuracy, utility relative to declared criteria, regret, constraint satisfaction or another justified outcome.
+2. Record choice-set size and option quality distribution.
+3. Record the cognitive-demand intervention, such as a shortlist, grouping or simplified interface.
+4. Measure decision latency separately from choice quality.
+5. Where possible, measure search breadth, gaze or interaction coverage.
+6. Compare whether reduced demand leads to better selection, faster selection, narrower search or some combination.
+7. Check whether users conserve effort when the intervention makes a decision easier.
+8. Identify whether the shortlist removed relevant alternatives or disproportionately excluded minority options.
+9. Preserve a route to inspect the full option set when consequential or requested.
+10. Compare across option-set sizes and task domains.
+11. Do not claim that faster choice proves reduced overload or improved decision quality.
+12. Report any trade-off between speed, coverage, quality and effort.
+
+**Failure branches:** latency used as a proxy for quality; shortlist hides an option that changes the decision; effort conservation is interpreted as laziness or failure; a task-specific result is generalized to all recommendation systems.
+
+**Recovery:** restore outcome-based measures, expose the full option set and repeat the comparison with controlled option quality.
+
+**Verification:** vary option-set size and demand reduction; measure decision latency, quality, search breadth, error and regret.
+
+**Evidence boundary:** the 2026 study indexed as PMID 42835092 reports that reducing cognitive demand accelerated decisions but did not improve choice performance as option-set size increased; gaze and EEG measures were interpreted as effort conservation. This is a task-specific result, not a universal law of choice overload.
+
+### 40.8. New invariants
+
+57. Selection history is distinct from current goals, current reward and physical salience.
+58. Selection-history influence is evaluated under changed contingencies and scoped to validated contexts.
+59. Extra-target context may be predictive; it must be validated rather than automatically discarded or indiscriminately collected.
+60. Attention direction and task relevance are independent state dimensions.
+61. Internal processing is not automatically off-task; external processing is not automatically on-task.
+62. Informational demand, appraisal, regulatory response and outcome are separately recorded.
+63. Informational stress remains a testable conceptual construct, not a default diagnosis.
+64. Attention control and working-memory capacity are related hypotheses, not interchangeable labels.
+65. Reduced decision latency does not establish improved choice quality.
+66. Shortlists and filters preserve a route to inspect excluded alternatives when required.
+
+### 40.9. New experimental programmes
+
+#### EXP-109-15 — Selection-history dissociation
+Factorially vary goal relevance, physical salience and prior reward; reverse reward contingencies and test persistence, adaptation and cross-context transfer.
+
+#### EXP-109-16 — Extra-target predictive context
+Compare target-only, validated auxiliary cue, shuffled cue and spurious cue conditions on held-out and shifted environments. Measure accuracy, latency, attention cost and privacy exposure.
+
+#### EXP-109-17 — Two-axis attention-state transitions
+Annotate external/internal and on-task/off-task independently. Test inter-rater reliability, transition prediction and task-outcome validity.
+
+#### EXP-109-18 — Informational demand and regulation
+Measure demand, appraisal, regulatory response and outcome longitudinally. Test whether the proposed informational-stress construct adds explanatory value beyond existing workload and stress measures.
+
+#### EXP-109-19 — Attention control versus working-memory models
+Compare separate and combined models across several cognitive task families. Include task impurity and independent validation.
+
+#### EXP-109-20 — Effort conservation in choice
+Manipulate option-set size and shortlist support; compare latency, search coverage, choice quality and regret.
+
+### 40.10. Additional scientific sources
+
+1. Theeuwes, J. (2025). **Attentional Capture and Control.** *Annual Review of Psychology*, 76, 251–273. DOI: https://doi.org/10.1146/annurev-psych-011624-025340. Review of top-down, bottom-up and selection-history influences.
+2. Anderson, B. A. et al. (2025; volume 2026). **The Attention Habit II: How selection history shapes the strategic control of attention.** *Psychonomic Bulletin & Review*, 33, article 10. DOI: https://doi.org/10.3758/s13423-025-02790-7. Review of how prior selection shapes subsequent attentional priority.
+3. Le Pelley, M. E. (2026). **Prediction and Prioritisation: How Reward Learning Shapes Attentional Capture.** *Quarterly Journal of Experimental Psychology*. DOI: https://doi.org/10.1177/17470218261449808. Review of reward learning and attentional exploitation/exploration.
+4. Geng, J. J., Shomstein, S., Wan, Q. & McEvoy, K. E. (2026). **Task-Irrelevant Information Reduces Attentional Uncertainty.** *Annual Review of Vision Science*, 12, 515–539. DOI: https://doi.org/10.1146/annurev-vision-102122-112153. Review of predictive extra-target information in attentional selection.
+5. Verschooren, S. et al. (2026). **Transition dynamics of external and internal attention across on-task and off-task states.** *Nature Reviews Psychology*, 5, 493–509. DOI: https://doi.org/10.1038/s44159-026-00578-7. Perspective on attentional-state transitions and opportunity cost.
+6. Lee, Y. & Engle, R. (2026). **Beyond Working Memory Capacity: Attention Control as the Underlying Mechanism of Cognitive Abilities.** *Journal of Intelligence*, 14(2), 22. DOI: https://doi.org/10.3390/jintelligence14020022. Review of attention control across cognition domains.
+7. Aydin, E. & Gorgulu, R. (2026). **Informational stress in cognitive systems: a review and conceptual synthesis.** *Frontiers in Network Physiology*. DOI: https://doi.org/10.3389/fnetp.2026.1913737. Narrative conceptual synthesis; distinguish from established diagnostic construct.
+8. **Reducing cognitive demand fails to mitigate choice overload: Multimodal neural and gaze evidence for effort conservation.** (2026). PubMed PMID: 42835092. https://pubmed.ncbi.nlm.nih.gov/42835092/. Empirical study; interpret within its task and sample.
+9. Zhang, M. (2026). **An information-theoretic account of cognitive effort.** Published online 10 May 2026. DOI: https://doi.org/10.1080/09515089.2026.2671371. Philosophical/theoretical account using active inference and information cost; not a settled empirical consensus.
+10. **Why is cognitive effort experienced as costly?** (2025). *Trends in Cognitive Sciences*. DOI: https://doi.org/10.1016/j.tics.2025.10.012. Review of competing explanations of cognitive effort cost.
+
+### 40.11. Version and maturity status
+
+- AL-AR04-109 v1.0: original 18 algorithms and sections 1–39 retained unchanged.
+- AL-AR04-109 v1.1: Algorithms 19–24 and EXP-109-15–20 added as a research extension.
+- The extension is specification-level. No software implementation, independent manual execution, benchmark result or operational deployment is claimed.
+- Existing completion criteria remain in force; the new algorithms require their own tests before any maturity upgrade.
