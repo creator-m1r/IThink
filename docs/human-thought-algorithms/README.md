@@ -7,7 +7,7 @@
 
 [15 Cycle](15_UNIFIED_COGNITIVE_CYCLE.md) · [00BB Runtime](../architecture/00BB_AGI_RUNTIME_MODULE_MAP.md) · [00BA Theory](../architecture/00BA_FUNCTIONAL_UNIFIED_BRAIN_ALGORITHMS.md)
 
-## Рецепты единого мозга (07–53)
+## Рецепты единого мозга (07–54)
 
 | # | Файл | Зерно |
 |---|------|-------|
@@ -46,6 +46,8 @@
 | 52 | [Независимая проверка выполнимости многошагового плана и обнаружение конфликтов до исполнения](52_INDEPENDENT_PLAN_FEASIBILITY_AND_CONFLICT_VERIFICATION.md) | Plan verification / causal links / temporal constraints / resource feasibility / task-and-motion planning / counterexamples |
 
 | 53 | [Локализация причин невыполнимости плана и построение проверяемых вариантов исправления](53_LOCALIZATION_OF_PLAN_INFEASIBILITY_AND_CONSTRAINT_PRESERVING_REPAIR.md) | Plan diagnosis / model repair / conflict sets / hitting sets / counterexamples / invariant-preserving repair |
+
+| 54 | [Проверка устойчивости вывода к составу, порядку и группировке свидетельств](54_EVIDENCE_COMPOSITION_ORDER_AND_GROUPING_ROBUSTNESS.md) | Evidence robustness / flip rate / order sensitivity / grouping / duplicate amplification / lineage |
 
 ## Базовый контур
 
