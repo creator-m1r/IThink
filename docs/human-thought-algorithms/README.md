@@ -7,7 +7,7 @@
 
 [15 Cycle](15_UNIFIED_COGNITIVE_CYCLE.md) · [00BB Runtime](../architecture/00BB_AGI_RUNTIME_MODULE_MAP.md) · [00BA Theory](../architecture/00BA_FUNCTIONAL_UNIFIED_BRAIN_ALGORITHMS.md)
 
-## Рецепты единого мозга (07–46)
+## Рецепты единого мозга (07–47)
 
 | # | Файл | Зерно |
 |---|------|-------|
@@ -38,6 +38,7 @@
 | 44 | [Обнаружение, проверка и композиция причинных механизмов](44_DISCOVERY_AND_COMPOSITION_OF_CAUSAL_MECHANISMS.md) | Causal mechanism discovery / invariant mechanisms / symbolic regression / compositional causal models / counterfactuals |
 | 45 | [Разложение причинного вклада и атрибуция взаимодействующих механизмов](45_CAUSAL_CONTRIBUTION_DECOMPOSITION_AND_ATTRIBUTION.md) | Causal mediation / direct and indirect effects / multiple mediators / interactions / counterfactual attribution |
 | 46 | [Проверка причинной инвариантности и переносимости механизмов между средами](46_CAUSAL_MECHANISM_INVARIANCE_AND_TRANSPORTABILITY.md) | Invariant causal prediction / domain shift / transportability / mechanism stability |
+| 47 | [Обнаружение обратных связей, циклических причинных зависимостей и динамических режимов системы](47_FEEDBACK_LOOPS_CYCLIC_CAUSALITY_AND_DYNAMIC_REGIMES.md) | Feedback loops / cyclic causal graphs / time delays / dynamic regimes / stability |
 
 ## Базовый контур
 
