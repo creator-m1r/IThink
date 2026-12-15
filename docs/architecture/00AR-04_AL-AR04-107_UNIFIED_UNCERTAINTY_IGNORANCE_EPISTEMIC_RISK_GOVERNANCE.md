@@ -1,8 +1,9 @@
 # AL-AR04-107 — Unified Uncertainty, Ignorance & Epistemic Risk Governance
 
 **Document class:** AL-AR04 / substrate-independent cognitive algorithm specification  
-**Версия (Version):** 1.0  
+**Версия (Version):** 1.1  
 **Статус (Status):** Research-to-engineering specification; hypotheses and implementation contracts are explicitly separated.  
+**История версии:** 1.0 — исходная спецификация (18 алгоритмов); 1.1 — добавлены Algorithms 19–24, шесть исследовательских программ и источники 2025–2026 годов; исходные разделы 1–39 и Algorithms 1–18 сохранены.  
 **Predecessors:** AL-AR04-082 (self-model and metacognitive calibration), AL-AR04-087 (assurance case), AL-AR04-095 (prediction error and model revision), AL-AR04-096 (active experiment selection and information gain), AL-AR04-097 (evidence integration and belief revision), AL-AR04-099 (analogical mapping), AL-AR04-100 (causal reasoning), AL-AR04-101 (planning and action), AL-AR04-106 (open-ended inquiry).  
 **Next:** AL-AR04-108 — Unified Value, Preference Formation & Normative Choice Governance.
 
