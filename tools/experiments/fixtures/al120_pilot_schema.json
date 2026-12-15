@@ -1,0 +1,78 @@
+{
+  "schema_id": "IThink.AL120.PILOT.MEASUREMENT.v1",
+  "status": "PROVISIONAL",
+  "status_note": "Pilot fixture only; this label does not claim independent validation or general applicability.",
+  "applicability": {
+    "contexts": [
+      "dimension_inspection"
+    ],
+    "unit_dimensions": {
+      "mm": "length",
+      "cm": "length",
+      "m": "length",
+      "g": "mass"
+    }
+  },
+  "slots": {
+    "measured_value": {
+      "type": "number",
+      "dimension": "length",
+      "required": true,
+      "observed_range": [
+        0,
+        100
+      ]
+    },
+    "limit_value": {
+      "type": "number",
+      "dimension": "length",
+      "required": true,
+      "observed_range": [
+        0,
+        100
+      ]
+    },
+    "unit": {
+      "type": "enum",
+      "values": [
+        "mm",
+        "cm",
+        "m"
+      ],
+      "required": true
+    },
+    "uncertainty": {
+      "type": "number",
+      "dimension": "length",
+      "required": true,
+      "minimum": 0
+    },
+    "comparator": {
+      "type": "enum",
+      "values": [
+        "<",
+        "<="
+      ],
+      "required": true
+    }
+  },
+  "constraints": [
+    {
+      "id": "C01",
+      "rule": "measured_value >= 0"
+    },
+    {
+      "id": "C02",
+      "rule": "limit_value > 0"
+    },
+    {
+      "id": "C03",
+      "rule": "uncertainty >= 0"
+    },
+    {
+      "id": "C04",
+      "rule": "uncertainty <= limit_value"
+    }
+  ],
+  "decision_rule": "Evaluate interval [measured_value-uncertainty, measured_value+uncertainty] against limit. Return ACCEPT only if entire interval satisfies comparator; REJECT only if entire interval violates comparator; otherwise ABSTAIN."
+}
