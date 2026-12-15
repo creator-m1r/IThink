@@ -504,7 +504,7 @@
 5. Overstall, A. M. (2022). *Properties of Fisher information gain for Bayesian design of experiments*. Journal of Statistical Planning and Inference 218, 138–146. https://doi.org/10.1016/j.jspi.2021.10.006  
    Показывает, что Fisher information gain может приводить к избыточности параметров и неидентифицируемости в определённых классах моделей. Поэтому IThink не должен трактовать один FIM-критерий как универсальный эквивалент полной информационной ценности.
 
-6. Ryan, E. G., Drovandi, C. C., McGree, J. M. & Pettitt, A. N. (2016). *A Review of Modern Computational Algorithms for Bayesian Optimal Design*. International Statistical Review 84(1), 128–154. https://doi.org/10.1111/insr.121 diseños  
+6. Ryan, E. G., Drovandi, C. C., McGree, J. M. & Pettitt, A. N. (2016). *A Review of Modern Computational Algorithms for Bayesian Optimal Design*. International Statistical Review 84(1), 128–154. https://doi.org/10.1111/insr.12115  
    Обзор вычислительных методов Bayesian optimal design. Использовать как методологический обзор, а не как отдельное доказательство конкретного алгоритма IThink.
 
 7. *Designing optimal behavioral experiments using machine learning* (2024). https://pmc.ncbi.nlm.nih.gov/articles/PMC10805374/  
