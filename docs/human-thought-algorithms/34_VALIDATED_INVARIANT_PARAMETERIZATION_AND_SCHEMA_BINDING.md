@@ -2,7 +2,7 @@
 
 **Версия:** 1.0  
 **Дата:** 2026-12-15  
-**Статус:** практический рецепт; требует ручного испытания на размеченных наборах.  
+**Статус:** практический рецепт; требует ручного испытания на размеченных наборах. Ограниченный reference harness проверяет binding заранее заданной схемы; см. [AL120-PILOT-001](../experiments/17_AL120_TYPED_BINDING_CONSTRAINT_VALIDATION_PILOT.md).  
 **Архитектурная спецификация:** [AL-AR04-120](../architecture/00AR-04_AL-AR04-120_VALIDATED_INVARIANT_PARAMETERIZATION_TYPED_SLOT_BINDING_AND_CONSTRAINT_PRESERVING_INSTANTIATION.md)  
 **Нормативное ограничение:** `ITHINK_NO_SIMPLIFICATION = TRUE`; нельзя сокращать шаги, проверки, альтернативы или provenance без документированного обоснования и согласования.
 
