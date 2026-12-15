@@ -185,3 +185,15 @@
 **Связь:** выделение структурного каркаса, typed slots, parameter domains, зависимости, constraint-preserving binding, проверка на новых комбинациях и контекстах.
 
 **Ограничения:** structural invariance не тождественна value invariance или causal invariance. Наблюдавшийся диапазон не равен допустимому; устойчивость в обучающих контекстах не доказывает перенос на неизвестные среды.
+
+
+## 15. Временное назначение причинного вклада и отсроченное обучение
+
+- Pignatelli, E., Ferret, J., Geist, M., Mesnard, T., van Hasselt, H. & Toni, L. (2024). *A Survey of Temporal Credit Assignment in Deep Reinforcement Learning*. Transactions on Machine Learning Research. https://arxiv.org/abs/2312.01072. Обзор задачи связывания действий с долгосрочными последствиями при задержанной и шумной обратной связи; рассматривает задержку, dilution, отсутствие влияния и протоколы оценки.
+- Moran, R., Dayan, P. & Dolan, R. J. (2021). *Human subjects exploit a cognitive map for credit assignment*. Proceedings of the National Academy of Sciences, 118(4), e2016884118. https://doi.org/10.1073/pnas.2016884118. Экспериментальная работа о применении когнитивной карты для назначения вклада релевантным действиям.
+- Shouval, H. Z. & Kirkwood, A. (2025). *Eligibility traces as a synaptic substrate for learning*. Current Opinion in Neurobiology, 102978. https://doi.org/10.1016/j.conb.2025.102978. Обзор синаптических следов допустимости как возможного механизма связи кратковременной активности с отсроченной обратной связью.
+- Cone, I., Clopath, C. & Shouval, H. Z. (2024). *Learning to express reward prediction error-like dopaminergic activity requires plastic representations of time*. Nature Communications. https://doi.org/10.1038/s41467-024-50205-3. Исследование временных представлений в моделях ошибки предсказания; показывает необходимость учитывать ограничения фиксированных временных базисов.
+- Maulhardt, S. R., Solway, A. & Charpentier, C. J. (2026). *Information uncertainty influences learning strategy from sequentially delayed rewards*. PLOS Computational Biology. https://doi.org/10.1371/journal.pcbi.1013879. Экспериментальная работа о влиянии неопределённости обратной связи на выбор между eligibility-based и tabular стратегиями назначения вклада.
+- Starkweather, C. K., Babayan, B. M., Uchida, N. & Gershman, S. J. (2017). *Dopamine prediction errors reflect hidden-state inference across time*. Nature Neuroscience, 20, 581–589. https://doi.org/10.1038/nn.4520. Исследование связи сигналов ошибки предсказания с выводом о скрытых состояниях во времени.
+
+**Ограничение переноса:** источники поддерживают отдельные экспериментальные и вычислительные механизмы. Они не подтверждают универсальность одной модели временного обучения и не доказывают биологическую эквивалентность алгоритмов IThink. Для каждого переноса необходимо указывать тип свидетельства, условия, ограничения и независимые проверки.
