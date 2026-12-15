@@ -142,3 +142,16 @@
 **Связь:** выделение повторяющихся пар и последовательностей, различение смежности и зависимости, коррекция на базовые частоты, разделение эпизодической записи и кандидата обобщённой связи.
 
 **Ограничения:** статистическая ассоциация не равна причинности; covariance, ΔP, условная вероятность, mutual information и PMI — разные меры. Возможность наблюдения, контекст, временное окно, происхождение и независимость эпизодов должны быть явными. Нейронные механизмы не переносятся в программный модуль как доказанная анатомическая копия.
+
+
+## 12. Извлечение памяти по частичным ключам, pattern completion и открытый мир
+
+- Liu, K. Y., Gould, R. L., Coulson, M. C., Ward, E. V. & Howard, R. J. (2016). *Tests of pattern separation and pattern completion in humans—A systematic review*. Hippocampus 26(6), 705–717. DOI: https://doi.org/10.1002/hipo.22561. Обзор 62 исследований; для проверки pattern completion авторы рекомендуют retrieval по частичным ключам и контролируемую деградацию сигналов; ни одна рассмотренная работа не выполнила все критерии оптимальной валидности.
+- Theves, S., Grande, X., Düzel, E. & Doeller, C. F. (2024). *Pattern Completion and the Medial Temporal Lobe Memory System*. The Oxford Handbook of Human Memory, pp. 988–1016. DOI: https://doi.org/10.1093/oxfordhb/9780190917982.013.34. Обзор психологического понятия, вычислительных моделей и данных о pattern completion; подчёркивает открытые концептуальные вопросы.
+- *Pattern Separation and Pattern Completion Within the Hippocampal Circuit During Naturalistic Stimuli* (2025), Human Brain Mapping. https://pmc.ncbi.nlm.nih.gov/articles/PMC11775762/. fMRI-анализ непрерывного естественного аудиовизуального материала; результаты относятся к конкретной выборке и парадигме.
+- Yang, H., Lin, Z. & Zhang, M. (2022). *Rethinking Knowledge Graph Evaluation Under the Open-World Assumption*. NeurIPS 2022. https://papers.nips.cc/paper/2022/hash/378226e5df7eded3e401de5c9493143c-Abstract-Conference.html. Неизвестные триплеты в неполном графе нельзя автоматически считать ложными; это меняет требования к оценке link prediction.
+- Lazareva, O. (2025). *Transitive inference and transitivity: Two sides of the same coin?* Journal of the Experimental Analysis of Behavior. DOI: https://doi.org/10.1002/jeab.70031. Обзор различает экспериментальные задачи транзитивного вывода и транзитивность как отношение; общность механизмов остаётся открытой.
+
+**Связь:** retrieval по частичному ключу, контроль interference, различение неизвестного и ложного, проверка false completion, отделение извлечения воспоминания от транзитивного/аналогического вывода.
+
+**Ограничения:** pattern completion не является чисто измеренным универсальным механизмом во всех человеческих задачах. IThink операционализирует проверяемое извлечение сохранённой записи, не заявляя нейронную эквивалентность.
