@@ -67,3 +67,13 @@
 - Hernán, M. A. & Robins, J. M. (2020), *Causal Inference: What If*: https://www.hsph.harvard.edu/miguel-hernan/causal-inference-book/ . Методология целевых испытаний, confounding, временных зависимостей и причинного вывода по наблюдательным данным.
 
 **Правило переноса в IThink:** ассоциация, предсказание, интервенционный эффект и контрфактическое утверждение — разные типы свидетельств. Инвариантность используется как ограничение на множество моделей, но не как самостоятельное доказательство причинности. Причинный вывод всегда ограничивается дизайном, популяцией, контекстом, диапазоном вмешательства и предпосылками.
+
+
+## 13. Иерархическое обнаружение навыков и индукция программ из трасс
+→ `33_REPEATED_SEQUENCE_DISCOVERY_AND_CHUNK_FORMATION` · `35_COMPOSITIONAL_SKILL_CONTRACT_VERIFICATION` · практический рецепт `38_HIERARCHICAL_SKILL_AND_PROGRAM_INDUCTION_FROM_TRACES`
+
+- Harvey, D., Nangue Tasse, G., Rosman, B., Ingram, B. & James, S. (2026), *Unsupervised Hierarchical Skill Discovery*, ICML 2026, PMLR 306:40711–40737: https://proceedings.mlr.press/v306/harvey26a.html . Работа разделяет сегментацию неразмеченных траекторий и грамматическую индукцию иерархии. Включает оценку на Craftax и Minecraft. Результаты относятся к экспериментальной постановке авторов; наблюдательные сегменты сами по себе не раскрывают намерения или управляющие действия.
+- Shao, J.-J. et al. (2026), *Lifting Traces to Logic: Programmatic Skill Induction with Neuro-Symbolic Learning for Long-Horizon Agentic Tasks*, ICML 2026, PMLR 306:110314–110337: https://proceedings.mlr.press/v306/shao26i.html . Извлечение модульных логических программ из interaction traces с явным control flow и динамическими variable bindings. Переносится как принцип отдельного восстановления условий/ветвлений, а не как доказательство корректности произвольной синтезированной программы.
+- Diao, H. et al. (2026), *GATOC: Learning temporal abstraction with the option transition graph attention mechanism*, Expert Systems with Applications, 299, 130071. DOI: https://doi.org/10.1016/j.eswa.2025.130071 . Представляет переходы options графом, с отдельными модулями агрегации навыков и выбора завершения/следующего навыка; эксперименты проведены на робототехнических симуляционных задачах.
+
+**Правило переноса в IThink:** разделять observation-only traces и interaction traces. Первые могут поддерживать сегментацию и обнаружение повторяемой структуры, но не восстанавливают сами по себе действия, цели или управляющую логику. Для логических программ нужны трассы взаимодействия и отдельная проверка условий. Иерархическая грамматика — кандидат модели, а не доказательство корректности, полезности или безопасности навыка. Синтезированный ProgramSkeleton по умолчанию не исполняется.
