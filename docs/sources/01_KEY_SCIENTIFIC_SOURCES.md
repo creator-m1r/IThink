@@ -171,3 +171,17 @@
 **Связь:** переменная длина фрагментов, альтернативные сегментации, границы, ordinal positions, контекст, композиция и независимая оценка полезности.
 
 **Ограничения:** повторяемость, условная вероятность, chunk boundary и task utility — разные величины. Теоретические объяснения statistical learning конкурируют; нейронные корреляты не доказывают единственный механизм.
+
+
+## 14. Инварианты, схемы, параметризация и перенос
+
+- Bein, O. & Niv, Y. (2025). *Schemas, reinforcement learning and the medial prefrontal cortex*. Nature Reviews Neuroscience 26, 141–157. DOI: https://doi.org/10.1038/s41583-024-00893-z. Обзор рассматривает схемы как структурированное знание, обучение через prediction errors, иерархическое построение знания и абстрактное сокращение размерности; это синтез, а не доказательство одного универсального механизма.
+- Webb, T. W., Frankland, S. M., Altabaa, A. et al. (2024). *The relational bottleneck as an inductive bias for efficient abstraction*. Trends in Cognitive Sciences 28(9), 829–843. DOI: https://doi.org/10.1016/j.tics.2024.04.001. Обзор relational bottleneck как inductive bias, фокусирующего представление на отношениях для формирования абстракций; не означает, что атрибуты или контекст всегда несущественны.
+- Chen, Z. & Mo, L. (2004). *Schema induction in problem solving: A multidimensional analysis*. Journal of Experimental Psychology: Learning, Memory, and Cognition 30(3), 583–600. DOI: https://doi.org/10.1037/0278-7393.30.3.583. Эксперименты показывают, что вариативность примеров по отдельным измерениям связана с переносом по соответствующему измерению; более узкие наборы примеров могут вести к более фиксированным схемам.
+- Bing, S., Hochsprung, T., Wahl, J., Ninad, U. & Runge, J. (2024). *Invariance & Causal Representation Learning: Prospects and Limitations*. Transactions on Machine Learning Research. https://openreview.net/forum?id=1p0C6s4BcM. Анализирует предпосылки и ограничения идентификации причинных представлений; инвариантность сама по себе недостаточна.
+- Chen, Z., Zheng, Y., Lai, Z.-R., Guan, Q. & Lin, L. (2024). *Diagnosing and Rectifying Fake OOD Invariance: A Restructured Causal Approach*. AAAI 2024. DOI: https://doi.org/10.1609/aaai.v38i10.29028. Показывает проблему признаков, кажущихся инвариантными в обучающих средах, но не сохраняющих это свойство на unseen domains.
+- Friedrich, J., Fischer, M. H. & Raab, M. (2024). *Invariant representations in abstract concept grounding – the physical world in grounded cognition*. Psychonomic Bulletin & Review 31, 2558–2580. DOI: https://doi.org/10.3758/s13423-024-02522-3. Обзор роли физических инвариантов в grounding абстрактных понятий.
+
+**Связь:** выделение структурного каркаса, typed slots, parameter domains, зависимости, constraint-preserving binding, проверка на новых комбинациях и контекстах.
+
+**Ограничения:** structural invariance не тождественна value invariance или causal invariance. Наблюдавшийся диапазон не равен допустимому; устойчивость в обучающих контекстах не доказывает перенос на неизвестные среды.
