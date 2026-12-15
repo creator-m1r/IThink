@@ -7,7 +7,7 @@
 
 [15 Cycle](15_UNIFIED_COGNITIVE_CYCLE.md) · [00BB Runtime](../architecture/00BB_AGI_RUNTIME_MODULE_MAP.md) · [00BA Theory](../architecture/00BA_FUNCTIONAL_UNIFIED_BRAIN_ALGORITHMS.md)
 
-## Рецепты единого мозга (07–36)
+## Рецепты единого мозга (07–38)
 
 | # | Файл | Зерно |
 |---|------|-------|
@@ -29,6 +29,7 @@
 | 35 | [Составление навыков и проверка контрактов составной процедуры](35_COMPOSITIONAL_SKILL_CONTRACT_VERIFICATION.md) | Compositional skills / assume-guarantee / runtime verification |
 | 36 | [Обнаружение границ событий по ошибке предсказания и неопределённости](36_DUAL_SIGNAL_EVENT_BOUNDARY_AND_MODEL_REVISION.md) | Dual-signal event segmentation / PE + PU |
 | 37 | [Разделение ассоциации, предсказания и причинного влияния через проверяемые вмешательства](37_CAUSAL_HYPOTHESIS_TESTING_WITH_INTERVENTIONS.md) | Causal discovery / interventions / invariance |
+| 38 | [Извлечение иерархии навыков и логических программ из трасс опыта](38_HIERARCHICAL_SKILL_AND_PROGRAM_INDUCTION_FROM_TRACES.md) | Unsupervised skill discovery / grammar induction / program synthesis |
 
 ## Базовый контур
 
