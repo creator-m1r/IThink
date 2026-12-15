@@ -7,7 +7,7 @@
 
 [15 Cycle](15_UNIFIED_COGNITIVE_CYCLE.md) · [00BB Runtime](../architecture/00BB_AGI_RUNTIME_MODULE_MAP.md) · [00BA Theory](../architecture/00BA_FUNCTIONAL_UNIFIED_BRAIN_ALGORITHMS.md)
 
-## Рецепты единого мозга (07–51)
+## Рецепты единого мозга (07–52)
 
 | # | Файл | Зерно |
 |---|------|-------|
@@ -43,6 +43,7 @@
 | 49 | [Восстановление последовательностей состояний, событий и действий по наблюдаемым следам](49_RECONSTRUCTION_OF_STATE_EVENT_AND_ACTION_SEQUENCES.md) | Process mining / event logs / partial-order traces / hidden transitions / state reconstruction / action attribution |
 | 50 | [Выделение повторяющихся структур поведения и формирование обобщённых процедур](50_RECURRING_BEHAVIOR_PATTERNS_AND_GENERALIZED_PROCEDURES.md) | Sequential pattern mining / episode mining / anti-unification / process generalization / program synthesis |
 | 51 | [Контекстный выбор процедур, проверка условий применимости и безопасная маршрутизация](51_CONTEXTUAL_PROCEDURE_SELECTION_AND_SAFE_ROUTING.md) | Contextual policy selection / hierarchical options / hard constraints / abstention / safe routing |
+| 52 | [Независимая проверка выполнимости многошагового плана и обнаружение конфликтов до исполнения](52_INDEPENDENT_PLAN_FEASIBILITY_AND_CONFLICT_VERIFICATION.md) | Plan verification / causal links / temporal constraints / resource feasibility / task-and-motion planning / counterexamples |
 
 ## Базовый контур
 
