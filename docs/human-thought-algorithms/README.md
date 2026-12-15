@@ -7,7 +7,7 @@
 
 [15 Cycle](15_UNIFIED_COGNITIVE_CYCLE.md) · [00BB Runtime](../architecture/00BB_AGI_RUNTIME_MODULE_MAP.md) · [00BA Theory](../architecture/00BA_FUNCTIONAL_UNIFIED_BRAIN_ALGORITHMS.md)
 
-## Рецепты единого мозга (07–49)
+## Рецепты единого мозга (07–50)
 
 | # | Файл | Зерно |
 |---|------|-------|
@@ -40,7 +40,7 @@
 | 46 | [Проверка причинной инвариантности и переносимости механизмов между средами](46_CAUSAL_MECHANISM_INVARIANCE_AND_TRANSPORTABILITY.md) | Invariant causal prediction / domain shift / transportability / mechanism stability |
 | 47 | [Обнаружение обратных связей, циклических причинных зависимостей и динамических режимов системы](47_FEEDBACK_LOOPS_CYCLIC_CAUSALITY_AND_DYNAMIC_REGIMES.md) | Feedback loops / cyclic causal graphs / time delays / dynamic regimes / stability |
 | 48 | [Обнаружение причинных событий, переключений режимов и критических переходов в динамических системах](48_CAUSAL_EVENTS_REGIME_SWITCHES_AND_CRITICAL_TRANSITIONS.md) | Change points / regime shifts / early warning signals / tipping points / causal event graphs / cascades |
-| 49 | [Восстановление последовательностей состояний, событий и действий по наблюдаемым следам](49_RECONSTRUCTION_OF_STATE_EVENT_AND_ACTION_SEQUENCES.md) | Process mining / event logs / partial-order traces / hidden transitions / state reconstruction / action attribution |
+| 49 | [Восстановление последовательностей состояний, событий и действий по наблюдаемым следам](49_RECONSTRUCTION_OF_STATE_EVENT_AND_ACTION_SEQUENCES.md) | Process mining / event logs / partial-order traces / hidden transitions / state reconstruction / action attribution |\n| 50 | [Выделение повторяющихся структур поведения и формирование обобщённых процедур](50_RECURRING_BEHAVIOR_PATTERNS_AND_GENERALIZED_PROCEDURES.md) | Sequential pattern mining / episode mining / anti-unification / process generalization / program synthesis |
 
 ## Базовый контур
 
