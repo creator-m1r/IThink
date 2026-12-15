@@ -56,3 +56,14 @@
 - Zacks, J. M. et al. (2007), *Event perception: A mind-brain perspective*. Psychological Bulletin, 133(2), 273–293. DOI: https://doi.org/10.1037/0033-2909.133.2.273 . Базовая рамка Event Segmentation Theory.
 
 **Разделение уровней:** PE и PU — разные вычислительные сигналы; конкретная матрица решений, пороги и внутренние триггеры алгоритма 36 — инженерная гипотеза IThink, нуждающаяся в отдельной проверке.
+
+
+## 12. Causal discovery, interventions и инвариантность
+→ `31_ASSOCIATIVE_LINK_DISCOVERY_FROM_REPEATED_EXPERIENCE` · `23_ACTION_EFFECT_GROUNDING` · практический рецепт `37_CAUSAL_HYPOTHESIS_TESTING_WITH_INTERVENTIONS`
+
+- Yao, D., Rancati, D., Cadei, R., Fumero, M. & Locatello, F. (2025), *Unifying Causal Representation Learning with the Invariance Principle*, ICLR 2025: https://proceedings.iclr.cc/paper_files/paper/2025/hash/85381f4549b5ddf1d48e2e287d7d3d15-Abstract-Conference.html . Анализирует общую роль симметрий и инвариантностей в causal representation learning; подчёркивает, что используемая инвариантность не обязательно является причинной.
+- Zhou, Z. & Kocaoglu, M. (2026), *Towards Completeness in Causal Discovery from Soft Interventions with Known Targets*, ICML 2026, PMLR 306: https://proceedings.mlr.press/v306/zhou26s.html . Формальная работа о причинном обнаружении при soft interventions с известными целями и латентном смешении; рассматривает межсредовые инвариантности и интервенционные индикаторы.
+- Pearl, J. (2009), *Causality: Models, Reasoning, and Inference*, 2nd ed. Cambridge University Press. Структурные причинные модели, do-оператор и контрфактические вопросы.
+- Hernán, M. A. & Robins, J. M. (2020), *Causal Inference: What If*: https://www.hsph.harvard.edu/miguel-hernan/causal-inference-book/ . Методология целевых испытаний, confounding, временных зависимостей и причинного вывода по наблюдательным данным.
+
+**Правило переноса в IThink:** ассоциация, предсказание, интервенционный эффект и контрфактическое утверждение — разные типы свидетельств. Инвариантность используется как ограничение на множество моделей, но не как самостоятельное доказательство причинности. Причинный вывод всегда ограничивается дизайном, популяцией, контекстом, диапазоном вмешательства и предпосылками.
