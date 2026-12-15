@@ -129,3 +129,16 @@
 [00_EVIDENCE_LEVELS_AND_CONFIDENCE.md](00_EVIDENCE_LEVELS_AND_CONFIDENCE.md)
 [02_OPEN_QUESTIONS_AND_HYPOTHESES.md](02_OPEN_QUESTIONS_AND_HYPOTHESES.md)
 [03_LITERATURE_SYNTHESIS_AND_TRANSFERABLE_IDEAS.md](03_LITERATURE_SYNTHESIS_AND_TRANSFERABLE_IDEAS.md)
+
+
+## 11. Ассоциативное обучение и извлечение статистической структуры
+
+- Conway, C. M. et al. (2026). *The what, how and where of statistical learning: a neurocognitive synthesis*. Nature Reviews Neuroscience. DOI: https://doi.org/10.1038/s41583-026-01100-x. Обзор выделяет prediction-based learning и chunking как разные процессы, взаимодействие которых зависит от задачи, входа и характеристик обучающегося.
+- Kwon, M., Lee, S. W. & Lee, S.-H. (2023). *Hippocampal integration and separation processes with different temporal and spatial dynamics during learning for associative memory*. Human Brain Mapping 44, 3873–3884. DOI: https://doi.org/10.1002/hbm.26319. Эксперимент сообщает о различных временных динамиках интеграции и разделения представлений в исследованной парадигме ассоциативного обучения.
+- *Associative updates for temporal contingencies* (2026). Journal of Mathematical Psychology 128, 102971. DOI: https://doi.org/10.1016/j.jmp.2026.102971. Формальная работа различает temporal contiguity и temporal contingency и показывает роль поправки на фоновую частоту; совместная встречаемость сама по себе не доказывает причинность.
+- *Theta mediated dynamics of human hippocampal-neocortical learning systems in memory formation and retrieval* (2023). Nature Communications. DOI: https://doi.org/10.1038/s41467-023-44011-6. Исследование взаимодействия гиппокампальных и неокортикальных систем при формировании и извлечении памяти; результаты относятся к конкретной задаче и выборке.
+- *How does the brain learn environmental structure? Ten core principles for understanding the neurocognitive mechanisms of statistical learning* (2020). Neuroscience & Biobehavioral Reviews 112, 279–299. DOI: https://doi.org/10.1016/j.neubiorev.2020.01.032. Обзор подчёркивает неоднородность механизмов статистического обучения и влияние внимания/условий.
+
+**Связь:** выделение повторяющихся пар и последовательностей, различение смежности и зависимости, коррекция на базовые частоты, разделение эпизодической записи и кандидата обобщённой связи.
+
+**Ограничения:** статистическая ассоциация не равна причинности; covariance, ΔP, условная вероятность, mutual information и PMI — разные меры. Возможность наблюдения, контекст, временное окно, происхождение и независимость эпизодов должны быть явными. Нейронные механизмы не переносятся в программный модуль как доказанная анатомическая копия.
