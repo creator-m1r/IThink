@@ -1,13 +1,13 @@
 # Алгоритмы человеческого мышления
 
-**Статус:** v1.3-draft  
+**Статус:** v1.4-draft
 **Назначение:** проверяемое мышление + функциональные алгоритмы единого мозга (бумага → ЭВМ → AGI-каркас).
 
 ## Центр
 
 [15 Cycle](15_UNIFIED_COGNITIVE_CYCLE.md) · [00BB Runtime](../architecture/00BB_AGI_RUNTIME_MODULE_MAP.md) · [00BA Theory](../architecture/00BA_FUNCTIONAL_UNIFIED_BRAIN_ALGORITHMS.md)
 
-## Рецепты единого мозга (07–28)
+## Рецепты единого мозга (07–29)
 
 | # | Файл | Зерно |
 |---|------|-------|
@@ -19,11 +19,15 @@
 | 19–21 | [ToM](19_OTHER_MODEL_TOM.md) · [Meta](20_SELF_MODEL_AND_METACOGNITION.md) · [Language](21_COMMUNICATION_AND_LANGUAGE.md) | Social |
 | 22–24 | [Curiosity](22_CURIOSITY_AND_EPISTEMIC_DRIVE.md) · [Action–Effect](23_ACTION_EFFECT_GROUNDING.md) · [Conflict](24_CONFLICT_MONITORING_AND_CONTROL.md) | Explore / ground |
 | 25–26 | [Dual Control](25_DUAL_CONTROL_HABIT_AND_GOAL.md) · [Events](26_EVENT_SEGMENTATION_AND_SITUATION_MODEL.md) | MB–MF / EST |
-| 27 | [Needs / Allostasis](27_HOMEOSTASIS_AND_NEEDS.md) | Control variables |
-| 28 | [Schemas / Scripts](28_SCHEMAS_AND_SCRIPTS.md) | Schema & script |
+| 27–28 | [Needs / Allostasis](27_HOMEOSTASIS_AND_NEEDS.md) · [Schemas / Scripts](28_SCHEMAS_AND_SCRIPTS.md) | Control / schema |
+| 29 | [Связывание сигналов и разделение источников](29_MULTISENSORY_BINDING_AND_SOURCE_SEPARATION.md) | Multisensory causal binding |
 
 ## Базовый контур
 
 [00 MVP](00_MVP_CYCLE.md) · [01 Леммы](01_INPUT_AND_LEMMAS.md) · [03 Pipeline](03_REASONING_PIPELINE.md) · [04 Решение](04_DECISION_AND_OUTPUT.md) · [08 Антипаттерны](08_ANTIPATTERNS.md)
 
-Наука: [sources/04](../sources/04_BRAIN_SCIENCE_ANCHORS_FOR_ALGORITHMS.md)
+Архитектурная спецификация нового рецепта: [AL-AR04-115](../architecture/00AR-04_AL-AR04-115_UNIFIED_MULTISENSORY_CAUSAL_BINDING_RELIABILITY_WEIGHTED_INTEGRATION_AND_SOURCE_SEGREGATION_GOVERNANCE.md).
+
+Аудит каталога: [2026-12-15](../architecture/00AR-04_ALGORITHM_CATALOG_AUDIT_2026-12-15.md).
+
+Наука: [sources/04](../sources/04_BRAIN_SCIENCE_ANCHORS_FOR_ALGORITHMS.md) · [ключевые научные источники](../sources/01_KEY_SCIENTIFIC_SOURCES.md)
