@@ -27,7 +27,7 @@
 | 33 | [Обнаружение повторяющихся последовательностей и составных структур](33_REPEATED_SEQUENCE_DISCOVERY_AND_CHUNK_FORMATION.md) | Sequence learning / chunk formation |
 | 34 | [Параметризация инвариантов и заполнение типизированных слотов](34_VALIDATED_INVARIANT_PARAMETERIZATION_AND_SCHEMA_BINDING.md) | Parameterized schemas / constraint-preserving binding |
 | 35 | [Составление навыков и проверка контрактов составной процедуры](35_COMPOSITIONAL_SKILL_CONTRACT_VERIFICATION.md) | Compositional skills / assume-guarantee / runtime verification |
-| 36 | [Обнаружение границ событий по ошибке предсказания и неопределённости](36_DUAL_SIGNAL_EVENT_BOUNDARY_AND_MODEL_REVISION.md) | Dual-signal event segmentation / PE + PU |
+| 36 | [Обнаружение границ событий по ошибке предсказания и неопределённости](36_DUAL_SIGNAL_EVENT_BOUNDARY_AND_MODEL_REVISION.md) | Dual-signal event segmentation / PE + PU |\n| 37 | [Разделение ассоциации, предсказания и причинного влияния через проверяемые вмешательства](37_CAUSAL_HYPOTHESIS_TESTING_WITH_INTERVENTIONS.md) | Causal discovery / interventions / invariance |
 
 ## Базовый контур
 
