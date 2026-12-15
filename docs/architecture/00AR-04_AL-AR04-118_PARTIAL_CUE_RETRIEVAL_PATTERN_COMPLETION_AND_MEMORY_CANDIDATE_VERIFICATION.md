@@ -399,7 +399,7 @@ AL-118 может извлечь A→B как сохранённое отнош�
 
 ## 14. Научные источники
 
-- Liu, K. Y. et al. *Tests of pattern separation and pattern completion in humans – a systematic review*. Обзор 62 исследований; DOI/публикационные реквизиты сверить по версии принятой рукописи. https://repository.mdx.ac.uk/download/30de60988713299116a6eff4204f5a1b4e19eea9a0564248804f5de575261cba/434313/TestsOfPatternSeparationAndPatternCompletionInHumansASystematicReview_FINAL%20ACCEPTED%20VERSION.pdf
+- Liu, K. Y. et al. *Tests of pattern separation and pattern completion in humans – a systematic review*. Обзор 62 исследований; DOI/публикационные реквизиты сверить по версии принятой рукописи. https://doi.org/10.1002/hipo.22561
 - *Pattern Completion and the Medial Temporal Lobe Memory System* (2024), Oxford Handbook of Cognitive Psychology. https://doi.org/10.1093/oxfordhb/9780190917982.013.34
 - *Pattern Separation and Pattern Completion Within the Hippocampal Circuit During Naturalistic Stimuli* (2025), Human Brain Mapping. https://pmc.ncbi.nlm.nih.gov/articles/PMC11775762/
 - Yang, H., Lin, Z. & Zhang, M. (2022). *Rethinking Knowledge Graph Evaluation Under the Open-World Assumption*. NeurIPS 2022. https://papers.nips.cc/paper/2022/hash/378226e5df7eded3e401de5c9493143c-Abstract-Conference.html
