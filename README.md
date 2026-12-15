@@ -55,6 +55,17 @@ IThink — не утверждение, что мозг работает как 
 - [05. Рабочая тетрадь](docs/human-thought-algorithms/05_WORKBOOK.md)
 - [06. Глоссарий и научные ограничения](docs/human-thought-algorithms/06_GLOSSARY_AND_LIMITS.md)
 
+## Последовательная архитектура AL-AR04
+
+- [AL-AR04-103 — коммуникация, язык, заземление значений и согласование смысла](docs/architecture/00AR-04_AL-AR04-103_UNIFIED_COMMUNICATION_LANGUAGE_GROUNDING_SHARED_REFERENCE_MEANING_NEGOTIATION_GOVERNANCE.md) — 18 алгоритмов.
+- [AL-AR04-104 — обучение, объяснение, следование инструкциям и передача знаний](docs/architecture/00AR-04_AL-AR04-104_UNIFIED_TEACHING_EXPLANATION_INSTRUCTION_FOLLOWING_KNOWLEDGE_TRANSMISSION_GOVERNANCE.md) — 30 алгоритмов, включая сохранённые процедуры приложения.
+- [AL-AR04-105 — метапознание, самоконтроль, калибровка уверенности и когнитивное управление](docs/architecture/00AR-04_AL-AR04-105_UNIFIED_METACOGNITION_SELF_MONITORING_CONFIDENCE_CALIBRATION_COGNITIVE_CONTROL_GOVERNANCE.md) — 24 алгоритма.
+- [AL-AR04-106 — открытое исследование, конкуренция теорий и открытие знаний](docs/architecture/00AR-04_AL-AR04-106_UNIFIED_OPEN_ENDED_INQUIRY_THEORY_COMPETITION_DISCOVERY_GOVERNANCE.md) — 18 алгоритмов.
+- [AL-AR04-107 — неопределённость, незнание и эпистемический риск](docs/architecture/00AR-04_AL-AR04-107_UNIFIED_UNCERTAINTY_IGNORANCE_EPISTEMIC_RISK_GOVERNANCE.md) — 24 алгоритма; версия 1.1 включает исследовательское расширение 2025–2026 годов.
+- [Аудит AL-AR04-103–107 и расширение AL-AR04-107](docs/experiments/18_AL-AR04_103_107_STRUCTURAL_AUDIT_AND_2026_UNCERTAINTY_EXTENSION.md) — инвентаризация, границы ответственности, научные основания и обязательные независимые проверки.
+
+Серия AL-AR04 и документы 00T сохранены как разные документальные семейства. Их соответствие нельзя считать установленным только по сходству названий; перенос и объединение выполняются с проверкой содержания и полной трассируемостью.
+
 ## Архитектура и проверка
 - [Структурный аудит 00T и расширение 00T-14](docs/experiments/17_STRUCTURAL_AUDIT_AND_00T-14_TEMPORAL_CREDIT_ASSIGNMENT.md) — результаты частичного аудита, обнаруженная проблема доступности 00T-13 и проверяемые задачи A291–A310.
 
