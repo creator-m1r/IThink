@@ -155,3 +155,19 @@
 **Связь:** retrieval по частичному ключу, контроль interference, различение неизвестного и ложного, проверка false completion, отделение извлечения воспоминания от транзитивного/аналогического вывода.
 
 **Ограничения:** pattern completion не является чисто измеренным универсальным механизмом во всех человеческих задачах. IThink операционализирует проверяемое извлечение сохранённой записи, не заявляя нейронную эквивалентность.
+
+## 13. Обнаружение последовательностей, chunking и статистическое обучение
+
+- Aslin, R. N. & Saffran, J. R. (2025). *Statistical learning: A core mechanism in a developmental hierarchy*. Current Opinion in Behavioral Sciences 95, 103124. DOI: https://doi.org/10.1016/j.conb.2025.103124. Обзор статистического обучения как извлечения структурной информации из распределений повторяющихся входов; подчёркивается необходимость ограничений и совместного использования поведенческих, вычислительных и нейронных методов.
+- Conway, C. M., Janacsek, K., Buffington, J. & Ullman, M. T. (2026). *The what, how and where of statistical learning: a neurocognitive synthesis*. Nature Reviews Neuroscience. DOI: https://doi.org/10.1038/s41583-026-01100-x. Различает prediction-based learning и chunking; относительный вклад зависит от задачи, входа и характеристик обучающегося.
+- Conway, C. M. et al. (2025). *Addressing the theory crisis in statistical learning research*. npj Science of Learning 10, 68. DOI: https://doi.org/10.1038/s41539-025-00359-6. Обсуждает недостаток устойчивых феноменов для ограничения теорий, construct validity и проблемы установления причинности.
+- Ding, N. (2025). *Sequence chunking through neural encoding of ordinal positions*. Trends in Cognitive Sciences 29(7), 641–654. DOI: https://doi.org/10.1016/j.tics.2025.01.014. Обзор роли порядковых позиций и сигналов, сопровождающих группировку последовательностей; нейронные данные не задают единственный программный алгоритм.
+- Perruchet, P. (2019). *What Mechanisms Underlie Implicit Statistical Learning? Transitional Probabilities Versus Chunks in Language Learning*. Topics in Cognitive Science 11(3), 520–535. DOI: https://doi.org/10.1111/tops.12403. Рассматривает конкурирующие объяснения через переходные вероятности и выделение целостных chunks.
+- Endress, A. D., Slone, L. K. & Johnson, S. P. (2020). *Statistical learning and memory*. Cognition 204, 104346. DOI: https://doi.org/10.1016/j.cognition.2020.104346. Обзор ограничений интерпретации результатов статистической сегментации и вопроса о сохранении выделенных единиц в памяти.
+- *Chunking versus transitional probabilities: Differentiating between theories of statistical learning* (2023). Cognitive Science. DOI: https://doi.org/10.1111/cogs.13284. Сравнение предсказаний chunk-based и transitional-probability approaches.
+- Tosatto, L., Fagot, J., Nemeth, D. & Rey, A. (2024). *Chunking as a function of sequence length*. Animal Cognition 28, 2. DOI: https://doi.org/10.1007/s10071-024-01835-z. Эксперименты на бабуинах; динамика размера chunks зависела от длины последовательности и практики, что нельзя автоматически обобщать на все домены.
+- *Chunking as a rational solution to the speed–accuracy trade-off in a serial reaction time task* (2023). https://pmc.ncbi.nlm.nih.gov/articles/PMC10175304/. Модель и эксперименты связывают формирование chunks с компромиссом скорости и точности в конкретной задаче.
+
+**Связь:** переменная длина фрагментов, альтернативные сегментации, границы, ordinal positions, контекст, композиция и независимая оценка полезности.
+
+**Ограничения:** повторяемость, условная вероятность, chunk boundary и task utility — разные величины. Теоретические объяснения statistical learning конкурируют; нейронные корреляты не доказывают единственный механизм.
