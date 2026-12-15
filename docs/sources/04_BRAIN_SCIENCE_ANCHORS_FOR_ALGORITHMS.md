@@ -255,3 +255,19 @@
 - *A systematic review of synthetic event data generation: overview, challenges, and research directions* (2026). Process Science. https://link.springer.com/article/10.1007/s44311-026-00060-w . Систематический обзор 52 работ; синтетические журналы полезны для benchmark, но есть компромисс контролируемости и реализма.
 
 **Правила переноса в IThink:** исходный журнал отделять от интерпретации; сенсорный сигнал не равен событию; временной порядок не равен причинности; неизвестный переход не равен доказанному silent transition; действие не доказывает намерение; альтернативные сегментации и модели сохраняются, пока наблюдения не различают их.
+
+
+## 25. Выделение повторяющихся структур поведения и формирование обобщённых процедур
+Практический алгоритм: docs/human-thought-algorithms/50_RECURRING_BEHAVIOR_PATTERNS_AND_GENERALIZED_PROCEDURES.md.
+
+- Ouarem, O., Nouioua, F. & Fournier-Viger, P. (2024), *A survey of episode mining*. WIREs Data Mining and Knowledge Discovery 14(2), e1524. https://doi.org/10.1002/widm.1524 . Обзор задач и методов episode mining, включая частотные эпизоды и варианты их определения.
+- Mavroudopoulos, I., Tsichlas, K. & Gounaris, A. (2025), *Sequential pattern detection: similarities and differences across various fields*. Data Mining and Knowledge Discovery 39, 38. https://doi.org/10.1007/s10618-025-01110-w . Унифицирует понятия поиска паттернов в CEP, SPM, string matching и process mining.
+- Chen, Z. & Gan, W. (2024), *Towards episode rules with non-overlapping frequency and targeted mining*. Information Sciences 678, 121028. https://doi.org/10.1016/j.ins.2024.121028 . Неперекрывающаяся частота и anti-monotonicity; основание явно фиксировать правила подсчёта вхождений.
+- Oulad-Naoui, S., Cherroun, H. & Ziadi, D. (2025), *Order, subset construction and sequential pattern mining*. Information Sciences 717, 122348. https://doi.org/10.1016/j.ins.2025.122348 . Формализация последовательного поиска паттернов через автоматы и конструкции подмножеств.
+- Wu, Y. et al. (2025), *OER-Miner: One-Off Episode Rule Mining for Process Event Logs*. IEEE Transactions on Emerging Topics in Computing 13(4), 1497–1509. https://doi.org/10.1109/TETC.2025.3607892 . Поиск one-off episode rules; опубликованная оценка на девяти открытых логах и промышленном журнале.
+- Cerna, D. M. & Kutsia, T. (2023), *Anti-unification and Generalization: A Survey*. IJCAI 2023, 6563–6573. https://doi.org/10.24963/ijcai.2023/736 . Обзор антиунификации как формальной операции обобщения структур и её применений.
+- *Symbolic metaprogram search improves learning efficiency and explains rule learning in humans* (2024). Nature Communications 15, 6847. https://doi.org/10.1038/s41467-024-50966-x . Anti-unification используется для выравнивания общей структуры правил и построения обобщающих программ.
+- Ferreira, M. et al. (2025), *Program Synthesis From Partial Traces*. PLDI 2025. https://doi.org/10.1145/3729316 . Синтез программ по частичным трассам; стоимость/сложность используется для ограничения переобобщения. Полный текст и артефакты требуют отдельного изучения перед реализацией.
+- *A benchmarking study on process model forecasting: univariate vs. multivariate approaches* (2025). Process Science. https://doi.org/10.1007/s44311-025-00031-7 . Раздельные измерения fitness, precision, generalization и simplicity для процессных моделей.
+
+**Правила переноса в IThink:** повторяемость создаёт кандидата паттерна, но не доказывает причинность или необходимость; поддержка считается по независимым экземплярам; gap/overlap/partial-order semantics задаётся явно; обобщение сохраняет контекст, варианты, отрицательные примеры и ограничения; антиунификация не гарантирует полезность результата; fitness, precision, generalization и simplicity измеряются раздельно.
