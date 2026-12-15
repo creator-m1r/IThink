@@ -963,3 +963,62 @@ AL-44 обнаруживает, описывает, проверяет и ком
 - Интеграция с AL-37/40/41/42/43/44 не выполнена.
 - Статус остаётся L1.
 - Новый номер AL-AR04 не назначен; gate раздела 20 остаётся обязательным.
+
+
+## 31. Дополнение: проверка причинной инвариантности и переносимости механизмов — алгоритм 46
+
+### 31.1. Разграничение с существующими алгоритмами
+
+AL-41 задаёт область применимости отдельного знания; AL-42 пересматривает версии понятий и моделей; AL-43 ищет скрытые переменные и проверяет идентифицируемость; AL-44 обнаруживает и специфицирует причинные механизмы; AL-45 оценивает причинные вклады и посреднические пути. Эти документы не задают полного цикла классификации различий между средами, проверки конкретной инвариантности механизма, оценки overlap, транспортируемости и обоснованного отказа от переноса.
+
+AL-46 не повторяет AL-44: он не ищет первичный механизм, а проверяет его устойчивость между явно определёнными средами. Он также не повторяет AL-41: область знания валидируется в AL-41, а AL-46 производит отдельные свидетельства и профиль переносимости, которые могут обновить validation envelope.
+
+### 31.2. Научные основания
+
+В раздел 21 каталога источников добавлены:
+1. Peters, Bühlmann & Meinshausen (2016), *Causal inference by using invariant prediction: identification and confidence intervals*.
+2. Nastl & Hardt (2024), *Do causal predictors generalize better to new domains?*, NeurIPS 2024.
+3. Yao et al. (2025), *Unifying Causal Representation Learning with the Invariance Principle*, ICLR 2025.
+4. Xu & Shao (2025), *ICRL: independent causality representation learning for domain generalization*, Scientific Reports.
+5. Dharmakeerthi, Hur & Liang (2026), *Learning When the Concept Shifts*, JASA.
+6. Zhou et al. (2026), *Is Spurious Correlation Removal Always Learnable?*, ICML 2026.
+7. Wang et al. (2026), *Bridging Domain Invariance and Diversity*, JMLR 27(137).
+8. Zhang et al. (2026), *Generalizing across non-stationary series via learning dynamic causal factors*, Pattern Recognition.
+9. Jalaldoust, Bellot & Bareinboim (2025), *Partial Transportability for Domain Generalization*, arXiv preprint.
+10. *Necessary conditions for valid causal inference from observational data* (2025), methodological review.
+11. *Robust Predictive Modeling Under Unseen Data Distribution Shifts* (2026), Information Systems Research.
+
+Подтверждённые переносимые положения:
+- invariant causal prediction имеет гарантии только при конкретных предпосылках и структуре сред;
+- diversity сред влияет на идентифицируемость и вычислительную сложность;
+- доменная инвариантность представления не всегда означает причинность;
+- причинные признаки не обеспечивают автоматического преимущества по out-of-domain accuracy;
+- measurement, selection, covariate, label и mechanism shifts нельзя смешивать;
+- transportability может быть частичной, с границами вместо точечной оценки;
+- сравнительные baseline и независимая внешняя проверка необходимы.
+
+### 31.3. Созданный практический алгоритм 46
+
+Создан файл `docs/human-thought-algorithms/46_CAUSAL_MECHANISM_INVARIANCE_AND_TRANSPORTABILITY.md`, версия 1.0, статус L1.
+
+Содержание:
+- 36 последовательных шагов от определения механизма и сред до ограниченного решения о переносе;
+- 8 структур данных: EnvironmentRecord, ShiftDiagnosis, MechanismInvarianceHypothesis, InvarianceTestRecord, SupportOverlapReport, TransportabilityAssessment, MechanismPortabilityProfile, CounterexampleRecord;
+- 26 инвариантов корректного выполнения;
+- 10 классов ошибок и восстановительных действий;
+- 14 метрик качества и переносимости;
+- 16 экспериментальных программ EXP-46-01–16;
+- отдельные проверки измерительного сдвига, отбора, overlap, разнообразия сред, мощности теста, эквивалентности, скрытого смешения, локальной неоднородности и частичной идентификации.
+
+Индекс обновлён до 46; научный каталог дополнен разделом 21.
+
+### 31.4. Открытые проверки
+
+- EXP-46-01–16 не выполнялись.
+- На синтетических средах IThink алгоритм не запускался.
+- False invariance acceptance и false shift alarm не измерялись.
+- Переносимость причинных механизмов IThink не проверялась.
+- Независимое воспроизведение не выполнялось.
+- Программная реализация AL-46 не заявляется.
+- Статус остаётся L1.
+- Новый номер AL-AR04 не назначен; контрольный gate раздела 20 остаётся обязательным.
