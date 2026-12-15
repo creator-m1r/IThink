@@ -1,7 +1,7 @@
 # Ключевые научные источники (курируемый список)
 
-**Версия:** 0.3
-**Статус:** расширяется
+**Версия:** 0.4  
+**Статус:** расширяется  
 **Дата обновления:** 2026-12-15
 
 Этот файл содержит научные источники и направления, используемые для обоснования отдельных компонентов IThink. Источник поддерживает только те утверждения, которые действительно исследовались; он не доказывает всю архитектуру IThink.
@@ -19,7 +19,7 @@
 
 ## 2. Рабочая память и когнитивная нагрузка
 
-- Baddeley, A. D. & Hitch, G. (1974) и последующие обновления, включая episodic buffer (2000).
+- Baddeley, A. D. & Hitch (1974) и последующие обновления, включая episodic buffer (2000).
 - Cowan, N. — модели ёмкости и фокуса внимания.
 - Sweller и последующие исследования Cognitive Load Theory.
 
@@ -36,7 +36,7 @@
 ## 4. Метапознание и контроль
 
 - Flavell, J. H. — метапознание.
-- Nelson, T. O. & Narens, L. — мониторинг и контроль.
+- Nelson, T. O. & Narens — мониторинг и контроль.
 - Исследования calibration of confidence и feelings of knowing.
 
 **Связь:** самомониторинг, возврат, уверенность, границы автономии.
@@ -63,8 +63,12 @@
 - Shin, Y. S. & DuBrow, S. (2021). Structuring Memory Through Inference-Based Event Segmentation. Topics in Cognitive Science. DOI: https://doi.org/10.1111/tops.12505
 - Bailey, H. & Smith, M. E. (2024). Event perception and event memory in real-world experience. Nature Reviews Psychology 3, 754–766. DOI: https://doi.org/10.1038/s44159-024-00367-0
 - DuBrow, S. (2024). Events and Boundaries. The Oxford Handbook of Human Memory. DOI: https://doi.org/10.1093/oxfordhb/9780190917982.013.18
+- Nolden, S., Turan, G. & Güler, B. (2024). Prediction error and event segmentation in episodic memory. Neuroscience & Biobehavioral Reviews 157, 105533. DOI: https://doi.org/10.1016/j.neubiorev.2024.105533
+- Güler, B. et al. (2024). Discrete memories of a continuous world: A working memory perspective on event segmentation. Current Research in Behavioral Sciences 6, 100145. DOI: https://doi.org/10.1016/j.crbeha.2023.100145
+- Baror, S. et al. (2026). The role of context in continuity and segmentation. Nature Human Behaviour. DOI: https://doi.org/10.1038/s41562-026-02403-w
+- Shim et al. (2026). Constructing events across perception, action, and thought. Trends in Neurosciences. DOI: https://doi.org/10.1016/j.tins.2026.10.002
 
-**Связь:** сегментация потока на события, ситуационная модель, границы эпизодов, обновление памяти. Механизмы сегментации и причинные интерпретации остаются предметом исследования.
+**Связь:** сегментация потока на события, ситуационная модель, границы эпизодов, обновление памяти. Механизмы сегментации и причинные интерпретации остаются предметом исследования. Работа 2026 года предлагает расширить анализ от внешних сенсорных изменений к границам, возникающим в действиях, целях и внутреннем мышлении; это обзорная интегративная рамка, не окончательно установленный единый механизм.
 
 ## 8. Предсказательная обработка и активный вывод
 
@@ -81,9 +85,19 @@
 - Cheng, Y. et al. (2025). Computational models and neural mechanisms of causal inference in multisensory integration. Scientia Sinica Vitae 55, 1395–1408. DOI: https://doi.org/10.1360/SSV-2024-0160
 - Zhu, H., Beierholm, U. & Shams, L. (2026). Analyzing multisensory integration: Do's and don'ts. Neuroscience & Biobehavioral Reviews. DOI: https://doi.org/10.1016/j.neubiorev.2026.107008
 
-**Связь:** временная и пространственная совместимость, оценка надёжности каждого канала, причинная привязка, разделение независимых источников и проверка эффекта слияния. Важно: сходство сигналов не доказывает общую причину; надёжность зависит от задачи; поведенческие показатели интеграции могут смешивать качество входов, ожидания и собственно связывание.
+**Связь:** временная и пространственная совместимость, оценка надёжности каждого канала, причинная привязка, разделение независимых источников и проверка эффекта слияния. Сходство сигналов не доказывает общую причину; надёжность зависит от задачи.
 
-## 10. Разложение задач, планирование и пошаговое мышление
+## 10. Объектная корреспонденция и сохранение сущностей через окклюзию
+
+- Richard, A. M., Luck, S. J. & Hollingworth, A. (2008). Establishing object correspondence across eye movements: Flexible use of spatiotemporal and surface feature information. Cognition 109, 66–88. DOI: https://doi.org/10.1016/j.cognition.2008.07.004
+- Hollingworth, A. & Franconeri, S. L. (2009). Object correspondence across brief occlusion is established on the basis of both spatiotemporal and surface feature cues. Cognition 113, 150–166. DOI: https://doi.org/10.1016/j.cognition.2009.08.004
+- Teichmann, L. et al. (2022). The nature of neural object representations during dynamic occlusion. https://pmc.ncbi.nlm.nih.gov/articles/PMC9247008/
+- Representing dynamic stimulus information during occlusion (2017). PubMed PMID: 28687328. https://pubmed.ncbi.nlm.nih.gov/28687328/
+- The maintenance and updating of representations of no longer visible objects and their parts (2017). PubMed PMID: 29157410. https://pubmed.ncbi.nlm.nih.gov/29157410/
+
+**Связь:** соответствие объекта до и после саккады/окклюзии, совместное использование пространственно-временных и поверхностных признаков, неполнота представления во время отсутствия наблюдения, раздельное хранение измерения и прогноза. В исследованиях 2008–2009 показано, что вклад признаков зависит от задачи. Работа Teichmann et al. предупреждает, что разные характеристики объекта не обязательно сохраняются одинаково во время окклюзии. Перенос на робототехнику, текстовые сущности и другие модальности требует отдельной проверки.
+
+## 11. Разложение задач, планирование и пошаговое мышление
 
 - Newell & Simon — problem solving.
 - Современные taxonomy of cognitive elements in reasoning.
@@ -91,7 +105,7 @@
 
 **Связь:** декомпозиция, именованные примитивы операций, правила возврата.
 
-## 11. Практические и образовательные применения
+## 12. Практические и образовательные применения
 
 - Pencil-and-paper algorithmics.
 - Cognitive Task Analysis и экспертное моделирование.
