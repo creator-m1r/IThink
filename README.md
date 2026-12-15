@@ -68,6 +68,20 @@ IThink — не утверждение, что мозг работает как 
 - [AL-AR04-109 — экономика внимания, распределение значимости и управление когнитивной нагрузкой](docs/architecture/00AR-04_AL-AR04-109_UNIFIED_ATTENTION_ECONOMY_SALIENCE_ALLOCATION_COGNITIVE_LOAD_GOVERNANCE.md) — 24 алгоритма; v1.1 включает исследовательское расширение 2025–2026 годов.
 - [Аудит AL-AR04-103–109 и расширение AL-AR04-109](docs/experiments/19_AL-AR04_103_109_STRUCTURAL_AUDIT_AND_2026_ATTENTION_EXTENSION.md) — структурная инвентаризация семи документов, границы ответственности, научные основания и план независимой проверки.
 
+- [AL-AR04-110 — сон, консолидация и восстановительные циклы](docs/architecture/00AR-04_AL-AR04-110_UNIFIED_SLEEP_CONSOLIDATION_RESTORATIVE_CYCLE_GOVERNANCE.md) — 18 алгоритмов.
+- [AL-AR04-111 — распределение внимания, арбитраж задач и рабочая память](docs/architecture/00AR-04_AL-AR04-111_UNIFIED_ATTENTION_ALLOCATION_TASK_ARBITRATION_WORKING_MEMORY_SCHEDULING_COGNITIVE_RESOURCE_GOVERNANCE.md) — 24 алгоритма.
+- [AL-AR04-112 — интероцепция, аллостаз и гомеостатические бюджеты](docs/architecture/00AR-04_AL-AR04-112_UNIFIED_INTEROCEPTION_ALLOSTASIS_HOMEOSTATIC_BUDGET_GOVERNANCE.md) — 18 алгоритмов.
+- [AL-AR04-113 — представление когнитивного состояния и синхронизация World Model](docs/architecture/00AR-04_AL-AR04-113_UNIFIED_COGNITIVE_STATE_REPRESENTATION_SITUATION_AWARENESS_STATE_ESTIMATION_WORLD_MODEL_SYNCHRONIZATION_GOVERNANCE.md) — 22 алгоритма. В каталоге обнаружен второй документ с тем же ID; см. аудит.
+- [AL-AR04-114 — восприятие, сенсорная трансдукция и распознавание объектов](docs/architecture/00AR-04_AL-AR04-114_UNIFIED_PERCEPTION_SENSORY_TRANSDUCTION_FEATURE_EXTRACTION_OBJECT_RECOGNITION_GOVERNANCE.md) — библиотека AL114-A01–A25.
+- [AL-AR04-115 — мультимодальная привязка и разделение источников](docs/architecture/00AR-04_AL-AR04-115_UNIFIED_MULTISENSORY_CAUSAL_BINDING_RELIABILITY_WEIGHTED_INTEGRATION_AND_SOURCE_SEGREGATION_GOVERNANCE.md).
+- [AL-AR04-116 — идентичность сущности при пропусках наблюдения](docs/architecture/00AR-04_AL-AR04-116_PERSISTENT_ENTITY_CORRESPONDENCE_ACROSS_PERCEPTUAL_GAPS_OCCLUSION_AND_REAPPEARANCE.md).
+- [AL-AR04-117 — ассоциативные связи и временная обусловленность](docs/architecture/00AR-04_AL-AR04-117_EXPERIENCE_BASED_ASSOCIATIVE_LINK_DISCOVERY_AND_TEMPORAL_CONTINGENCY_ESTIMATION.md).
+- [AL-AR04-118 — извлечение памяти по частичному сигналу](docs/architecture/00AR-04_AL-AR04-118_PARTIAL_CUE_RETRIEVAL_PATTERN_COMPLETION_AND_MEMORY_CANDIDATE_VERIFICATION.md).
+- [AL-AR04-119 — обнаружение повторяющихся последовательностей и chunks](docs/architecture/00AR-04_AL-AR04-119_REPEATED_SEQUENCE_DISCOVERY_BOUNDARY_EVALUATION_AND_HIERARCHICAL_CHUNK_FORMATION.md).
+- [AL-AR04-120 — параметризация инвариантов и типизированная привязка](docs/architecture/00AR-04_AL-AR04-120_VALIDATED_INVARIANT_PARAMETERIZATION_TYPED_SLOT_BINDING_AND_CONSTRAINT_PRESERVING_INSTANTIATION.md).
+- [AL-AR04-121 — композиция навыков и проверка контрактов](docs/architecture/00AR-04_AL-AR04-121_COMPOSITIONAL_SKILL_EXECUTION_CONTRACT_VERIFICATION_GOVERNANCE.md) — 18 фаз композиции и проверки.
+- [Аудит обновлений AL-AR04-110–120 и CI](docs/architecture/00AR-04_ALGORITHM_CATALOG_AUDIT_2026-12-15.md) — инвентаризация, коллизии ID, ограниченный пилот AL-120 и анализ валидатора.
+
 Серия AL-AR04 и документы 00T сохранены как разные документальные семейства. Их соответствие нельзя считать установленным только по сходству названий; перенос и объединение выполняются с проверкой содержания и полной трассируемостью.
 
 ## Архитектура и проверка
