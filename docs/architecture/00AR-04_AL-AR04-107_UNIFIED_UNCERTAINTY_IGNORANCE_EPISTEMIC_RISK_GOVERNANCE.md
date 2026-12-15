@@ -1046,3 +1046,253 @@ AL-AR04-107 connects:
 The resulting architecture treats uncertainty as a first-class cognitive object: detected, typed, represented, calibrated, mapped, priced, acted upon with safeguards, communicated and audited — not as a verbal decoration on conclusions.
 
 **Final principle:** a system handles uncertainty correctly only when it can show what kind of uncertainty it faces, within which reference class its confidence has been scored, what it still does not represent, what it is unwilling to risk, which safeguards it kept, what it told whom, and what later happened. A number without a reference class, a confidence without a score, an ignorance map without a residual, a risk without a tail, and a restraint without a review date are all failures of this algorithm. Similarity to human or animal uncertainty behaviour is a research claim to be tested, never a shortcut to claiming consciousness or biological equivalence.
+
+
+---
+
+## 40. 2026 research extension — local epistemic uncertainty, confidence evaluation and decision deferral
+
+**Version:** 1.1 addendum  
+**Purpose:** extend the original 18 algorithms with recently published research on local calibration error, confidence evaluation, LLM-specific uncertainty sources, uncertainty-method selection and decision-time deferral. The original sections 1–39 and Algorithms 1–18 remain unchanged.
+
+### 40.1. Why this extension is necessary
+
+The original specification already distinguishes uncertainty types, calibration, ignorance, risk, information value, restraint and post-incident audit. Recent research identifies a more precise engineering gap: a system can be calibrated on average and still be systematically overconfident for a particular subgroup or input region. Accuracy, AUC, calibration and decision risk answer different questions. Confidence elicitation and confidence evaluation are separate operations. A predictive distribution and the measure used to summarize it are also separate design choices.
+
+The extension therefore adds local audits and decision-time routing rather than repeating generic confidence calibration.
+
+### 40.2. Algorithm 19 — Separate confidence elicitation from confidence evaluation
+
+**Input:** prediction or judgement, confidence output, target outcome definition, evaluation dataset, intended decision.
+
+**Output:** ConfidenceEvaluationRecord with distinct elicitation method, evaluation method, reference class, scoring results and unresolved limitations.
+
+**Procedure:**
+1. Identify how the confidence value was produced: direct probability output, verbal estimate, model score, ensemble distribution, posterior approximation, interval, set-valued prediction or externally assigned judgement.
+2. Record the confidence-producing mechanism and its version independently from the evaluation procedure.
+3. Define the event whose probability is being estimated before examining outcomes.
+4. Define the reference class, population, task, time horizon and outcome adjudication rule.
+5. Collect predictions before outcomes are known; prevent retrospective editing.
+6. Evaluate discrimination separately from calibration. A model may rank cases correctly while assigning poor probabilities.
+7. Apply a proper scoring rule appropriate to the outcome type; retain the raw score and sample count.
+8. Estimate calibration with uncertainty intervals and disclose sparse bins or insufficient sample size.
+9. Check whether the evaluation set is independent of model fitting, prompt design, threshold selection and previous calibration.
+10. Record whether the confidence method is identifiable from available outputs; do not infer an internal probability from fluent wording alone.
+11. Compare confidence estimates only across compatible reference classes and outcome definitions.
+12. If confidence is not evaluable, mark it UNVALIDATED rather than treating it as calibrated.
+13. Pass the evaluation to AL-AR04-105 for metacognitive control and to Algorithm 20 for local subgroup auditing.
+
+**Failure branches:** confidence is evaluated against an ambiguous outcome; confidence is retrospectively edited; accuracy is mistaken for calibration; a model score is interpreted as probability without validation.
+
+**Recovery:** freeze the outcome definition, rebuild a prospective evaluation set, separate ranking from probability quality, and downgrade the claim until scored evidence exists.
+
+**Verification:** two independent evaluators reproduce the scoring; test a deliberately miscalibrated predictor with high accuracy and a calibrated predictor with weaker discrimination.
+
+**Evidence boundary:** Melo, Varoquaux and le Morvan (ICLR 2026) explicitly distinguish confidence elicitation from evaluation and show why accuracy/AUC, proper scoring rules and calibration capture different aspects. This supports the separation of operations, not a universal estimator.
+
+### 40.3. Algorithm 20 — Audit local calibration, subgroup heterogeneity and grouping loss
+
+**Input:** scored confidence/outcome pairs, subgroup descriptors permitted for the task, sample sizes, deployment population and fairness/privacy policy.
+
+**Output:** LocalCalibrationAudit with global and subgroup estimates, uncertainty intervals, coverage limitations and remediation priorities.
+
+**Procedure:**
+1. Load a frozen evaluation set with outcome adjudication and provenance.
+2. Compute global calibration summaries, but never treat them as sufficient evidence of local reliability.
+3. Partition the evaluation space using predeclared task-relevant features, cohorts, operating conditions or model-input regions.
+4. For each partition, report sample count, outcome prevalence, confidence distribution, error rate and calibration estimate.
+5. Estimate within-bin heterogeneity: cases assigned similar confidence can still have materially different error rates.
+6. Where the data and method permit, estimate grouping loss or an equivalent local excess-risk measure; document the estimator and its assumptions.
+7. Check whether subgroup definitions were selected after inspecting results. If so, label the analysis exploratory and require a held-out confirmation.
+8. Apply minimum sample and uncertainty requirements; suppress or aggregate results when privacy or statistical stability requires it.
+9. Search for compensating errors: overconfidence in one subgroup may be hidden by underconfidence in another.
+10. Compare subgroup results with relevant base rates and decision thresholds.
+11. Identify groups with systematically excessive false confidence, not merely groups with lower average accuracy.
+12. Prioritize remediation by expected decision harm, affected population, reversibility and feasibility.
+13. Re-evaluate after recalibration, data collection or model change using a new held-out sample.
+14. Preserve groups where no reliable estimate is possible as UNASSESSED; do not label them safe.
+15. Report both the benefit and the cost of local auditing, including false alarms and sample burden.
+
+**Failure branches:** subgroup chosen post hoc and presented as confirmatory; tiny subgroup treated as precise; demographic proxy used without authorization; global calibration hides local failure.
+
+**Recovery:** mark exploratory findings, collect independent evidence, use privacy-preserving aggregation where appropriate, and restrict deployment claims to adequately assessed regions.
+
+**Verification:** construct a synthetic predictor whose positive and negative subgroup calibration errors cancel globally; verify that the global metric passes while the local audit detects both errors.
+
+**Evidence boundary:** the ICLR 2026 study by Melo et al. introduces local estimators for grouping loss and excess decision risk and reports systematic subgroup over/under-confidence in LLM question answering. The algorithm adopts the audit requirement; estimator choice remains task-specific.
+
+### 40.4. Algorithm 21 — Estimate excess decision risk and route uncertain cases selectively
+
+**Input:** candidate prediction, confidence evaluation, local calibration audit, decision loss matrix, available specialist models/experts, latency and resource constraints.
+
+**Output:** DecisionRoutingRecord selecting local action, abstention, human review, specialist model or staged cascade.
+
+**Procedure:**
+1. Define the actual decision and its loss structure; do not substitute prediction accuracy for decision utility.
+2. Estimate the expected loss under the candidate prediction using the applicable reference class.
+3. Estimate the additional decision risk attributable to model limitations or local miscalibration, separately from irreducible task randomness where identifiable.
+4. Check whether the current input belongs to a region with adequate calibration evidence.
+5. If local evidence is absent or unstable, increase uncertainty status; do not extrapolate global calibration silently.
+6. Identify available routes: answer, ask for more input, abstain, defer to a human, defer to a specialist model, or use a multi-stage cascade.
+7. Estimate the incremental benefit and cost of each route, including latency, privacy, operational burden and new failure modes.
+8. Defer only when the expected reduction in decision risk justifies the added cost and the recipient route has validated competence for this task.
+9. Do not defer merely because the system is uncertain if uncertainty is irreducible and no alternative source can reduce it.
+10. Do not route to a more capable model solely by size or general benchmark score; require task-specific evidence.
+11. Preserve the original prediction, uncertainty estimate, routing reason and downstream outcome.
+12. Compare routed and non-routed cases on a held-out evaluation set.
+13. Plot risk–coverage and cost–coverage trade-offs; disclose the selected operating point.
+14. Include a safe fallback when the specialist route is unavailable.
+15. Revalidate routing after any model, prompt, data or population change.
+
+**Failure branches:** cascade sends difficult cases to an equally unreliable model; deferral increases latency without reducing risk; the route is chosen using leaked test labels; abstention is treated as an error-free outcome.
+
+**Recovery:** validate the recipient model, quantify routing cost, add fallback and re-run held-out risk–coverage analysis.
+
+**Verification:** compare a single model, a threshold-based cascade and a locally risk-aware cascade on the same held-out cases; measure accuracy, proper score, excess decision risk, cost and coverage.
+
+**Evidence boundary:** the ICLR 2026 Melo et al. paper reports that local excess-decision-risk estimates can support LLM cascades that defer high-risk predictions. This does not imply that cascades always outperform single models or that epistemic and aleatoric uncertainty can always be cleanly separated.
+
+### 40.5. Algorithm 22 — Diagnose language-model-specific uncertainty sources
+
+**Input:** user input, generated answer or candidate prediction, model/version, available context, retrieval evidence, decoding settings and observed disagreement.
+
+**Output:** LLMUncertaintyProfile linking each uncertain claim to input, semantic, knowledge, model, reasoning, decoding, context or evaluation sources.
+
+**Procedure:**
+1. Segment the response into independently checkable claims; do not assign one confidence value to an entire multi-claim answer when the claims have different support.
+2. Inspect input completeness: missing entities, unspecified time, ambiguous reference, absent constraints or underspecified question.
+3. Inspect semantic uncertainty: multiple plausible parses, meanings, scopes, quantifiers or discourse references.
+4. Inspect knowledge uncertainty: missing, stale, conflicting or inaccessible evidence.
+5. Inspect model uncertainty: model limitations, weakly represented domains, untested input regions or known calibration failures.
+6. Inspect reasoning uncertainty: alternative valid reasoning paths, unstable intermediate steps or unsupported transitions.
+7. Inspect decoding uncertainty: sensitivity to sampling, prompt variation or generation configuration; do not mistake stochastic output variation for a complete epistemic measure.
+8. Inspect context uncertainty: truncated conversation, stale memory, hidden assumptions or mismatched task state.
+9. Inspect evaluation uncertainty: ambiguous ground truth, disputed labels, incomplete reference answers or evaluator disagreement.
+10. Attach each uncertainty source to the claims and inference steps it affects.
+11. Preserve multiple uncertainty sources when they coexist; do not force a single exclusive label.
+12. Select a remedy matched to source: clarify input, resolve reference, retrieve evidence, run a discriminating check, compare model versions, inspect reasoning, or abstain.
+13. Re-evaluate the affected claims after the remedy.
+14. Keep claims with unresolved sources explicitly unresolved.
+15. Store source-specific failure examples for future calibration and testing.
+
+**Failure branches:** all uncertainty attributed to the model; all uncertainty attributed to the prompt; sampling variance treated as proof of knowledge uncertainty; one answer-level score hides a single unsupported claim.
+
+**Recovery:** re-segment claims, re-type each source, and rerun only the checks relevant to the source.
+
+**Verification:** create matched cases with ambiguous prompts, missing facts, contradictory sources, model disagreement, stochastic variation and disputed labels; verify that the profile distinguishes them.
+
+**Evidence boundary:** He et al. (2026) survey LLM uncertainty sources and methods, emphasizing that text introduces semantic uncertainty beyond conventional image/tabular noise and that training-data access is often limited. The taxonomy is a working engineering decomposition, not an exhaustive settled ontology.
+
+### 40.6. Algorithm 23 — Validate uncertainty guarantees under distribution shift
+
+**Input:** calibration data, deployment data or shift indicators, uncertainty method, exchangeability assumptions, target coverage/risk requirement.
+
+**Output:** ShiftValidityRecord with assumption status, observed shift, empirical coverage, subgroup performance and deployment restriction.
+
+**Procedure:**
+1. Identify the statistical assumptions required by the uncertainty method, including exchangeability or a stated alternative.
+2. Define the calibration population and intended deployment population.
+3. Compare distributions using predeclared, task-relevant diagnostics; distinguish covariate, label, concept, prevalence and measurement shifts where possible.
+4. Check whether the shift affects the outcome mechanism, input representation, subgroup mix or measurement process.
+5. If conformal prediction is used, state the exact coverage guarantee and the exchangeability conditions under which it is intended to hold.
+6. Do not describe a finite-sample marginal coverage guarantee as a conditional or subgroup guarantee unless the method supports that claim.
+7. Evaluate coverage and risk on fresh deployment-like data when available.
+8. Report sample size, uncertainty intervals, failure rates and any subgroup gaps.
+9. If assumptions are not credible or are untested, downgrade the guarantee to UNVERIFIED.
+10. Trigger recalibration, new data collection, robust alternatives, human review or abstention according to consequence and feasibility.
+11. Track drift over time; a one-time validation does not establish permanent validity.
+12. Preserve pre-shift and post-shift performance separately.
+13. Define an alarm threshold and a revalidation trigger before deployment.
+14. Do not silently restore a guarantee by recalculating thresholds on the same test data used to report performance.
+15. Record which decisions were made under an invalid or uncertain guarantee and identify affected dependents.
+
+**Failure branches:** exchangeability assumed because no shift was noticed; marginal coverage presented as individual certainty; threshold tuned on test outcomes; drift detector fails to detect label/concept shift.
+
+**Recovery:** withdraw the unsupported guarantee, obtain fresh representative data, use a method with explicit shift assumptions, and restrict decisions until validation.
+
+**Verification:** evaluate a conformal predictor under matched calibration/test data, then under controlled covariate and label/concept shifts; measure empirical coverage and whether the system correctly withdraws unsupported guarantees.
+
+**Evidence boundary:** conformal prediction offers guarantees under stated sampling assumptions; it does not automatically protect against arbitrary distribution shift. Recent LLM uncertainty surveys and deep-learning reviews likewise identify calibration and OOD behaviour under shift as open challenges.
+
+### 40.7. Algorithm 24 — Select an uncertainty-generation method separately from its summary measure
+
+**Input:** prediction task, data regime, computational budget, uncertainty source of interest, decision and evaluation requirements.
+
+**Output:** UncertaintyMethodSelection with generating method, summary measure, assumptions, validation plan and resource cost.
+
+**Procedure:**
+1. Define which uncertainty source matters for the decision: data randomness, model ignorance, model disagreement, input ambiguity, measurement error, structural uncertainty or a mixture.
+2. Define the prediction object and decision: class, numeric value, interval, sequence, set, ranking or action.
+3. Select candidate methods that can represent the target source: Bayesian approximation, deep ensemble, dropout approximation, evidential method, conformal procedure, perturbation-based test, structured scenario set or another justified method.
+4. Record the assumptions and failure conditions of each method.
+5. Separately select the summary measure: entropy, variance, interval width, set size, disagreement, proper score, calibration error, local excess risk or qualitative status.
+6. Do not assume one summary measure is appropriate for every method or task.
+7. Test whether the measure is sensitive to the uncertainty source of interest rather than to irrelevant variation.
+8. Compare computational cost, latency, memory, reproducibility and deployment constraints.
+9. Validate the method and measure on held-out data with relevant shift and subgroup tests.
+10. Evaluate the downstream decision, not only the numerical uncertainty score.
+11. Preserve method diversity where competing methods expose different failure modes.
+12. Reject methods whose assumptions cannot be tested or whose output cannot be interpreted for the intended decision.
+13. Report the method and measure as separate fields in every uncertainty record.
+14. Re-evaluate after model or data changes.
+15. Keep the chosen method provisional where empirical evidence is insufficient.
+
+**Failure branches:** entropy treated as a universal OOD score; variance interpreted as epistemic uncertainty without checking the model; ensemble disagreement treated as calibrated probability; summary measure selected because it looks intuitive rather than because it predicts decision risk.
+
+**Recovery:** return to the target uncertainty source, compare alternative measures, and evaluate against an independent outcome and decision criterion.
+
+**Verification:** compare multiple generating methods and multiple summary measures on the same task; measure calibration, OOD detection, local decision risk and resource cost separately.
+
+**Evidence boundary:** Cuzzolin (2025) surveys uncertainty theories and argues that classical probability is not the only representation; Gillis and Trappenberg (2026 preprint) explicitly separate the predictive method from the measure summarizing uncertainty. These sources motivate method/measure separation, not the claim that all alternatives are interchangeable or equally validated.
+
+### 40.8. New invariants
+
+36. Confidence production and confidence evaluation are separate operations.
+37. Accuracy and AUC do not establish probability calibration.
+38. Global calibration does not establish local or subgroup calibration.
+39. A subgroup result without sample size and uncertainty is incomplete.
+40. Local calibration findings discovered post hoc are exploratory until independently confirmed.
+41. Decision deferral requires evidence that the recipient route can reduce the relevant risk.
+42. Irreducible aleatoric uncertainty is not solved by sending the same case to a larger model.
+43. LLM answer-level confidence cannot replace claim-level uncertainty when claims have different evidence.
+44. Decoding disagreement is one diagnostic signal, not a complete epistemic uncertainty estimator.
+45. Conformal coverage statements must preserve their sampling assumptions and scope.
+46. A method that estimates a predictive distribution and a metric that summarizes it are recorded separately.
+47. No uncertainty metric is treated as universally suitable across tasks and uncertainty types.
+
+### 40.9. New experimental programmes
+
+#### EXP-107-16 — Global versus local calibration
+Construct evaluation data with compensating subgroup errors. Compare global calibration, subgroup calibration and local grouping-loss estimates. Measure false reassurance, sample burden and detection stability.
+
+#### EXP-107-17 — Confidence elicitation versus evaluation
+Compare several confidence-generation methods against independent scoring procedures. Measure whether the chosen evaluation method detects high-accuracy but miscalibrated predictors.
+
+#### EXP-107-18 — Local excess-risk routing
+Compare static thresholds, global confidence routing and local excess-risk routing. Measure risk–coverage, routing cost, latency, subgroup harm and fallback reliability.
+
+#### EXP-107-19 — LLM uncertainty source diagnosis
+Create a controlled test matrix for input ambiguity, semantic ambiguity, missing knowledge, contradictory evidence, model disagreement, decoding variance and evaluator disagreement. Measure source classification and remedy effectiveness.
+
+#### EXP-107-20 — Conformal validity under shift
+Test matched and shifted calibration/test populations. Measure marginal and subgroup coverage, shift detection latency and false guarantee retention.
+
+#### EXP-107-21 — Method/measure compatibility
+Cross several uncertainty-generation methods with several summary measures. Test which pair predicts downstream errors and decisions in each task regime.
+
+### 40.10. Additional scientific sources
+
+1. Cuzzolin, F. (2025). **Uncertainty measures: A critical survey.** *Information Fusion*, 114, 102609. DOI: https://doi.org/10.1016/j.inffus.2024.102609. Reviews mathematical approaches to uncertainty and cautions against assuming classical probability is the only possible formalism. It does not imply that all alternatives have equivalent empirical support.
+2. He, J. et al. (2026). **Survey of uncertainty estimation in LLMs — Sources, methods, applications, and challenges.** *Information Fusion*, 130, 104057. DOI: https://doi.org/10.1016/j.inffus.2025.104057. Surveys LLM-specific uncertainty sources and estimation methods; highlights text semantics and the difficulty of accessing training-data provenance.
+3. Melo, S., Varoquaux, G. & le Morvan, M. (2026). **Epistemic Uncertainty Quantification To Improve Decisions From Black-Box Models.** ICLR 2026. https://openreview.net/forum?id=JfiwaTxhI8. Separates discrimination, proper scoring, calibration, grouping loss and excess decision risk; proposes local estimators and demonstrates decision deferral in LLM QA.
+4. Dayan, P. (2026). **Uncertainty for better and worse.** *Current Opinion in Neurobiology*, 99, 103227. DOI: https://doi.org/10.1016/j.conb.2026.103227. Reviews distinctions including risk versus ambiguity, epistemic versus aleatoric uncertainty, and expected versus unexpected uncertainty; discusses benefits and costs of uncertainty-driven exploration.
+5. MacArthur, B. et al. (2025). **Personalized uncertainty quantification in artificial intelligence.** *Nature Machine Intelligence*, 7, 522–530. DOI: https://doi.org/10.1038/s42256-025-01024-8. Discusses individualized uncertainty for consequential decisions and open challenges in multimodal, generative and fairness-sensitive systems.
+6. Qu, Z., Shi, L., So, B. C. L., Yin, J. & Kwok, S. C. (2023). **Uncertainty monitoring and information seeking in non-primate animals: Meta-analysis and systematic review.** *Frontiers in Ethology*, 2, 1246370. DOI: https://doi.org/10.3389/fetho.2023.1246370. Reviews 30 articles across 13 non-primate species; reports small pooled effects with very high heterogeneity and discusses alternative associative explanations and limits of transfer. It supports cautious operational comparison, not claims of human-like introspection.
+7. Gillis, H. M. & Trappenberg, T. (2026). **Uncertainty quantification for trustworthy deep learning: Methods and measures.** arXiv:2607.28248. https://arxiv.org/abs/2607.28248. Preprint review separating predictive-distribution methods from summary measures and discussing ensembles, approximate Bayesian approaches, OOD detection, selective prediction and calibration. Treat as a preprint, not a peer-reviewed result.
+
+### 40.11. Version and maturity status
+
+- AL-AR04-107 v1.0: original 18 algorithms retained without modification.
+- AL-AR04-107 v1.1: Algorithms 19–24 and EXP-107-16–21 added as a research extension.
+- The extension is a specification only. No software implementation, independent manual execution, benchmark result or operational deployment is claimed.
+- The maturity level remains the same as the verified predecessor status until the new procedures pass their own tests.
