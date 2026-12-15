@@ -1,6 +1,6 @@
 # Научные якоря: от мозга и познания к переносимым алгоритмам
 
-**Версия:** 0.4  
+**Версия:** 0.5  
 **Дата обновления:** 2026-12-15
 
 ---
@@ -201,3 +201,19 @@
 - *Robust Predictive Modeling Under Unseen Data Distribution Shifts: A Methodological Commentary* (2026), Information Systems Research. https://doi.org/10.1287/isre.2022.0537 . Неопределённость и устойчивость прогнозирования при неизвестном сдвиге; прогнозная устойчивость не заменяет причинную идентификацию.
 
 **Правило переноса в IThink:** инвариантность относится к конкретному механизму, переменным, диапазону, времени и набору сред. Отсутствие значимого различия не доказывает эквивалентность; causal predictors не гарантируют лучшего переноса; разнообразие сред и overlap должны оцениваться явно. Различать сдвиг распределений, измерений, отбора, шума и структурного механизма. При недостатке идентификации сохранять частичные границы, альтернативы или отказ от переноса.
+
+
+## 22. Обнаружение обратных связей, циклических причинных зависимостей и динамических режимов
+→ `26` · `33_REPEATED_SEQUENCE_DISCOVERY` · `36_EVENT_BOUNDARY_DETECTION` · `37_CAUSAL_HYPOTHESIS_TESTING_WITH_INTERVENTIONS` · `40_INFORMATION_VALUE_GUIDED_EPISTEMIC_ACTION_SELECTION` · `41_KNOWLEDGE_VALIDITY_ENVELOPE_AND_APPLICABILITY_BOUNDARIES` · `42_VERSIONED_CONCEPT_AND_KNOWLEDGE_MODEL_REVISION` · `43_HIDDEN_VARIABLE_AND_LATENT_STRUCTURE_DISCOVERY` · `44_DISCOVERY_AND_COMPOSITION_OF_CAUSAL_MECHANISMS` · `45_CAUSAL_CONTRIBUTION_DECOMPOSITION_AND_ATTRIBUTION` · `46_CAUSAL_MECHANISM_INVARIANCE_AND_TRANSPORTABILITY` · практический рецепт `47_FEEDBACK_LOOPS_CYCLIC_CAUSALITY_AND_DYNAMIC_REGIMES`
+
+- Jin, W., Ni, Y., Spence, A. B., Rubin, L. H. & Xu, Y. (2025), *Directed Cyclic Graphs for Simultaneous Discovery of Time-Lagged and Instantaneous Causality from Longitudinal Data Using Instrumental Variables*, Journal of Machine Learning Research 26(22), 1–62. https://www.jmlr.org/papers/v26/23-0272.html . Совместное обнаружение лаговой и потенциально циклической мгновенной причинности; идентифицируемость опирается на дополнительные инструментальные сведения и предпосылки.
+- Allione, M., Del Tatto, V. & Laio, A. (2025), *Linear Scaling Causal Discovery from High-Dimensional Time Series by Dynamical Community Detection*, Physical Review Letters 135, 047401. https://doi.org/10.1103/kd73-93cg . Динамические сообщества взаимно влияющих переменных и причинный граф сообществ; демонстрации на дискретных и непрерывных системах до 80 переменных.
+- Nathaniel, J., Roesch, C., Buch, J. et al. (2025), *Deep Koopman operators for causal discovery*, Communications Physics 8, 513. https://doi.org/10.1038/s42005-025-02426-1 . Koopman/DMD-подход для нелинейной динамической причинной структуры; показан на модельных системах и ENSO, с ограничениями представления, гиперпараметров и данных.
+- Maadi, S. R. & Cripps, S. (2026), *Bayesian Causal Discovery in Directed Cyclic Graphs with Closed-Form Lag Bayes Factors*, Proceedings of UAI 2026, PMLR 337:4205–4231. https://proceedings.mlr.press/v337/maadi26a.html . Байесовское обнаружение циклических contemporaneous графов в грубо дискретизированных longitudinal данных; модельно-зависимый подход к конкурирующим лагам.
+- Pillonetto, G., Chen, T. & Ljung, L. (2026), *A unified view of system identification in the learning era*, Nature Reviews Electrical Engineering. https://doi.org/10.1038/s44287-026-00345-z . Обзор идентификации динамических систем по конечным и шумным данным, контроля сложности, неопределённости и длинных прогнозных горизонтов.
+- Zhang, X. et al. (2026), *System identification for complex dynamical systems: a survey*, Complex Engineering Systems 6, 13. https://doi.org/10.20517/ces.2026.12 . Обзор нелинейных, сетевых, меняющихся и частично наблюдаемых систем, идентификации, estimation и control.
+- Sivaranjani, S. et al. (2026), *Control-oriented system identification: Classical, learning, and physics-informed approaches*, Annual Reviews in Control 62, 101067. https://doi.org/10.1016/j.arcontrol.2026.101067 . Сравнивает классическую, обучаемую и physics-informed идентификацию с точки зрения пригодности моделей для управления.
+- Paldino, G. M. & Bontempi, G. (2026), *Causal discovery in multivariate time series through mutual information featurization*, International Journal of Forecasting 42(4), 1357–1380. https://doi.org/10.1016/j.ijforecast.2026.05.001 . Альтернативный метод анализа нелинейных многомерных временных рядов через информационные признаки; не универсальное доказательство циклической причинности.
+- Wang, L. et al. (2024), *A survey of causal discovery based on functional causal model*, Engineering Applications of Artificial Intelligence 133, 108258. https://doi.org/10.1016/j.engappai.2024.108258 . Обзор функциональных причинных моделей и классов causal discovery.
+
+**Правило переноса в IThink:** циклические причинные графы и DAG — разные классы представления; лаговые и мгновенные рёбра нужно хранить отдельно. SCC выявляет циклы в заданном графе, но сама по себе не доказывает физическую обратную связь. Проверять общий драйвер, скрытые состояния, измерительные задержки, дискретизацию и замкнутое управление. Наличие цикла не доказывает устойчивость/неустойчивость; прогнозный fit не доказывает причинную структуру.
