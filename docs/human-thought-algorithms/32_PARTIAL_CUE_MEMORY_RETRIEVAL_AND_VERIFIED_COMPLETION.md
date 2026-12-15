@@ -125,7 +125,7 @@
 
 ## 8. Научные источники
 
-- Liu et al., *Tests of pattern separation and pattern completion in humans – a systematic review* (62 исследования; критерии валидности и ограничения задач). https://repository.mdx.ac.uk/download/30de60988713299116a6eff4204f5a1b4e19eea9a0564248804f5de575261cba/434313/TestsOfPatternSeparationAndPatternCompletionInHumansASystematicReview_FINAL%20ACCEPTED%20VERSION.pdf
+- Liu, K. Y. et al. (2016), *Tests of pattern separation and pattern completion in humans—A systematic review*. Hippocampus 26(6), 705–717. DOI: https://doi.org/10.1002/hipo.22561
 - *Pattern Completion and the Medial Temporal Lobe Memory System* (2024). https://doi.org/10.1093/oxfordhb/9780190917982.013.34
 - *Pattern Separation and Pattern Completion Within the Hippocampal Circuit During Naturalistic Stimuli* (2025). https://pmc.ncbi.nlm.nih.gov/articles/PMC11775762/
 - Yang, Lin & Zhang (2022), *Rethinking Knowledge Graph Evaluation Under the Open-World Assumption*. https://papers.nips.cc/paper/2022/hash/378226e5df7eded3e401de5c9493143c-Abstract-Conference.html
