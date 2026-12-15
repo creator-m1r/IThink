@@ -238,3 +238,20 @@
 - *Statistical warning indicators for the termination of oscillations in dynamical systems with slow periodic forcing* (2026), Journal of Physics: Complexity. https://doi.org/10.1088/2632-072X/aec651 . Предупреждающие признаки прекращения колебаний при медленном периодическом forcing.
 
 **Правило переноса в IThink:** change point ≠ tipping point; изменение наблюдаемого распределения ≠ смена причинного механизма; variance/autocorrelation ≠ универсальное раннее предупреждение. Разделять measurement change, drift, external forcing, regime switch и критический переход. Для EWS обязательно оценивать false alarms, missed events, lead time и calibration; для каскадов проверять сетевые пути и общий драйвер.
+
+
+## 24. Восстановление последовательностей состояний, событий и действий по наблюдаемым следам
+Практический алгоритм: docs/human-thought-algorithms/49_RECONSTRUCTION_OF_STATE_EVENT_AND_ACTION_SEQUENCES.md.
+
+- Brzychczy, E. et al. (2025), *Process mining on sensor data: a review of related works*. Knowledge and Information Systems 67, 4915–4948. https://doi.org/10.1007/s10115-024-02297-y . Обзор 36 работ; сенсорные потоки требуют предобработки, распознавания активности, абстрагирования событий и контекстуализации.
+- Lepsien, A. et al. (2026), *Uncertainty in Process Mining: Survey and Conceptual Framework*. ACM Computing Surveys 58(16), Article 403. https://doi.org/10.1145/3839360 . Обзор 34 публикаций; неопределённость может быть в event log и в обработке, нужна явная модель источников и обработки неопределённости.
+- Hoffman, G., Bhattacharjee, T. & Nikolaidis, S. (2024), *Inferring Human Intent and Predicting Human Action in Human–Robot Collaboration*. Annual Review of Control, Robotics, and Autonomous Systems 7, 73–95. https://doi.org/10.1146/annurev-control-071223-105834 . Обзор Bayesian/MDP и скрытых состояний для вывода намерений; ограничения области, краткосрочности и адаптации человека.
+- Norouzifar, A., Dees, M. & van der Aalst, W. (2026), *Rule-guided process discovery*. Data & Knowledge Engineering 161, 102508. https://doi.org/10.1016/j.datak.2025.102508 . Объединение журналов и доменных правил для открытия модели процесса.
+- García-Uribe, C. & López-Mellado, E. (2025), *Discovering discrete event processes through event clustering*. Information Sciences 718, 122366. https://doi.org/10.1016/j.ins.2025.122366 . Извлечение сетей процессов из трасс, включая невидимые (silent) переходы.
+- Burattin, A. et al. (2026), *A framework for purpose-guided event logs generation*. Data & Knowledge Engineering, 102526. https://doi.org/10.1016/j.datak.2025.102526 . Генерация журналов под discovery, what-if и conformance checking; основа для контролируемых синтетических тестов.
+- Genga, L. & Winter, K. (2025), *Artificial intelligence in conformance checking: state of the art and research agenda*. Process Science 2, 9. https://doi.org/10.1007/s44311-025-00015-7 . Обзор применения AI для проверки соответствия поведения модели журналам.
+- *SMT Techniques for Data-Aware Process Mining* (2025). KI - Künstliche Intelligenz. https://doi.org/10.1007/s13218-025-00890-z . Логические ограничения и проверка соответствия для моделей процессов с данными.
+- *Enhancing next activity prediction in process mining with Retrieval-Augmented Generation* (2025). Information Systems. https://www.sciencedirect.com/science/article/pii/S0306437925001280 . RAG-подход к предсказанию следующих активностей; авторы отмечают чувствительность к interleaving и concept drift.
+- *A systematic review of synthetic event data generation: overview, challenges, and research directions* (2026). Process Science. https://link.springer.com/article/10.1007/s44311-026-00060-w . Систематический обзор 52 работ; синтетические журналы полезны для benchmark, но есть компромисс контролируемости и реализма.
+
+**Правила переноса в IThink:** исходный журнал отделять от интерпретации; сенсорный сигнал не равен событию; временной порядок не равен причинности; неизвестный переход не равен доказанному silent transition; действие не доказывает намерение; альтернативные сегментации и модели сохраняются, пока наблюдения не различают их.
