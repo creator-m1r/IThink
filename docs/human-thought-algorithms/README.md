@@ -7,7 +7,7 @@
 
 [15 Cycle](15_UNIFIED_COGNITIVE_CYCLE.md) · [00BB Runtime](../architecture/00BB_AGI_RUNTIME_MODULE_MAP.md) · [00BA Theory](../architecture/00BA_FUNCTIONAL_UNIFIED_BRAIN_ALGORITHMS.md)
 
-## Рецепты единого мозга (07–31)
+## Рецепты единого мозга (07–32)
 
 | # | Файл | Зерно |
 |---|------|-------|
@@ -23,6 +23,7 @@
 | 29 | [Связывание сигналов и разделение источников](29_MULTISENSORY_BINDING_AND_SOURCE_SEPARATION.md) | Multisensory causal binding |
 | 30 | [Сохранение идентичности сущности через пропуски наблюдения](30_PERSISTENT_ENTITY_IDENTITY_ACROSS_OCCLUSION_AND_GAPS.md) | Entity correspondence / re-identification |
 | 31 | [Обнаружение ассоциаций по повторяющемуся опыту](31_ASSOCIATIVE_LINK_DISCOVERY_FROM_REPEATED_EXPERIENCE.md) | Statistical learning / temporal contingency |
+| 32 | [Восстановление сохранённого воспоминания по частичному сигналу](32_PARTIAL_CUE_MEMORY_RETRIEVAL_AND_VERIFIED_COMPLETION.md) | Partial-cue retrieval / pattern completion |
 
 ## Базовый контур
 
@@ -32,6 +33,7 @@
 - [AL-AR04-115 — мультимодальная привязка и разделение источников](../architecture/00AR-04_AL-AR04-115_UNIFIED_MULTISENSORY_CAUSAL_BINDING_RELIABILITY_WEIGHTED_INTEGRATION_AND_SOURCE_SEGREGATION_GOVERNANCE.md).
 - [AL-AR04-116 — идентичность сущности через окклюзию и временные разрывы](../architecture/00AR-04_AL-AR04-116_PERSISTENT_ENTITY_CORRESPONDENCE_ACROSS_PERCEPTUAL_GAPS_OCCLUSION_AND_REAPPEARANCE.md).
 - [AL-AR04-117 — обнаружение ассоциативных связей и оценка временной contingency](../architecture/00AR-04_AL-AR04-117_EXPERIENCE_BASED_ASSOCIATIVE_LINK_DISCOVERY_AND_TEMPORAL_CONTINGENCY_ESTIMATION.md).
+- [AL-AR04-118 — извлечение памяти по частичному ключу и проверенное восстановление](../architecture/00AR-04_AL-AR04-118_PARTIAL_CUE_RETRIEVAL_PATTERN_COMPLETION_AND_MEMORY_CANDIDATE_VERIFICATION.md).
 
 Аудит каталога: [2026-12-15](../architecture/00AR-04_ALGORITHM_CATALOG_AUDIT_2026-12-15.md).
 
