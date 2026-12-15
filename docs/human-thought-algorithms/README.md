@@ -7,7 +7,7 @@
 
 [15 Cycle](15_UNIFIED_COGNITIVE_CYCLE.md) · [00BB Runtime](../architecture/00BB_AGI_RUNTIME_MODULE_MAP.md) · [00BA Theory](../architecture/00BA_FUNCTIONAL_UNIFIED_BRAIN_ALGORITHMS.md)
 
-## Рецепты единого мозга (07–39)
+## Рецепты единого мозга (07–40)
 
 | # | Файл | Зерно |
 |---|------|-------|
@@ -31,6 +31,7 @@
 | 37 | [Разделение ассоциации, предсказания и причинного влияния через проверяемые вмешательства](37_CAUSAL_HYPOTHESIS_TESTING_WITH_INTERVENTIONS.md) | Causal discovery / interventions / invariance |
 | 38 | [Извлечение иерархии навыков и логических программ из трасс опыта](38_HIERARCHICAL_SKILL_AND_PROGRAM_INDUCTION_FROM_TRACES.md) | Unsupervised skill discovery / grammar induction / program synthesis |
 | 39 | [Диагностика расхождений и проверяемое восстановление алгоритма по трассам исполнения](39_TRACE_BASED_DIAGNOSIS_AND_COUNTEREXAMPLE_GUIDED_REPAIR.md) | Trace diagnosis / fault localization / counterexample-guided repair |
+| 40 | [Выбор следующего познавательного действия по ожидаемой ценности информации](40_INFORMATION_VALUE_GUIDED_EPISTEMIC_ACTION_SELECTION.md) | Bayesian experimental design / value of information / epistemic action selection |
 
 ## Базовый контур
 
