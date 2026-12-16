@@ -7,7 +7,7 @@
 
 [15 Cycle](15_UNIFIED_COGNITIVE_CYCLE.md) · [00BB Runtime](../architecture/00BB_AGI_RUNTIME_MODULE_MAP.md) · [00BA Theory](../architecture/00BA_FUNCTIONAL_UNIFIED_BRAIN_ALGORITHMS.md)
 
-## Рецепты единого мозга (07–110)
+## Рецепты единого мозга (07–111)
 
 | # | Файл | Зерно |
 |---|------|-------|
@@ -106,6 +106,7 @@
 | 108 | [Поддержание внутренней модели мира и непрерывное прогнозирование изменений состояния](108_PERSISTENT_WORLD_STATE_MODEL_AND_CONTINUOUS_STATE_FORECASTING.md) | Persistent world state / transition & outcome models / multi-horizon forecasting / versioned belief state |
 | 109 | [Адаптивное внимание и распределение вычислительных ресурсов между конкурирующими задачами](109_ADAPTIVE_ATTENTION_AND_COMPUTE_BUDGET_ALLOCATION.md) | Adaptive attention / marginal value of computation / value of information / multi-resource scheduling / anti-starvation |
 | 110 | [Глобальная координация когнитивных процессов и согласование параллельных потоков мышления](110_GLOBAL_COGNITIVE_COORDINATION_AND_PARALLEL_WORKSPACE.md) | Parallel cognition / transactional workspace / causal ordering / conflict arbitration / recovery |
+| 111 | [Наблюдаемость когнитивного процесса и аудит собственного мышления](111_METACOGNITIVE_PROCESS_OBSERVABILITY_AND_SELF_AUDIT.md) | Process trace / metacognitive monitoring / coverage / deviation diagnosis / governed correction |
 
 ## Базовый контур
 
