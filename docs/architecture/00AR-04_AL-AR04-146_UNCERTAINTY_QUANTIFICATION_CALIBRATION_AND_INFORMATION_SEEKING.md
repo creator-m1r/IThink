@@ -791,7 +791,7 @@ Information action lifecycle:
 14. Vovk, V., Gammerman, A. & Shafer, G. (2005). *Algorithmic Learning in a Random World*. Springer. https://doi.org/10.1007/b106715
 15. Geifman, Y. & El-Yaniv, R. (2017). *Selective Classification for Deep Neural Networks*. NeurIPS. https://arxiv.org/abs/1705.08500
 16. El-Yaniv, R. & Wiener, Y. (2010). *On the foundations of noise-free selective classification*. JMLR. https://www.jmlr.org/papers/v11/el-yaniv10a.html
-17. Hüllermeier, E. & Waegeman, W. (2021). * aleatoric and epistemic uncertainty in machine learning: an introduction to concepts and methods*. Machine Learning. https://doi.org/10.1007/s10994-021-05946-3
+17. Hüllermeier, E. & Waegeman, W. (2021). * Aleatoric and epistemic uncertainty in machine learning: an introduction to concepts and methods*. Machine Learning. https://doi.org/10.1007/s10994-021-05946-3
 18. Kendall, A. & Gal, Y. (2017). *What Uncertainties Do We Need in Bayesian Deep Learning for Computer Vision?* NeurIPS. https://arxiv.org/abs/1703.04977
 19. Lakshminarayanan, B., Pritzel, A. & Blundell, C. (2017). *Simple and Scalable Predictive Uncertainty Estimation using Deep Ensembles*. NeurIPS. https://arxiv.org/abs/1612.01474
 20. Ovadia, Y. et al. (2019). *Can You Trust Your Model's Uncertainty? Evaluating Predictive Uncertainty Under Dataset Shift*. NeurIPS. https://arxiv.org/abs/1906.02530
