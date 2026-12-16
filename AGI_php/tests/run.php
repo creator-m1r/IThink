@@ -472,6 +472,10 @@ try {
 $identityOnly = new ProvenanceLedger();
 $identityOnly->registerSource(new Artifact('identity-only', 'measured', sourceIdentity: 'dataset-only-identity'));
 check('explicit source identity is sufficient to retain root lineage completeness', $identityOnly->lineage('identity-only')['status'] === 'COMPLETE' && $identityOnly->toLineageGraph()->ancestorReport('artifact:identity-only')['status'] === 'LINEAGE_COMPLETE');
+$legacyChecksumArtifact = new Artifact('legacy-checksum', 'measured', contentDigestInput: 'payload');
+$identifiedChecksumArtifact = new Artifact('legacy-checksum', 'measured', contentDigestInput: 'payload', sourceIdentity: 'origin-A');
+check('legacy artifact checksum remains byte-compatible without sourceIdentity', $legacyChecksumArtifact->checksum === hash('sha256', 'legacy-checksum|payload'));
+check('explicit source identity participates in artifact checksum', $identifiedChecksumArtifact->checksum !== $legacyChecksumArtifact->checksum);
 try {
     $lineage->addTransformation(new TransformationRecord(
         transformId: 'derive-a', version: '2', inputs: ['root-a'], outputs: ['branch-a-v2'], type: 'infer',
