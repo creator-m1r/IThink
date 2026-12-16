@@ -2269,3 +2269,29 @@ All recipes 97–100 remain L1; EXP-97–100 are planned, not executed. Runtime 
 **Научная основа и полный протокол:** [48_AL155_CAUSAL_MECHANISM_MODELING_AND_INTERVENTION_REASONING.md](../experiments/48_AL155_CAUSAL_MECHANISM_MODELING_AND_INTERVENTION_REASONING.md).
 
 **Зрелость:** L1 specification; 260 процедурных шагов, 109 инвариантов, 50 запланированных экспериментов, 88 проектных компонентов.
+
+
+---
+
+## 75. AL-156: обнаружение инвариантов и прогрессивное выведение проверяемых закономерностей
+
+**InvariantDiscoveryAndProgressiveLawInduction** формализует поиск повторяющихся закономерностей и математических выражений, их типизацию, размерностную и физическую проверку, прогрессивную композицию промежуточных закономерностей, анализ инвариантности между средами, поиск контрпримеров и регистрацию ограниченных по области действия результатов.
+
+**Поток:** Observations → Semantic Variables → Regime Partitioning → Typed Symbolic Candidates → Dimensional/Physical Constraints → Progressive Knowledge Chain → Independent Evaluation → Causal/Intervention Checks → Invariance & Shift Tests → Counterexample Search → Replication → Versioned Knowledge.
+
+**90 предлагаемых компонентов:** LawDiscoveryQuestionParser, ScientificVariableRegistry, MeasurementProvenanceBinder, DatasetVersionRegistry, DomainContextPartitioner, RegimeBoundaryDetector, SemanticUnitResolver, UnitConversionTrace, DimensionalVectorEngine, DimensionalConstraintSolver, BuckinghamPiGroupBuilder, PhysicalConstraintRegistry, ConservationLawValidator, SymmetryConstraintChecker, SymbolicGrammarRegistry, TypedExpressionAST, ExpressionCanonicalizer, ExpressionEquivalenceChecker, ASTComplexityMeter, SymbolicCandidateGenerator, SymbolicEnumerationScheduler, ParallelSearchMerger, CandidateDeduplicationIndex, ProgressiveKnowledgeChain, IntermediateLawRegistry, FormulaCompositionEngine, FunctionalFormClassifier, PiecewiseModelBuilder, ScalingLawCandidateBuilder, RecurrenceCandidateBuilder, SparseEquationSearchAdapter, SymbolicRegressionAdapter, ParameterEstimator, ResidualAnalyzer, NoiseModelRegistry, TrainValidationTestPartitioner, CrossEnvironmentEvaluator, ModelComplexityScorer, ParetoCandidateRanker, ModelEnsembleRegistry, StructuralUncertaintyEstimator, ParameterUncertaintyEstimator, RobustnessPerturbationRunner, InvarianceHypothesisRegistry, InvarianceTestRunner, MechanismShiftDetector, DistributionShiftAnalyzer, RegimeChangeAnalyzer, HysteresisDetector, BoundaryConditionRegistry, CausalLawLinker, InterventionPredictionGenerator, CounterexampleSearchPlanner, FalsificationEvidenceBinder, ExperimentDiscriminator, ExperimentProtocolRegistry, MeasurementFeasibilityChecker, ExperimentalSafetyGate, TransferabilityAuditor, DomainCompatibilityChecker, ExtrapolationRiskEstimator, LawScopeRegistry, CandidateStatusAdjudicator, LawKnowledgeRegistry, LawVersionGraph, EvidenceDependencyAnalyzer, SourceIndependenceChecker, ProvenanceTraceBuilder, RevisionProposalBuilder, DependentModelInvalidator, NegativeResultRegistry, ReproducibilityManifestBuilder, SearchBudgetController, ASTDepthLimiter, CPUCostEstimator, MemoryBudgetController, DeterministicEnumerationEngine, SearchCheckpointStore, ScientificReportBuilder, HumanApprovalGate, PrivacyBoundaryChecker, SyntheticDataLabeler, SimulationEvidenceLabeler, UnknownRegionRegistry, CompetingLawComparator, EquationDimensionalAuditor, ConservationResidualAuditor, CausalMechanismConsistencyChecker, ClaimScopeValidator, EvidenceSufficiencyEvaluator.
+
+**Обязательные контракты:**
+- эмпирическая аппроксимация не объявляется универсальным законом;
+- размерностная корректность не доказывает истинность;
+- инвариантность не считается самостоятельным доказательством причинности;
+- каждая промежуточная формула имеет отдельную трассу доказательств;
+- круговое обоснование и зависимые источники не увеличивают подтверждение;
+- конкурирующие кандидаты и отрицательные результаты сохраняются;
+- контрпримеры связаны с AL-154, причинные утверждения проверяются через AL-155;
+- 50 экспериментов EXP-156-01–50 запланированы, не выполнены; 260 шагов, 113 инвариантов и 90 проектных компонентов описаны на уровне L1;
+- универсальность, AGI или сознание не заявляются.
+
+**Научная основа и полный протокол:** [49_AL156_INVARIANT_DISCOVERY_AND_LAW_INDUCTION.md](../experiments/49_AL156_INVARIANT_DISCOVERY_AND_LAW_INDUCTION.md).
+
+**Зрелость:** L1 specification; 260 процедурных шагов, 113 инвариантов, 50 запланированных экспериментов, 90 проектных компонентов.
