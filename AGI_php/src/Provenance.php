@@ -229,7 +229,7 @@ final class ProvenanceLedger
             if (!isset($this->producerOf[$current])) {
                 $roots[] = $current;
                 $source = $this->artifacts[$current]->source;
-                if ($source === '') {
+                if ($source === '' && $this->artifacts[$current]->sourceIdentity === null) {
                     $incomplete = true;
                 }
                 continue;
