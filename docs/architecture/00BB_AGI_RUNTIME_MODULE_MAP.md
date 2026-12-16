@@ -1693,3 +1693,40 @@ All recipes 97–100 remain L1; EXP-97–100 are planned, not executed. Runtime 
 **Научные основания и полный протокол:** [31_AL138_OBSERVER_PERSPECTIVE_EPISTEMIC_MODEL_AND_ACTIVE_OBSERVATION.md](../experiments/31_AL138_OBSERVER_PERSPECTIVE_EPISTEMIC_MODEL_AND_ACTIVE_OBSERVATION.md).
 
 **Зрелость:** L1 specification; 168 процедурных этапов, 50 инвариантов, 32 запланированных эксперимента. Runtime-компоненты предложены, но не реализованы/не проверены.
+
+
+
+---
+
+## 58. AL-139: самомодель вычислительной системы, метакогнитивный мониторинг и контроль компетенций
+
+**SelfModelAndMetacognitiveControl** строит версионируемую модель вычислительной системы на основе declared architecture, source code, build/deployment manifests, runtime introspection, execution traces, resource telemetry, tests and independent verification. Разделяет описание, реализацию, включение в сборку, доступность во время исполнения, проверенное поведение и эмпирически подтверждённую компетенцию в ограниченном scope.
+
+**Поток:**
+
+`System Identity → Declared Model → Static Source Model → Build/Deployment Model → Runtime Snapshot → Capability Evidence → Execution Trace → Contract/Invariant Monitoring → Self-Assessment → Independent Verification → Competence Update → Versioned SelfModel → Governance`
+
+**Предлагаемые компоненты:** `SystemIdentityRegistry`; `SelfModelBuilder`; `SelfModelVersionStore`; `ArchitectureDeclarationParser`; `SourceComponentAnalyzer`; `BuildManifestAnalyzer`; `DeploymentManifestAnalyzer`; `RuntimeIntrospectionAdapter`; `ComponentLifecycleTracker`; `CapabilityRegistry`; `CapabilityContractChecker`; `CapabilityEvidenceGate`; `CompetenceRegistry`; `BenchmarkProvenanceChecker`; `BenchmarkLeakageDetector`; `CompetenceScopeManager`; `CompetenceBoundaryRegistry`; `RuntimeSnapshotCollector`; `ExecutionTraceRecorder`; `TraceCompletenessMonitor`; `InvariantRuntimeMonitor`; `LoopAndStagnationDetector`; `ResourceTelemetryCollector`; `ResourceEnvelopeManager`; `MetacognitiveSignalAggregator`; `SelfAssessmentEstimator`; `CalibrationEvaluator`; `StrategyCapabilityMatcher`; `MetacognitiveController`; `VerificationPlanner`; `IndependentVerifierRegistry`; `VerifierIndependenceAuditor`; `ErrorAndCounterexampleRegistry`; `SelfModelDiscrepancyDetector`; `ControlledAdaptationGate`; `MetacognitiveAuditReporter`; `SelfModelGovernanceAdapter`.
+
+**Обязательные контракты:**
+- единая Cognitive Identity и общий versioned knowledge/evidence store сохраняются;
+- declared, source, build, deployment and runtime layers не смешиваются;
+- документация не доказывает реализацию; исходный код не доказывает исполнение; сборка не доказывает корректность; runtime availability не доказывает competence;
+- Capability отделена от Competence; capability имеет preconditions/postconditions; competence имеет domain/distribution, success criterion, sample definition and uncertainty;
+- benchmark provenance, contamination and holdout independence фиксируются;
+- self-report не является независимым evidence; calibration оценивается по последующим outcomes;
+- incomplete trace не позволяет делать однозначный verdict об отсутствующих событиях;
+- runtime monitor сохраняет собственную полноту наблюдения; resource telemetry имеет units/source/sampling interval;
+- not implemented, implemented_unverified, permission denied, insufficient data, out-of-distribution, resource limit and timeout различаются;
+- strategy selection учитывает validated scope, resource budget, risk and verifier availability;
+- independent verifier имеет анализируемые независимые failure modes;
+- formal proof/test claims ограничиваются доказанным scope;
+- ошибки, counterexamples and failed runs сохраняются; успешный запуск не удаляет историю неудач;
+- SelfModel updates версионируются; изменения кода/policies/permissions требуют отдельного governance workflow;
+- abstention and safe stop являются допустимыми результатами;
+- EXP-139-01–36 запланированы, не выполнены; runtime implementation и field validation не заявляются;
+- метакогнитивный мониторинг не доказывает субъективное сознание или AGI.
+
+**Научные основания и полный протокол:** [32_AL139_SELF_MODEL_METACOGNITIVE_MONITORING_AND_COMPETENCE_CONTROL.md](../experiments/32_AL139_SELF_MODEL_METACOGNITIVE_MONITORING_AND_COMPETENCE_CONTROL.md).
+
+**Зрелость:** L1 specification; 180 процедурных этапов, 52 инварианта, 36 запланированных экспериментов. Runtime-компоненты предложены, но не реализованы/не проверены.
