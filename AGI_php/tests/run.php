@@ -431,6 +431,10 @@ check('known dependency components grouped', count($parts['components']) === 2 &
 $fp1 = $graph->fingerprint('artifact:composite-ab');
 $fp2 = $graph->fingerprint('artifact:composite-ab');
 check('lineage fingerprint deterministic', is_string($fp1) && $fp1 === $fp2);
+$snapshot = $graph->toArray();
+$restoredGraph = new LineageGraph($snapshot['nodes'], $snapshot['edges']);
+check('canonical lineage snapshot is stable across round-trip', $snapshot['schemaVersion'] === 1 && $graph->graphHash() === $restoredGraph->graphHash());
+check('canonical graph snapshot includes a SHA-256 hash', preg_match('/^[a-f0-9]{64}$/', $snapshot['graphHash']) === 1);
 try {
     new LineageGraph(
         [['id' => 'cycle-a', 'kind' => 'artifact'], ['id' => 'cycle-b', 'kind' => 'transformation']],
