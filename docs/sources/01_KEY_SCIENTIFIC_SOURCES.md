@@ -1,8 +1,9 @@
 # Ключевые научные источники (курируемый список)
 
-**Версия:** 2.3  
+**Версия:** 2.4  
 **Статус:** расширяется  
 **Дата обновления:** 2026-12-16
+**История:** 2.4 — добавлены источники по физически информированному моделированию, system identification, динамическим world models, законам сохранения, термодинамике и распространению неопределённости измерений (AL-AR04-140).
 **История:** 2.3 — добавлены источники по 3D spatial cognition, scene representations, spatial scene graphs, реконструкции по неполным наблюдениям и формальному решению геометрических задач (AL-AR04-139).
 **История:** 2.2 — добавлены источники по автоматическому выдвижению математических гипотез, формализации доказательств, proof assistants, метатеории, неполноте формальных систем и развитию понятий через контрпримеры (AL-AR04-138).\n**История:** 2.1 — добавлены источники по автоматизированному научному открытию, EXHYTE, генерации и проверке гипотез, активному экспериментальному дизайну, SINDy, символьному поиску уравнений, причинной идентификации, предрегистрации и воспроизводимости (AL-AR04-137).
 **История:** 1.0 — добавлены источники по A*, admissible heuristics, абстрактной интерпретации, equality saturation/e-graphs, search-based program synthesis и pruning (AL-AR04-126).
@@ -591,3 +592,23 @@
 **Связь:** AL-AR04-139 связывает математические доказательства AL-AR04-138, научное исследование AL-AR04-137, физические модели AL-AR04-135/136 и иерархические представления AL-AR04-132/134. Он задаёт пространственный контракт для будущей интеграции с MIR 4D/MirEngine, не заявляя уже выполненную интеграцию.
 
 **Ограничения:** неполные наблюдения могут не определять единственную реконструкцию; priors и симметрии — предположения, не измерения; геометрическая осуществимость не доказывает динамическую безопасность; формальное доказательство идеальной геометрии не гарантирует производственный допуск; точность зависит от сенсора, калибровки, frame и единиц.
+
+
+## 35. Физическое мышление, динамические системы и физически информированные модели (AL-AR04-140)
+
+- NASA Glenn Research Center. *Newton’s Laws of Motion*. https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/newtons-laws-of-motion/. Импульс, сила, инерция и предпосылки частной записи F=ma.
+- NASA Glenn Research Center. *Conservation of Energy*. https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/conservation-of-energy/. Первый закон термодинамики, тепло, работа и изменение внутренней энергии.
+- NASA. *Conservation of Mass*. https://www.nasa.gov/aeronautics/aeronautics-stem/bga/conservation-of-mass/. Потоки массы, контрольные объёмы и непрерывность.
+- NIST. *Measurement Uncertainty*. https://www.nist.gov/itl/sed/topic-areas/measurement-uncertainty. Measurand, калибровка и вероятностная интерпретация неопределённости измерения.
+- NIST Technical Note 1297. *Appendix A: Law of Propagation of Uncertainty*. https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-appendix-law-propagation-uncertainty. Линеаризованное распространение неопределённости, чувствительности и ковариации.
+- Meng, C. et al. (2025). *When physics meets machine learning: a survey of physics-informed machine learning*. https://link.springer.com/article/10.1007/s44379-025-00016-0. Обзор способов интеграции физических знаний в data-driven модели.
+- Sivaranjani, S. et al. (2026). *Control-oriented system identification: Classical, learning, and physics-informed approaches*. Annual Reviews in Control, 62, 101067. DOI: https://doi.org/10.1016/j.arcontrol.2026.101067. Связь идентификации, физических структур, свойств управления и ограничений.
+- Pillonetto, G., Chen, T. & Ljung, L. (2026). *A unified view of system identification in the learning era*. Nature Reviews Electrical Engineering. https://www.nature.com/articles/s44287-026-00345-z. Идентификация по конечным и шумным данным, сложность модели и неопределённость.
+- Zhang, X. et al. (2026). *System identification for complex dynamical systems: a survey*. Complex Engineering Systems, 6, 13. DOI: https://doi.org/10.20517/ces.2026.12. Идентификация нелинейных, сетевых, меняющихся и частично наблюдаемых систем.
+- Fridkin, S. (2026). *Physics-Informed Digital Twins in Computational Engineering: a PRISMA-ScR Review of Physics-Informed Learning, Neural Operators, Uncertainty Quantification, Real-Time Updating, and Deployment Readiness*. Archives of Computational Methods in Engineering. DOI: https://doi.org/10.1007/s11831-026-10754-w. Обзор физически информированных цифровых двойников и требований к развёртыванию.
+- Kirchner, S., Purschke, N. & Knoll, A. (2026). *A survey of world models for physical AI with uncertainty representation and control*. Discover Artificial Intelligence. DOI: https://doi.org/10.1007/s44163-026-02122-1. World models, неопределённость, планирование, накопление ошибки и sim-to-real.
+- Yoshida, H. (1990). *Symplectic Integrators for Hamiltonian Systems: Basic Theory*. https://www.cambridge.org/core/services/aop-cambridge-core/content/view/A43D2E2B93A4A4FC8764AC276403C1D1/S0074180900091440a.pdf/symplectic-integrators-for-hamiltonian-systems-basic-theory.pdf. Структуросохраняющее интегрирование гамильтоновых систем.
+
+**Связь:** AL-AR04-140 объединяет геометрию AL-AR04-139, математику AL-AR04-138, научное открытие AL-AR04-137, причинное моделирование AL-AR04-135 и физическое моделирование AL-AR04-136. Спецификация определяет архитектуру кандидатов моделей, проверок и экспериментов, а не утверждает готовую реализацию.
+
+**Ограничения:** идентификация зависит от структуры модели, возбуждения, наблюдаемости и качества данных; физически информированное обучение не гарантирует жёсткого соблюдения закона; численная сходимость не доказывает адекватность модели; цифровой двойник требует связи с конкретным активом и актуальными данными; прогноз за областью проверки остаётся экстраполяцией.
