@@ -7,7 +7,7 @@
 
 [15 Cycle](15_UNIFIED_COGNITIVE_CYCLE.md) · [00BB Runtime](../architecture/00BB_AGI_RUNTIME_MODULE_MAP.md) · [00BA Theory](../architecture/00BA_FUNCTIONAL_UNIFIED_BRAIN_ALGORITHMS.md)
 
-## Рецепты единого мозга (07–122)
+## Рецепты единого мозга (07–129)
 
 | # | Файл | Зерно |
 |---|------|-------|
@@ -140,6 +140,8 @@
 - [AL-AR04-121 — композиция навыков и проверка контрактов](../architecture/00AR-04_AL-AR04-121_COMPOSITIONAL_SKILL_EXECUTION_CONTRACT_VERIFICATION_GOVERNANCE.md).
 
 Аудит каталога и AL-AR04-121: [2026-12-15](../architecture/00AR-04_ALGORITHM_CATALOG_AUDIT_2026-12-15.md).
+
+Аудит интеграции когнитивных алгоритмов: [2026-12-16](../architecture/00BC_COGNITIVE_ALGORITHM_INTEGRATION_AUDIT_2026-12-16.md).
 
 Наука: [sources/04](../sources/04_BRAIN_SCIENCE_ANCHORS_FOR_ALGORITHMS.md) · [ключевые научные источники](../sources/01_KEY_SCIENTIFIC_SOURCES.md)
 
