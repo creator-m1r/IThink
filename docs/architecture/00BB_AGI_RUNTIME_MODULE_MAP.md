@@ -1615,3 +1615,41 @@ All recipes 97–100 remain L1; EXP-97–100 are planned, not executed. Runtime 
 **Научные основания и полный протокол:** [29_AL136_MULTILEVEL_CAUSAL_WORLD_MODEL_AND_COUNTERFACTUAL_STATE_PREDICTION.md](../experiments/29_AL136_MULTILEVEL_CAUSAL_WORLD_MODEL_AND_COUNTERFACTUAL_STATE_PREDICTION.md).
 
 **Зрелость:** L1 specification; 144 процедурных этапа, 46 инвариантов, 30 запланированных экспериментов. Runtime-компоненты предложены, но не реализованы/не проверены.
+
+
+
+---
+
+## 56. AL-137: пространственно-временная модель мира — топология, геометрия, движение и взаимодействия
+
+**SpatiotemporalWorldModelManager** добавляет пространственную и временную семантику к сущностям, процессам, событиям, состояниям и причинно-динамическим моделям. Представляет объекты и области через отдельные геометрические, топологические, метрические, семантические и событийные слои; связывает их с координатными системами, часами, позами, траекториями и пространственными взаимодействиями.
+
+**Поток:**
+
+`Task/Scale Definition → Spatial Entity Typing → Geometry Reconstruction → Topology Reconstruction → Coordinate Frames/Transforms → Clock Synchronization → Pose/Trajectory Estimation → Event/Interaction Modeling → Spatiotemporal Reasoning → Motion/Collision/Reachability Prediction → Observation Comparison → Versioned Map Update → Governance`
+
+**Предлагаемые компоненты:** `SpatialEntityRegistry`; `SpatialIdentityResolver`; `GeometryTypeRegistry`; `GeometryReconstructionEngine`; `GeometryApproximationAuditor`; `TopologyRelationEngine`; `SpatialConstraintRegistry`; `CoordinateFrameRegistry`; `FrameGraphResolver`; `TransformCompositionEngine`; `TransformCycleConsistencyChecker`; `CalibrationVersionRegistry`; `ClockRegistry`; `ClockSynchronizationEstimator`; `TemporalIntervalEngine`; `SpatialMeasurementRegistry`; `SpatialUncertaintyPropagator`; `OccupancyMapManager`; `MetricMapManager`; `TopologicalMapManager`; `SemanticMapManager`; `ObjectCentricMapManager`; `PoseStateRegistry`; `OrientationConventionAdapter`; `KinematicStateEstimator`; `TrajectoryBuilder`; `TrajectoryStatusValidator`; `TrajectoryPredictionEngine`; `SpatialEventExtractor`; `SpatialInteractionClassifier`; `ContactGeometryVerifier`; `CollisionIntervalPredictor`; `ReachabilityAnalyzer`; `OcclusionReasoner`; `CameraMotionCompensator`; `SpatiotemporalQueryEngine`; `MapDriftDetector`; `SpatialModelValidationRunner`; `SpatialEvidenceLineageBuilder`; `SpatialModelGovernanceAdapter`; `SpatialTemporalAuditReporter`.
+
+**Обязательные контракты:**
+- единая Cognitive Identity и общий versioned knowledge/evidence store сохраняются;
+- geometry, topology, semantics, metric and event layers — отдельные связанные представления;
+- любая координата имеет explicit frame, units, time и provenance;
+- handedness, axis conventions, transform direction and composition order заданы явно;
+- transform validity, calibration version, clock offset/drift and uncertainty учитываются;
+- geometric approximation error and registration uncertainty сохраняются;
+- topological connectivity не равна physical traversability; geometric intersection не всегда означает contact;
+- unknown space не считается свободным; отсутствие наблюдения не доказывает отсутствие объекта;
+- occlusion отделена от disappearance; camera motion — от object motion;
+- event time отделено от measurement, processing и storage time;
+- temporal order с перекрывающимися uncertainty intervals может быть unknown;
+- observed, estimated, planned, predicted и simulated trajectories различаются;
+- pose/trajectory привязаны к frame and time; interpolation/extrapolation policies версионируются;
+- contact, collision и reachability требуют соответствующей geometry, timing, dynamics and constraints;
+- predictions не выдаются за observations и не являются разрешением на внешнее действие;
+- map/model updates сохраняют исходные данные, frozen forecasts, lineage и проходят governance;
+- EXP-137-01–30 запланированы, не выполнены; runtime implementation и физическая валидация не заявляются;
+- AL-137 не доказывает сознание, субъектность, понимание или достижение AGI.
+
+**Научные основания и полный протокол:** [30_AL137_SPATIOTEMPORAL_WORLD_MODEL_TOPOLOGY_GEOMETRY_MOTION.md](../experiments/30_AL137_SPATIOTEMPORAL_WORLD_MODEL_TOPOLOGY_GEOMETRY_MOTION.md).
+
+**Зрелость:** L1 specification; 148 процедурных этапов, 48 инвариантов, 30 запланированных экспериментов. Runtime-компоненты предложены, но не реализованы/не проверены.
