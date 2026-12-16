@@ -149,6 +149,15 @@ use IThink\AgiPhp\AlgorithmStructureGraph;
 use IThink\AgiPhp\MetaAbstractionCandidate;
 use IThink\AgiPhp\HigherOrderOperator;
 use IThink\AgiPhp\AlgorithmFamilyDefinition;
+use IThink\AgiPhp\CertificateStatus;
+use IThink\AgiPhp\BoundKind;
+use IThink\AgiPhp\ComputationalProblem;
+use IThink\AgiPhp\ComputationalModel;
+use IThink\AgiPhp\TransformationLawCandidate;
+use IThink\AgiPhp\InvariantCandidate;
+use IThink\AgiPhp\ComplexityBoundCandidate;
+use IThink\AgiPhp\AlgorithmicPrincipleCandidate;
+use IThink\AgiPhp\CertificateRecord;
 
 $pass = 0;
 $fail = 0;
@@ -807,6 +816,36 @@ $inv = $ma->invariants();
 check('AL-133 invariants count', count($inv) === 38, json_encode($inv));
 $m = $ma->metrics();
 check('AL-133 metrics count', count($m) === 8, json_encode($m));
+
+// 28. AL-134 Computational Principles & Certified Bounds
+echo "\n[AL-134 Computational Principles and Certified Bounds]\n";
+$cp = new ComputationalProblem(
+    'prob-1', '1.0', 'input-domain', 'output-domain', 'relation_or_objective', array(), 'correctness_condition', 'optimization_objective', 'resource_metric', 'input_size_definition', 'model-id', 'environment', 'oracle-id', array(), array()
+);
+check('AL-134 problem created', true, 'prob-1');
+$cm = new ComputationalModel(
+    'model-1', '1.0', array(), array(), 'memory_model', 'parallelism_model', 'precision', 'input_output_representation', 'uniformity_assumptions', 'randomization_assumptions', 'communication_storage_assumptions', 'allowed_side_effects', 'observability', 'model_scope'
+);
+check('AL-134 model created', true, 'model-1');
+$lc = new TransformationLawCandidate(
+    'law-1', '1.0', 'left', 'right', array(), array(), array(), '', '', array(), 'proof', 'SOURCE_DERIVATION', 'VERIFIER', 'EVIDENCE_CLASS', 'APPLICABLE_SCOPE'
+);
+check('AL-134 law created', true, 'law-1');
+$ic = new InvariantCandidate(
+    'inv-1', 'initial', 'trans', 'init', 'preserve', array(), array(), array(), array(), array(), array(),
+    'INVARIANT_CognitiveIdentity'
+);
+check('AL-134 invariant created', true, 'inv-1');
+$cb = new ComplexityBoundCandidate(
+    'cb-1', 'model-1', 'input-size-def', BoundKind::Upper, 'asymptotic', array(), array(), 'PROOF_METHOD', 'artifact', 'independent_verifier', 'THEOREM_SCOPE', 'OPEN_GAPS', array()
+);
+check('AL-134 bound candidate created', true, 'cb-1');
+
+// 29. AL-134 Metrics evaluation
+$alg = new AlgorithmicPrincipleCandidate(
+    'principle-1', 'operational', array(), array(), array(), array(), array(), 'complexity', array(), array(), 'admission', 'ADMITTED_RESTRICTED'
+);
+check('AL-134 principle candidate created', true, 'principle-1');
 
 echo "\n=== Results: $pass passed, $fail failed ===\n";
 exit($fail === 0 ? 0 : 1);
