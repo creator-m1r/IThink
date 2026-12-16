@@ -325,6 +325,97 @@ const DesignEvaluation& best_by_separation(const std::vector<DesignEvaluation>& 
         });
 }
 
+struct PriorScenario {
+    std::string id;
+    std::vector<Prior> prior;
+};
+
+std::vector<PriorScenario> sensitivity_prior_scenarios() {
+    const auto baseline = declared_prior();
+    const std::vector<Prior> uniform{
+        {"H0-no-damping", 0.2},
+        {"H1-viscous-damping", 0.2},
+        {"H2-force-bias", 0.2},
+        {"H3-mass-mismatch", 0.2},
+        {"H4-sensor-bias", 0.2}
+    };
+
+    auto flattened = baseline;
+    for (std::size_t i = 0; i < flattened.size(); ++i) {
+        flattened[i].probability =
+            0.9 * baseline[i].probability + 0.1 * uniform[i].probability;
+    }
+
+    auto favor_h1 = baseline;
+    favor_h1[1].probability += 0.15;
+    favor_h1[3].probability -= 0.15;
+
+    const std::vector<Prior> favor_h3{
+        {"H0-no-damping", 0.025},
+        {"H1-viscous-damping", 0.025},
+        {"H2-force-bias", 0.025},
+        {"H3-mass-mismatch", 0.9},
+        {"H4-sensor-bias", 0.025}
+    };
+
+    return {
+        {"baseline_declared", baseline},
+        {"uniform", uniform},
+        {"flattened_10pct", flattened},
+        {"mass_shifted_to_H1", favor_h1},
+        {"concentrated_on_H3", favor_h3}
+    };
+}
+
+struct SensitivityCase {
+    std::string prior_scenario_id;
+    double sigma_m_per_s{};
+    std::string eig_winner;
+    std::string evsi_winner;
+    double eig_a{};
+    double eig_b{};
+    double evsi_a{};
+    double evsi_b{};
+};
+
+std::vector<SensitivityCase> run_prior_noise_sensitivity(std::size_t bins = 4000) {
+    const std::vector<double> noise_scales{0.25, 0.5, 1.0, 2.0};
+    const auto model_set = hypotheses();
+    const auto actions = candidate_actions();
+    if (actions.size() != 2) {
+        throw std::runtime_error("sensitivity fixture expects exactly two registered actions");
+    }
+
+    std::vector<SensitivityCase> results;
+    for (const auto& scenario : sensitivity_prior_scenarios()) {
+        for (const double sigma : noise_scales) {
+            const auto evaluation_a =
+                evaluate_design(model_set, scenario.prior, actions[0], sigma, bins);
+            const auto evaluation_b =
+                evaluate_design(model_set, scenario.prior, actions[1], sigma, bins);
+
+            const bool eig_prefers_a =
+                evaluation_a.expected_information_gain_nats >=
+                evaluation_b.expected_information_gain_nats;
+            const bool evsi_prefers_a =
+                evaluation_a.expected_value_sample_information >=
+                evaluation_b.expected_value_sample_information;
+
+            results.push_back({
+                scenario.id,
+                sigma,
+                eig_prefers_a ? actions[0].id : actions[1].id,
+                evsi_prefers_a ? actions[0].id : actions[1].id,
+                evaluation_a.expected_information_gain_nats,
+                evaluation_b.expected_information_gain_nats,
+                evaluation_a.expected_value_sample_information,
+                evaluation_b.expected_value_sample_information
+            });
+        }
+    }
+    return results;
+}
+
 void require(bool condition, const std::string& message) {
     if (!condition) throw std::runtime_error(message);
 }
@@ -387,6 +478,56 @@ void test_integration_resolution_converges() {
     }
 }
 
+void test_prior_and_noise_sensitivity_exposes_rank_reversals() {
+    const auto cases = run_prior_noise_sensitivity();
+    require(cases.size() == 20,
+            "sensitivity grid must contain five priors by four noise scales");
+
+    const auto find_case = [&](const std::string& prior_id, double sigma) -> const SensitivityCase& {
+        const auto it = std::find_if(cases.begin(), cases.end(),
+            [&](const SensitivityCase& item) {
+                return item.prior_scenario_id == prior_id &&
+                       std::abs(item.sigma_m_per_s - sigma) < kMetricTolerance;
+            });
+        if (it == cases.end()) throw std::runtime_error("required sensitivity case is absent");
+        return *it;
+    };
+
+    const auto& baseline_low_noise = find_case("baseline_declared", 0.25);
+    const auto& baseline_nominal_noise = find_case("baseline_declared", 0.5);
+    const auto& baseline_high_noise = find_case("baseline_declared", 1.0);
+    const auto& uniform_nominal_noise = find_case("uniform", 0.5);
+
+    require(baseline_low_noise.eig_winner == "A-high-velocity-high-force",
+            "baseline low-noise EIG winner differs from the declared result");
+    require(baseline_nominal_noise.evsi_winner == "B-high-velocity-coast",
+            "baseline nominal-noise EVSI winner differs from the declared result");
+    require(baseline_high_noise.eig_winner == "B-high-velocity-coast",
+            "baseline high-noise EIG rank reversal was not detected");
+    require(uniform_nominal_noise.evsi_winner == "A-high-velocity-high-force",
+            "uniform-prior EVSI rank reversal was not detected");
+}
+
+void test_sensitivity_grid_summary_is_reproducible() {
+    const auto cases = run_prior_noise_sensitivity();
+    std::size_t eig_a_count = 0;
+    std::size_t evsi_a_count = 0;
+    std::size_t disagreement_count = 0;
+
+    for (const auto& item : cases) {
+        if (item.eig_winner == "A-high-velocity-high-force") ++eig_a_count;
+        if (item.evsi_winner == "A-high-velocity-high-force") ++evsi_a_count;
+        if (item.eig_winner != item.evsi_winner) ++disagreement_count;
+    }
+
+    require(eig_a_count == 12,
+            "EIG selection count changed for the fixed 20-case sensitivity grid");
+    require(evsi_a_count == 8,
+            "EVSI selection count changed for the fixed 20-case sensitivity grid");
+    require(disagreement_count == 6,
+            "EIG/EVSI disagreement count changed for the fixed 20-case sensitivity grid");
+}
+
 void test_prior_order_is_required() {
     auto prior = declared_prior();
     std::swap(prior[0], prior[1]);
@@ -432,6 +573,8 @@ int main() {
         {"EIG and EVSI may select different actions", test_eig_and_evsi_can_select_different_actions},
         {"pairwise separation is not EIG/EVSI substitute", test_pairwise_separation_is_not_a_substitute_for_eig_or_evsi},
         {"numerical integration resolution converges", test_integration_resolution_converges},
+        {"prior/noise sensitivity rank reversals", test_prior_and_noise_sensitivity_exposes_rank_reversals},
+        {"sensitivity grid summary reproducible", test_sensitivity_grid_summary_is_reproducible},
         {"prior IDs must align", test_prior_order_is_required},
         {"invalid noise scales rejected", test_invalid_noise_scale_is_rejected},
         {"invalid prior rejected", test_invalid_prior_is_rejected}
@@ -463,6 +606,25 @@ int main() {
     std::cout << "Selected by EVSI: " << best_by_evsi(evaluations).action.id << '\n';
     std::cout << "Selected by pairwise separation: "
               << best_by_separation(evaluations).action.id << '\n';
+    const auto sensitivity = run_prior_noise_sensitivity();
+    std::size_t eig_a_count = 0;
+    std::size_t evsi_a_count = 0;
+    std::size_t disagreement_count = 0;
+    std::cout << "\nPrior/noise sensitivity grid — no parameter fitting or physical calibration\n";
+    for (const auto& item : sensitivity) {
+        if (item.eig_winner == "A-high-velocity-high-force") ++eig_a_count;
+        if (item.evsi_winner == "A-high-velocity-high-force") ++evsi_a_count;
+        if (item.eig_winner != item.evsi_winner) ++disagreement_count;
+        std::cout << item.prior_scenario_id
+                  << " sigma=" << item.sigma_m_per_s
+                  << " EIG(A,B)=(" << item.eig_a << "," << item.eig_b << ")"
+                  << " EVSI(A,B)=(" << item.evsi_a << "," << item.evsi_b << ")"
+                  << " winners=(" << item.eig_winner << "," << item.evsi_winner << ")\n";
+    }
+    std::cout << "grid cases=" << sensitivity.size()
+              << " EIG_A_wins=" << eig_a_count
+              << " EVSI_A_wins=" << evsi_a_count
+              << " EIG_EVSI_disagreements=" << disagreement_count << '\n';
     std::cout << "checks: " << passed << "/" << tests.size() << '\n';
     std::cout << "Scope: assumed finite hypothesis set, declared prior and Gaussian observation model; "
                  "no physical noise calibration, no real-world action authorization.\n";
