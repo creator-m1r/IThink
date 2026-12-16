@@ -724,3 +724,16 @@
 - Song, Zou & Wang (2026), *Addressing inconsistency confusion: Temporal causal inference via fuzzy knowledge-data link consistency mining for root cause tracing*, Expert Systems with Applications 301, 130515. https://doi.org/10.1016/j.eswa.2025.130515 — несовпадение prior causal knowledge и data-driven temporal inference в конкретной задаче root-cause tracing.
 
 **Граница переноса:** формальная логика, knowledge graph repair, вычислительные модели coherence и temporal causal inference имеют разные типы доказательств и области применения. Они обосновывают раздельную регистрацию утверждений, контекста, provenance, формализации и альтернатив; не доказывают универсальность 103. EXP-103-01–12 не выполнены.
+
+
+## 58. Аудит ненаблюдения и обоснованного вывода об отсутствии (104)
+
+Научные якоря:
+- Razniewski, Arnaout, Ghosh & Suchanek (2024), *Completeness, Recall, and Negation in Open-world Knowledge Bases: A Survey*, ACM Computing Surveys 56(6), Article 150. https://doi.org/10.1145/3639563 — полнота баз знаний, recall и отрицательные утверждения при open-world assumptions.
+- Wang, Vaze & Han (2025; online 2024), *Dissecting Out-of-Distribution Detection and Open-Set Recognition: A Critical Analysis of Methods and Benchmarks*, International Journal of Computer Vision 133, 1326–1351. https://doi.org/10.1007/s11263-024-02222-4 — benchmark-зависимость и ограничения OOD/OSR методов.
+- Li et al. (2025), *Out-of-Distribution Detection Methods Answer the Wrong Questions*. https://arxiv.org/abs/2507.01831 — критика использования uncertainty/feature proxies как универсальных индикаторов OOD.
+- Gan et al. (2026), *From closed sets to dynamic worlds: A comprehensive survey of open world object detection*, Neurocomputing 698, 134248. https://doi.org/10.1016/j.neucom.2026.134248 — unknown discovery и ограничения closed-set recognition в динамических визуальных средах.
+- Yu et al. (2024), *A Survey on Evaluation of Out-of-Distribution Generalization*. https://arxiv.org/abs/2403.01874 — оценка области OOD generalization и безопасных/рискованных регионов.
+- Литература по measurement data с пределами обнаружения: https://pmc.ncbi.nlm.nih.gov/articles/PMC1253661/ — цензурированные измерения нельзя автоматически приравнивать к нулю или обычным пропускам.
+
+**Граница переноса:** источники относятся к knowledge bases, OOD/OSR, визуальному распознаванию и измерительным данным; они обосновывают раздельное хранение non-observation, detection capability, missingness, censoring и bounded negative evidence. Они не доказывают полноту 104 и не подтверждают runtime IThink. EXP-104-01–12 не выполнены.
