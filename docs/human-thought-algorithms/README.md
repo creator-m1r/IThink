@@ -7,7 +7,7 @@
 
 [15 Cycle](15_UNIFIED_COGNITIVE_CYCLE.md) · [00BB Runtime](../architecture/00BB_AGI_RUNTIME_MODULE_MAP.md) · [00BA Theory](../architecture/00BA_FUNCTIONAL_UNIFIED_BRAIN_ALGORITHMS.md)
 
-## Рецепты единого мозга (07–106)
+## Рецепты единого мозга (07–107)
 
 | # | Файл | Зерно |
 |---|------|-------|
@@ -101,6 +101,7 @@
 | 103 | [Диагностика противоречий и локализация эпистемического источника несогласованности](103_CONTRADICTION_DIAGNOSIS_AND_EPISTEMIC_SOURCE_LOCALIZATION.md) | Contradiction diagnosis / context alignment / minimal conflict sets / provenance |
 | 104 | [Аудит ненаблюдения и обоснованного вывода об отсутствии](104_NON_OBSERVATION_AND_JUSTIFIED_ABSENCE_AUDIT.md) | Non-observation / detection capability / missingness / justified absence |
 | 105 | [Карта информационной достижимости и границ наблюдаемости](105_INFORMATION_REACHABILITY_AND_OBSERVABILITY_BOUNDARY_MAP.md) | Information reachability / observability / sensor coverage / conditional access |\n| 106 | [Согласование временных шкал и восстановление порядка событий в асинхронных потоках](106_ASYNCHRONOUS_TIME_ALIGNMENT_AND_EVENT_ORDER_RECONSTRUCTION.md) | Clock offset / skew / drift / latency / uncertainty intervals / partial event order |
+| 107 | [Связывание эпизодов в непрерывную модель ситуации через границы и разрывы наблюдения](107_EPISODE_LINKING_AND_SITUATION_CONTINUITY_ACROSS_GAPS.md) | Episode linking / situation continuity / context reinstatement / gap handling / source attribution |
 
 ## Базовый контур
 
