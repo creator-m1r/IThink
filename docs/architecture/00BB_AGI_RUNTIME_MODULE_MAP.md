@@ -2211,3 +2211,34 @@ All recipes 97–100 remain L1; EXP-97–100 are planned, not executed. Runtime 
 **Научная основа и полный протокол:** [46_AL153_SEMANTIC_QUERY_PLANNING_AND_EVIDENCE_ROUTE_CONSTRUCTION.md](../experiments/46_AL153_SEMANTIC_QUERY_PLANNING_AND_EVIDENCE_ROUTE_CONSTRUCTION.md).
 
 **Зрелость:** L1 specification; 260 процедурных шагов, 95 инвариантов, 50 запланированных экспериментов, 88 проектных компонентов.
+
+
+---
+
+## 73. AL-154: фальсификация, контрпримеры и конкурирующие доказательства
+
+**FalsificationAndAdversarialEvidenceAdjudication** дополняет прямое покрытие доказательств AL-153 обратной реконструкцией скрытых предпосылок, точными условиями опровержения, генерацией и проверкой контрпримеров, конкурирующими гипотезами и графом поддержки/атаки/подрыва аргументов.
+
+**Поток:** Claim → Atomic Claims → Testability → Backward Premise Reconstruction → Evidence Demand Tree → Negation & Falsification Conditions → Competing Hypotheses → Evidence-Bearing Attacks → Counterexample Search → Source/Measurement/Logic/Scope Audit → Argument Graph → Independent Adjudication → Scoped Claim Status → Versioned Revision Proposal → Immutable Audit.
+
+**93 предлагаемых компонентов:** ClaimAtomizer, ClaimVersionRegistry, ClaimTypeClassifier, ClaimScopeResolver, TestabilityAnalyzer, OperationalDefinitionRegistry, HiddenPremiseReconstructor, NecessaryConditionAnalyzer, SufficientConditionAnalyzer, EvidenceDemandTreeBuilder, NegationCompiler, CounterexampleConditionGenerator, CompetingHypothesisRegistry, NullHypothesisGenerator, AlternativeExplanationEngine, AttackOperatorRegistry, EvidenceAttackGenerator, ProvenanceAttackGenerator, LogicAttackGenerator, BoundaryAttackGenerator, HiddenPremiseAttackGenerator, CompetingHypothesisAttackGenerator, DefeaterClassifier, RebuttingDefeaterResolver, UndercuttingDefeaterResolver, CounterexampleQueryPlanner, CounterexampleRetriever, NegativeResultRetriever, RetractionAndCorrectionIndex, CounterexampleValidator, EvidenceLineageGraph, SourceDependencyAnalyzer, DatasetOverlapAnalyzer, MethodDependenceAnalyzer, EvidenceIndependenceEstimator, LogicalInferenceAuditor, QuantifierScopeChecker, CircularReasoningDetector, CausalLeapDetector, SemanticDriftDetector, DataIntegrityAuditor, MeasurementUncertaintyAnalyzer, SamplingBiasDetector, TemporalApplicabilityChecker, ContextTransferChecker, MeasurementModelRegistry, DistinguishingTestDesigner, PreregisteredTestContract, SequentialTestController, MultipleTestingController, StatisticalPowerAnalyzer, ArgumentGraphStore, SupportRelationResolver, AttackRelationResolver, DefeatSemanticsEngine, ConflictSetAnalyzer, PreferredExtensionEnumerator, RulePriorityResolver, DefeasibleExceptionRegistry, ExplanatoryCoverageComparator, HypothesisParsimonyAuditor, PredictiveConsequenceComparator, AdaptiveAttackScheduler, AttackDiversityController, AttackBudgetManager, AttackDefenseTraceStore, AttackValidityVerifier, CounterexampleScopeValidator, ClaimStatusAdjudicator, ContextBoundConclusionManager, EpistemicUncertaintyRegistry, CalibrationMonitor, DistributionShiftDetector, RobustnessTestRunner, KnowledgeRevisionProposal, DependencyImpactAnalyzer, RetractionPropagationEngine, VersionedBeliefStore, RollbackAndRevocationManager, IndependentAdjudicationGate, EvidenceBearingAttackValidator, SourceTrustBoundary, ExperimentSafetyGate, PrivacyLeakageGuard, HumanAuthorizationGate, VerificationSnapshotStore, ReproducibilityBundleBuilder, VerificationAuditReporter, CPUCostEstimator, MemoryBudgetController, DeterministicAttackScheduler, UnknownAndAbstentionController, ClaimEvidenceBinder.
+
+**Обязательные контракты:**
+- исходное утверждение и все версии сохраняются неизменяемо;
+- скрытые предпосылки, необходимые условия и пробелы доказательств явны;
+- rebutting и undercutting defeaters различаются;
+- отсутствие опровержения не означает доказанную истинность;
+- атака обязана иметь проверяемую мишень и основание;
+- конкурирующие гипотезы оцениваются по различающим следствиям;
+- зависимые источники не считаются независимыми;
+- контрпример проверяется по области, времени и контексту;
+- логический статус отделён от вероятностной оценки;
+- несколько допустимых аргументных расширений могут сохранять конфликт;
+- неполный бюджет не выдаётся за высокую устойчивость;
+- пересмотр проходит AL-151, исходные свидетельства не переписываются;
+- 50 экспериментов EXP-154-01–50 запланированы, не выполнены; 260 шагов, 103 инвариантов и 93 проектных компонентов описаны на уровне L1;
+- AL-154 не доказывает AGI или сознание и не разрешает опасные действия.
+
+**Научная основа и полный протокол:** [47_AL154_FALSIFICATION_COUNTEREXAMPLES_AND_COMPETING_EVIDENCE.md](../experiments/47_AL154_FALSIFICATION_COUNTEREXAMPLES_AND_COMPETING_EVIDENCE.md).
+
+**Зрелость:** L1 specification; 260 процедурных шагов, 103 инвариантов, 50 запланированных экспериментов, 93 проектных компонентов.
