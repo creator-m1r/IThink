@@ -897,3 +897,19 @@
 **Связь:** AL-164 специализирует state estimation при partial observability; потребляет модели и latent candidates AL-089/090/131, использует границы каналов AL-105 и передаёт оценки AL-136. Не заменяет causal discovery, hypothesis synthesis или experiment planning.
 
 **Ограничения:** structural observability не гарантирует practical estimability; structural identifiability не гарантирует точность при конечных шумных данных; latent embedding не обязательно имеет физический смысл; smoothing не равен online filtering. AL-164 остаётся L1.
+
+
+## 48. Автономность причинных механизмов и инвариантность между средами (AL-AR04-165)
+
+- Janzing, D. & Schölkopf, B. (2010). *Causal Inference Using the Algorithmic Markov Condition*. IEEE Transactions on Information Theory, 56(10), 5168–5194. DOI: https://doi.org/10.1109/TIT.2010.2060095. Алгоритмический взгляд на причинные модели и независимость причинных механизмов.
+- Peters, J., Bühlmann, P. & Meinshausen, N. (2016). *Causal inference by using invariant prediction: identification and confidence intervals*. JRSS B, 78(5), 947–1012. DOI: https://doi.org/10.1111/rssb.12167. Инвариантное предсказание между средами и условия идентификации.
+- Peters, J., Janzing, D. & Schölkopf, B. (2017). *Elements of Causal Inference: Foundations and Learning Algorithms*. MIT Press. https://mitpress.mit.edu/9780262037310/elements-of-causal-inference/. SCM, causal discovery и ICM.
+- Besserve, M., Shajarisales, N., Schölkopf, B. & Janzing, D. (2018). *Group Invariance Principles for Causal Generative Models*. AISTATS, PMLR 84, 557–565. https://proceedings.mlr.press/v84/besserve18a.html. Групповые преобразования и инвариантность причинных генеративных механизмов.
+- *Perturbation graphs, invariant causal prediction and causal relations in psychology* (2024). https://pmc.ncbi.nlm.nih.gov/articles/PMC11701423/. Perturbation graphs и проверка инвариантных причинных отношений.
+- Cornelissen, J. P. & Werner, M. (2025). *What Are Mechanisms? Ways of Conceptualizing and Studying Causal Mechanisms*. Organizational Research Methods. DOI: https://doi.org/10.1177/10944281251318727. Контекстуальные, конститутивные и интервенционистские подходы к механизмам.
+- *Comparison of strategies for scalable causal discovery of latent variable models from mixed data* (2018). https://pmc.ncbi.nlm.nih.gov/articles/PMC6096780/. FCI/PAG и причинное открытие при скрытых переменных.
+- Huber, M. (2024). *An introduction to causal discovery*. Swiss Journal of Economics and Statistics, 160, 14. DOI: https://doi.org/10.1186/s41937-024-00131-4. Предпосылки причинного открытия и эквивалентные структуры.
+
+**Связь:** AL-165 получает causal graph/SCM от AL-155/136 и исследует механизмную декомпозицию, автономность, invariance и локальные mechanism shifts; передаёт ограниченные результаты в AL-155/156/136.
+
+**Ограничения:** ICM — принцип и проверяемая гипотеза, а не универсальная аксиома; стабильность условного предсказания не доказывает полный граф; неотвержение инвариантности не доказывает её; causal sufficiency и отсутствие off-target effects не предполагаются автоматически. AL-165 остаётся L1.
