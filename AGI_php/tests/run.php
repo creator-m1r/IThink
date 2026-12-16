@@ -30,6 +30,7 @@ require_once __DIR__ . '/../src/Contracts.php';
 require_once __DIR__ . '/../src/Provenance.php';
 require_once __DIR__ . '/../src/LineageGraph.php';
 require_once __DIR__ . '/../src/Al030ProvenanceProjection.php';
+require_once __DIR__ . '/../src/Al030EnvelopeProjectionNormalizer.php';
 require_once __DIR__ . '/../src/ForecastLedger.php';
 require_once __DIR__ . '/../src/PredictionErrorDiagnosis.php';
 require_once __DIR__ . '/../src/TimeAlignment.php';
@@ -393,6 +394,116 @@ check('loss register records loss (step 14)', $prov2->lossRegister() !== [] && $
 check('multi-parent lineage remains incomplete when a transform provenance link is missing', $prov2->toLineageGraph()->ancestorReport('artifact:derived-1')['status'] === 'LINEAGE_INCOMPLETE');
 
 echo "\n[AL-195-A41 Lineage Graph]\n";
+$al030DtoNormalizer = new \IThink\AgiPhp\Al030EnvelopeProjectionNormalizer();
+$al030DtoProjector = new \IThink\AgiPhp\Al030ProvenanceProjection();
+$makeAl030ProjectionDto = static function (array $overrides = []): array {
+    $base = [
+        'projection_schema_version' => 2,
+        'envelope_id' => 'envelope-v2-1',
+        'schema_version' => 'AL030-1.0',
+        'producer_node_id' => 'node-research-1',
+        'producer_incarnation' => 'incarnation-7',
+        'producer_role' => 'researcher',
+        'claim_refs' => [
+            ['id' => 'claim-1', 'version' => 'v3', 'kind' => 'ClaimVersion', 'lineage_complete' => true],
+        ],
+        'evidence_refs' => [
+            ['id' => 'evidence-1', 'version' => 'v2', 'lineage_complete' => true],
+        ],
+        'source_refs' => [
+            ['id' => 'source-1', 'version' => 'rev-A', 'lineage_complete' => true],
+        ],
+        'lineage_edges' => [
+            [
+                'from' => ['id' => 'source-1', 'version' => 'rev-A', 'kind' => 'SourceRecord', 'lineage_complete' => true],
+                'to' => ['id' => 'evidence-1', 'version' => 'v2', 'kind' => 'EvidenceRecord', 'lineage_complete' => true],
+                'relation' => 'derived_from',
+            ],
+            [
+                'from' => ['id' => 'evidence-1', 'version' => 'v2', 'kind' => 'EvidenceRecord', 'lineage_complete' => true],
+                'to' => ['id' => 'claim-1', 'version' => 'v3', 'kind' => 'ClaimVersion', 'lineage_complete' => true],
+                'relation' => 'supports',
+            ],
+        ],
+        'transformation_refs' => [],
+        'input_digests' => [['owner_id' => 'source-1', 'algorithm' => 'sha256', 'digest' => str_repeat('a', 64)]],
+        'output_digests' => [['owner_id' => 'evidence-1', 'algorithm' => 'sha256', 'digest' => str_repeat('b', 64)]],
+        'causal_context' => ['event_id' => 'event-17', 'parent_event_ids' => ['event-12']],
+        'created_at' => '2026-12-16T12:00:00Z',
+        'valid_time' => ['from' => '2026-12-01T00:00:00Z', 'to' => null],
+        'signature_ref' => 'signature-1',
+        'authorization_scope' => ['read:source', 'read:evidence'],
+        'privacy_labels' => ['internal'],
+        'retention_class' => 'research',
+        'trust_snapshot_ref' => 'trust-revision-4',
+        'completeness_manifest' => ['lineage_complete' => true, 'gaps' => []],
+    ];
+    return array_replace($base, $overrides);
+};
+$normalizedAl030 = $al030DtoNormalizer->normalize($makeAl030ProjectionDto());
+$projectedAl030 = $al030DtoProjector->project($normalizedAl030['projection'] ?? []);
+$projectedAl030Graph = new LineageGraph($projectedAl030['graph']['nodes'], $projectedAl030['graph']['edges']);
+$sourceNodeId = 'source_record:source-1:rev-A';
+$evidenceNodeId = 'evidence_record:evidence-1:v2';
+check('AL-030 projection DTO v2 normalizes canonical envelope field groups into a complete graph', $normalizedAl030['status'] === 'NORMALIZED' && $projectedAl030['status'] === 'PROJECTED_COMPLETE' && in_array($sourceNodeId, $projectedAl030Graph->ancestorReport($evidenceNodeId)['ancestors'], true));
+check('AL-030 projection preserves schema, causal, digest, signature and policy metadata without evaluating them', $projectedAl030['sourceEnvelopeMetadata']['al030_schema_version'] === 'AL030-1.0' && $projectedAl030['sourceEnvelopeMetadata']['input_digests'][0]['digest'] === str_repeat('a', 64) && $projectedAl030['sourceEnvelopeMetadata']['signature_ref'] === 'signature-1' && $projectedAl030['acceptanceStatus'] === 'NOT_ASSESSED');
+$versionedDto = $makeAl030ProjectionDto([
+    'source_refs' => [
+        ['id' => 'same-source', 'version' => 'v1', 'lineage_complete' => true],
+        ['id' => 'same-source', 'version' => 'v2', 'lineage_complete' => true],
+    ],
+    'lineage_edges' => [],
+]);
+$versionedNormalized = $al030DtoNormalizer->normalize($versionedDto);
+check('AL-030 stable source identity retains distinct immutable source versions', $versionedNormalized['status'] === 'NORMALIZED' && count($versionedNormalized['projection']['nodes']) === 4 && $versionedNormalized['projection']['nodes'][1]['version'] === 'v2');
+$unknownRelationDto = $makeAl030ProjectionDto([
+    'lineage_edges' => [[
+        'from' => ['id' => 'source-1', 'version' => 'rev-A', 'kind' => 'SourceRecord', 'lineage_complete' => true],
+        'to' => ['id' => 'evidence-1', 'version' => 'v2', 'kind' => 'EvidenceRecord', 'lineage_complete' => true],
+        'relation' => 'future_relation_type',
+    ]],
+]);
+$unknownRelationNormalized = $al030DtoNormalizer->normalize($unknownRelationDto);
+$unknownRelationProjected = $al030DtoProjector->project($unknownRelationNormalized['projection']);
+check('AL-030 unknown relation remains an explicit unresolved gap after DTO normalization', $unknownRelationProjected['status'] === 'PROJECTED_PARTIAL' && $unknownRelationProjected['gaps'][0]['type'] === 'UNKNOWN_RELATION');
+$missingRefDto = $makeAl030ProjectionDto([
+    'lineage_edges' => [[
+        'from' => ['id' => 'not-in-reference-list', 'version' => 'v9', 'kind' => 'SourceRecord', 'lineage_complete' => true],
+        'to' => ['id' => 'evidence-1', 'version' => 'v2', 'kind' => 'EvidenceRecord', 'lineage_complete' => true],
+        'relation' => 'derived_from',
+    ]],
+]);
+$missingRefNormalized = $al030DtoNormalizer->normalize($missingRefDto);
+$missingRefProjected = $al030DtoProjector->project($missingRefNormalized['projection']);
+check('AL-030 edge reference absent from ref lists is preserved as opaque incomplete node', $missingRefProjected['status'] === 'PROJECTED_PARTIAL' && count(array_filter($missingRefProjected['graph']['nodes'], static fn ($node) => $node['kind'] === 'opaque_external')) === 1);
+$missingFieldDto = $makeAl030ProjectionDto();
+unset($missingFieldDto['trust_snapshot_ref']);
+check('AL-030 projection DTO rejects omitted envelope field rather than assuming null', $al030DtoNormalizer->normalize($missingFieldDto)['reason'] === 'REQUIRED_FIELD_MISSING');
+$unsupportedDto = $makeAl030ProjectionDto(['projection_schema_version' => 3]);
+check('AL-030 projection DTO rejects unsupported schema version', $al030DtoNormalizer->normalize($unsupportedDto)['reason'] === 'UNSUPPORTED_PROJECTION_DTO_VERSION');
+$unknownDtoField = $makeAl030ProjectionDto(['unregistered_critical_field' => 'must-not-disappear']);
+check('AL-030 projection DTO rejects unknown top-level fields to prevent silent loss', $al030DtoNormalizer->normalize($unknownDtoField)['reason'] === 'UNRECOGNIZED_PROJECTION_FIELDS');
+$duplicateDto = $makeAl030ProjectionDto([
+    'source_refs' => [
+        ['id' => 'duplicate-source', 'version' => 'v1', 'lineage_complete' => true],
+        ['id' => 'duplicate-source', 'version' => 'v1', 'lineage_complete' => true],
+    ],
+]);
+check('AL-030 duplicate typed source reference rejected deterministically', $al030DtoNormalizer->normalize($duplicateDto)['reason'] === 'DUPLICATE_TYPED_REFERENCE');
+$partialManifestDto = $makeAl030ProjectionDto([
+    'completeness_manifest' => ['lineage_complete' => false, 'gaps' => [['code' => 'missing_source', 'details' => ['ref' => 'source-x']]]],
+]);
+$partialManifestNormalized = $al030DtoNormalizer->normalize($partialManifestDto);
+$partialManifestProjected = $al030DtoProjector->project($partialManifestNormalized['projection']);
+check('AL-030 completeness manifest gaps survive projection and force partial status', $partialManifestProjected['status'] === 'PROJECTED_PARTIAL' && count(array_filter($partialManifestProjected['gaps'], static fn ($gap) => $gap['type'] === 'AL030_COMPLETENESS_GAP')) === 1);
+$contradictoryManifestDto = $makeAl030ProjectionDto([
+    'completeness_manifest' => ['lineage_complete' => true, 'gaps' => [['code' => 'missing_transform']]],
+]);
+check('AL-030 contradictory completeness manifest rejected', $al030DtoNormalizer->normalize($contradictoryManifestDto)['reason'] === 'COMPLETENESS_MANIFEST_CONTRADICTORY');
+$unknownReferenceFieldDto = $makeAl030ProjectionDto([
+    'source_refs' => [['id' => 'source-1', 'version' => 'rev-A', 'lineage_complete' => true, 'unmapped' => 'must-not-disappear']],
+]);
+check('AL-030 unknown reference fields rejected rather than discarded', $al030DtoNormalizer->normalize($unknownReferenceFieldDto)['reason'] === 'UNRECOGNIZED_REFERENCE_FIELDS');
 $al030Adapter = new \IThink\AgiPhp\Al030ProvenanceProjection();
 $completeBundleProjection = $al030Adapter->project([
     'projection_schema_version' => 1,
