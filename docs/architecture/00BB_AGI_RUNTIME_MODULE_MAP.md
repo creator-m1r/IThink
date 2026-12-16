@@ -1087,3 +1087,37 @@ All recipes 97–100 remain L1; EXP-97–100 are planned, not executed. Runtime 
 - AL-125 не доказывает сознание, понимание или достижение AGI.
 
 **Статус:** спецификация L1; EXP-125-01–24 запланированы и не выполнены; runtime-реализация, независимая валидация и capability certificate не заявляются.
+
+---
+
+## 42. Runtime: пространственно-временное представление мира (AL-126)
+
+**SpatialRepresentationManager** формирует и проверяет spatial/temporal records, передавая их в AL-108. Он не создаёт вторую модель мира, не выполняет повторную identity matching и не пересогласует часы. Его зона ответственности — типизированные системы координат, transform lineage, геометрия, топология, пространственные отношения, траектории, motion models и пространственная неопределённость.
+
+**Поток:**
+
+`Sensor/CAD/Map/Simulation → AL-AR04-115 Source Binding → AL-106 Time Alignment → AL-AR04-116 Entity Correspondence → AL-126 Frame/Geometry/Trajectory/Relations → AL-108 World State → AL-125 Functional Claims → Planning/Reasoning Consumers`
+
+**Предлагаемые компоненты:** `CoordinateFrameRegistry`; `FrameTransformGraph`; `CalibrationLineageManager`; `GeometryRepresentationAdapter`; `SpatialRelationEvaluator`; `TrajectoryRepresentationManager`; `MotionModelSelector`; `SpatialUncertaintyPropagator`; `SpatialEvidenceBuilder`.
+
+**Обязательные записи:** SpatialEntityStateRecord; CoordinateFrameRegistry; FrameGraphVersion; TransformRecord; TransformLineage; CalibrationRecord; GeometryRecord; PoseRecord; SpatialRelationRecord; TopologyRecord; VisibilityAndOcclusionMap; Occupancy/UnknownSpaceMap; TrajectoryRecord; MotionStateRecord; DeformationRecord; ContactHypothesisSet; KinematicConstraintSet; SpatialUncertaintyReport; TemporalSupportRecord; SpatialAliasingLedger; GeometricConstraintViolationReport; SpatialCapabilityEnvelope; SpatialEvidenceBundle.
+
+**Контракты:**
+- каждая пространственная величина имеет frame ID, units, axis convention, handedness и temporal support;
+- transform хранит направление, validity interval, calibration version, uncertainty и lineage;
+- Frame Graph проверяет циклы и composition residuals; несогласованность не исправляется молча;
+- наблюдаемая, реконструированная, CAD, симуляционная и неизвестная геометрия разделены;
+- point cloud, mesh, occupancy и SDF сохраняют свои conventions, resolution и ограничения;
+- rigid, articulated и deformable models выбираются по характеру объекта и не смешиваются без обоснования;
+- движение камеры отделяется от движения сущности; identity matching остаётся у AL-AR04-116;
+- AL-106 остаётся владельцем синхронизации временных шкал; AL-107 — связности ситуаций/эпизодов;
+- sampled observations отделены от interpolation, extrapolation и forecast;
+- uncertainty распространяется через transforms и geometry operations; неизвестные области не заполняются выдуманными данными;
+- метрические, топологические и семантические отношения имеют разные типы и критерии;
+- геометрическое касание не автоматически считается физическим контактом;
+- resource-aware levels of detail сохраняют ссылки на исходные данные, неопределённость и отброшенные свойства;
+- передача состояния идёт в AL-108; проверка функциональных claims — в AL-125; типизированные отношения — в AL-118;
+- изменения сенсора, калибровки, frame graph, среды, геометрии или consumer требуют impact analysis и revalidation;
+- AL-126 не доказывает сознание, субъективный опыт или достижение AGI.
+
+**Статус:** спецификация L1; EXP-126-01–24 запланированы и не выполнены; runtime-реализация, независимая валидация и spatial capability certificate не заявляются.
