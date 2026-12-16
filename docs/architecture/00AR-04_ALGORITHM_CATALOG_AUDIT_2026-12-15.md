@@ -1692,3 +1692,64 @@ AL-56 не повторяет graph impact assessment и не заменяет �
 - Будущие задачи и стабильность предпочтений не известны с точностью; прогноз должен иметь сценарии/неопределённость.
 - Интеграция с AL-40 и AL-AR04-023/057/074 не реализована.
 - Новый номер AL-AR04 не назначен. Контрольный gate раздела 20 остаётся обязательным; номер AL-AR04-122 не присваивается.
+
+
+## 45. Дополнение: минимальные конфликтные наборы ограничений и пошаговое объяснение (AL-60)
+
+### 45.1. Проверка дублирования и границ
+
+Выполнена инвентаризация:
+- практических AL-17, AL-18, AL-24, AL-42, AL-51, AL-52, AL-53, AL-59;
+- AL-AR04-011, 015, 026, 027, 033, 051, 067, 078, 097 и 108.
+
+Ключевое пересечение — AL-AR04-078, который уже формирует цели, обнаруживает и разрешает конфликты целей, управляет намерениями и пересматривает обязательства. AL-AR04-108 уже охватывает ценностные конфликты и нормативный выбор. Поэтому AL-60 **не** создаёт ещё одну систему управления целями или выбора компромиссов.
+
+AL-60 выделен как более узкая техническая процедура:
+**typed constraint ledger → background consistency → SAT/UNSAT/UNKNOWN → unsat core → subset-minimality proof → step-wise explanation → MCS/MSS alternatives → diagnostic handoff**.
+
+- AL-24 подаёт сигнал о конкурирующих представлениях; AL-60 извлекает формальные минимальные конфликтные подмножества.
+- AL-AR04-078/108 решают, как управлять целями, обязательствами и нормативными разногласиями; AL-60 не принимает эти решения.
+- AL-52 независимо проверяет выполнимость плана; AL-60 может предоставить ему/AL-53 формальное объяснение несовместимых ограничений.
+- AL-53 строит варианты ремонта плана; AL-60 не меняет ограничения и не санкционирует их ослабление.
+- AL-42 пересматривает версионированную модель знаний; AL-60 диагностирует логическую совместимость формализованной постановки.
+
+### 45.2. Научные основания
+
+Проверены первичные публикационные страницы/тексты:
+1. Nieuwenhuis, Oliveras & Rodríguez-Carbonell (SAT 2026), *WhyUnsat: A Practical Explanation Tool*, DOI 10.4230/LIPIcs.SAT.2026.39. Proof-based trimming, anytime explanation, progressive reduction to minimality; applicability to SAT, LCG and SMT. В опубликованном примере RCPSP: 200 задач, около 22 тысяч переменных и 1.5 млн clauses; benchmark-specific timings не обобщаются.
+2. Nguyen, Mai & Lau (CP 2026), *The Voice of the Flow*, DOI 10.4230/LIPIcs.CP.2026.44. MDD/network-flow representation for stepwise/nested CSP explanations; evaluation on Graph Coloring and Nurse Rostering.
+3. Cabezas-Quinto et al. (Data 2025, 10(9), 139), DOI 10.3390/data10090139. Reproducible dataset and traces for parallel QuickXPlain and minimal conflict diagnosis.
+4. Gupta et al. (ExCoS 2025), *Counterfactual Explanations for Unsatisfiable Producer/Consumer Problems*, DOI 10.4230/LIPIcs.ExCoS.2025.1. Minimal conflicts and counterfactual changes for infeasible CSP instances.
+5. *Shapley-Shubik Attribution from Minimal Subsets* (SAT 2026), DOI 10.4230/LIPIcs.SAT.2026.33. Attribution from MUS/MCS and computational cost of repeated solver calls.
+6. Wang (Synthese 2026), *Preference revision and Bayesian updating*, DOI 10.1007/s11229-026-05628-4. Minimal-change preference revision with explicit reference anchors; relevant to the conceptual boundary between formal constraint conflict and preference revision.
+7. Bleukx et al. (AAAI 2025), *Exploiting Symmetries in MUS Computation*. Symmetry-aware MUS computation.
+8. Bonlarron et al. (IJCAI 2026), *Constraining Generative Models: A Survey from the Constraint Programming Perspective*, DOI 10.24963/ijcai.2026/864. Independent constraint mechanisms for explicit generation requirements.
+
+Эти источники подтверждают существование и исследование отдельных техник; они не валидируют AL-60 как целое.
+
+### 45.3. Созданный документ
+
+Создан `docs/human-thought-algorithms/60_MINIMAL_CONFLICT_SET_EXTRACTION_AND_STEPWISE_EXPLANATION.md`, версия 1.0, статус L1.
+
+Содержание:
+- 56 последовательных шагов в 5 фазах;
+- 11 структур данных;
+- 36 инвариантов;
+- 30 классов ошибок;
+- 20 метрик;
+- 24 планируемых экспериментальных программы EXP-60-01–24;
+- SAT/SMT/CSP, unsat core, MUS, minimum-cardinality MUS, MCS, MSS;
+- background consistency, formal proof trace, step-wise explanation, solver UNKNOWN и partial enumeration;
+- запрет автоматического изменения требований.
+
+### 45.4. Ограничения и незавершённые проверки
+
+- EXP-60-01–24 не выполнялись.
+- Алгоритм не запускался на данных IThink.
+- Не реализованы formalizer, solver adapter, MUS/MCS enumerator, proof renderer или reproducibility bundle generator.
+- Не проведено независимое воспроизведение WhyUnsat, MDD step-wise explanations и Parallel QuickXPlain.
+- Корректность MUS зависит от корректности формализации, фоновой теории и solver.
+- Логический конфликт не доказывает ошибочность исходного человеческого требования.
+- MCS/MSS не определяют, какое условие следует отменить.
+- Интеграция с AL-52/53 и AL-AR04-078/108 не реализована.
+- Новый номер AL-AR04 не назначен. Контрольный gate раздела 20 остаётся обязательным; AL-AR04-122 не присваивается.
