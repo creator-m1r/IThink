@@ -812,3 +812,322 @@ AL-218-28 сохраняет неудачную гипотезу как FailureM
 **Критерий успеха:** IThink способен извлечь конкретный прошлый эпизод, показать его источник и условия, сопоставить причинную структуру с новой ситуацией, обнаружить существенные различия, обосновать допустимый перенос или отказаться от него, сохранить прогноз и результат, извлечь из ошибки отрицательное знание и сформировать проверяемого кандидата закономерности — не теряя исходный опыт и не выдавая гипотезу за факт.
 
 **Главный принцип AL-218:** память должна сохранять не только то, что система узнала, но и откуда это известно, в каких условиях это было верно, какие механизмы связывали события, где перенос оказался ошибочным и какие свидетельства ещё необходимы. Обобщение расширяет память, но не стирает историю, из которой оно возникло.
+
+
+---
+
+# Addendum 1 — Relational-schema-triggered retrospective retrieval and replay
+
+**Date:** 2026-12-16  
+**Status:** L1 — architecture extension; implementation and experiments are not claimed.  
+**New procedure:** AL-218-41 — Relational-Schema-Triggered Retrospective Retrieval and Replay.  
+**Normative rule:** `ITHINK_NO_SIMPLIFICATION = TRUE`.
+
+## A1. Identified interface gap
+
+The existing AL-218 architecture already specifies:
+- multi-cue memory retrieval (AL-218-09);
+- context compatibility and structural matching (AL-218-10/11);
+- candidate mechanism generation (AL-218-30);
+- evidence-controlled consolidation (AL-218-31/32);
+- replay scheduling (AL-218-35);
+- interference audits and memory versioning (AL-218-36/33).
+
+AL-099 owns structural analogy and relational mapping. AL-132 owns concept and abstraction formation. AL-118 owns partial-cue retrieval and candidate verification. AL-218 owns memory lifecycle, replay, experience transfer and governed consolidation.
+
+The missing explicit operation is not another mechanism-discovery algorithm. It is a controlled feedback route: when a newly available relational schema or analogy representation changes the abstraction level of a retrieval query, AL-218 should request a retrospective search of previously stored episodes, including episodes that were not retrieved by the original surface cue. The retrieved episodes must return to AL-099 for independent structural alignment; AL-218 must not perform analogy construction itself.
+
+Gentner, Loewenstein, Thompson and Forbus (2009) reported experiments and simulations in which comparing analogous examples at recall time facilitated retrieval of previously stored relationally matching events. This supports a testable design hypothesis that relational abstraction can act as a new retrieval cue for older memory. It does not establish that every abstract schema improves retrieval, nor that retrieved matches validate the schema that retrieved them.
+
+## A2. Responsibility boundary
+
+1. **AL-099:** creates and evaluates structural mappings and relational abstractions under its own procedures.
+2. **AL-132:** governs concept/category representations and their revisions.
+3. **AL-118:** executes cue-based candidate retrieval, provenance verification, ambiguity handling and candidate output.
+4. **AL-218:** schedules and records retrospective replay requests, tracks memory/index versions, compares retrieval before/after a new schema cue, and routes verified candidates for re-analysis.
+5. **AL-219:** owns attention allocation and any decision to acquire a new observation.
+6. **AL-163:** owns causal mapping and governed cross-domain transfer.
+7. **AL-201:** owns cross-world invariance, symmetry and regime-boundary validation.
+
+AL-218-41 does not create concepts, infer causal mechanisms, change the memory index, or approve knowledge consolidation.
+
+## A3. Data contracts
+
+### A3.1 RelationalReplayTrigger
+
+Required fields:
+- `trigger_id`, `trigger_version`;
+- `originating_task_id`;
+- `schema_or_mapping_ref` and exact version;
+- `schema_owner` (AL-099 or AL-132);
+- `schema_status` (candidate, supported, validated-in-scope, rejected, unknown);
+- `source_episode_refs[]`;
+- `relational_signature_ref`;
+- `abstraction_level`;
+- `declared_scope`;
+- `known_disanalogies[]`;
+- `excluded_features[]`;
+- `retrieval_question`;
+- `memory_time_window`;
+- `index_versions[]`;
+- `trigger_provenance[]`;
+- `replay_budget`;
+- `governance_constraints[]`.
+
+The trigger must reference an existing versioned schema or mapping. An unversioned verbal summary is insufficient.
+
+### A3.2 RetrospectiveReplayRun
+
+Required fields:
+- `replay_run_id`;
+- `trigger_id`;
+- `original_query_ref`;
+- `schema_conditioned_query_ref`;
+- `memory_snapshot_ref`;
+- `index_version`;
+- `retrieval_policy_version`;
+- `candidate_records[]`;
+- `candidate_origin` (original, newly retrieved, previously rejected, unavailable);
+- `candidate_overlap_report`;
+- `candidate_exclusion_report`;
+- `search_completeness`;
+- `resource_usage`;
+- `run_status`;
+- `replay_provenance[]`.
+
+### A3.3 RetrospectiveCandidateReview
+
+Required fields:
+- `candidate_memory_ref`;
+- `trigger_id`;
+- `retrieval_path_refs[]`;
+- `original_retrieval_status`;
+- `new_retrieval_status`;
+- `AL118_verification_ref`;
+- `AL099_mapping_ref`;
+- `structural_match_status`;
+- `disanalogies[]`;
+- `counterexamples[]`;
+- `schema_dependency`;
+- `independent_evidence_status`;
+- `review_decision`.
+
+A candidate retrieved only because of a schema-conditioned cue must remain explicitly dependent on that cue. It is not independent evidence for the schema.
+
+## A4. AL-218-41 — Relational-Schema-Triggered Retrospective Retrieval and Replay
+
+### Purpose
+
+When a valid, versioned relational abstraction becomes available, perform a bounded retrospective retrieval over the existing memory corpus using that abstraction as an additional query representation. Compare the new candidate set with the original retrieval result, verify candidate identity and provenance through AL-118, and submit newly retrieved cases to AL-099 for independent structural mapping and disanalogy analysis.
+
+### Inputs
+
+1. Versioned relational schema or analogy mapping from AL-099 or AL-132.
+2. Exact source episode references used to construct the schema.
+3. Original retrieval query and its historical result, if available.
+4. Memory Store snapshot and index versions.
+5. Schema scope, status, assumptions, disanalogies and excluded features.
+6. Replay budget, maximum candidates and time window.
+7. AL-118 retrieval/verification interface.
+8. AL-099 structural mapping interface.
+9. Historical false retrievals, rejected candidates and known index omissions.
+10. Governance policy for replay and downstream use.
+
+### Outputs
+
+1. Immutable RelationalReplayTrigger.
+2. RetrospectiveReplayRun with reproducible query/index/schema versions.
+3. Candidate overlap and newly retrieved candidate report.
+4. AL-118 verification references for every candidate.
+5. AL-099 mapping requests for eligible candidates.
+6. Explicit schema-dependence and circularity warnings.
+7. Replay cost and completeness report.
+8. No automatic concept revision, causal promotion or memory consolidation.
+
+### Procedure AL-218-41-01 — Validate trigger authority
+
+1. Confirm that the trigger references an existing schema or mapping ID and version.
+2. Confirm that its owner is AL-099 or AL-132.
+3. Import its status, scope, assumptions and disanalogies without changing them.
+4. Reject a trigger that is only a generated text description with no structured representation.
+5. If the schema is rejected or withdrawn, do not initiate retrieval except for an explicitly authorized historical audit.
+6. If the schema is only a candidate, mark the entire replay as exploratory.
+7. Record the exact source episodes used to construct the schema.
+
+### Procedure AL-218-41-02 — Preserve the original retrieval baseline
+
+1. Retrieve the original query, candidate set, ranking, exclusions and index version where available.
+2. If the original run cannot be reconstructed, mark the baseline unavailable.
+3. Do not regenerate a historical result under a new index and present it as the original.
+4. Store the original result immutably.
+5. Record whether the original query used surface, category, relational, contextual or other cue paths.
+6. Mark candidates already known before the new schema trigger.
+7. Preserve prior false positives and false negatives.
+
+### Procedure AL-218-41-03 — Construct the retrospective relational query
+
+1. Ask AL-099/AL-132 for the machine-readable relational signature.
+2. Extract only typed relations, argument roles, constraints and abstraction level that the owner explicitly exposes for retrieval.
+3. Exclude entity-specific attributes that are incidental to the intended abstraction, but retain them in the source record.
+4. Preserve directionality, temporal order, causal status and role cardinality.
+5. Convert the signature into a retrieval cue through the AL-118 interface.
+6. Mark every schema-derived feature as a query feature, never as an observed fact.
+7. Create separate probes for competing schema branches where alternatives exist.
+8. Do not generate a causal query feature from a merely correlational relation.
+
+### Procedure AL-218-41-04 — Execute bounded retrospective replay
+
+1. Select the historical memory snapshot and index version specified by the trigger.
+2. If the requested snapshot is unavailable, report the earliest available snapshot and mark the comparison incomplete.
+3. Invoke AL-118 using the relational query and declared resource budget.
+4. Search eligible memory types and time windows only.
+5. Preserve candidate provenance, path origin, match trace and exclusions.
+6. Do not include source episodes as independent retrieved confirmation of the schema that was derived from those same episodes.
+7. Preserve candidates found only through the new relational query.
+8. Record candidates omitted by candidate limits or unavailable partitions.
+9. Stop when the budget is exhausted and return a partial run rather than silently expanding resources.
+
+### Procedure AL-218-41-05 — Compare original and retrospective candidate sets
+
+1. Resolve candidate identity using stable Memory Item IDs and exact versions.
+2. Compute intersection, original-only and newly-retrieved candidate sets.
+3. Distinguish newly retrieved items from items that were previously unavailable because of an index limitation.
+4. Distinguish candidate discovery from candidate verification.
+5. Report whether the new schema cue improved recall on an independently labelled retrieval set, if such labels exist.
+6. Do not call increased candidate count an improvement by itself.
+7. Do not count multiple retrieval paths or repeated replay runs as independent evidence.
+8. Preserve all prior retrieval outcomes.
+
+### Procedure AL-218-41-06 — Verify candidates and request structural review
+
+1. Require AL-118 verification for every candidate before treating it as a valid memory reference.
+2. Preserve ambiguity, partial retrieval and conflicting cue states.
+3. Exclude candidates with unresolved identity or invalid provenance from structural evaluation.
+4. Send eligible source episodes and target query representations to AL-099.
+5. Request explicit entity mapping, relation mapping, argument-role consistency and disanalogy analysis.
+6. Ask AL-099 to report partial, conflicting and rejected mappings, not only successful matches.
+7. If the question concerns causal mechanism, request AL-163/AL-218 causal checks under their own contracts.
+8. Do not let AL-218 infer a shared mechanism from a retrieval match.
+
+### Procedure AL-218-41-07 — Detect circular confirmation
+
+1. Identify whether the candidate episode contributed to the schema that triggered retrieval.
+2. Identify whether candidate labels, feature selection or evaluation thresholds were derived from the same episode family.
+3. Mark such candidates as derivation-dependent.
+4. Separate discovery data, schema-construction data, retrieval-tuning data and confirmatory holdout data.
+5. Exclude derivation-dependent cases from independent validation metrics.
+6. Require a held-out episode family or external evidence for confirmatory claims.
+7. Treat repeated retrieval of the same source as one source lineage.
+8. If no independent evidence exists, keep the schema's status unchanged.
+
+### Procedure AL-218-41-08 — Route counterexamples and scope failures
+
+1. Preserve retrieved candidates that appear similar but violate one or more schema relations.
+2. Ask AL-099 to classify structural mismatch and alignable differences.
+3. Ask AL-132 to review concept scope only when a genuine category-boundary question exists.
+4. Ask AL-163 to review causal mismatch or negative transfer where relevant.
+5. Ask AL-201 to review invariance across changed world parameters or regimes where relevant.
+6. Do not discard counterexamples because they reduce retrieval precision.
+7. Record whether the mismatch is due to the schema, cue construction, retrieval index, context or candidate representation.
+8. Do not autonomously revise the schema or memory.
+
+### Procedure AL-218-41-09 — Record replay utility and resource cost
+
+1. Measure additional relevant candidates recovered against the baseline.
+2. Measure false candidate increase and candidate-set expansion.
+3. Measure structural verification cost saved or added.
+4. Record CPU time, memory use, index reads and candidate count.
+5. Report recall gain and precision change separately.
+6. Report the cost per newly verified relevant candidate.
+7. If no labelled set exists, report descriptive results only.
+8. Preserve deterministic replay configuration.
+
+### Procedure AL-218-41-10 — Close the replay cycle without unauthorized consolidation
+
+1. Store the replay run and all references as an auditable memory operation.
+2. Return verified candidate records and structural reviews to the requesting algorithm.
+3. If the replay yields new examples, submit them to AL-132/AL-099 for concept/schema review.
+4. If it yields a mechanism candidate, route it through existing AL-218-30/31 and causal identifiability checks.
+5. Do not promote a schema, mechanism or concept because it retrieves more cases.
+6. Do not rewrite original episodes or prior retrieval outcomes.
+7. Do not update global retrieval policy from one replay run.
+8. Require explicit review and a separate versioned change proposal for any persistent update.
+
+## A5. Invariants
+
+1. A schema-conditioned query is not an observation.
+2. Retrieval success does not prove schema validity.
+3. Candidate count does not equal evidence strength.
+4. The source episodes used to derive a schema are not independent validation cases for that schema.
+5. A repeated retrieval run does not create a new episode or independent replication.
+6. Original retrieval results remain immutable.
+7. Candidate identity is resolved by stable provenance, not structural similarity alone.
+8. AL-099 owns analogy mapping; AL-218 only schedules and records replay.
+9. AL-132 owns concept revision; replay cannot revise a concept.
+10. AL-163 owns governed causal mapping and cross-domain transfer.
+11. AL-201 owns cross-world invariance and regime boundaries.
+12. Counterexamples and disanalogies remain accessible.
+13. Missing index partitions produce incomplete status, not negative evidence.
+14. Budget exhaustion never silently changes the search policy.
+15. Persistent memory and policy updates require separate governance.
+
+## A6. Error conditions
+
+- `AL218_41_UNVERSIONED_SCHEMA_TRIGGER`
+- `AL218_41_SCHEMA_OWNER_MISMATCH`
+- `AL218_41_ORIGINAL_BASELINE_UNAVAILABLE`
+- `AL218_41_HISTORICAL_INDEX_MISMATCH`
+- `AL218_41_SCHEMA_FEATURE_AS_OBSERVATION`
+- `AL218_41_CAUSAL_STATUS_UPGRADE`
+- `AL218_41_SOURCE_EPISODE_DOUBLE_COUNT`
+- `AL218_41_CANDIDATE_IDENTITY_UNRESOLVED`
+- `AL218_41_PROVENANCE_INCOMPLETE`
+- `AL218_41_CIRCULAR_CONFIRMATION`
+- `AL218_41_HOLDOUT_CONTAMINATION`
+- `AL218_41_COUNTEREXAMPLE_SUPPRESSED`
+- `AL218_41_INDEX_SNAPSHOT_UNAVAILABLE`
+- `AL218_41_BUDGET_EXHAUSTION_UNREPORTED`
+- `AL218_41_UNAUTHORIZED_CONSOLIDATION`
+
+## A7. Acceptance scenarios
+
+1. A new relational schema retrieves a relevant older episode missed by the original surface query; provenance and schema dependence are preserved.
+2. The schema retrieves an episode that contributed to its own derivation; it is marked derivation-dependent and excluded from independent validation.
+3. A schema-conditioned query retrieves a structurally similar but context-incompatible episode; AL-118/AL-099 reject or qualify it.
+4. Two alternative schemas generate different candidate sets; both replay branches remain visible.
+5. A new candidate has incomplete provenance; it cannot enter confirmatory mapping.
+6. An original retrieval baseline is unavailable; the run is marked baseline-incomplete.
+7. The historical index snapshot is missing; the earliest available index is clearly labelled and no historical equivalence is claimed.
+8. A replay run returns the same item through multiple probes; it remains one memory item and one evidence lineage.
+9. A newly retrieved candidate contradicts a schema relation; the counterexample is preserved and routed to AL-099.
+10. A candidate matches relations but not causal direction; no causal transfer is authorized.
+11. A new candidate changes the apparent category boundary; AL-132 receives a review proposal, not an automatic update.
+12. A new candidate appears to share a mechanism across domains; AL-163 receives a mapping request with disanalogies.
+13. A world parameter change may alter the mechanism; AL-201 receives a regime/invariance review request.
+14. The replay budget is exhausted; partial results and omitted search scope are reported.
+15. No labelled retrieval benchmark exists; only descriptive results are reported.
+16. A confirmatory holdout includes episodes from the schema-construction family; the evaluation is invalidated.
+17. The schema is later withdrawn; historical replay remains traceable but cannot support current retrieval policy.
+18. A replay run yields more candidates but no increase in verified relevant recall; no improvement claim is made.
+19. A replay run improves recall but reduces precision; both effects and candidate costs are reported.
+20. The same trigger, memory snapshot, index, policy and deterministic configuration reproduce the same candidate set.
+
+## A8. Resource constraints
+
+1. Replay is opt-in and triggered by a schema/mapping event or explicit research request; it is not an unbounded background scan.
+2. Candidate count, index partitions, time window and CPU/RAM budget are explicit.
+3. Cheap typed retrieval precedes expensive structural mapping.
+4. Cache keys include schema version, source episode versions, query version, index version and retrieval policy version.
+5. A schema change invalidates only dependent replay caches.
+6. Deterministic mode uses stable ordering and tie-breaking.
+7. Resource exhaustion preserves partial results and exact stopping reason.
+8. No GPU or external neural model is required by this contract.
+
+## A9. Scientific sources and evidence boundaries
+
+1. Gentner, D., Loewenstein, J., Thompson, L., & Forbus, K. D. (2009). *Reviving Inert Knowledge: Analogical Abstraction Supports Relational Retrieval of Past Events*. Cognitive Science, 33, 1343–1382. DOI: https://doi.org/10.1111/j.1551-6709.2009.01070.x. Five experiments and simulations support the possibility that analogical comparison at retrieval time can facilitate relational retrieval of previously stored events. This motivates a hypothesis, not a universal rule.
+2. Corral, D., & Jones, M. (2014). *The effects of relational structure on analogical learning*. Cognition, 132(3), 280–300. DOI: https://doi.org/10.1016/j.cognition.2014.04.007. Experiments show that relational structure affects relational category learning and motivate schema elaboration beyond simple schema refinement.
+3. Holyoak, K. J., Lee, H. S., & Lu, H. (2010). *Analogical and Category-Based Inference: A Theoretical Integration With Bayesian Causal Models*. Journal of Experimental Psychology: General, 139(4), 702–727. DOI: https://doi.org/10.1037/a0020488. Supports uncertainty-sensitive constraints on analogical and category-based inference.
+4. Holyoak, K. J., & Cheng, P. W. (2011). *Causal Learning and Inference as a Rational Process: The New Synthesis*. Annual Review of Psychology, 62, 135–163. DOI: https://doi.org/10.1146/annurev.psych.121208.131634. Reviews causal-model accounts and the distinction between observed events and inferred distal causal relations.
+
+**Maturity:** L1. The procedure is specified but not implemented, executed or independently validated. Existing AL-218-30/31 remain the owners of mechanism candidate generation and consolidation; AL-218-41 only adds a governed retrospective retrieval/replay route.
