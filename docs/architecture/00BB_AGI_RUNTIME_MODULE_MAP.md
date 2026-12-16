@@ -405,3 +405,25 @@ All recipes 97–100 remain L1; EXP-97–100 are planned, not executed. Runtime 
 - 97/98 получают формализованные альтернативы и модельные неопределённости.
 
 Статус: L1; EXP-102-01–12 не выполнены; программная реализация не заявляется.
+
+
+---
+
+## 20. Runtime: диагностика и локализация эпистемических противоречий (103)
+
+**ContradictionLocalizer** принимает конфликтующие Claim Records и создаёт версионируемый Contradiction Case.
+
+Обязательные записи: исходные claims; provenance; context alignment; formalization/assumptions; minimal conflict sets; source localization; competing explanations; impact map; discriminating tests; authority and handoff status.
+
+Контракты:
+- различает реальное противоречие, кажущееся расхождение и UNKNOWN;
+- не смешивает время события и время получения свидетельства;
+- не считает копии независимыми источниками;
+- сохраняет поддержку и опровержение как отдельные записи;
+- локализует конфликт и не аннулирует всю модель;
+- не выводит произвольные заключения из P и not-P;
+- не использует coherence/majority/recency как автоматическое правило истины;
+- не меняет модель мира: revision/admission остаётся в 42/88 с отдельным approval;
+- единая Cognitive Identity и общий Working State сохраняют весь audit trail.
+
+Статус: L1; EXP-103-01–12 не выполнены; программная реализация не заявляется.
