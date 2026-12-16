@@ -80,6 +80,7 @@ IThink — не утверждение, что мозг работает как 
 - [AL-AR04-119 — обнаружение повторяющихся последовательностей и chunks](docs/architecture/00AR-04_AL-AR04-119_REPEATED_SEQUENCE_DISCOVERY_BOUNDARY_EVALUATION_AND_HIERARCHICAL_CHUNK_FORMATION.md).
 - [AL-AR04-120 — параметризация инвариантов и типизированная привязка](docs/architecture/00AR-04_AL-AR04-120_VALIDATED_INVARIANT_PARAMETERIZATION_TYPED_SLOT_BINDING_AND_CONSTRAINT_PRESERVING_INSTANTIATION.md).
 - [AL-AR04-121 — композиция навыков и проверка контрактов](docs/architecture/00AR-04_AL-AR04-121_COMPOSITIONAL_SKILL_EXECUTION_CONTRACT_VERIFICATION_GOVERNANCE.md) — 18 фаз композиции и проверки.
+- [AL-AR04-122 — различение скрытой общей причины, измерительного артефакта и селекционного смещения](docs/architecture/00AR-04_AL-AR04-122_LATENT_CAUSE_MEASUREMENT_ARTIFACT_AND_SELECTION_BIAS_DIFFERENTIATION_GOVERNANCE.md) — 12 алгоритмов, 28 инвариантов и 18 проектных экспериментов; спецификация L1, реализация и независимая валидация не заявляются.
 - [Аудит обновлений AL-AR04-110–120 и CI](docs/architecture/00AR-04_ALGORITHM_CATALOG_AUDIT_2026-12-15.md) — инвентаризация, коллизии ID, ограниченный пилот AL-120 и анализ валидатора.
 
 Серия AL-AR04 и документы 00T сохранены как разные документальные семейства. Их соответствие нельзя считать установленным только по сходству названий; перенос и объединение выполняются с проверкой содержания и полной трассируемостью.
