@@ -493,6 +493,10 @@ Unknown relation types are never silently coerced. The direct LineageGraph const
 
 ### 12.3. Runtime maturity
 
+The current PHP implementation is a partial L2 runtime slice. It includes typed node/relation vocabulary projection, causal-dependency edge classification, common-ancestor analysis, cycle checks on dependency edges, canonical graph snapshots and topology-sensitive ancestry fingerprints. It does not yet implement parsing of the canonical AL-030 ProvenanceBundle, identity/signature validation, trust evaluation, access control, retention, SQL persistence, or full AL-195-A41 assessment.
+
+The 35 deterministic regression fixtures are software tests only. They are not the EXP-75 benchmark and are not empirical evidence for cross-domain independence.
+
 ### 12.4. Normalized projection envelope v1
 
 The PHP adapter consumes a normalized projection DTO, not an unparsed raw AL-030 ProvenanceEnvelope. Its required fields are:
@@ -507,9 +511,3 @@ The normalized direction convention is upstream/dependency → downstream/derive
 Unknown node kinds are preserved as opaque_external nodes and force partial projection. Unknown relations are retained as UNRESOLVED_RELATION edges, mark both endpoints incomplete and create explicit gaps. Missing endpoints become opaque incomplete placeholders. Unsupported schema versions, malformed records, duplicate IDs and cycles in provenance/dependency edges are rejected.
 
 The adapter returns PROJECTED_COMPLETE or PROJECTED_PARTIAL, but acceptanceStatus is always NOT_ASSESSED. This output is a graph projection only; it is not a trusted ProvenanceBundle, does not verify signatures or producer authorization, does not evaluate trust/access/retention policy, and cannot publish or promote knowledge.
-
-The current PHP implementation is a partial L2 runtime slice. It includes typed node/relation vocabulary projection, causal-dependency edge classification, common-ancestor analysis, cycle checks on dependency edges, canonical graph snapshots and topology-sensitive ancestry fingerprints. It does not yet implement parsing of the canonical AL-030 ProvenanceBundle, identity/signature validation, trust evaluation, access control, retention, SQL persistence, or full AL-195-A41 assessment.
-
-The 35 deterministic regression fixtures are software tests only. They are not the EXP-75 benchmark and are not empirical evidence for cross-domain independence.
-
-
