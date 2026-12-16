@@ -1251,4 +1251,6 @@ All recipes 97–100 remain L1; EXP-97–100 are planned, not executed. Runtime 
 
 **Подробный протокол:** [20_AL129_EXECUTABLE_VERTICAL_SLICE_2026-12-16.md](../experiments/20_AL129_EXECUTABLE_VERTICAL_SLICE_2026-12-16.md).
 
+**CI:** GitHub Actions run 767 для commit `f5e98b7` прошёл structural validation, CMake configure/build и CTest: [run 767](https://github.com/creator-m1r/IThink/actions/runs/49726484309).
+
 **Зрелость:** executable reference fixture for one synthetic scenario. AL-129 specification remains L1; production runtime integration and independent physical validation are not claimed.
