@@ -1245,7 +1245,7 @@ All recipes 97–100 remain L1; EXP-97–100 are planned, not executed. Runtime 
 - nine deterministic contract, leakage and governance checks;
 - CMake/CTest target, included in repository CI.
 
-**Локальный результат 2026-12-16:** GCC 14.2.0, CMake 3.31.6; root CMake configuration and both targets compiled; CTest 1/1 passed; internal fixture checks 9/9 passed. Baseline holdout velocity MAE = 0.218750 m/s; candidate = 0.000000 m/s; estimated damping = 0.500000 N·s/m. Governance state in the experiment is PENDING and active model remains `baseline-v1`.
+**Локальный результат 2026-12-16:** GCC 14.2.0, Clang 17.0.0, CMake 3.31.6; root CMake configuration and both targets compiled; CTest 1/1 passed; internal fixture checks 9/9 passed; direct Clang build with AddressSanitizer and UndefinedBehaviorSanitizer completed without diagnostics. Baseline holdout velocity MAE = 0.218750 m/s; candidate = 0.000000 m/s; estimated damping = 0.500000 N·s/m. Governance state in the experiment is PENDING and active model remains `baseline-v1`.
 
 **Ограничения:** synthetic deterministic plant only; no physical sensor or actuator; no persistent model registry; no production AL-15 integration; no cryptographic provenance DAG; no uncertainty/noise study; no general structural mechanism discovery; no cross-device test. The synthetic plant follows the same declared discrete equations through a separate implementation, so zero holdout error is expected for this constructed case and is not evidence of real-world generalization.
 
