@@ -55,7 +55,7 @@ struct Score {
 
 struct Selection {
     std::string action_id;
-    double minimum_pairwise_separation{};
+    double mean_pairwise_separation{};
 };
 
 double predict(const Hypothesis& h, const Action& a) {
@@ -104,18 +104,19 @@ Observation observe_plant(const Action& a) {
     return {a.id, velocity_after, "synthetic_plant"};
 }
 
-double pairwise_separation(const std::vector<Hypothesis>& hypotheses,
+double mean_pairwise_separation(const std::vector<Hypothesis>& hypotheses,
                            const Action& action) {
     if (hypotheses.size() < 2) return 0.0;
-    double minimum = std::numeric_limits<double>::infinity();
+    double total = 0.0;
+    std::size_t pairs = 0;
     for (std::size_t i = 0; i < hypotheses.size(); ++i) {
         for (std::size_t j = i + 1; j < hypotheses.size(); ++j) {
-            minimum = std::min(minimum,
-                std::abs(predict(hypotheses[i], action) -
-                         predict(hypotheses[j], action)));
+            total += std::abs(predict(hypotheses[i], action) -
+                              predict(hypotheses[j], action));
+            ++pairs;
         }
     }
-    return minimum;
+    return pairs == 0 ? 0.0 : total / static_cast<double>(pairs);
 }
 
 Selection choose_discriminating_action(const std::vector<Hypothesis>& hypotheses,
@@ -125,8 +126,8 @@ Selection choose_discriminating_action(const std::vector<Hypothesis>& hypotheses
 
     Selection best{"", -1.0};
     for (const auto& action : available) {
-        const double separation = pairwise_separation(hypotheses, action);
-        if (separation > best.minimum_pairwise_separation) {
+        const double separation = mean_pairwise_separation(hypotheses, action);
+        if (separation > best.mean_pairwise_separation) {
             best = {action.id, separation};
         }
     }
@@ -232,7 +233,7 @@ void test_action_selector_returns_discriminating_action() {
         hypotheses,
         {Action{"A-velocity-excitation", 2.0, 0.0, 1.0},
          Action{"B-force-excitation", 0.0, 2.0, 1.0}});
-    require(!selected.action_id.empty() && selected.minimum_pairwise_separation > 0.0,
+    require(!selected.action_id.empty() && selected.mean_pairwise_separation > 0.0,
             "action selector failed to return a discriminating action");
 }
 
