@@ -355,3 +355,23 @@ Fixture считается пройденной только если:
 **История CI:** run #1050 прошёл configure/build, но C++ integration fixture выявила ошибку инициализации worst-case prior в epsilon=0 ветви. Ошибка исправлена индексным заполнением и assertion размера в следующем commit. Исправленный run #1051 завершился success на всех шагах, включая C++ integration fixture и upload report: https://github.com/creator-m1r/IThink/actions/runs/49821325830.
 
 Архитектурные границы сохранены: AL-123 владеет robustness to model misspecification; AL-032/039/040/096 — decision utility, cost, risk, active experiment selection and safety/authorization; AL-130 — structured discrepancy diagnosis. Новый REIG не заменяет их контракты.
+
+
+## 16. Дополнение 2026-12-16: audit AL-176 online statistical change-point detection
+
+Проведено повторное сопоставление AL-030/037/042/053/054/068/097/146 и AL-130/149/150/164/166. Provenance/dependency-aware evidence integration уже имеет владельцев в AL-030/097; calibration and drift monitoring описаны в AL-146; temporal semantics принадлежат AL-149/166; semantic event segmentation — AL-150; discrepancy diagnosis — AL-130. Повторный универсальный evidence-fusion или event-segmentation алгоритм не создавался.
+
+Выделен более узкий вычислительный пробел: отдельная online Bayesian recursion для posterior распределения run length и статистической смены режима в последовательном потоке. Создан AL-AR04-176:
+- спецификация: [00AR-04_AL-AR04-176_BAYESIAN_ONLINE_CHANGE_POINT_DETECTION_RUN_LENGTH_POSTERIOR_AND_REGIME_CHANGE_MONITORING.md](00AR-04_AL-AR04-176_BAYESIAN_ONLINE_CHANGE_POINT_DETECTION_RUN_LENGTH_POSTERIOR_AND_REGIME_CHANGE_MONITORING.md);
+- C++20 reference target: cpp/experiments/al176_online_changepoint;
+- эксперимент: [59_AL176_BAYESIAN_ONLINE_CHANGE_POINT_REFERENCE_EXPERIMENT.md](../experiments/59_AL176_BAYESIAN_ONLINE_CHANGE_POINT_REFERENCE_EXPERIMENT.md);
+- научный каталог: раздел 62 в docs/sources/01_KEY_SCIENTIFIC_SOURCES.md;
+- runtime map: раздел 95.
+
+Reference implementation использует univariate Gaussian known-variance mean-change model, Normal prior для segment mean, hazard и unpruned run-length support. Локальная строгая C++20-компиляция прошла без предупреждений; 10/10 встроенных проверок прошли. Она демонстрирует posterior update на детерминированном synthetic stream, но не заявляет false-alarm guarantee, robust heavy-tail behaviour, multivariate support, physical calibration или production integration.
+
+**Ключевые разделения:** statistical change point ≠ semantic event boundary ≠ causal mechanism change. Current-boundary posterior ≠ p-value и не гарантирует online FDR. Missing observation ≠ zero. Один outlier может вызвать candidate и требует отдельной confirmation/robustness logic. AL-176 передаёт типизированный candidate в существующие владельцы, не меняя их полномочий.
+
+Отдельно зафиксировано unresolved repository identity collision: найдены два самостоятельных файла с AL-AR04-113 в названии/заголовке и существенно разными размерами/структурой. Они не объединялись и не удалялись; требуется отдельная поэлементная трассировка и решение canonical identity.
+
+Никакой статус зрелости существующих алгоритмов не повышается.
