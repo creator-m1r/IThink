@@ -743,3 +743,37 @@ All recipes 97–100 remain L1; EXP-97–100 are planned, not executed. Runtime 
 - MATCHED ограничен заданными условиями, горизонтом и scope и не означает универсальную истинность сценария.
 
 **Статус:** спецификация L1; EXP-115-01–22 запланированы и не выполнены; runtime-реализация и независимая валидация не заявляются.
+
+
+---
+
+## 32. Runtime: обнаружение новизны и управляемое расширение модели мира (116)
+
+**NoveltyDiscoveryManager** принимает наблюдения, прогнозные остатки, противоречия и незапланированные последствия; формирует типизированный Novelty Candidate, проверяет источник/сенсор/время/идентичность, сравнивает с текущими категориями и моделями, управляет конкурирующими гипотезами и готовит Model Extension Proposal. Он не утверждает абсолютное обнаружение неизвестного и не изменяет каноническую модель без governance.
+
+**Поток:**
+
+`Raw Observation / Forecast Residual / Conflict / Unplanned Outcome → Candidate Registration → Provenance & Sensor Integrity (29/30/54/55/75/106/107) → Model Snapshot & Validity Envelope (108/112) → Known-Model Comparison → Anomaly/OOD/Drift/Category/Relation/Mechanism Typing → Replication & Temporal Stability → Competing Explanations → Discriminating Experiment Proposal (40/68) → Evidence Review → Model Extension Proposal → Governance (88/100/112) → Versioned Model Admission/Rollback → Regression & Drift Monitoring → Audit (111)`.
+
+**Входные контракты:** 24 — conflict monitoring; 29/30 — multisensory/source/entity binding; 37 — causal hypotheses/interventions; 41/84 — knowledge and generalization boundaries; 43–49 — latent variables, structures, relations and sequences; 54–58 — evidence reliability/dependence/uncertainty; 66 — scenario simulation; 68 — experiment loop; 86 — prediction-error diagnosis; 88 — governed causal-model revision; 101 — unplanned consequence discovery; 103–105 — contradiction, non-observation and observability boundaries; 106/107 — temporal alignment and episode continuity; 108 — World State and model snapshot; 111 — process trace; 112 — capability/authority envelope; 114 — future research intentions; 115 — alternative future scenarios.
+
+**Обязательные записи:** Novelty Candidate Record; Evidence Bundle; Sensor/Source Integrity Record; Model Snapshot and Validity Envelope; Novelty Type Assignment; Competing Explanation Records; Replication Record; Distribution/Concept Drift Record; Unknown Category/Relation Proposal; Experiment Proposal; Experiment Result; Model Extension Proposal; Governance Decision; Version Lineage; Regression Audit; Novelty Process Trace.
+
+**Контракты:**
+- surprise/anomaly/OOD/novelty/concept drift/unknown category/new relation/mechanism hypothesis являются разными типами;
+- сначала проверяются сенсор, provenance, время, единицы и идентичность источника;
+- covariate shift не считается доказательством concept drift;
+- novelty score не считается доказательством новой сущности;
+- единичный outlier не создаёт канонический класс;
+- зависимые источники не считаются независимой репликацией;
+- каждая гипотеза имеет альтернативы и различающее предсказание либо статус NOT_TESTABLE;
+- симуляции и синтетические данные остаются отделёнными от фактических эпизодов;
+- отрицательные результаты, контрпримеры и неудачные репликации сохраняются;
+- scope и validity envelope указываются для каждого вывода;
+- описательная модель и причинный механизм ревизуются раздельно;
+- каноническая модель изменяется только после governance approval;
+- расширение имеет version lineage, regression test и rollback path;
+- измеряемая новизна ограничена доступными каналами наблюдения; абсолютное неизвестное не объявляется обнаруженным;
+- система может завершить проверку статусом UNRESOLVED или NOT_TESTABLE без принудительного объяснения.
+
+**Статус:** спецификация L1; EXP-116-01–30 запланированы и не выполнены; runtime-реализация и независимая валидация не заявляются.
