@@ -88,7 +88,7 @@ php bin/ithink.php help
 php bin/ithink.php slice
 php bin/ithink.php slice --output text
 
-# Full test suite (138 checks: core tick + AL-74…129 modules + Batch-2 slice + §6.4 failure scenarios + AL-195-A41 lineage regression fixtures)
+# Full test suite (144 checks: core tick + AL-74…129 modules + Batch-2 slice + §6.4 failure scenarios + AL-195-A41 lineage regression fixtures)
 php tests/run.php
 ```
 
@@ -112,6 +112,7 @@ AGI_php/
 │   ├── Contracts.php        # 74 typed operation contracts + G74-E01..E09 checker
 │   ├── Provenance.php       # 75 multi-parent transformation lineage, stable source identity, checksum compatibility (G75-E01..E12)
 │   ├── LineageGraph.php     # AL-195-A41 typed DAG, common ancestors, dependency components, canonical snapshot hashes
+│   ├── Al030ProvenanceProjection.php # AL-030 normalized graph projection; partial/gap-safe, no evidence acceptance
 │   ├── ForecastLedger.php   # 85 immutable Forecast Records, NON_COMPARABLE, calibration
 │   ├── PredictionErrorDiagnosis.php # 86 cause classes A–K, NOT_IDENTIFIABLE equivalence sets
 │   ├── TimeAlignment.php    # 106 clock domains, intervals, partial order, cycle conflicts
