@@ -82,8 +82,10 @@ final class Al030ProvenanceProjection
                 'version' => isset($record['version']) ? (string) $record['version'] : null,
                 'lineageComplete' => $lineageComplete && $mappedKind !== null,
             ];
-            if ($mappedKind === null || $mappedKind === LineageNodeKind::OpaqueExternal || $externalKind !== $kindToken) {
+            if ($externalKind !== $kindToken) {
                 $node['externalKind'] = $externalKind;
+            }
+            if ($mappedKind === null || $mappedKind === LineageNodeKind::OpaqueExternal) {
                 $gaps[] = [
                     'type' => 'UNKNOWN_NODE_KIND',
                     'nodeId' => $id,
