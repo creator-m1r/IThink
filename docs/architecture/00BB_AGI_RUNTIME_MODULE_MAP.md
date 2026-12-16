@@ -882,3 +882,38 @@ All recipes 97–100 remain L1; EXP-97–100 are planned, not executed. Runtime 
 - SHADOW/limited admission, независимый review, governance approval и rollback являются отдельными обязательными стадиями.
 
 **Статус:** спецификация L1; EXP-119-01–28 запланированы и не выполнены; runtime-реализация, независимая валидация и автономный допуск правил не заявляются.
+
+
+---
+
+## 36. Runtime: метаобобщение и индукция метаправил (120)
+
+**MetaRuleDiscoveryManager** исследует истории построения и изменения объектных правил, обнаруживает повторяющиеся операции, формирует метаправила и типизированные метаоператоры, проверяет их projectability и перенос на независимые задачи. Модуль не выполняет автономное изменение объектного Rule Registry и не подменяет AL-72.
+
+**Поток:**
+
+`Object Rule Registry + Version Histories + Evidence/Counterexamples → MetaHistorySnapshot → Typed Meta-Representation → Cross-Rule Pattern Search → Candidate Meta-Rules/Operators → Projectability Audit → Independent Task Evaluation → Counterexample/Transfer Tests → Prediction Ledger → Governance → Versioned MetaRule Registry`.
+
+**Входные контракты:** AL-118/119 — типизированные object claims, rule candidates, provenance и counterexamples; AL-38/50 — реконструированные программы и повторяющиеся процедуры; AL-71/117 — абстракции, понятия и семантика; AL-72 — синтез исполняемого алгоритма по отдельному допуску; AL-AR04-120 — проверенная параметризация инвариантов; AL-AR04-121 — композиция навыков; AL-40/68/91 — эксперимент и прогноз; AL-103/111/112 — конфликтный аудит, process trace и границы возможностей.
+
+**Обязательные записи:** MetaInductionTask; MetaHistorySnapshot; RuleTransformationTrace; TypedMetaRepresentation; MetaPatternCandidateSet; MetaRuleRegistry; MetaOperatorSpec; ProjectabilityRecord; MetaEvaluation; Counterexample/Transfer Report; ApplicabilityEnvelope; Prediction/Test Ledger; Dependency/Impact Graph; Governance Record; Version Lineage.
+
+**Контракты:**
+- Object Rule, Meta-Rule и Meta-Operator — разные типы и пространства ID;
+- история успешных и неуспешных преобразований сохраняется; исходные правила не заменяются метаописанием;
+- семантическая общность проверяется по типам, scope, времени, контексту, модальности и provenance, не только по тексту;
+- классификация методов должна иметь эмпирическое основание; альтернативные классификации сохраняются;
+- общие источники, дубли и связанные версии не увеличивают независимую поддержку;
+- projectability проверяется отдельно от fit на исторических случаях;
+- метаоператор имеет сигнатуру, предусловия, постусловия, допустимые и запрещённые изменения, стоимость, ошибки и trace;
+- метаправило выбора стратегии не использует постфактум признаки;
+- качество, стоимость, полнота поиска, объяснимость и устойчивость измеряются раздельно и сравниваются с baseline;
+- независимые задачи/семейства исключаются из поиска и настройки;
+- контрпример может сузить envelope или отозвать допуск;
+- за пределами envelope результат UNKNOWN/OUT_OF_SCOPE/ABSTAIN;
+- метаиндукция не превращает ассоциацию или эффективность поиска в причинный закон;
+- AL-120 может предложить AL-72 синтезировать исполняемую процедуру, но не утверждает, что процедура реализована или проверена;
+- никакого автоматического изменения кода, целей, policy, онтологии, canonical memory или полномочий;
+- глубина метауровня ограничена задачей и бюджетом; следующий уровень требует отдельной задачи и governance.
+
+**Статус:** спецификация L1; EXP-120-01–24 запланированы и не выполнены; runtime-реализация, независимая валидация и автономное изменение объектных правил не заявляются.
