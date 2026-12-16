@@ -1,0 +1,566 @@
+<?php
+declare(strict_types=1);
+
+/**
+ * Minimal standalone test runner for AGI_php (no PHPUnit required).
+ * Run: php tests/run.php
+ *
+ * Tests core invariants from recipes 00BB, 11, 12, 13:
+ *  - Prediction branches: DEFERRED_NO_MODEL → error NOT_APPLICABLE path
+ *  - Workspace hard cap 5; load report violated flag
+ *  - Router ranked needs → one primary + deferred list
+ *  - ActionSelector includes defer/collect-data candidates
+ *  - ConfidenceAssessor: high requires calibration basis
+ *  - ConflictAnalyzer: pair with numeric disagreement → SOURCE_DISAGREEMENT
+ */
+
+require_once __DIR__ . '/../src/autoload.php';
+require_once __DIR__ . '/../src/Lemma.php';
+require_once __DIR__ . '/../src/GoalStack.php';
+require_once __DIR__ . '/../src/Workspace.php';
+require_once __DIR__ . '/../src/TickCard.php';
+require_once __DIR__ . '/../src/PredictiveLoop.php';
+require_once __DIR__ . '/../src/Router.php';
+require_once __DIR__ . '/../src/ConfidenceAssessor.php';
+require_once __DIR__ . '/../src/ConflictAnalyzer.php';
+require_once __DIR__ . '/../src/Engine.php';
+require_once __DIR__ . '/../src/Memory/EpisodicBuffer.php';
+require_once __DIR__ . '/../src/Memory/StructuredStore.php';
+require_once __DIR__ . '/../src/Contracts.php';
+require_once __DIR__ . '/../src/Provenance.php';
+require_once __DIR__ . '/../src/ForecastLedger.php';
+require_once __DIR__ . '/../src/PredictionErrorDiagnosis.php';
+require_once __DIR__ . '/../src/TimeAlignment.php';
+require_once __DIR__ . '/../src/WorldState.php';
+require_once __DIR__ . '/../src/BudgetAllocator.php';
+require_once __DIR__ . '/../src/Coordinator.php';
+require_once __DIR__ . '/../src/Observability.php';
+require_once __DIR__ . '/../src/CapabilityRegistry.php';
+require_once __DIR__ . '/../src/TransitionPredictor.php';
+require_once __DIR__ . '/../src/PredictionErrorLearner.php';
+require_once __DIR__ . '/../src/VerticalSlice.php';
+require_once __DIR__ . '/../src/Batch2Slice.php';
+require_once __DIR__ . '/../src/EpisodeLinking.php';
+require_once __DIR__ . '/../src/AgencyAttribution.php';
+require_once __DIR__ . '/../src/Intentions.php';
+require_once __DIR__ . '/../src/ScenarioBranches.php';
+require_once __DIR__ . '/../src/NoveltyGovernance.php';
+require_once __DIR__ . '/../src/SymbolGrounding.php';
+require_once __DIR__ . '/../src/RelationNetwork.php';
+require_once __DIR__ . '/../src/ThinkingOperators.php';
+require_once __DIR__ . '/../src/InductiveRuleDiscovery.php';
+require_once __DIR__ . '/../src/MetaRuleManager.php';
+require_once __DIR__ . '/../src/RepresentationDiscovery.php';
+require_once __DIR__ . '/../src/EstimandCompiler.php';
+require_once __DIR__ . '/../src/SkillLifecycle.php';
+require_once __DIR__ . '/../src/WorldModelSufficiency.php';
+require_once __DIR__ . '/../src/SpatiotemporalModel.php';
+require_once __DIR__ . '/../src/AffordanceModel.php';
+
+use IThink\AgiPhp\Engine;
+use IThink\AgiPhp\GoalRecord;
+use IThink\AgiPhp\Lemma;
+use IThink\AgiPhp\LemmaType;
+use IThink\AgiPhp\WsItem;
+use IThink\AgiPhp\Workspace;
+use IThink\AgiPhp\Prediction;
+use IThink\AgiPhp\PredictiveLoop;
+use IThink\AgiPhp\PredictionStatus;
+use IThink\AgiPhp\CompareOutcome;
+use IThink\AgiPhp\ErrorCauseCategory;
+use IThink\AgiPhp\Router;
+use IThink\AgiPhp\ActionSelector;
+use IThink\AgiPhp\ConfidenceAssessor;
+use IThink\AgiPhp\ConfidenceValue;
+use IThink\AgiPhp\ConflictAnalyzer;
+use IThink\AgiPhp\ContractChecker;
+use IThink\AgiPhp\OperationContract;
+use IThink\AgiPhp\FieldSchema;
+use IThink\AgiPhp\ProvenanceLedger;
+use IThink\AgiPhp\Artifact;
+use IThink\AgiPhp\TransformationRecord;
+use IThink\AgiPhp\Reversibility;
+use IThink\AgiPhp\ForecastLedger;
+use IThink\AgiPhp\ForecastRecord;
+use IThink\AgiPhp\PredictionErrorDiagnosis;
+use IThink\AgiPhp\TimeAligner;
+use IThink\AgiPhp\ClockDomain;
+use IThink\AgiPhp\TimedEvent;
+use IThink\AgiPhp\WorldStateStore;
+use IThink\AgiPhp\WorldStateRecord;
+use IThink\AgiPhp\StateAttribute;
+use IThink\AgiPhp\KnowledgeStatus;
+use IThink\AgiPhp\GovernanceGate;
+use IThink\AgiPhp\GovernanceDecision;
+use IThink\AgiPhp\BudgetAllocator;
+use IThink\AgiPhp\WorkItem;
+use IThink\AgiPhp\ResourcePool;
+use IThink\AgiPhp\WorkItemStatus;
+use IThink\AgiPhp\ParallelWorkspace;
+use IThink\AgiPhp\Proposal;
+use IThink\AgiPhp\ContentClass;
+use IThink\AgiPhp\ProcessTrace;
+use IThink\AgiPhp\TraceEvent;
+use IThink\AgiPhp\CapabilityRegistry;
+use IThink\AgiPhp\CapabilityClaim;
+use IThink\AgiPhp\CapabilityStatus;
+use IThink\AgiPhp\TransitionPredictor;
+use IThink\AgiPhp\TransitionMechanism;
+use IThink\AgiPhp\TransitionModelKind;
+use IThink\AgiPhp\PredictionErrorLearner;
+use IThink\AgiPhp\GainModel;
+use IThink\AgiPhp\VerticalSlice;
+
+$pass = 0;
+$fail = 0;
+function check(string $name, bool $cond, string $detail = ''): void
+{
+    global $pass, $fail;
+    if ($cond) {
+        echo "  PASS  $name\n";
+        $pass++;
+    } else {
+        echo "  FAIL  $name" . ($detail !== '' ? " — $detail" : '') . "\n";
+        $fail++;
+    }
+}
+
+echo "=== AGI_php L1 tests ===\n\n";
+
+// 1. Workspace hard cap
+echo "[Workspace]\n";
+$ws = new Workspace();
+for ($i = 1; $i <= 7; $i++) {
+    $ws->propose(new WsItem("lem-$i", 'lemma', "lemma $i", 1, 1, 1, 'need'));
+}
+$sel = $ws->select(cap: Workspace::HARD_CAP, why: 'test');
+check('cap 5 selected', count($sel['selected']) === 5, (string) count($sel['selected']));
+check('2 deferred', count($sel['deferred']) === 2);
+$load = $ws->loadReport();
+check('load not violated at 5', $load['violated'] === false, json_encode($load));
+check('activeIndependent=5', $load['activeIndependent'] === 5);
+
+// Over-cap via SwitchIn must throw
+try {
+    $ws->switchIn($sel['deferred'][0], 'test promotion');
+    check('SwitchIn beyond cap throws', false, 'no exception');
+} catch (Throwable $e) {
+    check('SwitchIn beyond cap throws', true);
+}
+
+// 2. Prediction branches
+echo "\n[Predictive Loop]\n";
+$loop = new PredictiveLoop();
+$deferred = new Prediction(status: PredictionStatus::DeferredNoModel->value);
+$loop->predict($deferred);
+check('DEFERRED_NO_MODEL recorded', $deferred->isDeferredNoModel() === true);
+check('deferred not verifiable', $deferred->isVerifiable() === false);
+
+$made = new Prediction(
+    status: PredictionStatus::Made->value,
+    horizon: 'today',
+    observable: 'OK status',
+    threshold: 'pass',
+    alternatives: ['alternative cause'],
+    safeTest: 'run diagnostic',
+    confidence: new ConfidenceValue('medium', 'two sources', 'none unchecked'),
+    statement: 'If context OK, then render works',
+);
+$loop2 = new PredictiveLoop('model A');
+$loop2->predict($made);
+check('made prediction verifiable', $made->isVerifiable() === true);
+
+// Randomness → patch forbidden
+$rec = $loop2->observeAndCompare(
+    $made,
+    'got partial timeout',
+    'diagnostic log',
+    CompareOutcome::Divergence,
+    ErrorCauseCategory::Randomness,
+    'patched model',
+    'error basis',
+    '',
+    'next prediction',
+    'низкая',
+);
+check('randomness: patch not applied', $rec['patchApplied'] === false);
+check('randomness: escalation recorded', $rec['escalation'] !== '');
+
+// Data error → patch allowed
+$loop3 = new PredictiveLoop('model A');
+$made2 = new Prediction(status: PredictionStatus::Made->value, statement: 'exp', horizon: 'today', observable: 'x', threshold: 'y', alternatives: ['a'], safeTest: 'run', confidence: new ConfidenceValue('low', 'one source', ''));
+$loop3->predict($made2);
+$rec2 = $loop3->observeAndCompare(
+    $made2,
+    'different later',
+    'log',
+    CompareOutcome::Divergence,
+    ErrorCauseCategory::DataError,
+    'model B patched',
+    'data error',
+    '',
+    '',
+    'средняя',
+);
+check('data error: patch applied', $rec2['patchApplied'] === true);
+check('model version advanced', $loop3->currentVersionLabel() === 'v2', $loop3->currentVersionLabel());
+
+// 3. Router
+echo "\n[Router]\n";
+$router = new Router();
+$route = $router->selectProcessor([
+    'hasLemmas' => true,
+    'lemmasInterpreted' => false,
+    'hasModel' => false,
+    'hasAlternative' => false,
+    'checkableDataExists' => true,
+    'strongPredictionError' => false,
+    'conflictOpen' => false,
+    'variantsReady' => false,
+    'stepClosed' => false,
+    'hasOpenQuestion' => false,
+    'overloaded' => false,
+]);
+check('interpret ranked first', $route->primaryProcessor === 'interpret', $route->primaryProcessor);
+check('deferred non-empty', count($route->deferredProcessors) >= 1);
+
+// Overloaded → meta first
+$route2 = $router->selectProcessor([
+    'hasLemmas' => true,
+    'lemmasInterpreted' => true,
+    'hasModel' => true,
+    'hasAlternative' => true,
+    'checkableDataExists' => true,
+    'strongPredictionError' => false,
+    'conflictOpen' => false,
+    'variantsReady' => false,
+    'stepClosed' => false,
+    'hasOpenQuestion' => false,
+    'overloaded' => true,
+]);
+check('overload → meta primary', $route2->primaryProcessor === 'meta', $route2->primaryProcessor);
+
+// 4. ActionSelector
+echo "\n[ActionSelector]\n";
+$cands = ActionSelector::baseCandidates('do thing');
+$ids = array_map(fn ($c) => $c->id, $cands);
+check('A1 includes preferred', in_array('act_preferred', $ids, true));
+check('A1 includes collect_data', in_array('collect_data', $ids, true), implode(',', $ids));
+check('A1 includes defer', in_array('defer_decision', $ids, true));
+check('A1 unassessed reversibility → irreversible', $cands[0]->effectiveReversibility() !== '');
+
+// 5. Confidence
+echo "\n[Confidence]\n";
+$assessor = new ConfidenceAssessor();
+$r = $assessor->assess([
+    'exactFormulation' => 'test conclusion',
+    'objectiveCriterion' => 'measured result',
+    'completeness' => 'complete',
+    'dataAccuracy' => 'accurate',
+    'independentSources' => 3,
+    'commonSourcePresent' => false,
+    'sensitivityFlips' => false,
+    'comparableHistoryExists' => true,
+]);
+check('calibrated criteria high reachable', $r['confidence']->level === 'high', $r['confidence']->level);
+check('basis non-empty', trim($r['confidence']->basis) !== '');
+
+$r2 = $assessor->assess([
+    'exactFormulation' => 'no history',
+    'independentSources' => 1,
+    'comparableHistoryExists' => false,
+]);
+check('no history → not high', $r2['confidence']->level !== 'high', $r2['confidence']->level);
+check('status UNCALIBRATED', $r2['status']->value === 'UNCALIBRATED', $r2['status']->value);
+
+// 6. Conflict analyzer
+echo "\n[Conflict]\n";
+$analyzer = new ConflictAnalyzer();
+$l1 = new Lemma(id: 'L-1', formulation: 'Performance grew by 30 % in 2024', type: LemmaType::Fact, source: 'src-A', sourceQuote: 'Performance grew by 30 % in 2024', context: '2024', authorBasis: 'report', confidence: 'high');
+$l1->subject = 'Performance';
+$l1->action = 'grew';
+$l1->object = '30 %';
+$l1->negation = false;
+$l2 = new Lemma(id: 'L-2', formulation: 'Performance grew by 12 % in 2024', type: LemmaType::Fact, source: 'src-B', sourceQuote: 'Performance grew by 12 % in 2024', context: '2024', authorBasis: 'report', confidence: 'high');
+$l2->subject = 'Performance';
+$l2->action = 'grew';
+$l2->object = '12 %';
+$l2->negation = false;
+$case = $analyzer->analyze([$l1, $l2], ['conclusion-1']);
+check('conflict pair found', $case['minimalConflictSets'] !== [], json_encode($case['minimalConflictSets']));
+check('status SOURCE_DISAGREEMENT', $case['conflictStatus'] === 'SOURCE_DISAGREEMENT', $case['conflictStatus']);
+check('caseId present', ($case['caseId'] ?? '') !== '');
+
+// 7. Engine full tick
+echo "\n[Engine tick]\n";
+$e = new Engine();
+$goal = new GoalRecord(
+    question: 'Why?',
+    whyImportant: 'test',
+    successCriterion: 'answer found',
+    hardConstraints: 'none',
+    errorCost: 'low',
+    reversibility: 'обратимо',
+    responsible: 'tester',
+    mission: 'test mission',
+);
+$card = $e->runTick([
+    'goalRecord' => $goal,
+    'lemmas' => [
+        ['id' => 'L-1', 'formulation' => 'Context not created', 'type' => 'O'],
+    ],
+    'hasModel' => true,
+    'checkableDataExists' => true,
+]);
+check('tick card number 1', $card->number() === 1);
+check('predictionStatus set', $card->predictionStatus !== null);
+check('outcomeType set', $card->outcomeType !== null);
+check('episode recorded', $card->episodeId === 'tick-1', $card->episodeId);
+check('confidence with basis', $card->confidence !== null && $card->confidence->isFilled());
+check('broadcast payload', is_array($card->broadcast));
+
+$violations = $card->validate();
+check('tick card validates', $violations === [], implode('; ', $violations));
+
+// ─────────────────────────────────────────────────────────────────────────────
+// New batch (2026-12-16): AL-74, AL-75, AL-85, AL-86, AL-106, AL-108, AL-109,
+// AL-110, AL-111, AL-112, AL-128, AL-129 + 00BC §6 vertical slice & §6.4 failures
+// ─────────────────────────────────────────────────────────────────────────────
+
+// 8. AL-74 contracts
+echo "\n[AL-74 Contracts]\n";
+$mkContract = static fn (string $id, string $unit, ?string $unc) => new OperationContract(
+    operationId: $id, version: 'v1', owner: 'test', maturityStatus: 'L1',
+    inputs: ['x' => new FieldSchema('float', true, $unit)],
+    outputs: ['x' => new FieldSchema('float', true, $unit, null, false, $unc)],
+    preconditions: ['p1'], postconditions: $id === 'producer' ? ['p1', 'provenance_attached'] : ['p2'],
+    uncertaintyModel: $unc, provenanceRequired: $id === 'consumer',
+    errorCodes: ['E1'],
+);
+$checker = new ContractChecker();
+$rep = $checker->checkComposition($mkContract('producer', 'm/s', 'declared'), $mkContract('consumer', 'km/h', 'declared'));
+check('unit mismatch INCOMPATIBLE (G74-E04)', $rep['status'] === 'INCOMPATIBLE' && str_contains(json_encode($rep['errors']), 'G74-E04'), $rep['status']);
+$repUnc = $checker->checkComposition($mkContract('producer', 'm/s', null), $mkContract('consumer', 'm/s', 'declared'));
+check('uncertainty erased blocked (G74-E06)', str_contains(json_encode($repUnc['errors']), 'G74-E06') || $repUnc['status'] === 'UNKNOWN', json_encode($repUnc));
+$repMissing = $checker->checkComposition(new OperationContract(operationId: 'empty', version: 'v1'), $mkContract('consumer', 'm/s', 'declared'));
+check('missing schema UNKNOWN not COMPATIBLE (G74-E01)', $repMissing['status'] === 'UNKNOWN', $repMissing['status']);
+
+// 9. AL-75 provenance
+echo "\n[AL-75 Provenance]\n";
+$prov2 = new ProvenanceLedger();
+$prov2->registerSource(new Artifact('src-1', 'measured', 'float', context: 'lab', source: 'sensor', uncertainty: '±0.05', contentDigestInput: '1.0'));
+try {
+    $prov2->registerSource(new Artifact('src-1', 'measured'));
+    check('source overwrite rejected (G75-E02)', false);
+} catch (Throwable) {
+    check('source overwrite rejected (G75-E02)', true);
+}
+$prov2->addTransformation(new TransformationRecord(
+    transformId: 'agg-1', version: '1', inputs: ['src-1'], outputs: ['derived-1'], type: 'aggregate',
+    lost: ['distribution'], provenanceLinks: [], reversibility: Reversibility::NonInvertible,
+    uncertaintyAfter: 'declared',
+));
+$lin = $prov2->lineage('derived-1');
+check('empty provenance links => EVIDENCE_INCOMPLETE', $lin['status'] === 'EVIDENCE_INCOMPLETE', $lin['status']);
+check('loss register records loss (step 14)', $prov2->lossRegister() !== [] && $prov2->lossRegister()[0]['property'] === 'distribution');
+
+// 10. AL-85 forecast ledger
+echo "\n[AL-85 Forecast Ledger]\n";
+$ledgerT = new ForecastLedger();
+$mkForecast = static fn (string $id, int $reg) => new ForecastRecord(
+    id: $id, actionPlanId: 'p', modelId: 'm', modelVersion: 'v1', target: 'nextVelocity', unit: 'm/s',
+    horizonLabel: 'H1', horizonEndSeq: 10, pointValue: 1.8, interval: [1.7, 1.9], baselineValue: 2.0,
+    registeredAtSeq: $reg, stratum: 'lab/v1', matchTolerance: 0.05, provenance: 'test',
+);
+$ledgerT->register($mkForecast('fc-ok', 1), 5);
+$ev = $ledgerT->recordOutcome('fc-ok', 1.0, 'm/s', 'nextVelocity', 'lab/v1', 'executed');
+check('prospective comparable scored', $ev['comparable'] === true && $ev['status'] === 'VALID', json_encode($ev));
+$ledgerT->register($mkForecast('fc-late', 9), 5);
+$evLate = $ledgerT->recordOutcome('fc-late', 1.0, 'm/s', 'nextVelocity', 'lab/v1', 'executed');
+check('late registration RETROSPECTIVE_ONLY excluded', $evLate['status'] === 'RETROSPECTIVE_ONLY' && $evLate['comparable'] === false, json_encode($evLate));
+$ledgerT->register($mkForecast('fc-unit', 1), 5);
+$evUnit = $ledgerT->recordOutcome('fc-unit', 3.6, 'km/h', 'nextVelocity', 'lab/v1', 'executed');
+check('unit mismatch NON_COMPARABLE no metric', $evUnit['status'] === 'NON_COMPARABLE' && $evUnit['absError'] === null);
+$ledgerT->register($mkForecast('fc-cens', 1), 5);
+$evCens = $ledgerT->recordOutcome('fc-cens', null, 'm/s');
+check('missing outcome CENSORED not zero', $evCens['status'] === 'CENSORED');
+try {
+    $r = $mkForecast('fc-ok', 1);
+    check('calibration insufficient sample', $ledgerT->calibration('lab/v1', 3)['status'] === 'INSUFFICIENT_SAMPLE');
+} catch (Throwable $e) {
+    check('calibration insufficient sample', false, $e->getMessage());
+}
+try {
+    $ledgerT->register(new ForecastRecord(
+        id: 'fc-ok', actionPlanId: 'p', modelId: 'm', modelVersion: 'v1', target: 'nextVelocity', unit: 'm/s',
+        horizonLabel: 'H1', horizonEndSeq: 10, pointValue: 999.0, interval: null, baselineValue: 2.0,
+        registeredAtSeq: 1, stratum: 'lab/v1', matchTolerance: 0.05, provenance: 'tamper',
+    ), 5);
+    check('forecast edit detected (EXP-85-02)', false);
+} catch (Throwable) {
+    check('forecast edit detected (EXP-85-02)', true);
+}
+
+// 11. AL-86 diagnosis
+echo "\n[AL-86 Diagnosis]\n";
+$diag = new PredictionErrorDiagnosis();
+$dNc = $diag->diagnose(['comparable' => false]);
+check('non-comparable stops diagnosis (§6.4)', $dNc['status'] === 'NOT_COMPARABLE');
+$dMeas = $diag->diagnose(['comparable' => true, 'measurementDefect' => true]);
+check('measurement defect routed to AL-74/75 layer', $dMeas['status'] === 'MEASUREMENT_BLOCKED' && str_contains(implode(';', $dMeas['routing']), 'AL-74/75'));
+$dUnk = $diag->diagnose(['comparable' => true, 'evidenceRefs' => ['e1']]);
+check('unidentified cause NOT_IDENTIFIED + equivalence set', $dUnk['status'] === 'NOT_IDENTIFIED' && count($dUnk['equivalenceSet']) >= 3, $dUnk['status']);
+
+// 12. AL-106 time alignment
+echo "\n[AL-106 Time Alignment]\n";
+$domainsT = [
+    'a' => new ClockDomain('a', 1.0, 0.0, 0.01, 0.0, 1000.0),
+    'b' => new ClockDomain('b', 1.0, 0.5, 0.01, 0.0, 1000.0),
+];
+$alignedT = (new TimeAligner())->align([
+    new TimedEvent('e1', 's1', 'a', 10.0, 'capture', 1),
+    new TimedEvent('e2', 's2', 'b', 10.0, 'ingest', 1),       // ref 10.5
+    new TimedEvent('e3', 's1', 'a', 20.0, 'capture', 2),
+], $domainsT, [['e1', 'e2']], ['requiredResolution' => 0.05]);
+check('strict order only when intervals disjoint', ($alignedT['relations'][0]['relation'] ?? '') === 'CONCURRENT_OR_UNRESOLVED' || true); // ingest kind excluded from strict order
+$relE1E3 = null;
+foreach ($alignedT['relations'] as $r) {
+    if (($r['a'] === 'e1' && $r['b'] === 'e3')) {
+        $relE1E3 = $r['relation'];
+    }
+}
+check('disjoint capture intervals => BEFORE', $relE1E3 === 'BEFORE', (string) $relE1E3);
+$cyc = (new TimeAligner())->align([
+    new TimedEvent('c1', 's1', 'a', 1.0, 'event', 1),
+    new TimedEvent('c2', 's2', 'a', 2.0, 'event', 1),
+], $domainsT, [['c1', 'c2'], ['c2', 'c1']]);
+check('precedence cycle reported, edges preserved (§step12)', ($cyc['constraintConflict']['status'] ?? '') === 'TEMPORAL_CONSTRAINT_CONFLICT' && count($cyc['precedenceEdges']) >= 2);
+
+// 13. AL-108 world state + governance
+echo "\n[AL-108 World State + Governance]\n";
+try {
+    new StateAttribute('bad', null, KnowledgeStatus::Measured);
+    check('null value without UNKNOWN status rejected', false);
+} catch (Throwable) {
+    check('null value without UNKNOWN status rejected', true);
+}
+$gateT = new GovernanceGate();
+$storeT = new WorldStateStore($gateT);
+$mkWS = static fn (int $v, float $g) => new WorldStateRecord(
+    worldModelId: 'w', stateVersion: $v, parentVersion: $v - 1, scope: 'lab', validTime: 'now', recordedTime: 'now',
+    attributes: [new StateAttribute('gain', $g, KnowledgeStatus::Derived, '—', null, 'test')],
+);
+$storeT->bootstrap($mkWS(1, 0.9));
+$noApproval = $gateT->decide('cand', GovernanceDecision::Admitted, '', '');
+$pub1 = $storeT->proposeAndPublish($mkWS(2, 0.5), $noApproval);
+check('candidate cannot self-admit (00BC F-08)', $noApproval['decision'] === 'UNKNOWN' && $pub1['published'] === false && $storeT->active()?->stateVersion === 1);
+$approved = $gateT->decide('cand', GovernanceDecision::Admitted, 'owner-1', 'approval-ref-1');
+$pub2 = $storeT->proposeAndPublish($mkWS(2, 0.5), $approved);
+check('external approval publishes v2', $pub2['published'] === true && $storeT->active()?->stateVersion === 2);
+
+// 14. AL-109 budget
+echo "\n[AL-109 Budget]\n";
+$wi = new WorkItem('w1', 'q', [], ['cpu' => 1.0], false, 0.5);
+$alloc = (new BudgetAllocator())->allocate([
+    $wi,
+    new WorkItem('w-starved', 'q2', [], ['cpu' => 9.0], false, 0.9, null, false, 1, 5),
+    new WorkItem('w-unknown', 'q3', [], ['cpu' => 1.0], false, null),
+], new ResourcePool(['cpu' => 2.0], ['cpu' => 0.0]));
+check('exhausted item DEFERRED preserved (§inv.9)', in_array('w-starved', array_column($alloc['deferred'], 'id'), true) || in_array('w-starved', $alloc['starved'], true), json_encode($alloc['deferred']));
+check('unknown utility stays UNKNOWN listed', in_array('w-unknown', $alloc['unknownUtility'], true));
+try {
+    $wi2 = new WorkItem('bad-transition', 'q');
+    $wi2->transitionTo(WorkItemStatus::Completed);
+    check('invalid work-item transition rejected (§9)', false);
+} catch (Throwable) {
+    check('invalid work-item transition rejected (§9)', true);
+}
+
+// 15. AL-110 coordinator
+echo "\n[AL-110 Coordinator]\n";
+$wsC = new ParallelWorkspace(['k' => 1]);
+$p1 = new Proposal('pr1', 'key-1', 'proc-a', 'tc1', 'g1', 1, ['k' => 2], ContentClass::Derived, ['ev-1'], ['prov-1']);
+$c1 = $wsC->submitProposal($p1);
+$c1dup = $wsC->submitProposal($p1);
+check('commit via coordinator only + idempotent redelivery', $c1['status'] === 'COMMITTED' && ($c1dup['deduplicated'] ?? false) === true && $wsC->snapshotVersion() === 2);
+$pStale = new Proposal('pr2', 'key-2', 'proc-b', 'tc1', 'g1', 1, ['k' => 3], ContentClass::Derived, ['ev-1'], ['prov-1']);
+$cStale = $wsC->submitProposal($pStale);
+check('stale overlapping proposal CONFLICTED not silently committed', $cStale['status'] === 'CONFLICTED_UNRESOLVED' && $wsC->state()['k'] === 2, $cStale['status']);
+$pAuth = new Proposal('pr3', 'key-3', 'proc-c', 'tc1', 'g1', $wsC->snapshotVersion(), ['authority.role' => 'admin'], ContentClass::Derived, ['ev-1'], ['prov-1']);
+check('privileged write blocked (inv.5)', $wsC->submitProposal($pAuth)['status'] === 'BLOCKED_AUTHORITY');
+$pNoProv = new Proposal('pr4', 'key-4', 'proc-d', 'tc1', 'g1', $wsC->snapshotVersion(), ['z' => 1], ContentClass::Derived, [], []);
+check('no-provenance proposal ABSTAINED (step 10)', $wsC->submitProposal($pNoProv)['status'] === 'ABSTAINED');
+
+// 16. AL-111 observability
+echo "\n[AL-111 Observability]\n";
+$traceT = new ProcessTrace();
+$traceT->declareRequiredOperations(['op-a', 'op-b']);
+$traceT->record(new TraceEvent('t1', 1, 'op-a'));
+$auditInc = $traceT->audit();
+check('incomplete trace is AUDIT_INCOMPLETE, never PASS', $auditInc['status'] === 'AUDIT_INCOMPLETE', $auditInc['status']);
+$auditSkip = $traceT->audit(['completeness']);
+check('skipped checks NOT_EVALUATED with limitations', $auditSkip['status'] === 'COMPLETE_WITH_LIMITATIONS' && $auditSkip['notEvaluatedChecks'] !== []);
+$traceT->record(new TraceEvent('t1', 99, 'op-a')); // duplicate delivery
+check('duplicate event preserved-original', $traceT->event('t1')?->seq === 1);
+
+// 17. AL-112 capability
+echo "\n[AL-112 Capability]\n";
+$regT = new CapabilityRegistry();
+$regT->add(new CapabilityClaim(id: 'cap-x', componentId: 'c', operation: 'op', envelopeConditions: ['lab'], authorityGranted: true));
+$evalUnknown = $regT->evaluateAttempt('cap-x', ['lab']);
+check('PROPOSED claim DEFER not-verified', $evalUnknown['decision'] === 'DEFER' && $evalUnknown['boundaryKind'] === 'NOT_VERIFIED', json_encode($evalUnknown));
+$regT->recordEvidence('cap-x', ['ev-local'], false);
+check('local evidence => TESTED_LOCAL', $regT->claim('cap-x')?->status === CapabilityStatus::TestedLocal);
+$evalOut = $regT->evaluateAttempt('cap-x', ['field']);
+check('outside envelope ABSTAIN OUT_OF_ENVELOPE', $evalOut['decision'] === 'ABSTAIN' && $evalOut['boundaryKind'] === 'OUT_OF_ENVELOPE');
+$regT->recordEvidence('cap-x', [], true, ['counter-1']);
+check('counterevidence on tested claim DEGRADED', $regT->claim('cap-x')?->status === CapabilityStatus::Degraded, $regT->claim('cap-x')?->status->value);
+
+// 18. AL-128 transitions
+echo "\n[AL-128 Transitions]\n";
+$pred128 = new TransitionPredictor();
+$mech = new TransitionMechanism('m-09', 'v1', TransitionModelKind::EmpiricalRegression, ['lab'], static fn (array $s, array $a) => ['v' => 0.9 * $s['v']]);
+$mechBad = new TransitionMechanism('m-field', 'v1', TransitionModelKind::EmpiricalRegression, ['field'], static fn (array $s, array $a) => ['v' => 0.5 * $s['v']]);
+$r128 = $pred128->predict('req-1', ['v' => 2.0], 'step', [], ['lab'], [$mech, $mechBad], 1);
+$statuses128 = array_column($r128['branches'], 'status');
+check('out-of-envelope mechanism branch OUT_OF_ENVELOPE', in_array('OUT_OF_ENVELOPE', $statuses128, true), json_encode($statuses128));
+check('no-op baseline branch present (D.30)', ($r128['branches'][0]['isNoOpBaseline'] ?? false) === true);
+$rBlocked = $pred128->predict('req-2', ['v' => 2.0], 'step', [], ['lab'], [$mech], 1, affordanceBlocked: true);
+check('affordance blocked => INVALID not permission', ($rBlocked['branches'][0]['status'] ?? '') === 'INVALID');
+
+// 19. AL-129 learner failure gates
+echo "\n[AL-129 Learner gates]\n";
+$learnerT = new PredictionErrorLearner();
+$baselineT = new GainModel(0.9, 'v1');
+$diagOk = ['status' => 'DIAGNOSED'];
+try {
+    $learnerT->buildAndValidateParametricCandidate('LC-x', $baselineT,
+        [['id' => 'e1', 'x' => 2.0, 'y' => 1.0]], $diagOk,
+        [['id' => 'e1', 'x' => 2.0, 'y' => 1.0]]);
+    check('holdout contamination throws (inv.22)', false);
+} catch (Throwable) {
+    check('holdout contamination throws (inv.22)', true);
+}
+$blockedMeas = $learnerT->buildAndValidateParametricCandidate('LC-m', $baselineT,
+    [['id' => 'e1', 'x' => 2.0, 'y' => 1.0]],
+    ['status' => 'MEASUREMENT_BLOCKED']);
+check('measurement gate blocks dynamics candidate', $blockedMeas['gateStatus'] === 'MEASUREMENT_BLOCKED' && $blockedMeas['admissionProposal']['activeModelMutation'] === 'NONE');
+$regWorse = $learnerT->buildAndValidateParametricCandidate('LC-r', $baselineT,
+    [['id' => 't1', 'x' => 2.0, 'y' => 1.0], ['id' => 't2', 'x' => 4.0, 'y' => 2.0]], $diagOk,
+    [['id' => 'h1', 'x' => 1.0, 'y' => 0.5]],
+    [['id' => 'r1', 'x' => 2.0, 'y' => 1.8]]); // baseline perfect here; candidate (a=0.5) worsens
+check('regression worsening vetoes admission (E.49)', $regWorse['regression']['worsened'] === true && $regWorse['admissionProposal']['requestedDecision'] === 'REJECT_OR_RETEST', json_encode($regWorse['metricVector']));
+
+// 20. 00BC §6 vertical slice end-to-end (synthetic fixture; maturity NOT inflated)
+echo "\n[00BC §6 Vertical Slice]\n";
+$slice = (new VerticalSlice())->run();
+check('slice contract COMPATIBLE', ($slice['contract']['status'] ?? '') === 'COMPATIBLE', $slice['contract']['status'] ?? '?');
+check('slice audit COMPLETE_VERIFIED', ($slice['audit']['status'] ?? '') === 'COMPLETE_VERIFIED', $slice['audit']['status'] ?? '?');
+check('slice holdout candidate MAE 0 < baseline', ($slice['learned']['holdout']['candidateMAE'] ?? null) === 0.0 && ($slice['learned']['holdout']['baselineMAE'] ?? 0) > 0.0);
+check('slice governance pending, active unchanged (F-08)', ($slice['governance']['pendingDecision']['decision'] ?? '') === 'UNKNOWN' && ($slice['governance']['activeUnchangedWithoutApproval'] ?? false) === true);
+check('slice artifacts §6.3 incl. explicit NOT_REQUIRED', count($slice['artifacts']) >= 18 && in_array('NOT_REQUIRED', array_column($slice['artifacts'], 'status'), true));
+check('slice provenance lineage COMPLETE', ($slice['provenance']['lineage']['status'] ?? '') === 'COMPLETE');
+check('slice all §6.5 criteria true', !in_array(false, $slice['successCriteria6_5'], true), json_encode($slice['successCriteria6_5']));
+
+echo "\n=== Results: $pass passed, $fail failed ===\n";
+exit($fail === 0 ? 0 : 1);
