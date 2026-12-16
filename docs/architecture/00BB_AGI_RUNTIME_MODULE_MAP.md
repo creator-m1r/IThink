@@ -2646,3 +2646,19 @@ All recipes 97–100 remain L1; EXP-97–100 are planned, not executed. Runtime 
 
 **Reference experiment:** [59_AL176_BAYESIAN_ONLINE_CHANGE_POINT_REFERENCE_EXPERIMENT.md](../experiments/59_AL176_BAYESIAN_ONLINE_CHANGE_POINT_REFERENCE_EXPERIMENT.md).
 
+
+
+
+## 96. AL-177: многомерная локализация изменений и анализ зависимостей каналов
+
+**MultivariateChangeLocalizationAndDependencyAwareShiftAttribution** принимает версионированные многоканальные наблюдения и candidate change evidence от AL-176 либо другого явно указанного детектора. Разделяет marginal shifts отдельных каналов, joint-distribution changes, covariance/dependency changes, lagged relationships, measurement-regime changes и shared-source effects. Формирует LocalizationReport с оценкой статистического вклада каналов и групп, неопределённостью, альтернативами, multiplicity policy, provenance audit и unresolved states.
+
+**35 процедур:** AL177-01 регистрация задачи; AL177-02 привязка detector evidence; AL177-03 идентичность потока; AL177-04 временные базы; AL177-05 channel contracts; AL177-06 missingness/quality; AL177-07 derived-feature lineage; AL177-08 measurement-regime audit; AL177-09 baseline window; AL177-10 transition window; AL177-11 post-change window; AL177-12 effective sample support; AL177-13 comparability; AL177-14 freeze analysis plan; AL177-15 marginal baseline summaries; AL177-16 comparison summaries; AL177-17 location changes; AL177-18 scale/shape changes; AL177-19 channel uncertainty; AL177-20 estimator adequacy; AL177-21 valid channel groups; AL177-22 joint-distribution change; AL177-23 covariance/correlation change; AL177-24 conditional dependence; AL177-25 lagged dependence; AL177-26 separation of marginal and dependency evidence; AL177-27 sparse versus distributed localization; AL177-28 shared-source effects; AL177-29 statistical contribution hypotheses; AL177-30 contribution-versus-cause distinction; AL177-31 multiplicity control; AL177-32 localization stability; AL177-33 competing measurement explanations; AL177-34 holdout/replay validation; AL177-35 typed handoff and closure.
+
+**Граница ответственности:** AL-176 обнаруживает candidate change и владеет posterior run-length; AL-177 локализует статистические свидетельства по каналам и зависимостям. AL-130 владеет root-cause diagnosis; AL-146 — uncertainty/calibration/drift monitoring; AL-166/173 — временной и сенсорной метрологией/калибровкой; AL-149/150 — event identity и semantic segmentation; AL-175 — contact-mediated object-state attribution; AL-136/108 остаются владельцами World State. AL-177 не устанавливает причинность по корреляции, не меняет World State и не разрешает внешнее действие.
+
+**Ключевые контракты:** marginal ≠ joint ≠ dependency change; correlation ≠ causation; channel contribution ≠ causal responsibility; missing ≠ zero; measured ≠ derived; shared provenance ≠ independent replication; statistical boundary ≠ semantic event boundary; sensor/calibration/clock/preprocessing change — competing explanation; online report не использует future observations; retrospective revision не переписывает online history; insufficient evidence и unidentifiable — допустимые результаты; multiple testing и post-selection bias явно учитываются; все альтернативы, estimator assumptions и rank instability сохраняются.
+
+**Зрелость:** L1 specification; 35 процедур, 60 инвариантов, 35 запланированных экспериментов. Реализация, испытания, empirical validation и independent replication не заявлены.
+
+**Полный протокол:** [00AR-04_AL-AR04-177_MULTIVARIATE_CHANGE_LOCALIZATION_AND_DEPENDENCY_AWARE_SHIFT_ATTRIBUTION.md](00AR-04_AL-AR04-177_MULTIVARIATE_CHANGE_LOCALIZATION_AND_DEPENDENCY_AWARE_SHIFT_ATTRIBUTION.md).
