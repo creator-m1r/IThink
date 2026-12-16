@@ -449,3 +449,23 @@ All recipes 97–100 remain L1; EXP-97–100 are planned, not executed. Runtime 
 - единая Cognitive Identity и общий Working State сохраняют весь audit trail.
 
 Статус: L1; EXP-104-01–12 не выполнены; программная реализация не заявляется.
+
+
+---
+
+## 22. InformationReachabilityMapper (105)
+
+**Роль:** внутренний модуль единого когнитивного runtime для построения карты информационной достижимости и границ наблюдаемости внешней/моделируемой системы.
+
+**Не является:** самостоятельным агентом, отдельным разумом, selector следующего действия, экспериментальным исполнителем или источником автоматического разрешения на изменение оборудования/доступа.
+
+**Поток:**
+`Working State → Map Boundary → Target Quantity Registry → Channel Inventory → Observation Transformation Chain → Geometry/Topology + Temporal Coverage → Model Observability → Practical Measurement Capability → Limitation Classification → Conditional Reachability Graph → Independent Validation → Versioned IRM → Working State`.
+
+**Профильные handoff:** 40 — ценность познавательного действия; 43 — кандидаты скрытых переменных; 68 — управляемая проверка гипотезы; 91 — выбор различающего измерения/вмешательства; 94 — диагностика сдвига среды; 104 — обоснование конкретного вывода об отсутствии; 55 — зависимость каналов; 56–57/93 — преобразования, recoverability и сопоставимость измерений.
+
+**Обязательные поля сообщения:** map_version, target_quantity_id, scope, configuration, status, assumptions, provenance, uncertainty, limitations, validation_level, stale_conditions, unresolved_questions.
+
+**Запреты:** не превращать непокрытую область в утверждение об отсутствии; не выводить невозможность из отсутствия ресурсов/доступа; не считать модельную observability проверенной; не считать несколько зависимых каналов независимыми; не выполнять физическое действие без отдельного authority/safety gate.
+
+**Состояние:** спецификация L1; EXP-105-01–12 не выполнены; модуль не реализован как runtime-код.
