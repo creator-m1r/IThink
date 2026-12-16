@@ -10,6 +10,56 @@ namespace IThink\AgiPhp;
  * node reachable by walking incoming edges from that target. Missing lineage
  * is represented as incomplete/unknown, never as independence.
  */
+enum LineageNodeKind: string
+{
+    case Source = 'source';
+    case Artifact = 'artifact';
+    case Transformation = 'transformation';
+    case SourceIdentity = 'source_identity';
+    case Premise = 'premise';
+    case Observation = 'observation';
+    case Dataset = 'dataset';
+    case Experiment = 'experiment';
+    case Measurement = 'measurement';
+    case Instrument = 'instrument';
+    case Calibration = 'calibration';
+    case Preprocessing = 'preprocessing';
+    case Model = 'model';
+    case Theory = 'theory';
+    case Software = 'software';
+    case Rule = 'rule';
+    case IntermediateResult = 'intermediate_result';
+    case FinalCandidate = 'final_candidate';
+    case Prediction = 'prediction';
+    case Test = 'test';
+    case Publication = 'publication';
+    case EvidenceItem = 'evidence_item';
+    case Evaluation = 'evaluation';
+}
+
+enum LineageEdgeType: string
+{
+    case DerivedFrom = 'DERIVED_FROM';
+    case InputToTransformation = 'INPUT_TO_TRANSFORMATION';
+    case TransformationToOutput = 'TRANSFORMATION_TO_OUTPUT';
+    case IdentifiedSourceOf = 'IDENTIFIED_SOURCE_OF';
+    case MeasuredBy = 'MEASURED_BY';
+    case CalibratedBy = 'CALIBRATED_BY';
+    case TransformedBy = 'TRANSFORMED_BY';
+    case ComposedWith = 'COMPOSED_WITH';
+    case ConstrainedBy = 'CONSTRAINED_BY';
+    case EvaluatedOn = 'EVALUATED_ON';
+    case ReportedIn = 'REPORTED_IN';
+    case ImplementedBy = 'IMPLEMENTED_BY';
+    case SharesDataWith = 'SHARES_DATA_WITH';
+    case SupportedBy = 'SUPPORTED_BY';
+    case RefutedBy = 'REFUTED_BY';
+    case GeneratedFrom = 'GENERATED_FROM';
+    case Produces = 'PRODUCES';
+    case UsesModel = 'USES_MODEL';
+    case UsesTheory = 'USES_THEORY';
+}
+
 final class LineageGraph
 {
     /** @var array<string,array<string,mixed>> */
@@ -33,6 +83,9 @@ final class LineageGraph
             if ($id === '' || $kind === '') {
                 throw new \InvalidArgumentException('A41_LINEAGE_NODE_ID_OR_KIND_MISSING');
             }
+            if (LineageNodeKind::tryFrom($kind) === null) {
+                throw new \InvalidArgumentException('A41_LINEAGE_UNKNOWN_NODE_KIND:' . $kind);
+            }
             if (isset($this->nodes[$id])) {
                 throw new \InvalidArgumentException('A41_LINEAGE_DUPLICATE_NODE:' . $id);
             }
@@ -45,7 +98,10 @@ final class LineageGraph
         foreach ($edges as $edge) {
             $from = (string) ($edge['from'] ?? '');
             $to = (string) ($edge['to'] ?? '');
-            $type = (string) ($edge['type'] ?? 'DERIVED_FROM');
+            $type = (string) ($edge['type'] ?? LineageEdgeType::DerivedFrom->value);
+            if (LineageEdgeType::tryFrom($type) === null) {
+                throw new \InvalidArgumentException('A41_LINEAGE_UNKNOWN_EDGE_TYPE:' . $type);
+            }
             if ($from === '' || $to === '' || !isset($this->nodes[$from]) || !isset($this->nodes[$to])) {
                 throw new \InvalidArgumentException('A41_LINEAGE_EDGE_ENDPOINT_UNKNOWN');
             }
