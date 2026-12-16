@@ -1,4 +1,6 @@
 # AL-AR04-177 — Multivariate Change Localization and Dependency-Aware Shift Attribution
+**Версия:** 1.0  
+**Статус:** L1 — архитектурная спецификация; реализация и эмпирическая проверка не заявляются.
 
 **Algorithm ID:** AL-AR04-177  
 **Name:** MultivariateChangeLocalizationAndDependencyAwareShiftAttribution  
