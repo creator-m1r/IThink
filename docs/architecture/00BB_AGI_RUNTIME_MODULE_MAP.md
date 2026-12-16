@@ -1121,3 +1121,35 @@ All recipes 97–100 remain L1; EXP-97–100 are planned, not executed. Runtime 
 - AL-126 не доказывает сознание, субъективный опыт или достижение AGI.
 
 **Статус:** спецификация L1; EXP-126-01–24 запланированы и не выполнены; runtime-реализация, независимая валидация и spatial capability certificate не заявляются.
+
+---
+
+## 43. Runtime: агентно-относительные возможности действия (AL-127)
+
+**AffordanceAssessmentManager** строит проверяемые claims о возможности действия для конкретной версии агента/embodiment, объекта, инструмента, среды, задачи и временного интервала. Он потребляет геометрию и траектории AL-126, типизированные отношения AL-118 и состояние мира AL-108; не создаёт вторую модель мира, не выдаёт физические команды и не заменяет планировщик, permission gate или safety gate.
+
+**Поток:**
+
+`Goal/TaskStage → ContextSnapshot → Agent/Tool/Object/Environment Profiles → Action Candidates → Geometry/Kinematics/Collision (AL-126) → Dynamics/Contact → Observability → Permission/Safety References → Future-Option Audit → Evidence/Uncertainty → Affordance Decision → AL-51/52 Planner → Separate Authorization/Execution → AL-23/62 Outcome Verification → AL-68/124 Governed Learning`
+
+**Предлагаемые компоненты:** `AgentCapabilityRegistry`; `ToolCapabilityRegistry`; `ObjectFunctionPropertyAdapter`; `AffordanceCandidateGenerator`; `AffordanceContextBuilder`; `GeometricCompatibilityChecker`; `KinematicReachabilityChecker`; `CollisionFeasibilityChecker`; `DynamicContactFeasibilityChecker`; `AffordanceUncertaintyManager`; `PermissionAndSafetyGate`; `FutureOptionEvaluator`; `AffordanceEvidenceBuilder`; `AffordanceDecisionManager`; `AffordanceRevalidationManager`; `AffordanceTraceRecorder`.
+
+**Обязательные записи:** AgentCapabilityProfile; EmbodimentVersion; ToolCapabilityProfile; ObjectFunctionalPropertyRecord; EnvironmentConditionRecord; ActionSchemaRef; AffordanceContextSnapshot; AffordanceCandidate; AffordanceHypothesis; AffordanceDimensionStatus; ContactModeRecord; GeometricCompatibilityReport; KinematicReachabilityReport; CollisionFeasibilityReport; DynamicFeasibilityReport; MaterialContactCompatibilityReport; ObservabilityReport; PermissionDecisionRef; SafetyAssessmentRef; FutureOptionPreservationReport; PredictedEffectSet; FailureModeSet; ApplicabilityEnvelope; CounterexampleRecord; AffordanceEvidenceBundle; AffordanceDecisionRecord; ExecutionAuthorizationRef; ExecutionTraceRef; PostconditionVerificationReport; AffordanceRevisionRecord; RevalidationImpactRecord; CompleteAffordanceTrace.
+
+**Контракты:**
+- affordance всегда привязана к Agent/Embodiment + Object/Region + Tool + Environment + Action + Task + time + versions;
+- geometric compatibility, kinematic reachability, collision feasibility, dynamic/contact feasibility, observability, permission, safety, utility и predicted success — отдельные измерения;
+- UNKNOWN не преобразуется в TRUE/FALSE без evidence; отсутствие capability profile не заполняется типовыми предположениями;
+- семантическая метка объекта не доказывает его физическую функцию;
+- геометрические/временные данные берутся из AL-126; typed relations и proof lineage — из AL-118; состояние мира остаётся в AL-108;
+- возможность не равна разрешению, безопасности, желательности или подтверждённому успеху;
+- жёсткие veto и permission/safety checks выполняются до ранжирования полезности;
+- AL-127 не выдаёт команд и не имеет прямого доступа к приводам/исполнительному устройству;
+- локальная affordance chain проверяет Post/Pre, ресурсы, побочные эффекты и сохранение будущей достижимости; глобальная проверка плана остаётся у AL-52/53;
+- любые изменения агента, инструмента, объекта, среды, калибровки, policy или task stage могут требовать revalidation;
+- положительные и отрицательные результаты, контрпримеры, неизвестные данные, provenance и applicability envelope сохраняются;
+- исполнение, постусловия и атрибуция результата подтверждаются внешним исполнительным контуром и AL-23/62;
+- EXP-127-01–36 запланированы, не выполнены; runtime-реализация, независимая валидация и capability certificate не заявляются;
+- AL-127 не доказывает сознание, субъектность или достижение AGI.
+
+**Статус:** спецификация L1; 52 процедурных шага, 36 инвариантов, 36 запланированных экспериментов; runtime-компоненты предложены, но не реализованы/не проверены.
