@@ -118,6 +118,7 @@
 В `.github/workflows/validate.yml` добавлены:
 
 - настройка PHP 8.3 через `shivammathur/setup-php@v2`;
+- проверка Composer autoload (`composer validate`, `composer dump-autoload` и smoke-test lineage enums/adapter);
 - обязательный шаг `php AGI_php/tests/run.php`.
 
 Таким образом, PHP regression suite теперь запускается в основном GitHub Actions workflow вместе с Python structural validation, C++ build и C++ integration fixture.
@@ -141,14 +142,27 @@
 - Typed-kind, typed-edge and identity-only-root regression fixtures: `0ce6c5ad6b9213c73ade7da29666936f6a8ec3a6`.
 - Latest source-identity regression fixture: `d18b2be9ca0c64b86414f96bd59126a2028de1e0`.
 - README update: `e96ec81d18dffb72ca09ed17881e5d9400e2123c`.
+- Topology-sensitive fingerprint and identical-target handling: `2457dcb102961c6231adf98686626bcb35013b33`.
+- Regression fixtures for topology, insertion-order stability and identical targets: `b000ed85bb9d8602323d5d770fa78731cce5f653`.
+- AL-030 typed relation semantics and causal/association split: `e721bceaa46690b604f73c30225d6d1c73e06cda`.
+- CamelCase AL-030 type normalization: `0484b416954384ba27b13e605f8e333494b5e7d5`.
+- AL-030 relation regression fixtures: `fc0e4decdd8bca64f02c0f6750df49db65e7a2ab`.
+- Shared-data association semantics and comparison schema: `1acfe8ca91f907d6279061021846e0fc1d9caba4`, `392832fbcf008942d2140fd219d4dab35c83450d`.
+- Shared-data association fixtures: `e10850299951974d7c3a232f77666ce8dd7d0dd7`.
+- Provenance-only indegree/cycle correction: `500002c8b3c22b7a66d36234c697822c2fc26d98`.
+- AL-030 projection adapter: `5af9636b2e0c7f66ab587bb01a9455a90ab9e964`.
+- AL-030 projection regression fixtures: `acdbe1942a0901fdaae3a1afa1294db712cf99e8`.
+- CLI and Composer autoload integration: `610dc31ef47f44e4230be2b8e0ef75b10b340a02`, `22c3f523083cfa32a95e49ed2eabd821d63163ee`.
+- Composer autoload CI validation: `fbe2e5681a3eb6daf236dc02e904390dad6516df`.
+- AL-030 projection contract and runtime maturity documentation: `87bec92449d159ebf233a4799e78c9d9c268bd4c`, `f4990fcac44ababcf21fedd0e6fc396cd17d90ab`.
 
 ## 5. Runtime verification status
 
-Run 1303 completed successfully for the previous 22-fixture suite. Run 1308 exposed a test-harness issue: the new AL-030 enum checks were missing explicit imports in tests/run.php. Fully qualified enum names were applied in commit 711140ad507deaaffdae22fbbb3b37ce4bac5b54. Run 1316 then exposed a graph validation defect: Kahn's cycle detector initialized indegree from all incoming edges even though traversal excluded non-provenance associations; a reciprocal citation pair was therefore incorrectly rejected as a provenance cycle. The indegree calculation was corrected to count only provenance/dependency edges in commit 500002c8b3c22b7a66d36234c697822c2fc26d98. Run **1321** completed the PHP test step successfully for the 29-fixture suite after the provenance-cycle correction. The six new normalized projection tests are pending the current workflow run triggered by the adapter commits.
+Run 1303 completed successfully for the previous 22-fixture suite. Run 1308 exposed a test-harness issue: AL-030 enum checks needed fully qualified class names; this was corrected in commit 711140ad507deaaffdae22fbbb3b37ce4bac5b54. Run 1316 then exposed a graph validation defect: Kahn's cycle detector initialized indegree from all incoming edges even though traversal excluded non-provenance associations; a reciprocal citation pair was incorrectly rejected as a provenance cycle. The indegree calculation was corrected in commit 500002c8b3c22b7a66d36234c697822c2fc26d98. Run **1321** completed the full workflow successfully for the 29-fixture suite. Run **1328** completed successfully for the expanded 35-fixture suite, including the normalized AL-030 projection adapter; structural validation, C++ build and C++ integration fixture also passed. Run **1332** subsequently passed the new Composer validation/autoload smoke-test and the 144-check PHP suite; the remaining workflow stages were still in progress when this report was updated.
 
 The earlier full-suite attempt exposed an existing AL-131 constructor argument mismatch. The call in `DiscrepancyHypothesisSynthesis::generateCandidate()` supplied a string where `counterexample_set` requires an array. The missing empty array argument was added, after which the PHP suite passed in run 1275. The corrected test and source-identity changes were subsequently exercised by run 1277.
 
-The 22 new checks are synthetic deterministic regression fixtures. The previous 19-check subset completed with exit code 0 in run 1298. The three additional checks are pending the latest workflow run; this is runtime regression evidence, not execution of EXP-75. They are **not** the 30 scenarios of EXP-75 and do not constitute scientific or empirical validation.
+The 35 new AL-195-A41 checks are synthetic deterministic regression fixtures. The 29-check subset completed in run 1321; all 35 completed successfully in run 1328. The full PHP suite now contains 144 checks. These are software regression results, not execution of EXP-75, and they do not constitute scientific or empirical validation.
 
 ## 6. Explicitly not implemented
 
