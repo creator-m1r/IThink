@@ -30,7 +30,7 @@ if (is_file($vendorAutoload)) {
 // IThink\AgiPhp\LemmaType -> LemmaType.php, so require the file explicitly.
 require_once __DIR__ . '/../src/Lemma.php';
 // Multi-class source files (class name ≠ file name) required explicitly, same pattern as Lemma.php.
-foreach (['Contracts', 'Provenance', 'ForecastLedger', 'PredictionErrorDiagnosis', 'TimeAlignment', 'WorldState', 'BudgetAllocator', 'Coordinator', 'Observability', 'CapabilityRegistry', 'TransitionPredictor', 'PredictionErrorLearner', 'VerticalSlice', 'AffordanceModel', 'RelationNetwork', 'ThinkingOperators', 'InductiveRuleDiscovery', 'MetaRuleManager', 'EstimandCompiler', 'SkillLifecycle', 'WorldModelSufficiency', 'SpatiotemporalModel'] as $modFile) {
+foreach (['Contracts', 'Provenance', 'LineageGraph', 'Al030ProvenanceProjection', 'ForecastLedger', 'PredictionErrorDiagnosis', 'TimeAlignment', 'WorldState', 'BudgetAllocator', 'Coordinator', 'Observability', 'CapabilityRegistry', 'TransitionPredictor', 'PredictionErrorLearner', 'VerticalSlice', 'AffordanceModel', 'RelationNetwork', 'ThinkingOperators', 'InductiveRuleDiscovery', 'MetaRuleManager', 'EstimandCompiler', 'SkillLifecycle', 'WorldModelSufficiency', 'SpatiotemporalModel'] as $modFile) {
     require_once __DIR__ . '/../src/' . $modFile . '.php';
 }
 
