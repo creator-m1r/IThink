@@ -1,12 +1,14 @@
 # Ключевые научные источники (курируемый список)
 
-**Версия:** 1.3  
+**Версия:** 1.5  
 **Статус:** расширяется  
-**Дата обновления:** 2026-12-15
+**Дата обновления:** 2026-12-16
 **История:** 1.0 — добавлены источники по A*, admissible heuristics, абстрактной интерпретации, equality saturation/e-graphs, search-based program synthesis и pruning (AL-AR04-126).
 **История:** 1.1 — добавлены источники по онлайн-обучению поисковых эвристик, algorithm selection, адаптивному выбору операторов, offline/online experience и калибровке эвристик (AL-AR04-127).
 **История:** 1.2 — добавлены источники по rational metareasoning, value of computation, anytime algorithms, interruptibility и resource-bounded scheduling (AL-AR04-128).
 **История:** 1.3 — добавлены источники по CRDT, сериализуемости конкурентных транзакций, детерминированным автоматам состояний и проверке ограничений при snapshot isolation (AL-AR04-129).
+**История:** 1.5 — добавлены источники по Truth Maintenance Systems, assumption-based TMS, AGM belief revision и паранепротиворечивой логике (AL-AR04-131).
+**История:** 1.4 — добавлены W3C PROV-DM, PROV Constraints, PROV Primer, PROV-N и источники по воспроизводимости вычислительных экспериментов (AL-AR04-130).
 **История:** 0.9 — добавлены источники по композиционному синтезу программ, compositional generalization, иерархическим программным политикам и assume-guarantee контрактам (AL-AR04-125).
 **История:** 0.8 — добавлены источники по обнаружению научной новизны, последовательной фальсификации гипотез, open-world learning и автоматизированному исследованию (AL-AR04-124).\n**История:** 0.7 — добавлены источники по активному экспериментальному дизайну, выбору причинных вмешательств, проверке направления причинности и риску ошибочной модели (AL-AR04-123).
 **История:** 0.5 — добавлены источники по композиции навыков и контрактной верификации (AL-AR04-121).\n0.6 — добавлены источники по скрытым смешивающим факторам, нелинейному причинному обнаружению, условной независимости, эквивалентности причинных графов и методам причинного поиска (AL-AR04-122).
@@ -412,3 +414,32 @@
 - Barnett, A. G., van der Pols, J. C. & Dobson, A. J. (2005). *Regression to the mean: what it is and how to deal with it.* International Journal of Epidemiology, 34(1), 215–220. DOI: https://doi.org/10.1093/ije/dyh299 . Условия идентифицируемости регрессии и способы учёта. Связь: рецепт 168.
 - Open Science Collaboration (2015). *Estimating the reproducibility of psychological science.* Science, 349(6251), aac4716. DOI: https://doi.org/10.1126/science.aac4716 . Доля успешных репликаций существенно ниже доли исходных находок. Связь: рецепт 168.
 - Kerr, N. L. (1998). *HARKing: Hypothesizing After the Results are Known.* Personality and Social Psychology Review, 2(3), 196–217. DOI: https://doi.org/10.1207/s15327957pspr0203_2 . Описание HARKing и его рисков для накопления знаний. Связь: рецепт 168.
+
+## 26. Происхождение данных, трассировка исполнения и воспроизводимость решений
+
+- W3C. *PROV-DM: The PROV Data Model*. W3C Recommendation, 30 April 2013. https://www.w3.org/TR/prov-dm/. Нормативная модель сущностей, действий, агентов, derivation, attribution и provenance bundles. Используется как основа общей структуры происхождения, с доменными расширениями IThink.
+- W3C. *Constraints of the PROV Data Model*. W3C Recommendation, 30 April 2013. https://www.w3.org/TR/prov-constraints/. Определяет ограничения валидности PROV-описаний. Используется как ориентир для проверки временной и структурной согласованности provenance.
+- W3C. *PROV Model Primer*. W3C Working Group Note, 30 April 2013. https://www.w3.org/TR/prov-primer/. Описывает практическое использование provenance для понимания происхождения данных, проверки соответствия процедурам и воспроизведения результатов.
+- W3C. *PROV-N: The Provenance Notation*. W3C Recommendation, 30 April 2013. https://www.w3.org/TR/prov-n/. Предоставляет нотацию для выражения provenance records; полезна как ориентир для человекочитаемого экспорта трасс.
+- W3C. *Semantics of the PROV Data Model*. W3C Recommendation, 30 April 2013. https://www.w3.org/TR/prov-sem/. Формализует семантические компоненты модели provenance и ограничения отношений.
+- *A framework for supporting the reproducibility of computational experiments in multiple scientific domains*. Future Generation Computer Systems / ScienceDirect, 2025. https://www.sciencedirect.com/science/article/pii/S0167739X25002195. Обсуждает воспроизводимость вычислительных экспериментов, фиксацию окружения, зависимостей, входов, результатов и проверок. Используется как современный пример; перенос отдельных механизмов требует проверки применимости к лёгкому локальному runtime.
+
+**Связь:** AL-AR04-130 — когнитивные трассы, типизированные события, provenance, causal graph, execution manifest, replay boundary, уровни воспроизводимости, аудит решений и trace-based explanation.
+
+**Ограничения:** W3C PROV определяет модель происхождения, но не определяет истинность утверждений и не гарантирует точное воспроизведение вычисления. Публикация о вычислительных экспериментах рассматривает исследовательские workflow, а не всю архитектуру когнитивного runtime. В IThink требуется отдельная реализация, проверка и предметная валидация.
+
+
+## 27. Эпистемическая самопроверка, truth maintenance и пересмотр знаний
+
+- Doyle, J. (1979). *A Truth Maintenance System*. Artificial Intelligence, 12(3), 231–272. DOI: https://doi.org/10.1016/0004-3702(79)90008-0. Исследует представление причин убеждений, пересмотр допущений, dependency-directed backtracking и объяснение. Переносимый принцип: хранить основания и зависимости убеждений, а не только текущее значение.
+- Doyle, J. (1979). *A Glimpse of Truth Maintenance*. IJCAI-79. https://ijcai.org/proceedings/1979/51. Краткое раннее изложение TMS и механизации пересмотра оснований. Переносимый принцип: основания убеждений должны быть объектами вычислительной системы.
+- de Kleer, J. (1986). *An Assumption-Based TMS*. Artificial Intelligence, 28(2), 127–162. DOI: https://doi.org/10.1016/0004-3702(86)90080-9. Рассматривает наборы допущений, контекстное исследование и работу с противоречивой информацией. Переносимый принцип: альтернативные наборы допущений могут сохраняться параллельно.
+- de Kleer, J. (1986). *Problem Solving with the ATMS*. Artificial Intelligence, 28(2), 197–224. DOI: https://doi.org/10.1016/0004-3702(86)90082-2. Рассматривает интерфейс assumption-based TMS с общей системой решения задач. Переносимый принцип: система поддержки оснований — компонент более широкого reasoning runtime, а не отдельный разум.
+- Alchourrón, C. E., Gärdenfors, P. & Makinson, D. (1985). *On the Logic of Theory Change: Partial Meet Contraction and Revision Functions*. The Journal of Symbolic Logic, 50(2), 510–530. DOI: https://doi.org/10.2307/2274239. Основополагающая формальная работа по рациональным операциям изменения множеств убеждений. Переносимый принцип: добавление, сокращение и пересмотр знаний — разные операции с различными ограничениями.
+- Fermé, E. & Hansson, S. O. (2011). *AGM 25 Years: Twenty-Five Years of Research in Belief Change*. Journal of Philosophical Logic, 40, 295–331. DOI: https://doi.org/10.1007/s10992-011-9171-9. Обзор развития AGM и последующих формальных моделей belief change. Переносимый принцип: выбор модели пересмотра требует явных аксиом и анализа ограничений.
+- Stanford Encyclopedia of Philosophy. *Paraconsistent Logic*. https://plato.stanford.edu/entries/logic-paraconsistent/. Обзор неэксплозивных отношений логического следования и способов работы с противоречивой информацией. Переносимый принцип: конфликт локально не должен автоматически разрешать произвольные выводы.
+- Stanford Encyclopedia of Philosophy. *Logic of Belief Revision*. https://plato.stanford.edu/entries/logic-belief-revision/. Обзор формальных подходов к изменению убеждений, включая AGM. Переносимый принцип: рациональный пересмотр требует явных условий и не сводится к простому перезаписыванию факта.
+
+**Связь:** AL-AR04-131 — инвентаризация claims и evidence, поиск противоречий, различение временных/контекстных конфликтов, проверка источников и преобразований, аудит вывода и допущений, локализация ошибки, зависимые выводы, различающие эксперименты, управляемая ревизия, локальное containment противоречий и историческое восстановление знания.
+
+**Ограничения:** TMS/ATMS описывают механизмы поддержки оснований и допущений, а не универсальный алгоритм истинности. AGM формализует определённые свойства пересмотра убеждений, но не выбирает автоматически достоверный источник. Паранепротиворечивая логика ограничивает последствия противоречий, но сама по себе не разрешает конфликт. Источники обосновывают отдельные проектные принципы, но не подтверждают реализацию, производительность или наличие сознания у IThink.
