@@ -86,6 +86,8 @@ use IThink\AgiPhp\OperationContract;
 use IThink\AgiPhp\FieldSchema;
 use IThink\AgiPhp\ProvenanceLedger;
 use IThink\AgiPhp\LineageGraph;
+use IThink\AgiPhp\LineageNodeKind;
+use IThink\AgiPhp\LineageEdgeType;
 use IThink\AgiPhp\Artifact;
 use IThink\AgiPhp\TransformationRecord;
 use IThink\AgiPhp\Reversibility;
