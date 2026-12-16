@@ -1,4 +1,6 @@
 # AL-AR04-209 — Адаптивный выбор представления понятий, переключение форматов и сохранение семантики
+**Версия:** 1.0  
+**Статус:** L1 — архитектурно-алгоритмическая спецификация. Реализация, измеренная эффективность и независимая валидация не заявляются.  
 
 **Идентификатор:** AL-AR04-209  
 **Область:** Adaptive Concept Representation / Representation Portfolio / Task-Dependent Representation Selection / Semantic-Preserving Transformation  
