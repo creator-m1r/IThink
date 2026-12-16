@@ -393,8 +393,8 @@ check('multi-parent lineage remains incomplete when a transform provenance link 
 
 echo "\n[AL-195-A41 Lineage Graph]\n";
 $lineage = new ProvenanceLedger();
-$lineage->registerSource(new Artifact('root-a', 'measured', source: 'dataset-A', contentDigestInput: 'a'));
-$lineage->registerSource(new Artifact('root-b', 'measured', source: 'dataset-B', contentDigestInput: 'b'));
+$lineage->registerSource(new Artifact('root-a', 'measured', source: 'dataset-A', contentDigestInput: 'a', sourceIdentity: 'dataset-origin-42'));
+$lineage->registerSource(new Artifact('root-b', 'measured', source: 'dataset-B', contentDigestInput: 'b', sourceIdentity: 'dataset-origin-B'));
 $lineage->addTransformation(new TransformationRecord(
     transformId: 'derive-a', version: '1', inputs: ['root-a'], outputs: ['branch-a'], type: 'infer',
     provenanceLinks: ['record-a'], executorVersion: '1.0',
@@ -411,16 +411,23 @@ $lineage->addTransformation(new TransformationRecord(
     transformId: 'compose-ab', version: '1', inputs: ['branch-a', 'branch-b', 'root-b'], outputs: ['composite-ab'], type: 'aggregate',
     provenanceLinks: ['composition-record'], executorVersion: '1.0',
 ));
+$lineage->registerSource(new Artifact('root-a-copy', 'measured', source: 'dataset-A copy', contentDigestInput: 'a-copy', sourceIdentity: 'dataset-origin-42'));
+$lineage->addTransformation(new TransformationRecord(
+    transformId: 'derive-d', version: '1', inputs: ['root-a-copy'], outputs: ['branch-d'], type: 'infer',
+    provenanceLinks: ['record-d'], executorVersion: '1.0',
+));
 $multi = $lineage->lineage('composite-ab');
 check('lineage traverses all parents, not inputs[0] only', count($multi['rootSources']) === 2 && in_array('root-a', $multi['rootSources'], true) && in_array('root-b', $multi['rootSources'], true), json_encode($multi));
 check('lineage contains every producing transformation', count($multi['chain']) === 3, (string) count($multi['chain']));
 $graph = $lineage->toLineageGraph();
 $shared = $graph->compareTargets('artifact:branch-a', 'artifact:branch-b');
 check('shared common ancestor detected', $shared['status'] === 'SHARED_DEPENDENCY_FOUND' && in_array('artifact:root-a', $shared['commonAncestors'], true), json_encode($shared));
+$sharedIdentity = $graph->compareTargets('artifact:branch-a', 'artifact:branch-d');
+check('same source identity detected across different artifact IDs', $sharedIdentity['status'] === 'SHARED_DEPENDENCY_FOUND' && count(array_filter($sharedIdentity['commonAncestors'], static fn ($id) => str_starts_with($id, 'source_identity:'))) === 1, json_encode($sharedIdentity));
 $notProof = $graph->compareTargets('artifact:branch-a', 'artifact:branch-c');
 check('no shared ancestor is not asserted as independence', $notProof['status'] === 'NO_SHARED_RECORDED_ANCESTOR_NOT_PROOF_OF_INDEPENDENCE', $notProof['status']);
-$parts = $graph->dependencyComponents(['artifact:branch-a', 'artifact:branch-b', 'artifact:branch-c']);
-check('known dependency components grouped', count($parts['components']) === 2 && count($parts['components'][0]) === 2, json_encode($parts['components']));
+$parts = $graph->dependencyComponents(['artifact:branch-a', 'artifact:branch-b', 'artifact:branch-c', 'artifact:branch-d']);
+check('known dependency components grouped', count($parts['components']) === 2 && count($parts['components'][0]) === 3, json_encode($parts['components']));
 $fp1 = $graph->fingerprint('artifact:composite-ab');
 $fp2 = $graph->fingerprint('artifact:composite-ab');
 check('lineage fingerprint deterministic', is_string($fp1) && $fp1 === $fp2);
