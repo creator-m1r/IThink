@@ -133,7 +133,7 @@ final class ProvenanceLedger
     {
         foreach ($this->transformations as $existing) {
             if ($existing->transformId === $t->transformId) {
-                throw new \\DomainException("G75-E11 duplicate_transformation_id: '{$t->transformId}' is already registered");
+                throw new \DomainException("G75-E11 duplicate_transformation_id: '{$t->transformId}' is already registered");
             }
         }
         foreach ($t->inputs as $in) {
