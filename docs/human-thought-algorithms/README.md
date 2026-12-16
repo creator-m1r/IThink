@@ -7,7 +7,7 @@
 
 [15 Cycle](15_UNIFIED_COGNITIVE_CYCLE.md) · [00BB Runtime](../architecture/00BB_AGI_RUNTIME_MODULE_MAP.md) · [00BA Theory](../architecture/00BA_FUNCTIONAL_UNIFIED_BRAIN_ALGORITHMS.md)
 
-## Рецепты единого мозга (07–68)
+## Рецепты единого мозга (07–72)
 
 | # | Файл | Зерно |
 |---|------|-------|
@@ -64,6 +64,10 @@
 | 66 | [Генеративная модель мира и симуляция контрфактических сценариев](66_GENERATIVE_WORLD_MODEL_AND_COUNTERFACTUAL_SCENARIO_SIMULATION.md) | Generative world model / episodic recombination / counterfactual simulation |
 | 67 | [Самостоятельное порождение вопросов и исследовательской повестки](67_SELF_GENERATED_QUESTIONS_AND_RESEARCH_AGENDA.md) | Curiosity / learning progress / question generation / research backlog |
 | 68 | [Проверка гипотез и экспериментальный цикл обучения](68_HYPOTHESIS_TESTING_AND_EXPERIMENTAL_LEARNING_LOOP.md) | Preregistration / experimentation / independent replication / governed revision |
+| 69 | [Непрерывность когнитивной идентичности и состояния во времени](69_COGNITIVE_IDENTITY_AND_TEMPORAL_CONTINUITY.md) | Cognitive identity / temporal continuity / state recovery / provenance |
+| 70 | [Внутренний диалог и согласование когнитивных позиций](70_INTERNAL_DIALOGUE_AND_PERSPECTIVE_COORDINATION.md) | Inner speech / perspective coordination / argument audit / abstention |
+| 71 | [Иерархическое абстрагирование и формирование понятий](71_HIERARCHICAL_ABSTRACTION_AND_CONCEPT_FORMATION.md) | Concept formation / abstraction hierarchy / compositionality / transfer |
+| 72 | [Открытие, синтез и проверка новых алгоритмов](72_DISCOVERY_SYNTHESIS_AND_VALIDATION_OF_NEW_ALGORITHMS.md) | Program synthesis / trace induction / counterexamples / governed admission |
 
 ## Базовый контур
 
