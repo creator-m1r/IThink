@@ -582,3 +582,23 @@
 - 84 проверяет applicability envelope, negative transfer, holdout и регрессию до допуска урока.
 
 Эмпирические результаты источников относятся к конкретным дисциплинам и экспериментальным постановкам. ErrorEpisode, Lesson Candidate, Retrieval Report и Applicability Envelope — инженерные конструкции IThink; они не являются подтверждёнными универсальными механизмами мозга или готовой AGI-способностью. EXP-81–84 не выполнялись.
+
+
+## 51. Калибровка прогнозов последствий, диагностика model error и контрфактическая оценка
+
+Рецепты: 85–88.
+
+- Boyer, C. B., Dahabreh, I. J. & Steingrimsson, J. A. (2025). *Estimating and Evaluating Counterfactual Prediction Models*. Statistics in Medicine 44(23–24), e70287. https://doi.org/10.1002/sim.70287 . Различает построение контрфактической модели прогноза и независимую оценку её качества; рассматривает loss, discrimination и calibration под интервенциями. Потенциальные исходы не наблюдаются одновременно для всех режимов, поэтому требуются условия идентификации.
+- Keogh, R. H. & Van Geloven, N. (2024). *Prediction Under Interventions: Evaluation of Counterfactual Performance Using Longitudinal Observational Data*. Epidemiology 35(3), 329–339. https://doi.org/10.1097/EDE.0000000000001713 . Предлагает оценку качества прогноза при продлённых стратегиях вмешательства с artificial censoring и inverse probability weighting; область применимости зависит от предпосылок метода.
+- Howerton, E. & Lessler, J. (2026). *Assessing model error in counterfactual worlds*. Journal of the Royal Society Interface 23(242). https://doi.org/10.1098/rsif.2025.1176 . Разделяет расхождение реального сценария с заданным и ошибку калибровки модели; обсуждает три подхода к оценке ошибок контрфактических сценариев и ограничения, продемонстрированные в симуляционном исследовании.
+- Langener, A. M. & Jacobson, N. C. (2026). *Just in Time or Just a Guess? Addressing Challenges in Validating Prediction Models Based on Longitudinal Data*. Advances in Methods and Practices in Psychological Science 9(2). https://doi.org/10.1177/25152459261418960 . Показывает, что валидация должна соответствовать цели применения и временной/внутрииндивидуальной структуре прогноза; групповые метрики могут не отражать качество прогноза изменений внутри единицы.
+- Zhong, S. et al. (2025). *Trajectory self-correction and uncertainty estimation for enhanced model-based policy optimization*. Expert Systems with Applications, article 126993. https://doi.org/10.1016/j.eswa.2025.126993 . Исследует коррекцию траекторий и оценку неопределённости в model-based RL; результаты ограничены постановкой и экспериментами авторов.
+- Xiao, C. et al. (2019). *Learning to Combat Compounding-Error in Model-Based Reinforcement Learning*. https://arxiv.org/abs/1910.09320 . Рассматривает накопление ошибок модели при планировании на длинном горизонте и state-dependent planning horizon. Preprint/конференционная исследовательская работа.
+
+**Перенос в IThink:**
+- 85 фиксирует прогноз до действия, связывает его с исполнением и наблюдаемым исходом, а калибровку вычисляет только на сопоставимых наборах эпизодов;
+- 86 отделяет scenario deviation, execution deviation, observation error, parameter drift и structural misspecification, сохраняя конкурирующие причины;
+- 87 проверяет estimand, consistency, positivity, exchangeability, selection/missingness и идентифицируемость до численного контрфактического вывода;
+- 88 вводит управляемый процесс ревизии модели, независимый holdout, shadow evaluation, regression, approval и rollback.
+
+Эмпирические результаты источников не доказывают универсальную причинную архитектуру или AGI. Forecast Record, Residual Profile, Applicability Envelope и Model Revision Proposal — инженерные конструкции IThink. EXP-85–88 не выполнялись.
