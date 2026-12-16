@@ -882,3 +882,18 @@
 **Связь:** AL-163 специализирует процесс analogical retrieval → structural alignment → causal mapping → target inference → independent target validation. AL-149 задаёт общие правила переносимости; AL-160 проверяет принципы; AL-161 синтезирует алгоритмы; AL-162 планирует доказательные проверки.
 
 **Ограничения:** лексическое сходство не доказывает общность структуры; структурное соответствие не доказывает причинность; transfer learning и analogical inference не тождественны; перенос должен иметь target-specific preconditions, независимые тесты и анализ negative transfer. AL-163 остаётся L1.
+
+
+## 47. Восстановление скрытых состояний и наблюдаемостно-осведомлённое оценивание (AL-AR04-164)
+
+- Villaverde, A. F. (2019). *Observability and Structural Identifiability of Nonlinear Biological Systems*. Complexity. DOI: https://doi.org/10.1155/2019/8497093. Структурная наблюдаемость, идентифицируемость параметров и нелинейные модели.
+- Overlöper, P. J., Coelho, C. & Niggemann, O. (2026). *Unsupervised state-learning for multivariate time series data: a survey and practical guidelines*. Artificial Intelligence Review. DOI: https://doi.org/10.1007/s10462-026-11704-5. Латентные состояния, вероятностные модели, нерегулярные ряды, пропуски, temporal validation и калибровка.
+- Pillonetto, G., Chen, T. & Ljung, L. (2026). *A unified view of system identification in the learning era*. Nature Reviews Electrical Engineering. https://www.nature.com/articles/s44287-026-00345-z. Идентификация динамических систем, model complexity, неопределённость и переносимые представления.
+- *Benchmarking tools for a priori identifiability analysis* (2023). Bioinformatics, 39(2), btad065. DOI: https://doi.org/10.1093/bioinformatics/btad065. Сравнение 13 инструментов на 25 вариантах 21 модели.
+- *Bridging systems theory and data science: A unifying review of dynamic latent variable analytics and process monitoring* (2020). Annual Reviews in Control, 50, 29–48. DOI: https://doi.org/10.1016/j.arcontrol.2020.09.004. Dynamic latent variables, state-space и многомерные динамические данные.
+- Zhang, K. (2023). *A survey on observability of Boolean control networks*. Control Theory and Technology, 21, 115–147. DOI: https://doi.org/10.1007/s11768-022-00122-x. Наблюдаемость частично наблюдаемых дискретных/булевых динамических систем.
+- Haber, A., Molnar, F. & Motter, A. E. (2018). *State observation and sensor selection for nonlinear networks*. IEEE Transactions on Control of Network Systems, 5(2), 694–708. https://pmc.ncbi.nlm.nih.gov/articles/PMC6178986/. Восстановление состояний нелинейных сетей и выбор каналов наблюдения.
+
+**Связь:** AL-164 специализирует state estimation при partial observability; потребляет модели и latent candidates AL-089/090/131, использует границы каналов AL-105 и передаёт оценки AL-136. Не заменяет causal discovery, hypothesis synthesis или experiment planning.
+
+**Ограничения:** structural observability не гарантирует practical estimability; structural identifiability не гарантирует точность при конечных шумных данных; latent embedding не обязательно имеет физический смысл; smoothing не равен online filtering. AL-164 остаётся L1.
