@@ -646,3 +646,24 @@
 - ISO/IEC/IEEE 15288:2023, *Systems and software engineering — System life cycle processes*. Official catalogue: https://www.iso.org/standard/81702.html. Lifecycle and governance context; standard text is not reproduced.
 
 **Связь:** AL-AR04-142 использует episode trace, uncertainty, causal inference, model identification and action feedback; она формирует governed knowledge candidates и не активирует их самостоятельно.
+
+
+## 38. Операционная модель собственной системы, capability registry и runtime introspection (AL-AR04-143)
+
+- Nelson, T. O. & Narens, L. (1990). *Metamemory: A theoretical framework and new findings*. The Psychology of Learning and Motivation, 26, 125–173. DOI: https://doi.org/10.1016/S0079-7421(08)60053-5. Различение мониторинга и контроля метапознания; источник функциональной аналогии, а не архитектуры программного runtime.
+- Fleming, S. M. & Lau, H. (2014). *How to measure metacognition*. Frontiers in Human Neuroscience, 8, 443. https://doi.org/10.3389/fnhum.2014.00443. Методы измерения метакогнитивной эффективности и ограничения субъективных оценок уверенности.
+- Steyvers, M. & Peters, M. A. K. (2025). *Metacognition and Uncertainty Communication in Humans and Large Language Models*. Current Directions in Psychological Science. https://doi.org/10.1177/09637214251391158. Обзор сходств и различий человеческой и LLM-метакогниции; подчёркивает необходимость разделять поведенческую аналогию и человеческую способность.
+- OpenTelemetry. *Observability Primer*. https://opentelemetry.io/docs/concepts/observability-primer/. Логи, метрики, трассы и наблюдаемость программных систем; не является теорией сознания.
+- OpenTelemetry. *Signals*. https://opentelemetry.io/docs/concepts/signals/. Типы телеметрии и способы представления наблюдений; полнота зависит от инструментирования.
+- NIST. *AI Risk Management Framework (AI RMF 1.0)*. https://www.nist.gov/itl/ai-risk-management-framework. Управление, измерение и мониторинг рисков AI-систем; не подтверждает истинность самоотчёта.
+- NIST. *AI RMF Playbook*. https://airc.nist.gov/AI_RMF_Knowledge_Base/Playbook. Практические вопросы mapping, measurement и management; применение требует адаптации.
+- Sculley, D. et al. (2015). *Hidden Technical Debt in Machine Learning Systems*. NeurIPS. https://papers.nips.cc/paper/5656-hidden-technical-debt-in-machine-learning-systems. Зависимости, конфигурационный дрейф и эксплуатационные риски ML-систем.
+- Amershi, S. et al. (2019). *Software Engineering for Machine Learning: A Case Study*. ICSE-SEIP. https://doi.org/10.1109/ICSE-SEIP.2019.00042. Практики инженерии и тестирования ML-систем; не доказывает корректность конкретной self-model.
+- Saltzer, J. H. & Schroeder, M. D. (1975). *The Protection of Information in Computer Systems*. Proceedings of the IEEE, 63(9), 1278–1308. https://doi.org/10.1109/PROC.1975.9939. Принцип минимальных полномочий и защиты информации.
+- Object Management Group. *Systems Modeling Language (SysML), Version 1.7*. https://www.omg.org/spec/SysML/1.7. Структурное моделирование систем, контрактов и трассируемости; не заменяет runtime evidence.
+- ISO/IEC 25010:2023. *Systems and software engineering — Systems and software Quality Requirements and Evaluation (SQuaRE) — Product quality model*. https://www.iso.org/standard/78176.html. Модель качества программного продукта; конкретные характеристики выбираются по контексту.
+- ISO/IEC/IEEE 15288:2023. *Systems and software engineering — System life cycle processes*. https://www.iso.org/standard/81702.html. Процессы жизненного цикла, конфигурационное управление и проверка системных решений.
+
+**Связь:** AL-AR04-143 определяет операционную модель самого IThink: фактическую идентичность runtime, inventory компонентов, доказанность возможностей, ограничения, телеметрию, свежесть свидетельств, конфликты источников, версионирование и governance self-model. Она использует AL-105, AL-113, AL-128, AL-130, AL-131 и AL-142, не заменяя их.
+
+**Ограничения:** наблюдаемость зависит от доступных интерфейсов, инструментирования и полномочий; self-model может быть устаревшей или неполной; декларация/загрузка/тест/эксплуатационная готовность — разные статусы; успешный self-report не доказывает сознание или доступ к скрытым внутренним состояниям.
