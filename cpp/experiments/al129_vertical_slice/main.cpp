@@ -126,9 +126,20 @@ ForecastRecord forecast(const DynamicsModel& model, const Episode& episode) {
 }
 
 ObservedOutcome observe_synthetic_plant(const DynamicsModel& plant, const Episode& episode) {
+    validate_model(plant);
     validate_episode(episode);
-    return {episode.id, transition(plant, episode.initial_state, episode.action),
-            "synthetic_test_plant"};
+
+    // Independent test-plant implementation: deliberately does not call transition().
+    // This reduces the risk that predictor and synthetic ground truth share one code-path bug.
+    const double damping_force = plant.damping_n_s_per_m * episode.initial_state.velocity_m_per_s;
+    const double net_force = episode.action.force_n - damping_force;
+    const double acceleration = net_force / plant.mass_kg;
+    const double velocity_change = acceleration * episode.action.duration_s;
+    const double observed_velocity = episode.initial_state.velocity_m_per_s + velocity_change;
+    const double displacement = observed_velocity * episode.action.duration_s;
+    const double observed_position = episode.initial_state.position_m + displacement;
+
+    return {episode.id, {observed_position, observed_velocity}, "synthetic_test_plant"};
 }
 
 Residual compare(const ForecastRecord& forecast_record, const ObservedOutcome& outcome) {
