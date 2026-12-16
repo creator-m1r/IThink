@@ -258,7 +258,7 @@ Fixture считается пройденной только если:
 
 **Локально выполнено:** GCC 14.2.0, Clang 17.0.0 и CMake 3.31.6; собраны существующий runtime target и fixture; CTest 1/1 прошёл; внутренние проверки 9/9 прошли; Clang AddressSanitizer и UndefinedBehaviorSanitizer не выдали диагностик. Синтетический параметр (b=0.5,N\cdot s/m) оценён как 0.5; holdout MAE baseline 0.218750 m/s, candidate 0.000000 m/s; при PENDING active model не изменена.
 
-**Это закрывает только узкую часть P2:** существует исполняемая fixture с contract/leakage/governance checks. Полный vertical slice из раздела 6 ещё не завершён: нет интеграции с production runtime, машинно-проверяемых общих контрактов, полного provenance DAG, durable replay, uncertainty propagation, независимых реальных наблюдений и отдельного процесса человеческой авторизации. GitHub Actions после последнего изменения должен быть проверен по фактическому workflow run.
+**Это закрывает только узкую часть P2:** существует исполняемая fixture с contract/leakage/governance checks. Полный vertical slice из раздела 6 ещё не завершён: нет интеграции с production runtime, машинно-проверяемых общих контрактов, полного provenance DAG, durable replay, uncertainty propagation, независимых реальных наблюдений и отдельного процесса человеческой авторизации. GitHub Actions run 767 для commit `f5e98b7` прошёл structural validation, CMake configure/build и CTest ([run 767](https://github.com/creator-m1r/IThink/actions/runs/49726484309)); более поздние изменения затрагивали только документы и имеют отдельные push runs.
 
 **Ограничение научного вывода:** нулевая ошибка на holdout синтетического сценария подтверждает только согласование реализации с заданным дискретным тестовым процессом и заранее выбранным семейством модели. Это не доказывает переносимость, обнаружение неизвестных механизмов, сознание или AGI.
 
@@ -268,7 +268,7 @@ Fixture считается пройденной только если:
 - [x] Проверки contract mismatch, non-identifiability, train/holdout ID overlap и governance denial/pending.
 - [x] Locked holdout и versioned admission check.
 - [x] Локальная сборка и CTest.
-- [ ] Независимый GitHub Actions run для итогового commit.
+- [x] GitHub Actions run 767 для commit с исходной C++ fixture: structural validation, configure, build и CTest — success. Последующие документальные commits имеют собственные запущенные workflow runs.
 - [ ] Полный машинный trace и сериализованный provenance.
 - [ ] Интеграция реальных AL-15/74/75/85/86/88/108/128/129 contracts.
 - [ ] Независимое воспроизведение и физические измерения.
