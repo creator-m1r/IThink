@@ -469,3 +469,24 @@ All recipes 97–100 remain L1; EXP-97–100 are planned, not executed. Runtime 
 **Запреты:** не превращать непокрытую область в утверждение об отсутствии; не выводить невозможность из отсутствия ресурсов/доступа; не считать модельную observability проверенной; не считать несколько зависимых каналов независимыми; не выполнять физическое действие без отдельного authority/safety gate.
 
 **Состояние:** спецификация L1; EXP-105-01–12 не выполнены; модуль не реализован как runtime-код.
+
+
+---
+
+## 23. Runtime: связывание эпизодов и непрерывность модели ситуации (107)
+
+**SituationContinuityGraphBuilder** связывает локальные Episode/Situation Models в более протяжённую модель ситуации, сохраняя различие между непрерывностью ситуации, связью между отдельными ситуациями и технической преемственностью Cognitive Identity.
+
+**Поток:**
+
+`Episode A/B → Provenance Audit → Transition Type → Context/Entity/Relation/Goal Comparison → Gap & Coverage Audit → Competing Continuity Hypotheses → Temporal/Causal Compatibility → Memory Source Attribution → Component-wise Evidence → Scoped Continuity Decision → Versioned Situation Continuity Graph → Consumer Handoff`.
+
+**Входные контракты:** 26/36 предоставляют сегментированные эпизоды и основания границ; 30 — кандидаты идентичности сущностей; 32 — извлечённые воспоминания с источниками; 104/105 — пробелы и возможности наблюдения; 106 — временные интервалы и частичный порядок; 103 — конфликтующие claims и минимальные конфликтные наборы.
+
+**Выходные статусы:** CONTINUOUS, CONTINUOUS_WITH_CHANGE, RELATED_BUT_SEPARATE, NEW_SITUATION, DISCONTINUOUS, UNRESOLVED, INSUFFICIENT_EVIDENCE.
+
+**Обязательные поля:** episode_pair, transition_type, context_comparison, entity_and_relation_evidence, goal_continuity, gap_coverage, memory_source_attribution, competing_hypotheses, temporal_constraints, causal_status, provenance, uncertainty, decision_scope, bridge_version, stale_conditions, downstream_restrictions.
+
+**Запреты:** не склеивать эпизоды только по сходству контекста, общей цели или повторной идентификации объекта; не трактовать отсутствие наблюдения как неизменность состояния; не смешивать воспоминание и наблюдение; не считать временную смежность причинностью; не превращать UNRESOLVED в CONTINUOUS в downstream-модуле; не считать ситуацию, Cognitive Identity и субъективный опыт одним понятием.
+
+**Состояние:** спецификация L1; EXP-107-01–16 не выполнены; программная реализация не заявляется.
