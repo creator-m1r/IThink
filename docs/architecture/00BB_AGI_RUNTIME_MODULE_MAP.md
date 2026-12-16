@@ -2441,3 +2441,22 @@ All recipes 97–100 remain L1; EXP-97–100 are planned, not executed. Runtime 
 **Зрелость:** L1 specification; 20 алгоритмов, 57 инвариантов, 40 запланированных экспериментов. Реализация и независимая валидация не заявлены.
 
 **Полный протокол:** [00AR-04_AL-AR04-164_OBSERVABILITY_AWARE_LATENT_STATE_RECONSTRUCTION_AND_DYNAMIC_ESTIMATION.md](00AR-04_AL-AR04-164_OBSERVABILITY_AWARE_LATENT_STATE_RECONSTRUCTION_AND_DYNAMIC_ESTIMATION.md).
+
+
+---
+
+## 84. AL-165: декомпозиция причинной системы на автономные механизмы и проверка их инвариантности между средами
+
+**CausalMechanismModularityAutonomyAndEnvironmentalInvariance** — специализированный mechanism-centric слой. Получает versioned causal graph/SCM и environment registry, декомпозирует модель на типизированные локальные mechanism contracts, разделяет сдвиг распределения причин и сдвиг условного механизма, проверяет локальную инвариантность и автономность, выявляет candidate sparse mechanism shifts, анализирует measurement/selection shifts и сохраняет эквивалентные декомпозиции.
+
+**20 алгоритмов:** AL165-01 постановка задачи; AL165-02 регистрация сред; AL165-03 аудит causal sufficiency и latent confounding; AL165-04 декомпозиция SCM; AL165-05 границы и уровень механизма; AL165-06 разделение cause distribution и mechanism shift; AL165-07 представление механизма; AL165-08 локальная инвариантность; AL165-09 автономность при вмешательстве; AL165-10 анализ ICM; AL165-11 sparse mechanism shifts; AL165-12 parameter vs structural change; AL165-13 режимно-зависимые механизмы; AL165-14 межмеханизменные зависимости; AL165-15 локальная заменяемость; AL165-16 measurement/selection artifacts; AL165-17 environment-level holdout; AL165-18 эквивалентные декомпозиции; AL165-19 различающие испытания; AL165-20 versioned handoff/governance.
+
+**Граница ответственности:** AL-155 остаётся владельцем causal graph, SCM, estimands и intervention semantics; AL-156 — общих закономерностей и инвариантов; AL-136 — общей world model. AL-165 не повторяет causal discovery и не объявляет ICM универсальным законом: он исследует локальную автономность/инвариантность механизмов в явно заданных средах и контрактах.
+
+**Ключевые ограничения:** cause distribution shift ≠ mechanism shift; стабильный conditional predictor ≠ доказанный полный causal graph; неотвержение инвариантности ≠ её доказательство; local intervention может иметь off-target effects; causal sufficiency не предполагается по умолчанию; sparse mechanism shift — гипотеза, не универсальный факт; эквивалентные декомпозиции сохраняются.
+
+**Связи:** AL-089/090, AL-091/092, AL-105, AL-131, AL-136, AL-138, AL-154/155/156, AL-163/164.
+
+**Зрелость:** L1 specification; 20 алгоритмов, 59 инвариантов, 40 запланированных экспериментов. Реализация и независимая валидация не заявлены.
+
+**Полный протокол:** [00AR-04_AL-AR04-165_CAUSAL_MECHANISM_MODULARITY_AUTONOMY_AND_ENVIRONMENTAL_INVARIANCE.md](00AR-04_AL-AR04-165_CAUSAL_MECHANISM_MODULARITY_AUTONOMY_AND_ENVIRONMENTAL_INVARIANCE.md).
