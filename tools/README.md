@@ -224,7 +224,7 @@ ctest --test-dir build/ithink-cpp --output-on-failure
 
 Результат локальной проверки 2026-12-16: GCC 14.2.0, Clang 17.0.0, CMake 3.31.6, C++20; два C++ targets собраны, CTest прошёл, девять внутренних проверок PASS; отдельный Clang запуск с AddressSanitizer и UndefinedBehaviorSanitizer прошёл без диагностик. Подробности, полный вывод и ограничения: [отчёт AL-129 vertical slice](../docs/experiments/20_AL129_EXECUTABLE_VERTICAL_SLICE_2026-12-16.md).
 
-GitHub Actions `.github/workflows/validate.yml` также собирает C++ targets и запускает CTest. Результат workflow должен оцениваться по конкретному commit run; локальный PASS не заменяет CI и не повышает автоматически зрелость алгоритма.
+GitHub Actions `.github/workflows/validate.yml` также собирает C++ targets и запускает CTest. GitHub Actions run 767 для commit `f5e98b7` завершился success: structural validation, CMake configure, C++ build и CTest прошли. [Workflow run 767](https://github.com/creator-m1r/IThink/actions/runs/49726484309). Результат workflow всегда оценивается по конкретному commit run; локальный PASS не повышает автоматически зрелость алгоритма.
 
 
 
