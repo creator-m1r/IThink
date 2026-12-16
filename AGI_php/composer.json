@@ -10,6 +10,10 @@
   "autoload": {
     "psr-4": {
       "IThink\\AgiPhp\\": "src/"
-    }
+    },
+    "files": [
+      "src/LineageGraph.php",
+      "src/Al030ProvenanceProjection.php"
+    ]
   }
 }
