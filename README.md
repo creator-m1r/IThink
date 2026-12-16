@@ -224,3 +224,5 @@ IThink — не утверждение, что мозг работает как 
 - [AL-AR04-165 — декомпозиция причинной системы на автономные механизмы и проверка инвариантности](docs/architecture/00AR-04_AL-AR04-165_CAUSAL_MECHANISM_MODULARITY_AUTONOMY_AND_ENVIRONMENTAL_INVARIANCE.md) — 20 алгоритмов, 59 инвариантов, 40 проектных экспериментов; L1.
 
 - [AL-AR04-166 — многошкальное временное причинное восстановление и идентификация с учётом дискретизации](docs/architecture/00AR-04_AL-AR04-166_MULTISCALE_TEMPORAL_CAUSAL_RECONSTRUCTION_AND_SAMPLING_AWARE_IDENTIFICATION.md) — 20 алгоритмов, 55 инвариантов, 40 проектных экспериментов; L1.
+
+- [AL-AR04-167 — многоуровневая причинная эмерджентность и проверка межмасштабных механизмов](docs/architecture/00AR-04_AL-AR04-167_MULTILEVEL_CAUSAL_EMERGENCE_AND_CROSS_SCALE_MECHANISM_VALIDATION.md) — 20 алгоритмов, 62 инварианта, 40 проектных экспериментов; L1.
