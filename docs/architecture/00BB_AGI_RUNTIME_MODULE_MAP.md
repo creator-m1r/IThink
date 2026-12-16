@@ -1222,3 +1222,33 @@ All recipes 97–100 remain L1; EXP-97–100 are planned, not executed. Runtime 
 - AL-129 не доказывает сознание, субъектность, понимание или достижение AGI.
 
 **Статус:** спецификация L1; 60 процедурных шагов, 40 инвариантов, 40 запланированных экспериментов; runtime-компоненты предложены, но не реализованы/не проверены.
+
+---
+
+## 46. Исполняемая reference fixture AL-129: прогноз → ошибка → кандидат → governance
+
+**Реализованный тестовый target:** `al129_vertical_slice` в `cpp/experiments/al129_vertical_slice/`.
+
+**Проверяемый поток:** `Versioned Baseline Model → Immutable ForecastRecord → Synthetic ObservedOutcome → Residual → Parameter Candidate → Locked Holdout → Governance Gate → Active Model`.
+
+**Связанные контракты:** AL-74 (типизированные операции), AL-75 (provenance requirements), AL-85 (forecast record), AL-86 (diagnostic boundary), AL-108 (active model ownership), AL-128 (transition prediction), AL-129 (candidate evaluation and governance handoff).
+
+**Реализованные элементы:**
+- C++20 model/state/action/forecast/outcome/residual/candidate records;
+- immutable forecast fields enforced through const members and compile-time assertion;
+- separate predictor and synthetic-plant code paths;
+- least-squares estimation of a preselected viscous damping parameter;
+- train/holdout episode-ID disjointness check;
+- holdout MAE comparison;
+- candidate parent-version check;
+- pending/denied/approved governance states;
+- nine deterministic contract, leakage and governance checks;
+- CMake/CTest target, included in repository CI.
+
+**Локальный результат 2026-12-16:** GCC 14.2.0, CMake 3.31.6; root CMake configuration and both targets compiled; CTest 1/1 passed; internal fixture checks 9/9 passed. Baseline holdout velocity MAE = 0.218750 m/s; candidate = 0.000000 m/s; estimated damping = 0.500000 N·s/m. Governance state in the experiment is PENDING and active model remains `baseline-v1`.
+
+**Ограничения:** synthetic deterministic plant only; no physical sensor or actuator; no persistent model registry; no production AL-15 integration; no cryptographic provenance DAG; no uncertainty/noise study; no general structural mechanism discovery; no cross-device test. The synthetic plant follows the same declared discrete equations through a separate implementation, so zero holdout error is expected for this constructed case and is not evidence of real-world generalization.
+
+**Подробный протокол:** [20_AL129_EXECUTABLE_VERTICAL_SLICE_2026-12-16.md](../experiments/20_AL129_EXECUTABLE_VERTICAL_SLICE_2026-12-16.md).
+
+**Зрелость:** executable reference fixture for one synthetic scenario. AL-129 specification remains L1; production runtime integration and independent physical validation are not claimed.
