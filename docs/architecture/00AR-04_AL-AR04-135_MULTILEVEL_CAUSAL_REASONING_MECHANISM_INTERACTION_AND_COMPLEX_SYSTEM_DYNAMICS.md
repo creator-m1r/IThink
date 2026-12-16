@@ -1036,3 +1036,378 @@ AL-130 хранит происхождение каждого элемента �
 12. Governance и rollback проверены отдельно от математической корректности.
 
 **Итоговый принцип AL-AR04-135:** сложная система не объясняется простым суммированием локальных причин. Чтобы получить проверяемую модель целого, IThink должна установить смысл интерфейсов, сохранить время и обратные связи, проверить совместимость механизмов, оценить межуровневые преобразования, различать наблюдение и вмешательство, распространять неопределённость и проверять глобальные следствия на независимых данных. Если причинная структура неизвестна, система должна сохранить неизвестность и предложить различающую проверку, а не заполнять пробел убедительным рассказом.
+
+
+---
+
+# Addendum 1 — Temporal behavior signatures and cross-episode dynamic pattern composition
+
+**Date:** 2026-12-16  
+**Status:** L1 — architecture extension; implementation, benchmark execution and independent validation are not claimed.  
+**New procedure:** AL135-25 — Temporal Behavior Signature Composition and Dynamic Pattern Candidate Generation.  
+**Normative rule:** `ITHINK_NO_SIMPLIFICATION = TRUE`.
+
+## A1. Audit finding and necessity
+
+The repository already contains specialized owners for the component operations required to study temporal dynamics:
+
+- **AL-149** owns temporal event identity, intervals, ordering and continuity.
+- **AL-150** owns semantic event segmentation, episode construction and event-model updating.
+- **AL-164** owns observability-aware latent-state reconstruction and dynamic estimation.
+- **AL-166** owns multiscale temporal reconstruction, sampling adequacy, synchronization, aliasing and temporal identifiability.
+- **AL-176** owns Bayesian online statistical change-point detection and run-length belief.
+- **AL-177** owns multivariate change localization and dependency-aware shift attribution.
+- **AL-212** owns causal feedback-loop topology, polarity, delay and dynamic validation.
+- **AL-217 / AL-230** own causal mechanism change, nonstationarity and reversible model evolution.
+- **AL-220** owns learner-facing systems-thinking and stock-flow model construction.
+- **AL-140** owns physical dynamical reasoning and prediction.
+- **AL-135-09/10/20/22** already cover stocks/flows/delays, feedback modeling, system trajectory prediction, and drift/regime-change composition.
+
+Therefore AL135-25 is not a new time-series detector, event segmenter, latent-state estimator, feedback-loop detector, system identifier or causal discovery algorithm. The missing integration operation is a common, versioned **temporal behavior signature** that can be assembled from the outputs of those owners and compared across episodes, contexts and system realizations without erasing their distinct evidence statuses.
+
+AL135-25 answers: *Do two or more recorded trajectories exhibit a sufficiently comparable temporal organization to justify a dynamic-pattern candidate for further mechanistic analysis?* It does not answer: *Do they share the same cause or physical law?*
+
+## A2. Responsibility boundary
+
+1. AL-149 supplies temporal identity, interval and order constraints.
+2. AL-150 supplies candidate event/episode boundaries and segmentation alternatives.
+3. AL-164 supplies latent-state estimates together with observability, identifiability and uncertainty.
+4. AL-166 supplies temporal-resolution, sampling, clock and aliasing constraints.
+5. AL-176 supplies statistical change-point evidence, not semantic or causal event labels.
+6. AL-177 supplies multivariate localization and dependency-change evidence.
+7. AL-212 supplies candidate feedback-loop structures and dynamic loop diagnostics.
+8. AL-217/230 supply candidate mechanism/regime change records and validity intervals.
+9. AL-140 supplies physical state variables, units, governing constraints and admissible model classes where applicable.
+10. AL-220 supplies stock-flow representations when the task is learner-facing system-dynamics construction.
+11. **AL-135-25** composes compatible outputs into comparable temporal behavior signatures, generates dynamic-pattern candidates and routes them for domain-owner validation.
+12. AL-135-25 cannot upgrade evidence status, infer hidden states, assert causal identity, merge episodes, or modify any source model.
+
+## A3. Data contracts
+
+### A3.1 TemporalBehaviorSignature
+
+Required fields:
+- `signature_id`, `signature_version`;
+- `system_id`, `system_boundary_ref`;
+- `episode_ref`, `episode_version`;
+- `valid_time_interval`, `record_time_interval`;
+- `time_basis` (process, observation, delivery, inferred, mixed);
+- `time_resolution_profile_ref`;
+- `sampling_adequacy_status`;
+- `state_variable_refs[]`;
+- `state_estimate_refs[]`;
+- `event_segment_refs[]`;
+- `transition_refs[]`;
+- `regime_refs[]`;
+- `change_point_evidence_refs[]`;
+- `dependency_change_refs[]`;
+- `feedback_loop_refs[]`;
+- `mechanism_model_refs[]`;
+- `context_and_input_refs[]`;
+- `trajectory_feature_records[]`;
+- `uncertainty_records[]`;
+- `missing_interval_records[]`;
+- `source_provenance[]`;
+- `owner_validation_statuses[]`.
+
+A signature is a derived, versioned representation. It must retain links to the original observations and owner-produced records.
+
+### A3.2 TrajectoryFeatureRecord
+
+Each feature record must include:
+- feature ID and definition version;
+- variable or relation reference;
+- feature family (level, slope, curvature, rate, oscillation, periodicity, transition order, dwell time, delay, response, accumulation, saturation, hysteresis, recovery, cross-channel dependency);
+- extraction window and time basis;
+- method and parameter version;
+- units and normalization policy;
+- estimated value or qualitative descriptor;
+- uncertainty and missingness;
+- source observation/state/event references;
+- validity scope;
+- evidence status.
+
+Features that require a model assumption must state the assumption and cannot be labelled as directly observed.
+
+### A3.3 DynamicPatternCandidate
+
+Required fields:
+- candidate ID and version;
+- source signature references;
+- alignment policy and version;
+- compared temporal scales;
+- matched and unmatched intervals;
+- matched and unmatched state transitions;
+- relation/ordering correspondences;
+- delay and dwell-time comparison;
+- regime correspondence;
+- candidate invariants;
+- candidate differences and disanalogies;
+- context compatibility;
+- measurement/sampling comparability;
+- uncertainty and alternative alignments;
+- excluded evidence and reasons;
+- downstream validation requests;
+- candidate status.
+
+### A3.4 TemporalComparisonReport
+
+Required fields:
+- comparison ID;
+- signature references and exact versions;
+- comparison question;
+- common time basis or explicit non-comparability;
+- temporal alignment result;
+- scale-normalization policy;
+- feature-wise comparison results;
+- transition correspondence;
+- uncertainty propagation;
+- sensitivity analysis;
+- negative and ambiguous matches;
+- resource usage;
+- completeness status;
+- reproducibility configuration.
+
+## A4. AL135-25 — Temporal Behavior Signature Composition and Dynamic Pattern Candidate Generation
+
+### Purpose
+
+Create a traceable temporal representation of a system episode from validated, versioned outputs of specialized algorithms; compare multiple such representations at compatible temporal scales; and generate candidate recurring dynamic patterns for further state, physical, feedback, causal and cross-context validation.
+
+### Inputs
+
+1. Episode and event references from AL-149/150.
+2. Observation streams and measurement provenance.
+3. Latent-state estimates from AL-164.
+4. Sampling and temporal-resolution reports from AL-166.
+5. Change-point evidence from AL-176.
+6. Multivariate change localization from AL-177.
+7. Feedback-loop candidate and validation records from AL-212.
+8. Mechanism/regime validity records from AL-217/230.
+9. Physical constraints and model variables from AL-140 where applicable.
+10. Stock-flow model references from AL-220 where applicable.
+11. System boundary, context, external inputs and task question.
+12. Resource budget and comparison policy.
+
+### Outputs
+
+1. Immutable, versioned TemporalBehaviorSignature records.
+2. TemporalComparisonReport records for each requested comparison.
+3. DynamicPatternCandidate records with explicit uncertainty and disanalogies.
+4. Owner-specific validation requests.
+5. Rejected/non-comparable signature reports with reasons.
+6. Reproducible feature extraction and alignment traces.
+7. No automatic causal claim, model promotion, episode merge or memory update.
+
+### Procedure AL135-25-01 — Establish comparison identity and question
+
+1. Register the target system, episode set, comparison objective and system boundary.
+2. Determine whether the task concerns recurrence, prediction, mechanism comparison, regime correspondence, or cross-domain analogy.
+3. Keep each question separate; a trajectory similarity task is not automatically a mechanism identity task.
+4. Register source episode versions and provenance.
+5. Reject comparisons that lack stable source identities.
+6. Record whether comparison is exploratory or confirmatory.
+
+### Procedure AL135-25-02 — Validate temporal comparability
+
+1. Import AL-166 temporal-resolution and sampling reports.
+2. Import AL-149 time-basis and interval semantics.
+3. Identify process time, observation time, delivery time and inferred time separately.
+4. Determine whether the temporal resolution can distinguish the transitions and delays relevant to the question.
+5. Preserve irregular sampling and missing intervals.
+6. Do not interpolate missing values and label them as observations.
+7. If time bases cannot be aligned, mark the comparison NON_COMPARABLE or PARTIALLY_COMPARABLE.
+8. Preserve alternative alignments when clock offset, drift or latency is uncertain.
+
+### Procedure AL135-25-03 — Assemble state and event trajectories
+
+1. Import event and episode boundaries from AL-150 as hypotheses with their original status.
+2. Import temporal identity and continuity constraints from AL-149.
+3. Import state estimates from AL-164 with observability, identifiability and uncertainty.
+4. Keep observed state, inferred latent state, derived state and model-predicted state as distinct types.
+5. Preserve competing segmentation hypotheses.
+6. Preserve unknown intervals and unresolved entity identity.
+7. Do not invent a continuous trajectory across unsupported gaps.
+8. Record every source algorithm, model version and transformation.
+
+### Procedure AL135-25-04 — Extract temporal behavior descriptors
+
+1. Extract level and range descriptors only when units and scale semantics are compatible.
+2. Extract first-order change descriptors such as increase, decrease, stable interval and rate of change.
+3. Extract higher-order descriptors such as acceleration/deceleration only when sampling and noise support them.
+4. Extract transition order and temporal precedence with interval uncertainty.
+5. Extract dwell-time and recovery-time descriptors.
+6. Extract periodicity and oscillation candidates with window length, frequency resolution and uncertainty.
+7. Extract delay descriptors only with AL-166 temporal-resolution constraints.
+8. Extract saturation, threshold and hysteresis candidates only when the evidence and model class support them.
+9. Extract cross-variable response descriptors without upgrading association to causation.
+10. Attach units, method version, scope, source records and uncertainty to every descriptor.
+
+### Procedure AL135-25-05 — Preserve multiscale structure
+
+1. Construct separate representations for each supported temporal scale.
+2. Do not collapse micro-, meso- and macro-scale transitions into one undifferentiated sequence.
+3. Record which transitions are visible only at a finer scale.
+4. Record which patterns emerge only after aggregation.
+5. Detect when coarse aggregation reverses, hides or merges apparent transitions.
+6. Keep scale conversion policies explicit and reversible.
+7. Do not treat time-warping or rescaling as evidence that the underlying mechanisms are identical.
+8. Reject a scale comparison when the required scale correspondence is not identifiable.
+
+### Procedure AL135-25-06 — Construct the TemporalBehaviorSignature
+
+1. Combine the validated records without rewriting their source content.
+2. Store each descriptor as an independently versioned feature record.
+3. Preserve source evidence status and uncertainty.
+4. Include missing intervals, sampling limitations, context, external inputs and intervention records.
+5. Include candidate regime intervals and feedback-loop references without recomputing them.
+6. Include the exact feature extraction and normalization policies.
+7. Generate a content-addressed signature version.
+8. Ensure deterministic ordering and serialization for identical inputs and policies.
+
+### Procedure AL135-25-07 — Compare signatures and align trajectories
+
+1. Select an alignment family appropriate to the question: absolute-time, interval-constrained, event-order, phase-based, or explicitly justified elastic alignment.
+2. Preserve original time axes alongside any normalized comparison axis.
+3. Compare transition order before comparing detailed shape.
+4. Compare dwell times and delays separately from event order.
+5. Compare level, slope, curvature and oscillation only when units and measurement semantics permit.
+6. Compare multivariate dependencies only using source-validated dependency records.
+7. Report matched, unmatched, missing and ambiguous intervals.
+8. Evaluate multiple plausible alignments when evidence does not determine one.
+9. Never use a single similarity score as the complete comparison result.
+
+### Procedure AL135-25-08 — Generate and qualify dynamic-pattern candidates
+
+1. Generate a candidate only when a defined set of temporal correspondences is present.
+2. Record the exact relations and intervals supporting the candidate.
+3. Record counter-patterns, unmatched transitions and context differences.
+4. Separate recurrence of trajectory shape from recurrence of state-transition structure.
+5. Separate recurrence of state-transition structure from recurrence of a causal mechanism.
+6. If the evidence supports only descriptive similarity, label the candidate DESCRIPTIVE_PATTERN_ONLY.
+7. If temporal resolution is inadequate, label the relevant property UNRESOLVED.
+8. If multiple candidate patterns fit, preserve all alternatives.
+9. Do not assign universal validity or extrapolate outside observed scope.
+
+### Procedure AL135-25-09 — Route specialized validation
+
+1. Route latent-state uncertainty to AL-164.
+2. Route sampling, aliasing and time-resolution issues to AL-166.
+3. Route statistical change-point questions to AL-176.
+4. Route multivariate shift localization to AL-177.
+5. Route feedback topology, polarity, delays and stability to AL-212.
+6. Route mechanism changes and regime-dependent causal structure to AL-217/230.
+7. Route physical law and dynamic consistency questions to AL-140.
+8. Route stock-flow learning tasks to AL-220.
+9. Route cross-episode relational mapping to AL-099/AL-163 when required.
+10. Do not substitute one owner's output for another owner's validation.
+
+### Procedure AL135-25-10 — Record limitations and close the comparison
+
+1. Record all non-comparable features and the reason for exclusion.
+2. Record sensitivity to alignment, window size, normalization and temporal scale.
+3. Record resource usage and any early termination.
+4. Mark partial outputs INCOMPLETE rather than silently treating them as complete.
+5. Store signature, comparison and candidate versions immutably.
+6. Return candidates to the requesting task with evidence status and scope.
+7. Do not consolidate a dynamic pattern into general knowledge automatically.
+8. Require independent data, causal validation and governance before model promotion.
+
+## A5. Mandatory distinctions
+
+The system must preserve the following non-equivalences:
+
+1. Similar signal shape ≠ same state.
+2. Similar state trajectory ≠ same event identity.
+3. Similar transition order ≠ same mechanism.
+4. Similar delay ≠ same causal path.
+5. Statistical change point ≠ semantic event boundary.
+6. Event boundary ≠ causal mechanism change.
+7. Repeated periodicity ≠ stable physical law.
+8. Cross-correlation ≠ feedback loop.
+9. Feedback loop candidate ≠ validated causal cycle.
+10. Latent-state estimate ≠ direct observation.
+11. Interpolated value ≠ measured value.
+12. Normalized time alignment ≠ equal physical time constants.
+13. Model-predicted transition ≠ observed transition.
+14. Recurrence in one environment ≠ invariance across environments.
+15. A descriptive dynamic pattern ≠ causal explanation.
+
+## A6. Invariants
+
+1. Every signature feature has source provenance and method version.
+2. Every comparison preserves original time axes.
+3. No temporal alignment may erase known clock, latency or sampling uncertainty.
+4. No owner-specific evidence status may be upgraded by composition.
+5. Missingness remains explicit.
+6. Alternative segmentations and alignments remain addressable.
+7. A single aggregate similarity score cannot replace feature-level evidence.
+8. Dynamic-pattern candidates are not causal models.
+9. Causal mechanism claims require the responsible causal owners.
+10. No automatic persistent model update is authorized.
+11. Identical inputs, versions, policies and deterministic settings yield identical signatures.
+12. Resource exhaustion produces an explicit incomplete status.
+
+## A7. Error conditions
+
+- `AL135_25_SOURCE_EPISODE_IDENTITY_MISSING`
+- `AL135_25_TIME_BASIS_INCOMPATIBLE`
+- `AL135_25_TEMPORAL_RESOLUTION_INSUFFICIENT`
+- `AL135_25_SAMPLING_POLICY_UNKNOWN`
+- `AL135_25_CLOCK_ALIGNMENT_UNRESOLVED`
+- `AL135_25_LATENT_STATE_STATUS_LOST`
+- `AL135_25_OBSERVATION_INFERENCE_COLLAPSED`
+- `AL135_25_SEGMENTATION_ALTERNATIVES_DROPPED`
+- `AL135_25_SCALE_NORMALIZATION_UNJUSTIFIED`
+- `AL135_25_CAUSAL_STATUS_UPGRADED`
+- `AL135_25_SIMILARITY_SCORE_OVERCLAIM`
+- `AL135_25_CONTEXT_SCOPE_MISSING`
+- `AL135_25_PROVENANCE_INCOMPLETE`
+- `AL135_25_RESOURCE_BUDGET_EXHAUSTED`
+- `AL135_25_UNAUTHORIZED_MODEL_PROMOTION`
+
+## A8. Acceptance scenarios
+
+1. Two episodes have similar signal shapes but different transition order; the signature comparison rejects a full dynamic match.
+2. Two episodes share transition order but have different dwell times; the difference is preserved rather than normalized away.
+3. Two channels have different sampling rates; comparison uses AL-166 constraints.
+4. A missing interval could contain an unobserved transition; the signature retains an unknown interval.
+5. A latent state is only partially observable; its uncertainty remains attached.
+6. An online change point is present but no semantic event boundary is established; the two statuses remain separate.
+7. A semantic event boundary occurs without a large statistical shift; AL-150's segmentation hypothesis remains available.
+8. A feedback loop candidate has uncertain delay; AL-212 remains the validation owner.
+9. Similar oscillations occur in two systems with different physical mechanisms; no mechanism identity is claimed.
+10. Temporal normalization makes two trajectories appear similar but erases a physically meaningful time constant; the comparison flags the policy.
+11. A coarse time scale hides a fast transition visible at a finer scale; both representations are retained.
+12. Two different alignments are plausible; both candidates are preserved.
+13. One signature contains model-predicted values and the other measured values; they are not silently treated as equivalent.
+14. A repeated pattern occurs in one context only; the candidate's validity scope is limited.
+15. A candidate is supported descriptively but has no causal validation; it remains DESCRIPTIVE_PATTERN_ONLY.
+16. A candidate requires causal loop validation; a request is routed to AL-212.
+17. A candidate depends on latent-state reconstruction; a request is routed to AL-164.
+18. An episode lacks provenance; it is excluded from confirmatory comparison.
+19. A resource budget expires during alignment; the report is INCOMPLETE with a stopping reason.
+20. Deterministic replay under identical source versions and policies reproduces identical signatures and candidate records.
+
+## A9. Resource constraints
+
+1. Feature extraction must be incremental where the source algorithms expose streaming records.
+2. Preserve compact interval and event representations; do not materialize every possible time alignment.
+3. Use bounded candidate alignment and explicit pruning policies.
+4. Expensive elastic alignment is optional and must be justified by the task.
+5. Use deterministic tie-breaking.
+6. Cache keys include source versions, time-basis profile, feature definitions, normalization policy and alignment policy.
+7. Recompute only affected signatures when a source episode or feature definition changes.
+8. No GPU or neural model is required by this contract.
+
+## A10. Scientific foundations and evidence limits
+
+1. Aminikhanghahi, S. & Cook, D. J. (2017). *A Survey of Methods for Time Series Change Point Detection*. Knowledge and Information Systems, 51, 339–367. DOI: https://doi.org/10.1007/s10115-016-0987-z. The review describes change points as abrupt changes in time-series properties and surveys distinct supervised and unsupervised methods. It supports treating change detection as a specialized input, not a complete semantic or causal interpretation.
+2. Truong, C., Oudre, L. & Vayatis, N. (2020). *Selective review of offline change point detection methods*. Signal Processing, 167, 107299. DOI: https://doi.org/10.1016/j.sigpro.2019.107299. It organizes segmentation procedures by cost function, search method and constraints on the number of changes, reinforcing the need to keep method assumptions and objective functions explicit.
+3. Pillonetto, G., Chen, T. & Ljung, L. (2026). *A unified view of system identification in the learning era*. Nature Reviews Electrical Engineering. DOI: https://doi.org/10.1038/s44287-026-00345-z. The review emphasizes finite/noisy data, model complexity versus predictive ability, uncertainty and error accumulation in dynamical system identification. It motivates explicit model uncertainty and validation, not any specific IThink procedure.
+4. Overlöper, Coelho & Niggemann (2026). *Unsupervised state-learning for multivariate time series data: a survey and practical guidelines*. Artificial Intelligence Review. DOI: https://doi.org/10.1007/s10462-026-11704-5. The survey distinguishes probabilistic models, clustering/segmentation and representation learning, and highlights missingness, irregular sampling, non-stationarity, uncertainty and temporal leakage as practical concerns.
+5. Zhou et al. (2025). *A survey of change point detection in dynamic graphs*. IEEE Transactions on Knowledge and Data Engineering, 37(3), 1030–1048. DOI: https://doi.org/10.1109/TKDE.2024.3523857. The review distinguishes changes in graph snapshots from time-series dynamics on graph entities, motivating separate representation of changing relations and changing variable trajectories.
+
+These works do not establish that the proposed signature representation is cognitively equivalent to human dynamic reasoning, nor do they validate AL135-25. They provide research foundations and engineering constraints for an independently testable design.
+
+**Maturity:** L1. AL135-25 is specified but not implemented, executed or independently validated. Existing AL135-09/10/20/22 and the specialized temporal/causal owners retain their responsibilities.
