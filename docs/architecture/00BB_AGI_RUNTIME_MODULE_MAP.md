@@ -2640,7 +2640,7 @@ All recipes 97–100 remain L1; EXP-97–100 are planned, not executed. Runtime 
 
 **Ключевые ограничения:** hazard — prior о длительности сегмента и должен быть обоснован; likelihood имеет явные within-segment assumptions; Gaussian reference model не является robust heavy-tailed или multivariate detector; posterior probability не равна p-value/FDR guarantee; change point ≠ causal change ≠ semantic event boundary; run-length pruning требует учёта отброшенной posterior mass; unpruned reference имеет O(T²) total cost and O(T) state.
 
-**Зрелость:** L1 specification + C++20 reference implementation. 60 инвариантов, 35 запланированных экспериментов, 10 встроенных проверок. Локальная строгая компиляция и 10/10 проверок пройдены; GitHub Actions для нового commit проверяется отдельно. Multivariate/robust implementation, production integration, independent replication и реальная калибровка не заявлены.
+**Зрелость:** L1 specification + C++20 reference implementation. 62 процедурных шага, 60 инвариантов, 35 запланированных экспериментов, 10 встроенных проверок. Локальная строгая компиляция и 10/10 внутренних проверок пройдены. GitHub Actions run #1060 собрал AL-176 и выполнил её как четвёртую CTest-цель; все 4/4 CTest targets прошли. Run #1066 после обновления документации также завершился success. Multivariate/robust implementation, production integration, independent replication и реальная калибровка не заявлены.
 
 **Полный протокол:** [00AR-04_AL-AR04-176_BAYESIAN_ONLINE_CHANGE_POINT_DETECTION_RUN_LENGTH_POSTERIOR_AND_REGIME_CHANGE_MONITORING.md](00AR-04_AL-AR04-176_BAYESIAN_ONLINE_CHANGE_POINT_DETECTION_RUN_LENGTH_POSTERIOR_AND_REGIME_CHANGE_MONITORING.md).
 
