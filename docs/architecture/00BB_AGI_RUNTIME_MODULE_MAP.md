@@ -1254,3 +1254,30 @@ All recipes 97–100 remain L1; EXP-97–100 are planned, not executed. Runtime 
 **CI:** GitHub Actions run 767 для commit `f5e98b7` прошёл structural validation, CMake configure/build и CTest: [run 767](https://github.com/creator-m1r/IThink/actions/runs/49726484309).
 
 **Зрелость:** executable reference fixture for one synthetic scenario. AL-129 specification remains L1; production runtime integration and independent physical validation are not claimed.
+
+
+---
+
+## 47. Исполняемая fixture AL-129: конкурирующие механизмы и различающие вмешательства
+
+**Тестовый target:** `al129_hypothesis_discrimination` в `cpp/experiments/al129_hypothesis_discrimination/`.
+
+**Поток:** `CandidateHypothesisSet → CandidateActionSet → PredictedOutcomeMatrix → DiscriminatingAction → RegisteredObservation → ResidualProfile → CompatibleHypothesisSet → NextActionOrModelDiscrepancy`.
+
+**Реализованные элементы:**
+- конечный реестр пяти заданных гипотез: отсутствие сопротивления, вязкое сопротивление, постоянное смещение силы, ошибка массы, смещение датчика;
+- отдельные реализации предсказателя и синтетического тестового процесса;
+- сравнение профилей ошибок по последовательности воздействий;
+- сохранение неоднозначности, если первое наблюдение совместимо с несколькими гипотезами;
+- выбор действия по среднему попарному расхождению прогнозов среди доступных действий;
+- отказ, если ни одно действие не даёт ненулевого попарного расхождения;
+- проверка соответствия ID действия и наблюдения и допустимого источника;
+- шесть детерминированных проверок, CMake/CTest target.
+
+**Граница метода:** среднее попарное расхождение — простая эвристика, а не универсальная оптимизация эксперимента. Не учитываются шум, вероятности, цена, безопасность, стоимость времени, неравная важность гипотез и многомерные наблюдения. Конечный набор задан вручную; истинная гипотеза заранее присутствует. Если ни одна гипотеза не подходит, будущая версия должна возвращать MODEL_SET_INADEQUATE / MODEL_DISCREPANCY, а не выбирать наименее плохую как истинную.
+
+**Связанные алгоритмы:** AL-37, AL-40, AL-43–48, AL-57, AL-58, AL-85/86/128/129. Fixture соединяет их на одном synthetic case, но не заменяет их отдельные обязанности.
+
+**Протокол:** [21_AL129_COMPETING_HYPOTHESES_AND_DISCRIMINATING_INTERVENTIONS.md](../experiments/21_AL129_COMPETING_HYPOTHESES_AND_DISCRIMINATING_INTERVENTIONS.md).
+
+**Зрелость:** C++20 reference fixture for a finite synthetic hypothesis set; спецификации остаются L1. Физическая проверка, независимое воспроизведение и production runtime integration не заявляются.
