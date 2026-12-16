@@ -854,3 +854,17 @@
 **Связь:** AL-149 добавляет временные оси, интервальные ограничения, частичный причинный порядок, bitemporal assertions, lifecycle/identity transitions, альтернативные реконструкции и воспроизводимый temporal replay. Связанные документы: AL-130, AL-131, AL-137, AL-140, AL-142, AL-143, AL-144, AL-145, AL-146, AL-147, AL-148.
 
 **Ограничения:** временная близость не доказывает причинность; частичный порядок не упорядочивает все пары событий; clock synchronization ограничена; identity criteria зависят от домена; неполная регистрация не позволяет делать закрытомировые выводы; результаты новых event-centric memory исследований требуют независимого воспроизведения. AL-149 остаётся L1 до реализации, benchmark и независимой проверки.
+
+
+## 45. Предиктивная сегментация событий и эпизодическая модель (AL-AR04-150)
+
+- Zacks, J. M. & Swallow, K. M. (2007). *Event Segmentation*. Current Directions in Psychological Science, 16(2), 80–84. DOI: https://doi.org/10.1111/j.1467-8721.2007.00480.x. Event segmentation как часть восприятия и её связь с памятью и обучением.
+- Kurby, C. A. & Zacks, J. M. (2008). *Segmentation in the perception and memory of events*. Trends in Cognitive Sciences, 12(2), 72–79. DOI: https://doi.org/10.1016/j.tics.2007.11.004. Иерархическая сегментация на нескольких временных масштабах.
+- Radvansky, G. A. & Zacks, J. M. (2017). *Event Boundaries in Memory and Cognition*. Current Opinion in Behavioral Sciences, 17, 133–140. DOI: https://doi.org/10.1016/j.cobeha.2017.08.006. Event boundaries, рабочая и долговременная память, обновление event models.
+- Zacks, J. M., Speer, N. K., Swallow, K. M., Braver, T. S. & Reynolds, J. R. (2007). *Event perception: A mind-brain perspective*. Psychological Bulletin, 133(2), 273–293. DOI: https://doi.org/10.1037/0033-2909.133.2.273. Теоретический и нейрокогнитивный обзор event perception; не устанавливает прямое соответствие между мозгом и программными модулями.
+- Tan, X. et al. (2026). *MemoTime: Memory-Augmented Temporal Knowledge Graph Enhanced Large Language Model Reasoning*. Proceedings of The Web Conference 2026, 4220–4231. DOI: https://doi.org/10.1145/3774904.3792581. Временное извлечение и reasoning на temporal knowledge graph; результаты ограничены опубликованными benchmark.
+- Kenneweg, S. et al. (2026). *TRAVELER: A Benchmark for Evaluating Temporal Reasoning Across Vague, Implicit and Explicit References*. SN Computer Science. https://link.springer.com/article/10.1007/s42979-026-04973-y. Benchmark для явных, неявных и расплывчатых временных ссылок.
+
+**Связь:** AL-150 использует AL149-08 как входной детектор границ и развивает контекстную оценку границы, иерархическую сегментацию, EventModel transition, context carryover, episode assembly, reconstruction, episodic indexing и evaluation. Связанные документы: AL-130, AL-131, AL-141–149.
+
+**Ограничения:** границы событий зависят от масштаба и задачи; prediction error не доказывает смену события; event segmentation не является прямой копией нейронного механизма; benchmark не доказывает AGI; AL-150 остаётся L1 до реализации, независимого oracle и проверки на данных нескольких доменов.
