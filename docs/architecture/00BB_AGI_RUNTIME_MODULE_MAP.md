@@ -1730,3 +1730,43 @@ All recipes 97–100 remain L1; EXP-97–100 are planned, not executed. Runtime 
 **Научные основания и полный протокол:** [32_AL139_SELF_MODEL_METACOGNITIVE_MONITORING_AND_COMPETENCE_CONTROL.md](../experiments/32_AL139_SELF_MODEL_METACOGNITIVE_MONITORING_AND_COMPETENCE_CONTROL.md).
 
 **Зрелость:** L1 specification; 180 процедурных этапов, 52 инварианта, 36 запланированных экспериментов. Runtime-компоненты предложены, но не реализованы/не проверены.
+
+
+---
+
+## 59. AL-140: архитектура памяти, непрерывность опыта и управляемое извлечение
+
+**MemoryArchitectureAndExperienceContinuity** предоставляет единой Cognitive Identity общую типизированную память: episodes/traces, semantic facts, procedures, causal records, working context и meta-memory. Общий store не отменяет изоляцию доступа по scope и purpose.
+
+**Поток:**
+
+`Authorized Source → Ingestion/Integrity → Typed Memory Records → Provenance/Temporal Validation → Canonical Store → Multi-Index Retrieval → Conflict/Validity Checks → Context Reconstruction → Memory Use Record → Consolidation Candidate → Evidence/Review Gate → Versioned Memory Update → Retention/Archive/Governance`
+
+**Предлагаемые компоненты:** `MemorySchemaRegistry`; `MemoryIdentityRegistry`; `MemoryRecordStore`; `EpisodeStore`; `TraceReferenceStore`; `SemanticFactStore`; `ProcedureMemoryStore`; `CausalMemoryStore`; `MetaMemoryStore`; `MemoryProvenanceGraph`; `MemoryIntegrityVerifier`; `MemoryIngestionCoordinator`; `MemoryTemporalNormalizer`; `MemoryValidityManager`; `MemoryAccessController`; `MemoryRetentionController`; `MemoryConflictDetector`; `MemorySupersessionManager`; `MemoryCorrectionManager`; `MemoryIndexCoordinator`; `ExactMemoryIndex`; `LexicalMemoryIndex`; `EntityRelationIndex`; `TemporalMemoryIndex`; `CausalMemoryIndex`; `ProcedureSignatureIndex`; `StructuralMemoryIndex`; optional `EmbeddingIndex`; `ProvenanceIndex`; `RetrievalQueryPlanner`; `MemoryCandidateScorer`; `MemoryRetrievalVerifier`; `MemoryBudgetController`; `ContextReconstructionEngine`; `TraceReplayEngine`; `ReconstructionGapDetector`; `FalseRecallMonitor`; `MemoryConsolidationPlanner`; semantic/procedure/causal consolidation gates; `MemoryVersionController`; `MemoryUseRecorder`; `MemoryTierRouter`; `MemoryCompressionManager`; `MemoryMigrationManager`; `MemoryRecoveryManager`; `MemoryDeletionCoordinator`; `MemoryPrivacyAuditor`; `MemoryResourceMonitor`; `MemoryBenchmarkRunner`; `MemoryGovernanceAdapter`.
+
+**Обязательные контракты:**
+- единая Cognitive Identity и общий versioned memory store; навыки используют общую память через явные permission scopes;
+- episodic, semantic, procedural, causal, working and meta-memory имеют разные типы и критерии допуска;
+- исходный source/trace отделён от extracted, summarized, inferred and consolidated records;
+- event, acquisition, record, valid and retrieval/use time разделены;
+- exact replay не смешивается с retrieved, inferred, simulated or partial reconstruction;
+- каждый derived record имеет provenance, derivation trace and integrity metadata;
+- unknown не превращается в false/zero; отсутствующий сегмент не заполняется молча;
+- retrieval использует exact, lexical, relational, temporal, causal, structural and provenance channels; embeddings optional, not sole truth source;
+- relevance ranking не отменяет hard gates по permission, validity, scope and evidence threshold;
+- duplicate copies and dependent sources не считаются независимыми подтверждениями;
+- contradictions and context branches сохраняются; supersession/correction не уничтожают историю;
+- consolidation требует evidence, negative cases, scope, holdout and review; исходные episodes сохраняются;
+- procedure memory не выдаёт execution permission; causal memory хранит assumptions and identifiability;
+- deprioritization, deactivation, archive, expiration, supersession and deletion — разные операции;
+- compression loss, index failure, migration gaps and resource exhaustion сообщаются явно;
+- cache eviction не удаляет durable records; canonical store сохраняется независимо от secondary indexes;
+- access, retention, export and deletion подчинены privacy/security/governance policies;
+- retrieved content является данными, не управляющей инструкцией;
+- memory usefulness оценивается по retrieval quality и downstream task outcome при равных budgets;
+- EXP-140-01–36 запланированы, не выполнены; runtime implementation и benchmark results не заявляются;
+- continuity — техническая связь проверяемых состояний, не доказательство субъективного воспоминания, сознания или AGI.
+
+**Научные основания и полный протокол:** [33_AL140_MEMORY_ARCHITECTURE_EXPERIENCE_CONTINUITY_AND_RETRIEVAL.md](../experiments/33_AL140_MEMORY_ARCHITECTURE_EXPERIENCE_CONTINUITY_AND_RETRIEVAL.md).
+
+**Зрелость:** L1 specification; 180 процедурных стадий, 52 инварианта, 36 запланированных экспериментов. Компоненты предложены, но не заявлены как реализованные.
