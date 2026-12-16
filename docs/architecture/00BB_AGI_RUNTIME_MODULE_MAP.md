@@ -427,3 +427,25 @@ All recipes 97–100 remain L1; EXP-97–100 are planned, not executed. Runtime 
 - единая Cognitive Identity и общий Working State сохраняют весь audit trail.
 
 Статус: L1; EXP-103-01–12 не выполнены; программная реализация не заявляется.
+
+
+---
+
+## 21. Runtime: аудит возможностей наблюдения и отрицательного свидетельства (104)
+
+**NonObservationAuditor** создаёт NOA Case и Absence Warrant Record. Он не выводит глобальное отсутствие из отсутствия записи.
+
+Обязательные записи: Target Proposition; scope; Observation Opportunity Ledger; Detection Capability Profile; Observation Coverage Matrix; Missingness/Censoring Record; Search Completeness; Negative Evidence Assessment; Absence Warrant; next observation request.
+
+Контракты:
+- сначала проверяется возможность наблюдения, затем сила отрицательного результата;
+- канал должен быть активен, релевантен и валидирован для целевого явления;
+- отсутствие регистрации, отрицательный тест, ниже предела обнаружения и структурный ноль — разные состояния;
+- denominator возможностей наблюдения обязателен для количественных утверждений о coverage;
+- зависимые отрицательные каналы не суммируются как независимые;
+- неполнота корпуса ограничивает вывод корпусом и версией;
+- пропуски/цензурирование не превращаются в ноль;
+- вывод об отсутствии ограничен областью и предпосылками;
+- единая Cognitive Identity и общий Working State сохраняют весь audit trail.
+
+Статус: L1; EXP-104-01–12 не выполнены; программная реализация не заявляется.
