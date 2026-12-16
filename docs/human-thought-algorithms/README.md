@@ -7,7 +7,7 @@
 
 [15 Cycle](15_UNIFIED_COGNITIVE_CYCLE.md) · [00BB Runtime](../architecture/00BB_AGI_RUNTIME_MODULE_MAP.md) · [00BA Theory](../architecture/00BA_FUNCTIONAL_UNIFIED_BRAIN_ALGORITHMS.md)
 
-## Рецепты единого мозга (07–113)
+## Рецепты единого мозга (07–114)
 
 | # | Файл | Зерно |
 |---|------|-------|
@@ -109,6 +109,7 @@
 | 111 | [Наблюдаемость когнитивного процесса и аудит собственного мышления](111_METACOGNITIVE_PROCESS_OBSERVABILITY_AND_SELF_AUDIT.md) | Process trace / metacognitive monitoring / coverage / deviation diagnosis / governed correction |
 | 112 | [Самомодель системы, реестр возможностей и границы собственной компетенции](112_SELF_MODEL_CAPABILITY_REGISTRY_AND_SYSTEM_BOUNDARIES.md) | System self-model / capability claims / competence boundaries / resource and authority envelopes / revalidation |
 | 113 | [Иерархическая атрибуция авторства и сопоставление результата с целью](113_HIERARCHICAL_AGENCY_AND_GOAL_FEEDBACK_ATTRIBUTION.md) | Hierarchical agency / goal-feedback vs prediction / causal contribution / control envelope |
+| 114 | [Сохранение намерений, проспективная память и управление деятельностью во времени](114_PERSISTENT_INTENTION_AND_TEMPORAL_ACTIVITY_CONTROL.md) | Prospective memory / intention retention / event-time triggers / task switching / resumption / cancellation |
 
 ## Базовый контур
 
