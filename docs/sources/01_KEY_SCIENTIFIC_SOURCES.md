@@ -612,3 +612,18 @@
 **Связь:** AL-AR04-140 объединяет геометрию AL-AR04-139, математику AL-AR04-138, научное открытие AL-AR04-137, причинное моделирование AL-AR04-135 и физическое моделирование AL-AR04-136. Спецификация определяет архитектуру кандидатов моделей, проверок и экспериментов, а не утверждает готовую реализацию.
 
 **Ограничения:** идентификация зависит от структуры модели, возбуждения, наблюдаемости и качества данных; физически информированное обучение не гарантирует жёсткого соблюдения закона; численная сходимость не доказывает адекватность модели; цифровой двойник требует связи с конкретным активом и актуальными данными; прогноз за областью проверки остаётся экстраполяцией.
+
+
+## 36. Управление, планирование действий и обратная связь (AL-AR04-141)
+
+- Åström, K. J. & Murray, R. M. *Feedback Systems: An Introduction for Scientists and Engineers*, 2nd ed. Princeton University Press, 2021. https://fbsbook.org/ и https://press.princeton.edu/books/hardcover/9780691193984/feedback-systems. Обратная связь, state-space, устойчивость, Lyapunov, наблюдаемость, оценивание, PID и робастность. Теория не доказывает свойства конкретной реализации.
+- Rawlings, J. B., Mayne, D. Q. & Diehl, M. *Model Predictive Control: Theory, Computation, and Design*, 2nd ed. https://sites.chemengr.ucsb.edu/~jbraw/mpc/index.html. MPC, ограничения, численная оптимизация, оценивание состояния и варианты stochastic/economic MPC; решение оптимизатора не является автоматической гарантией безопасности.
+- Mayne, D. Q., Rawlings, J. B., Rao, C. V. & Scokaert, P. O. M. (2000). *Constrained model predictive control: Stability and optimality*. Automatica 36(6), 789–814. https://doi.org/10.1016/S0005-1098(99)00214-9. Условия устойчивости и оптимальности constrained MPC.
+- Littman, M. L. (2009). *A tutorial on partially observable Markov decision processes*. Journal of Mathematical Psychology 53(3), 119–125. https://doi.org/10.1016/j.jmp.2009.01.005. Частичная наблюдаемость, belief states и планирование.
+- Kaelbling, L. P., Littman, M. L. & Cassandra, A. R. (1998). *Planning and acting in partially observable stochastic domains*. Artificial Intelligence 101(1–2), 99–134. https://doi.org/10.1016/S0004-3702(98)00023-X. Планирование при частичной наблюдаемости и вычислительные ограничения.
+- Ames, A. D. et al. (2019). *Control Barrier Functions: Theory and Applications*. European Control Conference. https://arxiv.org/abs/1903.11199. Barrier functions и safety filtering; гарантии зависят от предпосылок модели и теорем.
+- Khalil, H. K. *Nonlinear Systems*, 3rd ed. Prentice Hall, 2002. Анализ нелинейных систем и устойчивости; применение требует корректной математической модели.
+- NIST. *Engineering Statistics Handbook — Process Modeling and Control*. https://www.itl.nist.gov/div898/handbook/pmc/pmc.htm. Статистические методы анализа процессов и управления качеством.
+- ROS 2 Control documentation. https://control.ros.org/. Практические интерфейсы контроллеров, hardware components и lifecycle; документация не является сертификацией установки.
+
+**Связь:** AL-AR04-141 использует динамические модели AL-AR04-140 и связывает их с планированием, контроллерами, обратной связью, авторизацией, диагностикой и верификацией результата. Спецификация L1 не заявляет реализацию или безопасность произвольного объекта.
