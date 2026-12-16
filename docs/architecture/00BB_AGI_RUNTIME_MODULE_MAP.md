@@ -1770,3 +1770,40 @@ All recipes 97–100 remain L1; EXP-97–100 are planned, not executed. Runtime 
 **Научные основания и полный протокол:** [33_AL140_MEMORY_ARCHITECTURE_EXPERIENCE_CONTINUITY_AND_RETRIEVAL.md](../experiments/33_AL140_MEMORY_ARCHITECTURE_EXPERIENCE_CONTINUITY_AND_RETRIEVAL.md).
 
 **Зрелость:** L1 specification; 180 процедурных стадий, 52 инварианта, 36 запланированных экспериментов. Компоненты предложены, но не заявлены как реализованные.
+
+
+---
+
+## 60. AL-141: внимание, рабочая память и управление ограниченной вычислительной ёмкостью
+
+**AttentionAndWorkingMemoryResourceController** управляет выбором следующего вычисления и распределением ограниченных ресурсов единой Cognitive Identity. Он принимает сигналы, задачи, воспоминания, конфликты, дедлайны и обязательства; проверяет hard gates; оценивает ценность, срочность, риск пропуска, зависимости и стоимость; выбирает focus; формирует bounded WorkingMemoryFrame; планирует allocation; сохраняет checkpoints and prospective intentions.
+
+**Поток:**
+
+`Signals/Tasks/Memories/Intentions → Candidate Registry → Provenance/Validity → Permission/Safety Hard Gates → Goal/Deadline/Risk/Value/Cost Analysis → Fair Queue → Resource Feasibility → Focus Selection → WorkingMemory Admission/Eviction → Checkpoint/Preemption/Resume → Scheduler → Outcome/Interference/Starvation Monitoring → Attention Audit → AL-140 Episode`
+
+**Предлагаемые компоненты:** `AttentionCandidateRegistry`; `AttentionSignalIngestor`; `GoalContextProvider`; `GoalDependencyAnalyzer`; `AttentionHardGate`; `SafetyPriorityGate`; `PermissionPriorityGate`; `DeadlineEvaluator`; `UrgencyEstimator`; `OmissionRiskEstimator`; `ExpectedValueEstimator`; `InformationGainEstimator`; `ResourceCostEstimator`; `ContextSwitchCostEstimator`; `AttentionScoreDecomposer`; `AttentionPolicyRegistry`; `AttentionQueueManager`; `ProtectedEventQueue`; `AttentionFairnessController`; `StarvationDetector`; `ThrashingDetector`; `HysteresisController`; `FocusStateManager`; `FocusTransitionPlanner`; `FocusCheckpointManager`; `FocusResumeVerifier`; `WorkingMemoryFrameStore`; `WorkingMemoryAdmissionController`; `WorkingMemoryRetentionController`; `WorkingMemoryEvictionPlanner`; `WorkingMemoryCompressionAuditor`; `WorkingMemoryOverflowManager`; `ProspectiveIntentionRegistry`; `IntentionTriggerMonitor`; `IntentionCompletionVerifier`; `InterferenceDetector`; `ContextContaminationGuard`; `AttentionDebtLedger`; `MetareasoningPlanner`; `AttentionBudgetManager`; `ResourceTelemetryAdapter`; `ResourceForecastEngine`; `CPUAllocationAdapter`; `RAMBudgetController`; `IOAllocationAdapter`; `NetworkBudgetController`; `AcceleratorAvailabilityAdapter`; `EnergyBudgetEstimator`; `ContextTokenBudgetController`; `SchedulerAdapter`; `PreemptionController`; `SafePauseController`; `AttentionFeedbackRecorder`; `AttentionCalibrationMonitor`; `AttentionBenchmarkRunner`; `AttentionGovernanceAdapter`.
+
+**Обязательные контракты:**
+- единая Cognitive Identity and GoalStack; attention не создаёт независимых субъектов;
+- salience, relevance, urgency, evidence, risk and priority — разные признаки;
+- permission, safety, validity and evidence hard gates выполняются до ranking;
+- priority score decomposed, versioned and auditable; unknown не превращается в zero;
+- protected events and pending intentions не вытесняются обычным ranking;
+- WorkingMemory ограничена явным byte/token/resource budget и не является Long-Term Memory;
+- eviction сохраняет locator/checkpoint or explicit loss status; cache eviction не удаляет durable record;
+- preemption учитывает safe interruption, side effects, checkpoint and resume verification;
+- prospective intention имеет trigger, deadline and completion evidence; reminder не означает completion;
+- starvation, thrashing, interference, overflow and attention debt обнаруживаются и регистрируются;
+- hysteresis снижает oscillation, но не блокирует критические прерывания;
+- scheduler учитывает CPU/RAM/I/O/network/accelerator/time/context budgets и safety reserve;
+- resource exhaustion приводит к explicit degraded/partial/abstain/safe-pause status;
+- изменение вычислительного пути не меняет семантический контракт и не пропускает обязательные проверки;
+- score и throughput не подменяют task outcome, fairness or safety;
+- внимание получает обратную связь от AL-139/AL-140; события и результаты записываются в общий журнал;
+- EXP-141-01–40 запланированы, не выполнены; runtime implementation и экспериментальная валидация не заявляются;
+- функциональная модель внимания не доказывает субъективное переживание, сознание или AGI.
+
+**Научные основания и полный протокол:** [34_AL141_ATTENTION_WORKING_MEMORY_AND_COMPUTATIONAL_BUDGET_CONTROL.md](../experiments/34_AL141_ATTENTION_WORKING_MEMORY_AND_COMPUTATIONAL_BUDGET_CONTROL.md).
+
+**Зрелость:** L1 specification; 190 процедурных стадий, 56 инвариантов, 40 запланированных экспериментов. Компоненты предложены, но не заявлены как реализованные.
