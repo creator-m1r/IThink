@@ -528,3 +528,17 @@
 - Kobayashi, N. et al. (2025). *Towards neural-network-guided program synthesis and verification*. Formal Methods in System Design 67, 222–254. https://doi.org/10.1007/s10703-024-00468-9 . Синтез и проверка программ/инвариантов.
 
 **Правила переноса:** трассы не доказывают универсальность; holdout отделяется до синтеза; сохраняются альтернативные программы и контрпримеры; новый алгоритм не допускается автоматически; AL-AR04 ID назначается только после catalog gate. EXP-72-01–12 не выполнялись.
+
+
+## 48. Обнаружение функциональных пробелов и проверка композиции алгоритмов
+Рецепты: 73–76.
+
+- Kramer, S. et al. (2026). *Automated Scientific Discovery: From Equation Discovery to Autonomous Discovery Systems*. Machine Learning 115, article 109. https://doi.org/10.1007/s10994-025-06955-2. Обзор перехода от открытия закономерностей к замкнутым циклам научного поиска и интерпретируемости.
+- *Unifying AI-assisted scientific discovery around exploration, hypothesis generation, and testing* (Patterns, 2026). https://pmc.ncbi.nlm.nih.gov/articles/PMC13674306/. Процессный обзор показывает, что этапы retrieval/knowledge assembly и генерации идей развиваются быстрее, чем переход от гипотезы к исполнимой проверке, обратная связь и воспроизводимость.
+- Guitton, F. et al. (2024). *Honest Computing: achieving demonstrable data lineage and provenance for driving data and process-sensitive policies*. Data & Policy. https://doi.org/10.1017/dap.2024.54. Происхождение данных и аудируемость процессов.
+- Gregori, L. et al. (2025). *An LLM-guided platform for multi-granular collection and management of data provenance*. Journal of Big Data 12, 187. https://doi.org/10.1186/s40537-025-01209-3. Многоуровневый сбор и запрос происхождения преобразований данных.
+- *Semi-automated data provenance tracking for transparent data production and linkage to enhance auditing and quality assurance in Trusted Research Environments* (2025). https://pmc.ncbi.nlm.nih.gov/articles/PMC11931605/. Пример provenance для контроля качества и аудита связки данных.
+- *A multi-agent system for automating scientific discovery* (2026). Nature 655, 497–505. https://www.nature.com/articles/s41586-026-10652-y. Пример итеративной гипотезы, эксперимента, анализа и пересмотра в конкретной области; не свидетельство универсальной автономии.
+- *An open agentic AI co-scientist for clinical and biomedical discovery* (2026). Nature Medicine. https://www.nature.com/articles/s41591-026-04808-6. Пример прозрачного, отслеживаемого workflow в ограниченных biomedical кейсах.
+
+**Перенос в IThink:** 73 обнаруживает доказуемый разрыв, 74 проверяет контракты перехода, 75 сохраняет происхождение и регистрирует информационные потери, 76 выбирает контролируемый способ исправления и проверяет регрессию. Эти документы — инженерные спецификации; они не являются экспериментальным доказательством полноты каталога. EXP-73–76 не выполнялись.
