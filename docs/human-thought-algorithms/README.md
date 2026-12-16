@@ -7,7 +7,7 @@
 
 [15 Cycle](15_UNIFIED_COGNITIVE_CYCLE.md) · [00BB Runtime](../architecture/00BB_AGI_RUNTIME_MODULE_MAP.md) · [00BA Theory](../architecture/00BA_FUNCTIONAL_UNIFIED_BRAIN_ALGORITHMS.md)
 
-## Рецепты единого мозга (07–80)
+## Рецепты единого мозга (07–84)
 
 | # | Файл | Зерно |
 |---|------|-------|
@@ -76,6 +76,10 @@
 | 78 | [Обнаружение циклов и непродуктивных действий](78_CYCLE_DETECTION_AND_UNPRODUCTIVE_ACTION_CONTROL.md) | Cycle signatures / livelock / safe retry |
 | 79 | [Распределение вычислительных ресурсов и продолжение](79_COMPUTATIONAL_RESOURCE_ALLOCATION_AND_CONTINUATION_POLICY.md) | VOC / budgets / safety reserve |
 | 80 | [Проверка завершения и достаточности результата](80_COMPLETION_VERIFICATION_AND_RESULT_SUFFICIENCY.md) | Completion contract / independent check / residual risks |
+| 81 | [Нормализация эпизода ошибки и атрибуция этапа возникновения](81_ERROR_EPISODE_NORMALIZATION_AND_STAGE_ATTRIBUTION.md) | Error episode / stage attribution / provenance |
+| 82 | [Извлечение проверяемого урока из серии эпизодов ошибок](82_VERIFIED_LESSON_EXTRACTION_FROM_ERROR_EPISODES.md) | Lesson candidate / dependence audit / counterexamples |
+| 83 | [Извлечение релевантного опыта ошибок и сопоставление случаев](83_PRIOR_ERROR_EXPERIENCE_RETRIEVAL_AND_CASE_MATCHING.md) | Case retrieval / mechanism match / anti-anchoring |
+| 84 | [Проверка границ обобщения урока и защита от регрессии](84_LESSON_GENERALIZATION_BOUNDARY_AND_REGRESSION_GUARD.md) | Applicability envelope / negative transfer / regression |
 
 ## Базовый контур
 
