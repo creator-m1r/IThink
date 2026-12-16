@@ -219,6 +219,16 @@ final class LineageGraph
     {
         $left = $this->ancestorReport($leftId);
         $right = $this->ancestorReport($rightId);
+        if ($leftId === $rightId && $left['status'] !== 'TARGET_NOT_FOUND') {
+            return [
+                'left' => $leftId,
+                'right' => $rightId,
+                'status' => 'IDENTICAL_TARGET',
+                'commonAncestors' => [$leftId],
+                'leftLineageStatus' => $left['status'],
+                'rightLineageStatus' => $right['status'],
+            ];
+        }
         if ($left['status'] === 'TARGET_NOT_FOUND' || $right['status'] === 'TARGET_NOT_FOUND') {
             $status = 'TARGET_NOT_FOUND';
         } else {
@@ -305,16 +315,32 @@ final class LineageGraph
         ];
     }
 
+    /** Recursively normalize associative keys while preserving list order. */
+    private static function canonicalizeValue(mixed $value): mixed
+    {
+        if (!is_array($value)) {
+            return $value;
+        }
+        if (array_is_list($value)) {
+            return array_map([self::class, 'canonicalizeValue'], $value);
+        }
+        ksort($value, SORT_STRING);
+        foreach ($value as $key => $nested) {
+            $value[$key] = self::canonicalizeValue($nested);
+        }
+        return $value;
+    }
+
     /**
      * Canonical, deterministic graph export suitable for immutable storage.
-     * Node/edge order is normalized; graphHash excludes the graphHash field.
+     * Node/edge order and nested associative metadata are normalized.
      */
     public function toArray(): array
     {
         $nodes = array_values($this->nodes);
         usort($nodes, static fn (array $a, array $b): int => strcmp((string) $a['id'], (string) $b['id']));
         foreach ($nodes as &$node) {
-            ksort($node, SORT_STRING);
+            $node = self::canonicalizeValue($node);
         }
         unset($node);
 
@@ -352,15 +378,20 @@ final class LineageGraph
         $ids = array_merge([$targetId], $report['ancestors']);
         sort($ids, SORT_STRING);
         $records = [];
+        $included = array_fill_keys($ids, true);
         foreach ($ids as $id) {
-            $node = $this->nodes[$id];
-            $records[] = [
-                'id' => $id,
-                'kind' => $node['kind'],
-                'version' => $node['version'] ?? null,
-                'lineageComplete' => $node['lineageComplete'],
-            ];
+            $records[] = self::canonicalizeValue($this->nodes[$id]);
         }
-        return hash('sha256', json_encode($records, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR));
+        $edges = [];
+        foreach ($ids as $id) {
+            foreach ($this->outgoing[$id] as $edge) {
+                if (isset($included[$edge['to']])) {
+                    $edges[] = $edge;
+                }
+            }
+        }
+        usort($edges, static fn (array $a, array $b): int => [$a['from'], $a['to'], $a['type']] <=> [$b['from'], $b['to'], $b['type']]);
+        $payload = ['nodes' => $records, 'edges' => $edges];
+        return hash('sha256', json_encode($payload, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR));
     }
 }
