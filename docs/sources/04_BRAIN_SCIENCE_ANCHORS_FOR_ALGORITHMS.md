@@ -737,3 +737,16 @@
 - Литература по measurement data с пределами обнаружения: https://pmc.ncbi.nlm.nih.gov/articles/PMC1253661/ — цензурированные измерения нельзя автоматически приравнивать к нулю или обычным пропускам.
 
 **Граница переноса:** источники относятся к knowledge bases, OOD/OSR, визуальному распознаванию и измерительным данным; они обосновывают раздельное хранение non-observation, detection capability, missingness, censoring и bounded negative evidence. Они не доказывают полноту 104 и не подтверждают runtime IThink. EXP-104-01–12 не выполнены.
+
+
+## 59. Карта информационной достижимости и границ наблюдаемости (105)
+
+Научные якоря:
+- *Functional Observability, Structural Functional Observability, and Optimal Sensor Placement* (IEEE Transactions on Automatic Control, 2025). https://doi.org/10.1109/TAC.2024.3462558 — функциональная observability/detectability, структурная характеристика и sensor placement; задача минимального размещения в рассмотренных постановках NP-hard.
+- Cheng, R. et al. (2025). *Minimal Sensor Placement for Generic State and Unknown Input Observability*. IEEE Transactions on Control of Network Systems 12(2), 1427–1439. https://doi.org/10.1109/TCNS.2025.3525838 — структурная наблюдаемость состояния и неизвестных входов, ограничения и сложность sensor placement.
+- Yamada, K. et al. (2023). *Study on Efficient Sensor Node Selection for Observability Gramian Optimization*. IFAC-PapersOnLine 56(2). https://doi.org/10.1016/j.ifacol.2023.10.035 — сравнение SDP relaxation и greedy selection на линейных динамических системах.
+- Mansfield, D. M. & Montazeri, A. M. (2024). *A survey on autonomous environmental monitoring approaches: towards unifying active sensing and reinforcement learning*. Frontiers in Robotics and AI 11. https://doi.org/10.3389/frobt.2024.1336612 — обзор active sensing и автономного мониторинга.
+- *An evidential approach to SLAM, path planning, and active exploration* (Information Sciences, 2016). https://www.sciencedirect.com/science/article/pii/S0888613X16300044 — evidential maps, различение пропущенных и конфликтующих измерений, активное исследование.
+- Ghnatios, C. (2026). *Artificial Intelligence and Model Order Reduction for Optimal Sensor Placement: A Critical Review of Methods*. Sensors 26(22), 7309. https://doi.org/10.3390/s26227309 — task-conditioned sensor placement, влияние представления, шума, ограничений и независимой физической проверки.
+
+**Граница переноса:** источники относятся к теории управления, размещению датчиков, робототехнике и мониторингу среды. Они подтверждают необходимость различать observability, detectability, identifiability, физическое покрытие и практическую измеримость. Они не подтверждают универсальность алгоритма 105 и не доказывают runtime IThink. EXP-105-01–12 не выполнены.
