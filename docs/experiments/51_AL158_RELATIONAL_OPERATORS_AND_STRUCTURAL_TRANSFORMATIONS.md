@@ -799,6 +799,11 @@ Operator {
 93. SemanticDriftMonitor
 94. IncompleteSearchRecorder
 95. SafeExecutionPermissionGate
+96. EffectTraceValidator
+97. ResourceBoundProofChecker
+98. RewriteStrategyScheduler
+99. OperatorMigrationAuditor
+100. CandidateReplayVerifier
 
 ## 14. Архитектурные интерфейсы
 
