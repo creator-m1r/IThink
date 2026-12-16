@@ -7,7 +7,7 @@
 
 [15 Cycle](15_UNIFIED_COGNITIVE_CYCLE.md) · [00BB Runtime](../architecture/00BB_AGI_RUNTIME_MODULE_MAP.md) · [00BA Theory](../architecture/00BA_FUNCTIONAL_UNIFIED_BRAIN_ALGORITHMS.md)
 
-## Рецепты единого мозга (07–84)
+## Рецепты единого мозга (07–92)
 
 | # | Файл | Зерно |
 |---|------|-------|
@@ -84,6 +84,10 @@
 | 86 | [Разложение ошибки прогноза последствий и диагностика причин расхождения](86_CAUSAL_PREDICTION_ERROR_DECOMPOSITION_AND_DIAGNOSIS.md) | Residual decomposition / scenario deviation / competing causes |
 | 87 | [Оценка контрфактической модели и контроль идентифицируемости](87_COUNTERFACTUAL_MODEL_EVALUATION_AND_IDENTIFIABILITY_GATES.md) | Estimand / positivity / exchangeability / sensitivity |
 | 88 | [Ревизия причинной модели мира и контролируемый допуск изменений](88_CAUSAL_WORLD_MODEL_REVISION_AND_GOVERNED_ADMISSION.md) | Model delta / shadow evaluation / admission / rollback |
+| 89 | [Обнаружение кандидатов скрытых факторов по необъяснённым остаткам](89_LATENT_FACTOR_CANDIDATE_DISCOVERY_FROM_UNEXPLAINED_RESIDUALS.md) | Residual structure / latent factor candidates / alternative explanations |
+| 90 | [Множество совместимых причинных структур и частичная идентифицируемость](90_CAUSAL_STRUCTURE_EQUIVALENCE_AND_PARTIAL_IDENTIFICATION.md) | Latent confounding / selection / equivalence classes / partial identification |
+| 91 | [Выбор различающего наблюдения, измерения или вмешательства](91_DISCRIMINATING_OBSERVATION_AND_INTERVENTION_SELECTION.md) | Targeted experiment design / value of information / safety gates |
+| 92 | [Последовательное накопление свидетельств и контроль остановки](92_SEQUENTIAL_EVIDENCE_ACCUMULATION_AND_STOPPING_CONTROL.md) | Adaptive design / anytime-valid inference / stopping rules |
 
 ## Базовый контур
 
