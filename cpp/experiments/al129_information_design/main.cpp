@@ -646,9 +646,8 @@ RobustInformationScore evaluate_affine_reig(
     result.worst_case_prior.assign(reference_prior.size(), 0.0);
 
     if (ambiguity_radius_nats == 0.0) {
-        result.worst_case_prior.reserve(reference_prior.size());
-        for (const auto& item : reference_prior) {
-            result.worst_case_prior.push_back(item.probability);
+        for (std::size_t i = 0; i < reference_prior.size(); ++i) {
+            result.worst_case_prior[i] = reference_prior[i].probability;
         }
         result.affine_reig_nats = profile.reference_eig_nats;
         result.dual_temperature = std::numeric_limits<double>::infinity();
@@ -870,6 +869,8 @@ void test_zero_radius_reig_equals_nominal_eig() {
             "zero-radius REIG must equal reference-prior EIG");
     require(robust.regime == RobustSolutionRegime::ReferencePrior,
             "zero-radius REIG must preserve the reference prior regime");
+    require(robust.worst_case_prior.size() == prior.size(),
+            "zero-radius REIG changed the prior vector dimension");
     for (std::size_t i = 0; i < prior.size(); ++i) {
         require(std::abs(robust.worst_case_prior[i] - prior[i].probability) < 1e-12,
                 "zero-radius REIG changed the reference prior");
