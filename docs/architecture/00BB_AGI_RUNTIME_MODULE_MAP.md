@@ -1373,3 +1373,41 @@ All recipes 97–100 remain L1; EXP-97–100 are planned, not executed. Runtime 
 **Протокол:** [23_AL130_STRUCTURED_DISCREPANCY_DIAGNOSIS.md](../experiments/23_AL130_STRUCTURED_DISCREPANCY_DIAGNOSIS.md).
 
 **Зрелость:** L1 specification; 50 процедурных этапов, 26 инвариантов, 14 запланированных экспериментов. Runtime-компоненты предложены, но не реализованы/не проверены.
+
+
+
+---
+
+## 50. AL-131: синтез и фальсификация новых объясняющих гипотез
+
+**HypothesisSynthesisManager** получает подтверждённое необъяснённое явление от AL-130, ограничения и версии моделей от владельцев соответствующих данных, формирует типизированные структурные/режимные/причинные/измерительные/композиционные кандидаты, выводит их проверяемые следствия и контрпримеры и передаёт evidence bundle на независимую проверку и governance. AL-131 не объявляет истинность кандидата и не меняет active model.
+
+**Поток:**
+
+`UnexplainedPhenomenon(AL-130) → Evidence/Assumption Separation → Constraint & Known-Explanation Coverage → Bounded Search-Space Partition → Typed Variable/Relation/Transition Synthesis → Formal Validation → Consequence Derivation → Counterexample/Falsification Search → Holdout/Identifiability/Complexity Audit → Discriminating Test Plan → Immutable New Evidence → Evidence Bundle → Governance Handoff`
+
+**Предлагаемые компоненты:** `UnexplainedPhenomenonAssembler`; `EvidenceAndAssumptionTypeChecker`; `ConstraintAndUnitResolver`; `KnownExplanationCoverageAnalyzer`; `SearchSpacePartitioner`; `LatentVariableProposalBuilder`; `TypedRelationProposalBuilder`; `TransitionRuleSynthesizer`; `RegimeConditionalRuleBuilder`; `MechanismCompositionEngine`; `AnalogyTransferAuditor`; `HypothesisDerivationRecorder`; `CandidateFormalValidator`; `ConsequenceDeriver`; `CounterexampleSearchManager`; `ApplicabilityBoundaryTester`; `EvidenceDependenceAuditor`; `HoldoutLeakageGuard`; `CandidateComparisonPortfolio`; `IdentifiabilityAnalyzer`; `DiscriminatingPredictionBuilder`; `ExperimentProtocolFreezer`; `ResourceBoundSearchController`; `HypothesisEvidenceBundleBuilder`; `GovernanceHandoffAdapter`; `ProspectiveMonitoringPlanner`.
+
+**Обязательные контракты:**
+- исходные evidence records immutable; каждая операция синтеза имеет derivation trace и версии premises/rules;
+- observations, derived features, assumptions, analogies, simulations, counterfactuals и inferences — разные типы;
+- каждый latent variable имеет operational definition или явно обозначен как неоперационализированный;
+- units, coordinate frame, timebase и typed relations проверяются до численного/логического исполнения;
+- causal relation не выводится из корреляции или временного предшествования без отдельного causal basis;
+- parameter, structural, measurement, action, regime и compound hypotheses разделяются;
+- каждый candidate имеет predicted observations, predicted non-observations, assumptions, applicability envelope и falsification conditions;
+- fit, explanatory coverage, complexity, identifiability, constraint consistency и evidence independence оцениваются раздельно;
+- holdout не используется для настройки после вскрытия; зависимые свидетельства не считаются независимыми;
+- observational equivalence сохраняется как NOT_IDENTIFIABLE; отсутствие контрпримера не доказывает универсальность;
+- аналогия создаёт проверяемый candidate, но не evidence о механизме;
+- candidate не подтверждает себя собственной симуляцией; требуется независимый oracle для соответствующих fixtures;
+- resource exhaustion создаёт checkpoint/RESOURCE_LIMIT, а не ложное завершение;
+- экспериментальный протокол и критерии фиксируются до получения новых данных; физическое вмешательство требует отдельной авторизации;
+- governance handoff не равен admission; active model меняется только через отдельное контролируемое решение с rollback и prospective monitoring;
+- AL-72 сохраняет общий discovery/admission contract; AL-130 — discrepancy diagnosis; AL-129 — learning candidate/governance flow; AL-108 — active state/model ownership; AL-123 — causal estimand ownership; AL-68 — experimental learning;
+- EXP-131-01–18 запланированы, не выполнены; runtime implementation и независимая валидация не заявляются;
+- AL-131 не доказывает сознание, субъектность, понимание или достижение AGI.
+
+**Протокол:** [24_AL131_HYPOTHESIS_SYNTHESIS_AND_FALSIFICATION.md](../experiments/24_AL131_HYPOTHESIS_SYNTHESIS_AND_FALSIFICATION.md).
+
+**Зрелость:** L1 specification; 95 процедурных этапов, 30 инвариантов, 18 запланированных экспериментов. Runtime-компоненты предложены, но не реализованы/не проверены.
