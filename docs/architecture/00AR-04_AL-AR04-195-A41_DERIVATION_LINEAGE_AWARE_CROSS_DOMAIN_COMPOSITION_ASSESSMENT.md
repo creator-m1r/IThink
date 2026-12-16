@@ -498,6 +498,21 @@ The current PHP implementation is a partial L2 runtime slice. It includes typed 
 The 47 deterministic regression fixtures are software tests only. They are not the EXP-75 benchmark and are not empirical evidence for cross-domain independence.
 
 
+### 12.4. Normalized projection envelope v1
+
+The PHP adapter consumes a normalized projection DTO, not an unparsed raw AL-030 ProvenanceEnvelope. Its required fields are:
+
+- projection_schema_version = 1;
+- envelope_id and producer_node_id;
+- nodes[] with id, kind, optional version and explicit lineage_complete;
+- edges[] with from, to and relation.
+
+The normalized direction convention is upstream/dependency → downstream/derived result for provenance edges. The AL-030 owning subsystem is responsible for normalizing source-native edge direction before this adapter is called.
+
+Unknown node kinds are preserved as opaque_external nodes and force partial projection. Unknown relations are retained as UNRESOLVED_RELATION edges, mark both endpoints incomplete and create explicit gaps. Missing endpoints become opaque incomplete placeholders. Unsupported schema versions, malformed records, duplicate IDs and cycles in provenance/dependency edges are rejected.
+
+The adapter returns PROJECTED_COMPLETE or PROJECTED_PARTIAL, but acceptanceStatus is always NOT_ASSESSED. This output is a graph projection only; it is not a trusted ProvenanceBundle, does not verify signatures or producer authorization, does not evaluate trust/access/retention policy, and cannot publish or promote knowledge.
+
 ### 12.5. AL-030 envelope projection DTO v2
 
 The v2 DTO is a strict, versioned interoperability contract between the AL-030 canonical envelope parser and the AL-195-A41 graph projection. It is not the serialized AL-030 ProvenanceEnvelope schema and must not be used to bypass AL-030 parsing, identity, authorization, integrity, signature, trust, access or retention validation.
