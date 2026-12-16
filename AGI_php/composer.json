@@ -13,7 +13,8 @@
     },
     "files": [
       "src/LineageGraph.php",
-      "src/Al030ProvenanceProjection.php"
+      "src/Al030ProvenanceProjection.php",
+      "src/Al030EnvelopeProjectionNormalizer.php"
     ]
   }
 }
