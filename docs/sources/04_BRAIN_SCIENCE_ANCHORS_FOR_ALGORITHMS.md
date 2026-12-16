@@ -408,3 +408,39 @@
 - Bonlarron, A. et al. (2026). *Constraining Generative Models: A Survey from the Constraint Programming Perspective*. IJCAI 2026, Survey Track, 7777–7786. DOI 10.24963/ijcai.2026/864. https://doi.org/10.24963/ijcai.2026/864 . Constraint programming as an independent mechanism for enforcing explicit generation constraints.
 
 **Правила переноса в IThink:** различать arbitrary unsat core, subset-minimal MUS и minimum-cardinality MUS; проверять удаление каждого элемента; отдельно вычислять MCS/MSS и не трактовать их как разрешение отменить требование; строить proof-linked stepwise explanation; проверять совместимость background theory; сохранять UNKNOWN, resource limits и partial enumeration; не путать логический конфликт с ценностным разногласием или физической первопричиной. EXP-60-01–24 не выполнялись.
+
+
+## 36. Осознанный доступ и глобальная доступность информации
+Практический алгоритм: `docs/human-thought-algorithms/61_CONSCIOUS_ACCESS_AND_GLOBAL_INFORMATION_AVAILABILITY.md`.
+
+- Cogitate Consortium et al. (2025). *Adversarial testing of global neuronal workspace and integrated information theories of consciousness*. Nature 642, 133–142. https://www.nature.com/articles/s41586-025-08888-1 . Пререгистрированное сопоставление расходящихся предсказаний GNWT и IIT; не трактовать одну теорию как окончательно доказанную.
+- Perera Molligoda Arachchige, A. S., Svet, A. & Svet, M. (2026). *Consciousness in the Brain: An Integrative Review of Contemporary Theories*. Brain Sciences 16(7), 745. https://doi.org/10.3390/brainsci16070745 . Сопоставление GNWT, IIT, RPT, predictive processing, DIT и Memory Theory; сохранять различие access consciousness и phenomenal consciousness.
+- Dehaene, S. & Changeux, J.-P. (2011). *Experimental and theoretical approaches to conscious processing*. Neuron 70(2), 200–227. https://doi.org/10.1016/j.neuron.2011.03.018 . Теоретическая и экспериментальная рамка сознательного доступа.
+- Lamme, V. A. F. (2006). *Towards a true neural stance on consciousness*. Trends in Cognitive Sciences 10(11), 494–501. https://doi.org/10.1016/j.tics.2006.09.001 . Рекуррентная обработка как отдельная теоретическая линия.
+
+**Правила переноса:** отличать локальную обработку, устойчивый доступ и глобальную маршрутизацию; не отождествлять их с субъективным переживанием; сохранять альтернативные теории, конфликты, происхождение и неопределённость. EXP-61-01–08 не выполнялись.
+
+## 37. Атрибуция действия и сравнение ожидаемого и фактического эффекта
+Практический алгоритм: `docs/human-thought-algorithms/62_AGENCY_ATTRIBUTION_AND_ACTION_OUTCOME_COMPARISON.md`.
+
+- Siegel, G. (2025). *The Perceptual Sense of Agency*. Review of Philosophy and Psychology 16, 1473–1499. https://doi.org/10.1007/s13164-025-00788-7 . Self-monitoring и сравнение предсказанного сенсорного следствия действия с фактической обратной связью.
+- Zhao, K. et al. (2025). *Cognitive mechanisms underlying sense of agency: Meta-analytic reviews of behavioral and neuroimaging studies*. Psychological Bulletin 151(11), 1307–1335. https://doi.org/10.1037/bul0000497 . Метааналитический обзор механизмов агентности; не сводить агентность к одному сигналу.
+- Wen, W., Chang, A. Y.-C. & Imamizu, H. (2024). *The sensitivity and criterion of sense of agency*. Trends in Cognitive Sciences 28(5), 397–399. https://doi.org/10.1016/j.tics.2024.03.002 . Разделять чувствительность и критерий субъективной атрибуции.
+- Wen, W. & Imamizu, H. (2022). *The sense of agency in perception, behaviour and human–machine interactions*. Nature Reviews Psychology 1, 211–222. https://doi.org/10.1038/s44159-022-00030-6 . Обзор агентности в восприятии, поведении и взаимодействии человека с машиной.
+
+**Правила переноса:** регистрировать прогноз до действия; отделять команду, подтверждение исполнения и эффект; сравнивать прогноз с наблюдением; проверять внешние причины; не присваивать системе эффект без достаточной причинной трассы. EXP-62-01–10 не выполнялись.
+
+## 38. Метакогнитивная оценка и управление уверенностью
+Практический алгоритм: `docs/human-thought-algorithms/63_METACOGNITIVE_EVALUATION_AND_CONFIDENCE_CONTROL.md`.
+
+- Fleming, S. M. (2024). *Metacognition and Confidence: A Review and Synthesis*. Annual Review of Psychology 75, 241–268. https://doi.org/10.1146/annurev-psych-022423-032425 . Уверенность в собственном решении как вывод, зависящий от моделей мира и когнитивной системы; метакогнитивная оценка может расходиться с фактической производительностью.
+- Fleming, S. M. (2026). *Towards an integrative neuroscience of metacognition*. Nature Reviews Neuroscience 27, 789–806. https://doi.org/10.1038/s41583-026-01081-x . Синтез данных человека и животных: локальные оценки неопределённости преобразуются в более глобальные self-beliefs и управление на нескольких временных масштабах.
+
+**Правила переноса:** отдельно учитывать точность, калибровку, разрешающую способность, размер выборки, сдвиг домена и цену ошибки; неизвестную калибровку не маскировать числом; уверенность не приравнивать к истинности или полномочию. EXP-63-01–10 не выполнялись.
+
+## 39. Субстратно-независимое когнитивное исполнение
+Практический алгоритм: `docs/human-thought-algorithms/64_SUBSTRATE_INDEPENDENT_COGNITIVE_EXECUTION_AND_RESOURCE_ADAPTATION.md`.
+
+**Инженерные основания:** существующие спецификации IThink 00AA (ресурсное управление), 00AB (ошибки и восстановление), 00BB (карта AGI-runtime), AL-AR04-073 (единое когнитивное состояние и runtime), AL-AR04-120/121 (типизированные контракты и композиция навыков). Это архитектурные основания проекта, а не научное доказательство полной переносимости.
+
+**Правила переноса:** контракт алгоритма не зависит от backend-а; смена CPU/GPU/устройства не меняет семантику; недостаток ресурсов не разрешает удалять шаги; миграция сохраняет Cognitive Identity, Working State, provenance, альтернативы и незавершённые действия; совместимость подтверждается тестами на разных устройствах. EXP-64-01–12 не выполнялись.
