@@ -642,3 +642,36 @@ All recipes 97–100 remain L1; EXP-97–100 are planned, not executed. Runtime 
 - самомодель не является доказательством субъективного самосознания.
 
 **Статус:** спецификация L1; EXP-112-01–22 запланированы и не выполнены; runtime-реализация и независимая валидация не заявляются.
+
+
+---
+
+## 29. Runtime: иерархическая атрибуция авторства и соответствие результата цели (113)
+
+**HierarchicalAgencyAttributor** строит отдельный профиль авторства по уровням: происхождение цели, выбор плана, формирование команды, отправка, исполнение, причинный вклад, достижение цели и фактический контроль. Он независимо сравнивает фактическую обратную связь с Goal Snapshot и с предварительным прогнозом AL-85. Модуль не выполняет действия, не меняет цели и не присваивает полномочия.
+
+**Поток:**
+
+`Goal Snapshot + Selection Trace + Command Record + Prediction Ledger → Agency Layer Decomposition → Execution Evidence (62/111) → Observed Outcome → Goal Match (per criterion) + Prediction Match (per feature) → Causal Contribution Audit → Control Envelope → Agency Profile L0–L7 → Competing Model Evidence → Discriminating Experiment Request / Human Review → Governed Learning Proposal`.
+
+**Входные контракты:** 17–18 — цели и критерии; 20 — базовая самомодель; 23 — action-effect grounding; 37/45/87/90 — причинные механизмы, вклады и идентифицируемость; 51/52 — выбор и проверка плана; 62 — исполнение и базовая атрибуция; 68/91/92 — эксперимент и stopping rules; 85/86 — неизменяемый прогноз и prediction error; 100 — полномочия и human handoff; 106 — причинно-временной порядок; 110 — совместные/параллельные процессы; 111 — process trace; 112 — System Instance, Capability Envelope и Authority Envelope.
+
+**Обязательные записи:** Goal Snapshot; Action Selection Record; Command Record; Execution Evidence; Prediction Match Record; Goal Match Record; Causal Contribution Record; Control Envelope Record; Agency Layer Status L0–L7; Alternative Attribution Set; Discrepancy Register; Agency Profile; Discriminating Experiment Request; Human Review Request.
+
+**Контракты:**
+- цель и прогноз хранятся раздельно и неизменно после начала исполнения;
+- прогноз результата не является оценкой желательности результата;
+- достижение цели не доказывает причинный вклад системы; исполнение команды не доказывает достижение цели;
+- L0–L7 оцениваются отдельно; уровень не повышается автоматически из-за положительного статуса предыдущего;
+- отправка, ACK, выполнение, наблюдаемый эффект и причинный вклад — разные события;
+- Goal Match и Prediction Match рассчитываются независимо и по отдельным критериям/признакам;
+- причинная атрибуция проверяет альтернативы, общие причины, совместное управление и зависимость источников;
+- Comparator, Goal-feedback/ideomotor и cue-integration evidence сохраняются раздельно; ни одна теория не объявляется универсальной;
+- неисполненные контрфактические исходы не записываются как факты;
+- неизвестное наблюдение, неизвестное исполнение и неизвестная причинность не заменяются догадкой;
+- система не присваивает себе выбор параметров, заданных извне, и не превышает реальный Control/Authority Envelope;
+- противоречия и неопределённость передаются на различающий эксперимент или human review;
+- learning proposal не изменяет автоматически цель, код, навык, модель причинности или safety policy;
+- Agency Profile является операционным отчётом и не доказывает субъективное чувство авторства или сознание.
+
+**Статус:** спецификация L1; EXP-113-01–18 запланированы и не выполнены; runtime-реализация и независимая валидация не заявляются.
