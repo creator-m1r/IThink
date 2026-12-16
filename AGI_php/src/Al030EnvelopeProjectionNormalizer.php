@@ -67,7 +67,7 @@ final class Al030EnvelopeProjectionNormalizer
         $envelopeId = $this->requiredString($dto['envelope_id']);
         $producerNodeId = $this->requiredString($dto['producer_node_id']);
         $schemaVersion = $dto['schema_version'];
-        if ($envelopeId === null || $producerNodeId === null || !is_string($schemaVersion) && !is_int($schemaVersion)) {
+        if ($envelopeId === null || $producerNodeId === null || (!is_string($schemaVersion) && !is_int($schemaVersion)) || trim((string) $schemaVersion) === '') {
             return $this->rejected('ENVELOPE_ID_PRODUCER_OR_SCHEMA_VERSION_INVALID');
         }
 
@@ -91,8 +91,9 @@ final class Al030EnvelopeProjectionNormalizer
                 return $this->rejected('FIELD_MUST_BE_OBJECT_OR_NULL', ['field' => $field]);
             }
         }
-        if (!is_string($dto['producer_incarnation']) || !is_string($dto['producer_role']) ||
-            !is_string($dto['created_at']) || !is_array($dto['privacy_labels']) ||
+        if (!is_string($dto['producer_incarnation']) || trim($dto['producer_incarnation']) === '' ||
+            !is_string($dto['producer_role']) || trim($dto['producer_role']) === '' ||
+            !is_string($dto['created_at']) || trim($dto['created_at']) === '' || !is_array($dto['privacy_labels']) ||
             !is_array($dto['input_digests']) || !is_array($dto['output_digests'])) {
             return $this->rejected('ENVELOPE_METADATA_TYPE_INVALID');
         }
@@ -132,6 +133,13 @@ final class Al030EnvelopeProjectionNormalizer
                 if ($field === 'claim_refs' && !in_array($kind, ['Claim', 'ClaimVersion'], true)) {
                     return $this->rejected('CLAIM_REFERENCE_KIND_INVALID', ['index' => $index, 'kind' => $kind]);
                 }
+                $allowedReferenceFields = ['id', 'version', 'lineage_complete'];
+                if ($field === 'claim_refs') {
+                    $allowedReferenceFields[] = 'kind';
+                }
+                if (array_diff(array_keys($reference), $allowedReferenceFields) !== []) {
+                    return $this->rejected('UNRECOGNIZED_REFERENCE_FIELDS', ['field' => $field, 'index' => $index]);
+                }
                 $normalized = $this->normalizeReference($reference, $kind);
                 if ($normalized === null) {
                     return $this->rejected('REFERENCE_ID_VERSION_OR_COMPLETENESS_INVALID', ['field' => $field, 'index' => $index]);
@@ -160,10 +168,14 @@ final class Al030EnvelopeProjectionNormalizer
 
         $edges = [];
         foreach ($dto['lineage_edges'] as $index => $edge) {
-            if (!is_array($edge) || !isset($edge['from'], $edge['to']) ||
-                !is_array($edge['from']) || !is_array($edge['to']) ||
+            if (!is_array($edge) || array_diff(array_keys($edge), ['from', 'to', 'relation']) !== [] ||
+                !isset($edge['from'], $edge['to']) || !is_array($edge['from']) || !is_array($edge['to']) ||
                 !array_key_exists('relation', $edge) || !is_string($edge['relation'])) {
                 return $this->rejected('LINEAGE_EDGE_RECORD_INVALID', ['index' => $index]);
+            }
+            if (array_diff(array_keys($edge['from']), ['id', 'version', 'lineage_complete', 'kind']) !== [] ||
+                array_diff(array_keys($edge['to']), ['id', 'version', 'lineage_complete', 'kind']) !== []) {
+                return $this->rejected('UNRECOGNIZED_EDGE_ENDPOINT_FIELDS', ['index' => $index]);
             }
             $from = $this->normalizeReference($edge['from'], (string) ($edge['from']['kind'] ?? ''));
             $to = $this->normalizeReference($edge['to'], (string) ($edge['to']['kind'] ?? ''));
@@ -240,7 +252,8 @@ final class Al030EnvelopeProjectionNormalizer
         $version = $versionValue;
         $mappedKind = LineageNodeKind::fromAl030Type($kind);
         $internalKind = $mappedKind?->value ?? LineageNodeKind::OpaqueExternal->value;
-        $nodeId = $internalKind . ':' . rawurlencode($externalId) . ':' . rawurlencode($version ?? '');
+        $identityKind = $mappedKind?->value ?? ('external_' . rawurlencode($kind));
+        $nodeId = $identityKind . ':' . rawurlencode($externalId) . ':' . rawurlencode($version ?? '');
         return [
             'id' => $nodeId,
             'kind' => $internalKind,
