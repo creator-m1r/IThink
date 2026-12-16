@@ -1,4 +1,5 @@
 # AL-AR04-219 — Самостоятельное математическое моделирование: обнаружение закономерностей, формулирование модели, проверка и обобщение с учётом границ применимости
+**Версия:** 1.0
 
 **Идентификатор:** AL-AR04-219  
 **Область:** Learner Mathematical Modelling / Pattern-to-Model Translation / Model Validation / Scope-Aware Generalization  
