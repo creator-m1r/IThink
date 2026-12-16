@@ -141,6 +141,10 @@
 | 175 | [Информационная релевантность: меры, информационный след и выборка в информационном поиске](175_INFORMATION_RELEVANCE_MEASURES_INFORMATION_SCENT_AND_SEARCH_SAMPLING.md) | Relevance / information scent / precision-recall / coverage / stopping |
 | 176 | [Трансляция декларативного знания в операцию: разбор правила на шаги, проверка исполнимости и компиляция процедуры](176_DECLARATIVE_TO_PROCEDURAL_TRANSLATION_EXECUTABILITY_AND_KNOWLEDGE_COMPILATION.md) | Declarative → procedural / executability / compilation / traceability |
 | 177 | [Контракт допустимости недетерминизма: когда случайность, приближение и вариативность исполнения разрешены и чем ограничены](177_NONDETERMINISM_ADMISSIBILITY_CONTRACT_RANDOMNESS_APPROXIMATION_AND_REPRODUCIBILITY.md) | Nondeterminism / randomness / approximation / reproducibility / contract |
+| 178 | [Абдукция / вывод к лучшему объяснению: гипотезы, соответствие доказательству и критерии принятия](178_ABDUCTION_INFERENCE_TO_BEST_EXPLANATION_HYPOTHESIS_EVALUATION_AND_AD_HOC_CONTROL.md) | Abduction / inference to best explanation / ad-hoc control / hypothesis evaluation |
+| 179 | [Выбор меры информационной релевантности для конкретных доменов](179_SELECTING_INFORMATION_RELEVANCE_MEASURES_FOR_DOMAINS.md) | Relevance measure selection / domain-specific / discriminative power / stability / interpretability |
+| 180 | [Аналогическое мышление: структурное отображение, перенос знаний и валидация](180_ANALOGICAL_REASONING_STRUCTURAL_MAPPING_TRANSFER_AND_VALIDATION.md) | Analogical reasoning / structure-mapping / transfer / validation / SMT / SME |
+| 181 | [Активное обучение и оптимальный дизайн эксперимента: выбор запроса и бюджет](181_ACTIVE_LEARNING_OPTIMAL_EXPERIMENT_DESIGN_QUERY_SELECTION_AND_BUDGET.md) | Active learning / optimal experiment design / query selection / budget / exploration vs exploitation |
 
 ## Базовый контур
 

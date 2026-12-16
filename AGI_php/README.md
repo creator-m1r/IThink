@@ -139,6 +139,7 @@ AGI_php/
 │   ├── AffordanceModel.php      # AL-127 affordance modeling and validation (14 components, no self-admission)
 │   ├── DiscrepancyHypothesisSynthesis.php # AL-131 hypothesis synthesis & falsification of new explaining hypotheses from unexplained observations
 │   ├── ConceptAbstraction.php    # AL-132 concept abstraction & structural transfer (30 invariants, 11 metrics)
+│   ├── MetaAbstraction.php       # AL-133 meta-abstraction & algorithm induction (38 invariants, 8 metrics)
 │   ├── Batch2Slice.php         # Batch-2 chain orchestrator AL-107..127 on one Engine tick
 │   ├── DiscrepancyDiagnosis.php # AL-130 structured discrepancy diagnosis (fault hypothesis matrix)
 │   ├── InformationReachability.php # AL-105 information reachability / observability boundary map
@@ -225,6 +226,7 @@ and stop/refusal paths; see class docblocks for per-invariant mapping):
 | 126 Spatiotemporal Model | `SpatiotemporalModel.php` | frame ID + units, transform direction, interpolation≠observation, loop closure residuals |
 | 127 Affordance Model | `AffordanceModel.php` | agent/embodiment/tool/environment, 14 components, 9 statuses, envelope, no self-admission |
 | 132 Concept Abstraction | `ConceptAbstraction.php` | structural schemas, domain mappings, invariance claims, 30 invariants, 11 metrics |
+| 133 Meta-Abstraction | `MetaAbstraction.php` | AlgorithmRecord, OperationNode, AlgorithmStructureGraph, MetaAbstractionCandidate, HigherOrderOperator, AlgorithmFamilyDefinition; 22 candidate statuses; 38 invariants; 8 metrics |
 | 00BC §6 | `VerticalSlice.php` + `slice` CLI | §6.1 scenario, §6.3 artifacts (unused parts explicit `NOT_REQUIRED`), §6.5 criteria checked |
 
 Specified in the repository, **implemented in PHP** (AL-101..132; remaining AL-133..158
@@ -237,6 +239,7 @@ specified-not-implemented except as noted below):
 - AL-130 Structured Discrepancy Diagnosis: 7-stage engine (482 checks)
 - AL-131 Hypothesis Synthesis/Falsification: 4 new verification checks + imports (114 total)
 - AL-132 Concept Abstraction & Structural Transfer: 30 invariants, 11 metrics, schema/mapping/invariance claims (new module)
+- AL-133 Meta-Abstraction and Algorithm Induction: 38 invariants, 8 metrics, 22 candidate statuses, algorithm/graph/meta-abstraction/family/synthesis (L1 spec only)
 
 Remaining not-yet-implemented (specified-not-implemented, normative texts untouched per ITHINK_NO_SIMPLIFICATION = TRUE):
 - AL-133..158 (see docs/experiments/AR04-135..138 and related AR04-139..142)

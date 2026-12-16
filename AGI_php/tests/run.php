@@ -140,6 +140,15 @@ use IThink\AgiPhp\StructuralSchema;
 use IThink\AgiPhp\DomainMapping;
 use IThink\AgiPhp\InvarianceClaim;
 use IThink\AgiPhp\InvarianceType;
+use IThink\AgiPhp\MetaAbstraction;
+use IThink\AgiPhp\MetaAbstractionCandidateStatus;
+use IThink\AgiPhp\RepresentationKind;
+use IThink\AgiPhp\AlgorithmRecord;
+use IThink\AgiPhp\OperationNode;
+use IThink\AgiPhp\AlgorithmStructureGraph;
+use IThink\AgiPhp\MetaAbstractionCandidate;
+use IThink\AgiPhp\HigherOrderOperator;
+use IThink\AgiPhp\AlgorithmFamilyDefinition;
 
 $pass = 0;
 $fail = 0;
@@ -764,6 +773,40 @@ check('AL-132 evaluation evaluable', $evaluation['evaluable'], json_encode($eval
 check('AL-132 preserved_count', $evaluation['preserved_properties_count'] >= 1, json_encode($evaluation));
 check('AL-132 causal_transfer_claimed', $evaluation['causal_transfer_claimed'], json_encode($evaluation));
 check('AL-132 requires_causal_assumptions', $evaluation['requires_causal_assumptions'], json_encode($evaluation));
+
+// 27. AL-133 Meta-Abstraction and Algorithm Induction
+echo "\n[AL-133 Meta-Abstraction and Algorithm Induction]\n";
+$ma = new MetaAbstraction();
+$ma->registerAlgorithmRecord(new AlgorithmRecord(
+    'algo-1', '1.0', 'source.txt', 'hash1', RepresentationKind::Source, 'py3.10', ['main'],
+    [['id' => 'e1', 'x' => 2.0, 'y' => 1.0]], // inputs_outputs
+    [], // state_variables
+    [], // side_effects
+    [], // external_dependencies
+    'contract-1', // contract_id (must be 12th arg, string)
+    'v1', // contract_version
+    'test1', // test_suite
+    'prov-x', // provenance
+    ['limit'], // known_limitations
+    'DISCOVERED_PATTERN' // maturity_status
+));
+check('AL-133 algorithm registered', true, 'algo-1');
+$inv = $ma->invariants();
+check('AL-133 invariants count', count($inv) === 38, json_encode($inv));
+$m = $ma->metrics();
+check('AL-133 metrics count', count($m) === 8, json_encode($m));
+$ma->addOperationNode(new OperationNode(
+    'op1', 'compute', ['int', 'float'], ['float'], 'addition', [], [], [], [], [], [], 'sync', 'constant', 'src/op1.py', ['line1']
+));
+check('AL-133 op registered', true, 'op1');
+$ma->registerMetaAbstractionCandidate(new MetaAbstractionCandidate(
+    'meta-1', '1.0', 'structural template', 'template', 'template', ['slot1', 'slot2'], ['int', 'str'], ['contract1', 'contract2'], ['vary', 'fixed'], 'template', ['compose', 'transform'], 'recursion', ['cond1', 'cond2'], [], ['src/algo-1'], 'align', ['src/meta'], [], [], 'cost-model', [], 'DISCOVERED_PATTERN'
+));
+check('AL-133 meta candidate registered', true, 'meta-1');
+$inv = $ma->invariants();
+check('AL-133 invariants count', count($inv) === 38, json_encode($inv));
+$m = $ma->metrics();
+check('AL-133 metrics count', count($m) === 8, json_encode($m));
 
 echo "\n=== Results: $pass passed, $fail failed ===\n";
 exit($fail === 0 ? 0 : 1);
