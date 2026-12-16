@@ -449,6 +449,25 @@ try {
 } catch (InvalidArgumentException $e) {
     check('unknown lineage endpoint rejected', str_contains($e->getMessage(), 'A41_LINEAGE_EDGE_ENDPOINT_UNKNOWN'), $e->getMessage());
 }
+
+try {
+    new LineageGraph([['id' => 'unknown-kind', 'kind' => 'unregistered_kind']], []);
+    check('unknown lineage node kind rejected', false, 'no exception');
+} catch (InvalidArgumentException $e) {
+    check('unknown lineage node kind rejected', str_contains($e->getMessage(), 'A41_LINEAGE_UNKNOWN_NODE_KIND'), $e->getMessage());
+}
+try {
+    new LineageGraph(
+        [['id' => 'typed-a', 'kind' => 'source'], ['id' => 'typed-b', 'kind' => 'artifact']],
+        [['from' => 'typed-a', 'to' => 'typed-b', 'type' => 'UNREGISTERED_EDGE']],
+    );
+    check('unknown lineage edge type rejected', false, 'no exception');
+} catch (InvalidArgumentException $e) {
+    check('unknown lineage edge type rejected', str_contains($e->getMessage(), 'A41_LINEAGE_UNKNOWN_EDGE_TYPE'), $e->getMessage());
+}
+$identityOnly = new ProvenanceLedger();
+$identityOnly->registerSource(new Artifact('identity-only', 'measured', sourceIdentity: 'dataset-only-identity'));
+check('explicit source identity is sufficient to retain root lineage completeness', $identityOnly->lineage('identity-only')['status'] === 'COMPLETE' && $identityOnly->toLineageGraph()->ancestorReport('artifact:identity-only')['status'] === 'LINEAGE_COMPLETE');
 try {
     $lineage->addTransformation(new TransformationRecord(
         transformId: 'derive-a', version: '2', inputs: ['root-a'], outputs: ['branch-a-v2'], type: 'infer',
