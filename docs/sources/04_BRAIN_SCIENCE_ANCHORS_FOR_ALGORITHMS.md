@@ -681,3 +681,19 @@
 - 100 выбирает режим автономии, поддержки, передачи и отказа, измеряя последствия для всей системы человек–ИИ.
 
 **Научная граница:** MCDA не создаёт объективных предпочтений; Pareto optimality не равна универсальному благу; DRO зависит от ambiguity set и loss; real-options valuation зависит от предпосылок о времени и обратимости; human-AI outcomes зависят от интерфейса, компетенции, контекста и поведения человека. Ни одна публикация не подтверждает IThink целиком. EXP-97–100 не выполнялись.
+
+
+## 55. Незапланированные последствия действий и вмешательств (101)
+
+Рецепт 101 формирует Unplanned Consequence Register (UCR): обнаруживает эффекты вне зарегистрированного forecast coverage, оценивает качество сигнала и покрытие наблюдения, учитывает распределение последствий по затронутым сторонам и передаёт причинные гипотезы в специализированные процедуры идентификации.
+
+Научные основания:
+
+- Glickman, M. & Sharot, T. (2025). *How human–AI feedback loops alter human perceptual, emotional and social judgements*. Nature Human Behaviour 9, 345–359. https://doi.org/10.1038/s41562-024-02077-2. Экспериментальная серия (N=1,401) обнаружила усиление смещений в изученных задачах взаимодействия человека и AI; перенос ограничен условиями эксперимента.
+- Tahamtan, I. & McDonald, L. (2024). *Negative consequences of information gatekeeping through algorithmic technologies*. Journal of the Association for Information Science and Technology 76(1), 262–288. https://doi.org/10.1002/asi.24955. Review 229 работ, классифицирующий многоуровневые негативные последствия алгоритмического gatekeeping.
+- de Abreu Nunes, L. et al. (2024). *Statistical methods leveraging the hierarchical structure of adverse events for signal detection in clinical trials*. BMC Medical Research Methodology 24, 253. https://doi.org/10.1186/s12874-024-02369-1. Scoping review методов сигнал-детекции для иерархических и незапланированных adverse events.
+- *Planning for the Unexpected and Unintended Effects of mHealth Interventions: Systematic Review* (2025). Journal of Medical Internet Research. https://www.jmir.org/2025//e68909/. Систематический обзор 15 публикаций, 26 типов эффектов на индивидуальном, межличностном и организационном/общественном уровнях.
+- Perc, M. (2026). *Unintended consequences of well-intended interventions*. PNAS 123(2), e2533905122. https://doi.org/10.1073/pnas.2533905122. Концептуальное обсуждение нелинейности, адаптации и feedback в сложных системах.
+- Bauer, K. & Gill, A. (2024). *Mirror, Mirror on the Wall: Algorithmic Assessments, Transparency, and Self-Fulfilling Prophecies*. Information Systems Research 35(1), 226–248. https://doi.org/10.1287/isre.2023.1217. Эксперимент о поведенческих последствиях раскрытия алгоритмических оценок.
+
+**Научная граница:** эти источники показывают, что эффекты вмешательств могут проявляться за пределами основной метрики, распространяться между уровнями системы и изменять поведение участников. Они не дают универсального списка всех побочных эффектов и не доказывают причинность в отдельном случае. Алгоритм 101 обязан сохранять causal status UNKNOWN/NOT_IDENTIFIED, учитывать coverage, множественный поиск, селекцию и независимость источников. EXP-101-01–12 не выполнены.
