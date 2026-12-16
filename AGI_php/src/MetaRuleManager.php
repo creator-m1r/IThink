@@ -64,58 +64,6 @@ enum HypothesisType: string
     case Unresolved = 'UNRESOLVED';
 }
 
-enum OperatorNoveltyClass: string
-{
-    case ExistingOperator = 'EXISTING_OPERATOR';
-    case EquivalentComposition = 'EQUIVALENT_COMPOSITION';
-    case Macro = 'MACRO';
-    case Specialization = 'SPECIALIZATION';
-    case NewOperatorWithinModel = 'NEW_OPERATOR_WITHIN_MODEL';
-    case Unresolved = 'UNRESOLVED';
-}
-
-enum EquivalenceSearchOutcome: string
-{
-    case NotFoundWithinBudget = 'NOT_FOUND_WITHIN_BUDGET';
-    case ProvenNotEquivalent = 'PROVEN_NOT_EQUIVALENT';
-    case EquivalentCompositionFound = 'EQUIVALENT_COMPOSITION_FOUND';
-}
-
-enum OperatorFinalStatus: string
-{
-    case Admitted = 'ADMITTED';
-    case AdmittedWithinScope = 'ADMITTED_WITHIN_SCOPE';
-    case MacroOnly = 'MACRO_ONLY';
-    case ShadowOnly = 'SHADOW_ONLY';
-    case Rejected = 'REJECTED';
-    case Equivalent = 'EQUIVALENT';
-    case SearchIncomplete = 'SEARCH_INCOMPLETE';
-    case Unresolved = 'UNRESOLVED';
-    case InsufficientEvidence = 'INSUFFICIENT_EVIDENCE';
-}
-
-enum OperatorErrorCode: string
-{
-    case NeedsOperationalization = 'NEEDS_OPERATIONALIZATION';
-    case EquivalentCompositionFound = 'EQUIVALENT_COMPOSITION_FOUND';
-    case SearchIncomplete = 'SEARCH_INCOMPLETE';
-    case GapCauseUnresolved = 'GAP_CAUSE_UNRESOLVED';
-    case SemanticCommitmentUndefined = 'SEMANTIC_COMMITMENT_UNDEFINED';
-    case PreconditionFailed = 'PRECONDITION_FAILED';
-    case PostconditionFailed = 'POSTCONDITION_FAILED';
-    case FrameConditionViolation = 'FRAME_CONDITION_VIOLATION';
-    case UndeclaredSideEffect = 'UNDECLARED_SIDE_EFFECT';
-    case NonTerminationOrTimeout = 'NON_TERMINATION_OR_TIMEOUT';
-    case CounterexampleFound = 'COUNTEREXAMPLE_FOUND';
-    case NoIncrementalValue = 'NO_INCREMENTAL_VALUE';
-    case TransferFailure = 'TRANSFER_FAILURE';
-    case HoldoutContamination = 'HOLDOUT_CONTAMINATION';
-    case GovernanceNotApproved = 'GOVERNANCE_NOT_APPROVED';
-    case AuthorizationGap = 'AUTHORIZATION_GAP';
-}
-
-/** Known catalog operator with typed signature (AL-119/118 style). */
-}
 
 /** Phase A: level & research task definition (steps 1-8). */
 final class MetaInductionTask
@@ -403,23 +351,6 @@ final class GovernanceProposal
             'approver' => $this->approver, 'approvalRef' => $this->approvalRef,
             'conditions' => $this->conditions,
         ];
-    }
-}
-
-/** Process trace (AL-111 style). */
-final class ProcessTrace
-{
-    /** @var array<int,array<string,mixed>> */
-    private array $events = [];
-
-    public function record(array $event): void
-    {
-        $this->events[] = $event;
-    }
-
-    public function events(): array
-    {
-        return $this->events;
     }
 }
 

@@ -132,6 +132,13 @@
 | 166 | [Планирование удержания знаний: извлечение, распределение практики и чередование](166_RETENTION_PLANNING_RETRIEVAL_SPACING_AND_INTERLEAVING.md) | Testing effect / spaced repetition / interleaving / retention |
 | 167 | [Протоколы ослабления смещений: противоположное рассмотрение, pre-mortem, красная команда и ACH](167_DEBIASING_PROTOCOLS_OPPOSITE_CASE_PREMORTEM_RED_TEAM_AND_ACH.md) | Debiasing / consider-the-opposite / premortem / red team / ACH |
 | 168 | [Статистическая гигиена анализа: множественные сравнения, подгонка, HARKing и регрессия к среднему](168_STATISTICAL_HIGIENE_MULTIPLE_COMPARISONS_P_HACKING_HARKING_AND_REGRESSION_TO_MEAN.md) | Multiple comparisons / p-hacking / HARKing / regression to the mean / preregistration |
+| 169 | [Экспертное распознавание ситуаций: RPD-цикл, условия достоверности интуиции и её проверка](169_EXPERT_INTUITION_RECOGNITION_PRIMED_DECISION_AND_VALIDITY_CONDITIONS.md) | Recognition-primed decision / intuition validity / feedback / calibration |
+| 170 | [Пороговый последовательный выбор: накопление доказательств, границы решений и скорость-точность](170_THRESHOLD_DECISION_ACCUMULATION_SPEED_ACCURACY_AND_BOUNDARY_CONTROL.md) | Drift-diffusion / boundaries / speed-accuracy trade-off / RT / threshold |
+| 171 | [Когнитивная разгрузка и трансактивная память: внешнее хранение, доступность и восстанавливаемость](171_COGNITIVE_OFFLOADING_TRANSACTIVE_MEMORY_AND_EXTERNAL_STORAGE_GOVERNANCE.md) | Cognitive offloading / transactive memory / availability / recoverability |
+| 172 | [Разделение надёжности и валидности измерения: повторяемость, конструкт и чувствительность](172_RELIABILITY_VERSUS_VALIDITY_MEASUREMENT_QUALITY_CONSTRUCT_AND_SENSITIVITY.md) | Reliability / validity / construct / sensitivity / error budget |
+| 173 | [Дросселирование информационного потока: backpressure, нагрузка внимания и управление прерываниями](173_BACKPRESSURE_THROTTLING_ATTENTIONAL_LOAD_AND_INTERRUPTION_CONTROL.md) | Backpressure / throttling / load levels / interruptions / recovery |
+| 174 | [Метрологическая прослеживаемость: цепочка сопоставлений, калибровка и происхождение чисел](174_METROLOGICAL_TRACEABILITY_CHAIN_COMPARISONS_CALIBRATION_AND_PROVENANCE.md) | Traceability / calibration chain / uncertainty / reference hierarchy |
+| 175 | [Информационная релевантность: меры, информационный след и выборка в информационном поиске](175_INFORMATION_RELEVANCE_MEASURES_INFORMATION_SCENT_AND_SEARCH_SAMPLING.md) | Relevance / information scent / precision-recall / coverage / stopping |
 
 ## Базовый контур
 

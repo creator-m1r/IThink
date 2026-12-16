@@ -86,15 +86,6 @@ enum NoveltyType: string
     }
 }
 
-enum CandidateStatus: string
-{
-    case Open = 'OPEN';
-    case Supported = 'SUPPORTED';
-    case Weakened = 'WEAKENED';
-    case Falsified = 'FALSIFIED';
-    case NotTestable = 'NOT_TESTABLE';
-    case Unknown = 'UNKNOWN';
-}
 
 enum InvestigationCandidateStatus: string
 {

@@ -46,22 +46,24 @@ enum ExampleCategory: string
     case Outlier = 'OUTLIER';
 }
 
-enum CandidateStatus: string
-{
-    case ArtifactLikely = 'ARTIFACT_LIKELY';
-    case KnownVariant = 'KNOWN_VARIANT';
-    case TransientAnomaly = 'TRANSIENT_ANOMALY';
-    case DistributionShift = 'DISTRIBUTION_SHIFT';
-    case ConceptDriftCandidate = 'CONCEPT_DRIFT_CANDIDATE';
-    case NovelInstance = 'NOVEL_INSTANCE';
-    case NovelCategoryCandidate = 'NOVEL_CATEGORY_CANDIDATE';
-    case NovelRelationCandidate = 'NOVEL_RELATION_CANDIDATE';
-    case NovelEventOrSequence = 'NOVEL_EVENT_OR_SEQUENCE';
-    case NovelMechanismHypothesis = 'NOVEL_MECHANISM_HYPOTHESIS';
-    case Unresolved = 'UNRESOLVED';
-    case NotTestable = 'NOT_TESTABLE';
-    case ExistingOperator = 'EXISTING_OPERATOR';
-    case EquivalentComposition = 'EQUIVALENT_COMPOSITION',
+if (!enum_exists('IThink\AgiPhp\CandidateStatus')) {
+    enum CandidateStatus: string
+    {
+        case ArtifactLikely = 'ARTIFACT_LIKELY';
+        case KnownVariant = 'KNOWN_VARIANT';
+        case TransientAnomaly = 'TRANSIENT_ANOMALY';
+        case DistributionShift = 'DISTRIBUTION_SHIFT';
+        case ConceptDriftCandidate = 'CONCEPT_DRIFT_CANDIDATE';
+        case NovelInstance = 'NOVEL_INSTANCE';
+        case NovelCategoryCandidate = 'NOVEL_CATEGORY_CANDIDATE';
+        case NovelRelationCandidate = 'NOVEL_RELATION_CANDIDATE';
+        case NovelEventOrSequence = 'NOVEL_EVENT_OR_SEQUENCE';
+        case NovelMechanismHypothesis = 'NOVEL_MECHANISM_HYPOTHESIS';
+        case Unresolved = 'UNRESOLVED';
+        case NotTestable = 'NOT_TESTABLE';
+        case ExistingOperator = 'EXISTING_OPERATOR';
+        case EquivalentComposition = 'EQUIVALENT_COMPOSITION',
+    }
 }
 
 enum CandidateResult: string
@@ -91,66 +93,7 @@ enum StopCondition: string
 /** Known catalog operator with typed signature (AL-118-style contract subset). */
 
 /** Phase D contract tuple O=(I,C,P,Q,F,E,R,T,V). */
-final class ThinkingOperatorContract
-{
-    public function __construct(
-        public readonly string $operatorId,
-        public readonly string $semanticsVersion,
-        public readonly array $inputSignature = [],
-        public readonly string $context = '',
-        public readonly array $preconditions = [],
-        public readonly array $postconditions = [],
-        public readonly array $frameCondition = [],
-        public readonly array $effectSignature = [],
-        public readonly array $resourceBounds = [],
-        public readonly ?array $termination = null,
-        public readonly string $determinism = 'DETERMINISTIC',
-        public readonly ?int $seed = null,
-        public readonly ?string $reversibilityConditions = null,
-    ) {
-    }
 
-    public function checkPreconditions(callable $preconditionProbe): array
-    {
-        foreach ($this->preconditions as $p) {
-            if ($preconditionProbe($p) !== true) {
-                return ['ok' => false, 'code' => StopCondition::PreconditionFailed->value, 'failedPrecondition' => $p,
-                    'note' => 'execution must not silently continue'];
-            }
-        }
-        return ['ok' => true, 'code' => null];
-    }
-
-    public function toArray(): array
-    {
-        return [
-            'operatorId' => $this->operatorId, 'semanticsVersion' => $this->semanticsVersion,
-            'I' => $this->inputSignature, 'C' => $this->context, 'P' => $this->preconditions,
-            'Q' => $this->postconditions, 'F' => $this->frameCondition, 'E' => $this->effectSignature,
-            'R' => $this->resourceBounds, 'T' => $this->termination, 'V' => $this->semanticsVersion,
-            'determinism' => $this->determinism, 'seed' => $this->seed, 'reversibility' => $this->reversibilityConditions,
-        ];
-    }
-}
-
-/** Candidate operator. */
-final class CandidateOperator
-{
-    public function __construct(
-        public readonly string $candidateId,
-        public readonly ThinkingOperatorContract $contract,
-        public readonly string $expectedTransformation,
-        public readonly string $mechanismHypothesis = '',
-        public readonly array $newAssumptions = [],
-        public readonly array $sideEffectsDeclared = [],
-        public readonly string $derivationTrace = '',
-        public readonly string $origin = 'HUMAN_OR_RULE',
-        public readonly ?int $seed = null,
-        public readonly array $evidenceRefs = [],
-        public readonly CandidateStatus $noveltyClass = CandidateStatus::Unresolved,
-    ) {
-    }
-}
 
 /** Investigation candidate record. */
 final class InvestigationCandidate

@@ -88,7 +88,7 @@ php bin/ithink.php help
 php bin/ithink.php slice
 php bin/ithink.php slice --output text
 
-# Full test suite (81 checks: core tick + AL-74…129 modules + §6.4 failure scenarios)
+# Full test suite (109 checks: core tick + AL-74…129 modules + Batch-2 slice + §6.4 failure scenarios)
 php tests/run.php
 ```
 
@@ -121,7 +121,29 @@ AGI_php/
 │   ├── CapabilityRegistry.php # 112 capability claims, competence boundaries, snapshots
 │   ├── TransitionPredictor.php # 128 transition branches A–G, no-op baseline, disagreement kept
 │   ├── PredictionErrorLearner.php # 129 phases A–F, candidates, holdout/regression vetoes, NO self-admission
-│   └── VerticalSlice.php    # 00BC §6 fixture orchestrating all of the above on one tick
+│   ├── EpisodeLinking.php       # AL-107 episode linking (continuity statuses, bridge hypotheses)
+│   ├── AgencyAttribution.php    # AL-113 agency attribution (match/contribution verdicts, role vector)
+│   ├── Intentions.php           # AL-114 intentions (trigger → registered → active → monitoring)
+│   ├── ScenarioBranches.php     # AL-115 scenario branches (portfolio, evaluation, pruning)
+│   ├── NoveltyGovernance.php    # AL-116 novelty governance (evidence bundle, counterexamples)
+│   ├── SymbolGrounding.php      # AL-117 symbol grounding (symbol/concept/sense records, semantic tests)
+│   ├── RelationNetwork.php      # AL-118 relation networks (predicates, claims, inference rules)
+│   ├── InductiveRuleDiscovery.php # AL-119 inductive rule discovery (goal types, candidate statuses)
+│   ├── MetaRuleManager.php      # AL-120 meta rules (meta-induction tasks, pattern induction)
+│   ├── RepresentationDiscovery.php # AL-121 representation discovery (candidate representations, maturity)
+│   ├── ThinkingOperators.php    # AL-122 thinking operators (operator contracts, equivalence search)
+│   ├── EstimandCompiler.php     # AL-123 estimand compilation (identification, decision relevance)
+│   ├── SkillLifecycle.php       # AL-124 skill lifecycle (S0→S5 states, shadow mode, governance-gated activation)
+│   ├── WorldModelSufficiency.php # AL-125 world-model sufficiency (knowledge statuses, attributes, applicability scope)
+│   ├── SpatiotemporalModel.php  # AL-126 spatiotemporal model (frame ID + units, transform direction A←B)
+│   ├── AffordanceModel.php      # AL-127 affordance modeling and validation (14 components, no self-admission)
+│   ├── Batch2Slice.php         # Batch-2 chain orchestrator AL-107..127 on one Engine tick
+│   ├── DiscrepancyDiagnosis.php # AL-130 structured discrepancy diagnosis (fault hypothesis matrix)
+│   ├── InformationReachability.php # AL-105 information reachability / observability boundary map
+│   ├── NonObservation.php    # AL-104 non-observation / justified absence audit
+│   ├── LocalSystemObjective.php # AL-102 local system objective alignment audit
+│   ├── UnplannedConsequences.php # AL-101 unplanned consequence discovery & verification
+│   └── VerticalSlice.php        # 00BC §6 vertical slice fixture orchestrating all of the above on one tick
 │   └── Memory/
 │       ├── EpisodicBuffer.php   # fast episodic per-tick buffer
 │       └── StructuredStore.php  # slow structured/semantic rule store
@@ -184,16 +206,27 @@ and stop/refusal paths; see class docblocks for per-invariant mapping):
 | 112 Capability | `CapabilityRegistry.php` | 11 claim statuses (non-linear); boundary kinds cannot/unauthorised/unconnected/untested/unknown kept distinct |
 | 128 Transitions | `TransitionPredictor.php` | branches A–G; no-op baseline; disagreement never averaged; blocked affordance ⇒ INVALID |
 | 129 Learning | `PredictionErrorLearner.php` | phases A–F; holdout disjointness enforced; regression veto; Evidence Bundle → governance; **no self-admission** |
+| 107 Episode Linking | `EpisodeLinking.php` | continuity statuses, bridge hypotheses, provenance audit, time sync (AL-106 owned) |
+| 113 Agency Attribution | `AgencyAttribution.php` | match/contribution verdicts, role vector, authority, level hierarchy |
+| 114 Intentions | `Intentions.php` | trigger → registered → active → monitoring → done/suspended; deadline enforcement |
+| 115 Scenario Branches | `ScenarioBranches.php` | branch types, evaluation, pruning, portfolio conflict resolution |
+| 116 Novelty Governance | `NoveltyGovernance.php` | phases A–G; evidence bundle, counterexamples, governance gate, no self-admission |
+| 117 Symbol Grounding | `SymbolGrounding.php` | symbol/concept/sense records, semantic tests, change proposals, CONFLICTED status |
+| 118 Relation Networks | `RelationNetwork.php` | predicates, claims, inference rules, proof traces, conflict records |
+| 119 Inductive Rule Discovery | `InductiveRuleDiscovery.php` | goal types, candidate statuses, stop conditions, phase A–H, investigation log |
+| 120 Meta Rules | `MetaRuleManager.php` | meta-induction tasks, pattern candidates, projectability, governance proposals |
+| 121 Representation Discovery | `RepresentationDiscovery.php` | candidate sets, maturity guard, scope/conflict/provenance, NOT_REQUIRED participants |
+| 122 Thinking Operators | `ThinkingOperators.php` | operator contracts, candidates, equivalence search, stop conditions |
+| 123 Estimand Compilation | `EstimandCompiler.php` | identification/estimability, decision-relevant, refutation rules, handoffs |
+| 124 Skill Lifecycle | `SkillLifecycle.php` | S0→S5 states, shadow mode, governance-gated activation, rollback trace |
+| 125 World Model Sufficiency | `WorldModelSufficiency.php` | knowledge statuses, attributes, applicability scope, verdict/obligation flags |
+| 126 Spatiotemporal Model | `SpatiotemporalModel.php` | frame ID + units, transform direction, interpolation≠observation, loop closure residuals |
+| 127 Affordance Model | `AffordanceModel.php` | agent/embodiment/tool/environment, 14 components, 9 statuses, envelope, no self-admission |
 | 00BC §6 | `VerticalSlice.php` + `slice` CLI | §6.1 scenario, §6.3 artifacts (unused parts explicit `NOT_REQUIRED`), §6.5 criteria checked |
 
 Specified in the repository, **not yet implemented in PHP** (declared scope boundary;
 normative texts remain untouched in `docs/`, per `ITHINK_NO_SIMPLIFICATION = TRUE`):
 
-- Recipes 107 (episode linking), 113–127 (agency attribution, persistent intention,
-  scenario branches, novelty, symbol grounding, relation networks, induction, meta-rules,
-  representations, thinking operators, estimand compilation, skill lifecycle, world-model
-  sufficiency, spatiotemporal representation, affordances) — runtime registrations
-  00BB §§23, 29–43. AL-127 affordance is consumed as a blocking input by AL-128.
 - AL-130…158 (00BB §§49–77): structured discrepancy diagnosis, hypothesis synthesis/
   falsification, concept discovery, meta-abstraction, computational principles, autonomous
   research tasks, multilevel causal world model, spatiotemporal model, observer model,
@@ -227,8 +260,8 @@ normative texts remain untouched in `docs/`, per `ITHINK_NO_SIMPLIFICATION = TRU
   independent replication, cross-device conformance, or EXP execution is claimed; L1 status
   is not raised by passing unit tests (00BC §6.5.11). AL-129 never admits its own candidates —
   publication requires `GovernanceGate` with external approver + approval reference.
-- Recipes 107, 113–127 and AL-130…158 are registered above as specified-not-implemented;
-  they are not silently absent — same rule as `NOT_REQUIRED` participants in the slice trace.
+- AL-130…158 are registered above as specified-not-implemented; they are not silently absent —
+  same rule as `NOT_REQUIRED` participants in the slice trace.
 
 ## License
 

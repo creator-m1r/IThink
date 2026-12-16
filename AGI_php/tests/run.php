@@ -55,6 +55,13 @@ require_once __DIR__ . '/../src/EstimandCompiler.php';
 require_once __DIR__ . '/../src/SkillLifecycle.php';
 require_once __DIR__ . '/../src/WorldModelSufficiency.php';
 require_once __DIR__ . '/../src/SpatiotemporalModel.php';
+require_once __DIR__ . '/../src/DiscrepancyDiagnosis.php';
+require_once __DIR__ . '/../src/InformationReachability.php';
+require_once __DIR__ . '/../src/DiscrepancyHypothesisSynthesis.php';
+require_once __DIR__ . '/../src/NonObservation.php';
+require_once __DIR__ . '/../src/LocalSystemObjective.php';
+require_once __DIR__ . '/../src/UnplannedConsequences.php';
+require_once __DIR__ . '/../src/Batch2Slice.php';
 require_once __DIR__ . '/../src/AffordanceModel.php';
 
 use IThink\AgiPhp\Engine;
@@ -109,7 +116,23 @@ use IThink\AgiPhp\TransitionMechanism;
 use IThink\AgiPhp\TransitionModelKind;
 use IThink\AgiPhp\PredictionErrorLearner;
 use IThink\AgiPhp\GainModel;
+use IThink\AgiPhp\DiscrepancyHypothesisSynthesis;
+use IThink\AgiPhp\HypothesisStatus;
 use IThink\AgiPhp\VerticalSlice;
+use IThink\AgiPhp\Batch2Slice;
+use IThink\AgiPhp\InformationReachability;
+use IThink\AgiPhp\InformationRecord;
+use IThink\AgiPhp\InformationStatus;
+use IThink\AgiPhp\NonObservation;
+use IThink\AgiPhp\ObservationRecord;
+use IThink\AgiPhp\JustifiedAbsenceRecord;
+use IThink\AgiPhp\ObservationStatus;
+use IThink\AgiPhp\LocalSystemObjective;
+use IThink\AgiPhp\LocalSystemObjectiveRecord;
+use IThink\AgiPhp\LocalSystemStatus;
+use IThink\AgiPhp\UnplannedConsequences;
+use IThink\AgiPhp\UnplannedConsequenceCandidate;
+use IThink\AgiPhp\UnplannedConsequenceStatus;
 
 $pass = 0;
 $fail = 0;
@@ -561,6 +584,104 @@ check('slice governance pending, active unchanged (F-08)', ($slice['governance']
 check('slice artifacts §6.3 incl. explicit NOT_REQUIRED', count($slice['artifacts']) >= 18 && in_array('NOT_REQUIRED', array_column($slice['artifacts'], 'status'), true));
 check('slice provenance lineage COMPLETE', ($slice['provenance']['lineage']['status'] ?? '') === 'COMPLETE');
 check('slice all §6.5 criteria true', !in_array(false, $slice['successCriteria6_5'], true), json_encode($slice['successCriteria6_5']));
+
+// 21. Batch-2 slice (AL-107..127) end-to-end (synthetic fixture; maturity NOT inflated)
+echo "\n[Batch2 Slice]\n";
+$batch2 = (new Batch2Slice())->run();
+check('batch2 scenario runs', $batch2['scenario'] === 'batch-2 slice (AL-107..127) synthetic fixture; no physical claim', $batch2['scenario'] ?? '');
+check('batch2 contract COMPATIBLE', ($batch2['contract']['status'] ?? '') === 'COMPATIBLE', $batch2['contract']['status'] ?? '');
+check('batch2 episode linking ok', (int) ($batch2['episodeLinking']['links'] ?? 0) >= 2, json_encode($batch2['episodeLinking']));
+check('batch2 agency attribution has status', isset($batch2['agencyAttribution']['finalStatus']) && in_array($batch2['agencyAttribution']['finalStatus'], ['SUPPORTED','CONDITIONALLY_SUPPORTED','REFUTED','UNKNOWN']), json_encode($batch2['agencyAttribution']));
+check('batch2 symbol grounding grounded', $batch2['symbolGrounding']['grounded'] ?? false, json_encode($batch2['symbolGrounding']));
+check('batch2 spatiotemporal interpolation present', isset($batch2['spatiotemporal']['sample']['value']) && is_numeric($batch2['spatiotemporal']['sample']['value']), json_encode($batch2['spatiotemporal']));
+check('batch2 affordance component status present', isset($batch2['affordance']['component']) && is_string($batch2['affordance']['component']), json_encode($batch2['affordance']));
+check('batch2 governance active unchanged without approval', $batch2['governance']['activeUnchangedWithoutApproval'] ?? false === true, json_encode($batch2['governance']));
+check('batch2 limits synthetic only', count($batch2['limits']) >= 3, json_encode(array_slice($batch2['limits'], 0, 3)));
+
+// 22. AL-131 Hypothesis Synthesis
+echo "\n[AL-131 Hypothesis Synthesis]\n";
+$dhs = new DiscrepancyHypothesisSynthesis();
+$dhs->generateCandidate('disc-1', [], []);
+$cands = $dhs->allCandidates();
+check('AL-131 candidate generated', count($cands) === 1, json_encode($cands[0] ?? []));
+$hypId = $cands[0]['hypothesis_id'] ?? '';
+$candidate = $dhs->getCandidate($hypId);
+check('AL-131 candidate retrieved', $candidate !== null && $candidate->status === HypothesisStatus::DRAFT, $candidate?->status->value ?? 'null');
+$testPlan = $dhs->generateTestPlan($hypId);
+check('AL-131 test plan generated', isset($testPlan['hypothesis_id']) && $testPlan['hypothesis_id'] === $hypId, json_encode($testPlan));
+$inv = $dhs->invariants();
+check('AL-131 invariants count', count($inv) === 6, json_encode($inv));
+$m = $dhs->metrics();
+check('AL-131 metrics count', count($m) === 5, json_encode($m));
+
+// 22. AL-105 Information Reachability
+echo "\n[AL-105 Information Reachability]\n";
+$ir = new InformationReachability();
+$ir->registerRecord(new InformationRecord('r1', 'physics', 'velocity', 'm/s', 'sensor-a', 'log-2026-01', 't1', '2.5', null));
+$ir->registerRecord(new InformationRecord('r2', 'physics', 'velocity', 'm/s', 'sensor-b', 'log-2026-02', 't2', null, ['calibrated' => true]));
+$cl = $ir->classify('physics', 'velocity');
+check('AL-105 classify covered', $cl->status === InformationStatus::Covered, $cl->status->value);
+$stats = $ir->getCoverageStats('physics');
+check('AL-105 coverage stats', isset($stats['coverageRate']) && $stats['covered'] >= 2, json_encode($stats));
+$inv = $ir->invariants();
+check('AL-105 invariants', count($inv) === 4, json_encode($inv));
+$m = $ir->metrics();
+check('AL-105 metrics', count($m) === 4, json_encode($m));
+
+// 23. AL-104 Non-Observation and Justified Absence
+echo "\n[AL-104 Non-Observation]\n";
+$no = new NonObservation();
+$no->registerObservation(new ObservationRecord('o1', 'physics', 'velocity', 'm/s', 'sensor-a', 'prov-a', 't1', ObservationStatus::Observed, 'verified', 'prov-b'));
+$no->registerJustifiedAbsence(new JustifiedAbsenceRecord('ja1', 'physics', 'acceleration', 'm/s^2', 'none', 'prov-c', 't2', 'sensor not installed', 'unverified', null));
+$st = $no->getObservationStatus('physics', 'velocity');
+check('AL-104 observation status observed', $st === ObservationStatus::Observed, $st ? $st->value : 'null');
+$jst = $no->getJustification('physics', 'acceleration');
+check('AL-104 justification present', is_string($jst) && $jst !== '', $jst ?? 'null');
+$es = $no->getEvidenceStatus('physics');
+check('AL-104 evidence status present', is_string($es), $es ?? 'null');
+$inv = $no->invariants();
+check('AL-104 invariants count', count($inv) === 4, json_encode($inv));
+$m = $no->metrics();
+check('AL-104 metrics count', count($m) === 4, json_encode($m));
+
+// 24. AL-102 Local System Objective Alignment
+echo "\n[AL-102 Local System Objective]\n";
+$lso = new LocalSystemObjective();
+$lso->registerRecord(new LocalSystemObjectiveRecord('l1', 'physics', 'velocity', 'm/s', LocalSystemStatus::Valid, 'objective clearly defined', 'verified', 'prov-x'));
+$st2 = $lso->getStatus('l1');
+check('AL-102 status valid', $st2 === LocalSystemStatus::Valid, $st2 ? $st2->value : 'null');
+$jus = $lso->getJustification('velocity');
+check('AL-102 justification present', $jus !== null, $jus ?? 'null');
+$evs = $lso->getEvidenceStatus('physics');
+check('AL-102 evidence status', $evs === 'verified', $evs ?? 'null');
+$prov = $lso->getProvenance('l1');
+check('AL-102 provenance', $prov === 'prov-x', $prov ?? 'null');
+$inv = $lso->invariants();
+check('AL-102 invariants count', count($inv) === 4, json_encode($inv));
+$m = $lso->metrics();
+check('AL-102 metrics count', count($m) === 4, json_encode($m));
+
+// 25. AL-101 Unplanned Consequences
+echo "\n[AL-101 Unplanned Consequences]\n";
+$uc = new UnplannedConsequences();
+$ucc = new UnplannedConsequenceCandidate(
+    'ucc1', 'action1', 'v1', null, 'unexpected temperature rise', 'temperature', 'C', 't1', 't1-t3', '2h', '72h',
+    'sensor', 's1', 'prov-ucc', 'high', 'OUTSIDE_COVERAGE',
+    ['unit-alpha', 'unit-beta'], ['group-a'], ['group-c'], 'baseline_window_24h', null, [], ['group-alpha:beneficial', 'group-beta:mixed'],
+    'high', 'reversible', 'localized', ['sensor drift'], ['external weather'],
+    UnplannedConsequenceStatus::DetectedUnverified->value, null, [], [], 'multiple metrics', 'pending',
+    'owner-x', 'auth-y', null, ['is it thermal?'], 't4', 't5',
+    UnplannedConsequenceStatus::DetectedUnverified, 'open', 'reviewer-1', '1.0'
+);
+$uc->registerUCC($ucc);
+$uc2 = $uc->getUCC('ucc1');
+check('AL-101 UCC stored', $uc2?->uccId === 'ucc1', $uc2?->uccId ?? 'null');
+$all = $uc->getAllUCCs();
+check('AL-101 all UCCs', count($all) === 1, json_encode(array_slice($all, 0, 1)));
+$inv = $uc->invariants();
+check('AL-101 invariants count', count($inv) === 14, json_encode($inv));
+$m = $uc->metrics();
+check('AL-101 metrics count', count($m) === 11, json_encode($m));
 
 echo "\n=== Results: $pass passed, $fail failed ===\n";
 exit($fail === 0 ? 0 : 1);
