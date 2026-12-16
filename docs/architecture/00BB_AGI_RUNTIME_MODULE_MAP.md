@@ -1311,3 +1311,27 @@ All recipes 97–100 remain L1; EXP-97–100 are planned, not executed. Runtime 
 **Протокол:** [21_AL129_COMPETING_HYPOTHESES_AND_DISCRIMINATING_INTERVENTIONS.md](../experiments/21_AL129_COMPETING_HYPOTHESES_AND_DISCRIMINATING_INTERVENTIONS.md).
 
 **Зрелость:** C++20 reference fixture for a finite synthetic hypothesis set; спецификации остаются L1. Физическая проверка, независимое воспроизведение и production runtime integration не заявляются.
+
+
+---
+
+## 48. AL-129: обнаружение недостаточности реестра гипотез
+
+**Target:** `al129_hypothesis_discrimination`.
+
+**Расширенный поток:** `CandidateHypothesisSet → RegisteredActionsAndObservations → ResidualProfileForEveryCandidate → CompatibilityGate → MODEL_SET_COMPATIBLE | MODEL_SET_INADEQUATE → DiagnosticDiscrepancyRecord → NewEvidenceOrHypothesisProposal → GovernanceHandoff`.
+
+**Реализованные элементы:**
+- оценка совместимости каждого кандидата по RMSE на одной и той же последовательности зарегистрированных действий;
+- заранее заданный предел совместимости и отказ от постфактум подбора допуска;
+- статус `MODEL_SET_INADEQUATE`, если ни один кандидат не проходит предел или реестр пуст;
+- сохранение всех оценок, включая лучший по RMSE вариант, исключительно как диагностического кандидата;
+- запрет преобразовывать относительное ранжирование несовместимых кандидатов в выбор истины;
+- проверки конечности наблюдения и допустимости tolerance;
+- 11 внутренних детерминированных проверок второго target.
+
+**Диагностическая граница:** `MODEL_SET_INADEQUATE` не означает автоматически «найден новый механизм». Это сигнал, что текущий реестр не объясняет наблюдения в пределах объявленной метрики и допуска. Перед добавлением механизма должны быть проверены измерительный тракт, единицы, временная привязка, action mapping, начальное состояние, возмущения, режим системы и дефекты реализации.
+
+**Протокол:** [22_AL129_MODEL_SET_INADEQUACY_AND_MODEL_DISCREPANCY.md](../experiments/22_AL129_MODEL_SET_INADEQUACY_AND_MODEL_DISCREPANCY.md).
+
+**Зрелость:** C++20 synthetic reference fixture; AL-129 остаётся L1. Детерминированные perturbation checks не являются статистической шумовой моделью. Независимая физическая валидация и production runtime integration не заявляются.
