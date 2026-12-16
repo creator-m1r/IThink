@@ -2242,3 +2242,30 @@ All recipes 97–100 remain L1; EXP-97–100 are planned, not executed. Runtime 
 **Научная основа и полный протокол:** [47_AL154_FALSIFICATION_COUNTEREXAMPLES_AND_COMPETING_EVIDENCE.md](../experiments/47_AL154_FALSIFICATION_COUNTEREXAMPLES_AND_COMPETING_EVIDENCE.md).
 
 **Зрелость:** L1 specification; 260 процедурных шагов, 103 инвариантов, 50 запланированных экспериментов, 93 проектных компонентов.
+
+
+---
+
+## 74. AL-155: причинное моделирование, идентификация механизмов и проверка вмешательств
+
+**CausalMechanismModelingAndInterventionReasoning** формализует причинный вопрос, графы и структурные уравнения, предпосылки идентификации, интервенции do(X=x), потенциальные исходы, контрфактуалы и проверку механизмов. Корреляция, временное предшествование, предсказательная точность и инвариантность не считаются самостоятельным доказательством причинности.
+
+**Поток:** Causal Question → Estimand → Variable & Context Registry → Alternative DAG/SCM → Confounding & Identification Audit → Intervention Semantics → Counterfactual Scenarios → Mechanism Decomposition → Falsification Tests → Transportability & Invariance Checks → Causal Status → Versioned Revision.
+
+**88 предлагаемых компонентов:** CausalQuestionParser, CausalEstimandRegistry, VariableOntologyBinder, VariableRoleClassifier, TemporalVariableIndexer, CausalGraphStore, AlternativeGraphRegistry, EdgeEvidenceBinder, StructuralEquationRegistry, ExogenousFactorRegistry, DynamicCausalGraphCompiler, FeedbackLoopUnroller, ConfounderCandidateFinder, ColliderDetector, MediatorDetector, SelectionBiasAnalyzer, BackdoorPathAnalyzer, FrontdoorCriterionChecker, AdjustmentSetEnumerator, CausalIdentificationChecker, PotentialOutcomeRegistry, CounterfactualContrastBuilder, TreatmentEffectTypeResolver, PopulationScopeRegistry, InterventionOperatorCompiler, DoOperatorExecutor, InterventionFeasibilityChecker, JointInterventionPlanner, CounterfactualWorldBuilder, StructuralEquationSolver, MechanismPathDecomposer, MediatorPathAnalyzer, NecessaryConditionChecker, SufficientConditionChecker, INUSConditionAnalyzer, CausalDiscoveryMethodSelector, ConditionalIndependenceTester, MarkovEquivalenceResolver, PartialGraphPreserver, GraphStabilityAnalyzer, RandomizedExperimentDesigner, QuasiExperimentAssumptionChecker, InstrumentalVariableAuditor, DifferenceInDifferencesAuditor, RegressionDiscontinuityAuditor, NegativeControlPlanner, PlaceboTestGenerator, CausalEffectEstimator, EffectHeterogeneityAnalyzer, MissingnessMechanismAuditor, UnmeasuredConfoundingSensitivity, CausalUncertaintyRegistry, MechanismFalsificationPlanner, AlternativeMechanismComparator, CausalInvariantTester, EnvironmentShiftDetector, MechanismChangeDetector, TransportabilityAnalyzer, TargetPopulationMapper, DynamicSystemCausalModel, LagStructureAnalyzer, NonlinearMechanismRegistry, PhysicalConstraintChecker, DimensionalConsistencyChecker, CausalRootCauseLocalizer, ModelResidualAnalyzer, InterventionOutcomeSimulator, ActionConstraintEvaluator, ReversibilityAnalyzer, SideEffectImpactAnalyzer, HumanInterventionApprovalGate, ExperimentSafetyGate, PrivacyBoundaryChecker, CausalProvenanceGraph, VersionedCausalModelStore, CausalRevisionProposal, DependentPredictionInvalidator, CausalReportBuilder, SparseCausalGraphIndex, CounterfactualBranchBudgeter, DeterministicGraphScheduler, CPUCostEstimator, MemoryBudgetController, UnknownCauseRegistry, NonIdentifiabilityReporter, CausalScopeLimiter, MechanismTraceRecorder, CausalClaimStatusAdjudicator.
+
+**Обязательные контракты:**
+- наблюдение и do-интервенция семантически различаются;
+- идентификация отделена от оценивания;
+- все предпосылки и неизмеренное смешение явны;
+- статические DAG ацикличны, обратная связь индексируется по времени;
+- Markov-equivalent и частично ориентированные графы сохраняются;
+- контрфактуал маркируется как гипотетический, не как наблюдаемый факт;
+- инвариантность не объявляется доказательством причинности;
+- реальные действия требуют отдельного человеческого допуска;
+- 50 экспериментов EXP-155-01–50 запланированы, не выполнены; 260 шагов, 109 инвариантов и 88 проектных компонентов описаны на уровне L1;
+- AL-155 не доказывает AGI или сознание.
+
+**Научная основа и полный протокол:** [48_AL155_CAUSAL_MECHANISM_MODELING_AND_INTERVENTION_REASONING.md](../experiments/48_AL155_CAUSAL_MECHANISM_MODELING_AND_INTERVENTION_REASONING.md).
+
+**Зрелость:** L1 specification; 260 процедурных шагов, 109 инвариантов, 50 запланированных экспериментов, 88 проектных компонентов.
