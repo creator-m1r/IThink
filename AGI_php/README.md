@@ -88,7 +88,7 @@ php bin/ithink.php help
 php bin/ithink.php slice
 php bin/ithink.php slice --output text
 
-# Full test suite (109 checks: core tick + AL-74…129 modules + Batch-2 slice + §6.4 failure scenarios)
+# Full test suite (114 checks: core tick + AL-74…129 modules + Batch-2 slice + §6.4 failure scenarios)
 php tests/run.php
 ```
 
@@ -137,6 +137,7 @@ AGI_php/
 │   ├── WorldModelSufficiency.php # AL-125 world-model sufficiency (knowledge statuses, attributes, applicability scope)
 │   ├── SpatiotemporalModel.php  # AL-126 spatiotemporal model (frame ID + units, transform direction A←B)
 │   ├── AffordanceModel.php      # AL-127 affordance modeling and validation (14 components, no self-admission)
+│   ├── DiscrepancyHypothesisSynthesis.php # AL-131 hypothesis synthesis & falsification of new explaining hypotheses from unexplained observations
 │   ├── Batch2Slice.php         # Batch-2 chain orchestrator AL-107..127 on one Engine tick
 │   ├── DiscrepancyDiagnosis.php # AL-130 structured discrepancy diagnosis (fault hypothesis matrix)
 │   ├── InformationReachability.php # AL-105 information reachability / observability boundary map

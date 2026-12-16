@@ -139,6 +139,8 @@
 | 173 | [Дросселирование информационного потока: backpressure, нагрузка внимания и управление прерываниями](173_BACKPRESSURE_THROTTLING_ATTENTIONAL_LOAD_AND_INTERRUPTION_CONTROL.md) | Backpressure / throttling / load levels / interruptions / recovery |
 | 174 | [Метрологическая прослеживаемость: цепочка сопоставлений, калибровка и происхождение чисел](174_METROLOGICAL_TRACEABILITY_CHAIN_COMPARISONS_CALIBRATION_AND_PROVENANCE.md) | Traceability / calibration chain / uncertainty / reference hierarchy |
 | 175 | [Информационная релевантность: меры, информационный след и выборка в информационном поиске](175_INFORMATION_RELEVANCE_MEASURES_INFORMATION_SCENT_AND_SEARCH_SAMPLING.md) | Relevance / information scent / precision-recall / coverage / stopping |
+| 176 | [Трансляция декларативного знания в операцию: разбор правила на шаги, проверка исполнимости и компиляция процедуры](176_DECLARATIVE_TO_PROCEDURAL_TRANSLATION_EXECUTABILITY_AND_KNOWLEDGE_COMPILATION.md) | Declarative → procedural / executability / compilation / traceability |
+| 177 | [Контракт допустимости недетерминизма: когда случайность, приближение и вариативность исполнения разрешены и чем ограничены](177_NONDETERMINISM_ADMISSIBILITY_CONTRACT_RANDOMNESS_APPROXIMATION_AND_REPRODUCIBILITY.md) | Nondeterminism / randomness / approximation / reproducibility / contract |
 
 ## Базовый контур
 
