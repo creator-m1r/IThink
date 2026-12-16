@@ -7,7 +7,7 @@
 
 [15 Cycle](15_UNIFIED_COGNITIVE_CYCLE.md) · [00BB Runtime](../architecture/00BB_AGI_RUNTIME_MODULE_MAP.md) · [00BA Theory](../architecture/00BA_FUNCTIONAL_UNIFIED_BRAIN_ALGORITHMS.md)
 
-## Рецепты единого мозга (07–76)
+## Рецепты единого мозга (07–80)
 
 | # | Файл | Зерно |
 |---|------|-------|
@@ -72,6 +72,10 @@
 | 74 | [Типизированные контракты операций и совместимость интерфейсов](74_TYPED_OPERATION_CONTRACTS_AND_INTERFACE_COMPATIBILITY.md) | Preconditions / postconditions / semantic compatibility |
 | 75 | [Трассировка преобразований информации и потерь](75_INFORMATION_TRANSFORMATION_AND_LOSS_PROVENANCE.md) | Data lineage / transformation ledger / information loss |
 | 76 | [Выбор способа закрытия пробела и регрессионная проверка](76_GAP_REPAIR_COMPOSITION_AND_REGRESSION_VERIFICATION.md) | Repair selection / regression / rollback / governance |
+| 77 | [Мониторинг продвижения и изменение состояния задачи](77_PROGRESS_MONITORING_AND_STATE_DELTA.md) | Progress ledger / evidence delta / regression |
+| 78 | [Обнаружение циклов и непродуктивных действий](78_CYCLE_DETECTION_AND_UNPRODUCTIVE_ACTION_CONTROL.md) | Cycle signatures / livelock / safe retry |
+| 79 | [Распределение вычислительных ресурсов и продолжение](79_COMPUTATIONAL_RESOURCE_ALLOCATION_AND_CONTINUATION_POLICY.md) | VOC / budgets / safety reserve |
+| 80 | [Проверка завершения и достаточности результата](80_COMPLETION_VERIFICATION_AND_RESULT_SUFFICIENCY.md) | Completion contract / independent check / residual risks |
 
 ## Базовый контур
 
