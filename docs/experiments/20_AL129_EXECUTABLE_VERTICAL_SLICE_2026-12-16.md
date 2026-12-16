@@ -2,7 +2,7 @@
 
 **Дата:** 2026-12-16  
 **Версия отчёта:** 1.0  
-**Статус:** локальный C++20 reference harness реализован и проверен; GitHub Actions добавлен, результат CI ожидается отдельно.  
+**Статус:** локальный C++20 reference harness реализован и проверен; GitHub Actions run 767 для commit `f5e98b7` завершился success, включая структурный валидатор, CMake configure/build и CTest. Более поздние изменения затрагивали только документацию и проходят отдельные push runs.  
 **Связи:** AL-15, AL-74, AL-75, AL-85, AL-86, AL-88, AL-108, AL-128, AL-129; runtime map 00BB; аудит 00BC.  
 **Нормативное правило:** `ITHINK_NO_SIMPLIFICATION = TRUE`.
 
@@ -186,7 +186,7 @@ Vertical slice: PASS
 - аппаратная portability matrix;
 - runtime интеграция с AL-15, AL-74/75, AL-85/86, AL-88, AL-108 и AL-128;
 - human approval UI / access control;
-- GitHub Actions результат для commit, добавившего fixture (ожидается после push; локальный тест не подменяет CI).
+- CI run 767: success на commit `f5e98b7acc3b1c0d34f1db1fc8b93f0b7c907049`; все шаги structural validation, CMake configure, C++ build и CTest завершились success. [Workflow run 767](https://github.com/creator-m1r/IThink/actions/runs/49726484309).
 
 ## 11. Следующие эксперименты
 
