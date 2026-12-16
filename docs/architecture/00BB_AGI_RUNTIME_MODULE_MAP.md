@@ -1017,3 +1017,40 @@ All recipes 97–100 remain L1; EXP-97–100 are planned, not executed. Runtime 
 - AL-123 не доказывает причинность, сознание, понимание или достижение AGI.
 
 **Статус:** спецификация L1; EXP-123-01–24 запланированы и не выполнены; runtime-реализация, независимая валидация и фактическое причинное исследование не заявляются.
+
+---
+
+## 40. Runtime: приобретение навыков из опыта и управление жизненным циклом (AL-124)
+
+**ExperienceToSkillManager** принимает версионированные эпизоды, трассы действий, критерии результата и обратную связь; формирует кандидаты навыков, задаёт контракты, проверяет независимую воспроизводимость и перенос, измеряет интерференцию/регрессию и подготавливает предложение о допуске. Модуль не обучает базовую модель автоматически, не меняет канонические алгоритмы и не утверждает собственный кандидат.
+
+**Поток:**
+
+`ExperienceEpisode → Provenance/Quality Audit → Outcome/Attribution Hypotheses → Existing Skill/Rule/Operator Lookup → Skill Candidate → Typed Contract + Applicability Envelope → Independent Validation → Near/Far Transfer Tests → Old-Skill Regression + Interference Audit → Independent Governance → Shadow/Pilot → Admission → Monitoring/Revalidation/Retirement`
+
+**Входные контракты:** AL-15 — общий цикл; AL-23 — действие и результат; AL-31–39 — обработка опыта, целей и гипотез; AL-54–58 — provenance, качество свидетельств, неопределённость и восстановление; AL-62–68 — проверка и экспериментальный цикл; AL-71–84 — понятия, правила, уроки и границы обобщения; AL-87–96 — контрфактическая проверка, доказательства и перенос; AL-100 — делегирование; AL-103–112 — конфликты, трасса и самомодель; AL-119 — объектные правила; AL-120 — метаправила; AL-122 — новые операции; AL-123 — причинный estimand.
+
+**Обязательные записи:** ExperienceRecord; EpisodeQualityReport; GoalAndOutcomeSpec; ActionSequenceTrace; AttributionHypothesisSet; AlternativeExplanationRegistry; LearningSignalLedger; SkillCandidate; SkillContract; TriggerCondition; ApplicabilityEnvelope; SkillPolicy; ResourceAndRiskEnvelope; ReplaySelectionManifest; TransferTestPlan; RetentionAndInterferenceReport; RegressionReport; SkillAdmissionProposal; SkillLineage; SkillMonitoringPlan; SkillRetirementProposal; CompleteLearningTrace.
+
+**Контракты:**
+- опыт, цель, действия, измерения, обратная связь и версии среды регистрируются до обобщения;
+- наблюдение, самоотчёт, экспертное суждение и вывод исполнителя разделяются;
+- единичный успех не создаёт универсального навыка; успешные и неуспешные эпизоды сохраняются;
+- причинная атрибуция не выводится из временного следования; неразрешённая атрибуция остаётся UNKNOWN/UNRESOLVED;
+- существующие навыки, правила и операции проверяются до создания нового кандидата;
+- SkillCandidate не равен SkillContracted, Validated или Admitted;
+- контракт включает предусловия, постусловия, инварианты, ошибки, завершение, ресурсы, побочные эффекты и полномочия;
+- ApplicabilityEnvelope содержит проверенные условия, границы и контрпримеры;
+- validation и holdout отделены от данных формирования/настройки; загрязнение holdout аннулирует соответствующую проверку;
+- near transfer, far transfer, retention, forward/backward transfer проверяются раздельно;
+- negative transfer, interference, forgetting и loss of plasticity не сводятся к одной метрике;
+- baseline старых навыков фиксируется до допуска нового и повторно проверяется после него;
+- средняя метрика не может скрывать критический регресс или нарушение контракта;
+- replay и любая стратегия сохранения опыта подлежат отдельному сравнению по качеству, стоимости и памяти;
+- генератор только создаёт SkillAdmissionProposal; независимый governance обязателен;
+- непроверенный кандидат не получает полномочий продуктивного исполнения;
+- изменение среды, контракта, зависимости, распределения входов или конфигурации запускает revalidation;
+- rollback и сохранение lineage обязательны; retirement не уничтожает историю;
+- AL-124 не доказывает сознание, понимание или достижение AGI.
+
+**Статус:** спецификация L1; EXP-124-01–24 запланированы и не выполнены; runtime-реализация, независимая валидация, автоматическое обучение базовой модели и допуск навыков не заявляются.
