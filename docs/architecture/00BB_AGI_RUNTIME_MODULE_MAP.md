@@ -2460,3 +2460,19 @@ All recipes 97–100 remain L1; EXP-97–100 are planned, not executed. Runtime 
 **Зрелость:** L1 specification; 20 алгоритмов, 59 инвариантов, 40 запланированных экспериментов. Реализация и независимая валидация не заявлены.
 
 **Полный протокол:** [00AR-04_AL-AR04-165_CAUSAL_MECHANISM_MODULARITY_AUTONOMY_AND_ENVIRONMENTAL_INVARIANCE.md](00AR-04_AL-AR04-165_CAUSAL_MECHANISM_MODULARITY_AUTONOMY_AND_ENVIRONMENTAL_INVARIANCE.md).
+
+---
+
+## 85. AL-166: многошкальное временное причинное восстановление и идентификация с учётом дискретизации
+
+**MultiscaleTemporalCausalReconstructionAndSamplingAwareIdentification** — специализированный temporal measurement layer. Он не дублирует алгоритм 47 по восстановлению feedback loops, AL-155 по SCM/causal discovery, AL-164 по latent-state estimation и AL-165 по mechanism invariance. AL-166 устанавливает, какие временные утверждения вообще разрешимы при фактической схеме регистрации: clocks, offsets/drift, process/observation/ingestion time, sensor/transport/filter latency, точечные и интервальные измерения, sampling rate, aliasing, temporal aggregation, multi-rate alignment, irregular/event-triggered sampling, time-scale separation и temporal identifiability.
+
+**20 алгоритмов:** AL166-01 постановка задачи временной причинной разрешимости; AL166-02 реестр каналов и часов; AL166-03 разделение времени процесса/наблюдения/доставки; AL166-04 оценка смещения и дрейфа часов; AL166-05 декомпозиция измерительной задержки; AL166-06 классификация семантики временного измерения; AL166-07 обнаружение алиасинга и недостаточной частоты; AL166-08 аудит временной агрегации; AL166-09 разрешимость причинного порядка; AL166-10 сопоставление многочастотных рядов; AL166-11 анализ нерегулярной/событийной выборки; AL166-12 разделение временных масштабов; AL166-13 выявление смешения режимов; AL166-14 чувствительность к временной сетке; AL166-15 временная идентифицируемость; AL166-16 ограниченная проверка predictive direction; AL166-17 проектирование различающего измерения; AL166-18 временная сопоставимость сред; AL166-19 сборка TemporalCausalModelManifest; AL166-20 управляемая передача и запрет ложной причинной уверенности.
+
+**Обязательные контракты:** исходные временные метки неизменяемы; process-time, observation-time и ingestion-time разделены; clock offset/drift и задержки измерительного тракта разделены; агрегат не считается точечным измерением; upsampling не создаёт информацию; downsampling/aggregation требуют аудита потерь; multi-rate alignment сохраняет lineage; aliasing и недостаточная частота могут сделать причинный порядок неразрешимым; temporal precedence и predictive direction не равны causal effect; Granger-подобный результат не является универсальным causal oracle; UNKNOWN/UNRESOLVED не превращаются в FALSE; equivalence classes сохраняются; temporal holdout защищён от leakage; предложения дополнительных измерений не запускают оборудование.
+
+**Связи:** алгоритм 47; AL-135, AL-140, AL-141, AL-149, AL-155, AL-164, AL-165; AL-091/092 (различающие измерения), AL-128 (ресурсный бюджет), AL-130/111 (provenance/replay), AL-136 (world model).
+
+**Зрелость:** L1 specification; 20 алгоритмов, 55 инвариантов, 40 запланированных экспериментов. Реализация и независимая валидация не заявлены.
+
+**Полный протокол:** [00AR-04_AL-AR04-166_MULTISCALE_TEMPORAL_CAUSAL_RECONSTRUCTION_AND_SAMPLING_AWARE_IDENTIFICATION.md](00AR-04_AL-AR04-166_MULTISCALE_TEMPORAL_CAUSAL_RECONSTRUCTION_AND_SAMPLING_AWARE_IDENTIFICATION.md).
