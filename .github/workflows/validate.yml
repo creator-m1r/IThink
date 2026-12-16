@@ -23,7 +23,7 @@ jobs:
         run: |
           composer validate --no-check-publish --working-dir=AGI_php
           composer dump-autoload --working-dir=AGI_php --no-interaction
-          php -r "require 'AGI_php/vendor/autoload.php'; if (!enum_exists('IThink\\AgiPhp\\LineageNodeKind') || !enum_exists('IThink\\AgiPhp\\LineageEdgeType') || !class_exists('IThink\\AgiPhp\\Al030ProvenanceProjection')) { exit(1); } echo 'Composer lineage autoload OK'.PHP_EOL;"
+          php -r "require 'AGI_php/vendor/autoload.php'; if (!enum_exists('IThink\\AgiPhp\\LineageNodeKind') || !enum_exists('IThink\\AgiPhp\\LineageEdgeType') || !class_exists('IThink\\AgiPhp\\Al030ProvenanceProjection') || !class_exists('IThink\\AgiPhp\\Al030EnvelopeProjectionNormalizer')) { exit(1); } echo 'Composer lineage autoload OK'.PHP_EOL;"
 
       - name: Run AGI PHP deterministic test suite
         run: php AGI_php/tests/run.php
