@@ -394,6 +394,7 @@ check('multi-parent lineage remains incomplete when a transform provenance link 
 echo "\n[AL-195-A41 Lineage Graph]\n";
 check('AL-030 CamelCase evidence node types map to canonical lineage kinds', LineageNodeKind::fromAl030Type('EvidenceRecord') === LineageNodeKind::EvidenceRecord && LineageNodeKind::fromAl030Type('SourceRecord') === LineageNodeKind::SourceRecord);
 check('AL-030 evidence relations map without conflating supports with provenance', LineageEdgeType::fromAl030Relation('supports') === LineageEdgeType::Supports && !LineageEdgeType::Supports->isProvenanceDependency() && LineageEdgeType::fromAl030Relation('derived_from') === LineageEdgeType::DerivedFrom && LineageEdgeType::DerivedFrom->isProvenanceDependency());
+check('shared-data relation is typed as a dependency association, not a directed ancestry edge', LineageEdgeType::fromAl030Relation('shares_data_with') === LineageEdgeType::SharesDataWith && LineageEdgeType::SharesDataWith->isDependencyAssociation() && !LineageEdgeType::SharesDataWith->isProvenanceDependency());
 $associationGraph = new LineageGraph(
     [
         ['id' => 'source-record', 'kind' => 'source_record'],
@@ -421,6 +422,15 @@ $measurementGraph = new LineageGraph(
     [['from' => 'instrument-1', 'to' => 'measurement-1', 'type' => 'MEASURED_BY']],
 );
 check('measurement provenance relation contributes to ancestry', $measurementGraph->ancestorReport('measurement-1')['ancestors'] === ['instrument-1']);
+$sharedDataGraph = new LineageGraph(
+    [
+        ['id' => 'dataset-left', 'kind' => 'dataset'],
+        ['id' => 'dataset-right', 'kind' => 'dataset'],
+    ],
+    [['from' => 'dataset-left', 'to' => 'dataset-right', 'type' => 'SHARES_DATA_WITH']],
+);
+$sharedDataComparison = $sharedDataGraph->compareTargets('dataset-left', 'dataset-right');
+check('shared-data association groups dependent datasets without creating ancestry or a cycle', $sharedDataComparison['status'] === 'SHARED_DEPENDENCY_FOUND' && $sharedDataComparison['commonAncestors'] === [] && count($sharedDataComparison['sharedDependencyEdges']) === 1);
 $lineage = new ProvenanceLedger();
 $lineage->registerSource(new Artifact('root-a', 'measured', source: 'dataset-A', contentDigestInput: 'a', sourceIdentity: 'dataset-origin-42'));
 $lineage->registerSource(new Artifact('root-b', 'measured', source: 'dataset-B', contentDigestInput: 'b', sourceIdentity: 'dataset-origin-B'));
