@@ -372,3 +372,36 @@ All recipes 97–100 remain L1; EXP-97–100 are planned, not executed. Runtime 
 - закрытие записи не объявляется доказательством отсутствия иных последствий.
 
 Статус: L1; EXP-101-01–12 не выполнены; программная реализация не заявляется.
+
+
+---
+
+## 19. Runtime: локально-системная согласованность (102)
+
+**LocalSystemAlignmentAuditor** выполняет cross-level audit между целями системы и локальными целями подсистем в рамках одного Cognitive Identity.
+
+Обязательные записи:
+- versioned system boundary and goal hierarchy;
+- local objective and metric registry;
+- proxy validity envelope and proxy-gap evidence;
+- interdependency graph and typed flow edges;
+- cost/risk/workload displacement ledger;
+- aggregation rules and assumptions;
+- local/system alignment relations;
+- counterexamples and model alternatives;
+- warrant-debt register;
+- handoff owner, authorization and closure evidence.
+
+Контракты:
+- локальные метрики не подменяют системные цели;
+- границы и исключённые участники видимы;
+- неизвестные потоки сохраняются как UNKNOWN;
+- сумма локальных оптимумов не объявляется глобальным оптимумом;
+- изменения KPI и стимулов требуют версии и повторной проверки;
+- причинность не выводится из корреляции;
+- нормативные конфликты передаются владельцу цели;
+- 102 не изменяет runtime policy, бюджет, распределение ресурсов и права;
+- 101 получает ссылки на фактически обнаруженные unintended outcomes;
+- 97/98 получают формализованные альтернативы и модельные неопределённости.
+
+Статус: L1; EXP-102-01–12 не выполнены; программная реализация не заявляется.
