@@ -86,10 +86,26 @@ final class Al030EnvelopeProjectionNormalizer
                 return $this->rejected('FIELD_MUST_BE_LIST', ['field' => $field]);
             }
         }
-        foreach (['causal_context', 'valid_time', 'completeness_manifest'] as $field) {
+        foreach (['causal_context', 'valid_time'] as $field) {
             if (!is_array($dto[$field]) && $dto[$field] !== null) {
                 return $this->rejected('FIELD_MUST_BE_OBJECT_OR_NULL', ['field' => $field]);
             }
+        }
+        if (!is_array($dto['completeness_manifest']) ||
+            array_diff(array_keys($dto['completeness_manifest']), ['lineage_complete', 'gaps']) !== [] ||
+            !is_bool($dto['completeness_manifest']['lineage_complete'] ?? null) ||
+            !is_array($dto['completeness_manifest']['gaps'] ?? null) ||
+            !array_is_list($dto['completeness_manifest']['gaps'])) {
+            return $this->rejected('COMPLETENESS_MANIFEST_INVALID');
+        }
+        foreach ($dto['completeness_manifest']['gaps'] as $gapIndex => $gap) {
+            if (!is_array($gap) || array_diff(array_keys($gap), ['code', 'details']) !== [] ||
+                !is_string($gap['code'] ?? null) || trim($gap['code']) === '') {
+                return $this->rejected('COMPLETENESS_GAP_INVALID', ['index' => $gapIndex]);
+            }
+        }
+        if ($dto['completeness_manifest']['lineage_complete'] && $dto['completeness_manifest']['gaps'] !== []) {
+            return $this->rejected('COMPLETENESS_MANIFEST_CONTRADICTORY');
         }
         if (!is_string($dto['producer_incarnation']) || trim($dto['producer_incarnation']) === '' ||
             !is_string($dto['producer_role']) || trim($dto['producer_role']) === '' ||
@@ -153,7 +169,7 @@ final class Al030EnvelopeProjectionNormalizer
                     'id' => $id,
                     'kind' => $normalized['kind'],
                     'version' => $normalized['version'],
-                    'lineageComplete' => $normalized['lineageComplete'],
+                    'lineage_complete' => $normalized['lineageComplete'],
                     'externalId' => $normalized['externalId'],
                     'externalKind' => $kind,
                 ];
@@ -201,6 +217,17 @@ final class Al030EnvelopeProjectionNormalizer
                 'to' => $to['id'],
                 'relation' => $edge['relation'],
             ];
+        }
+
+        foreach ($dto['completeness_manifest']['gaps'] as $gap) {
+            $gaps[] = [
+                'type' => 'AL030_COMPLETENESS_GAP',
+                'code' => $gap['code'],
+                'details' => $gap['details'] ?? null,
+            ];
+        }
+        if (!$dto['completeness_manifest']['lineage_complete'] && $dto['completeness_manifest']['gaps'] === []) {
+            $gaps[] = ['type' => 'AL030_COMPLETENESS_UNDECLARED_GAP'];
         }
 
         return [
