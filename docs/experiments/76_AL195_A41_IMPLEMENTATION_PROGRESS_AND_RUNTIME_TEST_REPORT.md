@@ -22,9 +22,11 @@
 Новый детерминированный компонент:
 
 - принимает узлы из явного `LineageNodeKind` и направленные рёбра из `LineageEdgeType` (upstream → downstream);
+- поддерживает проекцию базовых node/relation names из AL-030 (`SourceRecord`, `EvidenceRecord`, `Claim`, `derived_from`, `supports`, `cites` и др.);
 - проверяет наличие ID и типа каждого узла;
 - отклоняет повторные ID узлов, повторные рёбра, self-loop и неизвестные endpoints;
-- выполняет топологическую проверку и отклоняет циклический граф;
+- выполняет топологическую проверку и отклоняет циклы только в provenance/dependency-рёбрах;
+- хранит ассоциативные evidence-рёбра (`supports`, `contradicts`, `qualifies`, `verified_by`, `cites`, `supersedes`, `used_in_decision`) отдельно от причинной ancestry-проекции; циклические ссылки и взаимные цитирования не объявляются циклами происхождения;
 - вычисляет полное множество предков цели, а не только одну ветвь;
 - возвращает корневые узлы и статус полноты lineage;
 - находит общих предков двух целей;
@@ -58,7 +60,7 @@
 
 ### 2.3. `AGI_php/tests/run.php`
 
-Добавлены 22 регрессионные проверки:
+Добавлены 27 регрессионных проверок:
 
 1. неполные provenance links дают `LINEAGE_INCOMPLETE`;
 2. multi-parent composition сохраняет все корневые источники;
@@ -81,7 +83,12 @@
 19. пустая source identity отклоняется с `G75-E12`;
 20. сравнение одного target с самим собой возвращает `IDENTICAL_TARGET`;
 21. fingerprint различает графы с одинаковыми множествами предков, но разной топологией вывода;
-22. канонический graph hash не зависит от порядка добавления узлов и рёбер.
+22. канонический graph hash не зависит от порядка добавления узлов и рёбер;
+23. CamelCase-типы AL-030 преобразуются в канонические node kinds;
+24. relation names AL-030 отображаются в типизированные рёбра без смешения supports и provenance;
+25. циклические цитаты сохраняются как ассоциации, не создавая provenance cycle;
+26. supports-связи сохраняются, но не становятся derivation ancestors;
+27. measured_by учитывается как provenance dependency для происхождения измерения.
 
 ## 3. Изменения CI
 
@@ -114,7 +121,7 @@
 
 ## 5. Runtime verification status
 
-The PHP test step in GitHub Actions run **1302** is the verification target for the latest 22 AL-195-A41 fixtures, including identical-target handling, topology-sensitive fingerprints and insertion-order-independent graph hashes. Its outcome is recorded only after the workflow completes; earlier run 1298 passed the previous 19-fixture suite.
+The PHP test step in GitHub Actions run **1308** is the verification target for the latest 27 AL-195-A41 fixtures, including AL-030 relation projection and separation of causal provenance edges from evidence associations. Run 1303 completed successfully for the previous 22-fixture suite.
 
 The earlier full-suite attempt exposed an existing AL-131 constructor argument mismatch. The call in `DiscrepancyHypothesisSynthesis::generateCandidate()` supplied a string where `counterexample_set` requires an array. The missing empty array argument was added, after which the PHP suite passed in run 1275. The corrected test and source-identity changes were subsequently exercised by run 1277.
 
@@ -124,6 +131,7 @@ The 22 new checks are synthetic deterministic regression fixtures. The previous 
 
 The following AL-195-A41 capabilities remain specification-only:
 
+- full AL-030 SourceRecord/EvidenceRecord/Claim lifecycle, signatures, authorization, trust profiles, access/retention policies and ProvenanceBundle acceptance; only a typed node/relation vocabulary projection is implemented;
 - classification of independence across data, instruments, calibration, preprocessing, software, models, theory and publication ancestry beyond explicit stable source identity;
 - probabilistic or statistical dependence estimation;
 - source identity resolution from external registries or scientific publication metadata;
