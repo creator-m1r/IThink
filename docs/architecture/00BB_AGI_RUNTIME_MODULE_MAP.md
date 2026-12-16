@@ -2117,3 +2117,34 @@ All recipes 97–100 remain L1; EXP-97–100 are planned, not executed. Runtime 
 **Научная основа и полный протокол:** [43_AL150_COUNTERFACTUAL_SIMULATION_MENTAL_EXPERIMENTS_AND_VERIFIED_PREDICTION.md](../experiments/43_AL150_COUNTERFACTUAL_SIMULATION_MENTAL_EXPERIMENTS_AND_VERIFIED_PREDICTION.md).
 
 **Зрелость:** L1 specification; 260 процедурных шагов, 80 инвариантов, 50 запланированных экспериментов.
+
+
+---
+
+## 70. AL-151: обучение на опыте, ревизия знаний и непрерывная проверка
+
+**ExperienceBasedKnowledgeRevisionAndContinualVerification** связывает зафиксированные прогнозы с последующими наблюдениями, измеряет ошибки, диагностирует причины расхождений, формирует опровержимые гипотезы и предлагает изолированные кандидаты изменения знаний. Активная база знаний не изменяется до прохождения независимого допуска.
+
+**Поток:** `ExperienceEvent → Provenance/Integrity Check → Frozen Forecast Match → Comparability Gate → Error Decomposition → Competing Explanations → Falsifiable Hypotheses → Independent Test Design → Knowledge Candidate/Diff → Quarantine → Regression + New-Context Validation → Independent Review → Accept/Reject/Defer → Versioned Knowledge → Shadow Evaluation → Monitored Activation/Rollback`.
+
+**80 предлагаемых компонентов:** `ExperienceEventRegistry`, `ImmutableExperienceLedger`, `ExperienceSourceVerifier`, `ExperienceContextResolver`, `ObservationNormalizer`, `RawObservationVault`, `PredictionOutcomeMatcher`, `ForecastFreezeRegistry`, `OutcomeDelayTracker`, `MeasurementUncertaintyAdapter`, `ExperienceDeduplicator`, `ExperienceProvenanceGraph`, `ExperienceIngestionQueue`, `ExperienceIntegrityAuditor`, `PredictionErrorMetricRegistry`, `ErrorDecompositionEngine`, `ForecastCalibrationMonitor`, `TemporalBacktestingEngine`, `TailErrorAnalyzer`, `BaselineModelRegistry`, `DistributionShiftDetector`, `CovariateShiftAnalyzer`, `ConceptShiftAnalyzer`, `MechanismChangeDetector`, `ContextDriftAnalyzer`, `ConfoundingRiskAuditor`, `InvariantRelationMonitor`, `ExperienceHypothesisRegistry`, `CompetingExplanationGenerator`, `HypothesisFalsificationPlanner`, `CounterexampleRepository`, `IndependentEvidenceResolver`, `IdentifiabilityGate`, `ExperimentValueEstimator`, `ExperimentSafetyGate`, `ExperienceTestProtocolRegistry`, `KnowledgeCandidateBuilder`, `KnowledgeDiffEngine`, `RuleRevisionManager`, `ParameterRevisionManager`, `CausalStructureRevisionManager`, `ApplicabilityDomainUpdater`, `ContradictionRegistry`, `KnowledgeQuarantine`, `KnowledgeAdmissionGate`, `IndependentReviewQueue`, `VersionedKnowledgeStore`, `KnowledgeRollbackManager`, `KnowledgeRevocationLedger`, `RegressionCaseRegistry`, `ExperienceReplaySelector`, `ForgettingMetricEngine`, `NegativeTransferDetector`, `OldTaskPreservationSuite`, `NewContextValidationSuite`, `TransferEvidenceAuditor`, `CalibrationVersionRegistry`, `AbstentionPolicyEngine`, `OODExperienceGuard`, `DataPoisoningDetector`, `UntrustedExperienceSandbox`, `AccessPolicyEnforcer`, `HumanApprovalGate`, `AlgorithmDependencyGraph`, `AlgorithmContractRegression`, `IRCompatibilityValidator`, `ShadowEvaluationRunner`, `CanaryActivationController`, `ReleaseRollbackController`, `LearningResourceBudget`, `MemoryCompactionAuditor`, `TransactionalExperienceProcessor`, `IdempotentReplayGuard`, `LearningTraceRecorder`, `KnowledgeExplanationBuilder`, `ExperienceAuditReporter`, `ReproducibilityBundleBuilder`, `LearningCycleOrchestrator`, `KnowledgeConflictResolver`, `ExperienceRetentionPolicy`.
+
+**Обязательные контракты:**
+- исходное событие, первичное наблюдение, прогноз и исторические версии неизменяемы;
+- прогноз фиксируется до получения исхода; поздняя информация не переписывает прошлое;
+- сопоставление требует совместимого объекта, контекста, переменных и горизонта;
+- ошибка данных, измерения, модели, контекста и причинной структуры диагностируются раздельно;
+- гипотезы имеют проверяемые условия опровержения и конкурирующие объяснения;
+- кандидат изменения изолирован в карантине; действующая версия не изменяется до admission;
+- старые задачи, контрпримеры и редкие режимы сохраняются в регрессионном наборе;
+- forgetting, отрицательный перенос, калибровка и OOD оцениваются отдельно;
+- принятое знание имеет версию, provenance, область применимости и rollback;
+- недоверенный опыт проверяется на целостность, разрешения и отравление;
+- обучение не повышает полномочия и не исполняет внешние действия;
+- CPU/RAM ограничения сохраняют исходное событие и маркируют неполное вычисление;
+- 50 экспериментов EXP-151-01–50 запланированы, не выполнены; 260 шагов, 80 инвариантов и 80 проектных компонентов описаны на уровне L1;
+- AL-151 не доказывает AGI, сознание или универсальное самообучение.
+
+**Научная основа и полный протокол:** [44_AL151_EXPERIENCE_BASED_KNOWLEDGE_REVISION_AND_CONTINUAL_VERIFICATION.md](../experiments/44_AL151_EXPERIENCE_BASED_KNOWLEDGE_REVISION_AND_CONTINUAL_VERIFICATION.md).
+
+**Зрелость:** L1 specification; 260 процедурных шагов, 80 инвариантов, 50 запланированных экспериментов.
