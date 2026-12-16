@@ -60,7 +60,7 @@
 
 ### 2.3. `AGI_php/tests/run.php`
 
-Добавлены 27 регрессионных проверок:
+Добавлены 29 регрессионных проверок:
 
 1. неполные provenance links дают `LINEAGE_INCOMPLETE`;
 2. multi-parent composition сохраняет все корневые источники;
@@ -88,7 +88,9 @@
 24. relation names AL-030 отображаются в типизированные рёбра без смешения supports и provenance;
 25. циклические цитаты сохраняются как ассоциации, не создавая provenance cycle;
 26. supports-связи сохраняются, но не становятся derivation ancestors;
-27. measured_by учитывается как provenance dependency для происхождения измерения.
+27. measured_by учитывается как provenance dependency для происхождения измерения;
+28. shares_data_with типизируется как dependency association, но не как направленное ancestry-ребро;
+29. общая связь данных группирует зависимые наборы данных без создания provenance-цикла.
 
 ## 3. Изменения CI
 
@@ -121,7 +123,7 @@
 
 ## 5. Runtime verification status
 
-The PHP test step in GitHub Actions run **1308** is the verification target for the latest 27 AL-195-A41 fixtures, including AL-030 relation projection and separation of causal provenance edges from evidence associations. Run 1303 completed successfully for the previous 22-fixture suite.
+Run 1303 completed successfully for the previous 22-fixture suite. Run 1308 exposed a test-harness issue: the new AL-030 enum checks were missing explicit imports in tests/run.php, so PHP stopped before executing the AL-195-A41 block. The imports were added in commit dcae8f501054aac5bcc7ec6f5194a3fba8d2d308. Run **1316** is the verification target for the corrected 29-fixture suite, including shared-data dependency association handling.
 
 The earlier full-suite attempt exposed an existing AL-131 constructor argument mismatch. The call in `DiscrepancyHypothesisSynthesis::generateCandidate()` supplied a string where `counterexample_set` requires an array. The missing empty array argument was added, after which the PHP suite passed in run 1275. The corrected test and source-identity changes were subsequently exercised by run 1277.
 
