@@ -984,3 +984,36 @@ All recipes 97–100 remain L1; EXP-97–100 are planned, not executed. Runtime 
 
 **Статус:** спецификация L1; EXP-122-01–24 запланированы и не выполнены; runtime-реализация, независимая валидация и автоматический допуск не заявляются.
 
+---
+
+## 39. Runtime: компиляция причинного вопроса и целевой величины (AL-123)
+
+**CausalQueryCompiler** — входной модуль причинного исследования. Он преобразует исходную формулировку в версионированный CausalQuerySpec и EstimandSpec, сохраняет альтернативные трактовки, проверяет полноту операционализации и передаёт спецификацию специализированным алгоритмам. Модуль не оценивает эффект, не строит причинный граф автоматически и не разрешает вмешательства.
+
+**Поток:**
+
+`OriginalQuestion → Intent/Type Classification → Ambiguity Registry → Unit/Population → Treatment/Comparator/Outcome/Time → Estimand Compilation → Identification Assumption Audit → Data Requirement Map → Preregistration Draft → Specialized Algorithm Handoff → Estimand Drift Audit`
+
+**Входные контракты:** AL-15 — единый когнитивный цикл; AL-23/62 — действие и эффект; AL-37 — проверка причинных гипотез; AL-43–49 — скрытая структура, механизмы, динамика и реконструкция; AL-54–58 — качество свидетельств, зависимости и неопределённость; AL-68 — экспериментальный цикл; AL-87 — идентифицируемость контрфактической величины; AL-88 — контролируемая ревизия модели; AL-91/92 — различающий эксперимент и последовательная проверка; AL-93–96 — сопоставимость, сдвиг, неоднородность и перенос; AL-100 — делегирование; AL-103/104 — конфликт и ненаблюдение; AL-111/112 — трасса и границы возможностей.
+
+**Обязательные записи:** OriginalQuestionRecord; QuestionInterpretationSet; AmbiguityRegistry; QueryIntentRecord; UnitAndPopulationSpec; TreatmentSpecSet; ComparatorSpecSet; OutcomeOperationalizationSet; TimeWindowSpec; EstimandSpecSet; IntercurrentEventPolicy; InterferenceAndDependenceAudit; IdentificationAssumptionLedger; DataRequirementMap; QueryCompilationTrace; AnalysisPlanDraft; HandoffRecord; EstimandDriftRecord; QueryCompilationReport.
+
+**Контракты:**
+- исходная формулировка сохраняется дословно; интерпретации не заменяют оригинал;
+- descriptive, associational, predictive, causal, mechanism, counterfactual и decision queries не смешиваются;
+- слово «почему» не является доказательством причинности;
+- Unit, Target Population, Study Population, Observed Sample и Analysis Set разделяются;
+- treatment, comparator, versions, assignment, exposure и adherence имеют отдельные определения;
+- Outcome имеет измерительную процедуру, единицы, горизонт и оценку ошибок;
+- estimand определяется до анализа результатов; несколько правдоподобных estimands сохраняются как альтернативы;
+- consistency, exchangeability, positivity, interference, selection, missingness, censoring и measurement error рассматриваются явно;
+- идентификационные предпосылки не выдаются за доказанные факты; непроверяемые предположения маркируются;
+- отсутствие overlap не исправляется незаявленной экстраполяцией;
+- UNKNOWN, NOT_IDENTIFIED, OUT_OF_SUPPORT и NEEDS_CLARIFICATION — допустимые исходы;
+- индивидуальные контрфактические исходы не объявляются наблюдаемыми фактами;
+- holdout не используется для подгонки вопроса или estimand;
+- изменение estimand после начала анализа порождает EstimandDriftRecord;
+- handoff не разрешает физическое действие; safety, consent, legal и authority gates выполняются отдельно;
+- AL-123 не доказывает причинность, сознание, понимание или достижение AGI.
+
+**Статус:** спецификация L1; EXP-123-01–24 запланированы и не выполнены; runtime-реализация, независимая валидация и фактическое причинное исследование не заявляются.
