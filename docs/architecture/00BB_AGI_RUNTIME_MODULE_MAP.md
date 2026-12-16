@@ -2056,3 +2056,33 @@ All recipes 97–100 remain L1; EXP-97–100 are planned, not executed. Runtime 
 **Научная основа и полный протокол:** [41_AL148_UNIFIED_SEMANTIC_INTERMEDIATE_REPRESENTATION_AND_VERIFIED_TRANSLATION.md](../experiments/41_AL148_UNIFIED_SEMANTIC_INTERMEDIATE_REPRESENTATION_AND_VERIFIED_TRANSLATION.md).
 
 **Зрелость:** L1 specification; 260 процедурных шагов, 74 инварианта, 50 запланированных экспериментов.
+
+
+---
+
+## 68. AL-149: иерархическое абстрактное мышление и проверяемый перенос
+
+**HierarchicalAbstractionStructuralGeneralizationAndVerifiedTransfer** описывает извлечение типизированных признаков из конкретных случаев, отделение существенного от случайного, поиск инвариантов, структурную декомпозицию, построение понятий и DAG-иерархий, индукцию правил, причинное и композиционное обобщение, аналогию, перенос и обратную конкретизацию.
+
+**Поток:** `Concrete Cases → Typed Features → Structural Alignment → Invariant Candidates → Concept Candidates → Multi-Level Abstraction DAG → Rule/Mechanism Hypothesis → Source/Target Context Mapping → Transfer Prediction → Counterexample/Falsification → Concrete Instantiation → Versioned Governance`.
+
+**80 предлагаемых компонентов:** `AbstractionTaskRegistry`, `AbstractionGoalResolver`, `ConcreteCaseStore`, `ObservationFeatureExtractor`, `TypedFeatureRegistry`, `FeatureProvenanceResolver`, `ContextualFeatureAnalyzer`, `IntrinsicRelationalFeatureSplitter`, `EssentialityEvaluator`, `MeasurementArtifactDetector`, `InvariantCandidateMiner`, `InvariantScopeClassifier`, `VariationParameterRegistry`, `StructuralDecomposer`, `ComponentBoundaryResolver`, `InterfaceDependencyAnalyzer`, `RelationalPatternMatcher`, `CausalMechanismCandidateStore`, `CrossCaseAlignmentEngine`, `AmbiguousMappingRegistry`, `ConceptCandidateGenerator`, `ConceptDefinitionStore`, `NecessaryConditionAnalyzer`, `SufficientConditionAnalyzer`, `ClassMembershipEvaluator`, `BoundaryCaseRegistry`, `NegativeExampleStore`, `AbstractionLevelRegistry`, `AbstractionMappingGraph`, `InformationLossReporter`, `ConceptDAGBuilder`, `TaxonomyRelationValidator`, `MultipleInheritanceResolver`, `OntologyConflictManager`, `SpecializationEngine`, `AbstractionExpansionEngine`, `ProcessSchemaInducer`, `StateMachinePatternMiner`, `CausalInvariantChecker`, `MathematicalGeneralizationEngine`, `DimensionalGeneralizationChecker`, `LimitCaseAnalyzer`, `AnalogySourceContext`, `AnalogyTargetContext`, `ReasoningContextUpdater`, `RelationalRoleMapper`, `TransferHypothesisBuilder`, `TransferApplicabilityChecker`, `NegativeTransferDetector`, `ContextualAnalogyAuditor`, `CompositionalModuleRegistry`, `ModuleInterfaceChecker`, `CompositionInteractionVerifier`, `EmergentConstraintDetector`, `RuleCandidateInducer`, `RulePreconditionRegistry`, `RulePostconditionRegistry`, `RuleCounterexampleMiner`, `RuleMinimalityComparator`, `FalsificationCoordinator`, `ConcreteInstantiationEngine`, `AbstractionLevelController`, `MetaAbstractionMonitor`, `EpistemicStatusTracker`, `EvidenceIndependenceChecker`, `OODTransferBenchmark`, `NearFarTransferEvaluator`, `AbstractionTraceRecorder`, `DerivedRuleInvalidator`, `ConceptVersionGovernance`, `RuleAdmissionGate`, `RuleRevocationManager`, `CPUAbstractionProfiler`, `MemoryAbstractionProfiler`, `HierarchyCycleGuard`, `AbstractionAuditLogger`, `AbstractionRegressionSuite`, `KnowledgeTransferSandbox`, `AbstractionExplainabilityReporter`, `AbstractionResourceBudget`.
+
+**Обязательные свойства:**
+- abstraction goal, observation model и context заданы явно;
+- типизированные признаки имеют provenance; инварианты имеют область применимости;
+- признаки и отношения разделены; причинность не выводится из корреляции;
+- классы содержат условия принадлежности, исключения и отрицательные примеры;
+- DAG поддерживает множественные классификации; is-a, part-of, instance-of и role-of не смешиваются;
+- каждый переход между уровнями сохраняет mapping и loss report;
+- source, target и reasoning contexts хранятся отдельно;
+- аналогия остаётся гипотезой до проверки; negative transfer измеряется отдельно;
+- композиция проверяет взаимодействие модулей, а не только их индивидуальную корректность;
+- обратная конкретизация порождает проверяемые прогнозы, сохранённые до сравнения с наблюдениями;
+- правила проходят контрпримерную проверку, версионирование, admission и revocation;
+- CPU/RAM limits и глубина иерархии контролируются явно;
+- 50 экспериментов EXP-149-01–50 запланированы, не выполнены; 260 шагов, 78 инвариантов и 80 проектных компонентов находятся на уровне L1.
+
+**Научная основа и полный протокол:** [42_AL149_HIERARCHICAL_ABSTRACTION_STRUCTURAL_GENERALIZATION_AND_VERIFIED_TRANSFER.md](../experiments/42_AL149_HIERARCHICAL_ABSTRACTION_STRUCTURAL_GENERALIZATION_AND_VERIFIED_TRANSFER.md).
+
+**Зрелость:** L1 specification; 260 процедурных шагов, 78 инвариантов, 50 запланированных экспериментов.
