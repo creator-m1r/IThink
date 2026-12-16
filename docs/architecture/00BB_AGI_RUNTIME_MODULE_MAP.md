@@ -339,3 +339,36 @@ Runtime contracts:
 - No autonomous modification of mission, preferences, safety constraints or authority.
 
 All recipes 97–100 remain L1; EXP-97–100 are planned, not executed. Runtime code and practical effectiveness are not claimed.
+
+
+---
+
+## 18. Runtime: мониторинг незапланированных последствий (101)
+
+**UnplannedConsequenceMonitor** — специализированный модуль наблюдения после действия. Он расширяет мониторинг за пределы заранее зарегистрированных прогнозных переменных, не заменяя 85/86 и причинные алгоритмы.
+
+Обязательные записи:
+- immutable action/plan/forecast versions;
+- forecast coverage and detection coverage;
+- baseline and follow-up observations;
+- source and measurement quality;
+- affected units and stakeholder groups;
+- UCC register and candidate mechanisms;
+- causal status, estimand, assumptions and identification limits;
+- severity, distribution, delay and reversibility;
+- authorized escalation and acknowledgement;
+- residual unknowns and closure criteria.
+
+Контракты runtime:
+- мониторинг ведётся в рамках одной Cognitive Identity и общего Working State;
+- неизвестные группы/домены отражаются как coverage gaps;
+- новые сигналы не перезаписывают исходный forecast;
+- причинная атрибуция отделена от регистрации сигнала;
+- причинные методы выбираются и проверяются специализированными модулями;
+- поиск по множеству метрик сохраняет процедуру контроля ложных открытий;
+- положительные и отрицательные эффекты по разным группам сохраняются раздельно;
+- safety escalation исполняется только уполномоченным механизмом;
+- 101 не меняет цели, предпочтения, полномочия, runtime policy или код;
+- закрытие записи не объявляется доказательством отсутствия иных последствий.
+
+Статус: L1; EXP-101-01–12 не выполнены; программная реализация не заявляется.
