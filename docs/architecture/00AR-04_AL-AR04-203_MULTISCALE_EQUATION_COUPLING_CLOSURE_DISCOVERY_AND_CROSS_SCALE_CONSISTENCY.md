@@ -1,4 +1,5 @@
 # AL-AR04-203 — Многомасштабное соединение уравнений, обнаружение замыканий и межуровневая согласованность моделей
+**Версия:** 1.0
 
 **Идентификатор:** AL-AR04-203  
 **Область:** Multiscale Modeling / Equation Coupling / Closure Discovery / Coarse-Graining / Model Consistency  
