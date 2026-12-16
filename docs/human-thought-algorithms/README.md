@@ -7,7 +7,7 @@
 
 [15 Cycle](15_UNIFIED_COGNITIVE_CYCLE.md) · [00BB Runtime](../architecture/00BB_AGI_RUNTIME_MODULE_MAP.md) · [00BA Theory](../architecture/00BA_FUNCTIONAL_UNIFIED_BRAIN_ALGORITHMS.md)
 
-## Рецепты единого мозга (07–121)
+## Рецепты единого мозга (07–122)
 
 | # | Файл | Зерно |
 |---|------|-------|
@@ -117,6 +117,7 @@
 | 119 | [Индуктивное обнаружение правил, контрпримерно-управляемая проверка и управляемый допуск закономерностей](119_INDUCTIVE_RULE_DISCOVERY_COUNTEREXAMPLE_GUIDED_VALIDATION_AND_GOVERNED_ADMISSION.md) | Inductive logic programming / declarative bias / counterexample-guided refinement / MDL / holdout / rule governance |
 | 120 | [Метаобобщение: обнаружение метаправил, обучение операторам преобразования знаний и проверка переноса](120_META_RULE_DISCOVERY_METAPROGRAM_INDUCTION_AND_PROJECTABILITY_VALIDATION.md) | Metaprogram search / meta-induction / projectability / typed meta-operators / transfer validation |
 | 121 | [Изобретение новых представлений и проверка смены схемы](121_NEW_REPRESENTATION_DISCOVERY_AND_VALIDATION.md) | Representation discovery / schema revision / transfer |
+| 122 | [Обнаружение и проверка новых операций мышления](122_DISCOVERY_AND_VALIDATION_OF_NEW_THINKING_OPERATORS.md) | Operator discovery / typed contracts / composition / validation |
 
 ## Базовый контур
 
