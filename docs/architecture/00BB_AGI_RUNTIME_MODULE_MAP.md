@@ -1961,3 +1961,34 @@ All recipes 97–100 remain L1; EXP-97–100 are planned, not executed. Runtime 
 **Научная основа и полный протокол:** [38_AL145_ERROR_DETECTION_ROOT_CAUSE_LOCALIZATION_AND_VERIFIED_RECOVERY.md](../experiments/38_AL145_ERROR_DETECTION_ROOT_CAUSE_LOCALIZATION_AND_VERIFIED_RECOVERY.md).
 
 **Зрелость:** L1 specification; 240 процедурных шагов, 68 инвариантов, 50 запланированных экспериментов. Предлагаемые runtime-компоненты не заявлены как реализованные.
+
+
+---
+
+## 65. AL-146: обнаружение алгоритмических закономерностей, индукция правил и проверяемая эволюция знаний
+
+**AlgorithmicPatternDiscoveryRuleInductionAndVerifiedKnowledgeEvolution** извлекает повторяющиеся структуры из трасс, алгоритмов, доказательств, наблюдений и ошибок; строит абстракции и rule/algorithm candidates; проверяет их на holdout, counterexamples, independent replication, formal/empirical/causal evidence; допускает только versioned knowledge with explicit scope.
+
+**Поток:** `Discovery Question → Provenance Corpus → Typed Instances → Structural Pattern Mining → Pairwise/Multi-instance Alignment → Abstraction Candidates → Rule/Algorithm Synthesis → Bias/Leakage/Confounding Audit → Counterexample Search → CEGIS Refinement → Independent Formal/Empirical/Causal Verification → Transfer/Negative Transfer Tests → Complexity/Resource Evaluation → Knowledge Conflict Check → Governance Admission → Immutable Version + Regression Suite → Drift Monitoring`.
+
+**Предлагаемые компоненты:** `DiscoveryCorpusRegistry`; `SourceProvenanceCollector`; `LicenseAndUsageChecker`; `CorpusDeduplicator`; `DatasetPartitionManager`; `IndependenceGroupResolver`; `InstanceStructureExtractor`; `TypedPatternParser`; `PatternSignatureBuilder`; `SequencePatternMiner`; `GraphPatternMiner`; `DataFlowPatternMiner`; `ControlFlowPatternMiner`; `StateTransitionPatternMiner`; `MathematicalRelationMiner`; `InvariantCandidateMiner`; `CausalMotifMiner`; `ProofStructureMiner`; `PairwiseStructureAligner`; `MultiInstanceAligner`; `StructuralMappingRegistry`; `MappingAmbiguityAnalyzer`; `NearMissDetector`; `PatternFrequencyAnalyzer`; `PatternStabilityAnalyzer`; `PatternContextAnalyzer`; `AbstractionCandidateBuilder`; `VariationPointExtractor`; `HiddenAssumptionDetector`; `SemanticScopeResolver`; `CandidateRuleSynthesizer`; `AlgorithmCandidateSynthesizer`; `TypedRuleCompiler`; `PreconditionsPostconditionsBuilder`; `TerminationObligationGenerator`; `ComplexityAnalyzer`; `ResourceCostProfiler`; `CandidateNoveltyChecker`; `ExistingKnowledgeMatcher`; `EquivalenceScopeChecker`; `ConflictDetector`; `SpecializationGeneralizationAnalyzer`; `OverfittingDetector`; `LeakageAuditor`; `SamplingBiasAuditor`; `ConfoundingRiskAnalyzer`; `MultipleTestingAuditor`; `AnalogyTransferGuard`; `CounterexampleSearchPlanner`; `CounterexampleValidator`; `CEGISRefinementController`; `ScopeRefinementEngine`; `ExceptionGrowthAuditor`; `HoldoutEvaluationRunner`; `ReplicationPlanner`; `IndependentOracleRouter`; `FormalProofVerifierAdapter`; `PropertyTestGenerator`; `MetamorphicTestGenerator`; `DifferentialTestRunner`; `CausalIdentificationAuditor`; `TransferEvaluationEngine`; `NegativeTransferDetector`; `DriftDetectionAdapter`; `HistoricalRegressionRunner`; `KnowledgeVersionManager`; `KnowledgeLineageGraph`; `CandidateStatusManager`; `KnowledgeAdmissionGate`; `KnowledgeDeprecationManager`; `DiscoveryExperimentRegistry`; `PreregistrationRecorder`; `ResultIntegrityVerifier`; `FailedHypothesisArchive`; `DiscoveryResourceBudgetController`; `IncrementalPatternIndex`; `ResumableDiscoveryCheckpoint`; `DiscoveryAuditReporter`; `KnowledgeCompressionAuditor`; `DiscoveryGovernanceGate`.
+
+**Обязательные контракты:**
+- provenance and usage rights обязательны; duplicate sources не являются independent replications;
+- discovery/validation/holdout partitions разделены; leakage, sampling bias, survivorship bias, multiple testing and confounding проверяются;
+- pattern, abstraction, rule candidate, algorithm candidate, empirical regularity, theorem and admitted knowledge — различные статусы;
+- structural similarity не равна semantic equivalence; mapping ambiguity and omitted details сохраняются;
+- candidate содержит scope, assumptions, pre/postconditions, predictions, falsification conditions and derivation trace;
+- counterexamples валидируются; spurious and genuine cases различаются; bounded search не доказывает отсутствие контрпримеров;
+- formal, empirical, causal and heuristic evidence не смешиваются; novelty не равна truth;
+- transfer требует explicit mapping and negative-transfer checks;
+- complexity claims отделяются от empirical runtime; resource exhaustion yields incomplete;
+- knowledge admission is gated, versioned and immutable; regression suite and lineage preserved;
+- continual discovery не перезаписывает stable knowledge и не скрывает catastrophic forgetting;
+- AL-131 supplies falsification; AL-132 abstraction/transfer; AL-133 algorithm induction; AL-134 certified bounds; AL-135 discovery questions; AL-140 memory/versioning; AL-144 evidence graph; AL-145 error cases;
+- proposed experiments EXP-146-01–52 не выполнены; runtime implementation and autonomous self-modification не заявляются;
+- pattern discovery не доказывает сознание или AGI.
+
+**Научная основа и полный протокол:** [39_AL146_ALGORITHMIC_PATTERN_DISCOVERY_RULE_INDUCTION_AND_VERIFIED_KNOWLEDGE_EVOLUTION.md](../experiments/39_AL146_ALGORITHMIC_PATTERN_DISCOVERY_RULE_INDUCTION_AND_VERIFIED_KNOWLEDGE_EVOLUTION.md).
+
+**Зрелость:** L1 specification; 260 процедурных шагов, 72 инварианта, 52 запланированных эксперимента. Предлагаемые runtime-компоненты не заявлены как реализованные.
