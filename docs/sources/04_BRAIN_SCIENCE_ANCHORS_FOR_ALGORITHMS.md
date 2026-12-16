@@ -562,3 +562,23 @@
 - *Assessing and generating test sets in terms of behavioural adequacy* (2015). Software Testing, Verification and Reliability. https://doi.org/10.1002/stvr.1575 . Структурное покрытие не гарантирует полноту поведенческих сценариев.
 
 **Перенос в IThink:** 77 измеряет изменение состояния задачи; 78 отличает полезные итерации от повторов без продвижения; 79 выбирает вычисления по ожидаемому влиянию на решение с учётом бюджета и резервов; 80 проверяет завершение по контракту и доказательствам. VOC, cycle fingerprints, Completion Contract и их композиция — инженерные конструкции IThink, а не эмпирически подтверждённая когнитивная модель. Все EXP-77–80 являются планами до фактического запуска.
+
+
+## 50. Обработка ошибок, извлечение уроков, retrieval опыта и проверка обобщения
+
+Рецепты: 81–84.
+
+- Narciss, S. & Alemdag, E. (2025). *Learning from errors and failure in educational contexts: New insights and future directions for research and practice*. British Journal of Educational Psychology 95(1), 197–218. https://doi.org/10.1111/bjep.12716 . Синтез 11 исследований; обсуждаются контекст, индивидуальные факторы, процессы анализа ошибок, обратная связь и методологические ограничения. Область — образовательные контексты.
+- Nguyen, T.-D., Tian, H., Le, B., Thongtanunam, P. & McIntosh, S. (2025). *A Systematic Survey on Debugging Techniques for Machine Learning Systems*. arXiv:2503.03158. https://arxiv.org/abs/2503.03158 . Систематическая карта fault types и методов диагностики/исправления ML pipeline; авторы указывают значительный разрыв между реальными проблемами и исследованными методами. Preprint.
+- Neves, D. E., Ishitani, L. & do Patrocínio Júnior, Z. K. G. (2025). *Advances and challenges in learning from experience replay*. Artificial Intelligence Review 58, 54. https://doi.org/10.1007/s10462-024-11062-0 . Обзор методов повторного использования опыта в reinforcement learning, включая стратегии выборки, ограничения replay buffer и открытые проблемы.
+- Dapaah, E. C. & Grabowski, J. (2026). *From diagnosis to repair: A model-driven framework for root cause analysis of machine learning pipelines*. Innovations in Systems and Software Engineering 22, 17. https://doi.org/10.1007/s11334-026-00642-8 . Структурные дескрипторы и интерпретируемая диагностика data/configuration interactions на Decision Trees и MLP; ограниченная область эксперимента, не универсальная причинная диагностика.
+- Johnson-Laird, P. N. (2024). *Mistakes in Thinking about Cognitive Science and How to Reduce Them*. eNeuro 11(10). https://doi.org/10.1523/ENEURO.0380-24.2024 . Разбор конкретных ошибок рассуждения и использование явных моделей альтернатив; не подтверждает таксономию IThink.
+- McClelland, J. L., McNaughton, B. L. & O'Reilly, R. C. (1995). *Why there are complementary learning systems in the hippocampus and neocortex: Insights from the successes and failures of connectionist models of learning and memory*. Psychological Review 102(3), 419–457. https://doi.org/10.1037/0033-295X.102.3.419 . Теоретическая основа комплементарности быстрого эпизодического сохранения и медленной структурной интеграции.
+
+**Перенос в IThink:**
+- 81 нормализует эпизод и отделяет наблюдаемую точку расхождения от гипотезы первопричины;
+- 82 строит опровержимый Lesson Candidate из нескольких эпизодов, учитывая зависимость источников, успешные случаи и контрпримеры;
+- 83 извлекает релевантные прошлые случаи, разделяя сходство симптома, совместимость механизма и контекста;
+- 84 проверяет applicability envelope, negative transfer, holdout и регрессию до допуска урока.
+
+Эмпирические результаты источников относятся к конкретным дисциплинам и экспериментальным постановкам. ErrorEpisode, Lesson Candidate, Retrieval Report и Applicability Envelope — инженерные конструкции IThink; они не являются подтверждёнными универсальными механизмами мозга или готовой AGI-способностью. EXP-81–84 не выполнялись.
