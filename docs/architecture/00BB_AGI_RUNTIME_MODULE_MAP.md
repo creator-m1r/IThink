@@ -847,3 +847,38 @@ All recipes 97–100 remain L1; EXP-97–100 are planned, not executed. Runtime 
 - рост количества рёбер не считается показателем качества сам по себе.
 
 **Статус:** спецификация L1; EXP-118-01–32 запланированы и не выполнены; runtime-реализация, формальная верификация и независимая валидация не заявляются.
+
+
+---
+
+## 35. Runtime: индуктивное обнаружение правил и контрпримерно-управляемый допуск (119)
+
+**InductiveRuleDiscoveryManager** управляет задачей индукции из типизированных наблюдений и фоновых знаний. Он не принимает неизвестные случаи за отрицательные, фиксирует декларативный язык гипотез, строит множество кандидатных правил, оценивает покрытие и сложность, ищет контрпримеры, проверяет независимый перенос и формирует заявку на отдельное governance-решение.
+
+**Поток:**
+
+`Induction Task → Data Snapshot/Lineage → Train/Validation/Holdout Split → Typed Background Knowledge + Declarative Bias → Candidate Rule Search → Coverage/Complexity/Uncertainty Evaluation → Counterexample-Guided Refinement → Applicability Envelope → Pre-registered Predictions → Independent Tests → Conflict/Provenance Audit → Governance → Versioned Rule Registry`.
+
+**Входные контракты:** AL-31/33/50 — повторяющиеся отношения, последовательности и процедуры; AL-37/43–48/87–95 — причинные гипотезы и gates; AL-54–58 — качество, зависимость и достаточность свидетельств; AL-68/85/86/91/92 — эксперимент, прогноз, диагностика и различающие наблюдения; AL-72 — отдельный контракт синтеза исполняемых алгоритмов; AL-82/84 — уроки ошибок и границы обобщения; AL-103/118 — конфликты, типы, правила и proof traces; AL-111/112 — аудит процесса и границы возможностей; AL-116 — кандидаты новизны.
+
+**Обязательные записи:** InductionTask; DataSnapshot; SourceDependenceGraph; SplitManifest; HypothesisLanguage/DeclarativeBias; CandidateRuleRegistry; CoverageAndComplexityReport; CounterexampleStore; ApplicabilityEnvelope; Prediction/Test Ledger; Conflict/Dependency Graph; Governance Record; Version Lineage; Process Trace.
+
+**Контракты:**
+- индукция формирует гипотезы, а не доказанные универсальные факты;
+- B/E+/E−/U/M фиксируются раздельно; U не превращается в E− при open-world семантике;
+- все правила проходят проверку сигнатур, типов, контекста, времени и допустимой композиции до вычисления;
+- независимая единица поддержки определяется по provenance, а дубли и производные пути не увеличивают число независимых наблюдений;
+- train/validation/holdout разделяются до поиска; holdout закрыт до фиксации кандидата;
+- будущая информация не используется в прогнозах прошлого;
+- Declarative Bias, бюджет и полнота поиска записываются; ограниченный поиск маркируется SEARCH_INCOMPLETE;
+- coverage, precision, recall, support, complexity, robustness, transportability и uncertainty сохраняются раздельно с определениями знаменателей;
+- MDL/вероятностный score — критерий сравнения кандидатов при явных предположениях, а не доказательство истинности или причинности;
+- контрпример хранится с минимальной failing trace; refinement создаёт новую версию кандидата;
+- конкурирующие гипотезы сохраняются, если доступные данные их не различают;
+- Applicability Envelope обязательна; за её пределами результат UNKNOWN/OUT_OF_SCOPE/ABSTAIN;
+- причинные claims проходят отдельные gates AL-37/87–95; association/prediction не преобразуются в CAUSES;
+- конфликт с существующим Claim передаётся в AL-103/118; голосование и частота не удаляют конфликт;
+- Candidate Rule не меняет код, policy, цели, каноническую память или полномочия;
+- SHADOW/limited admission, независимый review, governance approval и rollback являются отдельными обязательными стадиями.
+
+**Статус:** спецификация L1; EXP-119-01–28 запланированы и не выполнены; runtime-реализация, независимая валидация и автономный допуск правил не заявляются.
