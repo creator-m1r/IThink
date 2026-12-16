@@ -110,7 +110,8 @@ AGI_php/
 │   ├── ConfidenceAssessor.php # 63 Phase A–E (qualitative, no fake probability)
 │   ├── ConflictAnalyzer.php # 103 Phases A–G (MCS, source localization, explanations)
 │   ├── Contracts.php        # 74 typed operation contracts + G74-E01..E09 checker
-│   ├── Provenance.php       # 75 transformation ledger, loss register, lineage (G75-E01..E10)
+│   ├── Provenance.php       # 75 multi-parent transformation lineage, stable source identity, checksum compatibility (G75-E01..E12)
+│   ├── LineageGraph.php     # AL-195-A41 typed DAG, common ancestors, dependency components, canonical snapshot hashes
 │   ├── ForecastLedger.php   # 85 immutable Forecast Records, NON_COMPARABLE, calibration
 │   ├── PredictionErrorDiagnosis.php # 86 cause classes A–K, NOT_IDENTIFIABLE equivalence sets
 │   ├── TimeAlignment.php    # 106 clock domains, intervals, partial order, cycle conflicts
