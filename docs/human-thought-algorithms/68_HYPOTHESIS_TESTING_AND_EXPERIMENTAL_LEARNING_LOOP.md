@@ -40,7 +40,6 @@
 - Gerstenberg, T. (2024). *Counterfactual simulation in causal cognition*. Trends in Cognitive Sciences 28(10), 924–936. https://doi.org/10.1016/j.tics.2024.04.012
 - Ten et al. (2025). *The Curious U*. Open Mind 9, 1763–1785. https://doi.org/10.1162/OPMI.a.41
 - Fleming, S. M. (2026). *Towards an integrative neuroscience of metacognition*. Nature Reviews Neuroscience 27, 789–806. https://doi.org/10.1038/s41583-026-01081-x
-- Yao et al. (2025). *Causal discovery with interventions* — ссылка на публикацию и точные библиографические данные должны быть добавлены после проверки первоисточника; до этого не использовать как подтверждённый библиографический якорь.
 
 Научные источники обосновывают отдельные принципы экспериментального дизайна, но не валидируют IThink целиком.
 
