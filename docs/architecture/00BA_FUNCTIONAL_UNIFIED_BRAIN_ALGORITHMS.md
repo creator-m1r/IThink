@@ -450,3 +450,31 @@ Runtime contracts:
 - все записи остаются в одном Working State единой Cognitive Identity.
 
 Статус: L1; EXP-104-01–12 не выполнены; runtime-код и эмпирическая эффективность не заявляются.
+
+
+---
+
+## 23. Runtime-функция: карта информационной достижимости (105)
+
+**InformationReachabilityMapper (105)** — внутренняя функция единого runtime, которая строит и обновляет версионируемую карту доступности информации о target quantities. Это не отдельный агент, не самостоятельная Cognitive Identity и не механизм постановки собственных целей.
+
+Порядок:
+`Freeze Map Boundary → Define Target Quantities → Inventory Channels → Trace Observation Transformations → Map Spatial/Temporal Coverage → Assess Model Observability → Assess Practical Measurement → Classify Limitations → Build Conditional Reachability → Validate → Version → Handoff`.
+
+Входы: MapBoundaryRecord, TargetQuantityRegistry, ObservationChannelInventory, ObservationTransformationChain, sensor/measurement models, calibration, noise, geometry/topology, timing, unknown inputs, resource/access constraints, provenance and prior map versions.
+
+Выходы: Information Reachability Map (IRM), Coverage and Topology Layer, Temporal Reachability Layer, Model Observability Assessment, Practical Measurement Capability, Limitation Classification Ledger, Conditional Reachability Graph, MultiChannel Complementarity Matrix, Blind Region Register and Versioned Map Handoff.
+
+Контракты:
+- карта всегда ограничена target, model, configuration, environment, time and scope;
+- geometric coverage не равна valid measurement;
+- theoretical observability не равна practical precision;
+- detectability не равна full reconstruction or identifiability;
+- resource/access limitation не называется fundamental impossibility;
+- unknown inputs, dependent channels, uncertainty and blind regions сохраняются явно;
+- model-only reachability не выдаётся за empirical validation;
+- 105 не выбирает и не запускает измерения; выбор передаётся 40/91, experiment cycle — 68;
+- latent-variable hypotheses передаются 43, shift diagnosis — 94, absence warrant — 104;
+- все версии и handoff возвращаются в общий Working State с provenance.
+
+Статус: L1; EXP-105-01–12 не выполнены; runtime-реализация и эффективность не заявляются.
