@@ -391,7 +391,7 @@ check('loss register records loss (step 14)', $prov2->lossRegister() !== [] && $
 
 check('multi-parent lineage remains incomplete when a transform provenance link is missing', $prov2->toLineageGraph()->ancestorReport('artifact:derived-1')['status'] === 'LINEAGE_INCOMPLETE');
 
-echo "\\n[AL-195-A41 Lineage Graph]\\n";
+echo "\n[AL-195-A41 Lineage Graph]\n";
 $lineage = new ProvenanceLedger();
 $lineage->registerSource(new Artifact('root-a', 'measured', source: 'dataset-A', contentDigestInput: 'a'));
 $lineage->registerSource(new Artifact('root-b', 'measured', source: 'dataset-B', contentDigestInput: 'b'));
