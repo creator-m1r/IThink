@@ -777,3 +777,38 @@ All recipes 97–100 remain L1; EXP-97–100 are planned, not executed. Runtime 
 - система может завершить проверку статусом UNRESOLVED или NOT_TESTABLE без принудительного объяснения.
 
 **Статус:** спецификация L1; EXP-116-01–30 запланированы и не выполнены; runtime-реализация и независимая валидация не заявляются.
+
+
+---
+
+## 33. Runtime: двунаправленное заземление символов и понятий (117)
+
+**SymbolConceptGroundingManager** поддерживает версионируемые связи между формами знаков, смыслами, понятиями, контекстами и свидетельствами. Он обслуживает два направления: bottom-up (опыт/категория → понятие → обозначение) и top-down (символ/выражение → кандидат смысла → grounding через примеры, отношения, операции и проверяемые следствия). Модуль не сводит значение к токену, embedding, словарной записи или одному референту.
+
+**Поток:**
+
+`Symbol/Expression + Context OR Concept/Category + Evidence → Symbol Record → Sense Candidate Retrieval → Context/Domain Resolution → Bottom-up/Top-down Grounding → Semantic Composition → Competence Tests (recognition/definition/application/contrast/transfer) → Evidence & Provenance Audit → Versioned Sense/Concept Link → Governance → Regression → Process Trace (111)`.
+
+**Входные контракты:** 28/34 — schemas, typed slots and constraints; 29/30 — multisensory/source/entity binding; 41/84 — scope and generalization boundaries; 42 — versioned concept revision; 43–49 — structures and relations; 54–58 — evidence reliability and uncertainty; 65–68 — integration and experiments; 71 — hierarchical abstraction/concept formation; 98/116 — category and novelty discovery; 103–108 — conflict, observability, temporal and world-state context; 111 — process trace; AL-AR04-115–121 — source binding, entity persistence, associations, partial retrieval, chunks, typed parameterization and skill composition.
+
+**Обязательные записи:** Symbol Record; Concept Record; Sense Record; Context Record; Semantic Relation; Grounding Evidence; Competing Sense Candidates; Semantic Test Record; Semantic Change Proposal; Version Lineage; Ambiguity Record; Regression Test Set; Process Trace.
+
+**Контракты:**
+- Symbol, Sense и Concept имеют разные стабильные идентификаторы;
+- bottom-up и top-down — самостоятельные маршруты; оба могут быть неполными;
+- наличие формы/определения не доказывает применение или перенос;
+- прямой сенсорный референт не обязателен для абстрактного понятия, но требуются релевантные проверяемые связи;
+- омонимия, полисемия, синонимия, перевод и предметные отношения не смешиваются;
+- значения всегда имеют context, language/domain scope и provenance;
+- неоднозначность сохраняется до получения различающих свидетельств;
+- неизвестный смысл не заменяется автоматически ближайшим известным;
+- embedding similarity и частотность не являются достаточным доказательством эквивалентности;
+- композиция проверяется по синтаксическим/формальным контрактам и новым сочетаниям;
+- текстовое определение, операциональное grounding и мультимодальное grounding — разные статусы;
+- изменение словоупотребления и изменение самого понятия — разные виды ревизии;
+- новые смыслы версионируются; прежние записи и тесты не удаляются;
+- каноническое изменение проходит governance и регрессионную проверку;
+- UNKNOWN/ABSTAIN является допустимым результатом;
+- алгоритм не доказывает субъективное понимание или сознание.
+
+**Статус:** спецификация L1; EXP-117-01–26 запланированы и не выполнены; runtime-реализация и независимая валидация не заявляются.
