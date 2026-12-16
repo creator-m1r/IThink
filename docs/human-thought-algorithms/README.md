@@ -118,6 +118,7 @@
 | 120 | [Метаобобщение: обнаружение метаправил, обучение операторам преобразования знаний и проверка переноса](120_META_RULE_DISCOVERY_METAPROGRAM_INDUCTION_AND_PROJECTABILITY_VALIDATION.md) | Metaprogram search / meta-induction / projectability / typed meta-operators / transfer validation |
 | 121 | [Изобретение новых представлений и проверка смены схемы](121_NEW_REPRESENTATION_DISCOVERY_AND_VALIDATION.md) | Representation discovery / schema revision / transfer |
 | 122 | [Обнаружение и проверка новых операций мышления](122_DISCOVERY_AND_VALIDATION_OF_NEW_THINKING_OPERATORS.md) | Operator discovery / typed contracts / composition / validation |
+| 123 | [Операционализация причинного вопроса и компиляция целевой причинной величины](123_CAUSAL_QUESTION_OPERATIONALIZATION_AND_ESTIMAND_COMPILATION.md) | Causal query compilation / estimands / operationalization / identification assumptions |
 
 ## Базовый контур
 
