@@ -54,13 +54,14 @@ final class Al030ProvenanceProjection
         }
 
         $nodesById = [];
-        $gaps = [];
+        $gaps = is_array($envelope['normalization_gaps'] ?? null) ? $envelope['normalization_gaps'] : [];
+        $projectionMetadata = is_array($envelope['projection_metadata'] ?? null) ? $envelope['projection_metadata'] : [];
         foreach ($envelope['nodes'] as $index => $record) {
             if (!is_array($record)) {
                 return $this->rejected('NODE_RECORD_INVALID', ['nodeIndex' => $index]);
             }
             $id = trim((string) ($record['id'] ?? ''));
-            $externalKind = trim((string) ($record['kind'] ?? ''));
+            $externalKind = trim((string) ($record['externalKind'] ?? $record['kind'] ?? ''));
             if ($id === '' || $externalKind === '') {
                 return $this->rejected('NODE_ID_OR_KIND_MISSING', ['nodeIndex' => $index]);
             }
@@ -168,6 +169,7 @@ final class Al030ProvenanceProjection
             'envelopeId' => $envelopeId,
             'producerNodeId' => $producerNodeId,
             'projectionSchemaVersion' => self::PROJECTION_SCHEMA_VERSION,
+            'sourceEnvelopeMetadata' => $projectionMetadata,
             'graph' => $snapshot,
             'graphHash' => $snapshot['graphHash'],
             'gaps' => $gaps,
