@@ -728,3 +728,23 @@
 **Связь:** AL-AR04-144 задаёт причинную модель вычислительных эпизодов IThink, provenance значений, data/control dependencies, decision records, статические/динамические срезы, интервенции, контрфактуалы, replay и локализацию расхождений. Она использует AL-130, AL-131, AL-134/135, AL-137, AL-142 и AL-143.
 
 **Ограничения:** временной порядок, provenance и корреляция не доказывают причинность; контрфактуал требует модели и явных предпосылок; program slice не равен причинному объяснению; внешние black-box вычисления остаются ограниченными наблюдаемыми интерфейсами. Спецификация требует независимой валидации.
+
+
+## 40. Причинная диагностика программных отказов, fault localization и управляемый ремонт (AL-AR04-145)
+
+- Wong, W. E., Gao, R., Li, Y., Abreu, R. & Wotawa, F. (2016). *A Survey on Software Fault Localization*. IEEE Transactions on Software Engineering. https://doi.org/10.1109/TSE.2016.2521368. Обзор fault localization; помогает отделить локализацию подозрительных элементов от доказательства причины.
+- Abreu, R., Zoeteweij, P. & van Gemund, A. J. C. (2009). *A Practical Evaluation of Spectrum-Based Fault Localization*. Journal of Systems and Software, 82(11), 1780–1792. https://doi.org/10.1016/j.jss.2009.06.035. Эмпирическая оценка SFL, его эффективности и зависимости от тестовых спектров.
+- Jones, J. A., Harrold, M. J. & Stasko, J. (2002). *Visualization of Test Information to Assist Fault Localization*. Proceedings of ICSE. https://doi.org/10.1145/581339.581397. Основа метода Tarantula и визуализации спектров.
+- Zeller, A. (2002). *Isolating Cause-Effect Chains from Computer Programs*. Proceedings of SIGSOFT FSE. https://doi.org/10.1145/587051.587053. Подход к выделению цепочек причина–следствие в программном исполнении.
+- Zeller, A. (2002). *Simplifying and Isolating Failure-Inducing Input*. IEEE Transactions on Software Engineering, 28(2), 183–200. https://doi.org/10.1109/32.988498. Delta debugging и минимизация входов, сохраняющих отказ.
+- Monperrus, M. (2018). *Automatic Software Repair: A Survey*. IEEE Transactions on Software Engineering, 44(1), 1–17. https://doi.org/10.1109/TSE.2017.2758033. Методы автоматического ремонта программ и ограничения проверки patch.
+- Benton, S., Li, X., Lou, Y. & Zhang, L. (2021). *On the Effectiveness of Unified Debugging: An Extensive Study on 16 Program Repair Systems*. ASE 2020. https://doi.org/10.1145/3324884.3416566. Эмпирический анализ связи fault localization и automated repair.
+- Halpern, J. Y. (2016). *Actual Causality*. MIT Press. https://mitpress.mit.edu/9780262527813/actual-causality/. Формальная атрибуция фактических причин с учётом контекста и альтернатив.
+- Mothilal, R. K., Mahajan, D., Tan, C. & Sharma, A. (2021). *Towards Unifying Feature Attribution and Counterfactual Explanations: Different Means to the Same End*. AIES. https://www.microsoft.com/en-us/research/publication/towards-unifying-feature-attribution-and-counterfactual-explanations-different-means-to-the-same-end/. Сопоставление feature attribution и counterfactual explanations; объясняет, почему важность признака не эквивалентна причинной необходимости/достаточности.
+- NASA Goddard Space Flight Center. *GSFC-HDBK-8700: Anomaly Investigation Handbook* (2025 edition). https://standards.nasa.gov/system/files/tmp/GSFC-HDBK-8700_Admn%20Ext_Sept.%202025.pdf. Практика расследования аномалий, причинных цепочек и contributing factors; перенос на программный runtime требует адаптации.
+- NASA. *Root Cause Analysis Tool (RCAT)*. https://software.nasa.gov/software/LEW-19737-1. Документирование аномалий, причинных деревьев и корректирующих действий.
+- NASA NPR 8715.3B, Appendix B. https://nodis3.gsfc.nasa.gov/displayCA.cfm?Internal_ID=N_PR_8715_003B_&page_name=AppendixB. Термины FMEA, fault tree и системной безопасности.
+
+**Связь:** AL-AR04-145 описывает фиксацию отказа, поиск first divergence, разделение точки обнаружения и возникновения, fault-domain classification, конкурирующие гипотезы, SBFL, fault tree, причинный вклад, различающие интервенции, delta debugging, генерацию и проверку repair candidates, regression/collateral risk, approval gate, rollback и post-repair monitoring. Использует AL-130, AL-131, AL-137, AL-142, AL-143 и AL-144.
+
+**Ограничения:** SBFL ранжирует статистически подозрительные элементы и не доказывает причинность; delta debugging минимизирует относительно предиката/пространства поиска, но не гарантирует глобальный минимум; успешные тесты не доказывают отсутствие регрессий; causal attribution зависит от модели и предпосылок; NASA safety guidance не переносится автоматически на программные системы. AL-145 остаётся L1 до реализации, benchmark и независимой проверки.
