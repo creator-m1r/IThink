@@ -326,3 +326,13 @@ Fixture считается пройденной только если:
 Локально: GCC C++20, строгие предупреждения включены, 8/8 проверок прошли. В тестовой постановке EIG и EVSI выбрали разные действия, поскольку EIG оптимизировал ожидаемое уменьшение энтропии, а EVSI — ожидаемую точность классификации при специально объявленной 0–1 полезности.
 
 Это закрывает только узкий синтетический этап сравнения критериев для конечного набора пяти гипотез и фиксированной Gaussian likelihood. Не закрыты empirical noise calibration, utility/cost model для реального решения, risk/safety constraints, независимая реализация, другой compiler/device profile, serialized full trace и физические измерения. Никакой уровень зрелости AL-129/AL-130 не повышается.
+
+
+## 15. Дополнение 2026-12-16: prior/noise sensitivity for experimental design
+
+Расширен C++20 target cpp/experiments/al129_information_design. Добавлен deterministic grid из пяти prior scenarios и четырёх sigma values, с раздельным сохранением EIG/EVSI scores для actions A/B. Полный протокол и таблица 20 вариантов: [57_AL129_PRIOR_AND_NOISE_SENSITIVITY_ANALYSIS.md](../experiments/57_AL129_PRIOR_AND_NOISE_SENSITIVITY_ANALYSIS.md).
+
+В фиксированной сетке EIG предпочёл action A в 12 случаях, EVSI_0-1 — в 8; критерии не совпали в 6 случаях. Добавлены два regression checks; исходные восемь сохранены. Результат показывает локальную чувствительность к перечисленным prior/noise assumptions, не доказывает непрерывную робастность и не является реализацией Robust EIG.
+
+Повторно проверены архитектурные границы: AL-032 — decision utility/risk; AL-039 — cost/NetVOI; AL-040 и AL-096 — active experiment and safety/authorization; AL-123 — robustness to model misspecification; AL-130 — structured discrepancy diagnosis. Новая fixture не изменяет полномочия этих владельцев и не включает cost/risk в непрозрачный scalar score.
+
