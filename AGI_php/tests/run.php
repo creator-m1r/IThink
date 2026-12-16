@@ -28,6 +28,7 @@ require_once __DIR__ . '/../src/Memory/EpisodicBuffer.php';
 require_once __DIR__ . '/../src/Memory/StructuredStore.php';
 require_once __DIR__ . '/../src/Contracts.php';
 require_once __DIR__ . '/../src/Provenance.php';
+require_once __DIR__ . '/../src/LineageGraph.php';
 require_once __DIR__ . '/../src/ForecastLedger.php';
 require_once __DIR__ . '/../src/PredictionErrorDiagnosis.php';
 require_once __DIR__ . '/../src/TimeAlignment.php';
@@ -386,6 +387,69 @@ $prov2->addTransformation(new TransformationRecord(
 $lin = $prov2->lineage('derived-1');
 check('empty provenance links => EVIDENCE_INCOMPLETE', $lin['status'] === 'EVIDENCE_INCOMPLETE', $lin['status']);
 check('loss register records loss (step 14)', $prov2->lossRegister() !== [] && $prov2->lossRegister()[0]['property'] === 'distribution');
+
+check('multi-parent lineage remains incomplete when a transform provenance link is missing', $prov2->toLineageGraph()->ancestorReport('artifact:derived-1')['status'] === 'LINEAGE_INCOMPLETE');
+
+echo "\\n[AL-195-A41 Lineage Graph]\\n";
+$lineage = new ProvenanceLedger();
+$lineage->registerSource(new Artifact('root-a', 'measured', source: 'dataset-A', contentDigestInput: 'a'));
+$lineage->registerSource(new Artifact('root-b', 'measured', source: 'dataset-B', contentDigestInput: 'b'));
+$lineage->addTransformation(new TransformationRecord(
+    transformId: 'derive-a', version: '1', inputs: ['root-a'], outputs: ['branch-a'], type: 'infer',
+    provenanceLinks: ['record-a'], executorVersion: '1.0',
+));
+$lineage->addTransformation(new TransformationRecord(
+    transformId: 'derive-b', version: '1', inputs: ['root-a'], outputs: ['branch-b'], type: 'infer',
+    provenanceLinks: ['record-b'], executorVersion: '1.0',
+));
+$lineage->addTransformation(new TransformationRecord(
+    transformId: 'derive-c', version: '1', inputs: ['root-b'], outputs: ['branch-c'], type: 'infer',
+    provenanceLinks: ['record-c'], executorVersion: '1.0',
+));
+$lineage->addTransformation(new TransformationRecord(
+    transformId: 'compose-ab', version: '1', inputs: ['branch-a', 'branch-b', 'root-b'], outputs: ['composite-ab'], type: 'aggregate',
+    provenanceLinks: ['composition-record'], executorVersion: '1.0',
+));
+$multi = $lineage->lineage('composite-ab');
+check('lineage traverses all parents, not inputs[0] only', count($multi['rootSources']) === 2 && in_array('root-a', $multi['rootSources'], true) && in_array('root-b', $multi['rootSources'], true), json_encode($multi));
+check('lineage contains every producing transformation', count($multi['chain']) === 4, (string) count($multi['chain']));
+$graph = $lineage->toLineageGraph();
+$shared = $graph->compareTargets('artifact:branch-a', 'artifact:branch-b');
+check('shared common ancestor detected', $shared['status'] === 'SHARED_DEPENDENCY_FOUND' && in_array('artifact:root-a', $shared['commonAncestors'], true), json_encode($shared));
+$notProof = $graph->compareTargets('artifact:branch-a', 'artifact:branch-c');
+check('no shared ancestor is not asserted as independence', $notProof['status'] === 'NO_SHARED_RECORDED_ANCESTOR_NOT_PROOF_OF_INDEPENDENCE', $notProof['status']);
+$parts = $graph->dependencyComponents(['artifact:branch-a', 'artifact:branch-b', 'artifact:branch-c']);
+check('known dependency components grouped', count($parts['components']) === 2 && count($parts['components'][0]) === 2, json_encode($parts['components']));
+$fp1 = $graph->fingerprint('artifact:composite-ab');
+$fp2 = $graph->fingerprint('artifact:composite-ab');
+check('lineage fingerprint deterministic', is_string($fp1) && $fp1 === $fp2);
+try {
+    new LineageGraph(
+        [['id' => 'cycle-a', 'kind' => 'artifact'], ['id' => 'cycle-b', 'kind' => 'transformation']],
+        [['from' => 'cycle-a', 'to' => 'cycle-b'], ['from' => 'cycle-b', 'to' => 'cycle-a']],
+    );
+    check('lineage cycle rejected', false, 'no exception');
+} catch (InvalidArgumentException $e) {
+    check('lineage cycle rejected', str_contains($e->getMessage(), 'A41_LINEAGE_CYCLE_DETECTED'), $e->getMessage());
+}
+try {
+    new LineageGraph(
+        [['id' => 'known', 'kind' => 'source']],
+        [['from' => 'missing', 'to' => 'known']],
+    );
+    check('unknown lineage endpoint rejected', false, 'no exception');
+} catch (InvalidArgumentException $e) {
+    check('unknown lineage endpoint rejected', str_contains($e->getMessage(), 'A41_LINEAGE_EDGE_ENDPOINT_UNKNOWN'), $e->getMessage());
+}
+try {
+    $lineage->addTransformation(new TransformationRecord(
+        transformId: 'derive-a', version: '2', inputs: ['root-a'], outputs: ['branch-a-v2'], type: 'infer',
+        provenanceLinks: ['record-new'], executorVersion: '1.0',
+    ));
+    check('duplicate transformation identity rejected', false, 'no exception');
+} catch (DomainException $e) {
+    check('duplicate transformation identity rejected', str_contains($e->getMessage(), 'G75-E11'), $e->getMessage());
+}
 
 // 10. AL-85 forecast ledger
 echo "\n[AL-85 Forecast Ledger]\n";
