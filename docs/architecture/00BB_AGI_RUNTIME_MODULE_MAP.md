@@ -1153,3 +1153,37 @@ All recipes 97–100 remain L1; EXP-97–100 are planned, not executed. Runtime 
 - AL-127 не доказывает сознание, субъектность или достижение AGI.
 
 **Статус:** спецификация L1; 52 процедурных шага, 36 инвариантов, 36 запланированных экспериментов; runtime-компоненты предложены, но не реализованы/не проверены.
+
+---
+
+## 44. Runtime: прогнозирование последствий действий и переходов состояния мира (AL-128)
+
+**ActionConsequencePredictionManager** формирует проверяемые прогнозы изменений состояния мира при заданном действии, вмешательстве, исходном snapshot, модели перехода, граничных условиях и временном горизонте. AL-108 остаётся единственным владельцем world state и transition model versions; AL-128 не создаёт второе хранилище состояния, не выдаёт команды и не исполняет действия.
+
+**Поток:**
+
+`AL-108 WorldStateSnapshot → AL-23 Action/ExpectedEffects + AL-127 Affordance Envelope + AL-123 Estimand → Context/Boundary Conditions → Model/Mechanism Selection → Regime Analysis → Transition Branches → Constraint/Uncertainty/Rollout Checks → Outcome Predictions + Verification Plan → AL-115 Scenario Portfolio / AL-125 Claim Audit → Separate Authorized Execution → Observed State → Residual Analysis(AL-86) + Unplanned Effects(AL-101) → Governed Model Revision(AL-108/116/124)`
+
+**Предлагаемые компоненты:** `TransitionQueryCompiler`; `WorldStateSnapshotAdapter`; `ActionInterventionAdapter`; `TransitionModelRegistry`; `MechanismDependencyResolver`; `RegimeAndEventDetector`; `TransitionBranchBuilder`; `DynamicsModelAdapter`; `ConstraintAndConservationChecker`; `TransitionUncertaintyPropagator`; `RolloutStabilityEvaluator`; `CounterfactualComparisonEngine`; `OutcomeObservabilityPlanner`; `TransitionResidualAnalyzer`; `TransitionEvidenceRecorder`; `TransitionGovernanceBridge`.
+
+**Обязательные записи:** TransitionQuery; WorldStateSnapshotRef; ActionInterventionRecord; DisturbanceRecord; BoundaryConditionSet; TransitionModelVersion; MechanismReference; DynamicRegimeRecord; TransitionBranch; IntermediateStatePrediction; PredictedStateDelta; PredictedEvent; DirectEffectRecord; IndirectEffectRecord; SideEffectSet; FailureModeSet; ConstraintCheckReport; ConservationBalanceReport; TransitionUncertaintyReport; RolloutStabilityReport; CounterfactualAssumptionSet; OutcomeObservabilityPlan; TransitionResidualExpectation; TransitionPredictionBundle; ObservedOutcomeRecord; TransitionResidualRecord; UnmodeledEffectRecord; TransitionRevisionProposal; CompleteTransitionTrace.
+
+**Контракты:**
+- AL-108 — единственный владелец постоянного состояния мира и версий переходов; AL-128 хранит прогнозы, branches, traces и evidence;
+- прогноз привязан к точной версии исходного состояния, action schema/mapping, transition model, параметров, контекста и времени;
+- predicted, simulated, observed, inferred, counterfactual, unknown и invalid states — разные типы;
+- action mapping и intervention semantics явны; текстовая инструкция сама по себе не является исполненным вмешательством;
+- прямые, косвенные, побочные эффекты, внешние возмущения и изменения состояния агента разделены;
+- одношаговый и многошаговый прогноз оцениваются отдельно; rollout error, regime switches и horizon degradation сохраняются;
+- мультимодальные исходы не усредняются в физически невозможное состояние;
+- физические законы и conservation constraints применяются только в своей области применимости и с учётом потоков через границы;
+- causal/counterfactual claims используют estimand и assumptions AL-123; correlation не считается причинным механизмом;
+- unknown variables, correlated uncertainty, conflicting models и out-of-envelope states сохраняются; допустимы NOT_IDENTIFIED, MODEL_DISAGREEMENT, OUT_OF_ENVELOPE и ABSTAIN;
+- каждый важный predicted effect имеет отдельный план наблюдения и проверки;
+- после действия команда accepted, executed, interrupted и postcondition verified — разные статусы;
+- residuals передаются в AL-86; незапланированные эффекты — в AL-101; ревизия модели проходит governance, не принимается автоматически;
+- AL-128 не выдаёт физические команды и не имеет прямого доступа к исполнительным устройствам;
+- EXP-128-01–36 запланированы, не выполнены; runtime-реализация, независимая валидация и capability certificate не заявляются;
+- AL-128 не доказывает сознание, субъектность, понимание или достижение AGI.
+
+**Статус:** спецификация L1; 58 процедурных шагов, 40 инвариантов, 36 запланированных экспериментов; runtime-компоненты предложены, но не реализованы/не проверены.
