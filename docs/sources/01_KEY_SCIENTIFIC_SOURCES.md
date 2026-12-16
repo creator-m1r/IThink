@@ -868,3 +868,17 @@
 **Связь:** AL-150 использует AL149-08 как входной детектор границ и развивает контекстную оценку границы, иерархическую сегментацию, EventModel transition, context carryover, episode assembly, reconstruction, episodic indexing и evaluation. Связанные документы: AL-130, AL-131, AL-141–149.
 
 **Ограничения:** границы событий зависят от масштаба и задачи; prediction error не доказывает смену события; event segmentation не является прямой копией нейронного механизма; benchmark не доказывает AGI; AL-150 остаётся L1 до реализации, независимого oracle и проверки на данных нескольких доменов.
+
+
+## 46. Структурная аналогия и междоменный перенос (AL-AR04-163)
+
+- Gentner, D. (1983). *Structure-Mapping: A Theoretical Framework for Analogy*. Cognitive Science, 7(2), 155–170. DOI: https://doi.org/10.1207/s15516709cog0702_3. Реляционное сопоставление и систематичность аналогии.
+- Gentner, D. (1991). *Systematicity as a Selection Constraint in Analogical Mapping*. Cognitive Science, 15(1), 89–132. DOI: https://doi.org/10.1016/0364-0213(91)80014-V. Экспериментальная проверка роли систематичности.
+- Lee, H. S. & Holyoak, K. J. (2007). *Causal Models Guide Analogical Inference*. https://escholarship.org/uc/item/7714650n. Роль причинных моделей при аналогическом выводе.
+- Combs, K., Lu, H. & Bihl, T. J. (2023). *Transfer Learning and Analogical Inference: A Critical Comparison of Algorithms, Methods, and Applications*. Algorithms, 16(3), 146. DOI: https://doi.org/10.3390/a16030146. Различия и взаимодополнение статистического transfer learning и аналогического вывода.
+- Klenk, M. & Forbus, K. (2009). *Domain Transfer via Cross-Domain Analogy*. Cognitive Systems Research, 10(3), 240–250. DOI: https://doi.org/10.1016/j.cogsys.2008.09.005. Экспериментальный перенос доменных теорий через аналогии решённых задач.
+- Solar-Lezama, A. et al. (2017). *Program Synthesis: Challenges and Opportunities*. https://pmc.ncbi.nlm.nih.gov/articles/PMC5597726/. CEGIS, синтез по неполным спецификациям и ограничения доказательных гарантий.
+
+**Связь:** AL-163 специализирует процесс analogical retrieval → structural alignment → causal mapping → target inference → independent target validation. AL-149 задаёт общие правила переносимости; AL-160 проверяет принципы; AL-161 синтезирует алгоритмы; AL-162 планирует доказательные проверки.
+
+**Ограничения:** лексическое сходство не доказывает общность структуры; структурное соответствие не доказывает причинность; transfer learning и analogical inference не тождественны; перенос должен иметь target-specific preconditions, независимые тесты и анализ negative transfer. AL-163 остаётся L1.
