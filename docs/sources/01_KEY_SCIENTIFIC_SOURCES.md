@@ -913,3 +913,14 @@
 **Связь:** AL-165 получает causal graph/SCM от AL-155/136 и исследует механизмную декомпозицию, автономность, invariance и локальные mechanism shifts; передаёт ограниченные результаты в AL-155/156/136.
 
 **Ограничения:** ICM — принцип и проверяемая гипотеза, а не универсальная аксиома; стабильность условного предсказания не доказывает полный граф; неотвержение инвариантности не доказывает её; causal sufficiency и отсутствие off-target effects не предполагаются автоматически. AL-165 остаётся L1.
+
+## 49. Многошкальная временная причинность и идентификация с учётом дискретизации (AL-AR04-166)
+
+- Runge, J. et al. (2023). *Causal inference for time series*. Nature Reviews Earth & Environment, 4, 487–505. https://doi.org/10.1038/s43017-023-00431-y. Обзор причинного вывода для временных рядов, временной структуры, условных зависимостей, лагов и ограничений наблюдательных данных.
+- Assaad, C. K., Devijver, E. & Gaussier, E. (2023). *Survey and Evaluation of Causal Discovery Methods for Time Series*. IJCAI 2023, 6839–6844. https://doi.org/10.24963/ijcai.2023/766. Систематизация классов методов обнаружения причинных связей во временных рядах и их предпосылок.
+- Shojaie, A. & Fox, E. B. (2022). *Granger Causality: A Review and Recent Advances*. Annual Review of Statistics and Its Application, 9, 289–319. https://doi.org/10.1146/annurev-statistics-040120-010930. Развитие Granger-подходов для многомерных, нелинейных, негауссовских и смешанных по частоте рядов.
+- Runge, J. et al. (2022). *Data-driven causal analysis of observational biological time series*. eLife, 11:e72518. https://doi.org/10.7554/eLife.72518. Примеры ограничений временной причинности при скрытых общих причинах, детерминированной динамике, шуме, subsampling и temporal aggregation.
+- Pillonetto, G., Chen, T. & Ljung, L. (2026). *A unified view of system identification in the learning era*. Nature Reviews Electrical Engineering. https://www.nature.com/articles/s44287-026-00345-z. Системная идентификация, конечные и шумные данные, сложность моделей и неопределённость динамических прогнозов.
+- Zhang, X. et al. (2026). *System identification for complex dynamical systems: a survey*. Complex Engineering Systems, 6, 13. https://doi.org/10.20517/ces.2026.12. Обзор идентификации нелинейных, сетевых, меняющихся и частично наблюдаемых динамических систем.
+
+**Ограничения переноса:** источники обосновывают необходимость временного аудита, но не гарантируют причинную идентификацию по любому временному ряду. Granger-предсказуемость не эквивалентна интервенционному эффекту; более высокая частота выборки не устраняет автоматически скрытые причины, measurement bias или неверную модель. AL-166 остаётся L1.
