@@ -1897,3 +1897,54 @@ AL-60 выделен как более узкая техническая про�
 Все файлы 81–84 имеют L1. EXP-81-01–12, EXP-82-01–12, EXP-83-01–12 и EXP-84-01–12 описаны, но не выполнены. Runtime-код, независимое воспроизведение и промышленная эффективность не заявляются.
 
 **Нумерация:** AL-AR04 ID для 81–84 не назначены. Раздел 20 остаётся обязательным gate: сначала независимые EXP-35, end-to-end fixture AL-119→120→121, устранение коллизий и повторная структурная проверка. Никакие AL-AR04-122+ не присваиваются этим дополнением.
+
+
+---
+
+## 51. Дополнение: прогнозирование последствий, диагностика model error и управляемая ревизия (85–88)
+
+### 51.1. Проверка пересечений
+
+Каталог уже содержал:
+- 37 — проверка причинных гипотез вмешательствами;
+- 39 — диагностика ошибок трассы и counterexample-guided repair;
+- 42 — ревизия понятий и моделей знаний;
+- 44–48 — открытие/композиция механизмов, атрибуция, инвариантность, feedback и режимы;
+- 62 — атрибуция действия и сравнение ожидаемого/фактического эффекта;
+- 66 — генеративная модель мира и симуляция контрфактических сценариев;
+- 68 — preregistered experiment/learning loop;
+- 81–84 — error episodes, verified lessons, retrieval и generalization guard.
+
+Поэтому новые рецепты не повторяют discovery причинных графов, общий экспериментальный цикл, агентную атрибуцию или генерацию сценариев. Они формализуют недостающие интерфейсы между ними: предварительно зарегистрированный прогноз и его оценку; разложение расхождения; идентификационный gate для не наблюдаемых потенциальных исходов; change-control причинной модели.
+
+### 51.2. Новые рецепты
+
+- **85 — Action Consequence Forecast and Horizon Calibration:** фиксирует до действия Forecast Record, target definitions, horizons, baseline, model version и outcome protocol; связывает с фактическим исполнением и измерениями; калибровка только по сопоставимым сериям.
+- **86 — Causal Prediction Error Decomposition and Diagnosis:** first divergence, residual profile, scenario deviation vs model miscalibration, execution and observation errors, competing causes, identifiability.
+- **87 — Counterfactual Model Evaluation and Identifiability Gates:** estimand, treatment versions, consistency, positivity, exchangeability, temporal ordering, missingness/selection, sensitivity, transportability; разрешённый отказ NOT_IDENTIFIED.
+- **88 — Causal World Model Revision and Governed Admission:** evidence bundle, model delta, dependence audit, holdout, replay, shadow, regression, approval, restricted admission and rollback.
+
+### 51.3. Научные основания и границы
+
+В раздел 51 `docs/sources/04_BRAIN_SCIENCE_ANCHORS_FOR_ALGORITHMS.md` добавлены Boyer et al. (2025), Keogh & Van Geloven (2024), Howerton & Lessler (2026), Langener & Jacobson (2026), Zhong et al. (2025), Xiao et al. (2019).
+
+Научные выводы ограничены опубликованными постановками:
+- counterfactual prediction требует идентификационных предпосылок; наблюдаемая фактическая траектория не раскрывает все альтернативные потенциальные исходы;
+- оценка модели должна соответствовать реальной цели применения и структуре данных;
+- ошибки могут накапливаться по горизонту, а сценарное отклонение отличается от ошибки самой модели;
+- эти источники не доказывают единую архитектуру IThink, универсальную причинную модель или AGI.
+
+### 51.4. Изменённые документы
+
+- README каталога расширен до 07–88;
+- создано четыре спецификации 85–88;
+- source anchors дополнены разделом 51;
+- функциональная архитектура 00BA дополнена разделом 15;
+- runtime map 00BB дополнена разделом 14;
+- аудит дополнен разделом 51.
+
+### 51.5. Статус, испытания и нумерация
+
+Все рецепты 85–88 имеют L1. EXP-85-01–12, EXP-86-01–12, EXP-87-01–12 и EXP-88-01–12 описаны, но не выполнялись. Кодовая реализация, независимое воспроизведение и промышленная эффективность не заявляются.
+
+AL-AR04 ID для 85–88 не назначены. Действующий gate раздела 20 не изменяется и остаётся обязательным; это дополнение не выдаёт новые AL-AR04-122+ и не обходит требования gate.
