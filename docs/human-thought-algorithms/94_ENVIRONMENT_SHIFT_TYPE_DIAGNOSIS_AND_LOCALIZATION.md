@@ -97,7 +97,7 @@ Source/target environment — исходная/целевая среда. Shift 
 ## 9. Научные основания и ограничения
 
 - Subbaswamy, A. & Saria, S. (2020). *From development to deployment: dataset shift, causality, and shift-stable models in health AI*. Biostatistics 21(2), 345–352. https://doi.org/10.1093/biostatistics/kxz041.
-- Bulbulia, J. A. (2024). *Methods in causal inference. Part 3: measurement error and external validity threats*. https://doi.org/10.1017/ehs.2024.34.
+- Bulbulia, J. A. (2024). *Methods in causal inference. Part 3: measurement error and external validity threats*. https://doi.org/10.1017/ehs.2024.33.
 - Dharmakeerthi, K., Hur, Y. & Liang, T. (2026). *Learning When the Concept Shifts: Confounding, Invariance, and Dimension Reduction*. JASA 121(554), 1000–1012. https://doi.org/10.1080/01621459.2026.2656457. Результаты зависят от линейной структурной модели авторов.
 - Manke-Reimers et al. (2025). *When, why and how are estimated effects transported between populations?* European Journal of Epidemiology 40, 255–273. https://doi.org/10.1007/s10654-025-01217-w.
 
