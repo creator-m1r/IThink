@@ -490,3 +490,33 @@ All recipes 97–100 remain L1; EXP-97–100 are planned, not executed. Runtime 
 **Запреты:** не склеивать эпизоды только по сходству контекста, общей цели или повторной идентификации объекта; не трактовать отсутствие наблюдения как неизменность состояния; не смешивать воспоминание и наблюдение; не считать временную смежность причинностью; не превращать UNRESOLVED в CONTINUOUS в downstream-модуле; не считать ситуацию, Cognitive Identity и субъективный опыт одним понятием.
 
 **Состояние:** спецификация L1; EXP-107-01–16 не выполнены; программная реализация не заявляется.
+
+
+---
+
+## 24. Runtime: версионируемая модель мира и непрерывное прогнозирование состояния (108)
+
+**PersistentWorldStateManager** поддерживает версионируемое состояние моделируемого мира, раздельные модели переходов и наблюдаемых исходов, а также журнал прогнозов на нескольких временных горизонтах. Он не является источником истины и не заменяет локальные event/situation models.
+
+**Поток:**
+
+`Evidence + Prior World State → Provenance/Time Audit → Entity & Relation Resolution → State Delta → Unknown/Conflict Preservation → Versioned World State → Transition Model → Outcome Model → Multi-horizon Forecast Ledger → Alternative Trajectories → Constraint & Applicability Audit → Observation Discrimination → Forecast/Outcome Matching → Error Diagnosis → Shadow Model Revision → Version Admission/Rollback → Working State`.
+
+**Входные контракты:** 11 — локальный prediction loop; 23/26/107 — действия, события и непрерывность ситуации; 30 — entity correspondence; 43 — latent candidates; 56 — uncertainty propagation; 64/79 — portable execution and resource budgets; 66 — scenario simulation; 85/86 — forecast/outcome comparison and error diagnosis; 88 — governed causal-model revision; 103–106 — contradiction, non-observation, reachability and temporal alignment.
+
+**Обязательные записи:** World State Record (scope, version, parent, valid_time, recorded_time, entities, attributes, relations, processes, constraints, latent_candidates, unknowns, evidence_refs, uncertainty, assumptions, applicability, stale_conditions); separate Transition Model and Outcome Model; immutable Forecast Ledger; Model Delta; validation and rollback records.
+
+**Контракты:**
+- OBSERVED, MEASURED, DERIVED, INFERRED, HYPOTHESIS, PREDICTED, RECALLED, CONFLICTED, UNKNOWN, NOT_APPLICABLE и STALE не взаимозаменяемы;
+- transition dynamics и predicted outcomes хранятся раздельно;
+- прогнозы регистрируются до результата и не переписываются задним числом;
+- несколько совместимых состояний и неизвестные переменные сохраняются;
+- отсутствие наблюдения не трактуется как отсутствие изменения;
+- симуляция 66 не становится эпизодической памятью о реальном событии;
+- причинные изменения проходят change-control 88;
+- при нехватке ресурсов ветви получают NOT_EVALUATED, а не молча удаляются;
+- все обновления версионируются, предыдущая версия доступна для аудита и rollback;
+- модель ограничена scope, временным горизонтом и applicability envelope;
+- прогноз не выдаёт разрешение на действие; физическое исполнение требует отдельного authority/safety gate.
+
+**Статус:** спецификация L1; EXP-108-01–18 не выполнены; runtime-реализация и независимая валидация не заявляются.
