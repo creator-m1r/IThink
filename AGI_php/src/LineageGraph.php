@@ -55,6 +55,7 @@ enum LineageNodeKind: string
     case IndependenceGroup = 'independence_group';
     case DependencyCluster = 'dependency_cluster';
     case ReviewDecision = 'review_decision';
+    case OpaqueExternal = 'opaque_external';
 
     public static function fromAl030Type(string $type): ?self
     {
@@ -96,6 +97,7 @@ enum LineageEdgeType: string
     case Cites = 'CITES';
     case Supersedes = 'SUPERSEDES';
     case UsedInDecision = 'USED_IN_DECISION';
+    case UnresolvedRelation = 'UNRESOLVED_RELATION';
 
     /**
      * True only when the edge asserts provenance/dependency ancestry.
@@ -133,7 +135,8 @@ enum LineageEdgeType: string
             self::SharesDataWith,
             self::Cites,
             self::Supersedes,
-            self::UsedInDecision => false,
+            self::UsedInDecision,
+            self::UnresolvedRelation => false,
         };
     }
 
