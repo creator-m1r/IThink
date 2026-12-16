@@ -159,3 +159,11 @@ C++20 reference fixture для конечной синтетической за�
 - EVSI_0-1(A)=0.079095246; EVSI_0-1(B)=0.086779382.
 
 Локально выполнены компиляция GCC C++20 с -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion и 8/8 внутренних проверок. Физическая калибровка, реальная безопасность действий, empirical prior, независимая репликация и production integration не заявляются. GitHub Actions для этого commit проверяется отдельно.
+
+
+## 12. Дополнение 2026-12-16: sensitivity analysis prior/noise
+
+После EXP-129-HD-04 добавлен EXP-129-HD-05 — [57_AL129_PRIOR_AND_NOISE_SENSITIVITY_ANALYSIS.md](57_AL129_PRIOR_AND_NOISE_SENSITIVITY_ANALYSIS.md). Он проверяет пять prior scenarios × четыре Gaussian sigma values, не меняя конечный набор гипотез.
+
+Итог фиксированной сетки: 20 сценариев; EIG выбрал action A в 12, EVSI_0-1 — в 8, расхождение критериев наблюдалось в 6 случаях. Это sensitivity profile, не REIG и не гарантия robust ranking. Диагностика иных noise forms, sensor bias/drift и regime change остаётся отдельной областью AL-130; model-misspecification robustness — AL-123.
+
