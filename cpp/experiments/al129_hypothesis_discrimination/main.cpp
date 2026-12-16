@@ -131,7 +131,7 @@ Selection choose_discriminating_action(const std::vector<Hypothesis>& hypotheses
             best = {action.id, separation};
         }
     }
-    if (best.action_id.empty() || best.minimum_pairwise_separation <= kTolerance)
+    if (best.action_id.empty() || best.mean_pairwise_separation <= kTolerance)
         throw std::runtime_error("available actions do not separate all current hypotheses");
     return best;
 }
