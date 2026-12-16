@@ -1,7 +1,7 @@
 # AL-AR04-201 — Межмировые инварианты, симметрии, перенос закономерностей и границы режимов
 
 **Идентификатор:** AL-AR04-201  
-**Версия:** 1.2  
+**Версия:** 1.3  
 **Область:** 4D World Models / World Matrices / Invariant Discovery / Symmetry / Regime Transfer  
 **Уровень:** L1 — архитектурно-алгоритмическая спецификация  
 **Статус:** спецификация; реализация, исполнение тестов, экспериментальное подтверждение и независимая репликация не заявляются.  
@@ -1272,4 +1272,345 @@ The baseline implementation requires ordinary CPU arithmetic, symbolic expressio
 5. Grobman–Hartman and Sternberg–Chen linearization results are theorem families with explicit hypotheses, not universal licenses to linearize arbitrary nonlinear systems. The validator and future theorem registry must store the exact theorem version and assumptions used.
 
 These sources justify the distinctions and proof obligations above. They do not establish that IThink implements the procedures or that the proposed architecture achieves general model discovery.
+
+
+
+---
+
+# A12. AL-201-A43 — Parameterized Model-Family Equivalence and Bifurcation-Structure Correspondence
+
+**Maturity:** L1 — detailed architectural specification; no implementation, completed experiment, or independent empirical validation is claimed.  
+**Scope owner:** AL-201.  
+**Upstream/downstream interfaces:** AL-204 (bifurcation discovery, critical-transition classification and stability-boundary maps), AL-201-A42 (single-model equivalence and conjugacy), AL-201-A41 (dynamic similarity), AL-140 (typed physical and mathematical models), AL-166 (temporal sampling and uncertainty), AL-199 (world and parameter-space representations).  
+**Normative rule:** `ITHINK_NO_SIMPLIFICATION = TRUE`.
+
+## A12.1. Audit finding and scope boundary
+
+AL-201-A42 compares two model versions at a declared fixed parameter setting or over a declared state-space domain. AL-204 already discovers candidate bifurcations, continues solution branches, maps stability boundaries, classifies transitions and estimates uncertainty. Neither ownership should be duplicated.
+
+The remaining integration gap is the comparison of **parameterized families as families**. Two individual models may be equivalent at selected parameter values while their families differ in how equilibria, periodic orbits, invariant sets, stability regions and bifurcation boundaries evolve as parameters vary. Conversely, two parameterized families may have corresponding bifurcation diagrams under a parameter transformation even when their raw parameter coordinates and state coordinates differ.
+
+A family-level claim therefore requires more than a collection of unrelated pointwise matches. It requires an explicit mapping between parameter domains and a compatible family of state-space transformations, with a stated regularity and continuity requirement. A weak, pointwise family correspondence MUST be distinguished from a jointly continuous or differentiable family equivalence.
+
+AL-201-A43 owns the cross-family comparison and correspondence protocol. AL-204 remains the authority for discovering and classifying the bifurcation structures being compared. AL-201-A43 consumes versioned AL-204 outputs; it does not independently rediscover bifurcations or certify an unverified boundary.
+
+## A12.2. Formal object and relation classes
+
+Let the first family be
+
+`\dot{x}=f(x,\alpha), \quad x\in X_1,\; \alpha\in P_1`
+
+and the second family be
+
+`\dot{y}=g(y,\beta), \quad y\in X_2,\; \beta\in P_2.`
+
+For discrete-time families, replace vector fields with maps `F_\alpha` and `G_\beta`. Model kind and time semantics MUST match or be related by a separately declared transformation contract.
+
+The system MUST distinguish:
+
+1. **Pointwise family match:** individual parameter pairs are compared independently; no family continuity is claimed.
+2. **Weak parameterized topological equivalence:** a parameter-space homeomorphism `p:P_1\to P_2` and parameter-indexed state-space homeomorphisms `h_\alpha` correspond orbits at `\alpha` and `p(\alpha)`, preserving time direction. The definition does not by itself require joint continuity of `(x,\alpha)\mapsto(h_\alpha(x),p(\alpha))`.
+3. **Joint family equivalence:** the combined map on state-parameter product spaces has the declared continuity and invertibility properties.
+4. **Parameterized time-preserving conjugacy:** the family correspondence preserves the same time parameter for every parameter in the declared domain.
+5. **Parameterized orbital equivalence:** oriented orbits correspond, but a declared positive time reparameterization may vary with state and parameter.
+6. **Differentiable family equivalence:** the parameter map and state map have a specified differentiability class jointly in state and parameter.
+7. **Local bifurcation equivalence:** the families correspond only in neighbourhoods of a specified bifurcation point in state and parameter spaces.
+8. **Bifurcation-diagram correspondence:** the parameter map sends certified bifurcation strata and adjacent dynamical regions to corresponding strata and regions, under a declared classification.
+9. **Approximate diagram correspondence:** numerically estimated strata or sampled diagrams align within declared tolerances; this is not an exact equivalence.
+10. **Structural resemblance:** selected diagrams or invariant summaries look similar without a verified parameterized transformation.
+
+The classification MUST store whether the family map is pointwise, weak, jointly continuous, differentiable, local or global. A family of pointwise maps is not silently promoted to a jointly continuous family map.
+
+## A12.3. Mathematical obligations
+
+A parameterized state transformation `y=h_\alpha(x)` and parameter map `\beta=p(\alpha)` for continuous-time systems must satisfy, for each admissible `\alpha`,
+
+`D_x h_\alpha(x) f(x,\alpha)=g(h_\alpha(x),p(\alpha))`
+
+when exact time-preserving conjugacy is claimed.
+
+For a differentiable joint transformation `H(x,\alpha)=(h_\alpha(x),p(\alpha))`, the system MUST additionally check the declared regularity of `H`, its inverse and the parameter map. Parameter dependence of the state transformation cannot be ignored when differentiating with respect to parameters or constructing transformed bifurcation conditions.
+
+For discrete-time families, the intertwining identity is
+
+`h_\alpha(F_\alpha(x))=G_{p(\alpha)}(h_\alpha(x)).`
+
+A parameter homeomorphism must be bijective on the declared parameter domains. A local diffeomorphism is not a global parameter-space equivalence unless global injectivity, surjectivity and boundary behaviour are established.
+
+For a bifurcation stratum `B_1\subseteq P_1` and its counterpart `B_2\subseteq P_2`, a diagram-correspondence claim requires at least:
+
+- the declared parameter map sends the certified portion of `B_1` to the corresponding portion of `B_2`;
+- the inverse map returns the corresponding portion, where a two-sided equivalence is claimed;
+- the classification labels agree at the required level (for example, fold/saddle-node, cusp, Hopf, period-doubling), subject to the same model class and theorem assumptions;
+- codimension and incidence relations are preserved when the selected equivalence notion requires them;
+- adjacent parameter regions have corresponding qualitative classifications;
+- uncertainty and unclassified boundary segments remain explicit.
+
+Matching the visual shape of two curves is insufficient. A numerical fit between sampled curves is an approximate diagram correspondence unless the parameter transformation and boundary identities are established.
+
+## A12.4. Data contracts
+
+### A12.4.1. `ParameterizedModelFamily`
+
+Required fields:
+
+- `family_id`, immutable `family_version`, model kind and equation/map representation.
+- `state_space_contract`: variables, units, domain, boundary conditions and state constraints.
+- `parameter_space_contract`: named parameters, units, allowed ranges, topology, constraints and parameter dependencies.
+- `time_semantics`: continuous, discrete, hybrid or explicitly declared alternative.
+- `validity_domain`: state and parameter subsets on which the model is supported.
+- `provenance_ref`, `assumption_set_ref`, `model_uncertainty_ref`.
+- `branch_and_boundary_refs`: versioned AL-204 branch, invariant-set and bifurcation-boundary records.
+
+### A12.4.2. `ParameterizedTransformationCandidate`
+
+Required fields:
+
+- `candidate_id`, source and target family IDs and versions.
+- `parameter_map` and declared inverse or inverse-proof obligation.
+- `state_map` as a function of state and parameter, with explicit dependency declarations.
+- `time_map` and `time_change_factor`, where applicable.
+- `source_parameter_domain`, `target_parameter_domain`, `excluded_sets`, `singularity_sets`.
+- `regularity_class`: pointwise, continuous, C1, Ck, smooth, analytic or unknown.
+- `joint_dependence_claim`: false, true or unknown.
+- `generation_method`: user-supplied, analytic, symbolic, numerical fit or other.
+- `candidate_status`: unverified, partially verified, exact obligations discharged, approximate, rejected or inconclusive.
+
+### A12.4.3. `BifurcationStratumCorrespondence`
+
+Required fields:
+
+- source and target AL-204 stratum references and versions.
+- `source_stratum_type`, `target_stratum_type`, `codimension`.
+- `parameter_map_ref`, mapped segment/patch and coverage.
+- `adjacency_signature`: adjacent parameter regions and their certified regime labels.
+- `incidence_relations`: intersections, endpoints, cusps, higher-codimension intersections and boundary relations.
+- `uncertainty_contract`: location uncertainty, classification confidence and unresolved intervals.
+- `evidence_class`: theorem-backed, symbolic, computer-assisted, numerical, observational or mixed.
+- `unmatched_components` and `unresolved_correspondences`.
+
+### A12.4.4. `ParameterizedFamilyEquivalenceAssessment`
+
+Required fields:
+
+- `assessment_id`, both immutable family references, transformation reference.
+- `relation_class`, `scope_class`, `parameter_coverage`, `state_domain_coverage`.
+- `parameter_map_invertibility`, `state_map_invertibility`, `joint_regularity`.
+- `time_semantics_assessment`, `family_equation_residual`.
+- `bifurcation_correspondence_set`, `region_correspondence_set`.
+- `unmatched_strata`, `counterexamples`, `unresolved_conditions`.
+- `uncertainty_and_sampling_design`, `resource_usage`.
+- `review_status`, `reviewer`, `supersedes`.
+
+## A12.5. Procedure AL-201-A43-01 — Establish family comparison scope
+
+1. Load both immutable family versions and verify their provenance.
+2. Verify model kind, state dimension, parameter dimension, time semantics and domain contracts.
+3. Identify the requested relation class from A12.2.
+4. Determine whether the comparison is global over parameter domains, local near one bifurcation, restricted to a connected parameter region, or limited to sampled parameter points.
+5. Declare which AL-204 branch and boundary records are inputs.
+6. Reject unversioned bifurcation diagrams or unlabeled axes.
+7. Record parameter constraints, units, non-independent parameters and excluded regions.
+8. Return `FAMILY_SCOPE_UNDEFINED` when the required domains or family semantics are absent.
+
+## A12.6. Procedure AL-201-A43-02 — Normalize parameter-space semantics
+
+1. Build a typed parameter registry for both families.
+2. Match parameters by meaning and role, not by variable name alone.
+3. Record units, scales, ranges, sign constraints and dependencies.
+4. Separate control parameters, nuisance parameters, environmental variables and fitted coefficients.
+5. Identify constrained parameter manifolds and boundary faces.
+6. Determine whether the parameter-space map must preserve orientation, boundaries, ordering or a physical interpretation.
+7. Preserve alternative parameter correspondences when more than one is mathematically admissible.
+8. Do not equate parameter axes merely because their numerical ranges look similar.
+
+## A12.7. Procedure AL-201-A43-03 — Generate and verify parameter maps
+
+1. Accept user-supplied parameter maps with provenance.
+2. Generate bounded candidates from affine, nonsingular linear, monotone scalar, declared polynomial and problem-specific transformations.
+3. Verify that each candidate maps the declared source parameter domain into the target domain.
+4. Establish injectivity, surjectivity and inverse regularity separately.
+5. Check boundary correspondence and excluded/singular parameter sets.
+6. Verify whether the map preserves or changes parameter orientation.
+7. Keep numerical curve-fitting candidates separate from exact symbolic candidates.
+8. Reject a map that only aligns a finite collection of parameter samples as a global homeomorphism.
+
+## A12.8. Procedure AL-201-A43-04 — Construct the parameter-dependent state transformation
+
+1. Generate or load `h_\alpha` with explicit state and parameter dependencies.
+2. Determine whether the state map is merely pointwise or jointly regular in `(x,\alpha)`.
+3. Verify state-domain and codomain correspondence for each declared parameter region.
+4. Verify inverse maps and regularity at each relevant parameter value.
+5. Check continuity across parameter boundaries and branch changes.
+6. Detect discontinuities, singularities and branch switching in the transformation itself.
+7. Store separate local transformations when no single global family map exists.
+8. Never infer joint continuity from successful checks at finitely many parameter samples.
+
+## A12.9. Procedure AL-201-A43-05 — Verify family-level dynamical correspondence
+
+1. For continuous-time families, evaluate the vector-field intertwining identity at the declared symbolic or theorem-backed level.
+2. For discrete-time families, evaluate the map intertwining identity.
+3. Verify the identity over state and parameter domains, not only at selected points, when an exact global claim is made.
+4. Check parameter dependence of derivatives and any chain-rule terms required by the transformation.
+5. Distinguish exact symbolic equality, conditional equality under assumptions, computer-assisted proof, numerical residual and observational fit.
+6. Check existence, uniqueness and continuation assumptions relevant to the compared solutions.
+7. Record whether correspondence holds for every parameter, a connected subregion, a finite set or a sampled subset.
+8. If only pointwise correspondences exist, do not report joint family equivalence.
+
+## A12.10. Procedure AL-201-A43-06 — Import and audit bifurcation structures
+
+1. Retrieve versioned AL-204 branch, invariant-set, regime and bifurcation-stratum records.
+2. Check that the source and target records use compatible definitions and classification granularity.
+3. Preserve AL-204 uncertainty estimates, unclassified segments and method provenance.
+4. Reject stale or incomplete records as exact comparison evidence.
+5. Do not recompute or overwrite AL-204 classifications inside AL-201.
+6. Request additional AL-204 analysis when a required branch or boundary is missing.
+7. Store all imported records as immutable source references.
+
+## A12.11. Procedure AL-201-A43-07 — Match bifurcation strata and codimension
+
+1. Map candidate source boundary points or patches through the parameter map.
+2. Match them to target strata by type, codimension, incidence and adjacent regime signatures.
+3. Check whether intersections and higher-codimension points correspond.
+4. Verify whether the local state transformations satisfy the corresponding local equivalence obligations.
+5. Distinguish same bifurcation label from full local family equivalence.
+6. Preserve unmatched, split, merged and ambiguous components.
+7. Check whether apparent boundary correspondence is an artifact of projection or parameter sampling.
+8. Report partial coverage rather than forcing a one-to-one matching.
+
+## A12.12. Procedure AL-201-A43-08 — Compare adjacent parameter regions
+
+1. Partition the declared parameter domains using certified AL-204 strata and explicitly marked uncertain boundaries.
+2. Assign each connected region its versioned qualitative regime signature.
+3. Map source regions through the parameter transformation.
+4. Compare equilibria counts, periodic-orbit classes, stability types, invariant-set classes and other declared qualitative properties.
+5. Check adjacency relations across each matched boundary.
+6. Preserve regions whose classification is unknown or incomplete.
+7. Distinguish topological regime agreement from quantitative parameter-response agreement.
+8. Do not infer the same physical mechanism from matching regime labels.
+
+## A12.13. Procedure AL-201-A43-09 — Test family-level counterexamples
+
+1. Search parameter values near every matched and unmatched boundary.
+2. Test points on both sides of each candidate bifurcation stratum.
+3. Test boundary intersections and higher-codimension neighbourhoods.
+4. Search for changes in branch count, stability, periodicity, basin structure or invariant sets that violate the proposed correspondence.
+5. Test parameter-map singularities, folds, boundary collapses and disconnected components.
+6. Test state-map discontinuity across parameter values.
+7. Minimize counterexamples in both state and parameter dimensions.
+8. Store counterexamples as permanent assessment evidence; do not silently repair the map.
+
+## A12.14. Procedure AL-201-A43-10 — Quantify uncertainty and coverage
+
+1. Separate uncertainty in model coefficients, parameter mapping, state mapping and AL-204 boundary locations.
+2. Record parameter sampling density and adaptive refinement rules.
+3. Estimate unresolved boundary intervals and unobserved parameter volume.
+4. Do not interpret absence of detected counterexamples as proof of absence.
+5. Distinguish numerical solver uncertainty from uncertainty in the underlying model.
+6. Track sensitivity of the correspondence to parameter perturbations.
+7. Mark each parameter region as certified, conditionally supported, approximate, unresolved or unsearched.
+8. Preserve the full coverage mask and the search frontier.
+
+## A12.15. Procedure AL-201-A43-11 — Classify family equivalence
+
+1. Determine the strongest relation class whose obligations are discharged.
+2. Require a parameter-space homeomorphism for a global topological family-equivalence claim.
+3. Require joint regularity only when the selected relation demands it; report weak pointwise family correspondence separately.
+4. Require the correct time-preservation or time-reparameterization condition.
+5. Require bifurcation-stratum and adjacent-region correspondence only when claiming equivalence of bifurcation diagrams.
+6. Report local, regional and global claims separately.
+7. Keep exact, conditional, computer-assisted, numerical and observational evidence classes distinct.
+8. Preserve all failed and unknown obligations.
+
+## A12.16. Procedure AL-201-A43-12 — Register and govern reusable family knowledge
+
+1. Create an immutable assessment linked to both family versions and all AL-204 source records.
+2. Store the parameter map, state maps, inverse proofs, regularity claims and coverage masks.
+3. Register matched and unmatched bifurcation strata.
+4. Attach counterexamples, uncertainty and reproducibility instructions.
+5. Require independent review before the result becomes a reusable transfer rule.
+6. Require human approval before persistent knowledge promotion or canonical model replacement.
+7. Keep previous family assessments and AL-204 source versions immutable.
+8. Never trigger physical control or system actuation from a family-equivalence assessment.
+
+## A12.17. Invariants and prohibitions
+
+- **INV-201-A43-01:** family equivalence is not inferred from isolated pointwise model matches.
+- **INV-201-A43-02:** parameter semantics, domains, units and constraints are explicit.
+- **INV-201-A43-03:** parameter-map invertibility is checked separately from local nonsingularity.
+- **INV-201-A43-04:** weak pointwise family correspondence is not promoted to joint continuity.
+- **INV-201-A43-05:** time-preserving conjugacy is not conflated with orbit correspondence.
+- **INV-201-A43-06:** bifurcation discovery and classification remain owned by AL-204.
+- **INV-201-A43-07:** approximate diagram alignment is not exact bifurcation equivalence.
+- **INV-201-A43-08:** codimension, incidence and adjacent-region structure are checked when claimed.
+- **INV-201-A43-09:** finite parameter sampling cannot establish global family equivalence.
+- **INV-201-A43-10:** uncertain or unclassified AL-204 boundaries remain uncertain.
+- **INV-201-A43-11:** matching bifurcation diagrams do not establish physical or causal mechanism identity.
+- **INV-201-A43-12:** all family maps, source records, assumptions and counterexamples are versioned.
+- **INV-201-A43-13:** resource exhaustion produces incomplete coverage, not a negative result.
+- **INV-201-A43-14:** no automatic persistent self-modification, model replacement or actuation is allowed.
+
+## A12.18. Error conditions and recovery
+
+- `FAMILY_SCOPE_UNDEFINED`: family domains or model semantics are missing. Recovery: complete typed family contracts.
+- `PARAMETER_SEMANTICS_MISMATCH`: parameter meaning, units or constraints are incompatible. Recovery: define a justified parameter correspondence or reject the match.
+- `PARAMETER_MAP_NOT_INVERTIBLE`: proposed global map lacks bijection/inverse. Recovery: restrict to a proven local domain or downgrade relation.
+- `STATE_MAP_NOT_JOINTLY_REGULAR`: pointwise maps do not form the claimed continuous/differentiable family. Recovery: downgrade to weak correspondence or split into regions.
+- `FAMILY_INTERTWINING_FAILED`: transformed equations/maps do not correspond. Recovery: preserve counterexample and reject candidate.
+- `BIFURCATION_SOURCE_STALE`: imported AL-204 evidence references obsolete model versions. Recovery: request a fresh AL-204 run.
+- `STRATUM_TYPE_MISMATCH`: matched boundaries have incompatible classification. Recovery: keep unmatched and investigate higher-codimension or alternate mechanisms.
+- `CODIMENSION_MISMATCH`: expected codimension is not preserved. Recovery: downgrade or reject the family equivalence claim.
+- `REGION_ADJACENCY_MISMATCH`: neighbouring regime structure differs. Recovery: partition the domains more finely and preserve the mismatch.
+- `PARAMETER_COVERAGE_INCOMPLETE`: only sampled regions were checked. Recovery: mark coverage and schedule adaptive refinement.
+- `BOUNDARY_UNCERTAINTY_TOO_HIGH`: source boundary uncertainty prevents classification. Recovery: request AL-204 refinement; do not force a match.
+- `FAMILY_SEARCH_BUDGET_EXCEEDED`: search exceeded CPU, memory or refinement budget. Recovery: persist frontier and partial assessment.
+
+## A12.19. Acceptance scenarios
+
+1. Two one-parameter saddle-node families with a verified parameter homeomorphism and state transformation are classified as locally parameterized equivalent within the proved neighbourhood.
+2. Two families with individually conjugate sample points but discontinuous parameter-dependent state maps are not classified as jointly continuous family-equivalent.
+3. A valid global parameter map with a state map satisfying the family intertwining identity passes the exact obligations.
+4. A parameter map that is locally invertible but globally folds the domain fails global equivalence.
+5. A family map that reverses parameter orientation is recorded as such; it is not rejected unless orientation preservation is a declared obligation.
+6. Two bifurcation curves with similar sampled geometry but no verified parameter map are classified as approximate or structural resemblance.
+7. Matched saddle-node strata with different adjacent regime signatures fail diagram correspondence.
+8. A cusp intersection that is mapped to a regular fold point fails codimension/incidence correspondence.
+9. A source AL-204 boundary with stale model version is rejected as current evidence.
+10. A missing target boundary remains unmatched; the algorithm does not fabricate a counterpart.
+11. A bifurcation curve with uncertainty intervals wider than the matching tolerance remains unresolved.
+12. A finite parameter grid with no observed mismatch does not establish global family equivalence.
+13. A state transformation valid only on one side of a bifurcation is not extended across the boundary.
+14. A weak pointwise equivalence is reported as weak even when all sampled parameter points pass.
+15. A parameter-dependent time change is not reported as time-preserving family conjugacy.
+16. Matching family diagrams do not imply common physical mechanism identity.
+17. Parameter sampling refinement reaches its budget and returns partial coverage with a resumable frontier.
+18. A counterexample near a higher-codimension intersection is preserved and blocks an overbroad global claim.
+19. An AL-204 classification is consumed without being duplicated or overwritten by AL-201.
+20. All assessments reproduce from immutable model, parameter-map and AL-204 record versions.
+
+## A12.20. CPU-first implementation sequence
+
+M0: typed parameterized-family and parameter-domain contracts.  
+M1: affine and monotone parameter-map verification.  
+M2: pointwise state-map contracts and inverse checks.  
+M3: joint parameter/state regularity checks for supported symbolic classes.  
+M4: exact family intertwining for linear and low-degree polynomial systems.  
+M5: import and version AL-204 strata and regime records.  
+M6: bifurcation-stratum matching and adjacency comparison.  
+M7: adaptive parameter-space sampling and uncertainty masks.  
+M8: counterexample search and minimization.  
+M9: reproducible family assessment and human review.  
+M10: integration with AL-201-A42, AL-201-A41, AL-204, AL-140, AL-166 and AL-199.
+
+Initial implementation can use CPU symbolic expression trees, exact rational arithmetic, deterministic continuation outputs from AL-204 and bounded parameter-space grids. GPU acceleration is not required. Adaptive refinement must have deterministic stopping criteria and resumable frontiers.
+
+## A12.21. Scientific basis and evidence boundaries
+
+1. Haschke, R. (2003). *Bifurcations in Discrete-Time Neural Networks — Controlling Complex Network Behaviour with Inputs*. PhD thesis, Bielefeld University, Section 3.1, Definition 3.2. Defines parameterized-system topological equivalence using a parameter-space homeomorphism and parameter-indexed state-space homeomorphisms; distinguishes orbit correspondence from time-preserving conjugacy and discusses weak equivalence where joint continuity in the parameter is not required. Source: https://ni.www.techfak.uni-bielefeld.de/files/Haschke2003-BID.pdf
+2. Kuznetsov, Y. A. (1998). *Elements of Applied Bifurcation Theory*, 2nd ed., Springer, Chapter 2. Establishes the concepts of topological equivalence, bifurcation diagrams and structural stability. Source: https://sites2.icmc.usp.br/tiago/index.html/assets/kuznetsov.pdf
+3. Balibrea, F., Oliveira, H. M., & Valverde, J. C. (2017). “Topological Equivalences for One-parameter Bifurcations of Scalar Maps.” *Journal of Nonlinear Science*, 27, 661–685. DOI: https://doi.org/10.1007/s00332-016-9347-0. Constructs homeomorphisms establishing topological equivalence for specified one-parameter bifurcation families; the result is scoped to the studied map classes.
+4. Glendinning, P. A., & Simpson, D. J. W. (2023). “Normal Forms, Differentiable Conjugacies, and Elementary Bifurcations of Maps.” *SIAM Journal on Applied Mathematics*, 83(2), 816–836. DOI: https://doi.org/10.1137/22M1503701. Shows that strengthened normal forms can provide differentiable conjugacy for specified elementary bifurcations under the paper's assumptions; this does not justify a universal smooth-equivalence assumption for arbitrary families.
+5. Palis, J. (1978). “Moduli of Stability and Bifurcation Theory.” *Proceedings of the International Congress of Mathematicians*. Discusses moduli and the distinction between topological equivalence and stronger conjugacy classifications. Source: https://www.mathunion.org/fileadmin/ICM/Proceedings/ICM1978.2/ICM1978.2.ocr.pdf
+
+These sources support the mathematical distinctions and the family-level contract. They do not demonstrate that IThink implements the procedure, that arbitrary model families can be matched, or that a successful numerical diagram match is a theorem.
 
