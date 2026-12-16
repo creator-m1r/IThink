@@ -5,6 +5,7 @@
 #include <limits>
 #include <stdexcept>
 #include <string>
+#include <utility>
 #include <vector>
 
 namespace ithink::al129::discrimination {
@@ -224,6 +225,17 @@ void test_action_selector_rejects_non_discriminating_action() {
     require(rejected, "non-discriminating action was accepted");
 }
 
+
+void test_action_selector_returns_discriminating_action() {
+    const auto hypotheses = candidate_set();
+    const auto selected = choose_discriminating_action(
+        hypotheses,
+        {Action{"A-velocity-excitation", 2.0, 0.0, 1.0},
+         Action{"B-force-excitation", 0.0, 2.0, 1.0}});
+    require(!selected.action_id.empty() && selected.minimum_pairwise_separation > 0.0,
+            "action selector failed to return a discriminating action");
+}
+
 void test_provenance_mismatch_is_rejected() {
     const auto hypotheses = candidate_set();
     bool rejected = false;
@@ -260,6 +272,7 @@ int main() {
         {"single observation preserves ambiguity", test_single_observation_preserves_ambiguity},
         {"second intervention resolves fixture hypotheses", test_second_intervention_resolves_fixture_hypotheses},
         {"non-discriminating action rejected", test_action_selector_rejects_non_discriminating_action},
+        {"discriminating action selected", test_action_selector_returns_discriminating_action},
         {"action/observation provenance enforced", test_provenance_mismatch_is_rejected},
         {"unknown measurement source rejected", test_unknown_measurement_source_is_rejected}
     };
