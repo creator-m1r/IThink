@@ -749,11 +749,6 @@ SynthesizedAlgorithm {
 98. `SynthesisStatusAdjudicator`
 99. `ProofScopeReporter`
 100. `IncompleteSynthesisRecorder`
-101. `AlgorithmExportPackager`
-102. `SynthesisAuditLogger`
-103. `ResourceUsageRecorder`
-104. `CandidateMigrationPlanner`
-105. `ContractDriftMonitor`
 
 ## 15. Архитектурные интерфейсы
 
