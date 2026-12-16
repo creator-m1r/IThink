@@ -353,3 +353,46 @@ Runtime contracts:
 - один UCR связывает action, evidence, models, affected units, decision and outcome в единой Cognitive Identity.
 
 Алгоритм 101 остаётся L1. EXP-101-01–12 не выполнены; runtime-код и практическая эффективность не заявляются.
+
+
+---
+
+## 20. Runtime: аудит локально-системной согласованности (102)
+
+**LocalSystemAlignmentAuditor (102)** — функция единого runtime для проверки того, что локальные метрики и решения подсистем сохраняют связь с верхнеуровневыми целями и ограничениями. Это не отдельный агент и не источник самостоятельных целей.
+
+Входы:
+- system boundary и её версия;
+- Goal Decomposition из 18 и Preferences из 17;
+- локальные цели, KPI, стимулы и их validity envelopes;
+- граф подсистем и потоков ресурсов/работы/информации/риска;
+- системные исходы, constraints и affected stakeholders;
+- measurements, uncertainty, provenance, missingness;
+- альтернативные модели и контрпримеры.
+
+Выходы:
+- Local–System Alignment Audit (LSAA);
+- Goal Decomposition Trace;
+- Metric Adequacy / Proxy Gap Matrix;
+- Interdependency and Flow Map;
+- Cost Displacement and Externality Ledger;
+- Local–System Conflict Register;
+- Warrant Debt / Unresolved Proof Obligations Register;
+- handoff с рекомендациями, scope и unresolved evidence.
+
+Порядок:
+`Freeze Boundary and Goals → Inventory Local Metrics/Incentives → Reconstruct Flows → Validate Local-to-System Inference → Generate Counterexamples → Test Dynamic Adaptation → Register Warrant Debt → Governed Handoff`.
+
+Runtime contracts:
+- единая Cognitive Identity, единые цели и общий Working State;
+- локальный KPI не переименовывается в системную цель;
+- неизвестные потоки не приравниваются к нулю;
+- cost/risk displacement не считается устранением затрат;
+- aggregation rules и assumptions хранятся вместе с выводом;
+- hard constraints нельзя компенсировать локальными улучшениями;
+- причинная атрибуция отделена от корреляции;
+- 102 не создаёт нормативные веса, не меняет цели и не запускает корректировки;
+- фактические незапланированные последствия связываются с 101;
+- все открытые доказательные обязательства остаются видимыми.
+
+Статус: L1; EXP-102-01–12 не выполнены; runtime-код и практическая эффективность не заявляются.
