@@ -1187,3 +1187,38 @@ All recipes 97–100 remain L1; EXP-97–100 are planned, not executed. Runtime 
 - AL-128 не доказывает сознание, субъектность, понимание или достижение AGI.
 
 **Статус:** спецификация L1; 58 процедурных шагов, 40 инвариантов, 36 запланированных экспериментов; runtime-компоненты предложены, но не реализованы/не проверены.
+
+---
+
+## 45. Runtime: обучение моделей на ошибках прогноза и проверяемое изменение знаний (AL-129)
+
+**PredictionErrorLearningManager** организует цикл от неизменяемой пары предварительного прогноза и наблюдаемого результата через получение диагностического отчёта, формирование конкурирующих Learning Candidates, replay, holdout, counterexample search, regression, prospective evaluation и передачу кандидатов соответствующему governance-владельцу. AL-129 не повторяет диагностику AL-86 и не принимает изменения самостоятельно.
+
+**Поток:**
+
+`AL-85 Forecast Ledger + Observed Outcome + AL-81 Error Episode → Comparability Gate → AL-86 Diagnostic Report → Evidence/Dependence Audit → Candidate Generation → Model Delta → Replay + Holdout + Counterexamples + Regression → AL-82 Lesson / AL-84 Applicability / AL-89 Latent Candidate / AL-116 Novelty → Evidence Bundle → Governance Handoff(AL-88/42/108/116/124) → Admission/Restriction/Shadow/Reject → Prospective Monitoring → AL-85/108/128`
+
+**Предлагаемые компоненты:** `LearningEpisodeAssembler`; `ForecastOutcomeComparabilityGate`; `DiagnosticReportAdapter`; `EvidenceDependenceAuditor`; `LearningTriggerRouter`; `LearningCandidateGenerator`; `ModelDeltaBuilder`; `CandidateHypothesisRegistry`; `CounterexampleSearchManager`; `ImmutableReplayRunner`; `HoldoutEvaluationManager`; `ProspectiveEvaluationPlanner`; `RegressionSuiteRunner`; `ApplicabilityEnvelopeBuilder`; `NegativeTransferAuditor`; `LearningDebtLedger`; `LearningEvidenceBundleBuilder`; `GovernanceHandoffManager`; `ProspectiveDriftMonitor`; `LearningTraceRecorder`.
+
+**Обязательные записи:** LearningTrigger; LearningEpisode; ForecastOutcomePair; NonComparableEpisode; ResidualPatternRef; DiagnosticHypothesisRef; EvidenceDependenceReport; LearningCandidate; CandidateHypothesis; ModelDelta; CandidateAssumptionSet; CandidateFalsificationSet; CandidateComparisonMatrix; ImmutableReplayReport; HoldoutEvaluationReport; ProspectiveEvaluationPlan; CounterexampleSet; RegressionSuiteReport; ApplicabilityEnvelopeProposal; NegativeTransferReport; LearningDebtRecord; LearningEvidenceBundle; AdmissionProposal; GovernanceDecisionRef; ModelVersionAdmissionRef; RollbackRecord; ProspectiveMonitoringRecord; CompleteLearningTrace.
+
+**Контракты:**
+- immutable forecast, observed outcome и provenance не переписываются;
+- ретроспективная реконструкция не называется prospective forecast;
+- несопоставимые target, units, context или horizon блокируют оценку;
+- AL-86 остаётся владельцем диагностики причин; AL-129 получает его report и не дублирует decomposition;
+- measurement, scenario, execution, parameter, structural, representation, regime, rule и skill changes — разные типы кандидатов;
+- candidate содержит точный Model Delta, assumptions, evidence, counterevidence и falsification conditions;
+- baseline, replay, holdout, prospective evaluation и regression suite разделены;
+- duplicate/dependent evidence не усиливает поддержку как независимые подтверждения;
+- counterexamples, negative transfer, unknowns, conflicting hypotheses и learning debt сохраняются;
+- улучшение predictive fit не компенсирует нарушение hard constraints, calibration, regression или safety gates;
+- applicability envelope строится по реально проверенным условиям; ограниченный admission не расширяется автоматически;
+- AL-82 формирует lessons; AL-84 проверяет границы обобщения; AL-89/116 исследуют скрытые факторы и новизну;
+- AL-88/42/108/116/124 владеют соответствующими governance/admission изменениями; AL-129 не меняет active model;
+- candidate не утверждает сам себя; его симуляция не является независимым свидетельством;
+- после допуска выполняется prospective monitoring и доступен governed rollback;
+- EXP-129-01–40 запланированы, не выполнены; runtime-реализация и независимая валидация не заявляются;
+- AL-129 не доказывает сознание, субъектность, понимание или достижение AGI.
+
+**Статус:** спецификация L1; 60 процедурных шагов, 40 инвариантов, 40 запланированных экспериментов; runtime-компоненты предложены, но не реализованы/не проверены.
