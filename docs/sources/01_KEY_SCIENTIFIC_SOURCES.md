@@ -627,3 +627,22 @@
 - ROS 2 Control documentation. https://control.ros.org/. Практические интерфейсы контроллеров, hardware components и lifecycle; документация не является сертификацией установки.
 
 **Связь:** AL-AR04-141 использует динамические модели AL-AR04-140 и связывает их с планированием, контроллерами, обратной связью, авторизацией, диагностикой и верификацией результата. Спецификация L1 не заявляет реализацию или безопасность произвольного объекта.
+
+
+## 37. Обучение через опыт, continual learning и корректировка модели мира (AL-AR04-142)
+
+- Yang, Q., Wang, L., Wicker, J. & Dobbie, G. (2026). *Continual learning: A systematic literature review*. Neural Networks, 195, 108226. DOI: https://doi.org/10.1016/j.neunet.2025.108226. Систематический обзор работ 2010–2025; таксономия continual learning и проблемы catastrophic forgetting. https://pubmed.ncbi.nlm.nih.gov/41183437/
+- Jiang, M., Fan, J. & Li, F. (2025). *Advances in continual learning: A comprehensive review*. Expert Systems with Applications, 294, 128739. DOI: https://doi.org/10.1016/j.eswa.2025.128739. Обзор paradigms, evaluation and benchmark challenges. https://www.sciencedirect.com/science/article/pii/S0957417425023577
+- Park, H.-S. et al. (2025). *Survey on Replay-Based Continual Learning and Empirical Validation on Feasibility in Diverse Edge Devices Using a Representative Method*. Mathematics, 13(14), 2257. DOI: https://doi.org/10.3390/math13142257. Replay methods and resource constraints on edge devices.
+- Li, S. et al. (2025). *Continual Learning With Knowledge Distillation: A Survey*. IEEE Transactions on Neural Networks and Learning Systems, 36(6), 9798–9818. DOI: https://doi.org/10.1109/TNNLS.2024.3476068. Distillation and retention trade-offs.
+- Pillonetto, G., Chen, T. & Ljung, L. (2026). *A unified view of system identification in the learning era*. Nature Reviews Electrical Engineering. https://www.nature.com/articles/s44287-026-00345-z. Идентификация по конечным и шумным данным, контроль сложности, прогнозирование и неопределённость.
+- Gama, J., Žliobaitė, I., Bifet, A., Pechenizkiy, M. & Bouchachia, A. (2014). *A survey on concept drift adaptation*. ACM Computing Surveys, 46(4), Article 44. DOI: https://doi.org/10.1145/2523813. Типы concept drift, обнаружение изменений и методология оценки.
+- Sutton, R. S. & Barto, A. G. (2018). *Reinforcement Learning: An Introduction*, 2nd ed. MIT Press. https://mitpress.mit.edu/9780262039246/reinforcement-learning/. Prediction, value functions, temporal-difference learning and policy improvement; не гарантия безопасного обучения в реальном мире.
+- Guo, C. et al. (2017). *On Calibration of Modern Neural Networks*. ICML 2017. https://proceedings.mlr.press/v70/guo17a.html. Калибровка вероятностных предсказаний.
+- Brier, G. W. (1950). *Verification of forecasts expressed in terms of probability*. Monthly Weather Review, 78(1), 1–3. DOI: https://doi.org/10.1175/1520-0493(1950)078<0001:VOFEIT>2.0.CO;2. Proper scoring rule для вероятностных прогнозов.
+- Kaelbling, L. P., Littman, M. L. & Cassandra, A. R. (1998). *Planning and acting in partially observable stochastic domains*. Artificial Intelligence, 101(1–2), 99–134. DOI: https://doi.org/10.1016/S0004-3702(98)00023-X. Belief-state reasoning and action under partial observability.
+- Pearl, J. (2009). *Causality: Models, Reasoning, and Inference*, 2nd ed. Cambridge University Press. ISBN 9780521895606. Structural causal models, interventions and counterfactual reasoning.
+- NIST/SEMATECH. *e-Handbook of Statistical Methods*. https://www.itl.nist.gov/div898/handbook/. Statistical process, model assessment and uncertainty references.
+- ISO/IEC/IEEE 15288:2023, *Systems and software engineering — System life cycle processes*. Official catalogue: https://www.iso.org/standard/81702.html. Lifecycle and governance context; standard text is not reproduced.
+
+**Связь:** AL-AR04-142 использует episode trace, uncertainty, causal inference, model identification and action feedback; она формирует governed knowledge candidates и не активирует их самостоятельно.
