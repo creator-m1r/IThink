@@ -1,8 +1,8 @@
 # AL-AR04-201-A44 — Evidence-Calibrated Validity Envelopes and Transfer-Boundary Certification
 
 **Identifier:** AL-201-A44  
-**Version:** 1.0  
-**Status:** L1 — detailed architectural specification; implementation, executed experiments and independent validation are not claimed.  
+**Версия:** 1.0  
+**Статус:** L1 — подробная архитектурная спецификация; реализация, исполнение экспериментов и независимая валидация не заявляются.  
 **Owner:** AL-201.  
 **Interfaces:** AL-199-A17 (ModelScopeContract applicability gate), AL-199-A21 (context-shift detection), AL-199-A36 (epistemic calibration), AL-140-22 (uncertainty propagation), AL-140-25 (model validation and discrepancy monitoring), AL-201-A17–A24 (regime maps, boundaries and counterexamples), AL-201-A28–A35 (holdout transfer and validity passports), AL-201-A43 (parameterized family correspondence), AL-204 (bifurcation and stability-boundary evidence), AL-166 (sampling and temporal uncertainty), AL-200 (next discriminating experiment selection).  
 **Normative rule:** `ITHINK_NO_SIMPLIFICATION = TRUE`.
