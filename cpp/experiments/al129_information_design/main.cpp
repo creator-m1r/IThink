@@ -420,6 +420,323 @@ void require(bool condition, const std::string& message) {
     if (!condition) throw std::runtime_error(message);
 }
 
+struct ConditionalInformationProfile {
+    std::string action_id;
+    std::vector<double> conditional_kl_nats;
+    double reference_eig_nats{};
+    double integrated_outcome_probability{};
+};
+
+ConditionalInformationProfile compute_conditional_information_profile(
+    const std::vector<Hypothesis>& model_set,
+    const std::vector<Prior>& reference_prior,
+    const Action& action,
+    double observation_standard_deviation,
+    std::size_t bins = 4000) {
+    validate_inputs(model_set, reference_prior, action,
+                    observation_standard_deviation, bins);
+
+    std::vector<double> means;
+    means.reserve(model_set.size());
+    for (const auto& hypothesis : model_set) {
+        means.push_back(predict_velocity(hypothesis, action));
+    }
+
+    const auto [minimum_mean, maximum_mean] =
+        std::minmax_element(means.begin(), means.end());
+    const double lower_bound = *minimum_mean - 8.0 * observation_standard_deviation;
+    const double upper_bound = *maximum_mean + 8.0 * observation_standard_deviation;
+    const double width = (upper_bound - lower_bound) / static_cast<double>(bins);
+
+    ConditionalInformationProfile profile;
+    profile.action_id = action.id;
+    profile.conditional_kl_nats.assign(model_set.size(), 0.0);
+
+    // This profile evaluates Z_i = KL(P(Y|H_i,a) || P_ref(Y|a)).
+    // Y is the explicitly quantized observation cell, including both Gaussian tails.
+    const std::size_t outcome_count = bins + 2;
+    for (std::size_t outcome_index = 0; outcome_index < outcome_count; ++outcome_index) {
+        double lower = -std::numeric_limits<double>::infinity();
+        double upper = std::numeric_limits<double>::infinity();
+
+        if (outcome_index == 0) {
+            upper = lower_bound;
+        } else if (outcome_index == outcome_count - 1) {
+            lower = upper_bound;
+        } else {
+            lower = lower_bound + static_cast<double>(outcome_index - 1) * width;
+            upper = lower + width;
+        }
+
+        std::vector<double> likelihoods(model_set.size(), 0.0);
+        double reference_marginal_probability = 0.0;
+        for (std::size_t h = 0; h < model_set.size(); ++h) {
+            const double lower_probability =
+                std::isinf(lower) && lower < 0.0
+                    ? 0.0
+                    : normal_cdf((lower - means[h]) / observation_standard_deviation);
+            const double upper_probability =
+                std::isinf(upper) && upper > 0.0
+                    ? 1.0
+                    : normal_cdf((upper - means[h]) / observation_standard_deviation);
+            likelihoods[h] = std::max(0.0, upper_probability - lower_probability);
+            reference_marginal_probability +=
+                reference_prior[h].probability * likelihoods[h];
+        }
+
+        profile.integrated_outcome_probability += reference_marginal_probability;
+        if (reference_marginal_probability <= 0.0) continue;
+
+        for (std::size_t h = 0; h < model_set.size(); ++h) {
+            const double likelihood = likelihoods[h];
+            if (likelihood > 0.0 && reference_prior[h].probability > 0.0) {
+                profile.conditional_kl_nats[h] += likelihood *
+                    std::log(likelihood / reference_marginal_probability);
+            }
+        }
+    }
+
+    if (std::abs(profile.integrated_outcome_probability - 1.0) > 1e-8) {
+        throw std::runtime_error("conditional information profile lost predictive probability mass");
+    }
+
+    for (std::size_t h = 0; h < model_set.size(); ++h) {
+        double& value = profile.conditional_kl_nats[h];
+        if (!std::isfinite(value) || value < -kMetricTolerance) {
+            throw std::runtime_error("conditional KL information is invalid");
+        }
+        value = std::max(0.0, value);
+        profile.reference_eig_nats += reference_prior[h].probability * value;
+    }
+    return profile;
+}
+
+enum class RobustSolutionRegime {
+    ReferencePrior,
+    InteriorKLBudgetActive,
+    MinimumInformationBoundary
+};
+
+struct RobustInformationScore {
+    std::string action_id;
+    double ambiguity_radius_nats{};
+    double reference_eig_nats{};
+    double affine_reig_nats{};
+    double dual_temperature{};
+    double achieved_kl_radius_nats{};
+    std::vector<double> worst_case_prior;
+    RobustSolutionRegime regime{RobustSolutionRegime::ReferencePrior};
+};
+
+struct TiltedPrior {
+    std::vector<double> probabilities;
+    double kl_from_reference_nats{};
+};
+
+TiltedPrior make_exponential_tilted_prior(const std::vector<Prior>& reference_prior,
+                                         const std::vector<double>& information_terms,
+                                         double dual_temperature) {
+    if (!std::isfinite(dual_temperature) || dual_temperature <= 0.0 ||
+        reference_prior.size() != information_terms.size()) {
+        throw std::runtime_error("invalid exponential tilt inputs");
+    }
+
+    const double minimum_information =
+        *std::min_element(information_terms.begin(), information_terms.end());
+    std::vector<double> log_weights(reference_prior.size(),
+        -std::numeric_limits<double>::infinity());
+    double maximum_log_weight = -std::numeric_limits<double>::infinity();
+
+    for (std::size_t i = 0; i < reference_prior.size(); ++i) {
+        const double probability = reference_prior[i].probability;
+        const double information = information_terms[i];
+        if (!std::isfinite(probability) || probability < 0.0 ||
+            !std::isfinite(information) || information < -kMetricTolerance) {
+            throw std::runtime_error("invalid prior probability or information term");
+        }
+        if (probability > 0.0) {
+            log_weights[i] = std::log(probability) -
+                (information - minimum_information) / dual_temperature;
+            maximum_log_weight = std::max(maximum_log_weight, log_weights[i]);
+        }
+    }
+
+    if (!std::isfinite(maximum_log_weight)) {
+        throw std::runtime_error("reference prior has no positive support");
+    }
+
+    std::vector<double> weights(reference_prior.size(), 0.0);
+    double weight_sum = 0.0;
+    for (std::size_t i = 0; i < reference_prior.size(); ++i) {
+        if (std::isfinite(log_weights[i])) {
+            weights[i] = std::exp(log_weights[i] - maximum_log_weight);
+            weight_sum += weights[i];
+        }
+    }
+    if (!std::isfinite(weight_sum) || weight_sum <= 0.0) {
+        throw std::runtime_error("exponential tilt normalization failed");
+    }
+
+    TiltedPrior result;
+    result.probabilities.resize(reference_prior.size(), 0.0);
+    for (std::size_t i = 0; i < reference_prior.size(); ++i) {
+        result.probabilities[i] = weights[i] / weight_sum;
+        const double q = result.probabilities[i];
+        const double p = reference_prior[i].probability;
+        if (q > 0.0) {
+            if (p <= 0.0) {
+                throw std::runtime_error("tilted prior violated absolute continuity");
+            }
+            result.kl_from_reference_nats += q * std::log(q / p);
+        }
+    }
+    return result;
+}
+
+RobustInformationScore evaluate_affine_reig(
+    const std::vector<Prior>& reference_prior,
+    const ConditionalInformationProfile& profile,
+    double ambiguity_radius_nats) {
+    if (!std::isfinite(ambiguity_radius_nats) || ambiguity_radius_nats < 0.0) {
+        throw std::runtime_error("KL ambiguity radius must be finite and non-negative");
+    }
+    if (reference_prior.empty() ||
+        reference_prior.size() != profile.conditional_kl_nats.size()) {
+        throw std::runtime_error("reference prior and conditional information dimensions differ");
+    }
+
+    double prior_sum = 0.0;
+    for (std::size_t i = 0; i < reference_prior.size(); ++i) {
+        const double p = reference_prior[i].probability;
+        const double z = profile.conditional_kl_nats[i];
+        if (!std::isfinite(p) || p < 0.0 || !std::isfinite(z) ||
+            z < -kMetricTolerance) {
+            throw std::runtime_error("invalid affine REIG input");
+        }
+        prior_sum += p;
+    }
+    if (std::abs(prior_sum - 1.0) > kProbabilityTolerance) {
+        throw std::runtime_error("reference prior must sum to one");
+    }
+
+    const double minimum_information =
+        *std::min_element(profile.conditional_kl_nats.begin(),
+                          profile.conditional_kl_nats.end());
+    const double maximum_information =
+        *std::max_element(profile.conditional_kl_nats.begin(),
+                          profile.conditional_kl_nats.end());
+    const double tie_tolerance = 1e-12 *
+        std::max(1.0, std::max(std::abs(minimum_information),
+                               std::abs(maximum_information)));
+
+    double minimum_support_mass = 0.0;
+    for (std::size_t i = 0; i < reference_prior.size(); ++i) {
+        if (std::abs(profile.conditional_kl_nats[i] - minimum_information) <= tie_tolerance) {
+            minimum_support_mass += reference_prior[i].probability;
+        }
+    }
+    if (minimum_support_mass <= 0.0) {
+        throw std::runtime_error("minimum-information set has no reference-prior support");
+    }
+
+    RobustInformationScore result;
+    result.action_id = profile.action_id;
+    result.ambiguity_radius_nats = ambiguity_radius_nats;
+    result.reference_eig_nats = profile.reference_eig_nats;
+    result.worst_case_prior.assign(reference_prior.size(), 0.0);
+
+    if (ambiguity_radius_nats == 0.0) {
+        result.worst_case_prior.reserve(reference_prior.size());
+        for (const auto& item : reference_prior) {
+            result.worst_case_prior.push_back(item.probability);
+        }
+        result.affine_reig_nats = profile.reference_eig_nats;
+        result.dual_temperature = std::numeric_limits<double>::infinity();
+        result.achieved_kl_radius_nats = 0.0;
+        result.regime = RobustSolutionRegime::ReferencePrior;
+        return result;
+    }
+
+    // If the KL ball is large enough to put all mass on the minimum-Z hypotheses,
+    // the constrained minimum is reached at the boundary q_i ∝ p_i on that set.
+    const double minimum_support_kl = -std::log(minimum_support_mass);
+    if (ambiguity_radius_nats >= minimum_support_kl - kProbabilityTolerance) {
+        for (std::size_t i = 0; i < reference_prior.size(); ++i) {
+            if (std::abs(profile.conditional_kl_nats[i] - minimum_information) <= tie_tolerance) {
+                result.worst_case_prior[i] =
+                    reference_prior[i].probability / minimum_support_mass;
+            }
+        }
+        for (std::size_t i = 0; i < reference_prior.size(); ++i) {
+            const double q = result.worst_case_prior[i];
+            const double p = reference_prior[i].probability;
+            if (q > 0.0) result.achieved_kl_radius_nats += q * std::log(q / p);
+            result.affine_reig_nats += q * profile.conditional_kl_nats[i];
+        }
+        result.dual_temperature = 0.0;
+        result.regime = RobustSolutionRegime::MinimumInformationBoundary;
+        return result;
+    }
+
+    const double information_range =
+        std::max(maximum_information - minimum_information, 1e-6);
+    double low_log_temperature = std::log(information_range) - 30.0;
+    double high_log_temperature = std::log(information_range) + 30.0;
+
+    const auto tilted_at_log_temperature =
+        [&](double log_temperature) -> TiltedPrior {
+            const double temperature = std::exp(log_temperature);
+            return make_exponential_tilted_prior(
+                reference_prior, profile.conditional_kl_nats, temperature);
+        };
+
+    TiltedPrior low_solution = tilted_at_log_temperature(low_log_temperature);
+    TiltedPrior high_solution = tilted_at_log_temperature(high_log_temperature);
+    if (low_solution.kl_from_reference_nats + 1e-9 < ambiguity_radius_nats ||
+        high_solution.kl_from_reference_nats - 1e-9 > ambiguity_radius_nats) {
+        throw std::runtime_error("could not bracket the KL-constrained dual temperature");
+    }
+
+    // KKT stationarity gives q_i ∝ p_i exp(-Z_i/lambda).
+    // For an interior optimum, KL(q||p) equals the declared ambiguity radius.
+    for (std::size_t iteration = 0; iteration < 180; ++iteration) {
+        const double middle_log_temperature =
+            0.5 * (low_log_temperature + high_log_temperature);
+        const TiltedPrior middle_solution =
+            tilted_at_log_temperature(middle_log_temperature);
+        if (middle_solution.kl_from_reference_nats > ambiguity_radius_nats) {
+            low_log_temperature = middle_log_temperature;
+        } else {
+            high_log_temperature = middle_log_temperature;
+        }
+    }
+
+    const double log_temperature =
+        0.5 * (low_log_temperature + high_log_temperature);
+    const double temperature = std::exp(log_temperature);
+    const TiltedPrior adversarial =
+        make_exponential_tilted_prior(reference_prior,
+                                      profile.conditional_kl_nats,
+                                      temperature);
+
+    result.worst_case_prior = adversarial.probabilities;
+    result.achieved_kl_radius_nats = adversarial.kl_from_reference_nats;
+    result.dual_temperature = temperature;
+    result.regime = RobustSolutionRegime::InteriorKLBudgetActive;
+    for (std::size_t i = 0; i < result.worst_case_prior.size(); ++i) {
+        result.affine_reig_nats +=
+            result.worst_case_prior[i] * profile.conditional_kl_nats[i];
+    }
+
+    // The affine objective is the expected Z under the KL-adversarial prior.
+    // It must not exceed the nominal EIG and must respect the ambiguity radius.
+    if (result.affine_reig_nats > profile.reference_eig_nats + 1e-8 ||
+        result.achieved_kl_radius_nats > ambiguity_radius_nats + 1e-8) {
+        throw std::runtime_error("affine REIG result violates its upper or KL bound");
+    }
+    return result;
+}
+
 void test_predictive_mass_is_normalized_and_eig_nonnegative() {
     const auto evaluations = evaluate_all(0.5, 4000);
     for (const auto& evaluation : evaluations) {
@@ -528,6 +845,142 @@ void test_sensitivity_grid_summary_is_reproducible() {
             "EIG/EVSI disagreement count changed for the fixed 20-case sensitivity grid");
 }
 
+void test_conditional_information_terms_reproduce_reference_eig() {
+    const auto model_set = hypotheses();
+    const auto prior = declared_prior();
+    const auto action = candidate_actions().front();
+    const auto profile =
+        compute_conditional_information_profile(model_set, prior, action, 0.5, 4000);
+    const auto direct = evaluate_design(model_set, prior, action, 0.5, 4000);
+
+    require(std::abs(profile.reference_eig_nats -
+                     direct.expected_information_gain_nats) < 2e-8,
+            "prior-weighted conditional KL terms do not reproduce the original EIG");
+    require(std::abs(profile.integrated_outcome_probability - 1.0) < 1e-8,
+            "conditional information profile lost probability mass");
+}
+
+void test_zero_radius_reig_equals_nominal_eig() {
+    const auto prior = declared_prior();
+    const auto profile = compute_conditional_information_profile(
+        hypotheses(), prior, candidate_actions().front(), 0.5, 4000);
+    const auto robust = evaluate_affine_reig(prior, profile, 0.0);
+
+    require(std::abs(robust.affine_reig_nats - profile.reference_eig_nats) < 1e-12,
+            "zero-radius REIG must equal reference-prior EIG");
+    require(robust.regime == RobustSolutionRegime::ReferencePrior,
+            "zero-radius REIG must preserve the reference prior regime");
+    for (std::size_t i = 0; i < prior.size(); ++i) {
+        require(std::abs(robust.worst_case_prior[i] - prior[i].probability) < 1e-12,
+                "zero-radius REIG changed the reference prior");
+    }
+}
+
+void test_reig_decreases_monotonically_with_ambiguity_radius() {
+    const auto prior = declared_prior();
+    const auto profile = compute_conditional_information_profile(
+        hypotheses(), prior, candidate_actions().front(), 0.5, 4000);
+    const std::vector<double> radii{0.0, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2};
+    double previous = std::numeric_limits<double>::infinity();
+    for (const double radius : radii) {
+        const auto robust = evaluate_affine_reig(prior, profile, radius);
+        require(robust.affine_reig_nats <= previous + 1e-10,
+                "REIG increased when the ambiguity set expanded");
+        require(robust.affine_reig_nats <= profile.reference_eig_nats + 1e-10,
+                "REIG exceeded reference-prior EIG");
+        previous = robust.affine_reig_nats;
+    }
+}
+
+void test_interior_adversarial_prior_saturates_kl_radius() {
+    const auto prior = declared_prior();
+    const auto profile = compute_conditional_information_profile(
+        hypotheses(), prior, candidate_actions().front(), 0.5, 4000);
+    const double radius = 0.05;
+    const auto robust = evaluate_affine_reig(prior, profile, radius);
+
+    require(robust.regime == RobustSolutionRegime::InteriorKLBudgetActive,
+            "moderate ambiguity radius should produce an interior KL-constrained solution");
+    require(std::abs(robust.achieved_kl_radius_nats - radius) < 1e-8,
+            "adversarial prior does not use the declared KL radius");
+    double probability_sum = 0.0;
+    for (std::size_t i = 0; i < prior.size(); ++i) {
+        probability_sum += robust.worst_case_prior[i];
+        require(robust.worst_case_prior[i] >= 0.0,
+                "adversarial prior contains negative probability");
+        if (prior[i].probability == 0.0) {
+            require(robust.worst_case_prior[i] == 0.0,
+                    "adversarial prior violated absolute continuity");
+        }
+    }
+    require(std::abs(probability_sum - 1.0) < 1e-10,
+            "adversarial prior does not sum to one");
+}
+
+void test_reig_matches_reference_affine_dual_values() {
+    const auto prior = declared_prior();
+    const auto model_set = hypotheses();
+    const auto actions = candidate_actions();
+    const auto profile_a =
+        compute_conditional_information_profile(model_set, prior, actions[0], 0.5, 4000);
+    const auto profile_b =
+        compute_conditional_information_profile(model_set, prior, actions[1], 0.5, 4000);
+
+    const auto robust_a = evaluate_affine_reig(prior, profile_a, 0.05);
+    const auto robust_b = evaluate_affine_reig(prior, profile_b, 0.05);
+
+    require(std::abs(robust_a.affine_reig_nats - 0.215491905) < 2e-6,
+            "action A REIG differs from the independent numerical reference");
+    require(std::abs(robust_b.affine_reig_nats - 0.141204417) < 2e-6,
+            "action B REIG differs from the independent numerical reference");
+    require(robust_a.affine_reig_nats > robust_b.affine_reig_nats,
+            "REIG action ranking differs from the declared baseline result");
+}
+
+void test_large_ambiguity_radius_reaches_minimum_information_boundary() {
+    const auto prior = declared_prior();
+    const auto profile = compute_conditional_information_profile(
+        hypotheses(), prior, candidate_actions().front(), 0.5, 4000);
+    const auto robust = evaluate_affine_reig(prior, profile, 1.0);
+
+    require(robust.regime == RobustSolutionRegime::MinimumInformationBoundary,
+            "large ambiguity radius should reach the minimum-information support");
+    require(std::abs(robust.affine_reig_nats -
+                     *std::min_element(profile.conditional_kl_nats.begin(),
+                                       profile.conditional_kl_nats.end())) < 1e-12,
+            "boundary REIG is not the minimum conditional information term");
+    require(robust.achieved_kl_radius_nats <= 1.0 + 1e-10,
+            "minimum-information boundary exceeded the ambiguity radius");
+}
+
+void test_reig_is_not_greater_than_nominal_for_both_actions() {
+    const auto prior = declared_prior();
+    for (const auto& action : candidate_actions()) {
+        const auto profile = compute_conditional_information_profile(
+            hypotheses(), prior, action, 0.5, 4000);
+        const auto robust = evaluate_affine_reig(prior, profile, 0.1);
+        require(robust.affine_reig_nats <= robust.reference_eig_nats + 1e-10,
+                "REIG exceeded nominal EIG");
+    }
+}
+
+void test_invalid_ambiguity_radius_is_rejected() {
+    const auto prior = declared_prior();
+    const auto profile = compute_conditional_information_profile(
+        hypotheses(), prior, candidate_actions().front(), 0.5, 4000);
+    bool rejected_negative = false;
+    bool rejected_nan = false;
+    try {
+        (void)evaluate_affine_reig(prior, profile, -0.01);
+    } catch (const std::runtime_error&) { rejected_negative = true; }
+    try {
+        (void)evaluate_affine_reig(prior, profile,
+            std::numeric_limits<double>::quiet_NaN());
+    } catch (const std::runtime_error&) { rejected_nan = true; }
+    require(rejected_negative && rejected_nan,
+            "negative or non-finite KL ambiguity radius was accepted");
+}
+
 void test_prior_order_is_required() {
     auto prior = declared_prior();
     std::swap(prior[0], prior[1]);
@@ -575,6 +1028,14 @@ int main() {
         {"numerical integration resolution converges", test_integration_resolution_converges},
         {"prior/noise sensitivity rank reversals", test_prior_and_noise_sensitivity_exposes_rank_reversals},
         {"sensitivity grid summary reproducible", test_sensitivity_grid_summary_is_reproducible},
+        {"conditional KL terms reproduce EIG", test_conditional_information_terms_reproduce_reference_eig},
+        {"zero-radius REIG equals nominal EIG", test_zero_radius_reig_equals_nominal_eig},
+        {"REIG monotone in KL ambiguity radius", test_reig_decreases_monotonically_with_ambiguity_radius},
+        {"interior adversarial prior saturates KL radius", test_interior_adversarial_prior_saturates_kl_radius},
+        {"REIG matches affine dual reference values", test_reig_matches_reference_affine_dual_values},
+        {"large radius reaches minimum-information boundary", test_large_ambiguity_radius_reaches_minimum_information_boundary},
+        {"REIG does not exceed nominal EIG", test_reig_is_not_greater_than_nominal_for_both_actions},
+        {"invalid KL ambiguity radius rejected", test_invalid_ambiguity_radius_is_rejected},
         {"prior IDs must align", test_prior_order_is_required},
         {"invalid noise scales rejected", test_invalid_noise_scale_is_rejected},
         {"invalid prior rejected", test_invalid_prior_is_rejected}
@@ -625,6 +1086,29 @@ int main() {
               << " EIG_A_wins=" << eig_a_count
               << " EVSI_A_wins=" << evsi_a_count
               << " EIG_EVSI_disagreements=" << disagreement_count << '\n';
+    std::cout << "\nAL-129 EXP-129-HD-06 — affine REIG over KL ambiguity balls\n";
+    const auto reig_prior = declared_prior();
+    const auto reig_actions = candidate_actions();
+    const std::vector<double> ambiguity_radii{0.0, 0.01, 0.05, 0.1, 0.2};
+    for (const double radius : ambiguity_radii) {
+        std::vector<RobustInformationScore> scores;
+        for (const auto& action : reig_actions) {
+            const auto profile = compute_conditional_information_profile(
+                hypotheses(), reig_prior, action, 0.5, 4000);
+            scores.push_back(evaluate_affine_reig(reig_prior, profile, radius));
+        }
+        std::cout << "epsilon=" << radius << " nats";
+        for (const auto& score : scores) {
+            std::cout << " " << score.action_id
+                      << " REIG=" << score.affine_reig_nats
+                      << " achieved_KL=" << score.achieved_kl_radius_nats
+                      << " lambda=" << score.dual_temperature;
+        }
+        std::cout << " winner="
+                  << (scores[0].affine_reig_nats >= scores[1].affine_reig_nats
+                      ? scores[0].action_id : scores[1].action_id)
+                  << '\n';
+    }
     std::cout << "checks: " << passed << "/" << tests.size() << '\n';
     std::cout << "Scope: assumed finite hypothesis set, declared prior and Gaussian observation model; "
                  "no physical noise calibration, no real-world action authorization.\n";
