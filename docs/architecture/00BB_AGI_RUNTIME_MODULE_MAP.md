@@ -188,3 +188,30 @@ MB/MF делят скорость и гибкость.
 - safety reserve, rollback и handoff остаются доступны при остановке.
 
 Рецепты 77–80 имеют L1; EXP-77–80 не выполнены. Runtime-реализация, доказательство оптимальности и независимая валидация не заявляются.
+
+
+---
+
+## 13. Runtime: Error Episodes, Lesson Candidates and Generalization Guard
+
+Вводится слой обучения на опыте ошибок, который пишет в единый Working State и Long-Term Memory только версионированные записи с provenance:
+
+1. **ErrorEpisodeStore (81):** сохраняет исходные traces, baseline, prediction, outcome, measurement quality, contract/environment versions, first observed divergence, stage tags и конкурирующие cause hypotheses.
+2. **LessonCandidateBuilder (82):** сравнивает независимые episodes, строит dependence graph, включает successful/negative cases, формирует falsifiable conditions и preventive action candidate.
+3. **PriorCaseRetriever (83):** индексирует эпизоды и уроки; возвращает многомерную similarity, mechanism compatibility, context shifts, negative analogues и предупреждения о retrieval bias.
+4. **GeneralizationGuard (84):** выполняет boundary/out-of-envelope evaluation, holdout isolation, negative-transfer analysis, regression checks, shadow mode и rollback recommendation.
+
+Поток:
+Current Trace → Error Episode → Attribution/Provenance → Historical Case Retrieval → Lesson Candidate → Applicability Envelope → Holdout/Negative/Regression Tests → Approval → Versioned Knowledge Update.
+
+Обязательные runtime-ограничения:
+- ошибка, failure, near miss, внешняя неисправность и дефект спецификации остаются разными статусами;
+- retrieved episode не подменяет текущие наблюдения;
+- один первоисточник не считается несколькими независимыми подтверждениями;
+- candidate lesson не меняет policy, код, цели или полномочия;
+- активное применение ограничено утверждённой Applicability Envelope;
+- UNKNOWN/out-of-envelope вызывает abstention или ручную проверку;
+- новые версии не стирают прежние episodes, правила, контрпримеры и rollback trail;
+- 84 может рекомендовать REJECT/RESTRICT/SHADOW/LIMITED_ADMISSION/RETEST/RETIRE, но governance approval остаётся отдельным действием.
+
+Рецепты 81–84 имеют L1; EXP-81–84 не выполнены. Runtime-реализация и эффективность не заявляются.
