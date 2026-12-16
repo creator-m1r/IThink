@@ -7,7 +7,7 @@
 
 [15 Cycle](15_UNIFIED_COGNITIVE_CYCLE.md) · [00BB Runtime](../architecture/00BB_AGI_RUNTIME_MODULE_MAP.md) · [00BA Theory](../architecture/00BA_FUNCTIONAL_UNIFIED_BRAIN_ALGORITHMS.md)
 
-## Рецепты единого мозга (07–108)
+## Рецепты единого мозга (07–109)
 
 | # | Файл | Зерно |
 |---|------|-------|
@@ -103,6 +103,7 @@
 | 105 | [Карта информационной достижимости и границ наблюдаемости](105_INFORMATION_REACHABILITY_AND_OBSERVABILITY_BOUNDARY_MAP.md) | Information reachability / observability / sensor coverage / conditional access |\n| 106 | [Согласование временных шкал и восстановление порядка событий в асинхронных потоках](106_ASYNCHRONOUS_TIME_ALIGNMENT_AND_EVENT_ORDER_RECONSTRUCTION.md) | Clock offset / skew / drift / latency / uncertainty intervals / partial event order |
 | 107 | [Связывание эпизодов в непрерывную модель ситуации через границы и разрывы наблюдения](107_EPISODE_LINKING_AND_SITUATION_CONTINUITY_ACROSS_GAPS.md) | Episode linking / situation continuity / context reinstatement / gap handling / source attribution |
 | 108 | [Поддержание внутренней модели мира и непрерывное прогнозирование изменений состояния](108_PERSISTENT_WORLD_STATE_MODEL_AND_CONTINUOUS_STATE_FORECASTING.md) | Persistent world state / transition & outcome models / multi-horizon forecasting / versioned belief state |
+| 109 | [Адаптивное внимание и распределение вычислительных ресурсов между конкурирующими задачами](109_ADAPTIVE_ATTENTION_AND_COMPUTE_BUDGET_ALLOCATION.md) | Adaptive attention / marginal value of computation / value of information / multi-resource scheduling / anti-starvation |
 
 ## Базовый контур
 
