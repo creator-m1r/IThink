@@ -87,16 +87,19 @@
 - PHP CI integration: `c199ab27cccc6fdc08cecd54fb328cf412da113d`.
 - AL-131 constructor argument alignment fix, обнаруженный при первом запуске полного PHP suite: `a7b6c3cb1422c91a2d0718411e2c164eded69fe1`.
 - Explicit source identity support: `81593066de6986d0d2e334c8835993b1e563d601`.
+- Typed node/edge vocabularies: `0fae660488680400fb432de11e91f4db184daa33`.
+- Explicit source-identity completeness correction: `76570acf3a53a36eec4af3bc51c3c0d160658a56`.
+- Typed-kind, typed-edge and identity-only-root regression fixtures: `0ce6c5ad6b9213c73ade7da29666936f6a8ec3a6`.
 - Latest source-identity regression fixture: `d18b2be9ca0c64b86414f96bd59126a2028de1e0`.
 - README update: `e96ec81d18dffb72ca09ed17881e5d9400e2123c`.
 
 ## 5. Runtime verification status
 
-The PHP test step in GitHub Actions run **1277** completed successfully after the explicit source-identity fixtures were added. The full workflow was still in progress when this report version was authored; therefore this report does not claim that the complete workflow had already concluded successfully.
+The PHP test step in GitHub Actions run **1285** completed successfully after all 14 AL-195-A41 regression fixtures, including typed node/edge validation and identity-only root completeness, were added. The remaining structural-validation, C++ build and integration steps were still in progress when this report version was authored; therefore this report does not claim that the complete workflow had already concluded successfully.
 
 The earlier full-suite attempt exposed an existing AL-131 constructor argument mismatch. The call in `DiscrepancyHypothesisSynthesis::generateCandidate()` supplied a string where `counterexample_set` requires an array. The missing empty array argument was added, after which the PHP suite passed in run 1275. The corrected test and source-identity changes were subsequently exercised by run 1277.
 
-The 14 new checks are synthetic deterministic regression fixtures. They are **not** the 30 scenarios of EXP-75 and do not constitute scientific or empirical validation.
+The 14 new checks are synthetic deterministic regression fixtures. The 14-check suite completed with exit code 0 in run 1285; this is runtime regression evidence, not execution of EXP-75. They are **not** the 30 scenarios of EXP-75 and do not constitute scientific or empirical validation.
 
 ## 6. Explicitly not implemented
 
