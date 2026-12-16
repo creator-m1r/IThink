@@ -643,3 +643,4 @@ AL-195 — координатор результатов и доказатель
 ## Addenda
 
 - [AL-195-A41 — Derivation-Lineage-Aware Cross-Domain Assessment of Compositional Law Candidates](00AR-04_AL-AR04-195-A41_DERIVATION_LINEAGE_AWARE_CROSS_DOMAIN_COMPOSITION_ASSESSMENT.md) — принимает результаты композиции AL-201-A45, строит lineage-aware evidence graph и предотвращает ошибочный подсчёт зависимых derivation paths как независимых подтверждений.
+- [AL-195-A41 implementation report](../experiments/76_AL195_A41_IMPLEMENTATION_PROGRESS_AND_RUNTIME_TEST_REPORT.md) — границы частичной PHP-реализации, регрессионные проверки и ещё не реализованные процедуры.
