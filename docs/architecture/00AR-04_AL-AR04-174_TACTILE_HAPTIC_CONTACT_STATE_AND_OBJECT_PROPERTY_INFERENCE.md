@@ -1145,7 +1145,7 @@ Zhou, Y., Zhang, J., Li, L., Huang, M., Zhang, Z., Lu, X., Li, Z., Gui, X. & Li,
 
 ### 16.3. Предсказательное визуально-тактильное исследование физических свойств объектов
 
-*Predictive Visuo-Tactile Interactive Perception Framework for Object Properties Inference* (2025). IEEE Transactions on Robotics, 41, 1386–1403. Published 20 January 2025. DOI: https://doi.org/10.1109/TRO.2025.3531816. Работа рассматривает inference of stiffness, mass, center of mass, friction coefficient and shape for unknown objects using vision and tactile sensing, exploratory pushing/pulling, interaction models and multi-step information gain. Для AL-174 она мотивирует связь property hypothesis с конкретным exploratory action and predicted contact outcome. Условия экспериментов и выводы относятся к описанной роботизированной системе; не доказывают идентифицируемость любого свойства для произвольного объекта.
+Dutta, A., Burdet, E. & Kaboli, M. (2025). *Predictive Visuo-Tactile Interactive Perception Framework for Object Properties Inference*. IEEE Transactions on Robotics, 41, 1386–1403. Published 20 January 2025. DOI: https://doi.org/10.1109/TRO.2025.3531816. Работа рассматривает inference of stiffness, mass, center of mass, friction coefficient and shape for unknown objects using vision and tactile sensing, exploratory pushing/pulling, interaction models and multi-step information gain. Для AL-174 она мотивирует связь property hypothesis с конкретным exploratory action and predicted contact outcome. Условия экспериментов и выводы относятся к описанной роботизированной системе; не доказывают идентифицируемость любого свойства для произвольного объекта.
 
 ### 16.4. MambaSlip: мультимодальное обнаружение проскальзывания (2025)
 
