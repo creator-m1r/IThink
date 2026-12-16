@@ -1928,3 +1928,36 @@ All recipes 97–100 remain L1; EXP-97–100 are planned, not executed. Runtime 
 **Научная основа и полный протокол:** [37_AL144_CAUSAL_EXPLANATION_REASONING_PROVENANCE_AND_EVIDENCE_CHAINS.md](../experiments/37_AL144_CAUSAL_EXPLANATION_REASONING_PROVENANCE_AND_EVIDENCE_CHAINS.md).
 
 **Зрелость:** L1 specification; 240 процедурных шагов, 64 инварианта, 48 запланированных экспериментов. Предлагаемые runtime-компоненты не заявлены как реализованные.
+
+
+---
+
+## 64. AL-145: обнаружение ошибок, локализация первопричин и проверяемое восстановление
+
+**ErrorDetectionRootCauseLocalizationAndVerifiedRecovery** связывает обнаружение отклонений, диагностику, анализ зависимостей, планирование исправления, проверку и recovery audit. Симптом не считается первопричиной; ranked fault candidate не считается подтверждённым root cause; repair generation не является authorization.
+
+**Поток:** `FailureEvent + Contract → Anomaly/Fault Discrimination → Observer/Trace/State Capture → Competing Fault Hypotheses → Trace and Dependency Localization → Causal Diagnosis/Intervention Gate → Dependency Impact Graph → Containment → Repair Candidates → Risk/Permission/Approval Gate → Staged Repair → Independent Verification → Regression/Replay → Rollback or Compensation → Recovery Audit → Versioned Error Learning`.
+
+**Предлагаемые компоненты:** `FailureEventRecorder`; `ContractRegistryAdapter`; `ContractViolationDetector`; `AnomalyFaultDiscriminator`; `FaultTaxonomyClassifier`; `FaultRecordRegistry`; `FaultHypothesisManager`; `CompetingCauseGenerator`; `FaultEvidenceAggregator`; `DiagnosticTraceCollector`; `TraceCoverageAuditor`; `ObserverReliabilityAdapter`; `StateSnapshotManager`; `BaselineComparator`; `RegressionSignalDetector`; `TemporalAnomalyAnalyzer`; `ResourceFailureAnalyzer`; `VersionChangeCorrelator`; `DependencyImpactGraphBuilder`; `DependencyTraversalAuditor`; `ClaimImpactAnalyzer`; `MemoryImpactAnalyzer`; `DecisionImpactAnalyzer`; `PlanImpactAnalyzer`; `ArtifactImpactAnalyzer`; `ExternalEffectTracker`; `RootCauseLocalizer`; `MultiFaultInteractionAnalyzer`; `CausalDiagnosticModel`; `DiagnosticInterventionPlanner`; `FaultHypothesisFalsifier`; `DiagnosticExperimentRunner`; `DiagnosticBudgetController`; `RepairCandidateGenerator`; `RepairContractChecker`; `RepairSideEffectAnalyzer`; `RepairRiskAssessor`; `RepairPlanBuilder`; `PermissionGateAdapter`; `HumanApprovalRouter`; `RepairStagingManager`; `RepairExecutionAdapter`; `RollbackPlanner`; `CompensatingActionPlanner`; `ContainmentController`; `UnitVerificationRunner`; `IntegrationVerificationRunner`; `RegressionVerificationRunner`; `MetamorphicTestRunner`; `DifferentialOracleRunner`; `TraceReplayVerifier`; `MutationAdequacyEvaluator`; `BoundaryConditionTester`; `ResourceEnvelopeTester`; `IndependentRepairVerifier`; `PostRepairMonitor`; `RecoveryStateAuditor`; `RegressionRecurrenceDetector`; `ErrorLearningRecordBuilder`; `BeliefRevisionAdapter`; `DefeaterPropagationAdapter`; `HistoricalTracePreserver`; `RepairVersionManager`; `RecoveryAuditReporter`; `FaultPatternScopeGuard`; `UnresolvedCauseManager`; `ExternalIrreversibilityChecker`; `RecoveryGovernanceGate`.
+
+**Обязательные контракты:**
+- anomaly, contract violation, fault, error, failure, symptom, trigger, contributing factor and root cause — различные сущности;
+- competing fault hypotheses сохраняются; compound/multiple causes поддерживаются;
+- observer limitations, trace gaps and dependency graph completeness явно маркируются;
+- localization ranking не является causal proof; correlation не является причинностью;
+- safe diagnostic interventions требуют permission gate;
+- downstream claims, decisions, plans, memories, artifacts and external effects получают impact status;
+- historical records immutable; belief revisions and invalidations versioned;
+- containment отделён от root-cause repair; recovery отделён от доказательства устранения причины;
+- repair candidate не является разрешением на изменение; approvals and scope enforced;
+- каждый repair имеет preconditions, invariants, side-effect assessment, acceptance criteria and rollback/compensation plan;
+- skipped/timeout tests не являются pass; independent verification and replay используются where feasible;
+- rollback не обещает отменить irreversible external effects;
+- unresolved causes остаются unresolved; ErrorLearningRecord сохраняет uncertainty, scope and denominator;
+- AL-130 supplies discrepancy diagnosis; AL-131 falsification; AL-136 causal model; AL-138 observer constraints; AL-139 competence boundaries; AL-140 memory revision; AL-141 resource budget; AL-142 plan repair; AL-143 decision audit; AL-144 evidence chain;
+- proposed experiments EXP-145-01–50 не выполнены; runtime implementation and autonomous recovery не заявляются;
+- самокоррекция не доказывает сознание или AGI.
+
+**Научная основа и полный протокол:** [38_AL145_ERROR_DETECTION_ROOT_CAUSE_LOCALIZATION_AND_VERIFIED_RECOVERY.md](../experiments/38_AL145_ERROR_DETECTION_ROOT_CAUSE_LOCALIZATION_AND_VERIFIED_RECOVERY.md).
+
+**Зрелость:** L1 specification; 240 процедурных шагов, 68 инвариантов, 50 запланированных экспериментов. Предлагаемые runtime-компоненты не заявлены как реализованные.
