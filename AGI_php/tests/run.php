@@ -445,7 +445,7 @@ $projectedAl030 = $al030DtoProjector->project($normalizedAl030['projection'] ?? 
 $projectedAl030Graph = new LineageGraph($projectedAl030['graph']['nodes'], $projectedAl030['graph']['edges']);
 $sourceNodeId = 'source_record:source-1:rev-A';
 $evidenceNodeId = 'evidence_record:evidence-1:v2';
-check('AL-030 projection DTO v2 normalizes canonical envelope field groups into a complete graph', $normalizedAl030['status'] === 'NORMALIZED' && $projectedAl030['status'] === 'PROJECTED_COMPLETE' && in_array($sourceNodeId, $projectedAl030Graph->ancestorReport($evidenceNodeId)['ancestors'], true));
+check('AL-030 projection DTO v2 normalizes canonical envelope field groups into a complete graph', $normalizedAl030['status'] === 'NORMALIZED' && $projectedAl030['status'] === 'PROJECTED_COMPLETE' && in_array($sourceNodeId, $projectedAl030Graph->ancestorReport($evidenceNodeId)['ancestors'], true), json_encode(['normalizer' => $normalizedAl030['status'], 'projection' => $projectedAl030['status'] ?? null, 'gaps' => $projectedAl030['gaps'] ?? [], 'nodes' => $projectedAl030['graph']['nodes'] ?? [], 'ancestors' => $projectedAl030Graph->ancestorReport($evidenceNodeId)]));
 check('AL-030 projection preserves schema, causal, digest, signature and policy metadata without evaluating them', $projectedAl030['sourceEnvelopeMetadata']['al030_schema_version'] === 'AL030-1.0' && $projectedAl030['sourceEnvelopeMetadata']['input_digests'][0]['digest'] === str_repeat('a', 64) && $projectedAl030['sourceEnvelopeMetadata']['signature_ref'] === 'signature-1' && $projectedAl030['acceptanceStatus'] === 'NOT_ASSESSED');
 $versionedDto = $makeAl030ProjectionDto([
     'source_refs' => [
@@ -465,7 +465,7 @@ $unknownRelationDto = $makeAl030ProjectionDto([
 ]);
 $unknownRelationNormalized = $al030DtoNormalizer->normalize($unknownRelationDto);
 $unknownRelationProjected = $al030DtoProjector->project($unknownRelationNormalized['projection']);
-check('AL-030 unknown relation remains an explicit unresolved gap after DTO normalization', $unknownRelationProjected['status'] === 'PROJECTED_PARTIAL' && $unknownRelationProjected['gaps'][0]['type'] === 'UNKNOWN_RELATION');
+check('AL-030 unknown relation remains an explicit unresolved gap after DTO normalization', $unknownRelationProjected['status'] === 'PROJECTED_PARTIAL' && ($unknownRelationProjected['gaps'][0]['type'] ?? null) === 'UNKNOWN_RELATION', json_encode(['normalized' => $unknownRelationNormalized['status'], 'projection' => $unknownRelationProjected['status'] ?? null, 'gaps' => $unknownRelationProjected['gaps'] ?? [], 'edges' => $unknownRelationProjected['graph']['edges'] ?? []]));
 $missingRefDto = $makeAl030ProjectionDto([
     'lineage_edges' => [[
         'from' => ['id' => 'not-in-reference-list', 'version' => 'v9', 'kind' => 'SourceRecord', 'lineage_complete' => true],
