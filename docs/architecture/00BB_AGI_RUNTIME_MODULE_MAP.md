@@ -2628,3 +2628,21 @@ All recipes 97–100 remain L1; EXP-97–100 are planned, not executed. Runtime 
 **Зрелость:** L1 specification; 32 процедуры, 60 инвариантов, 37 запланированных экспериментов, 30 выходных артефактов. Реализация, испытания и независимая репликация не заявлены.
 
 **Полный протокол:** [00AR-04_AL-AR04-175_CONTACT_MEDIATED_OBJECT_STATE_TRANSITIONS_AND_INTERACTION_ATTRIBUTION.md](00AR-04_AL-AR04-175_CONTACT_MEDIATED_OBJECT_STATE_TRANSITIONS_AND_INTERACTION_ATTRIBUTION.md).
+
+
+## 95. AL-176: online Bayesian change-point detection и posterior run-length
+
+**BayesianOnlineChangePointDetectionRunLengthBeliefAndRegimeTransitionMonitoring** обрабатывает последовательный поток наблюдений и поддерживает posterior distribution по возможной длине текущего статистического режима. Для каждого наблюдения обновляет predictive likelihood каждой run-length гипотезы, учитывает hazard, разделяет reset и growth transitions, нормирует состояние и возвращает current-boundary probability, recent-change probability, MAP run length, entropy и predictive log evidence. Результат — CandidateRegimeChange, а не причинное или семантическое объяснение.
+
+**62 процедурных шага:** регистрация потока; temporal/schema validation; выбор observation model; регистрация hazard; prior duration assumptions; инициализация первого sample; predictive likelihood по run hypotheses; reset predictive likelihood нового сегмента; reset transition; growth transition; отдельные sufficient statistics; log-domain normalization; posterior integrity; current-boundary probability; recent-change posterior; MAP run length; posterior entropy; predictive evidence; missingness handling; out-of-order handling; calibration status; candidate generation; false-alarm policy; sequential multiple-testing boundary; outlier/contamination warning; model adequacy status; deterministic replay; typed handoff; остановка и unresolved states. Полный процесс и все ветви заданы в протоколе.
+
+**Граница ответственности:** AL-130 диагностирует причины расхождения и хранит trace; AL-146 владеет uncertainty/calibration/drift monitoring; AL-149 — temporal semantics и event identity; AL-150 — semantic event segmentation; AL-164 — latent-state reconstruction; AL-166 — sampling/clock/latency/aliasing/time identifiability; AL-123 — model adequacy and misspecification. AL-176 не заменяет эти контуры, не идентифицирует causal mechanism, не подтверждает semantic event и не разрешает внешнее действие.
+
+**Ключевые ограничения:** hazard — prior о длительности сегмента и должен быть обоснован; likelihood имеет явные within-segment assumptions; Gaussian reference model не является robust heavy-tailed или multivariate detector; posterior probability не равна p-value/FDR guarantee; change point ≠ causal change ≠ semantic event boundary; run-length pruning требует учёта отброшенной posterior mass; unpruned reference имеет O(T²) total cost and O(T) state.
+
+**Зрелость:** L1 specification + C++20 reference implementation. 60 инвариантов, 35 запланированных экспериментов, 10 встроенных проверок. Локальная строгая компиляция и 10/10 проверок пройдены; GitHub Actions для нового commit проверяется отдельно. Multivariate/robust implementation, production integration, independent replication и реальная калибровка не заявлены.
+
+**Полный протокол:** [00AR-04_AL-AR04-176_BAYESIAN_ONLINE_CHANGE_POINT_DETECTION_RUN_LENGTH_POSTERIOR_AND_REGIME_CHANGE_MONITORING.md](00AR-04_AL-AR04-176_BAYESIAN_ONLINE_CHANGE_POINT_DETECTION_RUN_LENGTH_POSTERIOR_AND_REGIME_CHANGE_MONITORING.md).
+
+**Reference experiment:** [59_AL176_BAYESIAN_ONLINE_CHANGE_POINT_REFERENCE_EXPERIMENT.md](../experiments/59_AL176_BAYESIAN_ONLINE_CHANGE_POINT_REFERENCE_EXPERIMENT.md).
+
