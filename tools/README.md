@@ -222,7 +222,7 @@ ctest --test-dir build/ithink-cpp --output-on-failure
 
 Синтетическая среда реализована отдельным кодовым путём и не вызывает функцию прогноза. Это уменьшает риск общей ошибки одного вызова, но не превращает синтетический пример в независимое физическое измерение.
 
-Результат локальной проверки 2026-12-16: GCC 14.2.0, CMake 3.31.6, C++20; два C++ targets собраны, CTest прошёл, девять внутренних проверок PASS. Подробности, полный вывод и ограничения: [отчёт AL-129 vertical slice](../docs/experiments/20_AL129_EXECUTABLE_VERTICAL_SLICE_2026-12-16.md).
+Результат локальной проверки 2026-12-16: GCC 14.2.0, Clang 17.0.0, CMake 3.31.6, C++20; два C++ targets собраны, CTest прошёл, девять внутренних проверок PASS; отдельный Clang запуск с AddressSanitizer и UndefinedBehaviorSanitizer прошёл без диагностик. Подробности, полный вывод и ограничения: [отчёт AL-129 vertical slice](../docs/experiments/20_AL129_EXECUTABLE_VERTICAL_SLICE_2026-12-16.md).
 
 GitHub Actions `.github/workflows/validate.yml` также собирает C++ targets и запускает CTest. Результат workflow должен оцениваться по конкретному commit run; локальный PASS не заменяет CI и не повышает автоматически зрелость алгоритма.
 
