@@ -246,3 +246,30 @@ Fixture считается пройденной только если:
 ## 10. История изменений
 
 - **1.0 — 2026-12-16:** создан аудит интеграции каталога и runtime; зафиксированы границы AL-121/122/72/73/76/109/110/111/112/129; определён вертикальный срез; обозначены документальные дефекты и план P0–P4.
+
+## 11. Дополнение 2026-12-16: результат первого vertical slice
+
+После завершения документального аудита создана отдельная исполняемая reference fixture:
+- код: `cpp/experiments/al129_vertical_slice/main.cpp`;
+- сборка: корневой `cpp/CMakeLists.txt`;
+- тест: CTest target `al129_vertical_slice`;
+- CI: C++ build и CTest добавлены в `.github/workflows/validate.yml`;
+- отчёт: [20_AL129_EXECUTABLE_VERTICAL_SLICE_2026-12-16.md](../experiments/20_AL129_EXECUTABLE_VERTICAL_SLICE_2026-12-16.md).
+
+**Локально выполнено:** GCC 14.2.0 и CMake 3.31.6; собраны существующий runtime target и fixture; CTest 1/1 прошёл; внутренние проверки 9/9 прошли. Синтетический параметр (b=0.5,N\cdot s/m) оценён как 0.5; holdout MAE baseline 0.218750 m/s, candidate 0.000000 m/s; при PENDING active model не изменена.
+
+**Это закрывает только узкую часть P2:** существует исполняемая fixture с contract/leakage/governance checks. Полный vertical slice из раздела 6 ещё не завершён: нет интеграции с production runtime, машинно-проверяемых общих контрактов, полного provenance DAG, durable replay, uncertainty propagation, независимых реальных наблюдений и отдельного процесса человеческой авторизации. GitHub Actions после последнего изменения должен быть проверен по фактическому workflow run.
+
+**Ограничение научного вывода:** нулевая ошибка на holdout синтетического сценария подтверждает только согласование реализации с заданным дискретным тестовым процессом и заранее выбранным семейством модели. Это не доказывает переносимость, обнаружение неизвестных механизмов, сознание или AGI.
+
+### Обновлённый статус P2
+
+- [x] Минимальный C++20 test harness и синтетический сценарий.
+- [x] Проверки contract mismatch, non-identifiability, train/holdout ID overlap и governance denial/pending.
+- [x] Locked holdout и versioned admission check.
+- [x] Локальная сборка и CTest.
+- [ ] Независимый GitHub Actions run для итогового commit.
+- [ ] Полный машинный trace и сериализованный provenance.
+- [ ] Интеграция реальных AL-15/74/75/85/86/88/108/128/129 contracts.
+- [ ] Независимое воспроизведение и физические измерения.
+
