@@ -86,8 +86,6 @@ use IThink\AgiPhp\OperationContract;
 use IThink\AgiPhp\FieldSchema;
 use IThink\AgiPhp\ProvenanceLedger;
 use IThink\AgiPhp\LineageGraph;
-use IThink\AgiPhp\LineageNodeKind;
-use IThink\AgiPhp\LineageEdgeType;
 use IThink\AgiPhp\Artifact;
 use IThink\AgiPhp\TransformationRecord;
 use IThink\AgiPhp\Reversibility;
@@ -394,9 +392,9 @@ check('loss register records loss (step 14)', $prov2->lossRegister() !== [] && $
 check('multi-parent lineage remains incomplete when a transform provenance link is missing', $prov2->toLineageGraph()->ancestorReport('artifact:derived-1')['status'] === 'LINEAGE_INCOMPLETE');
 
 echo "\n[AL-195-A41 Lineage Graph]\n";
-check('AL-030 CamelCase evidence node types map to canonical lineage kinds', LineageNodeKind::fromAl030Type('EvidenceRecord') === LineageNodeKind::EvidenceRecord && LineageNodeKind::fromAl030Type('SourceRecord') === LineageNodeKind::SourceRecord);
-check('AL-030 evidence relations map without conflating supports with provenance', LineageEdgeType::fromAl030Relation('supports') === LineageEdgeType::Supports && !LineageEdgeType::Supports->isProvenanceDependency() && LineageEdgeType::fromAl030Relation('derived_from') === LineageEdgeType::DerivedFrom && LineageEdgeType::DerivedFrom->isProvenanceDependency());
-check('shared-data relation is typed as a dependency association, not a directed ancestry edge', LineageEdgeType::fromAl030Relation('shares_data_with') === LineageEdgeType::SharesDataWith && LineageEdgeType::SharesDataWith->isDependencyAssociation() && !LineageEdgeType::SharesDataWith->isProvenanceDependency());
+check('AL-030 CamelCase evidence node types map to canonical lineage kinds', \IThink\AgiPhp\LineageNodeKind::fromAl030Type('EvidenceRecord') === \IThink\AgiPhp\LineageNodeKind::EvidenceRecord && \IThink\AgiPhp\LineageNodeKind::fromAl030Type('SourceRecord') === \IThink\AgiPhp\LineageNodeKind::SourceRecord);
+check('AL-030 evidence relations map without conflating supports with provenance', \IThink\AgiPhp\LineageEdgeType::fromAl030Relation('supports') === \IThink\AgiPhp\LineageEdgeType::Supports && !\IThink\AgiPhp\LineageEdgeType::Supports->isProvenanceDependency() && \IThink\AgiPhp\LineageEdgeType::fromAl030Relation('derived_from') === \IThink\AgiPhp\LineageEdgeType::DerivedFrom && \IThink\AgiPhp\LineageEdgeType::DerivedFrom->isProvenanceDependency());
+check('shared-data relation is typed as a dependency association, not a directed ancestry edge', \IThink\AgiPhp\LineageEdgeType::fromAl030Relation('shares_data_with') === \IThink\AgiPhp\LineageEdgeType::SharesDataWith && \IThink\AgiPhp\LineageEdgeType::SharesDataWith->isDependencyAssociation() && !\IThink\AgiPhp\LineageEdgeType::SharesDataWith->isProvenanceDependency());
 $associationGraph = new LineageGraph(
     [
         ['id' => 'source-record', 'kind' => 'source_record'],
