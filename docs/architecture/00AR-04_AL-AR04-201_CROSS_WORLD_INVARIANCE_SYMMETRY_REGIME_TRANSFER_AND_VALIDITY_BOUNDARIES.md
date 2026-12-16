@@ -6,7 +6,7 @@
 **Уровень:** L1 — архитектурно-алгоритмическая спецификация  
 **Статус:** спецификация; реализация, исполнение тестов, экспериментальное подтверждение и независимая репликация не заявляются.  
 **Правило полноты:** `ITHINK_NO_SIMPLIFICATION = TRUE`  
-**Связанные документы:** AL-120, AL-133, AL-163, AL-168, AL-190, AL-193, AL-194, AL-195, AL-196, AL-199, AL-200; AL-201-A44 — `00AR-04_AL-AR04-201-A44_EVIDENCE_CALIBRATED_VALIDITY_ENVELOPES_AND_TRANSFER_BOUNDARY_CERTIFICATION.md`.
+**Связанные документы:** AL-120, AL-133, AL-163, AL-168, AL-190, AL-193, AL-194, AL-195, AL-196, AL-199, AL-200; AL-201-A44 — `00AR-04_AL-AR04-201-A44_EVIDENCE_CALIBRATED_VALIDITY_ENVELOPES_AND_TRANSFER_BOUNDARY_CERTIFICATION.md`; AL-201-A45 — `00AR-04_AL-AR04-201-A45_PROGRESSIVE_COMPOSITIONAL_LAW_DISCOVERY_AND_DERIVATION_GRAPH_VERIFICATION.md`.
 
 ---
 
