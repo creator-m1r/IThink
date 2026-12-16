@@ -1,13 +1,14 @@
 # Алгоритмы человеческого мышления
 
 **Статус:** v1.6-draft  
-**Назначение:** проверяемое мышление + функциональные алгоритмы единого мозга (бумага → ЭВМ → AGI-каркас).
+**Назначение:** проверяемое мышление + функциональные алгоритмы единого мозга (бумага → ЭВМ → AGI-каркас).  
+**Расширение 2026-12-15:** каталог доведён до 105 рецептов; введены правила каталога (шаблон разделов, поле статуса, схема EXP-ID) и маршрутизация из ядра пути. Трассируемость: `docs/experiments/22_EXTENSION_CLOSURE_LOG.md`.
 
 ## Центр
 
-[15 Cycle](15_UNIFIED_COGNITIVE_CYCLE.md) · [00BB Runtime](../architecture/00BB_AGI_RUNTIME_MODULE_MAP.md) · [00BA Theory](../architecture/00BA_FUNCTIONAL_UNIFIED_BRAIN_ALGORITHMS.md)
+[15 Cycle](15_UNIFIED_COGNITIVE_CYCLE.md) · [00BB Runtime](../architecture/00BB_AGI_RUNTIME_MODULE_MAP.md) · [00BA Theory](../architecture/00BA_FUNCTIONAL_UNIFIED_BRAIN_ALGORITHMS.md) · [00T-14 Temporal Credit](../architecture/00T-14_TEMPORAL_CREDIT_ASSIGNMENT_AND_DELAYED_OUTCOMES.md)
 
-## Рецепты единого мозга (07–129)
+## Рецепты единого мозга (07–105)
 
 | # | Файл | Зерно |
 |---|------|-------|
@@ -101,30 +102,6 @@
 | 103 | [Диагностика противоречий и локализация эпистемического источника несогласованности](103_CONTRADICTION_DIAGNOSIS_AND_EPISTEMIC_SOURCE_LOCALIZATION.md) | Contradiction diagnosis / context alignment / minimal conflict sets / provenance |
 | 104 | [Аудит ненаблюдения и обоснованного вывода об отсутствии](104_NON_OBSERVATION_AND_JUSTIFIED_ABSENCE_AUDIT.md) | Non-observation / detection capability / missingness / justified absence |
 | 105 | [Карта информационной достижимости и границ наблюдаемости](105_INFORMATION_REACHABILITY_AND_OBSERVABILITY_BOUNDARY_MAP.md) | Information reachability / observability / sensor coverage / conditional access |
-| 106 | [Согласование временных шкал и восстановление порядка событий в асинхронных потоках](106_ASYNCHRONOUS_TIME_ALIGNMENT_AND_EVENT_ORDER_RECONSTRUCTION.md) | Clock offset / skew / drift / latency / uncertainty intervals / partial event order |
-| 107 | [Связывание эпизодов в непрерывную модель ситуации через границы и разрывы наблюдения](107_EPISODE_LINKING_AND_SITUATION_CONTINUITY_ACROSS_GAPS.md) | Episode linking / situation continuity / context reinstatement / gap handling / source attribution |
-| 108 | [Поддержание внутренней модели мира и непрерывное прогнозирование изменений состояния](108_PERSISTENT_WORLD_STATE_MODEL_AND_CONTINUOUS_STATE_FORECASTING.md) | Persistent world state / transition & outcome models / multi-horizon forecasting / versioned belief state |
-| 109 | [Адаптивное внимание и распределение вычислительных ресурсов между конкурирующими задачами](109_ADAPTIVE_ATTENTION_AND_COMPUTE_BUDGET_ALLOCATION.md) | Adaptive attention / marginal value of computation / value of information / multi-resource scheduling / anti-starvation |
-| 110 | [Глобальная координация когнитивных процессов и согласование параллельных потоков мышления](110_GLOBAL_COGNITIVE_COORDINATION_AND_PARALLEL_WORKSPACE.md) | Parallel cognition / transactional workspace / causal ordering / conflict arbitration / recovery |
-| 111 | [Наблюдаемость когнитивного процесса и аудит собственного мышления](111_METACOGNITIVE_PROCESS_OBSERVABILITY_AND_SELF_AUDIT.md) | Process trace / metacognitive monitoring / coverage / deviation diagnosis / governed correction |
-| 112 | [Самомодель системы, реестр возможностей и границы собственной компетенции](112_SELF_MODEL_CAPABILITY_REGISTRY_AND_SYSTEM_BOUNDARIES.md) | System self-model / capability claims / competence boundaries / resource and authority envelopes / revalidation |
-| 113 | [Иерархическая атрибуция авторства и сопоставление результата с целью](113_HIERARCHICAL_AGENCY_AND_GOAL_FEEDBACK_ATTRIBUTION.md) | Hierarchical agency / goal-feedback vs prediction / causal contribution / control envelope |
-| 114 | [Сохранение намерений, проспективная память и управление деятельностью во времени](114_PERSISTENT_INTENTION_AND_TEMPORAL_ACTIVITY_CONTROL.md) | Prospective memory / intention retention / event-time triggers / task switching / resumption / cancellation |
-| 115 | [Оркестрация временных сценариев, управление ветвями будущего и проверка предсказаний](115_TEMPORAL_SCENARIO_BRANCH_ORCHESTRATION_AND_FUTURE_EVALUATION.md) | Scenario portfolio / branch points / future trajectories / pruning / horizon evaluation / calibration |
-| 116 | [Обнаружение новизны, исследование неизвестных явлений и управляемое расширение модели мира](116_NOVELTY_DISCOVERY_AND_MODEL_EXTENSION_GOVERNANCE.md) | Novelty detection / sensor artifact isolation / distribution and concept drift / unknown category / hypothesis testing / governed model extension |
-| 117 | [Двунаправленное заземление символов и понятий, проверка значения и семантическая композиция](117_BIDIRECTIONAL_SYMBOL_CONCEPT_GROUNDING_AND_SEMANTIC_VALIDATION.md) | Symbol–concept grounding / bottom-up and top-down learning / sense disambiguation / semantic composition / operational grounding |
-| 118 | [Типизированные сети отношений, вывод с сохранением ограничений и согласованность знаний](118_TYPED_RELATION_NETWORKS_CONSTRAINT_PRESERVING_INFERENCE_AND_KNOWLEDGE_CONSISTENCY.md) | Typed relation graph / predicate semantics / proof-trace inference / contradiction localization / provenance / causal guardrails |
-| 119 | [Индуктивное обнаружение правил, контрпримерно-управляемая проверка и управляемый допуск закономерностей](119_INDUCTIVE_RULE_DISCOVERY_COUNTEREXAMPLE_GUIDED_VALIDATION_AND_GOVERNED_ADMISSION.md) | Inductive logic programming / declarative bias / counterexample-guided refinement / MDL / holdout / rule governance |
-| 120 | [Метаобобщение: обнаружение метаправил, обучение операторам преобразования знаний и проверка переноса](120_META_RULE_DISCOVERY_METAPROGRAM_INDUCTION_AND_PROJECTABILITY_VALIDATION.md) | Metaprogram search / meta-induction / projectability / typed meta-operators / transfer validation |
-| 121 | [Изобретение новых представлений и проверка смены схемы](121_NEW_REPRESENTATION_DISCOVERY_AND_VALIDATION.md) | Representation discovery / schema revision / transfer |
-| 122 | [Обнаружение и проверка новых операций мышления](122_DISCOVERY_AND_VALIDATION_OF_NEW_THINKING_OPERATORS.md) | Operator discovery / typed contracts / composition / validation |
-| 123 | [Операционализация причинного вопроса и компиляция целевой причинной величины](123_CAUSAL_QUESTION_OPERATIONALIZATION_AND_ESTIMAND_COMPILATION.md) | Causal query compilation / estimands / operationalization / identification assumptions |
-| 124 | [Приобретение навыков из опыта, проверка переноса и управление жизненным циклом](124_EXPERIENCE_DRIVEN_SKILL_ACQUISITION_AND_LIFECYCLE_VALIDATION.md) | Experience-driven skill acquisition / transfer / interference / retention / lifecycle governance |
-| 125 | [Проверка функциональной достаточности модели мира: состояние, действие и переход](125_WORLD_MODEL_FUNCTIONAL_SUFFICIENCY_AND_STATE_ACTION_TRANSITION_AUDIT.md) | World-model sufficiency / state-action-transition contracts / prediction-control-intervention / identifiability |
-| 126 | [Пространственно-временное представление мира: геометрия, движение и непрерывность](126_SPATIOTEMPORAL_WORLD_REPRESENTATION_GEOMETRY_MOTION_AND_CONTINUITY.md) | Spatiotemporal representation / coordinate frames / geometry / topology / trajectories / motion / uncertainty |
-| 127 | [Моделирование и проверка возможностей действия относительно агента, объекта и ситуации](127_AGENT_RELATIVE_AFFORDANCE_MODELING_AND_VALIDATION.md) | Agent-relative affordances / embodiment / action feasibility / contact / safety separation / future option preservation |
-| 128 | [Прогнозирование последствий действий и переходов состояния мира](128_ACTION_CONSEQUENCE_PREDICTION_AND_WORLD_STATE_TRANSITIONS.md) | Action-conditioned state transitions / dynamics / causal effects / counterfactual branches / uncertainty / outcome verification |
-| 129 | [Обучение моделей на ошибках прогноза и проверяемое изменение знаний](129_PREDICTION_ERROR_DRIVEN_MODEL_LEARNING_AND_VALIDATION.md) | Prediction-error-driven model learning / candidate revision / replay / holdout / counterexamples / applicability / governed admission |
 
 ## Базовый контур
 
@@ -141,13 +118,53 @@
 
 Аудит каталога и AL-AR04-121: [2026-12-15](../architecture/00AR-04_ALGORITHM_CATALOG_AUDIT_2026-12-15.md).
 
-Аудит интеграции когнитивных алгоритмов: [2026-12-16](../architecture/00BC_COGNITIVE_ALGORITHM_INTEGRATION_AUDIT_2026-12-16.md).
-
 Наука: [sources/04](../sources/04_BRAIN_SCIENCE_ANCHORS_FOR_ALGORITHMS.md) · [ключевые научные источники](../sources/01_KEY_SCIENTIFIC_SOURCES.md)
 
+---
 
+## Правила каталога (расширение 2026-12-15)
 
-## Исполняемые эксперименты, связанные с AL-129
+Аудит v2.0 зафиксировал три системных расхождения в оформлении (N-10, N-11, N-09). Ниже — правила, которые применяются к новым рецептам и не требуют переписывания существующих. Существующие файлы сохраняются; при следующей содержательной правке они приводятся к правилам.
 
-- [20 — AL-129: исполняемый вертикальный срез](../experiments/20_AL129_EXECUTABLE_VERTICAL_SLICE_2026-12-16.md): forecast → residual → parameter candidate → locked holdout → governance.
-- [21 — AL-129: конкурирующие гипотезы и различающие вмешательства](../experiments/21_AL129_COMPETING_HYPOTHESES_AND_DISCRIMINATING_INTERVENTIONS.md): hypothesis set → action selection → observation → residual profile → compatible set / model discrepancy.
+### Шаблон разделов рецепта
+
+Обязательный минимум для нового рецепта:
+
+1. Заголовок и метаданные: версия, статус зрелости, дата, основание.
+2. Назначение и граница ответственности (чем рецепт не является).
+3. Входы: предусловия, обязательные и необязательные данные.
+4. Выходы: структуры и поля записи.
+5. Пошаговый алгоритм с проверяемыми действиями.
+6. Ошибки, ограничения, условия отказа.
+7. Связи: какие рецепты вызывает и кто вызывает его.
+8. Уровень зрелости и что не проверено.
+
+Допустимые синонимы заголовков: «Входные данные» = «Входы»; «Алгоритм исполнения» = «Последовательность выполнения» = «Пошаговый алгоритм». Различие формулировок не является дефектом, если все восемь блоков присутствуют. Отсутствие блока — дефект.
+
+### Поле статуса
+
+Каноническая формулировка — **«Статус зрелости»**. Форма «Статус» в рецептах 89–100 и 105 считается эквивалентной и не переименовывается задним числом. Значение уровня (L0–L4) указывается явно; отсутствие уровня равно L0 («описание, не исполнялось»).
+
+### Схема EXP-ID
+
+Действует с 2026-12-15:
+
+| Тип программы | Схема | Пример |
+|---|---|---|
+| Практический рецепт `NN` | `EXP-P-NN-KK` | `EXP-P-103-01` |
+| Архитектурная спецификация `AL-AR04-NNN` | `EXP-AR04-NNN-KK` | `EXP-AR04-103-01` |
+| Историческая программа без префикса | `EXP-NN-KK` + обязательная обратная ссылка на файл | `EXP-103-01` (только внутри своего документа) |
+
+Причина: 130 идентификаторов `EXP-*` используются более чем в одном файле, поэтому `EXP-103-01` неоднозначен. Новые идентификаторы назначаются только по новой схеме. Массовое переименование существующих 130 ID не выполнялось — это отдельное решение владельца, зафиксированное как открытое в `22_EXTENSION_CLOSURE_LOG.md`.
+
+### Маршрутизация
+
+Из ядра пути к рецептам ведут:
+
+- `00_MVP_CYCLE.md` — таблица шагов MVP → рецепты, шаг 6a;
+- `03_REASONING_PIPELINE.md` — таблица этапов → рецепты;
+- `15_UNIFIED_COGNITIVE_CYCLE.md` — таблица фаз такта → рецепты;
+- `13_MODULAR_ROUTING_AND_ACTION_SELECTION.md` §2a — единый реестр процессоров.
+
+Рецепт без входящей ссылки из этих четырёх мест считается недостижимым из исполнения, даже если он присутствует в каталоге.
+
