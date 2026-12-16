@@ -7,7 +7,7 @@
 
 [15 Cycle](15_UNIFIED_COGNITIVE_CYCLE.md) · [00BB Runtime](../architecture/00BB_AGI_RUNTIME_MODULE_MAP.md) · [00BA Theory](../architecture/00BA_FUNCTIONAL_UNIFIED_BRAIN_ALGORITHMS.md)
 
-## Рецепты единого мозга (07–104)
+## Рецепты единого мозга (07–105)
 
 | # | Файл | Зерно |
 |---|------|-------|
@@ -100,6 +100,7 @@
 | 102 | [Проверка согласованности локальных показателей с системными целями](102_LOCAL_SYSTEM_OBJECTIVE_ALIGNMENT_AND_SUBOPTIMIZATION_AUDIT.md) | Local vs system objectives / proxy gap / cost displacement / suboptimization |
 | 103 | [Диагностика противоречий и локализация эпистемического источника несогласованности](103_CONTRADICTION_DIAGNOSIS_AND_EPISTEMIC_SOURCE_LOCALIZATION.md) | Contradiction diagnosis / context alignment / minimal conflict sets / provenance |
 | 104 | [Аудит ненаблюдения и обоснованного вывода об отсутствии](104_NON_OBSERVATION_AND_JUSTIFIED_ABSENCE_AUDIT.md) | Non-observation / detection capability / missingness / justified absence |
+| 105 | [Карта информационной достижимости и границ наблюдаемости](105_INFORMATION_REACHABILITY_AND_OBSERVABILITY_BOUNDARY_MAP.md) | Information reachability / observability / sensor coverage / conditional access |
 
 ## Базовый контур
 
@@ -117,3 +118,4 @@
 Аудит каталога и AL-AR04-121: [2026-12-15](../architecture/00AR-04_ALGORITHM_CATALOG_AUDIT_2026-12-15.md).
 
 Наука: [sources/04](../sources/04_BRAIN_SCIENCE_ANCHORS_FOR_ALGORITHMS.md) · [ключевые научные источники](../sources/01_KEY_SCIENTIFIC_SOURCES.md)
+
