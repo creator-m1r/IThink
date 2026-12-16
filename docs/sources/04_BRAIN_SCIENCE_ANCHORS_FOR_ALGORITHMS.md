@@ -697,3 +697,18 @@
 - Bauer, K. & Gill, A. (2024). *Mirror, Mirror on the Wall: Algorithmic Assessments, Transparency, and Self-Fulfilling Prophecies*. Information Systems Research 35(1), 226–248. https://doi.org/10.1287/isre.2023.1217. Эксперимент о поведенческих последствиях раскрытия алгоритмических оценок.
 
 **Научная граница:** эти источники показывают, что эффекты вмешательств могут проявляться за пределами основной метрики, распространяться между уровнями системы и изменять поведение участников. Они не дают универсального списка всех побочных эффектов и не доказывают причинность в отдельном случае. Алгоритм 101 обязан сохранять causal status UNKNOWN/NOT_IDENTIFIED, учитывать coverage, множественный поиск, селекцию и независимость источников. EXP-101-01–12 не выполнены.
+
+
+## 56. Согласованность локальных показателей с системными целями (102)
+
+Алгоритм 102 проверяет, можно ли обоснованно перейти от локальных KPI и результатов подсистем к утверждению о достижении целей системы. Основные исследовательские темы: proxy mismatch, перенос затрат/риска между узлами, локальная оптимизация при ухудшении общего результата, контекстная зависимость управленческих стимулов и различие между локальной проверкой и глобальным доказательством.
+
+Научные источники:
+
+- Moore, D. (2026). *Admissibility defines structural limits on optimisation in artificial intelligence*. Discover Artificial Intelligence 6, 1267. https://doi.org/10.1007/s44163-026-02252-6. Концептуально-формальная работа о сохранении значимых различий в наблюдениях, локальной согласованности, глобальной сборке и warrant debt.
+- Haxhiu, E. & Marc, M. (2026). *Unintended consequences of management control systems: a systematic review and conceptual framework*. Journal of Management Control. https://doi.org/10.1007/s00187-026-00422-2. Систематический обзор 95 исследований dysfunctional outcomes управленческого контроля.
+- Zhao, J. et al. (2026). *Global profits, local decisions: Why global cooperation falters in multi-level games*. Expert Systems with Applications 297, 129450. https://doi.org/10.1016/j.eswa.2025.129450. Теоретико-вычислительная модель взаимодействия парного, локального и глобального уровней.
+- Rodríguez-González, S. et al. (2026). *Reconciling system-wide fairness and agent-level efficiency in decentralized resource allocation via bilevel programming*. Socio-Economic Planning Sciences, 102621. https://doi.org/10.1016/j.seps.2026.102621. Bilevel-модель локальной эффективности и системной fairness.
+- Neth, S. (2026). *Against Proxy Optimization*. Philosophy and Phenomenological Research 113(2), 274–284. https://doi.org/10.1111/phpr.70138. Теоретический анализ условий, при которых оптимизация proxy ухудшает более широкий целевой результат.
+
+**Научная граница:** работы относятся к разным доменам и уровням доказательности: формально-концептуальная статья, систематический обзор, игровые и bilevel модели, философский анализ. Они мотивируют отдельную проверку proxy gap, потоков, стимулов, границ и aggregation rules, но не подтверждают универсальность алгоритма 102. EXP-102-01–12 не выполнены.
