@@ -520,3 +520,32 @@ All recipes 97–100 remain L1; EXP-97–100 are planned, not executed. Runtime 
 - прогноз не выдаёт разрешение на действие; физическое исполнение требует отдельного authority/safety gate.
 
 **Статус:** спецификация L1; EXP-108-01–18 не выполнены; runtime-реализация и независимая валидация не заявляются.
+
+
+---
+
+## 25. Runtime: адаптивное внимание и планировщик вычислительных ресурсов (109)
+
+**AdaptiveAttentionComputeScheduler** превращает кандидатов внимания из AL-16 и заявки модулей в проверяемое распределение вычислительных/сенсорных ресурсов. Он не выбирает цели и не отменяет ограничения AL-79; он планирует операции внутри утверждённых квот.
+
+**Поток:**
+
+`Attention Candidates + Work Items → Protected Obligations → Work/Compute Decomposition → MVC & VOI Estimation → Multi-Resource Costing → Safety/Deadline/Dependency Gates → Budget-Constrained Allocation → Aging/Anti-Starvation → Checkpoint & Execution → Actual Marginal Gain → Miss/Starvation Audit → Monitoring Cadence Update → Allocation Trace`.
+
+**Входные контракты:** 09 — working-memory load; 12/13/15 — Workspace, routing and cycle; 16 — attention candidates; 17–18 — goals/value; 40/68/91 — information-seeking and experiment requests; 56 — uncertainty; 64 — portable execution; 79 — hard budgets and degradation; 85–87/92 — forecasts, errors and evidence stopping; 103–105 — conflicts, non-observation and reachability; 108 — world-state components, staleness and forecast ledger.
+
+**Обязательные записи:** Work Item; Compute Action; Resource Vector; structured priority vector; MVC estimate and calibration; VOI per Target Query; protected reserves; Allocation Record; Deferred Work Item; checkpoint state; actual cost and marginal gain; starvation/deadline/missed-event audit.
+
+**Контракты:**
+- MVC и VOI различаются; оценка относится к конкретному следующему действию и текущему бюджету;
+- приоритет не равен квоте, а исходные компоненты приоритета не сводятся безвозвратно к одному score;
+- CPU, RAM, energy, latency, I/O и sensor duty-cycle имеют независимые ограничения;
+- safety, authority, privacy, hard limits и protected reserves не обходятся планировщиком;
+- каждая отложенная задача сохраняет причину и условие повторного рассмотрения;
+- aging предотвращает starvation; switching cost и checkpoint учитываются;
+- фактическая предельная польза сравнивается с предварительным прогнозом, прошлые записи не переписываются;
+- редкий мониторинг не понижается только из-за отсутствия наблюдавшихся событий;
+- при нехватке бюджета ветви остаются в очереди/NOT_EVALUATED, а не удаляются;
+- AL-109 не создаёт вторую Cognitive Identity и не объявляется механизмом субъективного сознания.
+
+**Статус:** спецификация L1; EXP-109-01–20 не выполнены; runtime-реализация и независимая валидация не заявляются.
