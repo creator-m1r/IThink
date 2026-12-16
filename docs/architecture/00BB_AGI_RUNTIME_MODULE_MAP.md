@@ -1451,3 +1451,45 @@ All recipes 97–100 remain L1; EXP-97–100 are planned, not executed. Runtime 
 **Научные основания, ограничения и протокол:** [25_AL132_CONCEPT_ABSTRACTION_AND_STRUCTURAL_TRANSFER.md](../experiments/25_AL132_CONCEPT_ABSTRACTION_AND_STRUCTURAL_TRANSFER.md).
 
 **Зрелость:** L1 specification; 98 процедурных этапов, 32 инварианта, 20 запланированных экспериментов. Runtime-компоненты предложены, но не реализованы/не проверены.
+
+
+
+---
+
+## 52. AL-133: рекурсивное метаабстрагирование и индуктивное открытие семейств алгоритмов
+
+**AlgorithmMetaAbstractionManager** анализирует versioned алгоритмы и их типизированные control-flow/data-flow/effect graphs, выделяет повторяющиеся вычислительные структуры и точки вариации, строит MetaAbstractionCandidate с контрактами параметров, изобретает higher-order operators, исследует композиции абстракций нескольких уровней и синтезирует новые алгоритмы в ограниченной grammar/DSL/IR. Все кандидаты проходят независимые проверки, контрпримерно-управляемое уточнение, resource accounting и отдельный governance admission.
+
+**Поток:**
+
+`Task/Contract Freeze → Algorithm Artifact & Provenance → Source/AST/CFG/IR Mapping → Typed Operation/Effect Extraction → Control/Data/Effect Graphs → Repeated Subgraph Mining → Semantic Alignment → Variation-Point Recovery → Meta-Abstraction Candidate → Higher-Order Operator Invention → Recursive Meta-Abstraction → Typed-Hole Program Synthesis → Abstract Interpretation & Search Control → Sound/Heuristic Pruning Ledger → Independent Oracle/Counterexample Refinement → Family/Transfer Evaluation → Evidence Bundle → Governance/Permission Gate → Prospective Regression & Rollback`
+
+**Предлагаемые компоненты:** `AlgorithmArtifactRegistry`; `AlgorithmRepresentationLoader`; `SourceToIRMapper`; `ContractExtractor`; `OperationSemanticsRegistry`; `EffectAndStateAnalyzer`; `ControlFlowGraphBuilder`; `DataFlowGraphBuilder`; `TypedAlgorithmGraphBuilder`; `RepeatedSubgraphMiner`; `SemanticAlignmentChecker`; `VariationPointDetector`; `MetaAbstractionAssembler`; `CallableSlotTypeChecker`; `HigherOrderOperatorInventor`; `ContractTransformer`; `MetaAbstractionComposer`; `RecursiveAbstractionAnalyzer`; `AbstractionUtilityEvaluator`; `SynthesisGrammarRegistry`; `TypedHoleGenerator`; `PartialProgramAnalyzer`; `AbstractInterpretationEngine`; `SearchOrderPlanner`; `SoundPruningVerifier`; `HeuristicPruningLedger`; `CandidateEnumerator`; `CounterexampleGuidedRefiner`; `TerminationObligationChecker`; `IndependentOracleRunner`; `NovelCompositionEvaluator`; `AlgorithmFamilyRegistry`; `AlgorithmEvidenceBundleBuilder`; `GovernanceAdmissionAdapter`; `RuntimePermissionGate`; `RegressionAndRollbackMonitor`; `ResourceBoundSearchController`.
+
+**Обязательные контракты:**
+- единая Cognitive Identity, единые цели, Workspace и долговременная память сохраняются; workers не образуют независимые разумы или конкурирующие памяти;
+- source artifact/hash/version и source mapping сохраняются; source, AST, CFG, IR и execution trace — разные типы представления;
+- control-flow, data-flow, effect-order и call relations не сливаются без явной семантики;
+- структурное совпадение не считается behavioral equivalence; behavior сравнивается только в заданном scope входов, сред и наблюдаемых эффектов;
+- каждая meta-abstraction имеет typed slots, slot contracts, fixed structure, variation points, effects, applicability и derivation trace;
+- исходные экземпляры должны восстанавливаться допустимыми подстановками либо mismatch фиксируется;
+- unknown/opaque semantics не заполняется догадкой; критическая неизвестная семантика блокирует вывод эквивалентности;
+- higher-order callable имеет тип, контракт, effect/exception semantics и permission boundary;
+- contract transformer и композиция должны иметь доказанные правила или явно оставаться conjectures;
+- рекурсивное описание не разрешает бесконечную runtime recursion; termination obligations фиксируются отдельно;
+- новый уровень метаабстракции должен добавлять проверяемую выразительную/синтезирующую способность, а не только новый уровень названия;
+- синтез идёт в versioned grammar/DSL/IR; все candidates и derivation traces сохраняются;
+- sound pruning отделяется от heuristic pruning; причины всех отсечений журналируются;
+- неполный поиск не объявляется полным; resource exhaustion сохраняет frontier/checkpoint;
+- примеры не заменяют контракты; oracle по возможности независим от synthesis engine;
+- counterexample-guided refinement создаёт новую версию constraints, не переписывает исходный тест;
+- holdout не используется для настройки после раскрытия; композиционное обобщение проверяется на новых комбинациях;
+- correctness, termination, completeness scope, transferability, resource cost и maintainability оцениваются раздельно;
+- синтезированный алгоритм не запускается с неизвестными/неразрешёнными effects; runtime admission требует permission gate, monitoring и rollback;
+- AL-132 предоставляет понятия/структурные переносы; AL-133 абстрагирует сами алгоритмы и синтезирует семейства процедур;
+- EXP-133-01–24 запланированы, не выполнены; reference implementation и независимые тестовые результаты не заявляются;
+- AL-133 не доказывает сознание, субъектность, понимание или достижение AGI.
+
+**Научные основания и полный протокол:** [26_AL133_RECURSIVE_META_ABSTRACTION_AND_ALGORITHM_INDUCTION.md](../experiments/26_AL133_RECURSIVE_META_ABSTRACTION_AND_ALGORITHM_INDUCTION.md).
+
+**Зрелость:** L1 specification; 125 процедурных этапов, 38 инвариантов, 24 запланированных эксперимента. Runtime-компоненты предложены, но не реализованы/не проверены.
