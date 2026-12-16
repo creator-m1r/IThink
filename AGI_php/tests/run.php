@@ -392,6 +392,35 @@ check('loss register records loss (step 14)', $prov2->lossRegister() !== [] && $
 check('multi-parent lineage remains incomplete when a transform provenance link is missing', $prov2->toLineageGraph()->ancestorReport('artifact:derived-1')['status'] === 'LINEAGE_INCOMPLETE');
 
 echo "\n[AL-195-A41 Lineage Graph]\n";
+check('AL-030 CamelCase evidence node types map to canonical lineage kinds', LineageNodeKind::fromAl030Type('EvidenceRecord') === LineageNodeKind::EvidenceRecord && LineageNodeKind::fromAl030Type('SourceRecord') === LineageNodeKind::SourceRecord);
+check('AL-030 evidence relations map without conflating supports with provenance', LineageEdgeType::fromAl030Relation('supports') === LineageEdgeType::Supports && !LineageEdgeType::Supports->isProvenanceDependency() && LineageEdgeType::fromAl030Relation('derived_from') === LineageEdgeType::DerivedFrom && LineageEdgeType::DerivedFrom->isProvenanceDependency());
+$associationGraph = new LineageGraph(
+    [
+        ['id' => 'source-record', 'kind' => 'source_record'],
+        ['id' => 'evidence-record', 'kind' => 'evidence_record'],
+        ['id' => 'claim-left', 'kind' => 'claim'],
+        ['id' => 'claim-right', 'kind' => 'claim'],
+        ['id' => 'publication-left', 'kind' => 'publication'],
+        ['id' => 'publication-right', 'kind' => 'publication'],
+    ],
+    [
+        ['from' => 'source-record', 'to' => 'evidence-record', 'type' => 'DERIVED_FROM'],
+        ['from' => 'evidence-record', 'to' => 'claim-left', 'type' => 'SUPPORTS'],
+        ['from' => 'evidence-record', 'to' => 'claim-right', 'type' => 'SUPPORTS'],
+        ['from' => 'publication-left', 'to' => 'publication-right', 'type' => 'CITES'],
+        ['from' => 'publication-right', 'to' => 'publication-left', 'type' => 'CITES'],
+    ],
+);
+check('citation cycles remain representable without becoming provenance cycles', $associationGraph->ancestorReport('publication-left')['ancestors'] === []);
+check('support associations are preserved but not mistaken for derivation ancestry', $associationGraph->compareTargets('claim-left', 'claim-right')['status'] === 'NO_SHARED_RECORDED_ANCESTOR_NOT_PROOF_OF_INDEPENDENCE' && count($associationGraph->toArray()['edges']) === 5);
+$measurementGraph = new LineageGraph(
+    [
+        ['id' => 'instrument-1', 'kind' => 'instrument'],
+        ['id' => 'measurement-1', 'kind' => 'measurement'],
+    ],
+    [['from' => 'instrument-1', 'to' => 'measurement-1', 'type' => 'MEASURED_BY']],
+);
+check('measurement provenance relation contributes to ancestry', $measurementGraph->ancestorReport('measurement-1')['ancestors'] === ['instrument-1']);
 $lineage = new ProvenanceLedger();
 $lineage->registerSource(new Artifact('root-a', 'measured', source: 'dataset-A', contentDigestInput: 'a', sourceIdentity: 'dataset-origin-42'));
 $lineage->registerSource(new Artifact('root-b', 'measured', source: 'dataset-B', contentDigestInput: 'b', sourceIdentity: 'dataset-origin-B'));
