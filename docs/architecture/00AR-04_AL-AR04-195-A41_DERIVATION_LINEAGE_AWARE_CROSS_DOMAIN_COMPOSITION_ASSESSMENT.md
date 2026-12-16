@@ -459,4 +459,41 @@ A41 не требует GPU. Минимальный детерминирован
 
 AL-195-A41 принимает compositionally generated candidate, сохраняет derivation lineage, строит отдельный граф происхождения свидетельств, обнаруживает общие зависимости, проверяет междоменные mappings, формирует locked prediction matrix, выявляет circular support, оценивает независимость тестов и передаёт границы применимости владельцу AL-201-A44. Он не создаёт составные законы, не подтверждает физические механизмы по формуле, не превращает повторные derivation paths в независимые доказательства и не меняет постоянную память автоматически.
 
-**Статус результата:** L1 — спецификация готова к архитектурному review. Код не реализован; benchmark и эксперименты не выполнены; никакие эмпирические результаты A41 не заявляются.
+**Статус результата:** L1 — архитектурная спецификация готова к review; частичный runtime-срез L2 реализован и описан в отчёте. Полная реализация, benchmark и эксперименты не выполнены; никакие эмпирические результаты A41 не заявляются.
+
+
+## 12. Runtime projection boundary and AL-030 interoperability
+
+AL-030 remains the canonical owner of the full provenance/evidence lifecycle: SourceRecord, EvidenceRecord, Claim, ClaimVersion, ProvenanceBundle, ProvenanceGap, signatures, authorization, trust profiles, access/retention policies, review and retraction. AL-195-A41 must not create a competing Evidence Registry or redefine these entities.
+
+The AL-195-A41 runtime graph is a **purpose-limited projection** of the canonical provenance graph. Its responsibility is to calculate recorded derivation/dependency ancestry and identify common dependencies among candidate evidence paths. It is not the authoritative store for all evidence metadata and does not replace AL-030 validation.
+
+### 12.1. Node vocabulary projection
+
+The PHP LineageNodeKind accepts AL-030-style node names including SourceRecord, EvidenceRecord, Claim, ClaimVersion, Observation, Measurement, Artifact, Transformation, Interpretation, Inference, Attestation, SignatureEnvelope, VerificationRun, VerificationMethod, CitationRecord, ProvenanceGap, ModelExecutionRecord, ToolExecutionRecord, SensorCalibrationRecord, AuditEvent, HumanArbitration, IndependenceGroup and DependencyCluster.
+
+The mapping is syntactic normalization only. It does not authenticate, validate or elevate a record's status.
+
+### 12.2. Relation semantics: provenance dependency versus evidence association
+
+AL-030 defines both lineage/provenance relations and evidentiary associations. These must not be collapsed into one ancestry relation.
+
+**Provenance/dependency relations** include derived_from, extracted_from, observed_by, measured_by, transformed_by, copied_from, calibrated_by, composed_with, constrained_by, evaluated_on, uses_model, uses_theory, and explicit input/output transformation edges. They participate in causal/dependency ancestry and in the ancestry fingerprint.
+
+**Evidence associations** include supports, contradicts, qualifies, verified_by, cites, supersedes, reported_in and used_in_decision. They remain preserved in the full graph snapshot but do not become derivation ancestors by default.
+
+This distinction has three consequences:
+
+1. Cyclic citations or mutual support references do not constitute a cycle in the provenance-dependency DAG.
+2. A supports edge does not imply that the claim was derived from the evidence item, nor does it by itself establish evidence independence.
+3. A dependency fingerprint covers the causal/dependency projection; the full graph hash covers all recorded edges, including associations.
+
+Unknown relation types are rejected rather than silently coerced. Unknown or absent dependency edges remain gaps/unknown and are not converted into independence.
+
+### 12.3. Runtime maturity
+
+The current PHP implementation is a partial L2 runtime slice. It includes typed node/relation vocabulary projection, causal-dependency edge classification, common-ancestor analysis, cycle checks on dependency edges, canonical graph snapshots and topology-sensitive ancestry fingerprints. It does not yet implement the complete AL-030 ProvenanceBundle import, identity/signature validation, trust evaluation, access control, retention, SQL persistence, or full AL-195-A41 assessment.
+
+The 27 deterministic regression fixtures are software tests only. They are not the EXP-75 benchmark and are not empirical evidence for cross-domain independence.
+
+
