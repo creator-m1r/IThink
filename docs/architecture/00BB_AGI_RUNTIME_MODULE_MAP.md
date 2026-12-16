@@ -275,3 +275,37 @@ Runtime-ограничения:
 - никакая модель/политика/цель/полномочие не меняется без общего approval, versioning и rollback.
 
 Все рецепты 89–92 имеют L1; EXP-89–92 не выполнены. Runtime-реализация не заявляется.
+
+
+---
+
+## 16. Runtime: Measurement Comparability, Shift Diagnosis, HTE and Target Transport (93–96)
+
+Модули работают в едином runtime и общей Cognitive Identity. Они не создают независимые долговременные памяти, отдельные цели или дополнительные полномочия.
+
+1. **MeasurementComparabilityRegistry (93):** хранит construct/indicator definitions, measurement models, calibration, uncertainty budget, anchor candidates, partial invariance, forbidden comparisons и provenance.
+2. **ShiftDiagnosisEngine (94):** хранит source-target environment pairs, shift signatures, support diagnostics, measurement/selection/policy/temporal hypotheses, decomposition assumptions, remainder и unresolved causes.
+3. **HeterogeneousEffectEvaluator (95):** хранит estimand, scale, prespecified modifiers, interaction estimates, multiplicity family, shrinkage, power, sensitivity, replication status и use restrictions.
+4. **TargetTransportEstimator (96):** хранит source/target populations, selection diagram, adjustment set, positivity diagnostics, estimator, weights, ESS, identified set, uncertainty и sensitivity.
+
+Data flow:
+`Environment Registry → Measurement Gate → Shift Diagnosis → Causal Identification/Mechanism Validity → HTE Evidence → Target Transport Estimate → Independent Review → Governed Decision`.
+
+Runtime contracts:
+- source и target environments имеют immutable IDs и definitions;
+- construct labels не подменяют semantic equivalence;
+- raw observations не перезаписываются при harmonization;
+- measurement invariance scope-specific;
+- shift classification связан с factorization/assumptions;
+- domain classifier не считается causal diagnosis;
+- decomposition сохраняет order, interaction и remainder;
+- effect heterogeneity хранит scale и multiplicity family;
+- post-treatment variables не назначаются baseline modifiers автоматически;
+- subgroup discovery и confirmation имеют разные statuses;
+- target transport хранит selection diagram и sufficient adjustment set;
+- positivity, overlap, ESS и extreme weights обязательны;
+- doubly robust не считается защитой от unmeasured bias;
+- несколько допустимых DAG дают identified set или sensitivity envelope;
+- никакая оценка не запускает deployment/action без authority, safety, utility, fairness, independent validation и rollback review.
+
+Все рецепты 93–96 имеют L1; EXP-93–96 не выполнены. Runtime-реализация не заявляется.
