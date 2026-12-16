@@ -1853,3 +1853,45 @@ All recipes 97–100 remain L1; EXP-97–100 are planned, not executed. Runtime 
 **Научные основания и полный протокол:** [35_AL142_GOAL_FORMATION_HIERARCHICAL_INTENTIONS_AND_ADAPTIVE_PLANNING.md](../experiments/35_AL142_GOAL_FORMATION_HIERARCHICAL_INTENTIONS_AND_ADAPTIVE_PLANNING.md).
 
 **Зрелость:** L1 specification; 244 процедурных шага, 60 инвариантов, 44 запланированных эксперимента. Предложенные runtime-компоненты не заявлены как реализованные.
+
+
+---
+
+## 62. AL-143: принятие решений, оценка альтернатив и выбор в условиях неопределённости
+
+**DecisionReasoningAlternativeEvaluationAndChoice** преобразует множество альтернатив из AL-142 в обоснованное решение с учётом допустимости, evidence, причинных последствий, предпочтений, риска, неопределённости, обратимости, стоимости информации и вычислительного бюджета. DecisionRecord не является командой и не предоставляет action authorization.
+
+**Поток:**
+
+`Decision Problem → Alternative Generation (including observe/wait/abstain) → Admissibility Screening → Evidence Provenance/Quality → Preference and Criterion Model → Causal Consequence Scenarios → Risk/Uncertainty Representation → Multi-Criteria Comparison → Dominance/Partial Order/Pareto Set → Sensitivity/Robustness/Regret → VOI/VOC → Select or Abstain/Defer → DecisionRecord and Rationale → Separate Authorization Boundary → Outcome Review and Replay`
+
+**Предлагаемые компоненты:** `DecisionProblemRegistry`; `DecisionFrameNormalizer`; `DecisionOwnerResolver`; `DecisionScopeValidator`; `AlternativeGenerator`; `AlternativeCompletenessAuditor`; `AlternativeTypeChecker`; `NoActionAlternativeBuilder`; `AlternativeAdmissibilityGate`; `HardConstraintEvaluator`; `AuthorityBoundaryChecker`; `EvidenceProvenanceResolver`; `EvidenceIntegrityChecker`; `EvidenceIndependenceAnalyzer`; `EvidenceQualityProfiler`; `ContradictionAnalyzer`; `EvidenceApplicabilityChecker`; `MeasurementUncertaintyAnalyzer`; `PreferenceModelRegistry`; `PreferenceElicitationAdapter`; `CriterionTypeRegistry`; `CriterionNormalizationValidator`; `PreferenceConflictDetector`; `UtilityModelValidator`; `ConsequenceScenarioBuilder`; `CausalPathEvaluator`; `CounterfactualOutcomeEstimator`; `DelayedEffectAnalyzer`; `SideEffectComparator`; `RiskRepresentationSelector`; `RiskAssessmentEngine`; `AmbiguitySetBuilder`; `UncertaintyPropagationEngine`; `DistributionShiftDetector`; `DominanceAnalyzer`; `ParetoFrontierBuilder`; `PartialOrderComparator`; `MultiCriteriaVectorBuilder`; `ScalarizationGuard`; `SensitivityAnalyzer`; `RobustnessEvaluator`; `MinimaxRegretAnalyzer`; `WorstCaseScenarioEvaluator`; `ValueOfInformationEstimator`; `ValueOfComputationEstimator`; `DecisionStoppingController`; `ReversibilityAnalyzer`; `OptionValueEstimator`; `DecisionCandidateRanker`; `DecisionAbstentionController`; `DecisionRationaleBuilder`; `DecisionRecordStore`; `DecisionVersionManager`; `DecisionReviewTrigger`; `OutcomePredictionComparator`; `DecisionCalibrationTracker`; `DecisionRegretAuditor`; `DecisionGovernanceAdapter`; `DecisionAuthorizationBoundary`; `DecisionAuditReporter`; `DecisionPolicyEvaluator`; `ScenarioCoverageAuditor`; `PreferenceSensitivityAnalyzer`; `DecisionReplayEngine`; `DecisionResourceBudgetController`.
+
+**Обязательные контракты:**
+- framing, alternative generation, admissibility, evidence assessment, consequence modeling, preference modeling, comparison, selection, authorization and outcome verification — раздельные операции;
+- alternatives включают observe, wait, defer, request clarification, abstain and safe stop;
+- hard constraints, safety and authority проверяются до ranking; unknown не считается admissible;
+- facts, observations, inferences, forecasts, preferences, constraints and unknowns — разные типы;
+- evidence сохраняет provenance, independence group, measurement uncertainty, calibration, bias, scope and contradictory sources;
+- causal consequences, delayed effects, side effects and counterfactuals связываются с AL-136 и AL-142;
+- uncertainty разделяет aleatoric, epistemic, ambiguity, measurement, model, preference and distribution-shift dimensions;
+- вероятности не выдумываются; risk model и representation имеют explicit assumptions and scope;
+- criteria имеют type, unit, scale, direction, threshold, owner and uncertainty;
+- scalarization допускается только с provenance предпочтений, валидной нормировкой и sensitivity analysis;
+- dominance проверяется с учётом uncertainty; incomparable alternatives сохраняются;
+- Pareto frontier не выдаётся за единственного победителя;
+- VOI измеряет decision relevance, а не только entropy reduction; VOC учитывает computation cost;
+- reversibility, compensation cost and option value фиксируются отдельно;
+- abstention/defer/request_information — допустимые исходы;
+- DecisionRecord содержит alternatives, exclusions, evidence, criteria, assumptions, uncertainty, rationale, review triggers and expiry;
+- explanation строится из сохранённой decision trace, не сочиняется постфактум;
+- AL-141 ограничивает вычислительный бюджет; exhaustion возвращает incomplete;
+- preference model не меняется без authority; decision loop не меняет code, policy or permissions;
+- DecisionRecord не выдаёт action authorization; внешние действия проходят отдельную governance gate;
+- outcome review сравнивает forecast и realized evidence, сохраняет ошибки и калибровку по scope;
+- EXP-143-01–48 запланированы, не выполнены; runtime implementation and experimental validation не заявляются;
+- функциональное принятие решений не доказывает субъективный опыт, сознание или AGI.
+
+**Научные основания и полный протокол:** [36_AL143_DECISION_REASONING_ALTERNATIVE_EVALUATION_AND_CHOICE_UNDER_UNCERTAINTY.md](../experiments/36_AL143_DECISION_REASONING_ALTERNATIVE_EVALUATION_AND_CHOICE_UNDER_UNCERTAINTY.md).
+
+**Зрелость:** L1 specification; 250 процедурных шагов, 64 инварианта, 48 запланированных экспериментов. Предлагаемые runtime-компоненты не заявлены как реализованные.
