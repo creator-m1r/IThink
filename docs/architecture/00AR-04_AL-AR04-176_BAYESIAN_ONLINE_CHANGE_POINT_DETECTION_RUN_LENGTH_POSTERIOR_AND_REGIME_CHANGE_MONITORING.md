@@ -806,3 +806,27 @@ Reference implementation сохраняет все feasible run lengths. При 
 ## 21. История изменений
 
 - **1.0 — 2026-12-16:** создана отдельная online statistical change-point specification; проверены границы AL-130/146/149/150/164/166; добавлены Bayesian run-length recursion, hazard, predictive likelihood, reset/growth transition, uncertainty output, failure/recovery, 60 invariants and 35 planned experiments; добавлена C++20 univariate Gaussian reference implementation with 10 internal tests. Implementation remains reference-grade and non-production.
+
+
+## 22. GitHub Actions verification
+
+Исправный C++ target включён в root CMake и проверен удалённым workflow:
+- Run #1060: https://github.com/creator-m1r/IThink/actions/runs/49824265113
+- Commit: e7a6a839061c15727d77b3e518396885913da0b1.
+- Structural documentation validation: success.
+- CMake configuration: success.
+- C++ build: success; лог содержит сборку al176_online_changepoint и Built target al176_online_changepoint.
+- CTest: 4/4 targets passed, включая al176_online_changepoint.
+- Machine-readable validation report uploaded successfully.
+- Workflow conclusion: success.
+
+Сама AL-176 executable сохраняет 10 встроенных проверок. CTest показывает успешное завершение четвёртой цели; run не предоставляет отдельный отчёт по каждому встроенному assertion, поэтому 10/10 подтверждается локальным запуском executable, а CI дополнительно подтверждает сборку и успешный exit code этого target.
+
+После фиксации научного каталога, runtime map и integration audit:
+- Run #1066: https://github.com/creator-m1r/IThink/actions/runs/49825022154
+- Commit: bf9b3ee729d9114071df223bb0cc64374f87503a.
+- Documentation structural validation, C++ configuration/build/integration fixture and artifact upload: success.
+- Workflow conclusion: success.
+
+Таким образом, reference implementation и включение в C++ suite подтверждены CI. Это не является независимой научной репликацией, физической калибровкой, production deployment или подтверждением семантической/причинной интерпретации change point.
+
