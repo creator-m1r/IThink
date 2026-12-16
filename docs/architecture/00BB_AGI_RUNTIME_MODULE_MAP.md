@@ -1575,3 +1575,43 @@ All recipes 97–100 remain L1; EXP-97–100 are planned, not executed. Runtime 
 **Научные основания и полный протокол:** [28_AL135_AUTONOMOUS_RESEARCH_QUESTION_FORMATION_AND_CLOSED_LOOP_DISCOVERY.md](../experiments/28_AL135_AUTONOMOUS_RESEARCH_QUESTION_FORMATION_AND_CLOSED_LOOP_DISCOVERY.md).
 
 **Зрелость:** L1 specification; 147 процедурных этапов, 44 инварианта, 28 запланированных экспериментов. Runtime-компоненты предложены, но не реализованы/не проверены.
+
+
+
+---
+
+## 55. AL-136: многоуровневая причинно-следственная модель мира и предсказательное моделирование состояний
+
+**MultilevelCausalWorldModelManager** связывает сущности, состояния, процессы, события, измерения, ограничения и причинные механизмы в версионируемую динамическую модель. Поддерживает прогноз траекторий, оценку скрытых состояний, наблюдательные/интервенционные/контрфактические запросы, многоуровневые связи и диагностику расхождений. Модельный вывод не приравнивается к факту внешнего мира.
+
+**Поток:**
+
+`Entity/Observation Typing → State & Event Reconstruction → Process/Mechanism Modeling → Causal Candidate Graphs → Confounder/Equivalence Analysis → Dynamic State-Transition Model → Multilevel Mapping → State Estimation → Forecast Trajectory → Intervention/Counterfactual Query → Identifiability/Sensitivity Checks → Independent Validation → Forecast-vs-Observation Diagnosis (AL-130) → Versioned Model Update → Governance`
+
+**Предлагаемые компоненты:** `WorldEntityRegistry`; `EntityIdentityResolver`; `StateSnapshotStore`; `StateVariableTypeRegistry`; `ProcessMechanismRegistry`; `EventTimelineBuilder`; `ObservationModelRegistry`; `MeasurementQualityAuditor`; `CausalRelationEvidenceClassifier`; `CausalGraphCandidateBuilder`; `ConfounderAndMediatorAnalyzer`; `MarkovEquivalenceAnalyzer`; `DynamicCausalModelBuilder`; `FeedbackLoopSemanticsEngine`; `TimeIndexAndLagResolver`; `StateTransitionEngine`; `ConstraintAndConservationChecker`; `MultilevelMappingRegistry`; `MicroMacroAggregationAnalyzer`; `StateEstimator`; `UncertaintyPropagationEngine`; `TrajectoryPredictor`; `ForecastValidityMonitor`; `InterventionSemanticsEngine`; `CounterfactualAbductionEngine`; `CounterfactualScenarioBuilder`; `CausalIdentifiabilityChecker`; `SensitivityAndRobustnessAnalyzer`; `ForecastObservationComparator`; `CausalModelValidationRunner`; `CausalModelVersionController`; `CausalEvidenceLineageBuilder`; `CausalModelGovernanceAdapter`; `WorldModelAuditReporter`.
+
+**Обязательные контракты:**
+- единая Cognitive Identity и общий versioned knowledge/evidence store сохраняются;
+- entity identity отделена от state; observed, estimated, latent, simulated и predicted values имеют разные типы/provenance;
+- process/mechanism не сводится к корреляции или направленной дуге без объяснения;
+- temporal precedence, association, prediction и causal effect — разные evidential statuses;
+- каждый causal edge имеет assumptions, evidence class, scope и validity domain;
+- несколько observationally equivalent causal graphs сохраняются при недостаточной идентификации;
+- DAG, time-unrolled DAG, dynamic graph и feedback system используют разные формальные semantics;
+- observation model отделена от state-transition model; sensor drift/failure не приравнивается к изменению физического состояния;
+- time, lag, update order, units, initial/boundary conditions и constraints задаются явно;
+- uncertainty процесса, измерения, параметров и model form учитывается раздельно;
+- многоуровневые micro/macro mappings и aggregation error задаются явно; перенос причин между уровнями без доказательства запрещён;
+- observational, interventional и counterfactual queries разделены; counterfactual требует factual context, model assumptions и явных changed/held-fixed variables;
+- неидентифицируемый эффект возвращается как not_identified/partially_identified, а не как установленный факт;
+- прогноз ограничен horizon и validity domain; out-of-domain условия вызывают warning/abstention;
+- simulation-only и model-derived counterfactual evidence не выдаются за реальные наблюдения;
+- frozen forecasts сохраняются до поступления будущих observations;
+- discrepancy классифицируется до state/parameter/observation/structure update;
+- все обновления версионируются и проходят governance;
+- EXP-136-01–30 запланированы, не выполнены; runtime implementation и реальная causal validation не заявляются;
+- AL-136 не предоставляет разрешения на физические вмешательства и не доказывает сознание, субъектность, понимание или достижение AGI.
+
+**Научные основания и полный протокол:** [29_AL136_MULTILEVEL_CAUSAL_WORLD_MODEL_AND_COUNTERFACTUAL_STATE_PREDICTION.md](../experiments/29_AL136_MULTILEVEL_CAUSAL_WORLD_MODEL_AND_COUNTERFACTUAL_STATE_PREDICTION.md).
+
+**Зрелость:** L1 specification; 144 процедурных этапа, 46 инвариантов, 30 запланированных экспериментов. Runtime-компоненты предложены, но не реализованы/не проверены.
