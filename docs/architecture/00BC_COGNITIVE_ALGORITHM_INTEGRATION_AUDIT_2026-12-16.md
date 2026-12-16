@@ -256,7 +256,7 @@ Fixture считается пройденной только если:
 - CI: C++ build и CTest добавлены в `.github/workflows/validate.yml`;
 - отчёт: [20_AL129_EXECUTABLE_VERTICAL_SLICE_2026-12-16.md](../experiments/20_AL129_EXECUTABLE_VERTICAL_SLICE_2026-12-16.md).
 
-**Локально выполнено:** GCC 14.2.0 и CMake 3.31.6; собраны существующий runtime target и fixture; CTest 1/1 прошёл; внутренние проверки 9/9 прошли. Синтетический параметр (b=0.5,N\cdot s/m) оценён как 0.5; holdout MAE baseline 0.218750 m/s, candidate 0.000000 m/s; при PENDING active model не изменена.
+**Локально выполнено:** GCC 14.2.0, Clang 17.0.0 и CMake 3.31.6; собраны существующий runtime target и fixture; CTest 1/1 прошёл; внутренние проверки 9/9 прошли; Clang AddressSanitizer и UndefinedBehaviorSanitizer не выдали диагностик. Синтетический параметр (b=0.5,N\cdot s/m) оценён как 0.5; holdout MAE baseline 0.218750 m/s, candidate 0.000000 m/s; при PENDING active model не изменена.
 
 **Это закрывает только узкую часть P2:** существует исполняемая fixture с contract/leakage/governance checks. Полный vertical slice из раздела 6 ещё не завершён: нет интеграции с production runtime, машинно-проверяемых общих контрактов, полного provenance DAG, durable replay, uncertainty propagation, независимых реальных наблюдений и отдельного процесса человеческой авторизации. GitHub Actions после последнего изменения должен быть проверен по фактическому workflow run.
 
