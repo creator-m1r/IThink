@@ -1054,3 +1054,36 @@ All recipes 97–100 remain L1; EXP-97–100 are planned, not executed. Runtime 
 - AL-124 не доказывает сознание, понимание или достижение AGI.
 
 **Статус:** спецификация L1; EXP-124-01–24 запланированы и не выполнены; runtime-реализация, независимая валидация, автоматическое обучение базовой модели и допуск навыков не заявляются.
+
+---
+
+## 41. Runtime: аудит функциональной достаточности модели мира (AL-125)
+
+**WorldModelSufficiencyAuditor** оценивает claims о конкретной версии модели мира из AL-108. Он не хранит вторую копию состояния и не обучает/переписывает модель. Его задача — раздельно проверить функциональные обязательства prediction, control, intervention и идентифицируемости представления; локализовать state/action/transition bottlenecks; сформировать ClaimEnvelope, ModelDebt и предложение о capability certificate.
+
+**Поток:**
+
+`WorldModelVersion(AL-108) → Consumer/Claim Registry → State Representation Audit → Action Mapping Audit → Transition/Observation Contract Audit → Prediction Tests → Control Tests → Intervention Tests(AL-123) → Identifiability Audit → Transfer/Robustness → Claim-Specific Status → Evidence Bundle → Independent Governance → Certificate Proposal → Monitoring/Revalidation`
+
+**Входные контракты:** AL-108 — версия мира/состояния/переходов; AL-11 — prediction-error cycle; AL-85/86 — прогноз и диагностика; AL-115 — сценарии и горизонты; AL-116 — новизна/расширение модели; AL-118 — типизированные отношения/ограничения; AL-123 — причинный estimand; AL-124 — навык/потребитель; AL-37, AL-43–49, AL-54–58, AL-62–68, AL-84–88, AL-93–96, AL-103–107, AL-111–112.
+
+**Обязательные записи:** WorldModelVersionRef; ModelConsumerRegistry; FunctionalClaimSet; StateRepresentationContract; ActionRepresentationContract; TransitionModelContract; ObservationModelContract; PredictionSufficiencyReport; ControlSufficiencyReport; InterventionSufficiencyReport; IdentifiabilityAndResolutionReport; StateAliasingLedger; ActionAliasingLedger; TransitionFailureLedger; ConstraintViolationReport; RolloutStabilityReport; UncertaintyCalibrationReport; ModelExploitationReport; ResourceAndLatencyReport; DomainShiftAndTransferReport; ModelDebtRegistry; ClaimEnvelope; EvidenceBundle; CapabilityCertificateProposal; RevalidationImpactRecord.
+
+**Контракты:**
+- AL-108 остаётся единственным владельцем рабочей версионируемой модели состояния мира; AL-125 хранит ссылки, claims и evidence, а не дублирует world state;
+- неопределённое «понимание мира» компилируется в отдельные проверяемые claims либо получает UNSPECIFIED;
+- prediction, control, intervention и identifiability имеют отдельные критерии и статусы;
+- state, action, transition и observation проверяются по отдельности и на интерфейсах между ними;
+- state/action aliasing и потеря decision-relevant переменных фиксируются явно;
+- action text/latent code не считается исполнимым вмешательством без проверенного mapping;
+- одношаговая точность не заменяет многошаговый rollout; multimodality и неопределённость не скрываются усреднением;
+- control claim требует policy/action class, utility, constraints, baseline и сравнения imagined vs realized outcome;
+- intervention claim требует AL-123, операционализированного вмешательства и identification assumptions;
+- NOT_IDENTIFIED, OUT_OF_SUPPORT, NOT_TESTED и INCONCLUSIVE — допустимые исходы;
+- holdout закрыт для настройки; все отрицательные тесты и контрпримеры сохраняются;
+- capability certificate ограничен конкретной WorldModelVersion, consumer и ClaimEnvelope;
+- генератор/обучатель модели не утверждает собственный certificate; независимый governance обязателен;
+- изменение версии модели, сенсора, action mapping, среды или consumer требует impact analysis и revalidation;
+- AL-125 не доказывает сознание, понимание или достижение AGI.
+
+**Статус:** спецификация L1; EXP-125-01–24 запланированы и не выполнены; runtime-реализация, независимая валидация и capability certificate не заявляются.
