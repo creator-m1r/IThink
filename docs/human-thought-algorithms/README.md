@@ -145,3 +145,9 @@
 
 Наука: [sources/04](../sources/04_BRAIN_SCIENCE_ANCHORS_FOR_ALGORITHMS.md) · [ключевые научные источники](../sources/01_KEY_SCIENTIFIC_SOURCES.md)
 
+
+
+## Исполняемые эксперименты, связанные с AL-129
+
+- [20 — AL-129: исполняемый вертикальный срез](../experiments/20_AL129_EXECUTABLE_VERTICAL_SLICE_2026-12-16.md): forecast → residual → parameter candidate → locked holdout → governance.
+- [21 — AL-129: конкурирующие гипотезы и различающие вмешательства](../experiments/21_AL129_COMPETING_HYPOTHESES_AND_DISCRIMINATING_INTERVENTIONS.md): hypothesis set → action selection → observation → residual profile → compatible set / model discrepancy.
