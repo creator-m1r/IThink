@@ -375,3 +375,11 @@ Reference implementation использует univariate Gaussian known-variance
 Отдельно зафиксировано unresolved repository identity collision: найдены два самостоятельных файла с AL-AR04-113 в названии/заголовке и существенно разными размерами/структурой. Они не объединялись и не удалялись; требуется отдельная поэлементная трассировка и решение canonical identity.
 
 Никакой статус зрелости существующих алгоритмов не повышается.
+
+## 17. Результат удалённой проверки AL-176
+
+- Run #1060: https://github.com/creator-m1r/IThink/actions/runs/49824265113 — успешная документационная валидация, CMake configuration, C++ build, CTest 4/4 и upload validation report. В build присутствует al176_online_changepoint; CTest explicitly reports 4/4 Test #4: al176_online_changepoint ... Passed.
+- Run #1066: https://github.com/creator-m1r/IThink/actions/runs/49825022154 — успешная повторная structural validation, C++ configure/build/integration fixture и upload отчёта после обновления runtime map, source catalog и integration audit.
+- Встроенные проверки AL-176: 10/10 подтверждены локальным запуском executable. CTest запускает executable как одну из четырёх тестовых целей.
+- Результат не повышает AL-176 выше reference implementation; независимый cross-language review, randomized statistical campaign, false-alarm calibration, multivariate/robust likelihood и физическая проверка остаются открытыми задачами.
+
