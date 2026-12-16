@@ -7,7 +7,7 @@
 
 [15 Cycle](15_UNIFIED_COGNITIVE_CYCLE.md) · [00BB Runtime](../architecture/00BB_AGI_RUNTIME_MODULE_MAP.md) · [00BA Theory](../architecture/00BA_FUNCTIONAL_UNIFIED_BRAIN_ALGORITHMS.md)
 
-## Рецепты единого мозга (07–56)
+## Рецепты единого мозга (07–57)
 
 | # | Файл | Зерно |
 |---|------|-------|
@@ -52,6 +52,7 @@
 | 55 | [Обнаружение динамической зависимости источников и частичной независимости свидетельств](55_DYNAMIC_SOURCE_DEPENDENCE_AND_PARTIAL_INDEPENDENCE_DISCOVERY.md) | Dynamic source dependence / partial independence / temporal dependency graph / common-cause alternatives |
 
 | 56 | [Прослеживание и распространение неопределённости и ошибок через преобразования информации](56_UNCERTAINTY_AND_ERROR_PROPAGATION_THROUGH_INFORMATION_TRANSFORMATIONS.md) | Uncertainty propagation / correlated inputs / transformation error / information loss / Monte Carlo |
+| 57 | [Обнаружение потерянной информации и проверяемое восстановление исходного представления](57_LOST_INFORMATION_RECONSTRUCTION_AND_RECOVERABILITY.md) | Inverse problems / preimage sets / identifiability / recoverability / set-valued reconstruction |
 
 ## Базовый контур
 
