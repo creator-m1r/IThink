@@ -237,7 +237,12 @@ final class LineageGraph
     {
         $indegree = [];
         foreach ($this->nodes as $id => $_node) {
-            $indegree[$id] = count($this->incoming[$id]);
+            $indegree[$id] = 0;
+            foreach ($this->incoming[$id] as $edge) {
+                if (LineageEdgeType::from($edge['type'])->isProvenanceDependency()) {
+                    $indegree[$id]++;
+                }
+            }
         }
         $queue = [];
         foreach ($indegree as $id => $degree) {
