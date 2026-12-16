@@ -254,3 +254,32 @@ Observed Failure → Immutable Error Episode → Stage/Provenance Attribution �
 Нельзя считать, что все реальные скрытые переменные восстановимы. Нельзя выбирать один граф, если данные допускают несколько эквивалентных структур. Нельзя исполнять эксперимент без полномочий. Нельзя объявлять sequentially valid вывод на основании неподходящей fixed-sample процедуры. UNKNOWN, NOT_IDENTIFIED и NO_SAFE_DISCRIMINATING_TEST являются допустимыми результатами.
 
 Рецепты 89–92 имеют L1. EXP-89–92 не выполнены; runtime-реализация и эффективность не заявляются. Научные якоря: раздел 52 в `docs/sources/04_BRAIN_SCIENCE_ANCHORS_FOR_ALGORITHMS.md`.
+
+
+---
+
+## 17. Сопоставимость измерений, диагностика сдвигов и целевой перенос эффекта (93–96)
+
+Рецепты 93–96 добавляют к единой когнитивной архитектуре специализированный межсредовой аналитический контур. Это не отдельные личности или автономные памяти: все статусы, модели, альтернативы и выводы сохраняются в общей Cognitive Identity и общем Working State.
+
+- **93 Measurement Comparability:** до межсредового сравнения проверяет construct definitions, indicators, measurement models, calibration, missingness, partial invariance и допустимые сравнения. Отказ от инвариантности может быть содержательно важным результатом.
+- **94 Shift Diagnosis:** различает distribution, conditional, measurement, selection, policy, temporal и candidate mechanism shifts. Различает наблюдаемый сдвиг и причинное объяснение его возникновения; сохраняет mixed/unknown.
+- **95 Heterogeneous Effect Validation:** оценивает prespecified effect modifiers и conditional/subgroup effects; учитывает estimand, scale, multiplicity, shrinkage, power, model sensitivity и независимую репликацию.
+- **96 Target Effect Transport:** оценивает причинный эффект в заданной target population через selection diagram, sufficient adjustment set, positivity/overlap, standardization/weighting/doubly robust methods и sensitivity.
+
+Поток:
+`Source/Target Definition → 93 Measurement Gate → 94 Shift Localization → 46 Mechanism Validity / 87 Identification → 95 Heterogeneity Evidence → 96 Target Estimand → Independent Validation → Governed Decision`.
+
+Разграничение:
+- 46 проверяет устойчивость/переносимость причинного механизма; 96 оценивает конкретный target-population estimand при явных assumptions.
+- 45 разлагает причинные вклады и посредничество; 95 оценивает надёжность неоднородности эффекта.
+- 48 анализирует temporal regime transitions; 94 диагностирует source-target shift с учётом времени.
+- 43 исследует latent structures; 93 проверяет measurement model для конкретного сравнения.
+- 41 задаёт validity envelope; 94 локализует выход за него.
+- 87 проверяет counterfactual identification; 96 не обходит его gate.
+
+Нельзя считать одинаковые названия переменных доказательством одинакового конструкта; отсутствие значимости — доказательством measurement equivalence; marginal shift — доказательством mechanism change; subgroup p-values — доказательством различия эффектов; target similarity — доказательством transportability. Нельзя скрывать lack of overlap, extreme weights, unmeasured effect modification или estimator sensitivity.
+
+Допустимые результаты: COMPARABLE_WITHIN_TESTED_SCOPE, PARTIALLY_COMPARABLE, MIXED_SHIFT, NOT_IDENTIFIED, INSUFFICIENT_POWER, NO_OVERLAP, PARTIALLY_IDENTIFIED и NOT_TRANSPORTABLE_WITH_AVAILABLE_DATA.
+
+Рецепты 93–96 имеют L1. EXP-93–96 не выполнены; runtime-реализация и эффективность не заявляются. Научные якоря — раздел 53 в `docs/sources/04_BRAIN_SCIENCE_ANCHORS_FOR_ALGORITHMS.md`.
