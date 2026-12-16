@@ -123,6 +123,7 @@
 | 125 | [Проверка функциональной достаточности модели мира: состояние, действие и переход](125_WORLD_MODEL_FUNCTIONAL_SUFFICIENCY_AND_STATE_ACTION_TRANSITION_AUDIT.md) | World-model sufficiency / state-action-transition contracts / prediction-control-intervention / identifiability |
 | 126 | [Пространственно-временное представление мира: геометрия, движение и непрерывность](126_SPATIOTEMPORAL_WORLD_REPRESENTATION_GEOMETRY_MOTION_AND_CONTINUITY.md) | Spatiotemporal representation / coordinate frames / geometry / topology / trajectories / motion / uncertainty |
 | 127 | [Моделирование и проверка возможностей действия относительно агента, объекта и ситуации](127_AGENT_RELATIVE_AFFORDANCE_MODELING_AND_VALIDATION.md) | Agent-relative affordances / embodiment / action feasibility / contact / safety separation / future option preservation |
+| 128 | [Прогнозирование последствий действий и переходов состояния мира](128_ACTION_CONSEQUENCE_PREDICTION_AND_WORLD_STATE_TRANSITIONS.md) | Action-conditioned state transitions / dynamics / causal effects / counterfactual branches / uncertainty / outcome verification |
 
 ## Базовый контур
 
