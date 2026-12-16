@@ -602,3 +602,29 @@
 - 88 вводит управляемый процесс ревизии модели, независимый holdout, shadow evaluation, regression, approval и rollback.
 
 Эмпирические результаты источников не доказывают универсальную причинную архитектуру или AGI. Forecast Record, Residual Profile, Applicability Envelope и Model Revision Proposal — инженерные конструкции IThink. EXP-85–88 не выполнялись.
+
+
+## 52. Скрытые причинные факторы, эквивалентность структур, дизайн различающих экспериментов и последовательный вывод
+
+Рецепты: 89–92.
+
+- Huber, M. (2024). *An introduction to causal discovery*. Swiss Journal of Economics and Statistics 160, 14. https://doi.org/10.1186/s41937-024-00131-4. Обзор causal discovery, предпосылок, наблюдательных и интервенционных данных. Поддерживает необходимость явно задавать модельные предпосылки, но не гарантирует универсальное восстановление причинной структуры.
+- Ng, I. et al. (2024). *Score-Based Causal Discovery of Latent Variable Causal Models*. ICML 2024, PMLR 235, 37531–37552. https://proceedings.mlr.press/v235/ng24a.html. Предлагает score-based методы для латентных причинных моделей с теоретическими гарантиями в условиях авторской постановки.
+- Varici, B. et al. (2025). *Score-based Causal Representation Learning: Linear and General Transformations*. JMLR 26(112), 1–90. https://jmlr.org/beta/papers/v26/24-0194.html. Анализирует идентифицируемость и achievability при заданных классах преобразований и интервенций.
+- Bing, S. et al. (2024). *Identifying Linearly-Mixed Causal Representations from Multi-Node Interventions*. PMLR 236, 843–867. https://proceedings.mlr.press/v236/bing24a.html. Показывает роль coverage/diversity вмешательств в конкретной модели латентного причинного представления.
+- Carey, R., Ansanelli, M. M., Wolfe, E. & Evans, R. J. (2026). *Distinguishability of causal structures under latent confounding and selection*. Journal of Causal Inference 14(1), 20250067. https://doi.org/10.1515/jci-2025-0067. Формализует случаи, когда структуры с latent confounding и selection остаются неразличимыми даже при произвольных вмешательствах на наблюдаемых переменных.
+- Elahi, M. Q. et al. (2024). *Adaptive Online Experimental Design for Causal Discovery*. ICML 2024, PMLR 235, 12385–12408. https://proceedings.mlr.press/v235/elahi24a.html. Последовательный выбор вмешательств по истории наблюдений и stopping condition в заданной модели.
+- Wang, Y. et al. (2025). *Bayesian Active Learning for Bivariate Causal Discovery*. ICML 2025, PMLR 267, 63734–63754. https://proceedings.mlr.press/v267/wang25bp.html. Формулирует выбор вмешательства как проверку конкурирующих гипотез о причинном направлении.
+- Akbari, S., Etesami, J. & Kiyavash, N. (2025). *Optimal Experiment Design for Causal Effect Identification*. JMLR 26(28), 1–56. https://www.jmlr.org/beta/papers/v26/22-1516.html. Исследует стоимость выбора набора вмешательств для идентификации эффекта; задача вычислительно сложна.
+- Ailer, E. et al. (2024). *Targeted Sequential Indirect Experiment Design*. NeurIPS 2024. https://proceedings.neurips.cc/paper_files/paper/2024/hash/dcc337bb2a4d25afefd9ab800721debb-Abstract.html. Последовательный дизайн косвенных экспериментов при конфаундинге и частичной идентифицируемости.
+- Cook, T., Mishler, A. & Ramdas, A. (2024). *Semiparametric Efficient Inference in Adaptive Experiments*. CLeaR 2024, PMLR 236, 1033–1064. https://proceedings.mlr.press/v236/cook24a.html. Разрабатывает inference и confidence sequences для адаптивных экспериментов с time-uniform error control.
+- Cheng, C. & Huan, X. (2025; preprint). *Optimal stopping for sequential Bayesian experimental design*. arXiv:2509.21734. https://arxiv.org/abs/2509.21734. Рассматривает совместный выбор следующего измерения и остановки; предварительная работа, результаты зависят от постановки.
+- Ribeiro, A. H. & Heider, D. (2025; preprint). *dcFCI: Robust Causal Discovery Under Latent Confounding, Unfaithfulness, and Mixed Data*. arXiv:2505.06542. https://arxiv.org/abs/2505.06542. Предварительное исследование; сохранять статус preprint.
+
+**Перенос в IThink:**
+- 89 использует residual structure как сигнал поиска пропущенного фактора, но сначала проверяет измерительные артефакты, модельную спецификацию, режимы, селекцию и зависимость источников;
+- 90 сохраняет equivalence classes, partial orientation и assumption sensitivity вместо произвольного выбора единственного графа;
+- 91 выбирает различающее наблюдение/измерение/вмешательство по Target Query, ожидаемой различимости, стоимости и hard safety/authority gates;
+- 92 связывает adaptive design с подходящей sequential inference method, корректными repeated looks и отдельными причинами остановки.
+
+**Научная граница:** результаты идентифицируемости действуют только при предпосылках конкретных моделей и интервенционных дизайнов. Наличие residual не доказывает скрытую переменную; неразличимость может сохраняться даже после доступных вмешательств; рост выборки не устраняет структурную неидентифицируемость; статистический stopping rule не превращает вывод в универсальную причинную истину. Документы 89–92 — инженерные процедурные конструкции IThink, не валидированные целиком научными публикациями. EXP-89–92 не выполнялись.
