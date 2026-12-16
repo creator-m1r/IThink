@@ -80,6 +80,10 @@
 | 82 | [Извлечение проверяемого урока из серии эпизодов ошибок](82_VERIFIED_LESSON_EXTRACTION_FROM_ERROR_EPISODES.md) | Lesson candidate / dependence audit / counterexamples |
 | 83 | [Извлечение релевантного опыта ошибок и сопоставление случаев](83_PRIOR_ERROR_EXPERIENCE_RETRIEVAL_AND_CASE_MATCHING.md) | Case retrieval / mechanism match / anti-anchoring |
 | 84 | [Проверка границ обобщения урока и защита от регрессии](84_LESSON_GENERALIZATION_BOUNDARY_AND_REGRESSION_GUARD.md) | Applicability envelope / negative transfer / regression |
+| 85 | [Предварительная фиксация прогноза последствий действия и калибровка по горизонтам](85_ACTION_CONSEQUENCE_FORECAST_AND_HORIZON_CALIBRATION.md) | Forecast ledger / outcome matching / horizon calibration |
+| 86 | [Разложение ошибки прогноза последствий и диагностика причин расхождения](86_CAUSAL_PREDICTION_ERROR_DECOMPOSITION_AND_DIAGNOSIS.md) | Residual decomposition / scenario deviation / competing causes |
+| 87 | [Оценка контрфактической модели и контроль идентифицируемости](87_COUNTERFACTUAL_MODEL_EVALUATION_AND_IDENTIFIABILITY_GATES.md) | Estimand / positivity / exchangeability / sensitivity |
+| 88 | [Ревизия причинной модели мира и контролируемый допуск изменений](88_CAUSAL_WORLD_MODEL_REVISION_AND_GOVERNED_ADMISSION.md) | Model delta / shadow evaluation / admission / rollback |
 
 ## Базовый контур
 
