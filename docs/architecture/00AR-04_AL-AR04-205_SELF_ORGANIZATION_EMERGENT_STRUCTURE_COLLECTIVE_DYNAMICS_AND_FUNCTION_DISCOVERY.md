@@ -1,4 +1,6 @@
 # AL-AR04-205 — Самоорганизация, эмерджентные структуры, коллективная динамика и обнаружение новых функций
+**Версия:** 1.0  
+**Статус:** L1 — архитектурно-алгоритмическая спецификация. Реализация, benchmark и независимая валидация не заявляются.  
 
 **Идентификатор:** AL-AR04-205  
 **Область:** Complex Systems / Self-Organization / Emergent Dynamics / Collective Behavior / Pattern Formation / Functional Emergence  
