@@ -20,6 +20,15 @@ jobs:
         # Report: docs/experiments/14_AUTOMATED_STRUCTURAL_VALIDATION.md
         run: python3 tools/validate.py
 
+      - name: Configure C++ runtime and AL-129 vertical slice
+        run: cmake -S cpp -B "$RUNNER_TEMP/ithink-cpp-build" -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build C++ targets
+        run: cmake --build "$RUNNER_TEMP/ithink-cpp-build" --parallel
+
+      - name: Run C++ integration fixture
+        run: ctest --test-dir "$RUNNER_TEMP/ithink-cpp-build" --output-on-failure
+
       - name: Upload machine-readable report
         if: always()
         run: python3 tools/validate.py --json > validation-report.json || true
