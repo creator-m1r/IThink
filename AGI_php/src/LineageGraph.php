@@ -207,11 +207,11 @@ final class LineageGraph
         foreach ($ids as $id) {
             $parent[$id] = $id;
         }
-        $find = static function (string $x) use (&$parent, &$find): string {
-            if ($parent[$x] !== $x) {
-                $parent[$x] = $find($parent[$x]);
+        $find = static function (string $x) use (&$parent): string {
+            while ($parent[$x] !== $x) {
+                $x = $parent[$x];
             }
-            return $parent[$x];
+            return $x;
         };
         $unknownPairs = [];
         $sharedPairs = [];
