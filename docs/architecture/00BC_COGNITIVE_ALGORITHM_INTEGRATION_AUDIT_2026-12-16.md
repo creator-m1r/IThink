@@ -336,3 +336,22 @@ Fixture считается пройденной только если:
 
 Повторно проверены архитектурные границы: AL-032 — decision utility/risk; AL-039 — cost/NetVOI; AL-040 и AL-096 — active experiment and safety/authorization; AL-123 — robustness to model misspecification; AL-130 — structured discrepancy diagnosis. Новая fixture не изменяет полномочия этих владельцев и не включает cost/risk в непрозрачный scalar score.
 
+
+## 16. Дополнение 2026-12-16: affine REIG over KL ambiguity set
+
+После EXP-129-HD-05 добавлена реализация EXP-129-HD-06 в том же C++ target cpp/experiments/al129_information_design. Источник формализма — Go & Isaac (2022), PMLR 180, 728–737. Полный протокол: [58_AL129_ROBUST_EXPECTED_INFORMATION_GAIN_KL_AMBIGUITY_SET.md](../experiments/58_AL129_ROBUST_EXPECTED_INFORMATION_GAIN_KL_AMBIGUITY_SET.md).
+
+Реализовано:
+- conditional KL information terms Z_i(a);
+- проверка равенства reference EIG и суммы p_i Z_i;
+- KL ambiguity set around reference prior;
+- affine-relaxation REIG через экспоненциально наклонённый adversarial prior;
+- dual-temperature bisection;
+- нулевой радиус, interior active-KL regime и minimum-information boundary;
+- проверка нормировки q, абсолютной непрерывности q относительно p и фактического KL-радиуса.
+
+При sigma=0.5 m/s и epsilon=0.05 nats: affine REIG(A)=0.215491905; affine REIG(B)=0.141204417 nats. Это не exact true worst-case EIG и не uncertainty over likelihood. C++ executable содержит 18 внутренних проверок; исходные 10 EXP-129-HD-04/05 сохранены, добавлены 8 REIG checks.
+
+**История CI:** run #1050 прошёл configure/build, но C++ integration fixture выявила ошибку инициализации worst-case prior в epsilon=0 ветви. Ошибка исправлена индексным заполнением и assertion размера в следующем commit. Исправленный run #1051 завершился success на всех шагах, включая C++ integration fixture и upload report: https://github.com/creator-m1r/IThink/actions/runs/49821325830.
+
+Архитектурные границы сохранены: AL-123 владеет robustness to model misspecification; AL-032/039/040/096 — decision utility, cost, risk, active experiment selection and safety/authorization; AL-130 — structured discrepancy diagnosis. Новый REIG не заменяет их контракты.
