@@ -1653,3 +1653,43 @@ All recipes 97–100 remain L1; EXP-97–100 are planned, not executed. Runtime 
 **Научные основания и полный протокол:** [30_AL137_SPATIOTEMPORAL_WORLD_MODEL_TOPOLOGY_GEOMETRY_MOTION.md](../experiments/30_AL137_SPATIOTEMPORAL_WORLD_MODEL_TOPOLOGY_GEOMETRY_MOTION.md).
 
 **Зрелость:** L1 specification; 148 процедурных этапов, 48 инвариантов, 30 запланированных экспериментов. Runtime-компоненты предложены, но не реализованы/не проверены.
+
+
+
+---
+
+## 57. AL-138: модель наблюдателя, перспективы познания и управление получением свидетельств
+
+**ObserverPerspectiveAndEpistemicManager** формализует связь между внешним состоянием мира, наблюдателем, перспективой, каналом измерения, исходным observation, интерпретацией, evidence, claim и belief state. Включает диагностику зависимости источников, разрешение конфликтов перспектив и активный выбор следующего наблюдения под заданную эпистемическую задачу.
+
+**Поток:**
+
+`Epistemic Task → Observer/Capability Registry → Perspective Definition → Authorized Observation → Raw Integrity/Quality → Typed Interpretation → Evidence/Lineage → Multi-Perspective Alignment → Dependency/Conflict Analysis → Belief State → Epistemic Gap → Observation Candidate Evaluation → Permission/Safety Gate → New Evidence → Belief Revision → Audit/Governance`
+
+**Предлагаемые компоненты:** `ObserverRegistry`; `ObserverIdentityResolver`; `ObserverCapabilityRegistry`; `ObserverAuthorityPolicy`; `PerspectiveRegistry`; `ObservationChannelRegistry`; `ObservationRecordStore`; `RawObservationIntegrityChecker`; `ObservationQualityAuditor`; `ObservationStatusMachine`; `ObservationModelRegistry`; `MeasurementUncertaintyClassifier`; `EvidenceRegistry`; `EvidenceLineageBuilder`; `EvidenceIndependenceAnalyzer`; `SourceDependencyGraph`; `ClaimRegistry`; `EpistemicLedger`; `BeliefStateManager`; `BeliefUpdateAuditor`; `PerspectiveAlignmentEngine`; `PerspectiveConflictDetector`; `TemporalPerspectiveResolver`; `SpatialPerspectiveResolver`; `MultiObserverFusionEngine`; `EpistemicGapDetector`; `HypothesisDiscriminationPlanner`; `ObservationCandidateGenerator`; `ObservationUtilityEvaluator`; `InformationGainEstimator`; `ActiveObservationPlanner`; `ObservationPermissionGate`; `ObservationSafetyGate`; `ObservationRequestManager`; `ObservationStoppingController`; `AbstentionReasoner`; `EpistemicCalibrationMonitor`; `ObservationAuditReporter`; `EpistemicGovernanceAdapter`.
+
+**Обязательные контракты:**
+- единая Cognitive Identity и общий versioned knowledge/evidence store сохраняются;
+- Observer identity отделена от observed entity identity; capability не гарантирует качество конкретного измерения;
+- world model не отождествляется с внешним миром; observation отделено от interpretation;
+- raw observation и immutable provenance сохраняются; derived values имеют lineage;
+- evidence не считается автоматически истинным; claim имеет scope, time and validity domain;
+- unknown не приравнивается к false; missing observation не доказывает absence;
+- perspective включает frame, time window, modality, field of view, access and constraints;
+- event/acquisition/receive/processing times разделены; calibration, sensor state and units явны;
+- measurement, model, aleatoric, epistemic and interpretation uncertainty не смешиваются без обоснования;
+- confidence score не считается calibrated probability без проверки;
+- shared upstream sources and repackaged data не считаются независимыми подтверждениями;
+- fusion сохраняет per-source contribution, dependency graph and lineage;
+- perspective conflicts проверяются на identity, time, frame, calibration, occlusion and semantics; premature averaging запрещено;
+- belief update assumptions and method версионируются; альтернативы и unresolved claims сохраняются;
+- active observation привязан к explicit epistemic gap; information gain не является единственным критерием;
+- utility учитывает task relevance, cost, latency, risk, independence and permission;
+- observation request не равен выполненному измерению; внешнее sensing требует authorization/safety gate;
+- abstention/no_safe_observation допустимы и сохраняют причину;
+- EXP-138-01–32 запланированы, не выполнены; runtime implementation и экспериментальная валидация не заявляются;
+- Observer — операционное понятие и не предполагает субъективного опыта; AL-138 не доказывает сознание или AGI.
+
+**Научные основания и полный протокол:** [31_AL138_OBSERVER_PERSPECTIVE_EPISTEMIC_MODEL_AND_ACTIVE_OBSERVATION.md](../experiments/31_AL138_OBSERVER_PERSPECTIVE_EPISTEMIC_MODEL_AND_ACTIVE_OBSERVATION.md).
+
+**Зрелость:** L1 specification; 168 процедурных этапов, 50 инвариантов, 32 запланированных эксперимента. Runtime-компоненты предложены, но не реализованы/не проверены.
