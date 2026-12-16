@@ -917,3 +917,37 @@ All recipes 97–100 remain L1; EXP-97–100 are planned, not executed. Runtime 
 - глубина метауровня ограничена задачей и бюджетом; следующий уровень требует отдельной задачи и governance.
 
 **Статус:** спецификация L1; EXP-120-01–24 запланированы и не выполнены; runtime-реализация, независимая валидация и автономное изменение объектных правил не заявляются.
+
+---
+
+## 37. Runtime: обнаружение и проверка новых представлений (AL-121)
+
+**RepresentationDiscoveryManager** исследует границы выразительности текущей схемы задачи, строит конкурирующие варианты представления и формирует проверяемое предложение о версионированном переходе. Он не принимает новую онтологию автоматически и не заменяет AL-43, AL-58, AL-71, AL-93 или AL-120.
+
+**Поток:**
+
+\`RepresentationDiscoveryTask + SchemaSnapshot + Evidence/Residuals → ExpressivityGapAudit → AlternativeGapExplanations → CandidateRepresentationGeneration → TypedSchema/SemanticCommitments → Explicit S0↔S1 Mappings + ResidualObjects → Novelty/Equivalence/Identifiability Audit → Preregistered Predictions → Independent/Transfer/Regression Tests → ApplicabilityEnvelope → Governance → Shadow Deployment → Versioned Representation Regime + Rollback Manifest\`.
+
+**Входные контракты:** AL-26/36/39/81 — события и диагностика расхождений; AL-40/91 — различающие наблюдения; AL-41/84 — границы применимости; AL-42/88 — контролируемая ревизия; AL-43/89/90 — скрытые структуры и эквивалентные модели; AL-54–58 — качество свидетельств, provenance, неопределённость, восстановимость и достаточность; AL-68/92 — эксперимент и последовательная проверка; AL-71/98/116 — понятия, категории и новизна; AL-72 — отдельный синтез исполняемых преобразователей; AL-75/111 — lineage и process trace; AL-93 — сопоставимость измерений; AL-103/118 — конфликты, типы и доказательные трассы; AL-119 — индукция правил в допущенной схеме; AL-120 — анализ истории преобразований как метауровень.
+
+**Обязательные записи:** RepresentationDiscoveryTask; RepresentationSchemaSnapshot; RepresentationInstanceSnapshot; ExpressivityGapRecord; RepresentationDebtLedger; AlternativeGapExplanationSet; CandidateGenerationManifest; RepresentationCandidate; SchemaSpecification; SemanticCommitmentSet; OperationalizationRecord; RepresentationMapping; ResidualObjectRegistry; EquivalenceAndIdentifiabilityReport; CandidatePredictionLedger; SplitManifest; ValidationAndCounterexampleReport; ApplicabilityEnvelope; RegressionReport; RepresentationRevisionProposal; GovernanceRecord; VersionLineage; RollbackManifest; ProcessTrace.
+
+**Контракты:**
+- expressivity gap подтверждается конкретными примерами и альтернативными объяснениями; ошибка данных/измерения/кода не лечится сменой схемы;
+- расширение схемы, семантическая ревизия и простая перекодировка — разные типы изменений;
+- новая схема имеет SchemaID/VersionID, типы, сигнатуры, единицы, scope, operationalization и явные semantic commitments;
+- все отображения S0→S1 и S1→S0 явные; частичность и потери информации фиксируются;
+- остаточные объекты не маскируются искусственным заполнением старой схемы;
+- изоморфные/обратимые перекодировки не объявляются новой онтологией;
+- несколько неразличимых представлений сохраняются как класс эквивалентности;
+- holdout закрыт до генерации/выбора кандидата; новые следствия регистрируются заранее;
+- качество прогноза, объяснение, сложность, стоимость, перенос, устойчивость и регрессия оцениваются раздельно;
+- причинная интерпретация проходит отдельные gates AL-37/87–95; латентная координата не объявляется физической переменной без операционализации;
+- область применимости обязательна; за её пределами UNKNOWN/OUT_OF_SCOPE/ABSTAIN;
+- прежние задачи проходят regression; зависимые знания маркируются VALID/NEEDS_REVALIDATION/STALE/INVALIDATED;
+- schema revision не переписывает исходные данные и старые версии; rollback обязателен;
+- допуск в канонический реестр требует независимого review, governance и shadow deployment;
+- AL-121 не доказывает субъективное понимание, сознание или достижение AGI.
+
+**Статус:** спецификация L1; EXP-121-01–24 запланированы и не выполнены; runtime-реализация, независимая валидация и автоматический допуск новых схем не заявляются.
+
