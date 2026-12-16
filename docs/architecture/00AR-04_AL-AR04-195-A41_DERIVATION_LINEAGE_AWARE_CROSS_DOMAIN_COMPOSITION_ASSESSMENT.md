@@ -480,7 +480,7 @@ AL-030 defines both lineage/provenance relations and evidentiary associations. T
 
 **Provenance/dependency relations** include derived_from, extracted_from, observed_by, measured_by, transformed_by, copied_from, calibrated_by, composed_with, constrained_by, evaluated_on, uses_model, uses_theory, and explicit input/output transformation edges. They participate in causal/dependency ancestry and in the ancestry fingerprint.
 
-**Evidence associations** include supports, contradicts, qualifies, verified_by, cites, supersedes, reported_in and used_in_decision. They remain preserved in the full graph snapshot but do not become derivation ancestors by default.
+**Evidence associations** include supports, contradicts, qualifies, verified_by, cites, supersedes, reported_in and used_in_decision. They remain preserved in the full graph snapshot but do not become derivation ancestors by default. A symmetric shares_data_with relation is a separate dependency association: it directly groups related datasets/evidence for dependence analysis, but it is not directed ancestry and does not participate in DAG cycle detection.
 
 This distinction has three consequences:
 
@@ -494,6 +494,6 @@ Unknown relation types are rejected rather than silently coerced. Unknown or abs
 
 The current PHP implementation is a partial L2 runtime slice. It includes typed node/relation vocabulary projection, causal-dependency edge classification, common-ancestor analysis, cycle checks on dependency edges, canonical graph snapshots and topology-sensitive ancestry fingerprints. It does not yet implement the complete AL-030 ProvenanceBundle import, identity/signature validation, trust evaluation, access control, retention, SQL persistence, or full AL-195-A41 assessment.
 
-The 27 deterministic regression fixtures are software tests only. They are not the EXP-75 benchmark and are not empirical evidence for cross-domain independence.
+The 29 deterministic regression fixtures are software tests only. They are not the EXP-75 benchmark and are not empirical evidence for cross-domain independence.
 
 
