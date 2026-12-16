@@ -2148,3 +2148,35 @@ All recipes 97–100 remain L1; EXP-97–100 are planned, not executed. Runtime 
 **Научная основа и полный протокол:** [44_AL151_EXPERIENCE_BASED_KNOWLEDGE_REVISION_AND_CONTINUAL_VERIFICATION.md](../experiments/44_AL151_EXPERIENCE_BASED_KNOWLEDGE_REVISION_AND_CONTINUAL_VERIFICATION.md).
 
 **Зрелость:** L1 specification; 260 процедурных шагов, 80 инвариантов, 50 запланированных экспериментов.
+
+
+---
+
+## 71. AL-152: иерархическая семантическая память и контекстная интеграция знаний
+
+**HierarchicalSemanticMemoryAndContextualKnowledgeIntegration** организует сущности, понятия, классы, экземпляры, свойства, значения, отношения, события и процессы в типизированной версионируемой структуре. Контекст, время, происхождение и доказательства являются частью семантики, а не необязательными метаданными.
+
+**Поток:** `Source → Immutable Evidence → Claim Segmentation → Typed Nodes/Relations → Contextual Sense Resolution → Entity Candidate Alignment → Hierarchy/Temporal Validation → Conflict Registry → Typed Graph Reasoning → Evidence Path → Contextual Retrieval/Unknown → Versioned Knowledge Candidate → Regression/Admission → Snapshot/Rollback`.
+
+**80 предлагаемых компонентов:** `SemanticMemoryKernel`, `KnowledgeNodeRegistry`, `KnowledgeEdgeRegistry`, `TypedNodeSchema`, `TypedRelationSchema`, `ConceptIdentityRegistry`, `EntityCandidateRegistry`, `EntityResolutionEngine`, `EntityMatchEvidenceStore`, `EntityMergeQuarantine`, `EntitySplitManager`, `AliasRegistry`, `ContextRegistry`, `ContextScopeResolver`, `SenseInventory`, `PolysemyResolver`, `DomainOntologyRegistry`, `OntologyVersionStore`, `SchemaAlignmentEngine`, `SchemaMappingRegistry`, `ClassHierarchyManager`, `InstanceTypeValidator`, `SubclassReasoner`, `PartWholeRelationManager`, `MereologyValidator`, `PropertyDefinitionRegistry`, `PropertyValueStore`, `MeasurementSemanticsAdapter`, `UnitDimensionValidator`, `StateTransitionRegistry`, `EventModelRegistry`, `ProcessModelRegistry`, `TemporalFactStore`, `ValidTimeResolver`, `TransactionTimeResolver`, `SpatialContextAdapter`, `SituationContextResolver`, `RelationDomainRangeValidator`, `RelationInverseRegistry`, `RelationCompositionEngine`, `SemanticRoleRegistry`, `ProvenanceGraph`, `EvidenceIndependenceAnalyzer`, `SourceVersionRegistry`, `TrustAssessmentLedger`, `ContradictionRegistry`, `InconsistencyClassifier`, `ContextualConflictResolver`, `OpenWorldUnknownManager`, `NegativeAssertionRegistry`, `SemanticQueryParser`, `ContextualRetrievalEngine`, `TypedGraphTraversal`, `PathConstraintEvaluator`, `EvidencePathBuilder`, `SemanticCandidateRanker`, `AmbiguityDisclosureController`, `UnknownAnswerGate`, `InferenceRuleRegistry`, `TypedInferenceEngine`, `InferenceTraceStore`, `CycleDetectionService`, `RuleApplicabilityChecker`, `CounterexampleMatcher`, `KnowledgeConsolidationPlanner`, `DuplicateAssertionAnalyzer`, `MemoryCompressionAuditor`, `ImmutableEvidenceVault`, `KnowledgeSnapshotManager`, `KnowledgeDiffEngine`, `KnowledgeVersionRegistry`, `KnowledgeAdmissionGate`, `KnowledgeRollbackManager`, `KnowledgeRevocationLedger`, `SemanticAccessController`, `UntrustedSourceSandbox`, `PromptInjectionContentGuard`, `ResourceBudgetController`, `SQLGraphPersistenceAdapter`, `IndexRebuildService`, `TransactionRecoveryManager`, `SemanticBenchmarkRunner`, `GraphIntegrityAuditor`, `ExplanationTraceBuilder`, `ReproducibilityPackageBuilder`.
+
+**Обязательные контракты:**
+- entity ID не равен имени; совпадение строк не доказывает тождество;
+- class/instance, subclass/part-of, property/value, event/process — разные типы;
+- полисемия хранится как отдельные смыслы, связанные с контекстом;
+- временная версия факта не перезаписывает историю;
+- valid time, transaction time, observation time и event time разделены;
+- неизвестное, отсутствующее, нулевое и неприменимое значения различаются;
+- каждое утверждение и вывод имеют provenance; вывод содержит полный доказательный путь;
+- противоречия сохраняются, локализуются и не разрешаются молчаливым выбором;
+- эквивалентность, сходство и отображение схем имеют разные статусы;
+- слияние сущностей обратимо и проверяется на независимых признаках;
+- семантический поиск ограничен контекстом, типами, временем и правами доступа;
+- неподтверждённый результат возвращает unknown или явно помеченную гипотезу;
+- SQL/CPU-only исполнение является допустимым базовым профилем; incomplete не маскируется;
+- 50 экспериментов EXP-152-01–50 запланированы, не выполнены; 260 шагов, 80 инвариантов и 80 компонентов описаны на уровне L1;
+- AL-152 не доказывает AGI или сознание и не активирует изменения знаний самостоятельно.
+
+**Научная основа и полный протокол:** [45_AL152_HIERARCHICAL_SEMANTIC_MEMORY_AND_CONTEXTUAL_KNOWLEDGE_INTEGRATION.md](../experiments/45_AL152_HIERARCHICAL_SEMANTIC_MEMORY_AND_CONTEXTUAL_KNOWLEDGE_INTEGRATION.md).
+
+**Зрелость:** L1 specification; 260 процедурных шагов, 80 инвариантов, 50 запланированных экспериментов.
