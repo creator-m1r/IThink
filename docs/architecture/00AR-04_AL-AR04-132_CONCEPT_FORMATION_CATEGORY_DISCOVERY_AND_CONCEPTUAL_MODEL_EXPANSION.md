@@ -1366,3 +1366,21 @@ The calling task supplies the fallback policy. The gate itself must not invent a
 AL-132 as a whole remains L1 unless implementation evidence establishes a higher level. AL-132-19 and AL-132-20 are L1 proposals. Their procedures, schemas, invariants, error conditions and acceptance scenarios are specified here; no reference implementation, independent oracle run, holdout experiment or performance measurement is claimed.
 
 **No automatic concept admission, active-rule replacement or permanent self-modification is authorized by this addendum.**
+
+
+## A7. Memory retrieval interface added by AL-118-12
+
+AL-132 may provide active concept/category references to AL-118 for category-aware retrieval probe construction. The interface is intentionally one-way at retrieval time:
+
+1. AL-132 exports a versioned concept reference, declared scope, category membership hypotheses, confidence/evidence status and relevant relational descriptors.
+2. AL-118 may use these fields as retrieval query cues, but must label them as category-conditioned query features rather than observations.
+3. AL-118 returns retrieved examples with exact memory provenance, candidate-origin paths, ambiguity and completeness status.
+4. AL-132 may use those retrieved examples as additional candidate evidence for concept review, but retrieval frequency, rank or path multiplicity is not proof of concept validity.
+5. Any revision to a concept must pass AL-132's own counterexample, scope and governance procedures.
+6. AL-118 cannot activate, broaden, narrow or replace an AL-132 concept.
+7. Repeated retrieval of one memory item through multiple probes is one source item, not independent evidence.
+
+**Related implementation specification:** AL-118 Addendum 1, procedure AL118-12.  
+**Related validation design:** `docs/experiments/67_AL118_CATEGORY_AWARE_RETRIEVAL_PROBE_AND_DUAL_PATH_VALIDATION_PLAN.md`.
+
+This interface does not alter AL-132's semantic ownership or AL-118's retrieval-only authority.
