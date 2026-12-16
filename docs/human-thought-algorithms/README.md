@@ -7,7 +7,7 @@
 
 [15 Cycle](15_UNIFIED_COGNITIVE_CYCLE.md) · [00BB Runtime](../architecture/00BB_AGI_RUNTIME_MODULE_MAP.md) · [00BA Theory](../architecture/00BA_FUNCTIONAL_UNIFIED_BRAIN_ALGORITHMS.md)
 
-## Рецепты единого мозга (07–100)
+## Рецепты единого мозга (07–101)
 
 | # | Файл | Зерно |
 |---|------|-------|
@@ -95,7 +95,7 @@
 | 97 | [Многокритериальная модель решения и аудит компромиссов](97_MULTI_CRITERIA_DECISION_MODEL_AND_TRADEOFF_AUDIT.md) | MCDA / Pareto / sensitivity / value tradeoffs |
 | 98 | [Устойчивый выбор при неопределённости распределения и модели](98_DISTRIBUTIONALLY_ROBUST_DECISION_UNDER_MODEL_AMBIGUITY.md) | Distributionally robust optimization / ambiguity sets / regret |
 | 99 | [Поэтапное обязательство, обратимость и ценность сохранения вариантов](99_STAGED_COMMITMENT_REVERSIBILITY_AND_OPTION_VALUE.md) | Real options / irreversible decisions / staged commitment |
-| 100 | [Делегирование решений между ИИ и человеком и обоснованный отказ](100_HUMAN_AI_DECISION_DELEGATION_AND_ABSTENTION.md) | Human-AI collaboration / selective prediction / handoff / reliance |
+| 100 | [Делегирование решений между ИИ и человеком и обоснованный отказ](100_HUMAN_AI_DECISION_DELEGATION_AND_ABSTENTION.md) | Human-AI collaboration / selective prediction / handoff / reliance |\n| 101 | [Обнаружение и проверка незапланированных последствий действий и вмешательств](101_UNPLANNED_CONSEQUENCE_DISCOVERY_AND_VERIFICATION.md) | Unplanned effects / monitoring coverage / causal-status discipline |
 
 ## Базовый контур
 
