@@ -314,3 +314,15 @@ Fixture считается пройденной только если:
 - Runtime map дополнен разделом 48; паспорт AL-129 — разделом 19.
 
 **Статус:** до завершения CI код и отчёт зафиксированы в репозитории, но успешное выполнение нового кода ещё не утверждается. Даже после успешного CI это будет только подтверждение конкретной синтетической fixture. Следующие отдельные задачи: модель структурированного шума, диагностика sensor/action/model faults, генерация новой гипотезы с falsification plan, EIG/EVSI и независимые физические данные.
+
+
+## 14. Дополнение 2026-12-16: EXP-129-HD-04 — критерии выбора следующего эксперимента
+
+После проверок неполного набора гипотез выполнена дополнительная синтетическая fixture для сравнения mean pairwise separation, Expected Information Gain (EIG) и Expected Value of Sample Information (EVSI). Созданы:
+- cpp/experiments/al129_information_design/main.cpp;
+- cpp/experiments/al129_information_design/CMakeLists.txt;
+- [56_AL129_EXPECTED_INFORMATION_GAIN_AND_EVSI_EXPERIMENTAL_DESIGN.md](../experiments/56_AL129_EXPECTED_INFORMATION_GAIN_AND_EVSI_EXPERIMENTAL_DESIGN.md).
+
+Локально: GCC C++20, строгие предупреждения включены, 8/8 проверок прошли. В тестовой постановке EIG и EVSI выбрали разные действия, поскольку EIG оптимизировал ожидаемое уменьшение энтропии, а EVSI — ожидаемую точность классификации при специально объявленной 0–1 полезности.
+
+Это закрывает только узкий синтетический этап сравнения критериев для конечного набора пяти гипотез и фиксированной Gaussian likelihood. Не закрыты empirical noise calibration, utility/cost model для реального решения, risk/safety constraints, независимая реализация, другой compiler/device profile, serialized full trace и физические измерения. Никакой уровень зрелости AL-129/AL-130 не повышается.
