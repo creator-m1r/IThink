@@ -204,7 +204,7 @@ final class Al030EnvelopeProjectionNormalizer
                         'id' => $endpoint['id'],
                         'kind' => LineageNodeKind::OpaqueExternal->value,
                         'version' => $endpoint['version'],
-                        'lineageComplete' => false,
+                        'lineage_complete' => false,
                         'externalId' => $endpoint['externalId'],
                         'externalKind' => $endpoint['externalKind'],
                     ];
