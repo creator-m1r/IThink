@@ -824,7 +824,7 @@ All recipes 97–100 remain L1; EXP-97–100 are planned, not executed. Runtime 
 
 `Entity/Concept/Symbol + Predicate Schema + Evidence → Typed Claim → Signature/Scope/Time Validation → Local Graph Constraints → Rule Registry → Premise Matching → Derived Candidate + Proof Trace → Conflict Detection → Causal/Statistical Guardrails → Independent Query/Counterexample Tests → Governance → Versioned Knowledge Network → Process Trace (111)`.
 
-**Входные контракты:** AL-71 — понятия и абстракции; AL-117 (human-thought-algorithms/117) — Symbol/Sense/Concept grounding; AL-AR04-117 — ассоциативные кандидаты; AL-37/81/94/95 — причинные гипотезы и проверка; AL-34/120 — типы, инварианты и слоты; AL-42/50/74 — ревизии, evidence governance и provenance graph; AL-103 — диагностика противоречий; AL-111 — process trace; AL-121 — композиция навыков (отдельный контракт исполнимых процедур).
+**Входные контракты:** AL-71 — понятия и абстракции; AL-117 (human-thought-algorithms/117) — Symbol/Sense/Concept grounding; AL-AR04-117 — ассоциативные кандидаты; AL-37/81/94/95 — причинные гипотезы и проверка; AL-34/120 — типы, инварианты и слоты; AL-42/50/74 — ревизии, evidence governance и provenance graph; AL-103 — диагностика противоречий; AL-111 — process trace; AL-AR04-121 — композиция навыков (отдельный контракт исполнимых процедур).
 
 **Обязательные записи:** Entity/Concept Registry; Predicate Registry; Claim Store; Evidence Store; Rule Registry; Proof/Derivation Store; Conflict Store; Version Lineage; Query/Test Set; Process Trace.
 
@@ -950,4 +950,37 @@ All recipes 97–100 remain L1; EXP-97–100 are planned, not executed. Runtime 
 - AL-121 не доказывает субъективное понимание, сознание или достижение AGI.
 
 **Статус:** спецификация L1; EXP-121-01–24 запланированы и не выполнены; runtime-реализация, независимая валидация и автоматический допуск новых схем не заявляются.
+
+---
+
+## 38. Runtime: обнаружение и проверка новых операций мышления (AL-122)
+
+**OperatorDiscoveryManager** — изолированный модуль proposal-only. Он исследует operator gaps, проверяет существующие операции и ограниченные композиции, генерирует типизированные кандидаты, формализует их контракты и подготавливает предложение о допуске. Генератор не может утверждать собственный результат.
+
+**Поток:**
+
+\`OperatorDiscoveryCase + CatalogSnapshot + Traces → OperatorGapAudit → ExistingOperator/BoundedCompositionSearch → CandidateGeneration → TypedOperatorContract → Equivalence/NoveltyAudit → PreregisteredTests → Contract/Effect/Termination/Transfer/RegressionValidation → ApplicabilityEnvelope → IndependentReview → Governance → Shadow/IsolatedExecution → VersionedCatalogAdmission + Rollback\`.
+
+**Входные контракты:** AL-15 — цикл; AL-38–43 — гипотезы и структуры; AL-54–58 — provenance/uncertainty/recovery; AL-68/92 — экспериментальная проверка; AL-71/98 — понятия; AL-72 — отдельная реализация; AL-81–84/88–93 — диагностика и перенос; AL-103/118 — типы, конфликты и доказательные трассы; AL-111/112 — process trace; AL-119 — индукция правил; AL-120 — метаобобщение историй построения; AL-121 (human-thought) — схемы данных; AL-AR04-121 — композиция навыков и контрактов.
+
+**Обязательные записи:** OperatorDiscoveryCase; OperatorCatalogSnapshot; OperatorGapRecord; CompositionSearchReport; CandidateGenerationManifest; CandidateOperator; CandidateDerivationTrace; OperatorContract; SemanticDefinition; EffectAndResourceSignature; TestSuiteManifest; SplitManifest; EquivalenceAndNoveltyReport; CounterexampleRegistry; VerificationReport; ApplicabilityEnvelope; RegressionAndTransferReport; AdmissionProposal; GovernanceRecord; OperatorVersionLineage; RollbackRecord; ProcessTrace.
+
+**Контракты:**
+- нужный эффект определён наблюдаемыми постусловиями до генерации;
+- существующие операторы и ограниченные композиции проверяются; bounded search не доказывает невозможность;
+- макрос, специализация, синтаксический сахар и новый примитив классифицируются отдельно;
+- каждый оператор имеет типизированную сигнатуру, предусловия, постусловия, frame condition, effect signature, ошибки и termination condition;
+- UNKNOWN/NULL/conflict не превращаются в фиктивный результат;
+- незаявленные внешние эффекты запрещены; права операции ограничены effect signature;
+- композиция требует семантической совместимости контрактов, а не только совпадения типов/имён;
+- эквивалентность всегда ограничена явно заданной моделью и областью доказательства;
+- holdout закрыт до генерации/настройки; тесты и контрпримеры сохраняются с версиями;
+- польза сравнивается с лучшей известной композицией при равных ресурсных бюджетах;
+- перенос ограничен ApplicabilityEnvelope; зависимые процедуры повторно проверяются после изменения контракта;
+- генератор только формирует AdmissionProposal; самостоятельный допуск в канонический каталог запрещён;
+- продуктивное исполнение незарегистрированного оператора запрещено; сначала изолированная/shadow-проверка;
+- версионирование и rollback обязательны;
+- AL-122 не доказывает сознание, понимание или достижение AGI.
+
+**Статус:** спецификация L1; EXP-122-01–24 запланированы и не выполнены; runtime-реализация, независимая валидация и автоматический допуск не заявляются.
 
