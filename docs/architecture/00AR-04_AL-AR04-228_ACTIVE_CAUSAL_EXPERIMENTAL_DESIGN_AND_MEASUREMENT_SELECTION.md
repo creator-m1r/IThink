@@ -293,11 +293,11 @@ AL-228 не обязан заранее фиксировать всю после
 
 Адаптивность не означает произвольное изменение процедуры после просмотра данных. Все правила адаптации, промежуточные анализы и критерии остановки задаются заранее или регистрируются как изменение протокола с причиной и новой версией.
 
-### 7.1. Мойопическая и немойопическая стратегия
+### 7.1. Жадная (myopic) и дальновидная (non-myopic) стратегии
 
-Мойопическая стратегия выбирает следующий дизайн по его непосредственной ожидаемой полезности. Она вычислительно дешевле, но может игнорировать взаимодополняемость будущих экспериментов.
+Жадная стратегия выбирает следующий дизайн по его непосредственной ожидаемой полезности. Она вычислительно дешевле, но может игнорировать взаимодополняемость будущих экспериментов.
 
-Немойопическая стратегия учитывает, что первый эксперимент может подготовить более информативный второй, например определить диапазон, в котором безопасно и полезно проводить следующее вмешательство. Она требует оценки политики последовательности, а не только отдельного действия. IThink должна указывать, какой тип стратегии использован, и не выдавать локально оптимальный шаг за глобально оптимальную последовательность.
+Дальновидная стратегия учитывает, что первый эксперимент может подготовить более информативный второй, например определить диапазон, в котором безопасно и полезно проводить следующее вмешательство. Она требует оценки политики последовательности, а не только отдельного действия. IThink должна указывать, какой тип стратегии использован, и не выдавать локально оптимальный шаг за глобально оптимальную последовательность.
 
 ### 7.2. Правила остановки
 
@@ -388,6 +388,7 @@ PROCEDURE ACTIVE_CAUSAL_EXPERIMENT_DESIGN(
     VALIDATE_TARGET_QUESTION(target_question)
 
     models = SELECT_MODELS_RELEVANT_TO(target_question)
+    rejected_designs = []
 
     IF COUNT(models) < 2 AND target_question.goal == "model_discrimination":
         RETURN NOT_APPLICABLE("Недостаточно конкурирующих моделей")
@@ -403,11 +404,13 @@ PROCEDURE ACTIVE_CAUSAL_EXPERIMENT_DESIGN(
         design.status = VALIDATE_DESIGN_SCHEMA(design)
         IF design.status != VALID:
             RECORD_REJECTION(design, "SCHEMA_INVALID")
+            rejected_designs.APPEND(design)
             CONTINUE
 
         design.safety = EVALUATE_SAFETY_AND_AUTHORITY(design, safety_policy)
         IF design.safety == PROHIBITED:
             RECORD_REJECTION(design, "SAFETY_OR_AUTHORITY_PROHIBITION")
+            rejected_designs.APPEND(design)
             CONTINUE
 
         design.assumptions = EXTRACT_IDENTIFICATION_ASSUMPTIONS(design, models)
@@ -415,6 +418,7 @@ PROCEDURE ACTIVE_CAUSAL_EXPERIMENT_DESIGN(
 
         IF PREDICTIONS_UNAVAILABLE(design.predictions):
             RECORD_REJECTION(design, "PREDICTION_UNAVAILABLE")
+            rejected_designs.APPEND(design)
             CONTINUE
 
         design.discrimination = COMPUTE_PAIRWISE_MODEL_DISCRIMINATION(
@@ -442,6 +446,10 @@ PROCEDURE ACTIVE_CAUSAL_EXPERIMENT_DESIGN(
         )
 
         design.cost = ESTIMATE_TOTAL_COST(design)
+        IF EXCEEDS_RESOURCE_BUDGET(design, resource_budget):
+            RECORD_REJECTION(design, "RESOURCE_BUDGET_EXCEEDED")
+            rejected_designs.APPEND(design)
+            CONTINUE
         design.risk = ESTIMATE_RESIDUAL_RISK(design, safety_policy)
         design.robustness = EVALUATE_SENSITIVITY_TO_ASSUMPTIONS(design, models)
 
