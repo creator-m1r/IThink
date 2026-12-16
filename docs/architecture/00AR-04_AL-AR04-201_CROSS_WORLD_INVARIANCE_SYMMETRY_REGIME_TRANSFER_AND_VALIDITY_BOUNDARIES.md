@@ -1,7 +1,7 @@
 # AL-AR04-201 — Межмировые инварианты, симметрии, перенос закономерностей и границы режимов
 
 **Идентификатор:** AL-AR04-201  
-**Версия:** 1.1  
+**Версия:** 1.2  
 **Область:** 4D World Models / World Matrices / Invariant Discovery / Symmetry / Regime Transfer  
 **Уровень:** L1 — архитектурно-алгоритмическая спецификация  
 **Статус:** спецификация; реализация, исполнение тестов, экспериментальное подтверждение и независимая репликация не заявляются.  
@@ -960,3 +960,316 @@ Permitted statuses:
 - Barenblatt, G. I. (2003). *Scaling*. Cambridge University Press. Chapter 3: Scaling laws and self-similar solutions that cannot be obtained by dimensional analysis. DOI: https://doi.org/10.1017/CBO9780511814921.006. Motivates retaining asymptotic assumptions and additional physical information beyond elementary dimensional analysis.
 
 **Maturity:** L1. AL-201-A41 is a specification only. No implementation, benchmark result, empirical validation or independent replication is claimed.
+
+
+---
+
+# A11. AL-201-A42 — Mathematical Model Equivalence, Conjugacy and Transformation-Class Verification
+
+**Maturity:** L1 — detailed architectural specification; no implementation, completed experiment, or independent empirical validation is claimed.  
+**Scope owner:** AL-201.  
+**Interfaces:** AL-140 (physical and dynamical model contracts), AL-165 (causal-mechanism invariance), AL-166 (temporal sampling and uncertainty), AL-199 (world representations), AL-201-A41 (dimensionless dynamic similarity).  
+**Normative rule:** `ITHINK_NO_SIMPLIFICATION = TRUE`.
+
+## A11.1. Audit finding and reason for extension
+
+AL-201-A01–A40 already cover world transformations, exact and approximate invariants, equivariance, symmetry, dimensional analysis, scaling, regimes, counterexamples and transfer qualification. AL-201-A41 adds temporal-signature-aware dynamic similarity and distinguishes dimensionless trajectory similarity from stronger claims.
+
+A remaining gap is the explicit classification of **mathematical equivalence between two model representations**. A pair of models may produce similar plots or trajectories without being conjugate; may have the same orbit sets but different time parametrization; may be topologically equivalent but not smoothly conjugate; or may be locally equivalent near one equilibrium while differing globally. A fitted coordinate transformation is not automatically an invertible mathematical equivalence, and mathematical equivalence is not proof that two real systems share the same physical or causal mechanism.
+
+AL-201-A42 therefore owns the comparison protocol that receives two versioned model contracts and a proposed transformation, determines which equivalence relation is being tested, checks its mathematical obligations, and records the strongest justified classification. It does not replace AL-140's physical modeling, AL-165's mechanism analysis, AL-201-A41's dimensionless similarity assessment, or AL-099's structural analogy mapping.
+
+## A11.2. Mandatory distinctions
+
+The system MUST NOT collapse the following relation types into one boolean field:
+
+1. **Representation identity:** same formal model after canonical serialization; no substantive transformation is required.
+2. **Parameter re-expression:** same model family with parameters mapped under a declared bijection or admissible parameter transformation.
+3. **Coordinate equivalence:** state variables are related by a specified invertible coordinate map, with domains and regularity declared.
+4. **Dynamical conjugacy:** trajectories correspond while preserving the time parameter.
+5. **Topological conjugacy:** a homeomorphism establishes conjugacy; continuity and invertibility are required, differentiability is not implied.
+6. **Smooth conjugacy:** a diffeomorphism of a declared differentiability class establishes conjugacy.
+7. **Orbital equivalence:** oriented orbits correspond, but their time parametrizations may differ under an admissible positive time change.
+8. **Equation equivalence under substitution:** equations map into one another under a specified invertible transformation of dependent variables, independent variables, parameters and derivatives.
+9. **Local normal-form equivalence:** a relation holds only in a stated neighbourhood and under stated regularity, resonance and non-degeneracy conditions.
+10. **Approximate or numerical equivalence:** residuals or trajectories agree within declared tolerances on a finite domain or sample; this is not an exact proof.
+11. **Structural resemblance:** shared qualitative features without a demonstrated equivalence map.
+12. **Physical or causal mechanism identity:** a separate claim requiring evidence about system boundaries, observables, interventions and mechanism stability; it is never inferred from mathematical conjugacy alone.
+
+A classification MUST name the relation, its domain, regularity class, time treatment, invertibility status, assumptions, evidence class and unresolved obligations.
+
+## A11.3. Mathematical obligations
+
+For continuous-time systems
+
+`\dot{x}=f(x)` and `\dot{y}=g(y)`,
+
+a candidate differentiable state transformation `y=h(x)` that preserves the same time parameter must satisfy, on the declared domain,
+
+`D h(x) f(x) = g(h(x))`.
+
+The map must be one-to-one and onto the declared corresponding domains, with an inverse of the required regularity. A numerical fit to this identity on sampled points is evidence for an approximate candidate, not a proof over the domain.
+
+For flows `\phi_t` and `\psi_t`, conjugacy requires
+
+`h(\phi_t(x)) = \psi_t(h(x))`
+
+for every admissible state and every time for which both sides are defined. A finite set of sampled trajectories cannot establish this universal statement by itself.
+
+For discrete-time maps `F` and `G`, conjugacy requires
+
+`h(F(x)) = G(h(x))`
+
+on the declared invariant domain, with the appropriate invertibility conditions for the selected definition.
+
+For orbital equivalence, the state map relates oriented orbit sets but permits a strictly positive, explicitly represented time reparameterization. The time-change function, its sign, regularity, domain and boundary behaviour MUST be stored. If the time factor can change sign or vanish, the procedure MUST NOT silently classify the relation as orientation-preserving orbital equivalence.
+
+For a linear coordinate change `y=P x`, where `P` is invertible, a linear vector field `\dot{x}=A x` transforms to `\dot{y}=(P A P^{-1})y`. Similarity of matrices is a special exact coordinate-conjugacy case; equality of eigenvalue lists alone is not a universal proof of matrix similarity, particularly for defective matrices and incomplete spectral information.
+
+For equation transformations involving independent variables, the derivative transformation MUST be computed consistently (including chain rule, Jacobian and any required prolongation for differential equations). A substitution that transforms the solution curve but not the differential operator is not accepted as equation equivalence.
+
+## A11.4. Data contracts
+
+### A11.4.1. `ModelEquivalenceTask`
+
+Required fields:
+
+- `task_id`: immutable identifier.
+- `source_model_ref`, `target_model_ref`: immutable model IDs and versions.
+- `model_kind`: ODE, discrete map, PDE, hybrid system, state-transition model, algebraic model or explicitly declared other kind.
+- `comparison_domain`: state-space region, parameter region, time interval, boundary conditions and excluded singularities.
+- `requested_relation`: one of the explicit relation types in A11.2.
+- `time_policy`: preserved, positive reparameterization, discrete-step mapping, or not applicable.
+- `required_regularity`: topological, C1, Ck, smooth, analytic, or model-specific.
+- `physical_interpretation_policy`: mathematical-only or separately linked physical review.
+- `assumption_set_ref`: versioned assumptions and constraints.
+- `resource_budget`: CPU time, memory, symbolic expression growth, numerical sample count and maximum search depth.
+
+### A11.4.2. `TransformationCandidate`
+
+Required fields:
+
+- `transformation_id`, `source_version`, `target_version`.
+- `state_map`, `parameter_map`, `time_map`, and `independent_variable_map`, each typed and optional only when not applicable.
+- `inverse_map` or explicit reason why inverse has not been established.
+- `domain`, `codomain`, `singularity_set`, `regularity_claim`.
+- `jacobian_or_derivative_contract`.
+- `symbolic_derivation_ref` and `numerical_fit_ref`, if available.
+- `generation_method`: user supplied, analytically derived, symbolic search, numerical search or other declared method.
+- `candidate_status`: unverified, partially verified, exact proof obligation discharged, approximate, rejected or inconclusive.
+
+### A11.4.3. `ModelEquivalenceAssessment`
+
+Required fields:
+
+- `assessment_id`, task and model-version references.
+- `relation_class` and `scope_class` (global, local, invariant subset, parameter subregion, finite horizon, sampled domain).
+- `proof_obligations` with pass/fail/unknown and evidence references.
+- `domain_coverage`, `regularity_checked`, `invertibility_checked`, `time_semantics_checked`.
+- `symbolic_residual`, `numerical_residual`, `sampling_design`, `uncertainty`, where applicable.
+- `counterexamples`, `singularities`, `unresolved_conditions`.
+- `classification_confidence` only as a calibrated evidence summary, never as a substitute for proof.
+- `review_status`, `reviewer`, `created_at`, `supersedes`.
+
+## A11.5. Procedure AL-201-A42-01 — Establish model identity and comparison scope
+
+1. Load both immutable model versions and verify their provenance.
+2. Confirm that state variables, units, domains, parameters, boundary conditions and time semantics are explicit.
+3. Reject an untyped comparison where a continuous flow is compared with a discrete map without a declared sampling or embedding relation.
+4. Record whether the question is global, local, restricted to an invariant set, or limited to a parameter region.
+5. Record whether the intended claim is mathematical, physical, causal or merely descriptive.
+6. Stop with `MODEL_SCOPE_UNDEFINED` if essential domain or time information is absent.
+
+## A11.6. Procedure AL-201-A42-02 — Select the exact equivalence relation
+
+1. Convert the request into one explicit relation from A11.2.
+2. Determine whether time must be preserved exactly.
+3. Determine whether the map must be a homeomorphism, diffeomorphism, analytic map or weaker correspondence.
+4. Determine whether the map must be globally invertible or only invertible on a declared local domain.
+5. Determine whether parameters are fixed or transformed.
+6. Store the proof obligations before searching for a transformation.
+7. If the requested relation is ambiguous, return alternative task definitions rather than silently selecting the weakest one.
+
+## A11.7. Procedure AL-201-A42-03 — Generate bounded transformation candidates
+
+1. Accept explicitly supplied transformations first.
+2. Generate candidates from a finite, typed library: coordinate permutation, sign change, affine map, nonsingular linear map, declared scaling, polynomial map of bounded degree, and domain-specific substitutions.
+3. Add parameter mappings only where dimensions, meanings and admissible ranges are declared.
+4. Generate time transformations separately from state transformations.
+5. Keep symbolic and numerical candidate-generation paths distinguishable.
+6. Deduplicate candidates by canonical expression and semantic contract, not by text alone.
+7. Enforce depth, expression-size, coefficient-range, CPU and memory budgets.
+8. Never treat a high-scoring fit as proof of invertibility or global validity.
+
+## A11.8. Procedure AL-201-A42-04 — Verify domain and invertibility
+
+1. Compare source and target dimensions and manifold/domain declarations.
+2. Check that the transformation is defined throughout the claimed source domain.
+3. Check determinant/Jacobian non-vanishing where the inverse function theorem is applicable.
+4. Establish global injectivity and surjectivity separately; a nonzero local Jacobian is not a global bijection proof.
+5. Identify poles, branch cuts, boundary collapses, excluded points and disconnected components.
+6. Verify inverse composition on both sides when an explicit inverse exists.
+7. Restrict the claim to a smaller domain if that restriction is justified and recorded.
+8. Reject dimension-reducing or many-to-one maps as conjugacies; route them to factor, projection or semiconjugacy analysis if such a relation is explicitly supported.
+
+## A11.9. Procedure AL-201-A42-05 — Check transformed equations
+
+1. Parse both models into typed expressions or a versioned equation representation.
+2. Apply the declared state, parameter and independent-variable substitutions.
+3. Apply the chain rule and derivative transformation consistently.
+4. Normalize expressions only using semantics-preserving rewrite rules.
+5. Compare transformed source equations with target equations.
+6. Record exact symbolic equality, equality under explicit constraints, unresolved symbolic obligations, or numerical residual only.
+7. Preserve alternative normal forms and the rewrite trace.
+8. Reject any transformation whose correctness depends on an unrecorded assumption.
+
+## A11.10. Procedure AL-201-A42-06 — Verify flow or map conjugacy
+
+1. For continuous-time models, verify the vector-field intertwining identity on the declared domain.
+2. Where feasible, verify the equivalent flow identity for admissible times.
+3. For discrete-time models, verify the map intertwining identity.
+4. Check initial-state correspondence and invariance of the comparison domain.
+5. Check whether existence, uniqueness and continuation conditions for solutions are compatible with the claimed correspondence.
+6. Distinguish exact symbolic proof, theorem-backed conditional proof, computer-assisted proof, and finite numerical verification.
+7. Record local versus global scope explicitly.
+8. If only sampled trajectories agree, classify the result as numerical/approximate, never exact conjugacy.
+
+## A11.11. Procedure AL-201-A42-07 — Verify time reparameterization and orbital equivalence
+
+1. Compare the source and target time variables and their physical units.
+2. Determine whether the transformation preserves time exactly, rescales it by a constant, or uses a state-dependent reparameterization.
+3. Check strict positivity and regularity of the time-change factor for orientation-preserving equivalence.
+4. Verify that trajectories map to the same oriented orbit sets on the claimed domain.
+5. Record what temporal properties are preserved and what are not: event timing, rates, periods, transient duration and frequency content may change.
+6. Do not infer conjugacy from orbital equivalence.
+7. If the time map is non-monotone, singular or vanishes, classify as unresolved or outside the selected equivalence class.
+
+## A11.12. Procedure AL-201-A42-08 — Determine local normal-form conditions
+
+1. Identify the equilibrium, periodic orbit or other invariant object around which a local theorem is proposed.
+2. Compute or obtain the linearized operator and its spectrum with numerical uncertainty.
+3. Check hyperbolicity and the exact theorem assumptions applicable to the selected regularity class.
+4. Check resonances and non-resonance conditions at the required order.
+5. Separate formal normal-form calculation from convergence and existence of a genuine smooth or analytic conjugacy.
+6. Record the neighbourhood in which the result is valid.
+7. If normal-form series diverge or convergence is not established, do not report an analytic conjugacy.
+8. Preserve all theorem assumptions and references in the assessment.
+
+## A11.13. Procedure AL-201-A42-09 — Test counterexamples and distinguishability
+
+1. Search for states near domain boundaries, singularities and invariant-set boundaries.
+2. Test defective linear operators, repeated eigenvalues and resonance cases.
+3. Compare systems with identical orbit sets but different time rates.
+4. Compare systems with matching finite sampled trajectories but different off-sample dynamics.
+5. Test transformations that are locally invertible but globally non-injective.
+6. Test models whose local behaviour agrees near one equilibrium but whose global attractors or basin structures differ.
+7. Test hidden-state or observation-map mismatch.
+8. Minimize each counterexample and attach it to the assessment.
+
+## A11.14. Procedure AL-201-A42-10 — Compare invariant structures without overclaiming
+
+1. Compare fixed points, periodic orbits, invariant sets, stable/unstable structures and basin topology only at the level supported by the relation class.
+2. Compare eigenvalues and stability labels only with the appropriate time and coordinate semantics.
+3. Record invariants preserved by the candidate transformation.
+4. Distinguish exact preservation from approximate numerical correspondence.
+5. If the selected relation preserves only orbit structure, do not claim preservation of rates or time-dependent signatures.
+6. If a local theorem is used, do not extend its conclusion outside its neighbourhood.
+
+## A11.15. Procedure AL-201-A42-11 — Separate mathematical equivalence from physical mechanism identity
+
+1. Retrieve the physical system boundary, measured observables, intervention records and environment versions when a physical claim is requested.
+2. Ask whether the transformation corresponds to a physically admissible change of units, coordinates, sensor representation or actual environmental intervention.
+3. Verify that transformed observables retain their physical meaning and calibration.
+4. Route mechanism claims to AL-165 and physical-model validity to AL-140.
+5. Do not infer common causal mechanisms from mathematical conjugacy, common normal form, similar trajectories or matching invariants alone.
+6. Store mathematical and physical assessments as separate linked records.
+
+## A11.16. Procedure AL-201-A42-12 — Classify, register and govern the result
+
+1. Select the strongest relation whose proof obligations are actually discharged.
+2. Store failed and unknown obligations; never omit them from the final assessment.
+3. Attach exact model versions, transformation version, domains, assumptions, derivations, numerical data and counterexamples.
+4. Mark partial coverage and finite-sample verification explicitly.
+5. Register the assessment as a candidate knowledge record.
+6. Require independent review before any downstream algorithm uses the result as a reusable theorem or transfer rule.
+7. Require human approval for persistent knowledge promotion or changes to a canonical model.
+8. Preserve all previous assessments and transformation candidates immutably.
+
+## A11.17. Invariants and prohibitions
+
+- **INV-201-A42-01:** every equivalence claim names one precise mathematical relation.
+- **INV-201-A42-02:** the comparison domain and scope are explicit.
+- **INV-201-A42-03:** invertibility is not inferred from a low numerical residual.
+- **INV-201-A42-04:** exact time-preserving conjugacy is not conflated with orbital equivalence.
+- **INV-201-A42-05:** topological conjugacy does not imply smooth conjugacy.
+- **INV-201-A42-06:** local equivalence is not promoted to global equivalence.
+- **INV-201-A42-07:** a formal normal form is not assumed to converge.
+- **INV-201-A42-08:** finite trajectory agreement is not a proof of model equivalence.
+- **INV-201-A42-09:** mathematical equivalence is not evidence of physical or causal mechanism identity.
+- **INV-201-A42-10:** all transformations, assumptions, counterexamples and proof obligations are versioned.
+- **INV-201-A42-11:** incomplete search is recorded as incomplete, never as absence of an equivalence.
+- **INV-201-A42-12:** no automatic persistent model replacement, algorithm self-modification or physical actuation is permitted.
+
+## A11.18. Error conditions and recovery
+
+- `MODEL_SCOPE_UNDEFINED`: source/target domains, variables or time semantics are incomplete. Recovery: request or derive a typed contract; do not search yet.
+- `RELATION_CLASS_AMBIGUOUS`: the requested notion of equivalence is underspecified. Recovery: create explicit alternative tasks.
+- `DIMENSION_MISMATCH`: dimensions differ under a proposed conjugacy. Recovery: reject conjugacy; investigate factor/embedding only under a separately declared relation.
+- `TRANSFORMATION_NOT_INVERTIBLE`: inverse is absent or invalid. Recovery: restrict the domain with proof or classify as non-conjugate.
+- `TRANSFORMATION_SINGULARITY`: map or inverse is undefined on part of the domain. Recovery: record singular set and narrow scope if justified.
+- `TIME_SEMANTICS_MISMATCH`: time transformation violates requested relation. Recovery: test orbital equivalence only if explicitly permitted.
+- `EQUATION_INTERTWINING_FAILED`: transformed equations do not match. Recovery: retain counterexample and reject candidate.
+- `NUMERICAL_ONLY_EVIDENCE`: only finite samples or residuals support the candidate. Recovery: classify as approximate and design stronger tests.
+- `NORMAL_FORM_CONVERGENCE_UNKNOWN`: formal series exists but convergence is unproved. Recovery: retain formal status and do not claim analytic conjugacy.
+- `DOMAIN_COVERAGE_INCOMPLETE`: not all requested domain regions were checked. Recovery: mark partial scope and schedule additional coverage.
+- `PHYSICAL_INTERPRETATION_UNSUPPORTED`: mathematical relation lacks physical correspondence evidence. Recovery: retain mathematical result and route physical review separately.
+- `RESOURCE_BUDGET_EXCEEDED`: symbolic or numerical search exhausted its budget. Recovery: persist frontier and partial result; never convert timeout into a negative result.
+
+## A11.19. Acceptance scenarios
+
+1. Two linear vector fields related by a nonsingular similarity transform are classified as exact same-time coordinate conjugates.
+2. The same matrices under a singular transformation are not classified as conjugate.
+3. A pair of systems with the same oriented orbit curves but different speeds is classified as orbital-equivalent only when a positive time-change is verified.
+4. The same pair is not classified as time-preserving conjugate unless the flow identity is established.
+5. A hyperbolic fixed-point example with a valid topological linearization is not automatically classified as smoothly conjugate.
+6. A smooth-conjugacy claim is accepted only when the regularity and theorem assumptions are recorded.
+7. A formal resonant normal form without convergence evidence is not labelled analytic conjugacy.
+8. A transformation valid only near an equilibrium is classified as local.
+9. A finite set of matching trajectories does not establish global equivalence.
+10. A fitted transformation with nonzero residual is classified as approximate, with residual and sampling design preserved.
+11. A non-injective projection is rejected as a conjugacy.
+12. A coordinate transformation with an unhandled derivative chain-rule term is rejected.
+13. A parameter transformation outside the admissible parameter domain is rejected.
+14. A model pair with matching local behaviour but differing global basins is not classified globally equivalent.
+15. A numerical search timeout produces an incomplete assessment, not a negative finding.
+16. A mathematically conjugate pair with different physical interpretations is not assigned common mechanism identity.
+17. A discrete map and continuous flow are not compared without an explicit sampling/embedding contract.
+18. A time transformation that reverses direction is not classified as orientation-preserving orbital equivalence.
+19. A local inverse with no global injectivity proof does not satisfy a global conjugacy task.
+20. All assessments retain source versions, assumptions, proof obligations, counterexamples and reviewer state.
+
+## A11.20. Resource constraints and CPU-first implementation
+
+M0: typed model and transformation contracts;  
+M1: affine and nonsingular linear transformations;  
+M2: symbolic verification of matrix similarity and linear vector-field intertwining;  
+M3: discrete-map conjugacy checks for finite-state systems;  
+M4: bounded polynomial transformations with degree and expression-size caps;  
+M5: numerical residual and counterexample search on deterministic, seeded samples;  
+M6: local theorem-assumption registry for hyperbolicity, resonance and regularity;  
+M7: orbital time-change validation;  
+M8: provenance, versioning, review and immutable assessments;  
+M9: integration with AL-140, AL-165, AL-166, AL-199 and AL-201-A41.
+
+The baseline implementation requires ordinary CPU arithmetic, symbolic expression trees, exact rational arithmetic where possible, linear algebra and bounded numerical integration. GPU acceleration is neither required nor assumed. Every potentially explosive symbolic search must expose a deterministic budget and a resumable frontier.
+
+## A11.21. Scientific basis and evidence boundaries
+
+1. Oliveri, F. (2010). “Lie Symmetries of Differential Equations: Classical Results and Recent Contributions.” *Symmetry*, 2(2), 658–706. DOI: https://doi.org/10.3390/sym2020658. Lie transformations act on independent/dependent variables and derivatives; the review also distinguishes symmetries and equivalence transformations between equation classes.
+2. Rousseau, C. (2023). “The Equivalence Problem in Analytic Dynamics for 1-Resonance.” *Arnold Mathematical Journal*, 9, 1–39. DOI: https://doi.org/10.1007/s40598-021-00196-6. Reviews analytic conjugacy and orbital equivalence, normal forms, resonances and cases where transformations to normal forms diverge.
+3. Katok, A. & Hasselblatt, B. (1995). *Introduction to the Modern Theory of Dynamical Systems*, Chapter 2, “Equivalence, Classification, and Invariants.” DOI: https://doi.org/10.1017/CBO9780511809187.004. Formalizes equivalence and conjugacy in terms of homeomorphisms and diffeomorphisms and relates these to orbit structure.
+4. Haller, G. & Kaszás, B. (2024). “Data-driven linearization of dynamical systems.” *Nonlinear Dynamics*, 112, 18639–18663. DOI: https://doi.org/10.1007/s11071-024-10026-x. Provides conditions and a local, reduced-dynamics interpretation for data-driven linearization; explicitly warns against assuming broad validity from fitted linear models.
+5. Grobman–Hartman and Sternberg–Chen linearization results are theorem families with explicit hypotheses, not universal licenses to linearize arbitrary nonlinear systems. The validator and future theorem registry must store the exact theorem version and assumptions used.
+
+These sources justify the distinctions and proof obligations above. They do not establish that IThink implements the procedures or that the proposed architecture achieves general model discovery.
+
