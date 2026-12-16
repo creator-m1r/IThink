@@ -29,6 +29,7 @@ require_once __DIR__ . '/../src/Memory/StructuredStore.php';
 require_once __DIR__ . '/../src/Contracts.php';
 require_once __DIR__ . '/../src/Provenance.php';
 require_once __DIR__ . '/../src/LineageGraph.php';
+require_once __DIR__ . '/../src/Al030ProvenanceProjection.php';
 require_once __DIR__ . '/../src/ForecastLedger.php';
 require_once __DIR__ . '/../src/PredictionErrorDiagnosis.php';
 require_once __DIR__ . '/../src/TimeAlignment.php';
@@ -392,6 +393,59 @@ check('loss register records loss (step 14)', $prov2->lossRegister() !== [] && $
 check('multi-parent lineage remains incomplete when a transform provenance link is missing', $prov2->toLineageGraph()->ancestorReport('artifact:derived-1')['status'] === 'LINEAGE_INCOMPLETE');
 
 echo "\n[AL-195-A41 Lineage Graph]\n";
+$al030Adapter = new \IThink\AgiPhp\Al030ProvenanceProjection();
+$completeBundleProjection = $al030Adapter->project([
+    'projection_schema_version' => 1,
+    'envelope_id' => 'env-complete-1',
+    'producer_node_id' => 'node-research-1',
+    'nodes' => [
+        ['id' => 'source-1', 'kind' => 'SourceRecord', 'version' => 'v1', 'lineage_complete' => true],
+        ['id' => 'evidence-1', 'kind' => 'EvidenceRecord', 'version' => 'v1', 'lineage_complete' => true],
+        ['id' => 'claim-1', 'kind' => 'Claim', 'version' => 'v1', 'lineage_complete' => true],
+    ],
+    'edges' => [
+        ['from' => 'source-1', 'to' => 'evidence-1', 'relation' => 'derived_from'],
+        ['from' => 'evidence-1', 'to' => 'claim-1', 'relation' => 'supports'],
+    ],
+]);
+$completeProjectedGraph = new LineageGraph($completeBundleProjection['graph']['nodes'], $completeBundleProjection['graph']['edges']);
+check('AL-030 normalized envelope projects with explicit NOT_ASSESSED acceptance status', $completeBundleProjection['status'] === 'PROJECTED_COMPLETE' && $completeBundleProjection['acceptanceStatus'] === 'NOT_ASSESSED' && $completeProjectedGraph->ancestorReport('evidence-1')['ancestors'] === ['source-1']);
+$unknownRelationProjection = $al030Adapter->project([
+    'projection_schema_version' => 1, 'envelope_id' => 'env-unknown-rel', 'producer_node_id' => 'node-1',
+    'nodes' => [
+        ['id' => 'evidence-x', 'kind' => 'EvidenceRecord', 'lineage_complete' => true],
+        ['id' => 'claim-x', 'kind' => 'Claim', 'lineage_complete' => true],
+    ],
+    'edges' => [['from' => 'evidence-x', 'to' => 'claim-x', 'relation' => 'new_unregistered_relation']],
+]);
+$unknownProjectedGraph = new LineageGraph($unknownRelationProjection['graph']['nodes'], $unknownRelationProjection['graph']['edges']);
+check('unknown AL-030 relation remains partial and propagates UNKNOWN lineage', $unknownRelationProjection['status'] === 'PROJECTED_PARTIAL' && $unknownProjectedGraph->ancestorReport('claim-x')['status'] === 'LINEAGE_INCOMPLETE' && $unknownRelationProjection['gaps'][0]['type'] === 'UNKNOWN_RELATION');
+$missingEndpointProjection = $al030Adapter->project([
+    'projection_schema_version' => 1, 'envelope_id' => 'env-missing-node', 'producer_node_id' => 'node-1',
+    'nodes' => [['id' => 'known-evidence', 'kind' => 'EvidenceRecord', 'lineage_complete' => true]],
+    'edges' => [['from' => 'missing-source', 'to' => 'known-evidence', 'relation' => 'derived_from']],
+]);
+check('missing AL-030 endpoint becomes opaque incomplete node, not discarded', $missingEndpointProjection['status'] === 'PROJECTED_PARTIAL' && count(array_filter($missingEndpointProjection['graph']['nodes'], static fn ($n) => $n['kind'] === 'opaque_external')) === 1);
+$unsupportedProjection = $al030Adapter->project(['projection_schema_version' => 2]);
+check('unsupported AL-030 projection schema rejected explicitly', $unsupportedProjection['status'] === 'REJECTED' && $unsupportedProjection['reason'] === 'UNSUPPORTED_PROJECTION_SCHEMA');
+$unknownNodeProjection = $al030Adapter->project([
+    'projection_schema_version' => 1, 'envelope_id' => 'env-unknown-node', 'producer_node_id' => 'node-1',
+    'nodes' => [['id' => 'external-node', 'kind' => 'NewExternalNode', 'lineage_complete' => true]],
+    'edges' => [],
+]);
+check('unknown external node kind is preserved as opaque and incomplete', $unknownNodeProjection['status'] === 'PROJECTED_PARTIAL' && $unknownNodeProjection['graph']['nodes'][0]['kind'] === 'opaque_external' && $unknownNodeProjection['graph']['nodes'][0]['lineageComplete'] === false);
+$cycleProjection = $al030Adapter->project([
+    'projection_schema_version' => 1, 'envelope_id' => 'env-cycle', 'producer_node_id' => 'node-1',
+    'nodes' => [
+        ['id' => 'cycle-source', 'kind' => 'SourceRecord', 'lineage_complete' => true],
+        ['id' => 'cycle-artifact', 'kind' => 'Artifact', 'lineage_complete' => true],
+    ],
+    'edges' => [
+        ['from' => 'cycle-source', 'to' => 'cycle-artifact', 'relation' => 'derived_from'],
+        ['from' => 'cycle-artifact', 'to' => 'cycle-source', 'relation' => 'derived_from'],
+    ],
+]);
+check('cyclic AL-030 provenance projection rejected', $cycleProjection['status'] === 'REJECTED' && $cycleProjection['reason'] === 'INVALID_PROJECTED_GRAPH');
 check('AL-030 CamelCase evidence node types map to canonical lineage kinds', \IThink\AgiPhp\LineageNodeKind::fromAl030Type('EvidenceRecord') === \IThink\AgiPhp\LineageNodeKind::EvidenceRecord && \IThink\AgiPhp\LineageNodeKind::fromAl030Type('SourceRecord') === \IThink\AgiPhp\LineageNodeKind::SourceRecord);
 check('AL-030 evidence relations map without conflating supports with provenance', \IThink\AgiPhp\LineageEdgeType::fromAl030Relation('supports') === \IThink\AgiPhp\LineageEdgeType::Supports && !\IThink\AgiPhp\LineageEdgeType::Supports->isProvenanceDependency() && \IThink\AgiPhp\LineageEdgeType::fromAl030Relation('derived_from') === \IThink\AgiPhp\LineageEdgeType::DerivedFrom && \IThink\AgiPhp\LineageEdgeType::DerivedFrom->isProvenanceDependency());
 check('shared-data relation is typed as a dependency association, not a directed ancestry edge', \IThink\AgiPhp\LineageEdgeType::fromAl030Relation('shares_data_with') === \IThink\AgiPhp\LineageEdgeType::SharesDataWith && \IThink\AgiPhp\LineageEdgeType::SharesDataWith->isDependencyAssociation() && !\IThink\AgiPhp\LineageEdgeType::SharesDataWith->isProvenanceDependency());
