@@ -7,7 +7,7 @@
 
 [15 Cycle](15_UNIFIED_COGNITIVE_CYCLE.md) · [00BB Runtime](../architecture/00BB_AGI_RUNTIME_MODULE_MAP.md) · [00BA Theory](../architecture/00BA_FUNCTIONAL_UNIFIED_BRAIN_ALGORITHMS.md)
 
-## Рецепты единого мозга (07–92)
+## Рецепты единого мозга (07–96)
 
 | # | Файл | Зерно |
 |---|------|-------|
@@ -88,6 +88,10 @@
 | 90 | [Множество совместимых причинных структур и частичная идентифицируемость](90_CAUSAL_STRUCTURE_EQUIVALENCE_AND_PARTIAL_IDENTIFICATION.md) | Latent confounding / selection / equivalence classes / partial identification |
 | 91 | [Выбор различающего наблюдения, измерения или вмешательства](91_DISCRIMINATING_OBSERVATION_AND_INTERVENTION_SELECTION.md) | Targeted experiment design / value of information / safety gates |
 | 92 | [Последовательное накопление свидетельств и контроль остановки](92_SEQUENTIAL_EVIDENCE_ACCUMULATION_AND_STOPPING_CONTROL.md) | Adaptive design / anytime-valid inference / stopping rules |
+| 93 | [Проверка причинной сопоставимости измерений между средами](93_CAUSAL_MEASUREMENT_COMPARABILITY_ACROSS_ENVIRONMENTS.md) | Measurement invariance / construct comparability / calibration |
+| 94 | [Диагностика типа сдвига среды и локализация изменившегося механизма](94_ENVIRONMENT_SHIFT_TYPE_DIAGNOSIS_AND_LOCALIZATION.md) | Dataset shift / measurement / selection / policy / mechanism |
+| 95 | [Обнаружение и проверка неоднородности причинных эффектов](95_HETEROGENEOUS_CAUSAL_EFFECT_DISCOVERY_AND_VALIDATION.md) | HTE / effect modification / multiplicity / replication |
+| 96 | [Перенос причинной оценки в целевую популяцию](96_TARGET_POPULATION_CAUSAL_EFFECT_TRANSPORT_ESTIMATION.md) | Transportability / target estimand / selection diagrams / weighting |
 
 ## Базовый контур
 
