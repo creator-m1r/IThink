@@ -2024,3 +2024,35 @@ All recipes 97–100 remain L1; EXP-97–100 are planned, not executed. Runtime 
 **Научная основа и полный протокол:** [40_AL147_COMPOSITIONAL_ALGORITHM_SYNTHESIS_CONTRACTS_AND_VERIFIED_EXECUTION.md](../experiments/40_AL147_COMPOSITIONAL_ALGORITHM_SYNTHESIS_CONTRACTS_AND_VERIFIED_EXECUTION.md).
 
 **Зрелость:** L1 specification; 250 процедурных шагов, 73 инварианта, 50 запланированных экспериментов.
+
+
+---
+
+## 67. AL-148: единое семантическое промежуточное представление и проверяемые преобразования
+
+**UnifiedSemanticIntermediateRepresentationAndVerifiedTranslation** задаёт семейство специализированных типизированных IR с общим семантическим каркасом: entity identity, context, schema/semantic version, provenance, epistemic status, uncertainty, mappings и transformation lineage. Поддерживаются языковые, понятийные, графовые, математические, логические, constraint, причинные, пространственно-временные, алгоритмические и исполняемые представления.
+
+**Поток:** `Source Entity/Assertion → Canonical Semantic Record → Typed Domain Representation → Transform Contract → Schema/Type/Context Validation → Semantic Preservation Obligations → Forward/Backward Simulation as Required → Translation Validation → Independent Oracle/Counterexample → Provenance-Preserving Mapping → Versioned Derived Views → Runtime Audit`.
+
+**78 предлагаемых компонентов:** `RepresentationSchemaRegistry`, `RepresentationVersionManager`, `CanonicalEntityRegistry`, `SemanticIdentityResolver`, `ContextualMeaningStore`, `TypedAssertionStore`, `EpistemicStatusClassifier`, `ProvenanceLineageGraph`, `TemporalValidityResolver`, `ConflictBranchManager`, `TypedKnowledgeGraph`, `RelationSemanticsRegistry`, `NaryRelationEncoder`, `GraphInvariantValidator`, `OntologyAlignmentChecker`, `MathematicalSymbolRegistry`, `DimensionalAnalysisEngine`, `FormulaDomainChecker`, `ConstraintModelBuilder`, `LogicalSignatureRegistry`, `LogicSemanticsProfile`, `QuantifierScopeChecker`, `UnknownValueSemantics`, `ConstraintTypeChecker`, `AlgorithmGraphBuilder`, `ControlFlowRepresentation`, `DataFlowRepresentation`, `StateTransitionRepresentation`, `EffectSemanticsRegistry`, `ExecutableIRRegistry`, `MemoryModelDescriptor`, `SourceMapRegistry`, `SpatialReferenceFrameRegistry`, `TemporalModelRegistry`, `UncertaintyRepresentationStore`, `EvidenceStatusResolver`, `RepresentationTransformRegistry`, `TransformContractChecker`, `TransformPreconditionChecker`, `TransformPostconditionChecker`, `SemanticPreservationChecker`, `ForwardSimulationVerifier`, `BackwardSimulationVerifier`, `TranslationValidationEngine`, `ProofCertificateStore`, `RoundTripLossAnalyzer`, `ApproximationErrorTracker`, `MappingAmbiguityResolver`, `UnmappedFragmentRegistry`, `BidirectionalSyncEngine`, `SchemaMigrationPlanner`, `SemanticVersionBrancher`, `ConflictPreservingMerger`, `TypedRewriteRuleRegistry`, `RewriteSideConditionChecker`, `RepresentationEquivalenceChecker`, `ObservationModelRegistry`, `SemanticDiffEngine`, `IndependentOracleAdapter`, `DifferentialRepresentationTester`, `PropertyRepresentationTester`, `MetamorphicRepresentationTester`, `RepresentationCostModel`, `CPURepresentationProfiler`, `MemoryRepresentationProfiler`, `LazyMaterializationEngine`, `StreamingRepresentationProcessor`, `RepresentationCheckpointManager`, `DerivedViewCache`, `CacheLineageValidator`, `ExecutionReadinessGate`, `RepresentationAuthorizationGate`, `RuntimeSemanticMonitor`, `ExecutionTraceCorrelator`, `RepresentationAuditLogger`, `KnowledgeAdmissionGate`, `RepresentationDeprecationManager`, `RepresentationGovernanceReporter`.
+
+**Обязательные контракты:**
+- entity identity отделена от representation identity; source artifacts immutable;
+- у каждой схемы есть версия и семантический профиль;
+- unknown, missing, not-observed, not-applicable, empty, false и zero не схлопываются;
+- context, temporal validity, provenance, units, coordinate frames и uncertainty сохраняются;
+- преобразования имеют TransformContract: source/target schema, pre/postconditions, preservation claims, side conditions, loss model, version and evidence;
+- syntactic validity, type correctness, structural consistency, semantic preservation, observational equivalence и truth of source claims — разные уровни;
+- forward simulation и backward simulation применяются только согласно заявленному claim;
+- lossy transformations локализуют потери; round-trip не объявляется обратимым без доказательства;
+- ambiguity и unmapped fragments не устраняются произвольно;
+- schema migration, semantic branches и derived views версионируются;
+- independent translation validation, differential/property/metamorphic tests применяются по риску;
+- CPU/RAM limits не являются основанием удалять provenance;
+- AL-140 обеспечивает память и версии; AL-144 — доказательные цепочки; AL-147 — алгоритмические и executable compositions;
+- 50 экспериментов EXP-148-01–50 запланированы, не выполнены; 260 шагов, 74 инварианта и 78 компонентов описаны на уровне L1;
+- универсальное семейство IR не доказывает AGI или сознание.
+
+**Научная основа и полный протокол:** [41_AL148_UNIFIED_SEMANTIC_INTERMEDIATE_REPRESENTATION_AND_VERIFIED_TRANSLATION.md](../experiments/41_AL148_UNIFIED_SEMANTIC_INTERMEDIATE_REPRESENTATION_AND_VERIFIED_TRANSLATION.md).
+
+**Зрелость:** L1 specification; 260 процедурных шагов, 74 инварианта, 50 запланированных экспериментов.
