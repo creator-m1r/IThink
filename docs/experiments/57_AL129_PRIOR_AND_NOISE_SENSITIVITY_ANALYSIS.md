@@ -212,3 +212,10 @@ The resulting executable contains 10 internal checks. CMake continues to registe
 ## 11. История изменений
 
 - **1.0 — 2026-12-16:** добавлена исполняемая сетка пяти prior scenarios × четырёх sigma levels; 20 детерминированных случаев; 2 новых regression checks; сохранены исходные 8 проверок EXP-129-HD-04.
+
+
+## 12. Дополнение 2026-12-16: от sensitivity grid к KL ambiguity set
+
+EXP-129-HD-05 остаётся конечным sensitivity analysis: пять prior scenarios × четыре Gaussian sigma levels. Он не реализует REIG и не является robust optimization.
+
+В EXP-129-HD-06 добавлен affine-relaxation REIG по KL ambiguity ball вокруг reference prior. Формула, условия, режимы KKT/boundary, worst-case priors и ограничения описаны в [58_AL129_ROBUST_EXPECTED_INFORMATION_GAIN_KL_AMBIGUITY_SET.md](58_AL129_ROBUST_EXPECTED_INFORMATION_GAIN_KL_AMBIGUITY_SET.md). Текущий REIG меняет prior при фиксированном likelihood; sigma не включён в ambiguity set и не становится случайной/неопределённой величиной внутри этого REIG.
