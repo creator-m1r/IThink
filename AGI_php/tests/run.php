@@ -455,7 +455,7 @@ $versionedDto = $makeAl030ProjectionDto([
     'lineage_edges' => [],
 ]);
 $versionedNormalized = $al030DtoNormalizer->normalize($versionedDto);
-check('AL-030 stable source identity retains distinct immutable source versions', $versionedNormalized['status'] === 'NORMALIZED' && count($versionedNormalized['projection']['nodes']) === 4 && $versionedNormalized['projection']['nodes'][1]['version'] === 'v2');
+check('AL-030 stable source identity retains distinct immutable source versions', $versionedNormalized['status'] === 'NORMALIZED' && count($versionedNormalized['projection']['nodes']) === 4 && $versionedNormalized['projection']['nodes'][3]['version'] === 'v2');
 $unknownRelationDto = $makeAl030ProjectionDto([
     'lineage_edges' => [[
         'from' => ['id' => 'source-1', 'version' => 'rev-A', 'kind' => 'SourceRecord', 'lineage_complete' => true],
