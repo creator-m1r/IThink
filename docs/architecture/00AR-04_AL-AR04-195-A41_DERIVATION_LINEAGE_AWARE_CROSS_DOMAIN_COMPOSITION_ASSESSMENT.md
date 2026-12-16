@@ -532,17 +532,3 @@ The completeness manifest has exactly `lineage_complete: bool` and `gaps: list`.
 
 The normalizer preserves digest records, causal context, timestamps, signature reference, authorization scope, privacy labels, retention class, trust snapshot reference and completeness manifest as opaque metadata. It does not interpret them as verified facts. The projection's `acceptanceStatus` remains `NOT_ASSESSED`; no trust decision or knowledge promotion is possible.
 
-### 12.4. Normalized projection envelope v1
-
-The PHP adapter consumes a normalized projection DTO, not an unparsed raw AL-030 ProvenanceEnvelope. Its required fields are:
-
-- projection_schema_version = 1;
-- envelope_id and producer_node_id;
-- nodes[] with id, kind, optional version and explicit lineage_complete;
-- edges[] with from, to and relation.
-
-The normalized direction convention is upstream/dependency → downstream/derived result for provenance edges. The AL-030 owning subsystem is responsible for normalizing source-native edge direction before this adapter is called.
-
-Unknown node kinds are preserved as opaque_external nodes and force partial projection. Unknown relations are retained as UNRESOLVED_RELATION edges, mark both endpoints incomplete and create explicit gaps. Missing endpoints become opaque incomplete placeholders. Unsupported schema versions, malformed records, duplicate IDs and cycles in provenance/dependency edges are rejected.
-
-The adapter returns PROJECTED_COMPLETE or PROJECTED_PARTIAL, but acceptanceStatus is always NOT_ASSESSED. This output is a graph projection only; it is not a trusted ProvenanceBundle, does not verify signatures or producer authorization, does not evaluate trust/access/retention policy, and cannot publish or promote knowledge.
