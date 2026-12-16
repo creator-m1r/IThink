@@ -31,7 +31,9 @@
 - различает `SHARED_DEPENDENCY_FOUND`, `UNKNOWN_LINEAGE` и `NO_SHARED_RECORDED_ANCESTOR_NOT_PROOF_OF_INDEPENDENCE`;
 - строит dependency components по установленным общим предкам;
 - отдельно сохраняет пары с неизвестной lineage;
-- формирует детерминированный SHA-256 fingerprint по отсортированным ID, типам, версиям и признаку полноты;
+- формирует детерминированный SHA-256 fingerprint с учётом полного набора узлов и рёбер ancestral subgraph, включая topology; одинаковый набор предков при разных derivation paths даёт разные fingerprints;
+- канонизирует вложенные metadata maps, сохраняя порядок списков, и делает graph hash независимым от порядка добавления узлов/рёбер;
+- при сравнении target с самим собой возвращает отдельный `IDENTICAL_TARGET`, а не ложный статус отсутствия общей зависимости;
 - сериализует полный граф в канонический порядок узлов и рёбер и возвращает schema version + SHA-256 graph hash.
 
 Критическое ограничение: отсутствие общего предка в зарегистрированном графе не считается доказательством независимости. Компонент сообщает только об отсутствии общей зарегистрированной зависимости в пределах предоставленного графа.
@@ -56,7 +58,7 @@
 
 ### 2.3. `AGI_php/tests/run.php`
 
-Добавлены 19 регрессионных проверок:
+Добавлены 22 регрессионные проверки:
 
 1. неполные provenance links дают `LINEAGE_INCOMPLETE`;
 2. multi-parent composition сохраняет все корневые источники;
@@ -76,7 +78,10 @@
 16. graph snapshot содержит корректно сформированный SHA-256 hash;
 17. legacy checksum без source identity сохраняет прежний формат;
 18. явная source identity участвует в checksum;
-19. пустая source identity отклоняется с `G75-E12`.
+19. пустая source identity отклоняется с `G75-E12`;
+20. сравнение одного target с самим собой возвращает `IDENTICAL_TARGET`;
+21. fingerprint различает графы с одинаковыми множествами предков, но разной топологией вывода;
+22. канонический graph hash не зависит от порядка добавления узлов и рёбер.
 
 ## 3. Изменения CI
 
@@ -109,11 +114,11 @@
 
 ## 5. Runtime verification status
 
-The PHP test step in GitHub Actions run **1298** completed successfully after all 19 AL-195-A41 regression fixtures, including legacy checksum compatibility and explicit source-identity validation, were added. The remaining structural-validation, C++ build and integration steps were still in progress when this report version was authored; therefore this report does not claim that the complete workflow had already concluded successfully.
+The PHP test step in GitHub Actions run **1302** is the verification target for the latest 22 AL-195-A41 fixtures, including identical-target handling, topology-sensitive fingerprints and insertion-order-independent graph hashes. Its outcome is recorded only after the workflow completes; earlier run 1298 passed the previous 19-fixture suite.
 
 The earlier full-suite attempt exposed an existing AL-131 constructor argument mismatch. The call in `DiscrepancyHypothesisSynthesis::generateCandidate()` supplied a string where `counterexample_set` requires an array. The missing empty array argument was added, after which the PHP suite passed in run 1275. The corrected test and source-identity changes were subsequently exercised by run 1277.
 
-The 19 new checks are synthetic deterministic regression fixtures. The 19-check suite completed with exit code 0 in run 1298; this is runtime regression evidence, not execution of EXP-75. They are **not** the 30 scenarios of EXP-75 and do not constitute scientific or empirical validation.
+The 22 new checks are synthetic deterministic regression fixtures. The previous 19-check subset completed with exit code 0 in run 1298. The three additional checks are pending the latest workflow run; this is runtime regression evidence, not execution of EXP-75. They are **not** the 30 scenarios of EXP-75 and do not constitute scientific or empirical validation.
 
 ## 6. Explicitly not implemented
 
@@ -147,6 +152,6 @@ No automatic admission into persistent knowledge, no automatic self-modification
 
 ## 8. Conclusion
 
-A real, testable lineage foundation now exists in PHP: multi-parent traversal, explicit stable source identity, common-ancestor detection, dependency components, cycle rejection, deterministic fingerprints and conservative unknown handling.
+A real, testable lineage foundation now exists in PHP: multi-parent traversal, explicit stable source identity, common-ancestor detection, dependency components, cycle rejection, topology-sensitive deterministic fingerprints, canonical graph snapshots and conservative unknown handling.
 
 The work remains a partial implementation of AL-195-A41. It does not yet decide whether evidence is statistically independent, whether two domains share a causal mechanism, or whether a composed law is empirically valid. Those questions remain separate obligations for subsequent modules and experiments.
