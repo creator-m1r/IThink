@@ -655,3 +655,29 @@
 - 96 оценивает target-specific causal estimand при selection diagram, sufficient adjustment set, overlap и sensitivity analysis.
 
 **Научная граница:** измерительная инвариантность не доказывает причинную эквивалентность; shift taxonomy зависит от factorization и assumptions; subgroup findings подвержены multiplicity и overestimation; transportability требует условий для source validity, selection, effect modification и positivity. Ни один estimator не исправляет произвольную неидентифицируемость. Спецификации 93–96 — инженерные процедуры IThink, не валидированные целиком публикациями. EXP-93–96 не выполнялись.
+
+
+## 54. Многокритериальные решения, робастный выбор, обратимость и human-AI delegation (97–100)
+
+Рецепты: 97–100.
+
+- Borgonovo, E., Jose, V. R. R., Knowlton, M., Shachter, R., Siebert, J. U. & Ulu, C. (2026). *Fifty years of decision analysis in operational research: A review*. European Journal of Operational Research 329(2), 355–377. https://doi.org/10.1016/j.ejor.2025.05.023. Обзор value-focused thinking, influence diagrams, uncertainty elicitation, sensitivity analysis и value of information. Основание для структуры анализа, но не источник универсальных предпочтений.
+- Keeney, R. L. & Raiffa, H. (1993). *Decisions with Multiple Objectives: Preferences and Value Tradeoffs*. Cambridge University Press. Основа многокритериальных value tradeoffs.
+- Belton, V. & Stewart, T. J. (2002). *Multiple Criteria Decision Analysis: An Integrated Approach*. Springer. MCDA, dominance, Pareto analysis и sensitivity.
+- Kuhn, D., Shafiee, S. & Wiesemann, W. (2025). *Distributionally robust optimization*. Acta Numerica 34, 579–804. https://doi.org/10.1017/S0962492924000084. Обзор ambiguity sets и оптимизации при неопределённом распределении; результат зависит от построения ambiguity set.
+- Delage, E. & Ye, Y. (2010). *Distributionally robust optimization under moment uncertainty with application to data-driven problems*. Operations Research 58(3), 595–612. https://doi.org/10.1287/opre.1090.0741.
+- Wiesemann, W., Kuhn, D. & Sim, M. (2014). *Distributionally robust convex optimization*. Operations Research 62(6), 1358–1376. https://doi.org/10.1287/opre.2014.1314.
+- Dixit, A. K. & Pindyck, R. S. (1994). *Investment Under Uncertainty*. Princeton University Press. Real options and irreversible commitment.
+- Trigeorgis, L. (1996). *Real Options: Managerial Flexibility and Strategy in Resource Allocation*. MIT Press.
+- Agarwal, N., Moehring, A. & Wolitzky, A. (2026). *Designing Human-AI Collaboration: A Sufficient-Statistic Approach*. Working paper, 20 January 2026. https://economics.mit.edu/sites/default/files/inline-files/AI_Design__Sufficient_Statistics%20Jan%2020%202026.pdf. Онлайн-эксперимент по fact-checking: селективная автоматизация уверенных случаев и передача неопределённых человеку была предпочтительна в изученной постановке; вывод не универсален.
+- Jabbour, S. et al. (2025). *On the Limits of Selective AI Prediction: A Case Study in Clinical Decision Making*. arXiv:2508.07617. https://arxiv.org/abs/2508.07617. Исследование с клиницистами показывает, что abstention может изменить не только ошибки AI, но и ошибки/пропуски человеческих решений.
+- *Human at the Center: A Framework for Human-Driven AI Development* (2025). https://doi.org/10.1002/aaai.70043. Концептуальная рамка human-driven AI, selective prediction и deferral.
+- Wolczynski, N., Liel, Y., Saar-Tsechansky, M. & Zalmanson, L. (2026). *The Differential Effects of AI Abstention on Advice Acceptance*. arXiv:2610.27258. https://arxiv.org/abs/2610.27258. Предварительное исследование различий в реакции пользователей на abstention; требует независимой репликации.
+
+**Перенос в IThink:**
+- 97 формирует прозрачный многокритериальный tradeoff record без скрытых весов и без компенсации hard constraints;
+- 98 проверяет решение относительно множества допустимых моделей и распределений, ограничивая robustness конкретным ambiguity set;
+- 99 сравнивает staged commitment, wait, rollback и immediate commitment с учётом цены необратимости и задержки;
+- 100 выбирает режим автономии, поддержки, передачи и отказа, измеряя последствия для всей системы человек–ИИ.
+
+**Научная граница:** MCDA не создаёт объективных предпочтений; Pareto optimality не равна универсальному благу; DRO зависит от ambiguity set и loss; real-options valuation зависит от предпосылок о времени и обратимости; human-AI outcomes зависят от интерфейса, компетенции, контекста и поведения человека. Ни одна публикация не подтверждает IThink целиком. EXP-97–100 не выполнялись.
