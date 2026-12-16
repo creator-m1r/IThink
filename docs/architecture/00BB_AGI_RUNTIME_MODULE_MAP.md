@@ -1532,3 +1532,46 @@ All recipes 97–100 remain L1; EXP-97–100 are planned, not executed. Runtime 
 **Научные основания и полный протокол:** [27_AL134_COMPUTATIONAL_PRINCIPLES_AND_CERTIFIED_BOUNDS.md](../experiments/27_AL134_COMPUTATIONAL_PRINCIPLES_AND_CERTIFIED_BOUNDS.md).
 
 **Зрелость:** L1 specification; 128 процедурных этапов, 40 инвариантов, 26 запланированных экспериментов. Runtime-компоненты предложены, но не реализованы/не проверены.
+
+
+
+---
+
+## 54. AL-135: автономное формирование исследовательских задач и замкнутый цикл экспериментального открытия
+
+**AutonomousResearchCycleManager** связывает выявление пробелов знаний, формирование вопросов, построение конкурирующих гипотез, вывод различающих предсказаний, проектирование экспериментов, разрешённое исполнение, независимый анализ и версионируемое обновление общего knowledge/evidence graph. AL-135 — исследовательская функция единой Cognitive Identity, а не отдельный автономный субъект.
+
+**Поток:**
+
+`Knowledge Snapshot → Gap Detection & Provenance Audit → Question Operationalization → Prior-Art Review → Competing Hypothesis Space → Pre-registered Predictions → Discriminating Experiment Design → Feasibility/Safety/Permission Gate → Authorized Execution → Immutable Observations → Independent Analysis → Replication/Sensitivity Review → Scoped Conclusion → Governance Knowledge Update → Next-Question Prioritization → Full Cycle Audit`
+
+**Предлагаемые компоненты:** `KnowledgeGapDetector`; `KnowledgeCoverageAuditor`; `SearchCompletenessAuditor`; `ContradictionAndScopeMapper`; `ResearchQuestionGenerator`; `QuestionOperationalizationChecker`; `PriorArtAndNoveltyAuditor`; `ResearchDependencyGraph`; `HypothesisSpaceBuilder`; `AlternativeExplanationGenerator`; `NullHypothesisBuilder`; `HypothesisConsistencyChecker`; `PredictionDerivationEngine`; `PredictionPreRegistrationStore`; `DiscriminatingConditionFinder`; `ObservationalIndistinguishabilityChecker`; `ExperimentDesignGenerator`; `BayesianInformationGainEstimator`; `RobustExperimentDesignEvaluator`; `PowerAndSampleSizeAnalyzer`; `ConfounderAndNuisanceAuditor`; `ExperimentFeasibilityChecker`; `ResearchSafetyAndPermissionGate`; `ProtocolVersionController`; `ExperimentExecutionAdapter`; `ImmutableObservationStore`; `DataLineageTracker`; `IndependentAnalysisRunner`; `ReplicationAndReproducibilityChecker`; `HypothesisUpdateEngine`; `ResearchConclusionBuilder`; `NegativeResultRegistry`; `ResearchPriorityParetoPlanner`; `ResearchCycleAuditor`; `KnowledgeGovernanceAdapter`; `NextQuestionScheduler`.
+
+**Обязательные контракты:**
+- единая Cognitive Identity и общий versioned knowledge/evidence store сохраняются; исследовательские роли — компетенции единого runtime;
+- gap detection отличает epistemic gap от search/index/access failure;
+- idea, research question, hypothesis, prediction, observation и conclusion — разные типы данных;
+- operationalized question имеет scope, observable/formal criterion, success/disconfirmation criteria и feasible test path;
+- prior-art review и novelty status фиксируются отдельно от truth claim;
+- hypothesis set сохраняет конкурирующие объяснения, null/measurement-error alternatives и derivation traces;
+- prediction и analysis plan фиксируются до раскрытия test data; post hoc changes версионируются;
+- эксперимент должен различать predictions в рамках доступного измерительного разрешения; observational indistinguishability явно фиксируется;
+- expected information gain — один из критериев, а не единственная мера ценности; assumptions prior/likelihood сохраняются;
+- confounders, nuisance variables, power, randomization, replication и measurement uncertainty учитываются или явно остаются unknown;
+- raw observations неизменяемы; производные данные имеют provenance/lineage;
+- simulation, synthetic data и real-world observations типизированы раздельно;
+- отрицательные, нулевые, неудачные, прерванные и невоспроизводимые результаты сохраняются;
+- отсутствие статистической значимости не доказывает нулевой эффект; статистическая значимость не доказывает причинность;
+- inconclusive/underpowered/confounded не переводятся в supported;
+- producer и independent verifier разделены; повторный анализ и replication учитываются отдельно;
+- physical/external experiments требуют permission gate, safety review, stop/abort rules и human oversight по risk class;
+- высокая ожидаемая информация не отменяет безопасность, законность, этику и права людей;
+- conclusion ограничен данными, моделью и scope; knowledge update проходит governance;
+- приоритизация хранит Pareto trade-offs и rationale, защищается от metric gaming;
+- полный lineage от gap до conclusion и следующего вопроса обязателен;
+- EXP-135-01–28 запланированы, не выполнены; runtime implementation и реальное автоматическое исследование не заявляются;
+- AL-135 не доказывает сознание, субъектность, понимание или достижение AGI.
+
+**Научные основания и полный протокол:** [28_AL135_AUTONOMOUS_RESEARCH_QUESTION_FORMATION_AND_CLOSED_LOOP_DISCOVERY.md](../experiments/28_AL135_AUTONOMOUS_RESEARCH_QUESTION_FORMATION_AND_CLOSED_LOOP_DISCOVERY.md).
+
+**Зрелость:** L1 specification; 147 процедурных этапов, 44 инварианта, 28 запланированных экспериментов. Runtime-компоненты предложены, но не реализованы/не проверены.
