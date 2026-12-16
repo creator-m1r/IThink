@@ -312,3 +312,44 @@ Observed Failure → Immutable Error Episode → Stage/Provenance Attribution �
 Нельзя скрывать неразрешённые value conflicts, произвольно выбирать веса, считать worst-case единственно рациональным, принимать rollback на веру, считать abstention безопасным по определению или расширять автономию по одному benchmark score.
 
 Ни один контур не может менять цели, предпочтения, полномочия или правила сам по себе. Требуются provenance, explicit approval, versioning, independent tests and rollback. Рецепты 97–100 имеют L1; EXP не выполнены, runtime не заявляется. Научные якоря — раздел 54 `docs/sources/04_BRAIN_SCIENCE_ANCHORS_FOR_ALGORITHMS.md`.
+
+
+---
+
+## 19. Runtime: обнаружение незапланированных последствий (101)
+
+**UnplannedConsequenceMonitor (101)** является частью единого когнитивного runtime и той же Cognitive Identity. Он не создаёт отдельную цель, независимую память или новые полномочия.
+
+Входы:
+- immutable Action/Intervention Record;
+- Forecast Coverage Set из 85;
+- исходный контекст, baseline и версии среды;
+- наблюдения после действия с provenance и quality;
+- карта наблюдаемости и затронутых сторон;
+- safety limits, authority и escalation policy.
+
+Выходы:
+- Unplanned Consequence Register (UCR);
+- Coverage and Missingness Map;
+- Baseline/Follow-up Comparison Ledger;
+- Affected-Unit Matrix;
+- Candidate Mechanism Graph;
+- causal status, assumptions, limits and escalation recommendation.
+
+Порядок:
+`Action Snapshot → Forecast Coverage Match → Coverage Map → Open-Ended Signal Search → Measurement Validation → Stakeholder/Distribution Assessment → Competing Causes → Causal Identification Handoff → Authorized Escalation → Evidence Update`.
+
+Runtime contracts:
+- forecast и исходные наблюдения immutable;
+- отсутствие наблюдения не является доказательством отсутствия эффекта;
+- UCC вне forecast coverage не считается автоматически причинным;
+- агрегат не скрывает subgroup harm;
+- множественный поиск и зависимость источников фиксируются;
+- UNKNOWN и NOT_IDENTIFIED являются допустимыми статусами;
+- causal status содержит assumptions и scope;
+- серьёзный сигнал передаётся по существующему safety workflow;
+- 101 не имеет полномочий самостоятельно останавливать, откатывать, менять policy или production code;
+- любые действия требуют authority через существующие gates 51/52/99/100;
+- один UCR связывает action, evidence, models, affected units, decision and outcome в единой Cognitive Identity.
+
+Алгоритм 101 остаётся L1. EXP-101-01–12 не выполнены; runtime-код и практическая эффективность не заявляются.
