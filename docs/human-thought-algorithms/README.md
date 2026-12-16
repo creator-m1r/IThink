@@ -7,7 +7,7 @@
 
 [15 Cycle](15_UNIFIED_COGNITIVE_CYCLE.md) · [00BB Runtime](../architecture/00BB_AGI_RUNTIME_MODULE_MAP.md) · [00BA Theory](../architecture/00BA_FUNCTIONAL_UNIFIED_BRAIN_ALGORITHMS.md)
 
-## Рецепты единого мозга (07–72)
+## Рецепты единого мозга (07–76)
 
 | # | Файл | Зерно |
 |---|------|-------|
@@ -68,6 +68,10 @@
 | 70 | [Внутренний диалог и согласование когнитивных позиций](70_INTERNAL_DIALOGUE_AND_PERSPECTIVE_COORDINATION.md) | Inner speech / perspective coordination / argument audit / abstention |
 | 71 | [Иерархическое абстрагирование и формирование понятий](71_HIERARCHICAL_ABSTRACTION_AND_CONCEPT_FORMATION.md) | Concept formation / abstraction hierarchy / compositionality / transfer |
 | 72 | [Открытие, синтез и проверка новых алгоритмов](72_DISCOVERY_SYNTHESIS_AND_VALIDATION_OF_NEW_ALGORITHMS.md) | Program synthesis / trace induction / counterexamples / governed admission |
+| 73 | [Обнаружение функциональных пробелов в графе алгоритмов](73_FUNCTIONAL_GAP_DETECTION_IN_ALGORITHM_GRAPHS.md) | Functional coverage / graph reachability / gap hypotheses |
+| 74 | [Типизированные контракты операций и совместимость интерфейсов](74_TYPED_OPERATION_CONTRACTS_AND_INTERFACE_COMPATIBILITY.md) | Preconditions / postconditions / semantic compatibility |
+| 75 | [Трассировка преобразований информации и потерь](75_INFORMATION_TRANSFORMATION_AND_LOSS_PROVENANCE.md) | Data lineage / transformation ledger / information loss |
+| 76 | [Выбор способа закрытия пробела и регрессионная проверка](76_GAP_REPAIR_COMPOSITION_AND_REGRESSION_VERIFICATION.md) | Repair selection / regression / rollback / governance |
 
 ## Базовый контур
 
