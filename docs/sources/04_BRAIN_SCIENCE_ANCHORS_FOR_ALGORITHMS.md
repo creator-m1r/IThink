@@ -485,3 +485,46 @@
 - Fleming, S. M. (2026). *Towards an integrative neuroscience of metacognition*. Nature Reviews Neuroscience 27, 789–806. https://doi.org/10.1038/s41583-026-01081-x . Метакогнитивная оценка и контроль.
 
 **Правила переноса:** прогноз фиксируется до исхода; независимая проверка и holdout отделяются от разработки; изменение модели версионируется и откатывается; код не переписывается автоматически. EXP-68-01–12 не выполнялись.
+
+
+## 44. Непрерывность когнитивной идентичности и состояния во времени
+Практический алгоритм: `docs/human-thought-algorithms/69_COGNITIVE_IDENTITY_AND_TEMPORAL_CONTINUITY.md`.
+
+- Sedikides, C., Hong, E. K. & Wildschut, T. (2023). *Self-Continuity*. Annual Review of Psychology 74, 333–361. https://doi.org/10.1146/annurev-psych-032420-032236 . Психологические формы связи прошлого, настоящего и будущего «я».
+- Wardell, V. & Palombo, D. J. (2024). *Stability and malleability of emotional autobiographical memories*. Nature Reviews Psychology 3, 393–406. https://doi.org/10.1038/s44159-024-00312-1 . Автобиографические воспоминания пластичны и могут реконструироваться.
+- Schacter, D. L. & Thakral, P. P. (2024). *Constructive Memory and Conscious Experience*. Journal of Cognitive Neuroscience 36(8), 1567–1577. https://doi.org/10.1162/jocn_a_02201 . Конструктивная память и моделирование возможного будущего.
+- Davis, O. M., Tippett, L. J. & Addis, D. R. (2026). *Towards a comprehensive understanding of the processes underlying phenomenological continuity*. Philosophical Transactions of the Royal Society B 381:20250162. https://doi.org/10.1098/rstb.2025.0162 . Обзор процессов непрерывности за пределами эпизодической памяти.
+
+**Правила переноса:** операционная преемственность идентификатора не доказывает феноменальное сознание; не сводить непрерывность к одному архиву; реконструкции и симуляции отделять от фактов; разрывы не заполнять вымыслом. EXP-69-01–12 не выполнялись.
+
+## 45. Внутренний диалог и согласование когнитивных позиций
+Практический алгоритм: `docs/human-thought-algorithms/70_INTERNAL_DIALOGUE_AND_PERSPECTIVE_COORDINATION.md`.
+
+- *The multifaceted nature of inner speech: Phenomenology, neural correlates, and implications for aphasia and psychopathology* (2025). PubMed PMID 40611622. https://pubmed.ncbi.nlm.nih.gov/40611622/ . Обзор монологических, диалогических, вызываемых и спонтанных форм внутренней речи.
+- Liang, T. et al. (2024). *Encouraging Divergent Thinking in Large Language Models through Multi-Agent Debate*. EMNLP 2024. https://aclanthology.org/2024.emnlp-main.992/ . Дебаты могут поддерживать дивергентный поиск, но зависят от механизма и качества судьи.
+- *“Tipping the Balance”: Human Intervention in Large Language Model Multi-Agent Debate* (2024). https://doi.org/10.1002/pra2.1034 . Роль механизма человеческого участия и ограниченность синтетического воспроизведения участников.
+- Hermans, H. J. M. (2025). *Dialogical Self Theory: Playing with Positions Seriously*. https://doi.org/10.1080/10720537.2025.2554100 . Теоретическая рамка диалогических позиций и её ограничения.
+
+**Правила переноса:** позиции являются процедурами одной Cognitive Identity, а не отдельными внутренними субъектами; повтор аргумента не создаёт независимое свидетельство; разногласие может остаться нерешённым. EXP-70-01–12 не выполнялись.
+
+## 46. Иерархическое абстрагирование и формирование понятий
+Практический алгоритм: `docs/human-thought-algorithms/71_HIERARCHICAL_ABSTRACTION_AND_CONCEPT_FORMATION.md`.
+
+- Riveland, R., Pouget, A. & Driscoll, L. (2026). *The compositionality continuum as a principle for studying the neural basis of intelligence*. Nature Neuroscience 29, 2067–2080. https://doi.org/10.1038/s41593-026-02382-1 . Композиционность рассматривается как спектр механизмов и форм представления.
+- Li, J.-J. & Collins, A. G. E. (2025). *An algorithmic account for how humans efficiently learn, transfer, and compose hierarchically structured decision policies*. Cognition 254, 105967. https://doi.org/10.1016/j.cognition.2024.105967 . Иерархические политики, обучение, перенос и рекомбинация.
+- Corral, D. & Jones, M. (2026). *Encouraging unitary and compositional representations for relational concept learning*. Cognition 266, 106303. https://doi.org/10.1016/j.cognition.2025.106303 . Экспериментальное сравнение унитарных и композиционных представлений.
+- Wetzel, M. & Kurtz, K. J. (2025). *Featural relations in concept learning and generalization*. Cognition 261, 106147. https://doi.org/10.1016/j.cognition.2025.106147 . Роль отношений между признаками в обучении понятий.
+- Li, J. & Deng, S. W. (2025). *Common and distinct neural substrates of rule- and similarity-based category learning*. Cognition 261, 106143. https://pubmed.ncbi.nlm.nih.gov/40239456/ . Различия rule-based и similarity-based категоризации.
+
+**Правила переноса:** понятие зависит от задачи; IS-A не смешивать со сходством и частью; unitary и compositional представления проверять, а не выбирать заранее; границы обобщения подтверждать holdout и контрпримерами. EXP-71-01–12 не выполнялись.
+
+## 47. Открытие, синтез и проверка новых алгоритмов
+Практический алгоритм: `docs/human-thought-algorithms/72_DISCOVERY_SYNTHESIS_AND_VALIDATION_OF_NEW_ALGORITHMS.md`.
+
+- Kramer, S. et al. (2026). *Automated Scientific Discovery: From Equation Discovery to Autonomous Discovery Systems*. Machine Learning 115, article 109. https://doi.org/10.1007/s10994-025-06955-2 . Обзор автоматизированного научного открытия и замкнутых циклов.
+- *A multi-agent system for automating scientific discovery* (2026). Nature 655, 497–505. https://www.nature.com/articles/s41586-026-10652-y . Демонстрация автоматизации отдельных стадий гипотез, экспериментов и анализа; не основание для автономного изменения IThink.
+- Ferreira, M., Nicolet, V., Dodds, J. & Kroening, D. (2025). *Program Synthesis From Partial Traces*. arXiv:2504.14480. https://arxiv.org/abs/2504.14480 . Preprint о синтезе программ из частичных трасс; предварительный статус сохраняется.
+- Liu, J. et al. (2025). *Iterative program synthesis with code knowledge*. Information Sciences 712, 122156. https://doi.org/10.1016/j.ins.2025.122156 . Итеративное уточнение пространства компонентного синтеза.
+- Kobayashi, N. et al. (2025). *Towards neural-network-guided program synthesis and verification*. Formal Methods in System Design 67, 222–254. https://doi.org/10.1007/s10703-024-00468-9 . Синтез и проверка программ/инвариантов.
+
+**Правила переноса:** трассы не доказывают универсальность; holdout отделяется до синтеза; сохраняются альтернативные программы и контрпримеры; новый алгоритм не допускается автоматически; AL-AR04 ID назначается только после catalog gate. EXP-72-01–12 не выполнялись.
