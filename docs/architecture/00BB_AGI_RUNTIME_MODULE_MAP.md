@@ -579,3 +579,34 @@ All recipes 97–100 remain L1; EXP-97–100 are planned, not executed. Runtime 
 - глобальная согласованность не объявляется доказательством истинности или субъективного сознания.
 
 **Статус:** спецификация L1; EXP-110-01–22 не выполнены; runtime-реализация и независимая валидация не заявляются.
+
+
+---
+
+## 27. Runtime: наблюдаемость когнитивного процесса и аудит собственного мышления (111)
+
+**CognitiveProcessObservabilityMonitor** регистрирует проверяемые события исполнения, строит Process Trace, сопоставляет трассу с Execution Contract, оценивает покрытие наблюдения, обнаруживает отклонения и готовит предложения корректировки. Модуль не является предметным исполнителем и не получает полномочий менять действующие алгоритмы.
+
+**Поток:**
+
+`Goal + Execution Contract + Versioned Workspace → Process Boundary → CPE Instrumentation → Causal Trace Assembly → Coverage & Integrity Audit → Contract Deviation Register → Progress/Regression Audit → Competing Process Hypotheses → Discriminating Test Request → Self-Audit Record → Governed Control Proposal → Shadow Evaluation → Approved Intervention / Abstention → New Process Segment`.
+
+**Входные контракты:** 15 — когнитивный цикл; 20/63 — самомодель и метакогнитивная оценка; 39/81 — диагностика трасс и Error Episode; 68 — экспериментальный цикл; 69 — версии состояния; 77/78 — прогресс и циклы; 100 — handoff/abstention; 103 — конфликт; 106 — причинное время; 109 — фактические ресурсы; 110 — параллельные процессы, causal context и Workspace snapshots.
+
+**Обязательные записи:** Cognitive Process Event (CPE); Execution Contract; Process Trace; Process Coverage Map; Contract Deviation Register; Process Hypothesis Set; Self-Audit Record; Control Proposal; Intervention Record; Recovery Record. События неизменяемы; исправления добавляются новыми версиями/событиями.
+
+**Контракты:**
+- мониторинг отделён от предметного исполнения и от полномочий контроля;
+- event_time отделён от recorded_time; причинный порядок не выводится только из часов;
+- отсутствие события не означает отсутствия действия; coverage указывается по классам операций;
+- самоотчёт исполнителя не заменяет инструментальную проверку;
+- отклонение от плана не считается автоматически ошибкой или root cause;
+- повторы проверяются в контексте цели и прогресса; итерационные циклы не блокируются только за повторяемость;
+- альтернативные объяснения и неизвестные сохраняются до различающего теста;
+- уверенность не выводится из длины трассы или количества событий;
+- несанкционированное изменение алгоритмов, целей и safety policy запрещено;
+- исправления проходят governance, shadow evaluation, regression checks и rollback;
+- приватность, access scope и overhead инструментирования являются частью аудита;
+- Process Trace не доказывает истинность вывода, субъективное переживание или сознание.
+
+**Статус:** спецификация L1; EXP-111-01–22 запланированы и не выполнены; runtime-реализация и независимая валидация не заявляются.
