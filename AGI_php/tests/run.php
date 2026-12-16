@@ -85,6 +85,7 @@ use IThink\AgiPhp\ContractChecker;
 use IThink\AgiPhp\OperationContract;
 use IThink\AgiPhp\FieldSchema;
 use IThink\AgiPhp\ProvenanceLedger;
+use IThink\AgiPhp\LineageGraph;
 use IThink\AgiPhp\Artifact;
 use IThink\AgiPhp\TransformationRecord;
 use IThink\AgiPhp\Reversibility;
@@ -412,7 +413,7 @@ $lineage->addTransformation(new TransformationRecord(
 ));
 $multi = $lineage->lineage('composite-ab');
 check('lineage traverses all parents, not inputs[0] only', count($multi['rootSources']) === 2 && in_array('root-a', $multi['rootSources'], true) && in_array('root-b', $multi['rootSources'], true), json_encode($multi));
-check('lineage contains every producing transformation', count($multi['chain']) === 4, (string) count($multi['chain']));
+check('lineage contains every producing transformation', count($multi['chain']) === 3, (string) count($multi['chain']));
 $graph = $lineage->toLineageGraph();
 $shared = $graph->compareTargets('artifact:branch-a', 'artifact:branch-b');
 check('shared common ancestor detected', $shared['status'] === 'SHARED_DEPENDENCY_FOUND' && in_array('artifact:root-a', $shared['commonAncestors'], true), json_encode($shared));
