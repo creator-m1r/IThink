@@ -123,6 +123,7 @@ final class DiscrepancyHypothesisSynthesis
             [],
             [],
             [],
+            [],
             'pending_verification',
             'pending',
             'requires_discriminating_test',
