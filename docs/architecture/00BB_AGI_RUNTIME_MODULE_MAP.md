@@ -2179,4 +2179,4 @@ All recipes 97–100 remain L1; EXP-97–100 are planned, not executed. Runtime 
 
 **Научная основа и полный протокол:** [45_AL152_HIERARCHICAL_SEMANTIC_MEMORY_AND_CONTEXTUAL_KNOWLEDGE_INTEGRATION.md](../experiments/45_AL152_HIERARCHICAL_SEMANTIC_MEMORY_AND_CONTEXTUAL_KNOWLEDGE_INTEGRATION.md).
 
-**Зрелость:** L1 specification; 260 процедурных шагов, 80 инвариантов, 50 запланированных экспериментов.
+**Зрелость:** L1 specification; 260 процедурных шагов, 87 инвариантов, 50 запланированных экспериментов.
