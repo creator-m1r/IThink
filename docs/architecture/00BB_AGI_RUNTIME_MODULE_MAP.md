@@ -215,3 +215,31 @@ Current Trace → Error Episode → Attribution/Provenance → Historical Case R
 - 84 может рекомендовать REJECT/RESTRICT/SHADOW/LIMITED_ADMISSION/RETEST/RETIRE, но governance approval остаётся отдельным действием.
 
 Рецепты 81–84 имеют L1; EXP-81–84 не выполнены. Runtime-реализация и эффективность не заявляются.
+
+
+---
+
+## 14. Runtime: Forecast Ledger, Causal Diagnosis and Model Change Control
+
+Новые runtime-компоненты работают поверх общей версионированной памяти и не обходят контракты 73–76:
+
+1. **ForecastLedger (85):** immutable pre-action forecast records, targets, horizons, model version, baseline, uncertainty, outcome protocol and provenance. Outcome join разрешён только при совпадении target/units/context/horizon и подтверждённом execution status.
+2. **ForecastErrorDiagnoser (86):** residual profiles, first-divergence intervals, scenario/execution/measurement/model error decomposition, competing-cause hypotheses, identifiability status and diagnostic test plan.
+3. **CounterfactualEvaluationGate (87):** estimand contract, treatment-version consistency, positivity/overlap, exchangeability assumptions, missingness/selection diagnostics, sensitivity and transportability checks. При NOT_IDENTIFIED численная контрфактическая претензия блокируется.
+4. **CausalModelChangeController (88):** evidence bundle, model delta, dependence audit, split isolation, replay, shadow mode, regression, applicability envelope, separate approval, versioned admission and rollback.
+
+Data flow:
+`Forecast → Execution ACK → Outcome Observation → Evaluation → Error Diagnosis → Identification Gate → Candidate Model Delta → Independent Validation → Approval → Admission/Rollback`.
+
+Runtime-ограничения:
+- Forecast Record фиксируется до действия; ретроспективный прогноз маркируется отдельно;
+- factual observations, model predictions, simulations и hypotheses имеют разные типы данных;
+- отсутствие фактического контрфактического исхода не заполняется генерацией модели;
+- calibration не объявляется по единичному случаю и не переносится между средами без проверки;
+- scenario deviation не смешивается с model miscalibration;
+- одинаковая первичная запись не учитывается несколько раз после преобразования/копирования;
+- candidate model работает в shadow mode до отдельного approval;
+- hard constraints имеют veto; рост среднего score не отменяет safety constraints;
+- rollback восстанавливает parent version, сохраняя provenance и regression evidence.
+
+Все рецепты 85–88 имеют L1; EXP-85–88 не выполнены. Runtime-реализация не заявляется.
