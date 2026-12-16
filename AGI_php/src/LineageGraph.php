@@ -130,10 +130,17 @@ enum LineageEdgeType: string
             self::Contradicts,
             self::Qualifies,
             self::VerifiedBy,
+            self::SharesDataWith,
             self::Cites,
             self::Supersedes,
             self::UsedInDecision => false,
         };
+    }
+
+    /** Symmetric dependency associations do not belong in the directed ancestry DAG. */
+    public function isDependencyAssociation(): bool
+    {
+        return $this === self::SharesDataWith;
     }
 
     /** Map AL-030 relation names into the internal typed vocabulary. */
@@ -158,6 +165,7 @@ enum LineageEdgeType: string
             'constrained_by' => self::ConstrainedBy,
             'evaluated_on' => self::EvaluatedOn,
             'reported_in' => self::ReportedIn,
+            'shares_data_with' => self::SharesDataWith,
             default => null,
         };
     }
@@ -350,7 +358,8 @@ final class LineageGraph
         } else {
             $common = array_values(array_intersect($left['ancestors'], $right['ancestors']));
             sort($common, SORT_STRING);
-            if ($common !== []) {
+            $sharedAssociations = $this->dependencyAssociationsBetween($leftId, $rightId);
+            if ($common !== [] || $sharedAssociations !== []) {
                 $status = 'SHARED_DEPENDENCY_FOUND';
             } elseif (!$left['complete'] || !$right['complete']) {
                 $status = 'UNKNOWN_LINEAGE';
@@ -361,14 +370,38 @@ final class LineageGraph
         $common = ($left['status'] !== 'TARGET_NOT_FOUND' && $right['status'] !== 'TARGET_NOT_FOUND')
             ? $this->commonAncestors($leftId, $rightId)
             : [];
+        $sharedAssociations = ($left['status'] !== 'TARGET_NOT_FOUND' && $right['status'] !== 'TARGET_NOT_FOUND')
+            ? $this->dependencyAssociationsBetween($leftId, $rightId)
+            : [];
         return [
             'left' => $leftId,
             'right' => $rightId,
             'status' => $status,
             'commonAncestors' => $common,
+            'sharedDependencyEdges' => $sharedAssociations,
             'leftLineageStatus' => $left['status'],
             'rightLineageStatus' => $right['status'],
         ];
+    }
+
+    /**
+     * Return symmetric/shared dependency associations recorded directly between targets.
+     * These links affect dependency grouping but are not ancestry edges and do not
+     * participate in the provenance DAG cycle check.
+     */
+    private function dependencyAssociationsBetween(string $leftId, string $rightId): array
+    {
+        $matches = [];
+        foreach ([[$leftId, $rightId], [$rightId, $leftId]] as [$from, $to]) {
+            foreach ($this->outgoing[$from] ?? [] as $edge) {
+                $type = LineageEdgeType::from($edge['type']);
+                if ($edge['to'] === $to && $type->isDependencyAssociation()) {
+                    $matches[] = $edge;
+                }
+            }
+        }
+        usort($matches, static fn (array $a, array $b): int => [$a['from'], $a['to'], $a['type']] <=> [$b['from'], $b['to'], $b['type']]);
+        return $matches;
     }
 
     /**
