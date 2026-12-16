@@ -628,3 +628,30 @@
 - 92 связывает adaptive design с подходящей sequential inference method, корректными repeated looks и отдельными причинами остановки.
 
 **Научная граница:** результаты идентифицируемости действуют только при предпосылках конкретных моделей и интервенционных дизайнов. Наличие residual не доказывает скрытую переменную; неразличимость может сохраняться даже после доступных вмешательств; рост выборки не устраняет структурную неидентифицируемость; статистический stopping rule не превращает вывод в универсальную причинную истину. Документы 89–92 — инженерные процедурные конструкции IThink, не валидированные целиком научными публикациями. EXP-89–92 не выполнялись.
+
+
+## 53. Измерительная сопоставимость, диагностика межсредовых сдвигов, неоднородность эффектов и transportability
+
+Рецепты: 93–96.
+
+- Bulbulia, J. A. (2024). *Methods in causal inference. Part 3: measurement error and external validity threats*. Evolutionary Human Sciences. https://doi.org/10.1017/ehs.2024.34. Причинные диаграммы для measurement error и selection restriction; сравнения между популяциями требуют явных предпосылок измерения и отбора.
+- *Rethinking measurement invariance causally* (2025). Current Research in Ecological and Social Psychology 9, 100241. https://doi.org/10.1016/j.cresp.2025.100241. Предлагает причинную перспективу measurement invariance; нарушение инвариантности может быть содержательно важным, а стандартные тесты опираются на предпосылки.
+- Millsap, R. E. (2011). *Statistical Approaches to Measurement Invariance*. Routledge. Методологическая основа configural/metric/scalar measurement invariance.
+- Putnick, D. L. & Bornstein, M. H. (2016). Measurement invariance conventions and reporting. *Developmental Review* 41, 71–90. https://doi.org/10.1016/j.dr.2016.06.004.
+- Subbaswamy, A. & Saria, S. (2020). *From development to deployment: dataset shift, causality, and shift-stable models in health AI*. Biostatistics 21(2), 345–352. https://doi.org/10.1093/biostatistics/kxz041. Связывает dataset shift, причинную структуру и устойчивость моделей в конкретной прикладной области.
+- Dharmakeerthi, K., Hur, Y. & Liang, T. (2026). *Learning When the Concept Shifts: Confounding, Invariance, and Dimension Reduction*. Journal of the American Statistical Association 121(554), 1000–1012. https://doi.org/10.1080/01621459.2026.2656457. Результаты зависят от линейной структурной модели, exogenous representations и предпосылок авторов.
+- Lipkovich, I., Svensson, D., Ratitch, B. & Dmitrienko, A. (2024). *Modern approaches for evaluating treatment effect heterogeneity from clinical trials and observational data*. Statistics in Medicine 43(22), 4388–4436. https://doi.org/10.1002/sim.10167. Обзор principled methods оценки HTE и subgroup identification.
+- von Hippel, P. T. & Schuetze, B. A. (2025). *How Not to Fool Ourselves About Heterogeneity of Treatment Effects*. Advances in Methods and Practices in Psychological Science. https://doi.org/10.1177/25152459241304347. Обсуждает ложные, нереплицируемые и завышенные HTE findings; выделяет power, shrinkage, multiplicity, interaction estimation и sensitivity.
+- Spicer, A. B., Cavalcanti, A. B. & Zampieri, F. G. (2024). *Subgroup analyses and heterogeneity of treatment effects in randomized trials: a primer for the clinician*. Current Opinion in Critical Care 30(5), 427–438. https://doi.org/10.1097/MCC.0000000000001186.
+- Manke-Reimers, F., Brugger, V., Bärnighausen, T. & Kohler, S. (2025). *When, why and how are estimated effects transported between populations? A scoping review of studies applying transportability methods*. European Journal of Epidemiology 40, 255–273. https://doi.org/10.1007/s10654-025-01217-w. Scoping review применения методов transportability.
+- Webster-Clark, M. et al. (2025). *Transporting: What Is It and How Do You Do It?* Current Epidemiology Reports 12, 19. https://doi.org/10.1007/s40471-025-00374-6. Tutorial/review по различию generalizability/transportability, условиям, adjustment sets и estimator choices.
+- *Systematic review of applied transportability and generalizability analyses: A landscape analysis* (2025). Annals of Epidemiology 104, 61–70. https://doi.org/10.1016/j.annepidem.2025.03.001.
+- Pearl, J. & Bareinboim, E. (2014). *External validity: From do-calculus to transportability across populations*. Statistical Science 29(4), 579–595. https://doi.org/10.1214/14-STS486.
+
+**Перенос в IThink:**
+- 93 превращает measurement invariance в явный gate сравнения: construct, indicators, calibration, partial invariance и запрещённые выводы;
+- 94 локализует межсредовые различия по measurement, selection, policy, distribution, conditional и dynamic mechanisms, не смешивая наблюдаемую разницу с причинным объяснением;
+- 95 оценивает heterogeneity на заранее определённой шкале и защищается от множественных разрезов, winner's curse, слабой мощности и нерепликабельности;
+- 96 оценивает target-specific causal estimand при selection diagram, sufficient adjustment set, overlap и sensitivity analysis.
+
+**Научная граница:** измерительная инвариантность не доказывает причинную эквивалентность; shift taxonomy зависит от factorization и assumptions; subgroup findings подвержены multiplicity и overestimation; transportability требует условий для source validity, selection, effect modification и positivity. Ни один estimator не исправляет произвольную неидентифицируемость. Спецификации 93–96 — инженерные процедуры IThink, не валидированные целиком публикациями. EXP-93–96 не выполнялись.
