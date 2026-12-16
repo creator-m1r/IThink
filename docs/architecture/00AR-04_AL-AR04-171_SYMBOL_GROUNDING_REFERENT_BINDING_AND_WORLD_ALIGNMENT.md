@@ -867,7 +867,7 @@ W3C. *PROV-O: The PROV Ontology*. W3C Recommendation, 30 April 2013. https://www
 - реализовать безопасное entity resolution с альтернативными гипотезами;
 - ввести измерительный контракт и калибровочную историю;
 - создать contrastive/negative datasets;
-- обеспечить абstention и отдельные статусы symbolic-only, disputed и context-limited;
+- обеспечить abstention и отдельные статусы symbolic-only, disputed и context-limited;
 - протестировать производительность на CPU-only конфигурации;
 - провести независимое повторение и только после него пересматривать зрелость.
 
