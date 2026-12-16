@@ -283,3 +283,32 @@ Observed Failure → Immutable Error Episode → Stage/Provenance Attribution �
 Допустимые результаты: COMPARABLE_WITHIN_TESTED_SCOPE, PARTIALLY_COMPARABLE, MIXED_SHIFT, NOT_IDENTIFIED, INSUFFICIENT_POWER, NO_OVERLAP, PARTIALLY_IDENTIFIED и NOT_TRANSPORTABLE_WITH_AVAILABLE_DATA.
 
 Рецепты 93–96 имеют L1. EXP-93–96 не выполнены; runtime-реализация и эффективность не заявляются. Научные якоря — раздел 53 в `docs/sources/04_BRAIN_SCIENCE_ANCHORS_FOR_ALGORITHMS.md`.
+
+
+---
+
+## 18. Контур выбора, устойчивости обязательств и делегирования решений (97–100)
+
+Рецепты 97–100 образуют единый функциональный контур принятия решений внутри одной Cognitive Identity. Это не четыре автономных агента и не новые независимые центры целей.
+
+- **97 Multi-Criteria Decision Model:** раскрывает критерии, hard constraints, preferences, dominance, Pareto frontier, tradeoffs и чувствительность. Не назначает владельцу решения скрытые веса.
+- **98 Distributionally Robust Decision:** проверяет последствия решения по явно обоснованному множеству моделей/распределений. Сохраняет различие parameter, structural, measurement и distribution uncertainty.
+- **99 Staged Commitment:** определяет, когда сохранять варианты, когда переходить к следующему этапу, как проверять обратимость и как откатываться.
+- **100 Human-AI Delegation:** определяет decision rights, competence envelope, selective automation, abstention, handoff и downstream effects на человека.
+
+Последовательность:
+`Goal Stack (18) → Preference/Value Records (17) → Candidate Alternatives → 97 Tradeoff Analysis → 98 Model-Robustness → 99 Commitment Gates → 51 Procedure Routing / 52 Plan Verification → 100 Delegation & Authority → Governed Action → 85 Forecast / 86 Outcome Diagnosis → Learning`.
+
+Параллельный информационный цикл: если неопределённость может изменить выбор, 40/91 формируют различающий вопрос/наблюдение/эксперимент. Если модель выходит за applicability envelope, 41/63 требуют пересмотра, проверки или abstention.
+
+Обязательные различия:
+- 40 выбирает получение информации; 97 выбирает между альтернативами достижения цели.
+- 17 хранит preference structure; 97 применяет её к конкретному decision contract.
+- 51 выбирает допустимую процедуру; 100 задаёт режим ответственности и handoff.
+- 52 проверяет выполнимость плана; 99 управляет временными обязательствами, не доказывая выполнимость.
+- 63 калибрует метакогнитивную оценку; 98 проверяет последствия множества моделей.
+- 85 прогнозирует последствия; 99 определяет этапы и обратимость обязательств.
+
+Нельзя скрывать неразрешённые value conflicts, произвольно выбирать веса, считать worst-case единственно рациональным, принимать rollback на веру, считать abstention безопасным по определению или расширять автономию по одному benchmark score.
+
+Ни один контур не может менять цели, предпочтения, полномочия или правила сам по себе. Требуются provenance, explicit approval, versioning, independent tests and rollback. Рецепты 97–100 имеют L1; EXP не выполнены, runtime не заявляется. Научные якоря — раздел 54 `docs/sources/04_BRAIN_SCIENCE_ANCHORS_FOR_ALGORITHMS.md`.
