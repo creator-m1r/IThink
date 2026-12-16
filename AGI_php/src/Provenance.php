@@ -42,8 +42,9 @@ final class Artifact
         public readonly string $source = '',
         public readonly ?string $uncertainty = null, // REQUIRED declaration semantics; null = undeclared
         public readonly string $contentDigestInput = '',
+        public readonly ?string $sourceIdentity = null,
     ) {
-        $this->checksum = hash('sha256', $this->id . '|' . $this->contentDigestInput);
+        $this->checksum = hash('sha256', $this->id . '|' . ($this->sourceIdentity ?? '') . '|' . $this->contentDigestInput);
     }
 
     public function toArray(): array
@@ -54,6 +55,7 @@ final class Artifact
             'format' => $this->format,
             'context' => $this->context,
             'source' => $this->source,
+            'sourceIdentity' => $this->sourceIdentity,
             'uncertainty' => $this->uncertainty,
             'checksum' => $this->checksum,
         ];
@@ -290,15 +292,33 @@ final class ProvenanceLedger
     {
         $nodes = [];
         $edges = [];
+        $registeredSourceIdentities = [];
         foreach ($this->artifacts as $artifact) {
             $produced = isset($this->producerOf[$artifact->id]);
             $nodes[] = [
                 'id' => 'artifact:' . $artifact->id,
                 'kind' => $produced ? 'artifact' : 'source',
                 'version' => $artifact->checksum,
-                'lineageComplete' => $produced || $artifact->source !== '',
-                'sourceIdentity' => $produced ? null : ($artifact->source !== '' ? $artifact->source : null),
+                'lineageComplete' => $produced || $artifact->source !== '' || $artifact->sourceIdentity !== null,
+                'sourceIdentity' => $artifact->sourceIdentity,
             ];
+            if (!$produced && $artifact->sourceIdentity !== null && $artifact->sourceIdentity !== '') {
+                $identityNode = 'source_identity:' . hash('sha256', $artifact->sourceIdentity);
+                if (!isset($registeredSourceIdentities[$identityNode])) {
+                    $registeredSourceIdentities[$identityNode] = true;
+                    $nodes[] = [
+                        'id' => $identityNode,
+                        'kind' => 'source_identity',
+                        'version' => hash('sha256', $artifact->sourceIdentity),
+                        'lineageComplete' => true,
+                    ];
+                }
+                $edges[] = [
+                    'from' => $identityNode,
+                    'to' => 'artifact:' . $artifact->id,
+                    'type' => 'IDENTIFIED_SOURCE_OF',
+                ];
+            }
         }
         foreach ($this->transformations as $transformation) {
             $transformNode = 'transformation:' . $transformation->transformId . '@' . $transformation->version;
