@@ -444,3 +444,44 @@
 **Инженерные основания:** существующие спецификации IThink 00AA (ресурсное управление), 00AB (ошибки и восстановление), 00BB (карта AGI-runtime), AL-AR04-073 (единое когнитивное состояние и runtime), AL-AR04-120/121 (типизированные контракты и композиция навыков). Это архитектурные основания проекта, а не научное доказательство полной переносимости.
 
 **Правила переноса:** контракт алгоритма не зависит от backend-а; смена CPU/GPU/устройства не меняет семантику; недостаток ресурсов не разрешает удалять шаги; миграция сохраняет Cognitive Identity, Working State, provenance, альтернативы и незавершённые действия; совместимость подтверждается тестами на разных устройствах. EXP-64-01–12 не выполнялись.
+
+
+## 40. Интеграция сознательного состояния и непрерывная модель ситуации
+Практический алгоритм: `docs/human-thought-algorithms/65_INTEGRATED_CONSCIOUS_STATE_AND_CONTINUOUS_SITUATION_MODEL.md`.
+
+- Cogitate Consortium et al. (2025). *Adversarial testing of global neuronal workspace and integrated information theories of consciousness*. Nature 642, 133–142. https://www.nature.com/articles/s41586-025-08888-1 . Предварительно зарегистрированное сравнение расходящихся предсказаний; не считать исход доказательством полного объяснения сознания.
+- Perera Molligoda Arachchige et al. (2026). *Consciousness in the Brain: An Integrative Review of Contemporary Theories*. Brain Sciences 16(7), 745. https://doi.org/10.3390/brainsci16070745 . Сопоставление GNWT, IIT, RPT, predictive processing и других подходов; различать phenomenal и access consciousness.
+- Fleming, S. M. (2026). *Towards an integrative neuroscience of metacognition*. Nature Reviews Neuroscience 27, 789–806. https://doi.org/10.1038/s41583-026-01081-x . Локальные оценки неопределённости и глобальные self-beliefs.
+- Mudrik et al. (2025). *Unpacking the complexities of consciousness: Theories and reflections*. Neuroscience & Biobehavioral Reviews 170, 106053. https://doi.org/10.1016/j.neubiorev.2025.106053 . Обсуждение разногласий по предмету объяснения и тестируемости теорий.
+
+**Правила переноса:** единая версионируемая рабочая модель не означает безграничную рабочую память; доступность не равна истинности; функциональная интеграция не доказывает феноменальный опыт. EXP-65-01–10 не выполнялись.
+
+## 41. Генеративная модель мира и контрфактическая симуляция
+Практический алгоритм: `docs/human-thought-algorithms/66_GENERATIVE_WORLD_MODEL_AND_COUNTERFACTUAL_SCENARIO_SIMULATION.md`.
+
+- Gerstenberg, T. (2024). *Counterfactual simulation in causal cognition*. Trends in Cognitive Sciences 28(10), 924–936. https://doi.org/10.1016/j.tics.2024.04.012 . Генеративная модель, вмешательство в модель и симуляция последствий.
+- Ramadan, M. et al. (2025). *Computational basis of hierarchical and counterfactual information processing*. Nature Human Behaviour 9, 1913–1927. https://www.nature.com/articles/s41562-025-02232-3 . Экспериментальная работа о вычислительных ограничениях иерархической и контрфактической обработки.
+- Rappe, S. & Werning, M. (2026). *The role of episodic memory in causal reasoning with counterfactuals*. Philosophical Psychology. https://doi.org/10.1080/09515089.2025.2498738 . Эпизодические следы и конструирование единичных контрфактуалов.
+- Schacter, D. L. & Thakral, P. (2024). *Constructive Memory and Conscious Experience*. Journal of Cognitive Neuroscience 36(8), 1567–1577. https://doi.org/10.1162/jocn_a_02201 . Рекомбинация эпизодических деталей поддерживает симуляцию новых будущих событий, но может порождать ошибки памяти.
+- Teghil, A., Wiener, M. & Boccia, M. (2026). *Cortical Gradients Support Mental Time Travel into the Past and Future*. Neuropsychology Review 36, 25–42. https://doi.org/10.1007/s11065-025-09662-w . Метаанализ перекрытий и различий сетей, участвующих в воспоминании и моделировании будущего.
+
+**Правила переноса:** сохранять baseline и явное вмешательство; не путать симуляцию с наблюдением; отделять память реальных эпизодов от сценарных следов; проверять причинные предпосылки. EXP-66-01–12 не выполнялись.
+
+## 42. Самостоятельное порождение вопросов и исследовательской повестки
+Практический алгоритм: `docs/human-thought-algorithms/67_SELF_GENERATED_QUESTIONS_AND_RESEARCH_AGENDA.md`.
+
+- Ten, A., Oudeyer, P.-Y., Sakaki, M. & Murayama, K. (2025). *The Curious U: Integrating Theories Linking Knowledge and Information-Seeking Behavior*. Open Mind 9, 1763–1785. https://doi.org/10.1162/OPMI.a.41 . Неполное знание и learning progress в информационном поиске.
+- *Curiosity and the dynamics of optimal exploration* (2024). Trends in Cognitive Sciences 28(5), 441–453. https://doi.org/10.1016/j.tics.2024.02.001 . Информационная ценность, неопределённость, прогресс обучения и баланс с другими потребностями.
+- Schumacher et al. (2025). *How do intellectually curious and interested people learn and attain knowledge?* European Journal of Personality. https://doi.org/10.1177/08902070241309124 . Два пререгистрированных исследования информационного поиска, включая концептуальную репликацию.
+
+**Правила переноса:** вопрос имеет происхождение и проверяемую ценность; curiosity не равна максимизации неожиданности; исследовательский backlog ограничен; автономное исследование не меняет полномочия. EXP-67-01–12 не выполнялись.
+
+## 43. Проверка гипотез и экспериментальный цикл обучения
+Практический алгоритм: `docs/human-thought-algorithms/68_HYPOTHESIS_TESTING_AND_EXPERIMENTAL_LEARNING_LOOP.md`.
+
+- Cogitate Consortium et al. (2025). *Adversarial testing of global neuronal workspace and integrated information theories of consciousness*. Nature 642, 133–142. https://www.nature.com/articles/s41586-025-08888-1 . Пример пререгистрированного сравнения конкурирующих гипотез и заранее определённых предсказаний.
+- Gerstenberg, T. (2024). *Counterfactual simulation in causal cognition*. Trends in Cognitive Sciences 28(10), 924–936. https://doi.org/10.1016/j.tics.2024.04.012 . Генеративная модель и проверка последствий вмешательства.
+- Ten et al. (2025). *The Curious U*. Open Mind 9, 1763–1785. https://doi.org/10.1162/OPMI.a.41 . Информационный поиск и learning progress.
+- Fleming, S. M. (2026). *Towards an integrative neuroscience of metacognition*. Nature Reviews Neuroscience 27, 789–806. https://doi.org/10.1038/s41583-026-01081-x . Метакогнитивная оценка и контроль.
+
+**Правила переноса:** прогноз фиксируется до исхода; независимая проверка и holdout отделяются от разработки; изменение модели версионируется и откатывается; код не переписывается автоматически. EXP-68-01–12 не выполнялись.
