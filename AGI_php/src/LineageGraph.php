@@ -35,6 +35,32 @@ enum LineageNodeKind: string
     case Publication = 'publication';
     case EvidenceItem = 'evidence_item';
     case Evaluation = 'evaluation';
+    case Claim = 'claim';
+    case ClaimVersion = 'claim_version';
+    case SourceRecord = 'source_record';
+    case EvidenceRecord = 'evidence_record';
+    case Interpretation = 'interpretation';
+    case Inference = 'inference';
+    case Attestation = 'attestation';
+    case SignatureEnvelope = 'signature_envelope';
+    case VerificationRun = 'verification_run';
+    case VerificationMethod = 'verification_method';
+    case CitationRecord = 'citation_record';
+    case ProvenanceGap = 'provenance_gap';
+    case ModelExecutionRecord = 'model_execution_record';
+    case ToolExecutionRecord = 'tool_execution_record';
+    case SensorCalibrationRecord = 'sensor_calibration_record';
+    case AuditEvent = 'audit_event';
+    case HumanArbitration = 'human_arbitration';
+    case IndependenceGroup = 'independence_group';
+    case DependencyCluster = 'dependency_cluster';
+    case ReviewDecision = 'review_decision';
+
+    public static function fromAl030Type(string $type): ?self
+    {
+        $normalized = strtolower(trim($type));
+        return self::tryFrom($normalized);
+    }
 }
 
 enum LineageEdgeType: string
@@ -58,6 +84,81 @@ enum LineageEdgeType: string
     case Produces = 'PRODUCES';
     case UsesModel = 'USES_MODEL';
     case UsesTheory = 'USES_THEORY';
+    case ExtractedFrom = 'EXTRACTED_FROM';
+    case ObservedBy = 'OBSERVED_BY';
+    case Supports = 'SUPPORTS';
+    case Contradicts = 'CONTRADICTS';
+    case Qualifies = 'QUALIFIES';
+    case VerifiedBy = 'VERIFIED_BY';
+    case CopiedFrom = 'COPIED_FROM';
+    case Cites = 'CITES';
+    case Supersedes = 'SUPERSEDES';
+    case UsedInDecision = 'USED_IN_DECISION';
+
+    /**
+     * True only when the edge asserts provenance/dependency ancestry.
+     * Evidentiary associations (supports, cites, contradicts, etc.) remain
+     * in the graph but must not be mistaken for derivation ancestry.
+     */
+    public function isProvenanceDependency(): bool
+    {
+        return match ($this) {
+            self::DerivedFrom,
+            self::InputToTransformation,
+            self::TransformationToOutput,
+            self::IdentifiedSourceOf,
+            self::MeasuredBy,
+            self::CalibratedBy,
+            self::TransformedBy,
+            self::ComposedWith,
+            self::ImplementedBy,
+            self::GeneratedFrom,
+            self::Produces,
+            self::UsesModel,
+            self::UsesTheory,
+            self::ExtractedFrom,
+            self::ObservedBy,
+            self::CopiedFrom,
+            self::ConstrainedBy,
+            self::EvaluatedOn => true,
+            self::ReportedIn,
+            self::SupportedBy,
+            self::RefutedBy,
+            self::Supports,
+            self::Contradicts,
+            self::Qualifies,
+            self::VerifiedBy,
+            self::Cites,
+            self::Supersedes,
+            self::UsedInDecision => false,
+        };
+    }
+
+    /** Map AL-030 relation names into the internal typed vocabulary. */
+    public static function fromAl030Relation(string $relation): ?self
+    {
+        return match (strtolower(trim($relation))) {
+            'derived_from' => self::DerivedFrom,
+            'extracted_from' => self::ExtractedFrom,
+            'observed_by' => self::ObservedBy,
+            'measured_by' => self::MeasuredBy,
+            'transformed_by' => self::TransformedBy,
+            'supports' => self::Supports,
+            'contradicts' => self::Contradicts,
+            'qualifies' => self::Qualifies,
+            'verified_by' => self::VerifiedBy,
+            'copied_from' => self::CopiedFrom,
+            'cites' => self::Cites,
+            'supersedes' => self::Supersedes,
+            'used_in_decision' => self::UsedInDecision,
+            'calibrated_by' => self::CalibratedBy,
+            'composed_with' => self::ComposedWith,
+            'constrained_by' => self::ConstrainedBy,
+            'evaluated_on' => self::EvaluatedOn,
+            'reported_in' => self::ReportedIn,
+            default => null,
+        };
+    }
 }
 
 final class LineageGraph
@@ -139,6 +240,9 @@ final class LineageGraph
             $id = $queue[$head];
             $visited++;
             foreach ($this->outgoing[$id] as $edge) {
+                if (!LineageEdgeType::from($edge['type'])->isProvenanceDependency()) {
+                    continue;
+                }
                 $next = $edge['to'];
                 $indegree[$next]--;
                 if ($indegree[$next] === 0) {
@@ -173,6 +277,9 @@ final class LineageGraph
         for ($head = 0; $head < count($queue); $head++) {
             $current = $queue[$head];
             foreach ($this->incoming[$current] as $edge) {
+                if (!LineageEdgeType::from($edge['type'])->isProvenanceDependency()) {
+                    continue;
+                }
                 $parent = $edge['from'];
                 if (isset($seen[$parent])) {
                     continue;
@@ -183,7 +290,14 @@ final class LineageGraph
                 if (!$this->nodes[$parent]['lineageComplete']) {
                     $complete = false;
                 }
-                if ($this->incoming[$parent] === []) {
+                $hasProvenanceParent = false;
+                foreach ($this->incoming[$parent] as $parentEdge) {
+                    if (LineageEdgeType::from($parentEdge['type'])->isProvenanceDependency()) {
+                        $hasProvenanceParent = true;
+                        break;
+                    }
+                }
+                if (!$hasProvenanceParent) {
                     $roots[] = $parent;
                 }
             }
@@ -385,7 +499,7 @@ final class LineageGraph
         $edges = [];
         foreach ($ids as $id) {
             foreach ($this->outgoing[$id] as $edge) {
-                if (isset($included[$edge['to']])) {
+                if (isset($included[$edge['to']]) && LineageEdgeType::from($edge['type'])->isProvenanceDependency()) {
                     $edges[] = $edge;
                 }
             }
