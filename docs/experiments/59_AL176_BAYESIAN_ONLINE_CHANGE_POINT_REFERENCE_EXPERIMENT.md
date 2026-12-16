@@ -144,3 +144,20 @@ Reference implementation сохраняет все допустимые run leng
 ## 10. История изменений
 
 - 1.0 — 2026-12-16: первая C++20 reference fixture, десять детерминированных проверок, без pruning; локальная строгая компиляция и тесты прошли.
+
+
+## 11. GitHub Actions
+
+Проверка кода и регистрации CTest:
+- Run #1060: https://github.com/creator-m1r/IThink/actions/runs/49824265113.
+- Root CMake конфигурируется успешно.
+- al176_online_changepoint собирается в общем C++ build.
+- CTest сообщает 4/4 targets passed; al176_online_changepoint завершился Passed.
+- Documentation validation и upload validation report также завершились success.
+
+Финальная проверка после обновления runtime map, источников и интеграционного аудита:
+- Run #1066: https://github.com/creator-m1r/IThink/actions/runs/49825022154.
+- Structural validation, C++ configure/build/integration fixture и upload report завершились success.
+
+Локальные десять внутренних проверок AL-176 не заменяются общим числом CTest targets: CTest запускает один AL-176 executable как одну цель, а executable внутри себя выполняет десять проверок.
+
