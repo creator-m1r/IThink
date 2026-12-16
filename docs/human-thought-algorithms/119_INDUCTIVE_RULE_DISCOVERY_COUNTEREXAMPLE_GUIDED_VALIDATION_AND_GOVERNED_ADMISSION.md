@@ -88,9 +88,9 @@ AL-119 не заменяет AL-72 (синтез и валидация новы�
 
 Для noise-free learning-from-entailment постановки базовая проверка может быть выражена как:
 
-[
+\\[
 B \cup H \models e,\quad e \in E^+
-]
+\\]
 
 и
 
