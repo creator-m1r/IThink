@@ -150,6 +150,8 @@ std::vector<Score> score_hypotheses(const std::vector<Hypothesis>& hypotheses,
                 throw std::runtime_error("action/observation provenance mismatch");
             if (observations[i].source != "synthetic_plant")
                 throw std::runtime_error("unrecognized observation source");
+            if (!std::isfinite(observations[i].measured_velocity_m_per_s))
+                throw std::runtime_error("non-finite observation");
             const double residual =
                 observations[i].measured_velocity_m_per_s - predict(h, actions[i]);
             score.sum_squared_error += residual * residual;
@@ -167,6 +169,57 @@ std::vector<std::string> retain_compatible_hypotheses(
         if (score.rmse() <= tolerance) retained.push_back(score.hypothesis_id);
     }
     return retained;
+}
+
+enum class ModelSetStatus {
+    CompatibleWithObservations,
+    ModelSetInadequate
+};
+
+struct ModelSetAssessment {
+    ModelSetStatus status{ModelSetStatus::ModelSetInadequate};
+    std::vector<Score> all_scores;
+    std::vector<std::string> compatible_hypotheses;
+    std::string best_scoring_candidate; // diagnostic only; never accepted as truth
+    double best_rmse{std::numeric_limits<double>::infinity()};
+};
+
+ModelSetAssessment assess_model_set(const std::vector<Hypothesis>& hypotheses,
+                                    const std::vector<Action>& actions,
+                                    const std::vector<Observation>& observations,
+                                    double compatibility_tolerance) {
+    if (!std::isfinite(compatibility_tolerance) || compatibility_tolerance < 0.0)
+        throw std::runtime_error("invalid compatibility tolerance");
+
+    ModelSetAssessment assessment;
+    if (hypotheses.empty()) return assessment;
+
+    assessment.all_scores = score_hypotheses(hypotheses, actions, observations);
+    for (const auto& score : assessment.all_scores) {
+        if (score.rmse() < assessment.best_rmse) {
+            assessment.best_rmse = score.rmse();
+            assessment.best_scoring_candidate = score.hypothesis_id;
+        }
+        if (score.rmse() <= compatibility_tolerance)
+            assessment.compatible_hypotheses.push_back(score.hypothesis_id);
+    }
+
+    // A least-bad candidate remains diagnostic evidence only. If none meets
+    // the declared compatibility bound, the candidate set is inadequate.
+    assessment.status = assessment.compatible_hypotheses.empty()
+        ? ModelSetStatus::ModelSetInadequate
+        : ModelSetStatus::CompatibleWithObservations;
+    return assessment;
+}
+
+const char* model_set_status_name(ModelSetStatus status) {
+    switch (status) {
+        case ModelSetStatus::CompatibleWithObservations:
+            return "MODEL_SET_COMPATIBLE";
+        case ModelSetStatus::ModelSetInadequate:
+            return "MODEL_SET_INADEQUATE";
+    }
+    return "MODEL_SET_INADEQUATE";
 }
 
 void require(bool condition, const std::string& message) {
@@ -301,6 +354,80 @@ void test_unknown_measurement_source_is_rejected() {
     require(rejected, "unknown measurement source was accepted");
 }
 
+void test_absent_ground_truth_returns_model_set_inadequate() {
+    auto hypotheses = candidate_set();
+    hypotheses.erase(std::remove_if(hypotheses.begin(), hypotheses.end(),
+        [](const Hypothesis& h) { return h.id == "H1-viscous-damping"; }),
+        hypotheses.end());
+    const std::vector<Action> actions{
+        {"A-velocity-excitation", 2.0, 0.0, 1.0},
+        {"B-force-excitation", 0.0, 2.0, 1.0}
+    };
+    std::vector<Observation> observations;
+    for (const auto& action : actions) observations.push_back(observe_plant(action));
+    const auto assessment = assess_model_set(hypotheses, actions, observations, 0.05);
+    require(assessment.status == ModelSetStatus::ModelSetInadequate,
+            "an incomplete candidate set was not identified");
+    require(assessment.compatible_hypotheses.empty(),
+            "an incompatible candidate was incorrectly retained");
+    require(assessment.all_scores.size() == hypotheses.size(),
+            "diagnostic residuals for rejected candidates were not preserved");
+    require(!assessment.best_scoring_candidate.empty() && assessment.best_rmse > 0.05,
+            "best residual candidate should remain diagnostic and outside the bound");
+}
+
+void test_empty_hypothesis_registry_is_inadequate() {
+    const std::vector<Action> actions{{"A", 2.0, 0.0, 1.0}};
+    const std::vector<Observation> observations{observe_plant(actions.front())};
+    const auto assessment = assess_model_set({}, actions, observations, 0.05);
+    require(assessment.status == ModelSetStatus::ModelSetInadequate,
+            "empty registry must not be reported as compatible");
+    require(assessment.all_scores.empty() && assessment.best_scoring_candidate.empty(),
+            "empty registry must not fabricate a diagnostic winner");
+}
+
+void test_bounded_noise_can_remain_compatible() {
+    const std::vector<Hypothesis> hypotheses{
+        {"H1-viscous-damping", Mechanism::ViscousDamping, 0.5}
+    };
+    const std::vector<Action> actions{
+        {"A", 2.0, 0.0, 1.0}, {"B", 0.0, 2.0, 1.0}
+    };
+    auto first = observe_plant(actions[0]);
+    auto second = observe_plant(actions[1]);
+    first.measured_velocity_m_per_s += 0.01;
+    second.measured_velocity_m_per_s -= 0.01;
+    const auto assessment = assess_model_set(hypotheses, actions, {first, second}, 0.02);
+    require(assessment.status == ModelSetStatus::CompatibleWithObservations,
+            "bounded measurement perturbations should remain within declared tolerance");
+    require(assessment.compatible_hypotheses.size() == 1 &&
+            assessment.compatible_hypotheses.front() == "H1-viscous-damping",
+            "compatible hypothesis was not preserved under bounded perturbation");
+}
+
+void test_invalid_compatibility_tolerance_is_rejected() {
+    bool rejected = false;
+    const Action action{"A", 2.0, 0.0, 1.0};
+    try {
+        (void)assess_model_set(candidate_set(), {action}, {observe_plant(action)}, -0.1);
+    } catch (const std::runtime_error&) {
+        rejected = true;
+    }
+    require(rejected, "negative compatibility tolerance was accepted");
+}
+
+void test_non_finite_observation_is_rejected() {
+    bool rejected = false;
+    try {
+        (void)score_hypotheses(candidate_set(),
+            {Action{"A", 2.0, 0.0, 1.0}},
+            {Observation{"A", std::numeric_limits<double>::quiet_NaN(), "synthetic_plant"}});
+    } catch (const std::runtime_error&) {
+        rejected = true;
+    }
+    require(rejected, "non-finite observation was accepted");
+}
+
 } // namespace ithink::al129::discrimination
 
 int main() {
@@ -311,7 +438,12 @@ int main() {
         {"non-discriminating action rejected", test_action_selector_rejects_non_discriminating_action},
         {"discriminating action selected", test_action_selector_returns_discriminating_action},
         {"action/observation provenance enforced", test_provenance_mismatch_is_rejected},
-        {"unknown measurement source rejected", test_unknown_measurement_source_is_rejected}
+        {"unknown measurement source rejected", test_unknown_measurement_source_is_rejected},
+        {"missing ground truth reports inadequate model set", test_absent_ground_truth_returns_model_set_inadequate},
+        {"empty hypothesis registry reports inadequate", test_empty_hypothesis_registry_is_inadequate},
+        {"bounded observation noise respects tolerance", test_bounded_noise_can_remain_compatible},
+        {"invalid compatibility tolerance rejected", test_invalid_compatibility_tolerance_is_rejected},
+        {"non-finite observation rejected", test_non_finite_observation_is_rejected}
     };
 
     std::size_t passed = 0;
@@ -342,6 +474,19 @@ int main() {
     std::cout << "retained hypotheses: " << retained.size() << '\n';
     for (const auto& id : retained) std::cout << "  " << id << '\n';
     std::cout << "checks: " << passed << "/" << tests.size() << '\n';
+
+    auto incomplete_hypotheses = hypotheses;
+    incomplete_hypotheses.erase(std::remove_if(incomplete_hypotheses.begin(),
+        incomplete_hypotheses.end(), [](const Hypothesis& h) {
+            return h.id == "H1-viscous-damping";
+        }), incomplete_hypotheses.end());
+    const auto incomplete = assess_model_set(
+        incomplete_hypotheses, actions, observations, 0.05);
+    std::cout << "incomplete registry status: "
+              << model_set_status_name(incomplete.status) << '\n';
+    std::cout << "best residual candidate (diagnostic only): "
+              << incomplete.best_scoring_candidate
+              << " RMSE=" << incomplete.best_rmse << '\n';
 
     return passed == tests.size() && retained.size() == 1 &&
            retained.front() == "H1-viscous-damping" ? 0 : 1;
