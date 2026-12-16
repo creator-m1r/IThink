@@ -7,7 +7,7 @@
 
 [15 Cycle](15_UNIFIED_COGNITIVE_CYCLE.md) · [00BB Runtime](../architecture/00BB_AGI_RUNTIME_MODULE_MAP.md) · [00BA Theory](../architecture/00BA_FUNCTIONAL_UNIFIED_BRAIN_ALGORITHMS.md)
 
-## Рецепты единого мозга (07–117)
+## Рецепты единого мозга (07–118)
 
 | # | Файл | Зерно |
 |---|------|-------|
@@ -113,6 +113,7 @@
 | 115 | [Оркестрация временных сценариев, управление ветвями будущего и проверка предсказаний](115_TEMPORAL_SCENARIO_BRANCH_ORCHESTRATION_AND_FUTURE_EVALUATION.md) | Scenario portfolio / branch points / future trajectories / pruning / horizon evaluation / calibration |
 | 116 | [Обнаружение новизны, исследование неизвестных явлений и управляемое расширение модели мира](116_NOVELTY_DISCOVERY_AND_MODEL_EXTENSION_GOVERNANCE.md) | Novelty detection / sensor artifact isolation / distribution and concept drift / unknown category / hypothesis testing / governed model extension |
 | 117 | [Двунаправленное заземление символов и понятий, проверка значения и семантическая композиция](117_BIDIRECTIONAL_SYMBOL_CONCEPT_GROUNDING_AND_SEMANTIC_VALIDATION.md) | Symbol–concept grounding / bottom-up and top-down learning / sense disambiguation / semantic composition / operational grounding |
+| 118 | [Типизированные сети отношений, вывод с сохранением ограничений и согласованность знаний](118_TYPED_RELATION_NETWORKS_CONSTRAINT_PRESERVING_INFERENCE_AND_KNOWLEDGE_CONSISTENCY.md) | Typed relation graph / predicate semantics / proof-trace inference / contradiction localization / provenance / causal guardrails |
 
 ## Базовый контур
 
