@@ -47,6 +47,8 @@
 - `toLineageGraph()` экспортирует артефакты и трансформации в AL-195-A41 `LineageGraph`;
 - в `Artifact` добавлено необязательное `sourceIdentity`: явный устойчивый идентификатор первичного источника;
 - source identity включается в checksum и сериализованный `toArray()`;
+- при отсутствии source identity сохраняется прежний checksum-формат AL-75 для совместимости;
+- пустой или состоящий из пробелов source identity отклоняется с `G75-E12`;
 - свободное текстовое описание источника не считается устойчивым identity; для этого используется отдельное явное поле;
 - одинаковая явная source identity связывает разные записи артефактов через общий узел `source_identity`;
 - обычное текстовое поле `source` не трактуется как гарантированно уникальный dataset ID и не используется для автоматического объединения источников;
@@ -54,7 +56,7 @@
 
 ### 2.3. `AGI_php/tests/run.php`
 
-Добавлены 16 регрессионных проверок:
+Добавлены 19 регрессионных проверок:
 
 1. неполные provenance links дают `LINEAGE_INCOMPLETE`;
 2. multi-parent composition сохраняет все корневые источники;
@@ -71,7 +73,10 @@
 13. неизвестный тип ребра lineage graph отклоняется;
 14. явная source identity сохраняет полноту root lineage даже без свободного текстового поля source;
 15. канонический snapshot графа сохраняет hash после round-trip;
-16. graph snapshot содержит корректно сформированный SHA-256 hash.
+16. graph snapshot содержит корректно сформированный SHA-256 hash;
+17. legacy checksum без source identity сохраняет прежний формат;
+18. явная source identity участвует в checksum;
+19. пустая source identity отклоняется с `G75-E12`.
 
 ## 3. Изменения CI
 
@@ -93,6 +98,10 @@
 - Typed node/edge vocabularies: `0fae660488680400fb432de11e91f4db184daa33`.
 - Canonical graph serialization and hash: `eacf091c0003aee7208ce7ddeac34eafa87bfff6`.
 - Snapshot round-trip and hash fixtures: `fe24aecb73081d2a865a7e78cc791e084858de03`.
+- Legacy checksum compatibility: `a5428a355a35f7de2ce7744a68f6d45f83f29984`.
+- Source identity checksum fixtures: `a25bf36def718f9c915f82ca723fe1d507d884ae`.
+- Blank source identity validation: `31bd2ae6c672f0f2a96d257a13540648a45b9eba` and namespace correction `3830171736e042989a54d186ec762ccc7698c5a9`.
+- Blank identity regression fixture: `b89558562369f8d7952bf9b178888bb3169431b8`.
 - Explicit source-identity completeness correction: `76570acf3a53a36eec4af3bc51c3c0d160658a56`.
 - Typed-kind, typed-edge and identity-only-root regression fixtures: `0ce6c5ad6b9213c73ade7da29666936f6a8ec3a6`.
 - Latest source-identity regression fixture: `d18b2be9ca0c64b86414f96bd59126a2028de1e0`.
@@ -100,11 +109,11 @@
 
 ## 5. Runtime verification status
 
-The PHP test step in GitHub Actions run **1291** completed successfully after all 16 AL-195-A41 regression fixtures, including typed node/edge validation, identity-only root completeness, canonical graph serialization and snapshot round-trip, were added. The remaining structural-validation, C++ build and integration steps were still in progress when this report version was authored; therefore this report does not claim that the complete workflow had already concluded successfully.
+The PHP test step in GitHub Actions run **1298** completed successfully after all 19 AL-195-A41 regression fixtures, including legacy checksum compatibility and explicit source-identity validation, were added. The remaining structural-validation, C++ build and integration steps were still in progress when this report version was authored; therefore this report does not claim that the complete workflow had already concluded successfully.
 
 The earlier full-suite attempt exposed an existing AL-131 constructor argument mismatch. The call in `DiscrepancyHypothesisSynthesis::generateCandidate()` supplied a string where `counterexample_set` requires an array. The missing empty array argument was added, after which the PHP suite passed in run 1275. The corrected test and source-identity changes were subsequently exercised by run 1277.
 
-The 16 new checks are synthetic deterministic regression fixtures. The 16-check suite completed with exit code 0 in run 1291; this is runtime regression evidence, not execution of EXP-75. They are **not** the 30 scenarios of EXP-75 and do not constitute scientific or empirical validation.
+The 19 new checks are synthetic deterministic regression fixtures. The 19-check suite completed with exit code 0 in run 1298; this is runtime regression evidence, not execution of EXP-75. They are **not** the 30 scenarios of EXP-75 and do not constitute scientific or empirical validation.
 
 ## 6. Explicitly not implemented
 
