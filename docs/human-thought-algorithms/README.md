@@ -7,7 +7,7 @@
 
 [15 Cycle](15_UNIFIED_COGNITIVE_CYCLE.md) · [00BB Runtime](../architecture/00BB_AGI_RUNTIME_MODULE_MAP.md) · [00BA Theory](../architecture/00BA_FUNCTIONAL_UNIFIED_BRAIN_ALGORITHMS.md)
 
-## Рецепты единого мозга (07–60)
+## Рецепты единого мозга (07–64)
 
 | # | Файл | Зерно |
 |---|------|-------|
@@ -56,6 +56,10 @@
 | 58 | [Определение достаточного представления и минимально необходимого набора информации для класса задач](58_TASK_SUFFICIENT_MINIMAL_INFORMATION_REPRESENTATION.md) | Task sufficiency / Bayes quotient / minimal representation / information bottleneck / rate–distortion / task expansion |
 | 59 | [Долгосрочное получение предпочтений и контекстных параметров с оценкой будущей полезности и временной проверкой](59_LONGITUDINAL_PREFERENCE_ACQUISITION_AND_TEMPORAL_VALIDATION.md) | Active preference acquisition / prospective personalization value / preference drift / consent-aware memory / longitudinal validation |
 | 60 | [Извлечение минимальных конфликтных наборов ограничений и построение пошагового доказательства несовместимости](60_MINIMAL_CONFLICT_SET_EXTRACTION_AND_STEPWISE_EXPLANATION.md) | MUS/MCS/MSS / SAT-SMT-CSP / proof-based explanation / conflict diagnosis |
+| 61 | [Осознанный доступ и глобальная доступность информации](61_CONSCIOUS_ACCESS_AND_GLOBAL_INFORMATION_AVAILABILITY.md) | Conscious access / global availability / workspace admission / recurrent processing |
+| 62 | [Атрибуция действия и сравнение ожидаемого и фактического эффекта](62_AGENCY_ATTRIBUTION_AND_ACTION_OUTCOME_COMPARISON.md) | Sense of agency / forward models / self-monitoring / causal attribution |
+| 63 | [Метакогнитивная оценка и управление уверенностью](63_METACOGNITIVE_EVALUATION_AND_CONFIDENCE_CONTROL.md) | Metacognition / confidence calibration / competence model / selective abstention |
+| 64 | [Субстратно-независимое исполнение когнитивных алгоритмов и адаптация ресурсов](64_SUBSTRATE_INDEPENDENT_COGNITIVE_EXECUTION_AND_RESOURCE_ADAPTATION.md) | Portable runtime / resource adaptation / state migration / semantic conformance |
 
 ## Базовый контур
 
