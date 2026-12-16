@@ -1807,3 +1807,49 @@ All recipes 97–100 remain L1; EXP-97–100 are planned, not executed. Runtime 
 **Научные основания и полный протокол:** [34_AL141_ATTENTION_WORKING_MEMORY_AND_COMPUTATIONAL_BUDGET_CONTROL.md](../experiments/34_AL141_ATTENTION_WORKING_MEMORY_AND_COMPUTATIONAL_BUDGET_CONTROL.md).
 
 **Зрелость:** L1 specification; 190 процедурных стадий, 56 инвариантов, 40 запланированных экспериментов. Компоненты предложены, но не заявлены как реализованные.
+
+
+---
+
+## 61. AL-142: формирование целей, иерархия намерений и адаптивное планирование
+
+**GoalFormationHierarchicalIntentionAndAdaptivePlanning** связывает постановку целей, принятие и сопровождение намерений, иерархическую декомпозицию задач, операторное планирование, проверку достижимости, управление конфликтами и адаптацию плана к изменению мира. Все сущности принадлежат единой Cognitive Identity; декомпозиция не создаёт независимых агентов.
+
+**Поток:**
+
+`Authorized Request/Obligation/Detected Gap → Goal Candidate → Provenance/Scope/Ambiguity → Goal Criteria and Constraints → Goal Review → Intention/Commitment Policy → Goal Dependency Graph → Hierarchical Task Decomposition → Typed Action Operators → Conflict and Feasibility Analysis → Bounded Plan Candidate Generation → Alternative Comparison → Resource Allocation (AL-141) → Separate Action Authorization → Monitored Execution → Observation/World-Model Update (AL-136/138) → Independent Goal Verification → Plan Repair/Replanning → Memory/Audit (AL-140) → Research Feedback (AL-135)`
+
+**Предлагаемые компоненты:** `GoalCandidateRegistry`; `GoalSourceProvenanceResolver`; `GoalNormalizer`; `GoalScopeResolver`; `GoalAmbiguityAnalyzer`; `GoalPredicateCompiler`; `GoalCriteriaValidator`; `GoalProxyRiskAnalyzer`; `GoalDuplicateDetector`; `GoalConflictDetector`; `GoalLifecycleManager`; `GoalPriorityVectorBuilder`; `GoalSelectionController`; `IntentionRegistry`; `CommitmentPolicyEngine`; `IntentionReviewScheduler`; `IntentionPersistenceAdapter`; `GoalDependencyGraph`; `GoalDecompositionPlanner`; `HTNMethodRegistry`; `HTNApplicabilityChecker`; `TaskGraphBuilder`; `TaskOrderingResolver`; `ActionOperatorRegistry`; `OperatorContractValidator`; `PreconditionsEvaluator`; `EffectsPredictor`; `ConditionalEffectsResolver`; `SideEffectAnalyzer`; `CausalLinkManager`; `ThreatDetectionEngine`; `TemporalConstraintNetwork`; `TemporalFeasibilityChecker`; `ResourceReservationPlanner`; `ResourcePeakAnalyzer`; `CompetenceRequirementMatcher`; `CapabilityScopeVerifier`; `ObservabilityRequirementAnalyzer`; `AuthorizationRequirementResolver`; `SafetyConstraintGate`; `GoalFeasibilityAnalyzer`; `PlanCandidateGenerator`; `PartialOrderPlanner`; `ContingencyBranchBuilder`; `PlanRobustnessEvaluator`; `PlanCostVectorEvaluator`; `PlanningBudgetController`; `SearchCheckpointManager`; `PlanCandidateComparator`; `PlanSelectionReporter`; `PlanVersionStore`; `PlanExecutionMonitor`; `PredictedEffectComparator`; `PlanDeviationDetector`; `PlanRepairPlanner`; `ReplanningController`; `RollbackCapabilityRegistry`; `CompensationPlanner`; `GoalEvidenceBundleBuilder`; `GoalCompletionVerifier`; `GoalFailureClassifier`; `GoalExpiryMonitor`; `GoalSupersessionManager`; `GoalGovernanceAdapter`; `PlanningAuditReporter`.
+
+**Обязательные контракты:**
+- goal formation, goal selection, action authorization, execution and result verification — отдельные операции;
+- цель описывает желаемое состояние, scope, success/failure criteria, validity interval, provenance and constraints;
+- ambiguity and alternative interpretations сохраняются; proxy metric не подменяет конечный критерий;
+- goal lifecycle statuses proposed/accepted/active/blocked/suspended/achieved/failed/cancelled/expired/superseded/rejected различаются;
+- intentions имеют commitment, persistence, reconsideration, interruption and cancellation conditions и регистрируются в AL-140 prospective memory;
+- единая Cognitive Identity сохраняется; goal/task decomposition не создаёт независимых субъектов;
+- HTN-like methods и declarative goal predicates сосуществуют; decomposition сохраняет coverage исходной цели;
+- TaskGraph хранит parent-child hierarchy и отдельные dependency/causal/resource/temporal/authorization/verification edges;
+- ActionOperator имеет typed parameters, preconditions, predicted effects, conditional effects, side effects, duration, resource cost, competence, reversibility, safety, authorization and verification contracts;
+- predicted effects отделены от observed effects; causal assumptions связываются с AL-136;
+- observer/measurement limits и active sensing requirements поступают из AL-138;
+- competence scope and resource envelope проверяются по AL-139;
+- conflicts по hard constraints, safety and permission не компенсируются utility score;
+- feasibility разделяет logical/model/dependency/temporal/resource/competence/observability/authorization/safety/verification dimensions;
+- unknown, not_assessed, search_incomplete and infeasible_under_model — разные статусы; ограниченная модель не доказывает абсолютную невозможность;
+- plan candidates сохраняют assumptions, initial state snapshot, model versions, costs, risks, alternatives and search completeness;
+- partial-order and temporal constraints проверяются перед параллельным выполнением;
+- bounded search соблюдает AL-141 budgets и сохраняет checkpoint при preemption/resource exhaustion;
+- отдельная authorization требуется для каждого конкретного внешнего действия; отсутствие ответа не является разрешением;
+- параметры после authorization неизменны либо проходят повторную проверку;
+- non-idempotent actions не повторяются без проверки текущего состояния;
+- execution trace и независимое evidence проверяют goal criteria; self-report не является достаточным подтверждением;
+- plan repair повторно проверяет сохранённые preconditions, causal links, temporal/resource constraints and permissions;
+- rollback не считается гарантированным; compensation не стирает факт побочного эффекта;
+- negative outcomes, partial completion and unresolved uncertainty сохраняются в AL-140;
+- EXP-142-01–44 запланированы, не выполнены; runtime implementation and experimental validation не заявляются;
+- функциональная модель целеполагания не доказывает субъективный опыт, сознание или AGI.
+
+**Научные основания и полный протокол:** [35_AL142_GOAL_FORMATION_HIERARCHICAL_INTENTIONS_AND_ADAPTIVE_PLANNING.md](../experiments/35_AL142_GOAL_FORMATION_HIERARCHICAL_INTENTIONS_AND_ADAPTIVE_PLANNING.md).
+
+**Зрелость:** L1 specification; 244 процедурных шага, 60 инвариантов, 44 запланированных эксперимента. Предложенные runtime-компоненты не заявлены как реализованные.
