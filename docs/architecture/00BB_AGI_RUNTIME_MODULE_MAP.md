@@ -2180,3 +2180,34 @@ All recipes 97–100 remain L1; EXP-97–100 are planned, not executed. Runtime 
 **Научная основа и полный протокол:** [45_AL152_HIERARCHICAL_SEMANTIC_MEMORY_AND_CONTEXTUAL_KNOWLEDGE_INTEGRATION.md](../experiments/45_AL152_HIERARCHICAL_SEMANTIC_MEMORY_AND_CONTEXTUAL_KNOWLEDGE_INTEGRATION.md).
 
 **Зрелость:** L1 specification; 260 процедурных шагов, 87 инвариантов, 50 запланированных экспериментов.
+
+
+---
+
+## 72. AL-153: семантическое планирование запросов и доказательные маршруты
+
+**SemanticQueryPlanningAndEvidenceRouteConstruction** преобразует запрос в проверяемую цель, подцели и proof obligations; строит альтернативные маршруты поиска, сравнивает их по доказательному покрытию, независимости источников, риску и стоимости; выполняет атомарные шаги и проверяет каждый переход. Результат может быть SUFFICIENT, PARTIAL, CONFLICTING, INSUFFICIENT, INCOMPLETE или CLARIFICATION_REQUIRED.
+
+**Поток:** Query → Semantic Interpretation → Goal Contract → Unknowns → Proof Obligations → Candidate Routes → Dependency Plan → Cost/Information/Risk Evaluation → Deterministic Selection → Atomic Execution → Evidence Paths → Path Validation → Sufficiency Gate → Independent Verification → Answer/Partial/Unknown/Clarification → Immutable Audit Snapshot.
+
+**88 предлагаемых компонентов:** QueryIntakeRegistry, QueryNormalizationEngine, QueryIntentParser, QueryAmbiguityRegistry, TaskTypeClassifier, GoalContractBuilder, GoalDecomposer, SubgoalDependencyGraph, UnknownVariableRegistry, KnowledgeGapAnalyzer, ProofObligationRegistry, EvidenceRequirementResolver, SourcePolicyResolver, SourceAccessVerifier, SourceFreshnessEstimator, SourceIndependenceAnalyzer, ResourceCatalog, QueryPlanRegistry, CandidateRouteGenerator, RoutePreconditionChecker, RouteConstraintValidator, PlanDependencyScheduler, ConditionalBranchManager, PlanCycleDetector, RouteCostEstimator, CPUCostEstimator, MemoryCostEstimator, LatencyEstimator, InformationGainEstimator, EvidenceCoverageEstimator, RouteRiskEstimator, RouteUtilityComparator, DeterministicRouteSelector, PlanExecutionLedger, AtomicStepExecutor, StepPreconditionGate, StepPostconditionVerifier, TypedResultValidator, ProvenanceCaptureAdapter, GraphAnchorResolver, TypedGraphPathSearch, ContextualEdgeFilter, TemporalEdgeFilter, AccessScopedGraphTraversal, PathCycleGuard, AlternativePathRegistry, DocumentEvidenceRetriever, StructuredFactRetriever, EvidenceFragmentStore, EvidenceDeduplicationAnalyzer, SourceLineageResolver, ProofPathBuilder, ProofPathValidator, InferenceRuleExecutor, RuleVersionResolver, ProofObligationMatcher, EvidenceSufficiencyEvaluator, CounterexampleSearchEngine, ConflictPathDetector, CompetingHypothesisRegistry, UncertaintyDecomposer, UncertaintyImpactAnalyzer, ClarificationGate, PartialAnswerController, SearchExpansionPlanner, ConstraintRelaxationController, SearchIterationBudget, IndependentVerificationPlanner, CrossSourceVerifier, IndependentComputationVerifier, SourceOverlapAnalyzer, StopConditionEvaluator, SearchValueDecayMonitor, AnswerSynthesisEngine, ClaimEvidenceBinder, AnswerScopeValidator, ExplanationTraceBuilder, RejectedRouteAuditor, QueryReplayEngine, PlanSnapshotStore, PlanCheckpointManager, PlanResumeController, QueryAuditReporter, ResourceUsageLedger, SafeExternalActionGate, HumanApprovalGate, QueryPolicyEnforcer, ReproducibilityBundleBuilder.
+
+**Обязательные контракты:**
+- исходный запрос отделён от интерпретации; неоднозначность сохраняется;
+- цель формализуется проверяемыми условиями и proof obligations;
+- каждый шаг имеет предусловия, постусловия, тип результата и provenance;
+- ограничения доступа и безопасности проверяются до ранжирования маршрутов;
+- маршрут не является доказательством до проверки каждого перехода;
+- тип, контекст, время и права проверяются для каждого ребра;
+- прямые факты, выводы и гипотезы различаются;
+- зависимые источники не считаются независимыми подтверждениями;
+- частичное покрытие и исчерпание бюджета не объявляются достаточностью;
+- план имеет альтернативы, детерминированный выбор, контрольные точки и аудит;
+- новые наблюдения передаются AL-151 как опыт, не как автоматически принятое знание;
+- CPU/RAM ограничения сохраняют provenance и маркируют incomplete;
+- 50 экспериментов EXP-153-01–50 запланированы, не выполнены; 260 шагов, 95 инвариантов и 88 проектных компонентов описаны на уровне L1;
+- AL-153 не доказывает AGI или сознание и не разрешает внешние действия самостоятельно.
+
+**Научная основа и полный протокол:** [46_AL153_SEMANTIC_QUERY_PLANNING_AND_EVIDENCE_ROUTE_CONSTRUCTION.md](../experiments/46_AL153_SEMANTIC_QUERY_PLANNING_AND_EVIDENCE_ROUTE_CONSTRUCTION.md).
+
+**Зрелость:** L1 specification; 260 процедурных шагов, 95 инвариантов, 50 запланированных экспериментов, 88 проектных компонентов.
