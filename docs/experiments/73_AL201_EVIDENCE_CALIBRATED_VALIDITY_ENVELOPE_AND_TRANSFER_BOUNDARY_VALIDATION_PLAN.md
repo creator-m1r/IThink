@@ -1,7 +1,7 @@
 # EXP-73 — AL-201-A44 Evidence-Calibrated Validity Envelope and Transfer-Boundary Validation Plan
 
-**Version:** 1.0  
-**Status:** L1 — validation design only; no experiment execution or empirical result is claimed.  
+**Версия:** 1.1  
+**Статус:** L1 — план валидации; исполнение экспериментов и эмпирические результаты не заявляются.  
 **Date:** 2026-12-16  
 **Owner:** IThink / AL-201  
 **Source owners:** AL-199, AL-140, AL-204, AL-166, AL-200  
@@ -182,7 +182,11 @@ Initial target profile: 2–4 CPU cores, 1–2 GB RAM, up to 20,000 validity cel
 - Adamson & Morozov (2014), “Bifurcation analysis of models with uncertain function specification: how should we proceed?” *Bulletin of Mathematical Biology* 76, 1218–1240. https://doi.org/10.1007/s11538-014-9951-9
 - Uecker (2022), “Continuation and Bifurcation in Nonlinear PDEs – Algorithms, Applications, and Experiments,” *Jahresbericht der Deutschen Mathematiker-Vereinigung* 124, 43–80. https://doi.org/10.1365/s13291-021-00241-5
 
-## 14. Result reporting template
+## 14. Validator correction record
+
+The initial workflow for this plan stopped because the then-current AL-201-A44 specification lacked the required Russian version/status metadata. AL-201-A44 metadata was corrected in commit `92e5521ddbc9843745f96d5d590275cda8e8d20`. This revision exists to rerun structural validation against the corrected repository state. It does not claim that EXP-73 experiments were executed.
+
+## 15. Result reporting template
 
 Every execution report includes run ID, code commit, claim and model versions, intended use, target quantity, metric/tolerance/horizon, validity-space definition, evidence classes, provenance dependency graph, supported/refuted/unknown regions, boundary uncertainty, target-transfer decisions, holdout outcomes, counterexamples, invalidation events, resource usage, reviewer state and deviations from protocol.
 
