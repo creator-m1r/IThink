@@ -634,7 +634,7 @@
 
 Рецепты: 93–96.
 
-- Bulbulia, J. A. (2024). *Methods in causal inference. Part 3: measurement error and external validity threats*. Evolutionary Human Sciences. https://doi.org/10.1017/ehs.2024.34. Причинные диаграммы для measurement error и selection restriction; сравнения между популяциями требуют явных предпосылок измерения и отбора.
+- Bulbulia, J. A. (2024). *Methods in causal inference. Part 3: measurement error and external validity threats*. Evolutionary Human Sciences. https://doi.org/10.1017/ehs.2024.33. Причинные диаграммы для measurement error и selection restriction; сравнения между популяциями требуют явных предпосылок измерения и отбора.
 - *Rethinking measurement invariance causally* (2025). Current Research in Ecological and Social Psychology 9, 100241. https://doi.org/10.1016/j.cresp.2025.100241. Предлагает причинную перспективу measurement invariance; нарушение инвариантности может быть содержательно важным, а стандартные тесты опираются на предпосылки.
 - Millsap, R. E. (2011). *Statistical Approaches to Measurement Invariance*. Routledge. Методологическая основа configural/metric/scalar measurement invariance.
 - Putnick, D. L. & Bornstein, M. H. (2016). Measurement invariance conventions and reporting. *Developmental Review* 41, 71–90. https://doi.org/10.1016/j.dr.2016.06.004.
