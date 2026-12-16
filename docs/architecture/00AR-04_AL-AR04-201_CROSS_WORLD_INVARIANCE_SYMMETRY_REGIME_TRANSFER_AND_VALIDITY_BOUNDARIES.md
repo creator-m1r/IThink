@@ -1,6 +1,7 @@
 # AL-AR04-201 — Межмировые инварианты, симметрии, перенос закономерностей и границы режимов
 
 **Идентификатор:** AL-AR04-201  
+**Версия:** 1.1  
 **Область:** 4D World Models / World Matrices / Invariant Discovery / Symmetry / Regime Transfer  
 **Уровень:** L1 — архитектурно-алгоритмическая спецификация  
 **Статус:** спецификация; реализация, исполнение тестов, экспериментальное подтверждение и независимая репликация не заявляются.  
@@ -619,3 +620,343 @@ CPU-only pipeline для типизированных преобразовани
 - невиданные режимы и масштабы.
 
 **Критерий готовности:** система должна не только обнаруживать известные инварианты, но и корректно отказываться от ложных, сохранять контрпримеры и указывать границы, за которыми перенос не подтверждён. До выполнения benchmark документ остаётся L1.
+
+
+---
+
+# Addendum 1 — Temporal-signature-aware dynamic similarity and transformation-conditioned invariance
+
+**Version:** 1.1  
+**Date:** 2026-12-16  
+**Status:** L1 — architecture extension; implementation, execution and independent validation are not claimed.  
+**New procedure:** AL-201-A41 — Temporal-Signature-Aware Dynamic Similarity and Transformation-Conditioned Invariance.  
+**Normative rule:** `ITHINK_NO_SIMPLIFICATION = TRUE`.
+
+## A1. Audit finding and scope
+
+AL-201-A01–A40 already cover explicit world transformations, exact and approximate invariants, equivariance, symmetry, dimensional analysis, scaling, dimensionless similarity, parameter/mechanism separation, regimes, counterexamples, holdout worlds and transfer qualification. Repeating those operations would duplicate existing ownership.
+
+AL135-25 supplies a versioned `TemporalBehaviorSignature` composed from event, state, transition, delay, regime and trajectory evidence. The narrow integration gap is a dedicated contract for testing whether **time-dependent signatures** are invariant or equivariant under explicit transformations of world parameters, state variables, units, coordinates and time.
+
+AL-201-A41 consumes AL135-25 signatures and AL-201 WorldTransformation records. It does not replace:
+- AL135-25 signature construction and descriptive trajectory comparison;
+- AL-140 physical laws, dimensions and dynamical model validation;
+- AL-165 causal mechanism invariance and transport across environments;
+- AL-201-A13–A16 dimensional analysis, scaling and dimensionless similarity;
+- AL-201-A17–A24 regime, boundary and counterexample analysis;
+- AL-201-A25–A40 evidence independence, transfer qualification and governance.
+
+## A2. Scientific basis and design constraints
+
+1. Buckingham-Π dimensional analysis can reduce a physical problem to dimensionless groups. The groups are not unique; their selection depends on variables and assumptions. Dimensional consistency constrains candidate laws but does not prove a proposed law.
+2. Bakarji et al. (2022) demonstrate methods for discovering dimensionless groups using dimensional constraints and self-similar data, including sparse identification of dimensionless dynamical equations. This supports a research direction, not universal trajectory collapse.
+3. Girard (2024) studies transfer of dimensionless control policies under dimensional similarity and explicit assumptions. Guarantees do not automatically extend when similarity conditions fail; regime dependence matters.
+4. Scaling theory includes complete and incomplete similarity. A simple power law or dimensional collapse may be insufficient when additional mechanisms, asymptotic regimes or fixed parameters matter.
+5. Similarity of trajectories is not evidence by itself that two systems share a causal mechanism.
+
+## A3. Mandatory epistemic distinctions
+
+AL-201-A41 must keep these propositions separate:
+- same physical dimensions;
+- same selected dimensionless groups;
+- similar normalized trajectory;
+- same normalized differential equation;
+- same mathematical mechanism within a model class;
+- same physical mechanism in the real system;
+- causal mechanism invariant across environments.
+
+Evidence for an earlier proposition is not sufficient evidence for a later proposition.
+
+## A4. Data contracts
+
+### A4.1 DynamicSimilarityTask
+
+Required fields:
+- task ID/version;
+- source and target world IDs and exact versions;
+- source and target TemporalBehaviorSignature IDs and versions;
+- explicit WorldTransformation IDs and versions;
+- comparison objective;
+- system boundaries and context references;
+- candidate state, input, output and parameter mappings;
+- dimensional basis and unit registry version;
+- time transformation definition;
+- temporal-scale correspondence;
+- expected invariant/equivariant relation;
+- candidate regime and validity domain;
+- uncertainty/tolerance policy;
+- independent holdout policy;
+- resource budget and provenance.
+
+### A4.2 DimensionlessTrajectoryContract
+
+Required fields:
+- contract ID/version and source signature reference;
+- typed physical variables and dimensions;
+- chosen characteristic scales and physical justification;
+- dimensional matrix and rank;
+- selected independent repeating variables;
+- dimensionless group definitions;
+- alternative valid group bases;
+- dimensionless state/input/output/time mappings;
+- fixed and varying dimensionless context parameters;
+- omitted/unavailable variables;
+- assumptions, approximation status and validity regime;
+- uncertainty and provenance.
+
+A selected Π-group basis must not be presented as unique where equivalent bases exist. The dimensional matrix and enough information to reconstruct the group calculation must be retained.
+
+### A4.3 DynamicInvariantAssessment
+
+Required fields:
+- assessment ID/version;
+- source/target worlds and signature references;
+- transformation family and exact mapping;
+- invariant/equivariant candidate reference;
+- compared temporal scales;
+- dimensionless group correspondence;
+- normalized state/input/output/time relation;
+- equation/transition-law comparison status;
+- trajectory residuals and uncertainty;
+- unmatched features and disanalogies;
+- regime and validity scope;
+- counterexamples and alternative explanations;
+- evidence dependency map;
+- assessment status, next test and reproducibility record.
+
+## A5. AL-201-A41 — Temporal-Signature-Aware Dynamic Similarity and Transformation-Conditioned Invariance
+
+### Purpose
+
+Determine whether dynamic systems exhibit a mathematically justified invariant or equivariant temporal relation under an explicitly defined transformation, using dimensionally typed temporal signatures and the existing AL-201 evidence lifecycle.
+
+### Inputs
+
+1. Source and target WorldMatrix records from AL-199.
+2. Explicit WorldTransformation records from AL-201.
+3. TemporalBehaviorSignature records from AL135-25.
+4. Physical quantity, dimensional and governing-equation records from AL-140.
+5. Mechanism autonomy/environment records from AL-165 when causal transport is in scope.
+6. Regime maps, counterexamples and validity domains from AL-201.
+7. Sampling, time-basis and uncertainty records from AL-166.
+8. Task tolerances, holdout policy and resource budget.
+
+### Outputs
+
+1. DimensionlessTrajectoryContract records.
+2. DynamicInvariantAssessment records.
+3. Candidate invariant/equivariant relations with transformation conditions.
+4. Counterexamples, unmatched features and validity limits.
+5. Requests for independent physical, causal or experimental validation.
+6. Reproducible calculations and transformation traces.
+7. No automatic universal-law promotion, causal mechanism promotion or production control authorization.
+
+### Procedure AL-201-A41-01 — Establish the transformation-conditioned question
+
+1. Register exact source and target world versions.
+2. Register exact source and target temporal signature versions.
+3. Identify the comparison object: trajectory shape, state-transition law, dimensionless equation, conserved quantity, feedback policy or another typed object.
+4. State the expected invariant/equivariant mapping before holdout comparison.
+5. Specify transformed variables, states, inputs, outputs, parameters and time coordinates.
+6. Specify quantities expected to remain fixed.
+7. Reject vague similarity requests until the comparison object and transformation are explicit.
+
+### Procedure AL-201-A41-02 — Validate semantic and dimensional correspondence
+
+1. Match variables by typed physical meaning, not name or array position.
+2. Verify units, dimensions, sign conventions, coordinate frames and operational definitions.
+3. Reject mappings that conflate quantities with different dimensions or semantic roles.
+4. Preserve vector/tensor character and coordinate transformation rules.
+5. Check system boundaries, exchanges, constraints and external inputs.
+6. Record missing/non-corresponding variables.
+7. Request AL-140 review when physical meaning or governing constraints are ambiguous.
+
+### Procedure AL-201-A41-03 — Construct dimensionless trajectory contracts
+
+1. Import the dimensional matrix and variable definitions from AL-140.
+2. Select characteristic scales only when justified by the model or experimental design.
+3. Compute matrix rank and candidate independent repeating-variable sets.
+4. Generate dimensionless groups from the null space of the dimensional matrix.
+5. Preserve alternative valid bases; do not imply uniqueness.
+6. Verify each group is dimensionless under the registered unit system.
+7. Record fixed and varying dimensionless parameters.
+8. Include time, state, input and output scales; do not normalize time independently of the physical transformation contract.
+9. Preserve omitted variables and justify every omission.
+10. If the variable set is incomplete or dimensional rank ambiguous, mark UNRESOLVED rather than fabricating a reduction.
+
+### Procedure AL-201-A41-04 — Define the temporal transformation
+
+1. Define the mapping from source time to target time.
+2. Distinguish unit conversion from physical time rescaling.
+3. Distinguish constant time scaling from nonlinear time reparameterization.
+4. Define state, input and output mappings at the same transformed time.
+5. State whether event order, interval ratios, phase, frequency or delay ratios are expected to be preserved.
+6. State invertibility and its domain.
+7. Preserve original time axes and exact mapping.
+8. Reject transformations that alter event order or causal precedence while claiming the same temporal mechanism, unless the claim explicitly concerns a weaker property.
+
+### Procedure AL-201-A41-05 — Compare dimensionless trajectories
+
+1. Compare dimensionless states only for semantically and dimensionally compatible variables.
+2. Compare event order, transition structure, dwell times and delays as separate feature families.
+3. Compare normalized time constants only when time mapping and characteristic scale are justified.
+4. Compare frequency and phase only with sufficient duration and sampling resolution.
+5. Compare transient and steady-state behavior separately.
+6. Compare conserved or monotonic quantities only under the relevant model assumptions.
+7. Preserve feature-level residuals and uncertainty.
+8. Do not replace feature-level results with one scalar similarity score.
+9. Report unmatched events, transitions, state variables and temporal scales.
+
+### Procedure AL-201-A41-06 — Compare transformed dynamical laws
+
+1. When governing equations exist, transform them symbolically using registered variable and time mappings.
+2. Verify dimensional consistency of every transformed term.
+3. Compare transformed source equations with target equations term by term.
+4. Identify terms invariant, equivariant, coefficient-changed, removed or newly introduced.
+5. Distinguish exact equality from approximate equality under explicit asymptotic/regime assumptions.
+6. If equations are unavailable, label the result DATA_SUPPORTED_TRAJECTORY_RELATION.
+7. If only trajectories match, do not infer equation identity.
+8. Request independent equation-discovery or physical-model validation where required.
+
+### Procedure AL-201-A41-07 — Detect incomplete similarity and hidden mechanisms
+
+1. Compare all relevant dimensionless groups, not only the group that appears to collapse data.
+2. Identify groups that differ between source and target.
+3. Determine whether differences correspond to omitted effects, boundary conditions, material properties or measurement processes.
+4. Test whether a collapse is valid only in an asymptotic range.
+5. Check additional scales and fixed parameters that may invalidate a simple Buckingham-Π reduction.
+6. Preserve alternative functional forms when a power law is unjustified.
+7. Do not interpret residual structure as random noise before testing systematic alternatives.
+8. Route mechanism changes to AL-165 and regime boundaries to AL-201-A17–A24.
+
+### Procedure AL-201-A41-08 — Test counterexamples and out-of-domain behavior
+
+1. Generate/retrieve worlds that vary transformation-relevant parameters one at a time where feasible.
+2. Include combinations not used to select dimensionless groups.
+3. Search for counterexamples near and beyond proposed validity boundaries.
+4. Test sensitivity to characteristic-scale choices and alternative Π bases.
+5. Test sensitivity to sampling, missingness, measurement noise and solver choice.
+6. Minimize counterexamples without erasing the condition causing failure.
+7. Classify failure as physical, structural, numerical, measurement-related or unresolved.
+8. Preserve failed transfer evidence; do not silently narrow scope after seeing holdout results.
+
+### Procedure AL-201-A41-09 — Classify without overclaiming
+
+Permitted statuses:
+- DIMENSIONALLY_COMPATIBLE_ONLY;
+- DIMENSIONLESS_GROUPS_MATCHED;
+- DESCRIPTIVE_TRAJECTORY_SIMILARITY;
+- APPROXIMATE_DYNAMIC_SIMILARITY_IN_SCOPE;
+- EXACT_MODEL_EQUIVALENCE_UNDER_TRANSFORMATION;
+- EQUIVARIANT_DYNAMIC_RELATION;
+- REGIME_CONDITIONAL_SIMILARITY;
+- INCOMPLETE_SIMILARITY;
+- COUNTEREXAMPLE_FOUND;
+- UNIDENTIFIED;
+- NON_COMPARABLE.
+
+1. Select the weakest status fully supported by evidence.
+2. State assumptions, transformations, parameter ranges and regimes.
+3. Distinguish mathematical model equivalence from empirical physical equivalence.
+4. Distinguish dynamic similarity from causal mechanism invariance.
+5. Require AL-165 review before causal cross-environment invariance claims.
+6. Require AL-140 physical validation before physical-law claims.
+7. Keep unresolved claims UNKNOWN.
+
+### Procedure AL-201-A41-10 — Register, reproduce and govern transfer
+
+1. Store all source/target versions, transformation definitions, dimensional matrices, selected groups, alternative bases and calculations.
+2. Store feature-level residuals, uncertainty, counterexamples and holdout results.
+3. Link assessments to AL135-25 signatures and the AL-201 invariant lifecycle.
+4. Record shared model, data, solver and calibration dependencies.
+5. Provide deterministic replay configuration.
+6. Issue TransferCandidate only when the existing AL-201 qualification gate permits it.
+7. Do not rewrite original observations, predictions or historical claims.
+8. Require explicit human approval for persistent knowledge promotion or real-world use.
+
+## A6. Mandatory distinctions and invariants
+
+1. Equal dimensions do not imply equal values or dynamics.
+2. Equal selected dimensionless groups do not prove complete similarity if relevant groups/mechanisms were omitted.
+3. A dimensionless group basis is not generally unique.
+4. Unit conversion is not physical time rescaling.
+5. Time rescaling is not arbitrary time warping.
+6. Similar normalized trajectories do not prove equal governing equations.
+7. Equal transformed equations do not prove real systems satisfy those equations.
+8. Mathematical model equivalence does not prove causal mechanism identity.
+9. Causal invariance across environments requires AL-165 evidence.
+10. Regime-local similarity cannot be promoted to all regimes.
+11. Incomplete similarity and asymptotic validity must be explicit.
+12. Alternative characteristic scales and Π bases must be preserved where they change results.
+13. Missing variables and unknown scales block stronger claims.
+14. Counterexamples are retained and linked to validity-domain revisions.
+15. Source signature provenance and uncertainty are never discarded.
+16. Identical versions and deterministic policies reproduce identical assessments.
+17. No automatic production control or physical actuation is permitted.
+18. Assessment status cannot exceed the strongest validated evidence layer.
+
+## A7. Error conditions
+
+- `AL201_A41_WORLD_VERSION_MISSING`
+- `AL201_A41_SIGNATURE_VERSION_MISSING`
+- `AL201_A41_TRANSFORMATION_UNDEFINED`
+- `AL201_A41_SEMANTIC_VARIABLE_MISMATCH`
+- `AL201_A41_DIMENSIONAL_CONTRACT_INVALID`
+- `AL201_A41_DIMENSIONAL_MATRIX_RANK_UNRESOLVED`
+- `AL201_A41_CHARACTERISTIC_SCALE_UNJUSTIFIED`
+- `AL201_A41_PI_GROUP_BASIS_AMBIGUITY_DROPPED`
+- `AL201_A41_TIME_MAPPING_UNDEFINED`
+- `AL201_A41_TIME_UNIT_AND_TIME_SCALE_CONFLATED`
+- `AL201_A41_SAMPLING_RESOLUTION_INSUFFICIENT`
+- `AL201_A41_RELEVANT_PI_GROUP_OMITTED`
+- `AL201_A41_EQUATION_COMPARISON_UNAVAILABLE`
+- `AL201_A41_TRAJECTORY_TO_CAUSAL_OVERCLAIM`
+- `AL201_A41_REGIME_SCOPE_MISSING`
+- `AL201_A41_HOLDOUT_CONTAMINATION`
+- `AL201_A41_PROVENANCE_INCOMPLETE`
+- `AL201_A41_RESOURCE_BUDGET_EXHAUSTED`
+- `AL201_A41_UNAUTHORIZED_TRANSFER_PROMOTION`
+
+## A8. Acceptance scenarios
+
+1. Pendulum models differ in length and mass but share required dimensionless context; normalized equations are compared under the declared transformation.
+2. Oscillators have similar plotted trajectories but different damping ratios; the difference is retained.
+3. Systems share one dimensionless group but differ in another relevant group; full similarity is not claimed.
+4. The dimensional matrix admits multiple valid Π bases; alternative bases are preserved.
+5. A characteristic scale lacks physical justification; the contract is rejected or unresolved.
+6. A time-unit conversion is mistaken for physical time rescaling; the distinction is detected.
+7. Time-rescaled trajectories preserve normalized shape but change physical time constants; both facts are reported.
+8. Event order is preserved but dwell-time ratios differ; the difference is explicit.
+9. Signatures match descriptively but governing equations are unavailable; status remains trajectory-level.
+10. Equations match after a valid variable transformation; status is model-equivalence, not automatically physical truth.
+11. A scaling collapse fails after an omitted dimensionless parameter becomes important; status becomes incomplete similarity.
+12. A relation holds in one regime but fails after a bifurcation; validity is regime-limited.
+13. An apparent invariant is caused by a narrow parameter range; holdout counterexample detects it.
+14. Independent solvers agree but share model assumptions; evidence dependency remains recorded.
+15. A measurement pipeline changes apparent time scale; observation transformation is tested separately.
+16. Missing fast transitions prevent valid comparison; procedure abstains.
+17. Target system contains an additional mechanism; AL-165 validation is requested.
+18. A causal transfer claim is attempted using trajectory similarity alone; the claim is blocked.
+19. A counterexample is found and minimized; original failed claim and validity history remain immutable.
+20. Deterministic replay reproduces identical results under identical versions, transformations and policies.
+
+## A9. Resource constraints
+
+1. Reuse AL135-25 signatures; do not re-extract source trajectories unless source versions change.
+2. Use exact rational arithmetic for dimensional exponents where feasible.
+3. Bound dimensional matrix and null-space operations by registered variables and base dimensions.
+4. Avoid exhaustive search over arbitrary transformations; enumerate declared families and budgeted parameter ranges only.
+5. Use symbolic equation comparison only where equations and transformation operators exist.
+6. Use bounded numerical trajectory comparison with explicit sampling and memory budgets.
+7. Cache by world, signature, transformation, dimensional registry, characteristic-scale and comparison-policy versions.
+8. Invalidate dependent assessments when any source version or mapping changes.
+9. No GPU or neural model is required.
+10. Resource exhaustion returns INCOMPLETE with the exact unfinished stage.
+
+## A10. Scientific references
+
+- Bakarji, J., Callaham, J., Brunton, S. L., & Kutz, J. N. (2022). *Dimensionally consistent learning with Buckingham Pi*. Nature Computational Science, 2, 834–844. DOI: https://doi.org/10.1038/s43588-022-00355-5. Demonstrates dimensional constraints for discovering dimensionless groups and dynamical equations on selected physical examples; it does not establish universal trajectory collapse.
+- Girard, A. (2024). *Dimensionless Policies Based on the Buckingham Pi Theorem: Is This a Good Way to Generalize Numerical Results?* Mathematics, 12(5), 709. DOI: https://doi.org/10.3390/math12050709. Studies transfer of dimensionless feedback policies under dimensional similarity and motivates explicit regime/context conditions.
+- Barenblatt, G. I. (2003). *Scaling*. Cambridge University Press. Chapter 3: Scaling laws and self-similar solutions that cannot be obtained by dimensional analysis. DOI: https://doi.org/10.1017/CBO9780511814921.006. Motivates retaining asymptotic assumptions and additional physical information beyond elementary dimensional analysis.
+
+**Maturity:** L1. AL-201-A41 is a specification only. No implementation, benchmark result, empirical validation or independent replication is claimed.
