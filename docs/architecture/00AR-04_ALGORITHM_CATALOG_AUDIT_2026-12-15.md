@@ -1637,3 +1637,58 @@ AL-56 не повторяет graph impact assessment и не заменяет �
 - Не доказана универсальная достаточность для неизвестных будущих задач.
 - Интеграция с AL-56/57, AL-40/41/42 и AL-AR04-073/074/097/098 не реализована.
 - Новый номер AL-AR04 не назначен. Контрольный gate раздела 20 остаётся обязательным; в частности, номер AL-AR04-122 не назначается до выполнения условий gate.
+
+
+## 44. Дополнение: долгосрочное получение предпочтений и контекстных параметров (AL-59)
+
+### 44.1. Аудит существующих границ
+
+Сопоставлены AL-40, AL-58 и архитектурные документы AL-AR04-017, AL-AR04-023, AL-AR04-024, AL-AR04-039, AL-AR04-052, AL-AR04-057, AL-AR04-069, AL-AR04-074, AL-AR04-093.
+
+- AL-40 выбирает информационное действие по текущей/исследовательской ценности; AL-59 отдельно оценивает амортизируемую полезность preference record на горизонте будущих задач.
+- AL-AR04-017/039/052/069 описывают общую активную добычу информации, диагностические вопросы, свидетельства и эксперименты; AL-59 не заменяет их, а задаёт специализированный жизненный цикл повторно используемого пользовательского параметра.
+- AL-AR04-057 обеспечивает диалоговую непрерывность и уточнение; AL-59 решает, следует ли переносить ответ из текущего диалога в будущие задачи, с каким consent scope и сроком.
+- AL-AR04-023/074 задают жизненный цикл и хранилище памяти; AL-59 не обходит memory governance и не реализует физическое хранилище.
+- AL-AR04-024 разделяет рабочий контекст и долговременную память; AL-59 типизирует preference/constraint/temporary condition и не превращает временный контекст в постоянную запись.
+- AL-AR04-093 управляет контекстом/эпизодами; AL-59 использует контекст для интерпретации preference drift, но не сегментирует эпизоды.
+
+Новая узкая граница ответственности: **prospective preference value across future tasks → user-burden/privacy-aware question timing → explicit storage consent → context-scoped preference record → longitudinal drift validation → user correction/revocation**. Это не новый универсальный acquisition controller и не общая система профилирования.
+
+### 44.2. Научные основания
+
+Проверены первичные публикационные страницы/тексты:
+1. Wang et al. (2026), arXiv:2610.31107 — Active Preference Acquisition и Prospective Personalization Value; контролируемый ActiveWebPref benchmark, результаты не обобщаются автоматически на реальных пользователей.
+2. Aronsson, Rahbar & Haghir Chehreghani (IJCAI 2026) — обзор active feature acquisition как последовательной cost-aware/POMDP задачи.
+3. Gebreegziabher et al. (UIST 2026) — продольная оценка предпочтений, контекстная рефлексия и user-controlled privacy consent; proof-of-concept с 8 участниками.
+4. Hwang & Lee (2025) — preference tracing и компонентная динамика предпочтений в рекомендательных системах.
+5. Guo et al. (Findings EMNLP 2026) — RealPref, long-horizon preference following и трудности длинного контекста/неявных выражений; синтетические профили и LLM-as-a-judge ограничивают выводы.
+6. Xia et al. (2026), arXiv:2607.06765 — stage-aware conversational preference elicitation; препринт.
+7. Ziegfeld et al. (2025) — влияние методов preference elicitation на user experience.
+8. Sonee et al. (UAI 2025) — privacy-preserving probabilistic user modeling и uncertainty quantification.
+
+Источники подтверждают отдельные исследовательские постановки и наблюдения, но не валидируют AL-59 как целое. Нельзя считать preference inference достоверным чтением внутреннего состояния человека; не следует выводить чувствительные атрибуты из косвенных сигналов.
+
+### 44.3. Созданный документ
+
+Создан `docs/human-thought-algorithms/59_LONGITUDINAL_PREFERENCE_ACQUISITION_AND_TEMPORAL_VALIDATION.md`, версия 1.0, статус L1.
+
+Содержание:
+- 56 последовательных шагов в 5 фазах;
+- 11 структур данных;
+- 36 инвариантов;
+- 30 классов ошибок;
+- 20 метрик;
+- 24 планируемых экспериментальных программы EXP-59-01–24;
+- PPV, FutureTaskHorizon, ConsentScopeRecord, PreferenceRecord, PreferenceDriftRecord, UserControlRecord;
+- отдельная оценка current-task VOI и future-task PPV;
+- explicit consent, temporal validity, user correction, withdrawal, privacy minimization.
+
+### 44.4. Ограничения и незавершённые проверки
+
+- EXP-59-01–24 не выполнялись.
+- Алгоритм не запускался на данных IThink.
+- Не реализованы PPV estimator, future-task model, preference drift detector, consent-aware question scheduler или memory adapter.
+- Не проведено независимое воспроизведение ActiveWebPref, BITE, RealPref и preference tracing.
+- Будущие задачи и стабильность предпочтений не известны с точностью; прогноз должен иметь сценарии/неопределённость.
+- Интеграция с AL-40 и AL-AR04-023/057/074 не реализована.
+- Новый номер AL-AR04 не назначен. Контрольный gate раздела 20 остаётся обязательным; номер AL-AR04-122 не присваивается.
