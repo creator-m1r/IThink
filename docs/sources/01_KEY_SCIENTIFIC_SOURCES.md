@@ -708,3 +708,23 @@
 **Связь:** AL-AR04-143 определяет операционную модель самого IThink: фактическую идентичность runtime, inventory компонентов, доказанность возможностей, ограничения, телеметрию, свежесть свидетельств, конфликты источников, версионирование и governance self-model. Она использует AL-105, AL-113, AL-128, AL-130, AL-131 и AL-142, не заменяя их.
 
 **Ограничения:** наблюдаемость зависит от доступных интерфейсов, инструментирования и полномочий; self-model может быть устаревшей или неполной; декларация/загрузка/тест/эксплуатационная готовность — разные статусы; успешный self-report не доказывает сознание или доступ к скрытым внутренним состояниям.
+
+
+## 39. Причинная модель собственных вычислений, program slicing и provenance (AL-AR04-144)
+
+- Pearl, J. (2010). *Causal Inference*. Proceedings of Workshop on Causality: Objectives and Assessment at NIPS 2008, PMLR 6:39–58. https://proceedings.mlr.press/v6/pearl10a.html. Structural Causal Models, интервенции, контрфактуалы и прямые/косвенные эффекты.
+- Pearl, J. (2010). *An Introduction to Causal Inference*. The International Journal of Biostatistics, 6(2), Article 7. https://doi.org/10.2202/1557-4679.1203. Формулировка причинных вопросов, assumptions и контрфактуальный анализ.
+- Pearl, J. (2018). *The Seven Tools of Causal Inference, with Reflections on Machine Learning*. Communications of the ACM, 62(3). https://ftp.cs.ucla.edu/pub/stat_ser/r481.pdf. Различение ассоциации, интервенции и контрфактуалов.
+- Weiser, M. (1984). *Program Slicing*. IEEE Transactions on Software Engineering, SE-10(4), 352–357. https://doi.org/10.1109/TSE.1984.5010248. Анализ потоков данных/управления и программные срезы.
+- Xu, B., Qian, J., Zhang, X., Wu, Z. & Chen, L. (2005). *A Brief Survey of Program Slicing*. ACM SIGSOFT Software Engineering Notes, 30(2). https://doi.org/10.1145/1050849.1050865. Классификация статического и динамического slicing.
+- Buneman, P., Khanna, S. & Tan, W.-C. (2001). *Why and Where: A Characterization of Data Provenance*. ICDT 2001, LNCS 1973, 316–330. https://doi.org/10.1007/3-540-44503-X_20. Различение why-provenance и where-provenance.
+- Buneman, P., Khanna, S. & Tan, W.-C. (2000). *Data Provenance: Some Basic Issues*. FST TCS 2000, LNCS 1974, 87–93. https://doi.org/10.1007/3-540-44450-5_6. Происхождение данных и история их перемещения.
+- OpenTelemetry. *Distributed Tracing*. https://opentelemetry.io/docs/concepts/signals/traces/. Распределённые трассы, spans и контекст операций.
+- OpenTelemetry. *Context Propagation*. https://opentelemetry.io/docs/concepts/context-propagation/. Передача trace context между процессами/сервисами; не доказывает причинную семантику.
+- Hernán, M. A. & Robins, J. M. (2020). *Causal Inference: What If*. Chapman & Hall/CRC. https://www.hsph.harvard.edu/miguel-hernan/causal-inference-book/. Причинные вопросы, интервенции и допущения.
+- Halpern, J. Y. (2016). *Actual Causality*. MIT Press. https://mitpress.mit.edu/9780262527813/actual-causality/. Формальные определения actual causality и атрибуция причин.
+- ISO/IEC/IEEE 15288:2023. *Systems and software engineering — System life cycle processes*. https://www.iso.org/standard/81702.html. Конфигурационное управление, verification/validation и жизненный цикл.
+
+**Связь:** AL-AR04-144 задаёт причинную модель вычислительных эпизодов IThink, provenance значений, data/control dependencies, decision records, статические/динамические срезы, интервенции, контрфактуалы, replay и локализацию расхождений. Она использует AL-130, AL-131, AL-134/135, AL-137, AL-142 и AL-143.
+
+**Ограничения:** временной порядок, provenance и корреляция не доказывают причинность; контрфактуал требует модели и явных предпосылок; program slice не равен причинному объяснению; внешние black-box вычисления остаются ограниченными наблюдаемыми интерфейсами. Спецификация требует независимой валидации.
