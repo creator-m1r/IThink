@@ -542,3 +542,23 @@
 - *An open agentic AI co-scientist for clinical and biomedical discovery* (2026). Nature Medicine. https://www.nature.com/articles/s41591-026-04808-6. Пример прозрачного, отслеживаемого workflow в ограниченных biomedical кейсах.
 
 **Перенос в IThink:** 73 обнаруживает доказуемый разрыв, 74 проверяет контракты перехода, 75 сохраняет происхождение и регистрирует информационные потери, 76 выбирает контролируемый способ исправления и проверяет регрессию. Эти документы — инженерные спецификации; они не являются экспериментальным доказательством полноты каталога. EXP-73–76 не выполнялись.
+
+
+## 49. Самомониторинг вычислений, обнаружение циклов, ресурсный метаконтроль и критерии завершения
+
+Рецепты: 77–80.
+
+- Hansen, E. A. & Zilberstein, S. (1996). *Monitoring the Progress of Anytime Problem-Solving*. AAAI. https://mlanthology.org/aaai/1996/hansen1996aaai-monitoring/ . Мониторинг качества текущего решения, вероятности дальнейшего улучшения и цены самого мониторинга.
+- Hansen, E. A. & Zilberstein, S. (2001). *Monitoring and control of anytime algorithms: A dynamic programming approach*. Artificial Intelligence 126, 139–157. https://doi.org/10.1016/S0004-3702(00)00068-0 . Последовательный, не-myopic контроль продолжения и остановки при неопределённости.
+- Svegliato, J., Wray, K. H. & Zilberstein, S. (2018). *Meta-Level Control of Anytime Algorithms with Online Performance Prediction*. IJCAI, 1499–1505. https://www.ijcai.org/proceedings/2018/208 . Онлайн-оценка профиля алгоритма и stopping conditions.
+- Russell, S. & Wefald, E. (1991). *Principles of metareasoning*. Artificial Intelligence 49, 361–395. https://doi.org/10.1016/0004-3702(91)90015-C . Ценность вычисления зависит от того, может ли его результат изменить внешнее действие.
+- Horvitz, E. (1990). *Computation and Action Under Bounded Resources*. https://www.microsoft.com/en-us/research/publication/computation-action-bounded-resources/ . Распределение ограниченных вычислительных ресурсов.
+- Conitzer, V. & Sandholm, T. (2003). *Definition and Complexity of Some Basic Metareasoning Problems*. IJCAI, 1099–1105. https://ijcai.org/proceedings/2003/157 . Сложность распределения вычислительного времени между задачами.
+- Taleb, R., Hallé, S. & Khoury, R. (2023). *Uncertainty in runtime verification: A survey*. Computer Science Review 50, 100594. https://doi.org/10.1016/j.cosrev.2023.100594 . Неполные и неточные трассы ограничивают достоверность runtime verdict.
+- Leucker, M. et al. (2020). *Runtime verification of real-time event streams under non-synchronized arrival*. Software Quality Journal 28, 745–787. https://doi.org/10.1007/s11219-019-09493-y . Асинхронность и задержки событий.
+- Havelund, K. & Peled, D. (2023). *Monitorability for Runtime Verification*. https://www.havelund.com/Publications/rv-2023-tutorial.pdf . Не каждое свойство допускает окончательный verdict по конечному префиксу.
+- *Stopping criteria for statistical testing* (2000). Information and Software Technology 42(12), 851–857. https://doi.org/10.1016/S0950-5849(00)00110-5 . Сочетание критериев остановки тестирования.
+- Chen, Y. T. et al. (2021). *Revisiting the relationship between fault detection, test adequacy criteria, and test set size*. ASE, 237–249. https://doi.org/10.1145/3324884.3416667 . Связь тестовой адекватности и обнаружения дефектов.
+- *Assessing and generating test sets in terms of behavioural adequacy* (2015). Software Testing, Verification and Reliability. https://doi.org/10.1002/stvr.1575 . Структурное покрытие не гарантирует полноту поведенческих сценариев.
+
+**Перенос в IThink:** 77 измеряет изменение состояния задачи; 78 отличает полезные итерации от повторов без продвижения; 79 выбирает вычисления по ожидаемому влиянию на решение с учётом бюджета и резервов; 80 проверяет завершение по контракту и доказательствам. VOC, cycle fingerprints, Completion Contract и их композиция — инженерные конструкции IThink, а не эмпирически подтверждённая когнитивная модель. Все EXP-77–80 являются планами до фактического запуска.
