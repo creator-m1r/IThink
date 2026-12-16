@@ -12,3 +12,4 @@ target_compile_options(ithink_runtime PRIVATE
 
 enable_testing()
 add_subdirectory(experiments/al129_vertical_slice)
+add_subdirectory(experiments/al129_hypothesis_discrimination)
