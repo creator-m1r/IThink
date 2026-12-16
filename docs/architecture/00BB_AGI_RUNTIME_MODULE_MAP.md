@@ -309,3 +309,33 @@ Runtime contracts:
 - никакая оценка не запускает deployment/action без authority, safety, utility, fairness, independent validation и rollback review.
 
 Все рецепты 93–96 имеют L1; EXP-93–96 не выполнены. Runtime-реализация не заявляется.
+
+
+---
+
+## 17. Runtime: Decision Tradeoffs, Ambiguity, Commitment and Delegation (97–100)
+
+Модули принадлежат единому runtime и одной Cognitive Identity. Они не создают независимых долгосрочных целей, владельцев полномочий или отдельных persistent memories.
+
+1. **DecisionTradeoffRegistry (97):** Decision Contract, alternatives, hard constraints, criteria, units, preference IDs, dominance graph, Pareto set, tradeoff assumptions, sensitivity and unresolved conflicts.
+2. **AmbiguityDecisionEvaluator (98):** model-family registry, ambiguity-set provenance, nominal/best/worst outcomes, regret, robustness frontier, tail risks and model-sensitive choices.
+3. **CommitmentGateController (99):** stages, checkpoint conditions, option-preservation graph, rollback envelope, sunk/future cost ledger, stop conditions and irreversible-action approvals.
+4. **HumanAIDelegationController (100):** authority matrix, competence envelope, selective-risk/coverage evidence, autonomy scope, abstention/defer rules, handoff packet, acknowledgement, override and reliance audit.
+
+Runtime contracts:
+- Goal and preference IDs remain externally traceable and cannot be silently rewritten.
+- Hard constraints are non-compensatory.
+- Weights and utility functions require source and explicit scope.
+- Pareto set and ranking sensitivity are retained.
+- Robustness certificates refer to a versioned ambiguity set and loss function.
+- Worst-case and nominal decisions remain distinguishable.
+- Rollback claims require an actual recovery test and residual-loss report.
+- Stage transitions require fresh evidence gates.
+- Human handoff is incomplete until receiver acknowledgement.
+- Confidence does not grant authority.
+- Abstention is monitored for downstream omission, delay and false reassurance.
+- Autonomy scope is immutable during an active decision unless a governed update is approved.
+- Every decision stores input snapshot, model versions, evidence, assumptions, alternatives, selected mode, authority and outcome.
+- No autonomous modification of mission, preferences, safety constraints or authority.
+
+All recipes 97–100 remain L1; EXP-97–100 are planned, not executed. Runtime code and practical effectiveness are not claimed.
