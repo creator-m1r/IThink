@@ -226,3 +226,6 @@ IThink — не утверждение, что мозг работает как 
 - [AL-AR04-166 — многошкальное временное причинное восстановление и идентификация с учётом дискретизации](docs/architecture/00AR-04_AL-AR04-166_MULTISCALE_TEMPORAL_CAUSAL_RECONSTRUCTION_AND_SAMPLING_AWARE_IDENTIFICATION.md) — 20 алгоритмов, 55 инвариантов, 40 проектных экспериментов; L1.
 
 - [AL-AR04-167 — многоуровневая причинная эмерджентность и проверка межмасштабных механизмов](docs/architecture/00AR-04_AL-AR04-167_MULTILEVEL_CAUSAL_EMERGENCE_AND_CROSS_SCALE_MECHANISM_VALIDATION.md) — 20 алгоритмов, 62 инварианта, 40 проектных экспериментов; L1.
+
+- [AL-AR04-198 — конструктивное преодоление ограничений и исследование выполнимости](docs/architecture/00AR-04_AL-AR04-198_CONSTRUCTIVE_IMPOSSIBILITY_CHALLENGE_FEASIBILITY_SEARCH_AND_BREAKTHROUGH_ENGINEERING.md) — 40 алгоритмов; L1.
+- [AL-AR04-199 — многослойная модель реальности, перспектива наблюдателя и 4D-представление мира](docs/architecture/00AR-04_AL-AR04-199_LAYERED_REALITY_MODEL_ALIGNMENT_OBSERVER_PERSPECTIVE_AND_4D_WORLD_REPRESENTATION.md) — 40 алгоритмов; 20 разделов; L1.
