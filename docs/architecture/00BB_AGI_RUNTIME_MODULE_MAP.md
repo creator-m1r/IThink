@@ -2295,3 +2295,22 @@ All recipes 97–100 remain L1; EXP-97–100 are planned, not executed. Runtime 
 **Научная основа и полный протокол:** [49_AL156_INVARIANT_DISCOVERY_AND_LAW_INDUCTION.md](../experiments/49_AL156_INVARIANT_DISCOVERY_AND_LAW_INDUCTION.md).
 
 **Зрелость:** L1 specification; 260 процедурных шагов, 113 инвариантов, 50 запланированных экспериментов, 90 проектных компонентов.
+
+
+---
+
+## 76. AL-157: формирование понятий, композиционная абстракция и создание новых смысловых структур
+
+**CompositionalConceptFormationAndAbstraction** формализует преобразование экземпляров, событий, отношений и процедур в новые версионируемые понятия с определениями, типами, ограничениями, примерами, контрпримерами, операциями композиции и проверяемыми следствиями.
+
+**Поток:** Instances → Semantic Decomposition → Common Structure → Typed Concept Definition → Boundary & Counterexample Tests → Composition → Formalization → Novel Combinations → Derived Consequences → Independent Validation → Versioned Concept.
+
+**90 предлагаемых компонентов:** AbstractionTaskParser, ConceptCandidateRegistry, ExampleSetRegistry, CounterexampleSetRegistry, InstanceProvenanceBinder, SemanticDecomposer, EntityPropertyExtractor, RelationStructureExtractor, TemporalRelationExtractor, SpatialRelationExtractor, CausalRelationQualifier, FeatureRoleClassifier, CommonSubstructureMatcher, StructuralSimilarityEngine, ConceptCoreBuilder, IntensionExtensionBuilder, NecessaryPropertyAnalyzer, TypicalPropertyAnalyzer, ConceptBoundaryTester, ContextualConceptRegistry, TypedConceptSchema, ConceptArgumentTypeChecker, ConceptConstraintEngine, ConceptInstanceValidator, ConceptCompositionGrammar, ConceptCompositionEngine, CompositionTreeBuilder, RelationAlgebraRegistry, PartialOrderValidator, ConceptLatticeBuilder, TaxonomyConflictDetector, ConceptVersionGraph, PolysemyContextResolver, ContextBranchSelector, DefinitionConflictRegistry, ProcedureContractAbstractor, AlgorithmSchemaGeneralizer, MathematicalConceptCompiler, TypedRelationIR, AlgebraicStructureValidator, DimensionalConceptChecker, TransformationDiscoveryEngine, TransformationDomainChecker, InvariantPropertyAnalyzer, SymmetryAxiomValidator, ConceptConsequenceDeriver, FormalDerivationTrace, EmpiricalPredictionExporter, ConceptFalsificationPlanner, MinimalCounterexampleSearch, BoundaryCaseGenerator, AbstractionComparator, InformationLossAuditor, TaskUtilityEvaluator, CompositionalGeneralizationSuite, NovelCombinationGenerator, CrossDomainConceptMapper, DomainTransferAuditor, ConceptKnowledgeRegistry, ConceptApprovalWorkflow, ConceptEvidenceGraph, ConceptProvenanceGraph, ConceptDeduplicationIndex, StructuralHashEngine, IncrementalConceptUpdater, ContextVersionedCache, ConceptSearchIndex, ConceptGraphSerializer, ConceptReportBuilder, ConceptExplainabilityTrace, UncertaintyLabeler, AmbiguityPreserver, PrivacyBoundaryChecker, HumanReviewGate, RevisionProposalBuilder, CPUCostEstimator, MemoryBudgetController, CompositionDepthLimiter, BranchingBudgetController, IncompleteSearchRecorder, ConceptRegressionTestRunner, ConceptContractTestRunner, ConceptIntegrationAdapter, KnowledgeRevisionLinker, ConceptStatusAdjudicator, NegativeExampleAuditor, SemanticDriftDetector, DefinitionScopeValidator, ConceptUsefulnessBenchmark, EvidenceIndependenceChecker.
+
+**Контракты:** исходные экземпляры сохраняются; сходство не означает тождество; необходимые свойства отделяются от типичных; таксономия отделена от причинности; композиция проверяется на новых комбинациях; математические структуры принимаются после проверки аксиом; контрпримеры и контекстные ветви сохраняются; машинное предложение не становится утверждённым знанием автоматически.
+
+**Связи:** AL-152 (семантика), AL-156 (закономерности), AL-155 (причинные механизмы), AL-154 (фальсификация), AL-153 (доказательства), AL-147 (композиция), AL-148 (типизированный IR), AL-149 (перенос), AL-151 (ревизия).
+
+**Зрелость:** L1 specification; 260 процедурных шагов, 107 инвариантов, 50 запланированных экспериментов, 90 проектных компонентов. Реализация и выполнение экспериментов не заявлены.
+
+**Полный протокол:** [50_AL157_COMPOSITIONAL_CONCEPT_FORMATION_AND_ABSTRACTION.md](../experiments/50_AL157_COMPOSITIONAL_CONCEPT_FORMATION_AND_ABSTRACTION.md).
