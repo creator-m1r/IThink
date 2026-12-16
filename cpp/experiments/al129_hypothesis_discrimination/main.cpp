@@ -216,10 +216,14 @@ void test_second_intervention_resolves_fixture_hypotheses() {
 
 void test_action_selector_rejects_non_discriminating_action() {
     const auto hypotheses = candidate_set();
+    // For this action, these three distinct mechanisms predict exactly the same outcome.
+    const std::vector<Hypothesis> indistinguishable{
+        hypotheses[0], hypotheses[1], hypotheses[3]
+    };
     bool rejected = false;
     try {
         (void)choose_discriminating_action(
-            hypotheses, {Action{"no-excitation", 0.0, 0.0, 1.0}});
+            indistinguishable, {Action{"no-excitation", 0.0, 0.0, 1.0}});
     } catch (const std::runtime_error&) {
         rejected = true;
     }
