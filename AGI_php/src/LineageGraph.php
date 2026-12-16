@@ -349,6 +349,7 @@ final class LineageGraph
                 'right' => $rightId,
                 'status' => 'IDENTICAL_TARGET',
                 'commonAncestors' => [$leftId],
+                'sharedDependencyEdges' => [],
                 'leftLineageStatus' => $left['status'],
                 'rightLineageStatus' => $right['status'],
             ];
