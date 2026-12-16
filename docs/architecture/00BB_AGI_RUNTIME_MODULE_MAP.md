@@ -675,3 +675,36 @@ All recipes 97–100 remain L1; EXP-97–100 are planned, not executed. Runtime 
 - Agency Profile является операционным отчётом и не доказывает субъективное чувство авторства или сознание.
 
 **Статус:** спецификация L1; EXP-113-01–18 запланированы и не выполнены; runtime-реализация и независимая валидация не заявляются.
+
+
+---
+
+## 30. Runtime: проспективная память и управление намерениями во времени (114)
+
+**PersistentIntentionManager** хранит версионируемые Intention Records между когнитивными тактами и runtime-перезапусками, индексирует event/time/condition triggers, обнаруживает подходящие сигналы, восстанавливает контекст и направляет намерение на повторную проверку актуальности. Модуль не исполняет предметные действия и не выдаёт полномочия.
+
+**Поток:**
+
+`Goal/Plan → Intention Record → Trigger Contract → Authority/Capability/Resource Validation → Persistent Intention Store → Monitoring Strategy (Event/Time/Condition) → Trigger Candidate → Provenance/Time/Deduplication Audit → Context Resume (107) → Relevance & Expiration Check → Fresh Safety/Authority Gate → Action Dispatch (62/113) → Outcome Verification → Complete / Suspend / Resume / Cancel / Expire → Intention Debt & Monitoring Audit`.
+
+**Входные контракты:** 15 — когнитивный такт; 17–18 — цели и приоритеты; 20/69 — Cognitive Identity и continuity reference; 51/52 — план и предусловия; 62/113 — действие, outcome и авторство; 68/91/92 — эксперимент и различающее наблюдение; 79/109 — вычислительный бюджет и мониторинг; 85/86 — прогноз и ошибка; 99 — обратимость и staged commitment; 100 — полномочия/handoff/abstention; 106 — время и порядок событий; 107 — восстановление контекста; 110/111 — параллельное исполнение и process trace; 112 — возможности, доступность и Authority Envelope.
+
+**Обязательные записи:** Intention Record + version lineage; Trigger Contract; Action Contract; Retention/Expiration Policy; Monitoring Coverage; Trigger Evidence; Activation Record; Resume Point; Suspension/Cancel/Expire Record; Reminder Delivery/Acknowledgement; Action Link; Outcome Evidence; Intention Debt Report; Intention Process Trace.
+
+**Контракты:**
+- сохранённое намерение не является разрешением на исполнение;
+- цель, trigger, action, deadline и completion criteria хранятся раздельно;
+- trigger activation ведёт к review, не напрямую к EXECUTING;
+- event/time/condition triggers имеют разные требования к provenance, clock quality и coverage;
+- внешнее напоминание не является authoritative record и не считается доставленным без подтверждения;
+- актуальность, полномочия, ресурсы, безопасность и capability перепроверяются непосредственно перед dispatch;
+- отмена, supersession и expiration распространяются на все активные копии/планировщики;
+- неизвестное состояние после restart/migration остаётся UNKNOWN до сверки;
+- Resume Point основан на подтверждённом checkpoint и актуальном внешнем состоянии;
+- неизвестный статус необратимого действия блокирует автоматический повтор;
+- мониторинг имеет измеряемую стоимость и распределяется через AL-109;
+- пропущенный триггер оценивается только с учётом monitoring coverage;
+- intention debt и просроченные намерения подлежат аудиту, а не массовому запуску;
+- непрерывность записи не объявляется субъективным переживанием непрерывности или доказательством сознания.
+
+**Статус:** спецификация L1; EXP-114-01–26 запланированы и не выполнены; runtime-реализация и независимая валидация не заявляются.
