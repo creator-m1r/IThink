@@ -7,7 +7,7 @@
 
 [15 Cycle](15_UNIFIED_COGNITIVE_CYCLE.md) · [00BB Runtime](../architecture/00BB_AGI_RUNTIME_MODULE_MAP.md) · [00BA Theory](../architecture/00BA_FUNCTIONAL_UNIFIED_BRAIN_ALGORITHMS.md)
 
-## Рецепты единого мозга (07–59)
+## Рецепты единого мозга (07–60)
 
 | # | Файл | Зерно |
 |---|------|-------|
@@ -55,6 +55,7 @@
 | 57 | [Обнаружение потерянной информации и проверяемое восстановление исходного представления](57_LOST_INFORMATION_RECONSTRUCTION_AND_RECOVERABILITY.md) | Inverse problems / preimage sets / identifiability / recoverability / set-valued reconstruction |
 | 58 | [Определение достаточного представления и минимально необходимого набора информации для класса задач](58_TASK_SUFFICIENT_MINIMAL_INFORMATION_REPRESENTATION.md) | Task sufficiency / Bayes quotient / minimal representation / information bottleneck / rate–distortion / task expansion |
 | 59 | [Долгосрочное получение предпочтений и контекстных параметров с оценкой будущей полезности и временной проверкой](59_LONGITUDINAL_PREFERENCE_ACQUISITION_AND_TEMPORAL_VALIDATION.md) | Active preference acquisition / prospective personalization value / preference drift / consent-aware memory / longitudinal validation |
+| 60 | [Извлечение минимальных конфликтных наборов ограничений и построение пошагового доказательства несовместимости](60_MINIMAL_CONFLICT_SET_EXTRACTION_AND_STEPWISE_EXPLANATION.md) | MUS/MCS/MSS / SAT-SMT-CSP / proof-based explanation / conflict diagnosis |
 
 ## Базовый контур
 
