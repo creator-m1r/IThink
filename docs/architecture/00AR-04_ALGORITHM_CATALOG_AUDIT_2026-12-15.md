@@ -2000,3 +2000,58 @@ AL-AR04 ID для 85–88 не назначены. Действующий gate �
 Все рецепты 89–92 имеют L1. EXP-89-01–12, EXP-90-01–12, EXP-91-01–12 и EXP-92-01–12 описаны, всего 48 планируемых сценариев. Испытания не выполнялись. Runtime-код, независимое воспроизведение и практическая эффективность не заявляются.
 
 AL-AR04 ID для 89–92 не назначены. Действующий gate раздела 20 остаётся обязательным без изменений. Это дополнение не выдаёт AL-AR04-122+ и не обходит требования к независимым EXP, end-to-end fixture AL-119→120→121, устранению коллизий и повторной структурной проверке.
+
+
+---
+
+## 53. Дополнение: measurement comparability, shift diagnosis, heterogeneous effects and target transport (93–96)
+
+### 53.1. Аудит пересечений
+
+Проверены существующие рецепты:
+- 29 — мультимодальное связывание и source separation;
+- 41 — validity envelope и applicability boundaries;
+- 43 — latent variables and identifiability;
+- 44 — discovery/composition causal mechanisms;
+- 45 — causal contribution decomposition, mediation and interactions;
+- 46 — causal mechanism invariance and transportability;
+- 47–48 — feedback, temporal regimes and critical transitions;
+- 54–58 — evidence robustness, source dependence, uncertainty, recoverability and task-sufficient representations;
+- 68 — общий experimental learning loop;
+- 75 — information transformation provenance;
+- 86 — diagnosis of forecast error;
+- 87 — counterfactual identifiability gates;
+- 89–92 — latent factor candidates, causal equivalence, discriminating experiments and sequential evidence.
+
+Новые рецепты имеют более узкие и отдельные выходы:
+- **93 Measurement Comparability:** сопоставимость construct/indicator/measurement model между средами, включая calibration, partial invariance и forbidden comparisons. Не дублирует 29 (sensor source binding), 43 (latent structure discovery) или 46 (causal mechanism transport).
+- **94 Shift Diagnosis:** локализация межсредового shift по distribution, measurement, selection, policy, temporal и candidate structural levels. Не дублирует 48 (временные события/режимы) или 46 (mechanism invariance); 94 диагностирует сдвиг, но не доказывает причинную причину.
+- **95 Heterogeneous Effect Validation:** оценка надежности subgroup/CATE/interaction claims, multiplicity, shrinkage, power и replication. Не дублирует 45 (decomposition/mediation/attribution), а принимает её причинную постановку как возможный вход.
+- **96 Target Population Effect Transport:** вычисление target-specific estimand с selection diagram, adjustment set, overlap, estimator и sensitivity. Не дублирует 46: 46 оценивает устойчивость механизма, 96 — прикладную target effect estimation при явно заданных assumptions.
+
+### 53.2. Научные основания
+
+В разделе 53 docs/sources/04_BRAIN_SCIENCE_ANCHORS_FOR_ALGORITHMS.md добавлены Bulbulia (2024), *Rethinking measurement invariance causally* (2025), Millsap (2011), Putnick & Bornstein (2016), Subbaswamy & Saria (2020), Dharmakeerthi et al. (2026), Lipkovich et al. (2024), von Hippel & Schuetze (2025), Spicer et al. (2024), Manke-Reimers et al. (2025), Webster-Clark et al. (2025), applied transportability review (2025), Pearl & Bareinboim (2014).
+
+Ограничения:
+- measurement invariance не доказывает causal equivalence;
+- shift taxonomy зависит от factorization и assumptions;
+- subgroup findings подвержены multiplicity, winner's curse, power and replication issues;
+- transportability требует source validity, selection assumptions, effect modifier coverage и positivity;
+- weighting/doubly robust methods не исправляют произвольную неидентифицируемость;
+- публикации обосновывают отдельные методы, но не подтверждают весь алгоритмический стек IThink.
+
+### 53.3. Изменённые документы
+
+- README каталога расширен до 07–96;
+- созданы спецификации 93–96;
+- научные якоря дополнены разделом 53;
+- 00BA дополнена разделом 17;
+- 00BB дополнена разделом 16;
+- аудит дополнен разделом 53.
+
+### 53.4. Статус и испытания
+
+Все рецепты 93–96 имеют L1. EXP-93-01–12, EXP-94-01–12, EXP-95-01–12 и EXP-96-01–12 описаны, всего 48 планируемых сценариев. Испытания не выполнялись. Runtime-код, независимое воспроизведение и практическая эффективность не заявляются.
+
+AL-AR04 ID для 93–96 не назначены. Действующий gate раздела 20 остаётся обязательным без изменений. Это дополнение не выдаёт AL-AR04-122+ и не обходит требования к независимым EXP, end-to-end fixture AL-119→120→121, устранению коллизий и повторной структурной проверке.
