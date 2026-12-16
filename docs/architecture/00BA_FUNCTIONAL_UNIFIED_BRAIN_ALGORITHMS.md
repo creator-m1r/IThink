@@ -396,3 +396,30 @@ Runtime contracts:
 - все открытые доказательные обязательства остаются видимыми.
 
 Статус: L1; EXP-102-01–12 не выполнены; runtime-код и практическая эффективность не заявляются.
+
+
+---
+
+## 21. Runtime: диагностика эпистемических противоречий (103)
+
+**ContradictionLocalizer (103)** — диагностическая функция единого runtime. Она не является отдельным агентом и не изменяет активную модель мира.
+
+Порядок:
+`Register Claims → Align Context → Formal Conflict Check → Enumerate Minimal Conflict Sets → Localize Source Layer → Compare Explanations → Select Discriminating Test → Governed Handoff`.
+
+Входы: Claim Records, provenance, timestamps, entity identity, definitions, units, validity envelopes, rule/model graph, source-dependence, measurement uncertainty and transformation traces.
+
+Выходы: Contradiction Case, Context Alignment Matrix, Conflict Type Classification, Minimal Conflict Set Registry, Provenance Map, Conflict Localization Graph, Competing Explanation Register, Impact Map, Discriminating Test Request and Governed Handoff.
+
+Контракты:
+- исходные утверждения и provenance неизменяемы;
+- объект/время/единицы/определения проверяются до признания противоречия;
+- противоречие не запускает логическое explosion;
+- неизвестные причины остаются UNKNOWN;
+- coherence — диагностический сигнал, не критерий истины;
+- конфликтующие и surprising evidence не удаляются ради согласованности;
+- 103 не выбирает истинную сторону и не допускает изменение модели;
+- изменение понятий передаётся 42, causal model change — 88;
+- все ветви и результаты остаются в одном Working State единой Cognitive Identity.
+
+Статус: L1; EXP-103-01–12 не выполнены; runtime-код и практическая эффективность не заявляются.
