@@ -2422,3 +2422,22 @@ All recipes 97–100 remain L1; EXP-97–100 are planned, not executed. Runtime 
 **Зрелость:** L1 specification; 20 алгоритмов, 52 инварианта, 40 запланированных экспериментов. Реализация и независимая валидация не заявлены.
 
 **Полный протокол:** [00AR-04_AL-AR04-163_STRUCTURAL_ANALOGY_CAUSAL_MAPPING_AND_GOVERNED_CROSS_DOMAIN_TRANSFER.md](00AR-04_AL-AR04-163_STRUCTURAL_ANALOGY_CAUSAL_MAPPING_AND_GOVERNED_CROSS_DOMAIN_TRANSFER.md).
+
+
+---
+
+## 83. AL-164: восстановление скрытых состояний, оценивание латентной динамики и контроль наблюдаемости
+
+**ObservabilityAwareLatentStateReconstructionAndDynamicEstimation** — специализированный estimator layer для восстановления латентных траекторий по частичным, шумным, нерегулярным и зависимым наблюдениям. Он получает зарегистрированные state/parameter candidates и versioned models, проверяет structural observability, structural identifiability и practical estimability раздельно, сохраняет неразличимые классы, выбирает подходящий estimator, оценивает posterior/interval/feasible set, распространяет неопределённость и передаёт версионируемую оценку AL-136.
+
+**20 алгоритмов:** AL164-01 контракт задачи; AL164-02 фиксация версий; AL164-03 целостность наблюдений; AL164-04 временное покрытие/пропуски; AL164-05 типизация ролей переменных; AL164-06 аудит observation model; AL164-07 структурная наблюдаемость; AL164-08 структурная идентифицируемость; AL164-09 практическая оценимость; AL164-10 классы эквивалентности состояний; AL164-11 выбор оценивателя; AL164-12 реконструкция траектории; AL164-13 мультимодальность; AL164-14 неизвестные воздействия/смена режимов; AL164-15 распространение неопределённости; AL164-16 диагностика несогласованности; AL164-17 предсказательная достаточность; AL164-18 калибровка и независимая оценка; AL164-19 предложение дополнительного наблюдения; AL164-20 передача оценки в world model.
+
+**Граница ответственности:** AL-089/090 анализируют остатки и эквивалентные структуры; AL-091/092 планируют различающие измерения и последовательное evidence; AL-105 описывает информационную достижимость; AL-131 синтезирует гипотезы; AL-136 владеет общей моделью мира. AL-164 не дублирует их: он оценивает состояния по заданным observation/transition contracts и сохраняет границы того, что можно восстановить.
+
+**Ключевые ограничения:** structural observability ≠ practical estimability; local identifiability ≠ global identifiability; filtering ≠ smoothing; posterior estimate ≠ direct observation; predictive sufficiency ≠ физическая интерпретация latent coordinates. Неидентифицируемые состояния сохраняются как equivalence class/feasible set; неизвестные воздействия не поглощаются скрытым состоянием без проверки; оценки имеют provenance, uncertainty, temporal scope и model version.
+
+**Связи:** AL-043–049, AL-055–058, AL-068, AL-089–092, AL-093–096, AL-105, AL-131, AL-136, AL-138, AL-154/155, AL-163.
+
+**Зрелость:** L1 specification; 20 алгоритмов, 57 инвариантов, 40 запланированных экспериментов. Реализация и независимая валидация не заявлены.
+
+**Полный протокол:** [00AR-04_AL-AR04-164_OBSERVABILITY_AWARE_LATENT_STATE_RECONSTRUCTION_AND_DYNAMIC_ESTIMATION.md](00AR-04_AL-AR04-164_OBSERVABILITY_AWARE_LATENT_STATE_RECONSTRUCTION_AND_DYNAMIC_ESTIMATION.md).
