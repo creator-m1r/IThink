@@ -44,6 +44,9 @@ final class Artifact
         public readonly string $contentDigestInput = '',
         public readonly ?string $sourceIdentity = null,
     ) {
+        if ($this->sourceIdentity !== null && trim($this->sourceIdentity) === '') {
+            throw new \\InvalidArgumentException('G75-E12 empty_source_identity');
+        }
         $checksumInput = $this->sourceIdentity === null
             ? $this->id . '|' . $this->contentDigestInput // preserve pre-A41 checksum compatibility
             : $this->id . '|sourceIdentity:' . $this->sourceIdentity . '|' . $this->contentDigestInput;
