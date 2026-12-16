@@ -200,16 +200,48 @@ void test_single_observation_preserves_ambiguity() {
 
 void test_second_intervention_resolves_fixture_hypotheses() {
     const auto hypotheses = candidate_set();
-    const std::vector<Action> actions{
+    std::vector<Hypothesis> current_hypotheses = hypotheses;
+    std::vector<Action> available{
         {"A-velocity-excitation", 2.0, 0.0, 1.0},
         {"B-force-excitation", 0.0, 2.0, 1.0}
     };
+    std::vector<Action> executed_actions;
     std::vector<Observation> observations;
-    for (const auto& action : actions) observations.push_back(observe_plant(action));
 
-    const auto scores = score_hypotheses(hypotheses, actions, observations);
-    const auto retained = retain_compatible_hypotheses(scores, kTolerance);
-    require(retained.size() == 1, "two interventions did not isolate one fixture hypothesis");
+    // Select, register, execute, observe, and update the hypothesis set in sequence.
+    const auto first_selection = choose_discriminating_action(current_hypotheses, available);
+    const auto first_it = std::find_if(available.begin(), available.end(),
+        [&](const Action& action) { return action.id == first_selection.action_id; });
+    require(first_it != available.end(), "selected action is absent from the action registry");
+    const Action first_action = *first_it;
+    available.erase(first_it);
+    executed_actions.push_back(first_action);
+    observations.push_back(observe_plant(first_action));
+
+    const auto first_scores =
+        score_hypotheses(hypotheses, executed_actions, observations);
+    const auto first_compatible = retain_compatible_hypotheses(first_scores, 0.51);
+    require(first_compatible.size() > 1,
+            "first observation should preserve multiple compatible hypotheses");
+    current_hypotheses.clear();
+    for (const auto& h : hypotheses) {
+        if (std::find(first_compatible.begin(), first_compatible.end(), h.id) !=
+            first_compatible.end()) current_hypotheses.push_back(h);
+    }
+
+    const auto second_selection =
+        choose_discriminating_action(current_hypotheses, available);
+    const auto second_it = std::find_if(available.begin(), available.end(),
+        [&](const Action& action) { return action.id == second_selection.action_id; });
+    require(second_it != available.end(), "second selected action is absent from registry");
+    const Action second_action = *second_it;
+    executed_actions.push_back(second_action);
+    observations.push_back(observe_plant(second_action));
+
+    const auto final_scores =
+        score_hypotheses(hypotheses, executed_actions, observations);
+    const auto retained = retain_compatible_hypotheses(final_scores, kTolerance);
+    require(retained.size() == 1, "sequential interventions did not isolate one fixture hypothesis");
     require(retained.front() == "H1-viscous-damping",
             "the retained hypothesis does not match the synthetic plant");
 }
