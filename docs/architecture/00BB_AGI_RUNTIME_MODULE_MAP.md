@@ -2750,3 +2750,22 @@ All recipes 97–100 remain L1; EXP-97–100 are planned, not executed. Runtime 
 **Полный протокол:** [00AR-04_AL-AR04-216_LEARNER_RETRIEVAL_PRACTICE_AND_GENERATIVE_SELF_EXPLANATION.md](00AR-04_AL-AR04-216_LEARNER_RETRIEVAL_PRACTICE_AND_GENERATIVE_SELF_EXPLANATION.md).
 
 **Аудит идентификаторов:** AL-216 выбран после проверки текущего каталога docs/architecture; известных файлов с идентификатором AL-216 на момент добавления не обнаружено. Известные коллизии AL-200 и AL-201 остаются отдельной задачей согласованного аудита.
+
+
+## 102. AL-217: построение учеником карт знаний, реляционных графов и проверка структуры
+
+**LearnerConstructedKnowledgeMapsRelationalGraphBuildingAndValidation** обучает человека самостоятельно строить и проверять внешние структуры знаний: concept maps, taxonomy/hierarchy, part-whole graphs, causal graphs, argument maps, process/dependency maps, temporal maps, mathematical dependency graphs, spatial/topological maps и multi-layer representations. Владеет педагогическим протоколом, а не canonical ontology или универсальным graph engine IThink.
+
+**40 процедур:** AL217-01 вопрос карты; AL217-02 готовность и prerequisites; AL217-03 выбор типа; AL217-04 обучение нотации; AL217-05 scope и assumptions; AL217-06 извлечение понятий; AL217-07 term/concept/entity separation; AL217-08 определение узла; AL217-09 кластеры; AL217-10 тип отношения; AL217-11 proposition edge; AL217-12 направление; AL217-13 иерархия; AL217-14 уровни абстракции; AL217-15 causal map; AL217-16 argument map; AL217-17 process/dependency map; AL217-18 evidence; AL217-19 статусы и уверенность; AL217-20 пропущенные узлы; AL217-21 пропущенные отношения; AL217-22 противоречия; AL217-23 циклы; AL217-24 транзитивность; AL217-25 симметрия/обратимость; AL217-26 контрпримеры; AL217-27 изменение условий; AL217-28 сравнение с canonical map; AL217-29 альтернативные карты; AL217-30 перегрузка; AL217-31 объяснение без визуального интерфейса; AL217-32 междоменный перенос; AL217-33 collaborative mapping и dissent; AL217-34 отсроченная реконструкция; AL217-35 handoff AL-201; AL217-36 handoff AL-019/214; AL217-37 versioning AL-074; AL217-38 проверка задания/рубрики; AL217-39 регулирование поддержки; AL217-40 закрытие эпизода.
+
+**40 инвариантов, 25 failure/recovery cases, 25 запланированных экспериментов.** Метрики разделяют node validity, relation type/direction, proposition validity, scope, evidence traceability, causal overclaim, hierarchy consistency, cycles, transitivity, counterexample robustness, alternative models, revision quality, transfer, cognitive load и accessibility.
+
+**Граница ответственности:** AL-104 владеет teaching episode; AL-200 — canonical teaching packet; AL-055 — semantic ontology and mappings; AL-056 — graph query/retrieval; AL-068 — argument/evidence disagreement graphs; AL-065 — validity dependency; AL-170 — autonomous concept discovery самой системы; AL-201 — learner mental-model diagnosis; AL-214 — траектория; AL-215 — self-regulation; AL-216 — retrieval/self-explanation; AL-019 — competence evidence; AL-074 — versioning/audit. AL-217 не заменяет эти модули и не принимает learner map за истинную модель мира.
+
+**Ключевые ограничения:** карта начинается с вопроса и scope; каждый существенный edge типизирован, направлен и выражен проверяемым proposition; CAUSES не выводится из correlation или temporal precedence; IS_A не смешивается с PART_OF; транзитивность/обратимость не предполагаются; циклы проверяются семантически; evidence и uncertainty сохраняются; альтернативные карты допускаются; визуальная эстетика и количество узлов не доказывают понимание; самостоятельная и assisted работа различаются.
+
+**Зрелость:** L1 research-to-engineering specification. Реализация, production integration и измеренная эффективность не заявлены.
+
+**Полный протокол:** [00AR-04_AL-AR04-217_LEARNER_CONSTRUCTED_KNOWLEDGE_MAPS_RELATIONAL_GRAPH_BUILDING_AND_VALIDATION.md](00AR-04_AL-AR04-217_LEARNER_CONSTRUCTED_KNOWLEDGE_MAPS_RELATIONAL_GRAPH_BUILDING_AND_VALIDATION.md).
+
+**Аудит идентификаторов:** AL-217 выбран после проверки текущего каталога docs/architecture; файла с этим идентификатором на момент добавления не обнаружено. Известные коллизии AL-200 и AL-201 остаются отдельной задачей согласованного аудита.
