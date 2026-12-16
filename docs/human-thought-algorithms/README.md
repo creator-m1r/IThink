@@ -7,7 +7,7 @@
 
 [15 Cycle](15_UNIFIED_COGNITIVE_CYCLE.md) · [00BB Runtime](../architecture/00BB_AGI_RUNTIME_MODULE_MAP.md) · [00BA Theory](../architecture/00BA_FUNCTIONAL_UNIFIED_BRAIN_ALGORITHMS.md)
 
-## Рецепты единого мозга (07–64)
+## Рецепты единого мозга (07–68)
 
 | # | Файл | Зерно |
 |---|------|-------|
@@ -60,6 +60,10 @@
 | 62 | [Атрибуция действия и сравнение ожидаемого и фактического эффекта](62_AGENCY_ATTRIBUTION_AND_ACTION_OUTCOME_COMPARISON.md) | Sense of agency / forward models / self-monitoring / causal attribution |
 | 63 | [Метакогнитивная оценка и управление уверенностью](63_METACOGNITIVE_EVALUATION_AND_CONFIDENCE_CONTROL.md) | Metacognition / confidence calibration / competence model / selective abstention |
 | 64 | [Субстратно-независимое исполнение когнитивных алгоритмов и адаптация ресурсов](64_SUBSTRATE_INDEPENDENT_COGNITIVE_EXECUTION_AND_RESOURCE_ADAPTATION.md) | Portable runtime / resource adaptation / state migration / semantic conformance |
+| 65 | [Интеграция сознательного состояния и непрерывная модель ситуации](65_INTEGRATED_CONSCIOUS_STATE_AND_CONTINUOUS_SITUATION_MODEL.md) | Integrated state / global availability / situation model / metacognition |
+| 66 | [Генеративная модель мира и симуляция контрфактических сценариев](66_GENERATIVE_WORLD_MODEL_AND_COUNTERFACTUAL_SCENARIO_SIMULATION.md) | Generative world model / episodic recombination / counterfactual simulation |
+| 67 | [Самостоятельное порождение вопросов и исследовательской повестки](67_SELF_GENERATED_QUESTIONS_AND_RESEARCH_AGENDA.md) | Curiosity / learning progress / question generation / research backlog |
+| 68 | [Проверка гипотез и экспериментальный цикл обучения](68_HYPOTHESIS_TESTING_AND_EXPERIMENTAL_LEARNING_LOOP.md) | Preregistration / experimentation / independent replication / governed revision |
 
 ## Базовый контур
 
