@@ -495,7 +495,27 @@ Unknown relation types are never silently coerced. The direct LineageGraph const
 
 The current PHP implementation is a partial L2 runtime slice. It includes typed node/relation vocabulary projection, causal-dependency edge classification, common-ancestor analysis, cycle checks on dependency edges, canonical graph snapshots and topology-sensitive ancestry fingerprints. It does not yet implement parsing of the canonical AL-030 ProvenanceBundle, identity/signature validation, trust evaluation, access control, retention, SQL persistence, or full AL-195-A41 assessment.
 
-The 35 deterministic regression fixtures are software tests only. They are not the EXP-75 benchmark and are not empirical evidence for cross-domain independence.
+The 47 deterministic regression fixtures are software tests only. They are not the EXP-75 benchmark and are not empirical evidence for cross-domain independence.
+
+
+### 12.5. AL-030 envelope projection DTO v2
+
+The v2 DTO is a strict, versioned interoperability contract between the AL-030 canonical envelope parser and the AL-195-A41 graph projection. It is not the serialized AL-030 ProvenanceEnvelope schema and must not be used to bypass AL-030 parsing, identity, authorization, integrity, signature, trust, access or retention validation.
+
+Required top-level fields:
+
+- `projection_schema_version` = 2, `envelope_id`, `schema_version`, `producer_node_id`, `producer_incarnation` and `producer_role`;
+- `claim_refs[]`, `evidence_refs[]`, `source_refs[]`, `transformation_refs[]` and `lineage_edges[]`;
+- `input_digests[]`, `output_digests[]`, `causal_context`, `created_at`, `valid_time`;
+- `signature_ref`, `authorization_scope`, `privacy_labels[]`, `retention_class`, `trust_snapshot_ref` and `completeness_manifest`.
+
+Reference records have a stable external `id`, optional immutable `version` and mandatory boolean `lineage_complete`. A `claim_refs` record additionally declares `kind` as `Claim` or `ClaimVersion`. Evidence, source and transformation reference groups have fixed kinds `EvidenceRecord`, `SourceRecord` and `Transformation` respectively. Internal graph IDs are namespaced by typed kind and include the encoded external ID and version; two versions of one source therefore remain distinct nodes.
+
+Each lineage edge has `from` and `to` typed reference objects plus the original AL-030 relation name. Direction is preserved exactly as provided by the AL-030 canonical parser/normalizer; this DTO layer does not infer or reverse edge direction. Endpoints absent from the reference groups are retained as opaque incomplete nodes and produce explicit gaps.
+
+The completeness manifest has exactly `lineage_complete: bool` and `gaps: list`. Each gap contains a non-empty `code` and optional `details`. A manifest that says complete while also containing gaps is rejected. An incomplete manifest without an explicit gap is retained as an undeclared-completeness gap. Unknown top-level or record fields are rejected, requiring a new DTO version instead of silent field loss.
+
+The normalizer preserves digest records, causal context, timestamps, signature reference, authorization scope, privacy labels, retention class, trust snapshot reference and completeness manifest as opaque metadata. It does not interpret them as verified facts. The projection's `acceptanceStatus` remains `NOT_ASSESSED`; no trust decision or knowledge promotion is possible.
 
 ### 12.4. Normalized projection envelope v1
 
