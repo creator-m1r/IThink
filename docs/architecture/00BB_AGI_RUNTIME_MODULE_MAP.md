@@ -243,3 +243,35 @@ Runtime-ограничения:
 - rollback восстанавливает parent version, сохраняя provenance и regression evidence.
 
 Все рецепты 85–88 имеют L1; EXP-85–88 не выполнены. Runtime-реализация не заявляется.
+
+
+---
+
+## 15. Runtime: Latent Candidate Registry, Equivalence Class and Sequential Experiment Control
+
+Новый слой работает внутри одного runtime и общей Cognitive Identity. Он не создаёт независимых внутренних агентов, отдельной долговременной памяти или самостоятельных полномочий.
+
+1. **ResidualStructureAnalyzer (89):** сохраняет model version, target, residual formula, baseline, quality checks, split lineage, measurement/source-dependence diagnostics и candidate signatures. Генерирует несколько LFC, а не утверждает скрытую причину.
+2. **CausalStructureSpace (90):** хранит graph formalism, Assumption Set, candidate structures, equivalence relation, invariant features, partial orientations, bounds и search completeness. Неполный поиск не маркируется как полный.
+3. **DiscriminatingDesignSelector (91):** строит registry наблюдений/измерений/вмешательств, прогнозы для каждой гипотезы, target-specific discrimination, VOI, cost/risk, sensitivity и safety/authority verdict. Выход — protocol draft, не команда исполнения.
+4. **SequentialEvidenceController (92):** хранит round ledger, protocol versions, assignment, provenance, sequential method, repeated looks, stopping boundaries, amendments и verdict. Передаёт результат в CompletionGate (80) и candidate revision (42/88).
+
+Data flow:
+`Residual Audit → LFC Register → Model Equivalence Space → Target Query → Candidate Designs → Safety/Authority Gate → Preregistered Campaign → Sequential Evidence Ledger → Stop/Continue Decision → Independent Completion Review → Governed Revision`.
+
+Runtime-ограничения:
+- фактические наблюдения, модельные predictions, simulations и latent hypotheses имеют разные типы;
+- latent factor candidate не является observed node;
+- graph equivalence всегда относится к конкретным data regimes и assumptions;
+- candidate set может быть incomplete, и это отражается в provenance;
+- target query не меняется задним числом;
+- измерение не маркируется вмешательством без изменения исследуемой системы;
+- safety/legal/consent/authority hard gates имеют veto;
+- experiment selection не запускает действие;
+- repeated looks требуют подходящей sequential inference method;
+- fixed-sample significance не объявляется anytime-valid после произвольного peeking;
+- structural NOT_IDENTIFIED не исправляется одним увеличением выборки;
+- STOP_FOR_RESOURCE и STOP_FOR_SAFETY не означают COMPLETE;
+- никакая модель/политика/цель/полномочие не меняется без общего approval, versioning и rollback.
+
+Все рецепты 89–92 имеют L1; EXP-89–92 не выполнены. Runtime-реализация не заявляется.
