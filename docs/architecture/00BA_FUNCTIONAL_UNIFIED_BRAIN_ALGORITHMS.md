@@ -227,3 +227,30 @@ Observed Failure → Immutable Error Episode → Stage/Provenance Attribution �
 Внутренние симуляции не являются реальными воспоминаниями; один фактический эпизод и его копии не образуют независимые свидетельства. Никакой кандидат не меняет активную модель, код, цели или полномочия без отдельного утверждения.
 
 Рецепты 85–88 имеют L1. EXP-85–88 не выполнялись; runtime-реализация, точность контрфактических прогнозов и достижение AGI не заявляются. Научные якоря: раздел 51 в `docs/sources/04_BRAIN_SCIENCE_ANCHORS_FOR_ALGORITHMS.md`.
+
+
+---
+
+## 16. Необъяснённые факторы, эквивалентные модели и активное различение (89–92)
+
+Рецепты 89–92 образуют следующий слой причинного познания. Они не вводят независимые внутренние разумы: все гипотезы, альтернативные позиции, candidate models и экспериментальные предложения принадлежат одной Cognitive Identity и единому Working State.
+
+- **89 Latent Factor Candidate Discovery:** проверяет residual structure после аудита измерений, режимов, source dependence, selection и спецификации модели. Порождает несколько опровержимых Latent Factor Candidates с Candidate Signatures, proxies и идентификационным статусом. Остаток не считается доказательством скрытой причины.
+- **90 Causal Structure Equivalence:** формирует множество структур, совместимых с данными и Assumption Set; различает observational и interventional equivalence; выделяет invariant features, partial orientations, partial-identification bounds и пределы полноты поиска.
+- **91 Discriminating Experiment Selection:** выбирает наблюдение/измерение/вмешательство, способное различить Target Hypotheses. Сопоставляет ожидаемую различимость и value of information с cost, risk, reversibility и authority. Hard safety/legal/consent gates имеют veto.
+- **92 Sequential Evidence and Stopping Control:** принимает данные последовательных раундов, применяет подходящую sequential inference method, учитывает repeated looks/adaptive assignment, регистрирует amendments и разделяет evidence stop, futility, non-identifiability, safety stop и resource stop.
+
+Сквозной поток:
+`Residual/Model Discrepancy → Measurement/Regime/Provenance Audit → Latent Factor Candidates → Candidate Structure Set/Equivalence Class → Targeted Observation or Intervention Design → Preregistered Adaptive Campaign → Sequential Evidence/Stopping → Independent Review → Governed Model Revision`.
+
+Границы взаимодействия:
+- 56 передаёт uncertainty/error lineage; 89 проверяет остаточную структуру, не дублируя распространение ошибок.
+- 57 передаёт recoverability constraints; 89 не восстанавливает единственное значение при неинъективном преобразовании.
+- 37 выполняет проверку конкретного причинного вмешательства; 91 выбирает среди допустимых дизайнов для различения набора гипотез.
+- 68 управляет общим экспериментальным циклом; 92 специализирован на статистически корректном последовательном просмотре и остановке.
+- 87 проверяет идентифицируемость целевого эффекта; 90 — совместимые причинные структуры и их эквивалентность.
+- 88 и 42 управляют версионированной ревизией; результаты 89–92 являются evidence/candidate input, не автоматическим изменением активной модели.
+
+Нельзя считать, что все реальные скрытые переменные восстановимы. Нельзя выбирать один граф, если данные допускают несколько эквивалентных структур. Нельзя исполнять эксперимент без полномочий. Нельзя объявлять sequentially valid вывод на основании неподходящей fixed-sample процедуры. UNKNOWN, NOT_IDENTIFIED и NO_SAFE_DISCRIMINATING_TEST являются допустимыми результатами.
+
+Рецепты 89–92 имеют L1. EXP-89–92 не выполнены; runtime-реализация и эффективность не заявляются. Научные якоря: раздел 52 в `docs/sources/04_BRAIN_SCIENCE_ANCHORS_FOR_ALGORITHMS.md`.
