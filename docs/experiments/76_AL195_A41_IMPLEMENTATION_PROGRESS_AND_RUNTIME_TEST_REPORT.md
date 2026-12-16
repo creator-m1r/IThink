@@ -1,0 +1,131 @@
+# AL-195-A41 — Implementation Progress and Runtime Regression Test Report
+
+**Identifier:** IMPL-AL-195-A41  
+**Target specification:** AL-195-A41 v1.0  
+**Related validation plan:** EXP-75 v1.0  
+**Версия:** 1.0  
+**Статус:** L2 — частичная runtime-реализация lineage ядра; междоменная проверка в полном объёме не реализована.  
+**Правило:** `ITHINK_NO_SIMPLIFICATION = TRUE`.
+
+## 1. Назначение отчёта
+
+Этот документ фиксирует границу между архитектурной спецификацией AL-195-A41, реально добавленным кодом и выполненными автоматическими проверками.
+
+Реализован только первый исполнимый вертикальный срез: построение ориентированного графа происхождения, обход всех родителей составного артефакта, выявление общих предков, разделение известных зависимостей и сохранение неизвестной зависимости как неизвестной.
+
+Это **не** означает завершение AL-195-A41 и не является исполнением полного EXP-75.
+
+## 2. Изменённые файлы
+
+### 2.1. `AGI_php/src/LineageGraph.php`
+
+Новый детерминированный компонент:
+
+- принимает типизированные узлы и направленные рёбра upstream → downstream;
+- проверяет наличие ID и типа каждого узла;
+- отклоняет повторные ID узлов, повторные рёбра, self-loop и неизвестные endpoints;
+- выполняет топологическую проверку и отклоняет циклический граф;
+- вычисляет полное множество предков цели, а не только одну ветвь;
+- возвращает корневые узлы и статус полноты lineage;
+- находит общих предков двух целей;
+- различает `SHARED_DEPENDENCY_FOUND`, `UNKNOWN_LINEAGE` и `NO_SHARED_RECORDED_ANCESTOR_NOT_PROOF_OF_INDEPENDENCE`;
+- строит dependency components по установленным общим предкам;
+- отдельно сохраняет пары с неизвестной lineage;
+- формирует детерминированный SHA-256 fingerprint по отсортированным ID, типам, версиям и признаку полноты.
+
+Критическое ограничение: отсутствие общего предка в зарегистрированном графе не считается доказательством независимости. Компонент сообщает только об отсутствии общей зарегистрированной зависимости в пределах предоставленного графа.
+
+### 2.2. `AGI_php/src/Provenance.php`
+
+Расширен существующий AL-75 `ProvenanceLedger`:
+
+- `lineage()` теперь обходит **все** входы каждой трансформации, а не только `inputs[0]`;
+- результат включает полный список `rootSources[]`; прежнее поле `rootSource` сохранено как compatibility field;
+- цепочка содержит каждую уникальную трансформацию, участвующую в происхождении результата;
+- повторный `transformId` отклоняется с ошибкой `G75-E11`, поскольку текущий индекс producer mapping использует transform ID как устойчивый ключ;
+- `toLineageGraph()` экспортирует артефакты и трансформации в AL-195-A41 `LineageGraph`;
+- в `Artifact` добавлено необязательное `sourceIdentity`: явный устойчивый идентификатор первичного источника;
+- source identity включается в checksum и сериализованный `toArray()`;
+- одинаковая явная source identity связывает разные записи артефактов через общий узел `source_identity`;
+- обычное текстовое поле `source` не трактуется как гарантированно уникальный dataset ID и не используется для автоматического объединения источников;
+- отсутствующий source identity или пустая provenance link не повышаются до подтверждённой полноты.
+
+### 2.3. `AGI_php/tests/run.php`
+
+Добавлены 11 регрессионных проверок:
+
+1. неполные provenance links дают `LINEAGE_INCOMPLETE`;
+2. multi-parent composition сохраняет все корневые источники;
+3. lineage включает все производящие трансформации;
+4. общий artifact ancestor обнаруживается между двумя ветвями;
+5. одинаковая source identity обнаруживается между разными artifact IDs;
+6. отсутствие общего предка не выдаётся за независимость;
+7. известные dependency components группируются;
+8. fingerprint детерминирован;
+9. циклический lineage graph отклоняется;
+10. неизвестный endpoint отклоняется;
+11. повторный transformation identity отклоняется.
+
+## 3. Изменения CI
+
+В `.github/workflows/validate.yml` добавлены:
+
+- настройка PHP 8.3 через `shivammathur/setup-php@v2`;
+- обязательный шаг `php AGI_php/tests/run.php`.
+
+Таким образом, PHP regression suite теперь запускается в основном GitHub Actions workflow вместе с Python structural validation, C++ build и C++ integration fixture.
+
+## 4. Зафиксированные изменения
+
+- `LineageGraph.php`: commit `d3dedb4d3e45efd7d5bf40a90df62484f14a3d45`, с последующим исправлением алгоритма поиска корня в `83f1182885dadb5ec96ff5d709b1cb342440cdc4`.
+- Multi-parent provenance traversal: `2f9f9f2c6bb35333ea3539a104f745b85921f633`.
+- Regression tests: `e3437a93d257ebe6a6f73b4baee4d90e3f035826`, с исправлением import/fixture в последующих коммитах.
+- PHP CI integration: `c199ab27cccc6fdc08cecd54fb328cf412da113d`.
+- AL-131 constructor argument alignment fix, обнаруженный при первом запуске полного PHP suite: `a7b6c3cb1422c91a2d0718411e2c164eded69fe1`.
+- Explicit source identity support: `81593066de6986d0d2e334c8835993b1e563d601`.
+- Latest source-identity regression fixture: `d18b2be9ca0c64b86414f96bd59126a2028de1e0`.
+- README update: `e96ec81d18dffb72ca09ed17881e5d9400e2123c`.
+
+## 5. Runtime verification status
+
+The PHP test step in GitHub Actions run **1277** completed successfully after the explicit source-identity fixtures were added. The full workflow was still in progress when this report version was authored; therefore this report does not claim that the complete workflow had already concluded successfully.
+
+The earlier full-suite attempt exposed an existing AL-131 constructor argument mismatch. The call in `DiscrepancyHypothesisSynthesis::generateCandidate()` supplied a string where `counterexample_set` requires an array. The missing empty array argument was added, after which the PHP suite passed in run 1275. The corrected test and source-identity changes were subsequently exercised by run 1277.
+
+The 11 new checks are synthetic deterministic regression fixtures. They are **not** the 30 scenarios of EXP-75 and do not constitute scientific or empirical validation.
+
+## 6. Explicitly not implemented
+
+The following AL-195-A41 capabilities remain specification-only:
+
+- classification of independence across data, instruments, calibration, preprocessing, software, models, theory and publication ancestry beyond explicit stable source identity;
+- probabilistic or statistical dependence estimation;
+- source identity resolution from external registries or scientific publication metadata;
+- typed cross-domain mapping validation;
+- locked prediction matrices and independent holdout governance;
+- circular-support and evidence-laundering detection across external records;
+- mechanism correspondence assessment;
+- validity-envelope handoff to AL-201-A44;
+- AL-200 discriminating experiment request integration;
+- SQL persistence, incremental graph indexing and large-graph stress tests;
+- full EXP-75 benchmark execution and reviewer protocol.
+
+No automatic admission into persistent knowledge, no automatic self-modification, and no physical actuation are implemented by this component.
+
+## 7. Next implementation sequence
+
+1. Introduce typed provenance reference categories rather than treating free-text links as equivalent identities.
+2. Add explicit evidence nodes for datasets, experiments, instruments, calibration records, preprocessing pipelines, models, theories and publications.
+3. Add source-version and dataset-overlap contracts.
+4. Add lineage completeness reports with unresolved edge reasons.
+5. Add incremental SQL-backed graph storage and bounded traversal.
+6. Build oracle-backed synthetic benchmark families from EXP-75.
+7. Implement locked holdout and circular-support checks.
+8. Add cross-domain mapping handoff and scoped assessment.
+9. Execute EXP-75 only after its test protocol and locked split are fixed.
+
+## 8. Conclusion
+
+A real, testable lineage foundation now exists in PHP: multi-parent traversal, explicit stable source identity, common-ancestor detection, dependency components, cycle rejection, deterministic fingerprints and conservative unknown handling.
+
+The work remains a partial implementation of AL-195-A41. It does not yet decide whether evidence is statistically independent, whether two domains share a causal mechanism, or whether a composed law is empirically valid. Those questions remain separate obligations for subsequent modules and experiments.
