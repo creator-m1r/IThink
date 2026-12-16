@@ -1895,3 +1895,36 @@ All recipes 97–100 remain L1; EXP-97–100 are planned, not executed. Runtime 
 **Научные основания и полный протокол:** [36_AL143_DECISION_REASONING_ALTERNATIVE_EVALUATION_AND_CHOICE_UNDER_UNCERTAINTY.md](../experiments/36_AL143_DECISION_REASONING_ALTERNATIVE_EVALUATION_AND_CHOICE_UNDER_UNCERTAINTY.md).
 
 **Зрелость:** L1 specification; 250 процедурных шагов, 64 инварианта, 48 запланированных экспериментов. Предлагаемые runtime-компоненты не заявлены как реализованные.
+
+
+---
+
+## 63. AL-144: причинное объяснение, проверка рассуждений и доказательные цепочки
+
+**CausalExplanationReasoningProvenanceAndEvidenceChains** строит проверяемые основания для claims, decisions, hypotheses and events. Первичный объект — типизированная трасса и justification graph; текстовое объяснение является представлением этого объекта, а не самостоятельным доказательством.
+
+**Поток:** `Explanandum → Immutable Source Snapshot → Execution/Reasoning Trace → Typed Claims and Premises → Inference Reconstruction → Rule/Scope Verification → Causal Model and Identification Audit → Argumentation/Defeater Graph → Counterexample/Falsification Search → Faithfulness/Completeness Audit → Justification Graph/Proof Object → Human-Readable Explanation → Independent Replay and Review`.
+
+**Предлагаемые компоненты:** `ClaimRegistry`; `ClaimTypeChecker`; `ClaimScopeResolver`; `PremiseRegistry`; `PremiseProvenanceResolver`; `EvidenceToClaimMapper`; `InferenceRuleRegistry`; `RuleApplicabilityChecker`; `RuleSoundnessCatalog`; `InferenceStepExecutor`; `InferenceStepVerifier`; `DerivationGraphBuilder`; `ReasoningTraceRecorder`; `ExecutionTraceAdapter`; `TraceCompletenessAuditor`; `TraceIntegrityVerifier`; `JustificationGraphBuilder`; `JustificationCoverageChecker`; `AssumptionExtractor`; `HiddenPremiseDetector`; `WarrantRegistry`; `DefeaterDetector`; `RebuttalGenerator`; `UndercutterAnalyzer`; `ArgumentationGraphBuilder`; `ArgumentationSemanticsEvaluator`; `ContradictionClassifier`; `ContradictionRegistry`; `CausalExplanationBuilder`; `CausalIdentificationAuditor`; `CounterfactualQueryValidator`; `CausalModelComparator`; `ConfoundingAssumptionAuditor`; `CausalSensitivityAnalyzer`; `TemporalOrderValidator`; `LogicalScopeValidator`; `QuantifierScopeChecker`; `TypePreservingTranslator`; `ProofObjectBuilder`; `ProofCertificateChecker`; `IndependentVerifierRouter`; `CounterexampleGenerator`; `CounterexampleValidator`; `FalsificationCoverageAuditor`; `ExplanationFaithfulnessAuditor`; `ExplanationCompletenessAuditor`; `ExplanationRobustnessTester`; `ExplanationRenderer`; `RecipientModelAdapter`; `ExplanationOmissionAuditor`; `ExplanationComparisonEngine`; `AlternativeExplanationRegistry`; `ReasoningErrorClassifier`; `DerivationReplayEngine`; `ClaimRevisionManager`; `DefeaterPropagationEngine`; `ExplanationVersionManager`; `EvidenceLineageAuditor`; `DecisionTraceLinker`; `MemoryProvenanceAdapter`; `MetacognitiveBoundaryChecker`; `ExplanationAuditReporter`; `ProofResourceBudgetController`; `ReasoningTraceRetentionManager`; `ExplanationGovernanceGate`.
+
+**Обязательные контракты:**
+- execution trace, reasoning trace, causal model, justification graph and narrative — разные связанные объекты;
+- narrative генерируется после построения и проверки trace/graph; каждый содержательный тезис narrative ссылается на graph node;
+- claims, premises, assumptions, observations, inferences, forecasts and preferences типизированы и имеют scope;
+- каждое inference имеет rule/version, premises, substitutions, side conditions and verifier status;
+- proof validity не доказывает premise truth; deductive, inductive, abductive, analogical, causal and probabilistic reasoning не смешиваются;
+- causal explanation содержит causal model, identification assumptions, confounding/selection/measurement analysis, counterfactual semantics and alternative models;
+- support, attack, rebuttal, undercut and defeater хранятся как явные relations; unresolved contradictions не удаляются;
+- counterexample проходит independent validation; неполный поиск не объявляется доказательством отсутствия контрпримеров;
+- explanation fidelity оценивается относительно конкретного target; plausibility не заменяет faithfulness;
+- unavailable internals и incomplete trace явно обозначаются; система не сочиняет скрытый процесс;
+- omissions в кратком представлении не удаляют underlying graph nodes;
+- AL-131 поставляет гипотезы и falsification; AL-136 causal models; AL-138 observer context; AL-139 competence boundaries; AL-140 provenance/memory; AL-143 decision record;
+- compute exhaustion возвращает incomplete; proof/checker scope and version фиксируются;
+- исторические traces immutable; revisions создают новые versions;
+- proposed experiments EXP-144-01–48 не выполнены; runtime implementation and validation не заявляются;
+- функциональная доказательная трасса не доказывает сознание или AGI.
+
+**Научная основа и полный протокол:** [37_AL144_CAUSAL_EXPLANATION_REASONING_PROVENANCE_AND_EVIDENCE_CHAINS.md](../experiments/37_AL144_CAUSAL_EXPLANATION_REASONING_PROVENANCE_AND_EVIDENCE_CHAINS.md).
+
+**Зрелость:** L1 specification; 240 процедурных шагов, 64 инварианта, 48 запланированных экспериментов. Предлагаемые runtime-компоненты не заявлены как реализованные.
