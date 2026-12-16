@@ -1992,3 +1992,35 @@ All recipes 97–100 remain L1; EXP-97–100 are planned, not executed. Runtime 
 **Научная основа и полный протокол:** [39_AL146_ALGORITHMIC_PATTERN_DISCOVERY_RULE_INDUCTION_AND_VERIFIED_KNOWLEDGE_EVOLUTION.md](../experiments/39_AL146_ALGORITHMIC_PATTERN_DISCOVERY_RULE_INDUCTION_AND_VERIFIED_KNOWLEDGE_EVOLUTION.md).
 
 **Зрелость:** L1 specification; 260 процедурных шагов, 72 инварианта, 52 запланированных эксперимента. Предлагаемые runtime-компоненты не заявлены как реализованные.
+
+
+---
+
+## 66. AL-147: композиция алгоритмов, контрактный синтез и проверяемое исполнение
+
+**CompositionalAlgorithmSynthesisContractsAndVerifiedExecution** строит сложные процедуры из типизированных элементарных операций и проверенных подалгоритмов. Проверяет совместимость предусловий/постусловий, типы, единицы, эффекты, состояние, ветви, циклы, параллельность, ошибки, завершение и ресурсы. Синтезирует ограниченные графы композиций, проверяет proof obligations, оптимизирует только с сохранением семантики и допускает исполнение через отдельный authorization gate.
+
+**Поток:** `Primitive Operation Registry → Typed Contracts → Composition Graph → Type/Effect/State Compatibility → Sequential/Parallel/Conditional/Iterative Composition → Assume-Guarantee Obligations → Bounded Composition Search → Proof-Carrying Rewrites/Equivalence → Cost-Aware Extraction → Independent Verification → Authorization → Monitored Execution → Audit/Recovery → Versioned Admission`.
+
+**80 предлагаемых компонентов:** `PrimitiveOperationRegistry`, `OperationContractStore`, `TypedSignatureResolver`, `UnitDimensionChecker`, `PreconditionNormalizer`, `PostconditionNormalizer`, `EffectSignatureAnalyzer`, `FrameConditionChecker`, `TerminationEvidenceRegistry`, `ComplexityEvidenceRegistry`, `TypedCompositionGraph`, `DataDependencyBuilder`, `ControlDependencyBuilder`, `StateDependencyAnalyzer`, `GraphReachabilityChecker`, `CycleAndLoopAnalyzer`, `BranchCompletenessChecker`, `MergeCompatibilityChecker`, `PortCompatibilityChecker`, `OwnershipAndAliasingChecker`, `SequentialComposer`, `ParallelComposer`, `ConditionalComposer`, `LoopComposer`, `RecursiveComposer`, `EffectAwareComposer`, `ErrorPathComposer`, `CheckpointComposer`, `CompensationPlanner`, `CancellationPropagator`, `AssumeGuaranteeContractEngine`, `ContractCompatibilityChecker`, `CircularAssumptionDetector`, `CompositionProofObligationBuilder`, `InvariantPropagationEngine`, `FrameRuleVerifier`, `ConcurrencyObligationGenerator`, `TerminationCompositionChecker`, `ExceptionContractPropagator`, `ContractCounterexampleReporter`, `CompositionGrammarRegistry`, `TypedSearchEngine`, `ContractPruningEngine`, `SearchMemoizationStore`, `EquivalentSubgraphDeduplicator`, `BoundedSearchController`, `SearchCheckpointManager`, `SearchCompletenessReporter`, `CandidateCompositionRanker`, `AlternativeCompositionGenerator`, `RewriteRuleRegistry`, `RewriteSideConditionChecker`, `SemanticEquivalenceChecker`, `EqualityGraphBuilder`, `EqualitySaturationController`, `ProofCarryingRewriteEngine`, `EquivalentProgramExtractor`, `ExtractionCostModel`, `RewriteTraceRecorder`, `SemanticDriftGuard`, `ResourceCostModelRegistry`, `CPUCostProfiler`, `MemoryPeakEstimator`, `DataMovementCostEstimator`, `IOLatencyProfiler`, `PlatformProfileRegistry`, `ResourceBudgetAllocator`, `GracefulDegradationController`, `RuntimeInvariantMonitor`, `ExecutionAuthorizationGate`, `IndependentOracleAdapter`, `PropertyTestGenerator`, `MetamorphicTestGenerator`, `DifferentialTestRunner`, `CompositionCertificateVerifier`, `RegressionSuiteManager`, `CompositionLineageGraph`, `CompositionAdmissionGate`, `CompositionDeprecationManager`, `CompositionAuditReporter`.
+
+**Обязательные контракты:**
+- корректность композиции доказывается отдельно от корректности её элементов;
+- каждое соединение проверяет типы, единицы, диапазоны, предусловия, эффекты и frame conditions;
+- unknown не преобразуется автоматически в false; потери точности и преобразования данных явны;
+- параллельность требует анализа read/write sets, aliasing, гонок, синхронизации и внешних эффектов;
+- циклы имеют invariant candidate, условие выхода и отдельный termination status;
+- Assume-Guarantee obligations не должны образовывать круговое обоснование;
+- ошибки, retry, timeout, cancellation, rollback и compensation имеют явную семантику;
+- rewrite rules имеют side conditions and proof status; observational equivalence ограничена объявленной моделью;
+- cost model версионируется; аналитические оценки отделены от измерений;
+- bounded search exhaustion означает incomplete, а не unsatisfiable;
+- proof obligations, контрпримеры и незакрытые свойства не скрываются итоговым score;
+- исполнение требует отдельной авторизации и runtime monitoring;
+- AL-131/133/134 дают фальсификацию, индукцию и границы; AL-141 — бюджет; AL-143 — выбор; AL-144 — доказательные цепочки; AL-145 — восстановление; AL-146 — повторно используемые структурные кандидаты;
+- 50 экспериментов EXP-147-01–50 запланированы, не выполнены; 250 процедурных шагов и 73 инварианта зафиксированы в L1-документе;
+- компоненты являются проектными предложениями, не заявлены как реализованные; автоматическая модификация исходного кода/прав не допускается.
+
+**Научная основа и полный протокол:** [40_AL147_COMPOSITIONAL_ALGORITHM_SYNTHESIS_CONTRACTS_AND_VERIFIED_EXECUTION.md](../experiments/40_AL147_COMPOSITIONAL_ALGORITHM_SYNTHESIS_CONTRACTS_AND_VERIFIED_EXECUTION.md).
+
+**Зрелость:** L1 specification; 250 процедурных шагов, 73 инварианта, 50 запланированных экспериментов.
