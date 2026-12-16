@@ -2086,3 +2086,34 @@ All recipes 97–100 remain L1; EXP-97–100 are planned, not executed. Runtime 
 **Научная основа и полный протокол:** [42_AL149_HIERARCHICAL_ABSTRACTION_STRUCTURAL_GENERALIZATION_AND_VERIFIED_TRANSFER.md](../experiments/42_AL149_HIERARCHICAL_ABSTRACTION_STRUCTURAL_GENERALIZATION_AND_VERIFIED_TRANSFER.md).
 
 **Зрелость:** L1 specification; 260 процедурных шагов, 78 инвариантов, 50 запланированных экспериментов.
+
+
+---
+
+## 69. AL-150: контрфактическое моделирование и проверяемое предсказание
+
+**CounterfactualSimulationMentalExperimentsAndVerifiedPrediction** описывает создание неизменяемого исходного Snapshot, построение изолированных factual/counterfactual ветвей, типизированные вмешательства, исполнение модельных переходов, проверку ограничений, оценку прогнозов и неопределённости, сравнение сценариев, выбор безопасных экспериментов и последующую сверку с реальными наблюдениями.
+
+**Поток:** `Goal → Snapshot → Model Applicability Check → Factual Branch → Counterfactual Branches → Intervention Validation → Isolated Rollouts → Constraint Checks → Predictive Distributions → Scenario Comparison → Safe Experiment Selection → Human Authorization (if external action) → Real Observation → Forecast/Outcome Comparison → Error Decomposition → Versioned Model Review`.
+
+**80 предлагаемых компонентов:** `SimulationTaskRegistry`, `SimulationGoalResolver`, `SimulationBoundaryManager`, `SimulationSnapshotStore`, `ImmutableObservationLedger`, `ObservationStatusClassifier`, `StateSchemaRegistry`, `StateConsistencyValidator`, `UnitDimensionValidator`, `CoordinateFrameResolver`, `TemporalAlignmentEngine`, `ContextVersionRegistry`, `ModelMechanismRegistry`, `TransitionFunctionRegistry`, `CausalDependencyGraph`, `ExogenousVariableRegistry`, `ActionVariableRegistry`, `DisturbanceModelRegistry`, `MeasurementNoiseModel`, `ParameterUncertaintyStore`, `StructuralUncertaintyRegistry`, `ModelApplicabilityDomain`, `ModelCompletenessAuditor`, `PhysicalInvariantChecker`, `LogicalConstraintChecker`, `SimulationWorldFactory`, `SimulationBranchManager`, `FactualBranchBuilder`, `CounterfactualBranchBuilder`, `BranchIsolationGuard`, `InterventionSchemaRegistry`, `DoOperatorResolver`, `InterventionSupportChecker`, `CounterfactualAssumptionAuditor`, `SharedNoiseCoordinator`, `ScenarioCheckpointStore`, `DeterministicSeedManager`, `TransitionExecutionEngine`, `SimulationStepValidator`, `SimulationBudgetController`, `BranchPruningController`, `PartialTrajectoryStore`, `SimulationTraceRecorder`, `PredictionHorizonController`, `PredictiveDistributionBuilder`, `UncertaintyPropagationEngine`, `EpistemicUncertaintyEstimator`, `AleatoricUncertaintyEstimator`, `OODRegimeDetector`, `ParameterSensitivityAnalyzer`, `IdentifiabilityAnalyzer`, `PredictionIntervalCalibrator`, `ScenarioComparator`, `CounterfactualEffectEstimator`, `MultiObjectiveEvaluator`, `TailRiskAnalyzer`, `ConstraintViolationMonitor`, `RobustnessAnalyzer`, `ExperimentCandidateGenerator`, `InformationGainEstimator`, `ExperimentCostEvaluator`, `ExperimentRiskAssessor`, `SafeExperimentPlanner`, `HumanAuthorizationGate`, `IndependentOracleAdapter`, `SimulationVerificationSuite`, `RealWorldValidationRegistry`, `ForecastFreezeLedger`, `RealityGapAnalyzer`, `PredictionErrorDecomposer`, `BacktestingEngine`, `DriftDetectionEngine`, `ModelVersionBrancher`, `ModelRegressionSuite`, `KnowledgeAdmissionGate`, `SimulationAuditReporter`, `CPUExecutionProfiler`, `MemoryExecutionProfiler`, `SimulationCacheLineageValidator`, `ReproducibilityPackageBuilder`.
+
+**Обязательные контракты:**
+- исходный Snapshot и реестр наблюдений неизменяемы; симуляционные ветви изолированы;
+- observed, inferred, unknown, missing, simulated и validated не смешиваются;
+- вмешательство отличается от наблюдения и изменяет только заявленную переменную напрямую;
+- причинное распространение выполняется по версионированным механизмам; корреляция не доказывает причинность;
+- factual/counterfactual сравнение сохраняет сопоставимость исходных условий;
+- unsupported intervention, OOD, неидентифицируемость и неполное вычисление маркируются явно;
+- неопределённость входа, параметров и структуры раскрывается; прогноз не сводится к неподтверждённой точке;
+- verification симулятора отделена от validation модели на реальном объекте;
+- прогноз фиксируется до получения исхода; reality gap и ошибки сохраняются;
+- синтетические данные не подтверждают собственную модель;
+- физическое воздействие требует отдельной человеческой авторизации и внешнего защитного контура;
+- CPU/RAM limits не являются основанием удалять provenance;
+- 50 экспериментов EXP-150-01–50 запланированы, не выполнены; 260 шагов, 80 инвариантов и 80 проектных компонентов описаны на уровне L1;
+- AL-150 не доказывает AGI или сознание и не исполняет физические действия.
+
+**Научная основа и полный протокол:** [43_AL150_COUNTERFACTUAL_SIMULATION_MENTAL_EXPERIMENTS_AND_VERIFIED_PREDICTION.md](../experiments/43_AL150_COUNTERFACTUAL_SIMULATION_MENTAL_EXPERIMENTS_AND_VERIFIED_PREDICTION.md).
+
+**Зрелость:** L1 specification; 260 процедурных шагов, 80 инвариантов, 50 запланированных экспериментов.
