@@ -924,3 +924,17 @@
 - Zhang, X. et al. (2026). *System identification for complex dynamical systems: a survey*. Complex Engineering Systems, 6, 13. https://doi.org/10.20517/ces.2026.12. Обзор идентификации нелинейных, сетевых, меняющихся и частично наблюдаемых динамических систем.
 
 **Ограничения переноса:** источники обосновывают необходимость временного аудита, но не гарантируют причинную идентификацию по любому временному ряду. Granger-предсказуемость не эквивалентна интервенционному эффекту; более высокая частота выборки не устраняет автоматически скрытые причины, measurement bias или неверную модель. AL-166 остаётся L1.
+
+## 50. Многоуровневая причинность, coarse-graining и causal emergence (AL-AR04-167)
+
+- Hoel, E. P., Albantakis, L. & Tononi, G. (2013). *Quantifying causal emergence shows that macro can beat micro*. PNAS, 110(49), 19790–19795. https://doi.org/10.1073/pnas.1314922110. Формальное сравнение причинной эффективности на разных пространственно-временных масштабах.
+- Yuan, B. et al. (2024). *Emergence and Causality in Complex Systems: A Survey of Causal Emergence and Related Quantitative Studies*. Entropy, 26(2), 108. https://doi.org/10.3390/e26020108. Обзор количественных подходов, effective information и обнаружения причинной эмерджентности.
+- Pigozzi, F., Goldstein, A. & Levin, M. (2025). *Associative conditioning in gene regulatory network models increases integrative causal emergence*. Communications Biology, 8, 1027. https://doi.org/10.1038/s42003-025-08411-2. Предметное исследование причинной эмерджентности в моделях регуляторных сетей.
+- Zhang, J., Tao, R., Leong, K. H., Yang, M. & Yuan, B. (2025). *Dynamical reversibility and a new theory of causal emergence based on SVD*. npj Complexity, 2, 3. https://doi.org/10.1038/s44260-025-00028-0. Альтернативный подход к динамической обратимости и причинной эмерджентности.
+- Hoel, E. (2025/2026). *Quantifying emergent complexity*. Patterns. https://doi.org/10.1016/j.patter.2025.101472. Многоуровневое распределение причинного влияния.
+- Cawiding, O. R., Song, Y. M. & Kim, J. K. (2026). *A reframed landscape of causal emergence*. https://pmc.ncbi.nlm.nih.gov/articles/PMC12827734/. Обсуждение CE 2.0, scale paths и ограничения выбора только одного масштаба.
+- Rosas, F. E. et al. (2020). *Reconciling emergences: An information-theoretic approach to identify causal emergence in multivariate data*. PLOS Computational Biology. https://pmc.ncbi.nlm.nih.gov/articles/PMC7833221/. Формализация causal emergence, downward causation и causal decoupling.
+- Hoel, E. et al. (2020). *Emergence of informative higher scales in biological systems: a computational toolkit for optimal prediction and control*. Communications Biology. https://pmc.ncbi.nlm.nih.gov/articles/PMC7518458/. Поиск информативных масштабов для моделирования биологических систем.
+- Dewhurst, J. (2021). *Causal emergence from effective information: Neither causal nor emergent?* Thought, 10, 158–168. https://doi.org/10.1002/tht3.489. Критика интерпретации effective information и различия причинного эффекта и объяснения.
+
+**Ограничения:** результаты causal emergence зависят от модели, границ, coarse-graining и интервенционного распределения. Ни один показатель не доказывает онтологическую автономию макросущности, сознание или AGI. Критические работы включены как обязательные альтернативные интерпретации.
