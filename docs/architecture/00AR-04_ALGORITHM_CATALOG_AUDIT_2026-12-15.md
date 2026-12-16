@@ -1581,3 +1581,59 @@ AL-56 не повторяет graph impact assessment и не заменяет �
 - Нельзя трактовать data consistency как доказательство оригинальности реконструкции.
 - Prior-conditioned выбор не считается восстановленным фактом.
 - Новый номер AL-AR04 не назначен; обязательный контрольный gate раздела 20 сохраняется.
+
+
+## 43. Дополнение: достаточные и минимальные представления для классов задач (AL-58)
+
+### 43.1. Аудит существующих границ
+
+Сопоставлены практические алгоритмы AL-56/57 и архитектурные документы AL-AR04-046, AL-AR04-073, AL-AR04-074, AL-AR04-097, AL-AR04-098, AL-AR04-055.
+
+- AL-56 описывает распространение неопределённости и ошибок через уже выполненные преобразования.
+- AL-57 строит множество допустимых исходных состояний по известному/частично известному преобразованию и проверяет восстановимость.
+- AL-58 определяет требования к информации до сжатия/формирования представления: какая информация необходима для заданной задачи или класса задач, какие варианты достаточны и какой из них минимален относительно конкретной цели.
+- AL-AR04-074 предоставляет долгосрочное хранилище и типы памяти; AL-58 не проектирует физическую Memory Fabric.
+- AL-AR04-097 интегрирует свидетельства и пересматривает представления; AL-58 не заменяет доказательную консолидацию.
+- AL-AR04-098 формирует понятия и проверяет перенос; AL-58 не является алгоритмом формирования онтологии.
+- AL-AR04-046 координирует ресурсы; AL-58 формирует профиль информационных требований и компромиссов, не распределяя вычислительные квоты.
+- AL-AR04-055 согласует семантические представления; AL-58 оценивает достаточность конкретного кода для задач, а не семантическую эквивалентность онтологий.
+
+Новая граница ответственности: **task-relative sufficiency → decision sufficiency → minimality → multi-task trade-off → retention tiers → task expansion trigger**. Нельзя объявлять представление универсальным на основании одной задачи или одной функции потерь.
+
+### 43.2. Научные основания
+
+Проверены первичные публикационные страницы/тексты:
+1. Sevetlidis (2026), arXiv:2606.04045 — Bayes-sufficiency, Bayes quotient и зависимость минимального представления от loss.
+2. Almudévar & Ortega (TMLR 2026) — минимальность/достаточность при зависимых факторах; ограничения independence-based disentanglement metrics.
+3. Guo et al. (Entropy 2026) — task-oriented semantic rate–distortion с side information.
+4. Machado de Freitas & Geiger (Machine Learning 2025) — utility/privacy/fairness/fidelity trade-offs через information funnels.
+5. Wang et al. (Findings ACL 2026) — раздельные источники factual error: compression distortion по сохранённым фактам и missing coverage по отсутствующим.
+6. Almudévar et al. (MERL TR2025-109) — multimodal sufficiency/minimality и nuisance variation.
+7. Yang et al. (Pattern Recognition Letters 2026) — Rate–Task–Explanation compression objective.
+8. Unified Information Bottleneck Framework for Multimodal Biomedical ML (2026) — multimodal sufficiency/minimality; библиографические детали и доменный перенос требуют отдельной проверки.
+
+Источники обосновывают отдельные математические и эмпирические результаты в конкретных постановках, но не валидируют AL-58 как единый алгоритм. Decision sufficiency не равна полной статистической достаточности; эмпирическая близость conditional information к нулю не является математическим доказательством точной достаточности.
+
+### 43.3. Созданный документ
+
+Создан `docs/human-thought-algorithms/58_TASK_SUFFICIENT_MINIMAL_INFORMATION_REPRESENTATION.md`, версия 1.0, статус L1.
+
+Содержание:
+- 60 последовательных шагов в 5 фазах;
+- 11 структур данных;
+- 36 инвариантов;
+- 30 классов ошибок;
+- 20 метрик;
+- 24 планируемых экспериментальных программы EXP-58-01–24;
+- TaskSufficiencyContract, TaskEnvelope, RepresentationSchema, SideInformationContract, RetentionTierPlan и SufficiencyCertificate;
+- проверка task-specific, decision-level, multi-task, privacy, explanation и causal requirements.
+
+### 43.4. Ограничения и открытые проверки
+
+- EXP-58-01–24 не выполнялись.
+- Алгоритм не запускался на данных IThink.
+- Не реализованы estimator conditional mutual information, task-aware encoder, multi-task rate–distortion optimizer, privacy auditor, certificate generator или retention tier manager.
+- Не проведено независимое воспроизведение опубликованных методов.
+- Не доказана универсальная достаточность для неизвестных будущих задач.
+- Интеграция с AL-56/57, AL-40/41/42 и AL-AR04-073/074/097/098 не реализована.
+- Новый номер AL-AR04 не назначен. Контрольный gate раздела 20 остаётся обязательным; в частности, номер AL-AR04-122 не назначается до выполнения условий gate.
