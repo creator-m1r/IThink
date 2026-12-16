@@ -1,4 +1,6 @@
 # AL-AR04-200 — Memory-Grounded Teaching Knowledge Retrieval and Curriculum Assembly
+**Версия:** 1.0  
+**Статус:** L1 — архитектурная спецификация; реализация и эмпирическая проверка не заявляются.
 
 **Algorithm ID:** AL-AR04-200  
 **Name:** MemoryGroundedTeachingKnowledgeRetrievalAndCurriculumAssembly  
