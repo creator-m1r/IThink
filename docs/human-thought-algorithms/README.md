@@ -119,6 +119,7 @@
 | 121 | [Изобретение новых представлений и проверка смены схемы](121_NEW_REPRESENTATION_DISCOVERY_AND_VALIDATION.md) | Representation discovery / schema revision / transfer |
 | 122 | [Обнаружение и проверка новых операций мышления](122_DISCOVERY_AND_VALIDATION_OF_NEW_THINKING_OPERATORS.md) | Operator discovery / typed contracts / composition / validation |
 | 123 | [Операционализация причинного вопроса и компиляция целевой причинной величины](123_CAUSAL_QUESTION_OPERATIONALIZATION_AND_ESTIMAND_COMPILATION.md) | Causal query compilation / estimands / operationalization / identification assumptions |
+| 124 | [Приобретение навыков из опыта, проверка переноса и управление жизненным циклом](124_EXPERIENCE_DRIVEN_SKILL_ACQUISITION_AND_LIFECYCLE_VALIDATION.md) | Experience-driven skill acquisition / transfer / interference / retention / lifecycle governance |
 
 ## Базовый контур
 
