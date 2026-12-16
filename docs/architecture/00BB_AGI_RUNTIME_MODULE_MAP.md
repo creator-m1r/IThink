@@ -1493,3 +1493,42 @@ All recipes 97–100 remain L1; EXP-97–100 are planned, not executed. Runtime 
 **Научные основания и полный протокол:** [26_AL133_RECURSIVE_META_ABSTRACTION_AND_ALGORITHM_INDUCTION.md](../experiments/26_AL133_RECURSIVE_META_ABSTRACTION_AND_ALGORITHM_INDUCTION.md).
 
 **Зрелость:** L1 specification; 125 процедурных этапов, 38 инвариантов, 24 запланированных эксперимента. Runtime-компоненты предложены, но не реализованы/не проверены.
+
+
+
+---
+
+## 53. AL-134: открытие вычислительных принципов, законов преобразования и границ алгоритмического поиска
+
+**ComputationalPrincipleDiscoveryManager** исследует типизированные вычислительные модели, операции и алгоритмические семейства; формирует кандидаты законов преобразования, инвариантов, симметрий, декомпозиций, верхних/нижних оценок и сертификатов. Каждый принцип имеет scope, assumptions, доказательные обязательства, контрпримеры и независимую проверку. Lower bounds не переносятся между моделями без доказательства; finite examples не считаются универсальными законами.
+
+**Поток:**
+
+`Problem/Model/Cost Semantics Freeze → Typed Operations & Contracts → Law/Transformation Candidates → Invariant & Symmetry Analysis → Decomposition/Composition Obligations → Upper-Bound Construction → Model-Scoped Lower-Bound Reasoning → Certificate Production → Independent Verification → Counterexample/Boundary Refinement → Complexity/Pareto Evaluation → Principle Evidence Bundle → Novelty Audit → Governance Admission → Prospective Monitoring`
+
+**Предлагаемые компоненты:** `ComputationalProblemRegistry`; `ComputationalModelRegistry`; `PrimitiveOperationCostRegistry`; `SemanticLawCandidateMiner`; `AlgebraicLawVerifier`; `ProgramTransformationAnalyzer`; `ObservationalEquivalenceChecker`; `StateTransitionInvariantMiner`; `InductiveInvariantVerifier`; `SymmetryGroupAnalyzer`; `SymmetryBreakingDetector`; `SafeStateSpaceReducer`; `DependencyPartitionAnalyzer`; `DecompositionContractChecker`; `CompositionTheoremBuilder`; `RecurrenceAnalyzer`; `UpperBoundProofBuilder`; `LowerBoundMethodSelector`; `AdversarialInstanceGenerator`; `ReductionVerifier`; `ComplexityQuantifierAuditor`; `CertificateProducerAdapter`; `IndependentCertificateVerifier`; `CertificateVersionChecker`; `CounterexampleMinimizer`; `ScopeBoundaryAnalyzer`; `ParetoResourceEvaluator`; `NoveltyAndRediscoveryAuditor`; `ComputationalPrincipleRegistry`; `EvidenceGraphBuilder`; `GovernanceAdmissionAdapter`; `ProspectivePrincipleMonitor`; `ResourceBoundDiscoveryController`.
+
+**Обязательные контракты:**
+- единая Cognitive Identity и общий evidence/knowledge store сохраняются;
+- каждый закон, инвариант и bound привязан к типам, assumptions, версии модели, input-size definition и scope;
+- computational model перечисляет primitive operations и cost semantics;
+- upper bound требует конструктивного алгоритма и доказанного анализа; finite benchmarks не заменяют theorem;
+- lower bound имеет точные кванторы, adversary/reduction/proof method и область класса алгоритмов;
+- deterministic/randomized, uniform/non-uniform, worst-case/average-case, exact/approximation не смешиваются;
+- time, space, communication, memory, energy и verification cost учитываются раздельно;
+- observational equivalence ограничена указанным scope и набором наблюдаемых эффектов;
+- алгебраические законы проверяются для конкретных типов и семантики; effects, exceptions, mutation и floating-point rounding не игнорируются;
+- инвариант требует base case и preservation proof; симметрия — доказанного сохранения задачи и objective;
+- decomposition требует корректного composition theorem; локальная оптимальность не считается глобальной автоматически;
+- certificate producer отделён от независимого verifier; сертификат привязан к точным hashes/spec/model versions;
+- theorem, machine-checked theorem, empirical regularity, conjecture, heuristic, refuted и unknown — разные статусы;
+- counterexamples, negative results и границы применимости сохраняются в version history;
+- novelty/rediscovery status не смешивается с корректностью и полезностью;
+- Pareto trade-offs не сводятся к единому score; preprocessing/verification overhead учитывается;
+- AL-132 предоставляет структурные понятия; AL-133 — алгоритмические семейства; AL-134 исследует математические принципы, корректность, стоимость и пределы вычислений;
+- EXP-134-01–26 запланированы, не выполнены; runtime implementation и независимые verification results не заявляются;
+- AL-134 не решает P vs NP и не доказывает сознание, субъектность, понимание или достижение AGI.
+
+**Научные основания и полный протокол:** [27_AL134_COMPUTATIONAL_PRINCIPLES_AND_CERTIFIED_BOUNDS.md](../experiments/27_AL134_COMPUTATIONAL_PRINCIPLES_AND_CERTIFIED_BOUNDS.md).
+
+**Зрелость:** L1 specification; 128 процедурных этапов, 40 инвариантов, 26 запланированных экспериментов. Runtime-компоненты предложены, но не реализованы/не проверены.
