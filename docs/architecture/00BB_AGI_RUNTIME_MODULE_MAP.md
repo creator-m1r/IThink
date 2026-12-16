@@ -2731,3 +2731,22 @@ All recipes 97–100 remain L1; EXP-97–100 are planned, not executed. Runtime 
 **Полный протокол:** [00AR-04_AL-AR04-215_SELF_REGULATED_LEARNING_AGENCY_SCAFFOLDING_AND_CONTROL_TRANSFER.md](00AR-04_AL-AR04-215_SELF_REGULATED_LEARNING_AGENCY_SCAFFOLDING_AND_CONTROL_TRANSFER.md).
 
 **Аудит идентификаторов:** в docs/architecture остаются известные коллизии AL-200 и AL-201; AL-215 не перенумеровывает конкурирующие документы и не утверждает, что эти конфликты устранены.
+
+
+## 101. AL-216: извлечение знаний учеником из памяти, генеративное самопояснение и проверка понимания
+
+**LearnerRetrievalPracticeAndGenerativeSelfExplanation** организует учебный цикл самостоятельного извлечения ранее изученного знания, восстановления понятийных и причинных связей, самопояснения, проверки утверждений по canonical knowledge, корректирующей обратной связи, повторной реконструкции, применения, отсроченного retrieval и проверки переноса/границ применимости. Разделяет canonical knowledge (AL-200), исходную и исправленную learner reconstruction, а также learning evidence. Не считает узнавание, fluent response, confidence или повторение текста доказательством понимания.
+
+**35 процедур:** AL216-01 цель извлечения; AL216-02 проверка canonical packet; AL216-03 типизация знания; AL216-04 критерии реконструкции; AL216-05 проверка предварительного обучения; AL216-06 cue strength; AL216-07 response mode; AL216-08 предварительная уверенность; AL216-09 независимое извлечение; AL216-10 разбор структуры; AL216-11 claim-to-source alignment; AL216-12 проверка отношений и причинности; AL216-13 пропуски и ложные завершения; AL216-14 диагностический self-explanation prompt; AL216-15 поддержанное самопояснение; AL216-16 качество объяснения; AL216-17 альтернативная формулировка; AL216-18 локальный feedback; AL216-19 повторная реконструкция; AL216-20 контрпример; AL216-21 изменение условия; AL216-22 перестройка схемы; AL216-23 новое применение; AL216-24 перенос между представлениями; AL216-25 negative/boundary knowledge; AL216-26 планирование отсроченного retrieval; AL216-27 отсроченная независимая реконструкция; AL216-28 interleaving; AL216-29 калибровка уверенности; AL216-30 handoff AL-201; AL216-31 evidence handoff AL-019; AL216-32 versioning через AL-074; AL216-33 контроль нагрузки/риска; AL216-34 анализ retrieval design; AL216-35 закрытие эпизода.
+
+**35 инвариантов, 20 failure/recovery cases, 25 запланированных экспериментов.** Метрики разделяют recall, relation coverage, causal validity, unsupported claims, cue dependence, correction uptake, explanation quality, confidence calibration, delayed retention, near/far transfer и boundary recognition.
+
+**Граница ответственности:** AL-104 владеет teaching episode; AL-200 — canonical knowledge packet; AL-201 — локальной диагностикой ментальной модели; AL-214 — учебной траекторией; AL-215 — самостоятельной регуляцией обучения; AL-016/105 — confidence/metacognition; AL-019 — competence evidence; AL-023 — внутренней памятью IThink и spacing primitives; AL-074 — versioned memory/audit; AL-118 — внутренним partial-cue retrieval. AL-216 не объявляет педагогическое извлечение из человеческой памяти эквивалентом внутреннего retrieval IThink.
+
+**Ключевые ограничения:** independent и assisted reconstruction различаются; cue strength фиксируется; первоначальная и исправленная версии не смешиваются; factual correctness не доказывает causal understanding; самопояснение требует проверки и может быть неэффективным в отдельных условиях; интервалы и prompts контекстны; immediate performance, delayed retention и transfer измеряются раздельно; неизвестное не превращается в отрицательный факт.
+
+**Зрелость:** L1 research-to-engineering specification. Прототип, controlled evaluation, production integration и измеренная эффективность не заявлены.
+
+**Полный протокол:** [00AR-04_AL-AR04-216_LEARNER_RETRIEVAL_PRACTICE_AND_GENERATIVE_SELF_EXPLANATION.md](00AR-04_AL-AR04-216_LEARNER_RETRIEVAL_PRACTICE_AND_GENERATIVE_SELF_EXPLANATION.md).
+
+**Аудит идентификаторов:** AL-216 выбран после проверки текущего каталога docs/architecture; известных файлов с идентификатором AL-216 на момент добавления не обнаружено. Известные коллизии AL-200 и AL-201 остаются отдельной задачей согласованного аудита.
