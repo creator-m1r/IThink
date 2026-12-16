@@ -712,3 +712,15 @@
 - Neth, S. (2026). *Against Proxy Optimization*. Philosophy and Phenomenological Research 113(2), 274–284. https://doi.org/10.1111/phpr.70138. Теоретический анализ условий, при которых оптимизация proxy ухудшает более широкий целевой результат.
 
 **Научная граница:** работы относятся к разным доменам и уровням доказательности: формально-концептуальная статья, систематический обзор, игровые и bilevel модели, философский анализ. Они мотивируют отдельную проверку proxy gap, потоков, стимулов, границ и aggregation rules, но не подтверждают универсальность алгоритма 102. EXP-102-01–12 не выполнены.
+
+
+## 57. Диагностика противоречий и локализация эпистемического источника несогласованности (103)
+
+Алгоритм 103 исследует конфликты между утверждениями, измерениями, источниками, правилами и моделями. Научные якоря:
+- Casini & Straccia (2026), *Belief change based on knowledge measures*, Journal of Logic and Computation 36(2), exag007. https://doi.org/10.1093/logcom/exag007 — contraction, revision, update, belief merging и количественная формализация belief change.
+- Coniglio, Figallo & Testa (2026), *Paraconsistent Belief Revision: A Replacement-Enriched LFI for Epistemic Entrenchment*, Studia Logica. https://doi.org/10.1007/s11225-026-10237-w — формальные основы пересмотра противоречивых, но нетривиальных эпистемических состояний.
+- Akasiadis et al. (2025), *Detecting and Fixing Inconsistencies in Large Knowledge Graphs*, The European Journal on Artificial Intelligence 39(2). https://doi.org/10.1177/30504554251353512 — модульная локализация несогласованностей в больших knowledge graphs, оценка на двух наборах данных.
+- Trpin & Justin (2025), *Coherence as a constraint on scientific inquiry*, Synthese 206, 200. https://doi.org/10.1007/s11229-025-05281-3 — контекстные условия пользы и вреда coherence-based evidence filtering.
+- Song, Zou & Wang (2026), *Addressing inconsistency confusion: Temporal causal inference via fuzzy knowledge-data link consistency mining for root cause tracing*, Expert Systems with Applications 301, 130515. https://doi.org/10.1016/j.eswa.2025.130515 — несовпадение prior causal knowledge и data-driven temporal inference в конкретной задаче root-cause tracing.
+
+**Граница переноса:** формальная логика, knowledge graph repair, вычислительные модели coherence и temporal causal inference имеют разные типы доказательств и области применения. Они обосновывают раздельную регистрацию утверждений, контекста, provenance, формализации и альтернатив; не доказывают универсальность 103. EXP-103-01–12 не выполнены.
