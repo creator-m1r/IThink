@@ -44,7 +44,10 @@ final class Artifact
         public readonly string $contentDigestInput = '',
         public readonly ?string $sourceIdentity = null,
     ) {
-        $this->checksum = hash('sha256', $this->id . '|' . ($this->sourceIdentity ?? '') . '|' . $this->contentDigestInput);
+        $checksumInput = $this->sourceIdentity === null
+            ? $this->id . '|' . $this->contentDigestInput // preserve pre-A41 checksum compatibility
+            : $this->id . '|sourceIdentity:' . $this->sourceIdentity . '|' . $this->contentDigestInput;
+        $this->checksum = hash('sha256', $checksumInput);
     }
 
     public function toArray(): array
