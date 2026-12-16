@@ -61,6 +61,7 @@ require_once __DIR__ . '/../src/DiscrepancyHypothesisSynthesis.php';
 require_once __DIR__ . '/../src/NonObservation.php';
 require_once __DIR__ . '/../src/LocalSystemObjective.php';
 require_once __DIR__ . '/../src/UnplannedConsequences.php';
+require_once __DIR__ . '/../src/ConceptAbstraction.php';
 require_once __DIR__ . '/../src/Batch2Slice.php';
 require_once __DIR__ . '/../src/AffordanceModel.php';
 
@@ -133,6 +134,12 @@ use IThink\AgiPhp\LocalSystemStatus;
 use IThink\AgiPhp\UnplannedConsequences;
 use IThink\AgiPhp\UnplannedConsequenceCandidate;
 use IThink\AgiPhp\UnplannedConsequenceStatus;
+use IThink\AgiPhp\ConceptAbstraction;
+use IThink\AgiPhp\ConceptCandidate;
+use IThink\AgiPhp\StructuralSchema;
+use IThink\AgiPhp\DomainMapping;
+use IThink\AgiPhp\InvarianceClaim;
+use IThink\AgiPhp\InvarianceType;
 
 $pass = 0;
 $fail = 0;
@@ -682,6 +689,81 @@ $inv = $uc->invariants();
 check('AL-101 invariants count', count($inv) === 14, json_encode($inv));
 $m = $uc->metrics();
 check('AL-101 metrics count', count($m) === 11, json_encode($m));
+
+// 26. AL-132 Concept Abstraction and Structural Transfer
+echo "\n[AL-132 Concept Abstraction and Structural Transfer]\n";
+$ca = new ConceptAbstraction();
+$candidate = new ConceptCandidate(
+    'con-1', '1.0', [], [], '', '', [], [], [], [], [], [], [], [], [], '', '', [], '', '', [], 'GOVERNANCE_PENDING'
+);
+$ca->registerConceptCandidate($candidate);
+check('AL-132 concept registered', true, 'con-1');
+$inv = $ca->invariants();
+check('AL-132 invariants count', count($inv) === 32, json_encode($inv));
+$m = $ca->metrics();
+check('AL-132 metrics count', count($m) === 11, json_encode($m));
+$schema = new StructuralSchema(
+    'schema-1', '1.0', 
+    ['node_role_1'], 
+    ['relation_type_1->node_role_2'], 
+    ['cardinality_1', 'cardinality_2'], 
+    ['state_transition_rule_1'], 
+    ['invariant_set_1'], 
+    ['boundary_conditions_1'], 
+    ['temporal_ordering_1'], 
+    ['allowed_transformations_1'], 
+    ['prohibited_transformations_1'], 
+    'formal_signature_1', 
+    ['derivation_trace_step1'], 
+    ['applicability_envelope_1'], 
+    ['falsification_conditions_1']
+);
+$schema_id = $ca->registerStructuralSchema($schema);
+check('AL-132 schema registered', true, $schema_id);
+$mapping = new DomainMapping(
+    'map-1', 'domain-1', 'domain-2', 
+    'schema-1', 'schema-2', 
+    ['entity_role_1->role_1'], 
+    ['relation_type_1->relation_type_2'], 
+    ['state_1->state_2'], 
+    ['action_1->action_2'], 
+    ['constraint_1->constraint_2'], 
+    ['unit_dimension_1->unit_dimension_2'], 
+    ['temporal_1->temporal_2'], 
+    ['preserved_properties_1'], 
+    ['non_preserved_properties_1'], 
+    ['unmapped_elements_1'], 
+    ['causal_intervention_semantics', 'mapping_assumptions_1'], 
+    ['ambiguity_equivalence_classes_1'], 
+    ['predicted_consequences_1'], 
+    ['counterexamples_1'], 
+    ['transfer_test_results_1'], 
+    ['applicability_envelope_1']
+);
+$map_id = $ca->registerDomainMapping($mapping);
+check('AL-132 mapping registered', true, $map_id);
+$claim = new InvarianceClaim(
+    'claim-1', 'structural_similarity', 
+    InvarianceType::Causal, 
+    ['rotation', 'scaling'], 
+    'domain-1', 'domain-2', 
+    'preserved_structure', 
+    ['measurement_conditions', 'representation_conditions'], 
+    ['assumption_1', 'assumption_2'], 
+    ['counterexample_1'], 
+    ['empirical_test_1'], 
+    ['known_failure_1'], 
+    'confidence_evidence', 
+    'domain_transfer_scope', 
+    '1.0'
+);
+$claim_id = $ca->registerInvarianceClaim($claim);
+check('AL-132 claim registered', true, $claim_id);
+$evaluation = $ca->evaluateStructuralTransfer($map_id);
+check('AL-132 evaluation evaluable', $evaluation['evaluable'], json_encode($evaluation));
+check('AL-132 preserved_count', $evaluation['preserved_properties_count'] >= 1, json_encode($evaluation));
+check('AL-132 causal_transfer_claimed', $evaluation['causal_transfer_claimed'], json_encode($evaluation));
+check('AL-132 requires_causal_assumptions', $evaluation['requires_causal_assumptions'], json_encode($evaluation));
 
 echo "\n=== Results: $pass passed, $fail failed ===\n";
 exit($fail === 0 ? 0 : 1);

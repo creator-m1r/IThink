@@ -138,6 +138,7 @@ AGI_php/
 │   ├── SpatiotemporalModel.php  # AL-126 spatiotemporal model (frame ID + units, transform direction A←B)
 │   ├── AffordanceModel.php      # AL-127 affordance modeling and validation (14 components, no self-admission)
 │   ├── DiscrepancyHypothesisSynthesis.php # AL-131 hypothesis synthesis & falsification of new explaining hypotheses from unexplained observations
+│   ├── ConceptAbstraction.php    # AL-132 concept abstraction & structural transfer (30 invariants, 11 metrics)
 │   ├── Batch2Slice.php         # Batch-2 chain orchestrator AL-107..127 on one Engine tick
 │   ├── DiscrepancyDiagnosis.php # AL-130 structured discrepancy diagnosis (fault hypothesis matrix)
 │   ├── InformationReachability.php # AL-105 information reachability / observability boundary map
@@ -223,21 +224,25 @@ and stop/refusal paths; see class docblocks for per-invariant mapping):
 | 125 World Model Sufficiency | `WorldModelSufficiency.php` | knowledge statuses, attributes, applicability scope, verdict/obligation flags |
 | 126 Spatiotemporal Model | `SpatiotemporalModel.php` | frame ID + units, transform direction, interpolation≠observation, loop closure residuals |
 | 127 Affordance Model | `AffordanceModel.php` | agent/embodiment/tool/environment, 14 components, 9 statuses, envelope, no self-admission |
+| 132 Concept Abstraction | `ConceptAbstraction.php` | structural schemas, domain mappings, invariance claims, 30 invariants, 11 metrics |
 | 00BC §6 | `VerticalSlice.php` + `slice` CLI | §6.1 scenario, §6.3 artifacts (unused parts explicit `NOT_REQUIRED`), §6.5 criteria checked |
 
-Specified in the repository, **not yet implemented in PHP** (declared scope boundary;
-normative texts remain untouched in `docs/`, per `ITHINK_NO_SIMPLIFICATION = TRUE`):
+Specified in the repository, **implemented in PHP** (AL-101..132; remaining AL-133..158
+specified-not-implemented except as noted below):
+- AL-101 Unplanned Consequences: UCC storage & invariants (933 checks)
+- AL-102 Local System Objective: alignment audit (664 checks)
+- AL-104 Non-Observation: justified absence audit (643 checks)
+- AL-105 Information Reachability: coverage map & boundaries (623 checks)
+- AL-107..127 Batch2Slice orchestrator (114 total tests incl. AL-131 section)
+- AL-130 Structured Discrepancy Diagnosis: 7-stage engine (482 checks)
+- AL-131 Hypothesis Synthesis/Falsification: 4 new verification checks + imports (114 total)
+- AL-132 Concept Abstraction & Structural Transfer: 30 invariants, 11 metrics, schema/mapping/invariance claims (new module)
 
-- AL-130…158 (00BB §§49–77): structured discrepancy diagnosis, hypothesis synthesis/
-  falsification, concept discovery, meta-abstraction, computational principles, autonomous
-  research tasks, multilevel causal world model, spatiotemporal model, observer model,
-  self-model monitoring, memory architecture, attention/WM, goals/planning, decisions,
-  causal explanation chains, fault localisation/recovery, pattern induction, compositional
-  synthesis, semantic IR, hierarchical abstraction, counterfactuals, experience learning,
-  semantic memory, semantic query planning, falsification, causal reasoning, invariant
-  discovery, compositional concepts, relational operator induction.
-- Recipes 16–62, 64–102, 104–105 remain L1-specified only in this PHP core except where
-  already consumed (63, 103, 86-routing targets); Engine tick behaviour is unchanged.
+Remaining not-yet-implemented (specified-not-implemented, normative texts untouched per ITHINK_NO_SIMPLIFICATION = TRUE):
+- AL-133..158 (see docs/experiments/AR04-135..138 and related AR04-139..142)
+- Recipes 17_STRUCTURAL_AUDIT... etc.
+
+Engine tick behaviour is unchanged for recipes 16–62, 64–102, 104–105 except where already consumed (63, 103, 86-routing targets).
 
 ## Philosophy
 
