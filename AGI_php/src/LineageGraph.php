@@ -305,6 +305,43 @@ final class LineageGraph
         ];
     }
 
+    /**
+     * Canonical, deterministic graph export suitable for immutable storage.
+     * Node/edge order is normalized; graphHash excludes the graphHash field.
+     */
+    public function toArray(): array
+    {
+        $nodes = array_values($this->nodes);
+        usort($nodes, static fn (array $a, array $b): int => strcmp((string) $a['id'], (string) $b['id']));
+        foreach ($nodes as &$node) {
+            ksort($node, SORT_STRING);
+        }
+        unset($node);
+
+        $edges = [];
+        foreach ($this->outgoing as $outgoing) {
+            foreach ($outgoing as $edge) {
+                $edges[] = $edge;
+            }
+        }
+        usort($edges, static function (array $a, array $b): int {
+            return [$a['from'], $a['to'], $a['type']] <=> [$b['from'], $b['to'], $b['type']];
+        });
+
+        $payload = ['schemaVersion' => 1, 'nodes' => $nodes, 'edges' => $edges];
+        $payload['graphHash'] = hash(
+            'sha256',
+            json_encode($payload, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR),
+        );
+        return $payload;
+    }
+
+    /** Stable hash of the canonical graph snapshot. */
+    public function graphHash(): string
+    {
+        return $this->toArray()['graphHash'];
+    }
+
     /** Deterministic fingerprint of the known ancestry and node versions. */
     public function fingerprint(string $targetId): ?string
     {
