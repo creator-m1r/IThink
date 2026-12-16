@@ -40,7 +40,22 @@
 
 Критическое ограничение: отсутствие общего предка в зарегистрированном графе не считается доказательством независимости. Компонент сообщает только об отсутствии общей зарегистрированной зависимости в пределах предоставленного графа.
 
-### 2.2. `AGI_php/src/Provenance.php`
+### 2.2. `AGI_php/src/Al030ProvenanceProjection.php`
+
+Добавлен нормализованный адаптер AL-030 → AL-195-A41:
+
+- принимает projection envelope версии 1 с envelope ID, producer ID, typed nodes и relation edges;
+- преобразует AL-030 CamelCase node types и relation names в внутренние типы;
+- неизвестные типы узлов сохраняет как `opaque_external` с неполной lineage;
+- неизвестные отношения сохраняет как `UNRESOLVED_RELATION`, помечает оба endpoint как неполные и формирует provenance gap;
+- отсутствующие endpoints не отбрасываются: создаются opaque incomplete placeholders;
+- циклическая provenance projection и неподдерживаемая версия схемы отклоняются;
+- результат имеет только `PROJECTED_COMPLETE` или `PROJECTED_PARTIAL`, а `acceptanceStatus` всегда `NOT_ASSESSED`;
+- явно сообщает, что подписи, полномочия, доверие, access/retention policy и admission в постоянную память не проверяются.
+
+Это адаптер нормализованного представления, а не реализация полного AL-030 ProvenanceBundle parser/validator.
+
+### 2.3. `AGI_php/src/Provenance.php`
 
 Расширен существующий AL-75 `ProvenanceLedger`:
 
@@ -58,9 +73,9 @@
 - обычное текстовое поле `source` не трактуется как гарантированно уникальный dataset ID и не используется для автоматического объединения источников;
 - отсутствующий source identity или пустая provenance link не повышаются до подтверждённой полноты.
 
-### 2.3. `AGI_php/tests/run.php`
+### 2.4. `AGI_php/tests/run.php`
 
-Добавлены 29 регрессионных проверок:
+Добавлены 35 регрессионных проверок:
 
 1. неполные provenance links дают `LINEAGE_INCOMPLETE`;
 2. multi-parent composition сохраняет все корневые источники;
@@ -90,7 +105,13 @@
 26. supports-связи сохраняются, но не становятся derivation ancestors;
 27. measured_by учитывается как provenance dependency для происхождения измерения;
 28. shares_data_with типизируется как dependency association, но не как направленное ancestry-ребро;
-29. общая связь данных группирует зависимые наборы данных без создания provenance-цикла.
+29. общая связь данных группирует зависимые наборы данных без создания provenance-цикла;
+30. complete normalized AL-030 envelope проецируется, но acceptance остаётся NOT_ASSESSED;
+31. неизвестное отношение сохраняется как gap и распространяет incomplete lineage;
+32. отсутствующий endpoint сохраняется как opaque incomplete node;
+33. неподдерживаемая версия projection schema отклоняется;
+34. неизвестный внешний node kind сохраняется как opaque incomplete node;
+35. циклическая AL-030 provenance projection отклоняется.
 
 ## 3. Изменения CI
 
@@ -123,7 +144,7 @@
 
 ## 5. Runtime verification status
 
-Run 1303 completed successfully for the previous 22-fixture suite. Run 1308 exposed a test-harness issue: the new AL-030 enum checks were missing explicit imports in tests/run.php. Fully qualified enum names were applied in commit 711140ad507deaaffdae22fbbb3b37ce4bac5b54. Run 1316 then exposed a graph validation defect: Kahn's cycle detector initialized indegree from all incoming edges even though traversal excluded non-provenance associations; a reciprocal citation pair was therefore incorrectly rejected as a provenance cycle. The indegree calculation was corrected to count only provenance/dependency edges in commit 500002c8b3c22b7a66d36234c697822c2fc26d98. Run **1317** is the verification target for the corrected 29-fixture suite, including shared-data dependency association handling.
+Run 1303 completed successfully for the previous 22-fixture suite. Run 1308 exposed a test-harness issue: the new AL-030 enum checks were missing explicit imports in tests/run.php. Fully qualified enum names were applied in commit 711140ad507deaaffdae22fbbb3b37ce4bac5b54. Run 1316 then exposed a graph validation defect: Kahn's cycle detector initialized indegree from all incoming edges even though traversal excluded non-provenance associations; a reciprocal citation pair was therefore incorrectly rejected as a provenance cycle. The indegree calculation was corrected to count only provenance/dependency edges in commit 500002c8b3c22b7a66d36234c697822c2fc26d98. Run **1321** completed the PHP test step successfully for the 29-fixture suite after the provenance-cycle correction. The six new normalized projection tests are pending the current workflow run triggered by the adapter commits.
 
 The earlier full-suite attempt exposed an existing AL-131 constructor argument mismatch. The call in `DiscrepancyHypothesisSynthesis::generateCandidate()` supplied a string where `counterexample_set` requires an array. The missing empty array argument was added, after which the PHP suite passed in run 1275. The corrected test and source-identity changes were subsequently exercised by run 1277.
 
@@ -133,7 +154,7 @@ The 22 new checks are synthetic deterministic regression fixtures. The previous 
 
 The following AL-195-A41 capabilities remain specification-only:
 
-- full AL-030 SourceRecord/EvidenceRecord/Claim lifecycle, signatures, authorization, trust profiles, access/retention policies and ProvenanceBundle acceptance; only a typed node/relation vocabulary projection is implemented;
+- full AL-030 SourceRecord/EvidenceRecord/Claim lifecycle, signatures, authorization, trust profiles, access/retention policies and canonical ProvenanceBundle acceptance; a normalized projection adapter exists, but it does not parse/authenticate the complete canonical envelope;
 - classification of independence across data, instruments, calibration, preprocessing, software, models, theory and publication ancestry beyond explicit stable source identity;
 - probabilistic or statistical dependence estimation;
 - source identity resolution from external registries or scientific publication metadata;
