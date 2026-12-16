@@ -120,6 +120,7 @@
 | 122 | [Обнаружение и проверка новых операций мышления](122_DISCOVERY_AND_VALIDATION_OF_NEW_THINKING_OPERATORS.md) | Operator discovery / typed contracts / composition / validation |
 | 123 | [Операционализация причинного вопроса и компиляция целевой причинной величины](123_CAUSAL_QUESTION_OPERATIONALIZATION_AND_ESTIMAND_COMPILATION.md) | Causal query compilation / estimands / operationalization / identification assumptions |
 | 124 | [Приобретение навыков из опыта, проверка переноса и управление жизненным циклом](124_EXPERIENCE_DRIVEN_SKILL_ACQUISITION_AND_LIFECYCLE_VALIDATION.md) | Experience-driven skill acquisition / transfer / interference / retention / lifecycle governance |
+| 125 | [Проверка функциональной достаточности модели мира: состояние, действие и переход](125_WORLD_MODEL_FUNCTIONAL_SUFFICIENCY_AND_STATE_ACTION_TRANSITION_AUDIT.md) | World-model sufficiency / state-action-transition contracts / prediction-control-intervention / identifiability |
 
 ## Базовый контур
 
