@@ -1,4 +1,5 @@
 # AL-AR04-202 — Обнаружение управляющих уравнений, символьный синтез моделей и проверка идентифицируемости
+**Версия:** 1.0
 
 **Идентификатор:** AL-AR04-202  
 **Область:** Scientific Discovery / Equation Discovery / Symbolic Regression / Dynamical Systems / Model Identifiability  
