@@ -61,15 +61,19 @@ final class Al030ProvenanceProjection
                 return $this->rejected('NODE_RECORD_INVALID', ['nodeIndex' => $index]);
             }
             $id = trim((string) ($record['id'] ?? ''));
-            $externalKind = trim((string) ($record['externalKind'] ?? $record['kind'] ?? ''));
-            if ($id === '' || $externalKind === '') {
+            $kindToken = trim((string) ($record['kind'] ?? ''));
+            $externalKind = trim((string) ($record['externalKind'] ?? $kindToken));
+            if ($id === '' || $kindToken === '') {
                 return $this->rejected('NODE_ID_OR_KIND_MISSING', ['nodeIndex' => $index]);
             }
             if (isset($nodesById[$id])) {
                 return $this->rejected('DUPLICATE_NODE_ID', ['nodeId' => $id]);
             }
 
-            $mappedKind = LineageNodeKind::fromAl030Type($externalKind);
+            $mappedKind = LineageNodeKind::fromAl030Type($kindToken);
+            if ($mappedKind === null && $externalKind !== $kindToken) {
+                $mappedKind = LineageNodeKind::fromAl030Type($externalKind);
+            }
             $completeDeclared = array_key_exists('lineage_complete', $record);
             $lineageComplete = $completeDeclared ? (bool) $record['lineage_complete'] : false;
             $node = [
@@ -78,7 +82,7 @@ final class Al030ProvenanceProjection
                 'version' => isset($record['version']) ? (string) $record['version'] : null,
                 'lineageComplete' => $lineageComplete && $mappedKind !== null,
             ];
-            if ($mappedKind === null) {
+            if ($mappedKind === null || $mappedKind === LineageNodeKind::OpaqueExternal || $externalKind !== $kindToken) {
                 $node['externalKind'] = $externalKind;
                 $gaps[] = [
                     'type' => 'UNKNOWN_NODE_KIND',
