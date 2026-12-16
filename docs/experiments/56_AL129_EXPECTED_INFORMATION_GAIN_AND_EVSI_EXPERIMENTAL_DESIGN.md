@@ -248,3 +248,11 @@ Prior accuracy до эксперимента равна 0.7377. Ожидаема
 
 В C++ executable добавлены две регрессионные проверки; исходные восемь проверок сохранены. Суммарно — 10 проверок. AL-032/039/040/096 сохраняют владение utility, стоимостью, риском, длительностью, обратимостью и разрешениями; AL-123 — робастностью при model misspecification. Настоящее дополнение не создаёт дублирующий механизм выбора действий.
 
+
+## 13. Дополнение 2026-12-16: affine REIG при неопределённости reference prior
+
+Для следующего этапа после EXP-129-HD-05 создана отдельная реализация affine-relaxation REIG over KL ambiguity set. Она не сводится к конечному minimum over manually selected priors из EXP-129-HD-05 и не заменяет критерий EVSI.
+
+Полный математический и экспериментальный протокол: [58_AL129_ROBUST_EXPECTED_INFORMATION_GAIN_KL_AMBIGUITY_SET.md](58_AL129_ROBUST_EXPECTED_INFORMATION_GAIN_KL_AMBIGUITY_SET.md). При epsilon=0.05 nats в фиксированной synthetic fixture affine REIG(A)=0.215491905 и affine REIG(B)=0.141204417 nats. Этот критерий выбирает A; прежний EVSI_0-1 при номинальных предположениях выбирал B. Метрики оптимизируют различные цели.
+
+В реализации используется prior-only ambiguity set и фиксированный likelihood. Точная true worst-case EIG не вычисляется; реализация соответствует affine relaxation Go & Isaac (2022), с отдельным сохранением lower/upper semantics и ограничения переноса.
