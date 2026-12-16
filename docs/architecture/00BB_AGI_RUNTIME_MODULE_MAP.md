@@ -1411,3 +1411,43 @@ All recipes 97–100 remain L1; EXP-97–100 are planned, not executed. Runtime 
 **Протокол:** [24_AL131_HYPOTHESIS_SYNTHESIS_AND_FALSIFICATION.md](../experiments/24_AL131_HYPOTHESIS_SYNTHESIS_AND_FALSIFICATION.md).
 
 **Зрелость:** L1 specification; 95 процедурных этапов, 30 инвариантов, 18 запланированных экспериментов. Runtime-компоненты предложены, но не реализованы/не проверены.
+
+
+
+---
+
+## 51. AL-132: открытие абстрактных понятий и перенос структур между доменами
+
+**ConceptAbstractionManager** извлекает типизированные структуры из наблюдений и проверенных гипотез, формирует ConceptCandidate и DomainMapping, определяет семейство преобразований для каждого InvarianceClaim, строит проверяемые следствия переноса и сохраняет контрпримеры/границы применимости. AL-132 не объявляет причинность по структурному сходству и не изменяет Conceptual Hierarchy без governance admission.
+
+**Поток:**
+
+`Task/Scope Definition → DomainContext & Evidence Assembly → Typed Entity/Relation Graphs → Repeated Structure Mining → Transformation/Invariant Candidate → Concept Candidate & Contrastive Examples → Cross-Domain Role/Relation Mapping → Ambiguity/Identifiability Analysis → Transfer Predictions → Frozen Transfer Tests → Counterexamples & Scope Evaluation → Concept Evidence Bundle → Knowledge Governance → Prospective Drift Monitoring`
+
+**Предлагаемые компоненты:** `DomainContextRegistry`; `EntityStructureExtractor`; `TypedRelationGraphBuilder`; `StructuralFragmentMiner`; `GraphRoleMatcher`; `PartialMappingEnumerator`; `MappingAmbiguityAnalyzer`; `TransformationFamilyRegistry`; `InvariantCandidateMiner`; `CovarianceInvariantClassifier`; `MeasurementConfoundingAuditor`; `DimensionalConsistencyChecker`; `TemporalStructureComparator`; `ConceptCandidateAssembler`; `ConceptIntensionExtensionLedger`; `ContrastiveExampleBuilder`; `BoundaryAndCounterexampleSearch`; `ConceptDeduplicationManager`; `ConceptConflictDetector`; `SubtypeContractChecker`; `MultipleInheritanceConsistencyChecker`; `DomainTransferPredictionBuilder`; `TransferProtocolFreezer`; `IndependentDomainEvaluator`; `ConceptEvidenceBundleBuilder`; `KnowledgeGovernanceAdapter`; `ProspectiveConceptMonitor`; `ResourceBoundMappingSearch`.
+
+**Обязательные контракты:**
+- понятие имеет versioned canonical/operational definition либо явный пробел; экземпляры и определения имеют provenance;
+- observed, inferred, latent, simulated и assumed attributes — разные типы;
+- structural similarity, statistical invariance, functional equivalence, mechanism invariance и causal relation не смешиваются;
+- каждый InvarianceClaim определяет transformation family, conditions, scope и counterexamples;
+- common measurement pipeline и preprocessing artifacts проверяются как возможные источники ложной инвариантности;
+- одного принципа invariance недостаточно для идентификации latent causal variables; assumptions и equivalence classes сохраняются;
+- DomainMapping указывает сохранённые, потерянные, неопределённые и неотображённые свойства; обратимость не предполагается;
+- graph mapping учитывает роли, типы отношений, направление, арность, ограничения, temporal semantics и units;
+- текстовая близость, одинаковые названия и поверхностное сходство не достаточны для concept match;
+- каждый ConceptCandidate имеет positive, near-miss, negative, boundary и unknown examples с отдельным основанием;
+- unknown не трактуется как negative; subtype обязан соблюдать parent contracts;
+- понятия могут образовывать граф с множественным наследованием; циклы и конфликтующие ограничения выявляются явно;
+- concept utility, structural preservation, predictive transfer, complexity, information loss и evidence quality оцениваются раздельно;
+- baseline, independent target domains, holdout и prospective cases задаются до раскрытия результата;
+- причинный перенос требует causal assumptions/intervention semantics и принадлежит владельцу AL-123;
+- неидентифицируемые mappings сохраняются как MAPPING_NOT_IDENTIFIABLE;
+- admission выполняет отдельный knowledge governance; версии и прежние контрпримеры не удаляются;
+- AL-26 предоставляет события; AL-71/Conceptual Hierarchy хранит допущенные понятия; AL-131 синтезирует локальные гипотезы; AL-132 проверяет абстракции/перенос; AL-68 сохраняет экспериментальный цикл;
+- EXP-132-01–20 запланированы, не выполнены; runtime implementation и независимые междоменные проверки не заявляются;
+- AL-132 не доказывает сознание, субъектность, понимание или достижение AGI.
+
+**Научные основания, ограничения и протокол:** [25_AL132_CONCEPT_ABSTRACTION_AND_STRUCTURAL_TRANSFER.md](../experiments/25_AL132_CONCEPT_ABSTRACTION_AND_STRUCTURAL_TRANSFER.md).
+
+**Зрелость:** L1 specification; 98 процедурных этапов, 32 инварианта, 20 запланированных экспериментов. Runtime-компоненты предложены, но не реализованы/не проверены.
