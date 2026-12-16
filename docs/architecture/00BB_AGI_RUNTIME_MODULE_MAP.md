@@ -610,3 +610,35 @@ All recipes 97–100 remain L1; EXP-97–100 are planned, not executed. Runtime 
 - Process Trace не доказывает истинность вывода, субъективное переживание или сознание.
 
 **Статус:** спецификация L1; EXP-111-01–22 запланированы и не выполнены; runtime-реализация и независимая валидация не заявляются.
+
+
+---
+
+## 28. Runtime: самомодель системы и реестр возможностей (112)
+
+**SelfModelCapabilityRegistry** строит версионируемое описание конкретного System Instance: компонентный граф, Capability Claims, evidence, области применимости, Resource Envelope, Authority Envelope, неизвестные и устаревшие зависимости. Он предоставляет другим модулям фактические границы доступных операций, но не исполняет предметные действия и не выдаёт себе полномочия.
+
+**Поток:**
+
+`System Instance → Inventory Probes → Component/Dependency Graph → Atomic Capability Claims → Contract & Evidence Audit → Capability Envelope → Resource/Authority Boundary → Self-Model Snapshot → Task Requirement Matching → Predicted Self-State → Execution (111) → Outcome Comparison → Claim Revision → Revalidation → Publish/Invalidate`.
+
+**Входные контракты:** 20 — базовая самомодель; 63 — confidence/calibration; 64 — переносимое исполнение; 69 — идентичность/continuity reference; 72 — кандидаты алгоритмов; 76/80/84 — repair, completion и generalization gates; 79/109 — ресурсы и квоты; 81/82 — эпизоды ошибок и уроки; 100 — handoff/abstention; 103 — конфликт свидетельств; 108 — внешняя модель мира; 110 — versioned workspace; 111 — process traces и self-audit.
+
+**Обязательные записи:** System Instance; Self-Model Snapshot; Component Record; Dependency Graph; Capability Claim; Evidence Record; Capability Envelope; Competence Boundary; Resource Envelope; Authority Envelope; Predicted Self-State; Unknown/Unavailable/Degraded Register; Revalidation Record; Self-Model Audit Report.
+
+**Контракты:**
+- модель относится к конкретному экземпляру, версии и конфигурации;
+- заявленная, реализованная, доступная, проверенная и калиброванная функция — разные статусы;
+- каждое capability claim атомарно, имеет входной/средовой envelope, зависимости, метрики, контрсвидетельства и дату проверки;
+- отсутствие evidence не доказывает отсутствия способности; отсутствие устройства/разрешения/ресурса отражается отдельно;
+- техническая способность не означает полномочие на действие;
+- наличие API не доказывает физическую доступность устройства или подтверждённое исполнение;
+- композиция способностей ограничена самым слабым критическим звеном;
+- самоотчёт не заменяет тест/feedback; единичный тест не доказывает общую компетенцию;
+- изменение кода, конфигурации, оборудования, зависимости или среды инвалидирует затронутые claims;
+- повышение статуса проходит заданные тесты, отрицательные случаи и при необходимости независимую проверку;
+- старые snapshots и прогнозы неизменяемы; исправления добавляются новой версией;
+- authority/safety policy и необратимые действия требуют отдельного governance;
+- самомодель не является доказательством субъективного самосознания.
+
+**Статус:** спецификация L1; EXP-112-01–22 запланированы и не выполнены; runtime-реализация и независимая валидация не заявляются.
