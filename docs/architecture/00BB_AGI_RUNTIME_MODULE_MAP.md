@@ -549,3 +549,33 @@ All recipes 97–100 remain L1; EXP-97–100 are planned, not executed. Runtime 
 - AL-109 не создаёт вторую Cognitive Identity и не объявляется механизмом субъективного сознания.
 
 **Статус:** спецификация L1; EXP-109-01–20 не выполнены; runtime-реализация и независимая валидация не заявляются.
+
+
+---
+
+## 26. Runtime: глобальная координация когнитивных процессов и параллельный Workspace (110)
+
+**GlobalCognitiveCoordinator** управляет Task Contracts, неизменяемыми Workspace Snapshots, локальными Proposals, причинным контекстом сообщений, конфликтными наборами и транзакционным commit. Локальные процессы не записывают напрямую в authoritative Workspace.
+
+**Поток:**
+
+`Goal + Workspace Snapshot → Task Contracts → Dependency Graph → Resource Grant (109) → Parallel Local Execution → Provenance/Causal Message Bus → Snapshot Freshness Check → Conflict Detection → Conflict Set & Arbitration (103/24) → Proposal Validation → Transactional Commit → Invalidation Broadcast → Global Consistency Audit → Checkpoint/Recovery → Cycle Report`.
+
+**Входные контракты:** 12 — ограниченный Workspace и Broadcast; 13/15 — маршрутизация и когнитивный такт; 16/109 — внимание и вычислительные квоты; 24/103 — содержательные конфликты; 56 — неопределённость; 64/79 — переносимость и ограничения ресурсов; 85–88/92 — проверка и ревизия моделей; 100 — human handoff/abstention; 106 — причинно-временной порядок; 107/108 — непрерывность ситуации и модель мира.
+
+**Обязательные записи:** Task Contract; Workspace Snapshot; Claim; Proposal; Dependency Edge; Causal Event ID/Context; Conflict Set; read-set/write-set; Commit Record; Arbitration Record; idempotency key; Recovery Checkpoint; invalidation event.
+
+**Контракты:**
+- локальный результат не является глобально принятым до явного commit/broadcast;
+- authoritative Workspace изменяет только Commit Coordinator;
+- каждый процесс привязан к snapshot version и Task Contract;
+- причинный порядок берётся из causal context, а независимые сообщения могут оставаться concurrent;
+- stale proposals, lost updates, duplicate delivery и partial commits обнаруживаются и обрабатываются явно;
+- конфликтующие claims не усредняются и не разрешаются голосованием без свидетельств;
+- отсутствие ответа не считается согласием;
+- provenance, uncertainty, альтернативы и незавершённые ветви сохраняются;
+- resource allocation выполняется AL-109, hard limits и safety gates остаются вне обхода;
+- восстановление после сбоя проверяет версии, идемпотентность и открытые конфликты;
+- глобальная согласованность не объявляется доказательством истинности или субъективного сознания.
+
+**Статус:** спецификация L1; EXP-110-01–22 не выполнены; runtime-реализация и независимая валидация не заявляются.
