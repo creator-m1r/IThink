@@ -58,7 +58,9 @@ enum LineageNodeKind: string
 
     public static function fromAl030Type(string $type): ?self
     {
-        $normalized = strtolower(trim($type));
+        $trimmed = trim($type);
+        $snake = preg_replace('/(?<!^)[A-Z]/', '_$0', $trimmed) ?? $trimmed;
+        $normalized = strtolower(str_replace('-', '_', $snake));
         return self::tryFrom($normalized);
     }
 }
