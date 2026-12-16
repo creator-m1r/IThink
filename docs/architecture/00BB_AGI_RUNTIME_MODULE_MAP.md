@@ -708,3 +708,38 @@ All recipes 97–100 remain L1; EXP-97–100 are planned, not executed. Runtime 
 - непрерывность записи не объявляется субъективным переживанием непрерывности или доказательством сознания.
 
 **Статус:** спецификация L1; EXP-114-01–26 запланированы и не выполнены; runtime-реализация и независимая валидация не заявляются.
+
+
+---
+
+## 31. Runtime: оркестрация временных сценариев и ветвей будущего (115)
+
+**TemporalScenarioPortfolioManager** управляет портфелем сценарных ветвей и их жизненным циклом. Модуль не строит базовое состояние мира, не заменяет симулятор и не объявляет сценарии фактами. Он связывает baseline, branch points, сценарные допущения, версии моделей, бюджеты, checkpoints и последующую оценку фактических исходов.
+
+**Поток:**
+
+`World State Snapshot + TM/OM (108) + Forecast Commitment (85) → Forecast Episode → Scenario Questions → Scenario Contracts → Branch Points/Common Prefix → Branch Graph → Identification Gate (87) → Uncertainty & Validity Audit → Compute Budget (109) → Simulation Dispatch (66) → Trajectory/Constraint Review → Forecast Commitment & Outcome Monitoring → Scenario Deviation vs Model Error (86) → Portfolio Revision/Governed Model Admission (88) → Audit → 108/85/86/87/88/114`.
+
+**Входные контракты:** 37 — causal intervention hypotheses; 56 — uncertainty propagation; 63/64 — execution/transfer constraints; 66 — scenario generation and simulation; 68 — experiment loop; 79/109 — compute budgets and attention allocation; 81/85 — forecast registration and horizon calibration; 84 — generalization boundary; 86 — prediction-error diagnosis; 87 — counterfactual identification gates; 88 — governed causal-model revision; 91–93 — experiment, reliability and applicability; 103–107 — contradictions, observability, reachability, time and situation continuity; 108 — World State/TM/OM/Forecast Ledger; 111 — process trace; 114 — future intention, trigger and review timing.
+
+**Обязательные записи:** Forecast Episode; Baseline Snapshot Reference; Scenario Portfolio; Scenario Contract; Branch Record; Branch Point; Common Prefix Reference; Branch Dependency Graph; Assumption Register; Uncertainty Ledger; Model/Simulator Manifest; Compute Budget Allocation; Pruning/Checkpoint/Resume Record; Simulation Result; Forecast Commitment; Observation Match; Scenario Deviation; Model Error Handoff; Portfolio Audit; Version Lineage.
+
+**Контракты:**
+- сценарии и симуляции остаются отдельными от фактической эпизодической памяти;
+- AL-108 остаётся источником версионируемого состояния мира, TM и OM;
+- AL-66 остаётся источником сценарной генерации/симуляции;
+- AL-87 проверяет идентифицируемость counterfactual estimand; при неидентифицируемости точный альтернативный исход не утверждается;
+- каждый branch фиксирует baseline, branch point, common prefix, assumptions, horizon и версии моделей;
+- последующая фактическая информация не выдаётся за информацию, доступную на branch point;
+- общие префиксы объединяются только при совместимости условий, времени, версий и неопределённости;
+- вероятности и интервалы сохраняют семантику и метод калибровки; неподтверждённая численная точность не создаётся;
+- scenario deviation отделяется от model error;
+- pruning сохраняет branch record, provenance, причину и восстановительный checkpoint;
+- compute budget не исключает обязательные риск-сценарии без аудируемого основания;
+- simulated events не попадают в REAL_EPISODE;
+- forecast commitment фиксируется до наступления проверяемого исхода;
+- ветви не выдают полномочия на действия и не заменяют AL-100;
+- ревизия причинной модели проходит governance AL-88;
+- MATCHED ограничен заданными условиями, горизонтом и scope и не означает универсальную истинность сценария.
+
+**Статус:** спецификация L1; EXP-115-01–22 запланированы и не выполнены; runtime-реализация и независимая валидация не заявляются.
