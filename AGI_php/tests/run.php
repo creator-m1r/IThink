@@ -431,6 +431,28 @@ check('known dependency components grouped', count($parts['components']) === 2 &
 $fp1 = $graph->fingerprint('artifact:composite-ab');
 $fp2 = $graph->fingerprint('artifact:composite-ab');
 check('lineage fingerprint deterministic', is_string($fp1) && $fp1 === $fp2);
+$sameTarget = $graph->compareTargets('artifact:branch-a', 'artifact:branch-a');
+check('same target is explicitly identified, not reported as unrelated', $sameTarget['status'] === 'IDENTICAL_TARGET' && $sameTarget['commonAncestors'] === ['artifact:branch-a'], json_encode($sameTarget));
+
+$topologyNodes = [
+    ['id' => 's', 'kind' => 'source', 'version' => '1', 'lineageComplete' => true],
+    ['id' => 'a', 'kind' => 'artifact', 'version' => '1', 'lineageComplete' => true],
+    ['id' => 'b', 'kind' => 'artifact', 'version' => '1', 'lineageComplete' => true],
+    ['id' => 't', 'kind' => 'artifact', 'version' => '1', 'lineageComplete' => true],
+];
+$topologyA = new LineageGraph($topologyNodes, [
+    ['from' => 's', 'to' => 'a'], ['from' => 's', 'to' => 'b'],
+    ['from' => 'a', 'to' => 't'], ['from' => 'b', 'to' => 't'],
+]);
+$topologyB = new LineageGraph($topologyNodes, [
+    ['from' => 's', 'to' => 'a'], ['from' => 'a', 'to' => 'b'], ['from' => 'b', 'to' => 't'],
+]);
+check('lineage fingerprint distinguishes different derivation topology with identical ancestor sets', $topologyA->fingerprint('t') !== $topologyB->fingerprint('t'));
+$reorderedGraph = new LineageGraph(array_reverse($topologyNodes), [
+    ['from' => 'b', 'to' => 't'], ['from' => 'a', 'to' => 't'],
+    ['from' => 's', 'to' => 'b'], ['from' => 's', 'to' => 'a'],
+]);
+check('canonical graph hash is invariant to node and edge insertion order', $topologyA->graphHash() === $reorderedGraph->graphHash());
 $snapshot = $graph->toArray();
 $restoredGraph = new LineageGraph($snapshot['nodes'], $snapshot['edges']);
 check('canonical lineage snapshot is stable across round-trip', $snapshot['schemaVersion'] === 1 && $graph->graphHash() === $restoredGraph->graphHash());
