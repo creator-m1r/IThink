@@ -7,7 +7,7 @@
 
 [15 Cycle](15_UNIFIED_COGNITIVE_CYCLE.md) · [00BB Runtime](../architecture/00BB_AGI_RUNTIME_MODULE_MAP.md) · [00BA Theory](../architecture/00BA_FUNCTIONAL_UNIFIED_BRAIN_ALGORITHMS.md)
 
-## Рецепты единого мозга (07–115)
+## Рецепты единого мозга (07–116)
 
 | # | Файл | Зерно |
 |---|------|-------|
@@ -111,6 +111,7 @@
 | 113 | [Иерархическая атрибуция авторства и сопоставление результата с целью](113_HIERARCHICAL_AGENCY_AND_GOAL_FEEDBACK_ATTRIBUTION.md) | Hierarchical agency / goal-feedback vs prediction / causal contribution / control envelope |
 | 114 | [Сохранение намерений, проспективная память и управление деятельностью во времени](114_PERSISTENT_INTENTION_AND_TEMPORAL_ACTIVITY_CONTROL.md) | Prospective memory / intention retention / event-time triggers / task switching / resumption / cancellation |
 | 115 | [Оркестрация временных сценариев, управление ветвями будущего и проверка предсказаний](115_TEMPORAL_SCENARIO_BRANCH_ORCHESTRATION_AND_FUTURE_EVALUATION.md) | Scenario portfolio / branch points / future trajectories / pruning / horizon evaluation / calibration |
+| 116 | [Обнаружение новизны, исследование неизвестных явлений и управляемое расширение модели мира](116_NOVELTY_DISCOVERY_AND_MODEL_EXTENSION_GOVERNANCE.md) | Novelty detection / sensor artifact isolation / distribution and concept drift / unknown category / hypothesis testing / governed model extension |
 
 ## Базовый контур
 
