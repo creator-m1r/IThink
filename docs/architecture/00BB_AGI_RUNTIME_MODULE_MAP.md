@@ -2116,7 +2116,7 @@ All recipes 97–100 remain L1; EXP-97–100 are planned, not executed. Runtime 
 
 **Научная основа и полный протокол:** [43_AL150_COUNTERFACTUAL_SIMULATION_MENTAL_EXPERIMENTS_AND_VERIFIED_PREDICTION.md](../experiments/43_AL150_COUNTERFACTUAL_SIMULATION_MENTAL_EXPERIMENTS_AND_VERIFIED_PREDICTION.md).
 
-**Зрелость:** L1 specification; 260 процедурных шагов, 80 инвариантов, 50 запланированных экспериментов.
+**Зрелость:** L1 specification; 260 процедурных шагов, 87 инвариантов, 50 запланированных экспериментов.
 
 
 ---
