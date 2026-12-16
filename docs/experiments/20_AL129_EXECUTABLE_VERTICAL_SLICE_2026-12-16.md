@@ -93,7 +93,8 @@ F-m\frac{\Delta v}{\Delta t}=bv
 - GCC 14.2.0;
 - CMake 3.31.6;
 - C++20;
-- Release configuration;
+- GCC 14.2.0 Release configuration;
+- Clang 17.0.0 direct compilation with AddressSanitizer and UndefinedBehaviorSanitizer;
 - CTest.
 
 Команды из корня репозитория:
@@ -104,7 +105,7 @@ cmake --build build/ithink-cpp --parallel
 ctest --test-dir build/ithink-cpp --output-on-failure
 ```
 
-Локальный прогон полной CMake-структуры (runtime target + AL-129 fixture) завершился успешно: конфигурация, компиляция двух targets и CTest — PASS. Сам CTest обнаружил один зарегистрированный integration test, который внутри запускает девять детерминированных проверок.
+Локальный прогон полной CMake-структуры (runtime target + AL-129 fixture) завершился успешно: конфигурация, компиляция двух targets и CTest — PASS. Сам CTest обнаружил один зарегистрированный integration test, который внутри запускает девять детерминированных проверок. Дополнительно fixture напрямую скомпилирована Clang 17.0.0 с AddressSanitizer и UndefinedBehaviorSanitizer; запуск прошёл без диагностик sanitizer, 9/9 проверок PASS.
 
 Ожидаемый и фактически полученный вывод fixture:
 
@@ -190,7 +191,7 @@ Vertical slice: PASS
 ## 11. Следующие эксперименты
 
 - **EXP-129-VS-01:** независимое повторение сборки и CTest на GitHub Actions.
-- **EXP-129-VS-02:** повторная сборка Clang и GCC с одинаковыми expected outputs.
+- **EXP-129-VS-02:** [выполнено частично] Clang 17.0.0 + AddressSanitizer/UndefinedBehaviorSanitizer и GCC 14.2.0 прошли fixture; сравнение полного набора платформенных expected outputs ещё не выполнено.
 - **EXP-129-VS-03:** шум наблюдений и оценка uncertainty; кандидат не должен выдавать ложную точность.
 - **EXP-129-VS-04:** близкие, но разные ID одного исходного эпизода; проверка provenance-level leakage.
 - **EXP-129-VS-05:** временное разделение train/holdout для последовательных измерений.
