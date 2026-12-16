@@ -7,7 +7,7 @@
 
 [15 Cycle](15_UNIFIED_COGNITIVE_CYCLE.md) · [00BB Runtime](../architecture/00BB_AGI_RUNTIME_MODULE_MAP.md) · [00BA Theory](../architecture/00BA_FUNCTIONAL_UNIFIED_BRAIN_ALGORITHMS.md)
 
-## Рецепты единого мозга (07–120)
+## Рецепты единого мозга (07–121)
 
 | # | Файл | Зерно |
 |---|------|-------|
@@ -116,6 +116,7 @@
 | 118 | [Типизированные сети отношений, вывод с сохранением ограничений и согласованность знаний](118_TYPED_RELATION_NETWORKS_CONSTRAINT_PRESERVING_INFERENCE_AND_KNOWLEDGE_CONSISTENCY.md) | Typed relation graph / predicate semantics / proof-trace inference / contradiction localization / provenance / causal guardrails |
 | 119 | [Индуктивное обнаружение правил, контрпримерно-управляемая проверка и управляемый допуск закономерностей](119_INDUCTIVE_RULE_DISCOVERY_COUNTEREXAMPLE_GUIDED_VALIDATION_AND_GOVERNED_ADMISSION.md) | Inductive logic programming / declarative bias / counterexample-guided refinement / MDL / holdout / rule governance |
 | 120 | [Метаобобщение: обнаружение метаправил, обучение операторам преобразования знаний и проверка переноса](120_META_RULE_DISCOVERY_METAPROGRAM_INDUCTION_AND_PROJECTABILITY_VALIDATION.md) | Metaprogram search / meta-induction / projectability / typed meta-operators / transfer validation |
+| 121 | [Изобретение новых представлений и проверка смены схемы](121_NEW_REPRESENTATION_DISCOVERY_AND_VALIDATION.md) | Representation discovery / schema revision / transfer |
 
 ## Базовый контур
 
