@@ -92,7 +92,7 @@ The PHP test step in GitHub Actions run **1277** completed successfully after th
 
 The earlier full-suite attempt exposed an existing AL-131 constructor argument mismatch. The call in `DiscrepancyHypothesisSynthesis::generateCandidate()` supplied a string where `counterexample_set` requires an array. The missing empty array argument was added, after which the PHP suite passed in run 1275. The corrected test and source-identity changes were subsequently exercised by run 1277.
 
-The 11 new checks are synthetic deterministic regression fixtures. They are **not** the 30 scenarios of EXP-75 and do not constitute scientific or empirical validation.
+The 14 new checks are synthetic deterministic regression fixtures. They are **not** the 30 scenarios of EXP-75 and do not constitute scientific or empirical validation.
 
 ## 6. Explicitly not implemented
 
