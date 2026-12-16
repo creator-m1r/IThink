@@ -55,7 +55,24 @@
 
 Это адаптер нормализованного представления, а не реализация полного AL-030 ProvenanceBundle parser/validator.
 
-### 2.3. `AGI_php/src/Provenance.php`
+### 2.3. `AGI_php/src/Al030EnvelopeProjectionNormalizer.php`
+
+Добавлен строгий нормализатор AL-030 interoperability DTO v2 → внутренний graph projection DTO v1:
+
+- принимает поля ProvenanceEnvelope по именам AL-030: envelope/schema version, producer identity/role, claim/evidence/source references, lineage edges, transformation references, input/output digests, causal context, timestamps, signature reference, authorization scope, privacy labels, retention class, trust snapshot и completeness manifest;
+- явно требует `projection_schema_version = 2` и все поля DTO, в том числе nullable-поля; отсутствие не трактуется как пустое значение или `null`;
+- для claim refs требует явный `kind` `Claim` или `ClaimVersion`; для evidence/source/transformation refs тип фиксирован соответствующей группой;
+- каждый reference требует устойчивый `id` и boolean `lineage_complete`; версия сохраняется отдельно;
+- внутренний ID узла включает typed kind, external ID и version, поэтому две версии одного источника остаются разными узлами;
+- lineage edges содержат typed `from`/`to` references и исходное имя отношения; нормализатор не переворачивает направление рёбер;
+- endpoint, отсутствующий в reference lists, сохраняется как `opaque_external` incomplete node;
+- digest records, causal context, timestamps, signature/auth scope, privacy/retention labels, trust snapshot и completeness manifest сохраняются в `sourceEnvelopeMetadata`, но не интерпретируются как проверенные;
+- неизвестные поля верхнего уровня и reference records отклоняются, требуя новой версии DTO вместо молчаливой потери данных;
+- completeness manifest требует `lineage_complete` и список gaps; contradictory complete+gaps отклоняется, неполнота без конкретного gap фиксируется отдельно.
+
+Нормализатор не является raw ProvenanceEnvelope parser: canonical parsing, schema validation, signature verification, producer authorization, trust evaluation и access/retention policy остаются за AL-030.
+
+### 2.4. `AGI_php/src/Provenance.php`
 
 Расширен существующий AL-75 `ProvenanceLedger`:
 
@@ -73,9 +90,9 @@
 - обычное текстовое поле `source` не трактуется как гарантированно уникальный dataset ID и не используется для автоматического объединения источников;
 - отсутствующий source identity или пустая provenance link не повышаются до подтверждённой полноты.
 
-### 2.4. `AGI_php/tests/run.php`
+### 2.5. `AGI_php/tests/run.php`
 
-Добавлены 35 регрессионных проверок:
+Добавлены 47 регрессионных проверок:
 
 1. неполные provenance links дают `LINEAGE_INCOMPLETE`;
 2. multi-parent composition сохраняет все корневые источники;
@@ -111,7 +128,19 @@
 32. отсутствующий endpoint сохраняется как opaque incomplete node;
 33. неподдерживаемая версия projection schema отклоняется;
 34. неизвестный внешний node kind сохраняется как opaque incomplete node;
-35. циклическая AL-030 provenance projection отклоняется.
+35. циклическая AL-030 provenance projection отклоняется;
+36. AL-030 projection DTO v2 нормализует canonical envelope field groups в complete graph;
+37. schema, causal, digest, signature и policy metadata сохраняются без их оценки;
+38. версии одного source identity остаются разными immutable nodes;
+39. неизвестное отношение после DTO-нормализации остаётся unresolved gap;
+40. отсутствующий в reference lists endpoint сохраняется как opaque incomplete node;
+41. отсутствующее поле envelope отклоняется, а не трактуется как null;
+42. неподдерживаемая версия DTO отклоняется;
+43. неизвестное top-level поле отклоняется во избежание потери данных;
+44. повторная typed source reference отклоняется;
+45. gaps completeness manifest сохраняются и переводят projection в partial;
+46. противоречивый completeness manifest отклоняется;
+47. неизвестные поля reference record отклоняются.
 
 ## 3. Изменения CI
 
@@ -155,6 +184,15 @@
 - CLI and Composer autoload integration: `610dc31ef47f44e4230be2b8e0ef75b10b340a02`, `22c3f523083cfa32a95e49ed2eabd821d63163ee`.
 - Composer autoload CI validation: `fbe2e5681a3eb6daf236dc02e904390dad6516df`.
 - AL-030 projection contract and runtime maturity documentation: `87bec92449d159ebf233a4799e78c9d9c268bd4c`, `f4990fcac44ababcf21fedd0e6fc396cd17d90ab`.
+- Strict AL-030 envelope projection DTO normalizer: `4f8c051eb334b7bb96a0605aedcfa0b0a7a39460`.
+- Completeness manifest preservation and validation: `236de8e78205186334409aafe31d5dcf1c721432`.
+- Strict typed-reference/edge validation: `3a16f422cce1128e27ab5a8185834cb05a7c89c8`.
+- Projection metadata and normalization-gap preservation: `3c59e06164c29c81d6358d40a278f34fcaad9444`.
+- Opaque external node-kind preservation: `e87e6b1432aa9c88f9d9359a4a91f9f4dce6c6a6`.
+- Twelve AL-030 DTO v2 regression fixtures: `4a0e8665c111a7d2f8f5ca1a6538c218cdf8eff7`, `ca34777bb0ea2cb43177c56068b9e213a6c15592`.
+- Architecture DTO v2 contract: `457364156d5a4feca247e4449db1fdf301ed4f4d`.
+- README DTO v2 registration and 156-check count: `2180af5347f4e8607e2bf43f386ddee8a5f91fee`.
+- Composer/CLI/CI autoload integration for the normalizer is included in the current validation run.
 
 ## 5. Runtime verification status
 
@@ -162,7 +200,7 @@ Run 1303 completed successfully for the previous 22-fixture suite. Run 1308 expo
 
 The earlier full-suite attempt exposed an existing AL-131 constructor argument mismatch. The call in `DiscrepancyHypothesisSynthesis::generateCandidate()` supplied a string where `counterexample_set` requires an array. The missing empty array argument was added, after which the PHP suite passed in run 1275. The corrected test and source-identity changes were subsequently exercised by run 1277.
 
-The 35 new AL-195-A41 checks are synthetic deterministic regression fixtures. The 29-check subset completed in run 1321; all 35 completed successfully in run 1328. The full PHP suite now contains 144 checks. These are software regression results, not execution of EXP-75, and they do not constitute scientific or empirical validation.
+The 47 AL-195-A41 checks are synthetic deterministic regression fixtures. The previous 35-check subset completed successfully in run 1328. The expanded 47-check subset and 156-check full PHP suite are awaiting the workflow triggered by the DTO v2 normalizer commits. These are software regression tests, not execution of EXP-75, and do not constitute scientific or empirical validation.
 
 ## 6. Explicitly not implemented
 
@@ -185,15 +223,14 @@ No automatic admission into persistent knowledge, no automatic self-modification
 
 ## 7. Next implementation sequence
 
-1. Introduce typed provenance reference categories rather than treating free-text links as equivalent identities.
-2. Add explicit evidence nodes for datasets, experiments, instruments, calibration records, preprocessing pipelines, models, theories and publications.
-3. Add source-version and dataset-overlap contracts.
-4. Add lineage completeness reports with unresolved edge reasons.
-5. Add incremental SQL-backed graph storage and bounded traversal.
-6. Build oracle-backed synthetic benchmark families from EXP-75.
-7. Implement locked holdout and circular-support checks.
-8. Add cross-domain mapping handoff and scoped assessment.
-9. Execute EXP-75 only after its test protocol and locked split are fixed.
+1. Bind the projection DTO normalizer to the canonical AL-030 ProvenanceEnvelope parser/validator and verify the mapping against its concrete serialized schema.
+2. Add source-version, dataset-overlap and derivation-rule version contracts.
+3. Add lineage completeness reports with unresolved-edge reasons and provenance-gap locations.
+4. Add incremental SQL-backed graph storage, immutable snapshots, indexed common-ancestor lookup and bounded traversal.
+5. Build oracle-backed synthetic benchmark families from EXP-75.
+6. Implement locked holdout and circular-support checks.
+7. Add cross-domain mapping handoff and scoped assessment.
+8. Execute EXP-75 only after its test protocol and locked split are fixed.
 
 ## 8. Conclusion
 
