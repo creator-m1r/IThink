@@ -477,6 +477,12 @@ $identifiedChecksumArtifact = new Artifact('legacy-checksum', 'measured', conten
 check('legacy artifact checksum remains byte-compatible without sourceIdentity', $legacyChecksumArtifact->checksum === hash('sha256', 'legacy-checksum|payload'));
 check('explicit source identity participates in artifact checksum', $identifiedChecksumArtifact->checksum !== $legacyChecksumArtifact->checksum);
 try {
+    new Artifact('blank-source-identity', 'measured', sourceIdentity: '   ');
+    check('blank source identity rejected (G75-E12)', false, 'no exception');
+} catch (InvalidArgumentException $e) {
+    check('blank source identity rejected (G75-E12)', str_contains($e->getMessage(), 'G75-E12'), $e->getMessage());
+}
+try {
     $lineage->addTransformation(new TransformationRecord(
         transformId: 'derive-a', version: '2', inputs: ['root-a'], outputs: ['branch-a-v2'], type: 'infer',
         provenanceLinks: ['record-new'], executorVersion: '1.0',
