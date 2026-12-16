@@ -324,3 +324,29 @@ Mitchell (2021), *Abstraction and analogy-making in artificial intelligence*, DO
 - Предлагаемые AL-132-19 и AL-132-20 пока являются архитектурными предложениями, а не существующими процедурами.
 
 **Критерий честности:** наличие научного источника и подробного алгоритмического описания не доказывает, что IThink реализует соответствующую когнитивную способность. Для этого нужны reference implementation, независимые тесты, holdout-проверка, воспроизводимые результаты и аудит вычислительной стоимости.
+
+
+---
+
+## 9. Последующее архитектурное изменение (обновлено 2026-12-16)
+
+После завершения аудита предложенные узкие механизмы были добавлены в архитектурный документ AL-132 отдельным приложением, не создавая новый AL-237:
+
+- `AL-132-19 Progressive Alignment Scheduling and Relational Abstraction Stabilization`;
+- `AL-132-20 Context-Conditional Rule Gating and Error-Predictive Modulation`.
+
+Обновлённый документ:
+`docs/architecture/00AR-04_AL-AR04-132_CONCEPT_FORMATION_CATEGORY_DISCOVERY_AND_CONCEPTUAL_MODEL_EXPANSION.md`
+
+Новый blob SHA: `05c9c66cbc5c0bd6f6540c8ea02e71c01dd06b11`.
+
+План проверки:
+`docs/experiments/66_AL132_PROGRESSIVE_ALIGNMENT_AND_CONTEXT_RULE_GATING_VALIDATION_PLAN.md`
+
+Blob SHA плана: `605f77e16fbcfd929ea6efec891a61157ba02522`.
+
+План содержит 39 сценариев EXP-132-19, EXP-132-20 и совместных проверок. Он задаёт baseline arms, fixture generation, независимые oracle requirements, holdout protection, метрики, ресурсные ограничения и критерии принятия. Это проект экспериментальной программы, а не отчёт о выполненных экспериментах.
+
+**Обновлённый статус:** AL-132-19 и AL-132-20 теперь включены в спецификацию как L1-процедуры; reference implementation и испытания не заявлены. AL-132 был изменён после создания настоящего отчёта. AL-133 не изменялся. AL-237 по-прежнему не создавался.
+
+Workflow run для commit добавления плана на момент последней проверки не был возвращён GitHub; CI-статус новых изменений не подтверждён. Нельзя считать их прошедшими CI до получения фактического результата.
