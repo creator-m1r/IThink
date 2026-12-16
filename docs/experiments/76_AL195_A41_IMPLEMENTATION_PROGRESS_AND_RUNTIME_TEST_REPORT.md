@@ -123,7 +123,7 @@
 
 ## 5. Runtime verification status
 
-Run 1303 completed successfully for the previous 22-fixture suite. Run 1308 exposed a test-harness issue: the new AL-030 enum checks were missing explicit imports in tests/run.php, so PHP stopped before executing the AL-195-A41 block. The imports were added in commit dcae8f501054aac5bcc7ec6f5194a3fba8d2d308. Run **1316** is the verification target for the corrected 29-fixture suite, including shared-data dependency association handling.
+Run 1303 completed successfully for the previous 22-fixture suite. Run 1308 exposed a test-harness issue: the new AL-030 enum checks were missing explicit imports in tests/run.php. Fully qualified enum names were applied in commit 711140ad507deaaffdae22fbbb3b37ce4bac5b54. Run 1316 then exposed a graph validation defect: Kahn's cycle detector initialized indegree from all incoming edges even though traversal excluded non-provenance associations; a reciprocal citation pair was therefore incorrectly rejected as a provenance cycle. The indegree calculation was corrected to count only provenance/dependency edges in commit 500002c8b3c22b7a66d36234c697822c2fc26d98. Run **1317** is the verification target for the corrected 29-fixture suite, including shared-data dependency association handling.
 
 The earlier full-suite attempt exposed an existing AL-131 constructor argument mismatch. The call in `DiscrepancyHypothesisSynthesis::generateCandidate()` supplied a string where `counterexample_set` requires an array. The missing empty array argument was added, after which the PHP suite passed in run 1275. The corrected test and source-identity changes were subsequently exercised by run 1277.
 
