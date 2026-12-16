@@ -819,3 +819,550 @@ Formal Concept Analysis (FCA), развитый Ganter и Wille, формали�
 **Статус:** L1 — подробная архитектурная спецификация.  
 **Не заявляется:** реализованный алгоритм, прохождение CI, измеренная производительность, формальная верификация или независимая предметная валидация.  
 **Обязательное правило:** новое понятие является кандидатом до проверки и governance approval; ни один алгоритм формирования понятий не изменяет активное ядро автоматически.
+
+
+---
+
+# Addendum 1 — Progressive alignment and context-conditional rule control
+
+**Amendment date:** 2026-12-16  
+**Amendment status:** L1 — proposed architecture extension, not implemented.  
+**Parent specification:** AL-AR04-132 v1.0.  
+**New procedures:** AL-132-19 and AL-132-20.  
+**Normative rule:** `ITHINK_NO_SIMPLIFICATION = TRUE`.
+
+This addendum extends the concept-formation owner AL-132. It does not create a new top-level algorithm family and does not change the responsibility of AL-133 for algorithm-level meta-abstraction and algorithm-family synthesis.
+
+## A1. Scientific and architectural motivation
+
+### A1.1 Progressive alignment
+
+Gentner and Hoyos (2017), *Analogy and Abstraction*, DOI: https://doi.org/10.1111/tops.12278, review evidence that close, alignable comparisons can establish a concrete relational abstraction that subsequently supports alignment with less similar examples. The implication is not that all learning must proceed from easy to difficult, but that maximum surface diversity at the beginning can prevent structural alignment when the learner has not yet stabilized a usable relational representation.
+
+AL-132 therefore needs an explicit procedure for choosing and ordering examples by structural alignability, while keeping surface similarity and relational correspondence as separate measurements.
+
+### A1.2 Category contrast, attention and contextual modulation
+
+Schlegelmilch, Wills and von Helversen (2022), *A cognitive category-learning model of rule abstraction, attention learning, and contextual modulation*, Psychological Review, DOI: https://doi.org/10.1037/rev0000321, present the CAL model, which combines similarity-based generalization, category contrast, attention learning, error-driven structuring and contextual modulation. In the model, context cues associated with systematic rule errors can modulate or inhibit rule application in those contexts.
+
+AL-132 already stores context constraints and contrastive examples. The extension makes the *learning and validation of context-dependent inhibition* an explicit controlled procedure rather than treating a context field as sufficient implementation of a context-sensitive mechanism.
+
+### A1.3 Relational versus object-feature comparison
+
+Gentner and Hoyos (2017), Goldwater and Schalk (2016), and Webb et al. (2024), *The relational bottleneck as an inductive bias for efficient abstraction*, DOI: https://doi.org/10.1016/j.tics.2024.04.001, motivate explicit comparison of relational structure and object attributes. They do not justify deleting object attributes: object correspondences can support alignment, especially when relational structure is weak. AL-132 must compare alternative alignment modes and retain the evidence for each.
+
+### A1.4 Evidence boundary
+
+These publications motivate hypotheses and test conditions. They do not prove that the proposed procedures reproduce human cognition, that one schedule is universally superior, or that IThink already implements these capabilities. All performance claims require independent experiments.
+
+## A2. New data contracts
+
+### A2.1 AlignmentEpisode
+
+A versioned record of one comparison attempt.
+
+Required fields:
+- `alignment_episode_id`;
+- `source_case_ids[]` and immutable source versions;
+- `task_contract_id` and target question;
+- `representation_versions[]`;
+- `object_correspondences[]`;
+- `relation_correspondences[]`;
+- `argument_role_correspondences[]`;
+- `unmatched_objects[]`;
+- `unmatched_relations[]`;
+- `type_conflicts[]`;
+- `context_conflicts[]`;
+- `structural_consistency_checks[]`;
+- `surface_similarity_profile`;
+- `relational_alignment_profile`;
+- `alignability_status`;
+- `uncertainty_profile`;
+- `resource_cost`;
+- `provenance_refs[]`;
+- `review_status`.
+
+Object correspondences and relation correspondences must be stored separately. A high object-feature match must not be interpreted as a high relational match.
+
+### A2.2 AlignmentSchedule
+
+A versioned ordered plan for presenting or processing comparisons.
+
+Required fields:
+- `schedule_id`, `schedule_version`;
+- `target_abstraction_request_id`;
+- `candidate_case_ids[]`;
+- `ordered_comparison_groups[]`;
+- `ordering_policy`;
+- `alignability_estimates[]`;
+- `surface_diversity_estimates[]`;
+- `relational_depth_estimates[]`;
+- `context_distance_estimates[]`;
+- `prerequisite_alignment_ids[]`;
+- `expansion_gate`;
+- `stop_conditions[]`;
+- `rollback_schedule_version`;
+- `locked_holdout_ids[]`;
+- `random_seed`, where randomness is used;
+- `resource_budget`;
+- `schedule_status`.
+
+The schedule must preserve rejected and deferred examples with reasons. Reordering examples must not erase the fact that a comparison was attempted and failed.
+
+### A2.3 ContextRuleRecord
+
+A candidate rule with context-sensitive application conditions.
+
+Required fields:
+- `rule_id`, `rule_version`;
+- `rule_expression`;
+- `rule_semantics`;
+- `positive_support_cases[]`;
+- `negative_support_cases[]`;
+- `known_counterexamples[]`;
+- `declared_scope`;
+- `context_features[]`;
+- `context_feature_provenance[]`;
+- `rule_application_conditions[]`;
+- `rule_suppression_conditions[]`;
+- `suppression_evidence[]`;
+- `false_suppression_cases[]`;
+- `false_application_cases[]`;
+- `drift_monitors[]`;
+- `alternative_rule_versions[]`;
+- `governance_status`.
+
+The rule expression and its application gate are separate versioned objects. A gate must not silently rewrite the rule's semantic content.
+
+### A2.4 ContextGateDecision
+
+Required fields:
+- `decision_id`;
+- `rule_id` and `rule_version`;
+- `context_snapshot_ref`;
+- `gate_version`;
+- `decision`: APPLY, SUPPRESS, DEFER, or UNKNOWN;
+- `matched_context_conditions[]`;
+- `unmatched_conditions[]`;
+- `supporting_evidence_refs[]`;
+- `contradicting_evidence_refs[]`;
+- `uncertainty`;
+- `fallback_action`;
+- `audit_trace_ref`.
+
+UNKNOWN must never be converted into APPLY or SUPPRESS by default when the action has material consequences. The caller must specify the safe fallback for its task.
+
+## A3. AL-132-19 — Progressive Alignment Scheduling and Relational Abstraction Stabilization
+
+### Purpose
+
+Construct and refine an ordered sequence of comparisons in which initially alignable examples can establish a concrete relational structure, after which the system tests whether that structure remains alignable across increasing surface and contextual differences.
+
+The procedure does not assume that a monotonic easy-to-hard curriculum is always optimal. It compares schedules, records failed alignments and permits branching when examples support incompatible structures.
+
+### Inputs
+
+1. A validated `AbstractionRequest`.
+2. Typed examples with immutable provenance.
+3. Existing concept and representation versions.
+4. Candidate object and relation graphs.
+5. Task-specific alignment requirements.
+6. Known type, dimensional, temporal and causal constraints.
+7. Available positive, near-miss, negative and boundary cases.
+8. Locked holdout cases that cannot be used for schedule tuning.
+9. Resource limits for pairwise comparison, graph matching and search.
+10. Optional prior alignment episodes, with their original contexts and versions.
+
+### Outputs
+
+1. One or more `AlignmentSchedule` candidates.
+2. `AlignmentEpisode[]` records for attempted comparisons.
+3. A set of provisional relational structures.
+4. Alignment failures and unresolved correspondences.
+5. A schedule comparison report.
+6. A proposed next comparison or an explicit stop decision.
+7. A transfer-test request for independent evaluation.
+8. A governance handoff; no automatic acceptance of the resulting concept.
+
+### Procedure AL-132-19-01 — Validate the comparison task
+
+1. Read the abstraction request and identify the intended inference, prediction, explanation or operation.
+2. Identify which relations are relevant to the task and which object attributes are potentially incidental.
+3. Verify that the examples are typed and that units, coordinate systems and time references are compatible or explicitly transformable.
+4. Separate observations, derived features, labels, assumptions and interpretations.
+5. Reject silent coercion between incompatible types.
+6. Preserve examples that cannot currently be compared; mark them DEFERRED with a reason.
+7. Verify that holdout examples were locked before schedule tuning.
+8. Return INVALID_TASK if the target question is too vague to define an alignment criterion.
+
+### Procedure AL-132-19-02 — Build candidate pairwise structural descriptions
+
+1. For each eligible example, construct a typed graph of entities, attributes, relations, argument roles, constraints and relevant transitions.
+2. Keep object nodes and relation nodes distinguishable.
+3. Preserve relation arity, argument order, directionality and role types.
+4. Preserve temporal and contextual scope.
+5. Record whether each graph element is observed, derived, inferred or assumed.
+6. Do not infer a causal edge from temporal succession or correlation alone.
+7. Retain the source location for every graph element.
+8. Emit a typed graph validation report.
+
+### Procedure AL-132-19-03 — Estimate structural alignability
+
+For each candidate pair or group:
+
+1. Generate possible object correspondences subject to type compatibility.
+2. Generate possible relation correspondences subject to relation type and arity.
+3. Check argument-role correspondence and relational connectivity.
+4. Check whether a local correspondence can be extended without violating global consistency.
+5. Count unmatched and conflicting structures without hiding them in an average score.
+6. Estimate relational depth and the number of mutually constraining relations.
+7. Estimate surface similarity separately.
+8. Estimate contextual compatibility separately.
+9. Record ambiguity and alternative alignments.
+10. Mark the comparison ALIGNABLE, PARTIALLY_ALIGNABLE, AMBIGUOUS, NON_ALIGNABLE or UNKNOWN.
+11. Preserve the full correspondence trace and resource cost.
+12. Do not treat a scalar similarity value as a proof of structural equivalence.
+
+### Procedure AL-132-19-04 — Select a conservative seed comparison
+
+1. Consider candidate comparisons with valid types and sufficient structural information.
+2. Prefer comparisons that meet the task's required relation types and have a coherent mapping.
+3. Among comparable candidates, identify examples with enough shared structure to establish a concrete alignment.
+4. Avoid selecting examples solely because they have the highest surface similarity.
+5. Avoid selecting examples solely because they maximize surface diversity.
+6. Compare at least one alternative seed when the resource budget permits.
+7. Record why each seed was selected or rejected.
+8. If no seed has adequate structural support, return INSUFFICIENT_ALIGNMENT_BASIS rather than inventing a common abstraction.
+
+### Procedure AL-132-19-05 — Extract a provisional relational structure
+
+1. Obtain the accepted local correspondence from the seed comparison.
+2. Extract common relations and argument-role correspondences.
+3. Separate exact shared structure from approximate or type-coerced matches.
+4. Preserve object-specific attributes outside the relational intersection.
+5. Mark which properties were not compared.
+6. Mark which differences were discarded for this task and why.
+7. Construct a provisional abstraction candidate, not an accepted concept.
+8. Store its source examples and alignment proof trace.
+9. Record alternative relational structures if more than one mapping is consistent.
+
+### Procedure AL-132-19-06 — Expand the comparison frontier
+
+1. Identify unprocessed examples that could test the provisional structure.
+2. Estimate their surface distance, relational compatibility, context distance and expected information gain as separate quantities.
+3. Prefer a next example that tests a new dimension of variation while preserving enough alignable structure.
+4. Do not expand along multiple uncontrolled dimensions when the resulting failure would be uninterpretable.
+5. Where possible, vary one factor at a time: object identity, surface features, domain, scale, modality, context or temporal regime.
+6. Add the selected comparison to the schedule with an explicit reason.
+7. Preserve alternative candidate schedules for later comparison.
+8. Stop expansion if the resource budget is exhausted and report SEARCH_INCOMPLETE.
+
+### Procedure AL-132-19-07 — Test relational preservation after each expansion
+
+1. Align the new example with the current provisional structure.
+2. Verify relation type, argument roles, graph connectivity and required constraints.
+3. Check whether the mapping preserves the target inference.
+4. Record newly supported relations and newly contradicted relations separately.
+5. Detect whether the candidate requires a narrower scope, a new branch or a different representation.
+6. Do not silently drop a relation to preserve an attractive high-level match.
+7. If the alignment fails, preserve the counterexample and classify the failure.
+8. Classify failure as TYPE_MISMATCH, ROLE_MISMATCH, RELATION_MISMATCH, CONTEXT_MISMATCH, SCALE_MISMATCH, INSUFFICIENT_DATA, REPRESENTATION_LIMITATION or UNKNOWN.
+9. Re-evaluate the candidate without the failed example only if the exclusion has an explicit, independently defensible reason.
+10. Never discard an inconvenient example merely because it falsifies the current abstraction.
+
+### Procedure AL-132-19-08 — Branch incompatible abstractions
+
+1. Detect whether two subsets support distinct but internally coherent relational structures.
+2. Verify that the difference is not caused by a representation bug or missing transformation.
+3. Create separate candidate branches with distinct scopes and evidence sets.
+4. Record shared structure and branch-specific relations.
+5. Identify observations that discriminate between the branches.
+6. Do not merge branches by weakening all relation types into a generic ASSOCIATED_WITH edge.
+7. Do not choose a branch solely by frequency if the task requires causal or functional validity.
+8. Submit unresolved branch selection to the appropriate hypothesis and governance process.
+
+### Procedure AL-132-19-09 — Evaluate schedule quality
+
+Evaluate each schedule using a vector, not an unqualified single score:
+
+- valid alignment rate;
+- relational consistency;
+- object correspondence ambiguity;
+- relation correspondence ambiguity;
+- ability to expose diagnostic differences;
+- number and type of counterexamples discovered;
+- transfer performance on locked holdout;
+- robustness across domains;
+- resource cost;
+- order sensitivity;
+- reproducibility across seeds;
+- false abstraction rate;
+- false rejection rate.
+
+A schedule with a high mean score but a critical type or relation violation must not be declared successful. Report uncertainty intervals or exact counts appropriate to the experiment design.
+
+### Procedure AL-132-19-10 — Decide whether to stabilize, branch or stop
+
+1. Check whether the target relational structure is stable under the tested variation.
+2. Check whether the holdout set is still untouched and valid.
+3. If stable within the tested scope, produce a provisional stabilization report.
+4. If separate structures are supported, produce explicit branches.
+5. If evidence is insufficient, retain CANDIDATE or UNKNOWN status.
+6. If the candidate is contradicted, mark it REJECTED or SUSPENDED with the counterexample.
+7. Never translate stability on a finite sample into universal validity.
+8. Submit any proposed admission through AL-132 governance.
+
+### Invariants
+
+1. Every abstraction element must trace to one or more source examples or explicit assumptions.
+2. Object-feature similarity and relational correspondence are separate evidence channels.
+3. No relation is removed silently to improve alignment.
+4. A failed alignment remains in the audit history.
+5. A locked holdout is not used to tune the schedule.
+6. Schedule ordering is versioned and reproducible.
+7. Surface diversity is not maximized without an alignability check.
+8. A single alignment does not establish a universal concept.
+9. A partial mapping does not authorize reconstruction of omitted details.
+10. Search termination due to budget is reported as incomplete, not as absence of a solution.
+
+### Error conditions
+
+- `A19_INVALID_TASK_CONTRACT`
+- `A19_UNTYPED_SOURCE_GRAPH`
+- `A19_INCOMPATIBLE_UNITS`
+- `A19_NO_VALID_SEED`
+- `A19_ALIGNMENT_AMBIGUITY`
+- `A19_RELATION_ROLE_CONFLICT`
+- `A19_CONTEXT_SCOPE_CONFLICT`
+- `A19_HOLDOUT_LEAKAGE`
+- `A19_UNSUPPORTED_RELATION_COERCION`
+- `A19_FALSE_STABILITY_CLAIM`
+- `A19_RESOURCE_BUDGET_EXHAUSTED`
+- `A19_UNRECORDED_EXCLUSION`
+
+### Acceptance scenarios
+
+1. Two examples differ in object identity but share an explicitly typed relation; the mapping preserves relation roles.
+2. Two examples share visual attributes but have different relation structures; the procedure rejects a false relational match.
+3. A near example is aligned first; a later cross-domain example becomes alignable; the schedule records the transition.
+4. A highly diverse example is not alignable; it is deferred rather than forced into the current abstraction.
+5. A later example falsifies one relation; the candidate is revised or branched and the failed example remains recorded.
+6. Two different valid mappings exist; ambiguity is retained rather than resolved by arbitrary tie-breaking.
+7. A locked holdout is accidentally exposed to schedule tuning; the run is invalidated and a new holdout version is required.
+8. The search budget ends before frontier exhaustion; the result is SEARCH_INCOMPLETE.
+9. An object feature is incorrectly used as a relation; type checking rejects the mapping.
+10. A finite set of successful examples is incorrectly described as universal; the validator rejects the claim.
+
+## A4. AL-132-20 — Context-Conditional Rule Gating and Error-Predictive Modulation
+
+### Purpose
+
+Learn and validate conditions under which an otherwise useful partial rule should be applied, deferred or suppressed. The procedure must distinguish:
+- changing the semantic content of a rule;
+- narrowing the declared scope of a rule;
+- inhibiting its application in a context associated with systematic errors;
+- lacking sufficient evidence to decide.
+
+A context gate is not a causal explanation. A predictive context cue can be useful for control without being the mechanism that causes the error.
+
+### Inputs
+
+1. A versioned candidate rule with explicit semantics.
+2. Positive, negative, near-miss and boundary examples.
+3. Context features with provenance and measurement definitions.
+4. A record of rule applications and outcomes.
+5. A task-specific loss/risk contract.
+6. Independent validation examples.
+7. Known context shifts and potential confounders.
+8. Resource budget and safe fallback behavior.
+9. A governance policy for rule and gate updates.
+
+### Outputs
+
+1. A versioned `ContextRuleRecord`.
+2. A candidate `ContextGateDecision` policy.
+3. A context-to-error evidence table.
+4. False-application and false-suppression cases.
+5. A scope revision proposal where justified.
+6. A drift-monitoring plan.
+7. A governance handoff.
+8. A reversible change record.
+
+### Procedure AL-132-20-01 — Establish the baseline rule
+
+1. Load the rule version and its declared scope.
+2. Verify the rule's formal or operational semantics.
+3. Record its existing positive support and counterexamples.
+4. Establish a baseline on a validation set not used to invent context cues.
+5. Record false applications, false rejections, deferred cases and unknown cases separately.
+6. Verify whether observed errors are reproducible.
+7. Exclude duplicate observations from independent evidence counts.
+8. Return BASELINE_UNRELIABLE if the original rule's semantics or evaluation is unstable.
+
+### Procedure AL-132-20-02 — Detect systematic context-linked error
+
+1. Group rule failures by observed context without assuming the context is causal.
+2. Identify candidate context features available at decision time.
+3. Separate context features observed before rule application from features only known after the outcome.
+4. Check whether the apparent association is explained by label leakage, measurement changes, selection bias or duplicated records.
+5. Compare failure frequency and severity across context strata.
+6. Estimate uncertainty and sample adequacy for each stratum.
+7. Search for counterexamples where the rule fails without the proposed context and succeeds within it.
+8. Do not create a gate from one isolated error unless the task has an explicitly defined emergency safety policy.
+9. Produce candidate context-error associations with provenance and limitations.
+
+### Procedure AL-132-20-03 — Separate rule revision from application gating
+
+For each error pattern:
+
+1. Test whether the rule itself is semantically false.
+2. Test whether the declared scope is too broad.
+3. Test whether a context condition changes the meaning of relevant variables.
+4. Test whether the input representation is incomplete or mistyped.
+5. Test whether the rule is correct but its use is unsafe under uncertainty.
+6. Choose one or more candidate responses: REVISE_RULE, NARROW_SCOPE, ADD_CONTEXT_GATE, CHANGE_REPRESENTATION, REQUEST_MORE_EVIDENCE or NO_CHANGE.
+7. Record why alternatives were rejected.
+8. Never use ADD_CONTEXT_GATE to conceal a known contradiction in the rule's semantics.
+9. Never revise the rule merely because one context has a different base rate without testing the target inference.
+
+### Procedure AL-132-20-04 — Generate context-gate candidates
+
+1. Select context features available before the decision.
+2. Specify their type, units, measurement method and provenance.
+3. Construct interpretable candidate conditions.
+4. Record thresholds, conjunctions and missing-value behavior explicitly.
+5. Avoid unconstrained combinatorial growth of context predicates.
+6. Compare simple gates with more complex alternatives under the same validation protocol.
+7. Preserve the original rule as a separate version.
+8. Mark each gate as CANDIDATE until independent evaluation.
+
+### Procedure AL-132-20-05 — Evaluate the four-way decision
+
+At runtime, the gate must return one of:
+- APPLY — sufficient evidence supports application in the present context;
+- SUPPRESS — validated context conditions support inhibition;
+- DEFER — additional evidence or another procedure is required;
+- UNKNOWN — the available context cannot justify a decision.
+
+The calling task supplies the fallback policy. The gate itself must not invent a fallback action.
+
+1. Validate the rule and gate versions.
+2. Validate the context snapshot and feature provenance.
+3. Evaluate all required context conditions.
+4. Detect missing, stale, contradictory or out-of-range context values.
+5. Evaluate uncertainty and known exceptions.
+6. Return the four-way decision and a trace of matched and unmatched conditions.
+7. If conditions conflict, return DEFER or UNKNOWN according to the task contract.
+8. Record the evidence that supports suppression separately from evidence that supports the rule.
+9. Never treat missing context as evidence that the suppressing context is absent.
+
+### Procedure AL-132-20-06 — Test false suppression and false application
+
+1. Build an independent set of contexts in which the rule is known to be valid.
+2. Build an independent set of contexts in which rule application is known to fail.
+3. Include boundary contexts near every proposed gate condition.
+4. Include adversarial cases where context cues are present but the rule remains valid.
+5. Include cases where context cues are absent but the rule fails for another reason.
+6. Measure false suppression and false application separately.
+7. Evaluate the cost and severity of each error according to the task contract.
+8. Reject gates whose apparent benefit depends on leakage or on removal of difficult cases.
+9. Report confidence intervals or exact counts, not only aggregate accuracy.
+
+### Procedure AL-132-20-07 — Monitor context drift
+
+1. Define measurable context-feature distributions and validity ranges.
+2. Monitor missingness, measurement changes, covariate drift and outcome-linked error drift separately.
+3. Detect changes in feature semantics, not only changes in numeric distributions.
+4. Compare current context with the gate's validation envelope.
+5. If outside the envelope, return UNKNOWN or DEFER unless the caller defines another safe response.
+6. Do not silently extrapolate thresholds beyond their tested ranges.
+7. Trigger revalidation when error rates or context distributions change.
+8. Preserve the old gate version and its performance record.
+9. Suspend a gate when it causes systematic false suppression or false application.
+
+### Procedure AL-132-20-08 — Controlled update and rollback
+
+1. Create a candidate gate version without replacing the active version.
+2. Attach the evidence bundle, false-suppression analysis and false-application analysis.
+3. Compare it with the no-gate baseline and alternative gates.
+4. Run independent tests and, where possible, prospective shadow evaluation.
+5. Submit the proposed change to governance.
+6. Activate only after explicit approval and permission checks.
+7. Monitor the new version against predeclared thresholds.
+8. Roll back or suspend on critical regression.
+9. Preserve every decision made under the previous version.
+10. Never allow the gate to modify its own policy permanently without external governance.
+
+### Invariants
+
+1. Rule semantics and context-gate semantics remain separate.
+2. Context prediction is not automatically causal explanation.
+3. SUPPRESS requires positive evidence for the suppression condition; missing data is not evidence of absence.
+4. APPLY requires the rule's own applicability conditions to be met.
+5. UNKNOWN and DEFER are valid outcomes, not system failures.
+6. False suppression and false application are measured separately.
+7. Context features must be available at decision time.
+8. The gate cannot broaden the rule's scope.
+9. Updates are versioned, reversible and governance-controlled.
+10. Past decisions remain reproducible under the rule and gate versions active at that time.
+
+### Error conditions
+
+- `A20_RULE_SEMANTICS_UNDEFINED`
+- `A20_BASELINE_UNRELIABLE`
+- `A20_CONTEXT_LEAKAGE`
+- `A20_CONTEXT_FEATURE_UNAVAILABLE_AT_DECISION`
+- `A20_CONTEXT_MEASUREMENT_INVALID`
+- `A20_CONTEXT_ASSOCIATION_UNDERPOWERED`
+- `A20_RULE_CONTRADICTION_MISLABELED_AS_CONTEXT`
+- `A20_GATE_FALSE_SUPPRESSION`
+- `A20_GATE_FALSE_APPLICATION`
+- `A20_MISSING_CONTEXT_DEFAULTED_UNSAFELY`
+- `A20_CONTEXT_DRIFT_OUTSIDE_ENVELOPE`
+- `A20_UNAPPROVED_GATE_ACTIVATION`
+- `A20_ROLLBACK_TARGET_MISSING`
+
+### Acceptance scenarios
+
+1. A rule is valid in two contexts and systematically fails in a third; the candidate gate identifies the third context and retains all examples.
+2. A context feature predicts failure but is not shown to cause it; the record labels it predictive, not causal.
+3. The suppressing context feature is missing; the gate returns UNKNOWN or DEFER, not APPLY.
+4. The gate suppresses a valid rule in an adversarial context; false suppression is counted and the gate is revised or rejected.
+5. The rule fails outside the proposed context; the system does not claim that the gate fully explains all failures.
+6. A context feature becomes available only after the outcome; it is rejected as a runtime gate input because it leaks future information.
+7. The context distribution shifts outside the validation envelope; the gate defers or is suspended.
+8. A gate update improves aggregate accuracy but sharply increases a critical false-suppression class; the update is rejected under the predeclared criteria.
+9. A proposed gate attempts to broaden the rule's scope; contract validation rejects the update.
+10. A new gate version fails prospective validation; the prior approved version remains recoverable and past decisions retain their original lineage.
+
+## A5. Integration and responsibility boundaries
+
+- **AL-132** owns the concept, category, relational abstraction and context-conditioned category-rule procedures defined here.
+- **AL-133** may later abstract repeated, validated AL-132 procedures into higher-order algorithmic templates. It must operate on procedure representations and contracts, not replace the semantic ownership of concept formation.
+- **AL-209** may supply alternative concept representations; AL-132-19 must record which representation version was aligned.
+- **AL-219 (attention and active cognition)** may supply attention allocation and information acquisition; AL-132-19 owns the comparison schedule semantics, not general attention control.
+- **AL-220** may supply uncertainty calibration and self-error monitoring; the new procedures must expose uncertainty and error records rather than reimplement a global metacognitive monitor.
+- **AL-201 (cross-world invariance)** may test whether an already formed relation survives specified world transformations; AL-132 owns candidate concept construction and transfer evidence.
+- **AL-226** may supply controlled possible-world scenarios; simulated outcomes must remain distinct from observed evidence.
+- **AL-130** supplies provenance and reproducibility.
+- **AL-131** may receive contradictions and evidence requiring belief revision.
+- **Governance** alone approves changes to accepted concepts and active gates.
+
+## A6. Resource and deterministic execution requirements
+
+1. The procedures must be executable as deterministic bounded searches when deterministic mode is selected.
+2. Candidate ordering must use explicit tie-break rules, stable IDs and versioned inputs.
+3. Randomized experiments must store seeds and generator versions.
+4. Graph matching must have explicit limits on node count, edge count, search depth and alternative mappings.
+5. A resource limit must return a typed incomplete status and preserve the search frontier where feasible.
+6. The system must not silently switch to a probabilistic or external model when a deterministic operation exceeds its budget.
+7. Optional learned ranking may propose search order, but cannot override type constraints or proof obligations.
+8. Each expensive comparison must be cached only with a key that includes source versions, representation versions, task contract and matching semantics.
+9. Cache invalidation must occur when any semantic dependency changes.
+10. CPU and memory consumption must be measured independently of concept-quality metrics.
+
+## A7. Maturity and status
+
+AL-132 as a whole remains L1 unless implementation evidence establishes a higher level. AL-132-19 and AL-132-20 are L1 proposals. Their procedures, schemas, invariants, error conditions and acceptance scenarios are specified here; no reference implementation, independent oracle run, holdout experiment or performance measurement is claimed.
+
+**No automatic concept admission, active-rule replacement or permanent self-modification is authorized by this addendum.**
