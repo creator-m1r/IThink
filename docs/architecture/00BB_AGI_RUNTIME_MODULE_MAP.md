@@ -1335,3 +1335,41 @@ All recipes 97–100 remain L1; EXP-97–100 are planned, not executed. Runtime 
 **Протокол:** [22_AL129_MODEL_SET_INADEQUACY_AND_MODEL_DISCREPANCY.md](../experiments/22_AL129_MODEL_SET_INADEQUACY_AND_MODEL_DISCREPANCY.md).
 
 **Зрелость:** C++20 synthetic reference fixture; AL-129 остаётся L1. Детерминированные perturbation checks не являются статистической шумовой моделью. Независимая физическая валидация и production runtime integration не заявляются.
+
+
+
+---
+
+## 49. AL-130: структурированная диагностика расхождений
+
+**DiscrepancyDiagnosisManager** принимает сопоставимую пару прогноза и результата, provenance, residual profile, версии модели/датчика/action schema и диагностические результаты AL-86/129. Его задача — различить классы возможных причин расхождения, не объявляя автоматически структурную ошибку модели.
+
+**Поток:**
+
+`Immutable Forecast/Outcome → Comparability Gate → Measurement/Action Pipeline Integrity → Structured Residual Profile → Fault Hypothesis Matrix → Identifiability Check → Pre-registered Discriminating Test Plan → Evidence Update → Governance Handoff`
+
+**Классы причин:** measurement noise; sensor bias/drift; measurement pipeline fault; action realization/mapping fault; initial-state mismatch; exogenous disturbance; regime change; parameter mismatch; structural model mismatch; implementation/numerical fault; compound/unresolved fault.
+
+**Компоненты:** `DiscrepancyEpisodeAssembler`; `ComparabilityGate`; `MeasurementPipelineAuditor`; `ActionRealizationAuditor`; `ResidualFeatureExtractor`; `ResidualDependenceAnalyzer`; `RegimeBoundarySegmenter`; `FaultHypothesisBuilder`; `FaultSignatureMatcher`; `IdentifiabilityAnalyzer`; `DiscriminatingTestPlanner`; `DiagnosticEvidenceLedger`; `DiagnosticReportBuilder`; `GovernanceHandoffAdapter`.
+
+**Обязательные контракты:**
+- исходные прогнозы/наблюдения immutable; derived features сохраняют формулу, окно, units, параметры и lineage;
+- несопоставимость target, units, coordinate frame, timebase, horizon или action semantics блокирует численную диагностику;
+- commanded action и realized action; sensor reading и inferred world state — разные типы;
+- RMSE не заменяет signed/time/channel residual profile;
+- autocorrelation, heteroscedasticity, cross-channel dependence, missingness, clipping и saturation не скрываются агрегацией;
+- независимость каналов подтверждается устройством измерительного тракта, а не предположением;
+- шумовые модели имеют maturity level; bounded perturbations не называются вероятностной моделью;
+- parameter mismatch, structural mismatch, regime change и external disturbance не смешиваются;
+- каждая fault hypothesis имеет assumptions, predicted consequences, evidence-for/evidence-against и falsification conditions;
+- observationally equivalent hypotheses возвращают `NOT_IDENTIFIABLE`, а не искусственный рейтинг;
+- compound faults разрешены; если все кандидаты опровергнуты, возвращается `DIAGNOSTIC_SET_INADEQUATE`;
+- план различающего теста фиксируется до результата; физическое вмешательство требует отдельной авторизации;
+- AL-130 не меняет active model, calibration, controller или actuator settings; он передаёт evidence bundle владельцам governance;
+- AL-86 сохраняет владение общей диагностикой residuals; AL-130 специализируется на структурированном разделении measurement/action/environment/regime/model fault families;
+- EXP-130-01–14 запланированы, не выполнены; reference implementation и независимая физическая валидация не заявляются;
+- AL-130 не доказывает сознание, субъектность, понимание или достижение AGI.
+
+**Протокол:** [23_AL130_STRUCTURED_DISCREPANCY_DIAGNOSIS.md](../experiments/23_AL130_STRUCTURED_DISCREPANCY_DIAGNOSIS.md).
+
+**Зрелость:** L1 specification; 50 процедурных этапов, 26 инвариантов, 14 запланированных экспериментов. Runtime-компоненты предложены, но не реализованы/не проверены.
