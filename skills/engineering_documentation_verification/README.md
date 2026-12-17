@@ -9,7 +9,9 @@
 - ISO: [standards/ISO/README.md](standards/ISO/README.md)
 - Процедуры: [procedures/README.md](procedures/README.md)
 - [P-001 — регистрация и фиксация входного комплекта](procedures/P-001_SNAPSHOT_MANIFEST_AND_SOURCE_INTEGRITY.md)
+- [P-001 — модель данных Snapshot Manifest](procedures/P-001_SNAPSHOT_MANIFEST_DATA_MODEL.md)
 - [P-001 — тестовая спецификация (18 случаев)](test_cases/P-001_TEST_SUITE_SPECIFICATION.md)
+- [P-001 — спецификация генератора фикстур](test_cases/P-001_FIXTURE_GENERATOR_SPECIFICATION.md)
 - Контрольные листы: [checklists/README.md](checklists/README.md)
 - Тестовые случаи: [test_cases/README.md](test_cases/README.md)
 
