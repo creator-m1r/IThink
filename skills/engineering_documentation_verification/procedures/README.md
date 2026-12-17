@@ -5,6 +5,7 @@
 План процедур:
 - `P-001` — регистрация и фиксация неизменности входного комплекта ([спецификация P-001](P-001_SNAPSHOT_MANIFEST_AND_SOURCE_INTEGRITY.md));
 - [P-001 — формальная модель данных Snapshot Manifest](P-001_SNAPSHOT_MANIFEST_DATA_MODEL.md) — проект сущностей, path/content identity, Entry variants, canonical serialization, digest, статусы и schema evolution;
+- [P-001 — сверка runtime-контрактов AL-073/121](P-001_RUNTIME_CONTRACT_ALIGNMENT_REVIEW.md) — документальная сверка логических контрактов; фактическая реализация runtime не подтверждена;
 - `P-002` — проверка нормативной применимости и редакций;
 - `P-003` — классификация документов и проверка комплектности;
 - `P-004` — проверка обозначений и реквизитов;
