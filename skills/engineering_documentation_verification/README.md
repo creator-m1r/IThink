@@ -2,7 +2,7 @@
 
 Навык для нормоконтроля и технической проверки полного комплекта КД.
 
-- Спецификация навыка: [SKILL.md](SKILL.md)
+- Спецификация legacy-навыка: [SKILL.md](SKILL.md)
 - Реестр нормативных документов: [standards/README.md](standards/README.md)
 - ГОСТ: [standards/GOST/README.md](standards/GOST/README.md)
 - ЕСКД: [standards/ESKD/README.md](standards/ESKD/README.md)
@@ -13,11 +13,12 @@
 
 Нормативная база должна перепроверяться перед каждым применением. Реестр не является подтверждением того, что все перечисленные документы применимы к любому изделию.
 
-
 ## Формализация в библиотеке IThink
 
-- Статус: legacy-составной навык, формальный CMP/SK ID пока не присвоен.
+- Статус: legacy-составной навык; формальный CMP/SK ID пока не присвоен.
 - [Аудит и план миграции](MIGRATION_AUDIT_ENGDOC_2026-12-17.md)
+- [Матрица трассируемости миграции](MIGRATION_TRACEABILITY_MAP_2026-12-17.md)
+- [Черновик компетенции без формального ID](COMPETENCY_DRAFT_UNASSIGNED.md)
 - [Общий реестр компетенций и навыков](../REGISTRY.md)
 - [Шаблон компетенции](../_templates/COMPETENCY_TEMPLATE.md)
 - [Шаблон навыка](../_templates/SKILL_TEMPLATE.md)
