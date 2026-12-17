@@ -162,3 +162,64 @@ AL-121 различает CompositionStatus, ExecutionStatus и EvidenceStatus. 
 - P-001 не определяет нормативную комплектность и не подменяет P-002/P-003.
 - Статус P-001 остаётся DRAFT; S2/I0/E0 предварительно, без повышения до ACCEPTED_SPEC или VERIFIED_SCOPED.
 
+
+## 10. Продвижение P-001: модель данных, генератор фикстур и runtime alignment (2026-12-17)
+
+Добавлены три draft-артефакта:
+- `procedures/P-001_SNAPSHOT_MANIFEST_DATA_MODEL.md` — P001-DATA-MODEL-001 v0.1.0-draft;
+- `test_cases/P-001_FIXTURE_GENERATOR_SPECIFICATION.md` — P001-FIXTURE-GENERATOR-001 v0.1.0-draft;
+- `procedures/P-001_RUNTIME_CONTRACT_ALIGNMENT_REVIEW.md` — P001-RUNTIME-ALIGNMENT-001 v0.1.0-draft.
+
+### 10.1. Новая трассировка модели данных
+
+| Требование модели | Компонент | Связь с P-001 | Будущие проверки/evidence |
+|---|---|---|---|
+| Явная идентичность пути | Path identity tuple | P001-C/F/H | Unicode, path collision, overlapping roots |
+| Идентичность байтов | DigestRecord / Content identity | P001-D/F | SHA-256 vectors, byte length, independent recomputation |
+| Отдельная идентичность регистрации | Snapshot identity | P001-A/H/J | uniqueness, immutable snapshot lineage |
+| Типизированные объекты | File/Directory/Symlink/Special/Error/FutureUnknown | P001-C/E | positive/negative schema validation for every variant |
+| Каноническое представление | P001-CJSON-0.1 proposal | P001-H/I | golden vectors, parser equivalence, deterministic bytes |
+| Целостность манифеста | IntegrityBlock | P001-H/I | self-reference exclusion, read-back tampering |
+| Полнота результата | CompletionSummary | P001-C/I/J | PARTIAL/BLOCKED/UNKNOWN/COMPLETE state matrix |
+| Эволюция формата | schema version + migration mapping | P001-H/J | compatibility matrix, old digest preservation |
+| Доказательное происхождение | ProvenanceBlock | all steps | execution trace, reviewer, evidence digests |
+
+### 10.2. Трассировка генератора на тесты
+
+| Тесты | План фикстуры | Особая проверка |
+|---|---|---|
+| T-001–T-004 | FIX-P001-001…004 | минимальный комплект, отсутствующий root, adapter permission, hidden names |
+| T-005, T-009 | FIX-P001-005, 009 | NO_FOLLOW, symlink escape |
+| T-006–T-007 | FIX-P001-006, 007 | известный SHA-256, streaming/chunk boundaries |
+| T-008 | FIX-P001-008 | управляемый mutation injector, не случайная race |
+| T-010–T-011 | FIX-P001-010, 011 | одинаковое содержимое и одинаковые basename не сливаются |
+| T-012–T-013 | FIX-P001-012, 013 | read failure, manifest tampering/read-back |
+| T-014–T-016 | FIX-P001-014…016 | overlapping roots, repeat snapshot, UNKNOWN_OUTCOME |
+| T-017–T-018 | FIX-P001-017, 018 | неизменность источника, ресурсный cutoff |
+
+Fixture plan не равен фактической фикстуре. Expected SHA-256 остаётся UNSET до генерации и независимой проверки двумя реализациями. T-008 требует контролируемого event hook/virtual filesystem adapter, если реальные filesystem hooks недетерминированы.
+
+### 10.3. Документальная сверка AL-073 и AL-121
+
+Проверены тексты архитектурных документов:
+- AL-073 описывает SkillDefinition, SkillExecution, typed invocation packet, input/output schemas, resource limits/usage, provenance и validation refs.
+- AL-121 описывает SkillContract, InterfaceBinding, CompositeContract, preconditions/hold/postconditions, failure/recovery, resource/timing profile, uncertainty policy и composition verification.
+
+Эти поля являются документальной моделью, а не подтверждёнными runtime types. Фактические исходники, SQL schema, serializers, validators, transaction semantics и API не проверены. P-001 не вводит собственный Invocation/Result API, Cognitive Identity или отдельную память; манифест рассматривается как предметный артефакт процедуры.
+
+### 10.4. Текущий статус и следующие действия
+
+- P-001 procedure: DRAFT v0.1.0.
+- Snapshot Manifest model: DRAFT v0.1.0; canonical serialization и несколько платформенных решений открыты.
+- Fixture generator: DRAFT v0.1.0; код, фикстуры, fixture hashes и execution runs отсутствуют/не подтверждены.
+- Runtime alignment: документальная сверка выполнена; реализация не подтверждена.
+- P-002–P-009 остаются планом.
+
+Следующий порядок работ:
+1. Независимое ревью P-001 и модели данных, особенно canonical serialization, symlink semantics, non-UTF-8 paths, snapshot consistency и atomic publication.
+2. Найти и проверить реальные реализации SkillDefinition/SkillExecution, invocation, schema validation, contract hash, provenance и storage в runtime.
+3. Зафиксировать решения по schema и canonical profile, не подменяя ими существующие API.
+4. Реализовать генератор в выбранном runtime после проверки доступных языков/сборки/тестового контура.
+5. Создать FIX-P001-001…018, получить независимые SHA-256, выполнить тесты и сохранить evidence.
+6. Только после решения владельца резервировать ENGDOC и назначать CMP/SK IDs.
+
