@@ -130,3 +130,34 @@ AL-121 различает CompositionStatus, ExecutionStatus и EvidenceStatus. 
 5. Для P-001 определить типизированные входы/выходы в точном соответствии с утверждённой схемой AL-073/121, после сверки кода runtime.
 6. Разработать независимые позитивные, негативные, граничные и recovery-тесты.
 7. Только после решения владельца зарезервировать ENGDOC и назначить координатора.
+
+
+## 9. Фактическое продвижение P-001 (2026-12-17)
+
+Созданы:
+- `procedures/P-001_SNAPSHOT_MANIFEST_AND_SOURCE_INTEGRITY.md` — спецификация P-001 v0.1.0-draft;
+- `test_cases/P-001_TEST_SUITE_SPECIFICATION.md` — 18 детальных тестовых спецификаций.
+
+### 9.1. Трасса требований P-001
+
+| Требование | Шаг процедуры | Тесты | Evidence, который должен быть создан реализацией |
+|---|---|---|---|
+| Явные границы Scope Root | P001-A/B | T-001, T-002, T-014 | request record, scope trace |
+| Полная инвентаризация или явная причина пропуска | P001-C/E | T-003, T-004, T-005, T-009 | entry inventory, exclusion/error ledger |
+| SHA-256 фактически прочитанных байтов | P001-D | T-006, T-007 | bytes_read, digest, independent recomputation |
+| Обнаружение изменения при чтении | P001-D | T-008 | pre/post metadata, read trace |
+| Разделение path identity и content identity | P001-F | T-010, T-011 | entry records, duplicate groups |
+| Сохранение ошибок и лимитов | P001-C/I | T-003, T-012, T-018 | error ledger, resource ledger |
+| Канонический manifest и read-back | P001-H | T-013 | manifest bytes, entries_digest, manifest_digest |
+| Неизменяемая история snapshot | P001-J | T-015 | previous/new manifest refs and diff |
+| Reconciliation при UNKNOWN_OUTCOME | P001-J | T-016 | storage trace, reconciliation record |
+| Отсутствие модификации исходника | P001-A–J | T-017 | before/after hashes and filesystem audit |
+ 
+### 9.2. Ограничения текущего результата
+
+- Созданы спецификации, а не исполняемый код.
+- 18 тестов описаны, но бинарные фикстуры, fixture hashes и фактические прогоны не подтверждены.
+- Конкретный формат canonical manifest, filesystem snapshot semantics, atomic publication и runtime API остаются открытыми вопросами.
+- P-001 не определяет нормативную комплектность и не подменяет P-002/P-003.
+- Статус P-001 остаётся DRAFT; S2/I0/E0 предварительно, без повышения до ACCEPTED_SPEC или VERIFIED_SCOPED.
+
