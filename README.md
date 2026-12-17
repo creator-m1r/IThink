@@ -300,7 +300,7 @@ IThink — не утверждение, что мозг работает как 
 ## AL-AR04-261 — управляемое воображение и альтернативные миры
 - [AL-AR04-261 — управляемое воображение и моделирование альтернативных миров](docs/architecture/00AR-04_AL-AR04-261_CONTROLLED_IMAGINATION_AND_ALTERNATIVE_WORLD_SIMULATION.md)
 - [AL-AR04-262 — научные мысленные эксперименты и стресс-тестирование гипотез](docs/architecture/00AR-04_AL-AR04-262_SCIENTIFIC_THOUGHT_EXPERIMENTS_AND_HYPOTHESIS_STRESS_TESTING.md)
-- [AL-AR04-263 — обнаружение закономерностей, инвариантов и кандидатов научных законов](docs/architecture/00AR-04_AL-AR04-263_LAWFUL_REGULARITY_AND_SCIENTIFIC_LAW_DISCOVERY.md) — 39 процедур, 40 инвариантов, 40 проектных тестов и 65 типов данных; статус L1..
+- [AL-AR04-263 — обнаружение закономерностей, инвариантов и кандидатов научных законов](docs/architecture/00AR-04_AL-AR04-263_LAWFUL_REGULARITY_AND_SCIENTIFIC_LAW_DISCOVERY.md) — 39 процедур, 40 инвариантов, 40 проектных тестов и 65 типов данных; статус L1.
 
 ## AL-AR04-264 — формирование научных гипотез и выбор информативной проверки
 - [AL-AR04-264 — формирование научных гипотез и выбор наиболее информативной проверки](docs/architecture/00AR-04_AL-AR04-264_SCIENTIFIC_HYPOTHESIS_FORMATION_AND_INFORMATIVE_EXPERIMENT_SELECTION.md) — 40 процедур, 40 инвариантов, 40 проектных тестов и 63 типа данных; статус L1.
