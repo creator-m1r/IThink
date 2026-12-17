@@ -18,6 +18,7 @@
 - Статус: legacy-составной навык; формальный CMP/SK ID пока не присвоен.
 - [Аудит и план миграции](MIGRATION_AUDIT_ENGDOC_2026-12-17.md)
 - [Матрица трассируемости миграции](MIGRATION_TRACEABILITY_MAP_2026-12-17.md)
+- [Аудит тестовых сценариев 26 и 28](TEST_CATALOG_AUDIT_2026-12-17.md)
 - [Черновик компетенции без формального ID](COMPETENCY_DRAFT_UNASSIGNED.md)
 - [Общий реестр компетенций и навыков](../REGISTRY.md)
 - [Шаблон компетенции](../_templates/COMPETENCY_TEMPLATE.md)
