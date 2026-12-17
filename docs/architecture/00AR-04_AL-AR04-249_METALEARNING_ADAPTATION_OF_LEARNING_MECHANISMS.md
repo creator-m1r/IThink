@@ -89,7 +89,7 @@ Finn, Abbeel и Levine в работе MAML формализовали обуч�
 2. Finn, C., Abbeel, P., Levine, S. (2017). *Model-Agnostic Meta-Learning for Fast Adaptation of Deep Networks*. ICML, PMLR 70, 1126–1135. https://proceedings.mlr.press/v70/finn17a.html
 3. Vanschoren, J. (2018). *Meta-Learning: A Survey*. arXiv:1810.03548. https://arxiv.org/abs/1810.03548
 4. Cawley, G. C., Talbot, N. L. C. (2010). *On over-fitting in model selection and subsequent selection bias in performance evaluation*. Journal of Machine Learning Research, 11, 2079–2107. https://jmlr.org/papers/v11/cawley10a.html
-5. Varma, S., Simon, R. (2006). * აქ Bias in error estimation when using cross-validation for model selection*. BMC Bioinformatics, 7, 91. DOI: https://doi.org/10.1186/1471-2105-7-91
+5. Varma, S., Simon, R. (2006). *Bias in error estimation when using cross-validation for model selection*. BMC Bioinformatics, 7, 91. DOI: https://doi.org/10.1186/1471-2105-7-91
 6. Parisi, G. I. et al. (2019). *Continual Lifelong Learning with Neural Networks: A Review*. Neural Networks, 113, 54–71. DOI: https://doi.org/10.1016/j.neunet.2019.01.012
 7. De Lange, M. et al. (2021). *A Continual Learning Survey: Defying Forgetting in Classification Tasks*. IEEE TPAMI. DOI: https://doi.org/10.1109/TPAMI.2021.3057446
 8. Wolpert, D. H., Macready, W. G. (1997). *No Free Lunch Theorems for Optimization*. IEEE Transactions on Evolutionary Computation, 1(1), 67–82. DOI: https://doi.org/10.1109/4235.585893
