@@ -3,7 +3,7 @@
 **Идентификатор:** AL-AR04-IDV-TR05-LC06  
 **Версия:** 1.0.0  
 **Дата:** 2026-12-18  
-**Статус:** IMPLEMENTATION ADDED — CI VERIFICATION PENDING  
+**Статус:** IMPLEMENTED; 26/26 TESTS AND FULL WORKFLOW VERIFIED ON COMMIT `2d896cf23529143db30bceb3063847916ba7cb68`; LATER LC-07 WORK IS SEPARATE  
 **Component:** `IdentityTrustLifecycleReportCanonicalizer`  
 **Prerequisites:** TR-01 through TR-04; LC-05 historical state query.
 
@@ -204,7 +204,7 @@ The canonicalizer MUST NOT acquire private keys or become a signing component.
 
 ## 10. Acceptance boundary
 
-LC-06 implementation is not complete until:
+LC-06 implementation acceptance was met on commit `2d896cf23529143db30bceb3063847916ba7cb68`. Any later modifications require their own CI evidence. The LC-06 implementation acceptance criteria were:
 - both supported report types seal and verify deterministically;
 - tampering is detected;
 - malformed/incomplete reports fail closed;
@@ -212,4 +212,4 @@ LC-06 implementation is not complete until:
 - the full repository workflow passes;
 - documentation accurately distinguishes digest integrity from authenticity and retention.
 
-The component is an integrity primitive, not a complete audit-storage service.
+The component is an integrity primitive, not a complete audit-storage service. LC-07 defines a separate package-and-receipt boundary in `00AR-04_AL-AR04_IDENTITY_TRUST_LIFECYCLE_EXTERNAL_RETENTION_AND_RECEIPT_SPEC.md`.
