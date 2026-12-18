@@ -450,6 +450,9 @@ final class IdentityTrustKeyLifecycleReplay
         }
 
         $knownCompromiseEvents = [];
+        $knownCompromiseDeclarations = [];
+        $compromiseHistoryEventIdsAtClaimedTime = [];
+        $compromiseHistorySequencesAtClaimedTime = [];
         $unresolvedCompromiseEventId = null;
         $unresolvedDeclaration = null;
         foreach ($key['compromise_history'] as $historyEvent) {
@@ -458,16 +461,26 @@ final class IdentityTrustKeyLifecycleReplay
             }
             if ($historyEvent['event_type'] === 'KEY_COMPROMISE_DECLARED') {
                 $knownCompromiseEvents[] = $historyEvent['event_id'];
+                $knownCompromiseDeclarations[] = [
+                    'event_id' => $historyEvent['event_id'],
+                    'introduced_in_sequence' => $historyEvent['introduced_in_sequence'],
+                    'claimed_effective_at' => $historyEvent['effective_at'],
+                ];
                 if ($this->parseTimestamp($historyEvent['effective_at']) <= $claimedInstant) {
+                    $compromiseHistoryEventIdsAtClaimedTime[] = $historyEvent['event_id'];
+                    $compromiseHistorySequencesAtClaimedTime[] = $historyEvent['introduced_in_sequence'];
                     $unresolvedCompromiseEventId = $historyEvent['event_id'];
                     $unresolvedDeclaration = $historyEvent;
                 }
             } elseif ($historyEvent['event_type'] === 'KEY_COMPROMISE_CLEARED'
-                && $this->parseTimestamp($historyEvent['effective_at']) <= $claimedInstant
-                && $unresolvedCompromiseEventId !== null
-                && ($historyEvent['cleared_compromise_event_id'] ?? null) === $unresolvedCompromiseEventId) {
-                $unresolvedCompromiseEventId = null;
-                $unresolvedDeclaration = null;
+                && $this->parseTimestamp($historyEvent['effective_at']) <= $claimedInstant) {
+                $compromiseHistoryEventIdsAtClaimedTime[] = $historyEvent['event_id'];
+                $compromiseHistorySequencesAtClaimedTime[] = $historyEvent['introduced_in_sequence'];
+                if ($unresolvedCompromiseEventId !== null
+                    && ($historyEvent['cleared_compromise_event_id'] ?? null) === $unresolvedCompromiseEventId) {
+                    $unresolvedCompromiseEventId = null;
+                    $unresolvedDeclaration = null;
+                }
             }
         }
 
@@ -521,6 +534,9 @@ final class IdentityTrustKeyLifecycleReplay
             'operational_interval' => $selectedInterval,
             'operational_source_event_ids' => $selectedInterval['source_event_ids'],
             'known_compromise_declaration_event_ids' => $knownCompromiseEvents,
+            'known_compromise_declarations' => $knownCompromiseDeclarations,
+            'compromise_history_event_ids_at_claimed_time' => $compromiseHistoryEventIdsAtClaimedTime,
+            'compromise_history_source_snapshot_sequences_at_claimed_time' => $compromiseHistorySequencesAtClaimedTime,
             'unresolved_compromise_event_id_at_claimed_time' => $unresolvedCompromiseEventId,
             'compromise_boundary_status' => $compromiseBoundary,
             'compromise_retroactivity_policy' => $retroactivityPolicy,
