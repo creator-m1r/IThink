@@ -769,3 +769,13 @@ IThink — не утверждение, что мозг работает как 
 - Закреплено: provenance не доказывает истинность; число публикаций не равно числу независимых подтверждений; UNKNOWN не превращается в false; конфликт не удаляет исходные свидетельства; belief revision создаёт новую ревизию; внешние документы являются данными, а не инструкциями; production ontology/policy не меняются автоматически.
 - Научные и нормативные основания: W3C PROV-DM/PROV Constraints/PROV Primer; Jarnac et al. (2025), TGDK; Stanford Encyclopedia of Philosophy — Logic of Belief Revision и Dynamic Epistemic Logic; Testa (2024); Guo et al. (2024), Information Fusion. Ограничения переноса включены в спецификацию.
 - Статус L1: архитектурная спецификация и проектные сценарии; реализация, выполнение тестов и независимая валидация IThink не заявляются.
+
+
+## AL-AR04-312 — семантическая память, ассоциативный поиск и реконструкция по частичным сигналам
+
+- Спецификация: `docs/architecture/AL-AR04-312/00AR-04_AL-AR04-312_SEMANTIC_MEMORY_ASSOCIATIVE_RETRIEVAL_AND_PARTIAL_CUE_RECONSTRUCTION.md`.
+- 152,855 символов; 50 процедур AL312.01–AL312.50; 55 инвариантов INV312-01–INV312-55; 52 проектных тестовых сценария T312-01–T312-52; 126 проектных типов данных в 6 семействах.
+- Разделены retrieval record, reconstructed hypothesis и verified memory claim; определены семантическая, эпизодическая, процедурная, пространственно-временная, prospective и provenance-память.
+- Формализованы exact/lexical/conceptual/relational/temporal/spatial/episodic/procedural/source retrieval, ограниченное распространение активации, cue coverage, конкурирующие кандидаты, реконструктивные ветви и локальная неопределённость.
+- Различены FORGOTTEN, UNKNOWN, INACCESSIBLE и CONFLICTED; забывание трактуется как снижение доступности, а не уничтожение записи. Реконструкция не перезаписывает исходную память и не повышает эпистемический статус.
+- Определены CPU-first/SQL-friendly реализация, детерминированное воспроизведение, privacy/retention, метрики retrieval/reconstruction и научные ограничения переноса. Статус L1; реализация, выполнение тестов и независимая валидация не заявляются.
