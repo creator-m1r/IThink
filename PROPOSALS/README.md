@@ -12,7 +12,7 @@
 
 | Путь | Содержание |
 |---|---|
-| `PROPOSALS/recipes/177_…185_*.md` | 9 полных рецептов (AL-177…AL-185), перенесённые из `docs/human-thought-algorithms/`. Каждый: 12 разделов, `INV-18x-001..020`, `EXP-P-18x-01..15`, научные основания. |
+| `PROPOSALS/recipes/177_…186_*.md` | 10 полных рецептов (AL-177…AL-186), каждый: 12 разделов, `INV-18x-001..020`, `EXP-P-18x-01..15`, научные основания. Рецепты 177–185 перенесены из `docs/human-thought-algorithms/` (коммит `b2f0481`); рецепт **AL-186** создан сразу в этой папке 2026-12-18 как следующий рецепт серии — в `docs/` не помещался, чтобы не изменять файлы репозитория. |
 | `PROPOSALS/sources_163_185_section25.md` | Полный текст §25 «Дополнение 2026-12-16: рецепты 163–185» из `docs/sources/01_KEY_SCIENTIFIC_SOURCES.md` (источники для рецептов 163–185). |
 | `PROPOSALS/diffs/registry_rows_177_185.patch` | Полный дифф откатанных строк реестров: `docs/human-thought-algorithms/README.md` (строки индекса 177–185), `00_MVP_CYCLE.md` (§0.6 маршрутизация), `22_EXTENSION_CLOSURE_LOG.md` (§10.1 и открытые пункты). |
 | `PROPOSALS/diffs/sources01_section25.patch` | Полный дифф §25 в `01_KEY_SCIENTIFIC_SOURCES.md` (против состояния merge-base). |
@@ -54,13 +54,14 @@
 | 183 | [Информационное узкое горлышко: сжатие представления с сохранением релевантной информации](183_INFORMATION_BOTTLENECK_COMPRESSION_RELEVANT_INFORMATION_TRADEOFF.md) | Information bottleneck / compression / relevance–complexity tradeoff / variational bound |
 | 184 | [Взаимная информация и измерение зависимости: оценка, валидация и выбор мер](184_MUTUAL_INFORMATION_DEPENDENCY_MEASUREMENT_ESTIMATION_AND_VALIDATION.md) | Mutual information / dependency measurement / estimation / validation / feature redundancy |
 | 185 | [Программный синтез и грамматическая индукция из примеров](185_PROGRAM_SYNTHESIS_GRAMMAR_INDUCTION_FROM_EXAMPLES.md) | Program synthesis / grammar induction / MDL / coverage / DSL generation |
+| 186 | [Калибровка доверия и управление опорой на автоматизацию: appropriate reliance, trust repair](186_TRUST_CALIBRATION_APPROPRIATE_RELIANCE_AND_TRUST_REPAIR.md) | Trust calibration / appropriate reliance / automation bias / disuse / trust repair |
 ```
 
 Помимо индекса, предложение включает (всё в `diffs/registry_rows_177_185.patch`):
 1. `00_MVP_CYCLE.md` — раздел «Расширение 0.6» со строками маршрутной таблицы для 177–185 (шаги 5/6/7 MVP).
 2. `22_EXTENSION_CLOSURE_LOG.md` — §10.1 со строками 177–185 и открытыми пунктами (внешние ссылки 106–129, N-06, EXP-программы).
 3. `docs/sources/01_KEY_SCIENTIFIC_SOURCES.md` — §25 (полный текст: `sources_163_185_section25.md`), при условии повторного согласования с секциями `origin/main` §§54–62.
-4. Перенос рецептов 177–185 обратно в `docs/human-thought-algorithms/` (обратный `git mv`).
+4. Перенос рецептов 177–186 обратно в `docs/human-thought-algorithms/` (обратный `git mv` для 177–185, перенос для 186).
 
 ---
 
@@ -83,6 +84,7 @@
 3. Идентичность 15 untracked-файлов `00AR-04_*` с `origin/main` проверена попарно (`diff` байт-в-байт — идентичны).
 4. Относительных ссылок внутри рецептов 177–185 нет (проверено grep-ом) — перенос не создаёт битых ссылок; валидатор сканирует только `docs/**`, папка `PROPOSALS/` внерадиуса сканирования.
 5. Единственные документы со ссылками/упоминаниями на 177–185 — `human-thought-algorithms/README.md` и `22_EXTENSION_CLOSURE_LOG.md` — откачены к `origin/main`.
+6. Рецепт AL-186 (`PROPOSALS/recipes/186_TRUST_CALIBRATION_APPROPRIATE_RELIANCE_AND_TRUST_REPAIR.md`, добавлен 2026-12-18): `grep -c '^## '` = 12; `INV-186-001..020` — 20 уникальных; `EXP-P-186-01..15` — 15 уникальных; относительных ссылок наружу нет; `python3 tools/validate.py` после добавления — 0 ошибок, 7 предупреждений.
 
 ---
 
@@ -92,4 +94,5 @@
 2. **`stash@{0}: autostash`** — остался от прежнего `git pull` (создан 2026-12-15); не тронут, не применён, не удалён. Требуется решение владельца: просмотреть (`git stash show -p stash@{0}`), применить или удалить.
 3. **EXP-программы 163–185 не исполнялись**; рецепты остаются уровня L1 (проектные планы), как и было зафиксировано в `22_EXTENSION_CLOSURE_LOG.md`.
 4. **Параллельная AGI_php-сессия** продолжает коммитить (`d7f401e`, AL-138) в те же ветки — откат её трёх файлов выполнен по прямому решению владельца; при следующем pull возможны повторные расхождения, если сессия снова правит эти файлы.
-5. Номера **186+** для следующих рецептов серии свободны (проверяется grep-ом непосредственно перед записью, как и ранее).
+5. Номера **187+** для следующих рецептов серии свободны (проверяются grep-ом по `docs/`, `PROPOSALS/` и `origin/main` непосредственно перед записью, как и ранее; номер 186 проверен 2026-12-18 и занят этим рецептом).
+6. **AL-186** (калибровка доверия, создан 2026-12-18): структура проверена — 12 разделов, `INV-186-001..020`, `EXP-P-186-01..15`; валидация репозитория после добавления — 0 ошибок, 7 предупреждений. Ожидает решения владельца о регистрации вместе с остальными предложениями.
