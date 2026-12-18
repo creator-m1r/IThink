@@ -1161,3 +1161,26 @@ The focused SQLite persistence test covers:
 All PHP identity steps, including the SQLite persistence test and end-to-end governance fixture, were observed as successful in workflow run `50359474696`. The documentation structural validator was still running when this evidence entry was prepared, and C++ configure/build/integration steps had not yet started. No full-workflow success is claimed here.
 
 The first adapter increment does not yet prove MySQL/MariaDB behavior, multi-process SQLite contention, rollback under injected database failures, authenticated reviewer identity, cryptographic signatures, external head anchoring, or verified backup/restore. Those remain explicit follow-up work.
+
+## 20.8 Independent identity-ledger integrity inspection
+
+A read-only integrity monitor has been added as a distinct layer above the SQL persistence adapter:
+
+- `AGI_php/src/Identity/IdentityLedgerIntegrityMonitor.php`;
+- `AGI_php/tests/identity_decision_ledger_sql_store.php`;
+- `docs/architecture/00AR-04_AL-AR04_IDENTITY_LEDGER_INTEGRITY_MONITOR_CONTRACT.md`.
+
+The monitor separates local reconstruction validity from comparison with an externally retained checkpoint. It can create a deterministic checkpoint payload from a successfully loaded ledger, validate the checkpoint payload digest, and compare the stored record count and head hash against the checkpoint.
+
+The monitor does not create identity decisions, authenticate reviewers, repair ledgers, or claim checkpoint authenticity. Its report explicitly marks checkpoint authenticity as unverified. A digest stored beside a checkpoint is not a signature; the checkpoint must be retained outside the database failure domain, and a future signed envelope/key-management specification is required for publisher authentication.
+
+The SQLite persistence test now additionally covers:
+- failure injected between record insertion and head metadata update, proving rollback leaves both unchanged;
+- bounded write-lock contention between two independent PDO connections and the dedicated `IDV-SQL-018` diagnostic;
+- successful local integrity inspection;
+- deterministic checkpoint creation;
+- matching checkpoint verification;
+- rejection of a digest-valid checkpoint with a divergent head;
+- rejection of a checkpoint payload whose digest no longer matches.
+
+These are executable test additions, not yet CI evidence for the newest monitor commits. The two-connection lock test is not a multi-process race test. MySQL/MariaDB integration, signed checkpoints, independent timestamping, backup/restore drills, and database-enforced immutable rows remain unverified or unimplemented.
