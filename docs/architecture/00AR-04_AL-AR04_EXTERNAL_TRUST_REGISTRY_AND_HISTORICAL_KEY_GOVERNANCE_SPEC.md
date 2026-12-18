@@ -3,7 +3,7 @@
 **Идентификатор:** AL-AR04-IDV-TRUST-001  
 **Версия:** 1.0.0  
 **Дата:** 2026-12-18  
-**Статус:** PARTIALLY IMPLEMENTED — TR-01 CANONICAL SNAPSHOT CODEC AND TR-02 ROOT SIGNATURE VERIFICATION; SNAPSHOT CHAIN AND LIFECYCLE GOVERNANCE NOT IMPLEMENTED  
+**Статус:** PARTIALLY IMPLEMENTED — TR-01 SNAPSHOT CODEC, TR-02 ROOT SIGNATURE VERIFICATION, TR-03 SNAPSHOT CHAIN VALIDATION; KEY LIFECYCLE GOVERNANCE NOT IMPLEMENTED  
 **Область:** Identity checkpoint signatures, trust anchors, public-key lifecycle, historical validation  
 **Нормативное правило:** `ITHINK_NO_SIMPLIFICATION = TRUE`
 
@@ -532,9 +532,10 @@ As of this specification:
 - The checkpoint verifier accepts a caller-supplied key array and checks `status = ACTIVE`.
 - TR-01 canonical trust-registry payload codec and structural validator are implemented in `IdentityTrustRegistrySnapshotCodec` with a dedicated deterministic test file and CI step.
 - TR-02 root signature verification is implemented in `IdentityTrustRegistryRootSignatureVerifier`; it accepts root anchors only as caller-supplied configuration, verifies the canonical sealed payload using Ed25519, and has dedicated negative and positive tests in CI.
+- TR-03 ordered snapshot-chain validation is implemented in `IdentityTrustRegistrySnapshotChainValidator`; it verifies every root signature, contiguous sequence numbers, predecessor links, stable registry/policy identifiers, and append-only historical key/event prefixes.
 - Checkpoint digest and detached signature are independently checked.
 - The verifier explicitly reports that trust-registry source authenticity is not verified.
-- Snapshot-chain continuity, historical key validity, root-key bootstrap procedure, and key lifecycle event replay are not implemented. TR-02 verifies a root signature only against the independently supplied root-anchor configuration; it does not prove that the deployment bootstrapped that configuration correctly.
+- Key lifecycle transition replay, historical checkpoint-key authorization, root-key bootstrap procedure, and external retention/recovery are not implemented. TR-02 verifies signatures against independently supplied root-anchor configuration; it does not prove that deployment bootstrapped that configuration correctly.
 - No production root or checkpoint private key is stored in the repository.
 
 This document is a design contract, not evidence that the trust registry has been implemented. AL-AR04 identity governance remains incomplete until the implementation and acceptance gates above are independently verified.
@@ -599,3 +600,36 @@ Dedicated tests cover valid genesis authentication, unconfigured root ID, inacti
 The invalid-signature fixture uses a fixed all-zero signature byte sequence; no random fixture affects test determinism.
 
 TR-02 does not validate genesis bootstrap ceremony, registry chain continuity, sequence gaps, rollback, forks, immutable historical prefixes, key lifecycle transitions, checkpoint key authorization, or trusted timestamps. Those remain separate increments and gates.
+
+
+## 20. TR-03 implementation evidence — authenticated snapshot-chain validation
+
+**Implementation status:** implemented in repository; CI verification is pending for the final introducing commit.
+
+Files:
+- `AGI_php/src/Identity/IdentityTrustRegistrySnapshotChainValidator.php`
+- `AGI_php/tests/identity_trust_registry_snapshot_chain.php`
+- CI step: `Run identity trust registry snapshot chain tests`
+
+Public operation:
+`validateChain(array $signedSnapshots, array $configuredRootAnchors, ?string $expectedGenesisSha256 = null): array`.
+
+The validator accepts an explicitly ordered genesis-to-head list. Each entry contains the complete sealed payload and its root signature envelope. Every snapshot must independently pass TR-02 before its chain position is considered.
+
+Checks include:
+- non-empty ordered list;
+- optional externally pinned genesis digest;
+- genesis sequence zero and null predecessor;
+- contiguous sequence equal to the list position;
+- duplicate sequence and same-sequence fork detection;
+- exact predecessor digest link;
+- stable registry and policy identifiers;
+- preservation of every historical key and lifecycle event in exact canonical record form and original list position;
+- exact introduced-in-sequence value for every newly appended key/event;
+- root signature authentication of every snapshot.
+
+The validator does not sort snapshots, choose a fork winner, fill a missing sequence, repair a broken chain, or mutate inputs. It reports chain verification separately from lifecycle-event semantic verification.
+
+Tests cover a valid two-snapshot chain, external genesis pin success/failure, sequence gap, wrong predecessor, same-sequence fork, rollback/duplicate sequence, registry ID change, key/event removal, key mutation, retroactive insertion, invalid root signature, and input immutability.
+
+TR-03 cannot discover snapshots omitted from its input. Production completeness still depends on independent external retention/inventory and a correctly bootstrapped root trust anchor. It does not replay lifecycle transitions or decide historical key authorization.
