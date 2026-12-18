@@ -29,7 +29,7 @@ Supported report kinds:
 
 Rejected, incomplete, unauthenticated, or semantically invalid reports MUST NOT be sealed as successful audit results by this component.
 
-The component does not rewrite the original report in place.
+The component does not rewrite the original report in place. It does not rerun TR-03 or TR-04: `chain_verified` and `lifecycle_semantics_verified` are producer-declared fields, not independently established by this canonicalizer.
 
 ## 3. Public API
 
@@ -126,7 +126,7 @@ These claims require independent controls.
 
 Seal success:
 - `IDENTITY_TRUST_LIFECYCLE_REPORT_SEALED`;
-- digest-covered explicit markers: `report_signature_status = NOT_SIGNED`, `report_authenticity_verified = false`, `trusted_timestamp_verified = false`, `independent_retention_verified = false`;
+- digest-covered explicit markers: `report_signature_status = NOT_SIGNED`, `report_authenticity_verified = false`, `source_chain_reverified = false`, `trusted_timestamp_verified = false`, `independent_retention_verified = false`;
 - `report_kind`;
 - `report_sha256`;
 - `sealed_report`;
