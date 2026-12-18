@@ -219,7 +219,7 @@ AL289 объединяет эти результаты в паспорт пат�
 - `RecommendationGuard`
 - `PatternCatalogEntry`
 - `PatternCatalogVersion`
-- `PatternRelationType`
+- `PatternRelationshipRecord`
 - `PatternSpecialization`
 - `PatternGeneralization`
 - `PatternCombination`
