@@ -34,7 +34,10 @@
           "column_start": 3
         }
       ],
-      "token_count": 1
+      "token_count": 1,
+      "expected_tokens": [
+        "AL-AR04-215"
+      ]
     },
     {
       "id": "LEX-CANON-002",
@@ -53,7 +56,10 @@
           "column_start": 20
         }
       ],
-      "token_count": 1
+      "token_count": 1,
+      "expected_tokens": [
+        "AL-AR04-219"
+      ]
     },
     {
       "id": "LEX-COMPACT-001",
@@ -88,7 +94,12 @@
           "column_start": 25
         }
       ],
-      "token_count": 3
+      "token_count": 3,
+      "expected_tokens": [
+        "AL-215",
+        "AL-216",
+        "AL-217"
+      ]
     },
     {
       "id": "LEX-SUB-001",
@@ -115,7 +126,11 @@
           "column_start": 41
         }
       ],
-      "token_count": 2
+      "token_count": 2,
+      "expected_tokens": [
+        "AL-AR04-219-A01",
+        "AL-AR04-219"
+      ]
     },
     {
       "id": "LEX-SUB-002",
@@ -134,7 +149,10 @@
           "column_start": 26
         }
       ],
-      "token_count": 1
+      "token_count": 1,
+      "expected_tokens": [
+        "AL-AR04-221-A40"
+      ]
     },
     {
       "id": "LEX-MULTI-001",
@@ -177,7 +195,13 @@
           "column_start": 40
         }
       ],
-      "token_count": 4
+      "token_count": 4,
+      "expected_tokens": [
+        "AL-AR04-078",
+        "AL-AR04-079",
+        "AL-AR04-080",
+        "AL-AR04-081"
+      ]
     },
     {
       "id": "LEX-UNICODE-001",
@@ -204,7 +228,11 @@
           "column_start": 36
         }
       ],
-      "token_count": 2
+      "token_count": 2,
+      "expected_tokens": [
+        "AL-AR04-217",
+        "AL-AR04-218"
+      ]
     },
     {
       "id": "LEX-CODE-001",
@@ -231,7 +259,11 @@
           "column_start": 34
         }
       ],
-      "token_count": 2
+      "token_count": 2,
+      "expected_tokens": [
+        "AL-AR04-223",
+        "AL-AR04-222"
+      ]
     },
     {
       "id": "LEX-JSON-001",
@@ -266,7 +298,12 @@
           "column_start": 57
         }
       ],
-      "token_count": 3
+      "token_count": 3,
+      "expected_tokens": [
+        "AL-AR04-230",
+        "AL-AR04-217",
+        "AL-AR04-219"
+      ]
     },
     {
       "id": "LEX-YAML-001",
@@ -293,7 +330,11 @@
           "column_start": 10
         }
       ],
-      "token_count": 2
+      "token_count": 2,
+      "expected_tokens": [
+        "AL-AR04-220",
+        "AL-AR04-218"
+      ]
     },
     {
       "id": "LEX-MD-001",
@@ -320,7 +361,11 @@
           "column_start": 17
         }
       ],
-      "token_count": 2
+      "token_count": 2,
+      "expected_tokens": [
+        "AL-AR04-222",
+        "AL-AR04-218"
+      ]
     },
     {
       "id": "LEX-FENCE-001",
@@ -339,7 +384,10 @@
           "column_start": 8
         }
       ],
-      "token_count": 1
+      "token_count": 1,
+      "expected_tokens": [
+        "AL-AR04-221"
+      ]
     },
     {
       "id": "LEX-URL-001",
@@ -366,7 +414,11 @@
           "column_start": 41
         }
       ],
-      "token_count": 2
+      "token_count": 2,
+      "expected_tokens": [
+        "AL-AR04-215",
+        "AL-AR04-216"
+      ]
     },
     {
       "id": "LEX-BOUNDARY-001",
@@ -375,7 +427,8 @@
       "expected": [],
       "purpose": "reject embedded alphanumeric tokens",
       "expected_occurrences": [],
-      "token_count": 0
+      "token_count": 0,
+      "expected_tokens": []
     },
     {
       "id": "LEX-INCOMPLETE-001",
@@ -384,7 +437,8 @@
       "expected": [],
       "purpose": "reject incomplete prefix",
       "expected_occurrences": [],
-      "token_count": 0
+      "token_count": 0,
+      "expected_tokens": []
     },
     {
       "id": "LEX-WIDTH-001",
@@ -393,7 +447,8 @@
       "expected": [],
       "purpose": "reject unsupported numeric widths",
       "expected_occurrences": [],
-      "token_count": 0
+      "token_count": 0,
+      "expected_tokens": []
     },
     {
       "id": "LEX-SUFFIX-001",
@@ -410,7 +465,8 @@
           "column_start": 1
         }
       ],
-      "token_count": 1
+      "token_count": 1,
+      "expected_tokens": []
     },
     {
       "id": "LEX-OVERLAP-001",
@@ -429,7 +485,10 @@
           "column_start": 1
         }
       ],
-      "token_count": 1
+      "token_count": 1,
+      "expected_tokens": [
+        "AL-AR04-219-A01"
+      ]
     },
     {
       "id": "LEX-RANGE-001",
@@ -448,7 +507,10 @@
           "column_start": 11
         }
       ],
-      "token_count": 1
+      "token_count": 1,
+      "expected_tokens": [
+        "AL-AR04-199"
+      ]
     },
     {
       "id": "LEX-COMPACT-RANGE-001",
@@ -467,7 +529,10 @@
           "column_start": 11
         }
       ],
-      "token_count": 1
+      "token_count": 1,
+      "expected_tokens": [
+        "AL-214"
+      ]
     },
     {
       "id": "LEX-CASE-001",
@@ -476,7 +541,8 @@
       "expected": [],
       "purpose": "noncanonical case must not be silently normalized",
       "expected_occurrences": [],
-      "token_count": 0
+      "token_count": 0,
+      "expected_tokens": []
     },
     {
       "id": "LEX-UNICODE-BOUNDARY-001",
