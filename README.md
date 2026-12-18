@@ -748,3 +748,13 @@ IThink — не утверждение, что мозг работает как 
 - Закреплено: предложение не является командой; решение не является разрешением; разрешение не доказывает исполнение; acknowledgement не доказывает результат; неизвестный исход запрещает слепой повтор; физические действия требуют независимого аппаратного safety-контура.
 - Инженерные основания: NIST AI RMF 1.0; Microsoft Azure Saga; AWS Saga orchestration; Temporal Durable Execution, Activity Definition и Retry Policies; Essam (2026) о runtime assurance LLM-систем. Ограничения переноса включены в спецификацию.
 - Статус L1: архитектурная спецификация и проектные сценарии; реализация, выполнение тестов и независимая валидация IThink не заявляются.
+
+
+## AL-AR04-310 — обратная связь, оценка последствий и обучение на результатах действий
+
+- Спецификация: `docs/architecture/AL-AR04-310/00AR-04_AL-AR04-310_FEEDBACK_OUTCOME_EVALUATION_AND_LEARNING.md`.
+- 162,322 символа; 51 процедура AL310.01–AL310.51; 56 архитектурных инвариантов INV310-01–INV310-56; 52 проектных тестовых сценария T310-01–T310-52; 116 проектных типов данных в 6 семействах.
+- Охват: предварительная регистрация прогнозов, baseline, сбор и проверка provenance наблюдений, outcome classification, decomposition of prediction/execution/measurement/model errors, causal assessment, calibration, drift monitoring, feedback-loop safety, learning candidates, independent validation, governance, canary и rollback.
+- Закреплено: прогноз неизменяем; missing data не равны нулю; receipt не равен независимому подтверждению; correlation не равна causation; UNKNOWN/NOT_EVALUABLE не приравниваются к FAILURE; drift не запускает автоматическое переобучение; self-generated evidence не считается независимым; production changes требуют отдельного approval.
+- Научные основания: NIST AI 800-4 (2026), NIST AI RMF 1.0, NIST Manage 4.1, Hinder et al. (2024), Lukats et al. (2024/2025), Weinberg et al. (2025), Zeng et al. (2025), Pan et al. (ICML 2024), eLife (2021). Ограничения переноса включены в спецификацию.
+- Статус L1: архитектурная спецификация и проектные сценарии; реализация, выполнение тестов и независимая валидация IThink не заявляются.
