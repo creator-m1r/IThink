@@ -7,6 +7,7 @@ use IThink\AgiPhp\Identity\IdentityTrustKeyLifecycleReplay;
 use IThink\AgiPhp\Identity\IdentityTrustLifecycleReportCanonicalizer;
 use IThink\AgiPhp\Identity\IdentityTrustLifecycleRetentionPackageBuilder;
 use IThink\AgiPhp\Identity\IdentityTrustLifecycleRetentionReceiptVerifier;
+use IThink\AgiPhp\Identity\IdentityTrustLifecycleRetentionReadBackVerifier;
 use IThink\AgiPhp\Identity\IdentityTrustRegistryRootSignatureVerifier;
 use IThink\AgiPhp\Identity\IdentityTrustRegistrySnapshotChainValidator;
 use IThink\AgiPhp\Identity\IdentityTrustRegistrySnapshotCodec;
@@ -20,6 +21,7 @@ $codec = new IdentityTrustRegistrySnapshotCodec();
 $canonicalizer = new IdentityTrustLifecycleReportCanonicalizer($codec);
 $packageBuilder = new IdentityTrustLifecycleRetentionPackageBuilder($canonicalizer, $codec);
 $receiptVerifier = new IdentityTrustLifecycleRetentionReceiptVerifier($packageBuilder, $codec);
+$readBackVerifier = new IdentityTrustLifecycleRetentionReadBackVerifier($packageBuilder, $receiptVerifier, $codec);
 $replay = new IdentityTrustKeyLifecycleReplay(
     new IdentityTrustRegistrySnapshotChainValidator(
         $codec,
@@ -208,6 +210,26 @@ $retentionBeforeStorageEnvelope['signature']['signature_base64'] = base64_encode
 );
 checkRetention('retention expiry cannot precede provider-stated storage time',
     ($receiptVerifier->verify($package, $retentionBeforeStorageEnvelope, $providerTrust)['diagnostics'][0]['diagnostic_code'] ?? null) === 'IDV-RET-012');
+
+$readBack = $readBackVerifier->verify($package, $package, $envelope, $providerTrust);
+checkRetention('read-back content matching signed receipt is accepted',
+    ($readBack['status'] ?? null) === 'IDENTITY_TRUST_RETENTION_READ_BACK_CONTENT_MATCHED'
+    && ($readBack['retrieved_content_matches_receipt_bound_package'] ?? false) === true);
+
+checkRetention('read-back does not claim authenticated transport, trusted time, or future availability',
+    ($readBack['retrieval_channel_authenticated'] ?? true) === false
+    && ($readBack['retrieval_time_trusted'] ?? true) === false
+    && ($readBack['future_availability_verified'] ?? true) === false);
+
+$alteredReadBack = $package;
+$alteredReadBack['manifest']['retention_policy_id'] = 'altered-after-read';
+checkRetention('read-back object differing from receipt-bound package is rejected',
+    ($readBackVerifier->verify($package, $alteredReadBack, $envelope, $providerTrust)['diagnostics'][0]['diagnostic_code'] ?? null) === 'IDV-RET-021');
+
+$invalidReceiptReadBack = $envelope;
+$invalidReceiptReadBack['signature']['signature_base64'] = base64_encode(str_repeat("\\0", SODIUM_CRYPTO_SIGN_BYTES));
+checkRetention('read-back cannot pass without a valid provider receipt',
+    ($readBackVerifier->verify($package, $package, $invalidReceiptReadBack, $providerTrust)['diagnostics'][0]['diagnostic_code'] ?? null) === 'IDV-RET-023');
 
 $changedReceipt = $envelope;
 $changedReceipt['receipt']['storage_object_id'] = 'object-substituted';
