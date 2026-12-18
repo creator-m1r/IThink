@@ -3,7 +3,7 @@
 **Идентификатор:** AL-AR04-IDV-TR04  
 **Версия:** 1.0.0  
 **Дата:** 2026-12-18  
-**Статус:** SPECIFICATION — IMPLEMENTATION NOT STARTED  
+**Статус:** PARTIALLY IMPLEMENTED — LC-01–LC-05 IMPLEMENTED; LC-06 CANONICAL REPORT DIGEST ADDED; LATEST EXTENDED CI PENDING  
 **Prerequisites:** TR-01 snapshot codec, TR-02 root signature verifier, TR-03 authenticated snapshot-chain validator  
 **Нормативное правило:** `ITHINK_NO_SIMPLIFICATION = TRUE`
 
@@ -458,3 +458,26 @@ Tests added for state reconstruction across UNREGISTERED, REGISTERED, ACTIVE, SU
 The implementation does not yet produce canonical signed query reports or independently retained provenance packages. It does not authenticate underlying evidence references or establish trusted time. LC-06 remains open for report canonicalization, provenance packaging, broader policy matrix tests, and final acceptance review.
 
 The parent feature MUST remain PARTIALLY IMPLEMENTED until LC-05 workflow verification and LC-06 acceptance gates complete.
+
+
+## 16. LC-06 canonical replay/query report integrity implementation
+
+Specification:
+`00AR-04_AL-AR04_IDENTITY_TRUST_LIFECYCLE_REPORT_CANONICALIZATION_AND_PROVENANCE_SPEC.md`.
+
+Implementation:
+- `AGI_php/src/Identity/IdentityTrustLifecycleReportCanonicalizer.php`;
+- `AGI_php/tests/identity_trust_lifecycle_report_canonicalizer.php`;
+- CI step `Run canonical identity lifecycle report tests`.
+
+The canonicalizer supports accepted/indeterminate lifecycle replay and historical query reports. It adds a format version, report kind, and SHA-256 digest over canonical JSON. Verification detects payload tampering and rejects malformed/incomplete envelopes.
+
+The component explicitly reports:
+- `signature_status = NOT_SIGNED` at seal time;
+- `report_authenticity_verified = false`;
+- `trusted_timestamp_verified = false`;
+- `independent_retention_verified = false`.
+
+The digest is not a signature, a trusted timestamp, or proof of independent storage. The component never accesses private keys and never performs external storage.
+
+The first dedicated LC-06 test stage passed. Additional tests were added for compromise-history tampering, list-order integrity, and absence of private-key material; the latest expanded test stage and full workflow remain pending. The parent feature MUST remain PARTIALLY IMPLEMENTED.
