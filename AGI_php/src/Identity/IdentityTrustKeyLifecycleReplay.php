@@ -1,0 +1,554 @@
+<?php
+declare(strict_types=1);
+
+namespace IThink\AgiPhp\Identity;
+
+use DateTimeImmutable;
+use Throwable;
+
+/**
+ * Deterministically replays lifecycle events from a root-authenticated,
+ * append-only trust-registry snapshot chain.
+ *
+ * Operational state and compromise evidence are independent timelines.
+ * The reducer is read-only and never repairs or rewrites signed events.
+ */
+final class IdentityTrustKeyLifecycleReplay
+{
+    public const POLICY_VERSION = '1.0.0';
+
+    private const OPERATIONAL_EVENTS = [
+        'KEY_REGISTERED',
+        'KEY_ACTIVATED',
+        'KEY_SUSPENDED',
+        'KEY_REACTIVATED',
+        'KEY_REVOKED',
+        'KEY_EXPIRED',
+        'KEY_REPLACED',
+    ];
+
+    public function __construct(
+        private readonly IdentityTrustRegistrySnapshotChainValidator $chainValidator = new IdentityTrustRegistrySnapshotChainValidator()
+    ) {
+    }
+
+    /**
+     * @param array<int,array{payload:array<string,mixed>,envelope:array<string,mixed>}> $signedSnapshots
+     * @param array<string,array<string,mixed>> $configuredRootAnchors
+     * @return array<string,mixed>
+     */
+    public function replay(
+        array $signedSnapshots,
+        array $configuredRootAnchors,
+        string $policyVersion = self::POLICY_VERSION,
+        ?string $expectedGenesisSha256 = null
+    ): array {
+        if ($policyVersion !== self::POLICY_VERSION) {
+            return $this->failure('IDV-LC-018', 'Unsupported lifecycle replay policy version: ' . $policyVersion);
+        }
+
+        $chainReport = $this->chainValidator->validateChain(
+            $signedSnapshots,
+            $configuredRootAnchors,
+            $expectedGenesisSha256
+        );
+        if (($chainReport['status'] ?? null) !== 'IDENTITY_TRUST_REGISTRY_CHAIN_VERIFIED') {
+            return [
+                'status' => 'IDENTITY_TRUST_LIFECYCLE_REPLAY_REJECTED',
+                'diagnostics' => [[
+                    'diagnostic_code' => 'IDV-LC-019',
+                    'severity' => 'ERROR',
+                    'message' => 'Lifecycle replay requires a chain accepted by TR-03.',
+                ]],
+                'chain_report' => $chainReport,
+                'input_mutated' => false,
+            ];
+        }
+
+        $headPayload = $signedSnapshots[count($signedSnapshots) - 1]['payload'];
+        $keys = [];
+        foreach ($headPayload['keys'] as $key) {
+            $keys[$key['key_id']] = [
+                'identity' => $key,
+                'operational_state' => 'UNREGISTERED',
+                'registered' => false,
+                'registration_event_id' => null,
+                'last_operational_effective_at' => null,
+                'last_recorded_at' => null,
+                'last_suspension_event_id' => null,
+                'unresolved_compromise_event_id' => null,
+                'operational_transitions' => [],
+                'compromise_history' => [],
+                'compromise_uncertain' => false,
+                'replacement_key_id' => null,
+            ];
+        }
+
+        $eventIds = [];
+        $eventById = [];
+        $globalLastRecordedAt = null;
+        $eventCount = 0;
+        $operationalTransitionCount = 0;
+        $compromiseDeclarationCount = 0;
+        $unresolvedCompromiseCount = 0;
+        $indeterminate = false;
+        $diagnostics = [];
+
+        foreach ($signedSnapshots as $snapshot) {
+            $sequence = $snapshot['payload']['sequence'];
+            foreach ($snapshot['payload']['events'] as $event) {
+                // TR-03 proves the prefix property; replay each event only once,
+                // using the latest head payload as the complete event log.
+                if (isset($eventIds[$event['event_id']])) {
+                    continue;
+                }
+                $eventIds[$event['event_id']] = true;
+                $eventById[$event['event_id']] = $event;
+            }
+        }
+
+        // The latest authenticated snapshot contains the entire append-only event
+        // prefix. Iterate it once, retaining its exact order and introduction seq.
+        $eventById = [];
+        foreach ($headPayload['events'] as $event) {
+            $eventById[$event['event_id']] = $event;
+        }
+
+        foreach ($headPayload['events'] as $event) {
+            $eventCount++;
+            $eventId = $event['event_id'];
+            $keyId = $event['key_id'];
+            $type = $event['event_type'];
+            $introducedSequence = $event['introduced_in_sequence'];
+
+            if (!isset($keys[$keyId])) {
+                return $this->eventFailure('IDV-LC-002', 'Lifecycle event references an unknown key.', $event);
+            }
+
+            $recordedAt = $this->parseTimestamp($event['recorded_at']);
+            if ($recordedAt === null) {
+                return $this->eventFailure('IDV-LC-017', 'Event recorded_at timestamp is invalid.', $event);
+            }
+            if ($globalLastRecordedAt !== null && $recordedAt < $globalLastRecordedAt) {
+                return $this->eventFailure('IDV-LC-006', 'Event recorded_at regresses in append order.', $event);
+            }
+            $globalLastRecordedAt = $recordedAt;
+
+            $state =& $keys[$keyId];
+            $effectiveAt = $this->parseTimestamp($event['effective_at']);
+            if ($effectiveAt === null) {
+                unset($state);
+                return $this->eventFailure('IDV-LC-017', 'Event effective_at timestamp is invalid.', $event);
+            }
+
+            if (in_array($type, self::OPERATIONAL_EVENTS, true)) {
+                if ($state['last_operational_effective_at'] !== null
+                    && $effectiveAt < $state['last_operational_effective_at']) {
+                    unset($state);
+                    return $this->eventFailure('IDV-LC-007', 'Ordinary operational effective_at regresses for this key.', $event);
+                }
+            }
+
+            $supersedes = $event['supersedes_event_id'];
+            if ($supersedes !== null) {
+                if (!isset($eventById[$supersedes])) {
+                    unset($state);
+                    return $this->eventFailure('IDV-LC-008', 'Supersession reference is dangling or points forward.', $event);
+                }
+                $priorEvent = $eventById[$supersedes];
+                if ($priorEvent['key_id'] !== $keyId || $priorEvent['event_id'] === $eventId) {
+                    unset($state);
+                    return $this->eventFailure('IDV-LC-009', 'Supersession reference belongs to another key or references itself.', $event);
+                }
+            }
+
+            if ($type === 'KEY_REGISTERED') {
+                if ($state['registered']) {
+                    unset($state);
+                    return $this->eventFailure('IDV-LC-004', 'Key has more than one registration event.', $event);
+                }
+                if ($state['identity']['introduced_in_sequence'] !== $introducedSequence) {
+                    unset($state);
+                    return $this->eventFailure('IDV-LC-004', 'Registration sequence differs from key identity introduction sequence.', $event);
+                }
+                if ($supersedes !== null) {
+                    unset($state);
+                    return $this->eventFailure('IDV-LC-008', 'Registration event cannot supersede another event.', $event);
+                }
+                $state['registered'] = true;
+                $state['operational_state'] = 'REGISTERED';
+                $state['registration_event_id'] = $eventId;
+                $this->appendOperationalTransition($state, $event);
+                $state['last_operational_effective_at'] = $effectiveAt;
+                $operationalTransitionCount++;
+                unset($state);
+                continue;
+            }
+
+            if (!$state['registered']) {
+                unset($state);
+                return $this->eventFailure('IDV-LC-003', 'Key lifecycle event occurs before its registration event.', $event);
+            }
+
+            if ($type === 'KEY_COMPROMISE_DECLARED') {
+                $eventData = $event['event_data'] ?? null;
+                $validation = $this->validateCompromiseDeclaration($eventData, $event);
+                if ($validation !== null) {
+                    unset($state);
+                    return $validation;
+                }
+                if ($state['unresolved_compromise_event_id'] !== null) {
+                    if ($supersedes !== $state['unresolved_compromise_event_id']) {
+                        unset($state);
+                        return $this->eventFailure('IDV-LC-015', 'A new compromise declaration must explicitly supersede the unresolved declaration.', $event);
+                    }
+                } elseif ($supersedes !== null) {
+                    unset($state);
+                    return $this->eventFailure('IDV-LC-008', 'Compromise declaration supersedes an event when no unresolved declaration exists.', $event);
+                }
+
+                $state['unresolved_compromise_event_id'] = $eventId;
+                $state['compromise_history'][] = [
+                    'event_id' => $eventId,
+                    'event_type' => $type,
+                    'effective_at' => $event['effective_at'],
+                    'recorded_at' => $event['recorded_at'],
+                    'event_data' => $eventData,
+                    'evidence_refs' => $event['evidence_refs'],
+                    'introduced_in_sequence' => $introducedSequence,
+                    'cleared_by_event_id' => null,
+                ];
+                $compromiseDeclarationCount++;
+                if ($eventData['boundary_status'] === 'UNKNOWN'
+                    || $eventData['compromise_classification'] !== 'CONFIRMED'
+                    || $eventData['evidence_status'] !== 'VERIFIED') {
+                    $state['compromise_uncertain'] = true;
+                    $indeterminate = true;
+                }
+                unset($state);
+                continue;
+            }
+
+            if ($type === 'KEY_COMPROMISE_CLEARED') {
+                if ($state['unresolved_compromise_event_id'] === null
+                    || $supersedes !== $state['unresolved_compromise_event_id']) {
+                    unset($state);
+                    return $this->eventFailure('IDV-LC-016', 'Compromise clearance must supersede the exact unresolved declaration.', $event);
+                }
+                $eventData = $event['event_data'] ?? null;
+                if (!is_array($eventData)
+                    || array_is_list($eventData)
+                    || !is_string($eventData['clearance_basis'] ?? null)
+                    || trim($eventData['clearance_basis']) === '') {
+                    unset($state);
+                    return $this->eventFailure('IDV-LC-001', 'Compromise clearance requires a non-empty event_data.clearance_basis.', $event);
+                }
+                foreach ($state['compromise_history'] as &$historyEntry) {
+                    if ($historyEntry['event_id'] === $supersedes) {
+                        $historyEntry['cleared_by_event_id'] = $eventId;
+                        break;
+                    }
+                }
+                unset($historyEntry);
+                $state['compromise_history'][] = [
+                    'event_id' => $eventId,
+                    'event_type' => $type,
+                    'effective_at' => $event['effective_at'],
+                    'recorded_at' => $event['recorded_at'],
+                    'event_data' => $eventData,
+                    'evidence_refs' => $event['evidence_refs'],
+                    'introduced_in_sequence' => $introducedSequence,
+                    'cleared_compromise_event_id' => $supersedes,
+                ];
+                $state['unresolved_compromise_event_id'] = null;
+                $state['compromise_uncertain'] = false;
+                unset($state);
+                continue;
+            }
+
+            $transition = $this->applyOperationalTransition($type, $event, $state, $keys, $eventById);
+            if ($transition !== null) {
+                unset($state);
+                return $transition;
+            }
+            $this->appendOperationalTransition($state, $event);
+            $state['last_operational_effective_at'] = $effectiveAt;
+            $state['last_recorded_at'] = $recordedAt;
+            $operationalTransitionCount++;
+            unset($state);
+        }
+
+        $keyReports = [];
+        foreach ($keys as $keyId => $state) {
+            if (!$state['registered']) {
+                return $this->failure('IDV-LC-003', 'Key record has no registration event.', ['key_id' => $keyId]);
+            }
+            if ($state['unresolved_compromise_event_id'] !== null) {
+                $unresolvedCompromiseCount++;
+            }
+            $keyReports[$keyId] = [
+                'key_identity' => $state['identity'],
+                'registration_event_id' => $state['registration_event_id'],
+                'operational_state' => $state['operational_state'],
+                'operational_transitions' => $state['operational_transitions'],
+                'compromise_history' => $state['compromise_history'],
+                'unresolved_compromise_event_id' => $state['unresolved_compromise_event_id'],
+                'compromise_uncertain' => $state['compromise_uncertain'],
+                'replacement_key_id' => $state['replacement_key_id'],
+            ];
+        }
+        ksort($keyReports, SORT_STRING);
+
+        return [
+            'status' => $indeterminate
+                ? 'IDENTITY_TRUST_LIFECYCLE_REPLAY_INDETERMINATE'
+                : 'IDENTITY_TRUST_LIFECYCLE_REPLAY_VERIFIED',
+            'policy_version' => $policyVersion,
+            'registry_id' => $chainReport['registry_id'],
+            'policy_id' => $chainReport['policy_id'],
+            'genesis_sha256' => $chainReport['genesis_sha256'],
+            'head_sha256' => $chainReport['head_sha256'],
+            'head_sequence' => $chainReport['head_sequence'],
+            'snapshot_count' => $chainReport['snapshot_count'],
+            'key_count' => count($keyReports),
+            'event_count' => $eventCount,
+            'operational_transition_count' => $operationalTransitionCount,
+            'compromise_declaration_count' => $compromiseDeclarationCount,
+            'unresolved_compromise_count' => $unresolvedCompromiseCount,
+            'keys' => $keyReports,
+            'chain_verified' => true,
+            'lifecycle_semantics_verified' => true,
+            'trusted_timestamps_verified' => false,
+            'input_mutated' => false,
+            'diagnostics' => $diagnostics,
+            'limitations' => [
+                'Event timestamps are authenticated publisher claims, not trusted timestamp assertions.',
+                'Compromise boundaries are evidence claims and may remain unknown or indeterminate.',
+                'This replay does not decide historical checkpoint-signature acceptance; TR-05 must apply the selected historical policy.',
+                'Evidence references are preserved but their underlying documents are not authenticated by this reducer.',
+            ],
+        ];
+    }
+
+    /**
+     * @param array<string,mixed> $eventData
+     * @param array<string,mixed> $event
+     * @return array<string,mixed>|null
+     */
+    private function validateCompromiseDeclaration($eventData, array $event): ?array
+    {
+        if (!is_array($eventData) || array_is_list($eventData)) {
+            return $this->eventFailure('IDV-LC-013', 'Compromise declaration requires an event_data object.', $event);
+        }
+        $classification = $eventData['compromise_classification'] ?? null;
+        $boundary = $eventData['boundary_status'] ?? null;
+        $earliest = $eventData['earliest_known_compromise_at'] ?? null;
+        $latest = $eventData['latest_known_compromise_at'] ?? null;
+        $retroactivity = $eventData['retroactivity_policy'] ?? null;
+        $evidenceStatus = $eventData['evidence_status'] ?? null;
+        $reviewer = $eventData['reviewer_id'] ?? null;
+
+        if (!in_array($classification, ['CONFIRMED', 'SUSPECTED', 'POTENTIAL'], true)
+            || !in_array($boundary, ['KNOWN', 'BOUNDED', 'UNKNOWN'], true)
+            || !in_array($retroactivity, [
+                'REJECT_FROM_EARLIEST_BOUNDARY',
+                'INDETERMINATE_WITHIN_BOUND',
+                'INDETERMINATE_ALL_UNPROVEN_HISTORY',
+                'REJECT_ALL_HISTORY',
+            ], true)
+            || !in_array($evidenceStatus, ['VERIFIED', 'UNVERIFIED', 'CONFLICTING'], true)
+            || !is_string($reviewer)
+            || trim($reviewer) === ''
+            || count($event['evidence_refs']) === 0) {
+            return $this->eventFailure('IDV-LC-013', 'Compromise declaration metadata or evidence is incomplete.', $event);
+        }
+
+        if ($boundary === 'KNOWN') {
+            if (!is_string($earliest) || $latest !== null
+                || $this->parseTimestamp($earliest) === null
+                || $retroactivity !== 'REJECT_FROM_EARLIEST_BOUNDARY') {
+                return $this->eventFailure('IDV-LC-014', 'KNOWN compromise boundary requires one valid earliest timestamp and REJECT_FROM_EARLIEST_BOUNDARY.', $event);
+            }
+        } elseif ($boundary === 'BOUNDED') {
+            if (!is_string($earliest) || !is_string($latest)
+                || $this->parseTimestamp($earliest) === null
+                || $this->parseTimestamp($latest) === null
+                || $this->parseTimestamp($earliest) > $this->parseTimestamp($latest)
+                || !in_array($retroactivity, ['INDETERMINATE_WITHIN_BOUND', 'REJECT_FROM_EARLIEST_BOUNDARY'], true)) {
+                return $this->eventFailure('IDV-LC-014', 'BOUNDED compromise boundary requires valid ordered earliest/latest timestamps and an explicit compatible policy.', $event);
+            }
+        } else {
+            if ($earliest !== null || $latest !== null
+                || !in_array($retroactivity, ['INDETERMINATE_ALL_UNPROVEN_HISTORY', 'REJECT_ALL_HISTORY'], true)) {
+                return $this->eventFailure('IDV-LC-014', 'UNKNOWN compromise boundary must not invent timestamps and requires a conservative explicit policy.', $event);
+            }
+        }
+        return null;
+    }
+
+    /**
+     * @param array<string,mixed> $event
+     * @param array<string,mixed> $state
+     * @param array<string,array<string,mixed>> $keys
+     * @param array<string,array<string,mixed>> $eventById
+     * @return array<string,mixed>|null
+     */
+    private function applyOperationalTransition(
+        string $type,
+        array $event,
+        array &$state,
+        array &$keys,
+        array $eventById
+    ): ?array {
+        $current = $state['operational_state'];
+        $supersedes = $event['supersedes_event_id'];
+
+        if (in_array($current, ['REVOKED', 'EXPIRED', 'REPLACED'], true)) {
+            return $this->eventFailure('IDV-LC-010', 'Terminal key state cannot receive another operational transition.', $event);
+        }
+
+        if ($type === 'KEY_ACTIVATED') {
+            if ($current !== 'REGISTERED' || $supersedes !== null) {
+                return $this->eventFailure('IDV-LC-005', 'KEY_ACTIVATED requires REGISTERED state and no supersession reference.', $event);
+            }
+            $state['operational_state'] = 'ACTIVE';
+            return null;
+        }
+        if ($type === 'KEY_SUSPENDED') {
+            if ($current !== 'ACTIVE' || $supersedes !== null) {
+                return $this->eventFailure('IDV-LC-005', 'KEY_SUSPENDED requires ACTIVE state and no supersession reference.', $event);
+            }
+            $state['operational_state'] = 'SUSPENDED';
+            $state['last_suspension_event_id'] = $event['event_id'];
+            return null;
+        }
+        if ($type === 'KEY_REACTIVATED') {
+            if ($current !== 'SUSPENDED'
+                || $state['last_suspension_event_id'] === null
+                || $supersedes !== $state['last_suspension_event_id']) {
+                return $this->eventFailure('IDV-LC-008', 'KEY_REACTIVATED must supersede the exact latest suspension event.', $event);
+            }
+            $priorSuspension = $eventById[$supersedes];
+            if ($this->parseTimestamp($event['effective_at']) <= $this->parseTimestamp($priorSuspension['effective_at'])) {
+                return $this->eventFailure('IDV-LC-007', 'Reactivation must take effect after the referenced suspension.', $event);
+            }
+            $state['operational_state'] = 'ACTIVE';
+            $state['last_suspension_event_id'] = null;
+            return null;
+        }
+        if ($type === 'KEY_REVOKED') {
+            if (!in_array($current, ['REGISTERED', 'ACTIVE', 'SUSPENDED'], true) || $supersedes !== null) {
+                return $this->eventFailure('IDV-LC-005', 'KEY_REVOKED requires a non-terminal registered key and no supersession reference.', $event);
+            }
+            $state['operational_state'] = 'REVOKED';
+            return null;
+        }
+        if ($type === 'KEY_EXPIRED') {
+            if (!in_array($current, ['ACTIVE', 'SUSPENDED'], true) || $supersedes !== null) {
+                return $this->eventFailure('IDV-LC-005', 'KEY_EXPIRED requires ACTIVE or SUSPENDED state and no supersession reference.', $event);
+            }
+            $state['operational_state'] = 'EXPIRED';
+            return null;
+        }
+        if ($type === 'KEY_REPLACED') {
+            $eventData = $event['event_data'] ?? null;
+            if (!in_array($current, ['ACTIVE', 'SUSPENDED'], true)
+                || !is_array($eventData)
+                || array_is_list($eventData)
+                || !is_string($eventData['replacement_key_id'] ?? null)
+                || trim($eventData['replacement_key_id']) === ''
+                || !is_string($eventData['replacement_reason'] ?? null)
+                || trim($eventData['replacement_reason']) === '') {
+                return $this->eventFailure('IDV-LC-011', 'KEY_REPLACED requires ACTIVE or SUSPENDED state and valid replacement event_data.', $event);
+            }
+            $replacementId = $eventData['replacement_key_id'];
+            if ($replacementId === $event['key_id'] || !isset($keys[$replacementId]) || !$keys[$replacementId]['registered']) {
+                return $this->eventFailure('IDV-LC-012', 'Replacement key must be different and registered earlier in append order.', $event);
+            }
+            if (isset($keys[$replacementId]['identity']['replaces_key_id'])
+                && $keys[$replacementId]['identity']['replaces_key_id'] !== $event['key_id']) {
+                return $this->eventFailure('IDV-LC-011', 'Replacement key record points to a different predecessor key.', $event);
+            }
+            if ($supersedes !== null) {
+                return $this->eventFailure('IDV-LC-008', 'KEY_REPLACED does not accept a generic supersession reference.', $event);
+            }
+            $state['operational_state'] = 'REPLACED';
+            $state['replacement_key_id'] = $replacementId;
+            return null;
+        }
+
+        return $this->eventFailure('IDV-LC-001', 'Unsupported event type reached operational reducer.', $event);
+    }
+
+    /** @param array<string,mixed> $state @param array<string,mixed> $event */
+    private function appendOperationalTransition(array &$state, array $event): void
+    {
+        $state['operational_transitions'][] = [
+            'event_id' => $event['event_id'],
+            'event_type' => $event['event_type'],
+            'prior_state' => $event['event_type'] === 'KEY_REGISTERED' ? 'UNREGISTERED' : $this->priorStateFor($event['event_type']),
+            'effective_at' => $event['effective_at'],
+            'recorded_at' => $event['recorded_at'],
+            'introduced_in_sequence' => $event['introduced_in_sequence'],
+            'evidence_refs' => $event['evidence_refs'],
+            'resulting_state' => $state['operational_state'],
+        ];
+    }
+
+    private function priorStateFor(string $eventType): string
+    {
+        return match ($eventType) {
+            'KEY_ACTIVATED' => 'REGISTERED',
+            'KEY_SUSPENDED' => 'ACTIVE',
+            'KEY_REACTIVATED' => 'SUSPENDED',
+            'KEY_REVOKED' => 'REGISTERED|ACTIVE|SUSPENDED',
+            'KEY_EXPIRED' => 'ACTIVE|SUSPENDED',
+            'KEY_REPLACED' => 'ACTIVE|SUSPENDED',
+            default => 'UNKNOWN',
+        };
+    }
+
+    private function parseTimestamp(string $value): ?DateTimeImmutable
+    {
+        if (preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/D', $value) !== 1) {
+            return null;
+        }
+        try {
+            $date = new DateTimeImmutable($value);
+            $errors = DateTimeImmutable::getLastErrors();
+            if ($errors !== false
+                && (($errors['warning_count'] ?? 0) > 0 || ($errors['error_count'] ?? 0) > 0)) {
+                return null;
+            }
+            return $date;
+        } catch (Throwable) {
+            return null;
+        }
+    }
+
+    /** @param array<string,mixed> $event */
+    private function eventFailure(string $code, string $message, array $event): array
+    {
+        return $this->failure($code, $message, [
+            'event_id' => $event['event_id'] ?? null,
+            'key_id' => $event['key_id'] ?? null,
+            'snapshot_sequence' => $event['introduced_in_sequence'] ?? null,
+        ]);
+    }
+
+    /** @param array<string,mixed> $extra */
+    private function failure(string $code, string $message, array $extra = []): array
+    {
+        return array_merge([
+            'status' => 'IDENTITY_TRUST_LIFECYCLE_REPLAY_REJECTED',
+            'diagnostics' => [[
+                'diagnostic_code' => $code,
+                'severity' => 'ERROR',
+                'message' => $message,
+            ]],
+            'chain_verified' => false,
+            'lifecycle_semantics_verified' => false,
+            'input_mutated' => false,
+        ], $extra);
+    }
+}
