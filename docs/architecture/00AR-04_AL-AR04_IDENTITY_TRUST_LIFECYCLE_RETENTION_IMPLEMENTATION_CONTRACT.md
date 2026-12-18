@@ -3,7 +3,7 @@
 **Идентификатор:** AL-AR04-IDV-TR07-LC07-IMPL  
 **Версия:** 1.0.0  
 **Дата:** 2026-12-18  
-**Статус:** IMPLEMENTED; DEDICATED CI VERIFICATION PENDING  
+**Статус:** IMPLEMENTED; 24/24 RETENTION TESTS PASSED; FULL WORKFLOW VERIFIED ON COMMIT `1401744ce9e868477cc96ab36fe91fd512156077`  
 **Specification:** \`00AR-04_AL-AR04_IDENTITY_TRUST_LIFECYCLE_EXTERNAL_RETENTION_AND_RECEIPT_SPEC.md\`
 
 ## 1. Files
@@ -116,7 +116,7 @@ All keys are generated ephemerally in the test process. No private key is persis
 
 ## 7. Verification status
 
-The CI step has been added. Dedicated and full-workflow results are pending. Do not mark LC-07 CI-verified until the dedicated test, documentation validator, C++ build and integration fixture complete successfully on the same relevant commit.
+The CI step has been added. Full workflow passed on commit `1401744ce9e868477cc96ab36fe91fd512156077`: retention tests, documentation validator, C++ configuration/build, C++ integration, machine-readable report generation and artifact upload all succeeded.
 
 ## 8. Not implemented
 
