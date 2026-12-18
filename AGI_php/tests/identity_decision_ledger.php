@@ -132,8 +132,9 @@ $impossibleLeapDay = $ledgerService->appendDecision(
 );
 checkLedger('non-leap-year February 29 rejected', $impossibleLeapDay['status'] === 'IDENTITY_DECISION_APPEND_REJECTED');
 
+$timestampValidationLedger = $ledgerService->createEmpty();
 $validLeapDay = $ledgerService->appendDecision(
-    $ledger, $case, 'DISTINCT_DOCUMENTS', 'reviewer:human-003',
+    $timestampValidationLedger, $case, 'DISTINCT_DOCUMENTS', 'reviewer:human-003',
     'Leap-year February 29 is a valid calendar date.', '2024-02-29T18:33:00Z', $evidence
 );
 checkLedger('valid leap-year date accepted', $validLeapDay['status'] === 'IDENTITY_DECISION_LEDGER_VALID');
