@@ -88,6 +88,11 @@ final class IdentityTrustLifecycleRetentionReceiptVerifier
             return $this->failure('IDV-RET-012', 'Receipt contains malformed, unsupported, or inconsistent fields.');
         }
 
+        if (is_string($receipt['retention_until'])
+            && (new DateTimeImmutable($receipt['retention_until'])) < (new DateTimeImmutable($receipt['stored_at']))) {
+            return $this->failure('IDV-RET-012', 'Retention-until timestamp cannot precede the provider-stated stored-at timestamp.');
+        }
+
         if ($signatureEnvelope['signature_format_version'] !== 1
             || $signatureEnvelope['algorithm'] !== 'Ed25519'
             || !$this->validIdentifier($signatureEnvelope['key_id'])
@@ -170,7 +175,8 @@ final class IdentityTrustLifecycleRetentionReceiptVerifier
             'trusted_timestamp_verified' => false,
             'retention_policy_enforcement_verified' => false,
             'object_retrieval_verified' => false,
-            'provider_trust_source_independent' => true,
+            'provider_trust_source_independent' => false,
+            'provider_trust_source_independence_required' => true,
             'input_mutated' => false,
             'limitations' => [
                 'The signature authenticates the receipt under the provider key supplied by the caller; provider trust bootstrap is outside this verifier.',
