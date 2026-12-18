@@ -88,7 +88,7 @@ php bin/ithink.php help
 php bin/ithink.php slice
 php bin/ithink.php slice --output text
 
-# Full test suite (114 checks: core tick + AL-74…129 modules + Batch-2 slice + §6.4 failure scenarios)
+# Full test suite (156 checks: core tick + AL-74…129 modules + Batch-2 slice + §6.4 failure scenarios + AL-195-A41 lineage regression fixtures)
 php tests/run.php
 ```
 
@@ -110,7 +110,10 @@ AGI_php/
 │   ├── ConfidenceAssessor.php # 63 Phase A–E (qualitative, no fake probability)
 │   ├── ConflictAnalyzer.php # 103 Phases A–G (MCS, source localization, explanations)
 │   ├── Contracts.php        # 74 typed operation contracts + G74-E01..E09 checker
-│   ├── Provenance.php       # 75 transformation ledger, loss register, lineage (G75-E01..E10)
+│   ├── Provenance.php       # 75 multi-parent transformation lineage, stable source identity, checksum compatibility (G75-E01..E12)
+│   ├── LineageGraph.php     # AL-195-A41 typed DAG, common ancestors, dependency components, canonical snapshot hashes
+│   ├── Al030ProvenanceProjection.php # AL-030 normalized graph projection; partial/gap-safe, no evidence acceptance
+│   ├── Al030EnvelopeProjectionNormalizer.php # strict v2 envelope projection DTO; preserves versions, digests, causal/policy metadata and gaps
 │   ├── ForecastLedger.php   # 85 immutable Forecast Records, NON_COMPARABLE, calibration
 │   ├── PredictionErrorDiagnosis.php # 86 cause classes A–K, NOT_IDENTIFIABLE equivalence sets
 │   ├── TimeAlignment.php    # 106 clock domains, intervals, partial order, cycle conflicts
@@ -137,10 +140,6 @@ AGI_php/
 │   ├── WorldModelSufficiency.php # AL-125 world-model sufficiency (knowledge statuses, attributes, applicability scope)
 │   ├── SpatiotemporalModel.php  # AL-126 spatiotemporal model (frame ID + units, transform direction A←B)
 │   ├── AffordanceModel.php      # AL-127 affordance modeling and validation (14 components, no self-admission)
-│   ├── DiscrepancyHypothesisSynthesis.php # AL-131 hypothesis synthesis & falsification of new explaining hypotheses from unexplained observations
-│   ├── ConceptAbstraction.php    # AL-132 concept abstraction & structural transfer (30 invariants, 11 metrics)
-│   ├── MetaAbstraction.php       # AL-133 meta-abstraction & algorithm induction (38 invariants, 8 metrics)
-│   ├── AlgorithmicPrinciple.php  # AL-134 computational principles & certified bounds (L1 spec)
 │   ├── Batch2Slice.php         # Batch-2 chain orchestrator AL-107..127 on one Engine tick
 │   ├── DiscrepancyDiagnosis.php # AL-130 structured discrepancy diagnosis (fault hypothesis matrix)
 │   ├── InformationReachability.php # AL-105 information reachability / observability boundary map
@@ -226,34 +225,21 @@ and stop/refusal paths; see class docblocks for per-invariant mapping):
 | 125 World Model Sufficiency | `WorldModelSufficiency.php` | knowledge statuses, attributes, applicability scope, verdict/obligation flags |
 | 126 Spatiotemporal Model | `SpatiotemporalModel.php` | frame ID + units, transform direction, interpolation≠observation, loop closure residuals |
 | 127 Affordance Model | `AffordanceModel.php` | agent/embodiment/tool/environment, 14 components, 9 statuses, envelope, no self-admission |
-| 132 Concept Abstraction | `ConceptAbstraction.php` | structural schemas, domain mappings, invariance claims, 30 invariants, 11 metrics |
-| 133 Meta-Abstraction | `MetaAbstraction.php` | AlgorithmRecord, OperationNode, AlgorithmStructureGraph, MetaAbstractionCandidate, HigherOrderOperator, AlgorithmFamilyDefinition; 22 candidate statuses; 38 invariants; 8 metrics |
-| 134 Computational Principles | `AlgorithmicPrinciple.php` | ComputationalProblem, ComputationalModel, TransformationLawCandidate, InvariantCandidate, ComplexityBoundCandidate, AlgorithmicPrincipleCandidate, CertificateRecord; BoundKind/CertificateStatus enums; 40 invariants; 8 metrics |
-| 135 Autonomous Research Question Formation & Closed-Loop Discovery | `ResearchQuestion.php`, `HypothesisRecord.php`, `PredictionRecord.php`, `ExperimentPlan.php`, `ObservationRecord.php`, `KnowledgeGap.php`, etc.; KnowledgeGapStatus, ResearchQuestionState enums; 144 total tests (137 prior + 7 new) |
-| 136 Multilevel Causal World Model & Counterfactual State Prediction | `WorldForecastRecord.php`, `CausalWorldModel.php`, `CausalRelation.php`, `Constraint.php`, `ObservationModel.php`, `CounterfactualScenario.php`, `ProcessModel.php`, `StateVariable.php`, `StateSnapshot.php`, `Entity.php`, `EventRecord.php`; 156 total tests (144 prior + 12 new) |
-| 137 Spatiotemporal World Model & WorldForecastRecord.php, CausalWorldModel.php, CausalRelation.php, Constraint.php, ObservationModel.php, CounterfactualScenario.php, ProcessModel.php, StateVariable.php, StateSnapshot.php, Entity.php, EventRecord.php; 156 total tests (144 prior + 12 new) |
+| 00BC §6 | `VerticalSlice.php` + `slice` CLI | §6.1 scenario, §6.3 artifacts (unused parts explicit `NOT_REQUIRED`), §6.5 criteria checked |
 
-Specified in the repository, **implemented in PHP** (AL-101..136; remaining AL-137..158
-specified-not-implemented except as noted below):
-- AL-101 Unplanned Consequences: UCC storage & invariants (933 checks)
-- AL-102 Local System Objective: alignment audit (664 checks)
-- AL-104 Non-Observation: justified absence audit (643 checks)
-- AL-105 Information Reachability: coverage map & boundaries (623 checks)
-- AL-107..127 Batch2Slice orchestrator (114 total tests incl. AL-131 section)
-- AL-130 Structured Discrepancy Diagnosis: 7-stage engine (482 checks)
-- AL-131 Hypothesis Synthesis/Falsification: 4 new verification checks + imports (114 total)
-- AL-132 Concept Abstraction & Structural Transfer: 30 invariants, 11 metrics, schema/mapping/invariance claims (new module)
-- AL-133 Meta-Abstraction and Algorithm Induction: 38 invariants, 8 metrics, 22 candidate statuses, algorithm/graph/meta-abstraction/family/synthesis (L1 spec only)
-- AL-134 Computational Principles & Certified Bounds: record classes (ComputationalProblem, ComputationalModel, TransformationLawCandidate, InvariantCandidate, ComplexityBoundCandidate, AlgorithmicPrincipleCandidate, CertificateRecord), BoundKind/CertificateStatus enums, 40 invariants, 8 metrics (L1 spec only; files created)
-- AL-135 Autonomous Research Question Formation & Closed-Loop Discovery: KnowledgeGap.php, ResearchQuestion.php, HypothesisRecord.php, PredictionRecord.php, ExperimentPlan.php, ObservationRecord.php, ResearchConclusion.php; KnowledgeGapStatus, ResearchQuestionState enums; 144 total tests (137 prior + 7 new) (L1 spec only; records created)
-- AL-136 Multilevel Causal World Model & Counterfactual State Prediction: WorldForecastRecord.php, CausalWorldModel.php, CausalRelation.php, Constraint.php, ObservationModel.php, CounterfactualScenario.php, ProcessModel.php, StateVariable.php, StateSnapshot.php, Entity.php; 156 total tests (144 prior + 12 new) (L1 spec only; records created)
-- AL-137..158 (see docs/experiments/AR04-137..138 and related AR04-139..142)
+Specified in the repository, **not yet implemented in PHP** (declared scope boundary;
+normative texts remain untouched in `docs/`, per `ITHINK_NO_SIMPLIFICATION = TRUE`):
 
-Remaining not-yet-implemented (specified-not-implemented, normative texts untouched per ITHINK_NO_SIMPLIFICATION = TRUE):
-- AL-137..158 (see docs/experiments/AR04-137..138 and related AR04-139..142)
-- Recipes 17_STRUCTURAL_AUDIT... etc.
-
-Engine tick behaviour is unchanged for recipes 16–62, 64–102, 104–105 except where already consumed (63, 103, 86-routing targets).
+- AL-130…158 (00BB §§49–77): structured discrepancy diagnosis, hypothesis synthesis/
+  falsification, concept discovery, meta-abstraction, computational principles, autonomous
+  research tasks, multilevel causal world model, spatiotemporal model, observer model,
+  self-model monitoring, memory architecture, attention/WM, goals/planning, decisions,
+  causal explanation chains, fault localisation/recovery, pattern induction, compositional
+  synthesis, semantic IR, hierarchical abstraction, counterfactuals, experience learning,
+  semantic memory, semantic query planning, falsification, causal reasoning, invariant
+  discovery, compositional concepts, relational operator induction.
+- Recipes 16–62, 64–102, 104–105 remain L1-specified only in this PHP core except where
+  already consumed (63, 103, 86-routing targets); Engine tick behaviour is unchanged.
 
 ## Philosophy
 
