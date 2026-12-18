@@ -1,9 +1,10 @@
 # IThink AL-AR04 Reference Graph — Partial Evidence Register — 2026-12-18
 
 **Repository:** creator-m1r/IThink  
+**Версия:** 1.0
 **Branch:** main  
 **Scope:** targeted full-text extraction from 16 AL-AR04 documents in collision groups 113, 200, 214, 215, 216, 217, 218 and 234.  
-**Status:** partial reference-evidence inventory; NOT a repository-wide reverse-reference graph.  
+**Статус:** partial reference-evidence inventory; NOT a repository-wide reverse-reference graph.  
 **Normative rule:** `ITHINK_NO_SIMPLIFICATION = TRUE`.
 
 ## 1. Purpose and interpretation
