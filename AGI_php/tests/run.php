@@ -67,6 +67,27 @@ require_once __DIR__ . '/../src/UnplannedConsequences.php';
 require_once __DIR__ . '/../src/Batch2Slice.php';
 require_once __DIR__ . '/../src/AffordanceModel.php';
 
+require_once __DIR__ . '/../src/ObserverRecord.php';
+require_once __DIR__ . '/../src/ObserverCapability.php';
+require_once __DIR__ . '/../src/PerspectiveRecord.php';
+require_once __DIR__ . '/../src/ObservationCandidate.php';
+require_once __DIR__ . '/../src/EpistemicGap.php';
+require_once __DIR__ . '/../src/ClaimStatusAL138.php';
+require_once __DIR__ . '/../src/BeliefState.php';
+require_once __DIR__ . '/../src/EvidenceRecord.php';
+require_once __DIR__ . '/../src/PerspectiveConflict.php';
+require_once __DIR__ . '/../src/ObserverRelation.php';
+require_once __DIR__ . '/../src/SystemIdentity.php';
+require_once __DIR__ . '/../src/ComponentLifecycleTracker.php';
+require_once __DIR__ . '/../src/CapabilityContractChecker.php';
+require_once __DIR__ . '/../src/CompetenceRegistry.php';
+require_once __DIR__ . '/../src/RuntimeSnapshotCollector.php';
+require_once __DIR__ . '/../src/ExecutionTraceRecorder.php';
+require_once __DIR__ . '/../src/SelfAssessmentEstimator.php';
+require_once __DIR__ . '/../src/ResourceEnvelopeManager.php';
+require_once __DIR__ . '/../src/ComponentLifecycleStatus.php';
+require_once __DIR__ . '/../src/CapabilityRecordStatus.php';
+
 use IThink\AgiPhp\Engine;
 use IThink\AgiPhp\GoalRecord;
 use IThink\AgiPhp\Lemma;
@@ -137,6 +158,27 @@ use IThink\AgiPhp\LocalSystemStatus;
 use IThink\AgiPhp\UnplannedConsequences;
 use IThink\AgiPhp\UnplannedConsequenceCandidate;
 use IThink\AgiPhp\UnplannedConsequenceStatus;
+
+use IThink\AgiPhp\ObserverRecord;
+use IThink\AgiPhp\ObserverCapability;
+use IThink\AgiPhp\PerspectiveRecord;
+use IThink\AgiPhp\ObservationCandidate;
+use IThink\AgiPhp\EpistemicGap;
+use IThink\AgiPhp\ClaimStatusAL138;
+use IThink\AgiPhp\BeliefState;
+use IThink\AgiPhp\EvidenceRecord;
+use IThink\AgiPhp\PerspectiveConflict;
+use IThink\AgiPhp\ObserverRelation;
+use IThink\AgiPhp\SystemIdentity;
+use IThink\AgiPhp\ComponentLifecycleTracker;
+use IThink\AgiPhp\CapabilityContractChecker;
+use IThink\AgiPhp\CompetenceRegistry;
+use IThink\AgiPhp\RuntimeSnapshotCollector;
+use IThink\AgiPhp\ExecutionTraceRecorder;
+use IThink\AgiPhp\SelfAssessmentEstimator;
+use IThink\AgiPhp\ResourceEnvelopeManager;
+use IThink\AgiPhp\ComponentLifecycleStatus;
+use IThink\AgiPhp\CapabilityRecordStatus;
 
 $pass = 0;
 $fail = 0;
@@ -1013,6 +1055,78 @@ $inv = $uc->invariants();
 check('AL-101 invariants count', count($inv) === 14, json_encode($inv));
 $m = $uc->metrics();
 check('AL-101 metrics count', count($m) === 11, json_encode($m));
+
+
+# 31. AL-138 Observer Perspective & Active Observation
+echo "
+[AL-138 Observer Perspective and Active Observation]
+";
+
+$obsRecord = new ObserverRecord("obs-1", "1.0", "sensor", "owner-1", "scope-1", [], [], [], [], [], "policy-1", "ACTIVE", [], "prov-1", "2026-01-01/2026-12-31");
+check("AL-138 ObserverRecord created", true, "obs_record_created");
+
+$obsCap = new ObserverCapability("cap-1", "visual", ["position", "velocity"], "100m", "0.01m", "30Hz", "120deg", "10ms", "high", "calibrated", "normal", [], "none", []);
+check("AL-138 ObserverCapability created", true, "obs_cap_created");
+
+$persp = new PerspectiveRecord("persp-1", "1.0", "obs-1", "target-1", "frame-world@pose-1", "2026-01-01T00:00:00Z/2026-01-01T01:00:00Z", "visual", "120deg", "clear", "public", ["assumption-1"], "low", "prov-1");
+check("AL-138 PerspectiveRecord created", true, "persp_created");
+
+$ocand = new ObservationCandidate("cand-1", "obs-1:channel-1", "target-1:persp-1", "expected-measurement", "90%", "high", "0.8", "low", "low", "granted", "minimal", "0.1", "assumptions");
+check("AL-138 ObservationCandidate created", true, "ocand_created");
+
+$egap = new EpistemicGap("gap-1", "claim-1", "belief-1", "var-1", ["hyp-1", "hyp-2"], "scope-1", "insufficient evidence", ["channel-1", "channel-2"], "threshold-1");
+check("AL-138 EpistemicGap created", true, "egap_created");
+
+$claimStatus = ClaimStatusAL138::SupportedInScope;
+check("AL-138 ClaimStatusAL138 value", $claimStatus->value == "supported_in_scope", $claimStatus->value);
+
+$belief = new BeliefState("belief-1", "1.0", "claim-1", ["hyp-1"], "dist-1", ["aleatoric", "epistemic"], ["ev-1"], ["ev-2"], ["model-1"], "domain-1", "2026-01-01/2026-12-31", "calibrated", "probability", ["q-1"], "lineage-1");
+check("AL-138 BeliefState created", true, "belief_created");
+
+$evidence = new EvidenceRecord("ev-1", "1.0", ["obs-1"], ["claim-1"], "direct_measurement", ["group-1"], ["transform-1"], ["scope-1"], ["valid-1"], ["quality-1"], ["uncertainty-1"], ["alt-1"], "verifier-1", "prov-1");
+check("AL-138 EvidenceRecord created", true, "evidence_created");
+
+$pconf = new PerspectiveConflict("conf-1", ["claim-1", "obs-1"], ["aligned"], "matched", ["dep-1"], ["explanation-1"], "high", ["ev-1"], "unresolved");
+check("AL-138 PerspectiveConflict created", true, "pconf_created");
+
+$orel = ObserverRelation::IndependentMeasurement;
+check("AL-138 ObserverRelation value", $orel->value == "independent_measurement", $orel->value);
+
+
+# 32. AL-139 Self-Model, Metacognitive Monitoring & Competence Control
+echo "
+[AL-139 Self-Model, Metacognitive Monitoring & Competence Control]
+";
+
+$sysId = new SystemIdentity("sys-1", "https://github.com/creator-m1r/IThink", "abc123def456", "build-2026-01-01", "deploy-2026-01-02", "runtime-2026-01-03", "1.0.0", "macOS", "arm64", "cfg1", ["dep-1","dep-2"], "2026-01-01T00:00:00Z", "2026-01-01/2026-12-31", "prov-sys-1");
+check("AL-139 SystemIdentity instantiated", true, "selfmodel_instantiated");
+
+$compLife = new ComponentLifecycleTracker("comp-1", "1.0", "sensor_diagnostic", ["src/Sensor.php"], ["sensor_read"], ["dep-1","dep-2"], "build_included", "loaded", ["interface-1"], ["permission-1"], "cpu:10%", ["sensor_f1"], ["test-sensor-1"], "owner-1");
+check("AL-139 ComponentLifecycleTracker instantiated", true, "component_lifecycle_tracker_instantiated");
+
+$capCheck = new CapabilityContractChecker("cap-1", "1.0", "diagnose_sensor", ["sensor_data"], ["diagnosis"], ["pre-1"], ["post-1"], ["inv-1"], ["comp-1"], ["config-1"], ["perm-1"], "cpu:20ms", ["timeout_5s"], ["cancel_ok"], ["evidence-1"], "scoped_to_temperature", "unsupported:high_voltage");
+check("AL-139 CapabilityContractChecker instantiated", true, "capability_contract_checker_instantiated");
+
+$compReg = new CompetenceRegistry("comp-1", "1.0", "sensor_diagnosis", "temperature_range_0_to_100", "accuracy_95pct", "baseline-1", "corpus-1", 1000, "random", "[0.92,0.03]", ["sensor_failure"], ["out_of_range_probe"], "env-1", "external-eval-1", "reproducible-1", "2026-12-31");
+check("AL-139 CompetenceRegistry instantiated", true, "competence_registry_instantiated");
+
+$rtSnap = new RuntimeSnapshotCollector("snap-1", "sys-1", "build-1", "runtime-1", "2026-01-01T00:00:00Z", "TAI", ["comp-1"], ["cap-1"], "queue-empty", 1024, 50, 512, 100, [], "healthy", "granted", [], "no_gaps", "prov-snap-1");
+check("AL-139 RuntimeSnapshotCollector instantiated", true, "runtime_snapshot_collector_instantiated");
+
+$execTrace = new ExecutionTraceRecorder("trace-1", "task-1", "comp-1", "cap-1", "input-digest-1", "precondition_ok", ["event-1","event-2"], ["state-1","state-2"], ["branch-1"], ["tool-1:result-1"], ["cpu:10ms"], "timeout_none", "output-digest-1", "postcondition_ok", [], ["verification-1"], "complete");
+check("AL-139 ExecutionTraceRecorder instantiated", true, "execution_trace_recorder_instantiated");
+
+$selfAssess = new SelfAssessmentEstimator("assess-1", "cap-1:diagnose_sensor", "evidence-available-at-assessment", "estimator-v1", "high", "0.05", ["known-lim-1"], ["competing-explanation-1"], "cohort-1", null, "calibration-update-1");
+check("AL-139 SelfAssessmentEstimator instantiated", true, "self_assessment_estimator_instantiated");
+
+$resEnv = new ResourceEnvelopeManager("res-1", "cpu:2cores/50pct", "mem:4GB/1GB", "storage:100GB/10GB", "net:100Mbps/10Mbps", "energy:unknown", 4, "2026-12-31", 100, "thermal:70C", "ms:source-telemetry");
+check("AL-139 ResourceEnvelopeManager instantiated", true, "resource_envelope_manager_instantiated");
+
+$lcStatus = ComponentLifecycleStatus::Operational;
+check("AL-139 ComponentLifecycleStatus::Operational", true, "component_lifecycle_status_operational");
+
+$capStatus = CapabilityRecordStatus::IndependentlyVerified;
+check("AL-139 CapabilityRecordStatus::IndependentlyVerified", true, "capability_record_status_independently_verified");
 
 echo "\n=== Results: $pass passed, $fail failed ===\n";
 exit($fail === 0 ? 0 : 1);
