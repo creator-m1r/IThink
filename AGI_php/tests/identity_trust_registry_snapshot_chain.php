@@ -187,7 +187,8 @@ checkTrustChain('historical event removal rejected',
     ($removedEventResult['diagnostics'][0]['diagnostic_code'] ?? null) === 'IDV-TR-012');
 
 $mutatedKeyUnsigned = $nextUnsigned;
-$mutatedKeyUnsigned['keys'][0]['purpose'] = 'ALTERED_PURPOSE';
+$mutatedKeyUnsigned['keys'][0]['public_key_base64'] = base64_encode($checkpointKeyB);
+$mutatedKeyUnsigned['keys'][0]['public_key_sha256'] = hash('sha256', $checkpointKeyB);
 $mutatedKey = sealAndSign($mutatedKeyUnsigned, $codec, $rootSecret);
 $mutatedKeyResult = $validator->validateChain([$genesis, $mutatedKey], $anchors);
 checkTrustChain('historical key mutation rejected by payload validation or prefix check',
