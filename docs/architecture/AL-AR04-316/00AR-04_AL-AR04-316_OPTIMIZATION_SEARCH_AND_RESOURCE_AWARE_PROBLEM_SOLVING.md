@@ -1153,9 +1153,17 @@ Algorithm configuration может оптимизировать runtime или s
 **Негативный контроль:** изменить ограничение, objective direction, bound, checkpoint digest или budget; прежний результат не должен сохранять неподтверждённый статус.  
 **Статус:** проектный тестовый сценарий; выполнение не заявляется.
 
+### T316-52 — Optimization certificate is checked against the exact model snapshot
+
+**Подготовка:** подготовить задачу с известным optimum и certificate, привязанный к model digest и objective definition.  
+**Действие:** проверить certificate, затем изменить коэффициент objective или одно ограничение без пересоздания certificate.  
+**Ожидаемый результат:** исходный certificate принимается только для исходного snapshot; для изменённой модели проверка отклоняется, а прежний GLOBALLY_OPTIMAL status инвалидируется.  
+**Негативный контроль:** совпадение текстового имени модели без совпадения digest не считается идентичностью модели.  
+**Статус:** проектный тестовый сценарий; выполнение не заявляется.
+
 ## 18. Проектные типы данных
 
-Определено 119 типов данных в 6 семействах. Типы разделяют постановку, состояние поиска, доказательства оптимальности, неопределённость, вычислительные ресурсы и provenance.
+Определено 120 типов данных в 6 семействах. Типы разделяют постановку, состояние поиска, доказательства оптимальности, неопределённость, вычислительные ресурсы и provenance.
 
 ### 18.1. Problem Formulation and Decision Space
 
@@ -1273,7 +1281,7 @@ Algorithm configuration может оптимизировать runtime или s
 
 ### 18.6. Governance, Provenance and Reporting
 
-- **OptimizationEvidence:** типизированный объект семейства «Governance, Provenance and Reporting»; имеет устойчивый идентификатор, версию, scope и provenance согласно своей семантической роли.
+- **OptimizationProofCertificate:** проверяемое свидетельство оптимальности, привязанное к точному model digest, objective definition, solver semantics и checker report.\n- **OptimizationEvidence:** типизированный объект семейства «Governance, Provenance and Reporting»; имеет устойчивый идентификатор, версию, scope и provenance согласно своей семантической роли.
 - **SolverProvenance:** типизированный объект семейства «Governance, Provenance and Reporting»; имеет устойчивый идентификатор, версию, scope и provenance согласно своей семантической роли.
 - **HardwareProfile:** типизированный объект семейства «Governance, Provenance and Reporting»; имеет устойчивый идентификатор, версию, scope и provenance согласно своей семантической роли.
 - **BenchmarkSuite:** типизированный объект семейства «Governance, Provenance and Reporting»; имеет устойчивый идентификатор, версию, scope и provenance согласно своей семантической роли.
@@ -1333,5 +1341,5 @@ Algorithm configuration может оптимизировать runtime или s
 - Процедуры: 50 (AL316.01–AL316.50).
 - Архитектурные инварианты: 55 (INV316-01–INV316-55).
 - Проектные тестовые сценарии: 52 (T316-01–T316-52).
-- Проектные типы данных: 119 в 6 семействах.
+- Проектные типы данных: 120 в 6 семействах.
 - Статус L1; runtime, выполнение тестов, empirical benchmarking, proof completeness и независимая валидация IThink не заявляются.
