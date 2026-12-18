@@ -419,3 +419,24 @@ The first adapter increment implements:
 The focused SQLite test exercises schema installation, duplicate creation rejection, append, reload through a new connection and store object, evidence retention, stale writer rejection, explicit decision supersession, reload of a two-record chain, and out-of-band payload tampering.
 
 This increment is not yet a claim of full production readiness. CI results must be inspected after the commit. MySQL/MariaDB behavior has not been demonstrated by an integration test. Multi-process SQLite contention, rollback fault injection, external checkpoints, and database-enforced immutable-record triggers remain open verification work.
+
+
+## 18. Additional verification increment — rollback, contention, and integrity monitor
+
+The SQLite test suite now includes:
+- injected failure of the head metadata UPDATE after the new record INSERT, with an assertion that the record and head both remain unchanged after rollback;
+- two independent PDO connections contending for a SQLite write reservation, with bounded lock wait and explicit `IDV-SQL-018` classification;
+- post-failure reload and full domain validation to prove that no partial append remains;
+- local read-only integrity inspection;
+- deterministic checkpoint creation;
+- successful matching checkpoint comparison;
+- rejection of a digest-valid checkpoint whose head differs from the stored ledger;
+- rejection of a checkpoint payload changed without recomputing its digest.
+
+The separate contract is `docs/architecture/00AR-04_AL-AR04_IDENTITY_LEDGER_INTEGRITY_MONITOR_CONTRACT.md`. The implementation is `AGI_php/src/Identity/IdentityLedgerIntegrityMonitor.php`.
+
+The monitor is explicitly read-only. It does not repair storage. It distinguishes local hash-chain validation from external checkpoint comparison and states that checkpoint authenticity is not verified. The checkpoint digest is not a digital signature. The caller must retain checkpoint data outside the database failure domain.
+
+The previous two-connection scenario is a bounded lock-contention test, not a simultaneous multi-process race test. The MySQL/MariaDB branch remains unverified by an integration test. Backup restore, signatures, key management, and database-enforced immutability remain open work.
+
+CI evidence for the monitor increment is pending the workflow runs associated with the implementation and test commits. No implementation status is upgraded to CI-verified until those runs finish successfully.
