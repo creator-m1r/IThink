@@ -663,6 +663,8 @@ The base LC-05 implementation passed the complete workflow on commit `c537875601
 
 Specification:
 `00AR-04_AL-AR04_IDENTITY_TRUST_LIFECYCLE_REPORT_CANONICALIZATION_AND_PROVENANCE_SPEC.md`.
+Implementation contract:
+`00AR-04_AL-AR04_IDENTITY_TRUST_LIFECYCLE_REPORT_CANONICALIZER_CONTRACT.md`.
 
 Added `IdentityTrustLifecycleReportCanonicalizer`, its executable tests, and CI integration. It computes and verifies canonical SHA-256 digests for accepted replay and historical-query reports. It does not sign, timestamp, authenticate report authors, or retain reports independently. The initial dedicated test stage passed; expanded tamper/provenance tests and the latest complete workflow remain pending.
 
