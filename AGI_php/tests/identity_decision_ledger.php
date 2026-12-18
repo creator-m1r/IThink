@@ -120,6 +120,25 @@ $badTimestamp = $ledgerService->appendDecision(
 );
 checkLedger('implicit or malformed timestamp rejected', $badTimestamp['status'] === 'IDENTITY_DECISION_APPEND_REJECTED');
 
+$impossibleCalendarDate = $ledgerService->appendDecision(
+    $ledger, $case, 'DISTINCT_DOCUMENTS', 'reviewer:human-003',
+    'Impossible calendar date must be rejected.', '2026-02-30T18:33:00Z', $evidence
+);
+checkLedger('impossible calendar date rejected', $impossibleCalendarDate['status'] === 'IDENTITY_DECISION_APPEND_REJECTED');
+
+$impossibleLeapDay = $ledgerService->appendDecision(
+    $ledger, $case, 'DISTINCT_DOCUMENTS', 'reviewer:human-003',
+    'Non-leap-year February 29 must be rejected.', '2025-02-29T18:33:00Z', $evidence
+);
+checkLedger('non-leap-year February 29 rejected', $impossibleLeapDay['status'] === 'IDENTITY_DECISION_APPEND_REJECTED');
+
+$validLeapDay = $ledgerService->appendDecision(
+    $ledger, $case, 'DISTINCT_DOCUMENTS', 'reviewer:human-003',
+    'Leap-year February 29 is a valid calendar date.', '2024-02-29T18:33:00Z', $evidence
+);
+checkLedger('valid leap-year date accepted', $validLeapDay['status'] === 'IDENTITY_DECISION_LEDGER_VALID');
+
+
 $unsupported = $ledgerService->appendDecision(
     $ledger, $case, 'AUTO_APPROVE', 'reviewer:human-003',
     'Unsupported decision code.', '2026-12-18T18:33:00Z', $evidence
