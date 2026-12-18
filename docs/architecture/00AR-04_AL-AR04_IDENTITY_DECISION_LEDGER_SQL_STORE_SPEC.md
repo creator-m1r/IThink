@@ -252,6 +252,9 @@ The store MUST return structured results or typed exceptions with stable diagnos
 - `IDV-SQL-015`: transaction or database failure;
 - `IDV-SQL-016`: strict timestamp rejected;
 - `IDV-SQL-017`: rollback failure or uncertain transaction outcome.
+- `IDV-SQL-018`: retryable database write-lock contention (`SQLITE_BUSY`, `SQLITE_LOCKED`, or the equivalent supported-driver serialization condition); the caller MUST reload the current ledger and rebuild/revalidate the candidate before retrying.
+
+Lock contention is not a stale-head decision: it is a separate retryable infrastructure outcome. The store MUST NOT automatically replay the same candidate after a lock failure because another writer may have committed a new head while the caller waited. The caller must reload the ledger, re-evaluate the pending human decision against current state, and construct a fresh candidate.
 
 A transaction failure must never be reported as a successful append. If commit outcome is uncertain due to connection loss, the caller must reload the ledger and compare the record hash before deciding whether to retry. Blind retry can create duplicate intent or an invalid supersession.
 
