@@ -3,7 +3,7 @@
 **Identifier:** AL-AR04-IDV-LED-SQL-001  
 **Версия:** 1.0.0  
 **Date:** 2026-12-18  
-**Статус:** SPECIFICATION — implementation and database-backed CI tests are not yet present.  
+**Статус:** PARTIALLY IMPLEMENTED — PDO SQLite/MySQL adapter and SQLite persistence test added; CI verification pending. MySQL concurrency integration, database-level immutability triggers, backup/restore checkpointing, and authenticated reviewer identity remain unimplemented.  
 **Parent contract:** `00AR-04_AL-AR04_IDENTITY_DECISION_LEDGER_CONTRACT.md`  
 **Runtime target:** PHP 8.1+ with PDO; SQLite and MySQL/MariaDB dialects.  
 **Normative rule:** `ITHINK_NO_SIMPLIFICATION = TRUE`.
@@ -388,3 +388,31 @@ AL-AR04-238 remains blocked by the parent identity governance gate until all sou
 10. Add authentication boundary and external checkpointing as separately specified components.
 
 No step may be marked implemented based solely on a document, class stub, or test plan. Evidence must include executable tests and observed CI results.
+
+
+## 17. Implementation evidence — first adapter increment
+
+The repository now contains:
+
+- `AGI_php/src/Identity/IdentityDecisionLedgerSqlStore.php`;
+- `AGI_php/tests/identity_decision_ledger_sql_store.php`;
+- a dedicated GitHub Actions step for the SQLite persistence suite;
+- explicit CI installation of the `pdo_sqlite` extension.
+
+The first adapter increment implements:
+- explicit schema installation and schema-version checking;
+- ledger creation without reset-on-duplicate;
+- ledger reconstruction and full domain validation on load;
+- canonical JSON persistence of complete records;
+- SQLite `BEGIN IMMEDIATE` transaction acquisition;
+- MySQL/MariaDB `SELECT ... FOR UPDATE` branch;
+- expected-head comparison;
+- exact persisted-prefix comparison;
+- conditional head update using old count and old hash;
+- rollback on failed append;
+- stale-head rejection;
+- detection of out-of-band record tampering.
+
+The focused SQLite test exercises schema installation, duplicate creation rejection, append, reload through a new connection and store object, evidence retention, stale writer rejection, explicit decision supersession, reload of a two-record chain, and out-of-band payload tampering.
+
+This increment is not yet a claim of full production readiness. CI results must be inspected after the commit. MySQL/MariaDB behavior has not been demonstrated by an integration test. Multi-process SQLite contention, rollback fault injection, external checkpoints, and database-enforced immutable-record triggers remain open verification work.
