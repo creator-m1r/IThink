@@ -132,6 +132,49 @@ final class IdentityDecisionLedgerSqlStore
         }
     }
 
+    /**
+     * Enumerates every persisted ledger namespace without loading or mutating
+     * individual ledger histories. Ordering is normalized in PHP so results
+     * do not depend on database collation rules.
+     *
+     * @return array<string,mixed>
+     */
+    public function listLedgerIds(): array
+    {
+        $schema = $this->checkSchema();
+        if ($schema !== null) {
+            return $schema;
+        }
+
+        try {
+            $stmt = $this->pdo->query(
+                'SELECT ledger_id FROM ' . self::HEAD_TABLE
+            );
+            $ledgerIds = [];
+            $seen = [];
+            while (($value = $stmt->fetchColumn()) !== false) {
+                if (!is_string($value) || !$this->validLedgerId($value)) {
+                    return $this->failure('IDV-SQL-019', 'Ledger enumeration encountered a malformed persisted identifier.');
+                }
+                if (isset($seen[$value])) {
+                    return $this->failure('IDV-SQL-019', 'Ledger enumeration encountered a duplicate identifier.');
+                }
+                $seen[$value] = true;
+                $ledgerIds[] = $value;
+            }
+
+            sort($ledgerIds, SORT_STRING);
+            return [
+                'status' => 'IDENTITY_SQL_LEDGER_IDS_LISTED',
+                'ledger_ids' => $ledgerIds,
+                'ledger_count' => count($ledgerIds),
+                'ordering' => 'PHP_SORT_STRING_BINARY',
+            ];
+        } catch (Throwable $e) {
+            return $this->failure('IDV-SQL-019', 'Ledger enumeration failed: ' . $e->getMessage());
+        }
+    }
+
     /** @return array<string,mixed> */
     public function loadLedger(string $ledgerId): array
     {

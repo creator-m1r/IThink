@@ -3,7 +3,7 @@
 **Identifier:** AL-AR04-IDV-LED-SQL-001  
 **Версия:** 1.0.0  
 **Date:** 2026-12-18  
-**Статус:** PARTIALLY IMPLEMENTED — PDO SQLite/MySQL adapter and SQLite persistence test added; CI verification pending. MySQL concurrency integration, database-level immutability triggers, backup/restore checkpointing, and authenticated reviewer identity remain unimplemented.  
+**Статус:** PARTIALLY IMPLEMENTED — PDO SQLite/MySQL adapter, SQLite persistence tests, ledger inventory, and multi-ledger read-only audit added; latest CI verification pending. MySQL concurrency integration, database-level immutability triggers, backup/restore checkpointing, and authenticated reviewer identity remain unimplemented.  
 **Parent contract:** `00AR-04_AL-AR04_IDENTITY_DECISION_LEDGER_CONTRACT.md`  
 **Runtime target:** PHP 8.1+ with PDO; SQLite and MySQL/MariaDB dialects.  
 **Normative rule:** `ITHINK_NO_SIMPLIFICATION = TRUE`.
@@ -440,3 +440,27 @@ The monitor is explicitly read-only. It does not repair storage. It distinguishe
 The previous two-connection scenario is a bounded lock-contention test, not a simultaneous multi-process race test. The MySQL/MariaDB branch remains unverified by an integration test. Backup restore, signatures, key management, and database-enforced immutability remain open work.
 
 CI evidence for the monitor increment is pending the workflow runs associated with the implementation and test commits. No implementation status is upgraded to CI-verified until those runs finish successfully.
+
+
+## 19. Multi-ledger inventory operation
+
+### 19.1 Contract
+
+`listLedgerIds()` returns all ledger identifiers currently present in `identity_decision_ledger_heads`. It performs a schema-version check, selects only the identifier column, validates every returned value against the existing ledger identifier constraints, sorts identifiers in PHP using `SORT_STRING`, and returns a deterministic ordered list.
+
+The operation is read-only. It does not create missing ledgers, inspect record histories, infer expected identifiers, or modify metadata. It fails closed with `IDV-SQL-019` when enumeration fails or malformed identifier data is observed.
+
+### 19.2 Limits
+
+The inventory is authoritative only for the current database table. It cannot prove that a privileged actor has not deleted a ledger head row. The inventory query is not currently combined with all ledger loads into a database-wide consistent snapshot.
+
+The MySQL/MariaDB path has not yet been integration-tested. SQLite tests are the current executable evidence target.
+
+### 19.3 Required behavior
+
+- Schema absence or unsupported schema version is propagated unchanged.
+- Empty inventory is a successful result with zero identifiers, not an enumeration error.
+- Identifiers are returned in deterministic PHP bytewise string order.
+- Malformed identifiers cause failure; they are not silently filtered.
+- No SQL writes occur.
+- The method does not claim that every historically existing ledger is still present.

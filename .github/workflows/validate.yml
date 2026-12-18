@@ -17,7 +17,7 @@ jobs:
       - uses: shivammathur/setup-php@v2
         with:
           php-version: "8.3"
-          extensions: mbstring, pdo_sqlite
+          extensions: mbstring, pdo_sqlite, sodium
           coverage: none
 
       - name: Validate Composer autoload and lineage classes
@@ -49,6 +49,30 @@ jobs:
 
       - name: Run identity governance pipeline tests
         run: php AGI_php/tests/identity_governance_pipeline.php
+
+      - name: Run Ed25519 identity checkpoint signature tests
+        run: php AGI_php/tests/identity_checkpoint_signature.php
+
+      - name: Run identity trust registry snapshot codec tests
+        run: php AGI_php/tests/identity_trust_registry_snapshot_codec.php
+
+      - name: Run identity trust registry root signature tests
+        run: php AGI_php/tests/identity_trust_registry_root_signature.php
+
+      - name: Run identity trust registry snapshot chain tests
+        run: php AGI_php/tests/identity_trust_registry_snapshot_chain.php
+
+      - name: Run identity trust key lifecycle replay tests
+        run: php AGI_php/tests/identity_trust_key_lifecycle_replay.php
+
+      - name: Run canonical identity lifecycle report tests
+        run: php AGI_php/tests/identity_trust_lifecycle_report_canonicalizer.php
+
+      - name: Run identity trust lifecycle retention package and receipt tests
+        run: php AGI_php/tests/identity_trust_lifecycle_retention.php
+
+      - name: Run identity trust lifecycle retention transport tests
+        run: php AGI_php/tests/identity_trust_lifecycle_retention.php
 
       - name: Validate IThink documentation structure
         # Fails on hidden contradictions (E-codes). Disclosed debt (D-codes)
