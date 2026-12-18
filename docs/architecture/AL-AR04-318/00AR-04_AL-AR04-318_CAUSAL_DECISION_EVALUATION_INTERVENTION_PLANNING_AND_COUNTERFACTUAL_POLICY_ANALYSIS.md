@@ -625,7 +625,16 @@ Transportability требует указать source/target population, effect 
 
 **Специфические условия:** Require separate authorization, safety review, monitoring and rollback for real-world actions; update causal models only through versioned evidence review and independent validation.
 
-## 12. Архитектурные инварианты INV318-01–INV318-55
+### AL318.50 — Evaluate causal policy under capacity and resource constraints
+
+**Назначение:** определить, сохраняется ли причинная эффективность и безопасность вмешательства при ограниченных ресурсах, очередях, пропускной способности, доступности персонала, оборудования и инфраструктуры.  
+**Вход:** policy regime, causal model, capacity constraints, resource availability, target population, implementation fidelity assumptions and operational risk limits.  
+**Алгоритм:** (1) отделить causal effect of treatment assignment от effect of delivered policy under real capacity; (2) описать bottlenecks, queueing, rationing, eligibility and spillovers; (3) определить, как ограничение ресурса меняет treatment allocation and adherence; (4) построить сценарии resource availability и policy response; (5) оценить direct, indirect and distributional effects; (6) проверить, не меняет ли resource allocation саму причинную структуру и target population; (7) сравнить policy regimes при одинаковых estimands и горизонтах; (8) сохранить capacity assumptions, unsupported regimes and sensitivity results.  
+**Результат:** resource-aware causal policy evaluation with explicit capacity, distributional and implementation assumptions.  
+**Ошибки:** CAPACITY_MODEL_MISSING, RESOURCE_INTERFERENCE, POLICY_SUPPORT_FAILURE, QUEUEING_EFFECT_UNMODELED, ALLOCATION_BIAS, IMPLEMENTATION_SCOPE_MISMATCH.  
+**Критерий завершения:** вывод ограничен проверенными capacity regimes; extrapolation за пределы поддерживаемых режимов запрещена без явной маркировки.  
+
+## 12. Архитектурные инварианты INV318-01–INV318-56
 
 - **INV318-01:** Every causal question specifies target population or system, intervention, comparator, outcome and time horizon.
 - **INV318-02:** Every causal effect claim names its estimand and scale.
@@ -684,7 +693,7 @@ Transportability требует указать source/target population, effect 
 - **INV318-55:** Unknown mechanisms and contradictory findings remain representable.
 - **INV318-56:** Core, Constitution and security policy cannot be modified by causal inference.
 
-## 13. Проектные тестовые сценарии T318-01–T318-52
+## 13. Проектные тестовые сценарии T318-01–T318-53
 
 ### T318-01 — Undefined target population blocks causal effect report.
 
@@ -1307,7 +1316,7 @@ Transportability требует указать source/target population, effect 
 ## 19. Сводная инвентаризация
 
 - Процедуры: 50 (AL318.01–AL318.50).
-- Архитектурные инварианты: 55 (INV318-01–INV318-55).
-- Проектные тестовые сценарии: 52 (T318-01–T318-52).
+- Архитектурные инварианты: 56 (INV318-01–INV318-56).
+- Проектные тестовые сценарии: 53 (T318-01–T318-53).
 - Проектные типы данных: 123 в 6 семействах.
 - Статус L1; runtime, выполнение тестов, causal calibration, empirical intervention validation и независимая валидация IThink не заявляются.
