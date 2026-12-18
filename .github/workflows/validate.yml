@@ -34,6 +34,9 @@ jobs:
       - name: Run document identity extractor tests
         run: php AGI_php/tests/document_identity_extractor.php
 
+      - name: Run identity candidate registry tests
+        run: php AGI_php/tests/identity_candidate_registry.php
+
       - name: Validate IThink documentation structure
         # Fails on hidden contradictions (E-codes). Disclosed debt (D-codes)
         # and template warnings (W-codes) are reported but do not fail the run.
