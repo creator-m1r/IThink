@@ -3,7 +3,7 @@
 **Идентификатор:** AL-AR04-IDV-TR04  
 **Версия:** 1.0.0  
 **Дата:** 2026-12-18  
-**Статус:** PARTIALLY IMPLEMENTED — APPEND-ORDER REDUCER, SEMANTIC VALIDATION, INTERVAL PROJECTION AND LC-05 QUERY ADDED; CI VERIFICATION PENDING  
+**Статус:** PARTIALLY IMPLEMENTED — LC-01–LC-05 IMPLEMENTED; LC-05 BASE WORKFLOW VERIFIED; LC-06 REPORT DIGEST IMPLEMENTED; LATEST EXTENDED CI PENDING  
 **Компонент:** `IdentityTrustKeyLifecycleReplay`  
 **Parent specification:** `00AR-04_AL-AR04_IDENTITY_TRUST_KEY_LIFECYCLE_EVENT_REPLAY_SPEC.md`  
 **Prerequisites:** TR-01, TR-02, TR-03.
@@ -177,7 +177,7 @@ The following TR-04 specification requirements are not yet implemented and MUST 
 - full correction/supersession audit projections and complete replacement-link reciprocity validation;
 - complete replacement-link reciprocity validation;
 - all forty specification test cases, including bounded compromise boundaries, conflicting evidence, and detailed historical-query behavior;
-- canonical replay-report digest and independent retention.
+- independent external retention, report signing, and trusted timestamp evidence.
 
 The component MUST NOT be described as a complete lifecycle governance subsystem until these requirements and the remaining acceptance gates pass.
 
@@ -194,6 +194,16 @@ The implementation now includes:
 
 Specification: `00AR-04_AL-AR04_IDENTITY_TRUST_KEY_HISTORICAL_STATE_QUERY_SPEC.md`.
 
-Executable coverage has been added for pre-registration, REGISTERED, ACTIVE, SUSPENDED, half-open transition boundaries, timezone offsets, invalid dates, unknown sequence/key, known and unknown compromise boundaries, bounded-boundary inclusivity, compromise declarations known before claimed effective time, exact clearance boundaries, repeated-query determinism, input immutability, and a two-snapshot test in which the same claimed time produces different answers at sequence 0 and sequence 1. The lifecycle test suite now contains 50 assertions/cases, pending final workflow verification.
+Executable coverage has been added for pre-registration, REGISTERED, ACTIVE, SUSPENDED, half-open transition boundaries, timezone offsets, invalid dates, unknown sequence/key, known and unknown compromise boundaries, bounded-boundary inclusivity, compromise declarations known before claimed effective time, exact clearance boundaries, repeated-query determinism, input immutability, and a two-snapshot test in which the same claimed time produces different answers at sequence 0 and sequence 1. The lifecycle test suite contains 50 assertions/cases. The base LC-05 workflow completed successfully on commit `c53787560161dfbaa6157c826d7578dcc9749a97`; subsequent query-provenance extensions passed the lifecycle PHP test stage, while the latest complete workflow remains pending.
 
-The full CI workflow for this increment is pending. Do not mark LC-05 CI-verified until the workflow completes successfully. TR-06 remains the next increment: canonical replay/query report digests and independently retainable provenance packages.
+LC-05 base implementation passed the complete workflow. Later additions of query chain provenance are covered by a successful lifecycle PHP test stage; the latest extended workflow must complete before all post-verification changes are marked fully CI-verified.
+
+## 9. LC-06 canonical report integrity envelope
+
+Added:
+- `AGI_php/src/Identity/IdentityTrustLifecycleReportCanonicalizer.php`;
+- `AGI_php/tests/identity_trust_lifecycle_report_canonicalizer.php`;
+- CI step `Run canonical identity lifecycle report tests`;
+- specification `00AR-04_AL-AR04_IDENTITY_TRUST_LIFECYCLE_REPORT_CANONICALIZATION_AND_PROVENANCE_SPEC.md`.
+
+The component seals accepted replay/query reports with a canonical SHA-256 digest and verifies that digest later. It distinguishes digest integrity from author authenticity, signature validity, trusted time, and independent retention. It does not sign, store, or repair reports. The initial dedicated test stage passed; the expanded test suite and complete latest workflow remain pending.
