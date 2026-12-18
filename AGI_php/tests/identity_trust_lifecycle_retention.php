@@ -195,6 +195,20 @@ checkRetention('receipt verification does not claim trusted time or proven reten
     && ($valid['retention_policy_enforcement_verified'] ?? true) === false
     && ($valid['object_retrieval_verified'] ?? true) === false);
 
+checkRetention('provider trust provenance is not asserted by the verifier',
+    ($valid['provider_trust_source_independent'] ?? true) === false
+    && ($valid['provider_trust_source_independence_required'] ?? false) === true);
+
+$retentionBeforeStorage = $receipt;
+$retentionBeforeStorage['retention_until'] = '2026-12-17T19:00:00Z';
+$retentionBeforeStorageEnvelope = $envelope;
+$retentionBeforeStorageEnvelope['receipt'] = $retentionBeforeStorage;
+$retentionBeforeStorageEnvelope['signature']['signature_base64'] = base64_encode(
+    sodium_crypto_sign_detached($codec->canonicalJson($retentionBeforeStorage), $storeSecret)
+);
+checkRetention('retention expiry cannot precede provider-stated storage time',
+    ($receiptVerifier->verify($package, $retentionBeforeStorageEnvelope, $providerTrust)['diagnostics'][0]['diagnostic_code'] ?? null) === 'IDV-RET-012');
+
 $changedReceipt = $envelope;
 $changedReceipt['receipt']['storage_object_id'] = 'object-substituted';
 checkRetention('receipt mutation invalidates provider signature',
