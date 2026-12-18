@@ -150,6 +150,16 @@ try {
         && ($afterContention['head_hash'] ?? null) === $restoredAgain['head_hash']
         && $domain->validate($afterContention['ledger'])['status'] === 'IDENTITY_DECISION_LEDGER_VALID');
 
+    // Add a second, empty ledger so batch enumeration and per-ledger
+    // continuation are exercised against more than one namespace.
+    $createdSecond = $storeA->createLedger('identity-review-secondary', '2026-12-18T19:05:30Z');
+    checkSqlStore('second ledger created for batch audit', $createdSecond['status'] === 'IDENTITY_SQL_LEDGER_CREATED');
+    $inventory = $storeA->listLedgerIds();
+    checkSqlStore('ledger inventory returns deterministic sorted identifiers',
+        $inventory['status'] === 'IDENTITY_SQL_LEDGER_IDS_LISTED'
+        && $inventory['ledger_ids'] === ['identity-review-main', 'identity-review-secondary']
+        && $inventory['ledger_count'] === 2);
+
     // Independent read-only integrity monitor and detached checkpoint.
     $monitor = new IdentityLedgerIntegrityMonitor($storeA);
     $localIntegrity = $monitor->inspect('identity-review-main');
@@ -165,6 +175,40 @@ try {
     checkSqlStore('matching independent checkpoint verifies current head',
         $anchoredIntegrity['status'] === 'IDENTITY_INTEGRITY_VERIFIED_WITH_CHECKPOINT'
         && ($anchoredIntegrity['checks']['checkpoint'] ?? null) === 'MATCH');
+
+    $secondaryLoaded = $storeA->loadLedger('identity-review-secondary');
+    $secondaryCheckpointResult = $monitor->createCheckpoint($secondaryLoaded, '2026-12-18T19:06:30Z');
+    $validBatch = $monitor->inspectAll([
+        'identity-review-main' => $checkpoint,
+        'identity-review-secondary' => $secondaryCheckpointResult['checkpoint'],
+    ]);
+    checkSqlStore('batch audit verifies every ledger with matching checkpoints',
+        $validBatch['status'] === 'IDENTITY_INTEGRITY_BATCH_VERIFIED'
+        && $validBatch['ledger_count'] === 2
+        && $validBatch['verified_with_checkpoint_count'] === 2
+        && $validBatch['failed_count'] === 0
+        && $validBatch['repair_performed'] === false);
+
+    $partiallyInvalidBatch = $monitor->inspectAll([
+        'identity-review-main' => $checkpoint,
+        'identity-review-secondary' => ['malformed' => true],
+    ]);
+    checkSqlStore('batch audit records one malformed checkpoint and continues',
+        $partiallyInvalidBatch['status'] === 'IDENTITY_INTEGRITY_BATCH_FAILED'
+        && $partiallyInvalidBatch['ledger_count'] === 2
+        && $partiallyInvalidBatch['verified_with_checkpoint_count'] === 1
+        && $partiallyInvalidBatch['failed_count'] === 1
+        && count($partiallyInvalidBatch['reports']) === 2);
+
+    $orphanCheckpointBatch = $monitor->inspectAll([
+        'identity-review-main' => $checkpoint,
+        'identity-review-secondary' => $secondaryCheckpointResult['checkpoint'],
+        'deleted-ledger-checkpoint' => ['retained' => true],
+    ]);
+    checkSqlStore('orphan checkpoint is surfaced as warning without hiding ledger results',
+        $orphanCheckpointBatch['status'] === 'IDENTITY_INTEGRITY_BATCH_COMPLETED_WITH_WARNINGS'
+        && $orphanCheckpointBatch['unmatched_checkpoint_ids'] === ['deleted-ledger-checkpoint']
+        && $orphanCheckpointBatch['ledger_count'] === 2);
 
     $wrongCheckpoint = $checkpoint;
     $wrongCheckpoint['head_hash'] = hash('sha256', 'different trusted head');
