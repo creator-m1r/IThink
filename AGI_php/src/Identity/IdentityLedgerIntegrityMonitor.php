@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace IThink\\AgiPhp\\Identity;
+namespace IThink\AgiPhp\Identity;
 
 use DateTimeImmutable;
 use Throwable;
