@@ -491,6 +491,34 @@ checkLifecycle('UNKNOWN compromise boundary remains indeterminate in historical 
     ($unknownCompromiseAt['status'] ?? null) === 'IDENTITY_TRUST_KEY_STATE_AT_INDETERMINATE'
     && ($unknownCompromiseAt['compromise_assessment'] ?? null) === 'INDETERMINATE_ALL_UNPROVEN_HISTORY');
 
+$boundedCompromiseData = [
+    'compromise_classification' => 'CONFIRMED',
+    'boundary_status' => 'BOUNDED',
+    'earliest_known_compromise_at' => '2026-12-18T18:02:00Z',
+    'latest_known_compromise_at' => '2026-12-18T18:04:00Z',
+    'retroactivity_policy' => 'INDETERMINATE_WITHIN_BOUND',
+    'evidence_status' => 'VERIFIED',
+    'reviewer_id' => 'reviewer-bounded',
+];
+$boundedCompromise = lifecycleEvent(
+    'a-compromise-bounded', 'key-a', 'KEY_COMPROMISE_DECLARED',
+    '2026-12-18T18:03:00Z', '2026-12-18T18:03:00Z',
+    null, $boundedCompromiseData, ['incident:bounded-007']
+);
+$boundedChain = lifecycleChain([$keyA], [$registerA, $activateA, $boundedCompromise], $codec);
+$boundedInside = $replay->stateAt(
+    $boundedChain['snapshots'], $boundedChain['anchors'], 'key-a',
+    '2026-12-18T18:03:00Z', 0
+);
+$boundedAtUpper = $replay->stateAt(
+    $boundedChain['snapshots'], $boundedChain['anchors'], 'key-a',
+    '2026-12-18T18:04:00Z', 0
+);
+checkLifecycle('bounded compromise inside uncertainty interval remains indeterminate',
+    ($boundedInside['compromise_assessment'] ?? null) === 'INDETERMINATE_WITHIN_COMPROMISE_BOUNDARY');
+checkLifecycle('bounded compromise applies at the inclusive latest possible boundary',
+    ($boundedAtUpper['compromise_assessment'] ?? null) === 'COMPROMISE_APPLIES_AFTER_LATEST_BOUNDARY');
+
 $queryInputBefore = $sequenceChain;
 $queryOne = $replay->stateAt(
     $sequenceChain['snapshots'], $sequenceChain['anchors'], 'key-a',
