@@ -247,7 +247,13 @@ The adapter MUST NOT be conflated with this verifier. Its contract must define:
 
 A later retrieval verifier must fetch the object and independently recompute package and report digests. A receipt alone is not retrieval evidence.
 
-## 9. Acceptance boundary
+## 9. Read-back content verification
+
+Source: `AGI_php/src/Identity/IdentityTrustLifecycleRetentionReadBackVerifier.php`.
+
+The caller supplies an already retrieved package object. The verifier checks the expected package, the retrieved package, the provider-signed receipt and exact canonical package digest equality. It does not perform retrieval or authenticate the transport. Its success status means the supplied read-back object matches the receipt-bound package at verification time; it does not prove future availability, trusted retrieval time, retention enforcement, or legal compliance.
+
+## 10. Acceptance boundary
 
 LC-07 package and receipt-verification logic is implemented only when:
 - both components exist;
