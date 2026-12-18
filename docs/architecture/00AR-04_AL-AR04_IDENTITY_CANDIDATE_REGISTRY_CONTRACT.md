@@ -1,8 +1,8 @@
 # IThink Identity Candidate Registry Contract
 
 **Contract ID:** AL-AR04-IDV-REG-001  
-**Version:** 1.0.0  
-**Status:** IMPLEMENTED IN PART — exact-token candidate grouping and focused tests added; full workflow result pending.  
+**Версия:** 1.0.0  
+**Статус:** IMPLEMENTED IN PART — exact-token candidate grouping and focused tests added; full workflow result pending.  
 **Implementation:** `AGI_php/src/Identity/IdentityCandidateRegistry.php`
 
 ## 1. Purpose
