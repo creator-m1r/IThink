@@ -3,7 +3,7 @@
 **Идентификатор:** AL-AR04-IDV-TR05-LC06-IMPL  
 **Версия:** 1.0.0  
 **Дата:** 2026-12-18  
-**Статус:** IMPLEMENTED; DEDICATED PHP TEST STAGE PASSED; LATEST FULL WORKFLOW PENDING  
+**Статус:** IMPLEMENTED; 26/26 DEDICATED TESTS PASSED; FULL WORKFLOW PASSED ON COMMIT `2d896cf23529143db30bceb3063847916ba7cb68`; LATEST DOCUMENTATION-ONLY VALIDATION PENDING  
 **Component:** `IdentityTrustLifecycleReportCanonicalizer`  
 **Specification:** `00AR-04_AL-AR04_IDENTITY_TRUST_LIFECYCLE_REPORT_CANONICALIZATION_AND_PROVENANCE_SPEC.md`
 
@@ -112,7 +112,7 @@ The dedicated test suite contains 26 assertions/cases covering:
 25. original report immutability;
 26. canonical report-kind and source provenance coverage.
 
-The dedicated test step passed on commit `2d896cf23529143db30bceb3063847916ba7cb68`. The expanded full workflow is pending. An earlier complete workflow on commit `bebb02fdcc9d2ab9514b136ea9d3d7c77c2acd26` passed with the prior 21-case canonicalizer suite, 50-case lifecycle suite, documentation validator, C++ configure/build, and C++ integration fixture.
+The complete workflow passed on commit `2d896cf23529143db30bceb3063847916ba7cb68`. The run included 50/50 lifecycle replay tests, 26/26 canonical report tests, documentation validation, C++ configure/build, C++ integration, and artifact upload. Subsequent changes were documentation-only and are undergoing fresh structural validation.
 
 ## 8. Explicit limitations
 
