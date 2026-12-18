@@ -184,7 +184,8 @@ Diagnostic codes:
 - `IDV-LED-013`: sequence or previous-hash mismatch;
 - `IDV-LED-014`: record hash mismatch;
 - `IDV-LED-015`: invalid per-case decision revision chain;
-- `IDV-LED-016`: count or head-hash mismatch.
+- `IDV-LED-016`: count or head-hash mismatch;
+- `IDV-LED-017`: malformed evidence reference stored in a ledger record.
 
 ## 11. Persistence and concurrency — not yet implemented
 
