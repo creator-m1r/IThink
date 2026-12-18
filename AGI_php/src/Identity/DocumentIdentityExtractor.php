@@ -49,13 +49,20 @@ final class DocumentIdentityExtractor
             $offset += strlen($line) + 1;
         }
 
+        $titleLineNumber = null;
+        foreach (array_slice($lines, 0, 10, true) as $index => $candidateLine) {
+            if (preg_match('/^\s{0,3}#{1,2}\s+/', $candidateLine) === 1) {
+                $titleLineNumber = $index + 1;
+                break;
+            }
+        }
+
         $declarations = [];
         $classified = [];
         foreach ($scan['occurrences'] as $occurrence) {
             $lineNumber = $occurrence['line_start'];
             $line = $lines[$lineNumber - 1] ?? '';
-            $isTitle = $lineNumber <= self::HEADER_LINE_LIMIT
-                && preg_match('/^\s{0,3}#{1,2}\s+/', $line) === 1;
+            $isTitle = $lineNumber === $titleLineNumber;
             $labelMatch = $lineNumber <= self::HEADER_LINE_LIMIT
                 && preg_match(self::DECLARATION_LABEL_PATTERN, $line, $labelParts) === 1;
 
