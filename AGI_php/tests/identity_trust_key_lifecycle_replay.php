@@ -238,7 +238,8 @@ $unknownCompromise = lifecycleEvent('a-compromise-unknown', 'key-a', 'KEY_COMPRO
 $unknownResult = $run([$keyA], [$registerA, $activateA, $unknownCompromise]);
 checkLifecycle('unknown compromise boundary remains explicitly indeterminate',
     ($unknownResult['status'] ?? null) === 'IDENTITY_TRUST_LIFECYCLE_REPLAY_INDETERMINATE'
-    && ($unknownResult['keys']['key-a']['compromise_history'][0]['event_data']['earliest_known_compromise_at'] ?? 'missing') === null);
+    && array_key_exists('earliest_known_compromise_at', $unknownResult['keys']['key-a']['compromise_history'][0]['event_data'])
+    && $unknownResult['keys']['key-a']['compromise_history'][0]['event_data']['earliest_known_compromise_at'] === null);
 
 $inventedUnknownBoundary = $unknownCompromiseData;
 $inventedUnknownBoundary['earliest_known_compromise_at'] = '2026-12-18T18:00:00Z';
@@ -301,8 +302,9 @@ $crossKeySupersession = $run([$keyA, $keyB], [
     $registerA,
     $activateA,
     $registerB,
-    lifecycleEvent('b-suspend', 'key-b', 'KEY_SUSPENDED', '2026-12-18T18:02:00Z', '2026-12-18T18:02:00Z'),
-    lifecycleEvent('a-suspend', 'key-a', 'KEY_SUSPENDED', '2026-12-18T18:03:00Z', '2026-12-18T18:03:00Z', 'b-suspend'),
+    lifecycleEvent('b-activate', 'key-b', 'KEY_ACTIVATED', '2026-12-18T18:02:00Z', '2026-12-18T18:02:00Z'),
+    lifecycleEvent('b-suspend', 'key-b', 'KEY_SUSPENDED', '2026-12-18T18:03:00Z', '2026-12-18T18:03:00Z'),
+    lifecycleEvent('a-suspend', 'key-a', 'KEY_SUSPENDED', '2026-12-18T18:04:00Z', '2026-12-18T18:04:00Z', 'b-suspend'),
 ]);
 checkLifecycle('cross-key supersession reference rejected',
     ($crossKeySupersession['diagnostics'][0]['diagnostic_code'] ?? null) === 'IDV-LC-009');
