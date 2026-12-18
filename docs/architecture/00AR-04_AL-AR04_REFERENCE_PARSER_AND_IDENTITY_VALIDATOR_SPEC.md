@@ -1087,7 +1087,7 @@ The following parts of the normative pipeline remain open:
 3. Semantic classification of every occurrence into declaration, header relation, contract reference, procedural reference, explanatory mention, or unclassified occurrence.
 4. Incoming-reference index and reverse dependency graph.
 5. Canonical identity decision ledger with append-only review history.
-6. Persistent SQL schema and transactional repository snapshot ingestion.
+6. Persistent SQL schema and transactional repository snapshot ingestion (the separate identity-decision ledger now has an initial SQLite-tested SQL store; repository-wide snapshot persistence remains unimplemented).
 7. Migration proposal generator with complete pre/post reference impact analysis.
 8. CI acceptance of the entire repository after all existing documentation errors are resolved.
 9. Independent review of every unresolved collision and namespace candidate.
@@ -1131,4 +1131,33 @@ The decision ledger validates its input chain before appending, pins each decisi
 
 The focused decision-ledger test step and end-to-end governance test step were observed as successful in workflow run `50358101538`. At the time this note was written, the documentation validator and subsequent C++ build/integration steps in that run had not yet reported terminal conclusions. This observation is deliberately scoped to the two successful test steps and is not a claim that the full workflow passed.
 
-The in-memory ledger is not yet a persistent SQL implementation. Transactional append, compare-and-swap on the ledger head, concurrent writer arbitration, reviewer authentication, signed records and immutable replicated storage remain unimplemented.
+The in-memory domain ledger is now paired with a separate SQL persistence adapter. SQLite schema installation, append, reload, stale-head rejection, and tamper detection have focused test coverage; those SQLite test steps passed in workflow run `50359474696`. MySQL/MariaDB locking has an implementation branch but has not yet been demonstrated by an integration test. Reviewer authentication, signed records, external head anchoring and immutable replicated storage remain unimplemented.
+
+
+## 20.7 SQL persistence increment for the human decision ledger
+
+The repository now contains the first SQL persistence adapter for the identity decision ledger:
+
+- `AGI_php/src/Identity/IdentityDecisionLedgerSqlStore.php`;
+- `AGI_php/tests/identity_decision_ledger_sql_store.php`;
+- `docs/architecture/00AR-04_AL-AR04_IDENTITY_DECISION_LEDGER_SQL_STORE_SPEC.md`.
+
+The adapter separates domain decisions from persistence. `IdentityDecisionLedger` remains responsible for decision vocabulary, canonical record construction, hash computation, and full chain validation. `IdentityDecisionLedgerSqlStore` persists validated records and serializes writers.
+
+The SQLite path uses `BEGIN IMMEDIATE` before reading the authoritative head. The MySQL/MariaDB path uses a row lock with `SELECT ... FOR UPDATE`. Both paths compare the caller's expected head, compare the complete persisted prefix, insert exactly one new record, and conditionally update the head metadata within one transaction.
+
+The focused SQLite persistence test covers:
+1. schema installation;
+2. empty ledger creation;
+3. duplicate creation rejection;
+4. append of a validated decision;
+5. reload through a new PDO connection and store object;
+6. preservation of evidence references;
+7. stale expected-head rejection;
+8. explicit supersession and retention of both decisions;
+9. reload and domain validation of the two-record chain;
+10. detection of out-of-band record payload tampering.
+
+All PHP identity steps, including the SQLite persistence test and end-to-end governance fixture, were observed as successful in workflow run `50359474696`. The documentation structural validator was still running when this evidence entry was prepared, and C++ configure/build/integration steps had not yet started. No full-workflow success is claimed here.
+
+The first adapter increment does not yet prove MySQL/MariaDB behavior, multi-process SQLite contention, rollback under injected database failures, authenticated reviewer identity, cryptographic signatures, external head anchoring, or verified backup/restore. Those remain explicit follow-up work.
