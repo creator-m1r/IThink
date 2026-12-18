@@ -3,7 +3,7 @@
 **Идентификатор:** AL-AR04-IDV-TRUST-001  
 **Версия:** 1.0.0  
 **Дата:** 2026-12-18  
-**Статус:** PARTIALLY IMPLEMENTED — TR-01–TR-03 VERIFIED; TR-04 LC-01–LC-06 IMPLEMENTED; FULL WORKFLOW VERIFIED ON COMMIT `2d896cf23529143db30bceb3063847916ba7cb68`; DOCUMENTATION-ONLY FOLLOW-UP VALIDATION PENDING  
+**Статус:** PARTIALLY IMPLEMENTED — TR-01–TR-03 VERIFIED; TR-04 LC-01–LC-06 VERIFIED ON COMMIT `2d896cf23529143db30bceb3063847916ba7cb68`; LC-07 PACKAGE AND RECEIPT COMPONENTS ADDED; LC-07 CI PENDING  
 **Область:** Identity checkpoint signatures, trust anchors, public-key lifecycle, historical validation  
 **Нормативное правило:** `ITHINK_NO_SIMPLIFICATION = TRUE`
 
@@ -669,3 +669,16 @@ Implementation contract:
 Added `IdentityTrustLifecycleReportCanonicalizer`, its executable tests, and CI integration. It computes and verifies canonical SHA-256 digests for accepted replay and historical-query reports. It does not sign, timestamp, authenticate report authors, or retain reports independently. The initial dedicated test stage passed; expanded tamper/provenance tests and the latest complete workflow remain pending.
 
 TR-04 remains PARTIALLY IMPLEMENTED. External retention, signature/authenticity, trusted timestamp, evidence-document authentication, and final historical checkpoint-signature decision logic remain outside the implemented boundary.
+
+
+## 24. TR-04 LC-07 external retention package and signed receipt
+
+Specification:
+`00AR-04_AL-AR04_IDENTITY_TRUST_LIFECYCLE_EXTERNAL_RETENTION_AND_RECEIPT_SPEC.md`.
+
+Implementation contract:
+`00AR-04_AL-AR04_IDENTITY_TRUST_LIFECYCLE_RETENTION_IMPLEMENTATION_CONTRACT.md`.
+
+Added deterministic retention package construction and package verification, plus Ed25519 provider receipt signature verification with exact package/report/manifest/retention-policy binding. The dedicated test and full workflow are pending.
+
+The verifier's success does not prove trusted time, retention-policy enforcement, WORM immutability, or future retrieval. Provider trust is caller-supplied and must be provisioned independently. No external storage adapter or network transport exists yet.
