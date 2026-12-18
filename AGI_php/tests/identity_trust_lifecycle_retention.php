@@ -126,6 +126,16 @@ $package = $packageResult['package'];
 $packageCheck = $packageBuilder->verify($package);
 checkRetention('retention package manifest and report object verify',
     ($packageCheck['status'] ?? null) === 'IDENTITY_TRUST_RETENTION_PACKAGE_VERIFIED');
+$tamperedManifest = $package;
+$tamperedManifest['manifest']['retention_policy_id'] = 'tampered-policy';
+checkRetention('manifest mutation is detected by manifest digest',
+    ($packageBuilder->verify($tamperedManifest)['diagnostics'][0]['diagnostic_code'] ?? null) === 'IDV-RET-003');
+
+$tamperedObjectDigest = $package;
+$tamperedObjectDigest['manifest']['report_object_sha256'] = str_repeat('0', 64);
+checkRetention('report-object digest substitution is detected',
+    ($packageBuilder->verify($tamperedObjectDigest)['diagnostics'][0]['diagnostic_code'] ?? null) === 'IDV-RET-003');
+
 $packageAgain = $packageBuilder->build($sealedReportObject, 'legal-retention-7y');
 checkRetention('repeated package construction is deterministic',
     ($packageAgain['manifest_sha256'] ?? null) === ($packageResult['manifest_sha256'] ?? null));
