@@ -1,9 +1,10 @@
 # IThink AL-AR04 Reference Graph — Second Evidence Batch — 2026-12-18
 
 **Repository:** creator-m1r/IThink  
+**Версия:** 1.0
 **Branch:** main  
 **Scope:** full-text identifier extraction from 20 additional documents in filename-prefix groups 078–081 and 219–223, 230.  
-**Status:** partial evidence register; not a repository-wide reverse-reference graph.  
+**Статус:** partial evidence register; not a repository-wide reverse-reference graph.  
 **Normative rule:** `ITHINK_NO_SIMPLIFICATION = TRUE`.
 
 ## 1. Why this batch matters
