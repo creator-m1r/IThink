@@ -248,6 +248,17 @@ final class IdentityDecisionLedger
         }
         try {
             $date = new \DateTimeImmutable($value);
+            $errors = \DateTimeImmutable::getLastErrors();
+
+            // DateTimeImmutable may normalize impossible calendar values
+            // (for example, February 30) while reporting parser warnings.
+            // A syntactically valid timestamp is not valid evidence time
+            // unless parsing completed without warnings or errors.
+            if ($errors !== false
+                && (($errors['warning_count'] ?? 0) > 0 || ($errors['error_count'] ?? 0) > 0)) {
+                return false;
+            }
+
             return $date->format('Y-m-d\TH:i:sP') !== '';
         } catch (\Exception) {
             return false;
