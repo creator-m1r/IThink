@@ -361,6 +361,9 @@ final class IdentityDecisionLedgerSqlStore
                     return $this->failure('IDV-SQL-017', 'Rollback failed; transaction outcome requires reload and reconciliation.');
                 }
             }
+            if ($e instanceof PDOException && $this->isLockContention($e)) {
+                return $this->failure('IDV-SQL-018', 'Database write lock is busy; reload the ledger and retry the decision against the current head.');
+            }
             if ($e instanceof PDOException && $this->isConstraintViolation($e)) {
                 return $this->failure('IDV-SQL-014', 'Unique or foreign-key constraint rejected the append.');
             }
@@ -458,6 +461,17 @@ final class IdentityDecisionLedgerSqlStore
                 'causes' => $causes,
             ]],
         ];
+    }
+
+    private function isLockContention(PDOException $e): bool
+    {
+        $message = strtolower($e->getMessage());
+        $driverCode = isset($e->errorInfo[1]) ? (int) $e->errorInfo[1] : null;
+        return in_array($driverCode, [5, 6], true)
+            || in_array((string) $e->getCode(), ['40001'], true)
+            || str_contains($message, 'database is locked')
+            || str_contains($message, 'database is busy')
+            || str_contains($message, 'database table is locked');
     }
 
     private function isConstraintViolation(PDOException $e): bool
