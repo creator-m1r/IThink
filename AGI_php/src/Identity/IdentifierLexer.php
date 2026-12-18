@@ -36,8 +36,8 @@ final class IdentifierLexer
 
         // Most specific form first: subordinate, canonical, then compact.
         $pattern = '/(?<![\\p{L}\\p{N}])(?<sub>AL-AR04-[0-9]{3}-A[0-9]{2})(?![\\p{L}\\p{N}-])'
-            . '|(?<![\\p{L}\\p{N}])(?<canonical>AL-AR04-[0-9]{3})(?![\\p{L}\\p{N}])'
-            . '|(?<![\\p{L}\\p{N}])(?<compact>AL-[0-9]{3})(?![\\p{L}\\p{N}])/u';
+            . '|(?<![\\p{L}\\p{N}])(?<canonical>AL-AR04-[0-9]{3})(?![\\p{L}\\p{N}-])'
+            . '|(?<![\\p{L}\\p{N}])(?<compact>AL-[0-9]{3})(?![\\p{L}\\p{N}-])/u';
 
         $matchResult = preg_match_all($pattern, $source, $matches, PREG_OFFSET_CAPTURE | PREG_SET_ORDER);
         if ($matchResult === false) {
