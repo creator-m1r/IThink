@@ -247,6 +247,12 @@ final class IdentityTrustKeyLifecycleReplay
                     unset($state);
                     return $this->eventFailure('IDV-LC-001', 'Compromise clearance requires a non-empty event_data.clearance_basis.', $event);
                 }
+                $priorCompromiseEvent = $eventById[$supersedes] ?? null;
+                if (!is_array($priorCompromiseEvent)
+                    || $this->parseTimestamp($event['effective_at']) <= $this->parseTimestamp($priorCompromiseEvent['effective_at'])) {
+                    unset($state);
+                    return $this->eventFailure('IDV-LC-007', 'Compromise clearance must take effect after the referenced declaration.', $event);
+                }
                 foreach ($state['compromise_history'] as &$historyEntry) {
                     if ($historyEntry['event_id'] === $supersedes) {
                         $historyEntry['cleared_by_event_id'] = $eventId;
