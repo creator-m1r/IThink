@@ -491,6 +491,24 @@ checkLifecycle('UNKNOWN compromise boundary remains indeterminate in historical 
     ($unknownCompromiseAt['status'] ?? null) === 'IDENTITY_TRUST_KEY_STATE_AT_INDETERMINATE'
     && ($unknownCompromiseAt['compromise_assessment'] ?? null) === 'INDETERMINATE_ALL_UNPROVEN_HISTORY');
 
+$clearanceChain = lifecycleChain([$keyA], [$registerA, $activateA, $unknownCompromise, $clearance], $codec);
+$beforeClearanceAt = $replay->stateAt(
+    $clearanceChain['snapshots'], $clearanceChain['anchors'], 'key-a',
+    '2026-12-18T18:03:30Z', 0
+);
+$atClearanceBoundary = $replay->stateAt(
+    $clearanceChain['snapshots'], $clearanceChain['anchors'], 'key-a',
+    '2026-12-18T18:04:00Z', 0
+);
+checkLifecycle('historical compromise overlay remains unresolved before clearance effective boundary',
+    ($beforeClearanceAt['unresolved_compromise_event_id_at_claimed_time'] ?? null) === 'a-compromise-unknown'
+    && ($beforeClearanceAt['compromise_assessment'] ?? null) === 'INDETERMINATE_ALL_UNPROVEN_HISTORY');
+checkLifecycle('exact clearance boundary closes the historical unresolved overlay',
+    array_key_exists('unresolved_compromise_event_id_at_claimed_time', $atClearanceBoundary)
+    && $atClearanceBoundary['unresolved_compromise_event_id_at_claimed_time'] === null
+    && ($atClearanceBoundary['compromise_assessment'] ?? null) === 'NO_KNOWN_COMPROMISE_AT_CLAIMED_TIME'
+    && in_array('a-compromise-clear', $atClearanceBoundary['compromise_history_event_ids_at_claimed_time'] ?? [], true));
+
 $boundedCompromiseData = [
     'compromise_classification' => 'CONFIRMED',
     'boundary_status' => 'BOUNDED',
