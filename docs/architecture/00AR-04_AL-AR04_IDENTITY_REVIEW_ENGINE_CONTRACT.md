@@ -1,8 +1,8 @@
 # IThink Identity Review Engine Contract
 
 **Contract ID:** AL-AR04-IDV-REV-001  
-**Version:** 1.0.0  
-**Status:** IMPLEMENTED IN PART — deterministic review-case generation and focused PHP tests added; workflow validation pending.  
+**Версия:** 1.0.0  
+**Статус:** IMPLEMENTED IN PART — deterministic review-case generation and focused PHP tests added; workflow validation pending.  
 **Implementation:** `AGI_php/src/Identity/IdentityReviewEngine.php`
 
 ## 1. Purpose
