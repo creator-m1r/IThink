@@ -221,7 +221,7 @@ Added:
 - `AGI_php/tests/identity_trust_lifecycle_retention.php`;
 - CI step `Run identity trust lifecycle retention package and receipt tests`.
 
-The receipt success status establishes signature validity under caller-supplied provider trust and exact package bindings only. It explicitly does not establish trusted time, actual retention enforcement, or future object retrieval. No network adapter or storage backend is implemented. Dedicated and full-workflow verification are pending.
+The receipt success status establishes signature validity under caller-supplied provider trust and exact package bindings only. It explicitly does not establish trusted time, actual retention enforcement, or future object retrieval. LC-07's 24-case suite and full workflow passed on commit `1401744ce9e868477cc96ab36fe91fd512156077`.
 
 
 ## 11. LC-07 read-back content verification
@@ -234,3 +234,22 @@ Implementation:
 `AGI_php/src/Identity/IdentityTrustLifecycleRetentionReadBackVerifier.php`.
 
 Dedicated tests contain 24 assertions/cases. The full workflow passed on commit `1401744ce9e868477cc96ab36fe91fd512156077`, including documentation validation, C++ build/integration and artifact upload.
+
+
+## 12. LC-08 external storage transport coordination
+
+Specification:
+`00AR-04_AL-AR04_IDENTITY_TRUST_LIFECYCLE_EXTERNAL_STORAGE_TRANSPORT_SPEC.md`.
+
+Implementation contract:
+`00AR-04_AL-AR04_IDENTITY_TRUST_LIFECYCLE_TRANSPORT_IMPLEMENTATION_CONTRACT.md`.
+
+Added:
+- `IdentityTrustLifecycleRetentionStorageAdapterInterface`: provider-neutral `putPackage` and `getPackage` boundary;
+- `IdentityTrustLifecycleRetentionTransportCoordinator`: package validation, deterministic content-derived idempotency key, one-shot submission, signed receipt verification, receipt-gated retrieval, and LC-07 read-back verification;
+- 9 additional transport cases in the shared retention test suite;
+- dedicated CI step `Run identity trust lifecycle retention transport tests`.
+
+The transport coordinator intentionally performs no automatic retries and stores no operation state. Concrete provider transport, credentials, TLS/endpoint verification, provider-side durable idempotency, and real-provider integration are not implemented. In-memory adapter tests validate orchestration only.
+
+The combined retention suite contains 33 assertions/cases. The code/test workflow for commit `8e9fdfc2f1e43918ef673b80a14c38eaa3d34089` reported both retention test steps successful; final workflow completion and the later documentation-only commits require their own verification.
