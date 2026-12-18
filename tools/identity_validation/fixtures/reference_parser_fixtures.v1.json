@@ -477,6 +477,26 @@
       "purpose": "noncanonical case must not be silently normalized",
       "expected_occurrences": [],
       "token_count": 0
+    },
+    {
+      "id": "LEX-UNICODE-BOUNDARY-001",
+      "kind": "negative",
+      "source": "ЖAL-AR04-215\n",
+      "expected": [],
+      "purpose": "reject identifier embedded after a Unicode letter",
+      "expected_tokens": [],
+      "expected_occurrences": [],
+      "token_count": 0
+    },
+    {
+      "id": "LEX-UNICODE-BOUNDARY-002",
+      "kind": "negative",
+      "source": "AL-AR04-215Ж\n",
+      "expected": [],
+      "purpose": "reject identifier embedded before a Unicode letter",
+      "expected_tokens": [],
+      "expected_occurrences": [],
+      "token_count": 0
     }
   ]
 }
