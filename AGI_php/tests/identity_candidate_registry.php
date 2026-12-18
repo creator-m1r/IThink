@@ -39,8 +39,8 @@ $documents = [
     documentResult($extractor, "# AL-AR04-079 — Separate identity\n", "docs/AL-AR04-080.md"),
 ];
 
-$documents[] = documentResult($extractor, "# AL-AR04-081 — Revision A\\n", "docs/revision.md");
-$documents[] = documentResult($extractor, "# AL-AR04-081 — Revision B\\n\\nAdditional evidence.\\n", "docs/revision.md");
+$documents[] = documentResult($extractor, "# AL-AR04-081 — Revision A\n", "docs/revision.md");
+$documents[] = documentResult($extractor, "# AL-AR04-081 — Revision B\n\nAdditional evidence.\n", "docs/revision.md");
 
 $result = $registry->build($documents);
 checkRegistry('registry build succeeds', $result['status'] === 'IDENTITY_CANDIDATE_REGISTRY_BUILT');
