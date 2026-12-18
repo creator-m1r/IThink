@@ -3,7 +3,7 @@
 **Идентификатор:** AL-AR04-IDV-TR04  
 **Версия:** 1.0.0  
 **Дата:** 2026-12-18  
-**Статус:** PARTIALLY IMPLEMENTED — APPEND-ORDER REDUCER AND SEMANTIC VALIDATION; HISTORICAL QUERY AND INTERVAL PROJECTION DEFERRED  
+**Статус:** PARTIALLY IMPLEMENTED — APPEND-ORDER REDUCER, SEMANTIC VALIDATION, INTERVAL PROJECTION AND LC-05 QUERY ADDED; CI VERIFICATION PENDING  
 **Компонент:** `IdentityTrustKeyLifecycleReplay`  
 **Parent specification:** `00AR-04_AL-AR04_IDENTITY_TRUST_KEY_LIFECYCLE_EVENT_REPLAY_SPEC.md`  
 **Prerequisites:** TR-01, TR-02, TR-03.
@@ -173,16 +173,27 @@ The full workflow must complete successfully before this contract can be marked 
 ## 7. Deferred implementation
 
 The following TR-04 specification requirements are not yet implemented and MUST remain visible as open work:
-- explicit operational ACTIVE/SUSPENDED interval projection;
-- a pure `stateAt(key_id, claimed_time, registry_sequence)` query;
-- historical distinction between registry knowledge sequence and claimed effective time;
-- richer event-level provenance and correction/supersession audit projections;
+- historical compromise assessment for every retroactivity policy combination beyond the implemented KNOWN/BOUNDED/UNKNOWN projection;
+- full correction/supersession audit projections and complete replacement-link reciprocity validation;
 - complete replacement-link reciprocity validation;
 - all forty specification test cases, including bounded compromise boundaries, conflicting evidence, and detailed historical-query behavior;
 - canonical replay-report digest and independent retention.
 
 The component MUST NOT be described as a complete lifecycle governance subsystem until these requirements and the remaining acceptance gates pass.
 
-## 8. Next increment
+## 8. LC-05 implementation added
 
-LC-05 adds explicit intervals and a pure historical state query. It must not infer trusted time, must pin the registry sequence used for the query, and must return the exact source event IDs supporting each conclusion.
+The implementation now includes:
+- `operational_intervals` derived from accepted transition history, using half-open `[start, end)` boundaries;
+- `stateAt(signedSnapshots, configuredRootAnchors, keyId, claimedTime, registrySequence, ...)`;
+- full-chain TR-03 authentication followed by exact snapshot-sequence selection and replay of the selected prefix;
+- explicit separation of registry knowledge sequence from publisher-claimed effective time;
+- operational source event IDs and source snapshot sequences;
+- known compromise declaration IDs, unresolved compromise projection and boundary-policy assessment;
+- explicit `claimed_time_is_trusted=false` and limitations.
+
+Specification: `00AR-04_AL-AR04_IDENTITY_TRUST_KEY_HISTORICAL_STATE_QUERY_SPEC.md`.
+
+Executable coverage has been added for pre-registration, REGISTERED, ACTIVE, SUSPENDED, half-open transition boundaries, timezone offsets, invalid dates, unknown sequence/key, compromise boundary projection, and a two-snapshot test in which the same claimed time produces different answers at sequence 0 and sequence 1.
+
+The full CI workflow for this increment is pending. Do not mark LC-05 CI-verified until the workflow completes successfully. TR-06 remains the next increment: canonical replay/query report digests and independently retainable provenance packages.
