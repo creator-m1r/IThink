@@ -3,7 +3,7 @@
 **Идентификатор:** AL-AR04-IDV-TRUST-001  
 **Версия:** 1.0.0  
 **Дата:** 2026-12-18  
-**Статус:** PARTIALLY IMPLEMENTED — TR-01 SNAPSHOT CODEC, TR-02 ROOT SIGNATURE VERIFICATION, TR-03 SNAPSHOT CHAIN VALIDATION; KEY LIFECYCLE GOVERNANCE NOT IMPLEMENTED  
+**Статус:** PARTIALLY IMPLEMENTED — TR-01 SNAPSHOT CODEC, TR-02 ROOT SIGNATURE VERIFICATION, TR-03 SNAPSHOT CHAIN VALIDATION; TR-04 LIFECYCLE REPLAY IMPLEMENTATION IN PROGRESS; TR-05/06 NOT IMPLEMENTED  
 **Область:** Identity checkpoint signatures, trust anchors, public-key lifecycle, historical validation  
 **Нормативное правило:** `ITHINK_NO_SIMPLIFICATION = TRUE`
 
@@ -633,3 +633,18 @@ The validator does not sort snapshots, choose a fork winner, fill a missing sequ
 Tests cover a valid two-snapshot chain, external genesis pin success/failure, sequence gap, wrong predecessor, same-sequence fork, rollback/duplicate sequence, registry ID change, key/event removal, key mutation, retroactive insertion, invalid root signature, and input immutability.
 
 TR-03 cannot discover snapshots omitted from its input. Production completeness still depends on independent external retention/inventory and a correctly bootstrapped root trust anchor. It does not replay lifecycle transitions or decide historical key authorization.
+
+
+## 21. TR-04 lifecycle replay implementation boundary
+
+The detailed semantic contract is recorded in:
+`00AR-04_AL-AR04_IDENTITY_TRUST_KEY_LIFECYCLE_EVENT_REPLAY_SPEC.md`.
+
+An initial executable reducer has been added:
+- `AGI_php/src/Identity/IdentityTrustKeyLifecycleReplay.php`
+- `AGI_php/tests/identity_trust_key_lifecycle_replay.php`
+- CI step: `Run identity trust key lifecycle replay tests`
+
+The implementation is currently under test. It composes TR-03 chain verification before replay; distinguishes operational key state from compromise evidence; validates registration, activation, suspension, reactivation, revocation, expiry, replacement, compromise declaration, and compromise clearance; checks recorded-time order and operational effective-time order; and returns per-key transition histories.
+
+The reducer MUST remain marked implementation-in-progress until the new test suite and complete workflow pass. The TR-04 specification includes further required validation coverage and historical query behavior; untested or not-yet-implemented requirements must not be described as complete.
