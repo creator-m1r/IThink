@@ -189,11 +189,11 @@ The implementation now includes:
 - full-chain TR-03 authentication followed by exact snapshot-sequence selection and replay of the selected prefix;
 - explicit separation of registry knowledge sequence from publisher-claimed effective time;
 - operational source event IDs and source snapshot sequences;
-- known compromise declaration IDs, unresolved compromise projection and boundary-policy assessment;
+- known compromise declaration IDs with introduction-sequence/effective-time provenance, unresolved compromise projection, boundary-policy assessment, and compromise-history source sequences;
 - explicit `claimed_time_is_trusted=false` and limitations.
 
 Specification: `00AR-04_AL-AR04_IDENTITY_TRUST_KEY_HISTORICAL_STATE_QUERY_SPEC.md`.
 
-Executable coverage has been added for pre-registration, REGISTERED, ACTIVE, SUSPENDED, half-open transition boundaries, timezone offsets, invalid dates, unknown sequence/key, compromise boundary projection, and a two-snapshot test in which the same claimed time produces different answers at sequence 0 and sequence 1.
+Executable coverage has been added for pre-registration, REGISTERED, ACTIVE, SUSPENDED, half-open transition boundaries, timezone offsets, invalid dates, unknown sequence/key, known and unknown compromise boundaries, bounded-boundary inclusivity, compromise declarations known before claimed effective time, exact clearance boundaries, repeated-query determinism, input immutability, and a two-snapshot test in which the same claimed time produces different answers at sequence 0 and sequence 1. The lifecycle test suite now contains 50 assertions/cases, pending final workflow verification.
 
 The full CI workflow for this increment is pending. Do not mark LC-05 CI-verified until the workflow completes successfully. TR-06 remains the next increment: canonical replay/query report digests and independently retainable provenance packages.
