@@ -187,7 +187,7 @@ Success status:
 The success result may assert:
 - provider signature verified under the supplied provider trust key;
 - receipt bindings match the exact package;
-- provider trust configuration was supplied independently by the caller.
+- provider trust configuration was supplied by the caller, while its independent provenance remains unverified.
 
 It MUST explicitly leave false:
 - \`trusted_timestamp_verified\`;
@@ -219,8 +219,10 @@ The test suite MUST cover:
 12. retention policy mismatch rejection;
 13. malformed timestamp rejection even when signed;
 14. sodium absence fail-closed behavior (runtime guard is implemented; the normal CI environment has sodium enabled, so this branch is not exercised by the standard suite);
-15. input immutability;
-16. explicit non-claims for trusted time, retention enforcement, and retrieval.
+15. retention-until cannot precede stored-at;
+16. provider trust provenance is not asserted by the verifier;
+17. input immutability;
+18. explicit non-claims for trusted time, retention enforcement, and retrieval.
 
 All cryptographic test keys MUST be ephemeral. Private keys MUST NOT be committed or emitted to logs.
 
