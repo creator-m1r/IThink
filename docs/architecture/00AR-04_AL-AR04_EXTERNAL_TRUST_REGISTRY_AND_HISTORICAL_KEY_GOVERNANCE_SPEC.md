@@ -682,3 +682,10 @@ Implementation contract:
 Added deterministic retention package construction and package verification, plus Ed25519 provider receipt signature verification with exact package/report/manifest/retention-policy binding. The dedicated test and full workflow are pending.
 
 The verifier's success does not prove trusted time, retention-policy enforcement, WORM immutability, or future retrieval. Provider trust is caller-supplied and must be provisioned independently. No external storage adapter or network transport exists yet.
+
+
+## 25. LC-07 read-back verification
+
+Added `IdentityTrustLifecycleRetentionReadBackVerifier`, which accepts an already retrieved package and verifies exact canonical digest equality against the expected package bound by a signed provider receipt. This is a read-back content comparison only; the class performs no retrieval, transport authentication, trusted timestamping, future availability proof, or retention enforcement.
+
+The retention test suite now contains 24 assertions/cases. Full CI verification is pending.
