@@ -86,7 +86,7 @@ Receipt verifier:
 
 ## 6. Test suite
 
-The dedicated test currently contains 20 assertions/cases:
+The dedicated test currently contains 24 assertions/cases:
 1. package construction;
 2. package verification;
 3. deterministic repeated construction;
@@ -106,7 +106,11 @@ The dedicated test currently contains 20 assertions/cases:
 17. malformed signed timestamp rejection;
 18. retention-until before stored-at rejection;
 19. provider trust provenance is not asserted;
-20. input immutability.
+20. matching read-back content accepted against the signed receipt;
+21. read-back does not claim authenticated transport, trusted time, or future availability;
+22. altered read-back content rejected;
+23. invalid provider receipt prevents read-back acceptance;
+24. input immutability.
 
 All keys are generated ephemerally in the test process. No private key is persisted.
 
@@ -117,3 +121,23 @@ The CI step has been added. Dedicated and full-workflow results are pending. Do 
 ## 8. Not implemented
 
 No provider network adapter, storage backend, retrieval API, read-back digest verification, trusted timestamp authority, independent transparency witness, legal hold mechanism, or retention enforcement attestation is implemented by these two classes.
+
+
+## 9. Read-back verifier
+
+Class: `IdentityTrustLifecycleRetentionReadBackVerifier`
+
+Method:
+`verify(array $expectedPackage, array $retrievedPackage, array $receiptEnvelope, array $providerTrust): array`
+
+The caller supplies an already retrieved package object. The verifier:
+- validates the expected package;
+- validates the retrieved package;
+- verifies the provider receipt against the expected package;
+- recomputes canonical SHA-256 for both package objects;
+- requires retrieved content to equal the package digest bound by the signed receipt.
+
+Success status:
+`IDENTITY_TRUST_RETENTION_READ_BACK_CONTENT_MATCHED`.
+
+The verifier does not retrieve the object or authenticate the transport. It reports false for authenticated retrieval channel, trusted retrieval time, future availability, and retention enforcement.
