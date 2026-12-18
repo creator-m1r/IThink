@@ -148,7 +148,7 @@
 | 182 | [Контрфактуальное мышление: генерация, оценка и дискриминация контрфактуалов](182_COUNTERFACTUAL_REASONING_GENERATION_EVALUATION_AND_DISCRIMINATION.md) | Counterfactual reasoning / generation / evaluation / discrimination / causal contribution |
 | 183 | [Информационный бутылочное горлышко: сжатие с сохранением релевантной информации](183_INFORMATION_BOTTLENECK_COMPRESSION_RELEVANT_INFORMATION_TRADEOFF.md) | Information bottleneck / compression / relevant information / tradeoff / β |
 | 184 | [Взаимная информация и измерение зависимости: оценка, валидация и выбор мер](184_MUTUAL_INFORMATION_DEPENDENCY_MEASUREMENT_ESTIMATION_AND_VALIDATION.md) | Mutual information / dependency measurement / MI estimation / k-NN / MINE / feature selection |
-| 185 | [Программный синтез и грамматическая индукция из примеров](185_PROGRAM_SYNTHESIS_GRAMMAR_INDUCTION_FROM_EXAMPLE.md) | Программный синтез / грамматика / индукция / I/O пары / generalizability / MDL / λ-регуляризация |
+| 185 | [Программный синтез и грамматическая индукция из примеров](185_PROGRAM_SYNTHESIS_GRAMMAR_INDUCTION_FROM_EXAMPLES.md) | Программный синтез / грамматика / индукция / I/O пары / generalizability / MDL / λ-регуляризация |
 
 ## Базовый контур
 

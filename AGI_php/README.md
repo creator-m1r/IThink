@@ -231,7 +231,7 @@ and stop/refusal paths; see class docblocks for per-invariant mapping):
 | 134 Computational Principles | `AlgorithmicPrinciple.php` | ComputationalProblem, ComputationalModel, TransformationLawCandidate, InvariantCandidate, ComplexityBoundCandidate, AlgorithmicPrincipleCandidate, CertificateRecord; BoundKind/CertificateStatus enums; 40 invariants; 8 metrics |
 | 135 Autonomous Research Question Formation & Closed-Loop Discovery | `ResearchQuestion.php`, `HypothesisRecord.php`, `PredictionRecord.php`, `ExperimentPlan.php`, `ObservationRecord.php`, `KnowledgeGap.php`, etc.; KnowledgeGapStatus, ResearchQuestionState enums; 144 total tests (137 prior + 7 new) |
 | 136 Multilevel Causal World Model & Counterfactual State Prediction | `WorldForecastRecord.php`, `CausalWorldModel.php`, `CausalRelation.php`, `Constraint.php`, `ObservationModel.php`, `CounterfactualScenario.php`, `ProcessModel.php`, `StateVariable.php`, `StateSnapshot.php`, `Entity.php`, `EventRecord.php`; 156 total tests (144 prior + 12 new) |
-| 00BC §6 | `VerticalSlice.php` + `slice` CLI | ...
+| 137 Spatiotemporal World Model & WorldForecastRecord.php, CausalWorldModel.php, CausalRelation.php, Constraint.php, ObservationModel.php, CounterfactualScenario.php, ProcessModel.php, StateVariable.php, StateSnapshot.php, Entity.php, EventRecord.php; 156 total tests (144 prior + 12 new) |
 
 Specified in the repository, **implemented in PHP** (AL-101..136; remaining AL-137..158
 specified-not-implemented except as noted below):

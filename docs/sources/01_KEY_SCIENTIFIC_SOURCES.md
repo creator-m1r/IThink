@@ -709,6 +709,279 @@
 
 **Ограничения:** наблюдаемость зависит от доступных интерфейсов, инструментирования и полномочий; self-model может быть устаревшей или неполной; декларация/загрузка/тест/эксплуатационная готовность — разные статусы; успешный self-report не доказывает сознание или доступ к скрытым внутренним состояниям.
 
+
+## 39. Причинная модель собственных вычислений, program slicing и provenance (AL-AR04-144)
+
+- Pearl, J. (2010). *Causal Inference*. Proceedings of Workshop on Causality: Objectives and Assessment at NIPS 2008, PMLR 6:39–58. https://proceedings.mlr.press/v6/pearl10a.html. Structural Causal Models, интервенции, контрфактуалы и прямые/косвенные эффекты.
+- Pearl, J. (2010). *An Introduction to Causal Inference*. The International Journal of Biostatistics, 6(2), Article 7. https://doi.org/10.2202/1557-4679.1203. Формулировка причинных вопросов, assumptions и контрфактуальный анализ.
+- Pearl, J. (2018). *The Seven Tools of Causal Inference, with Reflections on Machine Learning*. Communications of the ACM, 62(3). https://ftp.cs.ucla.edu/pub/stat_ser/r481.pdf. Различение ассоциации, интервенции и контрфактуалов.
+- Weiser, M. (1984). *Program Slicing*. IEEE Transactions on Software Engineering, SE-10(4), 352–357. https://doi.org/10.1109/TSE.1984.5010248. Анализ потоков данных/управления и программные срезы.
+- Xu, B., Qian, J., Zhang, X., Wu, Z. & Chen, L. (2005). *A Brief Survey of Program Slicing*. ACM SIGSOFT Software Engineering Notes, 30(2). https://doi.org/10.1145/1050849.1050865. Классификация статического и динамического slicing.
+- Buneman, P., Khanna, S. & Tan, W.-C. (2001). *Why and Where: A Characterization of Data Provenance*. ICDT 2001, LNCS 1973, 316–330. https://doi.org/10.1007/3-540-44503-X_20. Различение why-provenance и where-provenance.
+- Buneman, P., Khanna, S. & Tan, W.-C. (2000). *Data Provenance: Some Basic Issues*. FST TCS 2000, LNCS 1974, 87–93. https://doi.org/10.1007/3-540-44450-5_6. Происхождение данных и история их перемещения.
+- OpenTelemetry. *Distributed Tracing*. https://opentelemetry.io/docs/concepts/signals/traces/. Распределённые трассы, spans и контекст операций.
+- OpenTelemetry. *Context Propagation*. https://opentelemetry.io/docs/concepts/context-propagation/. Передача trace context между процессами/сервисами; не доказывает причинную семантику.
+- Hernán, M. A. & Robins, J. M. (2020). *Causal Inference: What If*. Chapman & Hall/CRC. https://www.hsph.harvard.edu/miguel-hernan/causal-inference-book/. Причинные вопросы, интервенции и допущения.
+- Halpern, J. Y. (2016). *Actual Causality*. MIT Press. https://mitpress.mit.edu/9780262527813/actual-causality/. Формальные определения actual causality и атрибуция причин.
+- ISO/IEC/IEEE 15288:2023. *Systems and software engineering — System life cycle processes*. https://www.iso.org/standard/81702.html. Конфигурационное управление, verification/validation и жизненный цикл.
+
+**Связь:** AL-AR04-144 задаёт причинную модель вычислительных эпизодов IThink, provenance значений, data/control dependencies, decision records, статические/динамические срезы, интервенции, контрфактуалы, replay и локализацию расхождений. Она использует AL-130, AL-131, AL-134/135, AL-137, AL-142 и AL-143.
+
+**Ограничения:** временной порядок, provenance и корреляция не доказывают причинность; контрфактуал требует модели и явных предпосылок; program slice не равен причинному объяснению; внешние black-box вычисления остаются ограниченными наблюдаемыми интерфейсами. Спецификация требует независимой валидации.
+
+
+## 40. Причинная диагностика программных отказов, fault localization и управляемый ремонт (AL-AR04-145)
+
+- Wong, W. E., Gao, R., Li, Y., Abreu, R. & Wotawa, F. (2016). *A Survey on Software Fault Localization*. IEEE Transactions on Software Engineering. https://doi.org/10.1109/TSE.2016.2521368. Обзор fault localization; помогает отделить локализацию подозрительных элементов от доказательства причины.
+- Abreu, R., Zoeteweij, P. & van Gemund, A. J. C. (2009). *A Practical Evaluation of Spectrum-Based Fault Localization*. Journal of Systems and Software, 82(11), 1780–1792. https://doi.org/10.1016/j.jss.2009.06.035. Эмпирическая оценка SFL, его эффективности и зависимости от тестовых спектров.
+- Jones, J. A., Harrold, M. J. & Stasko, J. (2002). *Visualization of Test Information to Assist Fault Localization*. Proceedings of ICSE. https://doi.org/10.1145/581339.581397. Основа метода Tarantula и визуализации спектров.
+- Zeller, A. (2002). *Isolating Cause-Effect Chains from Computer Programs*. Proceedings of SIGSOFT FSE. https://doi.org/10.1145/587051.587053. Подход к выделению цепочек причина–следствие в программном исполнении.
+- Zeller, A. (2002). *Simplifying and Isolating Failure-Inducing Input*. IEEE Transactions on Software Engineering, 28(2), 183–200. https://doi.org/10.1109/32.988498. Delta debugging и минимизация входов, сохраняющих отказ.
+- Monperrus, M. (2018). *Automatic Software Repair: A Survey*. IEEE Transactions on Software Engineering, 44(1), 1–17. https://doi.org/10.1109/TSE.2017.2758033. Методы автоматического ремонта программ и ограничения проверки patch.
+- Benton, S., Li, X., Lou, Y. & Zhang, L. (2021). *On the Effectiveness of Unified Debugging: An Extensive Study on 16 Program Repair Systems*. ASE 2020. https://doi.org/10.1145/3324884.3416566. Эмпирический анализ связи fault localization и automated repair.
+- Halpern, J. Y. (2016). *Actual Causality*. MIT Press. https://mitpress.mit.edu/9780262527813/actual-causality/. Формальная атрибуция фактических причин с учётом контекста и альтернатив.
+- Mothilal, R. K., Mahajan, D., Tan, C. & Sharma, A. (2021). *Towards Unifying Feature Attribution and Counterfactual Explanations: Different Means to the Same End*. AIES. https://www.microsoft.com/en-us/research/publication/towards-unifying-feature-attribution-and-counterfactual-explanations-different-means-to-the-same-end/. Сопоставление feature attribution и counterfactual explanations; объясняет, почему важность признака не эквивалентна причинной необходимости/достаточности.
+- NASA Goddard Space Flight Center. *GSFC-HDBK-8700: Anomaly Investigation Handbook* (2025 edition). https://standards.nasa.gov/system/files/tmp/GSFC-HDBK-8700_Admn%20Ext_Sept.%202025.pdf. Практика расследования аномалий, причинных цепочек и contributing factors; перенос на программный runtime требует адаптации.
+- NASA. *Root Cause Analysis Tool (RCAT)*. https://software.nasa.gov/software/LEW-19737-1. Документирование аномалий, причинных деревьев и корректирующих действий.
+- NASA NPR 8715.3B, Appendix B. https://nodis3.gsfc.nasa.gov/displayCA.cfm?Internal_ID=N_PR_8715_003B_&page_name=AppendixB. Термины FMEA, fault tree и системной безопасности.
+
+**Связь:** AL-AR04-145 описывает фиксацию отказа, поиск first divergence, разделение точки обнаружения и возникновения, fault-domain classification, конкурирующие гипотезы, SBFL, fault tree, причинный вклад, различающие интервенции, delta debugging, генерацию и проверку repair candidates, regression/collateral risk, approval gate, rollback и post-repair monitoring. Использует AL-130, AL-131, AL-137, AL-142, AL-143 и AL-144.
+
+**Ограничения:** SBFL ранжирует статистически подозрительные элементы и не доказывает причинность; delta debugging минимизирует относительно предиката/пространства поиска, но не гарантирует глобальный минимум; успешные тесты не доказывают отсутствие регрессий; causal attribution зависит от модели и предпосылок; NASA safety guidance не переносится автоматически на программные системы. AL-145 остаётся L1 до реализации, benchmark и независимой проверки.
+
+
+## 41. Оценка неопределённости, калибровка прогнозов, conformal prediction и выбор экспериментов (AL-AR04-146)
+
+- Guo, C., Pleiss, G., Sun, Y. & Weinberger, K. Q. (2017). *On Calibration of Modern Neural Networks*. ICML. https://proceedings.mlr.press/v70/guo17a.html. Эмпирическая проблема некалиброванной уверенности нейросетей; temperature scaling как post-hoc метод, не универсальная гарантия.
+- Kull, M., Silva Filho, T. M. & Flach, P. (2019). *Beyond temperature scaling: Obtaining well-calibrated multiclass probabilities with Dirichlet calibration*. NeurIPS. https://arxiv.org/abs/1910.12656. Многоклассовая калибровка и ограничения простого масштабирования.
+- Van Calster, B. et al. (2019). *Calibration: the Achilles heel of predictive analytics*. BMC Medicine. https://doi.org/10.1186/s12916-019-1466-7. Калибровка как необходимое свойство предиктивных моделей и связь с практической полезностью.
+- Gneiting, T. & Raftery, A. E. (2007). *Strictly Proper Scoring Rules, Prediction, and Estimation*. JASA. https://doi.org/10.1198/016214506000001437. Теория proper scoring rules для оценки вероятностных прогнозов.
+- Brier, G. W. (1950). *Verification of forecasts expressed in terms of probability*. Monthly Weather Review. https://doi.org/10.1175/1520-0493(1950)078%3C0001:VOFEIT%3E2.0.CO;2. Исходная постановка Brier score.
+- Shafer, G. & Vovk, V. (2008). *A Tutorial on Conformal Prediction*. JMLR. https://jmlr.org/papers/v9/shafer08a.html. Конформальные предсказания и конечновыборочное покрытие при exchangeability.
+- Angelopoulos, A. N. & Bates, S. (2023). *Conformal Prediction: A Gentle Introduction*. Foundations and Trends in Machine Learning. https://doi.org/10.1561/2200000101. Современное вводное изложение conformal prediction.
+- Romano, Y., Patterson, E. & Candès, E. J. (2019). *Conformalized Quantile Regression*. NeurIPS. https://arxiv.org/abs/1905.03222. Конформальная адаптация квантильной регрессии.
+- Gibbs, I. & Candès, E. (2021). *Adaptive Conformal Inference Under Distribution Shift*. NeurIPS. https://arxiv.org/abs/2106.00170. Адаптивное покрытие при изменении распределения.
+- Tibshirani, R. J., Barber, R. F., Candès, E. J. & Ramdas, A. (2019). *Conformal Prediction Under Covariate Shift*. NeurIPS. https://arxiv.org/abs/1904.06019. Взвешенные conformal методы при covariate shift.
+- Kaiser, T. & Herzog, P. (2025). *A Tutorial on Distribution-Free Uncertainty Quantification Using Conformal Prediction*. Advances in Methods and Practices in Psychological Science. https://doi.org/10.1177/25152459251380452. Практические гарантии и ограничения, включая exchangeability, полезность ширины интервала и сдвиг данных.
+- Vovk, V., Gammerman, A. & Shafer, G. (2005). *Algorithmic Learning in a Random World*. Springer. https://doi.org/10.1007/b106715. Фундаментальная монография по conformal prediction.
+- Geifman, Y. & El-Yaniv, R. (2017). *Selective Classification for Deep Neural Networks*. NeurIPS. https://arxiv.org/abs/1705.08500. Компромисс selective risk и coverage, формализация воздержания.
+- El-Yaniv, R. & Wiener, Y. (2010). *On the foundations of noise-free selective classification*. JMLR. https://www.jmlr.org/papers/v11/el-yaniv10a.html. Теоретические основания selective classification.
+- Hüllermeier, E. & Waegeman, W. (2021). *Aleatoric and epistemic uncertainty in machine learning: an introduction to concepts and methods*. Machine Learning. https://doi.org/10.1007/s10994-021-05946-3. Различение источников неопределённости и методологические ограничения.
+- Kendall, A. & Gal, Y. (2017). *What Uncertainties Do We Need in Bayesian Deep Learning for Computer Vision?* NeurIPS. https://arxiv.org/abs/1703.04977. Разложение неопределённости в прикладной модели; перенос ограничен постановкой задачи.
+- Lakshminarayanan, B., Pritzel, A. & Blundell, C. (2017). *Simple and Scalable Predictive Uncertainty Estimation using Deep Ensembles*. NeurIPS. https://arxiv.org/abs/1612.01474. Ensemble-based оценка предиктивной неопределённости и её вычислительная стоимость.
+- Ovadia, Y. et al. (2019). *Can You Trust Your Model's Uncertainty? Evaluating Predictive Uncertainty Under Dataset Shift*. NeurIPS. https://arxiv.org/abs/1906.02530. Проверка uncertainty estimates при dataset shift.
+- Guo, Y. et al. (2024). *Conformal Prediction for Natural Language Processing: A Survey*. TACL, 12, 1497–1516. https://doi.org/10.1162/tacl_a_00715. Применения conformal prediction к NLP и ограничения калибровки языковых систем.
+- Lindley, D. V. (1956). *On a Measure of the Information Provided by an Experiment*. Annals of Mathematical Statistics. https://doi.org/10.1214/aoms/1177728069. Формализация информационной ценности эксперимента.
+- Chaloner, K. & Verdinelli, I. (1995). *Bayesian Experimental Design: A Review*. Statistical Science. https://doi.org/10.1214/ss/1177009939. Обзор Bayesian experimental design и критериев выбора эксперимента.
+- Settles, B. (2009). *Active Learning Literature Survey*. University of Wisconsin–Madison. https://minds.wisconsin.edu/handle/1793/60660. Обзор активного обучения и стратегий выбора следующего наблюдения.
+- Stocker, M. et al. (2025). *A Gentle Introduction to Conformal Time Series Forecasting*. arXiv. https://arxiv.org/abs/2511.13608. Ограничения exchangeability для временных рядов и адаптивные conformal методы.
+
+**Связь:** AL-146 нормализует утверждения, строит многомерный uncertainty vector, оценивает полноту и зависимость свидетельств, выбирает применимый метод, проверяет калибровку, использует proper scoring rules и conformal prediction там, где допустимы предпосылки, обнаруживает drift, поддерживает abstention и выбирает информационные действия по ожидаемой ценности. Связи: AL-130, AL-131, AL-137, AL-142, AL-143, AL-144, AL-145.
+
+**Ограничения:** калибровка не доказывает истинность единичного утверждения; ECE зависит от binning; conformal coverage требует exchangeability либо явно обоснованного расширения и не гарантирует узкий интервал; ensemble agreement не исключает общую ошибку; EIG требует prior/likelihood и может быть вычислительно дорог; высокая информационная ценность не отменяет безопасность и полномочия. AL-146 остаётся L1 до реализации, benchmark и независимой проверки.
+
+
+## 42. Модель мира при неполной наблюдаемости, belief states, фильтрация и активное восприятие (AL-AR04-147)
+
+- Kurniawati, H. (2022). *Partially Observable Markov Decision Processes and Robotics*. Annual Review of Control, Robotics, and Autonomous Systems, 5, 253–277. https://doi.org/10.1146/annurev-control-042920-092451. Обзор POMDP, робототехнических задач, сложности точных решений и sampling-based приближений.
+- Lauri, M., Hsu, D. & Pajarinen, J. (2023). *Partially Observable Markov Decision Processes in Robotics: A Survey*. IEEE Transactions on Robotics, 39(1), 21–40. https://doi.org/10.1109/TRO.2022.3200138. Формальные модели и практические особенности POMDP для навигации, поиска, отслеживания, манипуляции и взаимодействия.
+- Monahan, G. E. (1982). *State of the Art—A Survey of Partially Observable Markov Decision Processes: Theory, Models, and Algorithms*. Management Science, 28(1), 1–16. https://doi.org/10.1287/mnsc.28.1.1. Фундаментальный обзор моделей и алгоритмов частично наблюдаемых процессов.
+- Kaelbling, L. P., Littman, M. L. & Cassandra, A. R. (1998). *Planning and Acting in Partially Observable Stochastic Domains*. Artificial Intelligence, 101(1–2), 99–134. https://doi.org/10.1016/S0004-3702(98)00023-X. Классическая постановка POMDP и планирование в частично наблюдаемых стохастических доменах.
+- Cassandra, A. R., Kaelbling, L. P. & Littman, M. L. (1994). *Acting Optimally in Partially Observable Stochastic Domains*. AAAI. https://www.aaai.org/Papers/AAAI/1994/AAAI94-011.pdf. Ранний алгоритмический подход к выбору действий в POMDP.
+- Smith, L. & Simmons, R. (2004). *Heuristic Search Value Iteration for POMDPs*. UAI. https://www.cs.cmu.edu/~maxim/files/hsvi.pdf. Эвристический поиск по пространству belief states.
+- Pineau, J., Gordon, G. & Thrun, S. (2006). *Anytime Point-Based Approximations for Large POMDPs*. Journal of Artificial Intelligence Research, 27, 335–380. https://doi.org/10.1613/jair.2078. Приближённое решение больших POMDP с постепенным улучшением результата.
+- Kurniawati, H., Hsu, D. & Lee, W. S. (2008). *SARSOP: Efficient Point-Based POMDP Planning by Approximating Optimally Reachable Belief Spaces*. Robotics: Science and Systems. https://doi.org/10.15607/RSS.2008.IV.009. Point-based поиск по достижимой области belief space.
+- Thrun, S., Burgard, W. & Fox, D. (2005). *Probabilistic Robotics*. MIT Press. https://mitpress.mit.edu/9780262201629/probabilistic-robotics/. Вероятностное оценивание состояния, локализация и построение карт.
+- Andrade-Cetto, J. & Sanfeliu, A. (2004). *The effects of partial observability in SLAM*. IEEE ICRA. https://doi.org/10.1109/ROBOT.2004.1307182. Ненаблюдаемые направления состояния и влияние частичной наблюдаемости на реконструкцию.
+- Andrade-Cetto, J. & Sanfeliu, A. (2005). *The effects of partial observability when building fully correlated maps*. IEEE Transactions on Robotics, 21(4), 771–777. https://doi.org/10.1109/TRO.2004.842342. Анализ наблюдаемости и ошибок при построении карт.
+- *A Primer on Partially Observable Markov Decision Processes (POMDPs)* (2021). Methods in Ecology and Evolution, 12, 2058–2072. https://doi.org/10.1111/2041-210X.13692. Доступное изложение последовательного выбора действий при неполных наблюдениях.
+- *A Survey on Autonomous Environmental Monitoring Approaches: Towards Unifying Active Sensing and Reinforcement Learning* (2024). Frontiers in Robotics and AI. https://doi.org/10.3389/frobt.2024.1336612. Активное наблюдение, belief state и выбор точек сбора информации.
+- He, S., Tao, Y., Spasojevic, I., Kumar, V. & Chaudhari, P. (2024). *An Active Perception Game for Robust Information Gathering*. arXiv:2404.00769. https://arxiv.org/abs/2404.00769. Ошибка прогнозирования information gain и необходимость оценивать фактическую полезность активного восприятия.
+- Sutton, R. S. & Barto, A. G. (2018). *Reinforcement Learning: An Introduction* (2nd ed.). MIT Press. http://incompleteideas.net/book/the-book-2nd.html. Последовательные решения, модели среды и ограничения reward-based постановок.
+- Pearl, J. (1988). *Probabilistic Reasoning in Intelligent Systems*. Morgan Kaufmann. https://doi.org/10.1016/C2009-0-27609-4. Вероятностные графические модели; причинные выводы требуют дополнительных предпосылок.
+- Dempster, A. P., Laird, N. M. & Rubin, D. B. (1977). *Maximum Likelihood from Incomplete Data via the EM Algorithm*. Journal of the Royal Statistical Society: Series B, 39(1), 1–38. https://doi.org/10.1111/j.2517-6161.1977.tb01600.x. Оценивание параметров при неполных данных; EM не устраняет неидентифицируемость.
+- Rubin, D. B. (1976). *Inference and Missing Data*. Biometrika, 63(3), 581–592. https://doi.org/10.1093/biomet/63.3.581. Механизмы пропусков и предпосылки анализа missing data.
+- Little, R. J. A. & Rubin, D. B. (2019). *Statistical Analysis with Missing Data* (3rd ed.). Wiley. https://doi.org/10.1002/9781119482260. Методология работы с неполными наблюдениями.
+- Jazwinski, A. H. (1970). *Stochastic Processes and Filtering Theory*. Academic Press. Основы фильтрации динамических систем.
+- Kalman, R. E. (1960). *A New Approach to Linear Filtering and Prediction Problems*. Journal of Basic Engineering, 82(1), 35–45. https://doi.org/10.1115/1.3662552. Линейная фильтрация и прогноз при определённых модельных предпосылках.
+- Simon, D. (2006). *Optimal State Estimation: Kalman, H Infinity, and Nonlinear Approaches*. Wiley. https://doi.org/10.1002/0470045345. Сопоставление методов оценивания состояния.
+
+**Связь:** AL-147 задаёт world state schema, observation provenance, open-world belief representation, finite-set/constraint/probabilistic updates, prediction/correction, missing and delayed observation handling, observability and aliasing analysis, active sensing, bounded planning, replay and governed revision. Связи: AL-130, AL-131, AL-137, AL-140, AL-141, AL-142, AL-143, AL-144, AL-145, AL-146.
+
+**Ограничения:** POMDP требует заданных state/action/observation spaces, transition and observation models; Bayesian belief зависит от prior и likelihood; Markov sufficiency действует только относительно корректной модели; ненаблюдаемость может быть принципиальной; точные решения могут быть вычислительно дорогими; information gain не заменяет decision value и safety. AL-147 остаётся L1 до реализации, benchmark и независимой проверки.
+
+
+## 43. Иерархическая модель мира, композиция объектов и межуровневые представления (AL-AR04-148)
+
+- U.S. Department of Defense (2026). *Systems Engineering Guidebook*. https://www.cto.mil/wp-content/uploads/2026/09/SE-Guidebook-2026.pdf. Функциональная и физическая архитектуры, allocation функций, интерфейсы, итеративная декомпозиция и управление архитектурными baseline. Применяется как инженерный источник, не как универсальная онтология.
+- Schiewer, R., Subramoney, A. & Wiskott, L. (2024). *Exploring the limits of hierarchical world models in reinforcement learning*. Scientific Reports, 14, 26856. https://doi.org/10.1038/s41598-024-76719-w. Иерархические world models, временная абстракция, subgoals и проблемы выбора уровней.
+- Hutsebaut-Buysse, M., Mets, K. & Latré, S. (2022). *Hierarchical Reinforcement Learning: A Survey and Open Research Challenges*. Machine Learning and Knowledge Extraction, 4(1), 172–221. https://doi.org/10.3390/make4010009. Обзор state/temporal abstraction, options, goal-conditioned hierarchies и ограничений автоматического обнаружения.
+- Sutton, R. S., Precup, D. & Singh, S. (1999). *Between MDPs and semi-MDPs: A framework for temporal abstraction in reinforcement learning*. Artificial Intelligence, 112(1–2), 181–211. https://doi.org/10.1016/S0004-3702(99)00052-1. Options framework и временная абстракция; не является теорией структурной декомпозиции объектов.
+- Dietterich, T. G. (2000). *Hierarchical Reinforcement Learning with the MAXQ Value Function Decomposition*. Journal of Artificial Intelligence Research, 13, 227–303. https://doi.org/10.1613/jair.639. Иерархическое разложение задач и value functions.
+- Pateria, S., Subagdja, B., Tan, A.-H. & Quek, C. (2021). *Hierarchical Reinforcement Learning: A Comprehensive Survey*. ACM Computing Surveys, 54(5), Article 100. https://doi.org/10.1145/3453160. Широкий обзор методов иерархического RL и открытых проблем.
+- ISO/IEC/IEEE 42010:2022. *Software, systems and enterprise — Architecture description*. https://www.iso.org/standard/74393.html. Архитектурные описания, stakeholders, concerns, viewpoints и views.
+- ISO/IEC/IEEE 15288:2023. *Systems and software engineering — System life cycle processes*. https://www.iso.org/standard/81702.html. Жизненный цикл системной инженерии и процессы управления системой.
+- Object Management Group. *Systems Modeling Language (SysML)*. https://www.omg.org/spec/SysML/. Формальные средства моделирования требований, структуры, поведения и параметров инженерных систем.
+- NASA. *Systems Engineering Handbook*. https://www.nasa.gov/reference/systems-engineering-handbook/. Практики системной декомпозиции, архитектуры, interfaces, verification and validation.
+- Haramati, D., Jonnalagadda, C. S., Bagaria, A. & Konidaris, G. (2026). *Hierarchical Reinforcement Learning with Temporally-extended Latent Action World Models*. arXiv:2612.20272. https://arxiv.org/abs/2612.20272. Свежая preprint-работа о многошаговых абстрактных действиях и длинногоризонтном планировании; не трактуется как независимо подтверждённый универсальный метод.
+- Wibault, C. et al. (2026). *Q-Shaped Options for Hierarchical Reinforcement Learning*. arXiv:2610.12135. https://arxiv.org/abs/2610.12135. Препринт о согласовании action abstraction и state abstraction; источник актуального направления, не установленный стандарт.
+
+**Связь:** AL-148 задаёт типизированный граф мира, границы систем, структурные/функциональные/временные/причинные viewpoints, cross-level mappings, композицию и проверку сохранения инвариантов. Связанные документы: AL-130, AL-132–137, AL-139–148.
+
+**Ограничения:** иерархия зависит от задачи и viewpoint; системы могут иметь перекрывающиеся структуры; temporal abstraction не равна structural decomposition; MBSE-модель не гарантирует соответствие реальности; абстракции могут терять decision-relevant distinctions; автоматическое обнаружение модулей остаётся неоднозначным. AL-148 — L1 до реализации, benchmark и независимой проверки.
+
+
+## 44. Временная модель мира, события и непрерывность идентичности сущностей (AL-AR04-149)
+
+- Allen, J. F. (1983). *Maintaining Knowledge about Temporal Intervals*. Communications of the ACM, 26(11), 832–843. DOI: https://doi.org/10.1145/182.358434. Полный текст: https://cse.unl.edu/~choueiry/Documents/Allen-CACM1983.pdf. Интервальные отношения, неполная датировка и распространение временных ограничений.
+- Lamport, L. (1978). *Time, Clocks, and the Ordering of Events in a Distributed System*. Communications of the ACM, 21(7), 558–565. DOI: https://doi.org/10.1145/359545.359563. https://lamport.org/pubs/time-clocks.pdf. Частичный причинный порядок, logical clocks и различение concurrent events.
+- Kowalski, R. & Sergot, M. (1986). *A Logic-based Calculus of Events*. New Generation Computing, 4, 67–95. DOI: https://doi.org/10.1007/BF03037383. Формализация событий, эффектов и persistence; выводы зависят от предпосылок модели.
+- Snodgrass, R. T. (1999). *Developing Time-Oriented Database Applications in SQL*. Morgan Kaufmann. https://www2.cs.arizona.edu/~rts/tdbbook.pdf. Временные базы данных, valid time и transaction time.
+- Jensen, C. S. & Snodgrass, R. T. (1999). *Temporal Data Management*. IEEE Transactions on Knowledge and Data Engineering, 11(1), 36–44. DOI: https://doi.org/10.1109/69.755612. Модели и управление временными данными.
+- Fidge, C. J. (1988). *Timestamps in Message-Passing Systems That Preserve the Partial Ordering*. Australian Computer Science Communications, 10(1), 56–66. https://scholar.google.com/scholar?q=Fidge+Timestamps+in+Message-Passing+Systems+That+Preserve+the+Partial+Ordering. Векторные временные метки и частичный порядок.
+- Mattern, F. (1989). *Virtual Time and Global States of Distributed Systems*. In: Parallel and Distributed Algorithms, 215–226. https://scholar.google.com/scholar?q=Mattern+Virtual+Time+and+Global+States+of+Distributed+Systems. Логическое время и согласованные глобальные состояния.
+- Chandy, K. M. & Lamport, L. (1985). *Distributed Snapshots: Determining Global States of Distributed Systems*. ACM Transactions on Computer Systems, 3(1), 63–75. DOI: https://doi.org/10.1145/214451.214456. Согласованные снимки состояния распределённой системы.
+- Allen, J. F. (1984). *Towards a General Theory of Action and Time*. Artificial Intelligence, 23(2), 123–154. DOI: https://doi.org/10.1016/0004-3702(84)90008-0. Формальное представление действия и времени.
+- Galton, A. (2000). *The Logic of Aspect*. Oxford University Press. https://global.oup.com/academic/product/the-logic-of-aspect-9780198237732. Временная структура процессов и событий.
+- Hu, Y. et al. (2026). *Memory Matters More: Event-Centric Memory as a Logic Map for Agent Searching and Reasoning*. Findings of ACL 2026. https://aclanthology.org/2026.findings-acl.1123/. Event graph для структурированного поиска и рассуждения по длинной истории.
+- Xu, B. et al. (2026). *StructMem: Structured Memory for Long-Horizon Behavior in LLMs*. ACL 2026, Short Papers. https://aclanthology.org/2026.acl-short.12/. Иерархическая память с привязкой событий и межсобытийными связями.
+- Tan, X. et al. (2026). *MemoTime: Memory-Augmented Temporal Knowledge Graph Enhanced Large Language Model Reasoning*. WWW 2026, 4220–4231. DOI: https://doi.org/10.1145/3774904.3792581. Temporal knowledge graph и многосущностное временное рассуждение.
+- Aldawsari, M. (2026). *TempReasoner: Neural temporal graph networks for event timeline construction*. Scientific Reports, 16, 4985. https://www.nature.com/articles/s41598-026-35385-w. Построение временных линий из разреженных событий; эмпирический метод, не универсальная гарантия.
+- Jedlicki, J. B., Dieudonné, T. & Yang, H. (2026). *OCC4M: Object-Centric 4D Memory for Spatiotemporal Reasoning in Long-Horizon Manipulation*. arXiv:2609.28798. https://arxiv.org/abs/2609.28798. Препринт об устойчивой объектной памяти и пространственно-временной идентичности.
+- Sen, S. et al. (2026). *Chronos: Temporal-Aware Conversational Agents with Structured Event Retrieval for Long-Term Memory*. arXiv:2603.16862. https://arxiv.org/abs/2603.16862. Препринт о временном извлечении событий из долгой истории диалогов.
+- Kenneweg, S. et al. (2026). *TRAVELER: A Benchmark for Evaluating Temporal Reasoning Across Vague, Implicit and Explicit References*. SN Computer Science. https://link.springer.com/article/10.1007/s42979-026-04973-y. Benchmark для временных ссылок разной степени явности.
+
+**Связь:** AL-149 добавляет временные оси, интервальные ограничения, частичный причинный порядок, bitemporal assertions, lifecycle/identity transitions, альтернативные реконструкции и воспроизводимый temporal replay. Связанные документы: AL-130, AL-131, AL-137, AL-140, AL-142, AL-143, AL-144, AL-145, AL-146, AL-147, AL-148.
+
+**Ограничения:** временная близость не доказывает причинность; частичный порядок не упорядочивает все пары событий; clock synchronization ограничена; identity criteria зависят от домена; неполная регистрация не позволяет делать закрытомировые выводы; результаты новых event-centric memory исследований требуют независимого воспроизведения. AL-149 остаётся L1 до реализации, benchmark и независимой проверки.
+
+
+## 45. Предиктивная сегментация событий и эпизодическая модель (AL-AR04-150)
+
+- Zacks, J. M. & Swallow, K. M. (2007). *Event Segmentation*. Current Directions in Psychological Science, 16(2), 80–84. DOI: https://doi.org/10.1111/j.1467-8721.2007.00480.x. Event segmentation как часть восприятия и её связь с памятью и обучением.
+- Kurby, C. A. & Zacks, J. M. (2008). *Segmentation in the perception and memory of events*. Trends in Cognitive Sciences, 12(2), 72–79. DOI: https://doi.org/10.1016/j.tics.2007.11.004. Иерархическая сегментация на нескольких временных масштабах.
+- Radvansky, G. A. & Zacks, J. M. (2017). *Event Boundaries in Memory and Cognition*. Current Opinion in Behavioral Sciences, 17, 133–140. DOI: https://doi.org/10.1016/j.cobeha.2017.08.006. Event boundaries, рабочая и долговременная память, обновление event models.
+- Zacks, J. M., Speer, N. K., Swallow, K. M., Braver, T. S. & Reynolds, J. R. (2007). *Event perception: A mind-brain perspective*. Psychological Bulletin, 133(2), 273–293. DOI: https://doi.org/10.1037/0033-2909.133.2.273. Теоретический и нейрокогнитивный обзор event perception; не устанавливает прямое соответствие между мозгом и программными модулями.
+- Tan, X. et al. (2026). *MemoTime: Memory-Augmented Temporal Knowledge Graph Enhanced Large Language Model Reasoning*. Proceedings of The Web Conference 2026, 4220–4231. DOI: https://doi.org/10.1145/3774904.3792581. Временное извлечение и reasoning на temporal knowledge graph; результаты ограничены опубликованными benchmark.
+- Kenneweg, S. et al. (2026). *TRAVELER: A Benchmark for Evaluating Temporal Reasoning Across Vague, Implicit and Explicit References*. SN Computer Science. https://link.springer.com/article/10.1007/s42979-026-04973-y. Benchmark для явных, неявных и расплывчатых временных ссылок.
+
+**Связь:** AL-150 использует AL149-08 как входной детектор границ и развивает контекстную оценку границы, иерархическую сегментацию, EventModel transition, context carryover, episode assembly, reconstruction, episodic indexing и evaluation. Связанные документы: AL-130, AL-131, AL-141–149.
+
+**Ограничения:** границы событий зависят от масштаба и задачи; prediction error не доказывает смену события; event segmentation не является прямой копией нейронного механизма; benchmark не доказывает AGI; AL-150 остаётся L1 до реализации, независимого oracle и проверки на данных нескольких доменов.
+
+
+## 46. Структурная аналогия и междоменный перенос (AL-AR04-163)
+
+- Gentner, D. (1983). *Structure-Mapping: A Theoretical Framework for Analogy*. Cognitive Science, 7(2), 155–170. DOI: https://doi.org/10.1207/s15516709cog0702_3. Реляционное сопоставление и систематичность аналогии.
+- Gentner, D. (1991). *Systematicity as a Selection Constraint in Analogical Mapping*. Cognitive Science, 15(1), 89–132. DOI: https://doi.org/10.1016/0364-0213(91)80014-V. Экспериментальная проверка роли систематичности.
+- Lee, H. S. & Holyoak, K. J. (2007). *Causal Models Guide Analogical Inference*. https://escholarship.org/uc/item/7714650n. Роль причинных моделей при аналогическом выводе.
+- Combs, K., Lu, H. & Bihl, T. J. (2023). *Transfer Learning and Analogical Inference: A Critical Comparison of Algorithms, Methods, and Applications*. Algorithms, 16(3), 146. DOI: https://doi.org/10.3390/a16030146. Различия и взаимодополнение статистического transfer learning и аналогического вывода.
+- Klenk, M. & Forbus, K. (2009). *Domain Transfer via Cross-Domain Analogy*. Cognitive Systems Research, 10(3), 240–250. DOI: https://doi.org/10.1016/j.cogsys.2008.09.005. Экспериментальный перенос доменных теорий через аналогии решённых задач.
+- Solar-Lezama, A. et al. (2017). *Program Synthesis: Challenges and Opportunities*. https://pmc.ncbi.nlm.nih.gov/articles/PMC5597726/. CEGIS, синтез по неполным спецификациям и ограничения доказательных гарантий.
+
+**Связь:** AL-163 специализирует процесс analogical retrieval → structural alignment → causal mapping → target inference → independent target validation. AL-149 задаёт общие правила переносимости; AL-160 проверяет принципы; AL-161 синтезирует алгоритмы; AL-162 планирует доказательные проверки.
+
+**Ограничения:** лексическое сходство не доказывает общность структуры; структурное соответствие не доказывает причинность; transfer learning и analogical inference не тождественны; перенос должен иметь target-specific preconditions, независимые тесты и анализ negative transfer. AL-163 остаётся L1.
+
+
+## 47. Восстановление скрытых состояний и наблюдаемостно-осведомлённое оценивание (AL-AR04-164)
+
+- Villaverde, A. F. (2019). *Observability and Structural Identifiability of Nonlinear Biological Systems*. Complexity. DOI: https://doi.org/10.1155/2019/8497093. Структурная наблюдаемость, идентифицируемость параметров и нелинейные модели.
+- Overlöper, P. J., Coelho, C. & Niggemann, O. (2026). *Unsupervised state-learning for multivariate time series data: a survey and practical guidelines*. Artificial Intelligence Review. DOI: https://doi.org/10.1007/s10462-026-11704-5. Латентные состояния, вероятностные модели, нерегулярные ряды, пропуски, temporal validation и калибровка.
+- Pillonetto, G., Chen, T. & Ljung, L. (2026). *A unified view of system identification in the learning era*. Nature Reviews Electrical Engineering. https://www.nature.com/articles/s44287-026-00345-z. Идентификация динамических систем, model complexity, неопределённость и переносимые представления.
+- *Benchmarking tools for a priori identifiability analysis* (2023). Bioinformatics, 39(2), btad065. DOI: https://doi.org/10.1093/bioinformatics/btad065. Сравнение 13 инструментов на 25 вариантах 21 модели.
+- *Bridging systems theory and data science: A unifying review of dynamic latent variable analytics and process monitoring* (2020). Annual Reviews in Control, 50, 29–48. DOI: https://doi.org/10.1016/j.arcontrol.2020.09.004. Dynamic latent variables, state-space и многомерные динамические данные.
+- Zhang, K. (2023). *A survey on observability of Boolean control networks*. Control Theory and Technology, 21, 115–147. DOI: https://doi.org/10.1007/s11768-022-00122-x. Наблюдаемость частично наблюдаемых дискретных/булевых динамических систем.
+- Haber, A., Molnar, F. & Motter, A. E. (2018). *State observation and sensor selection for nonlinear networks*. IEEE Transactions on Control of Network Systems, 5(2), 694–708. https://pmc.ncbi.nlm.nih.gov/articles/PMC6178986/. Восстановление состояний нелинейных сетей и выбор каналов наблюдения.
+
+**Связь:** AL-164 специализирует state estimation при partial observability; потребляет модели и latent candidates AL-089/090/131, использует границы каналов AL-105 и передаёт оценки AL-136. Не заменяет causal discovery, hypothesis synthesis или experiment planning.
+
+**Ограничения:** structural observability не гарантирует practical estimability; structural identifiability не гарантирует точность при конечных шумных данных; latent embedding не обязательно имеет физический смысл; smoothing не равен online filtering. AL-164 остаётся L1.
+
+
+## 48. Автономность причинных механизмов и инвариантность между средами (AL-AR04-165)
+
+- Janzing, D. & Schölkopf, B. (2010). *Causal Inference Using the Algorithmic Markov Condition*. IEEE Transactions on Information Theory, 56(10), 5168–5194. DOI: https://doi.org/10.1109/TIT.2010.2060095. Алгоритмический взгляд на причинные модели и независимость причинных механизмов.
+- Peters, J., Bühlmann, P. & Meinshausen, N. (2016). *Causal inference by using invariant prediction: identification and confidence intervals*. JRSS B, 78(5), 947–1012. DOI: https://doi.org/10.1111/rssb.12167. Инвариантное предсказание между средами и условия идентификации.
+- Peters, J., Janzing, D. & Schölkopf, B. (2017). *Elements of Causal Inference: Foundations and Learning Algorithms*. MIT Press. https://mitpress.mit.edu/9780262037310/elements-of-causal-inference/. SCM, causal discovery и ICM.
+- Besserve, M., Shajarisales, N., Schölkopf, B. & Janzing, D. (2018). *Group Invariance Principles for Causal Generative Models*. AISTATS, PMLR 84, 557–565. https://proceedings.mlr.press/v84/besserve18a.html. Групповые преобразования и инвариантность причинных генеративных механизмов.
+- *Perturbation graphs, invariant causal prediction and causal relations in psychology* (2024). https://pmc.ncbi.nlm.nih.gov/articles/PMC11701423/. Perturbation graphs и проверка инвариантных причинных отношений.
+- Cornelissen, J. P. & Werner, M. (2025). *What Are Mechanisms? Ways of Conceptualizing and Studying Causal Mechanisms*. Organizational Research Methods. DOI: https://doi.org/10.1177/10944281251318727. Контекстуальные, конститутивные и интервенционистские подходы к механизмам.
+- *Comparison of strategies for scalable causal discovery of latent variable models from mixed data* (2018). https://pmc.ncbi.nlm.nih.gov/articles/PMC6096780/. FCI/PAG и причинное открытие при скрытых переменных.
+- Huber, M. (2024). *An introduction to causal discovery*. Swiss Journal of Economics and Statistics, 160, 14. DOI: https://doi.org/10.1186/s41937-024-00131-4. Предпосылки причинного открытия и эквивалентные структуры.
+
+**Связь:** AL-165 получает causal graph/SCM от AL-155/136 и исследует механизмную декомпозицию, автономность, invariance и локальные mechanism shifts; передаёт ограниченные результаты в AL-155/156/136.
+
+**Ограничения:** ICM — принцип и проверяемая гипотеза, а не универсальная аксиома; стабильность условного предсказания не доказывает полный граф; неотвержение инвариантности не доказывает её; causal sufficiency и отсутствие off-target effects не предполагаются автоматически. AL-165 остаётся L1.
+
+## 49. Многошкальная временная причинность и идентификация с учётом дискретизации (AL-AR04-166)
+
+- Runge, J. et al. (2023). *Causal inference for time series*. Nature Reviews Earth & Environment, 4, 487–505. https://doi.org/10.1038/s43017-023-00431-y. Обзор причинного вывода для временных рядов, временной структуры, условных зависимостей, лагов и ограничений наблюдательных данных.
+- Assaad, C. K., Devijver, E. & Gaussier, E. (2023). *Survey and Evaluation of Causal Discovery Methods for Time Series*. IJCAI 2023, 6839–6844. https://doi.org/10.24963/ijcai.2023/766. Систематизация классов методов обнаружения причинных связей во временных рядах и их предпосылок.
+- Shojaie, A. & Fox, E. B. (2022). *Granger Causality: A Review and Recent Advances*. Annual Review of Statistics and Its Application, 9, 289–319. https://doi.org/10.1146/annurev-statistics-040120-010930. Развитие Granger-подходов для многомерных, нелинейных, негауссовских и смешанных по частоте рядов.
+- Runge, J. et al. (2022). *Data-driven causal analysis of observational biological time series*. eLife, 11:e72518. https://doi.org/10.7554/eLife.72518. Примеры ограничений временной причинности при скрытых общих причинах, детерминированной динамике, шуме, subsampling и temporal aggregation.
+- Pillonetto, G., Chen, T. & Ljung, L. (2026). *A unified view of system identification in the learning era*. Nature Reviews Electrical Engineering. https://www.nature.com/articles/s44287-026-00345-z. Системная идентификация, конечные и шумные данные, сложность моделей и неопределённость динамических прогнозов.
+- Zhang, X. et al. (2026). *System identification for complex dynamical systems: a survey*. Complex Engineering Systems, 6, 13. https://doi.org/10.20517/ces.2026.12. Обзор идентификации нелинейных, сетевых, меняющихся и частично наблюдаемых динамических систем.
+
+**Ограничения переноса:** источники обосновывают необходимость временного аудита, но не гарантируют причинную идентификацию по любому временному ряду. Granger-предсказуемость не эквивалентна интервенционному эффекту; более высокая частота выборки не устраняет автоматически скрытые причины, measurement bias или неверную модель. AL-166 остаётся L1.
+
+## 50. Многоуровневая причинность, coarse-graining и causal emergence (AL-AR04-167)
+
+- Hoel, E. P., Albantakis, L. & Tononi, G. (2013). *Quantifying causal emergence shows that macro can beat micro*. PNAS, 110(49), 19790–19795. https://doi.org/10.1073/pnas.1314922110. Формальное сравнение причинной эффективности на разных пространственно-временных масштабах.
+- Yuan, B. et al. (2024). *Emergence and Causality in Complex Systems: A Survey of Causal Emergence and Related Quantitative Studies*. Entropy, 26(2), 108. https://doi.org/10.3390/e26020108. Обзор количественных подходов, effective information и обнаружения причинной эмерджентности.
+- Pigozzi, F., Goldstein, A. & Levin, M. (2025). *Associative conditioning in gene regulatory network models increases integrative causal emergence*. Communications Biology, 8, 1027. https://doi.org/10.1038/s42003-025-08411-2. Предметное исследование причинной эмерджентности в моделях регуляторных сетей.
+- Zhang, J., Tao, R., Leong, K. H., Yang, M. & Yuan, B. (2025). *Dynamical reversibility and a new theory of causal emergence based on SVD*. npj Complexity, 2, 3. https://doi.org/10.1038/s44260-025-00028-0. Альтернативный подход к динамической обратимости и причинной эмерджентности.
+- Hoel, E. (2025/2026). *Quantifying emergent complexity*. Patterns. https://doi.org/10.1016/j.patter.2025.101472. Многоуровневое распределение причинного влияния.
+- Cawiding, O. R., Song, Y. M. & Kim, J. K. (2026). *A reframed landscape of causal emergence*. https://pmc.ncbi.nlm.nih.gov/articles/PMC12827734/. Обсуждение CE 2.0, scale paths и ограничения выбора только одного масштаба.
+- Rosas, F. E. et al. (2020). *Reconciling emergences: An information-theoretic approach to identify causal emergence in multivariate data*. PLOS Computational Biology. https://pmc.ncbi.nlm.nih.gov/articles/PMC7833221/. Формализация causal emergence, downward causation и causal decoupling.
+- Hoel, E. et al. (2020). *Emergence of informative higher scales in biological systems: a computational toolkit for optimal prediction and control*. Communications Biology. https://pmc.ncbi.nlm.nih.gov/articles/PMC7518458/. Поиск информативных масштабов для моделирования биологических систем.
+- Dewhurst, J. (2021). *Causal emergence from effective information: Neither causal nor emergent?* Thought, 10, 158–168. https://doi.org/10.1002/tht3.489. Критика интерпретации effective information и различия причинного эффекта и объяснения.
+
+**Ограничения:** результаты causal emergence зависят от модели, границ, coarse-graining и интервенционного распределения. Ни один показатель не доказывает онтологическую автономию макросущности, сознание или AGI. Критические работы включены как обязательные альтернативные интерпретации.
+
+
+## 51. Причинно-композиционный перенос, аналогия и синтез процедур (AL-AR04-168)
+
+- Elmoznino, E., Jiralerspong, T., Bengio, Y. & Lajoie, G. (2025). *Towards a Formal Theory of Representational Compositionality*. ICML 2025, Proceedings of Machine Learning Research 267, 15266–15295. https://proceedings.mlr.press/v267/elmoznino25a.html. Формальное определение композиционности представлений; композиционное описание должно сохранять выразительность и представлять целое как функцию частей. Не доказывает причинную корректность произвольной композиции.
+- Kong, L. et al. (2026). *Learning by Analogy: A Causal Framework for Composition Generalization*. CVPR 2026. https://openaccess.thecvf.com/content/CVPR2026/papers/Kong_Learning_by_Analogy_A_Causal_Framework_for_Compositional_Generalization_CVPR_2026_paper.pdf. Причинно-модульное разложение концептов и рекомбинация компонентов для compositional generalization; результаты и допущения конкретной модели не переносятся автоматически на человеческое мышление или IThink.
+- *An algorithmic account for how humans efficiently learn, transfer, and compose hierarchically structured decision policies* (2025). https://pmc.ncbi.nlm.nih.gov/articles/PMC12052257/. Исследование с 1,026 участниками и более чем миллионом выборов; рассматривает иерархические политики, перенос, рекомбинацию, метаобучение, байесовский вывод и рабочую память. Поддерживает исследовательскую постановку, но не устанавливает единственный механизм человеческого обучения.
+- Kitzelmann, E. & Schmid, U. (2006). *Inductive Synthesis of Functional Programs: An Explanation Based Generalization Approach*. Journal of Machine Learning Research, 7, 429–454. https://jmlr.org/papers/volume7/kitzelmann06a/kitzelmann06a.pdf. Синтез функциональных программ из input/output примеров через объясняющие трассы и обобщение регулярностей; область гарантий ограничена формализмом и условиями метода.
+- Siklóssy, L. & Sykas, D. A. (1975). *Automatic Program Synthesis from Example Problems*. IJCAI 1975, 268–272. https://ijcai.org/proceedings/1975/41. Синтез процедур из примеров и трасс решения; историческое основание для перехода от trace к повторно используемым подпрограммам.
+- *Hippocampal replays under the scrutiny of reinforcement learning models* (2018). Journal of Neurophysiology. https://pubmed.ncbi.nlm.nih.gov/30303758/. Обзор форм forward/backward replay и их возможных вычислительных объяснений в RL. Нейробиологические replay и программный replay IThink — разные уровни описания.
+- Mitchell, M. (2026). *On Evaluating Abstraction and Analogy in Humans and Machines*. Current Directions in Psychological Science, 35(3), 140–147. https://doi.org/10.1177/09637214261433528. Обзор оценивания абстракции и аналогии; подчёркивает необходимость проверять устойчивость к вариациям задач, прозрачность и способ решения, а не только точность.
+- Kong, L. et al. (2025, preprint posted Dec 11). *Learning by Analogy: A Causal Framework for Composition Generalization*. arXiv:2512.10669. https://arxiv.org/abs/2512.10669. Ранняя версия работы; для библиографического приоритета использовать опубликованную версию CVPR 2026 выше.
+
+**Ограничения переноса:** AL-168 не считает композиционность доказательством причинной истинности; структурную аналогию — гарантией доменного переноса; программный replay — нейробиологическим эквивалентом; а конечную успешную выборку — доказательством универсальности. Все новые композиции требуют собственных holdout-тестов, негативных примеров, контракта применимости и независимой репликации.
+
+
+## 52. Реконструкция опыта, replay и извлечение процедур (AL-AR04-169)
+
+- Spens, E. & Burgess, N. (2024). *A generative model of memory construction and consolidation*. Nature Human Behaviour, 8, 526–543. https://doi.org/10.1038/s41562-023-01799-z. https://www.nature.com/articles/s41562-023-01799-z. Вычислительная модель реконструкции эпизодов, в которой hippocampal replay обучает генеративные модели; полезна для проектирования раздельных следов эпизода и схемных ожиданий. Модель не доказывает единственный механизм человеческой памяти.
+- Neves, D. E., Ishitani, L. & Patrocínio Júnior, Z. K. G. (2025). *Advances and challenges in learning from experience replay*. Artificial Intelligence Review, 58, 54. https://doi.org/10.1007/s10462-024-11062-0. https://link.springer.com/article/10.1007/s10462-024-11062-0. Обзор стратегий experience replay, управления буфером, отбора и ограничений эффективности; мотивирует отдельную политику приоритизации и сохранения редких эпизодов.
+- Antonov, G. & Dayan, P. (2025). *Exploring replay*. Nature Communications, 16, 1657. https://doi.org/10.1038/s41467-025-56731-y. https://www.nature.com/articles/s41467-025-56731-y. Рассматривает offline replay/preplay и исследовательские решения при неопределённости среды; выводы ограничены исследуемыми моделями и постановками.
+- Sutton, R. S. (1990). *Integrated Architectures for Learning, Planning, and Reacting Based on Approximating Dynamic Programming*. ICML 1990, 216–224. https://mlanthology.org/icml/1990/sutton1990icml-integrated/. Архитектура Dyna объединяет взаимодействие со средой, обучение модели и планирование на ней.
+- Sutton, R. S. (1991). *Planning by Incremental Dynamic Programming*. ICML 1991, 353–357. https://mlanthology.org/icml/1991/sutton1991icml-planning/. Основания incremental planning и обновления модели/оценки; не гарантирует корректность неполной или ошибочной модели мира.
+- Boyle, A. (2025). *Experience Replay Algorithms and the Function of Episodic Memory*. In: *Space, Time, and Memory*, Oxford University Press, pp. 248–265. https://doi.org/10.1093/oso/9780192882547.003.0011. Рассматривает алгоритмы replay как идеализированные модели некоторых функций эпизодической памяти; биологические и искусственные системы не отождествляются.
+- *Memory engram stability and flexibility* (2024). Molecular Psychiatry. https://www.nature.com/articles/s41386-024-01979-z. Обзор обновления памяти, reconsolidation, забывания, schema learning, memory-linking и representational drift; для IThink полезен принцип раздельного хранения исходного эпизода и пересматриваемой производной интерпретации.
+- *Post-learning replay of hippocampal-striatal activity is biased by reward-prediction signals* (2025). Nature Communications. https://www.nature.com/articles/s41467-025-65354-2. Исследует связь replay с reward-prediction error в конкретной экспериментальной постановке; не устанавливает универсальный приоритет replay.
+
+**Ограничения:** replay не превращает симуляцию в наблюдение; реконструкция не гарантирует исторической точности; повторяемость действий не доказывает общего причинного механизма; replay priority не равна доказательной силе; биологическая память не тождественна программной реализации. AL-169 требует immutable source records, provenance, явных epistemic statuses, независимых holdout-тестов и раздельной маркировки факта/гипотезы/симуляции.
+
+
+## 53. Самостоятельное формирование понятий и открытие структур знаний (AL-AR04-170)
+
+- Minda, J. P., Roark, C. L., Kalra, P. et al. (2024). *Single and multiple systems in categorization and category learning*. Nature Reviews Psychology, 3, 536–551. https://doi.org/10.1038/s44159-024-00336-7. Обзор сопоставляет rule-based и similarity-based объяснения, модели единой и множественных систем; спор между подходами остаётся открытым. Основание поддерживать конкурирующие механизмы категоризации, а не объявлять один универсальным.
+- Stein, A., Naik, A., Wu, Y., Naik, M. & Wong, E. (2024). *Towards Compositionality in Concept Learning*. ICML 2024, PMLR 235, 46530–46555. https://proceedings.mlr.press/v235/stein24b.html. Исследование показывает, что unsupervised concept extraction может давать некомпозиционные представления, и предлагает отдельные критерии композиционности. Композиционность не доказывает причинную истинность понятия.
+- Zhao, B., Lucas, C. G. & Bramley, N. R. (2024). *A model of conceptual bootstrapping in human cognition*. Nature Human Behaviour, 8, 125–136. https://doi.org/10.1038/s41562-023-01719-1. Вычислительная модель повторного использования и композиционного обобщения ранее полученных концептуальных элементов; не является доказательством полного механизма человеческого мышления.
+- Corral, D. & Carpenter, S. K. (2024). *Acquiring complex concepts through classification versus observation*. Cognitive Research: Principles and Implications, 9, 81. https://doi.org/10.1186/s41235-024-00608-z. Шесть экспериментов исследуют обучение сложным понятиям через классификацию или наблюдение и роль объясняющей обратной связи.
+- *Flexible Conceptual Representations* (2024). Cognitive Science, 48(6), e13475. https://doi.org/10.1111/cogs.13475. Обзор гибких, контекстно-зависимых понятийных представлений и проблемы согласования изменчивости со стабильными определениями.
+- Rajendran, G., Buchholz, S., Aragam, B., Schölkopf, B. & Ravikumar, P. (2024). *From Causal to Concept-Based Representation Learning*. NeurIPS 2024. https://proceedings.neurips.cc/paper_files/paper/2024/hash/b76a9959151d377ddd2c77a275a97475-Abstract-Conference.html. Формальные условия восстановления интерпретируемых концептов в латентных представлениях; не гарантирует обнаружение истинных генеративных факторов во всех задачах.
+- Guo, D. et al. (2024). *Concept-cognitive learning survey: Mining and fusing knowledge from data*. Information Fusion, 109, 102426. https://doi.org/10.1016/j.inffus.2024.102426. Обзор концептуального обучения и объединения знаний, методологических направлений и открытых проблем.
+- *Categories, Concepts, and Conceptual Development* (2020). https://pmc.ncbi.nlm.nih.gov/articles/PMC7410261/. Обзор путей формирования понятий из взаимодействия с миром и из языка, а также организации понятий в сети и иерархии.
+- Schank, R. C., Collins, G. C. & Hunter, L. E. (1986). *Transcending inductive category formation in learning*. Behavioral and Brain Sciences, 9(4), 639–651. https://doi.org/10.1017/S0140525X00051578. Критика сведения образования категорий к поиску необходимых и достаточных признаков без учёта функции, объяснения и прагматической задачи; используется как критическая позиция, а не единственная теория.
+
+**Ограничения:** модели категоризации относятся к разным задачам и предпосылкам; ни один источник не устанавливает универсальный механизм формирования всех понятий. Статистическая группа не обязательно является естественной категорией; интерпретируемый концепт не обязательно является истинным генеративным фактором; композиционность не гарантирует причинную корректность. AL-170 остаётся L1.
+
 ## 25. Дополнение 2026-12-16: рецепты 163–184
 
 **163. Signal Detection (d′/c, ROC):**
@@ -869,3 +1142,10 @@
 - Kraskov, A., Stögbauer, H. & Grassberger, P. (2004). *Estimating mutual information.* Physical Review E 69(6), 066138. DOI: 10.1103/PhysRevE.69.066138. — k-NN оценщик MI для непрерывных переменных. Связь: рецепт 184.
 - Belghazi, M. I., Baratin, A., Rajeswar, S., Ozair, S., Bengio, Y., Courville, A. & Hjelm, R. D. (2018). *MINE: Mutual Information Neural Estimation.* arXiv:1801.04062. — нейросетевой оценщик MI. Связь: рецепт 184.
 - Peng, H., Long, F. & Ding, C. (2005). *Feature selection based on mutual information criteria of max-dependency, max-relevance, and min-redundancy.* IEEE Transactions on Pattern Analysis and Machine Intelligence 27(8), 1226–1238. DOI: 10.1109/TPAMI.2005.159. — mRMR/JMI для отбора признаков. Связь: рецепт 184.
+
+**185. Программный синтез и грамматическая индукция из примеров (Goldsmith, Mitchell, Muggleton, Balog, Rimini):**
+- Goldsmith, D. (2001). *Statistical methods for language learning.* — обзор индукции грамматик на основе статистики. Связь: рецепт 185.
+- Mitchell, T. (1997). *Machine Learning.* McGraw-Hill. — глава про программный синтез и версионное пространство (version space). Связь: рецепт 185.
+- Muggleton, S. (1995). *Inductive Logic Programming.* New Generation Computing 13(3–4), 245–280. — ILP и индукция логических грамматик. Связь: рецепт 185.
+- Balog, M., Jamnik, M. & Lewis, M. (2017). *DeepCoder: Learning to solve program synthesis tasks.* arXiv:1701.07491. — нейросетевой синтез программ из примеров. Связь: рецепт 185.
+- Rimini, M. & Venable, K. (2016). *Getting Started With Domain Specific Languages.* Manning Publications. — DSL, грамматические индукции и их применение в доменах. Связь: рецепт 185.
