@@ -39,9 +39,12 @@ $documents = [
     documentResult($extractor, "# AL-AR04-079 — Separate identity\n", "docs/AL-AR04-080.md"),
 ];
 
+$documents[] = documentResult($extractor, "# AL-AR04-081 — Revision A\\n", "docs/revision.md");
+$documents[] = documentResult($extractor, "# AL-AR04-081 — Revision B\\n\\nAdditional evidence.\\n", "docs/revision.md");
+
 $result = $registry->build($documents);
 checkRegistry('registry build succeeds', $result['status'] === 'IDENTITY_CANDIDATE_REGISTRY_BUILT');
-checkRegistry('unique documents counted', $result['document_count'] === 4);
+checkRegistry('unique documents counted', $result['document_count'] === 6);
 
 $groups = [];
 foreach ($result['declaration_candidate_groups'] as $group) {
@@ -50,6 +53,7 @@ foreach ($result['declaration_candidate_groups'] as $group) {
 checkRegistry('duplicate declaration retained as collision', ($groups['AL-AR04-078']['distinct_document_count'] ?? 0) === 2);
 checkRegistry('collision status explicit', ($groups['AL-AR04-078']['candidate_status'] ?? '') === 'MULTIPLE_DOCUMENT_CANDIDATES');
 checkRegistry('compact and canonical IDs stay separate', isset($groups['AL-078'], $groups['AL-AR04-078']));
+checkRegistry('same path with different blob SHAs remains separate versions', ($groups['AL-AR04-081']['distinct_document_count'] ?? 0) === 2);
 checkRegistry('no namespace equivalence applied', $result['namespace_equivalence_applied'] === false);
 checkRegistry('no canonical document selected', $result['canonical_document_selected'] === false);
 
