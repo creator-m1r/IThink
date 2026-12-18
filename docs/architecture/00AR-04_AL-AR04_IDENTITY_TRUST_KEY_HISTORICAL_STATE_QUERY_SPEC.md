@@ -126,7 +126,7 @@ The source event ID is the transition that opened the interval. The pre-registra
 Compromise events are not operational transitions. They MUST NOT silently change ACTIVE/SUSPENDED/REVOKED/EXPIRED/REPLACED state.
 
 The query separately returns:
-- all compromise declaration event IDs known in the selected sequence;
+- all compromise declaration event IDs known in the selected sequence, with introduction sequence and claimed effective time;
 - the unresolved compromise declaration applicable at the claimed instant;
 - boundary classification;
 - retroactivity policy;
@@ -140,7 +140,7 @@ A later-published declaration may claim an earlier effective time. It is exclude
 ### 7.1 Boundary projection
 
 - **KNOWN:** before the earliest known boundary, no compromise is established by this declaration; at or after the boundary, the assessment is `COMPROMISE_APPLIES_FROM_KNOWN_BOUNDARY`.
-- **BOUNDED:** before the earliest bound, no compromise is established; after the latest bound, compromise applies; inside the inclusive uncertainty interval, the result is either indeterminate or conservatively rejected from the earliest possible boundary according to the signed retroactivity policy.
+- **BOUNDED:** before the earliest bound, no compromise is established; after the latest bound, compromise applies; inside the inclusive uncertainty interval before the latest bound, the result is either indeterminate or conservatively rejected from the earliest possible boundary according to the signed retroactivity policy; at the exact latest bound and afterward, compromise is established by the upper-bound claim.
 - **UNKNOWN + INDETERMINATE_ALL_UNPROVEN_HISTORY:** the assessment remains indeterminate for the unproven history.
 - **UNKNOWN + REJECT_ALL_HISTORY:** the assessment is `COMPROMISE_REJECTED_FOR_ALL_UNPROVEN_HISTORY`.
 
@@ -161,7 +161,7 @@ Successful result fields include:
 - known compromise declaration event IDs;
 - unresolved compromise event ID at the claimed instant;
 - compromise boundary status and retroactivity policy;
-- compromise assessment and source event IDs;
+- compromise assessment, source event IDs, and source snapshot sequences for compromise history effective by the claimed instant;
 - explicit knowledge-boundary metadata;
 - chain verification and input immutability flags;
 - limitations and diagnostics.
@@ -196,9 +196,11 @@ The executable suite MUST cover:
 13. UNKNOWN compromise boundary remains indeterminate;
 14. compromise declaration known in registry but not yet effective at claimed time;
 15. clearance effective boundary and exact declaration reference;
-16. deterministic repeated queries;
-17. input snapshot and root-anchor immutability;
-18. explicit source event and snapshot-sequence provenance.
+16. exact compromise-clearance boundary and exact declaration reference;
+17. deterministic repeated queries;
+18. input snapshot and root-anchor immutability;
+19. explicit source event and snapshot-sequence provenance;
+20. inclusive upper bound for BOUNDED compromise evidence.
 
 All cryptographic test fixtures MUST use ephemeral keys. Private keys MUST NOT be written to files, logs, artifacts, or repository content.
 
