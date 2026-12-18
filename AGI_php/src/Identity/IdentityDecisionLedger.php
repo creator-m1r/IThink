@@ -71,7 +71,8 @@ final class IdentityDecisionLedger
         }
         if (!is_string($reviewCase['case_id']) || $reviewCase['case_id'] === ''
             || !is_string($reviewCase['case_type']) || $reviewCase['case_type'] === ''
-            || !is_array($reviewCase['evidence'])) {
+            || !is_array($reviewCase['evidence'])
+            || ($reviewCase['status'] ?? null) !== 'PENDING_HUMAN_REVIEW') {
             return $this->failure('IDV-LED-003', 'Review case identity or evidence is malformed.');
         }
         if (!in_array($decisionCode, self::DECISION_CODES, true)) {
@@ -168,12 +169,23 @@ final class IdentityDecisionLedger
         $previousHash = self::GENESIS_HASH;
         $latestByCase = [];
         foreach ($ledger['records'] as $index => $record) {
+            $requiredRecordFields = [
+                'sequence', 'case_id', 'case_type', 'review_case_evidence_sha256',
+                'decision_code', 'reviewer_id', 'rationale', 'recorded_at',
+                'evidence_references', 'previous_record_hash', 'supersedes_record_hash', 'record_hash',
+            ];
             if (!is_array($record)
-                || !isset($record['sequence'], $record['case_id'], $record['record_hash'], $record['previous_record_hash'])
-                || !is_int($record['sequence'])
-                || !is_string($record['case_id'])
-                || !is_string($record['record_hash'])
-                || !is_string($record['previous_record_hash'])) {
+                || array_diff($requiredRecordFields, array_keys($record)) !== []
+                || !is_int($record['sequence'] ?? null)
+                || !is_string($record['case_id'] ?? null)
+                || !is_string($record['record_hash'] ?? null)
+                || !is_string($record['previous_record_hash'] ?? null)
+                || !is_string($record['review_case_evidence_sha256'] ?? null)
+                || !is_array($record['evidence_references'] ?? null)
+                || !in_array($record['decision_code'] ?? null, self::DECISION_CODES, true)
+                || !is_string($record['reviewer_id'] ?? null) || trim($record['reviewer_id']) === ''
+                || !is_string($record['rationale'] ?? null) || trim($record['rationale']) === ''
+                || !is_string($record['recorded_at'] ?? null) || !$this->isValidTimestamp($record['recorded_at'])) {
                 return $this->validationFailure('IDV-LED-012', 'Malformed ledger record at index ' . $index . '.');
             }
             if ($record['sequence'] !== $index + 1
