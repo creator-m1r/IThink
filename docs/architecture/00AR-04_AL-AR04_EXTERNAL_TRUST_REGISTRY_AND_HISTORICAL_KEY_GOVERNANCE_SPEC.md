@@ -679,7 +679,7 @@ Specification:
 Implementation contract:
 `00AR-04_AL-AR04_IDENTITY_TRUST_LIFECYCLE_RETENTION_IMPLEMENTATION_CONTRACT.md`.
 
-Added deterministic retention package construction and package verification, plus Ed25519 provider receipt signature verification with exact package/report/manifest/retention-policy binding. The dedicated test and full workflow are pending.
+Added deterministic retention package construction and package verification, plus Ed25519 provider receipt signature verification with exact package/report/manifest/retention-policy binding. LC-07's 24-case suite and full workflow passed on commit `1401744ce9e868477cc96ab36fe91fd512156077`.
 
 The verifier's success does not prove trusted time, retention-policy enforcement, WORM immutability, or future retrieval. Provider trust is caller-supplied and must be provisioned independently. No external storage adapter or network transport exists yet.
 
@@ -689,3 +689,18 @@ The verifier's success does not prove trusted time, retention-policy enforcement
 Added `IdentityTrustLifecycleRetentionReadBackVerifier`, which accepts an already retrieved package and verifies exact canonical digest equality against the expected package bound by a signed provider receipt. This is a read-back content comparison only; the class performs no retrieval, transport authentication, trusted timestamping, future availability proof, or retention enforcement.
 
 The retention test suite contains 24 assertions/cases. Full workflow passed on commit `1401744ce9e868477cc96ab36fe91fd512156077`.
+
+
+## 26. LC-08 external storage transport coordination
+
+Specification:
+`00AR-04_AL-AR04_IDENTITY_TRUST_LIFECYCLE_EXTERNAL_STORAGE_TRANSPORT_SPEC.md`.
+
+Implementation contract:
+`00AR-04_AL-AR04_IDENTITY_TRUST_LIFECYCLE_TRANSPORT_IMPLEMENTATION_CONTRACT.md`.
+
+The adapter interface defines provider-neutral package submission and object retrieval. The transport coordinator validates the package, derives a deterministic package-content idempotency key, submits once, verifies the signed provider receipt, and permits read-back only after receipt verification. Retrieved content is checked by the LC-07 read-back verifier.
+
+The coordinator does not automatically retry or persist transport operations. Provider-specific authentication, TLS/endpoint validation, durable idempotency, credentials, and real-provider integration remain separate work. The in-memory adapter fixtures prove orchestration behavior only.
+
+The combined retention suite contains 33 assertions/cases. Both LC-07 and LC-08 dedicated test steps passed in workflow run `50371758966`; full workflow completion and later documentation-only validation must be tracked separately.
