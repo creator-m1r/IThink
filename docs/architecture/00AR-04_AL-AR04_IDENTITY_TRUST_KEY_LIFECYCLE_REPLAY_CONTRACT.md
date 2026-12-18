@@ -3,7 +3,7 @@
 **Идентификатор:** AL-AR04-IDV-TR04  
 **Версия:** 1.0.0  
 **Дата:** 2026-12-18  
-**Статус:** PARTIALLY IMPLEMENTED — LC-01–LC-05 IMPLEMENTED; LC-05 BASE WORKFLOW VERIFIED; LC-06 REPORT DIGEST IMPLEMENTED; LATEST EXTENDED CI PENDING  
+**Статус:** PARTIALLY IMPLEMENTED — LC-01–LC-06 IMPLEMENTED AND FULL WORKFLOW VERIFIED ON COMMIT `2d896cf23529143db30bceb3063847916ba7cb68`; LATEST DOCUMENTATION-ONLY UPDATES PENDING VALIDATION  
 **Компонент:** `IdentityTrustKeyLifecycleReplay`  
 **Parent specification:** `00AR-04_AL-AR04_IDENTITY_TRUST_KEY_LIFECYCLE_EVENT_REPLAY_SPEC.md`  
 **Prerequisites:** TR-01, TR-02, TR-03.
@@ -206,4 +206,4 @@ Added:
 - CI step `Run canonical identity lifecycle report tests`;
 - specification `00AR-04_AL-AR04_IDENTITY_TRUST_LIFECYCLE_REPORT_CANONICALIZATION_AND_PROVENANCE_SPEC.md`.
 
-The component seals accepted replay/query reports with a canonical SHA-256 digest and verifies that digest later. It distinguishes digest integrity from author authenticity, signature validity, trusted time, and independent retention. It does not sign, store, or repair reports. The dedicated test stage passed after expansion to 26 assertions/cases, including compromise-history tampering, list-order integrity, private-key absence, and rejection of forged source-chain/authenticity claims. The complete latest workflow remains pending.
+The component seals accepted replay/query reports with a canonical SHA-256 digest and verifies that digest later. It distinguishes digest integrity from author authenticity, signature validity, trusted time, and independent retention. It does not sign, store, or repair reports. The dedicated test stage passed after expansion to 26 assertions/cases, including compromise-history tampering, list-order integrity, private-key absence, and rejection of forged source-chain/authenticity claims. The complete workflow passed on commit `2d896cf23529143db30bceb3063847916ba7cb68`.
