@@ -1281,7 +1281,8 @@ Algorithm configuration может оптимизировать runtime или s
 
 ### 18.6. Governance, Provenance and Reporting
 
-- **OptimizationProofCertificate:** проверяемое свидетельство оптимальности, привязанное к точному model digest, objective definition, solver semantics и checker report.\n- **OptimizationEvidence:** типизированный объект семейства «Governance, Provenance and Reporting»; имеет устойчивый идентификатор, версию, scope и provenance согласно своей семантической роли.
+- **OptimizationProofCertificate:** проверяемое свидетельство оптимальности, привязанное к точному model digest, objective definition, solver semantics и checker report.
+- **OptimizationEvidence:** типизированный объект семейства «Governance, Provenance and Reporting»; имеет устойчивый идентификатор, версию, scope и provenance согласно своей семантической роли.
 - **SolverProvenance:** типизированный объект семейства «Governance, Provenance and Reporting»; имеет устойчивый идентификатор, версию, scope и provenance согласно своей семантической роли.
 - **HardwareProfile:** типизированный объект семейства «Governance, Provenance and Reporting»; имеет устойчивый идентификатор, версию, scope и provenance согласно своей семантической роли.
 - **BenchmarkSuite:** типизированный объект семейства «Governance, Provenance and Reporting»; имеет устойчивый идентификатор, версию, scope и provenance согласно своей семантической роли.
