@@ -206,4 +206,4 @@ Added:
 - CI step `Run canonical identity lifecycle report tests`;
 - specification `00AR-04_AL-AR04_IDENTITY_TRUST_LIFECYCLE_REPORT_CANONICALIZATION_AND_PROVENANCE_SPEC.md`.
 
-The component seals accepted replay/query reports with a canonical SHA-256 digest and verifies that digest later. It distinguishes digest integrity from author authenticity, signature validity, trusted time, and independent retention. It does not sign, store, or repair reports. The initial dedicated test stage passed; the expanded test suite and complete latest workflow remain pending.
+The component seals accepted replay/query reports with a canonical SHA-256 digest and verifies that digest later. It distinguishes digest integrity from author authenticity, signature validity, trusted time, and independent retention. It does not sign, store, or repair reports. The dedicated test stage passed after expansion to 21 assertions/cases, including compromise-history tampering, list-order integrity, and private-key absence. The complete latest workflow remains pending.
