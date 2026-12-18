@@ -490,7 +490,7 @@ final class IdentityTrustKeyLifecycleReplay
             } elseif ($compromiseBoundary === 'BOUNDED') {
                 if ($claimedInstant < $this->parseTimestamp($earliest)) {
                     $compromiseAssessment = 'NO_KNOWN_COMPROMISE_AT_CLAIMED_TIME';
-                } elseif ($claimedInstant > $this->parseTimestamp($latest)) {
+                } elseif ($claimedInstant >= $this->parseTimestamp($latest)) {
                     $compromiseAssessment = 'COMPROMISE_APPLIES_AFTER_LATEST_BOUNDARY';
                 } elseif ($retroactivityPolicy === 'REJECT_FROM_EARLIEST_BOUNDARY') {
                     $compromiseAssessment = 'COMPROMISE_REJECTED_FROM_EARLIEST_POSSIBLE_BOUNDARY';
