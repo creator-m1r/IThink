@@ -788,3 +788,11 @@ IThink — не утверждение, что мозг работает как 
 - Разделены эпистемический статус, организационная зрелость, доступность и актуальность; канонические записи отделены от производных консолидированных представлений.
 - Формализованы duplicate detection, entity resolution, source dependency, обобщение с сохранением исключений, интерференция похожих эпизодов, source confusion, temporal/concept drift, retention, archive, deletion, transactional publication и rollback.
 - Частота повторения не считается доказательством истинности; консолидация не повышает epistemic status и не перезаписывает исходные записи. CPU-first/SQL-friendly, L1; реализация и выполнение тестов не заявляются.
+
+
+## AL-AR04-314 — рассуждение на основе памяти и перенос знаний между контекстами
+
+- Спецификация: `docs/architecture/AL-AR04-314/00AR-04_AL-AR04-314_MEMORY_BASED_REASONING_KNOWLEDGE_TRANSFER_AND_CROSS_CONTEXT_GENERALIZATION.md`.
+- 159 114 символов; 50 процедур AL314.01–AL314.50; 55 инвариантов INV314-01–INV314-55; 52 проектных тестовых сценария T314-01–T314-52; 125 проектных типов данных в 6 семействах.
+- Разделены analogical reasoning, transfer learning, knowledge transfer, domain adaptation и generalization. Формализованы структурное отображение source-to-target, кандидаты на инварианты, причинный и композиционный перенос, domain shift, negative transfer, target predictions и независимая проверка.
+- Аналогия порождает гипотезу, mapping делает соответствие проверяемым, target evidence проверяет применимость. CPU-first; L1. Реализация и выполнение тестов не заявляются.
