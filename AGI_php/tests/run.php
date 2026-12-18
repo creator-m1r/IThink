@@ -1068,7 +1068,7 @@ check("AL-138 ObserverRecord created", true, "obs_record_created");
 $obsCap = new ObserverCapability("cap-1", "visual", ["position", "velocity"], "100m", "0.01m", "30Hz", "120deg", "10ms", "high", "calibrated", "normal", [], "none", []);
 check("AL-138 ObserverCapability created", true, "obs_cap_created");
 
-$persp = new PerspectiveRecord("persp-1", "1.0", "obs-1", "target-1", "frame-world@pose-1", "2026-01-01T00:00:00Z/2026-01-01T01:00:00Z", "visual", "120deg", "clear", "public", ["assumption-1"], "low", "prov-1");
+$persp = new PerspectiveRecord("persp-1", "1.0", "obs-1", "target-1", "frame-world@pose-1", "2026-01-01T00:00:00Z/2026-01-01T01:00:00Z", "visual", "120deg", "clear", "public", "raw->processed", ["assumption-1"], "low", "prov-1");
 check("AL-138 PerspectiveRecord created", true, "persp_created");
 
 $ocand = new ObservationCandidate("cand-1", "obs-1:channel-1", "target-1:persp-1", "expected-measurement", "90%", "high", "0.8", "low", "low", "granted", "minimal", "0.1", "assumptions");
@@ -1104,7 +1104,7 @@ check("AL-139 SystemIdentity instantiated", true, "selfmodel_instantiated");
 $compLife = new ComponentLifecycleTracker("comp-1", "1.0", "sensor_diagnostic", ["src/Sensor.php"], ["sensor_read"], ["dep-1","dep-2"], "build_included", "loaded", ["interface-1"], ["permission-1"], "cpu:10%", ["sensor_f1"], ["test-sensor-1"], "owner-1");
 check("AL-139 ComponentLifecycleTracker instantiated", true, "component_lifecycle_tracker_instantiated");
 
-$capCheck = new CapabilityContractChecker("cap-1", "1.0", "diagnose_sensor", ["sensor_data"], ["diagnosis"], ["pre-1"], ["post-1"], ["inv-1"], ["comp-1"], ["config-1"], ["perm-1"], "cpu:20ms", ["timeout_5s"], ["cancel_ok"], ["evidence-1"], "scoped_to_temperature", "unsupported:high_voltage");
+$capCheck = new CapabilityContractChecker("cap-1", "1.0", "diagnose_sensor", ["sensor_data"], ["diagnosis"], ["pre-1"], ["post-1"], ["inv-1"], ["comp-1"], ["config-1"], ["perm-1"], "cpu:20ms", ["timeout_5s"], "cancel_on_timeout", "cancel_ok", ["evidence-1"], "scoped_to_temperature", "unsupported:high_voltage");
 check("AL-139 CapabilityContractChecker instantiated", true, "capability_contract_checker_instantiated");
 
 $compReg = new CompetenceRegistry("comp-1", "1.0", "sensor_diagnosis", "temperature_range_0_to_100", "accuracy_95pct", "baseline-1", "corpus-1", 1000, "random", "[0.92,0.03]", ["sensor_failure"], ["out_of_range_probe"], "env-1", "external-eval-1", "reproducible-1", "2026-12-31");
