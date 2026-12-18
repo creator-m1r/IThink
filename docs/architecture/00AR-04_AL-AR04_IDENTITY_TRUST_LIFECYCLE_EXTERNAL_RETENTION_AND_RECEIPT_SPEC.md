@@ -3,7 +3,7 @@
 **Идентификатор:** AL-AR04-IDV-TR07-LC07  
 **Версия:** 1.0.0  
 **Дата:** 2026-12-18  
-**Статус:** PACKAGE BUILDER AND RECEIPT VERIFIER IMPLEMENTED; CI VERIFICATION PENDING  
+**Статус:** PACKAGE BUILDER, RECEIPT VERIFIER AND READ-BACK VERIFIER IMPLEMENTED; 24/24 TESTS AND FULL WORKFLOW VERIFIED ON COMMIT `1401744ce9e868477cc96ab36fe91fd512156077`  
 **Scope:** Deterministic retention package construction and signed provider receipt verification  
 **Prerequisites:** LC-06 canonical lifecycle report integrity envelope
 
@@ -255,7 +255,7 @@ The caller supplies an already retrieved package object. The verifier checks the
 
 ## 10. Acceptance boundary
 
-LC-07 package and receipt-verification logic is implemented only when:
+LC-07 package and receipt-verification logic acceptance was met on commit `1401744ce9e868477cc96ab36fe91fd512156077`. The full workflow completed successfully, including all 24 retention assertions, documentation validation, C++ configuration/build/integration, report generation and artifact upload. The acceptance criteria are:
 - both components exist;
 - all required tests pass;
 - CI runs the dedicated suite;
