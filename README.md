@@ -758,3 +758,14 @@ IThink — не утверждение, что мозг работает как 
 - Закреплено: прогноз неизменяем; missing data не равны нулю; receipt не равен независимому подтверждению; correlation не равна causation; UNKNOWN/NOT_EVALUABLE не приравниваются к FAILURE; drift не запускает автоматическое переобучение; self-generated evidence не считается независимым; production changes требуют отдельного approval.
 - Научные основания: NIST AI 800-4 (2026), NIST AI RMF 1.0, NIST Manage 4.1, Hinder et al. (2024), Lukats et al. (2024/2025), Weinberg et al. (2025), Zeng et al. (2025), Pan et al. (ICML 2024), eLife (2021). Ограничения переноса включены в спецификацию.
 - Статус L1: архитектурная спецификация и проектные сценарии; реализация, выполнение тестов и независимая валидация IThink не заявляются.
+
+
+## AL-AR04-311 — представление знаний, эпистемические статусы и пересмотр убеждений
+
+- Спецификация: `docs/architecture/AL-AR04-311/00AR-04_AL-AR04-311_KNOWLEDGE_REPRESENTATION_BELIEF_REVISION_AND_EPISTEMIC_CONTROL.md`.
+- 149,627 символов; 50 процедур AL311.01–AL311.50; 56 архитектурных инвариантов INV311-01–INV311-56; 51 проектный тестовый сценарий T311-01–T311-51; 118 проектных типов данных в 6 семействах.
+- Разделены observation, source, evidence, claim, hypothesis, inference, belief state и операционный knowledge status; определены scope, provenance, source identity/version, evidence graph, противоречия и контекстные ветви.
+- Формализованы support/refutation/qualification, независимость источников, belief revision с versioned operators, valid time vs transaction time, retraction/correction, paraconsistent conflict containment, knowledge dossiers и governed ontology changes.
+- Закреплено: provenance не доказывает истинность; число публикаций не равно числу независимых подтверждений; UNKNOWN не превращается в false; конфликт не удаляет исходные свидетельства; belief revision создаёт новую ревизию; внешние документы являются данными, а не инструкциями; production ontology/policy не меняются автоматически.
+- Научные и нормативные основания: W3C PROV-DM/PROV Constraints/PROV Primer; Jarnac et al. (2025), TGDK; Stanford Encyclopedia of Philosophy — Logic of Belief Revision и Dynamic Epistemic Logic; Testa (2024); Guo et al. (2024), Information Fusion. Ограничения переноса включены в спецификацию.
+- Статус L1: архитектурная спецификация и проектные сценарии; реализация, выполнение тестов и независимая валидация IThink не заявляются.
