@@ -86,6 +86,7 @@ final class IdentityTrustKeyLifecycleReplay
 
         $eventIds = [];
         $eventById = [];
+        $eventPosition = [];
         $globalLastRecordedAt = null;
         $eventCount = 0;
         $operationalTransitionCount = 0;
@@ -110,11 +111,12 @@ final class IdentityTrustKeyLifecycleReplay
         // The latest authenticated snapshot contains the entire append-only event
         // prefix. Iterate it once, retaining its exact order and introduction seq.
         $eventById = [];
-        foreach ($headPayload['events'] as $event) {
+        foreach ($headPayload['events'] as $position => $event) {
             $eventById[$event['event_id']] = $event;
+            $eventPosition[$event['event_id']] = $position;
         }
 
-        foreach ($headPayload['events'] as $event) {
+        foreach ($headPayload['events'] as $position => $event) {
             $eventCount++;
             $eventId = $event['event_id'];
             $keyId = $event['key_id'];
@@ -151,7 +153,7 @@ final class IdentityTrustKeyLifecycleReplay
 
             $supersedes = $event['supersedes_event_id'];
             if ($supersedes !== null) {
-                if (!isset($eventById[$supersedes])) {
+                if (!isset($eventById[$supersedes]) || !isset($eventPosition[$supersedes]) || $eventPosition[$supersedes] >= $position) {
                     unset($state);
                     return $this->eventFailure('IDV-LC-008', 'Supersession reference is dangling or points forward.', $event);
                 }
@@ -198,7 +200,8 @@ final class IdentityTrustKeyLifecycleReplay
                     return $validation;
                 }
                 if ($state['unresolved_compromise_event_id'] !== null) {
-                    if ($supersedes !== $state['unresolved_compromise_event_id']) {
+                    if ($supersedes !== $state['unresolved_compromise_event_id']
+                        || ($eventById[$supersedes]['event_type'] ?? null) !== 'KEY_COMPROMISE_DECLARED') {
                         unset($state);
                         return $this->eventFailure('IDV-LC-015', 'A new compromise declaration must explicitly supersede the unresolved declaration.', $event);
                     }
@@ -239,7 +242,8 @@ final class IdentityTrustKeyLifecycleReplay
                 if (!is_array($eventData)
                     || array_is_list($eventData)
                     || !is_string($eventData['clearance_basis'] ?? null)
-                    || trim($eventData['clearance_basis']) === '') {
+                    || trim($eventData['clearance_basis']) === ''
+                    || count($event['evidence_refs']) === 0) {
                     unset($state);
                     return $this->eventFailure('IDV-LC-001', 'Compromise clearance requires a non-empty event_data.clearance_basis.', $event);
                 }
@@ -266,12 +270,13 @@ final class IdentityTrustKeyLifecycleReplay
                 continue;
             }
 
+            $priorOperationalState = $state['operational_state'];
             $transition = $this->applyOperationalTransition($type, $event, $state, $keys, $eventById);
             if ($transition !== null) {
                 unset($state);
                 return $transition;
             }
-            $this->appendOperationalTransition($state, $event);
+            $this->appendOperationalTransition($state, $event, $priorOperationalState);
             $state['last_operational_effective_at'] = $effectiveAt;
             $state['last_recorded_at'] = $recordedAt;
             $operationalTransitionCount++;
@@ -457,8 +462,10 @@ final class IdentityTrustKeyLifecycleReplay
                 || array_is_list($eventData)
                 || !is_string($eventData['replacement_key_id'] ?? null)
                 || trim($eventData['replacement_key_id']) === ''
-                || !is_string($eventData['replacement_reason'] ?? null)
-                || trim($eventData['replacement_reason']) === '') {
+                || !in_array($eventData['replacement_reason'] ?? null, [
+                    'KEY_ROTATION', 'KEY_COMPROMISE', 'ALGORITHM_MIGRATION',
+                    'POLICY_CHANGE', 'OPERATIONAL_REPLACEMENT', 'OTHER_APPROVED',
+                ], true)) {
                 return $this->eventFailure('IDV-LC-011', 'KEY_REPLACED requires ACTIVE or SUSPENDED state and valid replacement event_data.', $event);
             }
             $replacementId = $eventData['replacement_key_id'];
@@ -481,12 +488,12 @@ final class IdentityTrustKeyLifecycleReplay
     }
 
     /** @param array<string,mixed> $state @param array<string,mixed> $event */
-    private function appendOperationalTransition(array &$state, array $event): void
+    private function appendOperationalTransition(array &$state, array $event, ?string $priorState = null): void
     {
         $state['operational_transitions'][] = [
             'event_id' => $event['event_id'],
             'event_type' => $event['event_type'],
-            'prior_state' => $event['event_type'] === 'KEY_REGISTERED' ? 'UNREGISTERED' : $this->priorStateFor($event['event_type']),
+            'prior_state' => $priorState ?? 'UNREGISTERED',
             'effective_at' => $event['effective_at'],
             'recorded_at' => $event['recorded_at'],
             'introduced_in_sequence' => $event['introduced_in_sequence'],
