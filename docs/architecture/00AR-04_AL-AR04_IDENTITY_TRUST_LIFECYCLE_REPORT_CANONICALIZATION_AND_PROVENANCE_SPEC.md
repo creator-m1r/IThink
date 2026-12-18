@@ -126,6 +126,7 @@ These claims require independent controls.
 
 Seal success:
 - `IDENTITY_TRUST_LIFECYCLE_REPORT_SEALED`;
+- digest-covered explicit markers: `report_signature_status = NOT_SIGNED`, `report_authenticity_verified = false`, `trusted_timestamp_verified = false`, `independent_retention_verified = false`;
 - `report_kind`;
 - `report_sha256`;
 - `sealed_report`;
@@ -176,7 +177,10 @@ The executable suite MUST cover:
 18. explicit non-claims for authenticity, trusted time, and independent retention;
 19. compromise-history tampering detection;
 20. list-order preservation and tampering detection;
-21. report-kind and payload provenance coverage for both report classes.
+21. report-kind and payload provenance coverage for both report classes;
+22. positive authenticity claims rejected even if a caller recomputes the payload digest;
+23. sealing refuses reports that already assert authenticity;
+24. digest-covered explicit unsigned/untrusted/non-retained markers.
 
 Fixtures MUST use ephemeral cryptographic keys. Private keys MUST NOT be persisted or logged.
 
