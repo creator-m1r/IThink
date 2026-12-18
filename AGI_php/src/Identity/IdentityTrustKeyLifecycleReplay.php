@@ -302,6 +302,7 @@ final class IdentityTrustKeyLifecycleReplay
                 'registration_event_id' => $state['registration_event_id'],
                 'operational_state' => $state['operational_state'],
                 'operational_transitions' => $state['operational_transitions'],
+                'operational_intervals' => $this->buildOperationalIntervals($state['operational_transitions']),
                 'compromise_history' => $state['compromise_history'],
                 'unresolved_compromise_event_id' => $state['unresolved_compromise_event_id'],
                 'compromise_uncertain' => $state['compromise_uncertain'],
@@ -339,6 +340,249 @@ final class IdentityTrustKeyLifecycleReplay
                 'Evidence references are preserved but their underlying documents are not authenticated by this reducer.',
             ],
         ];
+    }
+
+    /**
+     * Reconstructs a key's state using an authenticated registry snapshot
+     * selected by its exact sequence and a publisher-claimed effective time.
+     *
+     * The selected sequence is a knowledge boundary; claimedTime is not trusted
+     * time. The method authenticates the full chain, selects the requested
+     * snapshot prefix, then independently replays that prefix.
+     *
+     * @param array<int,array{payload:array<string,mixed>,envelope:array<string,mixed>}> $signedSnapshots
+     * @param array<string,array<string,mixed>> $configuredRootAnchors
+     * @return array<string,mixed>
+     */
+    public function stateAt(
+        array $signedSnapshots,
+        array $configuredRootAnchors,
+        string $keyId,
+        string $claimedTime,
+        int $registrySequence,
+        string $policyVersion = self::POLICY_VERSION,
+        ?string $expectedGenesisSha256 = null
+    ): array {
+        $claimedInstant = $this->parseTimestamp($claimedTime);
+        if ($claimedInstant === null) {
+            return $this->failure('IDV-LC-017', 'Historical query claimed_time is invalid or lacks an explicit timezone.');
+        }
+        if ($registrySequence < 0 || trim($keyId) === '') {
+            return $this->failure('IDV-LC-020', 'Historical query requires a non-negative registry sequence and non-empty key identifier.');
+        }
+
+        $fullChain = $this->chainValidator->validateChain(
+            $signedSnapshots,
+            $configuredRootAnchors,
+            $expectedGenesisSha256
+        );
+        if (($fullChain['status'] ?? null) !== 'IDENTITY_TRUST_REGISTRY_CHAIN_VERIFIED') {
+            return [
+                'status' => 'IDENTITY_TRUST_KEY_STATE_AT_REJECTED',
+                'diagnostics' => [[
+                    'diagnostic_code' => 'IDV-LC-019',
+                    'severity' => 'ERROR',
+                    'message' => 'Historical query requires a root-authenticated TR-03 snapshot chain.',
+                ]],
+                'chain_report' => $fullChain,
+                'input_mutated' => false,
+            ];
+        }
+
+        $selectedIndex = null;
+        foreach ($signedSnapshots as $index => $snapshot) {
+            if (($snapshot['payload']['sequence'] ?? null) === $registrySequence) {
+                $selectedIndex = $index;
+                break;
+            }
+        }
+        if ($selectedIndex === null) {
+            return $this->failure('IDV-LC-020', 'Requested registry_sequence does not identify a snapshot in the authenticated chain.', [
+                'requested_registry_sequence' => $registrySequence,
+                'available_head_sequence' => $fullChain['head_sequence'] ?? null,
+            ]);
+        }
+
+        $prefix = array_slice($signedSnapshots, 0, $selectedIndex + 1);
+        $replay = $this->replay(
+            $prefix,
+            $configuredRootAnchors,
+            $policyVersion,
+            $expectedGenesisSha256
+        );
+        if (!in_array($replay['status'] ?? null, [
+            'IDENTITY_TRUST_LIFECYCLE_REPLAY_VERIFIED',
+            'IDENTITY_TRUST_LIFECYCLE_REPLAY_INDETERMINATE',
+        ], true)) {
+            return [
+                'status' => 'IDENTITY_TRUST_KEY_STATE_AT_REJECTED',
+                'diagnostics' => $replay['diagnostics'] ?? [],
+                'replay_report' => $replay,
+                'input_mutated' => false,
+            ];
+        }
+
+        if (!isset($replay['keys'][$keyId])) {
+            return $this->failure('IDV-LC-002', 'Key is not present in the selected registry snapshot.', [
+                'key_id' => $keyId,
+                'requested_registry_sequence' => $registrySequence,
+            ]);
+        }
+
+        $key = $replay['keys'][$keyId];
+        $selectedInterval = null;
+        foreach ($key['operational_intervals'] as $interval) {
+            $startsBeforeOrAt = $interval['start_effective_at'] === null
+                || $claimedInstant >= $this->parseTimestamp($interval['start_effective_at']);
+            $endsAfter = $interval['end_effective_at'] === null
+                || $claimedInstant < $this->parseTimestamp($interval['end_effective_at']);
+            if ($startsBeforeOrAt && $endsAfter) {
+                $selectedInterval = $interval;
+                break;
+            }
+        }
+        if ($selectedInterval === null) {
+            return $this->failure('IDV-LC-020', 'No operational interval covers the claimed instant under the selected registry prefix.', [
+                'key_id' => $keyId,
+                'claimed_time' => $claimedTime,
+                'requested_registry_sequence' => $registrySequence,
+            ]);
+        }
+
+        $knownCompromiseEvents = [];
+        $unresolvedCompromiseEventId = null;
+        $unresolvedDeclaration = null;
+        foreach ($key['compromise_history'] as $historyEvent) {
+            if ($historyEvent['introduced_in_sequence'] > $registrySequence) {
+                continue;
+            }
+            if ($historyEvent['event_type'] === 'KEY_COMPROMISE_DECLARED') {
+                $knownCompromiseEvents[] = $historyEvent['event_id'];
+                if ($this->parseTimestamp($historyEvent['effective_at']) <= $claimedInstant) {
+                    $unresolvedCompromiseEventId = $historyEvent['event_id'];
+                    $unresolvedDeclaration = $historyEvent;
+                }
+            } elseif ($historyEvent['event_type'] === 'KEY_COMPROMISE_CLEARED'
+                && $this->parseTimestamp($historyEvent['effective_at']) <= $claimedInstant
+                && $unresolvedCompromiseEventId !== null
+                && ($historyEvent['cleared_compromise_event_id'] ?? null) === $unresolvedCompromiseEventId) {
+                $unresolvedCompromiseEventId = null;
+                $unresolvedDeclaration = null;
+            }
+        }
+
+        $compromiseAssessment = 'NO_KNOWN_COMPROMISE_AT_CLAIMED_TIME';
+        $compromiseBoundary = null;
+        $retroactivityPolicy = null;
+        $compromiseSourceEventIds = [];
+        if ($unresolvedDeclaration !== null) {
+            $data = $unresolvedDeclaration['event_data'];
+            $compromiseBoundary = $data['boundary_status'];
+            $retroactivityPolicy = $data['retroactivity_policy'];
+            $compromiseSourceEventIds[] = $unresolvedDeclaration['event_id'];
+            $earliest = $data['earliest_known_compromise_at'];
+            $latest = $data['latest_known_compromise_at'];
+
+            if ($compromiseBoundary === 'KNOWN') {
+                $compromiseAssessment = $claimedInstant >= $this->parseTimestamp($earliest)
+                    ? 'COMPROMISE_APPLIES_FROM_KNOWN_BOUNDARY'
+                    : 'NO_KNOWN_COMPROMISE_AT_CLAIMED_TIME';
+            } elseif ($compromiseBoundary === 'BOUNDED') {
+                if ($claimedInstant < $this->parseTimestamp($earliest)) {
+                    $compromiseAssessment = 'NO_KNOWN_COMPROMISE_AT_CLAIMED_TIME';
+                } elseif ($claimedInstant > $this->parseTimestamp($latest)) {
+                    $compromiseAssessment = 'COMPROMISE_APPLIES_AFTER_LATEST_BOUNDARY';
+                } elseif ($retroactivityPolicy === 'REJECT_FROM_EARLIEST_BOUNDARY') {
+                    $compromiseAssessment = 'COMPROMISE_REJECTED_FROM_EARLIEST_POSSIBLE_BOUNDARY';
+                } else {
+                    $compromiseAssessment = 'INDETERMINATE_WITHIN_COMPROMISE_BOUNDARY';
+                }
+            } elseif ($retroactivityPolicy === 'REJECT_ALL_HISTORY') {
+                $compromiseAssessment = 'COMPROMISE_REJECTED_FOR_ALL_UNPROVEN_HISTORY';
+            } else {
+                $compromiseAssessment = 'INDETERMINATE_ALL_UNPROVEN_HISTORY';
+            }
+        }
+
+        $queryIndeterminate = str_starts_with($compromiseAssessment, 'INDETERMINATE');
+        return [
+            'status' => $queryIndeterminate
+                ? 'IDENTITY_TRUST_KEY_STATE_AT_INDETERMINATE'
+                : 'IDENTITY_TRUST_KEY_STATE_AT_RESOLVED',
+            'registry_id' => $replay['registry_id'],
+            'policy_id' => $replay['policy_id'],
+            'policy_version' => $policyVersion,
+            'selected_snapshot_sequence' => $registrySequence,
+            'selected_snapshot_sha256' => $replay['head_sha256'],
+            'key_id' => $keyId,
+            'claimed_time' => $claimedTime,
+            'claimed_time_is_trusted' => false,
+            'operational_state' => $selectedInterval['state'],
+            'operational_interval' => $selectedInterval,
+            'operational_source_event_ids' => $selectedInterval['source_event_ids'],
+            'known_compromise_declaration_event_ids' => $knownCompromiseEvents,
+            'unresolved_compromise_event_id_at_claimed_time' => $unresolvedCompromiseEventId,
+            'compromise_boundary_status' => $compromiseBoundary,
+            'compromise_retroactivity_policy' => $retroactivityPolicy,
+            'compromise_assessment' => $compromiseAssessment,
+            'compromise_source_event_ids' => $compromiseSourceEventIds,
+            'knowledge_boundary' => [
+                'registry_sequence' => $registrySequence,
+                'events_introduced_after_sequence_excluded' => true,
+                'publisher_recorded_at_is_not_trusted_time' => true,
+            ],
+            'chain_verified' => true,
+            'input_mutated' => false,
+            'limitations' => [
+                'The selected registry sequence establishes what the authenticated registry contained, not when a human or external system first knew it.',
+                'claimed_time is compared with authenticated publisher claims of effective_at; no trusted timestamp authority is consulted.',
+                'The compromise assessment is a policy projection, not a final decision about any particular checkpoint signature.',
+            ],
+            'diagnostics' => [],
+        ];
+    }
+
+    /**
+     * Builds half-open claimed-time intervals from the append-ordered
+     * operational transition history. The first interval represents the
+     * pre-registration UNREGISTERED state and has no asserted start boundary.
+     *
+     * @param array<int,array<string,mixed>> $transitions
+     * @return array<int,array<string,mixed>>
+     */
+    private function buildOperationalIntervals(array $transitions): array
+    {
+        $intervals = [];
+        $priorState = 'UNREGISTERED';
+        $priorEventId = null;
+        $priorEffectiveAt = null;
+        $priorSequence = null;
+
+        foreach ($transitions as $transition) {
+            $intervals[] = [
+                'state' => $priorState,
+                'start_effective_at' => $priorEffectiveAt,
+                'end_effective_at' => $transition['effective_at'],
+                'source_event_ids' => $priorEventId === null ? [] : [$priorEventId],
+                'source_snapshot_sequences' => $priorSequence === null ? [] : [$priorSequence],
+                'interval_semantics' => '[start, end) using publisher-claimed effective_at',
+            ];
+            $priorState = $transition['resulting_state'];
+            $priorEventId = $transition['event_id'];
+            $priorEffectiveAt = $transition['effective_at'];
+            $priorSequence = $transition['introduced_in_sequence'];
+        }
+
+        $intervals[] = [
+            'state' => $priorState,
+            'start_effective_at' => $priorEffectiveAt,
+            'end_effective_at' => null,
+            'source_event_ids' => $priorEventId === null ? [] : [$priorEventId],
+            'source_snapshot_sequences' => $priorSequence === null ? [] : [$priorSequence],
+            'interval_semantics' => '[start, end) using publisher-claimed effective_at',
+        ];
+
+        return $intervals;
     }
 
     /**
