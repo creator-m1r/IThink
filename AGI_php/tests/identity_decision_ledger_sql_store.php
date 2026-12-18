@@ -106,6 +106,48 @@ try {
         ($restoredAgain['record_count'] ?? null) === 2
         && $domain->validate($restoredAgain['ledger'])['status'] === 'IDENTITY_DECISION_LEDGER_VALID');
 
+    // Fault injection: force the head metadata update to abort after the
+    // record INSERT has executed. The transaction must roll the INSERT back.
+    $third = $domain->appendDecision(
+        $restoredAgain['ledger'], $case, 'DEFER', 'reviewer:sql-fault-test',
+        'A fault-injection candidate used only to verify SQL atomicity.',
+        '2026-12-18T19:04:00Z', $refs, $restoredAgain['ledger']['head_hash']
+    );
+    checkSqlStore('fault-injection candidate is domain-valid',
+        $third['status'] === 'IDENTITY_DECISION_LEDGER_VALID');
+    $pdoA->exec(
+        "CREATE TRIGGER reject_identity_head_update BEFORE UPDATE ON identity_decision_ledger_heads
+         BEGIN SELECT RAISE(ABORT, 'injected head update failure'); END"
+    );
+    $failedAtomicAppend = $storeA->appendLedger(
+        'identity-review-main', $restoredAgain['ledger']['head_hash'],
+        $third['ledger'], '2026-12-18T19:04:01Z'
+    );
+    checkSqlStore('head-update fault rejects append',
+        $failedAtomicAppend['status'] === 'IDENTITY_SQL_OPERATION_REJECTED');
+    $pdoA->exec('DROP TRIGGER reject_identity_head_update');
+    $afterRollback = $storeB->loadLedger('identity-review-main');
+    checkSqlStore('failed head update rolls back inserted record and head',
+        ($afterRollback['record_count'] ?? null) === 2
+        && ($afterRollback['head_hash'] ?? null) === $restoredAgain['head_hash']);
+
+    // Two independent PDO connections contend for the same SQLite database.
+    // This verifies bounded lock failure, not a simultaneous multi-process race.
+    $pdoB->exec('PRAGMA busy_timeout = 100');
+    $pdoA->exec('BEGIN IMMEDIATE');
+    $contended = $storeB->appendLedger(
+        'identity-review-main', $restoredAgain['ledger']['head_hash'],
+        $third['ledger'], '2026-12-18T19:05:01Z'
+    );
+    $pdoA->exec('ROLLBACK');
+    checkSqlStore('second SQLite connection receives bounded lock rejection',
+        $contended['status'] === 'IDENTITY_SQL_OPERATION_REJECTED');
+    $afterContention = $storeA->loadLedger('identity-review-main');
+    checkSqlStore('lock contention leaves ledger unchanged and valid',
+        ($afterContention['record_count'] ?? null) === 2
+        && ($afterContention['head_hash'] ?? null) === $restoredAgain['head_hash']
+        && $domain->validate($afterContention['ledger'])['status'] === 'IDENTITY_DECISION_LEDGER_VALID');
+
     // Simulate out-of-band database tampering. The store must detect it rather
     // than silently recomputing hashes or repairing the chain.
     $tamper = $pdoB->query(
