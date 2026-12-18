@@ -218,7 +218,7 @@ The test suite MUST cover:
 11. provider identity mismatch rejection;
 12. retention policy mismatch rejection;
 13. malformed timestamp rejection even when signed;
-14. sodium absence fail-closed behavior;
+14. sodium absence fail-closed behavior (runtime guard is implemented; the normal CI environment has sodium enabled, so this branch is not exercised by the standard suite);
 15. input immutability;
 16. explicit non-claims for trusted time, retention enforcement, and retrieval.
 
