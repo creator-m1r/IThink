@@ -46,7 +46,7 @@ checkIdentity('resolution remains unresolved', $single['resolution'] === 'UNRESO
 
 $filenameMismatch = extractIdentity(
     $extractor,
-    "# AL-AR04-215 — Declared identity\\n",
+    "# AL-AR04-215 — Declared identity\n",
     "docs/AL-AR04-999.md"
 );
 checkIdentity('filename mismatch is not merged into declaration', $filenameMismatch['distinct_declared_ids'] === ['AL-AR04-215']);
@@ -54,7 +54,7 @@ checkIdentity('mismatching filename candidate preserved separately', ($filenameM
 
 $repeated = extractIdentity(
     $extractor,
-    "# AL-AR04-219 — Same declaration\\n\\nID: AL-AR04-219\\n",
+    "# AL-AR04-219 — Same declaration\n\nID: AL-AR04-219\n",
     "docs/repeated.md"
 );
 checkIdentity('repeated same-ID declarations preserve two occurrences', count($repeated['declarations']) === 2);
