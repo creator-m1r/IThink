@@ -1,0 +1,657 @@
+{
+  "schema_version": "1.0.0-draft",
+  "registry_id": "IThink.AL-AR04.IdentityRegistry",
+  "created_at": "2026-12-18",
+  "repository": "creator-m1r/IThink",
+  "branch": "main",
+  "normative_rules": {
+    "ITHINK_NO_SIMPLIFICATION": true,
+    "filename_prefix_is_not_canonical_id": true,
+    "automatic_renaming": false
+  },
+  "scope": {
+    "kind": "PARTIAL_VERIFIED_COLLISION_REGISTER",
+    "documents_included": 23,
+    "canonical_id_groups": 11,
+    "reference_index_complete": false
+  },
+  "group_summary": {
+    "AL-AR04-234": {
+      "document_count": 2,
+      "collision_status": "UNRESOLVED",
+      "resolution": "Do not select a winner or reassign identifiers until reverse references and semantic ownership are audited."
+    },
+    "AL-AR04-113": {
+      "document_count": 2,
+      "collision_status": "UNRESOLVED",
+      "resolution": "Do not select a winner or reassign identifiers until reverse references and semantic ownership are audited."
+    },
+    "AL-AR04-200": {
+      "document_count": 2,
+      "collision_status": "UNRESOLVED",
+      "resolution": "Do not select a winner or reassign identifiers until reverse references and semantic ownership are audited."
+    },
+    "AL-AR04-214": {
+      "document_count": 2,
+      "collision_status": "UNRESOLVED",
+      "resolution": "Do not select a winner or reassign identifiers until reverse references and semantic ownership are audited."
+    },
+    "AL-AR04-078": {
+      "document_count": 2,
+      "collision_status": "UNRESOLVED",
+      "resolution": "Do not select a winner or reassign identifiers until reverse references and semantic ownership are audited."
+    },
+    "AL-AR04-079": {
+      "document_count": 2,
+      "collision_status": "UNRESOLVED",
+      "resolution": "Do not select a winner or reassign identifiers until reverse references and semantic ownership are audited."
+    },
+    "AL-AR04-080": {
+      "document_count": 2,
+      "collision_status": "UNRESOLVED",
+      "resolution": "Do not select a winner or reassign identifiers until reverse references and semantic ownership are audited."
+    },
+    "AL-AR04-081": {
+      "document_count": 2,
+      "collision_status": "UNRESOLVED",
+      "resolution": "Do not select a winner or reassign identifiers until reverse references and semantic ownership are audited."
+    },
+    "AL-AR04-215": {
+      "document_count": 3,
+      "collision_status": "UNRESOLVED",
+      "resolution": "Do not select a winner or reassign identifiers until reverse references and semantic ownership are audited."
+    },
+    "AL-AR04-216": {
+      "document_count": 2,
+      "collision_status": "UNRESOLVED",
+      "resolution": "Do not select a winner or reassign identifiers until reverse references and semantic ownership are audited."
+    },
+    "AL-AR04-217": {
+      "document_count": 2,
+      "collision_status": "UNRESOLVED",
+      "resolution": "Do not select a winner or reassign identifiers until reverse references and semantic ownership are audited."
+    }
+  },
+  "documents": [
+    {
+      "canonical_id": "AL-AR04-234",
+      "namespace": "AL-AR04",
+      "document_path": "docs/architecture/00AR-04_AL-AR04-234_CURIOSITY_DRIVEN_KNOWLEDGE_GAP_DISCOVERY_AND_SELF_GENERATED_QUESTION_PRIORITIZATION.md",
+      "title": "Curiosity-Driven Knowledge-Gap Discovery and Self-Generated Question Prioritization",
+      "status": "IDENTITY_COLLISION_UNRESOLVED",
+      "supersedes": [],
+      "aliases": [],
+      "incoming_references": {
+        "status": "NOT_INDEXED",
+        "items": []
+      },
+      "outgoing_references": {
+        "status": "PARTIAL_HEADER_SCAN_ONLY",
+        "items": []
+      },
+      "owner_function": "NOT_YET_CLASSIFIED",
+      "input_contract_ref": null,
+      "output_contract_ref": null,
+      "source_blob_sha": "2f4b3936f3f6c8df67145b2d7a10c837fc781c69",
+      "identifier_evidence": "explicit_id_field",
+      "verified_at": "2026-12-18",
+      "verification_level": "DOCUMENT_HEADER_AND_EXPLICIT_ID_FIELD"
+    },
+    {
+      "canonical_id": "AL-AR04-234",
+      "namespace": "AL-AR04",
+      "document_path": "docs/architecture/00AR-04_AL-AR04-234_EARLY_WARNING_SIGNALS_AND_FORECASTING_SYSTEM_DEGRADATION.md",
+      "title": "Раннее обнаружение признаков деградации, прогнозирование изменения режимов и проверка предвестников критических переходов",
+      "status": "IDENTITY_COLLISION_UNRESOLVED",
+      "supersedes": [],
+      "aliases": [],
+      "incoming_references": {
+        "status": "NOT_INDEXED",
+        "items": []
+      },
+      "outgoing_references": {
+        "status": "PARTIAL_HEADER_SCAN_ONLY",
+        "items": []
+      },
+      "owner_function": "NOT_YET_CLASSIFIED",
+      "input_contract_ref": null,
+      "output_contract_ref": null,
+      "source_blob_sha": "e62ab5d84de7c6e57ce5f571b9d55e40c6c6f895",
+      "identifier_evidence": "explicit_id_field",
+      "verified_at": "2026-12-18",
+      "verification_level": "DOCUMENT_HEADER_AND_EXPLICIT_ID_FIELD"
+    },
+    {
+      "canonical_id": "AL-AR04-113",
+      "namespace": "AL-AR04",
+      "document_path": "docs/architecture/00AR-04_AL-AR04-113_UNIFIED_COGNITIVE_STATE_REPRESENTATION_SITUATION_AWARENESS_STATE_ESTIMATION_WORLD_MODEL_SYNCHRONIZATION_GOVERNANCE.md",
+      "title": "Единое представление когнитивного состояния, ситуационная осведомлённость, оценивание состояния и синхронизация модели мира",
+      "status": "IDENTITY_COLLISION_UNRESOLVED",
+      "supersedes": [],
+      "aliases": [],
+      "incoming_references": {
+        "status": "NOT_INDEXED",
+        "items": []
+      },
+      "outgoing_references": {
+        "status": "PARTIAL_HEADER_SCAN_ONLY",
+        "items": []
+      },
+      "owner_function": "NOT_YET_CLASSIFIED",
+      "input_contract_ref": null,
+      "output_contract_ref": null,
+      "source_blob_sha": "f8bba37e0afa421ca7360fd218ce8b29d7e096ef",
+      "identifier_evidence": "heading_id",
+      "verified_at": "2026-12-18",
+      "verification_level": "DOCUMENT_HEADING_ONLY"
+    },
+    {
+      "canonical_id": "AL-AR04-113",
+      "namespace": "AL-AR04",
+      "document_path": "docs/architecture/00AR-04_AL-AR04-113_UNIFIED_COGNITIVE_STATE_REPRESENTATION_SITUATION_AWARENESS_WORLD_MODEL_SYNCHRONIZATION_GOVERNANCE.md",
+      "title": "Единое представление когнитивного состояния, ситуационная осознанность, оценка состояния и синхронизация модели мира",
+      "status": "IDENTITY_COLLISION_UNRESOLVED",
+      "supersedes": [],
+      "aliases": [],
+      "incoming_references": {
+        "status": "NOT_INDEXED",
+        "items": []
+      },
+      "outgoing_references": {
+        "status": "PARTIAL_HEADER_SCAN_ONLY",
+        "items": []
+      },
+      "owner_function": "NOT_YET_CLASSIFIED",
+      "input_contract_ref": null,
+      "output_contract_ref": null,
+      "source_blob_sha": "db25cf6656a167cf6a98d1d81747e936e380adab",
+      "identifier_evidence": "heading_id",
+      "verified_at": "2026-12-18",
+      "verification_level": "DOCUMENT_HEADING_ONLY"
+    },
+    {
+      "canonical_id": "AL-AR04-200",
+      "namespace": "AL-AR04",
+      "document_path": "docs/architecture/00AR-04_AL-AR04-200_MEMORY_GROUNDED_TEACHING_KNOWLEDGE_RETRIEVAL_AND_CURRICULUM_ASSEMBLY.md",
+      "title": "Memory-Grounded Teaching Knowledge Retrieval and Curriculum Assembly",
+      "status": "IDENTITY_COLLISION_UNRESOLVED",
+      "supersedes": [],
+      "aliases": [],
+      "incoming_references": {
+        "status": "NOT_INDEXED",
+        "items": []
+      },
+      "outgoing_references": {
+        "status": "PARTIAL_HEADER_SCAN_ONLY",
+        "items": []
+      },
+      "owner_function": "NOT_YET_CLASSIFIED",
+      "input_contract_ref": null,
+      "output_contract_ref": null,
+      "source_blob_sha": "15fe85ccfbf7d83595d8202ceadc225ce665b45e",
+      "identifier_evidence": "explicit_id_field",
+      "verified_at": "2026-12-18",
+      "verification_level": "DOCUMENT_HEADER_AND_EXPLICIT_ID_FIELD"
+    },
+    {
+      "canonical_id": "AL-AR04-200",
+      "namespace": "AL-AR04",
+      "document_path": "docs/architecture/00AR-04_AL-AR04-200_MULTI_FIDELITY_SIMULATION_ACTIVE_EXPERIMENT_SELECTION_AND_EVIDENCE_CALIBRATION.md",
+      "title": "Многоуровневая точность симуляций, активный выбор экспериментов и калибровка доказательств",
+      "status": "IDENTITY_COLLISION_UNRESOLVED",
+      "supersedes": [],
+      "aliases": [],
+      "incoming_references": {
+        "status": "NOT_INDEXED",
+        "items": []
+      },
+      "outgoing_references": {
+        "status": "PARTIAL_HEADER_SCAN_ONLY",
+        "items": []
+      },
+      "owner_function": "NOT_YET_CLASSIFIED",
+      "input_contract_ref": null,
+      "output_contract_ref": null,
+      "source_blob_sha": "d099c565efaf69e492bb9ef40423913abdc5a5de",
+      "identifier_evidence": "explicit_id_field",
+      "verified_at": "2026-12-18",
+      "verification_level": "DOCUMENT_HEADER_AND_EXPLICIT_ID_FIELD"
+    },
+    {
+      "canonical_id": "AL-AR04-214",
+      "namespace": "AL-AR04",
+      "document_path": "docs/architecture/00AR-04_AL-AR04-214_COUNTERFACTUAL_PARAMETERIZED_WORLD_SIMULATION_AND_INTERVENTION_VALIDATION.md",
+      "title": "Контрфактическая симуляция параметрических миров и проверка вмешательств",
+      "status": "IDENTITY_COLLISION_UNRESOLVED",
+      "supersedes": [],
+      "aliases": [],
+      "incoming_references": {
+        "status": "NOT_INDEXED",
+        "items": []
+      },
+      "outgoing_references": {
+        "status": "PARTIAL_HEADER_SCAN_ONLY",
+        "items": []
+      },
+      "owner_function": "NOT_YET_CLASSIFIED",
+      "input_contract_ref": null,
+      "output_contract_ref": null,
+      "source_blob_sha": "ab0051c958f26a5e9f9e2d44087315d675209ba6",
+      "identifier_evidence": "explicit_id_field",
+      "verified_at": "2026-12-18",
+      "verification_level": "DOCUMENT_HEADER_AND_EXPLICIT_ID_FIELD"
+    },
+    {
+      "canonical_id": "AL-AR04-214",
+      "namespace": "AL-AR04",
+      "document_path": "docs/architecture/00AR-04_AL-AR04-214_TARGET_CONSTRAINED_ADAPTIVE_LEARNING_TRAJECTORY_PLANNING_AND_REPLANNING.md",
+      "title": "Целевое адаптивное планирование учебной траектории и её пересмотр",
+      "status": "IDENTITY_COLLISION_UNRESOLVED",
+      "supersedes": [],
+      "aliases": [],
+      "incoming_references": {
+        "status": "NOT_INDEXED",
+        "items": []
+      },
+      "outgoing_references": {
+        "status": "PARTIAL_HEADER_SCAN_ONLY",
+        "items": []
+      },
+      "owner_function": "NOT_YET_CLASSIFIED",
+      "input_contract_ref": null,
+      "output_contract_ref": null,
+      "source_blob_sha": "4aec02b0850f6c52ed85f1317a251713e48c2a75",
+      "identifier_evidence": "explicit_id_field",
+      "verified_at": "2026-12-18",
+      "verification_level": "DOCUMENT_HEADER_AND_EXPLICIT_ID_FIELD"
+    },
+    {
+      "canonical_id": "AL-AR04-078",
+      "namespace": "AL-AR04",
+      "document_path": "docs/architecture/00AR-04_AL-AR04-078_UNIFIED_COGNITIVE_GOAL_FORMATION_CONFLICT_RESOLUTION_INTENTION_LIFECYCLE_COMMITMENT_REVISION.md",
+      "title": "Unified Cognitive Goal Formation, Goal Conflict Resolution, Intention Lifecycle & Commitment Revision",
+      "status": "IDENTITY_COLLISION_UNRESOLVED",
+      "supersedes": [],
+      "aliases": [],
+      "incoming_references": {
+        "status": "NOT_INDEXED",
+        "items": []
+      },
+      "outgoing_references": {
+        "status": "PARTIAL_HEADER_SCAN_ONLY",
+        "items": []
+      },
+      "owner_function": "NOT_YET_CLASSIFIED",
+      "input_contract_ref": null,
+      "output_contract_ref": null,
+      "source_blob_sha": "82fefab8a4ca09ae4728d7a0a3179f58cdd84d24",
+      "identifier_evidence": "explicit_id_field",
+      "verified_at": "2026-12-18",
+      "verification_level": "DOCUMENT_HEADER_AND_EXPLICIT_ID_FIELD"
+    },
+    {
+      "canonical_id": "AL-AR04-078",
+      "namespace": "AL-AR04",
+      "document_path": "docs/architecture/00AR-04_AL-AR04-078_UNIFIED_COGNITIVE_GOAL_FORMATION_GOAL_CONFLICT_RESOLUTION_INTENTION_LIFECYCLE_COMMITMENT_REVISION.md",
+      "title": "Unified Cognitive Goal Formation, Goal Conflict Resolution, Intention Lifecycle & Commitment Revision",
+      "status": "IDENTITY_COLLISION_UNRESOLVED",
+      "supersedes": [],
+      "aliases": [],
+      "incoming_references": {
+        "status": "NOT_INDEXED",
+        "items": []
+      },
+      "outgoing_references": {
+        "status": "PARTIAL_HEADER_SCAN_ONLY",
+        "items": []
+      },
+      "owner_function": "NOT_YET_CLASSIFIED",
+      "input_contract_ref": null,
+      "output_contract_ref": null,
+      "source_blob_sha": "4826520c5f7af479629646494fedaa1c93f3b6e7",
+      "identifier_evidence": "heading_id",
+      "verified_at": "2026-12-18",
+      "verification_level": "DOCUMENT_HEADING_ONLY"
+    },
+    {
+      "canonical_id": "AL-AR04-079",
+      "namespace": "AL-AR04",
+      "document_path": "docs/architecture/00AR-04_AL-AR04-079_UNIFIED_COGNITIVE_PLANNING_HIERARCHICAL_TASK_DECOMPOSITION_PLAN_SEARCH_SCHEDULING_CONTINGENCY_MANAGEMENT.md",
+      "title": "Unified Cognitive Planning, Hierarchical Task Decomposition, Plan Search, Scheduling & Contingency Management",
+      "status": "IDENTITY_COLLISION_UNRESOLVED",
+      "supersedes": [],
+      "aliases": [],
+      "incoming_references": {
+        "status": "NOT_INDEXED",
+        "items": []
+      },
+      "outgoing_references": {
+        "status": "PARTIAL_HEADER_SCAN_ONLY",
+        "items": []
+      },
+      "owner_function": "NOT_YET_CLASSIFIED",
+      "input_contract_ref": null,
+      "output_contract_ref": null,
+      "source_blob_sha": "b746268d69a94885351bf7deedbfdc1520c842fc",
+      "identifier_evidence": "heading_id",
+      "verified_at": "2026-12-18",
+      "verification_level": "DOCUMENT_HEADING_ONLY"
+    },
+    {
+      "canonical_id": "AL-AR04-079",
+      "namespace": "AL-AR04",
+      "document_path": "docs/architecture/00AR-04_AL-AR04-079_UNIFIED_COGNITIVE_VALUE_MODEL_NORMATIVE_CONSTRAINT_SATISFACTION_ETHICAL_TRADEOFF_ADJUDICATION.md",
+      "title": "Unified Cognitive Value Model, Normative Constraint Satisfaction & Ethical Trade-off Adjudication",
+      "status": "IDENTITY_COLLISION_UNRESOLVED",
+      "supersedes": [],
+      "aliases": [],
+      "incoming_references": {
+        "status": "NOT_INDEXED",
+        "items": []
+      },
+      "outgoing_references": {
+        "status": "PARTIAL_HEADER_SCAN_ONLY",
+        "items": []
+      },
+      "owner_function": "NOT_YET_CLASSIFIED",
+      "input_contract_ref": null,
+      "output_contract_ref": null,
+      "source_blob_sha": "e512be217b58dc658b2570e8319d849a468aba5e",
+      "identifier_evidence": "explicit_id_field",
+      "verified_at": "2026-12-18",
+      "verification_level": "DOCUMENT_HEADER_AND_EXPLICIT_ID_FIELD"
+    },
+    {
+      "canonical_id": "AL-AR04-080",
+      "namespace": "AL-AR04",
+      "document_path": "docs/architecture/00AR-04_AL-AR04-080_UNIFIED_COGNITIVE_DECISION_MAKING_DEEP_UNCERTAINTY_IRREVERSIBLE_HARM_PRECAUTIONARY_GOVERNANCE.md",
+      "title": "Unified Cognitive Decision-Making Under Deep Uncertainty, Irreversible Harm & Precautionary Governance",
+      "status": "IDENTITY_COLLISION_UNRESOLVED",
+      "supersedes": [],
+      "aliases": [],
+      "incoming_references": {
+        "status": "NOT_INDEXED",
+        "items": []
+      },
+      "outgoing_references": {
+        "status": "PARTIAL_HEADER_SCAN_ONLY",
+        "items": []
+      },
+      "owner_function": "NOT_YET_CLASSIFIED",
+      "input_contract_ref": null,
+      "output_contract_ref": null,
+      "source_blob_sha": "450576eb3c4d29206f8ea0df40722fe7b4ddc18a",
+      "identifier_evidence": "explicit_id_field",
+      "verified_at": "2026-12-18",
+      "verification_level": "DOCUMENT_HEADER_AND_EXPLICIT_ID_FIELD"
+    },
+    {
+      "canonical_id": "AL-AR04-080",
+      "namespace": "AL-AR04",
+      "document_path": "docs/architecture/00AR-04_AL-AR04-080_UNIFIED_COGNITIVE_DECISION_SELECTION_ACTION_AUTHORIZATION_OUTCOME_EVALUATION_COMMITMENT_EXECUTION_CONTROL.md",
+      "title": "Unified Cognitive Decision Selection, Action Authorization, Outcome Evaluation & Commitment Execution Control",
+      "status": "IDENTITY_COLLISION_UNRESOLVED",
+      "supersedes": [],
+      "aliases": [],
+      "incoming_references": {
+        "status": "NOT_INDEXED",
+        "items": []
+      },
+      "outgoing_references": {
+        "status": "PARTIAL_HEADER_SCAN_ONLY",
+        "items": []
+      },
+      "owner_function": "NOT_YET_CLASSIFIED",
+      "input_contract_ref": null,
+      "output_contract_ref": null,
+      "source_blob_sha": "a7db7f4d0264667254ce646cf03b320506bc24e8",
+      "identifier_evidence": "heading_id",
+      "verified_at": "2026-12-18",
+      "verification_level": "DOCUMENT_HEADING_ONLY"
+    },
+    {
+      "canonical_id": "AL-AR04-081",
+      "namespace": "AL-AR04",
+      "document_path": "docs/architecture/00AR-04_AL-AR04-081_UNIFIED_COGNITIVE_LONG_HORIZON_STEWARDSHIP_INTERGENERATIONAL_EQUITY_DISCOUNTING_GOVERNANCE.md",
+      "title": "Unified Cognitive Long-Horizon Stewardship, Intergenerational Equity & Discounting Governance",
+      "status": "IDENTITY_COLLISION_UNRESOLVED",
+      "supersedes": [],
+      "aliases": [],
+      "incoming_references": {
+        "status": "NOT_INDEXED",
+        "items": []
+      },
+      "outgoing_references": {
+        "status": "PARTIAL_HEADER_SCAN_ONLY",
+        "items": []
+      },
+      "owner_function": "NOT_YET_CLASSIFIED",
+      "input_contract_ref": null,
+      "output_contract_ref": null,
+      "source_blob_sha": "57770584edf38b3f349c3c0f7dc81dce3d98006d",
+      "identifier_evidence": "explicit_id_field",
+      "verified_at": "2026-12-18",
+      "verification_level": "DOCUMENT_HEADER_AND_EXPLICIT_ID_FIELD"
+    },
+    {
+      "canonical_id": "AL-AR04-081",
+      "namespace": "AL-AR04",
+      "document_path": "docs/architecture/00AR-04_AL-AR04-081_UNIFIED_COGNITIVE_OUTCOME_INTEGRATION_ERROR_ATTRIBUTION_CAUSAL_LEARNING_CONTROLLED_BEHAVIORAL_ADAPTATION.md",
+      "title": "Unified Cognitive Outcome Integration, Error Attribution, Causal Learning & Controlled Behavioral Adaptation",
+      "status": "IDENTITY_COLLISION_UNRESOLVED",
+      "supersedes": [],
+      "aliases": [],
+      "incoming_references": {
+        "status": "NOT_INDEXED",
+        "items": []
+      },
+      "outgoing_references": {
+        "status": "PARTIAL_HEADER_SCAN_ONLY",
+        "items": []
+      },
+      "owner_function": "NOT_YET_CLASSIFIED",
+      "input_contract_ref": null,
+      "output_contract_ref": null,
+      "source_blob_sha": "cc672b10880ac217161da3e94d345b55665e5059",
+      "identifier_evidence": "heading_id",
+      "verified_at": "2026-12-18",
+      "verification_level": "DOCUMENT_HEADING_ONLY"
+    },
+    {
+      "canonical_id": "AL-AR04-215",
+      "namespace": "AL-AR04",
+      "document_path": "docs/architecture/00AR-04_AL-AR04-215_CAUSAL_MEDIATORS_EFFECT_DECOMPOSITION_AND_MECHANISM_RECONSTRUCTION.md",
+      "title": "Обнаружение причинных посредников, декомпозиция эффектов и реконструкция цепочек механизмов",
+      "status": "IDENTITY_COLLISION_UNRESOLVED",
+      "supersedes": [],
+      "aliases": [],
+      "incoming_references": {
+        "status": "NOT_INDEXED",
+        "items": []
+      },
+      "outgoing_references": {
+        "status": "PARTIAL_HEADER_SCAN_ONLY",
+        "items": []
+      },
+      "owner_function": "NOT_YET_CLASSIFIED",
+      "input_contract_ref": null,
+      "output_contract_ref": null,
+      "source_blob_sha": "d5930ba5d946c54aec8cd3828bb9a57436bf6aa1",
+      "identifier_evidence": "explicit_id_field",
+      "verified_at": "2026-12-18",
+      "verification_level": "DOCUMENT_HEADER_AND_EXPLICIT_ID_FIELD"
+    },
+    {
+      "canonical_id": "AL-AR04-215",
+      "namespace": "AL-AR04",
+      "document_path": "docs/architecture/00AR-04_AL-AR04-215_PHYSICAL_LAW_ONTOLOGY_FUNDAMENTAL_PARAMETER_SPACE_AND_ADMISSIBLE_WORLDS.md",
+      "title": "Онтология физических законов, пространство фундаментальных параметров и обнаружение допустимых миров",
+      "status": "IDENTITY_COLLISION_UNRESOLVED",
+      "supersedes": [],
+      "aliases": [],
+      "incoming_references": {
+        "status": "NOT_INDEXED",
+        "items": []
+      },
+      "outgoing_references": {
+        "status": "PARTIAL_HEADER_SCAN_ONLY",
+        "items": []
+      },
+      "owner_function": "NOT_YET_CLASSIFIED",
+      "input_contract_ref": null,
+      "output_contract_ref": null,
+      "source_blob_sha": "b8273569756380601f229c17f7c939dec066c653",
+      "identifier_evidence": "explicit_id_field",
+      "verified_at": "2026-12-18",
+      "verification_level": "DOCUMENT_HEADER_AND_EXPLICIT_ID_FIELD"
+    },
+    {
+      "canonical_id": "AL-AR04-215",
+      "namespace": "AL-AR04",
+      "document_path": "docs/architecture/00AR-04_AL-AR04-215_SELF_REGULATED_LEARNING_AGENCY_SCAFFOLDING_AND_CONTROL_TRANSFER.md",
+      "title": "Развитие самостоятельной регуляции обучения и передача управления ученику",
+      "status": "IDENTITY_COLLISION_UNRESOLVED",
+      "supersedes": [],
+      "aliases": [],
+      "incoming_references": {
+        "status": "NOT_INDEXED",
+        "items": []
+      },
+      "outgoing_references": {
+        "status": "PARTIAL_HEADER_SCAN_ONLY",
+        "items": []
+      },
+      "owner_function": "NOT_YET_CLASSIFIED",
+      "input_contract_ref": null,
+      "output_contract_ref": null,
+      "source_blob_sha": "3aa61d0ed722ce0950fe12904d8afc9179ea771b",
+      "identifier_evidence": "explicit_id_field",
+      "verified_at": "2026-12-18",
+      "verification_level": "DOCUMENT_HEADER_AND_EXPLICIT_ID_FIELD"
+    },
+    {
+      "canonical_id": "AL-AR04-216",
+      "namespace": "AL-AR04",
+      "document_path": "docs/architecture/00AR-04_AL-AR04-216_CAUSAL_EMERGENCE_MULTISCALE_INTERVENTION_AND_MACRO_CAUSAL_VALIDATION.md",
+      "title": "Причинная эмерджентность, межмасштабные вмешательства и проверка макроуровневой причинной организации",
+      "status": "IDENTITY_COLLISION_UNRESOLVED",
+      "supersedes": [],
+      "aliases": [],
+      "incoming_references": {
+        "status": "NOT_INDEXED",
+        "items": []
+      },
+      "outgoing_references": {
+        "status": "PARTIAL_HEADER_SCAN_ONLY",
+        "items": []
+      },
+      "owner_function": "NOT_YET_CLASSIFIED",
+      "input_contract_ref": null,
+      "output_contract_ref": null,
+      "source_blob_sha": "c1260b05ce6b00eb6757593c60831c9abbeb514b",
+      "identifier_evidence": "explicit_id_field",
+      "verified_at": "2026-12-18",
+      "verification_level": "DOCUMENT_HEADER_AND_EXPLICIT_ID_FIELD"
+    },
+    {
+      "canonical_id": "AL-AR04-216",
+      "namespace": "AL-AR04",
+      "document_path": "docs/architecture/00AR-04_AL-AR04-216_LEARNER_RETRIEVAL_PRACTICE_AND_GENERATIVE_SELF_EXPLANATION.md",
+      "title": "Извлечение знаний учеником из памяти, генеративное самопояснение и проверка понимания",
+      "status": "IDENTITY_COLLISION_UNRESOLVED",
+      "supersedes": [],
+      "aliases": [],
+      "incoming_references": {
+        "status": "NOT_INDEXED",
+        "items": []
+      },
+      "outgoing_references": {
+        "status": "PARTIAL_HEADER_SCAN_ONLY",
+        "items": []
+      },
+      "owner_function": "NOT_YET_CLASSIFIED",
+      "input_contract_ref": null,
+      "output_contract_ref": null,
+      "source_blob_sha": "0d9c2b644a1c4c96aa785b51de9fd5599a8b47ed",
+      "identifier_evidence": "explicit_id_field",
+      "verified_at": "2026-12-18",
+      "verification_level": "DOCUMENT_HEADER_AND_EXPLICIT_ID_FIELD"
+    },
+    {
+      "canonical_id": "AL-AR04-217",
+      "namespace": "AL-AR04",
+      "document_path": "docs/architecture/00AR-04_AL-AR04-217_CAUSAL_MECHANISM_CHANGE_DETECTION_NONSTATIONARY_WORLD_ADAPTATION_AND_REVERSIBLE_MODEL_EVOLUTION.md",
+      "title": "Обнаружение изменений причинных механизмов, диагностика нестационарности и обратимая эволюция модели мира",
+      "status": "IDENTITY_COLLISION_UNRESOLVED",
+      "supersedes": [],
+      "aliases": [],
+      "incoming_references": {
+        "status": "NOT_INDEXED",
+        "items": []
+      },
+      "outgoing_references": {
+        "status": "PARTIAL_HEADER_SCAN_ONLY",
+        "items": []
+      },
+      "owner_function": "NOT_YET_CLASSIFIED",
+      "input_contract_ref": null,
+      "output_contract_ref": null,
+      "source_blob_sha": "4748fe0d56af7f459a601505cb50ef3c57b80650",
+      "identifier_evidence": "explicit_id_field",
+      "verified_at": "2026-12-18",
+      "verification_level": "DOCUMENT_HEADER_AND_EXPLICIT_ID_FIELD"
+    },
+    {
+      "canonical_id": "AL-AR04-217",
+      "namespace": "AL-AR04",
+      "document_path": "docs/architecture/00AR-04_AL-AR04-217_LEARNER_CONSTRUCTED_KNOWLEDGE_MAPS_RELATIONAL_GRAPH_BUILDING_AND_VALIDATION.md",
+      "title": "Построение учеником карт знаний, реляционных графов и проверка структуры",
+      "status": "IDENTITY_COLLISION_UNRESOLVED",
+      "supersedes": [],
+      "aliases": [],
+      "incoming_references": {
+        "status": "NOT_INDEXED",
+        "items": []
+      },
+      "outgoing_references": {
+        "status": "PARTIAL_HEADER_SCAN_ONLY",
+        "items": []
+      },
+      "owner_function": "NOT_YET_CLASSIFIED",
+      "input_contract_ref": null,
+      "output_contract_ref": null,
+      "source_blob_sha": "950c82e62aea9d31aef46f0252c3af4536ab06e0",
+      "identifier_evidence": "explicit_id_field",
+      "verified_at": "2026-12-18",
+      "verification_level": "DOCUMENT_HEADER_AND_EXPLICIT_ID_FIELD"
+    }
+  ],
+  "excluded_or_pending": {
+    "AL-AR04-195": [
+      "Subordinate AL-195-A41 and parent AL-AR04-195 require namespace policy; not treated as duplicate."
+    ],
+    "AL-AR04-201": [
+      "Four paths including A44/A45 require separate parent/subordinate and reference audit."
+    ],
+    "AL-AR04-218": [
+      "Only one member of 218 prefix group was header-inspected in this pass; no complete group declaration decision."
+    ],
+    "AL-AR04-219_to_223_and_230": [
+      "Filename-prefix groups remain uninspected or partially inspected; not promoted into this verified manifest."
+    ]
+  },
+  "limitations": [
+    "This is not a complete repository-wide registry.",
+    "Incoming references have not been indexed; outgoing references are only partially captured from selected headers.",
+    "The source_blob_sha records the exact fetched Git blob version, not a commit SHA.",
+    "No paths or identifiers were renamed, deleted, aliased, or migrated.",
+    "No CI or automated validator was run."
+  ],
+  "next_required_operations": [
+    "Extract full document metadata and dependency declarations for every member of all 20 prefix groups.",
+    "Build repository-wide incoming and outgoing reference index across Markdown, JSON, YAML, source, tests, workflows, and generated catalogues.",
+    "Classify each document by functional owner and input/output contract.",
+    "Resolve semantic ownership and allocate new canonical identifiers only after reference-impact analysis.",
+    "Implement and test deterministic registry validator before migration."
+  ]
+}
