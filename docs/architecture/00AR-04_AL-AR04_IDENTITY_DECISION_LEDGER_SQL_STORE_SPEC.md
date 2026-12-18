@@ -1,9 +1,9 @@
 # Identity Decision Ledger SQL Store — Persistence and Concurrency Specification
 
 **Identifier:** AL-AR04-IDV-LED-SQL-001  
-**Version:** 1.0.0  
+**Версия:** 1.0.0  
 **Date:** 2026-12-18  
-**Status:** SPECIFICATION — implementation and database-backed CI tests are not yet present.  
+**Статус:** SPECIFICATION — implementation and database-backed CI tests are not yet present.  
 **Parent contract:** `00AR-04_AL-AR04_IDENTITY_DECISION_LEDGER_CONTRACT.md`  
 **Runtime target:** PHP 8.1+ with PDO; SQLite and MySQL/MariaDB dialects.  
 **Normative rule:** `ITHINK_NO_SIMPLIFICATION = TRUE`.
