@@ -323,6 +323,84 @@ checkLifecycle('transition report preserves source event order and exact prior s
     && ($firstReplay['keys']['key-a']['operational_transitions'][2]['prior_state'] ?? null) === 'ACTIVE'
     && ($firstReplay['keys']['key-a']['operational_transitions'][3]['prior_state'] ?? null) === 'SUSPENDED');
 
+$stateBeforeRegistration = $replay->stateAt(
+    $stableChain['snapshots'], $stableChain['anchors'], 'key-a',
+    '2026-12-18T17:59:00Z', 0
+);
+checkLifecycle('historical query reconstructs UNREGISTERED before registration',
+    ($stateBeforeRegistration['operational_state'] ?? null) === 'UNREGISTERED'
+    && ($stateBeforeRegistration['selected_snapshot_sequence'] ?? null) === 0);
+
+$stateRegistered = $replay->stateAt(
+    $stableChain['snapshots'], $stableChain['anchors'], 'key-a',
+    '2026-12-18T18:00:30Z', 0
+);
+checkLifecycle('historical query reconstructs REGISTERED before activation',
+    ($stateRegistered['operational_state'] ?? null) === 'REGISTERED'
+    && ($stateRegistered['operational_source_event_ids'][0] ?? null) === 'a-register');
+
+$stateActive = $replay->stateAt(
+    $stableChain['snapshots'], $stableChain['anchors'], 'key-a',
+    '2026-12-18T18:01:30Z', 0
+);
+checkLifecycle('historical query reconstructs ACTIVE after activation',
+    ($stateActive['operational_state'] ?? null) === 'ACTIVE'
+    && ($stateActive['operational_source_event_ids'][0] ?? null) === 'a-activate');
+
+$stateSuspended = $replay->stateAt(
+    $stableChain['snapshots'], $stableChain['anchors'], 'key-a',
+    '2026-12-18T18:02:30Z', 0
+);
+checkLifecycle('historical query reconstructs SUSPENDED within its half-open interval',
+    ($stateSuspended['operational_state'] ?? null) === 'SUSPENDED'
+    && ($stateSuspended['operational_interval']['end_effective_at'] ?? null) === '2026-12-18T18:03:00Z');
+
+$stateReactivated = $replay->stateAt(
+    $stableChain['snapshots'], $stableChain['anchors'], 'key-a',
+    '2026-12-18T18:03:00Z', 0
+);
+checkLifecycle('historical query uses half-open interval boundary for reactivation',
+    ($stateReactivated['operational_state'] ?? null) === 'ACTIVE'
+    && ($stateReactivated['operational_source_event_ids'][0] ?? null) === 'a-reactivate');
+
+$stateOffset = $replay->stateAt(
+    $stableChain['snapshots'], $stableChain['anchors'], 'key-a',
+    '2026-12-18T19:03:00+01:00', 0
+);
+checkLifecycle('historical query compares timezone offsets as the same instant',
+    ($stateOffset['operational_state'] ?? null) === 'ACTIVE');
+
+$invalidHistoricalTime = $replay->stateAt(
+    $stableChain['snapshots'], $stableChain['anchors'], 'key-a',
+    '2026-02-30T12:00:00Z', 0
+);
+checkLifecycle('historical query rejects impossible calendar dates',
+    ($invalidHistoricalTime['diagnostics'][0]['diagnostic_code'] ?? null) === 'IDV-LC-017');
+
+$unknownHistoricalSequence = $replay->stateAt(
+    $stableChain['snapshots'], $stableChain['anchors'], 'key-a',
+    '2026-12-18T18:02:00Z', 999
+);
+checkLifecycle('historical query rejects a sequence absent from authenticated chain',
+    ($unknownHistoricalSequence['diagnostics'][0]['diagnostic_code'] ?? null) === 'IDV-LC-020');
+
+$unknownHistoricalKey = $replay->stateAt(
+    $stableChain['snapshots'], $stableChain['anchors'], 'unknown-key',
+    '2026-12-18T18:02:00Z', 0
+);
+checkLifecycle('historical query rejects key absent from selected snapshot',
+    ($unknownHistoricalKey['diagnostics'][0]['diagnostic_code'] ?? null) === 'IDV-LC-002');
+
+$compromiseChain = lifecycleChain([$keyA], [$registerA, $activateA, $knownCompromise], $codec);
+$knownCompromiseAt = $replay->stateAt(
+    $compromiseChain['snapshots'], $compromiseChain['anchors'], 'key-a',
+    '2026-12-18T18:03:30Z', 0
+);
+checkLifecycle('historical query applies a known compromise boundary without trusting publisher time',
+    ($knownCompromiseAt['compromise_assessment'] ?? null) === 'COMPROMISE_APPLIES_FROM_KNOWN_BOUNDARY'
+    && ($knownCompromiseAt['claimed_time_is_trusted'] ?? true) === false
+    && ($knownCompromiseAt['known_compromise_declaration_event_ids'][0] ?? null) === 'a-compromise-known');
+
 $unsupportedPolicy = $replay->replay([], [], '2.0.0');
 checkLifecycle('unsupported lifecycle policy version rejected',
     ($unsupportedPolicy['diagnostics'][0]['diagnostic_code'] ?? null) === 'IDV-LC-018');
