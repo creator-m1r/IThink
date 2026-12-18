@@ -1,8 +1,8 @@
 # IThink Document Identity Extraction Contract
 
 **Contract ID:** AL-AR04-IDV-DOC-001  
-**Version:** 1.0.0  
-**Status:** IMPLEMENTED IN PART — PHP extractor and focused tests added; current CI run must be checked before declaring the suite green.  
+**Версия:** 1.0.0  
+**Статус:** IMPLEMENTED IN PART — PHP extractor and focused tests added; current CI run must be checked before declaring the suite green.  
 **Related specification:** `00AR-04_AL-AR04_REFERENCE_PARSER_AND_IDENTITY_VALIDATOR_SPEC.md`  
 **Implementation:** `AGI_php/src/Identity/DocumentIdentityExtractor.php`
 
