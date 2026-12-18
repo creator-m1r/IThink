@@ -141,7 +141,8 @@ try {
     );
     $pdoA->exec('ROLLBACK');
     checkSqlStore('second SQLite connection receives bounded lock rejection',
-        $contended['status'] === 'IDENTITY_SQL_OPERATION_REJECTED');
+        $contended['status'] === 'IDENTITY_SQL_OPERATION_REJECTED'
+        && ($contended['diagnostics'][0]['diagnostic_code'] ?? null) === 'IDV-SQL-018');
     $afterContention = $storeA->loadLedger('identity-review-main');
     checkSqlStore('lock contention leaves ledger unchanged and valid',
         ($afterContention['record_count'] ?? null) === 2
