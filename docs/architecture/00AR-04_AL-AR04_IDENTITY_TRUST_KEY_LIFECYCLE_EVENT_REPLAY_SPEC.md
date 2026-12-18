@@ -464,6 +464,8 @@ The parent feature MUST remain PARTIALLY IMPLEMENTED until LC-05 workflow verifi
 
 Specification:
 `00AR-04_AL-AR04_IDENTITY_TRUST_LIFECYCLE_REPORT_CANONICALIZATION_AND_PROVENANCE_SPEC.md`.
+Implementation contract:
+`00AR-04_AL-AR04_IDENTITY_TRUST_LIFECYCLE_REPORT_CANONICALIZER_CONTRACT.md`.
 
 Implementation:
 - `AGI_php/src/Identity/IdentityTrustLifecycleReportCanonicalizer.php`;
