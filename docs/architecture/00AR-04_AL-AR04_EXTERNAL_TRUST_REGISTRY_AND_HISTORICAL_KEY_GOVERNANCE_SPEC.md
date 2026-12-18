@@ -3,7 +3,7 @@
 **Идентификатор:** AL-AR04-IDV-TRUST-001  
 **Версия:** 1.0.0  
 **Дата:** 2026-12-18  
-**Статус:** PARTIALLY IMPLEMENTED — TR-01 SNAPSHOT CODEC, TR-02 ROOT SIGNATURE VERIFICATION, TR-03 SNAPSHOT CHAIN VALIDATION; TR-04 LIFECYCLE REPLAY IMPLEMENTATION IN PROGRESS; TR-05/06 NOT IMPLEMENTED  
+**Статус:** PARTIALLY IMPLEMENTED — TR-01–TR-03 VERIFIED; TR-04 LC-01–LC-05 IMPLEMENTED; LC-06 CANONICAL REPORT DIGEST ADDED; LATEST EXTENDED CI PENDING  
 **Область:** Identity checkpoint signatures, trust anchors, public-key lifecycle, historical validation  
 **Нормативное правило:** `ITHINK_NO_SIMPLIFICATION = TRUE`
 
@@ -648,3 +648,22 @@ An initial executable reducer has been added:
 The implementation is currently under test. It composes TR-03 chain verification before replay; distinguishes operational key state from compromise evidence; validates registration, activation, suspension, reactivation, revocation, expiry, replacement, compromise declaration, and compromise clearance; checks recorded-time order and operational effective-time order; and returns per-key transition histories.
 
 The reducer MUST remain marked implementation-in-progress until the new test suite and complete workflow pass. The TR-04 specification includes further required validation coverage and historical query behavior; untested or not-yet-implemented requirements must not be described as complete.
+
+
+## 22. TR-04 LC-05 historical state query
+
+Specification:
+`00AR-04_AL-AR04_IDENTITY_TRUST_KEY_HISTORICAL_STATE_QUERY_SPEC.md`.
+
+The lifecycle reducer now projects half-open operational intervals and exposes `stateAt()`. The query authenticates the complete supplied chain, selects an exact snapshot sequence, replays that prefix, and reconstructs operational state at a publisher-claimed effective instant. It separately reports compromise declarations known by the selected sequence and their applicability at the claimed instant.
+
+The base LC-05 implementation passed the complete workflow on commit `c53787560161dfbaa6157c826d7578dcc9749a97`. Later provenance-field extensions passed the lifecycle PHP test stage; the latest complete workflow is still pending.
+
+## 23. TR-04 LC-06 canonical report integrity
+
+Specification:
+`00AR-04_AL-AR04_IDENTITY_TRUST_LIFECYCLE_REPORT_CANONICALIZATION_AND_PROVENANCE_SPEC.md`.
+
+Added `IdentityTrustLifecycleReportCanonicalizer`, its executable tests, and CI integration. It computes and verifies canonical SHA-256 digests for accepted replay and historical-query reports. It does not sign, timestamp, authenticate report authors, or retain reports independently. The initial dedicated test stage passed; expanded tamper/provenance tests and the latest complete workflow remain pending.
+
+TR-04 remains PARTIALLY IMPLEMENTED. External retention, signature/authenticity, trusted timestamp, evidence-document authentication, and final historical checkpoint-signature decision logic remain outside the implemented boundary.
