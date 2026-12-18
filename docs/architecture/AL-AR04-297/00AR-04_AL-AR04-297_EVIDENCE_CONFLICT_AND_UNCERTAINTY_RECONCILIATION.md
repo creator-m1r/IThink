@@ -1306,7 +1306,7 @@ AL297 различает как минимум:
 2. Jarnac, L., Chabot, Y., Couceiro, M. (2025). Uncertainty Management in the Construction of Knowledge Graphs: A Survey. Transactions on Graph Data and Knowledge, 3(1), 3:1–3:48. DOI: https://doi.org/10.4230/TGDK.3.1.3.
 3. Bokulich, A., Parker, W. S. (2025). Understanding data uncertainty. Studies in History and Philosophy of Science. DOI: https://doi.org/10.1016/j.shpsa.2025.06.003.
 4. Pilditch, T. D., Hahn, U., Lagnado, D. (2025). The problem of dependency. Synthese 205, 143. DOI: https://doi.org/10.1007/s11229-025-04969-w.
-5. Bridging the Scientific Knowledge Gap and Reproducibility: A Survey of Provenance, Assertion and Evidence Ontologies (2025). DOI: https://doi.org/10.1093/database/baaf045.
+5. Bridging the Scientific Knowledge Gap and Reproducibility: A Survey of Provenance, Assertion and Evidence Ontologies (2025). DOI: https://doi.org/10.1145/3701716.3715483.
 6. Blanco Sequeiros, S. (2026). Explaining evidential discordance. Synthese 208, 151. DOI: https://doi.org/10.1007/s11229-026-05761-0.
 7. Stanford Encyclopedia of Philosophy. Paraconsistent Logic. https://plato.stanford.edu/entries/logic-paraconsistent/.
 8. Belnap, N. D. (1977). A useful four-valued logic. In Modern Uses of Multiple-Valued Logic, 8–37.
