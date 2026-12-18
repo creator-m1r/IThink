@@ -478,7 +478,8 @@ $knownButNotYetEffective = $replay->stateAt(
 );
 checkLifecycle('compromise declaration may be known in registry before its claimed effective time',
     ($knownButNotYetEffective['known_compromise_declaration_event_ids'][0] ?? null) === 'a-compromise-known'
-    && ($knownButNotYetEffective['unresolved_compromise_event_id_at_claimed_time'] ?? 'unexpected') === null
+    && array_key_exists('unresolved_compromise_event_id_at_claimed_time', $knownButNotYetEffective)
+    && $knownButNotYetEffective['unresolved_compromise_event_id_at_claimed_time'] === null
     && ($knownButNotYetEffective['compromise_assessment'] ?? null) === 'NO_KNOWN_COMPROMISE_AT_CLAIMED_TIME');
 
 $unknownCompromiseChain = lifecycleChain([$keyA], [$registerA, $activateA, $unknownCompromise], $codec);
