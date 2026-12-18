@@ -222,3 +222,15 @@ Added:
 - CI step `Run identity trust lifecycle retention package and receipt tests`.
 
 The receipt success status establishes signature validity under caller-supplied provider trust and exact package bindings only. It explicitly does not establish trusted time, actual retention enforcement, or future object retrieval. No network adapter or storage backend is implemented. Dedicated and full-workflow verification are pending.
+
+
+## 11. LC-07 read-back content verification
+
+Added `IdentityTrustLifecycleRetentionReadBackVerifier` to compare an already retrieved package with the exact package bound by a verified provider receipt. It validates both package objects, verifies the receipt, and compares canonical SHA-256 digests.
+
+The component does not perform network retrieval or authenticate the transport. It reports content equality at the time of verification only; future availability, trusted retrieval time, retention enforcement and legal compliance remain unverified.
+
+Implementation:
+`AGI_php/src/Identity/IdentityTrustLifecycleRetentionReadBackVerifier.php`.
+
+Dedicated tests were expanded to 24 assertions/cases. The latest full workflow remains pending.
