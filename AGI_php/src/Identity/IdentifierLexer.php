@@ -73,6 +73,19 @@ final class IdentifierLexer
             $contextStart = max(0, $byteStart - intdiv($contextLimit, 2));
             $contextLength = min(strlen($source) - $contextStart, $contextLimit);
             $context = substr($source, $contextStart, $contextLength);
+            // The source is valid UTF-8, but arbitrary byte slicing can split a
+            // multibyte character at either edge. Trim only edge bytes until
+            // the excerpt is valid UTF-8; never alter the source occurrence.
+            $contextTruncated = false;
+            while ($context !== '' && preg_match('//u', $context) !== 1) {
+                if ($contextStart < $byteStart) {
+                    $context = substr($context, 1);
+                    $contextStart++;
+                } else {
+                    $context = substr($context, 0, -1);
+                }
+                $contextTruncated = true;
+            }
             $contextHash = hash('sha256', $context);
 
             $identityParts = [
@@ -103,6 +116,7 @@ final class IdentifierLexer
                 'grammar_version' => self::GRAMMAR_VERSION,
                 'context_excerpt' => $context,
                 'context_excerpt_sha256' => $contextHash,
+                'context_excerpt_truncated' => $contextTruncated,
             ];
         }
 
