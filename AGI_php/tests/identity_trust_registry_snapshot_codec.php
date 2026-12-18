@@ -62,7 +62,7 @@ $sealed = $codec->sealPayload($base);
 checkTrustCodec('valid genesis payload seals', $sealed['status'] === 'IDENTITY_TRUST_REGISTRY_PAYLOAD_VALID');
 $payload = $sealed['payload'] ?? [];
 checkTrustCodec('payload digest verifies', $codec->validatePayload($payload)['payload_digest_verified'] ?? false);
-checkTrustCodec('genesis sequence requires null predecessor', ($payload['previous_snapshot_sha256'] ?? 'not-null') === null);
+checkTrustCodec('genesis sequence requires null predecessor', array_key_exists('previous_snapshot_sha256', $payload) && $payload['previous_snapshot_sha256'] === null);
 
 $reordered = $base;
 $reordered = [
