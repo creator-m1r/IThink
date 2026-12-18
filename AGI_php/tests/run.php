@@ -180,6 +180,23 @@ use IThink\AgiPhp\Constraint;
 use IThink\AgiPhp\ObservationModel;
 use IThink\AgiPhp\CounterfactualScenario;
 use IThink\AgiPhp\CausalWorldModel;
+use IThink\AgiPhp\SpatialEntity;
+use IThink\AgiPhp\SpatialKind;
+use IThink\AgiPhp\GeometryType;
+use IThink\AgiPhp\TopologyRelationType;
+use IThink\AgiPhp\CoordinateFrame;
+use IThink\AgiPhp\Transform;
+use IThink\AgiPhp\TemporalInstant;
+use IThink\AgiPhp\TemporalInterval;
+use IThink\AgiPhp\TemporalRelationType;
+use IThink\AgiPhp\ClockModel;
+use IThink\AgiPhp\Pose;
+use IThink\AgiPhp\KinematicState;
+use IThink\AgiPhp\Trajectory;
+use IThink\AgiPhp\SpatialInteraction;
+use IThink\AgiPhp\SpatialMeasurement;
+use IThink\AgiPhp\SpatialMap;
+use IThink\AgiPhp\SpatialWorldModelEngine;
 
 $pass = 0;
 $fail = 0;
@@ -958,4 +975,47 @@ $cwm->registerForecast($forecast1);
 $cwmEngine = new CausalWorldModel();
 check('AL-136 CausalWorldModel instantiated', true, 'cwm_engine_created');
 echo "\n=== Results: $pass passed, $fail failed ===\n";
+
+// 30. AL-137 Spatiotemporal World Model
+echo "\n[AL-137 Spatiotemporal World Model]\n";
+
+$swme = new SpatialWorldModelEngine();
+check('AL-137 SpatialWorldModelEngine instantiated', true, 'swme_instantiated');
+
+$se = new SpatialEntity('se-1', '1.0', 'ent-1', SpatialKind::SOLID, 'geom-1', 'topo-1', 'device', 'frame-world', ['x','y','z'], '2026-01-01/2026-12-31', 'prov-1', 0.9, 'ACTIVE');
+check('AL-137 SpatialEntity created', true, 'se_created');
+
+$cf = new CoordinateFrame('frame-1', '1.0', 'frame-world', 'machine', 'right', 'xyz', 'origin-1', 'metric', '3D', '2026-01-01/2026-12-31', 'calib-1', 'high', 'prov-1');
+check('AL-137 CoordinateFrame created', true, 'cf_created');
+
+$tf = new Transform('frame-world', 'frame-1', 'rigid', 'quaternion', [1.0,2.0,3.0], 1.0, '2026-01-01T00:00:00Z', 'cov-1', 'calib-v1', 'lineage-1');
+check('AL-137 Transform created', true, 'tf_created');
+
+$ti = new TemporalInstant('clock-1', '2026-01-01T00:00:00Z', 'TAI', 'epoch-1', '0.001', '0.01', 'prov-1');
+check('AL-137 TemporalInstant created', true, 'ti_created');
+
+$tint = new TemporalInterval('2026-01-01T00:00:00Z', '2026-01-01T01:00:00Z', 'closed', 'clock-1', '0.01', '3600', 'valid');
+check('AL-137 TemporalInterval created', true, 'tint_created');
+
+$cm = new ClockModel('clock-1', '0.001', '0.0001', 'NTP', '0.01', '2026-01-01T00:00:00Z', '2026-12-31', 'OK');
+check('AL-137 ClockModel created', true, 'cm_created');
+
+$pose = new Pose('ent-1', 'frame-world', [1.0,2.0,3.0], 'quat-1', 1.0, '2026-01-01T00:00:00Z', 'high', 'geom-1', 'prov-1');
+check('AL-137 Pose created', true, 'pose_created');
+
+$ks = new KinematicState($pose, [0.1,0.2,0.3], [0.01,0.02,0.03], [0.0,0.0,0.0], [0.0,0.0,0.0], 'frame-world', '2026-01-01T00:00:00Z', 'cov-1', 'kalman');
+check('AL-137 KinematicState created', true, 'ks_created');
+
+$traj = new Trajectory('traj-1', '1.0', 'ent-1', ['pose-1','pose-2'], ['time-1','time-2'], 'linear', 'none', 'frame-world', ['env-1','env-2'], ['const-1','const-2'], ['observed','observed'], 'prov-1');
+check('AL-137 Trajectory created', true, 'traj_created');
+
+$si = new SpatialInteraction(['ent-1','ent-2'], 'contact', ['geom-1','geom-2'], '2026-01-01T00:00:00Z/2026-01-01T00:00:01Z', ['rel-1','rel-2'], 'force-1', 'rigid', 'evidence-1', 'high', 'prov-1');
+check('AL-137 SpatialInteraction created', true, 'si_created');
+
+$sm = new SpatialMeasurement('sensor-1', 'frame-cam', '2026-01-01T00:00:00Z', 'calib-1', 'obs-1', 'depth', '0.01', 'gaussian', 'none', 0.95, 'lineage-1');
+check('AL-137 SpatialMeasurement created', true, 'sm_created');
+
+$smap = new SpatialMap('map-1', '1.0', ['metric' => 'grid', 'topo' => 'graph'], 'frame-world', '2026-01-01/2026-12-31', 'prov-1');
+check('AL-137 SpatialMap created', true, 'smap_created');
+
 exit($fail === 0 ? 0 : 1);
