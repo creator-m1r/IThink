@@ -47,11 +47,12 @@ final class IdentityTrustLifecycleReportCanonicalizer
 
         $kind = $this->classify($report);
         if ($kind === null) {
-            return $this->failure('IDV-LR-002', 'Only structurally complete, authenticated lifecycle replay or historical state-query reports can be sealed.');
+            return $this->failure('IDV-LR-002', 'Only structurally complete lifecycle replay or historical state-query reports carrying the required producer-declared provenance fields can be sealed; source chain and replay semantics are not revalidated here.');
         }
 
         foreach ([
             'report_authenticity_verified' => false,
+            'source_chain_reverified' => false,
             'trusted_timestamp_verified' => false,
             'independent_retention_verified' => false,
         ] as $field => $requiredValue) {
@@ -65,6 +66,7 @@ final class IdentityTrustLifecycleReportCanonicalizer
         $payload['report_kind'] = $kind;
         $payload['report_signature_status'] = 'NOT_SIGNED';
         $payload['report_authenticity_verified'] = false;
+        $payload['source_chain_reverified'] = false;
         $payload['trusted_timestamp_verified'] = false;
         $payload['independent_retention_verified'] = false;
 
@@ -113,6 +115,7 @@ final class IdentityTrustLifecycleReportCanonicalizer
 
         if (($sealedReport['report_signature_status'] ?? null) !== 'NOT_SIGNED'
             || ($sealedReport['report_authenticity_verified'] ?? null) !== false
+            || ($sealedReport['source_chain_reverified'] ?? null) !== false
             || ($sealedReport['trusted_timestamp_verified'] ?? null) !== false
             || ($sealedReport['independent_retention_verified'] ?? null) !== false) {
             return $this->failure('IDV-LR-002', 'Sealed report must preserve explicit unsigned, unauthenticated, untrusted-time, and non-retained status markers.');
@@ -142,6 +145,7 @@ final class IdentityTrustLifecycleReportCanonicalizer
             'digest_algorithm' => 'SHA-256',
             'canonical_payload_integrity_verified' => true,
             'report_authenticity_verified' => false,
+            'source_chain_reverified' => false,
             'trusted_timestamp_verified' => false,
             'independent_retention_verified' => false,
             'input_mutated' => false,
