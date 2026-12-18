@@ -195,6 +195,26 @@ $incomplete = $canonicalizer->seal(['status' => 'IDENTITY_TRUST_LIFECYCLE_REPLAY
 checkLifecycleReport('incomplete replay report cannot be sealed',
     ($incomplete['diagnostics'][0]['diagnostic_code'] ?? null) === 'IDV-LR-002');
 
+$forgedPositiveClaims = $sealedReplay['sealed_report'];
+$forgedPositiveClaims['report_authenticity_verified'] = true;
+unset($forgedPositiveClaims['report_sha256']);
+$forgedPositiveClaims['report_sha256'] = hash('sha256', $codec->canonicalJson($forgedPositiveClaims));
+$forgedPositiveClaimsResult = $canonicalizer->verify($forgedPositiveClaims);
+checkLifecycleReport('positive authenticity claim rejected even with a recomputed payload digest',
+    ($forgedPositiveClaimsResult['diagnostics'][0]['diagnostic_code'] ?? null) === 'IDV-LR-002');
+
+$inputWithFalseTrustClaim = $replayReport;
+$inputWithFalseTrustClaim['report_authenticity_verified'] = true;
+$inputWithFalseTrustClaimResult = $canonicalizer->seal($inputWithFalseTrustClaim);
+checkLifecycleReport('sealing refuses input that already claims report authenticity',
+    ($inputWithFalseTrustClaimResult['diagnostics'][0]['diagnostic_code'] ?? null) === 'IDV-LR-002');
+
+checkLifecycleReport('sealed payload carries explicit non-authenticity and non-retention markers',
+    ($sealedReplay['sealed_report']['report_signature_status'] ?? null) === 'NOT_SIGNED'
+    && ($sealedReplay['sealed_report']['report_authenticity_verified'] ?? true) === false
+    && ($sealedReplay['sealed_report']['trusted_timestamp_verified'] ?? true) === false
+    && ($sealedReplay['sealed_report']['independent_retention_verified'] ?? true) === false);
+
 $alreadySealed = $canonicalizer->seal($sealedReplay['sealed_report']);
 checkLifecycleReport('already sealed report cannot be sealed a second time',
     ($alreadySealed['diagnostics'][0]['diagnostic_code'] ?? null) === 'IDV-LR-001');
