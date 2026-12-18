@@ -50,9 +50,23 @@ final class IdentityTrustLifecycleReportCanonicalizer
             return $this->failure('IDV-LR-002', 'Only structurally complete, authenticated lifecycle replay or historical state-query reports can be sealed.');
         }
 
+        foreach ([
+            'report_authenticity_verified' => false,
+            'trusted_timestamp_verified' => false,
+            'independent_retention_verified' => false,
+        ] as $field => $requiredValue) {
+            if (array_key_exists($field, $report) && $report[$field] !== $requiredValue) {
+                return $this->failure('IDV-LR-002', 'Input report contains a prohibited positive trust claim: ' . $field);
+            }
+        }
+
         $payload = $report;
         $payload['report_format_version'] = self::FORMAT_VERSION;
         $payload['report_kind'] = $kind;
+        $payload['report_signature_status'] = 'NOT_SIGNED';
+        $payload['report_authenticity_verified'] = false;
+        $payload['trusted_timestamp_verified'] = false;
+        $payload['independent_retention_verified'] = false;
 
         try {
             $digest = hash('sha256', $this->codec->canonicalJson($payload));
@@ -95,6 +109,13 @@ final class IdentityTrustLifecycleReportCanonicalizer
             || !is_string($digest)
             || preg_match('/^[a-f0-9]{64}$/D', $digest) !== 1) {
             return $this->failure('IDV-LR-001', 'Sealed report envelope is malformed or uses an unsupported format version.');
+        }
+
+        if (($sealedReport['report_signature_status'] ?? null) !== 'NOT_SIGNED'
+            || ($sealedReport['report_authenticity_verified'] ?? null) !== false
+            || ($sealedReport['trusted_timestamp_verified'] ?? null) !== false
+            || ($sealedReport['independent_retention_verified'] ?? null) !== false) {
+            return $this->failure('IDV-LR-002', 'Sealed report must preserve explicit unsigned, unauthenticated, untrusted-time, and non-retained status markers.');
         }
 
         $kind = $this->classifySealed($sealedReport);
