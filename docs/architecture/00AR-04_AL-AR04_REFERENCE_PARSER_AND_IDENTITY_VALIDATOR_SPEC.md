@@ -1054,3 +1054,47 @@ The current evidence does **not** establish:
 12. Produce a migration impact report only after the incoming-reference index is complete.
 
 **Final normative rule:** until the implementation meets the acceptance criteria, this document is a specification, not evidence that a working parser or validator exists. No automatic migration is authorized. AL-AR04-238 remains blocked until its required identifiers, dependencies and interfaces are resolved without ambiguity.
+
+
+## 20. Implementation evidence ledger — 2026-12-18
+
+This section records the implementation state observed in the repository. It does not upgrade the entire specification to an implemented or validated system.
+
+### 20.1 Implemented PHP components
+
+| Component | Repository path | Current responsibility | Evidence boundary |
+|---|---|---|---|
+| Identifier lexer | `AGI_php/src/Identity/IdentifierLexer.php` | Deterministic lexical extraction of supported identifier tokens and source coordinates | Does not classify semantic reference meaning |
+| Document identity extractor | `AGI_php/src/Identity/DocumentIdentityExtractor.php` | Separates title/metadata declarations, body mentions and filename candidates | Does not choose canonical identity |
+| Identity candidate registry | `AGI_php/src/Identity/IdentityCandidateRegistry.php` | Groups exact raw declared tokens while preserving document-version collisions | Does not equate namespaces or infer supersession |
+| Identity review engine | `AGI_php/src/Identity/IdentityReviewEngine.php` | Produces deterministic review cases from candidate evidence | Does not decide cases or mutate source documents |
+
+### 20.2 Test entry points
+
+- `AGI_php/tests/identity_lexer.php`
+- `AGI_php/tests/document_identity_extractor.php`
+- `AGI_php/tests/identity_candidate_registry.php`
+- `AGI_php/tests/identity_review_engine.php`
+
+The four focused test commands are registered as separate steps in `.github/workflows/validate.yml`. The observed run `50357234276` reported success for the main deterministic PHP suite and all four identity-focused test steps. The documentation validator and later C++ steps were still pending when this ledger was recorded; therefore this is not a claim that the complete workflow passed.
+
+### 20.3 Not yet implemented or proven
+
+The following parts of the normative pipeline remain open:
+
+1. Full Markdown/source-format parser with fenced-code, inline-code, escaped-token and link-context classification.
+2. Repository-wide declaration and reference occurrence inventory.
+3. Semantic classification of every occurrence into declaration, header relation, contract reference, procedural reference, explanatory mention, or unclassified occurrence.
+4. Incoming-reference index and reverse dependency graph.
+5. Canonical identity decision ledger with append-only review history.
+6. Persistent SQL schema and transactional repository snapshot ingestion.
+7. Migration proposal generator with complete pre/post reference impact analysis.
+8. CI acceptance of the entire repository after all existing documentation errors are resolved.
+9. Independent review of every unresolved collision and namespace candidate.
+
+### 20.4 Safety gate
+
+The current PHP modules provide evidence extraction and review-case generation only. They do not authorize any identifier rename, file move, alias declaration, supersession decision, or source rewrite.
+
+AL-AR04-238 remains blocked until the identity and reference evidence is complete, the unresolved cases have reviewed dispositions, and migration impact can be reproduced from pinned source blob SHAs.
+
