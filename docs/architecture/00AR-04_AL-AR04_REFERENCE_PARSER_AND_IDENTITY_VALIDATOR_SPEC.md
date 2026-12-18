@@ -1116,3 +1116,19 @@ A later inspection of workflow run `50357234276` showed successful conclusions f
 - C++ integration fixture.
 
 At the time of this follow-up observation, the job had not yet reported a terminal overall conclusion because the machine-readable report upload and post-job steps were still pending. Therefore the evidence supports successful completion of the listed steps, not a claim that the complete workflow run had already finalized successfully.
+
+
+## 20.6 Human decision ledger and end-to-end governance fixture
+
+The identity pipeline now includes an append-only decision ledger:
+
+- `AGI_php/src/Identity/IdentityDecisionLedger.php`;
+- `AGI_php/tests/identity_decision_ledger.php`;
+- `AGI_php/tests/identity_governance_pipeline.php`;
+- `docs/architecture/00AR-04_AL-AR04_IDENTITY_DECISION_LEDGER_CONTRACT.md`.
+
+The decision ledger validates its input chain before appending, pins each decision to a deterministic digest of the review-case evidence, retains repository source paths and blob SHA-256 values, requires a reviewer identity and rationale, and uses explicit per-case supersession links for later decisions.
+
+The focused decision-ledger test step and end-to-end governance test step were observed as successful in workflow run `50358101538`. At the time this note was written, the documentation validator and subsequent C++ build/integration steps in that run had not yet reported terminal conclusions. This observation is deliberately scoped to the two successful test steps and is not a claim that the full workflow passed.
+
+The in-memory ledger is not yet a persistent SQL implementation. Transactional append, compare-and-swap on the ledger head, concurrent writer arbitration, reviewer authentication, signed records and immutable replicated storage remain unimplemented.
