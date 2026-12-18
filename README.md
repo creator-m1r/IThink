@@ -812,3 +812,11 @@ IThink — не утверждение, что мозг работает как 
 - 167 018 символов; 51 процедура AL316.01–AL316.51; 55 инвариантов INV316-01–INV316-55; 52 проектных тестовых сценария T316-01–T316-52; 120 проектных типов данных в 6 семействах.
 - Разделены FEASIBLE, BEST_KNOWN, LOCALLY_OPTIMAL, GLOBALLY_OPTIMAL, PARETO_NONDOMINATED, PARETO_OPTIMAL, INFEASIBLE, UNBOUNDED, PARTIAL и RESOURCE_EXHAUSTED. Формализованы branch-and-bound, bounds/gap, Pareto archive, robust/scenario optimization, checkpoint/resume, solver portfolios, benchmark integrity и CPU/RAM-aware scheduling.
 - Learned heuristics могут направлять поиск, но не обходят проверку feasibility, корректность bounds и proof requirements. CPU-first; L1. Реализация и выполнение тестов не заявляются.
+
+
+## AL-AR04-317 — Decision Theory, Utility, Risk and Preference Reasoning
+
+- Спецификация: `docs/architecture/AL-AR04-317/00AR-04_AL-AR04-317_DECISION_THEORY_UTILITY_RISK_AND_PREFERENCE_REASONING.md`.
+- 174 418 символов; 50 процедур AL317.01–AL317.50; 55 инвариантов INV317-01–INV317-55; 52 проектных тестовых сценария T317-01–T317-52; 125 проектных типов данных в 6 семействах.
+- Разделяет outcome, value, preference, utility, risk, uncertainty, normative constraints и recommendation. Описывает expected/non-expected utility, MCDA, outranking, lexicographic preferences, joint risks, tail risk, fairness, robust/adaptive decisions, value of information/computation, sensitivity, abstention и governance.
+- Рекомендация не является разрешением на действие; права, safety и hard constraints не компенсируются utility. L1; реализация и выполнение тестов не заявляются.
