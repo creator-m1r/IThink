@@ -2,9 +2,9 @@
 
 **Document family:** 00AR-04 / Architecture Governance  
 **Document type:** implementation contract and verification specification  
-**Version:** 1.0  
+**Версия:** 1.0  
 **Date:** 2026-12-18  
-**Status:** L1 — normative engineering specification; implementation and CI execution are not claimed.  
+**Статус:** L1 — normative engineering specification; implementation and CI execution are not claimed.  
 **Repository:** creator-m1r/IThink  
 **Primary language target:** PHP 8.x-compatible procedural implementation, with SQL persistence.  
 **Execution target:** deterministic CPU-only processing; no GPU, hosted model, probabilistic classifier or external network dependency required for the authoritative validation path.  
