@@ -1,9 +1,10 @@
 # IThink AL-AR04 Identifier Registry Audit — 2026-12-18
 
 **Repository:** creator-m1r/IThink  
+**Версия:** 1.0
 **Branch:** main  
 **Audit type:** read-only structural inventory plus targeted document-header verification  
-**Status:** audit report; no identifiers or source documents renamed  
+**Статус:** audit report; no identifiers or source documents renamed  
 **Normative rule:** `ITHINK_NO_SIMPLIFICATION = TRUE`
 
 ## 1. Executive result
