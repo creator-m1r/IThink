@@ -711,3 +711,16 @@ IThink — не утверждение, что мозг работает как 
 - Закреплены изоляция восстановления, ограничение автоматического repair, circuit breaker для repair loops, идемпотентность, контроль split-brain, поэтапный rollout, RTO/RPO и human approval для критичных изменений.
 - Научные и инженерные основания: NIST SP 1339, NIST SP 1800-11, SQLite WAL, PostgreSQL WAL/PITR, Adel et al. (2025), MAPE-K/autonomic computing. Ограничения переноса приведены в спецификации.
 - Статус L1: архитектурная спецификация; runtime, выполнение T306 и независимая валидация IThink не заявляются.
+
+
+## AL-AR04-307 — непрерывность системы, идентичность и сохранение состояния
+
+- Спецификация: `docs/architecture/AL-AR04-307/00AR-04_AL-AR04-307_SYSTEM_CONTINUITY_IDENTITY_AND_STATE_PERSISTENCE.md`.
+- 169,780 символов; 50 процедур AL307.01–AL307.50; 54 архитектурных инварианта INV307-01–INV307-54; 50 проектных тестовых сценариев T307-01–T307-50; 126 проектных типов данных в 6 семействах.
+- Разделены логическая идентичность системы, экземпляр исполнения, архитектурная линия, физический носитель, конфигурация, версии алгоритмов, состояние знаний и активные сессии.
+- Описаны append-only event streams, транзакционные границы, snapshots, deterministic replay, idempotency, причинный порядок, TaskLedger, CommitmentLedger, checkpoints и safe resume.
+- Формализованы schema/semantic migration, перенос между устройствами, CPU-first деградация, dependency manifests, provenance сборок, подписи, digest/Merkle proofs, реплики, offline branches, fencing epochs, split-brain prevention и reconciliation.
+- Введены компонентные статусы непрерывности: IDENTITY_LINKED, STATE_RECONSTRUCTED, STATE_VERIFIED, FUNCTIONALLY_RESUMABLE, TASKS_RESUMABLE, PARTIALLY_CONTINUOUS, READ_ONLY_CONTINUITY и UNVERIFIED.
+- Закреплено: восстановление файлов не доказывает семантическую целостность; replay не повторяет внешние эффекты; гипотезы не становятся фактами; непрерывность вычислительного состояния не является утверждением о субъективной непрерывности сознания; Конституция, ядро и security policy не изменяются автоматически.
+- Научные и инженерные основания: Microsoft/Azure Event Sourcing, AWS Prescriptive Guidance, PostgreSQL WAL/PITR, SQLite WAL, NIST SP 800-204D. Ограничения переноса включены в спецификацию.
+- Статус L1: архитектурная спецификация и проектные сценарии; реализация, выполнение T307 и независимая валидация IThink не заявляются.
