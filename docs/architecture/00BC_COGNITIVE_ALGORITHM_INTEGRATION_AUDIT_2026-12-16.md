@@ -314,3 +314,72 @@ Fixture считается пройденной только если:
 - Runtime map дополнен разделом 48; паспорт AL-129 — разделом 19.
 
 **Статус:** до завершения CI код и отчёт зафиксированы в репозитории, но успешное выполнение нового кода ещё не утверждается. Даже после успешного CI это будет только подтверждение конкретной синтетической fixture. Следующие отдельные задачи: модель структурированного шума, диагностика sensor/action/model faults, генерация новой гипотезы с falsification plan, EIG/EVSI и независимые физические данные.
+
+
+## 14. Дополнение 2026-12-16: EXP-129-HD-04 — критерии выбора следующего эксперимента
+
+После проверок неполного набора гипотез выполнена дополнительная синтетическая fixture для сравнения mean pairwise separation, Expected Information Gain (EIG) и Expected Value of Sample Information (EVSI). Созданы:
+- cpp/experiments/al129_information_design/main.cpp;
+- cpp/experiments/al129_information_design/CMakeLists.txt;
+- [56_AL129_EXPECTED_INFORMATION_GAIN_AND_EVSI_EXPERIMENTAL_DESIGN.md](../experiments/56_AL129_EXPECTED_INFORMATION_GAIN_AND_EVSI_EXPERIMENTAL_DESIGN.md).
+
+Локально: GCC C++20, строгие предупреждения включены, 8/8 проверок прошли. В тестовой постановке EIG и EVSI выбрали разные действия, поскольку EIG оптимизировал ожидаемое уменьшение энтропии, а EVSI — ожидаемую точность классификации при специально объявленной 0–1 полезности.
+
+Это закрывает только узкий синтетический этап сравнения критериев для конечного набора пяти гипотез и фиксированной Gaussian likelihood. Не закрыты empirical noise calibration, utility/cost model для реального решения, risk/safety constraints, независимая реализация, другой compiler/device profile, serialized full trace и физические измерения. Никакой уровень зрелости AL-129/AL-130 не повышается.
+
+
+## 15. Дополнение 2026-12-16: prior/noise sensitivity for experimental design
+
+Расширен C++20 target cpp/experiments/al129_information_design. Добавлен deterministic grid из пяти prior scenarios и четырёх sigma values, с раздельным сохранением EIG/EVSI scores для actions A/B. Полный протокол и таблица 20 вариантов: [57_AL129_PRIOR_AND_NOISE_SENSITIVITY_ANALYSIS.md](../experiments/57_AL129_PRIOR_AND_NOISE_SENSITIVITY_ANALYSIS.md).
+
+В фиксированной сетке EIG предпочёл action A в 12 случаях, EVSI_0-1 — в 8; критерии не совпали в 6 случаях. Добавлены два regression checks; исходные восемь сохранены. Результат показывает локальную чувствительность к перечисленным prior/noise assumptions, не доказывает непрерывную робастность и не является реализацией Robust EIG.
+
+Повторно проверены архитектурные границы: AL-032 — decision utility/risk; AL-039 — cost/NetVOI; AL-040 и AL-096 — active experiment and safety/authorization; AL-123 — robustness to model misspecification; AL-130 — structured discrepancy diagnosis. Новая fixture не изменяет полномочия этих владельцев и не включает cost/risk в непрозрачный scalar score.
+
+
+## 16. Дополнение 2026-12-16: affine REIG over KL ambiguity set
+
+После EXP-129-HD-05 добавлена реализация EXP-129-HD-06 в том же C++ target cpp/experiments/al129_information_design. Источник формализма — Go & Isaac (2022), PMLR 180, 728–737. Полный протокол: [58_AL129_ROBUST_EXPECTED_INFORMATION_GAIN_KL_AMBIGUITY_SET.md](../experiments/58_AL129_ROBUST_EXPECTED_INFORMATION_GAIN_KL_AMBIGUITY_SET.md).
+
+Реализовано:
+- conditional KL information terms Z_i(a);
+- проверка равенства reference EIG и суммы p_i Z_i;
+- KL ambiguity set around reference prior;
+- affine-relaxation REIG через экспоненциально наклонённый adversarial prior;
+- dual-temperature bisection;
+- нулевой радиус, interior active-KL regime и minimum-information boundary;
+- проверка нормировки q, абсолютной непрерывности q относительно p и фактического KL-радиуса.
+
+При sigma=0.5 m/s и epsilon=0.05 nats: affine REIG(A)=0.215491905; affine REIG(B)=0.141204417 nats. Это не exact true worst-case EIG и не uncertainty over likelihood. C++ executable содержит 18 внутренних проверок; исходные 10 EXP-129-HD-04/05 сохранены, добавлены 8 REIG checks.
+
+**История CI:** run #1050 прошёл configure/build, но C++ integration fixture выявила ошибку инициализации worst-case prior в epsilon=0 ветви. Ошибка исправлена индексным заполнением и assertion размера в следующем commit. Исправленный run #1051 завершился success на всех шагах, включая C++ integration fixture и upload report: https://github.com/creator-m1r/IThink/actions/runs/49821325830.
+
+Архитектурные границы сохранены: AL-123 владеет robustness to model misspecification; AL-032/039/040/096 — decision utility, cost, risk, active experiment selection and safety/authorization; AL-130 — structured discrepancy diagnosis. Новый REIG не заменяет их контракты.
+
+
+## 16. Дополнение 2026-12-16: audit AL-176 online statistical change-point detection
+
+Проведено повторное сопоставление AL-030/037/042/053/054/068/097/146 и AL-130/149/150/164/166. Provenance/dependency-aware evidence integration уже имеет владельцев в AL-030/097; calibration and drift monitoring описаны в AL-146; temporal semantics принадлежат AL-149/166; semantic event segmentation — AL-150; discrepancy diagnosis — AL-130. Повторный универсальный evidence-fusion или event-segmentation алгоритм не создавался.
+
+Выделен более узкий вычислительный пробел: отдельная online Bayesian recursion для posterior распределения run length и статистической смены режима в последовательном потоке. Создан AL-AR04-176:
+- спецификация: [00AR-04_AL-AR04-176_BAYESIAN_ONLINE_CHANGE_POINT_DETECTION_RUN_LENGTH_POSTERIOR_AND_REGIME_CHANGE_MONITORING.md](00AR-04_AL-AR04-176_BAYESIAN_ONLINE_CHANGE_POINT_DETECTION_RUN_LENGTH_POSTERIOR_AND_REGIME_CHANGE_MONITORING.md);
+- C++20 reference target: cpp/experiments/al176_online_changepoint;
+- эксперимент: [59_AL176_BAYESIAN_ONLINE_CHANGE_POINT_REFERENCE_EXPERIMENT.md](../experiments/59_AL176_BAYESIAN_ONLINE_CHANGE_POINT_REFERENCE_EXPERIMENT.md);
+- научный каталог: раздел 62 в docs/sources/01_KEY_SCIENTIFIC_SOURCES.md;
+- runtime map: раздел 95.
+
+Reference implementation использует univariate Gaussian known-variance mean-change model, Normal prior для segment mean, hazard и unpruned run-length support. Локальная строгая C++20-компиляция прошла без предупреждений; 10/10 встроенных проверок прошли. Она демонстрирует posterior update на детерминированном synthetic stream, но не заявляет false-alarm guarantee, robust heavy-tail behaviour, multivariate support, physical calibration или production integration.
+
+**Ключевые разделения:** statistical change point ≠ semantic event boundary ≠ causal mechanism change. Current-boundary posterior ≠ p-value и не гарантирует online FDR. Missing observation ≠ zero. Один outlier может вызвать candidate и требует отдельной confirmation/robustness logic. AL-176 передаёт типизированный candidate в существующие владельцы, не меняя их полномочий.
+
+Отдельно зафиксировано unresolved repository identity collision: найдены два самостоятельных файла с AL-AR04-113 в названии/заголовке и существенно разными размерами/структурой. Они не объединялись и не удалялись; требуется отдельная поэлементная трассировка и решение canonical identity.
+
+Никакой статус зрелости существующих алгоритмов не повышается.
+
+## 17. Результат удалённой проверки AL-176
+
+- Run #1060: https://github.com/creator-m1r/IThink/actions/runs/49824265113 — успешная документационная валидация, CMake configuration, C++ build, CTest 4/4 и upload validation report. В build присутствует al176_online_changepoint; CTest explicitly reports 4/4 Test #4: al176_online_changepoint ... Passed.
+- Run #1066: https://github.com/creator-m1r/IThink/actions/runs/49825022154 — успешная повторная structural validation, C++ configure/build/integration fixture и upload отчёта после обновления runtime map, source catalog и integration audit.
+- Встроенные проверки AL-176: 10/10 подтверждены локальным запуском executable. CTest запускает executable как одну из четырёх тестовых целей.
+- Результат не повышает AL-176 выше reference implementation; независимый cross-language review, randomized statistical campaign, false-alarm calibration, multivariate/robust likelihood и физическая проверка остаются открытыми задачами.
+

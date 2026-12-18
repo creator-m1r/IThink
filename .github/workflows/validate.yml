@@ -14,6 +14,42 @@ jobs:
         with:
           python-version: "3.12"
 
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          extensions: mbstring, pdo_sqlite
+          coverage: none
+
+      - name: Validate Composer autoload and lineage classes
+        run: |
+          composer validate --no-check-publish --working-dir=AGI_php
+          composer dump-autoload --working-dir=AGI_php --no-interaction
+          php -r "require 'AGI_php/vendor/autoload.php'; if (!enum_exists('IThink\\AgiPhp\\LineageNodeKind') || !enum_exists('IThink\\AgiPhp\\LineageEdgeType') || !class_exists('IThink\\AgiPhp\\Al030ProvenanceProjection') || !class_exists('IThink\\AgiPhp\\Al030EnvelopeProjectionNormalizer')) { exit(1); } echo 'Composer lineage autoload OK'.PHP_EOL;"
+
+      - name: Run AGI PHP deterministic test suite
+        run: php AGI_php/tests/run.php
+
+      - name: Run identifier lexer fixture suite
+        run: php AGI_php/tests/identity_lexer.php
+
+      - name: Run document identity extractor tests
+        run: php AGI_php/tests/document_identity_extractor.php
+
+      - name: Run identity candidate registry tests
+        run: php AGI_php/tests/identity_candidate_registry.php
+
+      - name: Run identity review engine tests
+        run: php AGI_php/tests/identity_review_engine.php
+
+      - name: Run identity decision ledger tests
+        run: php AGI_php/tests/identity_decision_ledger.php
+
+      - name: Run SQLite identity decision ledger persistence tests
+        run: php AGI_php/tests/identity_decision_ledger_sql_store.php
+
+      - name: Run identity governance pipeline tests
+        run: php AGI_php/tests/identity_governance_pipeline.php
+
       - name: Validate IThink documentation structure
         # Fails on hidden contradictions (E-codes). Disclosed debt (D-codes)
         # and template warnings (W-codes) are reported but do not fail the run.

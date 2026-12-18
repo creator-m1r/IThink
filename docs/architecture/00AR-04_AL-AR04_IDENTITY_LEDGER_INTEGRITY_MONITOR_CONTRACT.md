@@ -1,0 +1,163 @@
+# AL-AR04 — Identity Ledger Integrity Monitor Contract
+
+**Версия:** 1.0.0  
+**Статус:** IMPLEMENTED — INITIAL READ-ONLY SQLITE INCREMENT; CI VERIFICATION PENDING  
+**Компонент:** `IdentityLedgerIntegrityMonitor`  
+**Класс:** `IThink\\AgiPhp\\Identity\\IdentityLedgerIntegrityMonitor`
+
+## 1. Назначение и границы ответственности
+
+Identity Ledger Integrity Monitor (ILIM) is a read-only inspection component for persisted identity decision ledgers. It consumes the SQL store as the persistence authority and the domain ledger validator as the semantic authority. It does not create, revise, approve, reject, repair, truncate, renumber, or rewrite decisions.
+
+The monitor answers three separate questions:
+
+1. Can the SQL store reconstruct a ledger that passes the domain validator?
+2. Do the reconstructed count and head match a supplied checkpoint payload?
+3. Is the checkpoint payload internally intact according to its declared SHA-256 digest?
+
+These questions MUST NOT be conflated with reviewer authentication, checkpoint publisher authenticity, or proof that the database has never been maliciously rewritten.
+
+## 2. Threat model and assurance levels
+
+### 2.1 Local integrity inspection
+
+A successful local inspection establishes that the current SQL contents can be loaded by the store and that the reconstructed record chain passes domain validation. It detects ordinary corruption such as malformed JSON, altered record payloads, sequence gaps, metadata disagreement, broken record hashes, and invalid supersession structure.
+
+It does NOT establish that an administrator or attacker with full database write access has not replaced the entire history and recalculated every record hash.
+
+### 2.2 Checkpoint comparison
+
+A checkpoint comparison establishes that the current ledger count and head hash equal the values in the supplied checkpoint after the checkpoint payload passes its own digest check.
+
+The checkpoint MUST be retained outside the database failure domain. A checkpoint stored only in the same database is not independent evidence.
+
+### 2.3 Checkpoint authenticity
+
+Version 1 does not verify digital signatures, publisher identity, trusted timestamps, key ownership, key rotation, revocation, or a transparency log. A SHA-256 digest stored alongside the checkpoint detects accidental or partial payload modification but does not prevent an attacker from changing the payload and recomputing the digest.
+
+The report MUST keep `checkpoint_authenticity_verified = false`. It MUST NOT describe a digest-valid checkpoint as signed, authenticated, trusted, or independently witnessed.
+
+## 3. Public API
+
+### 3.1 inspect(ledgerId, checkpoint?)
+
+Inputs:
+- `ledgerId`: exact SQL ledger namespace;
+- `checkpoint`: optional checkpoint object in version 1 format.
+
+Outputs:
+- `IDENTITY_INTEGRITY_VERIFIED_LOCAL`: SQL load and domain-chain checks passed; no checkpoint was supplied;
+- `IDENTITY_INTEGRITY_VERIFIED_WITH_CHECKPOINT`: local checks passed and supplied checkpoint count/head matched;
+- `IDENTITY_INTEGRITY_FAILED`: storage reconstruction failed, checkpoint is malformed, checkpoint digest is invalid, or checkpoint values diverge.
+
+The report MUST include:
+- ledger identifier;
+- observed record count and head hash when load succeeded;
+- individual check outcomes;
+- structured diagnostics;
+- `repair_performed = false`;
+- `checkpoint_authenticity_verified = false`;
+- explicit limitations.
+
+If SQL loading fails, checkpoint comparison is not evaluated. The monitor MUST preserve the SQL store diagnostic and MUST NOT attempt a repair.
+
+### 3.2 createCheckpoint(loadedLedgerResult, capturedAt)
+
+Creates a deterministic checkpoint payload only from a successful SQL store load result. It rejects malformed source results, invalid head hashes, and timestamps without an explicit timezone.
+
+Checkpoint version 1 fields:
+- `checkpoint_format_version`: integer 1;
+- `ledger_id`: exact ledger namespace;
+- `record_count`: non-negative integer;
+- `head_hash`: lowercase SHA-256 hex;
+- `captured_at`: strict ISO-8601 timestamp with timezone;
+- `checkpoint_sha256`: SHA-256 of canonical JSON for all preceding fields.
+
+The method returns `signature_status = NOT_SIGNED` and `external_storage_required = true`. The caller is responsible for exporting the object into a separately controlled storage domain.
+
+## 4. Canonicalization
+
+Canonical JSON is UTF-8 JSON with:
+- recursively sorted associative object keys using bytewise string ordering;
+- list order preserved;
+- Unicode characters emitted without ASCII escaping;
+- slashes emitted without escaping;
+- no insignificant whitespace;
+- JSON encoding errors treated as failures.
+
+The digest is calculated over the checkpoint object before the `checkpoint_sha256` field is added. Validation removes that field, canonicalizes the remaining payload, recalculates SHA-256, and compares with `hash_equals`.
+
+The checkpoint digest is not a signature and is not a substitute for an authenticated envelope.
+
+## 5. Invariants
+
+- ILIM MUST be read-only.
+- ILIM MUST NOT mutate source documents or review cases.
+- ILIM MUST NOT make identity decisions.
+- ILIM MUST NOT silently repair malformed history.
+- A failed SQL load MUST never produce a verified status.
+- A checkpoint for another ledger MUST be rejected.
+- Unknown checkpoint format versions MUST be rejected.
+- A checkpoint with malformed fields MUST be rejected.
+- A checkpoint with a wrong digest MUST be rejected.
+- A digest-valid checkpoint with a different record count or head MUST be reported as a mismatch.
+- A local-only success MUST be labelled local; it MUST NOT imply external anchoring.
+- A checkpoint comparison success MUST NOT imply publisher authenticity.
+- All reports MUST explicitly state that no repair was performed.
+
+## 6. Diagnostics
+
+- `IDV-INT-001`: reconstructed record count differs from the returned ledger records;
+- `IDV-INT-002`: current ledger count or head differs from the supplied checkpoint;
+- `IDV-INT-003`: checkpoint fields are missing, malformed, unsupported, or refer to another ledger;
+- `IDV-INT-004`: checkpoint payload digest is invalid.
+
+The underlying SQL store diagnostics remain authoritative for storage and domain reconstruction failures and are propagated without relabelling them as checkpoint errors.
+
+## 7. Required test cases
+
+The executable SQLite test MUST cover:
+1. local inspection of a valid ledger;
+2. checkpoint creation from a successfully loaded ledger;
+3. successful comparison against a matching checkpoint;
+4. mismatch against a digest-valid checkpoint containing a different head;
+5. rejection of a checkpoint whose payload was changed without updating its digest;
+6. preservation of local database state during every inspection;
+7. failed inspection after out-of-band persisted record tampering;
+8. no automatic repair in any branch.
+
+Future tests SHOULD cover unknown checkpoint versions, wrong ledger IDs, malformed timestamps, negative counts, malformed hashes, backup restore comparisons, and multiple ledgers.
+
+## 8. Operational workflow
+
+1. Load a ledger through `IdentityDecisionLedgerSqlStore`.
+2. Run local integrity inspection.
+3. Create a checkpoint only from a successful load.
+4. Export the checkpoint to a separately controlled failure domain.
+5. On a later audit or restore, load the ledger and compare it with the retained checkpoint.
+6. If any mismatch occurs, quarantine the result for investigation; do not rewrite the ledger.
+7. Record the audit report and checkpoint provenance in a separate audit trail.
+8. For production assurance, add a signed checkpoint envelope and key-management process in a separately reviewed specification.
+
+## 9. Implementation evidence and limitations
+
+Initial implementation:
+- `AGI_php/src/Identity/IdentityLedgerIntegrityMonitor.php`;
+- integration tests in `AGI_php/tests/identity_decision_ledger_sql_store.php`.
+
+The implementation provides local reconstruction checks, deterministic checkpoint creation, checkpoint digest validation, count/head comparison, structured diagnostics, and explicit non-repair semantics.
+
+CI verification for the implementation commit is pending until the relevant GitHub Actions run completes. The implementation is not yet a signed checkpoint system, a backup/restore verifier, a continuous monitoring daemon, or an external transparency service.
+
+## 10. Deferred work
+
+- signed checkpoint envelope and key rotation;
+- external timestamp or transparency service;
+- multi-ledger audit enumeration;
+- isolated backup restore runner;
+- periodic scheduled integrity scan;
+- database permissions and immutable-row triggers;
+- MySQL/MariaDB integration and concurrency validation;
+- report persistence in a separately controlled audit log.
+
+AL-AR04-238 remains blocked until its parent identity governance gate is independently satisfied. The monitor does not authorize identity migration.

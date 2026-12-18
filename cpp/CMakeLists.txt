@@ -13,3 +13,5 @@ target_compile_options(ithink_runtime PRIVATE
 enable_testing()
 add_subdirectory(experiments/al129_vertical_slice)
 add_subdirectory(experiments/al129_hypothesis_discrimination)
+add_subdirectory(experiments/al129_information_design)
+add_subdirectory(experiments/al176_online_changepoint)

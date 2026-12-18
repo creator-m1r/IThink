@@ -1,0 +1,560 @@
+{
+  "schema": "ithink.reference_parser_fixture_suite",
+  "schema_version": "1.0.0",
+  "parser_specification": "docs/architecture/00AR-04_AL-AR04_REFERENCE_PARSER_AND_IDENTITY_VALIDATOR_SPEC.md",
+  "status": "TEST_DATA_ONLY_NOT_EXECUTED",
+  "generated_at": "2026-12-18",
+  "coordinate_policy": {
+    "line": "1-based",
+    "column": "1-based Unicode code points",
+    "byte_offsets": "0-based UTF-8 byte offsets, end-exclusive"
+  },
+  "rules": [
+    "Fixtures define expected lexical output only; they do not prove an implementation passes.",
+    "Range-expression fixtures intentionally preserve unresolved range endpoints; the initial lexical tokenizer must not claim endpoint expansion.",
+    "URL fixtures require a later semantic classifier; lexical token recognition does not create a dependency edge.",
+    "Noncanonical case is review evidence, not an accepted canonical token.",
+    "Subordinate tokens must be recognized before parent canonical tokens to prevent overlapping matches."
+  ],
+  "fixtures": [
+    {
+      "id": "LEX-CANON-001",
+      "kind": "positive",
+      "source": "# AL-AR04-215 — Causal model\n",
+      "expected": [
+        "AL-AR04-215"
+      ],
+      "purpose": "canonical token in heading",
+      "expected_occurrences": [
+        {
+          "raw_token": "AL-AR04-215",
+          "byte_offset_start": 2,
+          "byte_offset_end_exclusive": 13,
+          "line_start": 1,
+          "column_start": 3
+        }
+      ],
+      "token_count": 1,
+      "expected_tokens": [
+        "AL-AR04-215"
+      ]
+    },
+    {
+      "id": "LEX-CANON-002",
+      "kind": "positive",
+      "source": "**Идентификатор:** AL-AR04-219  \n",
+      "expected": [
+        "AL-AR04-219"
+      ],
+      "purpose": "canonical token in metadata",
+      "expected_occurrences": [
+        {
+          "raw_token": "AL-AR04-219",
+          "byte_offset_start": 32,
+          "byte_offset_end_exclusive": 43,
+          "line_start": 1,
+          "column_start": 20
+        }
+      ],
+      "token_count": 1,
+      "expected_tokens": [
+        "AL-AR04-219"
+      ]
+    },
+    {
+      "id": "LEX-COMPACT-001",
+      "kind": "positive",
+      "source": "Связи: AL-215, AL-216 и AL-217.\n",
+      "expected": [
+        "AL-215",
+        "AL-216",
+        "AL-217"
+      ],
+      "purpose": "compact tokens remain compact",
+      "expected_occurrences": [
+        {
+          "raw_token": "AL-215",
+          "byte_offset_start": 12,
+          "byte_offset_end_exclusive": 18,
+          "line_start": 1,
+          "column_start": 8
+        },
+        {
+          "raw_token": "AL-216",
+          "byte_offset_start": 20,
+          "byte_offset_end_exclusive": 26,
+          "line_start": 1,
+          "column_start": 16
+        },
+        {
+          "raw_token": "AL-217",
+          "byte_offset_start": 30,
+          "byte_offset_end_exclusive": 36,
+          "line_start": 1,
+          "column_start": 25
+        }
+      ],
+      "token_count": 3,
+      "expected_tokens": [
+        "AL-215",
+        "AL-216",
+        "AL-217"
+      ]
+    },
+    {
+      "id": "LEX-SUB-001",
+      "kind": "positive",
+      "source": "Подалгоритм AL-AR04-219-A01 относится к AL-AR04-219.\n",
+      "expected": [
+        "AL-AR04-219-A01",
+        "AL-AR04-219"
+      ],
+      "purpose": "subordinate token does not overlap parent token",
+      "expected_occurrences": [
+        {
+          "raw_token": "AL-AR04-219-A01",
+          "byte_offset_start": 23,
+          "byte_offset_end_exclusive": 38,
+          "line_start": 1,
+          "column_start": 13
+        },
+        {
+          "raw_token": "AL-AR04-219",
+          "byte_offset_start": 61,
+          "byte_offset_end_exclusive": 72,
+          "line_start": 1,
+          "column_start": 41
+        }
+      ],
+      "token_count": 2,
+      "expected_tokens": [
+        "AL-AR04-219-A01",
+        "AL-AR04-219"
+      ]
+    },
+    {
+      "id": "LEX-SUB-002",
+      "kind": "positive",
+      "source": "Последний элемент серии: AL-AR04-221-A40.\n",
+      "expected": [
+        "AL-AR04-221-A40"
+      ],
+      "purpose": "subordinate upper fixture",
+      "expected_occurrences": [
+        {
+          "raw_token": "AL-AR04-221-A40",
+          "byte_offset_start": 46,
+          "byte_offset_end_exclusive": 61,
+          "line_start": 1,
+          "column_start": 26
+        }
+      ],
+      "token_count": 1,
+      "expected_tokens": [
+        "AL-AR04-221-A40"
+      ]
+    },
+    {
+      "id": "LEX-MULTI-001",
+      "kind": "positive",
+      "source": "AL-AR04-078; AL-AR04-079; AL-AR04-080; AL-AR04-081\n",
+      "expected": [
+        "AL-AR04-078",
+        "AL-AR04-079",
+        "AL-AR04-080",
+        "AL-AR04-081"
+      ],
+      "purpose": "multiple canonical tokens on one line",
+      "expected_occurrences": [
+        {
+          "raw_token": "AL-AR04-078",
+          "byte_offset_start": 0,
+          "byte_offset_end_exclusive": 11,
+          "line_start": 1,
+          "column_start": 1
+        },
+        {
+          "raw_token": "AL-AR04-079",
+          "byte_offset_start": 13,
+          "byte_offset_end_exclusive": 24,
+          "line_start": 1,
+          "column_start": 14
+        },
+        {
+          "raw_token": "AL-AR04-080",
+          "byte_offset_start": 26,
+          "byte_offset_end_exclusive": 37,
+          "line_start": 1,
+          "column_start": 27
+        },
+        {
+          "raw_token": "AL-AR04-081",
+          "byte_offset_start": 39,
+          "byte_offset_end_exclusive": 50,
+          "line_start": 1,
+          "column_start": 40
+        }
+      ],
+      "token_count": 4,
+      "expected_tokens": [
+        "AL-AR04-078",
+        "AL-AR04-079",
+        "AL-AR04-080",
+        "AL-AR04-081"
+      ]
+    },
+    {
+      "id": "LEX-UNICODE-001",
+      "kind": "positive",
+      "source": "Причина — AL-AR04-217; результат — AL-AR04-218.\n",
+      "expected": [
+        "AL-AR04-217",
+        "AL-AR04-218"
+      ],
+      "purpose": "UTF-8 byte offsets differ from code-point columns",
+      "expected_occurrences": [
+        {
+          "raw_token": "AL-AR04-217",
+          "byte_offset_start": 19,
+          "byte_offset_end_exclusive": 30,
+          "line_start": 1,
+          "column_start": 11
+        },
+        {
+          "raw_token": "AL-AR04-218",
+          "byte_offset_start": 55,
+          "byte_offset_end_exclusive": 66,
+          "line_start": 1,
+          "column_start": 36
+        }
+      ],
+      "token_count": 2,
+      "expected_tokens": [
+        "AL-AR04-217",
+        "AL-AR04-218"
+      ]
+    },
+    {
+      "id": "LEX-CODE-001",
+      "kind": "positive",
+      "source": "$algorithmId = 'AL-AR04-223'; // AL-AR04-222\n",
+      "expected": [
+        "AL-AR04-223",
+        "AL-AR04-222"
+      ],
+      "purpose": "PHP string and comment",
+      "expected_occurrences": [
+        {
+          "raw_token": "AL-AR04-223",
+          "byte_offset_start": 16,
+          "byte_offset_end_exclusive": 27,
+          "line_start": 1,
+          "column_start": 17
+        },
+        {
+          "raw_token": "AL-AR04-222",
+          "byte_offset_start": 33,
+          "byte_offset_end_exclusive": 44,
+          "line_start": 1,
+          "column_start": 34
+        }
+      ],
+      "token_count": 2,
+      "expected_tokens": [
+        "AL-AR04-223",
+        "AL-AR04-222"
+      ]
+    },
+    {
+      "id": "LEX-JSON-001",
+      "kind": "positive",
+      "source": "{\"algorithm_id\":\"AL-AR04-230\",\"related\":[\"AL-AR04-217\",\"AL-AR04-219\"]}\n",
+      "expected": [
+        "AL-AR04-230",
+        "AL-AR04-217",
+        "AL-AR04-219"
+      ],
+      "purpose": "JSON values",
+      "expected_occurrences": [
+        {
+          "raw_token": "AL-AR04-230",
+          "byte_offset_start": 17,
+          "byte_offset_end_exclusive": 28,
+          "line_start": 1,
+          "column_start": 18
+        },
+        {
+          "raw_token": "AL-AR04-217",
+          "byte_offset_start": 42,
+          "byte_offset_end_exclusive": 53,
+          "line_start": 1,
+          "column_start": 43
+        },
+        {
+          "raw_token": "AL-AR04-219",
+          "byte_offset_start": 56,
+          "byte_offset_end_exclusive": 67,
+          "line_start": 1,
+          "column_start": 57
+        }
+      ],
+      "token_count": 3,
+      "expected_tokens": [
+        "AL-AR04-230",
+        "AL-AR04-217",
+        "AL-AR04-219"
+      ]
+    },
+    {
+      "id": "LEX-YAML-001",
+      "kind": "positive",
+      "source": "algorithm_id: AL-AR04-220\nrelated: AL-AR04-218\n",
+      "expected": [
+        "AL-AR04-220",
+        "AL-AR04-218"
+      ],
+      "purpose": "YAML values",
+      "expected_occurrences": [
+        {
+          "raw_token": "AL-AR04-220",
+          "byte_offset_start": 14,
+          "byte_offset_end_exclusive": 25,
+          "line_start": 1,
+          "column_start": 15
+        },
+        {
+          "raw_token": "AL-AR04-218",
+          "byte_offset_start": 35,
+          "byte_offset_end_exclusive": 46,
+          "line_start": 2,
+          "column_start": 10
+        }
+      ],
+      "token_count": 2,
+      "expected_tokens": [
+        "AL-AR04-220",
+        "AL-AR04-218"
+      ]
+    },
+    {
+      "id": "LEX-MD-001",
+      "kind": "positive",
+      "source": "| Skill | Dependency |\n|---|---|\n| AL-AR04-222 | AL-AR04-218 |\n",
+      "expected": [
+        "AL-AR04-222",
+        "AL-AR04-218"
+      ],
+      "purpose": "Markdown table",
+      "expected_occurrences": [
+        {
+          "raw_token": "AL-AR04-222",
+          "byte_offset_start": 35,
+          "byte_offset_end_exclusive": 46,
+          "line_start": 3,
+          "column_start": 3
+        },
+        {
+          "raw_token": "AL-AR04-218",
+          "byte_offset_start": 49,
+          "byte_offset_end_exclusive": 60,
+          "line_start": 3,
+          "column_start": 17
+        }
+      ],
+      "token_count": 2,
+      "expected_tokens": [
+        "AL-AR04-222",
+        "AL-AR04-218"
+      ]
+    },
+    {
+      "id": "LEX-FENCE-001",
+      "kind": "positive",
+      "source": "```php\n$id = 'AL-AR04-221';\n```\n",
+      "expected": [
+        "AL-AR04-221"
+      ],
+      "purpose": "fenced code block remains searchable",
+      "expected_occurrences": [
+        {
+          "raw_token": "AL-AR04-221",
+          "byte_offset_start": 14,
+          "byte_offset_end_exclusive": 25,
+          "line_start": 2,
+          "column_start": 8
+        }
+      ],
+      "token_count": 1,
+      "expected_tokens": [
+        "AL-AR04-221"
+      ]
+    },
+    {
+      "id": "LEX-URL-001",
+      "kind": "positive",
+      "source": "See https://example.invalid/AL-AR04-215#AL-AR04-216\n",
+      "expected": [
+        "AL-AR04-215",
+        "AL-AR04-216"
+      ],
+      "purpose": "URL tokenization followed by URL-specific semantic classification",
+      "expected_occurrences": [
+        {
+          "raw_token": "AL-AR04-215",
+          "byte_offset_start": 28,
+          "byte_offset_end_exclusive": 39,
+          "line_start": 1,
+          "column_start": 29
+        },
+        {
+          "raw_token": "AL-AR04-216",
+          "byte_offset_start": 40,
+          "byte_offset_end_exclusive": 51,
+          "line_start": 1,
+          "column_start": 41
+        }
+      ],
+      "token_count": 2,
+      "expected_tokens": [
+        "AL-AR04-215",
+        "AL-AR04-216"
+      ]
+    },
+    {
+      "id": "LEX-BOUNDARY-001",
+      "kind": "negative",
+      "source": "XAL-AR04-215 AL-AR04-215X\n",
+      "expected": [],
+      "purpose": "reject embedded alphanumeric tokens",
+      "expected_occurrences": [],
+      "token_count": 0,
+      "expected_tokens": []
+    },
+    {
+      "id": "LEX-INCOMPLETE-001",
+      "kind": "negative",
+      "source": "AL-AR04-\n",
+      "expected": [],
+      "purpose": "reject incomplete prefix",
+      "expected_occurrences": [],
+      "token_count": 0,
+      "expected_tokens": []
+    },
+    {
+      "id": "LEX-WIDTH-001",
+      "kind": "negative",
+      "source": "AL-AR04-21 AL-AR04-0215\n",
+      "expected": [],
+      "purpose": "reject unsupported numeric widths",
+      "expected_occurrences": [],
+      "token_count": 0,
+      "expected_tokens": []
+    },
+    {
+      "id": "LEX-SUFFIX-001",
+      "kind": "negative",
+      "source": "AL-AR04-219-B01\n",
+      "expected": [],
+      "purpose": "reject unsupported subordinate suffix",
+      "expected_occurrences": [],
+      "token_count": 0,
+      "expected_tokens": []
+    },
+    {
+      "id": "LEX-OVERLAP-001",
+      "kind": "positive",
+      "source": "AL-AR04-219-A01\n",
+      "expected": [
+        "AL-AR04-219-A01"
+      ],
+      "purpose": "most-specific grammar rule wins; no overlapping parent occurrence",
+      "expected_occurrences": [
+        {
+          "raw_token": "AL-AR04-219-A01",
+          "byte_offset_start": 0,
+          "byte_offset_end_exclusive": 15,
+          "line_start": 1,
+          "column_start": 1
+        }
+      ],
+      "token_count": 1,
+      "expected_tokens": [
+        "AL-AR04-219-A01"
+      ]
+    },
+    {
+      "id": "LEX-RANGE-001",
+      "kind": "range_expression",
+      "source": "Покрытие: AL-AR04-199–218.\n",
+      "expected": [
+        "AL-AR04-199"
+      ],
+      "purpose": "range grammar requires structured expression; endpoint alone is not standalone ID",
+      "expected_occurrences": [
+        {
+          "raw_token": "AL-AR04-199",
+          "byte_offset_start": 18,
+          "byte_offset_end_exclusive": 29,
+          "line_start": 1,
+          "column_start": 11
+        }
+      ],
+      "token_count": 1,
+      "expected_tokens": [
+        "AL-AR04-199"
+      ]
+    },
+    {
+      "id": "LEX-COMPACT-RANGE-001",
+      "kind": "range_expression",
+      "source": "Покрытие: AL-214–218.\n",
+      "expected": [
+        "AL-214"
+      ],
+      "purpose": "compact range must remain unexpanded",
+      "expected_occurrences": [
+        {
+          "raw_token": "AL-214",
+          "byte_offset_start": 18,
+          "byte_offset_end_exclusive": 24,
+          "line_start": 1,
+          "column_start": 11
+        }
+      ],
+      "token_count": 1,
+      "expected_tokens": [
+        "AL-214"
+      ]
+    },
+    {
+      "id": "LEX-CASE-001",
+      "kind": "review_candidate",
+      "source": "al-ar04-215\n",
+      "expected": [],
+      "purpose": "noncanonical case must not be silently normalized",
+      "expected_occurrences": [],
+      "token_count": 0,
+      "expected_tokens": []
+    },
+    {
+      "id": "LEX-UNICODE-BOUNDARY-001",
+      "kind": "negative",
+      "source": "ЖAL-AR04-215\n",
+      "expected": [],
+      "purpose": "reject identifier embedded after a Unicode letter",
+      "expected_tokens": [],
+      "expected_occurrences": [],
+      "token_count": 0
+    },
+    {
+      "id": "LEX-UNICODE-BOUNDARY-002",
+      "kind": "negative",
+      "source": "AL-AR04-215Ж\n",
+      "expected": [],
+      "purpose": "reject identifier embedded before a Unicode letter",
+      "expected_tokens": [],
+      "expected_occurrences": [],
+      "token_count": 0
+    }
+  ]
+}

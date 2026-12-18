@@ -406,3 +406,362 @@ AL-118 может извлечь A→B как сохранённое отнош�
 - Lazareva, O. (2025). *Transitive inference and transitivity: Two sides of the same coin?* Journal of the Experimental Analysis of Behavior. https://doi.org/10.1002/jeab.70031
 
 **Научная оговорка:** pattern completion — исследуемый функциональный конструкт; его нельзя считать универсально измеренным единым механизмом. IThink использует инженерную операционализацию retrieval по частичному ключу, а не заявление о копировании гиппокампальной нейронной схемы.
+
+
+---
+
+# Addendum 1 — Category-aware retrieval probe construction and dual-path candidate generation
+
+**Amendment date:** 2026-12-16  
+**Status:** L1 — architecture extension; implementation and experiments are not claimed.  
+**New procedure:** AL118-12 — Category-Aware Retrieval Probe Construction and Dual-Path Candidate Generation.  
+**Normative rule:** `ITHINK_NO_SIMPLIFICATION = TRUE`.
+
+## A1. Why this extension is needed
+
+The original AL-118 contract begins with an already supplied partial cue and governs candidate retrieval, interference checks, pattern completion and provenance-safe verification. It does not explicitly define how the active concept/category representation should influence the construction of retrieval probes, nor how the system should preserve parallel candidate-generation routes before expensive structural verification.
+
+This is a narrow gap at the interface between concept formation and memory retrieval:
+
+- AL-132 forms and revises concepts and relational abstractions.
+- AL-093 infers context and segments episodes.
+- AL-118 retrieves saved records from partial cues and verifies candidate identity.
+- AL-099 performs analogical mapping and structural reasoning after source candidates have been retrieved.
+- AL-163 governs causal mapping and cross-domain transfer.
+- AL-074 owns the long-term memory fabric, stores, indices, versions and provenance.
+- AL-219 allocates attention and chooses information-acquisition actions.
+- AL-218 governs validated causal-memory regularities and experience transfer.
+
+No one of these responsibilities is replaced by this addendum. AL-118 receives concept and context descriptors as query constraints, but does not create or accept concepts, rewrite memory, prove causal relations, or perform analogy transfer.
+
+Research on category-driven analogical retrieval proposes that available categories influence the abstraction level at which situations are encoded and consequently influence what is retrieved later. The 2025 ADAPTER paper presents this as a conceptual synthesis and model, not as a universally settled retrieval law. Earlier computational work such as MAC/FAC demonstrates a two-stage retrieval design: inexpensive candidate filtering followed by more costly structural matching. Empirical work also shows that surface and structural cues can both matter, with their effects depending on encoding, task and competition among alternatives.
+
+For IThink, the engineering hypothesis is therefore: preserve several independently traceable retrieval paths, use low-cost filters to form a candidate set, and apply typed structural verification only to that set. Never let a category cue silently replace the observed cue or turn a retrieval match into proof of analogy.
+
+## A2. New contracts
+
+### A2.1 RetrievalProbeProfile
+
+A versioned description of the current target used to construct multiple retrieval probes.
+
+Required fields:
+- `probe_profile_id`, `profile_version`;
+- `task_contract_id`, `query_intent`;
+- `observed_cue_ref` — immutable reference to the original cue;
+- `active_concept_refs[]` — concept IDs and exact versions supplied by AL-132;
+- `category_membership_hypotheses[]` — candidate categories, scope, status and provenance;
+- `context_hypotheses[]` — versioned context alternatives supplied by AL-093;
+- `target_entity_types[]`;
+- `target_relation_types[]`;
+- `argument_role_constraints[]`;
+- `goal_relevant_features[]`;
+- `surface_features[]`;
+- `structural_features[]`;
+- `causal_features[]`, only when supplied with their evidence status;
+- `negative_constraints[]`;
+- `unknown_features[]`;
+- `feature_availability_time`;
+- `representation_refs[]`;
+- `probe_generation_policy`;
+- `resource_budget`;
+- `profile_provenance[]`.
+
+The profile must preserve the difference between observed features, inferred features, category expectations and unknown fields. A category expectation must never be copied into the observed cue.
+
+### A2.2 RetrievalProbe
+
+A single independently traceable search probe.
+
+Required fields:
+- `probe_id`;
+- `probe_profile_id`;
+- `probe_type`: OBSERVED_SURFACE, CATEGORY_CONDITIONED, RELATIONAL, CONTEXTUAL, CAUSAL_CONSTRAINT or CONTRASTIVE;
+- `included_features[]`;
+- `excluded_features[]`;
+- `feature_origin_map[]`;
+- `hard_constraints[]`;
+- `soft_cues[]`;
+- `expected_scope`;
+- `probe_version`;
+- `generation_reason`;
+- `provenance_refs[]`.
+
+### A2.3 RetrievalCandidateSet
+
+A candidate set retaining the origin of every candidate.
+
+Required fields:
+- `candidate_set_id`;
+- `probe_profile_id`;
+- `memory_index_version`;
+- `candidate_records[]`;
+- `candidate_origin_probes[]`;
+- `matched_feature_trace[]`;
+- `candidate_exclusion_trace[]`;
+- `duplicate_lineage_groups[]`;
+- `search_completeness`;
+- `budget_status`;
+- `candidate_limit`;
+- `tie_break_policy`.
+
+A candidate returned by multiple probes remains one memory item with multiple retrieval paths, not multiple independent pieces of evidence.
+
+### A2.4 RetrievalPathAssessment
+
+Required fields:
+- `candidate_memory_id`, `candidate_version`;
+- `probe_id`, `probe_type`;
+- `path_match_profile`;
+- `hard_constraint_result`;
+- `surface_match_profile`;
+- `category_match_profile`;
+- `relational_match_profile`;
+- `context_match_profile`;
+- `causal_constraint_profile`;
+- `unmatched_features[]`;
+- `contradictions[]`;
+- `uncertainty`;
+- `computation_cost`;
+- `path_status`;
+- `provenance_refs[]`.
+
+Path scores must remain separate. The system must not collapse surface, category, relational, context and causal compatibility into a single opaque confidence value.
+
+## A3. AL118-12 — Category-Aware Retrieval Probe Construction and Dual-Path Candidate Generation
+
+### Purpose
+
+Construct a bounded set of retrieval probes from the observed cue, active task, current concept representations and context hypotheses. Search memory through distinct cue paths, merge only candidate identities with verified lineage, and pass the resulting candidate set to the existing AL-118 verification phases.
+
+The algorithm improves retrieval coverage without turning category expectations into observations or treating a retrieved source as an already established analogy.
+
+### Inputs
+
+1. Immutable observed cue and its provenance.
+2. Task contract and retrieval intent.
+3. Active concept/category references with exact versions and evidence status.
+4. Context hypotheses and alternatives from AL-093.
+5. Typed entity and relation features available from the target.
+6. Goal-relevant features from the task contract.
+7. Explicit unknown, missing and contradictory features.
+8. Memory Store/index references and versions from AL-074.
+9. Retrieval policy, resource budget and maximum candidate count.
+10. Prior false retrievals and retrieval calibration data, if available.
+11. Optional structural or causal descriptors from other algorithms, with their evidence status and provenance.
+
+### Outputs
+
+1. A versioned RetrievalProbeProfile.
+2. A bounded collection of typed RetrievalProbe records.
+3. A RetrievalCandidateSet with candidate-origin traces.
+4. Per-path RetrievalPathAssessment records.
+5. A deduplicated candidate identity set with lineage.
+6. Search completeness and budget status.
+7. A request for additional discriminating information, or an explicit abstention.
+8. A handoff to existing AL-118 candidate verification phases.
+
+### Procedure AL118-12-01 — Freeze the observed cue
+
+1. Preserve the incoming cue as immutable evidence.
+2. Record its timestamp, source, measurement method, modality and version.
+3. Separate directly observed features from interpreted or inferred features.
+4. Record explicit absence, missingness, contradiction and unknown as distinct states.
+5. Verify that every feature has a type and source.
+6. Reject any probe profile that overwrites the original cue with inferred category features.
+7. Return INVALID_CUE if the source or payload cannot be validated.
+
+### Procedure AL118-12-02 — Import active concept and context hypotheses
+
+1. Request active concept references from AL-132; import exact IDs, versions, declared scope and evidence status.
+2. Request context hypotheses from AL-093; import competing alternatives rather than forcing a single context.
+3. Import goal-relevant constraints from the task contract.
+4. Import relation or causal descriptors only when supplied by an authorized owner with provenance.
+5. Preserve incompatible concept or context alternatives as separate hypotheses.
+6. Do not infer that a concept is valid merely because it is active in a working context.
+7. Do not infer that a context hypothesis is true merely because it improves retrieval.
+8. If no active category is available, retain an observed-cue-only route.
+
+### Procedure AL118-12-03 — Construct independent probe families
+
+Construct only those probe types supported by the available data:
+
+1. OBSERVED_SURFACE: uses only features present in the immutable observed cue.
+2. CATEGORY_CONDITIONED: adds category descriptors as search cues, clearly marked as inferred query features rather than observations.
+3. RELATIONAL: uses typed relations and argument roles explicitly present or validly derived in the target representation.
+4. CONTEXTUAL: uses context hypotheses from AL-093, retaining multiple context branches where needed.
+5. CAUSAL_CONSTRAINT: uses causal features only when the caller provides a validated or explicitly provisional causal model and the query contract permits it.
+6. CONTRASTIVE: searches for near-miss and counterexample candidates to expose false matches.
+
+A probe family must not be created when its required input is unavailable. The absence of one family does not invalidate other valid families.
+
+### Procedure AL118-12-04 — Validate probe semantics
+
+1. Verify feature types, units, relation arity and argument roles.
+2. Verify feature availability at query time.
+3. Reject future or outcome-derived features that would leak information into retrieval.
+4. Mark each feature as observed, derived, inferred, category-conditioned or assumed.
+5. Check scope compatibility between the active concept and target task.
+6. Preserve category uncertainty and alternative category assignments.
+7. Separate hard constraints from soft cues.
+8. If a category descriptor conflicts with the observed cue, retain the conflict and do not silently prefer the category.
+9. Emit a probe validation trace.
+
+### Procedure AL118-12-05 — Run bounded low-cost candidate generation
+
+1. Execute each valid probe against the appropriate index or index partition.
+2. Use inexpensive typed, lexical, feature or inverted-index retrieval where available.
+3. Keep the candidate-generation method and index version explicit.
+4. Do not interpret low-cost ranking as final structural equivalence.
+5. Retain the top candidates from each path under a predeclared path-specific limit.
+6. Record candidates omitted because of limits.
+7. Record unavailable partitions and partial-index conditions.
+8. If a path exhausts its budget, mark that path incomplete; do not report NO_MATCH for the entire memory.
+
+### Procedure AL118-12-06 — Merge candidate identities without merging evidence
+
+1. Merge records only when stable Memory Item identity and version lineage establish that they refer to the same stored item.
+2. Preserve every probe path that retrieved the item.
+3. Do not count multiple paths to the same item as independent supporting evidence.
+4. Do not merge distinct episodes merely because they share entities, categories, words or relations.
+5. Preserve near-miss records as separate candidates.
+6. Record duplicate resolution and identity evidence.
+7. If identity cannot be resolved, keep records separate and mark identity ambiguity.
+
+### Procedure AL118-12-07 — Perform second-stage typed verification
+
+1. Pass the merged candidate set to existing AL-118 verification phases.
+2. Apply hard type, time, identity, context and explicit contradiction checks.
+3. Compare object attributes and relational structure separately.
+4. Compare category compatibility separately from exact episode identity.
+5. Verify whether the candidate is a saved episode, a semantic concept, a procedure, a hypothesis or another memory type.
+6. Reject a candidate that violates a valid hard constraint.
+7. Retain partial matches and unresolved alternatives with explicit status.
+8. Do not transfer a relation or causal conclusion at this stage.
+9. For analogical mapping, hand verified source candidates to AL-099 or AL-163 under their own contracts.
+
+### Procedure AL118-12-08 — Detect category-induced retrieval bias
+
+1. Compare candidate sets produced by observed-surface probes and category-conditioned probes.
+2. Identify candidates found only through category-conditioned routes.
+3. Identify candidates lost when the category hypothesis is absent or changed.
+4. Measure whether one active category suppresses candidates compatible with an alternative category.
+5. Search for category-consistent but structurally incompatible distractors.
+6. Record retrieval bias as a property of the query/profile and index, not as a property of the candidate's truth.
+7. If category-conditioned retrieval repeatedly excludes valid alternatives, request category-profile review from AL-132.
+8. Do not automatically revise the category or memory index.
+
+### Procedure AL118-12-09 — Request the next discriminating cue
+
+1. If multiple candidates remain, identify features that distinguish them.
+2. Estimate the expected value, risk and acquisition cost of each possible additional observation.
+3. Submit candidate information requests to AL-219; AL-118 does not independently allocate global attention.
+4. If no safe or feasible observation is available, return RETRIEVED_AMBIGUOUS or PARTIAL_RETRIEVAL.
+5. Do not fabricate a discriminating feature.
+6. Preserve the candidate set before any new observation arrives.
+7. When a new cue arrives, create a new cue version and link it to the earlier retrieval episode.
+
+### Procedure AL118-12-10 — Report path diversity and retrieval completeness
+
+1. Report how many candidates were found by each probe family.
+2. Report candidate overlap and candidate-only-by-one-path groups.
+3. Report the proportion of candidate identities with full provenance.
+4. Report whether every requested index partition was searched.
+5. Report resource exhaustion, candidate truncation and unavailable stores.
+6. Distinguish zero candidates from incomplete search.
+7. Distinguish a unique candidate from a candidate that merely ranked first.
+8. Hand off all candidates to existing AL-118 output and confidence contracts.
+
+### Procedure AL118-12-11 — Preserve retrieval-to-reasoning boundaries
+
+1. Label all returned items as retrieved records, not newly inferred facts.
+2. Keep category hypotheses, episode facts, relational mappings and causal hypotheses in separate fields.
+3. AL-099/AL-163 may perform structural/causal mapping only after receiving the verified source and target representations.
+4. AL-132 may receive retrieval evidence as examples for concept review, but retrieval frequency alone cannot establish a concept.
+5. AL-218 may receive completed, provenance-checked experience records under its consolidation contract; AL-118 does not consolidate them.
+6. Preserve negative retrievals and false matches for later calibration.
+7. No automatic memory write, category acceptance or policy change is authorized.
+
+### Invariants
+
+1. The observed cue is immutable.
+2. Category-conditioned features are never relabeled as observations.
+3. Surface, category, relational, context and causal path results remain separately inspectable.
+4. Multiple retrieval paths to one record do not create independent evidence.
+5. Candidate identity is not inferred from similarity alone.
+6. Retrieval rank is not truth probability.
+7. A retrieved candidate is not yet an analogical mapping.
+8. An analogical mapping is not automatically a causal transfer.
+9. Missing category data does not disable the observed-cue path.
+10. Incomplete index search is never reported as NO_MATCH.
+11. Category hypotheses cannot suppress all alternatives without a recorded comparison.
+12. No automatic memory or ontology mutation occurs.
+
+### Error conditions
+
+- `R12_INVALID_OBSERVED_CUE`
+- `R12_STALE_CONCEPT_REFERENCE`
+- `R12_CONTEXT_HYPOTHESIS_UNAVAILABLE`
+- `R12_CATEGORY_AS_OBSERVATION`
+- `R12_FEATURE_TIME_LEAKAGE`
+- `R12_PROBE_TYPE_CONFLICT`
+- `R12_INDEX_PARTITION_UNAVAILABLE`
+- `R12_CANDIDATE_TRUNCATION_UNREPORTED`
+- `R12_FALSE_IDENTITY_MERGE`
+- `R12_PATH_EVIDENCE_DOUBLE_COUNTED`
+- `R12_CATEGORY_BIAS_UNASSESSED`
+- `R12_INCOMPLETE_SEARCH_MISLABELED_NO_MATCH`
+- `R12_RETRIEVAL_TRANSFER_BOUNDARY_VIOLATION`
+- `R12_UNAUTHORIZED_MEMORY_MUTATION`
+
+### Acceptance scenarios
+
+1. An observed cue retrieves a memory item through the surface route; provenance is complete.
+2. A category-conditioned probe retrieves a structurally relevant item that the surface probe misses; its inferred features remain marked as query cues.
+3. A category-conditioned probe retrieves a same-category but structurally incompatible distractor; second-stage verification rejects it.
+4. Two categories are plausible; both probe branches remain active and their candidate sets are compared.
+5. A candidate is found through three probes; it remains one memory item with three path traces, not three evidence sources.
+6. Two different episodes share the same entity and category; identity merging is rejected.
+7. A relational probe uses swapped argument roles; type/role validation rejects the candidate.
+8. A causal descriptor is provisional; the path remains labelled provisional and cannot establish causal transfer.
+9. The index is partially unavailable; search status is incomplete, not NO_MATCH.
+10. A category profile repeatedly excludes a valid holdout candidate; the system emits a review request without autonomously rewriting the concept.
+11. Several candidates remain indistinguishable; the system requests a discriminating cue or returns ambiguity.
+12. A retrieved source is later mapped analogically; the AL-099 mapping has its own trace and is not conflated with retrieval.
+13. A new observation distinguishes two candidates; a new cue version is created and the old retrieval trace remains immutable.
+14. Candidate count reaches the configured limit; truncation and omitted paths are reported.
+15. No category is available; observed-cue retrieval still functions.
+
+## A4. Integration boundaries
+
+- **AL-074:** supplies stores, indices, item identity, versions and provenance. AL-118 does not own storage topology.
+- **AL-093:** supplies episode segmentation and competing context hypotheses. AL-118 does not infer episode boundaries.
+- **AL-099:** performs analogical mapping and relational inference after retrieval. AL-118 only returns verified source candidates.
+- **AL-132:** supplies active concepts and category hypotheses. AL-118 cannot accept or revise them.
+- **AL-163:** performs governed causal mapping and cross-domain transfer. Retrieval candidates are not transferred knowledge.
+- **AL-218:** handles causal-memory regularities and validated experience consolidation. AL-118 cannot consolidate its own retrieval output.
+- **AL-219:** controls attention and information acquisition. AL-118 can request a discriminating cue but cannot schedule global attention.
+- **AL-220 / AL-107:** receive uncertainty and calibration records under their existing contracts.
+
+## A5. Resource and deterministic execution
+
+1. Probe generation is bounded by an explicit maximum number of active concepts, context branches and probe families.
+2. Candidate generation is bounded independently per probe family.
+3. Candidate identity merge uses stable IDs and version lineage, not fuzzy similarity.
+4. Candidate ordering uses deterministic tie-breaks in deterministic mode.
+5. The same cue, profile, index version, policy version and seed must reproduce the same candidate set in deterministic mode.
+6. Structural verification is applied after cheap candidate generation, not indiscriminately to every memory item.
+7. Cache keys include cue version, profile version, concept versions, context versions, index version and probe policy version.
+8. Cache invalidation occurs when any semantic dependency changes.
+9. Resource exhaustion preserves the partial candidate set and marks search incomplete.
+10. The system must not silently call an external model or probabilistic service when a deterministic budget is exceeded.
+
+## A6. Scientific evidence boundary and status
+
+The following sources motivate the extension but do not prove that the proposed IThink implementation will reproduce human memory:
+
+1. Raynal, L., & Sander, E. (2025). *ADAPTER: A Conceptual Model of Category-Driven Analogical Retrieval*. Wiley Interdisciplinary Reviews: Cognitive Science. DOI: https://doi.org/10.1002/wcs.70005. This is a review and conceptual model; it argues that prior categories and encoding conditions shape later retrieval.
+2. Forbus, K. D., Gentner, D., & Law, K. (1995). *MAC/FAC: A Model of Similarity-Based Retrieval*. Cognitive Science, 19(2), 141–205. DOI: https://doi.org/10.1016/0364-0213(95)90016-0. The model motivates a low-cost candidate filter followed by structural matching.
+3. Raynal et al. (2024). *Accessing distant analogues over surface matches: How efficient is our retrieval system?* Quarterly Journal of Experimental Psychology. DOI: https://doi.org/10.1177/17470218241308032. The reported results show retrieval competition and similarity type matter; they do not support a universal single-cue ranking rule.
+4. *Schema, Inference, and Memory* (2024), Oxford Handbook of Cognitive Psychology. DOI: https://doi.org/10.1093/oxfordhb/9780190917982.013.47. The chapter reviews evidence about schema formation, hippocampal–mPFC interactions and memory integration; the functional interpretation must not be mistaken for a direct software blueprint.
+
+**Status:** AL118-12 is L1. It is specified but not implemented or independently validated. Existing AL-118 phases remain authoritative for cue verification, pattern completion, ambiguity, provenance and output status.

@@ -141,3 +141,29 @@ C++20 reference fixture для конечной синтетической за�
 ## 10. История изменений
 
 - 1.0 — 2026-12-16: добавлены явный статус недостаточности набора гипотез, сохранение диагностического ранжирования без ложного выбора, пустой реестр, проверка ограниченных детерминированных возмущений и входных ошибок; 11 внутренних проверок.
+
+
+## 11. Дополнение 2026-12-16: EXP-129-HD-04 — сравнение EIG и EVSI
+
+Добавлена отдельная C++20 reference fixture:
+- исходник: cpp/experiments/al129_information_design/main.cpp;
+- target / CTest: al129_information_design;
+- полный протокол: [56_AL129_EXPECTED_INFORMATION_GAIN_AND_EVSI_EXPERIMENTAL_DESIGN.md](56_AL129_EXPECTED_INFORMATION_GAIN_AND_EVSI_EXPERIMENTAL_DESIGN.md).
+
+В фиксированной synthetic hypothesis set реализовано сравнение mean pairwise separation, expected information gain и expected value of sample information при одном prior и Gaussian likelihood. EVSI здесь ограничен 0–1 utility для правильной классификации гипотезы; он не трактуется как денежная/инженерная полезность.
+
+Результат при sigma=0.5 m/s и 4000 внутренних интервалах:
+- mean pairwise separation и EIG выбирают high-velocity/high-force action A;
+- EVSI_0-1 выбирает high-velocity/coast action B;
+- EIG(A)=0.359807981 nats; EIG(B)=0.301335882 nats;
+- EVSI_0-1(A)=0.079095246; EVSI_0-1(B)=0.086779382.
+
+Локально выполнены компиляция GCC C++20 с -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion и 8/8 внутренних проверок. Физическая калибровка, реальная безопасность действий, empirical prior, независимая репликация и production integration не заявляются. GitHub Actions для этого commit проверяется отдельно.
+
+
+## 12. Дополнение 2026-12-16: sensitivity analysis prior/noise
+
+После EXP-129-HD-04 добавлен EXP-129-HD-05 — [57_AL129_PRIOR_AND_NOISE_SENSITIVITY_ANALYSIS.md](57_AL129_PRIOR_AND_NOISE_SENSITIVITY_ANALYSIS.md). Он проверяет пять prior scenarios × четыре Gaussian sigma values, не меняя конечный набор гипотез.
+
+Итог фиксированной сетки: 20 сценариев; EIG выбрал action A в 12, EVSI_0-1 — в 8, расхождение критериев наблюдалось в 6 случаях. Это sensitivity profile, не REIG и не гарантия robust ranking. Диагностика иных noise forms, sensor bias/drift и regime change остаётся отдельной областью AL-130; model-misspecification robustness — AL-123.
+

@@ -42,8 +42,15 @@ final class Artifact
         public readonly string $source = '',
         public readonly ?string $uncertainty = null, // REQUIRED declaration semantics; null = undeclared
         public readonly string $contentDigestInput = '',
+        public readonly ?string $sourceIdentity = null,
     ) {
-        $this->checksum = hash('sha256', $this->id . '|' . $this->contentDigestInput);
+        if ($this->sourceIdentity !== null && trim($this->sourceIdentity) === '') {
+            throw new \InvalidArgumentException('G75-E12 empty_source_identity');
+        }
+        $checksumInput = $this->sourceIdentity === null
+            ? $this->id . '|' . $this->contentDigestInput // preserve pre-A41 checksum compatibility
+            : $this->id . '|sourceIdentity:' . $this->sourceIdentity . '|' . $this->contentDigestInput;
+        $this->checksum = hash('sha256', $checksumInput);
     }
 
     public function toArray(): array
@@ -54,6 +61,7 @@ final class Artifact
             'format' => $this->format,
             'context' => $this->context,
             'source' => $this->source,
+            'sourceIdentity' => $this->sourceIdentity,
             'uncertainty' => $this->uncertainty,
             'checksum' => $this->checksum,
         ];
@@ -131,6 +139,11 @@ final class ProvenanceLedger
 
     public function addTransformation(TransformationRecord $t): void
     {
+        foreach ($this->transformations as $existing) {
+            if ($existing->transformId === $t->transformId) {
+                throw new \DomainException("G75-E11 duplicate_transformation_id: '{$t->transformId}' is already registered");
+            }
+        }
         foreach ($t->inputs as $in) {
             if (!isset($this->artifacts[$in])) {
                 throw new \DomainException("G75-E01 source_missing: input artifact '$in' not registered");
@@ -189,11 +202,45 @@ final class ProvenanceLedger
      */
     public function lineage(string $artifactId): array
     {
-        $chain = [];
+        if (!isset($this->artifacts[$artifactId])) {
+            return [
+                'artifact' => $artifactId,
+                'rootSource' => null,
+                'rootSources' => [],
+                'chain' => [],
+                'status' => 'EVIDENCE_INCOMPLETE',
+            ];
+        }
+
+        // Traverse every input of every producing transformation. The former
+        // implementation followed inputs[0] only and silently dropped the
+        // remaining parents of aggregate/merge/composition operations.
+        $queue = [$artifactId];
+        $seenArtifacts = [];
+        $seenTransforms = [];
+        $roots = [];
         $incomplete = false;
-        $current = $artifactId;
-        $guard = 0;
-        while (isset($this->producerOf[$current]) && $guard++ < 100) {
+
+        for ($head = 0; $head < count($queue); $head++) {
+            $current = $queue[$head];
+            if (isset($seenArtifacts[$current])) {
+                continue;
+            }
+            $seenArtifacts[$current] = true;
+            if (!isset($this->artifacts[$current])) {
+                $incomplete = true;
+                continue;
+            }
+
+            if (!isset($this->producerOf[$current])) {
+                $roots[] = $current;
+                $source = $this->artifacts[$current]->source;
+                if ($source === '' && $this->artifacts[$current]->sourceIdentity === null) {
+                    $incomplete = true;
+                }
+                continue;
+            }
+
             $tid = $this->producerOf[$current];
             $record = null;
             foreach ($this->transformations as $tr) {
@@ -204,27 +251,105 @@ final class ProvenanceLedger
             }
             if ($record === null) {
                 $incomplete = true;
-                break;
+                continue;
             }
-            $chain[] = $record->toArray();
+            if (isset($seenTransforms[$tid])) {
+                continue;
+            }
+            $seenTransforms[$tid] = true;
             if ($record->provenanceLinks === []) {
                 $incomplete = true;
             }
-            $current = $record->inputs[0] ?? '';
-            if ($current === '') {
-                $incomplete = true;
-                break;
+            foreach ($record->inputs as $inputId) {
+                if (!isset($this->artifacts[$inputId])) {
+                    $incomplete = true;
+                    continue;
+                }
+                $queue[] = $inputId;
             }
         }
-        if (!isset($this->artifacts[$current])) {
-            $incomplete = true;
+
+        $chain = [];
+        // Transformations are registered only after their inputs exist, so
+        // insertion order is a valid deterministic topological order.
+        foreach ($this->transformations as $tr) {
+            if (isset($seenTransforms[$tr->transformId])) {
+                $chain[] = $tr->toArray();
+            }
         }
+        $roots = array_values(array_unique($roots));
+        sort($roots, SORT_STRING);
+
         return [
             'artifact' => $artifactId,
-            'rootSource' => $current,
-            'chain' => array_reverse($chain),
+            'rootSource' => $roots[0] ?? null, // compatibility field; see rootSources for all parents
+            'rootSources' => $roots,
+            'chain' => $chain,
             'status' => $incomplete ? 'EVIDENCE_INCOMPLETE' : 'COMPLETE',
         ];
+    }
+
+    /**
+     * Export the complete artifact/transformation dependency graph for AL-195-A41.
+     * A missing source description or missing transformation provenance is
+     * retained as incomplete lineage, never converted into independence.
+     */
+    public function toLineageGraph(): LineageGraph
+    {
+        $nodes = [];
+        $edges = [];
+        $registeredSourceIdentities = [];
+        foreach ($this->artifacts as $artifact) {
+            $produced = isset($this->producerOf[$artifact->id]);
+            $nodes[] = [
+                'id' => 'artifact:' . $artifact->id,
+                'kind' => $produced ? 'artifact' : 'source',
+                'version' => $artifact->checksum,
+                'lineageComplete' => $produced || $artifact->source !== '' || $artifact->sourceIdentity !== null,
+                'sourceIdentity' => $artifact->sourceIdentity,
+            ];
+            if (!$produced && $artifact->sourceIdentity !== null && $artifact->sourceIdentity !== '') {
+                $identityNode = 'source_identity:' . hash('sha256', $artifact->sourceIdentity);
+                if (!isset($registeredSourceIdentities[$identityNode])) {
+                    $registeredSourceIdentities[$identityNode] = true;
+                    $nodes[] = [
+                        'id' => $identityNode,
+                        'kind' => 'source_identity',
+                        'version' => hash('sha256', $artifact->sourceIdentity),
+                        'lineageComplete' => true,
+                    ];
+                }
+                $edges[] = [
+                    'from' => $identityNode,
+                    'to' => 'artifact:' . $artifact->id,
+                    'type' => 'IDENTIFIED_SOURCE_OF',
+                ];
+            }
+        }
+        foreach ($this->transformations as $transformation) {
+            $transformNode = 'transformation:' . $transformation->transformId . '@' . $transformation->version;
+            $nodes[] = [
+                'id' => $transformNode,
+                'kind' => 'transformation',
+                'version' => $transformation->version,
+                'lineageComplete' => $transformation->provenanceLinks !== [],
+            ];
+            foreach ($transformation->inputs as $inputId) {
+                $edges[] = [
+                    'from' => 'artifact:' . $inputId,
+                    'to' => $transformNode,
+                    'type' => 'INPUT_TO_TRANSFORMATION',
+                ];
+            }
+            foreach ($transformation->outputs as $outputId) {
+                $edges[] = [
+                    'from' => $transformNode,
+                    'to' => 'artifact:' . $outputId,
+                    'type' => 'TRANSFORMATION_TO_OUTPUT',
+                ];
+            }
+        }
+        return new LineageGraph($nodes, $edges);
     }
 
     /** Step 14: Loss Register entries for all recorded losses. */
