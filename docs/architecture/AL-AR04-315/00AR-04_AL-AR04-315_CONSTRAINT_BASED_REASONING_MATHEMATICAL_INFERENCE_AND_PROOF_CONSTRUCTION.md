@@ -679,7 +679,7 @@ Boundary analysis охватывает нулевые значения, гран
 
 **Специфические условия:** Publish scoped claims to AL311 only with proof object, assumptions, theory and verification status attached.
 
-## 18. Архитектурные инварианты INV315-01–INV315-55
+## 18. Архитектурные инварианты INV315-01–INV315-56
 
 - **INV315-01:** Every formal task has an explicit problem contract.
 - **INV315-02:** Original user notation and source text are preserved.
@@ -1353,7 +1353,7 @@ Boundary analysis охватывает нулевые значения, гран
 ## 24. Сводная инвентаризация
 
 - Процедуры: 50 (AL315.01–AL315.50).
-- Архитектурные инварианты: 55 (INV315-01–INV315-55).
+- Архитектурные инварианты: 55 (INV315-01–INV315-56).
 - Проектные тестовые сценарии: 52 (T315-01–T315-52).
 - Проектные типы данных: 133 в 6 семействах.
 - Статус L1; runtime, выполнение тестов, формальная soundness реализации, калибровка и независимая валидация IThink не заявляются.
