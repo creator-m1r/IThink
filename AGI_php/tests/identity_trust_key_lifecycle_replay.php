@@ -472,6 +472,38 @@ checkLifecycle('historical query applies a known compromise boundary without tru
     && ($knownCompromiseAt['claimed_time_is_trusted'] ?? true) === false
     && ($knownCompromiseAt['known_compromise_declaration_event_ids'][0] ?? null) === 'a-compromise-known');
 
+$knownButNotYetEffective = $replay->stateAt(
+    $compromiseChain['snapshots'], $compromiseChain['anchors'], 'key-a',
+    '2026-12-18T18:02:30Z', 0
+);
+checkLifecycle('compromise declaration may be known in registry before its claimed effective time',
+    ($knownButNotYetEffective['known_compromise_declaration_event_ids'][0] ?? null) === 'a-compromise-known'
+    && ($knownButNotYetEffective['unresolved_compromise_event_id_at_claimed_time'] ?? 'unexpected') === null
+    && ($knownButNotYetEffective['compromise_assessment'] ?? null) === 'NO_KNOWN_COMPROMISE_AT_CLAIMED_TIME');
+
+$unknownCompromiseChain = lifecycleChain([$keyA], [$registerA, $activateA, $unknownCompromise], $codec);
+$unknownCompromiseAt = $replay->stateAt(
+    $unknownCompromiseChain['snapshots'], $unknownCompromiseChain['anchors'], 'key-a',
+    '2026-12-18T18:03:30Z', 0
+);
+checkLifecycle('UNKNOWN compromise boundary remains indeterminate in historical query',
+    ($unknownCompromiseAt['status'] ?? null) === 'IDENTITY_TRUST_KEY_STATE_AT_INDETERMINATE'
+    && ($unknownCompromiseAt['compromise_assessment'] ?? null) === 'INDETERMINATE_ALL_UNPROVEN_HISTORY');
+
+$queryInputBefore = $sequenceChain;
+$queryOne = $replay->stateAt(
+    $sequenceChain['snapshots'], $sequenceChain['anchors'], 'key-a',
+    '2026-12-18T18:02:00Z', 1
+);
+$queryTwo = $replay->stateAt(
+    $sequenceChain['snapshots'], $sequenceChain['anchors'], 'key-a',
+    '2026-12-18T18:02:00Z', 1
+);
+checkLifecycle('repeated historical queries produce identical reports',
+    $queryOne === $queryTwo);
+checkLifecycle('historical query does not mutate signed snapshots or root anchors',
+    $sequenceChain === $queryInputBefore);
+
 $unsupportedPolicy = $replay->replay([], [], '2.0.0');
 checkLifecycle('unsupported lifecycle policy version rejected',
     ($unsupportedPolicy['diagnostics'][0]['diagnostic_code'] ?? null) === 'IDV-LC-018');
