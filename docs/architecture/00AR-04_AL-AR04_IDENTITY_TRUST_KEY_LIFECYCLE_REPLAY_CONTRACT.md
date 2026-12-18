@@ -3,7 +3,7 @@
 **Идентификатор:** AL-AR04-IDV-TR04  
 **Версия:** 1.0.0  
 **Дата:** 2026-12-18  
-**Статус:** PARTIALLY IMPLEMENTED — LC-01–LC-06 IMPLEMENTED AND FULL WORKFLOW VERIFIED ON COMMIT `2d896cf23529143db30bceb3063847916ba7cb68`; LATEST DOCUMENTATION-ONLY UPDATES PENDING VALIDATION  
+**Статус:** PARTIALLY IMPLEMENTED — LC-01–LC-06 IMPLEMENTED AND FULL WORKFLOW VERIFIED ON COMMIT `2d896cf23529143db30bceb3063847916ba7cb68`; LC-07 PACKAGE AND RECEIPT COMPONENTS ADDED; LC-07 CI VERIFICATION PENDING  
 **Компонент:** `IdentityTrustKeyLifecycleReplay`  
 **Parent specification:** `00AR-04_AL-AR04_IDENTITY_TRUST_KEY_LIFECYCLE_EVENT_REPLAY_SPEC.md`  
 **Prerequisites:** TR-01, TR-02, TR-03.
@@ -207,3 +207,18 @@ Added:
 - specification `00AR-04_AL-AR04_IDENTITY_TRUST_LIFECYCLE_REPORT_CANONICALIZATION_AND_PROVENANCE_SPEC.md`.
 
 The component seals accepted replay/query reports with a canonical SHA-256 digest and verifies that digest later. It distinguishes digest integrity from author authenticity, signature validity, trusted time, and independent retention. It does not sign, store, or repair reports. The dedicated test stage passed after expansion to 26 assertions/cases, including compromise-history tampering, list-order integrity, private-key absence, and rejection of forged source-chain/authenticity claims. The complete workflow passed on commit `2d896cf23529143db30bceb3063847916ba7cb68`.
+
+
+## 10. LC-07 deterministic external-retention package and receipt verification
+
+Specifications:
+- `00AR-04_AL-AR04_IDENTITY_TRUST_LIFECYCLE_EXTERNAL_RETENTION_AND_RECEIPT_SPEC.md`;
+- `00AR-04_AL-AR04_IDENTITY_TRUST_LIFECYCLE_RETENTION_IMPLEMENTATION_CONTRACT.md`.
+
+Added:
+- `IdentityTrustLifecycleRetentionPackageBuilder`: validates an LC-06 sealed report, constructs a deterministic manifest, and verifies complete package/report-object/manifest digests;
+- `IdentityTrustLifecycleRetentionReceiptVerifier`: verifies a provider's Ed25519 detached signature and binds the receipt to the exact canonical package, report, manifest and retention policy;
+- `AGI_php/tests/identity_trust_lifecycle_retention.php`;
+- CI step `Run identity trust lifecycle retention package and receipt tests`.
+
+The receipt success status establishes signature validity under caller-supplied provider trust and exact package bindings only. It explicitly does not establish trusted time, actual retention enforcement, or future object retrieval. No network adapter or storage backend is implemented. Dedicated and full-workflow verification are pending.
