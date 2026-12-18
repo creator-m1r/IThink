@@ -195,16 +195,16 @@ The first parser release must support three-digit numeric identifiers. Any futur
 
 ### 5.2. Illustrative regular expressions
 
-These expressions describe token boundaries and are not, by themselves, a complete parser.
+These expressions describe token boundaries and are not, by themselves, a complete parser. In PCRE2, compile them with Unicode mode `/u` so Unicode letters and numbers are treated as token-boundary characters, not only ASCII A–Z and 0–9.
 
 Canonical:
-`(?<![A-Z0-9])AL-AR04-[0-9]{3}(?![A-Z0-9])`
+`(?<![\\p{L}\\p{N}])AL-AR04-[0-9]{3}(?![\\p{L}\\p{N}])`
 
 Compact:
-`(?<![A-Z0-9])AL-[0-9]{3}(?![A-Z0-9])`
+`(?<![\\p{L}\\p{N}])AL-[0-9]{3}(?![\\p{L}\\p{N}])`
 
 Subordinate:
-`(?<![A-Z0-9])AL-AR04-[0-9]{3}-A[0-9]{2}(?![A-Z0-9])`
+`(?<![\\p{L}\\p{N}])AL-AR04-[0-9]{3}-A[0-9]{2}(?![\\p{L}\\p{N}])`
 
 The subordinate rule must be evaluated before the canonical rule so the parent token is not emitted as an overlapping second occurrence unless the parser explicitly records a parent-token projection as a separate derived fact. Derived projections must never masquerade as source occurrences.
 
