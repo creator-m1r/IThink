@@ -527,6 +527,8 @@ final class IdentityTrustKeyLifecycleReplay
             'policy_version' => $policyVersion,
             'selected_snapshot_sequence' => $registrySequence,
             'selected_snapshot_sha256' => $replay['head_sha256'],
+            'genesis_sha256' => $replay['genesis_sha256'],
+            'snapshot_count' => $replay['snapshot_count'],
             'key_id' => $keyId,
             'claimed_time' => $claimedTime,
             'claimed_time_is_trusted' => false,
