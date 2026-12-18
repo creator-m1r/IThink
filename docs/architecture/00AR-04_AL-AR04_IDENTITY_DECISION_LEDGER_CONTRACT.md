@@ -237,3 +237,15 @@ A valid decision ledger does not by itself resolve the repository identity graph
 7. the responsible human explicitly authorizes any repository mutation.
 
 No decision recorded by this component automatically satisfies these gates.
+
+
+## 14. End-to-end governance pipeline fixture
+
+The repository also contains `AGI_php/tests/identity_governance_pipeline.php`, which composes the actual PHP components in sequence:
+
+`DocumentIdentityExtractor → IdentityCandidateRegistry → IdentityReviewEngine → IdentityDecisionLedger`.
+
+The fixture creates two independently pinned source documents with the same declared identifier, confirms that the registry preserves the collision, confirms that the review engine emits a pending human case, and appends a human disposition tied to the exact review evidence snapshot and both source blob SHAs.
+
+The fixture verifies that the final ledger validates and that neither the review engine nor the ledger performs automatic resolution or source mutation. The fixture is registered in GitHub Actions as a separate validation step.
+
