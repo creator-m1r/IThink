@@ -221,3 +221,61 @@ The executable SQLite suite now covers:
 6. no repair in any batch path.
 
 MySQL/MariaDB inventory behavior still requires integration testing. Batch-wide snapshot consistency is not implemented.
+
+
+## 12. Ed25519 checkpoint signature verification
+
+### 12.1 Separate verifier
+
+`IdentityCheckpointSignatureVerifier` is a read-only cryptographic verifier. It verifies an Ed25519 detached signature over the canonical JSON representation of the complete checkpoint payload, including the checkpoint's own `checkpoint_sha256` field.
+
+The verifier does not sign checkpoints and does not accept or read private keys. Private-key generation, custody, backup, access control, signing, rotation ceremony, and destruction remain outside the repository runtime.
+
+### 12.2 Signature envelope v1
+
+The detached signature envelope contains:
+- `signature_format_version = 1`;
+- `algorithm = Ed25519`;
+- `key_id`: exact identifier of the public key in the caller-supplied trust registry;
+- `signature_base64`: Base64 encoding of the 64-byte Ed25519 detached signature.
+
+The signature message is the canonical UTF-8 JSON serialization of the complete checkpoint object, including `checkpoint_sha256`. Canonicalization recursively sorts object keys using bytewise string order, preserves list order, emits Unicode and slashes without escaping, and omits insignificant whitespace.
+
+The verifier independently checks the checkpoint's required fields and SHA-256 digest before checking the signature. A valid signature therefore covers the exact checkpoint payload and its declared digest.
+
+### 12.3 Trusted-key input
+
+The caller supplies a key registry keyed by exact `key_id`. Each active record contains:
+- `algorithm = Ed25519`;
+- `status = ACTIVE`;
+- `public_key_base64`: Base64 encoding of the raw 32-byte Ed25519 public key.
+
+A key absent from the registry, malformed, marked `REVOKED`, or not active for Ed25519 verification is rejected. Rotation is represented by introducing a new key ID and changing the external registry's status for the old key. This class does not persist or authenticate that registry.
+
+### 12.4 Assurance boundary
+
+A successful result establishes that the supplied signature verifies for the supplied checkpoint under the supplied active public key. It does not prove that the key registry itself came from a trusted source, that the private key was properly controlled, or that `captured_at` came from a trusted timestamp authority.
+
+The caller must additionally pass the signed checkpoint to `IdentityLedgerIntegrityMonitor::inspect()` to compare its ledger identifier, record count, and head hash against the current persisted ledger. Signature verification and ledger-state comparison are separate checks and must both pass before reporting a signed checkpoint match.
+
+Diagnostics:
+- `IDV-SIG-001`: malformed checkpoint or envelope, or invalid checkpoint digest;
+- `IDV-SIG-002`: unknown, malformed, inactive, or revoked key record;
+- `IDV-SIG-003`: unsupported signature envelope version or algorithm;
+- `IDV-SIG-004`: malformed cryptographic material or invalid Ed25519 signature;
+- `IDV-SIG-005`: sodium extension unavailable.
+
+### 12.5 Tests and implementation evidence
+
+The executable test creates an ephemeral Ed25519 keypair in memory and covers:
+1. valid signature acceptance;
+2. checkpoint alteration rejection;
+3. unknown key rejection;
+4. revoked key rejection;
+5. invalid signature rejection;
+6. unsupported algorithm rejection;
+7. invalid checkpoint digest rejection.
+
+The private key exists only in the test process and is never written to repository files or test output. CI explicitly enables PHP sodium.
+
+This is a verification component, not a production key-management system. The trust registry distribution, key custody, historical revocation semantics, and trusted timestamping remain open governance requirements.
