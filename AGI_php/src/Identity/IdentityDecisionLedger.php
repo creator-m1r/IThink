@@ -160,9 +160,11 @@ final class IdentityDecisionLedger
     public function validate(array $ledger): array
     {
         if (($ledger['format_version'] ?? null) !== self::FORMAT_VERSION
-            || !isset($ledger['records'], $ledger['head_hash'])
+            || !isset($ledger['records'], $ledger['head_hash'], $ledger['record_count'])
             || !is_array($ledger['records'])
-            || !is_string($ledger['head_hash'])) {
+            || !is_string($ledger['head_hash'])
+            || !$this->isSha256($ledger['head_hash'])
+            || !is_int($ledger['record_count'])) {
             return $this->validationFailure('IDV-LED-011', 'Ledger envelope is malformed or unsupported.');
         }
 
@@ -180,8 +182,10 @@ final class IdentityDecisionLedger
                 || !is_string($record['case_id'] ?? null)
                 || !is_string($record['record_hash'] ?? null)
                 || !is_string($record['previous_record_hash'] ?? null)
-                || !is_string($record['review_case_evidence_sha256'] ?? null)
+                || !is_string($record['case_type'] ?? null) || trim($record['case_type']) === ''
+                || !$this->isSha256($record['review_case_evidence_sha256'] ?? '')
                 || !is_array($record['evidence_references'] ?? null)
+                || $record['evidence_references'] === []
                 || !in_array($record['decision_code'] ?? null, self::DECISION_CODES, true)
                 || !is_string($record['reviewer_id'] ?? null) || trim($record['reviewer_id']) === ''
                 || !is_string($record['rationale'] ?? null) || trim($record['rationale']) === ''
@@ -191,6 +195,17 @@ final class IdentityDecisionLedger
             if ($record['sequence'] !== $index + 1
                 || !hash_equals($previousHash, $record['previous_record_hash'])) {
                 return $this->validationFailure('IDV-LED-013', 'Sequence or previous-record hash mismatch at index ' . $index . '.');
+            }
+
+            foreach ($record['evidence_references'] as $reference) {
+                if (!is_array($reference)
+                    || !isset($reference['source_path'], $reference['source_blob_sha'], $reference['locator'], $reference['evidence_sha256'])
+                    || !is_string($reference['source_path']) || trim($reference['source_path']) === ''
+                    || !$this->isSha256($reference['source_blob_sha'])
+                    || !is_string($reference['locator']) || trim($reference['locator']) === ''
+                    || !$this->isSha256($reference['evidence_sha256'])) {
+                    return $this->validationFailure('IDV-LED-017', 'Malformed evidence reference at record index ' . $index . '.');
+                }
             }
 
             $claimedHash = $record['record_hash'];
