@@ -470,7 +470,7 @@ Implementation:
 - `AGI_php/tests/identity_trust_lifecycle_report_canonicalizer.php`;
 - CI step `Run canonical identity lifecycle report tests`.
 
-The canonicalizer supports accepted/indeterminate lifecycle replay and historical query reports. It adds a format version, report kind, and SHA-256 digest over canonical JSON. Verification detects payload tampering and rejects malformed/incomplete envelopes.
+The canonicalizer supports structurally complete accepted/indeterminate lifecycle replay and historical query reports. It adds a format version, report kind, and SHA-256 digest over canonical JSON. Verification detects payload tampering and rejects malformed/incomplete envelopes. It does not rerun TR-03 or TR-04; source-validation flags are producer assertions, and the digest binds their exact values without independently proving them.
 
 The component explicitly reports:
 - `signature_status = NOT_SIGNED` at seal time;
@@ -480,4 +480,4 @@ The component explicitly reports:
 
 The digest is not a signature, a trusted timestamp, or proof of independent storage. The component never accesses private keys and never performs external storage.
 
-The first dedicated LC-06 test stage passed. Additional tests were added for compromise-history tampering, list-order integrity, and absence of private-key material; the latest expanded test stage and full workflow remain pending. The parent feature MUST remain PARTIALLY IMPLEMENTED.
+The dedicated LC-06 test stage passed with 26 assertions/cases, including compromise-history tampering, list-order integrity, absence of private-key material, and rejection of forged positive authenticity/source-revalidation claims. The complete latest workflow remains pending. The parent feature MUST remain PARTIALLY IMPLEMENTED.
