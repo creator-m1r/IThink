@@ -3,7 +3,7 @@
 **Идентификатор:** AL-AR04-IDV-TRUST-001  
 **Версия:** 1.0.0  
 **Дата:** 2026-12-18  
-**Статус:** SPECIFICATION — NOT IMPLEMENTED  
+**Статус:** PARTIALLY IMPLEMENTED — TR-01 CANONICAL SNAPSHOT CODEC; ROOT AUTHENTICATION AND LIFECYCLE GOVERNANCE NOT IMPLEMENTED  
 **Область:** Identity checkpoint signatures, trust anchors, public-key lifecycle, historical validation  
 **Нормативное правило:** `ITHINK_NO_SIMPLIFICATION = TRUE`
 
@@ -530,9 +530,40 @@ Each increment MUST include a contract, implementation, executable tests, and CI
 As of this specification:
 - Ed25519 checkpoint signature verification exists.
 - The checkpoint verifier accepts a caller-supplied key array and checks `status = ACTIVE`.
+- TR-01 canonical trust-registry payload codec and structural validator are implemented in `IdentityTrustRegistrySnapshotCodec` with a dedicated deterministic test file and CI step.
 - Checkpoint digest and detached signature are independently checked.
 - The verifier explicitly reports that trust-registry source authenticity is not verified.
-- Historical key validity, authenticated registry snapshots, root-key bootstrap, and key lifecycle event replay are not implemented.
+- Root-signed trust-registry snapshot authentication, snapshot-chain continuity, historical key validity, root-key bootstrap, and key lifecycle event replay are not implemented.
 - No production root or checkpoint private key is stored in the repository.
 
 This document is a design contract, not evidence that the trust registry has been implemented. AL-AR04 identity governance remains incomplete until the implementation and acceptance gates above are independently verified.
+
+
+## 18. TR-01 implementation evidence — canonical snapshot codec
+
+**Implementation status:** implemented locally in the repository; CI verification is pending for the commit that introduced the codec.
+
+Files:
+- `AGI_php/src/Identity/IdentityTrustRegistrySnapshotCodec.php`
+- `AGI_php/tests/identity_trust_registry_snapshot_codec.php`
+- CI step: `Run identity trust registry snapshot codec tests`
+
+Implemented operations:
+- `sealPayload(array $payload)`: calculates the canonical SHA-256 digest for a payload that does not already contain `registry_payload_sha256`, validates the resulting payload, and returns a new payload without mutating the caller's input.
+- `validatePayload(array $payload)`: validates required top-level fields, version, registry and policy identifiers, genesis/predecessor shape, strict timestamp syntax, key records, Ed25519 public-key encoding and fingerprint, event records, event/key references, uniqueness of key/event identifiers, and payload digest.
+- `canonicalJson(array $payload)`: recursively sorts associative keys, preserves list order, emits UTF-8 Unicode and slashes without escaping, omits insignificant whitespace, and fails on JSON encoding errors.
+
+The codec reports `root_signature_verified = false` and `snapshot_chain_verified = false` on successful structural validation. This is intentional: TR-01 does not authenticate a root signature or establish chain continuity.
+
+Dedicated tests cover valid genesis sealing, digest validation, associative key-order invariance, list-order sensitivity, missing fields, unsupported versions, impossible calendar dates, predecessor shape, key fingerprint mismatch, public-key length, duplicate identifiers, unknown key references, unknown event types, post-seal mutation, input immutability, invalid digest, and a structurally valid later-sequence payload.
+
+Not implemented by TR-01:
+- root-key bootstrap or signature verification;
+- snapshot chain continuity, rollback, gap, or fork detection;
+- immutable historical prefix comparison between snapshots;
+- lifecycle transition semantics or deterministic historical event replay;
+- checkpoint authorization at a historical time;
+- key compromise policy;
+- external retention or recovery.
+
+TR-01 MUST NOT be described as a complete trust registry. The next increment is TR-02: root-signed snapshot verification against an independently configured trust anchor.
