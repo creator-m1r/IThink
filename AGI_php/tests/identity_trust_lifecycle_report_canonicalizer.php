@@ -61,6 +61,17 @@ $event = [
     'supersedes_event_id' => null,
     'introduced_in_sequence' => 0,
 ];
+$activationEvent = [
+    'event_id' => 'report-key-a-activate',
+    'key_id' => 'report-key-a',
+    'event_type' => 'KEY_ACTIVATED',
+    'effective_at' => '2026-12-18T18:01:00Z',
+    'recorded_at' => '2026-12-18T18:01:00Z',
+    'reason_code' => 'INITIAL_ACTIVATION',
+    'evidence_refs' => ['operator-record:report-canonicalizer-activation'],
+    'supersedes_event_id' => null,
+    'introduced_in_sequence' => 0,
+];
 $unsigned = [
     'registry_format_version' => 1,
     'registry_id' => 'ithink-report-canonicalizer-test',
@@ -69,7 +80,7 @@ $unsigned = [
     'created_at' => '2026-12-18T18:00:00Z',
     'policy_id' => 'report-policy-v1',
     'keys' => [$key],
-    'events' => [$event],
+    'events' => [$event, $activationEvent],
 ];
 $sealedPayload = $codec->sealPayload($unsigned);
 if (($sealedPayload['status'] ?? null) !== 'IDENTITY_TRUST_REGISTRY_PAYLOAD_VALID') {
@@ -145,6 +156,23 @@ $tamperedDigestResult = $canonicalizer->verify($tamperedDigest);
 checkLifecycleReport('digest substitution is detected',
     ($tamperedDigestResult['diagnostics'][0]['diagnostic_code'] ?? null) === 'IDV-LR-003');
 
+$tamperedCompromiseHistory = $sealedReplay['sealed_report'];
+$tamperedCompromiseHistory['keys']['report-key-a']['compromise_history'][] = [
+    'event_id' => 'fabricated-compromise-event',
+    'event_type' => 'KEY_COMPROMISE_DECLARED',
+];
+$tamperedCompromiseResult = $canonicalizer->verify($tamperedCompromiseHistory);
+checkLifecycleReport('compromise history tampering is detected',
+    ($tamperedCompromiseResult['diagnostics'][0]['diagnostic_code'] ?? null) === 'IDV-LR-003');
+
+$reorderedTransitions = $sealedReplay['sealed_report'];
+$reorderedTransitions['keys']['report-key-a']['operational_transitions'] = array_reverse(
+    $reorderedTransitions['keys']['report-key-a']['operational_transitions']
+);
+$reorderedTransitionsResult = $canonicalizer->verify($reorderedTransitions);
+checkLifecycleReport('list order is preserved and reordering is detected',
+    ($reorderedTransitionsResult['diagnostics'][0]['diagnostic_code'] ?? null) === 'IDV-LR-003');
+
 $malformedDigest = $sealedReplay['sealed_report'];
 $malformedDigest['report_sha256'] = 'not-a-digest';
 $malformedDigestResult = $canonicalizer->verify($malformedDigest);
@@ -182,6 +210,10 @@ checkLifecycleReport('digest verification does not claim authenticity, trusted t
     ($verifiedReplay['report_authenticity_verified'] ?? true) === false
     && ($verifiedReplay['trusted_timestamp_verified'] ?? true) === false
     && ($verifiedReplay['independent_retention_verified'] ?? true) === false);
+
+checkLifecycleReport('sealed report contains no private-key material',
+    !str_contains(json_encode($sealedReplay['sealed_report'], JSON_THROW_ON_ERROR), base64_encode($rootSecret))
+    && !str_contains(json_encode($sealedReplay['sealed_report'], JSON_THROW_ON_ERROR), base64_encode(sodium_crypto_sign_secretkey($checkpointPair))));
 
 checkLifecycleReport('seal output explicitly states signature is absent',
     ($sealedReplay['signature_status'] ?? null) === 'NOT_SIGNED');
