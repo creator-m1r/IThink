@@ -8,12 +8,12 @@ namespace IThink\AgiPhp;
  */
 enum ExperimentStatus: string
 {
-    case DRAFT;
-    case PREFLIGHT;
-    case AUTHORIZATION_PENDING;
-    case AUTHORIZED;
-    case RUNNING;
-    case COMPLETED;
-    case ABORTED;
-    case FAILED;
+    case DRAFT = 'DRAFT';
+    case PREFLIGHT = 'PREFLIGHT';
+    case AUTHORIZATION_PENDING = 'AUTHORIZATION_PENDING';
+    case AUTHORIZED = 'AUTHORIZED';
+    case RUNNING = 'RUNNING';
+    case COMPLETED = 'COMPLETED';
+    case ABORTED = 'ABORTED';
+    case FAILED = 'FAILED';
 }

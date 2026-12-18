@@ -8,12 +8,12 @@ namespace IThink\AgiPhp;
  */
 enum ConclusionStatus: string
 {
-    case PENDING_ANALYSIS;
-    case ANALYZED;
-    case INDEPENDENTLY_CHECKED;
-    case REVIEW_PENDING;
-    case ADMITTED;
-    case REJECTED;
-    case QUALIFIED;
-    case REOPENED;
+    case PENDING_ANALYSIS = 'PENDING_ANALYSIS';
+    case ANALYZED = 'ANALYZED';
+    case INDEPENDENTLY_CHECKED = 'INDEPENDENTLY_CHECKED';
+    case REVIEW_PENDING = 'REVIEW_PENDING';
+    case ADMITTED = 'ADMITTED';
+    case REJECTED = 'REJECTED';
+    case QUALIFIED = 'QUALIFIED';
+    case REOPENED = 'REOPENED';
 }

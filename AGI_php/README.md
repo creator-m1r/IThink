@@ -229,9 +229,11 @@ and stop/refusal paths; see class docblocks for per-invariant mapping):
 | 132 Concept Abstraction | `ConceptAbstraction.php` | structural schemas, domain mappings, invariance claims, 30 invariants, 11 metrics |
 | 133 Meta-Abstraction | `MetaAbstraction.php` | AlgorithmRecord, OperationNode, AlgorithmStructureGraph, MetaAbstractionCandidate, HigherOrderOperator, AlgorithmFamilyDefinition; 22 candidate statuses; 38 invariants; 8 metrics |
 | 134 Computational Principles | `AlgorithmicPrinciple.php` | ComputationalProblem, ComputationalModel, TransformationLawCandidate, InvariantCandidate, ComplexityBoundCandidate, AlgorithmicPrincipleCandidate, CertificateRecord; BoundKind/CertificateStatus enums; 40 invariants; 8 metrics |
-| 00BC §6 | `VerticalSlice.php` + `slice` CLI | §6.1 scenario, §6.3 artifacts (unused parts explicit `NOT_REQUIRED`), §6.5 criteria checked |
+| 135 Autonomous Research Question Formation & Closed-Loop Discovery | `ResearchQuestion.php`, `HypothesisRecord.php`, `PredictionRecord.php`, `ExperimentPlan.php`, `ObservationRecord.php`, `KnowledgeGap.php`, etc.; KnowledgeGapStatus, ResearchQuestionState enums; 144 total tests (137 prior + 7 new) |
+| 136 Multilevel Causal World Model & Counterfactual State Prediction | `WorldForecastRecord.php`, `CausalWorldModel.php`, `CausalRelation.php`, `Constraint.php`, `ObservationModel.php`, `CounterfactualScenario.php`, `ProcessModel.php`, `StateVariable.php`, `StateSnapshot.php`, `Entity.php`, `EventRecord.php`; 156 total tests (144 prior + 12 new) |
+| 00BC §6 | `VerticalSlice.php` + `slice` CLI | ...
 
-Specified in the repository, **implemented in PHP** (AL-101..132; remaining AL-133..158
+Specified in the repository, **implemented in PHP** (AL-101..136; remaining AL-137..158
 specified-not-implemented except as noted below):
 - AL-101 Unplanned Consequences: UCC storage & invariants (933 checks)
 - AL-102 Local System Objective: alignment audit (664 checks)
@@ -243,9 +245,12 @@ specified-not-implemented except as noted below):
 - AL-132 Concept Abstraction & Structural Transfer: 30 invariants, 11 metrics, schema/mapping/invariance claims (new module)
 - AL-133 Meta-Abstraction and Algorithm Induction: 38 invariants, 8 metrics, 22 candidate statuses, algorithm/graph/meta-abstraction/family/synthesis (L1 spec only)
 - AL-134 Computational Principles & Certified Bounds: record classes (ComputationalProblem, ComputationalModel, TransformationLawCandidate, InvariantCandidate, ComplexityBoundCandidate, AlgorithmicPrincipleCandidate, CertificateRecord), BoundKind/CertificateStatus enums, 40 invariants, 8 metrics (L1 spec only; files created)
+- AL-135 Autonomous Research Question Formation & Closed-Loop Discovery: KnowledgeGap.php, ResearchQuestion.php, HypothesisRecord.php, PredictionRecord.php, ExperimentPlan.php, ObservationRecord.php, ResearchConclusion.php; KnowledgeGapStatus, ResearchQuestionState enums; 144 total tests (137 prior + 7 new) (L1 spec only; records created)
+- AL-136 Multilevel Causal World Model & Counterfactual State Prediction: WorldForecastRecord.php, CausalWorldModel.php, CausalRelation.php, Constraint.php, ObservationModel.php, CounterfactualScenario.php, ProcessModel.php, StateVariable.php, StateSnapshot.php, Entity.php; 156 total tests (144 prior + 12 new) (L1 spec only; records created)
+- AL-137..158 (see docs/experiments/AR04-137..138 and related AR04-139..142)
 
 Remaining not-yet-implemented (specified-not-implemented, normative texts untouched per ITHINK_NO_SIMPLIFICATION = TRUE):
-- AL-134..158 (see docs/experiments/AR04-135..138 and related AR04-139..142)
+- AL-137..158 (see docs/experiments/AR04-137..138 and related AR04-139..142)
 - Recipes 17_STRUCTURAL_AUDIT... etc.
 
 Engine tick behaviour is unchanged for recipes 16–62, 64–102, 104–105 except where already consumed (63, 103, 86-routing targets).

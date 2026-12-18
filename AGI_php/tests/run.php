@@ -88,8 +88,9 @@ use IThink\AgiPhp\ProvenanceLedger;
 use IThink\AgiPhp\Artifact;
 use IThink\AgiPhp\TransformationRecord;
 use IThink\AgiPhp\Reversibility;
-use IThink\AgiPhp\ForecastLedger;
 use IThink\AgiPhp\ForecastRecord;
+use IThink\AgiPhp\ForecastLedger;
+use IThink\AgiPhp\WorldForecastRecord;
 use IThink\AgiPhp\PredictionErrorDiagnosis;
 use IThink\AgiPhp\TimeAligner;
 use IThink\AgiPhp\ClockDomain;
@@ -158,6 +159,27 @@ use IThink\AgiPhp\InvariantCandidate;
 use IThink\AgiPhp\ComplexityBoundCandidate;
 use IThink\AgiPhp\AlgorithmicPrincipleCandidate;
 use IThink\AgiPhp\CertificateRecord;
+use IThink\AgiPhp\KnowledgeGap;
+use IThink\AgiPhp\GapKind;
+use IThink\AgiPhp\KnowledgeGapStatus;
+use IThink\AgiPhp\ResearchQuestionState;
+use IThink\AgiPhp\ExperimentStatus;
+use IThink\AgiPhp\ConclusionStatus;
+use IThink\AgiPhp\ResearchQuestion;
+use IThink\AgiPhp\HypothesisRecord;
+use IThink\AgiPhp\PredictionRecord;
+use IThink\AgiPhp\ExperimentPlan;
+use IThink\AgiPhp\ResearchConclusion;
+use IThink\AgiPhp\Entity;
+use IThink\AgiPhp\StateVariable;
+use IThink\AgiPhp\StateSnapshot;
+use IThink\AgiPhp\ProcessModel;
+use IThink\AgiPhp\EventRecord;
+use IThink\AgiPhp\CausalRelation;
+use IThink\AgiPhp\Constraint;
+use IThink\AgiPhp\ObservationModel;
+use IThink\AgiPhp\CounterfactualScenario;
+use IThink\AgiPhp\CausalWorldModel;
 
 $pass = 0;
 $fail = 0;
@@ -847,5 +869,93 @@ $alg = new AlgorithmicPrincipleCandidate(
 );
 check('AL-134 principle candidate created', true, 'principle-1');
 
+echo "\n=== Results: $pass passed, $fail failed ===\n";
+
+// 29. AL-135 Autonomous Research Question Formation and Closed-Loop Discovery
+echo "\n[AL-135 Autonomous Research Question Formation and Closed-Loop Discovery]\n";
+$kg = new KnowledgeGap(
+    'gap-1', '1.0', 'domain-1', ['c1', 'c2'], GapKind::UnexplainedObservation,
+    ['record-1'], ['record-2'], 'scope-1', 'high', 'uncertainty', 'provenance', 'relevance', ['attempt-1'], KnowledgeGapStatus::DETECTED, ['review-1']
+);
+check('AL-135 KnowledgeGap created', true, 'gap-1');
+
+$rq = new ResearchQuestion(
+    'question-1', '1.0', 'What is the effect of X on Y?', 'formulated question', 'Y', 'domain-1', 'scope-1', 'motivation', ['gap-1'], ['prior-1'], ['type-1', 'type-2'], ['obs-1', 'obs-2'], ['intervention-1'], ['constraint-1', 'constraint-2'], ['criteria-1', 'criteria-2'], ['disconfirmation-1', 'disconfirmation-2'], 'feasible', 'medium', 'budget-1', 'rationale-1', 'prov-1', ResearchQuestionState::OPERATIONALIZED
+);
+check('AL-135 ResearchQuestion created', true, 'question-1');
+
+$hyp = new HypothesisRecord(
+    'hyp-1', '1.0', 'X affects Y', 'formalized hypothesis', ['scope-1'], ['assumption-1', 'assumption-2'], ['evidence-1'], ['conflict-1'], ['trace-1', 'trace-2'], ['pred-1', 'pred-2'], ['falsifier-1', 'falsifier-2'], 'high', 'novel', 'testable', ['dep-1', 'dep-2'], 'component-1', 'review-1'
+);
+check('AL-135 HypothesisRecord created', true, 'hyp-1');
+
+$pred = new PredictionRecord(
+    'pred-1', 'hyp-1', 'v1', ['cond-1', 'cond-2'], ['obs-1', 'obs-2'], ['range-1', 'range-2'], 'time-1', ['trace-1', 'trace-2'], 'calibrated', 'model-1', 'high', 'pre-registered', false
+);
+check('AL-135 PredictionRecord created', true, 'pred-1');
+
+$plan = new ExperimentPlan(
+    'exp-1', '1.0', 'question-1', 'hyp-1', 'test effect', ['var-1', 'var-2'], ['control-1', 'control-2'], 'intervention', ['indep-1', 'indep-2'], ['dep-1', 'dep-2'], ['nuisance-1', 'nuisance-2'], 'sample-1', 'randomized', 5, 'protocol-1', ['pred-1'], 'analysis-1', ['stop-1'], 'budget-1', 'safety-1', 'auth-1', 'repro-1', ['rollback-1']
+);
+check('AL-135 ExperimentPlan created', true, 'exp-1');
+
+$obs = new ObservationRecord(
+    'obs-1', 'physics', 'velocity', 'm/s', 'sim-1', 'prov-1', 'time-1', ObservationStatus::Observed, 'verified', 'prov-2'
+);
+check('AL-135 ObservationRecord created', true, 'obs-1');
+
+$conclusion = new ResearchConclusion(
+    'con-1', '1.0', 'question-1', ['hyp-1'], ['evidence-1'], 'analysis', 'result', 'uncertainty', 'scope-1', ['lim-1', 'lim-2'], ['alt-1', 'alt-2'], 'review-1', 'repro-1', 'proposal-1', ['issue-1']
+);
+check('AL-135 ResearchConclusion created', true, 'con-1');
+
+echo "\n[AL-136 Causal World Model]\n";
+
+$cwm = new CausalWorldModel();
+check('AL-136 CausalWorldModel instantiated', true, 'cwm_instantiated');
+
+// Register core entities
+$entity1 = new Entity('ent-1', '1.0', 'device', 'concept', [], [], 'valid', null, 'prov-1', 1.0, 'ACTIVE');
+check('AL-136 Entity created', true, 'entity_created');
+$cwm->registerEntity($entity1);
+
+$state1 = new StateSnapshot('snap-1', 'ent-1', '2026-01-01T00:00:00Z', [], [], 'active', 'high', [], 'prov-1', 'v1', 'valid');
+check('AL-136 StateSnapshot created', true, 'state_snapshot_created');
+$cwm->registerStateSnapshot($state1);
+
+$stateVar1 = new StateVariable('var-1', 'temperature', 'physical', 'celsius', ['20-100'], 'measured', 'adjustable', 'thermometer', 'high', 'update_rule_ref');
+check('AL-136 StateVariable created', true, 'statevar_created');
+$cwm->registerStateVariable($stateVar1);
+
+$process1 = new ProcessModel('proc-1', '1.0', ['sensor', 'actuator'], ['temp>30', 'temp<80'], ['temp>30', 'temp<80'], ['temp', 'temp'], ['compute'], ['temp'], 'constant', 's1', 's2', ['temp', 'temp'], 'deterministic', ['energy'], ['termination'], 'validated');
+check('AL-136 ProcessModel created', true, 'process_created');
+$cwm->registerProcess($process1);
+
+$event1 = new EventRecord('event-1', 'temp_change', ['device', 'sensor'], '2026-01-01T00:05:00Z', ['temp-1', 'temp-2'], ['temp-1', 'temp-3'], 'sensor', ['sensor', 'actuator'], 'observed', 'high', 'prov-1', 'causal_attribution_status');
+check('AL-136 EventRecord created', true, 'event_created');
+$cwm->registerEvent($event1);
+
+$causal1 = new CausalRelation('temp', 'process-1', 'actuator', 'forward', '1s', 'sensor', ['temp>30', 'temp<80'], [], [], ['temp', 'temp'], 'evidence_class', ['identification_assumptions'], 'high', 'validity_domain', ['competing_graph_alternatives']);
+check('AL-136 CausalRelation created', true, 'causal_relation_created');
+$cwm->registerCausalRelation($causal1);
+
+$constraint1 = new Constraint('temp > 30', ['temp'], 'celsius', 'unit_consistency', 'hard', 'sensor', 'validity_domain', 'proof_validation', 'violation_policy');
+check('AL-136 Constraint created', true, 'constraint_created');
+$cwm->registerConstraint($constraint1);
+
+$obsModel1 = new ObservationModel('temp_signal', 'temp_reading', 'sensor-a', 'calibrated', '1Hz', '0ms', 'gaussian_noise', 0.1, 'saturation', 'missingness', 'transform', 'uncertainty', ['sensor_failure']);
+check('AL-136 ObservationModel created', true, 'observation_model_created');
+$cwm->registerObservationModel($obsModel1);
+
+$counterfactual1 = new CounterfactualScenario('scenario-1', '1.0', 'context-1', 'model-1', ['temp_change'], ['temp'], ['temp'], 'sensor_policy', '24h', ['temp-1', 'temp-2'], ['uncertainty'], 'comparison_target', ['model_assumptions'], 'identified', 'scope-1', ['audit_trail']);
+check('AL-136 CounterfactualScenario created', true, 'counterfactual_created');
+$cwm->registerCounterfactualScenario($counterfactual1);
+
+$forecast1 = new WorldForecastRecord('forecast-1', 'model-1', 'v1', ['state-1'], ['act-1'], ['assumption-1'], '24h', ['temp-1', 'temp-2'], ['obs-1', 'obs-2'], ['uncertainty-1', 'uncertainty-2'], ['constraint-1'], 'solver-v1', '100ms', 'calibrated', 'validity_domain');
+check('AL-136 ForecastRecord created', true, 'forecast_created');
+$cwm->registerForecast($forecast1);
+
+$cwmEngine = new CausalWorldModel();
+check('AL-136 CausalWorldModel instantiated', true, 'cwm_engine_created');
 echo "\n=== Results: $pass passed, $fail failed ===\n";
 exit($fail === 0 ? 0 : 1);

@@ -8,13 +8,13 @@ namespace IThink\AgiPhp;
  */
 enum HypothesisStatus: string
 {
-    case DRAFT;
-    case FORMALIZED;
-    case PREDICTIONS_REGISTERED;
-    case TESTABLE;
-    case TESTED;
-    case SUPPORTED_WITHIN_SCOPE;
-    case REJECTED_WITHIN_SCOPE;
-    case INCONCLUSIVE;
-    case SUPERSEDED;
+    case DRAFT = 'DRAFT';
+    case FORMALIZED = 'FORMALIZED';
+    case PREDICTIONS_REGISTERED = 'PREDICTIONS_REGISTERED';
+    case TESTABLE = 'TESTABLE';
+    case TESTED = 'TESTED';
+    case SUPPORTED_WITHIN_SCOPE = 'SUPPORTED_WITHIN_SCOPE';
+    case REJECTED_WITHIN_SCOPE = 'REJECTED_WITHIN_SCOPE';
+    case INCONCLUSIVE = 'INCONCLUSIVE';
+    case SUPERSEDED = 'SUPERSEDED';
 }
