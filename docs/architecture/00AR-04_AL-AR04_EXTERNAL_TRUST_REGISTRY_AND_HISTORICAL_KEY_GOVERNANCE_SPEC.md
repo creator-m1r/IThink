@@ -3,7 +3,7 @@
 **Идентификатор:** AL-AR04-IDV-TRUST-001  
 **Версия:** 1.0.0  
 **Дата:** 2026-12-18  
-**Статус:** PARTIALLY IMPLEMENTED — TR-01 CANONICAL SNAPSHOT CODEC; ROOT AUTHENTICATION AND LIFECYCLE GOVERNANCE NOT IMPLEMENTED  
+**Статус:** PARTIALLY IMPLEMENTED — TR-01 CANONICAL SNAPSHOT CODEC AND TR-02 ROOT SIGNATURE VERIFICATION; SNAPSHOT CHAIN AND LIFECYCLE GOVERNANCE NOT IMPLEMENTED  
 **Область:** Identity checkpoint signatures, trust anchors, public-key lifecycle, historical validation  
 **Нормативное правило:** `ITHINK_NO_SIMPLIFICATION = TRUE`
 
@@ -531,9 +531,10 @@ As of this specification:
 - Ed25519 checkpoint signature verification exists.
 - The checkpoint verifier accepts a caller-supplied key array and checks `status = ACTIVE`.
 - TR-01 canonical trust-registry payload codec and structural validator are implemented in `IdentityTrustRegistrySnapshotCodec` with a dedicated deterministic test file and CI step.
+- TR-02 root signature verification is implemented in `IdentityTrustRegistryRootSignatureVerifier`; it accepts root anchors only as caller-supplied configuration, verifies the canonical sealed payload using Ed25519, and has dedicated negative and positive tests in CI.
 - Checkpoint digest and detached signature are independently checked.
 - The verifier explicitly reports that trust-registry source authenticity is not verified.
-- Root-signed trust-registry snapshot authentication, snapshot-chain continuity, historical key validity, root-key bootstrap, and key lifecycle event replay are not implemented.
+- Snapshot-chain continuity, historical key validity, root-key bootstrap procedure, and key lifecycle event replay are not implemented. TR-02 verifies a root signature only against the independently supplied root-anchor configuration; it does not prove that the deployment bootstrapped that configuration correctly.
 - No production root or checkpoint private key is stored in the repository.
 
 This document is a design contract, not evidence that the trust registry has been implemented. AL-AR04 identity governance remains incomplete until the implementation and acceptance gates above are independently verified.
@@ -567,3 +568,34 @@ Not implemented by TR-01:
 - external retention or recovery.
 
 TR-01 MUST NOT be described as a complete trust registry. The next increment is TR-02: root-signed snapshot verification against an independently configured trust anchor.
+
+
+## 19. TR-02 implementation evidence — root-signed snapshot verification
+
+**Implementation status:** implemented in repository; the CI run for the introducing commits must pass before this increment is marked CI-verified.
+
+Files:
+- `AGI_php/src/Identity/IdentityTrustRegistryRootSignatureVerifier.php`
+- `AGI_php/tests/identity_trust_registry_root_signature.php`
+- CI step: `Run identity trust registry root signature tests`
+
+Public operation:
+`verify(array $payload, array $envelope, array $configuredRootAnchors): array`.
+
+The verifier:
+1. Validates the complete sealed payload through `IdentityTrustRegistrySnapshotCodec`.
+2. Validates the root signature envelope version, algorithm, root key identifier, and signature encoding.
+3. Resolves the exact root key identifier only from the caller-supplied configured root-anchor map.
+4. Requires the configured record to repeat the exact key ID and declare Ed25519 and ACTIVE status.
+5. Strictly decodes the configured public key and signature.
+6. Verifies the configured root key's SHA-256 fingerprint.
+7. Verifies the detached Ed25519 signature over canonical JSON of the complete payload, including `registry_payload_sha256`.
+8. Returns separate payload-digest, root-signature, snapshot-chain, and lifecycle flags.
+
+The verifier never reads or generates private keys and never mutates the payload, envelope, or anchor configuration. A root key mentioned only by the envelope is not trusted. The snapshot cannot supply its own trust anchor.
+
+Dedicated tests cover valid genesis authentication, unconfigured root ID, inactive anchor, incorrect public-key fingerprint, malformed public-key encoding, invalid signature, modified payload, unsupported algorithm, missing root ID, input immutability, and exact map-key/anchor-ID matching.
+
+The invalid-signature fixture uses a fixed all-zero signature byte sequence; no random fixture affects test determinism.
+
+TR-02 does not validate genesis bootstrap ceremony, registry chain continuity, sequence gaps, rollback, forks, immutable historical prefixes, key lifecycle transitions, checkpoint key authorization, or trusted timestamps. Those remain separate increments and gates.
