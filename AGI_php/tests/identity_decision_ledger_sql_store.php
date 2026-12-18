@@ -5,6 +5,7 @@ require_once __DIR__ . '/../src/autoload.php';
 
 use IThink\AgiPhp\Identity\IdentityDecisionLedger;
 use IThink\AgiPhp\Identity\IdentityDecisionLedgerSqlStore;
+use IThink\AgiPhp\Identity\IdentityLedgerIntegrityMonitor;
 
 $passed = 0;
 $failed = 0;
@@ -148,6 +149,55 @@ try {
         ($afterContention['record_count'] ?? null) === 2
         && ($afterContention['head_hash'] ?? null) === $restoredAgain['head_hash']
         && $domain->validate($afterContention['ledger'])['status'] === 'IDENTITY_DECISION_LEDGER_VALID');
+
+    // Independent read-only integrity monitor and detached checkpoint.
+    $monitor = new IdentityLedgerIntegrityMonitor($storeA);
+    $localIntegrity = $monitor->inspect('identity-review-main');
+    checkSqlStore('integrity monitor verifies local reconstructed chain',
+        $localIntegrity['status'] === 'IDENTITY_INTEGRITY_VERIFIED_LOCAL'
+        && ($localIntegrity['repair_performed'] ?? true) === false);
+
+    $checkpointResult = $monitor->createCheckpoint($restoredAgain, '2026-12-18T19:06:00Z');
+    checkSqlStore('integrity monitor creates deterministic checkpoint payload',
+        $checkpointResult['status'] === 'IDENTITY_CHECKPOINT_CREATED');
+    $checkpoint = $checkpointResult['checkpoint'];
+    $anchoredIntegrity = $monitor->inspect('identity-review-main', $checkpoint);
+    checkSqlStore('matching independent checkpoint verifies current head',
+        $anchoredIntegrity['status'] === 'IDENTITY_INTEGRITY_VERIFIED_WITH_CHECKPOINT'
+        && ($anchoredIntegrity['checks']['checkpoint'] ?? null) === 'MATCH');
+
+    $wrongCheckpoint = $checkpoint;
+    $wrongCheckpoint['head_hash'] = hash('sha256', 'different trusted head');
+    $payloadForDigest = $wrongCheckpoint;
+    unset($payloadForDigest['checkpoint_sha256']);
+    $canonicalize = static function ($value) use (&$canonicalize) {
+        if (!is_array($value)) {
+            return $value;
+        }
+        if (array_is_list($value)) {
+            return array_map($canonicalize, $value);
+        }
+        ksort($value, SORT_STRING);
+        foreach ($value as $key => $item) {
+            $value[$key] = $canonicalize($item);
+        }
+        return $value;
+    };
+    $wrongCheckpoint['checkpoint_sha256'] = hash('sha256', json_encode(
+        $canonicalize($payloadForDigest),
+        JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR
+    ));
+    $mismatch = $monitor->inspect('identity-review-main', $wrongCheckpoint);
+    checkSqlStore('validly digested but divergent checkpoint is rejected',
+        $mismatch['status'] === 'IDENTITY_INTEGRITY_FAILED'
+        && ($mismatch['checks']['checkpoint'] ?? null) === 'MISMATCH');
+
+    $damagedCheckpoint = $checkpoint;
+    $damagedCheckpoint['record_count'] = 999;
+    $invalidCheckpoint = $monitor->inspect('identity-review-main', $damagedCheckpoint);
+    checkSqlStore('checkpoint payload tampering detected by checkpoint digest',
+        $invalidCheckpoint['status'] === 'IDENTITY_INTEGRITY_FAILED'
+        && ($invalidCheckpoint['checks']['checkpoint'] ?? null) === 'INVALID');
 
     // Simulate out-of-band database tampering. The store must detect it rather
     // than silently recomputing hashes or repairing the chain.
