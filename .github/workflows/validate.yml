@@ -28,6 +28,9 @@ jobs:
       - name: Run AGI PHP deterministic test suite
         run: php AGI_php/tests/run.php
 
+      - name: Run identifier lexer fixture suite
+        run: php AGI_php/tests/identity_lexer.php
+
       - name: Validate IThink documentation structure
         # Fails on hidden contradictions (E-codes). Disclosed debt (D-codes)
         # and template warnings (W-codes) are reported but do not fail the run.
