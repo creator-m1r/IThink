@@ -257,7 +257,8 @@ $clearance = lifecycleEvent('a-compromise-clear', 'key-a', 'KEY_COMPROMISE_CLEAR
 $cleared = $run([$keyA], [$registerA, $activateA, $unknownCompromise, $clearance]);
 checkLifecycle('compromise clearance closes overlay without changing ACTIVE operational state',
     ($cleared['keys']['key-a']['operational_state'] ?? null) === 'ACTIVE'
-    && ($cleared['keys']['key-a']['unresolved_compromise_event_id'] ?? 'not-null') === null);
+    && array_key_exists('unresolved_compromise_event_id', $cleared['keys']['key-a'])
+    && $cleared['keys']['key-a']['unresolved_compromise_event_id'] === null);
 
 $wrongClearance = lifecycleEvent('a-compromise-clear-wrong', 'key-a', 'KEY_COMPROMISE_CLEARED', '2026-12-18T18:04:00Z', '2026-12-18T18:04:00Z', 'a-register', ['clearance_basis' => 'Incorrect reference'], ['incident:clearance-006']);
 $wrongClearanceResult = $run([$keyA], [$registerA, $activateA, $unknownCompromise, $wrongClearance]);
