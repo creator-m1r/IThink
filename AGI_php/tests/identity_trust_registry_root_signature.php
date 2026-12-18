@@ -112,7 +112,7 @@ checkTrustRoot('malformed root public-key encoding rejected',
     ($verifier->verify($payload, $envelope, $badEncoding)['diagnostics'][0]['diagnostic_code'] ?? null) === 'IDV-TR-005');
 
 $wrongSignature = $envelope;
-$wrongSignature['signature_base64'] = base64_encode(random_bytes(SODIUM_CRYPTO_SIGN_BYTES));
+$wrongSignature['signature_base64'] = base64_encode(str_repeat("\\0", SODIUM_CRYPTO_SIGN_BYTES));
 checkTrustRoot('invalid detached root signature rejected',
     ($verifier->verify($payload, $wrongSignature, $anchors)['diagnostics'][0]['diagnostic_code'] ?? null) === 'IDV-TR-006');
 
