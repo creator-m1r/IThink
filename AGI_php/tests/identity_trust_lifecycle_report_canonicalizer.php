@@ -212,8 +212,23 @@ checkLifecycleReport('sealing refuses input that already claims report authentic
 checkLifecycleReport('sealed payload carries explicit non-authenticity and non-retention markers',
     ($sealedReplay['sealed_report']['report_signature_status'] ?? null) === 'NOT_SIGNED'
     && ($sealedReplay['sealed_report']['report_authenticity_verified'] ?? true) === false
+    && ($sealedReplay['sealed_report']['source_chain_reverified'] ?? true) === false
     && ($sealedReplay['sealed_report']['trusted_timestamp_verified'] ?? true) === false
     && ($sealedReplay['sealed_report']['independent_retention_verified'] ?? true) === false);
+
+$forgedSourceValidation = $sealedReplay['sealed_report'];
+$forgedSourceValidation['source_chain_reverified'] = true;
+unset($forgedSourceValidation['report_sha256']);
+$forgedSourceValidation['report_sha256'] = hash('sha256', $codec->canonicalJson($forgedSourceValidation));
+$forgedSourceValidationResult = $canonicalizer->verify($forgedSourceValidation);
+checkLifecycleReport('source-chain revalidation claim rejected even with recomputed digest',
+    ($forgedSourceValidationResult['diagnostics'][0]['diagnostic_code'] ?? null) === 'IDV-LR-002');
+
+$inputWithSourceValidationClaim = $replayReport;
+$inputWithSourceValidationClaim['source_chain_reverified'] = true;
+$inputWithSourceValidationClaimResult = $canonicalizer->seal($inputWithSourceValidationClaim);
+checkLifecycleReport('sealing refuses a producer report claiming revalidation by this component',
+    ($inputWithSourceValidationClaimResult['diagnostics'][0]['diagnostic_code'] ?? null) === 'IDV-LR-002');
 
 $alreadySealed = $canonicalizer->seal($sealedReplay['sealed_report']);
 checkLifecycleReport('already sealed report cannot be sealed a second time',
