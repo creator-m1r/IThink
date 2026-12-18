@@ -3,7 +3,7 @@
 **Идентификатор:** AL-AR04-IDV-TRUST-001  
 **Версия:** 1.0.0  
 **Дата:** 2026-12-18  
-**Статус:** PARTIALLY IMPLEMENTED — TR-01–TR-03 VERIFIED; TR-04 LC-01–LC-06 VERIFIED ON COMMIT `2d896cf23529143db30bceb3063847916ba7cb68`; LC-07 PACKAGE AND RECEIPT COMPONENTS ADDED; LC-07 CI PENDING  
+**Статус:** PARTIALLY IMPLEMENTED — TR-01–TR-03 VERIFIED; TR-04 LC-01–LC-06 VERIFIED ON COMMIT `2d896cf23529143db30bceb3063847916ba7cb68`; LC-07 PACKAGE, RECEIPT AND READ-BACK COMPONENTS VERIFIED ON COMMIT `1401744ce9e868477cc96ab36fe91fd512156077`  
 **Область:** Identity checkpoint signatures, trust anchors, public-key lifecycle, historical validation  
 **Нормативное правило:** `ITHINK_NO_SIMPLIFICATION = TRUE`
 
@@ -688,4 +688,4 @@ The verifier's success does not prove trusted time, retention-policy enforcement
 
 Added `IdentityTrustLifecycleRetentionReadBackVerifier`, which accepts an already retrieved package and verifies exact canonical digest equality against the expected package bound by a signed provider receipt. This is a read-back content comparison only; the class performs no retrieval, transport authentication, trusted timestamping, future availability proof, or retention enforcement.
 
-The retention test suite now contains 24 assertions/cases. Full CI verification is pending.
+The retention test suite contains 24 assertions/cases. Full workflow passed on commit `1401744ce9e868477cc96ab36fe91fd512156077`.
