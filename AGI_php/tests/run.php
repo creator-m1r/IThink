@@ -1774,7 +1774,6 @@ check('AL-134 principle candidate created', true, 'principle-1');
 
 
 
-echo "\n=== Results: $pass passed, $fail failed ===\n";
 
 
 
