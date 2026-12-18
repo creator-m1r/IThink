@@ -201,7 +201,7 @@ checkTrustChain('new key retroactively inserted into earlier sequence rejected',
     ($retroactiveResult['diagnostics'][0]['diagnostic_code'] ?? null) === 'IDV-TR-010');
 
 $badSignature = $snapshot1;
-$badSignature['envelope']['signature_base64'] = base64_encode(str_repeat("\\0", SODIUM_CRYPTO_SIGN_BYTES));
+$badSignature['envelope']['signature_base64'] = base64_encode(str_repeat("\0", SODIUM_CRYPTO_SIGN_BYTES));
 $badSignatureResult = $validator->validateChain([$genesis, $badSignature], $anchors);
 checkTrustChain('snapshot with invalid root signature rejected',
     ($badSignatureResult['root_signature_report']['diagnostics'][0]['diagnostic_code'] ?? null) === 'IDV-TR-006');
