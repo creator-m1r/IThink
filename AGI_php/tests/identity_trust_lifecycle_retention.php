@@ -8,6 +8,8 @@ use IThink\AgiPhp\Identity\IdentityTrustLifecycleReportCanonicalizer;
 use IThink\AgiPhp\Identity\IdentityTrustLifecycleRetentionPackageBuilder;
 use IThink\AgiPhp\Identity\IdentityTrustLifecycleRetentionReceiptVerifier;
 use IThink\AgiPhp\Identity\IdentityTrustLifecycleRetentionReadBackVerifier;
+use IThink\AgiPhp\Identity\IdentityTrustLifecycleRetentionStorageAdapterInterface;
+use IThink\AgiPhp\Identity\IdentityTrustLifecycleRetentionTransportCoordinator;
 use IThink\AgiPhp\Identity\IdentityTrustRegistryRootSignatureVerifier;
 use IThink\AgiPhp\Identity\IdentityTrustRegistrySnapshotChainValidator;
 use IThink\AgiPhp\Identity\IdentityTrustRegistrySnapshotCodec;
@@ -294,6 +296,92 @@ $inputTrustBefore = $providerTrust;
 $receiptVerifier->verify($package, $envelope, $providerTrust);
 checkRetention('verification does not mutate package receipt or trust configuration',
     $package === $inputPackageBefore && $envelope === $inputEnvelopeBefore && $providerTrust === $inputTrustBefore);
+
+
+$transportCoordinator = new IdentityTrustLifecycleRetentionTransportCoordinator(
+    $packageBuilder,
+    $receiptVerifier,
+    $readBackVerifier,
+    $codec
+);
+$adapter = new class($package, $envelope) implements IdentityTrustLifecycleRetentionStorageAdapterInterface {
+    public array $putKeys = [];
+    public array $getIds = [];
+    public function __construct(private array $package, private array $receipt) {}
+    public function putPackage(array $package, string $idempotencyKey): array {
+        $this->putKeys[] = $idempotencyKey;
+        return $this->receipt;
+    }
+    public function getPackage(string $storageObjectId): array {
+        $this->getIds[] = $storageObjectId;
+        return $this->package;
+    }
+};
+$stored = $transportCoordinator->store($package, $adapter, $providerTrust);
+checkRetention('transport submits valid package and verifies returned provider receipt',
+    ($stored['status'] ?? null) === 'IDENTITY_TRUST_RETENTION_TRANSPORT_SUBMISSION_RECEIPT_VERIFIED'
+    && ($stored['provider_signature_verified'] ?? false) === true
+    && count($adapter->putKeys) === 1);
+
+$storedAgain = $transportCoordinator->store($package, $adapter, $providerTrust);
+checkRetention('repeated package submission derives the same deterministic idempotency key',
+    ($storedAgain['idempotency_key'] ?? null) === ($stored['idempotency_key'] ?? null)
+    && count($adapter->putKeys) === 2);
+
+checkRetention('coordinator does not claim authenticated transport or durable retention',
+    ($stored['transport_channel_authenticated'] ?? true) === false
+    && ($stored['retention_policy_enforcement_verified'] ?? true) === false
+    && ($stored['object_read_back_verified'] ?? true) === false);
+
+$transportReadBack = $transportCoordinator->readBack($package, $envelope, $adapter, $providerTrust);
+checkRetention('transport read-back retrieves receipt object and verifies exact package content',
+    ($transportReadBack['status'] ?? null) === 'IDENTITY_TRUST_RETENTION_TRANSPORT_READ_BACK_VERIFIED'
+    && ($transportReadBack['retrieved_content_matches_receipt_bound_package'] ?? false) === true
+    && count($adapter->getIds) === 1
+    && $adapter->getIds[0] === $receipt['storage_object_id']);
+
+$invalidPackageAdapter = new class implements IdentityTrustLifecycleRetentionStorageAdapterInterface {
+    public int $calls = 0;
+    public function putPackage(array $package, string $idempotencyKey): array { $this->calls++; return []; }
+    public function getPackage(string $storageObjectId): array { $this->calls++; return []; }
+};
+checkRetention('invalid package is rejected before storage adapter invocation',
+    ($transportCoordinator->store([], $invalidPackageAdapter, $providerTrust)['adapter_called'] ?? true) === false
+    && $invalidPackageAdapter->calls === 0);
+
+$invalidReceiptAdapter = new class implements IdentityTrustLifecycleRetentionStorageAdapterInterface {
+    public int $calls = 0;
+    public function putPackage(array $package, string $idempotencyKey): array { $this->calls++; return []; }
+    public function getPackage(string $storageObjectId): array { $this->calls++; return []; }
+};
+checkRetention('invalid receipt is rejected before read-back adapter invocation',
+    ($transportCoordinator->readBack($package, [], $invalidReceiptAdapter, $providerTrust)['adapter_called'] ?? true) === false
+    && $invalidReceiptAdapter->calls === 0);
+
+$throwingAdapter = new class implements IdentityTrustLifecycleRetentionStorageAdapterInterface {
+    public function putPackage(array $package, string $idempotencyKey): array { throw new RuntimeException('simulated provider timeout'); }
+    public function getPackage(string $storageObjectId): array { throw new RuntimeException('simulated provider outage'); }
+};
+$submissionFailure = $transportCoordinator->store($package, $throwingAdapter, $providerTrust);
+checkRetention('adapter submission exception is converted to explicit failure without automatic retry',
+    ($submissionFailure['status'] ?? null) === 'IDENTITY_TRUST_RETENTION_TRANSPORT_REJECTED'
+    && ($submissionFailure['automatic_retry_performed'] ?? true) === false
+    && ($submissionFailure['adapter_called'] ?? false) === true);
+
+$retrievalFailure = $transportCoordinator->readBack($package, $envelope, $throwingAdapter, $providerTrust);
+checkRetention('adapter retrieval exception is surfaced without claiming read-back success',
+    ($retrievalFailure['status'] ?? null) === 'IDENTITY_TRUST_RETENTION_TRANSPORT_REJECTED'
+    && ($retrievalFailure['adapter_called'] ?? false) === true);
+
+$alteredStorageAdapter = new class($alteredReadBack, $envelope) implements IdentityTrustLifecycleRetentionStorageAdapterInterface {
+    public function __construct(private array $package, private array $receipt) {}
+    public function putPackage(array $package, string $idempotencyKey): array { return $this->receipt; }
+    public function getPackage(string $storageObjectId): array { return $this->package; }
+};
+$alteredStorageResult = $transportCoordinator->readBack($package, $envelope, $alteredStorageAdapter, $providerTrust);
+checkRetention('transport rejects altered content returned by storage adapter',
+    ($alteredStorageResult['status'] ?? null) === 'IDENTITY_TRUST_RETENTION_TRANSPORT_REJECTED'
+    && ($alteredStorageResult['diagnostics'][0]['diagnostic_code'] ?? null) === 'IDV-RET-037');
 
 echo "\n=== IdentityTrustLifecycleRetention: {$passed} passed, {$failed} failed ===\n";
 exit($failed === 0 ? 0 : 1);
