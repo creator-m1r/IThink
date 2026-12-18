@@ -820,3 +820,11 @@ IThink — не утверждение, что мозг работает как 
 - 174 418 символов; 50 процедур AL317.01–AL317.50; 55 инвариантов INV317-01–INV317-55; 52 проектных тестовых сценария T317-01–T317-52; 125 проектных типов данных в 6 семействах.
 - Разделяет outcome, value, preference, utility, risk, uncertainty, normative constraints и recommendation. Описывает expected/non-expected utility, MCDA, outranking, lexicographic preferences, joint risks, tail risk, fairness, robust/adaptive decisions, value of information/computation, sensitivity, abstention и governance.
 - Рекомендация не является разрешением на действие; права, safety и hard constraints не компенсируются utility. L1; реализация и выполнение тестов не заявляются.
+
+
+## AL-AR04-318 — Causal Decision Evaluation, Intervention Planning and Counterfactual Policy Analysis
+
+- Спецификация: `docs/architecture/AL-AR04-318/00AR-04_AL-AR04-318_CAUSAL_DECISION_EVALUATION_INTERVENTION_PLANNING_AND_COUNTERFACTUAL_POLICY_ANALYSIS.md`.
+- 184 585 символов; 50 процедур AL318.01–AL318.50; 56 инвариантов INV318-01–INV318-56; 53 проектных тестовых сценария T318-01–T318-53; 123 проектных типа данных в 6 семействах.
+- Разделяет наблюдение, условное распределение, do-intervention и potential outcomes; описывает causal DAG/SCM, estimands, confounding/collider/selection bias, identification, target trial emulation, time-varying treatment, mediation, interference, counterfactual branches, sensitivity, transportability, policy feedback и ресурсные ограничения.
+- Неидентифицируемость — допустимый результат; counterfactual worlds не становятся фактами; causal estimate не является предпочтением или разрешением на действие. L1; реализация и выполнение тестов не заявляются.
