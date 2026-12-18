@@ -145,7 +145,7 @@ $activationBeforeRegistration = $run([$keyA], [$activateA, $registerA]);
 checkLifecycle('activation before registration rejected',
     ($activationBeforeRegistration['diagnostics'][0]['diagnostic_code'] ?? null) === 'IDV-LC-003');
 
-$duplicateRegistration = $run([$keyA], [$registerA, $registerA]);
+$duplicateRegistration = $run([$keyA], [$registerA, lifecycleEvent('a-register-duplicate', 'key-a', 'KEY_REGISTERED', '2026-12-18T18:00:30Z', '2026-12-18T18:00:30Z')]);
 checkLifecycle('duplicate registration rejected',
     ($duplicateRegistration['diagnostics'][0]['diagnostic_code'] ?? null) === 'IDV-LC-004');
 
