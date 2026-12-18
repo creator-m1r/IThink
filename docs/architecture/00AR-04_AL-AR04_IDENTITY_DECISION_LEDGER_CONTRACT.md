@@ -3,7 +3,7 @@
 **Идентификатор:** AL-AR04-IDV-LED-001  
 **Версия:** 1.0.0  
 **Дата:** 2026-12-18  
-**Статус:** IMPLEMENTED IN PART — PHP hash-chained ledger and end-to-end governance fixture pass the complete GitHub Actions validation run; SQL persistence and reviewer authentication remain unimplemented.  
+**Статус:** IMPLEMENTED IN PART — PHP hash-chained ledger and end-to-end governance fixture pass their focused tests; the strict calendar-date tests pass in the latest PHP validation stage; SQL persistence and reviewer authentication remain unimplemented.  
 **Реализация:** `AGI_php/src/Identity/IdentityDecisionLedger.php`  
 **Тесты:** `AGI_php/tests/identity_decision_ledger.php`  
 **Нормативное правило:** `ITHINK_NO_SIMPLIFICATION = TRUE`.
