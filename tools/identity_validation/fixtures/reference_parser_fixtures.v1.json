@@ -456,16 +456,8 @@
       "source": "AL-AR04-219-B01\n",
       "expected": [],
       "purpose": "reject unsupported subordinate suffix",
-      "expected_occurrences": [
-        {
-          "raw_token": "AL-AR04-219",
-          "byte_offset_start": 0,
-          "byte_offset_end_exclusive": 11,
-          "line_start": 1,
-          "column_start": 1
-        }
-      ],
-      "token_count": 1,
+      "expected_occurrences": [],
+      "token_count": 0,
       "expected_tokens": []
     },
     {
