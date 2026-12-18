@@ -59,6 +59,9 @@ jobs:
       - name: Run identity trust registry root signature tests
         run: php AGI_php/tests/identity_trust_registry_root_signature.php
 
+      - name: Run identity trust registry snapshot chain tests
+        run: php AGI_php/tests/identity_trust_registry_snapshot_chain.php
+
       - name: Validate IThink documentation structure
         # Fails on hidden contradictions (E-codes). Disclosed debt (D-codes)
         # and template warnings (W-codes) are reported but do not fail the run.
