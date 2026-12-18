@@ -71,6 +71,9 @@ jobs:
       - name: Run identity trust lifecycle retention package and receipt tests
         run: php AGI_php/tests/identity_trust_lifecycle_retention.php
 
+      - name: Run identity trust lifecycle retention transport tests
+        run: php AGI_php/tests/identity_trust_lifecycle_retention.php
+
       - name: Validate IThink documentation structure
         # Fails on hidden contradictions (E-codes). Disclosed debt (D-codes)
         # and template warnings (W-codes) are reported but do not fail the run.
