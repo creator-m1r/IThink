@@ -1,0 +1,130 @@
+<?php
+declare(strict_types=1);
+
+require_once __DIR__ . '/../src/autoload.php';
+
+use IThink\AgiPhp\Identity\IdentityDecisionLedger;
+use IThink\AgiPhp\Identity\IdentityDecisionLedgerSqlStore;
+
+$passed = 0;
+$failed = 0;
+function checkSqlStore(string $name, bool $condition, string $detail = ''): void
+{
+    global $passed, $failed;
+    if ($condition) {
+        echo "PASS {$name}\n";
+        $passed++;
+    } else {
+        echo "FAIL {$name}" . ($detail !== '' ? " — {$detail}" : '') . "\n";
+        $failed++;
+    }
+}
+
+if (!in_array('sqlite', PDO::getAvailableDrivers(), true)) {
+    fwrite(STDERR, "FAIL pdo_sqlite driver is required; skipping is prohibited.\n");
+    exit(1);
+}
+
+$dbFile = tempnam(sys_get_temp_dir(), 'ithink-id-ledger-');
+if ($dbFile === false) {
+    fwrite(STDERR, "FAIL unable to allocate temporary SQLite database.\n");
+    exit(1);
+}
+
+try {
+    $domain = new IdentityDecisionLedger();
+    $pdoA = new PDO('sqlite:' . $dbFile);
+    $storeA = new IdentityDecisionLedgerSqlStore($pdoA, $domain);
+    $schema = $storeA->installSchema();
+    checkSqlStore('SQLite schema installed', $schema['status'] === 'IDENTITY_SQL_SCHEMA_READY');
+
+    $created = $storeA->createLedger('identity-review-main', '2026-12-18T19:00:00Z');
+    checkSqlStore('empty SQL ledger created', $created['status'] === 'IDENTITY_SQL_LEDGER_CREATED');
+
+    $duplicate = $storeA->createLedger('identity-review-main', '2026-12-18T19:00:00Z');
+    checkSqlStore('duplicate ledger creation rejected', $duplicate['diagnostics'][0]['diagnostic_code'] === 'IDV-SQL-004');
+
+    $case = [
+        'case_id' => 'IRV-SQL-00000000000000000001',
+        'case_type' => 'DUPLICATE_DECLARED_IDENTIFIER',
+        'status' => 'PENDING_HUMAN_REVIEW',
+        'evidence' => ['raw_token' => 'AL-AR04-078', 'documents' => ['a', 'b']],
+    ];
+    $refs = [[
+        'source_path' => 'docs/a.md',
+        'source_blob_sha' => hash('sha256', 'sql-source-a'),
+        'locator' => 'line:1',
+        'evidence_sha256' => hash('sha256', 'sql-evidence-a'),
+    ]];
+
+    $empty = $domain->createEmpty();
+    $first = $domain->appendDecision(
+        $empty, $case, 'DISTINCT_DOCUMENTS', 'reviewer:sql-test',
+        'Separate specifications are retained as separate documents.',
+        '2026-12-18T19:01:00Z', $refs
+    );
+    checkSqlStore('domain creates candidate decision', $first['status'] === 'IDENTITY_DECISION_LEDGER_VALID');
+
+    $append = $storeA->appendLedger(
+        'identity-review-main', IdentityDecisionLedger::GENESIS_HASH,
+        $first['ledger'], '2026-12-18T19:01:01Z'
+    );
+    checkSqlStore('first SQL append committed', $append['status'] === 'IDENTITY_SQL_APPEND_COMMITTED');
+
+    // A new connection and new store instance prove persistence is not held
+    // only in the first PHP object's memory.
+    $pdoB = new PDO('sqlite:' . $dbFile);
+    $storeB = new IdentityDecisionLedgerSqlStore($pdoB, $domain);
+    $loaded = $storeB->loadLedger('identity-review-main');
+    checkSqlStore('ledger restored through a new connection', $loaded['status'] === 'IDENTITY_SQL_LEDGER_LOADED');
+    checkSqlStore('restored ledger hash matches committed append',
+        ($loaded['head_hash'] ?? null) === ($append['head_hash'] ?? null));
+    checkSqlStore('restored decision evidence is preserved',
+        count($loaded['ledger']['records'][0]['evidence_references'] ?? []) === 1);
+
+    $stale = $storeB->appendLedger(
+        'identity-review-main', IdentityDecisionLedger::GENESIS_HASH,
+        $first['ledger'], '2026-12-18T19:02:00Z'
+    );
+    checkSqlStore('stale expected head rejected',
+        ($stale['diagnostics'][0]['diagnostic_code'] ?? null) === 'IDV-SQL-010');
+
+    $second = $domain->appendDecision(
+        $loaded['ledger'], $case, 'CONFIRM_DUPLICATE', 'reviewer:sql-test-2',
+        'A later review explicitly supersedes the first disposition.',
+        '2026-12-18T19:03:00Z', $refs, $loaded['ledger']['head_hash']
+    );
+    $secondAppend = $storeB->appendLedger(
+        'identity-review-main', $loaded['ledger']['head_hash'],
+        $second['ledger'], '2026-12-18T19:03:01Z'
+    );
+    checkSqlStore('superseding decision committed',
+        $secondAppend['status'] === 'IDENTITY_SQL_APPEND_COMMITTED');
+
+    $restoredAgain = $storeA->loadLedger('identity-review-main');
+    checkSqlStore('two-record revision chain survives reload',
+        ($restoredAgain['record_count'] ?? null) === 2
+        && $domain->validate($restoredAgain['ledger'])['status'] === 'IDENTITY_DECISION_LEDGER_VALID');
+
+    // Simulate out-of-band database tampering. The store must detect it rather
+    // than silently recomputing hashes or repairing the chain.
+    $tamper = $pdoB->query(
+        "SELECT record_json FROM identity_decision_ledger_records WHERE ledger_id = 'identity-review-main' AND sequence = 1"
+    )->fetchColumn();
+    $payload = json_decode((string) $tamper, true, 512, JSON_THROW_ON_ERROR);
+    $payload['rationale'] = 'Out-of-band tampering';
+    $canonical = json_encode($payload, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR);
+    $update = $pdoB->prepare(
+        "UPDATE identity_decision_ledger_records SET record_json = :payload WHERE ledger_id = :id AND sequence = 1"
+    );
+    $update->execute(['payload' => $canonical, 'id' => 'identity-review-main']);
+    $corrupt = $storeA->loadLedger('identity-review-main');
+    checkSqlStore('tampered persisted history rejected',
+        ($corrupt['diagnostics'][0]['diagnostic_code'] ?? null) === 'IDV-SQL-009');
+
+    echo "\n=== IdentityDecisionLedgerSqlStore: {$passed} passed, {$failed} failed ===\n";
+    exit($failed === 0 ? 0 : 1);
+} finally {
+    unset($pdoA, $pdoB, $storeA, $storeB);
+    @unlink($dbFile);
+}
