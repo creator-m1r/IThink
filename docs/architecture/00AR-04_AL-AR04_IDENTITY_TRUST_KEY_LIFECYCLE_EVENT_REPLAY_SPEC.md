@@ -3,7 +3,7 @@
 **Идентификатор:** AL-AR04-IDV-TR04  
 **Версия:** 1.0.0  
 **Дата:** 2026-12-18  
-**Статус:** PARTIALLY IMPLEMENTED — LC-01–LC-05 IMPLEMENTED; LC-06 CANONICAL REPORT DIGEST ADDED; LATEST EXTENDED CI PENDING  
+**Статус:** PARTIALLY IMPLEMENTED — LC-01–LC-06 IMPLEMENTED; FULL WORKFLOW VERIFIED ON COMMIT `2d896cf23529143db30bceb3063847916ba7cb68`; LATEST DOCUMENTATION-ONLY VALIDATION PENDING  
 **Prerequisites:** TR-01 snapshot codec, TR-02 root signature verifier, TR-03 authenticated snapshot-chain validator  
 **Нормативное правило:** `ITHINK_NO_SIMPLIFICATION = TRUE`
 
@@ -482,4 +482,4 @@ The component explicitly reports:
 
 The digest is not a signature, a trusted timestamp, or proof of independent storage. The component never accesses private keys and never performs external storage.
 
-The dedicated LC-06 test stage passed with 26 assertions/cases, including compromise-history tampering, list-order integrity, absence of private-key material, and rejection of forged positive authenticity/source-revalidation claims. The complete latest workflow remains pending. The parent feature MUST remain PARTIALLY IMPLEMENTED.
+The dedicated LC-06 test stage passed with 26 assertions/cases, including compromise-history tampering, list-order integrity, absence of private-key material, and rejection of forged positive authenticity/source-revalidation claims. The complete workflow passed on commit `2d896cf23529143db30bceb3063847916ba7cb68`, including documentation validation and C++ integration. The parent feature MUST remain PARTIALLY IMPLEMENTED because external retention, signer authenticity, trusted timestamping, evidence authentication, and historical checkpoint signature acceptance remain unimplemented.
