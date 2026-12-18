@@ -7,6 +7,11 @@ use IThink\AgiPhp\Identity\IdentityTrustRegistryRootSignatureVerifier;
 use IThink\AgiPhp\Identity\IdentityTrustRegistrySnapshotChainValidator;
 use IThink\AgiPhp\Identity\IdentityTrustRegistrySnapshotCodec;
 
+if (!function_exists('sodium_crypto_sign_keypair')) {
+    fwrite(STDERR, "FAIL ext-sodium is required; skipping is prohibited.\\n");
+    exit(1);
+}
+
 $codec = new IdentityTrustRegistrySnapshotCodec();
 $rootPair = sodium_crypto_sign_keypair();
 $rootSecret = sodium_crypto_sign_secretkey($rootPair);
