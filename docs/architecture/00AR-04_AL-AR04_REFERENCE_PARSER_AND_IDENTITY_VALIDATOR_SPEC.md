@@ -198,7 +198,7 @@ The first parser release must support three-digit numeric identifiers. Any futur
 These expressions describe token boundaries and are not, by themselves, a complete parser. In PCRE2, compile them with Unicode mode `/u` so Unicode letters and numbers are treated as token-boundary characters, not only ASCII A–Z and 0–9.
 
 Canonical:
-`(?<![\\p{L}\\p{N}])AL-AR04-[0-9]{3}(?![\\p{L}\\p{N}])`
+`(?<![\\p{L}\\p{N}])AL-AR04-[0-9]{3}(?![\\p{L}\\p{N}-])`
 
 Compact:
 `(?<![\\p{L}\\p{N}])AL-[0-9]{3}(?![\\p{L}\\p{N}])`
