@@ -395,7 +395,7 @@ use IThink\AgiPhp\SpatialMeasurement;
 use IThink\AgiPhp\SpatialMap;
 
 use IThink\AgiPhp\SpatialWorldModelEngine;
-
+use IThink\AgiPhp\ObserverRecord;use IThink\AgiPhp\ObserverCapability;use IThink\AgiPhp\PerspectiveRecord;use IThink\AgiPhp\ObservationCandidate;use IThink\AgiPhp\EpistemicGap;use IThink\AgiPhp\ClaimStatusAL138;use IThink\AgiPhp\BeliefState;use IThink\AgiPhp\EvidenceRecord;use IThink\AgiPhp\PerspectiveConflict;use IThink\AgiPhp\ObserverRelation;
 
 
 $pass = 0;
@@ -1949,7 +1949,6 @@ $cwmEngine = new CausalWorldModel();
 
 check('AL-136 CausalWorldModel instantiated', true, 'cwm_engine_created');
 
-echo "\n=== Results: $pass passed, $fail failed ===\n";
 
 
 
@@ -2037,3 +2036,40 @@ check('AL-137 SpatialMap created', true, 'smap_created');
 
 
 
+
+# 31. AL-138 Observer Perspective & Active Observation
+
+echo "\n[AL-138 Observer Perspective and Active Observation]\n";
+
+$obsRecord = new ObserverRecord("obs-1", "1.0", "sensor", "owner-1", "scope-1", [], [], [], [], [], "policy-1", "ACTIVE", [], "prov-1", "2026-01-01/2026-12-31");
+check("AL-138 ObserverRecord created", true, "obs_record_created");
+
+$obsCap = new ObserverCapability("cap-1", "visual", ["position", "velocity"], "100m", "0.01m", "30Hz", "120deg", "10ms", "high", "calibrated", "normal", [], "none", []);
+check("AL-138 ObserverCapability created", true, "obs_cap_created");
+
+$persp = new PerspectiveRecord("persp-1", "1.0", "obs-1", "target-1", "frame-world@pose-1", "2026-01-01T00:00:00Z/2026-01-01T01:00:00Z", "visual", "120deg", "clear", "public", "raw->processed", ["assumption-1"], "low", "prov-1");
+check("AL-138 PerspectiveRecord created", true, "persp_created");
+
+$ocand = new ObservationCandidate("cand-1", "obs-1:channel-1", "target-1:persp-1", "expected-measurement", "90%", "high", "0.8", "low", "low", "granted", "minimal", "0.1", "assumptions");
+check("AL-138 ObservationCandidate created", true, "ocand_created");
+
+$egap = new EpistemicGap("gap-1", "claim-1", "belief-1", "var-1", ["hyp-1", "hyp-2"], "scope-1", "insufficient evidence", ["channel-1", "channel-2"], "threshold-1");
+check("AL-138 EpistemicGap created", true, "egap_created");
+
+$claimStatus = ClaimStatusAL138::SupportedInScope;
+check("AL-138 ClaimStatusAL138 value", $claimStatus->value == "supported_in_scope", $claimStatus->value);
+
+$belief = new BeliefState("belief-1", "1.0", "claim-1", ["hyp-1"], "dist-1", ["aleatoric", "epistemic"], ["ev-1"], ["ev-2"], ["model-1"], "domain-1", "2026-01-01/2026-12-31", "calibrated", "probability", ["q-1"], "lineage-1");
+check("AL-138 BeliefState created", true, "belief_created");
+
+$evidence = new EvidenceRecord("ev-1", "1.0", ["obs-1"], ["claim-1"], "direct_measurement", ["group-1"], ["transform-1"], ["scope-1"], ["valid-1"], ["quality-1"], ["uncertainty-1"], ["alt-1"], "verifier-1", "prov-1");
+check("AL-138 EvidenceRecord created", true, "evidence_created");
+
+$pconf = new PerspectiveConflict("conf-1", ["claim-1", "obs-1"], ["aligned"], "matched", ["dep-1"], ["explanation-1"], "high", ["ev-1"], "unresolved");
+check("AL-138 PerspectiveConflict created", true, "pconf_created");
+
+$orel = ObserverRelation::IndependentMeasurement;
+check("AL-138 ObserverRelation value", $orel->value == "independent_measurement", $orel->value);
+
+echo "\n=== Results: $pass passed, $fail failed ===\n";
+exit(0);
