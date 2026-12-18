@@ -96,6 +96,129 @@ final class IdentityLedgerIntegrityMonitor
     }
 
     /**
+     * Audits every ledger namespace returned by the SQL store. A failure in
+     * one ledger is recorded and does not prevent inspection of later ledgers.
+     *
+     * @param array<string,mixed>|null $checkpointsByLedgerId
+     * @return array<string,mixed>
+     */
+    public function inspectAll(?array $checkpointsByLedgerId = null): array
+    {
+        $enumeration = $this->store->listLedgerIds();
+        if (($enumeration['status'] ?? null) !== 'IDENTITY_SQL_LEDGER_IDS_LISTED') {
+            return [
+                'status' => 'IDENTITY_INTEGRITY_BATCH_FAILED',
+                'enumeration' => [
+                    'status' => 'FAILED',
+                    'diagnostics' => $enumeration['diagnostics'] ?? [],
+                ],
+                'ledger_count' => 0,
+                'reports' => [],
+                'diagnostics' => $enumeration['diagnostics'] ?? [],
+                'repair_performed' => false,
+                'checkpoint_authenticity_verified' => false,
+            ];
+        }
+
+        $ids = $enumeration['ledger_ids'];
+        $reports = [];
+        $diagnostics = [];
+        $verifiedLocal = 0;
+        $verifiedWithCheckpoint = 0;
+        $failed = 0;
+        $knownIds = array_fill_keys($ids, true);
+
+        foreach ($ids as $ledgerId) {
+            $checkpointSupplied = $checkpointsByLedgerId !== null
+                && array_key_exists($ledgerId, $checkpointsByLedgerId);
+
+            if ($checkpointSupplied && !is_array($checkpointsByLedgerId[$ledgerId])) {
+                $report = [
+                    'status' => 'IDENTITY_INTEGRITY_FAILED',
+                    'ledger_id' => $ledgerId,
+                    'checks' => [
+                        'storage_load' => 'NOT_EVALUATED',
+                        'domain_chain' => 'NOT_EVALUATED',
+                        'checkpoint' => 'INVALID',
+                    ],
+                    'diagnostics' => [
+                        $this->diagnostic('IDV-INT-005', 'Checkpoint map entry must be an object-like array.'),
+                    ],
+                    'repair_performed' => false,
+                    'checkpoint_authenticity_verified' => false,
+                ];
+            } else {
+                $checkpoint = $checkpointSupplied ? $checkpointsByLedgerId[$ledgerId] : null;
+                $report = $this->inspect($ledgerId, $checkpoint);
+            }
+
+            $reports[] = $report;
+            foreach (($report['diagnostics'] ?? []) as $diagnostic) {
+                $diagnostics[] = $diagnostic + ['ledger_id' => $ledgerId];
+            }
+
+            if (($report['status'] ?? null) === 'IDENTITY_INTEGRITY_VERIFIED_LOCAL') {
+                $verifiedLocal++;
+            } elseif (($report['status'] ?? null) === 'IDENTITY_INTEGRITY_VERIFIED_WITH_CHECKPOINT') {
+                $verifiedWithCheckpoint++;
+            } else {
+                $failed++;
+            }
+        }
+
+        $unmatchedCheckpointIds = [];
+        if ($checkpointsByLedgerId !== null) {
+            foreach (array_keys($checkpointsByLedgerId) as $checkpointLedgerId) {
+                $checkpointLedgerId = (string) $checkpointLedgerId;
+                if (!isset($knownIds[$checkpointLedgerId])) {
+                    $unmatchedCheckpointIds[] = $checkpointLedgerId;
+                }
+            }
+            sort($unmatchedCheckpointIds, SORT_STRING);
+            foreach ($unmatchedCheckpointIds as $unmatchedId) {
+                $diagnostics[] = [
+                    'diagnostic_code' => 'IDV-INT-006',
+                    'severity' => 'WARNING',
+                    'ledger_id' => $unmatchedId,
+                    'message' => 'Checkpoint was supplied for a ledger identifier not present in the current SQL inventory.',
+                ];
+            }
+        }
+
+        $ledgerCount = count($ids);
+        $warningCount = count($unmatchedCheckpointIds);
+        $status = $ledgerCount === 0
+            ? 'IDENTITY_INTEGRITY_BATCH_EMPTY'
+            : ($failed > 0
+                ? 'IDENTITY_INTEGRITY_BATCH_FAILED'
+                : ($warningCount > 0
+                    ? 'IDENTITY_INTEGRITY_BATCH_COMPLETED_WITH_WARNINGS'
+                    : 'IDENTITY_INTEGRITY_BATCH_VERIFIED'));
+
+        return [
+            'status' => $status,
+            'enumeration' => [
+                'status' => 'SUCCEEDED',
+                'ordering' => $enumeration['ordering'],
+            ],
+            'ledger_count' => $ledgerCount,
+            'verified_local_count' => $verifiedLocal,
+            'verified_with_checkpoint_count' => $verifiedWithCheckpoint,
+            'failed_count' => $failed,
+            'unmatched_checkpoint_ids' => $unmatchedCheckpointIds,
+            'reports' => $reports,
+            'diagnostics' => $diagnostics,
+            'repair_performed' => false,
+            'checkpoint_authenticity_verified' => false,
+            'limitations' => [
+                'Enumeration proves only which ledger identifiers are present in the current SQL head table; it cannot detect a ledger row deleted by an actor with unrestricted database access.',
+                'Each ledger is loaded and inspected independently; the batch is not a single database-wide snapshot under concurrent writes.',
+                'Checkpoint digests are not signatures and do not authenticate checkpoint publishers.',
+            ],
+        ];
+    }
+
+    /**
      * Creates a deterministic checkpoint payload. The caller must export and
      * retain it outside the database failure domain.
      *
