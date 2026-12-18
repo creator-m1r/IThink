@@ -3,7 +3,7 @@
 **Идентификатор:** AL-AR04-IDV-LED-001  
 **Версия:** 1.0.0  
 **Дата:** 2026-12-18  
-**Статус:** IMPLEMENTED IN PART — PHP hash-chained ledger and end-to-end governance fixture pass their focused tests; the strict calendar-date tests pass in the latest PHP validation stage; SQL persistence and reviewer authentication remain unimplemented.  
+**Статус:** IMPLEMENTED IN PART — PHP hash-chained ledger, end-to-end governance fixture, and initial PDO SQL persistence adapter are implemented; SQLite persistence tests passed in workflow run 50359474696; MySQL integration, reviewer authentication, and external immutable anchoring remain unverified or unimplemented.  
 **Реализация:** `AGI_php/src/Identity/IdentityDecisionLedger.php`  
 **Тесты:** `AGI_php/tests/identity_decision_ledger.php`  
 **Нормативное правило:** `ITHINK_NO_SIMPLIFICATION = TRUE`.
@@ -55,7 +55,7 @@ A newly created ledger contains:
 
 The genesis hash is 64 lowercase hexadecimal zeroes.
 
-The ledger is a linear append-only chain. Concurrent writers require an external compare-and-swap or transactional persistence layer that is not implemented by this in-memory component.
+The ledger is a linear append-only chain. The in-memory domain component validates and constructs records; the separate SQL store provides transactional persistence and expected-head arbitration. The SQL adapter does not replace domain validation.
 
 ## 4. Decision append preconditions
 
@@ -187,22 +187,43 @@ Diagnostic codes:
 - `IDV-LED-016`: count or head-hash mismatch;
 - `IDV-LED-017`: malformed evidence reference stored in a ledger record.
 
-## 11. Persistence and concurrency — not yet implemented
+## 11. Persistence and concurrency
 
-The current class operates on an in-memory PHP array. It does not yet provide:
+The domain class `IdentityDecisionLedger` remains an in-memory deterministic record constructor and validator. Durable persistence is implemented separately in:
 
-- SQL schema;
-- transactional append;
-- row-level locking;
-- compare-and-swap on the expected head hash;
-- concurrent writer arbitration;
-- signed reviewer credentials;
-- cryptographic key rotation;
+- `AGI_php/src/Identity/IdentityDecisionLedgerSqlStore.php`;
+- `AGI_php/tests/identity_decision_ledger_sql_store.php`;
+- `docs/architecture/00AR-04_AL-AR04_IDENTITY_DECISION_LEDGER_SQL_STORE_SPEC.md`.
+
+The first adapter increment provides:
+
+- explicit SQL schema installation and schema-version checking;
+- ledger creation without resetting existing data;
+- full ledger reconstruction and domain validation on load;
+- canonical JSON persistence of complete records;
+- SQLite `BEGIN IMMEDIATE` transaction acquisition;
+- MySQL/MariaDB `SELECT ... FOR UPDATE` transaction branch;
+- expected-head comparison and stale-writer rejection;
+- exact persisted-prefix comparison;
+- conditional metadata update using previous count and previous head hash;
+- rollback on rejected or failed append;
+- tamper detection during load.
+
+The SQLite persistence test has passed as an individual GitHub Actions step in run `50359474696`. At the time this contract update was prepared, the documentation validator and later C++ steps in that run had not yet reported terminal conclusions. Therefore the SQL adapter is implemented and SQLite-tested, but the complete workflow is not yet certified by that run.
+
+The following remain unimplemented or unverified:
+
+- demonstrated MySQL/MariaDB integration and concurrency tests;
+- two-process SQLite contention test;
+- injected failure tests for insert/update/commit rollback paths;
+- database permissions or triggers enforcing record immutability against direct SQL writes;
+- authenticated reviewer principal binding;
+- cryptographic signatures and key rotation;
 - external timestamp authority;
 - replicated immutable storage;
-- backup/restore verification.
+- independent backup/restore checkpoints.
 
-A future SQL adapter must use a transaction and reject an append unless the stored head hash equals the caller's expected head hash. It must persist the record and updated head atomically.
+A hash chain and SQL transaction do not authenticate the reviewer or prevent a privileged database administrator from rewriting all records and all copies of the head hash.
 
 ## 12. Test obligations
 
@@ -225,7 +246,13 @@ Focused tests cover:
 - impossible calendar dates rejected despite PHP date-parser normalization warnings;
 - valid leap-year date accepted;
 - unsupported decision code;
-- incorrect supersession hash.
+- incorrect supersession hash;
+- SQL schema installation and version check;
+- duplicate ledger creation rejection;
+- SQL append and reload through a new connection;
+- stale expected-head rejection;
+- preservation of superseding decision history after reload;
+- detection of out-of-band persisted record tampering.
 
 ## 13. AL-AR04-238 gate
 
