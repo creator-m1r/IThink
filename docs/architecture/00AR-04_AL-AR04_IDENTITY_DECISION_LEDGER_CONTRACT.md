@@ -3,7 +3,7 @@
 **Идентификатор:** AL-AR04-IDV-LED-001  
 **Версия:** 1.0.0  
 **Дата:** 2026-12-18  
-**Статус:** IMPLEMENTED IN PART — PHP hash-chained ledger and focused tests added; workflow validation pending.  
+**Статус:** IMPLEMENTED IN PART — PHP hash-chained ledger and end-to-end governance fixture pass the complete GitHub Actions validation run; SQL persistence and reviewer authentication remain unimplemented.  
 **Реализация:** `AGI_php/src/Identity/IdentityDecisionLedger.php`  
 **Тесты:** `AGI_php/tests/identity_decision_ledger.php`  
 **Нормативное правило:** `ITHINK_NO_SIMPLIFICATION = TRUE`.
@@ -222,6 +222,8 @@ Focused tests cover:
 - missing evidence;
 - malformed source SHA;
 - malformed timestamp;
+- impossible calendar dates rejected despite PHP date-parser normalization warnings;
+- valid leap-year date accepted;
 - unsupported decision code;
 - incorrect supersession hash.
 
