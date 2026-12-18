@@ -796,3 +796,11 @@ IThink — не утверждение, что мозг работает как 
 - 159 114 символов; 50 процедур AL314.01–AL314.50; 55 инвариантов INV314-01–INV314-55; 52 проектных тестовых сценария T314-01–T314-52; 125 проектных типов данных в 6 семействах.
 - Разделены analogical reasoning, transfer learning, knowledge transfer, domain adaptation и generalization. Формализованы структурное отображение source-to-target, кандидаты на инварианты, причинный и композиционный перенос, domain shift, negative transfer, target predictions и независимая проверка.
 - Аналогия порождает гипотезу, mapping делает соответствие проверяемым, target evidence проверяет применимость. CPU-first; L1. Реализация и выполнение тестов не заявляются.
+
+
+## AL-AR04-315 — Constraint-Based Reasoning, Mathematical Inference and Proof Construction
+
+- Спецификация: `docs/architecture/AL-AR04-315/00AR-04_AL-AR04-315_CONSTRAINT_BASED_REASONING_MATHEMATICAL_INFERENCE_AND_PROOF_CONSTRUCTION.md`.
+- 163 380 символов; 50 процедур AL315.01–AL315.50; 56 инвариантов INV315-01–INV315-56; 52 проектных тестовых сценария T315-01–T315-52; 133 проектных типа данных в 6 семействах.
+- Формализованы typed constraints, propagation, SAT/SMT/CSP и арифметические теории, unsatisfiable cores, явные правила вывода, proof terms/certificates, независимый checking, символьная и численная достоверность, контрпримеры и proof dossier.
+- Разделены PROVED, DISPROVED, SATISFIABLE, UNSATISFIABLE, COMPUTED, APPROXIMATE, CONJECTURED, UNKNOWN и PARTIAL. CPU-first; L1. Реализация и выполнение тестов не заявляются.
