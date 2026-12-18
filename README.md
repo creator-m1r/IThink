@@ -804,3 +804,11 @@ IThink — не утверждение, что мозг работает как 
 - 163 380 символов; 50 процедур AL315.01–AL315.50; 56 инвариантов INV315-01–INV315-56; 52 проектных тестовых сценария T315-01–T315-52; 133 проектных типа данных в 6 семействах.
 - Формализованы typed constraints, propagation, SAT/SMT/CSP и арифметические теории, unsatisfiable cores, явные правила вывода, proof terms/certificates, независимый checking, символьная и численная достоверность, контрпримеры и proof dossier.
 - Разделены PROVED, DISPROVED, SATISFIABLE, UNSATISFIABLE, COMPUTED, APPROXIMATE, CONJECTURED, UNKNOWN и PARTIAL. CPU-first; L1. Реализация и выполнение тестов не заявляются.
+
+
+## AL-AR04-316 — Optimization, Search and Resource-Aware Problem Solving
+
+- Спецификация: `docs/architecture/AL-AR04-316/00AR-04_AL-AR04-316_OPTIMIZATION_SEARCH_AND_RESOURCE_AWARE_PROBLEM_SOLVING.md`.
+- 167 018 символов; 51 процедура AL316.01–AL316.51; 55 инвариантов INV316-01–INV316-55; 52 проектных тестовых сценария T316-01–T316-52; 120 проектных типов данных в 6 семействах.
+- Разделены FEASIBLE, BEST_KNOWN, LOCALLY_OPTIMAL, GLOBALLY_OPTIMAL, PARETO_NONDOMINATED, PARETO_OPTIMAL, INFEASIBLE, UNBOUNDED, PARTIAL и RESOURCE_EXHAUSTED. Формализованы branch-and-bound, bounds/gap, Pareto archive, robust/scenario optimization, checkpoint/resume, solver portfolios, benchmark integrity и CPU/RAM-aware scheduling.
+- Learned heuristics могут направлять поиск, но не обходят проверку feasibility, корректность bounds и proof requirements. CPU-first; L1. Реализация и выполнение тестов не заявляются.
