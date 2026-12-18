@@ -129,4 +129,4 @@ Production use requires retaining the sealed report and digest through a separat
 
 ## 9. Next work
 
-LC-06 remains partial until the latest full workflow passes. Later work must define the external report-retention interface and, separately, any signature envelope and trusted signer policy. Private signing keys must remain outside this component and outside the repository.
+LC-06 acceptance was met on commit `2d896cf23529143db30bceb3063847916ba7cb68`. Subsequent work defines external retention in separate LC-07 components; it does not change the canonicalizer's prohibition on signing or storage. Private signing keys must remain outside this component and outside the repository.
