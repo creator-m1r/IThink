@@ -434,3 +434,27 @@ TR-04 MUST NOT be described as production-ready until:
 - no event is silently discarded, normalized, or repaired.
 
 A successful replay proves only that the supplied signed event history is internally consistent under the selected policy version. It does not prove that the underlying human claims or evidence are true.
+
+
+## 15. LC-05 historical state query implementation record
+
+The LC-05 specification is:
+`00AR-04_AL-AR04_IDENTITY_TRUST_KEY_HISTORICAL_STATE_QUERY_SPEC.md`.
+
+Implementation added to `IdentityTrustKeyLifecycleReplay`:
+- deterministic `operational_intervals` projection;
+- public `stateAt()` method taking the signed snapshot chain, root anchors, key ID, claimed instant, and exact registry sequence;
+- full TR-03 chain verification before sequence selection;
+- exact sequence lookup, with no nearest-sequence fallback;
+- replay of the selected genesis-to-sequence prefix;
+- half-open operational interval lookup;
+- separation of registry knowledge from publisher-claimed effective time;
+- compromise declaration knowledge and boundary assessment;
+- exact event ID and snapshot sequence provenance;
+- explicit statement that claimed time is not trusted time.
+
+Tests added for state reconstruction across UNREGISTERED, REGISTERED, ACTIVE, SUSPENDED and reactivated states; exact interval boundaries; timezone equivalence; invalid dates; unknown sequence and key; known compromise boundaries; and two signed snapshots where an activation first published at sequence 1 is excluded from a sequence-0 query even when its claimed effective time precedes the query instant.
+
+The implementation does not yet produce canonical signed query reports or independently retained provenance packages. It does not authenticate underlying evidence references or establish trusted time. LC-06 remains open for report canonicalization, provenance packaging, broader policy matrix tests, and final acceptance review.
+
+The parent feature MUST remain PARTIALLY IMPLEMENTED until LC-05 workflow verification and LC-06 acceptance gates complete.
