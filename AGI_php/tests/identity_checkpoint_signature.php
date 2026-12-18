@@ -36,11 +36,6 @@ $checkpoint = [
     'head_hash' => hash('sha256', 'ledger-head'),
     'captured_at' => '2026-12-18T19:06:00Z',
 ];
-$checkpoint['checkpoint_sha256'] = hash('sha256', json_encode(
-    $checkpoint,
-    JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR
-));
-
 $canonicalize = static function ($value) use (&$canonicalize) {
     if (!is_array($value)) {
         return $value;
@@ -54,6 +49,11 @@ $canonicalize = static function ($value) use (&$canonicalize) {
     }
     return $value;
 };
+$checkpoint['checkpoint_sha256'] = hash('sha256', json_encode(
+    $canonicalize($checkpoint),
+    JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR
+));
+
 $canonicalCheckpoint = json_encode(
     $canonicalize($checkpoint),
     JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR
