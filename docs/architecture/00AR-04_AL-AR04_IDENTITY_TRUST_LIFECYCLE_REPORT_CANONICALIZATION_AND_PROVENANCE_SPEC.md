@@ -173,7 +173,10 @@ The executable suite MUST cover:
 15. already-sealed input rejection;
 16. original report immutability;
 17. absence of private-key material in output;
-18. explicit non-claims for authenticity, trusted time, and independent retention.
+18. explicit non-claims for authenticity, trusted time, and independent retention;
+19. compromise-history tampering detection;
+20. list-order preservation and tampering detection;
+21. report-kind and payload provenance coverage for both report classes.
 
 Fixtures MUST use ephemeral cryptographic keys. Private keys MUST NOT be persisted or logged.
 
