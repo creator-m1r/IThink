@@ -53,6 +53,9 @@ jobs:
       - name: Run Ed25519 identity checkpoint signature tests
         run: php AGI_php/tests/identity_checkpoint_signature.php
 
+      - name: Run identity trust registry snapshot codec tests
+        run: php AGI_php/tests/identity_trust_registry_snapshot_codec.php
+
       - name: Validate IThink documentation structure
         # Fails on hidden contradictions (E-codes). Disclosed debt (D-codes)
         # and template warnings (W-codes) are reported but do not fail the run.
