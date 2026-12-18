@@ -1,7 +1,7 @@
 # AL-AR04 — Identity Ledger Integrity Monitor Contract
 
 **Версия:** 1.0.0  
-**Статус:** IMPLEMENTED — INITIAL READ-ONLY SQLITE INCREMENT; CI VERIFICATION PENDING  
+**Статус:** IMPLEMENTED — READ-ONLY SINGLE-LEDGER AND MULTI-LEDGER SQLITE AUDIT; LATEST FULL CI VERIFICATION PENDING  
 **Компонент:** `IdentityLedgerIntegrityMonitor`  
 **Класс:** `IThink\\AgiPhp\\Identity\\IdentityLedgerIntegrityMonitor`
 
@@ -161,3 +161,63 @@ CI verification for the implementation commit is pending until the relevant GitH
 - report persistence in a separately controlled audit log.
 
 AL-AR04-238 remains blocked until its parent identity governance gate is independently satisfied. The monitor does not authorize identity migration.
+
+
+## 11. Multi-ledger inventory and batch inspection
+
+### 11.1 SQL inventory operation
+
+The SQL adapter exposes `listLedgerIds()`. It reads only the `ledger_id` column from the ledger-head table and returns the complete identifier inventory visible to that database query.
+
+The method:
+- checks the installed schema version before querying;
+- does not load, rewrite, lock, create, or delete ledger records;
+- rejects malformed persisted identifiers;
+- normalizes ordering in PHP with `SORT_STRING`, rather than relying on SQLite/MySQL collation equivalence;
+- returns the ordered identifiers and count;
+- returns `IDV-SQL-019` on enumeration failure or malformed inventory data.
+
+Inventory completeness is relative to the current head table. It cannot reveal a ledger row deleted by an actor who can modify the database directly. An independent registry or signed inventory snapshot remains future work.
+
+### 11.2 inspectAll(checkpointsByLedgerId?)
+
+The monitor exposes a read-only batch operation. It first obtains the identifier inventory. If enumeration fails, the operation returns `IDENTITY_INTEGRITY_BATCH_FAILED` and does not claim that any ledger was inspected.
+
+After successful enumeration, it calls the existing single-ledger `inspect()` for every identifier in deterministic order. A failure for one ledger is captured in that ledger's report; iteration continues for all remaining identifiers.
+
+Optional checkpoints are supplied as a map keyed by exact ledger identifier. A malformed checkpoint value fails only the corresponding ledger report and does not stop the batch. Checkpoint entries whose ledger identifiers are absent from the current inventory are returned as unmatched checkpoint identifiers and surfaced as warnings.
+
+### 11.3 Aggregate statuses
+
+- `IDENTITY_INTEGRITY_BATCH_VERIFIED`: at least one ledger was inventoried and all ledger reports passed; no unmatched checkpoint warning exists.
+- `IDENTITY_INTEGRITY_BATCH_COMPLETED_WITH_WARNINGS`: every inventoried ledger passed, but one or more supplied checkpoints do not correspond to current inventory entries.
+- `IDENTITY_INTEGRITY_BATCH_FAILED`: inventory failed or at least one ledger report failed.
+- `IDENTITY_INTEGRITY_BATCH_EMPTY`: inventory succeeded and contained no ledger identifiers. This is not a claim that a required ledger exists or that the system is correctly initialized.
+
+The report includes the number of inventoried ledgers, counts verified locally and with checkpoints, failed count, per-ledger reports, unmatched checkpoint identifiers, diagnostics, and explicit non-repair and checkpoint-authenticity flags.
+
+### 11.4 Batch consistency boundary
+
+The batch is not a database-wide serializable snapshot. Each ledger is loaded independently. A concurrent append may occur between inspections, so a batch can contain observations from different instants.
+
+A production-grade consistent inventory-and-audit snapshot would require a separately designed transaction/isolation policy for each supported SQL engine, with explicit behavior for long-running scans and writer contention. Version 1 does not claim that guarantee.
+
+The batch audit does not detect a ledger removed from the head table before enumeration, does not authenticate checkpoint publishers, and does not repair storage.
+
+### 11.5 Additional diagnostics
+
+- `IDV-INT-005`: a checkpoint map entry for an inventoried ledger is not an array/object-like payload.
+- `IDV-INT-006`: a checkpoint was supplied for an identifier absent from the current SQL inventory; warning only.
+- `IDV-SQL-019`: ledger identifier enumeration failed or returned malformed identifier data.
+
+### 11.6 Required batch tests
+
+The executable SQLite suite now covers:
+1. two distinct persisted ledger identifiers;
+2. deterministic sorted inventory;
+3. successful checkpoint comparison for every ledger;
+4. one malformed checkpoint while later ledgers continue to be inspected;
+5. an unmatched checkpoint warning without hiding otherwise successful ledger results;
+6. no repair in any batch path.
+
+MySQL/MariaDB inventory behavior still requires integration testing. Batch-wide snapshot consistency is not implemented.
