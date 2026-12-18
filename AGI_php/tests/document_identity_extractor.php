@@ -44,6 +44,22 @@ checkIdentity('body mention not declaration', count(array_filter($single['occurr
 checkIdentity('filename token remains separate candidate', ($single['filename_candidates'][0]['automatic_declaration'] ?? null) === false);
 checkIdentity('resolution remains unresolved', $single['resolution'] === 'UNRESOLVED' && $single['canonical_document_selected'] === false);
 
+$filenameMismatch = extractIdentity(
+    $extractor,
+    "# AL-AR04-215 — Declared identity\\n",
+    "docs/AL-AR04-999.md"
+);
+checkIdentity('filename mismatch is not merged into declaration', $filenameMismatch['distinct_declared_ids'] === ['AL-AR04-215']);
+checkIdentity('mismatching filename candidate preserved separately', ($filenameMismatch['filename_candidates'][0]['raw_token'] ?? '') === 'AL-AR04-999');
+
+$repeated = extractIdentity(
+    $extractor,
+    "# AL-AR04-219 — Same declaration\\n\\nID: AL-AR04-219\\n",
+    "docs/repeated.md"
+);
+checkIdentity('repeated same-ID declarations preserve two occurrences', count($repeated['declarations']) === 2);
+checkIdentity('repeated same-ID declarations yield one distinct value', $repeated['distinct_declared_ids'] === ['AL-AR04-219']);
+
 $metadata = extractIdentity(
     $extractor,
     "# Research document\n\nИдентификатор: AL-AR04-219\n\nBody AL-AR04-220.\n",
