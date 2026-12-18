@@ -3,7 +3,7 @@
 **Идентификатор:** AL-AR04-IDV-TR04  
 **Версия:** 1.0.0  
 **Дата:** 2026-12-18  
-**Статус:** PARTIALLY IMPLEMENTED — LC-01–LC-06 IMPLEMENTED AND FULL WORKFLOW VERIFIED ON COMMIT `2d896cf23529143db30bceb3063847916ba7cb68`; LC-07 PACKAGE AND RECEIPT COMPONENTS ADDED; LC-07 CI VERIFICATION PENDING  
+**Статус:** PARTIALLY IMPLEMENTED — LC-01–LC-06 IMPLEMENTED AND FULL WORKFLOW VERIFIED ON COMMIT `2d896cf23529143db30bceb3063847916ba7cb68`; LC-07 PACKAGE, RECEIPT AND READ-BACK COMPONENTS IMPLEMENTED; FULL WORKFLOW VERIFIED ON COMMIT `1401744ce9e868477cc96ab36fe91fd512156077`  
 **Компонент:** `IdentityTrustKeyLifecycleReplay`  
 **Parent specification:** `00AR-04_AL-AR04_IDENTITY_TRUST_KEY_LIFECYCLE_EVENT_REPLAY_SPEC.md`  
 **Prerequisites:** TR-01, TR-02, TR-03.
@@ -233,4 +233,4 @@ The component does not perform network retrieval or authenticate the transport. 
 Implementation:
 `AGI_php/src/Identity/IdentityTrustLifecycleRetentionReadBackVerifier.php`.
 
-Dedicated tests were expanded to 24 assertions/cases. The latest full workflow remains pending.
+Dedicated tests contain 24 assertions/cases. The full workflow passed on commit `1401744ce9e868477cc96ab36fe91fd512156077`, including documentation validation, C++ build/integration and artifact upload.
