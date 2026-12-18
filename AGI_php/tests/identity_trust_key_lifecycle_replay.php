@@ -118,6 +118,60 @@ function lifecycleChain(array $keys, array $events, IdentityTrustRegistrySnapsho
     ];
 }
 
+function lifecycleChainWithSecondSequence(
+    array $key,
+    array $registration,
+    array $activation,
+    IdentityTrustRegistrySnapshotCodec $codec
+): array {
+    $rootPair = sodium_crypto_sign_keypair();
+    $rootSecret = sodium_crypto_sign_secretkey($rootPair);
+    $rootPublic = sodium_crypto_sign_publickey($rootPair);
+    $anchors = [
+        'lifecycle-root' => [
+            'key_id' => 'lifecycle-root',
+            'algorithm' => 'Ed25519',
+            'status' => 'ACTIVE',
+            'public_key_base64' => base64_encode($rootPublic),
+            'public_key_sha256' => hash('sha256', $rootPublic),
+        ],
+    ];
+    $genesisUnsigned = [
+        'registry_format_version' => 1,
+        'registry_id' => 'ithink-lifecycle-sequence-test',
+        'sequence' => 0,
+        'previous_snapshot_sha256' => null,
+        'created_at' => '2026-12-18T18:00:00Z',
+        'policy_id' => 'lifecycle-policy-v1',
+        'keys' => [$key],
+        'events' => [$registration],
+    ];
+    $seal = static function (array $unsigned) use ($codec, $rootSecret): array {
+        $result = $codec->sealPayload($unsigned);
+        if (($result['status'] ?? null) !== 'IDENTITY_TRUST_REGISTRY_PAYLOAD_VALID') {
+            throw new RuntimeException('Invalid multi-sequence lifecycle fixture: ' . json_encode($result));
+        }
+        $payload = $result['payload'];
+        return [
+            'payload' => $payload,
+            'envelope' => [
+                'signature_format_version' => 1,
+                'algorithm' => 'Ed25519',
+                'root_key_id' => 'lifecycle-root',
+                'signature_base64' => base64_encode(sodium_crypto_sign_detached($codec->canonicalJson($payload), $rootSecret)),
+            ],
+        ];
+    };
+    $genesis = $seal($genesisUnsigned);
+    $activation['introduced_in_sequence'] = 1;
+    $nextUnsigned = $genesisUnsigned;
+    $nextUnsigned['sequence'] = 1;
+    $nextUnsigned['previous_snapshot_sha256'] = $genesis['payload']['registry_payload_sha256'];
+    $nextUnsigned['events'][] = $activation;
+    $snapshot1 = $seal($nextUnsigned);
+    return ['snapshots' => [$genesis, $snapshot1], 'anchors' => $anchors];
+}
+
 $pairA = sodium_crypto_sign_keypair();
 $pubA = sodium_crypto_sign_publickey($pairA);
 $pairB = sodium_crypto_sign_keypair();
@@ -322,6 +376,23 @@ checkLifecycle('transition report preserves source event order and exact prior s
     ($firstReplay['keys']['key-a']['operational_transitions'][1]['prior_state'] ?? null) === 'REGISTERED'
     && ($firstReplay['keys']['key-a']['operational_transitions'][2]['prior_state'] ?? null) === 'ACTIVE'
     && ($firstReplay['keys']['key-a']['operational_transitions'][3]['prior_state'] ?? null) === 'SUSPENDED');
+
+$sequenceChain = lifecycleChainWithSecondSequence($keyA, $registerA, $activateA, $codec);
+$sequenceZeroState = $replay->stateAt(
+    $sequenceChain['snapshots'], $sequenceChain['anchors'], 'key-a',
+    '2026-12-18T18:02:00Z', 0
+);
+$sequenceOneState = $replay->stateAt(
+    $sequenceChain['snapshots'], $sequenceChain['anchors'], 'key-a',
+    '2026-12-18T18:02:00Z', 1
+);
+checkLifecycle('registry sequence zero excludes an activation first published in sequence one',
+    ($sequenceZeroState['operational_state'] ?? null) === 'REGISTERED'
+    && ($sequenceZeroState['selected_snapshot_sequence'] ?? null) === 0);
+checkLifecycle('registry sequence one includes the later-known activation for the same claimed time',
+    ($sequenceOneState['operational_state'] ?? null) === 'ACTIVE'
+    && ($sequenceOneState['selected_snapshot_sequence'] ?? null) === 1
+    && ($sequenceOneState['operational_source_event_ids'][0] ?? null) === 'a-activate');
 
 $stateBeforeRegistration = $replay->stateAt(
     $stableChain['snapshots'], $stableChain['anchors'], 'key-a',
