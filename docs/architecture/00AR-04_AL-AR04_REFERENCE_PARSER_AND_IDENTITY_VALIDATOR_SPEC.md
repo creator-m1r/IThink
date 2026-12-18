@@ -1098,3 +1098,21 @@ The current PHP modules provide evidence extraction and review-case generation o
 
 AL-AR04-238 remains blocked until the identity and reference evidence is complete, the unresolved cases have reviewed dispositions, and migration impact can be reproduced from pinned source blob SHAs.
 
+
+
+### 20.5 Follow-up CI observation
+
+A later inspection of workflow run `50357234276` showed successful conclusions for all substantive validation and build steps:
+
+- Composer autoload and lineage validation;
+- main deterministic PHP suite;
+- identifier lexer fixtures;
+- document identity extractor tests;
+- identity candidate registry tests;
+- identity review engine tests;
+- repository documentation structural validator;
+- CMake configuration;
+- C++ target build;
+- C++ integration fixture.
+
+At the time of this follow-up observation, the job had not yet reported a terminal overall conclusion because the machine-readable report upload and post-job steps were still pending. Therefore the evidence supports successful completion of the listed steps, not a claim that the complete workflow run had already finalized successfully.
