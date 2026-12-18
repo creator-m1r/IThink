@@ -81,6 +81,15 @@ $tampered = $revisedLedger;
 $tampered['records'][0]['rationale'] = 'Tampered rationale';
 checkLedger('tampered record rejected', $ledgerService->validate($tampered)['status'] === 'IDENTITY_DECISION_LEDGER_INVALID');
 
+$badEvidenceLedger = $revisedLedger;
+$badEvidenceLedger['records'][0]['evidence_references'][0]['source_blob_sha'] = 'broken';
+checkLedger('malformed stored evidence reference rejected', $ledgerService->validate($badEvidenceLedger)['status'] === 'IDENTITY_DECISION_LEDGER_INVALID');
+
+$notPendingCase = $case;
+$notPendingCase['status'] = 'DECIDED';
+$notPendingAppend = $ledgerService->appendDecision($ledger, $notPendingCase, 'DISTINCT_DOCUMENTS', 'reviewer:human-004', 'A decided case must not be re-appended as pending.', '2026-12-18T18:35:00Z', $evidence);
+checkLedger('non-pending review case rejected', $notPendingAppend['status'] === 'IDENTITY_DECISION_APPEND_REJECTED');
+
 $badHead = $revisedLedger;
 $badHead['head_hash'] = str_repeat('f', 64);
 checkLedger('tampered ledger head rejected', $ledgerService->validate($badHead)['status'] === 'IDENTITY_DECISION_LEDGER_INVALID');
