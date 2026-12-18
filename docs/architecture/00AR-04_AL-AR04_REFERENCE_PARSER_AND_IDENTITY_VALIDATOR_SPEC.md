@@ -201,10 +201,10 @@ Canonical:
 `(?<![\\p{L}\\p{N}])AL-AR04-[0-9]{3}(?![\\p{L}\\p{N}-])`
 
 Compact:
-`(?<![\\p{L}\\p{N}])AL-[0-9]{3}(?![\\p{L}\\p{N}])`
+`(?<![\\p{L}\\p{N}])AL-[0-9]{3}(?![\\p{L}\\p{N}-])`
 
 Subordinate:
-`(?<![\\p{L}\\p{N}])AL-AR04-[0-9]{3}-A[0-9]{2}(?![\\p{L}\\p{N}])`
+`(?<![\\p{L}\\p{N}])AL-AR04-[0-9]{3}-A[0-9]{2}(?![\\p{L}\\p{N}-])`
 
 The subordinate rule must be evaluated before the canonical rule so the parent token is not emitted as an overlapping second occurrence unless the parser explicitly records a parent-token projection as a separate derived fact. Derived projections must never masquerade as source occurrences.
 
