@@ -1,9 +1,9 @@
 # AL-AR04 — Multi-Ledger Identity Integrity Audit Contract
 
 **Identifier:** AL-AR04-IDV-ILIM-BATCH-001  
-**Version:** 1.0.0  
-**Date:** 2026-12-18  
-**Status:** IMPLEMENTED IN PHP/SQL SQLITE PATH; LATEST FULL CI VERIFICATION PENDING  
+**Версия:** 1.0.0  
+**Дата:** 2026-12-18  
+**Статус:** IMPLEMENTED IN PHP/SQL SQLITE PATH; LATEST FULL CI VERIFICATION PENDING  
 **Normative rule:** `ITHINK_NO_SIMPLIFICATION = TRUE`  
 **Components:** `IdentityDecisionLedgerSqlStore::listLedgerIds()`, `IdentityLedgerIntegrityMonitor::inspectAll()`
 
