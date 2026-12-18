@@ -86,7 +86,7 @@ Receipt verifier:
 
 ## 6. Test suite
 
-The dedicated test currently contains 18 assertions/cases:
+The dedicated test currently contains 20 assertions/cases:
 1. package construction;
 2. package verification;
 3. deterministic repeated construction;
@@ -104,7 +104,9 @@ The dedicated test currently contains 18 assertions/cases:
 15. report-object digest substitution rejection;
 16. retention policy replay rejection;
 17. malformed signed timestamp rejection;
-18. input immutability.
+18. retention-until before stored-at rejection;
+19. provider trust provenance is not asserted;
+20. input immutability.
 
 All keys are generated ephemerally in the test process. No private key is persisted.
 
