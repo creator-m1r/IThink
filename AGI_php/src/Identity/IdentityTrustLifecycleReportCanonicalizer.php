@@ -93,6 +93,7 @@ final class IdentityTrustLifecycleReportCanonicalizer
             'limitations' => [
                 'The digest detects changes only when compared with an independently retained trusted digest.',
                 'A SHA-256 digest does not authenticate the report author or its source registry.',
+                'The canonicalizer does not rerun TR-03 chain validation or TR-04 lifecycle replay; producer-declared validation fields remain claims.',
                 'No digital signature, trusted timestamp, or independent storage operation is performed.',
             ],
         ];
@@ -151,6 +152,7 @@ final class IdentityTrustLifecycleReportCanonicalizer
             'input_mutated' => false,
             'limitations' => [
                 'Digest verification proves only that the supplied payload matches the supplied digest.',
+                'The canonicalizer does not rerun TR-03 chain validation or TR-04 lifecycle replay; producer-declared validation fields remain claims.',
                 'Authenticity requires an independently trusted signature or equivalent authenticated channel.',
                 'Historical integrity requires comparing this digest with a separately retained trusted checkpoint.',
             ],
