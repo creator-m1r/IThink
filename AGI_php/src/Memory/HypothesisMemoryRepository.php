@@ -121,6 +121,31 @@ final class HypothesisMemoryRepository
         return $this->getHypothesis($hypothesisId) ?? throw new RuntimeException('Revised hypothesis cannot be read back');
     }
 
+    /**
+     * Restore an earlier snapshot by appending it as a new version.
+     * History is never rewound or overwritten.
+     */
+    public function restoreHypothesisVersion(
+        string $hypothesisId,
+        int $sourceVersion,
+        int $expectedCurrentVersion,
+        string $reason,
+        string $actor
+    ): array {
+        $historical = $this->getHypothesis($hypothesisId, $sourceVersion);
+        if ($historical === null) {
+            throw new InvalidArgumentException('Unknown historical hypothesis version: ' . $hypothesisId . '@' . $sourceVersion);
+        }
+        $content = $historical['content'];
+        return $this->reviseHypothesis(
+            $hypothesisId,
+            $expectedCurrentVersion,
+            $content,
+            $reason . ' (restore from version ' . $sourceVersion . ')',
+            $actor
+        );
+    }
+
     public function recordEvidence(array $evidence, string $actor): array
     {
         foreach (['evidence_id', 'description', 'review_status', 'observation_state'] as $field) {
