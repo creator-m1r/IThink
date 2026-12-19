@@ -1751,7 +1751,7 @@ $capStatus = CapabilityRecordStatus::IndependentlyVerified;
 check("AL-139 CapabilityRecordStatus::IndependentlyVerified", true, "capability_record_status_independently_verified");
 
 
-echo "\\n[AL-242 RCPSP independent schedule verification]\\n";
+echo "\n[AL-242 RCPSP independent schedule verification]\n";
 $orRcpspVerifyModel = [
     'A' => ['duration' => 3, 'resources' => ['M' => 1]],
     'B' => ['duration' => 2, 'resources' => ['M' => 1]],
