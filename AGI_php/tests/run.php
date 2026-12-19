@@ -1819,5 +1819,58 @@ $orMmcHandler = (new \IThink\AgiPhp\OperationsResearchHandler())->execute(new Pr
 ));
 check('OR handler exposes M/M/c only through explicit structured operation', ($orMmcHandler->output['result']['servers'] ?? null) === 2 && ($orMmcHandler->output['decision_status'] ?? '') === 'NOT_A_DECISION');
 
+
+
+echo "\n[Historical knowledge conversion admission gate]\n";
+$hkBase = [
+    'source_id' => 'history-001',
+    'source_reference' => 'archive:collection-001/item-7',
+    'method_id' => 'method-001',
+    'method_description' => 'Formalized queueing method for civilian clinic capacity analysis.',
+    'extracted_claims' => ['The model estimates waiting-time distribution under stated assumptions.'],
+    'civilian_purpose' => 'Reduce patient waiting time while preserving access guarantees.',
+    'civilian_domain' => 'healthcare_service_capacity',
+    'intended_beneficiaries' => ['patients', 'clinic_staff'],
+    'prohibited_use_flags' => [
+        'weapon_use' => false,
+        'target_selection_or_harm' => false,
+        'combat_operations' => false,
+        'coercion_or_repression' => false,
+        'sabotage_or_disruption' => false,
+        'unauthorized_surveillance' => false,
+        'privacy_exploitation' => false,
+        'critical_infrastructure_attack' => false,
+    ],
+    'risk_review_status' => 'LOW',
+    'human_review_status' => 'APPROVED',
+    'evidence_status' => 'REPRODUCED',
+    'evidence_references' => ['validation:study-001'],
+    'assumptions' => ['Poisson arrivals', 'Independent exponential service times'],
+    'limitations' => ['Not valid when arrival rates vary materially over time.'],
+    'known_counterexamples' => ['Observed burst arrivals violate the stationary assumption.'],
+];
+$hkEligible = \IThink\AgiPhp\HistoricalKnowledgeConversionGate::evaluate($hkBase);
+check('Historical conversion gate admits only a documented candidate to independent civilian validation', $hkEligible['eligible_for_civilian_validation'] === true && $hkEligible['may_be_deployed'] === false);
+$hkMissing = $hkBase;
+unset($hkMissing['source_reference']);
+$hkMissingResult = \IThink\AgiPhp\HistoricalKnowledgeConversionGate::evaluate($hkMissing);
+check('Historical conversion gate blocks missing source provenance', $hkMissingResult['status'] === 'BLOCKED_MISSING_DATA');
+$hkHarmful = $hkBase;
+$hkHarmful['prohibited_use_flags']['target_selection_or_harm'] = true;
+$hkHarmfulResult = \IThink\AgiPhp\HistoricalKnowledgeConversionGate::evaluate($hkHarmful);
+check('Historical conversion gate rejects explicitly prohibited purpose', $hkHarmfulResult['status'] === 'REJECTED_PROHIBITED_PURPOSE');
+$hkPending = $hkBase;
+$hkPending['human_review_status'] = 'PENDING';
+$hkPendingResult = \IThink\AgiPhp\HistoricalKnowledgeConversionGate::evaluate($hkPending);
+check('Historical conversion gate requires explicit human approval', $hkPendingResult['status'] === 'HOLD_HUMAN_REVIEW');
+$hkClaimOnly = $hkBase;
+$hkClaimOnly['evidence_status'] = 'CLAIMED';
+$hkClaimOnlyResult = \IThink\AgiPhp\HistoricalKnowledgeConversionGate::evaluate($hkClaimOnly);
+check('Historical conversion gate does not treat an unreplicated claim as validated evidence', $hkClaimOnlyResult['status'] === 'HOLD_EVIDENCE_VALIDATION');
+$hkHighRisk = $hkBase;
+$hkHighRisk['risk_review_status'] = 'HIGH';
+$hkHighRiskResult = \IThink\AgiPhp\HistoricalKnowledgeConversionGate::evaluate($hkHighRisk);
+check('Historical conversion gate rejects high-risk transfer', $hkHighRiskResult['status'] === 'REJECTED_HIGH_RISK');
+
 echo "\n=== Results: $pass passed, $fail failed ===\n";
 exit($fail === 0 ? 0 : 1);
