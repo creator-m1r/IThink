@@ -2,7 +2,7 @@
 
 **Идентификатор:** EXP-80  
 **Дата:** 2026-12-19  
-**Статус:** AUDIT_RECORDED / VALIDATION_PENDING  
+**Статус:** AUDIT_RECORDED / BASELINE_CI_PASS; повторная проверка текущего HEAD выполняется  
 **Зрелость:** L1 — документальный аудит исходного кода, тестовых сценариев и доступных журналов CI. Полный runtime-аудит на работающем экземпляре IThink не выполнен.  
 **Область:** `AGI_php/`, `AGENTS.md`, `skills/REGISTRY.md`, AL-073, AL-143, AL-187, `00BB_AGI_RUNTIME_MODULE_MAP.md`, `.github/workflows/validate.yml`, `tools/validate.py`.  
 **Архитектурный принцип:** один разум IThink, одна Cognitive Identity, общее рабочее состояние и общая долговременная память; программные классы и workers являются функциональными частями, а не самостоятельными разумами.  
@@ -467,3 +467,32 @@ PHP-часть IThink уже содержит значительный набо�
 - **полный AL-073/AL-187 runtime:** не подтверждён;
 - **реальное состояние загруженных runtime-компонентов:** UNKNOWN / NOT OBSERVED;
 - **зрелость:** L1 — аудит документации, исходного кода и доступных CI-журналов; системная эксплуатационная валидация не выполнена.
+
+
+## 17. Дополнение: подтверждённый CI после исправления E6
+
+**Проверенный workflow run:** [50454023291](https://github.com/creator-m1r/IThink/actions/runs/50454023291)  
+**Commit:** `f468d7e2f87e81bd85bc6dfda3e221c7c77c78ce`  
+**Итог:** workflow завершился SUCCESS.
+
+Подтверждённые шаги этого запуска:
+- Composer validation и автозагрузка классов — SUCCESS.
+- `AGI_php/tests/run.php` — **161 passed, 0 failed**.
+- Все перечисленные workflow identity fixtures — SUCCESS; в том числе IdentifierLexer 222, DocumentIdentityExtractor 17, IdentityCandidateRegistry 12, IdentityReviewEngine 11, IdentityDecisionLedger 23, SQLite store 27, governance pipeline 8, checkpoint signature 7, trust snapshot codec 19, root signature 11, snapshot chain 14, key lifecycle replay 50, lifecycle report canonicalizer 26, retention 33. Workflow дважды запускал один и тот же retention test script; оба запуска прошли.
+- Структурный валидатор — **0 errors, 7 warnings**. E6 для AL-237/238 устранены.
+- Конфигурация C++ проекта — SUCCESS.
+- Сборка C++ targets — SUCCESS.
+- C++ integration fixture через CTest — SUCCESS.
+- Machine-readable validation report был сформирован и загружен как workflow artifact.
+
+Семь предупреждений относятся к ранее раскрытым проблемам пространства 00AP: пересечения ID 00AP-A01…A40, незаполненные заявленные диапазоны 00AP-A41…A70, текстовое дублирование двух документов и конфликт локальных ID в документе consciousness/access. Они не блокировали этот успешный workflow, но остаются долгом репозитория и требуют отдельного решения владельца ID.
+
+### 17.1. Граница подтверждения по commit
+
+Успешный запуск относится к commit `f468d7e2...`, в котором уже присутствовали исправления заголовков AL-237 и AL-238. После него были внесены дополнительные изменения документации: обновление `AGI_php/README.md`, добавление настоящего EXP-80 и ссылка на него в корневом README. Для этих более поздних commit GitHub Actions создал отдельные workflow runs; их итог на момент этого дополнения ещё проверяется.
+
+Таким образом, корректно утверждать:
+- базовый CI после исправления E6 прошёл полностью, включая PHP и C++;
+- последняя проверенная архитектурная валидация имеет 0 ошибок;
+- семь disclosed warnings по 00AP остались;
+- окончательный результат CI для самого последнего HEAD не объявляется до завершения его workflow.
