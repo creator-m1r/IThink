@@ -2081,6 +2081,12 @@ if (!in_array('sqlite', PDO::getAvailableDrivers(), true)) {
     $hkPdo->exec("UPDATE hk_records SET payload_json = '{}' WHERE record_id = 'src-001'");
     $hkTamper = $hkRepository->integrityCheck();
     check('Historical repository detects payload-column tampering against canonical record envelope', $hkTamper['status'] === 'INTEGRITY_ERRORS' && in_array('record_payload_column_mismatch:src-001', $hkTamper['errors'], true));
+    $hkPdo->exec("UPDATE hk_records SET logical_id = 'tampered-logical' WHERE record_id = 'src-001'");
+    $hkRecordIndexTamper = $hkRepository->integrityCheck();
+    check('Historical repository detects logical-id index tampering', in_array('record_logical_id_column_mismatch:src-001', $hkRecordIndexTamper['errors'], true));
+    $hkPdo->exec("UPDATE hk_relations SET relation_type = 'tampered-relation' WHERE relation_id = 'rel-001'");
+    $hkRelationIndexTamper = $hkRepository->integrityCheck();
+    check('Historical repository detects relation index tampering', in_array('relation_relation_type_column_mismatch:rel-001', $hkRelationIndexTamper['errors'], true));
     $hkPdo->exec('DROP TRIGGER hk_events_no_update');
     $hkPdo->exec("UPDATE hk_events SET reason = 'tampered audit reason' WHERE sequence = 1");
     $hkEventTamper = $hkRepository->integrityCheck();
