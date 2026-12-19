@@ -19,6 +19,7 @@ final class MemoryDatabase
     public const STRUCTURING_SCHEMA_VERSION = 'memory-structuring-v1';
     public const OPERATION_GRAPH_SCHEMA_VERSION = 'memory-operation-graph-v1';
     public const EXPRESSION_AST_SCHEMA_VERSION = 'memory-expression-ast-v1';
+    public const HYPOTHESIS_EVIDENCE_SCHEMA_VERSION = 'memory-hypothesis-evidence-v1';
 
     public static function connectFromConfig(?string $configPath = null): PDO
     {
@@ -92,6 +93,7 @@ final class MemoryDatabase
             [dirname($schemaPath) . '/004_memory_structuring.sql', self::STRUCTURING_SCHEMA_VERSION, 'Versioned data-driven structuring profiles and immutable candidates'],
             [dirname($schemaPath) . '/005_memory_operation_graph.sql', self::OPERATION_GRAPH_SCHEMA_VERSION, 'SQL registries and append-only source-grounded operation graph candidates'],
             [dirname($schemaPath) . '/006_memory_expression_ast.sql', self::EXPRESSION_AST_SCHEMA_VERSION, 'SQL registries and append-only typed expression AST snapshots'],
+            [dirname($schemaPath) . '/007_hypothesis_evidence_memory.sql', self::HYPOTHESIS_EVIDENCE_SCHEMA_VERSION, 'Append-only versioned hypothesis, evidence, evidence-link and ACH matrix memory'],
         ];
         foreach ($schemas as $schema) {
             $path = $schema[0];
