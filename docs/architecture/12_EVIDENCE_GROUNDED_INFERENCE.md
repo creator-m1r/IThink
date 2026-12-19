@@ -47,8 +47,10 @@ A derived support records:
 - conclusion fact ID;
 - rule ID;
 - exact premise fact IDs;
-- union of verified evidence IDs carried by those premise facts and the rule;
+- verified evidence IDs attached to this rule only;
 - inference round.
+
+Evidence is deliberately not flattened into a union on derived facts. An observed fact carries its own source-evidence IDs; a derived fact points to one or more support IDs; each support points to its premise fact IDs and rule-evidence IDs. Following these references recursively reconstructs the provenance graph without merging evidence from independent alternative proofs into one synthetic chain.
 
 Derived facts can be used as premises in later rounds. Cyclic rules do not create endlessly new fact identities: once a support signature exists, it is not added again.
 
