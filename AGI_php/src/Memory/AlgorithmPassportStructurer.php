@@ -165,7 +165,7 @@ final class AlgorithmPassportStructurer
         $sourceExtractionIds = array_values(array_unique($reviewStateFingerprint));
         sort($sourceExtractionIds, SORT_STRING);
         $candidateId = 'sc-' . substr(hash('sha256', implode("\0", [
-            $documentId, (string) $documentVersion, $profileKey, $profileVersion, ...$sourceExtractionIds,
+            $documentId, (string) $documentVersion, $profileKey, $profileVersion, self::PARSER_KEY, self::VERSION, ...$sourceExtractionIds,
         ])), 0, 40);
         $candidate = [
             'candidate_id' => $candidateId,
