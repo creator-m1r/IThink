@@ -62,6 +62,19 @@ final class AlgorithmOperationGraphRepository
             throw new InvalidArgumentException('Operation graph candidate source version/hash mismatch');
         }
 
+        // Allocate a snapshot identity before deriving child IDs. Including the
+        // snapshot identity prevents a later graph revision from colliding with
+        // node/edge/variable primary keys from an earlier immutable snapshot.
+        $snapshotSeed = hash('sha256', MemoryRepository::encodeCanonical([
+            'candidate_id' => $candidate['candidate_id'],
+            'parser_key' => $graph['parser_key'],
+            'parser_version' => $graph['parser_version'],
+            'nodes' => $graph['nodes'],
+            'edges' => $graph['edges'],
+            'variables' => $graph['variables'],
+        ]));
+        $graphId = 'og-' . substr(hash('sha256', $candidate['candidate_id'] . "\0" . $graph['parser_key'] . "\0" . $graph['parser_version'] . "\0" . $snapshotSeed), 0, 40);
+
         $nodeTypes = $this->registry('memory_operation_node_types', 'node_type_key');
         $edgeTypes = $this->registry('memory_operation_edge_types', 'edge_type_key');
         $variableTypes = $this->registry('memory_operation_variable_types', 'variable_type_key');
@@ -95,7 +108,7 @@ final class AlgorithmOperationGraphRepository
                 $candidate,
                 $document
             );
-            $nodeId = 'ogn-' . substr(hash('sha256', $candidate['candidate_id'] . "\0" . $graph['parser_key'] . "\0" . $graph['parser_version'] . "\0" . $key), 0, 40);
+            $nodeId = 'ogn-' . substr(hash('sha256', $graphId . "\0" . $key), 0, 40);
             $nodeIds[$key] = $nodeId;
             $type = $nodeTypes[$typeKey];
             if ((int) $type['is_entry'] === 1) {
@@ -151,7 +164,7 @@ final class AlgorithmOperationGraphRepository
                 $candidate,
                 $document
             );
-            $edgeId = 'oge-' . substr(hash('sha256', $candidate['candidate_id'] . "\0" . $graph['parser_key'] . "\0" . $graph['parser_version'] . "\0" . $edgeKey), 0, 40);
+            $edgeId = 'oge-' . substr(hash('sha256', $graphId . "\0" . $edgeKey), 0, 40);
             $type = $edgeTypes[$typeKey];
             if (in_array($type['edge_domain'], ['CONTROL', 'EXCEPTION'], true)) {
                 $controlAdjacency[$fromKey][] = $toKey;
@@ -208,7 +221,7 @@ final class AlgorithmOperationGraphRepository
                 $candidate,
                 $document
             );
-            $variableId = 'ogv-' . substr(hash('sha256', $candidate['candidate_id'] . "\0" . $scope . "\0" . $key . "\0" . $graph['parser_key'] . "\0" . $graph['parser_version']), 0, 40);
+            $variableId = 'ogv-' . substr(hash('sha256', $graphId . "\0" . $scope . "\0" . $key), 0, 40);
             $variables[] = [
                 'variable_id' => $variableId,
                 'variable_key' => $key,
@@ -231,7 +244,6 @@ final class AlgorithmOperationGraphRepository
             'variables' => $variables,
         ];
         $graphHash = hash('sha256', MemoryRepository::encodeCanonical($graphPayload));
-        $graphId = 'og-' . substr(hash('sha256', $candidate['candidate_id'] . "\0" . $graph['parser_key'] . "\0" . $graph['parser_version'] . "\0" . $graphHash), 0, 40);
         $now = gmdate('Y-m-d\TH:i:s\Z');
 
         $this->begin();
