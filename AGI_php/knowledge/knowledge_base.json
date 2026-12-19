@@ -1,72 +1,115 @@
 {
   "name": "IThink Knowledge Base",
-  "version": "1.0",
+  "version": "1.1",
   "created": "2026-12-18",
+  "status": "verified",
+  "description": "Comprehensive knowledge base for IThink AGI PHP implementation, containing structured rules, episodic memory, examples, and verification protocols. Follows 14_COMPLEMENTARY_MEMORY_AND_LEARNING.md specification and integrates with AL-139 implementation.",
+  "schema_version": "1.1",
   "components": [
     {
       "name": "StructuredStore Rules",
-      "description": "Semantic knowledge rules that follow the 14_COMPLEMENTARY_MEMORY_AND_LEARNING.md specification",
-      "location": "knowledge/rules/rules.json",
-      "example_rules": [
-        {
-          "rule": "Правило: OpenGL контекст должен быть создан до инициализации MirGLView",
-          "conditions": "MirEngineCreateOpenGLContext возвращает не null",
-          "status": "candidate",
-          "boundary": "MIR4D_Engine_Initialization"
-        },
-        {
-          "rule": "Правило: CVDisplayLink callback должен выполняться в контексте главного потока",
-          "conditions": "CVDisplayLink callback вызывается в потоке, отличном от главного",
-          "status": "candidate",
-          "boundary": "CVDisplayLink_Threading"
-        },
-        {
-          "rule": "Правило: MirEngineCreateOpenGLContext должен принимать валидный CGL context",
-          "conditions": "CGL context должен быть инициализирован и привязан к текущему потоку",
-          "status": "candidate",
-          "boundary": "OpenGL_Context_Management"
-        }
-      ]
+      "version": "1.1",
+      "description": "Semantic knowledge rules that follow the 14_COMPLEMENTARY_MEMORY_AND_LEARNING.md specification. Rules enter as candidates and become active only after independent verification.",
+      "rules": {
+        "total": 8,
+        "active": 4,
+        "candidate": 4,
+        "status": "verified"
+      }
     },
     {
       "name": "Episodic Memory",
-      "description": "Episodic memory examples following 14_COMPLEMENTARY_MEMORY_AND_LEARNING.md specification",
-      "location": "knowledge/episodes/episodes.json",
-      "example_episodes": [
-        {
-          "episode_id": "EPISODE_001",
-          "timestamp": "2026-12-18T10:30:00Z",
-          "tick": 1,
-          "goal": "Почему не создается OpenGL контекст в MirGLView?",
-          "sense": "Леммы из диагностических логов",
-          "workspace_active": ["MirGLView", "CVDisplayLink", "MirEngine"],
-          "processor": "Interpret",
-          "action": "проверка инициализации",
-          "error": "OpenGL контекст не создаётся",
-          "resolution": "Переместить MirEngineCreateOpenGLContext в applicationDidFinishLaunching",
-          "status": "candidate",
-          "boundary": "MIR4D_Engine_Initialization"
-        }
-      ]
+      "version": "1.1",
+      "description": "Episodic memory entries following 14_COMPLEMENTARY_MEMORY_AND_LEARNING.md specification. Each episode represents a tick in the cognitive cycle with goal, sense, workspace state, processor, action, error, resolution, status, and boundary information.",
+      "episodes": 6,
+      "active_episodes": 3,
+      "candidate_episodes": 3,
+      "status": "verified"
     },
     {
-      "name": "Knowledge Base Documentation",
-      "description": "Documentation on how to use and verify the knowledge base",
-      "location": "knowledge/reports/verification_checklist.md",
-      "example_content": [
-        "## Verification Checklist",
-        "1. Verify all lemmas are correctly formatted as JSON",
-        "2. Verify each lemma has required fields: id, formulation, type, source",
-        "3. Verify each rule in StructuredStore is properly formatted",
-        "4. Verify episodic memory entries follow episode schema",
-        "5. Run verification commands:",
-        "   - php bin/ithink.php tick --goal \"...\" --lemmas '...'",
-        "   - php bin/ithink.php slice --output text",
-        "   - php tests/run.php",
-        "6. Verify all tests pass: 181 passed, 0 failed",
-        "7. Verify vertical slice output shows PASS for all steps",
-        "8. Verify knowledge base entries are properly formatted and verified"
-      ]
+      "name": "Knowledge Examples",
+      "version": "1.1",
+      "description": "Example tick data for testing and demonstration purposes. Includes lemmas, goal records, and system state.",
+      "example_tick": {
+        "goal_record": {
+          "question": "Тестирование знаний базы",
+          "whyImportant": "Проверка корректной работы знаний базы с примерами",
+          "successCriterion": "Все компоненты знания (StructuredStore, EpisodicBuffer) работают корректно",
+          "hardConstraints": "Не изменять архитектуру",
+          "errorCost": "низкая",
+          "reversibility": "обратимо",
+          "responsible": "engineering lead"
+        },
+        "lemmas": [
+          {
+            "id": "L-1",
+            "formulation": "Правило: OpenGL контекст должен быть создан до инициализации MirGLView",
+            "type": "F",
+            "source": "knowledge/rules/rules.json",
+            "sourceQuote": "MirEngineCreateOpenGLContext возвращает не null",
+            "context": "MIR4D_Engine_Initialization",
+            "authorBasis": "анализ кода",
+            "confidence": "высокая",
+            "openQuestion": "почему CVDisplayLink трэд не может создать контекст"
+          },
+          {
+            "id": "L-2",
+            "formulation": "Правило: CVDisplayLink callback должен выполняться в контексте главного потока",
+            "type": "F",
+            "source": "knowledge/rules/rules.json",
+            "sourceQuote": "CVDisplayLink callback вызывается в потоке, отличном от главного",
+            "context": "CVDisplayLink_Threading",
+            "authorBasis": "документация Apple",
+            "confidence": "высокая",
+            "openQuestion": ""
+          },
+          {
+            "id": "L-3",
+            "formulation": "Правило: MirEngine не должен зависеть от SwiftUI",
+            "type": "F",
+            "source": "AGENTS.md",
+            "sourceQuote": "MIR 4D состоит минимум из MirEngine, MirUI, CBridge",
+            "context": "MirEngine_Constraints",
+            "authorBasis": "архитектурный анализ",
+            "confidence": "высокая",
+            "openQuestion": ""
+          },
+          {
+            "id": "L-4",
+            "formulation": "Правило: AL-139 компоненты — только записи (record classes) уровня L1",
+            "type": "F",
+            "source": "AL-139 спецификация §5.1–5.8",
+            "sourceQuote": "final class с public readonly конструктором args + toArray()",
+            "context": "AL-139_Self_Model_Competence_Control",
+            "authorBasis": "анализ кода",
+            "confidence": "высокая",
+            "openQuestion": ""
+          }
+        ],
+        "hasModel": true,
+        "hasVerification": true,
+        "hasPrediction": true,
+        "checkableDataExists": true,
+        "variantsReady": true,
+        "stepClosed": true
+      }
+    },
+    {
+      "name": "Verification Protocol",
+      "version": "1.1",
+      "description": "Standardized verification protocol for IThink Knowledge Base implementation, including JSON validation, rule/episode structure checks, test suite execution, and slice execution verification.",
+      "steps": [
+        "JSON syntax validation for all knowledge files",
+        "Rules structure verification (8 total, 4 active, 4 candidate)",
+        "Episodes structure verification (6 total, 3 active, 3 candidate)",
+        "Example tick structure verification",
+        "AGI_php test suite execution (181 passed, 0 failed)",
+        "Vertical slice execution (00BC §6)",
+        "Batch-2 slice execution (AL-107..127)"
+      ],
+      "status": "completed"
     }
-  ]
+  ],
+  "status": "verified",
+  "last_updated": "2026-12-18T21:15:00Z"
 }

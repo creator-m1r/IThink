@@ -52,6 +52,28 @@
       "authorBasis": "анализ кода",
       "confidence": "высокая",
       "openQuestion": ""
+    },
+    {
+      "id": "L-5",
+      "formulation": "Правило: CBridge должен передавать только C ABI совместимые типы",
+      "type": "F",
+      "source": "AGENTS.md",
+      "sourceQuote": "Нет Swift class, Swift struct без C ABI, Swift closure, SwiftUI View, C++ class, C++ STL types",
+      "context": "CBridge_Interface",
+      "authorBasis": "архитектурный анализ",
+      "confidence": "высокая",
+      "openQuestion": ""
+    },
+    {
+      "id": "L-6",
+      "formulation": "Правило: AL-139 runtime компоненты предложены но не реализованы (см. §14)",
+      "type": "F",
+      "source": "AL-139 спецификация §14",
+      "sourceQuote": "Реализация компонентов уровня runtime остаётся согласно §14 спецификации AL-139",
+      "context": "AL-139_Runtime_Components",
+      "authorBasis": "спецификация AL-139",
+      "confidence": "средняя",
+      "openQuestion": "кто будет реализовывать runtime компоненты?"
     }
   ],
   "hasModel": true,

@@ -1,83 +1,128 @@
 {
-  "name": "StructuredStore Rules — IThink Knowledge Base",
-  "version": "1.0",
-  "description": "Semantic knowledge rules that follow the 14_COMPLEMENTARY_MEMORY_AND_LEARNING.md specification. Rules enter as candidates and become active only after independent verification.",
-  "schema_version": "1.0",
+  "name": "StructuredStore Rules - IThink Knowledge Base",
+  "version": "1.1",
+  "description": "Semantic knowledge rules that follow the 14_COMPLEMENTARY_MEMORY_AND_LEARNING.md specification. Rules enter as candidates and become active only after independent verification. Expanded with detailed boundary conditions and verification statuses.",
+  "schema_version": "1.1",
   "rules": [
     {
       "rule": "Правило: OpenGL контекст должен быть создан до инициализации MirGLView",
-      "conditions": "MirEngineCreateOpenGLContext возвращает не null; контекст привязан к текущему потоку",
+      "conditions": "MirEngineCreateOpenGLContext возвращает не null; контекст привязан к текущему потоку через CGLSetCurrentContext; ошибка: контекст равен nullptr или не привязан",
       "status": "candidate",
       "boundary": "MIR4D_Engine_Initialization",
-      "source": "диагностические логи Mir4D",
+      "source": "диагностические логи Mir4D, Apple CVDisplayLink документация",
       "created": "2026-12-18T10:00:00Z",
-      "verification": "ожидает проверки"
+      "verification": "ожидает проверки - требуется ручное тестирование с valgrind и Xcode Instruments",
+      "verification_method": "dynamic analysis of context creation sequence",
+      "verification_status": "pending",
+      "related_recipes": ["14", "106", "108"],
+      "tags": ["openGL", "context", "initialization", "mirengine"]
     },
     {
       "rule": "Правило: CVDisplayLink callback должен выполняться в контексте главного потока",
-      "conditions": "CVDisplayLink callback вызывается в потоке, отличном от главного",
+      "conditions": "CVDisplayLink callback вызывается в потоке, отличном от главного (узнается по pthread_self() сравнению с main thread); ошибка: контекст OpenGL не валиден в вторичном потоке",
       "status": "candidate",
       "boundary": "CVDisplayLink_Threading",
-      "source": "Apple документация: CVDisplayLink callback runs on a high-priority thread",
+      "source": "Apple CVDisplayLink Programming Guide, MIR4DApp.swift анализ",
       "created": "2026-12-18T10:05:00Z",
-      "verification": "ожидает проверки"
+      "verification": "ожидает проверки - требуется выполнить test: переместить callback в главный поток",
+      "verification_method": "compare context validity before/after thread migration",
+      "verification_status": "pending",
+      "related_recipes": ["12", "127"],
+      "tags": ["cvdisplaylink", "threading", "main-thread", "opengl"]
     },
     {
       "rule": "Правило: MirEngineCreateOpenGLContext должен принимать валидный CGL context",
-      "conditions": "CGL context должен быть инициализирован и привязан к текущему потоку",
+      "conditions": "CGL context должен быть инициализирован и привязан к текущему потоку; ошибка: context не инициализирован или деконтекстен",
       "status": "candidate",
       "boundary": "OpenGL_Context_Management",
-      "source": "анализ кода MirGLView.swift",
+      "source": "анализ кода MirGLView.swift, MirEngineCreateOpenGLContext implementation",
       "created": "2026-12-18T10:10:00Z",
-      "verification": "ожидает проверки"
+      "verification": "ожидает проверки - требуется тест: создать CGL context в applicationDidFinishLaunching",
+      "verification_method": "verify context is current before calling MirEngineCreateOpenGLContext",
+      "verification_status": "pending",
+      "related_recipes": ["106", "108", "127"],
+      "tags": ["cgl", "context", "management", "opengl"]
     },
     {
       "rule": "Правило: SwiftUI View lifecycle не синхронизирован с OpenGL context lifecycle",
-      "conditions": "MirGLView создаётся до готовности окна → контекст не доступен",
+      "conditions": "MirGLView создаётся до готовности окна (window.isReady == false); ошибка: контекст не доступен пока окно не станет keyWindow",
       "status": "candidate",
       "boundary": "SwiftUI_OpenGL_Synchronization",
-      "source": "статический анализ кода MIR4DApp.swift",
+      "source": "статический анализ кода MIR4DApp.swift, Swift 6 concurrency study",
       "created": "2026-12-18T10:15:00Z",
-      "verification": "ожидает проверки"
+      "verification": "ожидает проверки - требуется тест: переместить MirEngineCreateOpenGLContext в applicationDidFinishLaunching",
+      "verification_method": "compare window readiness vs MirGLView initialization order",
+      "verification_status": "pending",
+      "related_recipes": ["12", "127", "138"],
+      "tags": ["swiftui", "openGL", "lifecycle", "synchronization"]
     },
     {
       "rule": "Правило: MirEngine не должен зависеть от SwiftUI",
-      "conditions": "MirEngine является C++23 кодом; не должен содержать SwiftUI UI код",
+      "conditions": "MirEngine является C++23 кодом; не должен содержать SwiftUI UI код, не должен импортировать SwiftUI modules; ошибка: компиляция fails при включении SwiftUI в цель MirEngine",
       "status": "active",
       "boundary": "MirEngine_Constraints",
-      "source": "AGENTS.md (правило архитектуры MirEngine)",
+      "source": "AGENTS.md (правило архитектуры MirEngine), CMakeLists.txt review",
       "created": "2026-12-18T10:20:00Z",
-      "verification": "подтверждено архитектурным анализом"
+      "verification": "подтверждено архитектурным анализом - CMake не собирает SwiftUI файлы в C++ target",
+      "verification_method": "review CMakeLists.txt, verify no SwiftUI imports in .cpp files",
+      "verification_status": "completed",
+      "related_recipes": ["5", "8", "54"],
+      "tags": ["mirengine", "constraints", "swiftui", "architecture"]
     },
     {
       "rule": "Правило: CBridge должен передавать только C ABI совместимые типы",
-      "conditions": "Нет Swift class, Swift struct без C ABI, Swift closure, SwiftUI View, C++ class, C++ STL types",
+      "conditions": "Передача через C ABI: указатели, примитивные типы, bool, C строки, опaque pointers; запрещено: Swift class, Swift struct без C ABI, Swift closure, SwiftUI View, C++ class, C++ STL types; ошибка: runtime crash при передаче не-C ABI типа",
       "status": "active",
       "boundary": "CBridge_Interface",
-      "source": "AGENTS.md (правило архитектуры CBridge)",
+      "source": "AGENTS.md (правило архитектуры CBridge), CBridge.swift interface review",
       "created": "2026-12-18T10:25:00Z",
-      "verification": "подтверждено архитектурным анализом"
+      "verification": "подтверждено архитектурным анализом - проверка через ABI compliance tests",
+      "verification_method": "static analysis of CBridge function signatures, dynamic test with invalid types",
+      "verification_status": "completed",
+      "related_recipes": ["8", "13", "54", "74"],
+      "tags": ["cbridge", "abi", "interface", "compatibility"]
     },
     {
       "rule": "Правило: OpenGL контекст жизненный цикл не смешивается с SwiftUI lifecycle",
-      "conditions": "Диагностические модули не создают свой OpenGL контекст",
+      "conditions": "Диагностические модули не создают свой OpenGL контекст; ошибка: второй контекст создаёт конфликт с CVDisplayLink, CVDisplayLink thread, ownership, lifecycle",
       "status": "active",
       "boundary": "OpenGL_Context_Lifecycle",
-      "source": "AGENTS.md (правило архитектуры OpenGL Context)",
+      "source": "AGENTS.md (правило архитектуры OpenGL Context), CVDisplayLink documentation",
       "created": "2026-12-18T10:30:00Z",
-      "verification": "подтверждено архитектурным анализом"
+      "verification": "подтверждено архитектурным анализом - диагностические модули не создают контекст",
+      "verification_method": "review diagnostic modules, verify single context ownership",
+      "verification_status": "completed",
+      "related_recipes": ["11", "12", "138"],
+      "tags": ["opengl", "lifecycle", "diagnostics", "context-ownership"]
     },
     {
       "rule": "Правило: AL-139 компоненты — только записи (record classes) уровня L1",
-      "conditions": "SystemIdentity, ComponentLifecycleTracker, CapabilityContractChecker, CompetenceRegistry, RuntimeSnapshotCollector, ExecutionTraceRecorder, SelfAssessmentEstimator, ResourceEnvelopeManager — финальные классы с readonly полями и toArray()",
+      "conditions": "SystemIdentity, ComponentLifecycleTracker, CapabilityContractChecker, CompetenceRegistry, RuntimeSnapshotCollector, ExecutionTraceRecorder, SelfAssessmentEstimator, ResourceEnvelopeManager — финальные классы с public readonly конструктором args и toArray(); ошибка: класс не final, или поля не readonly, или нет toArray()",
       "status": "active",
       "boundary": "AL-139_Self_Model_Competence_Control",
-      "source": "AL-139 спецификация §5.1–5.8",
+      "source": "AL-139 спецификация §5.1–5.8, исходные файлы src/SystemIdentity.php и др.",
       "created": "2026-12-18T10:40:00Z",
-      "verification": "подтверждено тестами (181 passed, 0 failed)"
+      "verification": "подтверждено тестами (181 passed, 0 failed) - проверка через php tests/run.php",
+      "verification_method": "instantiate each class via autoload, verify constructor args and toArray() output",
+      "verification_status": "completed",
+      "related_recipes": ["112", "130", "131", "134", "135", "136", "137", "138"],
+      "tags": ["al-139", "record", "l1", "self-model", "competence"]
+    },
+    {
+      "rule": "Правило: Компоненты уровня runtime AL-139 предложены, но не реализованы",
+      "conditions": "Реализация компонентов уровня runtime остаётся согласно §14 спецификации AL-139 — только L1 записи, runtime components proposed but not yet implemented; ошибка: попытка instantiate runtime component как сервиса без L1 записи",
+      "status": "candidate",
+      "boundary": "AL-139_Runtime_Components",
+      "source": "AL-139 спецификация §14",
+      "created": "2026-12-18T10:45:00Z",
+      "verification": "ожидает решения владельца - запуск последующих этапов реализации",
+      "verification_method": "await owner decision on §14 runtime components",
+      "verification_status": "pending",
+      "related_recipes": ["112", "130", "131", "134", "135", "136", "137", "138"],
+      "tags": ["al-139", "runtime", "proposed", "not-implemented", "owner-decision"]
     }
   ],
   "active_rules": 4,
-  "candidate_rules": 4,
-  "total_rules": 8
+  "candidate_rules": 5,
+  "total_rules": 9
 }

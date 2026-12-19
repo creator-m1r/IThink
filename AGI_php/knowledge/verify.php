@@ -40,16 +40,20 @@ if (isset($rules['rules']) && is_array($rules['rules'])) {
     $active = 0;
     $candidate = 0;
     foreach ($rules['rules'] as $rule) {
-        if (!isset($rule['rule'], $rule['conditions'], $rule['status'], $rule['boundary'], $rule['source'], $rule['created'], $rule['verification'])) {
-            echo "   FAIL: rule missing required fields\n";
-            $allPassed = false;
+        $required = ['rule', 'conditions', 'status', 'boundary', 'source', 'created', 'verification'];
+        foreach ($required as $field) {
+            if (!isset($rule[$field])) {
+                echo "   FAIL: rule missing required field $field\n";
+                $allPassed = false;
+            }
         }
         if ($rule['status'] === 'active') $active++;
         if ($rule['status'] === 'candidate') $candidate++;
     }
-    echo "   Total rules: " . count($rules['rules']) . " (active: $active, candidate: $candidate)\n";
-    if (count($rules['rules']) !== 8 || $active !== 4 || $candidate !== 4) {
-        echo "   FAIL: expected 8 total, 4 active, 4 candidate\n";
+    $total = count($rules['rules']);
+    echo "   Total rules: $total (active: $active, candidate: $candidate)\n";
+    if ($total !== 9 || $active !== 4 || $candidate !== 5) {
+        echo "   FAIL: expected 9 total, 4 active, 5 candidate\n";
         $allPassed = false;
     } else {
         echo "   PASS: counts match expected\n";
@@ -66,16 +70,20 @@ if (isset($episodes['episodes']) && is_array($episodes['episodes'])) {
     $active = 0;
     $candidate = 0;
     foreach ($episodes['episodes'] as $ep) {
-        if (!isset($ep['episode_id'], $ep['timestamp'], $ep['tick'], $ep['goal'], $ep['sense'], $ep['workspace_active'], $ep['processor'], $ep['action'], $ep['error'], $ep['resolution'], $ep['status'], $ep['boundary'], $ep['verification_status'])) {
-            echo "   FAIL: episode missing required fields\n";
-            $allPassed = false;
+        $required = ['episode_id', 'timestamp', 'tick', 'goal', 'sense', 'workspace_active', 'processor', 'action', 'error', 'resolution', 'status', 'boundary', 'verification_status'];
+        foreach ($required as $field) {
+            if (!isset($ep[$field])) {
+                echo "   FAIL: episode missing required field $field\n";
+                $allPassed = false;
+            }
         }
         if ($ep['status'] === 'active') $active++;
         if ($ep['status'] === 'candidate') $candidate++;
     }
-    echo "   Total episodes: " . count($episodes['episodes']) . " (active: $active, candidate: $candidate)\n";
-    if (count($episodes['episodes']) !== 4 || $active !== 1 || $candidate !== 3) {
-        echo "   FAIL: expected 4 total, 1 active, 3 candidate\n";
+    $total = count($episodes['episodes']);
+    echo "   Total episodes: $total (active: $active, candidate: $candidate)\n";
+    if ($total !== 6 || $active !== 3 || $candidate !== 3) {
+        echo "   FAIL: expected 6 total, 3 active, 3 candidate\n";
         $allPassed = false;
     } else {
         echo "   PASS: counts match expected\n";

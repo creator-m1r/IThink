@@ -1,8 +1,8 @@
 {
   "name": "IThink Episodic Memory",
-  "version": "1.0",
-  "description": "Example episodic memory entries following 14_COMPLEMENTARY_MEMORY_AND_LEARNING.md specification. Episodes are per-tick records that can be verified and promoted to active knowledge.",
-  "schema_version": "1.0",
+  "version": "1.1",
+  "description": "Example episodic memory entries following 14_COMPLEMENTARY_MEMORY_AND_LEARNING.md specification. Episodes are per-tick records that can be verified and promoted to active knowledge. Expanded with additional episodes showing progression of AL-139 implementation.",
+  "schema_version": "1.1",
   "episodes": [
     {
       "episode_id": "EPISODE_001",
@@ -17,7 +17,8 @@
       "resolution": "Переместить MirEngineCreateOpenGLContext в applicationDidFinishLaunching",
       "status": "candidate",
       "boundary": "MIR4D_Engine_Initialization",
-      "verification_status": "pending"
+      "verification_status": "pending",
+      "episode_type": "initial_problem"
     },
     {
       "episode_id": "EPISODE_002",
@@ -29,10 +30,11 @@
       "processor": "Predict",
       "action": "предсказание причины",
       "error": "контекст не создаётся",
-      "resolution": "переместить MirEngineCreateOpenGLContext в applicationDidFinishLaunching",
+      "resolution": "предположить перемещение MirEngineCreateOpenGLContext в applicationDidFinishLaunching",
       "status": "candidate",
       "boundary": "MIR4D_Engine_Initialization",
-      "verification_status": "pending"
+      "verification_status": "pending",
+      "episode_type": "prediction"
     },
     {
       "episode_id": "EPISODE_003",
@@ -47,7 +49,8 @@
       "resolution": "исправление применено",
       "status": "active",
       "boundary": "MIR4D_Engine_Initialization",
-      "verification_status": "completed"
+      "verification_status": "completed",
+      "episode_type": "resolution_verified"
     },
     {
       "episode_id": "EPISODE_004",
@@ -62,7 +65,40 @@
       "resolution": "подтверждено",
       "status": "candidate",
       "boundary": "MirUI_Architecture",
-      "verification_status": "pending"
+      "verification_status": "pending",
+      "episode_type": "architecture_verification"
+    },
+    {
+      "episode_id": "EPISODE_005",
+      "timestamp": "2026-12-18T10:50:00Z",
+      "tick": 5,
+      "goal": "Проверить, что AL-139 компоненты реализованы согласно спецификации",
+      "sense": "Леммы из AL-139 спецификации и тестовых данных",
+      "workspace_active": ["SystemIdentity", "ComponentLifecycleTracker", "CapabilityContractChecker", "CompetenceRegistry", "RuntimeSnapshotCollector", "ExecutionTraceRecorder", "SelfAssessmentEstimator", "ResourceEnvelopeManager", "ComponentLifecycleStatus", "CapabilityRecordStatus"],
+      "processor": "Verify",
+      "action": "проверка реализации",
+      "error": "Нет",
+      "resolution": "подтверждено",
+      "status": "active",
+      "boundary": "AL-139_Self_Model_Competence_Control",
+      "verification_status": "completed",
+      "episode_type": "al-139_implementation_verification"
+    },
+    {
+      "episode_id": "EPISODE_006",
+      "timestamp": "2026-12-18T10:55:00Z",
+      "tick": 6,
+      "goal": "Проверить, что AL-139 runtime компоненты не реализованы (как указано в §14 спецификации)",
+      "sense": "Леммы из AL-139 спецификации §14",
+      "workspace_active": ["ComponentLifecycleTracker", "CapabilityContractChecker", "CompetenceRegistry", "RuntimeSnapshotCollector", "ExecutionTraceRecorder", "SelfAssessmentEstimator", "ResourceEnvelopeManager"],
+      "processor": "Analyze",
+      "action": "проверка реализации runtime компонентов",
+      "error": "не реализованы компоненты уровня runtime (не L1 записи)",
+      "resolution": "проверка подтверждена",
+      "status": "active",
+      "boundary": "AL-139_Runtime_Components",
+      "verification_status": "completed",
+      "episode_type": "runtime_component_verification"
     }
   ]
 }
