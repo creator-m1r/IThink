@@ -515,6 +515,18 @@ check('OR CPM rejects unknown predecessors', $orCpmBadPred);
 $orCpmBadDuration = false;
 try { $orSolver->criticalPathMethod(['A' => ['duration' => -1]]); } catch (\InvalidArgumentException) { $orCpmBadDuration = true; }
 check('OR CPM rejects negative durations', $orCpmBadDuration);
+$orCpmDisconnected = $orSolver->criticalPathMethod([
+    'Main' => ['duration' => 5],
+    'Side' => ['duration' => 2],
+]);
+check('OR CPM includes disconnected required tasks without mislabeling them critical', $orCpmDisconnected['project_duration'] === 5 && $orCpmDisconnected['schedule']['Side']['total_float'] === 3 && $orCpmDisconnected['critical_path'] === ['Main']);
+$orCpmLongTasks = [];
+for ($orCpmIndex = 0; $orCpmIndex < 1200; $orCpmIndex++) {
+    $orCpmId = 'Task-' . $orCpmIndex;
+    $orCpmLongTasks[$orCpmId] = ['duration' => 1, 'predecessors' => $orCpmIndex === 0 ? [] : ['Task-' . ($orCpmIndex - 1)]];
+}
+$orCpmLong = $orSolver->criticalPathMethod($orCpmLongTasks);
+check('OR CPM handles a 1200-task chain with iterative path reconstruction', $orCpmLong['project_duration'] === 1200 && count($orCpmLong['critical_path']) === 1200);
 $orCpmHandler = (new \IThink\AgiPhp\OperationsResearchHandler())->execute(new ProcessorInvocation('or-cpm-handler', 'operations_research', 1, 'explicit CPM request', ['operations_research' => ['operation' => 'critical_path', 'tasks' => ['A' => ['duration' => 2]]]]));
 check('OR handler exposes CPM for explicit request only', ($orCpmHandler->output['result']['project_duration'] ?? null) === 2 && ($orCpmHandler->output['decision_status'] ?? '') === 'NOT_A_DECISION');
 
