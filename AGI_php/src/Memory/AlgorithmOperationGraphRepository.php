@@ -57,6 +57,17 @@ final class AlgorithmOperationGraphRepository
         if ($candidate === null) {
             throw new InvalidArgumentException('Structured algorithm candidate not found');
         }
+        $profileQuery = $this->pdo->prepare(
+            'SELECT target_record_type FROM memory_structuring_profiles
+             WHERE profile_key=:key AND profile_version=:version'
+        );
+        $profileQuery->execute([
+            ':key' => $candidate['profile_key'],
+            ':version' => $candidate['profile_version'],
+        ]);
+        if ($profileQuery->fetchColumn() !== 'algorithm') {
+            throw new InvalidArgumentException('Operation graph requires an algorithm passport candidate');
+        }
         $document = $this->memory->getDocument((string) $candidate['document_id'], (int) $candidate['document_version']);
         if ($document === null || !hash_equals((string) $candidate['source_content_sha256'], (string) $document['content_sha256'])) {
             throw new InvalidArgumentException('Operation graph candidate source version/hash mismatch');
@@ -523,6 +534,9 @@ final class AlgorithmOperationGraphRepository
         $extraction = $query->fetch();
         if (!$extraction || !hash_equals((string) $candidate['source_content_sha256'], (string) $extraction['source_content_sha256'])) {
             throw new InvalidArgumentException('Operation graph source extraction does not belong to candidate source version');
+        }
+        if ($extraction['extraction_kind'] !== 'algorithm_section_candidate') {
+            throw new InvalidArgumentException('Operation graph provenance requires an algorithm section extraction');
         }
         $reviews = $this->memory->listDocumentExtractionReviews($extractionId);
         if ($reviews === [] || $reviews[count($reviews) - 1]['decision'] !== 'ACCEPTED_FOR_STRUCTURING') {
