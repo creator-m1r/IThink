@@ -355,3 +355,30 @@ $dependencyReport = (new ExpressionDependencyAnalyzer())->analyze($expressionSet
 The analyzer extracts explicit variable-reference → variable-target dependencies, detects strongly connected dependency components, reports multiple writers and references without a writer in the current snapshot, and preserves expression attribution. It does not evaluate AST operators, infer assignment order, prove initialization, or authorize execution.
 
 Contract: `docs/architecture/08_EXPRESSION_DEPENDENCY_ANALYSIS.md`. Manual validation: EXP-98, 30 scenarios, all NOT_STARTED. GitHub Actions (CL) must not be used without explicit owner approval.
+
+
+## Control-flow definite-assignment analysis
+
+A hydrated operation graph can be checked for reads that are not definitely assigned on every represented incoming control-flow path:
+
+```php
+use IThink\\AgiPhp\\Analysis\\ControlFlowDefiniteAssignmentAnalyzer;
+
+$graph = $graphRepository->getGraph($graphId);
+if ($graph === null) {
+    throw new RuntimeException('Graph not found');
+}
+
+// Effects must come from explicit, reviewed source-grounded mappings.
+// Variable IDs use the exact scope/key encoding: strlen(scope) . ':' . scope . ':' . key.
+$effects = [
+    'read-temperature' => ['reads' => ['5:plant:temp'], 'writes' => []],
+    'set-target' => ['reads' => [], 'writes' => ['5:plant:target']],
+];
+
+// Confirm these edge keys have CONTROL or EXCEPTION domains in the active SQL registry.
+$controlTypes = ['sequential', 'true', 'false', 'loop_body', 'loop_exit', 'branch', 'exception'];
+$report = (new ControlFlowDefiniteAssignmentAnalyzer())->analyze($graph, $effects, $controlTypes);
+```
+
+Contract: `docs/architecture/09_CONTROL_FLOW_DEFINITE_ASSIGNMENT.md`. Manual validation: EXP-99, 35 scenarios, all NOT_STARTED. The analyzer uses only explicitly supplied node effects and selected control/exception edges; it does not infer effects, evaluate branch predicates, or execute graph nodes. The current graph hydration cannot distinguish absent initial value from explicit JSON null, so only non-null initial values count as definitely assigned. GitHub Actions (CL) must not be used without explicit owner approval.
