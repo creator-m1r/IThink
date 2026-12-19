@@ -410,3 +410,24 @@ $report = (new SymbolicPathAnalyzer())->analyze(
 ```
 
 Contract: `docs/architecture/10_SYMBOLIC_PATH_EXPLORATION.md`. Manual validation: EXP-100, 32 scenarios, all NOT_STARTED. This is bounded enumeration with same-atom/opposite-polarity contradiction detection only. A path without a detected contradiction is not proven feasible. Loops are cut, and path/depth caps produce explicit incomplete results. GitHub Actions (CL) must not be used without explicit owner approval.
+
+
+## Bounded propositional logic analysis
+
+The analysis layer can normalize and exhaustively evaluate explicitly supplied Boolean AST formulas, within a declared atom limit:
+
+```php
+use IThink\\AgiPhp\\Analysis\\PropositionalLogicAnalyzer;
+
+$formulas = [
+    ['id' => 'F-ready', 'formula' => ['op' => 'atom', 'name' => 'sensor_ready']],
+    ['id' => 'F-start', 'formula' => [
+        'op' => 'implies',
+        'left' => ['op' => 'atom', 'name' => 'sensor_ready'],
+        'right' => ['op' => 'atom', 'name' => 'power_available'],
+    ]],
+];
+$report = (new PropositionalLogicAnalyzer())->analyze($formulas, 12);
+```
+
+Contract: `docs/architecture/11_PROPOSITIONAL_LOGIC_ANALYSIS.md`. Manual validation: EXP-101, 32 scenarios, all NOT_STARTED. The truth table is exact for the supplied propositional model only; exceeding the atom limit withholds all logical conclusions. This does not establish that source predicates were translated correctly and does not execute source code. GitHub Actions (CL) must not be used without explicit owner approval.
