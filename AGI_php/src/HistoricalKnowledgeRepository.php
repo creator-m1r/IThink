@@ -158,6 +158,9 @@ final class HistoricalKnowledgeRepository
         if ($this->pdo->inTransaction()) {
             throw new RuntimeException('Nested transactions are not supported by HistoricalKnowledgeRepository');
         }
+        if ($records === [] && $relations === []) {
+            throw new InvalidArgumentException('An append event must contain at least one record or relation');
+        }
 
         $this->pdo->beginTransaction();
         try {
