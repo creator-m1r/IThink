@@ -268,6 +268,11 @@ final class AlgorithmExpressionRepository
                 }
             }
             $expressionType = $inferred[$rootKey] ?? 'unknown';
+            foreach ($typeIssues as $typeIssue) {
+                if (in_array($typeIssue['code'] ?? '', ['AST_CYCLE', 'LEAF_NODE_HAS_CHILDREN'], true)) {
+                    $structuralIssues[] = $typeIssue;
+                }
+            }
             $allStructuralIssues = array_merge($allStructuralIssues, array_map(
                 static fn(array $issue): array => ['expression_key' => $expressionKey] + $issue,
                 $structuralIssues
