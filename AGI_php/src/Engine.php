@@ -72,12 +72,17 @@ final class Engine
     private EpisodicBuffer $episodicBuffer;
     /** @var StructuredStore */
     private StructuredStore $structuredStore;
+    private ?MemoryRepository $memoryRepository = null;
     /** @var array<string,mixed> last tick card result */
     private array $lastResult = [];
 
     /** @param array{scoringVariant?:string,processorRegistry?:ProcessorRegistry} $opts */
     public function __construct(array $opts = [])
     {
+        $this->memoryRepository = $opts['memoryRepository'] ?? null;
+        if ($this->memoryRepository !== null && !$this->memoryRepository instanceof MemoryRepository) {
+            throw new \\InvalidArgumentException('memoryRepository must be a MemoryRepository');
+        }
         $this->workspace = new Workspace($opts['scoringVariant'] ?? Workspace::SCORING_12_W2);
         $this->goalStack = new GoalStack('MIR 4D Agent Mission', new GoalRecord('вопрос'));
         $this->predictiveLoop = new PredictiveLoop();
@@ -90,8 +95,8 @@ final class Engine
         $this->actionSelector = new ActionSelector();
         $this->confidenceAssessor = new ConfidenceAssessor();
         $this->conflictAnalyzer = new ConflictAnalyzer();
-        $this->episodicBuffer = new EpisodicBuffer();
-        $this->structuredStore = new StructuredStore();
+        $this->episodicBuffer = new EpisodicBuffer($this->memoryRepository);
+        $this->structuredStore = new StructuredStore($this->memoryRepository);
         $this->tickCard = new TickCard();
     }
 
