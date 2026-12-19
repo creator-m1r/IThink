@@ -103,12 +103,13 @@ final class AlgorithmExpressionRepository
             $purpose = $this->requiredString($expression['purpose'], 'purpose');
             $targetKind = $this->requiredString($expression['target_kind'], 'target_kind');
             $targetKey = $this->optionalString($expression['target_key'], 'target_key');
+            $targetScopeKey = $this->requiredString($expression['target_scope_key'] ?? 'graph', 'target_scope_key');
             $slotKey = $this->requiredString($expression['slot_key'], 'slot_key');
             if (!isset($graphTargets[$targetKind])) {
                 throw new InvalidArgumentException('Unsupported expression target kind: ' . $targetKind);
             }
             if ($targetKind !== 'unbound') {
-                $targetIdentity = $targetKind === 'variable' ? ($expression['target_scope_key'] ?? 'graph') . '/' . $targetKey : $targetKey;
+                $targetIdentity = $targetKind === 'variable' ? $targetScopeKey . '/' . $targetKey : $targetKey;
                 if (!isset($graphTargets[$targetKind][$targetIdentity])) {
                     throw new InvalidArgumentException('Expression target does not exist in graph: ' . $targetKind . '/' . $targetIdentity);
                 }
@@ -287,7 +288,7 @@ final class AlgorithmExpressionRepository
                 'target_kind' => $targetKind,
                 'target_key' => $targetKey,
                 'slot_key' => $slotKey,
-                'target_scope_key' => $expression['target_scope_key'] ?? 'graph',
+                'target_scope_key' => $targetScopeKey,
                 'root_node_key' => $rootKey,
                 'root_type_key' => $expressionType,
                 'nodes' => array_values($nodes),
@@ -374,15 +375,9 @@ final class AlgorithmExpressionRepository
                 $expressionId = 'ex-' . substr(hash('sha256', $setId . "\0" . $expression['expression_key']), 0, 40);
                 $expressionInsert = $this->pdo->prepare(
                     'INSERT INTO memory_operation_expressions
-                     (expression_id,expression_set_id,expression_key,purpose,target_kind,target_key,slot_key,root_node_id,created_at)
-                     VALUES (:id,:set,:key,:purpose,:kind,:target,:slot,:root,:created)'
+                     (expression_id,expression_set_id,expression_key,purpose,target_kind,target_key,target_scope_key,slot_key,root_node_id,created_at)
+                     VALUES (:id,:set,:key,:purpose,:kind,:target,:target_scope,:slot,:root,:created)'
                 );
-                $expressionInsert->execute([
-                    ':id' => $expressionId, ':set' => $setId, ':key' => $expression['expression_key'],
-                    ':purpose' => $expression['purpose'], ':kind' => $expression['target_kind'],
-                    ':target' => $expression['target_key'], ':slot' => $expression['slot_key'],
-                    ':root' => $rootId, ':created' => $now,
-                ]);
                 $nodeInsert = $this->pdo->prepare(
                     'INSERT INTO memory_operation_expression_nodes
                      (expression_node_id,expression_set_id,expression_key,node_key,node_type_key,operator_key,literal_type_key,
@@ -402,6 +397,12 @@ final class AlgorithmExpressionRepository
                         ':excerpt_hash' => $node['source']['excerpt_sha256'], ':created' => $now,
                     ]);
                 }
+                $expressionInsert->execute([
+                    ':id' => $expressionId, ':set' => $setId, ':key' => $expression['expression_key'],
+                    ':purpose' => $expression['purpose'], ':kind' => $expression['target_kind'],
+                    ':target' => $expression['target_key'], ':target_scope' => $expression['target_scope_key'], ':slot' => $expression['slot_key'],
+                    ':root' => $rootId, ':created' => $now,
+                ]);
                 $edgeInsert = $this->pdo->prepare(
                     'INSERT INTO memory_operation_expression_edges
                      (expression_edge_id,expression_set_id,expression_key,parent_node_id,child_node_id,child_ordinal,argument_role,created_at)
@@ -515,6 +516,9 @@ final class AlgorithmExpressionRepository
             }
             $variable = $graphVariables[$node['variable_scope_key'] . "\0" . $node['variable_key']];
             $type = (string) $variable['variable_type_key'];
+            if ($type === 'unknown') {
+                $issues[] = ['code' => 'VARIABLE_TYPE_UNRESOLVED', 'node_key' => $nodeKey, 'variable_key' => $node['variable_key']];
+            }
         } elseif ($node['node_type_key'] === 'operator') {
             $operandTypes = [];
             foreach ($childRows as $child) {
