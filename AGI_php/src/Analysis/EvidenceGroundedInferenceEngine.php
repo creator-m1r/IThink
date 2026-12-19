@@ -54,6 +54,8 @@ final class EvidenceGroundedInferenceEngine
             ];
         }
 
+        ksort($evidenceById, SORT_STRING);
+
         $factIndex = [];
         $factRecords = [];
         foreach ($facts as $fact) {
@@ -119,6 +121,7 @@ final class EvidenceGroundedInferenceEngine
             ];
             $evidenceIds = $this->validatedEvidenceIds($rule['evidence_ids'], $evidenceById, 'rule ' . $id);
             $verified = $this->verifiedEvidenceIds($evidenceIds, $evidenceById);
+            usort($premises, static fn(array $a, array $b): int => [$a['atom'], $a['polarity']] <=> [$b['atom'], $b['polarity']]);
             $normalizedRules[$id] = [
                 'id' => $id,
                 'premises' => $premises,
@@ -166,6 +169,8 @@ final class EvidenceGroundedInferenceEngine
                 }
 
                 $combinations = [[]];
+                $combinationTruncated = false;
+                $remainingCombinationBudget = $maxDerivations - $derivationCount;
                 foreach ($candidateSets as $candidateIds) {
                     $next = [];
                     foreach ($combinations as $partial) {
@@ -173,7 +178,8 @@ final class EvidenceGroundedInferenceEngine
                             $expanded = $partial;
                             $expanded[] = $candidateId;
                             $next[] = $expanded;
-                            if (count($next) + $derivationCount >= $maxDerivations) {
+                            if (count($next) > $remainingCombinationBudget) {
+                                $combinationTruncated = true;
                                 break 2;
                             }
                         }
@@ -246,6 +252,10 @@ final class EvidenceGroundedInferenceEngine
                     }
                     $factRecords[$conclusionFactId]['support_ids'][] = $supportId;
                     $factIndex[$conclusionKey][$conclusionFactId] = true;
+                }
+                if ($combinationTruncated) {
+                    $truncated = true;
+                    break;
                 }
             }
         } while ($newSupportCount > 0 && $round < $maxRounds && !$truncated);
