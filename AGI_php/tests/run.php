@@ -2373,6 +2373,7 @@ if (!in_array('sqlite', PDO::getAvailableDrivers(), true)) {
     check('SQL extraction rejects altered text even with a matching altered span hash', $badSectionRejected);
     $memoryRepository->reviewDocumentExtraction('review-memory-test-001', $sectionPersist['extraction_id'], 'ACCEPTED_FOR_STRUCTURING', 'owner', 'Accepted only for explicit structuring review.');
     check('SQL extraction review is append-only and does not mutate candidate', (int) $memoryPdo->query('SELECT COUNT(*) FROM memory_document_extraction_reviews')->fetchColumn() === 1 && (string) $memoryPdo->query("SELECT extraction_status FROM memory_document_extractions WHERE extraction_id='" . $sectionPersist['extraction_id'] . "'")->fetchColumn() === 'CANDIDATE');
+    check('SQL extraction review history is readable without overwriting prior decisions', count($memoryRepository->listDocumentExtractionReviews($sectionPersist['extraction_id'])) === 1);
 
     unlink($documentFixtureRoot . '/docs/architecture/AL-AR04-124.md');
     unlink($documentFixtureRoot . '/skills/example/SKILL.md');
