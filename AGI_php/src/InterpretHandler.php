@@ -72,6 +72,7 @@ final class InterpretHandler implements ProcessorHandler
                 'example' => $this->stringOrNull($lemma['example'] ?? null),
                 'counterexample_or_boundary' => $this->stringOrNull($lemma['counterexampleOrBoundary'] ?? $lemma['counterexample_or_boundary'] ?? null),
                 'why_relevant' => $this->stringOrNull($lemma['whyRelevant'] ?? $lemma['why_relevant'] ?? null),
+                'verifiability' => $this->stringOrNull($lemma['verifiability'] ?? null),
             ];
 
             $modality = $this->detectModality($formulation ?? '', $provided['modality']);
@@ -92,6 +93,11 @@ final class InterpretHandler implements ProcessorHandler
 
             $ambiguities = $this->stringList($lemma['ambiguities'] ?? []);
             $missing = [];
+            $lemmaType = LemmaType::tryFrom((string) ($lemma['type'] ?? ''));
+            if ($lemmaType === null) {
+                $missing[] = 'lemma_type';
+                $ambiguities[] = 'Тип леммы отсутствует или не распознан; типозависимые требования не могут быть применены.';
+            }
             if ($formulation === null) {
                 $missing[] = 'formulation';
                 $ambiguities[] = 'Исходная формулировка отсутствует; смысловое толкование заблокировано.';
@@ -110,6 +116,12 @@ final class InterpretHandler implements ProcessorHandler
             }
             if ($provided['counterexample_or_boundary'] === null) {
                 $missing[] = 'counterexample_or_boundary';
+            }
+            if ($provided['why_relevant'] === null) {
+                $missing[] = 'why_relevant';
+            }
+            if ($lemmaType?->requiresVerifiability() === true && $provided['verifiability'] === null) {
+                $missing[] = 'verifiability';
             }
 
             if ($modality['status'] === 'AMBIGUOUS') {
@@ -152,6 +164,7 @@ final class InterpretHandler implements ProcessorHandler
                     'example' => $provided['example'],
                     'counterexample_or_boundary' => $provided['counterexample_or_boundary'],
                     'why_relevant' => $provided['why_relevant'],
+                    'verifiability' => $provided['verifiability'],
                     'ambiguities' => $ambiguities,
                 ],
                 'own_conclusion_layer' => [
