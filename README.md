@@ -299,3 +299,6 @@ IThink — не утверждение, что мозг работает как 
 - Ресурсно-ограниченное расписание AL242-19: [EXP-86](docs/experiments/86_AL242_RCPSP_VALIDATION_PLAN.md) — 27 сценариев проверки предшествований, возобновляемых ресурсов, точного ограниченного поиска и независимого временного oracle; все сценарии not_started.
 - Исполняемый гражданский модуль исследования операций: [EXP-83](docs/experiments/83_AL242_CIVILIAN_OPERATIONS_RESEARCH_VALIDATION_PLAN.md) — 41 сценарий транспортного/OR-среза; исполнение не подтверждено, GitHub Actions не запускались.
 - [EXP-88 — проверка допуска исторических методов к гражданской валидации](docs/experiments/88_HISTORICAL_KNOWLEDGE_CONVERSION_GATE_VALIDATION_PLAN.md) — 25 сценариев; локальное выполнение не подтверждено; GitHub Actions не запускались.
+
+- [Спецификация HistoricalKnowledgeRepository](docs/principles/HISTORICAL_KNOWLEDGE_REPOSITORY_SPEC.md) — контракт неизменяемого хранения версий, аудита, транзакций, снимков, контрольных сумм и зависимостей исторического графа; L1.
+- [EXP-90 — проверка HistoricalKnowledgeRepository](docs/experiments/90_HISTORICAL_KNOWLEDGE_REPOSITORY_VALIDATION_PLAN.md) — 40 сценариев транзакционности, версионирования, восстановления, целостности и перепроверки зависимостей; все NOT_STARTED.
