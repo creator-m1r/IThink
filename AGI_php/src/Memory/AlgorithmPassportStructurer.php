@@ -159,8 +159,10 @@ final class AlgorithmPassportStructurer
             ];
         }
 
+        $sourceExtractionIds = array_values(array_unique(array_column($allFields, 'extraction_id')));
+        sort($sourceExtractionIds, SORT_STRING);
         $candidateId = 'sc-' . substr(hash('sha256', implode("\0", [
-            $documentId, (string) $documentVersion, $profileKey, $profileVersion,
+            $documentId, (string) $documentVersion, $profileKey, $profileVersion, ...$sourceExtractionIds,
         ])), 0, 40);
         $candidate = [
             'candidate_id' => $candidateId,
