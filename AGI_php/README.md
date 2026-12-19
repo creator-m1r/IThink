@@ -25,9 +25,9 @@ including algorithms that are specified in the repository but **not yet** implem
 
 ### Processor execution boundary (EXP-81)
 
-Phase 7 no longer treats a processor description as evidence that its algorithm ran. Engine now dispatches the selected primary ProcessorId through an explicit ProcessorRegistry. The default registry is intentionally empty. An unregistered processor is recorded as `NOT_REGISTERED`; a registered handler can return `COMPLETED`; exceptions are recorded as `FAILED`. The TickCard stores `processor_execution`.
+Phase 7 dispatches the selected primary ProcessorId through an explicit ProcessorRegistry. The default registry currently includes only the built-in `InterpretHandler`; all other ProcessorId values remain unregistered. An explicitly supplied empty registry still returns `NOT_REGISTERED`. A registered handler can return `COMPLETED`; exceptions are recorded as `FAILED`. The TickCard stores `processor_execution`.
 
-A handler completion does **not** mean its output was verified or integrated: `integration_status` remains `NOT_ATTEMPTED`. Deferred processors are not launched automatically. No subject-matter handlers are registered by default yet. See [EXP-81](../docs/experiments/81_PROCESSOR_HANDLER_REGISTRY_AND_REAL_EXECUTION_BOUNDARY.md) for the full contract, status semantics, failure policy, tests and next implementation stages.
+The first subject-matter handler implements a conservative, structured-input interpretation pass for stage 3 of `03_REASONING_PIPELINE.md`. It preserves the complete source lemma, uses supplied annotations, marks limited lexical candidates and reports missing semantic work as `PARTIAL`. It does not generate a paraphrase or semantic roles from free text, resolve terms from an external dictionary, or verify semantic claims. Handler completion does **not** mean its output was verified or integrated: `integration_status` remains `NOT_ATTEMPTED`. Deferred processors are not launched automatically. See [EXP-81](../docs/experiments/81_PROCESSOR_HANDLER_REGISTRY_AND_REAL_EXECUTION_BOUNDARY.md) and [EXP-82](../docs/experiments/82_INTERPRET_HANDLER_FIRST_BUILTIN_PROCESSOR_IMPLEMENTATION.md) for the full contracts and limits.
 
 ## Core Sequence (one tick)
 
@@ -114,6 +114,7 @@ AGI_php/
 │   ├── PredictiveLoop.php # Prediction + PredictiveLoop P1–P7, observe+compare+error+patch+escalate
 │   ├── Router.php         # ProcessorId registry + Router R1–R5 + ActionSelector Go/NoGo/RPE/explore-exploit
 │   ├── ProcessorExecution.php # explicit ProcessorHandler contract, ProcessorRegistry allow-list and ProcessorDispatcher (NOT_REGISTERED/COMPLETED/FAILED)
+│   ├── InterpretHandler.php # first built-in Interpret stage-3 handler; conservative structured annotations and unresolved-field reporting
 │   ├── ConfidenceAssessor.php # 63 Phase A–E (qualitative, no fake probability)
 │   ├── ConflictAnalyzer.php # 103 Phases A–G (MCS, source localization, explanations)
 │   ├── Contracts.php        # 74 typed operation contracts + G74-E01..E09 checker
