@@ -73,9 +73,9 @@ This status is structural. It is not a probability, causal effect, or universal 
 
 ## 4. Contradictions and alternative hypotheses
 
-Every INCONSISTENT assignment is retained as a recorded contradiction requiring contextual review. It does not automatically falsify a hypothesis: the contradiction may depend on measurement assumptions, time, scope, source quality or auxiliary premises.
+Every INCONSISTENT assignment is retained as a recorded contradiction requiring contextual review. It does not automatically falsify a hypothesis: the contradiction may depend on measurement assumptions, time, scope, source quality or auxiliary premises. Contradictions linked to VERIFIED evidence are separated from provisional contradictions linked to UNVERIFIED, REJECTED, DISPUTED or UNKNOWN evidence. Both remain visible; only the former can trigger the all-hypotheses contradiction review flag.
 
-If every supplied hypothesis has at least one recorded contradiction, the output recommends opening a new hypothesis branch. This does not reject the existing hypotheses and does not prove that the set is incomplete; it is a review trigger only.
+If every supplied hypothesis has at least one contradiction linked to VERIFIED evidence, the output recommends opening a new hypothesis branch. Provisional contradictions remain visible but do not trigger this flag. This does not reject the existing hypotheses and does not prove that the set is incomplete; it is a review trigger only.
 
 No ranking or probability is emitted. A hypothesis with more consistent rows is not automatically better: evidence reliability, dependence, scope, diagnosticity, measurement quality and missingness require domain-level synthesis.
 
@@ -111,7 +111,7 @@ Over-limit input is rejected before matrix construction; no partial result is re
 1. Original hypothesis and evidence content is retained.
 2. A hypothesis is not promoted to fact by matrix position or relation count.
 3. No majority vote, popularity, opaque confidence or numeric ranking is used.
-4. Unknown is not neutral; missing is not negative.
+4. Unknown is not neutral; missing is not negative. Unknown cells are surfaced as unresolved.
 5. Lack of observation capability is not evidence of absence.
 6. Source dependence is not erased.
 7. Coder disagreement remains visible.
@@ -123,7 +123,7 @@ Over-limit input is rejected before matrix construction; no partial result is re
 ## 9. Integration example
 
 \`\`\`php
-use IThink\\AgiPhp\\Analysis\\CompetingHypothesisMatrixAnalyzer;
+use IThink\AgiPhp\Analysis\CompetingHypothesisMatrixAnalyzer;
 
 $hypotheses = [
     [
