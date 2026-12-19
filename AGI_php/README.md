@@ -94,7 +94,7 @@ php bin/ithink.php help
 php bin/ithink.php slice
 php bin/ithink.php slice --output text
 
-# Full test suite (225 check() assertions are present in tests/run.php after EXP-83; this suite has not yet been executed locally. The last observed 173-check GitHub Actions result predates EXP-82; CL prohibits further Actions runs without owner approval.)
+# Full test suite (226 check() assertions are present in tests/run.php after EXP-83; this suite has not yet been executed locally. The last observed 173-check GitHub Actions result predates EXP-82; CL prohibits further Actions runs without owner approval.)
 php tests/run.php
 ```
 
