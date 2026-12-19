@@ -261,7 +261,7 @@ final class OperationsResearch
                     if ($distance[$from] === $infinity) continue;
                     foreach ($graph[$from] as $edgeIndex => $edge) {
                         if ($edge['capacity'] <= 0) continue;
-                        if (($edge['cost'] > 0 && $distance[$from] > PHP_INT_MAX - $edge['cost'])
+                        if (($edge['cost'] > 0 && $distance[$from] >= PHP_INT_MAX - $edge['cost'])
                             || ($edge['cost'] < 0 && $distance[$from] < PHP_INT_MIN - $edge['cost'])) {
                             throw new \OverflowException('Path cost exceeds supported integer range');
                         }
