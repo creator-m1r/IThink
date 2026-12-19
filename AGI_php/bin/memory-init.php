@@ -3,9 +3,9 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../src/autoload.php';
 
-use IThink\\AgiPhp\\Memory\\MemoryBootstrap;
-use IThink\\AgiPhp\\Memory\\MemoryDatabase;
-use IThink\\AgiPhp\\Memory\\MemoryRepository;
+use IThink\AgiPhp\Memory\MemoryBootstrap;
+use IThink\AgiPhp\Memory\MemoryDatabase;
+use IThink\AgiPhp\Memory\MemoryRepository;
 
 $root = dirname(__DIR__);
 $database = MemoryDatabase::connectFromConfig($root . '/config/memory.php');
