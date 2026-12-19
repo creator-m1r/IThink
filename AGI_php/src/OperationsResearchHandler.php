@@ -37,6 +37,7 @@ final class OperationsResearchHandler implements ProcessorHandler
                 self::number($request, 'ordering_cost'),
                 self::number($request, 'annual_holding_cost_per_unit'),
             ),
+            'critical_path' => $solver->criticalPathMethod($request['tasks'] ?? []),
             default => throw new \InvalidArgumentException('Unsupported civilian operations-research operation: ' . $operation),
         };
 
@@ -56,6 +57,11 @@ final class OperationsResearchHandler implements ProcessorHandler
             'economic_order_quantity' => sprintf(
                 'Classical EOQ: %.6f units per order under stated assumptions.',
                 $result['economic_order_quantity'],
+            ),
+            'critical_path' => sprintf(
+                'Critical path: %s; project duration %s time units.',
+                $result['status'] === 'SCHEDULED' ? implode(' -> ', $result['critical_path']) : 'not available',
+                $result['project_duration'] === null ? 'unknown' : (string) $result['project_duration'],
             ),
         };
 
