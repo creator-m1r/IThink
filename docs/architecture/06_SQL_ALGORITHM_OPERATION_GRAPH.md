@@ -177,4 +177,4 @@ No method in this class executes graph nodes. No candidate is automatically prom
 
 ## 12. Validation status
 
-EXP-96 contains 50 manual scenarios and remains `NOT_STARTED`. No local PHP lint, SQLite migration execution or test run is claimed. GitHub Actions (CL) must not be used without explicit owner approval.
+EXP-96 contains 51 manual scenarios and remains `NOT_STARTED`. No local PHP lint, SQLite migration execution or test run is claimed. GitHub Actions (CL) must not be used without explicit owner approval.
