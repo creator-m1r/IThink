@@ -476,6 +476,13 @@ check('Engine routes explicit structured OR request to OperationsResearch', $orC
 check('Engine executes OperationsResearch handler through dispatcher', ($orCard->processorExecution['status'] ?? '') === 'COMPLETED', json_encode($orCard->processorExecution));
 check('Engine returns computed transport optimum without accepting it as a decision', ($orCard->processorExecution['result']['output']['result']['total_cost'] ?? null) === 14 && ($orCard->processorExecution['result']['output']['decision_status'] ?? '') === 'NOT_A_DECISION' && ($orCard->processorExecution['integration_status'] ?? '') === 'NOT_ATTEMPTED', json_encode($orCard->processorExecution));
 
+$orBlockedCard = (new Engine())->runTick([
+    'goalRecord' => new GoalRecord(question: 'blocked by explicit overload signal'),
+    'overloaded' => true,
+    'operationsResearch' => ['operation' => 'mm1_queue', 'arrival_rate' => 1.0, 'service_rate' => 2.0],
+]);
+check('Engine routes explicit overload signal to Meta before OR handler', $orBlockedCard->processor === 'meta' && ($orBlockedCard->processorExecution['processor_id'] ?? '') === 'meta' && ($orBlockedCard->processorExecution['status'] ?? '') === 'NOT_REGISTERED', json_encode($orBlockedCard->processorExecution));
+
 echo "\n[Interpret handler]\n";
 $interpretHandler = new InterpretHandler();
 $interpretInvocation = new ProcessorInvocation(
