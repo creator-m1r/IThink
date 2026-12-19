@@ -466,7 +466,7 @@ Contract: `docs/architecture/12_EVIDENCE_GROUNDED_INFERENCE.md`. Manual validati
 The bounded matrix analyzer compares reviewer-coded evidence against a set of explicit alternative hypotheses. It preserves missing cells, unknown relations, contradictory evidence, coder disagreement and declared source-dependence groups. It does not choose a winning hypothesis or calculate unsupported probabilities.
 
 ```php
-use IThink\\AgiPhp\\Analysis\\CompetingHypothesisMatrixAnalyzer;
+use IThink\AgiPhp\Analysis\CompetingHypothesisMatrixAnalyzer;
 
 $hypotheses = [
     [
@@ -519,8 +519,8 @@ Contract: `docs/architecture/13_COMPETING_HYPOTHESIS_EVIDENCE_MATRIX.md`. Manual
 The existing SQL memory bootstrap now installs migration `007_hypothesis_evidence_memory.sql`. The typed repository stores immutable hypothesis versions, evidence records, reviewer links, complete ACH matrix snapshots and append-only audit events in the same SQLite memory database.
 
 ```php
-use IThink\\AgiPhp\\Memory\\MemoryDatabase;
-use IThink\\AgiPhp\\Memory\\HypothesisMemoryRepository;
+use IThink\AgiPhp\Memory\MemoryDatabase;
+use IThink\AgiPhp\Memory\HypothesisMemoryRepository;
 
 $pdo = MemoryDatabase::connectFromConfig();
 $database = new MemoryDatabase($pdo);
