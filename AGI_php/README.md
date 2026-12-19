@@ -98,7 +98,7 @@ php bin/ithink.php help
 php bin/ithink.php slice
 php bin/ithink.php slice --output text
 
-# Full test suite (227 check() assertions are present in tests/run.php after EXP-83; this suite has not yet been executed locally. The last observed 173-check GitHub Actions result predates EXP-82; CL prohibits further Actions runs without owner approval.)
+# Full test suite (229 check() calls are present in tests/run.php after the EXP-83 oracle extension; this suite has not yet been executed locally. The last observed 173-check GitHub Actions result predates EXP-82; CL prohibits further Actions runs without owner approval.)
 php tests/run.php
 ```
 
@@ -119,7 +119,7 @@ AGI_php/
 │   ├── Router.php         # ProcessorId registry + Router R1–R5 + ActionSelector Go/NoGo/RPE/explore-exploit
 │   ├── ProcessorExecution.php # explicit ProcessorHandler contract, ProcessorRegistry allow-list and ProcessorDispatcher (NOT_REGISTERED/COMPLETED/FAILED)
 │   ├── InterpretHandler.php # first built-in Interpret stage-3 handler; conservative structured annotations and unresolved-field reporting
-│   ├── OperationsResearch.php # deterministic civilian transportation min-cost flow, M/M/1 queue and classical EOQ primitives
+│   ├── OperationsResearch.php # deterministic civilian transportation min-cost flow, M/M/1 queue and classical EOQ primitives; tests include a separate exhaustive 2×2 transportation oracle over 36 deterministic models (not yet executed on this HEAD)
 │   ├── OperationsResearchHandler.php # explicit Engine adapter; result is not a decision, memory write or authorized action
 │   ├── ConfidenceAssessor.php # 63 Phase A–E (qualitative, no fake probability)
 │   ├── ConflictAnalyzer.php # 103 Phases A–G (MCS, source localization, explanations)
