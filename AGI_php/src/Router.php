@@ -152,6 +152,10 @@ final class Router
             $add(ProcessorId::Meta->value, 'перегрузка >5 активных элементов: работа запрещена до разгрузки (09 правило 2) — Meta первым как снимающий блокер');
             $pairNote = 'блокер перегрузки снимается Meta до любой предметной операции (09 правило 2)';
         }
+        // Open contradictions block quantitative execution before optimization.
+        if (($state['conflictOpen'] ?? false) === true) {
+            $add(ProcessorId::Conflict->value, 'открыт конфликт утверждений → Conflict до решения (MVP 6a, 103)');
+        }
         // Explicit structured quantitative request is routed only when supplied.
         if (($state['operationsResearchRequested'] ?? false) === true) {
             $add(ProcessorId::OperationsResearch->value, 'явно передана структурированная задача гражданской количественной оптимизации → OperationsResearch');
@@ -194,9 +198,6 @@ final class Router
 
         if (($state['strongPredictionError'] ?? false) === true) {
             $add(ProcessorId::Alt->value, 'сильная ошибка предсказания → Alt/Escalate (R2)');
-        }
-        if (($state['conflictOpen'] ?? false) === true) {
-            $add(ProcessorId::Conflict->value, 'открыт конфликт утверждений → Conflict до решения (MVP 6a, 103)');
         }
         if (($state['variantsReady'] ?? false) === true && $verified && ($state['conflictOpen'] ?? false) !== true) {
             $add(ProcessorId::Decide->value, 'варианты готовы, проверка пройдена, конфликта нет → Decide (R2)');
