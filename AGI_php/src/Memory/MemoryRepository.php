@@ -237,9 +237,25 @@ final class MemoryRepository
             throw new InvalidArgumentException('Record, source and role identifiers are required');
         }
         $stmt = $this->pdo->prepare(
-            'INSERT INTO memory_record_sources (record_id,source_id,source_role) VALUES (:record,:source,:role)'
+            'INSERT OR IGNORE INTO memory_record_sources (record_id,source_id,source_role) VALUES (:record,:source,:role)'
         );
         $stmt->execute([':record' => $recordId, ':source' => $sourceId, ':role' => $role]);
+    }
+
+
+    public function hasSource(string $sourceId): bool
+    {
+        $stmt = $this->pdo->prepare('SELECT 1 FROM memory_sources WHERE source_id=:id');
+        $stmt->execute([':id' => $sourceId]);
+        return $stmt->fetchColumn() !== false;
+    }
+
+    public function linkEpisodeSource(string $episodeId, string $sourceId, string $role = 'origin'): void
+    {
+        $stmt = $this->pdo->prepare(
+            'INSERT OR IGNORE INTO memory_episode_sources (episode_id,source_id,source_role) VALUES (:episode,:source,:role)'
+        );
+        $stmt->execute([':episode' => $episodeId, ':source' => $sourceId, ':role' => $role]);
     }
 
     public function addEvidence(array $evidence): void
