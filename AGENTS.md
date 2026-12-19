@@ -308,3 +308,16 @@ IThink строится как система явных, исполнимых �
 - Preserve unresolved node kinds and variable types as `unknown`; do not infer missing semantics from names or surrounding context.
 - No automatic prose-to-operation decomposition, promotion to `memory_algorithms`/ `memory_skills`, graph execution or self-modification is permitted in this layer. The explicit JSON CLI is only a transport/import boundary and must not infer missing graph content.
 - GitHub Actions (CL) must not be invoked without explicit owner approval. EXP-96 remains NOT_STARTED until local manual validation.
+
+
+## 22. SQL-backed Typed Expression AST
+
+- Expression node types, value types, allowed JSON primitive kinds, operator arity, operator result types and allowed operand types belong in SQL registries. Do not encode an expandable operator vocabulary in PHP enum lists, permanent arrays or switch/case branches.
+- Every AST node must cite an accepted `algorithm_section_candidate` extraction and exact immutable document byte range. The excerpt must byte-match the source. Recheck latest review decisions inside the write transaction.
+- Variable references resolve only against an explicitly declared graph variable in the exact scope. A missing variable is rejected; a declared unknown type remains unknown.
+- The AST is a tree in v1: one root, one parent maximum per child, no cycles, explicit child order. Preserve malformed-but-recoverable structures as INCOMPLETE with issues; reject missing references and invalid provenance.
+- Static type checking uses only SQL registry contracts. No implicit coercion, expression evaluation, symbolic simplification, theorem proving, dimensional analysis or proof of source fidelity is permitted.
+- Type mismatch, unresolved type, structural incompleteness and semantic truth are separate outcomes. Never report TYPE_CHECKED as scientific or semantic verification.
+- Expression sets, expression declarations, nodes, edges and registry rows are append-only. A changed interpretation creates a new snapshot with new child identities.
+- Every expression snapshot must keep execution authorization false. Do not implement an evaluator or promote an expression into an executable algorithm in this layer.
+- GitHub Actions (CL) must not be invoked without explicit owner approval. EXP-97 remains NOT_STARTED until local manual validation.
