@@ -140,17 +140,35 @@ final class RcpspScheduleVerifier
                 }
                 $start = $intervals[$taskId]['start'];
                 $finish = $intervals[$taskId]['finish'];
-                $events[$start] = ($events[$start] ?? 0) + $amount;
-                $events[$finish] = ($events[$finish] ?? 0) - $amount;
+                $events[$start] ??= ['start' => 0, 'finish' => 0];
+                $events[$finish] ??= ['start' => 0, 'finish' => 0];
+                if ($events[$start]['start'] > PHP_INT_MAX - $amount
+                    || $events[$finish]['finish'] > PHP_INT_MAX - $amount) {
+                    $errors[] = "resource {$resourceId} event demand exceeds integer range";
+                    $checks['resource_capacities'] = false;
+                    continue;
+                }
+                $events[$start]['start'] += $amount;
+                $events[$finish]['finish'] += $amount;
             }
             ksort($events, SORT_NUMERIC);
             $load = 0;
-            foreach ($events as $time => $delta) {
-                $load += $delta;
-                if ($load < 0) {
-                    $errors[] = "resource {$resourceId} event sweep produced negative load";
+            foreach ($events as $time => $event) {
+                // Releases are applied before acquisitions at the same time,
+                // preserving half-open interval semantics without net-delta overflow.
+                if ($event['finish'] > $load) {
+                    $errors[] = "resource {$resourceId} event sweep released more demand than was active";
                     $checks['resource_capacities'] = false;
                     $load = 0;
+                } else {
+                    $load -= $event['finish'];
+                }
+                if ($event['start'] > PHP_INT_MAX - $load) {
+                    $errors[] = "resource {$resourceId} active demand exceeds integer range";
+                    $checks['resource_capacities'] = false;
+                    $load = PHP_INT_MAX;
+                } else {
+                    $load += $event['start'];
                 }
                 $resourcePeaks[$resourceId] = max($resourcePeaks[$resourceId], $load);
                 if ($load > $capacity) {
