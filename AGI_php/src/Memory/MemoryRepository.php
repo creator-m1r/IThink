@@ -660,7 +660,7 @@ final class MemoryRepository
             }
 
             $existingCandidate = $this->pdo->prepare(
-                'SELECT candidate_id,candidate_revision,source_content_sha256,completeness_json
+                'SELECT candidate_id,candidate_revision,source_content_sha256,completeness_json,profile_key,profile_version,parser_key,parser_version
                  FROM memory_structured_candidates WHERE candidate_id=:id'
             );
             $existingCandidate->execute([':id' => $candidate['candidate_id']]);
@@ -693,7 +693,11 @@ final class MemoryRepository
                 ]);
             } else {
                 if (!hash_equals((string) $storedCandidate['source_content_sha256'], (string) $candidate['source_content_sha256'])
-                    || !hash_equals((string) $storedCandidate['completeness_json'], $completeness)) {
+                    || !hash_equals((string) $storedCandidate['completeness_json'], $completeness)
+                    || $storedCandidate['profile_key'] !== $candidate['profile_key']
+                    || $storedCandidate['profile_version'] !== $candidate['profile_version']
+                    || $storedCandidate['parser_key'] !== $candidate['parser_key']
+                    || $storedCandidate['parser_version'] !== $candidate['parser_version']) {
                     throw new RuntimeException('Structured candidate identity collision or inconsistent duplicate');
                 }
             }
@@ -716,15 +720,22 @@ final class MemoryRepository
                     ':hash' => $field['value_sha256'], ':created' => $now,
                 ]);
                 $verify = $this->pdo->prepare(
-                    'SELECT value_sha256 FROM memory_structured_candidate_fields
+                    'SELECT extraction_id,value_kind,value_text,value_sha256,heading_path_json
+                     FROM memory_structured_candidate_fields
                      WHERE candidate_id=:candidate AND field_key=:field AND occurrence_index=:occurrence'
                 );
                 $verify->execute([
                     ':candidate' => $candidate['candidate_id'], ':field' => $field['field_key'],
                     ':occurrence' => (int) $field['occurrence_index'],
                 ]);
-                $storedHash = $verify->fetchColumn();
-                if (!is_string($storedHash) || !hash_equals($storedHash, (string) $field['value_sha256'])) {
+                $storedField = $verify->fetch();
+                $expectedHeadingPath = self::encodeCanonical($field['heading_path'] ?? []);
+                if (!$storedField
+                    || $storedField['extraction_id'] !== $field['extraction_id']
+                    || $storedField['value_kind'] !== $field['value_kind']
+                    || $storedField['value_text'] !== $field['value_text']
+                    || !hash_equals((string) $storedField['value_sha256'], (string) $field['value_sha256'])
+                    || $storedField['heading_path_json'] !== $expectedHeadingPath) {
                     throw new RuntimeException('Structured candidate field collision or inconsistent duplicate');
                 }
             }
