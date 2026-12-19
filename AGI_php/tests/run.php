@@ -536,6 +536,91 @@ $orInvalidEoqRejected = false;
 try { $orSolver->economicOrderQuantity(1200.0, 0.0, 2.0); } catch (\InvalidArgumentException) { $orInvalidEoqRejected = true; }
 check('OR EOQ rejects zero ordering cost', $orInvalidEoqRejected);
 
+// AL242-17: rectangular assignment with forbidden pairs and independent oracle.
+$orAssignment = $orSolver->solveAssignment(
+    ['A', 'B', 'C'],
+    ['X', 'Y', 'Z'],
+    [[4, 1, 3], [2, 0, 5], [3, 2, 2]],
+);
+check('OR assignment finds global minimum on rectangular matrix', $orAssignment['status'] === 'OPTIMAL_FOR_GIVEN_MODEL' && $orAssignment['total_cost'] === 5 && $orAssignment['assignments'] === [
+    ['agent' => 'A', 'task' => 'Y', 'cost' => 1],
+    ['agent' => 'B', 'task' => 'X', 'cost' => 2],
+    ['agent' => 'C', 'task' => 'Z', 'cost' => 2],
+], json_encode($orAssignment));
+check('OR assignment verifies one-to-one mapping and recomputed cost', $orAssignment['verification']['every_agent_assigned_once'] && $orAssignment['verification']['no_task_assigned_more_than_once'] && $orAssignment['verification']['total_cost_recomputed']);
+$orAssignmentRectangular = $orSolver->solveAssignment(['A', 'B'], ['X', 'Y', 'Z'], [[1, 9, 8], [9, 1, 7]]);
+check('OR assignment leaves surplus task explicitly unused', $orAssignmentRectangular['total_cost'] === 2 && $orAssignmentRectangular['unused_tasks'] === ['Z']);
+$orAssignmentForbidden = $orSolver->solveAssignment(['A', 'B'], ['X', 'Y'], [[null, 2], [1, null]]);
+check('OR assignment never selects forbidden null-cost pairs', $orAssignmentForbidden['total_cost'] === 3 && $orAssignmentForbidden['assignments'][0]['task'] === 'Y' && $orAssignmentForbidden['assignments'][1]['task'] === 'X');
+$orAssignmentInfeasible = $orSolver->solveAssignment(['A', 'B'], ['X', 'Y'], [[1, null], [2, null]]);
+check('OR assignment reports infeasible when no complete matching exists', $orAssignmentInfeasible['status'] === 'INFEASIBLE_NO_COMPLETE_ASSIGNMENT' && $orAssignmentInfeasible['assignments'] === [] && $orAssignmentInfeasible['total_cost'] === null);
+$orAssignmentTooManyAgentsRejected = false;
+try { $orSolver->solveAssignment(['A', 'B', 'C'], ['X', 'Y'], [[1, 2], [2, 1], [1, 1]]); } catch (\InvalidArgumentException) { $orAssignmentTooManyAgentsRejected = true; }
+check('OR assignment rejects more agents than tasks under exact-cover contract', $orAssignmentTooManyAgentsRejected);
+$orAssignmentDuplicateIdsRejected = false;
+try { $orSolver->solveAssignment(['A', 'A'], ['X', 'Y'], [[1, 2], [2, 1]]); } catch (\InvalidArgumentException) { $orAssignmentDuplicateIdsRejected = true; }
+check('OR assignment rejects duplicate agent identity', $orAssignmentDuplicateIdsRejected);
+$orAssignmentBadShapeRejected = false;
+try { $orSolver->solveAssignment(['A', 'B'], ['X', 'Y'], [[1, 2]]); } catch (\InvalidArgumentException) { $orAssignmentBadShapeRejected = true; }
+check('OR assignment rejects malformed cost matrix dimensions', $orAssignmentBadShapeRejected);
+$orAssignmentNegativeRejected = false;
+try { $orSolver->solveAssignment(['A'], ['X'], [[-1]]); } catch (\InvalidArgumentException) { $orAssignmentNegativeRejected = true; }
+check('OR assignment rejects negative cost outside declared contract', $orAssignmentNegativeRejected);
+$orAssignmentOverflowRejected = false;
+try { $orSolver->solveAssignment(['A'], ['X'], [[PHP_INT_MAX]]); } catch (\OverflowException) { $orAssignmentOverflowRejected = true; }
+check('OR assignment rejects cost values that collide with safe arithmetic bounds', $orAssignmentOverflowRejected);
+$orAssignmentTie = $orSolver->solveAssignment(['A', 'B'], ['X', 'Y'], [[1, 1], [1, 1]]);
+check('OR assignment tie-breaking is deterministic by input order', $orAssignmentTie['assignments'] === [
+    ['agent' => 'A', 'task' => 'X', 'cost' => 1],
+    ['agent' => 'B', 'task' => 'Y', 'cost' => 1],
+], json_encode($orAssignmentTie));
+
+$orAssignmentHandler = (new \IThink\AgiPhp\OperationsResearchHandler())->execute(new ProcessorInvocation(
+    'or-assignment-handler', 'operations_research', 1, 'explicit assignment request',
+    ['operations_research' => ['operation' => 'assignment', 'agents' => ['A'], 'tasks' => ['X'], 'costs' => [[7]]]],
+));
+check('OR handler exposes assignment only for explicit structured request', ($orAssignmentHandler->output['result']['total_cost'] ?? null) === 7 && ($orAssignmentHandler->output['decision_status'] ?? '') === 'NOT_A_DECISION');
+
+$orAssignmentEngineCard = (new Engine())->runTick([
+    'goalRecord' => new GoalRecord(question: 'Назначить гражданские задачи на доступные станки'),
+    'operationsResearch' => ['operation' => 'assignment', 'agents' => ['Machine-A'], 'tasks' => ['Job-1'], 'costs' => [[7]]],
+]);
+check('Engine routes explicit assignment request to OperationsResearch', $orAssignmentEngineCard->processor === 'operations_research' && ($orAssignmentEngineCard->processorExecution['status'] ?? '') === 'COMPLETED');
+check('Engine returns assignment candidate without decision or memory admission', ($orAssignmentEngineCard->processorExecution['result']['output']['result']['total_cost'] ?? null) === 7 && ($orAssignmentEngineCard->processorExecution['result']['output']['decision_status'] ?? '') === 'NOT_A_DECISION' && ($orAssignmentEngineCard->processorExecution['integration_status'] ?? '') === 'NOT_ATTEMPTED');
+
+$orAssignmentOracle = static function (array $matrix): ?int {
+    $best = null;
+    $agentCount = count($matrix);
+    $taskCount = count($matrix[0]);
+    $visit = static function (int $agentIndex, array $used, int $sum) use (&$visit, &$best, $matrix, $agentCount, $taskCount): void {
+        if ($agentIndex === $agentCount) {
+            if ($best === null || $sum < $best) $best = $sum;
+            return;
+        }
+        for ($taskIndex = 0; $taskIndex < $taskCount; $taskIndex++) {
+            if (isset($used[$taskIndex])) continue;
+            $nextUsed = $used;
+            $nextUsed[$taskIndex] = true;
+            $visit($agentIndex + 1, $nextUsed, $sum + $matrix[$agentIndex][$taskIndex]);
+        }
+    };
+    $visit(0, [], 0);
+    return $best;
+};
+$orAssignmentOracleMatches = true;
+for ($orAssignmentCase = 1; $orAssignmentCase <= 24; $orAssignmentCase++) {
+    $matrix = [];
+    for ($row = 0; $row < 3; $row++) {
+        $matrix[$row] = [];
+        for ($column = 0; $column < 4; $column++) {
+            $matrix[$row][$column] = (($orAssignmentCase * 7 + $row * 5 + $column * 3) % 17);
+        }
+    }
+    $actual = $orSolver->solveAssignment(['A', 'B', 'C'], ['W', 'X', 'Y', 'Z'], $matrix);
+    if ($actual['total_cost'] !== $orAssignmentOracle($matrix)) $orAssignmentOracleMatches = false;
+}
+check('OR Hungarian assignment matches independent exhaustive oracle on 24 deterministic 3x4 matrices', $orAssignmentOracleMatches);
+
 // Independent path-enumeration oracle for a small DAG.
 // It enumerates complete source-to-terminal paths instead of using Kahn's
 // topological passes or the production forward/backward recurrence.
