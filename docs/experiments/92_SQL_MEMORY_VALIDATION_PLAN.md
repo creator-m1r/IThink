@@ -60,3 +60,8 @@
 5. A new process can retrieve episodes and rules written by a previous process.
 6. No GitHub Actions run is required or permitted by this plan.
 7. Every test remains NOT_STARTED until actually executed locally.
+
+| EXP-92-46 | Импорт seed-файлов сохраняет hash источника | memory_sources содержит SHA-256 исходных JSON | NOT_STARTED |
+| EXP-92-47 | Связь seed rule → source | memory_record_sources содержит связь | NOT_STARTED |
+| EXP-92-48 | Связь seed episode → source | memory_episode_sources содержит связь | NOT_STARTED |
+| EXP-92-49 | Повторный импорт | Связи не дублируются | NOT_STARTED |
