@@ -448,6 +448,11 @@ $orHandlerResult = $orHandler->execute(new ProcessorInvocation(
 ));
 check('OR handler returns structured solver result', $orHandlerResult->output['result']['total_cost'] === 6 && $orHandlerResult->output['decision_status'] === 'NOT_A_DECISION' && $orHandlerResult->output['real_world_action'] === 'NOT_AUTHORIZED', json_encode($orHandlerResult->toArray()));
 
+$orRouteConflict = (new Router())->selectProcessor(['overloaded' => false, 'conflictOpen' => true, 'operationsResearchRequested' => true]);
+check('OR request waits behind unresolved contradiction', $orRouteConflict->primaryProcessor === 'conflict', $orRouteConflict->primaryProcessor);
+$orRouteOverload = (new Router())->selectProcessor(['overloaded' => true, 'conflictOpen' => false, 'operationsResearchRequested' => true]);
+check('OR request cannot bypass Meta overload blocker', $orRouteOverload->primaryProcessor === 'meta', $orRouteOverload->primaryProcessor);
+
 $orEngine = new Engine();
 $orCard = $orEngine->runTick([
     'goalRecord' => new GoalRecord(question: 'Распределить ограниченный запас между гражданскими пунктами обслуживания'),
