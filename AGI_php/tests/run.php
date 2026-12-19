@@ -621,6 +621,69 @@ for ($orAssignmentCase = 1; $orAssignmentCase <= 24; $orAssignmentCase++) {
 }
 check('OR Hungarian assignment matches independent exhaustive oracle on 24 deterministic 3x4 matrices', $orAssignmentOracleMatches);
 
+// AL242-19: exact bounded RCPSP with renewable resources and precedence.
+$orRcpsp = $orSolver->solveRcpsp(
+    [
+        'A' => ['duration' => 3, 'resources' => ['M1' => 1]],
+        'B' => ['duration' => 2, 'resources' => ['M1' => 1]],
+        'C' => ['duration' => 2, 'predecessors' => ['A'], 'resources' => ['M1' => 1]],
+        'D' => ['duration' => 1, 'predecessors' => ['B'], 'resources' => ['M1' => 1]],
+    ],
+    ['M1' => 1],
+);
+check('RCPSP serial generation respects precedence and exclusive renewable resource', $orRcpsp['status'] === 'OPTIMAL_FOR_GIVEN_MODEL' && $orRcpsp['makespan'] === 8 && $orRcpsp['schedule']['C']['start'] >= $orRcpsp['schedule']['A']['finish'] && $orRcpsp['schedule']['D']['start'] >= $orRcpsp['schedule']['B']['finish']);
+$orRcpspParallel = $orSolver->solveRcpsp(
+    ['A' => ['duration' => 3, 'resources' => ['M1' => 1]], 'B' => ['duration' => 2, 'resources' => ['M2' => 1]]],
+    ['M1' => 1, 'M2' => 1],
+);
+check('RCPSP permits parallel tasks when resource pools are independent', $orRcpspParallel['makespan'] === 3 && $orRcpspParallel['schedule']['A']['start'] === 0 && $orRcpspParallel['schedule']['B']['start'] === 0);
+$orRcpspPrecedence = $orSolver->solveRcpsp(
+    ['A' => ['duration' => 2], 'B' => ['duration' => 4, 'predecessors' => ['A']]],
+    [],
+);
+check('RCPSP respects finish-to-start precedence without resource requirements', $orRcpspPrecedence['makespan'] === 6 && $orRcpspPrecedence['schedule']['B']['start'] === 2);
+$orRcpspZero = $orSolver->solveRcpsp(
+    ['Milestone' => ['duration' => 0], 'Work' => ['duration' => 2, 'predecessors' => ['Milestone']]],
+    [],
+);
+check('RCPSP handles zero-duration milestones without resource occupancy', $orRcpspZero['makespan'] === 2 && $orRcpspZero['schedule']['Milestone']['start'] === 0);
+$orRcpspInfeasible = $orSolver->solveRcpsp(['A' => ['duration' => 2, 'resources' => ['M' => 2]]], ['M' => 1]);
+check('RCPSP reports a task demand exceeding renewable capacity as infeasible', $orRcpspInfeasible['status'] === 'INFEASIBLE_RESOURCE_CAPACITY' && $orRcpspInfeasible['schedule'] === []);
+$orRcpspCycle = $orSolver->solveRcpsp(['A' => ['duration' => 1, 'predecessors' => ['B']], 'B' => ['duration' => 1, 'predecessors' => ['A']]], []);
+check('RCPSP rejects cyclic precedence graphs without fabricating a schedule', $orRcpspCycle['status'] === 'PRECEDENCE_CYCLE' && $orRcpspCycle['schedule'] === []);
+$orRcpspUnknownResourceRejected = false;
+try { $orSolver->solveRcpsp(['A' => ['duration' => 1, 'resources' => ['Unknown' => 1]]], []); } catch (\InvalidArgumentException) { $orRcpspUnknownResourceRejected = true; }
+check('RCPSP rejects resource demand without a declared capacity', $orRcpspUnknownResourceRejected);
+$orRcpspUnknownPredRejected = false;
+try { $orSolver->solveRcpsp(['A' => ['duration' => 1, 'predecessors' => ['Missing']]], []); } catch (\InvalidArgumentException) { $orRcpspUnknownPredRejected = true; }
+check('RCPSP rejects unknown predecessor references', $orRcpspUnknownPredRejected);
+$orRcpspNegativeDemandRejected = false;
+try { $orSolver->solveRcpsp(['A' => ['duration' => 1, 'resources' => ['M' => -1]]], ['M' => 1]); } catch (\InvalidArgumentException) { $orRcpspNegativeDemandRejected = true; }
+check('RCPSP rejects negative resource demand', $orRcpspNegativeDemandRejected);
+$orRcpspNegativeDurationRejected = false;
+try { $orSolver->solveRcpsp(['A' => ['duration' => -1]], []); } catch (\InvalidArgumentException) { $orRcpspNegativeDurationRejected = true; }
+check('RCPSP rejects negative activity duration', $orRcpspNegativeDurationRejected);
+$orRcpspSearchLimit = $orSolver->solveRcpsp(
+    ['A' => ['duration' => 2], 'B' => ['duration' => 3], 'C' => ['duration' => 1]],
+    [],
+    1,
+);
+check('RCPSP exposes search-budget exhaustion and never claims unproven optimality', $orRcpspSearchLimit['status'] === 'SEARCH_LIMIT_REACHED' && $orRcpspSearchLimit['optimality'] === 'NOT_PROVEN' && $orRcpspSearchLimit['search_complete'] === false);
+$orRcpspMalformedBudgetRejected = false;
+try { $orSolver->solveRcpsp(['A' => ['duration' => 1]], [], 0); } catch (\InvalidArgumentException) { $orRcpspMalformedBudgetRejected = true; }
+check('RCPSP rejects zero search budget', $orRcpspMalformedBudgetRejected);
+$orRcpspHandler = (new \IThink\AgiPhp\OperationsResearchHandler())->execute(new ProcessorInvocation(
+    'or-rcpsp-handler', 'operations_research', 1, 'explicit RCPSP request',
+    ['operations_research' => ['operation' => 'rcpsp', 'tasks' => ['A' => ['duration' => 2]], 'resource_capacities' => []]],
+));
+check('OR handler exposes RCPSP only for explicit structured request', ($orRcpspHandler->output['result']['makespan'] ?? null) === 2 && ($orRcpspHandler->output['decision_status'] ?? '') === 'NOT_A_DECISION');
+$orRcpspEngineCard = (new Engine())->runTick([
+    'goalRecord' => new GoalRecord(question: 'Составить ресурсно-ограниченное расписание операций'),
+    'operationsResearch' => ['operation' => 'rcpsp', 'tasks' => ['A' => ['duration' => 2]], 'resource_capacities' => []],
+]);
+check('Engine routes explicit RCPSP request to OperationsResearch', $orRcpspEngineCard->processor === 'operations_research' && ($orRcpspEngineCard->processorExecution['status'] ?? '') === 'COMPLETED');
+check('Engine keeps RCPSP output a candidate and does not admit it to memory', ($orRcpspEngineCard->processorExecution['result']['output']['result']['makespan'] ?? null) === 2 && ($orRcpspEngineCard->processorExecution['result']['output']['decision_status'] ?? '') === 'NOT_A_DECISION' && ($orRcpspEngineCard->processorExecution['integration_status'] ?? '') === 'NOT_ATTEMPTED');
+
 // Independent path-enumeration oracle for a small DAG.
 // It enumerates complete source-to-terminal paths instead of using Kahn's
 // topological passes or the production forward/backward recurrence.
