@@ -2015,6 +2015,20 @@ if (!in_array('sqlite', PDO::getAvailableDrivers(), true)) {
     check('Historical repository restores stable snapshot hash', $hkRepository->snapshot($hkAppend['sequence'])['snapshot_hash'] === $hkFirstSnapshot['snapshot_hash']);
     check('Historical repository verifies record and relation content hashes', $hkRepository->integrityCheck()['status'] === 'INTEGRITY_OK');
 
+    $hkRelationVersion = $hklRelations[0];
+    $hkRelationVersion['relation_id'] = 'rel-001-v2';
+    $hkRelationVersion['logical_relation_id'] = 'rel-001';
+    $hkRelationVersion['supersedes_relation_id'] = 'rel-001';
+    $hkRelationVersion['evidence_refs'] = ['page:12-19'];
+    $hkRelationVersion['created_at'] = '2026-12-19T01:00:00Z';
+    $hkRelationRevision = $hkRepository->appendGraph(
+        [],
+        [$hkRelationVersion],
+        ['created_by' => 'reviewer-001', 'reason' => 'Corrected extraction page reference']
+    );
+    $hkRelationSnapshot = $hkRepository->snapshot($hkRelationRevision['sequence']);
+    check('Historical repository versions a relation without rewriting its endpoint records', count($hkRelationSnapshot['relations']) === 6 && in_array('rel-001-v2', array_column($hkRelationSnapshot['relations'], 'relation_id'), true));
+
     $hkNewSource = $hklRecords[0];
     $hkNewSource['record_id'] = 'src-002';
     $hkNewSource['logical_id'] = 'src-001';
