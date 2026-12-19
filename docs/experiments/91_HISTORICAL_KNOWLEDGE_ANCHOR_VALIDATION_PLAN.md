@@ -57,7 +57,7 @@
 - Чётко различаются digest verification, signature verification, trusted timestamp и external custody.
 - GitHub Actions не запускались без прямого разрешения владельца.
 
-**Текущее состояние:** все 30 сценариев NOT_STARTED. Подписание и внешний trust anchor не реализованы.
+**Текущее состояние:** все 47 сценариев NOT_STARTED. Подписание и внешний trust anchor не реализованы.
 
 
 ## Дополнительные сценарии verifier (EXP-91-31…EXP-91-47)
