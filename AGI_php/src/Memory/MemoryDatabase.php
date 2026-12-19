@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace IThink\\AgiPhp\\Memory;
+namespace IThink\AgiPhp\Memory;
 
 use PDO;
 use RuntimeException;
@@ -76,7 +76,7 @@ final class MemoryDatabase
 
     public function installSchema(?string $schemaPath = null): void
     {
-        $schemaPath ??= dirname(__DIR__, 2) . '/database/schema/001_memory_core.sql';
+        $schemaPath ??= dirname(__DIR__, 3) . '/database/schema/001_memory_core.sql';
         if (!is_file($schemaPath)) {
             throw new RuntimeException('Memory SQL schema file not found: ' . $schemaPath);
         }
@@ -91,7 +91,7 @@ final class MemoryDatabase
         );
         $insert->execute([
             ':id' => self::SCHEMA_VERSION,
-            ':at' => gmdate('Y-m-d\\TH:i:s\\Z'),
+            ':at' => gmdate('Y-m-d\TH:i:s\Z'),
             ':description' => 'Initial normalized SQL memory schema',
         ]);
     }
