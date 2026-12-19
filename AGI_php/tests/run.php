@@ -2490,6 +2490,85 @@ if (!in_array('sqlite', PDO::getAvailableDrivers(), true)) {
     check('Operation graph snapshots are protected by append-only SQL triggers', $operationGraphUpdateRejected);
     check('Operation graph creation appends an immutable memory event', (int) $memoryPdo->query("SELECT COUNT(*) FROM memory_events WHERE entity_type='memory_operation_graph' AND entity_id='" . $operationGraphResult['graph_id'] . "'")->fetchColumn() === 1);
 
+    $expressionRepository = new \\IThink\\AgiPhp\\Memory\\AlgorithmExpressionRepository($memoryPdo, $memoryRepository);
+    $expressionSpan = [
+        'source_extraction_id' => $operationSection['extraction_id'],
+        'source_start_byte' => $operationSection['start_byte'],
+        'source_end_byte' => $operationSection['end_byte'],
+        'source_excerpt' => $operationExcerpt,
+    ];
+    $expressionInput = [
+        'graph_id' => $operationGraphResult['graph_id'],
+        'parser_key' => 'manual_expression_ast',
+        'parser_version' => '1.0.0',
+        'expressions' => [[
+            'expression_key' => 'work-precondition',
+            'purpose' => 'condition',
+            'target_kind' => 'node',
+            'target_key' => 'work',
+            'slot_key' => 'precondition',
+            'root_node_key' => 'not',
+            'nodes' => [
+                array_merge($expressionSpan, ['node_key' => 'not', 'node_type_key' => 'operator', 'operator_key' => 'logical_not']),
+                array_merge($expressionSpan, ['node_key' => 'false-value', 'node_type_key' => 'literal', 'literal_type_key' => 'boolean', 'literal_value' => false]),
+            ],
+            'edges' => [
+                ['parent_node_key' => 'not', 'child_node_key' => 'false-value', 'child_ordinal' => 0, 'argument_role' => 'operand'],
+            ],
+        ]],
+    ];
+    $expressionResult = $expressionRepository->storeExpressionSet($expressionInput);
+    check('Expression AST persists a source-grounded typed boolean tree', $expressionResult['status'] === 'EXPRESSION_SET_CREATED' && $expressionResult['structural_status'] === 'STRUCTURALLY_VALID' && $expressionResult['type_status'] === 'TYPE_CHECKED' && $expressionResult['execution_authorized'] === false);
+    $expressionReadback = $expressionRepository->getExpressionSet($expressionResult['expression_set_id']);
+    check('Expression AST readback preserves tree topology, literal value and provenance', count($expressionReadback['expressions']) === 1 && count($expressionReadback['expressions'][0]['nodes']) === 2 && count($expressionReadback['expressions'][0]['edges']) === 1 && $expressionReadback['expressions'][0]['nodes'][1]['literal_value'] === false);
+    $expressionRepeat = $expressionRepository->storeExpressionSet($expressionInput);
+    check('Identical expression AST import is idempotent', $expressionRepeat['status'] === 'UNCHANGED' && $expressionRepeat['expression_set_id'] === $expressionResult['expression_set_id']);
+    $expressionMismatchInput = $expressionInput;
+    $expressionMismatchInput['parser_key'] = 'manual_expression_type_mismatch';
+    $expressionMismatchInput['expressions'][0]['nodes'] = [
+        array_merge($expressionSpan, ['node_key' => 'add', 'node_type_key' => 'operator', 'operator_key' => 'add_integer']),
+        array_merge($expressionSpan, ['node_key' => 'boolean-value', 'node_type_key' => 'literal', 'literal_type_key' => 'boolean', 'literal_value' => true]),
+        array_merge($expressionSpan, ['node_key' => 'integer-value', 'node_type_key' => 'literal', 'literal_type_key' => 'integer', 'literal_value' => 7]),
+    ];
+    $expressionMismatchInput['expressions'][0]['root_node_key'] = 'add';
+    $expressionMismatchInput['expressions'][0]['edges'] = [
+        ['parent_node_key' => 'add', 'child_node_key' => 'boolean-value', 'child_ordinal' => 0],
+        ['parent_node_key' => 'add', 'child_node_key' => 'integer-value', 'child_ordinal' => 1],
+    ];
+    $expressionMismatch = $expressionRepository->storeExpressionSet($expressionMismatchInput);
+    check('Expression AST reports declared operand type mismatch without evaluating the expression', $expressionMismatch['type_status'] === 'TYPE_INVALID' && $expressionMismatch['execution_authorized'] === false);
+    $expressionUnknownInput = $expressionInput;
+    $expressionUnknownInput['parser_key'] = 'manual_expression_unknown_type';
+    $expressionUnknownInput['expressions'][0]['target_kind'] = 'unbound';
+    $expressionUnknownInput['expressions'][0]['target_key'] = '';
+    $expressionUnknownInput['expressions'][0]['root_node_key'] = 'unresolved-reference';
+    $expressionUnknownInput['expressions'][0]['nodes'] = [
+        array_merge($expressionSpan, ['node_key' => 'unresolved-reference', 'node_type_key' => 'variable_reference', 'variable_key' => 'unresolved_value', 'variable_scope_key' => 'graph']),
+    ];
+    $expressionUnknownInput['expressions'][0]['edges'] = [];
+    $expressionUnknown = $expressionRepository->storeExpressionSet($expressionUnknownInput);
+    check('Unknown declared variable type remains TYPE_UNRESOLVED without coercion', $expressionUnknown['type_status'] === 'TYPE_UNRESOLVED');
+    $expressionCycleInput = $expressionInput;
+    $expressionCycleInput['parser_key'] = 'manual_expression_cycle';
+    $expressionCycleInput['expressions'][0]['nodes'] = [
+        array_merge($expressionSpan, ['node_key' => 'not-a', 'node_type_key' => 'operator', 'operator_key' => 'logical_not']),
+        array_merge($expressionSpan, ['node_key' => 'not-b', 'node_type_key' => 'operator', 'operator_key' => 'logical_not']),
+    ];
+    $expressionCycleInput['expressions'][0]['root_node_key'] = 'not-a';
+    $expressionCycleInput['expressions'][0]['edges'] = [
+        ['parent_node_key' => 'not-a', 'child_node_key' => 'not-b', 'child_ordinal' => 0],
+        ['parent_node_key' => 'not-b', 'child_node_key' => 'not-a', 'child_ordinal' => 0],
+    ];
+    $expressionCycle = $expressionRepository->storeExpressionSet($expressionCycleInput);
+    check('Expression AST cycle is retained as structurally incomplete rather than executed', $expressionCycle['structural_status'] === 'INCOMPLETE' && $expressionCycle['execution_authorized'] === false);
+    $expressionUpdateRejected = false;
+    try {
+        $memoryPdo->exec("UPDATE memory_operation_expression_sets SET type_status='TYPE_CHECKED' WHERE expression_set_id='" . $expressionResult['expression_set_id'] . "'");
+    } catch (\\PDOException) {
+        $expressionUpdateRejected = true;
+    }
+    check('Expression AST snapshots are protected by append-only SQL triggers', $expressionUpdateRejected);
+    check('Expression AST creation appends an immutable memory event', (int) $memoryPdo->query("SELECT COUNT(*) FROM memory_events WHERE entity_type='memory_operation_expression_set' AND entity_id='" . $expressionResult['expression_set_id'] . "'")->fetchColumn() === 1);
 
     unlink($documentFixtureRoot . '/docs/architecture/AL-AR04-124.md');
     unlink($documentFixtureRoot . '/skills/example/SKILL.md');
