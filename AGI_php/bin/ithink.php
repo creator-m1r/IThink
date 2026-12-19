@@ -30,12 +30,13 @@ if (is_file($vendorAutoload)) {
 // IThink\AgiPhp\LemmaType -> LemmaType.php, so require the file explicitly.
 require_once __DIR__ . '/../src/Lemma.php';
 // Multi-class source files (class name ≠ file name) required explicitly, same pattern as Lemma.php.
-foreach (['Contracts', 'Provenance', 'LineageGraph', 'Al030ProvenanceProjection', 'Al030EnvelopeProjectionNormalizer', 'ForecastLedger', 'PredictionErrorDiagnosis', 'TimeAlignment', 'WorldState', 'BudgetAllocator', 'Coordinator', 'Observability', 'CapabilityRegistry', 'TransitionPredictor', 'PredictionErrorLearner', 'VerticalSlice', 'AffordanceModel', 'RelationNetwork', 'ThinkingOperators', 'InductiveRuleDiscovery', 'MetaRuleManager', 'EstimandCompiler', 'SkillLifecycle', 'WorldModelSufficiency', 'SpatiotemporalModel'] as $modFile) {
+foreach (['Contracts', 'Provenance', 'LineageGraph', 'Al030ProvenanceProjection', 'Al030EnvelopeProjectionNormalizer', 'ForecastLedger', 'PredictionErrorDiagnosis', 'TimeAlignment', 'WorldState', 'BudgetAllocator', 'Coordinator', 'Observability', 'CapabilityRegistry', 'TransitionPredictor', 'PredictionErrorLearner', 'VerticalSlice', 'AffordanceModel', 'RelationNetwork', 'ThinkingOperators', 'InductiveRuleDiscovery', 'MetaRuleManager', 'EstimandCompiler', 'SkillLifecycle', 'WorldModelSufficiency', 'SpatiotemporalModel', 'GeneralKnowledge'] as $modFile) {
     require_once __DIR__ . '/../src/' . $modFile . '.php';
 }
 
 use IThink\AgiPhp\Engine;
 use IThink\AgiPhp\GoalRecord;
+use IThink\AgiPhp\GeneralKnowledge;
 use IThink\AgiPhp\Lemma;
 use IThink\AgiPhp\LemmaType;
 use IThink\AgiPhp\LemmaLayer;
@@ -172,6 +173,25 @@ if ($cmd === 'tick') {
     $tickCard = $engine->runTick($input);
     $result = $tickCard->toArray();
 
+    // ── Answer Extraction (General Knowledge) ──
+    // If any lemma's formulation matches a known question, use GeneralKnowledge::resolve.
+    $answer = null;
+    foreach ($input['lemmas'] ?? [] as $lemmaData) {
+        $formulation = $lemmaData['formulation'] ?? '';
+        if ($formulation !== '') {
+            $knownAnswer = GeneralKnowledge::resolve($formulation);
+            if ($knownAnswer !== null) {
+                $answer = $knownAnswer;
+                break;
+            }
+        }
+    }
+    if ($answer !== null) {
+        $result['answer'] = $answer;
+    } elseif (GeneralKnowledge::isKnown($result['goal'] ?? '')) {
+        $result['answer'] = GeneralKnowledge::resolve($result['goal'] ?? '');
+    }
+
     if (($options['output'] ?? 'json') === 'json') {
         echo json_encode($result, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . "\n";
     } else {
@@ -190,6 +210,9 @@ if ($cmd === 'tick') {
         echo "Stop condition: {$result['stop_condition']}\n";
         echo "Episode: {$result['episodeId']}\n";
         echo "Learn: {$result['learnNotes']}\n";
+        if (!empty($result['answer'])) {
+            echo "Answer: {$result['answer']}\n";
+        }
     }
     exit(0);
 }

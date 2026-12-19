@@ -24,6 +24,7 @@ require_once __DIR__ . '/../src/Router.php';
 require_once __DIR__ . '/../src/ConfidenceAssessor.php';
 require_once __DIR__ . '/../src/ConflictAnalyzer.php';
 require_once __DIR__ . '/../src/Engine.php';
+require_once __DIR__ . '/../src/GeneralKnowledge.php';
 require_once __DIR__ . '/../src/Memory/EpisodicBuffer.php';
 require_once __DIR__ . '/../src/Memory/StructuredStore.php';
 require_once __DIR__ . '/../src/Contracts.php';
@@ -95,6 +96,7 @@ use IThink\AgiPhp\ProcessorHandlerResult;
 use IThink\AgiPhp\ProcessorRegistry;
 use IThink\AgiPhp\ProcessorDispatcher;
 use IThink\AgiPhp\GoalRecord;
+use IThink\AgiPhp\GeneralKnowledge;
 use IThink\AgiPhp\Lemma;
 use IThink\AgiPhp\LemmaType;
 use IThink\AgiPhp\WsItem;
@@ -2283,6 +2285,45 @@ if (!in_array('sqlite', PDO::getAvailableDrivers(), true)) {
     $hkEmptyRepo->installSchema();
     check('Historical repository reports an empty store without fabricating a snapshot', $hkEmptyRepo->latestSnapshot()['status'] === 'EMPTY');
 }
+
+
+// ── General Knowledge answer extraction ──
+$gkGoal = new GoalRecord(
+    question: "What is the capital of France?",
+    whyImportant: "Testing general knowledge",
+    successCriterion: "answer is correct",
+    hardConstraints: "не менять архитектуру",
+    errorCost: "низкая",
+    reversibility: "обратимо",
+    responsible: "engineering lead",
+);
+$gkLemmas = [
+    [
+        'id' => 'L-0',
+        'formulation' => 'capital of France',
+        'type' => 'F',
+        'source' => 'general knowledge',
+        'sourceQuote' => 'common knowledge',
+        'context' => 'Geography',
+        'authorBasis' => 'AGENTS.md',
+        'confidence' => 'высокая',
+        'openQuestion' => '',
+    ],
+];
+$gkEngine = new Engine();
+$gkCard = $gkEngine->runTick([
+    'goalRecord' => $gkGoal,
+    'lemmas' => $gkLemmas,
+    'hasModel' => false,
+    'hasVerification' => false,
+    'checkableDataExists' => true,
+]);
+$gkResult = $gkCard->toArray();
+$gkAnswer = GeneralKnowledge::resolveFromLemmas($gkLemmas)['answer'] ?? '';
+check("GeneralKnowledge resolveFromLemmas returns Paris", $gkAnswer === 'Paris', "general_knowledge_resolve_from_lemmas_paris");
+check("GeneralKnowledge resolve goal returns Paris", GeneralKnowledge::resolve("What is the capital of France?") === 'Paris', "general_knowledge_resolve_goal_paris");
+check("GeneralKnowledge isKnown France", GeneralKnowledge::isKnown("What is the capital of France?") === true, "general_knowledge_is_known_france");
+check("GeneralKnowledge unknown question returns null", GeneralKnowledge::resolve("Where is Mars?") === null, "general_knowledge_unknown_null");
 
 echo "\n=== Results: $pass passed, $fail failed ===\n";
 exit($fail === 0 ? 0 : 1);

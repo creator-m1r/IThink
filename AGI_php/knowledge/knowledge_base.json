@@ -108,6 +108,15 @@
         "Batch-2 slice execution (AL-107..127)"
       ],
       "status": "completed"
+    },
+    {
+      "name": "General Knowledge",
+      "version": "1.0",
+      "description": "General knowledge resolver maps natural questions to known answers.",
+      "facts": [
+        {"question": "capital of France", "answer": "Paris"},
+        {"question": "quantum superposition", "answer": "A qubit can be both 0 and 1 simultaneously"}
+      ]
     }
   ],
   "status": "verified",
