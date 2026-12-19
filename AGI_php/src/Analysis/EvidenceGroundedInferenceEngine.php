@@ -202,15 +202,9 @@ final class EvidenceGroundedInferenceEngine
                         break 2;
                     }
 
-                    $premiseEvidence = [];
-                    foreach ($premiseFactIds as $premiseFactId) {
-                        foreach ($factRecords[$premiseFactId]['verified_evidence_ids'] as $evidenceId) {
-                            $premiseEvidence[$evidenceId] = true;
-                        }
-                    }
-                    $supportEvidence = array_fill_keys($rule['verified_evidence_ids'], true);
-                    $allEvidence = array_keys($premiseEvidence + $supportEvidence);
-                    sort($allEvidence, SORT_STRING);
+                    // Keep evidence attached to its exact rule/fact node. Do not
+                    // union evidence from alternative supports into one synthetic proof.
+                    $ruleEvidenceIds = $rule['verified_evidence_ids'];
                     $conclusion = $rule['conclusion'];
                     $conclusionKey = $this->factKey($conclusion['atom'], $conclusion['polarity']);
                     $conclusionFactId = 'DER-' . hash('sha256', $this->encode([
@@ -223,7 +217,8 @@ final class EvidenceGroundedInferenceEngine
                         'derived_fact_id' => $conclusionFactId,
                         'rule_id' => $rule['id'],
                         'premise_fact_ids' => $premiseFactIds,
-                        'evidence_ids' => $allEvidence,
+                        'evidence_ids' => $ruleEvidenceIds,
+                        'rule_evidence_ids' => $ruleEvidenceIds,
                         'round' => $round,
                     ];
                     $derivationCount++;
@@ -235,20 +230,11 @@ final class EvidenceGroundedInferenceEngine
                             'atom' => $conclusion['atom'],
                             'polarity' => $conclusion['polarity'],
                             'kind' => 'DERIVED',
-                            'evidence_ids' => $allEvidence,
-                            'verified_evidence_ids' => $allEvidence,
+                            'evidence_ids' => [],
+                            'verified_evidence_ids' => [],
                             'admitted' => true,
                             'support_ids' => [],
                         ];
-                    } else {
-                        $mergedEvidence = array_fill_keys($factRecords[$conclusionFactId]['verified_evidence_ids'], true);
-                        foreach ($allEvidence as $evidenceId) {
-                            $mergedEvidence[$evidenceId] = true;
-                        }
-                        $mergedEvidence = array_keys($mergedEvidence);
-                        sort($mergedEvidence, SORT_STRING);
-                        $factRecords[$conclusionFactId]['evidence_ids'] = $mergedEvidence;
-                        $factRecords[$conclusionFactId]['verified_evidence_ids'] = $mergedEvidence;
                     }
                     $factRecords[$conclusionFactId]['support_ids'][] = $supportId;
                     $factIndex[$conclusionKey][$conclusionFactId] = true;
