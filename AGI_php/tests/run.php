@@ -1750,5 +1750,53 @@ check("AL-139 ComponentLifecycleStatus::Operational", true, "component_lifecycle
 $capStatus = CapabilityRecordStatus::IndependentlyVerified;
 check("AL-139 CapabilityRecordStatus::IndependentlyVerified", true, "capability_record_status_independently_verified");
 
+
+echo "\\n[AL-242 RCPSP independent schedule verification]\\n";
+$orRcpspVerifyModel = [
+    'A' => ['duration' => 3, 'resources' => ['M' => 1]],
+    'B' => ['duration' => 2, 'resources' => ['M' => 1]],
+];
+$orRcpspVerifyCapacity = ['M' => 1];
+$orRcpspVerifyGood = ['A' => ['start' => 0, 'finish' => 3], 'B' => ['start' => 3, 'finish' => 5]];
+$orRcpspVerifyGoodResult = \\IThink\\AgiPhp\\RcpspScheduleVerifier::verify(
+    $orRcpspVerifyModel, $orRcpspVerifyCapacity, $orRcpspVerifyGood
+);
+check('RCPSP independent verifier accepts half-open intervals that touch at one boundary', $orRcpspVerifyGoodResult['valid'] === true && $orRcpspVerifyGoodResult['resource_peaks']['M'] === 1);
+
+$orRcpspVerifyOverlap = ['A' => ['start' => 0, 'finish' => 3], 'B' => ['start' => 2, 'finish' => 4]];
+$orRcpspVerifyOverlapResult = \\IThink\\AgiPhp\\RcpspScheduleVerifier::verify(
+    $orRcpspVerifyModel, $orRcpspVerifyCapacity, $orRcpspVerifyOverlap
+);
+check('RCPSP independent verifier rejects overlapping renewable-resource overload', $orRcpspVerifyOverlapResult['valid'] === false && $orRcpspVerifyOverlapResult['checks']['resource_capacities'] === false);
+
+$orRcpspVerifyPrecedenceModel = [
+    'A' => ['duration' => 2],
+    'B' => ['duration' => 1, 'predecessors' => ['A']],
+];
+$orRcpspVerifyPrecedence = \\IThink\\AgiPhp\\RcpspScheduleVerifier::verify(
+    $orRcpspVerifyPrecedenceModel, [],
+    ['A' => ['start' => 0, 'finish' => 2], 'B' => ['start' => 1, 'finish' => 2]]
+);
+check('RCPSP independent verifier rejects finish-to-start precedence violation', $orRcpspVerifyPrecedence['valid'] === false && $orRcpspVerifyPrecedence['checks']['precedence_constraints'] === false);
+
+$orRcpspVerifyDuration = \\IThink\\AgiPhp\\RcpspScheduleVerifier::verify(
+    $orRcpspVerifyModel, $orRcpspVerifyCapacity,
+    ['A' => ['start' => 0, 'finish' => 4], 'B' => ['start' => 4, 'finish' => 6]]
+);
+check('RCPSP independent verifier rejects duration mismatch', $orRcpspVerifyDuration['valid'] === false && $orRcpspVerifyDuration['checks']['intervals_match_durations'] === false);
+
+$orRcpspHandlerVerified = (new \\IThink\\AgiPhp\\OperationsResearchHandler())->execute(new ProcessorInvocation(
+    'or-rcpsp-verifier-handler', 'operations_research', 1, 'explicit RCPSP request with independent verification',
+    ['operations_research' => [
+        'operation' => 'rcpsp',
+        'tasks' => ['A' => ['duration' => 2, 'resources' => ['M' => 1]]],
+        'resource_capacities' => ['M' => 1],
+    ]],
+));
+check('RCPSP handler attaches independent verifier result to the returned candidate',
+    ($orRcpspHandlerVerified->output['result']['verification']['independent_schedule_verifier']['valid'] ?? false) === true
+    && ($orRcpspHandlerVerified->output['decision_status'] ?? '') === 'NOT_A_DECISION'
+);
+
 echo "\n=== Results: $pass passed, $fail failed ===\n";
 exit($fail === 0 ? 0 : 1);
