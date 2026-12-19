@@ -6,7 +6,7 @@ namespace IThink\AgiPhp;
 /**
  * Deterministic civilian Operations Research primitives.
  *
- * Scope: supply/service allocation, capacity planning, queues, inventory and deterministic project-network scheduling.
+ * Scope: supply/service allocation, one-to-one assignment, capacity planning, queues, inventory and deterministic project-network scheduling.
  * Excludes military planning, targeting, surveillance, coercion and weapons
  * optimization. Every result exposes assumptions and refuses unsupported
  * claims. This module never writes to shared memory or executes real actions.
