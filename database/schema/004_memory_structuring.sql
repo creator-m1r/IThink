@@ -42,6 +42,7 @@ CREATE TABLE IF NOT EXISTS memory_structured_candidates (
     candidate_id TEXT PRIMARY KEY,
     document_id TEXT NOT NULL,
     document_version INTEGER NOT NULL,
+    candidate_revision INTEGER NOT NULL CHECK (candidate_revision >= 1),
     profile_key TEXT NOT NULL,
     profile_version TEXT NOT NULL,
     parser_key TEXT NOT NULL,
@@ -50,7 +51,7 @@ CREATE TABLE IF NOT EXISTS memory_structured_candidates (
     candidate_status TEXT NOT NULL DEFAULT 'CANDIDATE',
     completeness_json TEXT NOT NULL DEFAULT '{}',
     created_at TEXT NOT NULL,
-    UNIQUE (document_id, document_version, profile_key, profile_version),
+    UNIQUE (document_id, document_version, profile_key, profile_version, candidate_revision),
     FOREIGN KEY (document_id, document_version)
         REFERENCES memory_document_versions(document_id, version_no),
     FOREIGN KEY (profile_key, profile_version)
