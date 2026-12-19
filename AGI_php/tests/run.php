@@ -1798,5 +1798,26 @@ check('RCPSP handler attaches independent verifier result to the returned candid
     && ($orRcpspHandlerVerified->output['decision_status'] ?? '') === 'NOT_A_DECISION'
 );
 
+
+echo "\n[AL-242 M/M/c multi-server queue]\n";
+$orMmc = $orSolver->mmcQueue(1.0, 1.0, 2);
+check('M/M/c Erlang-C computes stable two-server waiting probability', $orMmc['status'] === 'STABLE_WITHIN_MMC_ASSUMPTIONS' && abs($orMmc['probability_wait'] - (1.0 / 3.0)) < 1.0e-10);
+check('M/M/c reports Little law identities', $orMmc['little_law_check']['L_equals_lambda_W'] === true && $orMmc['little_law_check']['Lq_equals_lambda_Wq'] === true);
+$orMmcOneServer = $orSolver->mmcQueue(2.0, 5.0, 1);
+$orMm1Equivalent = $orSolver->mm1Queue(2.0, 5.0);
+check('M/M/c with one server agrees with M/M/1 metrics', abs($orMmcOneServer['W'] - $orMm1Equivalent['W']) < 1.0e-10 && abs($orMmcOneServer['Wq'] - $orMm1Equivalent['Wq']) < 1.0e-10);
+$orMmcUnstable = $orSolver->mmcQueue(6.0, 3.0, 2);
+check('M/M/c refuses stationary metrics at aggregate capacity boundary', $orMmcUnstable['status'] === 'UNSTABLE' && $orMmcUnstable['W'] === null);
+$orMmcZero = $orSolver->mmcQueue(0.0, 3.0, 4);
+check('M/M/c zero-arrival case has zero waiting probability and queue length', $orMmcZero['probability_wait'] === 0.0 && $orMmcZero['Lq'] === 0.0);
+$orMmcBadServers = false;
+try { $orSolver->mmcQueue(1.0, 1.0, 0); } catch (\InvalidArgumentException) { $orMmcBadServers = true; }
+check('M/M/c rejects invalid server count', $orMmcBadServers);
+$orMmcHandler = (new \IThink\AgiPhp\OperationsResearchHandler())->execute(new ProcessorInvocation(
+    'or-mmc-handler', 'operations_research', 1, 'explicit M/M/c request',
+    ['operations_research' => ['operation' => 'mmc_queue', 'arrival_rate' => 1.0, 'service_rate' => 1.0, 'servers' => 2]],
+));
+check('OR handler exposes M/M/c only through explicit structured operation', ($orMmcHandler->output['result']['servers'] ?? null) === 2 && ($orMmcHandler->output['decision_status'] ?? '') === 'NOT_A_DECISION');
+
 echo "\n=== Results: $pass passed, $fail failed ===\n";
 exit($fail === 0 ? 0 : 1);
