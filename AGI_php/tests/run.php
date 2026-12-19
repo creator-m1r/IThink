@@ -68,6 +68,11 @@ require_once __DIR__ . '/../src/Batch2Slice.php';
 require_once __DIR__ . '/../src/AffordanceModel.php';
 
 use IThink\AgiPhp\Engine;
+use IThink\AgiPhp\ProcessorHandler;
+use IThink\AgiPhp\ProcessorInvocation;
+use IThink\AgiPhp\ProcessorHandlerResult;
+use IThink\AgiPhp\ProcessorRegistry;
+use IThink\AgiPhp\ProcessorDispatcher;
 use IThink\AgiPhp\GoalRecord;
 use IThink\AgiPhp\Lemma;
 use IThink\AgiPhp\LemmaType;
@@ -345,6 +350,66 @@ check('outcomeType set', $card->outcomeType !== null);
 check('episode recorded', $card->episodeId === 'tick-1', $card->episodeId);
 check('confidence with basis', $card->confidence !== null && $card->confidence->isFilled());
 check('broadcast payload', is_array($card->broadcast));
+
+check('unregistered routed processor is NOT_REGISTERED', ($card->processorExecution['status'] ?? '') === 'NOT_REGISTERED', json_encode($card->processorExecution));
+check('unregistered processor is not described as executed', str_starts_with($card->processBrief, 'handler not executed:'));
+check('execution record never auto-integrates output', ($card->processorExecution['integration_status'] ?? '') === 'NOT_ATTEMPTED');
+
+$dispatchRegistry = new ProcessorRegistry();
+$dispatchHandler = new class implements ProcessorHandler {
+    public function execute(ProcessorInvocation $invocation): ProcessorHandlerResult
+    {
+        return new ProcessorHandlerResult(
+            summary: 'interpret handler fixture completed',
+            output: ['goal' => $invocation->payload['goal'] ?? null],
+            evidenceRefs: ['fixture:evidence-1'],
+            warnings: ['synthetic fixture only'],
+        );
+    }
+};
+$dispatchRegistry->register('interpret', $dispatchHandler);
+$dispatchRecord = (new ProcessorDispatcher($dispatchRegistry))->dispatch(
+    new ProcessorInvocation('test-run:1:interpret', 'interpret', 1, 'fixture route reason', ['goal' => 'test goal'])
+);
+check('registered handler is actually invoked', ($dispatchRecord['status'] ?? '') === 'COMPLETED', json_encode($dispatchRecord));
+check('handler output is returned as structured data', ($dispatchRecord['result']['output']['goal'] ?? '') === 'test goal');
+check('handler completion is not shared-state admission', ($dispatchRecord['integration_status'] ?? '') === 'NOT_ATTEMPTED');
+
+$failedRegistry = new ProcessorRegistry();
+$failedRegistry->register('model', new class implements ProcessorHandler {
+    public function execute(ProcessorInvocation $invocation): ProcessorHandlerResult
+    {
+        throw new RuntimeException('fixture handler failure');
+    }
+});
+$failedRecord = (new ProcessorDispatcher($failedRegistry))->dispatch(
+    new ProcessorInvocation('test-run:2:model', 'model', 2, 'failure fixture', [])
+);
+check('handler exception is recorded as FAILED', ($failedRecord['status'] ?? '') === 'FAILED');
+check('handler failure preserves error class and message', ($failedRecord['error']['class'] ?? '') === RuntimeException::class && ($failedRecord['error']['message'] ?? '') === 'fixture handler failure');
+
+$duplicateRejected = false;
+try {
+    $dispatchRegistry->register('interpret', $dispatchHandler);
+} catch (LogicException) {
+    $duplicateRejected = true;
+}
+check('duplicate processor registration is rejected', $duplicateRejected);
+
+$engineRegistry = new ProcessorRegistry();
+$engineRegistry->register('interpret', new class implements ProcessorHandler {
+    public function execute(ProcessorInvocation $invocation): ProcessorHandlerResult
+    {
+        return new ProcessorHandlerResult('Engine invoked interpret handler', ['lemma_count' => count($invocation->payload['lemmas'] ?? [])]);
+    }
+});
+$engineWithHandler = new Engine(['processorRegistry' => $engineRegistry]);
+$handlerCard = $engineWithHandler->runTick([
+    'goalRecord' => new GoalRecord(question: 'dispatch test'),
+    'lemmas' => [['id' => 'dispatch-L1', 'formulation' => 'fixture lemma']],
+]);
+check('Engine dispatches the selected primary handler', ($handlerCard->processorExecution['status'] ?? '') === 'COMPLETED', json_encode($handlerCard->processorExecution));
+check('Engine process summary comes from handler output', $handlerCard->processBrief === 'Engine invoked interpret handler', $handlerCard->processBrief);
 
 $violations = $card->validate();
 check('tick card validates', $violations === [], implode('; ', $violations));
