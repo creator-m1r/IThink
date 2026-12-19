@@ -542,6 +542,9 @@ final class AlgorithmExpressionRepository
                 }
             }
             $type = (string) $operator['result_type_key'];
+            if ($type === 'unknown') {
+                $issues[] = ['code' => 'OPERATOR_RESULT_TYPE_UNRESOLVED', 'node_key' => $nodeKey, 'operator_key' => $node['operator_key']];
+            }
         } else {
             foreach ($childRows as $child) {
                 $this->inferNodeType($child['key'], $nodes, $children, $operators, $valueTypes, $graphVariables, $visited, $active, $inferred, $issues);
