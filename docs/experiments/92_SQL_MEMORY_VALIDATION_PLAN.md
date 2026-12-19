@@ -65,3 +65,8 @@
 | EXP-92-47 | Связь seed rule → source | memory_record_sources содержит связь | NOT_STARTED |
 | EXP-92-48 | Связь seed episode → source | memory_episode_sources содержит связь | NOT_STARTED |
 | EXP-92-49 | Повторный импорт | Связи не дублируются | NOT_STARTED |
+
+
+## Additional migration dependency
+
+EXP-92 now also depends on migration `002_memory_documents.sql` being installed idempotently by `MemoryDatabase::installSchema()`. Full document ingestion is tested separately in EXP-93. Do not mark the document-import workflow complete based on schema creation alone.
