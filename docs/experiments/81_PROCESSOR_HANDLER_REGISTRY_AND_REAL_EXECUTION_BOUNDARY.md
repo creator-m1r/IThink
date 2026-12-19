@@ -2,7 +2,7 @@
 
 **Идентификатор:** EXP-81  
 **Дата:** 2026-12-19  
-**Статус:** IMPLEMENTED_L1 / PHP_CI_PASS / FINAL_HEAD_CI_PENDING  
+**Статус:** IMPLEMENTED_L1 / PHP_CI_PASS_BASELINE_172 / LATEST_TRACE_TEST_CI_PENDING  
 **Зрелость:** L1 — контракт и базовый диспетчер добавлены в PHP; предметные обработчики не зарегистрированы по умолчанию; полная интеграция компетенций и независимая эксплуатационная проверка не заявляются.  
 **Область:** `AGI_php/src/ProcessorExecution.php`, `Engine.php`, `TickCard.php`, autoload/Composer, `tests/run.php`.  
 **Нормативные основы:** единая когнитивная архитектура IThink; Router R1–R5; Workspace/Broadcast; 00BB runtime invariants; AL-073; AL-112/143; AL-187; EXP-80.  
@@ -246,6 +246,7 @@ PSR-11 описывает общий интерфейс чтения запис�
 9. повторная регистрация processor запрещена;
 10. Engine вызывает зарегистрированный primary handler;
 11. processBrief берётся из фактического handler summary.
+12. episode learning note сохраняет `handler_execution` и `action_execution=NOT_ASSERTED`, чтобы маршрут и выбранное действие не превращались в утверждение о фактическом исполнении.
 
 Все эти проверки должны быть подтверждены завершённым CI run. До этого их статус — код тестов добавлен, исполнение CI ожидается.
 
