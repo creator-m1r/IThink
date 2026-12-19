@@ -136,7 +136,7 @@ final class OperationsResearchHandler implements ProcessorHandler
     {
         $value = $request[$key] ?? null;
         if (!is_int($value)) {
-            throw new \\InvalidArgumentException("{$key} must be an integer");
+            throw new \InvalidArgumentException("{$key} must be an integer");
         }
         return $value;
     }
