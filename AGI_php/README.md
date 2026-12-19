@@ -334,3 +334,24 @@ The next layer stores typed expression trees against an existing graph:
 Migration 005 stores graph/node/edge/variable registries and immutable graph snapshots. Migration 006 stores expression node/value/operator registries, expression-set snapshots, AST nodes and ordered child edges. The expression repository checks tree topology, exact source spans, reviewed extraction state, graph variable references, operator arity and declared operand types. It does not evaluate expressions, prove semantic fidelity, perform dimensional analysis or authorize execution.
 
 Contracts: `docs/architecture/06_SQL_ALGORITHM_OPERATION_GRAPH.md` and `docs/architecture/07_SQL_TYPED_EXPRESSION_AST.md`. Manual plans: EXP-96 and EXP-97. Both remain NOT_STARTED until local manual validation is actually performed. GitHub Actions (CL) must not be used without explicit owner approval.
+
+
+## Explicit expression dependency analysis
+
+An immutable expression-set snapshot can be analyzed in-process without mutating SQL:
+
+```php
+use IThink\\AgiPhp\\Analysis\\ExpressionDependencyAnalyzer;
+use IThink\\AgiPhp\\Memory\\AlgorithmExpressionRepository;
+
+$expressionRepository = new AlgorithmExpressionRepository($pdo, $memory);
+$expressionSet = $expressionRepository->getExpressionSet($expressionSetId);
+if ($expressionSet === null) {
+    throw new RuntimeException('Expression set not found');
+}
+$dependencyReport = (new ExpressionDependencyAnalyzer())->analyze($expressionSet);
+```
+
+The analyzer extracts explicit variable-reference → variable-target dependencies, detects strongly connected dependency components, reports multiple writers and references without a writer in the current snapshot, and preserves expression attribution. It does not evaluate AST operators, infer assignment order, prove initialization, or authorize execution.
+
+Contract: `docs/architecture/08_EXPRESSION_DEPENDENCY_ANALYSIS.md`. Manual validation: EXP-98, 30 scenarios, all NOT_STARTED. GitHub Actions (CL) must not be used without explicit owner approval.
