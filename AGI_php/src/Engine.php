@@ -261,6 +261,7 @@ final class Engine
             payload: [
                 'goal' => $tc->goal,
                 'lemmas' => $lemmas,
+                'term_definitions' => $input['termDefinitions'] ?? [],
                 'workspace_active' => $activeIds,
                 'workspace_deferred' => $deferredIds,
                 'routing_state' => $state,
