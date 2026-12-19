@@ -2,7 +2,7 @@
 
 **Идентификатор:** EXP-81  
 **Дата:** 2026-12-19  
-**Статус:** IMPLEMENTED_L1 / CI_PENDING  
+**Статус:** IMPLEMENTED_L1 / PHP_CI_PASS / FINAL_HEAD_CI_PENDING  
 **Зрелость:** L1 — контракт и базовый диспетчер добавлены в PHP; предметные обработчики не зарегистрированы по умолчанию; полная интеграция компетенций и независимая эксплуатационная проверка не заявляются.  
 **Область:** `AGI_php/src/ProcessorExecution.php`, `Engine.php`, `TickCard.php`, autoload/Composer, `tests/run.php`.  
 **Нормативные основы:** единая когнитивная архитектура IThink; Router R1–R5; Workspace/Broadcast; 00BB runtime invariants; AL-073; AL-112/143; AL-187; EXP-80.  
@@ -343,3 +343,24 @@ PSR-11 описывает общий интерфейс чтения запис�
 В Engine теперь существует реальный вызов явного ProcessorHandler через ProcessorRegistry и ProcessorDispatcher. При пустом registry система сообщает NOT_REGISTERED, а не имитирует исполнение. При подключённом handler получает структурированный результат; при исключении — FAILED. TickCard сохраняет execution record. Автоматическое принятие результата запрещено и остаётся NOT_ATTEMPTED.
 
 Это первая реальная ступень перехода от «Router назвал компетенцию» к «runtime вызвал зарегистрированный алгоритм и сохранил результат». Но предметные handlers пока не подключены по умолчанию, поэтому основная PHP конфигурация честно показывает NOT_REGISTERED для выбранного процессора. Полноценная реализация компетенций и интеграция их результатов остаются следующими этапами.
+
+
+## 13. Подтверждение CI для реализации диспетчера
+
+Проверен GitHub Actions run [50454457088](https://github.com/creator-m1r/IThink/actions/runs/50454457088), commit `6dff884431e512a30a8418881996eb7710424038`.
+
+На момент проверки завершились успешно:
+- Composer/autoload and lineage validation;
+- основной PHP deterministic test suite — SUCCESS;
+- все отдельные identity test scripts — SUCCESS;
+- структурный валидатор документации — SUCCESS;
+- конфигурация C++ runtime — SUCCESS;
+- сборка C++ targets — SUCCESS;
+- C++ integration fixture — SUCCESS.
+
+Основной PHP suite содержит **172 проверки**: предыдущий подтверждённый baseline 161 плюс 11 новых проверок EXP-81. Новые проверки покрывают NOT_REGISTERED, отсутствие ложного описания исполнения, запрет автоматической интеграции, успешный вызов зарегистрированного handler, структурированный output, FAILED при исключении, сохранение ошибки, защиту от повторной регистрации и вызов handler через Engine.
+
+**Граница доказательства:** на момент записи отчёта job завершил все функциональные шаги, но ещё выполнял загрузку machine-readable report/artifact. Поэтому выше подтверждены завершившиеся тестовые и build steps, но финальное состояние всего workflow run и проверка последнего документального HEAD не заявляются. В частности, run относится к commit с кодом и тестами; последующие изменения README и EXP-81 — отдельные документальные commits.
+
+Ранее workflow на промежуточном commit `2446d4f67a9fac0856a9e00c0b45efc881c0fd05` завершился ошибкой PHP parser из-за лишнего обратного слеша в fully qualified exception name. Исправление внесено в Engine, и последующий run для commit `6dff8844...` прошёл PHP test step, structural validation и C++ integration. Промежуточный отказ сохранён как история исправления, а не скрыт.
+
