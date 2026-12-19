@@ -16,6 +16,7 @@ final class MemoryDatabase
     public const SCHEMA_VERSION = 'memory-core-v1';
     public const DOCUMENT_SCHEMA_VERSION = 'memory-documents-v1';
     public const EXTRACTION_SCHEMA_VERSION = 'memory-document-extractions-v1';
+    public const STRUCTURING_SCHEMA_VERSION = 'memory-structuring-v1';
 
     public static function connectFromConfig(?string $configPath = null): PDO
     {
@@ -86,6 +87,7 @@ final class MemoryDatabase
             [$schemaPath, self::SCHEMA_VERSION, 'Initial normalized SQL memory schema'],
             [dirname($schemaPath) . '/002_memory_documents.sql', self::DOCUMENT_SCHEMA_VERSION, 'Immutable source-document snapshots and ingestion audit'],
             [dirname($schemaPath) . '/003_memory_document_extractions.sql', self::EXTRACTION_SCHEMA_VERSION, 'Immutable source-span extractions and append-only review decisions'],
+            [dirname($schemaPath) . '/004_memory_structuring.sql', self::STRUCTURING_SCHEMA_VERSION, 'Versioned data-driven structuring profiles and immutable candidates'],
         ];
         foreach ($schemas as $schema) {
             $path = $schema[0];
