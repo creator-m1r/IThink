@@ -63,6 +63,9 @@ final class EvidenceGroundedInferenceEngine
                 throw new InvalidArgumentException('Fact requires id, atom, and Boolean polarity');
             }
             $id = $this->requiredString($fact['id'], 'fact id');
+            if (substr($id, 0, 4) === 'DER-') {
+                throw new InvalidArgumentException('Observed fact IDs may not use the reserved DER- prefix');
+            }
             if (isset($factRecords[$id])) {
                 throw new InvalidArgumentException('Duplicate fact id: ' . $id);
             }
