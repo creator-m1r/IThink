@@ -84,11 +84,11 @@ php bin/ithink.php tick --goal "Почему не рендерится 3D?" \
   --lemmas '[{"id":"L-1","formulation":"OpenGL контекст не создаётся","type":"O","source":"log.txt"}]'
 
 # Run a structured civilian transportation optimization through Engine
-php bin/ithink.php tick --goal "Распределить запас между пунктами обслуживания" \\
+php bin/ithink.php tick --goal "Распределить запас между пунктами обслуживания" \
   --operations-research '{"operation":"transportation","supply":{"Plant-A":4},"demand":{"Clinic-X":4},"routes":[{"from":"Plant-A","to":"Clinic-X","unit_cost":3}]}'
 
 # Run a structured civilian assignment through the Hungarian algorithm
-php bin/ithink.php tick --goal "Назначить работы доступным станкам" \\
+php bin/ithink.php tick --goal "Назначить работы доступным станкам" \
   --operations-research '{"operation":"assignment","agents":["CNC-1","CNC-2"],"tasks":["Part-A","Part-B","Part-C"],"costs":[[4,1,3],[2,0,5]]}'
 
 # Run a small resource-constrained project schedule (RCPSP)
@@ -341,8 +341,8 @@ Contracts: `docs/architecture/06_SQL_ALGORITHM_OPERATION_GRAPH.md` and `docs/arc
 An immutable expression-set snapshot can be analyzed in-process without mutating SQL:
 
 ```php
-use IThink\\AgiPhp\\Analysis\\ExpressionDependencyAnalyzer;
-use IThink\\AgiPhp\\Memory\\AlgorithmExpressionRepository;
+use IThink\AgiPhp\Analysis\ExpressionDependencyAnalyzer;
+use IThink\AgiPhp\Memory\AlgorithmExpressionRepository;
 
 $expressionRepository = new AlgorithmExpressionRepository($pdo, $memory);
 $expressionSet = $expressionRepository->getExpressionSet($expressionSetId);
