@@ -2104,6 +2104,39 @@ if (!in_array('sqlite', PDO::getAvailableDrivers(), true)) {
     $hkPdo->exec('DELETE FROM hk_event_chain WHERE event_sequence = 2');
     $hkMissingChain = $hkRepository->integrityCheck();
     check('Historical repository detects a missing event-chain link', in_array('event_chain_entry_missing:2', $hkMissingChain['errors'], true) && str_contains(implode('|', $hkMissingChain['errors']), 'event_chain_count_mismatch'));
+    $hkLegacyPdo = new PDO('sqlite::memory:');
+    $hkLegacyPdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+    $hkLegacyPdo->exec('CREATE TABLE hk_events (sequence INTEGER PRIMARY KEY AUTOINCREMENT,event_id TEXT NOT NULL UNIQUE,event_type TEXT NOT NULL,created_at TEXT NOT NULL,created_by TEXT NOT NULL,reason TEXT NOT NULL,record_count INTEGER NOT NULL,relation_count INTEGER NOT NULL,graph_hash TEXT NOT NULL,validator_status TEXT NOT NULL,warnings_json TEXT NOT NULL)');
+    $hkLegacyPdo->exec('CREATE TABLE hk_records (record_id TEXT PRIMARY KEY,logical_id TEXT NOT NULL,supersedes_record_id TEXT NULL,entity_type TEXT NOT NULL,schema_version TEXT NOT NULL,created_at TEXT NOT NULL,created_by TEXT NOT NULL,payload_json TEXT NOT NULL,content_hash TEXT NOT NULL,event_sequence INTEGER NOT NULL)');
+    $hkLegacyPdo->exec('CREATE TABLE hk_relations (relation_id TEXT PRIMARY KEY,logical_relation_id TEXT NOT NULL,supersedes_relation_id TEXT NULL,from_record_id TEXT NOT NULL,relation_type TEXT NOT NULL,to_record_id TEXT NOT NULL,created_at TEXT NOT NULL,created_by TEXT NOT NULL,evidence_refs_json TEXT NOT NULL,content_hash TEXT NOT NULL,event_sequence INTEGER NOT NULL)');
+    $hkLegacyPdo->exec('CREATE TABLE hk_review_tasks (task_id TEXT PRIMARY KEY,source_record_id TEXT NOT NULL,affected_record_id TEXT NOT NULL,dependency_path_json TEXT NOT NULL,reason TEXT NOT NULL,status TEXT NOT NULL,created_at TEXT NOT NULL,event_sequence INTEGER NOT NULL)');
+    $hkLegacyPdo->exec("CREATE TRIGGER hk_records_no_update BEFORE UPDATE ON hk_records BEGIN SELECT RAISE(ABORT, 'append_only_table_update_forbidden'); END");
+    $hkLegacyPdo->exec("CREATE TRIGGER hk_relations_no_update BEFORE UPDATE ON hk_relations BEGIN SELECT RAISE(ABORT, 'append_only_table_update_forbidden'); END");
+    $hkLegacyCreatedAt = '2026-12-18T00:00:00Z';
+    $hkLegacyPayload = ['legacy_text' => 'historical source'];
+    $hkLegacyPayloadJson = json_encode($hkLegacyPayload, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRESERVE_ZERO_FRACTION);
+    $hkLegacyRecord = [
+        'record_id' => 'legacy-source-001',
+        'entity_type' => 'HistoricalSource',
+        'schema_version' => '1.0',
+        'created_at' => $hkLegacyCreatedAt,
+        'created_by' => 'legacy-import',
+        'payload' => $hkLegacyPayload,
+    ];
+    ksort($hkLegacyRecord, SORT_STRING);
+    $hkLegacyRecordJson = json_encode($hkLegacyRecord, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRESERVE_ZERO_FRACTION);
+    $hkLegacyHash = hash('sha256', $hkLegacyRecordJson);
+    $hkLegacyPdo->exec("INSERT INTO hk_events (sequence,event_id,event_type,created_at,created_by,reason,record_count,relation_count,graph_hash,validator_status,warnings_json) VALUES (1,'legacy-event-001','GRAPH_APPENDED','$hkLegacyCreatedAt','legacy-import','Pre-chain database baseline',1,0,'" . str_repeat('0', 64) . "','VALID_WITH_OPEN_LINEAGE','[]')");
+    $hkLegacyInsert = $hkLegacyPdo->prepare('INSERT INTO hk_records (record_id,logical_id,supersedes_record_id,entity_type,schema_version,created_at,created_by,payload_json,content_hash,event_sequence) VALUES (?,?,?,?,?,?,?,?,?,1)');
+    $hkLegacyInsert->execute(['legacy-source-001','legacy-source-001',null,'HistoricalSource','1.0',$hkLegacyCreatedAt,'legacy-import',$hkLegacyPayloadJson,$hkLegacyHash]);
+    $hkLegacyRepository = new \IThink\AgiPhp\HistoricalKnowledgeRepository($hkLegacyPdo);
+    $hkLegacyRepository->installSchema();
+    $hkLegacyEnvelope = $hkLegacyPdo->query("SELECT record_json FROM hk_records WHERE record_id = 'legacy-source-001'")->fetchColumn();
+    $hkLegacyChainCount = (int) $hkLegacyPdo->query('SELECT COUNT(*) FROM hk_event_chain')->fetchColumn();
+    $hkLegacyMigrationCount = (int) $hkLegacyPdo->query("SELECT COUNT(*) FROM hk_schema_migrations WHERE migration_id = 'canonical_envelopes_v1'")->fetchColumn();
+    check('Historical repository migrates a pre-envelope database only after verifying legacy hashes', is_string($hkLegacyEnvelope) && hash_equals($hkLegacyRecordJson, $hkLegacyEnvelope) && $hkLegacyMigrationCount === 1);
+    check('Historical repository seals legacy events and restores append-only triggers after migration', $hkLegacyChainCount === 1 && (int) $hkLegacyPdo->query("SELECT COUNT(*) FROM sqlite_master WHERE type='trigger' AND name='hk_records_no_update'")->fetchColumn() === 1);
+
     $hkEmptyRepo = new \IThink\AgiPhp\HistoricalKnowledgeRepository(new PDO('sqlite::memory:'));
     $hkEmptyRepo->installSchema();
     check('Historical repository reports an empty store without fabricating a snapshot', $hkEmptyRepo->latestSnapshot()['status'] === 'EMPTY');
