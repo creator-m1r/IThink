@@ -58,3 +58,26 @@
 - GitHub Actions не запускались без прямого разрешения владельца.
 
 **Текущее состояние:** все 30 сценариев NOT_STARTED. Подписание и внешний trust anchor не реализованы.
+
+
+## Дополнительные сценарии verifier (EXP-91-31…EXP-91-45)
+
+| ID | Проверка | Ожидаемый результат |
+|---|---|---|
+| EXP-91-31 | Сопоставление anchor с неизменённой базой | ANCHOR_MATCH |
+| EXP-91-32 | Сопоставление anchor с базой после нового события | ANCHOR_IS_ANCESTOR |
+| EXP-91-33 | Anchor другого repository_id | ANCHOR_REPOSITORY_ID_MISMATCH |
+| EXP-91-34 | Anchor с изменённым payload и старым digest | ANCHOR_INVALID |
+| EXP-91-35 | Локальная база повреждена после создания anchor | REPOSITORY_INTEGRITY_FAILURE |
+| EXP-91-36 | Локальная база отстаёт от anchor | ANCHOR_MISMATCH / repository_is_behind_anchor |
+| EXP-91-37 | Удалена историческая точка anchor | ANCHOR_MISMATCH |
+| EXP-91-38 | Совпадает chain head, но отличается snapshot hash | ANCHOR_MISMATCH |
+| EXP-91-39 | Совпадает snapshot hash, но отличается event hash | ANCHOR_MISMATCH |
+| EXP-91-40 | Anchor на genesis, локальная база пуста | ANCHOR_MATCH |
+| EXP-91-41 | Anchor на genesis, локальная база содержит события | ANCHOR_IS_ANCESTOR |
+| EXP-91-42 | Пустой expectedRepositoryId | ANCHOR_INVALID |
+| EXP-91-43 | Непустой anchor с отсутствующей последовательностью | ANCHOR_INVALID на envelope validation |
+| EXP-91-44 | Проверка unsigned anchor с совпавшей базой | trust status остаётся UNCONFIRMED |
+| EXP-91-45 | Проверка не изменяет SQLite | event/record/relation counts до и после совпадают |
+
+Все новые сценарии остаются NOT_STARTED до локального исполнения. Наличие assertions не является свидетельством PASS.
