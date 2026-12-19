@@ -2028,11 +2028,28 @@ if (!in_array('sqlite', PDO::getAvailableDrivers(), true)) {
     );
     $hkOldAgain = $hkRepository->snapshot($hkAppend['sequence']);
     $hkLatest = $hkRepository->latestSnapshot();
-    check('Historical repository preserves old version in earlier snapshot', ($hkOldAgain['records'][0]['record_id'] ?? '') === 'src-001');
-    check('Historical repository selects superseding version in latest snapshot', ($hkLatest['records'][0]['record_id'] ?? '') === 'src-002');
+    $hkOldRecordIds = array_column($hkOldAgain['records'], 'record_id');
+    $hkLatestRecordIds = array_column($hkLatest['records'], 'record_id');
+    check('Historical repository preserves old version in earlier snapshot', in_array('src-001', $hkOldRecordIds, true) && !in_array('src-002', $hkOldRecordIds, true));
+    check('Historical repository selects superseding version in latest snapshot', in_array('src-002', $hkLatestRecordIds, true) && !in_array('src-001', $hkLatestRecordIds, true));
     check('Historical repository keeps both immutable versions in history', count($hkRepository->recordHistory('src-001')) === 2);
     check('Historical repository schedules dependent review after source revision', $hkSecondAppend['review_tasks_created'] >= 4);
     check('Historical repository never marks persisted graph deployable', $hkLatest['may_be_deployed'] === false);
+
+    $hkEventCountBeforeFailure = (int) $hkPdo->query('SELECT COUNT(*) FROM hk_events')->fetchColumn();
+    $hkBadVersion = $hkNewSource;
+    $hkBadVersion['record_id'] = 'src-003';
+    $hkBadVersion['supersedes_record_id'] = 'missing-source-version';
+    $hkRollbackObserved = false;
+    try {
+        $hkRepository->appendGraph([$hkBadVersion], [], [
+            'created_by' => 'test-suite', 'reason' => 'Verify rollback on invalid predecessor',
+            'allow_open_lineage' => true,
+        ]);
+    } catch (Throwable) {
+        $hkRollbackObserved = (int) $hkPdo->query('SELECT COUNT(*) FROM hk_events')->fetchColumn() === $hkEventCountBeforeFailure;
+    }
+    check('Historical repository rolls back the complete event when version insertion fails', $hkRollbackObserved);
 
     $hkImmutable = false;
     try {
