@@ -98,7 +98,7 @@ php bin/ithink.php help
 php bin/ithink.php slice
 php bin/ithink.php slice --output text
 
-# Full test suite (239 check() calls are present in tests/run.php after the EXP-83 oracle and EXP-84 CPM extensions; this suite has not yet been executed locally. The last observed 173-check GitHub Actions result predates EXP-82; CL prohibits further Actions runs without owner approval.)
+# Full test suite (240 check() calls are present in tests/run.php after the EXP-83 oracle and EXP-84 CPM extensions; this suite has not yet been executed locally. The last observed 173-check GitHub Actions result predates EXP-82; CL prohibits further Actions runs without owner approval.)
 php tests/run.php
 ```
 
