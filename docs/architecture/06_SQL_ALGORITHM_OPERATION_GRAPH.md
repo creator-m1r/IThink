@@ -144,6 +144,58 @@ The current public API is:
 
 `getGraph(string $graphId): ?array`
 
+An explicit JSON transport command is also available:
+
+```bash
+cd AGI_php
+php bin/memory-store-operation-graph.php /absolute/or/relative/path/to/graph-input.json
+```
+
+The JSON file is a transfer envelope, not the long-term memory store. After validation, the graph and its child records are persisted in SQLite. The file is not imported automatically at Engine startup. It must contain `candidate_id`, `parser_key`, `parser_version`, `nodes`, `edges` and `variables`; each node, edge and variable carries its own source extraction ID, absolute start/end byte offsets and exact excerpt. Edge endpoints use graph-local node keys.
+
+Example of the required shape (identifiers and offsets are placeholders and must be replaced with actual values from the reviewed SQL extraction):
+
+```json
+{
+  "candidate_id": "sc-REPLACE_WITH_EXISTING_CANDIDATE",
+  "parser_key": "manual_source_grounded_graph",
+  "parser_version": "1.0.0",
+  "nodes": [
+    {
+      "node_key": "start",
+      "node_type_key": "entry",
+      "ordinal": 0,
+      "source_extraction_id": "extract-REPLACE",
+      "source_start_byte": 120,
+      "source_end_byte": 145,
+      "source_excerpt": "REPLACE_WITH_EXACT_SOURCE_BYTES"
+    },
+    {
+      "node_key": "finish",
+      "node_type_key": "exit",
+      "ordinal": 1,
+      "source_extraction_id": "extract-REPLACE",
+      "source_start_byte": 120,
+      "source_end_byte": 145,
+      "source_excerpt": "REPLACE_WITH_EXACT_SOURCE_BYTES"
+    }
+  ],
+  "edges": [
+    {
+      "edge_key": "start-finish",
+      "from_node_key": "start",
+      "to_node_key": "finish",
+      "edge_type_key": "sequential",
+      "source_extraction_id": "extract-REPLACE",
+      "source_start_byte": 120,
+      "source_end_byte": 145,
+      "source_excerpt": "REPLACE_WITH_EXACT_SOURCE_BYTES"
+    }
+  ],
+  "variables": []
+}
+```
+
 The `storeGraph` input contains `candidate_id`, `parser_key`, `parser_version`, and arrays `nodes`, `edges`, `variables`. Each node, edge and variable supplies its own source extraction ID, absolute start/end byte offsets and exact source excerpt. Edges refer to graph-local node keys. The repository derives persistent IDs and the graph content hash.
 
 A repeated identical graph is idempotent and returns `UNCHANGED`. A changed graph creates a new immutable graph revision. It never mutates an earlier graph.
@@ -177,4 +229,4 @@ No method in this class executes graph nodes. No candidate is automatically prom
 
 ## 12. Validation status
 
-EXP-96 contains 53 manual scenarios and remains `NOT_STARTED`. No local PHP lint, SQLite migration execution or test run is claimed. GitHub Actions (CL) must not be used without explicit owner approval.
+EXP-96 contains 54 manual scenarios and remains `NOT_STARTED`. No local PHP lint, SQLite migration execution or test run is claimed. GitHub Actions (CL) must not be used without explicit owner approval.
