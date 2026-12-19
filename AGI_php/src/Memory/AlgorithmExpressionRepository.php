@@ -41,6 +41,9 @@ final class AlgorithmExpressionRepository
             throw new InvalidArgumentException('Expression set must contain a non-empty expressions array');
         }
 
+        $snapshotSeed = hash('sha256', MemoryRepository::encodeCanonical($input));
+        $setId = 'exs-' . substr(hash('sha256', $input['graph_id'] . "\0" . $input['parser_key'] . "\0" . $input['parser_version'] . "\0" . $snapshotSeed), 0, 40);
+
         $graphQuery = $this->pdo->prepare(
             'SELECT g.*, c.document_id, c.document_version, c.source_content_sha256
              FROM memory_operation_graphs g
@@ -187,7 +190,7 @@ final class AlgorithmExpressionRepository
                     $document
                 );
                 $allSourceExtractions[$source['extraction_id']] = true;
-                $nodeId = 'exn-' . substr(hash('sha256', $expressionKey . "\0" . $nodeKey . "\0" . $input['graph_id'] . "\0" . $input['parser_key'] . "\0" . $input['parser_version']), 0, 40);
+                $nodeId = 'exn-' . substr(hash('sha256', $setId . "\0" . $expressionKey . "\0" . $nodeKey), 0, 40);
                 $nodeIds[$nodeKey] = $nodeId;
                 $nodes[$nodeKey] = [
                     'expression_node_id' => $nodeId,
@@ -306,7 +309,6 @@ final class AlgorithmExpressionRepository
             'expressions' => $setPayload,
         ];
         $contentHash = hash('sha256', MemoryRepository::encodeCanonical($canonical));
-        $setId = 'exs-' . substr(hash('sha256', $input['graph_id'] . "\0" . $input['parser_key'] . "\0" . $input['parser_version'] . "\0" . $contentHash), 0, 40);
         $now = gmdate('Y-m-d\TH:i:s\Z');
 
         $this->begin();
@@ -498,8 +500,14 @@ final class AlgorithmExpressionRepository
         usort($childRows, static fn(array $a, array $b): int => $a['ordinal'] <=> $b['ordinal']);
         $type = 'unknown';
         if ($node['node_type_key'] === 'literal') {
+            if ($childRows !== []) {
+                $issues[] = ['code' => 'LEAF_NODE_HAS_CHILDREN', 'node_key' => $nodeKey];
+            }
             $type = (string) $node['literal_type_key'];
         } elseif ($node['node_type_key'] === 'variable_reference') {
+            if ($childRows !== []) {
+                $issues[] = ['code' => 'LEAF_NODE_HAS_CHILDREN', 'node_key' => $nodeKey];
+            }
             $variable = $graphVariables[$node['variable_scope_key'] . "\0" . $node['variable_key']];
             $type = (string) $variable['variable_type_key'];
         } elseif ($node['node_type_key'] === 'operator') {
@@ -522,6 +530,11 @@ final class AlgorithmExpressionRepository
                 }
             }
             $type = (string) $operator['result_type_key'];
+        } else {
+            foreach ($childRows as $child) {
+                $this->inferNodeType($child['key'], $nodes, $children, $operators, $valueTypes, $graphVariables, $visited, $active, $inferred, $issues);
+            }
+            $issues[] = ['code' => 'EXPRESSION_NODE_TYPE_UNRESOLVED', 'node_key' => $nodeKey];
         }
         unset($active[$nodeKey]);
         $visited[$nodeKey] = true;
