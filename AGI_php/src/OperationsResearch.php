@@ -505,15 +505,25 @@ final class OperationsResearch
                 foreach ($demands[$taskId] as $resourceId => $required) {
                     if ($required === 0) continue;
                     $used = 0;
+                    $overlappingEnds = [];
                     foreach ($schedule as $scheduled) {
                         if ($scheduled['start'] < $finish && $candidate < $scheduled['finish']) {
-                            $used += $scheduled['resources'][$resourceId] ?? 0;
-                            if ($used + $required > $capacities[$resourceId]) {
-                                $fits = false;
-                                $end = $scheduled['finish'];
-                                if ($end > $candidate && ($nextCandidate === null || $end < $nextCandidate)) {
-                                    $nextCandidate = $end;
-                                }
+                            $scheduledDemand = $scheduled['resources'][$resourceId] ?? 0;
+                            if ($scheduledDemand > 0) {
+                                $used += $scheduledDemand;
+                                $overlappingEnds[] = $scheduled['finish'];
+                            }
+                        }
+                    }
+                    if ($used + $required > $capacities[$resourceId]) {
+                        $fits = false;
+                        // Advance to the earliest release among ALL overlapping
+                        // users of this constrained resource. Choosing only the
+                        // last task that crosses capacity can skip a valid earlier
+                        // start when another overlapping task finishes first.
+                        foreach ($overlappingEnds as $end) {
+                            if ($end > $candidate && ($nextCandidate === null || $end < $nextCandidate)) {
+                                $nextCandidate = $end;
                             }
                         }
                     }
