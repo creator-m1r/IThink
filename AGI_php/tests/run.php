@@ -365,7 +365,7 @@ $noHandlerCard = $noHandlerEngine->runTick([
 check('explicit empty registry keeps Interpret NOT_REGISTERED', ($noHandlerCard->processorExecution['status'] ?? '') === 'NOT_REGISTERED');
 check('unregistered processor is not described as executed', str_starts_with($noHandlerCard->processBrief, 'handler not executed:'));
 
-echo "\\n[Interpret handler]\\n";
+echo "\n[Interpret handler]\n";
 $interpretHandler = new InterpretHandler();
 $interpretInvocation = new ProcessorInvocation(
     'test:interpret:complete',
@@ -412,7 +412,7 @@ $termResult = $interpretHandler->execute(new ProcessorInvocation(
     ProcessorId::Interpret->value,
     3,
     'unresolved term test',
-    ['lemmas' => [['id' => 'L-I3', 'formulation' => 'Энтальпия зависит от состояния.', 'type' => 'F', 'terms' => ['энтальпия']]]
+    ['lemmas' => [['id' => 'L-I3', 'formulation' => 'Энтальпия зависит от состояния.', 'type' => 'F', 'terms' => ['энтальпия']]]]
 ));
 check('Interpret marks undefined term as unresolved', ($termResult->output['records'][0]['unresolved_terms'][0]['status'] ?? '') === 'UNRESOLVED');
 check('Interpret keeps undefined term packet partial', ($termResult->output['records'][0]['interpretation_status'] ?? '') === 'PARTIAL');
