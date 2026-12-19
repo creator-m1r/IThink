@@ -2067,6 +2067,35 @@ if (!in_array('sqlite', PDO::getAvailableDrivers(), true)) {
     $hkTamperedAnchor = $hkAnchor;
     $hkTamperedAnchor['payload']['exported_by'] = 'forged-exporter';
     check('Historical anchor detects payload modification without digest update', \\IThink\\AgiPhp\\HistoricalKnowledgeAnchor::verifyUnsignedEnvelope($hkTamperedAnchor)['status'] === 'UNSIGNED_ENVELOPE_INVALID');
+
+    $hkAnchorComparison = \\IThink\\AgiPhp\\HistoricalKnowledgeAnchorVerifier::verifyAgainstRepository(
+        $hkRepository,
+        $hkAnchor,
+        'ithink-historical-knowledge-main'
+    );
+    check('Historical anchor verifier matches the exact repository state', $hkAnchorComparison['status'] === 'ANCHOR_MATCH' && $hkAnchorComparison['anchor_trust_status'] === 'UNCONFIRMED');
+    $hkAnchorWrongRepository = \\IThink\\AgiPhp\\HistoricalKnowledgeAnchorVerifier::verifyAgainstRepository(
+        $hkRepository,
+        $hkAnchor,
+        'different-repository'
+    );
+    check('Historical anchor verifier rejects repository identity mismatch', $hkAnchorWrongRepository['status'] === 'ANCHOR_REPOSITORY_ID_MISMATCH');
+    $hkLaterRelation = $hkRelationVersion;
+    $hkLaterRelation['relation_id'] = 'rel-001-v3';
+    $hkLaterRelation['logical_relation_id'] = 'rel-001';
+    $hkLaterRelation['supersedes_relation_id'] = 'rel-001-v2';
+    $hkLaterRelation['created_at'] = '2026-12-21T00:00:00Z';
+    $hkLaterAppend = $hkRepository->appendGraph([], [$hkLaterRelation], [
+        'created_by' => 'test-suite',
+        'reason' => 'Advance repository after external anchor',
+        'created_at' => '2026-12-21T00:00:00Z',
+    ]);
+    $hkAnchorAncestor = \\IThink\\AgiPhp\\HistoricalKnowledgeAnchorVerifier::verifyAgainstRepository(
+        $hkRepository,
+        $hkAnchor,
+        'ithink-historical-knowledge-main'
+    );
+    check('Historical anchor verifier recognizes a valid older checkpoint after append', $hkLaterAppend['status'] === 'COMMITTED' && $hkAnchorAncestor['status'] === 'ANCHOR_IS_ANCESTOR');
     $hkFakeSignedAnchor = $hkAnchor;
     $hkFakeSignedAnchor['payload']['signature_algorithm'] = 'Ed25519';
     $hkFakeSignedAnchor['payload']['key_id'] = 'untrusted-key';
