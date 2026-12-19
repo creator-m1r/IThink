@@ -582,6 +582,55 @@ final class HistoricalKnowledgeRepository
         return $this->snapshot($sequence);
     }
 
+    /**
+     * Return a verified chain/snapshot checkpoint at a historical sequence.
+     * Null selects the current head; zero represents the genesis state.
+     *
+     * @return array{status:string,sequence:int|null,event_count:int,head_event_hash:string,snapshot_hash:string|null}
+     */
+    public function checkpointAtSequence(?int $sequence): array
+    {
+        $integrity = $this->integrityCheck();
+        if (($integrity['status'] ?? null) !== 'INTEGRITY_OK' || ($integrity['errors'] ?? null) !== []) {
+            throw new RuntimeException('Cannot read a checkpoint from an invalid historical repository');
+        }
+
+        $latestRow = $this->pdo->query('SELECT MAX(sequence) AS max_sequence, COUNT(*) AS event_count FROM hk_events')->fetch();
+        $latestSequence = $latestRow['max_sequence'] === null ? null : (int) $latestRow['max_sequence'];
+        $latestCount = (int) $latestRow['event_count'];
+        if ($sequence === null) {
+            $sequence = $latestSequence ?? 0;
+        }
+
+        if ($sequence === 0) {
+            if ($latestCount !== 0) {
+                return ['status' => 'CHECKPOINT_NOT_PRESENT', 'sequence' => 0, 'event_count' => 0, 'head_event_hash' => self::genesisEventHash(), 'snapshot_hash' => null];
+            }
+            return ['status' => 'CHECKPOINT_VALID', 'sequence' => null, 'event_count' => 0, 'head_event_hash' => self::genesisEventHash(), 'snapshot_hash' => null];
+        }
+        if ($sequence < 1 || $latestSequence === null || $sequence > $latestSequence) {
+            return ['status' => 'CHECKPOINT_NOT_PRESENT', 'sequence' => $sequence, 'event_count' => 0, 'head_event_hash' => '', 'snapshot_hash' => null];
+        }
+
+        $event = $this->pdo->prepare('SELECT event_hash FROM hk_event_chain WHERE event_sequence = :sequence');
+        $event->execute([':sequence' => $sequence]);
+        $eventHash = $event->fetchColumn();
+        if (!is_string($eventHash)) {
+            return ['status' => 'CHECKPOINT_NOT_PRESENT', 'sequence' => $sequence, 'event_count' => 0, 'head_event_hash' => '', 'snapshot_hash' => null];
+        }
+
+        $count = $this->pdo->prepare('SELECT COUNT(*) FROM hk_events WHERE sequence <= :sequence');
+        $count->execute([':sequence' => $sequence]);
+        $snapshot = $this->snapshot($sequence);
+        return [
+            'status' => 'CHECKPOINT_VALID',
+            'sequence' => $sequence,
+            'event_count' => (int) $count->fetchColumn(),
+            'head_event_hash' => $eventHash,
+            'snapshot_hash' => $snapshot['snapshot_hash'],
+        ];
+    }
+
     /** Return all immutable versions for one logical record in event order. */
     public function recordHistory(string $logicalId): array
     {
