@@ -154,7 +154,9 @@ final class HistoricalKnowledgeRepository
             throw new RuntimeException('Nested transactions are not supported by HistoricalKnowledgeRepository');
         }
 
-        $validationGraph = $this->composeValidationGraph($records, $relations);
+        $this->pdo->beginTransaction();
+        try {
+            $validationGraph = $this->composeValidationGraph($records, $relations);
         $validation = HistoricalKnowledgeLineageValidator::validateGraph(
             $validationGraph['records'],
             $validationGraph['relations']
@@ -266,9 +268,7 @@ final class HistoricalKnowledgeRepository
             'relations' => $relations,
         ]));
 
-        $reviewTasksCreated = 0;
-        $this->pdo->beginTransaction();
-        try {
+            $reviewTasksCreated = 0;
             $event = $this->pdo->prepare(
                 'INSERT INTO hk_events
                 (event_id,event_type,created_at,created_by,reason,record_count,relation_count,graph_hash,validator_status,warnings_json)
