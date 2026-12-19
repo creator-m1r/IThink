@@ -56,6 +56,8 @@
 | EXP-96-49 | Changed graph content for same candidate/parser version | New immutable graph revision | NOT_STARTED |
 | EXP-96-50 | UPDATE or DELETE graph/node/edge/variable | Append-only SQL trigger rejects mutation | NOT_STARTED |
 
+| EXP-96-51 | Changed graph snapshot reuses node keys | Child node/edge/variable IDs remain unique to the new graph snapshot | NOT_STARTED |
+
 ## Acceptance conditions
 
 1. Registry vocabularies are read from SQL, not embedded in PHP domain branches.
