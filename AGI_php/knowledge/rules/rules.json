@@ -1,0 +1,83 @@
+{
+  "name": "StructuredStore Rules — IThink Knowledge Base",
+  "version": "1.0",
+  "description": "Semantic knowledge rules that follow the 14_COMPLEMENTARY_MEMORY_AND_LEARNING.md specification. Rules enter as candidates and become active only after independent verification.",
+  "schema_version": "1.0",
+  "rules": [
+    {
+      "rule": "Правило: OpenGL контекст должен быть создан до инициализации MirGLView",
+      "conditions": "MirEngineCreateOpenGLContext возвращает не null; контекст привязан к текущему потоку",
+      "status": "candidate",
+      "boundary": "MIR4D_Engine_Initialization",
+      "source": "диагностические логи Mir4D",
+      "created": "2026-12-18T10:00:00Z",
+      "verification": "ожидает проверки"
+    },
+    {
+      "rule": "Правило: CVDisplayLink callback должен выполняться в контексте главного потока",
+      "conditions": "CVDisplayLink callback вызывается в потоке, отличном от главного",
+      "status": "candidate",
+      "boundary": "CVDisplayLink_Threading",
+      "source": "Apple документация: CVDisplayLink callback runs on a high-priority thread",
+      "created": "2026-12-18T10:05:00Z",
+      "verification": "ожидает проверки"
+    },
+    {
+      "rule": "Правило: MirEngineCreateOpenGLContext должен принимать валидный CGL context",
+      "conditions": "CGL context должен быть инициализирован и привязан к текущему потоку",
+      "status": "candidate",
+      "boundary": "OpenGL_Context_Management",
+      "source": "анализ кода MirGLView.swift",
+      "created": "2026-12-18T10:10:00Z",
+      "verification": "ожидает проверки"
+    },
+    {
+      "rule": "Правило: SwiftUI View lifecycle не синхронизирован с OpenGL context lifecycle",
+      "conditions": "MirGLView создаётся до готовности окна → контекст не доступен",
+      "status": "candidate",
+      "boundary": "SwiftUI_OpenGL_Synchronization",
+      "source": "статический анализ кода MIR4DApp.swift",
+      "created": "2026-12-18T10:15:00Z",
+      "verification": "ожидает проверки"
+    },
+    {
+      "rule": "Правило: MirEngine не должен зависеть от SwiftUI",
+      "conditions": "MirEngine является C++23 кодом; не должен содержать SwiftUI UI код",
+      "status": "active",
+      "boundary": "MirEngine_Constraints",
+      "source": "AGENTS.md (правило архитектуры MirEngine)",
+      "created": "2026-12-18T10:20:00Z",
+      "verification": "подтверждено архитектурным анализом"
+    },
+    {
+      "rule": "Правило: CBridge должен передавать только C ABI совместимые типы",
+      "conditions": "Нет Swift class, Swift struct без C ABI, Swift closure, SwiftUI View, C++ class, C++ STL types",
+      "status": "active",
+      "boundary": "CBridge_Interface",
+      "source": "AGENTS.md (правило архитектуры CBridge)",
+      "created": "2026-12-18T10:25:00Z",
+      "verification": "подтверждено архитектурным анализом"
+    },
+    {
+      "rule": "Правило: OpenGL контекст жизненный цикл не смешивается с SwiftUI lifecycle",
+      "conditions": "Диагностические модули не создают свой OpenGL контекст",
+      "status": "active",
+      "boundary": "OpenGL_Context_Lifecycle",
+      "source": "AGENTS.md (правило архитектуры OpenGL Context)",
+      "created": "2026-12-18T10:30:00Z",
+      "verification": "подтверждено архитектурным анализом"
+    },
+    {
+      "rule": "Правило: AL-139 компоненты — только записи (record classes) уровня L1",
+      "conditions": "SystemIdentity, ComponentLifecycleTracker, CapabilityContractChecker, CompetenceRegistry, RuntimeSnapshotCollector, ExecutionTraceRecorder, SelfAssessmentEstimator, ResourceEnvelopeManager — финальные классы с readonly полями и toArray()",
+      "status": "active",
+      "boundary": "AL-139_Self_Model_Competence_Control",
+      "source": "AL-139 спецификация §5.1–5.8",
+      "created": "2026-12-18T10:40:00Z",
+      "verification": "подтверждено тестами (181 passed, 0 failed)"
+    }
+  ],
+  "active_rules": 4,
+  "candidate_rules": 4,
+  "total_rules": 8
+}

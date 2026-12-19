@@ -1,0 +1,63 @@
+{
+  "goalRecord": {
+    "question": "Тестирование знаний базы",
+    "whyImportant": "Проверка корректной работы знаний базы с примерами",
+    "successCriterion": "Все компоненты знания (StructuredStore, EpisodicBuffer) работают корректно",
+    "hardConstraints": "Не изменять архитектуру",
+    "errorCost": "низкая",
+    "reversibility": "обратимо",
+    "responsible": "engineering lead"
+  },
+  "lemmas": [
+    {
+      "id": "L-1",
+      "formulation": "Правило: OpenGL контекст должен быть создан до инициализации MirGLView",
+      "type": "F",
+      "source": "knowledge/rules/rules.json",
+      "sourceQuote": "MirEngineCreateOpenGLContext возвращает не null",
+      "context": "MIR4D_Engine_Initialization",
+      "authorBasis": "анализ кода",
+      "confidence": "высокая",
+      "openQuestion": "почему CVDisplayLink трэд не может создать контекст"
+    },
+    {
+      "id": "L-2",
+      "formulation": "Правило: CVDisplayLink callback должен выполняться в контексте главного потока",
+      "type": "F",
+      "source": "knowledge/rules/rules.json",
+      "sourceQuote": "CVDisplayLink callback вызывается в потоке, отличном от главного",
+      "context": "CVDisplayLink_Threading",
+      "authorBasis": "документация Apple",
+      "confidence": "высокая",
+      "openQuestion": ""
+    },
+    {
+      "id": "L-3",
+      "formulation": "Правило: MirEngine не должен зависеть от SwiftUI",
+      "type": "F",
+      "source": "AGENTS.md",
+      "sourceQuote": "MIR 4D состоит минимум из MirEngine, MirUI, CBridge",
+      "context": "MirEngine_Constraints",
+      "authorBasis": "архитектурный анализ",
+      "confidence": "высокая",
+      "openQuestion": ""
+    },
+    {
+      "id": "L-4",
+      "formulation": "Правило: AL-139 компоненты — только записи (record classes) уровня L1",
+      "type": "F",
+      "source": "AL-139 спецификация §5.1–5.8",
+      "sourceQuote": "final class с public readonly конструктором args + toArray()",
+      "context": "AL-139_Self_Model_Competence_Control",
+      "authorBasis": "анализ кода",
+      "confidence": "высокая",
+      "openQuestion": ""
+    }
+  ],
+  "hasModel": true,
+  "hasVerification": true,
+  "hasPrediction": true,
+  "checkableDataExists": true,
+  "variantsReady": true,
+  "stepClosed": true
+}

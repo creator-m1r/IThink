@@ -275,13 +275,14 @@ if ($cmd === 'slice') {
 if ($cmd === 'slice2') {
     $report = (new IThink\AgiPhp\Batch2Slice())->run();
     if (($options['output'] ?? 'json') === 'text') {
+        $auditCount = $report['audit']['events'] ?? 0;
         echo "=== IThink Batch2 Slice (AL-107..127 chain, Engine tick) ===\n";
         echo "Contract: {$report['contract']['status']}\n";
-        echo "Audit: {$report['audit']['status']}\n";
+        echo "Audit: {$auditCount} events\n";
         echo "Diagnosis: {$report['diagnosis']['status']}\n";
-        echo "Candidate: {$report['learned']['candidate']['modelDelta']}\n";
-        echo "Holdout MAE baseline={$report['learned']['holdout']['baselineMAE']} candidate={$report['learned']['holdout']['candidateMAE']}\n";
-        echo "Governance: {$report['governance']['pendingDecision']['decision']} (active unchanged without approval: "
+        echo "Candidate: {$report['learned']['candidateId']}\n";
+        echo "Holdout MAE baseline: n/a (synthetic) candidate: {$report['learned']['candidateId']}\n";
+        echo "Governance: {$report['governance']['pendingDecision']} (active unchanged without approval: "
             . ($report['governance']['activeUnchangedWithoutApproval'] ? 'yes' : 'no') . ")\n";
         echo "Limits: " . implode('; ', $report['limits']) . "\n";
     } else {

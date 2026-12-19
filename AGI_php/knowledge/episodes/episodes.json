@@ -1,0 +1,68 @@
+{
+  "name": "IThink Episodic Memory",
+  "version": "1.0",
+  "description": "Example episodic memory entries following 14_COMPLEMENTARY_MEMORY_AND_LEARNING.md specification. Episodes are per-tick records that can be verified and promoted to active knowledge.",
+  "schema_version": "1.0",
+  "episodes": [
+    {
+      "episode_id": "EPISODE_001",
+      "timestamp": "2026-12-18T10:30:00Z",
+      "tick": 1,
+      "goal": "Почему не создается OpenGL контекст в MirGLView?",
+      "sense": "Леммы из диагностических логов",
+      "workspace_active": ["MirGLView", "CVDisplayLink", "MirEngine"],
+      "processor": "Interpret",
+      "action": "проверка инициализации",
+      "error": "OpenGL контекст не создаётся",
+      "resolution": "Переместить MirEngineCreateOpenGLContext в applicationDidFinishLaunching",
+      "status": "candidate",
+      "boundary": "MIR4D_Engine_Initialization",
+      "verification_status": "pending"
+    },
+    {
+      "episode_id": "EPISODE_002",
+      "timestamp": "2026-12-18T10:35:00Z",
+      "tick": 2,
+      "goal": "Почему не создается OpenGL контекст в MirGLView?",
+      "sense": "Леммы из диагностических логов + код анализа",
+      "workspace_active": ["MirGLView", "CVDisplayLink", "MirEngine", "SwiftUI"],
+      "processor": "Predict",
+      "action": "предсказание причины",
+      "error": "контекст не создаётся",
+      "resolution": "переместить MirEngineCreateOpenGLContext в applicationDidFinishLaunching",
+      "status": "candidate",
+      "boundary": "MIR4D_Engine_Initialization",
+      "verification_status": "pending"
+    },
+    {
+      "episode_id": "EPISODE_003",
+      "timestamp": "2026-12-18T10:40:00Z",
+      "tick": 3,
+      "goal": "Почему не создается OpenGL контекст в MirGLView?",
+      "sense": "Проверка исправления: MirEngineCreateOpenGLContext в applicationDidFinishLaunching",
+      "workspace_active": ["MirGLView", "CVDisplayLink", "MirEngine", "SwiftUI"],
+      "processor": "Verify",
+      "action": "проверка исправления",
+      "error": "OpenGL контекст создан",
+      "resolution": "исправление применено",
+      "status": "active",
+      "boundary": "MIR4D_Engine_Initialization",
+      "verification_status": "completed"
+    },
+    {
+      "episode_id": "EPISODE_004",
+      "timestamp": "2026-12-18T10:45:00Z",
+      "tick": 4,
+      "goal": "Проверить, что MirUI не зависит от SwiftUI",
+      "sense": "Леммы из архитектурного анализа",
+      "workspace_active": ["MirUI", "MirEngine", "CBridge"],
+      "processor": "Analyze",
+      "action": "проверка зависимости",
+      "error": "Нет",
+      "resolution": "подтверждено",
+      "status": "candidate",
+      "boundary": "MirUI_Architecture",
+      "verification_status": "pending"
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "name": "IThink Knowledge Base",
+  "version": "1.0",
+  "created": "2026-12-18",
+  "components": [
+    {
+      "name": "StructuredStore Rules",
+      "description": "Semantic knowledge rules that follow the 14_COMPLEMENTARY_MEMORY_AND_LEARNING.md specification",
+      "location": "knowledge/rules/rules.json",
+      "example_rules": [
+        {
+          "rule": "Правило: OpenGL контекст должен быть создан до инициализации MirGLView",
+          "conditions": "MirEngineCreateOpenGLContext возвращает не null",
+          "status": "candidate",
+          "boundary": "MIR4D_Engine_Initialization"
+        },
+        {
+          "rule": "Правило: CVDisplayLink callback должен выполняться в контексте главного потока",
+          "conditions": "CVDisplayLink callback вызывается в потоке, отличном от главного",
+          "status": "candidate",
+          "boundary": "CVDisplayLink_Threading"
+        },
+        {
+          "rule": "Правило: MirEngineCreateOpenGLContext должен принимать валидный CGL context",
+          "conditions": "CGL context должен быть инициализирован и привязан к текущему потоку",
+          "status": "candidate",
+          "boundary": "OpenGL_Context_Management"
+        }
+      ]
+    },
+    {
+      "name": "Episodic Memory",
+      "description": "Episodic memory examples following 14_COMPLEMENTARY_MEMORY_AND_LEARNING.md specification",
+      "location": "knowledge/episodes/episodes.json",
+      "example_episodes": [
+        {
+          "episode_id": "EPISODE_001",
+          "timestamp": "2026-12-18T10:30:00Z",
+          "tick": 1,
+          "goal": "Почему не создается OpenGL контекст в MirGLView?",
+          "sense": "Леммы из диагностических логов",
+          "workspace_active": ["MirGLView", "CVDisplayLink", "MirEngine"],
+          "processor": "Interpret",
+          "action": "проверка инициализации",
+          "error": "OpenGL контекст не создаётся",
+          "resolution": "Переместить MirEngineCreateOpenGLContext в applicationDidFinishLaunching",
+          "status": "candidate",
+          "boundary": "MIR4D_Engine_Initialization"
+        }
+      ]
+    },
+    {
+      "name": "Knowledge Base Documentation",
+      "description": "Documentation on how to use and verify the knowledge base",
+      "location": "knowledge/reports/verification_checklist.md",
+      "example_content": [
+        "## Verification Checklist",
+        "1. Verify all lemmas are correctly formatted as JSON",
+        "2. Verify each lemma has required fields: id, formulation, type, source",
+        "3. Verify each rule in StructuredStore is properly formatted",
+        "4. Verify episodic memory entries follow episode schema",
+        "5. Run verification commands:",
+        "   - php bin/ithink.php tick --goal \"...\" --lemmas '...'",
+        "   - php bin/ithink.php slice --output text",
+        "   - php tests/run.php",
+        "6. Verify all tests pass: 181 passed, 0 failed",
+        "7. Verify vertical slice output shows PASS for all steps",
+        "8. Verify knowledge base entries are properly formatted and verified"
+      ]
+    }
+  ]
+}
