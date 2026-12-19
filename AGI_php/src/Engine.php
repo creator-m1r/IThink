@@ -5,6 +5,7 @@ namespace IThink\AgiPhp;
 
 use IThink\AgiPhp\Memory\EpisodicBuffer;
 use IThink\AgiPhp\Memory\StructuredStore;
+use IThink\AgiPhp\Memory\MemoryRepository;
 
 /**
  * Unified Tick Engine (15_UNIFIED_COGNITIVE_CYCLE.md).
