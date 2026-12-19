@@ -494,6 +494,69 @@ $orInvalidEoqRejected = false;
 try { $orSolver->economicOrderQuantity(1200.0, 0.0, 2.0); } catch (\InvalidArgumentException) { $orInvalidEoqRejected = true; }
 check('OR EOQ rejects zero ordering cost', $orInvalidEoqRejected);
 
+// Independent path-enumeration oracle for a small DAG.
+// It enumerates complete source-to-terminal paths instead of using Kahn's
+// topological passes or the production forward/backward recurrence.
+$orCpmOracleTasks = [
+    'A' => ['duration' => 3],
+    'B' => ['duration' => 2, 'predecessors' => ['A']],
+    'C' => ['duration' => 4, 'predecessors' => ['A']],
+    'D' => ['duration' => 2, 'predecessors' => ['B', 'C']],
+];
+$orCpmOracleAdj = array_fill_keys(array_keys($orCpmOracleTasks), []);
+$orCpmOracleIndegree = array_fill_keys(array_keys($orCpmOracleTasks), 0);
+foreach ($orCpmOracleTasks as $orTaskId => $orTask) {
+    foreach (($orTask['predecessors'] ?? []) as $orPred) {
+        $orCpmOracleAdj[$orPred][] = $orTaskId;
+        $orCpmOracleIndegree[$orTaskId]++;
+    }
+}
+$orCpmOraclePrefix = [];
+$orCpmOracleSuffix = [];
+$orCpmOracleDuration = 0;
+$orCpmEnumeratePaths = function (string $orNode, array $orPath) use (
+    &$orCpmEnumeratePaths, &$orCpmOraclePrefix, &$orCpmOracleSuffix,
+    &$orCpmOracleDuration, $orCpmOracleAdj, $orCpmOracleTasks
+): void {
+    $orPath[] = $orNode;
+    if ($orCpmOracleAdj[$orNode] === []) {
+        $orPathDuration = 0;
+        foreach ($orPath as $orPathTask) $orPathDuration += $orCpmOracleTasks[$orPathTask]['duration'];
+        $orCpmOracleDuration = max($orCpmOracleDuration, $orPathDuration);
+        $orPrefix = 0;
+        foreach ($orPath as $orPathTask) {
+            $orPrefix += $orCpmOracleTasks[$orPathTask]['duration'];
+            $orCpmOraclePrefix[$orPathTask] = max($orCpmOraclePrefix[$orPathTask] ?? 0, $orPrefix);
+        }
+        $orSuffix = 0;
+        for ($orIndex = count($orPath) - 1; $orIndex >= 0; $orIndex--) {
+            $orPathTask = $orPath[$orIndex];
+            $orSuffix += $orCpmOracleTasks[$orPathTask]['duration'];
+            $orCpmOracleSuffix[$orPathTask] = max($orCpmOracleSuffix[$orPathTask] ?? 0, $orSuffix);
+        }
+        return;
+    }
+    foreach ($orCpmOracleAdj[$orNode] as $orSuccessor) $orCpmEnumeratePaths($orSuccessor, $orPath);
+};
+foreach ($orCpmOracleIndegree as $orRoot => $orDegree) {
+    if ($orDegree === 0) $orCpmEnumeratePaths($orRoot, []);
+}
+$orCpmOracleResult = $orSolver->criticalPathMethod($orCpmOracleTasks);
+$orCpmOracleMatches = $orCpmOracleResult['project_duration'] === $orCpmOracleDuration;
+foreach ($orCpmOracleTasks as $orTaskId => $orTask) {
+    $orDuration = $orTask['duration'];
+    $orExpectedES = $orCpmOraclePrefix[$orTaskId] - $orDuration;
+    $orExpectedLS = $orCpmOracleDuration - $orCpmOracleSuffix[$orTaskId];
+    $orActual = $orCpmOracleResult['schedule'][$orTaskId];
+    $orCpmOracleMatches = $orCpmOracleMatches
+        && $orActual['earliest_start'] === $orExpectedES
+        && $orActual['earliest_finish'] === $orCpmOraclePrefix[$orTaskId]
+        && $orActual['latest_start'] === $orExpectedLS
+        && $orActual['latest_finish'] === $orExpectedLS + $orDuration
+        && $orActual['total_float'] === $orExpectedLS - $orExpectedES;
+}
+check('OR CPM matches independent complete-path enumeration for ES/EF/LS/LF/float', $orCpmOracleMatches, json_encode($orCpmOracleResult));
+
 $orCpm = $orSolver->criticalPathMethod([
     'A' => ['duration' => 3],
     'B' => ['duration' => 2, 'predecessors' => ['A']],
