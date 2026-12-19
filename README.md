@@ -302,4 +302,4 @@ IThink — не утверждение, что мозг работает как 
 
 - [HistoricalKnowledgeRepository](AGI_php/src/HistoricalKnowledgeRepository.php) — PHP/SQLite append-only хранилище: атомарная запись графа, версии, снимки, история, SHA-256 цепочка событий, обнаружение tampering и задачи перепроверки; кодовый статус L2, локальное исполнение не подтверждено.
 - [Спецификация HistoricalKnowledgeRepository](docs/principles/HISTORICAL_KNOWLEDGE_REPOSITORY_SPEC.md) — контракт неизменяемого хранения версий, аудита, транзакций, снимков, контрольных сумм и зависимостей исторического графа; спецификация L1, реализация L2.
-- [EXP-90 — проверка HistoricalKnowledgeRepository](docs/experiments/90_HISTORICAL_KNOWLEDGE_REPOSITORY_VALIDATION_PLAN.md) — 53 сценария транзакционности, версионирования, восстановления, целостности, цепочки событий и перепроверки зависимостей; все NOT_STARTED.
+- [EXP-90 — проверка HistoricalKnowledgeRepository](docs/experiments/90_HISTORICAL_KNOWLEDGE_REPOSITORY_VALIDATION_PLAN.md) — 55 сценариев транзакционности, версионирования, восстановления, целостности, цепочки событий и перепроверки зависимостей; все NOT_STARTED.
