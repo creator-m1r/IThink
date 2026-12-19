@@ -251,7 +251,7 @@ AL-242 отвечает на более узкий вычислительный 
 ### 7.3. Контракт Engine
 
 1. Маршрут OperationsResearch выбирается только при явно переданном структурированном поле operationsResearch.
-2. Router отдаёт приоритет Meta при overloaded=true и Conflict при conflictOpen=true. Engine принимает явный upstream-сигнал overloaded=true/false; если поле отсутствует, в routing state записывается UNKNOWN. Автоматическое измерение перегрузки и происхождение сигнала ещё не реализованы: отсутствие сигнала нельзя трактовать как доказательство нормальной нагрузки.
+2. Router отдаёт приоритет Meta при overloaded=true и Conflict при conflictOpen=true. Engine принимает явный upstream-сигнал overloaded=true/false; если поле отсутствует, во внутреннем routing state устанавливается UNKNOWN, а не доказанная нормальная нагрузка. При overloaded=true Router выбирает Meta раньше OperationsResearch, поэтому solver не вызывается; поскольку Meta handler пока не зарегистрирован, Dispatcher возвращает NOT_REGISTERED — это fail-closed блокировка предметного расчёта, а не полноценное управление перегрузкой. Автоматическое измерение нагрузки и происхождение upstream-сигнала ещё не реализованы.
 3. Handler получает только структурированный запрос, а не произвольную цель для автоматического угадывания модели.
 4. Результат хранится в processor_execution и возвращается как кандидат вычисления.
 5. decision_status = NOT_A_DECISION.
