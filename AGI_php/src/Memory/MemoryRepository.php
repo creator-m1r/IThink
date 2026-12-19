@@ -509,7 +509,7 @@ final class MemoryRepository
             'SELECT review_id,extraction_id,decision,reviewer_id,reason,evidence_json,reviewed_at
              FROM memory_document_extraction_reviews
              WHERE extraction_id=:id
-             ORDER BY reviewed_at,review_id'
+             ORDER BY rowid'
         );
         $stmt->execute([':id' => $extractionId]);
         $rows = $stmt->fetchAll();
@@ -715,7 +715,7 @@ final class MemoryRepository
                     throw new RuntimeException('Structured candidate field collision or inconsistent duplicate');
                 }
             }
-            if ($insert->rowCount() > 0) {
+            if ($isNewCandidate) {
                 $this->event('MEMORY_STRUCTURED_CANDIDATE_CREATED', 'memory_structured_candidate', (string) $candidate['candidate_id'], $now, 'algorithm-passport-structurer', 'reviewed_source_spans_structured', [
                     'document_id' => $candidate['document_id'],
                     'document_version' => (int) $candidate['document_version'],
@@ -726,7 +726,7 @@ final class MemoryRepository
                 ]);
             }
             $this->pdo->commit();
-            return ['status' => $insert->rowCount() > 0 ? 'STRUCTURED_CANDIDATE_CREATED' : 'UNCHANGED', 'candidate_id' => $candidate['candidate_id']];
+            return ['status' => $isNewCandidate ? 'STRUCTURED_CANDIDATE_CREATED' : 'UNCHANGED', 'candidate_id' => $candidate['candidate_id']];
         } catch (\Throwable $error) {
             if ($this->pdo->inTransaction()) {
                 $this->pdo->rollBack();
