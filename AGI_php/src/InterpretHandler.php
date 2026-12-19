@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace IThink\\AgiPhp;
+namespace IThink\AgiPhp;
 
 // LemmaType and ProcessorId are declared in multi-class source files.
 require_once __DIR__ . '/Lemma.php';
@@ -27,12 +27,12 @@ final class InterpretHandler implements ProcessorHandler
     public function execute(ProcessorInvocation $invocation): ProcessorHandlerResult
     {
         if ($invocation->processorId !== ProcessorId::Interpret->value) {
-            throw new \\InvalidArgumentException('InterpretHandler accepts only the interpret processor');
+            throw new \InvalidArgumentException('InterpretHandler accepts only the interpret processor');
         }
 
         $lemmas = $invocation->payload['lemmas'] ?? null;
         if (!is_array($lemmas)) {
-            throw new \\InvalidArgumentException('Interpret invocation payload must contain a lemma list');
+            throw new \InvalidArgumentException('Interpret invocation payload must contain a lemma list');
         }
 
         $termDefinitions = $invocation->payload['term_definitions'] ?? [];
