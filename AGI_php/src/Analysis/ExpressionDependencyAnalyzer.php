@@ -176,6 +176,12 @@ final class ExpressionDependencyAnalyzer
             }
         }
 
+        usort($unresolvedNodes, static fn(array $a, array $b): int =>
+            [$a['expression_key'], $a['expression_node_id']] <=> [$b['expression_key'], $b['expression_node_id']]
+        );
+        $unboundExpressions = array_values(array_unique($unboundExpressions));
+        sort($unboundExpressions, SORT_STRING);
+
         $hasCycles = $cycles !== [];
         $hasWriteConflicts = $multipleWriters !== [];
         $status = $hasCycles || $hasWriteConflicts ? 'REVIEW_REQUIRED' : 'DEPENDENCIES_EXTRACTED';
@@ -200,7 +206,7 @@ final class ExpressionDependencyAnalyzer
             'cycles' => $cycles,
             'multiple_writers' => $multipleWriters,
             'unresolved_reads' => $unresolvedReads,
-            'unbound_expressions' => array_values(array_unique($unboundExpressions)),
+            'unbound_expressions' => $unboundExpressions,
             'unresolved_nodes' => $unresolvedNodes,
             'counts' => [
                 'variables' => count($variables),
