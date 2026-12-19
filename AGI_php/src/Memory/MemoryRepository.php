@@ -646,32 +646,43 @@ final class MemoryRepository
         $completeness = self::encodeCanonical($candidate['completeness'] ?? []);
         $this->begin();
         try {
-            $insert = $this->pdo->prepare(
-                'INSERT OR IGNORE INTO memory_structured_candidates
-                 (candidate_id,document_id,document_version,profile_key,profile_version,parser_key,parser_version,source_content_sha256,candidate_status,completeness_json,created_at)
-                 VALUES (:id,:document,:version,:profile,:profile_version,:parser,:parser_version,:source_hash,:status,:completeness,:created)'
-            );
-            $insert->execute([
-                ':id' => $candidate['candidate_id'], ':document' => $candidate['document_id'],
-                ':version' => (int) $candidate['document_version'], ':profile' => $candidate['profile_key'],
-                ':profile_version' => $candidate['profile_version'], ':parser' => $candidate['parser_key'],
-                ':parser_version' => $candidate['parser_version'], ':source_hash' => $candidate['source_content_sha256'],
-                ':status' => 'CANDIDATE', ':completeness' => $completeness, ':created' => $now,
-            ]);
             $existingCandidate = $this->pdo->prepare(
-                'SELECT candidate_id,source_content_sha256,completeness_json FROM memory_structured_candidates
-                 WHERE document_id=:document AND document_version=:version AND profile_key=:profile AND profile_version=:profile_version'
+                'SELECT candidate_id,candidate_revision,source_content_sha256,completeness_json
+                 FROM memory_structured_candidates WHERE candidate_id=:id'
             );
-            $existingCandidate->execute([
-                ':document' => $candidate['document_id'], ':version' => (int) $candidate['document_version'],
-                ':profile' => $candidate['profile_key'], ':profile_version' => $candidate['profile_version'],
-            ]);
+            $existingCandidate->execute([':id' => $candidate['candidate_id']]);
             $storedCandidate = $existingCandidate->fetch();
-            if (!$storedCandidate
-                || $storedCandidate['candidate_id'] !== $candidate['candidate_id']
-                || !hash_equals((string) $storedCandidate['source_content_sha256'], (string) $candidate['source_content_sha256'])
-                || !hash_equals((string) $storedCandidate['completeness_json'], $completeness)) {
-                throw new RuntimeException('Structured candidate identity collision or inconsistent duplicate');
+            $isNewCandidate = !$storedCandidate;
+            if ($isNewCandidate) {
+                $revisionQuery = $this->pdo->prepare(
+                    'SELECT COALESCE(MAX(candidate_revision),0)+1
+                     FROM memory_structured_candidates
+                     WHERE document_id=:document AND document_version=:version
+                       AND profile_key=:profile AND profile_version=:profile_version'
+                );
+                $revisionQuery->execute([
+                    ':document' => $candidate['document_id'], ':version' => (int) $candidate['document_version'],
+                    ':profile' => $candidate['profile_key'], ':profile_version' => $candidate['profile_version'],
+                ]);
+                $candidateRevision = (int) $revisionQuery->fetchColumn();
+                $insert = $this->pdo->prepare(
+                    'INSERT INTO memory_structured_candidates
+                     (candidate_id,document_id,document_version,candidate_revision,profile_key,profile_version,parser_key,parser_version,source_content_sha256,candidate_status,completeness_json,created_at)
+                     VALUES (:id,:document,:version,:revision,:profile,:profile_version,:parser,:parser_version,:source_hash,:status,:completeness,:created)'
+                );
+                $insert->execute([
+                    ':id' => $candidate['candidate_id'], ':document' => $candidate['document_id'],
+                    ':version' => (int) $candidate['document_version'], ':revision' => $candidateRevision,
+                    ':profile' => $candidate['profile_key'], ':profile_version' => $candidate['profile_version'],
+                    ':parser' => $candidate['parser_key'], ':parser_version' => $candidate['parser_version'],
+                    ':source_hash' => $candidate['source_content_sha256'], ':status' => 'CANDIDATE',
+                    ':completeness' => $completeness, ':created' => $now,
+                ]);
+            } else {
+                if (!hash_equals((string) $storedCandidate['source_content_sha256'], (string) $candidate['source_content_sha256'])
+                    || !hash_equals((string) $storedCandidate['completeness_json'], $completeness)) {
+                    throw new RuntimeException('Structured candidate identity collision or inconsistent duplicate');
+                }
             }
 
             foreach ($fieldRows as $field) {
