@@ -48,6 +48,20 @@ checkImpact($analysis['items'][0]['entity']['id'] === 'H-1', 'first dependent is
 checkImpact($analysis['items'][1]['minimum_depth'] === 2, 'second layer has depth two');
 checkImpact(count($analysis['cycles']) >= 1, 'cycle encounter is reported');
 
+$diamond = [
+    ['dependency_id' => 'X-1', 'source_kind' => 'root', 'source_id' => 'R',
+     'dependent_kind' => 'node', 'dependent_id' => 'A', 'relation_type' => 'R_TO_A'],
+    ['dependency_id' => 'X-2', 'source_kind' => 'root', 'source_id' => 'R',
+     'dependent_kind' => 'node', 'dependent_id' => 'B', 'relation_type' => 'R_TO_B'],
+    ['dependency_id' => 'X-3', 'source_kind' => 'node', 'source_id' => 'A',
+     'dependent_kind' => 'node', 'dependent_id' => 'C', 'relation_type' => 'A_TO_C'],
+    ['dependency_id' => 'X-4', 'source_kind' => 'node', 'source_id' => 'B',
+     'dependent_kind' => 'node', 'dependent_id' => 'C', 'relation_type' => 'B_TO_C'],
+];
+$diamondReport = $analyzer->analyze('root', 'R', null, $diamond);
+checkImpact(count($diamondReport['items']) === 3, 'diamond convergence emits each entity once');
+checkImpact($diamondReport['cycles'] === [], 'diamond convergence is not misclassified as a cycle');
+
 $exactVersion = $analyzer->analyze('hypothesis', 'H-1', '3', $edges);
 checkImpact(count($exactVersion['items']) === 0, 'version 3 does not inherit version 2 edges');
 
