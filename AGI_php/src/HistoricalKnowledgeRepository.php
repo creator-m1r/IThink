@@ -94,6 +94,22 @@ final class HistoricalKnowledgeRepository
                 ON hk_relations(to_record_id, event_sequence)',
             'CREATE INDEX IF NOT EXISTS hk_relations_logical_sequence
                 ON hk_relations(logical_relation_id, event_sequence DESC)',
+            'CREATE TABLE IF NOT EXISTS hk_event_chain (
+                event_sequence INTEGER PRIMARY KEY,
+                chain_format TEXT NOT NULL,
+                previous_event_hash TEXT NOT NULL,
+                payload_hash TEXT NOT NULL,
+                event_hash TEXT NOT NULL,
+                FOREIGN KEY (event_sequence) REFERENCES hk_events(sequence)
+            )',
+            'CREATE INDEX IF NOT EXISTS hk_event_chain_hash
+                ON hk_event_chain(event_hash)',
+            'CREATE TABLE IF NOT EXISTS hk_repository_migrations (
+                migration_id TEXT PRIMARY KEY,
+                created_at TEXT NOT NULL,
+                event_count INTEGER NOT NULL,
+                chain_head_hash TEXT NOT NULL
+            )',
             'CREATE TABLE IF NOT EXISTS hk_review_tasks (
                 task_id TEXT PRIMARY KEY,
                 source_record_id TEXT NOT NULL,
@@ -118,7 +134,7 @@ final class HistoricalKnowledgeRepository
             throw new RuntimeException('SQLite foreign key enforcement could not be enabled');
         }
 
-        foreach (['hk_events', 'hk_records', 'hk_relations', 'hk_review_tasks'] as $table) {
+        foreach (['hk_events', 'hk_records', 'hk_relations', 'hk_review_tasks', 'hk_event_chain', 'hk_repository_migrations'] as $table) {
             $this->pdo->exec(
                 'CREATE TRIGGER IF NOT EXISTS ' . $table . '_no_update
                  BEFORE UPDATE ON ' . $table . '
@@ -130,6 +146,8 @@ final class HistoricalKnowledgeRepository
                  BEGIN SELECT RAISE(ABORT, \'append_only_table_delete_forbidden\'); END'
             );
         }
+
+        $this->initializeEventChainIfNeeded();
     }
 
     /**
@@ -408,6 +426,40 @@ final class HistoricalKnowledgeRepository
                 }
             }
 
+            $eventPayload = $this->eventPayload($sequence);
+            $payloadHash = hash('sha256', self::encodeCanonical($eventPayload));
+            $previousEventHash = $this->latestEventHash();
+            $chainFormat = 'sha256-chain-v1';
+            $eventEnvelope = $this->eventHashEnvelope(
+                $sequence,
+                $eventId,
+                'GRAPH_APPENDED',
+                $createdAt,
+                $actor,
+                $reason,
+                count($records),
+                count($relations),
+                $graphHash,
+                $validation['status'],
+                self::encodeCanonical($validation['warnings']),
+                $payloadHash,
+                $previousEventHash,
+                $chainFormat
+            );
+            $eventHash = hash('sha256', self::encodeCanonical($eventEnvelope));
+            $chainInsert = $this->pdo->prepare(
+                'INSERT INTO hk_event_chain
+                (event_sequence,chain_format,previous_event_hash,payload_hash,event_hash)
+                VALUES (:event_sequence,:chain_format,:previous_event_hash,:payload_hash,:event_hash)'
+            );
+            $chainInsert->execute([
+                ':event_sequence' => $sequence,
+                ':chain_format' => $chainFormat,
+                ':previous_event_hash' => $previousEventHash,
+                ':payload_hash' => $payloadHash,
+                ':event_hash' => $eventHash,
+            ]);
+
             $this->pdo->commit();
         } catch (\Throwable $error) {
             if ($this->pdo->inTransaction()) {
@@ -421,6 +473,8 @@ final class HistoricalKnowledgeRepository
             'event_id' => $eventId,
             'sequence' => $sequence,
             'graph_hash' => $graphHash,
+            'event_hash' => $eventHash,
+            'payload_hash' => $payloadHash,
             'validator' => $validation,
             'review_tasks_created' => $reviewTasksCreated,
         ];
@@ -702,6 +756,163 @@ final class HistoricalKnowledgeRepository
         return [
             'records' => array_values($recordMap),
             'relations' => array_values($relationMap),
+        ];
+    }
+
+    /**
+     * Seal pre-chain events once during the explicit schema migration.
+     * This establishes a verifiable baseline from the data present at
+     * migration time; it cannot prove that legacy data was never altered.
+     */
+    private function initializeEventChainIfNeeded(): void
+    {
+        $migration = $this->pdo->prepare(
+            'SELECT migration_id FROM hk_repository_migrations WHERE migration_id = :migration_id'
+        );
+        $migration->execute([':migration_id' => 'event_chain_v1']);
+        if ($migration->fetch() !== false) {
+            return;
+        }
+
+        $existingChainRows = (int) $this->pdo->query('SELECT COUNT(*) FROM hk_event_chain')->fetchColumn();
+        if ($existingChainRows !== 0) {
+            throw new RuntimeException('Event chain exists without its migration marker; automatic resealing is forbidden');
+        }
+        if ($this->pdo->inTransaction()) {
+            throw new RuntimeException('Cannot initialize event chain inside an external transaction');
+        }
+
+        $this->pdo->beginTransaction();
+        try {
+            $previousHash = self::genesisEventHash();
+            $events = $this->pdo->query('SELECT * FROM hk_events ORDER BY sequence')->fetchAll();
+            foreach ($events as $event) {
+                $sequence = (int) $event['sequence'];
+                $payloadHash = hash('sha256', self::encodeCanonical($this->eventPayload($sequence)));
+                $chainFormat = 'sha256-chain-v1';
+                $envelope = $this->eventHashEnvelope(
+                    $sequence,
+                    $event['event_id'],
+                    $event['event_type'],
+                    $event['created_at'],
+                    $event['created_by'],
+                    $event['reason'],
+                    (int) $event['record_count'],
+                    (int) $event['relation_count'],
+                    $event['graph_hash'],
+                    $event['validator_status'],
+                    $event['warnings_json'],
+                    $payloadHash,
+                    $previousHash,
+                    $chainFormat
+                );
+                $eventHash = hash('sha256', self::encodeCanonical($envelope));
+                $insert = $this->pdo->prepare(
+                    'INSERT INTO hk_event_chain
+                    (event_sequence,chain_format,previous_event_hash,payload_hash,event_hash)
+                    VALUES (:event_sequence,:chain_format,:previous_event_hash,:payload_hash,:event_hash)'
+                );
+                $insert->execute([
+                    ':event_sequence' => $sequence,
+                    ':chain_format' => $chainFormat,
+                    ':previous_event_hash' => $previousHash,
+                    ':payload_hash' => $payloadHash,
+                    ':event_hash' => $eventHash,
+                ]);
+                $previousHash = $eventHash;
+            }
+
+            $migrationInsert = $this->pdo->prepare(
+                'INSERT INTO hk_repository_migrations
+                (migration_id,created_at,event_count,chain_head_hash)
+                VALUES (:migration_id,:created_at,:event_count,:chain_head_hash)'
+            );
+            $migrationInsert->execute([
+                ':migration_id' => 'event_chain_v1',
+                ':created_at' => gmdate('Y-m-d\\TH:i:s\\Z'),
+                ':event_count' => count($events),
+                ':chain_head_hash' => $previousHash,
+            ]);
+            $this->pdo->commit();
+        } catch (\\Throwable $error) {
+            if ($this->pdo->inTransaction()) {
+                $this->pdo->rollBack();
+            }
+            throw $error;
+        }
+    }
+
+    /** @return array{records:array<int,mixed>,relations:array<int,mixed>} */
+    private function eventPayload(int $sequence): array
+    {
+        $records = $this->pdo->prepare(
+            'SELECT record_json FROM hk_records WHERE event_sequence = :sequence ORDER BY record_id'
+        );
+        $records->execute([':sequence' => $sequence]);
+        $recordValues = [];
+        foreach ($records->fetchAll() as $row) {
+            $recordValues[] = self::decodeJson($row['record_json']);
+        }
+
+        $relations = $this->pdo->prepare(
+            'SELECT relation_json FROM hk_relations WHERE event_sequence = :sequence ORDER BY relation_id'
+        );
+        $relations->execute([':sequence' => $sequence]);
+        $relationValues = [];
+        foreach ($relations->fetchAll() as $row) {
+            $relationValues[] = self::decodeJson($row['relation_json']);
+        }
+
+        return ['records' => $recordValues, 'relations' => $relationValues];
+    }
+
+    private function latestEventHash(): string
+    {
+        $hash = $this->pdo->query(
+            'SELECT event_hash FROM hk_event_chain ORDER BY event_sequence DESC LIMIT 1'
+        )->fetchColumn();
+        return is_string($hash) ? $hash : self::genesisEventHash();
+    }
+
+    private static function genesisEventHash(): string
+    {
+        return hash('sha256', 'IThink::HistoricalKnowledgeRepository::event-chain::genesis::v1');
+    }
+
+    /**
+     * @return array<string,mixed>
+     */
+    private function eventHashEnvelope(
+        int $sequence,
+        string $eventId,
+        string $eventType,
+        string $createdAt,
+        string $createdBy,
+        string $reason,
+        int $recordCount,
+        int $relationCount,
+        string $graphHash,
+        string $validatorStatus,
+        string $warningsJson,
+        string $payloadHash,
+        string $previousEventHash,
+        string $chainFormat
+    ): array {
+        return [
+            'sequence' => $sequence,
+            'event_id' => $eventId,
+            'event_type' => $eventType,
+            'created_at' => $createdAt,
+            'created_by' => $createdBy,
+            'reason' => $reason,
+            'record_count' => $recordCount,
+            'relation_count' => $relationCount,
+            'graph_hash' => $graphHash,
+            'validator_status' => $validatorStatus,
+            'warnings_json' => $warningsJson,
+            'payload_hash' => $payloadHash,
+            'previous_event_hash' => $previousEventHash,
+            'chain_format' => $chainFormat,
         ];
     }
 
