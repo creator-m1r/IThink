@@ -548,8 +548,8 @@ Revisions require an expected current version; stale writes are rejected. Eviden
 Migration `008_knowledge_dependency_impact.sql` installs a typed cross-registry dependency graph. Each edge explicitly points from a prerequisite/source to a dependent object. Endpoints can identify exact versions of hypotheses, conclusions, algorithms, skills, decisions or external entities; the analyzer never infers edges from text.
 
 ```php
-use IThink\\AgiPhp\\Memory\\MemoryDatabase;
-use IThink\\AgiPhp\\Memory\\KnowledgeDependencyRepository;
+use IThink\AgiPhp\Memory\MemoryDatabase;
+use IThink\AgiPhp\Memory\KnowledgeDependencyRepository;
 
 $pdo = MemoryDatabase::connectFromConfig();
 $database = new MemoryDatabase($pdo);
