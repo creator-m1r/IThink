@@ -91,6 +91,10 @@ php bin/ithink.php tick --goal "Распределить запас между �
 php bin/ithink.php tick --goal "Назначить работы доступным станкам" \\
   --operations-research '{"operation":"assignment","agents":["CNC-1","CNC-2"],"tasks":["Part-A","Part-B","Part-C"],"costs":[[4,1,3],[2,0,5]]}'
 
+# Run a small resource-constrained project schedule (RCPSP)
+php bin/ithink.php tick --goal "Составить расписание работ при ограничении мощности станка" \
+  --operations-research '{"operation":"rcpsp","tasks":{"Cut":{"duration":3,"resources":{"CNC":1}},"Mill":{"duration":2,"predecessors":["Cut"],"resources":{"CNC":1}}},"resource_capacities":{"CNC":1},"max_search_nodes":100000}'
+
 # Run demo (3-tick sequence)
 php bin/ithink.php demo
 
@@ -102,7 +106,7 @@ php bin/ithink.php help
 php bin/ithink.php slice
 php bin/ithink.php slice --output text
 
-# Full test suite (294 check() assertions; 295 textual check( occurrences including the function definition). The suite has not yet been executed locally. The last observed 173-check GitHub Actions result predates EXP-82; CL prohibits further Actions runs without owner approval.
+# Full test suite (295 check() assertions; 296 textual check( occurrences including the function definition). The suite has not yet been executed locally. The last observed 173-check GitHub Actions result predates EXP-82; CL prohibits further Actions runs without owner approval.
 php tests/run.php
 ```
 
@@ -123,7 +127,7 @@ AGI_php/
 │   ├── Router.php         # ProcessorId registry + Router R1–R5 + ActionSelector Go/NoGo/RPE/explore-exploit
 │   ├── ProcessorExecution.php # explicit ProcessorHandler contract, ProcessorRegistry allow-list and ProcessorDispatcher (NOT_REGISTERED/COMPLETED/FAILED)
 │   ├── InterpretHandler.php # first built-in Interpret stage-3 handler; conservative structured annotations and unresolved-field reporting
-│   ├── OperationsResearch.php # deterministic civilian transportation min-cost flow, M/M/1 queue, classical EOQ, rectangular assignment via Hungarian algorithm, critical-path method (CPM) and bounded exact RCPSP; tests include a separate exhaustive 2×2 transportation oracle over 36 deterministic models and CPM cases, 24 independent exhaustive 3×4 assignment-oracle fixtures and a small independent time-indexed RCPSP oracle (not yet executed on this HEAD)
+│   ├── OperationsResearch.php # deterministic civilian transportation min-cost flow, M/M/1 queue, classical EOQ, rectangular assignment via Hungarian algorithm, critical-path method (CPM) and bounded exact RCPSP; tests include a separate exhaustive 2×2 transportation oracle over 36 deterministic models and CPM cases, 24 independent exhaustive 3×4 assignment-oracle fixtures, a small independent time-indexed RCPSP oracle and interval-release regressions (not yet executed on this HEAD)
 │   ├── OperationsResearchHandler.php # explicit Engine adapter; result is not a decision, memory write or authorized action
 │   ├── ConfidenceAssessor.php # 63 Phase A–E (qualitative, no fake probability)
 │   ├── ConflictAnalyzer.php # 103 Phases A–G (MCS, source localization, explanations)
