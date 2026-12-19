@@ -251,7 +251,7 @@ AL-242 отвечает на более узкий вычислительный 
 ### 7.3. Контракт Engine
 
 1. Маршрут OperationsResearch выбирается только при явно переданном структурированном поле operationsResearch.
-2. Router отдаёт приоритет Meta при overloaded=true и Conflict при conflictOpen=true. Однако текущий Engine всё ещё выставляет overloaded=false как placeholder; автоматическое обнаружение перегрузки в Engine не подключено и не считается действующей защитой. Это отдельный integration gap для EXP-83.
+2. Router отдаёт приоритет Meta при overloaded=true и Conflict при conflictOpen=true. Engine принимает явный upstream-сигнал overloaded=true/false; если поле отсутствует, в routing state записывается UNKNOWN. Автоматическое измерение перегрузки и происхождение сигнала ещё не реализованы: отсутствие сигнала нельзя трактовать как доказательство нормальной нагрузки.
 3. Handler получает только структурированный запрос, а не произвольную цель для автоматического угадывания модели.
 4. Результат хранится в processor_execution и возвращается как кандидат вычисления.
 5. decision_status = NOT_A_DECISION.
