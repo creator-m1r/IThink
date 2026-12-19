@@ -294,3 +294,17 @@ IThink строится как система явных, исполнимых �
 - Unknown headings and unreviewed spans must be reported, not silently discarded or guessed.
 - No automatic promotion into `memory_algorithms`, `memory_skills`, active knowledge or execution. Human review and explicit promotion contracts are required.
 - GitHub Actions (CL) must not be invoked without explicit owner approval. EXP-95 remains NOT_STARTED until local manual validation.
+
+
+## 21. SQL-backed Algorithm Operation Graph
+
+- The operation graph is a source-grounded representation candidate, not an executable program. Graph status must remain `CANDIDATE`; `execution_authorized` must remain false.
+- Node types, edge types, variable types, required control outputs and edge domains belong in SQL registries. Do not extend the PHP implementation with domain-specific enum lists, permanent knowledge arrays or switch/case branches.
+- Every node, edge and variable declaration must reference an exact accepted extraction and an exact byte range in the immutable source document. The stored excerpt must byte-match the original document.
+- The latest extraction review decision must be rechecked inside the graph write transaction. A later rejection, deferral or revision decision blocks persistence.
+- Graph headers, nodes, edges, variables and registry rows are append-only. A changed interpretation creates a new graph snapshot/revision; do not mutate a previous graph.
+- Keep CONTROL, EXCEPTION, DATA and STATE edge domains distinct. Data/state dependencies must not be treated as control-flow reachability.
+- Structural validation is limited to declared entry/terminal nodes, edge references, required control alternatives and reachability. It does not prove semantic correctness, variable typing, branch exhaustiveness, termination, scientific validity, safety or execution readiness.
+- Preserve unresolved node kinds and variable types as `unknown`; do not infer missing semantics from names or surrounding context.
+- No automatic prose-to-operation decomposition, promotion to `memory_algorithms`/ `memory_skills`, graph execution or self-modification is permitted in this layer.
+- GitHub Actions (CL) must not be invoked without explicit owner approval. EXP-96 remains NOT_STARTED until local manual validation.
