@@ -29,7 +29,7 @@ The existing generic `memory_records` and `memory_record_versions` remain availa
 
 A new hypothesis begins at version 1. Revision requires the caller's expected current version. If the stored head differs, the repository rejects the stale write; it never silently overwrites another revision. A successful revision inserts a new immutable version and advances the current pointer in one SQLite transaction.
 
-Every version stores the entire supplied hypothesis payload, not a patch. Earlier versions remain queryable. Lifecycle status changes are explicit and audited. `FALSIFIED`, `SUPERSEDED` and `ARCHIVED` are labels supplied by an authorized caller; the repository does not infer or assign them from evidence counts.
+Every version stores the entire supplied hypothesis payload, not a patch. Earlier versions remain queryable. Restoring an earlier state appends a new version containing that historical content; it never moves the current pointer backwards or erases intervening versions. Lifecycle status changes are explicit and audited. `FALSIFIED`, `SUPERSEDED` and `ARCHIVED` are labels supplied by an authorized caller; the repository does not infer or assign them from evidence counts.
 
 Evidence records, links, matrix snapshots, matrix cells and audit events are append-only. SQL triggers reject UPDATE/DELETE on immutable tables. The current head is intentionally mutable; its pointer is updated only inside the revision transaction. Database-file administrators remain outside trigger-level protection.
 
@@ -59,6 +59,7 @@ A matrix snapshot is immutable and identified by the analyzer's deterministic `m
 - `linkEvidence(linkId, hypothesisId, version, evidenceId, relation, diagnosticity, rationale, coderId, actor)`
 - `storeMatrixSnapshot(matrixId, analyzerReport, actor)`
 - `getHypothesis(id, version=null)`, `getHypothesisHistory(id)`, `listHypotheses(status=null, limit=500)`
+- `restoreHypothesisVersion(id, sourceVersion, expectedCurrentVersion, reason, actor)` — appends a new version copied from an earlier snapshot; it never rewinds or deletes history.
 - `getEvidence(id)`, `getEvidenceLinks(hypothesisId, version=null)`, `getMatrixSnapshot(matrixId, matrixVersion)`
 
 All writes use prepared statements. Hypothesis revision, evidence linking and matrix persistence use explicit transactions. Knowledge payloads are SQL data; PHP stores only schema, operations and invariants.
