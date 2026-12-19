@@ -417,6 +417,10 @@ $orInvalidCapacityRejected = false;
 try { $orSolver->solveTransportation(['P' => -1], ['D' => 1], []); } catch (\InvalidArgumentException) { $orInvalidCapacityRejected = true; }
 check('OR rejects negative supply capacity', $orInvalidCapacityRejected);
 
+$orOverflowRejected = false;
+try { $orSolver->solveTransportation(['P' => 1], ['D' => 1], [['from' => 'P', 'to' => 'D', 'unit_cost' => PHP_INT_MAX]]); } catch (\\OverflowException) { $orOverflowRejected = true; }
+check('OR rejects path cost colliding with integer infinity sentinel', $orOverflowRejected);
+
 $orQueue = $orSolver->mm1Queue(2.0, 3.0);
 check('OR M/M/1 stable queue computes metrics and Little law checks', $orQueue['status'] === 'STABLE_WITHIN_MM1_ASSUMPTIONS' && abs($orQueue['L'] - 2.0) < 1.0e-10 && abs($orQueue['W'] - 1.0) < 1.0e-10 && $orQueue['little_law_check']['L_equals_lambda_W'] && $orQueue['little_law_check']['Lq_equals_lambda_Wq'], json_encode($orQueue));
 
