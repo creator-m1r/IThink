@@ -78,7 +78,7 @@ final class AlgorithmPassportStructurer
         $fieldOccurrences = [];
         $unreviewed = [];
         $unmapped = [];
-        $acceptedExtractionIds = [];
+        $reviewStateFingerprint = [];
         foreach ($sections as $section) {
             if ($section['extraction_kind'] !== 'algorithm_section_candidate') {
                 continue;
@@ -86,13 +86,14 @@ final class AlgorithmPassportStructurer
             $reviews = $this->repository->listDocumentExtractionReviews((string) $section['extraction_id']);
             if ($reviews === []) {
                 $unreviewed[] = $section['extraction_id'];
+                $reviewStateFingerprint[] = (string) $section['extraction_id'] . "\0UNREVIEWED";
                 continue;
             }
             $latestReview = $reviews[count($reviews) - 1];
+            $reviewStateFingerprint[] = (string) $section['extraction_id'] . "\0" . (string) $latestReview['decision'];
             if ($latestReview['decision'] !== 'ACCEPTED_FOR_STRUCTURING') {
                 continue;
             }
-            $acceptedExtractionIds[] = (string) $section['extraction_id'];
 
             $heading = (string) ($section['payload']['heading'] ?? '');
             $normalized = self::normalizeHeading($heading);
@@ -161,7 +162,7 @@ final class AlgorithmPassportStructurer
             ];
         }
 
-        $sourceExtractionIds = array_values(array_unique($acceptedExtractionIds));
+        $sourceExtractionIds = array_values(array_unique($reviewStateFingerprint));
         sort($sourceExtractionIds, SORT_STRING);
         $candidateId = 'sc-' . substr(hash('sha256', implode("\0", [
             $documentId, (string) $documentVersion, $profileKey, $profileVersion, ...$sourceExtractionIds,
