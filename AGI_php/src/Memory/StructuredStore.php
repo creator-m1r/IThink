@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace IThink\\AgiPhp\\Memory;
+namespace IThink\AgiPhp\Memory;
 
 /**
  * Structured semantic memory adapter. SQL mode is append-versioned; a rule
