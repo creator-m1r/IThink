@@ -200,6 +200,7 @@ final class Engine
             'stepClosed' => $stepClosed,
             'hasOpenQuestion' => $hasOpenQuestion,
             'overloaded' => $overloaded,
+            'operationsResearchRequested' => isset($input['operationsResearch']) && is_array($input['operationsResearch']),
         ];
 
         $route = $this->router->selectProcessor($state);
@@ -262,6 +263,7 @@ final class Engine
                 'goal' => $tc->goal,
                 'lemmas' => $lemmas,
                 'term_definitions' => $input['termDefinitions'] ?? [],
+                'operations_research' => $input['operationsResearch'] ?? null,
                 'workspace_active' => $activeIds,
                 'workspace_deferred' => $deferredIds,
                 'routing_state' => $state,
