@@ -104,6 +104,11 @@ final class HistoricalKnowledgeRepository
             )',
             'CREATE INDEX IF NOT EXISTS hk_event_chain_hash
                 ON hk_event_chain(event_hash)',
+            'CREATE TABLE IF NOT EXISTS hk_schema_migrations (
+                migration_id TEXT PRIMARY KEY,
+                applied_at TEXT NOT NULL,
+                details_json TEXT NOT NULL
+            )',
             'CREATE TABLE IF NOT EXISTS hk_repository_migrations (
                 migration_id TEXT PRIMARY KEY,
                 created_at TEXT NOT NULL,
@@ -129,12 +134,14 @@ final class HistoricalKnowledgeRepository
             $this->pdo->exec($sql);
         }
 
+        $this->migrateCanonicalEnvelopeColumns();
+
         $foreignKeysEnabled = (int) $this->pdo->query('PRAGMA foreign_keys')->fetchColumn();
         if ($foreignKeysEnabled !== 1) {
             throw new RuntimeException('SQLite foreign key enforcement could not be enabled');
         }
 
-        foreach (['hk_events', 'hk_records', 'hk_relations', 'hk_review_tasks', 'hk_event_chain', 'hk_repository_migrations'] as $table) {
+        foreach (['hk_events', 'hk_records', 'hk_relations', 'hk_review_tasks', 'hk_event_chain', 'hk_repository_migrations', 'hk_schema_migrations'] as $table) {
             $this->pdo->exec(
                 'CREATE TRIGGER IF NOT EXISTS ' . $table . '_no_update
                  BEFORE UPDATE ON ' . $table . '
@@ -909,6 +916,134 @@ final class HistoricalKnowledgeRepository
             'records' => array_values($recordMap),
             'relations' => array_values($relationMap),
         ];
+    }
+
+    /**
+     * Upgrade databases created before canonical record/relation envelopes
+     * were persisted. Legacy envelopes are reconstructed only when their
+     * historical content hashes match exactly; otherwise migration stops.
+     */
+    private function migrateCanonicalEnvelopeColumns(): void
+    {
+        $migration = $this->pdo->prepare(
+            'SELECT migration_id FROM hk_schema_migrations WHERE migration_id = :migration_id'
+        );
+        $migration->execute([':migration_id' => 'canonical_envelopes_v1']);
+        if ($migration->fetch() !== false) {
+            return;
+        }
+        if ($this->pdo->inTransaction()) {
+            throw new RuntimeException('Cannot migrate canonical envelopes inside an external transaction');
+        }
+
+        $recordColumnNames = array_column(
+            $this->pdo->query('PRAGMA table_info(hk_records)')->fetchAll(),
+            'name'
+        );
+        $relationColumnNames = array_column(
+            $this->pdo->query('PRAGMA table_info(hk_relations)')->fetchAll(),
+            'name'
+        );
+        $recordNeedsColumn = !in_array('record_json', $recordColumnNames, true);
+        $relationNeedsColumn = !in_array('relation_json', $relationColumnNames, true);
+
+        $this->pdo->beginTransaction();
+        try {
+            // Existing installations may already have the append-only UPDATE
+            // triggers. They are temporarily removed only for this one-time
+            // schema enrichment; all rows are hash-checked before migration.
+            $this->pdo->exec('DROP TRIGGER IF EXISTS hk_records_no_update');
+            $this->pdo->exec('DROP TRIGGER IF EXISTS hk_relations_no_update');
+            $this->pdo->exec('DROP TRIGGER IF EXISTS hk_schema_migrations_no_update');
+
+            if ($recordNeedsColumn) {
+                $this->pdo->exec('ALTER TABLE hk_records ADD COLUMN record_json TEXT');
+            }
+            if ($relationNeedsColumn) {
+                $this->pdo->exec('ALTER TABLE hk_relations ADD COLUMN relation_json TEXT');
+            }
+
+            $recordsMigrated = 0;
+            foreach ($this->pdo->query('SELECT * FROM hk_records ORDER BY event_sequence, record_id')->fetchAll() as $row) {
+                if (!isset($row['record_json']) || $row['record_json'] === null || $row['record_json'] === '') {
+                    $legacyRecord = [
+                        'record_id' => $row['record_id'],
+                        'entity_type' => $row['entity_type'],
+                        'schema_version' => $row['schema_version'],
+                        'created_at' => $row['created_at'],
+                        'created_by' => $row['created_by'],
+                        'payload' => self::decodeJson($row['payload_json']),
+                    ];
+                    $legacyHash = hash('sha256', self::encodeCanonical($legacyRecord));
+                    if (!hash_equals((string) $row['content_hash'], $legacyHash)) {
+                        throw new RuntimeException('Cannot migrate record with unverifiable legacy hash: ' . $row['record_id']);
+                    }
+                    $update = $this->pdo->prepare('UPDATE hk_records SET record_json = :record_json WHERE record_id = :record_id');
+                    $update->execute([
+                        ':record_json' => self::encodeCanonical($legacyRecord),
+                        ':record_id' => $row['record_id'],
+                    ]);
+                    $recordsMigrated++;
+                } else {
+                    $existingRecord = self::decodeJson($row['record_json']);
+                    $existingHash = hash('sha256', self::encodeCanonical($existingRecord));
+                    if (!hash_equals((string) $row['content_hash'], $existingHash)) {
+                        throw new RuntimeException('Existing record envelope hash is invalid: ' . $row['record_id']);
+                    }
+                }
+            }
+
+            $relationsMigrated = 0;
+            foreach ($this->pdo->query('SELECT * FROM hk_relations ORDER BY event_sequence, relation_id')->fetchAll() as $row) {
+                if (!isset($row['relation_json']) || $row['relation_json'] === null || $row['relation_json'] === '') {
+                    $legacyRelation = [
+                        'relation_id' => $row['relation_id'],
+                        'from_record_id' => $row['from_record_id'],
+                        'relation_type' => $row['relation_type'],
+                        'to_record_id' => $row['to_record_id'],
+                        'created_at' => $row['created_at'],
+                        'created_by' => $row['created_by'],
+                        'evidence_refs' => self::decodeJson($row['evidence_refs_json']),
+                    ];
+                    $legacyHash = hash('sha256', self::encodeCanonical($legacyRelation));
+                    if (!hash_equals((string) $row['content_hash'], $legacyHash)) {
+                        throw new RuntimeException('Cannot migrate relation with unverifiable legacy hash: ' . $row['relation_id']);
+                    }
+                    $update = $this->pdo->prepare('UPDATE hk_relations SET relation_json = :relation_json WHERE relation_id = :relation_id');
+                    $update->execute([
+                        ':relation_json' => self::encodeCanonical($legacyRelation),
+                        ':relation_id' => $row['relation_id'],
+                    ]);
+                    $relationsMigrated++;
+                } else {
+                    $existingRelation = self::decodeJson($row['relation_json']);
+                    $existingHash = hash('sha256', self::encodeCanonical($existingRelation));
+                    if (!hash_equals((string) $row['content_hash'], $existingHash)) {
+                        throw new RuntimeException('Existing relation envelope hash is invalid: ' . $row['relation_id']);
+                    }
+                }
+            }
+
+            $insert = $this->pdo->prepare(
+                'INSERT INTO hk_schema_migrations (migration_id,applied_at,details_json)
+                 VALUES (:migration_id,:applied_at,:details_json)'
+            );
+            $insert->execute([
+                ':migration_id' => 'canonical_envelopes_v1',
+                ':applied_at' => gmdate('Y-m-d\\TH:i:s\\Z'),
+                ':details_json' => self::encodeCanonical([
+                    'records_migrated' => $recordsMigrated,
+                    'relations_migrated' => $relationsMigrated,
+                    'legacy_hashes_verified' => true,
+                ]),
+            ]);
+            $this->pdo->commit();
+        } catch (\\Throwable $error) {
+            if ($this->pdo->inTransaction()) {
+                $this->pdo->rollBack();
+            }
+            throw $error;
+        }
     }
 
     /**
