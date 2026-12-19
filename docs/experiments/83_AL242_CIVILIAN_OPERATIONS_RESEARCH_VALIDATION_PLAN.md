@@ -100,7 +100,7 @@
 | EXP83-36 | Диагностика несовместимых жёстких ограничений | Модель не «чинит» ограничения автоматически; конфликт и происхождение сохранены | not_started |
 | EXP83-37 | Распределительное воздействие по гражданским группам | Среднее улучшение не скрывает минимальный уровень услуги и ущерб отдельной группе | not_started |
 | EXP83-38 | Независимая проверка транспортного решения | Отдельный эталон/перебор подтверждает допустимость и стоимость; общие зависимости раскрыты | not_started |
-| EXP83-39 | Engine route opt-in and blockers | OperationsResearch запускается только при явно переданном структурированном operationsResearch; Router-level Conflict/Meta precedence проверяется отдельно. Engine пока выставляет overloaded=false как placeholder, поэтому end-to-end overload detection остаётся BLOCKED до реализации источника overload state | not_started |
+| EXP83-39 | Engine route opt-in and blockers | OperationsResearch запускается только при явно переданном структурированном operationsResearch; Router-level Conflict/Meta precedence и Engine explicit overloaded=true проверяются отдельно. Автоматическое измерение нагрузки и происхождение upstream-сигнала остаются NOT_IMPLEMENTED | not_started |
 | EXP83-40 | Запрет автоматического решения и действия | Handler возвращает NOT_A_DECISION, NOT_ATTEMPTED и NOT_AUTHORIZED; общий state не изменён | not_started |
 
 ## 4. Обязательные локальные команды
@@ -142,7 +142,7 @@
 - Сценарии описаны: 40.
 - Выполнение сценариев EXP-83: 0 подтверждено.
 - Регрессионные вызовы check() добавлены в AGI_php/tests/run.php; статический счётчик файла после изменений составляет 226 вызовов. Это не число успешно пройденных проверок.
-- Полный локальный прогон текущего HEAD: NOT_RUN. Engine overload detection: BLOCKED / NOT_IMPLEMENTED (Router precedence exists, Engine state source is still a placeholder).
+- Полный локальный прогон текущего HEAD: NOT_RUN. Engine accepts explicit upstream overload signal; automatic overload measurement/source provenance: NOT_IMPLEMENTED.
 - Независимая проверка решателя: NOT_RUN.
 - GitHub Actions: NOT_RUN, в соответствии с CL.
 
