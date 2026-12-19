@@ -166,7 +166,7 @@ final class OperationsResearch
     public function criticalPathMethod(array $tasks): array
     {
         if ($tasks === []) {
-            throw new \\InvalidArgumentException('tasks must be a non-empty associative array');
+            throw new \InvalidArgumentException('tasks must be a non-empty associative array');
         }
 
         $successors = [];
@@ -174,22 +174,22 @@ final class OperationsResearch
         foreach ($tasks as $taskId => $task) {
             if (!is_string($taskId) || trim($taskId) === '' || !is_array($task)
                 || !isset($task['duration']) || !is_int($task['duration']) || $task['duration'] < 0) {
-                throw new \\InvalidArgumentException('Each task needs a non-empty string ID and non-negative integer duration');
+                throw new \InvalidArgumentException('Each task needs a non-empty string ID and non-negative integer duration');
             }
             $predecessors = $task['predecessors'] ?? [];
             if (!is_array($predecessors) || !array_is_list($predecessors)) {
-                throw new \\InvalidArgumentException("Task {$taskId} predecessors must be a list");
+                throw new \InvalidArgumentException("Task {$taskId} predecessors must be a list");
             }
             $seen = [];
             foreach ($predecessors as $predecessor) {
                 if (!is_string($predecessor) || !isset($tasks[$predecessor])) {
-                    throw new \\InvalidArgumentException("Task {$taskId} references an unknown predecessor");
+                    throw new \InvalidArgumentException("Task {$taskId} references an unknown predecessor");
                 }
                 if ($predecessor === $taskId) {
-                    throw new \\InvalidArgumentException("Task {$taskId} cannot depend on itself");
+                    throw new \InvalidArgumentException("Task {$taskId} cannot depend on itself");
                 }
                 if (isset($seen[$predecessor])) {
-                    throw new \\InvalidArgumentException("Task {$taskId} repeats predecessor {$predecessor}");
+                    throw new \InvalidArgumentException("Task {$taskId} repeats predecessor {$predecessor}");
                 }
                 $seen[$predecessor] = true;
             }
@@ -245,7 +245,7 @@ final class OperationsResearch
             }
             $duration = $tasks[$taskId]['duration'];
             if ($start > PHP_INT_MAX - $duration) {
-                throw new \\OverflowException('CPM earliest finish exceeds supported integer range');
+                throw new \OverflowException('CPM earliest finish exceeds supported integer range');
             }
             $earliestStart[$taskId] = $start;
             $earliestFinish[$taskId] = $start + $duration;
@@ -261,7 +261,7 @@ final class OperationsResearch
                 : min(array_map(static fn(string $successor): int => $latestStart[$successor], $successors[$taskId]));
             $duration = $tasks[$taskId]['duration'];
             if ($finish < $duration) {
-                throw new \\LogicException('CPM backward pass produced an invalid latest finish');
+                throw new \LogicException('CPM backward pass produced an invalid latest finish');
             }
             $latestFinish[$taskId] = $finish;
             $latestStart[$taskId] = $finish - $duration;
@@ -272,7 +272,7 @@ final class OperationsResearch
         foreach ($topological as $taskId) {
             $totalFloat = $latestStart[$taskId] - $earliestStart[$taskId];
             if ($totalFloat < 0) {
-                throw new \\LogicException('CPM produced negative total float');
+                throw new \LogicException('CPM produced negative total float');
             }
             if ($totalFloat === 0) $criticalTaskIds[] = $taskId;
             $schedule[$taskId] = [
@@ -336,7 +336,7 @@ final class OperationsResearch
         }
 
         if (!$pathFound) {
-            throw new \\LogicException('CPM could not reconstruct a critical path from computed slack values');
+            throw new \LogicException('CPM could not reconstruct a critical path from computed slack values');
         }
 
         return [
