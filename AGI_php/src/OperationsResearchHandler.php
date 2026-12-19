@@ -43,6 +43,11 @@ final class OperationsResearchHandler implements ProcessorHandler
                 $request['tasks'] ?? [],
                 $request['costs'] ?? [],
             ),
+            'rcpsp' => $solver->solveRcpsp(
+                $request['tasks'] ?? [],
+                $request['resource_capacities'] ?? [],
+                $request['max_search_nodes'] ?? 100000,
+            ),
             default => throw new \InvalidArgumentException('Unsupported civilian operations-research operation: ' . $operation),
         };
 
@@ -73,6 +78,13 @@ final class OperationsResearchHandler implements ProcessorHandler
                 $result['status'],
                 count($result['assignments']),
                 $result['total_cost'] === null ? 'unknown' : (string) $result['total_cost'],
+            ),
+            'rcpsp' => sprintf(
+                'RCPSP: %s; makespan %s; explored %d search nodes; optimality %s.',
+                $result['status'],
+                $result['makespan'] === null ? 'unknown' : (string) $result['makespan'],
+                $result['explored_nodes'],
+                $result['optimality'],
             ),
         };
 
