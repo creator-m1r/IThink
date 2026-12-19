@@ -37,10 +37,8 @@ final class MemoryBootstrap
                 throw new RuntimeException('Legacy rule at index ' . $index . ' is not an object');
             }
             $id = (string) ($rule['rule_id'] ?? ('legacy-rule-' . str_pad((string) ($index + 1), 5, '0', STR_PAD_LEFT)));
-            if ($memory->getRecord($id) !== null) {
-                continue;
-            }
-            $memory->storeRecord([
+            if ($memory->getRecord($id) === null) {
+                $memory->storeRecord([
                 'record_id' => $id,
                 'namespace' => 'legacy_import',
                 'record_type' => 'rule',
@@ -51,9 +49,10 @@ final class MemoryBootstrap
                 'created_at' => (string) ($rule['created'] ?? gmdate('Y-m-d\TH:i:s\Z')),
                 'created_by' => 'legacy-json-import',
                 'change_reason' => 'import_from_legacy_rules_json',
-            ]);
+                ]);
+                $importedRules++;
+            }
             $memory->linkSource($id, $rulesSourceId, 'legacy_seed');
-            $importedRules++;
         }
 
         $importedEpisodes = 0;
