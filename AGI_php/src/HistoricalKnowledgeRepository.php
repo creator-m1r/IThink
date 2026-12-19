@@ -118,12 +118,12 @@ final class HistoricalKnowledgeRepository
             $this->pdo->exec(
                 'CREATE TRIGGER IF NOT EXISTS ' . $table . '_no_update
                  BEFORE UPDATE ON ' . $table . '
-                 BEGIN SELECT RAISE(ABORT, "append_only_table_update_forbidden"); END'
+                 BEGIN SELECT RAISE(ABORT, 'append_only_table_update_forbidden'); END'
             );
             $this->pdo->exec(
                 'CREATE TRIGGER IF NOT EXISTS ' . $table . '_no_delete
                  BEFORE DELETE ON ' . $table . '
-                 BEGIN SELECT RAISE(ABORT, "append_only_table_delete_forbidden"); END'
+                 BEGIN SELECT RAISE(ABORT, 'append_only_table_delete_forbidden'); END'
             );
         }
     }
@@ -297,6 +297,11 @@ final class HistoricalKnowledgeRepository
                     if ($previous === null || $previous['logical_id'] !== $row['logical_id']) {
                         throw new InvalidArgumentException('supersedes_record_id must reference an existing version of the same logical record');
                     }
+                    $latestPrevious = $this->pdo->prepare('SELECT record_id FROM hk_records WHERE logical_id = :logical_id ORDER BY event_sequence DESC LIMIT 1');
+                    $latestPrevious->execute([':logical_id' => $row['logical_id']]);
+                    if (($latestPrevious->fetchColumn() ?: null) !== $supersedes) {
+                        throw new InvalidArgumentException('supersedes_record_id must reference the latest existing version');
+                    }
                     if ($previous['entity_type'] !== $record['entity_type']) {
                         throw new InvalidArgumentException('A record version cannot change entity_type');
                     }
@@ -335,6 +340,11 @@ final class HistoricalKnowledgeRepository
                     $previous = $this->fetchRelationMetadata($supersedes);
                     if ($previous === null || $previous['logical_relation_id'] !== $row['logical_relation_id']) {
                         throw new InvalidArgumentException('supersedes_relation_id must reference an existing version of the same logical relation');
+                    }
+                    $latestPrevious = $this->pdo->prepare('SELECT relation_id FROM hk_relations WHERE logical_relation_id = :logical_id ORDER BY event_sequence DESC LIMIT 1');
+                    $latestPrevious->execute([':logical_id' => $row['logical_relation_id']]);
+                    if (($latestPrevious->fetchColumn() ?: null) !== $supersedes) {
+                        throw new InvalidArgumentException('supersedes_relation_id must reference the latest existing version');
                     }
                 } else {
                     $existing = $this->pdo->prepare('SELECT relation_id FROM hk_relations WHERE logical_relation_id = :logical_id LIMIT 1');
@@ -517,8 +527,9 @@ final class HistoricalKnowledgeRepository
      */
     public function findSourceDependents(string $sourceRecordId): array
     {
-        if ($this->fetchRecordMetadata($sourceRecordId) === null) {
-            throw new InvalidArgumentException('Unknown source record: ' . $sourceRecordId);
+        $source = $this->fetchRecordMetadata($sourceRecordId);
+        if ($source === null || $source['entity_type'] !== 'HistoricalSource') {
+            throw new InvalidArgumentException('Unknown record or record is not a HistoricalSource: ' . $sourceRecordId);
         }
         return $this->findDependentsInternal($sourceRecordId);
     }
@@ -602,7 +613,13 @@ final class HistoricalKnowledgeRepository
     private function findDependentsInternal(string $sourceRecordId): array
     {
         $statement = $this->pdo->prepare(
-            'SELECT from_record_id,to_record_id FROM hk_relations ORDER BY event_sequence, relation_id'
+            'SELECT r.from_record_id,r.to_record_id FROM hk_relations r
+             WHERE NOT EXISTS (
+                 SELECT 1 FROM hk_relations newer
+                 WHERE newer.logical_relation_id = r.logical_relation_id
+                   AND newer.event_sequence > r.event_sequence
+             )
+             ORDER BY r.event_sequence, r.relation_id'
         );
         $statement->execute();
         $adjacency = [];
