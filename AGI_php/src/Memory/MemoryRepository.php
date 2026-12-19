@@ -646,6 +646,19 @@ final class MemoryRepository
         $completeness = self::encodeCanonical($candidate['completeness'] ?? []);
         $this->begin();
         try {
+            // Recheck the latest human decision inside the write transaction to
+            // prevent a review change between preflight validation and persistence.
+            $latestReview = $this->pdo->prepare(
+                'SELECT decision FROM memory_document_extraction_reviews
+                 WHERE extraction_id=:id ORDER BY rowid DESC LIMIT 1'
+            );
+            foreach ($fieldRows as $field) {
+                $latestReview->execute([':id' => $field['extraction_id']]);
+                if ($latestReview->fetchColumn() !== 'ACCEPTED_FOR_STRUCTURING') {
+                    throw new InvalidArgumentException('A source section review changed before candidate persistence');
+                }
+            }
+
             $existingCandidate = $this->pdo->prepare(
                 'SELECT candidate_id,candidate_revision,source_content_sha256,completeness_json
                  FROM memory_structured_candidates WHERE candidate_id=:id'
