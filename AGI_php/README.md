@@ -512,3 +512,32 @@ $report = (new CompetingHypothesisMatrixAnalyzer())->analyze($hypotheses, $evide
 ```
 
 Contract: `docs/architecture/13_COMPETING_HYPOTHESIS_EVIDENCE_MATRIX.md`. Manual validation: EXP-103, 41 scenarios, all NOT_STARTED. The analyzer is a pure bounded analysis component: persistence, immutable revision history and evidence review remain separate responsibilities. GitHub Actions (CL) must not be used without explicit owner approval.
+
+
+## Persistent hypothesis and evidence memory (ALG-LOGIC-004)
+
+The existing SQL memory bootstrap now installs migration `007_hypothesis_evidence_memory.sql`. The typed repository stores immutable hypothesis versions, evidence records, reviewer links, complete ACH matrix snapshots and append-only audit events in the same SQLite memory database.
+
+```php
+use IThink\\AgiPhp\\Memory\\MemoryDatabase;
+use IThink\\AgiPhp\\Memory\\HypothesisMemoryRepository;
+
+$pdo = MemoryDatabase::connectFromConfig();
+$database = new MemoryDatabase($pdo);
+$database->installSchema();
+
+$hypothesisMemory = new HypothesisMemoryRepository($pdo);
+$hypothesisMemory->registerHypothesis([
+    'hypothesis_id' => 'H-A',
+    'statement' => 'Mechanism A explains the measured change',
+    'formalization' => [],
+    'scope' => ['system' => 'test-rig-1'],
+    'assumptions' => ['sensor calibration is valid'],
+    'predictions' => ['signal rises under condition X'],
+    'falsifiers' => ['signal remains unchanged under condition X'],
+], 'reviewer-1', 'initial registration');
+
+$historicalVersionOne = $hypothesisMemory->getHypothesis('H-A', 1);
+```
+
+Revisions require an expected current version; stale writes are rejected. Evidence, evidence links and matrix snapshots are immutable. The repository does not establish truth, authenticate actors or automatically promote/falsify hypotheses. Contract: `docs/architecture/14_PERSISTENT_HYPOTHESIS_EVIDENCE_MEMORY.md`; manual validation: EXP-104, 42 scenarios, all NOT_STARTED. GitHub Actions (CL) must not be used without explicit owner approval.
