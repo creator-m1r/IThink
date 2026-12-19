@@ -1,0 +1,726 @@
+<?php
+declare(strict_types=1);
+
+namespace IThink\AgiPhp;
+
+use PDO;
+use PDOException;
+use RuntimeException;
+use InvalidArgumentException;
+use JsonException;
+
+/**
+ * Append-only SQLite repository for historical knowledge provenance graphs.
+ *
+ * This class is deliberately separate from Engine's per-tick working memory.
+ * It persists data only when explicitly constructed with a PDO SQLite
+ * connection and installSchema() has been called.
+ *
+ * It does not establish truth, source authenticity, safety, licensing, or
+ * deployment eligibility. A successful commit is a persistence result only.
+ */
+final class HistoricalKnowledgeRepository
+{
+    private PDO $pdo;
+
+    public function __construct(PDO $pdo)
+    {
+        if ($pdo->getAttribute(PDO::ATTR_DRIVER_NAME) !== 'sqlite') {
+            throw new InvalidArgumentException('HistoricalKnowledgeRepository requires a PDO SQLite connection');
+        }
+        $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+        $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
+        $pdo->setAttribute(PDO::ATTR_EMULATE_PREPARES, false);
+        $this->pdo = $pdo;
+    }
+
+    /**
+     * Create missing schema objects without replacing existing data.
+     * UPDATE and DELETE are rejected by database triggers for all historical
+     * tables. Database-file administrators remain outside this protection.
+     */
+    public function installSchema(): void
+    {
+        $statements = [
+            'PRAGMA foreign_keys = ON',
+            'CREATE TABLE IF NOT EXISTS hk_events (
+                sequence INTEGER PRIMARY KEY AUTOINCREMENT,
+                event_id TEXT NOT NULL UNIQUE,
+                event_type TEXT NOT NULL,
+                created_at TEXT NOT NULL,
+                created_by TEXT NOT NULL,
+                reason TEXT NOT NULL,
+                record_count INTEGER NOT NULL,
+                relation_count INTEGER NOT NULL,
+                graph_hash TEXT NOT NULL,
+                validator_status TEXT NOT NULL,
+                warnings_json TEXT NOT NULL
+            )',
+            'CREATE TABLE IF NOT EXISTS hk_records (
+                record_id TEXT PRIMARY KEY,
+                logical_id TEXT NOT NULL,
+                supersedes_record_id TEXT NULL,
+                entity_type TEXT NOT NULL,
+                schema_version TEXT NOT NULL,
+                created_at TEXT NOT NULL,
+                created_by TEXT NOT NULL,
+                payload_json TEXT NOT NULL,
+                content_hash TEXT NOT NULL,
+                event_sequence INTEGER NOT NULL,
+                FOREIGN KEY (supersedes_record_id) REFERENCES hk_records(record_id),
+                FOREIGN KEY (event_sequence) REFERENCES hk_events(sequence)
+            )',
+            'CREATE INDEX IF NOT EXISTS hk_records_logical_sequence
+                ON hk_records(logical_id, event_sequence DESC)',
+            'CREATE TABLE IF NOT EXISTS hk_relations (
+                relation_id TEXT PRIMARY KEY,
+                logical_relation_id TEXT NOT NULL,
+                supersedes_relation_id TEXT NULL,
+                from_record_id TEXT NOT NULL,
+                relation_type TEXT NOT NULL,
+                to_record_id TEXT NOT NULL,
+                created_at TEXT NOT NULL,
+                created_by TEXT NOT NULL,
+                evidence_refs_json TEXT NOT NULL,
+                content_hash TEXT NOT NULL,
+                event_sequence INTEGER NOT NULL,
+                FOREIGN KEY (supersedes_relation_id) REFERENCES hk_relations(relation_id),
+                FOREIGN KEY (from_record_id) REFERENCES hk_records(record_id),
+                FOREIGN KEY (to_record_id) REFERENCES hk_records(record_id),
+                FOREIGN KEY (event_sequence) REFERENCES hk_events(sequence)
+            )',
+            'CREATE INDEX IF NOT EXISTS hk_relations_from
+                ON hk_relations(from_record_id, event_sequence)',
+            'CREATE INDEX IF NOT EXISTS hk_relations_to
+                ON hk_relations(to_record_id, event_sequence)',
+            'CREATE INDEX IF NOT EXISTS hk_relations_logical_sequence
+                ON hk_relations(logical_relation_id, event_sequence DESC)',
+            'CREATE TABLE IF NOT EXISTS hk_review_tasks (
+                task_id TEXT PRIMARY KEY,
+                source_record_id TEXT NOT NULL,
+                affected_record_id TEXT NOT NULL,
+                dependency_path_json TEXT NOT NULL,
+                reason TEXT NOT NULL,
+                status TEXT NOT NULL,
+                created_at TEXT NOT NULL,
+                event_sequence INTEGER NOT NULL,
+                FOREIGN KEY (source_record_id) REFERENCES hk_records(record_id),
+                FOREIGN KEY (affected_record_id) REFERENCES hk_records(record_id),
+                FOREIGN KEY (event_sequence) REFERENCES hk_events(sequence)
+            )',
+        ];
+
+        foreach ($statements as $sql) {
+            $this->pdo->exec($sql);
+        }
+
+        foreach (['hk_events', 'hk_records', 'hk_relations', 'hk_review_tasks'] as $table) {
+            $this->pdo->exec(
+                'CREATE TRIGGER IF NOT EXISTS ' . $table . '_no_update
+                 BEFORE UPDATE ON ' . $table . '
+                 BEGIN SELECT RAISE(ABORT, "append_only_table_update_forbidden"); END'
+            );
+            $this->pdo->exec(
+                'CREATE TRIGGER IF NOT EXISTS ' . $table . '_no_delete
+                 BEFORE DELETE ON ' . $table . '
+                 BEGIN SELECT RAISE(ABORT, "append_only_table_delete_forbidden"); END'
+            );
+        }
+    }
+
+    /**
+     * Append a complete validated graph atomically.
+     *
+     * Each input record may additionally contain logical_id and
+     * supersedes_record_id. Each relation may additionally contain
+     * logical_relation_id and supersedes_relation_id.
+     *
+     * @param array<int,array<string,mixed>> $records
+     * @param array<int,array<string,mixed>> $relations
+     * @param array{created_by:string,reason:string,allow_open_lineage?:bool,event_id?:string,created_at?:string} $audit
+     * @return array{status:string,event_id:string,sequence:int,graph_hash:string,validator:array<string,mixed>,review_tasks_created:int}
+     */
+    public function appendGraph(array $records, array $relations, array $audit): array
+    {
+        $actor = $audit['created_by'] ?? null;
+        $reason = $audit['reason'] ?? null;
+        if (!is_string($actor) || trim($actor) === '') {
+            throw new InvalidArgumentException('audit.created_by must be a non-empty string');
+        }
+        if (!is_string($reason) || trim($reason) === '') {
+            throw new InvalidArgumentException('audit.reason must be a non-empty string');
+        }
+        if ($this->pdo->inTransaction()) {
+            throw new RuntimeException('Nested transactions are not supported by HistoricalKnowledgeRepository');
+        }
+
+        $validation = HistoricalKnowledgeLineageValidator::validateGraph($records, $relations);
+        if ($validation['status'] === 'INVALID') {
+            throw new InvalidArgumentException(
+                'Historical knowledge graph is invalid: ' . implode('; ', $validation['errors'])
+            );
+        }
+        if ($validation['status'] === 'VALID_WITH_OPEN_LINEAGE'
+            && ($audit['allow_open_lineage'] ?? false) !== true) {
+            throw new InvalidArgumentException(
+                'Open provenance lineage requires explicit audit.allow_open_lineage=true'
+            );
+        }
+
+        $recordIds = [];
+        $logicalRecordIds = [];
+        foreach ($records as $record) {
+            if (!is_array($record) || !isset($record['record_id'])) {
+                throw new InvalidArgumentException('Every record must have a valid record_id');
+            }
+            $recordId = (string) $record['record_id'];
+            if (isset($recordIds[$recordId])) {
+                throw new InvalidArgumentException('Duplicate record_id in append batch: ' . $recordId);
+            }
+            $recordIds[$recordId] = true;
+            $logicalId = $record['logical_id'] ?? $recordId;
+            if (!is_string($logicalId) || trim($logicalId) === '') {
+                throw new InvalidArgumentException('logical_id must be a non-empty string');
+            }
+            if (isset($logicalRecordIds[$logicalId])) {
+                throw new InvalidArgumentException('Only one version per logical_id is allowed in one append batch: ' . $logicalId);
+            }
+            $logicalRecordIds[$logicalId] = true;
+            $supersedes = $record['supersedes_record_id'] ?? null;
+            if ($supersedes !== null && (!is_string($supersedes) || trim($supersedes) === '')) {
+                throw new InvalidArgumentException('supersedes_record_id must be null or a non-empty string');
+            }
+        }
+
+        $relationIds = [];
+        $logicalRelationIds = [];
+        foreach ($relations as $relation) {
+            if (!is_array($relation) || !isset($relation['relation_id'])) {
+                throw new InvalidArgumentException('Every relation must have a valid relation_id');
+            }
+            $relationId = (string) $relation['relation_id'];
+            if (isset($relationIds[$relationId])) {
+                throw new InvalidArgumentException('Duplicate relation_id in append batch: ' . $relationId);
+            }
+            $relationIds[$relationId] = true;
+            $logicalId = $relation['logical_relation_id'] ?? $relationId;
+            if (!is_string($logicalId) || trim($logicalId) === '') {
+                throw new InvalidArgumentException('logical_relation_id must be a non-empty string');
+            }
+            if (isset($logicalRelationIds[$logicalId])) {
+                throw new InvalidArgumentException('Only one version per logical_relation_id is allowed in one append batch: ' . $logicalId);
+            }
+            $logicalRelationIds[$logicalId] = true;
+            $supersedes = $relation['supersedes_relation_id'] ?? null;
+            if ($supersedes !== null && (!is_string($supersedes) || trim($supersedes) === '')) {
+                throw new InvalidArgumentException('supersedes_relation_id must be null or a non-empty string');
+            }
+        }
+
+        $createdAt = $audit['created_at'] ?? gmdate('Y-m-d\TH:i:s\Z');
+        if (!is_string($createdAt) || trim($createdAt) === '') {
+            throw new InvalidArgumentException('audit.created_at must be a non-empty timestamp string');
+        }
+        $eventId = $audit['event_id'] ?? self::newId('event');
+        if (!is_string($eventId) || trim($eventId) === '') {
+            throw new InvalidArgumentException('audit.event_id must be a non-empty string');
+        }
+
+        // Canonicalization and all JSON encoding happen before opening the transaction.
+        $recordRows = [];
+        foreach ($records as $record) {
+            $recordId = (string) $record['record_id'];
+            $logicalId = (string) ($record['logical_id'] ?? $recordId);
+            $payloadJson = self::encodeCanonical($record['payload']);
+            $recordRows[] = [
+                'record' => $record,
+                'record_id' => $recordId,
+                'logical_id' => $logicalId,
+                'supersedes_record_id' => $record['supersedes_record_id'] ?? null,
+                'payload_json' => $payloadJson,
+                'content_hash' => hash('sha256', self::encodeCanonical($record)),
+            ];
+        }
+        $relationRows = [];
+        foreach ($relations as $relation) {
+            $relationId = (string) $relation['relation_id'];
+            $logicalId = (string) ($relation['logical_relation_id'] ?? $relationId);
+            $evidenceJson = self::encodeCanonical($relation['evidence_refs']);
+            $relationRows[] = [
+                'relation' => $relation,
+                'relation_id' => $relationId,
+                'logical_relation_id' => $logicalId,
+                'supersedes_relation_id' => $relation['supersedes_relation_id'] ?? null,
+                'evidence_refs_json' => $evidenceJson,
+                'content_hash' => hash('sha256', self::encodeCanonical($relation)),
+            ];
+        }
+        $graphHash = hash('sha256', self::encodeCanonical([
+            'records' => $records,
+            'relations' => $relations,
+        ]));
+
+        $reviewTasksCreated = 0;
+        $this->pdo->beginTransaction();
+        try {
+            $event = $this->pdo->prepare(
+                'INSERT INTO hk_events
+                (event_id,event_type,created_at,created_by,reason,record_count,relation_count,graph_hash,validator_status,warnings_json)
+                VALUES (:event_id,:event_type,:created_at,:created_by,:reason,:record_count,:relation_count,:graph_hash,:validator_status,:warnings_json)'
+            );
+            $event->execute([
+                ':event_id' => $eventId,
+                ':event_type' => 'GRAPH_APPENDED',
+                ':created_at' => $createdAt,
+                ':created_by' => $actor,
+                ':reason' => $reason,
+                ':record_count' => count($records),
+                ':relation_count' => count($relations),
+                ':graph_hash' => $graphHash,
+                ':validator_status' => $validation['status'],
+                ':warnings_json' => self::encodeCanonical($validation['warnings']),
+            ]);
+            $sequence = (int) $this->pdo->lastInsertId();
+
+            $recordInsert = $this->pdo->prepare(
+                'INSERT INTO hk_records
+                (record_id,logical_id,supersedes_record_id,entity_type,schema_version,created_at,created_by,payload_json,content_hash,event_sequence)
+                VALUES (:record_id,:logical_id,:supersedes_record_id,:entity_type,:schema_version,:created_at,:created_by,:payload_json,:content_hash,:event_sequence)'
+            );
+            foreach ($recordRows as $row) {
+                $record = $row['record'];
+                $supersedes = $row['supersedes_record_id'];
+                if ($supersedes !== null) {
+                    $previous = $this->fetchRecordMetadata($supersedes);
+                    if ($previous === null || $previous['logical_id'] !== $row['logical_id']) {
+                        throw new InvalidArgumentException('supersedes_record_id must reference an existing version of the same logical record');
+                    }
+                    if ($previous['entity_type'] !== $record['entity_type']) {
+                        throw new InvalidArgumentException('A record version cannot change entity_type');
+                    }
+                } else {
+                    $existing = $this->pdo->prepare('SELECT record_id FROM hk_records WHERE logical_id = :logical_id LIMIT 1');
+                    $existing->execute([':logical_id' => $row['logical_id']]);
+                    if ($existing->fetch() !== false) {
+                        throw new InvalidArgumentException('A later logical record version must explicitly supersede its predecessor');
+                    }
+                }
+
+                $recordInsert->execute([
+                    ':record_id' => $row['record_id'],
+                    ':logical_id' => $row['logical_id'],
+                    ':supersedes_record_id' => $supersedes,
+                    ':entity_type' => (string) $record['entity_type'],
+                    ':schema_version' => (string) $record['schema_version'],
+                    ':created_at' => (string) $record['created_at'],
+                    ':created_by' => (string) $record['created_by'],
+                    ':payload_json' => $row['payload_json'],
+                    ':content_hash' => $row['content_hash'],
+                    ':event_sequence' => $sequence,
+                ]);
+            }
+
+            $relationInsert = $this->pdo->prepare(
+                'INSERT INTO hk_relations
+                (relation_id,logical_relation_id,supersedes_relation_id,from_record_id,relation_type,to_record_id,created_at,created_by,evidence_refs_json,content_hash,event_sequence)
+                VALUES (:relation_id,:logical_relation_id,:supersedes_relation_id,:from_record_id,:relation_type,:to_record_id,:created_at,:created_by,:evidence_refs_json,:content_hash,:event_sequence)'
+            );
+            foreach ($relationRows as $row) {
+                $relation = $row['relation'];
+                $supersedes = $row['supersedes_relation_id'];
+                if ($supersedes !== null) {
+                    $previous = $this->fetchRelationMetadata($supersedes);
+                    if ($previous === null || $previous['logical_relation_id'] !== $row['logical_relation_id']) {
+                        throw new InvalidArgumentException('supersedes_relation_id must reference an existing version of the same logical relation');
+                    }
+                } else {
+                    $existing = $this->pdo->prepare('SELECT relation_id FROM hk_relations WHERE logical_relation_id = :logical_id LIMIT 1');
+                    $existing->execute([':logical_id' => $row['logical_relation_id']]);
+                    if ($existing->fetch() !== false) {
+                        throw new InvalidArgumentException('A later logical relation version must explicitly supersede its predecessor');
+                    }
+                }
+
+                $relationInsert->execute([
+                    ':relation_id' => $row['relation_id'],
+                    ':logical_relation_id' => $row['logical_relation_id'],
+                    ':supersedes_relation_id' => $supersedes,
+                    ':from_record_id' => (string) $relation['from_record_id'],
+                    ':relation_type' => (string) $relation['relation_type'],
+                    ':to_record_id' => (string) $relation['to_record_id'],
+                    ':created_at' => (string) $relation['created_at'],
+                    ':created_by' => (string) $relation['created_by'],
+                    ':evidence_refs_json' => $row['evidence_refs_json'],
+                    ':content_hash' => $row['content_hash'],
+                    ':event_sequence' => $sequence,
+                ]);
+            }
+
+            foreach ($recordRows as $row) {
+                $record = $row['record'];
+                if (($record['entity_type'] ?? null) === 'HistoricalSource'
+                    && $row['supersedes_record_id'] !== null) {
+                    $dependents = $this->findDependentsInternal((string) $row['supersedes_record_id']);
+                    foreach ($dependents as $dependent) {
+                        $taskId = self::newId('review');
+                        $task = $this->pdo->prepare(
+                            'INSERT INTO hk_review_tasks
+                            (task_id,source_record_id,affected_record_id,dependency_path_json,reason,status,created_at,event_sequence)
+                            VALUES (:task_id,:source_record_id,:affected_record_id,:dependency_path_json,:reason,:status,:created_at,:event_sequence)'
+                        );
+                        $task->execute([
+                            ':task_id' => $taskId,
+                            ':source_record_id' => $row['record_id'],
+                            ':affected_record_id' => $dependent['record_id'],
+                            ':dependency_path_json' => self::encodeCanonical($dependent['path']),
+                            ':reason' => 'A newer version of the historical source was appended; assess evidence impact.',
+                            ':status' => 'REVIEW_REQUIRED',
+                            ':created_at' => $createdAt,
+                            ':event_sequence' => $sequence,
+                        ]);
+                        $reviewTasksCreated++;
+                    }
+                }
+            }
+
+            $this->pdo->commit();
+        } catch (\Throwable $error) {
+            if ($this->pdo->inTransaction()) {
+                $this->pdo->rollBack();
+            }
+            throw $error;
+        }
+
+        return [
+            'status' => 'COMMITTED',
+            'event_id' => $eventId,
+            'sequence' => $sequence,
+            'graph_hash' => $graphHash,
+            'validator' => $validation,
+            'review_tasks_created' => $reviewTasksCreated,
+        ];
+    }
+
+    /** Restore the active graph state immediately after a committed event. */
+    public function snapshot(int $sequence): array
+    {
+        if ($sequence < 1) {
+            throw new InvalidArgumentException('Snapshot sequence must be positive');
+        }
+        $event = $this->pdo->prepare('SELECT sequence FROM hk_events WHERE sequence = :sequence');
+        $event->execute([':sequence' => $sequence]);
+        if ($event->fetch() === false) {
+            throw new InvalidArgumentException('Unknown snapshot sequence: ' . $sequence);
+        }
+
+        $records = $this->pdo->prepare(
+            'SELECT r.* FROM hk_records r
+             WHERE r.event_sequence <= :sequence
+               AND NOT EXISTS (
+                   SELECT 1 FROM hk_records newer
+                   WHERE newer.logical_id = r.logical_id
+                     AND newer.event_sequence <= :sequence
+                     AND newer.event_sequence > r.event_sequence
+               )
+             ORDER BY r.logical_id'
+        );
+        $records->execute([':sequence' => $sequence]);
+        $recordRows = $records->fetchAll();
+        $activeIds = [];
+        $recordOutput = [];
+        foreach ($recordRows as $row) {
+            $payload = self::decodeJson($row['payload_json']);
+            $recordOutput[] = [
+                'record_id' => $row['record_id'],
+                'entity_type' => $row['entity_type'],
+                'schema_version' => $row['schema_version'],
+                'created_at' => $row['created_at'],
+                'created_by' => $row['created_by'],
+                'payload' => $payload,
+                'logical_id' => $row['logical_id'],
+                'supersedes_record_id' => $row['supersedes_record_id'],
+            ];
+            $activeIds[$row['record_id']] = true;
+        }
+
+        $relations = $this->pdo->prepare(
+            'SELECT r.* FROM hk_relations r
+             WHERE r.event_sequence <= :sequence
+               AND NOT EXISTS (
+                   SELECT 1 FROM hk_relations newer
+                   WHERE newer.logical_relation_id = r.logical_relation_id
+                     AND newer.event_sequence <= :sequence
+                     AND newer.event_sequence > r.event_sequence
+               )
+             ORDER BY r.logical_relation_id'
+        );
+        $relations->execute([':sequence' => $sequence]);
+        $relationOutput = [];
+        foreach ($relations->fetchAll() as $row) {
+            if (!isset($activeIds[$row['from_record_id']]) || !isset($activeIds[$row['to_record_id']])) {
+                continue;
+            }
+            $relationOutput[] = [
+                'relation_id' => $row['relation_id'],
+                'from_record_id' => $row['from_record_id'],
+                'relation_type' => $row['relation_type'],
+                'to_record_id' => $row['to_record_id'],
+                'created_at' => $row['created_at'],
+                'created_by' => $row['created_by'],
+                'evidence_refs' => self::decodeJson($row['evidence_refs_json']),
+                'logical_relation_id' => $row['logical_relation_id'],
+                'supersedes_relation_id' => $row['supersedes_relation_id'],
+            ];
+        }
+
+        $snapshotHash = hash('sha256', self::encodeCanonical([
+            'records' => $recordOutput,
+            'relations' => $relationOutput,
+        ]));
+
+        return [
+            'status' => 'RESTORED',
+            'snapshot_sequence' => $sequence,
+            'records' => $recordOutput,
+            'relations' => $relationOutput,
+            'snapshot_hash' => $snapshotHash,
+            'may_be_deployed' => false,
+        ];
+    }
+
+    /** Restore the latest committed graph, or report an actually empty store. */
+    public function latestSnapshot(): array
+    {
+        $row = $this->pdo->query('SELECT MAX(sequence) AS max_sequence FROM hk_events')->fetch();
+        $sequence = (int) ($row['max_sequence'] ?? 0);
+        if ($sequence === 0) {
+            return ['status' => 'EMPTY', 'snapshot_sequence' => null, 'records' => [], 'relations' => [], 'may_be_deployed' => false];
+        }
+        return $this->snapshot($sequence);
+    }
+
+    /** Return all immutable versions for one logical record in event order. */
+    public function recordHistory(string $logicalId): array
+    {
+        if (trim($logicalId) === '') {
+            throw new InvalidArgumentException('logicalId must be non-empty');
+        }
+        $statement = $this->pdo->prepare(
+            'SELECT * FROM hk_records WHERE logical_id = :logical_id ORDER BY event_sequence, record_id'
+        );
+        $statement->execute([':logical_id' => $logicalId]);
+        $history = [];
+        foreach ($statement->fetchAll() as $row) {
+            $history[] = [
+                'record_id' => $row['record_id'],
+                'logical_id' => $row['logical_id'],
+                'supersedes_record_id' => $row['supersedes_record_id'],
+                'entity_type' => $row['entity_type'],
+                'created_at' => $row['created_at'],
+                'created_by' => $row['created_by'],
+                'payload' => self::decodeJson($row['payload_json']),
+                'content_hash' => $row['content_hash'],
+                'event_sequence' => (int) $row['event_sequence'],
+            ];
+        }
+        return $history;
+    }
+
+    /**
+     * Find all reachable downstream entities from a source record, preserving
+     * each dependency path. The source itself is not returned as a dependent.
+     */
+    public function findSourceDependents(string $sourceRecordId): array
+    {
+        if ($this->fetchRecordMetadata($sourceRecordId) === null) {
+            throw new InvalidArgumentException('Unknown source record: ' . $sourceRecordId);
+        }
+        return $this->findDependentsInternal($sourceRecordId);
+    }
+
+    /** Verify stored row hashes, JSON decoding, and supersedes references. */
+    public function integrityCheck(): array
+    {
+        $errors = [];
+        $checkedRecords = 0;
+        $checkedRelations = 0;
+
+        foreach ($this->pdo->query('SELECT * FROM hk_records ORDER BY event_sequence, record_id')->fetchAll() as $row) {
+            try {
+                $payload = self::decodeJson($row['payload_json']);
+                $record = [
+                    'record_id' => $row['record_id'],
+                    'entity_type' => $row['entity_type'],
+                    'schema_version' => $row['schema_version'],
+                    'created_at' => $row['created_at'],
+                    'created_by' => $row['created_by'],
+                    'payload' => $payload,
+                ];
+                if (!hash_equals($row['content_hash'], hash('sha256', self::encodeCanonical($record)))) {
+                    $errors[] = 'record_hash_mismatch:' . $row['record_id'];
+                }
+                if ($row['supersedes_record_id'] !== null) {
+                    $previous = $this->fetchRecordMetadata($row['supersedes_record_id']);
+                    if ($previous === null || $previous['logical_id'] !== $row['logical_id']) {
+                        $errors[] = 'record_supersedes_chain_invalid:' . $row['record_id'];
+                    }
+                }
+                $checkedRecords++;
+            } catch (\Throwable $error) {
+                $errors[] = 'record_integrity_error:' . $row['record_id'] . ':' . $error->getMessage();
+            }
+        }
+
+        foreach ($this->pdo->query('SELECT * FROM hk_relations ORDER BY event_sequence, relation_id')->fetchAll() as $row) {
+            try {
+                $evidenceRefs = self::decodeJson($row['evidence_refs_json']);
+                $relation = [
+                    'relation_id' => $row['relation_id'],
+                    'from_record_id' => $row['from_record_id'],
+                    'relation_type' => $row['relation_type'],
+                    'to_record_id' => $row['to_record_id'],
+                    'created_at' => $row['created_at'],
+                    'created_by' => $row['created_by'],
+                    'evidence_refs' => $evidenceRefs,
+                ];
+                if (!hash_equals($row['content_hash'], hash('sha256', self::encodeCanonical($relation)))) {
+                    $errors[] = 'relation_hash_mismatch:' . $row['relation_id'];
+                }
+                if ($row['supersedes_relation_id'] !== null) {
+                    $previous = $this->fetchRelationMetadata($row['supersedes_relation_id']);
+                    if ($previous === null || $previous['logical_relation_id'] !== $row['logical_relation_id']) {
+                        $errors[] = 'relation_supersedes_chain_invalid:' . $row['relation_id'];
+                    }
+                }
+                $checkedRelations++;
+            } catch (\Throwable $error) {
+                $errors[] = 'relation_integrity_error:' . $row['relation_id'] . ':' . $error->getMessage();
+            }
+        }
+
+        return [
+            'status' => $errors === [] ? 'INTEGRITY_OK' : 'INTEGRITY_ERRORS',
+            'records_checked' => $checkedRecords,
+            'relations_checked' => $checkedRelations,
+            'errors' => $errors,
+            'may_be_deployed' => false,
+        ];
+    }
+
+    /** @return array<string,mixed>|null */
+    private function fetchRecordMetadata(string $recordId): ?array
+    {
+        $statement = $this->pdo->prepare('SELECT record_id,logical_id,entity_type FROM hk_records WHERE record_id = :record_id');
+        $statement->execute([':record_id' => $recordId]);
+        $row = $statement->fetch();
+        return $row === false ? null : $row;
+    }
+
+    /** @return array<string,mixed>|null */
+    private function fetchRelationMetadata(string $relationId): ?array
+    {
+        $statement = $this->pdo->prepare('SELECT relation_id,logical_relation_id FROM hk_relations WHERE relation_id = :relation_id');
+        $statement->execute([':relation_id' => $relationId]);
+        $row = $statement->fetch();
+        return $row === false ? null : $row;
+    }
+
+    /**
+     * Traverse stored outgoing edges. The traversal is bounded by visited
+     * record IDs, so malformed cycles cannot cause an infinite loop.
+     *
+     * @return array<int,array{record_id:string,path:array<int,string>}>
+     */
+    private function findDependentsInternal(string $sourceRecordId): array
+    {
+        $statement = $this->pdo->prepare(
+            'SELECT from_record_id,to_record_id FROM hk_relations ORDER BY event_sequence, relation_id'
+        );
+        $statement->execute();
+        $adjacency = [];
+        foreach ($statement->fetchAll() as $edge) {
+            $adjacency[$edge['from_record_id']][] = $edge['to_record_id'];
+        }
+
+        $queue = [[$sourceRecordId, [$sourceRecordId]]];
+        $visited = [$sourceRecordId => true];
+        $result = [];
+        while ($queue !== []) {
+            [$current, $path] = array_shift($queue);
+            foreach ($adjacency[$current] ?? [] as $next) {
+                if (isset($visited[$next])) {
+                    continue;
+                }
+                $visited[$next] = true;
+                $nextPath = array_merge($path, [$next]);
+                $result[] = ['record_id' => $next, 'path' => $nextPath];
+                $queue[] = [$next, $nextPath];
+            }
+        }
+        return $result;
+    }
+
+    private static function newId(string $prefix): string
+    {
+        return $prefix . '-' . bin2hex(random_bytes(16));
+    }
+
+    /**
+     * Deterministic JSON: associative keys are sorted recursively; list order
+     * is preserved. PHP's empty array is encoded as [] (never silently cast to
+     * an object); callers needing an empty JSON object must pass (object)[].
+     */
+    private static function encodeCanonical(mixed $value): string
+    {
+        $normalized = self::normalizeCanonical($value);
+        return json_encode(
+            $normalized,
+            JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRESERVE_ZERO_FRACTION
+        );
+    }
+
+    private static function normalizeCanonical(mixed $value): mixed
+    {
+        if (is_object($value)) {
+            $properties = get_object_vars($value);
+            ksort($properties, SORT_STRING);
+            foreach ($properties as $key => $child) {
+                $properties[$key] = self::normalizeCanonical($child);
+            }
+            return (object) $properties;
+        }
+        if (!is_array($value)) {
+            return $value;
+        }
+        if (self::isList($value)) {
+            $normalized = [];
+            foreach ($value as $child) {
+                $normalized[] = self::normalizeCanonical($child);
+            }
+            return $normalized;
+        }
+        ksort($value, SORT_STRING);
+        foreach ($value as $key => $child) {
+            $value[$key] = self::normalizeCanonical($child);
+        }
+        return $value;
+    }
+
+    /** PHP 8.0-compatible list detection. */
+    private static function isList(array $value): bool
+    {
+        $expected = 0;
+        foreach ($value as $key => $_) {
+            if ($key !== $expected) {
+                return false;
+            }
+            $expected++;
+        }
+        return true;
+    }
+
+    private static function decodeJson(string $json): mixed
+    {
+        return json_decode($json, true, 512, JSON_THROW_ON_ERROR);
+    }
+}
