@@ -18,6 +18,7 @@ final class MemoryDatabase
     public const EXTRACTION_SCHEMA_VERSION = 'memory-document-extractions-v1';
     public const STRUCTURING_SCHEMA_VERSION = 'memory-structuring-v1';
     public const OPERATION_GRAPH_SCHEMA_VERSION = 'memory-operation-graph-v1';
+    public const EXPRESSION_AST_SCHEMA_VERSION = 'memory-expression-ast-v1';
 
     public static function connectFromConfig(?string $configPath = null): PDO
     {
@@ -90,6 +91,7 @@ final class MemoryDatabase
             [dirname($schemaPath) . '/003_memory_document_extractions.sql', self::EXTRACTION_SCHEMA_VERSION, 'Immutable source-span extractions and append-only review decisions'],
             [dirname($schemaPath) . '/004_memory_structuring.sql', self::STRUCTURING_SCHEMA_VERSION, 'Versioned data-driven structuring profiles and immutable candidates'],
             [dirname($schemaPath) . '/005_memory_operation_graph.sql', self::OPERATION_GRAPH_SCHEMA_VERSION, 'SQL registries and append-only source-grounded operation graph candidates'],
+            [dirname($schemaPath) . '/006_memory_expression_ast.sql', self::EXPRESSION_AST_SCHEMA_VERSION, 'SQL registries and append-only typed expression AST snapshots'],
         ];
         foreach ($schemas as $schema) {
             $path = $schema[0];
