@@ -2000,5 +2000,49 @@ check('Historical lineage validator rejects an empty graph as complete lineage',
 $hklSourceOnly = \IThink\AgiPhp\HistoricalKnowledgeLineageValidator::validateGraph([$hklRecords[0]], []);
 check('Historical lineage validator keeps an isolated source in open-lineage state', $hklSourceOnly['valid'] === true && $hklSourceOnly['status'] === 'VALID_WITH_OPEN_LINEAGE');
 
+echo "\n[Historical knowledge repository persistence]\n";
+if (!in_array('sqlite', PDO::getAvailableDrivers(), true)) {
+    echo "  SKIPPED  HistoricalKnowledgeRepository SQLite tests — pdo_sqlite driver unavailable\n";
+} else {
+    $hkPdo = new PDO('sqlite::memory:');
+    $hkRepository = new \IThink\AgiPhp\HistoricalKnowledgeRepository($hkPdo);
+    $hkRepository->installSchema();
+    $hkRepository->installSchema();
+    $hkAudit = ['created_by' => 'test-suite', 'reason' => 'Verify append-only graph persistence', 'created_at' => '2026-12-19T00:00:00Z'];
+    $hkAppend = $hkRepository->appendGraph($hklRecords, $hklRelations, $hkAudit);
+    $hkFirstSnapshot = $hkRepository->snapshot($hkAppend['sequence']);
+    check('Historical repository atomically appends a structurally complete graph', $hkAppend['status'] === 'COMMITTED' && count($hkFirstSnapshot['records']) === 5 && count($hkFirstSnapshot['relations']) === 6);
+    check('Historical repository restores stable snapshot hash', $hkRepository->snapshot($hkAppend['sequence'])['snapshot_hash'] === $hkFirstSnapshot['snapshot_hash']);
+    check('Historical repository verifies record and relation content hashes', $hkRepository->integrityCheck()['status'] === 'INTEGRITY_OK');
+
+    $hkNewSource = $hklRecords[0];
+    $hkNewSource['record_id'] = 'src-002';
+    $hkNewSource['logical_id'] = 'src-001';
+    $hkNewSource['supersedes_record_id'] = 'src-001';
+    $hkNewSource['created_at'] = '2026-12-20T00:00:00Z';
+    $hkNewSource['created_by'] = 'reviewer-002';
+    $hkSecondAppend = $hkRepository->appendGraph(
+        [$hkNewSource],
+        [],
+        ['created_by' => 'reviewer-002', 'reason' => 'Corrected historical source transcription', 'allow_open_lineage' => true, 'created_at' => '2026-12-20T00:00:00Z']
+    );
+    $hkOldAgain = $hkRepository->snapshot($hkAppend['sequence']);
+    $hkLatest = $hkRepository->latestSnapshot();
+    check('Historical repository preserves old version in earlier snapshot', ($hkOldAgain['records'][0]['record_id'] ?? '') === 'src-001');
+    check('Historical repository selects superseding version in latest snapshot', ($hkLatest['records'][0]['record_id'] ?? '') === 'src-002');
+    check('Historical repository keeps both immutable versions in history', count($hkRepository->recordHistory('src-001')) === 2);
+    check('Historical repository schedules dependent review after source revision', $hkSecondAppend['review_tasks_created'] >= 4);
+    check('Historical repository never marks persisted graph deployable', $hkLatest['may_be_deployed'] === false);
+
+    $hkImmutable = false;
+    try {
+        $hkPdo->exec("UPDATE hk_records SET payload_json = '{}' WHERE record_id = 'src-001'");
+    } catch (PDOException) {
+        $hkImmutable = true;
+    }
+    check('Historical repository database triggers reject in-place record updates', $hkImmutable);
+    check('Historical repository reports an empty store without fabricating a snapshot', (new \IThink\AgiPhp\HistoricalKnowledgeRepository(new PDO('sqlite::memory:')))->latestSnapshot()['status'] === 'EMPTY');
+}
+
 echo "\n=== Results: $pass passed, $fail failed ===\n";
 exit($fail === 0 ? 0 : 1);
