@@ -82,7 +82,7 @@ final class Engine
     {
         $this->memoryRepository = $opts['memoryRepository'] ?? null;
         if ($this->memoryRepository !== null && !$this->memoryRepository instanceof MemoryRepository) {
-            throw new \\InvalidArgumentException('memoryRepository must be a MemoryRepository');
+            throw new \InvalidArgumentException('memoryRepository must be a MemoryRepository');
         }
         $this->workspace = new Workspace($opts['scoringVariant'] ?? Workspace::SCORING_12_W2);
         $this->goalStack = new GoalStack('MIR 4D Agent Mission', new GoalRecord('вопрос'));
@@ -109,8 +109,8 @@ final class Engine
         $this->workspace = new Workspace(Workspace::SCORING_12_W2);
         $this->goalStack = new GoalStack('MIR 4D Agent Mission', new GoalRecord('вопрос'));
         $this->predictiveLoop = new PredictiveLoop();
-        $this->episodicBuffer = new EpisodicBuffer();
-        $this->structuredStore = new StructuredStore();
+        $this->episodicBuffer = new EpisodicBuffer($this->memoryRepository);
+        $this->structuredStore = new StructuredStore($this->memoryRepository);
     }
 
     /** @return int */
