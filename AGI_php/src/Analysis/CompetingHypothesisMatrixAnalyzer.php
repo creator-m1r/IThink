@@ -159,6 +159,7 @@ final class CompetingHypothesisMatrixAnalyzer
 
         $matrix = [];
         $missingCells = [];
+        $unknownCells = [];
         $codingDisagreements = [];
         $contradictions = [];
         $hypothesisProfiles = [];
@@ -167,6 +168,8 @@ final class CompetingHypothesisMatrixAnalyzer
                 'hypothesis_id' => $hypothesisId,
                 'consistent_evidence_ids' => [],
                 'inconsistent_evidence_ids' => [],
+                'verified_inconsistent_evidence_ids' => [],
+                'provisional_inconsistent_evidence_ids' => [],
                 'neutral_evidence_ids' => [],
                 'not_applicable_evidence_ids' => [],
                 'unknown_evidence_ids' => [],
@@ -200,6 +203,9 @@ final class CompetingHypothesisMatrixAnalyzer
                     $hypothesisProfiles[$hypothesisId]['uncoded_evidence_ids'][] = $evidenceId;
                     continue;
                 }
+                if (in_array('UNKNOWN', $cellRelationValues, true)) {
+                    $unknownCells[] = ['evidence_id' => $evidenceId, 'hypothesis_id' => $hypothesisId];
+                }
                 if (count($cellRelationValues) > 1) {
                     $evidenceHasCodingDisagreement = true;
                     $codingDisagreements[] = [
@@ -220,6 +226,8 @@ final class CompetingHypothesisMatrixAnalyzer
                     };
                     $hypothesisProfiles[$hypothesisId][$profileField][] = $evidenceId;
                     if ($value === 'INCONSISTENT') {
+                        $verified = $item['review_status'] === 'VERIFIED';
+                        $hypothesisProfiles[$hypothesisId][$verified ? 'verified_inconsistent_evidence_ids' : 'provisional_inconsistent_evidence_ids'][] = $evidenceId;
                         $contradictions[] = [
                             'evidence_id' => $evidenceId,
                             'hypothesis_id' => $hypothesisId,
@@ -227,7 +235,10 @@ final class CompetingHypothesisMatrixAnalyzer
                                 $assignments,
                                 static fn(array $assignment): bool => $assignment['relation'] === 'INCONSISTENT'
                             ), 'id'),
-                            'status' => 'RECORDED_CONTRADICTION_REQUIRES_CONTEXTUAL_REVIEW',
+                            'evidence_review_status' => $item['review_status'],
+                            'status' => $verified
+                                ? 'RECORDED_CONTRADICTION_REQUIRES_CONTEXTUAL_REVIEW'
+                                : 'PROVISIONAL_CONTRADICTION_NOT_VERIFIED',
                         ];
                     }
                 }
@@ -256,7 +267,8 @@ final class CompetingHypothesisMatrixAnalyzer
 
         foreach ($hypothesisProfiles as &$profile) {
             foreach ([
-                'consistent_evidence_ids', 'inconsistent_evidence_ids', 'neutral_evidence_ids',
+                'consistent_evidence_ids', 'inconsistent_evidence_ids', 'verified_inconsistent_evidence_ids',
+                'provisional_inconsistent_evidence_ids', 'neutral_evidence_ids',
                 'not_applicable_evidence_ids', 'unknown_evidence_ids', 'uncoded_evidence_ids',
             ] as $field) {
                 $profile[$field] = array_values(array_unique($profile[$field]));
@@ -291,10 +303,10 @@ final class CompetingHypothesisMatrixAnalyzer
             'relations' => $this->flattenRelations($relationIndex),
         ];
         $matrixVersion = 'ACH-' . hash('sha256', $this->encode($canonical));
-        $allHypothesesHaveContradictions = true;
+        $allHypothesesHaveVerifiedContradictions = true;
         foreach ($hypothesisProfiles as $profile) {
-            if ($profile['inconsistent_evidence_ids'] === []) {
-                $allHypothesesHaveContradictions = false;
+            if ($profile['verified_inconsistent_evidence_ids'] === []) {
+                $allHypothesesHaveVerifiedContradictions = false;
                 break;
             }
         }
@@ -303,7 +315,7 @@ final class CompetingHypothesisMatrixAnalyzer
             'analysis_contract' => 'AL-AR04-231',
             'analysis_version' => '1.0.0',
             'matrix_version' => $matrixVersion,
-            'status' => ($missingCells !== [] || $codingDisagreements !== [])
+            'status' => ($missingCells !== [] || $unknownCells !== [] || $codingDisagreements !== [])
                 ? 'COMPLETE_WITH_UNRESOLVED_MATRIX_CELLS'
                 : 'COMPLETE_CODED_MATRIX_REQUIRES_HUMAN_INTERPRETATION',
             'execution_authorized' => false,
@@ -313,10 +325,11 @@ final class CompetingHypothesisMatrixAnalyzer
             'hypothesis_profiles' => array_values($hypothesisProfiles),
             'diagnostic_contradictions' => $contradictions,
             'missing_cells' => $missingCells,
+            'unknown_cells' => $unknownCells,
             'coding_disagreements' => $codingDisagreements,
             'source_independence_groups' => $independenceGroups,
-            'all_hypotheses_have_recorded_contradictions' => $allHypothesesHaveContradictions,
-            'new_hypothesis_branch_recommended' => $allHypothesesHaveContradictions,
+            'all_hypotheses_have_verified_contradictions' => $allHypothesesHaveVerifiedContradictions,
+            'new_hypothesis_branch_recommended' => $allHypothesesHaveVerifiedContradictions,
             'ranking' => null,
             'probabilities' => null,
             'decision' => 'NO_HYPOTHESIS_SELECTED',
