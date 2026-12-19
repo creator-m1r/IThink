@@ -136,7 +136,7 @@ final class HistoricalKnowledgeLineageValidator
         }
 
         foreach ($recordMap as $recordId => $record) {
-            $type = $record['entity_type'];
+            $type = $record['entity_type'] ?? null;
             if ($type === 'MethodCandidate' && empty($incoming[$recordId]['supports_extraction'])) {
                 $warnings[] = 'open_lineage:method_candidate_without_source:' . $recordId;
             } elseif ($type === 'ScientificMethod' && empty($incoming[$recordId]['formalized_as'])) {
