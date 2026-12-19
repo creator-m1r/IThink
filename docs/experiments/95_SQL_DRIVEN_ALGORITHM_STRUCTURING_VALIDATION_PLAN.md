@@ -52,6 +52,8 @@
 | EXP-95-45 | Full repository structuring | Only reviewed eligible source spans considered | NOT_STARTED |
 | EXP-95-46 | PHP lint and manual tests | Actual results recorded after local execution | NOT_STARTED |
 | EXP-95-47 | GitHub Actions policy | No CL workflow invoked | NOT_STARTED |
+| EXP-95-48 | Review decision changes for an unmapped heading | Candidate identity/revision changes because every latest review state is fingerprinted | NOT_STARTED |
+| EXP-95-49 | Review changes during candidate persistence | Transactional recheck rejects stale acceptance | NOT_STARTED |
 
 ## Acceptance conditions
 
@@ -61,4 +63,4 @@
 4. Candidates and candidate fields are append-only.
 5. Changed review decisions create new candidate revisions, not in-place edits.
 6. Completeness is not treated as correctness, verification, activation or execution authorization.
-7. All 47 scenarios remain NOT_STARTED until manually executed and recorded.
+7. All 49 scenarios remain NOT_STARTED until manually executed and recorded.
