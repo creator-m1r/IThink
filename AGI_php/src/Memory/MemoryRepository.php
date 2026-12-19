@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace IThink\\AgiPhp\\Memory;
+namespace IThink\AgiPhp\Memory;
 
 use PDO;
 use RuntimeException;
@@ -43,7 +43,7 @@ final class MemoryRepository
             throw new InvalidArgumentException('Memory record content must be an array');
         }
 
-        $now = $record['created_at'] ?? gmdate('Y-m-d\\TH:i:s\\Z');
+        $now = $record['created_at'] ?? gmdate('Y-m-d\TH:i:s\Z');
         $actor = $record['created_by'] ?? 'system';
         $status = $record['status'] ?? 'candidate';
         $reason = $record['change_reason'] ?? 'initial_record';
@@ -71,11 +71,12 @@ final class MemoryRepository
                 ':created' => $now, ':actor' => $actor,
             ]);
             $this->insertVersion((string) $record['record_id'], 1, $contentJson, $contentHash, (string) $status, (string) $now, (string) $actor, (string) $reason);
+            $this->insertTypedProjection((string) $record['record_id'], (string) $record['record_type'], $record['content']);
             $this->event('MEMORY_RECORD_CREATED', 'memory_record', (string) $record['record_id'], (string) $now, (string) $actor, (string) $reason, [
                 'record_type' => $record['record_type'], 'content_hash' => $contentHash,
             ]);
             $this->pdo->commit();
-        } catch (\\Throwable $error) {
+        } catch (\Throwable $error) {
             if ($this->pdo->inTransaction()) {
                 $this->pdo->rollBack();
             }
@@ -92,7 +93,7 @@ final class MemoryRepository
         }
         $json = self::encodeCanonical($content);
         $hash = hash('sha256', $json);
-        $now = gmdate('Y-m-d\\TH:i:s\\Z');
+        $now = gmdate('Y-m-d\TH:i:s\Z');
         $this->begin();
         try {
             $query = $this->pdo->prepare('SELECT current_version,lifecycle_status FROM memory_records WHERE record_id=:id');
@@ -110,7 +111,7 @@ final class MemoryRepository
                 'version' => $version, 'content_hash' => $hash,
             ]);
             $this->pdo->commit();
-        } catch (\\Throwable $error) {
+        } catch (\Throwable $error) {
             if ($this->pdo->inTransaction()) {
                 $this->pdo->rollBack();
             }
@@ -173,7 +174,7 @@ final class MemoryRepository
                 throw new InvalidArgumentException('Source field required: ' . $field);
             }
         }
-        $now = $source['retrieved_at'] ?? gmdate('Y-m-d\\TH:i:s\\Z');
+        $now = $source['retrieved_at'] ?? gmdate('Y-m-d\TH:i:s\Z');
         $stmt = $this->pdo->prepare(
             'INSERT INTO memory_sources (source_id,source_type,title,locator,publisher,published_at,retrieved_at,content_hash,metadata_json)
              VALUES (:id,:type,:title,:locator,:publisher,:published,:retrieved,:hash,:metadata)'
@@ -190,7 +191,7 @@ final class MemoryRepository
 
     public function relate(string $relationId, string $fromRecordId, string $relationType, string $toRecordId, array $context = [], array $evidence = [], string $actor = 'system'): void
     {
-        $now = gmdate('Y-m-d\\TH:i:s\\Z');
+        $now = gmdate('Y-m-d\TH:i:s\Z');
         $stmt = $this->pdo->prepare(
             'INSERT INTO memory_relations (relation_id,from_record_id,relation_type,to_record_id,context_json,evidence_json,created_at,created_by)
              VALUES (:id,:from,:type,:to,:context,:evidence,:created,:actor)'
@@ -210,7 +211,7 @@ final class MemoryRepository
         if (trim($episodeId) === '') {
             throw new InvalidArgumentException('episodeId is required');
         }
-        $now = gmdate('Y-m-d\\TH:i:s\\Z');
+        $now = gmdate('Y-m-d\TH:i:s\Z');
         $occurredAt = $episode['timestamp'] ?? $now;
         $context = $episode['context'] ?? [];
         $contextHash = $context === [] ? '' : hash('sha256', self::encodeCanonical($context));
@@ -246,8 +247,36 @@ final class MemoryRepository
             ':excerpt' => $evidence['excerpt'] ?? '', ':locator' => $evidence['locator'] ?? '',
             ':status' => $evidence['assessment_status'] ?? 'unassessed',
             ':metadata' => self::encodeCanonical($evidence['metadata'] ?? []),
-            ':created' => $evidence['created_at'] ?? gmdate('Y-m-d\\TH:i:s\\Z'),
+            ':created' => $evidence['created_at'] ?? gmdate('Y-m-d\TH:i:s\Z'),
         ]);
+    }
+
+
+    private function insertTypedProjection(string $recordId, string $type, array $content): void
+    {
+        if ($type === 'concept') {
+            $stmt = $this->pdo->prepare('INSERT INTO memory_concepts (record_id,canonical_label,definition,language_code) VALUES (:id,:label,:definition,:language)');
+            $stmt->execute([':id' => $recordId, ':label' => (string) ($content['canonical_label'] ?? $content['label'] ?? ''), ':definition' => (string) ($content['definition'] ?? ''), ':language' => (string) ($content['language_code'] ?? 'und')]);
+        } elseif ($type === 'fact') {
+            $stmt = $this->pdo->prepare('INSERT INTO memory_facts (record_id,subject_key,predicate_key,object_json,truth_status,valid_from,valid_until) VALUES (:id,:subject,:predicate,:object,:status,:from,:until)');
+            $stmt->execute([':id' => $recordId, ':subject' => (string) ($content['subject_key'] ?? ''), ':predicate' => (string) ($content['predicate_key'] ?? ''), ':object' => self::encodeCanonical($content['object'] ?? []), ':status' => (string) ($content['truth_status'] ?? 'unverified'), ':from' => $content['valid_from'] ?? null, ':until' => $content['valid_until'] ?? null]);
+        } elseif ($type === 'rule') {
+            $stmt = $this->pdo->prepare('INSERT INTO memory_rules (record_id,rule_expression,conditions_json,verification_status,scope_json) VALUES (:id,:expression,:conditions,:verification,:scope)');
+            $stmt->execute([':id' => $recordId, ':expression' => (string) ($content['rule'] ?? $content['rule_expression'] ?? ''), ':conditions' => self::encodeCanonical($content['conditions'] ?? []), ':verification' => (string) ($content['verification_status'] ?? 'pending'), ':scope' => self::encodeCanonical($content['scope'] ?? $content['boundary'] ?? [])]);
+        } elseif ($type === 'algorithm') {
+            $stmt = $this->pdo->prepare('INSERT INTO memory_algorithms (record_id,algorithm_key,input_contract_json,operation_steps_json,output_contract_json,verification_status) VALUES (:id,:key,:input,:steps,:output,:verification)');
+            $stmt->execute([':id' => $recordId, ':key' => (string) ($content['algorithm_key'] ?? $recordId), ':input' => self::encodeCanonical($content['input_contract'] ?? []), ':steps' => self::encodeCanonical($content['steps'] ?? $content['operation_steps'] ?? []), ':output' => self::encodeCanonical($content['output_contract'] ?? []), ':verification' => (string) ($content['verification_status'] ?? 'candidate')]);
+        } elseif ($type === 'skill') {
+            $stmt = $this->pdo->prepare('INSERT INTO memory_skills (record_id,skill_key,skill_version,skill_spec_json,lifecycle_status) VALUES (:id,:key,:version,:spec,:status)');
+            $stmt->execute([':id' => $recordId, ':key' => (string) ($content['skill_key'] ?? $recordId), ':version' => (string) ($content['version'] ?? '1'), ':spec' => self::encodeCanonical($content), ':status' => (string) ($content['status'] ?? 'candidate')]);
+        }
+    }
+
+    public function hasEpisode(string $episodeId): bool
+    {
+        $stmt = $this->pdo->prepare('SELECT 1 FROM memory_episodes WHERE episode_id=:id');
+        $stmt->execute([':id' => $episodeId]);
+        return $stmt->fetchColumn() !== false;
     }
 
     private function ensureNamespace(string $key, string $description, string $createdAt): int
