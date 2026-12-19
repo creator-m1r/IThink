@@ -2477,7 +2477,7 @@ if (!in_array('sqlite', PDO::getAvailableDrivers(), true)) {
     $operationGraphPayloadRejected = false;
     try {
         $operationGraphRepository->storeGraph($operationGraphMalformedPayload);
-    } catch (\\InvalidArgumentException) {
+    } catch (\InvalidArgumentException) {
         $operationGraphPayloadRejected = true;
     }
     check('Operation graph rejects malformed payload metadata without silently dropping it', $operationGraphPayloadRejected);
