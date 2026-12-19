@@ -82,7 +82,7 @@ final class Engine
         $this->goalStack = new GoalStack('MIR 4D Agent Mission', new GoalRecord('вопрос'));
         $this->predictiveLoop = new PredictiveLoop();
         $this->router = new Router();
-        $processorRegistry = $opts['processorRegistry'] ?? new ProcessorRegistry();
+        $processorRegistry = $opts['processorRegistry'] ?? ProcessorRegistry::withBuiltIns();
         if (!$processorRegistry instanceof ProcessorRegistry) {
             throw new \InvalidArgumentException('processorRegistry must be a ProcessorRegistry');
         }
@@ -177,7 +177,7 @@ final class Engine
         // ── Phase 4: Route ──
         // State diagnosis for Router
         $hasLemmas = $lemmas !== [];
-        $lemmasInterpreted = false; // placeholder; caller may set
+        $lemmasInterpreted = ($input['lemmasInterpreted'] ?? false) === true;
         $hasModel = $input['hasModel'] ?? false;
         $hasAlternative = $input['hasAlternative'] ?? false;
         $checkableDataExists = $input['checkableDataExists'] ?? false;
