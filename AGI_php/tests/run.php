@@ -684,6 +684,55 @@ $orRcpspEngineCard = (new Engine())->runTick([
 check('Engine routes explicit RCPSP request to OperationsResearch', $orRcpspEngineCard->processor === 'operations_research' && ($orRcpspEngineCard->processorExecution['status'] ?? '') === 'COMPLETED');
 check('Engine keeps RCPSP output a candidate and does not admit it to memory', ($orRcpspEngineCard->processorExecution['result']['output']['result']['makespan'] ?? null) === 2 && ($orRcpspEngineCard->processorExecution['result']['output']['decision_status'] ?? '') === 'NOT_A_DECISION' && ($orRcpspEngineCard->processorExecution['integration_status'] ?? '') === 'NOT_ATTEMPTED');
 
+$orRcpspRelease = $orSolver->solveRcpsp(
+    [
+        'B' => ['duration' => 5, 'resources' => ['M' => 1]],
+        'A' => ['duration' => 10, 'resources' => ['M' => 1]],
+        'C' => ['duration' => 1, 'resources' => ['M' => 1]],
+    ],
+    ['M' => 2],
+);
+check('RCPSP advances to earliest release among all overlapping resource users', $orRcpspRelease['schedule']['C']['start'] === 5 && $orRcpspRelease['makespan'] === 10);
+
+$orRcpspOracleProblem = [
+    'A' => ['duration' => 4, 'resources' => ['M' => 1]],
+    'B' => ['duration' => 3, 'resources' => ['M' => 1]],
+    'C' => ['duration' => 2, 'predecessors' => ['A'], 'resources' => ['M' => 2]],
+    'D' => ['duration' => 1, 'predecessors' => ['B'], 'resources' => ['M' => 1]],
+];
+$orRcpspOracleActual = $orSolver->solveRcpsp($orRcpspOracleProblem, ['M' => 2]);
+$orRcpspOracleBest = null;
+for ($aStart = 0; $aStart <= 6; $aStart++) {
+    for ($bStart = 0; $bStart <= 6; $bStart++) {
+        for ($cStart = 0; $cStart <= 6; $cStart++) {
+            for ($dStart = 0; $dStart <= 6; $dStart++) {
+                $starts = ['A' => $aStart, 'B' => $bStart, 'C' => $cStart, 'D' => $dStart];
+                $finishes = [
+                    'A' => $aStart + 4, 'B' => $bStart + 3,
+                    'C' => $cStart + 2, 'D' => $dStart + 1,
+                ];
+                if ($cStart < $finishes['A'] || $dStart < $finishes['B']) continue;
+                $makespan = max($finishes);
+                if ($makespan > 6) continue;
+                $feasible = true;
+                for ($time = 0; $time < $makespan; $time++) {
+                    $load = 0;
+                    foreach (['A', 'B', 'C', 'D'] as $taskId) {
+                        if ($starts[$taskId] <= $time && $time < $finishes[$taskId]) {
+                            $load += $orRcpspOracleProblem[$taskId]['resources']['M'];
+                        }
+                    }
+                    if ($load > 2) { $feasible = false; break; }
+                }
+                if ($feasible && ($orRcpspOracleBest === null || $makespan < $orRcpspOracleBest)) {
+                    $orRcpspOracleBest = $makespan;
+                }
+            }
+        }
+    }
+}
+check('RCPSP exact search matches independent exhaustive integer-time oracle', $orRcpspOracleActual['makespan'] === $orRcpspOracleBest && $orRcpspOracleBest === 6);
+
 // Independent path-enumeration oracle for a small DAG.
 // It enumerates complete source-to-terminal paths instead of using Kahn's
 // topological passes or the production forward/backward recurrence.
