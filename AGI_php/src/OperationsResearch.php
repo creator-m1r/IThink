@@ -875,13 +875,13 @@ final class OperationsResearch
         if (!is_finite($arrivalRate) || !is_finite($serviceRate)
             || $arrivalRate < 0.0 || $serviceRate <= 0.0
             || $servers < 1 || $servers > 10000) {
-            throw new \\InvalidArgumentException('arrivalRate must be finite and >= 0; serviceRate finite and > 0; servers between 1 and 10000');
+            throw new \InvalidArgumentException('arrivalRate must be finite and >= 0; serviceRate finite and > 0; servers between 1 and 10000');
         }
 
         $capacityRate = $servers * $serviceRate;
         $offeredLoad = $arrivalRate / $serviceRate;
         if (!is_finite($capacityRate) || !is_finite($offeredLoad)) {
-            throw new \\OverflowException('M/M/c rate arithmetic exceeds the supported floating-point range');
+            throw new \OverflowException('M/M/c rate arithmetic exceeds the supported floating-point range');
         }
         $utilization = $arrivalRate / $capacityRate;
         if ($arrivalRate >= $capacityRate) {
@@ -909,7 +909,7 @@ final class OperationsResearch
         $probabilityWait = $erlangB / (1.0 - $utilization + $utilization * $erlangB);
         $spareCapacityRate = $capacityRate - $arrivalRate;
         if ($spareCapacityRate <= 0.0 || !is_finite($spareCapacityRate)) {
-            throw new \\OverflowException('M/M/c spare service capacity is outside the supported numeric range');
+            throw new \OverflowException('M/M/c spare service capacity is outside the supported numeric range');
         }
 
         $wq = $probabilityWait / $spareCapacityRate;
@@ -918,7 +918,7 @@ final class OperationsResearch
         $l = $arrivalRate * $w;
         foreach ([$probabilityWait, $wq, $w, $lq, $l] as $value) {
             if (!is_finite($value)) {
-                throw new \\OverflowException('M/M/c result exceeds the supported floating-point range');
+                throw new \OverflowException('M/M/c result exceeds the supported floating-point range');
             }
         }
 
