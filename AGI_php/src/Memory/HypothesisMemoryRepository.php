@@ -136,18 +136,20 @@ final class HypothesisMemoryRepository
         $now = gmdate('Y-m-d\TH:i:s\Z');
         $json = self::encode($evidence);
         $hash = hash('sha256', $json);
-        $stmt = $this->pdo->prepare(
-            'INSERT INTO memory_hypothesis_evidence
-             (evidence_id,description,review_status,observation_state,source_ref,source_independence_group,observed_at,content_json,content_hash,created_at,created_by)
-             VALUES (:id,:description,:review,:observation,:source,:group,:observed,:json,:hash,:created,:actor)'
-        );
-        $stmt->execute([
-            ':id' => $id, ':description' => $description, ':review' => $review, ':observation' => $observation,
-            ':source' => $evidence['source_ref'] ?? null, ':group' => $evidence['source_independence_group'] ?? null,
-            ':observed' => $evidence['observed_at'] ?? null, ':json' => $json, ':hash' => $hash,
-            ':created' => $now, ':actor' => $actor,
-        ]);
-        $this->event('HYPOTHESIS_EVIDENCE_RECORDED', null, null, $id, null, $actor, 'evidence_recorded', ['content_hash' => $hash], $now);
+        $this->transaction(function () use ($id, $description, $review, $observation, $evidence, $json, $hash, $now, $actor): void {
+            $stmt = $this->pdo->prepare(
+                'INSERT INTO memory_hypothesis_evidence
+                 (evidence_id,description,review_status,observation_state,source_ref,source_independence_group,observed_at,content_json,content_hash,created_at,created_by)
+                 VALUES (:id,:description,:review,:observation,:source,:group,:observed,:json,:hash,:created,:actor)'
+            );
+            $stmt->execute([
+                ':id' => $id, ':description' => $description, ':review' => $review, ':observation' => $observation,
+                ':source' => $evidence['source_ref'] ?? null, ':group' => $evidence['source_independence_group'] ?? null,
+                ':observed' => $evidence['observed_at'] ?? null, ':json' => $json, ':hash' => $hash,
+                ':created' => $now, ':actor' => $actor,
+            ]);
+            $this->event('HYPOTHESIS_EVIDENCE_RECORDED', null, null, $id, null, $actor, 'evidence_recorded', ['content_hash' => $hash], $now);
+        });
         return $this->getEvidence($id) ?? throw new RuntimeException('Evidence cannot be read back');
     }
 
