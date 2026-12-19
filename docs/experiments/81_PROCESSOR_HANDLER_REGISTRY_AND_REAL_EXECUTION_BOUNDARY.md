@@ -396,3 +396,17 @@ PSR-11 описывает общий интерфейс чтения запис�
 
 Полная реализация, нормативная трассировка и ограничения описаны в [EXP-82](82_INTERPRET_HANDLER_FIRST_BUILTIN_PROCESSOR_IMPLEMENTATION.md). EXP-81 продолжает владеть общим контрактом ProcessorHandler/Registry/Dispatcher; EXP-82 является первым предметным подключением этого контракта.
 
+
+
+## 16. Корректировка после AL-242 / EXP-83: второй встроенный handler
+
+Разделы 1–15 сохраняют исторический контракт EXP-81 и дополнение после EXP-82. Утверждение раздела 15 о том, что default registry содержит ровно один InterpretHandler, относится к состоянию после EXP-82 и до AL-242.
+
+Текущее состояние default registry:
+- interpret → InterpretHandler;
+- operations_research → OperationsResearchHandler.
+
+Второй handler не заменяет Interpret и не создаёт независимый разум. Его выбор требует явного структурированного запроса operationsResearch; обычная формулировка цели не запускает оптимизацию автоматически. При перегрузке Meta остаётся первым блокирующим процессором.
+
+Ограниченный набор исполняемых операций описан в [AL-242](../architecture/00AR-04_AL-AR04-242_CIVILIAN_OPERATIONS_RESEARCH_AND_RESOURCE_OPTIMIZATION.md). План из 40 сценариев и текущий статус NOT_RUN отражены в [EXP-83](83_AL242_CIVILIAN_OPERATIONS_RESEARCH_VALIDATION_PLAN.md).
+
