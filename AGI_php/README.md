@@ -25,9 +25,9 @@ including algorithms that are specified in the repository but **not yet** implem
 
 ### Processor execution boundary (EXP-81)
 
-Phase 7 dispatches the selected primary ProcessorId through an explicit ProcessorRegistry. The default registry currently includes only the built-in `InterpretHandler`; all other ProcessorId values remain unregistered. An explicitly supplied empty registry still returns `NOT_REGISTERED`. A registered handler can return `COMPLETED`; exceptions are recorded as `FAILED`. The TickCard stores `processor_execution`.
+Phase 7 dispatches the selected primary ProcessorId through an explicit ProcessorRegistry. The default registry includes the built-in `InterpretHandler` and the explicitly requested, bounded civilian `OperationsResearchHandler`; all other ProcessorId values remain unregistered. An explicitly supplied empty registry still returns `NOT_REGISTERED`. A registered handler can return `COMPLETED`; exceptions are recorded as `FAILED`. The TickCard stores `processor_execution`.
 
-The first subject-matter handler implements a conservative, structured-input interpretation pass for stage 3 of `03_REASONING_PIPELINE.md`. It preserves the complete source lemma, uses supplied annotations, marks limited lexical candidates and reports missing semantic work as `PARTIAL`. It does not generate a paraphrase or semantic roles from free text, resolve terms from an external dictionary, or verify semantic claims. Handler completion does **not** mean its output was verified or integrated: `integration_status` remains `NOT_ATTEMPTED`. Deferred processors are not launched automatically. See [EXP-81](../docs/experiments/81_PROCESSOR_HANDLER_REGISTRY_AND_REAL_EXECUTION_BOUNDARY.md) and [EXP-82](../docs/experiments/82_INTERPRET_HANDLER_FIRST_BUILTIN_PROCESSOR_IMPLEMENTATION.md) for the full contracts and limits.
+The Interpret handler preserves the complete source lemma, consumes supplied annotations, marks limited lexical candidates and reports missing semantic work as `PARTIAL`; it does not generate semantic structure from arbitrary free text or verify claims. The OperationsResearch handler accepts only an explicit structured civilian model and currently supports min-cost transportation, M/M/1 queue metrics and classical EOQ. It does not accept a human decision, write memory or authorize real-world action. Handler completion does **not** mean its output was independently verified or integrated: `integration_status` remains `NOT_ATTEMPTED`. Deferred processors are not launched automatically. See [EXP-81](../docs/experiments/81_PROCESSOR_HANDLER_REGISTRY_AND_REAL_EXECUTION_BOUNDARY.md), [EXP-82](../docs/experiments/82_INTERPRET_HANDLER_FIRST_BUILTIN_PROCESSOR_IMPLEMENTATION.md), [AL-242](../docs/architecture/00AR-04_AL-AR04-242_CIVILIAN_OPERATIONS_RESEARCH_AND_RESOURCE_OPTIMIZATION.md) and [EXP-83](../docs/experiments/83_AL242_CIVILIAN_OPERATIONS_RESEARCH_VALIDATION_PLAN.md) for contracts and limits.
 
 ## Core Sequence (one tick)
 
@@ -94,7 +94,7 @@ php bin/ithink.php help
 php bin/ithink.php slice
 php bin/ithink.php slice --output text
 
-# Full test suite (203 check() assertions are present in tests/run.php after EXP-82; this suite has not yet been executed locally. The last observed 173-check GitHub Actions result predates EXP-82; CL prohibits further Actions runs without owner approval.)
+# Full test suite (223 check() assertions are present in tests/run.php after EXP-83; this suite has not yet been executed locally. The last observed 173-check GitHub Actions result predates EXP-82; CL prohibits further Actions runs without owner approval.)
 php tests/run.php
 ```
 
@@ -115,6 +115,8 @@ AGI_php/
 │   ├── Router.php         # ProcessorId registry + Router R1–R5 + ActionSelector Go/NoGo/RPE/explore-exploit
 │   ├── ProcessorExecution.php # explicit ProcessorHandler contract, ProcessorRegistry allow-list and ProcessorDispatcher (NOT_REGISTERED/COMPLETED/FAILED)
 │   ├── InterpretHandler.php # first built-in Interpret stage-3 handler; conservative structured annotations and unresolved-field reporting
+│   ├── OperationsResearch.php # deterministic civilian transportation min-cost flow, M/M/1 queue and classical EOQ primitives
+│   ├── OperationsResearchHandler.php # explicit Engine adapter; result is not a decision, memory write or authorized action
 │   ├── ConfidenceAssessor.php # 63 Phase A–E (qualitative, no fake probability)
 │   ├── ConflictAnalyzer.php # 103 Phases A–G (MCS, source localization, explanations)
 │   ├── Contracts.php        # 74 typed operation contracts + G74-E01..E09 checker
