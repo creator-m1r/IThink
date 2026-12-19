@@ -330,7 +330,7 @@ final class OperationsResearch
             'schedule' => $schedule,
             'critical_task_ids' => $criticalTaskIds,
             'critical_path' => $criticalPath,
-            'critical_path_is_one_of_multiple_possible_paths' => true,
+            'additional_critical_paths_may_exist' => true,
             'method' => 'CRITICAL_PATH_METHOD_FORWARD_AND_BACKWARD_PASS',
             'assumptions' => [
                 'activity-on-node precedence graph is acyclic',
