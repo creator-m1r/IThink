@@ -1984,5 +1984,15 @@ $hklMissingPayloadResult = \IThink\AgiPhp\HistoricalKnowledgeLineageValidator::v
 check('Historical lineage validator rejects missing formal method definition', $hklMissingPayloadResult['valid'] === false);
 
 
+
+$hklUnknownType = $hklRecords;
+$hklUnknownType[0]['entity_type'] = 'UnknownEntity';
+$hklUnknownTypeResult = \IThink\AgiPhp\HistoricalKnowledgeLineageValidator::validateGraph($hklUnknownType, []);
+check('Historical lineage validator rejects unknown entity types without runtime warnings', $hklUnknownTypeResult['valid'] === false && in_array('records[0].entity_type:unsupported_value', $hklUnknownTypeResult['errors'], true));
+$hklDuplicateEdge = $hklRelations;
+$hklDuplicateEdge[] = $hklRelations[0];
+$hklDuplicateEdgeResult = \IThink\AgiPhp\HistoricalKnowledgeLineageValidator::validateGraph($hklRecords, $hklDuplicateEdge);
+check('Historical lineage validator rejects duplicate directed provenance edges', $hklDuplicateEdgeResult['valid'] === false);
+
 echo "\n=== Results: $pass passed, $fail failed ===\n";
 exit($fail === 0 ? 0 : 1);
