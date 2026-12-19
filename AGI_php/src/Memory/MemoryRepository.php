@@ -325,14 +325,25 @@ final class MemoryRepository
                     ':metadata' => self::encodeCanonical(['repository_ref' => $document['repository_ref'] ?? null, 'document_type' => $document['document_type']]),
                 ]);
             }
-            $lookup = $this->pdo->prepare('SELECT current_version FROM memory_documents WHERE document_id=:id');
+            $lookup = $this->pdo->prepare(
+                'SELECT d.current_version,d.source_path,d.document_type,d.title,v.content_sha256,v.identity_json,v.metadata_json,v.importer_version
+                 FROM memory_documents d JOIN memory_document_versions v ON v.document_id=d.document_id AND v.version_no=d.current_version
+                 WHERE d.document_id=:id'
+            );
             $lookup->execute([':id' => $document['document_id']]);
             $current = $lookup->fetch();
             if ($current) {
+                if ($current['source_path'] !== $document['source_path']) {
+                    throw new InvalidArgumentException('Document identity cannot be rebound to another source path');
+                }
                 $currentVersion = (int) $current['current_version'];
-                $hashQuery = $this->pdo->prepare('SELECT content_sha256 FROM memory_document_versions WHERE document_id=:id AND version_no=:version');
-                $hashQuery->execute([':id' => $document['document_id'], ':version' => $currentVersion]);
-                if (hash_equals((string) $hashQuery->fetchColumn(), $actualHash)) {
+                $sameSnapshot = hash_equals((string) $current['content_sha256'], $actualHash)
+                    && $current['document_type'] === $document['document_type']
+                    && $current['title'] === $document['title']
+                    && $current['identity_json'] === $identityJson
+                    && $current['metadata_json'] === $metadataJson
+                    && $current['importer_version'] === ($document['importer_version'] ?? '1.0.0');
+                if ($sameSnapshot) {
                     $this->pdo->commit();
                     return ['status' => 'UNCHANGED', 'document_id' => $document['document_id'], 'version_no' => $currentVersion, 'content_sha256' => $actualHash];
                 }
