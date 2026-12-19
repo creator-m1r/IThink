@@ -38,6 +38,11 @@ final class OperationsResearchHandler implements ProcessorHandler
                 self::number($request, 'annual_holding_cost_per_unit'),
             ),
             'critical_path' => $solver->criticalPathMethod($request['tasks'] ?? []),
+            'assignment' => $solver->solveAssignment(
+                $request['agents'] ?? [],
+                $request['tasks'] ?? [],
+                $request['costs'] ?? [],
+            ),
             default => throw new \InvalidArgumentException('Unsupported civilian operations-research operation: ' . $operation),
         };
 
@@ -62,6 +67,12 @@ final class OperationsResearchHandler implements ProcessorHandler
                 'Critical path: %s; project duration %s time units.',
                 $result['status'] === 'SCHEDULED' ? implode(' -> ', $result['critical_path']) : 'not available',
                 $result['project_duration'] === null ? 'unknown' : (string) $result['project_duration'],
+            ),
+            'assignment' => sprintf(
+                'Assignment model: %s; %d agents assigned; total cost %s.',
+                $result['status'],
+                count($result['assignments']),
+                $result['total_cost'] === null ? 'unknown' : (string) $result['total_cost'],
             ),
         };
 
