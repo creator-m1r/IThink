@@ -410,6 +410,7 @@ $handlerCard = $engineWithHandler->runTick([
 ]);
 check('Engine dispatches the selected primary handler', ($handlerCard->processorExecution['status'] ?? '') === 'COMPLETED', json_encode($handlerCard->processorExecution));
 check('Engine process summary comes from handler output', $handlerCard->processBrief === 'Engine invoked interpret handler', $handlerCard->processBrief);
+check('episode learning note preserves handler execution status', str_contains($card->learnNotes, 'handler_execution=NOT_REGISTERED') && str_contains($card->learnNotes, 'action_execution=NOT_ASSERTED'), $card->learnNotes);
 
 $violations = $card->validate();
 check('tick card validates', $violations === [], implode('; ', $violations));
