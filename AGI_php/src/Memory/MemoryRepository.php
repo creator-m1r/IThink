@@ -498,6 +498,28 @@ final class MemoryRepository
     }
 
 
+
+    /** @return list<array<string,mixed>> Append-only human review history for one extraction. */
+    public function listDocumentExtractionReviews(string $extractionId): array
+    {
+        if (trim($extractionId) === '') {
+            throw new InvalidArgumentException('Extraction ID is required');
+        }
+        $stmt = $this->pdo->prepare(
+            'SELECT review_id,extraction_id,decision,reviewer_id,reason,evidence_json,reviewed_at
+             FROM memory_document_extraction_reviews
+             WHERE extraction_id=:id
+             ORDER BY reviewed_at,review_id'
+        );
+        $stmt->execute([':id' => $extractionId]);
+        $rows = $stmt->fetchAll();
+        foreach ($rows as &$row) {
+            $row['evidence'] = json_decode($row['evidence_json'], true, 512, JSON_THROW_ON_ERROR);
+            unset($row['evidence_json']);
+        }
+        return $rows;
+    }
+
     /** @return list<array<string,mixed>> Current immutable document snapshots for explicit extraction runs. */
     public function listCurrentDocumentsForExtraction(int $limit = 5000): array
     {
