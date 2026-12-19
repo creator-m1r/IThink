@@ -330,11 +330,19 @@ final class Engine
         // ── Phase 10: Learn ──
         // Record episode (15 phase 9: each tick leaves an episode)
         $episodeId = 'tick-' . $this->tickNumber;
-        $learnNote = 'такт ' . $this->tickNumber . ': ' . $tc->processor . ' → ' . ($tc->act ?? 'нет действия');
+        $executionStatus = $tc->processorExecution['status'] ?? 'UNKNOWN';
+        $learnNote = 'такт ' . $this->tickNumber
+            . ': route=' . $tc->processor
+            . '; handler_execution=' . $executionStatus
+            . '; selected_action=' . ($tc->act ?? 'нет выбранного действия')
+            . '; action_execution=NOT_ASSERTED';
         $this->episodicBuffer->record([
             'context' => $activeIds,
             'processor' => $tc->processor,
-            'act' => $tc->act,
+            'processorExecutionStatus' => $executionStatus,
+            'processorExecution' => $tc->processorExecution,
+            'selectedAction' => $tc->act,
+            'actionExecutionStatus' => 'NOT_ASSERTED',
             'outcome' => $tc->outcome,
             'episodeId' => $episodeId,
             'tag' => 'tick',
@@ -347,7 +355,7 @@ final class Engine
         // verified by an external check (04 §5, 63). We add it as candidate here.
         $lessonCandidate = [
             'rule' => 'lesson from tick ' . $this->tickNumber,
-            'conditions' => 'outcome=' . ($tc->outcome ?? 'не задан') . ', error=' . ($tc->error ?? 'не задан'),
+            'conditions' => 'processor_execution=' . $executionStatus . ', action_execution=NOT_ASSERTED, outcome=' . ($tc->outcome ?? 'не задан') . ', error=' . ($tc->error ?? 'не задан'),
             'status' => 'candidate',
         ];
         $this->structuredStore->addRule($lessonCandidate);
