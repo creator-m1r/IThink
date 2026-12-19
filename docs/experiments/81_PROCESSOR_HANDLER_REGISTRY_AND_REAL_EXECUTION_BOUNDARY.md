@@ -2,7 +2,7 @@
 
 **Идентификатор:** EXP-81  
 **Дата:** 2026-12-19  
-**Статус:** IMPLEMENTED_L1 / PHP_CI_PASS_BASELINE_172 / LATEST_TRACE_TEST_CI_PENDING  
+**Статус:** IMPLEMENTED_L1 / PHP_CI_PASS_173 / FULL_WORKFLOW_PENDING  
 **Зрелость:** L1 — контракт и базовый диспетчер добавлены в PHP; предметные обработчики не зарегистрированы по умолчанию; полная интеграция компетенций и независимая эксплуатационная проверка не заявляются.  
 **Область:** `AGI_php/src/ProcessorExecution.php`, `Engine.php`, `TickCard.php`, autoload/Composer, `tests/run.php`.  
 **Нормативные основы:** единая когнитивная архитектура IThink; Router R1–R5; Workspace/Broadcast; 00BB runtime invariants; AL-073; AL-112/143; AL-187; EXP-80.  
@@ -365,3 +365,18 @@ PSR-11 описывает общий интерфейс чтения запис�
 
 Ранее workflow на промежуточном commit `2446d4f67a9fac0856a9e00c0b45efc881c0fd05` завершился ошибкой PHP parser из-за лишнего обратного слеша в fully qualified exception name. Исправление внесено в Engine, и последующий run для commit `6dff8844...` прошёл PHP test step, structural validation и C++ integration. Промежуточный отказ сохранён как история исправления, а не скрыт.
 
+
+
+## 14. Дополнение: исполнение статуса обработчика сохранено в эпизоде
+
+После первичной интеграции обнаружен ещё один риск ложной атрибуции: старый `learnNote` записывал `processor → action`, что можно было прочитать как подтверждение фактического исполнения, хотя handler мог иметь статус NOT_REGISTERED. Это исправлено в `Engine.php`.
+
+Теперь эпизод явно сохраняет:
+- `processorExecutionStatus`;
+- полный `processorExecution` record;
+- `selectedAction`;
+- `actionExecutionStatus = NOT_ASSERTED`.
+
+Текст learning note раздельно обозначает `route`, `handler_execution`, `selected_action` и `action_execution=NOT_ASSERTED`. Условия lesson candidate также содержат processor execution status. Это не позволяет записать выбор действия как доказательство выполненного внешнего действия.
+
+Добавлена 12-я проверка EXP-81: learning note сохраняет NOT_REGISTERED и NOT_ASSERTED. В workflow [50454658685](https://github.com/creator-m1r/IThink/actions/runs/50454658685), commit `4802978bdb79d5a74f2d02bffcaa0fc4b504e9fc`, PHP deterministic test step завершился SUCCESS. Текущий набор содержит **173 passed, 0 failed** (161 baseline + 12 новых проверок). На момент дополнения структурная проверка и последующие C++ steps ещё выполнялись; полный итог workflow пока не утверждается.
