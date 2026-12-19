@@ -863,6 +863,90 @@ final class OperationsResearch
         ];
     }
 
+    /**
+     * M/M/c queue metrics using the Erlang-B recursion and Erlang-C delay probability.
+     *
+     * Assumptions: Poisson arrivals, identical independent exponential servers,
+     * FCFS, infinite waiting room, no abandonment or priority classes.
+     * Rates must use the same time unit. This is not an empirical model-fit test.
+     */
+    public function mmcQueue(float $arrivalRate, float $serviceRate, int $servers): array
+    {
+        if (!is_finite($arrivalRate) || !is_finite($serviceRate)
+            || $arrivalRate < 0.0 || $serviceRate <= 0.0
+            || $servers < 1 || $servers > 10000) {
+            throw new \\InvalidArgumentException('arrivalRate must be finite and >= 0; serviceRate finite and > 0; servers between 1 and 10000');
+        }
+
+        $capacityRate = $servers * $serviceRate;
+        $offeredLoad = $arrivalRate / $serviceRate;
+        if (!is_finite($capacityRate) || !is_finite($offeredLoad)) {
+            throw new \\OverflowException('M/M/c rate arithmetic exceeds the supported floating-point range');
+        }
+        $utilization = $arrivalRate / $capacityRate;
+        if ($arrivalRate >= $capacityRate) {
+            return [
+                'status' => 'UNSTABLE',
+                'servers' => $servers,
+                'utilization' => $utilization,
+                'offered_load' => $offeredLoad,
+                'probability_wait' => null,
+                'Lq' => null, 'L' => null, 'Wq' => null, 'W' => null,
+                'reason' => 'arrival rate >= aggregate service capacity; stationary M/M/c means do not exist',
+                'assumptions' => ['Poisson arrivals', 'identical exponential servers', 'FCFS', 'infinite waiting room', 'no abandonment or priority classes'],
+            ];
+        }
+
+        // Erlang-B recursion avoids factorials and direct powers:
+        // B(0,a)=1; B(n,a)=a*B(n-1,a)/(n+a*B(n-1,a)).
+        $erlangB = 1.0;
+        for ($server = 1; $server <= $servers; $server++) {
+            $weighted = $offeredLoad * $erlangB;
+            $erlangB = $weighted / ($server + $weighted);
+        }
+
+        // Erlang-C probability that an arrival must wait.
+        $probabilityWait = $erlangB / (1.0 - $utilization + $utilization * $erlangB);
+        $spareCapacityRate = $capacityRate - $arrivalRate;
+        if ($spareCapacityRate <= 0.0 || !is_finite($spareCapacityRate)) {
+            throw new \\OverflowException('M/M/c spare service capacity is outside the supported numeric range');
+        }
+
+        $wq = $probabilityWait / $spareCapacityRate;
+        $w = $wq + (1.0 / $serviceRate);
+        $lq = $arrivalRate * $wq;
+        $l = $arrivalRate * $w;
+        foreach ([$probabilityWait, $wq, $w, $lq, $l] as $value) {
+            if (!is_finite($value)) {
+                throw new \\OverflowException('M/M/c result exceeds the supported floating-point range');
+            }
+        }
+
+        return [
+            'status' => 'STABLE_WITHIN_MMC_ASSUMPTIONS',
+            'servers' => $servers,
+            'utilization' => $utilization,
+            'offered_load' => $offeredLoad,
+            'erlang_b_blocking_probability' => $erlangB,
+            'probability_wait' => $probabilityWait,
+            'Lq' => $lq, 'L' => $l, 'Wq' => $wq, 'W' => $w,
+            'little_law_check' => [
+                'L_equals_lambda_W' => abs($l - $arrivalRate * $w) <= 1.0e-10,
+                'Lq_equals_lambda_Wq' => abs($lq - $arrivalRate * $wq) <= 1.0e-10,
+            ],
+            'assumptions' => [
+                'Poisson arrivals',
+                'identical independent exponential servers',
+                'first-come-first-served discipline',
+                'infinite waiting room',
+                'no abandonment, balking or priority classes',
+                'stationary regime with arrivalRate < servers * serviceRate',
+                'arrival and service rates use the same time unit',
+            ],
+            'warning' => 'The analytical result is conditional on M/M/c assumptions; empirical fit and real service performance are not verified.',
+        ];
+    }
+
     /** M/M/1 queue metrics; rates must use the same time unit. */
     public function mm1Queue(float $arrivalRate, float $serviceRate): array
     {
