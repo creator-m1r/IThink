@@ -2277,6 +2277,7 @@ if (!in_array('sqlite', PDO::getAvailableDrivers(), true)) {
     $memoryImport1 = \IThink\\AgiPhp\\Memory\\MemoryBootstrap::importLegacyKnowledgeDirectory($memoryRepository, $memoryKnowledgePath);
     $memoryImport2 = \IThink\\AgiPhp\\Memory\\MemoryBootstrap::importLegacyKnowledgeDirectory($memoryRepository, $memoryKnowledgePath);
     check('Legacy JSON knowledge imports into SQL once and remains idempotent', $memoryImport1['rules_imported'] > 0 && $memoryImport1['episodes_imported'] > 0 && $memoryImport2['rules_imported'] === 0 && $memoryImport2['episodes_imported'] === 0);
+    check('Legacy seed records retain explicit source provenance in SQL', (int) $memoryPdo->query('SELECT COUNT(*) FROM memory_record_sources')->fetchColumn() > 0 && (int) $memoryPdo->query('SELECT COUNT(*) FROM memory_episode_sources')->fetchColumn() > 0);
 
     $hkEmptyRepo = new \IThink\AgiPhp\HistoricalKnowledgeRepository(new PDO('sqlite::memory:'));
     $hkEmptyRepo->installSchema();
