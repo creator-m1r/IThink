@@ -44,6 +44,8 @@
 | EXP-103-36 | Multiple relation labels in one cell | All assignments retained and disagreement surfaced | NOT_STARTED |
 | EXP-103-37 | Same evidence is consistent with multiple hypotheses | Not over-counted as a unique discriminator | NOT_STARTED |
 | EXP-103-38 | Matrix does not infer truth from relation counts | ranking/probabilities null, decision NO_HYPOTHESIS_SELECTED | NOT_STARTED |
+| EXP-103-39 | All hypotheses have contradictions only from unverified/rejected/disputed evidence | Contradictions retained as provisional; no verified-contradiction branch trigger | NOT_STARTED |
+| EXP-103-40 | Explicit UNKNOWN relation in a matrix cell | Cell listed in unknown_cells and matrix status remains unresolved | NOT_STARTED |
 
 ## Acceptance
 
@@ -53,7 +55,9 @@
 - [ ] Reviewer disagreement is preserved.
 - [ ] Source-independence groups are visible without assuming unknown sources are independent.
 - [ ] Contradictions remain review items, not automatic falsification.
+- [ ] Provisional contradictions never trigger the all-hypotheses verified-contradiction flag.
+- [ ] Explicit UNKNOWN cells remain visible and keep the matrix unresolved.
 - [ ] All-hypotheses contradiction only opens a new inquiry branch.
 - [ ] No numeric score, ranking, posterior probability, or winner is generated.
 - [ ] Matrix version is deterministic and input-order invariant.
-- [ ] All 38 scenarios are manually executed before changing validation status.
+- [ ] All 40 scenarios are manually executed before changing validation status.
