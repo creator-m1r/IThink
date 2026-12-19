@@ -351,6 +351,11 @@ final class HypothesisMemoryRepository
         );
         $cells->execute([':id' => $matrixId, ':version' => $matrixVersion]);
         $row['cells'] = $cells->fetchAll();
+        foreach ($row['cells'] as &$cell) {
+            $cell['assignments'] = json_decode($cell['assignments_json'], true, 512, JSON_THROW_ON_ERROR);
+            unset($cell['assignments_json']);
+        }
+        unset($cell);
         return $row;
     }
 
