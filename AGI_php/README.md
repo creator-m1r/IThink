@@ -88,7 +88,7 @@ php bin/ithink.php help
 php bin/ithink.php slice
 php bin/ithink.php slice --output text
 
-# Full test suite (156 checks: core tick + AL-74…129 modules + Batch-2 slice + §6.4 failure scenarios + AL-195-A41 lineage regression fixtures)
+# Full test suite (161 checks in the last observed CI run; verify the current run for the latest count: core tick + AL-74…129 modules + Batch-2 slice + §6.4 failure scenarios + AL-195-A41 lineage regression fixtures)
 php tests/run.php
 ```
 
@@ -140,7 +140,7 @@ AGI_php/
 │   ├── WorldModelSufficiency.php # AL-125 world-model sufficiency (knowledge statuses, attributes, applicability scope)
 │   ├── SpatiotemporalModel.php  # AL-126 spatiotemporal model (frame ID + units, transform direction A←B)
 │   ├── AffordanceModel.php      # AL-127 affordance modeling and validation (14 components, no self-admission)
-│   ├── Batch2Slice.php         # Batch-2 chain orchestrator AL-107..127 on one Engine tick
+│   ├── Batch2Slice.php         # Batch-2 placeholder report; hard-coded fixture values, NOT an AL-107..127 orchestrator
 │   ├── DiscrepancyDiagnosis.php # AL-130 structured discrepancy diagnosis (fault hypothesis matrix)
 │   ├── InformationReachability.php # AL-105 information reachability / observability boundary map
 │   ├── NonObservation.php    # AL-104 non-observation / justified absence audit
@@ -240,6 +240,10 @@ normative texts remain untouched in `docs/`, per `ITHINK_NO_SIMPLIFICATION = TRU
   discovery, compositional concepts, relational operator induction.
 - Recipes 16–62, 64–102, 104–105 remain L1-specified only in this PHP core except where
   already consumed (63, 103, 86-routing targets); Engine tick behaviour is unchanged.
+
+### Batch-2 fixture implementation status
+
+`Batch2Slice::run()` currently returns a hard-coded synthetic report. It does not instantiate or execute the AL-107…127 component classes, does not call `Engine::runTick()`, and does not derive its reported values from runtime evidence. The Batch-2 checks in `tests/run.php` validate the shape and selected literal values of this report; they are not integration tests of the AL-107…127 chain. The CLI command `slice2` must therefore be treated as a placeholder demonstration, not as evidence that the full Batch-2 chain is integrated or executable.
 
 ## Philosophy
 
