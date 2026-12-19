@@ -307,3 +307,5 @@ IThink — не утверждение, что мозг работает как 
 - [HistoricalKnowledgeAnchor](AGI_php/src/HistoricalKnowledgeAnchor.php) — формирует переносимый unsigned anchor текущей головы цепочки и snapshot; проверяет канонический SHA-256 envelope; цифровая подпись и независимое внешнее хранение не реализованы.
 - [Спецификация HistoricalKnowledgeAnchor](docs/principles/HISTORICAL_KNOWLEDGE_ANCHOR_SPEC.md) — формат контрольной точки, процедура экспорта, границы доказательства, модель угроз и требования к будущему внешнему signer/verifier.
 - [EXP-91 — проверка HistoricalKnowledgeAnchor](docs/experiments/91_HISTORICAL_KNOWLEDGE_ANCHOR_VALIDATION_PLAN.md) — 30 сценариев; все NOT_STARTED, локальное исполнение не подтверждено.
+
+- [HistoricalKnowledgeAnchorVerifier](AGI_php/src/HistoricalKnowledgeAnchorVerifier.php) — сопоставляет ранее сохранённую контрольную точку с текущей или исторической последовательностью SQLite; различает точное совпадение, валидный префикс, расхождение и ошибку целостности. Для unsigned anchor доверие остаётся UNCONFIRMED.
