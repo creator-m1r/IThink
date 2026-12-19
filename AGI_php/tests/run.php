@@ -2375,6 +2375,52 @@ if (!in_array('sqlite', PDO::getAvailableDrivers(), true)) {
     check('SQL extraction review is append-only and does not mutate candidate', (int) $memoryPdo->query('SELECT COUNT(*) FROM memory_document_extraction_reviews')->fetchColumn() === 1 && (string) $memoryPdo->query("SELECT extraction_status FROM memory_document_extractions WHERE extraction_id='" . $sectionPersist['extraction_id'] . "'")->fetchColumn() === 'CANDIDATE');
     check('SQL extraction review history is readable without overwriting prior decisions', count($memoryRepository->listDocumentExtractionReviews($sectionPersist['extraction_id'])) === 1);
 
+    $passportSource = "# Паспорт алгоритма\n\n## Назначение\nРешение конкретной вычислительной задачи.\n\n## Входные данные\nЧисловой массив и параметры.\n\n## Шаги алгоритма\n1. Проверить вход.\n2. Выполнить операцию.\n\n## Выходные данные\nРезультат вычисления.\n";
+    $memoryRepository->storeDocumentSnapshot([
+        'document_id' => 'doc-memory-passport-test-001',
+        'source_path' => 'docs/test-memory-passport.md',
+        'document_type' => 'algorithm_specification',
+        'title' => 'Algorithm passport fixture',
+        'content_text' => $passportSource,
+        'content_sha256' => hash('sha256', $passportSource),
+    ]);
+    $passportDocument = [
+        'document_id' => 'doc-memory-passport-test-001',
+        'version_no' => 1,
+        'document_type' => 'algorithm_specification',
+        'content_text' => $passportSource,
+        'content_sha256' => hash('sha256', $passportSource),
+    ];
+    $passportSections = $sectionExtractor->extract($passportDocument);
+    foreach ($passportSections as $passportSection) {
+        $memoryRepository->storeDocumentExtraction($passportSection);
+        $memoryRepository->reviewDocumentExtraction(
+            'review-' . $passportSection['extraction_id'],
+            $passportSection['extraction_id'],
+            'ACCEPTED_FOR_STRUCTURING',
+            'owner',
+            'Fixture source section accepted for structuring test.'
+        );
+    }
+    $passportStructurer = new \IThink\AgiPhp\Memory\AlgorithmPassportStructurer($memoryPdo, $memoryRepository);
+    $passportResult = $passportStructurer->structureDocument('doc-memory-passport-test-001', 1);
+    check('SQL-driven passport structurer maps Russian heading aliases from registry data', $passportResult['status'] === 'STRUCTURED_CANDIDATE_CREATED' && $passportResult['field_count'] === 4);
+    check('Algorithm passport candidate remains provisional and non-executable', $passportResult['candidate_status'] === 'CANDIDATE' && $passportResult['scientific_verification'] === 'NOT_PERFORMED' && $passportResult['execution_authorized'] === false);
+    $passportCandidate = $memoryRepository->getStructuredCandidate($passportResult['candidate_id']);
+    check('Structured candidate retains exact extraction provenance for every field', count($passportCandidate['fields']) === 4 && count(array_unique(array_column($passportCandidate['fields'], 'extraction_id'))) === 4);
+    $passportRepeat = $passportStructurer->structureDocument('doc-memory-passport-test-001', 1);
+    check('Repeated structuring of the same accepted source-span set is idempotent', $passportRepeat['status'] === 'UNCHANGED' && $passportRepeat['candidate_id'] === $passportResult['candidate_id']);
+    $memoryRepository->reviewDocumentExtraction(
+        'review-revise-' . $passportSections[0]['extraction_id'],
+        $passportSections[0]['extraction_id'],
+        'NEEDS_REVISION',
+        'owner',
+        'Later review supersedes acceptance for future structuring.'
+    );
+    $passportAfterReview = $passportStructurer->structureDocument('doc-memory-passport-test-001', 1);
+    check('New review decision creates a new immutable candidate revision instead of overwriting history', $passportAfterReview['status'] === 'STRUCTURED_CANDIDATE_CREATED' && $passportAfterReview['candidate_id'] !== $passportResult['candidate_id']);
+
+
     unlink($documentFixtureRoot . '/docs/architecture/AL-AR04-124.md');
     unlink($documentFixtureRoot . '/skills/example/SKILL.md');
     rmdir($documentFixtureRoot . '/docs/architecture');
