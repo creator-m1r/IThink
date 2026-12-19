@@ -2316,19 +2316,19 @@ if (!in_array('sqlite', PDO::getAvailableDrivers(), true)) {
     $documentFixtureRoot = sys_get_temp_dir() . '/ithink-doc-import-' . bin2hex(random_bytes(6));
     mkdir($documentFixtureRoot . '/docs/architecture', 0770, true);
     mkdir($documentFixtureRoot . '/skills/example', 0770, true);
-    file_put_contents($documentFixtureRoot . '/docs/architecture/AL-AR04-TEST-002.md', "# AL-AR04-TEST-002 — Import fixture\n\nDistinctive fixture phrase for SQL document ingestion.\n");
+    file_put_contents($documentFixtureRoot . '/docs/architecture/AL-AR04-124.md', "# AL-AR04-124 — Import fixture\n\nDistinctive fixture phrase for SQL document ingestion.\n");
     file_put_contents($documentFixtureRoot . '/skills/example/SKILL.md', "# Fixture skill\n\nA skill specification fixture.\n");
     $documentImporter = new \IThink\AgiPhp\Memory\DocumentMemoryImporter($memoryRepository);
     $documentImport1 = $documentImporter->importRepository($documentFixtureRoot, ['docs', 'skills']);
     $documentImport2 = $documentImporter->importRepository($documentFixtureRoot, ['docs', 'skills']);
     check('Repository document importer classifies and stores every supported fixture file', $documentImport1['scanned_count'] === 2 && $documentImport1['imported_count'] === 2 && $documentImport1['failed_count'] === 0);
     check('Repository document importer is idempotent on unchanged files', $documentImport2['imported_count'] === 0 && $documentImport2['unchanged_count'] === 2);
-    $fixtureDocumentId = 'doc-' . substr(hash('sha256', 'docs/architecture/AL-AR04-TEST-002.md'), 0, 40);
+    $fixtureDocumentId = 'doc-' . substr(hash('sha256', 'docs/architecture/AL-AR04-124.md'), 0, 40);
     $fixtureDocument = $memoryRepository->getDocument($fixtureDocumentId);
-    check('Document importer preserves extracted identifier candidates without resolving identity', in_array('AL-AR04-TEST-002', $fixtureDocument['identity']['distinct_declared_ids'] ?? [], true) && ($fixtureDocument['identity']['canonical_document_selected'] ?? true) === false);
+    check('Document importer preserves extracted identifier candidates without resolving identity', in_array('AL-AR04-124', $fixtureDocument['identity']['distinct_declared_ids'] ?? [], true) && ($fixtureDocument['identity']['canonical_document_selected'] ?? true) === false);
     check('Document ingestion runs are retained in a separate append-only SQL table', (int) $memoryPdo->query('SELECT COUNT(*) FROM memory_document_ingestion_runs')->fetchColumn() === 2);
 
-    unlink($documentFixtureRoot . '/docs/architecture/AL-AR04-TEST-002.md');
+    unlink($documentFixtureRoot . '/docs/architecture/AL-AR04-124.md');
     unlink($documentFixtureRoot . '/skills/example/SKILL.md');
     rmdir($documentFixtureRoot . '/docs/architecture');
     rmdir($documentFixtureRoot . '/docs');
