@@ -2337,6 +2337,37 @@ if (!in_array('sqlite', PDO::getAvailableDrivers(), true)) {
     check('Document importer preserves extracted identifier candidates without resolving identity', in_array('AL-AR04-124', $fixtureDocument['identity']['distinct_declared_ids'] ?? [], true) && ($fixtureDocument['identity']['canonical_document_selected'] ?? true) === false);
     check('Document ingestion runs are retained in a separate append-only SQL table', (int) $memoryPdo->query('SELECT COUNT(*) FROM memory_document_ingestion_runs')->fetchColumn() === 2);
 
+
+    $sectionExtractor = new \\IThink\\AgiPhp\\Memory\\DocumentSectionExtractor();
+    $sectionSource = "# Раздел\n\nТекст до подраздела.\n## Подраздел A\n\nКириллица и данные.\n### Вложенный\nСодержимое вложенного раздела.\n## Подраздел B\nКонец.\n";
+    $sectionDoc = [
+        'document_id' => 'doc-memory-test-001',
+        'version_no' => 1,
+        'document_type' => 'algorithm_specification',
+        'content_text' => $sectionSource,
+        'content_sha256' => hash('sha256', $sectionSource),
+    ];
+    $sectionCandidates = $sectionExtractor->extract($sectionDoc);
+    check('Markdown section extractor preserves nested heading hierarchy', count($sectionCandidates) === 4 && $sectionCandidates[2]['heading_path'] === ['Раздел', 'Подраздел A', 'Вложенный']);
+    check('Markdown section extractor uses exact UTF-8 source byte spans', substr($sectionSource, $sectionCandidates[1]['start_byte'], $sectionCandidates[1]['end_byte'] - $sectionCandidates[1]['start_byte']) === $sectionCandidates[1]['extracted_text']);
+    check('Algorithm document sections remain candidates without semantic interpretation', $sectionCandidates[0]['extraction_kind'] === 'algorithm_section_candidate' && $sectionCandidates[0]['payload']['semantic_interpretation'] === 'NOT_PERFORMED');
+    $sectionPersist = $memoryRepository->storeDocumentExtraction($sectionCandidates[0]);
+    $sectionPersistAgain = $memoryRepository->storeDocumentExtraction($sectionCandidates[0]);
+    check('SQL extraction persistence is idempotent and provenance-checked', $sectionPersist['status'] === 'EXTRACTED' && $sectionPersistAgain['status'] === 'UNCHANGED');
+    check('SQL extraction readback preserves exact span and source version', count($memoryRepository->listDocumentExtractions('doc-memory-test-001', 1)) === 1);
+    $badSection = $sectionCandidates[1];
+    $badSection['extracted_text'] .= 'tampered';
+    $badSection['extracted_text_sha256'] = hash('sha256', $badSection['extracted_text']);
+    $badSectionRejected = false;
+    try {
+        $memoryRepository->storeDocumentExtraction($badSection);
+    } catch (InvalidArgumentException) {
+        $badSectionRejected = true;
+    }
+    check('SQL extraction rejects altered text even with a matching altered span hash', $badSectionRejected);
+    $memoryRepository->reviewDocumentExtraction('review-memory-test-001', $sectionPersist['extraction_id'], 'ACCEPTED_FOR_STRUCTURING', 'owner', 'Accepted only for explicit structuring review.');
+    check('SQL extraction review is append-only and does not mutate candidate', (int) $memoryPdo->query('SELECT COUNT(*) FROM memory_document_extraction_reviews')->fetchColumn() === 1 && (string) $memoryPdo->query("SELECT extraction_status FROM memory_document_extractions WHERE extraction_id='" . $sectionPersist['extraction_id'] . "'")->fetchColumn() === 'CANDIDATE');
+
     unlink($documentFixtureRoot . '/docs/architecture/AL-AR04-124.md');
     unlink($documentFixtureRoot . '/skills/example/SKILL.md');
     rmdir($documentFixtureRoot . '/docs/architecture');

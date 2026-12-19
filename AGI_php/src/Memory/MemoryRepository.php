@@ -392,6 +392,122 @@ final class MemoryRepository
         }
     }
 
+
+    /**
+     * Store one exact source span. The span must match the referenced immutable document version.
+     * Repeated extraction of the same key/version is idempotent.
+     */
+    public function storeDocumentExtraction(array $extraction): array
+    {
+        foreach (['extraction_id','document_id','document_version','extraction_key','extraction_kind','extractor_key','extractor_version','source_content_sha256','start_byte','end_byte','start_line','end_line','extracted_text','extracted_text_sha256'] as $field) {
+            if (!array_key_exists($field, $extraction)) {
+                throw new InvalidArgumentException('Missing document extraction field: ' . $field);
+            }
+        }
+        $document = $this->getDocument((string) $extraction['document_id'], (int) $extraction['document_version']);
+        if ($document === null) {
+            throw new InvalidArgumentException('Referenced document version does not exist');
+        }
+        if (!hash_equals((string) $document['content_sha256'], (string) $extraction['source_content_sha256'])) {
+            throw new InvalidArgumentException('Extraction source hash does not match document version');
+        }
+        $start = (int) $extraction['start_byte'];
+        $end = (int) $extraction['end_byte'];
+        $source = (string) $document['content_text'];
+        if ($start < 0 || $end < $start || $end > strlen($source)) {
+            throw new InvalidArgumentException('Extraction byte range is outside the source document');
+        }
+        $actualSpan = substr($source, $start, $end - $start);
+        if ($actualSpan !== (string) $extraction['extracted_text']
+            || !hash_equals(hash('sha256', $actualSpan), (string) $extraction['extracted_text_sha256'])) {
+            throw new InvalidArgumentException('Extracted text does not match its exact source byte range');
+        }
+        $now = $extraction['created_at'] ?? gmdate('Y-m-d\\TH:i:s\\Z');
+        $this->begin();
+        try {
+            $stmt = $this->pdo->prepare(
+                'INSERT OR IGNORE INTO memory_document_extractions
+                 (extraction_id,document_id,document_version,extraction_key,extraction_kind,extractor_key,extractor_version,source_content_sha256,start_byte,end_byte,start_line,end_line,heading_path_json,extracted_text,extracted_text_sha256,payload_json,extraction_status,created_at)
+                 VALUES (:id,:document,:version,:key,:kind,:extractor,:extractor_version,:source_hash,:start,:end,:start_line,:end_line,:heading_path,:text,:text_hash,:payload,:status,:created)'
+            );
+            $stmt->execute([
+                ':id' => $extraction['extraction_id'], ':document' => $extraction['document_id'],
+                ':version' => (int) $extraction['document_version'], ':key' => $extraction['extraction_key'],
+                ':kind' => $extraction['extraction_kind'], ':extractor' => $extraction['extractor_key'],
+                ':extractor_version' => $extraction['extractor_version'], ':source_hash' => $extraction['source_content_sha256'],
+                ':start' => $start, ':end' => $end, ':start_line' => (int) $extraction['start_line'],
+                ':end_line' => (int) $extraction['end_line'],
+                ':heading_path' => self::encodeCanonical($extraction['heading_path'] ?? []),
+                ':text' => $actualSpan, ':text_hash' => $extraction['extracted_text_sha256'],
+                ':payload' => self::encodeCanonical($extraction['payload'] ?? []),
+                ':status' => $extraction['extraction_status'] ?? 'CANDIDATE', ':created' => $now,
+            ]);
+            $lookup = $this->pdo->prepare('SELECT extraction_id,extracted_text_sha256 FROM memory_document_extractions WHERE document_id=:document AND document_version=:version AND extractor_key=:extractor AND extractor_version=:extractor_version AND extraction_key=:key');
+            $lookup->execute([
+                ':document' => $extraction['document_id'], ':version' => (int) $extraction['document_version'],
+                ':extractor' => $extraction['extractor_key'], ':extractor_version' => $extraction['extractor_version'],
+                ':key' => $extraction['extraction_key'],
+            ]);
+            $stored = $lookup->fetch();
+            if (!$stored || !hash_equals((string) $stored['extracted_text_sha256'], (string) $extraction['extracted_text_sha256'])) {
+                throw new RuntimeException('Extraction identity collision or inconsistent duplicate');
+            }
+            if ($stmt->rowCount() > 0) {
+                $this->event('MEMORY_DOCUMENT_EXTRACTION_CREATED', 'memory_document_extraction', (string) $stored['extraction_id'], (string) $now, 'document-section-extractor', 'source_span_extracted', [
+                    'document_id' => $extraction['document_id'], 'document_version' => (int) $extraction['document_version'],
+                    'extraction_kind' => $extraction['extraction_kind'], 'source_content_sha256' => $extraction['source_content_sha256'],
+                    'extracted_text_sha256' => $extraction['extracted_text_sha256'],
+                ]);
+            }
+            $this->pdo->commit();
+            return ['status' => $stmt->rowCount() > 0 ? 'EXTRACTED' : 'UNCHANGED', 'extraction_id' => $stored['extraction_id']];
+        } catch (\\Throwable $error) {
+            if ($this->pdo->inTransaction()) {
+                $this->pdo->rollBack();
+            }
+            throw $error;
+        }
+    }
+
+    /** Append a human review decision; prior decisions remain immutable. */
+    public function reviewDocumentExtraction(string $reviewId, string $extractionId, string $decision, string $reviewerId, string $reason, array $evidence = []): void
+    {
+        $allowed = ['ACCEPTED_FOR_STRUCTURING','REJECTED','NEEDS_REVISION','DEFERRED'];
+        if (!in_array($decision, $allowed, true) || trim($reviewId) === '' || trim($reviewerId) === '' || trim($reason) === '') {
+            throw new InvalidArgumentException('A valid review ID, decision, reviewer and reason are required');
+        }
+        $stmt = $this->pdo->prepare('INSERT INTO memory_document_extraction_reviews (review_id,extraction_id,decision,reviewer_id,reason,evidence_json,reviewed_at) VALUES (:id,:extraction,:decision,:reviewer,:reason,:evidence,:at)');
+        $stmt->execute([
+            ':id' => $reviewId, ':extraction' => $extractionId, ':decision' => $decision,
+            ':reviewer' => $reviewerId, ':reason' => $reason,
+            ':evidence' => self::encodeCanonical($evidence), ':at' => gmdate('Y-m-d\\TH:i:s\\Z'),
+        ]);
+        $this->event('MEMORY_DOCUMENT_EXTRACTION_REVIEWED', 'memory_document_extraction', $extractionId, gmdate('Y-m-d\\TH:i:s\\Z'), $reviewerId, $reason, [
+            'review_id' => $reviewId, 'decision' => $decision,
+        ]);
+    }
+
+    /** @return list<array<string,mixed>> */
+    public function listDocumentExtractions(string $documentId, ?int $version = null): array
+    {
+        $sql = 'SELECT * FROM memory_document_extractions WHERE document_id=:document';
+        $params = [':document' => $documentId];
+        if ($version !== null) {
+            $sql .= ' AND document_version=:version';
+            $params[':version'] = $version;
+        }
+        $sql .= ' ORDER BY document_version,start_byte,extraction_id';
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute($params);
+        $rows = $stmt->fetchAll();
+        foreach ($rows as &$row) {
+            $row['heading_path'] = json_decode($row['heading_path_json'], true, 512, JSON_THROW_ON_ERROR);
+            $row['payload'] = json_decode($row['payload_json'], true, 512, JSON_THROW_ON_ERROR);
+            unset($row['heading_path_json'], $row['payload_json']);
+        }
+        return $rows;
+    }
+
     /** Persist an append-only summary of one repository ingestion run. */
     public function recordDocumentIngestionRun(array $run): void
     {
