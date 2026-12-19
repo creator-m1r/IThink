@@ -62,6 +62,8 @@
 
 | EXP-96-53 | Source extraction kind is not algorithm_section_candidate | Operation graph persistence rejects the source span | NOT_STARTED |
 
+| EXP-96-54 | Explicit JSON graph CLI | Valid reviewed graph JSON is stored in SQL; no startup import or execution occurs | NOT_STARTED |
+
 ## Acceptance conditions
 
 1. Registry vocabularies are read from SQL, not embedded in PHP domain branches.
