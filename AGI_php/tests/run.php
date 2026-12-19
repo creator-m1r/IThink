@@ -2336,7 +2336,7 @@ if (!in_array('sqlite', PDO::getAvailableDrivers(), true)) {
     check('Document ingestion runs are retained in a separate append-only SQL table', (int) $memoryPdo->query('SELECT COUNT(*) FROM memory_document_ingestion_runs')->fetchColumn() === 2);
 
 
-    $sectionExtractor = new \\IThink\\AgiPhp\\Memory\\DocumentSectionExtractor();
+    $sectionExtractor = new \IThink\\AgiPhp\\Memory\\DocumentSectionExtractor();
     $sectionSource = "# Раздел\n\nТекст до подраздела.\n## Подраздел A\n\nКириллица и данные.\n### Вложенный\nСодержимое вложенного раздела.\n## Подраздел B\nКонец.\n";
     $memoryRepository->storeDocumentSnapshot([
         'document_id' => 'doc-memory-section-test-001',
@@ -2490,7 +2490,7 @@ if (!in_array('sqlite', PDO::getAvailableDrivers(), true)) {
     check('Operation graph snapshots are protected by append-only SQL triggers', $operationGraphUpdateRejected);
     check('Operation graph creation appends an immutable memory event', (int) $memoryPdo->query("SELECT COUNT(*) FROM memory_events WHERE entity_type='memory_operation_graph' AND entity_id='" . $operationGraphResult['graph_id'] . "'")->fetchColumn() === 1);
 
-    $expressionRepository = new \\IThink\\AgiPhp\\Memory\\AlgorithmExpressionRepository($memoryPdo, $memoryRepository);
+    $expressionRepository = new \IThink\\AgiPhp\\Memory\\AlgorithmExpressionRepository($memoryPdo, $memoryRepository);
     $expressionSpan = [
         'source_extraction_id' => $operationSection['extraction_id'],
         'source_start_byte' => $operationSection['start_byte'],
@@ -2564,7 +2564,7 @@ if (!in_array('sqlite', PDO::getAvailableDrivers(), true)) {
     $expressionUpdateRejected = false;
     try {
         $memoryPdo->exec("UPDATE memory_operation_expression_sets SET type_status='TYPE_CHECKED' WHERE expression_set_id='" . $expressionResult['expression_set_id'] . "'");
-    } catch (\\PDOException) {
+    } catch (\PDOException) {
         $expressionUpdateRejected = true;
     }
     check('Expression AST snapshots are protected by append-only SQL triggers', $expressionUpdateRejected);
