@@ -277,14 +277,19 @@ final class HistoricalKnowledgeRepository
                 $recordId = (string) $record['record_id'];
                 $logicalId = (string) ($record['logical_id'] ?? $recordId);
                 $payloadJson = self::encodeCanonical($record['payload']);
+                $supersedesRecordId = $record['supersedes_record_id'] ?? null;
+                $recordEnvelope = $record;
+                $recordEnvelope['logical_id'] = $logicalId;
+                $recordEnvelope['supersedes_record_id'] = $supersedesRecordId;
+                $recordEnvelopeJson = self::encodeCanonical($recordEnvelope);
                 $recordRows[] = [
                     'record' => $record,
                     'record_id' => $recordId,
                     'logical_id' => $logicalId,
-                    'supersedes_record_id' => $record['supersedes_record_id'] ?? null,
+                    'supersedes_record_id' => $supersedesRecordId,
                     'payload_json' => $payloadJson,
-                    'record_json' => self::encodeCanonical($record),
-                    'content_hash' => hash('sha256', self::encodeCanonical($record)),
+                    'record_json' => $recordEnvelopeJson,
+                    'content_hash' => hash('sha256', $recordEnvelopeJson),
                 ];
             }
             $relationRows = [];
@@ -292,14 +297,19 @@ final class HistoricalKnowledgeRepository
                 $relationId = (string) $relation['relation_id'];
                 $logicalId = (string) ($relation['logical_relation_id'] ?? $relationId);
                 $evidenceJson = self::encodeCanonical($relation['evidence_refs']);
+                $supersedesRelationId = $relation['supersedes_relation_id'] ?? null;
+                $relationEnvelope = $relation;
+                $relationEnvelope['logical_relation_id'] = $logicalId;
+                $relationEnvelope['supersedes_relation_id'] = $supersedesRelationId;
+                $relationEnvelopeJson = self::encodeCanonical($relationEnvelope);
                 $relationRows[] = [
                     'relation' => $relation,
                     'relation_id' => $relationId,
                     'logical_relation_id' => $logicalId,
-                    'supersedes_relation_id' => $relation['supersedes_relation_id'] ?? null,
+                    'supersedes_relation_id' => $supersedesRelationId,
                     'evidence_refs_json' => $evidenceJson,
-                    'relation_json' => self::encodeCanonical($relation),
-                    'content_hash' => hash('sha256', self::encodeCanonical($relation)),
+                    'relation_json' => $relationEnvelopeJson,
+                    'content_hash' => hash('sha256', $relationEnvelopeJson),
                 ];
             }
             $graphHash = hash('sha256', self::encodeCanonical([
@@ -626,13 +636,17 @@ final class HistoricalKnowledgeRepository
                 $payload = self::decodeJson($row['payload_json']);
                 $recordColumnExpectations = [
                     'record_id' => (string) ($record['record_id'] ?? ''),
-                    'logical_id' => (string) ($record['logical_id'] ?? ($record['record_id'] ?? '')),
-                    'supersedes_record_id' => $record['supersedes_record_id'] ?? null,
                     'entity_type' => (string) ($record['entity_type'] ?? ''),
                     'schema_version' => (string) ($record['schema_version'] ?? ''),
                     'created_at' => (string) ($record['created_at'] ?? ''),
                     'created_by' => (string) ($record['created_by'] ?? ''),
                 ];
+                if (array_key_exists('logical_id', $record)) {
+                    $recordColumnExpectations['logical_id'] = (string) $record['logical_id'];
+                }
+                if (array_key_exists('supersedes_record_id', $record)) {
+                    $recordColumnExpectations['supersedes_record_id'] = $record['supersedes_record_id'];
+                }
                 foreach ($recordColumnExpectations as $column => $expectedValue) {
                     if ($row[$column] !== $expectedValue) {
                         $errors[] = 'record_' . $column . '_column_mismatch:' . $row['record_id'];
@@ -662,14 +676,18 @@ final class HistoricalKnowledgeRepository
                 $evidenceRefs = self::decodeJson($row['evidence_refs_json']);
                 $relationColumnExpectations = [
                     'relation_id' => (string) ($relation['relation_id'] ?? ''),
-                    'logical_relation_id' => (string) ($relation['logical_relation_id'] ?? ($relation['relation_id'] ?? '')),
-                    'supersedes_relation_id' => $relation['supersedes_relation_id'] ?? null,
                     'from_record_id' => (string) ($relation['from_record_id'] ?? ''),
                     'relation_type' => (string) ($relation['relation_type'] ?? ''),
                     'to_record_id' => (string) ($relation['to_record_id'] ?? ''),
                     'created_at' => (string) ($relation['created_at'] ?? ''),
                     'created_by' => (string) ($relation['created_by'] ?? ''),
                 ];
+                if (array_key_exists('logical_relation_id', $relation)) {
+                    $relationColumnExpectations['logical_relation_id'] = (string) $relation['logical_relation_id'];
+                }
+                if (array_key_exists('supersedes_relation_id', $relation)) {
+                    $relationColumnExpectations['supersedes_relation_id'] = $relation['supersedes_relation_id'];
+                }
                 foreach ($relationColumnExpectations as $column => $expectedValue) {
                     if ($row[$column] !== $expectedValue) {
                         $errors[] = 'relation_' . $column . '_column_mismatch:' . $row['relation_id'];
