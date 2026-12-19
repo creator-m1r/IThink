@@ -101,10 +101,10 @@ final class AlgorithmOperationGraphRepository
                 throw new InvalidArgumentException('Unknown SQL operation node type: ' . $typeKey);
             }
             $source = $this->validateSourceSpan(
-                (string) $node['source_extraction_id'],
+                $this->requiredString($node['source_extraction_id'], 'source_extraction_id'),
                 $this->requiredInteger($node['source_start_byte'], 'source_start_byte'),
                 $this->requiredInteger($node['source_end_byte'], 'source_end_byte'),
-                (string) $node['source_excerpt'],
+                $this->requiredString($node['source_excerpt'], 'source_excerpt'),
                 $candidate,
                 $document
             );
@@ -121,10 +121,10 @@ final class AlgorithmOperationGraphRepository
                 'node_id' => $nodeId,
                 'node_key' => $key,
                 'node_type_key' => $typeKey,
-                'ordinal' => (int) ($node['ordinal'] ?? $index),
-                'label' => (string) ($node['label'] ?? ''),
-                'description' => (string) ($node['description'] ?? ''),
-                'payload' => is_array($node['payload'] ?? null) ? $node['payload'] : [],
+                'ordinal' => array_key_exists('ordinal', $node) ? $this->requiredInteger($node['ordinal'], 'ordinal') : $index,
+                'label' => $this->optionalString($node['label'] ?? '', 'label'),
+                'description' => $this->optionalString($node['description'] ?? '', 'description'),
+                'payload' => $this->optionalArray($node['payload'] ?? [], 'node.payload'),
                 'source' => $source,
             ];
         }
@@ -157,10 +157,10 @@ final class AlgorithmOperationGraphRepository
                 throw new InvalidArgumentException('Unknown SQL operation edge type: ' . $typeKey);
             }
             $source = $this->validateSourceSpan(
-                (string) $edge['source_extraction_id'],
+                $this->requiredString($edge['source_extraction_id'], 'source_extraction_id'),
                 $this->requiredInteger($edge['source_start_byte'], 'source_start_byte'),
                 $this->requiredInteger($edge['source_end_byte'], 'source_end_byte'),
-                (string) $edge['source_excerpt'],
+                $this->requiredString($edge['source_excerpt'], 'source_excerpt'),
                 $candidate,
                 $document
             );
@@ -181,8 +181,8 @@ final class AlgorithmOperationGraphRepository
                 'from_node_key' => $fromKey,
                 'to_node_key' => $toKey,
                 'edge_type_key' => $typeKey,
-                'condition' => is_array($edge['condition'] ?? null) ? $edge['condition'] : [],
-                'payload' => is_array($edge['payload'] ?? null) ? $edge['payload'] : [],
+                'condition' => $this->optionalArray($edge['condition'] ?? [], 'edge.condition'),
+                'payload' => $this->optionalArray($edge['payload'] ?? [], 'edge.payload'),
                 'source' => $source,
             ];
         }
@@ -199,7 +199,7 @@ final class AlgorithmOperationGraphRepository
                 }
             }
             $key = $this->requiredString($variable['variable_key'], 'variable_key');
-            $scope = (string) ($variable['scope_key'] ?? 'graph');
+            $scope = $this->optionalString($variable['scope_key'] ?? 'graph', 'scope_key');
             $identity = $scope . "\0" . $key;
             if (isset($variableKeys[$identity])) {
                 throw new InvalidArgumentException('Duplicate operation variable in scope: ' . $scope . '/' . $key);
@@ -214,10 +214,10 @@ final class AlgorithmOperationGraphRepository
                 throw new InvalidArgumentException('Unsupported variable mutability: ' . $mutability);
             }
             $source = $this->validateSourceSpan(
-                (string) $variable['source_extraction_id'],
+                $this->requiredString($variable['source_extraction_id'], 'source_extraction_id'),
                 $this->requiredInteger($variable['source_start_byte'], 'source_start_byte'),
                 $this->requiredInteger($variable['source_end_byte'], 'source_end_byte'),
-                (string) $variable['source_excerpt'],
+                $this->requiredString($variable['source_excerpt'], 'source_excerpt'),
                 $candidate,
                 $document
             );
@@ -229,7 +229,7 @@ final class AlgorithmOperationGraphRepository
                 'scope_key' => $scope,
                 'mutability' => $mutability,
                 'initial_value' => $variable['initial_value'] ?? null,
-                'description' => (string) ($variable['description'] ?? ''),
+                'description' => $this->optionalString($variable['description'] ?? '', 'description'),
                 'source' => $source,
             ];
         }
@@ -618,6 +618,22 @@ final class AlgorithmOperationGraphRepository
     {
         if (!is_int($value) || $value < 0) {
             throw new InvalidArgumentException('Operation graph field must be a non-negative integer: ' . $field);
+        }
+        return $value;
+    }
+
+    private function optionalString(mixed $value, string $field): string
+    {
+        if (!is_string($value)) {
+            throw new InvalidArgumentException('Operation graph field must be a string: ' . $field);
+        }
+        return $value;
+    }
+
+    private function optionalArray(mixed $value, string $field): array
+    {
+        if (!is_array($value)) {
+            throw new InvalidArgumentException('Operation graph field must be an array: ' . $field);
         }
         return $value;
     }
