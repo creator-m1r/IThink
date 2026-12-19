@@ -380,3 +380,19 @@ PSR-11 описывает общий интерфейс чтения запис�
 Текст learning note раздельно обозначает `route`, `handler_execution`, `selected_action` и `action_execution=NOT_ASSERTED`. Условия lesson candidate также содержат processor execution status. Это не позволяет записать выбор действия как доказательство выполненного внешнего действия.
 
 Добавлена 12-я проверка EXP-81: learning note сохраняет NOT_REGISTERED и NOT_ASSERTED. В workflow [50454658685](https://github.com/creator-m1r/IThink/actions/runs/50454658685), commit `4802978bdb79d5a74f2d02bffcaa0fc4b504e9fc`, PHP deterministic test step завершился SUCCESS. Текущий набор содержит **173 passed, 0 failed** (161 baseline + 12 новых проверок). На момент дополнения структурная проверка и последующие C++ steps ещё выполнялись; полный итог workflow пока не утверждается.
+
+
+## 15. Корректировка после EXP-82: первый встроенный предметный обработчик
+
+На момент исходной редакции EXP-81 реестр по умолчанию был пустым, и ни один предметный handler не регистрировался. Это историческое состояние изменено в EXP-82.
+
+Текущая конфигурация:
+- `ProcessorRegistry::withBuiltIns()` регистрирует ровно один обработчик: `interpret → InterpretHandler`;
+- все остальные ProcessorId остаются без встроенного handler;
+- явная передача пустого `ProcessorRegistry` сохраняет поведение `NOT_REGISTERED`;
+- Interpret использует ограниченный контракт структурированных лемм и не объявляет свободный текст понятым;
+- отсутствие парафраза, ролей, примеров, контрпримеров или определений остаётся `PARTIAL`;
+- semantic claims не верифицируются, integration status остаётся `NOT_ATTEMPTED`.
+
+Полная реализация, нормативная трассировка и ограничения описаны в [EXP-82](82_INTERPRET_HANDLER_FIRST_BUILTIN_PROCESSOR_IMPLEMENTATION.md). EXP-81 продолжает владеть общим контрактом ProcessorHandler/Registry/Dispatcher; EXP-82 является первым предметным подключением этого контракта.
+
