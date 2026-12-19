@@ -382,3 +382,31 @@ $report = (new ControlFlowDefiniteAssignmentAnalyzer())->analyze($graph, $effect
 ```
 
 Contract: `docs/architecture/09_CONTROL_FLOW_DEFINITE_ASSIGNMENT.md`. Manual validation: EXP-99, 35 scenarios, all NOT_STARTED. The analyzer uses only explicitly supplied node effects and selected control/exception edges; it does not infer effects, evaluate branch predicates, or execute graph nodes. The current graph hydration cannot distinguish absent initial value from explicit JSON null, so only non-null initial values count as definitely assigned. GitHub Actions (CL) must not be used without explicit owner approval.
+
+
+## Bounded symbolic path exploration
+
+The operation graph can be explored under explicitly reviewed Boolean edge predicates:
+
+```php
+use IThink\\AgiPhp\\Analysis\\SymbolicPathAnalyzer;
+
+$graph = $graphRepository->getGraph($graphId);
+if ($graph === null) {
+    throw new RuntimeException('Graph not found');
+}
+$edgePredicates = [
+    // Replace illustrative edge keys with actual verified graph edge keys.
+    'edge-true' => [['atom' => 'sensor_ready', 'polarity' => true, 'source' => 'verified-source-span']],
+    'edge-false' => [['atom' => 'sensor_ready', 'polarity' => false, 'source' => 'verified-source-span']],
+];
+$report = (new SymbolicPathAnalyzer())->analyze(
+    $graph,
+    $edgePredicates,
+    ['sequential', 'true', 'false', 'loop_body', 'loop_exit', 'exception'],
+    500,
+    128
+);
+```
+
+Contract: `docs/architecture/10_SYMBOLIC_PATH_EXPLORATION.md`. Manual validation: EXP-100, 32 scenarios, all NOT_STARTED. This is bounded enumeration with same-atom/opposite-polarity contradiction detection only. A path without a detected contradiction is not proven feasible. Loops are cut, and path/depth caps produce explicit incomplete results. GitHub Actions (CL) must not be used without explicit owner approval.
