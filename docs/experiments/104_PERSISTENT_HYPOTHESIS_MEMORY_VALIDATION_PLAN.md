@@ -49,6 +49,7 @@
 | EXP-104-41 | SQLite foreign keys disabled | Repository constructor/configuration re-enables them | NOT_STARTED |
 | EXP-104-42 | Concurrent revision with same expected version | Exactly one succeeds; stale writer fails | NOT_STARTED |
 | EXP-104-43 | Standalone SQLite smoke harness | Registration, revision, stale-write rejection, evidence linking, immutability and matrix round-trip pass | NOT_STARTED |
+| EXP-104-44 | Restore an earlier hypothesis version | Historical content is appended as a new current version; intervening history remains intact | NOT_STARTED |
 
 ## Acceptance
 
@@ -60,4 +61,4 @@
 - [ ] Failed matrix persistence leaves no partial snapshot or cells.
 - [ ] Audit events are append-only and carry canonical payload hashes.
 - [ ] No truth promotion, automatic falsification, ranking or execution authority is introduced.
-- [ ] All 43 scenarios are manually executed before changing validation status.
+- [ ] All 44 scenarios are manually executed before changing validation status.
