@@ -3,6 +3,9 @@ declare(strict_types=1);
 
 namespace IThink\AgiPhp;
 
+// ProcessorId is declared alongside Router in a multi-class source file.
+require_once __DIR__ . '/Router.php';
+
 /**
  * Processor execution boundary for the unified IThink runtime.
  *
