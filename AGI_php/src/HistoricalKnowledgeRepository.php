@@ -562,6 +562,10 @@ final class HistoricalKnowledgeRepository
         foreach ($this->pdo->query('SELECT * FROM hk_relations ORDER BY event_sequence, relation_id')->fetchAll() as $row) {
             try {
                 $relation = self::decodeJson($row['relation_json']);
+                $evidenceRefs = self::decodeJson($row['evidence_refs_json']);
+                if (($relation['evidence_refs'] ?? null) !== $evidenceRefs) {
+                    $errors[] = 'relation_evidence_column_mismatch:' . $row['relation_id'];
+                }
                 if (!hash_equals($row['content_hash'], hash('sha256', self::encodeCanonical($relation)))) {
                     $errors[] = 'relation_hash_mismatch:' . $row['relation_id'];
                 }
@@ -628,10 +632,11 @@ final class HistoricalKnowledgeRepository
         }
 
         $queue = [[$sourceRecordId, [$sourceRecordId]]];
+        $queueIndex = 0;
         $visited = [$sourceRecordId => true];
         $result = [];
-        while ($queue !== []) {
-            [$current, $path] = array_shift($queue);
+        while ($queueIndex < count($queue)) {
+            [$current, $path] = $queue[$queueIndex++];
             foreach ($adjacency[$current] ?? [] as $next) {
                 if (isset($visited[$next])) {
                     continue;
