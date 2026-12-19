@@ -87,7 +87,7 @@ Every atom should be created by a reviewed source-grounded translation and retai
 ## 8. Integration example
 
 \`\`\`php
-use IThink\\AgiPhp\\Analysis\\PropositionalLogicAnalyzer;
+use IThink\AgiPhp\Analysis\PropositionalLogicAnalyzer;
 
 $formulas = [
     ['id' => 'F-ready', 'formula' => ['op' => 'atom', 'name' => 'sensor_ready']],
