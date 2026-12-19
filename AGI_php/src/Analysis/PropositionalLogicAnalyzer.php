@@ -43,6 +43,7 @@ final class PropositionalLogicAnalyzer
             $normalized[$id] = $ast;
         }
 
+        ksort($normalized, SORT_STRING);
         $atoms = array_keys($atomSet);
         sort($atoms, SORT_STRING);
         $atomCount = count($atoms);
@@ -276,7 +277,7 @@ final class PropositionalLogicAnalyzer
             'atom' => $assignment[$node['name']],
             'const' => $node['value'],
             'not' => !$this->evaluate($node['arg'], $assignment),
-            'and' => $this->evaluateAll($node['args'], $assignment, true),
+            'and' => $this->evaluateAll($node['args'], $assignment),
             'or' => $this->evaluateAny($node['args'], $assignment),
             'implies' => !$this->evaluate($node['left'], $assignment) || $this->evaluate($node['right'], $assignment),
             'iff' => $this->evaluate($node['left'], $assignment) === $this->evaluate($node['right'], $assignment),
@@ -284,7 +285,7 @@ final class PropositionalLogicAnalyzer
         };
     }
 
-    private function evaluateAll(array $args, array $assignment, bool $unused): bool
+    private function evaluateAll(array $args, array $assignment): bool
     {
         foreach ($args as $arg) {
             if (!$this->evaluate($arg, $assignment)) {
