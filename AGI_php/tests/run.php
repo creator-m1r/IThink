@@ -2080,6 +2080,33 @@ if (!in_array('sqlite', PDO::getAvailableDrivers(), true)) {
         'different-repository'
     );
     check('Historical anchor verifier rejects repository identity mismatch', $hkAnchorWrongRepository['status'] === 'ANCHOR_REPOSITORY_ID_MISMATCH');
+
+    $hkGenesisPdo = new PDO('sqlite::memory:');
+    $hkGenesisRepository = new \\IThink\\AgiPhp\\HistoricalKnowledgeRepository($hkGenesisPdo);
+    $hkGenesisRepository->installSchema();
+    $hkGenesisAnchor = \\IThink\\AgiPhp\\HistoricalKnowledgeAnchor::createUnsigned(
+        $hkGenesisRepository,
+        'ithink-genesis-test',
+        'test-suite',
+        '2026-12-19T03:00:00Z'
+    );
+    $hkGenesisMatch = \\IThink\\AgiPhp\\HistoricalKnowledgeAnchorVerifier::verifyAgainstRepository(
+        $hkGenesisRepository,
+        $hkGenesisAnchor,
+        'ithink-genesis-test'
+    );
+    check('Historical anchor verifier accepts an unchanged genesis checkpoint', $hkGenesisMatch['status'] === 'ANCHOR_MATCH');
+    $hkGenesisAdvance = $hkGenesisRepository->appendGraph($hklRecords, $hklRelations, [
+        'created_by' => 'test-suite',
+        'reason' => 'Advance from genesis after external anchor',
+        'allow_open_lineage' => true,
+    ]);
+    $hkGenesisAncestor = \\IThink\\AgiPhp\\HistoricalKnowledgeAnchorVerifier::verifyAgainstRepository(
+        $hkGenesisRepository,
+        $hkGenesisAnchor,
+        'ithink-genesis-test'
+    );
+    check('Historical anchor verifier recognizes genesis as a prefix after repository growth', $hkGenesisAdvance['status'] === 'COMMITTED' && $hkGenesisAncestor['status'] === 'ANCHOR_IS_ANCESTOR');
     $hkLaterRelation = $hkRelationVersion;
     $hkLaterRelation['relation_id'] = 'rel-001-v3';
     $hkLaterRelation['logical_relation_id'] = 'rel-001';
