@@ -58,6 +58,8 @@
 
 | EXP-96-51 | Changed graph snapshot reuses node keys | Child node/edge/variable IDs remain unique to the new graph snapshot | NOT_STARTED |
 
+| EXP-96-52 | Malformed payload/condition metadata | Graph persistence rejects malformed non-array metadata instead of silently discarding it | NOT_STARTED |
+
 ## Acceptance conditions
 
 1. Registry vocabularies are read from SQL, not embedded in PHP domain branches.
