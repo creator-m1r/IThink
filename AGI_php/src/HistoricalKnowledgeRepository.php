@@ -635,8 +635,8 @@ final class HistoricalKnowledgeRepository
 
     /**
      * Deterministic JSON: associative keys are sorted recursively; list order
-     * is preserved. PHP's empty array is encoded as [] (never silently cast to
-     * an object); callers needing an empty JSON object must pass (object)[].
+     * is preserved. Only arrays and scalar JSON values are accepted. PHP's
+     * empty array is encoded as [] and is never silently cast to an object.
      */
     private static function encodeCanonical(mixed $value): string
     {
@@ -649,13 +649,8 @@ final class HistoricalKnowledgeRepository
 
     private static function normalizeCanonical(mixed $value): mixed
     {
-        if (is_object($value)) {
-            $properties = get_object_vars($value);
-            ksort($properties, SORT_STRING);
-            foreach ($properties as $key => $child) {
-                $properties[$key] = self::normalizeCanonical($child);
-            }
-            return (object) $properties;
+        if (is_object($value) || is_resource($value)) {
+            throw new InvalidArgumentException('Canonical JSON accepts arrays and scalar values only');
         }
         if (!is_array($value)) {
             return $value;
