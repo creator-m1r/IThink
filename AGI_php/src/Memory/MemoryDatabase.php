@@ -100,7 +100,7 @@ final class MemoryDatabase
             );
             $insert->execute([
                 ':id' => $schema[1],
-                ':at' => gmdate('Y-m-d\\TH:i:s\\Z'),
+                ':at' => gmdate('Y-m-d\TH:i:s\Z'),
                 ':description' => $schema[2],
             ]);
         }
