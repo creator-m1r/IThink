@@ -63,7 +63,8 @@ CREATE TABLE IF NOT EXISTS memory_operation_graph_nodes (
     source_excerpt TEXT NOT NULL,
     source_excerpt_sha256 TEXT NOT NULL,
     created_at TEXT NOT NULL,
-    UNIQUE (graph_id, node_key)
+    UNIQUE (graph_id, node_key),
+    UNIQUE (graph_id, node_id)
 );
 
 CREATE TABLE IF NOT EXISTS memory_operation_graph_edges (
