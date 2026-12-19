@@ -1,8 +1,8 @@
 name: structural validation
 
+# CL: automatic push/pull_request execution is prohibited. Manual dispatch also requires explicit owner authorization.
 on:
-  push:
-  pull_request:
+  workflow_dispatch:
 
 jobs:
   validate:
