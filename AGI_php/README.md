@@ -541,3 +541,43 @@ $historicalVersionOne = $hypothesisMemory->getHypothesis('H-A', 1);
 ```
 
 Revisions require an expected current version; stale writes are rejected. Evidence, evidence links and matrix snapshots are immutable. The repository does not establish truth, authenticate actors or automatically promote/falsify hypotheses. Contract: `docs/architecture/14_PERSISTENT_HYPOTHESIS_EVIDENCE_MEMORY.md`; manual validation: EXP-104, 44 scenarios, all NOT_STARTED. A standalone smoke harness is available at `php tests/hypothesis_memory_repository.php` (not yet executed). GitHub Actions (CL) must not be used without explicit owner approval.
+
+
+## Knowledge dependency and impact propagation (ALG-LOGIC-005)
+
+Migration `008_knowledge_dependency_impact.sql` installs a typed cross-registry dependency graph. Each edge explicitly points from a prerequisite/source to a dependent object. Endpoints can identify exact versions of hypotheses, conclusions, algorithms, skills, decisions or external entities; the analyzer never infers edges from text.
+
+```php
+use IThink\\AgiPhp\\Memory\\MemoryDatabase;
+use IThink\\AgiPhp\\Memory\\KnowledgeDependencyRepository;
+
+$pdo = MemoryDatabase::connectFromConfig();
+$database = new MemoryDatabase($pdo);
+$database->installSchema();
+$dependencies = new KnowledgeDependencyRepository($pdo);
+
+$dependencies->addDependency([
+    'dependency_id' => 'DEP-1',
+    'source_kind' => 'evidence',
+    'source_id' => 'E-17',
+    'dependent_kind' => 'hypothesis',
+    'dependent_id' => 'H-4',
+    'dependent_version' => '2',
+    'relation_type' => 'EVIDENCE_SUPPORTS_HYPOTHESIS',
+    'provenance' => ['review_ref' => 'review-2026-17'],
+], 'reviewer-1');
+
+$impact = $dependencies->analyzeAndStoreImpact(
+    'evidence',
+    'E-17',
+    null,
+    'evidence-review:E-17:change-1',
+    ['max_depth' => 32, 'max_nodes' => 1000, 'max_edges' => 5000],
+    'reviewer-1',
+    'upstream evidence changed; dependent knowledge requires review'
+);
+```
+
+The analyzer is breadth-first, deterministic, cycle-aware and explicitly bounded. A versioned root follows only edges with the exact source version; null is not a wildcard. Truncated reports are marked INCOMPLETE. The report and its ordered provenance paths are immutable. Reachable dependents receive `RECHECK_REQUIRED` review events; no lifecycle status, truth value, algorithm availability or skill authorization is changed.
+
+Contract: [ALG-LOGIC-005](../docs/architecture/15_KNOWLEDGE_DEPENDENCY_AND_IMPACT_PROPAGATION.md). Manual validation: [EXP-105](../docs/experiments/105_KNOWLEDGE_DEPENDENCY_IMPACT_VALIDATION_PLAN.md), 48 scenarios, all NOT_STARTED. Smoke harness: `php tests/knowledge_dependency_impact.php` (not yet executed). GitHub Actions (CL) must not be used without explicit owner approval.
