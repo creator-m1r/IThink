@@ -242,8 +242,8 @@ final class AlgorithmExpressionRepository
             }
 
             $rootKey = $this->requiredString($expression['root_node_key'], 'root_node_key');
-            if (!isset($nodes[$rootKey]) || isset($parents[$rootKey])) {
-                throw new InvalidArgumentException('Expression must declare one existing root node without a parent');
+            if (!isset($nodes[$rootKey])) {
+                throw new InvalidArgumentException('Expression root node does not exist');
             }
             $roots = [];
             foreach (array_keys($nodes) as $nodeKey) {
@@ -254,6 +254,9 @@ final class AlgorithmExpressionRepository
             $structuralIssues = [];
             if (count($roots) !== 1 || $roots[0] !== $rootKey) {
                 $structuralIssues[] = ['code' => 'EXPRESSION_ROOT_COUNT', 'roots' => $roots, 'declared_root' => $rootKey];
+            }
+            if (isset($parents[$rootKey])) {
+                $structuralIssues[] = ['code' => 'DECLARED_ROOT_HAS_PARENT', 'root_node_key' => $rootKey];
             }
             $visited = [];
             $active = [];
