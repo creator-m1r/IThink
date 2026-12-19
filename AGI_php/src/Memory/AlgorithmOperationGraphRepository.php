@@ -377,6 +377,33 @@ final class AlgorithmOperationGraphRepository
                 ]);
             }
 
+            $eventPayload = MemoryRepository::encodeCanonical([
+                'candidate_id' => $candidate['candidate_id'],
+                'graph_revision' => $revision,
+                'graph_content_sha256' => $graphHash,
+                'node_count' => count($nodes),
+                'edge_count' => count($edges),
+                'variable_count' => count($variables),
+                'structural_status' => $structuralReport['status'],
+                'execution_authorized' => false,
+            ]);
+            $eventInsert = $this->pdo->prepare(
+                'INSERT INTO memory_events
+                 (event_id,event_type,entity_type,entity_id,occurred_at,actor_id,reason,payload_json,payload_hash)
+                 VALUES (:id,:type,:entity_type,:entity_id,:at,:actor,:reason,:payload,:hash)'
+            );
+            $eventInsert->execute([
+                ':id' => bin2hex(random_bytes(16)),
+                ':type' => 'MEMORY_OPERATION_GRAPH_CREATED',
+                ':entity_type' => 'memory_operation_graph',
+                ':entity_id' => $graphId,
+                ':at' => $now,
+                ':actor' => 'algorithm-operation-graph-repository',
+                ':reason' => 'source_grounded_operation_graph_persisted',
+                ':payload' => $eventPayload,
+                ':hash' => hash('sha256', $eventPayload),
+            ]);
+
             $this->pdo->commit();
             return [
                 'status' => 'OPERATION_GRAPH_CREATED',
