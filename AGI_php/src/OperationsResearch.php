@@ -287,36 +287,51 @@ final class OperationsResearch
             ];
         }
 
-        // Return one deterministic critical path. Other critical paths may also exist.
+        // Iterative DFS avoids recursive call-stack growth on long project chains.
+        // Every zero-float task in a valid CPM DAG has a zero-float successor
+        // on a route to a project-finishing terminal task.
         $criticalPath = [];
         $pathFound = false;
-        $findPath = function (string $taskId, array $path) use (
-            &$findPath, &$criticalPath, &$pathFound, $successors,
-            $earliestStart, $earliestFinish, $latestStart, $latestFinish,
-            $tasks, $projectDuration
-        ): void {
-            if ($pathFound) return;
-            $path[] = $taskId;
-            if ($successors[$taskId] === [] && $earliestFinish[$taskId] === $projectDuration
-                && $latestFinish[$taskId] === $projectDuration) {
-                $criticalPath = $path;
-                $pathFound = true;
-                return;
+        $visitedCritical = [];
+        foreach ($topological as $root) {
+            if (($tasks[$root]['predecessors'] ?? []) !== []
+                || $earliestStart[$root] !== 0
+                || $latestStart[$root] !== 0
+                || isset($visitedCritical[$root])) {
+                continue;
             }
-            foreach ($successors[$taskId] as $successor) {
-                if ($latestStart[$taskId] === $earliestStart[$taskId]
-                    && $latestStart[$successor] === $earliestStart[$successor]
-                    && $earliestFinish[$taskId] === $earliestStart[$successor]) {
-                    $findPath($successor, $path);
+            $parent = [$root => null];
+            $visitedCritical[$root] = true;
+            $stack = [['task' => $root, 'next_successor' => 0]];
+            while ($stack !== []) {
+                $top = count($stack) - 1;
+                $taskId = $stack[$top]['task'];
+                if ($successors[$taskId] === []
+                    && $earliestFinish[$taskId] === $projectDuration
+                    && $latestFinish[$taskId] === $projectDuration) {
+                    $cursor = $taskId;
+                    while ($cursor !== null) {
+                        $criticalPath[] = $cursor;
+                        $cursor = $parent[$cursor];
+                    }
+                    $criticalPath = array_reverse($criticalPath);
+                    $pathFound = true;
+                    break 2;
                 }
-            }
-        };
-        foreach ($topological as $taskId) {
-            if (($tasks[$taskId]['predecessors'] ?? []) === []
-                && $earliestStart[$taskId] === 0
-                && $latestStart[$taskId] === 0) {
-                $findPath($taskId, []);
-                if ($pathFound) break;
+                $nextIndex = $stack[$top]['next_successor'];
+                if ($nextIndex >= count($successors[$taskId])) {
+                    array_pop($stack);
+                    continue;
+                }
+                $successor = $successors[$taskId][$nextIndex];
+                $stack[$top]['next_successor']++;
+                $isCriticalEdge = $latestStart[$taskId] === $earliestStart[$taskId]
+                    && $latestStart[$successor] === $earliestStart[$successor]
+                    && $earliestFinish[$taskId] === $earliestStart[$successor];
+                if (!$isCriticalEdge || isset($visitedCritical[$successor])) continue;
+                $visitedCritical[$successor] = true;
+                $parent[$successor] = $taskId;
+                $stack[] = ['task' => $successor, 'next_successor' => 0];
             }
         }
 
@@ -330,7 +345,6 @@ final class OperationsResearch
             'schedule' => $schedule,
             'critical_task_ids' => $criticalTaskIds,
             'critical_path' => $criticalPath,
-            'additional_critical_paths_may_exist' => true,
             'method' => 'CRITICAL_PATH_METHOD_FORWARD_AND_BACKWARD_PASS',
             'assumptions' => [
                 'activity-on-node precedence graph is acyclic',
