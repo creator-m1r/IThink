@@ -231,6 +231,17 @@ final class MemoryRepository
         ]);
     }
 
+    public function linkSource(string $recordId, string $sourceId, string $role = 'origin'): void
+    {
+        if (trim($recordId) === '' || trim($sourceId) === '' || trim($role) === '') {
+            throw new InvalidArgumentException('Record, source and role identifiers are required');
+        }
+        $stmt = $this->pdo->prepare(
+            'INSERT INTO memory_record_sources (record_id,source_id,source_role) VALUES (:record,:source,:role)'
+        );
+        $stmt->execute([':record' => $recordId, ':source' => $sourceId, ':role' => $role]);
+    }
+
     public function addEvidence(array $evidence): void
     {
         foreach (['evidence_id', 'record_id', 'source_id', 'evidence_type'] as $field) {
@@ -346,7 +357,7 @@ final class MemoryRepository
             $stmt->execute([':id' => $recordId, ':label' => (string) ($content['canonical_label'] ?? $content['label'] ?? ''), ':definition' => (string) ($content['definition'] ?? ''), ':language' => (string) ($content['language_code'] ?? 'und')]);
         } elseif ($type === 'fact') {
             $stmt = $this->pdo->prepare('INSERT INTO memory_facts (record_id,subject_key,predicate_key,object_json,truth_status,valid_from,valid_until) VALUES (:id,:subject,:predicate,:object,:status,:from,:until)');
-            $stmt->execute([':id' => $recordId, ':subject' => (string) ($content['subject_key'] ?? ''), ':predicate' => (string) ($content['predicate_key'] ?? ''), ':object' => self::encodeCanonical($content['object'] ?? []), ':status' => (string) ($content['truth_status'] ?? 'unverified'), ':from' => $content['valid_from'] ?? null, ':until' => $content['valid_until'] ?? null]);
+            $stmt->execute([':id' => $recordId, ':subject' => (string) ($content['subject_key'] ?? ''), ':predicate' => (string) ($content['predicate_key'] ?? ''), ':object' => self::encodeCanonical(is_array($content['object'] ?? null) ? $content['object'] : ['value' => $content['object'] ?? null]), ':status' => (string) ($content['truth_status'] ?? 'unverified'), ':from' => $content['valid_from'] ?? null, ':until' => $content['valid_until'] ?? null]);
         } elseif ($type === 'rule') {
             $stmt = $this->pdo->prepare('INSERT INTO memory_rules (record_id,rule_expression,conditions_json,verification_status,scope_json) VALUES (:id,:expression,:conditions,:verification,:scope)');
             $stmt->execute([':id' => $recordId, ':expression' => (string) ($content['rule'] ?? $content['rule_expression'] ?? ''), ':conditions' => self::encodeCanonical(is_array($content['conditions'] ?? null) ? $content['conditions'] : ['text' => (string) ($content['conditions'] ?? '')]), ':verification' => (string) ($content['verification_status'] ?? 'pending'), ':scope' => self::encodeCanonical(is_array($content['scope'] ?? null) ? $content['scope'] : ['boundary' => (string) ($content['scope'] ?? $content['boundary'] ?? '')])]);
