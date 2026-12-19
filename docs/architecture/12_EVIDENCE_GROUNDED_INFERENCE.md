@@ -41,7 +41,7 @@ A rule is active only if at least one of its evidence records is VERIFIED. A rul
 
 A rule fires when every signed premise has at least one admitted fact with exactly the same atom ID and polarity. The engine does not use closed-world reasoning: missing positive facts do not create negative facts, and missing negative facts do not create positive facts.
 
-Each combination of premise fact IDs produces a distinct support record. Support IDs are deterministic hashes of the rule ID and sorted premise fact IDs. Derived fact IDs are deterministic hashes of the signed conclusion. Multiple independent derivations can support the same derived fact.
+Each combination of premise fact IDs produces a distinct support record. Support IDs are deterministic hashes of the rule ID and sorted premise fact IDs. Premises are normalized into deterministic order before combinations are enumerated. Derived fact IDs are deterministic hashes of the signed conclusion. Multiple independent derivations can support the same derived fact.
 
 A derived support records:
 - conclusion fact ID;
