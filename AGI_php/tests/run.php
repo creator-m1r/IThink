@@ -1994,5 +1994,11 @@ $hklDuplicateEdge[] = $hklRelations[0];
 $hklDuplicateEdgeResult = \IThink\AgiPhp\HistoricalKnowledgeLineageValidator::validateGraph($hklRecords, $hklDuplicateEdge);
 check('Historical lineage validator rejects duplicate directed provenance edges', $hklDuplicateEdgeResult['valid'] === false);
 
+
+$hklEmpty = \IThink\AgiPhp\HistoricalKnowledgeLineageValidator::validateGraph([], []);
+check('Historical lineage validator rejects an empty graph as complete lineage', $hklEmpty['valid'] === false && $hklEmpty['status'] === 'INVALID');
+$hklSourceOnly = \IThink\AgiPhp\HistoricalKnowledgeLineageValidator::validateGraph([$hklRecords[0]], []);
+check('Historical lineage validator keeps an isolated source in open-lineage state', $hklSourceOnly['valid'] === true && $hklSourceOnly['status'] === 'VALID_WITH_OPEN_LINEAGE');
+
 echo "\n=== Results: $pass passed, $fail failed ===\n";
 exit($fail === 0 ? 0 : 1);
