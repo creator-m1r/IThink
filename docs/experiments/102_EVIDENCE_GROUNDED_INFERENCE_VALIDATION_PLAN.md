@@ -42,12 +42,14 @@
 | EXP-102-34 | maxDerivations reached | Incomplete status | NOT_STARTED |
 | EXP-102-35 | Zero or negative bounds | Input rejected | NOT_STARTED |
 | EXP-102-36 | Verified evidence metadata | Evidence metadata preserved | NOT_STARTED |
+| EXP-102-37 | Alternative derivations feed a later rule | Recursive premise/support links remain distinct; evidence is not flattened across alternatives | NOT_STARTED |
 
 ## Acceptance
 
 - [ ] Unverified/rejected/disputed facts never enter the admitted fact index.
 - [ ] Rules without verified support never fire.
-- [ ] Every derivation records rule, exact premise fact IDs, and evidence IDs.
+- [ ] Every derivation records rule, exact premise fact IDs, and that rule's evidence IDs.
+- [ ] Recursive support references preserve alternative proof branches without flattening their evidence.
 - [ ] Multiple supports are retained.
 - [ ] Opposite polarity is reported as unresolved conflict.
 - [ ] Absence never implies negation.
