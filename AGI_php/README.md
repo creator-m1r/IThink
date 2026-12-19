@@ -511,4 +511,4 @@ $relations = [
 $report = (new CompetingHypothesisMatrixAnalyzer())->analyze($hypotheses, $evidence, $relations);
 ```
 
-Contract: `docs/architecture/13_COMPETING_HYPOTHESIS_EVIDENCE_MATRIX.md`. Manual validation: EXP-103, 40 scenarios, all NOT_STARTED. The analyzer is a pure bounded analysis component: persistence, immutable revision history and evidence review remain separate responsibilities. GitHub Actions (CL) must not be used without explicit owner approval.
+Contract: `docs/architecture/13_COMPETING_HYPOTHESIS_EVIDENCE_MATRIX.md`. Manual validation: EXP-103, 41 scenarios, all NOT_STARTED. The analyzer is a pure bounded analysis component: persistence, immutable revision history and evidence review remain separate responsibilities. GitHub Actions (CL) must not be used without explicit owner approval.
