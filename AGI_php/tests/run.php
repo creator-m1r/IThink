@@ -2338,8 +2338,16 @@ if (!in_array('sqlite', PDO::getAvailableDrivers(), true)) {
 
     $sectionExtractor = new \\IThink\\AgiPhp\\Memory\\DocumentSectionExtractor();
     $sectionSource = "# Раздел\n\nТекст до подраздела.\n## Подраздел A\n\nКириллица и данные.\n### Вложенный\nСодержимое вложенного раздела.\n## Подраздел B\nКонец.\n";
+    $memoryRepository->storeDocumentSnapshot([
+        'document_id' => 'doc-memory-section-test-001',
+        'source_path' => 'docs/test-memory-sections.md',
+        'document_type' => 'algorithm_specification',
+        'title' => 'Memory section extraction fixture',
+        'content_text' => $sectionSource,
+        'content_sha256' => hash('sha256', $sectionSource),
+    ]);
     $sectionDoc = [
-        'document_id' => 'doc-memory-test-001',
+        'document_id' => 'doc-memory-section-test-001',
         'version_no' => 1,
         'document_type' => 'algorithm_specification',
         'content_text' => $sectionSource,
@@ -2352,7 +2360,7 @@ if (!in_array('sqlite', PDO::getAvailableDrivers(), true)) {
     $sectionPersist = $memoryRepository->storeDocumentExtraction($sectionCandidates[0]);
     $sectionPersistAgain = $memoryRepository->storeDocumentExtraction($sectionCandidates[0]);
     check('SQL extraction persistence is idempotent and provenance-checked', $sectionPersist['status'] === 'EXTRACTED' && $sectionPersistAgain['status'] === 'UNCHANGED');
-    check('SQL extraction readback preserves exact span and source version', count($memoryRepository->listDocumentExtractions('doc-memory-test-001', 1)) === 1);
+    check('SQL extraction readback preserves exact span and source version', count($memoryRepository->listDocumentExtractions('doc-memory-section-test-001', 1)) === 1);
     $badSection = $sectionCandidates[1];
     $badSection['extracted_text'] .= 'tampered';
     $badSection['extracted_text_sha256'] = hash('sha256', $badSection['extracted_text']);
