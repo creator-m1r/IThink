@@ -102,6 +102,17 @@ final class ProcessorHandlerResult
  */
 final class ProcessorRegistry
 {
+    /**
+     * Built-in allow-list. Only handlers whose contracts are implemented and
+     * audited may be added here; all other ProcessorId values stay unregistered.
+     */
+    public static function withBuiltIns(): self
+    {
+        $registry = new self();
+        $registry->register(ProcessorId::Interpret->value, new InterpretHandler());
+        return $registry;
+    }
+
     /** @var array<string,ProcessorHandler> */
     private array $handlers = [];
 
