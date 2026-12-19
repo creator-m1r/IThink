@@ -96,7 +96,7 @@ final class MemoryRepository
         $now = gmdate('Y-m-d\TH:i:s\Z');
         $this->begin();
         try {
-            $query = $this->pdo->prepare('SELECT current_version,lifecycle_status FROM memory_records WHERE record_id=:id');
+            $query = $this->pdo->prepare('SELECT current_version,lifecycle_status,record_type FROM memory_records WHERE record_id=:id');
             $query->execute([':id' => $recordId]);
             $row = $query->fetch();
             if (!$row) {
@@ -107,6 +107,7 @@ final class MemoryRepository
             $this->insertVersion($recordId, $version, $json, $hash, $newStatus, $now, $actor, $reason);
             $update = $this->pdo->prepare('UPDATE memory_records SET current_version=:version,lifecycle_status=:status WHERE record_id=:id');
             $update->execute([':version' => $version, ':status' => $newStatus, ':id' => $recordId]);
+            $this->updateTypedProjection($recordId, (string) $row['record_type'], $content);
             $this->event('MEMORY_RECORD_REVISED', 'memory_record', $recordId, $now, $actor, $reason, [
                 'version' => $version, 'content_hash' => $hash,
             ]);
@@ -253,6 +254,13 @@ final class MemoryRepository
 
 
 
+    public function isEmpty(): bool
+    {
+        $records = (int) $this->pdo->query('SELECT COUNT(*) FROM memory_records')->fetchColumn();
+        $episodes = (int) $this->pdo->query('SELECT COUNT(*) FROM memory_episodes')->fetchColumn();
+        return $records === 0 && $episodes === 0;
+    }
+
     /** @return list<array<string,mixed>> */
     public function listRecords(string $recordType, ?string $status = null, int $limit = 500): array
     {
@@ -348,6 +356,27 @@ final class MemoryRepository
         } elseif ($type === 'skill') {
             $stmt = $this->pdo->prepare('INSERT INTO memory_skills (record_id,skill_key,skill_version,skill_spec_json,lifecycle_status) VALUES (:id,:key,:version,:spec,:status)');
             $stmt->execute([':id' => $recordId, ':key' => (string) ($content['skill_key'] ?? $recordId), ':version' => (string) ($content['version'] ?? '1'), ':spec' => self::encodeCanonical($content), ':status' => (string) ($content['status'] ?? 'candidate')]);
+        }
+    }
+
+
+    private function updateTypedProjection(string $recordId, string $type, array $content): void
+    {
+        if ($type === 'concept') {
+            $stmt = $this->pdo->prepare('UPDATE memory_concepts SET canonical_label=:label,definition=:definition,language_code=:language WHERE record_id=:id');
+            $stmt->execute([':label' => (string) ($content['canonical_label'] ?? $content['label'] ?? ''), ':definition' => (string) ($content['definition'] ?? ''), ':language' => (string) ($content['language_code'] ?? 'und'), ':id' => $recordId]);
+        } elseif ($type === 'fact') {
+            $stmt = $this->pdo->prepare('UPDATE memory_facts SET subject_key=:subject,predicate_key=:predicate,object_json=:object,truth_status=:status,valid_from=:from,valid_until=:until WHERE record_id=:id');
+            $stmt->execute([':subject' => (string) ($content['subject_key'] ?? ''), ':predicate' => (string) ($content['predicate_key'] ?? ''), ':object' => self::encodeCanonical($content['object'] ?? []), ':status' => (string) ($content['truth_status'] ?? 'unverified'), ':from' => $content['valid_from'] ?? null, ':until' => $content['valid_until'] ?? null, ':id' => $recordId]);
+        } elseif ($type === 'rule') {
+            $stmt = $this->pdo->prepare('UPDATE memory_rules SET rule_expression=:expression,conditions_json=:conditions,verification_status=:verification,scope_json=:scope WHERE record_id=:id');
+            $stmt->execute([':expression' => (string) ($content['rule'] ?? $content['rule_expression'] ?? ''), ':conditions' => self::encodeCanonical(is_array($content['conditions'] ?? null) ? $content['conditions'] : ['text' => (string) ($content['conditions'] ?? '')]), ':verification' => (string) ($content['verification_status'] ?? $content['status'] ?? 'pending'), ':scope' => self::encodeCanonical(is_array($content['scope'] ?? null) ? $content['scope'] : ['boundary' => (string) ($content['scope'] ?? $content['boundary'] ?? '')]), ':id' => $recordId]);
+        } elseif ($type === 'algorithm') {
+            $stmt = $this->pdo->prepare('UPDATE memory_algorithms SET algorithm_key=:key,input_contract_json=:input,operation_steps_json=:steps,output_contract_json=:output,verification_status=:verification WHERE record_id=:id');
+            $stmt->execute([':key' => (string) ($content['algorithm_key'] ?? $recordId), ':input' => self::encodeCanonical($content['input_contract'] ?? []), ':steps' => self::encodeCanonical($content['steps'] ?? $content['operation_steps'] ?? []), ':output' => self::encodeCanonical($content['output_contract'] ?? []), ':verification' => (string) ($content['verification_status'] ?? 'candidate'), ':id' => $recordId]);
+        } elseif ($type === 'skill') {
+            $stmt = $this->pdo->prepare('UPDATE memory_skills SET skill_key=:key,skill_version=:version,skill_spec_json=:spec,lifecycle_status=:status WHERE record_id=:id');
+            $stmt->execute([':key' => (string) ($content['skill_key'] ?? $recordId), ':version' => (string) ($content['version'] ?? '1'), ':spec' => self::encodeCanonical($content), ':status' => (string) ($content['status'] ?? 'candidate'), ':id' => $recordId]);
         }
     }
 
