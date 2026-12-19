@@ -2054,27 +2054,27 @@ if (!in_array('sqlite', PDO::getAvailableDrivers(), true)) {
     check('Historical repository returns the committed event hash', isset($hkAppend['event_hash'], $hkAppend['payload_hash']) && strlen($hkAppend['event_hash']) === 64 && strlen($hkAppend['payload_hash']) === 64);
 
     $hkAnchorEventCountBefore = (int) $hkPdo->query('SELECT COUNT(*) FROM hk_events')->fetchColumn();
-    $hkAnchor = \IThink\\AgiPhp\\HistoricalKnowledgeAnchor::createUnsigned(
+    $hkAnchor = \IThink\AgiPhp\HistoricalKnowledgeAnchor::createUnsigned(
         $hkRepository,
         'ithink-historical-knowledge-main',
         'test-suite',
         '2026-12-19T02:00:00Z'
     );
-    $hkAnchorCheck = \IThink\\AgiPhp\\HistoricalKnowledgeAnchor::verifyUnsignedEnvelope($hkAnchor);
+    $hkAnchorCheck = \IThink\AgiPhp\HistoricalKnowledgeAnchor::verifyUnsignedEnvelope($hkAnchor);
     check('Historical anchor exports the verified current chain head and snapshot', $hkAnchor['payload']['event_count'] === 3 && $hkAnchor['payload']['head_sequence'] === 3 && strlen($hkAnchor['payload']['head_event_hash']) === 64 && strlen($hkAnchor['payload']['snapshot_hash']) === 64);
     check('Historical anchor validates its unsigned canonical payload digest', $hkAnchorCheck['status'] === 'UNSIGNED_ENVELOPE_VALID' && $hkAnchorCheck['signature_status'] === 'NOT_VERIFIED_NO_SIGNATURE');
     check('Historical anchor export does not append or mutate repository events', (int) $hkPdo->query('SELECT COUNT(*) FROM hk_events')->fetchColumn() === $hkAnchorEventCountBefore);
     $hkTamperedAnchor = $hkAnchor;
     $hkTamperedAnchor['payload']['exported_by'] = 'forged-exporter';
-    check('Historical anchor detects payload modification without digest update', \IThink\\AgiPhp\\HistoricalKnowledgeAnchor::verifyUnsignedEnvelope($hkTamperedAnchor)['status'] === 'UNSIGNED_ENVELOPE_INVALID');
+    check('Historical anchor detects payload modification without digest update', \IThink\AgiPhp\HistoricalKnowledgeAnchor::verifyUnsignedEnvelope($hkTamperedAnchor)['status'] === 'UNSIGNED_ENVELOPE_INVALID');
 
-    $hkAnchorComparison = \IThink\\AgiPhp\\HistoricalKnowledgeAnchorVerifier::verifyAgainstRepository(
+    $hkAnchorComparison = \IThink\AgiPhp\HistoricalKnowledgeAnchorVerifier::verifyAgainstRepository(
         $hkRepository,
         $hkAnchor,
         'ithink-historical-knowledge-main'
     );
     check('Historical anchor verifier matches the exact repository state', $hkAnchorComparison['status'] === 'ANCHOR_MATCH' && $hkAnchorComparison['anchor_trust_status'] === 'UNCONFIRMED');
-    $hkAnchorWrongRepository = \IThink\\AgiPhp\\HistoricalKnowledgeAnchorVerifier::verifyAgainstRepository(
+    $hkAnchorWrongRepository = \IThink\AgiPhp\HistoricalKnowledgeAnchorVerifier::verifyAgainstRepository(
         $hkRepository,
         $hkAnchor,
         'different-repository'
@@ -2082,15 +2082,15 @@ if (!in_array('sqlite', PDO::getAvailableDrivers(), true)) {
     check('Historical anchor verifier rejects repository identity mismatch', $hkAnchorWrongRepository['status'] === 'ANCHOR_REPOSITORY_ID_MISMATCH');
 
     $hkGenesisPdo = new PDO('sqlite::memory:');
-    $hkGenesisRepository = new \IThink\\AgiPhp\\HistoricalKnowledgeRepository($hkGenesisPdo);
+    $hkGenesisRepository = new \IThink\AgiPhp\HistoricalKnowledgeRepository($hkGenesisPdo);
     $hkGenesisRepository->installSchema();
-    $hkGenesisAnchor = \IThink\\AgiPhp\\HistoricalKnowledgeAnchor::createUnsigned(
+    $hkGenesisAnchor = \IThink\AgiPhp\HistoricalKnowledgeAnchor::createUnsigned(
         $hkGenesisRepository,
         'ithink-genesis-test',
         'test-suite',
         '2026-12-19T03:00:00Z'
     );
-    $hkGenesisMatch = \IThink\\AgiPhp\\HistoricalKnowledgeAnchorVerifier::verifyAgainstRepository(
+    $hkGenesisMatch = \IThink\AgiPhp\HistoricalKnowledgeAnchorVerifier::verifyAgainstRepository(
         $hkGenesisRepository,
         $hkGenesisAnchor,
         'ithink-genesis-test'
@@ -2101,7 +2101,7 @@ if (!in_array('sqlite', PDO::getAvailableDrivers(), true)) {
         'reason' => 'Advance from genesis after external anchor',
         'allow_open_lineage' => true,
     ]);
-    $hkGenesisAncestor = \IThink\\AgiPhp\\HistoricalKnowledgeAnchorVerifier::verifyAgainstRepository(
+    $hkGenesisAncestor = \IThink\AgiPhp\HistoricalKnowledgeAnchorVerifier::verifyAgainstRepository(
         $hkGenesisRepository,
         $hkGenesisAnchor,
         'ithink-genesis-test'
@@ -2117,7 +2117,7 @@ if (!in_array('sqlite', PDO::getAvailableDrivers(), true)) {
         'reason' => 'Advance repository after external anchor',
         'created_at' => '2026-12-21T00:00:00Z',
     ]);
-    $hkAnchorAncestor = \IThink\\AgiPhp\\HistoricalKnowledgeAnchorVerifier::verifyAgainstRepository(
+    $hkAnchorAncestor = \IThink\AgiPhp\HistoricalKnowledgeAnchorVerifier::verifyAgainstRepository(
         $hkRepository,
         $hkAnchor,
         'ithink-historical-knowledge-main'
@@ -2128,8 +2128,8 @@ if (!in_array('sqlite', PDO::getAvailableDrivers(), true)) {
     $hkFakeSignedAnchor['payload']['key_id'] = 'untrusted-key';
     $hkFakeSignedAnchor['payload']['signature'] = 'not-a-real-signature';
     $hkFakeSignedAnchor['payload']['signature_status'] = 'SIGNED';
-    $hkFakeSignedAnchor['payload_hash'] = hash('sha256', \IThink\\AgiPhp\\HistoricalKnowledgeAnchor::encodeCanonical($hkFakeSignedAnchor['payload']));
-    check('Historical anchor rejects fabricated signature metadata in unsigned verifier', \IThink\\AgiPhp\\HistoricalKnowledgeAnchor::verifyUnsignedEnvelope($hkFakeSignedAnchor)['status'] === 'UNSIGNED_ENVELOPE_INVALID');
+    $hkFakeSignedAnchor['payload_hash'] = hash('sha256', \IThink\AgiPhp\HistoricalKnowledgeAnchor::encodeCanonical($hkFakeSignedAnchor['payload']));
+    check('Historical anchor rejects fabricated signature metadata in unsigned verifier', \IThink\AgiPhp\HistoricalKnowledgeAnchor::verifyUnsignedEnvelope($hkFakeSignedAnchor)['status'] === 'UNSIGNED_ENVELOPE_INVALID');
 
     $hkEventCountBeforeFailure = (int) $hkPdo->query('SELECT COUNT(*) FROM hk_events')->fetchColumn();
     $hkChainCountBeforeFailure = (int) $hkPdo->query('SELECT COUNT(*) FROM hk_event_chain')->fetchColumn();
@@ -2238,9 +2238,9 @@ if (!in_array('sqlite', PDO::getAvailableDrivers(), true)) {
 
     // Durable SQL memory foundation: schema, versions, provenance, episodes and legacy import.
     $memoryPdo = new PDO('sqlite::memory:');
-    $memoryDatabase = \IThink\\AgiPhp\\Memory\\MemoryDatabase::fromPdo($memoryPdo);
+    $memoryDatabase = \IThink\AgiPhp\Memory\MemoryDatabase::fromPdo($memoryPdo);
     $memoryDatabase->installSchema(dirname(__DIR__, 2) . '/database/schema/001_memory_core.sql');
-    $memoryRepository = new \IThink\\AgiPhp\\Memory\\MemoryRepository($memoryPdo);
+    $memoryRepository = new \IThink\AgiPhp\Memory\MemoryRepository($memoryPdo);
     $memoryRecord = $memoryRepository->storeRecord([
         'record_id' => 'memory-test-rule-001',
         'namespace' => 'test',
@@ -2264,7 +2264,7 @@ if (!in_array('sqlite', PDO::getAvailableDrivers(), true)) {
     $memoryRepository->relate('memory-test-relation-001', 'memory-test-concept-001', 'related_to', 'memory-test-rule-001');
     check('SQL memory keeps concepts and relations in dedicated tables', (int) $memoryPdo->query('SELECT COUNT(*) FROM memory_concepts')->fetchColumn() === 1 && (int) $memoryPdo->query('SELECT COUNT(*) FROM memory_relations')->fetchColumn() === 1);
     $memoryRepository->recordEpisode('memory-test-episode-001', ['tick' => 1, 'tag' => 'test', 'context' => ['x']], 1);
-    $memoryEpisodeBuffer = new \IThink\\AgiPhp\\Memory\\EpisodicBuffer($memoryRepository);
+    $memoryEpisodeBuffer = new \IThink\AgiPhp\Memory\EpisodicBuffer($memoryRepository);
     check('SQL episodic memory survives adapter reconstruction', $memoryEpisodeBuffer->count() === 1 && count($memoryEpisodeBuffer->recent(1)) === 1);
     $memoryAppendOnly = false;
     try {
@@ -2274,8 +2274,8 @@ if (!in_array('sqlite', PDO::getAvailableDrivers(), true)) {
     }
     check('SQL memory rejects modification of historical knowledge versions', $memoryAppendOnly);
     $memoryKnowledgePath = dirname(__DIR__) . '/knowledge';
-    $memoryImport1 = \IThink\\AgiPhp\\Memory\\MemoryBootstrap::importLegacyKnowledgeDirectory($memoryRepository, $memoryKnowledgePath);
-    $memoryImport2 = \IThink\\AgiPhp\\Memory\\MemoryBootstrap::importLegacyKnowledgeDirectory($memoryRepository, $memoryKnowledgePath);
+    $memoryImport1 = \IThink\AgiPhp\Memory\MemoryBootstrap::importLegacyKnowledgeDirectory($memoryRepository, $memoryKnowledgePath);
+    $memoryImport2 = \IThink\AgiPhp\Memory\MemoryBootstrap::importLegacyKnowledgeDirectory($memoryRepository, $memoryKnowledgePath);
     check('Legacy JSON knowledge imports into SQL once and remains idempotent', $memoryImport1['rules_imported'] > 0 && $memoryImport1['episodes_imported'] > 0 && $memoryImport2['rules_imported'] === 0 && $memoryImport2['episodes_imported'] === 0);
     check('Legacy seed records retain explicit source provenance in SQL', (int) $memoryPdo->query('SELECT COUNT(*) FROM memory_record_sources')->fetchColumn() > 0 && (int) $memoryPdo->query('SELECT COUNT(*) FROM memory_episode_sources')->fetchColumn() > 0);
 
