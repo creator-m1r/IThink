@@ -393,6 +393,7 @@ $interpretResult = $interpretHandler->execute($interpretInvocation);
 $interpretRecord = $interpretResult->output['records'][0] ?? [];
 check('Interpret complete structured packet is recognized', ($interpretRecord['interpretation_status'] ?? '') === 'STRUCTURED_INPUT_COMPLETE');
 check('Interpret preserves exact source quote', ($interpretRecord['source_layer']['source_quote'] ?? '') === 'Если давление повышается, клапан открывается.');
+check('Interpret retains complete original lemma record', ($interpretRecord['source_layer']['original_record']['sourceQuote'] ?? '') === 'Если давление повышается, клапан открывается.');
 check('Interpret detects conditional clause as unverified candidate', ($interpretRecord['interpretation_layer']['conditions'][0]['status'] ?? '') === 'SCOPE_UNVERIFIED');
 check('Interpret keeps own conclusion separate and absent', ($interpretRecord['own_conclusion_layer']['created'] ?? true) === false);
 check('Interpret does not promote semantic claims to verified', ($interpretResult->output['semantic_claims_verified'] ?? true) === false);
@@ -405,6 +406,7 @@ $negationResult = $interpretHandler->execute(new ProcessorInvocation(
     ['lemmas' => [['id' => 'L-I2', 'formulation' => 'Датчик не передаёт сигнал.', 'type' => 'O']]]
 ));
 check('Interpret detects negation marker without guessing its scope', ($negationResult->output['records'][0]['interpretation_layer']['negation']['status'] ?? '') === 'SCOPE_UNRESOLVED');
+check('Interpret does not assign a negation boolean from a lexical marker', ($negationResult->output['records'][0]['interpretation_layer']['negation']['value'] ?? 'not-null') === null);
 check('Interpret does not invent a paraphrase for incomplete lemma', ($negationResult->output['records'][0]['interpretation_layer']['paraphrase'] ?? 'not-null') === null);
 
 $termResult = $interpretHandler->execute(new ProcessorInvocation(
