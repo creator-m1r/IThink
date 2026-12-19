@@ -296,3 +296,16 @@ normative texts remain untouched in `docs/`, per `ITHINK_NO_SIMPLIFICATION = TRU
 ## License
 
 MIT (see composer.json).
+
+## Durable SQL Memory Core v1
+
+The CLI initializes a local SQLite database at `var/memory/ithink.sqlite` and passes a SQL-backed `MemoryRepository` into `Engine`. The database is outside Git. The first CLI run imports the legacy rules and episodes JSON package only when the SQL memory has no records or episodes. Subsequent runtime knowledge reads/writes use SQL.
+
+- Schema: `../database/schema/001_memory_core.sql`
+- Infrastructure-only connection config: `config/memory.php`
+- Database bootstrap: `src/Memory/MemoryDatabase.php`
+- Knowledge repository: `src/Memory/MemoryRepository.php`
+- Legacy seed importer: `src/Memory/MemoryBootstrap.php`
+- Explicit initialization: `php bin/memory-init.php`
+
+The Engine's episodic buffer and structured rule store use SQL when a repository is injected. Tests or isolated callers that instantiate `Engine` without a repository retain the in-memory adapter. This is a deliberate dependency-injection boundary, not a second production knowledge store.
