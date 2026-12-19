@@ -16,9 +16,10 @@ require_once __DIR__ . '/Router.php';
  * - The returned record distinguishes missing, failed and completed execution.
  * - A completed handler result is NOT automatically accepted into shared state.
  *
- * This file intentionally provides no default subject-matter handlers. An
- * absent handler must remain NOT_REGISTERED rather than being represented by
- * a descriptive string as if the operation had run.
+ * The default allow-list is deliberately narrow and is declared in
+ * ProcessorRegistry::withBuiltIns(). Current entries are explicit, bounded
+ * handlers; every absent ProcessorId remains NOT_REGISTERED rather than being
+ * represented by a descriptive string as if the operation had run.
  */
 
 interface ProcessorHandler
