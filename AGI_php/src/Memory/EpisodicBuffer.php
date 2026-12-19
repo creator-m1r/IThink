@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace IThink\\AgiPhp\\Memory;
+namespace IThink\AgiPhp\Memory;
 
 /**
  * Episodic memory adapter. With MemoryRepository it persists every episode in
@@ -23,7 +23,7 @@ final class EpisodicBuffer
     public function record(array $episode): void
     {
         $e = $episode + [
-            'timestamp' => gmdate('Y-m-d\\TH:i:s\\Z'),
+            'timestamp' => gmdate('Y-m-d\TH:i:s\Z'),
             'tick' => $episode['tick'] ?? (count($this->episodes) + 1),
         ];
         $context = $episode['context'] ?? [];
@@ -83,7 +83,7 @@ final class EpisodicBuffer
     public function clear(): void
     {
         if ($this->repository !== null) {
-            throw new \\LogicException('Persistent episodic memory cannot be cleared; use an explicit retention procedure');
+            throw new \LogicException('Persistent episodic memory cannot be cleared; use an explicit retention procedure');
         }
         $this->episodes = [];
         $this->tags = [];
