@@ -181,7 +181,14 @@ final class HistoricalKnowledgeRepository
 
         $this->pdo->beginTransaction();
         try {
-                $validationGraph = $this->composeValidationGraph($records, $relations);
+            $existingChainIntegrity = $this->verifyEventChain();
+            if ($existingChainIntegrity['errors'] !== []) {
+                throw new RuntimeException(
+                    'Cannot append to a repository with an invalid event chain: ' . implode('; ', $existingChainIntegrity['errors'])
+                );
+            }
+
+            $validationGraph = $this->composeValidationGraph($records, $relations);
             $validation = HistoricalKnowledgeLineageValidator::validateGraph(
                 $validationGraph['records'],
                 $validationGraph['relations']
