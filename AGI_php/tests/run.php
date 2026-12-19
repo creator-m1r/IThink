@@ -2456,6 +2456,13 @@ if (!in_array('sqlite', PDO::getAvailableDrivers(), true)) {
     check('Operation graph readback preserves nodes, edges, variables and source provenance', count($operationGraphReadback['nodes']) === 3 && count($operationGraphReadback['edges']) === 2 && count($operationGraphReadback['variables']) === 1 && $operationGraphReadback['nodes'][0]['source_excerpt'] === $operationExcerpt);
     $operationGraphRepeat = $operationGraphRepository->storeGraph($operationGraphInput);
     check('Repeated operation graph persistence is idempotent', $operationGraphRepeat['status'] === 'UNCHANGED' && $operationGraphRepeat['graph_id'] === $operationGraphResult['graph_id']);
+    $operationGraphRevisionInput = $operationGraphInput;
+    $operationGraphRevisionInput['nodes'][1]['payload'] = ['review_note' => 'A distinct immutable graph interpretation.'];
+    $operationGraphRevision = $operationGraphRepository->storeGraph($operationGraphRevisionInput);
+    check('Changed operation graph content creates a new immutable graph revision', $operationGraphRevision['status'] === 'OPERATION_GRAPH_CREATED' && $operationGraphRevision['graph_revision'] === 2 && $operationGraphRevision['graph_id'] !== $operationGraphResult['graph_id']);
+    $oldNodeIds = array_column($operationGraphReadback['nodes'], 'node_id');
+    $newGraphReadback = $operationGraphRepository->getGraph($operationGraphRevision['graph_id']);
+    check('Child node identities are scoped to their immutable graph snapshot', array_intersect($oldNodeIds, array_column($newGraphReadback['nodes'], 'node_id')) === []);
     $operationGraphTampered = $operationGraphInput;
     $operationGraphTampered['nodes'][1]['source_excerpt'] .= 'tampered';
     $operationGraphRejected = false;
