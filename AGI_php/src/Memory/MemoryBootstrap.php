@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace IThink\\AgiPhp\\Memory;
+namespace IThink\AgiPhp\Memory;
 
 use RuntimeException;
 
@@ -35,7 +35,7 @@ final class MemoryBootstrap
                 'title' => (string) ($rule['rule'] ?? $id),
                 'content' => $rule,
                 'status' => (string) ($rule['status'] ?? 'candidate'),
-                'created_at' => (string) ($rule['created'] ?? gmdate('Y-m-d\\TH:i:s\\Z')),
+                'created_at' => (string) ($rule['created'] ?? gmdate('Y-m-d\TH:i:s\Z')),
                 'created_by' => 'legacy-json-import',
                 'change_reason' => 'import_from_legacy_rules_json',
             ]);
@@ -48,8 +48,10 @@ final class MemoryBootstrap
                 throw new RuntimeException('Legacy episode at index ' . $index . ' is not an object');
             }
             $id = (string) ($episode['episode_id'] ?? ('legacy-episode-' . str_pad((string) ($index + 1), 5, '0', STR_PAD_LEFT)));
-            $memory->recordEpisode($id, $episode, isset($episode['tick']) ? (int) $episode['tick'] : null, (string) ($episode['status'] ?? 'candidate'));
-            $importedEpisodes++;
+            if (!$memory->hasEpisode($id)) {
+                $memory->recordEpisode($id, $episode, isset($episode['tick']) ? (int) $episode['tick'] : null, (string) ($episode['status'] ?? 'candidate'));
+                $importedEpisodes++;
+            }
         }
 
         return [
