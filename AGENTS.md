@@ -306,5 +306,5 @@ IThink строится как система явных, исполнимых �
 - Keep CONTROL, EXCEPTION, DATA and STATE edge domains distinct. Data/state dependencies must not be treated as control-flow reachability.
 - Structural validation is limited to declared entry/terminal nodes, edge references, required control alternatives and reachability. It does not prove semantic correctness, variable typing, branch exhaustiveness, termination, scientific validity, safety or execution readiness.
 - Preserve unresolved node kinds and variable types as `unknown`; do not infer missing semantics from names or surrounding context.
-- No automatic prose-to-operation decomposition, promotion to `memory_algorithms`/ `memory_skills`, graph execution or self-modification is permitted in this layer.
+- No automatic prose-to-operation decomposition, promotion to `memory_algorithms`/ `memory_skills`, graph execution or self-modification is permitted in this layer. The explicit JSON CLI is only a transport/import boundary and must not infer missing graph content.
 - GitHub Actions (CL) must not be invoked without explicit owner approval. EXP-96 remains NOT_STARTED until local manual validation.
