@@ -282,3 +282,15 @@ IThink строится как система явных, исполнимых �
 - Существующие `memory_algorithms` и `memory_skills` должны быть переиспользованы; не создавать параллельные таблицы тех же сущностей.
 - Не переносить постоянно расширяемые словари знаний в PHP. Парсеры должны быть общими механизмами, а классификации и знания — данными SQL.
 - GitHub Actions (CL) не запускать без прямого разрешения владельца проекта. EXP-94 остаётся NOT_STARTED до ручного выполнения.
+
+
+## 20. SQL-driven structuring of algorithm passports
+
+- Algorithm/skill knowledge fields, required flags, heading aliases and profile versions belong in SQL registry tables, not algorithm-specific PHP arrays, condition chains or switch/case branches.
+- The generic structurer may map only source sections whose latest append-only review decision is `ACCEPTED_FOR_STRUCTURING`.
+- Every candidate field must retain an exact extraction ID, document ID/version, source hash, heading path and value hash. The repository must independently verify that field text is derived from the exact reviewed extraction.
+- Structured candidates and candidate fields are append-only. A changed accepted source set creates a new candidate revision; never update an earlier candidate to represent a new interpretation.
+- Profile completeness means only that required profile headings have been mapped. It does not prove correctness, completeness of reasoning, scientific validity, safety or executability.
+- Unknown headings and unreviewed spans must be reported, not silently discarded or guessed.
+- No automatic promotion into `memory_algorithms`, `memory_skills`, active knowledge or execution. Human review and explicit promotion contracts are required.
+- GitHub Actions (CL) must not be invoked without explicit owner approval. EXP-95 remains NOT_STARTED until local manual validation.
