@@ -17,6 +17,19 @@ final class MemoryBootstrap
         $episodesPath = rtrim($knowledgeDirectory, DIRECTORY_SEPARATOR) . '/episodes/episodes.json';
         $rules = self::readJson($rulesPath, 'rules');
         $episodes = self::readJson($episodesPath, 'episodes');
+        $rulesHash = hash_file('sha256', $rulesPath);
+        $episodesHash = hash_file('sha256', $episodesPath);
+        if (!is_string($rulesHash) || !is_string($episodesHash)) {
+            throw new RuntimeException('Cannot calculate legacy seed file hashes');
+        }
+        $rulesSourceId = 'legacy-rules-' . substr($rulesHash, 0, 24);
+        $episodesSourceId = 'legacy-episodes-' . substr($episodesHash, 0, 24);
+        if (!$memory->hasSource($rulesSourceId)) {
+            $memory->addSource(['source_id' => $rulesSourceId, 'source_type' => 'file', 'title' => 'Legacy rules seed JSON', 'locator' => $rulesPath, 'content_hash' => $rulesHash]);
+        }
+        if (!$memory->hasSource($episodesSourceId)) {
+            $memory->addSource(['source_id' => $episodesSourceId, 'source_type' => 'file', 'title' => 'Legacy episodes seed JSON', 'locator' => $episodesPath, 'content_hash' => $episodesHash]);
+        }
 
         $importedRules = 0;
         foreach (($rules['rules'] ?? []) as $index => $rule) {
@@ -39,6 +52,7 @@ final class MemoryBootstrap
                 'created_by' => 'legacy-json-import',
                 'change_reason' => 'import_from_legacy_rules_json',
             ]);
+            $memory->linkSource($id, $rulesSourceId, 'legacy_seed');
             $importedRules++;
         }
 
@@ -52,6 +66,7 @@ final class MemoryBootstrap
                 $memory->recordEpisode($id, $episode, isset($episode['tick']) ? (int) $episode['tick'] : null, (string) ($episode['status'] ?? 'candidate'));
                 $importedEpisodes++;
             }
+            $memory->linkEpisodeSource($id, $episodesSourceId, 'legacy_seed');
         }
 
         return [
@@ -59,6 +74,7 @@ final class MemoryBootstrap
             'rules_imported' => $importedRules,
             'episodes_imported' => $importedEpisodes,
             'source_files' => [$rulesPath, $episodesPath],
+            'source_ids' => [$rulesSourceId, $episodesSourceId],
             'note' => 'The JSON seed files were read; the SQL database is the runtime memory store.',
         ];
     }
