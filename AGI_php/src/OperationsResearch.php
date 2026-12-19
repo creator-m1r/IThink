@@ -152,6 +152,203 @@ final class OperationsResearch
         ];
     }
 
+    /**
+     * Critical Path Method for a deterministic activity-on-node project network.
+     *
+     * Each task is keyed by a stable task ID and contains a non-negative integer
+     * duration plus a list of predecessor task IDs. Durations use one common
+     * time unit. Calendars, resource constraints, stochastic durations and
+     * resource leveling are intentionally outside this CPM primitive.
+     *
+     * @param array<string,array{duration:int,predecessors?:list<string>}> $tasks
+     * @return array<string,mixed>
+     */
+    public function criticalPathMethod(array $tasks): array
+    {
+        if ($tasks === []) {
+            throw new \\InvalidArgumentException('tasks must be a non-empty associative array');
+        }
+
+        $successors = [];
+        $indegree = [];
+        foreach ($tasks as $taskId => $task) {
+            if (!is_string($taskId) || trim($taskId) === '' || !is_array($task)
+                || !isset($task['duration']) || !is_int($task['duration']) || $task['duration'] < 0) {
+                throw new \\InvalidArgumentException('Each task needs a non-empty string ID and non-negative integer duration');
+            }
+            $predecessors = $task['predecessors'] ?? [];
+            if (!is_array($predecessors) || !array_is_list($predecessors)) {
+                throw new \\InvalidArgumentException("Task {$taskId} predecessors must be a list");
+            }
+            $seen = [];
+            foreach ($predecessors as $predecessor) {
+                if (!is_string($predecessor) || !isset($tasks[$predecessor])) {
+                    throw new \\InvalidArgumentException("Task {$taskId} references an unknown predecessor");
+                }
+                if ($predecessor === $taskId) {
+                    throw new \\InvalidArgumentException("Task {$taskId} cannot depend on itself");
+                }
+                if (isset($seen[$predecessor])) {
+                    throw new \\InvalidArgumentException("Task {$taskId} repeats predecessor {$predecessor}");
+                }
+                $seen[$predecessor] = true;
+            }
+            $successors[$taskId] = [];
+            $indegree[$taskId] = count($predecessors);
+        }
+
+        foreach ($tasks as $taskId => $task) {
+            foreach (($task['predecessors'] ?? []) as $predecessor) {
+                $successors[$predecessor][] = $taskId;
+            }
+        }
+
+        // Stable Kahn topological order: input order breaks ties deterministically.
+        $queue = [];
+        foreach ($tasks as $taskId => $_task) {
+            if ($indegree[$taskId] === 0) $queue[] = $taskId;
+        }
+        $topological = [];
+        for ($head = 0; $head < count($queue); $head++) {
+            $taskId = $queue[$head];
+            $topological[] = $taskId;
+            foreach ($successors[$taskId] as $successor) {
+                $indegree[$successor]--;
+                if ($indegree[$successor] === 0) $queue[] = $successor;
+            }
+        }
+
+        if (count($topological) !== count($tasks)) {
+            $cycleNodes = [];
+            foreach ($indegree as $taskId => $remaining) {
+                if ($remaining > 0) $cycleNodes[] = $taskId;
+            }
+            return [
+                'status' => 'PRECEDENCE_CYCLE',
+                'schedule' => [],
+                'cycle_blocked_task_ids' => $cycleNodes,
+                'project_duration' => null,
+                'critical_path' => [],
+                'assumptions' => [
+                    'activity-on-node precedence graph must be a directed acyclic graph',
+                    'task durations are deterministic non-negative integers in one common time unit',
+                ],
+            ];
+        }
+
+        $earliestStart = [];
+        $earliestFinish = [];
+        foreach ($topological as $taskId) {
+            $start = 0;
+            foreach (($tasks[$taskId]['predecessors'] ?? []) as $predecessor) {
+                $start = max($start, $earliestFinish[$predecessor]);
+            }
+            $duration = $tasks[$taskId]['duration'];
+            if ($start > PHP_INT_MAX - $duration) {
+                throw new \\OverflowException('CPM earliest finish exceeds supported integer range');
+            }
+            $earliestStart[$taskId] = $start;
+            $earliestFinish[$taskId] = $start + $duration;
+        }
+        $projectDuration = max($earliestFinish);
+
+        $latestStart = [];
+        $latestFinish = [];
+        for ($i = count($topological) - 1; $i >= 0; $i--) {
+            $taskId = $topological[$i];
+            $finish = $successors[$taskId] === []
+                ? $projectDuration
+                : min(array_map(static fn(string $successor): int => $latestStart[$successor], $successors[$taskId]));
+            $duration = $tasks[$taskId]['duration'];
+            if ($finish < $duration) {
+                throw new \\LogicException('CPM backward pass produced an invalid latest finish');
+            }
+            $latestFinish[$taskId] = $finish;
+            $latestStart[$taskId] = $finish - $duration;
+        }
+
+        $schedule = [];
+        $criticalTaskIds = [];
+        foreach ($topological as $taskId) {
+            $totalFloat = $latestStart[$taskId] - $earliestStart[$taskId];
+            if ($totalFloat < 0) {
+                throw new \\LogicException('CPM produced negative total float');
+            }
+            if ($totalFloat === 0) $criticalTaskIds[] = $taskId;
+            $schedule[$taskId] = [
+                'duration' => $tasks[$taskId]['duration'],
+                'predecessors' => $tasks[$taskId]['predecessors'] ?? [],
+                'earliest_start' => $earliestStart[$taskId],
+                'earliest_finish' => $earliestFinish[$taskId],
+                'latest_start' => $latestStart[$taskId],
+                'latest_finish' => $latestFinish[$taskId],
+                'total_float' => $totalFloat,
+                'critical' => $totalFloat === 0,
+            ];
+        }
+
+        // Return one deterministic critical path. Other critical paths may also exist.
+        $criticalPath = [];
+        $pathFound = false;
+        $findPath = function (string $taskId, array $path) use (
+            &$findPath, &$criticalPath, &$pathFound, $successors,
+            $earliestStart, $earliestFinish, $latestStart, $latestFinish,
+            $tasks, $projectDuration
+        ): void {
+            if ($pathFound) return;
+            $path[] = $taskId;
+            if ($successors[$taskId] === [] && $earliestFinish[$taskId] === $projectDuration
+                && $latestFinish[$taskId] === $projectDuration) {
+                $criticalPath = $path;
+                $pathFound = true;
+                return;
+            }
+            foreach ($successors[$taskId] as $successor) {
+                if ($latestStart[$taskId] === $earliestStart[$taskId]
+                    && $latestStart[$successor] === $earliestStart[$successor]
+                    && $earliestFinish[$taskId] === $earliestStart[$successor]) {
+                    $findPath($successor, $path);
+                }
+            }
+        };
+        foreach ($topological as $taskId) {
+            if (($tasks[$taskId]['predecessors'] ?? []) === []
+                && $earliestStart[$taskId] === 0
+                && $latestStart[$taskId] === 0) {
+                $findPath($taskId, []);
+                if ($pathFound) break;
+            }
+        }
+
+        if (!$pathFound) {
+            throw new \\LogicException('CPM could not reconstruct a critical path from computed slack values');
+        }
+
+        return [
+            'status' => 'SCHEDULED',
+            'project_duration' => $projectDuration,
+            'schedule' => $schedule,
+            'critical_task_ids' => $criticalTaskIds,
+            'critical_path' => $criticalPath,
+            'critical_path_is_one_of_multiple_possible_paths' => true,
+            'method' => 'CRITICAL_PATH_METHOD_FORWARD_AND_BACKWARD_PASS',
+            'assumptions' => [
+                'activity-on-node precedence graph is acyclic',
+                'task durations are deterministic non-negative integers in one common time unit',
+                'all tasks are required; project finish is the maximum earliest finish among terminal tasks',
+                'no resource constraints, calendars, stochastic durations or resource leveling are modeled',
+                'latest dates are calculated against the earliest feasible project completion',
+                'critical_path lists one deterministic path; other critical paths may exist',
+            ],
+            'verification' => [
+                'topological_order_covers_all_tasks' => count($topological) === count($tasks),
+                'all_total_float_values_non_negative' => true,
+                'all_precedence_constraints_checked' => true,
+                'independent_verification' => 'NOT_PERFORMED',
+            ],
+        ];
+    }
+
     /** M/M/1 queue metrics; rates must use the same time unit. */
     public function mm1Queue(float $arrivalRate, float $serviceRate): array
     {
