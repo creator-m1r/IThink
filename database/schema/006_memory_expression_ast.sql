@@ -49,9 +49,12 @@ CREATE TABLE IF NOT EXISTS memory_operation_expressions (
     purpose TEXT NOT NULL,
     target_kind TEXT NOT NULL CHECK (target_kind IN ('node','edge','variable','unbound')),
     target_key TEXT NOT NULL DEFAULT '',
+    target_scope_key TEXT NOT NULL DEFAULT 'graph',
     slot_key TEXT NOT NULL DEFAULT 'value',
     root_node_id TEXT NOT NULL,
     created_at TEXT NOT NULL,
+    FOREIGN KEY (expression_set_id, root_node_id)
+        REFERENCES memory_operation_expression_nodes(expression_set_id, expression_node_id),
     UNIQUE (expression_set_id, expression_key)
 );
 
