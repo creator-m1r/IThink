@@ -194,6 +194,7 @@ final class AlgorithmPassportStructurer
         return [
             'status' => $persisted['status'],
             'candidate_id' => $candidateId,
+            'candidate_revision' => $persisted['candidate_revision'],
             'field_count' => count($allFields),
             'missing_required_fields' => $missingRequired,
             'unreviewed_extraction_ids' => $unreviewed,
