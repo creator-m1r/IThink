@@ -578,6 +578,12 @@ check('OR CPM rejects unknown predecessors', $orCpmBadPred);
 $orCpmBadDuration = false;
 try { $orSolver->criticalPathMethod(['A' => ['duration' => -1]]); } catch (\InvalidArgumentException) { $orCpmBadDuration = true; }
 check('OR CPM rejects negative durations', $orCpmBadDuration);
+$orCpmSelfReferenceRejected = false;
+try { $orSolver->criticalPathMethod(['A' => ['duration' => 1, 'predecessors' => ['A']]]); } catch (\InvalidArgumentException) { $orCpmSelfReferenceRejected = true; }
+check('OR CPM rejects self-referential predecessor', $orCpmSelfReferenceRejected);
+$orCpmOverflowRejected = false;
+try { $orSolver->criticalPathMethod(['A' => ['duration' => PHP_INT_MAX], 'B' => ['duration' => 1, 'predecessors' => ['A']]]); } catch (\OverflowException) { $orCpmOverflowRejected = true; }
+check('OR CPM rejects earliest-finish integer overflow', $orCpmOverflowRejected);
 $orCpmDisconnected = $orSolver->criticalPathMethod([
     'Main' => ['duration' => 5],
     'Side' => ['duration' => 2],
