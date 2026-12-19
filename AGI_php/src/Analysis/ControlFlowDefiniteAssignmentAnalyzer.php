@@ -47,6 +47,7 @@ final class ControlFlowDefiniteAssignmentAnalyzer
         }
 
         $nodes = [];
+        $nodeKeyById = [];
         $entries = [];
         foreach ($graph['nodes'] as $node) {
             if (!is_array($node) || !isset($node['node_key'], $node['node_type_key'])) {
@@ -57,6 +58,9 @@ final class ControlFlowDefiniteAssignmentAnalyzer
                 throw new InvalidArgumentException('Duplicate graph node_key: ' . $key);
             }
             $nodes[$key] = $node;
+            if (isset($node['node_id']) && is_string($node['node_id'])) {
+                $nodeKeyById[$node['node_id']] = $key;
+            }
             if ($node['node_type_key'] === 'entry') {
                 $entries[] = $key;
             }
@@ -94,14 +98,21 @@ final class ControlFlowDefiniteAssignmentAnalyzer
         $predecessors = array_fill_keys(array_keys($nodes), []);
         $controlEdges = [];
         foreach ($graph['edges'] as $edge) {
-            if (!is_array($edge) || !isset($edge['from_node_key'], $edge['to_node_key'], $edge['edge_type_key'])) {
-                throw new InvalidArgumentException('Every graph edge needs from_node_key, to_node_key and edge_type_key');
+            if (!is_array($edge) || !isset($edge['edge_type_key'])) {
+                throw new InvalidArgumentException('Every graph edge needs edge_type_key');
             }
             if (!isset($controlTypes[$edge['edge_type_key']])) {
                 continue;
             }
-            $from = $this->requiredString($edge['from_node_key'], 'from_node_key');
-            $to = $this->requiredString($edge['to_node_key'], 'to_node_key');
+            $from = isset($edge['from_node_key'])
+                ? $this->requiredString($edge['from_node_key'], 'from_node_key')
+                : $nodeKeyById[$this->requiredString($edge['from_node_id'] ?? null, 'from_node_id')] ?? '';
+            $to = isset($edge['to_node_key'])
+                ? $this->requiredString($edge['to_node_key'], 'to_node_key')
+                : $nodeKeyById[$this->requiredString($edge['to_node_id'] ?? null, 'to_node_id')] ?? '';
+            if ($from === '' || $to === '') {
+                throw new InvalidArgumentException('Control edge references an unknown node identifier');
+            }
             if (!isset($nodes[$from], $nodes[$to])) {
                 throw new InvalidArgumentException('Control edge references an unknown node');
             }
@@ -235,6 +246,8 @@ final class ControlFlowDefiniteAssignmentAnalyzer
             [$a['node_key'], $a['variable_id']] <=> [$b['node_key'], $b['variable_id']]
         );
         ksort($nodeStates, SORT_STRING);
+        $reachableNodeKeys = array_keys($reachable);
+        sort($reachableNodeKeys, SORT_STRING);
         $status = $readBeforeWrite === [] ? 'NO_UNASSIGNED_READS_DETECTED' : 'UNASSIGNED_READS_DETECTED';
 
         return [
@@ -246,7 +259,7 @@ final class ControlFlowDefiniteAssignmentAnalyzer
             'semantic_correctness_proven' => false,
             'control_edge_type_keys' => array_keys($controlTypes),
             'entry_node_key' => $entries[0],
-            'reachable_node_keys' => array_keys($reachable),
+            'reachable_node_keys' => $reachableNodeKeys,
             'node_states' => $nodeStates,
             'read_before_definite_assignment' => $readBeforeWrite,
             'control_edges' => $controlEdges,
