@@ -3,6 +3,10 @@ declare(strict_types=1);
 
 namespace IThink\\AgiPhp;
 
+// LemmaType and ProcessorId are declared in multi-class source files.
+require_once __DIR__ . '/Lemma.php';
+require_once __DIR__ . '/Router.php';
+
 /**
  * Deterministic Interpret processor for the structured lemma contract.
  *
