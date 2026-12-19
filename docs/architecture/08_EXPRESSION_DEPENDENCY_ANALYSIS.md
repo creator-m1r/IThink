@@ -127,8 +127,8 @@ Unknown and absent information remain explicit. No heuristic repair, silent coer
 ## 9. Integration example
 
 ```php
-use IThink\\AgiPhp\\Analysis\\ExpressionDependencyAnalyzer;
-use IThink\\AgiPhp\\Memory\\AlgorithmExpressionRepository;
+use IThink\AgiPhp\Analysis\ExpressionDependencyAnalyzer;
+use IThink\AgiPhp\Memory\AlgorithmExpressionRepository;
 
 $repository = new AlgorithmExpressionRepository($pdo, $memory);
 $expressionSet = $repository->getExpressionSet($expressionSetId);
