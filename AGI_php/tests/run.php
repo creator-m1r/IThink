@@ -2472,6 +2472,15 @@ if (!in_array('sqlite', PDO::getAvailableDrivers(), true)) {
         $operationGraphRejected = true;
     }
     check('Operation graph rejects a source excerpt that differs from immutable document bytes', $operationGraphRejected);
+    $operationGraphMalformedPayload = $operationGraphInput;
+    $operationGraphMalformedPayload['nodes'][1]['payload'] = 'not-an-object';
+    $operationGraphPayloadRejected = false;
+    try {
+        $operationGraphRepository->storeGraph($operationGraphMalformedPayload);
+    } catch (\\InvalidArgumentException) {
+        $operationGraphPayloadRejected = true;
+    }
+    check('Operation graph rejects malformed payload metadata without silently dropping it', $operationGraphPayloadRejected);
     $operationGraphUpdateRejected = false;
     try {
         $memoryPdo->exec("UPDATE memory_operation_graphs SET graph_status='ACTIVE' WHERE graph_id='" . $operationGraphResult['graph_id'] . "'");
