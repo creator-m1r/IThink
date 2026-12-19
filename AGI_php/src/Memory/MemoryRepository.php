@@ -476,15 +476,42 @@ final class MemoryRepository
         if (!in_array($decision, $allowed, true) || trim($reviewId) === '' || trim($reviewerId) === '' || trim($reason) === '') {
             throw new InvalidArgumentException('A valid review ID, decision, reviewer and reason are required');
         }
-        $stmt = $this->pdo->prepare('INSERT INTO memory_document_extraction_reviews (review_id,extraction_id,decision,reviewer_id,reason,evidence_json,reviewed_at) VALUES (:id,:extraction,:decision,:reviewer,:reason,:evidence,:at)');
-        $stmt->execute([
-            ':id' => $reviewId, ':extraction' => $extractionId, ':decision' => $decision,
-            ':reviewer' => $reviewerId, ':reason' => $reason,
-            ':evidence' => self::encodeCanonical($evidence), ':at' => gmdate('Y-m-d\\TH:i:s\\Z'),
-        ]);
-        $this->event('MEMORY_DOCUMENT_EXTRACTION_REVIEWED', 'memory_document_extraction', $extractionId, gmdate('Y-m-d\\TH:i:s\\Z'), $reviewerId, $reason, [
-            'review_id' => $reviewId, 'decision' => $decision,
-        ]);
+        $now = gmdate('Y-m-d\\TH:i:s\\Z');
+        $this->begin();
+        try {
+            $stmt = $this->pdo->prepare('INSERT INTO memory_document_extraction_reviews (review_id,extraction_id,decision,reviewer_id,reason,evidence_json,reviewed_at) VALUES (:id,:extraction,:decision,:reviewer,:reason,:evidence,:at)');
+            $stmt->execute([
+                ':id' => $reviewId, ':extraction' => $extractionId, ':decision' => $decision,
+                ':reviewer' => $reviewerId, ':reason' => $reason,
+                ':evidence' => self::encodeCanonical($evidence), ':at' => $now,
+            ]);
+            $this->event('MEMORY_DOCUMENT_EXTRACTION_REVIEWED', 'memory_document_extraction', $extractionId, $now, $reviewerId, $reason, [
+                'review_id' => $reviewId, 'decision' => $decision,
+            ]);
+            $this->pdo->commit();
+        } catch (\Throwable $error) {
+            if ($this->pdo->inTransaction()) {
+                $this->pdo->rollBack();
+            }
+            throw $error;
+        }
+    }
+
+
+    /** @return list<array<string,mixed>> Current immutable document snapshots for explicit extraction runs. */
+    public function listCurrentDocumentsForExtraction(int $limit = 5000): array
+    {
+        $limit = max(1, min(20000, $limit));
+        $stmt = $this->pdo->query(
+            'SELECT d.document_id,d.source_path,d.document_type,d.title,d.current_version AS version_no,
+                    v.content_sha256,v.content_text
+             FROM memory_documents d
+             JOIN memory_document_versions v
+               ON v.document_id=d.document_id AND v.version_no=d.current_version
+             ORDER BY d.source_path
+             LIMIT ' . $limit
+        );
+        return $stmt->fetchAll();
     }
 
     /** @return list<array<string,mixed>> */
