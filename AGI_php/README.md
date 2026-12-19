@@ -58,7 +58,7 @@ The unified tick runs 13 phases per cycle (recipes 00, 01, 03, 04, 07, 09, 11, 1
 - **GoalRecord**: seven decision fields (goal, why important, in/out scope, success criterion, hard/desirable constraints, deadline, error cost, reversibility, responsible, mission)
 - **GoalStack**: hierarchical levels Mission → Goal → Subgoal → Option, with explicit push/pop log
 - **Workspace**: active / deferred broadcast with 0..2 scoring scale (12 W2 or 16 Att3); hard cap 5; chunking
-- **ProcessorId** enum: 12 processors (input, interpret, model, alt, predict, verify, workspace, decide, memory, meta, conflict, reachability)
+- **ProcessorId** enum: 13 processors (input, interpret, model, alt, predict, verify, workspace, decide, memory, meta, conflict, reachability, operations_research)
 - **Prediction** class: mandatory fields horizon, observable, threshold, alternatives, safeTest, fixationTime, confidence, deferredReason, formulateAt, statement
 - **Router** / **RouterPolicy**: ranked processor selection with pair rules (Verify/Alt, Model/Alt), RPE functional
 - **ActionSelector**: base candidates A1 (preferred/collect_data/defer/alternative/keep_as_is/change_goal); A3 RPE; A4 explore/exploit; A5 SwitchIn
