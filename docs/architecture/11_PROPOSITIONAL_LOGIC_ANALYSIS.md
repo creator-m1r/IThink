@@ -63,7 +63,7 @@ The analyzer uses a configurable \`maxAtoms\` (default 12; accepted range 1..20)
 
 For formulas A and B, A implies B exactly when there is no enumerated assignment with A=true and B=false. Equivalence holds when both implications hold.
 
-The report emits a pairwise relation when at least one implication direction is established. If an implication does not hold, its counterexample assignment is retained. The proof is complete for the finite propositional atom set because every assignment was enumerated.
+The report emits every ordered pair of distinct formulas. Each implication direction has an explicit Boolean result; when it does not hold, its counterexample assignment is retained. No negative relation is silently omitted. The proof is complete for the finite propositional atom set because every assignment was enumerated.
 
 ## 6. Determinism and complexity
 
