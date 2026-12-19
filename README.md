@@ -828,3 +828,11 @@ IThink — не утверждение, что мозг работает как 
 - 184 585 символов; 50 процедур AL318.01–AL318.50; 56 инвариантов INV318-01–INV318-56; 53 проектных тестовых сценария T318-01–T318-53; 123 проектных типа данных в 6 семействах.
 - Разделяет наблюдение, условное распределение, do-intervention и potential outcomes; описывает causal DAG/SCM, estimands, confounding/collider/selection bias, identification, target trial emulation, time-varying treatment, mediation, interference, counterfactual branches, sensitivity, transportability, policy feedback и ресурсные ограничения.
 - Неидентифицируемость — допустимый результат; counterfactual worlds не становятся фактами; causal estimate не является предпочтением или разрешением на действие. L1; реализация и выполнение тестов не заявляются.
+
+
+## AL-AR04-319 — Scientific Hypothesis Generation, Experimental Design and Active Evidence Acquisition
+
+- Спецификация: `docs/architecture/AL-AR04-319/00AR-04_AL-AR04-319_SCIENTIFIC_HYPOTHESIS_GENERATION_EXPERIMENTAL_DESIGN_AND_ACTIVE_EVIDENCE_ACQUISITION.md`.
+- 193 078 символов; 50 процедур AL319.01–AL319.50; 55 инвариантов INV319-01–INV319-55; 52 проектных тестовых сценария T319-01–T319-52; 128 проектных типов данных в 6 семействах.
+- Охват: генерация конкурирующих гипотез, prior-art и knowledge-gap analysis, проверяемые предсказания, preregistration, experiment design, controls/randomization/blinding, sample and measurement planning, Bayesian expected information gain, model discrimination, adaptive/sequential experiments, negative results, replication and active evidence acquisition.
+- Hypothesis generation не равна подтверждению; exploratory и confirmatory этапы разделены; prediction ledger неизменяем; проектирование эксперимента не даёт разрешения на его исполнение. L1; runtime и выполнение тестов не заявляются.
