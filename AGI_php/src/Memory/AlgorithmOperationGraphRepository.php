@@ -89,8 +89,8 @@ final class AlgorithmOperationGraphRepository
             }
             $source = $this->validateSourceSpan(
                 (string) $node['source_extraction_id'],
-                (int) $node['source_start_byte'],
-                (int) $node['source_end_byte'],
+                $this->requiredInteger($node['source_start_byte'], 'source_start_byte'),
+                $this->requiredInteger($node['source_end_byte'], 'source_end_byte'),
                 (string) $node['source_excerpt'],
                 $candidate,
                 $document
@@ -145,8 +145,8 @@ final class AlgorithmOperationGraphRepository
             }
             $source = $this->validateSourceSpan(
                 (string) $edge['source_extraction_id'],
-                (int) $edge['source_start_byte'],
-                (int) $edge['source_end_byte'],
+                $this->requiredInteger($edge['source_start_byte'], 'source_start_byte'),
+                $this->requiredInteger($edge['source_end_byte'], 'source_end_byte'),
                 (string) $edge['source_excerpt'],
                 $candidate,
                 $document
@@ -202,8 +202,8 @@ final class AlgorithmOperationGraphRepository
             }
             $source = $this->validateSourceSpan(
                 (string) $variable['source_extraction_id'],
-                (int) $variable['source_start_byte'],
-                (int) $variable['source_end_byte'],
+                $this->requiredInteger($variable['source_start_byte'], 'source_start_byte'),
+                $this->requiredInteger($variable['source_end_byte'], 'source_end_byte'),
                 (string) $variable['source_excerpt'],
                 $candidate,
                 $document
@@ -236,6 +236,25 @@ final class AlgorithmOperationGraphRepository
 
         $this->begin();
         try {
+            // Recheck every source review inside the write transaction so a
+            // stale acceptance cannot be persisted after a later rejection.
+            $reviewedExtractionIds = [];
+            foreach ([$nodes, $edges, $variables] as $records) {
+                foreach ($records as $record) {
+                    $reviewedExtractionIds[$record['source']['extraction_id']] = true;
+                }
+            }
+            $latestReview = $this->pdo->prepare(
+                'SELECT decision FROM memory_document_extraction_reviews
+                 WHERE extraction_id=:id ORDER BY rowid DESC LIMIT 1'
+            );
+            foreach (array_keys($reviewedExtractionIds) as $extractionId) {
+                $latestReview->execute([':id' => $extractionId]);
+                if ($latestReview->fetchColumn() !== 'ACCEPTED_FOR_STRUCTURING') {
+                    throw new InvalidArgumentException('A source extraction review changed before graph persistence');
+                }
+            }
+
             $existing = $this->pdo->prepare('SELECT graph_content_sha256,graph_revision FROM memory_operation_graphs WHERE graph_id=:id');
             $existing->execute([':id' => $graphId]);
             $stored = $existing->fetch();
@@ -392,20 +411,34 @@ final class AlgorithmOperationGraphRepository
         $graph['completeness'] = json_decode($graph['completeness_json'], true, 512, JSON_THROW_ON_ERROR);
         $graph['structural_report'] = json_decode($graph['structural_report_json'], true, 512, JSON_THROW_ON_ERROR);
         unset($graph['completeness_json'], $graph['structural_report_json']);
-        foreach ([
-            'nodes' => ['SELECT * FROM memory_operation_graph_nodes WHERE graph_id=:id ORDER BY ordinal,node_key', 'payload_json', 'payload'],
-            'edges' => ['SELECT * FROM memory_operation_graph_edges WHERE graph_id=:id ORDER BY edge_key', 'condition_json', 'condition'],
-            'variables' => ['SELECT * FROM memory_operation_graph_variables WHERE graph_id=:id ORDER BY scope_key,variable_key', 'initial_value_json', 'initial_value'],
-        ] as $key => [$sql, $jsonColumn, $decodedKey]) {
-            $statement = $this->pdo->prepare($sql);
-            $statement->execute([':id' => $graphId]);
-            $graph[$key] = $statement->fetchAll();
-            foreach ($graph[$key] as &$row) {
-                $row[$decodedKey] = json_decode($row[$jsonColumn], true, 512, JSON_THROW_ON_ERROR);
-                unset($row[$jsonColumn]);
-            }
-            unset($row);
+        $nodeQuery = $this->pdo->prepare('SELECT * FROM memory_operation_graph_nodes WHERE graph_id=:id ORDER BY ordinal,node_key');
+        $nodeQuery->execute([':id' => $graphId]);
+        $graph['nodes'] = $nodeQuery->fetchAll();
+        foreach ($graph['nodes'] as &$node) {
+            $node['payload'] = json_decode($node['payload_json'], true, 512, JSON_THROW_ON_ERROR);
+            unset($node['payload_json']);
         }
+        unset($node);
+
+        $edgeQuery = $this->pdo->prepare('SELECT * FROM memory_operation_graph_edges WHERE graph_id=:id ORDER BY edge_key');
+        $edgeQuery->execute([':id' => $graphId]);
+        $graph['edges'] = $edgeQuery->fetchAll();
+        foreach ($graph['edges'] as &$edge) {
+            $edge['condition'] = json_decode($edge['condition_json'], true, 512, JSON_THROW_ON_ERROR);
+            $edge['payload'] = json_decode($edge['payload_json'], true, 512, JSON_THROW_ON_ERROR);
+            unset($edge['condition_json'], $edge['payload_json']);
+        }
+        unset($edge);
+
+        $variableQuery = $this->pdo->prepare('SELECT * FROM memory_operation_graph_variables WHERE graph_id=:id ORDER BY scope_key,variable_key');
+        $variableQuery->execute([':id' => $graphId]);
+        $graph['variables'] = $variableQuery->fetchAll();
+        foreach ($graph['variables'] as &$variable) {
+            $initialEnvelope = json_decode($variable['initial_value_json'], true, 512, JSON_THROW_ON_ERROR);
+            $variable['initial_value'] = $initialEnvelope['value'] ?? null;
+            unset($variable['initial_value_json']);
+        }
+        unset($variable);
         return $graph;
     }
 
@@ -538,6 +571,14 @@ final class AlgorithmOperationGraphRepository
     {
         if (!is_string($value) || trim($value) === '') {
             throw new InvalidArgumentException('Operation graph field must be a non-empty string: ' . $field);
+        }
+        return $value;
+    }
+
+    private function requiredInteger(mixed $value, string $field): int
+    {
+        if (!is_int($value) || $value < 0) {
+            throw new InvalidArgumentException('Operation graph field must be a non-negative integer: ' . $field);
         }
         return $value;
     }
