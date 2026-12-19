@@ -186,7 +186,7 @@ final class Engine
         $variantsReady = $input['variantsReady'] ?? false;
         $stepClosed = $input['stepClosed'] ?? false;
         $hasOpenQuestion = $input['hasOpenQuestion'] ?? false;
-        $overloaded = false; // placeholder; 09 load check separate
+        $overloaded = ($input['overloaded'] ?? false) === true; // explicit upstream signal; automatic measurement remains separate
 
         $state = [
             'hasLemmas' => $hasLemmas,
@@ -200,6 +200,7 @@ final class Engine
             'stepClosed' => $stepClosed,
             'hasOpenQuestion' => $hasOpenQuestion,
             'overloaded' => $overloaded,
+            'overloadSignalStatus' => array_key_exists('overloaded', $input) ? ($overloaded ? 'OVERLOADED' : 'NOT_OVERLOADED_DECLARED') : 'UNKNOWN',
             'operationsResearchRequested' => isset($input['operationsResearch']) && is_array($input['operationsResearch']),
         ];
 
