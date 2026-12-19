@@ -100,6 +100,8 @@ final class TickCard
     public string $processorScoringVariant = ''; // 12 §8: accompanies Processor field
     public string $predict = '';
     public string $processBrief = '';
+    /** @var array<string,mixed> explicit handler resolution and execution record */
+    public array $processorExecution = [];
     public string $act = '';
     public string $outcome = '';
     public string $error = '';
@@ -179,6 +181,7 @@ final class TickCard
             'processorScoringVariant' => $this->processorScoringVariant,
             'predict' => $this->predict,
             'process' => $this->processBrief,
+            'processor_execution' => $this->processorExecution,
             'act' => $this->act,
             'outcome' => $this->outcome,
             'error' => $this->error,
