@@ -2049,8 +2049,12 @@ if (!in_array('sqlite', PDO::getAvailableDrivers(), true)) {
     check('Historical repository keeps both immutable versions in history', count($hkRepository->recordHistory('src-001')) === 2);
     check('Historical repository schedules dependent review after source revision', $hkSecondAppend['review_tasks_created'] >= 4);
     check('Historical repository never marks persisted graph deployable', $hkLatest['may_be_deployed'] === false);
+    $hkChainIntegrity = $hkRepository->integrityCheck();
+    check('Historical repository verifies the complete SHA-256 event chain', $hkChainIntegrity['status'] === 'INTEGRITY_OK' && $hkChainIntegrity['events_checked'] === 3 && strlen($hkChainIntegrity['chain_head_hash']) === 64);
+    check('Historical repository returns the committed event hash', isset($hkAppend['event_hash'], $hkAppend['payload_hash']) && strlen($hkAppend['event_hash']) === 64 && strlen($hkAppend['payload_hash']) === 64);
 
     $hkEventCountBeforeFailure = (int) $hkPdo->query('SELECT COUNT(*) FROM hk_events')->fetchColumn();
+    $hkChainCountBeforeFailure = (int) $hkPdo->query('SELECT COUNT(*) FROM hk_event_chain')->fetchColumn();
     $hkBadVersion = $hkNewSource;
     $hkBadVersion['record_id'] = 'src-003';
     $hkBadVersion['supersedes_record_id'] = 'missing-source-version';
@@ -2061,7 +2065,8 @@ if (!in_array('sqlite', PDO::getAvailableDrivers(), true)) {
             'allow_open_lineage' => true,
         ]);
     } catch (Throwable) {
-        $hkRollbackObserved = (int) $hkPdo->query('SELECT COUNT(*) FROM hk_events')->fetchColumn() === $hkEventCountBeforeFailure;
+        $hkRollbackObserved = (int) $hkPdo->query('SELECT COUNT(*) FROM hk_events')->fetchColumn() === $hkEventCountBeforeFailure
+            && (int) $hkPdo->query('SELECT COUNT(*) FROM hk_event_chain')->fetchColumn() === $hkChainCountBeforeFailure;
     }
     check('Historical repository rolls back the complete event when version insertion fails', $hkRollbackObserved);
 
@@ -2076,6 +2081,14 @@ if (!in_array('sqlite', PDO::getAvailableDrivers(), true)) {
     $hkPdo->exec("UPDATE hk_records SET payload_json = '{}' WHERE record_id = 'src-001'");
     $hkTamper = $hkRepository->integrityCheck();
     check('Historical repository detects payload-column tampering against canonical record envelope', $hkTamper['status'] === 'INTEGRITY_ERRORS' && in_array('record_payload_column_mismatch:src-001', $hkTamper['errors'], true));
+    $hkPdo->exec('DROP TRIGGER hk_events_no_update');
+    $hkPdo->exec("UPDATE hk_events SET reason = 'tampered audit reason' WHERE sequence = 1");
+    $hkEventTamper = $hkRepository->integrityCheck();
+    check('Historical repository detects event metadata tampering through the chained hash', in_array('event_hash_mismatch:1', $hkEventTamper['errors'], true));
+    $hkPdo->exec('DROP TRIGGER hk_event_chain_no_delete');
+    $hkPdo->exec('DELETE FROM hk_event_chain WHERE event_sequence = 2');
+    $hkMissingChain = $hkRepository->integrityCheck();
+    check('Historical repository detects a missing event-chain link', in_array('event_chain_entry_missing:2', $hkMissingChain['errors'], true) && str_contains(implode('|', $hkMissingChain['errors']), 'event_chain_count_mismatch'));
     $hkEmptyRepo = new \IThink\AgiPhp\HistoricalKnowledgeRepository(new PDO('sqlite::memory:'));
     $hkEmptyRepo->installSchema();
     check('Historical repository reports an empty store without fabricating a snapshot', $hkEmptyRepo->latestSnapshot()['status'] === 'EMPTY');
