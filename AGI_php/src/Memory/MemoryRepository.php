@@ -739,7 +739,13 @@ final class MemoryRepository
                 ]);
             }
             $this->pdo->commit();
-            return ['status' => $isNewCandidate ? 'STRUCTURED_CANDIDATE_CREATED' : 'UNCHANGED', 'candidate_id' => $candidate['candidate_id']];
+            $revisionLookup = $this->pdo->prepare('SELECT candidate_revision FROM memory_structured_candidates WHERE candidate_id=:id');
+            $revisionLookup->execute([':id' => $candidate['candidate_id']]);
+            return [
+                'status' => $isNewCandidate ? 'STRUCTURED_CANDIDATE_CREATED' : 'UNCHANGED',
+                'candidate_id' => $candidate['candidate_id'],
+                'candidate_revision' => (int) $revisionLookup->fetchColumn(),
+            ];
         } catch (\Throwable $error) {
             if ($this->pdo->inTransaction()) {
                 $this->pdo->rollBack();
