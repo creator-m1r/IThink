@@ -2235,6 +2235,48 @@ if (!in_array('sqlite', PDO::getAvailableDrivers(), true)) {
     check('Historical repository refuses legacy migration when the original content hash cannot be verified', $hkBadMigrationRejected);
     check('Historical repository rolls back failed schema enrichment and restores append-only protection', !in_array('record_json', $hkBadColumns, true) && $hkBadTriggerCount === 1);
 
+
+    // Durable SQL memory foundation: schema, versions, provenance, episodes and legacy import.
+    $memoryPdo = new PDO('sqlite::memory:');
+    $memoryDatabase = \\IThink\\AgiPhp\\Memory\\MemoryDatabase::fromPdo($memoryPdo);
+    $memoryDatabase->installSchema(dirname(__DIR__, 2) . '/database/schema/001_memory_core.sql');
+    $memoryRepository = new \\IThink\\AgiPhp\\Memory\\MemoryRepository($memoryPdo);
+    $memoryRecord = $memoryRepository->storeRecord([
+        'record_id' => 'memory-test-rule-001',
+        'namespace' => 'test',
+        'record_type' => 'rule',
+        'logical_key' => 'memory-test-rule-001',
+        'title' => 'Test rule',
+        'content' => ['rule' => 'A test rule', 'conditions' => 'Only within test scope', 'boundary' => 'test'],
+        'status' => 'candidate',
+        'created_by' => 'test-suite',
+    ]);
+    check('SQL memory stores a knowledge record and reads its canonical content', $memoryRecord['content']['rule'] === 'A test rule' && $memoryRecord['current_version'] === 1);
+    $memoryRevision = $memoryRepository->reviseRecord('memory-test-rule-001', ['rule' => 'A revised test rule', 'conditions' => 'Verified test scope'], 'test_revision', 'test-suite', 'active');
+    $memoryOldVersion = $memoryRepository->getRecord('memory-test-rule-001', 1);
+    check('SQL memory revisions append versions without replacing earlier knowledge', $memoryRevision['current_version'] === 2 && $memoryOldVersion['content']['rule'] === 'A test rule');
+    check('SQL memory projects rule knowledge into its dedicated table', (int) $memoryPdo->query("SELECT COUNT(*) FROM memory_rules WHERE record_id='memory-test-rule-001'")->fetchColumn() === 1);
+    $memoryRepository->addSource(['source_id' => 'memory-test-source-001', 'source_type' => 'document', 'title' => 'Memory test source']);
+    $memoryRepository->addEvidence(['evidence_id' => 'memory-test-evidence-001', 'record_id' => 'memory-test-rule-001', 'source_id' => 'memory-test-source-001', 'evidence_type' => 'excerpt', 'excerpt' => 'Test excerpt']);
+    check('SQL memory stores source records and evidence separately', (int) $memoryPdo->query("SELECT COUNT(*) FROM memory_sources")->fetchColumn() === 1 && (int) $memoryPdo->query("SELECT COUNT(*) FROM memory_evidence")->fetchColumn() === 1);
+    $memoryRepository->storeRecord(['record_id' => 'memory-test-concept-001', 'namespace' => 'test', 'record_type' => 'concept', 'logical_key' => 'memory-test-concept-001', 'title' => 'Concept', 'content' => ['canonical_label' => 'Concept', 'definition' => 'A test concept']]);
+    $memoryRepository->relate('memory-test-relation-001', 'memory-test-concept-001', 'related_to', 'memory-test-rule-001');
+    check('SQL memory keeps concepts and relations in dedicated tables', (int) $memoryPdo->query('SELECT COUNT(*) FROM memory_concepts')->fetchColumn() === 1 && (int) $memoryPdo->query('SELECT COUNT(*) FROM memory_relations')->fetchColumn() === 1);
+    $memoryRepository->recordEpisode('memory-test-episode-001', ['tick' => 1, 'tag' => 'test', 'context' => ['x']], 1);
+    $memoryEpisodeBuffer = new \\IThink\\AgiPhp\\Memory\\EpisodicBuffer($memoryRepository);
+    check('SQL episodic memory survives adapter reconstruction', $memoryEpisodeBuffer->count() === 1 && count($memoryEpisodeBuffer->recent(1)) === 1);
+    $memoryAppendOnly = false;
+    try {
+        $memoryPdo->exec("UPDATE memory_record_versions SET content_json='{}' WHERE record_id='memory-test-rule-001' AND version_no=1");
+    } catch (PDOException) {
+        $memoryAppendOnly = true;
+    }
+    check('SQL memory rejects modification of historical knowledge versions', $memoryAppendOnly);
+    $memoryKnowledgePath = dirname(__DIR__) . '/knowledge';
+    $memoryImport1 = \\IThink\\AgiPhp\\Memory\\MemoryBootstrap::importLegacyKnowledgeDirectory($memoryRepository, $memoryKnowledgePath);
+    $memoryImport2 = \\IThink\\AgiPhp\\Memory\\MemoryBootstrap::importLegacyKnowledgeDirectory($memoryRepository, $memoryKnowledgePath);
+    check('Legacy JSON knowledge imports into SQL once and remains idempotent', $memoryImport1['rules_imported'] > 0 && $memoryImport1['episodes_imported'] > 0 && $memoryImport2['rules_imported'] === 0 && $memoryImport2['episodes_imported'] === 0);
+
     $hkEmptyRepo = new \IThink\AgiPhp\HistoricalKnowledgeRepository(new PDO('sqlite::memory:'));
     $hkEmptyRepo->installSchema();
     check('Historical repository reports an empty store without fabricating a snapshot', $hkEmptyRepo->latestSnapshot()['status'] === 'EMPTY');
