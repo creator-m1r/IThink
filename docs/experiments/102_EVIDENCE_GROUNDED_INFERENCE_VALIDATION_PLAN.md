@@ -56,4 +56,4 @@
 - [ ] Cycles terminate through support identity deduplication or explicit bounds.
 - [ ] Bound exhaustion is never reported as a fixed point.
 - [ ] Input-order determinism is verified.
-- [ ] All 36 scenarios manually executed before status changes.
+- [ ] All 37 scenarios manually executed before status changes.
