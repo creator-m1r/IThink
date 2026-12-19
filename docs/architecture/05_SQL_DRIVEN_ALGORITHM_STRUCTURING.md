@@ -29,6 +29,8 @@ The registry is deliberately data-driven. Adding a heading alias or a new profil
 
 Only extraction rows whose latest append-only human review decision is \`ACCEPTED_FOR_STRUCTURING\` can contribute fields. \`REJECTED\`, \`NEEDS_REVISION\` and \`DEFERRED\` do not contribute. A later review decision changes the set of accepted source spans and therefore creates a new candidate identity/revision; old candidates remain intact.
 
+The repository independently rechecks the latest review decision both before validation and again inside the candidate write transaction, preventing a review change between preflight and persistence.
+
 The repository independently rechecks:
 - source document ID and version;
 - source content SHA-256;
@@ -40,7 +42,7 @@ The repository independently rechecks:
 
 ## 4. Candidate model and revisions
 
-Candidate ID is deterministic from the exact document/version, profile/version and the sorted set of accepted extraction IDs. Candidate revision is a monotonically increasing number per document version and profile version.
+Candidate ID is deterministic from the exact document/version, profile/version and the sorted fingerprint of every algorithm-section extraction's latest review state (including UNREVIEWED). Candidate revision is a monotonically increasing number per document version and profile version. Thus a new acceptance, rejection, deferral or revision decision produces a new candidate snapshot even when the mapped field set happens to remain unchanged.
 
 The candidate stores:
 - parser key/version;
