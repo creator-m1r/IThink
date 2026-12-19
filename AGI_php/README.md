@@ -23,6 +23,12 @@ self-admission (129). See "2026-12-16 Extension" below for the full traceability
 including algorithms that are specified in the repository but **not yet** implemented here
 (declared scope boundary — source texts are never simplified or deleted).
 
+### Processor execution boundary (EXP-81)
+
+Phase 7 no longer treats a processor description as evidence that its algorithm ran. Engine now dispatches the selected primary ProcessorId through an explicit ProcessorRegistry. The default registry is intentionally empty. An unregistered processor is recorded as `NOT_REGISTERED`; a registered handler can return `COMPLETED`; exceptions are recorded as `FAILED`. The TickCard stores `processor_execution`.
+
+A handler completion does **not** mean its output was verified or integrated: `integration_status` remains `NOT_ATTEMPTED`. Deferred processors are not launched automatically. No subject-matter handlers are registered by default yet. See [EXP-81](../docs/experiments/81_PROCESSOR_HANDLER_REGISTRY_AND_REAL_EXECUTION_BOUNDARY.md) for the full contract, status semantics, failure policy, tests and next implementation stages.
+
 ## Core Sequence (one tick)
 
 The unified tick runs 13 phases per cycle (recipes 00, 01, 03, 04, 07, 09, 11, 12, 13, 14, 63, 103):
@@ -107,6 +113,7 @@ AGI_php/
 │   ├── TickCard.php       # 23-field tick card + extension fields; enums OutcomeType/PredictionStatus/ConfidenceValue
 │   ├── PredictiveLoop.php # Prediction + PredictiveLoop P1–P7, observe+compare+error+patch+escalate
 │   ├── Router.php         # ProcessorId registry + Router R1–R5 + ActionSelector Go/NoGo/RPE/explore-exploit
+│   ├── ProcessorExecution.php # explicit ProcessorHandler contract, ProcessorRegistry allow-list and ProcessorDispatcher (NOT_REGISTERED/COMPLETED/FAILED)
 │   ├── ConfidenceAssessor.php # 63 Phase A–E (qualitative, no fake probability)
 │   ├── ConflictAnalyzer.php # 103 Phases A–G (MCS, source localization, explanations)
 │   ├── Contracts.php        # 74 typed operation contracts + G74-E01..E09 checker
