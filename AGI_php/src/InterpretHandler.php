@@ -93,6 +93,9 @@ final class InterpretHandler implements ProcessorHandler
 
             $ambiguities = $this->stringList($lemma['ambiguities'] ?? []);
             $missing = [];
+            if ($id === null) {
+                $missing[] = 'lemma_id';
+            }
             $lemmaType = LemmaType::tryFrom((string) ($lemma['type'] ?? ''));
             if ($lemmaType === null) {
                 $missing[] = 'lemma_type';
@@ -151,6 +154,7 @@ final class InterpretHandler implements ProcessorHandler
                     'source' => $source,
                     'context' => $context,
                     'layer' => $layer,
+                    'original_record' => $lemma,
                 ],
                 'interpretation_layer' => [
                     'paraphrase' => $provided['paraphrase'],
