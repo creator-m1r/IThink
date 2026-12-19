@@ -506,7 +506,7 @@ final class OperationsResearch
                     if ($required === 0) continue;
                     $events = [$candidate, $finish];
                     foreach ($schedule as $scheduled) {
-                        if ($scheduled['resources'][$resourceId] > 0
+                        if (($scheduled['resources'][$resourceId] ?? 0) > 0
                             && $scheduled['start'] < $finish && $candidate < $scheduled['finish']) {
                             $events[] = max($candidate, $scheduled['start']);
                             $events[] = min($finish, $scheduled['finish']);
