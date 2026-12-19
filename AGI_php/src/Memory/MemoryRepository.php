@@ -288,6 +288,182 @@ final class MemoryRepository
         return $records === 0 && $episodes === 0;
     }
 
+
+    /**
+     * Store one immutable snapshot of a repository document.
+     * Changed files append a version; historical text is never overwritten.
+     */
+    public function storeDocumentSnapshot(array $document): array
+    {
+        foreach (['document_id', 'source_path', 'document_type', 'title', 'content_text', 'content_sha256'] as $field) {
+            if (!is_string($document[$field] ?? null) || trim($document[$field]) === '') {
+                throw new InvalidArgumentException('Document field required: ' . $field);
+            }
+        }
+        $actualHash = hash('sha256', $document['content_text']);
+        if (!hash_equals($actualHash, $document['content_sha256'])) {
+            throw new InvalidArgumentException('Document content SHA-256 does not match supplied hash');
+        }
+        $now = $document['imported_at'] ?? gmdate('Y-m-d\TH:i:s\Z');
+        $sourceId = (string) ($document['source_id'] ?? ('docsrc-' . substr(hash('sha256', $document['source_path'] . "\0" . $actualHash), 0, 32)));
+        $identityJson = self::encodeCanonical($document['identity'] ?? []);
+        $metadataJson = self::encodeCanonical($document['metadata'] ?? []);
+        $this->begin();
+        try {
+            $source = $this->pdo->prepare('SELECT 1 FROM memory_sources WHERE source_id=:id');
+            $source->execute([':id' => $sourceId]);
+            if ($source->fetchColumn() === false) {
+                $insertSource = $this->pdo->prepare(
+                    'INSERT INTO memory_sources (source_id,source_type,title,locator,publisher,published_at,retrieved_at,content_hash,metadata_json)
+                     VALUES (:id,:type,:title,:locator,:publisher,NULL,:retrieved,:hash,:metadata)'
+                );
+                $insertSource->execute([
+                    ':id' => $sourceId, ':type' => 'repository_document', ':title' => $document['title'],
+                    ':locator' => $document['source_path'],
+                    ':publisher' => (string) ($document['repository'] ?? 'creator-m1r/IThink'),
+                    ':retrieved' => $now, ':hash' => $actualHash,
+                    ':metadata' => self::encodeCanonical(['repository_ref' => $document['repository_ref'] ?? null, 'document_type' => $document['document_type']]),
+                ]);
+            }
+            $lookup = $this->pdo->prepare(
+                'SELECT d.current_version,d.source_path,d.document_type,d.title,v.content_sha256,v.identity_json,v.metadata_json,v.importer_version
+                 FROM memory_documents d JOIN memory_document_versions v ON v.document_id=d.document_id AND v.version_no=d.current_version
+                 WHERE d.document_id=:id'
+            );
+            $lookup->execute([':id' => $document['document_id']]);
+            $current = $lookup->fetch();
+            if ($current) {
+                if ($current['source_path'] !== $document['source_path']) {
+                    throw new InvalidArgumentException('Document identity cannot be rebound to another source path');
+                }
+                $currentVersion = (int) $current['current_version'];
+                $sameSnapshot = hash_equals((string) $current['content_sha256'], $actualHash)
+                    && $current['document_type'] === $document['document_type']
+                    && $current['title'] === $document['title']
+                    && $current['identity_json'] === $identityJson
+                    && $current['metadata_json'] === $metadataJson
+                    && $current['importer_version'] === ($document['importer_version'] ?? '1.0.0');
+                if ($sameSnapshot) {
+                    $this->pdo->commit();
+                    return ['status' => 'UNCHANGED', 'document_id' => $document['document_id'], 'version_no' => $currentVersion, 'content_sha256' => $actualHash];
+                }
+                $version = $currentVersion + 1;
+                $update = $this->pdo->prepare(
+                    'UPDATE memory_documents SET document_type=:type,title=:title,current_version=:version,updated_at=:updated WHERE document_id=:id'
+                );
+                $update->execute([':type' => $document['document_type'], ':title' => $document['title'], ':version' => $version, ':updated' => $now, ':id' => $document['document_id']]);
+            } else {
+                $version = 1;
+                $insertDocument = $this->pdo->prepare(
+                    'INSERT INTO memory_documents (document_id,source_path,document_type,title,current_version,created_at,updated_at)
+                     VALUES (:id,:path,:type,:title,1,:created,:updated)'
+                );
+                $insertDocument->execute([
+                    ':id' => $document['document_id'], ':path' => $document['source_path'],
+                    ':type' => $document['document_type'], ':title' => $document['title'],
+                    ':created' => $now, ':updated' => $now,
+                ]);
+            }
+            $insertVersion = $this->pdo->prepare(
+                'INSERT INTO memory_document_versions
+                 (document_id,version_no,source_id,repository_ref,repository_blob_sha,content_sha256,content_text,byte_count,line_count,identity_json,metadata_json,imported_at,importer_version)
+                 VALUES (:document,:version,:source,:ref,:blob,:hash,:content,:bytes,:lines,:identity,:metadata,:imported,:importer)'
+            );
+            $insertVersion->execute([
+                ':document' => $document['document_id'], ':version' => $version, ':source' => $sourceId,
+                ':ref' => $document['repository_ref'] ?? 'working_tree',
+                ':blob' => $document['repository_blob_sha'] ?? null, ':hash' => $actualHash,
+                ':content' => $document['content_text'], ':bytes' => strlen($document['content_text']),
+                ':lines' => substr_count($document['content_text'], "\n") + 1,
+                ':identity' => $identityJson, ':metadata' => $metadataJson, ':imported' => $now,
+                ':importer' => $document['importer_version'] ?? '1.0.0',
+            ]);
+            $this->event('MEMORY_DOCUMENT_SNAPSHOT_IMPORTED', 'memory_document', (string) $document['document_id'], (string) $now, (string) ($document['actor'] ?? 'document-importer'), 'repository_document_snapshot', [
+                'source_path' => $document['source_path'], 'version_no' => $version,
+                'content_sha256' => $actualHash, 'source_id' => $sourceId,
+            ]);
+            $this->pdo->commit();
+            return ['status' => 'IMPORTED', 'document_id' => $document['document_id'], 'version_no' => $version, 'content_sha256' => $actualHash, 'source_id' => $sourceId];
+        } catch (\Throwable $error) {
+            if ($this->pdo->inTransaction()) {
+                $this->pdo->rollBack();
+            }
+            throw $error;
+        }
+    }
+
+    /** Persist an append-only summary of one repository ingestion run. */
+    public function recordDocumentIngestionRun(array $run): void
+    {
+        foreach (['run_id', 'started_at', 'completed_at', 'status', 'manifest_hash'] as $field) {
+            if (!is_string($run[$field] ?? null) || trim($run[$field]) === '') {
+                throw new InvalidArgumentException('Ingestion run field required: ' . $field);
+            }
+        }
+        $stmt = $this->pdo->prepare(
+            'INSERT INTO memory_document_ingestion_runs
+             (run_id,started_at,completed_at,status,manifest_hash,scanned_count,imported_count,unchanged_count,failed_count,roots_json,report_json)
+             VALUES (:id,:started,:completed,:status,:manifest,:scanned,:imported,:unchanged,:failed,:roots,:report)'
+        );
+        $stmt->execute([
+            ':id' => $run['run_id'], ':started' => $run['started_at'], ':completed' => $run['completed_at'],
+            ':status' => $run['status'], ':manifest' => $run['manifest_hash'],
+            ':scanned' => (int) ($run['scanned_count'] ?? 0), ':imported' => (int) ($run['imported_count'] ?? 0),
+            ':unchanged' => (int) ($run['unchanged_count'] ?? 0), ':failed' => (int) ($run['failed_count'] ?? 0),
+            ':roots' => self::encodeCanonical($run['roots'] ?? []), ':report' => self::encodeCanonical($run['report'] ?? []),
+        ]);
+        $this->event('MEMORY_DOCUMENT_INGESTION_COMPLETED', 'memory_document_ingestion_run', (string) $run['run_id'], (string) $run['completed_at'], 'document-importer', 'repository_ingestion_run', [
+            'status' => $run['status'], 'manifest_hash' => $run['manifest_hash'],
+            'scanned_count' => $run['scanned_count'] ?? 0, 'imported_count' => $run['imported_count'] ?? 0,
+            'unchanged_count' => $run['unchanged_count'] ?? 0, 'failed_count' => $run['failed_count'] ?? 0,
+        ]);
+    }
+
+    /** @return list<array<string,mixed>> */
+    public function searchDocuments(string $query, ?string $documentType = null, int $limit = 50): array
+    {
+        $limit = max(1, min(500, $limit));
+        $sql = 'SELECT d.document_id,d.source_path,d.document_type,d.title,d.current_version,v.content_sha256,v.byte_count,v.line_count
+                FROM memory_documents d JOIN memory_document_versions v
+                ON v.document_id=d.document_id AND v.version_no=d.current_version
+                WHERE (d.title LIKE :query OR d.source_path LIKE :query OR v.content_text LIKE :query)';
+        $params = [':query' => '%' . $query . '%'];
+        if ($documentType !== null) {
+            $sql .= ' AND d.document_type=:type';
+            $params[':type'] = $documentType;
+        }
+        $sql .= ' ORDER BY d.source_path LIMIT ' . $limit;
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute($params);
+        return $stmt->fetchAll();
+    }
+
+    public function getDocument(string $documentId, ?int $version = null): ?array
+    {
+        $sql = 'SELECT d.*,v.version_no,v.source_id,v.repository_ref,v.repository_blob_sha,v.content_sha256,v.content_text,v.byte_count,v.line_count,v.identity_json,v.metadata_json,v.imported_at,v.importer_version
+                FROM memory_documents d JOIN memory_document_versions v ON v.document_id=d.document_id
+                WHERE d.document_id=:id';
+        if ($version === null) {
+            $sql .= ' AND v.version_no=d.current_version';
+        } else {
+            $sql .= ' AND v.version_no=:version';
+        }
+        $stmt = $this->pdo->prepare($sql);
+        $params = [':id' => $documentId];
+        if ($version !== null) {
+            $params[':version'] = $version;
+        }
+        $stmt->execute($params);
+        $row = $stmt->fetch();
+        if (!$row) {
+            return null;
+        }
+        $row['identity'] = json_decode($row['identity_json'], true, 512, JSON_THROW_ON_ERROR);
+        $row['metadata'] = json_decode($row['metadata_json'], true, 512, JSON_THROW_ON_ERROR);
+        unset($row['identity_json'], $row['metadata_json']);
+        return $row;
+    }
+
     /** @return list<array<string,mixed>> */
     public function listRecords(string $recordType, ?string $status = null, int $limit = 500): array
     {

@@ -2281,6 +2281,70 @@ if (!in_array('sqlite', PDO::getAvailableDrivers(), true)) {
     check('Legacy JSON knowledge imports into SQL once and remains idempotent', $memoryImport1['rules_imported'] > 0 && $memoryImport1['episodes_imported'] > 0 && $memoryImport2['rules_imported'] === 0 && $memoryImport2['episodes_imported'] === 0);
     check('Legacy seed records retain explicit source provenance in SQL', (int) $memoryPdo->query('SELECT COUNT(*) FROM memory_record_sources')->fetchColumn() > 0 && (int) $memoryPdo->query('SELECT COUNT(*) FROM memory_episode_sources')->fetchColumn() > 0);
 
+
+    // Repository documents are stored as full immutable SQL snapshots with identity evidence.
+    $documentText = "# Memory document test AL-AR04-TEST-001\n\nA complete source document, not a PHP constant.\n";
+    $documentHash = hash('sha256', $documentText);
+    $documentStored = $memoryRepository->storeDocumentSnapshot([
+        'document_id' => 'doc-memory-test-001',
+        'source_path' => 'docs/test-memory-document.md',
+        'document_type' => 'algorithm_specification',
+        'title' => 'Memory document test AL-AR04-TEST-001',
+        'content_text' => $documentText,
+        'content_sha256' => $documentHash,
+        'identity' => ['identity_status' => 'SINGLE_DECLARATION', 'distinct_declared_ids' => ['AL-AR04-TEST-001']],
+    ]);
+    check('SQL document memory stores full source text and content hash', $documentStored['status'] === 'IMPORTED' && $memoryRepository->getDocument('doc-memory-test-001')['content_text'] === $documentText);
+    $documentTextV2 = $documentText . "\nSecond immutable revision.\n";
+    $documentRevision = $memoryRepository->storeDocumentSnapshot([
+        'document_id' => 'doc-memory-test-001',
+        'source_path' => 'docs/test-memory-document.md',
+        'document_type' => 'algorithm_specification',
+        'title' => 'Memory document test AL-AR04-TEST-001',
+        'content_text' => $documentTextV2,
+        'content_sha256' => hash('sha256', $documentTextV2),
+        'identity' => ['identity_status' => 'SINGLE_DECLARATION'],
+    ]);
+    check('Changed source document appends a version without destroying original text', $documentRevision['version_no'] === 2 && $memoryRepository->getDocument('doc-memory-test-001', 1)['content_text'] === $documentText);
+    check('SQL document search returns matching source documents', count($memoryRepository->searchDocuments('complete source document')) === 1);
+    $documentAppendOnly = false;
+    try {
+        $memoryPdo->exec("UPDATE memory_document_versions SET content_text='tampered' WHERE document_id='doc-memory-test-001' AND version_no=1");
+    } catch (PDOException) {
+        $documentAppendOnly = true;
+    }
+    check('SQL document snapshots reject historical content modification', $documentAppendOnly);
+
+    $documentFixtureRoot = sys_get_temp_dir() . '/ithink-doc-import-' . bin2hex(random_bytes(6));
+    mkdir($documentFixtureRoot . '/docs/architecture', 0770, true);
+    mkdir($documentFixtureRoot . '/skills/example', 0770, true);
+    file_put_contents($documentFixtureRoot . '/docs/architecture/AL-AR04-124.md', "# AL-AR04-124 — Import fixture\n\nDistinctive fixture phrase for SQL document ingestion.\n");
+    file_put_contents($documentFixtureRoot . '/skills/example/SKILL.md', "# Fixture skill\n\nA skill specification fixture.\n");
+        $documentTraversalRejected = false;
+    try {
+        (new \IThink\AgiPhp\Memory\DocumentMemoryImporter($memoryRepository))->importRepository($documentFixtureRoot, ['../']);
+    } catch (RuntimeException) {
+        $documentTraversalRejected = true;
+    }
+    check('Document importer rejects parent-directory traversal roots', $documentTraversalRejected);
+    $documentImporter = new \IThink\AgiPhp\Memory\DocumentMemoryImporter($memoryRepository);
+    $documentImport1 = $documentImporter->importRepository($documentFixtureRoot, ['docs', 'skills']);
+    $documentImport2 = $documentImporter->importRepository($documentFixtureRoot, ['docs', 'skills']);
+    check('Repository document importer classifies and stores every supported fixture file', $documentImport1['scanned_count'] === 2 && $documentImport1['imported_count'] === 2 && $documentImport1['failed_count'] === 0);
+    check('Repository document importer is idempotent on unchanged files', $documentImport2['imported_count'] === 0 && $documentImport2['unchanged_count'] === 2);
+    $fixtureDocumentId = 'doc-' . substr(hash('sha256', 'docs/architecture/AL-AR04-124.md'), 0, 40);
+    $fixtureDocument = $memoryRepository->getDocument($fixtureDocumentId);
+    check('Document importer preserves extracted identifier candidates without resolving identity', in_array('AL-AR04-124', $fixtureDocument['identity']['distinct_declared_ids'] ?? [], true) && ($fixtureDocument['identity']['canonical_document_selected'] ?? true) === false);
+    check('Document ingestion runs are retained in a separate append-only SQL table', (int) $memoryPdo->query('SELECT COUNT(*) FROM memory_document_ingestion_runs')->fetchColumn() === 2);
+
+    unlink($documentFixtureRoot . '/docs/architecture/AL-AR04-124.md');
+    unlink($documentFixtureRoot . '/skills/example/SKILL.md');
+    rmdir($documentFixtureRoot . '/docs/architecture');
+    rmdir($documentFixtureRoot . '/docs');
+    rmdir($documentFixtureRoot . '/skills/example');
+    rmdir($documentFixtureRoot . '/skills');
+    rmdir($documentFixtureRoot);
+
     $hkEmptyRepo = new \IThink\AgiPhp\HistoricalKnowledgeRepository(new PDO('sqlite::memory:'));
     $hkEmptyRepo->installSchema();
     check('Historical repository reports an empty store without fabricating a snapshot', $hkEmptyRepo->latestSnapshot()['status'] === 'EMPTY');

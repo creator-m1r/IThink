@@ -14,6 +14,7 @@ use InvalidArgumentException;
 final class MemoryDatabase
 {
     public const SCHEMA_VERSION = 'memory-core-v1';
+    public const DOCUMENT_SCHEMA_VERSION = 'memory-documents-v1';
 
     public static function connectFromConfig(?string $configPath = null): PDO
     {
@@ -80,20 +81,29 @@ final class MemoryDatabase
         if (!is_file($schemaPath)) {
             throw new RuntimeException('Memory SQL schema file not found: ' . $schemaPath);
         }
-        $sql = file_get_contents($schemaPath);
-        if (!is_string($sql) || trim($sql) === '') {
-            throw new RuntimeException('Memory SQL schema is empty or unreadable');
+        $schemas = [
+            [$schemaPath, self::SCHEMA_VERSION, 'Initial normalized SQL memory schema'],
+            [dirname($schemaPath) . '/002_memory_documents.sql', self::DOCUMENT_SCHEMA_VERSION, 'Immutable source-document snapshots and ingestion audit'],
+        ];
+        foreach ($schemas as $schema) {
+            $path = $schema[0];
+            if (!is_file($path)) {
+                throw new RuntimeException('Required SQL memory migration not found: ' . $path);
+            }
+            $sql = file_get_contents($path);
+            if (!is_string($sql) || trim($sql) === '') {
+                throw new RuntimeException('Memory SQL schema is empty or unreadable: ' . $path);
+            }
+            $this->pdo->exec($sql);
+            $insert = $this->pdo->prepare(
+                'INSERT OR IGNORE INTO memory_schema_migrations (migration_id, applied_at, description) VALUES (:id, :at, :description)'
+            );
+            $insert->execute([
+                ':id' => $schema[1],
+                ':at' => gmdate('Y-m-d\TH:i:s\Z'),
+                ':description' => $schema[2],
+            ]);
         }
-        $this->pdo->exec($sql);
-        $insert = $this->pdo->prepare(
-            'INSERT OR IGNORE INTO memory_schema_migrations (migration_id, applied_at, description)
-             VALUES (:id, :at, :description)'
-        );
-        $insert->execute([
-            ':id' => self::SCHEMA_VERSION,
-            ':at' => gmdate('Y-m-d\TH:i:s\Z'),
-            ':description' => 'Initial normalized SQL memory schema',
-        ]);
     }
 
     public function pdo(): PDO
