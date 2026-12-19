@@ -418,7 +418,7 @@ try { $orSolver->solveTransportation(['P' => -1], ['D' => 1], []); } catch (\Inv
 check('OR rejects negative supply capacity', $orInvalidCapacityRejected);
 
 $orOverflowRejected = false;
-try { $orSolver->solveTransportation(['P' => 1], ['D' => 1], [['from' => 'P', 'to' => 'D', 'unit_cost' => PHP_INT_MAX]]); } catch (\\OverflowException) { $orOverflowRejected = true; }
+try { $orSolver->solveTransportation(['P' => 1], ['D' => 1], [['from' => 'P', 'to' => 'D', 'unit_cost' => PHP_INT_MAX]]); } catch (\OverflowException) { $orOverflowRejected = true; }
 check('OR rejects path cost colliding with integer infinity sentinel', $orOverflowRejected);
 
 $orQueue = $orSolver->mm1Queue(2.0, 3.0);
