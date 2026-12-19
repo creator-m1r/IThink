@@ -362,7 +362,7 @@ Contract: `docs/architecture/08_EXPRESSION_DEPENDENCY_ANALYSIS.md`. Manual valid
 A hydrated operation graph can be checked for reads that are not definitely assigned on every represented incoming control-flow path:
 
 ```php
-use IThink\\AgiPhp\\Analysis\\ControlFlowDefiniteAssignmentAnalyzer;
+use IThink\AgiPhp\\Analysis\\ControlFlowDefiniteAssignmentAnalyzer;
 
 $graph = $graphRepository->getGraph($graphId);
 if ($graph === null) {
@@ -389,7 +389,7 @@ Contract: `docs/architecture/09_CONTROL_FLOW_DEFINITE_ASSIGNMENT.md`. Manual val
 The operation graph can be explored under explicitly reviewed Boolean edge predicates:
 
 ```php
-use IThink\\AgiPhp\\Analysis\\SymbolicPathAnalyzer;
+use IThink\AgiPhp\\Analysis\\SymbolicPathAnalyzer;
 
 $graph = $graphRepository->getGraph($graphId);
 if ($graph === null) {
@@ -417,7 +417,7 @@ Contract: `docs/architecture/10_SYMBOLIC_PATH_EXPLORATION.md`. Manual validation
 The analysis layer can normalize and exhaustively evaluate explicitly supplied Boolean AST formulas, within a declared atom limit:
 
 ```php
-use IThink\\AgiPhp\\Analysis\\PropositionalLogicAnalyzer;
+use IThink\AgiPhp\\Analysis\\PropositionalLogicAnalyzer;
 
 $formulas = [
     ['id' => 'F-ready', 'formula' => ['op' => 'atom', 'name' => 'sensor_ready']],
