@@ -118,12 +118,12 @@ final class HistoricalKnowledgeRepository
             $this->pdo->exec(
                 'CREATE TRIGGER IF NOT EXISTS ' . $table . '_no_update
                  BEFORE UPDATE ON ' . $table . '
-                 BEGIN SELECT RAISE(ABORT, 'append_only_table_update_forbidden'); END'
+                 BEGIN SELECT RAISE(ABORT, \'append_only_table_update_forbidden\'); END'
             );
             $this->pdo->exec(
                 'CREATE TRIGGER IF NOT EXISTS ' . $table . '_no_delete
                  BEFORE DELETE ON ' . $table . '
-                 BEGIN SELECT RAISE(ABORT, 'append_only_table_delete_forbidden'); END'
+                 BEGIN SELECT RAISE(ABORT, \'append_only_table_delete_forbidden\'); END'
             );
         }
     }
