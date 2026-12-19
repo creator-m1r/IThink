@@ -131,7 +131,11 @@ if ($cmd === 'tick') {
     }
 
     $operationsResearch = null;
-    if (!empty($options['operations-research'])) {
+    if (array_key_exists('operations-research', $options)) {
+        if (!is_string($options['operations-research'])) {
+            fwrite(STDERR, "ERROR: --operations-research requires a JSON object argument.\\n");
+            exit(1);
+        }
         $operationsResearch = json_decode($options['operations-research'], true);
         if (json_last_error() !== JSON_ERROR_NONE || !is_array($operationsResearch)) {
             fwrite(STDERR, "ERROR: --operations-research must be a valid JSON object: " . json_last_error_msg() . "\n");
