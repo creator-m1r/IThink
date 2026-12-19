@@ -1843,6 +1843,8 @@ $hkBase = [
     ],
     'risk_review_status' => 'LOW',
     'human_review_status' => 'APPROVED',
+    'human_reviewer_id' => 'reviewer-001',
+    'risk_mitigations' => [],
     'evidence_status' => 'REPRODUCED',
     'evidence_references' => ['validation:study-001'],
     'assumptions' => ['Poisson arrivals', 'Independent exponential service times'],
@@ -1871,6 +1873,19 @@ $hkHighRisk = $hkBase;
 $hkHighRisk['risk_review_status'] = 'HIGH';
 $hkHighRiskResult = \IThink\AgiPhp\HistoricalKnowledgeConversionGate::evaluate($hkHighRisk);
 check('Historical conversion gate rejects high-risk transfer', $hkHighRiskResult['status'] === 'REJECTED_HIGH_RISK');
+
+
+$hkMissingFlag = $hkBase;
+unset($hkMissingFlag['prohibited_use_flags']['weapon_use']);
+$hkMissingFlagResult = \IThink\AgiPhp\HistoricalKnowledgeConversionGate::evaluate($hkMissingFlag);
+check('Historical conversion gate blocks incomplete prohibited-use declaration', $hkMissingFlagResult['status'] === 'BLOCKED_MISSING_DATA');
+$hkModerate = $hkBase;
+$hkModerate['risk_review_status'] = 'MODERATE';
+$hkModerateResult = \IThink\AgiPhp\HistoricalKnowledgeConversionGate::evaluate($hkModerate);
+check('Historical conversion gate holds moderate risk without documented mitigation', $hkModerateResult['status'] === 'HOLD_RISK_REVIEW');
+$hkModerate['risk_mitigations'] = ['Limit pilot to non-critical simulated data'];
+$hkModerateMitigatedResult = \IThink\AgiPhp\HistoricalKnowledgeConversionGate::evaluate($hkModerate);
+check('Historical conversion gate permits moderate-risk candidate to validation only after mitigation is recorded', $hkModerateMitigatedResult['eligible_for_civilian_validation'] === true && $hkModerateMitigatedResult['may_be_deployed'] === false);
 
 echo "\n=== Results: $pass passed, $fail failed ===\n";
 exit($fail === 0 ? 0 : 1);
