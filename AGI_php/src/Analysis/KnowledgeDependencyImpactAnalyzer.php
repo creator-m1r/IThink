@@ -41,7 +41,7 @@ final class KnowledgeDependencyImpactAnalyzer
 
         $root = ['kind' => $rootKind, 'id' => $rootId, 'version' => $rootVersion];
         $rootKey = $this->key($rootKind, $rootId, $rootVersion);
-        $queue = [['key' => $rootKey, 'entity' => $root, 'depth' => 0, 'path' => []]];
+        $queue = [['key' => $rootKey, 'entity' => $root, 'depth' => 0, 'path' => [], 'path_keys' => [$rootKey]]];
         $visited = [$rootKey => 0];
         $items = [];
         $visitedEdges = [];
@@ -80,7 +80,9 @@ final class KnowledgeDependencyImpactAnalyzer
                     'dependent' => $entity,
                 ];
                 if (array_key_exists($key, $visited)) {
-                    $cycles[] = ['entity' => $entity, 'first_depth' => $visited[$key], 'cycle_depth' => $depth];
+                    if (in_array($key, $current['path_keys'], true)) {
+                        $cycles[] = ['entity' => $entity, 'first_depth' => $visited[$key], 'cycle_depth' => $depth];
+                    }
                     continue;
                 }
                 if (count($visited) >= $maxNodes) {
@@ -94,7 +96,9 @@ final class KnowledgeDependencyImpactAnalyzer
                     'dependency_path' => $path,
                     'review_status' => 'RECHECK_REQUIRED',
                 ];
-                $queue[] = ['key' => $key, 'entity' => $entity, 'depth' => $depth, 'path' => $path];
+                $pathKeys = $current['path_keys'];
+                $pathKeys[] = $key;
+                $queue[] = ['key' => $key, 'entity' => $entity, 'depth' => $depth, 'path' => $path, 'path_keys' => $pathKeys];
             }
         }
 
