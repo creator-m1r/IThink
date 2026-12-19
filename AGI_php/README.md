@@ -87,6 +87,10 @@ php bin/ithink.php tick --goal "Почему не рендерится 3D?" \
 php bin/ithink.php tick --goal "Распределить запас между пунктами обслуживания" \\
   --operations-research '{"operation":"transportation","supply":{"Plant-A":4},"demand":{"Clinic-X":4},"routes":[{"from":"Plant-A","to":"Clinic-X","unit_cost":3}]}'
 
+# Run a structured civilian assignment through the Hungarian algorithm
+php bin/ithink.php tick --goal "Назначить работы доступным станкам" \\
+  --operations-research '{"operation":"assignment","agents":["CNC-1","CNC-2"],"tasks":["Part-A","Part-B","Part-C"],"costs":[[4,1,3],[2,0,5]]}'
+
 # Run demo (3-tick sequence)
 php bin/ithink.php demo
 
