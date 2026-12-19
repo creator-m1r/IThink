@@ -160,7 +160,7 @@ final class HistoricalKnowledgeRepository
      * @param array<int,array<string,mixed>> $records
      * @param array<int,array<string,mixed>> $relations
      * @param array{created_by:string,reason:string,allow_open_lineage?:bool,event_id?:string,created_at?:string} $audit
-     * @return array{status:string,event_id:string,sequence:int,graph_hash:string,validator:array<string,mixed>,review_tasks_created:int}
+     * @return array{status:string,event_id:string,sequence:int,graph_hash:string,event_hash:string,payload_hash:string,validator:array<string,mixed>,review_tasks_created:int}
      */
     public function appendGraph(array $records, array $relations, array $audit): array
     {
@@ -606,7 +606,7 @@ final class HistoricalKnowledgeRepository
         return $this->findDependentsInternal($sourceRecordId);
     }
 
-    /** Verify stored row hashes, JSON decoding, and supersedes references. */
+    /** Verify indexed columns, stored row hashes, event payloads, the SHA-256 chain, and supersedes references. */
     public function integrityCheck(): array
     {
         $errors = [];
