@@ -605,6 +605,25 @@ final class HistoricalKnowledgeRepository
      */
     private function composeValidationGraph(array $newRecords, array $newRelations): array
     {
+        foreach ($newRecords as $index => $record) {
+            if (!is_array($record) || !isset($record['record_id']) || !is_string($record['record_id']) || trim($record['record_id']) === '') {
+                throw new InvalidArgumentException('records[' . $index . '].record_id must be a non-empty string');
+            }
+            $logicalId = $record['logical_id'] ?? $record['record_id'];
+            if (!is_string($logicalId) || trim($logicalId) === '') {
+                throw new InvalidArgumentException('records[' . $index . '].logical_id must be a non-empty string');
+            }
+        }
+        foreach ($newRelations as $index => $relation) {
+            if (!is_array($relation) || !isset($relation['relation_id']) || !is_string($relation['relation_id']) || trim($relation['relation_id']) === '') {
+                throw new InvalidArgumentException('relations[' . $index . '].relation_id must be a non-empty string');
+            }
+            $logicalId = $relation['logical_relation_id'] ?? $relation['relation_id'];
+            if (!is_string($logicalId) || trim($logicalId) === '') {
+                throw new InvalidArgumentException('relations[' . $index . '].logical_relation_id must be a non-empty string');
+            }
+        }
+
         $current = $this->latestSnapshot();
         $recordMap = [];
         foreach ($current['records'] as $record) {
