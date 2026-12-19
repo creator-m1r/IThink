@@ -319,3 +319,18 @@ Optional relative roots can be supplied, for example:
 `php bin/memory-import-docs.php docs/architecture skills`
 
 The importer stores the complete source text in `memory_document_versions`, keeps immutable revisions and SHA-256 content hashes, records source rows, and stores document-identity extraction as unresolved evidence. It does not choose canonical document identities or automatically promote document contents into verified facts, algorithms, or skills. Import is explicit; it is not run automatically during ordinary CLI startup.
+
+
+## SQL-backed algorithm operation graph and expression AST
+
+After importing and reviewing a document section and creating an algorithm passport candidate, a source-grounded operation graph can be stored explicitly from JSON:
+
+`php bin/memory-store-operation-graph.php graph-input.json`
+
+The next layer stores typed expression trees against an existing graph:
+
+`php bin/memory-store-expression-ast.php expression-set-input.json`
+
+Migration 005 stores graph/node/edge/variable registries and immutable graph snapshots. Migration 006 stores expression node/value/operator registries, expression-set snapshots, AST nodes and ordered child edges. The expression repository checks tree topology, exact source spans, reviewed extraction state, graph variable references, operator arity and declared operand types. It does not evaluate expressions, prove semantic fidelity, perform dimensional analysis or authorize execution.
+
+Contracts: `docs/architecture/06_SQL_ALGORITHM_OPERATION_GRAPH.md` and `docs/architecture/07_SQL_TYPED_EXPRESSION_AST.md`. Manual plans: EXP-96 and EXP-97. Both remain NOT_STARTED until local manual validation is actually performed. GitHub Actions (CL) must not be used without explicit owner approval.
