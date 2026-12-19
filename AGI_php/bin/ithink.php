@@ -57,7 +57,7 @@ Options for 'tick':
   --why STRING         Why the goal is important
   --criterion STRING   Success criterion (GoalRecord.successCriterion)
   --lemmas JSON        Array of lemma objects: [{"id":"L-1","formulation":"...","type":"F","source":"..."}]
-  --operations-research JSON  Explicit civilian OR model: transportation, mm1_queue or economic_order_quantity
+  --operations-research JSON  Explicit civilian OR model: transportation, mm1_queue, economic_order_quantity or critical_path
   --model BOOL         Whether a model exists (default: false)
   --verify BOOL        Whether verification exists (default: false)
   --output FORMAT      Output format: json|text (default: json)
@@ -65,6 +65,7 @@ Options for 'tick':
 Examples:
   php bin/ithink.php tick --goal "Почему не работает рендеринг?" --criterion "найдена причина и предложено исправление" --lemmas '[{"id":"L-1","formulation":"OpenGL контекст не создаётся","type":"O","source":"log.txt"}]'
   php bin/ithink.php tick --goal "Распределить запас между пунктами обслуживания" --operations-research '{"operation":"transportation","supply":{"Plant-A":4},"demand":{"Clinic-X":4},"routes":[{"from":"Plant-A","to":"Clinic-X","unit_cost":3}]}'
+  php bin/ithink.php tick --goal "Проверить граф работ" --operations-research '{"operation":"critical_path","tasks":{"A":{"duration":3},"B":{"duration":2,"predecessors":["A"]}}}'
   php bin/ithink.php demo
 USAGE;
 }
