@@ -60,6 +60,8 @@ final class Engine
     private PredictiveLoop $predictiveLoop;
     /** @var Router */
     private Router $router;
+    /** @var ProcessorDispatcher */
+    private ProcessorDispatcher $processorDispatcher;
     /** @var ActionSelector */
     private ActionSelector $actionSelector;
     /** @var ConfidenceAssessor */
@@ -73,13 +75,18 @@ final class Engine
     /** @var array<string,mixed> last tick card result */
     private array $lastResult = [];
 
-    /** @param array{scoringVariant?:string} $opts */
+    /** @param array{scoringVariant?:string,processorRegistry?:ProcessorRegistry} $opts */
     public function __construct(array $opts = [])
     {
         $this->workspace = new Workspace($opts['scoringVariant'] ?? Workspace::SCORING_12_W2);
         $this->goalStack = new GoalStack('MIR 4D Agent Mission', new GoalRecord('вопрос'));
         $this->predictiveLoop = new PredictiveLoop();
         $this->router = new Router();
+        $processorRegistry = $opts['processorRegistry'] ?? new ProcessorRegistry();
+        if (!$processorRegistry instanceof ProcessorRegistry) {
+            throw new \\InvalidArgumentException('processorRegistry must be a ProcessorRegistry');
+        }
+        $this->processorDispatcher = new ProcessorDispatcher($processorRegistry);
         $this->actionSelector = new ActionSelector();
         $this->confidenceAssessor = new ConfidenceAssessor();
         $this->conflictAnalyzer = new ConflictAnalyzer();
@@ -243,24 +250,38 @@ final class Engine
         }
 
         // ── Phase 7: Process ──
-        // Profile-specific operation: the selected processor runs its logic.
-        // Here we record the processor name and a brief note; the actual
-        // processing is delegated to the processor class in a full system.
-        $processorMap = [
-            'input' => 'Extraction of lemmas from input (01)',
-            'interpret' => 'Interpretation of lemmas (03 этап 3)',
-            'model' => 'Model construction from lemmas (05 шаг 4 / 07)',
-            'alt' => 'Alternative model / counterexample (07)',
-            'predict' => 'Predictive loop with P1–P7 (11)',
-            'verify' => 'Verification of model against facts (03 этап 7)',
-            'workspace' => 'Workspace recalculation / broadcast (12)',
-            'decide' => 'Decision with goal fields (04, 97–100)',
-            'memory' => 'Episodic + structured memory ops (14)',
-            'meta' => 'Metacognitive assessment (63)',
-            'conflict' => 'Contradiction diagnosis (103)',
-        ];
-        $processorBrief = $processorMap[$tc->processor] ?? 'processor ' . $tc->processor . ' action';
-        $tc->processBrief = $processorBrief;
+        // Route selection is not execution. Only an explicitly registered
+        // handler may run; missing handlers remain NOT_REGISTERED.
+        $routeReason = $route->rankedNeeds[0]['reason'] ?? 'route reason unavailable';
+        $invocation = new ProcessorInvocation(
+            invocationId: 'tick-' . $this->tickNumber . ':' . $tc->processor,
+            processorId: $tc->processor,
+            tickNumber: $this->tickNumber,
+            routeReason: $routeReason,
+            payload: [
+                'goal' => $tc->goal,
+                'lemmas' => $lemmas,
+                'workspace_active' => $activeIds,
+                'workspace_deferred' => $deferredIds,
+                'routing_state' => $state,
+                'prediction' => [
+                    'status' => $prediction->status,
+                    'statement' => $prediction->statement,
+                    'horizon' => $prediction->horizon,
+                    'observable' => $prediction->observable,
+                ],
+                'selected_action' => $tc->act,
+            ],
+        );
+        $tc->processorExecution = $this->processorDispatcher->dispatch($invocation);
+        $executionStatus = $tc->processorExecution['status'] ?? 'UNKNOWN';
+        if ($executionStatus === 'COMPLETED') {
+            $tc->processBrief = (string) ($tc->processorExecution['result']['summary'] ?? 'handler completed without summary');
+        } elseif ($executionStatus === 'FAILED') {
+            $tc->processBrief = 'handler failed; see processor_execution.error';
+        } else {
+            $tc->processBrief = 'handler not executed: ' . $executionStatus;
+        }
 
         // ── Phase 8: Compare & Error ──
         // Observation + comparison + error cause classification
