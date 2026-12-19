@@ -156,117 +156,117 @@ final class HistoricalKnowledgeRepository
 
         $this->pdo->beginTransaction();
         try {
-            $validationGraph = $this->composeValidationGraph($records, $relations);
-        $validation = HistoricalKnowledgeLineageValidator::validateGraph(
-            $validationGraph['records'],
-            $validationGraph['relations']
-        );
-        if ($validation['status'] === 'INVALID') {
-            throw new InvalidArgumentException(
-                'Historical knowledge graph is invalid: ' . implode('; ', $validation['errors'])
+                $validationGraph = $this->composeValidationGraph($records, $relations);
+            $validation = HistoricalKnowledgeLineageValidator::validateGraph(
+                $validationGraph['records'],
+                $validationGraph['relations']
             );
-        }
-        if ($validation['status'] === 'VALID_WITH_OPEN_LINEAGE'
-            && ($audit['allow_open_lineage'] ?? false) !== true) {
-            throw new InvalidArgumentException(
-                'Open provenance lineage requires explicit audit.allow_open_lineage=true'
-            );
-        }
-
-        $recordIds = [];
-        $logicalRecordIds = [];
-        foreach ($records as $record) {
-            if (!is_array($record) || !isset($record['record_id'])) {
-                throw new InvalidArgumentException('Every record must have a valid record_id');
+            if ($validation['status'] === 'INVALID') {
+                throw new InvalidArgumentException(
+                    'Historical knowledge graph is invalid: ' . implode('; ', $validation['errors'])
+                );
             }
-            $recordId = (string) $record['record_id'];
-            if (isset($recordIds[$recordId])) {
-                throw new InvalidArgumentException('Duplicate record_id in append batch: ' . $recordId);
+            if ($validation['status'] === 'VALID_WITH_OPEN_LINEAGE'
+                && ($audit['allow_open_lineage'] ?? false) !== true) {
+                throw new InvalidArgumentException(
+                    'Open provenance lineage requires explicit audit.allow_open_lineage=true'
+                );
             }
-            $recordIds[$recordId] = true;
-            $logicalId = $record['logical_id'] ?? $recordId;
-            if (!is_string($logicalId) || trim($logicalId) === '') {
-                throw new InvalidArgumentException('logical_id must be a non-empty string');
+    
+            $recordIds = [];
+            $logicalRecordIds = [];
+            foreach ($records as $record) {
+                if (!is_array($record) || !isset($record['record_id'])) {
+                    throw new InvalidArgumentException('Every record must have a valid record_id');
+                }
+                $recordId = (string) $record['record_id'];
+                if (isset($recordIds[$recordId])) {
+                    throw new InvalidArgumentException('Duplicate record_id in append batch: ' . $recordId);
+                }
+                $recordIds[$recordId] = true;
+                $logicalId = $record['logical_id'] ?? $recordId;
+                if (!is_string($logicalId) || trim($logicalId) === '') {
+                    throw new InvalidArgumentException('logical_id must be a non-empty string');
+                }
+                if (isset($logicalRecordIds[$logicalId])) {
+                    throw new InvalidArgumentException('Only one version per logical_id is allowed in one append batch: ' . $logicalId);
+                }
+                $logicalRecordIds[$logicalId] = true;
+                $supersedes = $record['supersedes_record_id'] ?? null;
+                if ($supersedes !== null && (!is_string($supersedes) || trim($supersedes) === '')) {
+                    throw new InvalidArgumentException('supersedes_record_id must be null or a non-empty string');
+                }
             }
-            if (isset($logicalRecordIds[$logicalId])) {
-                throw new InvalidArgumentException('Only one version per logical_id is allowed in one append batch: ' . $logicalId);
+    
+            $relationIds = [];
+            $logicalRelationIds = [];
+            foreach ($relations as $relation) {
+                if (!is_array($relation) || !isset($relation['relation_id'])) {
+                    throw new InvalidArgumentException('Every relation must have a valid relation_id');
+                }
+                $relationId = (string) $relation['relation_id'];
+                if (isset($relationIds[$relationId])) {
+                    throw new InvalidArgumentException('Duplicate relation_id in append batch: ' . $relationId);
+                }
+                $relationIds[$relationId] = true;
+                $logicalId = $relation['logical_relation_id'] ?? $relationId;
+                if (!is_string($logicalId) || trim($logicalId) === '') {
+                    throw new InvalidArgumentException('logical_relation_id must be a non-empty string');
+                }
+                if (isset($logicalRelationIds[$logicalId])) {
+                    throw new InvalidArgumentException('Only one version per logical_relation_id is allowed in one append batch: ' . $logicalId);
+                }
+                $logicalRelationIds[$logicalId] = true;
+                $supersedes = $relation['supersedes_relation_id'] ?? null;
+                if ($supersedes !== null && (!is_string($supersedes) || trim($supersedes) === '')) {
+                    throw new InvalidArgumentException('supersedes_relation_id must be null or a non-empty string');
+                }
             }
-            $logicalRecordIds[$logicalId] = true;
-            $supersedes = $record['supersedes_record_id'] ?? null;
-            if ($supersedes !== null && (!is_string($supersedes) || trim($supersedes) === '')) {
-                throw new InvalidArgumentException('supersedes_record_id must be null or a non-empty string');
+    
+            $createdAt = $audit['created_at'] ?? gmdate('Y-m-d\TH:i:s\Z');
+            if (!is_string($createdAt) || trim($createdAt) === '') {
+                throw new InvalidArgumentException('audit.created_at must be a non-empty timestamp string');
             }
-        }
-
-        $relationIds = [];
-        $logicalRelationIds = [];
-        foreach ($relations as $relation) {
-            if (!is_array($relation) || !isset($relation['relation_id'])) {
-                throw new InvalidArgumentException('Every relation must have a valid relation_id');
+            $eventId = $audit['event_id'] ?? self::newId('event');
+            if (!is_string($eventId) || trim($eventId) === '') {
+                throw new InvalidArgumentException('audit.event_id must be a non-empty string');
             }
-            $relationId = (string) $relation['relation_id'];
-            if (isset($relationIds[$relationId])) {
-                throw new InvalidArgumentException('Duplicate relation_id in append batch: ' . $relationId);
+    
+            // Canonicalization and all JSON encoding finish before the first INSERT; the read/validation snapshot is already protected by this transaction.
+            $recordRows = [];
+            foreach ($records as $record) {
+                $recordId = (string) $record['record_id'];
+                $logicalId = (string) ($record['logical_id'] ?? $recordId);
+                $payloadJson = self::encodeCanonical($record['payload']);
+                $recordRows[] = [
+                    'record' => $record,
+                    'record_id' => $recordId,
+                    'logical_id' => $logicalId,
+                    'supersedes_record_id' => $record['supersedes_record_id'] ?? null,
+                    'payload_json' => $payloadJson,
+                    'record_json' => self::encodeCanonical($record),
+                    'content_hash' => hash('sha256', self::encodeCanonical($record)),
+                ];
             }
-            $relationIds[$relationId] = true;
-            $logicalId = $relation['logical_relation_id'] ?? $relationId;
-            if (!is_string($logicalId) || trim($logicalId) === '') {
-                throw new InvalidArgumentException('logical_relation_id must be a non-empty string');
+            $relationRows = [];
+            foreach ($relations as $relation) {
+                $relationId = (string) $relation['relation_id'];
+                $logicalId = (string) ($relation['logical_relation_id'] ?? $relationId);
+                $evidenceJson = self::encodeCanonical($relation['evidence_refs']);
+                $relationRows[] = [
+                    'relation' => $relation,
+                    'relation_id' => $relationId,
+                    'logical_relation_id' => $logicalId,
+                    'supersedes_relation_id' => $relation['supersedes_relation_id'] ?? null,
+                    'evidence_refs_json' => $evidenceJson,
+                    'relation_json' => self::encodeCanonical($relation),
+                    'content_hash' => hash('sha256', self::encodeCanonical($relation)),
+                ];
             }
-            if (isset($logicalRelationIds[$logicalId])) {
-                throw new InvalidArgumentException('Only one version per logical_relation_id is allowed in one append batch: ' . $logicalId);
-            }
-            $logicalRelationIds[$logicalId] = true;
-            $supersedes = $relation['supersedes_relation_id'] ?? null;
-            if ($supersedes !== null && (!is_string($supersedes) || trim($supersedes) === '')) {
-                throw new InvalidArgumentException('supersedes_relation_id must be null or a non-empty string');
-            }
-        }
-
-        $createdAt = $audit['created_at'] ?? gmdate('Y-m-d\TH:i:s\Z');
-        if (!is_string($createdAt) || trim($createdAt) === '') {
-            throw new InvalidArgumentException('audit.created_at must be a non-empty timestamp string');
-        }
-        $eventId = $audit['event_id'] ?? self::newId('event');
-        if (!is_string($eventId) || trim($eventId) === '') {
-            throw new InvalidArgumentException('audit.event_id must be a non-empty string');
-        }
-
-        // Canonicalization and all JSON encoding happen before opening the transaction.
-        $recordRows = [];
-        foreach ($records as $record) {
-            $recordId = (string) $record['record_id'];
-            $logicalId = (string) ($record['logical_id'] ?? $recordId);
-            $payloadJson = self::encodeCanonical($record['payload']);
-            $recordRows[] = [
-                'record' => $record,
-                'record_id' => $recordId,
-                'logical_id' => $logicalId,
-                'supersedes_record_id' => $record['supersedes_record_id'] ?? null,
-                'payload_json' => $payloadJson,
-                'record_json' => self::encodeCanonical($record),
-                'content_hash' => hash('sha256', self::encodeCanonical($record)),
-            ];
-        }
-        $relationRows = [];
-        foreach ($relations as $relation) {
-            $relationId = (string) $relation['relation_id'];
-            $logicalId = (string) ($relation['logical_relation_id'] ?? $relationId);
-            $evidenceJson = self::encodeCanonical($relation['evidence_refs']);
-            $relationRows[] = [
-                'relation' => $relation,
-                'relation_id' => $relationId,
-                'logical_relation_id' => $logicalId,
-                'supersedes_relation_id' => $relation['supersedes_relation_id'] ?? null,
-                'evidence_refs_json' => $evidenceJson,
-                'relation_json' => self::encodeCanonical($relation),
-                'content_hash' => hash('sha256', self::encodeCanonical($relation)),
-            ];
-        }
-        $graphHash = hash('sha256', self::encodeCanonical([
-            'records' => $records,
-            'relations' => $relations,
-        ]));
+            $graphHash = hash('sha256', self::encodeCanonical([
+                'records' => $records,
+                'relations' => $relations,
+            ]));
 
             $reviewTasksCreated = 0;
             $event = $this->pdo->prepare(
