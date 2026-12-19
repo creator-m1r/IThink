@@ -880,7 +880,7 @@ final class OperationsResearch
 
         $capacityRate = $servers * $serviceRate;
         $offeredLoad = $arrivalRate / $serviceRate;
-        if (!is_finite($capacityRate) || !is_finite($offeredLoad)) {
+        if (!is_finite($capacityRate) || $capacityRate <= 0.0 || !is_finite($offeredLoad)) {
             throw new \OverflowException('M/M/c rate arithmetic exceeds the supported floating-point range');
         }
         $utilization = $arrivalRate / $capacityRate;
@@ -927,7 +927,7 @@ final class OperationsResearch
             'servers' => $servers,
             'utilization' => $utilization,
             'offered_load' => $offeredLoad,
-            'erlang_b_blocking_probability' => $erlangB,
+            'erlang_b_auxiliary_value' => $erlangB,
             'probability_wait' => $probabilityWait,
             'Lq' => $lq, 'L' => $l, 'Wq' => $wq, 'W' => $w,
             'little_law_check' => [
