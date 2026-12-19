@@ -55,6 +55,10 @@ try {
 }
 check($staleRejected, 'stale revision is rejected');
 
+$memory->restoreHypothesisVersion('H-A', 1, 2, 'restore reviewed baseline', 'test-runner');
+check($memory->getHypothesis('H-A')['version_no'] === 3, 'restore appends a new version instead of rewinding history');
+check(count($memory->getHypothesis('H-A')['content']['assumptions']) === 1, 'restored version contains historical content');
+
 $memory->recordEvidence([
     'evidence_id' => 'E-1',
     'description' => 'Reference channel measurement',
@@ -63,8 +67,8 @@ $memory->recordEvidence([
     'source_ref' => 'dataset:run-17',
     'source_independence_group' => 'dataset:run-17',
 ], 'test-runner');
-$memory->linkEvidence('L-1', 'H-A', 2, 'E-1', 'CONTRADICTS', 'HIGH', 'Conflicts with the declared prediction', 'reviewer-1', 'test-runner');
-check(count($memory->getEvidenceLinks('H-A', 2)) === 1, 'evidence link resolves to exact hypothesis version');
+$memory->linkEvidence('L-1', 'H-A', 3, 'E-1', 'CONTRADICTS', 'HIGH', 'Conflicts with the declared prediction', 'reviewer-1', 'test-runner');
+check(count($memory->getEvidenceLinks('H-A', 3)) === 1, 'evidence link resolves to exact hypothesis version');
 
 $immutableRejected = false;
 try {
@@ -78,7 +82,7 @@ $report = [
     'analysis_contract' => 'AL-AR04-231',
     'matrix_version' => 'ACH-TEST-001',
     'hypotheses' => [
-        ['id' => 'H-A', 'version' => '2'],
+        ['id' => 'H-A', 'version' => '3'],
         ['id' => 'H-B', 'version' => '1'],
     ],
     'evidence' => [['id' => 'E-1']],
