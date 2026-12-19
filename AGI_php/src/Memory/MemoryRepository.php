@@ -637,9 +637,9 @@ final class MemoryRepository
                 || !hash_equals(hash('sha256', $sourceText), (string) $field['value_sha256'])) {
                 throw new InvalidArgumentException('Structured field value differs from reviewed source extraction');
             }
-            $fieldRows[] = $field + [
+            $fieldRows[] = array_merge($field, [
                 'heading_path' => json_decode((string) $extraction['heading_path_json'], true, 512, JSON_THROW_ON_ERROR),
-            ];
+            ]);
         }
 
         $now = gmdate('Y-m-d\TH:i:s\Z');
