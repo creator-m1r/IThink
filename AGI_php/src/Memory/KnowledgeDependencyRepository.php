@@ -48,17 +48,26 @@ final class KnowledgeDependencyRepository
             'created_at' => $now,
             'created_by' => $actor,
         ];
-        $stmt = $this->pdo->prepare(
-            'INSERT INTO memory_knowledge_dependencies
-             (dependency_id,source_kind,source_id,source_version,dependent_kind,dependent_id,dependent_version,relation_type,provenance_json,created_at,created_by)
-             VALUES (:dependency_id,:source_kind,:source_id,:source_version,:dependent_kind,:dependent_id,:dependent_version,:relation_type,:provenance_json,:created_at,:created_by)'
-        );
-        $stmt->execute($row);
-        $this->event('DEPENDENCY_REGISTERED', $row['source_kind'], $row['source_id'], $row['source_version'], null, $actor, 'explicit_dependency_registered', [
-            'dependency_id' => $row['dependency_id'], 'dependent_kind' => $row['dependent_kind'],
-            'dependent_id' => $row['dependent_id'], 'dependent_version' => $row['dependent_version'],
-            'relation_type' => $row['relation_type'],
-        ], $now);
+        $this->pdo->beginTransaction();
+        try {
+            $stmt = $this->pdo->prepare(
+                'INSERT INTO memory_knowledge_dependencies
+                 (dependency_id,source_kind,source_id,source_version,dependent_kind,dependent_id,dependent_version,relation_type,provenance_json,created_at,created_by)
+                 VALUES (:dependency_id,:source_kind,:source_id,:source_version,:dependent_kind,:dependent_id,:dependent_version,:relation_type,:provenance_json,:created_at,:created_by)'
+            );
+            $stmt->execute($row);
+            $this->event('DEPENDENCY_REGISTERED', $row['source_kind'], $row['source_id'], $row['source_version'], null, $actor, 'explicit_dependency_registered', [
+                'dependency_id' => $row['dependency_id'], 'dependent_kind' => $row['dependent_kind'],
+                'dependent_id' => $row['dependent_id'], 'dependent_version' => $row['dependent_version'],
+                'relation_type' => $row['relation_type'],
+            ], $now);
+            $this->pdo->commit();
+        } catch (\\Throwable $error) {
+            if ($this->pdo->inTransaction()) {
+                $this->pdo->rollBack();
+            }
+            throw $error;
+        }
         $row['provenance'] = $provenance;
         unset($row['provenance_json']);
         return $row;
