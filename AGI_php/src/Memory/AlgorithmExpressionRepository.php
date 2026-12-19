@@ -179,8 +179,8 @@ final class AlgorithmExpressionRepository
                     if (!isset($graphVariables[$variableScope . "\0" . $variableKey])) {
                         throw new InvalidArgumentException('Expression variable reference is unresolved: ' . $variableScope . '/' . $variableKey);
                     }
-                } elseif ($variableKey !== null) {
-                    throw new InvalidArgumentException('Only variable_reference AST nodes may declare variable_key');
+                } elseif ($variableKey !== null || array_key_exists('variable_scope_key', $node)) {
+                    throw new InvalidArgumentException('Only variable_reference AST nodes may declare variable_key or variable_scope_key');
                 }
                 $source = $this->validateSourceSpan(
                     $this->requiredString($node['source_extraction_id'], 'source_extraction_id'),
