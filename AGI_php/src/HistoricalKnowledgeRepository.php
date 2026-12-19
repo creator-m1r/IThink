@@ -609,6 +609,10 @@ final class HistoricalKnowledgeRepository
         foreach ($this->pdo->query('SELECT * FROM hk_records ORDER BY event_sequence, record_id')->fetchAll() as $row) {
             try {
                 $record = self::decodeJson($row['record_json']);
+                $payload = self::decodeJson($row['payload_json']);
+                if (($record['payload'] ?? null) !== $payload) {
+                    $errors[] = 'record_payload_column_mismatch:' . $row['record_id'];
+                }
                 if (!hash_equals($row['content_hash'], hash('sha256', self::encodeCanonical($record)))) {
                     $errors[] = 'record_hash_mismatch:' . $row['record_id'];
                 }
