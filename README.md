@@ -309,3 +309,5 @@ IThink — не утверждение, что мозг работает как 
 - [EXP-91 — проверка HistoricalKnowledgeAnchor](docs/experiments/91_HISTORICAL_KNOWLEDGE_ANCHOR_VALIDATION_PLAN.md) — 47 сценариев; все NOT_STARTED, локальное исполнение не подтверждено.
 
 - [HistoricalKnowledgeAnchorVerifier](AGI_php/src/HistoricalKnowledgeAnchorVerifier.php) — сопоставляет ранее сохранённую контрольную точку с текущей или исторической последовательностью SQLite; различает точное совпадение, валидный префикс, расхождение и ошибку целостности. Для unsigned anchor доверие остаётся UNCONFIRMED.
+
+- **SQL Memory Core v1:** [архитектура памяти](docs/architecture/03_SQL_MEMORY_ARCHITECTURE.md), [SQL schema](database/schema/001_memory_core.sql), [MemoryRepository](AGI_php/src/Memory/MemoryRepository.php), [инициализация и импорт](AGI_php/bin/memory-init.php), [план проверки EXP-92](docs/experiments/92_SQL_MEMORY_VALIDATION_PLAN.md). Рабочая память CLI подключена к SQLite; JSON seed-файлы используются только для первоначального импорта при пустой базе.
