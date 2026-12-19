@@ -603,9 +603,8 @@ final class HistoricalKnowledgeRepository
         }
 
         if ($sequence === 0) {
-            if ($latestCount !== 0) {
-                return ['status' => 'CHECKPOINT_NOT_PRESENT', 'sequence' => 0, 'event_count' => 0, 'head_event_hash' => self::genesisEventHash(), 'snapshot_hash' => null];
-            }
+            // Genesis is the immutable prefix of every valid event chain,
+            // including repositories that have advanced since the anchor.
             return ['status' => 'CHECKPOINT_VALID', 'sequence' => null, 'event_count' => 0, 'head_event_hash' => self::genesisEventHash(), 'snapshot_hash' => null];
         }
         if ($sequence < 1 || $latestSequence === null || $sequence > $latestSequence) {
