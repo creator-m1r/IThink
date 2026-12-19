@@ -245,7 +245,7 @@ final class HypothesisMemoryRepository
             }
             $this->event('HYPOTHESIS_MATRIX_SNAPSHOT_STORED', null, null, null, $matrixId, $actor, 'matrix_snapshot_stored', [
                 'matrix_version' => $matrixVersion, 'content_hash' => $hash,
-            ], $now);
+            ], $now, $matrixVersion);
         });
         return $this->getMatrixSnapshot($matrixId, $matrixVersion) ?? throw new RuntimeException('Matrix snapshot cannot be read back');
     }
@@ -452,6 +452,9 @@ final class HypothesisMemoryRepository
 
     private function positiveInt(mixed $value, string $field): int
     {
+        if (is_string($value) && preg_match('/^[1-9][0-9]*$/D', $value) === 1) {
+            $value = (int) $value;
+        }
         if (!is_int($value) || $value < 1) {
             throw new InvalidArgumentException($field . ' must be a positive integer');
         }
