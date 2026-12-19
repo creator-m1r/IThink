@@ -178,6 +178,7 @@ final class CompetingHypothesisMatrixAnalyzer
 
         foreach ($evidenceIndex as $evidenceId => $item) {
             $cells = [];
+            $evidenceHasCodingDisagreement = false;
             $observedRelations = [];
             foreach ($hypothesisIndex as $hypothesisId => $_hypothesis) {
                 $assignments = $relationIndex[$evidenceId][$hypothesisId] ?? [];
@@ -200,6 +201,7 @@ final class CompetingHypothesisMatrixAnalyzer
                     continue;
                 }
                 if (count($cellRelationValues) > 1) {
+                    $evidenceHasCodingDisagreement = true;
                     $codingDisagreements[] = [
                         'evidence_id' => $evidenceId,
                         'hypothesis_id' => $hypothesisId,
@@ -237,7 +239,7 @@ final class CompetingHypothesisMatrixAnalyzer
             ));
             $hasUnknown = isset($observedRelations['UNKNOWN']) || isset($observedRelations['NOT_APPLICABLE']);
             $hasMissing = count(array_filter($cells, static fn(array $cell): bool => $cell['status'] === 'MISSING_CODING')) > 0;
-            $diagnosticStatus = ($hasUnknown || $hasMissing || $codingDisagreements !== [])
+            $diagnosticStatus = ($hasUnknown || $hasMissing || $evidenceHasCodingDisagreement)
                 ? 'INDETERMINATE'
                 : (isset($observedRelations['CONSISTENT'], $observedRelations['INCONSISTENT'])
                     ? 'CONTRASTING'
