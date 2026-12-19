@@ -51,6 +51,20 @@ final class OperationsResearchHandler implements ProcessorHandler
             default => throw new \InvalidArgumentException('Unsupported civilian operations-research operation: ' . $operation),
         };
 
+        if ($operation === 'rcpsp') {
+            $result['verification']['independent_schedule_verifier'] = $result['schedule'] !== []
+                ? RcpspScheduleVerifier::verify(
+                    $request['tasks'] ?? [],
+                    $request['resource_capacities'] ?? [],
+                    $result['schedule'],
+                )
+                : ['status' => 'NOT_APPLICABLE', 'reason' => 'No feasible incumbent schedule was returned'];
+            if (($result['verification']['independent_schedule_verifier']['valid'] ?? true) === false) {
+                throw new \\LogicException('Independent RCPSP schedule verification failed: '
+                    . implode('; ', $result['verification']['independent_schedule_verifier']['errors'] ?? []));
+            }
+        }
+
         $summary = match ($operation) {
             'transportation' => sprintf(
                 'Transportation model: %s; delivered %d/%d units; total cost %d.',
