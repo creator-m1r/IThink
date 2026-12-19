@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace IThink\\AgiPhp\\Analysis;
+namespace IThink\AgiPhp\Analysis;
 
 use InvalidArgumentException;
 
