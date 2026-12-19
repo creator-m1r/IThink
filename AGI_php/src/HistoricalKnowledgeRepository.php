@@ -617,6 +617,20 @@ final class HistoricalKnowledgeRepository
             try {
                 $record = self::decodeJson($row['record_json']);
                 $payload = self::decodeJson($row['payload_json']);
+                $recordColumnExpectations = [
+                    'record_id' => (string) ($record['record_id'] ?? ''),
+                    'logical_id' => (string) ($record['logical_id'] ?? ($record['record_id'] ?? '')),
+                    'supersedes_record_id' => $record['supersedes_record_id'] ?? null,
+                    'entity_type' => (string) ($record['entity_type'] ?? ''),
+                    'schema_version' => (string) ($record['schema_version'] ?? ''),
+                    'created_at' => (string) ($record['created_at'] ?? ''),
+                    'created_by' => (string) ($record['created_by'] ?? ''),
+                ];
+                foreach ($recordColumnExpectations as $column => $expectedValue) {
+                    if ($row[$column] !== $expectedValue) {
+                        $errors[] = 'record_' . $column . '_column_mismatch:' . $row['record_id'];
+                    }
+                }
                 if (($record['payload'] ?? null) !== $payload) {
                     $errors[] = 'record_payload_column_mismatch:' . $row['record_id'];
                 }
@@ -639,6 +653,21 @@ final class HistoricalKnowledgeRepository
             try {
                 $relation = self::decodeJson($row['relation_json']);
                 $evidenceRefs = self::decodeJson($row['evidence_refs_json']);
+                $relationColumnExpectations = [
+                    'relation_id' => (string) ($relation['relation_id'] ?? ''),
+                    'logical_relation_id' => (string) ($relation['logical_relation_id'] ?? ($relation['relation_id'] ?? '')),
+                    'supersedes_relation_id' => $relation['supersedes_relation_id'] ?? null,
+                    'from_record_id' => (string) ($relation['from_record_id'] ?? ''),
+                    'relation_type' => (string) ($relation['relation_type'] ?? ''),
+                    'to_record_id' => (string) ($relation['to_record_id'] ?? ''),
+                    'created_at' => (string) ($relation['created_at'] ?? ''),
+                    'created_by' => (string) ($relation['created_by'] ?? ''),
+                ];
+                foreach ($relationColumnExpectations as $column => $expectedValue) {
+                    if ($row[$column] !== $expectedValue) {
+                        $errors[] = 'relation_' . $column . '_column_mismatch:' . $row['relation_id'];
+                    }
+                }
                 if (($relation['evidence_refs'] ?? null) !== $evidenceRefs) {
                     $errors[] = 'relation_evidence_column_mismatch:' . $row['relation_id'];
                 }
