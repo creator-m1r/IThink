@@ -431,3 +431,31 @@ $report = (new PropositionalLogicAnalyzer())->analyze($formulas, 12);
 ```
 
 Contract: `docs/architecture/11_PROPOSITIONAL_LOGIC_ANALYSIS.md`. Manual validation: EXP-101, 32 scenarios, all NOT_STARTED. The truth table is exact for the supplied propositional model only; exceeding the atom limit withholds all logical conclusions. This does not establish that source predicates were translated correctly and does not execute source code. GitHub Actions (CL) must not be used without explicit owner approval.
+
+
+## Evidence-grounded forward inference
+
+The inference engine derives signed Boolean facts only from admitted evidence-backed facts and evidence-backed rules:
+
+```php
+use IThink\\AgiPhp\\Analysis\\EvidenceGroundedInferenceEngine;
+
+$evidence = [
+    ['id' => 'SRC-1', 'status' => 'VERIFIED', 'source_type' => 'manual', 'source_ref' => 'procedure-A', 'locator' => 'section-2'],
+    ['id' => 'SRC-2', 'status' => 'VERIFIED', 'source_type' => 'manual', 'source_ref' => 'rulebook-B', 'locator' => 'rule-7'],
+];
+$facts = [
+    ['id' => 'FACT-1', 'atom' => 'sensor_ready', 'polarity' => true, 'evidence_ids' => ['SRC-1']],
+];
+$rules = [
+    [
+        'id' => 'RULE-1',
+        'premises' => [['atom' => 'sensor_ready', 'polarity' => true]],
+        'conclusion' => ['atom' => 'system_permitted', 'polarity' => true],
+        'evidence_ids' => ['SRC-2'],
+    ],
+];
+$report = (new EvidenceGroundedInferenceEngine())->infer($facts, $rules, $evidence);
+```
+
+Contract: `docs/architecture/12_EVIDENCE_GROUNDED_INFERENCE.md`. Manual validation: EXP-102, 36 scenarios, all NOT_STARTED. The caller's VERIFIED status is an upstream review assertion, not a source-authentication result. Conflicts remain unresolved, missing facts never imply negation, and bounds are explicit. GitHub Actions (CL) must not be used without explicit owner approval.
