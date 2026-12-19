@@ -459,3 +459,56 @@ $report = (new EvidenceGroundedInferenceEngine())->infer($facts, $rules, $eviden
 ```
 
 Contract: `docs/architecture/12_EVIDENCE_GROUNDED_INFERENCE.md`. Manual validation: EXP-102, 37 scenarios, all NOT_STARTED. The caller's VERIFIED status is an upstream review assertion, not a source-authentication result. Conflicts remain unresolved, missing facts never imply negation, and bounds are explicit. GitHub Actions (CL) must not be used without explicit owner approval.
+
+
+## Competing-hypothesis evidence matrix (AL-AR04-231)
+
+The bounded matrix analyzer compares reviewer-coded evidence against a set of explicit alternative hypotheses. It preserves missing cells, unknown relations, contradictory evidence, coder disagreement and declared source-dependence groups. It does not choose a winning hypothesis or calculate unsupported probabilities.
+
+```php
+use IThink\\AgiPhp\\Analysis\\CompetingHypothesisMatrixAnalyzer;
+
+$hypotheses = [
+    [
+        'id' => 'H-A', 'version' => '1',
+        'statement' => 'Mechanism A explains the observation',
+        'scope' => ['system' => 'test-rig-1'],
+        'predictions' => ['signal rises under condition X'],
+        'falsifiers' => ['signal remains unchanged under condition X'],
+        'assumptions' => ['sensor calibration is valid'],
+    ],
+    [
+        'id' => 'H-B', 'version' => '1',
+        'statement' => 'Measurement drift explains the observation',
+        'scope' => ['system' => 'test-rig-1'],
+        'predictions' => ['reference channel drifts with temperature'],
+        'falsifiers' => ['reference channel remains stable'],
+        'assumptions' => [],
+    ],
+];
+$evidence = [
+    [
+        'id' => 'E-1', 'description' => 'Reference channel measurement',
+        'review_status' => 'VERIFIED', 'observation_state' => 'OBSERVED',
+        'source_ref' => 'dataset:run-17',
+        'source_independence_group' => 'dataset:run-17',
+    ],
+];
+$relations = [
+    [
+        'id' => 'R-1', 'hypothesis_id' => 'H-A', 'evidence_id' => 'E-1',
+        'relation' => 'INCONSISTENT', 'diagnosticity' => 'HIGH',
+        'rationale' => 'The observation conflicts with the preregistered prediction.',
+        'coder_id' => 'reviewer-1',
+    ],
+    [
+        'id' => 'R-2', 'hypothesis_id' => 'H-B', 'evidence_id' => 'E-1',
+        'relation' => 'CONSISTENT', 'diagnosticity' => 'HIGH',
+        'rationale' => 'The observation matches the preregistered prediction.',
+        'coder_id' => 'reviewer-1',
+    ],
+];
+$report = (new CompetingHypothesisMatrixAnalyzer())->analyze($hypotheses, $evidence, $relations);
+```
+
+Contract: `docs/architecture/13_COMPETING_HYPOTHESIS_EVIDENCE_MATRIX.md`. Manual validation: EXP-103, 38 scenarios, all NOT_STARTED. The analyzer is a pure bounded analysis component: persistence, immutable revision history and evidence review remain separate responsibilities. GitHub Actions (CL) must not be used without explicit owner approval.
