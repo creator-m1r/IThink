@@ -352,6 +352,283 @@ final class OperationsResearch
     }
 
     /**
+     * Exact small-instance single-mode RCPSP solver using serial schedule
+     * generation over all precedence-feasible activity priority orders.
+     *
+     * Renewable resource capacities are constant over the planning horizon.
+     * Activities are non-preemptive and have integer durations. The solver
+     * minimizes makespan. A node budget prevents unbounded factorial search;
+     * if exhausted, any incumbent is explicitly NOT_PROVEN optimal.
+     *
+     * @param array<string,array{duration:int,predecessors?:list<string>,resources?:array<string,int>}> $tasks
+     * @param array<string,int> $resourceCapacities
+     * @return array<string,mixed>
+     */
+    public function solveRcpsp(array $tasks, array $resourceCapacities, int $maxSearchNodes = 100000): array
+    {
+        if ($tasks === [] || array_is_list($tasks)) {
+            throw new \InvalidArgumentException('tasks must be a non-empty associative map keyed by task ID');
+        }
+        if ($resourceCapacities !== [] && array_is_list($resourceCapacities)) {
+            throw new \InvalidArgumentException('resourceCapacities must be an associative map keyed by resource ID');
+        }
+        if ($maxSearchNodes < 1 || $maxSearchNodes > 1000000) {
+            throw new \InvalidArgumentException('maxSearchNodes must be between 1 and 1000000');
+        }
+        if (count($tasks) > 18) {
+            throw new \InvalidArgumentException('Exact RCPSP search is limited to 18 activities per request');
+        }
+
+        $capacities = [];
+        foreach ($resourceCapacities as $resourceId => $capacity) {
+            if (!is_string($resourceId) || trim($resourceId) === '' || !is_int($capacity) || $capacity < 0) {
+                throw new \InvalidArgumentException('Resource IDs must be non-empty strings with non-negative integer capacities');
+            }
+            $capacities[$resourceId] = $capacity;
+        }
+
+        $taskIds = [];
+        $predecessors = [];
+        $durations = [];
+        $demands = [];
+        $durationSum = 0;
+        foreach ($tasks as $taskId => $task) {
+            if (!is_string($taskId) || trim($taskId) === '' || !is_array($task)
+                || !isset($task['duration']) || !is_int($task['duration']) || $task['duration'] < 0) {
+                throw new \InvalidArgumentException('Every task needs a non-negative integer duration and a string ID');
+            }
+            if ($durationSum > PHP_INT_MAX - $task['duration']) {
+                throw new \OverflowException('Sum of task durations exceeds supported integer range');
+            }
+            $durationSum += $task['duration'];
+            $preds = $task['predecessors'] ?? [];
+            if (!is_array($preds) || !array_is_list($preds)) {
+                throw new \InvalidArgumentException("Predecessors for {$taskId} must be a list");
+            }
+            $seenPreds = [];
+            foreach ($preds as $predecessor) {
+                if (!is_string($predecessor) || trim($predecessor) === ''
+                    || !array_key_exists($predecessor, $tasks) || $predecessor === $taskId
+                    || isset($seenPreds[$predecessor])) {
+                    throw new \InvalidArgumentException("Invalid, unknown, self or duplicate predecessor for {$taskId}");
+                }
+                $seenPreds[$predecessor] = true;
+            }
+            $taskDemands = $task['resources'] ?? [];
+            if (!is_array($taskDemands) || ($taskDemands !== [] && array_is_list($taskDemands))) {
+                throw new \InvalidArgumentException("Resource demands for {$taskId} must be an associative map");
+            }
+            foreach ($taskDemands as $resourceId => $amount) {
+                if (!is_string($resourceId) || !array_key_exists($resourceId, $capacities)
+                    || !is_int($amount) || $amount < 0) {
+                    throw new \InvalidArgumentException("Unknown resource or invalid demand for {$taskId}");
+                }
+            }
+            $taskIds[] = $taskId;
+            $predecessors[$taskId] = array_keys($seenPreds);
+            $durations[$taskId] = $task['duration'];
+            $demands[$taskId] = $taskDemands;
+        }
+
+        foreach ($taskIds as $taskId) {
+            foreach ($demands[$taskId] as $resourceId => $amount) {
+                if ($amount > $capacities[$resourceId]) {
+                    return [
+                        'status' => 'INFEASIBLE_RESOURCE_CAPACITY',
+                        'schedule' => [],
+                        'makespan' => null,
+                        'reason' => "Task {$taskId} requires {$amount} units of {$resourceId}, capacity is {$capacities[$resourceId]}",
+                        'explored_nodes' => 0,
+                        'optimality' => 'NOT_APPLICABLE',
+                    ];
+                }
+            }
+        }
+
+        // Validate the precedence graph before search; cycles are model errors.
+        $indegree = [];
+        $successors = array_fill_keys($taskIds, []);
+        foreach ($taskIds as $taskId) {
+            $indegree[$taskId] = count($predecessors[$taskId]);
+            foreach ($predecessors[$taskId] as $predecessor) {
+                $successors[$predecessor][] = $taskId;
+            }
+        }
+        $queue = [];
+        foreach ($taskIds as $taskId) {
+            if ($indegree[$taskId] === 0) $queue[] = $taskId;
+        }
+        $topologicalCount = 0;
+        for ($head = 0; $head < count($queue); $head++) {
+            $taskId = $queue[$head];
+            $topologicalCount++;
+            foreach ($successors[$taskId] as $successor) {
+                $indegree[$successor]--;
+                if ($indegree[$successor] === 0) $queue[] = $successor;
+            }
+        }
+        if ($topologicalCount !== count($taskIds)) {
+            return [
+                'status' => 'PRECEDENCE_CYCLE',
+                'schedule' => [],
+                'makespan' => null,
+                'reason' => 'Precedence graph contains a directed cycle',
+                'explored_nodes' => 0,
+                'optimality' => 'NOT_APPLICABLE',
+            ];
+        }
+
+        $bestMakespan = null;
+        $bestSchedule = null;
+        $exploredNodes = 0;
+        $searchLimitReached = false;
+
+        // Find the earliest start at which all renewable-resource capacities
+        // remain valid over the candidate's complete non-preemptive interval.
+        $earliestFeasibleStart = static function (
+            string $taskId,
+            int $earliest,
+            array $schedule
+        ) use ($durations, $demands, $capacities): int {
+            $duration = $durations[$taskId];
+            if ($duration === 0 || $demands[$taskId] === []) return $earliest;
+
+            $candidate = $earliest;
+            while (true) {
+                if ($candidate > PHP_INT_MAX - $duration) {
+                    throw new \OverflowException('Task finish time exceeds supported integer range');
+                }
+                $finish = $candidate + $duration;
+                $nextCandidate = null;
+                $fits = true;
+
+                foreach ($demands[$taskId] as $resourceId => $required) {
+                    if ($required === 0) continue;
+                    $used = 0;
+                    foreach ($schedule as $scheduled) {
+                        if ($scheduled['start'] < $finish && $candidate < $scheduled['finish']) {
+                            $used += $scheduled['resources'][$resourceId] ?? 0;
+                            if ($used + $required > $capacities[$resourceId]) {
+                                $fits = false;
+                                $end = $scheduled['finish'];
+                                if ($end > $candidate && ($nextCandidate === null || $end < $nextCandidate)) {
+                                    $nextCandidate = $end;
+                                }
+                            }
+                        }
+                    }
+                }
+
+                if ($fits) return $candidate;
+                if ($nextCandidate === null || $nextCandidate <= $candidate) {
+                    throw new \LogicException('RCPSP resource conflict has no advancing release event');
+                }
+                $candidate = $nextCandidate;
+            }
+        };
+
+        $search = function (array $schedule, int $currentMakespan) use (
+            &$search, &$bestMakespan, &$bestSchedule, &$exploredNodes, &$searchLimitReached,
+            $maxSearchNodes, $taskIds, $predecessors, $durations, $demands, $earliestFeasibleStart
+        ): void {
+            if ($searchLimitReached) return;
+            if ($exploredNodes >= $maxSearchNodes) {
+                $searchLimitReached = true;
+                return;
+            }
+            $exploredNodes++;
+
+            if (count($schedule) === count($taskIds)) {
+                if ($bestMakespan === null || $currentMakespan < $bestMakespan) {
+                    $bestMakespan = $currentMakespan;
+                    $bestSchedule = $schedule;
+                }
+                return;
+            }
+            if ($bestMakespan !== null && $currentMakespan >= $bestMakespan) return;
+
+            // Every branch chooses one currently precedence-eligible activity.
+            // Input order makes traversal and tie resolution reproducible.
+            foreach ($taskIds as $taskId) {
+                if (isset($schedule[$taskId])) continue;
+                $eligible = true;
+                $earliest = 0;
+                foreach ($predecessors[$taskId] as $predecessor) {
+                    if (!isset($schedule[$predecessor])) {
+                        $eligible = false;
+                        break;
+                    }
+                    $earliest = max($earliest, $schedule[$predecessor]['finish']);
+                }
+                if (!$eligible) continue;
+
+                $start = $earliestFeasibleStart($taskId, $earliest, $schedule);
+                if ($start > PHP_INT_MAX - $durations[$taskId]) {
+                    throw new \OverflowException('Task finish time exceeds supported integer range');
+                }
+                $finish = $start + $durations[$taskId];
+                $nextSchedule = $schedule;
+                $nextSchedule[$taskId] = [
+                    'start' => $start,
+                    'finish' => $finish,
+                    'duration' => $durations[$taskId],
+                    'resources' => $demands[$taskId],
+                ];
+                $search($nextSchedule, max($currentMakespan, $finish));
+                if ($searchLimitReached) return;
+            }
+        };
+
+        $search([], 0);
+        if ($bestSchedule === null) {
+            return [
+                'status' => 'SEARCH_LIMIT_REACHED',
+                'schedule' => [],
+                'makespan' => null,
+                'explored_nodes' => $exploredNodes,
+                'optimality' => 'NOT_PROVEN',
+                'search_complete' => false,
+                'assumptions' => [
+                    'single execution mode per activity',
+                    'non-preemptive integer-duration activities',
+                    'renewable resources with constant capacities',
+                    'resource demands remain constant for each activity duration',
+                    'precedence constraints are finish-to-start',
+                    'objective is minimum project makespan',
+                    'no calendars, setup times, release dates or deadlines',
+                ],
+            ];
+        }
+
+        $optimalityProven = !$searchLimitReached;
+        return [
+            'status' => $optimalityProven ? 'OPTIMAL_FOR_GIVEN_MODEL' : 'SEARCH_LIMIT_REACHED',
+            'schedule' => $bestSchedule,
+            'makespan' => $bestMakespan,
+            'explored_nodes' => $exploredNodes,
+            'search_complete' => !$searchLimitReached,
+            'optimality' => $optimalityProven ? 'PROVEN_BY_COMPLETE_ENUMERATION_OF_SERIAL_GENERATION_ORDERS' : 'NOT_PROVEN',
+            'method' => 'SERIAL_SCHEDULE_GENERATION_EXACT_BOUNDED_SEARCH',
+            'assumptions' => [
+                'single execution mode per activity',
+                'non-preemptive integer-duration activities',
+                'renewable resources with constant capacities',
+                'resource demands remain constant for each activity duration',
+                'precedence constraints are finish-to-start',
+                'objective is minimum project makespan',
+                'no calendars, setup times, release dates or deadlines',
+                'input task order defines deterministic branch order and tie resolution',
+            ],
+            'verification' => [
+                'all_activities_scheduled' => count($bestSchedule) === count($taskIds),
+                'precedence_constraints_checked_by_generation' => true,
+                'resource_capacities_checked_over_all_overlapping_intervals' => true,
+                'independent_schedule_verification' => 'NOT_PERFORMED',
+            ],
+        ];
+    }
+
+    /**
      * Critical Path Method for a deterministic activity-on-node project network.
      *
      * Each task is keyed by a stable task ID and contains a non-negative integer
