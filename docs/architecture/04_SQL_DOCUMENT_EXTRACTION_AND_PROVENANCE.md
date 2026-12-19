@@ -72,3 +72,15 @@ This implementation provides exact structural section extraction and persistence
 ## 7. Manual validation
 
 GitHub Actions (CL) must not be used. Local PHP lint and manual tests are required before changing validation status from NOT_STARTED.
+
+
+## 8. Explicit extraction command
+
+After importing source documents, run from a local checkout:
+
+```bash
+cd AGI_php
+php bin/memory-extract-sections.php
+```
+
+An optional first argument limits the number of current document snapshots processed. The command refuses to report success when no SQL documents are available. It is not part of Engine startup. It reports extracted/unchanged section counts and per-document errors. The command performs structural segmentation only; it does not semantically interpret, verify, activate, or execute any content.
