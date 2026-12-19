@@ -1,0 +1,325 @@
+<?php
+declare(strict_types=1);
+
+namespace IThink\\AgiPhp\\Memory;
+
+use PDO;
+use RuntimeException;
+use InvalidArgumentException;
+
+/**
+ * SQL-backed memory operations. Knowledge payloads are persisted as versioned
+ * rows; PHP contains only operations and invariants, not the knowledge itself.
+ */
+final class MemoryRepository
+{
+    private PDO $pdo;
+
+    public function __construct(PDO $pdo)
+    {
+        if ($pdo->getAttribute(PDO::ATTR_DRIVER_NAME) !== 'sqlite') {
+            throw new InvalidArgumentException('MemoryRepository requires SQLite PDO');
+        }
+        $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+        $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
+        $pdo->exec('PRAGMA foreign_keys = ON');
+        $this->pdo = $pdo;
+    }
+
+    /** @param array<string,mixed> $record */
+    public function storeRecord(array $record): array
+    {
+        foreach (['record_id', 'namespace', 'record_type', 'logical_key', 'title', 'content'] as $field) {
+            if (!array_key_exists($field, $record)) {
+                throw new InvalidArgumentException('Missing memory record field: ' . $field);
+            }
+        }
+        foreach (['record_id', 'namespace', 'record_type', 'logical_key', 'title'] as $field) {
+            if (!is_string($record[$field]) || trim($record[$field]) === '') {
+                throw new InvalidArgumentException('Memory record field must be non-empty text: ' . $field);
+            }
+        }
+        if (!is_array($record['content'])) {
+            throw new InvalidArgumentException('Memory record content must be an array');
+        }
+
+        $now = $record['created_at'] ?? gmdate('Y-m-d\\TH:i:s\\Z');
+        $actor = $record['created_by'] ?? 'system';
+        $status = $record['status'] ?? 'candidate';
+        $reason = $record['change_reason'] ?? 'initial_record';
+        $contentJson = self::encodeCanonical($record['content']);
+        $contentHash = hash('sha256', $contentJson);
+        $namespaceId = $this->ensureNamespace($record['namespace'], (string) ($record['namespace_description'] ?? ''), $now);
+
+        $this->begin();
+        try {
+            $existing = $this->pdo->prepare('SELECT record_id,current_version FROM memory_records WHERE record_id=:id');
+            $existing->execute([':id' => $record['record_id']]);
+            $current = $existing->fetch();
+            if ($current) {
+                $this->pdo->commit();
+                throw new InvalidArgumentException('Memory record_id already exists: ' . $record['record_id']);
+            }
+            $insert = $this->pdo->prepare(
+                'INSERT INTO memory_records (record_id,namespace_id,record_type,logical_key,title,current_version,lifecycle_status,created_at,created_by)
+                 VALUES (:id,:namespace,:type,:key,:title,1,:status,:created,:actor)'
+            );
+            $insert->execute([
+                ':id' => $record['record_id'], ':namespace' => $namespaceId,
+                ':type' => $record['record_type'], ':key' => $record['logical_key'],
+                ':title' => $record['title'], ':status' => $status,
+                ':created' => $now, ':actor' => $actor,
+            ]);
+            $this->insertVersion((string) $record['record_id'], 1, $contentJson, $contentHash, (string) $status, (string) $now, (string) $actor, (string) $reason);
+            $this->event('MEMORY_RECORD_CREATED', 'memory_record', (string) $record['record_id'], (string) $now, (string) $actor, (string) $reason, [
+                'record_type' => $record['record_type'], 'content_hash' => $contentHash,
+            ]);
+            $this->pdo->commit();
+        } catch (\\Throwable $error) {
+            if ($this->pdo->inTransaction()) {
+                $this->pdo->rollBack();
+            }
+            throw $error;
+        }
+        return $this->getRecord((string) $record['record_id']) ?? throw new RuntimeException('Stored memory record cannot be read back');
+    }
+
+    /** Append a new version; previous versions are immutable. */
+    public function reviseRecord(string $recordId, array $content, string $reason, string $actor = 'system', ?string $status = null): array
+    {
+        if (trim($recordId) === '' || trim($reason) === '') {
+            throw new InvalidArgumentException('recordId and revision reason are required');
+        }
+        $json = self::encodeCanonical($content);
+        $hash = hash('sha256', $json);
+        $now = gmdate('Y-m-d\\TH:i:s\\Z');
+        $this->begin();
+        try {
+            $query = $this->pdo->prepare('SELECT current_version,lifecycle_status FROM memory_records WHERE record_id=:id');
+            $query->execute([':id' => $recordId]);
+            $row = $query->fetch();
+            if (!$row) {
+                throw new InvalidArgumentException('Unknown memory record: ' . $recordId);
+            }
+            $version = (int) $row['current_version'] + 1;
+            $newStatus = $status ?? (string) $row['lifecycle_status'];
+            $this->insertVersion($recordId, $version, $json, $hash, $newStatus, $now, $actor, $reason);
+            $update = $this->pdo->prepare('UPDATE memory_records SET current_version=:version,lifecycle_status=:status WHERE record_id=:id');
+            $update->execute([':version' => $version, ':status' => $newStatus, ':id' => $recordId]);
+            $this->event('MEMORY_RECORD_REVISED', 'memory_record', $recordId, $now, $actor, $reason, [
+                'version' => $version, 'content_hash' => $hash,
+            ]);
+            $this->pdo->commit();
+        } catch (\\Throwable $error) {
+            if ($this->pdo->inTransaction()) {
+                $this->pdo->rollBack();
+            }
+            throw $error;
+        }
+        return $this->getRecord($recordId) ?? throw new RuntimeException('Revised memory record cannot be read back');
+    }
+
+    public function getRecord(string $recordId, ?int $version = null): ?array
+    {
+        if ($version === null) {
+            $sql = 'SELECT r.*,n.namespace_key,v.version_no,v.content_json,v.content_hash,v.created_at AS version_created_at,v.created_by AS version_created_by,v.change_reason
+                    FROM memory_records r JOIN memory_namespaces n ON n.namespace_id=r.namespace_id
+                    JOIN memory_record_versions v ON v.record_id=r.record_id AND v.version_no=r.current_version
+                    WHERE r.record_id=:id';
+        } else {
+            $sql = 'SELECT r.*,n.namespace_key,v.version_no,v.content_json,v.content_hash,v.created_at AS version_created_at,v.created_by AS version_created_by,v.change_reason
+                    FROM memory_records r JOIN memory_namespaces n ON n.namespace_id=r.namespace_id
+                    JOIN memory_record_versions v ON v.record_id=r.record_id AND v.version_no=:version
+                    WHERE r.record_id=:id';
+        }
+        $stmt = $this->pdo->prepare($sql);
+        $params = [':id' => $recordId];
+        if ($version !== null) {
+            $params[':version'] = $version;
+        }
+        $stmt->execute($params);
+        $row = $stmt->fetch();
+        if (!$row) {
+            return null;
+        }
+        $row['content'] = json_decode($row['content_json'], true, 512, JSON_THROW_ON_ERROR);
+        unset($row['content_json']);
+        return $row;
+    }
+
+    /** @return list<array<string,mixed>> */
+    public function search(string $query, ?string $recordType = null, int $limit = 50): array
+    {
+        $limit = max(1, min(500, $limit));
+        $sql = 'SELECT r.record_id,r.record_type,r.logical_key,r.title,r.lifecycle_status,r.current_version,n.namespace_key
+                FROM memory_records r JOIN memory_namespaces n ON n.namespace_id=r.namespace_id
+                JOIN memory_record_versions v ON v.record_id=r.record_id AND v.version_no=r.current_version
+                WHERE (r.title LIKE :query OR v.content_json LIKE :query)';
+        $params = [':query' => '%' . $query . '%'];
+        if ($recordType !== null) {
+            $sql .= ' AND r.record_type=:type';
+            $params[':type'] = $recordType;
+        }
+        $sql .= ' ORDER BY r.title,r.record_id LIMIT ' . $limit;
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute($params);
+        return $stmt->fetchAll();
+    }
+
+    public function addSource(array $source): void
+    {
+        foreach (['source_id', 'source_type', 'title'] as $field) {
+            if (!is_string($source[$field] ?? null) || trim($source[$field]) === '') {
+                throw new InvalidArgumentException('Source field required: ' . $field);
+            }
+        }
+        $now = $source['retrieved_at'] ?? gmdate('Y-m-d\\TH:i:s\\Z');
+        $stmt = $this->pdo->prepare(
+            'INSERT INTO memory_sources (source_id,source_type,title,locator,publisher,published_at,retrieved_at,content_hash,metadata_json)
+             VALUES (:id,:type,:title,:locator,:publisher,:published,:retrieved,:hash,:metadata)'
+        );
+        $stmt->execute([
+            ':id' => $source['source_id'], ':type' => $source['source_type'], ':title' => $source['title'],
+            ':locator' => $source['locator'] ?? '', ':publisher' => $source['publisher'] ?? '',
+            ':published' => $source['published_at'] ?? null, ':retrieved' => $now,
+            ':hash' => $source['content_hash'] ?? null,
+            ':metadata' => self::encodeCanonical($source['metadata'] ?? []),
+        ]);
+        $this->event('MEMORY_SOURCE_ADDED', 'memory_source', (string) $source['source_id'], (string) $now, (string) ($source['created_by'] ?? 'system'), 'source_registration', $source);
+    }
+
+    public function relate(string $relationId, string $fromRecordId, string $relationType, string $toRecordId, array $context = [], array $evidence = [], string $actor = 'system'): void
+    {
+        $now = gmdate('Y-m-d\\TH:i:s\\Z');
+        $stmt = $this->pdo->prepare(
+            'INSERT INTO memory_relations (relation_id,from_record_id,relation_type,to_record_id,context_json,evidence_json,created_at,created_by)
+             VALUES (:id,:from,:type,:to,:context,:evidence,:created,:actor)'
+        );
+        $stmt->execute([
+            ':id' => $relationId, ':from' => $fromRecordId, ':type' => $relationType, ':to' => $toRecordId,
+            ':context' => self::encodeCanonical($context), ':evidence' => self::encodeCanonical($evidence),
+            ':created' => $now, ':actor' => $actor,
+        ]);
+        $this->event('MEMORY_RELATION_ADDED', 'memory_relation', $relationId, $now, $actor, 'relation_registration', [
+            'from' => $fromRecordId, 'type' => $relationType, 'to' => $toRecordId,
+        ]);
+    }
+
+    public function recordEpisode(string $episodeId, array $episode, ?int $tickNumber = null, string $status = 'candidate'): void
+    {
+        if (trim($episodeId) === '') {
+            throw new InvalidArgumentException('episodeId is required');
+        }
+        $now = gmdate('Y-m-d\\TH:i:s\\Z');
+        $occurredAt = $episode['timestamp'] ?? $now;
+        $context = $episode['context'] ?? [];
+        $contextHash = $context === [] ? '' : hash('sha256', self::encodeCanonical($context));
+        $json = self::encodeCanonical($episode);
+        $stmt = $this->pdo->prepare(
+            'INSERT INTO memory_episodes (episode_id,tick_number,occurred_at,context_hash,episode_status,payload_json,content_hash,created_at)
+             VALUES (:id,:tick,:occurred,:context,:status,:payload,:hash,:created)'
+        );
+        $stmt->execute([
+            ':id' => $episodeId, ':tick' => $tickNumber ?? ($episode['tick'] ?? null),
+            ':occurred' => $occurredAt, ':context' => $contextHash, ':status' => $status,
+            ':payload' => $json, ':hash' => hash('sha256', $json), ':created' => $now,
+        ]);
+        $this->event('MEMORY_EPISODE_RECORDED', 'memory_episode', $episodeId, $now, 'system', 'episode_recorded', [
+            'content_hash' => hash('sha256', $json),
+        ]);
+    }
+
+    public function addEvidence(array $evidence): void
+    {
+        foreach (['evidence_id', 'record_id', 'source_id', 'evidence_type'] as $field) {
+            if (!is_string($evidence[$field] ?? null) || trim($evidence[$field]) === '') {
+                throw new InvalidArgumentException('Evidence field required: ' . $field);
+            }
+        }
+        $stmt = $this->pdo->prepare(
+            'INSERT INTO memory_evidence (evidence_id,record_id,source_id,evidence_type,excerpt,locator,assessment_status,metadata_json,created_at)
+             VALUES (:id,:record,:source,:type,:excerpt,:locator,:status,:metadata,:created)'
+        );
+        $stmt->execute([
+            ':id' => $evidence['evidence_id'], ':record' => $evidence['record_id'],
+            ':source' => $evidence['source_id'], ':type' => $evidence['evidence_type'],
+            ':excerpt' => $evidence['excerpt'] ?? '', ':locator' => $evidence['locator'] ?? '',
+            ':status' => $evidence['assessment_status'] ?? 'unassessed',
+            ':metadata' => self::encodeCanonical($evidence['metadata'] ?? []),
+            ':created' => $evidence['created_at'] ?? gmdate('Y-m-d\\TH:i:s\\Z'),
+        ]);
+    }
+
+    private function ensureNamespace(string $key, string $description, string $createdAt): int
+    {
+        $stmt = $this->pdo->prepare('INSERT OR IGNORE INTO memory_namespaces (namespace_key,description,created_at) VALUES (:key,:description,:created)');
+        $stmt->execute([':key' => $key, ':description' => $description, ':created' => $createdAt]);
+        $query = $this->pdo->prepare('SELECT namespace_id FROM memory_namespaces WHERE namespace_key=:key');
+        $query->execute([':key' => $key]);
+        $id = $query->fetchColumn();
+        if ($id === false) {
+            throw new RuntimeException('Cannot resolve memory namespace: ' . $key);
+        }
+        return (int) $id;
+    }
+
+    private function insertVersion(string $recordId, int $version, string $json, string $hash, string $status, string $createdAt, string $actor, string $reason): void
+    {
+        $stmt = $this->pdo->prepare(
+            'INSERT INTO memory_record_versions (record_id,version_no,content_json,content_hash,lifecycle_status,created_at,created_by,change_reason)
+             VALUES (:id,:version,:json,:hash,:status,:created,:actor,:reason)'
+        );
+        $stmt->execute([
+            ':id' => $recordId, ':version' => $version, ':json' => $json, ':hash' => $hash,
+            ':status' => $status, ':created' => $createdAt, ':actor' => $actor, ':reason' => $reason,
+        ]);
+    }
+
+    private function event(string $type, string $entityType, string $entityId, string $at, string $actor, string $reason, array $payload): void
+    {
+        $json = self::encodeCanonical($payload);
+        $stmt = $this->pdo->prepare(
+            'INSERT INTO memory_events (event_id,event_type,entity_type,entity_id,occurred_at,actor_id,reason,payload_json,payload_hash)
+             VALUES (:id,:type,:entity_type,:entity_id,:at,:actor,:reason,:payload,:hash)'
+        );
+        $stmt->execute([
+            ':id' => bin2hex(random_bytes(16)), ':type' => $type, ':entity_type' => $entityType,
+            ':entity_id' => $entityId, ':at' => $at, ':actor' => $actor, ':reason' => $reason,
+            ':payload' => $json, ':hash' => hash('sha256', $json),
+        ]);
+    }
+
+    private function begin(): void
+    {
+        if ($this->pdo->inTransaction()) {
+            throw new RuntimeException('MemoryRepository does not accept nested transactions');
+        }
+        $this->pdo->beginTransaction();
+    }
+
+    public static function encodeCanonical(array $value): string
+    {
+        return json_encode(
+            self::normalize($value),
+            JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRESERVE_ZERO_FRACTION
+        );
+    }
+
+    private static function normalize(mixed $value): mixed
+    {
+        if (!is_array($value)) {
+            if (is_object($value) || is_resource($value)) {
+                throw new InvalidArgumentException('Memory payload supports arrays and scalar values only');
+            }
+            return $value;
+        }
+        if (array_is_list($value)) {
+            return array_map([self::class, 'normalize'], $value);
+        }
+        ksort($value, SORT_STRING);
+        foreach ($value as $key => $child) {
+            $value[$key] = self::normalize($child);
+        }
+        return $value;
+    }
+}
