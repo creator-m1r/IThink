@@ -57,12 +57,14 @@ Options for 'tick':
   --why STRING         Why the goal is important
   --criterion STRING   Success criterion (GoalRecord.successCriterion)
   --lemmas JSON        Array of lemma objects: [{"id":"L-1","formulation":"...","type":"F","source":"..."}]
+  --operations-research JSON  Explicit civilian OR model: transportation, mm1_queue or economic_order_quantity
   --model BOOL         Whether a model exists (default: false)
   --verify BOOL        Whether verification exists (default: false)
   --output FORMAT      Output format: json|text (default: json)
 
 Examples:
   php bin/ithink.php tick --goal "Почему не работает рендеринг?" --criterion "найдена причина и предложено исправление" --lemmas '[{"id":"L-1","formulation":"OpenGL контекст не создаётся","type":"O","source":"log.txt"}]'
+  php bin/ithink.php tick --goal "Распределить запас между пунктами обслуживания" --operations-research '{"operation":"transportation","supply":{"Plant-A":4},"demand":{"Clinic-X":4},"routes":[{"from":"Plant-A","to":"Clinic-X","unit_cost":3}]}'
   php bin/ithink.php demo
 USAGE;
 }
@@ -128,12 +130,28 @@ if ($cmd === 'tick') {
         }
     }
 
+    $operationsResearch = null;
+    if (!empty($options['operations-research'])) {
+        $operationsResearch = json_decode($options['operations-research'], true);
+        if (json_last_error() !== JSON_ERROR_NONE || !is_array($operationsResearch)) {
+            fwrite(STDERR, "ERROR: --operations-research must be a valid JSON object: " . json_last_error_msg() . "\n");
+            exit(1);
+        }
+        if (!isset($operationsResearch['operation']) || !is_string($operationsResearch['operation'])) {
+            fwrite(STDERR, "ERROR: --operations-research requires a string field 'operation'.\n");
+            exit(1);
+        }
+    }
+
     $input = [
         'goalRecord' => $goalRec,
         'lemmas' => $lemmas,
         'hasModel' => filter_var($options['model'] ?? false, FILTER_VALIDATE_BOOLEAN),
         'hasVerification' => filter_var($options['verify'] ?? false, FILTER_VALIDATE_BOOLEAN),
     ];
+    if ($operationsResearch !== null) {
+        $input['operationsResearch'] = $operationsResearch;
+    }
 
     $tickCard = $engine->runTick($input);
     $result = $tickCard->toArray();
