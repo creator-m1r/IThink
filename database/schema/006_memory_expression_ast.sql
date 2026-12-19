@@ -53,8 +53,8 @@ CREATE TABLE IF NOT EXISTS memory_operation_expressions (
     slot_key TEXT NOT NULL DEFAULT 'value',
     root_node_id TEXT NOT NULL,
     created_at TEXT NOT NULL,
-    FOREIGN KEY (expression_set_id, root_node_id)
-        REFERENCES memory_operation_expression_nodes(expression_set_id, expression_node_id),
+    FOREIGN KEY (expression_set_id, expression_key, root_node_id)
+        REFERENCES memory_operation_expression_nodes(expression_set_id, expression_key, expression_node_id),
     UNIQUE (expression_set_id, expression_key)
 );
 
@@ -77,7 +77,8 @@ CREATE TABLE IF NOT EXISTS memory_operation_expression_nodes (
     source_excerpt_sha256 TEXT NOT NULL,
     created_at TEXT NOT NULL,
     UNIQUE (expression_set_id, expression_key, node_key),
-    UNIQUE (expression_set_id, expression_node_id)
+    UNIQUE (expression_set_id, expression_node_id),
+    UNIQUE (expression_set_id, expression_key, expression_node_id)
 );
 
 CREATE TABLE IF NOT EXISTS memory_operation_expression_edges (
@@ -91,10 +92,10 @@ CREATE TABLE IF NOT EXISTS memory_operation_expression_edges (
     created_at TEXT NOT NULL,
     UNIQUE (expression_set_id, expression_key, parent_node_id, child_ordinal),
     UNIQUE (expression_set_id, expression_key, child_node_id),
-    FOREIGN KEY (expression_set_id, parent_node_id)
-        REFERENCES memory_operation_expression_nodes(expression_set_id, expression_node_id),
-    FOREIGN KEY (expression_set_id, child_node_id)
-        REFERENCES memory_operation_expression_nodes(expression_set_id, expression_node_id)
+    FOREIGN KEY (expression_set_id, expression_key, parent_node_id)
+        REFERENCES memory_operation_expression_nodes(expression_set_id, expression_key, expression_node_id),
+    FOREIGN KEY (expression_set_id, expression_key, child_node_id)
+        REFERENCES memory_operation_expression_nodes(expression_set_id, expression_key, expression_node_id)
 );
 
 CREATE INDEX IF NOT EXISTS idx_expression_sets_graph
