@@ -48,8 +48,7 @@ final class HistoricalKnowledgeAnchor
             );
         }
 
-        if (($integrity['events_checked'] ?? null) !== ($integrity['events_checked'] ?? null)
-            || !is_int($integrity['events_checked'] ?? null)
+        if (!is_int($integrity['events_checked'] ?? null)
             || !is_string($integrity['chain_head_hash'] ?? null)
             || !preg_match('/^[a-f0-9]{64}$/', $integrity['chain_head_hash'])) {
             throw new RuntimeException('Repository integrity report is incomplete');
