@@ -694,6 +694,16 @@ $orRcpspRelease = $orSolver->solveRcpsp(
 );
 check('RCPSP advances to earliest release among all overlapping resource users', $orRcpspRelease['schedule']['C']['start'] === 5 && $orRcpspRelease['makespan'] === 10);
 
+$orRcpspSequentialUsers = $orSolver->solveRcpsp(
+    [
+        'A' => ['duration' => 5, 'resources' => ['M' => 1]],
+        'B' => ['duration' => 5, 'predecessors' => ['A'], 'resources' => ['M' => 1]],
+        'C' => ['duration' => 10, 'resources' => ['M' => 1]],
+    ],
+    ['M' => 2],
+);
+check('RCPSP does not sum sequential resource users as if they overlapped in time', $orRcpspSequentialUsers['schedule']['C']['start'] === 0 && $orRcpspSequentialUsers['makespan'] === 10);
+
 $orRcpspOracleProblem = [
     'A' => ['duration' => 4, 'resources' => ['M' => 1]],
     'B' => ['duration' => 3, 'resources' => ['M' => 1]],
