@@ -44,6 +44,9 @@ final class HistoricalKnowledgeLineageValidator
         $errors = [];
         $warnings = [];
         $recordMap = [];
+        if ($records === []) {
+            $errors[] = 'records:must_be_non_empty';
+        }
 
         foreach ($records as $index => $record) {
             if (!is_array($record)) {
@@ -137,7 +140,9 @@ final class HistoricalKnowledgeLineageValidator
 
         foreach ($recordMap as $recordId => $record) {
             $type = $record['entity_type'] ?? null;
-            if ($type === 'MethodCandidate' && empty($incoming[$recordId]['supports_extraction'])) {
+            if ($type === 'HistoricalSource' && empty($outgoing[$recordId]['supports_extraction'])) {
+                $warnings[] = 'open_lineage:source_without_method_candidate:' . $recordId;
+            } elseif ($type === 'MethodCandidate' && empty($incoming[$recordId]['supports_extraction'])) {
                 $warnings[] = 'open_lineage:method_candidate_without_source:' . $recordId;
             } elseif ($type === 'ScientificMethod' && empty($incoming[$recordId]['formalized_as'])) {
                 $warnings[] = 'open_lineage:scientific_method_without_candidate:' . $recordId;
