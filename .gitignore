@@ -1,2 +1,9 @@
 __pycache__/
 *.pyc
+
+# Runtime SQL memory is local application data, never repository content.
+AGI_php/var/memory/
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
