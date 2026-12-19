@@ -352,6 +352,7 @@ check('confidence with basis', $card->confidence !== null && $card->confidence->
 check('broadcast payload', is_array($card->broadcast));
 
 check('default Engine invokes built-in Interpret handler', ($card->processorExecution['status'] ?? '') === 'COMPLETED', json_encode($card->processorExecution));
+check('built-in registry registers only Interpret', ProcessorRegistry::withBuiltIns()->registeredProcessorIds() === ['interpret']);
 check('default Interpret handler reports partial rather than invented understanding', ($card->processorExecution['result']['output']['records'][0]['interpretation_status'] ?? '') === 'PARTIAL');
 check('default Interpret handler does not verify semantic claims', ($card->processorExecution['result']['output']['semantic_claims_verified'] ?? true) === false);
 check('default Engine process summary comes from Interpret handler', str_starts_with($card->processBrief, 'Interpret processed'));
