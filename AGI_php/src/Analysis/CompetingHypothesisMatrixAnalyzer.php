@@ -226,7 +226,7 @@ final class CompetingHypothesisMatrixAnalyzer
                     };
                     $hypothesisProfiles[$hypothesisId][$profileField][] = $evidenceId;
                     if ($value === 'INCONSISTENT') {
-                        $verified = $item['review_status'] === 'VERIFIED';
+                        $verified = $item['review_status'] === 'VERIFIED' && count($cellRelationValues) === 1;
                         $hypothesisProfiles[$hypothesisId][$verified ? 'verified_inconsistent_evidence_ids' : 'provisional_inconsistent_evidence_ids'][] = $evidenceId;
                         $contradictions[] = [
                             'evidence_id' => $evidenceId,
@@ -238,7 +238,9 @@ final class CompetingHypothesisMatrixAnalyzer
                             'evidence_review_status' => $item['review_status'],
                             'status' => $verified
                                 ? 'RECORDED_CONTRADICTION_REQUIRES_CONTEXTUAL_REVIEW'
-                                : 'PROVISIONAL_CONTRADICTION_NOT_VERIFIED',
+                                : ($item['review_status'] !== 'VERIFIED'
+                                    ? 'PROVISIONAL_CONTRADICTION_NOT_VERIFIED'
+                                    : 'CONTRADICTORY_CODER_ASSIGNMENTS_UNRESOLVED'),
                         ];
                     }
                 }
