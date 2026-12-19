@@ -591,8 +591,9 @@ final class AlgorithmOperationGraphRepository
         $reachable = [];
         if (count($entryKeys) === 1) {
             $queue = [$entryKeys[0]];
-            while ($queue !== []) {
-                $current = array_shift($queue);
+            $queueIndex = 0;
+            while ($queueIndex < count($queue)) {
+                $current = $queue[$queueIndex++];
                 if (isset($reachable[$current])) {
                     continue;
                 }
