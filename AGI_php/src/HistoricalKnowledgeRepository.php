@@ -154,7 +154,11 @@ final class HistoricalKnowledgeRepository
             throw new RuntimeException('Nested transactions are not supported by HistoricalKnowledgeRepository');
         }
 
-        $validation = HistoricalKnowledgeLineageValidator::validateGraph($records, $relations);
+        $validationGraph = $this->composeValidationGraph($records, $relations);
+        $validation = HistoricalKnowledgeLineageValidator::validateGraph(
+            $validationGraph['records'],
+            $validationGraph['relations']
+        );
         if ($validation['status'] === 'INVALID') {
             throw new InvalidArgumentException(
                 'Historical knowledge graph is invalid: ' . implode('; ', $validation['errors'])
@@ -587,6 +591,73 @@ final class HistoricalKnowledgeRepository
             'relations_checked' => $checkedRelations,
             'errors' => $errors,
             'may_be_deployed' => false,
+        ];
+    }
+
+    /**
+     * Compose the current active graph with the submitted append-only delta.
+     * New versions replace their predecessors only in this validation view;
+     * historical rows remain untouched in SQLite.
+     *
+     * @param array<int,array<string,mixed>> $newRecords
+     * @param array<int,array<string,mixed>> $newRelations
+     * @return array{records:array<int,array<string,mixed>>,relations:array<int,array<string,mixed>>}
+     */
+    private function composeValidationGraph(array $newRecords, array $newRelations): array
+    {
+        $current = $this->latestSnapshot();
+        $recordMap = [];
+        foreach ($current['records'] as $record) {
+            $logicalId = $record['logical_id'] ?? $record['record_id'];
+            $recordMap[$record['record_id']] = $record;
+            $recordMap[$record['record_id']]['logical_id'] = $logicalId;
+        }
+
+        $replacedLogicalIds = [];
+        foreach ($newRecords as $record) {
+            $logicalId = $record['logical_id'] ?? $record['record_id'];
+            $replacedLogicalIds[$logicalId] = true;
+        }
+        foreach ($recordMap as $recordId => $record) {
+            $logicalId = $record['logical_id'] ?? $recordId;
+            if (isset($replacedLogicalIds[$logicalId])) {
+                unset($recordMap[$recordId]);
+            }
+        }
+        foreach ($newRecords as $record) {
+            $recordMap[$record['record_id']] = $record;
+        }
+
+        $activeRecordIds = array_fill_keys(array_keys($recordMap), true);
+        $relationMap = [];
+        foreach ($current['relations'] as $relation) {
+            if (!isset($activeRecordIds[$relation['from_record_id']])
+                || !isset($activeRecordIds[$relation['to_record_id']])) {
+                continue;
+            }
+            $logicalId = $relation['logical_relation_id'] ?? $relation['relation_id'];
+            $relation['logical_relation_id'] = $logicalId;
+            $relationMap[$relation['relation_id']] = $relation;
+        }
+
+        $replacedRelationIds = [];
+        foreach ($newRelations as $relation) {
+            $logicalId = $relation['logical_relation_id'] ?? $relation['relation_id'];
+            $replacedRelationIds[$logicalId] = true;
+        }
+        foreach ($relationMap as $relationId => $relation) {
+            $logicalId = $relation['logical_relation_id'] ?? $relationId;
+            if (isset($replacedRelationIds[$logicalId])) {
+                unset($relationMap[$relationId]);
+            }
+        }
+        foreach ($newRelations as $relation) {
+            $relationMap[$relation['relation_id']] = $relation;
+        }
+
+        return [
+            'records' => array_values($recordMap),
+            'relations' => array_values($relationMap),
         ];
     }
 
