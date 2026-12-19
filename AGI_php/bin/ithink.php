@@ -104,7 +104,9 @@ $memoryPdo = MemoryDatabase::connectFromConfig(__DIR__ . '/../config/memory.php'
 $memoryDatabase = MemoryDatabase::fromPdo($memoryPdo);
 $memoryDatabase->installSchema(dirname(__DIR__, 2) . '/database/schema/001_memory_core.sql');
 $memoryRepository = new MemoryRepository($memoryPdo);
-MemoryBootstrap::importLegacyKnowledgeDirectory($memoryRepository, __DIR__ . '/../knowledge');
+if ($memoryRepository->isEmpty()) {
+    MemoryBootstrap::importLegacyKnowledgeDirectory($memoryRepository, __DIR__ . '/../knowledge');
+}
 
 $engine = new Engine(['memoryRepository' => $memoryRepository]);
 
