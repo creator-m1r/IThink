@@ -2472,6 +2472,7 @@ if (!in_array('sqlite', PDO::getAvailableDrivers(), true)) {
         $operationGraphUpdateRejected = true;
     }
     check('Operation graph snapshots are protected by append-only SQL triggers', $operationGraphUpdateRejected);
+    check('Operation graph creation appends an immutable memory event', (int) $memoryPdo->query("SELECT COUNT(*) FROM memory_events WHERE entity_type='memory_operation_graph' AND entity_id='" . $operationGraphResult['graph_id'] . "'")->fetchColumn() === 1);
 
 
     unlink($documentFixtureRoot . '/docs/architecture/AL-AR04-124.md');
