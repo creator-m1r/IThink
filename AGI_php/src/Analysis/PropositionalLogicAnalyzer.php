@@ -150,8 +150,7 @@ final class PropositionalLogicAnalyzer
                     continue;
                 }
                 $state = $relationState[$left][$right];
-                if ($state['left_implies_right'] || $state['right_implies_left']) {
-                    $relations[] = [
+                $relations[] = [
                         'left' => $left,
                         'right' => $right,
                         'left_implies_right' => $state['left_implies_right'],
@@ -160,7 +159,6 @@ final class PropositionalLogicAnalyzer
                         'counterexample_left_not_right' => $state['left_implies_right_counterexample'],
                         'counterexample_right_not_left' => $state['right_implies_left_counterexample'],
                     ];
-                }
             }
         }
 
