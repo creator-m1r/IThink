@@ -1887,5 +1887,102 @@ $hkModerate['risk_mitigations'] = ['Limit pilot to non-critical simulated data']
 $hkModerateMitigatedResult = \IThink\AgiPhp\HistoricalKnowledgeConversionGate::evaluate($hkModerate);
 check('Historical conversion gate permits moderate-risk candidate to validation only after mitigation is recorded', $hkModerateMitigatedResult['eligible_for_civilian_validation'] === true && $hkModerateMitigatedResult['may_be_deployed'] === false);
 
+
+
+echo "\n[Historical knowledge lineage graph validator]\n";
+$hklEnvelope = static function (string $id, string $type, array $payload): array {
+    return [
+        'record_id' => $id,
+        'entity_type' => $type,
+        'schema_version' => '1.0',
+        'created_at' => '2026-12-19T00:00:00Z',
+        'created_by' => 'test-suite',
+        'payload' => $payload,
+    ];
+};
+$hklRecords = [
+    $hklEnvelope('src-001', 'HistoricalSource', [
+        'source_reference' => 'archive:source-001',
+        'source_type' => 'technical_report',
+        'historical_context' => 'Historical study of service systems.',
+        'original_purpose' => 'Historical operational research context.',
+        'integrity_status' => 'FULL_TEXT_AVAILABLE',
+        'extraction_refs' => ['page:12-18'],
+        'rights_status' => 'REVIEWED',
+        'bias_and_interest' => ['institutional_context_recorded'],
+    ]),
+    $hklEnvelope('candidate-001', 'MethodCandidate', [
+        'candidate_description' => 'Queueing theory method extracted as a candidate.',
+        'problem_class' => 'stochastic_service_system',
+        'extracted_claims' => ['Waiting-time behavior follows stated assumptions.'],
+        'risk_review_status' => 'LOW',
+        'transfer_notes' => ['Historical purpose is not transferred.'],
+        'unresolved_questions' => [],
+    ]),
+    $hklEnvelope('method-001', 'ScientificMethod', [
+        'method_name' => 'M/M/c queue model',
+        'formal_definition' => 'Birth-death queue under stated assumptions.',
+        'problem_class' => 'stochastic_service_system',
+        'inputs' => ['arrival_rate', 'service_rate', 'server_count'],
+        'operations' => ['validate stability', 'calculate stationary metrics'],
+        'outputs' => ['utilization', 'waiting_probability', 'expected_wait'],
+        'assumptions' => ['Poisson arrivals', 'Independent exponential service'],
+        'limitations' => ['Stationarity required.'],
+        'counterexamples' => ['Burst arrivals violate stationary assumptions.'],
+        'evidence_status' => 'REPRODUCED',
+        'reproducibility_procedure' => 'Run deterministic reference cases and compare analytical values.',
+    ]),
+    $hklEnvelope('application-001', 'CivilianApplication', [
+        'civilian_purpose' => 'Estimate patient waiting times for clinic capacity planning.',
+        'civilian_domain' => 'healthcare_service_capacity',
+        'system_boundary' => 'One outpatient clinic service desk.',
+        'beneficiaries' => ['patients', 'clinic_staff'],
+        'affected_parties' => ['patients', 'clinic_staff'],
+        'assumptions' => ['Arrival and service assumptions checked against local data.'],
+        'risk_status' => 'LOW',
+        'deployment_limits' => ['Decision support only; clinical triage is out of scope.'],
+    ]),
+    $hklEnvelope('validation-001', 'ValidationRecord', [
+        'validation_scope' => 'Analytical reference cases for clinic capacity simulation.',
+        'procedure_reference' => 'validation-protocol:queue-001',
+        'result_status' => 'PASSED',
+        'reviewer_id' => 'independent-reviewer-001',
+        'evidence_references' => ['test-data:queue-reference-001'],
+        'limitations' => ['No real-world pilot has been approved.'],
+        'tested_version' => 'method-001@1',
+        'execution_environment' => 'PHP CLI; execution pending in this test fixture.',
+    ]),
+];
+$hklRelations = [
+    ['relation_id' => 'rel-001', 'from_record_id' => 'src-001', 'relation_type' => 'supports_extraction', 'to_record_id' => 'candidate-001', 'created_at' => '2026-12-19T00:00:00Z', 'created_by' => 'test-suite', 'evidence_refs' => ['page:12-18']],
+    ['relation_id' => 'rel-002', 'from_record_id' => 'candidate-001', 'relation_type' => 'formalized_as', 'to_record_id' => 'method-001', 'created_at' => '2026-12-19T00:00:00Z', 'created_by' => 'test-suite', 'evidence_refs' => ['formalization:1']],
+    ['relation_id' => 'rel-003', 'from_record_id' => 'method-001', 'relation_type' => 'evaluated_for', 'to_record_id' => 'application-001', 'created_at' => '2026-12-19T00:00:00Z', 'created_by' => 'test-suite', 'evidence_refs' => ['transfer-review:1']],
+    ['relation_id' => 'rel-004', 'from_record_id' => 'application-001', 'relation_type' => 'validated_by', 'to_record_id' => 'validation-001', 'created_at' => '2026-12-19T00:00:00Z', 'created_by' => 'test-suite', 'evidence_refs' => ['validation:1']],
+    ['relation_id' => 'rel-005', 'from_record_id' => 'validation-001', 'relation_type' => 'evaluates_method', 'to_record_id' => 'method-001', 'created_at' => '2026-12-19T00:00:00Z', 'created_by' => 'test-suite', 'evidence_refs' => ['validation:1']],
+    ['relation_id' => 'rel-006', 'from_record_id' => 'validation-001', 'relation_type' => 'evaluates_application', 'to_record_id' => 'application-001', 'created_at' => '2026-12-19T00:00:00Z', 'created_by' => 'test-suite', 'evidence_refs' => ['validation:1']],
+];
+$hklComplete = \IThink\AgiPhp\HistoricalKnowledgeLineageValidator::validateGraph($hklRecords, $hklRelations);
+check('Historical lineage validator accepts a fully connected typed provenance graph', $hklComplete['status'] === 'LINEAGE_COMPLETE' && $hklComplete['valid'] === true);
+check('Historical lineage validator never authorizes deployment', $hklComplete['may_be_deployed'] === false);
+$hklDangling = $hklRelations;
+$hklDangling[0]['to_record_id'] = 'missing-record';
+$hklDanglingResult = \IThink\AgiPhp\HistoricalKnowledgeLineageValidator::validateGraph($hklRecords, $hklDangling);
+check('Historical lineage validator rejects dangling relation endpoints', $hklDanglingResult['valid'] === false && in_array('relation_target_not_found:missing-record', $hklDanglingResult['errors'], true));
+$hklWrongType = $hklRelations;
+$hklWrongType[0]['relation_type'] = 'formalized_as';
+$hklWrongTypeResult = \IThink\AgiPhp\HistoricalKnowledgeLineageValidator::validateGraph($hklRecords, $hklWrongType);
+check('Historical lineage validator rejects relation type and endpoint mismatch', $hklWrongTypeResult['valid'] === false);
+$hklOpen = \IThink\AgiPhp\HistoricalKnowledgeLineageValidator::validateGraph([$hklRecords[0], $hklRecords[1]], []);
+check('Historical lineage validator distinguishes incomplete draft lineage from malformed data', $hklOpen['valid'] === true && $hklOpen['status'] === 'VALID_WITH_OPEN_LINEAGE' && $hklOpen['lineage_complete'] === false);
+$hklDuplicate = $hklRecords;
+$hklDuplicate[] = $hklRecords[0];
+$hklDuplicateResult = \IThink\AgiPhp\HistoricalKnowledgeLineageValidator::validateGraph($hklDuplicate, $hklRelations);
+check('Historical lineage validator rejects duplicate record identifiers', $hklDuplicateResult['valid'] === false);
+$hklMissingPayload = $hklRecords;
+unset($hklMissingPayload[2]['payload']['formal_definition']);
+$hklMissingPayloadResult = \IThink\AgiPhp\HistoricalKnowledgeLineageValidator::validateGraph($hklMissingPayload, $hklRelations);
+check('Historical lineage validator rejects missing formal method definition', $hklMissingPayloadResult['valid'] === false);
+
+
 echo "\n=== Results: $pass passed, $fail failed ===\n";
 exit($fail === 0 ? 0 : 1);
