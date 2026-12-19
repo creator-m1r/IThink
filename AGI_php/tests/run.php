@@ -351,9 +351,80 @@ check('episode recorded', $card->episodeId === 'tick-1', $card->episodeId);
 check('confidence with basis', $card->confidence !== null && $card->confidence->isFilled());
 check('broadcast payload', is_array($card->broadcast));
 
-check('unregistered routed processor is NOT_REGISTERED', ($card->processorExecution['status'] ?? '') === 'NOT_REGISTERED', json_encode($card->processorExecution));
-check('unregistered processor is not described as executed', str_starts_with($card->processBrief, 'handler not executed:'));
+check('default Engine invokes built-in Interpret handler', ($card->processorExecution['status'] ?? '') === 'COMPLETED', json_encode($card->processorExecution));
+check('default Interpret handler reports partial rather than invented understanding', ($card->processorExecution['result']['output']['records'][0]['interpretation_status'] ?? '') === 'PARTIAL');
+check('default Interpret handler does not verify semantic claims', ($card->processorExecution['result']['output']['semantic_claims_verified'] ?? true) === false);
+check('default Engine process summary comes from Interpret handler', str_starts_with($card->processBrief, 'Interpret processed'));
 check('execution record never auto-integrates output', ($card->processorExecution['integration_status'] ?? '') === 'NOT_ATTEMPTED');
+
+$noHandlerEngine = new Engine(['processorRegistry' => new ProcessorRegistry()]);
+$noHandlerCard = $noHandlerEngine->runTick([
+    'goalRecord' => new GoalRecord(question: 'empty registry test'),
+    'lemmas' => [['id' => 'L-empty', 'formulation' => 'fixture lemma', 'type' => 'O']],
+]);
+check('explicit empty registry keeps Interpret NOT_REGISTERED', ($noHandlerCard->processorExecution['status'] ?? '') === 'NOT_REGISTERED');
+check('unregistered processor is not described as executed', str_starts_with($noHandlerCard->processBrief, 'handler not executed:'));
+
+echo "\\n[Interpret handler]\\n";
+$interpretHandler = new InterpretHandler();
+$interpretInvocation = new ProcessorInvocation(
+    'test:interpret:complete',
+    ProcessorId::Interpret->value,
+    1,
+    'unit test',
+    ['lemmas' => [[
+        'id' => 'L-I1',
+        'formulation' => 'Если давление повышается, клапан открывается.',
+        'type' => 'C',
+        'source' => 'fixture-source',
+        'sourceQuote' => 'Если давление повышается, клапан открывается.',
+        'context' => 'условный технический пример',
+        'paraphrase' => 'При повышении давления клапан открывается.',
+        'subject' => 'клапан',
+        'action' => 'открывается',
+        'object' => 'проходной канал',
+        'example' => 'давление достигло установленного порога',
+        'counterexampleOrBoundary' => 'клапан заклинил и не открылся',
+        'whyRelevant' => 'описывает проверяемое поведение клапана',
+        'verifiability' => 'измерить давление и зарегистрировать положение клапана',
+    ]]]
+);
+$interpretResult = $interpretHandler->execute($interpretInvocation);
+$interpretRecord = $interpretResult->output['records'][0] ?? [];
+check('Interpret complete structured packet is recognized', ($interpretRecord['interpretation_status'] ?? '') === 'STRUCTURED_INPUT_COMPLETE');
+check('Interpret preserves exact source quote', ($interpretRecord['source_layer']['source_quote'] ?? '') === 'Если давление повышается, клапан открывается.');
+check('Interpret detects conditional clause as unverified candidate', ($interpretRecord['interpretation_layer']['conditions'][0]['status'] ?? '') === 'SCOPE_UNVERIFIED');
+check('Interpret keeps own conclusion separate and absent', ($interpretRecord['own_conclusion_layer']['created'] ?? true) === false);
+check('Interpret does not promote semantic claims to verified', ($interpretResult->output['semantic_claims_verified'] ?? true) === false);
+
+$negationResult = $interpretHandler->execute(new ProcessorInvocation(
+    'test:interpret:negation',
+    ProcessorId::Interpret->value,
+    2,
+    'negation scope test',
+    ['lemmas' => [['id' => 'L-I2', 'formulation' => 'Датчик не передаёт сигнал.', 'type' => 'O']]]
+));
+check('Interpret detects negation marker without guessing its scope', ($negationResult->output['records'][0]['interpretation_layer']['negation']['status'] ?? '') === 'SCOPE_UNRESOLVED');
+check('Interpret does not invent a paraphrase for incomplete lemma', ($negationResult->output['records'][0]['interpretation_layer']['paraphrase'] ?? 'not-null') === null);
+
+$termResult = $interpretHandler->execute(new ProcessorInvocation(
+    'test:interpret:term',
+    ProcessorId::Interpret->value,
+    3,
+    'unresolved term test',
+    ['lemmas' => [['id' => 'L-I3', 'formulation' => 'Энтальпия зависит от состояния.', 'type' => 'F', 'terms' => ['энтальпия']]]
+));
+check('Interpret marks undefined term as unresolved', ($termResult->output['records'][0]['unresolved_terms'][0]['status'] ?? '') === 'UNRESOLVED');
+check('Interpret keeps undefined term packet partial', ($termResult->output['records'][0]['interpretation_status'] ?? '') === 'PARTIAL');
+
+$annotatedTermResult = $interpretHandler->execute(new ProcessorInvocation(
+    'test:interpret:term-defined',
+    ProcessorId::Interpret->value,
+    4,
+    'provided definition test',
+    ['lemmas' => [['id' => 'L-I4', 'formulation' => 'Энтальпия зависит от состояния.', 'type' => 'F', 'terms' => ['энтальпия']]], 'term_definitions' => ['энтальпия' => 'Термодинамическая функция состояния.']]
+));
+check('Interpret records provided term definition without verifying it', ($annotatedTermResult->output['records'][0]['interpretation_layer']['terms'][0]['status'] ?? '') === 'CONTEXT_DEFINITION_PROVIDED_UNVERIFIED');
 
 $dispatchRegistry = new ProcessorRegistry();
 $dispatchHandler = new class implements ProcessorHandler {
@@ -410,7 +481,7 @@ $handlerCard = $engineWithHandler->runTick([
 ]);
 check('Engine dispatches the selected primary handler', ($handlerCard->processorExecution['status'] ?? '') === 'COMPLETED', json_encode($handlerCard->processorExecution));
 check('Engine process summary comes from handler output', $handlerCard->processBrief === 'Engine invoked interpret handler', $handlerCard->processBrief);
-check('episode learning note preserves handler execution status', str_contains($card->learnNotes, 'handler_execution=NOT_REGISTERED') && str_contains($card->learnNotes, 'action_execution=NOT_ASSERTED'), $card->learnNotes);
+check('episode learning note preserves actual handler execution status', str_contains($card->learnNotes, 'handler_execution=COMPLETED') && str_contains($card->learnNotes, 'action_execution=NOT_ASSERTED'), $card->learnNotes);
 
 $violations = $card->validate();
 check('tick card validates', $violations === [], implode('; ', $violations));
