@@ -395,6 +395,59 @@ $orReroute = $orSolver->solveTransportation(
 );
 check('OR residual graph reroutes an earlier assignment to reach global optimum', $orReroute['total_cost'] === 4 && $orReroute['allocations'][0]['to'] === 'Y' && $orReroute['allocations'][1]['to'] === 'X', json_encode($orReroute));
 
+// Independent exhaustive oracle for tiny 2x2 integer transportation models.
+// This verifier enumerates every feasible allocation; it does not reuse the
+// production residual-graph algorithm and therefore can detect wrong optima.
+$orOracle = static function (array $supply, array $demand, array $costs, array $caps): array {
+    $bestFlow = -1;
+    $bestCost = PHP_INT_MAX;
+    for ($ax = 0; $ax <= min($supply['A'], $demand['X'], $caps[0]); $ax++) {
+        for ($ay = 0; $ay <= min($supply['A'] - $ax, $demand['Y'], $caps[1]); $ay++) {
+            for ($bx = 0; $bx <= min($supply['B'], $demand['X'] - $ax, $caps[2]); $bx++) {
+                for ($by = 0; $by <= min($supply['B'] - $bx, $demand['Y'] - $ay, $caps[3]); $by++) {
+                    if ($ax + $bx > $demand['X'] || $ay + $by > $demand['Y']) continue;
+                    $flow = $ax + $ay + $bx + $by;
+                    $cost = $ax * $costs[0] + $ay * $costs[1] + $bx * $costs[2] + $by * $costs[3];
+                    if ($flow > $bestFlow || ($flow === $bestFlow && $cost < $bestCost)) {
+                        $bestFlow = $flow;
+                        $bestCost = $cost;
+                    }
+                }
+            }
+        }
+    }
+    return ['flow' => $bestFlow, 'cost' => $bestCost];
+};
+$orOracleCasesPassed = 0;
+for ($case = 1; $case <= 36; $case++) {
+    $supply = ['A' => 1 + ($case % 3), 'B' => 1 + (intdiv($case, 3) % 3)];
+    $demand = ['X' => 1 + (intdiv($case, 2) % 3), 'Y' => 1 + (intdiv($case, 5) % 3)];
+    $costs = [
+        1 + (($case * 3) % 9),
+        1 + (($case * 5 + 1) % 9),
+        1 + (($case * 7 + 2) % 9),
+        1 + (($case * 2 + 4) % 9),
+    ];
+    $caps = [
+        1 + (($case * 2) % 4),
+        1 + (($case * 3) % 4),
+        1 + (($case * 5) % 4),
+        1 + (($case * 7) % 4),
+    ];
+    $routes = [
+        ['from' => 'A', 'to' => 'X', 'unit_cost' => $costs[0], 'capacity' => $caps[0]],
+        ['from' => 'A', 'to' => 'Y', 'unit_cost' => $costs[1], 'capacity' => $caps[1]],
+        ['from' => 'B', 'to' => 'X', 'unit_cost' => $costs[2], 'capacity' => $caps[2]],
+        ['from' => 'B', 'to' => 'Y', 'unit_cost' => $costs[3], 'capacity' => $caps[3]],
+    ];
+    $actual = $orSolver->solveTransportation($supply, $demand, $routes);
+    $expected = $orOracle($supply, $demand, $costs, $caps);
+    if ($actual['delivered_units'] === $expected['flow'] && $actual['total_cost'] === $expected['cost']) {
+        $orOracleCasesPassed++;
+    }
+}
+check('OR min-cost flow matches independent exhaustive oracle on 36 deterministic 2x2 models', $orOracleCasesPassed === 36, "passed={$orOracleCasesPassed}/36");
+
 $orPartial = $orSolver->solveTransportation(['Depot' => 2], ['Hospital' => 3], []);
 check('OR transportation exposes infeasible demand instead of hiding shortfall', $orPartial['status'] === 'INFEASIBLE_DEMAND_NOT_FULLY_MET' && $orPartial['unmet_units'] === 3 && $orPartial['shortfalls']['Hospital'] === 3, json_encode($orPartial));
 
