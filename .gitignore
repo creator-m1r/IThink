@@ -7,3 +7,5 @@ AGI_php/var/memory/
 *.sqlite3
 *.db-wal
 *.db-shm
+*.sqlite-wal
+*.sqlite-shm
