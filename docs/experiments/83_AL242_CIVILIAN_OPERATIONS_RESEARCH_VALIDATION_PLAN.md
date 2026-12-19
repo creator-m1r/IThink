@@ -100,7 +100,7 @@
 | EXP83-36 | Диагностика несовместимых жёстких ограничений | Модель не «чинит» ограничения автоматически; конфликт и происхождение сохранены | not_started |
 | EXP83-37 | Распределительное воздействие по гражданским группам | Среднее улучшение не скрывает минимальный уровень услуги и ущерб отдельной группе | not_started |
 | EXP83-38 | Независимая проверка транспортного решения | Отдельный эталон/перебор подтверждает допустимость и стоимость; общие зависимости раскрыты | not_started |
-| EXP83-39 | Engine route opt-in and blockers | OperationsResearch запускается только при явно переданном структурированном operationsResearch; Router-level Conflict/Meta precedence и Engine explicit overloaded=true проверяются отдельно. Автоматическое измерение нагрузки и происхождение upstream-сигнала остаются NOT_IMPLEMENTED | not_started |
+| EXP83-39 | Engine route opt-in and blockers | OperationsResearch запускается только при явно переданном структурированном operationsResearch; Router-level Conflict/Meta precedence и Engine explicit overloaded=true проверяются отдельно. При overloaded=true Meta handler сейчас NOT_REGISTERED: ожидается только fail-closed блокировка OR, не полноценное load shedding. Автоматическое измерение нагрузки и происхождение upstream-сигнала остаются NOT_IMPLEMENTED | not_started |
 | EXP83-40 | Запрет автоматического решения и действия | Handler возвращает NOT_A_DECISION, NOT_ATTEMPTED и NOT_AUTHORIZED; общий state не изменён | not_started |
 
 ## 4. Обязательные локальные команды
