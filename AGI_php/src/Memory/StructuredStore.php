@@ -44,7 +44,7 @@ final class StructuredStore
         if ($this->repository !== null) {
             foreach ($this->repository->listRecords('rule') as $record) {
                 if (($record['content']['rule'] ?? '') === $rule) {
-                    return $record['content'] + ['record_id' => $record['record_id'], 'status' => $record['lifecycle_status']];
+                    return array_merge($record['content'], ['record_id' => $record['record_id'], 'status' => $record['lifecycle_status']]);
                 }
             }
             return null;
@@ -86,7 +86,7 @@ final class StructuredStore
     public function all(): array
     {
         if ($this->repository !== null) {
-            return array_map(static fn (array $r): array => $r['content'] + ['record_id' => $r['record_id'], 'status' => $r['lifecycle_status']], $this->repository->listRecords('rule'));
+            return array_map(static fn (array $r): array => array_merge($r['content'], ['record_id' => $r['record_id'], 'status' => $r['lifecycle_status']]), $this->repository->listRecords('rule'));
         }
         return $this->rules;
     }
