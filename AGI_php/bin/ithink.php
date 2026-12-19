@@ -133,7 +133,7 @@ if ($cmd === 'tick') {
     $operationsResearch = null;
     if (array_key_exists('operations-research', $options)) {
         if (!is_string($options['operations-research'])) {
-            fwrite(STDERR, "ERROR: --operations-research requires a JSON object argument.\\n");
+            fwrite(STDERR, "ERROR: --operations-research requires a JSON object argument.\n");
             exit(1);
         }
         $operationsResearch = json_decode($options['operations-research'], true);
