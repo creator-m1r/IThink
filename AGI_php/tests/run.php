@@ -2256,7 +2256,7 @@ if (!in_array('sqlite', PDO::getAvailableDrivers(), true)) {
     $memoryOldVersion = $memoryRepository->getRecord('memory-test-rule-001', 1);
     check('SQL memory revisions append versions without replacing earlier knowledge', $memoryRevision['current_version'] === 2 && $memoryOldVersion['content']['rule'] === 'A test rule');
     check('SQL memory projects rule knowledge into its dedicated table', (int) $memoryPdo->query("SELECT COUNT(*) FROM memory_rules WHERE record_id='memory-test-rule-001'")->fetchColumn() === 1);
-    check('SQL memory updates the current typed projection without rewriting prior versions', $memoryPdo->query("SELECT verification_status FROM memory_rules WHERE record_id='memory-test-rule-001'")->fetchColumn() === 'active');
+    check('SQL memory keeps verification status distinct from lifecycle status', $memoryRevision['lifecycle_status'] === 'active' && $memoryPdo->query("SELECT verification_status FROM memory_rules WHERE record_id='memory-test-rule-001'")->fetchColumn() === 'pending');
     $memoryRepository->addSource(['source_id' => 'memory-test-source-001', 'source_type' => 'document', 'title' => 'Memory test source']);
     $memoryRepository->addEvidence(['evidence_id' => 'memory-test-evidence-001', 'record_id' => 'memory-test-rule-001', 'source_id' => 'memory-test-source-001', 'evidence_type' => 'excerpt', 'excerpt' => 'Test excerpt']);
     check('SQL memory stores source records and evidence separately', (int) $memoryPdo->query("SELECT COUNT(*) FROM memory_sources")->fetchColumn() === 1 && (int) $memoryPdo->query("SELECT COUNT(*) FROM memory_evidence")->fetchColumn() === 1);
