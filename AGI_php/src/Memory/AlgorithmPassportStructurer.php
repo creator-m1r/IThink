@@ -78,6 +78,7 @@ final class AlgorithmPassportStructurer
         $fieldOccurrences = [];
         $unreviewed = [];
         $unmapped = [];
+        $acceptedExtractionIds = [];
         foreach ($sections as $section) {
             if ($section['extraction_kind'] !== 'algorithm_section_candidate') {
                 continue;
@@ -91,6 +92,7 @@ final class AlgorithmPassportStructurer
             if ($latestReview['decision'] !== 'ACCEPTED_FOR_STRUCTURING') {
                 continue;
             }
+            $acceptedExtractionIds[] = (string) $section['extraction_id'];
 
             $heading = (string) ($section['payload']['heading'] ?? '');
             $normalized = self::normalizeHeading($heading);
@@ -159,7 +161,7 @@ final class AlgorithmPassportStructurer
             ];
         }
 
-        $sourceExtractionIds = array_values(array_unique(array_column($allFields, 'extraction_id')));
+        $sourceExtractionIds = array_values(array_unique($acceptedExtractionIds));
         sort($sourceExtractionIds, SORT_STRING);
         $candidateId = 'sc-' . substr(hash('sha256', implode("\0", [
             $documentId, (string) $documentVersion, $profileKey, $profileVersion, ...$sourceExtractionIds,
