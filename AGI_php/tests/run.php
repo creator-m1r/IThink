@@ -2058,7 +2058,9 @@ if (!in_array('sqlite', PDO::getAvailableDrivers(), true)) {
         $hkImmutable = true;
     }
     check('Historical repository database triggers reject in-place record updates', $hkImmutable);
-    check('Historical repository reports an empty store without fabricating a snapshot', (new \IThink\AgiPhp\HistoricalKnowledgeRepository(new PDO('sqlite::memory:')))->latestSnapshot()['status'] === 'EMPTY');
+    $hkEmptyRepo = new \IThink\AgiPhp\HistoricalKnowledgeRepository(new PDO('sqlite::memory:'));
+    $hkEmptyRepo->installSchema();
+    check('Historical repository reports an empty store without fabricating a snapshot', $hkEmptyRepo->latestSnapshot()['status'] === 'EMPTY');
 }
 
 echo "\n=== Results: $pass passed, $fail failed ===\n";
