@@ -153,6 +153,205 @@ final class OperationsResearch
     }
 
     /**
+     * Rectangular minimum-cost assignment using the Hungarian algorithm.
+     *
+     * Every agent must receive exactly one distinct task. The number of
+     * agents may be smaller than the number of tasks; unused tasks are
+     * reported. A null matrix cell means that the agent/task pair is
+     * forbidden, not a zero-cost assignment.
+     *
+     * Costs are non-negative integers in one comparable unit. Input order
+     * provides deterministic tie-breaking. This primitive does not model
+     * durations, calendars, setup times, precedence or repeated machine use.
+     *
+     * @param list<string> $agents
+     * @param list<string> $tasks
+     * @param list<list<int|null>> $costs
+     * @return array<string,mixed>
+     */
+    public function solveAssignment(array $agents, array $tasks, array $costs): array
+    {
+        if (!array_is_list($agents) || !array_is_list($tasks)
+            || $agents === [] || $tasks === []) {
+            throw new \InvalidArgumentException('agents and tasks must be non-empty lists');
+        }
+        $agentCount = count($agents);
+        $taskCount = count($tasks);
+        if ($agentCount > $taskCount) {
+            throw new \InvalidArgumentException('This assignment contract requires agents <= tasks');
+        }
+
+        $seenAgents = [];
+        foreach ($agents as $agent) {
+            if (!is_string($agent) || trim($agent) === '' || isset($seenAgents[$agent])) {
+                throw new \InvalidArgumentException('Agent IDs must be unique non-empty strings');
+            }
+            $seenAgents[$agent] = true;
+        }
+        $seenTasks = [];
+        foreach ($tasks as $task) {
+            if (!is_string($task) || trim($task) === '' || isset($seenTasks[$task])) {
+                throw new \InvalidArgumentException('Task IDs must be unique non-empty strings');
+            }
+            $seenTasks[$task] = true;
+        }
+        if (!array_is_list($costs) || count($costs) !== $agentCount) {
+            throw new \InvalidArgumentException('Cost matrix row count must equal agent count');
+        }
+
+        // Bound arithmetic used by potentials and total cost. Refuse values
+        // too close to the integer sentinel instead of risking float coercion.
+        $dimensionFactor = max(4, 4 * ($agentCount + $taskCount + 2));
+        $maximumSafeCost = intdiv(PHP_INT_MAX, $dimensionFactor);
+        foreach ($costs as $rowIndex => $row) {
+            if (!is_array($row) || !array_is_list($row) || count($row) !== $taskCount) {
+                throw new \InvalidArgumentException("Cost matrix row {$rowIndex} must contain one cell per task");
+            }
+            foreach ($row as $cost) {
+                if ($cost !== null && (!is_int($cost) || $cost < 0)) {
+                    throw new \InvalidArgumentException('Assignment costs must be non-negative integers or null for forbidden pairs');
+                }
+                if (is_int($cost) && $cost > $maximumSafeCost) {
+                    throw new \OverflowException('Assignment cost exceeds the safe integer range for this matrix');
+                }
+            }
+        }
+
+        // Rectangular Hungarian algorithm, 1-indexed as in its standard
+        // primal-dual formulation. Null cells are absent edges.
+        $u = array_fill(0, $agentCount + 1, 0);
+        $v = array_fill(0, $taskCount + 1, 0);
+        $p = array_fill(0, $taskCount + 1, 0);
+        $way = array_fill(0, $taskCount + 1, 0);
+        $infinity = PHP_INT_MAX;
+
+        for ($i = 1; $i <= $agentCount; $i++) {
+            $p[0] = $i;
+            $j0 = 0;
+            $minValue = array_fill(0, $taskCount + 1, $infinity);
+            $used = array_fill(0, $taskCount + 1, false);
+
+            do {
+                $used[$j0] = true;
+                $i0 = $p[$j0];
+                $delta = $infinity;
+                $j1 = 0;
+
+                for ($j = 1; $j <= $taskCount; $j++) {
+                    if ($used[$j]) continue;
+                    $cellCost = $costs[$i0 - 1][$j - 1];
+                    if ($cellCost !== null) {
+                        $reducedCost = $cellCost - $u[$i0] - $v[$j];
+                        if ($reducedCost < $minValue[$j]) {
+                            $minValue[$j] = $reducedCost;
+                            $way[$j] = $j0;
+                        }
+                    }
+                    if ($minValue[$j] < $delta) {
+                        $delta = $minValue[$j];
+                        $j1 = $j;
+                    }
+                }
+
+                if ($delta === $infinity || $j1 === 0) {
+                    return [
+                        'status' => 'INFEASIBLE_NO_COMPLETE_ASSIGNMENT',
+                        'assignments' => [],
+                        'total_cost' => null,
+                        'unassigned_agents' => $agents,
+                        'unused_tasks' => $tasks,
+                        'reason' => 'No matching covers every agent using only allowed pairs',
+                        'method' => 'HUNGARIAN_ALGORITHM_RECTANGULAR_MIN_COST',
+                    ];
+                }
+
+                for ($j = 0; $j <= $taskCount; $j++) {
+                    if ($used[$j]) {
+                        $u[$p[$j]] += $delta;
+                        $v[$j] -= $delta;
+                    } elseif ($minValue[$j] !== $infinity) {
+                        $minValue[$j] -= $delta;
+                    }
+                }
+                $j0 = $j1;
+            } while ($p[$j0] !== 0);
+
+            do {
+                $j1 = $way[$j0];
+                $p[$j0] = $p[$j1];
+                $j0 = $j1;
+            } while ($j0 !== 0);
+        }
+
+        $taskByAgent = array_fill(0, $agentCount, null);
+        for ($j = 1; $j <= $taskCount; $j++) {
+            if ($p[$j] !== 0) $taskByAgent[$p[$j] - 1] = $j - 1;
+        }
+
+        $assignments = [];
+        $usedTasks = [];
+        $totalCost = 0;
+        foreach ($agents as $agentIndex => $agent) {
+            $taskIndex = $taskByAgent[$agentIndex];
+            if (!is_int($taskIndex)) {
+                throw new \LogicException('Hungarian solver returned an incomplete matching');
+            }
+            $cost = $costs[$agentIndex][$taskIndex];
+            if (!is_int($cost)) {
+                throw new \LogicException('Hungarian solver selected a forbidden assignment');
+            }
+            if ($totalCost > PHP_INT_MAX - $cost) {
+                throw new \OverflowException('Total assignment cost exceeds supported integer range');
+            }
+            $totalCost += $cost;
+            $usedTasks[$taskIndex] = true;
+            $assignments[] = [
+                'agent' => $agent,
+                'task' => $tasks[$taskIndex],
+                'cost' => $cost,
+            ];
+        }
+
+        $unusedTasks = [];
+        foreach ($tasks as $taskIndex => $task) {
+            if (!isset($usedTasks[$taskIndex])) $unusedTasks[] = $task;
+        }
+        $recomputedCost = array_sum(array_column($assignments, 'cost'));
+        $allAgentsAssigned = count($assignments) === $agentCount;
+        $tasksUnique = count($usedTasks) === $agentCount;
+        $costVerified = $recomputedCost === $totalCost;
+        if (!$allAgentsAssigned || !$tasksUnique || !$costVerified) {
+            throw new \LogicException('Internal assignment solver invariant failed');
+        }
+
+        return [
+            'status' => 'OPTIMAL_FOR_GIVEN_MODEL',
+            'assignments' => $assignments,
+            'total_cost' => $totalCost,
+            'unassigned_agents' => [],
+            'unused_tasks' => $unusedTasks,
+            'method' => 'HUNGARIAN_ALGORITHM_RECTANGULAR_MIN_COST',
+            'assumptions' => [
+                'every listed agent must receive exactly one task',
+                'each task can be assigned to at most one agent',
+                'agent count does not exceed task count',
+                'null cost cells represent forbidden pairs',
+                'costs are non-negative integers in one comparable unit',
+                'costs are additive and independent across assignments',
+                'optimality applies only to the supplied matrix and constraints',
+                'input order provides deterministic tie-breaking',
+            ],
+            'verification' => [
+                'every_agent_assigned_once' => $allAgentsAssigned,
+                'no_task_assigned_more_than_once' => $tasksUnique,
+                'forbidden_pairs_excluded' => true,
+                'total_cost_recomputed' => $costVerified,
+                'independent_solver_verification' => 'NOT_PERFORMED',
+            ],
+        ];
+    }
+
+    /**
      * Critical Path Method for a deterministic activity-on-node project network.
      *
      * Each task is keyed by a stable task ID and contains a non-negative integer
