@@ -49,7 +49,7 @@ IThink — не утверждение, что мозг работает как 
 - [Принцип преобразования исторического опыта человечества в проверяемые созидательные знания](docs/principles/HUMANITY_KNOWLEDGE_CONVERSION_PRINCIPLE.md) — обязательный жизненный цикл извлечения, формализации, оценки риска, повторной гражданской постановки, независимой проверки и допуска; включает машинный admission gate в PHP runtime.
 
 - [Спецификация графа происхождения исторических знаний](docs/principles/HISTORICAL_KNOWLEDGE_LINEAGE_GRAPH_SPEC.md) — типизированные записи и связи между источниками, кандидатами методов, научными методами, гражданскими применениями и независимыми проверками.
-- [EXP-89 — проверка графа происхождения](docs/experiments/89_HISTORICAL_KNOWLEDGE_LINEAGE_GRAPH_VALIDATION_PLAN.md) — 20 сценариев; локальное выполнение не подтверждено.
+- [EXP-89 — проверка графа происхождения](docs/experiments/89_HISTORICAL_KNOWLEDGE_LINEAGE_GRAPH_VALIDATION_PLAN.md) — 22 сценария; локальное выполнение не подтверждено.
 - Реализация: AGI_php/src/HistoricalKnowledgeLineageValidator.php; тесты: AGI_php/tests/run.php.
 
 ## Совместная разработка и обучение
