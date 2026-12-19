@@ -252,6 +252,85 @@ final class MemoryRepository
     }
 
 
+
+    /** @return list<array<string,mixed>> */
+    public function listRecords(string $recordType, ?string $status = null, int $limit = 500): array
+    {
+        $limit = max(1, min(5000, $limit));
+        $sql = 'SELECT r.record_id,r.record_type,r.logical_key,r.title,r.lifecycle_status,r.current_version,n.namespace_key,v.content_json,v.content_hash
+                FROM memory_records r JOIN memory_namespaces n ON n.namespace_id=r.namespace_id
+                JOIN memory_record_versions v ON v.record_id=r.record_id AND v.version_no=r.current_version
+                WHERE r.record_type=:type';
+        $params = [':type' => $recordType];
+        if ($status !== null) {
+            $sql .= ' AND r.lifecycle_status=:status';
+            $params[':status'] = $status;
+        }
+        $sql .= ' ORDER BY r.created_at,r.record_id LIMIT ' . $limit;
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute($params);
+        $rows = $stmt->fetchAll();
+        foreach ($rows as &$row) {
+            $row['content'] = json_decode($row['content_json'], true, 512, JSON_THROW_ON_ERROR);
+            unset($row['content_json']);
+        }
+        unset($row);
+        return $rows;
+    }
+
+    /** @return list<array<string,mixed>> */
+    public function recentEpisodes(int $limit = 10): array
+    {
+        $limit = max(1, min(5000, $limit));
+        $stmt = $this->pdo->query('SELECT * FROM memory_episodes ORDER BY occurred_at DESC, rowid DESC LIMIT ' . $limit);
+        $rows = array_reverse($stmt->fetchAll());
+        foreach ($rows as &$row) {
+            $row['payload'] = json_decode($row['payload_json'], true, 512, JSON_THROW_ON_ERROR);
+            unset($row['payload_json']);
+        }
+        unset($row);
+        return $rows;
+    }
+
+    /** @return list<array<string,mixed>> */
+    public function allEpisodes(): array
+    {
+        $stmt = $this->pdo->query('SELECT * FROM memory_episodes ORDER BY occurred_at,rowid');
+        $rows = $stmt->fetchAll();
+        foreach ($rows as &$row) {
+            $row['payload'] = json_decode($row['payload_json'], true, 512, JSON_THROW_ON_ERROR);
+            unset($row['payload_json']);
+        }
+        unset($row);
+        return $rows;
+    }
+
+    /** @return list<array<string,mixed>> */
+    public function episodesByContextHash(string $hash): array
+    {
+        $stmt = $this->pdo->prepare('SELECT * FROM memory_episodes WHERE context_hash=:hash ORDER BY occurred_at,rowid');
+        $stmt->execute([':hash' => $hash]);
+        $rows = $stmt->fetchAll();
+        foreach ($rows as &$row) {
+            $row['payload'] = json_decode($row['payload_json'], true, 512, JSON_THROW_ON_ERROR);
+            unset($row['payload_json']);
+        }
+        unset($row);
+        return $rows;
+    }
+
+    /** @return list<array<string,mixed>> */
+    public function episodesByTag(string $tag): array
+    {
+        $rows = $this->allEpisodes();
+        return array_values(array_filter($rows, static fn (array $row): bool => ($row['payload']['tag'] ?? '') === $tag));
+    }
+
+    public function episodeCount(): int
+    {
+        return (int) $this->pdo->query('SELECT COUNT(*) FROM memory_episodes')->fetchColumn();
+    }
+
     private function insertTypedProjection(string $recordId, string $type, array $content): void
     {
         if ($type === 'concept') {
