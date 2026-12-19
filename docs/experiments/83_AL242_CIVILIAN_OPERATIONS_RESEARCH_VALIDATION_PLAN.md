@@ -141,7 +141,7 @@
 
 - Сценарии описаны: 40.
 - Выполнение сценариев EXP-83: 0 подтверждено.
-- Регрессионные вызовы check() добавлены в AGI_php/tests/run.php; статический счётчик файла после изменений составляет 225 вызовов. Это не число успешно пройденных проверок.
+- Регрессионные вызовы check() добавлены в AGI_php/tests/run.php; статический счётчик файла после изменений составляет 226 вызовов. Это не число успешно пройденных проверок.
 - Полный локальный прогон текущего HEAD: NOT_RUN. Engine overload detection: BLOCKED / NOT_IMPLEMENTED (Router precedence exists, Engine state source is still a placeholder).
 - Независимая проверка решателя: NOT_RUN.
 - GitHub Actions: NOT_RUN, в соответствии с CL.
