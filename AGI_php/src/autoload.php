@@ -18,3 +18,6 @@ spl_autoload_register(static function (string $class): void {
         require_once $file;
     }
 });
+
+// Multi-class execution boundary is loaded explicitly; it is not a class-name-matched file.
+require_once __DIR__ . '/ProcessorExecution.php';
