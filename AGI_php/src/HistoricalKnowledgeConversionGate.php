@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace IThink\\AgiPhp;
+namespace IThink\AgiPhp;
 
 /**
  * Deterministic admission gate for converting historical methods into
@@ -40,6 +40,8 @@ final class HistoricalKnowledgeConversionGate
             'prohibited_use_flags',
             'risk_review_status',
             'human_review_status',
+            'human_reviewer_id',
+            'risk_mitigations',
             'evidence_status',
             'evidence_references',
             'assumptions',
@@ -58,12 +60,12 @@ final class HistoricalKnowledgeConversionGate
         }
 
         $invalid = [];
-        foreach (['source_id', 'source_reference', 'method_id', 'method_description', 'civilian_purpose', 'civilian_domain'] as $field) {
+        foreach (['source_id', 'source_reference', 'method_id', 'method_description', 'civilian_purpose', 'civilian_domain', 'human_reviewer_id'] as $field) {
             if (!is_string($record[$field]) || trim($record[$field]) === '') {
                 $invalid[] = $field . ':must_be_non_empty_string';
             }
         }
-        foreach (['extracted_claims', 'intended_beneficiaries', 'evidence_references', 'assumptions', 'limitations', 'known_counterexamples'] as $field) {
+        foreach (['extracted_claims', 'intended_beneficiaries', 'evidence_references', 'assumptions', 'limitations', 'known_counterexamples', 'risk_mitigations'] as $field) {
             if (!is_array($record[$field])) {
                 $invalid[] = $field . ':must_be_array';
             }
@@ -76,6 +78,10 @@ final class HistoricalKnowledgeConversionGate
         }
 
         $flags = $record['prohibited_use_flags'];
+        $missingFlags = array_diff(self::PROHIBITED_FLAGS, array_keys($flags));
+        if ($missingFlags !== []) {
+            return self::result('BLOCKED_MISSING_DATA', array_map(static fn (string $flag): string => 'prohibited_use_flags.' . $flag, $missingFlags), []);
+        }
         $unknownFlags = array_diff(array_keys($flags), self::PROHIBITED_FLAGS);
         if ($unknownFlags !== []) {
             return self::result('BLOCKED_UNKNOWN_RISK_FLAG', array_values($unknownFlags), []);
@@ -108,6 +114,9 @@ final class HistoricalKnowledgeConversionGate
         }
         if ($riskStatus === 'NOT_ASSESSED') {
             return self::result('HOLD_RISK_REVIEW', ['risk_review_not_completed'], []);
+        }
+        if ($riskStatus === 'MODERATE' && $record['risk_mitigations'] === []) {
+            return self::result('HOLD_RISK_REVIEW', ['moderate_risk_requires_documented_mitigations'], []);
         }
 
         $humanStatus = $record['human_review_status'];
