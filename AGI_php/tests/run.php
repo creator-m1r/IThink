@@ -352,7 +352,7 @@ check('confidence with basis', $card->confidence !== null && $card->confidence->
 check('broadcast payload', is_array($card->broadcast));
 
 check('default Engine invokes built-in Interpret handler', ($card->processorExecution['status'] ?? '') === 'COMPLETED', json_encode($card->processorExecution));
-check('built-in registry registers only Interpret', ProcessorRegistry::withBuiltIns()->registeredProcessorIds() === ['interpret']);
+check('built-in registry registers only audited Interpret and OperationsResearch', ProcessorRegistry::withBuiltIns()->registeredProcessorIds() === ['interpret', 'operations_research']);
 check('default Interpret handler reports partial rather than invented understanding', ($card->processorExecution['result']['output']['records'][0]['interpretation_status'] ?? '') === 'PARTIAL');
 check('default Interpret handler does not verify semantic claims', ($card->processorExecution['result']['output']['semantic_claims_verified'] ?? true) === false);
 check('default Engine process summary comes from Interpret handler', str_starts_with($card->processBrief, 'Interpret processed'));
@@ -365,6 +365,107 @@ $noHandlerCard = $noHandlerEngine->runTick([
 ]);
 check('explicit empty registry keeps Interpret NOT_REGISTERED', ($noHandlerCard->processorExecution['status'] ?? '') === 'NOT_REGISTERED');
 check('unregistered processor is not described as executed', str_starts_with($noHandlerCard->processBrief, 'handler not executed:'));
+
+check('explicit empty registry keeps OperationsResearch NOT_REGISTERED', (new ProcessorDispatcher(new ProcessorRegistry()))->dispatch(new ProcessorInvocation('or-empty', 'operations_research', 1, 'explicit test', ['operations_research' => ['operation' => 'mm1_queue']]))['status'] === 'NOT_REGISTERED');
+
+echo "\n[AL-AR04-242 Civilian Operations Research executable slice]\n";
+$orSolver = new \IThink\AgiPhp\OperationsResearch();
+$orBasic = $orSolver->solveTransportation(
+    ['Plant-A' => 4, 'Plant-B' => 6],
+    ['Clinic-X' => 4, 'Clinic-Y' => 6],
+    [
+        ['from' => 'Plant-A', 'to' => 'Clinic-X', 'unit_cost' => 2],
+        ['from' => 'Plant-A', 'to' => 'Clinic-Y', 'unit_cost' => 5],
+        ['from' => 'Plant-B', 'to' => 'Clinic-X', 'unit_cost' => 4],
+        ['from' => 'Plant-B', 'to' => 'Clinic-Y', 'unit_cost' => 1],
+    ],
+);
+check('OR transportation finds minimum cost full allocation', $orBasic['status'] === 'OPTIMAL_FOR_GIVEN_MODEL' && $orBasic['total_cost'] === 14 && $orBasic['delivered_units'] === 10, json_encode($orBasic));
+check('OR transportation verifies flow and capacities', $orBasic['verification']['flow_conservation_checked'] && $orBasic['verification']['capacity_constraints_checked'] && $orBasic['verification']['cost_recomputed_from_allocations'], json_encode($orBasic['verification']));
+
+$orReroute = $orSolver->solveTransportation(
+    ['A' => 1, 'B' => 1],
+    ['X' => 1, 'Y' => 1],
+    [
+        ['from' => 'A', 'to' => 'X', 'unit_cost' => 1],
+        ['from' => 'A', 'to' => 'Y', 'unit_cost' => 2],
+        ['from' => 'B', 'to' => 'X', 'unit_cost' => 2],
+        ['from' => 'B', 'to' => 'Y', 'unit_cost' => 100],
+    ],
+);
+check('OR residual graph reroutes an earlier assignment to reach global optimum', $orReroute['total_cost'] === 4 && $orReroute['allocations'][0]['to'] === 'Y' && $orReroute['allocations'][1]['to'] === 'X', json_encode($orReroute));
+
+$orPartial = $orSolver->solveTransportation(['Depot' => 2], ['Hospital' => 3], []);
+check('OR transportation exposes infeasible demand instead of hiding shortfall', $orPartial['status'] === 'INFEASIBLE_DEMAND_NOT_FULLY_MET' && $orPartial['unmet_units'] === 3 && $orPartial['shortfalls']['Hospital'] === 3, json_encode($orPartial));
+
+$orCap = $orSolver->solveTransportation(['P' => 5], ['D' => 5], [['from' => 'P', 'to' => 'D', 'unit_cost' => 7, 'capacity' => 2]]);
+check('OR route capacity is enforced', $orCap['delivered_units'] === 2 && $orCap['unmet_units'] === 3, json_encode($orCap));
+
+$orNegativeCostRejected = false;
+try { $orSolver->solveTransportation(['P' => 1], ['D' => 1], [['from' => 'P', 'to' => 'D', 'unit_cost' => -1]]); } catch (\InvalidArgumentException) { $orNegativeCostRejected = true; }
+check('OR rejects negative forward route cost outside solver contract', $orNegativeCostRejected);
+
+$orUnknownNodeRejected = false;
+try { $orSolver->solveTransportation(['P' => 1], ['D' => 1], [['from' => 'UNKNOWN', 'to' => 'D', 'unit_cost' => 1]]); } catch (\InvalidArgumentException) { $orUnknownNodeRejected = true; }
+check('OR rejects route with unknown node', $orUnknownNodeRejected);
+
+$orDuplicateRejected = false;
+try { $orSolver->solveTransportation(['P' => 2], ['D' => 2], [['from' => 'P', 'to' => 'D', 'unit_cost' => 1], ['from' => 'P', 'to' => 'D', 'unit_cost' => 2]]); } catch (\InvalidArgumentException) { $orDuplicateRejected = true; }
+check('OR rejects duplicate routes rather than silently merging them', $orDuplicateRejected);
+
+$orInvalidCapacityRejected = false;
+try { $orSolver->solveTransportation(['P' => -1], ['D' => 1], []); } catch (\InvalidArgumentException) { $orInvalidCapacityRejected = true; }
+check('OR rejects negative supply capacity', $orInvalidCapacityRejected);
+
+$orQueue = $orSolver->mm1Queue(2.0, 3.0);
+check('OR M/M/1 stable queue computes metrics and Little law checks', $orQueue['status'] === 'STABLE_WITHIN_MM1_ASSUMPTIONS' && abs($orQueue['L'] - 2.0) < 1.0e-10 && abs($orQueue['W'] - 1.0) < 1.0e-10 && $orQueue['little_law_check']['L_equals_lambda_W'] && $orQueue['little_law_check']['Lq_equals_lambda_Wq'], json_encode($orQueue));
+
+$orUnstableQueue = $orSolver->mm1Queue(3.0, 3.0);
+check('OR M/M/1 marks rho >= 1 unstable and returns no stationary means', $orUnstableQueue['status'] === 'UNSTABLE' && $orUnstableQueue['L'] === null && $orUnstableQueue['W'] === null, json_encode($orUnstableQueue));
+
+$orZeroQueue = $orSolver->mm1Queue(0.0, 3.0);
+check('OR M/M/1 zero arrival rate yields zero system population', $orZeroQueue['status'] === 'STABLE_WITHIN_MM1_ASSUMPTIONS' && $orZeroQueue['L'] === 0.0 && $orZeroQueue['Lq'] === 0.0, json_encode($orZeroQueue));
+
+$orInvalidQueueRejected = false;
+try { $orSolver->mm1Queue(-1.0, 3.0); } catch (\InvalidArgumentException) { $orInvalidQueueRejected = true; }
+check('OR M/M/1 rejects negative arrival rate', $orInvalidQueueRejected);
+
+$orEoq = $orSolver->economicOrderQuantity(1200.0, 50.0, 2.0);
+check('OR EOQ computes square-root optimum and equal relevant annual costs', abs($orEoq['economic_order_quantity'] - sqrt(60000.0)) < 1.0e-10 && abs($orEoq['annual_ordering_cost'] - $orEoq['annual_holding_cost']) < 1.0e-10, json_encode($orEoq));
+
+$orInvalidEoqRejected = false;
+try { $orSolver->economicOrderQuantity(1200.0, 0.0, 2.0); } catch (\InvalidArgumentException) { $orInvalidEoqRejected = true; }
+check('OR EOQ rejects zero ordering cost', $orInvalidEoqRejected);
+
+$orHandler = new \IThink\AgiPhp\OperationsResearchHandler();
+$orHandlerResult = $orHandler->execute(new ProcessorInvocation(
+    'or-handler-1', 'operations_research', 1, 'explicit structured civil allocation request',
+    ['operations_research' => [
+        'operation' => 'transportation',
+        'supply' => ['P' => 2], 'demand' => ['D' => 2],
+        'routes' => [['from' => 'P', 'to' => 'D', 'unit_cost' => 3]],
+    ]],
+));
+check('OR handler returns structured solver result', $orHandlerResult->output['result']['total_cost'] === 6 && $orHandlerResult->output['decision_status'] === 'NOT_A_DECISION' && $orHandlerResult->output['real_world_action'] === 'NOT_AUTHORIZED', json_encode($orHandlerResult->toArray()));
+
+$orEngine = new Engine();
+$orCard = $orEngine->runTick([
+    'goalRecord' => new GoalRecord(question: 'Распределить ограниченный запас между гражданскими пунктами обслуживания'),
+    'operationsResearch' => [
+        'operation' => 'transportation',
+        'supply' => ['Plant-A' => 4, 'Plant-B' => 6],
+        'demand' => ['Clinic-X' => 4, 'Clinic-Y' => 6],
+        'routes' => [
+            ['from' => 'Plant-A', 'to' => 'Clinic-X', 'unit_cost' => 2],
+            ['from' => 'Plant-A', 'to' => 'Clinic-Y', 'unit_cost' => 5],
+            ['from' => 'Plant-B', 'to' => 'Clinic-X', 'unit_cost' => 4],
+            ['from' => 'Plant-B', 'to' => 'Clinic-Y', 'unit_cost' => 1],
+        ],
+    ],
+]);
+check('Engine routes explicit structured OR request to OperationsResearch', $orCard->processor === 'operations_research', $orCard->processor);
+check('Engine executes OperationsResearch handler through dispatcher', ($orCard->processorExecution['status'] ?? '') === 'COMPLETED', json_encode($orCard->processorExecution));
+check('Engine returns computed transport optimum without accepting it as a decision', ($orCard->processorExecution['result']['output']['result']['total_cost'] ?? null) === 14 && ($orCard->processorExecution['result']['output']['decision_status'] ?? '') === 'NOT_A_DECISION' && ($orCard->processorExecution['integration_status'] ?? '') === 'NOT_ATTEMPTED', json_encode($orCard->processorExecution));
 
 echo "\n[Interpret handler]\n";
 $interpretHandler = new InterpretHandler();
