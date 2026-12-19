@@ -43,6 +43,10 @@ final class DocumentMemoryImporter
             if (!is_string($relativeRoot) || trim($relativeRoot) === '' || str_starts_with($relativeRoot, '/')) {
                 throw new RuntimeException('Import roots must be non-empty relative paths');
             }
+            $normalizedRoot = str_replace('\\\\', '/', $relativeRoot);
+            if (in_array('..', explode('/', $normalizedRoot), true)) {
+                throw new RuntimeException('Parent-directory traversal is not allowed in import roots: ' . $relativeRoot);
+            }
             $absoluteRoot = realpath($root . DIRECTORY_SEPARATOR . $relativeRoot);
             if ($absoluteRoot === false || !is_dir($absoluteRoot) || !str_starts_with($absoluteRoot, $root . DIRECTORY_SEPARATOR)) {
                 throw new RuntimeException('Import root is missing or outside repository: ' . $relativeRoot);
