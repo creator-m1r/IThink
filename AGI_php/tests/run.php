@@ -494,6 +494,30 @@ $orInvalidEoqRejected = false;
 try { $orSolver->economicOrderQuantity(1200.0, 0.0, 2.0); } catch (\InvalidArgumentException) { $orInvalidEoqRejected = true; }
 check('OR EOQ rejects zero ordering cost', $orInvalidEoqRejected);
 
+$orCpm = $orSolver->criticalPathMethod([
+    'A' => ['duration' => 3],
+    'B' => ['duration' => 2, 'predecessors' => ['A']],
+    'C' => ['duration' => 4, 'predecessors' => ['A']],
+    'D' => ['duration' => 2, 'predecessors' => ['B', 'C']],
+]);
+check('OR CPM project duration is longest dependency chain', $orCpm['status'] === 'SCHEDULED' && $orCpm['project_duration'] === 9, json_encode($orCpm));
+check('OR CPM returns canonical critical path', $orCpm['critical_path'] === ['A', 'C', 'D'], json_encode($orCpm['critical_path']));
+check('OR CPM computes early/late dates and float', $orCpm['schedule']['B']['earliest_start'] === 3 && $orCpm['schedule']['B']['latest_start'] === 5 && $orCpm['schedule']['B']['total_float'] === 2);
+$orCpmCycle = $orSolver->criticalPathMethod(['A' => ['duration' => 1, 'predecessors' => ['B']], 'B' => ['duration' => 1, 'predecessors' => ['A']]]);
+check('OR CPM detects cycles without returning a schedule', $orCpmCycle['status'] === 'PRECEDENCE_CYCLE' && $orCpmCycle['schedule'] === [] && $orCpmCycle['project_duration'] === null);
+$orCpmZero = $orSolver->criticalPathMethod(['Start' => ['duration' => 0], 'Work' => ['duration' => 5, 'predecessors' => ['Start']], 'End' => ['duration' => 0, 'predecessors' => ['Work']]]);
+check('OR CPM supports zero-duration milestones', $orCpmZero['project_duration'] === 5 && $orCpmZero['critical_path'] === ['Start', 'Work', 'End']);
+$orCpmTie = $orSolver->criticalPathMethod(['A' => ['duration' => 3], 'B' => ['duration' => 3], 'Finish' => ['duration' => 2, 'predecessors' => ['A', 'B']]]);
+check('OR CPM preserves multiple critical tasks', count($orCpmTie['critical_task_ids']) === 3 && count($orCpmTie['critical_path']) === 2);
+$orCpmBadPred = false;
+try { $orSolver->criticalPathMethod(['A' => ['duration' => 1, 'predecessors' => ['MISSING']]]); } catch (\InvalidArgumentException) { $orCpmBadPred = true; }
+check('OR CPM rejects unknown predecessors', $orCpmBadPred);
+$orCpmBadDuration = false;
+try { $orSolver->criticalPathMethod(['A' => ['duration' => -1]]); } catch (\InvalidArgumentException) { $orCpmBadDuration = true; }
+check('OR CPM rejects negative durations', $orCpmBadDuration);
+$orCpmHandler = (new \IThink\AgiPhp\OperationsResearchHandler())->execute(new ProcessorInvocation('or-cpm-handler', 'operations_research', 1, 'explicit CPM request', ['operations_research' => ['operation' => 'critical_path', 'tasks' => ['A' => ['duration' => 2]]]]));
+check('OR handler exposes CPM for explicit request only', ($orCpmHandler->output['result']['project_duration'] ?? null) === 2 && ($orCpmHandler->output['decision_status'] ?? '') === 'NOT_A_DECISION');
+
 $orHandler = new \IThink\AgiPhp\OperationsResearchHandler();
 $orHandlerResult = $orHandler->execute(new ProcessorInvocation(
     'or-handler-1', 'operations_research', 1, 'explicit structured civil allocation request',
