@@ -504,26 +504,40 @@ final class OperationsResearch
 
                 foreach ($demands[$taskId] as $resourceId => $required) {
                     if ($required === 0) continue;
-                    $used = 0;
-                    $overlappingEnds = [];
+                    $events = [$candidate, $finish];
                     foreach ($schedule as $scheduled) {
-                        if ($scheduled['start'] < $finish && $candidate < $scheduled['finish']) {
-                            $scheduledDemand = $scheduled['resources'][$resourceId] ?? 0;
-                            if ($scheduledDemand > 0) {
-                                $used += $scheduledDemand;
-                                $overlappingEnds[] = $scheduled['finish'];
-                            }
+                        if ($scheduled['resources'][$resourceId] > 0
+                            && $scheduled['start'] < $finish && $candidate < $scheduled['finish']) {
+                            $events[] = max($candidate, $scheduled['start']);
+                            $events[] = min($finish, $scheduled['finish']);
                         }
                     }
-                    if ($used + $required > $capacities[$resourceId]) {
-                        $fits = false;
-                        // Advance to the earliest release among ALL overlapping
-                        // users of this constrained resource. Choosing only the
-                        // last task that crosses capacity can skip a valid earlier
-                        // start when another overlapping task finishes first.
-                        foreach ($overlappingEnds as $end) {
-                            if ($end > $candidate && ($nextCandidate === null || $end < $nextCandidate)) {
-                                $nextCandidate = $end;
+                    $events = array_values(array_unique($events));
+                    sort($events, SORT_NUMERIC);
+                    for ($eventIndex = 0; $eventIndex < count($events) - 1; $eventIndex++) {
+                        $segmentStart = $events[$eventIndex];
+                        if ($segmentStart >= $finish) continue;
+                        $used = 0;
+                        $activeEnds = [];
+                        foreach ($schedule as $scheduled) {
+                            if ($scheduled['start'] <= $segmentStart && $segmentStart < $scheduled['finish']) {
+                                $scheduledDemand = $scheduled['resources'][$resourceId] ?? 0;
+                                if ($scheduledDemand > 0) {
+                                    $used += $scheduledDemand;
+                                    $activeEnds[] = $scheduled['finish'];
+                                }
+                            }
+                        }
+                        if ($used + $required > $capacities[$resourceId]) {
+                            $fits = false;
+                            // Advance to the earliest release at an actual
+                            // overloaded segment. Summing all tasks that overlap
+                            // different parts of the candidate interval would
+                            // incorrectly treat sequential users as simultaneous.
+                            foreach ($activeEnds as $end) {
+                                if ($end > $candidate && ($nextCandidate === null || $end < $nextCandidate)) {
+                                    $nextCandidate = $end;
+                                }
                             }
                         }
                     }
