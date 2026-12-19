@@ -557,6 +557,197 @@ final class MemoryRepository
         return $rows;
     }
 
+
+    /**
+     * Persist a structured algorithm/skill candidate from reviewed, exact source spans.
+     * This operation never promotes the candidate into memory_algorithms or memory_skills.
+     */
+    public function storeStructuredCandidate(array $candidate): array
+    {
+        foreach (['candidate_id','document_id','document_version','profile_key','profile_version','parser_key','parser_version','source_content_sha256','fields'] as $field) {
+            if (!array_key_exists($field, $candidate)) {
+                throw new InvalidArgumentException('Missing structured candidate field: ' . $field);
+            }
+        }
+        if (!is_array($candidate['fields']) || $candidate['fields'] === []) {
+            throw new InvalidArgumentException('Structured candidate must contain at least one reviewed field');
+        }
+        if (($candidate['candidate_status'] ?? 'CANDIDATE') !== 'CANDIDATE') {
+            throw new InvalidArgumentException('Structured candidates must remain CANDIDATE');
+        }
+
+        $document = $this->getDocument((string) $candidate['document_id'], (int) $candidate['document_version']);
+        if ($document === null || !hash_equals((string) $document['content_sha256'], (string) $candidate['source_content_sha256'])) {
+            throw new InvalidArgumentException('Structured candidate source version/hash mismatch');
+        }
+        $profile = $this->pdo->prepare('SELECT 1 FROM memory_structuring_profiles WHERE profile_key=:key AND profile_version=:version');
+        $profile->execute([':key' => $candidate['profile_key'], ':version' => $candidate['profile_version']]);
+        if (!$profile->fetchColumn()) {
+            throw new InvalidArgumentException('Unknown structured candidate profile');
+        }
+
+        $fieldRows = [];
+        foreach ($candidate['fields'] as $field) {
+            foreach (['field_key','occurrence_index','extraction_id','value_kind','value_text','value_sha256'] as $required) {
+                if (!array_key_exists($required, $field)) {
+                    throw new InvalidArgumentException('Missing structured candidate field value: ' . $required);
+                }
+            }
+            $definition = $this->pdo->prepare(
+                'SELECT value_kind FROM memory_structuring_field_definitions
+                 WHERE profile_key=:profile AND profile_version=:version AND field_key=:field'
+            );
+            $definition->execute([
+                ':profile' => $candidate['profile_key'],
+                ':version' => $candidate['profile_version'],
+                ':field' => $field['field_key'],
+            ]);
+            $valueKind = $definition->fetchColumn();
+            if ($valueKind === false || $valueKind !== $field['value_kind']) {
+                throw new InvalidArgumentException('Structured field is not defined by the selected profile');
+            }
+            $extractionQuery = $this->pdo->prepare(
+                'SELECT * FROM memory_document_extractions
+                 WHERE extraction_id=:id AND document_id=:document AND document_version=:version'
+            );
+            $extractionQuery->execute([
+                ':id' => $field['extraction_id'],
+                ':document' => $candidate['document_id'],
+                ':version' => (int) $candidate['document_version'],
+            ]);
+            $extraction = $extractionQuery->fetch();
+            if (!$extraction || !hash_equals((string) $candidate['source_content_sha256'], (string) $extraction['source_content_sha256'])) {
+                throw new InvalidArgumentException('Structured field extraction provenance mismatch');
+            }
+            $reviewQuery = $this->pdo->prepare(
+                'SELECT decision FROM memory_document_extraction_reviews
+                 WHERE extraction_id=:id ORDER BY rowid DESC LIMIT 1'
+            );
+            $reviewQuery->execute([':id' => $field['extraction_id']]);
+            if ($reviewQuery->fetchColumn() !== 'ACCEPTED_FOR_STRUCTURING') {
+                throw new InvalidArgumentException('Structured fields require latest human review acceptance');
+            }
+            $sourceText = (string) preg_replace(
+                '/\A[ \t]{0,3}#{1,6}[ \t]+[^\r\n]*(?:\r\n|\n|\r)?/u',
+                '',
+                (string) $extraction['extracted_text'],
+                1
+            );
+            if ($sourceText !== (string) $field['value_text']
+                || !hash_equals(hash('sha256', $sourceText), (string) $field['value_sha256'])) {
+                throw new InvalidArgumentException('Structured field value differs from reviewed source extraction');
+            }
+            $fieldRows[] = $field + [
+                'heading_path' => json_decode((string) $extraction['heading_path_json'], true, 512, JSON_THROW_ON_ERROR),
+            ];
+        }
+
+        $now = gmdate('Y-m-d\TH:i:s\Z');
+        $completeness = self::encodeCanonical($candidate['completeness'] ?? []);
+        $this->begin();
+        try {
+            $insert = $this->pdo->prepare(
+                'INSERT OR IGNORE INTO memory_structured_candidates
+                 (candidate_id,document_id,document_version,profile_key,profile_version,parser_key,parser_version,source_content_sha256,candidate_status,completeness_json,created_at)
+                 VALUES (:id,:document,:version,:profile,:profile_version,:parser,:parser_version,:source_hash,:status,:completeness,:created)'
+            );
+            $insert->execute([
+                ':id' => $candidate['candidate_id'], ':document' => $candidate['document_id'],
+                ':version' => (int) $candidate['document_version'], ':profile' => $candidate['profile_key'],
+                ':profile_version' => $candidate['profile_version'], ':parser' => $candidate['parser_key'],
+                ':parser_version' => $candidate['parser_version'], ':source_hash' => $candidate['source_content_sha256'],
+                ':status' => 'CANDIDATE', ':completeness' => $completeness, ':created' => $now,
+            ]);
+            $existingCandidate = $this->pdo->prepare(
+                'SELECT candidate_id,source_content_sha256,completeness_json FROM memory_structured_candidates
+                 WHERE document_id=:document AND document_version=:version AND profile_key=:profile AND profile_version=:profile_version'
+            );
+            $existingCandidate->execute([
+                ':document' => $candidate['document_id'], ':version' => (int) $candidate['document_version'],
+                ':profile' => $candidate['profile_key'], ':profile_version' => $candidate['profile_version'],
+            ]);
+            $storedCandidate = $existingCandidate->fetch();
+            if (!$storedCandidate
+                || $storedCandidate['candidate_id'] !== $candidate['candidate_id']
+                || !hash_equals((string) $storedCandidate['source_content_sha256'], (string) $candidate['source_content_sha256'])
+                || !hash_equals((string) $storedCandidate['completeness_json'], $completeness)) {
+                throw new RuntimeException('Structured candidate identity collision or inconsistent duplicate');
+            }
+
+            foreach ($fieldRows as $field) {
+                $fieldId = 'scf-' . substr(hash('sha256', implode("\0", [
+                    $candidate['candidate_id'], $field['field_key'], (string) $field['occurrence_index'], $field['extraction_id'],
+                ])), 0, 40);
+                $fieldInsert = $this->pdo->prepare(
+                    'INSERT OR IGNORE INTO memory_structured_candidate_fields
+                     (candidate_field_id,candidate_id,field_key,occurrence_index,extraction_id,heading_path_json,value_kind,value_text,value_sha256,created_at)
+                     VALUES (:id,:candidate,:field,:occurrence,:extraction,:heading_path,:kind,:text,:hash,:created)'
+                );
+                $fieldInsert->execute([
+                    ':id' => $fieldId, ':candidate' => $candidate['candidate_id'],
+                    ':field' => $field['field_key'], ':occurrence' => (int) $field['occurrence_index'],
+                    ':extraction' => $field['extraction_id'],
+                    ':heading_path' => self::encodeCanonical($field['heading_path'] ?? []),
+                    ':kind' => $field['value_kind'], ':text' => $field['value_text'],
+                    ':hash' => $field['value_sha256'], ':created' => $now,
+                ]);
+                $verify = $this->pdo->prepare(
+                    'SELECT value_sha256 FROM memory_structured_candidate_fields
+                     WHERE candidate_id=:candidate AND field_key=:field AND occurrence_index=:occurrence'
+                );
+                $verify->execute([
+                    ':candidate' => $candidate['candidate_id'], ':field' => $field['field_key'],
+                    ':occurrence' => (int) $field['occurrence_index'],
+                ]);
+                $storedHash = $verify->fetchColumn();
+                if (!is_string($storedHash) || !hash_equals($storedHash, (string) $field['value_sha256'])) {
+                    throw new RuntimeException('Structured candidate field collision or inconsistent duplicate');
+                }
+            }
+            if ($insert->rowCount() > 0) {
+                $this->event('MEMORY_STRUCTURED_CANDIDATE_CREATED', 'memory_structured_candidate', (string) $candidate['candidate_id'], $now, 'algorithm-passport-structurer', 'reviewed_source_spans_structured', [
+                    'document_id' => $candidate['document_id'],
+                    'document_version' => (int) $candidate['document_version'],
+                    'profile_key' => $candidate['profile_key'],
+                    'profile_version' => $candidate['profile_version'],
+                    'field_count' => count($fieldRows),
+                    'candidate_status' => 'CANDIDATE',
+                ]);
+            }
+            $this->pdo->commit();
+            return ['status' => $insert->rowCount() > 0 ? 'STRUCTURED_CANDIDATE_CREATED' : 'UNCHANGED', 'candidate_id' => $candidate['candidate_id']];
+        } catch (\Throwable $error) {
+            if ($this->pdo->inTransaction()) {
+                $this->pdo->rollBack();
+            }
+            throw $error;
+        }
+    }
+
+    /** Read one immutable structured candidate with its ordered fields. */
+    public function getStructuredCandidate(string $candidateId): ?array
+    {
+        $query = $this->pdo->prepare('SELECT * FROM memory_structured_candidates WHERE candidate_id=:id');
+        $query->execute([':id' => $candidateId]);
+        $candidate = $query->fetch();
+        if (!$candidate) {
+            return null;
+        }
+        $candidate['completeness'] = json_decode($candidate['completeness_json'], true, 512, JSON_THROW_ON_ERROR);
+        unset($candidate['completeness_json']);
+        $fields = $this->pdo->prepare(
+            'SELECT * FROM memory_structured_candidate_fields
+             WHERE candidate_id=:id ORDER BY field_key,occurrence_index'
+        );
+        $fields->execute([':id' => $candidateId]);
+        $candidate['fields'] = $fields->fetchAll();
+        foreach ($candidate['fields'] as &$field) {
+            $field['heading_path'] = json_decode($field['heading_path_json'], true, 512, JSON_THROW_ON_ERROR);
+            unset($field['heading_path_json']);
+        }
+        return $candidate;
+    }
+
     /** Persist an append-only summary of one repository ingestion run. */
     public function recordDocumentIngestionRun(array $run): void
     {
