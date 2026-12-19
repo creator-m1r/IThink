@@ -12,7 +12,7 @@
 
 ## Текущее состояние реализации
 
-Добавлен `AGI_php/src/HistoricalKnowledgeRepository.php` с SQLite/PDO backend, транзакционным append, проверкой объединённого активного графа и append-only delta, версиями записей и отношений, историческими snapshot, SHA-256, зависимостями и review tasks. В `AGI_php/tests/run.php` добавлен условный SQLite-блок из 12 проверок; если `pdo_sqlite` отсутствует, блок явно печатает SKIPPED. Код не исполнялся в рамках текущей работы. Поэтому наличие проверок не переводит соответствующие EXP-сценарии в PASS.
+Добавлен `AGI_php/src/HistoricalKnowledgeRepository.php` с SQLite/PDO backend, транзакционным append, проверкой объединённого активного графа и append-only delta, версиями записей и отношений, историческими snapshot, SHA-256, зависимостями и review tasks. В `AGI_php/tests/run.php` добавлен условный SQLite-блок из 13 проверок; если `pdo_sqlite` отсутствует, блок явно печатает SKIPPED. Код не исполнялся в рамках текущей работы. Поэтому наличие проверок не переводит соответствующие EXP-сценарии в PASS.
 
 ## Условия испытаний
 
