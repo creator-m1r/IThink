@@ -2404,7 +2404,7 @@ if (!in_array('sqlite', PDO::getAvailableDrivers(), true)) {
     }
     $passportStructurer = new \IThink\AgiPhp\Memory\AlgorithmPassportStructurer($memoryPdo, $memoryRepository);
     $passportResult = $passportStructurer->structureDocument('doc-memory-passport-test-001', 1);
-    check('SQL-driven passport structurer maps Russian heading aliases from registry data', $passportResult['status'] === 'STRUCTURED_CANDIDATE_CREATED' && $passportResult['field_count'] === 4);
+    check('SQL-driven passport structurer maps Russian heading aliases from registry data', $passportResult['status'] === 'STRUCTURED_CANDIDATE_CREATED' && $passportResult['field_count'] === 4 && $passportResult['candidate_revision'] === 1);
     check('Algorithm passport candidate remains provisional and non-executable', $passportResult['candidate_status'] === 'CANDIDATE' && $passportResult['scientific_verification'] === 'NOT_PERFORMED' && $passportResult['execution_authorized'] === false);
     $passportCandidate = $memoryRepository->getStructuredCandidate($passportResult['candidate_id']);
     check('Structured candidate retains exact extraction provenance for every field', count($passportCandidate['fields']) === 4 && count(array_unique(array_column($passportCandidate['fields'], 'extraction_id'))) === 4);
@@ -2418,7 +2418,7 @@ if (!in_array('sqlite', PDO::getAvailableDrivers(), true)) {
         'Later review supersedes acceptance for future structuring.'
     );
     $passportAfterReview = $passportStructurer->structureDocument('doc-memory-passport-test-001', 1);
-    check('New review decision creates a new immutable candidate revision instead of overwriting history', $passportAfterReview['status'] === 'STRUCTURED_CANDIDATE_CREATED' && $passportAfterReview['candidate_id'] !== $passportResult['candidate_id']);
+    check('New review decision creates a new immutable candidate revision instead of overwriting history', $passportAfterReview['status'] === 'STRUCTURED_CANDIDATE_CREATED' && $passportAfterReview['candidate_id'] !== $passportResult['candidate_id'] && $passportAfterReview['candidate_revision'] === 2);
 
 
     unlink($documentFixtureRoot . '/docs/architecture/AL-AR04-124.md');
