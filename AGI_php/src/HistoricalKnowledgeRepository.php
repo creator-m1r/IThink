@@ -114,6 +114,11 @@ final class HistoricalKnowledgeRepository
             $this->pdo->exec($sql);
         }
 
+        $foreignKeysEnabled = (int) $this->pdo->query('PRAGMA foreign_keys')->fetchColumn();
+        if ($foreignKeysEnabled !== 1) {
+            throw new RuntimeException('SQLite foreign key enforcement could not be enabled');
+        }
+
         foreach (['hk_events', 'hk_records', 'hk_relations', 'hk_review_tasks'] as $table) {
             $this->pdo->exec(
                 'CREATE TRIGGER IF NOT EXISTS ' . $table . '_no_update
@@ -585,10 +590,28 @@ final class HistoricalKnowledgeRepository
             }
         }
 
+        foreach ($this->pdo->query('PRAGMA foreign_key_check')->fetchAll() as $foreignKeyError) {
+            $errors[] = 'foreign_key_violation:' . ($foreignKeyError['table'] ?? 'unknown') . ':' . ($foreignKeyError['rowid'] ?? 'unknown');
+        }
+
+        $latest = $this->latestSnapshot();
+        $lineageStatus = 'EMPTY';
+        $lineageWarnings = [];
+        if ($latest['status'] !== 'EMPTY') {
+            $lineage = HistoricalKnowledgeLineageValidator::validateGraph($latest['records'], $latest['relations']);
+            $lineageStatus = $lineage['status'];
+            $lineageWarnings = $lineage['warnings'];
+            foreach ($lineage['errors'] as $lineageError) {
+                $errors[] = 'latest_graph:' . $lineageError;
+            }
+        }
+
         return [
             'status' => $errors === [] ? 'INTEGRITY_OK' : 'INTEGRITY_ERRORS',
             'records_checked' => $checkedRecords,
             'relations_checked' => $checkedRelations,
+            'lineage_status' => $lineageStatus,
+            'lineage_warnings' => $lineageWarnings,
             'errors' => $errors,
             'may_be_deployed' => false,
         ];
