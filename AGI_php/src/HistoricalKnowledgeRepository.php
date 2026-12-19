@@ -650,6 +650,11 @@ final class HistoricalKnowledgeRepository
             $errors[] = 'foreign_key_violation:' . ($foreignKeyError['table'] ?? 'unknown') . ':' . ($foreignKeyError['rowid'] ?? 'unknown');
         }
 
+        $eventChain = $this->verifyEventChain();
+        foreach ($eventChain['errors'] as $chainError) {
+            $errors[] = $chainError;
+        }
+
         $latest = $this->latestSnapshot();
         $lineageStatus = 'EMPTY';
         $lineageWarnings = [];
@@ -666,10 +671,117 @@ final class HistoricalKnowledgeRepository
             'status' => $errors === [] ? 'INTEGRITY_OK' : 'INTEGRITY_ERRORS',
             'records_checked' => $checkedRecords,
             'relations_checked' => $checkedRelations,
+            'events_checked' => $eventChain['events_checked'],
+            'chain_head_hash' => $eventChain['chain_head_hash'],
             'lineage_status' => $lineageStatus,
             'lineage_warnings' => $lineageWarnings,
             'errors' => $errors,
             'may_be_deployed' => false,
+        ];
+    }
+
+    /**
+     * Recompute every event payload and chained hash from persisted rows.
+     * This detects accidental or unauthorized edits when the attacker has
+     * not also replaced the complete chain and its external trust anchor.
+     *
+     * @return array{errors:array<int,string>,events_checked:int,chain_head_hash:string}
+     */
+    private function verifyEventChain(): array
+    {
+        $errors = [];
+        $eventsChecked = 0;
+        $previousHash = self::genesisEventHash();
+        $events = $this->pdo->query(
+            'SELECT e.*, c.chain_format, c.previous_event_hash, c.payload_hash, c.event_hash
+             FROM hk_events e
+             LEFT JOIN hk_event_chain c ON c.event_sequence = e.sequence
+             ORDER BY e.sequence'
+        )->fetchAll();
+        $chainCount = (int) $this->pdo->query('SELECT COUNT(*) FROM hk_event_chain')->fetchColumn();
+        if ($chainCount !== count($events)) {
+            $errors[] = 'event_chain_count_mismatch:events=' . count($events) . ':chain=' . $chainCount;
+        }
+
+        $migration = $this->pdo->query(
+            "SELECT event_count,chain_head_hash FROM hk_repository_migrations WHERE migration_id = 'event_chain_v1'"
+        )->fetch();
+        if ($migration === false) {
+            $errors[] = 'event_chain_migration_marker_missing';
+        } elseif ((int) $migration['event_count'] > count($events)) {
+            $errors[] = 'event_chain_migration_event_count_exceeds_ledger';
+        }
+
+        foreach ($events as $event) {
+            $sequence = (int) $event['sequence'];
+            if (!is_string($event['event_hash'])) {
+                $errors[] = 'event_chain_entry_missing:' . $sequence;
+                $previousHash = 'MISSING_EVENT_CHAIN_ENTRY:' . $sequence;
+                continue;
+            }
+
+            try {
+                $payload = $this->eventPayload($sequence);
+                $payloadHash = hash('sha256', self::encodeCanonical($payload));
+                if (!hash_equals((string) $event['payload_hash'], $payloadHash)) {
+                    $errors[] = 'event_payload_hash_mismatch:' . $sequence;
+                }
+                if (count($payload['records']) !== (int) $event['record_count']) {
+                    $errors[] = 'event_record_count_mismatch:' . $sequence;
+                }
+                if (count($payload['relations']) !== (int) $event['relation_count']) {
+                    $errors[] = 'event_relation_count_mismatch:' . $sequence;
+                }
+                if (!hash_equals((string) $event['previous_event_hash'], $previousHash)) {
+                    $errors[] = 'event_chain_previous_hash_mismatch:' . $sequence;
+                }
+                if ($event['chain_format'] !== 'sha256-chain-v1') {
+                    $errors[] = 'event_chain_format_unknown:' . $sequence;
+                }
+
+                $envelope = $this->eventHashEnvelope(
+                    $sequence,
+                    (string) $event['event_id'],
+                    (string) $event['event_type'],
+                    (string) $event['created_at'],
+                    (string) $event['created_by'],
+                    (string) $event['reason'],
+                    (int) $event['record_count'],
+                    (int) $event['relation_count'],
+                    (string) $event['graph_hash'],
+                    (string) $event['validator_status'],
+                    (string) $event['warnings_json'],
+                    $payloadHash,
+                    $previousHash,
+                    (string) $event['chain_format']
+                );
+                $expectedEventHash = hash('sha256', self::encodeCanonical($envelope));
+                if (!hash_equals((string) $event['event_hash'], $expectedEventHash)) {
+                    $errors[] = 'event_hash_mismatch:' . $sequence;
+                }
+                $previousHash = $expectedEventHash;
+                $eventsChecked++;
+            } catch (\\Throwable $error) {
+                $errors[] = 'event_chain_integrity_error:' . $sequence . ':' . $error->getMessage();
+                $previousHash = 'INVALID_EVENT_CHAIN_ENTRY:' . $sequence;
+            }
+        }
+
+        if ($migration !== false) {
+            $baselineCount = (int) $migration['event_count'];
+            $expectedBaselineHash = self::genesisEventHash();
+            if ($baselineCount > 0 && isset($events[$baselineCount - 1]['event_hash'])) {
+                $expectedBaselineHash = (string) $events[$baselineCount - 1]['event_hash'];
+            }
+            if (!hash_equals((string) $migration['chain_head_hash'], $expectedBaselineHash)) {
+                $errors[] = 'event_chain_migration_anchor_mismatch';
+            }
+        }
+
+        return [
+            'errors' => $errors,
+            'events_checked' => $eventsChecked,
+            'chain_head_hash' => $previousHash,
         ];
     }
 
