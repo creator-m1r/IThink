@@ -27,7 +27,7 @@ including algorithms that are specified in the repository but **not yet** implem
 
 Phase 7 dispatches the selected primary ProcessorId through an explicit ProcessorRegistry. The default registry includes the built-in `InterpretHandler` and the explicitly requested, bounded civilian `OperationsResearchHandler`; all other ProcessorId values remain unregistered. An explicitly supplied empty registry still returns `NOT_REGISTERED`. A registered handler can return `COMPLETED`; exceptions are recorded as `FAILED`. The TickCard stores `processor_execution`.
 
-The Interpret handler preserves the complete source lemma, consumes supplied annotations, marks limited lexical candidates and reports missing semantic work as `PARTIAL`; it does not generate semantic structure from arbitrary free text or verify claims. The OperationsResearch handler accepts only an explicit structured civilian model and currently supports min-cost transportation, M/M/1 queue metrics and classical EOQ. It does not accept a human decision, write memory or authorize real-world action. Handler completion does **not** mean its output was independently verified or integrated: `integration_status` remains `NOT_ATTEMPTED`. Deferred processors are not launched automatically. See [EXP-81](../docs/experiments/81_PROCESSOR_HANDLER_REGISTRY_AND_REAL_EXECUTION_BOUNDARY.md), [EXP-82](../docs/experiments/82_INTERPRET_HANDLER_FIRST_BUILTIN_PROCESSOR_IMPLEMENTATION.md), [AL-242](../docs/architecture/00AR-04_AL-AR04-242_CIVILIAN_OPERATIONS_RESEARCH_AND_RESOURCE_OPTIMIZATION.md) and [EXP-83](../docs/experiments/83_AL242_CIVILIAN_OPERATIONS_RESEARCH_VALIDATION_PLAN.md) for contracts and limits.
+The Interpret handler preserves the complete source lemma, consumes supplied annotations, marks limited lexical candidates and reports missing semantic work as `PARTIAL`; it does not generate semantic structure from arbitrary free text or verify claims. The OperationsResearch handler accepts only an explicit structured civilian model and currently supports min-cost transportation, M/M/1 queue metrics and classical EOQ. Engine routing honours explicit conflict and overload flags, but the current Engine still supplies overloaded=false as a placeholder; automatic overload detection is not yet integrated. It does not accept a human decision, write memory or authorize real-world action. Handler completion does **not** mean its output was independently verified or integrated: `integration_status` remains `NOT_ATTEMPTED`. Deferred processors are not launched automatically. See [EXP-81](../docs/experiments/81_PROCESSOR_HANDLER_REGISTRY_AND_REAL_EXECUTION_BOUNDARY.md), [EXP-82](../docs/experiments/82_INTERPRET_HANDLER_FIRST_BUILTIN_PROCESSOR_IMPLEMENTATION.md), [AL-242](../docs/architecture/00AR-04_AL-AR04-242_CIVILIAN_OPERATIONS_RESEARCH_AND_RESOURCE_OPTIMIZATION.md) and [EXP-83](../docs/experiments/83_AL242_CIVILIAN_OPERATIONS_RESEARCH_VALIDATION_PLAN.md) for contracts and limits.
 
 ## Core Sequence (one tick)
 
@@ -82,6 +82,10 @@ Or run without Composer: the minimal PSR-4 autoloader (`src/autoload.php`) maps 
 php bin/ithink.php tick --goal "Почему не рендерится 3D?" \
   --criterion "найдена причина и предложено исправление" \
   --lemmas '[{"id":"L-1","formulation":"OpenGL контекст не создаётся","type":"O","source":"log.txt"}]'
+
+# Run a structured civilian transportation optimization through Engine
+php bin/ithink.php tick --goal "Распределить запас между пунктами обслуживания" \\
+  --operations-research '{"operation":"transportation","supply":{"Plant-A":4},"demand":{"Clinic-X":4},"routes":[{"from":"Plant-A","to":"Clinic-X","unit_cost":3}]}'
 
 # Run demo (3-tick sequence)
 php bin/ithink.php demo
