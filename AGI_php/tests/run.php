@@ -2318,6 +2318,13 @@ if (!in_array('sqlite', PDO::getAvailableDrivers(), true)) {
     mkdir($documentFixtureRoot . '/skills/example', 0770, true);
     file_put_contents($documentFixtureRoot . '/docs/architecture/AL-AR04-124.md', "# AL-AR04-124 — Import fixture\n\nDistinctive fixture phrase for SQL document ingestion.\n");
     file_put_contents($documentFixtureRoot . '/skills/example/SKILL.md', "# Fixture skill\n\nA skill specification fixture.\n");
+        $documentTraversalRejected = false;
+    try {
+        (new \IThink\AgiPhp\Memory\DocumentMemoryImporter($memoryRepository))->importRepository($documentFixtureRoot, ['../']);
+    } catch (RuntimeException) {
+        $documentTraversalRejected = true;
+    }
+    check('Document importer rejects parent-directory traversal roots', $documentTraversalRejected);
     $documentImporter = new \IThink\AgiPhp\Memory\DocumentMemoryImporter($memoryRepository);
     $documentImport1 = $documentImporter->importRepository($documentFixtureRoot, ['docs', 'skills']);
     $documentImport2 = $documentImporter->importRepository($documentFixtureRoot, ['docs', 'skills']);
