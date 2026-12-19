@@ -1,0 +1,94 @@
+<?php
+declare(strict_types=1);
+
+namespace IThink\AgiPhp;
+
+/**
+ * Explicit Engine adapter for civilian quantitative operations research.
+ * It only consumes a caller-supplied structured model and returns a result
+ * candidate. It never writes shared memory, authorizes a decision or acts.
+ */
+final class OperationsResearchHandler implements ProcessorHandler
+{
+    public function execute(ProcessorInvocation $invocation): ProcessorHandlerResult
+    {
+        $request = $invocation->payload['operations_research'] ?? null;
+        if (!is_array($request)) {
+            throw new \InvalidArgumentException('operations_research must be an explicit structured array');
+        }
+        $operation = $request['operation'] ?? null;
+        if (!is_string($operation)) {
+            throw new \InvalidArgumentException('operations_research.operation is required');
+        }
+
+        $solver = new OperationsResearch();
+        $result = match ($operation) {
+            'transportation' => $solver->solveTransportation(
+                $request['supply'] ?? [],
+                $request['demand'] ?? [],
+                $request['routes'] ?? [],
+            ),
+            'mm1_queue' => $solver->mm1Queue(
+                self::number($request, 'arrival_rate'),
+                self::number($request, 'service_rate'),
+            ),
+            'economic_order_quantity' => $solver->economicOrderQuantity(
+                self::number($request, 'annual_demand'),
+                self::number($request, 'ordering_cost'),
+                self::number($request, 'annual_holding_cost_per_unit'),
+            ),
+            'critical_path' => $solver->criticalPathMethod($request['tasks'] ?? []),
+            default => throw new \InvalidArgumentException('Unsupported civilian operations-research operation: ' . $operation),
+        };
+
+        $summary = match ($operation) {
+            'transportation' => sprintf(
+                'Transportation model: %s; delivered %d/%d units; total cost %d.',
+                $result['status'],
+                $result['delivered_units'],
+                $result['required_units'],
+                $result['total_cost'],
+            ),
+            'mm1_queue' => sprintf(
+                'M/M/1 queue: %s; utilization %.6f.',
+                $result['status'],
+                $result['utilization'],
+            ),
+            'economic_order_quantity' => sprintf(
+                'Classical EOQ: %.6f units per order under stated assumptions.',
+                $result['economic_order_quantity'],
+            ),
+            'critical_path' => sprintf(
+                'Critical path: %s; project duration %s time units.',
+                $result['status'] === 'SCHEDULED' ? implode(' -> ', $result['critical_path']) : 'not available',
+                $result['project_duration'] === null ? 'unknown' : (string) $result['project_duration'],
+            ),
+        };
+
+        return new ProcessorHandlerResult(
+            summary: $summary,
+            output: [
+                'operation' => $operation,
+                'result' => $result,
+                'decision_status' => 'NOT_A_DECISION',
+                'memory_integration' => 'NOT_ATTEMPTED',
+                'real_world_action' => 'NOT_AUTHORIZED',
+            ],
+            evidenceRefs: [],
+            warnings: [
+                'A mathematical optimum is conditional on the supplied model, data, constraints and units.',
+                'Independent verification and human authorization are not performed by this handler.',
+            ],
+        );
+    }
+
+    /** @param array<string,mixed> $request */
+    private static function number(array $request, string $key): float
+    {
+        $value = $request[$key] ?? null;
+        if ((!is_int($value) && !is_float($value)) || !is_finite((float) $value)) {
+            throw new \InvalidArgumentException("{$key} must be a finite numeric value");
+        }
+        return (float) $value;
+    }
+}

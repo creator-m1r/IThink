@@ -23,6 +23,12 @@ self-admission (129). See "2026-12-16 Extension" below for the full traceability
 including algorithms that are specified in the repository but **not yet** implemented here
 (declared scope boundary — source texts are never simplified or deleted).
 
+### Processor execution boundary (EXP-81)
+
+Phase 7 dispatches the selected primary ProcessorId through an explicit ProcessorRegistry. The default registry includes the built-in `InterpretHandler` and the explicitly requested, bounded civilian `OperationsResearchHandler`; all other ProcessorId values remain unregistered. An explicitly supplied empty registry still returns `NOT_REGISTERED`. A registered handler can return `COMPLETED`; exceptions are recorded as `FAILED`. The TickCard stores `processor_execution`.
+
+The Interpret handler preserves the complete source lemma, consumes supplied annotations, marks limited lexical candidates and reports missing semantic work as `PARTIAL`; it does not generate semantic structure from arbitrary free text or verify claims. The OperationsResearch handler accepts only an explicit structured civilian model and currently supports min-cost transportation, M/M/1 queue metrics, classical EOQ and deterministic critical-path scheduling (CPM). Engine accepts an explicit upstream overloaded boolean; if absent, its internal routing state is UNKNOWN, not proof of normal load. When true, Meta is routed before OperationsResearch; because Meta has no built-in handler yet, dispatch returns NOT_REGISTERED and blocks the solver, but does not perform full load shedding. Automatic overload measurement and signal provenance are not yet integrated. It does not accept a human decision, write memory or authorize real-world action. Handler completion does **not** mean its output was independently verified or integrated: `integration_status` remains `NOT_ATTEMPTED`. Deferred processors are not launched automatically. CPM validation is tracked separately in [EXP-84](../docs/experiments/84_AL242_CPM_VALIDATION_PLAN.md); all its scenarios remain not_started until executed. See [EXP-81](../docs/experiments/81_PROCESSOR_HANDLER_REGISTRY_AND_REAL_EXECUTION_BOUNDARY.md), [EXP-82](../docs/experiments/82_INTERPRET_HANDLER_FIRST_BUILTIN_PROCESSOR_IMPLEMENTATION.md), [AL-242](../docs/architecture/00AR-04_AL-AR04-242_CIVILIAN_OPERATIONS_RESEARCH_AND_RESOURCE_OPTIMIZATION.md) and [EXP-83](../docs/experiments/83_AL242_CIVILIAN_OPERATIONS_RESEARCH_VALIDATION_PLAN.md) for contracts and limits.
+
 ## Core Sequence (one tick)
 
 The unified tick runs 13 phases per cycle (recipes 00, 01, 03, 04, 07, 09, 11, 12, 13, 14, 63, 103):
@@ -52,7 +58,7 @@ The unified tick runs 13 phases per cycle (recipes 00, 01, 03, 04, 07, 09, 11, 1
 - **GoalRecord**: seven decision fields (goal, why important, in/out scope, success criterion, hard/desirable constraints, deadline, error cost, reversibility, responsible, mission)
 - **GoalStack**: hierarchical levels Mission → Goal → Subgoal → Option, with explicit push/pop log
 - **Workspace**: active / deferred broadcast with 0..2 scoring scale (12 W2 or 16 Att3); hard cap 5; chunking
-- **ProcessorId** enum: 12 processors (input, interpret, model, alt, predict, verify, workspace, decide, memory, meta, conflict, reachability)
+- **ProcessorId** enum: 13 processors (input, interpret, model, alt, predict, verify, workspace, decide, memory, meta, conflict, reachability, operations_research)
 - **Prediction** class: mandatory fields horizon, observable, threshold, alternatives, safeTest, fixationTime, confidence, deferredReason, formulateAt, statement
 - **Router** / **RouterPolicy**: ranked processor selection with pair rules (Verify/Alt, Model/Alt), RPE functional
 - **ActionSelector**: base candidates A1 (preferred/collect_data/defer/alternative/keep_as_is/change_goal); A3 RPE; A4 explore/exploit; A5 SwitchIn
@@ -77,6 +83,10 @@ php bin/ithink.php tick --goal "Почему не рендерится 3D?" \
   --criterion "найдена причина и предложено исправление" \
   --lemmas '[{"id":"L-1","formulation":"OpenGL контекст не создаётся","type":"O","source":"log.txt"}]'
 
+# Run a structured civilian transportation optimization through Engine
+php bin/ithink.php tick --goal "Распределить запас между пунктами обслуживания" \\
+  --operations-research '{"operation":"transportation","supply":{"Plant-A":4},"demand":{"Clinic-X":4},"routes":[{"from":"Plant-A","to":"Clinic-X","unit_cost":3}]}'
+
 # Run demo (3-tick sequence)
 php bin/ithink.php demo
 
@@ -88,7 +98,7 @@ php bin/ithink.php help
 php bin/ithink.php slice
 php bin/ithink.php slice --output text
 
-# Full test suite (156 checks: core tick + AL-74…129 modules + Batch-2 slice + §6.4 failure scenarios + AL-195-A41 lineage regression fixtures)
+# Full test suite (242 check() assertions; 243 textual check( occurrences including the function definition). The suite has not yet been executed locally. The last observed 173-check GitHub Actions result predates EXP-82; CL prohibits further Actions runs without owner approval.
 php tests/run.php
 ```
 
@@ -107,6 +117,10 @@ AGI_php/
 │   ├── TickCard.php       # 23-field tick card + extension fields; enums OutcomeType/PredictionStatus/ConfidenceValue
 │   ├── PredictiveLoop.php # Prediction + PredictiveLoop P1–P7, observe+compare+error+patch+escalate
 │   ├── Router.php         # ProcessorId registry + Router R1–R5 + ActionSelector Go/NoGo/RPE/explore-exploit
+│   ├── ProcessorExecution.php # explicit ProcessorHandler contract, ProcessorRegistry allow-list and ProcessorDispatcher (NOT_REGISTERED/COMPLETED/FAILED)
+│   ├── InterpretHandler.php # first built-in Interpret stage-3 handler; conservative structured annotations and unresolved-field reporting
+│   ├── OperationsResearch.php # deterministic civilian transportation min-cost flow, M/M/1 queue, classical EOQ and critical-path method (CPM); tests include a separate exhaustive 2×2 transportation oracle over 36 deterministic models and CPM cases (not yet executed on this HEAD)
+│   ├── OperationsResearchHandler.php # explicit Engine adapter; result is not a decision, memory write or authorized action
 │   ├── ConfidenceAssessor.php # 63 Phase A–E (qualitative, no fake probability)
 │   ├── ConflictAnalyzer.php # 103 Phases A–G (MCS, source localization, explanations)
 │   ├── Contracts.php        # 74 typed operation contracts + G74-E01..E09 checker
@@ -140,7 +154,7 @@ AGI_php/
 │   ├── WorldModelSufficiency.php # AL-125 world-model sufficiency (knowledge statuses, attributes, applicability scope)
 │   ├── SpatiotemporalModel.php  # AL-126 spatiotemporal model (frame ID + units, transform direction A←B)
 │   ├── AffordanceModel.php      # AL-127 affordance modeling and validation (14 components, no self-admission)
-│   ├── Batch2Slice.php         # Batch-2 chain orchestrator AL-107..127 on one Engine tick
+│   ├── Batch2Slice.php         # Batch-2 placeholder report; hard-coded fixture values, NOT an AL-107..127 orchestrator
 │   ├── DiscrepancyDiagnosis.php # AL-130 structured discrepancy diagnosis (fault hypothesis matrix)
 │   ├── InformationReachability.php # AL-105 information reachability / observability boundary map
 │   ├── NonObservation.php    # AL-104 non-observation / justified absence audit
@@ -241,6 +255,10 @@ normative texts remain untouched in `docs/`, per `ITHINK_NO_SIMPLIFICATION = TRU
   discovery, compositional concepts, relational operator induction.
 - Recipes 16–62, 64–102, 104–105 remain L1-specified only in this PHP core except where
   already consumed (63, 103, 86-routing targets); Engine tick behaviour is unchanged.
+
+### Batch-2 fixture implementation status
+
+`Batch2Slice::run()` currently returns a hard-coded synthetic report. It does not instantiate or execute the AL-107…127 component classes, does not call `Engine::runTick()`, and does not derive its reported values from runtime evidence. The Batch-2 checks in `tests/run.php` validate the shape and selected literal values of this report; they are not integration tests of the AL-107…127 chain. The CLI command `slice2` must therefore be treated as a placeholder demonstration, not as evidence that the full Batch-2 chain is integrated or executable.
 
 ## Philosophy
 

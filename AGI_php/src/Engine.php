@@ -60,6 +60,8 @@ final class Engine
     private PredictiveLoop $predictiveLoop;
     /** @var Router */
     private Router $router;
+    /** @var ProcessorDispatcher */
+    private ProcessorDispatcher $processorDispatcher;
     /** @var ActionSelector */
     private ActionSelector $actionSelector;
     /** @var ConfidenceAssessor */
@@ -73,13 +75,18 @@ final class Engine
     /** @var array<string,mixed> last tick card result */
     private array $lastResult = [];
 
-    /** @param array{scoringVariant?:string} $opts */
+    /** @param array{scoringVariant?:string,processorRegistry?:ProcessorRegistry} $opts */
     public function __construct(array $opts = [])
     {
         $this->workspace = new Workspace($opts['scoringVariant'] ?? Workspace::SCORING_12_W2);
         $this->goalStack = new GoalStack('MIR 4D Agent Mission', new GoalRecord('вопрос'));
         $this->predictiveLoop = new PredictiveLoop();
         $this->router = new Router();
+        $processorRegistry = $opts['processorRegistry'] ?? ProcessorRegistry::withBuiltIns();
+        if (!$processorRegistry instanceof ProcessorRegistry) {
+            throw new \InvalidArgumentException('processorRegistry must be a ProcessorRegistry');
+        }
+        $this->processorDispatcher = new ProcessorDispatcher($processorRegistry);
         $this->actionSelector = new ActionSelector();
         $this->confidenceAssessor = new ConfidenceAssessor();
         $this->conflictAnalyzer = new ConflictAnalyzer();
@@ -170,7 +177,7 @@ final class Engine
         // ── Phase 4: Route ──
         // State diagnosis for Router
         $hasLemmas = $lemmas !== [];
-        $lemmasInterpreted = false; // placeholder; caller may set
+        $lemmasInterpreted = ($input['lemmasInterpreted'] ?? false) === true;
         $hasModel = $input['hasModel'] ?? false;
         $hasAlternative = $input['hasAlternative'] ?? false;
         $checkableDataExists = $input['checkableDataExists'] ?? false;
@@ -179,7 +186,7 @@ final class Engine
         $variantsReady = $input['variantsReady'] ?? false;
         $stepClosed = $input['stepClosed'] ?? false;
         $hasOpenQuestion = $input['hasOpenQuestion'] ?? false;
-        $overloaded = false; // placeholder; 09 load check separate
+        $overloaded = ($input['overloaded'] ?? false) === true; // explicit upstream signal; automatic measurement remains separate
 
         $state = [
             'hasLemmas' => $hasLemmas,
@@ -193,6 +200,8 @@ final class Engine
             'stepClosed' => $stepClosed,
             'hasOpenQuestion' => $hasOpenQuestion,
             'overloaded' => $overloaded,
+            'overloadSignalStatus' => array_key_exists('overloaded', $input) ? ($overloaded ? 'OVERLOADED' : 'NOT_OVERLOADED_DECLARED') : 'UNKNOWN',
+            'operationsResearchRequested' => isset($input['operationsResearch']) && is_array($input['operationsResearch']),
         ];
 
         $route = $this->router->selectProcessor($state);
@@ -243,24 +252,40 @@ final class Engine
         }
 
         // ── Phase 7: Process ──
-        // Profile-specific operation: the selected processor runs its logic.
-        // Here we record the processor name and a brief note; the actual
-        // processing is delegated to the processor class in a full system.
-        $processorMap = [
-            'input' => 'Extraction of lemmas from input (01)',
-            'interpret' => 'Interpretation of lemmas (03 этап 3)',
-            'model' => 'Model construction from lemmas (05 шаг 4 / 07)',
-            'alt' => 'Alternative model / counterexample (07)',
-            'predict' => 'Predictive loop with P1–P7 (11)',
-            'verify' => 'Verification of model against facts (03 этап 7)',
-            'workspace' => 'Workspace recalculation / broadcast (12)',
-            'decide' => 'Decision with goal fields (04, 97–100)',
-            'memory' => 'Episodic + structured memory ops (14)',
-            'meta' => 'Metacognitive assessment (63)',
-            'conflict' => 'Contradiction diagnosis (103)',
-        ];
-        $processorBrief = $processorMap[$tc->processor] ?? 'processor ' . $tc->processor . ' action';
-        $tc->processBrief = $processorBrief;
+        // Route selection is not execution. Only an explicitly registered
+        // handler may run; missing handlers remain NOT_REGISTERED.
+        $routeReason = $route->rankedNeeds[0]['reason'] ?? 'route reason unavailable';
+        $invocation = new ProcessorInvocation(
+            invocationId: 'tick-' . $this->tickNumber . ':' . $tc->processor,
+            processorId: $tc->processor,
+            tickNumber: $this->tickNumber,
+            routeReason: $routeReason,
+            payload: [
+                'goal' => $tc->goal,
+                'lemmas' => $lemmas,
+                'term_definitions' => $input['termDefinitions'] ?? [],
+                'operations_research' => $input['operationsResearch'] ?? null,
+                'workspace_active' => $activeIds,
+                'workspace_deferred' => $deferredIds,
+                'routing_state' => $state,
+                'prediction' => [
+                    'status' => $prediction->status,
+                    'statement' => $prediction->statement,
+                    'horizon' => $prediction->horizon,
+                    'observable' => $prediction->observable,
+                ],
+                'selected_action' => $tc->act,
+            ],
+        );
+        $tc->processorExecution = $this->processorDispatcher->dispatch($invocation);
+        $executionStatus = $tc->processorExecution['status'] ?? 'UNKNOWN';
+        if ($executionStatus === 'COMPLETED') {
+            $tc->processBrief = (string) ($tc->processorExecution['result']['summary'] ?? 'handler completed without summary');
+        } elseif ($executionStatus === 'FAILED') {
+            $tc->processBrief = 'handler failed; see processor_execution.error';
+        } else {
+            $tc->processBrief = 'handler not executed: ' . $executionStatus;
+        }
 
         // ── Phase 8: Compare & Error ──
         // Observation + comparison + error cause classification
@@ -309,11 +334,19 @@ final class Engine
         // ── Phase 10: Learn ──
         // Record episode (15 phase 9: each tick leaves an episode)
         $episodeId = 'tick-' . $this->tickNumber;
-        $learnNote = 'такт ' . $this->tickNumber . ': ' . $tc->processor . ' → ' . ($tc->act ?? 'нет действия');
+        $executionStatus = $tc->processorExecution['status'] ?? 'UNKNOWN';
+        $learnNote = 'такт ' . $this->tickNumber
+            . ': route=' . $tc->processor
+            . '; handler_execution=' . $executionStatus
+            . '; selected_action=' . ($tc->act ?? 'нет выбранного действия')
+            . '; action_execution=NOT_ASSERTED';
         $this->episodicBuffer->record([
             'context' => $activeIds,
             'processor' => $tc->processor,
-            'act' => $tc->act,
+            'processorExecutionStatus' => $executionStatus,
+            'processorExecution' => $tc->processorExecution,
+            'selectedAction' => $tc->act,
+            'actionExecutionStatus' => 'NOT_ASSERTED',
             'outcome' => $tc->outcome,
             'episodeId' => $episodeId,
             'tag' => 'tick',
@@ -326,7 +359,7 @@ final class Engine
         // verified by an external check (04 §5, 63). We add it as candidate here.
         $lessonCandidate = [
             'rule' => 'lesson from tick ' . $this->tickNumber,
-            'conditions' => 'outcome=' . ($tc->outcome ?? 'не задан') . ', error=' . ($tc->error ?? 'не задан'),
+            'conditions' => 'processor_execution=' . $executionStatus . ', action_execution=NOT_ASSERTED, outcome=' . ($tc->outcome ?? 'не задан') . ', error=' . ($tc->error ?? 'не задан'),
             'status' => 'candidate',
         ];
         $this->structuredStore->addRule($lessonCandidate);

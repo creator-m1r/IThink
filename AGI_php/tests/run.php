@@ -89,6 +89,11 @@ require_once __DIR__ . '/../src/ComponentLifecycleStatus.php';
 require_once __DIR__ . '/../src/CapabilityRecordStatus.php';
 
 use IThink\AgiPhp\Engine;
+use IThink\AgiPhp\ProcessorHandler;
+use IThink\AgiPhp\ProcessorInvocation;
+use IThink\AgiPhp\ProcessorHandlerResult;
+use IThink\AgiPhp\ProcessorRegistry;
+use IThink\AgiPhp\ProcessorDispatcher;
 use IThink\AgiPhp\GoalRecord;
 use IThink\AgiPhp\Lemma;
 use IThink\AgiPhp\LemmaType;
@@ -387,6 +392,416 @@ check('outcomeType set', $card->outcomeType !== null);
 check('episode recorded', $card->episodeId === 'tick-1', $card->episodeId);
 check('confidence with basis', $card->confidence !== null && $card->confidence->isFilled());
 check('broadcast payload', is_array($card->broadcast));
+
+check('default Engine invokes built-in Interpret handler', ($card->processorExecution['status'] ?? '') === 'COMPLETED', json_encode($card->processorExecution));
+check('built-in registry registers only audited Interpret and OperationsResearch', ProcessorRegistry::withBuiltIns()->registeredProcessorIds() === ['interpret', 'operations_research']);
+check('default Interpret handler reports partial rather than invented understanding', ($card->processorExecution['result']['output']['records'][0]['interpretation_status'] ?? '') === 'PARTIAL');
+check('default Interpret handler does not verify semantic claims', ($card->processorExecution['result']['output']['semantic_claims_verified'] ?? true) === false);
+check('default Engine process summary comes from Interpret handler', str_starts_with($card->processBrief, 'Interpret processed'));
+check('execution record never auto-integrates output', ($card->processorExecution['integration_status'] ?? '') === 'NOT_ATTEMPTED');
+
+$noHandlerEngine = new Engine(['processorRegistry' => new ProcessorRegistry()]);
+$noHandlerCard = $noHandlerEngine->runTick([
+    'goalRecord' => new GoalRecord(question: 'empty registry test'),
+    'lemmas' => [['id' => 'L-empty', 'formulation' => 'fixture lemma', 'type' => 'O']],
+]);
+check('explicit empty registry keeps Interpret NOT_REGISTERED', ($noHandlerCard->processorExecution['status'] ?? '') === 'NOT_REGISTERED');
+check('unregistered processor is not described as executed', str_starts_with($noHandlerCard->processBrief, 'handler not executed:'));
+
+check('explicit empty registry keeps OperationsResearch NOT_REGISTERED', (new ProcessorDispatcher(new ProcessorRegistry()))->dispatch(new ProcessorInvocation('or-empty', 'operations_research', 1, 'explicit test', ['operations_research' => ['operation' => 'mm1_queue']]))['status'] === 'NOT_REGISTERED');
+
+echo "\n[AL-AR04-242 Civilian Operations Research executable slice]\n";
+$orSolver = new \IThink\AgiPhp\OperationsResearch();
+$orBasic = $orSolver->solveTransportation(
+    ['Plant-A' => 4, 'Plant-B' => 6],
+    ['Clinic-X' => 4, 'Clinic-Y' => 6],
+    [
+        ['from' => 'Plant-A', 'to' => 'Clinic-X', 'unit_cost' => 2],
+        ['from' => 'Plant-A', 'to' => 'Clinic-Y', 'unit_cost' => 5],
+        ['from' => 'Plant-B', 'to' => 'Clinic-X', 'unit_cost' => 4],
+        ['from' => 'Plant-B', 'to' => 'Clinic-Y', 'unit_cost' => 1],
+    ],
+);
+check('OR transportation finds minimum cost full allocation', $orBasic['status'] === 'OPTIMAL_FOR_GIVEN_MODEL' && $orBasic['total_cost'] === 14 && $orBasic['delivered_units'] === 10, json_encode($orBasic));
+check('OR transportation verifies flow and capacities', $orBasic['verification']['flow_conservation_checked'] && $orBasic['verification']['capacity_constraints_checked'] && $orBasic['verification']['cost_recomputed_from_allocations'], json_encode($orBasic['verification']));
+
+$orReroute = $orSolver->solveTransportation(
+    ['A' => 1, 'B' => 1],
+    ['X' => 1, 'Y' => 1],
+    [
+        ['from' => 'A', 'to' => 'X', 'unit_cost' => 1],
+        ['from' => 'A', 'to' => 'Y', 'unit_cost' => 2],
+        ['from' => 'B', 'to' => 'X', 'unit_cost' => 2],
+        ['from' => 'B', 'to' => 'Y', 'unit_cost' => 100],
+    ],
+);
+check('OR residual graph reroutes an earlier assignment to reach global optimum', $orReroute['total_cost'] === 4 && $orReroute['allocations'][0]['to'] === 'Y' && $orReroute['allocations'][1]['to'] === 'X', json_encode($orReroute));
+
+// Independent exhaustive oracle for tiny 2x2 integer transportation models.
+// This verifier enumerates every feasible allocation; it does not reuse the
+// production residual-graph algorithm and therefore can detect wrong optima.
+$orOracle = static function (array $supply, array $demand, array $costs, array $caps): array {
+    $bestFlow = -1;
+    $bestCost = PHP_INT_MAX;
+    for ($ax = 0; $ax <= min($supply['A'], $demand['X'], $caps[0]); $ax++) {
+        for ($ay = 0; $ay <= min($supply['A'] - $ax, $demand['Y'], $caps[1]); $ay++) {
+            for ($bx = 0; $bx <= min($supply['B'], $demand['X'] - $ax, $caps[2]); $bx++) {
+                for ($by = 0; $by <= min($supply['B'] - $bx, $demand['Y'] - $ay, $caps[3]); $by++) {
+                    if ($ax + $bx > $demand['X'] || $ay + $by > $demand['Y']) continue;
+                    $flow = $ax + $ay + $bx + $by;
+                    $cost = $ax * $costs[0] + $ay * $costs[1] + $bx * $costs[2] + $by * $costs[3];
+                    if ($flow > $bestFlow || ($flow === $bestFlow && $cost < $bestCost)) {
+                        $bestFlow = $flow;
+                        $bestCost = $cost;
+                    }
+                }
+            }
+        }
+    }
+    return ['flow' => $bestFlow, 'cost' => $bestCost];
+};
+$orOracleCasesPassed = 0;
+for ($case = 1; $case <= 36; $case++) {
+    $supply = ['A' => 1 + ($case % 3), 'B' => 1 + (intdiv($case, 3) % 3)];
+    $demand = ['X' => 1 + (intdiv($case, 2) % 3), 'Y' => 1 + (intdiv($case, 5) % 3)];
+    $costs = [
+        1 + (($case * 3) % 9),
+        1 + (($case * 5 + 1) % 9),
+        1 + (($case * 7 + 2) % 9),
+        1 + (($case * 2 + 4) % 9),
+    ];
+    $caps = [
+        1 + (($case * 2) % 4),
+        1 + (($case * 3) % 4),
+        1 + (($case * 5) % 4),
+        1 + (($case * 7) % 4),
+    ];
+    $routes = [
+        ['from' => 'A', 'to' => 'X', 'unit_cost' => $costs[0], 'capacity' => $caps[0]],
+        ['from' => 'A', 'to' => 'Y', 'unit_cost' => $costs[1], 'capacity' => $caps[1]],
+        ['from' => 'B', 'to' => 'X', 'unit_cost' => $costs[2], 'capacity' => $caps[2]],
+        ['from' => 'B', 'to' => 'Y', 'unit_cost' => $costs[3], 'capacity' => $caps[3]],
+    ];
+    $actual = $orSolver->solveTransportation($supply, $demand, $routes);
+    $expected = $orOracle($supply, $demand, $costs, $caps);
+    if ($actual['delivered_units'] === $expected['flow'] && $actual['total_cost'] === $expected['cost']) {
+        $orOracleCasesPassed++;
+    }
+}
+check('OR min-cost flow matches independent exhaustive oracle on 36 deterministic 2x2 models', $orOracleCasesPassed === 36, "passed={$orOracleCasesPassed}/36");
+
+$orPartial = $orSolver->solveTransportation(['Depot' => 2], ['Hospital' => 3], []);
+check('OR transportation exposes infeasible demand instead of hiding shortfall', $orPartial['status'] === 'INFEASIBLE_DEMAND_NOT_FULLY_MET' && $orPartial['unmet_units'] === 3 && $orPartial['shortfalls']['Hospital'] === 3, json_encode($orPartial));
+
+$orCap = $orSolver->solveTransportation(['P' => 5], ['D' => 5], [['from' => 'P', 'to' => 'D', 'unit_cost' => 7, 'capacity' => 2]]);
+check('OR route capacity is enforced', $orCap['delivered_units'] === 2 && $orCap['unmet_units'] === 3, json_encode($orCap));
+
+$orNegativeCostRejected = false;
+try { $orSolver->solveTransportation(['P' => 1], ['D' => 1], [['from' => 'P', 'to' => 'D', 'unit_cost' => -1]]); } catch (\InvalidArgumentException) { $orNegativeCostRejected = true; }
+check('OR rejects negative forward route cost outside solver contract', $orNegativeCostRejected);
+
+$orUnknownNodeRejected = false;
+try { $orSolver->solveTransportation(['P' => 1], ['D' => 1], [['from' => 'UNKNOWN', 'to' => 'D', 'unit_cost' => 1]]); } catch (\InvalidArgumentException) { $orUnknownNodeRejected = true; }
+check('OR rejects route with unknown node', $orUnknownNodeRejected);
+
+$orDuplicateRejected = false;
+try { $orSolver->solveTransportation(['P' => 2], ['D' => 2], [['from' => 'P', 'to' => 'D', 'unit_cost' => 1], ['from' => 'P', 'to' => 'D', 'unit_cost' => 2]]); } catch (\InvalidArgumentException) { $orDuplicateRejected = true; }
+check('OR rejects duplicate routes rather than silently merging them', $orDuplicateRejected);
+
+$orInvalidCapacityRejected = false;
+try { $orSolver->solveTransportation(['P' => -1], ['D' => 1], []); } catch (\InvalidArgumentException) { $orInvalidCapacityRejected = true; }
+check('OR rejects negative supply capacity', $orInvalidCapacityRejected);
+
+$orOverflowRejected = false;
+try { $orSolver->solveTransportation(['P' => 1], ['D' => 1], [['from' => 'P', 'to' => 'D', 'unit_cost' => PHP_INT_MAX]]); } catch (\OverflowException) { $orOverflowRejected = true; }
+check('OR rejects path cost colliding with integer infinity sentinel', $orOverflowRejected);
+
+$orQueue = $orSolver->mm1Queue(2.0, 3.0);
+check('OR M/M/1 stable queue computes metrics and Little law checks', $orQueue['status'] === 'STABLE_WITHIN_MM1_ASSUMPTIONS' && abs($orQueue['L'] - 2.0) < 1.0e-10 && abs($orQueue['W'] - 1.0) < 1.0e-10 && $orQueue['little_law_check']['L_equals_lambda_W'] && $orQueue['little_law_check']['Lq_equals_lambda_Wq'], json_encode($orQueue));
+
+$orUnstableQueue = $orSolver->mm1Queue(3.0, 3.0);
+check('OR M/M/1 marks rho >= 1 unstable and returns no stationary means', $orUnstableQueue['status'] === 'UNSTABLE' && $orUnstableQueue['L'] === null && $orUnstableQueue['W'] === null, json_encode($orUnstableQueue));
+
+$orZeroQueue = $orSolver->mm1Queue(0.0, 3.0);
+check('OR M/M/1 zero arrival rate yields zero system population', $orZeroQueue['status'] === 'STABLE_WITHIN_MM1_ASSUMPTIONS' && $orZeroQueue['L'] === 0.0 && $orZeroQueue['Lq'] === 0.0, json_encode($orZeroQueue));
+
+$orInvalidQueueRejected = false;
+try { $orSolver->mm1Queue(-1.0, 3.0); } catch (\InvalidArgumentException) { $orInvalidQueueRejected = true; }
+check('OR M/M/1 rejects negative arrival rate', $orInvalidQueueRejected);
+
+$orEoq = $orSolver->economicOrderQuantity(1200.0, 50.0, 2.0);
+check('OR EOQ computes square-root optimum and equal relevant annual costs', abs($orEoq['economic_order_quantity'] - sqrt(60000.0)) < 1.0e-10 && abs($orEoq['annual_ordering_cost'] - $orEoq['annual_holding_cost']) < 1.0e-10, json_encode($orEoq));
+
+$orInvalidEoqRejected = false;
+try { $orSolver->economicOrderQuantity(1200.0, 0.0, 2.0); } catch (\InvalidArgumentException) { $orInvalidEoqRejected = true; }
+check('OR EOQ rejects zero ordering cost', $orInvalidEoqRejected);
+
+// Independent path-enumeration oracle for a small DAG.
+// It enumerates complete source-to-terminal paths instead of using Kahn's
+// topological passes or the production forward/backward recurrence.
+$orCpmOracleTasks = [
+    'A' => ['duration' => 3],
+    'B' => ['duration' => 2, 'predecessors' => ['A']],
+    'C' => ['duration' => 4, 'predecessors' => ['A']],
+    'D' => ['duration' => 2, 'predecessors' => ['B', 'C']],
+];
+$orCpmOracleAdj = array_fill_keys(array_keys($orCpmOracleTasks), []);
+$orCpmOracleIndegree = array_fill_keys(array_keys($orCpmOracleTasks), 0);
+foreach ($orCpmOracleTasks as $orTaskId => $orTask) {
+    foreach (($orTask['predecessors'] ?? []) as $orPred) {
+        $orCpmOracleAdj[$orPred][] = $orTaskId;
+        $orCpmOracleIndegree[$orTaskId]++;
+    }
+}
+$orCpmOraclePrefix = [];
+$orCpmOracleSuffix = [];
+$orCpmOracleDuration = 0;
+$orCpmEnumeratePaths = function (string $orNode, array $orPath) use (
+    &$orCpmEnumeratePaths, &$orCpmOraclePrefix, &$orCpmOracleSuffix,
+    &$orCpmOracleDuration, $orCpmOracleAdj, $orCpmOracleTasks
+): void {
+    $orPath[] = $orNode;
+    if ($orCpmOracleAdj[$orNode] === []) {
+        $orPathDuration = 0;
+        foreach ($orPath as $orPathTask) $orPathDuration += $orCpmOracleTasks[$orPathTask]['duration'];
+        $orCpmOracleDuration = max($orCpmOracleDuration, $orPathDuration);
+        $orPrefix = 0;
+        foreach ($orPath as $orPathTask) {
+            $orPrefix += $orCpmOracleTasks[$orPathTask]['duration'];
+            $orCpmOraclePrefix[$orPathTask] = max($orCpmOraclePrefix[$orPathTask] ?? 0, $orPrefix);
+        }
+        $orSuffix = 0;
+        for ($orIndex = count($orPath) - 1; $orIndex >= 0; $orIndex--) {
+            $orPathTask = $orPath[$orIndex];
+            $orSuffix += $orCpmOracleTasks[$orPathTask]['duration'];
+            $orCpmOracleSuffix[$orPathTask] = max($orCpmOracleSuffix[$orPathTask] ?? 0, $orSuffix);
+        }
+        return;
+    }
+    foreach ($orCpmOracleAdj[$orNode] as $orSuccessor) $orCpmEnumeratePaths($orSuccessor, $orPath);
+};
+foreach ($orCpmOracleIndegree as $orRoot => $orDegree) {
+    if ($orDegree === 0) $orCpmEnumeratePaths($orRoot, []);
+}
+$orCpmOracleResult = $orSolver->criticalPathMethod($orCpmOracleTasks);
+$orCpmOracleMatches = $orCpmOracleResult['project_duration'] === $orCpmOracleDuration;
+foreach ($orCpmOracleTasks as $orTaskId => $orTask) {
+    $orDuration = $orTask['duration'];
+    $orExpectedES = $orCpmOraclePrefix[$orTaskId] - $orDuration;
+    $orExpectedLS = $orCpmOracleDuration - $orCpmOracleSuffix[$orTaskId];
+    $orActual = $orCpmOracleResult['schedule'][$orTaskId];
+    $orCpmOracleMatches = $orCpmOracleMatches
+        && $orActual['earliest_start'] === $orExpectedES
+        && $orActual['earliest_finish'] === $orCpmOraclePrefix[$orTaskId]
+        && $orActual['latest_start'] === $orExpectedLS
+        && $orActual['latest_finish'] === $orExpectedLS + $orDuration
+        && $orActual['total_float'] === $orExpectedLS - $orExpectedES;
+}
+check('OR CPM matches independent complete-path enumeration for ES/EF/LS/LF/float', $orCpmOracleMatches, json_encode($orCpmOracleResult));
+
+$orCpm = $orSolver->criticalPathMethod([
+    'A' => ['duration' => 3],
+    'B' => ['duration' => 2, 'predecessors' => ['A']],
+    'C' => ['duration' => 4, 'predecessors' => ['A']],
+    'D' => ['duration' => 2, 'predecessors' => ['B', 'C']],
+]);
+check('OR CPM project duration is longest dependency chain', $orCpm['status'] === 'SCHEDULED' && $orCpm['project_duration'] === 9, json_encode($orCpm));
+check('OR CPM returns canonical critical path', $orCpm['critical_path'] === ['A', 'C', 'D'], json_encode($orCpm['critical_path']));
+check('OR CPM computes early/late dates and float', $orCpm['schedule']['B']['earliest_start'] === 3 && $orCpm['schedule']['B']['latest_start'] === 5 && $orCpm['schedule']['B']['total_float'] === 2);
+$orCpmCycle = $orSolver->criticalPathMethod(['A' => ['duration' => 1, 'predecessors' => ['B']], 'B' => ['duration' => 1, 'predecessors' => ['A']]]);
+check('OR CPM detects cycles without returning a schedule', $orCpmCycle['status'] === 'PRECEDENCE_CYCLE' && $orCpmCycle['schedule'] === [] && $orCpmCycle['project_duration'] === null);
+$orCpmZero = $orSolver->criticalPathMethod(['Start' => ['duration' => 0], 'Work' => ['duration' => 5, 'predecessors' => ['Start']], 'End' => ['duration' => 0, 'predecessors' => ['Work']]]);
+check('OR CPM supports zero-duration milestones', $orCpmZero['project_duration'] === 5 && $orCpmZero['critical_path'] === ['Start', 'Work', 'End']);
+$orCpmTie = $orSolver->criticalPathMethod(['A' => ['duration' => 3], 'B' => ['duration' => 3], 'Finish' => ['duration' => 2, 'predecessors' => ['A', 'B']]]);
+check('OR CPM preserves multiple critical tasks', count($orCpmTie['critical_task_ids']) === 3 && count($orCpmTie['critical_path']) === 2);
+$orCpmBadPred = false;
+try { $orSolver->criticalPathMethod(['A' => ['duration' => 1, 'predecessors' => ['MISSING']]]); } catch (\InvalidArgumentException) { $orCpmBadPred = true; }
+check('OR CPM rejects unknown predecessors', $orCpmBadPred);
+$orCpmBadDuration = false;
+try { $orSolver->criticalPathMethod(['A' => ['duration' => -1]]); } catch (\InvalidArgumentException) { $orCpmBadDuration = true; }
+check('OR CPM rejects negative durations', $orCpmBadDuration);
+$orCpmSelfReferenceRejected = false;
+try { $orSolver->criticalPathMethod(['A' => ['duration' => 1, 'predecessors' => ['A']]]); } catch (\InvalidArgumentException) { $orCpmSelfReferenceRejected = true; }
+check('OR CPM rejects self-referential predecessor', $orCpmSelfReferenceRejected);
+$orCpmOverflowRejected = false;
+try { $orSolver->criticalPathMethod(['A' => ['duration' => PHP_INT_MAX], 'B' => ['duration' => 1, 'predecessors' => ['A']]]); } catch (\OverflowException) { $orCpmOverflowRejected = true; }
+check('OR CPM rejects earliest-finish integer overflow', $orCpmOverflowRejected);
+$orCpmDisconnected = $orSolver->criticalPathMethod([
+    'Main' => ['duration' => 5],
+    'Side' => ['duration' => 2],
+]);
+check('OR CPM includes disconnected required tasks without mislabeling them critical', $orCpmDisconnected['project_duration'] === 5 && $orCpmDisconnected['schedule']['Side']['total_float'] === 3 && $orCpmDisconnected['critical_path'] === ['Main']);
+$orCpmLongTasks = [];
+for ($orCpmIndex = 0; $orCpmIndex < 1200; $orCpmIndex++) {
+    $orCpmId = 'Task-' . $orCpmIndex;
+    $orCpmLongTasks[$orCpmId] = ['duration' => 1, 'predecessors' => $orCpmIndex === 0 ? [] : ['Task-' . ($orCpmIndex - 1)]];
+}
+$orCpmLong = $orSolver->criticalPathMethod($orCpmLongTasks);
+check('OR CPM handles a 1200-task chain with iterative path reconstruction', $orCpmLong['project_duration'] === 1200 && count($orCpmLong['critical_path']) === 1200);
+$orCpmHandler = (new \IThink\AgiPhp\OperationsResearchHandler())->execute(new ProcessorInvocation('or-cpm-handler', 'operations_research', 1, 'explicit CPM request', ['operations_research' => ['operation' => 'critical_path', 'tasks' => ['A' => ['duration' => 2]]]]));
+check('OR handler exposes CPM for explicit request only', ($orCpmHandler->output['result']['project_duration'] ?? null) === 2 && ($orCpmHandler->output['decision_status'] ?? '') === 'NOT_A_DECISION');
+
+$orHandler = new \IThink\AgiPhp\OperationsResearchHandler();
+$orHandlerResult = $orHandler->execute(new ProcessorInvocation(
+    'or-handler-1', 'operations_research', 1, 'explicit structured civil allocation request',
+    ['operations_research' => [
+        'operation' => 'transportation',
+        'supply' => ['P' => 2], 'demand' => ['D' => 2],
+        'routes' => [['from' => 'P', 'to' => 'D', 'unit_cost' => 3]],
+    ]],
+));
+check('OR handler returns structured solver result', $orHandlerResult->output['result']['total_cost'] === 6 && $orHandlerResult->output['decision_status'] === 'NOT_A_DECISION' && $orHandlerResult->output['real_world_action'] === 'NOT_AUTHORIZED', json_encode($orHandlerResult->toArray()));
+
+$orRouteConflict = (new Router())->selectProcessor(['overloaded' => false, 'conflictOpen' => true, 'operationsResearchRequested' => true]);
+check('OR request waits behind unresolved contradiction', $orRouteConflict->primaryProcessor === 'conflict', $orRouteConflict->primaryProcessor);
+$orRouteOverload = (new Router())->selectProcessor(['overloaded' => true, 'conflictOpen' => false, 'operationsResearchRequested' => true]);
+check('OR request cannot bypass Meta overload blocker', $orRouteOverload->primaryProcessor === 'meta', $orRouteOverload->primaryProcessor);
+
+$orEngine = new Engine();
+$orCard = $orEngine->runTick([
+    'goalRecord' => new GoalRecord(question: 'Распределить ограниченный запас между гражданскими пунктами обслуживания'),
+    'operationsResearch' => [
+        'operation' => 'transportation',
+        'supply' => ['Plant-A' => 4, 'Plant-B' => 6],
+        'demand' => ['Clinic-X' => 4, 'Clinic-Y' => 6],
+        'routes' => [
+            ['from' => 'Plant-A', 'to' => 'Clinic-X', 'unit_cost' => 2],
+            ['from' => 'Plant-A', 'to' => 'Clinic-Y', 'unit_cost' => 5],
+            ['from' => 'Plant-B', 'to' => 'Clinic-X', 'unit_cost' => 4],
+            ['from' => 'Plant-B', 'to' => 'Clinic-Y', 'unit_cost' => 1],
+        ],
+    ],
+]);
+check('Engine routes explicit structured OR request to OperationsResearch', $orCard->processor === 'operations_research', $orCard->processor);
+check('Engine executes OperationsResearch handler through dispatcher', ($orCard->processorExecution['status'] ?? '') === 'COMPLETED', json_encode($orCard->processorExecution));
+check('Engine returns computed transport optimum without accepting it as a decision', ($orCard->processorExecution['result']['output']['result']['total_cost'] ?? null) === 14 && ($orCard->processorExecution['result']['output']['decision_status'] ?? '') === 'NOT_A_DECISION' && ($orCard->processorExecution['integration_status'] ?? '') === 'NOT_ATTEMPTED', json_encode($orCard->processorExecution));
+
+$orBlockedCard = (new Engine())->runTick([
+    'goalRecord' => new GoalRecord(question: 'blocked by explicit overload signal'),
+    'overloaded' => true,
+    'operationsResearch' => ['operation' => 'mm1_queue', 'arrival_rate' => 1.0, 'service_rate' => 2.0],
+]);
+check('Engine routes explicit overload signal to Meta before OR handler', $orBlockedCard->processor === 'meta' && ($orBlockedCard->processorExecution['processor_id'] ?? '') === 'meta' && ($orBlockedCard->processorExecution['status'] ?? '') === 'NOT_REGISTERED', json_encode($orBlockedCard->processorExecution));
+
+echo "\n[Interpret handler]\n";
+$interpretHandler = new InterpretHandler();
+$interpretInvocation = new ProcessorInvocation(
+    'test:interpret:complete',
+    ProcessorId::Interpret->value,
+    1,
+    'unit test',
+    ['lemmas' => [[
+        'id' => 'L-I1',
+        'formulation' => 'Если давление повышается, клапан открывается.',
+        'type' => 'C',
+        'source' => 'fixture-source',
+        'sourceQuote' => 'Если давление повышается, клапан открывается.',
+        'context' => 'условный технический пример',
+        'paraphrase' => 'При повышении давления клапан открывается.',
+        'subject' => 'клапан',
+        'action' => 'открывается',
+        'object' => 'проходной канал',
+        'example' => 'давление достигло установленного порога',
+        'counterexampleOrBoundary' => 'клапан заклинил и не открылся',
+        'whyRelevant' => 'описывает проверяемое поведение клапана',
+        'verifiability' => 'измерить давление и зарегистрировать положение клапана',
+    ]]]
+);
+$interpretResult = $interpretHandler->execute($interpretInvocation);
+$interpretRecord = $interpretResult->output['records'][0] ?? [];
+check('Interpret complete structured packet is recognized', ($interpretRecord['interpretation_status'] ?? '') === 'STRUCTURED_INPUT_COMPLETE');
+check('Interpret preserves exact source quote', ($interpretRecord['source_layer']['source_quote'] ?? '') === 'Если давление повышается, клапан открывается.');
+check('Interpret retains complete original lemma record', ($interpretRecord['source_layer']['original_record']['sourceQuote'] ?? '') === 'Если давление повышается, клапан открывается.');
+check('Interpret detects conditional clause as unverified candidate', ($interpretRecord['interpretation_layer']['conditions'][0]['status'] ?? '') === 'SCOPE_UNVERIFIED');
+check('Interpret keeps own conclusion separate and absent', ($interpretRecord['own_conclusion_layer']['created'] ?? true) === false);
+check('Interpret does not promote semantic claims to verified', ($interpretResult->output['semantic_claims_verified'] ?? true) === false);
+
+$negationResult = $interpretHandler->execute(new ProcessorInvocation(
+    'test:interpret:negation',
+    ProcessorId::Interpret->value,
+    2,
+    'negation scope test',
+    ['lemmas' => [['id' => 'L-I2', 'formulation' => 'Датчик не передаёт сигнал.', 'type' => 'O']]]
+));
+check('Interpret detects negation marker without guessing its scope', ($negationResult->output['records'][0]['interpretation_layer']['negation']['status'] ?? '') === 'SCOPE_UNRESOLVED');
+check('Interpret does not assign a negation boolean from a lexical marker', ($negationResult->output['records'][0]['interpretation_layer']['negation']['value'] ?? 'not-null') === null);
+check('Interpret does not invent a paraphrase for incomplete lemma', ($negationResult->output['records'][0]['interpretation_layer']['paraphrase'] ?? 'not-null') === null);
+
+$termResult = $interpretHandler->execute(new ProcessorInvocation(
+    'test:interpret:term',
+    ProcessorId::Interpret->value,
+    3,
+    'unresolved term test',
+    ['lemmas' => [['id' => 'L-I3', 'formulation' => 'Энтальпия зависит от состояния.', 'type' => 'F', 'terms' => ['энтальпия']]]]
+));
+check('Interpret marks undefined term as unresolved', ($termResult->output['records'][0]['unresolved_terms'][0]['status'] ?? '') === 'UNRESOLVED');
+check('Interpret keeps undefined term packet partial', ($termResult->output['records'][0]['interpretation_status'] ?? '') === 'PARTIAL');
+
+$annotatedTermResult = $interpretHandler->execute(new ProcessorInvocation(
+    'test:interpret:term-defined',
+    ProcessorId::Interpret->value,
+    4,
+    'provided definition test',
+    ['lemmas' => [['id' => 'L-I4', 'formulation' => 'Энтальпия зависит от состояния.', 'type' => 'F', 'terms' => ['энтальпия']]], 'term_definitions' => ['энтальпия' => 'Термодинамическая функция состояния.']]
+));
+check('Interpret records provided term definition without verifying it', ($annotatedTermResult->output['records'][0]['interpretation_layer']['terms'][0]['status'] ?? '') === 'CONTEXT_DEFINITION_PROVIDED_UNVERIFIED');
+
+$dispatchRegistry = new ProcessorRegistry();
+$dispatchHandler = new class implements ProcessorHandler {
+    public function execute(ProcessorInvocation $invocation): ProcessorHandlerResult
+    {
+        return new ProcessorHandlerResult(
+            summary: 'interpret handler fixture completed',
+            output: ['goal' => $invocation->payload['goal'] ?? null],
+            evidenceRefs: ['fixture:evidence-1'],
+            warnings: ['synthetic fixture only'],
+        );
+    }
+};
+$dispatchRegistry->register('interpret', $dispatchHandler);
+$dispatchRecord = (new ProcessorDispatcher($dispatchRegistry))->dispatch(
+    new ProcessorInvocation('test-run:1:interpret', 'interpret', 1, 'fixture route reason', ['goal' => 'test goal'])
+);
+check('registered handler is actually invoked', ($dispatchRecord['status'] ?? '') === 'COMPLETED', json_encode($dispatchRecord));
+check('handler output is returned as structured data', ($dispatchRecord['result']['output']['goal'] ?? '') === 'test goal');
+check('handler completion is not shared-state admission', ($dispatchRecord['integration_status'] ?? '') === 'NOT_ATTEMPTED');
+
+$failedRegistry = new ProcessorRegistry();
+$failedRegistry->register('model', new class implements ProcessorHandler {
+    public function execute(ProcessorInvocation $invocation): ProcessorHandlerResult
+    {
+        throw new RuntimeException('fixture handler failure');
+    }
+});
+$failedRecord = (new ProcessorDispatcher($failedRegistry))->dispatch(
+    new ProcessorInvocation('test-run:2:model', 'model', 2, 'failure fixture', [])
+);
+check('handler exception is recorded as FAILED', ($failedRecord['status'] ?? '') === 'FAILED');
+check('handler failure preserves error class and message', ($failedRecord['error']['class'] ?? '') === RuntimeException::class && ($failedRecord['error']['message'] ?? '') === 'fixture handler failure');
+
+$duplicateRejected = false;
+try {
+    $dispatchRegistry->register('interpret', $dispatchHandler);
+} catch (LogicException) {
+    $duplicateRejected = true;
+}
+check('duplicate processor registration is rejected', $duplicateRejected);
+
+$engineRegistry = new ProcessorRegistry();
+$engineRegistry->register('interpret', new class implements ProcessorHandler {
+    public function execute(ProcessorInvocation $invocation): ProcessorHandlerResult
+    {
+        return new ProcessorHandlerResult('Engine invoked interpret handler', ['lemma_count' => count($invocation->payload['lemmas'] ?? [])]);
+    }
+});
+$engineWithHandler = new Engine(['processorRegistry' => $engineRegistry]);
+$handlerCard = $engineWithHandler->runTick([
+    'goalRecord' => new GoalRecord(question: 'dispatch test'),
+    'lemmas' => [['id' => 'dispatch-L1', 'formulation' => 'fixture lemma']],
+]);
+check('Engine dispatches the selected primary handler', ($handlerCard->processorExecution['status'] ?? '') === 'COMPLETED', json_encode($handlerCard->processorExecution));
+check('Engine process summary comes from handler output', $handlerCard->processBrief === 'Engine invoked interpret handler', $handlerCard->processBrief);
+check('episode learning note preserves actual handler execution status', str_contains($card->learnNotes, 'handler_execution=COMPLETED') && str_contains($card->learnNotes, 'action_execution=NOT_ASSERTED'), $card->learnNotes);
 
 $violations = $card->validate();
 check('tick card validates', $violations === [], implode('; ', $violations));

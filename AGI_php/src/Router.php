@@ -25,6 +25,7 @@ enum ProcessorId: string
     case Meta = 'meta';                // 09, 77, 79 — отчёт о процессе, стоп-условие
     case Conflict = 'conflict';        // 103, 60 — Contradiction Case, MCS (дополнение §2a)
     case Reachability = 'reachability'; // 105, 104 — карта достижимости (дополнение §2a)
+    case OperationsResearch = 'operations_research'; // AL-AR04-242 — количественная оптимизация гражданских систем
 
     public function recipeRef(): string
     {
@@ -41,6 +42,7 @@ enum ProcessorId: string
             self::Meta => '09, 77, 79',
             self::Conflict => '103, 60',
             self::Reachability => '105, 104',
+            self::OperationsResearch => 'AL-AR04-242',
         };
     }
 }
@@ -130,7 +132,8 @@ final class Router
      *  hasLemmas bool, lemmasInterpreted bool, hasModel bool, hasAlternative bool,
      *  hasVerification bool, hasPrediction bool, variantsReady bool, overloaded bool,
      *  stepClosed bool, conflictOpen bool, strongPredictionError bool,
-     *  checkableDataExists bool, hasOpenQuestion bool
+     *  checkableDataExists bool, hasOpenQuestion bool,
+     *  operationsResearchRequested bool (explicit structured user request)
      *
      * @param array<string,mixed> $state
      */
@@ -148,6 +151,14 @@ final class Router
         if (($state['overloaded'] ?? false) === true) {
             $add(ProcessorId::Meta->value, 'перегрузка >5 активных элементов: работа запрещена до разгрузки (09 правило 2) — Meta первым как снимающий блокер');
             $pairNote = 'блокер перегрузки снимается Meta до любой предметной операции (09 правило 2)';
+        }
+        // Open contradictions block quantitative execution before optimization.
+        if (($state['conflictOpen'] ?? false) === true) {
+            $add(ProcessorId::Conflict->value, 'открыт конфликт утверждений → Conflict до решения (MVP 6a, 103)');
+        }
+        // Explicit structured quantitative request is routed only when supplied.
+        if (($state['operationsResearchRequested'] ?? false) === true) {
+            $add(ProcessorId::OperationsResearch->value, 'явно передана структурированная задача гражданской количественной оптимизации → OperationsResearch');
         }
         if (($state['hasLemmas'] ?? false) !== true) {
             $add(ProcessorId::Input->value, 'нет лемм → Input/Lemma (R2)');
@@ -187,9 +198,6 @@ final class Router
 
         if (($state['strongPredictionError'] ?? false) === true) {
             $add(ProcessorId::Alt->value, 'сильная ошибка предсказания → Alt/Escalate (R2)');
-        }
-        if (($state['conflictOpen'] ?? false) === true) {
-            $add(ProcessorId::Conflict->value, 'открыт конфликт утверждений → Conflict до решения (MVP 6a, 103)');
         }
         if (($state['variantsReady'] ?? false) === true && $verified && ($state['conflictOpen'] ?? false) !== true) {
             $add(ProcessorId::Decide->value, 'варианты готовы, проверка пройдена, конфликта нет → Decide (R2)');
