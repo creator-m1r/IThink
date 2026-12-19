@@ -13,53 +13,53 @@ This implementation does not replace the generic memory records, historical know
 
 ## 2. Storage model
 
-Migration: \`database/schema/007_hypothesis_evidence_memory.sql\`.
+Migration: `database/schema/007_hypothesis_evidence_memory.sql`.
 
-- \`memory_hypothesis_heads\`: one mutable current pointer per stable hypothesis ID; current version and explicitly assigned lifecycle status.
-- \`memory_hypothesis_versions\`: immutable full content snapshots, numbered consecutively and carrying canonical JSON and SHA-256.
-- \`memory_hypothesis_evidence\`: immutable atomic evidence payloads, review status, observation state, source reference, declared source-independence group and hash.
-- \`memory_hypothesis_evidence_links\`: immutable relation between one exact hypothesis version and one evidence record, including relation, diagnosticity, rationale, coder and time.
-- \`memory_hypothesis_matrix_snapshots\`: immutable complete analyzer reports keyed by matrix ID and deterministic matrix version.
-- \`memory_hypothesis_matrix_cells\`: immutable normalized cells referencing exact hypothesis versions and evidence IDs.
-- \`memory_hypothesis_events\`: append-only audit events for registration, revision, evidence recording, linking and matrix persistence.
+- `memory_hypothesis_heads`: one mutable current pointer per stable hypothesis ID; current version and explicitly assigned lifecycle status.
+- `memory_hypothesis_versions`: immutable full content snapshots, numbered consecutively and carrying canonical JSON and SHA-256.
+- `memory_hypothesis_evidence`: immutable atomic evidence payloads, review status, observation state, source reference, declared source-independence group and hash.
+- `memory_hypothesis_evidence_links`: immutable relation between one exact hypothesis version and one evidence record, including relation, diagnosticity, rationale, coder and time.
+- `memory_hypothesis_matrix_snapshots`: immutable complete analyzer reports keyed by matrix ID and deterministic matrix version.
+- `memory_hypothesis_matrix_cells`: immutable normalized cells referencing exact hypothesis versions and evidence IDs.
+- `memory_hypothesis_events`: append-only audit events for registration, revision, evidence recording, linking and matrix persistence.
 
-The existing generic \`memory_records\` and \`memory_record_versions\` remain available for other knowledge types. This migration does not rename, delete, rewrite or migrate existing rows.
+The existing generic `memory_records` and `memory_record_versions` remain available for other knowledge types. This migration does not rename, delete, rewrite or migrate existing rows.
 
 ## 3. Version and transaction rules
 
 A new hypothesis begins at version 1. Revision requires the caller's expected current version. If the stored head differs, the repository rejects the stale write; it never silently overwrites another revision. A successful revision inserts a new immutable version and advances the current pointer in one SQLite transaction.
 
-Every version stores the entire supplied hypothesis payload, not a patch. Earlier versions remain queryable. Lifecycle status changes are explicit and audited. \`FALSIFIED\`, \`SUPERSEDED\` and \`ARCHIVED\` are labels supplied by an authorized caller; the repository does not infer or assign them from evidence counts.
+Every version stores the entire supplied hypothesis payload, not a patch. Earlier versions remain queryable. Lifecycle status changes are explicit and audited. `FALSIFIED`, `SUPERSEDED` and `ARCHIVED` are labels supplied by an authorized caller; the repository does not infer or assign them from evidence counts.
 
 Evidence records, links, matrix snapshots, matrix cells and audit events are append-only. SQL triggers reject UPDATE/DELETE on immutable tables. The current head is intentionally mutable; its pointer is updated only inside the revision transaction. Database-file administrators remain outside trigger-level protection.
 
 ## 4. Evidence semantics
 
-Evidence review states: \`VERIFIED\`, \`UNVERIFIED\`, \`REJECTED\`, \`DISPUTED\`, \`UNKNOWN\`.
+Evidence review states: `VERIFIED`, `UNVERIFIED`, `REJECTED`, `DISPUTED`, `UNKNOWN`.
 
-Observation states: \`OBSERVED\`, \`NOT_OBSERVED_WITH_CAPABILITY\`, \`NOT_OBSERVED_WITHOUT_CAPABILITY\`, \`NOT_COLLECTED\`, \`UNKNOWN\`.
+Observation states: `OBSERVED`, `NOT_OBSERVED_WITH_CAPABILITY`, `NOT_OBSERVED_WITHOUT_CAPABILITY`, `NOT_COLLECTED`, `UNKNOWN`.
 
-Hypothesis evidence relations: \`SUPPORTS\`, \`CONTRADICTS\`, \`NEUTRAL\`, \`UNKNOWN\`, \`NOT_APPLICABLE\`.
+Hypothesis evidence relations: `SUPPORTS`, `CONTRADICTS`, `NEUTRAL`, `UNKNOWN`, `NOT_APPLICABLE`.
 
 The repository does not convert missing or unobserved evidence into negative evidence. A link is a recorded assessment by a named coder, not a truth proof. Evidence provenance and reviewer rationale are retained.
 
 ## 5. Matrix snapshot contract
 
-Only reports with \`analysis_contract=AL-AR04-231\` are accepted. The complete report is stored, along with one row per evidence/hypothesis cell. Each cell points to an exact hypothesis version and a registered evidence ID. A missing coding cell is stored as a cell with its original status and empty assignments; it is not discarded.
+Only reports with `analysis_contract=AL-AR04-231` are accepted. The complete report is stored, along with one row per evidence/hypothesis cell. Each cell points to an exact hypothesis version and a registered evidence ID. A missing coding cell is stored as a cell with its original status and empty assignments; it is not discarded.
 
-A matrix snapshot is immutable and identified by the analyzer's deterministic \`matrix_version\`. Re-running the same input can reuse the same matrix version only under a distinct matrix ID; duplicate (matrix ID, version) is rejected to prevent rewriting history.
+A matrix snapshot is immutable and identified by the analyzer's deterministic `matrix_version`. Re-running the same input can reuse the same matrix version only under a distinct matrix ID; duplicate (matrix ID, version) is rejected to prevent rewriting history.
 
 ## 6. API
 
-\`IThink\\AgiPhp\\Memory\\HypothesisMemoryRepository\` methods:
+`IThink\AgiPhp\Memory\HypothesisMemoryRepository` methods:
 
-- \`registerHypothesis(content, actor, reason, status='CANDIDATE')\`
-- \`reviseHypothesis(id, expectedCurrentVersion, content, reason, actor, status=null)\`
-- \`recordEvidence(evidence, actor)\`
-- \`linkEvidence(linkId, hypothesisId, version, evidenceId, relation, diagnosticity, rationale, coderId, actor)\`
-- \`storeMatrixSnapshot(matrixId, analyzerReport, actor)\`
-- \`getHypothesis(id, version=null)\`, \`getHypothesisHistory(id)\`, \`listHypotheses(status=null, limit=500)\`
-- \`getEvidence(id)\`, \`getEvidenceLinks(hypothesisId, version=null)\`, \`getMatrixSnapshot(matrixId, matrixVersion)\`
+- `registerHypothesis(content, actor, reason, status='CANDIDATE')`
+- `reviseHypothesis(id, expectedCurrentVersion, content, reason, actor, status=null)`
+- `recordEvidence(evidence, actor)`
+- `linkEvidence(linkId, hypothesisId, version, evidenceId, relation, diagnosticity, rationale, coderId, actor)`
+- `storeMatrixSnapshot(matrixId, analyzerReport, actor)`
+- `getHypothesis(id, version=null)`, `getHypothesisHistory(id)`, `listHypotheses(status=null, limit=500)`
+- `getEvidence(id)`, `getEvidenceLinks(hypothesisId, version=null)`, `getMatrixSnapshot(matrixId, matrixVersion)`
 
 All writes use prepared statements. Hypothesis revision, evidence linking and matrix persistence use explicit transactions. Knowledge payloads are SQL data; PHP stores only schema, operations and invariants.
 
@@ -76,9 +76,9 @@ All writes use prepared statements. Hypothesis revision, evidence linking and ma
 
 ## 8. Integration
 
-\`\`\`php
-use IThink\\AgiPhp\\Memory\\MemoryDatabase;
-use IThink\\AgiPhp\\Memory\\HypothesisMemoryRepository;
+```php
+use IThink\AgiPhp\Memory\MemoryDatabase;
+use IThink\AgiPhp\Memory\HypothesisMemoryRepository;
 
 $pdo = MemoryDatabase::connectFromConfig();
 $memory = new MemoryDatabase($pdo);
@@ -96,6 +96,6 @@ $hypotheses->registerHypothesis([
 ], 'reviewer-1', 'initial registration');
 
 $historicalVersionOne = $hypotheses->getHypothesis('H-A', 1);
-\`\`\`
+```
 
 The example is illustrative. It is not a real observation or a claim that the database has been initialized in this repository environment.
