@@ -32,6 +32,11 @@ final class OperationsResearchHandler implements ProcessorHandler
                 self::number($request, 'arrival_rate'),
                 self::number($request, 'service_rate'),
             ),
+            'mmc_queue' => $solver->mmcQueue(
+                self::number($request, 'arrival_rate'),
+                self::number($request, 'service_rate'),
+                self::integer($request, 'servers'),
+            ),
             'economic_order_quantity' => $solver->economicOrderQuantity(
                 self::number($request, 'annual_demand'),
                 self::number($request, 'ordering_cost'),
@@ -78,6 +83,13 @@ final class OperationsResearchHandler implements ProcessorHandler
                 $result['status'],
                 $result['utilization'],
             ),
+            'mmc_queue' => sprintf(
+                'M/M/%d queue: %s; utilization %.6f; probability of waiting %s.',
+                $result['servers'],
+                $result['status'],
+                $result['utilization'],
+                $result['probability_wait'] === null ? 'unknown' : sprintf('%.6f', $result['probability_wait']),
+            ),
             'economic_order_quantity' => sprintf(
                 'Classical EOQ: %.6f units per order under stated assumptions.',
                 $result['economic_order_quantity'],
@@ -117,6 +129,16 @@ final class OperationsResearchHandler implements ProcessorHandler
                 'Independent verification and human authorization are not performed by this handler.',
             ],
         );
+    }
+
+    /** @param array<string,mixed> $request */
+    private static function integer(array $request, string $key): int
+    {
+        $value = $request[$key] ?? null;
+        if (!is_int($value)) {
+            throw new \\InvalidArgumentException("{$key} must be an integer");
+        }
+        return $value;
     }
 
     /** @param array<string,mixed> $request */
