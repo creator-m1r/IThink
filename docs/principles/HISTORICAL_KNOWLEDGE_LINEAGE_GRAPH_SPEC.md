@@ -234,7 +234,10 @@ lineage_complete=true означает только структурную по�
 
 ## 7. Правила открытой линии происхождения
 
+Проверка сообщает ошибку, если список records пуст. Пустой граф не является завершённой линией происхождения.
+
 Проверка сообщает предупреждения, если:
+- HistoricalSource не имеет исходящей связи supports_extraction;
 - MethodCandidate не имеет входящей связи supports_extraction;
 - ScientificMethod не имеет входящей связи formalized_as;
 - CivilianApplication не имеет входящей связи evaluated_for;
@@ -305,6 +308,8 @@ HistoricalKnowledgeLineageValidator::validateGraph(array $records, array $relati
 - повторный relation_id;
 - дублирующее отношение;
 - пустые evidence_refs;
+- пустой граф;
+- источник без извлечённого кандидата;
 - открытая линия происхождения;
 - валидный граф никогда не получает may_be_deployed=true.
 
