@@ -225,3 +225,32 @@ CREATE TRIGGER IF NOT EXISTS memory_events_no_delete
 BEFORE DELETE ON memory_events BEGIN
     SELECT RAISE(ABORT, 'memory_events_are_append_only');
 END;
+
+CREATE TRIGGER IF NOT EXISTS memory_relations_no_update
+BEFORE UPDATE ON memory_relations BEGIN
+    SELECT RAISE(ABORT, 'memory_relations_are_append_only');
+END;
+CREATE TRIGGER IF NOT EXISTS memory_relations_no_delete
+BEFORE DELETE ON memory_relations BEGIN
+    SELECT RAISE(ABORT, 'memory_relations_are_append_only');
+END;
+CREATE TRIGGER IF NOT EXISTS memory_observations_no_update
+BEFORE UPDATE ON memory_observations BEGIN
+    SELECT RAISE(ABORT, 'memory_observations_are_append_only');
+END;
+CREATE TRIGGER IF NOT EXISTS memory_observations_no_delete
+BEFORE DELETE ON memory_observations BEGIN
+    SELECT RAISE(ABORT, 'memory_observations_are_append_only');
+END;
+CREATE TRIGGER IF NOT EXISTS memory_hypotheses_no_update
+BEFORE UPDATE ON memory_hypotheses BEGIN
+    SELECT RAISE(ABORT, 'memory_hypotheses_are_append_only');
+END;
+CREATE TRIGGER IF NOT EXISTS memory_hypotheses_no_delete
+BEFORE DELETE ON memory_hypotheses BEGIN
+    SELECT RAISE(ABORT, 'memory_hypotheses_are_append_only');
+END;
+CREATE TRIGGER IF NOT EXISTS memory_records_no_delete
+BEFORE DELETE ON memory_records BEGIN
+    SELECT RAISE(ABORT, 'memory_records_cannot_be_deleted');
+END;
