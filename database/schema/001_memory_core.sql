@@ -168,6 +168,13 @@ CREATE TABLE IF NOT EXISTS memory_events (
     payload_hash TEXT NOT NULL
 );
 
+CREATE TABLE IF NOT EXISTS memory_episode_sources (
+    episode_id TEXT NOT NULL REFERENCES memory_episodes(episode_id),
+    source_id TEXT NOT NULL REFERENCES memory_sources(source_id),
+    source_role TEXT NOT NULL DEFAULT 'origin',
+    PRIMARY KEY(episode_id, source_id, source_role)
+);
+
 CREATE INDEX IF NOT EXISTS idx_memory_records_type_status
     ON memory_records(record_type, lifecycle_status);
 CREATE INDEX IF NOT EXISTS idx_memory_records_title
@@ -253,4 +260,21 @@ END;
 CREATE TRIGGER IF NOT EXISTS memory_records_no_delete
 BEFORE DELETE ON memory_records BEGIN
     SELECT RAISE(ABORT, 'memory_records_cannot_be_deleted');
+END;
+
+CREATE TRIGGER IF NOT EXISTS memory_record_sources_no_update
+BEFORE UPDATE ON memory_record_sources BEGIN
+    SELECT RAISE(ABORT, 'memory_record_sources_are_append_only');
+END;
+CREATE TRIGGER IF NOT EXISTS memory_record_sources_no_delete
+BEFORE DELETE ON memory_record_sources BEGIN
+    SELECT RAISE(ABORT, 'memory_record_sources_are_append_only');
+END;
+CREATE TRIGGER IF NOT EXISTS memory_episode_sources_no_update
+BEFORE UPDATE ON memory_episode_sources BEGIN
+    SELECT RAISE(ABORT, 'memory_episode_sources_are_append_only');
+END;
+CREATE TRIGGER IF NOT EXISTS memory_episode_sources_no_delete
+BEFORE DELETE ON memory_episode_sources BEGIN
+    SELECT RAISE(ABORT, 'memory_episode_sources_are_append_only');
 END;
