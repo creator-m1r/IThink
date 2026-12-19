@@ -2085,6 +2085,15 @@ if (!in_array('sqlite', PDO::getAvailableDrivers(), true)) {
     $hkPdo->exec("UPDATE hk_events SET reason = 'tampered audit reason' WHERE sequence = 1");
     $hkEventTamper = $hkRepository->integrityCheck();
     check('Historical repository detects event metadata tampering through the chained hash', in_array('event_hash_mismatch:1', $hkEventTamper['errors'], true));
+    $hkBlockedAppend = false;
+    try {
+        $hkRepository->appendGraph([], [$hkRelationVersion], [
+            'created_by' => 'test-suite', 'reason' => 'Append must stop after integrity failure',
+        ]);
+    } catch (RuntimeException $error) {
+        $hkBlockedAppend = str_contains($error->getMessage(), 'invalid event chain');
+    }
+    check('Historical repository refuses new events after chain corruption', $hkBlockedAppend);
     $hkPdo->exec('DROP TRIGGER hk_event_chain_no_delete');
     $hkPdo->exec('DELETE FROM hk_event_chain WHERE event_sequence = 2');
     $hkMissingChain = $hkRepository->integrityCheck();
