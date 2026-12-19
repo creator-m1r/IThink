@@ -2058,6 +2058,10 @@ if (!in_array('sqlite', PDO::getAvailableDrivers(), true)) {
         $hkImmutable = true;
     }
     check('Historical repository database triggers reject in-place record updates', $hkImmutable);
+    $hkPdo->exec('DROP TRIGGER hk_records_no_update');
+    $hkPdo->exec("UPDATE hk_records SET payload_json = '{}' WHERE record_id = 'src-001'");
+    $hkTamper = $hkRepository->integrityCheck();
+    check('Historical repository detects payload-column tampering against canonical record envelope', $hkTamper['status'] === 'INTEGRITY_ERRORS' && in_array('record_payload_column_mismatch:src-001', $hkTamper['errors'], true));
     $hkEmptyRepo = new \IThink\AgiPhp\HistoricalKnowledgeRepository(new PDO('sqlite::memory:'));
     $hkEmptyRepo->installSchema();
     check('Historical repository reports an empty store without fabricating a snapshot', $hkEmptyRepo->latestSnapshot()['status'] === 'EMPTY');
