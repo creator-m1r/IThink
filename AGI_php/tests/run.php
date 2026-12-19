@@ -2490,7 +2490,7 @@ if (!in_array('sqlite', PDO::getAvailableDrivers(), true)) {
     check('Operation graph snapshots are protected by append-only SQL triggers', $operationGraphUpdateRejected);
     check('Operation graph creation appends an immutable memory event', (int) $memoryPdo->query("SELECT COUNT(*) FROM memory_events WHERE entity_type='memory_operation_graph' AND entity_id='" . $operationGraphResult['graph_id'] . "'")->fetchColumn() === 1);
 
-    $expressionRepository = new \IThink\\AgiPhp\\Memory\\AlgorithmExpressionRepository($memoryPdo, $memoryRepository);
+    $expressionRepository = new \IThink\AgiPhp\Memory\AlgorithmExpressionRepository($memoryPdo, $memoryRepository);
     $expressionSpan = [
         'source_extraction_id' => $operationSection['extraction_id'],
         'source_start_byte' => $operationSection['start_byte'],
