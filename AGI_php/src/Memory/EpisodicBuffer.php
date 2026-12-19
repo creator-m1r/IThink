@@ -1,73 +1,90 @@
 <?php
 declare(strict_types=1);
 
-namespace IThink\AgiPhp\Memory;
+namespace IThink\\AgiPhp\\Memory;
 
 /**
- * Episodic Buffer (14): fast, concrete, separate traces, high detail.
- *
- * Normative source: 14_COMPLEMENTARY_MEMORY_AND_LEARNING.md
- * - Episode per tick is mandatory (00BB invariant 1, 15 phase 9).
- * - Stores: context, action, expectation, outcome, error signal, lesson candidate.
- * - Retention: high detail, not generalized; consolidation to StructuredStore is
- *   a separate slow process (not implemented in this L1 core).
- * - Retrieval: exact match on context hash or time range; no semantic search.
+ * Episodic memory adapter. With MemoryRepository it persists every episode in
+ * SQL; without it, it remains an isolated in-memory test adapter.
  */
 final class EpisodicBuffer
 {
     /** @var list<array<string,mixed>> */
     private array $episodes = [];
-
-    /** @var list<string> tags for each episode */
+    /** @var list<string> */
     private array $tags = [];
+    private ?MemoryRepository $repository;
 
-    /** Record one tick episode (14 §2 Episodic buffer fields + 15 phase 9). */
+    public function __construct(?MemoryRepository $repository = null)
+    {
+        $this->repository = $repository;
+    }
+
     public function record(array $episode): void
     {
         $e = $episode + [
-            'timestamp' => date('c'),
+            'timestamp' => gmdate('Y-m-d\\TH:i:s\\Z'),
             'tick' => $episode['tick'] ?? (count($this->episodes) + 1),
         ];
-        // Context hash for exact retrieval (14: «точный контекст = ключ»).
-        $ctx = $episode['context'] ?? [];
-        $e['contextHash'] = $ctx === [] ? '' : md5(json_encode($ctx, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
+        $context = $episode['context'] ?? [];
+        $e['contextHash'] = $context === [] ? '' : hash('sha256', MemoryRepository::encodeCanonical($context));
+
+        if ($this->repository !== null) {
+            $baseId = (string) ($episode['episodeId'] ?? ('episode-' . bin2hex(random_bytes(8))));
+            $persistedId = $baseId;
+            if ($this->repository->hasEpisode($persistedId)) {
+                $persistedId .= '-' . bin2hex(random_bytes(8));
+            }
+            $this->repository->recordEpisode($persistedId, $e, isset($e['tick']) ? (int) $e['tick'] : null, (string) ($episode['status'] ?? 'candidate'));
+        }
+
         $this->episodes[] = $e;
         $this->tags[] = $episode['tag'] ?? 'tick';
     }
 
-    /** Retrieve by exact context hash. */
     public function byContextHash(string $hash): array
     {
+        if ($this->repository !== null) {
+            return array_map(static fn (array $row): array => $row['payload'], $this->repository->episodesByContextHash($hash));
+        }
         return array_values(array_filter($this->episodes, static fn (array $e): bool => ($e['contextHash'] ?? '') === $hash));
     }
 
-    /** Retrieve by tag. */
     public function byTag(string $tag): array
     {
+        if ($this->repository !== null) {
+            return array_map(static fn (array $row): array => $row['payload'], $this->repository->episodesByTag($tag));
+        }
         return array_values(array_filter($this->episodes, static fn (array $e, int $i): bool => ($this->tags[$i] ?? '') === $tag, ARRAY_FILTER_USE_BOTH));
     }
 
-    /** Retrieve last N episodes. */
     public function recent(int $n = 10): array
     {
+        if ($this->repository !== null) {
+            return array_map(static fn (array $row): array => $row['payload'], $this->repository->recentEpisodes($n));
+        }
         return array_slice($this->episodes, -$n);
     }
 
-    /** Total count. */
     public function count(): int
     {
-        return count($this->episodes);
+        return $this->repository !== null ? $this->repository->episodeCount() : count($this->episodes);
     }
 
-    /** All episodes (for consolidation/export). */
     public function all(): array
     {
+        if ($this->repository !== null) {
+            return array_map(static fn (array $row): array => $row['payload'], $this->repository->allEpisodes());
+        }
         return $this->episodes;
     }
 
-    /** Clear (for tests only; in production buffer is append-only per run). */
+    /** Clear is intentionally restricted to the isolated in-memory test adapter. */
     public function clear(): void
     {
+        if ($this->repository !== null) {
+            throw new \\LogicException('Persistent episodic memory cannot be cleared; use an explicit retention procedure');
+        }
         $this->episodes = [];
         $this->tags = [];
     }
