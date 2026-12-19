@@ -2137,6 +2137,26 @@ if (!in_array('sqlite', PDO::getAvailableDrivers(), true)) {
     check('Historical repository migrates a pre-envelope database only after verifying legacy hashes', is_string($hkLegacyEnvelope) && hash_equals($hkLegacyRecordJson, $hkLegacyEnvelope) && $hkLegacyMigrationCount === 1);
     check('Historical repository seals legacy events and restores append-only triggers after migration', $hkLegacyChainCount === 1 && (int) $hkLegacyPdo->query("SELECT COUNT(*) FROM sqlite_master WHERE type='trigger' AND name='hk_records_no_update'")->fetchColumn() === 1);
 
+    $hkBadLegacyPdo = new PDO('sqlite::memory:');
+    $hkBadLegacyPdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+    $hkBadLegacyPdo->exec('CREATE TABLE hk_events (sequence INTEGER PRIMARY KEY AUTOINCREMENT,event_id TEXT NOT NULL UNIQUE,event_type TEXT NOT NULL,created_at TEXT NOT NULL,created_by TEXT NOT NULL,reason TEXT NOT NULL,record_count INTEGER NOT NULL,relation_count INTEGER NOT NULL,graph_hash TEXT NOT NULL,validator_status TEXT NOT NULL,warnings_json TEXT NOT NULL)');
+    $hkBadLegacyPdo->exec('CREATE TABLE hk_records (record_id TEXT PRIMARY KEY,logical_id TEXT NOT NULL,supersedes_record_id TEXT NULL,entity_type TEXT NOT NULL,schema_version TEXT NOT NULL,created_at TEXT NOT NULL,created_by TEXT NOT NULL,payload_json TEXT NOT NULL,content_hash TEXT NOT NULL,event_sequence INTEGER NOT NULL)');
+    $hkBadLegacyPdo->exec('CREATE TABLE hk_relations (relation_id TEXT PRIMARY KEY,logical_relation_id TEXT NOT NULL,supersedes_relation_id TEXT NULL,from_record_id TEXT NOT NULL,relation_type TEXT NOT NULL,to_record_id TEXT NOT NULL,created_at TEXT NOT NULL,created_by TEXT NOT NULL,evidence_refs_json TEXT NOT NULL,content_hash TEXT NOT NULL,event_sequence INTEGER NOT NULL)');
+    $hkBadLegacyPdo->exec("CREATE TRIGGER hk_records_no_update BEFORE UPDATE ON hk_records BEGIN SELECT RAISE(ABORT, 'append_only_table_update_forbidden'); END");
+    $hkBadLegacyPdo->exec("INSERT INTO hk_events (sequence,event_id,event_type,created_at,created_by,reason,record_count,relation_count,graph_hash,validator_status,warnings_json) VALUES (1,'legacy-event-bad','GRAPH_APPENDED','2026-12-18T00:00:00Z','legacy-import','Bad legacy hash',1,0,'" . str_repeat('0', 64) . "','VALID_WITH_OPEN_LINEAGE','[]')");
+    $hkBadLegacyPdo->exec("INSERT INTO hk_records (record_id,logical_id,entity_type,schema_version,created_at,created_by,payload_json,content_hash,event_sequence) VALUES ('legacy-bad','legacy-bad','HistoricalSource','1.0','2026-12-18T00:00:00Z','legacy-import','{}','" . str_repeat('f', 64) . "',1)");
+    $hkBadLegacyRepository = new \IThink\AgiPhp\HistoricalKnowledgeRepository($hkBadLegacyPdo);
+    $hkBadMigrationRejected = false;
+    try {
+        $hkBadLegacyRepository->installSchema();
+    } catch (RuntimeException) {
+        $hkBadMigrationRejected = true;
+    }
+    $hkBadColumns = array_column($hkBadLegacyPdo->query('PRAGMA table_info(hk_records)')->fetchAll(), 'name');
+    $hkBadTriggerCount = (int) $hkBadLegacyPdo->query("SELECT COUNT(*) FROM sqlite_master WHERE type='trigger' AND name='hk_records_no_update'")->fetchColumn();
+    check('Historical repository refuses legacy migration when the original content hash cannot be verified', $hkBadMigrationRejected);
+    check('Historical repository rolls back failed schema enrichment and restores append-only protection', !in_array('record_json', $hkBadColumns, true) && $hkBadTriggerCount === 1);
+
     $hkEmptyRepo = new \IThink\AgiPhp\HistoricalKnowledgeRepository(new PDO('sqlite::memory:'));
     $hkEmptyRepo->installSchema();
     check('Historical repository reports an empty store without fabricating a snapshot', $hkEmptyRepo->latestSnapshot()['status'] === 'EMPTY');
