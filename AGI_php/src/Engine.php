@@ -84,7 +84,7 @@ final class Engine
         $this->router = new Router();
         $processorRegistry = $opts['processorRegistry'] ?? new ProcessorRegistry();
         if (!$processorRegistry instanceof ProcessorRegistry) {
-            throw new \\InvalidArgumentException('processorRegistry must be a ProcessorRegistry');
+            throw new \InvalidArgumentException('processorRegistry must be a ProcessorRegistry');
         }
         $this->processorDispatcher = new ProcessorDispatcher($processorRegistry);
         $this->actionSelector = new ActionSelector();
