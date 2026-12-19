@@ -4,10 +4,8 @@ declare(strict_types=1);
 namespace IThink\AgiPhp;
 
 use PDO;
-use PDOException;
 use RuntimeException;
 use InvalidArgumentException;
-use JsonException;
 
 /**
  * Append-only SQLite repository for historical knowledge provenance graphs.
@@ -65,6 +63,7 @@ final class HistoricalKnowledgeRepository
                 created_at TEXT NOT NULL,
                 created_by TEXT NOT NULL,
                 payload_json TEXT NOT NULL,
+                record_json TEXT NOT NULL,
                 content_hash TEXT NOT NULL,
                 event_sequence INTEGER NOT NULL,
                 FOREIGN KEY (supersedes_record_id) REFERENCES hk_records(record_id),
@@ -82,6 +81,7 @@ final class HistoricalKnowledgeRepository
                 created_at TEXT NOT NULL,
                 created_by TEXT NOT NULL,
                 evidence_refs_json TEXT NOT NULL,
+                relation_json TEXT NOT NULL,
                 content_hash TEXT NOT NULL,
                 event_sequence INTEGER NOT NULL,
                 FOREIGN KEY (supersedes_relation_id) REFERENCES hk_relations(relation_id),
@@ -238,6 +238,7 @@ final class HistoricalKnowledgeRepository
                 'logical_id' => $logicalId,
                 'supersedes_record_id' => $record['supersedes_record_id'] ?? null,
                 'payload_json' => $payloadJson,
+                'record_json' => self::encodeCanonical($record),
                 'content_hash' => hash('sha256', self::encodeCanonical($record)),
             ];
         }
@@ -252,6 +253,7 @@ final class HistoricalKnowledgeRepository
                 'logical_relation_id' => $logicalId,
                 'supersedes_relation_id' => $relation['supersedes_relation_id'] ?? null,
                 'evidence_refs_json' => $evidenceJson,
+                'relation_json' => self::encodeCanonical($relation),
                 'content_hash' => hash('sha256', self::encodeCanonical($relation)),
             ];
         }
@@ -284,8 +286,8 @@ final class HistoricalKnowledgeRepository
 
             $recordInsert = $this->pdo->prepare(
                 'INSERT INTO hk_records
-                (record_id,logical_id,supersedes_record_id,entity_type,schema_version,created_at,created_by,payload_json,content_hash,event_sequence)
-                VALUES (:record_id,:logical_id,:supersedes_record_id,:entity_type,:schema_version,:created_at,:created_by,:payload_json,:content_hash,:event_sequence)'
+                (record_id,logical_id,supersedes_record_id,entity_type,schema_version,created_at,created_by,payload_json,record_json,content_hash,event_sequence)
+                VALUES (:record_id,:logical_id,:supersedes_record_id,:entity_type,:schema_version,:created_at,:created_by,:payload_json,:record_json,:content_hash,:event_sequence)'
             );
             foreach ($recordRows as $row) {
                 $record = $row['record'];
@@ -315,6 +317,7 @@ final class HistoricalKnowledgeRepository
                     ':created_at' => (string) $record['created_at'],
                     ':created_by' => (string) $record['created_by'],
                     ':payload_json' => $row['payload_json'],
+                    ':record_json' => $row['record_json'],
                     ':content_hash' => $row['content_hash'],
                     ':event_sequence' => $sequence,
                 ]);
@@ -322,8 +325,8 @@ final class HistoricalKnowledgeRepository
 
             $relationInsert = $this->pdo->prepare(
                 'INSERT INTO hk_relations
-                (relation_id,logical_relation_id,supersedes_relation_id,from_record_id,relation_type,to_record_id,created_at,created_by,evidence_refs_json,content_hash,event_sequence)
-                VALUES (:relation_id,:logical_relation_id,:supersedes_relation_id,:from_record_id,:relation_type,:to_record_id,:created_at,:created_by,:evidence_refs_json,:content_hash,:event_sequence)'
+                (relation_id,logical_relation_id,supersedes_relation_id,from_record_id,relation_type,to_record_id,created_at,created_by,evidence_refs_json,relation_json,content_hash,event_sequence)
+                VALUES (:relation_id,:logical_relation_id,:supersedes_relation_id,:from_record_id,:relation_type,:to_record_id,:created_at,:created_by,:evidence_refs_json,:relation_json,:content_hash,:event_sequence)'
             );
             foreach ($relationRows as $row) {
                 $relation = $row['relation'];
@@ -351,6 +354,7 @@ final class HistoricalKnowledgeRepository
                     ':created_at' => (string) $relation['created_at'],
                     ':created_by' => (string) $relation['created_by'],
                     ':evidence_refs_json' => $row['evidence_refs_json'],
+                    ':relation_json' => $row['relation_json'],
                     ':content_hash' => $row['content_hash'],
                     ':event_sequence' => $sequence,
                 ]);
@@ -429,17 +433,7 @@ final class HistoricalKnowledgeRepository
         $activeIds = [];
         $recordOutput = [];
         foreach ($recordRows as $row) {
-            $payload = self::decodeJson($row['payload_json']);
-            $recordOutput[] = [
-                'record_id' => $row['record_id'],
-                'entity_type' => $row['entity_type'],
-                'schema_version' => $row['schema_version'],
-                'created_at' => $row['created_at'],
-                'created_by' => $row['created_by'],
-                'payload' => $payload,
-                'logical_id' => $row['logical_id'],
-                'supersedes_record_id' => $row['supersedes_record_id'],
-            ];
+            $recordOutput[] = self::decodeJson($row['record_json']);
             $activeIds[$row['record_id']] = true;
         }
 
@@ -460,17 +454,7 @@ final class HistoricalKnowledgeRepository
             if (!isset($activeIds[$row['from_record_id']]) || !isset($activeIds[$row['to_record_id']])) {
                 continue;
             }
-            $relationOutput[] = [
-                'relation_id' => $row['relation_id'],
-                'from_record_id' => $row['from_record_id'],
-                'relation_type' => $row['relation_type'],
-                'to_record_id' => $row['to_record_id'],
-                'created_at' => $row['created_at'],
-                'created_by' => $row['created_by'],
-                'evidence_refs' => self::decodeJson($row['evidence_refs_json']),
-                'logical_relation_id' => $row['logical_relation_id'],
-                'supersedes_relation_id' => $row['supersedes_relation_id'],
-            ];
+            $relationOutput[] = self::decodeJson($row['relation_json']);
         }
 
         $snapshotHash = hash('sha256', self::encodeCanonical([
@@ -519,6 +503,7 @@ final class HistoricalKnowledgeRepository
                 'created_at' => $row['created_at'],
                 'created_by' => $row['created_by'],
                 'payload' => self::decodeJson($row['payload_json']),
+                'record' => self::decodeJson($row['record_json']),
                 'content_hash' => $row['content_hash'],
                 'event_sequence' => (int) $row['event_sequence'],
             ];
@@ -547,15 +532,7 @@ final class HistoricalKnowledgeRepository
 
         foreach ($this->pdo->query('SELECT * FROM hk_records ORDER BY event_sequence, record_id')->fetchAll() as $row) {
             try {
-                $payload = self::decodeJson($row['payload_json']);
-                $record = [
-                    'record_id' => $row['record_id'],
-                    'entity_type' => $row['entity_type'],
-                    'schema_version' => $row['schema_version'],
-                    'created_at' => $row['created_at'],
-                    'created_by' => $row['created_by'],
-                    'payload' => $payload,
-                ];
+                $record = self::decodeJson($row['record_json']);
                 if (!hash_equals($row['content_hash'], hash('sha256', self::encodeCanonical($record)))) {
                     $errors[] = 'record_hash_mismatch:' . $row['record_id'];
                 }
@@ -573,16 +550,7 @@ final class HistoricalKnowledgeRepository
 
         foreach ($this->pdo->query('SELECT * FROM hk_relations ORDER BY event_sequence, relation_id')->fetchAll() as $row) {
             try {
-                $evidenceRefs = self::decodeJson($row['evidence_refs_json']);
-                $relation = [
-                    'relation_id' => $row['relation_id'],
-                    'from_record_id' => $row['from_record_id'],
-                    'relation_type' => $row['relation_type'],
-                    'to_record_id' => $row['to_record_id'],
-                    'created_at' => $row['created_at'],
-                    'created_by' => $row['created_by'],
-                    'evidence_refs' => $evidenceRefs,
-                ];
+                $relation = self::decodeJson($row['relation_json']);
                 if (!hash_equals($row['content_hash'], hash('sha256', self::encodeCanonical($relation)))) {
                     $errors[] = 'relation_hash_mismatch:' . $row['relation_id'];
                 }
