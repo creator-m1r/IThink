@@ -166,10 +166,12 @@ final class SymbolicPathAnalyzer
                 }
                 $nextCondition = $condition;
                 $nextSources = $conditionSources;
+                $isContradictory = false;
                 foreach ($edge['predicates'] as $predicate) {
                     $atom = $predicate['atom'];
                     $polarity = $predicate['polarity'];
                     if (isset($nextCondition[$atom]) && $nextCondition[$atom] !== $polarity) {
+                        $isContradictory = true;
                         $nextSources[] = [
                             'atom' => $atom,
                             'existing_polarity' => $nextCondition[$atom],
@@ -186,7 +188,7 @@ final class SymbolicPathAnalyzer
                 }
                 $nextEdges = $edgePath;
                 $nextEdges[] = $edge['edge_key'];
-                if ($nextSources !== [] && $this->hasContradiction($nextSources)) {
+                if ($isContradictory) {
                     $paths[] = $this->pathRecord($edge['to'], $nextEdges, $nextCondition, $nextSources, 'CONTRADICTORY_PATH');
                     $advanced = true;
                     continue;
