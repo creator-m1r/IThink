@@ -60,7 +60,7 @@ final class OperationsResearchHandler implements ProcessorHandler
                 )
                 : ['status' => 'NOT_APPLICABLE', 'reason' => 'No feasible incumbent schedule was returned'];
             if (($result['verification']['independent_schedule_verifier']['valid'] ?? true) === false) {
-                throw new \\LogicException('Independent RCPSP schedule verification failed: '
+                throw new \LogicException('Independent RCPSP schedule verification failed: '
                     . implode('; ', $result['verification']['independent_schedule_verifier']['errors'] ?? []));
             }
         }
