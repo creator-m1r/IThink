@@ -309,3 +309,13 @@ The CLI initializes a local SQLite database at `var/memory/ithink.sqlite` and pa
 - Explicit initialization: `php bin/memory-init.php`
 
 The Engine's episodic buffer and structured rule store use SQL when a repository is injected. Tests or isolated callers that instantiate `Engine` without a repository retain the in-memory adapter. This is a deliberate dependency-injection boundary, not a second production knowledge store.
+
+
+## Repository document memory
+
+Full Markdown/TXT knowledge documents can be imported explicitly into SQL:
+`php bin/memory-import-docs.php`
+Optional relative roots can be supplied, for example:
+`php bin/memory-import-docs.php docs/architecture skills`
+
+The importer stores the complete source text in `memory_document_versions`, keeps immutable revisions and SHA-256 content hashes, records source rows, and stores document-identity extraction as unresolved evidence. It does not choose canonical document identities or automatically promote document contents into verified facts, algorithms, or skills. Import is explicit; it is not run automatically during ordinary CLI startup.
