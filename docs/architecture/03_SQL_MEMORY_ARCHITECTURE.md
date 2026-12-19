@@ -135,3 +135,27 @@ CLI импортирует seed-пакет автоматически тольк
 - Любое утверждение сохраняет статус проверки, область применимости и происхождение.
 - Временное состояние tick не следует путать с долговременной памятью.
 - Ошибка SQL-записи должна быть явной; нельзя молча переключаться на volatile memory.
+
+
+## 10. Repository document memory and source-preserving ingestion
+
+Migration `002_memory_documents.sql` adds:
+- `memory_documents`: stable document identity by repository-relative path and current-version pointer;
+- `memory_document_versions`: full immutable text, SHA-256, source row, repository ref, optional Git blob SHA, line/byte counts, identity extraction JSON, metadata, importer version;
+- `memory_document_ingestion_runs`: append-only run manifest and import outcome.
+
+A changed file appends a new document version. The current pointer may advance, but old text, hashes and source references remain immutable. The document source row is separately retained in `memory_sources`.
+
+The explicit `DocumentMemoryImporter` scans Markdown and TXT files under selected repository-relative roots. By default it scans `docs/` and `skills/`. It preserves complete text, classifies document families, computes SHA-256, and runs the existing read-only `DocumentIdentityExtractor`. Identity results remain unresolved; filename candidates and body mentions are not promoted to declarations or canonical identity decisions.
+
+Repository inventory snapshot dated 2026-12-19 found 684 Markdown/TXT candidates under `docs/` and `skills/`:
+- 357 architecture documents;
+- 151 human-thought algorithm documents;
+- 104 experiment records;
+- 48 skill-package documents;
+- 24 other documents (development, governance, principles, roadmap, sources, skill registry/templates).
+
+This is a repository tree inventory only. It does not mean the documents have already been imported into a local SQLite database. Run explicitly from a local checkout:
+`php bin/memory-import-docs.php`
+
+The importer does not automatically extract every paragraph into facts or algorithms. Full text is first preserved as a source document. A later extraction stage must create typed knowledge records with exact document-version references, provenance, claim boundaries, verification status, counterevidence and human review. No document text is automatically treated as true, executable, or validated.
