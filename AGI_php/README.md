@@ -94,7 +94,7 @@ php bin/ithink.php help
 php bin/ithink.php slice
 php bin/ithink.php slice --output text
 
-# Full test suite (173 checks in the latest completed PHP test step (run 50454658685; see EXP-81 CI evidence): core tick + AL-74…129 modules + Batch-2 slice + §6.4 failure scenarios + AL-195-A41 lineage regression fixtures)
+# Full test suite (202 check() assertions are present in tests/run.php after EXP-82; this suite has not yet been executed locally. The last observed 173-check GitHub Actions result predates EXP-82; CL prohibits further Actions runs without owner approval.)
 php tests/run.php
 ```
 
