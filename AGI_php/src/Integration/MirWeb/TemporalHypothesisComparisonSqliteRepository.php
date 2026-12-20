@@ -51,7 +51,10 @@ final class TemporalHypothesisComparisonSqliteRepository
         string $recordedAt
     ): array {
         $this->validateTimestamp($recordedAt);
-        foreach (['comparison_id', 'left_hypothesis_id', 'right_hypothesis_id', 'status'] as $field) {
+        foreach ([
+            'comparison_id', 'left_hypothesis_id', 'right_hypothesis_id', 'status',
+            'left_hypothesis_snapshot_sha256', 'right_hypothesis_snapshot_sha256',
+        ] as $field) {
             if (!isset($comparison[$field]) || !is_string($comparison[$field]) || trim($comparison[$field]) === '') {
                 throw new InvalidArgumentException('TEMPORAL_HISTORY_COMPARISON_FIELD_INVALID: ' . $field);
             }
@@ -73,6 +76,10 @@ final class TemporalHypothesisComparisonSqliteRepository
         $rightJson = $this->canonicalJson($rightHypothesis);
         $leftHash = hash('sha256', $leftJson);
         $rightHash = hash('sha256', $rightJson);
+        if (!hash_equals($leftHash, $comparison['left_hypothesis_snapshot_sha256'])
+            || !hash_equals($rightHash, $comparison['right_hypothesis_snapshot_sha256'])) {
+            throw new InvalidArgumentException('TEMPORAL_HISTORY_HYPOTHESIS_SNAPSHOT_FINGERPRINT_MISMATCH.');
+        }
 
         return $this->transaction(function () use (
             $comparison, $comparisonJson, $comparisonHash, $recordedAt,
@@ -154,7 +161,8 @@ final class TemporalHypothesisComparisonSqliteRepository
         string $decision,
         string $rationale,
         array $evidenceRefs,
-        string $recordedAt
+        string $recordedAt,
+        ?string $subjectHypothesisId = null
     ): array {
         foreach ([
             'evaluation_id' => $evaluationId,
@@ -167,6 +175,13 @@ final class TemporalHypothesisComparisonSqliteRepository
         }
         if (!in_array($decision, self::DECISIONS, true)) {
             throw new InvalidArgumentException('TEMPORAL_HISTORY_EVALUATION_DECISION_INVALID.');
+        }
+        if (in_array($decision, ['SUPPORTS', 'CHALLENGES'], true)
+            && ($subjectHypothesisId === null || trim($subjectHypothesisId) === '')) {
+            throw new InvalidArgumentException('TEMPORAL_HISTORY_EVALUATION_SUBJECT_REQUIRED.');
+        }
+        if ($subjectHypothesisId !== null && trim($subjectHypothesisId) === '') {
+            throw new InvalidArgumentException('TEMPORAL_HISTORY_EVALUATION_SUBJECT_INVALID.');
         }
         if (trim($rationale) === '') {
             throw new InvalidArgumentException('TEMPORAL_HISTORY_EVALUATION_RATIONALE_REQUIRED.');
@@ -184,6 +199,7 @@ final class TemporalHypothesisComparisonSqliteRepository
             'comparison_id' => $comparisonId,
             'reviewer_ref' => $reviewerRef,
             'decision' => $decision,
+            'subject_hypothesis_id' => $subjectHypothesisId,
             'rationale' => $rationale,
             'evidence_refs' => $evidenceRefs,
             'recorded_at' => $recordedAt,
@@ -193,13 +209,13 @@ final class TemporalHypothesisComparisonSqliteRepository
 
         return $this->transaction(function () use (
             $evaluationId, $comparisonId, $reviewerRef, $decision, $rationale,
-            $evidenceRefs, $hash, $recordedAt
+            $evidenceRefs, $hash, $recordedAt, $subjectHypothesisId
         ): array {
             $insert = $this->pdo->prepare(
                 'INSERT OR IGNORE INTO temporal_hypothesis_comparison_evaluation
-                (evaluation_id, comparison_id, reviewer_ref, decision, rationale,
+                (evaluation_id, comparison_id, reviewer_ref, decision, subject_hypothesis_id, rationale,
                  evidence_refs_json, evaluation_sha256, recorded_at)
-                VALUES (:id, :comparison_id, :reviewer, :decision, :rationale,
+                VALUES (:id, :comparison_id, :reviewer, :decision, :subject_hypothesis_id, :rationale,
                         :evidence_refs, :hash, :recorded_at)'
             );
             $insert->execute([
@@ -207,11 +223,26 @@ final class TemporalHypothesisComparisonSqliteRepository
                 ':comparison_id' => $comparisonId,
                 ':reviewer' => $reviewerRef,
                 ':decision' => $decision,
+                ':subject_hypothesis_id' => $subjectHypothesisId,
                 ':rationale' => $rationale,
                 ':evidence_refs' => $this->canonicalJson($evidenceRefs),
                 ':hash' => $hash,
                 ':recorded_at' => $recordedAt,
             ]);
+
+            if ($subjectHypothesisId !== null) {
+                $subject = $this->pdo->prepare(
+                    'SELECT 1 FROM temporal_hypothesis_comparison_snapshot
+                     WHERE comparison_id = :comparison_id AND hypothesis_id = :hypothesis_id'
+                );
+                $subject->execute([
+                    ':comparison_id' => $comparisonId,
+                    ':hypothesis_id' => $subjectHypothesisId,
+                ]);
+                if ($subject->fetchColumn() === false) {
+                    throw new InvalidArgumentException('TEMPORAL_HISTORY_EVALUATION_SUBJECT_NOT_IN_COMPARISON.');
+                }
+            }
 
             $verify = $this->pdo->prepare(
                 'SELECT evaluation_sha256 FROM temporal_hypothesis_comparison_evaluation
@@ -287,6 +318,7 @@ final class TemporalHypothesisComparisonSqliteRepository
             'evaluation_id' => $row['evaluation_id'],
             'reviewer_ref' => $row['reviewer_ref'],
             'decision' => $row['decision'],
+            'subject_hypothesis_id' => $row['subject_hypothesis_id'],
             'rationale' => $row['rationale'],
             'evidence_refs' => json_decode($row['evidence_refs_json'], true, 512, JSON_THROW_ON_ERROR),
             'evaluation_sha256' => $row['evaluation_sha256'],
@@ -347,9 +379,13 @@ final class TemporalHypothesisComparisonSqliteRepository
             throw new InvalidArgumentException('TEMPORAL_HISTORY_TIMESTAMP_MUST_BE_OFFSET_AWARE_ISO8601.');
         }
         try {
-            new DateTimeImmutable($value);
+            $date = new DateTimeImmutable($value);
         } catch (\\Exception $error) {
             throw new InvalidArgumentException('TEMPORAL_HISTORY_TIMESTAMP_INVALID.', 0, $error);
+        }
+        $errors = DateTimeImmutable::getLastErrors();
+        if ($errors !== false && ($errors['warning_count'] > 0 || $errors['error_count'] > 0)) {
+            throw new InvalidArgumentException('TEMPORAL_HISTORY_TIMESTAMP_INVALID_CALENDAR_VALUE.');
         }
     }
 }
