@@ -1,8 +1,4 @@
--- SOURCE TRANSCRIPTION from creator-m1r/mir_web:Rita/kb/21-artists.sql
--- Source blob: 565085e3fd3e4e318fe80fdf4130fb176912c3d9
--- Source data preserved; factual claims remain UNASSESSED pending independent review.
--- Reference-only: requires Rita's rita_entity/rita_fact/rita_link schema; do not execute in IThink.
-
+-- Персоны, годы жизни и страна художественной традиции.
 REPLACE INTO rita_entity (id, kind, title_ru, gender, note_ru) VALUES
 ('da_vinci','artist','Леонардо да Винчи','m',NULL),
 ('michelangelo','artist','Микеланджело','m','Скульптор и живописец'),
