@@ -51,6 +51,8 @@ final class TemporalHypothesisComparisonEngine
         foreach ($events as $event) {
             if (!is_array($event)
                 || ($event['format'] ?? null) !== 'ithink-temporal-event-candidate/1'
+                || ($event['execution_status'] ?? null) !== 'NOT_EXECUTABLE'
+                || ($event['replay_status'] ?? null) !== 'PROHIBITED'
                 || !isset($event['event_id'])
                 || !is_string($event['event_id'])
                 || trim($event['event_id']) === ''
