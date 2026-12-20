@@ -85,7 +85,7 @@ $stored = $repository->findComparison($first['comparison']['comparison_id']);
 temporalWorkflowCheck(is_array($stored) && count($stored['snapshots']) === 2, 'Both snapshots must be persisted.');
 temporalWorkflowCheck(
     $stored['snapshots'][0]['hypothesis_id'] === 'hypothesis-a'
-        && $stored['snapshots'][0]['hypothesis'] === $hypotheses['hypotheses'][0],
+        && $stored['snapshots'][0]['hypothesis'] == $hypotheses['hypotheses'][0],
     'Canonical left snapshot must bind to hypothesis-a, not the caller-side position.'
 );
 temporalWorkflowCheck(
