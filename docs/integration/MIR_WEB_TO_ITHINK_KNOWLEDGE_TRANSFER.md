@@ -87,14 +87,22 @@ IThink уже имеет другую, более общую SQL-память:
 
 | Артефакт | Новый путь IThink | Статус |
 |---|---|---|
-| Базовая схема сущностей/связей/фактов Риты | `AGI_php/knowledge/mir_web/source/kb/20-knowledge-schema.sql` | Сохранена как исходная схема, не исполнять в IThink |
-| Русская морфология и парадигмы | `AGI_php/knowledge/mir_web/source/kb/04-nouns.sql` | Сохранена как исходный SQL-пакет |
-| Научные и инженерные формулы | `AGI_php/knowledge/mir_web/source/kb/27-formulas.sql` | Сохранён исходный SQL-пакет |
-| Контракт слоёв Риты | `AGI_php/knowledge/mir_web/source/contracts/layers.json` | Сохранён как исходный архитектурный контракт |
+| Русские части речи и парадигмы | `AGI_php/knowledge/mir_web/source/kb/04-nouns.sql` | 58 SQL tuples, совпадение количества с источником |
+| Корни слов, включая инженерные | `AGI_php/knowledge/mir_web/source/kb/11-roots.sql` | 182 SQL tuples, совпадение количества |
+| Словообразовательные модели и производные | `AGI_php/knowledge/mir_web/source/kb/12-wf-models.sql` | 103 SQL tuples: 8 моделей и 95 связей |
+| Базовая схема мира Риты | `AGI_php/knowledge/mir_web/source/kb/20-knowledge-schema.sql` | 7 таблиц, reference-only |
+| Художники, биографические утверждения и связи | `AGI_php/knowledge/mir_web/source/kb/21-artists.sql` | 88 SQL tuples, factual review pending |
+| Математические, физические и химические формулы | `AGI_php/knowledge/mir_web/source/kb/27-formulas.sql` | 52 SQL tuples |
+| Учёные, открытия, даты и области | `AGI_php/knowledge/mir_web/source/kb/35-science-people.sql` | 54 SQL tuples, factual review pending |
+| Контракт слоёв Риты | `AGI_php/knowledge/mir_web/source/contracts/layers.json` | Reference-only архитектурный контракт |
+| Манифест происхождения и сверки | `AGI_php/knowledge/mir_web/MANIFEST.json` | SHA исходных blob, пути, counts и статусы |
 | Политика допуска кандидатов | `AGI_php/src/Integration/MirWeb/MirWebCandidateAdmissionPolicy.php` | Адаптированный PHP-код |
 | Импорт кандидата в SQL Memory Core | `AGI_php/src/Integration/MirWeb/MirWebCandidateImporter.php` | Адаптированный PHP-код, локальная проверка не выполнена |
+| Классификация существенных признаков | `AGI_php/src/Integration/MirWeb/EntityEssenceClassifier.php` | Порт алгоритма essential/typical/accidental |
 
-Исходные файлы в MIR Web не изменялись. SQL-пакеты сохранены отдельно и не выполняются автоматически.
+SQL data tuples в шести seed-файлах сверены по количеству с исходными файлами. Комментарии и форматирование нормализованы, поэтому это не побайтные Git blob-копии. Все SQL-файлы оставлены как исходные данные и не выполняются автоматически. Фактическое содержимое ещё не прошло независимую проверку.
+
+Исходные файлы в MIR Web не изменялись.
 
 ## 4. Что намеренно не копируется напрямую
 
@@ -153,7 +161,7 @@ IThink уже имеет другую, более общую SQL-память:
 
 - MIR Web и IThink были прочитаны через GitHub; MIR Web закрытый, доступ подтверждён.
 - В IThink перенесены семь выбранных SQL-файлов (с сохранением всех SQL data tuples, но с нормализацией комментариев/форматирования) и JSON-контракт слоёв; это частичный пакет, не полная выгрузка базы.
-- Добавлены два PHP-компонента для безопасного импорта кандидатов.
+- Добавлены два PHP-компонента для безопасного импорта кандидатов и один порт алгоритма классификации сущностей.
 - Код не был выполнен локально в checkout, PHP lint и тесты не запускались.
 - Действующие миграции IThink 001–008 не изменялись.
 - GitHub Actions не запускались.
