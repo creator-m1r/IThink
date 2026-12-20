@@ -341,3 +341,12 @@ PHP lint и тесты не запускались; GitHub Actions не испо
 Введён лимит количества гипотез: по умолчанию 256, максимум 10 000. При превышении генерация завершается явной ошибкой; ветви не отбрасываются молча. Время — offset-aware ISO-8601 с точностью до секунды и полуоткрытыми интервалами.
 
 PHP lint и тесты не запускались; GitHub Actions не использовались.
+
+
+## Temporal hypothesis comparison
+
+The new pure component `TemporalHypothesisComparisonEngine.php` compares only caller-selected hypothesis pairs. It revalidates every hypothesis against the supplied reviewed assertions and event evidence catalogue, including source assertion IDs, entity/property references, value fingerprints, exact valid-time coverage, event ownership, and evidence references.
+
+Two hypotheses are comparable only when scope ID, entity, property, and exact half-open valid-time interval match. Other pairs are explicitly `NOT_COMPARABLE`. Comparison records preserve shared and side-specific evidence references, incompatible assertion pairs, explicit evidence classifications, and caller-policy evidence-class gaps. Classification is never inferred from evidence text. `TemporalEventEnvelopeFactory` now preserves explicit evidence classification metadata in its deterministic event identity.
+
+The engine does not determine truth, rank hypotheses, select a winner, vote, reconstruct state, or promote facts. Missing evidence is not evidence of absence. Comparison history and SQL persistence are not implemented. Local PHP lint/tests remain NOT_RUN; GitHub Actions are not used.
