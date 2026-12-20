@@ -67,3 +67,5 @@ GitHub Actions must not be used.
 - `src/Integration/MirWeb/LearningCorpusPartitioner.php`: deterministic source/chapter/paragraph partitioning with every-Nth holdout, stable manifest and no confirmation eligibility without holdout. Test: `php AGI_php/tests/mir_web_corpus_partitioner.php`.
 
 Both are adapted PHP components; tests are authored but not executed locally.
+
+- `src/Integration/MirWeb/KnowledgeGraphRingTraversal.php`: bounded deterministic bidirectional ring traversal, directional `out()`, nearest-path and analogy candidate lookup. Test: `php AGI_php/tests/mir_web_graph_ring_traversal.php`.
