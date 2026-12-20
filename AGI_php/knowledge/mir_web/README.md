@@ -179,3 +179,14 @@ These are adapted PHP components; tests are authored but not executed locally.
 - No transition inference, state reconstruction, majority vote, automatic selection, SQL persistence or fact promotion is performed.
 - Default branch cap is 256 (maximum 10,000); overflow fails without truncation. Time intervals use whole-second, offset-aware ISO-8601 and half-open semantics.
 - PHP lint and fixture execution remain `NOT_RUN`; GitHub Actions were not used.
+
+
+## Temporal hypothesis comparison
+
+Добавлены `TemporalHypothesisComparisonEngine.php` и `mir_web_temporal_hypothesis_comparison_engine.php`. Сравнение выполняется только для явно переданных пар гипотез. Перед сравнением каждый hypothesis ID повторно проверяется по исходным reviewed assertions и evidence каталогу: entity/property refs, value fingerprint, valid-time coverage, event ownership и полные ссылки evidence/event должны совпадать.
+
+Сопоставимы только гипотезы с одинаковыми scope ID, сущностью, свойством и точным полуоткрытым временным интервалом. Остальные получают `NOT_COMPARABLE`. Для сопоставимых пар сохраняются общие и уникальные evidence IDs, пары противоречащих assertion IDs, явные классы `DIRECT`/`INDIRECT`/`ASSUMPTION` и неизвестные классификации. Классы не угадываются из текста. Event envelope factory теперь сохраняет явную классификацию evidence и включает её в fingerprint; повторяющийся evidence ID с противоречивыми классами отклоняется.
+
+Требуемые классы доказательств задаются вызывающей стороной. Отсутствие класса — это пробел предоставленного набора, не доказательство отсутствия факта. Нет рейтинга, голосования, победителя, реконструкции или автоматического повышения до факта. Лимит сравнений по умолчанию 512, максимум 10 000; превышение завершается ошибкой без усечения. История сравнений и SQL persistence не реализованы.
+
+PHP lint и тесты — NOT_RUN; GitHub Actions не использовались.
