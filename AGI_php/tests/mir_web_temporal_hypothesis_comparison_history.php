@@ -49,6 +49,10 @@ temporalHistoryCheck($retry['status'] === 'ALREADY_RECORDED_IDENTICALLY', 'Ident
 $loaded = $repository->findComparison('comparison-001');
 temporalHistoryCheck(is_array($loaded) && count($loaded['snapshots']) === 2, 'Both exact source snapshots must be readable.');
 temporalHistoryCheck($loaded['comparison']['comparison_id'] === 'comparison-001', 'Comparison JSON must round-trip.');
+temporalHistoryCheck(
+    $loaded['snapshots'][0]['snapshot_sha256'] === 'a7407793f5af6e90f548eb3186e7f8d11829035b60b1f6bd4404827105d186be',
+    'Exact source hypothesis snapshot hash must be preserved.'
+);
 
 $evaluation = $repository->appendEvaluation(
     'evaluation-001',
@@ -71,6 +75,43 @@ $evaluationRetry = $repository->appendEvaluation(
 temporalHistoryCheck($evaluation['status'] === 'APPENDED', 'Human evaluation must append a new event.');
 temporalHistoryCheck($evaluationRetry['status'] === 'ALREADY_APPENDED_IDENTICALLY', 'Evaluation retry must be idempotent.');
 temporalHistoryCheck(count($repository->listEvaluations('comparison-001')) === 1, 'Retry must not duplicate evaluation history.');
+temporalHistoryCheck(
+    $repository->listEvaluations('comparison-001')[0]['subject_hypothesis_id'] === null,
+    'Unscoped evidence requests must remain distinct from hypothesis-specific decisions.'
+);
+
+ $failed = false;
+try {
+    $changedSnapshot = $left;
+    $changedSnapshot['state_value_fingerprint'] = 'tampered-value';
+    $repository->recordComparison($comparison, $changedSnapshot, $right, $recordedAt);
+} catch (InvalidArgumentException $error) {
+    $failed = str_contains($error->getMessage(), 'FINGERPRINT_MISMATCH');
+}
+temporalHistoryCheck($failed, 'A changed source snapshot must fail before persistence.');
+
+$failed = false;
+try {
+    $pdo->beginTransaction();
+    $repository->appendEvaluation(
+        'evaluation-invalid-subject',
+        'comparison-001',
+        'reviewer:opaque-1',
+        'SUPPORTS',
+        'The subject reference does not belong to this comparison.',
+        [],
+        '2026-12-20T09:04:00+01:00',
+        'hypothesis-not-in-comparison'
+    );
+} catch (PDOException $error) {
+    $failed = $pdo->inTransaction()
+        && str_contains($error->getMessage(), 'FOREIGN KEY');
+} finally {
+    if ($pdo->inTransaction()) {
+        $pdo->rollBack();
+    }
+}
+temporalHistoryCheck($failed, 'Invalid subject must roll back to the nested savepoint and preserve outer transaction.');
 
 $failed = false;
 try {
