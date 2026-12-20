@@ -214,3 +214,14 @@ Only one pair is processed per call. A batch API is intentionally absent so call
 The workflow never calls appendEvaluation, selects a winner, ranks hypotheses, votes, reconstructs state, or promotes facts. Human review remains a separate explicit repository operation. The workflow does not generate timestamps or mutate its input arrays.
 
 Fixture file: AGI_php/tests/mir_web_temporal_hypothesis_comparison_workflow.php. PHP lint and test execution remain NOT_RUN; GitHub Actions are not used. This is explicit workflow wiring, not general Memory Core integration or reviewer UI/authorization.
+
+
+## Temporal hypothesis review workflow
+
+Added `TemporalHypothesisReviewWorkflow.php` as the explicit human-review boundary over persisted comparison history. `submitDecision()` accepts one caller-supplied evaluation ID, comparison ID, opaque reviewer reference, decision, rationale, evidence references, explicit recorded_at and optional subject hypothesis ID. It verifies that the comparison exists, that its stored content/snapshots pass repository integrity checks, and that any named subject is one of the exact two compared hypotheses.
+
+`SUPPORTS` and `CHALLENGES` require both a subject hypothesis and at least one evidence reference. `NEEDS_MORE_EVIDENCE`, `DEFERRED` and `WITHDRAWN` can remain unscoped. Evidence references are opaque non-empty strings only: this component does not fetch or authenticate sources, inspect their contents, or prove independence. Reviewer references are opaque too; authentication, authorization, roles and signatures belong to an external security layer.
+
+Review events are appended through the existing immutable SQLite repository. Identical retries are idempotent; changed content under a reused evaluation ID is rejected. `readHistory()` returns insertion-order history, not causal or valid-time order. Human decisions never become algorithmic truth, never promote hypotheses to facts, and never select a winner. No timestamps are generated.
+
+Fixture: `AGI_php/tests/mir_web_temporal_hypothesis_review_workflow.php`. PHP lint and execution remain NOT_RUN; GitHub Actions are not used. Reviewer security, evidence dereferencing/verification, UI and general Memory Core wiring remain outside this component.
