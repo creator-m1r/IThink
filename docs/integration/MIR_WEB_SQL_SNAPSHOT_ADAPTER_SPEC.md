@@ -1,6 +1,6 @@
 # MIR Web SQL snapshot adapter — normative specification
 
-**Status:** PARTIAL IMPLEMENTATION — statement lexer, INSERT/REPLACE parser, CREATE TABLE schema-reference parser, narrow UPDATE operation parser, Git blob verifier and candidate factory committed; storage/importer not implemented  
+**Status:** PARTIAL IMPLEMENTATION — statement lexer, INSERT/REPLACE parser, CREATE TABLE schema-reference parser, narrow UPDATE operation parser, SQL operation candidate factory, Git blob verifier and row candidate factory committed; storage/importer not implemented  
 **Date:** 2026-12-20  
 **Target:** `creator-m1r/IThink` PHP 8.1+ / SQLite Memory Core  
 **Source:** selected immutable SQL snapshots from `creator-m1r/mir_web`  
@@ -347,6 +347,8 @@ Implemented and committed:
 - `AGI_php/tests/mir_web_sql_schema_dependency_registry.php` — fixtures for resolved, unresolved, missing, ambiguous and column-mismatch cases;
 - `AGI_php/src/Integration/MirWeb/SqlUpdateStatementParser.php` — passive parser for scalar UPDATE assignments and a restricted predicate AST; never applies the operation;
 - `AGI_php/tests/mir_web_sql_update_parser.php` — fixtures for assignment order, exact decimal literals, NULL, AND/equality/IS NULL, duplicate assignments and rejected expressions/OR;
+- `AGI_php/src/Integration/MirWeb/SqlOperationCandidateFactory.php` — creates deterministic, provenance-bound operation envelopes without applying or replaying changes;
+- `AGI_php/tests/mir_web_sql_operation_candidate_factory.php` — fixtures for stable identity, source/parser version differentiation, rights classification and unknown state preservation;
 - `AGI_php/src/Integration/MirWeb/SqlInsertStatementParser.php` — strict `INSERT`/`REPLACE ... VALUES` parser for string, integer, decimal and `NULL` literals; multi-row statements and qualified table names are retained;
 - `AGI_php/tests/mir_web_sql_insert_parser.php` — fixtures for multi-row inserts, quoted identifiers, exact decimal text, NULL vs empty string, unsupported expressions and column/value count mismatch;
 - `AGI_php/src/Integration/MirWeb/SqlRowCandidateFactory.php` — deterministic, length-prefixed SHA-256 candidate identity and provenance-complete candidate envelope; no persistence or promotion;
@@ -379,3 +381,8 @@ The schema parser extracts table identity, ordered column names, ordinal positio
 ### UPDATE parser implementation boundary
 
 The parser's output is an operation record, not a row candidate and not a fact. `predicate_status` is `STRUCTURALLY_PARSED_NOT_EVALUATED`; `pre_update_state.state_status` is `UNKNOWN_NOT_RECONSTRUCTED`; `post_update_state.state_status` is `NOT_COMPUTED`; `admission_status` is `OPERATION_CANDIDATE`; `execution_status` is `NOT_EXECUTABLE`. The restricted grammar deliberately requires a WHERE clause. A missing WHERE clause is rejected so a full-table mutation cannot be accidentally interpreted as a harmless row update. The implementation does not prove that the predicate uniquely identifies one row.
+
+
+### Operation candidate identity
+
+`SqlOperationCandidateFactory` is separate from `SqlRowCandidateFactory`: an UPDATE is not a row. Its identity includes origin repository, commit, path, source blob SHA, statement ordinal, a SHA-256 digest of table/assignments/predicate/original statement digest, and parser version. Each field is length-prefixed before hashing. The resulting envelope retains the operation AST, rights classification, exact source locator, and explicit unknown pre-state / uncomputed post-state. The factory refuses unknown rights classifications and any operation whose state/execution markers have been weakened. It does not itself verify source bytes; the caller must use `GitBlobShaVerifier` before invoking it.
