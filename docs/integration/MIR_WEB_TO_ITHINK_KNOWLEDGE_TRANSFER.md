@@ -239,3 +239,10 @@ IThink уже имеет другую, более общую SQL-память:
 Добавлен `SqlRowCandidateFactory`: формирует конверт `mir-web-sql-row-candidate/1`, включает репозиторий, commit, путь, blob SHA, координаты оператора, номер строки, исходные и декодированные значения, версию парсера и лицензионную классификацию. Идентификатор вычисляется SHA-256 от length-prefixed полей, поэтому границы полей однозначны. Повторный запуск с теми же данными даёт тот же fingerprint; смена source blob или версии парсера создаёт новый. Статусы жёстко остаются `CANDIDATE`, `NOT_EXECUTABLE`, `review_required=true`. Компонент только создаёт PHP-массив; записи в Memory Core пока не выполняются.
 
 Добавлен тест `mir_web_sql_row_candidate_factory.php`. Все новые тесты остаются `NOT_RUN`; PHP lint не запускался, GitHub Actions не использовались.
+
+
+## 20. Пассивный парсер CREATE TABLE
+
+Добавлен `SqlCreateTableParser.php`. Он преобразует `CREATE TABLE` только в справочное описание схемы: имя таблицы, порядок и номера столбцов, первый токен типа, точный исходный фрагмент аргументов типа, маркеры `NOT NULL` и inline PK/UNIQUE, а также распознаваемые классы ограничений PRIMARY KEY, UNIQUE, FOREIGN KEY и CHECK. Составные ключи сохраняются как списки столбцов. Неизвестные ограничения и хвостовые параметры таблицы сохраняются в исходном виде; выражения DEFAULT/CHECK/FOREIGN KEY не вычисляются. Повторяющиеся имена столбцов отклоняются. Результат имеет `SCHEMA_REFERENCE_ONLY` и `NOT_EXECUTABLE`.
+
+Добавлен `tests/mir_web_sql_create_table_parser.php`: проверяются quoted/qualified table name, `IF NOT EXISTS`, точный порядок столбцов, типовые аргументы, raw DEFAULT, NOT NULL, PK/UNIQUE/FK/CHECK, opaque table options и ошибки некорректной схемы. Тесты пока не запускались; PHP lint — `NOT_RUN`; GitHub Actions не использовались.
