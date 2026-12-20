@@ -82,6 +82,12 @@
       "source_blob_sha": "3304289d733c069deb5da253bce6dc9eb1a9fc00",
       "target_path": "AGI_php/src/Integration/MirWeb/EntityEssenceClassifier.php",
       "transfer_mode": "ALGORITHMIC_PORT"
+    },
+    {
+      "source_path": "Rita/brain/learning/RitaSelfLearn.php",
+      "source_blob_sha": "1c8b06dd217c88381eb34b2930a63adbca22d5a4",
+      "target_path": "AGI_php/src/Integration/MirWeb/LearningCorpusPartitioner.php",
+      "transfer_mode": "ALGORITHMIC_PORT_OF_CORPUS_PARTITION"
     }
   ],
   "validation": {
