@@ -47,6 +47,7 @@ final class TemporalHypothesisComparisonEngine
         }
 
         $evidenceByEvent = [];
+        $globalEvidenceClasses = [];
         foreach ($events as $event) {
             if (!is_array($event)
                 || ($event['format'] ?? null) !== 'ithink-temporal-event-candidate/1'
@@ -74,6 +75,10 @@ final class TemporalHypothesisComparisonEngine
                 if ($class !== null && !in_array($class, ['DIRECT', 'INDIRECT', 'ASSUMPTION'], true)) {
                     throw new InvalidArgumentException('TEMPORAL_COMPARISON_EVIDENCE_CLASS_INVALID: ' . $id);
                 }
+                if (array_key_exists($id, $globalEvidenceClasses) && $globalEvidenceClasses[$id] !== $class) {
+                    throw new InvalidArgumentException('TEMPORAL_COMPARISON_EVIDENCE_METADATA_CONFLICT: ' . $id);
+                }
+                $globalEvidenceClasses[$id] = $class;
                 $evidenceByEvent[$eventId][$id] = [
                     'classification' => $class,
                     'event_id' => $eventId,
@@ -230,6 +235,9 @@ final class TemporalHypothesisComparisonEngine
             }
             $leftId = $pair['left_hypothesis_id'];
             $rightId = $pair['right_hypothesis_id'];
+            if (strcmp($leftId, $rightId) > 0) {
+                [$leftId, $rightId] = [$rightId, $leftId];
+            }
             $pairKey = $leftId < $rightId ? $leftId . "\0" . $rightId : $rightId . "\0" . $leftId;
             if (isset($pairKeys[$pairKey])) {
                 throw new InvalidArgumentException('TEMPORAL_COMPARISON_PAIR_DUPLICATE.');
@@ -269,13 +277,7 @@ final class TemporalHypothesisComparisonEngine
 
             $evidenceClassifications = [];
             foreach (array_unique(array_merge($left['evidence_ids'], $right['evidence_ids'])) as $evidenceId) {
-                $class = null;
-                foreach ($evidenceByEvent as $catalogue) {
-                    if (isset($catalogue[$evidenceId])) {
-                        $class = $catalogue[$evidenceId]['classification'];
-                        break;
-                    }
-                }
+                $class = $globalEvidenceClasses[$evidenceId] ?? null;
                 $evidenceClassifications[$evidenceId] = $class ?? 'EVIDENCE_CLASSIFICATION_UNKNOWN';
             }
             ksort($evidenceClassifications, SORT_STRING);
