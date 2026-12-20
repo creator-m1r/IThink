@@ -1,7 +1,11 @@
--- SOURCE SNAPSHOT from creator-m1r/mir_web:Rita/kb/04-nouns.sql
--- Source blob: 7eb957294104178a3ea6b78de89729ecf36d62f0
--- Preserved as source data. Requires the complete Rita lexicon schema and is NOT
--- an executable IThink migration. Do not execute against the IThink Memory Core.
+-- Рита: части речи, грамматические категории и склонение существительных.
+-- Алгоритм (PHP, этапы 15–16) берёт основу леммы из rita_lemma и подставляет окончание нужной формы из
+-- rita_ending. 12 форм существительного: nom_sg gen_sg dat_sg acc_sg ins_sg prep_sg nom_pl gen_pl dat_pl acc_pl
+-- ins_pl prep_pl.
+--
+-- Винительный падеж зависит от одушевлённости: у неодушевлённых acc = nom, у одушевлённых acc = gen. Поэтому в
+-- таблице для неодушевлённого варианта acc_sg задан пустым (там, где именительный тоже без окончания), а выбор
+-- «как именительный или как родительный» делает алгоритм по признаку rita_lemma.anim. Это отмечено в note_ru парадигм.
 
 REPLACE INTO rita_pos (code, title_ru) VALUES
   ('NOUN', 'имя существительное'),
@@ -75,5 +79,5 @@ REPLACE INTO rita_ending (paradigm, gram, ending) VALUES
 REPLACE INTO rita_lemma (lemma, pos, paradigm, stem, gender, anim, aspect, trans, note_ru) VALUES
   ('стол',  'NOUN', 'noun_m', 'стол', 'm', 0, NULL, NULL, 'Неодушевлённое: acc = nom.'),
   ('полка', 'NOUN', 'noun_f', 'полк', 'f', 0, NULL, NULL, 'Неодушевлённое: acc = nom, основа полк-.'),
-  ('окно',  'NOUN', 'noun_n', 'окн', 'n', 0, NULL, NULL, 'Неодушевлённое: acc = nom, основа окн-.'),
+  ('окно',  'NOUN', 'noun_n', 'окн',  'n', 0, NULL, NULL, 'Неодушевлённое: acc = nom, основа окн-.'),
   ('пальто', 'NOUN', 'indecl', 'пальто', NULL, NULL, NULL, NULL, 'Несклоняемое существительное.');
