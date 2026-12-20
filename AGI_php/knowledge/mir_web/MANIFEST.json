@@ -14,6 +14,24 @@
       "transfer_status": "BYTE_EXACT_SOURCE_BLOB"
     },
     {
+      "source_path": "Rita/kb/05-adjectives.sql",
+      "source_blob_sha": "d0d47774c1206e19d1e2663723835b44c39b6afe",
+      "target_path": "AGI_php/knowledge/mir_web/source/kb/05-adjectives.sql",
+      "transfer_status": "BYTE_EXACT_SOURCE_BLOB"
+    },
+    {
+      "source_path": "Rita/kb/06-verbs.sql",
+      "source_blob_sha": "525f1e178cf1c091bd15483323a4d6b32753f499",
+      "target_path": "AGI_php/knowledge/mir_web/source/kb/06-verbs.sql",
+      "transfer_status": "BYTE_EXACT_SOURCE_BLOB"
+    },
+    {
+      "source_path": "Rita/kb/09-suffixes.sql",
+      "source_blob_sha": "62259a43d10d5f2233e4887159c3e0c4e00b3e2d",
+      "target_path": "AGI_php/knowledge/mir_web/source/kb/09-suffixes.sql",
+      "transfer_status": "BYTE_EXACT_SOURCE_BLOB"
+    },
+    {
       "source_path": "Rita/kb/11-roots.sql",
       "source_blob_sha": "420fc75974b41168d0e8c8a161dd761845ed043c",
       "target_path": "AGI_php/knowledge/mir_web/source/kb/11-roots.sql",
@@ -127,13 +145,13 @@
     }
   ],
   "validation": {
-    "remote_file_readback": "PASS",
+    "remote_file_readback": "PENDING",
     "source_vs_target_tuple_counts": "SUPERSEDED_BY_EXACT_BLOB_SHA_VERIFICATION",
     "php_lint": "NOT_RUN",
     "local_tests": "NOT_RUN",
     "database_import": "NOT_RUN",
     "github_actions": "NOT_USED",
-    "source_vs_target_blob_sha": "PASS_ALL_12_SQL_FILES_AND_LAYER_JSON"
+    "source_vs_target_blob_sha": "PASS_15_SQL_FILES_AND_LAYER_JSON"
   },
   "not_transferred": [
     "remaining Rita/kb/*.sql files not yet inventoried",
@@ -141,7 +159,6 @@
     "Rita/memory/<machine>/ and private conversation/experience data",
     "Rita/var, runtime databases, credentials, API keys, server configuration",
     "full Rita PHP brain and its tightly coupled runtime dependencies",
-    "Rita/kb/81…84-brain-*.sql initial seed files (exact filenames/inventory not yet confirmed)",
     "remaining Rita/kb/*.sql and Rita/kb/world/*.sql files not yet inventoried"
   ]
 }
