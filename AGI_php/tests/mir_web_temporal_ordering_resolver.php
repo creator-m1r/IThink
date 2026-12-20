@@ -46,7 +46,7 @@ $partial = $resolver->resolve([$a, $b, $c], [
     temporalOrderClaim('claim-ab-only', 'event-a', 'event-b'),
 ]);
 temporalOrderCheck($partial['resolution_status'] === 'ORDER_PARTIAL_AMBIGUOUS', 'Unconstrained events must remain ambiguous, not be ordered by array position.');
-temporalOrderCheck($partial['topological_layers'][1] === ['event-b', 'event-c'], 'Independent events must share an ambiguity layer.');
+temporalOrderCheck($partial['topological_layers'][0] === ['event-a', 'event-c'] && $partial['topological_layers'][1] === ['event-b'], 'Independent events must share an ambiguity layer.');
 
 $cycle = $resolver->resolve([$a, $b, $c], [
     temporalOrderClaim('claim-ab-cycle', 'event-a', 'event-b'),
@@ -55,6 +55,17 @@ $cycle = $resolver->resolve([$a, $b, $c], [
 ]);
 temporalOrderCheck($cycle['resolution_status'] === 'ORDER_CONFLICT_CYCLE', 'Contradictory precedence cycle must be reported.');
 temporalOrderCheck(count($cycle['cycle_event_ids']) === 3, 'Cycle members must be reported.');
+temporalOrderCheck($cycle['blocked_event_ids'] === ['event-a', 'event-b', 'event-c'], 'All nodes blocked by a cycle must be reported separately.');
+
+$tail = temporalOrderEvent('event-tail');
+$cycleWithTail = $resolver->resolve([$a, $b, $c, $tail], [
+    temporalOrderClaim('claim-ab-tail', 'event-a', 'event-b'),
+    temporalOrderClaim('claim-bc-tail', 'event-b', 'event-c'),
+    temporalOrderClaim('claim-ca-tail', 'event-c', 'event-a'),
+    temporalOrderClaim('claim-ct-tail', 'event-c', 'event-tail'),
+]);
+temporalOrderCheck($cycleWithTail['cycle_event_ids'] === ['event-a', 'event-b', 'event-c'], 'Downstream blocked events must not be mislabeled as cycle members.');
+temporalOrderCheck($cycleWithTail['blocked_event_ids'] === ['event-a', 'event-b', 'event-c', 'event-tail'], 'Downstream blocked events must remain visible.');
 
 $failed = false;
 try {
