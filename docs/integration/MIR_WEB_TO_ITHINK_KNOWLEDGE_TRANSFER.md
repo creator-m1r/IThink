@@ -158,3 +158,8 @@ IThink уже имеет другую, более общую SQL-память:
 - Действующие миграции IThink 001–008 не изменялись.
 - GitHub Actions не запускались.
 - Полный импорт всех таблиц Риты, лексикона, machine memory и интеграция всех PHP-модулей не заявляются.
+
+
+## 8. Additional algorithm port
+
+`EntityEssenceClassifier` ports the essential/typical/accidental trait distinction from Rita's world graph into a pure PHP IThink component. It returns candidate-level MATCH/REJECT/INDETERMINATE results, preserves unknown observations, and does not merge entities. Its local validation plan is EXP-107; no execution is claimed.
