@@ -68,8 +68,9 @@ Some world SQL contains DELETE/REPLACE operations. These are preserved as source
 - `src/Integration/MirWeb/SqlInsertStatementParser.php` parses the narrow `INSERT`/`REPLACE ... VALUES` grammar and preserves original literal tokens plus decoded typed values.
 - `src/Integration/MirWeb/SqlRowCandidateFactory.php` builds deterministic provenance-complete candidate envelopes without storing or promoting them.
 - `src/Integration/MirWeb/SqlSchemaDependencyRegistry.php` resolves schema references only through explicit data declarations; it never guesses dependencies.
-- Local fixtures: `tests/mir_web_sql_statement_lexer.php`, `tests/mir_web_git_blob_sha_verifier.php`, `tests/mir_web_sql_insert_parser.php`, `tests/mir_web_sql_create_table_parser.php`, `tests/mir_web_sql_row_candidate_factory.php`, `tests/mir_web_sql_schema_dependency_registry.php`. They are authored but not yet run.
-- The UPDATE parser, broader dialect coverage, dependency-declaration file integration, SQL candidate persistence/importer and rights-gate integration are not implemented. The current dependency registry is in-memory only. See the [normative adapter specification](../../../docs/integration/MIR_WEB_SQL_SNAPSHOT_ADAPTER_SPEC.md).
+- `src/Integration/MirWeb/SqlUpdateStatementParser.php` converts a narrow UPDATE grammar into a passive operation candidate with a restricted predicate AST and explicitly unknown pre-/post-state.
+- Local fixtures: `tests/mir_web_sql_statement_lexer.php`, `tests/mir_web_git_blob_sha_verifier.php`, `tests/mir_web_sql_insert_parser.php`, `tests/mir_web_sql_create_table_parser.php`, `tests/mir_web_sql_row_candidate_factory.php`, `tests/mir_web_sql_schema_dependency_registry.php`, `tests/mir_web_sql_update_parser.php`. They are authored but not yet run.
+- Broader SQL dialect coverage, dependency-declaration file integration, SQL candidate/operation persistence and rights-gate integration are not implemented. The current dependency registry is in-memory only. UPDATE parsing is limited to scalar assignments and equality/IS NULL predicates joined by AND; it does not apply changes or reconstruct prior state. See the [normative adapter specification](../../../docs/integration/MIR_WEB_SQL_SNAPSHOT_ADAPTER_SPEC.md).
 
 ## Adapted PHP components
 
