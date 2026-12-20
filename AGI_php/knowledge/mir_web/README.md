@@ -67,8 +67,9 @@ Some world SQL contains DELETE/REPLACE operations. These are preserved as source
 - `src/Integration/MirWeb/SqlCreateTableParser.php` extracts ordered columns, type declarations, key constraints and opaque table options as a passive schema reference.
 - `src/Integration/MirWeb/SqlInsertStatementParser.php` parses the narrow `INSERT`/`REPLACE ... VALUES` grammar and preserves original literal tokens plus decoded typed values.
 - `src/Integration/MirWeb/SqlRowCandidateFactory.php` builds deterministic provenance-complete candidate envelopes without storing or promoting them.
-- Local fixtures: `tests/mir_web_sql_statement_lexer.php`, `tests/mir_web_git_blob_sha_verifier.php`, `tests/mir_web_sql_insert_parser.php`, `tests/mir_web_sql_create_table_parser.php`, `tests/mir_web_sql_row_candidate_factory.php`. They are authored but not yet run.
-- The UPDATE parser, full dialect coverage, dependency registry, candidate persistence/importer and rights-gate integration are not implemented. See the [normative adapter specification](../../../docs/integration/MIR_WEB_SQL_SNAPSHOT_ADAPTER_SPEC.md).
+- `src/Integration/MirWeb/SqlSchemaDependencyRegistry.php` resolves schema references only through explicit data declarations; it never guesses dependencies.
+- Local fixtures: `tests/mir_web_sql_statement_lexer.php`, `tests/mir_web_git_blob_sha_verifier.php`, `tests/mir_web_sql_insert_parser.php`, `tests/mir_web_sql_create_table_parser.php`, `tests/mir_web_sql_row_candidate_factory.php`, `tests/mir_web_sql_schema_dependency_registry.php`. They are authored but not yet run.
+- The UPDATE parser, broader dialect coverage, dependency-declaration file integration, SQL candidate persistence/importer and rights-gate integration are not implemented. The current dependency registry is in-memory only. See the [normative adapter specification](../../../docs/integration/MIR_WEB_SQL_SNAPSHOT_ADAPTER_SPEC.md).
 
 ## Adapted PHP components
 
