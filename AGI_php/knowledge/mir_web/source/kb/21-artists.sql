@@ -84,7 +84,7 @@ REPLACE INTO rita_fact (id, subject, predicate, object) VALUES
 ('levitan_born','levitan','born','1860'),('levitan_died','levitan','died','1900'),('levitan_country','levitan','country','Россия'),
 ('shishkin_born','shishkin','born','1832'),('shishkin_died','shishkin','died','1898'),('shishkin_country','shishkin','country','Россия'),
 ('serov_born','serov','born','1865'),('serov_died','serov','died','1911'),('serov_country','serov','country','Россия'),
-('vrubel_born','vrubel','died','1856'),('vrubel_died','vrubel','died','1910'),('vrubel_country','vrubel','country','Россия'),
+('vrubel_born','vrubel','born','1856'),('vrubel_died','vrubel','died','1910'),('vrubel_country','vrubel','country','Россия'),
 ('surikov_born','surikov','born','1848'),('surikov_died','surikov','died','1916'),('surikov_country','surikov','country','Россия'),
 ('rodin_born','rodin','born','1840'),('rodin_died','rodin','died','1917'),('rodin_country','rodin','country','Франция'),
 ('camille_claudel_born','camille_claudel','born','1864'),('camille_claudel_died','camille_claudel','died','1943'),('camille_claudel_country','camille_claudel','country','Франция');
