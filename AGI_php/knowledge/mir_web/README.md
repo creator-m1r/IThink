@@ -59,3 +59,11 @@ GitHub Actions must not be used.
 ## Ported algorithm: entity essence classification
 
 `AGI_php/src/Integration/MirWeb/EntityEssenceClassifier.php` adapts Rita's essential / typical / accidental trait model. It returns `MATCH`, `REJECT` or `INDETERMINATE`, preserves unknown observations, and never merges entity identities. Local test: `php AGI_php/tests/mir_web_essence_classifier.php` (NOT_STARTED). Contract: `docs/experiments/107_MIR_WEB_ESSENCE_CLASSIFIER.md`.
+
+
+## Additional algorithm ports
+
+- `src/Integration/MirWeb/EntityEssenceClassifier.php`: essential / typical / accidental trait evaluation; unknown observations remain unknown. Test: `php AGI_php/tests/mir_web_essence_classifier.php`.
+- `src/Integration/MirWeb/LearningCorpusPartitioner.php`: deterministic source/chapter/paragraph partitioning with every-Nth holdout, stable manifest and no confirmation eligibility without holdout. Test: `php AGI_php/tests/mir_web_corpus_partitioner.php`.
+
+Both are adapted PHP components; tests are authored but not executed locally.
