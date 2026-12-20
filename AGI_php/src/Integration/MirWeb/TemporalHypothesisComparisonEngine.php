@@ -153,6 +153,11 @@ final class TemporalHypothesisComparisonEngine
             if (!is_string($id) || trim($id) === '' || isset($hypothesisById[$id])) {
                 throw new InvalidArgumentException('TEMPORAL_COMPARISON_HYPOTHESIS_ID_INVALID_OR_DUPLICATE.');
             }
+            foreach (['scope_id', 'entity_ref', 'property_ref', 'state_value_fingerprint'] as $field) {
+                if (!is_string($hypothesis[$field]) || trim($hypothesis[$field]) === '') {
+                    throw new InvalidArgumentException('TEMPORAL_COMPARISON_HYPOTHESIS_FIELD_INVALID: ' . $field);
+                }
+            }
             $interval = $hypothesis['valid_interval'];
             if (!is_array($interval) || !isset($interval['from'], $interval['to'])
                 || ($interval['semantics'] ?? '[FROM, TO)') !== '[FROM, TO)') {
@@ -188,13 +193,31 @@ final class TemporalHypothesisComparisonEngine
             }
             $evidenceIds = $this->sortedUnique($evidenceIds);
             $eventIds = $this->sortedUnique($eventIds);
-            if (isset($hypothesis['evidence_ids'])
-                && $this->sortedUnique($hypothesis['evidence_ids']) !== $evidenceIds) {
-                throw new InvalidArgumentException('TEMPORAL_COMPARISON_HYPOTHESIS_EVIDENCE_MISMATCH: ' . $id);
+            if (isset($hypothesis['evidence_ids'])) {
+                if (!is_array($hypothesis['evidence_ids'])) {
+                    throw new InvalidArgumentException('TEMPORAL_COMPARISON_HYPOTHESIS_EVIDENCE_INVALID: ' . $id);
+                }
+                foreach ($hypothesis['evidence_ids'] as $evidenceId) {
+                    if (!is_string($evidenceId) || trim($evidenceId) === '') {
+                        throw new InvalidArgumentException('TEMPORAL_COMPARISON_HYPOTHESIS_EVIDENCE_INVALID: ' . $id);
+                    }
+                }
+                if ($this->sortedUnique($hypothesis['evidence_ids']) !== $evidenceIds) {
+                    throw new InvalidArgumentException('TEMPORAL_COMPARISON_HYPOTHESIS_EVIDENCE_MISMATCH: ' . $id);
+                }
             }
-            if (isset($hypothesis['supporting_event_ids'])
-                && $this->sortedUnique($hypothesis['supporting_event_ids']) !== $eventIds) {
-                throw new InvalidArgumentException('TEMPORAL_COMPARISON_HYPOTHESIS_EVENT_MISMATCH: ' . $id);
+            if (isset($hypothesis['supporting_event_ids'])) {
+                if (!is_array($hypothesis['supporting_event_ids'])) {
+                    throw new InvalidArgumentException('TEMPORAL_COMPARISON_HYPOTHESIS_EVENT_INVALID: ' . $id);
+                }
+                foreach ($hypothesis['supporting_event_ids'] as $eventId) {
+                    if (!is_string($eventId) || trim($eventId) === '') {
+                        throw new InvalidArgumentException('TEMPORAL_COMPARISON_HYPOTHESIS_EVENT_INVALID: ' . $id);
+                    }
+                }
+                if ($this->sortedUnique($hypothesis['supporting_event_ids']) !== $eventIds) {
+                    throw new InvalidArgumentException('TEMPORAL_COMPARISON_HYPOTHESIS_EVENT_MISMATCH: ' . $id);
+                }
             }
             $hypothesisById[$id] = [
                 'hypothesis_id' => $id,
