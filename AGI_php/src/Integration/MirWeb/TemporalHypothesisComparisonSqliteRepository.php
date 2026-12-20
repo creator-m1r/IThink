@@ -329,18 +329,26 @@ final class TemporalHypothesisComparisonSqliteRepository
     private function transaction(callable $operation): mixed
     {
         $ownsTransaction = !$this->pdo->inTransaction();
+        $savepoint = 'temporal_history_repository_operation';
         if ($ownsTransaction) {
             $this->pdo->beginTransaction();
+        } else {
+            $this->pdo->exec('SAVEPOINT ' . $savepoint);
         }
         try {
             $result = $operation();
             if ($ownsTransaction) {
                 $this->pdo->commit();
+            } else {
+                $this->pdo->exec('RELEASE SAVEPOINT ' . $savepoint);
             }
             return $result;
-        } catch (\Throwable $error) {
+        } catch (\\Throwable $error) {
             if ($ownsTransaction && $this->pdo->inTransaction()) {
                 $this->pdo->rollBack();
+            } elseif ($this->pdo->inTransaction()) {
+                $this->pdo->exec('ROLLBACK TO SAVEPOINT ' . $savepoint);
+                $this->pdo->exec('RELEASE SAVEPOINT ' . $savepoint);
             }
             throw $error;
         }
