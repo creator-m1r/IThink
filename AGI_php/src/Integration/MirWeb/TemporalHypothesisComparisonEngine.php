@@ -32,15 +32,29 @@ final class TemporalHypothesisComparisonEngine
         array $events,
         array $pairs,
         array $requiredEvidenceClasses = [],
-        int $maxComparisons = 512
+        int $maxComparisons = 512,
+        int $maxEvents = 10000,
+        int $maxAssertions = 10000,
+        int $maxHypotheses = 10000,
+        int $maxEvidenceReferences = 50000,
+        int $maxAssertionDisagreements = 10000
     ): array {
         if (($hypothesisSet['format'] ?? null) !== self::HYPOTHESES_FORMAT
             || !isset($hypothesisSet['hypotheses'])
             || !is_array($hypothesisSet['hypotheses'])) {
             throw new InvalidArgumentException('TEMPORAL_COMPARISON_HYPOTHESIS_SET_INVALID.');
         }
-        if ($maxComparisons < 1 || $maxComparisons > 10000) {
+        if ($maxComparisons < 1 || $maxComparisons > 10000
+            || $maxEvents < 1 || $maxEvents > 10000
+            || $maxAssertions < 1 || $maxAssertions > 10000
+            || $maxHypotheses < 1 || $maxHypotheses > 10000
+            || $maxEvidenceReferences < 1 || $maxEvidenceReferences > 50000
+            || $maxAssertionDisagreements < 1 || $maxAssertionDisagreements > 100000) {
             throw new InvalidArgumentException('TEMPORAL_COMPARISON_LIMIT_OUT_OF_RANGE.');
+        }
+        if (count($events) > $maxEvents || count($assertions) > $maxAssertions
+            || count($hypothesisSet['hypotheses']) > $maxHypotheses) {
+            throw new InvalidArgumentException('TEMPORAL_COMPARISON_INPUT_LIMIT_EXCEEDED: no partial result was produced.');
         }
         if ($pairs === []) {
             throw new InvalidArgumentException('TEMPORAL_COMPARISON_EXPLICIT_PAIRS_REQUIRED.');
@@ -48,6 +62,7 @@ final class TemporalHypothesisComparisonEngine
 
         $evidenceByEvent = [];
         $globalEvidenceClasses = [];
+        $evidenceReferenceCount = 0;
         foreach ($events as $event) {
             if (!is_array($event)
                 || ($event['format'] ?? null) !== 'ithink-temporal-event-candidate/1'
@@ -70,6 +85,10 @@ final class TemporalHypothesisComparisonEngine
                     throw new InvalidArgumentException('TEMPORAL_COMPARISON_EVIDENCE_RECORD_INVALID: ' . $eventId);
                 }
                 $id = $item['evidence_id'];
+                $evidenceReferenceCount++;
+                if ($evidenceReferenceCount > $maxEvidenceReferences) {
+                    throw new InvalidArgumentException('TEMPORAL_COMPARISON_EVIDENCE_LIMIT_EXCEEDED.');
+                }
                 if (isset($evidenceByEvent[$eventId][$id])) {
                     throw new InvalidArgumentException('TEMPORAL_COMPARISON_EVIDENCE_DUPLICATE: ' . $id);
                 }
@@ -289,6 +308,10 @@ final class TemporalHypothesisComparisonEngine
 
             $disagreements = [];
             if ($left['value_fingerprint'] !== $right['value_fingerprint']) {
+                $disagreementCount = count($left['assertion_ids']) * count($right['assertion_ids']);
+                if ($disagreementCount > $maxAssertionDisagreements) {
+                    throw new InvalidArgumentException('TEMPORAL_COMPARISON_ASSERTION_DISAGREEMENT_LIMIT_EXCEEDED.');
+                }
                 foreach ($left['assertion_ids'] as $leftAssertionId) {
                     foreach ($right['assertion_ids'] as $rightAssertionId) {
                         $disagreements[] = [
