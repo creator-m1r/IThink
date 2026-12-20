@@ -43,6 +43,10 @@ All 28 SQL files and the layer contract are byte-exact copies: target Git blob S
 
 The general OpenCorpora-derived lexicon SQL and the large stress dictionary remain excluded pending license/provenance review. Other SQL files are inventoried but not yet curated for transfer.
 
+## Complete source inventory
+
+`SOURCE_INVENTORY.json` records the full non-truncated Git tree under `Rita/kb`: **3,741 files and 134 directories** (3,875 entries including the root). It stores source paths, Git blob/tree SHAs, sizes and object types; it does not copy the unselected files. The current 28 SQL snapshots are a curated subset, not a full database transfer.
+
 ## Adapted PHP components
 
 - `src/Integration/MirWeb/MirWebCandidateAdmissionPolicy.php` validates the Rita transfer envelope and forces imported records to remain `candidate`.
