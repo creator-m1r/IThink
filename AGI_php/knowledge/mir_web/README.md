@@ -63,8 +63,9 @@ Some world SQL contains DELETE/REPLACE operations. These are preserved as source
 ## SQL snapshot adapter
 
 - `src/Integration/MirWeb/SqlStatementLexer.php` splits source SQL into exact statement spans without execution.
-- `tests/mir_web_sql_statement_lexer.php` contains local fixtures; they are authored but not yet run.
-- The scalar parser, row importer and schema dependency registry are not implemented. See the [normative adapter specification](../../../docs/integration/MIR_WEB_SQL_SNAPSHOT_ADAPTER_SPEC.md).
+- `src/Integration/MirWeb/SqlInsertStatementParser.php` parses the narrow `INSERT`/`REPLACE ... VALUES` grammar and preserves original literal tokens plus decoded typed values.
+- `tests/mir_web_sql_statement_lexer.php` and `tests/mir_web_sql_insert_parser.php` contain local fixtures; they are authored but not yet run.
+- The Git blob verifier, schema dependency registry, UPDATE parser, candidate factory/storage and rights-gate integration are not implemented. See the [normative adapter specification](../../../docs/integration/MIR_WEB_SQL_SNAPSHOT_ADAPTER_SPEC.md).
 
 ## Adapted PHP components
 
