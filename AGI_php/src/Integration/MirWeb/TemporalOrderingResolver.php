@@ -153,29 +153,52 @@ final class TemporalOrderingResolver
         $cycleEventIds = [];
         if ($blockedEventIds !== []) {
             $colors = array_fill_keys(array_keys($eventIds), 0);
-            $stack = [];
-            $stackPositions = [];
-            $visit = function (string $id) use (&$visit, &$colors, &$stack, &$stackPositions, &$cycleEventIds, $adjacency): void {
-                $colors[$id] = 1;
-                $stackPositions[$id] = count($stack);
-                $stack[] = $id;
-                foreach (array_keys($adjacency[$id]) as $next) {
+            foreach (array_keys($eventIds) as $root) {
+                if ($colors[$root] !== 0) {
+                    continue;
+                }
+                $path = [];
+                $pathPositions = [];
+                $frames = [[
+                    'event_id' => $root,
+                    'neighbors' => array_keys($adjacency[$root]),
+                    'next_neighbor' => 0,
+                ]];
+                $colors[$root] = 1;
+                $pathPositions[$root] = 0;
+                $path[] = $root;
+
+                while ($frames !== []) {
+                    $frameIndex = count($frames) - 1;
+                    $eventId = $frames[$frameIndex]['event_id'];
+                    $neighborIndex = $frames[$frameIndex]['next_neighbor'];
+                    $neighbors = $frames[$frameIndex]['neighbors'];
+
+                    if ($neighborIndex >= count($neighbors)) {
+                        $colors[$eventId] = 2;
+                        unset($pathPositions[$eventId]);
+                        array_pop($frames);
+                        array_pop($path);
+                        continue;
+                    }
+
+                    $next = $neighbors[$neighborIndex];
+                    $frames[$frameIndex]['next_neighbor']++;
                     if ($colors[$next] === 0) {
-                        $visit($next);
+                        $colors[$next] = 1;
+                        $pathPositions[$next] = count($path);
+                        $path[] = $next;
+                        $frames[] = [
+                            'event_id' => $next,
+                            'neighbors' => array_keys($adjacency[$next]),
+                            'next_neighbor' => 0,
+                        ];
                     } elseif ($colors[$next] === 1) {
-                        $start = $stackPositions[$next];
-                        for ($i = $start; $i < count($stack); $i++) {
-                            $cycleEventIds[$stack[$i]] = true;
+                        $cycleStart = $pathPositions[$next];
+                        for ($i = $cycleStart; $i < count($path); $i++) {
+                            $cycleEventIds[$path[$i]] = true;
                         }
                     }
-                }
-                array_pop($stack);
-                unset($stackPositions[$id]);
-                $colors[$id] = 2;
-            };
-            foreach (array_keys($eventIds) as $id) {
-                if ($colors[$id] === 0) {
-                    $visit($id);
                 }
             }
             $cycleEventIds = array_keys($cycleEventIds);
