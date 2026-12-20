@@ -1,6 +1,6 @@
 # MIR Web SQL snapshot adapter — normative specification
 
-**Status:** PARTIAL IMPLEMENTATION — statement lexer, INSERT/REPLACE parser, CREATE TABLE schema-reference parser, narrow UPDATE operation parser, SQL operation candidate factory, Git blob verifier and row candidate factory committed; storage/importer not implemented  
+**Status:** PARTIAL IMPLEMENTATION — statement lexer, INSERT/REPLACE parser, CREATE TABLE schema-reference parser, narrow UPDATE operation parser, SQL row/operation candidate factories, temporal event envelope factory and Git blob verifier committed; temporal ordering, state reconstruction and temporal persistence not implemented  
 **Date:** 2026-12-20  
 **Target:** `creator-m1r/IThink` PHP 8.1+ / SQLite Memory Core  
 **Source:** selected immutable SQL snapshots from `creator-m1r/mir_web`  
@@ -386,3 +386,25 @@ The parser's output is an operation record, not a row candidate and not a fact. 
 ### Operation candidate identity
 
 `SqlOperationCandidateFactory` is separate from `SqlRowCandidateFactory`: an UPDATE is not a row. Its identity includes origin repository, commit, path, source blob SHA, statement ordinal, a SHA-256 digest of table/assignments/predicate/original statement digest, and parser version. Each field is length-prefixed before hashing. The resulting envelope retains the operation AST, rights classification, exact source locator, and explicit unknown pre-state / uncomputed post-state. The factory refuses unknown rights classifications and any operation whose state/execution markers have been weakened. It does not itself verify source bytes; the caller must use `GitBlobShaVerifier` before invoking it.
+
+
+## 24. Temporal event candidate envelope
+
+Added `AGI_php/src/Integration/MirWeb/TemporalEventEnvelopeFactory.php` and `AGI_php/tests/mir_web_temporal_event_envelope_factory.php`.
+
+The factory accepts an already-created, non-executable operation candidate, explicitly supplied temporal metadata and at least one evidence reference. It creates `ithink-temporal-event-candidate/1` with a deterministic SHA-256 identity. Its temporal axes are deliberately independent:
+
+- `source_order`: an explicit positive ordinal, or UNKNOWN;
+- `commit_time`: source-control commit metadata, or UNKNOWN;
+- `valid_time`: the time an assertion is claimed to apply in the represented domain, or UNKNOWN;
+- `observed_time`: when an observing/importing system recorded the evidence, or UNKNOWN.
+
+A timestamp is never copied from one axis to another. No wall-clock timestamp is generated. A known timestamp must carry an explicit basis; the supplied timestamp is normalized to an ISO-8601 offset-aware representation. Unknown axes must carry a null value.
+
+The envelope initializes ordering as `NOT_DERIVED`, both before/after states as `UNKNOWN_NOT_RECONSTRUCTED`, transition as `NOT_RECONSTRUCTED`, replay as `PROHIBITED`, and automatic fact promotion as false. Evidence references are retained with their role and optional locator/hash. Duplicate or missing evidence identifiers are rejected.
+
+This is an event-candidate envelope, not a temporal resolver. It does not infer that a larger ordinal or later commit timestamp establishes semantic precedence; does not establish entity identity; does not evaluate UPDATE predicates; does not infer state transitions; and does not persist to Memory Core. Ordering claims and temporal conflict resolution require a separately reviewed algorithm and explicit evidence.
+
+The fixture file covers deterministic identity, independent time axes, timezone retention, unknown valid time, no inferred ordering, unknown state preservation, non-executable/replay-prohibited status, changed temporal evidence producing a distinct identity, and rejection of malformed unknown-time/evidence inputs.
+
+Validation: PHP lint and the new fixture have **NOT_RUN** status. GitHub Actions were not used.
