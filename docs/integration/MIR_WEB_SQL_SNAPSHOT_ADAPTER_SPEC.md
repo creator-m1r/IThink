@@ -337,12 +337,15 @@ Implemented and committed:
 
 - `AGI_php/src/Integration/MirWeb/SqlStatementLexer.php` — deterministic statement slicing with quote/comment awareness, byte offsets and line/column positions;
 - `AGI_php/tests/mir_web_sql_statement_lexer.php` — local fixtures for comments, quoted semicolons, doubled quotes, backslash mode, CRLF, unterminated input and invalid UTF-8;
+- `AGI_php/src/Integration/MirWeb/GitBlobShaVerifier.php` — computes and verifies the exact Git SHA-1 blob object identifier from content bytes;
+- `AGI_php/tests/mir_web_git_blob_sha_verifier.php` — known-object, changed-content and mismatch fixtures;
 - `AGI_php/src/Integration/MirWeb/SqlInsertStatementParser.php` — strict `INSERT`/`REPLACE ... VALUES` parser for string, integer, decimal and `NULL` literals; multi-row statements and qualified table names are retained;
-- `AGI_php/tests/mir_web_sql_insert_parser.php` — fixtures for multi-row inserts, quoted identifiers, exact decimal text, NULL vs empty string, unsupported expressions and column/value count mismatch.
+- `AGI_php/tests/mir_web_sql_insert_parser.php` — fixtures for multi-row inserts, quoted identifiers, exact decimal text, NULL vs empty string, unsupported expressions and column/value count mismatch;
+- `AGI_php/src/Integration/MirWeb/SqlRowCandidateFactory.php` — deterministic, length-prefixed SHA-256 candidate identity and provenance-complete candidate envelope; no persistence or promotion;
+- `AGI_php/tests/mir_web_sql_row_candidate_factory.php` — idempotency, parser-version/source-blob differentiation and quarantine-state fixtures.
 
 Not implemented:
 
-- source Git blob verifier;
 - CREATE TABLE schema-reference parser;
 - UPDATE operation parser;
 - dependency registry;
@@ -350,6 +353,6 @@ Not implemented:
 - rights gate integration;
 - semantic promotion procedure.
 
-The existing `MirWebCandidateImporter` imports the distinct RitaCandidateStore JSON transfer format; it does not parse SQL files. The lexer and INSERT/REPLACE parser are read-only text processors. Parsed rows remain candidates and cannot establish the meaning or truth of a SQL row. The parser rejects expressions and trailing syntax rather than evaluating or guessing them.
+The existing `MirWebCandidateImporter` imports the distinct RitaCandidateStore JSON transfer format; it does not parse SQL files. The blob verifier, lexer, INSERT/REPLACE parser and candidate factory are read-only components. Candidate envelopes are constructed in memory only; no SQL rows are persisted into Memory Core yet. Parsed rows remain candidates and cannot establish the meaning or truth of a SQL row. The parser rejects expressions and trailing syntax rather than evaluating or guessing them.
 
 Local PHP lint and test execution remain `NOT_RUN`. GitHub Actions are not used. The current selected SQL snapshots remain reference-only and no database import is claimed.
