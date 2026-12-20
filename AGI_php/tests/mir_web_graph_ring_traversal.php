@@ -28,7 +28,7 @@ ringCheck(($rings['C']['back'] ?? null) === true, 'Incoming relation must be tra
 ringCheck(!isset($rings['Z']), 'Unlisted relation type must not be traversed.');
 
 ringCheck($graph->out('A', 'is_a') === ['B'], 'out() must preserve edge direction.');
-ringCheck($graph->out('B', 'is_a') === ['C'], 'Reverse traversal must not change out() direction.');
+ringCheck($graph->out('B', 'is_a') === [], 'Reverse traversal must not change out() direction.');
 
 $nearest = $graph->nearest('A', static fn(string $node): bool => $node === 'D', 2);
 ringCheck($nearest !== null && $nearest[0] === 'D' && $nearest[1] === ['A', 'B', 'D'], 'Nearest must return a deterministic path.');
