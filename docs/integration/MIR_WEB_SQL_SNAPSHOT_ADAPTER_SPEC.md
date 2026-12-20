@@ -1,6 +1,6 @@
 # MIR Web SQL snapshot adapter — normative specification
 
-**Status:** DESIGN / NOT IMPLEMENTED  
+**Status:** PARTIAL IMPLEMENTATION — statement lexer and fixtures committed; SQL parser/importer not implemented  
 **Date:** 2026-12-20  
 **Target:** `creator-m1r/IThink` PHP 8.1+ / SQLite Memory Core  
 **Source:** selected immutable SQL snapshots from `creator-m1r/mir_web`  
@@ -333,6 +333,23 @@ No stage may skip source provenance, parser diagnostics, or candidate quarantine
 
 ## 18. Current status
 
-This document is a specification only. No SQL snapshot parser, SQL row importer, schema loader or automatic promotion mechanism is claimed to exist. The existing `MirWebCandidateImporter` imports the distinct RitaCandidateStore JSON transfer format; it does not parse SQL files.
+Implemented and committed:
 
-The current selected SQL snapshots remain reference-only. Database import and local test execution are not performed by this specification.
+- `AGI_php/src/Integration/MirWeb/SqlStatementLexer.php` — deterministic statement slicing with quote/comment awareness, byte offsets and line/column positions;
+- `AGI_php/tests/mir_web_sql_statement_lexer.php` — local fixtures for comments, quoted semicolons, doubled quotes, backslash mode, CRLF, unterminated input and invalid UTF-8.
+
+Not implemented:
+
+- source Git blob verifier;
+- scalar literal parser;
+- CREATE TABLE schema-reference parser;
+- INSERT/REPLACE row parser;
+- UPDATE operation parser;
+- dependency registry;
+- SQL candidate storage/importer;
+- rights gate integration;
+- semantic promotion procedure.
+
+The existing `MirWebCandidateImporter` imports the distinct RitaCandidateStore JSON transfer format; it does not parse SQL files. The new lexer is a lexical component only and cannot establish the meaning or truth of a SQL row.
+
+Local PHP lint and test execution remain `NOT_RUN`. GitHub Actions are not used. The current selected SQL snapshots remain reference-only and no database import is claimed.
