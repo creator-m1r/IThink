@@ -88,6 +88,12 @@
       "source_blob_sha": "1c8b06dd217c88381eb34b2930a63adbca22d5a4",
       "target_path": "AGI_php/src/Integration/MirWeb/LearningCorpusPartitioner.php",
       "transfer_mode": "ALGORITHMIC_PORT_OF_CORPUS_PARTITION"
+    },
+    {
+      "source_path": "Rita/brain/knowledge/world/RitaRings.php",
+      "source_blob_sha": "545f2647feea0a6595af4520e3acd2e1b94419cb",
+      "target_path": "AGI_php/src/Integration/MirWeb/KnowledgeGraphRingTraversal.php",
+      "transfer_mode": "ALGORITHMIC_PORT_TO_ARRAY_EDGE_SNAPSHOT"
     }
   ],
   "validation": {
