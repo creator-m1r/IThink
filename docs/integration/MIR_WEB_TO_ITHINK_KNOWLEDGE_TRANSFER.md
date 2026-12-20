@@ -264,3 +264,12 @@ IThink уже имеет другую, более общую SQL-память:
 Результат не является INSERT-кандидатом или фактом: `operation_kind=ROW_UPDATE`, `admission_status=OPERATION_CANDIDATE`, `execution_status=NOT_EXECUTABLE`. Предикат структурно разобран, но не вычислен. Предыдущее состояние явно имеет `UNKNOWN_NOT_RECONSTRUCTED`, последующее — `NOT_COMPUTED`. Никакие строки не меняются, состояние не реконструируется. Это первая запись истории операций, а не механизм replay.
 
 Тесты и PHP lint не запускались; GitHub Actions не использовались.
+
+
+## 23. Детерминированный конверт UPDATE-операции
+
+Добавлены `SqlOperationCandidateFactory.php` и `mir_web_sql_operation_candidate_factory.php`. Фабрика отделена от `SqlRowCandidateFactory`, поскольку UPDATE — это операция над состоянием, а не новая строка. Fingerprint включает репозиторий, commit, путь, source blob SHA, ordinal оператора, SHA-256 структуры таблицы/присваиваний/предиката/исходного statement hash и версию парсера. Поля кодируются с length-prefix перед хешированием.
+
+Конверт сохраняет AST предиката, порядок присваиваний, source span, rights classification, `UNKNOWN_NOT_RECONSTRUCTED` и `NOT_COMPUTED`. Неизвестная классификация прав отклоняется. Изменение source blob или версии парсера создаёт отдельную идентичность. Фабрика не проверяет байты самостоятельно: вызывающий код обязан предварительно использовать `GitBlobShaVerifier`. Она не применяет операцию, не выполняет replay и не записывает её в Memory Core.
+
+Тесты и PHP lint не запускались; GitHub Actions не использовались.
