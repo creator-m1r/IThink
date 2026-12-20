@@ -165,3 +165,5 @@ These are adapted PHP components; tests are authored but not executed locally.
 - Entity identity resolution, event ordering, state reconstruction, SQL persistence and replay remain outside this component.
 - Conflict comparison is currently pairwise O(A²); no production scale claim is made.
 - PHP lint and fixture execution remain `NOT_RUN`; GitHub Actions were not used.
+
+- Temporal gap/conflict intervals currently use whole-second precision; fractional seconds are rejected to prevent silent truncation.
