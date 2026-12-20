@@ -117,29 +117,30 @@ final class TemporalOrderingResolver
         $remaining = $indegree;
         $processed = [];
         $hasAmbiguousLayer = false;
-        while (count($processed) < count($eventIds)) {
-            $ready = [];
-            foreach ($remaining as $id => $degree) {
-                if ($degree === 0 && !isset($processed[$id])) {
-                    $ready[] = $id;
-                }
+        $ready = [];
+        foreach ($remaining as $id => $degree) {
+            if ($degree === 0) {
+                $ready[] = $id;
             }
+        }
+
+        while ($ready !== []) {
             sort($ready, SORT_STRING);
-            if ($ready === []) {
-                break;
-            }
             if (count($ready) > 1) {
                 $hasAmbiguousLayer = true;
             }
             $layers[] = $ready;
+            $nextReady = [];
             foreach ($ready as $id) {
                 $processed[$id] = true;
-            }
-            foreach ($ready as $id) {
                 foreach (array_keys($adjacency[$id]) as $next) {
                     $remaining[$next]--;
+                    if ($remaining[$next] === 0) {
+                        $nextReady[] = $next;
+                    }
                 }
             }
+            $ready = $nextReady;
         }
 
         $blockedEventIds = [];
