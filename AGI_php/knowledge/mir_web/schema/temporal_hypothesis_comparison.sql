@@ -21,7 +21,7 @@ CREATE TABLE IF NOT EXISTS temporal_hypothesis_comparison_snapshot (
     snapshot_sha256 TEXT NOT NULL CHECK (length(snapshot_sha256) = 64),
     snapshot_json TEXT NOT NULL,
     PRIMARY KEY (comparison_id, side),
-    UNIQUE (comparison_id, hypothesis_id, side),
+    UNIQUE (comparison_id, hypothesis_id),
     FOREIGN KEY (comparison_id)
         REFERENCES temporal_hypothesis_comparison(comparison_id)
         ON UPDATE RESTRICT ON DELETE RESTRICT
@@ -50,6 +50,9 @@ CREATE TABLE IF NOT EXISTS temporal_hypothesis_comparison_evaluation (
     recorded_at TEXT NOT NULL,
     FOREIGN KEY (comparison_id)
         REFERENCES temporal_hypothesis_comparison(comparison_id)
+        ON UPDATE RESTRICT ON DELETE RESTRICT,
+    FOREIGN KEY (comparison_id, subject_hypothesis_id)
+        REFERENCES temporal_hypothesis_comparison_snapshot(comparison_id, hypothesis_id)
         ON UPDATE RESTRICT ON DELETE RESTRICT
 );
 
