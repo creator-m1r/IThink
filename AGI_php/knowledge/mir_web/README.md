@@ -50,3 +50,8 @@ php AGI_php/tests/mir_web_candidate_importer.php
 ```
 
 GitHub Actions must not be used.
+
+
+## Ported algorithm: entity essence classification
+
+`AGI_php/src/Integration/MirWeb/EntityEssenceClassifier.php` adapts Rita's essential / typical / accidental trait model. It returns `MATCH`, `REJECT` or `INDETERMINATE`, preserves unknown observations, and never merges entity identities. Local test: `php AGI_php/tests/mir_web_essence_classifier.php` (NOT_STARTED). Contract: `docs/experiments/107_MIR_WEB_ESSENCE_CLASSIFIER.md`.
