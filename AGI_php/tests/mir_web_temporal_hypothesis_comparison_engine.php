@@ -162,4 +162,14 @@ try {
 }
 temporalComparisonCheck($failed, 'Executable or replayable events must be rejected.');
 
+$failed = false;
+try {
+    $engine->compare($hypotheses, $assertions, $events, [
+        ['left_hypothesis_id' => 'hypothesis-a', 'right_hypothesis_id' => 'hypothesis-b'],
+    ], [], 512, 1);
+} catch (InvalidArgumentException $error) {
+    $failed = str_contains($error->getMessage(), 'INPUT_LIMIT_EXCEEDED');
+}
+temporalComparisonCheck($failed, 'Event input bound must reject oversized input without partial output.');
+
 echo "PASS: temporal hypothesis comparison fixtures.\n";
