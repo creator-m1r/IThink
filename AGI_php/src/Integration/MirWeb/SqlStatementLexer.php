@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace IThink\\AgiPhp\\Integration\\MirWeb;
+namespace IThink\AgiPhp\Integration\MirWeb;
 
 use InvalidArgumentException;
 
