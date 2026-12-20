@@ -1,6 +1,6 @@
 # MIR Web SQL snapshot adapter — normative specification
 
-**Status:** PARTIAL IMPLEMENTATION — statement lexer, INSERT/REPLACE parser, CREATE TABLE schema-reference parser, Git blob verifier and candidate factory committed; storage/importer not implemented  
+**Status:** PARTIAL IMPLEMENTATION — statement lexer, INSERT/REPLACE parser, CREATE TABLE schema-reference parser, narrow UPDATE operation parser, Git blob verifier and candidate factory committed; storage/importer not implemented  
 **Date:** 2026-12-20  
 **Target:** `creator-m1r/IThink` PHP 8.1+ / SQLite Memory Core  
 **Source:** selected immutable SQL snapshots from `creator-m1r/mir_web`  
@@ -91,6 +91,8 @@ The first implementation supports only a narrow, explicitly versioned grammar:
 - `INSERT INTO table (column, ... ) VALUES (...), (...)`
 - `REPLACE INTO table (column, ... ) VALUES (...), (...)`
 - `UPDATE table SET column=value [, ...] WHERE simple_predicate`
+
+The current UPDATE parser accepts scalar string/numeric/NULL assignments and predicates composed only of equality or `IS [NOT] NULL` terms joined by `AND`. It rejects `OR`, comparisons other than equality, functions, arithmetic, subqueries, joins, ORDER/LIMIT, and UPDATE without WHERE. The parser emits a structural operation candidate with unknown pre-state and uncomputed post-state; it does not evaluate the predicate or apply assignments.
 
 The parser may support an omitted column list only when a separately reviewed source schema provides the exact column order and version. Otherwise the statement remains unsupported.
 
@@ -343,6 +345,8 @@ Implemented and committed:
 - `AGI_php/tests/mir_web_sql_create_table_parser.php` — fixtures for quoted names, column order, type arguments, primary/unique/foreign keys, opaque CHECK expressions, malformed definitions and the checked-in source schema corpus;
 - `AGI_php/src/Integration/MirWeb/SqlSchemaDependencyRegistry.php` — resolves parsed data statements only through explicit, data-driven schema dependency declarations; never guesses from filenames;
 - `AGI_php/tests/mir_web_sql_schema_dependency_registry.php` — fixtures for resolved, unresolved, missing, ambiguous and column-mismatch cases;
+- `AGI_php/src/Integration/MirWeb/SqlUpdateStatementParser.php` — passive parser for scalar UPDATE assignments and a restricted predicate AST; never applies the operation;
+- `AGI_php/tests/mir_web_sql_update_parser.php` — fixtures for assignment order, exact decimal literals, NULL, AND/equality/IS NULL, duplicate assignments and rejected expressions/OR;
 - `AGI_php/src/Integration/MirWeb/SqlInsertStatementParser.php` — strict `INSERT`/`REPLACE ... VALUES` parser for string, integer, decimal and `NULL` literals; multi-row statements and qualified table names are retained;
 - `AGI_php/tests/mir_web_sql_insert_parser.php` — fixtures for multi-row inserts, quoted identifiers, exact decimal text, NULL vs empty string, unsupported expressions and column/value count mismatch;
 - `AGI_php/src/Integration/MirWeb/SqlRowCandidateFactory.php` — deterministic, length-prefixed SHA-256 candidate identity and provenance-complete candidate envelope; no persistence or promotion;
@@ -370,3 +374,8 @@ The schema parser extracts table identity, ordered column names, ordinal positio
 ### Explicit schema dependency registry
 
 `SqlSchemaDependencyRegistry` is an in-memory resolver, not a persistent registry. Its constructor accepts reviewed declarations loaded from a data file. Each declaration must identify the exact data artifact (`data_source_path`, `data_source_blob_sha`, `table`) and exact schema artifact (`schema_source_path`, `schema_source_blob_sha`). A data statement without exactly one matching declaration remains `SCHEMA_UNRESOLVED` or `SCHEMA_DEPENDENCY_AMBIGUOUS`. A declared but unregistered schema returns `SCHEMA_REFERENCE_MISSING`. A resolved schema whose ordered column list does not contain every INSERT column returns `SCHEMA_COLUMN_MISMATCH`. Identifier comparison for column membership is case-insensitive, while original spelling and order remain preserved. The registry does not infer a dependency from adjacent paths, matching table names, commit order or SQL content. Callers must verify source bytes with `GitBlobShaVerifier` before registration. The current component does not write declarations or candidates to Memory Core.
+
+
+### UPDATE parser implementation boundary
+
+The parser's output is an operation record, not a row candidate and not a fact. `predicate_status` is `STRUCTURALLY_PARSED_NOT_EVALUATED`; `pre_update_state.state_status` is `UNKNOWN_NOT_RECONSTRUCTED`; `post_update_state.state_status` is `NOT_COMPUTED`; `admission_status` is `OPERATION_CANDIDATE`; `execution_status` is `NOT_EXECUTABLE`. The restricted grammar deliberately requires a WHERE clause. A missing WHERE clause is rejected so a full-table mutation cannot be accidentally interpreted as a harmless row update. The implementation does not prove that the predicate uniquely identifies one row.
