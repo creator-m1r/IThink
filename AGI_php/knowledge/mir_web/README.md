@@ -23,7 +23,7 @@ This directory preserves selected, source-grounded knowledge artifacts from the 
 | `source/world/95-problems.sql` | `Rita/kb/world/95-problems.sql` | `e7b25c23f12a1a9ea1085e98cee313d08ed1e09e` | Geometry, purchase, quantity traits, law explanations and answer frames |
 | `source/contracts/layers.json` | `Rita/contracts/layers.json` | `cc236216afe8c0e493f6da2b5a592b6586e59208` | Rita brain layer dependency contract |
 
-All 28 SQL files and the layer contract are byte-exact copies: target Git blob SHA equals source Git blob SHA. They are reference artifacts, not IThink migrations. Their original `rita_*` SQL statements must not be executed against the IThink Memory Core database.
+All 33 SQL files, the layer contract and the world regression-probe JSON are byte-exact copies: target Git blob SHA equals source Git blob SHA. They are reference artifacts, not IThink migrations. Their original `rita_*` SQL statements must not be executed against the IThink Memory Core database.
 
 ## Additional source snapshots (2026-12-20)
 
@@ -42,6 +42,19 @@ All 28 SQL files and the layer contract are byte-exact copies: target Git blob S
 | `source/kb/17-assembly.sql` | `Rita/kb/17-assembly.sql` | `c7d2ba2bdcb88ce5649526726b8fd072a1d1246c` | assembly components and face-mating commands |
 
 The general OpenCorpora-derived lexicon SQL and the large stress dictionary remain excluded pending license/provenance review. Other SQL files are inventoried but not yet curated for transfer.
+
+## World model snapshots (2026-12-20)
+
+| IThink path | MIR Web source | Source blob SHA | Meaning |
+|---|---|---|---|
+| `source/world/00-domains.sql` | `Rita/kb/world/00-domains.sql` | `d134c8d2d8559a4de7198650b549dd0d2967e93b` | domain hierarchy and world-domain membership |
+| `source/world/90-links.sql` | `Rita/kb/world/90-links.sql` | `62af95c8f83baf8ec88f141aa0e9c4c505fe8180` | causal lineage links across world domains |
+| `source/world/92-foundation.sql` | `Rita/kb/world/92-foundation.sql` | `939fdcc6339f1eb03cc3ff120dbede843f60dab9` | foundational concepts, relations, essence and events |
+| `source/world/93-essence.sql` | `Rita/kb/world/93-essence.sql` | `6b793dd81f5409ae2272794475c7106073faec69` | essential traits for root and frequent world concepts |
+| `source/world/zzzz-lw-botany-9-fixes.sql` | `Rita/kb/world/zzzz-lw-botany-9-fixes.sql` | `bda9804c967d06c7ba0a7dffc38e0f25c21d75d2` | late correction operations for a botany world dataset |
+| `source/world/probes-94.json` | `Rita/kb/world/probes-94.json` | `7d51fe645240a28a54763e2bb4dfe196575f5486` | Regression probes for physical quantities, laws and temporal relations |
+
+Some world SQL contains DELETE/REPLACE operations. These are preserved as source text only and must never be executed in IThink.
 
 ## Complete source inventory
 
