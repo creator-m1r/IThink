@@ -15,15 +15,15 @@ function temporalComparisonCheck(bool $condition, string $message): void
 $from = '2026-01-03T00:00:00Z';
 $to = '2026-01-07T00:00:00Z';
 $events = [
-    ['format' => 'ithink-temporal-event-candidate/1', 'event_id' => 'event-a', 'evidence' => [
+    ['format' => 'ithink-temporal-event-candidate/1', 'event_id' => 'event-a', 'execution_status' => 'NOT_EXECUTABLE', 'replay_status' => 'PROHIBITED', 'evidence' => [
         ['evidence_id' => 'evidence-shared', 'evidence_classification' => 'DIRECT'],
         ['evidence_id' => 'evidence-a', 'evidence_classification' => 'INDIRECT'],
     ]],
-    ['format' => 'ithink-temporal-event-candidate/1', 'event_id' => 'event-b', 'evidence' => [
+    ['format' => 'ithink-temporal-event-candidate/1', 'event_id' => 'event-b', 'execution_status' => 'NOT_EXECUTABLE', 'replay_status' => 'PROHIBITED', 'evidence' => [
         ['evidence_id' => 'evidence-shared', 'evidence_classification' => 'DIRECT'],
         ['evidence_id' => 'evidence-b'],
     ]],
-    ['format' => 'ithink-temporal-event-candidate/1', 'event_id' => 'event-c', 'evidence' => [
+    ['format' => 'ithink-temporal-event-candidate/1', 'event_id' => 'event-c', 'execution_status' => 'NOT_EXECUTABLE', 'replay_status' => 'PROHIBITED', 'evidence' => [
         ['evidence_id' => 'evidence-c', 'evidence_classification' => 'ASSUMPTION'],
     ]],
 ];
@@ -149,5 +149,17 @@ try {
     $failed = str_contains($error->getMessage(), 'LIMIT_EXCEEDED');
 }
 temporalComparisonCheck($failed, 'Comparison overflow must fail explicitly without truncating pairs.');
+
+$failed = false;
+try {
+    $unsafeEvents = $events;
+    $unsafeEvents[0]['execution_status'] = 'EXECUTABLE';
+    $engine->compare($hypotheses, $assertions, $unsafeEvents, [
+        ['left_hypothesis_id' => 'hypothesis-a', 'right_hypothesis_id' => 'hypothesis-b'],
+    ]);
+} catch (InvalidArgumentException $error) {
+    $failed = str_contains($error->getMessage(), 'EVENT_INVALID');
+}
+temporalComparisonCheck($failed, 'Executable or replayable events must be rejected.');
 
 echo "PASS: temporal hypothesis comparison fixtures.\n";
