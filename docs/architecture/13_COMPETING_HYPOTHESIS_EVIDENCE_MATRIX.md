@@ -169,3 +169,14 @@ $report = (new CompetingHypothesisMatrixAnalyzer())->analyze($hypotheses, $evide
 \`\`\`
 
 All example records are illustrative. A production integration must use the repository's authoritative IDs and independent review workflow.
+
+
+## 10. Temporal source comparison boundary
+
+The MIR Web temporal integration includes a separate `TemporalHypothesisComparisonEngine` for comparing provenance-bound state-value candidates over an exact valid-time interval. It is intentionally not a replacement for this AL-AR04-231 reviewer-coded matrix.
+
+The temporal comparator can establish structural facts only: whether two candidates refer to the same exact scope, whether their value fingerprints differ, which evidence references overlap, which source assertions support each candidate, and whether explicitly declared evidence classes required by a caller are missing. It does not interpret evidence content and does not create `CONSISTENT` or `INCONSISTENT` reviewer relations.
+
+A differing value fingerprint is therefore an `ASSERTION_VALUE_DISAGREEMENT` requiring review, not an automatic AL-AR04-231 `INCONSISTENT` assignment. A future adapter may present temporal comparison records to authorized reviewers for coding into the matrix, preserving the original temporal candidate IDs, assertion IDs, evidence IDs, reviewer identity, rationale and matrix version. It must not manufacture reviewer decisions or silently translate structural disagreement into a coded contradiction.
+
+The temporal comparator also has separate exact-scope and valid-time comparability rules. Different temporal scopes are `NOT_COMPARABLE`; they must not be forced into one matrix row as if they were the same question. Persistent temporal comparison history is not implemented by that pure component. Any future persistence adapter must preserve immutable comparison versions and link them to the exact hypothesis and evidence versions already governed by the hypothesis evidence memory specification.
