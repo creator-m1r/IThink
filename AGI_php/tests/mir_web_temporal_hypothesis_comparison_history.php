@@ -34,6 +34,8 @@ $comparison = [
     'comparison_id' => 'comparison-001',
     'left_hypothesis_id' => 'hypothesis-left',
     'right_hypothesis_id' => 'hypothesis-right',
+    'left_hypothesis_snapshot_sha256' => 'a7407793f5af6e90f548eb3186e7f8d11829035b60b1f6bd4404827105d186be',
+    'right_hypothesis_snapshot_sha256' => 'eec879770a7980b757ab67db3b97146f0318bb0cdecada5b22c2c5a0379b8f29',
     'status' => 'VALUE_DISAGREEMENT_REQUIRES_REVIEW',
     'common_evidence_ids' => ['evidence-1'],
     'truth_determination' => 'NOT_PERFORMED',
@@ -79,7 +81,8 @@ try {
         'SUPPORTS',
         'Conflicting reuse of an evaluation ID.',
         [],
-        '2026-12-20T09:06:00+01:00'
+        '2026-12-20T09:06:00+01:00',
+        'hypothesis-left'
     );
 } catch (RuntimeException $error) {
     $failed = str_contains($error->getMessage(), 'ID_COLLISION');
