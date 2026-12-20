@@ -95,6 +95,13 @@ $same = $engine->compare(['format' => 'ithink-temporal-state-hypotheses/1', 'hyp
     ['left_hypothesis_id' => 'hypothesis-a', 'right_hypothesis_id' => 'hypothesis-a-copy'],
 ]);
 temporalComparisonCheck($same['comparisons'][0]['status'] === 'SAME_VALUE_FINGERPRINT', 'Equal value fingerprints must be distinguished from disagreement.');
+$reverse = $engine->compare($hypotheses, $assertions, $events, [
+    ['left_hypothesis_id' => 'hypothesis-b', 'right_hypothesis_id' => 'hypothesis-a'],
+]);
+temporalComparisonCheck(
+    $reverse['comparisons'][0]['comparison_id'] === $conflict['comparison_id'],
+    'Reversing the requested pair must preserve canonical comparison identity.'
+);
 
 $failed = false;
 try {
