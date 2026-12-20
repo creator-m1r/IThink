@@ -1,0 +1,338 @@
+# MIR Web SQL snapshot adapter — normative specification
+
+**Status:** DESIGN / NOT IMPLEMENTED  
+**Date:** 2026-12-20  
+**Target:** `creator-m1r/IThink` PHP 8.1+ / SQLite Memory Core  
+**Source:** selected immutable SQL snapshots from `creator-m1r/mir_web`  
+**Related:** `AGI_php/knowledge/mir_web/README.md`, `MANIFEST.json`, `SOURCE_INVENTORY.json`, `RIGHTS.md`, `MIR_WEB_TO_ITHINK_KNOWLEDGE_TRANSFER.md`
+
+## 1. Purpose
+
+Define a deterministic, auditable adapter that reads source SQL snapshots as **data-bearing text artifacts** and converts supported statements into reviewable IThink memory candidates.
+
+The adapter must never execute source SQL, create Rita tables in the IThink database, or bypass IThink's existing admission and evidence rules.
+
+The goal is to preserve the semantic material contained in Rita's knowledge files while translating it into IThink's own record model. A source snapshot remains immutable and separately addressable even after one or more of its statements have been parsed.
+
+## 2. Architectural position
+
+The adapter belongs under:
+
+- `AGI_php/src/Integration/MirWeb/` — parser, source reader, row normalizer and candidate importer;
+- `AGI_php/knowledge/mir_web/source/` — immutable source snapshots only;
+- `AGI_php/knowledge/mir_web/MANIFEST.json` — exact source/target provenance;
+- `AGI_php/knowledge/mir_web/SOURCE_INVENTORY.json` — source-tree inventory;
+- `AGI_php/tests/` — deterministic fixtures and regression tests.
+
+The adapter is an integration boundary. It is not a second Memory Core, a second world graph, or an alternate source of truth.
+
+IThink's SQL Memory Core remains the only persistent memory authority. PHP contains parsing and validation procedures; knowledge rows, source material and candidate payloads remain data.
+
+## 3. Absolute prohibitions
+
+The implementation MUST NOT:
+
+1. pass source SQL to `PDO::exec()`, `PDO::query()`, `PDO::prepare()`, a shell, a database CLI, or any SQL execution engine;
+2. create, alter, drop, attach, detach, or populate `rita_*` tables in IThink;
+3. execute comments, directives, pragmas, triggers, stored procedures, transaction statements or unknown SQL;
+4. infer that a parsed row is true merely because it exists in a source file;
+5. promote an imported candidate to confirmed/verified/active automatically;
+6. discard unknown columns, unrecognized values, duplicate rows, conflicting assertions or unsupported syntax silently;
+7. merge two entity identities solely because labels, aliases or normalized text match;
+8. use source row order as semantic priority unless the source explicitly declares an order field;
+9. import machine-specific memory, conversations, user records, runtime databases, credentials or secrets;
+10. import OpenCorpora-derived dictionaries or other third-party corpora before the license and attribution gate is satisfied.
+
+The only database writes permitted are through the existing IThink Memory Core repository methods after a complete candidate envelope has been validated.
+
+## 4. Input contract
+
+A source artifact descriptor contains:
+
+- source repository identifier;
+- immutable source commit/ref;
+- source-relative path;
+- source Git blob SHA;
+- exact source bytes or UTF-8 text;
+- declared media type;
+- source inventory entry, when available;
+- license/rights classification;
+- optional human-readable description.
+
+The adapter must verify the bytes against the declared Git blob SHA before parsing. A mismatch is a hard failure. A source path is not a content identity.
+
+A parser invocation is deterministic for the same exact byte sequence and parser version. Runtime time, locale, filesystem traversal order and random values must not affect its output.
+
+## 5. Lexical analysis
+
+SQL cannot safely be split into statements by a simple semicolon regular expression. The lexer must scan the source character by character and track:
+
+- normal SQL text;
+- single-quoted strings;
+- double-quoted identifiers/strings where supported by the source dialect;
+- backtick-quoted identifiers;
+- doubled quote escapes;
+- backslash escapes only when the source dialect contract declares them;
+- line comments;
+- block comments.
+
+A semicolon terminates a statement only in normal state. End-of-file while inside a quote or block comment produces a structured parse error and no partial import for that statement.
+
+Every token retains its original byte start/end offsets. Line and column are derived from the exact source bytes using a documented newline policy. The original statement slice is retained byte-for-byte.
+
+The lexer does not normalize or rewrite source text.
+
+## 6. Supported statement grammar
+
+The first implementation supports only a narrow, explicitly versioned grammar:
+
+### 6.1 Data statements
+
+- `INSERT INTO table (column, ... ) VALUES (...), (...)`
+- `REPLACE INTO table (column, ... ) VALUES (...), (...)`
+- `UPDATE table SET column=value [, ...] WHERE simple_predicate`
+
+The parser may support an omitted column list only when a separately reviewed source schema provides the exact column order and version. Otherwise the statement remains unsupported.
+
+### 6.2 Schema statements
+
+- `CREATE TABLE [IF NOT EXISTS] table (...)` may be parsed into a **schema reference descriptor** only.
+- Schema descriptors are never executed and never create IThink tables.
+- Schema references must include the source file and statement locator and are not knowledge facts.
+
+### 6.3 Unsupported statements
+
+All other statements are represented as `UNSUPPORTED_STATEMENT` with their exact source span and content hash. No attempt is made to execute, partially apply or guess their meaning.
+
+The initial parser must not support `DELETE`, `DROP`, `ALTER`, `TRUNCATE`, `PRAGMA`, `ATTACH`, `DETACH`, triggers, routines, `LOAD DATA`, transaction control, or arbitrary expressions in value positions.
+
+## 7. Value model
+
+The parser preserves both lexical and decoded representations.
+
+Supported scalar values:
+
+- SQL string literal → decoded UTF-8 string plus original token;
+- integer literal → exact decimal text plus integer value only if lossless and in range;
+- decimal literal → exact decimal text; do not silently cast to binary floating point;
+- `NULL` → explicit null;
+- `TRUE`/`FALSE` only if the source dialect and target mapping explicitly define them.
+
+Expressions, function calls, subqueries, variables, hexadecimal/binary literals and unknown tokens remain opaque and make the row ineligible for automatic candidate conversion.
+
+A missing column and an explicit SQL `NULL` are different states and must remain different in the parsed representation.
+
+## 8. Row and statement provenance
+
+Each parsed statement records:
+
+- source repository and commit;
+- source path and source blob SHA;
+- statement ordinal;
+- byte start/end;
+- start/end line and column;
+- original statement text SHA-256;
+- statement kind and target table;
+- parser version;
+- parse status and diagnostics.
+
+Each row records:
+
+- statement provenance;
+- row ordinal within the statement;
+- exact original value tokens;
+- decoded typed values;
+- canonical value representation;
+- row content SHA-256;
+- conversion status.
+
+The source span must make it possible to open the original source file and locate the exact statement without relying on a transformed copy.
+
+## 9. Candidate envelope
+
+A successfully parsed row is not an entity or a confirmed fact. It is an import candidate.
+
+Required envelope fields:
+
+- `format = mir-web-sql-row-candidate/1`;
+- `origin_repository`;
+- `origin_commit`;
+- `source_path`;
+- `source_blob_sha`;
+- `statement_ordinal`;
+- `row_ordinal`;
+- `source_span`;
+- `statement_kind`;
+- `source_table`;
+- `source_columns`;
+- `source_values`;
+- `decoded_values`;
+- `canonical_row_hash`;
+- `parser_version`;
+- `rights_classification`;
+- `admission_status = CANDIDATE`;
+- `execution_status = NOT_EXECUTABLE`;
+- `review_required = true`.
+
+Unknown columns and unsupported value types remain in the envelope. They must not be dropped to make a row fit an existing IThink projection.
+
+## 10. Deterministic identity and idempotency
+
+Candidate identity must include source identity and row identity, not only normalized content.
+
+Recommended fingerprint input, in this exact order with unambiguous length-prefix encoding:
+
+1. source repository;
+2. source commit;
+3. source path;
+4. source blob SHA;
+5. statement ordinal;
+6. row ordinal;
+7. canonical row hash;
+8. parser version.
+
+The fingerprint is SHA-256 over the canonical encoding. The IThink record identifier may use a stable prefix plus a fixed leading substring of that hash, provided the full fingerprint remains in the payload.
+
+Re-importing the same artifact with the same parser version must return `UNCHANGED`. A changed source blob or parser version creates a distinct candidate identity. The adapter must never overwrite a prior candidate silently.
+
+## 11. Mapping to IThink Memory Core
+
+The first release writes only generic candidate records through `MemoryRepository`.
+
+Suggested values:
+
+- namespace: `mir_web_rita`;
+- record type: `mir_web_sql_row_candidate`;
+- lifecycle status: `candidate`;
+- creator: `mir_web_sql_snapshot_adapter`;
+- change reason: `source_preserving_sql_row_import`.
+
+The payload contains the complete candidate envelope. No typed world-model projection is created in the first release.
+
+A later, separately specified promotion procedure may map reviewed candidate rows into specialized record types. That promotion must create new versioned records or explicit reviewed revisions and preserve links to all contributing candidates and sources.
+
+## 12. Schema and dependency handling
+
+A source schema file and its seed data are separate artifacts. The adapter must maintain a dependency registry describing:
+
+- which source schema defines each source table;
+- the source schema blob SHA;
+- the ordered column list;
+- primary/unique keys when explicitly declared;
+- the dialect assumptions;
+- seed files that depend on the schema;
+- unresolved or conflicting definitions.
+
+A row with an unknown table or unresolved column order remains `SCHEMA_UNRESOLVED`. It is not discarded and is not guessed into a different table.
+
+The registry is data (JSON or SQL metadata), not a set of hard-coded PHP arrays.
+
+## 13. UPDATE semantics
+
+An `UPDATE` statement is not equivalent to an independent INSERT row. It refers to prior state.
+
+The first release must preserve UPDATE statements as operation candidates containing:
+
+- table;
+- assignment list;
+- predicate AST;
+- exact source span;
+- referenced source schema version.
+
+It must not apply UPDATE statements to imported row candidates, replay them against a reconstructed Rita database, or invent the pre-update row state.
+
+A future state-reconstruction tool may process a complete, explicitly ordered source migration sequence in an isolated parser model. It must still never execute the SQL.
+
+## 14. Error and quarantine states
+
+At minimum:
+
+- `SOURCE_HASH_MISMATCH`;
+- `INVALID_UTF8`;
+- `UNTERMINATED_STRING`;
+- `UNTERMINATED_COMMENT`;
+- `UNSUPPORTED_STATEMENT`;
+- `UNSUPPORTED_EXPRESSION`;
+- `SCHEMA_UNRESOLVED`;
+- `COLUMN_VALUE_COUNT_MISMATCH`;
+- `DUPLICATE_COLUMN`;
+- `DUPLICATE_ROW`;
+- `CONFLICTING_SOURCE_ROW`;
+- `RIGHTS_REVIEW_REQUIRED`;
+- `CANDIDATE_STORED`;
+- `CANDIDATE_UNCHANGED`.
+
+Errors must include source path and byte/line locator where available. Parsing one malformed statement must not corrupt offsets or silently shift later statement boundaries. The batch report must distinguish rejected, unsupported, quarantined and imported rows.
+
+## 15. Rights and provenance gate
+
+The source package is rights-restricted until the rightsholder's distribution permission is documented. The IThink MIT declaration does not automatically relicense MIR Web source material.
+
+Third-party lexicons are a separate rights class. OpenCorpora-derived datasets require attribution and applicable ShareAlike obligations. A source inventory entry alone is not permission to copy or redistribute the content.
+
+The adapter must refuse candidate storage for a source classified `RIGHTS_REVIEW_REQUIRED` unless the operator explicitly runs an authorized internal-only workflow. An internal-only classification must remain visible in the record and must not be represented as an open license.
+
+## 16. Required tests
+
+Tests must be deterministic and run locally without GitHub Actions.
+
+### Lexer tests
+
+- semicolon inside single-quoted text;
+- doubled single quote;
+- quoted identifier containing a semicolon;
+- line and block comments containing semicolons;
+- CRLF and LF line accounting;
+- final statement without semicolon;
+- unterminated string and comment;
+- UTF-8 multibyte text with byte offsets.
+
+### Parser tests
+
+- one-row INSERT;
+- multi-row INSERT;
+- REPLACE with NULL and empty string;
+- exact decimal preservation;
+- schema CREATE parsed as reference only;
+- UPDATE preserved as operation candidate;
+- unsupported DELETE/DROP/PRAGMA never executed;
+- unknown expression quarantined;
+- column/value count mismatch rejected.
+
+### Identity and storage tests
+
+- identical artifact import is idempotent;
+- changed source blob creates a new candidate;
+- changed parser version creates a new candidate;
+- source span and exact original statement hash survive round-trip;
+- candidate status remains candidate;
+- execution status remains NOT_EXECUTABLE;
+- no Rita table is created;
+- no active entity or relation is created;
+- a failed batch leaves already stored candidates intact and reports exact partial progress.
+
+### Manual validation
+
+Run PHP lint and the new test file directly in the local checkout. Do not invoke GitHub Actions. Record the PHP version, SQLite version, command, exit code and test counts. Until execution occurs, validation remains `NOT_RUN`.
+
+## 17. Implementation sequence
+
+1. Build the immutable source descriptor and Git blob SHA verifier.
+2. Build the statement lexer and span tracker.
+3. Build the narrow scalar literal parser.
+4. Add schema-reference parsing without execution.
+5. Add INSERT/REPLACE row conversion.
+6. Add UPDATE operation preservation.
+7. Add deterministic candidate identity and idempotent storage.
+8. Add dependency registry and rights gate.
+9. Add fixture corpus from selected source snapshots.
+10. Run local lint and tests; record exact results.
+11. Only after manual review, define a separate semantic promotion specification.
+
+No stage may skip source provenance, parser diagnostics, or candidate quarantine.
+
+## 18. Current status
+
+This document is a specification only. No SQL snapshot parser, SQL row importer, schema loader or automatic promotion mechanism is claimed to exist. The existing `MirWebCandidateImporter` imports the distinct RitaCandidateStore JSON transfer format; it does not parse SQL files.
+
+The current selected SQL snapshots remain reference-only. Database import and local test execution are not performed by this specification.
