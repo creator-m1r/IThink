@@ -99,6 +99,7 @@ IThink уже имеет другую, более общую SQL-память:
 | Политика допуска кандидатов | `AGI_php/src/Integration/MirWeb/MirWebCandidateAdmissionPolicy.php` | Адаптированный PHP-код |
 | Импорт кандидата в SQL Memory Core | `AGI_php/src/Integration/MirWeb/MirWebCandidateImporter.php` | Адаптированный PHP-код, локальная проверка не выполнена |
 | Классификация существенных признаков | `AGI_php/src/Integration/MirWeb/EntityEssenceClassifier.php` | Порт алгоритма essential/typical/accidental |
+| Кольца близости графа | `AGI_php/src/Integration/MirWeb/KnowledgeGraphRingTraversal.php` | Bounded BFS, обратный проход с направлением, nearest path и analogy candidates |
 
 SQL data tuples в шести seed-файлах сверены по количеству с исходными файлами. Комментарии и форматирование нормализованы, поэтому это не побайтные Git blob-копии. Все SQL-файлы оставлены как исходные данные и не выполняются автоматически. Фактическое содержимое ещё не прошло независимую проверку.
 
@@ -176,3 +177,8 @@ SQL data tuples в шести seed-файлах сверены по количе
 ## 9. Дополнительный порт обучения
 
 Из `RitaSelfLearn::corpus()` перенесено детерминированное разбиение документов/глав/длинных текстов на learn и check units: `AGI_php/src/Integration/MirWeb/LearningCorpusPartitioner.php`. Отложенная часть не попадает в обучающую выборку; отсутствие holdout запрещает подтверждение кандидатов. Проверка описана в EXP-108, локально не запускалась.
+
+
+## 10. Порт графового поиска
+
+Из `RitaRings.php` перенесён детерминированный обход колец близости в `KnowledgeGraphRingTraversal`: обход по заданному порядку типов связей, ограничение бюджета, сохранение направления обратного прохода, поиск ближайшего узла с путём и аналогии как кандидата. Это read-only алгоритм над переданным снимком рёбер. Проверка EXP-109 написана, но локально не запускалась.
