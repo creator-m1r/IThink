@@ -47,6 +47,12 @@ The general OpenCorpora-derived lexicon SQL and the large stress dictionary rema
 
 `SOURCE_INVENTORY.json` records the full non-truncated Git tree under `Rita/kb`: **3,741 files and 134 directories** (3,875 entries including the root). It stores source paths, Git blob/tree SHAs, sizes and object types; it does not copy the unselected files. The current 28 SQL snapshots are a curated subset, not a full database transfer.
 
+## SQL snapshot adapter
+
+- `src/Integration/MirWeb/SqlStatementLexer.php` splits source SQL into exact statement spans without execution.
+- `tests/mir_web_sql_statement_lexer.php` contains local fixtures; they are authored but not yet run.
+- The scalar parser, row importer and schema dependency registry are not implemented. See the [normative adapter specification](../../../docs/integration/MIR_WEB_SQL_SNAPSHOT_ADAPTER_SPEC.md).
+
 ## Adapted PHP components
 
 - `src/Integration/MirWeb/MirWebCandidateAdmissionPolicy.php` validates the Rita transfer envelope and forces imported records to remain `candidate`.
