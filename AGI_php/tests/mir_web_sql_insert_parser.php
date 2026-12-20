@@ -14,7 +14,9 @@ function sqlParserCheck(bool $condition, string $message): void
     }
 }
 
-$source = "INSERT INTO \`world\`.\`concepts\` (\`id\`, name, amount, note) VALUES (7, 'Сущность', 12.340, NULL), (8, 'it''s; safe', -2, '');";
+$source = <<<'SQL'
+INSERT INTO `world`.`concepts` (`id`, name, amount, note) VALUES (7, 'Сущность', 12.340, NULL), (8, 'it''s; safe', -2, '');
+SQL;
 $lexer = new SqlStatementLexer();
 $statements = $lexer->split($source);
 sqlParserCheck(count($statements) === 1, 'Expected one statement from lexer.');
