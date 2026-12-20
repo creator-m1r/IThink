@@ -10,12 +10,17 @@ This directory preserves selected, source-grounded knowledge artifacts from the 
 | `source/kb/11-roots.sql` | `Rita/kb/11-roots.sql` | `420fc75974b41168d0e8c8a161dd761845ed043c` | 182 word-root records, including engineering vocabulary |
 | `source/kb/12-wf-models.sql` | `Rita/kb/12-wf-models.sql` | `c0b84023e545ed9d614bdcf0b6f8cef88cc791c7` | 8 word-formation models and 95 derivation relations |
 | `source/kb/20-knowledge-schema.sql` | `Rita/kb/20-knowledge-schema.sql` | `09ed57c78acb14cdea30fe4f730f2ab85206cb02` | Basic entity/link/fact/book/formula schema |
+| `source/kb/80-brain-schema.sql` | `Rita/kb/80-brain-schema.sql` | `e70a88f6abbb17804f394d30e5cfe040fd904d4b` | Full modern Rita brain schema (L/W/A/S/M/P sections) |
+| `source/kb/91-brain-mind.sql` | `Rita/kb/91-brain-mind.sql` | `8033cc6baf611a3d53413d721cd6167150715036` | Cognitive routing, graph walk order, depth budgets and response constructions |
 | `source/kb/21-artists.sql` | `Rita/kb/21-artists.sql` | `565085e3fd3e4e318fe80fdf4130fb176912c3d9` | Artist entities, biographical facts and movement relations |
 | `source/kb/27-formulas.sql` | `Rita/kb/27-formulas.sql` | `eac69f6651d5f4977687ef972e66d4fe50b29eac` | Mathematics, physics and chemistry formula records |
 | `source/kb/35-science-people.sql` | `Rita/kb/35-science-people.sql` | `a399cf6acabbc00d5c980ab96eace5beb3dba893` | Scientists, discoveries, years, fields and relations |
+| `source/world/91-structure.sql` | `Rita/kb/world/91-structure.sql` | `f5cdab2f2500f2645492447ee90d8b3538d59664` | Structural relations: materials, atoms, particles, parts and essence |
+| `source/world/94-quantities-time.sql` | `Rita/kb/world/94-quantities-time.sql` | `b70073ef07cf9dbf73b7ffb3d5994cfccdb51a9a` | Physical quantities, laws, SI units and temporal sequence |
+| `source/world/95-problems.sql` | `Rita/kb/world/95-problems.sql` | `e7b25c23f12a1a9ea1085e98cee313d08ed1e09e` | Geometry, purchase, quantity traits, law explanations and answer frames |
 | `source/contracts/layers.json` | `Rita/contracts/layers.json` | `cc236216afe8c0e493f6da2b5a592b6586e59208` | Rita brain layer dependency contract |
 
-These are source transcriptions with all SQL data tuples preserved (comments/formatting may be normalized), not byte-identical Git blobs and not IThink migrations. Their original `rita_*` SQL statements must not be executed against the IThink Memory Core database.
+All 12 SQL files and the layer contract are byte-exact copies: target Git blob SHA equals source Git blob SHA. They are reference artifacts, not IThink migrations. Their original `rita_*` SQL statements must not be executed against the IThink Memory Core database.
 
 ## Adapted PHP components
 
@@ -38,7 +43,7 @@ The package format is `rita-candidate-transfer/1`, exported by RitaCandidateStor
 
 ## Not included
 
-- Complete `Rita/kb/*.sql` package: only seven selected SQL files are present; the remaining source files have not yet been inventoried or transferred.
+- Complete `Rita/kb/*.sql` package: 12 selected files are present; `81…84-brain-*.sql` and remaining SQL/world files have not yet been inventoried or transferred.
 - The 167k-lemma OpenCorpora-based `Rita/lex` dataset. Its README identifies CC BY-SA; license notices and ShareAlike obligations must be carried before copying the dataset.
 - `Rita/memory/<machine>/`, conversations, `Rita/var/`, user data, secrets, server credentials, API keys or runtime databases.
 - The full Rita PHP brain. Its modules are coupled to RitaMemory, RitaWord, RitaSentence, RitaTrace, Rita ports and Rita-specific SQL tables; they require deliberate porting rather than blind inclusion.
