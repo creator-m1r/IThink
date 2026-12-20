@@ -81,4 +81,14 @@ try {
 }
 temporalEventCheck($failed, 'Temporal event without evidence must be rejected.');
 
+$failed = false;
+try {
+    $invalidEvidence = $evidence;
+    $invalidEvidence[0]['evidence_classification'] = 'GUESSED_FROM_TEXT';
+    $factory->create($operation, $temporal, $invalidEvidence);
+} catch (InvalidArgumentException $error) {
+    $failed = str_contains($error->getMessage(), 'CLASSIFICATION_INVALID');
+}
+temporalEventCheck($failed, 'Unsupported evidence classes must be rejected.');
+
 echo "PASS: temporal event envelope fixtures.\n";
