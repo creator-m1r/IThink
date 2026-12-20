@@ -266,7 +266,7 @@ final class TemporalGapConflictAnalyzer
         }
         try {
             $date = new DateTimeImmutable($value);
-        } catch (\\Exception $error) {
+        } catch (\Exception $error) {
             throw new InvalidArgumentException($field . '_INVALID.', 0, $error);
         }
         $errors = DateTimeImmutable::getLastErrors();
