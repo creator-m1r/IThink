@@ -278,6 +278,12 @@ final class TemporalHypothesisComparisonSqliteRepository
         if (!is_array($row)) {
             return null;
         }
+        $comparison = json_decode($row['comparison_json'], true, 512, JSON_THROW_ON_ERROR);
+        if (!is_array($comparison)
+            || !hash_equals((string) $row['comparison_sha256'], hash('sha256', $this->canonicalJson($comparison)))) {
+            throw new RuntimeException('TEMPORAL_HISTORY_COMPARISON_CONTENT_HASH_MISMATCH.');
+        }
+
         $snapshots = $this->pdo->prepare(
             'SELECT side, hypothesis_id, snapshot_sha256, snapshot_json
              FROM temporal_hypothesis_comparison_snapshot
@@ -285,18 +291,28 @@ final class TemporalHypothesisComparisonSqliteRepository
         );
         $snapshots->execute([':id' => $comparisonId]);
         $snapshotRows = $snapshots->fetchAll(PDO::FETCH_ASSOC);
+        $snapshotResults = [];
+        foreach ($snapshotRows as $snapshot) {
+            $hypothesis = json_decode($snapshot['snapshot_json'], true, 512, JSON_THROW_ON_ERROR);
+            if (!is_array($hypothesis)
+                || ($hypothesis['hypothesis_id'] ?? null) !== $snapshot['hypothesis_id']
+                || !hash_equals((string) $snapshot['snapshot_sha256'], hash('sha256', $this->canonicalJson($hypothesis)))) {
+                throw new RuntimeException('TEMPORAL_HISTORY_SNAPSHOT_CONTENT_HASH_MISMATCH.');
+            }
+            $snapshotResults[] = [
+                'side' => $snapshot['side'],
+                'hypothesis_id' => $snapshot['hypothesis_id'],
+                'snapshot_sha256' => $snapshot['snapshot_sha256'],
+                'hypothesis' => $hypothesis,
+            ];
+        }
         return [
             'comparison_id' => $row['comparison_id'],
             'comparison_format' => $row['comparison_format'],
             'comparison_sha256' => $row['comparison_sha256'],
-            'comparison' => json_decode($row['comparison_json'], true, 512, JSON_THROW_ON_ERROR),
+            'comparison' => $comparison,
             'recorded_at' => $row['recorded_at'],
-            'snapshots' => array_map(static fn (array $snapshot): array => [
-                'side' => $snapshot['side'],
-                'hypothesis_id' => $snapshot['hypothesis_id'],
-                'snapshot_sha256' => $snapshot['snapshot_sha256'],
-                'hypothesis' => json_decode($snapshot['snapshot_json'], true, 512, JSON_THROW_ON_ERROR),
-            ], $snapshotRows),
+            'snapshots' => $snapshotResults,
         ];
     }
 
@@ -308,22 +324,41 @@ final class TemporalHypothesisComparisonSqliteRepository
     public function listEvaluations(string $comparisonId): array
     {
         $statement = $this->pdo->prepare(
-            'SELECT evaluation_id, reviewer_ref, decision, rationale, evidence_refs_json,
-                    evaluation_sha256, recorded_at
+            'SELECT evaluation_id, comparison_id, reviewer_ref, decision, subject_hypothesis_id,
+                    rationale, evidence_refs_json, evaluation_sha256, recorded_at
              FROM temporal_hypothesis_comparison_evaluation
              WHERE comparison_id = :id ORDER BY rowid ASC'
         );
         $statement->execute([':id' => $comparisonId]);
-        return array_map(static fn (array $row): array => [
-            'evaluation_id' => $row['evaluation_id'],
-            'reviewer_ref' => $row['reviewer_ref'],
-            'decision' => $row['decision'],
-            'subject_hypothesis_id' => $row['subject_hypothesis_id'],
-            'rationale' => $row['rationale'],
-            'evidence_refs' => json_decode($row['evidence_refs_json'], true, 512, JSON_THROW_ON_ERROR),
-            'evaluation_sha256' => $row['evaluation_sha256'],
-            'recorded_at' => $row['recorded_at'],
-        ], $statement->fetchAll(PDO::FETCH_ASSOC));
+        $results = [];
+        foreach ($statement->fetchAll(PDO::FETCH_ASSOC) as $row) {
+            $evidenceRefs = json_decode($row['evidence_refs_json'], true, 512, JSON_THROW_ON_ERROR);
+            $payload = [
+                'evaluation_id' => $row['evaluation_id'],
+                'comparison_id' => $row['comparison_id'],
+                'reviewer_ref' => $row['reviewer_ref'],
+                'decision' => $row['decision'],
+                'subject_hypothesis_id' => $row['subject_hypothesis_id'],
+                'rationale' => $row['rationale'],
+                'evidence_refs' => $evidenceRefs,
+                'recorded_at' => $row['recorded_at'],
+            ];
+            if (!is_array($evidenceRefs)
+                || !hash_equals((string) $row['evaluation_sha256'], hash('sha256', $this->canonicalJson($payload)))) {
+                throw new RuntimeException('TEMPORAL_HISTORY_EVALUATION_CONTENT_HASH_MISMATCH.');
+            }
+            $results[] = [
+                'evaluation_id' => $row['evaluation_id'],
+                'reviewer_ref' => $row['reviewer_ref'],
+                'decision' => $row['decision'],
+                'subject_hypothesis_id' => $row['subject_hypothesis_id'],
+                'rationale' => $row['rationale'],
+                'evidence_refs' => $evidenceRefs,
+                'evaluation_sha256' => $row['evaluation_sha256'],
+                'recorded_at' => $row['recorded_at'],
+            ];
+        }
+        return $results;
     }
 
     private function transaction(callable $operation): mixed
