@@ -378,7 +378,7 @@ final class TemporalHypothesisComparisonSqliteRepository
                 $this->pdo->exec('RELEASE SAVEPOINT ' . $savepoint);
             }
             return $result;
-        } catch (\\Throwable $error) {
+        } catch (\Throwable $error) {
             if ($ownsTransaction && $this->pdo->inTransaction()) {
                 $this->pdo->rollBack();
             } elseif ($this->pdo->inTransaction()) {
@@ -423,7 +423,7 @@ final class TemporalHypothesisComparisonSqliteRepository
         }
         try {
             $date = new DateTimeImmutable($value);
-        } catch (\\Exception $error) {
+        } catch (\Exception $error) {
             throw new InvalidArgumentException('TEMPORAL_HISTORY_TIMESTAMP_INVALID.', 0, $error);
         }
         $errors = DateTimeImmutable::getLastErrors();
