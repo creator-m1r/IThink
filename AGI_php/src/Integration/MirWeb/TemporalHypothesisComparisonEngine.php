@@ -369,7 +369,7 @@ final class TemporalHypothesisComparisonEngine
             'majority_vote' => 'PROHIBITED',
             'automatic_fact_promotion' => false,
             'source_hypothesis_mutation' => false,
-            'history_persistence' => 'NOT_IMPLEMENTED',
+            'history_persistence' => 'AVAILABLE_VIA_SEPARATE_REPOSITORY_NOT_AUTOMATIC',
         ];
     }
 
