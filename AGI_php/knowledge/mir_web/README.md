@@ -23,7 +23,25 @@ This directory preserves selected, source-grounded knowledge artifacts from the 
 | `source/world/95-problems.sql` | `Rita/kb/world/95-problems.sql` | `e7b25c23f12a1a9ea1085e98cee313d08ed1e09e` | Geometry, purchase, quantity traits, law explanations and answer frames |
 | `source/contracts/layers.json` | `Rita/contracts/layers.json` | `cc236216afe8c0e493f6da2b5a592b6586e59208` | Rita brain layer dependency contract |
 
-All 15 SQL files and the layer contract are byte-exact copies: target Git blob SHA equals source Git blob SHA. They are reference artifacts, not IThink migrations. Their original `rita_*` SQL statements must not be executed against the IThink Memory Core database.
+All 28 SQL files and the layer contract are byte-exact copies: target Git blob SHA equals source Git blob SHA. They are reference artifacts, not IThink migrations. Their original `rita_*` SQL statements must not be executed against the IThink Memory Core database.
+
+## Additional source snapshots (2026-12-20)
+
+| `source/kb/00-schema.sql` | `Rita/kb/00-schema.sql` | `bf633ebddf776af4c0b2647eab8dfcd1688d0064` | legacy base schema and initial knowledge tables |
+| `source/kb/01-modes-schema.sql` | `Rita/kb/01-modes-schema.sql` | `4f12900df1921cb82d4eab94a029b1e2cbab3f22` | mode, funnel, requirement and dialog tables |
+| `source/kb/02-talk-schema.sql` | `Rita/kb/02-talk-schema.sql` | `7d9202005a2df31ae145de8b7785700a3596fdc6` | dialogue acts, replies and self-description tables |
+| `source/kb/03-grammar-schema.sql` | `Rita/kb/03-grammar-schema.sql` | `5dd3b404efd676b473dbc7223c009c373c08b994` | morphology, grammemes, paradigms and semantic grammar schema |
+| `source/kb/07-pronouns-numerals.sql` | `Rita/kb/07-pronouns-numerals.sql` | `a8d155e876df5bd4b77d8526400eb4348575213f` | pronouns, numerals, adverbs and function-word paradigms |
+| `source/kb/08-prefixes.sql` | `Rita/kb/08-prefixes.sql` | `0045f45d1f856cb66e205868206a7312db50c250` | Russian derivational prefixes and semantic functions |
+| `source/kb/10-language.sql` | `Rita/kb/10-language.sql` | `4381fbe22fac46262046ee73bddfda705597fe85` | RCL command vocabulary, parameter types and examples |
+| `source/kb/14-engineering-lexicon.sql` | `Rita/kb/14-engineering-lexicon.sql` | `71eaea6ed0a8bbb9574df24527147fa1ef5e3bc2` | engineering terms, parts, operations, parameters and materials |
+| `source/kb/15-semantic-roles.sql` | `Rita/kb/15-semantic-roles.sql` | `e778891ad83ce3b4e98a77aa1de0783d669f9a53` | semantic roles and concept-to-role hints |
+| `source/kb/15-sketch.sql` | `Rita/kb/15-sketch.sql` | `46a180d91e58229125f6c8b33df355e0a5f45fe4` | sketching commands and scene data |
+| `source/kb/16-patterns-frames.sql` | `Rita/kb/16-patterns-frames.sql` | `89c8a1eba26ea660641db7f57686d9cf24394152` | sentence patterns and command semantic frames |
+| `source/kb/16-rcl-features.sql` | `Rita/kb/16-rcl-features.sql` | `a23fa99aae31998e2e48a887924da1e82a58c228` | RCL feature and slot definitions |
+| `source/kb/17-assembly.sql` | `Rita/kb/17-assembly.sql` | `c7d2ba2bdcb88ce5649526726b8fd072a1d1246c` | assembly components and face-mating commands |
+
+The general OpenCorpora-derived lexicon SQL and the large stress dictionary remain excluded pending license/provenance review. Other SQL files are inventoried but not yet curated for transfer.
 
 ## Adapted PHP components
 
@@ -46,7 +64,7 @@ The package format is `rita-candidate-transfer/1`, exported by RitaCandidateStor
 
 ## Not included
 
-- Complete `Rita/kb/*.sql` package: 15 selected files are present; `81…84-brain-*.sql` and remaining SQL/world files have not yet been inventoried or transferred.
+- Complete `Rita/kb/*.sql` package: 28 selected files are present; `81…84-brain-*.sql` and remaining SQL/world files have not yet been inventoried or transferred.
 - The 167k-lemma OpenCorpora-based `Rita/lex` dataset. Its README identifies CC BY-SA; license notices and ShareAlike obligations must be carried before copying the dataset.
 - `Rita/memory/<machine>/`, conversations, `Rita/var/`, user data, secrets, server credentials, API keys or runtime databases.
 - The full Rita PHP brain. Its modules are coupled to RitaMemory, RitaWord, RitaSentence, RitaTrace, Rita ports and Rita-specific SQL tables; they require deliberate porting rather than blind inclusion.
