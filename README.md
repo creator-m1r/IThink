@@ -343,3 +343,5 @@ A source-preserving transfer package from the private `creator-m1r/mir_web` repo
 - **Rita entity essence classifier:** [implementation](AGI_php/src/Integration/MirWeb/EntityEssenceClassifier.php) ports essential/typical/accidental trait evaluation with explicit unknown handling; [test](AGI_php/tests/mir_web_essence_classifier.php), [EXP-107](docs/experiments/107_MIR_WEB_ESSENCE_CLASSIFIER.md), NOT_STARTED.
 
 - **Rita corpus partitioner:** [код](AGI_php/src/Integration/MirWeb/LearningCorpusPartitioner.php) переносит детерминированное разделение текста на learn/check с контрольным holdout; [тест](AGI_php/tests/mir_web_corpus_partitioner.php), [EXP-108](docs/experiments/108_MIR_WEB_CORPUS_PARTITIONER.md), NOT_STARTED.
+
+- **Rita graph rings:** [реализация](AGI_php/src/Integration/MirWeb/KnowledgeGraphRingTraversal.php) переносит детерминированный поиск по кольцам, nearest-path и analogy candidates; [тест](AGI_php/tests/mir_web_graph_ring_traversal.php), [EXP-109](docs/experiments/109_MIR_WEB_GRAPH_RING_TRAVERSAL.md), NOT_STARTED.
