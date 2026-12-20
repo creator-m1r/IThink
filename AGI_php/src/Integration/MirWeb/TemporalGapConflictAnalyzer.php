@@ -261,18 +261,19 @@ final class TemporalGapConflictAnalyzer
     private function parseTime(mixed $value, string $field): DateTimeImmutable
     {
         if (!is_string($value)
-            || preg_match('~^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$~D', $value) !== 1) {
-            throw new InvalidArgumentException($field . '_MUST_BE_OFFSET_AWARE_ISO8601.');
+            || preg_match('~^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:Z|[+-]\\d{2}:\\d{2})$~D', $value) !== 1) {
+            throw new InvalidArgumentException($field . '_MUST_BE_OFFSET_AWARE_ISO8601_SECOND_PRECISION.');
         }
         try {
             $date = new DateTimeImmutable($value);
-            $errors = DateTimeImmutable::getLastErrors();
-            if ($errors !== false && ($errors['warning_count'] > 0 || $errors['error_count'] > 0)) {
-                throw new InvalidArgumentException($field . '_INVALID_CALENDAR_VALUE.');
-            }
-            return $date;
-        } catch (\Exception $error) {
+        } catch (\\Exception $error) {
             throw new InvalidArgumentException($field . '_INVALID.', 0, $error);
         }
+        $errors = DateTimeImmutable::getLastErrors();
+        if ($errors !== false && ($errors['warning_count'] > 0 || $errors['error_count'] > 0)) {
+            throw new InvalidArgumentException($field . '_INVALID_CALENDAR_VALUE.');
+        }
+        return $date;
     }
+}
 }
