@@ -64,6 +64,16 @@ temporalEventCheck($failed, 'Unknown time axis must not carry a hidden value.');
 
 $failed = false;
 try {
+    $invalid = $temporal;
+    $invalid['commit_time'] = ['status' => 'KNOWN', 'value' => 'tomorrow', 'basis' => 'UNTRUSTED'];
+    $factory->create($operation, $invalid, $evidence);
+} catch (InvalidArgumentException $error) {
+    $failed = str_contains($error->getMessage(), 'OFFSET_AWARE_ISO8601');
+}
+temporalEventCheck($failed, 'Relative or timezone-free timestamps must be rejected.');
+
+$failed = false;
+try {
     $factory->create($operation, $temporal, []);
 } catch (InvalidArgumentException $error) {
     $failed = str_contains($error->getMessage(), 'REQUIRES_AT_LEAST_ONE_EVIDENCE');
