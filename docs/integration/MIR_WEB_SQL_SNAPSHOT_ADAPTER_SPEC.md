@@ -1,6 +1,6 @@
 # MIR Web SQL snapshot adapter — normative specification
 
-**Status:** PARTIAL IMPLEMENTATION — statement lexer, INSERT/REPLACE parser, CREATE TABLE schema-reference parser, narrow UPDATE operation parser, SQL row/operation candidate factories, temporal event envelope factory and Git blob verifier committed; temporal ordering and evidence-gap/conflict analysis implemented as pure candidates; state reconstruction and temporal persistence not implemented  
+**Status:** PARTIAL IMPLEMENTATION — statement lexer, INSERT/REPLACE parser, CREATE TABLE schema-reference parser, narrow UPDATE operation parser, SQL row/operation candidate factories, temporal event envelope factory and Git blob verifier committed; temporal ordering, evidence-gap/conflict analysis and bounded state-hypothesis generation implemented as pure candidates; full state reconstruction and temporal persistence not implemented  
 **Date:** 2026-12-20  
 **Target:** `creator-m1r/IThink` PHP 8.1+ / SQLite Memory Core  
 **Source:** selected immutable SQL snapshots from `creator-m1r/mir_web`  
@@ -489,3 +489,63 @@ Validation: PHP lint and fixture execution are **NOT_RUN**. GitHub Actions were 
 ### Temporal interval precision
 
 The gap/conflict analyzer currently accepts offset-aware ISO-8601 timestamps at whole-second precision only. Fractional seconds are rejected rather than silently truncated by Unix-second interval arithmetic. Subsecond support requires a separately specified precision-safe comparison and output contract.
+
+
+## 27. Temporal state hypothesis engine
+
+Added `AGI_php/src/Integration/MirWeb/TemporalStateHypothesisEngine.php` and `AGI_php/tests/mir_web_temporal_state_hypothesis_engine.php`.
+
+### 27.1 Purpose and boundary
+
+The engine creates bounded alternative state-value candidates for explicitly requested entity/property/time scopes. It consumes temporal event envelopes, a temporal ordering resolution, reviewed property assertions and explicit query scopes. It does not derive a state transition from an operation, interpolate a missing interval, or reconstruct a complete history.
+
+This is a hypothesis enumerator over supplied assertions, not a simulator of the physical or business process represented by those assertions.
+
+### 27.2 Required inputs
+
+Each input event must have the versioned temporal event format and its own evidence catalogue. The ordering resolution must have format `ithink-temporal-order-resolution/1`, status `ORDER_TOTAL` or `ORDER_PARTIAL_AMBIGUOUS`, a matching event count and an event-relations map containing exactly the supplied event IDs. A cyclic or mismatched ordering result is rejected.
+
+Each assertion must:
+- have a unique assertion ID and reference an existing event;
+- identify entity and property by explicit opaque references;
+- provide a non-empty value fingerprint;
+- provide a positive, offset-aware ISO-8601 valid-time interval;
+- have `review_status=REVIEWED`;
+- cite one or more evidence IDs attached to that exact event.
+
+Each scope explicitly supplies a unique scope ID, entity reference, property reference and positive valid-time interval. No scope or boundary is inferred by the engine.
+
+### 27.3 Candidate generation semantics
+
+An assertion supports a scope only if its valid-time interval fully covers the requested scope. Assertions that overlap only part of the scope are retained as partial-coverage references and do not support a whole-scope value hypothesis.
+
+For one scope:
+- no covering assertion produces an unknown-scope record;
+- one distinct value fingerprint produces one asserted-state candidate;
+- multiple distinct value fingerprints produce separate `ALTERNATIVE_UNRESOLVED` hypotheses;
+- assertions with the same value fingerprint are grouped while retaining every supporting assertion, event and evidence ID.
+
+A hypothesis means only that reviewed input assertions support the stated value over the requested interval. It does not establish truth. The engine never selects an alternative, applies majority vote, treats event order as a value-selection rule, or upgrades a candidate into a fact.
+
+### 27.4 Boundedness and deterministic identity
+
+The caller supplies a maximum hypothesis count (default 256; permitted range 1–10000). If generation would exceed the limit, the operation fails explicitly; branches are never silently truncated. Hypothesis identifiers are deterministic SHA-256 identities over the scope, interval, value fingerprint and sorted supporting assertion IDs. Input arrays are not mutated.
+
+Time intervals use whole-second precision and half-open semantics `[FROM, TO)`. Fractional seconds are rejected. Calendar-invalid dates and non-positive intervals are rejected.
+
+### 27.5 Explicit non-capabilities
+
+The engine does not:
+- infer event ordering from timestamps, source ordinals, array positions or identifiers;
+- infer entity identity from names or labels;
+- infer values, transitions, causes, or missing events;
+- extrapolate partial assertion coverage to a full scope;
+- resolve conflicts or rank alternatives;
+- reconstruct a complete temporal state machine;
+- persist hypotheses, replay operations, execute SQL or promote facts.
+
+The current candidate grouping is deterministic. Its worst-case assertion-to-scope scan is O(S×A), plus sorting and grouping costs, where S is the number of requested scopes and A is the number of assertions. No production-scale claim is made.
+
+Fixtures cover contradictory alternatives, same-value evidence aggregation, partial coverage, unknown scopes, event-local evidence binding, cyclic ordering rejection, exact event-set binding, input immutability and explicit overflow rejection.
+
+Validation: PHP lint and fixture execution are **NOT_RUN**. GitHub Actions were not used.
