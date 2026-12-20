@@ -276,4 +276,3 @@ final class TemporalGapConflictAnalyzer
         return $date;
     }
 }
-}

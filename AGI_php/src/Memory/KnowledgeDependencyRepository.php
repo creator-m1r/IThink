@@ -62,7 +62,7 @@ final class KnowledgeDependencyRepository
                 'relation_type' => $row['relation_type'],
             ], $now);
             $this->pdo->commit();
-        } catch (\\Throwable $error) {
+        } catch (\Throwable $error) {
             if ($this->pdo->inTransaction()) {
                 $this->pdo->rollBack();
             }

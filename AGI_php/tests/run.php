@@ -97,6 +97,8 @@ use IThink\AgiPhp\ProcessorRegistry;
 use IThink\AgiPhp\ProcessorDispatcher;
 use IThink\AgiPhp\GoalRecord;
 use IThink\AgiPhp\GeneralKnowledge;
+use IThink\AgiPhp\InterpretHandler;
+use IThink\AgiPhp\ProcessorId;
 use IThink\AgiPhp\Lemma;
 use IThink\AgiPhp\LemmaType;
 use IThink\AgiPhp\WsItem;
@@ -2338,7 +2340,7 @@ if (!in_array('sqlite', PDO::getAvailableDrivers(), true)) {
     check('Document ingestion runs are retained in a separate append-only SQL table', (int) $memoryPdo->query('SELECT COUNT(*) FROM memory_document_ingestion_runs')->fetchColumn() === 2);
 
 
-    $sectionExtractor = new \IThink\\AgiPhp\\Memory\\DocumentSectionExtractor();
+    $sectionExtractor = new \IThink\AgiPhp\Memory\DocumentSectionExtractor();
     $sectionSource = "# Раздел\n\nТекст до подраздела.\n## Подраздел A\n\nКириллица и данные.\n### Вложенный\nСодержимое вложенного раздела.\n## Подраздел B\nКонец.\n";
     $memoryRepository->storeDocumentSnapshot([
         'document_id' => 'doc-memory-section-test-001',

@@ -1,9 +1,9 @@
 <?php
 declare(strict_types=1);
 
-use IThink\\AgiPhp\\Integration\\MirWeb\\TemporalHypothesisComparisonEngine;
-use IThink\\AgiPhp\\Integration\\MirWeb\\TemporalHypothesisComparisonSqliteRepository;
-use IThink\\AgiPhp\\Integration\\MirWeb\\TemporalHypothesisComparisonWorkflow;
+use IThink\AgiPhp\Integration\MirWeb\TemporalHypothesisComparisonEngine;
+use IThink\AgiPhp\Integration\MirWeb\TemporalHypothesisComparisonSqliteRepository;
+use IThink\AgiPhp\Integration\MirWeb\TemporalHypothesisComparisonWorkflow;
 
 $base = dirname(__DIR__);
 require_once $base . '/src/Integration/MirWeb/TemporalHypothesisComparisonEngine.php';

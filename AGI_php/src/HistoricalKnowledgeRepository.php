@@ -874,7 +874,7 @@ final class HistoricalKnowledgeRepository
                 }
                 $previousHash = $expectedEventHash;
                 $eventsChecked++;
-            } catch (\\Throwable $error) {
+            } catch (\Throwable $error) {
                 $errors[] = 'event_chain_integrity_error:' . $sequence . ':' . $error->getMessage();
                 $previousHash = 'INVALID_EVENT_CHAIN_ENTRY:' . $sequence;
             }
@@ -1104,7 +1104,7 @@ final class HistoricalKnowledgeRepository
                 ]),
             ]);
             $this->pdo->commit();
-        } catch (\\Throwable $error) {
+        } catch (\Throwable $error) {
             if ($this->pdo->inTransaction()) {
                 $this->pdo->rollBack();
             }
@@ -1187,7 +1187,7 @@ final class HistoricalKnowledgeRepository
                 ':chain_head_hash' => $previousHash,
             ]);
             $this->pdo->commit();
-        } catch (\\Throwable $error) {
+        } catch (\Throwable $error) {
             if ($this->pdo->inTransaction()) {
                 $this->pdo->rollBack();
             }

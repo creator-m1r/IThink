@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace IThink\\AgiPhp;
+namespace IThink\AgiPhp;
 
 /**
  * Compares a portable historical anchor with a locally verified repository.
@@ -38,7 +38,7 @@ final class HistoricalKnowledgeAnchorVerifier
             $current = $repository->checkpointAtSequence(null);
             $anchorSequence = $payload['head_sequence'] ?? 0;
             $anchored = $repository->checkpointAtSequence((int) $anchorSequence);
-        } catch (\\Throwable $error) {
+        } catch (\Throwable $error) {
             return self::result('REPOSITORY_INTEGRITY_FAILURE', [
                 'repository_checkpoint_failed:' . $error->getMessage(),
             ]);

@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace IThink\\AgiPhp;
+namespace IThink\AgiPhp;
 
 use InvalidArgumentException;
 use RuntimeException;
@@ -126,7 +126,7 @@ final class HistoricalKnowledgeAnchor
                 if (!hash_equals($storedHash, $actualHash)) {
                     $errors[] = 'anchor_payload_hash_mismatch';
                 }
-            } catch (\\Throwable $error) {
+            } catch (\Throwable $error) {
                 $errors[] = 'anchor_payload_encoding_error:' . $error->getMessage();
             }
 

@@ -461,7 +461,7 @@ final class MemoryRepository
             }
             $this->pdo->commit();
             return ['status' => $stmt->rowCount() > 0 ? 'EXTRACTED' : 'UNCHANGED', 'extraction_id' => $stored['extraction_id']];
-        } catch (\\Throwable $error) {
+        } catch (\Throwable $error) {
             if ($this->pdo->inTransaction()) {
                 $this->pdo->rollBack();
             }
