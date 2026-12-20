@@ -340,7 +340,9 @@ Implemented and committed:
 - `AGI_php/src/Integration/MirWeb/GitBlobShaVerifier.php` — computes and verifies the exact Git SHA-1 blob object identifier from content bytes;
 - `AGI_php/tests/mir_web_git_blob_sha_verifier.php` — known-object, changed-content and mismatch fixtures;
 - `AGI_php/src/Integration/MirWeb/SqlCreateTableParser.php` — passive `CREATE TABLE` schema-reference parser preserving ordered columns, raw type declarations, table constraints and uninterpreted table options;
-- `AGI_php/tests/mir_web_sql_create_table_parser.php` — fixtures for quoted names, column order, type arguments, primary/unique/foreign keys, opaque CHECK expressions and malformed definitions;
+- `AGI_php/tests/mir_web_sql_create_table_parser.php` — fixtures for quoted names, column order, type arguments, primary/unique/foreign keys, opaque CHECK expressions, malformed definitions and the checked-in source schema corpus;
+- `AGI_php/src/Integration/MirWeb/SqlSchemaDependencyRegistry.php` — resolves parsed data statements only through explicit, data-driven schema dependency declarations; never guesses from filenames;
+- `AGI_php/tests/mir_web_sql_schema_dependency_registry.php` — fixtures for resolved, unresolved, missing, ambiguous and column-mismatch cases;
 - `AGI_php/src/Integration/MirWeb/SqlInsertStatementParser.php` — strict `INSERT`/`REPLACE ... VALUES` parser for string, integer, decimal and `NULL` literals; multi-row statements and qualified table names are retained;
 - `AGI_php/tests/mir_web_sql_insert_parser.php` — fixtures for multi-row inserts, quoted identifiers, exact decimal text, NULL vs empty string, unsupported expressions and column/value count mismatch;
 - `AGI_php/src/Integration/MirWeb/SqlRowCandidateFactory.php` — deterministic, length-prefixed SHA-256 candidate identity and provenance-complete candidate envelope; no persistence or promotion;
@@ -348,9 +350,9 @@ Implemented and committed:
 
 Not implemented:
 
-- CREATE TABLE dialect expansion and full schema dependency registry;
+- broader CREATE TABLE dialect coverage;
 - UPDATE operation parser;
-- dependency registry;
+- dependency declaration file and manifest integration;
 - SQL candidate storage/importer;
 - rights gate integration;
 - semantic promotion procedure.
@@ -363,3 +365,8 @@ Local PHP lint and test execution remain `NOT_RUN`. GitHub Actions are not used.
 ### CREATE TABLE parser boundary
 
 The schema parser extracts table identity, ordered column names, ordinal positions, first declared type token, exact type-argument slice, `NOT NULL`, inline primary/unique markers, and explicitly recognized table-level primary/unique/foreign/check constraint classes. Full column modifiers, default expressions, CHECK bodies, foreign-key clauses, and table options are retained as raw source text and are not evaluated. Unknown table constraints remain `PRESERVED_OPAQUE`. This descriptor is a schema reference, not a DDL migration and not an IThink table definition. It does not infer a column's semantics from its SQL type.
+
+
+### Explicit schema dependency registry
+
+`SqlSchemaDependencyRegistry` is an in-memory resolver, not a persistent registry. Its constructor accepts reviewed declarations loaded from a data file. Each declaration must identify the exact data artifact (`data_source_path`, `data_source_blob_sha`, `table`) and exact schema artifact (`schema_source_path`, `schema_source_blob_sha`). A data statement without exactly one matching declaration remains `SCHEMA_UNRESOLVED` or `SCHEMA_DEPENDENCY_AMBIGUOUS`. A declared but unregistered schema returns `SCHEMA_REFERENCE_MISSING`. A resolved schema whose ordered column list does not contain every INSERT column returns `SCHEMA_COLUMN_MISMATCH`. Identifier comparison for column membership is case-insensitive, while original spelling and order remain preserved. The registry does not infer a dependency from adjacent paths, matching table names, commit order or SQL content. Callers must verify source bytes with `GitBlobShaVerifier` before registration. The current component does not write declarations or candidates to Memory Core.
