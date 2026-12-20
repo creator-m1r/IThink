@@ -63,9 +63,11 @@ Some world SQL contains DELETE/REPLACE operations. These are preserved as source
 ## SQL snapshot adapter
 
 - `src/Integration/MirWeb/SqlStatementLexer.php` splits source SQL into exact statement spans without execution.
+- `src/Integration/MirWeb/GitBlobShaVerifier.php` verifies exact Git blob SHA-1 from content bytes.
 - `src/Integration/MirWeb/SqlInsertStatementParser.php` parses the narrow `INSERT`/`REPLACE ... VALUES` grammar and preserves original literal tokens plus decoded typed values.
-- `tests/mir_web_sql_statement_lexer.php` and `tests/mir_web_sql_insert_parser.php` contain local fixtures; they are authored but not yet run.
-- The Git blob verifier, schema dependency registry, UPDATE parser, candidate factory/storage and rights-gate integration are not implemented. See the [normative adapter specification](../../../docs/integration/MIR_WEB_SQL_SNAPSHOT_ADAPTER_SPEC.md).
+- `src/Integration/MirWeb/SqlRowCandidateFactory.php` builds deterministic provenance-complete candidate envelopes without storing or promoting them.
+- Local fixtures: `tests/mir_web_sql_statement_lexer.php`, `tests/mir_web_git_blob_sha_verifier.php`, `tests/mir_web_sql_insert_parser.php`, `tests/mir_web_sql_row_candidate_factory.php`. They are authored but not yet run.
+- The CREATE TABLE schema parser, UPDATE parser, dependency registry, candidate persistence/importer and rights-gate integration are not implemented. See the [normative adapter specification](../../../docs/integration/MIR_WEB_SQL_SNAPSHOT_ADAPTER_SPEC.md).
 
 ## Adapted PHP components
 
