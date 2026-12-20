@@ -65,6 +65,9 @@ temporalHypothesisCheck($result['ordering_used_to_select_hypothesis'] === false,
 temporalHypothesisCheck($result['transition_inference'] === 'PROHIBITED', 'The engine must not invent transitions.');
 temporalHypothesisCheck($assertions === $before, 'Input assertions must remain unchanged.');
 
+$reorderedInput = $engine->generate(array_reverse($events), $order, $assertions, $scope);
+temporalHypothesisCheck($reorderedInput['hypothesis_count'] === 2, 'Input event array order must not affect exact event-set validation or hypothesis generation.');
+
 $sameValue = $engine->generate($events, $order, [
     temporalHypothesisAssertion('assertion-same-a', 'event-a', 'value:running', '2026-01-01T00:00:00Z', '2026-01-10T00:00:00Z'),
     temporalHypothesisAssertion('assertion-same-b', 'event-b', 'value:running', '2026-01-02T00:00:00Z', '2026-01-08T00:00:00Z'),
