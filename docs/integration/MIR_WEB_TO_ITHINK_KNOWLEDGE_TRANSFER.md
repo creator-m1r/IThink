@@ -357,3 +357,12 @@ The engine does not determine truth, rank hypotheses, select a winner, vote, rec
 An explicit SQLite migration and append-only repository now persist comparison records, exact source hypothesis snapshots, and separate human evaluation events. Source hypothesis snapshots are bound to each comparison by SHA-256 fingerprints included by the comparison engine and verified by the repository. Content hashes are rechecked on reads.
 
 Identical retries are idempotent; changed content under an existing ID is rejected. SQL triggers prohibit UPDATE/DELETE. Human `SUPPORTS` and `CHALLENGES` decisions must name the hypothesis they address. The migration is not auto-applied. The repository is a separate integration component, not yet wired into the general Memory Core or reviewer authorization/UI. PHP lint and tests remain NOT_RUN; GitHub Actions are not used.
+
+
+## Temporal hypothesis comparison workflow
+
+Added TemporalHypothesisComparisonWorkflow.php and its fixture mir_web_temporal_hypothesis_comparison_workflow.php. The workflow explicitly orchestrates one caller-selected hypothesis pair: it invokes the pure comparison engine, maps the engine's canonical LEFT/RIGHT hypothesis IDs back to the exact source arrays, and persists the comparison with both snapshots through the append-only SQLite repository.
+
+The caller supplies the pair, evidence-class policy and recorded_at; no timestamp is generated. One pair per call avoids ambiguous partial success for a batch. Identical retries are idempotent. A changed exact source snapshot changes comparison identity and is stored as a new immutable record.
+
+No human evaluation is appended automatically. Reviewer decisions remain explicit separate calls. The workflow does not choose winners, rank, vote, reconstruct state or promote facts. The migration remains explicit; this workflow does not connect the repository to the general Memory Core. PHP lint and tests have not been run; GitHub Actions are not used.
