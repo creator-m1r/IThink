@@ -339,3 +339,5 @@ IThink — не утверждение, что мозг работает как 
 ## MIR Web / Rita knowledge transfer
 
 A source-preserving transfer package from the private `creator-m1r/mir_web` repository is documented in [the transfer audit](docs/integration/MIR_WEB_TO_ITHINK_KNOWLEDGE_TRANSFER.md) and [package README](AGI_php/knowledge/mir_web/README.md). Selected Rita SQL source snapshots are retained as reference-only files; they are not executable migrations. The PHP candidate admission/import adapter stores reviewable Rita candidates in the existing SQL Memory Core as `candidate`, with provenance and no execution authority. Local validation plan: [EXP-106](docs/experiments/106_MIR_WEB_TRANSFER_VALIDATION.md); not yet run. The complete Rita KB, lexicon, machine memories and full PHP brain have not been transferred.
+
+- **Rita entity essence classifier:** [implementation](AGI_php/src/Integration/MirWeb/EntityEssenceClassifier.php) ports essential/typical/accidental trait evaluation with explicit unknown handling; [test](AGI_php/tests/mir_web_essence_classifier.php), [EXP-107](docs/experiments/107_MIR_WEB_ESSENCE_CLASSIFIER.md), NOT_STARTED.
