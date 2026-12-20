@@ -37,6 +37,11 @@ $order = [
     'format' => 'ithink-temporal-order-resolution/1',
     'resolution_status' => 'ORDER_PARTIAL_AMBIGUOUS',
     'event_count' => 3,
+    'event_relations' => [
+        'event-a' => ['event_id' => 'event-a'],
+        'event-b' => ['event_id' => 'event-b'],
+        'event-c' => ['event_id' => 'event-c'],
+    ],
 ];
 $scope = [[
     'scope_id' => 'scope-january',
@@ -92,11 +97,26 @@ try {
         'format' => 'ithink-temporal-order-resolution/1',
         'resolution_status' => 'ORDER_CONFLICT_CYCLE',
         'event_count' => 3,
+    'event_relations' => [
+        'event-a' => ['event_id' => 'event-a'],
+        'event-b' => ['event_id' => 'event-b'],
+        'event-c' => ['event_id' => 'event-c'],
+    ],
     ], $assertions, $scope);
 } catch (InvalidArgumentException $error) {
     $failed = str_contains($error->getMessage(), 'NOT_USABLE');
 }
 temporalHypothesisCheck($failed, 'A cyclic ordering result must block hypothesis generation.');
+
+$failed = false;
+try {
+    $badOrder = $order;
+    unset($badOrder['event_relations']['event-c']);
+    $engine->generate($events, $badOrder, $assertions, $scope);
+} catch (InvalidArgumentException $error) {
+    $failed = str_contains($error->getMessage(), 'EVENT_SET_MISMATCH');
+}
+temporalHypothesisCheck($failed, 'Ordering resolution must refer to the exact same event set.');
 
 $failed = false;
 try {
