@@ -14,7 +14,7 @@ function temporalOrderCheck(bool $condition, string $message): void
 
 function temporalOrderEvent(string $id): array
 {
-    return ['format' => 'ithink-temporal-event-candidate/1', 'event_id' => $id];
+    return ['format' => 'ithink-temporal-event-candidate/1', 'event_id' => $id, 'evidence' => [['evidence_id' => 'evidence:temporal-order']]];
 }
 
 function temporalOrderClaim(string $id, string $before, string $after): array
@@ -25,7 +25,7 @@ function temporalOrderClaim(string $id, string $before, string $after): array
         'after_event_id' => $after,
         'basis' => 'HUMAN_REVIEWED_SOURCE_SEQUENCE',
         'review_status' => 'REVIEWED',
-        'evidence_ids' => ['evidence:' . $id],
+        'evidence_ids' => ['evidence:temporal-order'],
     ];
 }
 
