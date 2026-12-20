@@ -142,13 +142,43 @@ final class TemporalOrderingResolver
             }
         }
 
+        $blockedEventIds = [];
+        foreach ($remaining as $id => $degree) {
+            if ($degree > 0) {
+                $blockedEventIds[] = $id;
+            }
+        }
+        sort($blockedEventIds, SORT_STRING);
+
         $cycleEventIds = [];
-        if (count($processed) !== count($eventIds)) {
-            foreach ($remaining as $id => $degree) {
-                if ($degree > 0) {
-                    $cycleEventIds[] = $id;
+        if ($blockedEventIds !== []) {
+            $colors = array_fill_keys(array_keys($eventIds), 0);
+            $stack = [];
+            $stackPositions = [];
+            $visit = function (string $id) use (&$visit, &$colors, &$stack, &$stackPositions, &$cycleEventIds, $adjacency): void {
+                $colors[$id] = 1;
+                $stackPositions[$id] = count($stack);
+                $stack[] = $id;
+                foreach (array_keys($adjacency[$id]) as $next) {
+                    if ($colors[$next] === 0) {
+                        $visit($next);
+                    } elseif ($colors[$next] === 1) {
+                        $start = $stackPositions[$next];
+                        for ($i = $start; $i < count($stack); $i++) {
+                            $cycleEventIds[$stack[$i]] = true;
+                        }
+                    }
+                }
+                array_pop($stack);
+                unset($stackPositions[$id]);
+                $colors[$id] = 2;
+            };
+            foreach (array_keys($eventIds) as $id) {
+                if ($colors[$id] === 0) {
+                    $visit($id);
                 }
             }
+            $cycleEventIds = array_keys($cycleEventIds);
             sort($cycleEventIds, SORT_STRING);
             $status = 'ORDER_CONFLICT_CYCLE';
             $layers = [];
@@ -157,6 +187,8 @@ final class TemporalOrderingResolver
         } else {
             $status = 'ORDER_TOTAL';
         }
+
+        usort($acceptedClaims, static fn (array $left, array $right): int => strcmp($left['claim_id'], $right['claim_id']));
 
         foreach ($predecessors as &$ids) {
             sort($ids, SORT_STRING);
@@ -191,6 +223,7 @@ final class TemporalOrderingResolver
             'topological_layers' => $layers,
             'event_relations' => $eventResults,
             'cycle_event_ids' => $cycleEventIds,
+            'blocked_event_ids' => $blockedEventIds,
             'ordering_basis' => 'EXPLICIT_REVIEWED_CLAIMS_ONLY',
             'timestamp_inference' => 'PROHIBITED',
             'source_ordinal_inference' => 'PROHIBITED',
