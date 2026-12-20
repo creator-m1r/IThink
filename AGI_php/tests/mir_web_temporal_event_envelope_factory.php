@@ -30,7 +30,7 @@ $temporal = [
     'observed_time' => ['status' => 'UNKNOWN', 'value' => null],
 ];
 $evidence = [
-    ['evidence_id' => 'source:inventory.sql#statement-4', 'role' => 'PRIMARY', 'locator' => 'bytes:120-190'],
+    ['evidence_id' => 'source:inventory.sql#statement-4', 'role' => 'PRIMARY', 'locator' => 'bytes:120-190', 'evidence_classification' => 'DIRECT'],
 ];
 
 $factory = new TemporalEventEnvelopeFactory();
@@ -46,6 +46,7 @@ temporalEventCheck($first['state_transition']['transition_status'] === 'NOT_RECO
 temporalEventCheck($first['execution_status'] === 'NOT_EXECUTABLE', 'Temporal events must remain non-executable.');
 temporalEventCheck($first['replay_status'] === 'PROHIBITED', 'Replay must remain prohibited.');
 temporalEventCheck($first['automatic_fact_promotion'] === false, 'Temporal candidates must not become facts automatically.');
+temporalEventCheck($first['evidence'][0]['evidence_classification'] === 'DIRECT', 'Explicit evidence classification must survive envelope normalization.');
 
 $changed = $temporal;
 $changed['valid_time'] = ['status' => 'KNOWN', 'value' => '2026-12-18T00:00:00Z', 'basis' => 'EXPLICIT_SOURCE_FIELD'];
