@@ -35,7 +35,7 @@ final class TemporalGapConflictAnalyzer
         }
 
         $eventIds = [];
-        $evidenceIds = [];
+        $evidenceByEvent = [];
         foreach ($events as $event) {
             if (!is_array($event)
                 || ($event['format'] ?? null) !== 'ithink-temporal-event-candidate/1'
@@ -49,6 +49,7 @@ final class TemporalGapConflictAnalyzer
                 throw new InvalidArgumentException('TEMPORAL_ANALYSIS_EVENT_DUPLICATE: ' . $eventId);
             }
             $eventIds[$eventId] = true;
+            $evidenceByEvent[$eventId] = [];
             $eventEvidence = $event['evidence'] ?? [];
             if (!is_array($eventEvidence)) {
                 throw new InvalidArgumentException('TEMPORAL_ANALYSIS_EVENT_EVIDENCE_INVALID: ' . $eventId);
@@ -57,7 +58,7 @@ final class TemporalGapConflictAnalyzer
                 if (!is_array($item) || !isset($item['evidence_id']) || !is_string($item['evidence_id']) || trim($item['evidence_id']) === '') {
                     throw new InvalidArgumentException('TEMPORAL_ANALYSIS_EVENT_EVIDENCE_INVALID: ' . $eventId);
                 }
-                $evidenceIds[$item['evidence_id']] = true;
+                $evidenceByEvent[$eventId][$item['evidence_id']] = true;
             }
         }
 
@@ -82,7 +83,7 @@ final class TemporalGapConflictAnalyzer
             if ($assertion['review_status'] !== 'REVIEWED') {
                 throw new InvalidArgumentException('TEMPORAL_ASSERTION_NOT_REVIEWED: ' . $assertion['assertion_id']);
             }
-            $this->validateEvidenceList($assertion['evidence_ids'], $evidenceIds, 'TEMPORAL_ASSERTION');
+            $this->validateEvidenceList($assertion['evidence_ids'], $evidenceByEvent[$assertion['event_id']], 'TEMPORAL_ASSERTION');
             $from = $this->parseTime($assertion['valid_from'], 'ASSERTION_VALID_FROM');
             $to = $this->parseTime($assertion['valid_to'], 'ASSERTION_VALID_TO');
             if ($to <= $from) {
@@ -143,11 +144,11 @@ final class TemporalGapConflictAnalyzer
 
         $normalizedWindows = [];
         foreach ($coverageWindows as $window) {
-            $normalizedWindows[] = $this->normalizeIntervalRecord($window, $eventIds, $evidenceIds, false, 'WINDOW');
+            $normalizedWindows[] = $this->normalizeIntervalRecord($window, $eventIds, $evidenceByEvent, false, 'WINDOW');
         }
         $normalizedCoverage = [];
         foreach ($coverageEvidence as $coverage) {
-            $normalizedCoverage[] = $this->normalizeIntervalRecord($coverage, $eventIds, $evidenceIds, true, 'COVERAGE');
+            $normalizedCoverage[] = $this->normalizeIntervalRecord($coverage, $eventIds, $evidenceByEvent, true, 'COVERAGE');
         }
 
         $gaps = [];
@@ -213,7 +214,7 @@ final class TemporalGapConflictAnalyzer
         }
     }
 
-    private function normalizeIntervalRecord(mixed $record, array $eventIds, array $evidenceIds, bool $requireEvidence, string $kind): array
+    private function normalizeIntervalRecord(mixed $record, array $eventIds, array $evidenceByEvent, bool $requireEvidence, string $kind): array
     {
         if (!is_array($record)) {
             throw new InvalidArgumentException('TEMPORAL_' . $kind . '_RECORD_INVALID.');
@@ -232,7 +233,7 @@ final class TemporalGapConflictAnalyzer
             if (!isset($record['event_id']) || !is_string($record['event_id']) || !isset($eventIds[$record['event_id']])) {
                 throw new InvalidArgumentException('TEMPORAL_COVERAGE_EVENT_UNKNOWN.');
             }
-            $this->validateEvidenceList($record['evidence_ids'] ?? null, $evidenceIds, 'TEMPORAL_COVERAGE');
+            $this->validateEvidenceList($record['evidence_ids'] ?? null, $evidenceByEvent[$record['event_id']], 'TEMPORAL_COVERAGE');
         }
         return [
             'window_id' => $record['window_id'],
@@ -264,7 +265,12 @@ final class TemporalGapConflictAnalyzer
             throw new InvalidArgumentException($field . '_MUST_BE_OFFSET_AWARE_ISO8601.');
         }
         try {
-            return new DateTimeImmutable($value);
+            $date = new DateTimeImmutable($value);
+            $errors = DateTimeImmutable::getLastErrors();
+            if ($errors !== false && ($errors['warning_count'] > 0 || $errors['error_count'] > 0)) {
+                throw new InvalidArgumentException($field . '_INVALID_CALENDAR_VALUE.');
+            }
+            return $date;
         } catch (\Exception $error) {
             throw new InvalidArgumentException($field . '_INVALID.', 0, $error);
         }
