@@ -1,8 +1,4 @@
--- SOURCE TRANSCRIPTION from creator-m1r/mir_web:Rita/kb/35-science-people.sql
--- Source blob: a399cf6acabbc00d5c980ab96eace5beb3dba893
--- Source data preserved; factual claims remain UNASSESSED pending independent review.
--- Reference-only: requires Rita's rita_entity/rita_fact/rita_link schema; do not execute in IThink.
-
+-- Учёные, результаты их работ и области науки. Год открытия — год публикации или сообщения результата.
 REPLACE INTO rita_entity (id, kind, title_ru) VALUES
 ('physics','field','Физика'),('chemistry','field','Химия'),('biology','field','Биология'),('astronomy','field','Астрономия'),('medicine','field','Медицина'),
 ('newton','scientist','Исаак Ньютон'),('einstein','scientist','Альберт Эйнштейн'),('galileo','scientist','Галилео Галилей'),
