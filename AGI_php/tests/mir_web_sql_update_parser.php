@@ -15,7 +15,9 @@ function updateCheck(bool $condition, string $message): void
 }
 
 $lexer = new SqlStatementLexer();
-$sql = "UPDATE "catalog"."items" SET title = 'new title', price = 12.50, note = NULL WHERE id = 42 AND archived IS NULL;";
+$sql = <<<'SQL'
+UPDATE "catalog"."items" SET title = 'new title', price = 12.50, note = NULL WHERE id = 42 AND archived IS NULL;
+SQL;
 $statements = $lexer->split($sql);
 updateCheck(count($statements) === 1, 'Expected one UPDATE statement.');
 
