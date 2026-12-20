@@ -4,7 +4,7 @@
   "source_repository": "creator-m1r/mir_web",
   "source_branch": "main",
   "captured_at": "2026-12-20",
-  "transfer_policy": "Byte-exact Git content snapshots. The target Git blob SHA was verified equal to the source Git blob SHA for all 28 transferred SQL files and the layer contract. SOURCE_INVENTORY.json records the complete non-truncated Rita/kb Git tree inventory (3,741 files and 134 directories). Files are preserved as reference artifacts; never execute Rita SQL in IThink Memory Core. Knowledge claims remain unverified until separately reviewed.",
+  "transfer_policy": "Byte-exact Git content snapshots. The target Git blob SHA was verified equal to the source Git blob SHA for all 33 transferred SQL files, the layer contract and the world regression-probe JSON. SOURCE_INVENTORY.json records the complete non-truncated Rita/kb Git tree inventory (3,741 files and 134 directories). Files are preserved as reference artifacts; never execute Rita SQL in IThink Memory Core. Knowledge claims remain unverified until separately reviewed.",
   "sql_sources": [
     {
       "source_path": "Rita/kb/00-schema.sql",
@@ -177,9 +177,37 @@
       "transfer_status": "BYTE_EXACT_SOURCE_BLOB"
     },
     {
+      "source_path": "Rita/kb/world/00-domains.sql",
+      "source_blob_sha": "d134c8d2d8559a4de7198650b549dd0d2967e93b",
+      "target_path": "AGI_php/knowledge/mir_web/source/world/00-domains.sql",
+      "description": "domain hierarchy and world-domain membership",
+      "transfer_status": "BYTE_EXACT_SOURCE_BLOB"
+    },
+    {
+      "source_path": "Rita/kb/world/90-links.sql",
+      "source_blob_sha": "62af95c8f83baf8ec88f141aa0e9c4c505fe8180",
+      "target_path": "AGI_php/knowledge/mir_web/source/world/90-links.sql",
+      "description": "causal lineage links across world domains",
+      "transfer_status": "BYTE_EXACT_SOURCE_BLOB"
+    },
+    {
       "source_path": "Rita/kb/world/91-structure.sql",
       "source_blob_sha": "f5cdab2f2500f2645492447ee90d8b3538d59664",
       "target_path": "AGI_php/knowledge/mir_web/source/world/91-structure.sql",
+      "transfer_status": "BYTE_EXACT_SOURCE_BLOB"
+    },
+    {
+      "source_path": "Rita/kb/world/92-foundation.sql",
+      "source_blob_sha": "939fdcc6339f1eb03cc3ff120dbede843f60dab9",
+      "target_path": "AGI_php/knowledge/mir_web/source/world/92-foundation.sql",
+      "description": "foundational concepts, relations, essence and events",
+      "transfer_status": "BYTE_EXACT_SOURCE_BLOB"
+    },
+    {
+      "source_path": "Rita/kb/world/93-essence.sql",
+      "source_blob_sha": "6b793dd81f5409ae2272794475c7106073faec69",
+      "target_path": "AGI_php/knowledge/mir_web/source/world/93-essence.sql",
+      "description": "essential traits for root and frequent world concepts",
       "transfer_status": "BYTE_EXACT_SOURCE_BLOB"
     },
     {
@@ -193,6 +221,13 @@
       "source_blob_sha": "e7b25c23f12a1a9ea1085e98cee313d08ed1e09e",
       "target_path": "AGI_php/knowledge/mir_web/source/world/95-problems.sql",
       "transfer_status": "BYTE_EXACT_SOURCE_BLOB"
+    },
+    {
+      "source_path": "Rita/kb/world/zzzz-lw-botany-9-fixes.sql",
+      "source_blob_sha": "bda9804c967d06c7ba0a7dffc38e0f25c21d75d2",
+      "target_path": "AGI_php/knowledge/mir_web/source/world/zzzz-lw-botany-9-fixes.sql",
+      "description": "late correction operations for a botany world dataset",
+      "transfer_status": "BYTE_EXACT_SOURCE_BLOB"
     }
   ],
   "other_sources": [
@@ -201,6 +236,13 @@
       "source_blob_sha": "cc236216afe8c0e493f6da2b5a592b6586e59208",
       "target_path": "AGI_php/knowledge/mir_web/source/contracts/layers.json",
       "transfer_status": "BYTE_EXACT_SOURCE_BLOB"
+    },
+    {
+      "source_path": "Rita/kb/world/probes-94.json",
+      "source_blob_sha": "7d51fe645240a28a54763e2bb4dfe196575f5486",
+      "target_path": "AGI_php/knowledge/mir_web/source/world/probes-94.json",
+      "transfer_status": "BYTE_EXACT_SOURCE_BLOB",
+      "description": "question-answer regression probes for quantities, laws and time"
     }
   ],
   "ported_code": [
@@ -236,13 +278,13 @@
     }
   ],
   "validation": {
-    "remote_file_readback": "PASS_ALL_13_NEW_FILES",
+    "remote_file_readback": "PASS_ALL_6_NEW_WORLD_FILES",
     "source_vs_target_tuple_counts": "SUPERSEDED_BY_EXACT_BLOB_SHA_VERIFICATION",
     "php_lint": "NOT_RUN",
     "local_tests": "NOT_RUN",
     "database_import": "NOT_RUN",
     "github_actions": "NOT_USED",
-    "source_vs_target_blob_sha": "PASS_28_SQL_FILES_AND_LAYER_JSON"
+    "source_vs_target_blob_sha": "PASS_33_SQL_FILES_AND_2_JSON_CONTRACTS"
   },
   "not_transferred": [
     "Rita/lex OpenCorpora-based corpus pending license/attribution review",
