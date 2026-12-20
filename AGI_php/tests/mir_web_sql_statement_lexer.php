@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-use IThink\\AgiPhp\\Integration\\MirWeb\\SqlStatementLexer;
+use IThink\AgiPhp\Integration\MirWeb\\SqlStatementLexer;
 
 require_once dirname(__DIR__) . '/src/Integration/MirWeb/SqlStatementLexer.php';
 
