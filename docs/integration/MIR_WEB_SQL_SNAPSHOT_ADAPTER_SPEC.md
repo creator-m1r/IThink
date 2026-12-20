@@ -408,3 +408,42 @@ This is an event-candidate envelope, not a temporal resolver. It does not infer 
 The fixture file covers deterministic identity, independent time axes, timezone retention, unknown valid time, no inferred ordering, unknown state preservation, non-executable/replay-prohibited status, changed temporal evidence producing a distinct identity, and rejection of malformed unknown-time/evidence inputs.
 
 Validation: PHP lint and the new fixture have **NOT_RUN** status. GitHub Actions were not used.
+
+
+## 25. Explicit-evidence temporal partial-order resolver
+
+Added `AGI_php/src/Integration/MirWeb/TemporalOrderingResolver.php` and `AGI_php/tests/mir_web_temporal_ordering_resolver.php`.
+
+### Input boundary
+
+The resolver accepts a finite collection of temporal event envelopes and a separate collection of precedence claims. Each claim must contain:
+
+- unique `claim_id`;
+- `before_event_id` and `after_event_id`, both present in the input event set;
+- non-empty `basis`;
+- `review_status = REVIEWED`;
+- one or more distinct, non-empty evidence identifiers.
+
+Self-edges, duplicate claim IDs, duplicate event IDs, unknown event references, unreviewed claims and claims without evidence are rejected. Duplicate precedence edges may have multiple independently preserved claims; they contribute one graph edge while all accepted claims remain in the result.
+
+### Ordering semantics
+
+An accepted edge means only that the reviewed claim asserts the first event precedes the second. The resolver does not create claims from timestamps, commit dates, file ordinals, array positions, event IDs or lexical ordering. It does not interpret the meaning of the evidence or establish entity identity.
+
+The resolver builds a directed graph and uses deterministic Kahn topological layering:
+
+- `ORDER_TOTAL`: every topological layer contains exactly one event; the explicit constraints establish a unique total order;
+- `ORDER_PARTIAL_AMBIGUOUS`: at least one layer contains multiple events; their relative order is not established by the accepted claims;
+- `ORDER_CONFLICT_CYCLE`: the accepted constraints contain a directed cycle and cannot all hold simultaneously.
+
+The result includes sorted topological layers, direct predecessor/successor links, accepted claims, cycle members and all nodes blocked by the cycle (including downstream nodes that are not themselves cycle members). A cycle is not silently repaired by dropping an edge.
+
+No claims means no precedence edges. For multiple independent events, this correctly yields an ambiguous partial order rather than inventing chronology. A single event with no claims is trivially total.
+
+### Output and safety
+
+The resolver returns a separate `ithink-temporal-order-resolution/1` result. It does not mutate event envelopes, write SQL, persist ordering, reconstruct state, execute/replay source operations or promote facts. Its output explicitly records `EXPLICIT_REVIEWED_CLAIMS_ONLY`, `timestamp_inference=PROHIBITED`, `source_ordinal_inference=PROHIBITED` and `state_reconstruction=NOT_PERFORMED`.
+
+The fixture set covers total order, partial ambiguity, directed cycles, downstream nodes blocked by a cycle, unreviewed claims, missing evidence, unknown event references and input immutability.
+
+Validation remains **NOT_RUN**: PHP lint and the fixture were not executed. GitHub Actions were not used.
