@@ -110,6 +110,25 @@ temporalGapCheck($failed, 'Assertions must cite evidence attached to input event
 
 $failed = false;
 try {
+    $bad = temporalAssertion('assertion-cross-event-evidence', 'event-a', 'value:x', '2026-01-01T00:00:00Z', '2026-01-02T00:00:00Z');
+    $bad['evidence_ids'] = ['evidence:event-b'];
+    $analyzer->analyze($events, [$bad], [], []);
+} catch (InvalidArgumentException $error) {
+    $failed = str_contains($error->getMessage(), 'EVIDENCE_INVALID_OR_UNKNOWN');
+}
+temporalGapCheck($failed, 'Assertion evidence must belong to its own referenced event.');
+
+$failed = false;
+try {
+    $bad = temporalAssertion('assertion-invalid-calendar', 'event-a', 'value:x', '2026-02-31T00:00:00Z', '2026-03-02T00:00:00Z');
+    $analyzer->analyze($events, [$bad], [], []);
+} catch (InvalidArgumentException $error) {
+    $failed = str_contains($error->getMessage(), 'INVALID_CALENDAR_VALUE');
+}
+temporalGapCheck($failed, 'Invalid calendar dates must not be normalized silently.');
+
+$failed = false;
+try {
     $bad = temporalAssertion('assertion-unreviewed', 'event-a', 'value:x', '2026-01-01T00:00:00Z', '2026-01-02T00:00:00Z');
     $bad['review_status'] = 'UNREVIEWED';
     $analyzer->analyze($events, [$bad], [], []);
