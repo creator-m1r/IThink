@@ -224,13 +224,13 @@ final class SqlInsertStatementParser
                 continue;
             }
 
-            if (preg_match('/\G[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?/A', $sql, $match, 0, $offset) === 1) {
+            if (preg_match('/\G[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?', $sql, $match, 0, $offset) === 1) {
                 $raw = $match[0];
                 $tokens[] = ['type' => 'number', 'value' => $raw, 'raw' => $raw];
                 $offset += strlen($raw);
                 continue;
             }
-            if (preg_match('/\G[A-Za-z_][A-Za-z0-9_$]*/A', $sql, $match, 0, $offset) === 1) {
+            if (preg_match('/\G[A-Za-z_][A-Za-z0-9_$]*', $sql, $match, 0, $offset) === 1) {
                 $raw = $match[0];
                 $tokens[] = ['type' => 'word', 'value' => $raw, 'raw' => $raw];
                 $offset += strlen($raw);
