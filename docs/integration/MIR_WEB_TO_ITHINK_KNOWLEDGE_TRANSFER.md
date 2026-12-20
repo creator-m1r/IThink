@@ -366,3 +366,12 @@ Added TemporalHypothesisComparisonWorkflow.php and its fixture mir_web_temporal_
 The caller supplies the pair, evidence-class policy and recorded_at; no timestamp is generated. One pair per call avoids ambiguous partial success for a batch. Identical retries are idempotent. A changed exact source snapshot changes comparison identity and is stored as a new immutable record.
 
 No human evaluation is appended automatically. Reviewer decisions remain explicit separate calls. The workflow does not choose winners, rank, vote, reconstruct state or promote facts. The migration remains explicit; this workflow does not connect the repository to the general Memory Core. PHP lint and tests have not been run; GitHub Actions are not used.
+
+
+## Temporal hypothesis review workflow
+
+Added `TemporalHypothesisReviewWorkflow.php` and `mir_web_temporal_hypothesis_review_workflow.php`. This explicit boundary accepts one human decision against an existing comparison, verifies comparison/snapshot integrity through the repository, and ensures any subject hypothesis belongs to the exact stored pair before appending the evaluation event.
+
+`SUPPORTS` and `CHALLENGES` require a subject and at least one evidence reference. `NEEDS_MORE_EVIDENCE`, `DEFERRED` and `WITHDRAWN` may remain unscoped. Reviewer IDs and evidence references are opaque: this component does not authenticate reviewers, authorize roles, dereference sources, validate signatures or establish evidence truth. Those checks must occur in an outer security/evidence layer.
+
+Review events remain append-only and idempotent on identical retry. The workflow never converts a human decision into algorithmic truth, promotes a hypothesis, selects a winner or generates timestamps. `readHistory()` exposes insertion order only, not causality. PHP lint/tests have not been run; GitHub Actions are not used.
