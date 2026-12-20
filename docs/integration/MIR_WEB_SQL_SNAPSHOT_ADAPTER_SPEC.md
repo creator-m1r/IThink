@@ -452,3 +452,8 @@ Validation remains **NOT_RUN**: PHP lint and the fixture were not executed. GitH
 ### Resolver implementation note — bounded call-stack behavior
 
 The topological traversal uses a ready queue/layer frontier rather than rescanning every event for every layer. Cycle membership detection uses an explicit DFS frame stack rather than recursive PHP calls. The graph walk is O(V + E), excluding deterministic sorting of ready layers and returned identifiers. Memory use is O(V + E). This avoids recursion-depth dependence and avoids the quadratic repeated full-vertex scan for a long chain. A 256-event chain fixture is included as a regression case; it is not a benchmark and does not establish a production capacity limit.
+
+
+### Evidence binding requirement
+
+The resolver builds an evidence catalogue from the evidence references attached to the supplied event envelopes. Every precedence claim must cite one or more identifiers present in that catalogue. A claim cannot introduce a free-floating evidence identifier that is not attached to any input event. This binds ordering assertions to the provenance already carried by the event set. The fixture suite includes rejection of detached evidence references.
