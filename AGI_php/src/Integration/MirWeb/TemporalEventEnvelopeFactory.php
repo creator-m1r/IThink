@@ -65,11 +65,16 @@ final class TemporalEventEnvelopeFactory
             if ($contentHash !== null && (!is_string($contentHash) || preg_match('/^[0-9a-f]{64}$/iD', $contentHash) !== 1)) {
                 throw new InvalidArgumentException('TEMPORAL_EVIDENCE_CONTENT_HASH_INVALID: ' . $id);
             }
+            $classification = $item['evidence_classification'] ?? $item['evidence_kind'] ?? null;
+            if ($classification !== null && !in_array($classification, ['DIRECT', 'INDIRECT', 'ASSUMPTION'], true)) {
+                throw new InvalidArgumentException('TEMPORAL_EVIDENCE_CLASSIFICATION_INVALID: ' . $id);
+            }
             $normalizedEvidence[] = [
                 'evidence_id' => $id,
                 'role' => (string) ($item['role'] ?? 'SUPPORTING'),
                 'locator' => $item['locator'] ?? null,
                 'content_sha256' => $contentHash === null ? null : strtolower($contentHash),
+                'evidence_classification' => $classification,
             ];
         }
 
