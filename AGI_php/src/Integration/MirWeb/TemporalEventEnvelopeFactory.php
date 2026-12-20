@@ -154,6 +154,9 @@ final class TemporalEventEnvelopeFactory
         if ($axis['status'] !== 'KNOWN' || !isset($axis['value']) || !is_string($axis['value']) || !isset($axis['basis']) || !is_string($axis['basis']) || trim($axis['basis']) === '') {
             throw new InvalidArgumentException(strtoupper($name) . '_VALUE_OR_BASIS_INVALID.');
         }
+        if (preg_match('~^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|[+-]\\d{2}:\\d{2})$~D', $axis['value']) !== 1) {
+            throw new InvalidArgumentException(strtoupper($name) . '_VALUE_MUST_BE_OFFSET_AWARE_ISO8601.');
+        }
         try {
             $date = new \DateTimeImmutable($axis['value']);
         } catch (\Exception $error) {
