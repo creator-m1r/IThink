@@ -38,7 +38,7 @@ The package format is `rita-candidate-transfer/1`, exported by RitaCandidateStor
 
 ## Not included
 
-- Complete `Rita/kb/*.sql` package: only the three listed source files are present.
+- Complete `Rita/kb/*.sql` package: only seven selected SQL files are present; the remaining source files have not yet been inventoried or transferred.
 - The 167k-lemma OpenCorpora-based `Rita/lex` dataset. Its README identifies CC BY-SA; license notices and ShareAlike obligations must be carried before copying the dataset.
 - `Rita/memory/<machine>/`, conversations, `Rita/var/`, user data, secrets, server credentials, API keys or runtime databases.
 - The full Rita PHP brain. Its modules are coupled to RitaMemory, RitaWord, RitaSentence, RitaTrace, Rita ports and Rita-specific SQL tables; they require deliberate porting rather than blind inclusion.
@@ -66,6 +66,6 @@ GitHub Actions must not be used.
 - `src/Integration/MirWeb/EntityEssenceClassifier.php`: essential / typical / accidental trait evaluation; unknown observations remain unknown. Test: `php AGI_php/tests/mir_web_essence_classifier.php`.
 - `src/Integration/MirWeb/LearningCorpusPartitioner.php`: deterministic source/chapter/paragraph partitioning with every-Nth holdout, stable manifest and no confirmation eligibility without holdout. Test: `php AGI_php/tests/mir_web_corpus_partitioner.php`.
 
-Both are adapted PHP components; tests are authored but not executed locally.
+These are adapted PHP components; tests are authored but not executed locally.
 
 - `src/Integration/MirWeb/KnowledgeGraphRingTraversal.php`: bounded deterministic bidirectional ring traversal, directional `out()`, nearest-path and analogy candidate lookup. Test: `php AGI_php/tests/mir_web_graph_ring_traversal.php`.
