@@ -336,20 +336,20 @@ No stage may skip source provenance, parser diagnostics, or candidate quarantine
 Implemented and committed:
 
 - `AGI_php/src/Integration/MirWeb/SqlStatementLexer.php` — deterministic statement slicing with quote/comment awareness, byte offsets and line/column positions;
-- `AGI_php/tests/mir_web_sql_statement_lexer.php` — local fixtures for comments, quoted semicolons, doubled quotes, backslash mode, CRLF, unterminated input and invalid UTF-8.
+- `AGI_php/tests/mir_web_sql_statement_lexer.php` — local fixtures for comments, quoted semicolons, doubled quotes, backslash mode, CRLF, unterminated input and invalid UTF-8;
+- `AGI_php/src/Integration/MirWeb/SqlInsertStatementParser.php` — strict `INSERT`/`REPLACE ... VALUES` parser for string, integer, decimal and `NULL` literals; multi-row statements and qualified table names are retained;
+- `AGI_php/tests/mir_web_sql_insert_parser.php` — fixtures for multi-row inserts, quoted identifiers, exact decimal text, NULL vs empty string, unsupported expressions and column/value count mismatch.
 
 Not implemented:
 
 - source Git blob verifier;
-- scalar literal parser;
 - CREATE TABLE schema-reference parser;
-- INSERT/REPLACE row parser;
 - UPDATE operation parser;
 - dependency registry;
 - SQL candidate storage/importer;
 - rights gate integration;
 - semantic promotion procedure.
 
-The existing `MirWebCandidateImporter` imports the distinct RitaCandidateStore JSON transfer format; it does not parse SQL files. The new lexer is a lexical component only and cannot establish the meaning or truth of a SQL row.
+The existing `MirWebCandidateImporter` imports the distinct RitaCandidateStore JSON transfer format; it does not parse SQL files. The lexer and INSERT/REPLACE parser are read-only text processors. Parsed rows remain candidates and cannot establish the meaning or truth of a SQL row. The parser rejects expressions and trailing syntax rather than evaluating or guessing them.
 
 Local PHP lint and test execution remain `NOT_RUN`. GitHub Actions are not used. The current selected SQL snapshots remain reference-only and no database import is claimed.
