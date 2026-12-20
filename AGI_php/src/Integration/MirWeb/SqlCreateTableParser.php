@@ -381,7 +381,7 @@ final class SqlCreateTableParser
                 $tokens[] = ['type' => $type, 'value' => $value, 'raw' => $raw, 'start' => $start, 'end' => $offset];
                 continue;
             }
-            if (str_contains('(),.;', $char)) {
+            if (str_contains('(),.;=<>!+-*/%|&^~:', $char)) {
                 $offset++;
                 $tokens[] = ['type' => 'symbol', 'value' => $char, 'raw' => $char, 'start' => $start, 'end' => $offset];
                 continue;
