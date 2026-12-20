@@ -195,7 +195,7 @@ final class TemporalHypothesisComparisonEngine
             }
             $evidenceIds = $this->sortedUnique($evidenceIds);
             $eventIds = $this->sortedUnique($eventIds);
-            if (isset($hypothesis['evidence_ids'])) {
+            if (array_key_exists('evidence_ids', $hypothesis)) {
                 if (!is_array($hypothesis['evidence_ids'])) {
                     throw new InvalidArgumentException('TEMPORAL_COMPARISON_HYPOTHESIS_EVIDENCE_INVALID: ' . $id);
                 }
@@ -208,7 +208,7 @@ final class TemporalHypothesisComparisonEngine
                     throw new InvalidArgumentException('TEMPORAL_COMPARISON_HYPOTHESIS_EVIDENCE_MISMATCH: ' . $id);
                 }
             }
-            if (isset($hypothesis['supporting_event_ids'])) {
+            if (array_key_exists('supporting_event_ids', $hypothesis)) {
                 if (!is_array($hypothesis['supporting_event_ids'])) {
                     throw new InvalidArgumentException('TEMPORAL_COMPARISON_HYPOTHESIS_EVENT_INVALID: ' . $id);
                 }
