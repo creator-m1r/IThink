@@ -28,6 +28,14 @@ IThink — не утверждение, что мозг работает как 
 
 В проекте нейроанатомические и когнитивные сведения служат научно ориентированной картой для разработки ручных процедур мышления. Каждое практическое правило должно постепенно получить научное обоснование, критерии проверки и оценку ограничений.
 
+
+
+## Интеграция MIR Web / Риты
+
+- [Пакет исходных знаний MIR Web / Rita](AGI_php/knowledge/mir_web/README.md) — 28 побайтно перенесённых SQL-снимков, контракт слоёв, адаптированные алгоритмы и границы совместимости.
+- [Полный inventory Rita/kb](AGI_php/knowledge/mir_web/SOURCE_INVENTORY.json) — 3 741 файловых объекта и 134 каталога; инвентарь не означает полный перенос содержимого.
+- [Аудит переноса MIR Web → IThink](docs/integration/MIR_WEB_TO_ITHINK_KNOWLEDGE_TRANSFER.md) — происхождение, лицензии, зависимости и план дальнейшей адаптации.
+
 ## Единый разум IThink
 
 **Архитектурная константа:** IThink — одна когнитивная система с одной идентичностью, единым рабочим состоянием, общей долговременной памятью, моделью мира и контуром целей, решений и обучения. Восприятие, память, внимание, рассуждение, планирование и другие области — функции и навыки одного разума, а не самостоятельные внутренние агенты.
@@ -316,4 +324,32 @@ IThink — не утверждение, что мозг работает как 
 - **SQL document memory v1:** полные версии документов репозитория сохраняются в `memory_documents` и append-only `memory_document_versions`; импортёр [DocumentMemoryImporter.php](AGI_php/src/Memory/DocumentMemoryImporter.php), CLI [memory-import-docs.php](AGI_php/bin/memory-import-docs.php), миграция [002_memory_documents.sql](database/schema/002_memory_documents.sql), контракт [03_SQL_MEMORY_DOCUMENT_INGESTION.md](docs/architecture/03_SQL_MEMORY_DOCUMENT_INGESTION.md), испытания [EXP-93](docs/experiments/93_DOCUMENT_MEMORY_INGESTION_VALIDATION_PLAN.md). На снимке дерева репозитория от 2026-12-19 обнаружено 684 Markdown/TXT документа в `docs/` и `skills/`; это инвентаризация кандидатов, а не утверждение об их импорте.
 
 
-- **SQL document extraction v1:** [DocumentSectionExtractor](AGI_php/src/Memory/DocumentSectionExtractor.php) сохраняет Markdown-разделы как кандидаты с точными UTF-8 byte offsets и ссылкой на immutable document version; миграция [003_memory_document_extractions.sql](database/schema/003_memory_document_extractions.sql), контракт [04_SQL_DOCUMENT_EXTRACTION_AND_PROVENANCE.md](docs/architecture/04_SQL_DOCUMENT_EXTRACTION_AND_PROVENANCE.md), ручной план [EXP-94](docs/experiments/94_SQL_DOCUMENT_EXTRACTION_VALIDATION_PLAN.md). Семантическое толкование, создание typed algorithm/skill records и проверка знаний не выполняются автоматически; EXP-94 остаётся NOT_STARTED.
+- **SQL document extraction v1:** [DocumentSectionExtractor](AGI_php/src/Memory/DocumentSectionExtractor.php) и явная команда [memory-extract-sections.php](AGI_php/bin/memory-extract-sections.php) сохраняют Markdown-разделы как кандидаты с точными UTF-8 byte offsets и ссылкой на immutable document version; миграция [003_memory_document_extractions.sql](database/schema/003_memory_document_extractions.sql), контракт [04_SQL_DOCUMENT_EXTRACTION_AND_PROVENANCE.md](docs/architecture/04_SQL_DOCUMENT_EXTRACTION_AND_PROVENANCE.md), ручной план [EXP-94](docs/experiments/94_SQL_DOCUMENT_EXTRACTION_VALIDATION_PLAN.md). Семантическое толкование, создание typed algorithm/skill records и проверка знаний не выполняются автоматически; EXP-94 остаётся NOT_STARTED.
+
+
+- **SQL-driven algorithm passport structuring:** [AlgorithmPassportStructurer](AGI_php/src/Memory/AlgorithmPassportStructurer.php) reads profile fields and heading aliases from migration [004_memory_structuring.sql](database/schema/004_memory_structuring.sql), then stores append-only provisional candidates with reviewed source provenance. Manual command: `cd AGI_php && php bin/memory-structure-algorithm.php <document_id> <document_version>`. Contract: [ALG-STRUCT-001](docs/architecture/05_SQL_DRIVEN_ALGORITHM_STRUCTURING.md); manual plan: [EXP-95](docs/experiments/95_SQL_DRIVEN_ALGORITHM_STRUCTURING_VALIDATION_PLAN.md). Candidates are not verified or executable.
+
+
+- **SQL-backed Algorithm Operation Graph:** migration [005_memory_operation_graph.sql](database/schema/005_memory_operation_graph.sql) adds SQL registries for node, edge and variable types plus append-only graph snapshots, nodes, edges and variable declarations. [AlgorithmOperationGraphRepository](AGI_php/src/Memory/AlgorithmOperationGraphRepository.php) stores source-grounded graph candidates and checks entry/terminal structure, required branch outputs and reachability. Contract: [ALG-OPGRAPH-001](docs/architecture/06_SQL_ALGORITHM_OPERATION_GRAPH.md); manual validation: [EXP-96](docs/experiments/96_SQL_ALGORITHM_OPERATION_GRAPH_VALIDATION_PLAN.md), 54 scenarios, all NOT_STARTED. Graphs remain CANDIDATE and non-executable; an explicit JSON import command is available, but no natural-language operation parser or automatic graph builder is included.
+
+- Manual graph input: `cd AGI_php && php bin/memory-store-operation-graph.php <graph-input.json>` validates and stores an explicitly supplied source-grounded graph; it does not infer operations from prose or execute nodes.
+
+
+- **SQL-backed Typed Expression AST:** migration [006_memory_expression_ast.sql](database/schema/006_memory_expression_ast.sql) adds SQL registries for AST node/value/operator types and append-only expression-set snapshots, AST nodes and ordered child edges. [AlgorithmExpressionRepository](AGI_php/src/Memory/AlgorithmExpressionRepository.php) preserves exact accepted-source provenance, validates tree structure, resolves declared graph variables and performs conservative static operand/arity checks without evaluating expressions. Contract: [ALG-EXPR-001](docs/architecture/07_SQL_TYPED_EXPRESSION_AST.md); manual validation: [EXP-97](docs/experiments/97_SQL_TYPED_EXPRESSION_AST_VALIDATION_PLAN.md), 60 scenarios, all NOT_STARTED. All expression sets remain non-executable.
+- Manual expression import: `cd AGI_php && php bin/memory-store-expression-ast.php expression-set-input.json`. This is an explicit JSON transport boundary, not a prose parser or expression evaluator.
+
+
+- **AL-AR04-243 — единое автономное самообучение, извлечение знаний и эволюция модели мира:** [спецификация](docs/architecture/00AR-04_AL-AR04-243_UNIFIED_AUTONOMOUS_SELF_LEARNING_KNOWLEDGE_ACQUISITION_WORLD_MODEL_AND_MEMORY_EVOLUTION.md) — 36 процедур единого контура от захвата источника до обратной связи; сущности, понятия, утверждения, отношения, алгоритмические кандидаты, доказательства, допуск и пересборка модели мира; L1, реализация полного контура не заявляется.
+- **SQL Semantic Knowledge Learning:** [контракт](docs/architecture/08_SQL_SEMANTIC_KNOWLEDGE_LEARNING_AND_WORLD_MODEL.md) — проектируемые SQL-сущности для Learning Episodes, claims, entities, mentions, concepts, relations, evidence, hypotheses, algorithm candidates и world-model revisions; миграция 007 требует предварительной сверки с текущими migrations 001–006.
+- **EXP-98:** [план проверки автономного самообучения](docs/experiments/98_AUTONOMOUS_SELF_LEARNING_VALIDATION_PLAN.md) — 100 ручных сценариев; все NOT_STARTED; GitHub Actions не запускать.
+
+
+## MIR Web / Rita knowledge transfer
+
+A source-preserving transfer package from the private `creator-m1r/mir_web` repository is documented in [the transfer audit](docs/integration/MIR_WEB_TO_ITHINK_KNOWLEDGE_TRANSFER.md) and [package README](AGI_php/knowledge/mir_web/README.md). Twelve selected Rita SQL files (language, word formation, full brain schema, cognitive routing, formulas, structural world graph, physical laws and problem-solving knowledge) plus the layer contract are copied byte-for-byte; source and target Git blob SHAs match. They remain reference-only and are not executable IThink migrations. Five PHP components port candidate admission/import, essence classification, holdout partitioning and graph traversal. Local validation plans EXP-106–109 are authored but not run. The remaining Rita KB, OpenCorpora lexicon, machine memories and coupled PHP brain have not been transferred. Source rights and the no-automatic-MIT-relicensing boundary are documented in [RIGHTS.md](AGI_php/knowledge/mir_web/RIGHTS.md).
+
+- **Rita entity essence classifier:** [implementation](AGI_php/src/Integration/MirWeb/EntityEssenceClassifier.php) ports essential/typical/accidental trait evaluation with explicit unknown handling; [test](AGI_php/tests/mir_web_essence_classifier.php), [EXP-107](docs/experiments/107_MIR_WEB_ESSENCE_CLASSIFIER.md), NOT_STARTED.
+
+- **Rita corpus partitioner:** [код](AGI_php/src/Integration/MirWeb/LearningCorpusPartitioner.php) переносит детерминированное разделение текста на learn/check с контрольным holdout; [тест](AGI_php/tests/mir_web_corpus_partitioner.php), [EXP-108](docs/experiments/108_MIR_WEB_CORPUS_PARTITIONER.md), NOT_STARTED.
+
+- **Rita graph rings:** [реализация](AGI_php/src/Integration/MirWeb/KnowledgeGraphRingTraversal.php) переносит детерминированный поиск по кольцам, nearest-path и analogy candidates; [тест](AGI_php/tests/mir_web_graph_ring_traversal.php), [EXP-109](docs/experiments/109_MIR_WEB_GRAPH_RING_TRAVERSAL.md), NOT_STARTED.

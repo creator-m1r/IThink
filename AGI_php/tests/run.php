@@ -2338,7 +2338,7 @@ if (!in_array('sqlite', PDO::getAvailableDrivers(), true)) {
     check('Document ingestion runs are retained in a separate append-only SQL table', (int) $memoryPdo->query('SELECT COUNT(*) FROM memory_document_ingestion_runs')->fetchColumn() === 2);
 
 
-    $sectionExtractor = new \\IThink\\AgiPhp\\Memory\\DocumentSectionExtractor();
+    $sectionExtractor = new \IThink\\AgiPhp\\Memory\\DocumentSectionExtractor();
     $sectionSource = "# Раздел\n\nТекст до подраздела.\n## Подраздел A\n\nКириллица и данные.\n### Вложенный\nСодержимое вложенного раздела.\n## Подраздел B\nКонец.\n";
     $memoryRepository->storeDocumentSnapshot([
         'document_id' => 'doc-memory-section-test-001',
@@ -2375,6 +2375,202 @@ if (!in_array('sqlite', PDO::getAvailableDrivers(), true)) {
     check('SQL extraction rejects altered text even with a matching altered span hash', $badSectionRejected);
     $memoryRepository->reviewDocumentExtraction('review-memory-test-001', $sectionPersist['extraction_id'], 'ACCEPTED_FOR_STRUCTURING', 'owner', 'Accepted only for explicit structuring review.');
     check('SQL extraction review is append-only and does not mutate candidate', (int) $memoryPdo->query('SELECT COUNT(*) FROM memory_document_extraction_reviews')->fetchColumn() === 1 && (string) $memoryPdo->query("SELECT extraction_status FROM memory_document_extractions WHERE extraction_id='" . $sectionPersist['extraction_id'] . "'")->fetchColumn() === 'CANDIDATE');
+    check('SQL extraction review history is readable without overwriting prior decisions', count($memoryRepository->listDocumentExtractionReviews($sectionPersist['extraction_id'])) === 1);
+
+    $passportSource = "# Паспорт алгоритма\n\n## Назначение\nРешение конкретной вычислительной задачи.\n\n## Входные данные\nЧисловой массив и параметры.\n\n## Шаги алгоритма\n1. Проверить вход.\n2. Выполнить операцию.\n\n## Выходные данные\nРезультат вычисления.\n";
+    $memoryRepository->storeDocumentSnapshot([
+        'document_id' => 'doc-memory-passport-test-001',
+        'source_path' => 'docs/test-memory-passport.md',
+        'document_type' => 'algorithm_specification',
+        'title' => 'Algorithm passport fixture',
+        'content_text' => $passportSource,
+        'content_sha256' => hash('sha256', $passportSource),
+    ]);
+    $passportDocument = [
+        'document_id' => 'doc-memory-passport-test-001',
+        'version_no' => 1,
+        'document_type' => 'algorithm_specification',
+        'content_text' => $passportSource,
+        'content_sha256' => hash('sha256', $passportSource),
+    ];
+    $passportSections = $sectionExtractor->extract($passportDocument);
+    foreach ($passportSections as $passportSection) {
+        $memoryRepository->storeDocumentExtraction($passportSection);
+        $memoryRepository->reviewDocumentExtraction(
+            'review-' . $passportSection['extraction_id'],
+            $passportSection['extraction_id'],
+            'ACCEPTED_FOR_STRUCTURING',
+            'owner',
+            'Fixture source section accepted for structuring test.'
+        );
+    }
+    $passportStructurer = new \IThink\AgiPhp\Memory\AlgorithmPassportStructurer($memoryPdo, $memoryRepository);
+    $passportResult = $passportStructurer->structureDocument('doc-memory-passport-test-001', 1);
+    check('SQL-driven passport structurer maps Russian heading aliases from registry data', $passportResult['status'] === 'STRUCTURED_CANDIDATE_CREATED' && $passportResult['field_count'] === 4 && $passportResult['candidate_revision'] === 1);
+    check('Algorithm passport candidate remains provisional and non-executable', $passportResult['candidate_status'] === 'CANDIDATE' && $passportResult['scientific_verification'] === 'NOT_PERFORMED' && $passportResult['execution_authorized'] === false);
+    $passportCandidate = $memoryRepository->getStructuredCandidate($passportResult['candidate_id']);
+    check('Structured candidate retains exact extraction provenance for every field', count($passportCandidate['fields']) === 4 && count(array_unique(array_column($passportCandidate['fields'], 'extraction_id'))) === 4);
+    $passportRepeat = $passportStructurer->structureDocument('doc-memory-passport-test-001', 1);
+    check('Repeated structuring of the same accepted source-span set is idempotent', $passportRepeat['status'] === 'UNCHANGED' && $passportRepeat['candidate_id'] === $passportResult['candidate_id']);
+    $memoryRepository->reviewDocumentExtraction(
+        'review-revise-' . $passportSections[0]['extraction_id'],
+        $passportSections[0]['extraction_id'],
+        'NEEDS_REVISION',
+        'owner',
+        'Later review supersedes acceptance for future structuring.'
+    );
+    $passportAfterReview = $passportStructurer->structureDocument('doc-memory-passport-test-001', 1);
+    check('New review decision creates a new immutable candidate revision instead of overwriting history', $passportAfterReview['status'] === 'STRUCTURED_CANDIDATE_CREATED' && $passportAfterReview['candidate_id'] !== $passportResult['candidate_id'] && $passportAfterReview['candidate_revision'] === 2);
+
+    $operationSection = $passportSections[1];
+    $operationExcerpt = $operationSection['extracted_text'];
+    $operationSpan = [
+        'source_extraction_id' => $operationSection['extraction_id'],
+        'source_start_byte' => $operationSection['start_byte'],
+        'source_end_byte' => $operationSection['end_byte'],
+        'source_excerpt' => $operationExcerpt,
+    ];
+    $operationGraphRepository = new \IThink\AgiPhp\Memory\AlgorithmOperationGraphRepository(
+        $memoryPdo,
+        $memoryRepository
+    );
+    $operationGraphInput = [
+        'candidate_id' => $passportAfterReview['candidate_id'],
+        'parser_key' => 'manual_source_grounded_graph',
+        'parser_version' => '1.0.0',
+        'nodes' => [
+            array_merge($operationSpan, ['node_key' => 'start', 'node_type_key' => 'entry', 'ordinal' => 0, 'label' => 'Start']),
+            array_merge($operationSpan, ['node_key' => 'work', 'node_type_key' => 'operation', 'ordinal' => 1, 'label' => 'Reviewed operation']),
+            array_merge($operationSpan, ['node_key' => 'finish', 'node_type_key' => 'exit', 'ordinal' => 2, 'label' => 'Finish']),
+        ],
+        'edges' => [
+            array_merge($operationSpan, ['edge_key' => 'start-work', 'from_node_key' => 'start', 'to_node_key' => 'work', 'edge_type_key' => 'sequential']),
+            array_merge($operationSpan, ['edge_key' => 'work-finish', 'from_node_key' => 'work', 'to_node_key' => 'finish', 'edge_type_key' => 'sequential']),
+        ],
+        'variables' => [
+            array_merge($operationSpan, ['variable_key' => 'unresolved_value', 'variable_type_key' => 'unknown', 'mutability' => 'UNKNOWN', 'description' => 'Type intentionally unresolved in this fixture.']),
+        ],
+    ];
+    $operationGraphResult = $operationGraphRepository->storeGraph($operationGraphInput);
+    check('Operation graph stores a source-grounded graph with valid entry-to-exit reachability', $operationGraphResult['status'] === 'OPERATION_GRAPH_CREATED' && $operationGraphResult['structural_status'] === 'STRUCTURALLY_VALID');
+    check('Operation graph remains a candidate and never authorizes execution', $operationGraphResult['graph_status'] === 'CANDIDATE' && $operationGraphResult['execution_authorized'] === false && $operationGraphResult['semantic_validation'] === 'NOT_PERFORMED');
+    $operationGraphReadback = $operationGraphRepository->getGraph($operationGraphResult['graph_id']);
+    check('Operation graph readback preserves nodes, edges, variables and source provenance', count($operationGraphReadback['nodes']) === 3 && count($operationGraphReadback['edges']) === 2 && count($operationGraphReadback['variables']) === 1 && $operationGraphReadback['nodes'][0]['source_excerpt'] === $operationExcerpt);
+    $operationGraphRepeat = $operationGraphRepository->storeGraph($operationGraphInput);
+    check('Repeated operation graph persistence is idempotent', $operationGraphRepeat['status'] === 'UNCHANGED' && $operationGraphRepeat['graph_id'] === $operationGraphResult['graph_id']);
+    $operationGraphRevisionInput = $operationGraphInput;
+    $operationGraphRevisionInput['nodes'][1]['payload'] = ['review_note' => 'A distinct immutable graph interpretation.'];
+    $operationGraphRevision = $operationGraphRepository->storeGraph($operationGraphRevisionInput);
+    check('Changed operation graph content creates a new immutable graph revision', $operationGraphRevision['status'] === 'OPERATION_GRAPH_CREATED' && $operationGraphRevision['graph_revision'] === 2 && $operationGraphRevision['graph_id'] !== $operationGraphResult['graph_id']);
+    $oldNodeIds = array_column($operationGraphReadback['nodes'], 'node_id');
+    $newGraphReadback = $operationGraphRepository->getGraph($operationGraphRevision['graph_id']);
+    check('Child node identities are scoped to their immutable graph snapshot', array_intersect($oldNodeIds, array_column($newGraphReadback['nodes'], 'node_id')) === []);
+    $operationGraphTampered = $operationGraphInput;
+    $operationGraphTampered['nodes'][1]['source_excerpt'] .= 'tampered';
+    $operationGraphRejected = false;
+    try {
+        $operationGraphRepository->storeGraph($operationGraphTampered);
+    } catch (\InvalidArgumentException) {
+        $operationGraphRejected = true;
+    }
+    check('Operation graph rejects a source excerpt that differs from immutable document bytes', $operationGraphRejected);
+    $operationGraphMalformedPayload = $operationGraphInput;
+    $operationGraphMalformedPayload['nodes'][1]['payload'] = 'not-an-object';
+    $operationGraphPayloadRejected = false;
+    try {
+        $operationGraphRepository->storeGraph($operationGraphMalformedPayload);
+    } catch (\InvalidArgumentException) {
+        $operationGraphPayloadRejected = true;
+    }
+    check('Operation graph rejects malformed payload metadata without silently dropping it', $operationGraphPayloadRejected);
+    $operationGraphUpdateRejected = false;
+    try {
+        $memoryPdo->exec("UPDATE memory_operation_graphs SET graph_status='ACTIVE' WHERE graph_id='" . $operationGraphResult['graph_id'] . "'");
+    } catch (\PDOException) {
+        $operationGraphUpdateRejected = true;
+    }
+    check('Operation graph snapshots are protected by append-only SQL triggers', $operationGraphUpdateRejected);
+    check('Operation graph creation appends an immutable memory event', (int) $memoryPdo->query("SELECT COUNT(*) FROM memory_events WHERE entity_type='memory_operation_graph' AND entity_id='" . $operationGraphResult['graph_id'] . "'")->fetchColumn() === 1);
+
+    $expressionRepository = new \IThink\AgiPhp\Memory\AlgorithmExpressionRepository($memoryPdo, $memoryRepository);
+    $expressionSpan = [
+        'source_extraction_id' => $operationSection['extraction_id'],
+        'source_start_byte' => $operationSection['start_byte'],
+        'source_end_byte' => $operationSection['end_byte'],
+        'source_excerpt' => $operationExcerpt,
+    ];
+    $expressionInput = [
+        'graph_id' => $operationGraphResult['graph_id'],
+        'parser_key' => 'manual_expression_ast',
+        'parser_version' => '1.0.0',
+        'expressions' => [[
+            'expression_key' => 'work-precondition',
+            'purpose' => 'condition',
+            'target_kind' => 'node',
+            'target_key' => 'work',
+            'slot_key' => 'precondition',
+            'root_node_key' => 'not',
+            'nodes' => [
+                array_merge($expressionSpan, ['node_key' => 'not', 'node_type_key' => 'operator', 'operator_key' => 'logical_not']),
+                array_merge($expressionSpan, ['node_key' => 'false-value', 'node_type_key' => 'literal', 'literal_type_key' => 'boolean', 'literal_value' => false]),
+            ],
+            'edges' => [
+                ['parent_node_key' => 'not', 'child_node_key' => 'false-value', 'child_ordinal' => 0, 'argument_role' => 'operand'],
+            ],
+        ]],
+    ];
+    $expressionResult = $expressionRepository->storeExpressionSet($expressionInput);
+    check('Expression AST persists a source-grounded typed boolean tree', $expressionResult['status'] === 'EXPRESSION_SET_CREATED' && $expressionResult['structural_status'] === 'STRUCTURALLY_VALID' && $expressionResult['type_status'] === 'TYPE_CHECKED' && $expressionResult['execution_authorized'] === false);
+    $expressionReadback = $expressionRepository->getExpressionSet($expressionResult['expression_set_id']);
+    check('Expression AST readback preserves tree topology, literal value and provenance', count($expressionReadback['expressions']) === 1 && count($expressionReadback['expressions'][0]['nodes']) === 2 && count($expressionReadback['expressions'][0]['edges']) === 1 && $expressionReadback['expressions'][0]['nodes'][1]['literal_value'] === false);
+    $expressionRepeat = $expressionRepository->storeExpressionSet($expressionInput);
+    check('Identical expression AST import is idempotent', $expressionRepeat['status'] === 'UNCHANGED' && $expressionRepeat['expression_set_id'] === $expressionResult['expression_set_id']);
+    $expressionMismatchInput = $expressionInput;
+    $expressionMismatchInput['parser_key'] = 'manual_expression_type_mismatch';
+    $expressionMismatchInput['expressions'][0]['nodes'] = [
+        array_merge($expressionSpan, ['node_key' => 'add', 'node_type_key' => 'operator', 'operator_key' => 'add_integer']),
+        array_merge($expressionSpan, ['node_key' => 'boolean-value', 'node_type_key' => 'literal', 'literal_type_key' => 'boolean', 'literal_value' => true]),
+        array_merge($expressionSpan, ['node_key' => 'integer-value', 'node_type_key' => 'literal', 'literal_type_key' => 'integer', 'literal_value' => 7]),
+    ];
+    $expressionMismatchInput['expressions'][0]['root_node_key'] = 'add';
+    $expressionMismatchInput['expressions'][0]['edges'] = [
+        ['parent_node_key' => 'add', 'child_node_key' => 'boolean-value', 'child_ordinal' => 0],
+        ['parent_node_key' => 'add', 'child_node_key' => 'integer-value', 'child_ordinal' => 1],
+    ];
+    $expressionMismatch = $expressionRepository->storeExpressionSet($expressionMismatchInput);
+    check('Expression AST reports declared operand type mismatch without evaluating the expression', $expressionMismatch['type_status'] === 'TYPE_INVALID' && $expressionMismatch['execution_authorized'] === false);
+    $expressionUnknownInput = $expressionInput;
+    $expressionUnknownInput['parser_key'] = 'manual_expression_unknown_type';
+    $expressionUnknownInput['expressions'][0]['target_kind'] = 'unbound';
+    $expressionUnknownInput['expressions'][0]['target_key'] = '';
+    $expressionUnknownInput['expressions'][0]['root_node_key'] = 'unresolved-reference';
+    $expressionUnknownInput['expressions'][0]['nodes'] = [
+        array_merge($expressionSpan, ['node_key' => 'unresolved-reference', 'node_type_key' => 'variable_reference', 'variable_key' => 'unresolved_value', 'variable_scope_key' => 'graph']),
+    ];
+    $expressionUnknownInput['expressions'][0]['edges'] = [];
+    $expressionUnknown = $expressionRepository->storeExpressionSet($expressionUnknownInput);
+    check('Unknown declared variable type remains TYPE_UNRESOLVED without coercion', $expressionUnknown['type_status'] === 'TYPE_UNRESOLVED');
+    $expressionCycleInput = $expressionInput;
+    $expressionCycleInput['parser_key'] = 'manual_expression_cycle';
+    $expressionCycleInput['expressions'][0]['nodes'] = [
+        array_merge($expressionSpan, ['node_key' => 'not-a', 'node_type_key' => 'operator', 'operator_key' => 'logical_not']),
+        array_merge($expressionSpan, ['node_key' => 'not-b', 'node_type_key' => 'operator', 'operator_key' => 'logical_not']),
+    ];
+    $expressionCycleInput['expressions'][0]['root_node_key'] = 'not-a';
+    $expressionCycleInput['expressions'][0]['edges'] = [
+        ['parent_node_key' => 'not-a', 'child_node_key' => 'not-b', 'child_ordinal' => 0],
+        ['parent_node_key' => 'not-b', 'child_node_key' => 'not-a', 'child_ordinal' => 0],
+    ];
+    $expressionCycle = $expressionRepository->storeExpressionSet($expressionCycleInput);
+    check('Expression AST cycle is retained as structurally incomplete rather than executed', $expressionCycle['structural_status'] === 'INCOMPLETE' && $expressionCycle['execution_authorized'] === false);
+    $expressionUpdateRejected = false;
+    try {
+        $memoryPdo->exec("UPDATE memory_operation_expression_sets SET type_status='TYPE_CHECKED' WHERE expression_set_id='" . $expressionResult['expression_set_id'] . "'");
+    } catch (\PDOException) {
+        $expressionUpdateRejected = true;
+    }
+    check('Expression AST snapshots are protected by append-only SQL triggers', $expressionUpdateRejected);
+    check('Expression AST creation appends an immutable memory event', (int) $memoryPdo->query("SELECT COUNT(*) FROM memory_events WHERE entity_type='memory_operation_expression_set' AND entity_id='" . $expressionResult['expression_set_id'] . "'")->fetchColumn() === 1);
 
     unlink($documentFixtureRoot . '/docs/architecture/AL-AR04-124.md');
     unlink($documentFixtureRoot . '/skills/example/SKILL.md');

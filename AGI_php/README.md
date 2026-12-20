@@ -84,11 +84,11 @@ php bin/ithink.php tick --goal "Почему не рендерится 3D?" \
   --lemmas '[{"id":"L-1","formulation":"OpenGL контекст не создаётся","type":"O","source":"log.txt"}]'
 
 # Run a structured civilian transportation optimization through Engine
-php bin/ithink.php tick --goal "Распределить запас между пунктами обслуживания" \\
+php bin/ithink.php tick --goal "Распределить запас между пунктами обслуживания" \
   --operations-research '{"operation":"transportation","supply":{"Plant-A":4},"demand":{"Clinic-X":4},"routes":[{"from":"Plant-A","to":"Clinic-X","unit_cost":3}]}'
 
 # Run a structured civilian assignment through the Hungarian algorithm
-php bin/ithink.php tick --goal "Назначить работы доступным станкам" \\
+php bin/ithink.php tick --goal "Назначить работы доступным станкам" \
   --operations-research '{"operation":"assignment","agents":["CNC-1","CNC-2"],"tasks":["Part-A","Part-B","Part-C"],"costs":[[4,1,3],[2,0,5]]}'
 
 # Run a small resource-constrained project schedule (RCPSP)
@@ -319,3 +319,265 @@ Optional relative roots can be supplied, for example:
 `php bin/memory-import-docs.php docs/architecture skills`
 
 The importer stores the complete source text in `memory_document_versions`, keeps immutable revisions and SHA-256 content hashes, records source rows, and stores document-identity extraction as unresolved evidence. It does not choose canonical document identities or automatically promote document contents into verified facts, algorithms, or skills. Import is explicit; it is not run automatically during ordinary CLI startup.
+
+
+## SQL-backed algorithm operation graph and expression AST
+
+After importing and reviewing a document section and creating an algorithm passport candidate, a source-grounded operation graph can be stored explicitly from JSON:
+
+`php bin/memory-store-operation-graph.php graph-input.json`
+
+The next layer stores typed expression trees against an existing graph:
+
+`php bin/memory-store-expression-ast.php expression-set-input.json`
+
+Migration 005 stores graph/node/edge/variable registries and immutable graph snapshots. Migration 006 stores expression node/value/operator registries, expression-set snapshots, AST nodes and ordered child edges. The expression repository checks tree topology, exact source spans, reviewed extraction state, graph variable references, operator arity and declared operand types. It does not evaluate expressions, prove semantic fidelity, perform dimensional analysis or authorize execution.
+
+Contracts: `docs/architecture/06_SQL_ALGORITHM_OPERATION_GRAPH.md` and `docs/architecture/07_SQL_TYPED_EXPRESSION_AST.md`. Manual plans: EXP-96 and EXP-97. Both remain NOT_STARTED until local manual validation is actually performed. GitHub Actions (CL) must not be used without explicit owner approval.
+
+
+## Explicit expression dependency analysis
+
+An immutable expression-set snapshot can be analyzed in-process without mutating SQL:
+
+```php
+use IThink\AgiPhp\Analysis\ExpressionDependencyAnalyzer;
+use IThink\AgiPhp\Memory\AlgorithmExpressionRepository;
+
+$expressionRepository = new AlgorithmExpressionRepository($pdo, $memory);
+$expressionSet = $expressionRepository->getExpressionSet($expressionSetId);
+if ($expressionSet === null) {
+    throw new RuntimeException('Expression set not found');
+}
+$dependencyReport = (new ExpressionDependencyAnalyzer())->analyze($expressionSet);
+```
+
+The analyzer extracts explicit variable-reference → variable-target dependencies, detects strongly connected dependency components, reports multiple writers and references without a writer in the current snapshot, and preserves expression attribution. It does not evaluate AST operators, infer assignment order, prove initialization, or authorize execution.
+
+Contract: `docs/architecture/08_EXPRESSION_DEPENDENCY_ANALYSIS.md`. Manual validation: EXP-98, 30 scenarios, all NOT_STARTED. GitHub Actions (CL) must not be used without explicit owner approval.
+
+
+## Control-flow definite-assignment analysis
+
+A hydrated operation graph can be checked for reads that are not definitely assigned on every represented incoming control-flow path:
+
+```php
+use IThink\AgiPhp\Analysis\ControlFlowDefiniteAssignmentAnalyzer;
+
+$graph = $graphRepository->getGraph($graphId);
+if ($graph === null) {
+    throw new RuntimeException('Graph not found');
+}
+
+// Effects must come from explicit, reviewed source-grounded mappings.
+// Variable IDs use the exact scope/key encoding: strlen(scope) . ':' . scope . ':' . key.
+$effects = [
+    'read-temperature' => ['reads' => ['5:plant:temp'], 'writes' => []],
+    'set-target' => ['reads' => [], 'writes' => ['5:plant:target']],
+];
+
+// Confirm these edge keys have CONTROL or EXCEPTION domains in the active SQL registry.
+$controlTypes = ['sequential', 'true', 'false', 'loop_body', 'loop_exit', 'branch', 'exception'];
+$report = (new ControlFlowDefiniteAssignmentAnalyzer())->analyze($graph, $effects, $controlTypes);
+```
+
+Contract: `docs/architecture/09_CONTROL_FLOW_DEFINITE_ASSIGNMENT.md`. Manual validation: EXP-99, 35 scenarios, all NOT_STARTED. The analyzer uses only explicitly supplied node effects and selected control/exception edges; it does not infer effects, evaluate branch predicates, or execute graph nodes. The current graph hydration cannot distinguish absent initial value from explicit JSON null, so only non-null initial values count as definitely assigned. GitHub Actions (CL) must not be used without explicit owner approval.
+
+
+## Bounded symbolic path exploration
+
+The operation graph can be explored under explicitly reviewed Boolean edge predicates:
+
+```php
+use IThink\AgiPhp\Analysis\SymbolicPathAnalyzer;
+
+$graph = $graphRepository->getGraph($graphId);
+if ($graph === null) {
+    throw new RuntimeException('Graph not found');
+}
+$edgePredicates = [
+    // Replace illustrative edge keys with actual verified graph edge keys.
+    'edge-true' => [['atom' => 'sensor_ready', 'polarity' => true, 'source' => 'verified-source-span']],
+    'edge-false' => [['atom' => 'sensor_ready', 'polarity' => false, 'source' => 'verified-source-span']],
+];
+$report = (new SymbolicPathAnalyzer())->analyze(
+    $graph,
+    $edgePredicates,
+    ['sequential', 'true', 'false', 'loop_body', 'loop_exit', 'exception'],
+    500,
+    128
+);
+```
+
+Contract: `docs/architecture/10_SYMBOLIC_PATH_EXPLORATION.md`. Manual validation: EXP-100, 32 scenarios, all NOT_STARTED. This is bounded enumeration with same-atom/opposite-polarity contradiction detection only. A path without a detected contradiction is not proven feasible. Loops are cut, and path/depth caps produce explicit incomplete results. GitHub Actions (CL) must not be used without explicit owner approval.
+
+
+## Bounded propositional logic analysis
+
+The analysis layer can normalize and exhaustively evaluate explicitly supplied Boolean AST formulas, within a declared atom limit:
+
+```php
+use IThink\AgiPhp\Analysis\PropositionalLogicAnalyzer;
+
+$formulas = [
+    ['id' => 'F-ready', 'formula' => ['op' => 'atom', 'name' => 'sensor_ready']],
+    ['id' => 'F-start', 'formula' => [
+        'op' => 'implies',
+        'left' => ['op' => 'atom', 'name' => 'sensor_ready'],
+        'right' => ['op' => 'atom', 'name' => 'power_available'],
+    ]],
+];
+$report = (new PropositionalLogicAnalyzer())->analyze($formulas, 12);
+```
+
+Contract: `docs/architecture/11_PROPOSITIONAL_LOGIC_ANALYSIS.md`. Manual validation: EXP-101, 32 scenarios, all NOT_STARTED. The truth table is exact for the supplied propositional model only; exceeding the atom limit withholds all logical conclusions. This does not establish that source predicates were translated correctly and does not execute source code. GitHub Actions (CL) must not be used without explicit owner approval.
+
+
+## Evidence-grounded forward inference
+
+The inference engine derives signed Boolean facts only from admitted evidence-backed facts and evidence-backed rules:
+
+```php
+use IThink\AgiPhp\Analysis\EvidenceGroundedInferenceEngine;
+
+$evidence = [
+    ['id' => 'SRC-1', 'status' => 'VERIFIED', 'source_type' => 'manual', 'source_ref' => 'procedure-A', 'locator' => 'section-2'],
+    ['id' => 'SRC-2', 'status' => 'VERIFIED', 'source_type' => 'manual', 'source_ref' => 'rulebook-B', 'locator' => 'rule-7'],
+];
+$facts = [
+    ['id' => 'FACT-1', 'atom' => 'sensor_ready', 'polarity' => true, 'evidence_ids' => ['SRC-1']],
+];
+$rules = [
+    [
+        'id' => 'RULE-1',
+        'premises' => [['atom' => 'sensor_ready', 'polarity' => true]],
+        'conclusion' => ['atom' => 'system_permitted', 'polarity' => true],
+        'evidence_ids' => ['SRC-2'],
+    ],
+];
+$report = (new EvidenceGroundedInferenceEngine())->infer($facts, $rules, $evidence);
+```
+
+Contract: `docs/architecture/12_EVIDENCE_GROUNDED_INFERENCE.md`. Manual validation: EXP-102, 37 scenarios, all NOT_STARTED. The caller's VERIFIED status is an upstream review assertion, not a source-authentication result. Conflicts remain unresolved, missing facts never imply negation, and bounds are explicit. GitHub Actions (CL) must not be used without explicit owner approval.
+
+
+## Competing-hypothesis evidence matrix (AL-AR04-231)
+
+The bounded matrix analyzer compares reviewer-coded evidence against a set of explicit alternative hypotheses. It preserves missing cells, unknown relations, contradictory evidence, coder disagreement and declared source-dependence groups. It does not choose a winning hypothesis or calculate unsupported probabilities.
+
+```php
+use IThink\AgiPhp\Analysis\CompetingHypothesisMatrixAnalyzer;
+
+$hypotheses = [
+    [
+        'id' => 'H-A', 'version' => '1',
+        'statement' => 'Mechanism A explains the observation',
+        'scope' => ['system' => 'test-rig-1'],
+        'predictions' => ['signal rises under condition X'],
+        'falsifiers' => ['signal remains unchanged under condition X'],
+        'assumptions' => ['sensor calibration is valid'],
+    ],
+    [
+        'id' => 'H-B', 'version' => '1',
+        'statement' => 'Measurement drift explains the observation',
+        'scope' => ['system' => 'test-rig-1'],
+        'predictions' => ['reference channel drifts with temperature'],
+        'falsifiers' => ['reference channel remains stable'],
+        'assumptions' => [],
+    ],
+];
+$evidence = [
+    [
+        'id' => 'E-1', 'description' => 'Reference channel measurement',
+        'review_status' => 'VERIFIED', 'observation_state' => 'OBSERVED',
+        'source_ref' => 'dataset:run-17',
+        'source_independence_group' => 'dataset:run-17',
+    ],
+];
+$relations = [
+    [
+        'id' => 'R-1', 'hypothesis_id' => 'H-A', 'evidence_id' => 'E-1',
+        'relation' => 'INCONSISTENT', 'diagnosticity' => 'HIGH',
+        'rationale' => 'The observation conflicts with the preregistered prediction.',
+        'coder_id' => 'reviewer-1',
+    ],
+    [
+        'id' => 'R-2', 'hypothesis_id' => 'H-B', 'evidence_id' => 'E-1',
+        'relation' => 'CONSISTENT', 'diagnosticity' => 'HIGH',
+        'rationale' => 'The observation matches the preregistered prediction.',
+        'coder_id' => 'reviewer-1',
+    ],
+];
+$report = (new CompetingHypothesisMatrixAnalyzer())->analyze($hypotheses, $evidence, $relations);
+```
+
+Contract: `docs/architecture/13_COMPETING_HYPOTHESIS_EVIDENCE_MATRIX.md`. Manual validation: EXP-103, 41 scenarios, all NOT_STARTED. The analyzer is a pure bounded analysis component: persistence, immutable revision history and evidence review remain separate responsibilities. GitHub Actions (CL) must not be used without explicit owner approval.
+
+
+## Persistent hypothesis and evidence memory (ALG-LOGIC-004)
+
+The existing SQL memory bootstrap now installs migration `007_hypothesis_evidence_memory.sql`. The typed repository stores immutable hypothesis versions, evidence records, reviewer links, complete ACH matrix snapshots and append-only audit events in the same SQLite memory database.
+
+```php
+use IThink\AgiPhp\Memory\MemoryDatabase;
+use IThink\AgiPhp\Memory\HypothesisMemoryRepository;
+
+$pdo = MemoryDatabase::connectFromConfig();
+$database = new MemoryDatabase($pdo);
+$database->installSchema();
+
+$hypothesisMemory = new HypothesisMemoryRepository($pdo);
+$hypothesisMemory->registerHypothesis([
+    'hypothesis_id' => 'H-A',
+    'statement' => 'Mechanism A explains the measured change',
+    'formalization' => [],
+    'scope' => ['system' => 'test-rig-1'],
+    'assumptions' => ['sensor calibration is valid'],
+    'predictions' => ['signal rises under condition X'],
+    'falsifiers' => ['signal remains unchanged under condition X'],
+], 'reviewer-1', 'initial registration');
+
+$historicalVersionOne = $hypothesisMemory->getHypothesis('H-A', 1);
+```
+
+Revisions require an expected current version; stale writes are rejected. Evidence, evidence links and matrix snapshots are immutable. The repository does not establish truth, authenticate actors or automatically promote/falsify hypotheses. Contract: `docs/architecture/14_PERSISTENT_HYPOTHESIS_EVIDENCE_MEMORY.md`; manual validation: EXP-104, 44 scenarios, all NOT_STARTED. A standalone smoke harness is available at `php tests/hypothesis_memory_repository.php` (not yet executed). GitHub Actions (CL) must not be used without explicit owner approval.
+
+
+## Knowledge dependency and impact propagation (ALG-LOGIC-005)
+
+Migration `008_knowledge_dependency_impact.sql` installs a typed cross-registry dependency graph. Each edge explicitly points from a prerequisite/source to a dependent object. Endpoints can identify exact versions of hypotheses, conclusions, algorithms, skills, decisions or external entities; the analyzer never infers edges from text.
+
+```php
+use IThink\AgiPhp\Memory\MemoryDatabase;
+use IThink\AgiPhp\Memory\KnowledgeDependencyRepository;
+
+$pdo = MemoryDatabase::connectFromConfig();
+$database = new MemoryDatabase($pdo);
+$database->installSchema();
+$dependencies = new KnowledgeDependencyRepository($pdo);
+
+$dependencies->addDependency([
+    'dependency_id' => 'DEP-1',
+    'source_kind' => 'evidence',
+    'source_id' => 'E-17',
+    'dependent_kind' => 'hypothesis',
+    'dependent_id' => 'H-4',
+    'dependent_version' => '2',
+    'relation_type' => 'EVIDENCE_SUPPORTS_HYPOTHESIS',
+    'provenance' => ['review_ref' => 'review-2026-17'],
+], 'reviewer-1');
+
+$impact = $dependencies->analyzeAndStoreImpact(
+    'evidence',
+    'E-17',
+    null,
+    'evidence-review:E-17:change-1',
+    ['max_depth' => 32, 'max_nodes' => 1000, 'max_edges' => 5000],
+    'reviewer-1',
+    'upstream evidence changed; dependent knowledge requires review'
+);
+```
+
+The analyzer is breadth-first, deterministic, cycle-aware and explicitly bounded. A versioned root follows only edges with the exact source version; null is not a wildcard. Truncated reports are marked INCOMPLETE. The report and its ordered provenance paths are immutable. Reachable dependents receive `RECHECK_REQUIRED` review events; no lifecycle status, truth value, algorithm availability or skill authorization is changed.
+
+Contract: [ALG-LOGIC-005](../docs/architecture/15_KNOWLEDGE_DEPENDENCY_AND_IMPACT_PROPAGATION.md). Manual validation: [EXP-105](../docs/experiments/105_KNOWLEDGE_DEPENDENCY_IMPACT_VALIDATION_PLAN.md), 48 scenarios, all NOT_STARTED. Smoke harness: `php tests/knowledge_dependency_impact.php` (not yet executed). GitHub Actions (CL) must not be used without explicit owner approval.

@@ -1,0 +1,213 @@
+{
+ "about": "Слои мозга Риты (Rita/brain/README.md, D-296r): слой файла — его папка в Rita/brain; зависеть можно от своего слоя и нижних. Порядок — снизу вверх. Проверка — php Rita/tools/layers.php.",
+ "layers": [
+  {
+   "id": "infra",
+   "dirs": [
+    "infra"
+   ],
+   "about": "инфраструктура: хранилище SQL, след, синхронизация, контракты, зеркало, поставщики моделей"
+  },
+  {
+   "id": "knowledge",
+   "dirs": [
+    "knowledge"
+   ],
+   "about": "семантическая память: граф мира, лексикон, правила-данные, веса и векторы, реестр алгоритмов"
+  },
+  {
+   "id": "perception",
+   "dirs": [
+    "perception"
+   ],
+   "about": "восприятие: знаки и образы → единицы"
+  },
+  {
+   "id": "language",
+   "dirs": [
+    "language"
+   ],
+   "about": "язык: понимание (зона Вернике) и речь (зона Брока)"
+  },
+  {
+   "id": "reasoning",
+   "dirs": [
+    "reasoning"
+   ],
+   "about": "рассуждение: вывод, план, цель, причина, системы"
+  },
+  {
+   "id": "decision",
+   "dirs": [
+    "decision"
+   ],
+   "about": "решения и оценка (D-486m): методы выбора и принятия решений, оценки истинности и уверенности, проверки расчёта, библиотека методов и общий судья — один слой, которым пользуется универсальный планировщик"
+  },
+  {
+   "id": "imagination",
+   "dirs": [
+    "imagination"
+   ],
+   "about": "воображение: образ, сцена, динамика"
+  },
+  {
+   "id": "learning",
+   "dirs": [
+    "learning"
+   ],
+   "about": "обучение: в разговоре, по книгам, самообучение, учитель и ученик (пользуется языком и рассуждением)"
+  },
+  {
+   "id": "neural",
+   "dirs": [
+    "neural"
+   ],
+   "about": "нейросетевой слой — советчик: гипотезы со статусом hypothesis, проверка ядром, журнал-кэш, доверие; в знания не пишет"
+  },
+  {
+   "id": "competences",
+   "dirs": [
+    "competences"
+   ],
+   "about": "навыки: математика, физика, игры, программирование, предметные области"
+  },
+  {
+   "id": "ports",
+   "dirs": [
+    "ports"
+   ],
+   "about": "порты: стыки модулей по контрактам Rita/contracts/*.json; ядро зовёт модули через них"
+  },
+  {
+   "id": "core",
+   "dirs": [
+    "core"
+   ],
+   "about": "ядро: цикл мышления, стадии, сознание, такт, реестр компетенций"
+  },
+  {
+   "id": "api",
+   "dirs": [
+    "api"
+   ],
+   "about": "входы: HTTP-маршруты, служба сервера, задачи"
+  }
+ ],
+ "knowledge_tables": [
+  "rita_concept",
+  "rita_relation",
+  "rita_essence",
+  "rita_domain",
+  "rita_domain_member",
+  "rita_causal",
+  "rita_event",
+  "rita_measure",
+  "rita_history",
+  "rita_process",
+  "rita_process_role",
+  "rita_process_rule",
+  "rita_process_link",
+  "rita_process_map",
+  "rita_process_trigger",
+  "rita_process_verb",
+  "rita_state_trans",
+  "rita_law",
+  "rita_law_term",
+  "rita_law_exec",
+  "rita_rel_law",
+  "rita_rel_type",
+  "rita_param_sym",
+  "rita_order",
+  "rita_branch",
+  "rita_rule_human"
+ ],
+ "knowledge_writers": [
+  [
+   "Rita/brain/infra/RitaMemory.php",
+   "загрузка базы знаний из Rita/kb и памяти машины"
+  ],
+  [
+   "Rita/brain/infra/RitaSync.php",
+   "согласование живой памяти и SQL-ветки"
+  ],
+  [
+   "Rita/brain/knowledge/world/RitaLearned.php",
+   "ворота выученного: основание, запрет статусов базы, confirmed — только law/human, журнал rita_learned_log (D-300r)"
+  ]
+ ],
+ "max_lines": 1500,
+ "watch": [
+  {
+   "id": "ядро→навык",
+   "from": [
+    "core/"
+   ],
+   "to": [
+    "competences/"
+   ],
+   "about": "ядро зовёт навык напрямую, а не через реестр компетенций или порт: число таких связей не растёт и убывает с каждым выносом"
+  },
+  {
+   "id": "цикл→фон",
+   "from": [
+    "core/think/"
+   ],
+   "to": [
+    "core/RitaConsciousness.php",
+    "core/RitaHeart.php",
+    "core/RitaCore.php"
+   ],
+   "about": "синхронный цикл реплики не зовёт фоновый контур (сознание, сердце, ядро решений): их связь — только через рабочую память и очередь задач; сейчас 0, так и держим"
+  },
+  {
+   "id": "мимо порта→нейросеть",
+   "from": [
+    "infra/",
+    "knowledge/",
+    "perception/",
+    "language/",
+    "reasoning/",
+    "imagination/",
+    "learning/",
+    "competences/",
+    "core/",
+    "api/"
+   ],
+   "to": [
+    "neural/"
+   ],
+   "about": "нейросетевой слой зовут только через порт neural (ports/NeuralPort): реализацию можно сменить, не трогая мышление; сейчас 0"
+  },
+  {
+   "id": "фон→ворота выученного",
+   "from": [
+    "core/RitaConsciousness.php",
+    "core/RitaHeart.php",
+    "core/RitaCore.php"
+   ],
+   "to": [
+    "knowledge/world/RitaLearned.php"
+   ],
+   "about": "фоновый контур (сознание, сердце, ядро решений) только предлагает кандидатов и сомнения; в картину мира он не пишет вовсе — сейчас 0 (D-301r)"
+  }
+ ],
+ "zones": {
+  "neural": {
+   "about": "нейросетевой слой — советчик: пишет только свой журнал-кэш, доверие и сомнения; ставит только статусы hypothesis (ответ) и open (сомнение) — выше гипотезы ничего (D-299r)",
+   "writes": [
+    "rita_neural_call",
+    "rita_neural_trust",
+    "rita_doubt"
+   ],
+   "statuses": [
+    "hypothesis",
+    "open"
+   ]
+  }
+ },
+ "learned_raise": {
+  "human": [
+   "knowledge/world/RitaSelf.php"
+  ]
+ }
+}

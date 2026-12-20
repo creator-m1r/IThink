@@ -16,6 +16,11 @@ final class MemoryDatabase
     public const SCHEMA_VERSION = 'memory-core-v1';
     public const DOCUMENT_SCHEMA_VERSION = 'memory-documents-v1';
     public const EXTRACTION_SCHEMA_VERSION = 'memory-document-extractions-v1';
+    public const STRUCTURING_SCHEMA_VERSION = 'memory-structuring-v1';
+    public const OPERATION_GRAPH_SCHEMA_VERSION = 'memory-operation-graph-v1';
+    public const EXPRESSION_AST_SCHEMA_VERSION = 'memory-expression-ast-v1';
+    public const HYPOTHESIS_EVIDENCE_SCHEMA_VERSION = 'memory-hypothesis-evidence-v1';
+    public const KNOWLEDGE_DEPENDENCY_SCHEMA_VERSION = 'memory-knowledge-dependency-impact-v1';
 
     public static function connectFromConfig(?string $configPath = null): PDO
     {
@@ -86,6 +91,11 @@ final class MemoryDatabase
             [$schemaPath, self::SCHEMA_VERSION, 'Initial normalized SQL memory schema'],
             [dirname($schemaPath) . '/002_memory_documents.sql', self::DOCUMENT_SCHEMA_VERSION, 'Immutable source-document snapshots and ingestion audit'],
             [dirname($schemaPath) . '/003_memory_document_extractions.sql', self::EXTRACTION_SCHEMA_VERSION, 'Immutable source-span extractions and append-only review decisions'],
+            [dirname($schemaPath) . '/004_memory_structuring.sql', self::STRUCTURING_SCHEMA_VERSION, 'Versioned data-driven structuring profiles and immutable candidates'],
+            [dirname($schemaPath) . '/005_memory_operation_graph.sql', self::OPERATION_GRAPH_SCHEMA_VERSION, 'SQL registries and append-only source-grounded operation graph candidates'],
+            [dirname($schemaPath) . '/006_memory_expression_ast.sql', self::EXPRESSION_AST_SCHEMA_VERSION, 'SQL registries and append-only typed expression AST snapshots'],
+            [dirname($schemaPath) . '/007_hypothesis_evidence_memory.sql', self::HYPOTHESIS_EVIDENCE_SCHEMA_VERSION, 'Append-only versioned hypothesis, evidence, evidence-link and ACH matrix memory'],
+            [dirname($schemaPath) . '/008_knowledge_dependency_impact.sql', self::KNOWLEDGE_DEPENDENCY_SCHEMA_VERSION, 'Typed append-only cross-registry dependencies and bounded impact reports'],
         ];
         foreach ($schemas as $schema) {
             $path = $schema[0];

@@ -282,3 +282,42 @@ IThink строится как система явных, исполнимых �
 - Существующие `memory_algorithms` и `memory_skills` должны быть переиспользованы; не создавать параллельные таблицы тех же сущностей.
 - Не переносить постоянно расширяемые словари знаний в PHP. Парсеры должны быть общими механизмами, а классификации и знания — данными SQL.
 - GitHub Actions (CL) не запускать без прямого разрешения владельца проекта. EXP-94 остаётся NOT_STARTED до ручного выполнения.
+
+
+## 20. SQL-driven structuring of algorithm passports
+
+- Algorithm/skill knowledge fields, required flags, heading aliases and profile versions belong in SQL registry tables, not algorithm-specific PHP arrays, condition chains or switch/case branches.
+- The generic structurer may map only source sections whose latest append-only review decision is `ACCEPTED_FOR_STRUCTURING`.
+- Every candidate field must retain an exact extraction ID, document ID/version, source hash, heading path and value hash. The repository must independently verify that field text is derived from the exact reviewed extraction.
+- Structured candidates and candidate fields are append-only. A changed accepted source set creates a new candidate revision; never update an earlier candidate to represent a new interpretation.
+- Profile completeness means only that required profile headings have been mapped. It does not prove correctness, completeness of reasoning, scientific validity, safety or executability.
+- Unknown headings and unreviewed spans must be reported, not silently discarded or guessed.
+- No automatic promotion into `memory_algorithms`, `memory_skills`, active knowledge or execution. Human review and explicit promotion contracts are required.
+- GitHub Actions (CL) must not be invoked without explicit owner approval. EXP-95 remains NOT_STARTED until local manual validation.
+
+
+## 21. SQL-backed Algorithm Operation Graph
+
+- The operation graph is a source-grounded representation candidate, not an executable program. Graph status must remain `CANDIDATE`; `execution_authorized` must remain false.
+- Node types, edge types, variable types, required control outputs and edge domains belong in SQL registries. Do not extend the PHP implementation with domain-specific enum lists, permanent knowledge arrays or switch/case branches.
+- Every node, edge and variable declaration must reference an exact accepted extraction and an exact byte range in the immutable source document. The stored excerpt must byte-match the original document.
+- The latest extraction review decision must be rechecked inside the graph write transaction. A later rejection, deferral or revision decision blocks persistence.
+- Graph headers, nodes, edges, variables and registry rows are append-only. A changed interpretation creates a new graph snapshot/revision; do not mutate a previous graph.
+- Keep CONTROL, EXCEPTION, DATA and STATE edge domains distinct. Data/state dependencies must not be treated as control-flow reachability.
+- Structural validation is limited to declared entry/terminal nodes, edge references, required control alternatives and reachability. It does not prove semantic correctness, variable typing, branch exhaustiveness, termination, scientific validity, safety or execution readiness.
+- Preserve unresolved node kinds and variable types as `unknown`; do not infer missing semantics from names or surrounding context.
+- No automatic prose-to-operation decomposition, promotion to `memory_algorithms`/ `memory_skills`, graph execution or self-modification is permitted in this layer. The explicit JSON CLI is only a transport/import boundary and must not infer missing graph content.
+- GitHub Actions (CL) must not be invoked without explicit owner approval. EXP-96 remains NOT_STARTED until local manual validation.
+
+
+## 22. SQL-backed Typed Expression AST
+
+- Expression node types, value types, allowed JSON primitive kinds, operator arity, operator result types and allowed operand types belong in SQL registries. Do not encode an expandable operator vocabulary in PHP enum lists, permanent arrays or switch/case branches.
+- Every AST node must cite an accepted `algorithm_section_candidate` extraction and exact immutable document byte range. The excerpt must byte-match the source. Recheck latest review decisions inside the write transaction.
+- Variable references resolve only against an explicitly declared graph variable in the exact scope. A missing variable is rejected; a declared unknown type remains unknown.
+- The AST is a tree in v1: one root, one parent maximum per child, no cycles, explicit child order. Preserve malformed-but-recoverable structures as INCOMPLETE with issues; reject missing references and invalid provenance.
+- Static type checking uses only SQL registry contracts. No implicit coercion, expression evaluation, symbolic simplification, theorem proving, dimensional analysis or proof of source fidelity is permitted.
+- Type mismatch, unresolved type, structural incompleteness and semantic truth are separate outcomes. Never report TYPE_CHECKED as scientific or semantic verification.
+- Expression sets, expression declarations, nodes, edges and registry rows are append-only. A changed interpretation creates a new snapshot with new child identities.
+- Every expression snapshot must keep execution authorization false. Do not implement an evaluator or promote an expression into an executable algorithm in this layer.
+- GitHub Actions (CL) must not be invoked without explicit owner approval. EXP-97 remains NOT_STARTED until local manual validation.

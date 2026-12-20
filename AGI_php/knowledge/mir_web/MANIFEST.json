@@ -1,0 +1,306 @@
+{
+  "manifest_format": "mir-web-transfer-manifest/1",
+  "target_repository": "creator-m1r/IThink",
+  "source_repository": "creator-m1r/mir_web",
+  "source_branch": "main",
+  "captured_at": "2026-12-20",
+  "transfer_policy": "Byte-exact Git content snapshots. The target Git blob SHA was verified equal to the source Git blob SHA for all 33 transferred SQL files, the layer contract and the world regression-probe JSON. SOURCE_INVENTORY.json records the complete non-truncated Rita/kb Git tree inventory (3,741 files and 134 directories). Files are preserved as reference artifacts; never execute Rita SQL in IThink Memory Core. Knowledge claims remain unverified until separately reviewed.",
+  "sql_sources": [
+    {
+      "source_path": "Rita/kb/00-schema.sql",
+      "source_blob_sha": "bf633ebddf776af4c0b2647eab8dfcd1688d0064",
+      "target_path": "AGI_php/knowledge/mir_web/source/kb/00-schema.sql",
+      "description": "legacy base schema and initial knowledge tables",
+      "transfer_status": "BYTE_EXACT_SOURCE_BLOB"
+    },
+    {
+      "source_path": "Rita/kb/01-modes-schema.sql",
+      "source_blob_sha": "4f12900df1921cb82d4eab94a029b1e2cbab3f22",
+      "target_path": "AGI_php/knowledge/mir_web/source/kb/01-modes-schema.sql",
+      "description": "mode, funnel, requirement and dialog tables",
+      "transfer_status": "BYTE_EXACT_SOURCE_BLOB"
+    },
+    {
+      "source_path": "Rita/kb/02-talk-schema.sql",
+      "source_blob_sha": "7d9202005a2df31ae145de8b7785700a3596fdc6",
+      "target_path": "AGI_php/knowledge/mir_web/source/kb/02-talk-schema.sql",
+      "description": "dialogue acts, replies and self-description tables",
+      "transfer_status": "BYTE_EXACT_SOURCE_BLOB"
+    },
+    {
+      "source_path": "Rita/kb/03-grammar-schema.sql",
+      "source_blob_sha": "5dd3b404efd676b473dbc7223c009c373c08b994",
+      "target_path": "AGI_php/knowledge/mir_web/source/kb/03-grammar-schema.sql",
+      "description": "morphology, grammemes, paradigms and semantic grammar schema",
+      "transfer_status": "BYTE_EXACT_SOURCE_BLOB"
+    },
+    {
+      "source_path": "Rita/kb/04-nouns.sql",
+      "source_blob_sha": "7eb957294104178a3ea6b78de89729ecf36d62f0",
+      "target_path": "AGI_php/knowledge/mir_web/source/kb/04-nouns.sql",
+      "tuple_count": 58,
+      "transfer_status": "BYTE_EXACT_SOURCE_BLOB"
+    },
+    {
+      "source_path": "Rita/kb/05-adjectives.sql",
+      "source_blob_sha": "d0d47774c1206e19d1e2663723835b44c39b6afe",
+      "target_path": "AGI_php/knowledge/mir_web/source/kb/05-adjectives.sql",
+      "transfer_status": "BYTE_EXACT_SOURCE_BLOB"
+    },
+    {
+      "source_path": "Rita/kb/06-verbs.sql",
+      "source_blob_sha": "525f1e178cf1c091bd15483323a4d6b32753f499",
+      "target_path": "AGI_php/knowledge/mir_web/source/kb/06-verbs.sql",
+      "transfer_status": "BYTE_EXACT_SOURCE_BLOB"
+    },
+    {
+      "source_path": "Rita/kb/07-pronouns-numerals.sql",
+      "source_blob_sha": "a8d155e876df5bd4b77d8526400eb4348575213f",
+      "target_path": "AGI_php/knowledge/mir_web/source/kb/07-pronouns-numerals.sql",
+      "description": "pronouns, numerals, adverbs and function-word paradigms",
+      "transfer_status": "BYTE_EXACT_SOURCE_BLOB"
+    },
+    {
+      "source_path": "Rita/kb/08-prefixes.sql",
+      "source_blob_sha": "0045f45d1f856cb66e205868206a7312db50c250",
+      "target_path": "AGI_php/knowledge/mir_web/source/kb/08-prefixes.sql",
+      "description": "Russian derivational prefixes and semantic functions",
+      "transfer_status": "BYTE_EXACT_SOURCE_BLOB"
+    },
+    {
+      "source_path": "Rita/kb/09-suffixes.sql",
+      "source_blob_sha": "62259a43d10d5f2233e4887159c3e0c4e00b3e2d",
+      "target_path": "AGI_php/knowledge/mir_web/source/kb/09-suffixes.sql",
+      "transfer_status": "BYTE_EXACT_SOURCE_BLOB"
+    },
+    {
+      "source_path": "Rita/kb/10-language.sql",
+      "source_blob_sha": "4381fbe22fac46262046ee73bddfda705597fe85",
+      "target_path": "AGI_php/knowledge/mir_web/source/kb/10-language.sql",
+      "description": "RCL command vocabulary, parameter types and examples",
+      "transfer_status": "BYTE_EXACT_SOURCE_BLOB"
+    },
+    {
+      "source_path": "Rita/kb/11-roots.sql",
+      "source_blob_sha": "420fc75974b41168d0e8c8a161dd761845ed043c",
+      "target_path": "AGI_php/knowledge/mir_web/source/kb/11-roots.sql",
+      "tuple_count": 182,
+      "transfer_status": "BYTE_EXACT_SOURCE_BLOB"
+    },
+    {
+      "source_path": "Rita/kb/12-wf-models.sql",
+      "source_blob_sha": "c0b84023e545ed9d614bdcf0b6f8cef88cc791c7",
+      "target_path": "AGI_php/knowledge/mir_web/source/kb/12-wf-models.sql",
+      "tuple_count": 103,
+      "transfer_status": "BYTE_EXACT_SOURCE_BLOB"
+    },
+    {
+      "source_path": "Rita/kb/14-engineering-lexicon.sql",
+      "source_blob_sha": "71eaea6ed0a8bbb9574df24527147fa1ef5e3bc2",
+      "target_path": "AGI_php/knowledge/mir_web/source/kb/14-engineering-lexicon.sql",
+      "description": "engineering terms, parts, operations, parameters and materials",
+      "transfer_status": "BYTE_EXACT_SOURCE_BLOB"
+    },
+    {
+      "source_path": "Rita/kb/15-semantic-roles.sql",
+      "source_blob_sha": "e778891ad83ce3b4e98a77aa1de0783d669f9a53",
+      "target_path": "AGI_php/knowledge/mir_web/source/kb/15-semantic-roles.sql",
+      "description": "semantic roles and concept-to-role hints",
+      "transfer_status": "BYTE_EXACT_SOURCE_BLOB"
+    },
+    {
+      "source_path": "Rita/kb/15-sketch.sql",
+      "source_blob_sha": "46a180d91e58229125f6c8b33df355e0a5f45fe4",
+      "target_path": "AGI_php/knowledge/mir_web/source/kb/15-sketch.sql",
+      "description": "sketching commands and scene data",
+      "transfer_status": "BYTE_EXACT_SOURCE_BLOB"
+    },
+    {
+      "source_path": "Rita/kb/16-patterns-frames.sql",
+      "source_blob_sha": "89c8a1eba26ea660641db7f57686d9cf24394152",
+      "target_path": "AGI_php/knowledge/mir_web/source/kb/16-patterns-frames.sql",
+      "description": "sentence patterns and command semantic frames",
+      "transfer_status": "BYTE_EXACT_SOURCE_BLOB"
+    },
+    {
+      "source_path": "Rita/kb/16-rcl-features.sql",
+      "source_blob_sha": "a23fa99aae31998e2e48a887924da1e82a58c228",
+      "target_path": "AGI_php/knowledge/mir_web/source/kb/16-rcl-features.sql",
+      "description": "RCL feature and slot definitions",
+      "transfer_status": "BYTE_EXACT_SOURCE_BLOB"
+    },
+    {
+      "source_path": "Rita/kb/17-assembly.sql",
+      "source_blob_sha": "c7d2ba2bdcb88ce5649526726b8fd072a1d1246c",
+      "target_path": "AGI_php/knowledge/mir_web/source/kb/17-assembly.sql",
+      "description": "assembly components and face-mating commands",
+      "transfer_status": "BYTE_EXACT_SOURCE_BLOB"
+    },
+    {
+      "source_path": "Rita/kb/20-knowledge-schema.sql",
+      "source_blob_sha": "09ed57c78acb14cdea30fe4f730f2ab85206cb02",
+      "target_path": "AGI_php/knowledge/mir_web/source/kb/20-knowledge-schema.sql",
+      "create_table_count": 7,
+      "transfer_status": "BYTE_EXACT_SOURCE_BLOB"
+    },
+    {
+      "source_path": "Rita/kb/21-artists.sql",
+      "source_blob_sha": "565085e3fd3e4e318fe80fdf4130fb176912c3d9",
+      "target_path": "AGI_php/knowledge/mir_web/source/kb/21-artists.sql",
+      "tuple_count": 88,
+      "transfer_status": "BYTE_EXACT_SOURCE_BLOB"
+    },
+    {
+      "source_path": "Rita/kb/27-formulas.sql",
+      "source_blob_sha": "eac69f6651d5f4977687ef972e66d4fe50b29eac",
+      "target_path": "AGI_php/knowledge/mir_web/source/kb/27-formulas.sql",
+      "tuple_count": 52,
+      "transfer_status": "BYTE_EXACT_SOURCE_BLOB"
+    },
+    {
+      "source_path": "Rita/kb/35-science-people.sql",
+      "source_blob_sha": "a399cf6acabbc00d5c980ab96eace5beb3dba893",
+      "target_path": "AGI_php/knowledge/mir_web/source/kb/35-science-people.sql",
+      "tuple_count": 54,
+      "transfer_status": "BYTE_EXACT_SOURCE_BLOB"
+    },
+    {
+      "source_path": "Rita/kb/80-brain-schema.sql",
+      "source_blob_sha": "e70a88f6abbb17804f394d30e5cfe040fd904d4b",
+      "target_path": "AGI_php/knowledge/mir_web/source/kb/80-brain-schema.sql",
+      "transfer_status": "BYTE_EXACT_SOURCE_BLOB"
+    },
+    {
+      "source_path": "Rita/kb/91-brain-mind.sql",
+      "source_blob_sha": "8033cc6baf611a3d53413d721cd6167150715036",
+      "target_path": "AGI_php/knowledge/mir_web/source/kb/91-brain-mind.sql",
+      "transfer_status": "BYTE_EXACT_SOURCE_BLOB"
+    },
+    {
+      "source_path": "Rita/kb/world/00-domains.sql",
+      "source_blob_sha": "d134c8d2d8559a4de7198650b549dd0d2967e93b",
+      "target_path": "AGI_php/knowledge/mir_web/source/world/00-domains.sql",
+      "description": "domain hierarchy and world-domain membership",
+      "transfer_status": "BYTE_EXACT_SOURCE_BLOB"
+    },
+    {
+      "source_path": "Rita/kb/world/90-links.sql",
+      "source_blob_sha": "62af95c8f83baf8ec88f141aa0e9c4c505fe8180",
+      "target_path": "AGI_php/knowledge/mir_web/source/world/90-links.sql",
+      "description": "causal lineage links across world domains",
+      "transfer_status": "BYTE_EXACT_SOURCE_BLOB"
+    },
+    {
+      "source_path": "Rita/kb/world/91-structure.sql",
+      "source_blob_sha": "f5cdab2f2500f2645492447ee90d8b3538d59664",
+      "target_path": "AGI_php/knowledge/mir_web/source/world/91-structure.sql",
+      "transfer_status": "BYTE_EXACT_SOURCE_BLOB"
+    },
+    {
+      "source_path": "Rita/kb/world/92-foundation.sql",
+      "source_blob_sha": "939fdcc6339f1eb03cc3ff120dbede843f60dab9",
+      "target_path": "AGI_php/knowledge/mir_web/source/world/92-foundation.sql",
+      "description": "foundational concepts, relations, essence and events",
+      "transfer_status": "BYTE_EXACT_SOURCE_BLOB"
+    },
+    {
+      "source_path": "Rita/kb/world/93-essence.sql",
+      "source_blob_sha": "6b793dd81f5409ae2272794475c7106073faec69",
+      "target_path": "AGI_php/knowledge/mir_web/source/world/93-essence.sql",
+      "description": "essential traits for root and frequent world concepts",
+      "transfer_status": "BYTE_EXACT_SOURCE_BLOB"
+    },
+    {
+      "source_path": "Rita/kb/world/94-quantities-time.sql",
+      "source_blob_sha": "b70073ef07cf9dbf73b7ffb3d5994cfccdb51a9a",
+      "target_path": "AGI_php/knowledge/mir_web/source/world/94-quantities-time.sql",
+      "transfer_status": "BYTE_EXACT_SOURCE_BLOB"
+    },
+    {
+      "source_path": "Rita/kb/world/95-problems.sql",
+      "source_blob_sha": "e7b25c23f12a1a9ea1085e98cee313d08ed1e09e",
+      "target_path": "AGI_php/knowledge/mir_web/source/world/95-problems.sql",
+      "transfer_status": "BYTE_EXACT_SOURCE_BLOB"
+    },
+    {
+      "source_path": "Rita/kb/world/zzzz-lw-botany-9-fixes.sql",
+      "source_blob_sha": "bda9804c967d06c7ba0a7dffc38e0f25c21d75d2",
+      "target_path": "AGI_php/knowledge/mir_web/source/world/zzzz-lw-botany-9-fixes.sql",
+      "description": "late correction operations for a botany world dataset",
+      "transfer_status": "BYTE_EXACT_SOURCE_BLOB"
+    }
+  ],
+  "other_sources": [
+    {
+      "source_path": "Rita/contracts/layers.json",
+      "source_blob_sha": "cc236216afe8c0e493f6da2b5a592b6586e59208",
+      "target_path": "AGI_php/knowledge/mir_web/source/contracts/layers.json",
+      "transfer_status": "BYTE_EXACT_SOURCE_BLOB"
+    },
+    {
+      "source_path": "Rita/kb/world/probes-94.json",
+      "source_blob_sha": "7d51fe645240a28a54763e2bb4dfe196575f5486",
+      "target_path": "AGI_php/knowledge/mir_web/source/world/probes-94.json",
+      "transfer_status": "BYTE_EXACT_SOURCE_BLOB",
+      "description": "question-answer regression probes for quantities, laws and time"
+    }
+  ],
+  "ported_code": [
+    {
+      "source_path": "Rita/brain/knowledge/RitaCandidateStore.php",
+      "source_blob_sha": "8a1a6af3d5d70c229eb5436d74eb9ddbd310f30a",
+      "target_path": "AGI_php/src/Integration/MirWeb/MirWebCandidateAdmissionPolicy.php",
+      "transfer_mode": "ADAPTED_CONTRACT"
+    },
+    {
+      "source_path": "Rita/brain/knowledge/world/RitaLearned.php",
+      "source_blob_sha": "94667ae7abd93d2823a921cc98cb132062e441bb",
+      "target_path": "AGI_php/src/Integration/MirWeb/MirWebCandidateImporter.php",
+      "transfer_mode": "ADAPTED_TO_IThink_SQL_MEMORY"
+    },
+    {
+      "source_path": "Rita/docs/06-WORLD-GRAPH.md",
+      "source_blob_sha": "3304289d733c069deb5da253bce6dc9eb1a9fc00",
+      "target_path": "AGI_php/src/Integration/MirWeb/EntityEssenceClassifier.php",
+      "transfer_mode": "ALGORITHMIC_PORT"
+    },
+    {
+      "source_path": "Rita/brain/learning/RitaSelfLearn.php",
+      "source_blob_sha": "1c8b06dd217c88381eb34b2930a63adbca22d5a4",
+      "target_path": "AGI_php/src/Integration/MirWeb/LearningCorpusPartitioner.php",
+      "transfer_mode": "ALGORITHMIC_PORT_OF_CORPUS_PARTITION"
+    },
+    {
+      "source_path": "Rita/brain/knowledge/world/RitaRings.php",
+      "source_blob_sha": "545f2647feea0a6595af4520e3acd2e1b94419cb",
+      "target_path": "AGI_php/src/Integration/MirWeb/KnowledgeGraphRingTraversal.php",
+      "transfer_mode": "ALGORITHMIC_PORT_TO_ARRAY_EDGE_SNAPSHOT"
+    }
+  ],
+  "validation": {
+    "remote_file_readback": "PASS_ALL_6_NEW_WORLD_FILES",
+    "source_vs_target_tuple_counts": "SUPERSEDED_BY_EXACT_BLOB_SHA_VERIFICATION",
+    "php_lint": "NOT_RUN",
+    "local_tests": "NOT_RUN",
+    "database_import": "NOT_RUN",
+    "github_actions": "NOT_USED",
+    "source_vs_target_blob_sha": "PASS_33_SQL_FILES_AND_2_JSON_CONTRACTS"
+  },
+  "not_transferred": [
+    "Rita/lex OpenCorpora-based corpus pending license/attribution review",
+    "Rita/memory/<machine>/ and private conversation/experience data",
+    "Rita/var, runtime databases, credentials, API keys, server configuration",
+    "full Rita PHP brain and its tightly coupled runtime dependencies",
+    "Rita/kb/13-lexicon.sql and 20-lexicon.sql: OpenCorpora-derived general lexicon; licensing and attribution review required",
+    "Rita/kb/99-ling-p-stress-dict.sql: large linguistic dictionary; provenance and license review required",
+    "Other inventoried Rita/kb SQL seed and algorithm-data files (including 99-*): not yet curated or transferred; inventory must be grouped by dependencies before selection",
+    "Remaining Rita/kb/world subdirectory files: inventory and dependency review pending"
+  ],
+  "source_inventory": {
+    "path": "AGI_php/knowledge/mir_web/SOURCE_INVENTORY.json",
+    "tree_truncated": false,
+    "entry_count": 3875,
+    "file_count": 3741,
+    "directory_count": 134
+  }
+}
