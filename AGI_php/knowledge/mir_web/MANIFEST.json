@@ -1,0 +1,102 @@
+{
+  "manifest_format": "mir-web-transfer-manifest/1",
+  "target_repository": "creator-m1r/IThink",
+  "source_repository": "creator-m1r/mir_web",
+  "source_branch": "main",
+  "captured_at": "2026-12-20",
+  "transfer_policy": "Preserve source data as reference artifacts; never execute Rita SQL in IThink Memory Core. SQL content was transcribed with comments/formatting normalized. For the six seed files, SQL tuple counts were compared against the source files and match. Knowledge is unverified until separately reviewed.",
+  "sql_sources": [
+    {
+      "source_path": "Rita/kb/04-nouns.sql",
+      "source_blob_sha": "7eb957294104178a3ea6b78de89729ecf36d62f0",
+      "target_path": "AGI_php/knowledge/mir_web/source/kb/04-nouns.sql",
+      "tuple_count": 58,
+      "transfer_status": "DATA_TUPLES_MATCH_SOURCE"
+    },
+    {
+      "source_path": "Rita/kb/11-roots.sql",
+      "source_blob_sha": "420fc75974b41168d0e8c8a161dd761845ed043c",
+      "target_path": "AGI_php/knowledge/mir_web/source/kb/11-roots.sql",
+      "tuple_count": 182,
+      "transfer_status": "DATA_TUPLES_MATCH_SOURCE"
+    },
+    {
+      "source_path": "Rita/kb/12-wf-models.sql",
+      "source_blob_sha": "c0b84023e545ed9d614bdcf0b6f8cef88cc791c7",
+      "target_path": "AGI_php/knowledge/mir_web/source/kb/12-wf-models.sql",
+      "tuple_count": 103,
+      "transfer_status": "DATA_TUPLES_MATCH_SOURCE"
+    },
+    {
+      "source_path": "Rita/kb/20-knowledge-schema.sql",
+      "source_blob_sha": "09ed57c78acb14cdea30fe4f730f2ab85206cb02",
+      "target_path": "AGI_php/knowledge/mir_web/source/kb/20-knowledge-schema.sql",
+      "create_table_count": 7,
+      "transfer_status": "SCHEMA_TRANSCRIPTION_REFERENCE_ONLY"
+    },
+    {
+      "source_path": "Rita/kb/21-artists.sql",
+      "source_blob_sha": "565085e3fd3e4e318fe80fdf4130fb176912c3d9",
+      "target_path": "AGI_php/knowledge/mir_web/source/kb/21-artists.sql",
+      "tuple_count": 88,
+      "transfer_status": "DATA_TUPLES_MATCH_SOURCE"
+    },
+    {
+      "source_path": "Rita/kb/27-formulas.sql",
+      "source_blob_sha": "eac69f6651d5f4977687ef972e66d4fe50b29eac",
+      "target_path": "AGI_php/knowledge/mir_web/source/kb/27-formulas.sql",
+      "tuple_count": 52,
+      "transfer_status": "DATA_TUPLES_MATCH_SOURCE"
+    },
+    {
+      "source_path": "Rita/kb/35-science-people.sql",
+      "source_blob_sha": "a399cf6acabbc00d5c980ab96eace5beb3dba893",
+      "target_path": "AGI_php/knowledge/mir_web/source/kb/35-science-people.sql",
+      "tuple_count": 54,
+      "transfer_status": "DATA_TUPLES_MATCH_SOURCE"
+    }
+  ],
+  "other_sources": [
+    {
+      "source_path": "Rita/contracts/layers.json",
+      "source_blob_sha": "cc236216afe8c0e493f6da2b5a592b6586e59208",
+      "target_path": "AGI_php/knowledge/mir_web/source/contracts/layers.json",
+      "transfer_status": "REFERENCE_ONLY"
+    }
+  ],
+  "ported_code": [
+    {
+      "source_path": "Rita/brain/knowledge/RitaCandidateStore.php",
+      "source_blob_sha": "8a1a6af3d5d70c229eb5436d74eb9ddbd310f30a",
+      "target_path": "AGI_php/src/Integration/MirWeb/MirWebCandidateAdmissionPolicy.php",
+      "transfer_mode": "ADAPTED_CONTRACT"
+    },
+    {
+      "source_path": "Rita/brain/knowledge/world/RitaLearned.php",
+      "source_blob_sha": "94667ae7abd93d2823a921cc98cb132062e441bb",
+      "target_path": "AGI_php/src/Integration/MirWeb/MirWebCandidateImporter.php",
+      "transfer_mode": "ADAPTED_TO_IThink_SQL_MEMORY"
+    },
+    {
+      "source_path": "Rita/docs/06-WORLD-GRAPH.md",
+      "source_blob_sha": "3304289d733c069deb5da253bce6dc9eb1a9fc00",
+      "target_path": "AGI_php/src/Integration/MirWeb/EntityEssenceClassifier.php",
+      "transfer_mode": "ALGORITHMIC_PORT"
+    }
+  ],
+  "validation": {
+    "remote_file_readback": "PASS",
+    "source_vs_target_tuple_counts": "PASS_FOR_SIX_SEED_FILES",
+    "php_lint": "NOT_RUN",
+    "local_tests": "NOT_RUN",
+    "database_import": "NOT_RUN",
+    "github_actions": "NOT_USED"
+  },
+  "not_transferred": [
+    "remaining Rita/kb/*.sql files not yet inventoried",
+    "Rita/lex OpenCorpora-based corpus pending license/attribution review",
+    "Rita/memory/<machine>/ and private conversation/experience data",
+    "Rita/var, runtime databases, credentials, API keys, server configuration",
+    "full Rita PHP brain and its tightly coupled runtime dependencies"
+  ]
+}
