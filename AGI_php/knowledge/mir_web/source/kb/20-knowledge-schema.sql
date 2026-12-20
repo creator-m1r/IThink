@@ -1,8 +1,4 @@
--- SOURCE SNAPSHOT from creator-m1r/mir_web:Rita/kb/20-knowledge-schema.sql
--- Source blob: 09ed57c78acb14cdea30fe4f730f2ab85206cb02
--- Historical/basic Rita schema. Do NOT execute in the IThink Memory Core database.
--- Import through a reviewed adapter after schema/version reconciliation.
-
+-- Сущности: люди, произведения, направления, понятия, места, книги, фильмы.
 CREATE TABLE IF NOT EXISTS rita_entity (
   id VARCHAR(60) PRIMARY KEY,
   kind VARCHAR(16) NOT NULL,
@@ -11,6 +7,7 @@ CREATE TABLE IF NOT EXISTS rita_entity (
   note_ru TEXT
 );
 
+-- Связи между сущностями.
 CREATE TABLE IF NOT EXISTS rita_link (
   from_id VARCHAR(60) NOT NULL,
   to_id VARCHAR(60) NOT NULL,
@@ -19,6 +16,7 @@ CREATE TABLE IF NOT EXISTS rita_link (
   PRIMARY KEY (from_id, to_id, rel)
 );
 
+-- Факты: субъект, предикат и объект.
 CREATE TABLE IF NOT EXISTS rita_fact (
   id VARCHAR(60) PRIMARY KEY,
   subject VARCHAR(60) NOT NULL,
@@ -27,6 +25,7 @@ CREATE TABLE IF NOT EXISTS rita_fact (
   src VARCHAR(12) NOT NULL DEFAULT 'kb'
 );
 
+-- Шаблоны предложений для рассказов.
 CREATE TABLE IF NOT EXISTS rita_story_tpl (
   id VARCHAR(30) PRIMARY KEY,
   kind VARCHAR(16) NOT NULL,
@@ -34,6 +33,7 @@ CREATE TABLE IF NOT EXISTS rita_story_tpl (
   note_ru TEXT
 );
 
+-- Краткое содержание книг и журналов.
 CREATE TABLE IF NOT EXISTS rita_book (
   id VARCHAR(60) PRIMARY KEY,
   title VARCHAR(200) NOT NULL,
@@ -45,6 +45,7 @@ CREATE TABLE IF NOT EXISTS rita_book (
   note_ru TEXT
 );
 
+-- Математические и научные формулы.
 CREATE TABLE IF NOT EXISTS rita_formula (
   id VARCHAR(30) PRIMARY KEY,
   kind VARCHAR(12) NOT NULL,
@@ -54,6 +55,7 @@ CREATE TABLE IF NOT EXISTS rita_formula (
   units TEXT
 );
 
+-- Типы решаемых задач.
 CREATE TABLE IF NOT EXISTS rita_solver (
   id VARCHAR(30) PRIMARY KEY,
   kind VARCHAR(12) NOT NULL,
