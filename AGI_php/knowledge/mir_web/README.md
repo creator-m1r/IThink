@@ -6,12 +6,16 @@ This directory preserves selected, source-grounded knowledge artifacts from the 
 
 | IThink path | MIR Web source | Source blob SHA | Meaning |
 |---|---|---|---|
+| `source/kb/04-nouns.sql` | `Rita/kb/04-nouns.sql` | `7eb957294104178a3ea6b78de89729ecf36d62f0` | POS, noun paradigms, endings and a small lemma seed |
+| `source/kb/11-roots.sql` | `Rita/kb/11-roots.sql` | `420fc75974b41168d0e8c8a161dd761845ed043c` | 182 word-root records, including engineering vocabulary |
+| `source/kb/12-wf-models.sql` | `Rita/kb/12-wf-models.sql` | `c0b84023e545ed9d614bdcf0b6f8cef88cc791c7` | 8 word-formation models and 95 derivation relations |
 | `source/kb/20-knowledge-schema.sql` | `Rita/kb/20-knowledge-schema.sql` | `09ed57c78acb14cdea30fe4f730f2ab85206cb02` | Basic entity/link/fact/book/formula schema |
-| `source/kb/04-nouns.sql` | `Rita/kb/04-nouns.sql` | `7eb957294104178a3ea6b78de89729ecf36d62f0` | Russian POS, noun paradigms, endings and a small lemma seed |
+| `source/kb/21-artists.sql` | `Rita/kb/21-artists.sql` | `565085e3fd3e4e318fe80fdf4130fb176912c3d9` | Artist entities, biographical facts and movement relations |
 | `source/kb/27-formulas.sql` | `Rita/kb/27-formulas.sql` | `eac69f6651d5f4977687ef972e66d4fe50b29eac` | Mathematics, physics and chemistry formula records |
+| `source/kb/35-science-people.sql` | `Rita/kb/35-science-people.sql` | `a399cf6acabbc00d5c980ab96eace5beb3dba893` | Scientists, discoveries, years, fields and relations |
 | `source/contracts/layers.json` | `Rita/contracts/layers.json` | `cc236216afe8c0e493f6da2b5a592b6586e59208` | Rita brain layer dependency contract |
 
-These are reference snapshots, not IThink migrations. Their original `rita_*` SQL statements must not be executed against the IThink Memory Core database.
+These are source transcriptions with all SQL data tuples preserved (comments/formatting may be normalized), not byte-identical Git blobs and not IThink migrations. Their original `rita_*` SQL statements must not be executed against the IThink Memory Core database.
 
 ## Adapted PHP components
 
