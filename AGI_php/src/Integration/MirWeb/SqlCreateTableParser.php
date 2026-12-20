@@ -75,6 +75,12 @@ final class SqlCreateTableParser
         if ($this->cursor === 0 || ($this->tokens[$this->cursor - 1]['value'] ?? null) !== ')') {
             throw new InvalidArgumentException('UNTERMINATED_TABLE_DEFINITION: closing parenthesis is missing.');
         }
+        $tableOptions = '';
+        if ($this->peek() !== null && $this->peek()['value'] !== ';') {
+            $remainingTokens = array_slice($this->tokens, $this->cursor);
+            $tableOptions = $this->tokensToRaw($remainingTokens);
+            $this->cursor = count($this->tokens);
+        }
         $this->acceptSymbol(';');
         if ($this->peek() !== null) {
             throw new InvalidArgumentException('UNSUPPORTED_TRAILING_SYNTAX: tokens remain after CREATE TABLE.');
@@ -94,6 +100,7 @@ final class SqlCreateTableParser
             }
 
             $column = $this->parseColumn($definition);
+            $column['ordinal'] = count($columns) + 1;
             $normalized = strtolower($column['name']);
             if (isset($columnNames[$normalized])) {
                 throw new InvalidArgumentException('DUPLICATE_COLUMN: ' . $column['name']);
@@ -133,6 +140,8 @@ final class SqlCreateTableParser
             'constraints' => $constraints,
             'primary_keys' => $primaryKeys,
             'unique_keys' => $uniqueKeys,
+            'table_options_raw' => $tableOptions,
+            'table_options_status' => $tableOptions === '' ? 'NONE' : 'OPAQUE_NOT_INTERPRETED',
             'source_span' => [
                 'statement_ordinal' => (int) $statement['ordinal'],
                 'byte_start' => (int) $statement['byte_start'],
@@ -200,7 +209,12 @@ final class SqlCreateTableParser
                     throw new InvalidArgumentException('UNTERMINATED_TYPE_ARGUMENTS.');
                 }
             } while ($depth > 0);
-            $typeArguments = implode('', array_column(array_slice($tokens, $start, $position - $start), 'raw'));
+            $typeSlice = array_slice($tokens, $start, $position - $start);
+            $typeArguments = substr(
+                $this->sql,
+                $typeSlice[0]['start'],
+                $typeSlice[count($typeSlice) - 1]['end'] - $typeSlice[0]['start']
+            );
         }
 
         $remaining = array_slice($tokens, $position);
@@ -215,7 +229,7 @@ final class SqlCreateTableParser
             || in_array('AUTO_INCREMENT', $remainingWords, true);
 
         return [
-            'ordinal' => 1 + 0, // Reassigned by array order in the containing descriptor.
+            'ordinal' => 0, // Reassigned by array order in the containing descriptor.
             'name' => (string) $nameToken['value'],
             'type_name' => $typeName,
             'type_arguments' => $typeArguments,
