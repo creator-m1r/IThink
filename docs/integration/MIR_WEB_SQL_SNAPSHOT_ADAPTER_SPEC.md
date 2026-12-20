@@ -573,3 +573,37 @@ Validation: PHP lint and fixture execution are **NOT_RUN**. GitHub Actions were 
 История сравнений пока не сохраняется: `history_persistence=NOT_IMPLEMENTED`. Слой SQL/Memory Core и интерфейс ручной оценки — отдельные будущие этапы. PHP lint и тесты не запускались; GitHub Actions не использовались.
 
 Дополнение к разделу 28: для ограничения работы на малоресурсных устройствах добавлены независимые пределы входов: до 10 000 событий, 10 000 assertions, 10 000 гипотез и 50 000 evidence references; максимум 10 000 сравнений и 100 000 assertion-pair disagreement records на одну пару (все лимиты могут быть ужесточены вызывающей стороной, но не расширяются выше жёстких пределов реализации). При превышении возвращается исключение без частичного результата и без молчаливого усечения. Перед построением списка несовместимых пар проверяется размер декартова произведения supporting assertions.
+
+
+## 29. Неизменяемая история сравнений и экспертных оценок
+
+Добавлены:
+- `AGI_php/knowledge/mir_web/schema/temporal_hypothesis_comparison.sql` — явная SQLite schema migration;
+- `AGI_php/src/Integration/MirWeb/TemporalHypothesisComparisonSqliteRepository.php` — repository;
+- `AGI_php/tests/mir_web_temporal_hypothesis_comparison_history.php` — fixtures.
+
+Миграция создаёт три независимые таблицы:
+
+1. `temporal_hypothesis_comparison` — полный JSON результата сравнения, версия формата, SHA-256 и явно переданный offset-aware `recorded_at`.
+2. `temporal_hypothesis_comparison_snapshot` — точные исходные JSON-снимки гипотез LEFT и RIGHT, их идентификаторы и SHA-256.
+3. `temporal_hypothesis_comparison_evaluation` — отдельные экспертные события: evaluation ID, comparison ID, opaque reviewer reference, decision, optional subject hypothesis ID, rationale, evidence references, SHA-256 и явно переданный `recorded_at`.
+
+### 29.1 Привязка снимков к сравнению
+
+`TemporalHypothesisComparisonEngine` теперь включает в каждый comparison record `left_hypothesis_snapshot_sha256` и `right_hypothesis_snapshot_sha256`. Хеш рассчитывается от канонического JSON исходной гипотезы: ключи ассоциативных массивов сортируются, порядок списков сохраняется, числовые значения не преобразуются в строки. Repository повторно вычисляет хеш перед записью и отклоняет несовпадение. Поэтому нельзя подставить другой снимок, сохранив прежний comparison ID.
+
+Хеши comparison, snapshot и evaluation проверяются повторно при чтении. Изменённый JSON обнаруживается как integrity error. Это контроль целостности содержимого, но не криптографическая защита от администратора, который способен изменить саму БД, триггеры и все хеши.
+
+### 29.2 Append-only и идемпотентность
+
+SQL triggers запрещают UPDATE и DELETE для всех трёх таблиц. Новая экспертная оценка всегда создаёт отдельную запись. Повтор с тем же ID и тем же содержимым возвращает идемпотентный статус; повторное использование ID с другим содержимым отклоняется. Записи сравнения и два снимка сохраняются атомарно. Внутри внешней транзакции repository использует SAVEPOINT, чтобы ошибка не оставляла частичную запись в транзакции вызывающей стороны.
+
+Для решений `SUPPORTS` и `CHALLENGES` обязателен `subject_hypothesis_id`, который должен указывать на одну из двух гипотез данного сравнения. `NEEDS_MORE_EVIDENCE`, `DEFERRED` и `WITHDRAWN` не требуют выбора стороны. Эти значения являются решениями человека, а не выводами алгоритма. Reviewer хранится как непрозрачная ссылка; аутентификация и авторизация reviewer остаются обязанностью внешнего слоя.
+
+### 29.3 Временная семантика и границы
+
+`recorded_at` передаётся вызывающей стороной, принимается только в offset-aware ISO-8601 с точностью до секунды и не генерируется repository. Порядок `rowid` в журнале означает только физический порядок добавления в конкретную БД; он не является valid-time, event-time или доказательством причинности. Отсутствие записи оценки не означает отсутствие экспертной оценки вне этой базы.
+
+Миграция не запускается автоматически. Её применение к SQLite Memory Core — отдельное явное действие оператора после проверки целевой БД и резервного копирования. Repository не создаёт таблицы, не импортирует исходный MIR Web SQL и не вызывает source SQL. Полная интеграция в общий Memory Core, права доступа, UI и внешнее резервное хранение пока не реализованы.
+
+Fixtures описывают идемпотентную запись, round-trip снимков, append-only оценку, конфликт повторного ID, запрет UPDATE/DELETE и несовпадение snapshot fingerprint. PHP lint и исполнение fixtures остаются NOT_RUN; GitHub Actions не использовались.
