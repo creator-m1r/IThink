@@ -46,6 +46,7 @@ final class SqlCreateTableParser
 
         $definitions = [];
         $depth = 0;
+        $closedOuter = false;
         $segmentStart = $this->cursor;
         while (($token = $this->peek()) !== null) {
             if ($token['type'] === 'symbol' && $token['value'] === '(') {
@@ -57,6 +58,7 @@ final class SqlCreateTableParser
                 if ($depth === 0) {
                     $this->appendDefinition($definitions, $segmentStart, $this->cursor);
                     $this->cursor++;
+                    $closedOuter = true;
                     break;
                 }
                 $depth--;
@@ -72,7 +74,7 @@ final class SqlCreateTableParser
             $this->cursor++;
         }
 
-        if ($this->cursor === 0 || ($this->tokens[$this->cursor - 1]['value'] ?? null) !== ')') {
+        if (!$closedOuter) {
             throw new InvalidArgumentException('UNTERMINATED_TABLE_DEFINITION: closing parenthesis is missing.');
         }
         $tableOptions = '';
