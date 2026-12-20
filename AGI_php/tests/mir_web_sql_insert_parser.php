@@ -56,7 +56,7 @@ sqlParserCheck($failed, 'Function calls must not be evaluated or accepted.');
 
 $failed = false;
 try {
-    $parser->parse($lexer->split("INSERT INTO t (a) VALUES (1); DROP TABLE t;")[0]);
+    $parser->parse($lexer->split("INSERT INTO t (a) VALUES (1) ON DUPLICATE KEY UPDATE a=2")[0]);
 } catch (InvalidArgumentException $error) {
     $failed = str_contains($error->getMessage(), 'UNSUPPORTED_TRAILING_SYNTAX');
 }
