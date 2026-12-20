@@ -103,6 +103,16 @@ temporalOrderCheck($failed, 'Ordering claims without evidence must be rejected.'
 
 $failed = false;
 try {
+    $unknownEvidence = temporalOrderClaim('claim-unknown-evidence', 'event-a', 'event-b');
+    $unknownEvidence['evidence_ids'] = ['evidence:not-attached-to-events'];
+    $resolver->resolve([$a, $b], [$unknownEvidence]);
+} catch (InvalidArgumentException $error) {
+    $failed = str_contains($error->getMessage(), 'EVIDENCE_UNKNOWN');
+}
+temporalOrderCheck($failed, 'Ordering claims must reference evidence attached to an input event.');
+
+$failed = false;
+try {
     $resolver->resolve([$a, $b], [temporalOrderClaim('claim-unknown-event', 'event-a', 'event-z')]);
 } catch (InvalidArgumentException $error) {
     $failed = str_contains($error->getMessage(), 'UNKNOWN_EVENT');
