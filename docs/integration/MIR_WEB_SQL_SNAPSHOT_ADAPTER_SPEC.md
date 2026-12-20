@@ -1,6 +1,6 @@
 # MIR Web SQL snapshot adapter — normative specification
 
-**Status:** PARTIAL IMPLEMENTATION — statement lexer and fixtures committed; SQL parser/importer not implemented  
+**Status:** PARTIAL IMPLEMENTATION — statement lexer, INSERT/REPLACE parser, CREATE TABLE schema-reference parser, Git blob verifier and candidate factory committed; storage/importer not implemented  
 **Date:** 2026-12-20  
 **Target:** `creator-m1r/IThink` PHP 8.1+ / SQLite Memory Core  
 **Source:** selected immutable SQL snapshots from `creator-m1r/mir_web`  
@@ -320,7 +320,7 @@ Run PHP lint and the new test file directly in the local checkout. Do not invoke
 1. Build the immutable source descriptor and Git blob SHA verifier.
 2. Build the statement lexer and span tracker.
 3. Build the narrow scalar literal parser.
-4. Add schema-reference parsing without execution.
+4. Add CREATE TABLE schema-reference parsing without execution.
 5. Add INSERT/REPLACE row conversion.
 6. Add UPDATE operation preservation.
 7. Add deterministic candidate identity and idempotent storage.
@@ -339,6 +339,8 @@ Implemented and committed:
 - `AGI_php/tests/mir_web_sql_statement_lexer.php` — local fixtures for comments, quoted semicolons, doubled quotes, backslash mode, CRLF, unterminated input and invalid UTF-8;
 - `AGI_php/src/Integration/MirWeb/GitBlobShaVerifier.php` — computes and verifies the exact Git SHA-1 blob object identifier from content bytes;
 - `AGI_php/tests/mir_web_git_blob_sha_verifier.php` — known-object, changed-content and mismatch fixtures;
+- `AGI_php/src/Integration/MirWeb/SqlCreateTableParser.php` — passive `CREATE TABLE` schema-reference parser preserving ordered columns, raw type declarations, table constraints and uninterpreted table options;
+- `AGI_php/tests/mir_web_sql_create_table_parser.php` — fixtures for quoted names, column order, type arguments, primary/unique/foreign keys, opaque CHECK expressions and malformed definitions;
 - `AGI_php/src/Integration/MirWeb/SqlInsertStatementParser.php` — strict `INSERT`/`REPLACE ... VALUES` parser for string, integer, decimal and `NULL` literals; multi-row statements and qualified table names are retained;
 - `AGI_php/tests/mir_web_sql_insert_parser.php` — fixtures for multi-row inserts, quoted identifiers, exact decimal text, NULL vs empty string, unsupported expressions and column/value count mismatch;
 - `AGI_php/src/Integration/MirWeb/SqlRowCandidateFactory.php` — deterministic, length-prefixed SHA-256 candidate identity and provenance-complete candidate envelope; no persistence or promotion;
@@ -346,7 +348,7 @@ Implemented and committed:
 
 Not implemented:
 
-- CREATE TABLE schema-reference parser;
+- CREATE TABLE dialect expansion and full schema dependency registry;
 - UPDATE operation parser;
 - dependency registry;
 - SQL candidate storage/importer;
@@ -356,3 +358,8 @@ Not implemented:
 The existing `MirWebCandidateImporter` imports the distinct RitaCandidateStore JSON transfer format; it does not parse SQL files. The blob verifier, lexer, INSERT/REPLACE parser and candidate factory are read-only components. Candidate envelopes are constructed in memory only; no SQL rows are persisted into Memory Core yet. Parsed rows remain candidates and cannot establish the meaning or truth of a SQL row. The parser rejects expressions and trailing syntax rather than evaluating or guessing them.
 
 Local PHP lint and test execution remain `NOT_RUN`. GitHub Actions are not used. The current selected SQL snapshots remain reference-only and no database import is claimed.
+
+
+### CREATE TABLE parser boundary
+
+The schema parser extracts table identity, ordered column names, ordinal positions, first declared type token, exact type-argument slice, `NOT NULL`, inline primary/unique markers, and explicitly recognized table-level primary/unique/foreign/check constraint classes. Full column modifiers, default expressions, CHECK bodies, foreign-key clauses, and table options are retained as raw source text and are not evaluated. Unknown table constraints remain `PRESERVED_OPAQUE`. This descriptor is a schema reference, not a DDL migration and not an IThink table definition. It does not infer a column's semantics from its SQL type.
