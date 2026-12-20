@@ -242,9 +242,11 @@ final class TemporalStateHypothesisEngine
         if (!in_array($resolution['resolution_status'], ['ORDER_TOTAL', 'ORDER_PARTIAL_AMBIGUOUS'], true)) {
             throw new InvalidArgumentException('TEMPORAL_HYPOTHESIS_ORDER_RESOLUTION_NOT_USABLE.');
         }
-        $expected = array_fill_keys($eventIds, true);
-        $actual = array_fill_keys(array_keys($resolution['event_relations']), true);
-        if ($expected !== $actual) {
+        $expectedIds = $eventIds;
+        $actualIds = array_keys($resolution['event_relations']);
+        sort($expectedIds, SORT_STRING);
+        sort($actualIds, SORT_STRING);
+        if ($expectedIds !== $actualIds) {
             throw new InvalidArgumentException('TEMPORAL_HYPOTHESIS_ORDER_EVENT_SET_MISMATCH.');
         }
         foreach ($resolution['event_relations'] as $eventId => $relation) {
