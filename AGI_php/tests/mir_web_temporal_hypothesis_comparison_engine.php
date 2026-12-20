@@ -78,6 +78,11 @@ foreach ($result['comparisons'] as $comparison) {
     }
 }
 temporalComparisonCheck($conflict !== null, 'Different values in the same exact scope must be flagged for review.');
+temporalComparisonCheck(
+    preg_match('/^[a-f0-9]{64}$/D', $conflict['left_hypothesis_snapshot_sha256']) === 1
+        && preg_match('/^[a-f0-9]{64}$/D', $conflict['right_hypothesis_snapshot_sha256']) === 1,
+    'Comparison must bind both exact source hypothesis snapshots by SHA-256.'
+);
 temporalComparisonCheck($conflict['common_evidence_ids'] === ['evidence-shared'], 'Shared evidence must be identified exactly.');
 temporalComparisonCheck(count($conflict['assertion_disagreements']) === 1, 'Incompatible source assertions must be linked.');
 temporalComparisonCheck($conflict['evidence_classifications']['evidence-shared'] === 'DIRECT', 'Explicit evidence classification must be preserved.');
@@ -101,6 +106,15 @@ $reverse = $engine->compare($hypotheses, $assertions, $events, [
 temporalComparisonCheck(
     $reverse['comparisons'][0]['comparison_id'] === $conflict['comparison_id'],
     'Reversing the requested pair must preserve canonical comparison identity.'
+);
+$annotatedHypotheses = $hypotheses;
+$annotatedHypotheses['hypotheses'][0]['source_annotation'] = 'new provenance note';
+$annotated = $engine->compare($annotatedHypotheses, $assertions, $events, [
+    ['left_hypothesis_id' => 'hypothesis-a', 'right_hypothesis_id' => 'hypothesis-b'],
+]);
+temporalComparisonCheck(
+    $annotated['comparisons'][0]['comparison_id'] !== $conflict['comparison_id'],
+    'A changed source hypothesis snapshot must produce a distinct comparison identity.'
 );
 
 $failed = false;
