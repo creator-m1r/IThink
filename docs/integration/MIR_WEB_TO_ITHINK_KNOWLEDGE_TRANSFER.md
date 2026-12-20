@@ -87,21 +87,22 @@ IThink уже имеет другую, более общую SQL-память:
 
 | Артефакт | Новый путь IThink | Статус |
 |---|---|---|
-| Русские части речи и парадигмы | `AGI_php/knowledge/mir_web/source/kb/04-nouns.sql` | 58 SQL tuples, совпадение количества с источником |
-| Корни слов, включая инженерные | `AGI_php/knowledge/mir_web/source/kb/11-roots.sql` | 182 SQL tuples, совпадение количества |
-| Словообразовательные модели и производные | `AGI_php/knowledge/mir_web/source/kb/12-wf-models.sql` | 103 SQL tuples: 8 моделей и 95 связей |
-| Базовая схема мира Риты | `AGI_php/knowledge/mir_web/source/kb/20-knowledge-schema.sql` | 7 таблиц, reference-only |
-| Художники, биографические утверждения и связи | `AGI_php/knowledge/mir_web/source/kb/21-artists.sql` | 88 SQL tuples, factual review pending |
-| Математические, физические и химические формулы | `AGI_php/knowledge/mir_web/source/kb/27-formulas.sql` | 52 SQL tuples |
-| Учёные, открытия, даты и области | `AGI_php/knowledge/mir_web/source/kb/35-science-people.sql` | 54 SQL tuples, factual review pending |
-| Контракт слоёв Риты | `AGI_php/knowledge/mir_web/source/contracts/layers.json` | Reference-only архитектурный контракт |
-| Манифест происхождения и сверки | `AGI_php/knowledge/mir_web/MANIFEST.json` | SHA исходных blob, пути, counts и статусы |
-| Политика допуска кандидатов | `AGI_php/src/Integration/MirWeb/MirWebCandidateAdmissionPolicy.php` | Адаптированный PHP-код |
-| Импорт кандидата в SQL Memory Core | `AGI_php/src/Integration/MirWeb/MirWebCandidateImporter.php` | Адаптированный PHP-код, локальная проверка не выполнена |
-| Классификация существенных признаков | `AGI_php/src/Integration/MirWeb/EntityEssenceClassifier.php` | Порт алгоритма essential/typical/accidental |
-| Кольца близости графа | `AGI_php/src/Integration/MirWeb/KnowledgeGraphRingTraversal.php` | Bounded BFS, обратный проход с направлением, nearest path и analogy candidates |
+| Русские части речи и парадигмы | `AGI_php/knowledge/mir_web/source/kb/04-nouns.sql` | Byte-exact |
+| Корни слов, включая инженерные | `AGI_php/knowledge/mir_web/source/kb/11-roots.sql` | Byte-exact |
+| Словообразовательные модели и производные | `AGI_php/knowledge/mir_web/source/kb/12-wf-models.sql` | Byte-exact |
+| Базовая схема мира Риты | `AGI_php/knowledge/mir_web/source/kb/20-knowledge-schema.sql` | Byte-exact |
+| Художники и биографические утверждения | `AGI_php/knowledge/mir_web/source/kb/21-artists.sql` | Byte-exact, factual review pending |
+| Математические, физические и химические формулы | `AGI_php/knowledge/mir_web/source/kb/27-formulas.sql` | Byte-exact |
+| Учёные, открытия, даты и области | `AGI_php/knowledge/mir_web/source/kb/35-science-people.sql` | Byte-exact, factual review pending |
+| Полная схема памяти мозга Риты | `AGI_php/knowledge/mir_web/source/kb/80-brain-schema.sql` | Byte-exact, reference-only |
+| Маршруты мышления, порядок графового обхода и бюджеты | `AGI_php/knowledge/mir_web/source/kb/91-brain-mind.sql` | Byte-exact, reference-only |
+| Строение вещества, атомов и частиц | `AGI_php/knowledge/mir_web/source/world/91-structure.sql` | Byte-exact, requires Rita schema |
+| Физические величины, законы, единицы и время | `AGI_php/knowledge/mir_web/source/world/94-quantities-time.sql` | Byte-exact, requires Rita schema |
+| Геометрия, задачи, объяснения законов и рамки ответов | `AGI_php/knowledge/mir_web/source/world/95-problems.sql` | Byte-exact, requires Rita schema |
+| Контракт слоёв Риты | `AGI_php/knowledge/mir_web/source/contracts/layers.json` | Byte-exact |
+| Манифест происхождения и сверки | `AGI_php/knowledge/mir_web/MANIFEST.json` | Source blob SHA and target paths |
 
-SQL data tuples в шести seed-файлах сверены по количеству с исходными файлами. Комментарии и форматирование нормализованы, поэтому это не побайтные Git blob-копии. Все SQL-файлы оставлены как исходные данные и не выполняются автоматически. Фактическое содержимое ещё не прошло независимую проверку.
+Для всех 12 SQL-файлов и JSON-контракта сравнение Git blob SHA источника и назначения прошло успешно: содержимое побайтно совпадает. Это перенос исходных артефактов, а не запуск SQL и не автоматическое принятие содержащихся утверждений как истинных.
 
 Исходные файлы в MIR Web не изменялись.
 
@@ -127,7 +128,7 @@ SQL data tuples в шести seed-файлах сверены по количе
 
 ### 4.4 Старые схемы
 
-`Rita/kb/20-knowledge-schema.sql` — только базовый набор `rita_entity`, `rita_link`, `rita_fact`, `rita_story_tpl`, `rita_book`, `rita_formula`, `rita_solver`. Это не вся актуальная модель мира, перечисленная в `Rita/contracts/layers.json` и описанная в `06-WORLD-GRAPH.md`. Не объявлять этот файл полной или актуальной схемой Риты.
+`Rita/kb/20-knowledge-schema.sql` — старый базовый набор. Более полная схема — `Rita/kb/80-brain-schema.sql`; она сохранена в IThink, но её начальные seed-файлы `81…84-brain-*.sql` ещё не перенесены. Файлы `world/91`, `world/94`, `world/95` и `91-brain-mind.sql` зависят от этой схемы и порядка загрузки. Ни один из них нельзя запускать в IThink Memory Core.
 
 ## 5. Сопоставление моделей
 
@@ -161,7 +162,7 @@ SQL data tuples в шести seed-файлах сверены по количе
 ## 7. Статус и честные границы
 
 - MIR Web и IThink были прочитаны через GitHub; MIR Web закрытый, доступ подтверждён.
-- В IThink перенесены семь выбранных SQL-файлов (с сохранением всех SQL data tuples, но с нормализацией комментариев/форматирования) и JSON-контракт слоёв; это частичный пакет, не полная выгрузка базы.
+- В IThink перенесены 12 SQL-файлов и JSON-контракт слоёв; Git blob SHA источника и назначения совпадают для каждого файла. Это частичный пакет, не полная выгрузка базы.
 - Добавлены пять PHP-компонентов: admission policy, импорт кандидатов, классификатор существенных признаков, детерминированное разбиение обучающего корпуса и кольцевой обход графа.
 - Код не был выполнен локально в checkout, PHP lint и тесты не запускались.
 - Действующие миграции IThink 001–008 не изменялись.
