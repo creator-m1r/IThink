@@ -167,3 +167,15 @@ These are adapted PHP components; tests are authored but not executed locally.
 - PHP lint and fixture execution remain `NOT_RUN`; GitHub Actions were not used.
 
 - Temporal gap/conflict intervals currently use whole-second precision; fractional seconds are rejected to prevent silent truncation.
+
+
+## Temporal state hypothesis engine
+
+- `src/Integration/MirWeb/TemporalStateHypothesisEngine.php` generates bounded alternative state-value candidates from explicit reviewed assertions and explicit entity/property/time scopes.
+- `tests/mir_web_temporal_state_hypothesis_engine.php` covers contradictory alternatives, same-value evidence aggregation, partial coverage, unknown scopes, event-local evidence, cyclic order rejection, event-set binding, input immutability and branch-limit overflow.
+- Only assertions that fully cover a requested scope support a whole-scope hypothesis. Partial overlap is not extrapolated.
+- Different values remain separate unresolved alternatives; equal fingerprints are grouped while retaining all supporting assertion/event/evidence references.
+- The engine validates that the supplied ordering resolution covers exactly the same event set, but ordering is never used to choose a state value.
+- No transition inference, state reconstruction, majority vote, automatic selection, SQL persistence or fact promotion is performed.
+- Default branch cap is 256 (maximum 10,000); overflow fails without truncation. Time intervals use whole-second, offset-aware ISO-8601 and half-open semantics.
+- PHP lint and fixture execution remain `NOT_RUN`; GitHub Actions were not used.
