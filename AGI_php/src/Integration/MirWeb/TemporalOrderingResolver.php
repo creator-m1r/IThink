@@ -27,6 +27,7 @@ final class TemporalOrderingResolver
         }
 
         $eventIds = [];
+        $availableEvidenceIds = [];
         foreach ($events as $event) {
             if (!is_array($event)
                 || ($event['format'] ?? null) !== 'ithink-temporal-event-candidate/1'
@@ -40,6 +41,16 @@ final class TemporalOrderingResolver
                 throw new InvalidArgumentException('TEMPORAL_EVENT_ID_DUPLICATE: ' . $id);
             }
             $eventIds[$id] = true;
+            $eventEvidence = $event['evidence'] ?? [];
+            if (!is_array($eventEvidence)) {
+                throw new InvalidArgumentException('TEMPORAL_EVENT_EVIDENCE_INVALID: ' . $id);
+            }
+            foreach ($eventEvidence as $evidence) {
+                if (!is_array($evidence) || !isset($evidence['evidence_id']) || !is_string($evidence['evidence_id']) || trim($evidence['evidence_id']) === '') {
+                    throw new InvalidArgumentException('TEMPORAL_EVENT_EVIDENCE_INVALID: ' . $id);
+                }
+                $availableEvidenceIds[$evidence['evidence_id']] = true;
+            }
         }
 
         $adjacency = [];
@@ -93,6 +104,9 @@ final class TemporalOrderingResolver
                 if (!is_string($evidenceId) || trim($evidenceId) === '' || isset($evidenceSeen[$evidenceId])) {
                     throw new InvalidArgumentException('TEMPORAL_ORDER_CLAIM_EVIDENCE_INVALID: ' . $claimId);
                 }
+                if (!isset($availableEvidenceIds[$evidenceId])) {
+                    throw new InvalidArgumentException('TEMPORAL_ORDER_CLAIM_EVIDENCE_UNKNOWN: ' . $claimId);
+                }
                 $evidenceSeen[$evidenceId] = true;
             }
 
@@ -115,7 +129,6 @@ final class TemporalOrderingResolver
 
         $layers = [];
         $remaining = $indegree;
-        $processed = [];
         $hasAmbiguousLayer = false;
         $ready = [];
         foreach ($remaining as $id => $degree) {
@@ -132,7 +145,6 @@ final class TemporalOrderingResolver
             $layers[] = $ready;
             $nextReady = [];
             foreach ($ready as $id) {
-                $processed[$id] = true;
                 foreach (array_keys($adjacency[$id]) as $next) {
                     $remaining[$next]--;
                     if ($remaining[$next] === 0) {
