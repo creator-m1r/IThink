@@ -161,7 +161,7 @@ SQL data tuples в шести seed-файлах сверены по количе
 
 - MIR Web и IThink были прочитаны через GitHub; MIR Web закрытый, доступ подтверждён.
 - В IThink перенесены семь выбранных SQL-файлов (с сохранением всех SQL data tuples, но с нормализацией комментариев/форматирования) и JSON-контракт слоёв; это частичный пакет, не полная выгрузка базы.
-- Добавлены два PHP-компонента для безопасного импорта кандидатов и один порт алгоритма классификации сущностей.
+- Добавлены четыре PHP-компонента: admission policy, импорт кандидатов, классификатор существенных признаков и детерминированное разбиение обучающего корпуса.
 - Код не был выполнен локально в checkout, PHP lint и тесты не запускались.
 - Действующие миграции IThink 001–008 не изменялись.
 - GitHub Actions не запускались.
@@ -171,3 +171,8 @@ SQL data tuples в шести seed-файлах сверены по количе
 ## 8. Additional algorithm port
 
 `EntityEssenceClassifier` ports the essential/typical/accidental trait distinction from Rita's world graph into a pure PHP IThink component. It returns candidate-level MATCH/REJECT/INDETERMINATE results, preserves unknown observations, and does not merge entities. Its local validation plan is EXP-107; no execution is claimed.
+
+
+## 9. Дополнительный порт обучения
+
+Из `RitaSelfLearn::corpus()` перенесено детерминированное разбиение документов/глав/длинных текстов на learn и check units: `AGI_php/src/Integration/MirWeb/LearningCorpusPartitioner.php`. Отложенная часть не попадает в обучающую выборку; отсутствие holdout запрещает подтверждение кандидатов. Проверка описана в EXP-108, локально не запускалась.
