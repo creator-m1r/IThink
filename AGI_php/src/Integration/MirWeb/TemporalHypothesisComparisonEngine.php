@@ -242,6 +242,7 @@ final class TemporalHypothesisComparisonEngine
             }
             $hypothesisById[$id] = [
                 'hypothesis_id' => $id,
+                'snapshot_sha256' => $this->canonicalSnapshotHash($hypothesis),
                 'scope_id' => $hypothesis['scope_id'],
                 'entity_ref' => $hypothesis['entity_ref'],
                 'property_ref' => $hypothesis['property_ref'],
@@ -386,6 +387,8 @@ final class TemporalHypothesisComparisonEngine
         $identity = [
             'left_hypothesis_id' => $left['hypothesis_id'],
             'right_hypothesis_id' => $right['hypothesis_id'],
+            'left_hypothesis_snapshot_sha256' => $left['snapshot_sha256'],
+            'right_hypothesis_snapshot_sha256' => $right['snapshot_sha256'],
             'status' => $status,
             'common_evidence_ids' => $commonEvidence,
             'left_only_evidence_ids' => $leftOnly,
@@ -400,6 +403,31 @@ final class TemporalHypothesisComparisonEngine
                 'absence_of_evidence' => 'NOT_EVIDENCE_OF_ABSENCE',
                 'evaluation_history' => 'NOT_PERSISTED',
             ];
+    }
+
+    private function canonicalSnapshotHash(array $snapshot): string
+    {
+        $normalize = function (mixed $value) use (&$normalize): mixed {
+            if (!is_array($value)) {
+                if (is_object($value) || is_resource($value)) {
+                    throw new InvalidArgumentException('TEMPORAL_COMPARISON_SNAPSHOT_NOT_JSON_COMPATIBLE.');
+                }
+                return $value;
+            }
+            if (array_is_list($value)) {
+                return array_map($normalize, $value);
+            }
+            ksort($value, SORT_STRING);
+            foreach ($value as $key => $item) {
+                $value[$key] = $normalize($item);
+            }
+            return $value;
+        };
+        $json = json_encode(
+            $normalize($snapshot),
+            JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR | JSON_PRESERVE_ZERO_FRACTION
+        );
+        return hash('sha256', $json);
     }
 
     private function parseTime(mixed $value, string $field): DateTimeImmutable
