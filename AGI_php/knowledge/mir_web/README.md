@@ -73,6 +73,8 @@ The package format is `rita-candidate-transfer/1`, exported by RitaCandidateStor
 - `Rita/memory/<machine>/`, conversations, `Rita/var/`, user data, secrets, server credentials, API keys or runtime databases.
 - The full Rita PHP brain. Its modules are coupled to RitaMemory, RitaWord, RitaSentence, RitaTrace, Rita ports and Rita-specific SQL tables; they require deliberate porting rather than blind inclusion.
 
+See the [SQL snapshot adapter specification](../../../docs/integration/MIR_WEB_SQL_SNAPSHOT_ADAPTER_SPEC.md) before implementing any SQL ingestion. It defines a non-executing parser and candidate-only import boundary.
+
 See [the transfer audit](../../../docs/integration/MIR_WEB_TO_ITHINK_KNOWLEDGE_TRANSFER.md) for the architecture map, compatibility findings and remaining work. Read [RIGHTS.md](RIGHTS.md) before publishing or relicensing any imported source or adapted module.
 
 ## Validation
