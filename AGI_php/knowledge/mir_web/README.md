@@ -201,3 +201,16 @@ Added an explicit SQLite schema migration, `TemporalHypothesisComparisonSqliteRe
 SQLite triggers reject UPDATE/DELETE on all history tables. Identical retries are idempotent; reusing an ID with changed content is rejected. Comparison plus both snapshots are written atomically, including when called inside an outer transaction (SAVEPOINT). Human decisions `SUPPORTS` and `CHALLENGES` must identify which compared hypothesis they address. The repository does not infer a reviewer decision.
 
 The migration is explicit and is not run automatically. Full Memory Core wiring, reviewer authentication/authorization, UI and external backup are not implemented. PHP lint and fixture execution remain NOT_RUN; GitHub Actions are not used.
+
+
+## Temporal hypothesis comparison workflow
+
+Added TemporalHypothesisComparisonWorkflow.php as an explicit single-pair orchestration layer between the pure comparison engine and the SQLite history repository. The caller must provide the hypothesis set, reviewed assertions, event envelopes, both hypothesis IDs, and an explicit offset-aware recorded_at value. Required evidence classes remain caller policy.
+
+The comparison engine canonicalizes the pair by hypothesis ID. The workflow therefore maps the returned canonical LEFT/RIGHT IDs back to the exact original hypothesis arrays before calling recordComparison; it never assumes that caller argument order or source-array position is the canonical side mapping. Duplicate source IDs, missing IDs, self-comparison and malformed hypothesis sets are rejected.
+
+Only one pair is processed per call. A batch API is intentionally absent so callers cannot mistake partially persisted comparisons for one atomic batch. Repository persistence stores the comparison and both snapshots atomically. Identical retries return an explicit already-recorded status; changed source snapshots create a different comparison identity and a separate immutable record.
+
+The workflow never calls appendEvaluation, selects a winner, ranks hypotheses, votes, reconstructs state, or promotes facts. Human review remains a separate explicit repository operation. The workflow does not generate timestamps or mutate its input arrays.
+
+Fixture file: AGI_php/tests/mir_web_temporal_hypothesis_comparison_workflow.php. PHP lint and test execution remain NOT_RUN; GitHub Actions are not used. This is explicit workflow wiring, not general Memory Core integration or reviewer UI/authorization.
