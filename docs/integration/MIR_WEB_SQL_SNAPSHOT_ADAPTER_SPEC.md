@@ -1,6 +1,6 @@
 # MIR Web SQL snapshot adapter — normative specification
 
-**Status:** PARTIAL IMPLEMENTATION — statement lexer, INSERT/REPLACE parser, CREATE TABLE schema-reference parser, narrow UPDATE operation parser, SQL row/operation candidate factories, temporal event envelope factory and Git blob verifier committed; temporal ordering, state reconstruction and temporal persistence not implemented  
+**Status:** PARTIAL IMPLEMENTATION — statement lexer, INSERT/REPLACE parser, CREATE TABLE schema-reference parser, narrow UPDATE operation parser, SQL row/operation candidate factories, temporal event envelope factory and Git blob verifier committed; temporal ordering and evidence-gap/conflict analysis implemented as pure candidates; state reconstruction and temporal persistence not implemented  
 **Date:** 2026-12-20  
 **Target:** `creator-m1r/IThink` PHP 8.1+ / SQLite Memory Core  
 **Source:** selected immutable SQL snapshots from `creator-m1r/mir_web`  
@@ -457,3 +457,30 @@ The topological traversal uses a ready queue/layer frontier rather than rescanni
 ### Evidence binding requirement
 
 The resolver builds an evidence catalogue from the evidence references attached to the supplied event envelopes. Every precedence claim must cite one or more identifiers present in that catalogue. A claim cannot introduce a free-floating evidence identifier that is not attached to any input event. This binds ordering assertions to the provenance already carried by the event set. The fixture suite includes rejection of detached evidence references.
+
+
+## 26. Temporal evidence-gap and conflict analyzer
+
+Added `AGI_php/src/Integration/MirWeb/TemporalGapConflictAnalyzer.php` and `AGI_php/tests/mir_web_temporal_gap_conflict_analyzer.php`.
+
+### Explicit assertion contract
+
+The analyzer accepts reviewed property assertions. Each assertion must identify a unique assertion ID, an existing temporal event, an explicit entity reference, an explicit property reference, a non-empty value fingerprint, a positive valid-time interval `[valid_from, valid_to)`, `review_status=REVIEWED`, and one or more evidence IDs attached to that exact event. Evidence from a different event cannot be substituted. Entity references are treated as opaque identifiers; no label, alias, or value similarity matching is performed.
+
+A conflict is emitted only when two reviewed assertions refer to the exact same entity reference and property reference, have different value fingerprints, and their half-open valid-time intervals overlap. The result preserves both assertion IDs, event IDs, evidence-linked source context, conflicting fingerprints and exact overlap interval. It does not choose a winner, merge assertions, or infer which value is true.
+
+### Explicit coverage contract
+
+Coverage-gap analysis is bounded by caller-supplied windows identifying an entity, property and positive interval. Observed coverage intervals must reference an existing event and evidence attached to that event. Coverage is intersected with the requested window, merged for subtraction, and uncovered intervals are emitted as `EVIDENCE_COVERAGE_GAP`.
+
+A gap means only that supplied evidence does not cover that interval. It is explicitly marked `UNKNOWN_NOT_PROOF_OF_NO_EVENT`. It is not a claim that the entity was inactive, unchanged, absent, or that no operation occurred. The analyzer never creates a coverage window by guessing a start/end date.
+
+### Output restrictions and validation
+
+The analyzer returns `ithink-temporal-gap-conflict-analysis/1` with conflicts, gaps and counts. It records that entity identity resolution, event ordering and state reconstruction were not performed, and that inputs were not mutated. Timestamps must be offset-aware ISO-8601 values; invalid calendar dates and non-positive intervals are rejected. Intervals use UTC-normalized output and half-open semantics.
+
+The implementation is a pure analysis component. It does not persist to SQL, alter event envelopes, replay source SQL, or promote assertions to facts. Conflict comparison is pairwise over the supplied assertions; this initial implementation is O(A²) in the number of assertions. Coverage subtraction sorts supplied intervals per window and is intended for bounded evidence sets; a future indexed implementation must preserve identical semantics.
+
+Fixtures cover overlapping contradictory assertions, identical values, adjacent non-overlapping intervals, exact uncovered interval boundaries, unknown-gap interpretation, invalid intervals/dates, event-local evidence binding, unreviewed assertions and no identity inference.
+
+Validation: PHP lint and fixture execution are **NOT_RUN**. GitHub Actions were not used.
