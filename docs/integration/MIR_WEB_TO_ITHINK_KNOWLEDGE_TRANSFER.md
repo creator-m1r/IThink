@@ -349,7 +349,7 @@ The new pure component `TemporalHypothesisComparisonEngine.php` compares only ca
 
 Two hypotheses are comparable only when scope ID, entity, property, and exact half-open valid-time interval match. Other pairs are explicitly `NOT_COMPARABLE`. Comparison records preserve shared and side-specific evidence references, incompatible assertion pairs, explicit evidence classifications, and caller-policy evidence-class gaps. Classification is never inferred from evidence text. `TemporalEventEnvelopeFactory` now preserves explicit evidence classification metadata in its deterministic event identity.
 
-The engine does not determine truth, rank hypotheses, select a winner, vote, reconstruct state, or promote facts. Missing evidence is not evidence of absence. Comparison history and SQL persistence are not implemented. Local PHP lint/tests remain NOT_RUN; GitHub Actions are not used.
+The engine does not determine truth, rank hypotheses, select a winner, vote, reconstruct state, or promote facts. Missing evidence is not evidence of absence. At the time of the initial pure-engine commit, comparison history was not persisted. A separate append-only SQLite history repository has since been added; it is not automatically invoked or wired into the general Memory Core. Local PHP lint/tests remain NOT_RUN; GitHub Actions are not used.
 
 
 ## Temporal comparison history
