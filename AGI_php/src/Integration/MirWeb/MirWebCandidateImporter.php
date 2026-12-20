@@ -51,7 +51,7 @@ final class MirWebCandidateImporter
                 'title' => (string) $source['title'],
                 'locator' => (string) $source['finalUrl'],
                 'publisher' => (string) ($source['author'] ?? ''),
-                'content_hash' => hash('sha256', (string) $source['url'] . "\0" . (string) $source['finalUrl']),
+                'content_hash' => null,
                 'metadata' => [
                     'origin_repository' => 'creator-m1r/mir_web',
                     'source_url' => $source['url'],
