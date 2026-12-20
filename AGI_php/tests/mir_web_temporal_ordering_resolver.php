@@ -67,6 +67,20 @@ $cycleWithTail = $resolver->resolve([$a, $b, $c, $tail], [
 temporalOrderCheck($cycleWithTail['cycle_event_ids'] === ['event-a', 'event-b', 'event-c'], 'Downstream blocked events must not be mislabeled as cycle members.');
 temporalOrderCheck($cycleWithTail['blocked_event_ids'] === ['event-a', 'event-b', 'event-c', 'event-tail'], 'Downstream blocked events must remain visible.');
 
+$longEvents = [];
+$longClaims = [];
+for ($index = 0; $index < 256; $index++) {
+    $id = sprintf('event-long-%03d', $index);
+    $longEvents[] = temporalOrderEvent($id);
+    if ($index > 0) {
+        $previous = sprintf('event-long-%03d', $index - 1);
+        $longClaims[] = temporalOrderClaim(sprintf('claim-long-%03d', $index), $previous, $id);
+    }
+}
+$longChain = $resolver->resolve($longEvents, $longClaims);
+temporalOrderCheck($longChain['resolution_status'] === 'ORDER_TOTAL', 'A long explicit chain must resolve without relying on recursive graph traversal.');
+temporalOrderCheck(count($longChain['topological_layers']) === 256, 'Every event in a long chain must occupy its own layer.');
+
 $failed = false;
 try {
     $unreviewed = temporalOrderClaim('claim-unreviewed', 'event-a', 'event-b');
