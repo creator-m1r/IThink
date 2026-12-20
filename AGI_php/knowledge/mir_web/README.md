@@ -127,3 +127,13 @@ GitHub Actions must not be used.
 These are adapted PHP components; tests are authored but not executed locally.
 
 - `src/Integration/MirWeb/KnowledgeGraphRingTraversal.php`: bounded deterministic bidirectional ring traversal, directional `out()`, nearest-path and analogy candidate lookup. Test: `php AGI_php/tests/mir_web_graph_ring_traversal.php`.
+
+
+## Temporal event candidate layer
+
+- `src/Integration/MirWeb/TemporalEventEnvelopeFactory.php` creates immutable, provenance-bound temporal event candidates from already parsed non-executable operation candidates.
+- `tests/mir_web_temporal_event_envelope_factory.php` contains deterministic fixtures for temporal axis separation, unknown-time preservation, evidence requirements, identity changes and prohibited replay.
+- The four time axes are separate: explicit source order, source-control commit time, domain valid time and observation/recording time. No axis is inferred from another.
+- Event ordering remains `NOT_DERIVED`; before/after states remain unknown; transition reconstruction, replay and automatic fact promotion are prohibited.
+- Temporal candidates are in-memory envelopes only. No temporal SQL schema, persistence, ordering resolver or state reconstruction has been implemented.
+- PHP lint and fixture execution are `NOT_RUN`; GitHub Actions were not used.
