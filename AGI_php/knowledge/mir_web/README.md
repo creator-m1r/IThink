@@ -153,3 +153,15 @@ These are adapted PHP components; tests are authored but not executed locally.
 - A 256-event chain fixture guards long-sequence handling; it is not a benchmark or a declared capacity guarantee.
 
 - Precedence claims must cite evidence IDs attached to at least one supplied event envelope; detached evidence references are rejected.
+
+
+## Temporal evidence-gap and conflict analysis
+
+- `src/Integration/MirWeb/TemporalGapConflictAnalyzer.php` detects overlapping contradictory reviewed property assertions and uncovered portions of explicitly requested evidence-coverage windows.
+- `tests/mir_web_temporal_gap_conflict_analyzer.php` covers conflicts, same-value assertions, half-open adjacent intervals, exact gaps, evidence binding, invalid intervals/calendar dates and review gates.
+- Conflict detection requires exact same entity/property references, different value fingerprints and overlapping valid-time intervals. No winner is selected.
+- Coverage windows are explicit inputs. Uncovered intervals are marked `UNKNOWN_NOT_PROOF_OF_NO_EVENT`; absence of evidence is not interpreted as absence of an event.
+- Evidence IDs must be attached to the exact event referenced by the assertion or coverage interval.
+- Entity identity resolution, event ordering, state reconstruction, SQL persistence and replay remain outside this component.
+- Conflict comparison is currently pairwise O(A²); no production scale claim is made.
+- PHP lint and fixture execution remain `NOT_RUN`; GitHub Actions were not used.
