@@ -59,8 +59,24 @@ final class EntityEssenceClassifier
             if (!is_string($operator) || !in_array($operator, self::OPERATORS, true)) {
                 throw new InvalidArgumentException('Unsupported trait operator at index ' . $index . '.');
             }
+            $expected = $trait['expected'] ?? null;
+            if ($operator === 'exists' && $expected !== null && !is_bool($expected)) {
+                throw new InvalidArgumentException('exists expected value must be boolean.');
+            }
+            if ($operator === 'in' && !is_array($expected)) {
+                throw new InvalidArgumentException('in expected value must be a list.');
+            }
+            if (in_array($operator, ['min', 'max'], true) && !is_numeric($expected)) {
+                throw new InvalidArgumentException($operator . ' expected value must be numeric.');
+            }
+            if ($operator === 'range' && (!is_array($expected)
+                || !is_numeric($expected['min'] ?? null)
+                || !is_numeric($expected['max'] ?? null)
+                || (float) $expected['min'] > (float) $expected['max'])) {
+                throw new InvalidArgumentException('range expected value must contain ordered numeric min/max bounds.');
+            }
 
-            $result = $this->evaluate($property, $operator, $trait['expected'] ?? null, $observations);
+            $result = $this->evaluate($property, $operator, $expected, $observations);
             $result['kind'] = $kind;
             $result['trait_index'] = $index;
 
@@ -74,6 +90,10 @@ final class EntityEssenceClassifier
             } else {
                 $typical[] = $result;
             }
+        }
+
+        if ($essential === []) {
+            throw new InvalidArgumentException('At least one essential trait is required for identity classification.');
         }
 
         $status = $hasMismatch ? 'REJECT' : ($hasUnknown ? 'INDETERMINATE' : 'MATCH');
