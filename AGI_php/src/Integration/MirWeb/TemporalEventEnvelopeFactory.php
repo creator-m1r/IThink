@@ -36,7 +36,7 @@ final class TemporalEventEnvelopeFactory
         if (preg_match('/^[0-9a-f]{64}$/iD', (string) $operationCandidate['fingerprint']) !== 1) {
             throw new InvalidArgumentException('TEMPORAL_SOURCE_FINGERPRINT_INVALID.');
         }
-        if (!in_array($reviewStatus, ['UNREVIEWED', 'REVIEW_REQUIRED', 'REVIEWED'], true)) {
+        if (!in_array($reviewStatus, ['UNREVIEWED', 'REVIEW_REQUIRED'], true)) {
             throw new InvalidArgumentException('TEMPORAL_REVIEW_STATUS_INVALID.');
         }
 
@@ -61,11 +61,15 @@ final class TemporalEventEnvelopeFactory
                 throw new InvalidArgumentException('TEMPORAL_EVIDENCE_REFERENCE_DUPLICATE: ' . $id);
             }
             $seenEvidence[$id] = true;
+            $contentHash = $item['content_sha256'] ?? null;
+            if ($contentHash !== null && (!is_string($contentHash) || preg_match('/^[0-9a-f]{64}$/iD', $contentHash) !== 1)) {
+                throw new InvalidArgumentException('TEMPORAL_EVIDENCE_CONTENT_HASH_INVALID: ' . $id);
+            }
             $normalizedEvidence[] = [
                 'evidence_id' => $id,
                 'role' => (string) ($item['role'] ?? 'SUPPORTING'),
                 'locator' => $item['locator'] ?? null,
-                'content_sha256' => $item['content_sha256'] ?? null,
+                'content_sha256' => $contentHash === null ? null : strtolower($contentHash),
             ];
         }
 
