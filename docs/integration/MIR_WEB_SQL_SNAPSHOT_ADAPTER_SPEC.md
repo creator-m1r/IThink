@@ -549,3 +549,25 @@ The current candidate grouping is deterministic. Its worst-case assertion-to-sco
 Fixtures cover contradictory alternatives, same-value evidence aggregation, partial coverage, unknown scopes, event-local evidence binding, cyclic ordering rejection, exact event-set binding, input immutability and explicit overflow rejection.
 
 Validation: PHP lint and fixture execution are **NOT_RUN**. GitHub Actions were not used.
+
+
+## 28. Сравнение гипотез временного состояния
+
+Добавлены `AGI_php/src/Integration/MirWeb/TemporalHypothesisComparisonEngine.php` и `AGI_php/tests/mir_web_temporal_hypothesis_comparison_engine.php`.
+
+Компонент принимает результат генератора `ithink-temporal-state-hypotheses/1`, исходные проверенные утверждения, временные конверты событий и явный список пар hypothesis ID. Автоматическое сравнение всех пар не выполняется: вызывающая сторона задаёт пары, а лимит `maxComparisons` (по умолчанию 512, максимум 10 000) ограничивает объём. Превышение лимита приводит к явной ошибке без молчаливого усечения.
+
+До сравнения каждая гипотеза повторно связывается с исходными assertion ID. Проверяются точные entity/property refs, fingerprint значения, полное покрытие временного интервала, принадлежность evidence ID указанному событию и согласованность списков evidence/event IDs в гипотезе. Гипотеза с подменённым, отсутствующим или несовместимым исходным утверждением отклоняется. Все временные интервалы — offset-aware ISO-8601, точность до секунды, семантика `[FROM, TO)`.
+
+Пара сопоставима только при точном совпадении scope ID, entity ref, property ref и обеих границ valid-time. Иначе результат `NOT_COMPARABLE`; различие scope не интерпретируется как конфликт. Для сопоставимых пар фиксируются:
+- одинаковый или различающийся fingerprint значения;
+- общие evidence IDs и уникальные ссылки каждой стороны;
+- пары исходных assertions с несовпадающими значениями (`ASSERTION_VALUE_DISAGREEMENT`);
+- явная классификация свидетельств `DIRECT`, `INDIRECT`, `ASSUMPTION` либо `EVIDENCE_CLASSIFICATION_UNKNOWN`;
+- отсутствующие классы доказательств относительно явно заданного вызывающей стороной списка требований.
+
+Классификация доказательства не выводится из текста, имени файла, роли, fingerprint, события или типа источника. Она принимается только из явного поля `evidence_classification`/`evidence_kind` в evidence reference. `TemporalEventEnvelopeFactory` сохраняет это поле и включает его в детерминированную идентичность конверта. Если один evidence ID встречается в нескольких событиях, его классификация обязана совпадать; противоречивые метаданные отклоняются.
+
+Отсутствие требуемого класса означает только недостаточность предоставленного набора по заданной политике. Отсутствие свидетельства не доказывает отсутствие события или факта. Компонент не определяет истинность, не ранжирует гипотезы, не выбирает победителя, не голосует большинством, не реконструирует состояние и не повышает данные до фактов. Входные гипотезы и assertions не мутируются. Идентификатор сравнения детерминирован SHA-256 от канонического результата; порядок сторон нормализуется по ID гипотез.
+
+История сравнений пока не сохраняется: `history_persistence=NOT_IMPLEMENTED`. Слой SQL/Memory Core и интерфейс ручной оценки — отдельные будущие этапы. PHP lint и тесты не запускались; GitHub Actions не использовались.
