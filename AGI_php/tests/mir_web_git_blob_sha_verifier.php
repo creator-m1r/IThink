@@ -7,7 +7,7 @@ require_once dirname(__DIR__) . '/src/Integration/MirWeb/GitBlobShaVerifier.php'
 
 $verifier = new GitBlobShaVerifier();
 $content = "hello world\n";
-$expected = '3b18e512dba79e4c8d4e1f3a5e1b5b5e3b8f5e1d';
+$expected = '3b18e512dba79e4c8300dd08aeb37f8e728b8dad';
 $actual = $verifier->calculate($content);
 
 if ($actual !== $expected) {
