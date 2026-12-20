@@ -192,3 +192,12 @@ These are adapted PHP components; tests are authored but not executed locally.
 PHP lint и тесты — NOT_RUN; GitHub Actions не использовались.
 
 Дополнительные пределы: 10 000 событий, 10 000 assertions, 10 000 гипотез, 50 000 evidence references, 10 000 сравнений и не более 100 000 пар несовместимых assertions на одну пару гипотез. Лимиты настраиваются вниз; превышение завершается явной ошибкой без частичного результата.
+
+
+## Temporal comparison history persistence
+
+Added an explicit SQLite schema migration, `TemporalHypothesisComparisonSqliteRepository.php`, and repository fixtures. The storage separates immutable comparison JSON, exact LEFT/RIGHT hypothesis snapshots, and append-only human evaluation events. The comparison engine now embeds SHA-256 fingerprints of the exact source hypothesis snapshots; the repository verifies these before persistence and verifies comparison, snapshot, and evaluation hashes again on read.
+
+SQLite triggers reject UPDATE/DELETE on all history tables. Identical retries are idempotent; reusing an ID with changed content is rejected. Comparison plus both snapshots are written atomically, including when called inside an outer transaction (SAVEPOINT). Human decisions `SUPPORTS` and `CHALLENGES` must identify which compared hypothesis they address. The repository does not infer a reviewer decision.
+
+The migration is explicit and is not run automatically. Full Memory Core wiring, reviewer authentication/authorization, UI and external backup are not implemented. PHP lint and fixture execution remain NOT_RUN; GitHub Actions are not used.
