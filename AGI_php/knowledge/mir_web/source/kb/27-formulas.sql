@@ -1,8 +1,4 @@
--- SOURCE SNAPSHOT from creator-m1r/mir_web:Rita/kb/27-formulas.sql
--- Source blob: eac69f6651d5f4977687ef972e66d4fe50b29eac
--- Formula knowledge source data. Requires Rita's rita_formula table and is NOT
--- an executable IThink migration. Import through typed formula records after review.
-
+-- Геометрия: входные размеры в метрах.
 REPLACE INTO rita_formula (id, kind, name_ru, expr, vars, units) VALUES
 ('area_rect', 'math', 'Площадь прямоугольника', 'a*b', 'a,b', 'м,м'),
 ('area_square', 'math', 'Площадь квадрата', 'a^2', 'a', 'м'),
@@ -21,6 +17,7 @@ REPLACE INTO rita_formula (id, kind, name_ru, expr, vars, units) VALUES
 ('surface_box', 'math', 'Площадь поверхности параллелепипеда', '2*(a*b+a*c+b*c)', 'a,b,c', 'м,м,м'),
 ('surface_cylinder', 'math', 'Площадь полной поверхности цилиндра', '2*pi*r*(r+h)', 'r,h', 'м,м');
 
+-- Алгебра: квадратное уравнение при a != 0 и неотрицательном дискриминанте.
 REPLACE INTO rita_formula (id, kind, name_ru, expr, vars, units) VALUES
 ('pythagorean', 'math', 'Гипотенуза по теореме Пифагора', 'sqrt(a^2+b^2)', 'a,b', 'м,м'),
 ('quadratic', 'math', 'Корень квадратного уравнения с плюсом', '(-b+sqrt(b^2-4*a*c))/(2*a)', 'a,b,c', ''),
@@ -29,11 +26,14 @@ REPLACE INTO rita_formula (id, kind, name_ru, expr, vars, units) VALUES
 ('geom_mean', 'math', 'Среднее геометрическое двух чисел', 'sqrt(a*b)', 'a,b', ''),
 ('percent', 'math', 'Процент от числа', 'a*b/100', 'a,b', '');
 
+-- Равномерное движение: метры и секунды.
 REPLACE INTO rita_formula (id, kind, name_ru, expr, vars, units) VALUES
 ('distance', 'math', 'Путь при равномерном движении', 'v*t', 'v,t', 'м/с,с'),
 ('speed_math', 'math', 'Скорость при равномерном движении', 's/t', 's,t', 'м,с'),
 ('travel_time', 'math', 'Время при равномерном движении', 's/v', 's,v', 'м,м/с');
 
+-- Ускорение g, гравитационная постоянная G и газовая постоянная R задаются в СИ.
+-- Их рекомендуемые значения: g=9.81, G=6.674e-11, R=8.314.
 REPLACE INTO rita_formula (id, kind, name_ru, expr, vars, units) VALUES
 ('ohms_law', 'physics', 'Закон Ома', 'U=I*R', 'U,I,R', 'В,А,Ом'),
 ('power_el', 'physics', 'Электрическая мощность', 'P=U*I', 'P,U,I', 'Вт,В,А'),
