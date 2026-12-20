@@ -4,7 +4,7 @@
   "source_repository": "creator-m1r/mir_web",
   "source_branch": "main",
   "captured_at": "2026-12-20",
-  "transfer_policy": "Byte-exact Git content snapshots. The target Git blob SHA was verified equal to the source Git blob SHA for all 12 SQL files and the layer contract. Files are preserved as reference artifacts; never execute Rita SQL in IThink Memory Core. Knowledge claims remain unverified until separately reviewed.",
+  "transfer_policy": "Byte-exact Git content snapshots. The target Git blob SHA was verified equal to the source Git blob SHA for all 28 transferred SQL files and the layer contract. SOURCE_INVENTORY.json records the complete non-truncated Rita/kb Git tree inventory (3,741 files and 134 directories). Files are preserved as reference artifacts; never execute Rita SQL in IThink Memory Core. Knowledge claims remain unverified until separately reviewed.",
   "sql_sources": [
     {
       "source_path": "Rita/kb/00-schema.sql",
@@ -253,5 +253,12 @@
     "Rita/kb/99-ling-p-stress-dict.sql: large linguistic dictionary; provenance and license review required",
     "Other inventoried Rita/kb SQL seed and algorithm-data files (including 99-*): not yet curated or transferred; inventory must be grouped by dependencies before selection",
     "Remaining Rita/kb/world subdirectory files: inventory and dependency review pending"
-  ]
+  ],
+  "source_inventory": {
+    "path": "AGI_php/knowledge/mir_web/SOURCE_INVENTORY.json",
+    "tree_truncated": false,
+    "entry_count": 3875,
+    "file_count": 3741,
+    "directory_count": 134
+  }
 }
