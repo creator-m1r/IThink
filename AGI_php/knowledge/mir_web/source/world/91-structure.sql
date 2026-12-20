@@ -1,6 +1,8 @@
--- SOURCE TRANSCRIPTION from creator-m1r/mir_web:Rita/kb/world/91-structure.sql
--- Source blob: f5cdab2f2500f2645492447ee90d8b3538d59664
--- Source-grounded structural world graph data. Requires Rita's 80-brain-schema and is reference-only.
+-- Рита: стыки строения — от изделия до неделимого (Rita/docs/20-PHP-BRAIN.md, раздел 6.11). Изделие → детали →
+-- материал → вещество → химические элементы → атомы → ядро и электроны → протоны и нейтроны → кварки. Пишет
+-- руководитель при слиянии ветвей: связи соединяют понятия техники, химии, биологии и физики в одно дерево строения.
+-- Источники: Большая российская энциклопедия, статьи «Сталь», «Древесина», «Атом», «Атомное ядро», «Кварки»;
+-- Particle Data Group, Review of Particle Physics — электрон и кварки элементарны по современным представлениям.
 
 DELETE FROM rita_concept WHERE source = 'world:structure';
 DELETE FROM rita_relation WHERE source = 'world:structure';
