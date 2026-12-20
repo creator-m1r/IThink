@@ -484,3 +484,8 @@ The implementation is a pure analysis component. It does not persist to SQL, alt
 Fixtures cover overlapping contradictory assertions, identical values, adjacent non-overlapping intervals, exact uncovered interval boundaries, unknown-gap interpretation, invalid intervals/dates, event-local evidence binding, unreviewed assertions and no identity inference.
 
 Validation: PHP lint and fixture execution are **NOT_RUN**. GitHub Actions were not used.
+
+
+### Temporal interval precision
+
+The gap/conflict analyzer currently accepts offset-aware ISO-8601 timestamps at whole-second precision only. Fractional seconds are rejected rather than silently truncated by Unix-second interval arithmetic. Subsecond support requires a separately specified precision-safe comparison and output contract.
