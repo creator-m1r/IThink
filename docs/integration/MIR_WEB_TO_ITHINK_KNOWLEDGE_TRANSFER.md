@@ -350,3 +350,10 @@ The new pure component `TemporalHypothesisComparisonEngine.php` compares only ca
 Two hypotheses are comparable only when scope ID, entity, property, and exact half-open valid-time interval match. Other pairs are explicitly `NOT_COMPARABLE`. Comparison records preserve shared and side-specific evidence references, incompatible assertion pairs, explicit evidence classifications, and caller-policy evidence-class gaps. Classification is never inferred from evidence text. `TemporalEventEnvelopeFactory` now preserves explicit evidence classification metadata in its deterministic event identity.
 
 The engine does not determine truth, rank hypotheses, select a winner, vote, reconstruct state, or promote facts. Missing evidence is not evidence of absence. Comparison history and SQL persistence are not implemented. Local PHP lint/tests remain NOT_RUN; GitHub Actions are not used.
+
+
+## Temporal comparison history
+
+An explicit SQLite migration and append-only repository now persist comparison records, exact source hypothesis snapshots, and separate human evaluation events. Source hypothesis snapshots are bound to each comparison by SHA-256 fingerprints included by the comparison engine and verified by the repository. Content hashes are rechecked on reads.
+
+Identical retries are idempotent; changed content under an existing ID is rejected. SQL triggers prohibit UPDATE/DELETE. Human `SUPPORTS` and `CHALLENGES` decisions must name the hypothesis they address. The migration is not auto-applied. The repository is a separate integration component, not yet wired into the general Memory Core or reviewer authorization/UI. PHP lint and tests remain NOT_RUN; GitHub Actions are not used.
