@@ -1,6 +1,6 @@
 # MIR Web SQL snapshot adapter — normative specification
 
-**Status:** PARTIAL IMPLEMENTATION — statement lexer, INSERT/REPLACE parser, CREATE TABLE schema-reference parser, narrow UPDATE operation parser, SQL row/operation candidate factories, temporal event envelope factory and Git blob verifier committed; temporal ordering, evidence-gap/conflict analysis, bounded state-hypothesis generation and provenance-bound temporal hypothesis comparison implemented as pure candidates; full state reconstruction and temporal persistence not implemented  
+**Status:** PARTIAL IMPLEMENTATION — statement lexer, INSERT/REPLACE parser, CREATE TABLE schema-reference parser, narrow UPDATE operation parser, SQL row/operation candidate factories, temporal event envelope factory and Git blob verifier committed; temporal ordering, evidence-gap/conflict analysis, bounded state-hypothesis generation and provenance-bound temporal hypothesis comparison implemented as pure candidates; full state reconstruction, automatic comparison-history writes, general Memory Core wiring and event/state persistence not implemented; a separate explicit SQLite comparison-history repository is specified and implemented  
 **Date:** 2026-12-20  
 **Target:** `creator-m1r/IThink` PHP 8.1+ / SQLite Memory Core  
 **Source:** selected immutable SQL snapshots from `creator-m1r/mir_web`  
