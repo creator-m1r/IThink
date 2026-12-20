@@ -68,4 +68,27 @@ try {
 }
 createTableCheck($badFailed, 'Unterminated schema definition must be rejected.');
 
+
+// Parse the checked-in source schema as a corpus fixture when present.
+// This is still parser-only: the SQL text is never sent to PDO or a database.
+$sourceSchemaPath = dirname(__DIR__) . '/knowledge/mir_web/source/kb/20-knowledge-schema.sql';
+if (is_file($sourceSchemaPath)) {
+    $sourceSql = file_get_contents($sourceSchemaPath);
+    if ($sourceSql === false) {
+        throw new RuntimeException('Unable to read checked-in MIR Web schema fixture.');
+    }
+    $sourceStatements = (new SqlStatementLexer())->split($sourceSql);
+    $sourceSchemas = [];
+    foreach ($sourceStatements as $sourceStatement) {
+        if (preg_match('/^\s*CREATE\s+TABLE\b/i', $sourceStatement['text']) !== 1) {
+            continue;
+        }
+        $sourceSchema = (new SqlCreateTableParser())->parse($sourceStatement);
+        $sourceSchemas[] = $sourceSchema;
+    }
+    createTableCheck(count($sourceSchemas) > 0, 'Checked-in source schema must contain CREATE TABLE statements.');
+    $sourceTableNames = array_column($sourceSchemas, 'source_table');
+    createTableCheck(count(array_unique($sourceTableNames)) === count($sourceTableNames), 'Source schema fixture must not repeat table names unexpectedly.');
+}
+
 echo "PASS: MIR Web CREATE TABLE schema reference parser fixtures.\n";
