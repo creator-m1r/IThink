@@ -1,0 +1,22 @@
+{
+ "about": "Source snapshot from creator-m1r/mir_web:Rita/contracts/layers.json. Layer dependency contract for Rita brain; retained as source metadata, not imposed as IThink runtime topology.",
+ "layers": [
+  {"id":"infra","dirs":["infra"],"about":"SQL storage, traces, synchronization, contracts, mirror, model providers"},
+  {"id":"knowledge","dirs":["knowledge"],"about":"semantic memory: world graph, lexicon, data-driven rules, weights, algorithm registry"},
+  {"id":"perception","dirs":["perception"],"about":"perception: signs and images to units"},
+  {"id":"language","dirs":["language"],"about":"language understanding and speech"},
+  {"id":"reasoning","dirs":["reasoning"],"about":"inference, planning, goals, causes, systems"},
+  {"id":"decision","dirs":["decision"],"about":"decision and evaluation"},
+  {"id":"imagination","dirs":["imagination"],"about":"image, scene and dynamics"},
+  {"id":"learning","dirs":["learning"],"about":"conversation, books, self-learning, teacher and student"},
+  {"id":"neural","dirs":["neural"],"about":"advisory hypotheses only; no direct writes to permanent world knowledge"},
+  {"id":"competences","dirs":["competences"],"about":"skills and subject domains"},
+  {"id":"ports","dirs":["ports"],"about":"module interfaces governed by contracts"},
+  {"id":"core","dirs":["core"],"about":"cognitive cycle, consciousness, heartbeat, competence registry"},
+  {"id":"api","dirs":["api"],"about":"HTTP routes, server and task entrypoints"}
+ ],
+ "source_repository":"creator-m1r/mir_web",
+ "source_path":"Rita/contracts/layers.json",
+ "source_blob_sha":"cc236216afe8c0e493f6da2b5a592b6586e59208",
+ "transfer_status":"REFERENCE_ONLY"
+}
