@@ -59,7 +59,7 @@ final class TemporalStateHypothesisEngine
                 $eventEvidence[$id][$item['evidence_id']] = true;
             }
         }
-        $this->validateOrderingResolution($orderingResolution, count($eventEvidence));
+        $this->validateOrderingResolution($orderingResolution, array_keys($eventEvidence));
 
         $normalized = [];
         $assertionIds = [];
@@ -182,6 +182,9 @@ final class TemporalStateHypothesisEngine
                     'value_fingerprint' => $valueFingerprint,
                     'assertion_ids' => $assertionRefs,
                 ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR));
+                if (count($hypotheses) >= $maxHypotheses) {
+                    throw new InvalidArgumentException('TEMPORAL_HYPOTHESIS_LIMIT_EXCEEDED: no hypotheses were truncated.');
+                }
                 $hypotheses[] = [
                     'hypothesis_id' => 'ithink-state-hypothesis-' . substr($hypothesisId, 0, 40),
                     'scope_id' => $scopeId,
@@ -226,17 +229,28 @@ final class TemporalStateHypothesisEngine
         ];
     }
 
-    private function validateOrderingResolution(array $resolution, int $eventCount): void
+    private function validateOrderingResolution(array $resolution, array $eventIds): void
     {
         if (($resolution['format'] ?? null) !== 'ithink-temporal-order-resolution/1'
-            || !isset($resolution['resolution_status'], $resolution['event_count'])
+            || !isset($resolution['resolution_status'], $resolution['event_count'], $resolution['event_relations'])
             || !is_string($resolution['resolution_status'])
             || !is_int($resolution['event_count'])
-            || $resolution['event_count'] !== $eventCount) {
+            || $resolution['event_count'] !== count($eventIds)
+            || !is_array($resolution['event_relations'])) {
             throw new InvalidArgumentException('TEMPORAL_HYPOTHESIS_ORDER_RESOLUTION_INVALID.');
         }
         if (!in_array($resolution['resolution_status'], ['ORDER_TOTAL', 'ORDER_PARTIAL_AMBIGUOUS'], true)) {
             throw new InvalidArgumentException('TEMPORAL_HYPOTHESIS_ORDER_RESOLUTION_NOT_USABLE.');
+        }
+        $expected = array_fill_keys($eventIds, true);
+        $actual = array_fill_keys(array_keys($resolution['event_relations']), true);
+        if ($expected !== $actual) {
+            throw new InvalidArgumentException('TEMPORAL_HYPOTHESIS_ORDER_EVENT_SET_MISMATCH.');
+        }
+        foreach ($resolution['event_relations'] as $eventId => $relation) {
+            if (!is_array($relation) || ($relation['event_id'] ?? null) !== $eventId) {
+                throw new InvalidArgumentException('TEMPORAL_HYPOTHESIS_ORDER_RELATION_INVALID.');
+            }
         }
     }
 
