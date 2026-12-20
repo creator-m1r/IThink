@@ -43,6 +43,7 @@ CREATE TABLE IF NOT EXISTS temporal_hypothesis_comparison_evaluation (
             'WITHDRAWN'
         )
     ),
+    subject_hypothesis_id TEXT,
     rationale TEXT NOT NULL CHECK (length(trim(rationale)) > 0),
     evidence_refs_json TEXT NOT NULL,
     evaluation_sha256 TEXT NOT NULL CHECK (length(evaluation_sha256) = 64),
