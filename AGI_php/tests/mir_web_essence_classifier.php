@@ -38,8 +38,8 @@ $unknown = $classifier->classify($definition, [
 verify($unknown['status'] === 'INDETERMINATE', 'Missing essential observations must remain unknown.');
 
 $reject = $classifier->classify($definition, [
-    'work_surface' => ['status' => 'OBSERVED', 'value' => false],
-    'orientation' => ['status' => 'OBSERVED', 'value' => 'horizontal'],
+    'work_surface' => ['status' => 'OBSERVED', 'value' => true],
+    'orientation' => ['status' => 'OBSERVED', 'value' => 'vertical'],
 ]);
 verify($reject['status'] === 'REJECT', 'Contradicted essential trait must reject this candidate.');
 
@@ -49,5 +49,30 @@ $rangeDefinition = [
 ];
 $range = $classifier->classify($rangeDefinition, ['height_mm' => ['status' => 'OBSERVED', 'value' => 750]]);
 verify($range['status'] === 'MATCH', 'Inclusive numeric range must match.');
+
+$absent = $classifier->classify([
+    'concept_id' => 'object:missing_optional_feature',
+    'traits' => [['kind' => 'essential', 'property' => 'handle', 'operator' => 'exists', 'expected' => false]],
+], ['handle' => ['status' => 'ABSENT']]);
+verify($absent['status'] === 'MATCH', 'Explicitly absent feature must satisfy an essential absence constraint.');
+
+$emptyRejected = false;
+try {
+    $classifier->classify(['concept_id' => 'empty', 'traits' => []], []);
+} catch (InvalidArgumentException) {
+    $emptyRejected = true;
+}
+verify($emptyRejected, 'A definition without essential traits must not match everything.');
+
+$invalidRangeRejected = false;
+try {
+    $classifier->classify([
+        'concept_id' => 'invalid-range',
+        'traits' => [['kind' => 'essential', 'property' => 'x', 'operator' => 'range', 'expected' => ['min' => 10, 'max' => 1]]],
+    ], ['x' => ['status' => 'OBSERVED', 'value' => 5]]);
+} catch (InvalidArgumentException) {
+    $invalidRangeRejected = true;
+}
+verify($invalidRangeRejected, 'Invalid numeric range must be rejected as malformed definition.');
 
 echo "PASS: MIR Web essence classification semantics.\n";
