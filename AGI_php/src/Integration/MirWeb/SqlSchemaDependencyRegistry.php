@@ -184,9 +184,10 @@ final class SqlSchemaDependencyRegistry
         $resolved = $schemaMatches[0];
         $schemaColumns = $resolved['schema']['ordered_column_names'];
         $insertColumns = $statement['source_columns'];
+        $normalizedSchemaColumns = array_map('strtolower', $schemaColumns);
         $unknownColumns = array_values(array_filter(
             $insertColumns,
-            static fn(string $column): bool => !in_array($column, $schemaColumns, true)
+            static fn(string $column): bool => !in_array(strtolower($column), $normalizedSchemaColumns, true)
         ));
 
         return [
