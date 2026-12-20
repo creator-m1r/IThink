@@ -137,3 +137,14 @@ These are adapted PHP components; tests are authored but not executed locally.
 - Event ordering remains `NOT_DERIVED`; before/after states remain unknown; transition reconstruction, replay and automatic fact promotion are prohibited.
 - Temporal candidates are in-memory envelopes only. No temporal SQL schema, persistence, ordering resolver or state reconstruction has been implemented.
 - PHP lint and fixture execution are `NOT_RUN`; GitHub Actions were not used.
+
+
+## Temporal partial-order resolver
+
+- `src/Integration/MirWeb/TemporalOrderingResolver.php` resolves a directed partial order from explicit, reviewed precedence claims only.
+- `tests/mir_web_temporal_ordering_resolver.php` covers total order, incomparable events, cycles, downstream blocked nodes, unreviewed claims, missing evidence, unknown event references and input immutability.
+- Every claim requires a unique ID, known event endpoints, a basis, `REVIEWED` status and at least one evidence reference.
+- Results: `ORDER_TOTAL`, `ORDER_PARTIAL_AMBIGUOUS`, or `ORDER_CONFLICT_CYCLE`. Cycle members are distinguished from downstream nodes blocked by the cycle.
+- Commit timestamps, valid times, source ordinals, array positions and event IDs never create implicit edges.
+- The resolver is pure and returns a separate result; it does not mutate envelopes, persist order, reconstruct state, replay operations or promote facts.
+- PHP lint and fixture execution remain `NOT_RUN`; GitHub Actions were not used.
