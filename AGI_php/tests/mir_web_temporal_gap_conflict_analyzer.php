@@ -110,6 +110,15 @@ temporalGapCheck($failed, 'Assertions must cite evidence attached to input event
 
 $failed = false;
 try {
+    $bad = temporalAssertion('assertion-fractional-time', 'event-a', 'value:x', '2026-01-01T00:00:00.500Z', '2026-01-02T00:00:00Z');
+    $analyzer->analyze($events, [$bad], [], []);
+} catch (InvalidArgumentException $error) {
+    $failed = str_contains($error->getMessage(), 'SECOND_PRECISION');
+}
+temporalGapCheck($failed, 'Fractional-second values must be rejected until subsecond interval arithmetic is implemented.');
+
+$failed = false;
+try {
     $bad = temporalAssertion('assertion-cross-event-evidence', 'event-a', 'value:x', '2026-01-01T00:00:00Z', '2026-01-02T00:00:00Z');
     $bad['evidence_ids'] = ['evidence:event-b'];
     $analyzer->analyze($events, [$bad], [], []);
