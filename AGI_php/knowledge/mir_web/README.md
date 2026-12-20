@@ -148,3 +148,6 @@ These are adapted PHP components; tests are authored but not executed locally.
 - Commit timestamps, valid times, source ordinals, array positions and event IDs never create implicit edges.
 - The resolver is pure and returns a separate result; it does not mutate envelopes, persist order, reconstruct state, replay operations or promote facts.
 - PHP lint and fixture execution remain `NOT_RUN`; GitHub Actions were not used.
+
+- Graph processing uses a frontier-based Kahn traversal and iterative cycle detection (no recursive DFS call stack); intended graph traversal complexity is O(V + E), excluding deterministic sorting.
+- A 256-event chain fixture guards long-sequence handling; it is not a benchmark or a declared capacity guarantee.
