@@ -349,6 +349,7 @@ final class EvidenceSnapshotIntegrationService
 
         $dossierInputs = [];
         $dossierInputKeys = [];
+        $inputIds = [];
         foreach ($inputs as $index => $input) {
             $path = '$dossier.inputs[' . $index . ']';
             if (!is_array($input) || !$this->hasAllowedKeys($input, [
@@ -361,6 +362,12 @@ final class EvidenceSnapshotIntegrationService
                 || !$this->validIdentifier($input['role'] ?? null)
                 || (array_key_exists('input_id', $input) && !$this->validIdentifier($input['input_id']))) {
                 return $this->rejected([['code' => 'EVIDENCE_BATCH_COLLECTION_INVALID', 'path' => $path]]);
+            }
+            if (isset($input['input_id'])) {
+                if (isset($inputIds[$input['input_id']])) {
+                    return $this->rejected([['code' => 'EVIDENCE_BATCH_COLLECTION_INVALID', 'path' => $path . '.input_id']]);
+                }
+                $inputIds[$input['input_id']] = true;
             }
             $refCanonical = $this->canonical($input['object_ref']);
             $key = hash('sha256', $refCanonical);
@@ -376,12 +383,14 @@ final class EvidenceSnapshotIntegrationService
         }
 
         $nodesByKey = [];
+        $nodeIds = [];
         foreach ($nodes as $index => $node) {
             if (!is_array($node)) {
                 return $this->rejected([['code' => 'EVIDENCE_BATCH_COLLECTION_INVALID', 'path' => '$dossier.nodes[' . $index . ']']]);
             }
             if (!array_key_exists('object_ref', $node)) continue;
-            if (!is_array($node['object_ref']) || !$this->validObjectRef($node['object_ref'])) {
+            if (($node['candidate_local'] ?? false) === true
+                || !is_array($node['object_ref']) || !$this->validObjectRef($node['object_ref'])) {
                 return $this->rejected([['code' => 'EVIDENCE_BATCH_COLLECTION_INVALID', 'path' => '$dossier.nodes[' . $index . '].object_ref']]);
             }
             $key = hash('sha256', $this->canonical($node['object_ref']));
@@ -443,9 +452,10 @@ final class EvidenceSnapshotIntegrationService
             if (($node['epistemic_type'] ?? null) !== $input['epistemic_type']) {
                 return $this->rejected([['code' => 'EVIDENCE_NODE_EPISTEMIC_TYPE_MISMATCH', 'path' => '$dossier.nodes[' . $nodeMatches[0]['index'] . '].epistemic_type']]);
             }
-            if (!$this->validIdentifier($node['node_id'] ?? null)) {
+            if (!$this->validIdentifier($node['node_id'] ?? null) || isset($nodeIds[$node['node_id']])) {
                 return $this->rejected([['code' => 'EVIDENCE_NODE_MAPPING_AMBIGUOUS', 'path' => '$dossier.nodes[' . $nodeMatches[0]['index'] . '].node_id']]);
             }
+            $nodeIds[$node['node_id']] = true;
             $usedRequiredIds[$requestId] = true;
             $bindings[] = [
                 'input_id' => $input['input_id'] ?? null,
