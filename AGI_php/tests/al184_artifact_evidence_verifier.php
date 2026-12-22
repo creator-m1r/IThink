@@ -174,6 +174,24 @@ $roleMismatchReport = $verifier->verify([[
 ]]);
 al184Check($roleMismatchReport['status'] === 'AL184_FAILED', 'source_artifact_ids require an explicit DERIVED_ role');
 
+$futureParentReport = $verifier->verify([
+    [
+        'event_id' => 'EV-184-18',
+        'sequence' => 1,
+        'event_type' => 'ANALYSIS_EXECUTED',
+        'artifact_refs' => [$derived],
+    ],
+    [
+        'event_id' => 'EV-184-19',
+        'sequence' => 2,
+        'event_type' => 'RAW_ARTIFACT_REGISTERED',
+        'payload' => ['capture_context' => $captureContext],
+        'artifact_refs' => [$rawRef],
+    ],
+]);
+al184Check($futureParentReport['status'] === 'AL184_FAILED', 'derived output cannot cite an artifact registered later in event history');
+al184Check($futureParentReport['lineage']['status'] === 'INVALID', 'non-chronological lineage is invalid');
+
 $numericId = $rawRef;
 $numericId['artifact_id'] = '0';
 $numericIdReport = $verifier->verify([['event_id' => 'EV-184-16', 'event_type' => 'RAW_ARTIFACT_REGISTERED', 'payload' => ['capture_context' => $captureContext], 'artifact_refs' => [$numericId]]]);
