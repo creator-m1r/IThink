@@ -627,4 +627,4 @@ AL-186: спецификация L1 и начальный PHP-срез (Environm
 ## Адаптивное управление и замкнутое поддержание целей
 
 - [AL-AR04-272-62 — Adaptive Control, Feedback Regulation and Closed-Loop Goal Maintenance](docs/architecture/00AR-04_AL-AR04-272-62_ADAPTIVE_CONTROL_FEEDBACK_REGULATION_AND_CLOSED_LOOP_GOAL_MAINTENANCE.md) — наблюдения и оценка состояния, диагностика отклонений, обратная связь, PID/anti-windup, MPC, устойчивость, безопасные ограничения, адаптация под управлением человека и изолированное моделирование.
-- [EXP-186 — проверка адаптивного управления]( docs/experiments/186_AL272_62_ADAPTIVE_CONTROL_AND_CLOSED_LOOP_VALIDATION_PLAN.md) — 320 сценариев, NOT_STARTED.
+- [EXP-186 — проверка адаптивного управления](docs/experiments/186_AL272_62_ADAPTIVE_CONTROL_AND_CLOSED_LOOP_VALIDATION_PLAN.md) — 320 сценариев, NOT_STARTED.
