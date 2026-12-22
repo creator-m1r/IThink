@@ -959,6 +959,6 @@ It requires a no-latent baseline and candidate models evaluated on the same targ
 
 The compiler does NOT calculate correlation/covariance, fit models, compute MDL/likelihood/posterior scores, rank models, infer causal structure, declare a latent entity, select/authorize experiments, mutate models or promote knowledge. Output status is `READY_FOR_GOVERNED_AL122_07_08_REVIEW`, `NOT_EXECUTED`, `NOT_COMPUTED`, `PROPOSAL_ONLY`.
 
-Focused harness: 74 assertions authored (39 direct checks + 35 rejection scenarios), NOT RUN. EXP-148: 40 scenarios, NOT_STARTED. PHP lint, full suite and CI NOT RUN.
+Focused harness: 77 assertions authored (39 direct checks + 38 rejection scenarios), NOT RUN. EXP-148: 40 scenarios, NOT_STARTED. PHP lint, full suite and CI NOT RUN.
 
 See [AL-272 architecture](../docs/architecture/AL-AR04-272/00AR-04_AL-AR04-272_LATENT_CANDIDATE_COMPARISON_PREFLIGHT.md) and [EXP-148](../docs/experiments/148_AL272_LATENT_CANDIDATE_COMPARISON_PREFLIGHT_VALIDATION_PLAN.md).
