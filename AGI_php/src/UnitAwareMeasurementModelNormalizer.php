@@ -231,7 +231,9 @@ final class UnitAwareMeasurementModelNormalizer
                 'from_unit' => $model['output_from_unit'], 'to_unit' => $model['output_to_unit'],
                 'quantity_kind' => $outputKind, 'differential_scale' => $outputScale,
                 'normalized_value' => $outputValueRecord['result']['output_value'] ?? null,
+                'source_variance' => array_key_exists('output_variance', $model) ? (float) $model['output_variance'] : null,
                 'normalized_variance' => $normalizedOutputVariance,
+                'source_standard_uncertainty' => array_key_exists('output_standard_uncertainty', $model) ? (float) $model['output_standard_uncertainty'] : null,
                 'normalized_standard_uncertainty' => $normalizedOutputUncertainty,
             ],
             'equations' => [
@@ -263,6 +265,7 @@ final class UnitAwareMeasurementModelNormalizer
             'model_id' => $model['model_id'],
             'input_order' => $details['input_order'],
             'normalized_inputs' => $details['normalized_inputs'],
+            'source_covariance_matrix' => $details['source_covariance_matrix'],
             'normalized_covariance_matrix' => $details['normalized_covariance_matrix'],
             'normalized_sensitivity_coefficients' => $details['normalized_sensitivity_coefficients'],
             'output' => $details['output'],
