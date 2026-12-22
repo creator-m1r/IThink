@@ -81,6 +81,9 @@ final class TransactionalDagKnowledgeRepository
 
         try {
             $this->pdo->beginTransaction();
+            $modelCheck=$this->pdo->prepare('SELECT root_node_id FROM ithink_knowledge_dag_models WHERE model_id=:model');
+            $modelCheck->execute(['model'=>$modelId]);
+            if(!$modelCheck->fetch(PDO::FETCH_ASSOC))throw new \\RuntimeException('MODEL_NOT_INITIALIZED');
             $branch=$this->lockBranch($modelId,$branchName);
             if($branch===null)throw new \RuntimeException('BRANCH_NOT_FOUND');
             if((string)$branch['head_node_id']!==$expectedHead
