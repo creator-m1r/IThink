@@ -604,3 +604,9 @@ AL-186: спецификация L1 и начальный PHP-срез (Environm
 
 - [AL-AR04-272-58 — Global Workspace Coordination, Information Broadcasting and Cross-Competency Integration](docs/architecture/00AR-04_AL-AR04-272-58_GLOBAL_WORKSPACE_COORDINATION_INFORMATION_BROADCASTING_AND_CROSS_COMPETENCY_INTEGRATION.md) — типизированный обмен сообщениями, подписки, селективная маршрутизация, сохранение происхождения, согласование противоречий, ограничение циклов и интеграция результатов компетенций единого IThink.
 - [EXP-182 — проверка глобальной координации](docs/experiments/182_AL272_58_GLOBAL_WORKSPACE_COORDINATION_VALIDATION_PLAN.md) — 320 сценариев, NOT_STARTED.
+
+
+## Разрешение когнитивных конфликтов и арбитраж доказательств
+
+- [AL-AR04-272-59 — Cognitive Conflict Resolution, Evidence Arbitration and Coherence Maintenance](`docs/architecture/00AR-04_AL-AR04-272-59_COGNITIVE_CONFLICT_RESOLUTION_EVIDENCE_ARBITRATION_AND_COHERENCE_MAINTENANCE.md`) — нормализация утверждений, классификация противоречий, анализ происхождения и независимости доказательств, аргументные графы, параконсистентные запросы, минимальный пересмотр производных представлений и управляемое воздержание от решения.
+- [EXP-183 — проверка арбитража доказательств](`docs/experiments/183_AL272_59_CONFLICT_RESOLUTION_AND_EVIDENCE_ARBITRATION_VALIDATION_PLAN.md`) — 320 сценариев, NOT_STARTED.
