@@ -157,7 +157,7 @@ $acceptanceProfile = ReproductionComparator::sealProfile([
     'version' => '1.0.0',
     'algorithm' => 'NUMERIC_TOLERANCE',
     'unit' => 'dimensionless',
-    'tolerance' => 0.001,
+    'tolerance' => 0.0,
     'uncertainty_model' => 'NONE',
 ]);
 
