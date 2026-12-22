@@ -285,4 +285,4 @@ Implementation:
 Experiment:
 - docs/experiments/197_AL272_73_EVIDENCE_SNAPSHOT_INTEGRATION_VALIDATION_PLAN.md
 
-The implementation is a pure read-only verification and binding gate. It emits an acceptance receipt only after exact batch/dossier/node binding succeeds. PHP lint and tests remain separate execution states.
+The implementation is a pure read-only verification and binding gate. It emits an acceptance receipt only after exact batch/dossier/node binding succeeds. The focused harness contains 48 authored assertions. PHP lint and tests remain separate execution states and have NOT_RUN.
