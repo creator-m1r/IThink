@@ -425,6 +425,9 @@ use IThink\AgiPhp\ExperimentalStateProjector;
 use IThink\AgiPhp\ResearchObjectPackager;
 
 $integrity = $ledger->verifyIntegrity('EXP-001');
+if ($integrity['status'] !== 'AL182_INTEGRITY_VERIFIED_LOCAL') {
+    throw new \\RuntimeException('AL-182 event history is not verified.');
+}
 $history = $ledger->loadEvents('EXP-001');
 $projection = (new ExperimentalStateProjector())->project(
     $history['events'],
@@ -447,7 +450,7 @@ $package = (new ResearchObjectPackager($artifactResolver))->build(
 Standalone package verification:
 `ResearchObjectPackager::verifyPackage('/srv/ithink/packages/EXP-001-v1')`. It rechecks the exported AL-182 hash chain against the package head, then checks AL-183/AL-184 cross-links and BagIt/RO-Crate payload coverage without SQLite.
 
-See [AL-185](../docs/human-thought-algorithms/185_PORTABLE_RESEARCH_OBJECT_PACKAGING_AND_REPRODUCIBILITY_BUNDLE.md), [Research 13](../docs/sources/13_BAGIT_ROCRATE_AND_WORKFLOW_RUN_PROVENANCE.md) and [EXP-117](../docs/experiments/117_AL185_RESEARCH_OBJECT_PACKAGE_VALIDATION_PLAN.md). Focused harness: `php tests/al185_research_object_packager.php`. It has been added but has not been executed locally.
+See [AL-185](../docs/human-thought-algorithms/185_PORTABLE_RESEARCH_OBJECT_PACKAGING_AND_REPRODUCIBILITY_BUNDLE.md), [Research 13](../docs/sources/13_BAGIT_ROCRATE_AND_WORKFLOW_RUN_PROVENANCE.md) and [EXP-117](../docs/experiments/117_AL185_RESEARCH_OBJECT_PACKAGE_VALIDATION_PLAN.md). Focused harness: `php tests/al185_research_object_packager.php` (31 focused assertions). It has been added but has not been executed locally.
 
 ## Repository document memory
 
