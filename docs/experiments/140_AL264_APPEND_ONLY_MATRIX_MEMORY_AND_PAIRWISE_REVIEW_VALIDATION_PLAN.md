@@ -2,15 +2,15 @@
 
 **Component:** AL-AR04-264  
 **Status:** NOT_STARTED  
-**Harness:** \`AGI_php/tests/al264_al231_append_only_matrix_memory.php\`  
+**Harness:** `AGI_php/tests/al264_al231_append_only_matrix_memory.php`  
 **Authored assertions:** 24; NOT RUN  
 **Validation scenarios:** 40  
 **CI:** NOT RUN; do not invoke GitHub Actions without explicit owner approval.  
-**Normative rule:** \`ITHINK_NO_SIMPLIFICATION = TRUE\`
+**Normative rule:** `ITHINK_NO_SIMPLIFICATION = TRUE`
 
 ## Objective
 
-Verify that AL-264 persists the complete AL-231 report and every matrix cell in the existing append-only \`HypothesisMemoryRepository\`, and appends human decisions through the existing temporal comparison workflow without creating a parallel registry or review ledger.
+Verify that AL-264 persists the complete AL-231 report and every matrix cell in the existing append-only `HypothesisMemoryRepository`, and appends human decisions through the existing temporal comparison workflow without creating a parallel registry or review ledger.
 
 This is an integration/persistence experiment. It does not validate scientific truth, the correctness of reviewer coding, reviewer identity, or the scientific validity of the underlying analysis.
 
@@ -26,7 +26,7 @@ This is an integration/persistence experiment. It does not validate scientific t
 - Exact command, stdout, stderr and exit code.
 - Fixture and report SHA-256 digests.
 
-Use an isolated in-memory SQLite database. The harness applies the existing memory migrations through \`MemoryDatabase\` and applies the already-existing temporal comparison schema to the test connection only. Do not apply a production migration.
+Use an isolated in-memory SQLite database. The harness applies the existing memory migrations through `MemoryDatabase` and applies the already-existing temporal comparison schema to the test connection only. Do not apply a production migration.
 
 ## Focused harness coverage
 
