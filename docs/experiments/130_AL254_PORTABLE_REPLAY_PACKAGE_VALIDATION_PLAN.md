@@ -1,80 +1,78 @@
-# EXP-130 — Проверка переносимого пакета AL-254
+# EXP-130 — Проверка интеграции AL-254 с AL-185 и AL-186
 
 **Статус:** 60 сценариев NOT_STARTED.  
-**Испытуемый компонент:** `AGI_php/src/ExperimentReplayPackage.php`.  
-**Связанный replay:** AL-252.  
-**Authority:** AL-182 event verifier, AL-183 lifecycle projector.
+**Испытуемые компоненты:** `TransferEvaluationEvidenceBinder`, `ResearchObjectPackager`, `TransferEvaluationReplay`, `ReproducibilityEvidenceVerifier`.
 
 ## Цель
 
-Проверить полноту пакета, целостность встроенных артефактов, проверку provenance/environment envelopes, независимый повтор AL-252 и отсутствие скрытых побочных эффектов.
+Подтвердить, что AL-254 не дублирует package/reproducibility frameworks, а связывает их без потери исходных данных и без повышения статусов доказательств.
 
 ## Сценарии
 
 | ID | Сценарий | Ожидаемый результат | Статус |
-| EXP130-001 | Valid package build | AL254_PACKAGE_BUILT | NOT_STARTED |
-| EXP130-002 | Valid package verification on detached host | AL254_PACKAGE_VERIFIED | NOT_STARTED |
-| EXP130-003 | Empty source history | AL-182 rejects | NOT_STARTED |
-| EXP130-004 | Tampered source event | AL-182 rejects | NOT_STARTED |
-| EXP130-005 | Wrong source head | AL-182 rejects | NOT_STARTED |
-| EXP130-006 | Experiment ID mismatch | AL-182 rejects | NOT_STARTED |
-| EXP130-007 | Missing artifact bytes | Package build incomplete | NOT_STARTED |
-| EXP130-008 | Empty artifact bytes with zero-length ref | Accepted only if hash and length match | NOT_STARTED |
-| EXP130-009 | Artifact bytes changed | Artifact hash mismatch | NOT_STARTED |
-| EXP130-010 | Artifact length mismatch | Package build rejects | NOT_STARTED |
-| EXP130-011 | Artifact media type mismatch | Package build rejects | NOT_STARTED |
-| EXP130-012 | Artifact role mismatch | Package build rejects | NOT_STARTED |
-| EXP130-013 | Duplicate artifact ID same digest | Single deduplicated payload | NOT_STARTED |
-| EXP130-014 | Duplicate artifact ID different digest | Package build rejects | NOT_STARTED |
-| EXP130-015 | Unreferenced artifact payload | Package verification rejects | NOT_STARTED |
-| EXP130-016 | Missing embedded artifact | Package verification rejects | NOT_STARTED |
-| EXP130-017 | Invalid base64 | Package verification rejects | NOT_STARTED |
-| EXP130-018 | Provenance schema ID missing | Envelope rejects | NOT_STARTED |
-| EXP130-019 | Provenance version missing | Envelope rejects | NOT_STARTED |
-| EXP130-020 | Environment schema ID missing | Envelope rejects | NOT_STARTED |
-| EXP130-021 | Environment version missing | Envelope rejects | NOT_STARTED |
-| EXP130-022 | Provenance content modified | Envelope digest mismatch | NOT_STARTED |
-| EXP130-023 | Environment content modified | Envelope digest mismatch | NOT_STARTED |
-| EXP130-024 | Unknown package schema ID | Package rejects | NOT_STARTED |
-| EXP130-025 | Unknown package schema version | Package rejects | NOT_STARTED |
-| EXP130-026 | Unknown package codec version | Package rejects | NOT_STARTED |
-| EXP130-027 | Package ID altered | Package digest rejects | NOT_STARTED |
-| EXP130-028 | Package SHA altered | Package digest rejects | NOT_STARTED |
-| EXP130-029 | Package field altered | Package digest rejects | NOT_STARTED |
-| EXP130-030 | Event order changed | Package digest and AL-182 reject | NOT_STARTED |
-| EXP130-031 | Event count altered | Package source section rejects | NOT_STARTED |
-| EXP130-032 | Head hash altered | Package digest or AL-182 rejects | NOT_STARTED |
-| EXP130-033 | Report removed | Replay report mismatch | NOT_STARTED |
-| EXP130-034 | Report metric modified | Package digest or replay comparison rejects | NOT_STARTED |
-| EXP130-035 | Report engine version changed | Package rejects | NOT_STARTED |
-| EXP130-036 | Replay report regenerated on second host | Canonical report comparison passes when same engine/inputs | NOT_STARTED |
-| EXP130-037 | Different AL-252 engine version | Explicit unsupported version / replay mismatch | NOT_STARTED |
-| EXP130-038 | Artifact bytes are portable without original locator | Embedded bytes verify | NOT_STARTED |
-| EXP130-039 | Original database unavailable | Verification still succeeds | NOT_STARTED |
-| EXP130-040 | External locator unavailable | Verification still succeeds when bytes embedded | NOT_STARTED |
-| EXP130-041 | Provenance envelope is opaque but hash-valid | Integrity passes; domain_validated remains false | NOT_STARTED |
-| EXP130-042 | Environment envelope is opaque but hash-valid | Integrity passes; domain_validated remains false | NOT_STARTED |
-| EXP130-043 | Environment differs across hosts | Difference retained in environment digest | NOT_STARTED |
-| EXP130-044 | No scientific validity claim | Claim remains false | NOT_STARTED |
-| EXP130-045 | No source authenticity claim | Claim remains false | NOT_STARTED |
-| EXP130-046 | No author signature | Package makes no identity/authorship claim | NOT_STARTED |
-| EXP130-047 | No package encryption | Confidentiality not claimed | NOT_STARTED |
-| EXP130-048 | Censored AL-252 report | Package may preserve incomplete replay report | NOT_STARTED |
-| EXP130-049 | Non-comparable outcome | Package preserves incomplete outcome | NOT_STARTED |
-| EXP130-050 | Package with no artifacts referenced | Empty artifact list accepted | NOT_STARTED |
-| EXP130-051 | Same package built twice | Identical package ID and package digest | NOT_STARTED |
-| EXP130-052 | Different JSON key order in manifest | Canonical envelope digest unchanged | NOT_STARTED |
-| EXP130-053 | Different list order in manifest | Canonical envelope digest changes | NOT_STARTED |
-| EXP130-054 | Different artifact bytes same length | Artifact hash rejects | NOT_STARTED |
-| EXP130-055 | Package digest recomputed after tampering | Inner AL-182/artifact/replay checks still reject | NOT_STARTED |
-| EXP130-056 | Package has additional unknown top-level field | Digest binds it; schema policy must explicitly decide compatibility | NOT_STARTED |
-| EXP130-057 | Malformed package section type | Verifier rejects | NOT_STARTED |
-| EXP130-058 | Read-only package build | No SQL/event/memory writes | NOT_STARTED |
-| EXP130-059 | Read-only package verify | No SQL/event/memory writes | NOT_STARTED |
-| EXP130-060 | No GitHub Actions execution | No CI started | NOT_STARTED |
+| EXP130-001 | Same valid event history for AL-252 and AL-186 | Binding accepted | NOT_STARTED |
+| EXP130-002 | Different event order in AL-186 bundle | Binding rejected | NOT_STARTED |
+| EXP130-003 | Different AL-182 head | Binding rejected | NOT_STARTED |
+| EXP130-004 | Tampered event payload | AL-182 rejects | NOT_STARTED |
+| EXP130-005 | AL-252 replay fails | No supplement | NOT_STARTED |
+| EXP130-006 | AL-252 outcome censored | Incomplete transfer status preserved | NOT_STARTED |
+| EXP130-007 | AL-186 bundle complete and reproduced | Separate positive AL-186 status preserved | NOT_STARTED |
+| EXP130-008 | AL-186 bundle incomplete | AL254_EVIDENCE_BINDING_INCOMPLETE | NOT_STARTED |
+| EXP130-009 | AL-186 bundle invalid | Invalid report preserved; no reproduction claim | NOT_STARTED |
+| EXP130-010 | AL-186 verifier report malformed | Binding rejected | NOT_STARTED |
+| EXP130-011 | Artifact bytes map missing | Binding rejected | NOT_STARTED |
+| EXP130-012 | Artifact bytes map empty list | Binding rejected | NOT_STARTED |
+| EXP130-013 | Artifact IDs sorted | Deterministic supplement | NOT_STARTED |
+| EXP130-014 | AL-185 package without supplemental payload | Normal legacy package still valid | NOT_STARTED |
+| EXP130-015 | Supplemental payload valid JSON object | Accepted | NOT_STARTED |
+| EXP130-016 | Supplement path traversal | Rejected | NOT_STARTED |
+| EXP130-017 | Supplement path outside data/supplemental | Rejected | NOT_STARTED |
+| EXP130-018 | Supplement non-JSON extension | Rejected | NOT_STARTED |
+| EXP130-019 | Supplement non-array payload | Rejected | NOT_STARTED |
+| EXP130-020 | Supplement path duplicate | Rejected | NOT_STARTED |
+| EXP130-021 | Supplement file write failure | Package build fails and staging removed | NOT_STARTED |
+| EXP130-022 | Supplement SHA-256 payload manifest | Included | NOT_STARTED |
+| EXP130-023 | Supplement SHA-512 payload manifest | Included | NOT_STARTED |
+| EXP130-024 | Supplement RO-Crate hasPart | Included | NOT_STARTED |
+| EXP130-025 | Supplement package-report digest | Included | NOT_STARTED |
+| EXP130-026 | Legacy AL-185 call with six arguments | Backward-compatible | NOT_STARTED |
+| EXP130-027 | BagIt manifest tampered | AL-185 rejects | NOT_STARTED |
+| EXP130-028 | RO-Crate hasPart omits supplement | AL-185 rejects coverage | NOT_STARTED |
+| EXP130-029 | Supplement modified after packaging | AL-185 rejects payload digest | NOT_STARTED |
+| EXP130-030 | Supplement metadata digest changed | AL-254 rejects package binding | NOT_STARTED |
+| EXP130-031 | Missing experiment-events.json | AL-254 rejects | NOT_STARTED |
+| EXP130-032 | Missing package-report.json | AL-254 rejects | NOT_STARTED |
+| EXP130-033 | Package experiment ID mismatch | AL-254 rejects | NOT_STARTED |
+| EXP130-034 | Package source head mismatch | AL-254 rejects | NOT_STARTED |
+| EXP130-035 | Supplement digest mismatch | AL-254 rejects | NOT_STARTED |
+| EXP130-036 | Unsupported supplement schema | AL-254 rejects | NOT_STARTED |
+| EXP130-037 | AL-252 engine version mismatch | AL-254 rejects | NOT_STARTED |
+| EXP130-038 | AL-252 report content changed | AL-254 rejects | NOT_STARTED |
+| EXP130-039 | AL-186 verifier version mismatch | AL-254 rejects | NOT_STARTED |
+| EXP130-040 | AL-186 report content changed | AL-254 rejects | NOT_STARTED |
+| EXP130-041 | Required AL-186 artifact absent from package | AL-254 rejects | NOT_STARTED |
+| EXP130-042 | Artifact path traversal | AL-254 rejects | NOT_STARTED |
+| EXP130-043 | Artifact symlink | AL-185/AL-254 rejects | NOT_STARTED |
+| EXP130-044 | Artifact bytes modified | AL-185 rejects or AL-186 recheck fails | NOT_STARTED |
+| EXP130-045 | Artifact map exact ID set | AL-254 accepts | NOT_STARTED |
+| EXP130-046 | Artifact map has missing ID | AL-254 rejects | NOT_STARTED |
+| EXP130-047 | Artifact map has extra ID | AL-254 rejects closure mismatch | NOT_STARTED |
+| EXP130-048 | Package verified without source database | AL254_RESEARCH_OBJECT_VERIFIED | NOT_STARTED |
+| EXP130-049 | Package moved to another directory | Verification remains path-independent | NOT_STARTED |
+| EXP130-050 | Package copied to another machine | Verification succeeds when runtime/schema compatible | NOT_STARTED |
+| EXP130-051 | Different PHP runtime | Environment difference retained by AL-186 | NOT_STARTED |
+| EXP130-052 | Different OS/hardware | EnvironmentIndependenceAssessor reports dimensions | NOT_STARTED |
+| EXP130-053 | AL-185 package valid but AL-186 incomplete | Statuses remain separate | NOT_STARTED |
+| EXP130-054 | AL-185 package valid but AL-252 report invalid | AL-254 rejects supplement replay | NOT_STARTED |
+| EXP130-055 | AL-186 reproduction established | No scientific validity claim added | NOT_STARTED |
+| EXP130-056 | No signature/trusted timestamp | No authenticity claim | NOT_STARTED |
+| EXP130-057 | No SQL database | Detached verification remains possible | NOT_STARTED |
+| EXP130-058 | Read-only binder | No SQL/event/memory writes | NOT_STARTED |
+| EXP130-059 | Read-only package verification | No experiment execution | NOT_STARTED |
+| EXP130-060 | GitHub Actions/CI policy | No CI started | NOT_STARTED |
 
 ## Обязательная запись выполнения
 
-Для каждого запуска: commit SHA, PHP version, extensions, OS, exact command, stdout/stderr, exit code, duration, peak memory, package schema, package_id, package_sha256, source head, event count, artifact IDs and hashes, provenance/environment digests, replay report digest, verifier version and independent-host identity.
+Фиксировать commit SHA, PHP version, extensions, OS, exact package ID/path, AL-185 verifier report, AL-182 event head, event count, artifact IDs/SHA-256/byte lengths, supplemental digest, AL-252 report digest, AL-186 evidence report digest/status, stdout/stderr, exit code, duration, peak memory and independent host identity.
 
 Не менять NOT_STARTED на PASS без реального execution record. Не запускать GitHub Actions/CI без отдельного разрешения владельца.
