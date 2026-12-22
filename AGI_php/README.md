@@ -748,4 +748,4 @@ ReplayPlanValidator verifies plan structure and its self-digest, but a self-dige
 
 EnvironmentIndependenceAssessor compares observed dimensions but cannot authenticate host identity or prove physical independence. The implementation is an unvalidated initial slice, not a complete AL-186 runtime. No independent replay or scientific reproducibility claim is made. Manual validation only; GitHub Actions/CI must not be used without explicit owner approval.
 
-Contract: `docs/human-thought-algorithms/186_COMPUTATIONAL_ENVIRONMENT_CAPTURE_AND_INDEPENDENT_REPRODUCTION.md`. Research: `docs/sources/14_COMPUTATIONAL_ENVIRONMENT_PROVENANCE_AND_REPRODUCIBILITY.md`. Validation plan: `docs/experiments/118_AL186_ENVIRONMENT_AND_REPRODUCIBILITY_VALIDATION_PLAN.md` (98 scenarios, NOT_STARTED).
+Contract: `docs/human-thought-algorithms/186_COMPUTATIONAL_ENVIRONMENT_CAPTURE_AND_INDEPENDENT_REPRODUCTION.md`. Research: `docs/sources/14_COMPUTATIONAL_ENVIRONMENT_PROVENANCE_AND_REPRODUCIBILITY.md`. Validation plan: `docs/experiments/118_AL186_ENVIRONMENT_AND_REPRODUCIBILITY_VALIDATION_PLAN.md` (108 scenarios, NOT_STARTED).
