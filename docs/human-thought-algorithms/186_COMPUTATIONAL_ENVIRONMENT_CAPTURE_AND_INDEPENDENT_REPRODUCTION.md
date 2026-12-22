@@ -388,23 +388,34 @@ Comparator не читает файлы, не проверяет artifact bytes 
 - `AGI_php/src/ReplayPlanValidator.php` — проверка sealed replay plan, original run/record digest, workflow revision, обязательных входов, required matches, разрешённых различий, environment requirements, acceptance criteria, uncertainty model, nondeterminism, comparator digests, execution constraints, stop conditions, AL-182 event refs, self-digest и revision lineage.
 - `AGI_php/src/EnvironmentIndependenceAssessor.php` — сравнение десяти измерений среды, явные common-cause edges, unknowns и проверка заранее заданных требований без общего балла и без утверждения аутентифицированной независимости.
 - `AGI_php/src/ReproductionComparator.php` — profile-pinned exact bytes, SHA-256, canonical JSON и численное сравнение с явной uncertainty model/guard-band decision rule.
+- `AGI_php/src/ReproducibilityEvidenceVerifier.php` — сквозная проверка двух ExecutionRecord, двух EnvironmentManifest, workflow, sealed ReplayPlan, digest links, предоставленных artifact bytes, detached AL-182 history, terminal run-event references и preregistration chronology; required matches вычисляются заново по закреплённым ожиданиям.
 - `AGI_php/tests/al186_environment_manifest.php` — harness с 20 assertions.
 - `AGI_php/tests/al186_workflow_definition.php` — harness с 17 assertions.
 - `AGI_php/tests/al186_execution_record.php` — harness с 34 assertions.
 - `AGI_php/tests/al186_replay_plan.php` — harness с 44 assertions.
 - `AGI_php/tests/al186_environment_independence.php` — harness с 33 assertions.
 - `AGI_php/tests/al186_reproduction_comparator.php` — harness с 29 assertions.
-- Все шесть harness зарегистрированы в локальном `AGI_php/tests/run.php`; 177 assertions написаны, но не запускались.
+- `AGI_php/tests/al186_reproducibility_evidence.php` — сквозной harness с 28 assertions.
+- Все семь harness зарегистрированы в локальном `AGI_php/tests/run.php`; 205 assertions написаны, но не запускались.
 
 EnvironmentIndependenceAssessor намеренно не доказывает независимость физического узла: различие machine identifiers остаётся неаутентифицированным наблюдением. Совпадение runtime, зависимостей, библиотек, контейнера или внешних сервисов фиксируется как возможная общая причина. Неизвестное не трактуется как независимость.
 
 ReproductionComparator применяет только digest-проверенный profile. Численный comparator не преобразует единицы автоматически и может вернуть INDETERMINATE, если интервал неопределённости пересекает границу допуска. Это не заменяет метрологическое обоснование профиля.
 
-ReplayPlanValidator проверяет структуру и контрольную сумму плана, но не доказывает, что план существовал до исполнения. Для этого необходима последующая сквозная проверка доверенной AL-182 event history, времени регистрации и ExecutionRecord. Self-digest не является электронной подписью и не аутентифицирует автора.
+ReproducibilityEvidenceVerifier в текущем срезе:
+- принимает original/replay records, обе manifests, workflow, sealed plan, полный ordered AL-182 export + head hash и map фактически предоставленных artifact bytes;
+- независимо запускает структурные validators, пересчитывает manifest digests, сверяет cross-links и byte length/SHA-256 каждого переданного input/output/log artifact;
+- требует, чтобы каждый required input из ReplayPlan присутствовал в обоих ExecutionRecord с теми же digest и byte length;
+- проверяет AL-182 event-chain consistency, ссылки событий обоих запусков и plan, terminal event/head binding каждого запуска, а также chronology: original завершён → plan зарегистрирован → replay начат;
+- пересчитывает required matches; SHA256/EXACT_BYTES сравниваются по фактическим bytes, а expected digest проверяется отдельно. EXACT_VALUE сопоставляет обе стороны с preregistered expected value; BYTE_LENGTH проверяет обе длины;
+- не утверждает REPRODUCED, пока acceptance criteria не получили отдельный source-bound evaluator. В этой версии они явно остаются NOT_EVALUATED, поэтому итоговый reproduction claim остаётся false даже при успешной проверке остальных связей.
 
-Остальные компоненты остаются планируемыми:
-- `ReproducibilityReportBuilder.php` — формирование отчёта с явными unknowns/deviations.
-- `ReproducibilityEvidenceVerifier.php` — сквозная проверка ссылок, хешей, событий, preregistration chronology и статусов.
+Verifier не аутентифицирует AL-182 exporter, физический host, оператора, trusted timestamp или факт исполнения. Согласованная цепочка с корректным hash head — проверка внутренней целостности предоставленного экспорта, а не криптографическое доказательство его происхождения.
+
+ReplayPlanValidator проверяет структуру и контрольную сумму плана, но не доказывает, что план существовал до исполнения. ReproducibilityEvidenceVerifier сопоставляет plan registration event с sealed plan digest, original end и replay start, проверяет exported AL-182 chain, record event references и per-run terminal head hashes. Это подтверждает лишь внутреннюю согласованность предоставленной истории и заявленную хронологию, но не аутентифицирует экспортера или доверенную временную метку. Self-digest не является электронной подписью и не аутентифицирует автора.
+
+Следующий отдельный компонент:
+- `ReproducibilityReportBuilder.php` — формирование человекочитаемого и машинно-проверяемого отчёта с явными unknowns, deviations, отказами, ограничениями, provenance и объяснением каждого статуса.
 Встроенные comparator должны быть чистыми функциями над уже проверенными данными. Исполнение workflow выполняется отдельным runner interface с allowlist, sandbox policy, лимитами и журналированием. AL-186 verifier не должен сам запускать эксперимент при проверке пакета.
 
 ## 12. Безопасность и приватность
