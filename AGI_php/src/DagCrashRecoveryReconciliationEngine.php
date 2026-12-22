@@ -73,7 +73,7 @@ final class DagCrashRecoveryReconciliationEngine
         $limit=max(1,min(2000,$limit));
         return $this->withReadSnapshot(function()use($modelId,$limit):array{
             $graphReport=$this->inspectGraph($modelId);
-            $stmt=$this->pdo->prepare('SELECT operation_id,model_id,branch_name,expected_head,expected_version,node_id,
+            $stmt=$this->pdo->prepare('SELECT operation_id,model_id,branch_name,expected_head,expected_version,node_id,'
                 .'operation_fingerprint,status,failure_code,created_at,completed_at FROM '.self::OPERATIONS
                 .' WHERE model_id=:model ORDER BY created_at,operation_id LIMIT '.$limit);
             $stmt->execute(['model'=>$modelId]);
