@@ -290,7 +290,10 @@ Shell-команда как одна строка допускается тол�
 
 - `AGI_php/src/EnvironmentManifestValidator.php` — проверка базовой схемы v1.0.0, observation envelope/status, источника и времени наблюдения, списков evidence refs и запрета на сохранение secret-like environment variables.
 - `AGI_php/src/EnvironmentManifestBuilder.php` — ограниченный сбор PHP runtime, части host facts через PHP API и чтение доступных системных файлов; shell-команды и сеть не используются. Неподдерживаемые сведения остаются UNKNOWN.
-- `AGI_php/tests/al186_environment_manifest.php` — harness с 17 assertions; тесты добавлены, но не запускались.
+- `AGI_php/src/WorkflowDefinitionValidator.php` — проверка immutable workflow envelope, digest syntax, runner identity, ordered steps, argv arrays, retry/timeout, network policy и safety approval metadata. Команды не исполняются.
+- `AGI_php/tests/al186_environment_manifest.php` — harness с 17 assertions.
+- `AGI_php/tests/al186_workflow_definition.php` — harness с 15 assertions.
+- Оба harness добавлены, но не запускались; 32 assertions — это объём написанных проверок, не число успешно пройденных тестов.
 
 Остальные компоненты ниже остаются планируемыми:
 - `WorkflowDefinitionValidator.php` — проверка точной и безопасной формы workflow.
