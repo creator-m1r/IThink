@@ -284,7 +284,22 @@ final class ReproducibilityEvidenceVerifier
         foreach (($plan['required_inputs'] ?? []) as $ref) {
             if (is_array($ref) && is_string($ref['artifact_id'] ?? null)) {
                 $id = $ref['artifact_id'];
-                if (isset($refs[$id]) && ($refs[$id]['sha256'] ?? null) !== ($ref['sha256'] ?? null)) {
+                foreach (['original' => $original, 'replay' => $replay] as $runLabel => $record) {
+                    $present = false;
+                    foreach (($record['inputs'] ?? []) as $runInput) {
+                        if (is_array($runInput) && ($runInput['artifact_id'] ?? null) === $id
+                            && ($runInput['sha256'] ?? null) === ($ref['sha256'] ?? null)
+                            && ($runInput['byte_length'] ?? null) === ($ref['byte_length'] ?? null)) {
+                            $present = true;
+                            break;
+                        }
+                    }
+                    if (!$present) {
+                        $artifactIssues[] = $this->issue('PLAN_REQUIRED_INPUT_NOT_USED_BY_BOTH_RUNS', $id, ['run' => $runLabel]);
+                    }
+                }
+                if (isset($refs[$id]) && (($refs[$id]['sha256'] ?? null) !== ($ref['sha256'] ?? null)
+                    || ($refs[$id]['byte_length'] ?? null) !== ($ref['byte_length'] ?? null))) {
                     $artifactIssues[] = $this->issue('PLAN_INPUT_DIGEST_CONFLICT', $id);
                 }
                 $refs[$id] = $ref;
@@ -371,12 +386,14 @@ final class ReproducibilityEvidenceVerifier
         }
         $event = $registrations[0];
         $planTime = $this->timestamp($event['occurred_at'] ?? null);
+        $declaredPlanTime = $this->timestamp($plan['created_at'] ?? null);
         $originalEnd = $this->timestamp($original['ended_at'] ?? null);
         $replayStart = $this->timestamp($replay['started_at'] ?? null);
-        $afterOriginal = $planTime !== null && $originalEnd !== null && $planTime >= $originalEnd;
+        $afterOriginal = $planTime !== null && $originalEnd !== null && $planTime >= $originalEnd
+            && $declaredPlanTime !== null && $declaredPlanTime <= $planTime;
         $beforeReplay = $planTime !== null && $replayStart !== null && $planTime <= $replayStart;
         if (!$afterOriginal) {
-            $issues[] = $this->issue('PLAN_REGISTRATION_NOT_AFTER_ORIGINAL', 'al182_events');
+            $issues[] = $this->issue('PLAN_REGISTRATION_NOT_AFTER_ORIGINAL_OR_CREATED_AT_MISMATCH', 'al182_events');
         }
         if (!$beforeReplay) {
             $issues[] = $this->issue('PLAN_NOT_PREREGISTERED_BEFORE_REPLAY', 'al182_events');
@@ -585,7 +602,21 @@ final class ReproducibilityEvidenceVerifier
         }
         $payload = $this->toArray($event['payload'] ?? null) ?? [];
         $runId = $record['run_id'] ?? null;
-        return ($payload['run_id'] ?? null) === $runId
+        $hasStart = false;
+        foreach ($refs as $ref) {
+            if (!is_array($ref) || !is_string($ref['event_id'] ?? null)
+                || !isset($eventIndex[$ref['event_id']])) {
+                continue;
+            }
+            $candidate = $eventIndex[$ref['event_id']];
+            $candidatePayload = $this->toArray($candidate['payload'] ?? null) ?? [];
+            if (($candidatePayload['run_id'] ?? null) === $runId
+                && ($candidate['event_type'] ?? null) === 'RUN_STARTED') {
+                $hasStart = true;
+            }
+        }
+        return $hasStart
+            && ($payload['run_id'] ?? null) === $runId
             && in_array($event['event_type'] ?? null, ['RUN_COMPLETED', 'RUN_ABORTED'], true);
     }
 
