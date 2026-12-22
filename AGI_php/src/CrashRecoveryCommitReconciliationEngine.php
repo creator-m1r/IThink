@@ -75,10 +75,10 @@ final class CrashRecoveryCommitReconciliationEngine
             $head = $this->fetchHead((string)$preview['model_id'], true);
             $operation = $this->fetchOperation($operationId, true);
             if ($operation === null) {
-                throw new \\RuntimeException('OPERATION_DISAPPEARED_DURING_RECONCILIATION');
+                throw new \RuntimeException('OPERATION_DISAPPEARED_DURING_RECONCILIATION');
             }
             if ((string)$operation['model_id'] !== (string)$preview['model_id']) {
-                throw new \\RuntimeException('OPERATION_MODEL_CHANGED_DURING_RECONCILIATION');
+                throw new \RuntimeException('OPERATION_MODEL_CHANGED_DURING_RECONCILIATION');
             }
             if ($operation['status'] !== 'STARTED') {
                 $this->pdo->commit();
