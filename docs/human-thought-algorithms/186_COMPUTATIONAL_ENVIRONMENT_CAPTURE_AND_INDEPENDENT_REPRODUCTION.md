@@ -488,6 +488,12 @@ AcceptanceCriteriaEvaluator не принимает metric value из отдел
 
 AL-254 не создаёт параллельные environment manifests, execution records, replay plans или reproduction comparators. `TransferEvaluationEvidenceBinder` передаёт исходный bundle в `ReproducibilityEvidenceVerifier`, сохраняет исходные records/manifests/workflow/replay plan и список artifact IDs в supplemental payload AL-185. При переносе bytes восстанавливаются из проверенного AL-185 package, затем AL-186 verifier запускается повторно. Статусы COMPLETE/INCOMPLETE/INVALID и claim `reproduction_established` сохраняются без повышения. См. [AL-AR04-254](../architecture/00AR-04_AL-AR04-254_PORTABLE_EXPERIMENT_REPLAY_PACKAGE.md) и [EXP-130](../experiments/130_AL254_PORTABLE_REPLAY_PACKAGE_VALIDATION_PLAN.md).
 
-## 17. Источники
+## 17. Интеграция AL-255 — подготовка независимого replay
+
+`IndependentReplayPreparation` выполняет pre-execution gate. Он вызывает существующие AL-182/AL-186 validators, связывает исходный ORIGINAL/SUCCEEDED run, исходный EnvironmentManifest, immutable WorkflowDefinition и sealed ReplayPlan с точной AL-182 регистрацией плана. Затем проверяет chronology, отсутствие более раннего replay start, network/side-effect/approval policy и байты required inputs. Результат — детерминированный replay request, а не запуск. `argv`/shell остаются данными; process execution, PATH lookup, dependency installation, network access, SQL writes и event append отсутствуют. Request digest повторно проверяется полным rebuild из исходного bundle. См. [AL-AR04-255](../architecture/00AR-04_AL-AR04-255_INDEPENDENT_REPLAY_PREPARATION.md) и [EXP-131](../experiments/131_AL255_INDEPENDENT_REPLAY_PREPARATION_VALIDATION_PLAN.md).
+
+AL-255 не удостоверяет target host, не выдаёт execution authorization, не утверждает replay attempt и не формирует reproduction verdict. Для следующего этапа нужен отдельный admission/approval gate и затем явно контролируемый executor.
+
+## 18. Источники
 
 См. [Research 14 — вычислительная среда, provenance и воспроизводимость](../sources/14_COMPUTATIONAL_ENVIRONMENT_PROVENANCE_AND_REPRODUCIBILITY.md) и [EXP-118 — план валидации AL-186](../experiments/118_AL186_ENVIRONMENT_AND_REPRODUCIBILITY_VALIDATION_PLAN.md).
