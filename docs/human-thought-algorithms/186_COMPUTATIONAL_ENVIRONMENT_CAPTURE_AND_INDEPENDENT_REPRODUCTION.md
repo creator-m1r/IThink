@@ -494,6 +494,10 @@ AL-254 не создаёт параллельные environment manifests, execu
 
 AL-255 не удостоверяет target host, не выдаёт execution authorization, не утверждает replay attempt и не формирует reproduction verdict. Для следующего этапа нужен отдельный admission/approval gate и затем явно контролируемый executor.
 
-## 18. Источники
+## 18. Интеграция AL-256 — допуск целевого узла
+
+`ReplayNodeAdmissionGate` повторно проверяет AL-255 request на исходном bundle, валидирует target EnvironmentManifest, использует существующий `EnvironmentIndependenceAssessor` и оценивает только зарегистрированные адаптеры совместимости runner/resources. В L1 поддержан `runner:php-cli` (OBSERVED PHP language, CLI SAPI, совпадающий major/minor) и `max_memory_bytes` (только OBSERVED `process_memory_limit_bytes`). Неизвестные/неподдерживаемые требования блокируют admission; общий RAM не подменяет лимит процесса. `HUMAN_REVIEW_REQUIRED` означает только передачу человеку на рассмотрение, а не APPROVED. Human decision/signature и execution authorization не создаются; target-side sandbox enforcement остаётся `NOT_ASSESSED`. См. [AL-AR04-256](../architecture/00AR-04_AL-AR04-256_TARGET_NODE_ADMISSION_GATE.md) и [EXP-132](../experiments/132_AL256_TARGET_NODE_ADMISSION_VALIDATION_PLAN.md).
+
+## 19. Источники
 
 См. [Research 14 — вычислительная среда, provenance и воспроизводимость](../sources/14_COMPUTATIONAL_ENVIRONMENT_PROVENANCE_AND_REPRODUCIBILITY.md) и [EXP-118 — план валидации AL-186](../experiments/118_AL186_ENVIRONMENT_AND_REPRODUCIBILITY_VALIDATION_PLAN.md).
