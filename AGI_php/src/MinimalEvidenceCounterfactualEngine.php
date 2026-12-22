@@ -72,7 +72,7 @@ final class MinimalEvidenceCounterfactualEngine
             'interpretation'=>'INCLUSION_MINIMAL_ROOTS_AMONG_ENUMERATED_GRAPH_PATHS_ONLY',
             'claims'=>[
                 'logical_sufficiency_proven'=>false,
-                'global_minimum_proven'=>!$truncated,
+                'global_minimum_proven'=>false,
                 'causal_sufficiency_proven'=>false,
             ],
             'issues'=>$graph['issues'],
@@ -118,7 +118,7 @@ final class MinimalEvidenceCounterfactualEngine
         sort($gained, SORT_STRING);
 
         $targetRemoved = isset($removedNodes[$targetId]);
-        $changed = $baseline['target_reachable'] !== $after['target_reachable']
+        $changed = $baseline['target_present'] !== $after['target_present']
             || $lost !== [] || $gained !== [];
 
         return [
@@ -135,7 +135,8 @@ final class MinimalEvidenceCounterfactualEngine
             'baseline'=>$baseline,
             'counterfactual'=>$after,
             'comparison'=>[
-                'target_reachability_changed'=>$baseline['target_reachable'] !== $after['target_reachable'],
+                'target_presence_changed'=>$baseline['target_present'] !== $after['target_present'],
+                'upstream_provenance_reachability_changed'=>$baseline['has_upstream_provenance'] !== $after['has_upstream_provenance'],
                 'upstream_nodes_lost'=>$lost,
                 'upstream_nodes_gained'=>$gained,
                 'graph_dependency_view_changed'=>$changed,
@@ -154,7 +155,7 @@ final class MinimalEvidenceCounterfactualEngine
     {
         $graph = $this->indexGraph($nodes, $edges);
         if (!isset($graph['nodes'][$targetId])) {
-            return ['status'=>'TARGET_NOT_FOUND','target_reachable'=>false,'upstream_node_ids'=>[],'issues'=>$graph['issues']];
+            return ['status'=>'TARGET_NOT_FOUND','target_present'=>false,'has_upstream_provenance'=>false,'upstream_node_ids'=>[],'issues'=>$graph['issues']];
         }
         $seen = [];
         $stack = [$targetId];
@@ -169,7 +170,7 @@ final class MinimalEvidenceCounterfactualEngine
         }
         $ids = array_keys($seen);
         sort($ids, SORT_STRING);
-        return ['status'=>'ANALYZED','target_reachable'=>true,'upstream_node_ids'=>$ids,'issues'=>$graph['issues']];
+        return ['status'=>'ANALYZED','target_present'=>true,'has_upstream_provenance'=>$ids !== [],'upstream_node_ids'=>$ids,'issues'=>$graph['issues']];
     }
 
     private function indexGraph(array $nodes, array $edges): array
