@@ -103,6 +103,7 @@ final class IndependentReplayExecutionVerifier
             return $this->rejected('AL259_APPROVAL_EVENT_NOT_UNIQUE', ['approval' => $approval]);
         }
         $decision = $approval['decision'];
+        $approvalEventPayload = $this->toArray($approval['event']['payload'] ?? null) ?? [];
         if (($decision['experiment_id'] ?? null) !== $input['experiment_id']
             || ($decision['workflow_id'] ?? null) !== $input['expected_workflow_id']
             || ($decision['workflow_sha256'] ?? null) !== $input['expected_workflow_sha256']
@@ -147,12 +148,15 @@ final class IndependentReplayExecutionVerifier
             || ($consume['target_manifest_sha256'] ?? null) !== $input['expected_target_manifest_sha256']
             || ($consume['workflow_id'] ?? null) !== $input['expected_workflow_id']
             || ($consume['decision_id'] ?? null) !== $input['expected_execution_id']
+            || ($consume['nonce'] ?? null) !== ($decision['nonce'] ?? null)
+            || ($consume['approval_record_sha256'] ?? null) !== ($approvalEventPayload['approval_record_sha256'] ?? null)
             || ($startPayload['process_started'] ?? null) !== true
             || ($startPayload['decision_id'] ?? null) !== $input['expected_execution_id']
             || ($startPayload['permit_consumption_event_hash'] ?? null) !== ($consumeEvent['event_hash'] ?? null)
             || ($run['decision_id'] ?? null) !== $input['expected_execution_id']
             || ($run['process_id'] ?? null) !== ($startPayload['process_id'] ?? null)
-            || ($run['execution_result'] ?? null) !== ($terminalEvent['event_type'] === 'RUN_COMPLETED' ? 'SUCCEEDED' : ($run['execution_result'] ?? null))
+            || ($terminalEvent['event_type'] === 'RUN_COMPLETED' && ($run['execution_result'] ?? null) !== 'SUCCEEDED')
+            || ($terminalEvent['event_type'] === 'RUN_ABORTED' && !in_array(($run['execution_result'] ?? null), ['FAILED', 'ABORTED'], true))
             || ($run['automatic_retry_allowed'] ?? false) !== false
             || ($run['reproduction_established'] ?? null) !== false
             || ($run['knowledge_promoted'] ?? null) !== false) {
