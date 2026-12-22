@@ -106,7 +106,7 @@ $badDigest['expected_workflow_sha256'] = 'not-a-digest';
 al259Check(($verifier->verify($badDigest)['error'] ?? null) === 'AL259_DIGEST_INVALID', 'malformed digest rejected');
 
 $badShape = $base;
-$badShape['events'] = ['not-an-event-object'];
+$badShape['events'] = ['unexpected_key' => 'not-an-event-object'];
 al259Check(($verifier->verify($badShape)['error'] ?? null) === 'AL259_EVENT_SHAPE_INVALID', 'event collection shape rejected');
 
 al259Check($checkpoint->calls === 0, 'checkpoint provider not called for invalid preflight');
