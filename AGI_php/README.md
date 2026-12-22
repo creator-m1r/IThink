@@ -900,3 +900,15 @@ The compiler does not autonomously invent physical actions, assess actual safety
 Focused harness: 29 assertions authored (20 direct checks + 9 rejection scenarios), NOT RUN. EXP-143: 40 scenarios, NOT_STARTED. PHP lint, full suite and CI NOT RUN.
 
 See [AL-267 architecture](../docs/architecture/AL-AR04-267/00AR-04_AL-AR04-267_EXPERIMENT_CANDIDATE_SPACE.md) and [EXP-143](../docs/experiments/143_AL267_EXPERIMENT_CANDIDATE_SPACE_VALIDATION_PLAN.md).
+
+## AL-AR04-268 — Conditional Discriminability Assessment
+
+Analysis\\AL123DiscriminabilityAssessor implements a narrow AL-123-04 check. It verifies AL-267 candidate-space and AL-266 prediction-map canonical digests and their exact provenance link. For each candidate, it requires an explicit candidate-specific measurement contract with exact variable, outcome, unit, time window, conditions, instrument resolution, measurement-error offsets, selection status and causal-path status.
+
+Only AL-266 EQ and INTERVAL predictions are currently compared. Matching is exact; no unit conversion or condition relaxation is attempted. Prediction uncertainty and candidate measurement-error offsets expand declared intervals. Overlapping intervals are non-discriminating; disjoint intervals are separable only when their gap is strictly greater than the declared instrument resolution. A gap equal to resolution is indeterminate. Unknown/possibly blocking selection or causal-path states block a separability claim.
+
+This is conditional interval arithmetic, not instrument calibration, statistical power, sampling-bias analysis, causal identification, hypothesis truth, candidate ranking, experiment selection, authorization or execution. Contract references are preserved but not independently verified.
+
+Focused harness: 32 assertions authored (24 direct checks + 8 rejection scenarios), NOT RUN. EXP-144: 40 scenarios, NOT_STARTED. PHP lint, full suite and CI NOT RUN.
+
+See [AL-268 architecture](../docs/architecture/AL-AR04-268/00AR-04_AL-AR04-268_DISCRIMINABILITY_ASSESSMENT.md) and [EXP-144](../docs/experiments/144_AL268_DISCRIMINABILITY_ASSESSMENT_VALIDATION_PLAN.md).
