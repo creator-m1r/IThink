@@ -221,6 +221,56 @@ final class IndependentReplayPreparation
         if (!is_array($requiredInputs) || !array_is_list($requiredInputs) || $requiredInputs === []) {
             return $this->failure('AL255_REQUIRED_INPUTS_INVALID');
         }
+
+        // Preserve the complete original-run artifact closure needed for a
+        // later comparison: inputs, original outputs and execution logs.
+        $sourceArtifactMap = [];
+        foreach (['inputs', 'outputs', 'log_artifacts'] as $category) {
+            foreach (($record[$category] ?? []) as $artifact) {
+                if (!is_array($artifact) || !is_string($artifact['artifact_id'] ?? null)) {
+                    return $this->failure('AL255_ORIGINAL_ARTIFACT_REFERENCE_INVALID', ['category' => $category]);
+                }
+                $id = $artifact['artifact_id'];
+                if (isset($sourceArtifactMap[$id])) {
+                    return $this->failure('AL255_ORIGINAL_ARTIFACT_ID_DUPLICATE', ['artifact_id' => $id]);
+                }
+                $sourceArtifactMap[$id] = $artifact;
+            }
+        }
+
+        $sourceIds = array_keys($sourceArtifactMap);
+        $providedIds = array_keys($artifactBytes);
+        sort($sourceIds, SORT_STRING);
+        sort($providedIds, SORT_STRING);
+        if ($sourceIds !== $providedIds) {
+            return $this->failure('AL255_SOURCE_ARTIFACT_CLOSURE_MISMATCH', [
+                'expected_artifact_ids' => $sourceIds,
+                'provided_artifact_ids' => $providedIds,
+            ]);
+        }
+
+        $verifiedSourceArtifacts = [];
+        foreach ($sourceIds as $id) {
+            $artifact = $sourceArtifactMap[$id];
+            $bytes = $artifactBytes[$id];
+            if (!is_string($bytes)) {
+                return $this->failure('AL255_SOURCE_ARTIFACT_BYTES_INVALID', ['artifact_id' => $id]);
+            }
+            $sha256 = hash('sha256', $bytes);
+            $length = strlen($bytes);
+            if (!hash_equals((string) ($artifact['sha256'] ?? ''), $sha256)
+                || ($artifact['byte_length'] ?? null) !== $length) {
+                return $this->failure('AL255_SOURCE_ARTIFACT_INTEGRITY_MISMATCH', ['artifact_id' => $id]);
+            }
+            $verifiedSourceArtifacts[] = [
+                'artifact_id' => $id,
+                'sha256' => $sha256,
+                'byte_length' => $length,
+                'role' => $artifact['role'] ?? null,
+                'category' => $this->artifactCategory($record, $id),
+            ];
+        }
+
         $originalInputs = [];
         foreach (($record['inputs'] ?? []) as $input) {
             if (is_array($input) && is_string($input['artifact_id'] ?? null)) {
@@ -234,38 +284,22 @@ final class IndependentReplayPreparation
                 return $this->failure('AL255_REQUIRED_INPUT_REFERENCE_INVALID');
             }
             $id = $required['artifact_id'];
-            if (isset($requiredIds[$id]) || !isset($originalInputs[$id])
-                || !array_key_exists($id, $artifactBytes) || !is_string($artifactBytes[$id])) {
-                return $this->failure('AL255_REQUIRED_INPUT_BYTES_MISSING_OR_DUPLICATE', ['artifact_id' => $id]);
+            if (isset($requiredIds[$id]) || !isset($originalInputs[$id])) {
+                return $this->failure('AL255_REQUIRED_INPUT_MISSING_FROM_ORIGINAL', ['artifact_id' => $id]);
             }
-            $bytes = $artifactBytes[$id];
-            $sha256 = hash('sha256', $bytes);
-            $length = strlen($bytes);
             $originalInput = $originalInputs[$id];
-            if (!hash_equals((string) ($required['sha256'] ?? ''), $sha256)
-                || ($required['byte_length'] ?? null) !== $length
-                || !hash_equals((string) ($originalInput['sha256'] ?? ''), $sha256)
-                || ($originalInput['byte_length'] ?? null) !== $length
+            if (!hash_equals((string) ($required['sha256'] ?? ''), (string) ($originalInput['sha256'] ?? ''))
+                || ($required['byte_length'] ?? null) !== ($originalInput['byte_length'] ?? null)
                 || ($required['role'] ?? null) !== ($originalInput['role'] ?? null)) {
-                return $this->failure('AL255_REQUIRED_INPUT_INTEGRITY_MISMATCH', ['artifact_id' => $id]);
+                return $this->failure('AL255_REQUIRED_INPUT_PLAN_BINDING_MISMATCH', ['artifact_id' => $id]);
             }
             $requiredIds[$id] = true;
             $verifiedInputs[] = [
                 'artifact_id' => $id,
-                'sha256' => $sha256,
-                'byte_length' => $length,
-                'role' => $required['role'],
+                'sha256' => $originalInput['sha256'],
+                'byte_length' => $originalInput['byte_length'],
+                'role' => $originalInput['role'],
             ];
-        }
-        $providedIds = array_keys($artifactBytes);
-        $expectedIds = array_keys($requiredIds);
-        sort($providedIds, SORT_STRING);
-        sort($expectedIds, SORT_STRING);
-        if ($providedIds !== $expectedIds) {
-            return $this->failure('AL255_INPUT_ARTIFACT_CLOSURE_MISMATCH', [
-                'expected_artifact_ids' => $expectedIds,
-                'provided_artifact_ids' => $providedIds,
-            ]);
         }
 
         $workflowInputIds = [];
@@ -304,6 +338,10 @@ final class IndependentReplayPreparation
                 'steps' => $workflow['steps'],
             ],
             'replay_plan' => $plan,
+            'original_record' => $record,
+            'original_environment_manifest' => $manifest,
+            'workflow' => $workflow,
+            'source_artifacts' => $verifiedSourceArtifacts,
             'required_input_artifacts' => $verifiedInputs,
             'execution_constraints' => $constraints,
             'target_environment_requirements' => $plan['environment_requirements'],
@@ -328,6 +366,7 @@ final class IndependentReplayPreparation
                 'plan_preregistered_after_original' => true,
                 'replay_not_started' => true,
                 'required_input_bytes_verified' => true,
+                'original_source_artifact_closure_verified' => true,
             ],
             'claims' => [
                 'replay_request_prepared' => true,
@@ -376,6 +415,18 @@ final class IndependentReplayPreparation
             'writes_performed' => false,
             'knowledge_promoted' => false,
         ];
+    }
+
+    private function artifactCategory(array $record, string $artifactId): string
+    {
+        foreach (['inputs', 'outputs', 'log_artifacts'] as $category) {
+            foreach (($record[$category] ?? []) as $artifact) {
+                if (is_array($artifact) && ($artifact['artifact_id'] ?? null) === $artifactId) {
+                    return $category;
+                }
+            }
+        }
+        return 'UNKNOWN';
     }
 
     private function toArray(mixed $value): ?array
