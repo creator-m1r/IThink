@@ -298,8 +298,7 @@ final class ReproducibilityReportBuilder
             || !is_int($source['byte_length'] ?? null)
             || $source['byte_length'] < 0
             || !is_string($source['json_pointer'] ?? null)
-            || $source['json_pointer'] === ''
-            || $source['json_pointer'][0] !== '/') {
+            || preg_match('/^(?:\\/(?:[^~]|~[01])*)+$/u', $source['json_pointer']) !== 1) {
             return false;
         }
         $uncertainty = $measurement['standard_uncertainty'] ?? null;
