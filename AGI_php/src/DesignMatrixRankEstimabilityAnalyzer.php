@@ -31,6 +31,8 @@ final class DesignMatrixRankEstimabilityAnalyzer
         if(!array_is_list($contrasts))$this->issue($issues,'ERROR','CONTRASTS_MUST_BE_LIST','contrasts');
         $absTol=$options['absolute_tolerance']??1.0e-12;
         $relTol=$options['relative_tolerance']??1.0e-10;
+        $combinationLimit=$options['maximum_combinations_per_term']??10000;
+        if(!is_int($combinationLimit)||$combinationLimit<1)$this->issue($issues,'ERROR','COMBINATION_LIMIT_INVALID','options.maximum_combinations_per_term');
         if(!is_int($absTol)&&!is_float($absTol))$this->issue($issues,'ERROR','ABSOLUTE_TOLERANCE_INVALID','options.absolute_tolerance');
         if(!is_int($relTol)&&!is_float($relTol))$this->issue($issues,'ERROR','RELATIVE_TOLERANCE_INVALID','options.relative_tolerance');
         if((is_int($absTol)||is_float($absTol))&&(!is_finite((float)$absTol)||(float)$absTol<0))$this->issue($issues,'ERROR','ABSOLUTE_TOLERANCE_INVALID','options.absolute_tolerance');
@@ -141,15 +143,15 @@ final class DesignMatrixRankEstimabilityAnalyzer
         }
         if($issues!==[])return $this->report('INVALID_INPUT',$issues,null);
 
-        $combinationDiagnostics=$this->missingCombinationDiagnostics($observations,$fixedTerms,$factorMap,(int)($options['maximum_combinations_per_term']??10000));
+        $combinationDiagnostics=$this->missingCombinationDiagnostics($observations,$fixedTerms,$factorMap,$combinationLimit);
         $exactStructural=['x_zero_columns'=>$xDiagnostics['zero_columns'],'x_duplicate_columns'=>$xDiagnostics['duplicate_columns'],'z_zero_columns'=>$zDiagnostics['zero_columns'],'z_duplicate_columns'=>$zDiagnostics['duplicate_columns']];
         $xFull=$xRank['rank']===count($xColumns);
         $zFull=$zRank['rank']===count($zColumns);
         $status=(!$xFull||!$zFull)?'RANK_DEFICIENT': 'MATRICES_FULL_COLUMN_RANK';
         return $this->report($status,[],[
             'observation_count'=>count($observations),
-            'fixed_matrix'=>['matrix_id'=>'X','row_count'=>count($x),'column_count'=>count($xColumns),'column_ids'=>$xColumns,'values'=>$x,'rank'=>$xRank['rank'],'nullity'=>count($xColumns)-$xRank['rank'],'full_column_rank'=>$xFull,'pivot_column_indices'=>$xRank['pivot_columns'],'dependent_column_indices'=>$xRank['dependent_columns'],'diagnostics'=>$xDiagnostics],
-            'random_matrix'=>['matrix_id'=>'Z','row_count'=>count($z),'column_count'=>count($zColumns),'column_ids'=>$zColumns,'values'=>$z,'rank'=>$zRank['rank'],'nullity'=>count($zColumns)-$zRank['rank'],'full_column_rank'=>$zFull,'pivot_column_indices'=>$zRank['pivot_columns'],'dependent_column_indices'=>$zRank['dependent_columns'],'diagnostics'=>$zDiagnostics],
+            'fixed_matrix'=>['matrix_id'=>'X','row_count'=>count($x),'column_count'=>count($xColumns),'column_ids'=>$xColumns,'values'=>$x,'rank'=>$xRank['rank'],'nullity'=>count($xColumns)-$xRank['rank'],'full_column_rank'=>$xFull,'pivot_column_indices'=>$xRank['pivot_columns'],'dependent_column_indices'=>$xRank['dependent_columns'],'dependency_witnesses'=>$xRank['dependency_witnesses'],'diagnostics'=>$xDiagnostics],
+            'random_matrix'=>['matrix_id'=>'Z','row_count'=>count($z),'column_count'=>count($zColumns),'column_ids'=>$zColumns,'values'=>$z,'rank'=>$zRank['rank'],'nullity'=>count($zColumns)-$zRank['rank'],'full_column_rank'=>$zFull,'pivot_column_indices'=>$zRank['pivot_columns'],'dependent_column_indices'=>$zRank['dependent_columns'],'dependency_witnesses'=>$zRank['dependency_witnesses'],'diagnostics'=>$zDiagnostics],
             'contrasts'=>$contrastReports,
             'random_terms'=>$randomTermReports,
             'factor_combination_diagnostics'=>$combinationDiagnostics,
@@ -164,6 +166,17 @@ final class DesignMatrixRankEstimabilityAnalyzer
         ]);
     }
 
+
+
+    private function combinationResidual(array $matrix,array $pivotCols,int $dependentCol,array $coeff):float
+    {
+        $max=0.0;
+        foreach($matrix as $row=>$values){
+            $predicted=0.0;foreach($pivotCols as $k=>$pivotCol)$predicted+=(float)$values[$pivotCol]*$coeff[$k];
+            $max=max($max,abs($predicted-(float)$values[$dependentCol]));
+        }
+        return $max;
+    }
 
     private function missingCombinationDiagnostics(array $observations,array $terms,array $factorMap,int $limit):array
     {
@@ -236,7 +249,19 @@ final class DesignMatrixRankEstimabilityAnalyzer
             $pivotCols[]=$col;$pivotRow++;
         }
         $dependent=array_values(array_diff(range(0,$n-1),$pivotCols));
-        return ['rank'=>count($pivotCols),'pivot_columns'=>$pivotCols,'dependent_columns'=>$dependent,'effective_tolerance'=>$tol];
+        $witnesses=[];$rank=count($pivotCols);
+        foreach($dependent as $dependentCol){
+            $coeff=array_fill(0,$rank,0.0);
+            for($k=$rank-1;$k>=0;$k--){
+                $rhs=(float)$a[$k][$dependentCol];
+                for($j=$k+1;$j<$rank;$j++)$rhs-=(float)$a[$k][$pivotCols[$j]]*$coeff[$j];
+                $diagonal=(float)$a[$k][$pivotCols[$k]];
+                $coeff[$k]=abs($diagonal)<=$tol?NAN:$rhs/$diagonal;
+            }
+            $terms=[];foreach($pivotCols as $k=>$pivotCol)$terms[]=['column_index'=>$pivotCol,'coefficient'=>$coeff[$k]];
+            $witnesses[]=['dependent_column_index'=>$dependentCol,'dependent_column_is_approximately_linear_combination'=>true,'combination'=>$terms,'residual_max_abs'=>$this->combinationResidual($matrix,$pivotCols,$dependentCol,$coeff)];
+        }
+        return ['rank'=>$rank,'pivot_columns'=>$pivotCols,'dependent_columns'=>$dependent,'dependency_witnesses'=>$witnesses,'effective_tolerance'=>$tol];
     }
 
     private function columnDiagnostics(array $matrix,array $columnIds,float $absTol,float $relTol):array
