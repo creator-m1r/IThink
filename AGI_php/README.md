@@ -863,7 +863,7 @@ The second bridge projects an N-hypothesis matrix into all unordered pairs and d
 
 No new SQL migration or parallel evidence/review ledger is introduced. Existing schema 007 and the existing temporal comparison schema are reused. The temporal schema must be installed only where an operator has approved it.
 
-Focused harness: 40 assertions authored, NOT RUN. EXP-140: 40 scenarios, NOT_STARTED. PHP lint, full suite and CI NOT RUN.
+Focused harness: 44 assertions authored, NOT RUN. EXP-140: 40 scenarios, NOT_STARTED. PHP lint, full suite and CI NOT RUN.
 
 See [AL-264 architecture](../docs/architecture/AL-AR04-264/00AR-04_AL-AR04-264_APPEND_ONLY_MATRIX_MEMORY_AND_PAIRWISE_REVIEW_BRIDGE.md) and [EXP-140](../docs/experiments/140_AL264_APPEND_ONLY_MATRIX_MEMORY_AND_PAIRWISE_REVIEW_VALIDATION_PLAN.md).
 
@@ -875,7 +875,7 @@ The compiler produces a deterministic AL-123 intake packet and lists the ten req
 
 The current PHP AL-131 hypothesis synthesis implementation is not used by AL-265 because its existing evaluation path is a placeholder heuristic and is not an adequate scientific verdict engine.
 
-Focused harness: 40 assertions authored (36 direct checks + 4 rejection scenarios), NOT RUN. EXP-141: 40 scenarios, NOT_STARTED. PHP lint, full suite and CI NOT RUN.
+Focused harness: 44 assertions authored (36 direct checks + 4 rejection scenarios), NOT RUN. EXP-141: 40 scenarios, NOT_STARTED. PHP lint, full suite and CI NOT RUN.
 
 See [AL-265 architecture](../docs/architecture/AL-AR04-265/00AR-04_AL-AR04-265_DISAGREEMENT_DECOMPOSITION_AND_AL123_RESEARCH_INTAKE.md) and [EXP-141](../docs/experiments/141_AL265_DISAGREEMENT_DECOMPOSITION_AND_AL123_RESEARCH_INTAKE_VALIDATION_PLAN.md).
 
@@ -1047,4 +1047,4 @@ Per-source outcomes distinguish current, superseded, unknown current head, missi
 
 Each assessment is persisted as a new candidate source_provenance_assessment record using the existing Memory Core storeRecord() transaction. Assessment content pins exact manifest/dossier/batch/receipt hashes and contains no source payload. Duplicate identical assessment creation is read-back verified; reusing an assessment ID for different content is rejected. Historical DID and manifest records are never revised by revalidation.
 
-Focused test source: tests/al272_75_source_provenance_revalidation.php (40 authored assertions; NOT RUN). EXP-199: 145 scenarios, NOT_STARTED. PHP lint/tests NOT_RUN; GitHub Actions/CI NOT_INVOKED.
+Focused test source: tests/al272_75_source_provenance_revalidation.php (44 authored assertions; NOT RUN). EXP-199: 145 scenarios, NOT_STARTED. PHP lint/tests NOT_RUN; GitHub Actions/CI NOT_INVOKED.
