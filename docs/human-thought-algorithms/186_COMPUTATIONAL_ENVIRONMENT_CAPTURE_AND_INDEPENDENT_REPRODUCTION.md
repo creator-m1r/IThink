@@ -150,6 +150,49 @@ Shell-команда как одна строка допускается тол�
 
 После начала исполнения ReplayPlan нельзя редактировать. Изменения создают новую revision, привязанную к новому replay attempt; исходный план остаётся неизменным.
 
+#### 4.4.1 Нормативный контракт v1.0.0
+
+PHP validator принимает sealed JSON-объект со следующими обязательными группами полей:
+
+| Поле | Семантика и ограничение |
+|---|---|
+| `schema_id`, `schema_version` | `ithink.replay-plan`, версия `1.0.0` |
+| `plan_id`, `revision` | стабильная идентичность семейства плана и положительная целая ревизия |
+| `plan_sha256` | SHA-256 канонического JSON всего объекта без самого поля `plan_sha256` |
+| `experiment_id`, `created_at`, `created_by` | область эксперимента, RFC 3339 timestamp и декларативный автор |
+| `status` | только `SEALED`; черновик не допускается к replay |
+| `target_original_run_id`, `target_original_record_sha256` | точная ссылка на первоначальный запуск и digest его ExecutionRecord |
+| `workflow_id`, `workflow_revision`, `workflow_sha256` | неизменяемая версия workflow |
+| `required_inputs` | непустой список artifact ID, SHA-256, byte length и role |
+| `required_matches` | непустые обязательные критерии совпадения с JSON Pointer, comparator, ожидаемым значением и обоснованием |
+| `allowed_differences` | явно разрешённые различия, каждое с JSON Pointer, ожидаемой вариацией, причиной, scope и способом обработки |
+| `environment_requirements` | непустой список измерений независимости и обязательной оценки |
+| `acceptance_criteria` | непустой список критериев, операторов, порогов, единиц, rationale, comparator ID/version/digest и uncertainty model |
+| `nondeterminism` | список источников недетерминизма, seed policy, метода сравнения и обоснования; каждый такой путь обязан иметь явное правило в `allowed_differences` |
+| `execution_constraints` | положительный timeout/max attempts, network policy, side-effect policy и resource constraints |
+| `stop_conditions` | непустой список условий немедленной остановки |
+| `comparator_profiles` | непустой список зарегистрированных comparator с version и SHA-256 |
+| `event_refs` | непустые ссылки на AL-182 event ID и event hash |
+| `supersedes` | `null` для revision 1; для последующих ревизий — plan ID, предыдущая revision и её digest |
+
+Операторы acceptance criteria v1.0.0: `EQ`, `NEQ`, `LTE`, `GTE`, `ABS_DIFF_LTE`, `REL_DIFF_LTE`, `IN_SET`. Численные операторы требуют неотрицательного числового threshold; `IN_SET` требует непустой список разрешённых значений. Comparator каждой acceptance criterion обязан совпасть по ID, version и digest с одним из `comparator_profiles`.
+
+Один и тот же JSON Pointer нельзя одновременно объявить обязательным к совпадению и разрешённым к различию. Любой nondeterministic field path должен быть явно покрыт разрешённым различием. Неизвестная среда не считается независимой: `UNKNOWN`/ `NOT_APPLICABLE` допускаются только с явным `allow_unknown=true` в конкретном environment requirement.
+
+Канонизация в текущем PHP-срезе рекурсивно сортирует ключи JSON-объектов, сохраняет порядок массивов и использует UTF-8 JSON без escaped slashes/Unicode с сохранением дробной части. Контракт требует, чтобы все участники использовали одинаковую версию канонизатора. Digest подтверждает целостность сериализованного содержимого относительно предъявленного digest, но не автора, время публикации или доверенность хранилища.
+
+#### 4.4.2 Проверяемые границы
+
+`ReplayPlanValidator` проверяет структуру, внутренние противоречия, связи comparator profiles, lineage ревизий и self-digest. Он не подтверждает, что:
+- AL-182 event refs существуют в подлинной непрерывной цепочке;
+- `created_at` предшествует запуску;
+- автор действительно является указанным лицом;
+- original ExecutionRecord и входные артефакты уже проверены по байтам;
+- выбранные tolerance и uncertainty model научно обоснованы;
+- будущий replay соблюдал план.
+
+Эти утверждения должны проверяться последующим `ReproducibilityEvidenceVerifier` через AL-182/AL-184 и фактическую ExecutionRecord. Любое изменение после sealing требует новой revision; обновление digest старой ревизии вместо создания новой запрещено.
+
 ### 4.5 ReproductionComparison
 
 Сравнение включает:
