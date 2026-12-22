@@ -851,3 +851,18 @@ The adapter returns only `CONCERN` for a complete coded matrix or `INDETERMINATE
 Focused harness: 19 assertions authored, NOT RUN. EXP-139: 40 scenarios, NOT_STARTED. PHP lint, full suite and CI NOT RUN.
 
 See [AL-263 architecture](../docs/architecture/AL-AR04-263/00AR-04_AL-AR04-263_AL231_COMPETING_HYPOTHESIS_ASSESSMENT_ADAPTER.md) and [EXP-139](../docs/experiments/139_AL263_AL231_COMPETING_HYPOTHESIS_ADAPTER_VALIDATION_PLAN.md).
+
+
+## AL-AR04-264 — Append-Only AL-231 Matrix Memory and Pairwise Review Bridge
+
+Added `Memory/AL231MatrixMemoryBridge` and `Memory/AL231MatrixTemporalReviewBridge`.
+
+The first bridge persists the complete AL-231 report and all matrix cells through the existing `HypothesisMemoryRepository`. It verifies exact historical hypothesis versions, exact `evidence_id@version` references against the AL-261 canonical evidence bundle and existing memory records, report SHA-256, cell content, idempotent retries and immutable identity collisions. It does not create missing evidence or hypothesis records.
+
+The second bridge projects an N-hypothesis matrix into all unordered pairs and delegates immutable pairwise snapshots and append-only reviewer decisions to the existing `TemporalHypothesisComparisonSqliteRepository` and `TemporalHypothesisReviewWorkflow`. Decisions remain pairwise, separate and non-aggregated. Reviewer references are not authenticated by this workflow.
+
+No new SQL migration or parallel evidence/review ledger is introduced. Existing schema 007 and the existing temporal comparison schema are reused. The temporal schema must be installed only where an operator has approved it.
+
+Focused harness: 24 assertions authored, NOT RUN. EXP-140: 40 scenarios, NOT_STARTED. PHP lint, full suite and CI NOT RUN.
+
+See [AL-264 architecture](../docs/architecture/AL-AR04-264/00AR-04_AL-AR04-264_APPEND_ONLY_MATRIX_MEMORY_AND_PAIRWISE_REVIEW_BRIDGE.md) and [EXP-140](../docs/experiments/140_AL264_APPEND_ONLY_MATRIX_MEMORY_AND_PAIRWISE_REVIEW_VALIDATION_PLAN.md).
