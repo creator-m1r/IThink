@@ -212,7 +212,7 @@ al264Check(is_string($temporalSchema) && $temporalSchema !== '', 'existing tempo
 $pdo->exec($temporalSchema);
 $temporalRepository = new TemporalHypothesisComparisonSqliteRepository($pdo);
 $reviewWorkflow = new TemporalHypothesisReviewWorkflow($temporalRepository);
-$reviewBridge = new AL231MatrixTemporalReviewBridge($temporalRepository, $reviewWorkflow);
+$reviewBridge = new AL231MatrixTemporalReviewBridge($bridge, $temporalRepository, $reviewWorkflow);
 $reviewCases = $reviewBridge->registerPairwiseReviewCases(
     'MATRIX-1',
     $report,
