@@ -1,6 +1,6 @@
 # EXP-118 — план валидации AL-186: вычислительная среда и независимое воспроизведение
 
-**Версия:** 1.5.0  
+**Версия:** 1.6.0  
 **Статус:** NOT_STARTED. Сценарии описаны; запуск не заявляется.  
 **Связанный алгоритм:** AL-186.  
 **Источник:** Research 14.  
@@ -183,6 +183,12 @@
 183. Агрегирование не маскирует INDETERMINATE отдельными FAIL: итог остаётся INDETERMINATE.
 184. HAS_FAILURES означает, что все критерии определённо вычислены, но минимум один критерий не прошёл.
 185. Positive reproduction verdict требует ALL_PASSED, корректные per-criterion PASS results и обе acceptance checks=true в verifier report.
+186. ReproducibilityEvidenceVerifier передаёт sealed environment_requirements в EnvironmentIndependenceAssessor.
+187. Любое NOT_MATCHED environment requirement блокирует positive reproduction verdict, но сохраняет различие между complete evidence и failed requirement.
+188. UNKNOWN допускается только при explicit allow_unknown=true и никогда не переводится в claim physical_host_independence_proven.
+189. Report builder принудительно оставляет false для physical-host authentication, exporter authentication, execution authenticity, scientific validity и universal reproducibility.
+190. Environment requirement failure отображается отдельным ENVIRONMENT_REQUIREMENTS_NOT_MET verdict.
+
 
 
 
@@ -262,4 +268,4 @@ EXP-118 не закрывается только unit harness. Требуетс�
 
 ## 5. Текущее состояние
 
-Все 185 сценариев — NOT_STARTED. Начальные PHP-компоненты и девять focused harness (288 assertions) опубликованы, но не запускались. Результаты локального запуска, независимые исполнения и внешние attestations не заявляются. AL-186 остаётся L1 до фактической реализации и проверки.
+Все 190 сценариев — NOT_STARTED. Начальные PHP-компоненты и девять focused harness (297 assertions) опубликованы, но не запускались. Результаты локального запуска, независимые исполнения и внешние attestations не заявляются. AL-186 остаётся L1 до фактической реализации и проверки.
