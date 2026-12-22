@@ -267,6 +267,9 @@ final class ReproducibilityReportBuilder
         if ($status === 'REPRODUCIBILITY_EVIDENCE_INCOMPLETE') {
             return 'INCOMPLETE_EVIDENCE';
         }
+        if ($status === 'REPRODUCIBILITY_EVIDENCE_COMPLETE' && $assessment === 'ACCEPTANCE_CRITERIA_FAILED') {
+            return 'ACCEPTANCE_CRITERIA_FAILED';
+        }
         return 'NOT_ESTABLISHED';
     }
 
@@ -276,6 +279,7 @@ final class ReproducibilityReportBuilder
             'REPRODUCED_WITHIN_DECLARED_SCOPE' => 'The declared replay checks passed within the stated scope.',
             'INVALID_EVIDENCE' => 'The supplied evidence contains validation failures.',
             'INCOMPLETE_EVIDENCE' => 'The evidence package is incomplete or does not establish reproduction.',
+            'ACCEPTANCE_CRITERIA_FAILED' => 'The evidence is complete, but one or more preregistered acceptance criteria failed.',
             default => 'Reproduction has not been established.',
         };
     }
@@ -286,6 +290,7 @@ final class ReproducibilityReportBuilder
             'REPRODUCED_WITHIN_DECLARED_SCOPE' => 'The verifier reported a bounded reproduction result for the declared run pair and required-match set. This is not a claim of scientific validity or universal reproducibility.',
             'INVALID_EVIDENCE' => "The verifier reported {$issues} issue(s), {$failed} failed check(s), and {$warnings} warning(s). Resolve the reported failures before relying on the result.",
             'INCOMPLETE_EVIDENCE' => "The verifier did not establish reproduction. The report contains {$unknown} unknown check(s), {$issues} issue(s), and {$warnings} warning(s). Missing evidence must remain unknown rather than being treated as a pass.",
+            'ACCEPTANCE_CRITERIA_FAILED' => "The evidence package is structurally complete, but one or more preregistered acceptance criteria failed. Preserve the failed result; do not change the sealed threshold after observing the measurement.",
             default => "The verifier did not establish reproduction. There are {$failed} failed check(s), {$unknown} unknown check(s), {$issues} issue(s), and {$warnings} warning(s).",
         };
     }
@@ -340,6 +345,12 @@ final class ReproducibilityReportBuilder
         }
         if (($acceptance['status'] ?? null) === 'NOT_EVALUATED' || ($acceptance['status'] ?? null) === 'UNKNOWN') {
             $actions[] = 'Implement and bind a domain-specific acceptance-criteria evaluator before making acceptance claims.';
+        }
+        if (($acceptance['status'] ?? null) === 'HAS_FAILURES') {
+            $actions[] = 'Preserve the failed measurements and sealed plan. Investigate the cause; if the protocol must change, create a new plan revision rather than editing the observed threshold.';
+        }
+        if (($acceptance['status'] ?? null) === 'INDETERMINATE') {
+            $actions[] = 'Resolve the uncertainty overlap with better-supported measurements or a preregistered uncertainty model; do not round an indeterminate result into PASS.';
         }
         if ($warnings !== []) {
             $actions[] = 'Review warnings individually; warnings are not silently promoted to successful checks.';
