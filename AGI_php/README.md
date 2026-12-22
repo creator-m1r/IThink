@@ -359,6 +359,19 @@ A successful local integrity check is not proof of authenticity, scientific vali
 
 The projector does not verify the AL-182 hash chain itself. Call `ExperimentEventLedger::verifyIntegrity()` before `loadEvents()` and projection. It does not grant authorization, execute equipment, verify the real-world signer, or promote hypotheses. See [AL-183](../docs/human-thought-algorithms/183_EXPERIMENTAL_LIFECYCLE_STATE_MACHINE_AND_EVENT_SEQUENCE_VALIDATION.md), [Research 11](../docs/sources/11_PROVENANCE_CONSTRAINTS_EVENT_ORDERING_AND_WORKFLOW_STATE_MACHINES.md), and [EXP-115](../docs/experiments/115_AL183_EXPERIMENTAL_STATE_MACHINE_VALIDATION_PLAN.md).
 
+```php
+use IThink\\AgiPhp\\ExperimentalStateProjector;
+
+$integrity = $ledger->verifyIntegrity('EXP-001');
+if ($integrity['status'] !== 'AL182_INTEGRITY_VERIFIED_LOCAL') {
+    throw new RuntimeException('Experiment event history integrity check failed.');
+}
+$history = $ledger->loadEvents('EXP-001');
+$projection = (new ExperimentalStateProjector())->project($history['events']);
+```
+
+A state-valid report means only that the supplied sequence satisfies the implemented AL-183 transition rules. It does not prove that the external authorization is authentic or that a physical experiment occurred.
+
 ## Repository document memory
 
 Full Markdown/TXT knowledge documents can be imported explicitly into SQL:
