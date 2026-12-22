@@ -324,7 +324,7 @@ final class IndependentKnowledgeSnapshotVerifier
                 $findings[]=$this->finding('STRUCTURAL','RECOVERY_EVENT_TARGET_MISMATCH','ERROR',[
                     'event_id'=>(int)$row['recovery_event_id']]);
             }
-            try{$assessment=$this->decode((string)$row['assessment_json']);}
+            try{$details=$this->decode((string)$row['assessment_json']);}
             catch(Throwable $e){
                 $findings[]=$this->finding('STORAGE','RECOVERY_EVENT_ASSESSMENT_INVALID','ERROR',[
                     'event_id'=>(int)$row['recovery_event_id'],'error'=>$this->safeCode($e)]);
@@ -334,9 +334,10 @@ final class IndependentKnowledgeSnapshotVerifier
                 $findings[]=$this->finding('STRUCTURAL','RECOVERY_EVENT_STATUS_CHAIN_BROKEN','ERROR',[
                     'event_id'=>(int)$row['recovery_event_id'],'expected_from'=>$previous,
                     'actual_from'=>$row['from_status']]);
-            if(($assessment['to_status']??null)!==$row['to_status']
-                ||($assessment['model_id']??null)!==$modelId
-                ||(int)($assessment['revision']??0)!==$revision)
+            if(($details['to_status']??null)!==$row['to_status']
+                ||($details['from_status']??null)!==$row['from_status']
+                ||($details['model_id']??null)!==$modelId
+                ||(int)($details['revision']??0)!==$revision)
                 $findings[]=$this->finding('STORAGE','RECOVERY_EVENT_ASSESSMENT_FIELDS_DIVERGE','ERROR',[
                     'event_id'=>(int)$row['recovery_event_id']]);
             $previous=(string)$row['to_status'];$last=(string)$row['to_status'];
