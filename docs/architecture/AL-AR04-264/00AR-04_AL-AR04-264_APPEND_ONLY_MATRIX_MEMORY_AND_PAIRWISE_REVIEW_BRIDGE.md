@@ -5,7 +5,7 @@
 **Review component:** `IThink\AgiPhp\Memory\AL231MatrixTemporalReviewBridge`  
 **Existing persistence:** `HypothesisMemoryRepository` (schema 007) and `TemporalHypothesisComparisonSqliteRepository`  
 **Parent:** AL-AR04-263  
-**Maturity:** L1 — implementation and 39 preflight assertions authored; NOT RUN.  
+**Maturity:** L1 — implementation and 40 preflight assertions authored; NOT RUN.  
 **Normative rule:** `ITHINK_NO_SIMPLIFICATION = TRUE`
 
 ## 1. Purpose
@@ -80,7 +80,7 @@ The version string itself is retained in the evidence ID. The bridge never upgra
 
 ## 4. Immutable matrix persistence
 
-The preferred end-to-end entry point is `persistFromClaimAssessment(matrixId, claimAssessment, actor)`. It extracts exactly one `competing_explanations_and_falsifiers` dimension from the AL-261 report, requires provider identity `AL-AR04-231@1.0.0`, requires the normalized `algorithm_artifacts.al231_matrix_report`, and obtains the canonical evidence bundle from the same AL-261 report. It also checks that AL-261 did not claim established truth, knowledge promotion, authorization or execution.
+The preferred end-to-end entry point is `persistFromClaimAssessment(matrixId, claimAssessment, actor)`. It verifies the complete AL-261 report's canonical `report_sha256` before reading any embedded artifact. It extracts exactly one `competing_explanations_and_falsifiers` dimension from the AL-261 report, requires provider identity `AL-AR04-231@1.0.0`, requires the normalized `algorithm_artifacts.al231_matrix_report`, and obtains the canonical evidence bundle from the same AL-261 report. It also checks that AL-261 did not claim established truth, knowledge promotion, authorization or execution.
 
 AL-261's normalizer retains the complete AL-231 report only after validating its identity, version, list-shaped report envelope, and no-winner/no-authorization boundary. Invalid artifacts downgrade the dimension to `INDETERMINATE` and are not retained.
 
@@ -164,7 +164,7 @@ The second schema is installed only where an operator has explicitly approved it
 
 ## 7. Forty procedures
 
-1. **AL264.01 Report identity:** require the AL-231 analysis contract.
+1. **AL264.01 Assessment/report integrity:** verify the AL-261 report schema and digest when using the end-to-end entry point, then require the AL-231 analysis contract.
 2. **AL264.02 Report version:** require the supported analyzer version.
 3. **AL264.03 Matrix identity:** require a non-empty matrix ID and matrix version.
 4. **AL264.04 Epistemic boundary:** require no authorization, no ranking, no probabilities and no selected winner.
@@ -211,7 +211,7 @@ The second schema is installed only where an operator has explicitly approved it
 - **INV264-02** AL-264 is persistence/review integration, not a second analyzer.
 - **INV264-03** The complete AL-231 report is persisted.
 - **INV264-04** The matrix version is never rewritten.
-- **INV264-05** The report's epistemic boundary is mandatory.
+- **INV264-05** The AL-261 report digest and the AL-231 report's epistemic boundary are verified before persistence.
 - **INV264-06** Every hypothesis points to an existing exact memory version.
 - **INV264-07** A nonnumeric hypothesis version is rejected.
 - **INV264-08** An unknown historical hypothesis version is rejected.
@@ -253,7 +253,7 @@ The second schema is installed only where an operator has explicitly approved it
 1. **T264-01** Valid AL-231 report envelope is accepted.
 2. **T264-02** Wrong analysis contract is rejected.
 3. **T264-03** Unsupported analyzer version is rejected.
-4. **T264-04** Report with authorization enabled is rejected.
+4. **T264-04** Tampered AL-261 digest or report with authorization enabled is rejected.
 5. **T264-05** Report with a selected winner is rejected.
 6. **T264-06** Report with ranking or probabilities is rejected.
 7. **T264-07** Missing hypothesis list is rejected.
@@ -304,7 +304,7 @@ Implemented:
 - N-hypothesis to N*(N-1)/2 pairwise review projection;
 - append-only reviewer decision events through the existing temporal review workflow;
 - reviewer evidence scope constrained to the parent matrix;
-- 39 authored preflight assertions;
+- 40 authored preflight assertions;
 - no new SQL migration.
 
 Not implemented:
@@ -318,4 +318,4 @@ Not implemented:
 
 The existing temporal workflow stores reviewer references but does not authenticate them. A pairwise decision applies only to the exact pair and parent matrix version. A separate, explicitly authorized trust service is required before reviewer identity can be treated as authenticated.
 
-**Validation status:** 39 assertions authored, NOT RUN. EXP-140 NOT_STARTED. PHP lint NOT RUN. Full suite NOT RUN. CI NOT RUN. No production schema migration, experiment execution, authorization or knowledge promotion.
+**Validation status:** 40 assertions authored, NOT RUN. EXP-140 NOT_STARTED. PHP lint NOT RUN. Full suite NOT RUN. CI NOT RUN. No production schema migration, experiment execution, authorization or knowledge promotion.
