@@ -205,8 +205,15 @@ final class ProvenanceRevalidationService
             'current_revision_id' => null,
             'lifecycle_status' => null,
             'actual_content_hash' => null,
-            'diagnostics' => $this->safeDiagnostics($result['diagnostics'] ?? []),
+            'diagnostics' => [],
         ];
+        if ($resolvedContentBytes > self::MAX_TOTAL_SOURCE_CONTENT_BYTES) {
+            $base['status'] = 'SOURCE_CONTENT_BUDGET_EXCEEDED';
+            $base['diagnostics'] = ['REVALIDATION_SOURCE_CONTENT_BUDGET_EXCEEDED'];
+            return $base;
+        }
+        $result = $this->registry->resolve($ref);
+        $base['diagnostics'] = $this->safeDiagnostics($result['diagnostics'] ?? []);
         $resolutionStatus = $result['status'] ?? 'ADAPTER_CONTRACT_VIOLATION';
         if ($resolutionStatus !== 'RESOLVED') {
             $base['status'] = match ($resolutionStatus) {
@@ -216,7 +223,7 @@ final class ProvenanceRevalidationService
                 'CONTENT_HASH_MISMATCH' => 'OWNER_CONTENT_INTEGRITY_FAILURE',
                 'OWNER_UNAVAILABLE' => 'OWNER_UNAVAILABLE',
                 'OWNER_ADAPTER_NOT_REGISTERED' => 'OWNER_ADAPTER_NOT_REGISTERED',
-                'ADAPTER_CONTRACT_VIOLATION' => 'OWNER_ADAPTER_CONTRACT_VIOLATION',
+                'ADAPTER_CONTRACT_VIOLATION', 'INVALID_OBJECT_REF' => 'OWNER_ADAPTER_CONTRACT_VIOLATION',
                 default => 'OWNER_RESOLUTION_FAILED',
             };
             return $base;
@@ -228,6 +235,7 @@ final class ProvenanceRevalidationService
             || $resolvedContentBytes + $contentBytes > self::MAX_TOTAL_SOURCE_CONTENT_BYTES) {
             $base['status'] = 'SOURCE_CONTENT_BUDGET_EXCEEDED';
             $base['diagnostics'][] = 'REVALIDATION_SOURCE_CONTENT_BUDGET_EXCEEDED';
+            $resolvedContentBytes = self::MAX_TOTAL_SOURCE_CONTENT_BYTES + 1;
             return $base;
         }
         $resolvedContentBytes += $contentBytes;
@@ -427,6 +435,8 @@ final class ProvenanceRevalidationService
         if (in_array('OWNER_UNAVAILABLE', $statuses, true)
             || in_array('OWNER_ADAPTER_NOT_REGISTERED', $statuses, true)
             || in_array('OWNER_ADAPTER_CONTRACT_VIOLATION', $statuses, true)
+            || in_array('OWNER_OBJECT_TYPE_MISMATCH', $statuses, true)
+            || in_array('OWNER_REVISION_MISMATCH', $statuses, true)
             || in_array('OWNER_RESOLUTION_FAILED', $statuses, true)) return 'REVALIDATION_INCOMPLETE';
         if (in_array('PINNED_REVISION_NOT_FOUND', $statuses, true)) return 'SOURCE_REVISION_UNAVAILABLE';
         if (in_array('SOURCE_REVISION_REGRESSION', $statuses, true)) return 'OWNER_REVISION_REGRESSION';
