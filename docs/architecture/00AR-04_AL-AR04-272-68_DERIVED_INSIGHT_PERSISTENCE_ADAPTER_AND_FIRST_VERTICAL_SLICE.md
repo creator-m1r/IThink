@@ -441,6 +441,12 @@ Confirm structured request can be resolved, validated, stored atomically, read b
 86. No new agent, authority hierarchy or parallel mind is created.
 87. The architecture preserves predecessor constraints without simplification.
 88. The system abstains from persistence when exact provenance or safe transaction semantics cannot be guaranteed.
+89. The DID writer consumes only an explicitly provisioned namespace and never creates one.
+90. A changed existing dossier requires expected_current_version and a conditional current-version update.
+91. A relation_id is globally unique and cannot be reused by another dossier or revision.
+92. A post-commit read-back exception returns COMMITTED_READBACK_UNVERIFIED and never implies rollback.
+93. A commit exception is reported as DID_COMMIT_OUTCOME_UNCERTAIN; the caller must reread the exact revision before retry.
+94. A database uniqueness/locking conflict is surfaced as DID_CONCURRENT_WRITE_CONFLICT; the writer never silently retries.
 
 ## 16. Acceptance criteria
 
@@ -464,7 +470,13 @@ The first atomic persistence primitive and a focused standalone test script have
 
 - `AGI_php/src/Memory/MemoryRepository.php`: added `storeRecordWithRelations()`, restricted to `derived_insight_dossier` records and `derived_insight_input` relation projections.
 - The method resolves every input through an exact Memory Core record version and verifies the stored SHA-256 before opening the write transaction.
-- Namespace creation, dossier record/version writes, all relation projections and one audit event are committed in the same transaction.
+- The DID writer now requires an explicitly provisioned namespace; it never creates or claims a namespace.
+- Dossier record/version writes, all relation projections and one audit event are committed in the same transaction.
+- Existing dossier revisions require `expected_current_version`; the current-version pointer update is conditional, preventing stale overwrites.
+- Relation IDs are checked for global reuse before writes; database uniqueness remains the final concurrent-writer guard.
+- SQLite unique/locked write conflicts surface as `DID_CONCURRENT_WRITE_CONFLICT`; no automatic retry occurs.
+- Commit exceptions surface as `DID_COMMIT_OUTCOME_UNCERTAIN`, requiring exact-revision reread before retry.
+- All post-commit read-back exceptions or mismatches return `COMMITTED_READBACK_UNVERIFIED`; they are not reported as transaction rollback.
 - Relation context pins the dossier revision and exact input ObjectRef/hash.
 - Identical payload plus identical relation envelope returns UNCHANGED; identical payload with a different relation envelope is rejected.
 - Changed payload appends a version and preserves prior relation projections.
@@ -475,29 +487,35 @@ The first atomic persistence primitive and a focused standalone test script have
 ### Focused test source
 
 - `AGI_php/tests/al272_68_atomic_did_persistence.php` creates an isolated in-memory SQLite database from existing schema 001.
-- It covers initial persistence, exact input revision/hash, idempotency, relation-envelope conflict, candidate-only status, append-only revision behavior, and injected relation-insert rollback including namespace/event counts.
+- It covers initial persistence, exact input revision/hash, idempotency, relation-envelope conflict, candidate-only status, append-only revision behavior, unprovisioned namespace rejection, stale/missing expected-version rejection, relation-ID collision, nested-transaction rejection and injected relation/event rollback.
+- The harness currently contains 23 authored assertions (10 explicit rejection scenarios); it remains NOT RUN.
 - Test source has been added but has NOT been executed. Fixtures remain NOT_STARTED as a separately governed EXP-192 activity.
 - PHP lint, local runtime, PDO SQLite availability and all test outcomes remain unverified.
 - GitHub Actions/CI were not invoked.
 
 The implementation is intentionally a first repository primitive, not yet the full DID envelope validator, assembly service, replay service or external-owner adapter.
 
-## 17. Open questions before implementation
+## 18. Resolved implementation decisions and remaining questions
 
-1. Which existing namespace is authorized for scientific candidate dossiers in the initialized database?
-2. Does the MemoryRepository event helper support the required single transaction without nested transaction behavior?
-3. Should the atomic API be a new MemoryRepository method or a factored internal transaction primitive shared by existing write methods?
-4. What exact uniqueness/idempotency policy applies to a stable dossier logical key?
-5. How should old dossier-revision relation projections be enumerated without a dedicated schema column?
-6. Is relation context JSON adequate for exact revision pinning and impact queries?
-7. Which existing test database factory supports failure injection at each write stage?
+### Resolved by source inspection and first hardening pass
+
+1. Namespace provisioning is an explicit prerequisite. `storeRecordWithRelations()` rejects an absent namespace with `DID_NAMESPACE_NOT_CONFIGURED`; it does not create one.
+2. The existing `MemoryRepository::begin()` rejects nested transactions; the DID method preserves that contract and has a focused test.
+3. The first atomic API belongs inside the existing MemoryRepository; no parallel repository is introduced.
+4. Logical identity uniqueness is enforced by the existing SQL UNIQUE(namespace_id, record_type, logical_key) constraint. Changed revisions additionally require `expected_current_version`.
+5. Historical relation projections are enumerated by the immutable `dossier_revision` value in relation context.
+6. Relation context remains a revision-scoped projection; the full immutable DID payload remains authoritative for the internal graph.
+15. Read-back occurs after COMMIT. Read-back failure returns `COMMITTED_READBACK_UNVERIFIED`; it never claims rollback or success verification.
+
+### Still open before the full assembly/replay service
+
+7. Which test database factory is canonical for the full PHP test suite and CI?
 8. Which migration bootstrap command is authoritative in local and CI environments?
-9. Can the existing event payload represent dossier persistence without duplicating oversized graph content?
+9. Can the existing event payload represent persistence without duplicating oversized graph content?
 10. What maximum graph size and serialized payload budget should the first slice enforce?
 11. Which adapter will resolve AL-050/107/113/131/224/239/272 owner objects into exact Memory Core references?
 12. How are external-owner objects represented before local Memory Core projection exists?
 13. Which existing dependency-impact service can mark dependent dossiers stale without mutating immutable versions?
 14. How should a future reader handle a newer DID envelope schema?
-15. Should read-back verification occur before commit or as a post-commit receipt with explicit COMMITTED_READBACK_UNVERIFIED recovery semantics?
 
-The atomic MemoryRepository primitive and focused test source are now present. The remaining correctness questions must be resolved before the full assembly/replay service is implemented; no new migration is currently justified.
+The repository primitive is source-added but unexecuted. These decisions do not authorize a schema migration, full service implementation or runtime activation.
