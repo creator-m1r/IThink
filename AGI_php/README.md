@@ -885,6 +885,6 @@ See [AL-265 architecture](../docs/architecture/AL-AR04-265/00AR-04_AL-AR04-265_D
 
 The mapper enumerates every cross-product prediction pair for every unordered hypothesis pair, preserves hypothesis versions, reports missing operationalizations and measurement context, and emits a deterministic SHA-256 digest. Even a fully comparable map is explicitly NOT a scientific verdict and does not select an experiment or invoke AL-123-03.
 
-Focused harness: 30 assertions authored (26 direct checks + 4 rejection scenarios), NOT RUN. EXP-142: 40 scenarios, NOT_STARTED. PHP lint, full suite and CI NOT RUN.
+Focused harness: 31 assertions authored (26 direct checks + 5 rejection scenarios), NOT RUN. EXP-142: 40 scenarios, NOT_STARTED. PHP lint, full suite and CI NOT RUN.
 
 See [AL-266 architecture](../docs/architecture/AL-AR04-266/00AR-04_AL-AR04-266_PAIRWISE_PREDICTION_MAPPING.md) and [EXP-142](../docs/experiments/142_AL266_PAIRWISE_PREDICTION_MAPPING_VALIDATION_PLAN.md).
