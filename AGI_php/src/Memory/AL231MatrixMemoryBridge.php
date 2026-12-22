@@ -90,6 +90,13 @@ final class AL231MatrixMemoryBridge
         string $actor
     ): array {
         if (($claimAssessment['schema_id'] ?? null) !== 'ithink.independent-scientific-claim-assessment'
+            || ($claimAssessment['schema_version'] ?? null) !== '1.0.0'
+            || !in_array($claimAssessment['verdict'] ?? null, [
+                'SUPPORTED_WITHIN_DECLARED_SCOPE', 'SUPPORTED_WITH_LIMITATIONS',
+                'INSUFFICIENT_SUPPORT', 'INCONCLUSIVE', 'INVALID_EVIDENCE',
+            ], true)
+            || !is_string($claimAssessment['report_sha256'] ?? null)
+            || preg_match('/^[a-f0-9]{64}$/D', $claimAssessment['report_sha256']) !== 1
             || !is_array($claimAssessment['claims'] ?? null)
             || ($claimAssessment['claims']['claim_truth_established'] ?? null) !== false
             || ($claimAssessment['claims']['knowledge_promoted'] ?? null) !== false
@@ -97,6 +104,12 @@ final class AL231MatrixMemoryBridge
             || ($claimAssessment['claims']['execution_performed'] ?? null) !== false
             || !is_array($claimAssessment['evidence'] ?? null)) {
             throw new InvalidArgumentException('AL264_AL261_ASSESSMENT_ENVELOPE_INVALID');
+        }
+        $assessmentCopy = $claimAssessment;
+        unset($assessmentCopy['report_sha256']);
+        $expectedAssessmentDigest = hash('sha256', ReplayPlanValidator::canonicalJson($assessmentCopy));
+        if (!hash_equals($expectedAssessmentDigest, $claimAssessment['report_sha256'])) {
+            throw new InvalidArgumentException('AL264_AL261_ASSESSMENT_DIGEST_MISMATCH');
         }
         $dimensionAssessments = $claimAssessment['evidence']['dimension_assessments'] ?? null;
         $bundle = $claimAssessment['evidence']['evidence_bundle'] ?? null;
