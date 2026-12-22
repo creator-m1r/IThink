@@ -249,7 +249,7 @@ Comparator принимает точный profile (`comparator_id`, `version`, 
 
 - `EXACT_BYTES` — прямое сравнение двух binary-safe byte strings; возвращает SHA-256 и byte length для аудита.
 - `SHA256` — вычисляет SHA-256 каждого переданного byte string и сравнивает digest.
-- `CANONICAL_JSON` — разбирает обе JSON-строки, рекурсивно сортирует ключи объектов, сохраняет порядок массивов и различие JSON number representations; некорректный JSON даёт `INVALID_INPUT`, а не fallback.
+- `CANONICAL_JSON` — разбирает обе JSON-строки, рекурсивно сортирует ключи объектов, сохраняет порядок массивов и различие JSON number representations; некорректный JSON даёт `INVALID_INPUT`, а не fallback. PHP JSON parser не выявляет duplicate object keys отдельно и не гарантирует точность целых чисел за пределами числового диапазона runtime; для таких данных использовать EXACT_BYTES/SHA256.
 - `NUMERIC_TOLERANCE` — сравнивает конечные числовые значения только при точном совпадении единиц. Не выполняет автоматическое преобразование единиц.
 
 Для численного профиля заранее фиксируются `unit`, неотрицательный конечный `tolerance` и `uncertainty_model`. Модели: `NONE`, `INDEPENDENT_STANDARD_UNCERTAINTY`, `CORRELATED_STANDARD_UNCERTAINTY`. При ненулевой модели обе записи обязаны содержать конечную неотрицательную standard uncertainty. Для коррелированной модели profile обязан содержать `correlation_coefficient` в диапазоне [-1, 1]. Комбинированная неопределённость:
@@ -258,7 +258,7 @@ Comparator принимает точный profile (`comparator_id`, `version`, 
 u_c = \sqrt{u_L^2 + u_R^2 - 2\rho u_L u_R}
 ]
 
-Профиль также фиксирует неотрицательный `coverage_factor=k`. Сравнение использует guard-band rule: (d=|x_L-x_R|), (L=\max(0,d-ku_c)), (U=d+ku_c). Результат `MATCH`, если (U\le tolerance); `MISMATCH`, если (L>tolerance); иначе `INDETERMINATE`. Это формальная реализация именно объявленного профиля, а не утверждение, что выбранная модель неопределённости или k научно корректны.
+Профиль также фиксирует неотрицательный `coverage_factor=k`. Сравнение использует guard-band rule: (d=|x_L-x_R|), (L=\max(0,d-ku_c)), (U=d+ku_c). Результат `MATCH`, если (U\le tolerance); `MISMATCH`, если (L>tolerance); иначе `INDETERMINATE`. Это формальная реализация именно объявленного профиля, а не утверждение, что выбранная модель неопределённости или k научно корректны. Standard uncertainty предполагается выраженной в той же единице, что и измеряемое значение; suitability модели, rho и k требует отдельного метрологического обоснования.
 
 Любая отсутствующая неопределённость, несовместимая единица, отрицательный tolerance, нечисловое/бесконечное значение, неподдерживаемая модель или некорректная корреляция дают явный `INVALID_INPUT`/`INVALID_PROFILE`. Модель `NONE` не допускает переданные uncertainty values, чтобы они не игнорировались молча.
 
@@ -393,8 +393,8 @@ Comparator не читает файлы, не проверяет artifact bytes 
 - `AGI_php/tests/al186_execution_record.php` — harness с 34 assertions.
 - `AGI_php/tests/al186_replay_plan.php` — harness с 44 assertions.
 - `AGI_php/tests/al186_environment_independence.php` — harness с 31 assertions.
-- `AGI_php/tests/al186_reproduction_comparator.php` — harness с 28 assertions.
-- Все шесть harness зарегистрированы в локальном `AGI_php/tests/run.php`; 174 assertions написаны, но не запускались.
+- `AGI_php/tests/al186_reproduction_comparator.php` — harness с 29 assertions.
+- Все шесть harness зарегистрированы в локальном `AGI_php/tests/run.php`; 175 assertions написаны, но не запускались.
 
 EnvironmentIndependenceAssessor намеренно не доказывает независимость физического узла: различие machine identifiers остаётся неаутентифицированным наблюдением. Совпадение runtime, зависимостей, библиотек, контейнера или внешних сервисов фиксируется как возможная общая причина. Неизвестное не трактуется как независимость.
 
