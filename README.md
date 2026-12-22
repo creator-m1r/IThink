@@ -353,3 +353,12 @@ A source-preserving transfer package from the private `creator-m1r/mir_web` repo
 - **Rita corpus partitioner:** [код](AGI_php/src/Integration/MirWeb/LearningCorpusPartitioner.php) переносит детерминированное разделение текста на learn/check с контрольным holdout; [тест](AGI_php/tests/mir_web_corpus_partitioner.php), [EXP-108](docs/experiments/108_MIR_WEB_CORPUS_PARTITIONER.md), NOT_STARTED.
 
 - **Rita graph rings:** [реализация](AGI_php/src/Integration/MirWeb/KnowledgeGraphRingTraversal.php) переносит детерминированный поиск по кольцам, nearest-path и analogy candidates; [тест](AGI_php/tests/mir_web_graph_ring_traversal.php), [EXP-109](docs/experiments/109_MIR_WEB_GRAPH_RING_TRAVERSAL.md), NOT_STARTED.
+
+
+## Вычислительная среда и независимое воспроизведение
+
+- [AL-186](docs/human-thought-algorithms/186_COMPUTATIONAL_ENVIRONMENT_CAPTURE_AND_INDEPENDENT_REPRODUCTION.md) — фиксация вычислительной среды, provenance workflow, отдельные записи первоначального и повторного запуска, оценка независимости и сравнение результатов с учётом неопределённости.
+- [Research 14](docs/sources/14_COMPUTATIONAL_ENVIRONMENT_PROVENANCE_AND_REPRODUCIBILITY.md) — научные и технические основания.
+- [EXP-118](docs/experiments/118_AL186_ENVIRONMENT_AND_REPRODUCIBILITY_VALIDATION_PLAN.md) — 98 сценариев ручной валидации; все NOT_STARTED.
+
+AL-186 имеет статус L1: спецификация создана, реализация и независимое воспроизведение не заявляются. GitHub Actions/CI не запускать без отдельного разрешения владельца.
