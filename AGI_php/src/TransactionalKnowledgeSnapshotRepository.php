@@ -68,7 +68,7 @@ final class TransactionalKnowledgeSnapshotRepository
         $snapshotFingerprint = hash('sha256', $snapshotJson);
         $indexJson = $this->encode($dependencyIndex);
         $modelJson = $this->encode($model);
-        $events = is_array($snapshot['events'] ?? null) ? $snapshot['events'] : [];
+        $events = is_array($snapshot['events'] ?? null) ? array_values($snapshot['events']) : [];
         foreach ($events as $event) {
             if (!is_array($event)) {
                 return $this->failure('SNAPSHOT_INVALID', ['code'=>'SNAPSHOT_EVENT_INVALID']);
