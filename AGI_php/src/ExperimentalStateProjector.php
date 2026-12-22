@@ -19,7 +19,7 @@ final class ExperimentalStateProjector
 
     private const EVENT_TYPES = [
         'EXPERIMENT_REGISTERED', 'PROTOCOL_FROZEN', 'AUTHORIZATION_RECORDED',
-        'RUN_STARTED', 'ACTION_RECORDED', 'DEVIATION_RECORDED',
+        'RUN_STARTED', 'ACTION_RECORDED', 'DEVIATION_RECORDED', 'DEVIATION_ASSESSMENT_RECORDED',
         'OBSERVATION_CAPTURED', 'MEASUREMENT_CAPTURED', 'RAW_ARTIFACT_REGISTERED',
         'ANALYSIS_EXECUTED', 'RESULT_CLASSIFIED', 'RUN_ABORTED', 'RUN_COMPLETED',
         'HYPOTHESIS_REVIEW_REQUESTED', 'HYPOTHESIS_VERSION_SUPERSEDED',
@@ -245,7 +245,8 @@ final class ExperimentalStateProjector
                                 'status' => 'RUNNING', 'start_event_id' => $eventId,
                                 'authorization_id' => $authorizationId,
                                 'event_ids' => [$eventId], 'artifact_ids' => [],
-                                'deviation_pending' => false, 'analysis_event_id' => null,
+                                'deviation_pending' => false, 'deviation_ids' => [], 'deviation_statuses' => [],
+                                'invalidated_by_deviation' => false, 'analysis_event_id' => null,
                                 'result_event_id' => null,
                             ];
                         }
@@ -285,17 +286,39 @@ final class ExperimentalStateProjector
                             if ($valid) {
                                 $runs[$runId]['event_ids'][] = $eventId;
                                 if ($eventType === 'DEVIATION_RECORDED') {
-                                    $impactAssessment = $payload['impact_assessment'] ?? null;
-                                    if (!$this->nonEmptyString($impactAssessment)
-                                        || in_array(strtoupper(trim((string) $impactAssessment)), ['PENDING', 'PENDING_REVIEW', 'UNKNOWN', 'IMPACT_UNKNOWN'], true)) {
-                                        $runs[$runId]['deviation_pending'] = true;
-                                    }
+                                    $runs[$runId]['deviation_pending'] = true;
+                                    $runs[$runId]['deviation_ids'][] = $eventId;
+                                    $runs[$runId]['deviation_statuses'][$eventId] = 'PENDING';
                                 }
                                 foreach ($newArtifactRecords as $artifactId => $record) {
                                     $artifacts[$artifactId] = $record;
                                     $runs[$runId]['artifact_ids'][] = $artifactId;
                                 }
                             }
+                        }
+                        break;
+
+                    case 'DEVIATION_ASSESSMENT_RECORDED':
+                        $runId = $payload['run_id'] ?? null;
+                        $deviationEventId = $payload['deviation_event_id'] ?? null;
+                        $assessmentStatus = $payload['assessment_status'] ?? null;
+                        $allowedAssessments = ['ASSESSED_NO_MATERIAL_IMPACT', 'ASSESSED_WITH_LIMITATION', 'INVALIDATES_RUN', 'UNRESOLVED'];
+                        if (!$this->nonEmptyString($runId) || !isset($runs[$runId]) || $runs[$runId]['status'] !== 'RUNNING'
+                            || !is_string($deviationEventId) || !in_array($deviationEventId, $runs[$runId]['deviation_ids'], true)
+                            || isset($runs[$runId]['deviation_statuses'][$deviationEventId]) && $runs[$runId]['deviation_statuses'][$deviationEventId] !== 'PENDING'
+                            || !in_array($assessmentStatus, $allowedAssessments, true)
+                            || !$this->nonEmptyString($payload['rationale'] ?? null)
+                            || !$this->nonEmptyString($payload['reviewer_id'] ?? null)) {
+                            $valid = false;
+                            $code = 'DEVIATION_ASSESSMENT_INVALID';
+                            $message = 'Deviation assessment must reference one pending deviation in the same active run and include a supported status, rationale and reviewer.';
+                        } else {
+                            $runs[$runId]['deviation_statuses'][$deviationEventId] = $assessmentStatus;
+                            $runs[$runId]['invalidated_by_deviation'] = $runs[$runId]['invalidated_by_deviation'] || $assessmentStatus === 'INVALIDATES_RUN';
+                            $runs[$runId]['deviation_pending'] = in_array('PENDING', $runs[$runId]['deviation_statuses'], true)
+                                || in_array('UNRESOLVED', $runs[$runId]['deviation_statuses'], true);
+                            $runs[$runId]['event_ids'][] = $eventId;
+                            $related[] = $deviationEventId;
                         }
                         break;
 
@@ -306,6 +329,14 @@ final class ExperimentalStateProjector
                             $valid = false;
                             $code = 'RUN_TERMINAL_TRANSITION_INVALID';
                             $message = 'A run can be terminated exactly once and only from RUNNING.';
+                        } elseif ($eventType === 'RUN_COMPLETED' && $runs[$runId]['deviation_pending']) {
+                            $valid = false;
+                            $code = 'RUN_COMPLETION_BLOCKED_BY_UNASSESSED_DEVIATION';
+                            $message = 'A run cannot be marked completed while any deviation remains pending or unresolved.';
+                        } elseif ($eventType === 'RUN_COMPLETED' && $runs[$runId]['invalidated_by_deviation']) {
+                            $valid = false;
+                            $code = 'RUN_COMPLETION_BLOCKED_BY_INVALIDATING_DEVIATION';
+                            $message = 'A run invalidated by a deviation cannot be marked completed; it must be aborted or reviewed under a separate procedure.';
                         } elseif ($eventType === 'RUN_ABORTED' && !$this->nonEmptyString($payload['abort_reason'] ?? null)) {
                             $valid = false;
                             $code = 'ABORT_REASON_MISSING';
@@ -494,6 +525,7 @@ final class ExperimentalStateProjector
             'open_review_request_ids' => $openReviewIds,
             'closed_review_request_ids' => array_keys($closedReviews),
             'pending_deviation_run_ids' => $pendingDeviationRunIds,
+            'invalidated_run_ids' => array_values(array_keys(array_filter($runs, static fn(array $run): bool => $run['invalidated_by_deviation']))),
             'corrections' => $corrections,
             'violations' => $violations,
             'warnings' => $warnings,
@@ -551,6 +583,7 @@ final class ExperimentalStateProjector
             'open_review_request_ids' => [],
             'closed_review_request_ids' => [],
             'pending_deviation_run_ids' => [],
+            'invalidated_run_ids' => [],
             'corrections' => [],
             'violations' => [$this->violation($code, 0, null, null, 'No events were supplied.')],
             'warnings' => [],
