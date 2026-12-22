@@ -496,3 +496,9 @@ AL-186: спецификация L1 и начальный PHP-срез (Environm
 
 - [AL-AR04-272-40 — Scientific Knowledge Synthesis, Meta-Analysis and Evidence Integration](docs/architecture/00AR-04_AL-AR04-272-40_SCIENTIFIC_KNOWLEDGE_SYNTHESIS_META_ANALYSIS_AND_EVIDENCE_INTEGRATION.md) — систематический поиск и сопоставление исследований, разрешение идентичности публикаций/исследований/когорт, проверка зависимости выборок, сравнимости конструктов и оценка риска смещения, неоднородности и достоверности совокупности свидетельств.
 - [EXP-164 — проверка синтеза свидетельств и метаанализа](docs/experiments/164_AL272_40_EVIDENCE_SYNTHESIS_AND_META_ANALYSIS_VALIDATION_PLAN.md) — 170 сценариев, NOT_STARTED.
+
+
+## Построение графа знаний и семантическая интеграция
+
+- [AL-AR04-272-41 — Knowledge Graph Construction, Semantic Integration and Scientific Concept Discovery](docs/architecture/00AR-04_AL-AR04-272-41_KNOWLEDGE_GRAPH_CONSTRUCTION_SEMANTIC_INTEGRATION_AND_SCIENTIFIC_CONCEPT_DISCOVERY.md) — извлечение и разрешение сущностей и понятий, контекстные и n-арные отношения, процессы и состояния, единицы измерения, временная семантика, происхождение, неопределённость, противоречия, онтологическое выравнивание и обнаружение новых научных структур.
+- [EXP-165 — проверка графа знаний и семантической интеграции](docs/experiments/165_AL272_41_KNOWLEDGE_GRAPH_AND_SEMANTIC_INTEGRATION_VALIDATION_PLAN.md) — 160 сценариев, NOT_STARTED.
