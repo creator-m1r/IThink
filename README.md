@@ -634,3 +634,9 @@ AL-186: спецификация L1 и начальный PHP-срез (Environm
 
 - [AL-AR04-272-63 — Autonomous Scientific Discovery, Curiosity-Driven Exploration and Knowledge Acquisition](docs/architecture/00AR-04_AL-AR04-272-63_AUTONOMOUS_SCIENTIFIC_DISCOVERY_CURIOSITY_DRIVEN_EXPLORATION_AND_KNOWLEDGE_ACQUISITION.md) — обнаружение пробелов в знаниях, генерация вопросов и конкурирующих гипотез, активный выбор доказательств, оценка новизны и информационной ценности, фальсификация, репликация и управляемое человеком пополнение знаний.
 - [EXP-187 — проверка научного открытия](docs/experiments/187_AL272_63_SCIENTIFIC_DISCOVERY_AND_CURIOSITY_VALIDATION_PLAN.md) — 320 сценариев в десяти группах; NOT_STARTED.
+
+
+## Формирование научных понятий и построение теорий
+
+- [AL-AR04-272-64 — Scientific Concept Formation, Novel Knowledge Representation and Theory Construction](docs/architecture/00AR-04_AL-AR04-272-64_SCIENTIFIC_CONCEPT_FORMATION_NOVEL_KNOWLEDGE_REPRESENTATION_AND_THEORY_CONSTRUCTION.md) — построение формальных понятий, определений, классификаций, отношений, закономерностей и научных теорий с сохранением доказательств, контекста и истории изменений.
+- [EXP-188 — проверка формирования понятий и теорий](docs/experiments/188_AL272_64_CONCEPT_FORMATION_AND_THEORY_CONSTRUCTION_VALIDATION_PLAN.md) — 320 сценариев в десяти группах; NOT_STARTED.
