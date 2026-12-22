@@ -622,3 +622,9 @@ AL-186: спецификация L1 и начальный PHP-срез (Environm
 
 - [AL-AR04-272-61 — Causal Planning, Goal-Directed Intervention and Consequence Optimization](docs/architecture/00AR-04_AL-AR04-272-61_CAUSAL_PLANNING_GOAL_DIRECTED_INTERVENTION_AND_CONSEQUENCE_OPTIMIZATION.md) — формализация целей, контракты действий, обратное регрессионное планирование, прямое причинное распространение последствий, временные и ресурсные ограничения, риск, неопределённость, многокритериальное сравнение и управляемая передача плана.
 - [EXP-185 — проверка причинного планирования](docs/experiments/185_AL272_61_CAUSAL_PLANNING_VALIDATION_PLAN.md) — 320 сценариев, NOT_STARTED.
+
+
+## Адаптивное управление и замкнутое поддержание целей
+
+- [AL-AR04-272-62 — Adaptive Control, Feedback Regulation and Closed-Loop Goal Maintenance](docs/architecture/00AR-04_AL-AR04-272-62_ADAPTIVE_CONTROL_FEEDBACK_REGULATION_AND_CLOSED_LOOP_GOAL_MAINTENANCE.md) — наблюдения и оценка состояния, диагностика отклонений, обратная связь, PID/anti-windup, MPC, устойчивость, безопасные ограничения, адаптация под управлением человека и изолированное моделирование.
+- [EXP-186 — проверка адаптивного управления]( docs/experiments/186_AL272_62_ADAPTIVE_CONTROL_AND_CLOSED_LOOP_VALIDATION_PLAN.md) — 320 сценариев, NOT_STARTED.
