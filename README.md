@@ -544,3 +544,9 @@ AL-186: спецификация L1 и начальный PHP-срез (Environm
 
 - [AL-AR04-272-48 — System Dynamics, Feedback Control, Stability Analysis and Self-Regulating Systems](docs/architecture/00AR-04_AL-AR04-272-48_SYSTEM_DYNAMICS_FEEDBACK_CONTROL_STABILITY_ANALYSIS_AND_SELF_REGULATING_SYSTEMS.md) — динамические системы, обратные связи, накопления и задержки, равновесия, устойчивость Ляпунова, линеаризация, робастность, задержанные/гибридные системы, бифуркации, саморегуляция и анализ предложений регуляторов.
 - [EXP-172 — проверка динамики, устойчивости и обратных связей](docs/experiments/172_AL272_48_SYSTEM_DYNAMICS_STABILITY_AND_FEEDBACK_VALIDATION_PLAN.md) — 275 сценариев, NOT_STARTED.
+
+
+## Теория информации и оптимальное получение знаний
+
+- [AL-AR04-272-49 — Information Theory, Entropy, Information Gain and Optimal Information Acquisition](docs/architecture/00AR-04_AL-AR04-272-49_INFORMATION_THEORY_ENTROPY_INFORMATION_GAIN_AND_OPTIMAL_INFORMATION_ACQUISITION.md) — энтропия, условная энтропия, KL-дивергенция, взаимная информация, ожидаемый прирост информации, ценность информации для решений, активное получение данных, избыточность источников, последовательный выбор исследований и критерии остановки.
+- [EXP-173 — проверка прироста информации и приобретения знаний](docs/experiments/173_AL272_49_INFORMATION_GAIN_AND_INFORMATION_ACQUISITION_VALIDATION_PLAN.md) — 250 сценариев, NOT_STARTED.
