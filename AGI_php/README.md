@@ -329,7 +329,7 @@ The Engine's episodic buffer and structured rule store use SQL when a repository
 
 ## Experimental event history (AL-182)
 
-Migration 009 is installed by `MemoryDatabase::installSchema()`. `ExperimentEventLedger` records experiment registration, protocol/version references, authorization records, actions, deviations, observations, measurements, artifact digests, corrections, analysis and review requests. Event rows are append-only in SQLite; the current head is a compare-and-swap index. Corrections are new events and never rewrite old event payloads.
+Migration 009 is installed by `MemoryDatabase::installSchema()`. `ExperimentEventLedger` records experiment registration, protocol/version references, authorization records, actions, deviations, explicit deviation assessments, observations, measurements, artifact digests, corrections, analysis and review requests. Event rows are append-only in SQLite; the current head is a compare-and-swap index. Corrections are new events and never rewrite old event payloads.
 
 ```php
 use IThink\AgiPhp\Memory\MemoryDatabase;
@@ -355,7 +355,7 @@ A successful local integrity check is not proof of authenticity, scientific vali
 
 ## Experimental lifecycle state projection (AL-183)
 
-`ExperimentalStateProjector::project($events)` replays AL-182 event objects in sequence order and validates protocol freeze, run-scoped external authorization records, isolated run lifecycles, acquisition boundaries, analysis/result prerequisites, hypothesis review and dependency-recheck ordering, and correction references. It returns a versioned state projection with structured violations and timestamp warnings. Invalid transitions do not update the projected lifecycle state.
+`ExperimentalStateProjector::project($events)` replays AL-182 event objects in sequence order and validates protocol freeze, run-scoped external authorization records, isolated run lifecycles, acquisition boundaries, mandatory deviation assessment before run completion, analysis/result prerequisites, hypothesis review and dependency-recheck ordering, and correction references. It returns a versioned state projection with structured violations and timestamp warnings. Invalid transitions do not update the projected lifecycle state.
 
 The projector does not verify the AL-182 hash chain itself. Call `ExperimentEventLedger::verifyIntegrity()` before `loadEvents()` and projection. It does not grant authorization, execute equipment, verify the real-world signer, or promote hypotheses. See [AL-183](../docs/human-thought-algorithms/183_EXPERIMENTAL_LIFECYCLE_STATE_MACHINE_AND_EVENT_SEQUENCE_VALIDATION.md), [Research 11](../docs/sources/11_PROVENANCE_CONSTRAINTS_EVENT_ORDERING_AND_WORKFLOW_STATE_MACHINES.md), and [EXP-115](../docs/experiments/115_AL183_EXPERIMENTAL_STATE_MACHINE_VALIDATION_PLAN.md).
 
