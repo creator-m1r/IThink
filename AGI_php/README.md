@@ -888,3 +888,15 @@ The mapper enumerates every cross-product prediction pair for every unordered hy
 Focused harness: 31 assertions authored (26 direct checks + 5 rejection scenarios), NOT RUN. EXP-142: 40 scenarios, NOT_STARTED. PHP lint, full suite and CI NOT RUN.
 
 See [AL-266 architecture](../docs/architecture/AL-AR04-266/00AR-04_AL-AR04-266_PAIRWISE_PREDICTION_MAPPING.md) and [EXP-142](../docs/experiments/142_AL266_PAIRWISE_PREDICTION_MAPPING_VALIDATION_PLAN.md).
+
+## AL-AR04-267 — Experiment Candidate Space
+
+`Analysis\\AL123ExperimentCandidateSpaceCompiler` implements the candidate-space compilation step AL-123-03. It consumes the verified AL-265 intake packet, the AL-266 typed pairwise prediction map, explicit candidate proposals and an explicit search-coverage declaration. It independently recomputes both parent SHA-256 digests and requires exact map-to-intake provenance.
+
+Candidate families distinguish repeated observations, independent measurement channels, hidden-variable measurements, temporal changes, natural/quasi experiments, controlled interventions, simulations and independent replications. Candidate declarations preserve goal, operation, conditions, measured outputs, possible outcomes, resource requirements, permissions, availability, unavailability reasons, safety state, reversibility and provenance references. Unavailable candidates remain in the output; UNKNOWN does not become AVAILABLE or safe. Search completeness is bounded to declared search coverage and never claims global exhaustiveness.
+
+The compiler does not autonomously invent physical actions, assess actual safety or feasibility, assess discriminability, compute diagnostic utility, rank/select experiments, authorize actions, lock protocols, execute experiments or promote knowledge. A complete declaration is not scientific validity or permission to act.
+
+Focused harness: 29 assertions authored (20 direct checks + 9 rejection scenarios), NOT RUN. EXP-143: 40 scenarios, NOT_STARTED. PHP lint, full suite and CI NOT RUN.
+
+See [AL-267 architecture](../docs/architecture/AL-AR04-267/00AR-04_AL-AR04-267_EXPERIMENT_CANDIDATE_SPACE.md) and [EXP-143](../docs/experiments/143_AL267_EXPERIMENT_CANDIDATE_SPACE_VALIDATION_PLAN.md).
