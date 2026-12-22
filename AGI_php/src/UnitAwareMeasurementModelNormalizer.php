@@ -79,14 +79,14 @@ final class UnitAwareMeasurementModelNormalizer
 
             $valueConversion = $this->unitEngine->convert([
                 'value' => $input['value'], 'from_unit' => $input['from_unit'],
-                'to_unit' => $input['to_unit'], 'quantity_kind' => $kind,
+                'to_unit' => $input['to_unit'], 'quantity_kind' => $this->unitEngineKind($input['from_unit'], $input['to_unit'], $kind),
             ]);
             if (($valueConversion['status'] ?? null) !== 'CONVERTED') {
                 $issues[] = $this->issue('INPUT_UNIT_CONVERSION_FAILED', $path, $valueConversion['issues'] ?? []);
                 continue;
             }
             // Covariance and differentials use interval semantics for affine point units.
-            $differentialKind = $kind === 'point' ? 'interval' : $kind;
+            $differentialKind = $kind === 'point' ? 'interval' : $this->unitEngineKind($input['from_unit'], $input['to_unit'], $kind);
             $scaleConversion = $this->unitEngine->convert([
                 'value' => 1.0, 'from_unit' => $input['from_unit'],
                 'to_unit' => $input['to_unit'], 'quantity_kind' => $differentialKind,
@@ -138,7 +138,7 @@ final class UnitAwareMeasurementModelNormalizer
         if (count($normalizedInputs) !== $n) $issues[] = $this->issue('INPUT_NORMALIZATION_INCOMPLETE', 'input_quantities');
         if ($issues !== []) return $this->report('INVALID', $model, $issues, $warnings, null);
 
-        $outputDifferentialKind = $outputKind === 'point' ? 'interval' : $outputKind;
+        $outputDifferentialKind = $outputKind === 'point' ? 'interval' : $this->unitEngineKind($model['output_from_unit'], $model['output_to_unit'], $outputKind);
         $outputScaleResult = $this->unitEngine->convert([
             'value' => 1.0, 'from_unit' => $model['output_from_unit'],
             'to_unit' => $model['output_to_unit'], 'quantity_kind' => $outputDifferentialKind,
@@ -160,7 +160,7 @@ final class UnitAwareMeasurementModelNormalizer
             } else {
                 $outputValueRecord = $this->unitEngine->convert([
                     'value' => $model['output_value'], 'from_unit' => $model['output_from_unit'],
-                    'to_unit' => $model['output_to_unit'], 'quantity_kind' => $outputKind,
+                    'to_unit' => $model['output_to_unit'], 'quantity_kind' => $this->unitEngineKind($model['output_from_unit'], $model['output_to_unit'], $outputKind),
                 ]);
                 if (($outputValueRecord['status'] ?? null) !== 'CONVERTED') {
                     $issues[] = $this->issue('OUTPUT_VALUE_CONVERSION_FAILED', 'output_value', $outputValueRecord['issues'] ?? []);
@@ -275,6 +275,22 @@ final class UnitAwareMeasurementModelNormalizer
         );
         $details['provenance_record'] = $provenance;
         return $this->report('NORMALIZED', $model, $issues, $warnings, $details);
+    }
+
+    /**
+     * AL-186.16 models affine temperature intervals separately. For an interval
+     * expressed in ordinary linear units (for example metres or seconds), use
+     * the unit engine's linear conversion path; both paths are offset-free.
+     */
+    private function unitEngineKind(string $from, string $to, string $requested): string
+    {
+        if ($requested !== 'interval') return $requested;
+        $fromDescription = $this->unitEngine->describe($from);
+        $toDescription = $this->unitEngine->describe($to);
+        $fromKind = $fromDescription['unit']['kind'] ?? null;
+        $toKind = $toDescription['unit']['kind'] ?? null;
+        if ($fromKind === 'linear' && $toKind === 'linear') return 'linear';
+        return 'interval';
     }
 
     private function finite(mixed $value): bool
