@@ -394,12 +394,12 @@ ECE допускается только с раскрытием binning, sample 
 
 ## 12. Следующий технический этап
 
-1. Составить точный mapping AL-250 к структурам TransferAssessment AL-018, TransferReport AL-034, TransferValidationRecord AL-163, HeldOutEnvironmentValidation AL-165 и Transfer Certificate AL-249.
-2. Проверить, какие поля уже доступны в SQL Memory Core и event ledger; миграции не создавать.
-3. Реализовать детерминированный evaluation harness для synthetic known-outcome transfer tasks.
-4. Проверить leakage и split по domain/task/time.
-5. Добавить calibration, ranking, abstention и negative-transfer metrics.
-6. Провести независимую репликацию.
-7. Только после evidence review обсуждать promotion профиля в runtime.
+Интеграционный аудит выполнен в [AL-AR04-251](00AR-04_AL-AR04-251_EXISTING_MEMORY_INTEGRATION_AND_TRANSFER_EVALUATION_TRACEABILITY.md) и [EXP-126](../experiments/126_AL251_MEMORY_INTEGRATION_AUDIT_AND_VALIDATION_PLAN.md). Следующий этап — read-only adapter и deterministic replay harness; затем append-only writer через существующий AL-182. Новые SQL migrations не требуются на этапе проектирования.
 
-**Итог:** AL-250 L1 задаёт проверяемый метаоценочный контур; код, калибровка и тесты не считаются выполненными.
+1. Реализовать read-only mapping к существующим AL-018/034/163/165/249 refs.
+2. Воспроизвести synthetic known-outcome evaluation из AL-182 event stream.
+3. Проверить typed AL250 payload, idempotency, stale-head rejection, correction, censoring and non-comparable outcomes.
+4. Сформировать versioned meta-profile через существующие memory_records/versions.
+5. Только после независимого тестирования обсуждать promotion профиля.
+
+**CI/GitHub Actions не запускать без отдельного разрешения владельца.**
