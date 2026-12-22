@@ -392,6 +392,7 @@ final class ExperimentEventLedger
         }
         $previous = self::GENESIS_HASH;
         $experimentId = $expectedExperimentId;
+        $seenEventIds = [];
         foreach ($events as $index => $eventValue) {
             $sequence = $index + 1;
             if (is_object($eventValue)) {
@@ -414,6 +415,10 @@ final class ExperimentEventLedger
                 $errors[] = 'EVENT_IDENTITY_OR_SEQUENCE_INVALID:' . $sequence;
                 continue;
             }
+            if (isset($seenEventIds[$id])) {
+                $errors[] = 'EVENT_ID_DUPLICATE:' . $sequence;
+            }
+            $seenEventIds[$id] = true;
             if ($experimentId === null) {
                 $experimentId = $currentExperimentId;
             }
