@@ -114,6 +114,9 @@ php tests/al181_experiment_protocol_auditor.php
 
 # Focused AL-182 append-only experiment event ledger checks
 php tests/al182_experiment_event_ledger.php
+
+# Focused AL-183 experimental lifecycle state projector checks
+php tests/al183_experimental_state_projector.php
 ```
 
 ## File Layout (AGI_php)
