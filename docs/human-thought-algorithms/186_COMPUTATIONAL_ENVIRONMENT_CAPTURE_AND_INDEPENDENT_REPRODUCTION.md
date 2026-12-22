@@ -395,8 +395,8 @@ Comparator не читает файлы, не проверяет artifact bytes 
 - `AGI_php/tests/al186_replay_plan.php` — harness с 44 assertions.
 - `AGI_php/tests/al186_environment_independence.php` — harness с 33 assertions.
 - `AGI_php/tests/al186_reproduction_comparator.php` — harness с 29 assertions.
-- `AGI_php/tests/al186_reproducibility_evidence.php` — сквозной harness с 32 assertions.
-- Все семь harness зарегистрированы в локальном `AGI_php/tests/run.php`; 210 assertions написаны, но не запускались.
+- `AGI_php/tests/al186_reproducibility_evidence.php` — сквозной harness с 33 assertions.
+- Все семь harness зарегистрированы в локальном `AGI_php/tests/run.php`; 211 assertions написаны, но не запускались.
 
 EnvironmentIndependenceAssessor намеренно не доказывает независимость физического узла: различие machine identifiers остаётся неаутентифицированным наблюдением. Совпадение runtime, зависимостей, библиотек, контейнера или внешних сервисов фиксируется как возможная общая причина. Неизвестное не трактуется как независимость.
 
@@ -405,7 +405,7 @@ ReproductionComparator применяет только digest-проверенн
 ReproducibilityEvidenceVerifier в текущем срезе:
 - принимает original/replay records, обе manifests, workflow, sealed plan, полный ordered AL-182 export + head hash и map фактически предоставленных artifact bytes;
 - независимо запускает структурные validators, пересчитывает manifest digests, сверяет cross-links и byte length/SHA-256 каждого переданного input/output/log artifact;
-- требует, чтобы каждый required input из ReplayPlan присутствовал в обоих ExecutionRecord с теми же digest и byte length;
+- требует, чтобы каждый required input из ReplayPlan присутствовал в обоих ExecutionRecord с теми же digest и byte length; дополнительные незапланированные входы также отклоняются как потенциально влияющие на результат;
 - проверяет AL-182 event-chain consistency, ссылки событий обоих запусков и plan, terminal event/head binding каждого запуска, а также chronology: original завершён → plan зарегистрирован → replay начат;
 - пересчитывает required matches; SHA256/EXACT_BYTES сравниваются по фактическим bytes, а expected digest проверяется отдельно. EXACT_VALUE сопоставляет обе стороны с preregistered expected value; BYTE_LENGTH проверяет обе длины;
 - не утверждает REPRODUCED, пока acceptance criteria не получили отдельный source-bound evaluator. В этой версии они явно остаются NOT_EVALUATED, поэтому итоговый reproduction claim остаётся false даже при успешной проверке остальных связей.
