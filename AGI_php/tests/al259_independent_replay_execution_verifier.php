@@ -4,6 +4,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/../src/autoload.php';
 
 use IThink\AgiPhp\IndependentReplayExecutionVerifier;
+use IThink\AgiPhp\ReplayApprovalEvidenceVerifier;
 use IThink\AgiPhp\ReplayArtifactEvidenceVerifier;
 use IThink\AgiPhp\ReplayExternalCheckpointVerifier;
 use IThink\AgiPhp\ReplayIsolationEvidenceVerifier;
