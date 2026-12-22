@@ -608,5 +608,5 @@ AL-186: спецификация L1 и начальный PHP-срез (Environm
 
 ## Разрешение когнитивных конфликтов и арбитраж доказательств
 
-- [AL-AR04-272-59 — Cognitive Conflict Resolution, Evidence Arbitration and Coherence Maintenance](`docs/architecture/00AR-04_AL-AR04-272-59_COGNITIVE_CONFLICT_RESOLUTION_EVIDENCE_ARBITRATION_AND_COHERENCE_MAINTENANCE.md`) — нормализация утверждений, классификация противоречий, анализ происхождения и независимости доказательств, аргументные графы, параконсистентные запросы, минимальный пересмотр производных представлений и управляемое воздержание от решения.
-- [EXP-183 — проверка арбитража доказательств](`docs/experiments/183_AL272_59_CONFLICT_RESOLUTION_AND_EVIDENCE_ARBITRATION_VALIDATION_PLAN.md`) — 320 сценариев, NOT_STARTED.
+- [AL-AR04-272-59 — Cognitive Conflict Resolution, Evidence Arbitration and Coherence Maintenance]([AL-272-59 specification](docs/architecture/00AR-04_AL-AR04-272-59_COGNITIVE_CONFLICT_RESOLUTION_EVIDENCE_ARBITRATION_AND_COHERENCE_MAINTENANCE.md)) — нормализация утверждений, классификация противоречий, анализ происхождения и независимости доказательств, аргументные графы, параконсистентные запросы, минимальный пересмотр производных представлений и управляемое воздержание от решения.
+- [EXP-183 — проверка арбитража доказательств]([EXP-183 validation plan](docs/experiments/183_AL272_59_CONFLICT_RESOLUTION_AND_EVIDENCE_ARBITRATION_VALIDATION_PLAN.md)) — 320 сценариев, NOT_STARTED.
