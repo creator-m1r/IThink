@@ -12,7 +12,9 @@
 
 ## Objective
 
-Validate AL-271's narrow integration contract: recompute and verify AL-270 parent digest and original input manifests; preserve one-to-one observation lineage; select only AL-270 coverage-gap rows; group exact context records deterministically; require a complete AL-122/AL-130 alternative-explanation audit; enforce a predeclared residual baseline and frozen, unused holdout; emit intake-only routing without generating latent entities, causal edges, hypotheses or knowledge updates.
+**Architecture correction:** AL-089 is not a latent-factor discovery competence. The AL-241 retrospective audit identifies AL-089 as emergency authority/safe-stop ownership. Candidate generation and model comparison are assigned to AL-122-07/08; AL-164 owns dynamic-state reconstruction after model contracts exist; AL-210 owns multi-method construct validity. EXP-147 validates the corrected AL-122 route.
+
+Validate AL-271's narrow integration contract: recompute and verify AL-270 parent digest and original input manifests; preserve one-to-one observation lineage; select only AL-270 coverage-gap rows; group exact context records deterministically; require a complete AL-122/AL-130 alternative-explanation audit; enforce a predeclared residual baseline and frozen, unused holdout; emit intake-only routing to the verified AL-122-07/08 ownership boundary without generating latent entities, causal edges, hypotheses or knowledge updates.
 
 ## Fixture design
 
