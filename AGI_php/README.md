@@ -106,7 +106,7 @@ php bin/ithink.php help
 php bin/ithink.php slice
 php bin/ithink.php slice --output text
 
-# Full test suite (296 main check() assertions; AL-181 through AL-186 add focused standalone harnesses wired into this runner). The suite has not yet been executed locally. The last observed 173-check GitHub Actions result predates EXP-82; CL prohibits further Actions runs without owner approval.
+# Full test suite (296 main check() assertions; AL-181 through AL-186 and AL-252/AL-256 add focused standalone harnesses wired into this runner). The suite has not yet been executed locally. The last observed 173-check GitHub Actions result predates EXP-82; CL prohibits further Actions runs without owner approval.
 php tests/run.php
 
 # Focused AL-181 protocol readiness audit checks
@@ -177,6 +177,7 @@ AGI_php/
 │   ├── TransferEvaluationReplay.php # AL-252 read-only AL-182/AL-183/AL-250 transfer evaluation replay
 │   ├── TransferEvaluationEvidenceBinder.php # AL-254 binds AL-252 report to AL-185 package and AL-186 evidence
 │   ├── IndependentReplayPreparation.php # AL-255 validates original evidence and seals a pre-execution replay request
+│   ├── ReplayNodeAdmissionGate.php # AL-256 verifies target node compatibility/independence; human review only, no execution
 │   ├── ReplayNodeAdmissionGate.php # AL-256 verifies target node compatibility/independence; human review only, no execution
 │   ├── ExperimentalStateProjector.php # AL-183 deterministic replay and lifecycle transition validator
 │   ├── ArtifactStoreResolver.php # confined local artifact-store:// locator resolver
@@ -786,7 +787,7 @@ ReproducibilityReportBuilder preserves the source verdict and digest-links its o
 
 EnvironmentIndependenceAssessor compares observed dimensions but cannot authenticate host identity or prove physical independence. ReproductionComparator compares only supplied values and does not verify external artifact bytes or establish scientific validity. The implementation is an unvalidated initial slice, not a complete AL-186 runtime. No independent replay or scientific reproducibility claim is made. Manual validation only; GitHub Actions/CI must not be used without explicit owner approval.
 
-AL-256 `ReplayNodeAdmissionGate` re-verifies the AL-255 request, validates the target EnvironmentManifest, reuses the AL-186 EnvironmentIndependenceAssessor and performs a narrow PHP CLI/process-memory compatibility check. Only `HUMAN_REVIEW_REQUIRED` or `HOLD` is returned; the former is not approval. Unknown runner/resource requirements block admission. Target-side execution isolation remains `NOT_ASSESSED`; no approval is signed and no workflow is executed. See [AL-256](../docs/architecture/00AR-04_AL-AR04-256_TARGET_NODE_ADMISSION_GATE.md) and [EXP-132](../docs/experiments/132_AL256_TARGET_NODE_ADMISSION_VALIDATION_PLAN.md) (70 scenarios, NOT_STARTED).
+AL-256 `ReplayNodeAdmissionGate` re-verifies the AL-255 request, validates the target EnvironmentManifest, reuses the AL-186 EnvironmentIndependenceAssessor and performs a narrow PHP CLI/process-memory compatibility check. `admission_status` is `HUMAN_REVIEW_REQUIRED` or `HOLD`; malformed source/target evidence returns `AL256_ADMISSION_REJECTED`. The former is not approval. Unknown runner/resource requirements block admission. Target-side execution isolation remains `NOT_ASSESSED`; no approval is signed and no workflow is executed. See [AL-256](../docs/architecture/00AR-04_AL-AR04-256_TARGET_NODE_ADMISSION_GATE.md) and [EXP-132](../docs/experiments/132_AL256_TARGET_NODE_ADMISSION_VALIDATION_PLAN.md) (70 scenarios, NOT_STARTED).
 
 AL-254 binds the AL-252 transfer-evaluation report to the existing AL-185 package through `TransferEvaluationEvidenceBinder`. The binder calls `ReproducibilityEvidenceVerifier`, stores its complete input bundle except repeated AL-182 history and artifact bytes, and later reconstructs those bytes from the verified AL-185 package. AL-185 accepts optional `data/supplemental/*.json` payloads and includes them in BagIt SHA-256/SHA-512 manifests and the RO-Crate graph. The AL-254 supplement is not a second package format. AL-186 verdicts remain bounded; an INCOMPLETE/INVALID report is preserved as such and never promoted to REPRODUCED.
 
