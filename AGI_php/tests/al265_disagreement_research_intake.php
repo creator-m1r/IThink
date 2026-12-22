@@ -171,6 +171,15 @@ al265Check($packet['epistemic_boundaries']['experiment_selection'] === 'NOT_PERF
 al265Check($packet['epistemic_boundaries']['authorization_granted'] === false, 'no authorization is granted');
 al265Check($packet['epistemic_boundaries']['execution_performed'] === false, 'no experiment is executed');
 al265Check($packet['epistemic_boundaries']['knowledge_promoted'] === false, 'no knowledge is promoted');
+al265Check($packet['source_matrix']['source_independence_groups']['STUDY-1'] === ['E-1@3'], 'declared source-independence group membership is preserved exactly');
+al265Check($packet['evidence_records'][0]['review_status'] === 'VERIFIED', 'evidence review status is preserved without reassessment');
+$divergenceIssue = array_values(array_filter(
+    $packet['disagreement_items'],
+    static fn (array $issue): bool => $issue['issue_type'] === 'PAIRWISE_REVIEW_POSITION_DIVERGENCE'
+))[0];
+al265Check(count($divergenceIssue['details']['left_position_evaluation_ids']) === 1, 'left-side review position retains its exact event reference');
+al265Check(count($divergenceIssue['details']['right_position_evaluation_ids']) === 1, 'right-side review position retains its exact event reference');
+al265Check($packet['review_events'][0]['evaluation_sha256'] !== '', 'review-event integrity digest is retained');
 al265Check(preg_match('/^[a-f0-9]{64}$/D', $packet['packet_sha256']) === 1, 'packet receives a canonical SHA-256 integrity digest');
 
 $completeContext = [
@@ -210,4 +219,4 @@ al265Rejects(
     'AL265_PARENT_MATRIX_NOT_FOUND'
 );
 
-echo "AL-265 disagreement research intake harness: 34 assertions authored; NOT RUN.\n";
+echo "AL-265 disagreement research intake harness: 40 assertions authored; NOT RUN.\n";
