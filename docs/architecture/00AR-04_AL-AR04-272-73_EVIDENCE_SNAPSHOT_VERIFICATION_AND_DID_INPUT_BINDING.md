@@ -143,6 +143,7 @@ Success status: EVIDENCE_SNAPSHOT_ACCEPTED.
 
 The deterministic receipt contains:
 - service and policy version;
+- exact DID schema version and SHA-256 of the complete canonical DID envelope, so a changed graph or dossier field cannot reuse an earlier input-binding receipt;
 - exact AL-272-72 batch reference;
 - batch snapshot SHA-256;
 - declared non-atomic consistency model;
@@ -181,6 +182,7 @@ The verifier does not protect the upstream adapter from allocating content befor
 ## 11. Failure codes
 
 Stable diagnostic codes include:
+- EVIDENCE_DOSSIER_SCHEMA_UNSUPPORTED
 - EVIDENCE_BATCH_SERVICE_ID_INVALID
 - EVIDENCE_BATCH_POLICY_UNSUPPORTED
 - EVIDENCE_BATCH_CONSISTENCY_MODEL_INVALID
@@ -285,4 +287,4 @@ Implementation:
 Experiment:
 - docs/experiments/197_AL272_73_EVIDENCE_SNAPSHOT_INTEGRATION_VALIDATION_PLAN.md
 
-The implementation is a pure read-only verification and binding gate. It emits an acceptance receipt only after exact batch/dossier/node binding succeeds. The focused harness contains 48 authored assertions. PHP lint and tests remain separate execution states and have NOT_RUN.
+The implementation is a pure read-only verification and binding gate. It emits an acceptance receipt only after exact batch/dossier/node binding succeeds. The receipt pins the complete canonical DID envelope digest as well as the batch digest. The focused harness contains 50 authored assertions. PHP lint and tests remain separate execution states and have NOT_RUN.
