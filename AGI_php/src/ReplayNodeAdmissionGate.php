@@ -271,6 +271,16 @@ final class ReplayNodeAdmissionGate
             if (!array_key_exists($requiredKey, $constraints)) {
                 continue;
             }
+            if ($requiredKey === 'max_memory_bytes'
+                && (!is_int($constraints[$requiredKey]) || $constraints[$requiredKey] < 1)) {
+                $incompatible[] = $requiredKey;
+                $checks[] = [
+                    'requirement' => $requiredKey,
+                    'status' => 'INVALID_REQUIREMENT',
+                    'supplied_value' => $constraints[$requiredKey],
+                ];
+                continue;
+            }
             $observed = $this->observedValue($manifest, $path);
             if (!$observed['observed'] || !is_int($observed['value'])) {
                 $unknown[] = $path;
