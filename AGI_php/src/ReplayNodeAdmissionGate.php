@@ -81,7 +81,7 @@ final class ReplayNodeAdmissionGate
                 $targetManifest
             );
             $targetDigest = $this->digest($targetManifest);
-        } catch (\\Throwable $error) {
+        } catch (\Throwable $error) {
             return $this->failure('AL256_ASSESSMENT_OR_CANONICALIZATION_FAILED', [
                 'exception_type' => get_class($error),
             ]);
