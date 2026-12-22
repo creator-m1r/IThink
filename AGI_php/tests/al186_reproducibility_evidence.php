@@ -356,6 +356,67 @@ al186EvidenceCheck(
     'AL-255 detects post-seal mutation of the portable replay request'
 );
 
+$targetManifest = $builder->capture('ENV-AL256-TARGET');
+$setObserved = static function (array &$manifest, string $path, mixed $value): void {
+    $parts = explode('.', $path);
+    $last = array_pop($parts);
+    $cursor =& $manifest;
+    foreach ($parts as $part) {
+        $cursor =& $cursor[$part];
+    }
+    $cursor[$last] = [
+        'value' => $value,
+        'status' => 'OBSERVED',
+        'source' => 'fixture:al256-target',
+        'observed_at' => '2026-12-22T12:00:00Z',
+    ];
+};
+$setObserved($targetManifest, 'runtime.language', 'PHP');
+$setObserved($targetManifest, 'runtime.interpreter_version', '8.3.12');
+$setObserved($targetManifest, 'runtime.sapi', 'cli');
+$setObserved($targetManifest, 'resource_limits.process_memory_limit_bytes', 2097152);
+$admissionGate = new \IThink\AgiPhp\ReplayNodeAdmissionGate();
+$admission = $admissionGate->assess([
+    'request' => $prepared['request'],
+    'source_bundle' => $preparationBundle,
+    'target_manifest' => $targetManifest,
+]);
+al186EvidenceCheck(
+    $admission['admission_status'] === 'HUMAN_REVIEW_REQUIRED'
+        && $admission['compatibility']['status'] === 'COMPATIBLE',
+    'AL-256 admits a compatible target only to human review'
+);
+al186EvidenceCheck(
+    $admission['independence_gate'] === 'PASS_WITH_DECLARED_UNKNOWN_POLICY'
+        && $admission['independence']['claims']['physical_host_independence_proven'] === false,
+    'AL-256 preserves explicitly allowed unknown host identity without claiming physical independence'
+);
+al186EvidenceCheck(
+    $admission['human_approval']['authorization_granted'] === false
+        && $admission['claims']['workflow_executed'] === false
+        && $admission['approval_request']['execution_authorized'] === false,
+    'AL-256 review request never grants authorization or executes workflow'
+);
+$admissionDigest = $admission['report_sha256'];
+$admissionBody = $admission;
+unset($admissionBody['report_sha256']);
+al186EvidenceCheck(
+    hash_equals($admissionDigest, hash('sha256', ReplayPlanValidator::canonicalJson($admissionBody))),
+    'AL-256 report self-digest verifies over the complete report body'
+);
+$incompatibleTarget = $targetManifest;
+$setObserved($incompatibleTarget, 'runtime.interpreter_version', '8.4.0');
+$incompatibleAdmission = $admissionGate->assess([
+    'request' => $prepared['request'],
+    'source_bundle' => $preparationBundle,
+    'target_manifest' => $incompatibleTarget,
+]);
+al186EvidenceCheck(
+    $incompatibleAdmission['admission_status'] === 'HOLD'
+        && $incompatibleAdmission['compatibility']['runner']['status'] === 'INCOMPATIBLE',
+    'AL-256 holds a target whose PHP runner major/minor version differs'
+);
+
 $verifier = new ReproducibilityEvidenceVerifier();
 $report = $verifier->verify($bundle);
 al186EvidenceCheck($report['status'] === 'REPRODUCIBILITY_EVIDENCE_COMPLETE', 'structurally linked evidence and acceptance criteria are completely evaluated');
@@ -468,4 +529,4 @@ $missingBundle = $verifier->verify(['original_record' => $originalRecord]);
 al186EvidenceCheck($missingBundle['status'] === 'REPRODUCIBILITY_EVIDENCE_INCOMPLETE', 'missing evidence components produce an explicit incomplete report');
 al186EvidenceCheck($missingBundle['claims']['reproduction_established'] === false, 'incomplete bundle cannot establish reproduction');
 
-echo "AL-186/AL-255 reproducibility and preparation harness: 44 assertions authored.\n";
+echo "AL-186/AL-255/AL-256 reproducibility, preparation and admission harness: 49 assertions authored.\n";
