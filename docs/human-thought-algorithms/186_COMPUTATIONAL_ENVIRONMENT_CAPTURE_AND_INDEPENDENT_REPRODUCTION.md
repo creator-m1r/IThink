@@ -404,7 +404,7 @@ ReproductionComparator применяет только digest-проверенн
 
 ReproducibilityEvidenceVerifier в текущем срезе:
 - принимает original/replay records, обе manifests, workflow, sealed plan, полный ordered AL-182 export + head hash и map фактически предоставленных artifact bytes;
-- независимо запускает структурные validators, пересчитывает manifest digests, сверяет cross-links и byte length/SHA-256 каждого переданного input/output/log artifact;
+- независимо запускает структурные validators, пересчитывает canonical workflow digest и обе manifest digests, сверяет cross-links и byte length/SHA-256 каждого переданного input/output/log artifact; workflow digest — SHA-256 канонического JSON workflow object без поля `definition_sha256`;
 - требует, чтобы каждый required input из ReplayPlan присутствовал в обоих ExecutionRecord с теми же digest и byte length; дополнительные незапланированные входы также отклоняются как потенциально влияющие на результат;
 - проверяет AL-182 event-chain consistency, ссылки событий обоих запусков и plan, terminal event/head binding каждого запуска, а также chronology: original завершён → plan зарегистрирован → replay начат;
 - пересчитывает required matches; SHA256/EXACT_BYTES сравниваются по фактическим bytes, а expected digest проверяется отдельно. EXACT_VALUE сопоставляет обе стороны с preregistered expected value; BYTE_LENGTH проверяет обе длины;
