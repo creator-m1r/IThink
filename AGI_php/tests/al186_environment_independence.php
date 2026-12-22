@@ -93,18 +93,20 @@ al186IndependenceCheck($assessment['requirements']['items'][2]['status'] === 'EX
 
 $declaredLeft = $left;
 $declaredRight = $right;
-$declaredLeft['host']['machine_id'] = [
-    'value' => 'machine-A',
-    'status' => 'DECLARED',
-    'source' => 'operator statement',
-    'observed_at' => '2026-12-22T12:00:00Z',
-];
-$declaredRight['host']['machine_id'] = [
-    'value' => 'machine-B',
-    'status' => 'DECLARED',
-    'source' => 'operator statement',
-    'observed_at' => '2026-12-22T12:00:00Z',
-];
+foreach (['machine_id', 'hostname', 'hardware_uuid', 'serial_number'] as $identityField) {
+    $declaredLeft['host'][$identityField] = [
+        'value' => 'left-' . $identityField,
+        'status' => 'DECLARED',
+        'source' => 'operator statement',
+        'observed_at' => '2026-12-22T12:00:00Z',
+    ];
+    $declaredRight['host'][$identityField] = [
+        'value' => 'right-' . $identityField,
+        'status' => 'DECLARED',
+        'source' => 'operator statement',
+        'observed_at' => '2026-12-22T12:00:00Z',
+    ];
+}
 $declaredAssessment = $assessor->assess($declaredLeft, $declaredRight);
 al186IndependenceCheck($declaredAssessment['dimensions']['host_identity']['status'] === 'UNKNOWN', 'declared host identifiers are not treated as observed identity');
 $sameMachine = $right;
