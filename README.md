@@ -520,3 +520,9 @@ AL-186: спецификация L1 и начальный PHP-срез (Environm
 
 - [AL-AR04-272-44 — Scientific Model Construction, Simulation and Mechanism-Based Reasoning](docs/architecture/00AR-04_AL-AR04-272-44_SCIENTIFIC_MODEL_CONSTRUCTION_SIMULATION_AND_MECHANISM_BASED_REASONING.md) — формализация механизмов, переменных, параметров, уравнений, начальных/граничных условий, моделирование, проверка численных решений, независимая валидация, анализ неопределённости и сравнение конкурирующих моделей.
 - [EXP-168 — проверка построения моделей и симуляции](docs/experiments/168_AL272_44_MODEL_CONSTRUCTION_SIMULATION_AND_MECHANISM_VALIDATION_PLAN.md) — 142 сценария, NOT_STARTED.
+
+
+## Обучение научных моделей и адаптивное уточнение
+
+- [AL-AR04-272-45 — Scientific Model Learning, Parameter Estimation and Adaptive Model Refinement](docs/architecture/00AR-04_AL-AR04-272-45_SCIENTIFIC_MODEL_LEARNING_PARAMETER_ESTIMATION_AND_ADAPTIVE_MODEL_REFINEMENT.md) — идентифицируемость параметров и состояний, оценивание, диагностика остатков, обнаружение структурной неполноты, генерация альтернативных моделей, адаптивный выбор измерений, контролируемое последовательное обучение и проверка пересмотренных моделей.
+- [EXP-169 — проверка обучения моделей и адаптивного уточнения](docs/experiments/169_AL272_45_MODEL_LEARNING_AND_ADAPTIVE_REFINEMENT_VALIDATION_PLAN.md) — 166 сценариев, NOT_STARTED.
