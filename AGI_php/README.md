@@ -733,31 +733,17 @@ Implemented initial PHP slice:
 - `src/EnvironmentManifestValidator.php` — v1.0.0 manifest envelope, observation provenance, timestamps, evidence references and secret-like environment-variable validation.
 - `src/WorkflowDefinitionValidator.php` — workflow envelope, digest syntax, runner identity, ordered steps, argv arrays, timeout/retry declarations, network policy and safety metadata. It never executes the workflow.
 - `src/ExecutionRecordValidator.php` — immutable run record, original/replay linkage, execution timing, termination semantics, step records, artifact references, AL-182 event pins and record self-digest. It does not authenticate execution or verify external artifact bytes.
+- `src/ReplayPlanValidator.php` — sealed replay plan, target original run and digest, required input artifacts, required matches, explicit allowed differences, environment requirements, acceptance criteria, uncertainty model, nondeterminism, comparator pins, execution constraints, stop conditions, AL-182 event references and revision lineage.
 
 Focused harnesses:
 - `tests/al186_environment_manifest.php` — 18 assertions.
 - `tests/al186_workflow_definition.php` — 17 assertions.
 - `tests/al186_execution_record.php` — 34 assertions.
-- All three are registered in `tests/run.php`; 69 assertions are authored but have not been executed.
+- `tests/al186_replay_plan.php` — 38 assertions.
+- All four are registered in `tests/run.php`; 107 assertions are authored but have not been executed.
+
+ReplayPlanValidator verifies plan structure and its self-digest, but a self-digest does not prove that the plan existed before execution or authenticate its author. Temporal preregistration must be verified against trusted AL-182 event history and later execution records.
 
 The implementation is an unvalidated initial slice, not a complete AL-186 runtime. No independent replay or scientific reproducibility claim is made. Manual validation only; GitHub Actions/CI must not be used without explicit owner approval.
 
 Contract: `docs/human-thought-algorithms/186_COMPUTATIONAL_ENVIRONMENT_CAPTURE_AND_INDEPENDENT_REPRODUCTION.md`. Research: `docs/sources/14_COMPUTATIONAL_ENVIRONMENT_PROVENANCE_AND_REPRODUCIBILITY.md`. Validation plan: `docs/experiments/118_AL186_ENVIRONMENT_AND_REPRODUCIBILITY_VALIDATION_PLAN.md` (98 scenarios, NOT_STARTED).
-
-## AL-186 environment capture foundation
-
-The first PHP components are now present:
-
-- `EnvironmentManifestBuilder` captures a bounded local PHP/runtime and host description without executing shell commands or probing network services. Unsupported facts (GPU inventory, firmware, container image identity, compiler identity and host quotas) remain explicitly UNKNOWN.
-- `EnvironmentManifestValidator` validates the v1.0.0 manifest envelope, observation provenance labels, timestamp syntax, evidence references and secret-like environment-variable exclusions.
-- `tests/al186_environment_manifest.php` contains 18 focused assertions covering generated manifests, UNKNOWN vs OBSERVED/DECLARED, provenance requirements and secret redaction.
-
-This is an initial implementation slice, not a complete AL-186 runtime. The harness has been added but has not been executed. No independent replay or scientific reproducibility claim is made. Manual validation only; GitHub Actions/CI must not be used without explicit owner approval.
-
-Contract: `docs/human-thought-algorithms/186_COMPUTATIONAL_ENVIRONMENT_CAPTURE_AND_INDEPENDENT_REPRODUCTION.md`; validation plan: `docs/experiments/118_AL186_ENVIRONMENT_AND_REPRODUCIBILITY_VALIDATION_PLAN.md`.
-
-### AL-186 workflow definition validation
-
-`WorkflowDefinitionValidator` validates the immutable workflow envelope, digest syntax, runner identity, ordered steps, argv arrays, working directories, retry/timeout declarations, network policy and explicit safety approval metadata. It does not execute commands, resolve executables, certify sandboxing or prove dependency completeness.
-
-Focused harness: `tests/al186_workflow_definition.php` (15 assertions). Together with the environment-manifest harness, 32 focused assertions have been authored; neither harness has been executed. The AL-186 implementation remains an unvalidated initial slice.
