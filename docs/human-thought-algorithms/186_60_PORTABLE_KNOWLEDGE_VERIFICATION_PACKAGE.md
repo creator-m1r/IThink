@@ -2,7 +2,7 @@
 
 **Status:** implementation draft; static source/documentation review only.  
 **Parent:** AL-186.59 / PR #50.  
-**Component:** \`AGI_php/src/PortableKnowledgeVerificationPackage.php\`.  
+**Components:** `AGI_php/src/PortableKnowledgeVerificationPackage.php` and `AGI_php/src/PortableKnowledgeVerificationPackageExporter.php`.  
 **EXP-118:** T18660-01–T18660-40, global scenario numbers 2175–2214.
 
 ## 1. Purpose
@@ -14,13 +14,13 @@ This stage implements the package contract, an offline verifier and a read-only 
 ## 2. Package contents
 
 The package contains seven named artifacts:
-1. \`snapshot_record\`: snapshot identity, parent revision, exact raw \`snapshot_json\`, \`model_json\`, \`dependency_index_json\` strings and persisted fingerprints.
-2. \`dependency_edges\`: normalized SQL edge rows.
-3. \`snapshot_event_rows\`: event ordinals and exact raw event JSON strings.
-4. \`operation_record\`: operation ID, model/revision, status, operation fingerprint, expected parent metadata, model/index fingerprints and snapshot reference.
-5. \`recovery_events\`: ordered AL-186.58 recovery journal rows, including exact raw assessment JSON strings.
-6. \`revision_lineage\`: revision, parent revision, snapshot ID and snapshot fingerprint for each revision in the model's linear history.
-7. \`model_head\`: model ID and current revision/snapshot pointer.
+1. `snapshot_record`: snapshot identity, parent revision, exact raw `snapshot_json`, `model_json`, `dependency_index_json` strings and persisted fingerprints.
+2. `dependency_edges`: normalized SQL edge rows.
+3. `snapshot_event_rows`: event ordinals and exact raw event JSON strings.
+4. `operation_record`: operation ID, model/revision, status, operation fingerprint, expected parent metadata, model/index fingerprints and snapshot reference.
+5. `recovery_events`: ordered AL-186.58 recovery journal rows, including exact raw assessment JSON strings.
+6. `revision_lineage`: revision, parent revision, snapshot ID and snapshot fingerprint for each revision in the model's linear history.
+7. `model_head`: model ID and current revision/snapshot pointer.
 
 The package embeds raw JSON strings rather than decoding and re-encoding the source payloads. This preserves the exact byte sequences against which the source database stored SHA-256 fingerprints were calculated.
 
@@ -55,10 +55,10 @@ The initial package includes metadata for every revision but embeds full payload
 
 ## 6. API contract
 
-- \`create(array $source): array\`: builds package from caller-supplied records. Caller is responsible for retrieving them from one consistent read transaction.
-- \`encode(array $package): array\`: returns portable JSON text.
-- \`decode(string $json): array\`: parses untrusted JSON without executing it.
-- \`verify(array $package): array\`: performs offline integrity and semantic checks.
+- `create(array $source): array`: builds package from caller-supplied records. Caller is responsible for retrieving them from one consistent read transaction.
+- `encode(array $package): array`: returns portable JSON text.
+- `decode(string $json): array`: parses untrusted JSON without executing it.
+- `verify(array $package): array`: performs offline integrity and semantic checks.
 
 No package import, DB write, automatic repair, trust promotion or code execution is provided.
 
