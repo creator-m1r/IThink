@@ -151,7 +151,11 @@ final class ExactRationalWitnessEvidenceLedger
         if (!is_string($status) || !in_array($status, $allowed, true)) {
             return $this->report('INVALID_INPUT', [$this->issue('REPLAY_STATUS_UNSUPPORTED', 'replay_report.status')], null);
         }
-        $payloadBytes = $this->encode($replayReport);
+        try {
+            $payloadBytes = $this->encode($replayReport);
+        } catch (\\Throwable $e) {
+            return $this->report('UNKNOWN', [$this->issue('REPLAY_REPORT_SERIALIZATION_FAILED', 'replay_report', $e->getMessage())], null);
+        }
         $artifact = [
             'artifact_id' => 'replay-' . substr(hash('sha256', $eventId . $payloadBytes), 0, 24),
             'role' => 'REPLAY_RESULT',
@@ -226,8 +230,19 @@ final class ExactRationalWitnessEvidenceLedger
                     $expectedRoles = ['EXACT_RATIONAL_WITNESS', 'EXACT_SOURCE_MATRIX', 'INDEPENDENT_VERIFICATION_REPORT', 'ORIGINAL_SOURCE_INPUT', 'REPRODUCIBILITY_CERTIFICATE'];
                     sort($expectedRoles);
                     if ($roles !== $expectedRoles) $issues[] = $this->issue('REGISTRATION_ARTIFACT_ROLES_INVALID', 'events.' . $index . '.payload.artifact_ids');
+                    if (!is_string($payload['certificate_id'] ?? null) || !in_array($payload['certificate_id'], $ids, true)) {
+                        $issues[] = $this->issue('REGISTRATION_CERTIFICATE_REFERENCE_INVALID', 'events.' . $index . '.payload.certificate_id');
+                    }
                 }
                 $this->verifyRelations($payload['relations'] ?? null, $artifactIds, $issues, 'events.' . $index . '.payload.relations');
+                $relations = $payload['relations'] ?? [];
+                $relationTypes = is_array($relations) ? array_column($relations, 'type') : [];
+                sort($relationTypes);
+                $expectedRelationTypes = ['DERIVED_FROM', 'DERIVED_FROM', 'DERIVED_FROM', 'DERIVED_FROM', 'VERIFIED_BY'];
+                sort($expectedRelationTypes);
+                if ($relationTypes !== $expectedRelationTypes) {
+                    $issues[] = $this->issue('REGISTRATION_RELATION_SET_INVALID', 'events.' . $index . '.payload.relations');
+                }
             } elseif (($event['event_type'] ?? null) === 'WITNESS_REPLAY_RECORDED') {
                 $artifact = $payload['replay_artifact'] ?? null;
                 if (!is_array($artifact) || !is_string($artifact['artifact_id'] ?? null) || !is_string($artifact['payload'] ?? null)) {
@@ -250,6 +265,29 @@ final class ExactRationalWitnessEvidenceLedger
                     $issues[] = $this->issue('REPLAY_ARTIFACT_CONTENT_MISMATCH', 'events.' . $index . '.payload.replay_artifact.payload');
                 }
                 $this->verifyRelations($payload['relations'] ?? null, $artifactIds + $replayIds, $issues, 'events.' . $index . '.payload.relations');
+                $registration = $this->registration($archive);
+                $expectedCertificateId = $registration['certificate_id'] ?? null;
+                $expectedWitnessId = $this->findArtifactIdByRole($archive, 'EXACT_RATIONAL_WITNESS');
+                if (($artifact['role'] ?? null) !== 'REPLAY_RESULT' || ($artifact['media_type'] ?? null) !== 'application/json') {
+                    $issues[] = $this->issue('REPLAY_ARTIFACT_METADATA_INVALID', 'events.' . $index . '.payload.replay_artifact');
+                }
+                if (($payload['original_certificate_id'] ?? null) !== $expectedCertificateId
+                    || ($payload['original_witness_id'] ?? null) !== $expectedWitnessId) {
+                    $issues[] = $this->issue('REPLAY_ORIGIN_REFERENCE_INVALID', 'events.' . $index . '.payload');
+                }
+                $replayRelations = $payload['relations'] ?? [];
+                $replayTargets = [];
+                if (is_array($replayRelations)) {
+                    foreach ($replayRelations as $relation) {
+                        if (is_array($relation) && ($relation['type'] ?? null) === 'REPLAYED_FROM') {
+                            $replayTargets[] = $relation['object_artifact_id'] ?? null;
+                        }
+                    }
+                }
+                if (!in_array($expectedCertificateId, $replayTargets, true)
+                    || !in_array($expectedWitnessId, $replayTargets, true) || count($replayTargets) !== 2) {
+                    $issues[] = $this->issue('REPLAY_RELATION_TARGETS_INVALID', 'events.' . $index . '.payload.relations');
+                }
                 if (($payload['original_evidence_mutated'] ?? null) !== false) {
                     $issues[] = $this->issue('ORIGINAL_EVIDENCE_MUTATION_CLAIM_INVALID', 'events.' . $index . '.payload.original_evidence_mutated');
                 }
