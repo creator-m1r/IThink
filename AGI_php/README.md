@@ -394,7 +394,7 @@ if ($integrity['status'] !== 'AL182_INTEGRITY_VERIFIED_LOCAL') {
 $history = $ledger->loadEvents('EXP-001');
 $report = (new ArtifactEvidenceVerifier(
     new ArtifactStoreResolver('/srv/ithink/artifact-store')
-))->verify($history['events']);
+))->verify($history['events'], $integrity['head_hash']);
 ```
 
 Statuses are `AL184_BYTE_INTEGRITY_VERIFIED`, `AL184_INCOMPLETE` and `AL184_FAILED`. Missing files or incomplete provenance never become PASS; hash/length mismatches and unsafe locators fail. Byte integrity does not authenticate the recorder, prove that a sensor made the measurement, validate calibration, establish scientific validity or prove independent reproducibility. The verifier does not fetch remote URLs, execute workflows, mutate events or build a BagIt/RO-Crate archive.
