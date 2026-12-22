@@ -291,13 +291,14 @@ Shell-команда как одна строка допускается тол�
 - `AGI_php/src/EnvironmentManifestValidator.php` — проверка базовой схемы v1.0.0, observation envelope/status, источника и времени наблюдения, списков evidence refs и запрета на сохранение secret-like environment variables.
 - `AGI_php/src/EnvironmentManifestBuilder.php` — ограниченный сбор PHP runtime, части host facts через PHP API и чтение доступных системных файлов; shell-команды и сеть не используются. Неподдерживаемые сведения остаются UNKNOWN.
 - `AGI_php/src/WorkflowDefinitionValidator.php` — проверка immutable workflow envelope, digest syntax, runner identity, ordered steps, argv arrays, retry/timeout, network policy и safety approval metadata. Команды не исполняются.
+- `AGI_php/src/ExecutionRecordValidator.php` — проверка immutable ExecutionRecord: role/attempt/parent run, workflow и environment digests, временные границы и monotonic duration, runner, termination/exit code, input/output/log artifact references, step records, AL-182 event refs, head hash и self-digest записи. Validator не утверждает, что запуск реально состоялся.
 - `AGI_php/tests/al186_environment_manifest.php` — harness с 18 assertions.
 - `AGI_php/tests/al186_workflow_definition.php` — harness с 17 assertions.
-- Оба harness добавлены, но не запускались; 35 assertions — это объём написанных проверок, не число успешно пройденных тестов.
+- `AGI_php/tests/al186_execution_record.php` — harness с 29 assertions.
+- Все три harness зарегистрированы в локальном `AGI_php/tests/run.php`; 64 assertions написаны, но не запускались.
 
 Остальные компоненты ниже остаются планируемыми:
 - `WorkflowDefinitionValidator.php` — проверка точной и безопасной формы workflow.
-- `ExecutionRecordValidator.php` — проверка связей, digest, входов, выходов, временных интервалов и статусов завершения.
 - `ReplayPlanValidator.php` — фиксация критериев до replay и проверка неизменяемости плана.
 - `EnvironmentIndependenceAssessor.php` — классификация совпадающих/различающихся измерений без фиктивного суммарного score.
 - `ReproductionComparator.php` — только диспетчер зарегистрированных comparator profiles; никакой эвристической нормализации по умолчанию.
