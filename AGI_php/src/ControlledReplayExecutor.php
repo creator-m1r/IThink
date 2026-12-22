@@ -78,7 +78,7 @@ final class ControlledReplayExecutor
         // Rebuild request and admission report from source evidence. A valid
         // self-digest alone is not accepted as authenticated provenance.
         $prepared = (new IndependentReplayPreparation())->prepare($bundle);
-        if (($prepared['status'] ?? null) !== 'AL255_REPLAY_REQUEST_PREPARED') {
+        if (($prepared['status'] ?? null) !== 'AL255_REPLAY_REQUEST_READY') {
             return $this->failure('AL258_AL255_REPREPARATION_FAILED', [
                 'source_status' => $prepared['status'] ?? null,
                 'source_result' => $prepared,
