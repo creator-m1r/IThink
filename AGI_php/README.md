@@ -750,6 +750,7 @@ Implemented initial PHP slice:
 - `src/EnvironmentIndependenceAssessor.php` — dimension-by-dimension comparison of host identity, hardware profile, OS, runtime, container, resource limits, libraries, lockfiles, external services and capture implementation; preserves unknowns and common-cause edges without a scalar score or authenticated-independence claim.
 - `src/ReproductionComparator.php` — digest-pinned exact-byte, SHA-256, canonical-JSON and numeric-tolerance comparators; numerical results preserve units, declared uncertainty model and MATCH/MISMATCH/INDETERMINATE guard-band outcome.
 - `src/ReproducibilityEvidenceVerifier.php` — cross-validates original/replay records, manifests, workflow, replay plan, supplied artifact bytes, AL-182 event history, per-run event heads and preregistration chronology; re-evaluates required matches against pinned expected values.
+Run the end-to-end harness locally with `php tests/al186_reproducibility_evidence.php`; run all registered tests with `php tests/run.php`. These commands are documented for the owner; they have not been run in this work session.
 
 Focused harnesses:
 - `tests/al186_environment_manifest.php` — 21 assertions.
