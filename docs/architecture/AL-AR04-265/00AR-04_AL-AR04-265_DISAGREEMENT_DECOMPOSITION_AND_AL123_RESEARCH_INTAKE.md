@@ -33,7 +33,7 @@ Required:
 - all pairwise case IDs expected for that matrix;
 - a persisted AL-264 review history for each pairwise case.
 
-The matrix snapshot must already pass AL-264's report envelope, canonical content hash, hypothesis-version, evidence-version, cell-coverage, and relation-assignment checks.
+The matrix snapshot must already pass AL-264's report envelope, canonical content hash, hypothesis-version, evidence-version, cell-coverage, and relation-assignment checks. Each pairwise case is additionally read through `AL231MatrixTemporalReviewBridge::readVerifiedPairwiseCase`, which verifies the case content digest, exact parent matrix identity/version, pairwise case ID derivation, both immutable hypothesis snapshot hashes/content, and exact evidence scope before the event history is consumed.
 
 The compiler derives expected pairwise IDs from the exact matrix ID, matrix version, and ordered hypothesis IDs. It requires the caller's case-ID list to be unique and to cover the complete expected set. Reading each history delegates existence and event-hash verification to the existing AL-264 review bridge.
 
@@ -145,8 +145,10 @@ AL-265 does not implement these procedures. In particular, it does not select an
 11. Reject blank case IDs.
 12. Reject duplicate case IDs.
 13. Require exact set equality between supplied and expected pairwise IDs.
-14. Read every pairwise history through AL-264.
-15. Rely on repository-level event digest verification.
+14. Read and verify every persisted pairwise case against its exact AL-231 parent matrix.
+15. Verify both hypothesis snapshot digests and evidence scope.
+16. Read every pairwise history through AL-264.
+17. Rely on repository-level event digest verification.
 16. Preserve every review event separately.
 17. Map SUPPORTS/CHALLENGES events to the exact left/right pair position.
 18. Detect positions recorded on both sides without computing a vote.
