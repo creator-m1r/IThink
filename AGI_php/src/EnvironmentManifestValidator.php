@@ -120,6 +120,10 @@ final class EnvironmentManifestValidator
             if (!array_key_exists('value', $entry)) {
                 $issues[] = $this->issue('OBSERVATION_VALUE_MISSING', $entryPath . '.value');
             }
+            if (in_array($entry['status'] ?? null, ['UNKNOWN', 'NOT_APPLICABLE', 'REDACTED'], true)
+                && $entry['value'] !== null) {
+                $issues[] = $this->issue('NON_OBSERVED_VALUE_MUST_BE_NULL', $entryPath . '.value');
+            }
             if (in_array($entry['status'] ?? null, ['OBSERVED', 'DECLARED', 'INFERRED'], true)) {
                 if (!$this->nonEmpty($entry['source'] ?? null)) {
                     $issues[] = $this->issue('OBSERVATION_SOURCE_MISSING', $entryPath . '.source');
