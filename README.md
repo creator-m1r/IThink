@@ -526,3 +526,9 @@ AL-186: спецификация L1 и начальный PHP-срез (Environm
 
 - [AL-AR04-272-45 — Scientific Model Learning, Parameter Estimation and Adaptive Model Refinement](docs/architecture/00AR-04_AL-AR04-272-45_SCIENTIFIC_MODEL_LEARNING_PARAMETER_ESTIMATION_AND_ADAPTIVE_MODEL_REFINEMENT.md) — идентифицируемость параметров и состояний, оценивание, диагностика остатков, обнаружение структурной неполноты, генерация альтернативных моделей, адаптивный выбор измерений, контролируемое последовательное обучение и проверка пересмотренных моделей.
 - [EXP-169 — проверка обучения моделей и адаптивного уточнения](docs/experiments/169_AL272_45_MODEL_LEARNING_AND_ADAPTIVE_REFINEMENT_VALIDATION_PLAN.md) — 166 сценариев, NOT_STARTED.
+
+
+## Научное открытие уравнений и символьная регрессия
+
+- [AL-AR04-272-46 — Scientific Model Discovery, Symbolic Regression and Equation Structure Induction](docs/architecture/00AR-04_AL-AR04-272-46_SCIENTIFIC_MODEL_DISCOVERY_SYMBOLIC_REGRESSION_AND_EQUATION_STRUCTURE_INDUCTION.md) — поиск математической структуры уравнений, типизированные символьные выражения, размерностный анализ, sparse regression, symbolic regression, обнаружение ODE/PDE, симметрий и инвариантов, проверка эквивалентности, неопределённости и применимости.
+- [EXP-170 — проверка символьной регрессии и открытия уравнений](docs/experiments/170_AL272_46_SYMBOLIC_REGRESSION_AND_EQUATION_DISCOVERY_VALIDATION_PLAN.md) — 180 сценариев, NOT_STARTED.
