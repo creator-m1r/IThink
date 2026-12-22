@@ -190,11 +190,11 @@ final class AL123DiscriminabilityAssessor
     /** @param array<string,mixed> $pair @param list<array<string,mixed>> $predictions @param array<string,mixed> $contract */
     private function assessPair(array $pair, array $predictions, array $contract): array
     {
-        $left = $this->findPrediction($predictions, $pair['left_hypothesis']['hypothesis_id'] ?? null, $contract);
-        $right = $this->findPrediction($predictions, $pair['right_hypothesis']['hypothesis_id'] ?? null, $contract);
+        $left = $this->findPrediction($predictions, $pair['left_hypothesis']['id'] ?? null, $contract);
+        $right = $this->findPrediction($predictions, $pair['right_hypothesis']['id'] ?? null, $contract);
         $base = [
-            'left_hypothesis_id' => $pair['left_hypothesis']['hypothesis_id'] ?? null,
-            'right_hypothesis_id' => $pair['right_hypothesis']['hypothesis_id'] ?? null,
+            'left_hypothesis_id' => $pair['left_hypothesis']['id'] ?? null,
+            'right_hypothesis_id' => $pair['right_hypothesis']['id'] ?? null,
             'left_prediction_ids' => array_column($left, 'prediction_id'),
             'right_prediction_ids' => array_column($right, 'prediction_id'),
         ];
