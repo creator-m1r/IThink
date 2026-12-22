@@ -397,10 +397,10 @@ Comparator не читает файлы, не проверяет artifact bytes 
 - `AGI_php/tests/al186_replay_plan.php` — harness с 46 assertions.
 - `AGI_php/tests/al186_environment_independence.php` — harness с 33 assertions.
 - `AGI_php/tests/al186_reproduction_comparator.php` — harness с 29 assertions.
-- `AGI_php/tests/al186_reproducibility_evidence.php` — сквозной harness с 33 assertions.
-- `AGI_php/tests/al186_reproducibility_report.php` — harness report builder с 38 assertions.
+- `AGI_php/tests/al186_reproducibility_evidence.php` — сквозной harness с 36 assertions.
+- `AGI_php/tests/al186_reproducibility_report.php` — harness report builder с 44 assertions.
 - `AGI_php/tests/al186_acceptance_criteria.php` — harness evaluator с 37 assertions.
-- Все девять harness зарегистрированы в локальном `AGI_php/tests/run.php`; 288 assertions написаны, но не запускались.
+- Все девять harness зарегистрированы в локальном `AGI_php/tests/run.php`; 297 assertions написаны, но не запускались.
 
 EnvironmentIndependenceAssessor намеренно не доказывает независимость физического узла: различие machine identifiers остаётся неаутентифицированным наблюдением. Совпадение runtime, зависимостей, библиотек, контейнера или внешних сервисов фиксируется как возможная общая причина. Неизвестное не трактуется как независимость.
 
@@ -412,6 +412,7 @@ ReproducibilityEvidenceVerifier в текущем срезе:
 - требует, чтобы каждый required input из ReplayPlan присутствовал в обоих ExecutionRecord с теми же digest и byte length; дополнительные незапланированные входы также отклоняются как потенциально влияющие на результат;
 - проверяет AL-182 event-chain consistency, ссылки событий обоих запусков и plan, terminal event/head binding каждого запуска, а также chronology: original завершён → plan зарегистрирован → replay начат;
 - пересчитывает required matches; SHA256/EXACT_BYTES сравниваются по фактическим bytes, а expected digest проверяется отдельно. EXACT_VALUE сопоставляет обе стороны с preregistered expected value; BYTE_LENGTH проверяет обе длины;
+- ReproducibilityEvidenceVerifier передаёт preregistered environment_requirements в EnvironmentIndependenceAssessor; положительный verdict требует совпадения всех наблюдаемых требований либо явно разрешённого UNKNOWN. Разрешение UNKNOWN не превращается в доказательство физической независимости;
 - каждый acceptance criterion в ReplayPlan schema 1.1.0 обязан содержать measurement_binding с отдельными original/replay ссылками на output artifact и абсолютным JSON Pointer; старые планы schema 1.0.0 не принимаются новой версией validator;
 - AcceptanceCriteriaEvaluator повторно проверяет digest и длину output artifact, требует числовой measurement object {value, unit, optional standard_uncertainty}, не выполняет автоматическое преобразование единиц и сверяет pinned comparator id/version/digest и uncertainty model;
 - LTE/GTE используют replay measurement interval; ABS_DIFF_LTE использует uncertainty propagation с объявленной корреляцией; REL_DIFF_LTE использует консервативную прямоугольную оценку, а если исходный denominator interval включает ноль — возвращает INDETERMINATE; EQ/NEQ/IN_SET поддерживаются только при uncertainty_model=NONE;
