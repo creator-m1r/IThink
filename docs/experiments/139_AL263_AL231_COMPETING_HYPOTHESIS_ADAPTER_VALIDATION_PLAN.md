@@ -17,7 +17,7 @@ This is a software integration experiment. It does not validate scientific claim
 
 ## Focused harness coverage
 
-The 17 authored assertions cover:
+The 19 authored assertions cover:
 - delegated algorithm identity/version and required context;
 - complete matrix yields CONCERN, never PASS;
 - exact evidence version preservation;
