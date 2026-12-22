@@ -265,6 +265,7 @@ al186ReplayCheck(
 );
 
 $badAcceptance = $plan;
+$badAcceptance['acceptance_criteria'][0]['operator'] = 'ABS_DIFF_LTE';
 $badAcceptance['acceptance_criteria'][0]['threshold'] = -0.01;
 al186ReplayCheck(
     in_array('NUMERIC_THRESHOLD_REQUIRED', array_column($validator->validate(ReplayPlanValidator::seal($badAcceptance))['issues'], 'code'), true),
@@ -385,11 +386,19 @@ al186ReplayCheck(
 );
 $validSetCriterion = $plan;
 $validSetCriterion['acceptance_criteria'][0]['operator'] = 'IN_SET';
-$validSetCriterion['acceptance_criteria'][0]['threshold'] = ['PASS', 'PASS_WITH_WARNING'];
+$validSetCriterion['acceptance_criteria'][0]['threshold'] = [0, 1];
 al186ReplayCheck(
     $validator->validate(ReplayPlanValidator::seal($validSetCriterion))['status'] === 'AL186_REPLAY_PLAN_VALID',
-    'IN_SET acceptance criterion accepts a nonempty explicit allowed-value list'
+    'IN_SET acceptance criterion accepts a nonempty explicit numeric allowed-value list'
 );
+$signedLowerBound = $plan;
+$signedLowerBound['acceptance_criteria'][0]['operator'] = 'GTE';
+$signedLowerBound['acceptance_criteria'][0]['threshold'] = -1;
+al186ReplayCheck(
+    $validator->validate(ReplayPlanValidator::seal($signedLowerBound))['status'] === 'AL186_REPLAY_PLAN_VALID',
+    'LTE/GTE accept finite signed thresholds while difference tolerances remain non-negative'
+);
+
 
 $emptySetCriterion = $validSetCriterion;
 $emptySetCriterion['acceptance_criteria'][0]['threshold'] = [];
@@ -407,4 +416,4 @@ al186ReplayCheck(
 
 
 
-echo "AL-186 replay plan harness: 46 assertions authored.\n";
+echo "AL-186 replay plan harness: 47 assertions authored.\n";
