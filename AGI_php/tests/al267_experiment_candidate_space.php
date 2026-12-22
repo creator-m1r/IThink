@@ -182,4 +182,4 @@ al267Rejects(
     'AL267_INTAKE_MAP_PROVENANCE_MISMATCH'
 );
 
-echo "AL-267 experiment candidate space harness: 25 assertions authored; NOT RUN.\n";
+echo "AL-267 experiment candidate space harness: 27 assertions authored; NOT RUN.\n";
