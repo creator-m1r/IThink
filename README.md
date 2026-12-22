@@ -359,7 +359,7 @@ A source-preserving transfer package from the private `creator-m1r/mir_web` repo
 
 - [AL-186](docs/human-thought-algorithms/186_COMPUTATIONAL_ENVIRONMENT_CAPTURE_AND_INDEPENDENT_REPRODUCTION.md) — фиксация вычислительной среды, provenance workflow, отдельные записи первоначального и повторного запуска, оценка независимости и сравнение результатов с учётом неопределённости.
 - [Research 14](docs/sources/14_COMPUTATIONAL_ENVIRONMENT_PROVENANCE_AND_REPRODUCIBILITY.md) — научные и технические основания.
-- [EXP-118](docs/experiments/118_AL186_ENVIRONMENT_AND_REPRODUCIBILITY_VALIDATION_PLAN.md) — 1 054 сценария ручной валидации, включая AL-186.11–AL-186.31; все NOT_STARTED;
+- [EXP-118](docs/experiments/118_AL186_ENVIRONMENT_AND_REPRODUCIBILITY_VALIDATION_PLAN.md) — 1 094 сценария ручной валидации, включая AL-186.11–AL-186.32; все NOT_STARTED;
 
 AL-186: спецификация L1 и начальный PHP-срез (EnvironmentManifestBuilder, EnvironmentManifestValidator, WorkflowDefinitionValidator, ExecutionRecordValidator, ReplayPlanValidator, EnvironmentIndependenceAssessor, ReproductionComparator, ReproducibilityEvidenceVerifier, ReproducibilityReportBuilder, AcceptanceCriteriaEvaluator, MeasurementProvenanceValidator, CalibrationTraceabilityVerifier, CalibrationUncertaintyPropagationEngine, MeasurementModelSensitivityAnalyzer, DimensionalAnalysisEngine, SIUnitRegistryAndConversionEngine, UnitAwareMeasurementModelNormalizer) опубликованы; девять harness содержат 302 написанных assertions, но не запускались. Acceptance criteria теперь извлекаются из digest-проверенных output artifacts; ReplayPlan schema 1.1.0 требует sealed measurement bindings. Тесты не запускались, независимое воспроизведение не заявляется. GitHub Actions/CI не запускать без отдельного разрешения владельца.
 
@@ -425,3 +425,5 @@ AL-186: спецификация L1 и начальный PHP-срез (Environm
 
 
 - **AL-186.31 — AutomatedExperimentalDesignGenerator:** [спецификация](docs/human-thought-algorithms/186_31_AUTOMATED_EXPERIMENTAL_DESIGN_GENERATOR.md) и [PHP-компонент](AGI_php/src/AutomatedExperimentalDesignGenerator.php) — генерация полных и регулярных дробных двухуровневых факторных матриц, репликация, воспроизводимый порядок запусков, defining relation, разрешение и классы алиасов. 40 сценариев EXP-118 (1015–1054), NOT_STARTED; L1, tests/CI not run.
+
+- **AL-186.32 — BlockingRandomizationConstrainedRunAllocationEngine:** [спецификация](docs/human-thought-algorithms/186_32_BLOCKING_RANDOMIZATION_CONSTRAINED_RUN_ALLOCATION_ENGINE.md) и [PHP-компонент](AGI_php/src/BlockingRandomizationConstrainedRunAllocationEngine.php) — точное распределение запусков по явно заданным блокам, allowlist/denylist, контроль ёмкости, воспроизводимая внутриблочная рандомизация и описательные диагностики баланса. 40 сценариев EXP-118 (1055–1094), NOT_STARTED; L1, tests/CI not run.
