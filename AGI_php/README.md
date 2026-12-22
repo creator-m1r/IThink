@@ -878,3 +878,13 @@ The current PHP AL-131 hypothesis synthesis implementation is not used by AL-265
 Focused harness: 40 assertions authored (36 direct checks + 4 rejection scenarios), NOT RUN. EXP-141: 40 scenarios, NOT_STARTED. PHP lint, full suite and CI NOT RUN.
 
 See [AL-265 architecture](../docs/architecture/AL-AR04-265/00AR-04_AL-AR04-265_DISAGREEMENT_DECOMPOSITION_AND_AL123_RESEARCH_INTAKE.md) and [EXP-141](../docs/experiments/141_AL265_DISAGREEMENT_DECOMPOSITION_AND_AL123_RESEARCH_INTAKE_VALIDATION_PLAN.md).
+
+## AL-AR04-266 — Pairwise Prediction Mapping
+
+`Analysis\\AL123PairwisePredictionMapper` accepts the immutable AL-265 intake packet and separately supplied typed prediction records. It compares records only when variable ID, outcome ID, exact conditions, unit and time window match. EQ and INTERVAL records receive explicit interval comparison; additive uncertainty offsets expand those declared intervals without being treated as probability distributions. Categorical and directional inequality operators remain INSUFFICIENT pending dedicated comparators. No unit conversion, condition relaxation, natural-language extraction or missing-value inference is performed.
+
+The mapper enumerates every cross-product prediction pair for every unordered hypothesis pair, preserves hypothesis versions, reports missing operationalizations and measurement context, and emits a deterministic SHA-256 digest. Even a fully comparable map is explicitly NOT a scientific verdict and does not select an experiment or invoke AL-123-03.
+
+Focused harness: 28 assertions authored (24 direct checks + 4 rejection scenarios), NOT RUN. EXP-142: 40 scenarios, NOT_STARTED. PHP lint, full suite and CI NOT RUN.
+
+See [AL-266 architecture](../docs/architecture/AL-AR04-266/00AR-04_AL-AR04-266_PAIRWISE_PREDICTION_MAPPING.md) and [EXP-142](../docs/experiments/142_AL266_PAIRWISE_PREDICTION_MAPPING_VALIDATION_PLAN.md).
