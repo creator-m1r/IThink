@@ -132,7 +132,16 @@ final class CovarianceCompletionConsistencyAnalyzer
                 $state = $states[$key] ?? 'UNSPECIFIED';
                 if ($state === 'UNSPECIFIED') $unspecifiedPairs[] = [$order[$i], $order[$j]];
                 if (!isset($knownVariance[$i], $knownVariance[$j])) continue;
-                $limit = sqrt($knownVariance[$i] * $knownVariance[$j]);
+                $varianceProduct = $knownVariance[$i] * $knownVariance[$j];
+                if (!is_finite($varianceProduct)) {
+                    $issues[] = $this->issue('PAIRWISE_BOUND_OVERFLOW', 'nodes.' . $i . ':' . $j);
+                    continue;
+                }
+                $limit = sqrt($varianceProduct);
+                if (!is_finite($limit)) {
+                    $issues[] = $this->issue('PAIRWISE_BOUND_NOT_FINITE', 'nodes.' . $i . ':' . $j);
+                    continue;
+                }
                 $lower = -$limit;
                 $upper = $limit;
                 $record = [
