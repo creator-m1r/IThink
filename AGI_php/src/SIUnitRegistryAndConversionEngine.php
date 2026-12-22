@@ -175,6 +175,7 @@ final class SIUnitRegistryAndConversionEngine
             'schema_version' => '1.0.0',
             'engine_version' => self::ENGINE_VERSION,
             'registry_version' => self::REGISTRY_VERSION,
+            'definition_references' => ['BIPM-SI-BROCHURE-9E-V4.01-2026', 'NIST-SP-811-APPENDIX-B'],
             'source' => ['unit_id' => $from['id'], 'scale' => $from['scale'], 'offset' => $from['offset'], 'prefix' => $from['prefix'] ?? null],
             'target' => ['unit_id' => $to['id'], 'scale' => $to['scale'], 'offset' => $to['offset'], 'prefix' => $to['prefix'] ?? null],
             'quantity_kind' => $quantityKind,
