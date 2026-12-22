@@ -16,7 +16,7 @@ function al184Check(bool $condition, string $message): void
 $base = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'ithink-al184-' . bin2hex(random_bytes(6));
 $store = $base . DIRECTORY_SEPARATOR . 'experiment';
 mkdir($store, 0770, true);
-$raw = "original sensor bytes\\n";
+$raw = "original sensor bytes\n";
 $rawPath = $store . DIRECTORY_SEPARATOR . 'raw.bin';
 file_put_contents($rawPath, $raw);
 $rawRef = [
@@ -74,7 +74,7 @@ $unsupported['locator'] = 'https://example.invalid/raw.bin';
 $remoteReport = $verifier->verify([['event_id' => 'EV-184-05', 'event_type' => 'RAW_ARTIFACT_REGISTERED', 'payload' => ['capture_context' => $captureContext], 'artifact_refs' => [$unsupported]]]);
 al184Check($remoteReport['status'] === 'AL184_INCOMPLETE', 'network and arbitrary URL locators are not followed');
 
-$derivedBytes = "derived analysis output\\n";
+$derivedBytes = "derived analysis output\n";
 $derivedPath = $store . DIRECTORY_SEPARATOR . 'derived.csv';
 file_put_contents($derivedPath, $derivedBytes);
 $derived = $rawRef;
@@ -101,7 +101,7 @@ $incompleteDerived = $derived;
 $incompleteDerived['artifact_id'] = 'ART-DERIVED-INCOMPLETE';
 unset($incompleteDerived['derivation']);
 $incompleteReport = $verifier->verify([
-    ['event_id' => 'EV-184-01', 'artifact_refs' => [$rawRef]],
+    ['event_id' => 'EV-184-01', 'event_type' => 'RAW_ARTIFACT_REGISTERED', 'payload' => ['capture_context' => $captureContext], 'artifact_refs' => [$rawRef]],
     ['event_id' => 'EV-184-07', 'event_type' => 'ANALYSIS_EXECUTED', 'artifact_refs' => [$incompleteDerived]],
 ]);
 al184Check($incompleteReport['status'] === 'AL184_INCOMPLETE', 'derived artifact without workflow metadata is incomplete');
