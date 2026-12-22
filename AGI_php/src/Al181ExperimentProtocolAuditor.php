@@ -112,6 +112,12 @@ final class Al181ExperimentProtocolAuditor
             }
             if (!isset($contract['source_refs']) || !is_array($contract['source_refs']) || $contract['source_refs'] === []) {
                 $blockers[] = ['code' => 'TEST_WITHOUT_PROVENANCE', 'path' => $path . '.source_refs'];
+            } else {
+                foreach ($contract['source_refs'] as $sourceRefIndex => $sourceRef) {
+                    if (!is_string($sourceRef) || trim($sourceRef) === '') {
+                        $blockers[] = ['code' => 'INVALID_TEST_PROVENANCE_REFERENCE', 'path' => $path . '.source_refs[' . $sourceRefIndex . ']'];
+                    }
+                }
             }
             if (isset($contract['test_id']) && is_string($contract['test_id'])) {
                 if (isset($seenTestIds[$contract['test_id']])) {
