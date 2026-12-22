@@ -191,6 +191,15 @@ final class ResearchObjectPackager
                     'al184' => $artifactReport['status'],
                     'al184_lineage' => $artifactReport['lineage']['status'] ?? 'NOT_REPORTED',
                 ],
+                'coverage' => [
+                    'event_history' => 'INCLUDED_AND_HASH_CHAIN_VERIFIED',
+                    'lifecycle_projection' => 'INCLUDED_AND_HEAD_PINNED',
+                    'artifact_evidence_report' => 'INCLUDED_AND_HEAD_PINNED',
+                    'registered_artifact_refs' => $allArtifactsIncluded ? 'ALL_VERIFIED_REFS_INCLUDED' : 'SOME_REFS_OMITTED',
+                    'protocol_and_hypothesis_documents' => 'REFERENCE_ONLY_UNLESS_REGISTERED_AS_ARTIFACTS',
+                    'software_workflow_and_environment_dependencies' => 'REFERENCE_ONLY_UNLESS_REGISTERED_AS_ARTIFACTS',
+                    'calibration_and_equipment_records' => 'REFERENCE_ONLY_UNLESS_REGISTERED_AS_ARTIFACTS',
+                ],
                 'included_artifacts' => $included,
                 'omitted_artifacts' => $omitted,
                 'claims' => [
@@ -207,6 +216,7 @@ final class ResearchObjectPackager
                 'limitations' => [
                     'The package records evidence and declared provenance; it does not prove that recorded actors, instruments or measurements are authentic.',
                     'A valid BagIt manifest verifies package file fixity only; it does not establish scientific validity.',
+                    'Protocol/hypothesis documents and software, workflow, calibration or environment dependencies are not dereferenced automatically; they are embedded only when registered as AL-182 artifact refs.',
                     'No workflow, analysis, instrument action or network fetch is executed during packaging.',
                     'No digital signature, trusted timestamp, external checkpoint or privileged-administrator resistance is provided.',
                     'An INCOMPLETE package can be a valid BagIt container while the underlying research object remains incomplete.',
