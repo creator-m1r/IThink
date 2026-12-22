@@ -266,6 +266,29 @@ final class IndependentRecoveryApplicationVerifier
             $add('APPLICATION_CLASSIFICATION_MISMATCH');
         if((string)($evidence['operation']['status']??'')!=='STARTED')
             $add('PRE_APPLICATION_STATUS_INVALID');
+        if(($evidence['operation']['failure_code']??null)!==null)
+            $add('PRE_APPLICATION_FAILURE_CODE_NOT_EMPTY');
+        $historicalFindings=$inspection['findings']??null;
+        if($application['to_status']==='FAILED'){
+            if(($inspection['classification']??null)!=='NO_GRAPH_EFFECT_OBSERVED'
+                ||($inspection['status']??null)!=='EVIDENCE_CONSISTENT'
+                ||$historicalFindings!==[]
+                ||!in_array($evidence['node']['state']??null,['ABSENT','PREEXISTING_SOURCE_NODE'],true)
+                ||!in_array($evidence['branch_pointer']['state']??null,['ABSENT','AT_EXPECTED_PRE_STATE'],true)
+                ||($evidence['branch_events']??[])!==[])
+                $add('FAILED_APPLICATION_HISTORICAL_EVIDENCE_INVALID');
+        }elseif($application['to_status']==='COMMITTED'){
+            $expectedFinding=count($historicalFindings??[])===1
+                &&($historicalFindings[0]['code']??null)==='ATOMIC_COMMIT_EVIDENCE_BUT_OPERATION_NOT_COMMITTED';
+            if(($inspection['classification']??null)!=='ATOMIC_COMMIT_EVIDENCE_WITH_STALE_OPERATION_STATUS'
+                ||($inspection['status']??null)!=='EVIDENCE_REQUIRES_REVIEW'
+                ||!$expectedFinding
+                ||($evidence['node']['state']??null)!=='PRESENT'
+                ||count($evidence['branch_events']??[])!==1
+                ||($evidence['branch_events'][0]['linked_operation_status']??null)!=='STARTED'
+                ||($evidence['branch_pointer']['state']??null)!=='AT_EXPECTED_POST_STATE')
+                $add('COMMITTED_APPLICATION_HISTORICAL_EVIDENCE_INVALID');
+        }
         if((string)($evidence['operation']['operation_id']??'')!==(string)$operation['operation_id']
             ||(string)($evidence['operation']['model_id']??'')!==(string)$operation['model_id']
             ||(string)($evidence['operation']['operation_fingerprint']??'')!==(string)$operation['operation_fingerprint']
@@ -387,9 +410,13 @@ final class IndependentRecoveryApplicationVerifier
         if($graphStatus!=='VERIFIED')$add('CURRENT_MODEL_DAG_INVALID',['status'=>$graphStatus]);
         if(($evidence['graph_validation']['status']??null)!=='VERIFIED')
             $add('HISTORICAL_GRAPH_WAS_NOT_VERIFIED');
-        if($application['to_status']==='COMMITTED'
-            &&!$this->isAncestorInCurrentGraph($modelId,(string)($evidence['branch_pointer']['head_node_id']??''),$this->currentBranchHead($modelId,(string)$operationBranch=$this->operationBranch($application['operation_id']))))
-            $add('COMMITTED_BRANCH_HEAD_NOT_DESCENDANT_OF_HISTORICAL_HEAD');
+        if($application['to_status']==='COMMITTED'){
+            $branchName=$this->operationBranch((string)$application['operation_id']);
+            $currentHead=$this->currentBranchHead($modelId,$branchName);
+            $historicalHead=(string)($evidence['branch_pointer']['head_node_id']??'');
+            if(!$this->isAncestorInCurrentGraph($modelId,$historicalHead,$currentHead))
+                $add('COMMITTED_BRANCH_HEAD_NOT_DESCENDANT_OF_HISTORICAL_HEAD');
+        }
     }
 
     private function loadGraphIndependently(string $modelId): array
