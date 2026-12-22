@@ -332,20 +332,36 @@ final class MemoryRepository
                 throw new InvalidArgumentException('DID_PROVENANCE_MANIFEST_SCHEMA_INVALID');
             }
             $receipt = $manifestContent['binding_receipt'];
-            foreach ($receipt['bindings'] ?? [] as $binding) {
+            if (!is_array($receipt['bindings'] ?? null) || !array_is_list($receipt['bindings'])
+                || !is_array($receipt['batch_ref'] ?? null) || count($receipt['batch_ref']) !== 3) {
+                throw new InvalidArgumentException('DID_PROVENANCE_RECEIPT_INVALID');
+            }
+            $seenRequestIds = $seenObjectKeys = $seenNodeIds = [];
+            foreach ($receipt['bindings'] as $binding) {
                 if (!is_array($binding) || count($binding) !== 8
                     || !isset($binding['request_id'], $binding['object_key'], $binding['object_ref'], $binding['node_id'], $binding['epistemic_type'], $binding['role'], $binding['content_hash'])
                     || !array_key_exists('input_id', $binding)
-                    || (!is_null($binding['input_id']) && !is_string($binding['input_id']))
+                    || (!is_null($binding['input_id']) && (!is_string($binding['input_id']) || trim($binding['input_id']) === ''))
                     || !is_array($binding['object_ref']) || count($binding['object_ref']) !== 4
-                    || !is_string($binding['object_ref']['owner_id'] ?? null)
-                    || !is_string($binding['object_ref']['object_type'] ?? null)
-                    || !is_string($binding['object_ref']['stable_id'] ?? null)
-                    || !is_int($binding['object_ref']['revision_id'] ?? null)
+                    || !is_string($binding['object_ref']['owner_id'] ?? null) || trim($binding['object_ref']['owner_id']) === ''
+                    || !is_string($binding['object_ref']['object_type'] ?? null) || trim($binding['object_ref']['object_type']) === ''
+                    || !is_string($binding['object_ref']['stable_id'] ?? null) || trim($binding['object_ref']['stable_id']) === ''
+                    || !is_int($binding['object_ref']['revision_id'] ?? null) || $binding['object_ref']['revision_id'] < 1
+                    || !is_string($binding['request_id']) || trim($binding['request_id']) === ''
+                    || !is_string($binding['node_id']) || trim($binding['node_id']) === ''
+                    || !is_string($binding['epistemic_type']) || trim($binding['epistemic_type']) === ''
+                    || !is_string($binding['role']) || trim($binding['role']) === ''
                     || !is_string($binding['content_hash'] ?? null)
-                    || !preg_match('/\\A[a-f0-9]{64}\\z/', $binding['content_hash'])) {
+                    || !preg_match('/\\A[a-f0-9]{64}\\z/', $binding['content_hash'])
+                    || $binding['object_key'] !== hash('sha256', self::encodeCanonical($binding['object_ref']))
+                    || isset($seenRequestIds[$binding['request_id']])
+                    || isset($seenObjectKeys[$binding['object_key']])
+                    || isset($seenNodeIds[$binding['node_id']])) {
                     throw new InvalidArgumentException('DID_PROVENANCE_INPUT_SET_MISMATCH');
                 }
+                $seenRequestIds[$binding['request_id']] = true;
+                $seenObjectKeys[$binding['object_key']] = true;
+                $seenNodeIds[$binding['node_id']] = true;
             }
             if (!is_array($manifestContent['inputs'] ?? null) || !array_is_list($manifestContent['inputs'])
                 || !is_array($receipt['bindings'] ?? null) || !array_is_list($receipt['bindings'])
