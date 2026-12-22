@@ -308,4 +308,9 @@ al272Rejects(static fn() => $compiler->compile($i,$id,$r,$duplicateTarget,$p), '
 $duplicatePathTarget=$c; $duplicatePathTarget[0]['proposed_influence_paths'][]=$duplicatePathTarget[0]['proposed_influence_paths'][0];
 al272Rejects(static fn() => $compiler->compile($i,$id,$r,$duplicatePathTarget,$p), 'duplicate influence path target rejected', 'AL272_DUPLICATE_CANDIDATE_INFLUENCE_TARGET');
 
-echo "AL-272 latent candidate comparison preflight harness: 79 assertions authored; NOT RUN.\\n";
+$duplicateTarget=$c; $duplicateTarget[0]['target_variable_ids']=['TEMP','TEMP','PRESSURE'];
+al272Rejects(static fn() => $compiler->compile($i,$id,$r,$duplicateTarget,$p), 'duplicate candidate target variable rejected', 'AL272_DUPLICATE_REFERENCE_IN_LIST');
+$duplicatePathTarget=$c; $duplicatePathTarget[0]['proposed_influence_paths'][]=$duplicatePathTarget[0]['proposed_influence_paths'][0];
+al272Rejects(static fn() => $compiler->compile($i,$id,$r,$duplicatePathTarget,$p), 'duplicate influence path target rejected', 'AL272_DUPLICATE_CANDIDATE_INFLUENCE_TARGET');
+
+echo "AL-272 latent candidate comparison preflight harness: 81 assertions authored; NOT RUN.\\n";
