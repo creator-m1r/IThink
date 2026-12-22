@@ -137,4 +137,4 @@ al258Check($target->calls === 0, 'target verifier is not called before envelope 
 al258Check($backend->prepareCalls === 0 && $backend->launchCalls === 0 && $backend->awaitCalls === 0, 'no isolation preparation, launch or await occurs on invalid input');
 al258Check($artifacts->calls === 0, 'artifact store is not called on invalid input');
 
-echo "AL-258 preflight assertions passed: 11\n";
+echo "AL-258 preflight assertions passed: 13\n";
