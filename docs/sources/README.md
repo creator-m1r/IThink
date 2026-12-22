@@ -31,6 +31,7 @@
 | [16_HIERARCHICAL_MEMORY_REPRESENTATIONS_AND_SELECTIVE_CONSOLIDATION.md](16_HIERARCHICAL_MEMORY_REPRESENTATIONS_AND_SELECTIVE_CONSOLIDATION.md) | иерархические эпизодические и семантические представления, выборочная консолидация, генеративная реконструкция и provenance; AL-AR04-245 |
 | [17_ATTENTION_PRIORITY_SELECTION_AND_COGNITIVE_CONTROL.md](17_ATTENTION_PRIORITY_SELECTION_AND_COGNITIVE_CONTROL.md) | распределённый контроль внимания, приоритетные карты, переориентация, LC–NE, локальная обработка и история отбора; AL-AR04-246 |
 | [18_INTERNAL_MODELS_PREDICTION_ERROR_AND_COUNTERFACTUAL_REASONING.md](18_INTERNAL_MODELS_PREDICTION_ERROR_AND_COUNTERFACTUAL_REASONING.md) | внутренние модели, forward/inverse prediction, planning rollouts, контрфактические вмешательства, типизация ошибок прогноза; AL-AR04-247 |
+| [19_CAUSAL_ACTIVE_EXPERIMENT_DESIGN_AND_HYPOTHESIS_DISCRIMINATION.md](19_CAUSAL_ACTIVE_EXPERIMENT_DESIGN_AND_HYPOTHESIS_DISCRIMINATION.md) | адаптивный дизайн причинных экспериментов, различение гипотез, интервенционные временные ряды, латентные причинные переменные и value of information; AL-AR04-248 |
 | `03_SOURCE_CARDS/` | (будет создаваться) индивидуальные карточки источников и их связи с алгоритмами. Каталог ещё не создан, поэтому ссылка на него не оформляется как переход |
 
 ## Преобразование исторического опыта
