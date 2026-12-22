@@ -94,7 +94,13 @@ final class ReproducibilityReportBuilder
         $assessment = is_string($evidenceReport['assessment'] ?? null)
             ? $evidenceReport['assessment']
             : 'NOT_ESTABLISHED';
+        $sourceClaims = is_array($evidenceReport['claims'] ?? null) ? $evidenceReport['claims'] : [];
         $verdict = $this->mapVerdict($sourceStatus, $assessment);
+        if ($verdict === 'REPRODUCED_WITHIN_DECLARED_SCOPE'
+            && ($sourceClaims['reproduction_established'] ?? false) !== true) {
+            $verdict = 'NOT_ESTABLISHED';
+            $sourceWarnings[] = $this->issue('SOURCE_VERDICT_CLAIM_INCONSISTENT', 'claims.reproduction_established');
+        }
         $acceptance = is_array($evidenceReport['acceptance_criteria'] ?? null)
             ? $evidenceReport['acceptance_criteria']
             : ['status' => 'UNKNOWN', 'criterion_count' => null, 'reason' => 'The verifier did not provide acceptance-criteria results.'];
@@ -107,7 +113,7 @@ final class ReproducibilityReportBuilder
         $limitations[] = 'Reproducibility does not establish scientific validity or universal reproducibility.';
 
         $nextActions = $this->nextActions($verdict, $failedChecks, $unknownChecks, $sourceWarnings, $acceptance);
-        $claims = is_array($evidenceReport['claims'] ?? null) ? $evidenceReport['claims'] : [];
+        $claims = $sourceClaims;
         foreach ([
             'independent_physical_host_authenticated',
             'event_exporter_authenticated',
@@ -120,6 +126,7 @@ final class ReproducibilityReportBuilder
             }
         }
 
+        $claims['reproduction_established'] = $verdict === 'REPRODUCED_WITHIN_DECLARED_SCOPE';
         $report = [
             'schema_id' => 'ithink.reproducibility-report',
             'schema_version' => '1.0.0',
@@ -152,6 +159,7 @@ final class ReproducibilityReportBuilder
                 'required_match_comparisons' => $this->preserveObject($evidenceReport['required_match_comparisons'] ?? null),
                 'acceptance_criteria' => $acceptance,
             ],
+            'source_claims' => $sourceClaims,
             'claims' => $claims,
             'limitations' => array_values(array_unique($limitations)),
             'recommended_actions' => $nextActions,
