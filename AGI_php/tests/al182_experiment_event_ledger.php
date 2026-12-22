@@ -156,6 +156,12 @@ al182Check($integrity['external_checkpoint_verified'] === false && $integrity['s
 
 $events = $ledger->loadEvents('EXP-ROT-01');
 al182Check($events['event_count'] === 6, 'events can be reconstructed in sequence');
+$exportedHistory = ExperimentEventLedger::verifyExportedHistory($events['events'], $integrity['head_hash'], 'EXP-ROT-01');
+al182Check($exportedHistory['status'] === 'AL182_EXPORTED_HISTORY_VERIFIED', 'detached event history verifies against its recorded AL-182 head');
+$alteredExport = array_map(static fn(object $event): object => clone $event, $events['events']);
+$alteredExport[1]->reason = 'Altered after export.';
+$alteredReport = ExperimentEventLedger::verifyExportedHistory($alteredExport, $integrity['head_hash'], 'EXP-ROT-01');
+al182Check($alteredReport['status'] === 'AL182_EXPORTED_HISTORY_INVALID', 'detached event history detects post-export modification');
 al182Check($events['events'][1]->artifact_refs[0]->sha256 === hash('sha256', $rawBytes), 'raw artifact digest survives round trip');
 al182Check($events['events'][2]->event_type === 'DEVIATION_RECORDED', 'deviation remains visible after later correction');
 al182Check($events['events'][3]->payload->corrects_event_id === 'EV-003', 'correction explicitly points to original event');
