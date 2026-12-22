@@ -236,7 +236,7 @@ final class ExperimentEventLedger
             }
 
             $query = $this->pdo->prepare(
-                'SELECT sequence, event_id, event_hash, event_json
+                'SELECT sequence, event_id, event_type, occurred_at, recorded_at, actor_id, previous_event_hash, event_hash, event_json
                  FROM memory_experiment_events WHERE experiment_id = :id ORDER BY sequence ASC'
             );
             $query->execute([':id' => $experimentId]);
