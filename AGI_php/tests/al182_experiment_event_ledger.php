@@ -74,8 +74,18 @@ $correction = $ledger->appendEvent(
 al182Check($correction['status'] === 'AL182_EVENT_APPENDED', 'correction is a new event linked to prior event');
 $head = $correction['head_hash'];
 
+$assessment = $ledger->appendEvent(
+    'EXP-ROT-01', $head, 'EV-005', 'DEVIATION_ASSESSMENT_RECORDED',
+    '2026-12-22T10:07:30Z', '2026-12-22T10:07:31Z',
+    'reviewer:test', 'Record a separate formal assessment of the deviation.',
+    ['run_id' => 'RUN-01', 'deviation_event_id' => 'EV-003', 'assessment_status' => 'ASSESSED_WITH_LIMITATION'],
+    []
+);
+al182Check($assessment['status'] === 'AL182_EVENT_APPENDED', 'explicit deviation assessment event is accepted by the ledger');
+$head = $assessment['head_hash'];
+
 $stale = $ledger->appendEvent(
-    'EXP-ROT-01', $created['head_hash'], 'EV-005', 'OBSERVATION_CAPTURED',
+    'EXP-ROT-01', $created['head_hash'], 'EV-006', 'OBSERVATION_CAPTURED',
     '2026-12-22T10:08:00Z', '2026-12-22T10:08:01Z',
     'observer:test', 'Stale writer must not create a fork.',
     ['observation' => 'x'], []
@@ -83,7 +93,7 @@ $stale = $ledger->appendEvent(
 al182Check($stale['status'] === 'AL182_STALE_HEAD_REJECTED', 'stale expected head is rejected');
 
 $badArtifact = $ledger->appendEvent(
-    'EXP-ROT-01', $head, 'EV-006', 'RAW_ARTIFACT_REGISTERED',
+    'EXP-ROT-01', $head, 'EV-007', 'RAW_ARTIFACT_REGISTERED',
     '2026-12-22T10:09:00Z', '2026-12-22T10:09:01Z',
     'instrument:rig-01', 'Malformed digest must be rejected.',
     ['capture_mode' => 'direct'],
@@ -93,14 +103,15 @@ al182Check($badArtifact['status'] === 'AL182_APPEND_INPUT_INVALID', 'malformed a
 
 $integrity = $ledger->verifyIntegrity('EXP-ROT-01');
 al182Check($integrity['status'] === 'AL182_INTEGRITY_VERIFIED_LOCAL', 'full event chain verifies');
-al182Check($integrity['event_count'] === 4, 'four events exist after stale and malformed appends were rejected');
+al182Check($integrity['event_count'] === 5, 'five events exist after stale and malformed appends were rejected');
 al182Check($integrity['external_checkpoint_verified'] === false && $integrity['scientific_validity_established'] === false, 'local integrity is not overstated as external trust or scientific validity');
 
 $events = $ledger->loadEvents('EXP-ROT-01');
-al182Check($events['event_count'] === 4, 'events can be reconstructed in sequence');
+al182Check($events['event_count'] === 5, 'events can be reconstructed in sequence');
 al182Check($events['events'][1]->artifact_refs[0]->sha256 === hash('sha256', $rawBytes), 'raw artifact digest survives round trip');
 al182Check($events['events'][2]->event_type === 'DEVIATION_RECORDED', 'deviation remains visible after later correction');
 al182Check($events['events'][3]->payload->corrects_event_id === 'EV-003', 'correction explicitly points to original event');
+al182Check($events['events'][4]->event_type === 'DEVIATION_ASSESSMENT_RECORDED', 'explicit deviation assessment event survives ledger replay');
 
 $updateRejected = false;
 try {
@@ -132,7 +143,7 @@ $atomicFailure = $ledger->appendEvent(
 al182Check($atomicFailure['status'] === 'AL182_APPEND_REJECTED', 'head update failure rejects the append');
 $pdo->exec("DROP TRIGGER reject_al182_head_update");
 $afterRollback = $ledger->verifyIntegrity('EXP-ROT-01');
-al182Check($afterRollback['status'] === 'AL182_INTEGRITY_VERIFIED_LOCAL' && $afterRollback['event_count'] === 4, 'failed head update rolls back the inserted event');
+al182Check($afterRollback['status'] === 'AL182_INTEGRITY_VERIFIED_LOCAL' && $afterRollback['event_count'] === 5, 'failed head update rolls back the inserted event');
 
 $headDeleteRejected = false;
 try {
