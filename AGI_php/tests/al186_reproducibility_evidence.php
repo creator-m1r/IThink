@@ -19,7 +19,7 @@ function al186EvidenceCheck(bool $condition, string $message): void
 
 $hash = static fn(string $value): string => hash('sha256', $value);
 $inputBytes = "fixed experiment input\n";
-$outputBytes = "reproduced output bytes\n";
+$outputBytes = "{\"measurements\":{\"maximum_absolute_output_error\":{\"value\":0.0002,\"unit\":\"dimensionless\"}}}\n";
 $logBytes = "completed\n";
 $workflowDigest = null;
 
@@ -152,6 +152,14 @@ $comparatorProfile = ReproductionComparator::sealProfile([
     'version' => '1.0.0',
     'algorithm' => 'SHA256',
 ]);
+$acceptanceProfile = ReproductionComparator::sealProfile([
+    'comparator_id' => 'CMP-ACCEPT-NUMERIC',
+    'version' => '1.0.0',
+    'algorithm' => 'NUMERIC_TOLERANCE',
+    'unit' => 'dimensionless',
+    'tolerance' => 0.001,
+    'uncertainty_model' => 'NONE',
+]);
 
 $plan = [
     'schema_id' => 'ithink.replay-plan',
@@ -197,13 +205,17 @@ $plan = [
         'criterion_id' => 'AC-OUTPUT-001',
         'metric' => 'maximum_absolute_output_error',
         'operator' => 'LTE',
-        'threshold' => 0,
+        'threshold' => 0.001,
         'unit' => 'dimensionless',
-        'rationale' => 'Predeclared exact output requirement.',
-        'comparator_id' => 'CMP-OUTPUT-SHA',
+        'rationale' => 'Predeclared maximum output error bound.',
+        'comparator_id' => 'CMP-ACCEPT-NUMERIC',
         'comparator_version' => '1.0.0',
-        'comparator_sha256' => $comparatorProfile['sha256'],
-        'uncertainty_model' => 'none',
+        'comparator_sha256' => $acceptanceProfile['sha256'],
+        'uncertainty_model' => 'NONE',
+        'measurement_binding' => [
+            'original' => ['artifact_id' => 'ART-OUTPUT-001', 'json_pointer' => '/measurements/maximum_absolute_output_error'],
+            'replay' => ['artifact_id' => 'ART-OUTPUT-001', 'json_pointer' => '/measurements/maximum_absolute_output_error'],
+        ],
     ]],
     'nondeterminism' => [[
         'field_path' => '/duration_monotonic_ns',
@@ -221,7 +233,7 @@ $plan = [
         'resource_constraints' => ['max_memory_bytes' => 1048576],
     ],
     'stop_conditions' => ['Stop on any input digest mismatch.'],
-    'comparator_profiles' => [$comparatorProfile],
+    'comparator_profiles' => [$comparatorProfile, $acceptanceProfile],
     'event_refs' => [[
         'event_id' => $event3['event_id'],
         'event_hash' => $event3['event_hash'],
@@ -273,7 +285,7 @@ $bundle = [
 
 $verifier = new ReproducibilityEvidenceVerifier();
 $report = $verifier->verify($bundle);
-al186EvidenceCheck($report['status'] === 'REPRODUCIBILITY_EVIDENCE_INCOMPLETE', 'structurally linked evidence remains incomplete while acceptance criteria are not evaluated');
+al186EvidenceCheck($report['status'] === 'REPRODUCIBILITY_EVIDENCE_COMPLETE', 'structurally linked evidence and acceptance criteria are completely evaluated');
 al186EvidenceCheck($report['checks']['original_record_valid'] === true, 'original execution record validates');
 al186EvidenceCheck($report['checks']['replay_record_valid'] === true, 'replay execution record validates');
 al186EvidenceCheck($report['checks']['original_manifest_valid'] === true, 'original environment manifest validates');
@@ -326,8 +338,8 @@ al186EvidenceCheck($report['checks']['replay_record_head_matches_event_refs'] ==
 al186EvidenceCheck($report['checks']['plan_created_after_original'] === true, 'plan registration occurs after original completion');
 al186EvidenceCheck($report['checks']['plan_preregistered_before_replay'] === true, 'plan registration occurs before replay start');
 al186EvidenceCheck($report['required_match_comparisons']['status'] === 'ALL_MATCHED', 'required output bytes compare successfully');
-al186EvidenceCheck($report['acceptance_criteria']['status'] === 'NOT_EVALUATED', 'acceptance criteria are explicitly not evaluated');
-al186EvidenceCheck($report['claims']['reproduction_established'] === false, 'no reproduction claim is made while acceptance criteria remain unevaluated');
+al186EvidenceCheck($report['acceptance_criteria']['status'] === 'ALL_PASSED', 'acceptance criteria are evaluated against the pinned output measurement');
+al186EvidenceCheck($report['claims']['reproduction_established'] === true, 'bounded reproduction claim is made only after all declared acceptance criteria pass');
 al186EvidenceCheck($report['claims']['event_exporter_authenticated'] === false, 'valid chain does not authenticate its exporter');
 
 $badBytes = $bundle;
