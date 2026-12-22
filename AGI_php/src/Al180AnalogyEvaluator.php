@@ -239,7 +239,7 @@ final class Al180AnalogyEvaluator
             }
             $seen[$id] = true;
             if (!is_string($relation['from_concept_id']) || !is_string($relation['to_concept_id'])
-                || !is_string($relation['relation_type'])) {
+                || !is_string($relation['relation_type']) || trim($relation['relation_type']) === '') {
                 throw new \InvalidArgumentException('INVALID_RELATION_ARGUMENTS: endpoints and relation_type must be text');
             }
             if (!isset($nodes[$relation['from_concept_id']], $nodes[$relation['to_concept_id']])) {
