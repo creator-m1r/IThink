@@ -104,6 +104,7 @@ final class ReproducibilityEvidenceVerifier
         }
 
         $this->checkRecordLinks($original, $replay, $originalManifest, $replayManifest, $workflow, $plan, $issues, $checks);
+        $this->checkWorkflowDigest($workflow, $issues, $checks);
         $this->checkManifestDigests($original, $replay, $originalManifest, $replayManifest, $issues, $checks);
         $artifactReport = $this->verifyArtifactBytes($original, $replay, $plan, $artifactBytes, $issues);
         $checks['artifact_bytes_verified'] = $artifactReport['status'] === 'VERIFIED';
@@ -148,6 +149,7 @@ final class ReproducibilityEvidenceVerifier
             'original_manifest_valid',
             'replay_manifest_valid',
             'workflow_valid',
+            'workflow_definition_digest_valid',
             'replay_plan_valid',
             'record_links_valid',
             'manifest_digests_valid',
@@ -241,6 +243,27 @@ final class ReproducibilityEvidenceVerifier
             }
         }
         $checks['record_links_valid'] = $valid;
+    }
+
+    private function checkWorkflowDigest(array $workflow, array &$issues, array &$checks): void
+    {
+        $claimed = $workflow['definition_sha256'] ?? null;
+        $copy = $workflow;
+        unset($copy['definition_sha256']);
+        try {
+            $actual = hash('sha256', ReplayPlanValidator::canonicalJson($copy));
+        } catch (\Throwable) {
+            $issues[] = $this->issue('WORKFLOW_CANONICALIZATION_FAILED', 'workflow');
+            $checks['workflow_definition_digest_valid'] = false;
+            return;
+        }
+        $valid = is_string($claimed) && hash_equals($claimed, $actual);
+        if (!$valid) {
+            $issues[] = $this->issue('WORKFLOW_DEFINITION_DIGEST_MISMATCH', 'workflow.definition_sha256', [
+                'calculated_sha256' => $actual,
+            ]);
+        }
+        $checks['workflow_definition_digest_valid'] = $valid;
     }
 
     private function checkManifestDigests(array $original, array $replay, array $leftManifest, array $rightManifest, array &$issues, array &$checks): void
@@ -464,7 +487,7 @@ final class ReproducibilityEvidenceVerifier
                 $leftCanonical = ReplayPlanValidator::canonicalJson($left);
                 $rightCanonical = ReplayPlanValidator::canonicalJson($right);
                 $expectedCanonical = ReplayPlanValidator::canonicalJson($expected);
-            } catch (\\Throwable) {
+            } catch (\Throwable) {
                 return ['status' => 'INVALID_INPUT', 'issues' => [['code' => 'VALUE_CANONICALIZATION_FAILED']]];
             }
             $match = hash_equals(hash('sha256', $leftCanonical), hash('sha256', $rightCanonical))
@@ -492,8 +515,14 @@ final class ReproducibilityEvidenceVerifier
             && hash_equals($expected, $leftDigest)
             && hash_equals($expected, $rightDigest);
         if ($comparator === 'SHA256') {
+            $profile = $this->findProfileForCriterion($criterion, $profiles);
+            if ($profile === null || ($profile['algorithm'] ?? null) !== 'SHA256') {
+                return ['status' => 'COMPARATOR_PROFILE_NOT_FOUND', 'issues' => [['code' => 'SHA256_PROFILE_MISSING']]];
+            }
             return [
                 'status' => $digestMatch ? 'MATCH' : 'MISMATCH',
+                'comparator_id' => $profile['comparator_id'] ?? null,
+                'profile_sha256' => $profile['sha256'] ?? null,
                 'comparison' => [
                     'left_sha256' => $leftDigest,
                     'right_sha256' => $rightDigest,
