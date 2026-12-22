@@ -394,6 +394,11 @@ final class AL123LatentCandidateComparisonPreflightCompiler
                     'observable_outcome_ref' => $implication['observable_outcome_ref'],
                 ];
             }
+            usort($normalizedImplications, static fn (array $a, array $b): int => strcmp($a['implication_id'], $b['implication_id']));
+            $normalizedAssumptions = $assumptions;
+            usort($normalizedAssumptions, static fn (array $a, array $b): int => strcmp($a['assumption_id'], $b['assumption_id']));
+            $normalizedPaths = $paths;
+            usort($normalizedPaths, static fn (array $a, array $b): int => strcmp($a['target_variable_id'] . '|' . $a['path_basis_ref'], $b['target_variable_id'] . '|' . $b['path_basis_ref']));
             $normalized[] = [
                 'candidate_id' => $id,
                 'candidate_version' => $candidate['candidate_version'],
@@ -408,8 +413,8 @@ final class AL123LatentCandidateComparisonPreflightCompiler
                     'relation' => $candidate['temporal_relation'],
                     'evidence_ref' => $candidate['temporal_evidence_ref'],
                 ],
-                'proposed_influence_paths' => $paths,
-                'assumptions' => $assumptions,
+                'proposed_influence_paths' => $normalizedPaths,
+                'assumptions' => $normalizedAssumptions,
                 'falsifiable_implications' => $normalizedImplications,
                 'ontological_commitment' => 'NOT_ESTABLISHED',
                 'status' => 'PROPOSAL_ONLY',
@@ -473,6 +478,10 @@ final class AL123LatentCandidateComparisonPreflightCompiler
                 }
                 $coveredCandidates[$id] = true;
             }
+            $model['candidate_ids'] = array_values($ids);
+            sort($model['candidate_ids'], SORT_STRING);
+            $model['observed_variable_ids'] = $this->validateRefList($model['observed_variable_ids'] ?? null, 'AL272_MODEL_VARIABLES_REQUIRED');
+            $model['assumption_refs'] = $this->validateRefList($model['assumption_refs'] ?? null, 'AL272_MODEL_ASSUMPTIONS_REQUIRED');
             $models[] = $model;
         }
         foreach (array_keys($candidateById) as $id) {
