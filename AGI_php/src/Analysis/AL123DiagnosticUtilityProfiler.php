@@ -132,6 +132,15 @@ final class AL123DiagnosticUtilityProfiler
                 }
             }
 
+            foreach ([$covered, $uncovered, $indeterminate, $notAssessed] as &$partition) {
+                usort($partition, static fn (array $a, array $b): int => strcmp($a['pair_id'], $b['pair_id']));
+            }
+            unset($partition);
+            // Re-sum in stable pair-ID order, independent of provider result order.
+            $coveredWeight = array_sum(array_column($covered, 'decision_relevance_weight'));
+            $uncoveredWeight = array_sum(array_column($uncovered, 'decision_relevance_weight'));
+            $indeterminateWeight = array_sum(array_column($indeterminate, 'decision_relevance_weight'));
+            $notAssessedWeight = array_sum(array_column($notAssessed, 'decision_relevance_weight'));
             $coverageRatio = $coveredWeight / $totalWeight;
             $unresolvedWeight = $indeterminateWeight + $notAssessedWeight;
             $utilityStatus = $unresolvedWeight > 0.0
