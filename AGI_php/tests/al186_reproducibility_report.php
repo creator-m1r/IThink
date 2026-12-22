@@ -129,6 +129,25 @@ $contradictoryAcceptance = $complete;
 $contradictoryAcceptance['acceptance_criteria']['results'][0]['status'] = 'FAIL';
 $contradictoryAcceptanceReport = $builder->build($contradictoryAcceptance);
 al186ReportCheck($contradictoryAcceptanceReport['verdict'] === 'NOT_ESTABLISHED', 'ALL_PASSED label cannot override an individual failed criterion result');
+$unsupportedClaims = $complete;
+$unsupportedClaims['claims']['independent_physical_host_authenticated'] = true;
+$unsupportedClaims['claims']['event_exporter_authenticated'] = true;
+$unsupportedClaims['claims']['execution_authenticity_verified'] = true;
+$unsupportedClaims['claims']['scientific_validity_verified'] = true;
+$unsupportedClaims['claims']['universal_reproducibility_proven'] = true;
+$unsupportedClaimsReport = $builder->build($unsupportedClaims);
+al186ReportCheck($unsupportedClaimsReport['claims']['independent_physical_host_authenticated'] === false, 'report builder never carries unsupported physical-host authentication claim');
+al186ReportCheck($unsupportedClaimsReport['claims']['event_exporter_authenticated'] === false, 'report builder never carries unsupported event-exporter authentication claim');
+al186ReportCheck($unsupportedClaimsReport['claims']['execution_authenticity_verified'] === false, 'report builder never carries unsupported execution authenticity claim');
+al186ReportCheck($unsupportedClaimsReport['claims']['scientific_validity_verified'] === false, 'report builder never carries unsupported scientific validity claim');
+al186ReportCheck($unsupportedClaimsReport['claims']['universal_reproducibility_proven'] === false, 'report builder never carries universal reproducibility claim');
+$environmentFailed = $complete;
+$environmentFailed['assessment'] = 'ENVIRONMENT_REQUIREMENTS_NOT_MET';
+$environmentFailed['claims']['reproduction_established'] = false;
+$environmentFailed['checks']['environment_requirements_satisfied'] = false;
+$environmentFailedReport = $builder->build($environmentFailed);
+al186ReportCheck($environmentFailedReport['verdict'] === 'ENVIRONMENT_REQUIREMENTS_NOT_MET', 'environment requirement failure is distinct from invalid evidence');
+
 
 $unevaluatedAcceptance = $complete;
 $unevaluatedAcceptance['acceptance_criteria'] = ['status' => 'NOT_EVALUATED', 'criterion_count' => 1];
@@ -183,4 +202,4 @@ $malformedFinding['issues'] = ['not-an-object'];
 $malformedFindingReport = $builder->build($malformedFinding);
 al186ReportCheck($malformedFindingReport['verdict'] === 'REPORT_BUILD_FAILED', 'malformed finding collection fails closed');
 
-echo "AL-186 reproducibility report harness: 38 assertions authored.\n";
+echo "AL-186 reproducibility report harness: 44 assertions authored.\n";
