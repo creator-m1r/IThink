@@ -233,7 +233,7 @@ final class GuardedDagRecoveryExecutor
     private function findApplicationByDecision(string $decisionId): ?array
     {
         $stmt=$this->pdo->prepare('SELECT application_id,decision_id,operation_id,to_status FROM '.self::APPLICATIONS
-            .' WHERE decision_id=:decision');
+            .' WHERE decision_id=:decision FOR UPDATE');
         $stmt->execute(['decision'=>$decisionId]);$row=$stmt->fetch(PDO::FETCH_ASSOC);
         return $row?:null;
     }
@@ -241,7 +241,7 @@ final class GuardedDagRecoveryExecutor
     private function findApplicationByOperation(string $operationId): ?array
     {
         $stmt=$this->pdo->prepare('SELECT application_id,decision_id,operation_id,to_status FROM '.self::APPLICATIONS
-            .' WHERE operation_id=:operation');
+            .' WHERE operation_id=:operation FOR UPDATE');
         $stmt->execute(['operation'=>$operationId]);$row=$stmt->fetch(PDO::FETCH_ASSOC);
         return $row?:null;
     }
