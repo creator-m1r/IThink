@@ -56,13 +56,19 @@ final class OwnerResolutionBatchService
             return $this->failure('INVALID_REQUEST', ['BATCH_ENVELOPE_VALUES_INVALID']);
         }
 
+        if (count($request['requests']) > self::MAX_REQUESTS) {
+            return $this->failure('RESOURCE_BUDGET_EXCEEDED', ['BATCH_REQUEST_COUNT_BUDGET_EXCEEDED'], [
+                'request_count' => count($request['requests']),
+                'max_requests' => self::MAX_REQUESTS,
+            ]);
+        }
         try {
             $canonicalRequest = MemoryRepository::encodeCanonical($request);
         } catch (Throwable) {
             return $this->failure('INVALID_REQUEST', ['BATCH_REQUEST_NOT_CANONICALIZABLE']);
         }
         $requestBytes = strlen($canonicalRequest);
-        if ($requestBytes > self::MAX_REQUEST_BYTES || count($request['requests']) > self::MAX_REQUESTS) {
+        if ($requestBytes > self::MAX_REQUEST_BYTES) {
             return $this->failure('RESOURCE_BUDGET_EXCEEDED', ['BATCH_REQUEST_BUDGET_EXCEEDED'], [
                 'request_bytes' => $requestBytes,
                 'request_count' => count($request['requests']),
