@@ -3,8 +3,8 @@
 **Связанный алгоритм:** AL-185.  
 **Статус:** NOT_STARTED.  
 **Дата создания:** 2026-12-22.  
-**Реализация:** \`AGI_php/src/ResearchObjectPackager.php\`.  
-**Harness:** \`AGI_php/tests/al185_research_object_packager.php\`.
+**Реализация:** `AGI_php/src/ResearchObjectPackager.php`.  
+**Harness:** `AGI_php/tests/al185_research_object_packager.php`.
 
 ## 1. Цель
 
