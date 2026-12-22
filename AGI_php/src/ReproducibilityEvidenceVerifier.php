@@ -132,10 +132,22 @@ final class ReproducibilityEvidenceVerifier
         $chronology = $this->verifyChronology($original, $replay, $plan, $eventIndex, $issues);
         $checks = array_merge($checks, $chronology);
 
-        $independence = (new EnvironmentIndependenceAssessor())->assess($originalManifest, $replayManifest);
+        $independence = (new EnvironmentIndependenceAssessor())->assess(
+            $originalManifest,
+            $replayManifest,
+            ['requirements' => $plan['environment_requirements'] ?? []]
+        );
         $checks['environment_assessment_available'] = $independence['status'] === 'AL186_INDEPENDENCE_ASSESSED';
+        $environmentRequirementStatus = $independence['requirements']['status'] ?? 'NOT_EVALUATED';
+        $checks['environment_requirements_satisfied'] = $environmentRequirementStatus === 'OBSERVATION_CRITERIA_MATCHED';
         if (!$checks['environment_assessment_available']) {
             $warnings[] = $this->issue('ENVIRONMENT_INDEPENDENCE_ASSESSMENT_INCOMPLETE', 'environment');
+        }
+        if (!$checks['environment_requirements_satisfied']) {
+            $warnings[] = $this->issue('ENVIRONMENT_REQUIREMENTS_NOT_MET', 'replay_plan.environment_requirements', [
+                'status' => $environmentRequirementStatus,
+                'items' => $independence['requirements']['items'] ?? [],
+            ]);
         }
 
         $comparison = $this->compareRequiredMatches($original, $replay, $plan, $artifactBytes, $issues);
@@ -177,19 +189,26 @@ final class ReproducibilityEvidenceVerifier
             $allStructural = $allStructural && (($checks[$name] ?? false) === true);
         }
         $acceptanceDeterminatelyEvaluated = in_array($acceptance['status'], ['ALL_PASSED', 'HAS_FAILURES'], true);
+        $environmentRequirementsEvaluated = in_array($environmentRequirementStatus, ['OBSERVATION_CRITERIA_MATCHED', 'NOT_MATCHED'], true);
         $reproduced = $allStructural
             && $comparison['status'] === 'ALL_MATCHED'
-            && $acceptance['status'] === 'ALL_PASSED';
+            && $acceptance['status'] === 'ALL_PASSED'
+            && $checks['environment_requirements_satisfied'];
         $evidenceComplete = $allStructural
             && $comparison['status'] === 'ALL_MATCHED'
-            && $acceptanceDeterminatelyEvaluated;
+            && $acceptanceDeterminatelyEvaluated
+            && $environmentRequirementsEvaluated;
 
         return [
             'schema_id' => 'ithink.reproducibility-evidence-report',
             'schema_version' => '1.0.0',
             'verifier_version' => self::VERSION,
             'status' => $evidenceComplete ? 'REPRODUCIBILITY_EVIDENCE_COMPLETE' : ($issues === [] ? 'REPRODUCIBILITY_EVIDENCE_INCOMPLETE' : 'REPRODUCIBILITY_EVIDENCE_INVALID'),
-            'assessment' => $reproduced ? 'REPRODUCED_WITHIN_DECLARED_REQUIRED_MATCHES' : ($acceptance['status'] === 'HAS_FAILURES' ? 'ACCEPTANCE_CRITERIA_FAILED' : 'NOT_ESTABLISHED'),
+            'assessment' => $reproduced
+                ? 'REPRODUCED_WITHIN_DECLARED_REQUIRED_MATCHES'
+                : ($acceptance['status'] === 'HAS_FAILURES'
+                    ? 'ACCEPTANCE_CRITERIA_FAILED'
+                    : ($environmentRequirementStatus === 'NOT_MATCHED' ? 'ENVIRONMENT_REQUIREMENTS_NOT_MET' : 'NOT_ESTABLISHED')),
             'issue_count' => count($issues),
             'issues' => $issues,
             'warnings' => $warnings,
