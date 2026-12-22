@@ -404,6 +404,15 @@ al186EvidenceCheck(
     hash_equals($admissionDigest, hash('sha256', ReplayPlanValidator::canonicalJson($admissionBody))),
     'AL-256 report self-digest verifies over the complete report body'
 );
+$repeatedAdmission = $admissionGate->assess([
+    'request' => $prepared['request'],
+    'source_bundle' => $preparationBundle,
+    'target_manifest' => $targetManifest,
+]);
+al186EvidenceCheck(
+    $repeatedAdmission['report_sha256'] === $admission['report_sha256'],
+    'AL-256 admission report is deterministic for identical request and target evidence'
+);
 $incompatibleTarget = $targetManifest;
 $setObserved($incompatibleTarget, 'runtime.interpreter_version', '8.4.0');
 $incompatibleAdmission = $admissionGate->assess([
@@ -557,4 +566,4 @@ $missingBundle = $verifier->verify(['original_record' => $originalRecord]);
 al186EvidenceCheck($missingBundle['status'] === 'REPRODUCIBILITY_EVIDENCE_INCOMPLETE', 'missing evidence components produce an explicit incomplete report');
 al186EvidenceCheck($missingBundle['claims']['reproduction_established'] === false, 'incomplete bundle cannot establish reproduction');
 
-echo "AL-186/AL-255/AL-256 reproducibility, preparation and admission harness: 51 assertions authored.\n";
+echo "AL-186/AL-255/AL-256 reproducibility, preparation and admission harness: 52 assertions authored.\n";
