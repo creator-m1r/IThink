@@ -735,6 +735,7 @@ Implemented initial PHP slice:
 - `src/ExecutionRecordValidator.php` — immutable run record, original/replay linkage, execution timing, termination semantics, step records, artifact references, AL-182 event pins and record self-digest. It does not authenticate execution or verify external artifact bytes.
 - `src/ReplayPlanValidator.php` — sealed replay plan, target original run and digest, required input artifacts, required matches, explicit allowed differences, environment requirements, acceptance criteria, uncertainty model, nondeterminism, comparator pins, execution constraints, stop conditions, AL-182 event references and revision lineage.
 - `src/EnvironmentIndependenceAssessor.php` — dimension-by-dimension comparison of host identity, hardware profile, OS, runtime, container, resource limits, libraries, lockfiles, external services and capture implementation; preserves unknowns and common-cause edges without a scalar score or authenticated-independence claim.
+- `src/ReproductionComparator.php` — digest-pinned exact-byte, SHA-256, canonical-JSON and numeric-tolerance comparators; numerical results preserve units, declared uncertainty model and MATCH/MISMATCH/INDETERMINATE guard-band outcome.
 
 Focused harnesses:
 - `tests/al186_environment_manifest.php` — 18 assertions.
@@ -742,10 +743,11 @@ Focused harnesses:
 - `tests/al186_execution_record.php` — 34 assertions.
 - `tests/al186_replay_plan.php` — 42 assertions.
 - `tests/al186_environment_independence.php` — 28 assertions.
-- All five are registered in `tests/run.php`; 139 assertions are authored but have not been executed.
+- `tests/al186_reproduction_comparator.php` — 26 assertions.
+- All six are registered in `tests/run.php`; 165 assertions are authored but have not been executed.
 
 ReplayPlanValidator verifies plan structure and its self-digest, but a self-digest does not prove that the plan existed before execution or authenticate its author. Temporal preregistration must be verified against trusted AL-182 event history and later execution records.
 
-EnvironmentIndependenceAssessor compares observed dimensions but cannot authenticate host identity or prove physical independence. The implementation is an unvalidated initial slice, not a complete AL-186 runtime. No independent replay or scientific reproducibility claim is made. Manual validation only; GitHub Actions/CI must not be used without explicit owner approval.
+EnvironmentIndependenceAssessor compares observed dimensions but cannot authenticate host identity or prove physical independence. ReproductionComparator compares only supplied values and does not verify external artifact bytes or establish scientific validity. The implementation is an unvalidated initial slice, not a complete AL-186 runtime. No independent replay or scientific reproducibility claim is made. Manual validation only; GitHub Actions/CI must not be used without explicit owner approval.
 
 Contract: `docs/human-thought-algorithms/186_COMPUTATIONAL_ENVIRONMENT_CAPTURE_AND_INDEPENDENT_REPRODUCTION.md`. Research: `docs/sources/14_COMPUTATIONAL_ENVIRONMENT_PROVENANCE_AND_REPRODUCIBILITY.md`. Validation plan: `docs/experiments/118_AL186_ENVIRONMENT_AND_REPRODUCIBILITY_VALIDATION_PLAN.md` (108 scenarios, NOT_STARTED).
