@@ -285,7 +285,7 @@ INCOMPATIBLE доминирует; UNKNOWN/NOT_EVALUATED не повышаютс
 
 Текущий gate способен подтвердить только ограниченный набор наблюдаемых условий. Для расширения требуются отдельные adapters: PHP extensions/binary digests, dependency closure, OS/ABI constraints, CPU/GPU features, filesystem quotas, CPU quota, network enforcement, sandbox capabilities, hardware devices, remote services и trusted host identity.
 
-Следующий этап — отдельный human approval record с проверяемым субъектом/полномочием и отдельный trusted executor. Эти компоненты не должны объединяться с AL-256.
+Следующий этап — [AL-AR04-257 Human Approval Record](00AR-04_AL-AR04-257_HUMAN_APPROVAL_RECORD.md), который проверяет root-pinned Ed25519 signer certificate и подписанное решение, но сохраняет revocation/provenance uncertainty. После него требуется отдельный trusted executor AL-258. Эти компоненты не должны объединяться с AL-256.
 
 ## 16. Проверки
 
