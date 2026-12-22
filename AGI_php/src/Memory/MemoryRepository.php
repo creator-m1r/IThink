@@ -243,6 +243,11 @@ final class MemoryRepository
         if ($status !== 'candidate') {
             throw new InvalidArgumentException('DID_LIFECYCLE_MUST_REMAIN_CANDIDATE');
         }
+        $expectedCurrentVersion = $record['expected_current_version'] ?? null;
+        if ($expectedCurrentVersion !== null
+            && (!is_int($expectedCurrentVersion) || $expectedCurrentVersion < 0)) {
+            throw new InvalidArgumentException('DID_EXPECTED_CURRENT_VERSION_INVALID');
+        }
         if (!array_is_list($relations)) {
             throw new InvalidArgumentException('DID_RELATIONS_MUST_BE_A_LIST');
         }
@@ -335,13 +340,17 @@ final class MemoryRepository
 
         $this->begin();
         try {
-            // Namespace creation belongs to this transaction: failed dossier writes
-            // must not leave an otherwise unused namespace behind.
-            $namespaceId = $this->ensureNamespace(
-                $record['namespace'],
-                (string) ($record['namespace_description'] ?? ''),
-                (string) $now
+            // A DID writer may use only an explicitly provisioned namespace.
+            // Namespace ownership/provisioning is outside this persistence method.
+            $namespaceQuery = $this->pdo->prepare(
+                'SELECT namespace_id FROM memory_namespaces WHERE namespace_key=:key'
             );
+            $namespaceQuery->execute([':key' => $record['namespace']]);
+            $namespaceId = $namespaceQuery->fetchColumn();
+            if ($namespaceId === false) {
+                throw new InvalidArgumentException('DID_NAMESPACE_NOT_CONFIGURED');
+            }
+            $namespaceId = (int) $namespaceId;
             $existingQuery = $this->pdo->prepare(
                 'SELECT record_id,namespace_id,record_type,logical_key,title,current_version,lifecycle_status
                  FROM memory_records WHERE record_id=:id'
@@ -363,6 +372,16 @@ final class MemoryRepository
                 throw new InvalidArgumentException('DID_LOGICAL_IDENTITY_ALREADY_BOUND');
             }
 
+            foreach ($preparedRelations as $relation) {
+                $relationIdQuery = $this->pdo->prepare(
+                    'SELECT relation_id FROM memory_relations WHERE relation_id=:id'
+                );
+                $relationIdQuery->execute([':id' => $relation['relation_id']]);
+                if ($relationIdQuery->fetchColumn() !== false) {
+                    throw new InvalidArgumentException('DID_RELATION_ID_ALREADY_EXISTS:' . $relation['relation_id']);
+                }
+            }
+
             if ($existing) {
                 if ((int) $existing['namespace_id'] !== $namespaceId
                     || $existing['record_type'] !== $record['record_type']
@@ -371,6 +390,9 @@ final class MemoryRepository
                     throw new InvalidArgumentException('DID_RECORD_IDENTITY_CONFLICT');
                 }
                 $version = (int) $existing['current_version'];
+                if ($expectedCurrentVersion !== null && $expectedCurrentVersion !== $version) {
+                    throw new InvalidArgumentException('DID_STALE_CURRENT_VERSION');
+                }
                 $current = $this->getRecord((string) $record['record_id'], $version);
                 if ($current === null) {
                     throw new RuntimeException('DID_CURRENT_VERSION_UNREADABLE');
@@ -407,48 +429,36 @@ final class MemoryRepository
                         throw new RuntimeException('DID_RELATION_ENVELOPE_CONFLICT');
                     }
                     $this->pdo->commit();
-                    $readBack = $this->getRecord((string) $record['record_id'], $version);
-                    $readBackRelationQuery = $this->pdo->prepare(
-                        'SELECT relation_id,to_record_id,context_json,evidence_json
-                         FROM memory_relations WHERE from_record_id=:id AND relation_type=:type'
+                    return $this->verifyDidPersistenceReadBack(
+                        (string) $record['record_id'],
+                        $version,
+                        $contentHash,
+                        $preparedRelations,
+                        'UNCHANGED'
                     );
-                    $readBackRelationQuery->execute([':id' => $record['record_id'], ':type' => 'derived_insight_input']);
-                    $readBackForVersion = [];
-                    foreach ($readBackRelationQuery->fetchAll() as $storedRelation) {
-                        $storedContext = json_decode((string) $storedRelation['context_json'], true, 512, JSON_THROW_ON_ERROR);
-                        if (($storedContext['dossier_revision'] ?? null) === $version) {
-                            $readBackForVersion[] = $storedRelation;
-                        }
-                    }
-                    $relationsVerified = self::encodeCanonical($sortRows($expected)) === self::encodeCanonical($sortRows($readBackForVersion));
-                    if ($readBack === null || !hash_equals((string) $readBack['content_hash'], $contentHash) || !$relationsVerified) {
-                        return [
-                            'status' => 'COMMITTED_READBACK_UNVERIFIED',
-                            'record_id' => $record['record_id'],
-                            'version_no' => $version,
-                            'content_hash' => $contentHash,
-                            'verified' => false,
-                            'lifecycle_status' => 'candidate',
-                        ];
-                    }
-                    return [
-                        'status' => 'UNCHANGED',
-                        'record' => $readBack,
-                        'record_id' => $record['record_id'],
-                        'version_no' => $version,
-                        'content_hash' => $contentHash,
-                        'relation_count' => count($expected),
-                        'verified' => true,
-                        'scientific_validation' => 'NOT_PERFORMED',
-                        'canonical_promotion' => 'NOT_PROMOTED',
-                    ];
+                }
+                if ($expectedCurrentVersion === null) {
+                    throw new InvalidArgumentException('DID_EXPECTED_CURRENT_VERSION_REQUIRED');
                 }
                 $version++;
                 $update = $this->pdo->prepare(
-                    'UPDATE memory_records SET current_version=:version,lifecycle_status=:status WHERE record_id=:id'
+                    'UPDATE memory_records
+                     SET current_version=:version,lifecycle_status=:status
+                     WHERE record_id=:id AND current_version=:expected'
                 );
-                $update->execute([':version' => $version, ':status' => 'candidate', ':id' => $record['record_id']]);
+                $update->execute([
+                    ':version' => $version,
+                    ':status' => 'candidate',
+                    ':id' => $record['record_id'],
+                    ':expected' => $expectedCurrentVersion,
+                ]);
+                if ($update->rowCount() !== 1) {
+                    throw new InvalidArgumentException('DID_STALE_CURRENT_VERSION');
+                }
             } else {
+                if ($expectedCurrentVersion !== null && $expectedCurrentVersion !== 0) {
+                    throw new InvalidArgumentException('DID_STALE_CURRENT_VERSION');
+                }
                 $version = 1;
                 $insert = $this->pdo->prepare(
                     'INSERT INTO memory_records
@@ -481,11 +491,6 @@ final class MemoryRepository
             foreach ($preparedRelations as $relation) {
                 $relationContext = $relation['context_base'];
                 $relationContext['dossier_revision'] = $version;
-                $exists = $this->pdo->prepare('SELECT 1 FROM memory_relations WHERE relation_id=:id');
-                $exists->execute([':id' => $relation['relation_id']]);
-                if ($exists->fetchColumn() !== false) {
-                    throw new RuntimeException('DID_RELATION_ID_ALREADY_EXISTS:' . $relation['relation_id']);
-                }
                 $insertRelation = $this->pdo->prepare(
                     'INSERT INTO memory_relations
                      (relation_id,from_record_id,relation_type,to_record_id,context_json,evidence_json,created_at,created_by)
@@ -527,56 +532,86 @@ final class MemoryRepository
             throw $error;
         }
 
-        $readBack = $this->getRecord((string) $record['record_id'], $version);
-        if ($readBack === null || !hash_equals((string) $readBack['content_hash'], $contentHash)) {
+        return $this->verifyDidPersistenceReadBack(
+            (string) $record['record_id'],
+            $version,
+            $contentHash,
+            $preparedRelations,
+            $existing ? 'REVISED' : 'CREATED'
+        );
+    }
+
+    /**
+     * Verify a committed dossier revision and its revision-scoped input projections.
+     * A read-back exception is not a write failure: COMMIT has already completed.
+     *
+     * @param list<array<string,mixed>> $preparedRelations
+     * @return array<string,mixed>
+     */
+    private function verifyDidPersistenceReadBack(
+        string $recordId,
+        int $version,
+        string $contentHash,
+        array $preparedRelations,
+        string $verifiedStatus
+    ): array {
+        try {
+            $readBack = $this->getRecord($recordId, $version);
+            if ($readBack === null || !hash_equals(strtolower((string) $readBack['content_hash']), strtolower($contentHash))) {
+                throw new RuntimeException('DID_COMMITTED_RECORD_READBACK_MISMATCH');
+            }
+            $query = $this->pdo->prepare(
+                'SELECT relation_id,to_record_id,context_json,evidence_json
+                 FROM memory_relations WHERE from_record_id=:id AND relation_type=:type'
+            );
+            $query->execute([':id' => $recordId, ':type' => 'derived_insight_input']);
+            $actual = [];
+            foreach ($query->fetchAll() as $row) {
+                $context = json_decode((string) $row['context_json'], true, 512, JSON_THROW_ON_ERROR);
+                if (($context['dossier_revision'] ?? null) === $version) {
+                    $actual[] = $row;
+                }
+            }
+            $expected = [];
+            foreach ($preparedRelations as $relation) {
+                $context = $relation['context_base'];
+                $context['dossier_revision'] = $version;
+                $expected[] = [
+                    'relation_id' => $relation['relation_id'],
+                    'to_record_id' => $relation['to_record_id'],
+                    'context_json' => self::encodeCanonical($context),
+                    'evidence_json' => self::encodeCanonical($relation['evidence']),
+                ];
+            }
+            $sortRows = static function (array $rows): array {
+                usort($rows, static fn (array $left, array $right): int => strcmp((string) $left['relation_id'], (string) $right['relation_id']));
+                return $rows;
+            };
+            if (self::encodeCanonical($sortRows($expected)) !== self::encodeCanonical($sortRows($actual))) {
+                throw new RuntimeException('DID_COMMITTED_RELATION_READBACK_MISMATCH');
+            }
+            return [
+                'status' => $verifiedStatus,
+                'record' => $readBack,
+                'record_id' => $recordId,
+                'version_no' => $version,
+                'content_hash' => $contentHash,
+                'relation_count' => count($expected),
+                'verified' => true,
+                'scientific_validation' => 'NOT_PERFORMED',
+                'canonical_promotion' => 'NOT_PROMOTED',
+            ];
+        } catch (\Throwable) {
             return [
                 'status' => 'COMMITTED_READBACK_UNVERIFIED',
-                'record_id' => $record['record_id'],
+                'record_id' => $recordId,
                 'version_no' => $version,
                 'content_hash' => $contentHash,
                 'verified' => false,
                 'lifecycle_status' => 'candidate',
+                'recovery_action' => 'REREAD_EXACT_REVISION_BEFORE_RETRY',
             ];
         }
-        $verifyQuery = $this->pdo->prepare(
-            'SELECT relation_id,to_record_id,context_json,evidence_json
-             FROM memory_relations WHERE from_record_id=:id AND relation_type=:type'
-        );
-        $verifyQuery->execute([':id' => $record['record_id'], ':type' => 'derived_insight_input']);
-        $readBackRelations = [];
-        foreach ($verifyQuery->fetchAll() as $storedRelation) {
-            $storedContext = json_decode((string) $storedRelation['context_json'], true, 512, JSON_THROW_ON_ERROR);
-            if (($storedContext['dossier_revision'] ?? null) === $version) {
-                $readBackRelations[] = $storedRelation;
-            }
-        }
-        $expectedRelations = [];
-        foreach ($preparedRelations as $relation) {
-            $context = $relation['context_base'];
-            $context['dossier_revision'] = $version;
-            $expectedRelations[] = [
-                'relation_id' => $relation['relation_id'],
-                'to_record_id' => $relation['to_record_id'],
-                'context_json' => self::encodeCanonical($context),
-                'evidence_json' => self::encodeCanonical($relation['evidence']),
-            ];
-        }
-        $sortRows = static function (array $rows): array {
-            usort($rows, static fn (array $left, array $right): int => strcmp((string) $left['relation_id'], (string) $right['relation_id']));
-            return $rows;
-        };
-        $verified = self::encodeCanonical($sortRows($expectedRelations)) === self::encodeCanonical($sortRows($readBackRelations));
-        return [
-            'status' => $verified ? ($existing ? 'REVISED' : 'CREATED') : 'COMMITTED_READBACK_UNVERIFIED',
-            'record' => $readBack,
-            'record_id' => $record['record_id'],
-            'version_no' => $version,
-            'content_hash' => $contentHash,
-            'relation_count' => count($preparedRelations),
-            'verified' => $verified,
-            'scientific_validation' => 'NOT_PERFORMED',
-            'canonical_promotion' => 'NOT_PROMOTED',
-        ];
     }
 
     public function recordEpisode(string $episodeId, array $episode, ?int $tickNumber = null, string $status = 'candidate'): void
