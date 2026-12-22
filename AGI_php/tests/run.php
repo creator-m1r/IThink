@@ -30,6 +30,7 @@ require_once __DIR__ . '/al186_replay_plan.php';
 require_once __DIR__ . '/al186_environment_independence.php';
 require_once __DIR__ . '/al186_reproduction_comparator.php';
 require_once __DIR__ . '/al186_reproducibility_evidence.php';
+require_once __DIR__ . '/al186_reproducibility_report.php';
 require_once __DIR__ . '/../src/Lemma.php';
 require_once __DIR__ . '/../src/GoalStack.php';
 require_once __DIR__ . '/../src/Workspace.php';
