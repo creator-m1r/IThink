@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace IThink\\AgiPhp;
+namespace IThink\AgiPhp;
 
 /**
  * Resolves artifact-store://<namespace>/<relative-path> locators below one
