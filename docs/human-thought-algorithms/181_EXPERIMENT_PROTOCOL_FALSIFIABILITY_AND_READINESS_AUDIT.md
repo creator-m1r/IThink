@@ -241,5 +241,6 @@ AL-181 принимает сериализуемые структуры:
 - Вход из [15_UNIFIED_COGNITIVE_CYCLE](15_UNIFIED_COGNITIVE_CYCLE.md): фаза Predict/Verify; аудит не заменяет Act и не авторизует внешний Act.
 - Реестр процессоров: [13_MODULAR_ROUTING_AND_ACTION_SELECTION](13_MODULAR_ROUTING_AND_ACTION_SELECTION.md), процессор `experiment_audit`.
 - PHP reference component: `AGI_php/src/Al181ExperimentProtocolAuditor.php`.
+- После отдельного человеческого разрешения точная версия протокола может быть зафиксирована в журнале [AL-182](182_APPEND_ONLY_EXPERIMENTAL_EVENT_HISTORY_AND_EVIDENCE_LINEAGE.md) событием `PROTOCOL_FROZEN`; AL-181 сам не создаёт запись и не запускает эксперимент.
 - Validation plan: [EXP-113](../experiments/113_AL181_EXPERIMENT_PROTOCOL_AUDIT_VALIDATION_PLAN.md), 57 scenarios, all NOT_STARTED.
 - Результаты аудита передаются AL-68/AL-92/AL-131/AL-154; только отдельный governance-процесс может разрешить дальнейшее исполнение.
