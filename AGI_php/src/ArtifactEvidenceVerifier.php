@@ -49,6 +49,9 @@ final class ArtifactEvidenceVerifier
         if (!array_is_list($events)) {
             return $this->failure('EVENT_COLLECTION_NOT_LIST');
         }
+        if ($events === []) {
+            $violations[] = $this->issue('EMPTY_EVENT_HISTORY', 0, null, 'Artifact verification requires a non-empty verified event history.');
+        }
 
         foreach ($events as $eventIndex => $event) {
             $eventData = $this->toArray($event);
@@ -103,17 +106,20 @@ final class ArtifactEvidenceVerifier
         $lineage = $this->verifyLineage($artifacts, $eventIds, $violations, $warnings);
         $hasFailure = false;
         foreach ($artifactReports as $report) {
-            if (in_array($report['status'], ['SHA256_MISMATCH', 'BYTE_LENGTH_MISMATCH', 'FILE_CHANGED_DURING_READ', 'FILE_READ_FAILED'], true)) {
+            if (in_array($report['status'], ['SHA256_MISMATCH', 'BYTE_LENGTH_MISMATCH', 'FILE_CHANGED_DURING_READ', 'FILE_READ_FAILED', 'LOCATOR_PATH_INVALID', 'LOCATOR_ESCAPES_STORE_ROOT', 'LOCATOR_NOT_REGULAR_FILE'], true)) {
                 $hasFailure = true;
             }
         }
         foreach ($violations as $violation) {
-            if (in_array($violation['code'], ['ARTIFACT_SHA256_INVALID', 'ARTIFACT_BYTE_LENGTH_INVALID', 'ARTIFACT_MEDIA_TYPE_INVALID', 'ARTIFACT_LOCATOR_INVALID', 'ARTIFACT_ID_INVALID', 'ARTIFACT_ID_DUPLICATE', 'DERIVATION_METADATA_INVALID', 'LINEAGE_PARENT_SELF_REFERENCE', 'LINEAGE_CYCLE_DETECTED', 'LINEAGE_GRAPH_INVALID'], true)) {
+            if (in_array($violation['code'], ['ARTIFACT_SHA256_INVALID', 'ARTIFACT_BYTE_LENGTH_INVALID', 'ARTIFACT_MEDIA_TYPE_INVALID', 'ARTIFACT_LOCATOR_INVALID', 'ARTIFACT_ID_INVALID', 'ARTIFACT_ID_DUPLICATE', 'DERIVATION_METADATA_INVALID', 'LINEAGE_PARENT_SELF_REFERENCE', 'LINEAGE_CYCLE_DETECTED', 'LINEAGE_GRAPH_INVALID', 'LINEAGE_PARENT_LIST_INVALID', 'RAW_ARTIFACT_HAS_PARENTS', 'EVENT_ID_DUPLICATE', 'EVENT_SHAPE_INVALID', 'ARTIFACT_REFERENCE_COLLECTION_INVALID', 'ARTIFACT_REFERENCE_INVALID'], true)) {
                 $hasFailure = true;
             }
         }
 
-        $missingOrIncomplete = false;
+        $missingOrIncomplete = $artifactReports === [];
+        if ($artifactReports === []) {
+            $warnings[] = ['code' => 'NO_ARTIFACT_REFERENCES', 'message' => 'No artifact references were supplied; byte integrity cannot be assessed.'];
+        }
         foreach ($artifactReports as $report) {
             if (!in_array($report['status'], ['BYTE_INTEGRITY_VERIFIED'], true)) {
                 $missingOrIncomplete = true;
