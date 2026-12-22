@@ -63,7 +63,7 @@
 | EXP133-038 | Admission and source binding | Certificate workflow allowlist mismatch is rejected | NOT_STARTED |
 | EXP133-039 | Admission and source binding | Certificate target environment allowlist mismatch is rejected | NOT_STARTED |
 | EXP133-040 | Admission and source binding | Certificate experiment allowlist mismatch is rejected | NOT_STARTED |
-| EXP133-041 | Decision signature and scope | Valid signer signature verifies decision claims | NOT_STARTED |
+| EXP133-041 | Decision signature and scope | Valid signer signature verifies exact schema decision claims | NOT_STARTED |
 | EXP133-042 | Decision signature and scope | Tampered decision signature is rejected | NOT_STARTED |
 | EXP133-043 | Decision signature and scope | Decision subject mismatch is rejected | NOT_STARTED |
 | EXP133-044 | Decision signature and scope | Decision key ID mismatch is rejected | NOT_STARTED |
