@@ -278,6 +278,10 @@ final class AL123ExperimentCandidateSpaceCompiler
             && ($proposal['permission_state'] ?? 'NOT_ASSESSED') !== 'NOT_REQUIRED_DECLARED') {
             throw new InvalidArgumentException('AL267_PERMITTED_SAFETY_STATE_WITHOUT_PERMISSION_BASIS');
         }
+        if (in_array($proposal['permission_state'] ?? 'NOT_ASSESSED', ['REQUIRED_GRANTED', 'REQUIRED_NOT_GRANTED'], true)
+            && $proposal['required_permissions'] === []) {
+            throw new InvalidArgumentException('AL267_PERMISSION_STATE_WITHOUT_PERMISSION_REFERENCE');
+        }
         if ($proposal['candidate_kind'] === 'CONTROLLED_INTERVENTION'
             && ($proposal['permission_state'] ?? 'NOT_ASSESSED') === 'NOT_REQUIRED_DECLARED') {
             throw new InvalidArgumentException('AL267_CONTROLLED_INTERVENTION_CANNOT_SELF_DECLARE_NO_PERMISSION');
