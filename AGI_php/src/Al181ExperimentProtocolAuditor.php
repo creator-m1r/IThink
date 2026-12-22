@@ -50,6 +50,7 @@ final class Al181ExperimentProtocolAuditor
         $requireText($hypothesis, 'version', 'MISSING_HYPOTHESIS_VERSION', 'hypothesis', $blockers);
         $requireText($hypothesis, 'formalization', 'MISSING_HYPOTHESIS_FORMALIZATION', 'hypothesis', $blockers);
         $requireList($hypothesis, 'scope', 'MISSING_HYPOTHESIS_SCOPE', 'hypothesis', $blockers);
+        $requireList($hypothesis, 'assumptions', 'MISSING_HYPOTHESIS_ASSUMPTIONS', 'hypothesis', $blockers);
         $requireList($hypothesis, 'predictions', 'MISSING_PREDICTIONS', 'hypothesis', $blockers);
         $requireList($hypothesis, 'falsifiers', 'MISSING_FALSIFIERS', 'hypothesis', $blockers);
 
@@ -58,25 +59,31 @@ final class Al181ExperimentProtocolAuditor
         $requireText($experimentPlan, 'question_id', 'MISSING_QUESTION_ID', 'experiment_plan', $blockers);
         $requireText($experimentPlan, 'hypothesis_set_version', 'MISSING_HYPOTHESIS_SET_VERSION', 'experiment_plan', $blockers);
         $requireText($experimentPlan, 'objective', 'MISSING_EXPERIMENT_OBJECTIVE', 'experiment_plan', $blockers);
+        $requireList($experimentPlan, 'design_variables', 'MISSING_DESIGN_VARIABLES', 'experiment_plan', $blockers);
+        $requireText($experimentPlan, 'treatment_or_intervention', 'MISSING_TREATMENT_OR_INTERVENTION', 'experiment_plan', $blockers);
         $requireList($experimentPlan, 'independent_variables', 'MISSING_INDEPENDENT_VARIABLES', 'experiment_plan', $blockers);
         $requireList($experimentPlan, 'dependent_variables', 'MISSING_DEPENDENT_VARIABLES', 'experiment_plan', $blockers);
         $requireText($experimentPlan, 'sample_instance_selection', 'MISSING_SAMPLE_SELECTION', 'experiment_plan', $blockers);
+        $requireText($experimentPlan, 'randomization_or_blocking', 'MISSING_RANDOMIZATION_OR_BLOCKING', 'experiment_plan', $blockers);
         $requireText($experimentPlan, 'measurement_protocol', 'MISSING_MEASUREMENT_PROTOCOL', 'experiment_plan', $blockers);
         $requireText($experimentPlan, 'analysis_plan', 'MISSING_ANALYSIS_PLAN', 'experiment_plan', $blockers);
         $requireList($experimentPlan, 'stopping_rules', 'MISSING_STOPPING_RULES', 'experiment_plan', $blockers);
         $requireText($experimentPlan, 'safety_environmental_constraints', 'MISSING_SAFETY_CONSTRAINTS', 'experiment_plan', $blockers);
         $requireText($experimentPlan, 'authorization_requirements', 'MISSING_AUTHORIZATION_REQUIREMENTS', 'experiment_plan', $blockers);
+        $requireText($experimentPlan, 'resource_estimate', 'MISSING_RESOURCE_ESTIMATE', 'experiment_plan', $blockers);
         $requireText($experimentPlan, 'reproducibility_package', 'MISSING_REPRODUCIBILITY_PACKAGE', 'experiment_plan', $blockers);
         $requireList($experimentPlan, 'rollback_or_abort_conditions', 'MISSING_ABORT_OR_ROLLBACK_CONDITIONS', 'experiment_plan', $blockers);
         $requireList($experimentPlan, 'expected_outcomes_under_each_hypothesis', 'MISSING_EXPECTED_OUTCOMES', 'experiment_plan', $blockers);
 
-        if (isset($experimentPlan['repetitions']) && (!is_int($experimentPlan['repetitions']) || $experimentPlan['repetitions'] < 1)) {
+        if (!array_key_exists('repetitions', $experimentPlan)) {
+            $blockers[] = ['code' => 'MISSING_REPETITIONS', 'path' => 'experiment_plan.repetitions'];
+        } elseif (!is_int($experimentPlan['repetitions']) || $experimentPlan['repetitions'] < 1) {
             $blockers[] = ['code' => 'INVALID_REPETITION_COUNT', 'path' => 'experiment_plan.repetitions'];
         }
-        if (isset($experimentPlan['hypothesis_set_version'], $hypothesis['version'])
-            && is_string($experimentPlan['hypothesis_set_version'])
-            && $experimentPlan['hypothesis_set_version'] !== $hypothesis['version']) {
-            $blockers[] = ['code' => 'HYPOTHESIS_VERSION_MISMATCH', 'path' => 'experiment_plan.hypothesis_set_version'];
+        if (isset($experimentPlan['hypothesis_version'], $hypothesis['version'])
+            && is_string($experimentPlan['hypothesis_version'])
+            && $experimentPlan['hypothesis_version'] !== $hypothesis['version']) {
+            $blockers[] = ['code' => 'HYPOTHESIS_VERSION_MISMATCH', 'path' => 'experiment_plan.hypothesis_version'];
         }
 
         $predictionIds = [];
@@ -122,6 +129,8 @@ final class Al181ExperimentProtocolAuditor
         $hypothesisId = $hypothesis['hypothesis_id'] ?? null;
         if (is_string($hypothesisId) && !array_key_exists($hypothesisId, $outcomes)) {
             $blockers[] = ['code' => 'MISSING_EXPECTED_OUTCOME_FOR_HYPOTHESIS', 'path' => 'experiment_plan.expected_outcomes_under_each_hypothesis.' . $hypothesisId];
+        } elseif (is_string($hypothesisId) && (!is_string($outcomes[$hypothesisId]) || trim($outcomes[$hypothesisId]) === '') && (!is_array($outcomes[$hypothesisId]) || $outcomes[$hypothesisId] === [])) {
+            $blockers[] = ['code' => 'EMPTY_EXPECTED_OUTCOME', 'path' => 'experiment_plan.expected_outcomes_under_each_hypothesis.' . $hypothesisId];
         }
         foreach ($alternatives as $index => $alternative) {
             if (!is_array($alternative) || !isset($alternative['hypothesis_id']) || !is_string($alternative['hypothesis_id'])) {
@@ -131,6 +140,10 @@ final class Al181ExperimentProtocolAuditor
             $alternativeId = $alternative['hypothesis_id'];
             if (!array_key_exists($alternativeId, $outcomes)) {
                 $blockers[] = ['code' => 'MISSING_EXPECTED_OUTCOME_FOR_ALTERNATIVE', 'path' => 'experiment_plan.expected_outcomes_under_each_hypothesis.' . $alternativeId];
+            } elseif ((!is_string($outcomes[$alternativeId]) || trim($outcomes[$alternativeId]) === '') && (!is_array($outcomes[$alternativeId]) || $outcomes[$alternativeId] === [])) {
+                $blockers[] = ['code' => 'EMPTY_EXPECTED_OUTCOME', 'path' => 'experiment_plan.expected_outcomes_under_each_hypothesis.' . $alternativeId];
+            } elseif (is_string($hypothesisId) && array_key_exists($hypothesisId, $outcomes) && serialize($outcomes[$alternativeId]) === serialize($outcomes[$hypothesisId])) {
+                $warnings[] = ['code' => 'NON_DISCRIMINATING_EXPECTATIONS', 'path' => 'experiment_plan.expected_outcomes_under_each_hypothesis.' . $alternativeId, 'message' => 'Declared outcome is byte-identical to the focal hypothesis outcome; expert review must determine whether the experiment distinguishes them.'];
             }
         }
         if ($alternatives === []) {
@@ -153,8 +166,11 @@ final class Al181ExperimentProtocolAuditor
         if (isset($experimentPlan['nuisance_variables']) && $experimentPlan['nuisance_variables'] === []) {
             $warnings[] = ['code' => 'NO_NUISANCE_VARIABLES_DECLARED', 'path' => 'experiment_plan.nuisance_variables', 'message' => 'Confirm that nuisance variables were considered.'];
         }
-        if (isset($experimentPlan['randomization_or_blocking']) && trim((string) $experimentPlan['randomization_or_blocking']) === '') {
-            $warnings[] = ['code' => 'NO_RANDOMIZATION_OR_BLOCKING', 'path' => 'experiment_plan.randomization_or_blocking', 'message' => 'Explain why randomization or blocking is not applicable.'];
+        if (!isset($experimentPlan['controls']) || $experimentPlan['controls'] === []) {
+            $warnings[] = ['code' => 'NO_CONTROLS_DECLARED', 'path' => 'experiment_plan.controls', 'message' => 'Declare why controls are unnecessary or add control conditions.'];
+        }
+        if (!isset($experimentPlan['nuisance_variables']) || $experimentPlan['nuisance_variables'] === []) {
+            $warnings[] = ['code' => 'NO_NUISANCE_VARIABLES_DECLARED', 'path' => 'experiment_plan.nuisance_variables', 'message' => 'Confirm that nuisance variables were considered.'];
         }
 
         $digest = hash('sha256', $snapshot);
@@ -167,6 +183,7 @@ final class Al181ExperimentProtocolAuditor
             'blocking_issue_count' => count($blockers),
             'warning_count' => count($warnings),
             'hypothesis_id' => $hypothesisId,
+            'hypothesis_version' => $hypothesis['version'] ?? null,
             'experiment_id' => $experimentPlan['experiment_id'] ?? null,
             'prediction_count' => count($hypothesis['predictions'] ?? []),
             'test_contract_count' => count($testContracts),
