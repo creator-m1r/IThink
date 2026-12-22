@@ -33,6 +33,9 @@ final class ScientificAssessmentAdapterRegistry
     /** @var array<string,ScientificAssessmentAlgorithmAdapter> */
     private array $adapters;
 
+    /** @var array<string,array{algorithm_id:string,algorithm_version:string,required_context_keys:list<string>}> */
+    private array $descriptors;
+
     /** @param array<string,ScientificAssessmentAlgorithmAdapter> $adapters Dimension => adapter */
     public function __construct(array $adapters)
     {
@@ -59,7 +62,18 @@ final class ScientificAssessmentAdapterRegistry
             }
         }
         $this->adapters = $adapters;
+        $this->descriptors = [];
+        foreach ($adapters as $dimension => $adapter) {
+            $keys = array_values(array_unique($adapter->requiredContextKeys()));
+            sort($keys, SORT_STRING);
+            $this->descriptors[$dimension] = [
+                'algorithm_id' => $adapter->algorithmId(),
+                'algorithm_version' => $adapter->algorithmVersion(),
+                'required_context_keys' => $keys,
+            ];
+        }
         ksort($this->adapters, SORT_STRING);
+        ksort($this->descriptors, SORT_STRING);
     }
 
     public function resolve(string $dimension): ?ScientificAssessmentAlgorithmAdapter
@@ -67,20 +81,16 @@ final class ScientificAssessmentAdapterRegistry
         return $this->adapters[$dimension] ?? null;
     }
 
+    /** @return array{algorithm_id:string,algorithm_version:string,required_context_keys:list<string>}|null */
+    public function descriptor(string $dimension): ?array
+    {
+        return $this->descriptors[$dimension] ?? null;
+    }
+
     /** @return array<string,array{algorithm_id:string,algorithm_version:string,required_context_keys:list<string>}> */
     public function manifest(): array
     {
-        $manifest = [];
-        foreach ($this->adapters as $dimension => $adapter) {
-            $keys = array_values(array_unique($adapter->requiredContextKeys()));
-            sort($keys, SORT_STRING);
-            $manifest[$dimension] = [
-                'algorithm_id' => $adapter->algorithmId(),
-                'algorithm_version' => $adapter->algorithmVersion(),
-                'required_context_keys' => $keys,
-            ];
-        }
-        return $manifest;
+        return $this->descriptors;
     }
 
     /** @return list<string> */
