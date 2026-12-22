@@ -290,6 +290,9 @@ final class EnvironmentIndependenceAssessor
         if ($a === null || $b === null) {
             return $this->unknownDimension('External service inventories are missing or malformed.');
         }
+        if ($a === [] || $b === []) {
+            return $this->unknownDimension('An empty external service list has no explicit observation marker and cannot prove that no services are shared.');
+        }
         $intersection = array_values(array_intersect($a, $b));
         sort($intersection, SORT_STRING);
         $union = array_values(array_unique(array_merge($a, $b)));
@@ -316,18 +319,32 @@ final class EnvironmentIndependenceAssessor
             || !$this->nonEmpty($a['id'] ?? null) || !$this->nonEmpty($b['id'] ?? null)) {
             return $this->unknownDimension('Capture tool identity is not available on both sides.');
         }
-        $same = ($a['id'] ?? null) === ($b['id'] ?? null)
-            && ($a['version'] ?? null) === ($b['version'] ?? null)
-            && ($a['source_sha256'] ?? null) === ($b['source_sha256'] ?? null);
+        $leftDigest = $a['source_sha256'] ?? null;
+        $rightDigest = $b['source_sha256'] ?? null;
+        if (!$this->isSha256($leftDigest) || !$this->isSha256($rightDigest)) {
+            return [
+                'status' => 'PARTIALLY_KNOWN',
+                'reason' => 'Capture tool ID/version are declarations, but one or both source digests are unavailable.',
+                'left_tool_id' => $a['id'] ?? null,
+                'right_tool_id' => $b['id'] ?? null,
+                'same_source_digest' => false,
+                'unobserved_paths' => ['capture_tool.source_sha256'],
+            ];
+        }
+        $sameDigest = hash_equals($leftDigest, $rightDigest);
+        $sameDeclaration = ($a['id'] ?? null) === ($b['id'] ?? null)
+            && ($a['version'] ?? null) === ($b['version'] ?? null);
+        $status = $sameDigest ? 'SHARED' : ($sameDeclaration ? 'PARTIALLY_SHARED' : 'DISTINCT');
         return [
-            'status' => $same ? 'SHARED' : 'DISTINCT',
-            'reason' => $same
-                ? 'Both manifests use the same capture implementation; a common capture defect is possible.'
-                : 'Capture tool declarations differ; authenticity is not established.',
+            'status' => $status,
+            'reason' => $sameDigest
+                ? 'Capture source digests match; a common capture implementation defect is possible.'
+                : ($sameDeclaration
+                    ? 'Capture tool ID/version declarations match but source digests differ.'
+                    : 'Capture tool source digests differ; authenticity is not established.'),
             'left_tool_id' => $a['id'] ?? null,
             'right_tool_id' => $b['id'] ?? null,
-            'same_source_digest' => ($a['source_sha256'] ?? null) !== null
-                && ($a['source_sha256'] ?? null) === ($b['source_sha256'] ?? null),
+            'same_source_digest' => $sameDigest,
         ];
     }
 
@@ -335,16 +352,16 @@ final class EnvironmentIndependenceAssessor
     {
         $edges = [];
         $edgeMap = [
-            'host_identity' => ['kind' => 'SAME_HOST_IDENTITY', 'impact' => 'high'],
-            'host_hardware_profile' => ['kind' => 'SHARED_HARDWARE_CONFIGURATION', 'impact' => 'medium'],
-            'operating_system_stack' => ['kind' => 'SHARED_OS_CONFIGURATION', 'impact' => 'medium'],
-            'runtime_stack' => ['kind' => 'SHARED_RUNTIME_CONFIGURATION', 'impact' => 'medium'],
-            'container_stack' => ['kind' => 'SHARED_CONTAINER_CONFIGURATION', 'impact' => 'high'],
-            'resource_limits' => ['kind' => 'SHARED_RESOURCE_LIMITS', 'impact' => 'medium'],
-            'loaded_libraries' => ['kind' => 'SHARED_LIBRARY_INVENTORY', 'impact' => 'medium'],
-            'dependency_lockfiles' => ['kind' => 'SHARED_DEPENDENCY_LOCKFILE', 'impact' => 'high'],
-            'external_services' => ['kind' => 'COMMON_EXTERNAL_SERVICE', 'impact' => 'high'],
-            'capture_implementation' => ['kind' => 'SHARED_CAPTURE_IMPLEMENTATION', 'impact' => 'medium'],
+            'host_identity' => ['kind' => 'MATCHING_HOST_IDENTIFIER', 'impact' => 'high', 'evidence' => 'OBSERVED_VALUE_MATCH'],
+            'host_hardware_profile' => ['kind' => 'SHARED_HARDWARE_CONFIGURATION', 'impact' => 'medium', 'evidence' => 'OBSERVED_VALUE_MATCH'],
+            'operating_system_stack' => ['kind' => 'SHARED_OS_CONFIGURATION', 'impact' => 'medium', 'evidence' => 'OBSERVED_VALUE_MATCH'],
+            'runtime_stack' => ['kind' => 'SHARED_RUNTIME_CONFIGURATION', 'impact' => 'medium', 'evidence' => 'OBSERVED_VALUE_MATCH'],
+            'container_stack' => ['kind' => 'SHARED_CONTAINER_CONFIGURATION', 'impact' => 'high', 'evidence' => 'OBSERVED_VALUE_MATCH'],
+            'resource_limits' => ['kind' => 'SHARED_RESOURCE_LIMITS', 'impact' => 'medium', 'evidence' => 'OBSERVED_VALUE_MATCH'],
+            'loaded_libraries' => ['kind' => 'SHARED_LIBRARY_INVENTORY', 'impact' => 'medium', 'evidence' => 'OBSERVED_VALUE_MATCH'],
+            'dependency_lockfiles' => ['kind' => 'SHARED_DEPENDENCY_LOCKFILE', 'impact' => 'high', 'evidence' => 'OBSERVED_VALUE_MATCH'],
+            'external_services' => ['kind' => 'COMMON_EXTERNAL_SERVICE', 'impact' => 'high', 'evidence' => 'DECLARED_IDENTIFIER_OVERLAP'],
+            'capture_implementation' => ['kind' => 'SHARED_CAPTURE_IMPLEMENTATION', 'impact' => 'medium', 'evidence' => 'CAPTURE_SOURCE_DIGEST_MATCH'],
         ];
         foreach ($edgeMap as $dimension => $edge) {
             if (in_array($dimensions[$dimension]['status'] ?? null, ['SHARED', 'PARTIALLY_SHARED'], true)) {
@@ -354,7 +371,7 @@ final class EnvironmentIndependenceAssessor
                     'dimension' => $dimension,
                     'kind' => $edge['kind'],
                     'potential_impact' => $edge['impact'],
-                    'evidence_status' => 'OBSERVED_VALUE_MATCH',
+                    'evidence_status' => $edge['evidence'],
                     'causal_effect_confirmed' => false,
                 ];
             }
@@ -426,7 +443,7 @@ final class EnvironmentIndependenceAssessor
         foreach ($libraries as $entry) {
             if (!is_array($entry) || ($entry['status'] ?? null) !== 'OBSERVED'
                 || !$this->nonEmpty($entry['name'] ?? null)
-                || !array_key_exists('version', $entry)) {
+                || !is_string($entry['version'] ?? null) || trim($entry['version']) === '') {
                 return null;
             }
             $map[$entry['name']] = $entry['version'];
