@@ -294,8 +294,8 @@ Shell-команда как одна строка допускается тол�
 - `AGI_php/src/ExecutionRecordValidator.php` — проверка immutable ExecutionRecord: role/attempt/parent run, workflow и environment digests, временные границы и monotonic duration, runner, termination/exit code, input/output/log artifact references, step records, AL-182 event refs, head hash и self-digest записи. Validator не утверждает, что запуск реально состоялся.
 - `AGI_php/tests/al186_environment_manifest.php` — harness с 18 assertions.
 - `AGI_php/tests/al186_workflow_definition.php` — harness с 17 assertions.
-- `AGI_php/tests/al186_execution_record.php` — harness с 32 assertions.
-- Все три harness зарегистрированы в локальном `AGI_php/tests/run.php`; 67 assertions написаны, но не запускались.
+- `AGI_php/tests/al186_execution_record.php` — harness с 34 assertions.
+- Все три harness зарегистрированы в локальном `AGI_php/tests/run.php`; 69 assertions написаны, но не запускались.
 
 Остальные компоненты ниже остаются планируемыми:
 - `WorkflowDefinitionValidator.php` — проверка точной и безопасной формы workflow.
