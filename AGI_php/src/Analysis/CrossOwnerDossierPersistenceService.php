@@ -389,7 +389,9 @@ final class CrossOwnerDossierPersistenceService
     private function stableErrorCode(Throwable $error): string
     {
         $message = $error->getMessage();
-        if (preg_match('/\A[A-Z0-9_:-]{4,160}\z/', $message)) return $message;
+        if (str_starts_with($message, 'DID_COMMIT_OUTCOME_UNCERTAIN:')) return 'DID_COMMIT_OUTCOME_UNCERTAIN';
+        if (str_starts_with($message, 'DID_CONCURRENT_WRITE_CONFLICT:')) return 'DID_CONCURRENT_WRITE_CONFLICT';
+        if (preg_match('/\\A[A-Z0-9_:-]{4,160}\\z/', $message)) return $message;
         return 'DID_PROVENANCE_INTERNAL_ERROR';
     }
 
