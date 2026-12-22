@@ -173,7 +173,6 @@ final class SparseCovarianceDependencyGraphEngine
         if ($issues !== []) return $this->report('INVALID', $graph, $issues, null);
 
         $components = $this->components($adjacency, $order);
-        $complete = $unknown === [] && $unspecified === [];
         $psd = null;
         if ($complete) {
             $dense = [];
