@@ -79,7 +79,9 @@ final class EnvironmentIndependenceAssessor
 
         $dimensions = [];
         foreach (self::DIMENSIONS as $dimension => $paths) {
-            $dimensions[$dimension] = $this->comparePaths($left, $right, $paths);
+            $dimensions[$dimension] = $dimension === 'host_identity'
+                ? $this->compareHostIdentity($left, $right, $paths)
+                : $this->comparePaths($left, $right, $paths);
         }
         $dimensions['loaded_libraries'] = $this->compareLibraries($left, $right);
         $dimensions['dependency_lockfiles'] = $this->compareDependencies($left, $right);
@@ -129,6 +131,65 @@ final class EnvironmentIndependenceAssessor
                 'Unknown values remain unknown and are never treated as evidence of independence.',
                 'No scalar independence score is calculated.',
             ],
+        ];
+    }
+
+    /** @param list<string> $paths */
+    private function compareHostIdentity(array $left, array $right, array $paths): array
+    {
+        $comparisons = [];
+        $equal = 0;
+        $different = 0;
+        $unknown = [];
+        foreach ($paths as $path) {
+            $a = $this->readObservedPath($left, $path);
+            $b = $this->readObservedPath($right, $path);
+            if (!$a['comparable'] || !$b['comparable']) {
+                $unknown[] = $path;
+                $comparisons[] = [
+                    'path' => $path,
+                    'status' => 'UNKNOWN',
+                    'left_status' => $a['status'],
+                    'right_status' => $b['status'],
+                ];
+                continue;
+            }
+            $same = $this->canonicalValue($a['value']) === $this->canonicalValue($b['value']);
+            $same ? $equal++ : $different++;
+            $comparisons[] = [
+                'path' => $path,
+                'status' => $same ? 'SAME_VALUE' : 'DIFFERENT_VALUE',
+                'left_status' => 'OBSERVED',
+                'right_status' => 'OBSERVED',
+            ];
+        }
+
+        if ($equal > 0 && $different > 0) {
+            $status = 'PARTIALLY_SHARED';
+        } elseif ($equal > 0) {
+            // One matching stable identifier is enough to flag a possible
+            // common host identity even if other identifiers are unavailable.
+            $status = 'SHARED';
+        } elseif ($different > 0 && $unknown === []) {
+            $status = 'DISTINCT';
+        } elseif ($different > 0) {
+            $status = 'PARTIALLY_KNOWN';
+        } else {
+            $status = 'UNKNOWN';
+        }
+
+        return [
+            'status' => $status,
+            'reason' => $equal > 0
+                ? 'At least one observed host identifier matches; physical identity still requires independent authentication.'
+                : ($status === 'DISTINCT'
+                    ? 'All available host identity fields differ; identifiers remain unauthenticated.'
+                    : 'No sufficient pair of observed host identity values is available.'),
+            'compared_equal_count' => $equal,
+            'compared_different_count' => $different,
+            'unknown_count' => count($unknown),
+            'unobserved_paths' => $unknown,
+            'comparisons' => $comparisons,
         ];
     }
 
