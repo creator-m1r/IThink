@@ -58,7 +58,7 @@ final class EvidenceSynthesisContradictionFramework
             if (!is_string($aId) || !isset($resultIndex[$aId])) $issues[] = $this->issue('COMPARISON_RESULT_A_UNKNOWN', $path . '.result_a_id');
             if (!is_string($bId) || !isset($resultIndex[$bId])) $issues[] = $this->issue('COMPARISON_RESULT_B_UNKNOWN', $path . '.result_b_id');
             if (is_string($aId) && $aId === $bId) $issues[] = $this->issue('COMPARISON_SELF_REFERENCE', $path);
-            $tol = $request['absolute_tolerance'] ?? 0.0;
+            $tol = $request['absolute_tolerance'] ?? null;
             if ((!is_int($tol) && !is_float($tol)) || !is_finite((float)$tol) || $tol < 0) $issues[] = $this->issue('COMPARISON_TOLERANCE_INVALID', $path . '.absolute_tolerance');
             $keys = $request['required_matching_context_keys'] ?? [];
             if (!is_array($keys) || !array_is_list($keys)) $issues[] = $this->issue('CONTEXT_KEYS_INVALID', $path . '.required_matching_context_keys');
@@ -80,7 +80,11 @@ final class EvidenceSynthesisContradictionFramework
             if (!is_string($hypothesis['explanation'] ?? null) || trim($hypothesis['explanation']) === '') $issues[] = $this->issue('HYPOTHESIS_EXPLANATION_REQUIRED', $path . '.explanation');
             if (!is_string($hypothesis['state'] ?? null) || !in_array($hypothesis['state'], self::HYPOTHESIS_STATES, true)) $issues[] = $this->issue('HYPOTHESIS_STATE_INVALID', $path . '.state');
             if (!is_array($hypothesis['discriminating_observations'] ?? null) || !array_is_list($hypothesis['discriminating_observations'])) $issues[] = $this->issue('DISCRIMINATING_OBSERVATIONS_INVALID', $path . '.discriminating_observations');
-            if (!is_array($hypothesis['supporting_evidence_ids'] ?? null) || !array_is_list($hypothesis['supporting_evidence_ids'])) $issues[] = $this->issue('HYPOTHESIS_EVIDENCE_INVALID', $path . '.supporting_evidence_ids');
+            if (!is_array($hypothesis['supporting_evidence_ids'] ?? null) || !array_is_list($hypothesis['supporting_evidence_ids'])) {
+                $issues[] = $this->issue('HYPOTHESIS_EVIDENCE_INVALID', $path . '.supporting_evidence_ids');
+            } else foreach ($hypothesis['supporting_evidence_ids'] as $evidenceId) {
+                if (!is_string($evidenceId) || trim($evidenceId) === '') $issues[] = $this->issue('HYPOTHESIS_EVIDENCE_ID_INVALID', $path . '.supporting_evidence_ids');
+            }
             try { $this->encode($hypothesis); } catch (\JsonException) { $issues[] = $this->issue('HYPOTHESIS_NOT_JSON_SERIALIZABLE', $path); }
         }
 
