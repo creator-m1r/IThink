@@ -87,6 +87,14 @@ final class KnowledgeConflictEvidenceAnalyzer
             $evidenceIndex[$record['evidence_id']] = $record;
         }
 
+        foreach ($normalized as $assertionId => $assertion) {
+            foreach ($assertion['evidence_ids'] as $evidenceId) {
+                if (!isset($evidenceIndex[$evidenceId])) {
+                    $issues[] = $this->issue('EVIDENCE_REFERENCE_MISSING', 'assertions.' . $assertionId . '.evidence_ids');
+                }
+            }
+        }
+
         $pairs = [];
         $ids = array_keys($normalized);
         $count = count($ids);
