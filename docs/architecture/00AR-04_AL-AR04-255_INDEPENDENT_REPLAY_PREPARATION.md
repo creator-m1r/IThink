@@ -392,8 +392,8 @@ Artifact bytes остаются в AL-185 payload, не дублируются �
 ## 11. Реальный статус
 
 - PHP class committed: YES.
-- AL-255 checks authored: 5.
-- AL-186 harness assertion calls: 41 total.
+- AL-255 checks authored: 8.
+- AL-186/AL-255 harness assertion calls: 44 total.
 - Existing runner includes AL-186 harness: YES.
 - PHP lint: NOT RUN.
 - AL-186 harness: NOT RUN.
