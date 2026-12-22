@@ -148,6 +148,7 @@ AGI_php/
 │   ├── PredictionErrorLearner.php # 129 phases A–F, candidates, holdout/regression vetoes, NO self-admission
 │   ├── EpisodeLinking.php       # AL-107 episode linking (continuity statuses, bridge hypotheses)
 │   ├── Al178MemoryConsolidator.php # AL-178 deterministic typed-feature recurrence candidates; no admission, no canonical memory mutation
+│   ├── Al179ConceptGraphBuilder.php # AL-179 typed concept graph validation/projections; no semantic inference or canonical mutation
 │   ├── AgencyAttribution.php    # AL-113 agency attribution (match/contribution verdicts, role vector)
 │   ├── Intentions.php           # AL-114 intentions (trigger → registered → active → monitoring)
 │   ├── ScenarioBranches.php     # AL-115 scenario branches (portfolio, evaluation, pruning)
