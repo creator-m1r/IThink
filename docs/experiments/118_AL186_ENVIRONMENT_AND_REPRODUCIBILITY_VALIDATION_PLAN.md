@@ -3101,3 +3101,60 @@ EXP-118 не закрывается только unit harness. Требуетс�
 - MySQL exporter использует отдельную транзакцию REPEATABLE READ, READ ONLY и не принимает уже открытую транзакцию.
 - Lineage включает метаданные всех ревизий; полные payloads исторических ревизий в профиле 1.0 не включаются.
 - **Состояние T18660-01–T18660-40:** NOT_STARTED. PHP lint/runtime, MySQL integration, mutation/fault-injection, exporter integration, ручные сценарии, GitHub Actions и CI не запускались. AL-186.60 остаётся L1.
+
+
+## BF. AL-186.61 — полный переносимый архив истории знаний
+
+Спецификация: [AL-186.61](../human-thought-algorithms/186_61_FULL_HISTORY_PORTABLE_KNOWLEDGE_ARCHIVE.md). Компоненты: `AGI_php/src/FullHistoryPortableKnowledgeArchive.php`, `AGI_php/src/FullHistoryPortableKnowledgeArchiveExporter.php`. Добавлены T18661-01–T18661-40, номера сценариев 2215–2254.
+
+2215. Пустой model ID отклоняется.
+2216. Пустой список revision packages отклоняется.
+2217. Элемент revision package с неверным типом обнаруживается.
+2218. Revision package другой модели обнаруживается.
+2219. Нулевая или отрицательная revision обнаруживается.
+2220. Полный двухревизионный архив создаётся.
+2221. Полный многоревизионный архив создаётся.
+2222. Полные payloads каждой ревизии сохраняются без усечения.
+2223. Повторная revision обнаруживается.
+2224. Неправильный порядок revision обнаруживается.
+2225. Родитель у первой ревизии обнаруживается.
+2226. Разрыв parent link обнаруживается.
+2227. Отсутствующий исторический package обнаруживается.
+2228. Лишний package вне lineage обнаруживается.
+2229. Несовпадение числа lineage entries и packages обнаруживается.
+2230. Несовпадение snapshot ID в lineage обнаруживается.
+2231. Несовпадение snapshot fingerprint в lineage обнаруживается.
+2232. Различия lineage между revision packages обнаруживаются.
+2233. Различия model-head между revision packages обнаруживаются.
+2234. Model head, не указывающий на последнюю ревизию, обнаруживается.
+2235. Отсутствующая запись archive manifest обнаруживается.
+2236. Изменённый порядок manifest обнаруживается.
+2237. Изменённый package fingerprint обнаруживается.
+2238. Изменённое звено revision chain обнаруживается.
+2239. Изменённый archive fingerprint обнаруживается.
+2240. Повреждение package первой ревизии обнаруживается.
+2241. Повреждение package промежуточной ревизии обнаруживается.
+2242. Повреждение package последней ревизии обнаруживается.
+2243. Предупреждение отдельной ревизии распространяется в общий отчёт.
+2244. Ошибка любой ревизии приводит к ошибке проверки архива.
+2245. Encode/decode round trip сохраняет результат проверки.
+2246. Некорректный JSON архива отклоняется.
+2247. Package другой модели отклоняется.
+2248. Повторная snapshot identity обнаруживается.
+2249. Подмена event payload исторической ревизии обнаруживается.
+2250. Несовпадение historical model/index обнаруживается.
+2251. Несовпадение operation journal исторической ревизии обнаруживается.
+2252. Несовпадение recovery journal исторической ревизии обнаруживается.
+2253. Exporter использует одну READ ONLY REPEATABLE READ транзакцию для всех ревизий.
+2254. Exporter не выполняет DML, использует SELECT для чтения и отказывается от уже открытой транзакции.
+
+### Критерии AL-186.61
+
+- Один архив содержит полный AL-186.60 package для каждой ревизии выбранной модели.
+- Для каждой ревизии сохраняются snapshot/model/index payloads, edges, events, operation record и recovery journal.
+- Архив проверяет уникальность, порядок, полное покрытие lineage и parent continuity.
+- Каждый revision package проходит отдельную AL-186.60 offline verification.
+- Archive manifest, hash-chain и archive fingerprint пересчитываются на стороне получателя.
+- Все данные экспортируются из одного MySQL REPEATABLE READ, READ ONLY transaction.
+- Формат описывает линейную историю; ветвление и merge revisions требуют отдельного DAG-профиля.
+- **Состояние T18661-01–T18661-40:** NOT_STARTED. PHP lint/runtime, MySQL integration, large-history memory tests, mutation/fault-injection, ручные сценарии, GitHub Actions и CI не запускались. AL-186.61 остаётся L1.
