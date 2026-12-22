@@ -122,7 +122,7 @@ final class ArtifactEvidenceVerifier
             }
         }
         foreach ($violations as $violation) {
-            if (in_array($violation['code'], ['ARTIFACT_SHA256_INVALID', 'ARTIFACT_BYTE_LENGTH_INVALID', 'ARTIFACT_MEDIA_TYPE_INVALID', 'ARTIFACT_LOCATOR_INVALID', 'ARTIFACT_ROLE_INVALID', 'ARTIFACT_ID_INVALID', 'ARTIFACT_ID_DUPLICATE', 'DERIVATION_METADATA_INVALID', 'LINEAGE_PARENT_SELF_REFERENCE', 'LINEAGE_CYCLE_DETECTED', 'LINEAGE_GRAPH_INVALID', 'LINEAGE_PARENT_LIST_INVALID', 'RAW_ARTIFACT_HAS_PARENTS', 'EVENT_ID_DUPLICATE', 'EVENT_ID_MISSING', 'EVENT_TYPE_MISSING', 'EVENT_SHAPE_INVALID', 'ARTIFACT_REFERENCE_COLLECTION_INVALID', 'ARTIFACT_REFERENCE_INVALID', 'RAW_ARTIFACT_EVENT_TYPE_MISMATCH'], true)) {
+            if (in_array($violation['code'], ['ARTIFACT_SHA256_INVALID', 'ARTIFACT_BYTE_LENGTH_INVALID', 'ARTIFACT_MEDIA_TYPE_INVALID', 'ARTIFACT_LOCATOR_INVALID', 'ARTIFACT_ROLE_INVALID', 'ARTIFACT_ID_INVALID', 'ARTIFACT_ID_DUPLICATE', 'DERIVATION_METADATA_INVALID', 'LINEAGE_PARENT_SELF_REFERENCE', 'LINEAGE_CYCLE_DETECTED', 'LINEAGE_GRAPH_INVALID', 'LINEAGE_PARENT_LIST_INVALID', 'RAW_ARTIFACT_HAS_PARENTS', 'EVENT_ID_DUPLICATE', 'EVENT_ID_MISSING', 'EVENT_TYPE_MISSING', 'EVENT_SHAPE_INVALID', 'ARTIFACT_REFERENCE_COLLECTION_INVALID', 'ARTIFACT_REFERENCE_INVALID', 'RAW_ARTIFACT_EVENT_TYPE_MISMATCH', 'LINEAGE_ROLE_MISMATCH'], true)) {
                 $hasFailure = true;
             }
         }
@@ -270,7 +270,11 @@ final class ArtifactEvidenceVerifier
                     $violations[] = $this->issue('RAW_ARTIFACT_HAS_PARENTS', $record['event_sequence'], $record['event_id'], 'Raw instrument output must not declare upstream derived artifacts.', [$id]);
                 }
             }
-            if (is_string($role) && str_starts_with($role, 'DERIVED_')) {
+            $isDerivedRole = is_string($role) && str_starts_with($role, 'DERIVED_');
+            if ($parents !== [] && !$isDerivedRole) {
+                $violations[] = $this->issue('LINEAGE_ROLE_MISMATCH', $record['event_sequence'], $record['event_id'], 'Artifacts with source_artifact_ids must use a DERIVED_ role.', [$id]);
+            }
+            if ($isDerivedRole) {
                 $derivation = $this->toArray($ref['derivation'] ?? null);
                 if ($parents === [] || $derivation === null
                     || !$this->validVersionedRef($derivation['software_ref'] ?? null)
@@ -294,8 +298,6 @@ final class ArtifactEvidenceVerifier
                         $violations[] = $this->issue('LINEAGE_PARENT_SELF_REFERENCE', $record['event_sequence'], $record['event_id'], 'Artifact cannot be its own parent.', [$id]);
                     }
                 }
-            } elseif ($parents !== []) {
-                $edges[$id] = $parents;
             }
         }
 
