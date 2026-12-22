@@ -398,9 +398,11 @@ final class MeasurementProvenanceValidator
         }
         foreach (['temperature', 'humidity', 'pressure', 'vibration'] as $field) {
             $entry = $environment[$field] ?? null;
-            if ($entry !== null && (!is_array($entry)
+            if ($entry === null) {
+                $warnings[] = $this->issue('ENVIRONMENT_CONDITION_NOT_OBSERVED', 'environment.' . $field);
+            } elseif (!is_array($entry)
                 || !is_numeric($entry['value'] ?? null)
-                || !$this->nonEmpty($entry['unit'] ?? null))) {
+                || !$this->nonEmpty($entry['unit'] ?? null)) {
                 $issues[] = $this->issue('ENVIRONMENT_CONDITION_INVALID', 'environment.' . $field);
             }
         }
