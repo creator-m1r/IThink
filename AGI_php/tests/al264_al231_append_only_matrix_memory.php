@@ -131,6 +131,8 @@ $report = $assessment['matrix_report'];
 $bridge = new AL231MatrixMemoryBridge($memory);
 $claimAssessmentReport = [
     'schema_id' => 'ithink.independent-scientific-claim-assessment',
+    'schema_version' => '1.0.0',
+    'verdict' => 'SUPPORTED_WITH_LIMITATIONS',
     'claims' => [
         'claim_truth_established' => false,
         'knowledge_promoted' => false,
@@ -148,6 +150,10 @@ $claimAssessmentReport = [
         'evidence_bundle' => $canonicalBundle,
     ],
 ];
+$claimAssessmentReport['report_sha256'] = hash(
+    'sha256',
+    IThink\AgiPhp\ReplayPlanValidator::canonicalJson($claimAssessmentReport)
+);
 
 $persisted = $bridge->persistFromClaimAssessment('MATRIX-1', $claimAssessmentReport, 'researcher-1');
 al264Check($persisted['status'] === 'PERSISTED', 'first snapshot is appended');
@@ -155,6 +161,13 @@ al264Rejects(
     fn () => $bridge->persistFromClaimAssessment('MATRIX-INVALID', array_replace_recursive($claimAssessmentReport, ['claims' => ['claim_truth_established' => true]]), 'researcher-1'),
     'AL-261 report cannot claim established truth',
     'AL264_AL261_ASSESSMENT_ENVELOPE_INVALID'
+);
+$badAssessmentDigest = $claimAssessmentReport;
+$badAssessmentDigest['evidence']['evidence_bundle']['evidence_items'][0]['evidence_status'] = 'REJECTED';
+al264Rejects(
+    fn () => $bridge->persistFromClaimAssessment('MATRIX-BAD-DIGEST', $badAssessmentDigest, 'researcher-1'),
+    'tampered AL-261 assessment report is rejected before artifact extraction',
+    'AL264_AL261_ASSESSMENT_DIGEST_MISMATCH'
 );
 al264Check($persisted['matrix_id'] === 'MATRIX-1', 'matrix identity is preserved');
 al264Check($persisted['matrix_version'] === $report['matrix_version'], 'analyzer matrix version is preserved');
@@ -354,4 +367,4 @@ $history = $memory->getHypothesisHistory('CLAIM-A');
 al264Check(count($history) === 1, 'matrix persistence does not create or revise hypotheses');
 al264Check($bridge->readVerifiedSnapshot('MATRIX-UNKNOWN', 'missing') === null, 'unknown snapshot read returns null');
 
-echo "AL-264 AL-231 append-only matrix memory harness: 39 assertions authored; NOT RUN.\n";
+echo "AL-264 AL-231 append-only matrix memory harness: 40 assertions authored; NOT RUN.\n";
