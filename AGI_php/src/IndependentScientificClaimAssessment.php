@@ -40,7 +40,7 @@ final class IndependentScientificClaimAssessment
     /** @param array<string,mixed> $input @return array<string,mixed> */
     public function assess(array $input): array
     {
-        foreach (['claim', 'al260_report', 'evidence_bundle', 'assessment_context'] as $field) {
+        foreach (['claim', 'al260_report', 'al260_attestation', 'evidence_bundle', 'assessment_context'] as $field) {
             if (!array_key_exists($field, $input)) {
                 return $this->report('INCONCLUSIVE', 'AL261_REQUIRED_FIELD_MISSING', [
                     'field' => $field,
@@ -50,9 +50,10 @@ final class IndependentScientificClaimAssessment
 
         $claim = $this->toArray($input['claim']);
         $al260 = $this->toArray($input['al260_report']);
+        $al260Attestation = $this->toArray($input['al260_attestation']);
         $bundle = $this->toArray($input['evidence_bundle']);
         $context = $this->toArray($input['assessment_context']);
-        if ($claim === null || $al260 === null || $bundle === null || $context === null) {
+        if ($claim === null || $al260 === null || $al260Attestation === null || $bundle === null || $context === null) {
             return $this->report('INVALID_EVIDENCE', 'AL261_INPUT_OBJECT_INVALID');
         }
 
@@ -64,6 +65,27 @@ final class IndependentScientificClaimAssessment
         if ($al260Validation !== null) {
             return $this->report('INVALID_EVIDENCE', $al260Validation);
         }
+        try {
+            $attestation = $this->reproductionReportVerifier->verifyReport($al260, $al260Attestation);
+        } catch (Throwable $error) {
+            return $this->report('INCONCLUSIVE', 'AL261_AL260_ATTESTATION_VERIFIER_UNAVAILABLE', [
+                'exception_type' => $error::class,
+            ]);
+        }
+        if (($attestation['status'] ?? null) !== 'VERIFIED'
+            || ($attestation['report_sha256'] ?? null) !== ($al260['report_sha256'] ?? null)
+            || !is_string($attestation['provider_id'] ?? null)
+            || trim($attestation['provider_id']) === ''
+            || !is_string($attestation['provider_version'] ?? null)
+            || trim($attestation['provider_version']) === '') {
+            return $this->report(
+                in_array($attestation['status'] ?? null, ['UNAVAILABLE', 'INDETERMINATE'], true)
+                    ? 'INCONCLUSIVE' : 'INVALID_EVIDENCE',
+                'AL261_AL260_EXTERNAL_ATTESTATION_NOT_VERIFIED',
+                ['attestation' => $attestation]
+            );
+        }
+
         $bundleValidation = $this->validateEvidenceBundle($bundle);
         if ($bundleValidation !== null) {
             return $this->report('INVALID_EVIDENCE', $bundleValidation);
@@ -80,6 +102,7 @@ final class IndependentScientificClaimAssessment
         }
 
         $assessmentContext = $context;
+        $assessmentContext['al260_external_attestation'] = $attestation;
         $assessmentContext['computational_reproduction'] = [
             'al260_verdict' => $al260['verdict'],
             'experiment_id' => $experimentId,
