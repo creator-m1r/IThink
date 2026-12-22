@@ -117,7 +117,8 @@ final class FullHistoryPortableKnowledgeArchive
             if(isset($packageByRevision[$revision]))
                 $findings[]=$this->finding('STRUCTURAL','DUPLICATE_REVISION_PACKAGE','ERROR',['revision'=>$revision]);
             $packageByRevision[$revision]=$package;
-            if($previousRevision!==null&&$revision<=$previousRevision)
+            $priorRevision=$previousRevision;
+            if($priorRevision!==null&&$revision<=$priorRevision)
                 $findings[]=$this->finding('STRUCTURAL','REVISION_PACKAGE_ORDER_INVALID','ERROR',['revision'=>$revision]);
             $previousRevision=$revision;
 
@@ -151,10 +152,9 @@ final class FullHistoryPortableKnowledgeArchive
             $parent=($record['parent_revision']??null)===null?null:(int)$record['parent_revision'];
             if($position===0&&$parent!==null)
                 $findings[]=$this->finding('STRUCTURAL','FIRST_REVISION_HAS_PARENT','ERROR',['revision'=>$revision,'parent_revision'=>$parent]);
-            if($position>0&&$parent!==$packages[$position-1]['subject']['revision'])
+            if($position>0&&$parent!==$priorRevision)
                 $findings[]=$this->finding('STRUCTURAL','REVISION_PARENT_LINK_MISMATCH','ERROR',[
-                    'revision'=>$revision,'expected_parent'=>$packages[$position-1]['subject']['revision'],
-                    'actual_parent'=>$parent]);
+                    'revision'=>$revision,'expected_parent'=>$priorRevision,'actual_parent'=>$parent]);
 
             $lineage=$artifacts['revision_lineage']??null;
             $head=$artifacts['model_head']??null;
@@ -183,9 +183,8 @@ final class FullHistoryPortableKnowledgeArchive
         if(count($packageByRevision)!==count($packages))
             $findings[]=$this->finding('STRUCTURAL','REVISION_PACKAGE_COVERAGE_INVALID','ERROR');
 
-        if(is_array($lineageReference)&&false){} // keeps no implicit trust in a caller-supplied digest.
         if($lineageReference!==null){
-            $referencePackage=reset($packages);
+            $referencePackage=$packages[0];
             $lineage=$referencePackage['artifacts']['revision_lineage']??[];
             if(count($lineage)!==count($packages))
                 $findings[]=$this->finding('STRUCTURAL','FULL_HISTORY_REVISION_COVERAGE_INCOMPLETE','ERROR',[
