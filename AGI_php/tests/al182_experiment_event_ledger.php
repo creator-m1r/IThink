@@ -84,8 +84,34 @@ $assessment = $ledger->appendEvent(
 al182Check($assessment['status'] === 'AL182_EVENT_APPENDED', 'explicit deviation assessment event is accepted by the ledger');
 $head = $assessment['head_hash'];
 
+$derivedBytes = "derived result bytes\\n";
+$derivedRef = [
+    'artifact_id' => 'ART-DERIVED-001',
+    'sha256' => hash('sha256', $derivedBytes),
+    'media_type' => 'text/plain',
+    'byte_length' => strlen($derivedBytes),
+    'locator' => 'artifact-store://experiment/ART-DERIVED-001',
+    'role' => 'DERIVED_ANALYSIS_OUTPUT',
+    'source_artifact_ids' => ['ART-RAW-001'],
+    'derivation' => [
+        'software_ref' => ['id' => 'ANALYZER', 'version' => '2.0'],
+        'workflow_ref' => ['id' => 'WORKFLOW-01', 'version' => '1'],
+        'parameters_sha256' => hash('sha256', 'analysis-parameters'),
+        'created_by_event_id' => 'EV-006',
+    ],
+];
+$derivedEvent = $ledger->appendEvent(
+    'EXP-ROT-01', $head, 'EV-006', 'ANALYSIS_EXECUTED',
+    '2026-12-22T10:08:00Z', '2026-12-22T10:08:01Z',
+    'analyst:test', 'Register a derived output with explicit lineage.',
+    ['run_id' => 'RUN-01', 'analysis_id' => 'ANALYSIS-01', 'analysis_version' => '2.0'],
+    [$derivedRef]
+);
+al182Check($derivedEvent['status'] === 'AL182_EVENT_APPENDED', 'artifact refs preserve optional source and derivation metadata');
+$head = $derivedEvent['head_hash'];
+
 $stale = $ledger->appendEvent(
-    'EXP-ROT-01', $created['head_hash'], 'EV-006', 'OBSERVATION_CAPTURED',
+    'EXP-ROT-01', $created['head_hash'], 'EV-007', 'OBSERVATION_CAPTURED',
     '2026-12-22T10:08:00Z', '2026-12-22T10:08:01Z',
     'observer:test', 'Stale writer must not create a fork.',
     ['observation' => 'x'], []
@@ -93,7 +119,7 @@ $stale = $ledger->appendEvent(
 al182Check($stale['status'] === 'AL182_STALE_HEAD_REJECTED', 'stale expected head is rejected');
 
 $badArtifact = $ledger->appendEvent(
-    'EXP-ROT-01', $head, 'EV-007', 'RAW_ARTIFACT_REGISTERED',
+    'EXP-ROT-01', $head, 'EV-008', 'RAW_ARTIFACT_REGISTERED',
     '2026-12-22T10:09:00Z', '2026-12-22T10:09:01Z',
     'instrument:rig-01', 'Malformed digest must be rejected.',
     ['capture_mode' => 'direct'],
@@ -103,15 +129,17 @@ al182Check($badArtifact['status'] === 'AL182_APPEND_INPUT_INVALID', 'malformed a
 
 $integrity = $ledger->verifyIntegrity('EXP-ROT-01');
 al182Check($integrity['status'] === 'AL182_INTEGRITY_VERIFIED_LOCAL', 'full event chain verifies');
-al182Check($integrity['event_count'] === 5, 'five events exist after stale and malformed appends were rejected');
+al182Check($integrity['event_count'] === 6, 'six events exist after stale and malformed appends were rejected');
 al182Check($integrity['external_checkpoint_verified'] === false && $integrity['scientific_validity_established'] === false, 'local integrity is not overstated as external trust or scientific validity');
 
 $events = $ledger->loadEvents('EXP-ROT-01');
-al182Check($events['event_count'] === 5, 'events can be reconstructed in sequence');
+al182Check($events['event_count'] === 6, 'events can be reconstructed in sequence');
 al182Check($events['events'][1]->artifact_refs[0]->sha256 === hash('sha256', $rawBytes), 'raw artifact digest survives round trip');
 al182Check($events['events'][2]->event_type === 'DEVIATION_RECORDED', 'deviation remains visible after later correction');
 al182Check($events['events'][3]->payload->corrects_event_id === 'EV-003', 'correction explicitly points to original event');
 al182Check($events['events'][4]->event_type === 'DEVIATION_ASSESSMENT_RECORDED', 'explicit deviation assessment event survives ledger replay');
+al182Check($events['events'][5]->artifact_refs[0]->source_artifact_ids[0] === 'ART-RAW-001', 'derived artifact parent reference survives ledger round trip');
+al182Check($events['events'][5]->artifact_refs[0]->derivation->software_ref->version === '2.0', 'versioned derivation metadata survives ledger round trip');
 
 $updateRejected = false;
 try {
