@@ -110,12 +110,16 @@ final class EvidenceSnapshotIntegrationService
             return $this->rejected([['code' => 'EVIDENCE_BATCH_COLLECTION_INVALID', 'path' => '$batch.collections']]);
         }
 
-        $dossierBytes = strlen($this->canonical($dossier));
+        $dossierCanonical = $this->canonical($dossier);
+        $dossierBytes = strlen($dossierCanonical);
+        $dossierDigest = hash('sha256', $dossierCanonical);
         $inputs = $dossier['inputs'] ?? null;
         $nodes = $dossier['nodes'] ?? null;
         if ($dossierBytes > self::MAX_DOSSIER_BYTES
             || !is_array($inputs) || !array_is_list($inputs) || count($inputs) < 1 || count($inputs) > self::MAX_INPUTS
             || !is_array($nodes) || !array_is_list($nodes) || count($nodes) > self::MAX_NODES
+            || ($dossier['dossier_schema_version'] ?? null) !== '1.0.0'
+            || ($dossier['content_hash_algorithm'] ?? null) !== 'sha256'
             || !is_string($dossier['dossier_id'] ?? null) || trim($dossier['dossier_id']) === ''
             || !is_int($dossier['dossier_revision'] ?? null) || $dossier['dossier_revision'] < 1) {
             return $this->rejected([['code' => 'EVIDENCE_RESOURCE_BUDGET_EXCEEDED', 'path' => '$dossier']], [
@@ -502,6 +506,9 @@ final class EvidenceSnapshotIntegrationService
             'dossier_ref' => [
                 'dossier_id' => $dossier['dossier_id'],
                 'dossier_revision' => $dossier['dossier_revision'],
+                'dossier_schema_version' => $dossier['dossier_schema_version'],
+                'content_hash_algorithm' => $dossier['content_hash_algorithm'],
+                'dossier_content_sha256' => $dossierDigest,
             ],
             'bindings' => $bindings,
             'required_request_count' => $requiredCount,
