@@ -99,12 +99,14 @@ final class DesignMatrixRankEstimabilityAnalyzer
             foreach($products as $product){$xColumns[]=$term['term_id'].'['.$product['label'].']';foreach($product['values'] as $r=>$value)$x[$r][]=$value;}
         }
 
-        $z=[];$zColumns=[];$randomTermReports=[];
+        $z=[];$zColumns=[];$randomTermReports=[];$randomTermIds=[];
         foreach($randomTerms as $i=>$term){
             $path='random_terms.'.$i;
             if(!is_array($term)||!is_string($term['term_id']??null)||!is_string($term['grouping_factor_id']??null)||!isset($factorMap[$term['grouping_factor_id']])||($factorMap[$term['grouping_factor_id']]['type']??null)!=='CATEGORICAL'){
                 $this->issue($issues,'ERROR','RANDOM_TERM_INVALID',$path);continue;
             }
+            if(isset($randomTermIds[$term['term_id']]))$this->issue($issues,'ERROR','RANDOM_TERM_ID_DUPLICATE',$path.'.term_id');
+            $randomTermIds[$term['term_id']]=true;
             $groupId=$term['grouping_factor_id'];$groupLevels=$term['group_levels']??$factorMap[$groupId]['levels'];
             if(!is_array($groupLevels)||!array_is_list($groupLevels)||$groupLevels===[]){$this->issue($issues,'ERROR','RANDOM_GROUP_LEVELS_INVALID',$path.'.group_levels');continue;}
             foreach($observations as $r=>$row)if(!in_array($row['factor_values'][$groupId]??null,$groupLevels,true))$this->issue($issues,'ERROR','RANDOM_GROUP_LEVEL_UNKNOWN',$path.'.group_levels');
@@ -125,14 +127,18 @@ final class DesignMatrixRankEstimabilityAnalyzer
         if($x===[])$x=array_fill(0,count($observations),[]);
         if($z===[])$z=array_fill(0,count($observations),[]);
 
+        foreach(['X'=>$x,'Z'=>$z] as $matrixId=>$matrix)foreach($matrix as $r=>$row)foreach($row as $col=>$value)if(!is_finite((float)$value))$this->issue($issues,'ERROR','MATRIX_ENTRY_NON_FINITE',$matrixId.'.'.$r.'.'.$col);
+        if($issues!==[])return $this->report('INVALID_INPUT',$issues,null);
         $xRank=$this->rank($x,$absTol,$relTol);$zRank=$this->rank($z,$absTol,$relTol);
         $xDiagnostics=$this->columnDiagnostics($x,$xColumns,$absTol,$relTol);
         $zDiagnostics=$this->columnDiagnostics($z,$zColumns,$absTol,$relTol);
-        $contrastReports=[];
+        $contrastReports=[];$contrastIds=[];
         foreach($contrasts as $i=>$contrast){
             if(!is_array($contrast)||!is_string($contrast['contrast_id']??null)||!is_array($contrast['coefficients']??null)||!array_is_list($contrast['coefficients'])||count($contrast['coefficients'])!==count($xColumns)){
                 $this->issue($issues,'ERROR','CONTRAST_INVALID','contrasts.'.$i);continue;
             }
+            if(isset($contrastIds[$contrast['contrast_id']]))$this->issue($issues,'ERROR','CONTRAST_ID_DUPLICATE','contrasts.'.$i.'.contrast_id');
+            $contrastIds[$contrast['contrast_id']]=true;
             $coeff=$contrast['coefficients'];
             foreach($coeff as $v)if((!is_int($v)&&!is_float($v))||!is_finite((float)$v))$this->issue($issues,'ERROR','CONTRAST_COEFFICIENT_INVALID','contrasts.'.$i.'.coefficients');
             if(count(array_filter($issues,fn($v)=>$v['severity']==='ERROR'))>0)continue;
@@ -194,12 +200,12 @@ final class DesignMatrixRankEstimabilityAnalyzer
             $observed=[];
             foreach($observations as $row){
                 $key=[];foreach($categorical as $id=>$_)$key[]=$this->typedKey($row['factor_values'][$id]);
-                $observed[implode("\x1f",$key)]=true;
+                $observed[$this->canonicalJson($key)]=true;
             }
             $missing=[];$walk=function(int $index,array $selected)use(&$walk,&$missing,$categorical,$observed):void{
                 if($index===count($categorical)){
                     $key=[];foreach($categorical as $id=>$_)$key[]=$this->typedKey($selected[$id]);
-                    if(!isset($observed[implode("\x1f",$key)]))$missing[]=$selected;
+                    if(!isset($observed[$this->canonicalJson($key)]))$missing[]=$selected;
                     return;
                 }
                 $ids=array_keys($categorical);$id=$ids[$index];
@@ -234,7 +240,9 @@ final class DesignMatrixRankEstimabilityAnalyzer
         $m=count($matrix);$n=$m>0?count($matrix[0]):0;
         if($m===0||$n===0)return ['rank'=>0,'pivot_columns'=>[],'dependent_columns'=>$n===0?[]:range(0,$n-1),'effective_tolerance'=>$absTol];
         $a=$matrix;$scale=0.0;foreach($a as $row)foreach($row as $v)$scale=max($scale,abs((float)$v));
-        $tol=$absTol+$relTol*$scale;$pivotCols=[];$pivotRow=0;
+        if($scale<=$absTol){$dependent=range(0,$n-1);$witnesses=[];foreach($dependent as $col)$witnesses[]=['dependent_column_index'=>$col,'dependent_column_is_approximately_linear_combination'=>true,'combination'=>[],'residual_max_abs'=>$scale];return ['rank'=>0,'pivot_columns'=>[],'dependent_columns'=>$dependent,'dependency_witnesses'=>$witnesses,'effective_tolerance'=>$absTol,'matrix_scale'=>$scale];}
+        foreach($a as $r=>$row)foreach($row as $c=>$value)$a[$r][$c]=(float)$value/$scale;
+        $tol=$absTol/$scale+$relTol;$pivotCols=[];$pivotRow=0;
         for($col=0;$col<$n&&$pivotRow<$m;$col++){
             $best=$pivotRow;$bestAbs=abs((float)$a[$best][$col]);
             for($r=$pivotRow+1;$r<$m;$r++)if(abs((float)$a[$r][$col])>$bestAbs){$best=$r;$bestAbs=abs((float)$a[$r][$col]);}
@@ -261,7 +269,7 @@ final class DesignMatrixRankEstimabilityAnalyzer
             $terms=[];foreach($pivotCols as $k=>$pivotCol)$terms[]=['column_index'=>$pivotCol,'coefficient'=>$coeff[$k]];
             $witnesses[]=['dependent_column_index'=>$dependentCol,'dependent_column_is_approximately_linear_combination'=>true,'combination'=>$terms,'residual_max_abs'=>$this->combinationResidual($matrix,$pivotCols,$dependentCol,$coeff)];
         }
-        return ['rank'=>$rank,'pivot_columns'=>$pivotCols,'dependent_columns'=>$dependent,'dependency_witnesses'=>$witnesses,'effective_tolerance'=>$tol];
+        return ['rank'=>$rank,'pivot_columns'=>$pivotCols,'dependent_columns'=>$dependent,'dependency_witnesses'=>$witnesses,'effective_tolerance'=>$tol,'matrix_scale'=>$scale];
     }
 
     private function columnDiagnostics(array $matrix,array $columnIds,float $absTol,float $relTol):array
