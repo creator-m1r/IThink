@@ -209,8 +209,8 @@ PHP validator принимает sealed JSON-объект со следующи�
 | `resource_limits` | PHP limits, CPU quota, process memory limit, disk quota | общие ограничения ресурсов |
 | `loaded_libraries` | полный список extension name/version | одинаковый перечень не доказывает одинаковые бинарные байты |
 | `dependency_lockfiles` | наблюдаемые lockfile SHA-256 | одинаковый lockfile не доказывает доверенность источника и установленных байтов |
-| `external_services` | явные service IDs | пересечение показывает потенциальную общую точку отказа |
-| `capture_implementation` | capture tool ID/version/source digest | общий сборщик может иметь общую ошибку наблюдения |
+| `external_services` | явные service IDs | непустое пересечение показывает потенциальную общую точку отказа; пустой список без observation marker остаётся UNKNOWN |
+| `capture_implementation` | capture tool ID/version/source digest | совпавший source digest показывает возможную общую ошибку наблюдения; совпавшие ID/version без digest остаются PARTIALLY_KNOWN |
 
 Каждый путь сравнивается только если обе стороны имеют `status=OBSERVED` и ненулевое значение. `DECLARED`, `INFERRED`, `UNKNOWN`, `REDACTED`, отсутствующее или некорректное значение не становится фактом независимости. Возможные статусы измерения: `SHARED`, `DISTINCT`, `PARTIALLY_SHARED`, `PARTIALLY_KNOWN`, `UNKNOWN`. `DISTINCT` означает только различие всех сопоставимых наблюдаемых значений в измерении.
 
@@ -392,9 +392,9 @@ Comparator не читает файлы, не проверяет artifact bytes 
 - `AGI_php/tests/al186_workflow_definition.php` — harness с 17 assertions.
 - `AGI_php/tests/al186_execution_record.php` — harness с 34 assertions.
 - `AGI_php/tests/al186_replay_plan.php` — harness с 44 assertions.
-- `AGI_php/tests/al186_environment_independence.php` — harness с 28 assertions.
+- `AGI_php/tests/al186_environment_independence.php` — harness с 31 assertions.
 - `AGI_php/tests/al186_reproduction_comparator.php` — harness с 28 assertions.
-- Все шесть harness зарегистрированы в локальном `AGI_php/tests/run.php`; 169 assertions написаны, но не запускались.
+- Все шесть harness зарегистрированы в локальном `AGI_php/tests/run.php`; 172 assertions написаны, но не запускались.
 
 EnvironmentIndependenceAssessor намеренно не доказывает независимость физического узла: различие machine identifiers остаётся неаутентифицированным наблюдением. Совпадение runtime, зависимостей, библиотек, контейнера или внешних сервисов фиксируется как возможная общая причина. Неизвестное не трактуется как независимость.
 
