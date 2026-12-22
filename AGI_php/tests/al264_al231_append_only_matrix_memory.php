@@ -143,6 +143,7 @@ al264Check(is_array($readBack), 'verified snapshot can be read');
 al264Check($readBack['content_hash'] === $persisted['content_hash'], 'readback content hash matches');
 al264Check(($readBack['report']['decision'] ?? null) === 'NO_HYPOTHESIS_SELECTED', 'readback preserves no-winner boundary');
 al264Check(count($readBack['cells']) === 2, 'readback includes all matrix cells');
+al264Check(count($readBack['cells'][0]['assignments']) === 1, 'readback preserves each reviewer-coded relation assignment');
 
 $eventsBefore = (int) $pdo->query("SELECT COUNT(*) FROM memory_hypothesis_events WHERE event_type='HYPOTHESIS_MATRIX_SNAPSHOT_STORED'")->fetchColumn();
 $again = $bridge->persistSnapshot('MATRIX-1', $report, $canonicalBundle, 'researcher-2');
@@ -195,6 +196,27 @@ al264Rejects(
     fn () => $bridge->persistSnapshot('MATRIX-6', $report, $missingEvidenceBundle, 'researcher-1'),
     'evidence absent from canonical bundle is rejected',
     'AL264_MATRIX_EVIDENCE_NOT_IN_CANONICAL_BUNDLE'
+);
+
+$unknownEvidenceReport = $report;
+$unknownEvidenceReport['evidence'][0]['id'] = 'EVID-2@1';
+$unknownEvidenceReport['matrix'][0]['evidence']['id'] = 'EVID-2@1';
+$unknownEvidenceBundle = [
+    'evidence_items' => [[
+        'evidence_id' => 'EVID-2',
+        'version' => '1',
+        'evidence_kind' => 'MEASUREMENT',
+        'provenance_ref' => 'PROV-2',
+        'source_independence_group' => 'STUDY-2',
+        'evidence_status' => 'VERIFIED',
+    ]],
+];
+$unknownEvidenceReport['evidence'][0]['source_ref'] = 'PROV-2';
+$unknownEvidenceReport['evidence'][0]['source_independence_group'] = 'STUDY-2';
+al264Rejects(
+    fn () => $bridge->persistSnapshot('MATRIX-9', $unknownEvidenceReport, $unknownEvidenceBundle, 'researcher-1'),
+    'versioned evidence absent from existing memory is rejected',
+    'AL264_VERSIONED_EVIDENCE_NOT_REGISTERED_IN_MEMORY'
 );
 
 $duplicateBundle = $canonicalBundle;
@@ -308,4 +330,4 @@ $history = $memory->getHypothesisHistory('CLAIM-A');
 al264Check(count($history) === 1, 'matrix persistence does not create or revise hypotheses');
 al264Check($bridge->readVerifiedSnapshot('MATRIX-UNKNOWN', 'missing') === null, 'unknown snapshot read returns null');
 
-echo "AL-264 AL-231 append-only matrix memory harness: 27 assertions authored; NOT RUN.\n";
+echo "AL-264 AL-231 append-only matrix memory harness: 29 assertions authored; NOT RUN.\n";
