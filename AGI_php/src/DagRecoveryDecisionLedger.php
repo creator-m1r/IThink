@@ -119,6 +119,13 @@ final class DagRecoveryDecisionLedger
                 $this->pdo->rollBack();
                 return $this->failure('ATTESTATION_EVIDENCE_MISMATCH','EVIDENCE_FINGERPRINT_MISMATCH');
             }
+            $applied=$this->pdo->prepare('SELECT event_id FROM '.self::EVENTS
+                .' WHERE decision_id=:decision AND event_type=:applied LIMIT 1 FOR UPDATE');
+            $applied->execute(['decision'=>$decisionId,'applied'=>'APPLIED']);
+            if($applied->fetch(PDO::FETCH_ASSOC)){
+                $this->pdo->rollBack();
+                return $this->failure('DECISION_ALREADY_APPLIED','ATTESTATIONS_FROZEN_AFTER_APPLICATION');
+            }
             $insert=$this->pdo->prepare('INSERT INTO '.self::ATTESTATIONS
                 .' (decision_id,actor_id,actor_role,attested_evidence_fingerprint,attestation,rationale,credential_reference)'
                 .' VALUES (:decision,:actor,:role,:fingerprint,:attestation,:rationale,:credential)');
