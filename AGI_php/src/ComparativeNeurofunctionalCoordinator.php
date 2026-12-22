@@ -151,7 +151,9 @@ final class ComparativeNeurofunctionalCoordinator
                 || !is_string($signal['signal_type'] ?? null)
                 || trim($signal['signal_type']) === ''
                 || !array_key_exists('payload', $signal)
-                || !is_array($signal['source_lineage'] ?? null)) {
+                || !is_array($signal['source_lineage'] ?? null)
+                || !array_is_list($signal['source_lineage'])
+                || $signal['source_lineage'] === []) {
                 $rejected[] = ['code' => 'SIGNAL_ENVELOPE_INVALID', 'index' => $signalIndex];
                 continue;
             }
@@ -161,6 +163,15 @@ final class ComparativeNeurofunctionalCoordinator
                 || ($sourceModuleId !== 'EXTERNAL' && !isset($moduleMap[$sourceModuleId]))) {
                 $rejected[] = [
                     'code' => 'SIGNAL_SOURCE_MODULE_UNKNOWN',
+                    'signal_id' => $signal['signal_id'],
+                    'source_module_id' => $sourceModuleId,
+                ];
+                continue;
+            }
+
+            if ($sourceModuleId !== 'EXTERNAL' && ($moduleMap[$sourceModuleId]['enabled'] ?? false) !== true) {
+                $rejected[] = [
+                    'code' => 'SOURCE_MODULE_DISABLED',
                     'signal_id' => $signal['signal_id'],
                     'source_module_id' => $sourceModuleId,
                 ];
@@ -249,6 +260,7 @@ final class ComparativeNeurofunctionalCoordinator
                 || !array_is_list($report['evidence'])
                 || !is_array($report['source_lineage'] ?? null)
                 || !array_is_list($report['source_lineage'])
+                || $report['source_lineage'] === []
                 || !is_array($report['uncertainty'] ?? null)
                 || !array_is_list($report['uncertainty'])) {
                 $rejected[] = ['code' => 'REPORT_ENVELOPE_INVALID', 'index' => $index];
