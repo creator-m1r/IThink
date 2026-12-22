@@ -502,6 +502,8 @@ AL-186: спецификация L1 и начальный PHP-срез (Environm
 - [EXP-191 — проверка интеграции объяснений и производных научных выводов](docs/experiments/191_AL272_67_EXPLANATORY_INTEGRATION_AND_DERIVED_INSIGHT_VALIDATION_PLAN.md) — 64 индивидуальных сценария в восьми группах; NOT_STARTED.
 - **AL-AR04-272-69 — Derived Insight Dossier Validation:** [спецификация](docs/architecture/00AR-04_AL-AR04-272-69_DERIVED_INSIGHT_DOSSIER_VALIDATION.md) — детерминированная проверка схемы DID, точных ObjectRef, происхождения и эпистемических типов узлов, целостности рёбер, шагов вывода, циклов зависимостей, полноты обязательств и ресурсных бюджетов; не подтверждает истинность и не продвигает знания. Реализация `DerivedInsightDossierValidator` и тестовый источник с 67 утверждениями добавлены; выполнение и PHP lint не подтверждены.
 - [EXP-193 — проверка валидатора Derived Insight Dossier](docs/experiments/193_AL272_69_DERIVED_INSIGHT_DOSSIER_VALIDATOR_VALIDATION_PLAN.md) — 75 сценариев в девяти группах; NOT_STARTED.
+- **AL-AR04-272-70 — Derived Insight Dossier Assembly Service:** [спецификация](docs/architecture/00AR-04_AL-AR04-272-70_DERIVED_INSIGHT_DOSSIER_ASSEMBLY_SERVICE.md) — координация AL-272-69 и AL-272-68, точная привязка входных ObjectRef к единственным узлам, owner partition, детерминированные relation ID, preflight ревизий и запрет revision drift. Реализация и тестовый источник с 44 утверждениями добавлены; выполнение не подтверждено.
+- [EXP-194 — проверка сборщика Derived Insight Dossier](docs/experiments/194_AL272_70_DERIVED_INSIGHT_DOSSIER_ASSEMBLY_VALIDATION_PLAN.md) — 77 индивидуальных сценариев в восьми группах; NOT_STARTED.
 
 
 ## Построение графа знаний и семантическая интеграция
