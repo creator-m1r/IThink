@@ -65,10 +65,20 @@ final class CrashRecoveryCommitReconciliationEngine
 
         try {
             $this->pdo->beginTransaction();
-            $operation = $this->fetchOperation($operationId, true);
-            if ($operation === null) {
+            // Use the same lock order as AL-186.57 writers: model head first,
+            // then operation row. This avoids a head↔operation lock inversion.
+            $preview = $this->fetchOperation($operationId, false);
+            if ($preview === null) {
                 $this->pdo->rollBack();
                 return $this->failure('NOT_FOUND', 'OPERATION_NOT_FOUND');
+            }
+            $head = $this->fetchHead((string)$preview['model_id'], true);
+            $operation = $this->fetchOperation($operationId, true);
+            if ($operation === null) {
+                throw new \\RuntimeException('OPERATION_DISAPPEARED_DURING_RECONCILIATION');
+            }
+            if ((string)$operation['model_id'] !== (string)$preview['model_id']) {
+                throw new \\RuntimeException('OPERATION_MODEL_CHANGED_DURING_RECONCILIATION');
             }
             if ($operation['status'] !== 'STARTED') {
                 $this->pdo->commit();
@@ -80,7 +90,6 @@ final class CrashRecoveryCommitReconciliationEngine
                 ];
             }
 
-            $head = $this->fetchHead((string)$operation['model_id'], true);
             $assessment = $this->assess($operation, $head);
             $nextStatus = match ($assessment['status']) {
                 'SAFE_TO_MARK_ABANDONED' => 'ABANDONED',
