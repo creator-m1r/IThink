@@ -332,6 +332,30 @@ final class MemoryRepository
                 throw new InvalidArgumentException('DID_PROVENANCE_MANIFEST_SCHEMA_INVALID');
             }
             $receipt = $manifestContent['binding_receipt'];
+            $receiptFields = [
+                'policy_version','batch_ref','batch_snapshot_sha256','consistency_model','dossier_ref',
+                'bindings','required_request_count','bound_input_count','optional_unresolved_request_ids',
+                'optional_unused_request_ids','diagnostics','status','service_id','receipt_sha256',
+                'scientific_validation','canonical_promotion','persistence','execution_authorization',
+            ];
+            if (count($receipt) !== count($receiptFields)) throw new InvalidArgumentException('DID_PROVENANCE_RECEIPT_INVALID');
+            foreach ($receiptFields as $field) if (!array_key_exists($field, $receipt)) throw new InvalidArgumentException('DID_PROVENANCE_RECEIPT_INVALID');
+            if (($receipt['status'] ?? null) !== 'EVIDENCE_SNAPSHOT_ACCEPTED'
+                || ($receipt['service_id'] ?? null) !== 'AL-AR04-272-73'
+                || ($receipt['policy_version'] ?? null) !== '1.0.0'
+                || ($receipt['scientific_validation'] ?? null) !== 'NOT_PERFORMED'
+                || ($receipt['canonical_promotion'] ?? null) !== 'NOT_PROMOTED'
+                || ($receipt['persistence'] ?? null) !== 'NOT_ATTEMPTED'
+                || ($receipt['execution_authorization'] ?? null) !== 'NOT_AUTHORIZED'
+                || ($receipt['consistency_model'] ?? null) !== 'PINNED_REVISIONS_NOT_ATOMIC_CROSS_OWNER'
+                || !is_array($receipt['batch_ref'] ?? null) || count($receipt['batch_ref']) !== 3
+                || !isset($receipt['batch_ref']['batch_id'], $receipt['batch_ref']['batch_revision'], $receipt['batch_ref']['snapshot_id'])
+                || !is_array($receipt['dossier_ref'] ?? null) || count($receipt['dossier_ref']) !== 5
+                || !is_array($receipt['optional_unresolved_request_ids'] ?? null) || !array_is_list($receipt['optional_unresolved_request_ids'])
+                || !is_array($receipt['optional_unused_request_ids'] ?? null) || !array_is_list($receipt['optional_unused_request_ids'])
+                || ($receipt['diagnostics'] ?? null) !== []) {
+                throw new InvalidArgumentException('DID_PROVENANCE_RECEIPT_INVALID');
+            }
             if (!is_array($receipt['bindings'] ?? null) || !array_is_list($receipt['bindings'])
                 || !is_array($receipt['batch_ref'] ?? null) || count($receipt['batch_ref']) !== 3) {
                 throw new InvalidArgumentException('DID_PROVENANCE_RECEIPT_INVALID');
