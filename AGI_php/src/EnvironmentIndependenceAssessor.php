@@ -115,7 +115,8 @@ final class EnvironmentIndependenceAssessor
             'claims' => [
                 'manifest_schemas_validated' => $issues === [],
                 'host_identity_authenticated' => false,
-                'physical_host_independence_proven' => $dimensions['host_identity']['status'] === 'DISTINCT',
+                'different_host_identifiers_observed' => $dimensions['host_identity']['status'] === 'DISTINCT',
+                'physical_host_independence_proven' => false,
                 'software_stack_independence_proven' => false,
                 'common_cause_analysis_complete' => false,
                 'overall_independence_score_computed' => false,
@@ -314,11 +315,12 @@ final class EnvironmentIndependenceAssessor
             $dimension = $requirement['dimension'];
             $required = $requirement['required_assessment'] ?? null;
             $actual = $dimensions[$dimension]['status'] ?? 'UNKNOWN';
+            $requiredComparable = $required === 'INDEPENDENT' ? 'DISTINCT' : $required;
             $items[] = [
                 'dimension' => $dimension,
                 'required_assessment' => $required,
                 'actual_assessment' => $actual,
-                'status' => $actual === $required ? 'SATISFIED' : 'NOT_SATISFIED',
+                'status' => $actual === $requiredComparable ? 'SATISFIED' : 'NOT_SATISFIED',
                 'allow_unknown' => ($requirement['allow_unknown'] ?? false) === true,
             ];
             if ($actual === 'UNKNOWN' && ($requirement['allow_unknown'] ?? false) === true) {
