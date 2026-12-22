@@ -43,7 +43,7 @@ AL-261 is a coordination and gate layer. It MUST reuse existing IThink algorithm
 
 | Existing component | Responsibility retained |
 |---|---|
-| AL-123 | Compile causal question, operational definitions, target population, intervention, comparator, outcome, horizon and estimand |
+| AL-123 | Robust selection of discriminating observations/experiments under uncertainty and model misspecification; not a generic claim-operationalization engine |
 | AL-031 / AL-037 | Causal reasoning, evidence synthesis, cross-study lineage, heterogeneity and applicability |
 | AL-053 | Experimental fidelity, data lineage, measurement validity, uncertainty, sampling, causal inference and replication readiness |
 | AL-054 | Contradiction resolution, evidence synthesis, confidence calibration and knowledge-promotion gate |
@@ -182,7 +182,7 @@ The current L1 reducer deliberately does not produce a binary TRUE/FALSE decisio
 17. **AL261.17 Evidence provenance requirement:** require an immutable or resolvable provenance reference.
 18. **AL261.18 Independence-group capture:** preserve declared source-dependence groups, including explicit unknowns.
 19. **AL261.19 Evidence-status validation:** preserve VERIFIED, UNVERIFIED, DISPUTED, REJECTED and UNKNOWN separately.
-20. **AL261.20 Operationalization delegation:** call the AL-123 adapter.
+20. **AL261.20 Operationalization assessment:** validate the claim envelope in AL-261 and delegate causal framing to AL-031 / synthesis requirements to AL-037 where executable adapters exist. AL-123 is reserved for selecting discriminating next observations/experiments.
 21. **AL261.21 Protocol and provenance delegation:** call AL-037/AL-053 provenance and fidelity assessment.
 22. **AL261.22 Measurement delegation:** call AL-053/NIST-aligned measurement and uncertainty assessment.
 23. **AL261.23 Sampling delegation:** assess population, selection, missingness and attrition.
