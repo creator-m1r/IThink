@@ -3504,3 +3504,5 @@ EXP-118 не закрывается только unit harness. Требуетс�
 - Текущая история событий ветви и указатель проверяются независимо.
 - Выдаётся переносимый canonical JSON report с SHA-256 fingerprint.
 - **Состояние T18667-01–T18667-40:** NOT_STARTED. PHP lint/runtime, MySQL, privilege tests, mutation fixtures, malformed-ledger fixtures, concurrency snapshots, later-branch-advance scenarios, ручные проверки, GitHub Actions и CI не запускались. AL-186.67 остаётся L1.
+
+2497. После APPLIED event метод AL-186.65 evaluate отклоняет добавление новой evaluation event под decision-row lock.
