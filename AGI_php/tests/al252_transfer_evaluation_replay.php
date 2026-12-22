@@ -285,9 +285,9 @@ $al186PackageBundle['artifact_bytes'] = ['ART-252-01' => 'AL252 synthetic input'
 $packageBoundEvidence = $binder->buildSupplement($fixture['events'], $fixture['head_hash'], $al186PackageBundle);
 al252Check($packageBoundEvidence['status'] === 'AL254_EVIDENCE_BINDING_INCOMPLETE', 'AL-254 creates a bounded supplement when AL-186 evidence is incomplete');
 
-$al183Projection = (new \\IThink\\AgiPhp\\ExperimentalStateProjector())->project($fixture['events'], $fixture['head_hash']);
-$al184ArtifactReport = (new \\IThink\\AgiPhp\\ArtifactEvidenceVerifier(
-    new \\IThink\\AgiPhp\\ArtifactStoreResolver($artifactRoot)
+$al183Projection = (new \IThink\AgiPhp\ExperimentalStateProjector())->project($fixture['events'], $fixture['head_hash']);
+$al184ArtifactReport = (new \IThink\AgiPhp\ArtifactEvidenceVerifier(
+    new \IThink\AgiPhp\ArtifactStoreResolver($artifactRoot)
 ))->verify($fixture['events'], $fixture['head_hash']);
 $localLedgerHead = [
     'status' => 'AL182_INTEGRITY_VERIFIED_LOCAL',
@@ -295,8 +295,8 @@ $localLedgerHead = [
     'event_count' => count($fixture['events']),
     'head_hash' => $fixture['head_hash'],
 ];
-$al185Packager = new \\IThink\\AgiPhp\\ResearchObjectPackager(
-    new \\IThink\\AgiPhp\\ArtifactStoreResolver($artifactRoot)
+$al185Packager = new \IThink\AgiPhp\ResearchObjectPackager(
+    new \IThink\AgiPhp\ArtifactStoreResolver($artifactRoot)
 );
 $portableResearchObject = $al185Packager->build(
     $fixture['events'],
