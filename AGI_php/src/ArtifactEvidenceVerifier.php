@@ -60,36 +60,38 @@ final class ArtifactEvidenceVerifier
                 continue;
             }
             $eventId = $eventData['event_id'] ?? null;
+            $eventSequence = is_int($eventData['sequence'] ?? null) && $eventData['sequence'] > 0
+                ? $eventData['sequence'] : $eventIndex + 1;
             if (!$this->nonEmptyString($eventId)) {
-                $violations[] = $this->issue('EVENT_ID_MISSING', $eventIndex, null, 'Every artifact evidence event must carry its stable event_id.');
+                $violations[] = $this->issue('EVENT_ID_MISSING', $eventSequence, null, 'Every artifact evidence event must carry its stable event_id.');
             }
             if (!$this->nonEmptyString($eventData['event_type'] ?? null)) {
-                $violations[] = $this->issue('EVENT_TYPE_MISSING', $eventIndex, $eventId, 'Every artifact evidence event must carry its event_type.');
+                $violations[] = $this->issue('EVENT_TYPE_MISSING', $eventSequence, $eventId, 'Every artifact evidence event must carry its event_type.');
             }
             if ($this->nonEmptyString($eventId)) {
                 if (isset($eventIds[$eventId])) {
-                    $violations[] = $this->issue('EVENT_ID_DUPLICATE', $eventIndex, $eventId, 'Event ID occurs more than once in the supplied history.');
+                    $violations[] = $this->issue('EVENT_ID_DUPLICATE', $eventSequence, $eventId, 'Event ID occurs more than once in the supplied history.');
                 }
                 $eventIds[$eventId] = true;
             }
             $refs = $eventData['artifact_refs'] ?? [];
             if (!is_array($refs) || ($refs !== [] && !array_is_list($refs))) {
-                $violations[] = $this->issue('ARTIFACT_REFERENCE_COLLECTION_INVALID', $eventIndex, $eventData['event_id'] ?? null, 'artifact_refs must be a list.');
+                $violations[] = $this->issue('ARTIFACT_REFERENCE_COLLECTION_INVALID', $eventSequence, $eventData['event_id'] ?? null, 'artifact_refs must be a list.');
                 continue;
             }
             foreach ($refs as $refIndex => $refValue) {
                 $ref = $this->toArray($refValue);
                 if ($ref === null) {
-                    $violations[] = $this->issue('ARTIFACT_REFERENCE_INVALID', $eventIndex, $eventData['event_id'] ?? null, 'Artifact reference must be an object or associative array.');
+                    $violations[] = $this->issue('ARTIFACT_REFERENCE_INVALID', $eventSequence, $eventData['event_id'] ?? null, 'Artifact reference must be an object or associative array.');
                     continue;
                 }
                 $id = $ref['artifact_id'] ?? null;
                 if (!$this->nonEmptyString($id)) {
-                    $violations[] = $this->issue('ARTIFACT_ID_INVALID', $eventIndex, $eventData['event_id'] ?? null, 'Artifact reference requires a non-empty artifact_id.');
+                    $violations[] = $this->issue('ARTIFACT_ID_INVALID', $eventSequence, $eventData['event_id'] ?? null, 'Artifact reference requires a non-empty artifact_id.');
                     continue;
                 }
                 if (isset($artifacts[$id])) {
-                    $violations[] = $this->issue('ARTIFACT_ID_DUPLICATE', $eventIndex, $eventData['event_id'] ?? null, 'Artifact ID occurs more than once in the supplied event history.', [$id]);
+                    $violations[] = $this->issue('ARTIFACT_ID_DUPLICATE', $eventSequence, $eventData['event_id'] ?? null, 'Artifact ID occurs more than once in the supplied event history.', [$id]);
                     continue;
                 }
                 $artifacts[$id] = [
@@ -97,7 +99,7 @@ final class ArtifactEvidenceVerifier
                     'event_id' => $eventData['event_id'] ?? null,
                     'event_type' => $eventData['event_type'] ?? null,
                     'payload' => $this->toArray($eventData['payload'] ?? null) ?? [],
-                    'event_index' => $eventIndex,
+                    'event_sequence' => $eventSequence,
                     'ref_index' => $refIndex,
                 ];
             }
@@ -106,7 +108,7 @@ final class ArtifactEvidenceVerifier
         $artifactReports = [];
         foreach ($artifacts as $id => $record) {
             $ref = $record['ref'];
-            $artifactReports[$id] = $this->verifyOne((string) $id, $ref, $record['event_index'], $record['event_id'], $violations);
+            $artifactReports[$id] = $this->verifyOne((string) $id, $ref, $record['event_sequence'], $record['event_id'], $violations);
         }
 
         $lineage = $this->verifyLineage($artifacts, $eventIds, $violations, $warnings);
@@ -117,7 +119,7 @@ final class ArtifactEvidenceVerifier
             }
         }
         foreach ($violations as $violation) {
-            if (in_array($violation['code'], ['ARTIFACT_SHA256_INVALID', 'ARTIFACT_BYTE_LENGTH_INVALID', 'ARTIFACT_MEDIA_TYPE_INVALID', 'ARTIFACT_LOCATOR_INVALID', 'ARTIFACT_ID_INVALID', 'ARTIFACT_ID_DUPLICATE', 'DERIVATION_METADATA_INVALID', 'LINEAGE_PARENT_SELF_REFERENCE', 'LINEAGE_CYCLE_DETECTED', 'LINEAGE_GRAPH_INVALID', 'LINEAGE_PARENT_LIST_INVALID', 'RAW_ARTIFACT_HAS_PARENTS', 'EVENT_ID_DUPLICATE', 'EVENT_ID_MISSING', 'EVENT_TYPE_MISSING', 'EVENT_SHAPE_INVALID', 'ARTIFACT_REFERENCE_COLLECTION_INVALID', 'ARTIFACT_REFERENCE_INVALID'], true)) {
+            if (in_array($violation['code'], ['ARTIFACT_SHA256_INVALID', 'ARTIFACT_BYTE_LENGTH_INVALID', 'ARTIFACT_MEDIA_TYPE_INVALID', 'ARTIFACT_LOCATOR_INVALID', 'ARTIFACT_ID_INVALID', 'ARTIFACT_ID_DUPLICATE', 'DERIVATION_METADATA_INVALID', 'LINEAGE_PARENT_SELF_REFERENCE', 'LINEAGE_CYCLE_DETECTED', 'LINEAGE_GRAPH_INVALID', 'LINEAGE_PARENT_LIST_INVALID', 'RAW_ARTIFACT_HAS_PARENTS', 'EVENT_ID_DUPLICATE', 'EVENT_ID_MISSING', 'EVENT_TYPE_MISSING', 'EVENT_SHAPE_INVALID', 'ARTIFACT_REFERENCE_COLLECTION_INVALID', 'ARTIFACT_REFERENCE_INVALID', 'RAW_ARTIFACT_EVENT_TYPE_MISMATCH'], true)) {
                 $hasFailure = true;
             }
         }
@@ -157,26 +159,26 @@ final class ArtifactEvidenceVerifier
         ];
     }
 
-    private function verifyOne(string $id, array $ref, int $eventIndex, mixed $eventId, array &$violations): array
+    private function verifyOne(string $id, array $ref, int $eventSequence, mixed $eventId, array &$violations): array
     {
         $sha256 = $ref['sha256'] ?? null;
         $byteLength = $ref['byte_length'] ?? null;
         $mediaType = $ref['media_type'] ?? null;
         $locator = $ref['locator'] ?? null;
         if (!is_string($sha256) || preg_match('/^[a-f0-9]{64}$/i', $sha256) !== 1) {
-            $violations[] = $this->issue('ARTIFACT_SHA256_INVALID', $eventIndex, $eventId, 'Expected SHA-256 must contain exactly 64 hexadecimal characters.', [$id]);
+            $violations[] = $this->issue('ARTIFACT_SHA256_INVALID', $eventSequence, $eventId, 'Expected SHA-256 must contain exactly 64 hexadecimal characters.', [$id]);
             return $this->artifactReport($id, 'METADATA_INVALID', $ref);
         }
         if (!is_int($byteLength) || $byteLength < 0) {
-            $violations[] = $this->issue('ARTIFACT_BYTE_LENGTH_INVALID', $eventIndex, $eventId, 'Expected byte_length must be a non-negative integer.', [$id]);
+            $violations[] = $this->issue('ARTIFACT_BYTE_LENGTH_INVALID', $eventSequence, $eventId, 'Expected byte_length must be a non-negative integer.', [$id]);
             return $this->artifactReport($id, 'METADATA_INVALID', $ref);
         }
         if (!is_string($mediaType) || preg_match('~^[A-Za-z0-9!#$&^_.+-]+/[A-Za-z0-9!#$&^_.+-]+$~', $mediaType) !== 1) {
-            $violations[] = $this->issue('ARTIFACT_MEDIA_TYPE_INVALID', $eventIndex, $eventId, 'media_type must be a syntactically valid type/subtype token pair.', [$id]);
+            $violations[] = $this->issue('ARTIFACT_MEDIA_TYPE_INVALID', $eventSequence, $eventId, 'media_type must be a syntactically valid type/subtype token pair.', [$id]);
             return $this->artifactReport($id, 'METADATA_INVALID', $ref);
         }
         if (!$this->nonEmptyString($locator)) {
-            $violations[] = $this->issue('ARTIFACT_LOCATOR_INVALID', $eventIndex, $eventId, 'Artifact locator is missing or invalid.', [$id]);
+            $violations[] = $this->issue('ARTIFACT_LOCATOR_INVALID', $eventSequence, $eventId, 'Artifact locator is missing or invalid.', [$id]);
             return $this->artifactReport($id, 'METADATA_INVALID', $ref);
         }
 
@@ -231,8 +233,11 @@ final class ArtifactEvidenceVerifier
             $parents = $ref['source_artifact_ids'] ?? [];
             if (!is_array($parents) || ($parents !== [] && !array_is_list($parents))
                 || count($parents) !== count(array_unique(array_filter($parents, 'is_string')))) {
-                $violations[] = $this->issue('LINEAGE_PARENT_LIST_INVALID', $record['event_index'], $record['event_id'], 'source_artifact_ids must be a list of unique string IDs.', [$id]);
+                $violations[] = $this->issue('LINEAGE_PARENT_LIST_INVALID', $record['event_sequence'], $record['event_id'], 'source_artifact_ids must be a list of unique string IDs.', [$id]);
                 continue;
+            }
+            if (is_string($role) && str_starts_with($role, 'RAW_') && $record['event_type'] !== 'RAW_ARTIFACT_REGISTERED') {
+                $violations[] = $this->issue('RAW_ARTIFACT_EVENT_TYPE_MISMATCH', $record['event_sequence'], $record['event_id'], 'Raw artifact roles must be registered by RAW_ARTIFACT_REGISTERED.', [$id]);
             }
             if ($record['event_type'] === 'RAW_ARTIFACT_REGISTERED') {
                 $capture = $this->toArray($record['payload']['capture_context'] ?? null);
