@@ -359,7 +359,7 @@ A source-preserving transfer package from the private `creator-m1r/mir_web` repo
 
 - [AL-186](docs/human-thought-algorithms/186_COMPUTATIONAL_ENVIRONMENT_CAPTURE_AND_INDEPENDENT_REPRODUCTION.md) — фиксация вычислительной среды, provenance workflow, отдельные записи первоначального и повторного запуска, оценка независимости и сравнение результатов с учётом неопределённости.
 - [Research 14](docs/sources/14_COMPUTATIONAL_ENVIRONMENT_PROVENANCE_AND_REPRODUCIBILITY.md) — научные и технические основания.
-- [EXP-118](docs/experiments/118_AL186_ENVIRONMENT_AND_REPRODUCIBILITY_VALIDATION_PLAN.md) — 574 сценария ручной валидации, включая AL-186.11–AL-186.20; все NOT_STARTED;
+- [EXP-118](docs/experiments/118_AL186_ENVIRONMENT_AND_REPRODUCIBILITY_VALIDATION_PLAN.md) — 614 сценариев ручной валидации, включая AL-186.11–AL-186.21; все NOT_STARTED;
 
 AL-186: спецификация L1 и начальный PHP-срез (EnvironmentManifestBuilder, EnvironmentManifestValidator, WorkflowDefinitionValidator, ExecutionRecordValidator, ReplayPlanValidator, EnvironmentIndependenceAssessor, ReproductionComparator, ReproducibilityEvidenceVerifier, ReproducibilityReportBuilder, AcceptanceCriteriaEvaluator, MeasurementProvenanceValidator, CalibrationTraceabilityVerifier, CalibrationUncertaintyPropagationEngine, MeasurementModelSensitivityAnalyzer, DimensionalAnalysisEngine, SIUnitRegistryAndConversionEngine, UnitAwareMeasurementModelNormalizer) опубликованы; девять harness содержат 302 написанных assertions, но не запускались. Acceptance criteria теперь извлекаются из digest-проверенных output artifacts; ReplayPlan schema 1.1.0 требует sealed measurement bindings. Тесты не запускались, независимое воспроизведение не заявляется. GitHub Actions/CI не запускать без отдельного разрешения владельца.
 
@@ -392,3 +392,6 @@ AL-186: спецификация L1 и начальный PHP-срез (Environm
 
 
 - **AL-186.20 — SparseCovarianceDependencyGraphEngine:** [спецификация](docs/human-thought-algorithms/186_20_SPARSE_COVARIANCE_DEPENDENCY_GRAPH_ENGINE.md) и [PHP-компонент](AGI_php/src/SparseCovarianceDependencyGraphEngine.php) — разреженный граф ковариаций с раздельными состояниями KNOWN_VALUE, KNOWN_ZERO, UNKNOWN и UNSPECIFIED, подсчётом неполных пар, компонентами связности и PSD-проверкой только для полной матрицы. 40 сценариев добавлены в EXP-118; все NOT_STARTED. L1, tests/CI not run.
+
+
+- **AL-186.21 — CovarianceCompletionConsistencyAnalyzer:** [спецификация](docs/human-thought-algorithms/186_21_COVARIANCE_COMPLETION_CONSISTENCY_ANALYZER.md) и [PHP-компонент](AGI_php/src/CovarianceCompletionConsistencyAnalyzer.php) — анализ частично заданных ковариаций, необходимые попарные границы Cauchy–Schwarz, проверка полностью заданных главных подматриц 3×3 и консервативные статусы CONTRADICTION / INDETERMINATE / NO_CONTRADICTION_FOUND. 40 сценариев добавлены в EXP-118; все NOT_STARTED. L1, tests/CI not run.
