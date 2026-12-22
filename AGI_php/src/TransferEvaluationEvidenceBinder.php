@@ -297,10 +297,11 @@ final class TransferEvaluationEvidenceBinder
         }
 
         return [
-            'status' => 'AL254_RESEARCH_OBJECT_VERIFIED',
+            'status' => 'AL254_PORTABLE_PACKAGE_VERIFIED',
             'package_verification' => $packageVerification,
             'supplement_verification' => $verified,
             'experiment_id' => $eventEnvelope['experiment_id'] ?? null,
+            'al185_package_status' => $packageReport['package_status'] ?? 'UNKNOWN',
             'source_head_hash' => $headHash,
             'artifact_count' => count($artifactBytes),
             'scientific_validity_established' => false,
