@@ -131,6 +131,11 @@ al186ReplayCheck(
     in_array('PLAN_MUST_BE_SEALED', array_column($validator->validate(ReplayPlanValidator::seal($draft))['issues'], 'code'), true),
     'draft plan cannot be used as a preregistered plan'
 );
+al186ReplayCheck(
+    $validator->validate(ReplayPlanValidator::seal($draft))['claims']['plan_digest_verified'] === true,
+    'a correctly sealed but semantically invalid draft still has an independently valid digest'
+);
+
 
 $badRevision = $plan;
 $badRevision['revision'] = 0;
@@ -334,4 +339,4 @@ al186ReplayCheck(
 );
 
 
-echo "AL-186 replay plan harness: 37 assertions authored.\n";
+echo "AL-186 replay plan harness: 38 assertions authored.\n";
