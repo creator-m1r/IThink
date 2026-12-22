@@ -71,17 +71,6 @@ final class PortableEvidenceArchiveIndependentVerifier
         }
 
         $roles = [];
-        foreach (($restored['result']['objects'] ?? []) as $artifactId => $object) {
-            $role = $object['role'] ?? null;
-            if (!is_string($role) || trim($role) === '') {
-                return $this->report('REJECTED', [$this->issue('ARTIFACT_ROLE_INVALID', 'artifacts.' . $artifactId)], null);
-            }
-            if (isset($roles[$role])) {
-                return $this->report('REJECTED', [$this->issue('ARTIFACT_ROLE_DUPLICATE', 'artifacts.' . $artifactId)], null);
-            }
-            $roles[$role] = ['artifact_id' => $artifactId, 'object' => $object];
-        }
-
         $requiredRoles = [
             'ORIGINAL_SOURCE_INPUT',
             'EXACT_SOURCE_MATRIX',
@@ -89,6 +78,19 @@ final class PortableEvidenceArchiveIndependentVerifier
             'INDEPENDENT_VERIFICATION_REPORT',
             'REPRODUCIBILITY_CERTIFICATE',
         ];
+        foreach (($restored['result']['objects'] ?? []) as $artifactId => $object) {
+            $role = $object['role'] ?? null;
+            if (!is_string($role) || trim($role) === '') {
+                return $this->report('REJECTED', [$this->issue('ARTIFACT_ROLE_INVALID', 'artifacts.' . $artifactId)], null);
+            }
+            // Multiple replay events legitimately create multiple REPLAY_RESULT
+            // objects. Uniqueness is required only for the five base evidence roles.
+            if (!in_array($role, $requiredRoles, true)) continue;
+            if (isset($roles[$role])) {
+                return $this->report('REJECTED', [$this->issue('ARTIFACT_ROLE_DUPLICATE', 'artifacts.' . $artifactId)], null);
+            }
+            $roles[$role] = ['artifact_id' => $artifactId, 'object' => $object];
+        }
         foreach ($requiredRoles as $role) {
             if (!isset($roles[$role])) {
                 return $this->report('REJECTED', [$this->issue('REQUIRED_ARTIFACT_ROLE_MISSING', 'artifacts.' . $role)], null);
