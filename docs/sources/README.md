@@ -25,6 +25,7 @@
 | [10_EXPERIMENTAL_DATA_PROVENANCE_EVENT_SOURCING_AND_INTEGRITY.md](10_EXPERIMENTAL_DATA_PROVENANCE_EVENT_SOURCING_AND_INTEGRITY.md) | Происхождение экспериментальных данных, FAIR, raw data, event history и криптографическая целостность; AL-182 |
 | [11_PROVENANCE_CONSTRAINTS_EVENT_ORDERING_AND_WORKFLOW_STATE_MACHINES.md](11_PROVENANCE_CONSTRAINTS_EVENT_ORDERING_AND_WORKFLOW_STATE_MACHINES.md) | Ограничения W3C PROV, порядок событий, event sourcing/replay и проверка workflow; AL-183 |
 | [12_ARTIFACT_FIXITY_RESEARCH_OBJECT_PACKAGING_AND_PROVENANCE.md](12_ARTIFACT_FIXITY_RESEARCH_OBJECT_PACKAGING_AND_PROVENANCE.md) | Контрольные суммы, сохранение raw data, RO-Crate/BagIt и происхождение артефактов; AL-184 |
+| [13_BAGIT_ROCRATE_AND_WORKFLOW_RUN_PROVENANCE.md](13_BAGIT_ROCRATE_AND_WORKFLOW_RUN_PROVENANCE.md) | BagIt 1.0 manifests, RO-Crate 1.2 JSON-LD и provenance workflow runs; AL-185 |
 | `03_SOURCE_CARDS/` | (будет создаваться) индивидуальные карточки источников и их связи с алгоритмами. Каталог ещё не создан, поэтому ссылка на него не оформляется как переход |
 
 ## Преобразование исторического опыта
