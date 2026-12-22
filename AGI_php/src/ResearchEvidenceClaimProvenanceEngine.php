@@ -89,10 +89,13 @@ final class ResearchEvidenceClaimProvenanceEngine
             if (is_string($kind) && in_array($kind, ['DERIVED_FROM', 'DEPENDS_ON'], true) && $fromExists && $toExists) {
                 $adjacency[$from][] = $to;
             }
-            if (is_string($kind) && in_array($kind, ['SUPPORTS', 'REFUTES'], true)
-                && isset($evidenceById[$from]) && isset($claimsById[$to])) {
-                if ($kind === 'SUPPORTS') $support[$to][] = $id;
-                else $refute[$to][] = $id;
+            if (is_string($kind) && in_array($kind, ['SUPPORTS', 'REFUTES'], true)) {
+                if (isset($evidenceById[$from]) && isset($claimsById[$to])) {
+                    if ($kind === 'SUPPORTS') $support[$to][] = $id;
+                    else $refute[$to][] = $id;
+                } else {
+                    $issues[] = $this->issue('SUPPORT_REFUTE_DIRECTION_INVALID', $path);
+                }
             }
         }
 
