@@ -124,4 +124,14 @@ $unverifiedResult = $adapter->assess($claim, ['al231_input' => $input, 'evidence
 al263Check($unverifiedResult['status'] === 'CONCERN', 'unverified evidence remains visibly non-confirmatory');
 al263Check($unverifiedResult['evidence_refs'] === ['EVID-1@7'], 'unverified evidence is not silently discarded');
 
-echo "AL-263 AL-231 adapter harness: 15 assertions authored; NOT RUN.\\n";
+
+$registry = new ScientificAssessmentAdapterRegistry([
+    'competing_explanations_and_falsifiers' => $adapter,
+]);
+$provider = new AlgorithmBackedScientificClaimAssessmentProvider($registry);
+$delegated = $provider->assessDimension('competing_explanations_and_falsifiers', $claim, $context);
+al263Check($delegated['status'] === 'CONCERN', 'AL-262 registry delegates the AL-231 adapter for the correct dimension');
+al263Check($delegated['provider_id'] === 'AL-AR04-231', 'AL-262 provider binds exact AL-231 algorithm identity');
+al263Check($delegated['evidence_refs'] === ['EVID-1@7'], 'AL-262 provider preserves AL-231 evidence references');
+
+echo "AL-263 AL-231 adapter harness: 17 assertions authored; NOT RUN.\\n";
