@@ -122,7 +122,7 @@ php tests/al252_transfer_evaluation_replay.php
 # AL-185 packager harness (35 authored assertions; NOT RUN)
 php tests/al185_research_object_packager.php
 
-# AL-186/AL-255/AL-256 evidence, preparation and target admission harness (49 authored assertions; NOT RUN)
+# AL-186/AL-255/AL-256 evidence, preparation and target admission harness (51 authored assertions; NOT RUN)
 php tests/al186_reproducibility_evidence.php
 
 # Focused AL-183 experimental lifecycle state projector checks
@@ -176,7 +176,7 @@ AGI_php/
 │   ├── ExperimentEventLedger.php # AL-182 SQLite append-only, hash-chained experimental event history
 │   ├── TransferEvaluationReplay.php # AL-252 read-only AL-182/AL-183/AL-250 transfer evaluation replay
 │   ├── TransferEvaluationEvidenceBinder.php # AL-254 binds AL-252 report to AL-185 package and AL-186 evidence
-│   ├── IndependentReplayPreparation.php # AL-255 validates original evidence and seals a pre-execution replay request
+│   ├── IndependentReplayPreparation.php # AL-255 validates original evidence and seals a pre-execution replay request\n│   ├── ReplayNodeAdmissionGate.php # AL-256 verifies target node compatibility/independence; human review only, no execution
 │   ├── ExperimentalStateProjector.php # AL-183 deterministic replay and lifecycle transition validator
 │   ├── ArtifactStoreResolver.php # confined local artifact-store:// locator resolver
 │   ├── ArtifactEvidenceVerifier.php # AL-184 streaming SHA-256/length and lineage audit
@@ -774,10 +774,10 @@ Focused harnesses:
 - `tests/al186_replay_plan.php` — 48 assertions.
 - `tests/al186_environment_independence.php` — 33 assertions.
 - `tests/al186_reproduction_comparator.php` — 29 assertions.
-- `tests/al186_reproducibility_evidence.php` — 49 assertions (8 AL-255 preparation + 5 AL-256 admission checks).
+- `tests/al186_reproducibility_evidence.php` — 51 assertions (8 AL-255 preparation + 7 AL-256 admission checks).
 - `tests/al186_reproducibility_report.php` — 45 assertions.
 - `tests/al186_acceptance_criteria.php` — 39 assertions.
-- All nine are registered in `tests/run.php`; 315 assertions are authored but have not been executed.
+- All nine are registered in `tests/run.php`; 317 assertions are authored but have not been executed.
 
 ReplayPlanValidator verifies plan structure and its self-digest, but a self-digest does not prove that the plan existed before execution or authenticate its author. Temporal preregistration must be verified against trusted AL-182 event history and later execution records.
 ReplayPlan schema 1.1.0 requires each acceptance criterion to pin distinct original/replay output artifact IDs and JSON Pointers. AcceptanceCriteriaEvaluator first verifies the sealed ReplayPlan digest, then extracts measurements from the supplied bytes and rechecks artifact digest/length, enforces literal unit equality and a digest-pinned numeric comparator/uncertainty model. It supports LTE, GTE, ABS_DIFF_LTE, REL_DIFF_LTE, EQ, NEQ and IN_SET with explicit uncertainty decision states. Any unresolved criterion prevents ALL_PASSED; a complete set containing failures is reported as ACCEPTANCE_CRITERIA_FAILED. EnvironmentIndependenceAssessor also evaluates the ReplayPlan's declared environment requirements; an explicit UNKNOWN allowance is visible and never proves physical independence. No automatic unit conversion or scientific-validity claim is made. AL-182 hash-chain validity does not authenticate the exporter or trusted time source.
