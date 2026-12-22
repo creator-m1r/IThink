@@ -446,7 +446,7 @@ final class AcceptanceCriteriaEvaluator
         unset($copy['plan_sha256']);
         try {
             return hash_equals($claimed, hash('sha256', ReplayPlanValidator::canonicalJson($copy)));
-        } catch (\\Throwable) {
+        } catch (\Throwable) {
             return false;
         }
     }
@@ -461,7 +461,7 @@ final class AcceptanceCriteriaEvaluator
         unset($copy['sha256']);
         try {
             return hash_equals($claimed, hash('sha256', ReplayPlanValidator::canonicalJson($copy)));
-        } catch (\\Throwable) {
+        } catch (\Throwable) {
             return false;
         }
     }
