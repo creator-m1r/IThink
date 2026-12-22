@@ -114,7 +114,8 @@ final class AcceptanceCriteriaEvaluator
         $profile = is_string($profileId) ? ($profiles[$profileId] ?? null) : null;
         if (!is_array($profile)
             || ($profile['version'] ?? null) !== ($criterion['comparator_version'] ?? null)
-            || ($profile['sha256'] ?? null) !== ($criterion['comparator_sha256'] ?? null)) {
+            || ($profile['sha256'] ?? null) !== ($criterion['comparator_sha256'] ?? null)
+            || !$this->profileDigestValid($profile)) {
             return $this->criterionResult($id, 'NOT_EVALUATED', [[
                 'code' => 'PINNED_COMPARATOR_PROFILE_NOT_FOUND_OR_MISMATCHED',
                 'comparator_id' => $profileId,
@@ -303,6 +304,7 @@ final class AcceptanceCriteriaEvaluator
             'right_interval' => [$right['value'] - $rightCoverage, $right['value'] + $rightCoverage],
             'difference_uncertainty' => (float) $coverage * $combined,
             'details' => [
+                'uncertainty_model' => $model,
                 'coverage_factor' => (float) $coverage,
                 'correlation_coefficient' => (float) $rho,
                 'combined_standard_uncertainty' => $combined,
@@ -364,8 +366,7 @@ final class AcceptanceCriteriaEvaluator
         }
 
         if (in_array($operator, ['EQ', 'NEQ'], true)) {
-            if ($uncertainty['details']['coverage_factor'] !== 0.0
-                || $uncertainty['details']['combined_standard_uncertainty'] !== 0.0) {
+            if ($uncertainty['details']['uncertainty_model'] !== 'NONE') {
                 return ['status' => 'UNSUPPORTED', 'details' => []];
             }
             $equal = $rightValue === (float) $threshold;
@@ -375,7 +376,7 @@ final class AcceptanceCriteriaEvaluator
 
         if ($operator === 'IN_SET') {
             if (!is_array($threshold) || !array_is_list($threshold)
-                || $uncertainty['details']['combined_standard_uncertainty'] !== 0.0) {
+                || $uncertainty['details']['uncertainty_model'] !== 'NONE') {
                 return ['status' => 'UNSUPPORTED', 'details' => []];
             }
             foreach ($threshold as $allowed) {
@@ -389,6 +390,21 @@ final class AcceptanceCriteriaEvaluator
         }
 
         return ['status' => 'UNSUPPORTED', 'details' => []];
+    }
+
+    private function profileDigestValid(array $profile): bool
+    {
+        $claimed = $profile['sha256'] ?? null;
+        if (!is_string($claimed) || preg_match('/^[a-f0-9]{64}$/', $claimed) !== 1) {
+            return false;
+        }
+        $copy = $profile;
+        unset($copy['sha256']);
+        try {
+            return hash_equals($claimed, hash('sha256', ReplayPlanValidator::canonicalJson($copy)));
+        } catch (\\Throwable) {
+            return false;
+        }
     }
 
     private function measurementEvidence(array $measurement, array $source): array
