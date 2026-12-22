@@ -25,6 +25,7 @@ require_once __DIR__ . '/al184_artifact_evidence_verifier.php';
 require_once __DIR__ . '/al185_research_object_packager.php';
 require_once __DIR__ . '/al186_environment_manifest.php';
 require_once __DIR__ . '/al186_workflow_definition.php';
+require_once __DIR__ . '/al186_execution_record.php';
 require_once __DIR__ . '/../src/Lemma.php';
 require_once __DIR__ . '/../src/GoalStack.php';
 require_once __DIR__ . '/../src/Workspace.php';
