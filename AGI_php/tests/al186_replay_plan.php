@@ -397,6 +397,9 @@ al186ReplayCheck(
 $signedLowerBound = $plan;
 $signedLowerBound['acceptance_criteria'][0]['operator'] = 'GTE';
 $signedLowerBound['acceptance_criteria'][0]['threshold'] = -1;
+$signedLowerBound['comparator_profiles'][0]['tolerance'] = 0.0;
+$signedLowerBound['comparator_profiles'][0] = ReproductionComparator::sealProfile(array_diff_key($signedLowerBound['comparator_profiles'][0], ['sha256' => true]));
+$signedLowerBound['acceptance_criteria'][0]['comparator_sha256'] = $signedLowerBound['comparator_profiles'][0]['sha256'];
 al186ReplayCheck(
     $validator->validate(ReplayPlanValidator::seal($signedLowerBound))['status'] === 'AL186_REPLAY_PLAN_VALID',
     'LTE/GTE accept finite signed thresholds while difference tolerances remain non-negative'
