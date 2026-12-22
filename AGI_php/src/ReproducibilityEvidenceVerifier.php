@@ -76,12 +76,19 @@ final class ReproducibilityEvidenceVerifier
         $workflowValidator = new WorkflowDefinitionValidator();
         $planValidator = new ReplayPlanValidator();
 
-        $originalValidation = $recordValidator->validate($original);
-        $replayValidation = $recordValidator->validate($replay);
-        $originalManifestValidation = $manifestValidator->validate($originalManifest);
-        $replayManifestValidation = $manifestValidator->validate($replayManifest);
-        $workflowValidation = $workflowValidator->validate($workflow);
-        $planValidation = $planValidator->validate($plan);
+        try {
+            $originalValidation = $recordValidator->validate($original);
+            $replayValidation = $recordValidator->validate($replay);
+            $originalManifestValidation = $manifestValidator->validate($originalManifest);
+            $replayManifestValidation = $manifestValidator->validate($replayManifest);
+            $workflowValidation = $workflowValidator->validate($workflow);
+            $planValidation = $planValidator->validate($plan);
+        } catch (\\Throwable $error) {
+            $issues[] = $this->issue('EVIDENCE_VALIDATOR_EXCEPTION', 'evidence_objects', [
+                'exception_type' => get_class($error),
+            ]);
+            return $this->report('INCOMPLETE', $issues, $warnings, $checks);
+        }
 
         $checks['original_record_valid'] = $originalValidation['status'] === 'AL186_EXECUTION_RECORD_VALID';
         $checks['replay_record_valid'] = $replayValidation['status'] === 'AL186_EXECUTION_RECORD_VALID';
@@ -293,7 +300,8 @@ final class ReproducibilityEvidenceVerifier
         $refs = [];
         foreach (['inputs', 'outputs', 'log_artifacts'] as $field) {
             foreach ([$original, $replay] as $record) {
-                foreach (($record[$field] ?? []) as $ref) {
+                $recordRefs = is_array($record[$field] ?? null) ? $record[$field] : [];
+                foreach ($recordRefs as $ref) {
                     if (is_array($ref) && is_string($ref['artifact_id'] ?? null)) {
                         $id = $ref['artifact_id'];
                         if (isset($refs[$id]) && ($refs[$id]['sha256'] ?? null) !== ($ref['sha256'] ?? null)) {
@@ -304,7 +312,8 @@ final class ReproducibilityEvidenceVerifier
                 }
             }
         }
-        foreach (($plan['required_inputs'] ?? []) as $ref) {
+        $planInputs = is_array($plan['required_inputs'] ?? null) ? $plan['required_inputs'] : [];
+        foreach ($planInputs as $ref) {
             if (is_array($ref) && is_string($ref['artifact_id'] ?? null)) {
                 $id = $ref['artifact_id'];
                 foreach (['original' => $original, 'replay' => $replay] as $runLabel => $record) {
@@ -431,13 +440,15 @@ final class ReproducibilityEvidenceVerifier
     private function compareRequiredMatches(array $original, array $replay, array $plan, array $bytesById, array &$issues): array
     {
         $profiles = [];
-        foreach (($plan['comparator_profiles'] ?? []) as $profile) {
+        $profileList = is_array($plan['comparator_profiles'] ?? null) ? $plan['comparator_profiles'] : [];
+        foreach ($profileList as $profile) {
             if (is_array($profile) && is_string($profile['comparator_id'] ?? null)) {
                 $profiles[$profile['comparator_id']] = $profile;
             }
         }
         $reports = [];
-        foreach (($plan['required_matches'] ?? []) as $index => $criterion) {
+        $criteria = is_array($plan['required_matches'] ?? null) ? $plan['required_matches'] : [];
+        foreach ($criteria as $index => $criterion) {
             if (!is_array($criterion)) {
                 continue;
             }
