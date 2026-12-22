@@ -15,7 +15,7 @@ final class SplitPlotMultiStageExperimentalDesignEngine
     {
         $issues = [];
         try { $this->canonicalJson([$unitLevels, $factors, $options]); }
-        catch (\Throwable) { $issues[] = $this->issue('INPUT_NOT_JSON_SERIALIZABLE', 'input'); }
+        catch (\Throwable) { return $this->report('INVALID_INPUT', [$this->issue('INPUT_NOT_JSON_SERIALIZABLE', 'input')], null); }
         if (!array_is_list($unitLevels) || $unitLevels === []) $issues[] = $this->issue('UNIT_LEVELS_REQUIRED', 'unit_levels');
         if (!array_is_list($factors)) $issues[] = $this->issue('FACTORS_MUST_BE_LIST', 'factors');
         $seed = $options['randomization_seed'] ?? null;
@@ -71,7 +71,9 @@ final class SplitPlotMultiStageExperimentalDesignEngine
             $localFactors = $factorsByLevel[$levelId] ?? [];
             $replicates = $level['replicates_per_parent'] ?? 1;
             $combinationCount = $this->combinationCount($localFactors, $maxUnits);
-            if ($combinationCount === null || $combinationCount > intdiv($maxUnits, max(1, count($contexts) * $replicates)) || count($contexts) * $combinationCount * $replicates > $maxRuns || count($allUnits) + count($contexts) * $combinationCount * $replicates > $maxUnits) {
+            $parentCombinationCount = $combinationCount === null ? null : $this->multiplyWithinLimit(count($contexts), $combinationCount, $maxUnits);
+            $projectedStageCount = $parentCombinationCount === null ? null : $this->multiplyWithinLimit($parentCombinationCount, $replicates, $maxUnits);
+            if ($projectedStageCount === null || $projectedStageCount > $maxRuns || count($allUnits) > $maxUnits - $projectedStageCount) {
                 return $this->report('RESOURCE_LIMIT_EXCEEDED', [$this->issue('DESIGN_STAGE_EXCEEDS_LIMIT_BEFORE_MATERIALIZATION', 'unit_levels.' . $levelIndex)], null);
             }
             $combinations = $this->cartesian($localFactors);
@@ -186,6 +188,11 @@ final class SplitPlotMultiStageExperimentalDesignEngine
         return $this->report('GENERATED', [], $result);
     }
 
+    private function multiplyWithinLimit(int $left, int $right, int $limit): ?int
+    {
+        if ($left < 0 || $right < 0 || ($right !== 0 && $left > intdiv($limit, $right))) return null;
+        return $left * $right;
+    }
     private function combinationCount(array $factors, int $limit): ?int
     {
         $count = 1;
