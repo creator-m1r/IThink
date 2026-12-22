@@ -49,8 +49,13 @@ final class TransactionalDagKnowledgeRepository
         if(!is_array($node['parents']??null)||!array_is_list($node['parents'])
             ||!is_array($node['changes']??null)||!array_is_list($node['changes']))
             return $this->failure('INVALID_INPUT','NODE_PARENTS_OR_CHANGES_INVALID');
-        foreach($node['changes'] as $change)if(!is_array($change))
-            return $this->failure('INVALID_INPUT','NODE_CHANGE_RECORD_INVALID');
+        foreach($node['changes'] as $change){
+            if(!is_array($change))return $this->failure('INVALID_INPUT','NODE_CHANGE_RECORD_INVALID');
+            if(isset($change['resolution'])&&!in_array($change['resolution'],[null,'EXPLICIT'],true))
+                return $this->failure('INVALID_INPUT','NODE_CHANGE_RESOLUTION_INVALID');
+        }
+        if(isset($node['payload_location'])&&$node['payload_location']!==null&&!is_string($node['payload_location']))
+            return $this->failure('INVALID_INPUT','NODE_PAYLOAD_LOCATION_INVALID');
 
         $node=$this->normalizeNode($node);
         $node=$this->engine->sealNode($node);
@@ -150,6 +155,9 @@ final class TransactionalDagKnowledgeRepository
         $root['model_id']=$modelId;$root['node_kind']='ROOT';$root['parents']=[];
         if(!is_array($root['changes']??[]))return $this->failure('INVALID_INPUT','ROOT_CHANGES_INVALID');
         $root['changes']=$root['changes']??[];
+        foreach($root['changes'] as $change)if(!is_array($change))return $this->failure('INVALID_INPUT','ROOT_CHANGE_RECORD_INVALID');
+        if(isset($root['payload_location'])&&$root['payload_location']!==null&&!is_string($root['payload_location']))
+            return $this->failure('INVALID_INPUT','ROOT_PAYLOAD_LOCATION_INVALID');
         $root=$this->normalizeNode($root);$root=$this->engine->sealNode($root);
         if(($root['node_id']??'')==='')return $this->failure('INVALID_INPUT','ROOT_NODE_ID_EMPTY');
         $rootValidation=$this->engine->validateGraph(['nodes'=>[$root],'branches'=>[$branchName=>$root['node_id']]]);
@@ -204,6 +212,9 @@ final class TransactionalDagKnowledgeRepository
             }
             $this->insertStartedOperation($operationId,$modelId,$branchName,$sourceNodeId,0,$sourceNodeId,$fingerprint);
             $this->pdo->beginTransaction();
+            $modelCheck=$this->pdo->prepare('SELECT root_node_id FROM ithink_knowledge_dag_models WHERE model_id=:model');
+            $modelCheck->execute(['model'=>$modelId]);
+            if(!$modelCheck->fetch(PDO::FETCH_ASSOC))throw new \\RuntimeException('MODEL_NOT_INITIALIZED');
             $graph=$this->loadGraph($modelId);$nodes=[];foreach($graph['nodes'] as $node)$nodes[$node['node_id']]=$node;
             if(!isset($nodes[$sourceNodeId]))throw new \\RuntimeException('SOURCE_NODE_NOT_FOUND');
             if(isset($graph['branches'][$branchName]))throw new \\RuntimeException('BRANCH_ALREADY_EXISTS');
