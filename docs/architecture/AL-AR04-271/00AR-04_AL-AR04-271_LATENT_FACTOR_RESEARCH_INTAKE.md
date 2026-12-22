@@ -1,7 +1,7 @@
 # AL-AR04-271 — Evidence-Gated Latent-Factor Research Intake and Residual-Coverage Cohort Compiler
 
 **Identifier:** AL-AR04-271  
-**Pipeline position:** AL-123-07, after AL-270 model-adequacy coverage audit and before AL-89 latent-factor candidate discovery.  
+**Pipeline position:** AL-123-07, after AL-270 model-adequacy coverage audit and before AL-122-07/08 candidate generation and model comparison.  
 **Implementation:** `AGI_php/src/Analysis/AL123LatentFactorResearchIntakeCompiler.php`.  
 **Status:** implementation authored; focused harness NOT RUN; EXP-147 NOT_STARTED.  
 **Parents:** AL-270 assessment, original observation/prediction sets, explicit AL-122/AL-130 alternative-explanation audit, frozen holdout and residual-baseline protocol.  
@@ -31,7 +31,7 @@ A coverage gap is not itself:
 - a causal edge;
 - a proof that the declared model set is complete or that all declared hypotheses are false.
 
-AL-89 requires much richer evidence: original forecasts and observations, residual formula and model version, a justified noise baseline, source-dependence graph, train/validation/holdout lineage, measurement and selection audits, regime segmentation, repeated comparable observations, and predeclared candidate signatures. AL-270 alone does not provide these objects.
+AL-122-07/08 require richer evidence than an interval coverage report: reproducible observed dependencies, typed variables and provenance, measurement/selection mechanism analysis, candidate domain evidence, competing graph structures, explicit assumptions, model-comparison criteria and independent validation. AL-270 alone does not provide these objects.
 
 AL-271 therefore creates a traceable intake packet without pretending that missing evidence exists.
 
@@ -42,7 +42,7 @@ AL-271 therefore creates a traceable intake packet without pretending that missi
 | AL-041 | Full scientific interpretation, model adequacy and uncertainty | Required parallel reviewer; AL-271 does not replace it |
 | AL-086 / `PredictionErrorDiagnosis` | Causal decomposition of prediction error, cause equivalence and diagnostic routing | Receives discrepancy context; AL-271 does not reproduce causal diagnosis |
 | AL-089 | Emergency authority and safe stop | Not a latent-factor owner; no AL-271 route |
-| AL-090 | Causal structure equivalence and partial identification | Receives cases where alternatives remain equivalent |
+| AL-090 | Decommissioning, sunset and legacy management | Not a causal-identifiability or latent-factor owner |
 | AL-091 | Discriminating observation/intervention planning | Downstream only; AL-271 does not choose or authorize a test |
 | AL-122 | Latent common-cause candidate generation (AL-122-07) and model comparison (AL-122-08), plus measurement/selection differentiation | Primary candidate and comparison owner after intake |
 | AL-130 / `DiscrepancyDiagnosis` | Measurement/action/regime/model discrepancy families, residual features, equivalence and test planning | Supplies structured diagnosis and alternative-audit evidence |
@@ -88,7 +88,7 @@ Source: https://arxiv.org/abs/2406.13966
 
 ### 3.5 Evidence interpretation boundary
 
-The cited work supports the importance of explicit structural assumptions, identifiability conditions, measurement/selection treatment and equivalence classes. It does not validate AL-271, AL-89 or IThink as a scientific system. No paper proves that co-occurring AL-270 interval gaps indicate a shared latent factor. All such cases remain research questions.
+The cited work supports the importance of explicit structural assumptions, identifiability conditions, measurement/selection treatment and equivalence classes. It does not validate AL-271 or IThink as a scientific system. No paper proves that co-occurring AL-270 interval gaps indicate a shared latent factor. All such cases remain research questions.
 
 ## 4. Input contract
 
@@ -213,25 +213,46 @@ The output includes:
 
 No input is mutated. No original observation or prediction is rewritten.
 
-## 8. Required downstream AL-89 work
+## 8. Required downstream AL-122/AL-131/AL-164/AL-210 work
 
-For a case marked ready, AL-89 must still perform its full 14-step procedure:
-1. freeze the research question and target;
-2. freeze the source model, version, preprocessing, loss and assumptions;
-3. validate observations and measurement provenance;
-4. compute residuals from raw observation/forecast pairs using an explicit formula;
-5. justify the noise baseline;
-6. inspect residual structure using appropriate temporal, cross-variable, spatial and contextual methods;
-7. compare all competing alternative-explanation families;
-8. generate multiple candidate factors only when supported by domain context and observable implications;
-9. define candidate signatures before holdout evaluation;
-10. check identifiability and observational equivalence;
-11. validate on independent data;
-12. formulate safe discriminating observations/tests;
-13. preserve restricted, rejected and unidentified outcomes;
-14. hand off versioned records to AL-090/091/068/088 as appropriate.
+A case marked `READY_FOR_AL122_REVIEW_ONLY` is eligible only for a governed review of the existing AL-122-07/08 procedures. It does not imply that these procedures have run or that their L1 specification is an implemented runtime capability.
 
-AL-271 does not skip, shorten or claim completion of any of these AL-89 steps.
+### 8.1 AL-122-07 — candidate generation
+
+The responsible process must:
+1. reproduce the original observed dependency from source observations;
+2. validate measurement provenance and common-source dependencies;
+3. reconstruct selection and missingness mechanisms;
+4. create competing causal graphs, including no-latent, direct/mediated, latent-common-cause, measurement-artifact, selection and mixed-mechanism alternatives;
+5. identify groups of variables with shared unexplained dependence only after defining the dependence measure, data type, sampling unit, temporal alignment and uncertainty treatment;
+6. obtain candidate explanations from domain mechanisms, source records and independent evidence rather than inventing semantic labels from residual coincidence;
+7. define each candidate's type, temporal position, hypothesized paths, assumptions, evidence and falsifiable observable implications;
+8. retain unranked, equivalent and unresolved candidates.
+
+### 8.2 AL-122-08 — comparison
+
+The responsible process must:
+1. freeze a common target, data universe and admissible model class;
+2. preserve a no-latent baseline;
+3. compare alternatives with one or more latent candidates only under explicitly stated assumptions;
+4. declare the exact score or criterion, encoding, complexity penalty, prior/regularization and intended interpretation;
+5. separate training, model-selection and independent holdout data;
+6. evaluate predictive consequences and sensitivity to model class, encoding, priors and regularization;
+7. preserve observationally equivalent models and return `UNRESOLVED` where the evidence does not distinguish them;
+8. return `MODEL_INADEQUATE` if no candidate meets predeclared adequacy criteria.
+
+No score is automatically a probability that a latent factor exists. No best-fitting model is automatically the true mechanism.
+
+### 8.3 Specialist downstream boundaries
+
+- **AL-130** performs structured discrepancy diagnosis and residual-feature review; it does not by itself establish a latent cause.
+- **AL-131** owns hypothesis provenance, contradiction, lifecycle and governed revision. Its legacy placeholder/key-intersection heuristic is not an evidence evaluator.
+- **AL-164** may reconstruct a latent dynamic trajectory only after a candidate and explicit observation/transition model contract have been supplied; observability, identifiability and uncertainty remain explicit.
+- **AL-210** evaluates whether indicators justify a shared measurement construct, including method effects, construct validity and measurement invariance. It does not infer a physical entity from factor fit.
+- **AL-041** retains broad scientific interpretation and model-adequacy responsibility.
+- **AL-091/AL-129** own governed planning of discriminating measurements/interventions and experiment lifecycle; AL-271 does not select or authorize them.
+
+AL-271 does not claim that any downstream procedure has executed, passed validation or promoted knowledge.
 
 ## 9. Forty implementation procedures
 
