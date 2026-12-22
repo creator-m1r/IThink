@@ -122,7 +122,7 @@ php tests/al252_transfer_evaluation_replay.php
 # AL-185 packager harness (35 authored assertions; NOT RUN)
 php tests/al185_research_object_packager.php
 
-# AL-186/AL-255 reproducibility evidence + replay preparation harness (41 authored assertions; NOT RUN)
+# AL-186/AL-255 reproducibility evidence + replay preparation harness (44 authored assertions; NOT RUN)
 php tests/al186_reproducibility_evidence.php
 
 # Focused AL-183 experimental lifecycle state projector checks
@@ -774,7 +774,7 @@ Focused harnesses:
 - `tests/al186_replay_plan.php` — 48 assertions.
 - `tests/al186_environment_independence.php` — 33 assertions.
 - `tests/al186_reproduction_comparator.php` — 29 assertions.
-- `tests/al186_reproducibility_evidence.php` — 41 assertions (includes 5 AL-255 preparation checks).
+- `tests/al186_reproducibility_evidence.php` — 44 assertions (includes 8 AL-255 preparation checks).
 - `tests/al186_reproducibility_report.php` — 45 assertions.
 - `tests/al186_acceptance_criteria.php` — 39 assertions.
 - All nine are registered in `tests/run.php`; 302 assertions are authored but have not been executed.
