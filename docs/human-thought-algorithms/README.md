@@ -8,7 +8,7 @@
 
 [15 Cycle](15_UNIFIED_COGNITIVE_CYCLE.md) · [00BB Runtime](../architecture/00BB_AGI_RUNTIME_MODULE_MAP.md) · [00BA Theory](../architecture/00BA_FUNCTIONAL_UNIFIED_BRAIN_ALGORITHMS.md) · [00T-14 Temporal Credit](../architecture/00T-14_TEMPORAL_CREDIT_ASSIGNMENT_AND_DELAYED_OUTCOMES.md)
 
-## Рецепты единого мозга (07–105)
+## Рецепты единого мозга (07–177)
 
 | # | Файл | Зерно |
 |---|------|-------|
@@ -139,6 +139,7 @@
 | 173 | [Дросселирование информационного потока: backpressure, нагрузка внимания и управление прерываниями](173_BACKPRESSURE_THROTTLING_ATTENTIONAL_LOAD_AND_INTERRUPTION_CONTROL.md) | Backpressure / throttling / load levels / interruptions / recovery |
 | 174 | [Метрологическая прослеживаемость: цепочка сопоставлений, калибровка и происхождение чисел](174_METROLOGICAL_TRACEABILITY_CHAIN_COMPARISONS_CALIBRATION_AND_PROVENANCE.md) | Traceability / calibration chain / uncertainty / reference hierarchy |
 | 175 | [Информационная релевантность: меры, информационный след и выборка в информационном поиске](175_INFORMATION_RELEVANCE_MEASURES_INFORMATION_SCENT_AND_SEARCH_SAMPLING.md) | Relevance / information scent / precision-recall / coverage / stopping |
+| 177 | [Контекстуальная реконструкция эпизодической памяти и навигация по понятиям, событиям и контекстам](177_CONTEXTUAL_EPISODIC_MEMORY_RECONSTRUCTION_AND_CONCEPT_EVENT_CONTEXT_NAVIGATION.md) | Contextual episodic memory / concepts–events–contexts / source-grounded reconstruction |
 
 ## Базовый контур
 
