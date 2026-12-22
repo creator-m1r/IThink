@@ -71,6 +71,7 @@ EXPERIMENT_REGISTERED, PROTOCOL_FROZEN, AUTHORIZATION_RECORDED, RUN_STARTED, ACT
 
 10. Проверить разрешённый event type, actor, reason, timestamps и структуру payload.
 11. Для каждого artifact ref проверить идентификатор, digest SHA-256, media type, byte length, locator и роль.
+12. При наличии дополнительных полей `source_artifact_ids` проверить, что это список уникальных непустых ID; при наличии `derivation` — что это объект метаданных. Полноту и смысл lineage-полей проверяет AL-184, не AL-182.
 12. Открыть транзакцию и прочитать текущие event_count и head_hash.
 13. Сравнить head_hash с переданным expectedHeadHash; при несовпадении вернуть AL182_STALE_HEAD_REJECTED.
 14. Назначить sequence = event_count + 1.
@@ -164,9 +165,9 @@ Head — технический указатель, а не история. Ис
 
 Не создавать параллельный граф зависимостей или второй реестр гипотез. AL-182 сохраняет события и точные ссылки; специализированные компоненты анализируют их.
 
-## 9. Интеграция с AL-183
+## 9. Интеграция с AL-183 и AL-184
 
-После успешной проверки цепочки через verifyIntegrity() вызывающая сторона может передать loadEvents() в AL-183 ExperimentalStateProjector. AL-183 проверяет допустимость переходов процесса и формирует отдельную проекцию состояния. Он не меняет event log и не заменяет проверку хэш-цепочки. Подробности: [AL-183](183_EXPERIMENTAL_LIFECYCLE_STATE_MACHINE_AND_EVENT_SEQUENCE_VALIDATION.md).
+После успешной проверки цепочки через verifyIntegrity() вызывающая сторона может передать loadEvents() в AL-183 ExperimentalStateProjector. AL-183 проверяет допустимость переходов процесса и формирует отдельную проекцию состояния. Он не меняет event log и не заменяет проверку хэш-цепочки. Подробности: [AL-183](183_EXPERIMENTAL_LIFECYCLE_STATE_MACHINE_AND_EVENT_SEQUENCE_VALIDATION.md). После проверки AL-182 и AL-183 те же неизменённые события могут быть переданы в AL-184 для локальной проверки доступности файлов, SHA-256/byte_length и объявленного lineage. AL-184 не загружает URL и не доказывает подлинность измерений. Подробности: [AL-184](184_ARTIFACT_BYTE_INTEGRITY_AND_PROVENANCE_VERIFICATION.md).
 
 ## 10. Условия завершённости
 
