@@ -106,7 +106,7 @@ php bin/ithink.php help
 php bin/ithink.php slice
 php bin/ithink.php slice --output text
 
-# Full test suite (296 main check() assertions; AL-181, AL-182, AL-183 and AL-184 add focused standalone harnesses wired into this runner). The suite has not yet been executed locally. The last observed 173-check GitHub Actions result predates EXP-82; CL prohibits further Actions runs without owner approval.
+# Full test suite (296 main check() assertions; AL-181, AL-182, AL-183, AL-184 and AL-185 add focused standalone harnesses wired into this runner). The suite has not yet been executed locally. The last observed 173-check GitHub Actions result predates EXP-82; CL prohibits further Actions runs without owner approval.
 php tests/run.php
 
 # Focused AL-181 protocol readiness audit checks
@@ -401,6 +401,53 @@ $report = (new ArtifactEvidenceVerifier(
 Overall statuses are `AL184_BYTE_INTEGRITY_VERIFIED`, `AL184_INCOMPLETE` and `AL184_FAILED`. The report also separates `byte_integrity_status` from `lineage.status`: a file can have VERIFIED bytes while its capture provenance remains INCOMPLETE. Missing files or incomplete provenance never become overall PASS; hash/length mismatches and unsafe locators fail. Byte integrity does not authenticate the recorder, prove that a sensor made the measurement, validate calibration, establish scientific validity or prove independent reproducibility. The verifier does not fetch remote URLs, execute workflows, mutate events or build a BagIt/RO-Crate archive.
 
 See [AL-184](../docs/human-thought-algorithms/184_ARTIFACT_BYTE_INTEGRITY_AND_PROVENANCE_VERIFICATION.md), [Research 12](../docs/sources/12_ARTIFACT_FIXITY_RESEARCH_OBJECT_PACKAGING_AND_PROVENANCE.md) and [EXP-116](../docs/experiments/116_AL184_ARTIFACT_EVIDENCE_VALIDATION_PLAN.md). The focused test harness has been added but has not been executed locally.
+
+## Portable research object packaging (AL-185)
+
+AL-185 builds a directory-based BagIt 1.0 package containing an Attached RO-Crate 1.2 metadata document. It requires a verified AL-182 event-log head, a valid AL-183 lifecycle projection, and an AL-184 artifact report pinned to the same head. Only artifacts whose AL-184 byte status is \`BYTE_INTEGRITY_VERIFIED\` are copied. Source bytes are streamed again while copying and checked against the event reference; changed or mismatching sources abort publication.
+
+The package contains:
+- original AL-182 event history;
+- AL-183 lifecycle projection;
+- AL-184 artifact evidence report;
+- package completeness report;
+- verified artifact bytes under \`data/artifacts/\`;
+- SHA-256 and SHA-512 payload manifests;
+- SHA-256 tag manifest;
+- RO-Crate 1.2 JSON-LD metadata describing every payload file.
+
+An AL-184 incomplete report may produce an explicitly \`INCOMPLETE\` research object; unverified files are omitted and listed. An AL-184 hard failure blocks packaging. A valid BagIt container is not proof of scientific validity, measurement authenticity, package authenticity or independent reproducibility. The implementation does not execute workflows, fetch remote resources, sign packages or create ZIP/TAR archives.
+
+\`\`\`php
+use IThink\\AgiPhp\\ArtifactStoreResolver;
+use IThink\\AgiPhp\\ResearchObjectPackager;
+
+$integrity = $ledger->verifyIntegrity('EXP-001');
+$history = $ledger->loadEvents('EXP-001');
+$projection = (new ExperimentalStateProjector())->project(
+    $history['events'],
+    $integrity['head_hash']
+);
+$artifactReport = (new ArtifactEvidenceVerifier(
+    new ArtifactStoreResolver('/srv/ithink/artifact-store')
+))->verify($history['events'], $integrity['head_hash']);
+
+$package = (new ResearchObjectPackager(
+    new ArtifactStoreResolver('/srv/ithink/artifact-store')
+))->build(
+    $history['events'],
+    $integrity,
+    $projection,
+    $artifactReport,
+    '/srv/ithink/packages',
+    'EXP-001-v1'
+);
+\`\`\`
+
+Standalone package verification:
+\`ResearchObjectPackager::verifyPackage('/srv/ithink/packages/EXP-001-v1')\`.
+
+See [AL-185](../docs/human-thought-algorithms/185_PORTABLE_RESEARCH_OBJECT_PACKAGING_AND_REPRODUCIBILITY_BUNDLE.md), [Research 13](../docs/sources/13_BAGIT_ROCRATE_AND_WORKFLOW_RUN_PROVENANCE.md) and [EXP-117](../docs/experiments/117_AL185_RESEARCH_OBJECT_PACKAGE_VALIDATION_PLAN.md). Focused harness: \`php tests/al185_research_object_packager.php\`. It has been added but has not been executed locally.
 
 ## Repository document memory
 
