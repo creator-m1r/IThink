@@ -175,8 +175,13 @@ final class CovariancePsdFeasibilityAnalyzer
             for($k=0;$k<$n;$k++){$vkp=$v[$k][$p];$vkq=$v[$k][$q];$v[$k][$p]=$c*$vkp-$s*$vkq;$v[$k][$q]=$s*$vkp+$c*$vkq;}
             $rotations++;$residual=$this->offDiagonalMaximum($a);
         }
-        $converged=$residual<=$tol;
-        return ['converged'=>$converged,'eigenvalues'=>array_map(fn($i)=>$a[$i][$i],range(0,$n-1)),'eigenvectors'=>$v,'rotations'=>$rotations,'off_diagonal_residual'=>$residual,'convergence_tolerance'=>$tol];
+        $finite=true;
+        foreach($a as $row)foreach($row as $value)if(!is_finite((float)$value))$finite=false;
+        foreach($v as $row)foreach($row as $value)if(!is_finite((float)$value))$finite=false;
+        $eigenvalues=array_map(fn($i)=>$a[$i][$i],range(0,$n-1));
+        foreach($eigenvalues as $value)if(!is_finite((float)$value))$finite=false;
+        $converged=$finite&&$residual<=$tol;
+        return ['converged'=>$converged,'eigenvalues'=>$eigenvalues,'eigenvectors'=>$v,'rotations'=>$rotations,'off_diagonal_residual'=>$finite?$residual:INF,'convergence_tolerance'=>$tol];
     }
 
     private function offDiagonalMaximum(array $a):float
