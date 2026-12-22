@@ -302,7 +302,8 @@ final class MemoryRepository
             if ($input['record_type'] !== $objectRef['object_type']) {
                 throw new InvalidArgumentException('DID_INPUT_OBJECT_TYPE_MISMATCH');
             }
-            if (!hash_equals((string) $input['content_hash'], $relation['input_content_hash'])) {
+            $providedInputHash = strtolower($relation['input_content_hash']);
+            if (!hash_equals(strtolower((string) $input['content_hash']), $providedInputHash)) {
                 throw new InvalidArgumentException('DID_INPUT_CONTENT_HASH_MISMATCH');
             }
             $evidence = $relation['evidence'] ?? [];
@@ -404,7 +405,20 @@ final class MemoryRepository
                     }
                     $this->pdo->commit();
                     $readBack = $this->getRecord((string) $record['record_id'], $version);
-                    if ($readBack === null || !hash_equals((string) $readBack['content_hash'], $contentHash)) {
+                    $readBackRelationQuery = $this->pdo->prepare(
+                        'SELECT relation_id,to_record_id,context_json,evidence_json
+                         FROM memory_relations WHERE from_record_id=:id AND relation_type=:type'
+                    );
+                    $readBackRelationQuery->execute([':id' => $record['record_id'], ':type' => 'derived_insight_input']);
+                    $readBackForVersion = [];
+                    foreach ($readBackRelationQuery->fetchAll() as $storedRelation) {
+                        $storedContext = json_decode((string) $storedRelation['context_json'], true, 512, JSON_THROW_ON_ERROR);
+                        if (($storedContext['dossier_revision'] ?? null) === $version) {
+                            $readBackForVersion[] = $storedRelation;
+                        }
+                    }
+                    $relationsVerified = self::encodeCanonical($sortRows($expected)) === self::encodeCanonical($sortRows($readBackForVersion));
+                    if ($readBack === null || !hash_equals((string) $readBack['content_hash'], $contentHash) || !$relationsVerified) {
                         return [
                             'status' => 'COMMITTED_READBACK_UNVERIFIED',
                             'record_id' => $record['record_id'],
