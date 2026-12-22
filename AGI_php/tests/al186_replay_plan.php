@@ -407,4 +407,4 @@ al186ReplayCheck(
 
 
 
-echo "AL-186 replay plan harness: 44 assertions authored.\n";
+echo "AL-186 replay plan harness: 46 assertions authored.\n";
