@@ -61,11 +61,10 @@ final class ExactRationalPsdMatrixCertificate
             $det=$this->determinant($sub);
             $record=['indices'=>$indices,'order'=>count($indices),'determinant'=>$det];
             $all[]=$record;
-            if(count($indices)===$maskCount=$this->leadingOrder($mask,$n)){
-                if($mask===(1<<count($indices))-1){
-                    $leading[]=$record;
-                    if($det['numerator']<=0)$positiveLeading=false;
-                }
+            $leadingOrder=$this->leadingOrder($mask,$n);
+            if($leadingOrder>0){
+                $leading[]=$record;
+                if($det['numerator']<=0)$positiveLeading=false;
             }
             if($det['numerator']<0&&$negative===null)$negative=$record;
             if($det['numerator']>0)$rankLowerBound=max($rankLowerBound,count($indices));
