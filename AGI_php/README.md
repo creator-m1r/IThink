@@ -106,7 +106,7 @@ php bin/ithink.php help
 php bin/ithink.php slice
 php bin/ithink.php slice --output text
 
-# Full test suite (296 main check() assertions; AL-181, AL-182, AL-183, AL-184 and AL-185 add focused standalone harnesses wired into this runner). The suite has not yet been executed locally. The last observed 173-check GitHub Actions result predates EXP-82; CL prohibits further Actions runs without owner approval.
+# Full test suite (296 main check() assertions; AL-181 through AL-186 add focused standalone harnesses wired into this runner). The suite has not yet been executed locally. The last observed 173-check GitHub Actions result predates EXP-82; CL prohibits further Actions runs without owner approval.
 php tests/run.php
 
 # Focused AL-181 protocol readiness audit checks
@@ -451,6 +451,19 @@ Standalone package verification:
 `ResearchObjectPackager::verifyPackage('/srv/ithink/packages/EXP-001-v1')`. It rechecks the exported AL-182 hash chain against the package head, then checks AL-183/AL-184 cross-links and BagIt/RO-Crate payload coverage without SQLite.
 
 See [AL-185](../docs/human-thought-algorithms/185_PORTABLE_RESEARCH_OBJECT_PACKAGING_AND_REPRODUCIBILITY_BUNDLE.md), [Research 13](../docs/sources/13_BAGIT_ROCRATE_AND_WORKFLOW_RUN_PROVENANCE.md) and [EXP-117](../docs/experiments/117_AL185_RESEARCH_OBJECT_PACKAGE_VALIDATION_PLAN.md). Focused harness: `php tests/al185_research_object_packager.php` (31 focused assertions). It has been added but has not been executed locally.
+
+AL-186 focused harnesses (all registered in `tests/run.php`; authored assertions have not been executed):
+
+```bash
+php tests/al186_environment_manifest.php
+php tests/al186_workflow_definition.php
+php tests/al186_execution_record.php
+php tests/al186_replay_plan.php
+php tests/al186_environment_independence.php
+php tests/al186_reproduction_comparator.php
+```
+
+
 
 ## Repository document memory
 
