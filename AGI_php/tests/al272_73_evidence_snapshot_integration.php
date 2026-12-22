@@ -20,6 +20,8 @@ function al27273Dossier(array $ref, array $content, string $epistemic = 'OBSERVA
 {
     $hash = hash('sha256', MemoryRepository::encodeCanonical($content));
     return [
+        'dossier_schema_version' => '1.0.0',
+        'content_hash_algorithm' => 'sha256',
         'dossier_id' => 'DID-73-1',
         'dossier_revision' => 1,
         'inputs' => [[
@@ -204,6 +206,7 @@ al27273Check($accepted['bindings'][0]['request_id'] === 'REQ-1', 'exact request 
 al27273Check($accepted['bindings'][0]['node_id'] === 'NODE-INPUT-1', 'exact persisted node is retained');
 al27273Check($accepted['bindings'][0]['epistemic_type'] === 'OBSERVATION', 'epistemic type is preserved');
 al27273Check($accepted['batch_snapshot_sha256'] === $batch['snapshot_sha256'], 'exact batch digest is pinned');
+al27273Check($accepted['dossier_ref']['dossier_content_sha256'] === hash('sha256', MemoryRepository::encodeCanonical($dossier)), 'receipt pins the complete immutable DID envelope');
 al27273Check($accepted['consistency_model'] === 'PINNED_REVISIONS_NOT_ATOMIC_CROSS_OWNER', 'non-atomic consistency boundary is retained');
 al27273Check($accepted['scientific_validation'] === 'NOT_PERFORMED', 'integrity gate does not claim scientific validation');
 al27273Check($accepted['persistence'] === 'NOT_ATTEMPTED', 'verification does not persist dossier or receipt');
@@ -322,6 +325,10 @@ $duplicateRequests = al27273Batch([
 ]);
 al27273Check($service->verifyAndBind($dossier, $duplicateRequests)['status'] === 'EVIDENCE_SNAPSHOT_REJECTED', 'two required aliases for one DID input are ambiguous');
 
+$bad = $dossier;
+$bad['dossier_schema_version'] = '9.0.0';
+al27273Check($service->verifyAndBind($bad, $batch)['status'] === 'EVIDENCE_SNAPSHOT_REJECTED', 'unsupported DID schema is rejected');
+
 $unmatched = al27273Dossier(al27273Ref('owner_z', 'OTHER'), ['value' => 'other']);
 al27273Check($service->verifyAndBind($unmatched, $batch)['status'] === 'EVIDENCE_SNAPSHOT_REJECTED', 'DID input without exact required batch request is rejected');
 
@@ -368,4 +375,4 @@ al27273Check(!array_key_exists('content', $accepted['bindings'][0]), 'receipt do
 al27273Check($accepted['canonical_promotion'] === 'NOT_PROMOTED', 'receipt does not promote canonical knowledge');
 al27273Check(count($accepted['diagnostics']) === 0, 'accepted receipt contains no unresolved diagnostics');
 
-echo "AL-272-73: 48 assertions authored; execution status NOT_RUN.\n";
+echo "AL-272-73: 50 assertions authored; execution status NOT_RUN.\n";
