@@ -171,11 +171,12 @@ final class UnitAwareMeasurementModelNormalizer
 
         // Validate and symmetrize the declared source covariance matrix.
         $sourceU = [];
-        $tolerance = (float) ($model['numeric_tolerance'] ?? 1.0e-12);
-        if (!is_finite($tolerance) || $tolerance < 0.0) {
+        $toleranceValue = $model['numeric_tolerance'] ?? 1.0e-12;
+        if (!$this->finite($toleranceValue) || (float) $toleranceValue < 0.0) {
             $issues[] = $this->issue('NUMERIC_TOLERANCE_INVALID', 'numeric_tolerance');
             return $this->report('INVALID', $model, $issues, $warnings, null);
         }
+        $tolerance = (float) $toleranceValue;
         for ($i = 0; $i < $n; $i++) {
             $sourceU[$i] = [];
             for ($j = 0; $j < $n; $j++) {
