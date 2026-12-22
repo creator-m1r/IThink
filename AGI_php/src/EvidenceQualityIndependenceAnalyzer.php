@@ -34,6 +34,11 @@ final class EvidenceQualityIndependenceAnalyzer
                 if (!is_string($method[$field] ?? null) || trim($method[$field]) === '') $issues[] = $this->issue('METHOD_FIELD_REQUIRED', $path . '.' . $field);
             }
             if (isset($method['conditions']) && !is_array($method['conditions'])) $issues[] = $this->issue('METHOD_CONDITIONS_INVALID', $path . '.conditions');
+            try {
+                $this->encode($method);
+            } catch (\\JsonException) {
+                $issues[] = $this->issue('METHOD_NOT_JSON_SERIALIZABLE', $path);
+            }
             $methodIndex[$id] = $method;
         }
 
