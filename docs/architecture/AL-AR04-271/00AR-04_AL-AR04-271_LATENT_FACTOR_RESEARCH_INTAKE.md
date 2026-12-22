@@ -9,13 +9,13 @@
 
 ## 0. Central architectural decision
 
-The repository already contains a detailed AL-89 specification for discovering latent-factor candidates from unexplained residuals, AL-122 for distinguishing latent common causes from measurement artifacts and selection bias, AL-130 for structured discrepancy diagnosis, AL-86 for causal prediction-error decomposition, AL-131 for hypothesis governance, and AL-241 for concept/latent-variable representation.
+The repository's AL-241 retrospective audit explicitly corrects an earlier mistaken AL-089 reference: AL-089 owns emergency authority and safe stop, not latent-factor discovery. The actual candidate-generation and model-comparison procedures are AL-122-07/08. AL-164 owns observability-aware dynamic-state reconstruction after candidates and model contracts are supplied; AL-210 owns multi-method construct measurement validity. AL-122 distinguishes latent common causes from measurement artifacts and selection bias, AL-130 for structured discrepancy diagnosis, AL-86 for causal prediction-error decomposition, AL-131 for hypothesis governance, and AL-241 for concept/latent-variable representation.
 
-AL-271 MUST NOT create a second latent-factor discovery algorithm. It implements a missing integration boundary: it validates the AL-270 report against the exact original input sets, compiles co-occurring coverage-gap observations into deterministic research-intake cases, and checks whether the mandatory alternative-explanation and holdout prerequisites are sufficiently documented before routing a case to AL-89.
+AL-271 MUST NOT create a second latent-factor discovery algorithm. It implements a missing integration boundary: it validates the AL-270 report against the exact original input sets, compiles co-occurring coverage-gap observations into deterministic research-intake cases, and checks whether the mandatory alternative-explanation and holdout prerequisites are sufficiently documented before routing a case to AL-122-07/08.
 
 AL-271 does not discover a hidden factor. It does not generate a latent-factor hypothesis. It does not calculate covariance, correlation, residual autocorrelation, conditional independence, causal scores, likelihoods or posterior probabilities. It does not assert that co-occurring gaps share a cause.
 
-A case marked `READY_FOR_AL89_REVIEW_ONLY` means only that the intake prerequisites are documented. It is not a scientific finding, candidate approval, experiment authorization or evidence of a latent entity.
+A case marked `READY_FOR_AL122_REVIEW_ONLY` means only that the intake prerequisites are documented. It is not a scientific finding, candidate approval, experiment authorization or evidence of a latent entity.
 
 ## 1. Why the integration stage is necessary
 
@@ -41,13 +41,13 @@ AL-271 therefore creates a traceable intake packet without pretending that missi
 |---|---|---|
 | AL-041 | Full scientific interpretation, model adequacy and uncertainty | Required parallel reviewer; AL-271 does not replace it |
 | AL-086 / `PredictionErrorDiagnosis` | Causal decomposition of prediction error, cause equivalence and diagnostic routing | Receives discrepancy context; AL-271 does not reproduce causal diagnosis |
-| AL-089 | Residual structure analysis and latent-factor candidate discovery | Primary downstream owner; AL-271 compiles intake only |
+| AL-089 | Emergency authority and safe stop | Not a latent-factor owner; no AL-271 route |
 | AL-090 | Causal structure equivalence and partial identification | Receives cases where alternatives remain equivalent |
 | AL-091 | Discriminating observation/intervention planning | Downstream only; AL-271 does not choose or authorize a test |
-| AL-122 | Measurement-artifact, selection-bias and latent-common-cause differentiation | Supplies mandatory alternative-audit evidence |
+| AL-122 | Latent common-cause candidate generation (AL-122-07) and model comparison (AL-122-08), plus measurement/selection differentiation | Primary candidate and comparison owner after intake |
 | AL-130 / `DiscrepancyDiagnosis` | Measurement/action/regime/model discrepancy families, residual features, equivalence and test planning | Supplies structured diagnosis and alternative-audit evidence |
 | AL-131 / `DiscrepancyHypothesisSynthesis` | Hypothesis lifecycle and governance | Governance owner; legacy generation/evaluation heuristics are not invoked |
-| AL-241 | Concept formation and representation of latent-variable concepts | Downstream semantic representation only after independent validation |
+| AL-241 | Historical concept/latent-variable audit | Not an active independent runtime owner; its retrospective audit corrects AL-089 routing |
 | AL-270 | Typed interval model-set coverage audit | Parent input; its coverage gaps are the only cases considered |
 
 ### 2.1 Explicit legacy hazard
@@ -190,7 +190,7 @@ For every group, AL-271 assigns exactly one status:
 - `BLOCKED_INCOMPLETE_ALTERNATIVE_AUDIT`: one or more alternative classes are UNKNOWN or NOT_ASSESSED.
 - `BLOCKED_RESIDUAL_BASELINE_NOT_ESTABLISHED`: all alternatives are assessed absent but no verified predeclared residual baseline exists.
 - `BLOCKED_HOLDOUT_PROTOCOL_INVALID`: the holdout was not frozen before candidate generation or candidate generation used holdout.
-- `READY_FOR_AL89_REVIEW_ONLY`: all mandatory alternative classes are assessed absent with evidence/review references, residual baseline is verified/predeclared, and holdout is frozen and unused.
+- `READY_FOR_AL122_REVIEW_ONLY`: all mandatory alternative classes are assessed absent with evidence/review references, residual baseline is verified/predeclared, and holdout is frozen and unused.
 
 Readiness is an intake completeness result, not a probability, truth verdict or authorization. If no AL-270 coverage-gap observations exist, output contains zero intake cases; the compiler does not fabricate a case.
 
@@ -207,7 +207,7 @@ The output includes:
 - all source evidence references;
 - alternative audit states and review references;
 - readiness/blocking status and reason;
-- mandatory AL-89 next-stage route and AL-122/AL-130/AL-041 parallel review;
+- mandatory AL-122-07/08 next-stage route and AL-130/AL-131/AL-041 parallel review; AL-164 and AL-210 conditional downstream roles;
 - explicit epistemic boundaries;
 - deterministic output `intake_sha256`.
 
@@ -370,4 +370,4 @@ AL-271 does not skip, shorten or claim completion of any of these AL-89 steps.
 - EXP-147: NOT_STARTED.
 - GitHub Actions/CI: NOT INVOKED.
 - No physical, simulated or external experiment was executed.
-- AL-89 discovery, AL-122 causal differentiation and AL-130 diagnosis were not executed by this compiler.
+- AL-122 candidate generation/model comparison, AL-130 diagnosis, AL-164 state estimation and AL-210 measurement validation were not executed by this compiler.
