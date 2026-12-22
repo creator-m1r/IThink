@@ -24,11 +24,11 @@ final class AL123DiagnosticUtilityProfiler
      * @param array<string,mixed> $decisionContract Explicit decision relevance weights.
      * @return array<string,mixed>
      */
-    public function profile(array $candidateSpace, array $discriminability, array $decisionContract): array
+    public function profile(array $candidateSpace, array $discriminability, array $predictionMap, array $decisionContract): array
     {
-        $this->verifyParents($candidateSpace, $discriminability);
+        $this->verifyParents($candidateSpace, $discriminability, $predictionMap);
         $contract = $this->validateDecisionContract($decisionContract);
-        $pairIndex = $this->buildPairIndex($discriminability['candidate_assessments']);
+        $pairIndex = $this->buildPairIndex($predictionMap['hypothesis_pairs']);
         $expectedPairIds = array_keys($pairIndex);
         sort($expectedPairIds, SORT_STRING);
         $weightIds = array_keys($contract['pair_relevance_weights']);
@@ -189,16 +189,22 @@ final class AL123DiagnosticUtilityProfiler
     }
 
     /** @param array<string,mixed> $space @param array<string,mixed> $assessment */
-    private function verifyParents(array $space, array $assessment): void
+    private function verifyParents(array $space, array $assessment, array $predictionMap): void
     {
         if (($space['format'] ?? null) !== self::SPACE_FORMAT
             || ($assessment['format'] ?? null) !== self::DISCRIMINABILITY_FORMAT
-            || ($assessment['algorithm_id'] ?? null) !== 'AL-AR04-268') {
+            || ($assessment['algorithm_id'] ?? null) !== 'AL-AR04-268'
+            || ($predictionMap['format'] ?? null) !== 'ithink.al123-pairwise-prediction-map/1'
+            || ($predictionMap['algorithm_id'] ?? null) !== 'AL-AR04-266') {
             throw new InvalidArgumentException('AL269_PARENT_FORMAT_INVALID');
         }
         $this->verifyDigest($space, 'candidate_space_sha256', 'SPACE');
         $this->verifyDigest($assessment, 'assessment_sha256', 'ASSESSMENT');
+        $this->verifyDigest($predictionMap, 'map_sha256', 'MAP');
         if (($assessment['parent_candidate_space']['candidate_space_sha256'] ?? null) !== $space['candidate_space_sha256']
+            || ($assessment['parent_prediction_map']['map_sha256'] ?? null) !== $predictionMap['map_sha256']
+            || ($space['parent_prediction_map']['map_sha256'] ?? null) !== $predictionMap['map_sha256']
+            || !is_array($predictionMap['hypothesis_pairs'] ?? null)
             || !is_array($space['candidates'] ?? null)
             || !array_is_list($space['candidates'])
             || !is_array($assessment['candidate_assessments'] ?? null)
@@ -259,19 +265,26 @@ final class AL123DiagnosticUtilityProfiler
     }
 
     /** @param list<array<string,mixed>> $assessments @return array<string,array<string,string>> */
-    private function buildPairIndex(array $assessments): array
+    private function buildPairIndex(array $pairs): array
     {
         $index = [];
-        foreach ($assessments as $candidate) {
-            foreach ($candidate['pair_results'] ?? [] as $pair) {
-                $left = $pair['left_hypothesis_id'] ?? null;
-                $right = $pair['right_hypothesis_id'] ?? null;
-                if (!is_string($left) || !is_string($right) || $left === '' || $right === '' || $left === $right) {
-                    throw new InvalidArgumentException('AL269_HYPOTHESIS_PAIR_IDENTITY_INVALID');
-                }
-                $id = $this->pairId($left, $right);
-                $index[$id] = ['left_hypothesis_id' => $left, 'right_hypothesis_id' => $right];
+        foreach ($pairs as $pair) {
+            $left = $pair['left_hypothesis']['id'] ?? null;
+            $right = $pair['right_hypothesis']['id'] ?? null;
+            $leftVersion = $pair['left_hypothesis']['version'] ?? null;
+            $rightVersion = $pair['right_hypothesis']['version'] ?? null;
+            if (!is_string($left) || !is_string($right) || !is_string($leftVersion) || !is_string($rightVersion)
+                || $left === '' || $right === '' || $left === $right || $leftVersion === '' || $rightVersion === '') {
+                throw new InvalidArgumentException('AL269_HYPOTHESIS_PAIR_IDENTITY_INVALID');
             }
+            $id = $this->pairId($left, $leftVersion, $right, $rightVersion);
+            if (isset($index[$id])) {
+                throw new InvalidArgumentException('AL269_DUPLICATE_HYPOTHESIS_PAIR');
+            }
+            $index[$id] = [
+                'left_hypothesis_id' => $left, 'left_hypothesis_version' => $leftVersion,
+                'right_hypothesis_id' => $right, 'right_hypothesis_version' => $rightVersion,
+            ];
         }
         if ($index === []) {
             throw new InvalidArgumentException('AL269_HYPOTHESIS_PAIR_UNIVERSE_EMPTY');
@@ -288,16 +301,23 @@ final class AL123DiagnosticUtilityProfiler
         if (!is_string($left) || !is_string($right)) {
             throw new InvalidArgumentException('AL269_PAIR_RESULT_IDENTITY_INVALID');
         }
-        $id = $this->pairId($left, $right);
+        $matches = [];
+        foreach ($index as $id => $identity) {
+            if ($identity['left_hypothesis_id'] === $left && $identity['right_hypothesis_id'] === $right) $matches[] = $id;
+        }
+        if (count($matches) !== 1) {
+            throw new InvalidArgumentException('AL269_PAIR_RESULT_OUTSIDE_OR_AMBIGUOUS_PARENT_UNIVERSE');
+        }
+        $id = $matches[0];
         if (!isset($index[$id]) || $index[$id]['left_hypothesis_id'] !== $left || $index[$id]['right_hypothesis_id'] !== $right) {
             throw new InvalidArgumentException('AL269_PAIR_RESULT_OUTSIDE_PARENT_UNIVERSE');
         }
         return $id;
     }
 
-    private function pairId(string $left, string $right): string
+    private function pairId(string $left, string $leftVersion, string $right, string $rightVersion): string
     {
-        return 'PAIR-' . substr(hash('sha256', $left . "\0" . $right), 0, 24);
+        return 'PAIR-' . substr(hash('sha256', $left . '@' . $leftVersion . "\0" . $right . '@' . $rightVersion), 0, 24);
     }
 
     private function canonicalJson(mixed $value): string
