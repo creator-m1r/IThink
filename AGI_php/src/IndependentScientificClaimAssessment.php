@@ -33,7 +33,9 @@ final class IndependentScientificClaimAssessment
     ];
 
     public function __construct(
-        private readonly ScientificClaimAssessmentProvider $provider
+        private readonly ScientificClaimAssessmentProvider $provider,
+        private readonly ScientificReproductionReportVerifier $reproductionReportVerifier,
+        private readonly ScientificAssessmentPlanVerifier $assessmentPlanVerifier
     ) {
     }
 
