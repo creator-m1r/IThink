@@ -48,19 +48,23 @@ Must verify a separately published checkpoint that binds experiment ID, event co
 
 A hash chain with no external checkpoint cannot prove that a privileged operator did not truncate and rewrite the entire database. Missing, stale, invalid or unverifiable checkpoint means REJECTED.
 
-### 3.2 Target evidence verifier
+### 3.2 Approval evidence verifier
+
+Must independently revalidate the AL-257 certificate chain, human decision signature, signer identity, role and permission, decision scope, and current certificate revocation status. It must return explicit positive evidence for certificate-chain verification, decision-signature verification, signer authorization and a fresh NOT_REVOKED result. Reusing the executor's earlier verification response is not independent verification. Missing or stale revocation evidence blocks.
+
+### 3.3 Target evidence verifier
 
 Must authenticate the actual target node/host attestation, verify freshness and anti-replay properties, and bind the attested identity to the exact EnvironmentManifest SHA-256, environment ID and executor identity. A hostname string or self-reported JSON field is insufficient.
 
-### 3.3 Isolation evidence verifier
+### 3.4 Isolation evidence verifier
 
 Must independently verify the isolation backend identity, policy digest, isolation ID, process ID, workflow digest and enforced controls. Evidence must address network egress, filesystem mounts, process-tree containment, privilege boundaries, resource limits and isolation lifetime. The AL-258 response itself is not a substitute for backend evidence.
 
-### 3.4 Artifact evidence verifier
+### 3.5 Artifact evidence verifier
 
 Must resolve each immutable artifact reference, read actual bytes, verify byte length and SHA-256, compare the complete manifest to the terminal AL-182 event and confirm that no artifact was silently replaced or omitted. A manifest's self-digest without access to the underlying bytes is insufficient.
 
-All four provider interfaces are deployment contracts only. This repository does not yet contain production checkpoint, hardware attestation, sandbox attestation or artifact-resolution services.
+All five provider interfaces are deployment contracts only. This repository does not yet contain production checkpoint, hardware attestation, sandbox attestation or artifact-resolution services.
 
 ## 4. Event reconstruction
 
@@ -70,7 +74,7 @@ The verifier requires exactly one matching event for each relevant stage:
 - `RUN_STARTED` containing the AL-258 process-start record;
 - exactly one matching `RUN_COMPLETED` or `RUN_ABORTED` terminal event.
 
-The decision ID is the stable join key. The verifier checks the decision's experiment, workflow ID and digest, request digest, admission-report digest, target-manifest digest, APPROVE decision, INDEPENDENT_REPLAY_ONCE action and max_attempts=1.
+The decision ID is the stable join key. Before accepting its scope, AL-259 independently revalidates the signed AL-257 record and current revocation status through the approval evidence provider. The verifier checks the decision's experiment, workflow ID and digest, request digest, admission-report digest, target-manifest digest, APPROVE decision, INDEPENDENT_REPLAY_ONCE action and max_attempts=1.
 
 The consumption event must precede RUN_STARTED, and RUN_STARTED must precede the terminal event. The start event must reference the consumption event hash. Consumption must bind the exact request, report, target manifest, workflow, decision, nonce, executor and isolation ID. The process ID and isolation ID must remain consistent through the terminal event and independent attestations.
 
@@ -246,3 +250,6 @@ No SQL migration is introduced. No CI or GitHub Actions run is started. PHP lint
 ## 10. Handoff
 
 AL-260 should compare verified replay outputs against the original frozen AL-186 ReplayPlan. It must use preregistered comparator profiles and acceptance criteria, preserve nondeterminism and allowed-difference rules, and report criterion-level evidence. AL-260 must not reinterpret a successful AL-259 execution verification as scientific reproduction.
+
+
+**Lifecycle boundary:** AL-259 currently verifies only packages containing a positively recorded RUN_STARTED event and a subsequent terminal event. A backend-confirmed NOT_STARTED abort has no process-start event and is intentionally not accepted as a completed execution package; it remains a consumed-permit/no-execution record for a separate recovery/reconciliation workflow.
