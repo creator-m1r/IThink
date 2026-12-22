@@ -210,11 +210,16 @@ final class ReproducibilityReportBuilder
 
     private function sourcePositiveVerdictIsConsistent(array $source): bool
     {
-        if (($source['claims']['reproduction_established'] ?? false) !== true
+        $claims = is_array($source['claims'] ?? null) ? $source['claims'] : [];
+        $comparisons = is_array($source['required_match_comparisons'] ?? null) ? $source['required_match_comparisons'] : [];
+        $acceptance = is_array($source['acceptance_criteria'] ?? null) ? $source['acceptance_criteria'] : [];
+        $artifacts = is_array($source['artifact_verification'] ?? null) ? $source['artifact_verification'] : [];
+        $checks = is_array($source['checks'] ?? null) ? $source['checks'] : [];
+        if (($claims['reproduction_established'] ?? false) !== true
             || ($source['issues'] ?? null) !== []
-            || ($source['required_match_comparisons']['status'] ?? null) !== 'ALL_MATCHED'
-            || ($source['acceptance_criteria']['criterion_count'] ?? null) !== 0
-            || ($source['artifact_verification']['status'] ?? null) !== 'VERIFIED') {
+            || ($comparisons['status'] ?? null) !== 'ALL_MATCHED'
+            || ($acceptance['criterion_count'] ?? null) !== 0
+            || ($artifacts['status'] ?? null) !== 'VERIFIED') {
             return false;
         }
         $requiredChecks = [
@@ -237,7 +242,7 @@ final class ReproducibilityReportBuilder
             'plan_created_after_original',
         ];
         foreach ($requiredChecks as $name) {
-            if (($source['checks'][$name] ?? null) !== true) {
+            if (($checks[$name] ?? null) !== true) {
                 return false;
             }
         }
