@@ -14,6 +14,8 @@ final class BlockingRandomizationConstrainedRunAllocationEngine
     public function allocate(array $design, array $blocks, array $options = []): array
     {
         $issues = [];
+        try { $this->encode([$design, $blocks, $options]); }
+        catch (\\Throwable) { $issues[] = $this->issue('INPUT_NOT_JSON_SERIALIZABLE', 'input'); }
         $runs = $design['runs'] ?? null;
         $columns = $design['matrix_columns'] ?? null;
         if (!is_array($runs) || !array_is_list($runs) || $runs === []) $issues[] = $this->issue('DESIGN_RUNS_REQUIRED', 'design.runs');
@@ -179,6 +181,8 @@ final class BlockingRandomizationConstrainedRunAllocationEngine
 
     private function matches(array $run, array $block): bool
     {
+        if ($block['allowed_run_ids'] !== null && !in_array($run['run_id'], $block['allowed_run_ids'], true)) return false;
+        if (in_array($run['run_id'], $block['prohibited_run_ids'], true)) return false;
         foreach ($block['match_factor_levels'] as $factor => $value) {
             if (!array_key_exists($factor, $run['factor_levels']) || $run['factor_levels'][$factor] !== $value) return false;
         }
