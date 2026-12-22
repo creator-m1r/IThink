@@ -90,6 +90,14 @@ final class EvidenceSnapshotIntegrationService
             return $this->rejected([['code' => 'EVIDENCE_BATCH_DIGEST_MISMATCH', 'path' => '$batch.snapshot_sha256']]);
         }
 
+        if (!is_array($batch['diagnostics'] ?? null) || !array_is_list($batch['diagnostics'])) {
+            return $this->rejected([['code' => 'EVIDENCE_BATCH_COLLECTION_INVALID', 'path' => '$batch.diagnostics']]);
+        }
+        foreach ($batch['diagnostics'] as $diagnostic) {
+            if (!is_string($diagnostic) || trim($diagnostic) === '') {
+                return $this->rejected([['code' => 'EVIDENCE_BATCH_COLLECTION_INVALID', 'path' => '$batch.diagnostics']]);
+            }
+        }
         $manifest = $batch['request_manifest'] ?? null;
         $requestResults = $batch['request_results'] ?? null;
         $objectResults = $batch['object_results'] ?? null;
@@ -224,7 +232,6 @@ final class EvidenceSnapshotIntegrationService
                     || array_key_exists('content', $object) || $object['content_bytes'] < 1) {
                     return $this->rejected([['code' => 'EVIDENCE_BATCH_COLLECTION_INVALID', 'path' => $path . '.status']]);
                 }
-                $aggregateContentBytes += $object['content_bytes'];
             } else {
                 if (array_key_exists('content', $object) || array_key_exists('resolved_ref', $object)
                     || array_key_exists('content_hash', $object) || $object['content_bytes'] !== 0) {
