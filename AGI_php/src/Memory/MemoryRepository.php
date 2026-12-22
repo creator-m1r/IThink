@@ -236,6 +236,9 @@ final class MemoryRepository
         if (!is_array($record['content'])) {
             throw new InvalidArgumentException('Memory record content must be an array');
         }
+        if (isset($record['content']['lifecycle_status']) && $record['content']['lifecycle_status'] !== 'CANDIDATE') {
+            throw new InvalidArgumentException('DID_CONTENT_LIFECYCLE_MUST_REMAIN_CANDIDATE');
+        }
         $status = $record['status'] ?? 'candidate';
         if ($status !== 'candidate') {
             throw new InvalidArgumentException('DID_LIFECYCLE_MUST_REMAIN_CANDIDATE');
