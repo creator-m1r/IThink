@@ -142,8 +142,12 @@ final class DesignMatrixRankEstimabilityAnalyzer
             $coeff=$contrast['coefficients'];
             foreach($coeff as $v)if((!is_int($v)&&!is_float($v))||!is_finite((float)$v))$this->issue($issues,'ERROR','CONTRAST_COEFFICIENT_INVALID','contrasts.'.$i.'.coefficients');
             if(count(array_filter($issues,fn($v)=>$v['severity']==='ERROR'))>0)continue;
-            $augmented=$x;$augmented[] = array_map('floatval',$coeff);
-            $augRank=$this->rank($augmented,$absTol,$relTol);
+            $xScale=$xRank['matrix_scale']??0.0;
+            $normalizedX=($xScale>$absTol)?array_map(fn($row)=>array_map(fn($v)=>(float)$v/$xScale,$row),$x):array_fill(0,count($x),array_fill(0,count($xColumns),0.0));
+            $contrastScale=0.0;foreach($coeff as $value)$contrastScale=max($contrastScale,abs((float)$value));
+            $normalizedContrast=$contrastScale>0?array_map(fn($v)=>(float)$v/$contrastScale,$coeff):array_map('floatval',$coeff);
+            $augmented=$normalizedX;$augmented[]=$normalizedContrast;
+            $augRank=$this->rank($augmented,0.0,(float)($xRank['effective_tolerance']??$relTol));
             $estimable=$augRank['rank']===$xRank['rank'];
             $contrastReports[]=['contrast_id'=>$contrast['contrast_id'],'coefficients'=>$coeff,'estimable'=>$estimable,'reason'=>$estimable?'CONTRAST_IN_ROW_SPACE_OF_X':'CONTRAST_NOT_IN_ROW_SPACE_OF_X','rank_x'=>$xRank['rank'],'rank_augmented'=>$augRank['rank']];
         }
