@@ -20,7 +20,7 @@ The input must contain actual observation-level rows. A design generator's plann
 
 For the fixed part of a linear model, the mean is Xβ. Full column rank of X is the standard condition for unique identification of every coefficient in the declared parameterization. If X is rank deficient, some coefficient vectors produce the same fitted mean. This does not imply that every scientifically meaningful contrast is non-estimable.
 
-For a declared contrast Lβ, estimability is tested by whether L belongs to the row space of X. In this implementation, a single contrast coefficient vector is appended as a row to X; it is classified as estimable when the numerical rank is unchanged under the same declared tolerance.
+For a declared contrast Lβ, estimability is tested by whether L belongs to the row space of X. In this implementation, X and the contrast row are normalized independently before the contrast row is appended. The analyzer then reuses the effective normalized tolerance computed for X. This prevents a mere rescaling of the contrast coefficients from changing its estimability classification. A contrast is classified as estimable when the numerical rank is unchanged.
 
 For a linear mixed model, fixed-effect mean identifiability and covariance-parameter identifiability are different problems. Covariance identifiability depends on the random-effect design matrix, the parameterized covariance structures, and the residual covariance structure. Rank of Z alone is not a proof of covariance-parameter identifiability.
 
@@ -124,9 +124,9 @@ Missing cells are descriptive evidence. They may cause rank deficiency, but not 
 
 ## 5. Rank algorithm and dependency witnesses
 
-The current implementation uses partial-pivot Gaussian elimination in floating-point arithmetic. The pivot threshold is `absolute_tolerance + relative_tolerance × maximum_absolute_matrix_entry`. The report retains the tolerances, effective threshold, pivot columns and dependent columns.
+The current implementation uses partial-pivot Gaussian elimination in floating-point arithmetic. The matrix is first normalized by its maximum absolute entry when that scale exceeds the absolute tolerance. The effective threshold in normalized coordinates is `absolute_tolerance / matrix_scale + relative_tolerance`; the report retains the original matrix scale and effective threshold. This is algebraically equivalent to an absolute-plus-relative threshold in original coordinates. The report retains the tolerances, matrix scale, effective threshold, pivot columns and dependent columns.
 
-For each dependent column, the elimination result is used to calculate an approximate linear combination of pivot columns and a maximum absolute reconstruction residual. The witness is numerical, not an exact symbolic identity. Its residual must be interpreted relative to matrix scale and the declared tolerance.
+For each dependent column, the elimination result is used to calculate an approximate linear combination of pivot columns and a maximum absolute reconstruction residual. The witness is numerical, not an exact symbolic identity. Its residual is reported in original matrix units and must be interpreted relative to matrix scale and the declared tolerance.
 
 Exact structural checks separately detect zero columns and byte/value-identical duplicate columns using explicit tolerances. This is not a general exact rational rank engine. It does not claim that absence of duplicate columns implies full rank: a dependency can involve three or more columns.
 
