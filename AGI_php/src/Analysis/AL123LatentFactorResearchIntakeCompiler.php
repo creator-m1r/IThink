@@ -263,6 +263,11 @@ final class AL123LatentFactorResearchIntakeCompiler
             if (in_array($status, ['ASSESSED_ABSENT', 'ASSESSED_PRESENT'], true) && $refs === []) {
                 throw new InvalidArgumentException('AL271_ASSESSED_ALTERNATIVE_REQUIRES_EVIDENCE');
             }
+            $reviewRef = $item['review_ref'] ?? null;
+            if (in_array($status, ['ASSESSED_ABSENT', 'ASSESSED_PRESENT'], true)
+                && (!is_string($reviewRef) || trim($reviewRef) === '')) {
+                throw new InvalidArgumentException('AL271_ASSESSED_ALTERNATIVE_REQUIRES_REVIEW_REF');
+            }
             foreach ($refs as $ref) {
                 if (!is_string($ref) || trim($ref) === '') {
                     throw new InvalidArgumentException('AL271_ALTERNATIVE_AUDIT_EVIDENCE_REF_INVALID');
@@ -272,7 +277,7 @@ final class AL123LatentFactorResearchIntakeCompiler
                 'alternative_class' => $item['alternative_class'],
                 'status' => $status,
                 'evidence_refs' => array_values(array_unique($refs)),
-                'review_ref' => is_string($item['review_ref'] ?? null) ? $item['review_ref'] : null,
+                'review_ref' => is_string($reviewRef) ? $reviewRef : null,
             ];
         }
         foreach (self::AUDIT_FIELDS as $field) {
