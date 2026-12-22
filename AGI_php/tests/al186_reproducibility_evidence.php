@@ -115,7 +115,7 @@ $recordBase = [
         'ended_at' => '2026-12-22T10:01:01Z',
     ]],
     'outputs' => [[
-        'artifact_id' => 'ART-OUTPUT-001',
+        'artifact_id' => 'ART-OUTPUT-ORIGINAL-001',
         'sha256' => $hash($outputBytes),
         'byte_length' => strlen($outputBytes),
         'role' => 'RESULT_DATA',
@@ -214,8 +214,8 @@ $plan = [
         'comparator_sha256' => $acceptanceProfile['sha256'],
         'uncertainty_model' => 'NONE',
         'measurement_binding' => [
-            'original' => ['artifact_id' => 'ART-OUTPUT-001', 'json_pointer' => '/measurements/maximum_absolute_output_error'],
-            'replay' => ['artifact_id' => 'ART-OUTPUT-001', 'json_pointer' => '/measurements/maximum_absolute_output_error'],
+            'original' => ['artifact_id' => 'ART-OUTPUT-ORIGINAL-001', 'json_pointer' => '/measurements/maximum_absolute_output_error'],
+            'replay' => ['artifact_id' => 'ART-OUTPUT-REPLAY-001', 'json_pointer' => '/measurements/maximum_absolute_output_error'],
         ],
     ]],
     'nondeterminism' => [[
@@ -257,6 +257,7 @@ $replayRecord['run_id'] = 'RUN-REPLAY-001';
 $replayRecord['run_role'] = 'REPLAY';
 $replayRecord['attempt_number'] = 2;
 $replayRecord['parent_run_id'] = 'RUN-ORIGINAL-001';
+$replayRecord['outputs'][0]['artifact_id'] = 'ART-OUTPUT-REPLAY-001';
 $replayRecord['environment_id'] = 'ENV-EVIDENCE-REPLAY';
 $replayRecord['environment_manifest_sha256'] = $manifestDigest($replayManifest);
 $replayRecord['started_at'] = '2026-12-22T10:04:00Z';
@@ -279,7 +280,8 @@ $bundle = [
     'al182_head_hash' => $event6['event_hash'],
     'artifact_bytes' => [
         'ART-INPUT-001' => $inputBytes,
-        'ART-OUTPUT-001' => $outputBytes,
+        'ART-OUTPUT-ORIGINAL-001' => $outputBytes,
+        'ART-OUTPUT-REPLAY-001' => $outputBytes,
         'ART-LOG-001' => $logBytes,
     ],
 ];
@@ -348,7 +350,7 @@ al186EvidenceCheck($report['claims']['reproduction_established'] === true, 'boun
 al186EvidenceCheck($report['claims']['event_exporter_authenticated'] === false, 'valid chain does not authenticate its exporter');
 
 $badBytes = $bundle;
-$badBytes['artifact_bytes']['ART-OUTPUT-001'] = 'tampered output';
+$badBytes['artifact_bytes']['ART-OUTPUT-REPLAY-001'] = 'tampered output';
 $badBytesReport = $verifier->verify($badBytes);
 al186EvidenceCheck($badBytesReport['checks']['artifact_bytes_verified'] === false, 'tampered output bytes are detected');
 al186EvidenceCheck(
