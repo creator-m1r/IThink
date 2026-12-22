@@ -154,4 +154,10 @@ al272Rejects(static fn () => $compiler->compile($intake, [al272Proposal(['falsif
     'implication_id' => 'F-1', 'description' => 'x2', 'observation_that_would_count_against_candidate' => 'y2',
 ]]])], $evidence), 'duplicate implication ID rejected', 'AL272_DUPLICATE_IMPLICATION_ID');
 
-echo "AL-272 latent common-cause candidate registry harness: 46 assertions authored; NOT RUN.\\n";
+al272Rejects(static fn () => $compiler->compile($intake, [al272Proposal(['mechanism_statement' => ''])], $evidence), 'empty mechanism statement rejected', 'AL272_REQUIRED_PROPOSAL_FIELD_MISSING');
+al272Rejects(static fn () => $compiler->compile($intake, [al272Proposal(['hypothesized_influence_paths' => [
+    ['target_variable_id' => 'TEMP', 'path_statement' => 'x', 'domain_mechanism_ref' => 'EV-1'],
+    ['target_variable_id' => 'TEMP', 'path_statement' => 'y', 'domain_mechanism_ref' => 'EV-2'],
+]])], $evidence), 'duplicate target influence path rejected', 'AL272_DUPLICATE_INFLUENCE_PATH');
+
+echo "AL-272 latent common-cause candidate registry harness: 50 assertions authored; NOT RUN.\\n";
