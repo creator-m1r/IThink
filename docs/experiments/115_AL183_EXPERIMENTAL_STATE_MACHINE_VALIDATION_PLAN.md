@@ -57,37 +57,37 @@
 39. INVALIDATES_RUN запрещает RUN_COMPLETED, но допускает RUN_ABORTED.
 
 ## D. Analysis и result
-36. ANALYSIS_EXECUTED до завершения run — нарушение.
-37. ANALYSIS_EXECUTED для неизвестного run_id — нарушение.
-38. Анализ без analysis_id/version — нарушение.
-39. Анализ с пустым input_artifact_ids — нарушение.
-40. Анализ с неизвестным artifact ID — нарушение.
-41. Анализ с artifact ID из другого run — нарушение.
-42. RESULT_CLASSIFIED без анализа — нарушение.
-43. RESULT_CLASSIFIED со ссылкой на анализ другого run — нарушение.
-44. Неизвестная classification — нарушение.
-45. Пустое uncertainty — нарушение.
-46. Дублированная классификация одного run — нарушение.
+40. ANALYSIS_EXECUTED до завершения run — нарушение.
+41. ANALYSIS_EXECUTED для неизвестного run_id — нарушение.
+42. Анализ без analysis_id/version — нарушение.
+43. Анализ с пустым input_artifact_ids — нарушение.
+44. Анализ с неизвестным artifact ID — нарушение.
+45. Анализ с artifact ID из другого run — нарушение.
+46. RESULT_CLASSIFIED без анализа — нарушение.
+47. RESULT_CLASSIFIED со ссылкой на анализ другого run — нарушение.
+48. Неизвестная classification — нарушение.
+49. Пустое uncertainty — нарушение.
+50. Дублированная классификация одного run — нарушение.
 
 ## E. Review and dependency recheck
-47. HYPOTHESIS_REVIEW_REQUESTED без результата — нарушение.
-48. Review request с неизвестным result event — нарушение.
-49. Повторный review_request_id — нарушение.
-50. REVIEW_DECISION_RECORDED без открытого запроса — нарушение.
-51. Повторное решение по одному запросу — нарушение.
-52. DEPENDENCY_RECHECK_REQUESTED до решения — нарушение.
-53. Dependency recheck не меняет статусы зависимых знаний.
-54. Review decision не промотирует гипотезу автоматически.
+51. HYPOTHESIS_REVIEW_REQUESTED без результата — нарушение.
+52. Review request с неизвестным result event — нарушение.
+53. Повторный review_request_id — нарушение.
+54. REVIEW_DECISION_RECORDED без открытого запроса — нарушение.
+55. Повторное решение по одному запросу — нарушение.
+56. DEPENDENCY_RECHECK_REQUESTED до решения — нарушение.
+57. Dependency recheck не меняет статусы зависимых знаний.
+58. Review decision не промотирует гипотезу автоматически.
 
 ## F. Corrections, time and diagnostics
-55. CORRECTION_APPENDED к неизвестному событию — нарушение.
-56. CORRECTION_APPENDED к будущему событию — нарушение.
-57. Исправление не удаляет исходное событие и не переписывает replay.
-58. Несогласованность timestamps даёт warning, а не переставляет sequence.
-59. История с нарушением сохраняет диагностические записи независимых нарушений.
-60. Нарушившее событие не меняет проекцию состояния.
-61. Структурированный violation содержит code, sequence, event_id, event_type, message.
-62. В отчёте всегда authorization_granted=false, experiment_executed=false, hypothesis_promoted=false.
+59. CORRECTION_APPENDED к неизвестному событию — нарушение.
+60. CORRECTION_APPENDED к будущему событию — нарушение.
+61. Исправление не удаляет исходное событие и не переписывает replay.
+62. Несогласованность timestamps даёт warning, а не переставляет sequence.
+63. История с нарушением сохраняет диагностические записи независимых нарушений.
+64. Нарушившее событие не меняет проекцию состояния.
+65. Структурированный violation содержит code, sequence, event_id, event_type, message.
+66. В отчёте всегда authorization_granted=false, experiment_executed=false, hypothesis_promoted=false.
 
 ## Acceptance
 EXP-115 не переходит из NOT_STARTED, пока не выполнены PHP syntax checks, focused harness, интеграционные тесты AL-182→AL-183 и полный локальный php tests/run.php. Нужны также property-based generation и state-space exploration для проверки комбинаций переходов. Успешные примеры не доказывают формальную корректность всех возможных последовательностей.
