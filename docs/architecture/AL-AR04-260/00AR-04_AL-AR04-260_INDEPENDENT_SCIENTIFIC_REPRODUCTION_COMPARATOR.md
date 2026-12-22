@@ -243,7 +243,7 @@ Implemented in this change:
 - bounded verdict mapping;
 - explicit separation of determinate scientific mismatch from malformed evidence;
 - immutable report evidence embedding and canonical SHA-256 digest;
-- 21 authored preflight assertions.
+- 20 authored preflight assertions.
 
 Not yet verified:
 - positive end-to-end fixture passing AL-259 and AL-186 together;
