@@ -258,4 +258,30 @@ $badGroupingParent['input_manifest']['observation_set_sha256'] = hash('sha256', 
 $badGroupingParent = al271Seal($badGroupingParent, 'assessment_sha256');
 al271Rejects(static fn () => $compiler->compile($badGroupingParent, $badGrouping, $predictions, $audit, $protocol), 'missing grouping field rejected', 'AL271_GROUPING_FIELD_REQUIRED_TIME_WINDOW');
 
-echo "AL-271 latent-factor research intake harness: 46 assertions authored; NOT RUN.\n";
+$noGapRows = [
+    ['observation_id' => 'OBS-A', 'candidate_id' => 'C-1', 'status' => 'AT_LEAST_ONE_MODEL_COMPATIBLE'],
+    ['observation_id' => 'OBS-B', 'candidate_id' => 'C-1', 'status' => 'AT_LEAST_ONE_MODEL_COMPATIBLE'],
+    ['observation_id' => 'OBS-C', 'candidate_id' => 'C-1', 'status' => 'AT_LEAST_ONE_MODEL_COMPATIBLE'],
+];
+$noGapParent = $parent;
+$noGapParent['observation_results'] = $noGapRows;
+$noGapParent = al271Seal($noGapParent, 'assessment_sha256');
+al271Check($compiler->compile($noGapParent, $cleanObservations, $predictions, $audit, $protocol)['intake_case_count'] === 0, 'no gap observations create no latent intake cases');
+
+$assocObservations = ['first' => $cleanObservations[0]];
+al271Rejects(static fn () => $compiler->compile($parent, $assocObservations, $predictions, $audit, $protocol), 'associative observation collection rejected', 'AL271_ORIGINAL_INPUTS_MUST_BE_LISTS');
+$badOriginalObservation = $cleanObservations;
+unset($badOriginalObservation[0]['observation_id']);
+al271Rejects(static fn () => $compiler->compile($parent, $badOriginalObservation, $predictions, $audit, $protocol), 'original observation without ID rejected', 'AL271_ORIGINAL_OBSERVATION_ID_INVALID');
+$duplicatePredictions = [$predictions[0], $predictions[0]];
+$dupPredictionParent = $parent;
+$dupPredictionParent['input_manifest']['model_prediction_set_sha256'] = hash('sha256', al271Canonical($duplicatePredictions));
+$dupPredictionParent['input_manifest']['model_prediction_count'] = 2;
+$dupPredictionParent = al271Seal($dupPredictionParent, 'assessment_sha256');
+al271Rejects(static fn () => $compiler->compile($dupPredictionParent, $cleanObservations, $duplicatePredictions, $audit, $protocol), 'duplicate original prediction IDs rejected', 'AL271_DUPLICATE_ORIGINAL_PREDICTION_ID');
+$invalidParentStatus = $parent;
+$invalidParentStatus['observation_results'][0]['status'] = 'LATENT_FACTOR_PROVEN';
+$invalidParentStatus = al271Seal($invalidParentStatus, 'assessment_sha256');
+al271Rejects(static fn () => $compiler->compile($invalidParentStatus, $cleanObservations, $predictions, $audit, $protocol), 'unknown AL-270 parent status rejected', 'AL271_PARENT_OBSERVATION_STATUS_INVALID');
+
+echo "AL-271 latent-factor research intake harness: 51 assertions authored; NOT RUN.\n";
