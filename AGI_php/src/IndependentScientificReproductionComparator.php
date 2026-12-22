@@ -122,6 +122,15 @@ final class IndependentScientificReproductionComparator
         if (!is_string($terminalHash) || count($terminalMatches) !== 1) {
             return $this->result('INVALID_EVIDENCE', 'AL260_TERMINAL_EVENT_NOT_UNIQUELY_BOUND');
         }
+        $replayRefs = is_array($replay['event_refs'] ?? null) ? $replay['event_refs'] : [];
+        $terminalReferencedByReplayRecord = count(array_filter(
+            $replayRefs,
+            static fn($ref): bool => is_array($ref)
+                && ($ref['event_hash'] ?? null) === $terminalHash
+        )) === 1;
+        if (!$terminalReferencedByReplayRecord) {
+            return $this->result('INVALID_EVIDENCE', 'AL260_TERMINAL_EVENT_NOT_BOUND_TO_REPLAY_RECORD');
+        }
         $terminal = $terminalMatches[0];
         $terminalPayload = $this->toArray($terminal['payload'] ?? null) ?? [];
         $terminalRun = $this->toArray($terminalPayload['al258_run'] ?? null) ?? [];
@@ -165,6 +174,48 @@ final class IndependentScientificReproductionComparator
 
     private function classify(array $evidence): string
     {
+        // AL-186 currently places a determinate required-match MISMATCH in its
+        // issues list. Preserve that as a scientific failure, not malformed
+        // evidence, only when every other structural check is positive.
+        $comparison = is_array($evidence['required_match_comparisons'] ?? null)
+            ? $evidence['required_match_comparisons'] : [];
+        $reports = is_array($comparison['reports'] ?? null) ? $comparison['reports'] : [];
+        $issues = is_array($evidence['issues'] ?? null) ? $evidence['issues'] : [];
+        $onlyDeterminateMatchFailures = $issues !== [];
+        foreach ($issues as $issue) {
+            $onlyDeterminateMatchFailures = $onlyDeterminateMatchFailures
+                && is_array($issue)
+                && ($issue['code'] ?? null) === 'REQUIRED_MATCH_NOT_SATISFIED';
+        }
+        $allComparisonResultsDeterminate = $reports !== [];
+        $matched = 0;
+        $mismatched = 0;
+        foreach ($reports as $item) {
+            $status = is_array($item) ? ($item['status'] ?? null) : null;
+            $allComparisonResultsDeterminate = $allComparisonResultsDeterminate
+                && in_array($status, ['MATCH', 'MISMATCH'], true)
+                && (is_array($item['issues'] ?? null) ? $item['issues'] : []) === [];
+            $matched += $status === 'MATCH' ? 1 : 0;
+            $mismatched += $status === 'MISMATCH' ? 1 : 0;
+        }
+        $structuralChecks = [
+            'original_record_valid', 'replay_record_valid',
+            'original_manifest_valid', 'replay_manifest_valid',
+            'workflow_valid', 'workflow_definition_digest_valid',
+            'replay_plan_valid', 'record_links_valid', 'manifest_digests_valid',
+            'artifact_bytes_verified', 'al182_history_valid',
+            'plan_event_references_valid', 'record_event_references_valid',
+            'original_record_head_matches_event_refs', 'replay_record_head_matches_event_refs',
+            'plan_preregistered_before_replay', 'plan_created_after_original',
+        ];
+        $allOtherStructureValid = true;
+        foreach ($structuralChecks as $check) {
+            $allOtherStructureValid = $allOtherStructureValid
+                && (($evidence['checks'][$check] ?? false) === true);
+        }
+        if ($onlyDeterminateMatchFailures && $allComparisonResultsDeterminate && $allOtherStructureValid) {
+            return $matched > 0 ? 'PARTIAL' : 'NOT_REPRODUCED';
+        }
         if (($evidence['status'] ?? null) === 'REPRODUCIBILITY_EVIDENCE_INVALID') {
             return 'INVALID_EVIDENCE';
         }
