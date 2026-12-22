@@ -15,7 +15,7 @@ final class BlockingRandomizationConstrainedRunAllocationEngine
     {
         $issues = [];
         try { $this->encode([$design, $blocks, $options]); }
-        catch (\\Throwable) { $issues[] = $this->issue('INPUT_NOT_JSON_SERIALIZABLE', 'input'); }
+        catch (\Throwable) { $issues[] = $this->issue('INPUT_NOT_JSON_SERIALIZABLE', 'input'); }
         $runs = $design['runs'] ?? null;
         $columns = $design['matrix_columns'] ?? null;
         if (!is_array($runs) || !array_is_list($runs) || $runs === []) $issues[] = $this->issue('DESIGN_RUNS_REQUIRED', 'design.runs');
