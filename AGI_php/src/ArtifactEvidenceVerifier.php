@@ -56,7 +56,7 @@ final class ArtifactEvidenceVerifier
         foreach ($events as $eventIndex => $event) {
             $eventData = $this->toArray($event);
             if ($eventData === null) {
-                $violations[] = $this->issue('EVENT_SHAPE_INVALID', $eventIndex, null, 'Event must be an object or associative array.');
+                $violations[] = $this->issue('EVENT_SHAPE_INVALID', $eventIndex + 1, null, 'Event must be an object or associative array.');
                 continue;
             }
             $eventId = $eventData['event_id'] ?? null;
@@ -251,7 +251,7 @@ final class ArtifactEvidenceVerifier
                     $incompleteNodes[$id] = true;
                     $warnings[] = [
                         'code' => 'RAW_CAPTURE_CONTEXT_INCOMPLETE',
-                        'sequence' => $record['event_index'],
+                        'sequence' => $record['event_sequence'],
                         'event_id' => $record['event_id'],
                         'message' => 'Raw acquisition should identify versioned equipment, calibration and acquisition software, plus capture method and operator.',
                         'related_artifact_ids' => [$id],
