@@ -77,17 +77,25 @@ final class DagCrashRecoveryReconciliationEngine
                 .'operation_fingerprint,status,failure_code,created_at,completed_at FROM '.self::OPERATIONS
                 .' WHERE model_id=:model ORDER BY created_at,operation_id LIMIT '.$limit);
             $stmt->execute(['model'=>$modelId]);
-            $reports=[];$issues=[];
+            $reports=[];$issues=[];$branches=[];
             foreach($stmt->fetchAll(PDO::FETCH_ASSOC) as $operation){
                 $report=$this->reconcileEvidence($operation,$graphReport);
-                $reports[]=$report;
+                $reports[]=$report;$branches[(string)$operation['branch_name']]=true;
                 foreach($report['findings']??[] as $finding)
                     $issues[]=['operation_id'=>$operation['operation_id']]+$finding;
             }
+            $branchAudits=[];
+            foreach(array_keys($branches) as $branchName){
+                $audit=$this->repository->verifyBranchHistory($modelId,$branchName);
+                $branchAudits[$branchName]=$audit;
+                foreach($audit['issues']??[] as $finding)$issues[]=['branch_name'=>$branchName]+$finding;
+            }
+            if(($graphReport['status']??null)!=='VERIFIED')$issues[]=$this->finding('MODEL_GRAPH_INVALID',[
+                'graph_status'=>$graphReport['status']??'UNKNOWN']);
             return ['status'=>$issues===[]?'HISTORY_VERIFIED':'HISTORY_INCONSISTENT',
                 'model_id'=>$modelId,'operation_count'=>count($reports),
-                'issue_count'=>count($issues),'operations'=>$reports,'issues'=>$issues,
-                'writes_performed'=>false];
+                'issue_count'=>count($issues),'operations'=>$reports,'branch_audits'=>$branchAudits,
+                'issues'=>$issues,'writes_performed'=>false];
         });
     }
 
@@ -250,8 +258,8 @@ final class DagCrashRecoveryReconciliationEngine
             elseif(!$this->allNodesDescendFromRoot($nodes,$rootId))
                 $rootIssues[]=$this->finding('NODE_OUTSIDE_CANONICAL_ROOT_LINEAGE',['root_node_id'=>$rootId]);
             $status=($validation['status']??null)==='VERIFIED'&&$rootIssues===[]?'VERIFIED':'MODEL_GRAPH_INVALID';
-            return $validation+['status'=>$status,'root_registry'=>['root_node_id'=>$rootId],
-                'root_findings'=>$rootIssues,'graph'=>$graph];
+            return array_merge($validation,['status'=>$status,'root_registry'=>['root_node_id'=>$rootId],
+                'root_findings'=>$rootIssues,'graph'=>$graph]);
         }catch(Throwable $e){
             return ['status'=>'GRAPH_LOAD_FAILED','findings'=>[
                 $this->finding('PERSISTED_GRAPH_CANNOT_BE_RECONSTRUCTED',['error_code'=>$this->safeCode($e)])]];
@@ -260,8 +268,18 @@ final class DagCrashRecoveryReconciliationEngine
 
     private function allNodesDescendFromRoot(array $nodes,string $rootId): bool
     {
-        foreach(array_keys($nodes) as $nodeId)if(!$this->isAncestorInGraph($rootId,(string)$nodeId,['graph'=>['nodes'=>array_values($nodes)]]))return false;
-        return true;
+        if(!isset($nodes[$rootId]))return false;
+        $children=[];
+        foreach($nodes as $nodeId=>$node)foreach($node['parents']??[] as $parent)
+            if(is_string($parent))$children[$parent][]=(string)$nodeId;
+        $visited=[$rootId=>true];$queue=[$rootId];
+        while($queue!==[]){
+            $parent=array_shift($queue);
+            foreach($children[$parent]??[] as $child)if(!isset($visited[$child])){
+                $visited[$child]=true;$queue[]=$child;
+            }
+        }
+        return count($visited)===count($nodes);
     }
 
     private function isAncestorInGraph(string $ancestor,string $descendant,?array $graphReport): bool
