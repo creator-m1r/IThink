@@ -68,6 +68,11 @@ final class TransactionalKnowledgeSnapshotRepository
         $indexJson = $this->encode($dependencyIndex);
         $modelJson = $this->encode($model);
         $events = is_array($snapshot['events'] ?? null) ? $snapshot['events'] : [];
+        foreach ($events as $event) {
+            if (!is_array($event)) {
+                return $this->failure('SNAPSHOT_INVALID', ['code'=>'SNAPSHOT_EVENT_INVALID']);
+            }
+        }
         $eventJson = array_map(fn(array $event): string => $this->encode($event), $events);
         $operationFingerprint = hash('sha256', $modelId."\0".$revision."\0".$parentRevision."\0"
             .$dependencyIndex['model_fingerprint']."\0".$dependencyIndex['index_fingerprint']."\0"
@@ -99,7 +104,8 @@ final class TransactionalKnowledgeSnapshotRepository
             $this->pdo->beginTransaction();
             $this->ensureHeadRow($modelId);
             $head = $this->lockHead($modelId);
-            $currentRevision = $head === null ? null : (int)$head['current_revision'];
+            $currentRevision = ($head === null || $head['current_revision'] === null)
+                ? null : (int)$head['current_revision'];
 
             if ($parentRevision !== $currentRevision) {
                 throw new \RuntimeException('PARENT_REVISION_MISMATCH');
