@@ -99,8 +99,8 @@ final class MeasurementProvenanceValidator
             $warnings
         );
 
-        $this->validateMethod($measurement['method'] ?? null, $issues, $warnings);
-        $this->validateAcquisition($measurement['acquisition'] ?? null, $issues, $warnings);
+        if (is_array($measurement['instrument'] ?? null) && is_array($measurement['calibration'] ?? null)\n            && ($measurement['instrument']['instrument_id'] ?? null) !== ($measurement['calibration']['instrument_id'] ?? null)) {\n            $issues[] = $this->issue('CALIBRATION_INSTRUMENT_MISMATCH', 'calibration.instrument_id');\n        }\n\n        $this->validateMethod($measurement['method'] ?? null, $artifactBytes, $issues, $warnings);
+        $this->validateAcquisition($measurement['acquisition'] ?? null, $measurement['measured_at'] ?? null, $issues, $warnings);
         $this->validateRawData($measurement['raw_data'] ?? null, $artifactBytes, $issues, $warnings);
         $this->validateUncertaintyBudget($measurement['uncertainty_budget'] ?? null, $issues, $warnings);
         $this->validateEnvironment($measurement['environment'] ?? null, $issues, $warnings);
@@ -219,7 +219,7 @@ final class MeasurementProvenanceValidator
         return $status;
     }
 
-    private function validateMethod(mixed $method, array &$issues, array &$warnings): void
+    private function validateMethod(mixed $method, array $artifactBytes, array &$issues, array &$warnings): void
     {
         if (!is_array($method)) {
             $issues[] = $this->issue('METHOD_RECORD_INVALID', 'method');
@@ -240,7 +240,7 @@ final class MeasurementProvenanceValidator
         $this->validateEvidenceState($method, 'method', $issues, $warnings);
     }
 
-    private function validateAcquisition(mixed $acquisition, array &$issues, array &$warnings): void
+    private function validateAcquisition(mixed $acquisition, mixed $measuredAt, array &$issues, array &$warnings): void
     {
         if (!is_array($acquisition)) {
             $issues[] = $this->issue('ACQUISITION_RECORD_INVALID', 'acquisition');
@@ -253,7 +253,7 @@ final class MeasurementProvenanceValidator
         }
         $start = $this->timestamp($acquisition['started_at'] ?? null);
         $end = $this->timestamp($acquisition['ended_at'] ?? null);
-        $measured = $this->timestamp($acquisition['measured_at'] ?? null);
+        $measured = $this->timestamp($measuredAt);
         if ($start === null || $end === null || $end < $start) {
             $issues[] = $this->issue('ACQUISITION_TIME_INTERVAL_INVALID', 'acquisition');
         }
