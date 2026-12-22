@@ -69,7 +69,8 @@ This checks persisted actor identifiers and role labels; it does not authenticat
 Read events ordered by event_id and validate:
 - exactly one PROPOSED event, first in the stream;
 - every ATTESTED event has a one-to-one matching attestation row;
-- a matching EVALUATED_READY event exists for the decision fingerprint;
+- a matching EVALUATED_READY event exists for the decision fingerprint, with same_evidence, same_classification and resolution_allowed all true;
+- the READY payload records exactly the three roles, zero REJECTs, distinct actors and no duplicate SUPPORT role;
 - the latest evaluation before application is EVALUATED_READY for that fingerprint;
 - exactly one APPLIED event exists;
 - APPLIED is the final event;
