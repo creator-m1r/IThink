@@ -120,6 +120,7 @@ al185Check(in_array('PAYLOAD_DIGEST_MISMATCH:data/artifacts/artifact-000001.bin'
 
 $incompleteEvidence = $artifactEvidence;
 $incompleteEvidence['status'] = 'AL184_INCOMPLETE';
+$incompleteEvidence['byte_integrity_status'] = 'INCOMPLETE';
 $incompleteEvidence['lineage']['status'] = 'INCOMPLETE';
 $incompleteEvidence['artifact_reports']['ART-185-RAW-01']['status'] = 'FILE_NOT_FOUND';
 $incompleteEvidence['artifact_reports']['ART-185-RAW-01']['actual_sha256'] = null;
@@ -175,6 +176,7 @@ $emptyLifecycle['source_head_hash'] = $emptyHeadHash;
 $emptyEvidence['source_head_hash'] = $emptyHeadHash;
 $emptyEvidence['source_event_count'] = 1;
 $emptyEvidence['status'] = 'AL184_INCOMPLETE';
+$emptyEvidence['byte_integrity_status'] = 'NOT_ASSESSED';
 $emptyEvidence['lineage']['status'] = 'NOT_ASSESSED';
 $noArtifactPackage = $packager->build($emptyEvents, $emptyLedgerIntegrity, $emptyLifecycle, $emptyEvidence, $packages, 'EXP-185-06');
 al185Check($noArtifactPackage['status'] === 'AL185_INCOMPLETE_PACKAGE_CREATED', 'absence of artifacts is represented as incomplete rather than complete');
