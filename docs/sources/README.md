@@ -19,6 +19,7 @@
 | [02_OPEN_QUESTIONS_AND_HYPOTHESES.md](02_OPEN_QUESTIONS_AND_HYPOTHESES.md) | Открытые вопросы и явно помеченные гипотезы |
 | [05_CONTEXTUAL_EPISODIC_MEMORY_AND_RECONSTRUCTION.md](05_CONTEXTUAL_EPISODIC_MEMORY_AND_RECONSTRUCTION.md) | Исследования контекстной и эпизодической памяти; научные основания AL-177 |
 | [06_MEMORY_CONSOLIDATION_REPLAY_AND_CATEGORY_LEARNING.md](06_MEMORY_CONSOLIDATION_REPLAY_AND_CATEGORY_LEARNING.md) | Replay, системная консолидация, гибкость памяти и образование категорий; AL-178 |
+| [07_CONCEPT_CATEGORIZATION_COMPOSITION_AND_RELATIONAL_LEARNING.md](07_CONCEPT_CATEGORIZATION_COMPOSITION_AND_RELATIONAL_LEARNING.md) | Категоризация, композиционное образование понятий, реляционное обучение и перенос; AL-179 |
 | `03_SOURCE_CARDS/` | (будет создаваться) индивидуальные карточки источников и их связи с алгоритмами. Каталог ещё не создан, поэтому ссылка на него не оформляется как переход |
 
 ## Преобразование исторического опыта
