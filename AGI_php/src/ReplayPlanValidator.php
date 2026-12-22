@@ -112,7 +112,12 @@ final class ReplayPlanValidator
         }
         $copy = $plan;
         unset($copy['plan_sha256']);
-        $actual = hash('sha256', self::canonicalJson($copy));
+        try {
+            $actual = hash('sha256', self::canonicalJson($copy));
+        } catch (\\Throwable) {
+            $issues[] = $this->issue('PLAN_CANONICALIZATION_FAILED', 'plan_sha256');
+            return false;
+        }
         if (!hash_equals($claimed, $actual)) {
             $issues[] = $this->issue('PLAN_DIGEST_MISMATCH', 'plan_sha256');
             return false;
