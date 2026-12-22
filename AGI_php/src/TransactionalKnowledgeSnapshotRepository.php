@@ -283,8 +283,8 @@ final class TransactionalKnowledgeSnapshotRepository
     ): void {
         $stmt = $this->pdo->prepare(
             'INSERT INTO '.self::OPERATIONS
-            .' (operation_id, model_id, revision, operation_fingerprint, model_fingerprint, index_fingerprint, status)'
-            .' VALUES (:id,:model,:revision,:fingerprint,:model_fp,:index_fp,:status)'
+            .' (operation_id, model_id, revision, expected_parent_revision, operation_fingerprint, model_fingerprint, index_fingerprint, status)'
+            .' VALUES (:id,:model,:revision,:parent,:fingerprint,:model_fp,:index_fp,:status)'
         );
         $stmt->execute([
             'id'=>$operationId,'model'=>$modelId,'revision'=>$revision,'parent'=>$parentRevision,'fingerprint'=>$fingerprint,
