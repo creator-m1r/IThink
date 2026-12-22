@@ -195,7 +195,7 @@ final class ResearchObjectPackager
                     'event_history' => 'INCLUDED_AND_HASH_CHAIN_VERIFIED',
                     'lifecycle_projection' => 'INCLUDED_AND_HEAD_PINNED',
                     'artifact_evidence_report' => 'INCLUDED_AND_HEAD_PINNED',
-                    'registered_artifact_refs' => $allArtifactsIncluded ? 'ALL_VERIFIED_REFS_INCLUDED' : 'SOME_REFS_OMITTED',
+                    'registered_artifact_refs' => $artifactRefs['items'] === [] ? 'NO_ARTIFACT_REFS_REGISTERED' : ($allArtifactsIncluded ? 'ALL_VERIFIED_REFS_INCLUDED' : 'SOME_REFS_OMITTED'),
                     'protocol_and_hypothesis_documents' => 'REFERENCE_ONLY_UNLESS_REGISTERED_AS_ARTIFACTS',
                     'software_workflow_and_environment_dependencies' => 'REFERENCE_ONLY_UNLESS_REGISTERED_AS_ARTIFACTS',
                     'calibration_and_equipment_records' => 'REFERENCE_ONLY_UNLESS_REGISTERED_AS_ARTIFACTS',
@@ -502,6 +502,16 @@ final class ResearchObjectPackager
                     || ($package['source_checks']['al184'] ?? null) !== ($artifactEvidence['status'] ?? null)
                     || ($package['source_checks']['al184_lineage'] ?? null) !== ($artifactEvidence['lineage']['status'] ?? null)) {
                     $errors[] = 'PACKAGE_SOURCE_CHECK_SUMMARY_MISMATCH';
+                }
+                $coverage = $package['coverage'] ?? [];
+                $expectedArtifactCoverage = count($eventList ?? []) > 0
+                    ? null
+                    : 'NO_ARTIFACT_REFS_REGISTERED';
+                if (!is_array($coverage)
+                    || !in_array($coverage['protocol_and_hypothesis_documents'] ?? null, ['REFERENCE_ONLY_UNLESS_REGISTERED_AS_ARTIFACTS'], true)
+                    || !in_array($coverage['software_workflow_and_environment_dependencies'] ?? null, ['REFERENCE_ONLY_UNLESS_REGISTERED_AS_ARTIFACTS'], true)
+                    || !in_array($coverage['calibration_and_equipment_records'] ?? null, ['REFERENCE_ONLY_UNLESS_REGISTERED_AS_ARTIFACTS'], true)) {
+                    $errors[] = 'PACKAGE_COVERAGE_SCOPE_INVALID';
                 }
                 if (($artifactEvidence['violations'] ?? []) !== []) {
                     $errors[] = 'PACKAGE_AL184_STRUCTURAL_VIOLATIONS_PRESENT';
