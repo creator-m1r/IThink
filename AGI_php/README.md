@@ -1023,7 +1023,7 @@ The current schema's memory_relations endpoints are foreign-key constrained to M
 
 The required repository operation must atomically write the DID revision, manifest revision, local Memory Core input projections, DID-to-manifest relation and audit events, with optimistic concurrency on both records and exact post-commit read-back. Historical manifests remain immutable; later owner availability or revocation checks require separate assessment records.
 
-EXP-198 contains 120 scenarios. AL-272-74 implementation has NOT_STARTED; tests, lint and CI remain NOT_RUN / NOT_INVOKED.
+EXP-198 contains 120 scenarios. AL-272-74 implementation is described in the section below; 67 assertions are authored but NOT_RUN. PHP lint/tests remain NOT_RUN and CI is NOT_INVOKED.
 
 
 ## AL-AR04-272-74 — Cross-owner DID Persistence and Provenance Manifest
@@ -1037,3 +1037,14 @@ Implementation:
 - The service requires every Memory Core binding to have exactly one local input projection and forbids external refs in that projection list.
 
 Focused test source: tests/al272_74_cross_owner_did_persistence.php (67 authored assertions; NOT RUN). EXP-198: 120 scenarios, NOT_STARTED. PHP lint and tests are NOT RUN; GitHub Actions/CI are NOT_INVOKED.
+
+
+## AL-AR04-272-75 — Source Provenance Revalidation and Change Assessment
+
+Analysis/ProvenanceRevalidationService.php resolves the exact manifest revision through the existing OwnerAdapterRegistry, verifies the AL-272-73 receipt digest and exact manifest bindings, resolves each exact source ObjectRef, recomputes SHA-256 from the returned canonical content, and compares it with the historical pinned hash. It never substitutes a latest revision.
+
+Per-source outcomes distinguish current, superseded, unknown current head, missing pinned revision, revoked, access-revoked, content mismatch, owner integrity failure, owner unavailable and adapter contract violation. Unknown metadata is not interpreted as approval or currentness. The Memory Core adapter exposes current_revision_id and lifecycle_status as explicit optional metadata.
+
+Each assessment is persisted as a new candidate source_provenance_assessment record using the existing Memory Core storeRecord() transaction. Assessment content pins exact manifest/dossier/batch/receipt hashes and contains no source payload. Duplicate identical assessment creation is read-back verified; reusing an assessment ID for different content is rejected. Historical DID and manifest records are never revised by revalidation.
+
+Focused test source: tests/al272_75_source_provenance_revalidation.php (40 authored assertions; NOT RUN). EXP-199: 145 scenarios, NOT_STARTED. PHP lint/tests NOT_RUN; GitHub Actions/CI NOT_INVOKED.
