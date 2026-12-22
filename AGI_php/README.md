@@ -116,7 +116,7 @@ php tests/al181_experiment_protocol_auditor.php
 php tests/al182_experiment_event_ledger.php
 
 # Focused AL-252 deterministic transfer-evaluation replay checks
-php tests/al252_transfer_evaluation_replay.php
+php tests/al252_transfer_evaluation_replay.php\n\n# AL-252 independent reproducibility and lifecycle audit: see EXP-129\n# php tests/run.php includes the AL-252 focused harness; runtime execution not yet recorded.
 
 # Focused AL-183 experimental lifecycle state projector checks
 php tests/al183_experimental_state_projector.php
