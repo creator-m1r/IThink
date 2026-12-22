@@ -504,6 +504,7 @@ AL-186: спецификация L1 и начальный PHP-срез (Environm
 - [EXP-193 — проверка валидатора Derived Insight Dossier](docs/experiments/193_AL272_69_DERIVED_INSIGHT_DOSSIER_VALIDATOR_VALIDATION_PLAN.md) — 75 сценариев в девяти группах; NOT_STARTED.
 - **AL-AR04-272-70 — Derived Insight Dossier Assembly Service:** [спецификация](docs/architecture/00AR-04_AL-AR04-272-70_DERIVED_INSIGHT_DOSSIER_ASSEMBLY_SERVICE.md) — координация AL-272-69 и AL-272-68, точная привязка входных ObjectRef к единственным узлам, owner partition, детерминированные relation ID, preflight ревизий и запрет revision drift. Реализация и тестовый источник с 53 утверждениями добавлены; выполнение не подтверждено.
 - [EXP-194 — проверка сборщика Derived Insight Dossier](docs/experiments/194_AL272_70_DERIVED_INSIGHT_DOSSIER_ASSEMBLY_VALIDATION_PLAN.md) — 77 индивидуальных сценариев в восьми группах; NOT_STARTED.
+- **AL-AR04-272-71 — Owner Adapter Contracts:** [архитектура](docs/architecture/00AR-04_AL-AR04-272-71_OWNER_ADAPTER_CONTRACTS_AND_EXACT_OBJECT_RESOLUTION.md) — единый read-only контракт точного разрешения ObjectRef, реестр владельцев и адаптер Memory Core; [EXP-195](docs/experiments/195_AL272_71_OWNER_ADAPTER_CONTRACTS_VALIDATION_PLAN.md) — 90 сценариев. Код адаптеров и тестовый источник добавлены; исполнение NOT_RUN.
 
 
 ## Построение графа знаний и семантическая интеграция
