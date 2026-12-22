@@ -27,7 +27,7 @@ Validate the pure DID structural validator against deterministic positive, negat
 
 ## 3. Scenario groups and individual oracles
 
-Total: 72 scenarios in 9 groups.
+Total: 75 scenarios in 9 groups.
 
 ### EXP193-01 — Envelope and schema contract
 
@@ -97,6 +97,9 @@ Total: 72 scenarios in 9 groups.
 
 ### EXP193-07 — Assumptions, lifecycle and trust boundaries
 
+- **EXP193-073 — Pending owner review.** Fixture: Review status PENDING without review_ref. Oracle: Accepted as pending; no fabricated review reference.
+- **EXP193-074 — Received owner review without reference.** Fixture: Review status RECEIVED with review_ref absent. Oracle: Rejected with DID_OWNER_REVIEW_REFERENCE_MISSING.
+- **EXP193-075 — Untested alternative without evidence.** Fixture: Alternative status UNTESTED and evidence_refs empty. Oracle: Accepted as an explicit untested alternative; no evidence is invented.
 - **EXP193-049 — Declared assumption.** Fixture: Unique ID and ASSUMPTION type. Oracle: Accepted.
 - **EXP193-050 — Assumption relabeled observation.** Fixture: epistemic_type=OBSERVATION. Oracle: Rejected.
 - **EXP193-051 — Unknown assumption reference.** Fixture: Step refers to absent ID. Oracle: Rejected.
@@ -147,13 +150,13 @@ Total: 72 scenarios in 9 groups.
 - Focused harness: `AGI_php/tests/al272_69_derived_insight_dossier_validator.php`
 - Architecture: `docs/architecture/00AR-04_AL-AR04-272-69_DERIVED_INSIGHT_DOSSIER_VALIDATION.md`
 
-The focused harness currently contains 67 authored assertions and has NOT RUN. The 72 EXP-193 scenarios are planned, not executed. PHP lint and CI have NOT RUN.
+The focused harness currently contains 67 authored assertions and has NOT RUN. The 75 EXP-193 scenarios are planned, not executed. PHP lint and CI have NOT RUN.
 
 ## 6. Result ledger
 
 | Measure | Planned | Observed |
 |---|---:|---|
-| Scenario count | 72 | NOT_RUN |
+| Scenario count | 75 | NOT_RUN |
 | Positive/valid cases | Multiple | NOT_RUN |
 | Hard rejection cases | Multiple | NOT_RUN |
 | Incomplete-safe cases | Multiple | NOT_RUN |
