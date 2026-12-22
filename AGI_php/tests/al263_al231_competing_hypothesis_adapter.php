@@ -4,6 +4,8 @@ declare(strict_types=1);
 require_once __DIR__ . '/../src/autoload.php';
 
 use IThink\AgiPhp\Analysis\AL231CompetingHypothesisAssessmentAdapter;
+use IThink\AgiPhp\AlgorithmBackedScientificClaimAssessmentProvider;
+use IThink\AgiPhp\ScientificAssessmentAdapterRegistry;
 
 function al263Check(bool $condition, string $message): void
 {
