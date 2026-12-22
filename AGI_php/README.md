@@ -732,11 +732,13 @@ Implemented initial PHP slice:
 - `src/EnvironmentManifestBuilder.php` — bounded PHP/runtime and host capture using PHP APIs and readable system files; no shell execution or network probing. Unsupported facts remain UNKNOWN.
 - `src/EnvironmentManifestValidator.php` — v1.0.0 manifest envelope, observation provenance, timestamps, evidence references and secret-like environment-variable validation.
 - `src/WorkflowDefinitionValidator.php` — workflow envelope, digest syntax, runner identity, ordered steps, argv arrays, timeout/retry declarations, network policy and safety metadata. It never executes the workflow.
+- `src/ExecutionRecordValidator.php` — immutable run record, original/replay linkage, execution timing, termination semantics, step records, artifact references, AL-182 event pins and record self-digest. It does not authenticate execution or verify external artifact bytes.
 
 Focused harnesses:
 - `tests/al186_environment_manifest.php` — 18 assertions.
 - `tests/al186_workflow_definition.php` — 17 assertions.
-- Both are registered in `tests/run.php`; 35 assertions are authored but have not been executed.
+- `tests/al186_execution_record.php` — 29 assertions.
+- All three are registered in `tests/run.php`; 64 assertions are authored but have not been executed.
 
 The implementation is an unvalidated initial slice, not a complete AL-186 runtime. No independent replay or scientific reproducibility claim is made. Manual validation only; GitHub Actions/CI must not be used without explicit owner approval.
 
@@ -748,7 +750,7 @@ The first PHP components are now present:
 
 - `EnvironmentManifestBuilder` captures a bounded local PHP/runtime and host description without executing shell commands or probing network services. Unsupported facts (GPU inventory, firmware, container image identity, compiler identity and host quotas) remain explicitly UNKNOWN.
 - `EnvironmentManifestValidator` validates the v1.0.0 manifest envelope, observation provenance labels, timestamp syntax, evidence references and secret-like environment-variable exclusions.
-- `tests/al186_environment_manifest.php` contains 17 focused assertions covering generated manifests, UNKNOWN vs OBSERVED/DECLARED, provenance requirements and secret redaction.
+- `tests/al186_environment_manifest.php` contains 18 focused assertions covering generated manifests, UNKNOWN vs OBSERVED/DECLARED, provenance requirements and secret redaction.
 
 This is an initial implementation slice, not a complete AL-186 runtime. The harness has been added but has not been executed. No independent replay or scientific reproducibility claim is made. Manual validation only; GitHub Actions/CI must not be used without explicit owner approval.
 
