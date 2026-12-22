@@ -76,10 +76,21 @@ final class DagAwareKnowledgeHistoryEngine
             if(!is_string($name)||$name===''||!is_string($head)||!isset($byId[$head]))
                 $findings[]=$this->finding('STRUCTURE','BRANCH_HEAD_INVALID',['branch'=>$name,'head'=>$head]);
         }
-        $order=$this->topologicalIds($byId);
-        if($order===null)$findings[]=$this->finding('CYCLE','HISTORY_GRAPH_CYCLE_DETECTED',[]);
+        $parentsComplete=true;
+        foreach($byId as $node)foreach($node['parents'] as $parent)
+            if(!is_string($parent)||!isset($byId[$parent]))$parentsComplete=false;
+        $order=$parentsComplete?$this->topologicalIds($byId):null;
+        if($parentsComplete&&$order===null)$findings[]=$this->finding('CYCLE','HISTORY_GRAPH_CYCLE_DETECTED',[]);
         return $this->report($findings,['node_count'=>count($byId),'branch_count'=>count($branches),
-            'topological_order'=>$order??[],'acyclic'=>$order!==null]);
+            'topological_order'=>$order??[],'acyclic'=>$parentsComplete&&$order!==null]);
+    }
+
+    /** Add a deterministic node fingerprint to a node payload. */
+    public function sealNode(array $node): array
+    {
+        unset($node['node_fingerprint']);
+        $node=$this->sealNode($node);
+        return $node;
     }
 
     /** Return deterministic topological ordering; lexical node ID breaks ties. */
