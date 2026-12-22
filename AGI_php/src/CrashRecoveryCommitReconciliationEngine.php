@@ -325,23 +325,26 @@ final class CrashRecoveryCommitReconciliationEngine
             $indexFingerprintMatches = hash_equals(
                 (string)$operation['index_fingerprint'], (string)$row['index_fingerprint']
             ) && hash_equals((string)$row['index_fingerprint'], (string)($index['index_fingerprint'] ?? ''));
-            $operationFingerprint = $this->operationFingerprint(
-                (string)$operation['model_id'],
-                (int)$operation['revision'],
-                $operation['expected_parent_revision'] === null
-                    ? null : (int)$operation['expected_parent_revision'],
-                (string)$row['model_fingerprint'],
-                (string)$row['index_fingerprint'],
-                $snapshotHash
-            );
-            $operationFingerprintMatches = hash_equals(
-                (string)$operation['operation_fingerprint'], $operationFingerprint
-            );
+            $operationFingerprintMatches = null;
+            if ((int)($operation['expected_parent_known'] ?? 0) === 1) {
+                $operationFingerprint = $this->operationFingerprint(
+                    (string)$operation['model_id'],
+                    (int)$operation['revision'],
+                    $operation['expected_parent_revision'] === null
+                        ? null : (int)$operation['expected_parent_revision'],
+                    (string)$row['model_fingerprint'],
+                    (string)$row['index_fingerprint'],
+                    $snapshotHash
+                );
+                $operationFingerprintMatches = hash_equals(
+                    (string)$operation['operation_fingerprint'], $operationFingerprint
+                );
+            }
             $revisionMatches = (int)($snapshot['revision'] ?? 0) === (int)$operation['revision']
                 && (int)$row['revision'] === (int)$operation['revision'];
             $valid = $snapshotHashMatches && ($indexVerification['valid'] ?? false)
                 && $modelFingerprintMatches && $indexFingerprintMatches
-                && $operationFingerprintMatches && $revisionMatches;
+                && ($operationFingerprintMatches !== false) && $revisionMatches;
             return [
                 'valid'=>$valid,
                 'snapshot'=>$snapshot,
@@ -351,6 +354,7 @@ final class CrashRecoveryCommitReconciliationEngine
                 'model_fingerprint_matches'=>$modelFingerprintMatches,
                 'index_fingerprint_matches'=>$indexFingerprintMatches,
                 'operation_fingerprint_matches'=>$operationFingerprintMatches,
+                'operation_fingerprint_check_skipped_legacy'=>$operationFingerprintMatches === null,
                 'revision_matches'=>$revisionMatches,
                 'index_verification'=>$indexVerification,
             ];
