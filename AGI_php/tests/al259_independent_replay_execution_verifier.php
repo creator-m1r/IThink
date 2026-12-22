@@ -25,6 +25,15 @@ final class AL259NeverCheckpoint implements ReplayExternalCheckpointVerifier
         throw new LogicException('Preflight must reject before checkpoint verification');
     }
 }
+final class AL259NeverApproval implements ReplayApprovalEvidenceVerifier
+{
+    public int $calls = 0;
+    public function verifyApprovalEvidence(array $approvalRecord, array $decision, array $approvalEvent): array
+    {
+        $this->calls++;
+        throw new LogicException('Preflight must reject before approval verification');
+    }
+}
 final class AL259NeverTarget implements ReplayTargetEvidenceVerifier
 {
     public int $calls = 0;
@@ -54,10 +63,11 @@ final class AL259NeverArtifacts implements ReplayArtifactEvidenceVerifier
 }
 
 $checkpoint = new AL259NeverCheckpoint();
+$approval = new AL259NeverApproval();
 $target = new AL259NeverTarget();
 $isolation = new AL259NeverIsolation();
 $artifacts = new AL259NeverArtifacts();
-$verifier = new IndependentReplayExecutionVerifier($checkpoint, $target, $isolation, $artifacts);
+$verifier = new IndependentReplayExecutionVerifier($checkpoint, $approval, $target, $isolation, $artifacts);
 
 $base = [
     'experiment_id' => 'exp:test',
@@ -99,6 +109,6 @@ $badShape['events'] = ['not-an-event-object'];
 al259Check(($verifier->verify($badShape)['error'] ?? null) === 'AL259_EVENT_SHAPE_INVALID', 'event collection shape rejected');
 
 al259Check($checkpoint->calls === 0, 'checkpoint provider not called for invalid preflight');
-al259Check($target->calls === 0 && $isolation->calls === 0 && $artifacts->calls === 0, 'external evidence providers not called for invalid preflight');
+al259Check($approval->calls === 0 && $target->calls === 0 && $isolation->calls === 0 && $artifacts->calls === 0, 'external evidence providers not called for invalid preflight');
 
 echo "AL-259 preflight assertions passed: 17\n";
