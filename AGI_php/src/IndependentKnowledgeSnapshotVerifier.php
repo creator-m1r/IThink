@@ -122,6 +122,11 @@ final class IndependentKnowledgeSnapshotVerifier
         if(!hash_equals((string)$row['snapshot_fingerprint'],$rawHash))
             $findings[]=$this->finding('STORAGE','SNAPSHOT_RAW_FINGERPRINT_MISMATCH','ERROR',[
                 'stored'=>$row['snapshot_fingerprint'],'computed'=>$rawHash]);
+        if($snapshotId!==$modelId.':'.$revision)
+            $findings[]=$this->finding('STRUCTURAL','SNAPSHOT_IDENTIFIER_MISMATCH','ERROR',[
+                'expected'=>$modelId.':'.$revision,'actual'=>$snapshotId]);
+        if(array_key_exists('events',$snapshot)&&!is_array($snapshot['events']))
+            $findings[]=$this->finding('STRUCTURAL','SNAPSHOT_EVENT_COLLECTION_INVALID','ERROR',[]);
         if(($snapshot['status']??null)!=='RECONCILED'||(int)($snapshot['revision']??0)!==$revision
             ||!is_array($snapshot['statuses']??null)||!is_array($snapshot['active_fact_ids']??null))
             $findings[]=$this->finding('STRUCTURAL','KNOWLEDGE_SNAPSHOT_CONTRACT_INVALID','ERROR',[
@@ -302,6 +307,43 @@ final class IndependentKnowledgeSnapshotVerifier
             $findings[]=$this->finding('STRUCTURAL','SNAPSHOT_OPERATION_NOT_COMMITTED','ERROR',['status'=>$op['status']]);
         if($op['snapshot_id']!==null&&(string)$op['snapshot_id']!==(string)$row['snapshot_id'])
             $findings[]=$this->finding('STORAGE','OPERATION_SNAPSHOT_REFERENCE_MISMATCH','ERROR',[]);
+        $this->verifyRecoveryJournal($modelId,$revision,$op,$findings);
+    }
+
+    private function verifyRecoveryJournal(string $modelId,int $revision,array $operation,array &$findings): void
+    {
+        $q=$this->pdo->prepare('SELECT recovery_event_id,model_id,revision,from_status,to_status,assessment_json '
+            .'FROM ithink_knowledge_recovery_events WHERE operation_id=:operation_id ORDER BY recovery_event_id ASC');
+        $q->execute(['operation_id'=>$operation['operation_id']]);
+        $rows=$q->fetchAll(PDO::FETCH_ASSOC);
+        $previous=null;$last=null;
+        foreach($rows as $row){
+            if((string)$row['model_id']!==$modelId||(int)$row['revision']!==$revision){
+                $findings[]=$this->finding('STRUCTURAL','RECOVERY_EVENT_TARGET_MISMATCH','ERROR',[
+                    'event_id'=>(int)$row['recovery_event_id']]);
+            }
+            try{$assessment=$this->decode((string)$row['assessment_json']);}
+            catch(Throwable $e){
+                $findings[]=$this->finding('STORAGE','RECOVERY_EVENT_ASSESSMENT_INVALID','ERROR',[
+                    'event_id'=>(int)$row['recovery_event_id'],'error'=>$this->safeCode($e)]);
+                continue;
+            }
+            if($previous!==null&&(string)$row['from_status']!==$previous)
+                $findings[]=$this->finding('STRUCTURAL','RECOVERY_EVENT_STATUS_CHAIN_BROKEN','ERROR',[
+                    'event_id'=>(int)$row['recovery_event_id'],'expected_from'=>$previous,
+                    'actual_from'=>$row['from_status']]);
+            if(($assessment['to_status']??null)!==$row['to_status']
+                ||($assessment['model_id']??null)!==$modelId
+                ||(int)($assessment['revision']??0)!==$revision)
+                $findings[]=$this->finding('STORAGE','RECOVERY_EVENT_ASSESSMENT_FIELDS_DIVERGE','ERROR',[
+                    'event_id'=>(int)$row['recovery_event_id']]);
+            $previous=(string)$row['to_status'];$last=(string)$row['to_status'];
+        }
+        if($operation['status']==='RECOVERED_COMMITTED'&&$last!=='RECOVERED_COMMITTED')
+            $findings[]=$this->finding('STRUCTURAL','RECOVERED_COMMIT_AUDIT_EVENT_MISSING','ERROR',[]);
+        if($last!==null&&$last!==(string)$operation['status'])
+            $findings[]=$this->finding('STRUCTURAL','RECOVERY_JOURNAL_FINAL_STATE_DIVERGES','ERROR',[
+                'journal_final_status'=>$last,'operation_status'=>$operation['status']]);
     }
 
     private function lineage(string $modelId,int $targetRevision): array
