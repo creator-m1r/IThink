@@ -86,3 +86,7 @@
 EXP-114 может перейти из NOT_STARTED только после фактического запуска тестов и сохранения логов/окружения. Успешные тесты доказывают поведение реализации в покрытых сценариях, а не достоверность реального экспериментального оборудования, полноту артефактного хранилища или защиту от администратора БД.
 
 Необходимы отдельные будущие испытания: восстановление из резервной копии; внешний подписанный checkpoint; ротация ключей и проверка подписи; физическая проверка наличия raw artifact по locator и digest; проверка полного lineage для реальных преобразований; concurrent writer stress test на целевой СУБД.
+
+57. Optional source_artifact_ids list and derivation object are preserved in event hash and round trip.
+58. Duplicate parent IDs in source_artifact_ids are rejected before append.
+59. List-shaped derivation metadata is rejected; derivation must be an associative object.
