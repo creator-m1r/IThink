@@ -1,6 +1,6 @@
 # EXP-118 — план валидации AL-186: вычислительная среда и независимое воспроизведение
 
-**Версия:** 1.4.0  
+**Версия:** 1.5.0  
 **Статус:** NOT_STARTED. Сценарии описаны; запуск не заявляется.  
 **Связанный алгоритм:** AL-186.  
 **Источник:** Research 14.  
@@ -156,6 +156,34 @@
 156. Positive source status при false/missing critical check не может быть отображён как положительный report verdict.
 157. Positive source status без required_match_comparisons=ALL_MATCHED, artifact_verification=VERIFIED или acceptance_criteria.status=ALL_PASSED при непустом наборе критериев не принимается как REPRODUCED.
 158. Malformed nested verifier sections (checks, comparisons, acceptance criteria, artifact verification or claims) блокируют positive report verdict без uncaught exception.
+159. ReplayPlan schema 1.1.0 требует measurement_binding для каждого acceptance criterion.
+160. Measurement binding содержит отдельные original и replay references.
+161. Каждый measurement reference закрепляет artifact_id и абсолютный RFC 6901 JSON Pointer.
+162. Отсутствующий measurement_binding отклоняется ReplayPlanValidator.
+163. Невалидный или относительный JSON Pointer отклоняется до sealing/verification.
+164. Measurement artifact должен быть объявлен в outputs соответствующего ExecutionRecord.
+165. Извлечённые measurement bytes повторно сверяются с SHA-256 и byte_length записи.
+166. Повреждённые или отсутствующие bytes приводят к NOT_EVALUATED, а не к PASS.
+167. Некорректный JSON или неразрешимый JSON Pointer приводит к NOT_EVALUATED.
+168. Measurement object обязан содержать конечное числовое value и непустую unit.
+169. Несовпадающие единицы original/replay/criterion приводят к NOT_EVALUATED; автоматическая конверсия запрещена.
+170. Comparator ID, version, SHA-256 и uncertainty_model должны совпадать с preregistered criterion.
+171. Comparator profile digest пересчитывается независимо от ссылки в criterion.
+172. Для LTE/GTE/EQ/NEQ/IN_SET profile tolerance должен быть нулевым; для ABS_DIFF_LTE/REL_DIFF_LTE он совпадает с threshold.
+173. NONE uncertainty model запрещает передавать standard_uncertainty.
+174. Независимая модель требует конечные неотрицательные standard_uncertainty для обеих сторон и coverage_factor.
+175. Коррелированная модель требует correlation_coefficient в диапазоне [-1, 1].
+176. LTE оценивает верхнюю/нижнюю границу replay measurement interval относительно threshold.
+177. GTE оценивает нижнюю/верхнюю границу replay measurement interval относительно threshold.
+178. ABS_DIFF_LTE вычисляет разностную неопределённость с учётом заявленной корреляции.
+179. REL_DIFF_LTE возвращает INDETERMINATE, если интервал исходного знаменателя пересекает ноль.
+180. EQ и NEQ доступны только при uncertainty_model=NONE и конечном числовом threshold.
+181. IN_SET требует непустой список конечных числовых значений и uncertainty_model=NONE.
+182. Любой критерий с пересечением интервала неопределённости и границы остаётся INDETERMINATE.
+183. Агрегирование не маскирует INDETERMINATE отдельными FAIL: итог остаётся INDETERMINATE.
+184. HAS_FAILURES означает, что все критерии определённо вычислены, но минимум один критерий не прошёл.
+185. Positive reproduction verdict требует ALL_PASSED, корректные per-criterion PASS results и обе acceptance checks=true в verifier report.
+
 
 
 
@@ -234,4 +262,4 @@ EXP-118 не закрывается только unit harness. Требуетс�
 
 ## 5. Текущее состояние
 
-Все 158 сценариев — NOT_STARTED. Начальные PHP-компоненты и восемь focused harness (246 assertions) опубликованы, но не запускались. Результаты локального запуска, независимые исполнения и внешние attestations не заявляются. AL-186 остаётся L1 до фактической реализации и проверки.
+Все 185 сценариев — NOT_STARTED. Начальные PHP-компоненты и девять focused harness (288 assertions) опубликованы, но не запускались. Результаты локального запуска, независимые исполнения и внешние attestations не заявляются. AL-186 остаётся L1 до фактической реализации и проверки.
