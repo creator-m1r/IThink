@@ -729,3 +729,16 @@ Contract: [ALG-LOGIC-005](../docs/architecture/15_KNOWLEDGE_DEPENDENCY_AND_IMPAC
 AL-186 defines the evidence model for computational environment capture, immutable workflow definitions, original execution records, preregistered replay plans, independent replay attempts, independence assessment and uncertainty-aware result comparison. It explicitly separates environment declaration from observed capture, replay attempt from successful reproduction, and reproducibility from scientific validity. The specification is L1 only; no AL-186 PHP implementation or successful validation is claimed yet.
 
 Contract: `docs/human-thought-algorithms/186_COMPUTATIONAL_ENVIRONMENT_CAPTURE_AND_INDEPENDENT_REPRODUCTION.md`. Research: `docs/sources/14_COMPUTATIONAL_ENVIRONMENT_PROVENANCE_AND_REPRODUCIBILITY.md`. Manual validation plan: `docs/experiments/118_AL186_ENVIRONMENT_AND_REPRODUCIBILITY_VALIDATION_PLAN.md` (98 scenarios, NOT_STARTED). GitHub Actions/CI must not be used without explicit owner approval.
+
+
+## AL-186 environment capture foundation
+
+The first PHP components are now present:
+
+- `EnvironmentManifestBuilder` captures a bounded local PHP/runtime and host description without executing shell commands or probing network services. Unsupported facts (GPU inventory, firmware, container image identity, compiler identity and host quotas) remain explicitly UNKNOWN.
+- `EnvironmentManifestValidator` validates the v1.0.0 manifest envelope, observation provenance labels, timestamp syntax, evidence references and secret-like environment-variable exclusions.
+- `tests/al186_environment_manifest.php` contains 17 focused assertions covering generated manifests, UNKNOWN vs OBSERVED/DECLARED, provenance requirements and secret redaction.
+
+This is an initial implementation slice, not a complete AL-186 runtime. The harness has been added but has not been executed. No independent replay or scientific reproducibility claim is made. Manual validation only; GitHub Actions/CI must not be used without explicit owner approval.
+
+Contract: `docs/human-thought-algorithms/186_COMPUTATIONAL_ENVIRONMENT_CAPTURE_AND_INDEPENDENT_REPRODUCTION.md`; validation plan: `docs/experiments/118_AL186_ENVIRONMENT_AND_REPRODUCIBILITY_VALIDATION_PLAN.md`.
