@@ -1,4 +1,17 @@
 -- AL-186.66 — guarded recovery application receipt.
+-- Extend the AL-186.65 decision event vocabulary so application is recorded
+-- in the same transaction as the operation status transition.
+ALTER TABLE ithink_knowledge_dag_recovery_decision_events
+    MODIFY COLUMN event_type ENUM(
+      'PROPOSED',
+      'ATTESTED',
+      'EVALUATED_READY',
+      'EVALUATED_STALE',
+      'EVALUATED_REJECTED',
+      'EVALUATED_INSUFFICIENT',
+      'APPLIED'
+    ) NOT NULL;
+
 -- Requires migrations 059, 060 and 061. Proposal only; never executed by PHP.
 -- Runtime role needs SELECT/INSERT on this table and narrowly scoped UPDATE
 -- on ithink_knowledge_dag_operations. Deny UPDATE/DELETE on application receipts.
