@@ -239,12 +239,7 @@ al252Check($missingReasonReport['status'] === 'AL252_OUTCOME_INVALID', 'censored
 
 
 $al186IncompleteBundle = [
-    'original_record' => [],
-    'replay_record' => [],
-    'original_manifest' => [],
-    'replay_manifest' => [],
-    'workflow' => [],
-    'replay_plan' => [],
+    // Deliberately incomplete bundle: AL-186 must preserve missing-object status.
     'al182_events' => $fixture['events'],
     'al182_head_hash' => $fixture['head_hash'],
     'artifact_bytes' => ['UNUSED-AL186-FIXTURE' => 'fixture-bytes'],
