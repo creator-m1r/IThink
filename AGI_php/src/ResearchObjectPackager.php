@@ -426,7 +426,8 @@ final class ResearchObjectPackager
                 $decoded = $key === 'events'
                     ? json_decode((string) file_get_contents($files[$relative]))
                     : json_decode((string) file_get_contents($files[$relative]), true);
-                if (!is_array($decoded)) {
+                if (($key === 'events' && !is_object($decoded))
+                    || ($key !== 'events' && !is_array($decoded))) {
                     $errors[] = 'EVIDENCE_JSON_INVALID:' . $relative;
                 } else {
                     $decodedEvidence[$key] = $decoded;
