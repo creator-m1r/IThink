@@ -8,6 +8,7 @@ use IThink\AgiPhp\IndependentScientificReproductionComparator;
 use IThink\AgiPhp\ReplayPlanValidator;
 use IThink\AgiPhp\ScientificClaimAssessmentProvider;
 use IThink\AgiPhp\ScientificReproductionReportVerifier;
+use IThink\AgiPhp\ScientificAssessmentPlanVerifier;
 
 function al261Check(bool $condition, string $message): void
 {
@@ -68,11 +69,31 @@ final class AL261FixtureReportVerifier implements ScientificReproductionReportVe
     }
 }
 
-function al261Engine(?AL261FixtureProvider $provider = null, ?AL261FixtureReportVerifier $attestor = null): IndependentScientificClaimAssessment
+final class AL261FixturePlanVerifier implements ScientificAssessmentPlanVerifier
 {
+    public string $status = 'VERIFIED';
+    public ?string $shaOverride = null;
+
+    public function verifyPlan(array $plan, array $attestation): array
+    {
+        return [
+            'status' => $this->status,
+            'plan_sha256' => $this->shaOverride ?? ($plan['plan_sha256'] ?? null),
+            'provider_id' => 'AL261_FIXTURE_PLAN_WITNESS',
+            'provider_version' => '1.0.0',
+        ];
+    }
+}
+
+function al261Engine(
+    ?AL261FixtureProvider $provider = null,
+    ?AL261FixtureReportVerifier $attestor = null,
+    ?AL261FixturePlanVerifier $planVerifier = null
+): IndependentScientificClaimAssessment {
     return new IndependentScientificClaimAssessment(
         $provider ?? new AL261FixtureProvider(),
-        $attestor ?? new AL261FixtureReportVerifier()
+        $attestor ?? new AL261FixtureReportVerifier(),
+        $planVerifier ?? new AL261FixturePlanVerifier()
     );
 }
 
@@ -196,6 +217,30 @@ $attestor = new AL261FixtureReportVerifier();
 $attestor->status = 'UNAVAILABLE';
 al261Check(al261Engine(new AL261FixtureProvider(), $attestor)->assess($input)['verdict'] === 'INCONCLUSIVE', 'unavailable external attestation fails closed');
 
+$bad = $input;
+$bad['assessment_context']['review_mode'] = 'CONFIRMATORY';
+$bad['assessment_context']['assessment_plan'] = [
+    'frozen_before_result_review' => true,
+    'preregistered_at' => '2026-12-01T10:00:00Z',
+    'result_review_started_at' => '2026-12-02T10:00:00Z',
+];
+$bad['assessment_context']['assessment_plan']['plan_sha256'] = hash(
+    'sha256',
+    ReplayPlanValidator::canonicalJson($bad['assessment_context']['assessment_plan'])
+);
+al261Check(al261Engine()->assess($bad)['error'] === 'AL261_CONFIRMATORY_PLAN_ATTESTATION_MISSING', 'confirmatory plan requires independent witness');
+
+$plan = $bad['assessment_context']['assessment_plan'];
+$bad['assessment_context']['assessment_plan_attestation'] = [
+    'attestation_id' => 'PLAN-WITNESS-1',
+    'signature_ref' => 'witness://fixture/PLAN-WITNESS-1',
+];
+$planVerifier = new AL261FixturePlanVerifier();
+$planVerifier->shaOverride = str_repeat('f', 64);
+al261Check(al261Engine(new AL261FixtureProvider(), new AL261FixtureReportVerifier(), $planVerifier)->assess($bad)['verdict'] === 'INVALID_EVIDENCE', 'confirmatory witness must bind exact plan digest');
+
+al261Check(al261Engine()->assess($bad)['verdict'] === 'SUPPORTED_WITHIN_DECLARED_SCOPE', 'valid independently witnessed confirmatory plan is assessable');
+
 $p = new AL261FixtureProvider();
 $p->refs = ['MISSING@1'];
 $r = (al261Engine($p))->assess($input);
@@ -244,4 +289,4 @@ al261Check(is_string($digest) && hash_equals($digest, hash('sha256', ReplayPlanV
 
 al261Check($provider->calls === 10, 'exactly ten assessment dimensions were delegated');
 
-echo "AL-261 preflight harness: 25 assertions authored; NOT RUN.\n";
+echo "AL-261 preflight harness: 28 assertions authored; NOT RUN.\n";
