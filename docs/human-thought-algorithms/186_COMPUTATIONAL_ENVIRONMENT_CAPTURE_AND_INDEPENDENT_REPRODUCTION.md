@@ -382,19 +382,19 @@ Comparator не читает файлы, не проверяет artifact bytes 
 Реализован начальный PHP-срез AL-186; он опубликован, но не проверен запуском:
 
 - `AGI_php/src/EnvironmentManifestValidator.php` — проверка базовой схемы v1.0.0, observation envelope/status, источника и времени наблюдения, списков evidence refs и запрета на сохранение secret-like environment variables.
-- `AGI_php/src/EnvironmentManifestBuilder.php` — ограниченный сбор PHP runtime, части host facts через PHP API и чтение доступных системных файлов; shell-команды и сеть не используются. Неподдерживаемые сведения остаются UNKNOWN.
+- `AGI_php/src/EnvironmentManifestBuilder.php` — ограниченный сбор PHP runtime, части host facts через PHP API и чтение доступных системных файлов; shell-команды и сеть не используются. Machine ID, hostname, hardware UUID и serial number явно остаются UNKNOWN в portable default adapter; сбор идентификаторов требует отдельного доверенного adapter и privacy review.
 - `AGI_php/src/WorkflowDefinitionValidator.php` — проверка immutable workflow envelope, digest syntax, runner identity, ordered steps, argv arrays, retry/timeout, network policy и safety approval metadata. Команды не исполняются.
 - `AGI_php/src/ExecutionRecordValidator.php` — проверка отдельной записи запуска, original/replay linkage, workflow/environment digests, временных границ, monotonic duration, runner, termination/exit code, step history, artifact references, AL-182 event refs и self-digest. Validator не доказывает подлинность исполнения.
 - `AGI_php/src/ReplayPlanValidator.php` — проверка sealed replay plan, original run/record digest, workflow revision, обязательных входов, required matches, разрешённых различий, environment requirements, acceptance criteria, uncertainty model, nondeterminism, comparator digests, execution constraints, stop conditions, AL-182 event refs, self-digest и revision lineage.
 - `AGI_php/src/EnvironmentIndependenceAssessor.php` — сравнение десяти измерений среды, явные common-cause edges, unknowns и проверка заранее заданных требований без общего балла и без утверждения аутентифицированной независимости.
 - `AGI_php/src/ReproductionComparator.php` — profile-pinned exact bytes, SHA-256, canonical JSON и численное сравнение с явной uncertainty model/guard-band decision rule.
-- `AGI_php/tests/al186_environment_manifest.php` — harness с 18 assertions.
+- `AGI_php/tests/al186_environment_manifest.php` — harness с 20 assertions.
 - `AGI_php/tests/al186_workflow_definition.php` — harness с 17 assertions.
 - `AGI_php/tests/al186_execution_record.php` — harness с 34 assertions.
 - `AGI_php/tests/al186_replay_plan.php` — harness с 44 assertions.
 - `AGI_php/tests/al186_environment_independence.php` — harness с 31 assertions.
 - `AGI_php/tests/al186_reproduction_comparator.php` — harness с 28 assertions.
-- Все шесть harness зарегистрированы в локальном `AGI_php/tests/run.php`; 172 assertions написаны, но не запускались.
+- Все шесть harness зарегистрированы в локальном `AGI_php/tests/run.php`; 174 assertions написаны, но не запускались.
 
 EnvironmentIndependenceAssessor намеренно не доказывает независимость физического узла: различие machine identifiers остаётся неаутентифицированным наблюдением. Совпадение runtime, зависимостей, библиотек, контейнера или внешних сервисов фиксируется как возможная общая причина. Неизвестное не трактуется как независимость.
 
