@@ -89,7 +89,7 @@ $derived['derivation'] = [
 ];
 $lineageReport = $verifier->verify([
     ['event_id' => 'EV-184-01', 'event_type' => 'RAW_ARTIFACT_REGISTERED', 'payload' => ['capture_context' => $captureContext], 'artifact_refs' => [$rawRef]],
-    ['event_id' => 'EV-184-06', 'artifact_refs' => [$derived]],
+    ['event_id' => 'EV-184-06', 'event_type' => 'ANALYSIS_EXECUTED', 'artifact_refs' => [$derived]],
 ]);
 al184Check($lineageReport['lineage']['edge_count'] === 1, 'derived artifact is linked to its exact source artifact');
 al184Check($lineageReport['lineage']['acyclic'] === true, 'acyclic lineage graph is reported');
@@ -99,7 +99,7 @@ $incompleteDerived['artifact_id'] = 'ART-DERIVED-INCOMPLETE';
 unset($incompleteDerived['derivation']);
 $incompleteReport = $verifier->verify([
     ['event_id' => 'EV-184-01', 'artifact_refs' => [$rawRef]],
-    ['event_id' => 'EV-184-07', 'artifact_refs' => [$incompleteDerived]],
+    ['event_id' => 'EV-184-07', 'event_type' => 'ANALYSIS_EXECUTED', 'artifact_refs' => [$incompleteDerived]],
 ]);
 al184Check($incompleteReport['status'] === 'AL184_INCOMPLETE', 'derived artifact without workflow metadata is incomplete');
 
@@ -112,19 +112,19 @@ $cycleB['artifact_id'] = 'ART-CYCLE-B';
 $cycleB['source_artifact_ids'] = ['ART-CYCLE-A'];
 $cycleB['derivation']['created_by_event_id'] = 'EV-184-08';
 $cycleReport = $verifier->verify([
-    ['event_id' => 'EV-184-08', 'artifact_refs' => [$cycleA, $cycleB]],
+    ['event_id' => 'EV-184-08', 'event_type' => 'ANALYSIS_EXECUTED', 'artifact_refs' => [$cycleA, $cycleB]],
 ]);
 al184Check($cycleReport['lineage']['acyclic'] === false, 'lineage cycles are detected');
 
 $traversal = $rawRef;
 $traversal['artifact_id'] = 'ART-TRAVERSAL';
 $traversal['locator'] = 'artifact-store://experiment/%2e%2e/secret';
-$traversalReport = $verifier->verify([['event_id' => 'EV-184-09', 'artifact_refs' => [$traversal]]]);
+$traversalReport = $verifier->verify([['event_id' => 'EV-184-09', 'event_type' => 'RAW_ARTIFACT_REGISTERED', 'artifact_refs' => [$traversal]]]);
 al184Check($traversalReport['artifact_reports']['ART-TRAVERSAL']['status'] === 'LOCATOR_PATH_INVALID', 'path traversal locator is rejected');
 
 $duplicateReport = $verifier->verify([
-    ['event_id' => 'EV-184-10', 'artifact_refs' => [$rawRef]],
-    ['event_id' => 'EV-184-11', 'artifact_refs' => [$rawRef]],
+    ['event_id' => 'EV-184-10', 'event_type' => 'ACTION_RECORDED', 'artifact_refs' => [$rawRef]],
+    ['event_id' => 'EV-184-11', 'event_type' => 'ACTION_RECORDED', 'artifact_refs' => [$rawRef]],
 ]);
 al184Check($duplicateReport['status'] === 'AL184_FAILED', 'duplicate artifact IDs invalidate the evidence package instead of overwriting records');
 
