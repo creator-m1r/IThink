@@ -182,6 +182,21 @@ al186ExecutionCheck(
     in_array('END_BEFORE_START', array_column($validator->validate(ExecutionRecordValidator::seal($badTime))['issues'], 'code'), true),
     'end timestamp cannot precede start timestamp'
 );
+$invalidCalendarDate = $record;
+$invalidCalendarDate['started_at'] = '2026-02-31T10:00:00Z';
+al186ExecutionCheck(
+    in_array('START_TIMESTAMP_INVALID', array_column($validator->validate(ExecutionRecordValidator::seal($invalidCalendarDate))['issues'], 'code'), true),
+    'calendar-invalid timestamp is rejected rather than normalized'
+);
+
+$badStepTime = $record;
+$badStepTime['step_records'][0]['started_at'] = '2026-12-22T10:00:03Z';
+$badStepTime['step_records'][0]['ended_at'] = '2026-12-22T10:00:02Z';
+al186ExecutionCheck(
+    in_array('STEP_END_BEFORE_START', array_column($validator->validate(ExecutionRecordValidator::seal($badStepTime))['issues'], 'code'), true),
+    'step end timestamp cannot precede step start timestamp'
+);
+
 
 $badDuration = $record;
 $badDuration['duration_monotonic_ns'] = -1;
@@ -281,4 +296,4 @@ al186ExecutionCheck(
     'empty execution record identity is rejected'
 );
 
-echo "AL-186 execution record harness: 32 assertions authored.\n";
+echo "AL-186 execution record harness: 34 assertions authored.\n";
