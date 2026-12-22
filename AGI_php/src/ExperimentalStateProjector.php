@@ -238,10 +238,7 @@ final class ExperimentalStateProjector
                             $code = 'ACQUISITION_OUTSIDE_ACTIVE_RUN';
                             $message = 'Acquisition and deviation events require an active run with matching run_id.';
                         } else {
-                            $runs[$runId]['event_ids'][] = $eventId;
-                            if ($eventType === 'DEVIATION_RECORDED' && !$this->nonEmptyString($payload['impact_assessment'] ?? null)) {
-                                $runs[$runId]['deviation_pending'] = true;
-                            }
+                            $newArtifactRecords = [];
                             if ($eventType === 'RAW_ARTIFACT_REGISTERED') {
                                 $refs = $this->objectListToArrays($event->artifact_refs ?? null);
                                 if ($refs === []) {
@@ -251,15 +248,24 @@ final class ExperimentalStateProjector
                                 } else {
                                     foreach ($refs as $ref) {
                                         $artifactId = $ref['artifact_id'] ?? null;
-                                        if (!$this->nonEmptyString($artifactId) || isset($artifacts[$artifactId])) {
+                                        if (!$this->nonEmptyString($artifactId) || isset($artifacts[$artifactId]) || isset($newArtifactRecords[$artifactId])) {
                                             $valid = false;
                                             $code = 'ARTIFACT_ID_INVALID_OR_DUPLICATE';
                                             $message = 'Artifact IDs must be non-empty and unique in the experiment.';
                                             break;
                                         }
-                                        $artifacts[$artifactId] = ['run_id' => $runId, 'event_id' => $eventId, 'role' => $ref['role'] ?? null];
-                                        $runs[$runId]['artifact_ids'][] = $artifactId;
+                                        $newArtifactRecords[$artifactId] = ['run_id' => $runId, 'event_id' => $eventId, 'role' => $ref['role'] ?? null];
                                     }
+                                }
+                            }
+                            if ($valid) {
+                                $runs[$runId]['event_ids'][] = $eventId;
+                                if ($eventType === 'DEVIATION_RECORDED' && !$this->nonEmptyString($payload['impact_assessment'] ?? null)) {
+                                    $runs[$runId]['deviation_pending'] = true;
+                                }
+                                foreach ($newArtifactRecords as $artifactId => $record) {
+                                    $artifacts[$artifactId] = $record;
+                                    $runs[$runId]['artifact_ids'][] = $artifactId;
                                 }
                             }
                         }
@@ -290,7 +296,7 @@ final class ExperimentalStateProjector
                         $inputIds = $payload['input_artifact_ids'] ?? null;
                         if (!$this->nonEmptyString($runId) || !isset($runs[$runId]) || $runs[$runId]['status'] !== 'COMPLETED'
                             || !$this->nonEmptyString($analysisId) || !$this->nonEmptyString($analysisVersion)
-                            || !is_array($inputIds) || $inputIds === [] || count($inputIds) !== count(array_unique($inputIds))) {
+                            || !$this->validUniqueStringList($inputIds, true)) {
                             $valid = false;
                             $code = 'ANALYSIS_PREREQUISITE_INVALID';
                             $message = 'Analysis requires a completed run, analysis identity/version and a non-empty unique input artifact list.';
@@ -583,6 +589,21 @@ final class ExperimentalStateProjector
     private function nonEmptyString(mixed $value): bool
     {
         return is_string($value) && trim($value) !== '';
+    }
+
+    private function validUniqueStringList(mixed $value, bool $mustBeNonEmpty): bool
+    {
+        if (!is_array($value) || ($mustBeNonEmpty && $value === [])) {
+            return false;
+        }
+        $seen = [];
+        foreach ($value as $item) {
+            if (!$this->nonEmptyString($item) || isset($seen[$item])) {
+                return false;
+            }
+            $seen[$item] = true;
+        }
+        return true;
     }
 
     private function validTimestamp(mixed $value): bool
