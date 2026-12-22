@@ -222,7 +222,7 @@ final class GuardedDagRecoveryExecutor
             $update->execute(['target'=>$targetStatus,'failure'=>$failureCode,
                 'operation'=>$operation['operation_id'],'model'=>$operation['model_id'],
                 'started'=>'STARTED','operation_fingerprint'=>$operation['operation_fingerprint']]);
-            if($update->rowCount()!==1)throw new \\RuntimeException('OPERATION_COMPARE_AND_SWAP_FAILED');
+            if($update->rowCount()!==1)throw new \RuntimeException('OPERATION_COMPARE_AND_SWAP_FAILED');
 
             // Freeze the decision's attestation set after successful application.
             // AL-186.65 attest() checks this APPLIED event while holding the same
