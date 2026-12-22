@@ -72,13 +72,14 @@ final class DagCrashRecoveryReconciliationEngine
         if(trim($modelId)==='')return $this->failure('INVALID_INPUT','MODEL_ID_EMPTY');
         $limit=max(1,min(2000,$limit));
         return $this->withReadSnapshot(function()use($modelId,$limit):array{
-            $stmt=$this->pdo->prepare('SELECT operation_id,model_id,branch_name,expected_head,expected_version,node_id,'
+            $graphReport=$this->inspectGraph($modelId);
+            $stmt=$this->pdo->prepare('SELECT operation_id,model_id,branch_name,expected_head,expected_version,node_id,
                 .'operation_fingerprint,status,failure_code,created_at,completed_at FROM '.self::OPERATIONS
                 .' WHERE model_id=:model ORDER BY created_at,operation_id LIMIT '.$limit);
             $stmt->execute(['model'=>$modelId]);
             $reports=[];$issues=[];
             foreach($stmt->fetchAll(PDO::FETCH_ASSOC) as $operation){
-                $report=$this->reconcileEvidence($operation,null);
+                $report=$this->reconcileEvidence($operation,$graphReport);
                 $reports[]=$report;
                 foreach($report['findings']??[] as $finding)
                     $issues[]=['operation_id'=>$operation['operation_id']]+$finding;
@@ -238,11 +239,29 @@ final class DagCrashRecoveryReconciliationEngine
     {
         try{
             $graph=$this->repository->loadGraph($modelId);
-            return $this->graphEngine->validateGraph($graph)+['graph'=>$graph];
+            $validation=$this->graphEngine->validateGraph($graph);
+            $rootQuery=$this->pdo->prepare('SELECT root_node_id FROM ithink_knowledge_dag_models WHERE model_id=:model');
+            $rootQuery->execute(['model'=>$modelId]);$rootRow=$rootQuery->fetch(PDO::FETCH_ASSOC)?:null;
+            $rootId=$rootRow['root_node_id']??null;$nodes=[];
+            foreach($graph['nodes'] as $node)$nodes[$node['node_id']]=$node;
+            $rootIssues=[];
+            if(!is_string($rootId)||$rootId===''||!isset($nodes[$rootId])||($nodes[$rootId]['node_kind']??null)!=='ROOT')
+                $rootIssues[]=$this->finding('MODEL_ROOT_REGISTRY_INVALID',['root_node_id'=>$rootId]);
+            elseif(!$this->allNodesDescendFromRoot($nodes,$rootId))
+                $rootIssues[]=$this->finding('NODE_OUTSIDE_CANONICAL_ROOT_LINEAGE',['root_node_id'=>$rootId]);
+            $status=($validation['status']??null)==='VERIFIED'&&$rootIssues===[]?'VERIFIED':'MODEL_GRAPH_INVALID';
+            return $validation+['status'=>$status,'root_registry'=>['root_node_id'=>$rootId],
+                'root_findings'=>$rootIssues,'graph'=>$graph];
         }catch(Throwable $e){
             return ['status'=>'GRAPH_LOAD_FAILED','findings'=>[
                 $this->finding('PERSISTED_GRAPH_CANNOT_BE_RECONSTRUCTED',['error_code'=>$this->safeCode($e)])]];
         }
+    }
+
+    private function allNodesDescendFromRoot(array $nodes,string $rootId): bool
+    {
+        foreach(array_keys($nodes) as $nodeId)if(!$this->isAncestorInGraph($rootId,(string)$nodeId,['graph'=>['nodes'=>array_values($nodes)]]))return false;
+        return true;
     }
 
     private function isAncestorInGraph(string $ancestor,string $descendant,?array $graphReport): bool
