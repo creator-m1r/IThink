@@ -118,6 +118,22 @@ try {
 }
 al182Check($deleteRejected, 'SQL trigger rejects event deletion');
 
+$pdo->exec(
+    "CREATE TRIGGER reject_al182_head_update BEFORE UPDATE ON memory_experiment_event_heads
+     WHEN NEW.experiment_id='EXP-ROT-01'
+     BEGIN SELECT RAISE(ABORT, 'injected head update failure'); END"
+);
+$atomicFailure = $ledger->appendEvent(
+    'EXP-ROT-01', $head, 'EV-ROLLBACK', 'RUN_STARTED',
+    '2026-12-22T10:10:00Z', '2026-12-22T10:10:01Z',
+    'operator:test', 'Fault injection must rollback the event insert.',
+    ['run' => 'rollback-check'], []
+);
+al182Check($atomicFailure['status'] === 'AL182_APPEND_REJECTED', 'head update failure rejects the append');
+$pdo->exec("DROP TRIGGER reject_al182_head_update");
+$afterRollback = $ledger->verifyIntegrity('EXP-ROT-01');
+al182Check($afterRollback['status'] === 'AL182_INTEGRITY_VERIFIED_LOCAL' && $afterRollback['event_count'] === 4, 'failed head update rolls back the inserted event');
+
 $headDeleteRejected = false;
 try {
     $pdo->exec("DELETE FROM memory_experiment_event_heads WHERE experiment_id='EXP-ROT-01'");
