@@ -46,6 +46,22 @@ final class DagCrashRecoveryReconciliationEngine
         });
     }
 
+    /**
+     * Re-inspect an operation inside a caller-owned transaction.
+     * The caller must lock the operation and branch rows before invoking this
+     * method. No transaction is opened or committed here.
+     */
+    public function inspectOperationWithinTransaction(string $operationId): array
+    {
+        if(trim($operationId)==='')return $this->failure('INVALID_INPUT','OPERATION_ID_EMPTY');
+        if(!$this->pdo->inTransaction())
+            return $this->failure('TRANSACTION_REQUIRED','CALLER_TRANSACTION_REQUIRED');
+        $operation=$this->fetchOperation($operationId);
+        if($operation===null)return $this->failure('NOT_FOUND','OPERATION_NOT_FOUND');
+        $graphReport=$this->inspectGraph((string)$operation['model_id']);
+        return $this->reconcileEvidence($operation,$graphReport);
+    }
+
     /** Inspect every STARTED operation and the DAG of one model in one snapshot. */
     public function inspectModel(string $modelId,int $limit=100): array
     {
