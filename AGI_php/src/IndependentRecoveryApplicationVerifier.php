@@ -436,13 +436,49 @@ final class IndependentRecoveryApplicationVerifier
         if($graphStatus!=='VERIFIED')$add('CURRENT_MODEL_DAG_INVALID',['status'=>$graphStatus]);
         if(($evidence['graph_validation']['status']??null)!=='VERIFIED')
             $add('HISTORICAL_GRAPH_WAS_NOT_VERIFIED');
+        $branchName=$this->operationBranch((string)$application['operation_id']);
+        $timeline=$this->verifyBranchTimeline($modelId,$branchName);
+        $checks['branch_timeline_status']=$timeline['status'];
+        $checks['branch_timeline_event_count']=$timeline['event_count'];
+        if($timeline['status']!=='VERIFIED')
+            $add('CURRENT_BRANCH_EVENT_TIMELINE_INVALID',['issues'=>$timeline['issues']]);
         if($application['to_status']==='COMMITTED'){
-            $branchName=$this->operationBranch((string)$application['operation_id']);
             $currentHead=$this->currentBranchHead($modelId,$branchName);
             $historicalHead=(string)($evidence['branch_pointer']['head_node_id']??'');
             if(!$this->isAncestorInCurrentGraph($modelId,$historicalHead,$currentHead))
                 $add('COMMITTED_BRANCH_HEAD_NOT_DESCENDANT_OF_HISTORICAL_HEAD');
         }
+    }
+
+    private function verifyBranchTimeline(string $modelId,string $branchName): array
+    {
+        $rows=$this->fetchAll('SELECT e.from_node_id,e.to_node_id,e.from_version,e.to_version,'
+            .'e.node_fingerprint,o.status AS operation_status,n.node_fingerprint AS stored_node_fingerprint '
+            .'FROM '.self::BRANCH_EVENTS.' e JOIN '.self::OPERATIONS.' o ON o.operation_id=e.operation_id '
+            .'JOIN '.self::NODES.' n ON n.model_id=e.model_id AND n.node_id=e.to_node_id '
+            .'WHERE e.model_id=:model AND e.branch_name=:branch ORDER BY e.branch_event_id',
+            ['model'=>$modelId,'branch'=>$branchName]);
+        $issues=[];$previousNode=null;$previousVersion=0;
+        foreach($rows as $position=>$row){
+            if($row['from_node_id']!==$previousNode
+                ||(int)$row['from_version']!==$previousVersion
+                ||(int)$row['to_version']!==(int)$row['from_version']+1)
+                $issues[]=['code'=>'BRANCH_EVENT_CHAIN_BROKEN','position'=>$position];
+            if($row['operation_status']!=='COMMITTED'
+                ||!hash_equals((string)$row['node_fingerprint'],(string)$row['stored_node_fingerprint']))
+                $issues[]=['code'=>'BRANCH_EVENT_PROVENANCE_INVALID','position'=>$position];
+            $previousNode=$row['to_node_id'];$previousVersion=(int)$row['to_version'];
+        }
+        $pointer=$this->fetchOne('SELECT head_node_id,pointer_version FROM '.self::BRANCHES
+            .' WHERE model_id=:model AND branch_name=:branch',['model'=>$modelId,'branch'=>$branchName]);
+        if($rows===[]&&$pointer!==null)$issues[]=['code'=>'BRANCH_POINTER_WITHOUT_EVENT_HISTORY'];
+        elseif($rows!==[]&&$pointer===null)$issues[]=['code'=>'BRANCH_EVENT_HISTORY_WITHOUT_POINTER'];
+        elseif($pointer!==null&&($previousNode!==$pointer['head_node_id']
+            ||$previousVersion!==(int)$pointer['pointer_version']))
+            $issues[]=['code'=>'BRANCH_POINTER_DIFFERS_FROM_EVENT_HISTORY'];
+        return ['status'=>$issues===[]?'VERIFIED':'INCONSISTENT','event_count'=>count($rows),
+            'issues'=>$issues,'head_node_id'=>$pointer['head_node_id']??null,
+            'pointer_version'=>isset($pointer['pointer_version'])?(int)$pointer['pointer_version']:null];
     }
 
     private function loadGraphIndependently(string $modelId): array
