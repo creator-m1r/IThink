@@ -79,7 +79,7 @@ Payload: run_id; authorization_id. Требуется замороженный �
 
 ACTION_RECORDED, DEVIATION_RECORDED, OBSERVATION_CAPTURED, MEASUREMENT_CAPTURED, RAW_ARTIFACT_REGISTERED требуют run_id активного запуска.
 
-Каждое DEVIATION_RECORDED создаёт незакрытое обязательство оценки. До завершения запуска требуется отдельное DEVIATION_ASSESSMENT_RECORDED с run_id, deviation_event_id, assessment_status, rationale и reviewer_id. Допустимые статусы: ASSESSED_NO_MATERIAL_IMPACT, ASSESSED_WITH_LIMITATION, INVALIDATES_RUN, UNRESOLVED. UNRESOLVED оставляет обязательство открытым; INVALIDATES_RUN запрещает RUN_COMPLETED, после чего запуск должен быть прерван или обработан отдельной процедурой. RUN_COMPLETED запрещён, пока хотя бы одно отклонение не оценено. Наличие формальной оценки не означает, что она научно обоснована.
+Каждое DEVIATION_RECORDED создаёт незакрытое обязательство оценки. До завершения запуска требуется отдельное DEVIATION_ASSESSMENT_RECORDED с run_id, deviation_event_id, assessment_status, rationale и reviewer_id. Допустимые статусы: ASSESSED_NO_MATERIAL_IMPACT, ASSESSED_WITH_LIMITATION, INVALIDATES_RUN, UNRESOLVED. UNRESOLVED оставляет обязательство открытым и допускает последующее повторное DEVIATION_ASSESSMENT_RECORDED с финальным статусом; финальный статус нельзя переписать повторной оценкой. INVALIDATES_RUN запрещает RUN_COMPLETED, после чего запуск должен быть прерван или обработан отдельной процедурой. RUN_COMPLETED запрещён, пока хотя бы одно отклонение не оценено. Наличие формальной оценки не означает, что она научно обоснована.
 
 ### 4.6 RUN_COMPLETED / RUN_ABORTED
 
