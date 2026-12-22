@@ -18,6 +18,7 @@ final class ReplayPlanValidator
     private const MATCH_COMPARATORS = ['EXACT_VALUE', 'SHA256', 'BYTE_LENGTH', 'EXACT_BYTES'];
     private const ENVIRONMENT_ASSESSMENTS = ['INDEPENDENT', 'SHARED', 'PARTIALLY_SHARED', 'UNKNOWN', 'NOT_APPLICABLE'];
     private const ACCEPTANCE_OPERATORS = ['EQ', 'NEQ', 'LTE', 'GTE', 'ABS_DIFF_LTE', 'REL_DIFF_LTE', 'IN_SET'];
+    private const COMPARATOR_ALGORITHMS = ['EXACT_BYTES', 'SHA256', 'CANONICAL_JSON', 'NUMERIC_TOLERANCE'];
     private const NETWORK_POLICIES = ['DENY', 'ALLOWLIST', 'DECLARED_ENDPOINTS_ONLY', 'UNRESTRICTED_WITH_APPROVAL'];
 
     /** @param array<string,mixed> $plan
@@ -425,8 +426,23 @@ final class ReplayPlanValidator
             if (!$this->nonEmpty($item['version'] ?? null)) {
                 $issues[] = $this->issue('COMPARATOR_VERSION_REQUIRED', $path . '.version');
             }
-            if (!$this->isSha256($item['sha256'] ?? null)) {
+            if (!in_array($item['algorithm'] ?? null, self::COMPARATOR_ALGORITHMS, true)) {
+                $issues[] = $this->issue('COMPARATOR_ALGORITHM_UNSUPPORTED', $path . '.algorithm');
+            }
+            $claimedDigest = $item['sha256'] ?? null;
+            if (!$this->isSha256($claimedDigest)) {
                 $issues[] = $this->issue('COMPARATOR_PROFILE_DIGEST_INVALID', $path . '.sha256');
+            } else {
+                $profileCopy = $item;
+                unset($profileCopy['sha256']);
+                try {
+                    $actualDigest = hash('sha256', self::canonicalJson($profileCopy));
+                    if (!hash_equals($claimedDigest, $actualDigest)) {
+                        $issues[] = $this->issue('COMPARATOR_PROFILE_DIGEST_MISMATCH', $path . '.sha256');
+                    }
+                } catch (\\Throwable) {
+                    $issues[] = $this->issue('COMPARATOR_PROFILE_CANONICALIZATION_FAILED', $path);
+                }
             }
         }
     }
