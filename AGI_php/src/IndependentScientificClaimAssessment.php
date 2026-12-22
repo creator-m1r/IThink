@@ -117,7 +117,7 @@ final class IndependentScientificClaimAssessment
                 ];
                 continue;
             }
-            $assessments[$dimension] = $this->normalizeAssessment($dimension, $assessment, $knownEvidence);
+            $assessments[$dimension] = $this->normalizeAssessment($dimension, $assessment, $knownEvidence, $claim['claim_type']);
         }
 
         $verdict = $this->deriveVerdict($assessments);
@@ -267,7 +267,7 @@ final class IndependentScientificClaimAssessment
         return null;
     }
 
-    private function normalizeAssessment(string $dimension, mixed $assessment, array $knownEvidence): array
+    private function normalizeAssessment(string $dimension, mixed $assessment, array $knownEvidence, string $claimType): array
     {
         if (!is_array($assessment)) {
             return [
@@ -284,9 +284,22 @@ final class IndependentScientificClaimAssessment
             && is_string($assessment['provider_version'] ?? null)
             && trim($assessment['provider_version']) !== '';
         $arraysValid = is_array($assessment['findings'] ?? null)
+            && array_is_list($assessment['findings'])
             && is_array($assessment['evidence_refs'] ?? null)
+            && array_is_list($assessment['evidence_refs'])
             && is_array($assessment['assumptions'] ?? null)
-            && is_array($assessment['limitations'] ?? null);
+            && array_is_list($assessment['assumptions'])
+            && is_array($assessment['limitations'] ?? null)
+            && array_is_list($assessment['limitations']);
+        foreach (['findings', 'evidence_refs', 'assumptions', 'limitations'] as $listField) {
+            if (is_array($assessment[$listField] ?? null)) {
+                foreach ($assessment[$listField] as $entry) {
+                    if (!is_string($entry) || trim($entry) === '') {
+                        $arraysValid = false;
+                    }
+                }
+            }
+        }
         if (!$validStatus || !$providerValid || !$arraysValid) {
             return [
                 'dimension' => $dimension, 'status' => 'INDETERMINATE',
@@ -314,15 +327,12 @@ final class IndependentScientificClaimAssessment
         if ($status === 'PASS' && $normalizedRefs === []) {
             $status = 'INDETERMINATE';
         }
-        if ($dimension === 'causal_identification'
-            && ($assessment['status'] ?? null) === 'NOT_APPLICABLE'
-            && ($assessment['not_applicable_reason'] ?? null) !== 'CLAIM_TYPE_NOT_CAUSAL') {
-            $status = 'INDETERMINATE';
-        }
-        if (($assessment['status'] ?? null) === 'NOT_APPLICABLE'
-            && !in_array($dimension, ['causal_identification'], true)
-            && !is_string($assessment['not_applicable_reason'] ?? null)) {
-            $status = 'INDETERMINATE';
+        if (($assessment['status'] ?? null) === 'NOT_APPLICABLE') {
+            if ($dimension !== 'causal_identification'
+                || $claimType === 'CAUSAL'
+                || ($assessment['not_applicable_reason'] ?? null) !== 'CLAIM_TYPE_NOT_CAUSAL') {
+                $status = 'INDETERMINATE';
+            }
         }
         return [
             'dimension' => $dimension,
