@@ -229,16 +229,21 @@ final class ReproducibilityReportBuilder
             && ($acceptance['indeterminate_count'] ?? null) === 0
             && ($acceptance['not_evaluated_count'] ?? null) === 0;
         foreach ($acceptanceResults as $criterionResult) {
+            $details = is_array($criterionResult) && is_array($criterionResult['details'] ?? null)
+                ? $criterionResult['details']
+                : [];
+            $originalMeasurement = $details['original'] ?? null;
+            $replayMeasurement = $details['replay'] ?? null;
             $acceptanceResultsConsistent = $acceptanceResultsConsistent
                 && is_array($criterionResult)
                 && ($criterionResult['status'] ?? null) === 'PASS'
-                && $this->measurementEvidenceIsConsistent($criterionResult['details']['original'] ?? null)
-                && $this->measurementEvidenceIsConsistent($criterionResult['details']['replay'] ?? null);
+                && $this->measurementEvidenceIsConsistent($originalMeasurement)
+                && $this->measurementEvidenceIsConsistent($replayMeasurement);
             if ($acceptanceResultsConsistent) {
-                $originalArtifact = $criterionResult['details']['original']['source']['artifact_id'];
-                $replayArtifact = $criterionResult['details']['replay']['source']['artifact_id'];
+                $originalArtifact = $originalMeasurement['source']['artifact_id'];
+                $replayArtifact = $replayMeasurement['source']['artifact_id'];
                 $acceptanceResultsConsistent = $originalArtifact !== $replayArtifact
-                    && $criterionResult['details']['original']['unit'] === $criterionResult['details']['replay']['unit'];
+                    && $originalMeasurement['unit'] === $replayMeasurement['unit'];
             }
         }
         if (($claims['reproduction_established'] ?? false) !== true
