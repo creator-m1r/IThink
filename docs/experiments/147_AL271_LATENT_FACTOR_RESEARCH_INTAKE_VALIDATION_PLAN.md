@@ -76,4 +76,4 @@ The current harness contains 51 authored assertions. They are NOT execution evid
 
 ## Scientific boundaries
 
-This experiment validates software contracts and deterministic routing only. It does not validate AL-89's scientific candidate-discovery methods, AL-122's causal inference, AL-130's fault diagnosis, measurement instruments, selection assumptions, statistical residual structure, latent variable existence or causal graph identifiability. It does not establish an AGI capability.
+This experiment validates software contracts and deterministic routing only. It does not validate AL-122-07/08 scientific candidate-generation and model-comparison methods, AL-122's causal inference, AL-130's fault diagnosis, measurement instruments, selection assumptions, statistical residual structure, latent variable existence or causal graph identifiability. It does not establish an AGI capability.
