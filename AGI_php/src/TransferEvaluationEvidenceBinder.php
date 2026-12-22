@@ -192,6 +192,120 @@ final class TransferEvaluationEvidenceBinder
         ];
     }
 
+    /**
+     * Verify the existing AL-185 BagIt/RO-Crate package and independently
+     * re-run AL-252/AL-186 using only files inside that package.
+     */
+    public function verifyResearchObjectPackage(string $packageDirectory): array
+    {
+        $packageVerification = ResearchObjectPackager::verifyPackage($packageDirectory);
+        if (($packageVerification['status'] ?? null) !== 'AL185_PACKAGE_VALID') {
+            return $this->failure('AL254_AL185_PACKAGE_INVALID', ['package_verification' => $packageVerification]);
+        }
+        $root = realpath($packageDirectory);
+        if ($root === false) {
+            return $this->failure('AL254_AL185_PACKAGE_PATH_INVALID');
+        }
+
+        $readJson = static function (string $relative) use ($root): ?array {
+            $path = $root . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $relative);
+            if (is_link($path) || !is_file($path)) {
+                return null;
+            }
+            $decoded = json_decode((string) file_get_contents($path), true);
+            return is_array($decoded) ? $decoded : null;
+        };
+        $eventEnvelope = $readJson('data/experiment-events.json');
+        $supplement = $readJson(self::SUPPLEMENT_PATH);
+        $packageReport = $readJson('data/package-report.json');
+        if (!is_array($eventEnvelope) || !is_array($eventEnvelope['events'] ?? null)
+            || !is_array($supplement) || !is_array($packageReport)) {
+            return $this->failure('AL254_AL185_REQUIRED_PAYLOAD_MISSING');
+        }
+
+        $headHash = $eventEnvelope['source_head_hash'] ?? null;
+        if (!is_string($headHash)
+            || ($packageReport['source_head_hash'] ?? null) !== $headHash
+            || ($packageReport['experiment_id'] ?? null) !== ($eventEnvelope['experiment_id'] ?? null)) {
+            return $this->failure('AL254_AL185_SOURCE_BINDING_MISMATCH');
+        }
+
+        $supplementalEntries = $packageReport['supplemental_payloads'] ?? null;
+        $supplementRegistered = false;
+        if (is_array($supplementalEntries)) {
+            foreach ($supplementalEntries as $entry) {
+                if (is_array($entry) && ($entry['path'] ?? null) === self::SUPPLEMENT_PATH) {
+                    $supplementalRegistered = true;
+                    break;
+                }
+            }
+        }
+        if (!$supplementRegistered) {
+            return $this->failure('AL254_SUPPLEMENT_NOT_REGISTERED_IN_AL185_REPORT');
+        }
+
+        $repro = $supplement['reproducibility_evidence'] ?? null;
+        $artifactIds = is_array($repro) ? ($repro['artifact_ids_resolved_from_al185_payload'] ?? null) : null;
+        $includedArtifacts = $packageReport['included_artifacts'] ?? null;
+        if (!is_array($artifactIds) || !array_is_list($artifactIds) || !is_array($includedArtifacts)) {
+            return $this->failure('AL254_AL185_ARTIFACT_INDEX_INVALID');
+        }
+        $pathByArtifactId = [];
+        foreach ($includedArtifacts as $entry) {
+            if (is_array($entry) && is_string($entry['artifact_id'] ?? null)
+                && is_string($entry['path'] ?? null)) {
+                $pathByArtifactId[$entry['artifact_id']] = $entry['path'];
+            }
+        }
+
+        $artifactBytes = [];
+        foreach ($artifactIds as $artifactId) {
+            if (!is_string($artifactId) || !isset($pathByArtifactId[$artifactId])) {
+                return $this->failure('AL254_AL186_ARTIFACT_NOT_INCLUDED_IN_AL185', ['artifact_id' => $artifactId]);
+            }
+            $relative = $pathByArtifactId[$artifactId];
+            if (!str_starts_with($relative, 'data/artifacts/')
+                || str_contains($relative, '..') || str_contains($relative, '\\')) {
+                return $this->failure('AL254_AL185_ARTIFACT_PATH_UNSAFE', ['artifact_id' => $artifactId]);
+            }
+            $absolute = $root . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $relative);
+            $real = realpath($absolute);
+            if ($real === false || !str_starts_with($real, $root . DIRECTORY_SEPARATOR)
+                || is_link($absolute) || !is_file($real)) {
+                return $this->failure('AL254_AL185_ARTIFACT_FILE_INVALID', ['artifact_id' => $artifactId]);
+            }
+            $bytes = file_get_contents($real);
+            if (!is_string($bytes)) {
+                return $this->failure('AL254_AL185_ARTIFACT_READ_FAILED', ['artifact_id' => $artifactId]);
+            }
+            $artifactBytes[$artifactId] = $bytes;
+        }
+        ksort($artifactBytes, SORT_STRING);
+
+        $verified = $this->verifySupplement(
+            $supplement,
+            $eventEnvelope['events'],
+            $headHash,
+            $artifactBytes
+        );
+        if (($verified['status'] ?? null) !== 'AL254_SUPPLEMENT_VERIFIED') {
+            return $this->failure('AL254_SUPPLEMENT_REPLAY_FAILED', ['supplement_verification' => $verified]);
+        }
+
+        return [
+            'status' => 'AL254_RESEARCH_OBJECT_VERIFIED',
+            'package_verification' => $packageVerification,
+            'supplement_verification' => $verified,
+            'experiment_id' => $eventEnvelope['experiment_id'] ?? null,
+            'source_head_hash' => $headHash,
+            'artifact_count' => count($artifactBytes),
+            'scientific_validity_established' => false,
+            'package_authenticity_established' => false,
+            'writes_performed' => false,
+            'knowledge_promoted' => false,
+        ];
+    }
+
     private function failure(string $status, array $details = []): array
     {
         return [
