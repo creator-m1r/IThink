@@ -413,18 +413,12 @@ final class ReproducibilityEvidenceVerifier
             }
             $leftValue = $this->comparisonValue($left['value'], $bytesById);
             $rightValue = $this->comparisonValue($right['value'], $bytesById);
-            $profile = $this->findProfileForCriterion($criterion, $profiles);
-            if ($profile === null) {
-                $reports[] = ['criterion_id' => $criterionId, 'status' => 'COMPARATOR_PROFILE_NOT_FOUND'];
-                $issues[] = $this->issue('REQUIRED_MATCH_COMPARATOR_PROFILE_NOT_FOUND', (string) $criterionId);
-                continue;
-            }
-            $result = (new ReproductionComparator())->compare($profile, $leftValue, $rightValue);
+            $result = $this->evaluateRequiredMatch($criterion, $leftValue, $rightValue, $profiles);
             $reports[] = [
                 'criterion_id' => $criterionId,
                 'status' => $result['status'],
-                'comparator_id' => $profile['comparator_id'],
-                'profile_sha256' => $profile['sha256'] ?? null,
+                'comparator_id' => $result['comparator_id'] ?? null,
+                'profile_sha256' => $result['profile_sha256'] ?? null,
                 'comparison' => $result['comparison'] ?? [],
                 'issues' => $result['issues'] ?? [],
             ];
@@ -441,6 +435,73 @@ final class ReproducibilityEvidenceVerifier
             'criterion_count' => count($reports),
             'matched_count' => count(array_filter($reports, static fn(array $item): bool => $item['status'] === 'MATCH')),
             'reports' => $reports,
+        ];
+    }
+
+    private function evaluateRequiredMatch(array $criterion, mixed $left, mixed $right, array $profiles): array
+    {
+        $comparator = $criterion['comparator'] ?? null;
+        $expected = $criterion['expected_value'] ?? null;
+        if ($comparator === 'EXACT_VALUE') {
+            try {
+                $leftCanonical = ReplayPlanValidator::canonicalJson($left);
+                $rightCanonical = ReplayPlanValidator::canonicalJson($right);
+                $expectedCanonical = ReplayPlanValidator::canonicalJson($expected);
+            } catch (\\Throwable) {
+                return ['status' => 'INVALID_INPUT', 'issues' => [['code' => 'VALUE_CANONICALIZATION_FAILED']]];
+            }
+            $match = hash_equals(hash('sha256', $leftCanonical), hash('sha256', $rightCanonical))
+                && hash_equals(hash('sha256', $leftCanonical), hash('sha256', $expectedCanonical));
+            return ['status' => $match ? 'MATCH' : 'MISMATCH', 'comparison' => ['basis' => 'CANONICAL_VALUE_AND_EXPECTED_VALUE']];
+        }
+        if ($comparator === 'BYTE_LENGTH') {
+            $leftLength = is_string($left) ? strlen($left) : null;
+            $rightLength = is_string($right) ? strlen($right) : null;
+            $match = $leftLength !== null && $rightLength !== null
+                && $leftLength === $rightLength && $leftLength === $expected;
+            return ['status' => $match ? 'MATCH' : 'MISMATCH', 'comparison' => [
+                'left_byte_length' => $leftLength,
+                'right_byte_length' => $rightLength,
+                'expected_byte_length' => $expected,
+            ]];
+        }
+        if (!in_array($comparator, ['SHA256', 'EXACT_BYTES'], true)
+            || !is_string($left) || !is_string($right)) {
+            return ['status' => 'INVALID_INPUT', 'issues' => [['code' => 'COMPARATOR_REQUIRES_SUPPLIED_BYTE_STRINGS']]];
+        }
+        $leftDigest = hash('sha256', $left);
+        $rightDigest = hash('sha256', $right);
+        $digestMatch = is_string($expected)
+            && hash_equals($expected, $leftDigest)
+            && hash_equals($expected, $rightDigest);
+        if ($comparator === 'SHA256') {
+            return [
+                'status' => $digestMatch ? 'MATCH' : 'MISMATCH',
+                'comparison' => [
+                    'left_sha256' => $leftDigest,
+                    'right_sha256' => $rightDigest,
+                    'expected_sha256' => $expected,
+                    'basis' => 'BOTH_RUNS_MATCH_PREDECLARED_DIGEST',
+                ],
+            ];
+        }
+        $profile = $this->findProfileForCriterion($criterion, $profiles);
+        if ($profile === null) {
+            return ['status' => 'COMPARATOR_PROFILE_NOT_FOUND', 'issues' => [['code' => 'EXACT_BYTES_PROFILE_MISSING']]];
+        }
+        $result = (new ReproductionComparator())->compare($profile, $left, $right);
+        $status = $result['status'] === 'MATCH' && $digestMatch ? 'MATCH' : $result['status'] === 'MATCH' ? 'MISMATCH' : $result['status'];
+        return [
+            'status' => $status,
+            'comparator_id' => $profile['comparator_id'] ?? null,
+            'profile_sha256' => $profile['sha256'] ?? null,
+            'comparison' => array_merge($result['comparison'] ?? [], [
+                'left_sha256' => $leftDigest,
+                'right_sha256' => $rightDigest,
+                'expected_sha256' => $expected,
+                'expected_digest_match' => $digestMatch,
+            ]),
+            'issues' => $result['issues'] ?? [],
         ];
     }
 
