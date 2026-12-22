@@ -149,6 +149,7 @@ AGI_php/
 │   ├── EpisodeLinking.php       # AL-107 episode linking (continuity statuses, bridge hypotheses)
 │   ├── Al178MemoryConsolidator.php # AL-178 deterministic typed-feature recurrence candidates; no admission, no canonical memory mutation
 │   ├── Al179ConceptGraphBuilder.php # AL-179 typed concept graph validation/projections; no semantic inference or canonical mutation
+│   ├── Al180AnalogyEvaluator.php # AL-180 explicit graph mapping evaluation; unverified transfer candidates only
 │   ├── AgencyAttribution.php    # AL-113 agency attribution (match/contribution verdicts, role vector)
 │   ├── Intentions.php           # AL-114 intentions (trigger → registered → active → monitoring)
 │   ├── ScenarioBranches.php     # AL-115 scenario branches (portfolio, evaluation, pruning)
