@@ -445,7 +445,9 @@ final class ResearchObjectPackager
                     || !is_string($experimentId) || !is_array($eventList) || !array_is_list($eventList)
                     || ($eventEnvelope['source_head_hash'] ?? null) !== $sourceHead
                     || ($eventEnvelope['experiment_id'] ?? null) !== $experimentId
-                    || ($package['source_event_count'] ?? null) !== count($eventList)) {
+                    || ($package['source_event_count'] ?? null) !== count($eventList)
+                    || ($package['container_format'] ?? null) !== 'BagIt 1.0'
+                    || ($package['metadata_format'] ?? null) !== 'RO-Crate 1.2') {
                     $errors[] = 'PACKAGE_EVENT_ENVELOPE_INVALID';
                 }
                 foreach ($eventList ?? [] as $event) {
@@ -473,8 +475,17 @@ final class ResearchObjectPackager
                 }
                 if (($package['source_checks']['al182'] ?? null) !== 'AL182_INTEGRITY_VERIFIED_LOCAL'
                     || ($package['source_checks']['al183'] ?? null) !== 'AL183_STATE_VALID'
-                    || ($package['source_checks']['al184'] ?? null) !== ($artifactEvidence['status'] ?? null)) {
+                    || ($package['source_checks']['al184'] ?? null) !== ($artifactEvidence['status'] ?? null)
+                    || ($package['source_checks']['al184_lineage'] ?? null) !== ($artifactEvidence['lineage']['status'] ?? null)) {
                     $errors[] = 'PACKAGE_SOURCE_CHECK_SUMMARY_MISMATCH';
+                }
+                if (($artifactEvidence['violations'] ?? []) !== []) {
+                    $errors[] = 'PACKAGE_AL184_STRUCTURAL_VIOLATIONS_PRESENT';
+                }
+                $artifactReportEntries = $artifactEvidence['artifact_reports'] ?? [];
+                if (!is_array($artifactReportEntries)) {
+                    $errors[] = 'PACKAGE_AL184_ARTIFACT_REPORT_MAP_INVALID';
+                    $artifactReportEntries = [];
                 }
                 $referenceIds = [];
                 foreach ($eventList ?? [] as $event) {
@@ -512,8 +523,14 @@ final class ResearchObjectPackager
                         }
                         $coveredIds[$id] = true;
                         $expectedRef = $referenceIds[$id];
+                        $evidenceEntry = $artifactReportEntries[$id] ?? null;
+                        if (!is_array($evidenceEntry) || ($evidenceEntry['status'] ?? null) !== 'BYTE_INTEGRITY_VERIFIED') {
+                            $errors[] = 'PACKAGE_INCLUDED_ARTIFACT_NOT_VERIFIED_BY_AL184:' . $id;
+                        }
                         if (($item['sha256'] ?? null) !== ($expectedRef['sha256'] ?? null)
                             || ($item['byte_length'] ?? null) !== ($expectedRef['byte_length'] ?? null)
+                            || ($evidenceEntry['actual_sha256'] ?? null) !== ($item['sha256'] ?? null)
+                            || ($evidenceEntry['actual_byte_length'] ?? null) !== ($item['byte_length'] ?? null)
                             || hash_file('sha256', $files[$relative]) !== ($item['sha256'] ?? null)
                             || filesize($files[$relative]) !== ($item['byte_length'] ?? null)) {
                             $errors[] = 'PACKAGE_INCLUDED_ARTIFACT_METADATA_MISMATCH:' . $id;
@@ -524,6 +541,10 @@ final class ResearchObjectPackager
                         if (!is_string($id) || !isset($referenceIds[$id]) || isset($coveredIds[$id])) {
                             $errors[] = 'PACKAGE_OMITTED_ARTIFACT_INVALID';
                             continue;
+                        }
+                        $evidenceEntry = $artifactReportEntries[$id] ?? null;
+                        if (is_array($evidenceEntry) && ($evidenceEntry['status'] ?? null) === 'BYTE_INTEGRITY_VERIFIED') {
+                            $errors[] = 'PACKAGE_OMITTED_ARTIFACT_WAS_VERIFIED:' . $id;
                         }
                         $coveredIds[$id] = true;
                     }
@@ -695,6 +716,7 @@ final class ResearchObjectPackager
                 'name' => 'IThink research object ' . $packageId,
                 'description' => 'Research evidence package; evidence status: ' . $packageStatus . '. This status does not assert scientific validity.',
                 'identifier' => $packageId,
+                'mentions' => ['@id' => 'https://github.com/creator-m1r/IThink'],
                 'hasPart' => [],
             ],
             [
