@@ -150,7 +150,7 @@ final class ArtifactEvidenceVerifier
             ? 'NOT_ASSESSED'
             : ($byteIntegrityFailed ? 'FAILED'
                 : ($verifiedArtifactCount === $artifactReferenceCount ? 'VERIFIED' : 'INCOMPLETE'));
-        $lineageInvalidCodes = ['LINEAGE_PARENT_LIST_INVALID', 'RAW_ARTIFACT_HAS_PARENTS', 'LINEAGE_PARENT_SELF_REFERENCE', 'LINEAGE_GRAPH_INVALID', 'LINEAGE_ROLE_MISMATCH', 'EVENT_ID_DUPLICATE', 'EVENT_ID_MISSING', 'EVENT_TYPE_MISSING', 'ARTIFACT_ID_DUPLICATE', 'ARTIFACT_ID_INVALID', 'ARTIFACT_ROLE_INVALID', 'ARTIFACT_REFERENCE_INVALID', 'ARTIFACT_REFERENCE_COLLECTION_INVALID', 'EVENT_SHAPE_INVALID'];
+        $lineageInvalidCodes = ['LINEAGE_PARENT_LIST_INVALID', 'RAW_ARTIFACT_HAS_PARENTS', 'LINEAGE_PARENT_SELF_REFERENCE', 'LINEAGE_PARENT_NOT_PRIOR_EVENT', 'LINEAGE_GRAPH_INVALID', 'LINEAGE_ROLE_MISMATCH', 'EVENT_ID_DUPLICATE', 'EVENT_ID_MISSING', 'EVENT_TYPE_MISSING', 'ARTIFACT_ID_DUPLICATE', 'ARTIFACT_ID_INVALID', 'ARTIFACT_ROLE_INVALID', 'ARTIFACT_REFERENCE_INVALID', 'ARTIFACT_REFERENCE_COLLECTION_INVALID', 'EVENT_SHAPE_INVALID'];
         $lineageInvalid = !$lineage['acyclic'];
         foreach ($violations as $violation) {
             if (in_array($violation['code'], $lineageInvalidCodes, true)) {
@@ -332,6 +332,8 @@ final class ArtifactEvidenceVerifier
                         $violations[] = $this->issue('LINEAGE_PARENT_MISSING', $record['event_sequence'], $record['event_id'], 'Every declared parent artifact must be present in the supplied evidence history.', [$id, is_string($parentId) ? $parentId : 'INVALID_PARENT_ID']);
                     } elseif ($parentId === $id) {
                         $violations[] = $this->issue('LINEAGE_PARENT_SELF_REFERENCE', $record['event_sequence'], $record['event_id'], 'Artifact cannot be its own parent.', [$id]);
+                    } elseif ($artifacts[$parentId]['event_sequence'] >= $record['event_sequence']) {
+                        $violations[] = $this->issue('LINEAGE_PARENT_NOT_PRIOR_EVENT', $record['event_sequence'], $record['event_id'], 'A derived artifact parent must be registered before the derived output event.', [$id, $parentId]);
                     }
                 }
             }
