@@ -18,7 +18,7 @@ final class ArtifactStoreResolver
         if ($root === false || !is_dir($root) || !is_readable($root)) {
             throw new \\InvalidArgumentException('Artifact store root must be an existing readable directory.');
         }
-        $this->root = rtrim($root, DIRECTORY_SEPARATOR);
+        $this->root = $root === DIRECTORY_SEPARATOR ? '' : rtrim($root, DIRECTORY_SEPARATOR);
     }
 
     /**
@@ -30,7 +30,7 @@ final class ArtifactStoreResolver
         if (!is_array($parts) || ($parts['scheme'] ?? null) !== 'artifact-store'
             || !isset($parts['host']) || !is_string($parts['host'])
             || preg_match('/^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/', $parts['host']) !== 1
-            || isset($parts['query']) || isset($parts['fragment']) || isset($parts['user']) || isset($parts['pass'])) {
+            || isset($parts['query']) || isset($parts['fragment']) || isset($parts['user']) || isset($parts['pass']) || isset($parts['port'])) {
             return ['status' => 'LOCATOR_UNSUPPORTED_OR_INVALID', 'path' => null];
         }
 
