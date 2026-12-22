@@ -171,6 +171,7 @@ AL-184 не определяет media type по содержимому. Он п
 - `algorithm`;
 - `status`;
 - `source_event_count`;
+- `source_head_hash` — optional digest head AL-182, переданный после успешной проверки;
 - `artifact_count`;
 - `verified_artifact_count`;
 - `artifact_reports[artifact_id]`;
