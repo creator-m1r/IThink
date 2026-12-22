@@ -241,6 +241,29 @@ Assessor не доказывает физическую независимост
 
 Нельзя заменять несколько метрик одним средним баллом, скрывающим критическое расхождение. Любая агрегация должна сохранять исходные значения и правило агрегации.
 
+#### 4.5.1 ReproductionComparator v1.0.0
+
+Comparator принимает точный profile (`comparator_id`, `version`, `algorithm`, `sha256`) и два уже предоставленных значения. SHA-256 profile вычисляется по каноническому JSON profile без поля `sha256`. Любое изменение profile после sealing обнаруживается. Digest не аутентифицирует автора и не доказывает момент регистрации.
+
+Поддерживаемые алгоритмы:
+
+- `EXACT_BYTES` — прямое сравнение двух binary-safe byte strings; возвращает SHA-256 и byte length для аудита.
+- `SHA256` — вычисляет SHA-256 каждого переданного byte string и сравнивает digest.
+- `CANONICAL_JSON` — разбирает обе JSON-строки, рекурсивно сортирует ключи объектов, сохраняет порядок массивов и различие JSON number representations; некорректный JSON даёт `INVALID_INPUT`, а не fallback.
+- `NUMERIC_TOLERANCE` — сравнивает конечные числовые значения только при точном совпадении единиц. Не выполняет автоматическое преобразование единиц.
+
+Для численного профиля заранее фиксируются `unit`, неотрицательный конечный `tolerance` и `uncertainty_model`. Модели: `NONE`, `INDEPENDENT_STANDARD_UNCERTAINTY`, `CORRELATED_STANDARD_UNCERTAINTY`. При ненулевой модели обе записи обязаны содержать конечную неотрицательную standard uncertainty. Для коррелированной модели profile обязан содержать `correlation_coefficient` в диапазоне [-1, 1]. Комбинированная неопределённость:
+
+[
+u_c = \sqrt{u_L^2 + u_R^2 - 2\rho u_L u_R}
+]
+
+Профиль также фиксирует неотрицательный `coverage_factor=k`. Сравнение использует guard-band rule: (d=|x_L-x_R|), (L=\max(0,d-ku_c)), (U=d+ku_c). Результат `MATCH`, если (U\le tolerance); `MISMATCH`, если (L>tolerance); иначе `INDETERMINATE`. Это формальная реализация именно объявленного профиля, а не утверждение, что выбранная модель неопределённости или k научно корректны.
+
+Любая отсутствующая неопределённость, несовместимая единица, отрицательный tolerance, нечисловое/бесконечное значение, неподдерживаемая модель или некорректная корреляция дают явный `INVALID_INPUT`/`INVALID_PROFILE`. Модель `NONE` не допускает переданные uncertainty values, чтобы они не игнорировались молча.
+
+Comparator не читает файлы, не проверяет artifact bytes относительно AL-184, не аутентифицирует источник, не выбирает tolerance по результатам и не устанавливает научную истинность. Статус comparator — только результат применения закреплённого алгоритма к переданным значениям.
+
 ## 5. Классы воспроизводимости
 
 Статусы не образуют шкалу научной истинности.
@@ -364,19 +387,22 @@ Assessor не доказывает физическую независимост
 - `AGI_php/src/ExecutionRecordValidator.php` — проверка отдельной записи запуска, original/replay linkage, workflow/environment digests, временных границ, monotonic duration, runner, termination/exit code, step history, artifact references, AL-182 event refs и self-digest. Validator не доказывает подлинность исполнения.
 - `AGI_php/src/ReplayPlanValidator.php` — проверка sealed replay plan, original run/record digest, workflow revision, обязательных входов, required matches, разрешённых различий, environment requirements, acceptance criteria, uncertainty model, nondeterminism, comparator digests, execution constraints, stop conditions, AL-182 event refs, self-digest и revision lineage.
 - `AGI_php/src/EnvironmentIndependenceAssessor.php` — сравнение десяти измерений среды, явные common-cause edges, unknowns и проверка заранее заданных требований без общего балла и без утверждения аутентифицированной независимости.
+- `AGI_php/src/ReproductionComparator.php` — profile-pinned exact bytes, SHA-256, canonical JSON и численное сравнение с явной uncertainty model/guard-band decision rule.
 - `AGI_php/tests/al186_environment_manifest.php` — harness с 18 assertions.
 - `AGI_php/tests/al186_workflow_definition.php` — harness с 17 assertions.
 - `AGI_php/tests/al186_execution_record.php` — harness с 34 assertions.
 - `AGI_php/tests/al186_replay_plan.php` — harness с 42 assertions.
 - `AGI_php/tests/al186_environment_independence.php` — harness с 28 assertions.
-- Все пять harness зарегистрированы в локальном `AGI_php/tests/run.php`; 139 assertions написаны, но не запускались.
+- `AGI_php/tests/al186_reproduction_comparator.php` — harness с 26 assertions.
+- Все шесть harness зарегистрированы в локальном `AGI_php/tests/run.php`; 165 assertions написаны, но не запускались.
 
 EnvironmentIndependenceAssessor намеренно не доказывает независимость физического узла: различие machine identifiers остаётся неаутентифицированным наблюдением. Совпадение runtime, зависимостей, библиотек, контейнера или внешних сервисов фиксируется как возможная общая причина. Неизвестное не трактуется как независимость.
+
+ReproductionComparator применяет только digest-проверенный profile. Численный comparator не преобразует единицы автоматически и может вернуть INDETERMINATE, если интервал неопределённости пересекает границу допуска. Это не заменяет метрологическое обоснование профиля.
 
 ReplayPlanValidator проверяет структуру и контрольную сумму плана, но не доказывает, что план существовал до исполнения. Для этого необходима последующая сквозная проверка доверенной AL-182 event history, времени регистрации и ExecutionRecord. Self-digest не является электронной подписью и не аутентифицирует автора.
 
 Остальные компоненты остаются планируемыми:
-- `ReproductionComparator.php` — диспетчер зарегистрированных comparator profiles; никакой эвристической нормализации по умолчанию.
 - `ReproducibilityReportBuilder.php` — формирование отчёта с явными unknowns/deviations.
 - `ReproducibilityEvidenceVerifier.php` — сквозная проверка ссылок, хешей, событий, preregistration chronology и статусов.
 Встроенные comparator должны быть чистыми функциями над уже проверенными данными. Исполнение workflow выполняется отдельным runner interface с allowlist, sandbox policy, лимитами и журналированием. AL-186 verifier не должен сам запускать эксперимент при проверке пакета.
