@@ -195,7 +195,7 @@ AL-184 не определяет media type по содержимому. Он п
 - `AL184_FAILED` — обнаружено несоответствие байтов, malformed/дублированная идентичность, небезопасный locator или некорректный lineage graph.
 
 Поля claims всегда явно ограничены:
-- `byte_integrity_verified` может быть true только при AL184_BYTE_INTEGRITY_VERIFIED;
+- `byte_integrity_verified` отражает только `byte_integrity_status=VERIFIED` и может быть true даже при общем статусе AL184_INCOMPLETE из-за неполного provenance;
 - `recorder_authenticity_verified=false`;
 - `measurement_authenticity_verified=false`;
 - `scientific_validity_verified=false`;
