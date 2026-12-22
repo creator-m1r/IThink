@@ -3,7 +3,12 @@
 -- Proposal only; DDL is not executed by PHP.
 
 ALTER TABLE ithink_knowledge_history_nodes
-    ADD COLUMN node_metadata_json LONGTEXT NOT NULL AFTER node_fingerprint;
+    ADD COLUMN node_metadata_json LONGTEXT NULL AFTER node_fingerprint;
+
+-- Backfill pre-AL-186.63 nodes before enforcing NOT NULL.
+UPDATE ithink_knowledge_history_nodes SET node_metadata_json='{}' WHERE node_metadata_json IS NULL;
+ALTER TABLE ithink_knowledge_history_nodes
+    MODIFY COLUMN node_metadata_json LONGTEXT NOT NULL;
 
 CREATE TABLE ithink_knowledge_dag_operations (
     operation_id VARCHAR(128) NOT NULL,
