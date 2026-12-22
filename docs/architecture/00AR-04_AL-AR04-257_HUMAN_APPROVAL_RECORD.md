@@ -315,7 +315,7 @@ REJECT и REQUEST_MORE_EVIDENCE также сохраняются как под�
 36. Решение содержит точный workflow definition digest.
 37. Разрешён только INDEPENDENT_REPLAY_ONCE.
 38. max_attempts строго равен 1.
-39. Nonce содержит 128–512 бит hex entropy.
+39. Nonce содержит 256–512 бит hex entropy.
 40. Decision ID становится AL-182 event ID.
 41. Решение содержит непустое объяснение.
 42. Approval TTL положителен.
@@ -398,4 +398,4 @@ AL-258 не должен начинать запуск, пока не реали
 
 В `AGI_php/tests/al257_human_approval_record.php` добавлены 11 синтетических assertion calls: создание исходного AL-182 experiment, проверка сертификата/решения, сохранение APPROVE, отсутствие execution authorization, защита от повторного nonce, отказ при изменённой подписи, tampered report, неверном trust root и повторная проверка ledger integrity.
 
-Все assertions написаны, но не запускались. EXP-133 содержит 60 ручных сценариев, все NOT_STARTED. PHP lint, полный suite, CI и реальные human signatures не запускались.
+Все assertions написаны, но не запускались. EXP-133 содержит 90 ручных сценариев, все NOT_STARTED. PHP lint, полный suite, CI и реальные human signatures не запускались.
