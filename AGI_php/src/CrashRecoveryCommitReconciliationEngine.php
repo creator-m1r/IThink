@@ -220,14 +220,15 @@ final class CrashRecoveryCommitReconciliationEngine
     {
         $modelId = (string)$operation['model_id'];
         $revision = (int)$operation['revision'];
-        if ((int)($operation['expected_parent_known'] ?? 0) !== 1) {
+        $parentKnown = (int)($operation['expected_parent_known'] ?? 0) === 1;
+        if (!$parentKnown && $operation['status'] === 'STARTED') {
             return $this->assessment('RECOVERY_REQUIRED', 'LEGACY_EXPECTED_PARENT_UNKNOWN', [
                 'operation_status'=>$operation['status'],
                 'revision'=>$revision,
             ]);
         }
-        $expectedParent = $operation['expected_parent_revision'] === null
-            ? null : (int)$operation['expected_parent_revision'];
+        $expectedParent = $parentKnown && $operation['expected_parent_revision'] !== null
+            ? (int)$operation['expected_parent_revision'] : null;
 
         $snapshotStmt = $this->pdo->prepare(
             'SELECT snapshot_id, model_id, revision, parent_revision, snapshot_json, model_json, '
@@ -259,7 +260,11 @@ final class CrashRecoveryCommitReconciliationEngine
             ]);
         }
 
-        $integrity = $this->verifyStoredSnapshot($snapshotRow, $operation);
+        $verificationOperation = $operation;
+        if (!$parentKnown && $operation['status'] === 'COMMITTED') {
+            $verificationOperation['expected_parent_revision'] = $snapshotRow['parent_revision'];
+        }
+        $integrity = $this->verifyStoredSnapshot($snapshotRow, $verificationOperation);
         if (!($integrity['valid'] ?? false)) {
             return $this->assessment('RECOVERY_REQUIRED', 'SNAPSHOT_OR_DEPENDENCY_INTEGRITY_FAILED', [
                 'integrity'=>$integrity,'head_revision'=>$headRevision,
@@ -268,6 +273,7 @@ final class CrashRecoveryCommitReconciliationEngine
 
         $parent = $snapshotRow['parent_revision'] === null
             ? null : (int)$snapshotRow['parent_revision'];
+        if (!$parentKnown && $operation['status'] === 'COMMITTED') $expectedParent = $parent;
         if ($parent !== $expectedParent) {
             return $this->assessment('RECOVERY_REQUIRED', 'PARENT_REVISION_MISMATCH', [
                 'snapshot_parent_revision'=>$parent,'expected_parent_revision'=>$expectedParent,
