@@ -750,6 +750,7 @@ Implemented initial PHP slice:
 - `src/EnvironmentIndependenceAssessor.php` — dimension-by-dimension comparison of host identity, hardware profile, OS, runtime, container, resource limits, libraries, lockfiles, external services and capture implementation; preserves unknowns and common-cause edges without a scalar score or authenticated-independence claim.
 - `src/ReproductionComparator.php` — digest-pinned exact-byte, SHA-256, canonical-JSON and numeric-tolerance comparators; numerical results preserve units, declared uncertainty model and MATCH/MISMATCH/INDETERMINATE guard-band outcome.
 - `src/ReproducibilityEvidenceVerifier.php` — cross-validates original/replay records, manifests, workflow, replay plan, supplied artifact bytes, AL-182 event history, per-run event heads and preregistration chronology; re-evaluates required matches against pinned expected values.
+- `src/ReproducibilityReportBuilder.php` — builds a digest-linked, machine-readable and human-oriented report with PASS/FAIL/UNKNOWN checks, preserved findings/evidence sections, bounded claims, limitations and next actions; it never re-verifies or upgrades the source verdict.
 Run the end-to-end harness locally with `php tests/al186_reproducibility_evidence.php`; run all registered tests with `php tests/run.php`. These commands are documented for the owner; they have not been run in this work session.
 
 Focused harnesses:
@@ -760,11 +761,13 @@ Focused harnesses:
 - `tests/al186_environment_independence.php` — 33 assertions.
 - `tests/al186_reproduction_comparator.php` — 29 assertions.
 - `tests/al186_reproducibility_evidence.php` — 33 assertions.
-- All seven are registered in `tests/run.php`; 211 assertions are authored but have not been executed.
+- `tests/al186_reproducibility_report.php` — 30 assertions.
+- All eight are registered in `tests/run.php`; 241 assertions are authored but have not been executed.
 
 ReplayPlanValidator verifies plan structure and its self-digest, but a self-digest does not prove that the plan existed before execution or authenticate its author. Temporal preregistration must be verified against trusted AL-182 event history and later execution records.
-ReproducibilityEvidenceVerifier currently treats acceptance criteria as NOT_EVALUATED and therefore never promotes a bundle to REPRODUCED. It verifies only declared required matches and the supplied evidence graph. AL-182 hash-chain validity does not authenticate the exporter or trusted time source.
+When one or more acceptance criteria are declared, ReproducibilityEvidenceVerifier marks them NOT_EVALUATED and cannot return a positive reproduction verdict until a source-bound evaluator exists. A plan with zero acceptance criteria may receive a bounded result for structural checks and required matches only; this does not establish scientific acceptability. AL-182 hash-chain validity does not authenticate the exporter or trusted time source.
+ReproducibilityReportBuilder preserves the source verdict and digest-links its output. It does not re-run the verifier, authenticate the source report, or elevate missing/unknown checks.
 
 EnvironmentIndependenceAssessor compares observed dimensions but cannot authenticate host identity or prove physical independence. ReproductionComparator compares only supplied values and does not verify external artifact bytes or establish scientific validity. The implementation is an unvalidated initial slice, not a complete AL-186 runtime. No independent replay or scientific reproducibility claim is made. Manual validation only; GitHub Actions/CI must not be used without explicit owner approval.
 
-Contract: `docs/human-thought-algorithms/186_COMPUTATIONAL_ENVIRONMENT_CAPTURE_AND_INDEPENDENT_REPRODUCTION.md`. Research: `docs/sources/14_COMPUTATIONAL_ENVIRONMENT_PROVENANCE_AND_REPRODUCIBILITY.md`. Validation plan: `docs/experiments/118_AL186_ENVIRONMENT_AND_REPRODUCIBILITY_VALIDATION_PLAN.md` (143 scenarios, NOT_STARTED).
+Contract: `docs/human-thought-algorithms/186_COMPUTATIONAL_ENVIRONMENT_CAPTURE_AND_INDEPENDENT_REPRODUCTION.md`. Research: `docs/sources/14_COMPUTATIONAL_ENVIRONMENT_PROVENANCE_AND_REPRODUCIBILITY.md`. Validation plan: `docs/experiments/118_AL186_ENVIRONMENT_AND_REPRODUCIBILITY_VALIDATION_PLAN.md` (155 scenarios, NOT_STARTED).
