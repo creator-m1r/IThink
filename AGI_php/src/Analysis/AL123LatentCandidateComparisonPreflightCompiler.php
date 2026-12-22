@@ -190,6 +190,16 @@ final class AL123LatentCandidateComparisonPreflightCompiler
         if (($evidence['residual_status'] ?? null) !== 'VERIFIED_REPRODUCIBLE') {
             throw new InvalidArgumentException('AL272_RESIDUALS_NOT_VERIFIED_REPRODUCIBLE');
         }
+        if (($evidence['residual_pattern_status'] ?? null) !== 'ASSESSED_PATTERN') {
+            throw new InvalidArgumentException('AL272_RESIDUAL_PATTERN_NOT_ASSESSED_OR_ABSENT');
+        }
+        if (($evidence['common_dependence_status'] ?? null) !== 'ASSESSED_SHARED_DEPENDENCE') {
+            throw new InvalidArgumentException('AL272_COMMON_DEPENDENCE_NOT_ESTABLISHED_FOR_CANDIDATE_INTAKE');
+        }
+        if (($evidence['measurement_audit_status'] ?? null) !== 'ASSESSED_NO_BLOCKING_ARTIFACT'
+            || ($evidence['selection_audit_status'] ?? null) !== 'ASSESSED_NO_BLOCKING_SELECTION') {
+            throw new InvalidArgumentException('AL272_MEASUREMENT_OR_SELECTION_AUDIT_NOT_CLEARED');
+        }
         $records = $evidence['residual_records'] ?? null;
         if (!is_array($records) || !array_is_list($records) || $records === []) {
             throw new InvalidArgumentException('AL272_RESIDUAL_RECORDS_REQUIRED');
@@ -276,6 +286,10 @@ final class AL123LatentCandidateComparisonPreflightCompiler
             'evidence_id' => $evidence['evidence_id'],
             'evidence_version' => $evidence['evidence_version'],
             'residual_set_sha256' => $computed,
+            'residual_pattern_status' => $evidence['residual_pattern_status'],
+            'common_dependence_status' => $evidence['common_dependence_status'],
+            'measurement_audit_status' => $evidence['measurement_audit_status'],
+            'selection_audit_status' => $evidence['selection_audit_status'],
             'residual_formula_ref' => $evidence['residual_formula_ref'],
             'baseline_model_id' => $evidence['baseline_model_id'],
             'baseline_model_version' => $evidence['baseline_model_version'],
