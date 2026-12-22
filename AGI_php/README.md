@@ -1002,3 +1002,14 @@ The output contains sorted request/object manifests, exact owner revisions, hash
 Limits: 256 request entries, 1 MiB canonical request, 256 unique ObjectRefs, and 16 MiB aggregate canonical content. Content is omitted whole when it exceeds the remaining budget; it is never truncated.
 
 Focused harness: tests/al272_72_owner_resolution_batch.php (43 authored assertions; NOT RUN). EXP-196: 114 scenarios, NOT_STARTED. PHP lint and tests are NOT RUN; GitHub Actions/CI are NOT_INVOKED. No migration or second store was added.
+
+
+## AL-AR04-272-73 — Evidence Snapshot Verification and DID Input Binding
+
+Added Analysis\EvidenceSnapshotIntegrationService::verifyAndBind(). This read-only gate independently recomputes the AL-272-72 snapshot digest, validates the exact request-manifest/request-result/object-result joins, verifies each resolved ObjectRef and rehashes canonical owner content. It then requires a one-to-one mapping between every required batch request, each DID input descriptor and exactly one persisted graph node. Expected hash, actual owner hash, content hash, node hash and epistemic type must agree.
+
+Optional unrelated requests remain visible as unused; unresolved optional requests do not block a DID whose required inputs are complete. Incomplete required batches, unused required requests, ambiguous duplicate mappings, hash/revision substitution and malformed snapshot envelopes fail closed. The receipt contains exact binding references and hashes, not copied source payloads.
+
+AL-272-73 does not invoke AL-272-69/70 or persist its receipt. AL-272-70 continues to reject external owners with OWNER_ADAPTER_REQUIRED; this verifier does not bypass that boundary.
+
+Focused harness: tests/al272_73_evidence_snapshot_integration.php (48 authored assertions; NOT RUN). EXP-197: 146 scenarios, NOT_STARTED. PHP lint and tests are NOT RUN; GitHub Actions/CI are NOT_INVOKED. No migration or second store was added.
