@@ -219,7 +219,9 @@ final class ReproducibilityReportBuilder
         $artifacts = is_array($source['artifact_verification'] ?? null) ? $source['artifact_verification'] : [];
         $checks = is_array($source['checks'] ?? null) ? $source['checks'] : [];
         $acceptanceResults = is_array($acceptance['results'] ?? null) ? $acceptance['results'] : [];
-        $acceptanceResultsConsistent = is_int($acceptance['criterion_count'] ?? null)
+        $acceptanceResultsConsistent = is_array($acceptance['results'] ?? null)
+            && array_is_list($acceptanceResults)
+            && is_int($acceptance['criterion_count'] ?? null)
             && $acceptance['criterion_count'] > 0
             && count($acceptanceResults) === $acceptance['criterion_count']
             && ($acceptance['passed_count'] ?? null) === $acceptance['criterion_count']
@@ -229,7 +231,15 @@ final class ReproducibilityReportBuilder
         foreach ($acceptanceResults as $criterionResult) {
             $acceptanceResultsConsistent = $acceptanceResultsConsistent
                 && is_array($criterionResult)
-                && ($criterionResult['status'] ?? null) === 'PASS';
+                && ($criterionResult['status'] ?? null) === 'PASS'
+                && $this->measurementEvidenceIsConsistent($criterionResult['details']['original'] ?? null)
+                && $this->measurementEvidenceIsConsistent($criterionResult['details']['replay'] ?? null);
+            if ($acceptanceResultsConsistent) {
+                $originalArtifact = $criterionResult['details']['original']['source']['artifact_id'];
+                $replayArtifact = $criterionResult['details']['replay']['source']['artifact_id'];
+                $acceptanceResultsConsistent = $originalArtifact !== $replayArtifact
+                    && $criterionResult['details']['original']['unit'] === $criterionResult['details']['replay']['unit'];
+            }
         }
         if (($claims['reproduction_established'] ?? false) !== true
             || ($source['issues'] ?? null) !== []
@@ -268,6 +278,34 @@ final class ReproducibilityReportBuilder
             }
         }
         return true;
+    }
+
+    private function measurementEvidenceIsConsistent(mixed $measurement): bool
+    {
+        if (!is_array($measurement)
+            || (!is_int($measurement['value'] ?? null) && !is_float($measurement['value'] ?? null))
+            || !is_finite((float) ($measurement['value'] ?? NAN))
+            || !is_string($measurement['unit'] ?? null)
+            || trim($measurement['unit']) === '') {
+            return false;
+        }
+        $source = $measurement['source'] ?? null;
+        if (!is_array($source)
+            || !is_string($source['artifact_id'] ?? null)
+            || trim($source['artifact_id']) === ''
+            || !is_string($source['sha256'] ?? null)
+            || preg_match('/^[a-f0-9]{64}$/', $source['sha256']) !== 1
+            || !is_int($source['byte_length'] ?? null)
+            || $source['byte_length'] < 0
+            || !is_string($source['json_pointer'] ?? null)
+            || $source['json_pointer'] === ''
+            || $source['json_pointer'][0] !== '/') {
+            return false;
+        }
+        $uncertainty = $measurement['standard_uncertainty'] ?? null;
+        return $uncertainty === null
+            || ((is_int($uncertainty) || is_float($uncertainty))
+                && is_finite((float) $uncertainty) && $uncertainty >= 0);
     }
 
     private function mapVerdict(string $status, string $assessment): string
