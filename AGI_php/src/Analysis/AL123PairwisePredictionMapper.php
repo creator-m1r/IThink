@@ -41,6 +41,16 @@ final class AL123PairwisePredictionMapper
             || ($intake['source_matrix']['decision'] ?? null) !== 'NO_HYPOTHESIS_SELECTED') {
             throw new InvalidArgumentException('AL266_INVALID_AL265_INTAKE_PACKET');
         }
+        $packetDigest = $intake['packet_sha256'] ?? null;
+        if (!is_string($packetDigest) || preg_match('/^[a-f0-9]{64}$/D', $packetDigest) !== 1) {
+            throw new InvalidArgumentException('AL266_AL265_PACKET_DIGEST_INVALID');
+        }
+        $packetWithoutDigest = $intake;
+        unset($packetWithoutDigest['packet_sha256']);
+        $expectedPacketDigest = hash('sha256', $this->canonicalJson($packetWithoutDigest));
+        if (!hash_equals($expectedPacketDigest, $packetDigest)) {
+            throw new InvalidArgumentException('AL266_AL265_PACKET_DIGEST_MISMATCH');
+        }
         if (!array_is_list($operationalizations)) {
             throw new InvalidArgumentException('AL266_OPERATIONALIZATIONS_MUST_BE_LIST');
         }
