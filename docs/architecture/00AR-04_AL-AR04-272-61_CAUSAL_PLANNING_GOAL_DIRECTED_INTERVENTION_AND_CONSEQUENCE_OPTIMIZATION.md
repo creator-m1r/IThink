@@ -1014,3 +1014,21 @@ All modules remain NOT_IMPLEMENTED until source code, fixtures and tests exist.
 - NASA. *SEH 6.1 Technical Planning* (scope, resources, interfaces and risk). https://www.nasa.gov/reference/6-1-technical-planning/
 
 References inform architecture and engineering practice; they do not establish that IThink has implemented, verified or validated these mechanisms.
+
+
+### AL272-61-40 — Portable plan package and controlled transfer
+Package a plan for review or transfer between compatible IThink installations while preserving its goal, baseline, action-schema, causal-model, constraint, objective, uncertainty, search, verification and provenance dependencies. The package must declare missing dependencies and compatibility limits; import creates a quarantined proposal, never an approved or executable plan.
+
+**Inputs:** immutable PlanRecord; referenced baseline/model/action artifacts; schema compatibility rules; export policy. **Outputs:** content-addressed plan package, dependency manifest, compatibility report and import review record. **Failure behavior:** reject incomplete or incompatible package, retain diagnostic and do not create an executable handoff.
+
+**Invariants**
+- **I391.** Export preserves the exact plan version and content hash.
+- **I392.** Every external dependency is listed with version and hash.
+- **I393.** Missing dependencies are never silently substituted.
+- **I394.** Import verifies package integrity before parsing trusted semantics.
+- **I395.** Imported plans enter quarantine or review state.
+- **I396.** Import never transfers approval or execution authority.
+- **I397.** Compatibility is checked for goal, actions, models, constraints and schemas.
+- **I398.** Incompatible packages retain an explanatory diagnostic.
+- **I399.** Export/import events are auditable and provenance-linked.
+- **I400.** A portable plan remains hypothetical until separately reviewed and authorized.
