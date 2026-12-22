@@ -532,11 +532,13 @@ final class ResearchObjectPackager
                         if (!is_array($evidenceEntry) || ($evidenceEntry['status'] ?? null) !== 'BYTE_INTEGRITY_VERIFIED') {
                             $errors[] = 'PACKAGE_INCLUDED_ARTIFACT_NOT_VERIFIED_BY_AL184:' . $id;
                         }
-                        if (($item['sha256'] ?? null) !== ($expectedRef['sha256'] ?? null)
+                        if (!is_string($item['sha256'] ?? null) || !is_string($expectedRef['sha256'] ?? null)
+                            || !hash_equals(strtolower($item['sha256']), strtolower($expectedRef['sha256']))
                             || ($item['byte_length'] ?? null) !== ($expectedRef['byte_length'] ?? null)
                             || ($item['media_type'] ?? null) !== ($expectedRef['media_type'] ?? null)
                             || ($item['role'] ?? null) !== ($expectedRef['role'] ?? null)
-                            || ($evidenceEntry['expected_sha256'] ?? null) !== ($expectedRef['sha256'] ?? null)
+                            || !is_string($evidenceEntry['expected_sha256'] ?? null)
+                            || !hash_equals(strtolower($evidenceEntry['expected_sha256']), strtolower($expectedRef['sha256']))
                             || ($evidenceEntry['expected_byte_length'] ?? null) !== ($expectedRef['byte_length'] ?? null)
                             || ($evidenceEntry['locator'] ?? null) !== ($expectedRef['locator'] ?? null)
                             || ($evidenceEntry['media_type'] ?? null) !== ($expectedRef['media_type'] ?? null)
