@@ -217,12 +217,24 @@ final class ReproducibilityReportBuilder
         $acceptance = is_array($source['acceptance_criteria'] ?? null) ? $source['acceptance_criteria'] : [];
         $artifacts = is_array($source['artifact_verification'] ?? null) ? $source['artifact_verification'] : [];
         $checks = is_array($source['checks'] ?? null) ? $source['checks'] : [];
+        $acceptanceResults = is_array($acceptance['results'] ?? null) ? $acceptance['results'] : [];
+        $acceptanceResultsConsistent = is_int($acceptance['criterion_count'] ?? null)
+            && $acceptance['criterion_count'] > 0
+            && count($acceptanceResults) === $acceptance['criterion_count']
+            && ($acceptance['passed_count'] ?? null) === $acceptance['criterion_count']
+            && ($acceptance['failed_count'] ?? null) === 0
+            && ($acceptance['indeterminate_count'] ?? null) === 0
+            && ($acceptance['not_evaluated_count'] ?? null) === 0;
+        foreach ($acceptanceResults as $criterionResult) {
+            $acceptanceResultsConsistent = $acceptanceResultsConsistent
+                && is_array($criterionResult)
+                && ($criterionResult['status'] ?? null) === 'PASS';
+        }
         if (($claims['reproduction_established'] ?? false) !== true
             || ($source['issues'] ?? null) !== []
             || ($comparisons['status'] ?? null) !== 'ALL_MATCHED'
             || ($acceptance['status'] ?? null) !== 'ALL_PASSED'
-            || !is_int($acceptance['criterion_count'] ?? null)
-            || $acceptance['criterion_count'] < 1
+            || !$acceptanceResultsConsistent
             || ($artifacts['status'] ?? null) !== 'VERIFIED') {
             return false;
         }
