@@ -133,6 +133,27 @@ al186IndependenceCheck(
     $assessor->assess($left, $changedDependencies)['dimensions']['dependency_lockfiles']['status'] === 'DISTINCT',
     'different lockfile digest is visible'
 );
+$emptyServices = $right;
+$emptyServices['external_services'] = [];
+al186IndependenceCheck(
+    $assessor->assess($left, $emptyServices)['dimensions']['external_services']['status'] === 'UNKNOWN',
+    'empty service inventory is not mistaken for proof of no shared service'
+);
+
+$unknownLibraryVersion = $right;
+$unknownLibraryVersion['libraries'][1]['version'] = null;
+al186IndependenceCheck(
+    $assessor->assess($left, $unknownLibraryVersion)['dimensions']['loaded_libraries']['status'] === 'UNKNOWN',
+    'missing library version is not treated as an observed equal value'
+);
+
+$unknownCaptureDigest = $right;
+$unknownCaptureDigest['capture_tool']['source_sha256'] = null;
+al186IndependenceCheck(
+    $assessor->assess($left, $unknownCaptureDigest)['dimensions']['capture_implementation']['status'] === 'PARTIALLY_KNOWN',
+    'capture tool declaration without source digest is not treated as verified shared implementation'
+);
+
 
 $invalidManifest = $right;
 $invalidManifest['schema_version'] = '999';
@@ -146,4 +167,4 @@ $noRequirements = $assessor->assess($left, $right);
 al186IndependenceCheck($noRequirements['requirements']['status'] === 'NOT_EVALUATED', 'absence of declared requirements is not reported as a successful assessment');
 
 
-echo "AL-186 environment independence harness: 28 assertions authored.\n";
+echo "AL-186 environment independence harness: 31 assertions authored.\n";
