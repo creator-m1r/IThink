@@ -130,7 +130,10 @@ final class FullHistoryPortableKnowledgeArchive
                 'chain_fingerprint'=>$link];
             $previousChain=$link;
 
-            $packageReport=$this->packageVerifier->verify($package);
+            try{$packageReport=$this->packageVerifier->verify($package);}
+            catch(Throwable $e){
+                $packageReport=['status'=>'VERIFICATION_ERRORS','summary'=>null,'exception_code'=>$this->safeCode($e)];
+            }
             $revisionReports[]=['revision'=>$revision,'status'=>$packageReport['status']??'UNKNOWN',
                 'summary'=>$packageReport['summary']??null];
             if(($packageReport['status']??'VERIFICATION_ERRORS')==='VERIFICATION_ERRORS')
@@ -176,9 +179,9 @@ final class FullHistoryPortableKnowledgeArchive
             }
         }
 
-        if(is_array($manifest)&&$manifest!==$manifestExpected)
+        if(is_array($manifest)&&$this->json($manifest)!==$this->json($manifestExpected))
             $findings[]=$this->finding('INTEGRITY','ARCHIVE_MANIFEST_DIFFERS_FROM_PACKAGES','ERROR');
-        if(is_array($chain)&&$chain!==$chainExpected)
+        if(is_array($chain)&&$this->json($chain)!==$this->json($chainExpected))
             $findings[]=$this->finding('INTEGRITY','REVISION_CHAIN_FINGERPRINT_MISMATCH','ERROR');
         if(count($packageByRevision)!==count($packages))
             $findings[]=$this->finding('STRUCTURAL','REVISION_PACKAGE_COVERAGE_INVALID','ERROR');
