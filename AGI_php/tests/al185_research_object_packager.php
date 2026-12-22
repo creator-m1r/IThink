@@ -4,6 +4,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/../src/autoload.php';
 
 use IThink\AgiPhp\ArtifactStoreResolver;
+use IThink\AgiPhp\ExperimentEventLedger;
 use IThink\AgiPhp\ResearchObjectPackager;
 
 function al185Check(bool $condition, string $message): void
@@ -24,7 +25,7 @@ $bytes = "IThink AL-185 source measurement\n";
 $sourcePath = $experimentStore . DIRECTORY_SEPARATOR . 'sensor.bin';
 file_put_contents($sourcePath, $bytes);
 $sha256 = hash('sha256', $bytes);
-$headHash = hash('sha256', 'AL-185 verified event ledger head');
+$headHash = null;
 
 $captureContext = [
     'equipment_ref' => ['id' => 'SENSOR-01', 'version' => '1.0'],
@@ -53,9 +54,13 @@ $events = [[
     'reason' => 'Register primary sensor output.',
     'payload' => ['capture_context' => $captureContext],
     'artifact_refs' => [$artifactRef],
-    'previous_event_hash' => str_repeat('0', 64),
-    'event_hash' => str_repeat('a', 64),
+    'previous_event_hash' => ExperimentEventLedger::GENESIS_HASH,
+    'event_hash' => str_repeat('0', 64),
 ]];
+$eventHashInput = $events[0];
+unset($eventHashInput['event_hash']);
+$events[0]['event_hash'] = hash('sha256', ExperimentEventLedger::canonicalJson($eventHashInput));
+$headHash = $events[0]['event_hash'];
 $ledgerIntegrity = [
     'status' => 'AL182_INTEGRITY_VERIFIED_LOCAL',
     'head_hash' => $headHash,
