@@ -466,3 +466,9 @@ AL-186: спецификация L1 и начальный PHP-срез (Environm
 
 - [AL-AR04-272-35 — Metareasoning, Cognitive Control and Computational Resource Allocation](docs/architecture/00AR-04_AL-AR04-272-35_METAREASONING_COGNITIVE_CONTROL_AND_COMPUTATIONAL_RESOURCE_ALLOCATION.md) — оценка ценности вычислений, распределение CPU/RAM/GPU/времени/токенов, управление anytime-алгоритмами, остановка, продолжение и переключение методов.
 - [EXP-159 — проверка метарассуждения и распределения ресурсов](docs/experiments/159_AL272_35_METAREASONING_AND_RESOURCE_ALLOCATION_VALIDATION_PLAN.md) — 160 сценариев, NOT_STARTED.
+
+
+## Управление вниманием и динамическая рабочая память
+
+- [AL-AR04-272-36 — Attention Allocation, Salience Detection and Dynamic Working Memory Management](docs/architecture/00AR-04_AL-AR04-272-36_ATTENTION_ALLOCATION_SALIENCE_DETECTION_AND_DYNAMIC_WORKING_MEMORY.md) — раздельная оценка целевой релевантности, стимульной заметности и истории отбора; управление рабочим набором, фокусом, прерываниями и возвращением к задачам.
+- [EXP-160 — проверка внимания и рабочей памяти](docs/experiments/160_AL272_36_ATTENTION_AND_WORKING_MEMORY_VALIDATION_PLAN.md) — 146 сценариев, NOT_STARTED.
