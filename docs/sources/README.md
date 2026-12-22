@@ -22,6 +22,7 @@
 | [07_CONCEPT_CATEGORIZATION_COMPOSITION_AND_RELATIONAL_LEARNING.md](07_CONCEPT_CATEGORIZATION_COMPOSITION_AND_RELATIONAL_LEARNING.md) | Категоризация, композиционное образование понятий, реляционное обучение и перенос; AL-179 |
 | [08_ANALOGICAL_REASONING_STRUCTURE_MAPPING_AND_SCIENTIFIC_TRANSFER.md](08_ANALOGICAL_REASONING_STRUCTURE_MAPPING_AND_SCIENTIFIC_TRANSFER.md) | Структурное отображение, дальние аналогии, дисаналогии и научный перенос; AL-180 |
 | [09_FALSIFIABILITY_EXPERIMENT_PROTOCOL_AUDIT_AND_SEQUENTIAL_TESTING.md](09_FALSIFIABILITY_EXPERIMENT_PROTOCOL_AUDIT_AND_SEQUENTIAL_TESTING.md) | Фальсифицируемость, аудит экспериментальных протоколов, preregistration и последовательные тесты; AL-181 |
+| [10_EXPERIMENTAL_DATA_PROVENANCE_EVENT_SOURCING_AND_INTEGRITY.md](10_EXPERIMENTAL_DATA_PROVENANCE_EVENT_SOURCING_AND_INTEGRITY.md) | Происхождение экспериментальных данных, FAIR, raw data, event history и криптографическая целостность; AL-182 |
 | `03_SOURCE_CARDS/` | (будет создаваться) индивидуальные карточки источников и их связи с алгоритмами. Каталог ещё не создан, поэтому ссылка на него не оформляется как переход |
 
 ## Преобразование исторического опыта
