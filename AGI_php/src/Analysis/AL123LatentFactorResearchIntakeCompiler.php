@@ -6,7 +6,7 @@ namespace IThink\AgiPhp\Analysis;
 use InvalidArgumentException;
 
 /**
- * AL-AR04-271 — Evidence-gated intake compiler for AL-89 latent-factor research.
+ * AL-AR04-271 — Evidence-gated intake compiler for AL-122 latent-common-cause review.
  *
  * This component does not discover, instantiate, estimate or assert a latent
  * variable. It validates an AL-270 coverage-gap artifact against its original
