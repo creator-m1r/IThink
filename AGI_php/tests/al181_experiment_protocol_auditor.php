@@ -27,6 +27,7 @@ $plan = [
     'question_id' => 'Q-PUMP-01',
     'hypothesis_set_version' => '1',
     'objective' => 'Test the flow response to rotational speed.',
+    'treatment_or_intervention' => 'set rotational speed to preregistered levels',
     'design_variables' => ['rotational_speed'],
     'controls' => ['baseline speed'],
     'independent_variables' => ['rotational_speed'],
@@ -44,6 +45,7 @@ $plan = [
     'stopping_rules' => ['stop after five valid repetitions or safety threshold'],
     'safety_environmental_constraints' => 'guarded test rig; pressure and temperature limits enforced',
     'authorization_requirements' => 'operator approval before test',
+    'resource_estimate' => 'one hour of rig time and operator availability',
     'reproducibility_package' => 'protocol, calibration certificate, raw data schema, code version and seed',
     'rollback_or_abort_conditions' => ['stop on leakage or overpressure'],
 ];
