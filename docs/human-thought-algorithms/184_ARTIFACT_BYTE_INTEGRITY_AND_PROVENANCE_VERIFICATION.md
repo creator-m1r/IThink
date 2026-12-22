@@ -66,7 +66,7 @@ AL-184 не определяет media type по содержимому. Он п
 
 ### 3.3 Дополнительные поля происхождения
 
-Для производного артефакта с ролью, начинающейся на `DERIVED_`, требуются:
+Для производного артефакта с ролью, начинающейся на `DERIVED_`, запрещено использовать event_type `RAW_ARTIFACT_REGISTERED`; выход должен быть прикреплён к событию, которое заявлено как выполнившее преобразование. Для него требуются:
 - `source_artifact_ids: string[]` — непустой список уникальных родителей;
 - `derivation.software_ref = {id, version}`;
 - `derivation.workflow_ref = {id, version}`;
@@ -172,8 +172,10 @@ AL-184 не определяет media type по содержимому. Он п
 - `status`;
 - `source_event_count`;
 - `source_head_hash` — optional digest head AL-182, переданный после успешной проверки;
-- `artifact_count`;
+- `artifact_reference_count` — все переданные refs, включая ошибочные и дублирующие;
+- `artifact_count` — число уникальных зарегистрированных artifact_id;
 - `verified_artifact_count`;
+- `byte_integrity_status` — VERIFIED / INCOMPLETE / FAILED / NOT_ASSESSED;
 - `artifact_reports[artifact_id]`;
 - `lineage`;
 - `violations[]`;
