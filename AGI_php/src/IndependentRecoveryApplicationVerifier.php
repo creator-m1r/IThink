@@ -209,7 +209,10 @@ final class IndependentRecoveryApplicationVerifier
                 $expectedRoles=self::ROLES;sort($expectedRoles,SORT_STRING);
                 if($roles!==$expectedRoles||(int)($entry['payload']['reject_count']??-1)!==0
                     ||($entry['payload']['distinct_actors']??false)!==true
-                    ||($entry['payload']['duplicate_support_roles']??[])!==[])
+                    ||($entry['payload']['duplicate_support_roles']??[])!==[]
+                    ||($entry['payload']['same_evidence']??false)!==true
+                    ||($entry['payload']['same_classification']??false)!==true
+                    ||($entry['payload']['resolution_allowed']??false)!==true)
                     $add('READY_EVALUATION_QUORUM_PAYLOAD_INVALID');
                 $ready[]=$entry;
             }
