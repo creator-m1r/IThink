@@ -215,7 +215,7 @@ Source added:
 - `AGI_php/src/Analysis/DerivedInsightDossierValidator.php`
 - `AGI_php/tests/al272_69_derived_insight_dossier_validator.php`
 
-The focused test source contains 57 authored assertions. The validator is source-added, but tests and PHP lint have NOT been run. EXP-193 scenarios are defined separately and remain NOT_STARTED. No schema migration, SQL table, Memory Core mutation, GitHub Actions run or CI invocation was performed.
+The focused test source contains 64 authored assertions. The validator is source-added, but tests and PHP lint have NOT been run. EXP-193 scenarios are defined separately and remain NOT_STARTED. No schema migration, SQL table, Memory Core mutation, GitHub Actions run or CI invocation was performed.
 
 The current implementation is a pure first validator. It does not yet resolve external ObjectRefs, validate owner review signatures, perform scientific checks or integrate a dossier assembly service. These are explicit non-goals, not implied capabilities.
 
@@ -336,7 +336,7 @@ The current implementation is a pure first validator. It does not yet resolve ex
 113. No migration is introduced.
 114. No duplicate repository is introduced.
 115. No parallel canonical knowledge store is introduced.
-116. Test and runtime status are reported honestly.\n117. ObjectRef text fields must be valid UTF-8.\n118. Procedure ObjectRef values must pin an exact revision.\n119. Owner-validation references must pin an exact revision.\n120. Edge context or scope cannot be an empty placeholder.\n121. Derivation-cycle detection is iterative and does not recurse over graph depth.\n122. All alternative producers of a premise node participate in cycle detection.\n123. Invalid node ObjectRefs are not re-canonicalized during input coverage checks.
+116. Test and runtime status are reported honestly.\n117. ObjectRef text fields must be valid UTF-8.\n118. Procedure ObjectRef values must pin an exact revision.\n119. Owner-validation references must pin an exact revision.\n120. Edge context or scope cannot be an empty placeholder.\n121. Derivation-cycle detection is iterative and does not recurse over graph depth.\n122. All alternative producers of a premise node participate in cycle detection.\n123. Invalid node ObjectRefs are not re-canonicalized during input coverage checks.\n124. Knowledge snapshot identity is non-empty.\n125. Knowledge snapshot revision is exact and positive.\n126. Knowledge snapshot content hash uses SHA-256 syntax.\n127. Unknown knowledge snapshot fields are rejected.\n128. Alternative, residual, prediction, falsifier and limitation records have typed unique identities.\n129. Owner review references pin exact revisions.\n130. Assumptions declare ASSUMPTION epistemic type explicitly.
 
 ## 13. Next steps
 
