@@ -198,7 +198,7 @@ final class IndependentKnowledgeSnapshotVerifier
         if($issues!==[])return ['valid'=>false,'issues'=>$issues];
         ksort($props,SORT_STRING);ksort($pairs,SORT_STRING);
         $normalized=['proposition_ids'=>array_keys($props),'rule_ids'=>array_column($rules,'rule_id'),
-            'rules'=>$rules,'contradiction_pairs'=>array_values($pairs)];
+            'rules'=>$rules,'contradiction_pairs'=>array_values($pairs),'issues'=>[]];
         $forward=[];$reverse=[];$byConclusion=[];
         foreach($rules as $rule){
             $rid=$rule['rule_id'];$target=$rule['conclusion_id'];$byConclusion[$target][]=$rid;
