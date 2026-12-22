@@ -138,7 +138,7 @@ final class GuardedDagRecoveryExecutor
                 if($attestation['attestation']==='REJECT'){$rejects++;continue;}
                 if($attestation['attestation']==='SUPPORT'){
                     if(isset($support[$attestation['actor_role']]))
-                        throw new \\RuntimeException('DUPLICATE_SUPPORT_ROLE');
+                        throw new \RuntimeException('DUPLICATE_SUPPORT_ROLE');
                     $support[$attestation['actor_role']]=$attestation;
                 }
             }
