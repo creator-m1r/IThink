@@ -84,6 +84,7 @@ final class ResearchObjectPackager
         if (!mkdir($stage, 0700)) {
             return $this->failure('STAGING_DIRECTORY_CREATE_FAILED');
         }
+        $this->activeStage = $stage;
 
         try {
             $dataDirectory = $stage . DIRECTORY_SEPARATOR . 'data';
@@ -240,6 +241,7 @@ final class ResearchObjectPackager
                 'verification' => $verification,
             ];
         } catch (Throwable $error) {
+            $this->activeStage = null;
             $this->removeTree($stage);
             return $this->failure('PACKAGE_BUILD_FAILED', $error->getMessage());
         }
@@ -354,6 +356,25 @@ final class ResearchObjectPackager
                     $ids = array_column($crate['@graph'], '@id');
                     if (!in_array('./', $ids, true) || !in_array('ro-crate-metadata.json', $ids, true)) {
                         $errors[] = 'RO_CRATE_ROOT_OR_DESCRIPTOR_MISSING';
+                    } else {
+                        $rootEntity = null;
+                        foreach ($crate['@graph'] as $entity) {
+                            if (($entity['@id'] ?? null) === './') {
+                                $rootEntity = $entity;
+                                break;
+                            }
+                        }
+                        $hasPartIds = [];
+                        foreach (($rootEntity['hasPart'] ?? []) as $part) {
+                            if (is_array($part) && is_string($part['@id'] ?? null)) {
+                                $hasPartIds[] = $part['@id'];
+                            }
+                        }
+                        foreach ($payloadFiles as $payloadFile) {
+                            if (!in_array($payloadFile, $hasPartIds, true) || !in_array($payloadFile, $ids, true)) {
+                                $errors[] = 'RO_CRATE_PAYLOAD_ENTITY_MISSING:' . $payloadFile;
+                            }
+                        }
                     }
                 }
             }
