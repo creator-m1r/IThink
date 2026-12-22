@@ -875,6 +875,6 @@ The compiler produces a deterministic AL-123 intake packet and lists the ten req
 
 The current PHP AL-131 hypothesis synthesis implementation is not used by AL-265 because its existing evaluation path is a placeholder heuristic and is not an adequate scientific verdict engine.
 
-Focused harness: 34 assertions authored (30 direct checks + 4 rejection scenarios), NOT RUN. EXP-141: 40 scenarios, NOT_STARTED. PHP lint, full suite and CI NOT RUN.
+Focused harness: 40 assertions authored (36 direct checks + 4 rejection scenarios), NOT RUN. EXP-141: 40 scenarios, NOT_STARTED. PHP lint, full suite and CI NOT RUN.
 
 See [AL-265 architecture](../docs/architecture/AL-AR04-265/00AR-04_AL-AR04-265_DISAGREEMENT_DECOMPOSITION_AND_AL123_RESEARCH_INTAKE.md) and [EXP-141](../docs/experiments/141_AL265_DISAGREEMENT_DECOMPOSITION_AND_AL123_RESEARCH_INTAKE_VALIDATION_PLAN.md).
