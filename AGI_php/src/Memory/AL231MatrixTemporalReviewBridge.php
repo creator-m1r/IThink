@@ -21,6 +21,7 @@ final class AL231MatrixTemporalReviewBridge
     private const COMPARISON_FORMAT = 'ithink-temporal-hypothesis-comparisons/1';
 
     public function __construct(
+        private readonly AL231MatrixMemoryBridge $matrixMemory,
         private readonly TemporalHypothesisComparisonSqliteRepository $repository,
         private readonly TemporalHypothesisReviewWorkflow $workflow
     ) {
