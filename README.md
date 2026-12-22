@@ -478,3 +478,9 @@ AL-186: спецификация L1 и начальный PHP-срез (Environm
 
 - [AL-AR04-272-37 — Predictive Processing, World-State Prediction and Prediction Error Learning](docs/architecture/00AR-04_AL-AR04-272-37_PREDICTIVE_PROCESSING_WORLD_STATE_PREDICTION_AND_PREDICTION_ERROR_LEARNING.md) — версионируемые прогнозы по объектам, отношениям и процессам; сопоставление наблюдений; диагностика расхождений; калибровка и управляемые предложения по обновлению модели мира.
 - [EXP-161 — проверка прогнозирования состояния мира и обучения на ошибках](docs/experiments/161_AL272_37_WORLD_STATE_PREDICTION_AND_ERROR_LEARNING_VALIDATION_PLAN.md) — 176 сценариев, NOT_STARTED.
+
+
+## Причинное рассуждение, анализ вмешательств и открытие механизмов
+
+- [AL-AR04-272-38 — Causal Reasoning, Intervention Analysis and Mechanism Discovery](docs/architecture/00AR-04_AL-AR04-272-38_CAUSAL_REASONING_INTERVENTION_ANALYSIS_AND_MECHANISM_DISCOVERY.md) — структурные причинные модели, различение ассоциаций и причинности, анализ смешения и посредничества, идентифицируемость, контрфактические запросы, проверка механизмов и безопасное проектирование экспериментов.
+- [EXP-162 — проверка причинного рассуждения и анализа вмешательств](docs/experiments/162_AL272_38_CAUSAL_REASONING_AND_INTERVENTION_VALIDATION_PLAN.md) — 168 сценариев, NOT_STARTED.
