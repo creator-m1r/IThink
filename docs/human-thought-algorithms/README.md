@@ -8,7 +8,7 @@
 
 [15 Cycle](15_UNIFIED_COGNITIVE_CYCLE.md) · [00BB Runtime](../architecture/00BB_AGI_RUNTIME_MODULE_MAP.md) · [00BA Theory](../architecture/00BA_FUNCTIONAL_UNIFIED_BRAIN_ALGORITHMS.md) · [00T-14 Temporal Credit](../architecture/00T-14_TEMPORAL_CREDIT_ASSIGNMENT_AND_DELAYED_OUTCOMES.md)
 
-## Рецепты единого мозга (07–185)
+## Рецепты единого мозга (07–186)
 
 | # | Файл | Зерно |
 |---|------|-------|
@@ -148,6 +148,7 @@
 | 183 | [Конечный автомат экспериментального процесса и проверка последовательности событий](183_EXPERIMENTAL_LIFECYCLE_STATE_MACHINE_AND_EVENT_SEQUENCE_VALIDATION.md) | Deterministic replay / protocol freeze / scoped authorization evidence / run lifecycle / analysis and review prerequisites / structured violations |
 | 184 | [Проверка байтовой целостности и происхождения экспериментальных артефактов](184_ARTIFACT_BYTE_INTEGRITY_AND_PROVENANCE_VERIFICATION.md) | Confined local locator resolution / streaming SHA-256 and byte-length verification / raw capture context / derived artifact lineage / AL-195-A41 graph reuse |
 | 185 | [Формирование переносимого исследовательского объекта и пакета воспроизводимости](185_PORTABLE_RESEARCH_OBJECT_PACKAGING_AND_REPRODUCIBILITY_BUNDLE.md) | BagIt 1.0 / RO-Crate 1.2 / pinned event head / portable evidence bundle / standalone package fixity / explicit completeness status |
+| 186 | [Фиксация вычислительной среды и независимое воспроизведение](186_COMPUTATIONAL_ENVIRONMENT_CAPTURE_AND_INDEPENDENT_REPRODUCTION.md) | environment manifests / workflow & execution provenance / replay plans / independence assessment / uncertainty-aware comparison |
 
 ## Базовый контур
 
