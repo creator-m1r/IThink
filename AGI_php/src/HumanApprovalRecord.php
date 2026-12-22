@@ -197,7 +197,9 @@ final class HumanApprovalRecord
             'decision' => $decisionClaims,
             'decision_signature_base64' => $decisionEnvelope['signature_base64'],
             'signer_certificate' => $certificate,
+            'trust_anchor_fingerprint_sha256' => hash('sha256', $this->trustAnchorPublicKey),
             'verification' => [
+                'signature_algorithm' => 'Ed25519',
                 'certificate_signature_verified' => true,
                 'decision_signature_verified' => true,
                 'trust_anchor_pinned' => true,
