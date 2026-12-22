@@ -108,6 +108,29 @@ al185Check(is_file($created['package_path'] . '/tagmanifest-sha256.txt'), 'tag m
 al185Check(is_file($created['package_path'] . '/ro-crate-metadata.json'), 'RO-Crate metadata document is present');
 al185Check(file_get_contents($created['package_path'] . '/data/artifacts/artifact-000001.bin') === $bytes, 'artifact bytes are copied without transformation');
 
+$supplementalPayloads = [
+    'data/supplemental/transfer-evaluation-evidence.json' => [
+        'schema_id' => 'ithink.transfer-evaluation-evidence',
+        'schema_version' => '1.0.0',
+        'content_sha256' => hash('sha256', 'synthetic supplemental evidence'),
+    ],
+];
+$createdWithSupplement = $packager->build(
+    $events,
+    $ledgerIntegrity,
+    $lifecycle,
+    $artifactEvidence,
+    $packages,
+    'EXP-185-SUPPLEMENT',
+    $supplementalPayloads
+);
+al185Check($createdWithSupplement['status'] === 'AL185_PACKAGE_CREATED', 'AL-185 accepts an optional supplemental evidence payload');
+al185Check(is_file($createdWithSupplement['package_path'] . '/data/supplemental/transfer-evaluation-evidence.json'), 'supplemental evidence is included in the BagIt data payload');
+$supplementVerified = ResearchObjectPackager::verifyPackage($createdWithSupplement['package_path']);
+al185Check($supplementVerified['status'] === 'AL185_PACKAGE_VALID', 'BagIt and RO-Crate manifests cover supplemental evidence');
+$supplementPackageReport = json_decode((string) file_get_contents($createdWithSupplement['package_path'] . '/data/package-report.json'), true);
+al185Check(($supplementPackageReport['coverage']['supplemental_payloads'] ?? null) === 'INCLUDED_AND_BAGIT_HASHED', 'package report identifies supplemental payload coverage');
+
 $verifiedAgain = ResearchObjectPackager::verifyPackage($created['package_path']);
 al185Check($verifiedAgain['status'] === 'AL185_PACKAGE_VALID', 'standalone package verification works without the source database');
 al185Check($verifiedAgain['claims']['package_authenticity_verified'] === false, 'manifest verification does not claim package authenticity');
