@@ -950,3 +950,15 @@ A ready case means `READY_FOR_AL122_REVIEW_ONLY`; it is not a latent-factor disc
 Focused harness: 54 assertions authored (34 direct checks + 20 rejection scenarios), NOT RUN. EXP-147: 40 scenarios, NOT_STARTED. PHP lint, full suite and CI NOT RUN.
 
 See [AL-271 architecture](../docs/architecture/AL-AR04-271/00AR-04_AL-AR04-271_LATENT_FACTOR_RESEARCH_INTAKE.md) and [EXP-147](../docs/experiments/147_AL271_LATENT_FACTOR_RESEARCH_INTAKE_VALIDATION_PLAN.md).
+
+## AL-AR04-272 — Typed Latent-Candidate and Model-Comparison Preflight
+
+`Analysis\\AL123LatentCandidateComparisonPreflightCompiler` implements a deterministic contract preflight for AL-122-07/08. It verifies the sealed AL-271 case, reproducible residual evidence and digest, exact source observation/variable/unit/time lineage, explicit residual-pattern and common-dependence assessments, cleared measurement/selection audits, typed candidate proposals, domain basis, assumptions, influence paths and falsifiable observable implications.
+
+It requires a no-latent baseline and candidate models evaluated on the same target, observed-variable set, model class, preprocessing, loss and residual-set digest. MDL requires explicit encoding and complexity-penalty references; Bayesian score requires prior and likelihood references; predictive methods require metric and split-strategy references. Candidate generation must not use holdout; the holdout is frozen before generation and sealed until final evaluation.
+
+The compiler does NOT calculate correlation/covariance, fit models, compute MDL/likelihood/posterior scores, rank models, infer causal structure, declare a latent entity, select/authorize experiments, mutate models or promote knowledge. Output status is `READY_FOR_GOVERNED_AL122_07_08_REVIEW`, `NOT_EXECUTED`, `NOT_COMPUTED`, `PROPOSAL_ONLY`.
+
+Focused harness: 81 assertions authored (39 check assertions + 42 rejection scenarios), NOT RUN. EXP-148: 40 scenarios, NOT_STARTED. PHP lint, full suite and CI NOT RUN.
+
+See [AL-272 architecture](../docs/architecture/AL-AR04-272/00AR-04_AL-AR04-272_LATENT_CANDIDATE_COMPARISON_PREFLIGHT.md) and [EXP-148](../docs/experiments/148_AL272_LATENT_CANDIDATE_COMPARISON_PREFLIGHT_VALIDATION_PLAN.md).
