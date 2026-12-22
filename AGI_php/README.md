@@ -328,8 +328,8 @@ The Engine's episodic buffer and structured rule store use SQL when a repository
 Migration 009 is installed by `MemoryDatabase::installSchema()`. `ExperimentEventLedger` records experiment registration, protocol/version references, authorization records, actions, deviations, observations, measurements, artifact digests, corrections, analysis and review requests. Event rows are append-only in SQLite; the current head is a compare-and-swap index. Corrections are new events and never rewrite old event payloads.
 
 ```php
-use IThink\\AgiPhp\\Memory\\MemoryDatabase;
-use IThink\\AgiPhp\\ExperimentEventLedger;
+use IThink\AgiPhp\\Memory\\MemoryDatabase;
+use IThink\AgiPhp\\ExperimentEventLedger;
 
 $pdo = MemoryDatabase::connectFromConfig();
 $database = new MemoryDatabase($pdo);
