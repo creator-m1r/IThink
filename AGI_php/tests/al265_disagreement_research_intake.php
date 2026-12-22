@@ -149,6 +149,7 @@ $packet = $compiler->compile('MATRIX-265', $report['matrix_version'], [$cases[0]
 
 al265Check($packet['format'] === 'ithink.al231-disagreement-research-intake/1', 'intake packet format is versioned');
 al265Check($packet['source_matrix']['matrix_version'] === $report['matrix_version'], 'packet pins exact matrix version');
+al265Check($packet['source_matrix']['decision'] === 'NO_HYPOTHESIS_SELECTED', 'source matrix no-winner boundary is preserved');
 al265Check(count($packet['hypotheses']) === 2, 'both versioned hypotheses are preserved');
 al265Check($packet['hypotheses'][1]['version'] === '2', 'hypothesis version is preserved without integer coercion');
 al265Check($packet['evidence_records'][0]['source_independence_group'] === 'STUDY-1', 'evidence provenance and source-independence metadata are preserved');
