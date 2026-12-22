@@ -410,7 +410,7 @@ ReproducibilityEvidenceVerifier в текущем срезе:
 - требует, чтобы каждый required input из ReplayPlan присутствовал в обоих ExecutionRecord с теми же digest и byte length; дополнительные незапланированные входы также отклоняются как потенциально влияющие на результат;
 - проверяет AL-182 event-chain consistency, ссылки событий обоих запусков и plan, terminal event/head binding каждого запуска, а также chronology: original завершён → plan зарегистрирован → replay начат;
 - пересчитывает required matches; SHA256/EXACT_BYTES сравниваются по фактическим bytes, а expected digest проверяется отдельно. EXACT_VALUE сопоставляет обе стороны с preregistered expected value; BYTE_LENGTH проверяет обе длины;
-- acceptance criteria имеют статус NOT_EVALUATED, если в плане есть такие критерии: отдельный source-bound evaluator пока не реализован. В этом случае положительный reproduction verdict невозможен. Если критерии отсутствуют (criterion_count = 0), verifier может выдать ограниченный verdict по structural checks и required matches; это не является оценкой научной приемлемости.
+- acceptance criteria имеют статус NOT_EVALUATED, если в плане есть такие критерии: отдельный source-bound evaluator пока не реализован. В этом случае положительный reproduction verdict невозможен. ReplayPlanValidator требует непустой список acceptance criteria. Пока source-bound evaluator отсутствует, каждый валидный план имеет как минимум один критерий со статусом NOT_EVALUATED, поэтому положительный reproduction verdict невозможен. После реализации evaluator положительный verdict будет требовать ALL_PASSED для всех заранее объявленных критериев.
 
 Verifier не аутентифицирует AL-182 exporter, физический host, оператора, trusted timestamp или факт исполнения. Согласованная цепочка с корректным hash head — проверка внутренней целостности предоставленного экспорта, а не криптографическое доказательство его происхождения.
 
@@ -421,7 +421,7 @@ ReproducibilityReportBuilder строит отдельный digest-linked repor
 - source report canonical JSON SHA-256 сохраняется как provenance reference;
 - все известные проверки отображаются как PASS, FAIL или UNKNOWN; отсутствующее поле не считается PASS;
 - issues, warnings, event history, artifact verification, environment independence, required-match comparisons и acceptance state сохраняются раздельно;
-- original source claims сохраняются отдельно от bounded claims итогового report; положительный source verdict требует согласованных claims, пустого issues list, всех критических checks=true, ALL_MATCHED, VERIFIED artifact status и нулевого числа acceptance criteria; противоречивый статус не переносится в итоговый verdict;
+- original source claims сохраняются отдельно от bounded claims итогового report; положительный source verdict требует согласованных claims, пустого issues list, всех критических checks=true, ALL_MATCHED, VERIFIED artifact status и статуса ALL_PASSED и непустого набора acceptance criteria; противоречивый статус не переносится в итоговый verdict;
 - итоговый report получает собственный SHA-256, вычисляемый по canonical JSON без поля report_sha256;
 - builder не повторяет верификацию bundle, не доказывает авторство и не подменяет verifier.
 
