@@ -262,6 +262,12 @@ final class ReproductionComparator
             'status' => $status,
             'issues' => $issues,
             'comparison' => $comparison,
+            'limitations' => [
+                'The comparator only compares values or byte strings supplied by its caller; it does not retrieve or authenticate artifacts.',
+                'CANONICAL_JSON follows PHP JSON parser semantics; duplicate object keys are not separately detected.',
+                'Large JSON integer precision is not guaranteed beyond the active PHP runtime numeric range; use EXACT_BYTES or SHA256 when exact numeric token preservation is required.',
+                'Numeric uncertainty calculations implement only the declared model and do not validate its scientific or metrological suitability.',
+            ],
             'claims' => [
                 'comparator_profile_digest_verified' => $profileDigestVerified,
                 'artifact_origin_authenticated' => false,
