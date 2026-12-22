@@ -95,7 +95,7 @@ final class CalibrationTraceabilityVerifier
             }
             if (!$this->validInterval($node['valid_from'] ?? null, $node['valid_until'] ?? null)) {
                 $issues[] = $this->issue('NODE_VALIDITY_INTERVAL_INVALID', $path);
-            } elseif ($measuredAt !== null) {
+            } elseif ($measuredAt !== null && ($node['node_type'] ?? null) === 'WORKING_INSTRUMENT') {
                 $from = $this->timestamp($node['valid_from']);
                 $until = $this->timestamp($node['valid_until']);
                 if ($from !== null && $measuredAt < $from) {
@@ -181,11 +181,6 @@ final class CalibrationTraceabilityVerifier
             }
         }
 
-        foreach ($nodeMap as $nodeId => $_node) {
-            if ($nodeId !== $rootId && ($incoming[$nodeId] ?? 0) === 0) {
-                $warnings[] = $this->issue('TRACEABILITY_NODE_DISCONNECTED_OR_UNANCHORED', 'nodes.' . $nodeId);
-            }
-        }
         $cycle = $this->hasCycle($adjacency);
         if ($cycle) {
             $issues[] = $this->issue('TRACEABILITY_GRAPH_CYCLE', 'edges');
@@ -193,6 +188,11 @@ final class CalibrationTraceabilityVerifier
         $reachable = $this->reachableFromTarget($traceability['target_instrument_id'] ?? null, $nodeMap, $adjacency);
         if ($rootId !== null && !in_array($rootId, $reachable, true)) {
             $issues[] = $this->issue('ROOT_BASIS_NOT_REACHABLE_FROM_TARGET', 'root_basis.node_id');
+        }
+        foreach (array_keys($nodeMap) as $nodeId) {
+            if (!in_array($nodeId, $reachable, true)) {
+                $warnings[] = $this->issue('TRACEABILITY_NODE_DISCONNECTED', 'nodes.' . $nodeId);
+            }
         }
         foreach ($reachable as $nodeId) {
             if ($nodeId !== $rootId && count($adjacency[$nodeId] ?? []) === 0) {
