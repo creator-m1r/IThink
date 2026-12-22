@@ -30,6 +30,7 @@
 | [15_COMPARATIVE_NEUROSCIENCE_AND_CROSS_SPECIES_COGNITIVE_ALGORITHMS.md](15_COMPARATIVE_NEUROSCIENCE_AND_CROSS_SPECIES_COGNITIVE_ALGORITHMS.md) | сравнительная нейронаука: гиппокампальные карты и replay, птицы, насекомые, осьминоги, межвидовой перенос; AL-AR04-244 |
 | [16_HIERARCHICAL_MEMORY_REPRESENTATIONS_AND_SELECTIVE_CONSOLIDATION.md](16_HIERARCHICAL_MEMORY_REPRESENTATIONS_AND_SELECTIVE_CONSOLIDATION.md) | иерархические эпизодические и семантические представления, выборочная консолидация, генеративная реконструкция и provenance; AL-AR04-245 |
 | [17_ATTENTION_PRIORITY_SELECTION_AND_COGNITIVE_CONTROL.md](17_ATTENTION_PRIORITY_SELECTION_AND_COGNITIVE_CONTROL.md) | распределённый контроль внимания, приоритетные карты, переориентация, LC–NE, локальная обработка и история отбора; AL-AR04-246 |
+| [18_INTERNAL_MODELS_PREDICTION_ERROR_AND_COUNTERFACTUAL_REASONING.md](18_INTERNAL_MODELS_PREDICTION_ERROR_AND_COUNTERFACTUAL_REASONING.md) | внутренние модели, forward/inverse prediction, planning rollouts, контрфактические вмешательства, типизация ошибок прогноза; AL-AR04-247 |
 | `03_SOURCE_CARDS/` | (будет создаваться) индивидуальные карточки источников и их связи с алгоритмами. Каталог ещё не создан, поэтому ссылка на него не оформляется как переход |
 
 ## Преобразование исторического опыта
