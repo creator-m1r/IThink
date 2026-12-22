@@ -437,4 +437,4 @@ al27274Check($memory->getRecord('AL27274-DID-ROLLBACK', 1) === null, 'rolled-bac
 al27274Check($memory->getRecord('AL27274-MANIFEST-ROLLBACK', 1) === null, 'rolled-back manifest is absent');
 $pdo->exec("DROP TRIGGER al27274_fail_manifest_link");
 
-echo "AL-272-74: 65 assertions authored; execution status NOT_RUN.\n";
+echo "AL-272-74: 67 assertions authored; execution status NOT_RUN.\n";
