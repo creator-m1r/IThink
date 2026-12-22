@@ -151,7 +151,7 @@ PHP API: ExperimentalStateProjector::project(array $events, ?string $sourceHeadH
 
 AL-182 — источник событий и хэшированная последовательность. AL-181 — аудит готовности протокола. AL-183 — replay и проверка state transitions. AL-75 / AL-195-A41 — lineage артефактов; L1 проверяет только зарегистрированные в запуске IDs. AL-154 / AL-181 — пересмотр конкурирующих гипотез и результатов. KnowledgeDependencyImpactAnalyzer получает сигнал повторной проверки, но не запускается автоматически.
 
-AL-183 не дублирует hash-chain verification, гипотезный registry, dependency graph или систему выдачи реальных разрешений.
+AL-183 не дублирует hash-chain verification, гипотезный registry, dependency graph или систему выдачи реальных разрешений. AL-184 может отдельно проверять все artifact_refs, включая производные результаты, но L1 AL-183 по-прежнему принимает как run-local acquisition inputs только артефакты, зарегистрированные RAW_ARTIFACT_REGISTERED. До отдельного расширения AL-182/AL-183 производные артефакты не становятся автоматически допустимыми входами последующего анализа. См. [AL-184](184_ARTIFACT_BYTE_INTEGRITY_AND_PROVENANCE_VERIFICATION.md).
 
 ## 10. Условия завершённости
 
