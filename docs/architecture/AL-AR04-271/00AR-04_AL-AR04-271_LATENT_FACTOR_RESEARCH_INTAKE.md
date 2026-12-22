@@ -107,7 +107,7 @@ Required:
 
 AL-271 recomputes the parent report digest after removing `assessment_sha256`. It independently recomputes both input manifest digests from the exact observation and prediction arrays supplied to AL-271, sorting records by stable IDs before canonical JSON hashing. Counts and hashes must match the AL-270 manifest.
 
-This verifies byte/structure-level continuity of the supplied records. It does not independently verify the scientific authenticity of source instruments, measurements, external providers or the correctness of AL-270's prior execution.
+This verifies byte/structure-level continuity of the supplied records. It does not independently verify the scientific authenticity of source instruments, measurements, external providers or the correctness of AL-270's prior execution. A matching SHA-256 digest is an integrity check, not a digital signature or trusted execution attestation. Before production use, an independently authorized AL-270 report verifier must authenticate the report origin and execution record; AL-271 does not claim that responsibility.
 
 ### 4.2 Original observation set
 
