@@ -79,6 +79,17 @@ $adapter->result = [
 ];
 al262Check($provider->assessDimension('measurement_validity_and_uncertainty', [], $context)['status'] === 'INDETERMINATE', 'spoofed adapter identity is rejected');
 
+
+$adapter->result = [
+    'status' => 'PASS',
+    'findings' => [],
+    'evidence_refs' => [],
+    'assumptions' => [],
+    'limitations' => [],
+    'provider_id' => null,
+];
+al262Check($provider->assessDimension('measurement_validity_and_uncertainty', [], $context)['status'] === 'INDETERMINATE', 'null provider identity field is rejected');
+
 $adapter->result = [
     'status' => 'PASS',
     'findings' => [],
