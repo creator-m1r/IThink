@@ -155,6 +155,8 @@ final class ReproducibilityEvidenceVerifier
             'al182_history_valid',
             'plan_event_references_valid',
             'record_event_references_valid',
+            'original_record_head_matches_event_refs',
+            'replay_record_head_matches_event_refs',
             'plan_preregistered_before_replay',
             'plan_created_after_original',
         ];
@@ -330,15 +332,25 @@ final class ReproducibilityEvidenceVerifier
         $planValid = $this->allEventRefsExist($plan['event_refs'] ?? [], $eventIndex);
         $recordValid = $this->allEventRefsExist($original['event_refs'] ?? [], $eventIndex)
             && $this->allEventRefsExist($replay['event_refs'] ?? [], $eventIndex);
+        $originalHeadValid = $this->recordHeadMatchesReferences($original, $eventIndex);
+        $replayHeadValid = $this->recordHeadMatchesReferences($replay, $eventIndex);
         if (!$planValid) {
             $issues[] = $this->issue('PLAN_EVENT_REFERENCE_NOT_IN_HISTORY', 'replay_plan.event_refs');
         }
         if (!$recordValid) {
             $issues[] = $this->issue('RECORD_EVENT_REFERENCE_NOT_IN_HISTORY', 'execution_records.event_refs');
         }
+        if (!$originalHeadValid) {
+            $issues[] = $this->issue('ORIGINAL_RECORD_HEAD_HASH_MISMATCH', 'original_record.al182_head_hash');
+        }
+        if (!$replayHeadValid) {
+            $issues[] = $this->issue('REPLAY_RECORD_HEAD_HASH_MISMATCH', 'replay_record.al182_head_hash');
+        }
         return [
             'plan_event_references_valid' => $planValid,
             'record_event_references_valid' => $recordValid,
+            'original_record_head_matches_event_refs' => $originalHeadValid,
+            'replay_record_head_matches_event_refs' => $replayHeadValid,
         ];
     }
 
@@ -491,6 +503,29 @@ final class ReproducibilityEvidenceVerifier
             }
         }
         return true;
+    }
+
+    private function recordHeadMatchesReferences(array $record, array $eventIndex): bool
+    {
+        $refs = $record['event_refs'] ?? null;
+        if (!is_array($refs) || !array_is_list($refs) || $refs === []) {
+            return false;
+        }
+        $last = $refs[array_key_last($refs)];
+        if (!is_array($last) || !is_string($last['event_id'] ?? null)
+            || !isset($eventIndex[$last['event_id']])) {
+            return false;
+        }
+        $event = $eventIndex[$last['event_id']];
+        $head = $record['al182_head_hash'] ?? null;
+        if (!is_string($head) || !is_string($event['event_hash'] ?? null)
+            || !hash_equals($head, $event['event_hash'])) {
+            return false;
+        }
+        $payload = $this->toArray($event['payload'] ?? null) ?? [];
+        $runId = $record['run_id'] ?? null;
+        return ($payload['run_id'] ?? null) === $runId
+            && in_array($event['event_type'] ?? null, ['RUN_COMPLETED', 'RUN_ABORTED'], true);
     }
 
     private function indexEvents(array $events): array
