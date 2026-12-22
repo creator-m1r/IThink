@@ -102,7 +102,7 @@ al268Check($pair['left_prediction_ids'] === ['P-A'] && $pair['right_prediction_i
 al268Check($pair['status'] === 'SEPARABLE_WITHIN_DECLARED_MEASUREMENT_MODEL', 'disjoint ranges beyond resolution are separable');
 al268Check($pair['numeric_comparisons'][0]['left_observable_interval'] === [0.9, 2.1], 'measurement error expands left interval');
 al268Check($pair['numeric_comparisons'][0]['right_observable_interval'] === [4.9, 6.1], 'measurement error expands right interval');
-al268Check($pair['numeric_comparisons'][0]['minimum_gap'] === 2.8, 'minimum gap is explicit');
+al268Check(abs($pair['numeric_comparisons'][0]['minimum_gap'] - 2.8) < 1.0e-9, 'minimum gap is explicit');
 al268Check($pair['numeric_comparisons'][0]['instrument_resolution'] === 0.5, 'instrument resolution preserved');
 al268Check($result['epistemic_boundaries']['experiment_selection'] === false, 'no candidate selection');
 al268Check($result['epistemic_boundaries']['authorization_granted'] === false, 'no authorization');
