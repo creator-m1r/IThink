@@ -60,9 +60,10 @@ $memory->reviseRecord('AL27275-LOCAL-SOURCE', ['observation' => 'newer local evi
 
 $fake = new AL27275FakeAdapter();
 $externalRef = ['owner_id' => 'AL-050', 'object_type' => 'source_evidence', 'stable_id' => 'AL27275-EXTERNAL-1', 'revision_id' => 3];
-$externalHash = hash('sha256', 'external-source-v3');
+$externalContent = ['payload' => 'external-source-v3'];
+$externalHash = hash('sha256', MemoryRepository::encodeCanonical($externalContent));
 $fake->responses['AL27275-EXTERNAL-1'] = [
-    'status' => 'RESOLVED', 'content_hash' => $externalHash,
+    'status' => 'RESOLVED', 'content_hash' => $externalHash, 'content' => $externalContent,
     'metadata' => ['current_revision_id' => 3, 'lifecycle_status' => 'active'],
 ];
 $registry = new OwnerAdapterRegistry([new MemoryCoreOwnerObjectAdapter($memory), $fake]);
@@ -198,9 +199,10 @@ al27275Check($conflict['status'] === 'PROVENANCE_REVALIDATION_REJECTED', 'assess
 al27275Check($conflict['diagnostics']['code'] === 'PROVENANCE_ASSESSMENT_IDENTITY_CONFLICT', 'assessment ID conflict is explicit');
 
 $withdrawnRef = ['owner_id' => 'AL-050', 'object_type' => 'source_evidence', 'stable_id' => 'AL27275-WITHDRAWN', 'revision_id' => 1];
-$withdrawnHash = hash('sha256', 'withdrawn-source');
+$withdrawnContent = ['payload' => 'withdrawn-source'];
+$withdrawnHash = hash('sha256', MemoryRepository::encodeCanonical($withdrawnContent));
 $fake->responses['AL27275-WITHDRAWN'] = [
-    'status' => 'RESOLVED', 'content_hash' => $withdrawnHash,
+    'status' => 'RESOLVED', 'content_hash' => $withdrawnHash, 'content' => $withdrawnContent,
     'metadata' => ['current_revision_id' => 1, 'lifecycle_status' => 'withdrawn'],
 ];
 $withdrawnManifest = al27275StoreManifest($memory, 'AL27275-MANIFEST-WITHDRAWN', [al27275Binding($withdrawnRef, $withdrawnHash, 'WITHDRAWN')]);
@@ -209,15 +211,20 @@ al27275Check($withdrawnResult['aggregate_status'] === 'SOURCE_REVOKED', 'explici
 al27275Check($memory->getRecord('AL27275-MANIFEST-WITHDRAWN', 1)['content_hash'] === $memory->getRecord('AL27275-MANIFEST-WITHDRAWN', 1)['content_hash'], 'historical manifest remains retrievable');
 
 $accessRef = ['owner_id' => 'AL-050', 'object_type' => 'source_evidence', 'stable_id' => 'AL27275-ACCESS', 'revision_id' => 1];
-$accessHash = hash('sha256', 'access-source');
-$fake->responses['AL27275-ACCESS'] = ['status' => 'RESOLVED', 'content_hash' => $accessHash, 'metadata' => ['lifecycle_status' => 'access_revoked']];
+$accessContent = ['payload' => 'access-source'];
+$accessHash = hash('sha256', MemoryRepository::encodeCanonical($accessContent));
+$fake->responses['AL27275-ACCESS'] = ['status' => 'RESOLVED', 'content_hash' => $accessHash, 'content' => $accessContent, 'metadata' => ['lifecycle_status' => 'access_revoked']];
 $accessManifest = al27275StoreManifest($memory, 'AL27275-MANIFEST-ACCESS', [al27275Binding($accessRef, $accessHash, 'ACCESS')]);
 $accessResult = $service->assess(al27275Request($accessManifest, 'AL27275-ASSESSMENT-ACCESS'));
 al27275Check($accessResult['aggregate_status'] === 'SOURCE_ACCESS_REVOKED', 'access revocation is distinct from source revocation');
 
 $hashRef = ['owner_id' => 'AL-050', 'object_type' => 'source_evidence', 'stable_id' => 'AL27275-HASH-MISMATCH', 'revision_id' => 1];
-$fake->responses['AL27275-HASH-MISMATCH'] = ['status' => 'RESOLVED', 'content_hash' => hash('sha256', 'different-valid-content'), 'metadata' => ['current_revision_id' => 1]];
-$hashManifest = al27275StoreManifest($memory, 'AL27275-MANIFEST-HASH', [al27275Binding($hashRef, hash('sha256', 'expected-content'), 'HASH')]);
+$differentContent = ['payload' => 'different-valid-content'];
+$differentHash = hash('sha256', MemoryRepository::encodeCanonical($differentContent));
+$expectedDifferentContent = ['payload' => 'expected-content'];
+$expectedDifferentHash = hash('sha256', MemoryRepository::encodeCanonical($expectedDifferentContent));
+$fake->responses['AL27275-HASH-MISMATCH'] = ['status' => 'RESOLVED', 'content_hash' => $differentHash, 'content' => $differentContent, 'metadata' => ['current_revision_id' => 1]];
+$hashManifest = al27275StoreManifest($memory, 'AL27275-MANIFEST-HASH', [al27275Binding($hashRef, $expectedDifferentHash, 'HASH')]);
 $hashResult = $service->assess(al27275Request($hashManifest, 'AL27275-ASSESSMENT-HASH'));
 al27275Check($hashResult['aggregate_status'] === 'SOURCE_INTEGRITY_FAILURE', 'different valid owner hash is an integrity failure');
 
@@ -240,22 +247,25 @@ $notFoundResult = $service->assess(al27275Request($notFoundManifest, 'AL27275-AS
 al27275Check($memory->getRecord('AL27275-ASSESSMENT-NOT-FOUND', 1)['content']['sources'][0]['status'] === 'PINNED_REVISION_NOT_FOUND', 'not found is not automatically classified as revoked');
 
 $unknownHeadRef = ['owner_id' => 'AL-050', 'object_type' => 'source_evidence', 'stable_id' => 'AL27275-UNKNOWN-HEAD', 'revision_id' => 4];
-$unknownHeadHash = hash('sha256', 'unknown-head');
-$fake->responses['AL27275-UNKNOWN-HEAD'] = ['status' => 'RESOLVED', 'content_hash' => $unknownHeadHash, 'metadata' => []];
+$unknownHeadContent = ['payload' => 'unknown-head'];
+$unknownHeadHash = hash('sha256', MemoryRepository::encodeCanonical($unknownHeadContent));
+$fake->responses['AL27275-UNKNOWN-HEAD'] = ['status' => 'RESOLVED', 'content_hash' => $unknownHeadHash, 'content' => $unknownHeadContent, 'metadata' => []];
 $unknownHeadManifest = al27275StoreManifest($memory, 'AL27275-MANIFEST-UNKNOWN', [al27275Binding($unknownHeadRef, $unknownHeadHash, 'UNKNOWN')]);
 $unknownHeadResult = $service->assess(al27275Request($unknownHeadManifest, 'AL27275-ASSESSMENT-UNKNOWN'));
 al27275Check($unknownHeadResult['aggregate_status'] === 'ALL_PINNED_REVISIONS_INTACT_CURRENT_HEAD_UNKNOWN', 'missing current head remains unknown');
 
 $regressionRef = ['owner_id' => 'AL-050', 'object_type' => 'source_evidence', 'stable_id' => 'AL27275-REGRESSION', 'revision_id' => 3];
-$regressionHash = hash('sha256', 'regression');
-$fake->responses['AL27275-REGRESSION'] = ['status' => 'RESOLVED', 'content_hash' => $regressionHash, 'metadata' => ['current_revision_id' => 2]];
+$regressionContent = ['payload' => 'regression'];
+$regressionHash = hash('sha256', MemoryRepository::encodeCanonical($regressionContent));
+$fake->responses['AL27275-REGRESSION'] = ['status' => 'RESOLVED', 'content_hash' => $regressionHash, 'content' => $regressionContent, 'metadata' => ['current_revision_id' => 2]];
 $regressionManifest = al27275StoreManifest($memory, 'AL27275-MANIFEST-REGRESSION', [al27275Binding($regressionRef, $regressionHash, 'REGRESSION')]);
 $regressionResult = $service->assess(al27275Request($regressionManifest, 'AL27275-ASSESSMENT-REGRESSION'));
 al27275Check($regressionResult['aggregate_status'] === 'OWNER_REVISION_REGRESSION', 'current revision below pinned revision is not normalized away');
 
 $badMetadataRef = ['owner_id' => 'AL-050', 'object_type' => 'source_evidence', 'stable_id' => 'AL27275-BAD-META', 'revision_id' => 1];
-$badMetadataHash = hash('sha256', 'bad-metadata');
-$fake->responses['AL27275-BAD-META'] = ['status' => 'RESOLVED', 'content_hash' => $badMetadataHash, 'metadata' => ['current_revision_id' => '1']];
+$badMetadataContent = ['payload' => 'bad-metadata'];
+$badMetadataHash = hash('sha256', MemoryRepository::encodeCanonical($badMetadataContent));
+$fake->responses['AL27275-BAD-META'] = ['status' => 'RESOLVED', 'content_hash' => $badMetadataHash, 'content' => $badMetadataContent, 'metadata' => ['current_revision_id' => '1']];
 $badMetadataManifest = al27275StoreManifest($memory, 'AL27275-MANIFEST-BAD-META', [al27275Binding($badMetadataRef, $badMetadataHash, 'BAD-META')]);
 $badMetadataResult = $service->assess(al27275Request($badMetadataManifest, 'AL27275-ASSESSMENT-BAD-META'));
 al27275Check($memory->getRecord('AL27275-ASSESSMENT-BAD-META', 1)['content']['sources'][0]['status'] === 'OWNER_ADAPTER_CONTRACT_VIOLATION', 'string current revision is not coerced');
@@ -271,9 +281,9 @@ $afterLocal = $memory->getRecord($localRef['stable_id'], 1);
 al27275Check($afterManifest['content_hash'] === $manifestBefore['content_hash'], 'revalidation does not mutate historical manifest');
 al27275Check($afterLocal['content_hash'] === $localBefore['content_hash'], 'revalidation does not mutate pinned source revision');
 al27275Check((int) $pdo->query("SELECT COUNT(*) FROM memory_relations")->fetchColumn() === 0, 'assessment does not create non-atomic relation side effects');
-al27275Check((int) $pdo->query("SELECT COUNT(*) FROM memory_records WHERE record_type='source_provenance_assessment'")->fetchColumn() === 9, 'each completed revalidation creates one assessment record');
+al27275Check((int) $pdo->query("SELECT COUNT(*) FROM memory_records WHERE record_type='source_provenance_assessment'")->fetchColumn() === 10, 'each completed revalidation creates one assessment record');
 $assessmentRows = $memory->listRecords('source_provenance_assessment', null, 100);
-al27275Check(count($assessmentRows) === 9, 'assessments are retrievable from existing Memory Core');
+al27275Check(count($assessmentRows) === 10, 'assessments are retrievable from existing Memory Core');
 $allAssessmentJson = implode("\n", array_map(static fn(array $r): string => MemoryRepository::encodeCanonical($r['content']), $assessmentRows));
 al27275Check(!str_contains($allAssessmentJson, 'transient-source-payload'), 'external owner payload never enters assessment memory');
 al27275Check($result['scientific_validation'] === 'NOT_PERFORMED', 'assessment does not claim scientific validation');
