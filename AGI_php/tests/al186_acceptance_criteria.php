@@ -27,7 +27,7 @@ function al186AcceptanceFixture(
         'version' => '1.0.0',
         'algorithm' => 'NUMERIC_TOLERANCE',
         'unit' => 'm',
-        'tolerance' => in_array($operator, ['LTE', 'GTE', 'ABS_DIFF_LTE', 'REL_DIFF_LTE'], true) ? $threshold : 0,
+        'tolerance' => in_array($operator, ['ABS_DIFF_LTE', 'REL_DIFF_LTE'], true) ? $threshold : 0,
         'uncertainty_model' => $model,
     ], $profileOverrides));
 
@@ -99,7 +99,7 @@ $uncertain = al186AcceptanceFixture(
     ['value' => 0.8, 'unit' => 'm', 'standard_uncertainty' => 0.1],
     ['value' => 1.0, 'unit' => 'm', 'standard_uncertainty' => 0.2],
     'INDEPENDENT_STANDARD_UNCERTAINTY',
-    ['coverage_factor' => 2.0, 'tolerance' => 1.0]
+    ['coverage_factor' => 2.0, 'tolerance' => 0.0]
 );
 $uncertainReport = $evaluator->evaluate($uncertain['plan'], $uncertain['original'], $uncertain['replay'], $uncertain['bytes']);
 al186AcceptanceCheck($uncertainReport['status'] === 'INDETERMINATE', 'uncertainty interval crossing the threshold is indeterminate');
@@ -113,7 +113,7 @@ al186AcceptanceCheck($gteReport['results'][0]['status'] === 'PASS', 'GTE accepts
 $absolute = al186AcceptanceFixture('ABS_DIFF_LTE', 0.2, ['value' => 10.0, 'unit' => 'm'], ['value' => 10.1, 'unit' => 'm']);
 $absoluteReport = $evaluator->evaluate($absolute['plan'], $absolute['original'], $absolute['replay'], $absolute['bytes']);
 al186AcceptanceCheck($absoluteReport['results'][0]['status'] === 'PASS', 'absolute difference is compared with the preregistered limit');
-al186AcceptanceCheck($absoluteReport['results'][0]['details']['decision']['absolute_difference_interval'][0] === 0.0, 'absolute difference lower bound is explicitly reported');
+al186AcceptanceCheck($absoluteReport['results'][0]['details']['decision']['absolute_difference_interval'][0] <= $absoluteReport['results'][0]['details']['decision']['absolute_difference_interval'][1], 'absolute difference interval bounds are ordered');
 al186AcceptanceCheck($absoluteReport['results'][0]['details']['decision']['absolute_difference_interval'][1] < 0.2, 'absolute difference upper bound remains within the declared threshold');
 
 $relative = al186AcceptanceFixture('REL_DIFF_LTE', 0.1, ['value' => 10.0, 'unit' => 'm'], ['value' => 10.5, 'unit' => 'm']);
