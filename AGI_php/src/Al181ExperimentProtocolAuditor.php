@@ -160,12 +160,6 @@ final class Al181ExperimentProtocolAuditor
             $blockers[] = ['code' => 'PREREGISTRATION_VERSION_MISMATCH', 'path' => 'preregistration.protocol_version'];
         }
 
-        if (isset($experimentPlan['controls']) && $experimentPlan['controls'] === []) {
-            $warnings[] = ['code' => 'NO_CONTROLS_DECLARED', 'path' => 'experiment_plan.controls', 'message' => 'Declare why controls are unnecessary or add control conditions.'];
-        }
-        if (isset($experimentPlan['nuisance_variables']) && $experimentPlan['nuisance_variables'] === []) {
-            $warnings[] = ['code' => 'NO_NUISANCE_VARIABLES_DECLARED', 'path' => 'experiment_plan.nuisance_variables', 'message' => 'Confirm that nuisance variables were considered.'];
-        }
         if (!isset($experimentPlan['controls']) || $experimentPlan['controls'] === []) {
             $warnings[] = ['code' => 'NO_CONTROLS_DECLARED', 'path' => 'experiment_plan.controls', 'message' => 'Declare why controls are unnecessary or add control conditions.'];
         }
