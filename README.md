@@ -490,3 +490,9 @@ AL-186: спецификация L1 и начальный PHP-срез (Environm
 
 - [AL-AR04-272-39 — Scientific Method, Experimental Design and Governed Hypothesis Testing](docs/architecture/00AR-04_AL-AR04-272-39_SCIENTIFIC_METHOD_EXPERIMENTAL_DESIGN_AND_GOVERNED_HYPOTHESIS_TESTING.md) — цикл научного исследования от пробела знаний и конкурирующих гипотез до фальсифицируемых предсказаний, проектирования, пререгистрации, анализа, репликации и управляемого предложения обновления знаний.
 - [EXP-163 — проверка научного метода и проектирования экспериментов](docs/experiments/163_AL272_39_SCIENTIFIC_METHOD_AND_EXPERIMENTAL_DESIGN_VALIDATION_PLAN.md) — 180 сценариев, NOT_STARTED.
+
+
+## Научный синтез знаний и метаанализ
+
+- [AL-AR04-272-40 — Scientific Knowledge Synthesis, Meta-Analysis and Evidence Integration](docs/architecture/00AR-04_AL-AR04-272-40_SCIENTIFIC_KNOWLEDGE_SYNTHESIS_META_ANALYSIS_AND_EVIDENCE_INTEGRATION.md) — систематический поиск и сопоставление исследований, разрешение идентичности публикаций/исследований/когорт, проверка зависимости выборок, сравнимости конструктов и оценка риска смещения, неоднородности и достоверности совокупности свидетельств.
+- [EXP-164 — проверка синтеза свидетельств и метаанализа](docs/experiments/164_AL272_40_EVIDENCE_SYNTHESIS_AND_META_ANALYSIS_VALIDATION_PLAN.md) — 170 сценариев, NOT_STARTED.
