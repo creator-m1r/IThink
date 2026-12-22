@@ -360,4 +360,4 @@ AL-253 проверяет AL-252 как вычислительную проце�
 - SQL mutations: none.
 - GitHub Actions/CI: not run.
 
-Следующий этап после локального исполнения — исправление фактических failures, затем AL-254: detached report artifact packaging with AL-185 provenance and AL-186 environment manifest. Не добавлять durable SQL writer до успешной независимой проверки.
+Следующий этап после локального исполнения — исправление фактических failures и проверка AL-254 integration, которая использует AL-185/AL-186 вместо второго package/reproduction engine. См. [AL-AR04-254](00AR-04_AL-AR04-254_PORTABLE_EXPERIMENT_REPLAY_PACKAGE.md) и [EXP-130](../experiments/130_AL254_PORTABLE_REPLAY_PACKAGE_VALIDATION_PLAN.md). Не добавлять durable SQL writer до успешной независимой проверки.
