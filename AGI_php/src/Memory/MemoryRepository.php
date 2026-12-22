@@ -895,7 +895,7 @@ final class MemoryRepository
             throw new InvalidArgumentException('DID_PROVENANCE_MANIFEST_REVISION_CONFLICT');
         }
         $sameRevisionQuery = $this->pdo->prepare(
-            'SELECT relation_id FROM memory_relations
+            'SELECT relation_id,context_json FROM memory_relations
              WHERE from_record_id=:from AND relation_type=:type'
         );
         $sameRevisionQuery->execute([
