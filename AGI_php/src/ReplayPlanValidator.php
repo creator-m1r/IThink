@@ -45,7 +45,7 @@ final class ReplayPlanValidator
         if (($plan['schema_id'] ?? null) !== 'ithink.replay-plan') {
             $issues[] = $this->issue('SCHEMA_ID_UNSUPPORTED', 'schema_id');
         }
-        if (($plan['schema_version'] ?? null) !== '1.0.0') {
+        if (($plan['schema_version'] ?? null) !== '1.1.0') {
             $issues[] = $this->issue('SCHEMA_VERSION_UNSUPPORTED', 'schema_version');
         }
         foreach ([
