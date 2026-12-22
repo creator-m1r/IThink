@@ -4,7 +4,7 @@
 **Дата:** 2026-12-22  
 **Статус:** L1 implementation authored; runtime validation NOT RUN.  
 **Связанные алгоритмы:** AL-182, AL-185, AL-186, AL-254, AL-255, AL-256.  
-**Принцип:** \`ITHINK_NO_SIMPLIFICATION = TRUE\`.
+**Принцип:** `ITHINK_NO_SIMPLIFICATION = TRUE`.
 
 ## 1. Назначение
 
@@ -20,19 +20,19 @@ AL-257 не создаёт личность из display name, email или acto
 6. срок решения не истёк, nonce не использовался, а AL-182 ledger целостен;
 7. append выполняется с AL-182 compare-and-swap по проверенной голове журнала.
 
-**AL-257 фиксирует человеческое одобрение, но не выдаёт разрешение executor.** Даже при APPROVE поле \`execution_authorized\` остаётся false. Реальное исполнение требует отдельного AL-258.
+**AL-257 фиксирует человеческое одобрение, но не выдаёт разрешение executor.** Даже при APPROVE поле `execution_authorized` остаётся false. Реальное исполнение требует отдельного AL-258.
 
 ## 2. Аудит существующих механизмов и решение об интеграции
 
 Аудит текущего репозитория обнаружил:
 
-- AL-182 уже допускает типы событий \`AUTHORIZATION_RECORDED\` и \`REVIEW_DECISION_RECORDED\`;
-- \`ExperimentEventLedger::appendEvent()\` проверяет тип события, целостность входных полей, текущую голову журнала и выполняет compare-and-swap;
+- AL-182 уже допускает типы событий `AUTHORIZATION_RECORDED` и `REVIEW_DECISION_RECORDED`;
+- `ExperimentEventLedger::appendEvent()` проверяет тип события, целостность входных полей, текущую голову журнала и выполняет compare-and-swap;
 - AL-182 не удостоверяет личность actor_id, не проверяет подпись, полномочия, scope или семантику approval;
 - AL-182 hash chain подтверждает внутреннюю согласованность истории, но не защищает от администратора, который может заменить базу и контрольные значения;
 - отдельного действующего PKI, signer registry, role/permission engine, certificate revocation service или human approval record API в проверенных компонентах не обнаружено.
 
-Поэтому AL-257 использует существующий AL-182 event type \`REVIEW_DECISION_RECORDED\` и не создаёт новую SQL migration, вторую event ledger или параллельную систему авторизации.
+Поэтому AL-257 использует существующий AL-182 event type `REVIEW_DECISION_RECORDED` и не создаёт новую SQL migration, вторую event ledger или параллельную систему авторизации.
 
 ## 3. Модель доверия
 
@@ -40,7 +40,7 @@ AL-257 не создаёт личность из display name, email или acto
 
 AL-257 получает Base64 Ed25519 public key доверенного корня через конструктор:
 
-\`HumanApprovalRecord(ExperimentEventLedger $ledger, string $trustAnchorPublicKeyBase64)\`.
+`HumanApprovalRecord(ExperimentEventLedger $ledger, string $trustAnchorPublicKeyBase64)`.
 
 Ключ должен быть закреплён deployment administrator вне данных пользователя, запроса, сертификата и admission report. Передача произвольного root key вместе с решением уничтожила бы смысл цепочки доверия.
 
@@ -55,8 +55,8 @@ AL-257 не генерирует root key, не хранит private key и не
 - subject_id;
 - key_id;
 - public_key_base64 (Ed25519, 32 bytes);
-- roles, включая \`REPLAY_APPROVER\`;
-- permissions, включая \`ithink.replay.approve\`;
+- roles, включая `REPLAY_APPROVER`;
+- permissions, включая `ithink.replay.approve`;
 - exact allowlists experiment IDs, workflow IDs и target environment IDs;
 - valid_from и valid_until.
 
@@ -77,26 +77,26 @@ AL-257 не генерирует root key, не хранит private key и не
 - target_manifest_sha256 и target_environment_id;
 - experiment_id;
 - workflow_id и workflow_sha256;
-- action = \`INDEPENDENT_REPLAY_ONCE\`;
+- action = `INDEPENDENT_REPLAY_ONCE`;
 - max_attempts = 1.
 
 Решение не может разрешить другой workflow, другой target node, другой admission report или повторные попытки.
 
 ## 4. Входной контракт
 
-\`verifyAndRecord(array $input)\` принимает:
+`verifyAndRecord(array $input)` принимает:
 
-- \`admission_report\` — полный AL-256 report, включая report_sha256;
-- \`replay_request\` — полный AL-255 request, включая request_sha256;
-- \`signer_certificate\` — \`claims\` и \`signature_base64\`;
-- \`decision_envelope\` — \`claims\` и \`signature_base64\`.
+- `admission_report` — полный AL-256 report, включая report_sha256;
+- `replay_request` — полный AL-255 request, включая request_sha256;
+- `signer_certificate` — `claims` и `signature_base64`;
+- `decision_envelope` — `claims` и `signature_base64`.
 
 Trust anchor не входит в input. Он задаётся при создании экземпляра компонента из доверенной конфигурации.
 
 ## 5. Конвейер проверки
 
 1. Убедиться, что PHP Sodium Ed25519 verification доступен.
-2. Проверить схему и статус AL-256: только \`HUMAN_REVIEW_REQUIRED\`.
+2. Проверить схему и статус AL-256: только `HUMAN_REVIEW_REQUIRED`.
 3. Пересчитать AL-255 request digest по canonical JSON без поля request_sha256.
 4. Пересчитать AL-256 report digest по canonical JSON без поля report_sha256.
 5. Сверить request/report/approval_request bindings и целевой manifest digest.
@@ -108,9 +108,9 @@ Trust anchor не входит в input. Он задаётся при созда
 11. Проверить точное совпадение всех scope fields и одноразового action.
 12. Проверить временное окно решения: issued_at не в будущем, expires_at ещё не наступил, TTL не более 900 секунд, сертификат действителен на всём интервале решения.
 13. Проверить локальную целостность AL-182 event ledger.
-14. Найти nonce среди уже записанных \`REVIEW_DECISION_RECORDED\` событий данного experiment.
+14. Найти nonce среди уже записанных `REVIEW_DECISION_RECORDED` событий данного experiment.
 15. Сформировать immutable approval record с оригинальными claims, signatures и certificate.
-16. Добавить \`REVIEW_DECISION_RECORDED\` через AL-182 appendEvent с текущим head hash.
+16. Добавить `REVIEW_DECISION_RECORDED` через AL-182 appendEvent с текущим head hash.
 17. При stale head или любом отказе append не повторять автоматически: требуется заново загрузить историю и перепроверить все входы.
 
 ## 6. Состояния решения
@@ -121,7 +121,7 @@ Trust anchor не входит в input. Он задаётся при созда
 | REJECT | REJECTED | false |
 | REQUEST_MORE_EVIDENCE | MORE_EVIDENCE_REQUIRED | false |
 
-\`APPROVED\` означает, что уполномоченный субъект криптографически подтвердил ровно одну ограниченную операцию. Это не означает, что executor проверил sandbox, что node identity аутентифицирован или что запуск разрешён текущей политикой.
+`APPROVED` означает, что уполномоченный субъект криптографически подтвердил ровно одну ограниченную операцию. Это не означает, что executor проверил sandbox, что node identity аутентифицирован или что запуск разрешён текущей политикой.
 
 ## 7. Одноразовость и защита от replay
 
@@ -140,7 +140,7 @@ AL-257 не выполняет автоматический retry со стар�
 
 ## 8. Сохранение доказательства
 
-Событие \`REVIEW_DECISION_RECORDED\` содержит:
+Событие `REVIEW_DECISION_RECORDED` содержит:
 
 - полный approval record;
 - digest approval record;
@@ -191,10 +191,10 @@ AL-257:
 
 ## 11. Реализация L1
 
-- \`AGI_php/src/HumanApprovalRecord.php\` — Ed25519 certificate/decision verifier и AL-182 decision recorder.
-- \`AGI_php/src/ExperimentEventLedger.php\` — existing event append, integrity verification, CAS head; reuse without changes.
-- \`AGI_php/src/ReplayNodeAdmissionGate.php\` — existing AL-256 report; source binding is checked again by report/request digest.
-- \`AGI_php/tests/al257_human_approval_record.php\` — synthetic fixture harness, 11 assertion calls authored; NOT RUN.
+- `AGI_php/src/HumanApprovalRecord.php` — Ed25519 certificate/decision verifier и AL-182 decision recorder.
+- `AGI_php/src/ExperimentEventLedger.php` — existing event append, integrity verification, CAS head; reuse without changes.
+- `AGI_php/src/ReplayNodeAdmissionGate.php` — existing AL-256 report; source binding is checked again by report/request digest.
+- `AGI_php/tests/al257_human_approval_record.php` — synthetic fixture harness, 11 assertion calls authored; NOT RUN.
 - SQL migrations: none.
 - GitHub Actions/CI: not run.
 
@@ -396,6 +396,6 @@ AL-258 не должен начинать запуск, пока не реали
 
 ## 15. Проверки
 
-В \`AGI_php/tests/al257_human_approval_record.php\` добавлены 11 синтетических assertion calls: создание исходного AL-182 experiment, проверка сертификата/решения, сохранение APPROVE, отсутствие execution authorization, защита от повторного nonce, отказ при изменённой подписи, tampered report, неверном trust root и повторная проверка ledger integrity.
+В `AGI_php/tests/al257_human_approval_record.php` добавлены 11 синтетических assertion calls: создание исходного AL-182 experiment, проверка сертификата/решения, сохранение APPROVE, отсутствие execution authorization, защита от повторного nonce, отказ при изменённой подписи, tampered report, неверном trust root и повторная проверка ledger integrity.
 
 Все assertions написаны, но не запускались. EXP-133 содержит 60 ручных сценариев, все NOT_STARTED. PHP lint, полный suite, CI и реальные human signatures не запускались.
