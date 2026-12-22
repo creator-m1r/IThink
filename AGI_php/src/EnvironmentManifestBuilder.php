@@ -56,7 +56,12 @@ final class EnvironmentManifestBuilder
                 'kernel' => $this->observed(php_uname('r'), 'php_uname:r', $now),
                 'architecture' => $this->observed(php_uname('m'), 'php_uname:m', $now),
                 'abi' => $this->observed(PHP_INT_SIZE * 8 . '-bit PHP integer ABI', 'PHP_INT_SIZE', $now),
-                'locale' => $this->observed(setlocale(LC_ALL, '0') ?: 'UNKNOWN', 'setlocale:LC_ALL', $now),
+                'locale' => $this->observation(
+                    ($locale = setlocale(LC_ALL, '0')) !== false ? $locale : null,
+                    $locale === false ? 'UNKNOWN' : 'OBSERVED',
+                    'setlocale:LC_ALL',
+                    $now
+                ),
                 'timezone' => $this->observed(date_default_timezone_get(), 'date_default_timezone_get', $now),
             ],
             'compute' => [
