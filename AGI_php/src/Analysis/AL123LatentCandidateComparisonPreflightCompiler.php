@@ -337,8 +337,7 @@ final class AL123LatentCandidateComparisonPreflightCompiler
             if (trim($candidate['candidate_statement']) === '') {
                 throw new InvalidArgumentException('AL272_CANDIDATE_STATEMENT_EMPTY');
             }
-            $targetIds = $this->validateRefList($candidate['target_variable_ids'] ?? null, 'AL272_CANDIDATE_TARGET_VARIABLES_REQUIRED');
-            $targetIds = array_values(array_unique($targetIds));
+            $targetIds = $this->validateRefList($candidate['target_variable_ids'] ?? null, 'AL272_CANDIDATE_TARGET_VARIABLES_REQUIRED', true);
             sort($targetIds, SORT_STRING);
             if (count($targetIds) < 2) {
                 throw new InvalidArgumentException('AL272_CANDIDATE_REQUIRES_TWO_TARGET_VARIABLES');
@@ -374,6 +373,9 @@ final class AL123LatentCandidateComparisonPreflightCompiler
                 }
                 if (!in_array($path['target_variable_id'], $targetIds, true)) {
                     throw new InvalidArgumentException('AL272_CANDIDATE_INFLUENCE_TARGET_MISMATCH');
+                }
+                if (isset($pathTargets[$path['target_variable_id']])) {
+                    throw new InvalidArgumentException('AL272_DUPLICATE_CANDIDATE_INFLUENCE_TARGET');
                 }
                 $pathTargets[$path['target_variable_id']] = true;
             }
@@ -632,7 +634,7 @@ final class AL123LatentCandidateComparisonPreflightCompiler
         return $result;
     }
 
-    private function validateRefList(mixed $value, string $error): array
+    private function validateRefList(mixed $value, string $error, bool $rejectDuplicates = false): array
     {
         if (!is_array($value) || !array_is_list($value) || $value === []) {
             throw new InvalidArgumentException($error);
@@ -642,7 +644,11 @@ final class AL123LatentCandidateComparisonPreflightCompiler
                 throw new InvalidArgumentException('AL272_REFERENCE_INVALID');
             }
         }
-        $value = array_values(array_unique($value));
+        $unique = array_values(array_unique($value));
+        if ($rejectDuplicates && count($unique) !== count($value)) {
+            throw new InvalidArgumentException('AL272_DUPLICATE_REFERENCE_IN_LIST');
+        }
+        $value = $unique;
         sort($value, SORT_STRING);
         return $value;
     }
