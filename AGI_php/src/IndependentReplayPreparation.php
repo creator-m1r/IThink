@@ -59,10 +59,16 @@ final class IndependentReplayPreparation
             return $this->failure('AL255_AL182_HISTORY_INVALID', ['history' => $history]);
         }
 
-        $recordValidation = (new ExecutionRecordValidator())->validate($record);
-        $manifestValidation = (new EnvironmentManifestValidator())->validate($manifest);
-        $workflowValidation = (new WorkflowDefinitionValidator())->validate($workflow);
-        $planValidation = (new ReplayPlanValidator())->validate($plan);
+        try {
+            $recordValidation = (new ExecutionRecordValidator())->validate($record);
+            $manifestValidation = (new EnvironmentManifestValidator())->validate($manifest);
+            $workflowValidation = (new WorkflowDefinitionValidator())->validate($workflow);
+            $planValidation = (new ReplayPlanValidator())->validate($plan);
+        } catch (\\Throwable $error) {
+            return $this->failure('AL255_VALIDATOR_EXCEPTION', [
+                'exception_type' => get_class($error),
+            ]);
+        }
         foreach ([
             'original_record' => [$recordValidation, 'AL186_EXECUTION_RECORD_VALID'],
             'original_manifest' => [$manifestValidation, 'AL186_ENVIRONMENT_MANIFEST_VALID'],
@@ -90,10 +96,16 @@ final class IndependentReplayPreparation
             return $this->failure('AL255_PLAN_ORIGINAL_BINDING_MISMATCH');
         }
 
-        $workflowWithoutDigest = $workflow;
-        unset($workflowWithoutDigest['definition_sha256']);
-        $workflowDigest = hash('sha256', ReplayPlanValidator::canonicalJson($workflowWithoutDigest));
-        $manifestDigest = hash('sha256', ReplayPlanValidator::canonicalJson($manifest));
+        try {
+            $workflowWithoutDigest = $workflow;
+            unset($workflowWithoutDigest['definition_sha256']);
+            $workflowDigest = hash('sha256', ReplayPlanValidator::canonicalJson($workflowWithoutDigest));
+            $manifestDigest = hash('sha256', ReplayPlanValidator::canonicalJson($manifest));
+        } catch (\\Throwable $error) {
+            return $this->failure('AL255_SOURCE_CANONICALIZATION_FAILED', [
+                'exception_type' => get_class($error),
+            ]);
+        }
         if (($workflow['workflow_id'] ?? null) !== ($record['workflow_id'] ?? null)
             || (string) ($workflow['revision'] ?? '') !== (string) ($record['workflow_revision'] ?? '')
             || !hash_equals($workflowDigest, (string) ($workflow['definition_sha256'] ?? ''))
@@ -352,7 +364,13 @@ final class IndependentReplayPreparation
             'workflow_executed' => false,
             'replay_attempted' => false,
         ];
-        $request['request_sha256'] = hash('sha256', ReplayPlanValidator::canonicalJson($request));
+        try {
+            $request['request_sha256'] = hash('sha256', ReplayPlanValidator::canonicalJson($request));
+        } catch (\\Throwable $error) {
+            return $this->failure('AL255_REQUEST_CANONICALIZATION_FAILED', [
+                'exception_type' => get_class($error),
+            ]);
+        }
 
         return [
             'status' => 'AL255_REPLAY_REQUEST_READY',
@@ -396,7 +414,13 @@ final class IndependentReplayPreparation
         }
         $withoutDigest = $request;
         unset($withoutDigest['request_sha256']);
-        $actual = hash('sha256', ReplayPlanValidator::canonicalJson($withoutDigest));
+        try {
+            $actual = hash('sha256', ReplayPlanValidator::canonicalJson($withoutDigest));
+        } catch (\\Throwable $error) {
+            return $this->failure('AL255_REQUEST_CANONICALIZATION_FAILED', [
+                'exception_type' => get_class($error),
+            ]);
+        }
         if (!hash_equals($claimed, $actual)) {
             return $this->failure('AL255_REQUEST_DIGEST_MISMATCH');
         }
