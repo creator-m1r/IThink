@@ -235,13 +235,17 @@ final class TransferEvaluationEvidenceBinder
         if (is_array($supplementalEntries)) {
             foreach ($supplementalEntries as $entry) {
                 if (is_array($entry) && ($entry['path'] ?? null) === self::SUPPLEMENT_PATH) {
-                    $supplementalRegistered = true;
+                    $supplementPath = $root . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, self::SUPPLEMENT_PATH);
+                    $actualSupplementDigest = is_file($supplementPath) ? hash_file('sha256', $supplementPath) : false;
+                    $supplementRegistered = is_string($actualSupplementDigest)
+                        && is_string($entry['sha256'] ?? null)
+                        && hash_equals($entry['sha256'], $actualSupplementDigest);
                     break;
                 }
             }
         }
         if (!$supplementRegistered) {
-            return $this->failure('AL254_SUPPLEMENT_NOT_REGISTERED_IN_AL185_REPORT');
+            return $this->failure('AL254_SUPPLEMENT_NOT_REGISTERED_OR_DIGEST_MISMATCHED_IN_AL185_REPORT');
         }
 
         $repro = $supplement['reproducibility_evidence'] ?? null;
