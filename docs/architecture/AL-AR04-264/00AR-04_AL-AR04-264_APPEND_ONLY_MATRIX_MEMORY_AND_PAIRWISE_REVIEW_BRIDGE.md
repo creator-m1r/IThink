@@ -1,12 +1,12 @@
 # AL-AR04-264 — Append-Only AL-231 Matrix Memory and Pairwise Review Bridge
 
 **Identifier:** AL-AR04-264  
-**Primary component:** \`IThink\AgiPhp\Memory\AL231MatrixMemoryBridge\`  
-**Review component:** \`IThink\AgiPhp\Memory\AL231MatrixTemporalReviewBridge\`  
-**Existing persistence:** \`HypothesisMemoryRepository\` (schema 007) and \`TemporalHypothesisComparisonSqliteRepository\`  
+**Primary component:** `IThink\AgiPhp\Memory\AL231MatrixMemoryBridge`  
+**Review component:** `IThink\AgiPhp\Memory\AL231MatrixTemporalReviewBridge`  
+**Existing persistence:** `HypothesisMemoryRepository` (schema 007) and `TemporalHypothesisComparisonSqliteRepository`  
 **Parent:** AL-AR04-263  
 **Maturity:** L1 — implementation and 39 preflight assertions authored; NOT RUN.  
-**Normative rule:** \`ITHINK_NO_SIMPLIFICATION = TRUE\`
+**Normative rule:** `ITHINK_NO_SIMPLIFICATION = TRUE`
 
 ## 1. Purpose
 
@@ -20,7 +20,7 @@ The bridge preserves the complete report, every matrix cell, every reviewer assi
 
 ### 2.1 Hypothesis/evidence/matrix memory
 
-\`HypothesisMemoryRepository\` already provides:
+`HypothesisMemoryRepository` already provides:
 - immutable hypothesis versions and a mutable current-head pointer;
 - immutable evidence records;
 - immutable hypothesis/evidence links;
@@ -30,11 +30,11 @@ The bridge preserves the complete report, every matrix cell, every reviewer assi
 - optimistic concurrency for hypothesis revision;
 - readback of historical hypothesis versions and matrix snapshots.
 
-AL-264 uses the existing methods \`getHypothesis()\`, \`getEvidence()\`, \`storeMatrixSnapshot()\`, and \`getMatrixSnapshot()\`. It does not write directly to PDO or bypass repository validation.
+AL-264 uses the existing methods `getHypothesis()`, `getEvidence()`, `storeMatrixSnapshot()`, and `getMatrixSnapshot()`. It does not write directly to PDO or bypass repository validation.
 
 ### 2.2 Temporal human review
 
-\`TemporalHypothesisComparisonSqliteRepository\` and \`TemporalHypothesisReviewWorkflow\` already provide:
+`TemporalHypothesisComparisonSqliteRepository` and `TemporalHypothesisReviewWorkflow` already provide:
 - immutable pairwise comparison records;
 - immutable exact hypothesis snapshots;
 - append-only human evaluation events;
@@ -48,9 +48,9 @@ AL-264 projects an N-hypothesis AL-231 matrix into all unordered hypothesis pair
 
 ### 3.1 Hypothesis identity
 
-AL-231 reports hypothesis versions as strings. The current \`HypothesisMemoryRepository\` stores positive integer version numbers.
+AL-231 reports hypothesis versions as strings. The current `HypothesisMemoryRepository` stores positive integer version numbers.
 
-AL-264 therefore accepts only canonical positive decimal strings (for example \`"1"\`, \`"12"\`) that map exactly to an existing integer version. It rejects nonnumeric versions, zero, negative values, leading-zero aliases and integer overflow. It never silently maps an unknown version to the current head.
+AL-264 therefore accepts only canonical positive decimal strings (for example `"1"`, `"12"`) that map exactly to an existing integer version. It rejects nonnumeric versions, zero, negative values, leading-zero aliases and integer overflow. It never silently maps an unknown version to the current head.
 
 Before persistence, the bridge retrieves the exact historical hypothesis version and checks:
 - stable hypothesis ID;
@@ -64,14 +64,14 @@ The report cannot overwrite or revise the hypothesis snapshot. A mismatch fails 
 
 ### 3.2 Evidence identity
 
-AL-261 uses canonical evidence references of the form \`evidence_id@version\`. AL-231 uses an evidence \`id\`.
+AL-261 uses canonical evidence references of the form `evidence_id@version`. AL-231 uses an evidence `id`.
 
-AL-263 supplies the exact canonical reference as the AL-231 evidence ID. AL-264 requires that exact reference to exist in the AL-261 canonical evidence bundle and in the existing \`HypothesisMemoryRepository\` evidence store.
+AL-263 supplies the exact canonical reference as the AL-231 evidence ID. AL-264 requires that exact reference to exist in the AL-261 canonical evidence bundle and in the existing `HypothesisMemoryRepository` evidence store.
 
 The bridge verifies:
-- AL-261 \`evidence_status\` equals AL-231 \`review_status\`;
-- AL-261 \`provenance_ref\` equals AL-231 \`source_ref\`;
-- AL-261 \`source_independence_group\` equals AL-231's group;
+- AL-261 `evidence_status` equals AL-231 `review_status`;
+- AL-261 `provenance_ref` equals AL-231 `source_ref`;
+- AL-261 `source_independence_group` equals AL-231's group;
 - the existing memory record has the same description, review status, observation state, provenance and source-independence group.
 
 No missing evidence record is auto-created. This avoids silently duplicating or fabricating an evidence record. The upstream ingestion process must first register the exact version-pinned evidence reference in the existing memory repository.
@@ -80,27 +80,31 @@ The version string itself is retained in the evidence ID. The bridge never upgra
 
 ## 4. Immutable matrix persistence
 
-\`persistSnapshot(matrixId, report, canonicalEvidenceBundle, actor)\` performs these steps:
+The preferred end-to-end entry point is `persistFromClaimAssessment(matrixId, claimAssessment, actor)`. It extracts exactly one `competing_explanations_and_falsifiers` dimension from the AL-261 report, requires provider identity `AL-AR04-231@1.0.0`, requires the normalized `algorithm_artifacts.al231_matrix_report`, and obtains the canonical evidence bundle from the same AL-261 report. It also checks that AL-261 did not claim established truth, knowledge promotion, authorization or execution.
+
+AL-261's normalizer retains the complete AL-231 report only after validating its identity, version, list-shaped report envelope, and no-winner/no-authorization boundary. Invalid artifacts downgrade the dimension to `INDETERMINATE` and are not retained.
+
+The lower-level `persistSnapshot(matrixId, report, canonicalEvidenceBundle, actor)` remains available for explicit internal integration and performs these steps:
 
 1. Validate the AL-231 report envelope and analysis version.
-2. Require \`execution_authorized=false\`, \`decision=NO_HYPOTHESIS_SELECTED\`, \`ranking=null\`, and \`probabilities=null\`.
+2. Require `execution_authorized=false`, `decision=NO_HYPOTHESIS_SELECTED`, `ranking=null`, and `probabilities=null`.
 3. Validate complete hypothesis, evidence and matrix arrays.
-4. Index canonical evidence by exact \`evidence_id@version\`.
+4. Index canonical evidence by exact `evidence_id@version`.
 5. Reject duplicate canonical references.
 6. Verify every report hypothesis against the exact historical memory version.
 7. Verify every report evidence item against both AL-261 and the existing memory record.
 8. Compute the repository's canonical JSON SHA-256 digest.
 9. If the exact matrix ID/version already exists, accept only byte-equivalent canonical content.
-10. Otherwise call the existing \`storeMatrixSnapshot()\`.
-11. Read the snapshot back through \`getMatrixSnapshot()\`.
+10. Otherwise call the existing `storeMatrixSnapshot()`.
+11. Read the snapshot back through `getMatrixSnapshot()`.
 12. Verify the persisted content hash and all matrix cells.
 13. Return the complete report, cells, hash and bounded persistence status.
 
 ### 4.1 Idempotency and collision handling
 
-- First successful write: \`PERSISTED\`.
-- Exact repeated write: \`ALREADY_PERSISTED_IDENTICALLY\`.
-- Same matrix ID/version with different canonical content: reject with \`AL264_IMMUTABLE_SNAPSHOT_ID_COLLISION_OR_CONTENT_HASH_MISMATCH\`.
+- First successful write: `PERSISTED`.
+- Exact repeated write: `ALREADY_PERSISTED_IDENTICALLY`.
+- Same matrix ID/version with different canonical content: reject with `AL264_IMMUTABLE_SNAPSHOT_ID_COLLISION_OR_CONTENT_HASH_MISMATCH`.
 - Concurrent identical insert: read back and accept only if the hash is identical.
 - A database failure without a matching stored snapshot is propagated.
 
@@ -108,13 +112,13 @@ An identical retry does not append another matrix event.
 
 ### 4.2 Read and restoration semantics
 
-\`readVerifiedSnapshot()\` is a read-only historical retrieval operation. It verifies the stored report's canonical hash and returns the persisted cell rows.
+`readVerifiedSnapshot()` is a read-only historical retrieval operation. It verifies the stored report's canonical hash and returns the persisted cell rows.
 
 It does not rewind a current head, rewrite a snapshot, reconstruct missing history or rerun AL-231. Re-analysis is a separate explicitly versioned computation and must produce a new matrix version if its content differs.
 
 ## 5. Pairwise human review projection
 
-A matrix containing N hypotheses yields exactly \`N*(N-1)/2\` pairwise review cases.
+A matrix containing N hypotheses yields exactly `N*(N-1)/2` pairwise review cases.
 
 Each pairwise comparison contains:
 - deterministic comparison ID derived from parent matrix ID/version and ordered hypothesis IDs;
@@ -122,16 +126,16 @@ Each pairwise comparison contains:
 - SHA-256 digests of both snapshots;
 - parent AL-231 matrix ID and version;
 - the exact evidence references present in the parent matrix;
-- explicit scope marker \`PAIRWISE_ONLY_NOT_GLOBAL_MATRIX_VERDICT\`.
+- explicit scope marker `PAIRWISE_ONLY_NOT_GLOBAL_MATRIX_VERDICT`.
 
 The existing temporal comparison repository enforces immutable comparison/snapshot records and idempotent registration.
 
 ### 5.1 Human decision events
 
-The bridge delegates decisions to \`TemporalHypothesisReviewWorkflow\`. Each event preserves:
+The bridge delegates decisions to `TemporalHypothesisReviewWorkflow`. Each event preserves:
 - evaluation ID;
 - reviewer reference;
-- decision (\`SUPPORTS\`, \`CHALLENGES\`, \`NEEDS_MORE_EVIDENCE\`, \`DEFERRED\`, \`WITHDRAWN\`);
+- decision (`SUPPORTS`, `CHALLENGES`, `NEEDS_MORE_EVIDENCE`, `DEFERRED`, `WITHDRAWN`);
 - subject hypothesis, where required;
 - rationale;
 - exact evidence references;
@@ -153,8 +157,8 @@ The existing workflow records reviewer references but explicitly does not authen
 AL-264 introduces no migration and no new SQL table.
 
 It reuses:
-- \`database/schema/007_hypothesis_evidence_memory.sql\` through \`HypothesisMemoryRepository\`;
-- \`AGI_php/knowledge/mir_web/schema/temporal_hypothesis_comparison.sql\` through the existing temporal comparison repository.
+- `database/schema/007_hypothesis_evidence_memory.sql` through `HypothesisMemoryRepository`;
+- `AGI_php/knowledge/mir_web/schema/temporal_hypothesis_comparison.sql` through the existing temporal comparison repository.
 
 The second schema is installed only where an operator has explicitly approved it. The AL-264 test harness installs both existing schemas into an isolated in-memory SQLite database. This is not a production migration.
 
@@ -291,7 +295,7 @@ The second schema is installed only where an operator has explicitly approved it
 
 Implemented:
 - complete AL-231 report handoff from AL-263;
-- append-only matrix persistence through the existing \`HypothesisMemoryRepository\`;
+- append-only matrix persistence through the existing `HypothesisMemoryRepository`;
 - exact historical hypothesis version checks;
 - exact version-pinned evidence bundle and memory checks;
 - canonical SHA-256 integrity verification;
@@ -308,7 +312,7 @@ Not implemented:
 - automated semantic extraction of reviewer assignments;
 - global adjudication across all pairwise review cases;
 - automatic consensus, voting, scoring, ranking or truth determination;
-- automatic evidence ingestion into \`HypothesisMemoryRepository\`;
+- automatic evidence ingestion into `HypothesisMemoryRepository`;
 - replay/re-execution of the AL-231 analyzer during historical readback;
 - automatic knowledge promotion or hypothesis lifecycle changes.
 
