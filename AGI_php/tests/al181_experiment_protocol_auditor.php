@@ -94,6 +94,11 @@ $badCodes = array_column($bad['blockers'], 'code');
 al181Check(in_array('TEST_WITHOUT_MEASURABLE_OUTCOME', $badCodes, true), 'missing decision rule blocks');
 al181Check(in_array('TEST_REFERENCES_UNKNOWN_PREDICTION', $badCodes, true), 'unknown prediction reference blocks');
 
+$sameOutcomePlan = $plan;
+$sameOutcomePlan['expected_outcomes_under_each_hypothesis']['H-NULL-01'] = $sameOutcomePlan['expected_outcomes_under_each_hypothesis']['H-PUMP-01'];
+$sameOutcome = $auditor->audit($hypothesis, $sameOutcomePlan, $contracts, $registration, $alternatives, 'AUDIT-004A');
+al181Check(in_array('NON_DISCRIMINATING_EXPECTATIONS', array_column($sameOutcome['warnings'], 'code'), true), 'identical declared outcomes raise a warning');
+
 $noAlternative = $auditor->audit($hypothesis, $plan, $contracts, $registration, [], 'AUDIT-004');
 al181Check($noAlternative['status'] === 'READY_FOR_HUMAN_REVIEW', 'absence of alternative is warning, not automatic blocker');
 al181Check(in_array('NO_COMPETING_HYPOTHESIS_DECLARED', array_column($noAlternative['warnings'], 'code'), true), 'absence of alternatives is visible');
