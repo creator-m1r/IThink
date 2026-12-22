@@ -1059,7 +1059,7 @@ final class MemoryRepository
                 'lifecycle_status' => 'candidate',
                 'scientific_validation' => 'NOT_PERFORMED',
                 'canonical_promotion' => 'NOT_PROMOTED',
-                'recovery_action' => 'REREAD_EXACT_REVISION_BEFORE_RETRY',
+                'recovery_action' => 'REREAD_EXACT_DID_AND_MANIFEST_REVISIONS_BEFORE_RETRY',
             ];
         }
     }
