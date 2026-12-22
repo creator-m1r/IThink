@@ -126,6 +126,10 @@ final class Al181ExperimentProtocolAuditor
         }
 
         $outcomes = $experimentPlan['expected_outcomes_under_each_hypothesis'] ?? [];
+        if (!is_array($outcomes)) {
+            $blockers[] = ['code' => 'INVALID_EXPECTED_OUTCOMES_STRUCTURE', 'path' => 'experiment_plan.expected_outcomes_under_each_hypothesis'];
+            $outcomes = [];
+        }
         $hypothesisId = $hypothesis['hypothesis_id'] ?? null;
         if (is_string($hypothesisId) && !array_key_exists($hypothesisId, $outcomes)) {
             $blockers[] = ['code' => 'MISSING_EXPECTED_OUTCOME_FOR_HYPOTHESIS', 'path' => 'experiment_plan.expected_outcomes_under_each_hypothesis.' . $hypothesisId];
