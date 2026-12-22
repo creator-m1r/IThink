@@ -45,6 +45,8 @@ final class DagAwareKnowledgeHistoryEngine
                 $findings[]=$this->finding('STRUCTURE','ROOT_NODE_HAS_PARENT',['node_id'=>$id]);
             if(($node['node_kind']??null)==='MERGE'&&count($parents)<2)
                 $findings[]=$this->finding('STRUCTURE','MERGE_NODE_REQUIRES_MULTIPLE_PARENTS',['node_id'=>$id]);
+            if(($node['node_kind']??null)==='CHANGE'&&count($parents)!==1)
+                $findings[]=$this->finding('STRUCTURE','CHANGE_NODE_REQUIRES_ONE_PARENT',['node_id'=>$id]);
             $fingerprint=$node['payload_fingerprint']??null;
             if(!is_string($fingerprint)||!preg_match('/^[a-f0-9]{64}$/',$fingerprint))
                 $findings[]=$this->finding('INTEGRITY','NODE_PAYLOAD_FINGERPRINT_INVALID',['node_id'=>$id]);
@@ -52,15 +54,18 @@ final class DagAwareKnowledgeHistoryEngine
             if(!is_string($nodeFingerprint)||!preg_match('/^[a-f0-9]{64}$/',$nodeFingerprint)
                 ||!hash_equals((string)$nodeFingerprint,$this->digest($unsignedNode)))
                 $findings[]=$this->finding('INTEGRITY','NODE_FINGERPRINT_MISMATCH',['node_id'=>$id]);
-            if(!is_array($node['changes']??[]))
-                $findings[]=$this->finding('STRUCTURE','NODE_CHANGES_NOT_ARRAY',['node_id'=>$id]);
+            if(!is_array($node['changes']??[])||!array_is_list($node['changes']??[]))
+                $findings[]=$this->finding('STRUCTURE','NODE_CHANGES_NOT_LIST',['node_id'=>$id]);
+            $seenEntities=[];
             foreach(is_array($node['changes']??[]) ? $node['changes'] : [] as $changePosition=>$change){
                 if(!is_array($change)||!is_string($change['entity_id']??null)||$change['entity_id']===''
+                    ||isset($seenEntities[$change['entity_id']])
                     ||!in_array($change['operation']??null,self::OPERATIONS,true)
                     ||!array_key_exists('value_fingerprint',$change)
                     ||($change['value_fingerprint']!==null&&!preg_match('/^[a-f0-9]{64}$/',(string)$change['value_fingerprint']))
                     ||(($change['base_fingerprint']??null)!==null&&!preg_match('/^[a-f0-9]{64}$/',(string)$change['base_fingerprint'])))
                     $findings[]=$this->finding('STRUCTURE','NODE_CHANGE_RECORD_INVALID',['node_id'=>$id,'position'=>$changePosition]);
+                elseif(is_array($change)&&is_string($change['entity_id']??null))$seenEntities[$change['entity_id']]=true;
             }
         }
         foreach($byId as $id=>$node){
