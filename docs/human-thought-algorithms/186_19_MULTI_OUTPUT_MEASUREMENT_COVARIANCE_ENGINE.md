@@ -179,10 +179,10 @@ $result = $engine->calculate([
             'quantity_kind' => 'linear',
         ],
         [
-            'quantity_id' => 'velocity_result',
+            'quantity_id' => 'time_result',
             'value' => 2.0,
-            'from_unit' => 'm/s',
-            'to_unit' => 'm/s',
+            'from_unit' => 's',
+            'to_unit' => 'ms',
             'quantity_kind' => 'linear',
         ],
     ],
