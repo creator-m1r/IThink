@@ -4,7 +4,7 @@
 **Algorithm:** AL-AR04-265  
 **Status:** NOT_STARTED  
 **Validation harness:** `AGI_php/tests/al265_disagreement_research_intake.php`  
-**Authored assertions:** 34; NOT RUN  
+**Authored assertions:** 40 (36 direct checks + 4 rejection scenarios); NOT RUN  
 **PHP lint:** NOT RUN  
 **CI / GitHub Actions:** NOT INVOKED  
 **Execution mode:** deterministic SQLite in-memory fixture only; no external experiment, physical intervention, or production memory mutation.
