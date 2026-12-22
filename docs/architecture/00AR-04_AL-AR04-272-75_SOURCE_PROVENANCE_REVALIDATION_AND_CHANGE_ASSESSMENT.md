@@ -51,8 +51,8 @@ For each unique manifest binding, in deterministic ObjectRef-key order:
 1. Call the exact registered adapter once through OwnerAdapterRegistry.
 2. Preserve the requested ObjectRef and owner result status.
 3. If exact resolution fails, map the owner result to a bounded assessment state; do not retry against a latest revision.
-4. If exact resolution succeeds, require exact returned ObjectRef and a valid canonical SHA-256 hash (already enforced by registry).
-5. Compare returned hash to manifest's expected hash.
+4. If exact resolution succeeds, require exact returned ObjectRef and recompute SHA-256 from canonical returned content; the recomputed value must equal the adapter-supplied hash.
+5. Compare the independently recomputed hash to the manifest's expected hash.
 6. Read only the optional metadata keys `current_revision_id` and `lifecycle_status`. Invalid current revision metadata is an adapter contract violation.
 7. Apply the status precedence below.
 8. Persist only the assessment result, hashes, refs, status and diagnostics. Do not copy resolved source content into the assessment.
@@ -112,6 +112,8 @@ No new SQL table, migration, typed projection, shadow registry or relation is in
 
 - manifest canonical bytes: at most 4 MiB;
 - input bindings: at most 2,500;
+- one returned source payload: at most 8 MiB;
+- total returned source payloads in one assessment: at most 16 MiB;
 - assessment canonical bytes: at most 4 MiB;
 - exact request field set; exact manifest field set; exact binding field set;
 - no duplicate ObjectRef key, request ID or node ID;
