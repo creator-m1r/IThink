@@ -115,6 +115,9 @@ php tests/al181_experiment_protocol_auditor.php
 # Focused AL-182 append-only experiment event ledger checks
 php tests/al182_experiment_event_ledger.php
 
+# Focused AL-252 deterministic transfer-evaluation replay checks
+php tests/al252_transfer_evaluation_replay.php
+
 # Focused AL-183 experimental lifecycle state projector checks
 php tests/al183_experimental_state_projector.php
 
@@ -164,6 +167,7 @@ AGI_php/
 │   ├── Al180AnalogyEvaluator.php # AL-180 explicit graph mapping evaluation; unverified transfer candidates only
 │   ├── Al181ExperimentProtocolAuditor.php # AL-181 preregistered experiment protocol readiness audit; no execution
 │   ├── ExperimentEventLedger.php # AL-182 SQLite append-only, hash-chained experimental event history
+│   ├── TransferEvaluationReplay.php # AL-252 read-only AL-182/AL-183/AL-250 transfer evaluation replay
 │   ├── ExperimentalStateProjector.php # AL-183 deterministic replay and lifecycle transition validator
 │   ├── ArtifactStoreResolver.php # confined local artifact-store:// locator resolver
 │   ├── ArtifactEvidenceVerifier.php # AL-184 streaming SHA-256/length and lineage audit
