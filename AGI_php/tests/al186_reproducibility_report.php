@@ -105,6 +105,8 @@ $complete['checks'] = [
     'replay_record_head_matches_event_refs' => true,
     'plan_preregistered_before_replay' => true,
     'plan_created_after_original' => true,
+    'acceptance_criteria_evaluated' => true,
+    'acceptance_criteria_passed' => true,
 ];
 $complete['artifact_verification'] = ['status' => 'VERIFIED'];
 $complete['required_match_comparisons'] = ['status' => 'ALL_MATCHED'];
