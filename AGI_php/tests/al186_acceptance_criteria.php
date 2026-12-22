@@ -173,20 +173,36 @@ al186AcceptanceCheck($evaluator->evaluate($uncertaintyContradiction['plan'], $un
 $empty = $evaluator->evaluate(['acceptance_criteria' => []], [], [], []);
 al186AcceptanceCheck($empty['status'] === 'NOT_EVALUATED', 'empty criteria set cannot pass vacuously');
 $multi = $pass;
-$multi['plan']['acceptance_criteria'][] = $fail['plan']['acceptance_criteria'][0];
-$multi['plan']['comparator_profiles'][] = $fail['plan']['comparator_profiles'][0];
+$failedCriterion = $pass['plan']['acceptance_criteria'][0];
+$failedCriterion['criterion_id'] = 'AC-TEST-FAIL';
+$failedCriterion['threshold'] = 0.0001;
+$multi['plan']['acceptance_criteria'][] = $failedCriterion;
 $multiReport = $evaluator->evaluate($multi['plan'], $multi['original'], $multi['replay'], $multi['bytes']);
 al186AcceptanceCheck($multiReport['status'] === 'HAS_FAILURES', 'aggregate result fails if any declared criterion fails');
 al186AcceptanceCheck($multiReport['passed_count'] === 1 && $multiReport['failed_count'] === 1, 'aggregate counts preserve mixed criterion outcomes');
+
 $multiWithUncertainty = $multi;
-$multiWithUncertainty['plan']['acceptance_criteria'][] = $uncertain['plan']['acceptance_criteria'][0];
-$multiWithUncertainty['plan']['comparator_profiles'][] = $uncertain['plan']['comparator_profiles'][0];
-$multiWithUncertainty['original']['outputs'][] = $uncertain['original']['outputs'][0];
-$multiWithUncertainty['replay']['outputs'][] = $uncertain['replay']['outputs'][0];
-$multiWithUncertainty['bytes'] = array_merge($multiWithUncertainty['bytes'], $uncertain['bytes']);
+$uncertainCriterion = $uncertain['plan']['acceptance_criteria'][0];
+$uncertainCriterion['criterion_id'] = 'AC-TEST-UNCERTAIN';
+$uncertainCriterion['comparator_id'] = 'CMP-ACCEPT-UNCERTAIN';
+$uncertainCriterion['measurement_binding']['original']['artifact_id'] = 'ART-ORIGINAL-UNCERTAIN';
+$uncertainCriterion['measurement_binding']['replay']['artifact_id'] = 'ART-REPLAY-UNCERTAIN';
+$uncertainProfile = $uncertain['plan']['comparator_profiles'][0];
+$uncertainProfile['comparator_id'] = 'CMP-ACCEPT-UNCERTAIN';
+$uncertainProfile = ReproductionComparator::sealProfile(array_diff_key($uncertainProfile, ['sha256' => true]));
+$uncertainCriterion['comparator_sha256'] = $uncertainProfile['sha256'];
+$multiWithUncertainty['plan']['acceptance_criteria'][] = $uncertainCriterion;
+$multiWithUncertainty['plan']['comparator_profiles'][] = $uncertainProfile;
+$uncertainOriginalOutput = $uncertain['original']['outputs'][0];
+$uncertainOriginalOutput['artifact_id'] = 'ART-ORIGINAL-UNCERTAIN';
+$uncertainReplayOutput = $uncertain['replay']['outputs'][0];
+$uncertainReplayOutput['artifact_id'] = 'ART-REPLAY-UNCERTAIN';
+$multiWithUncertainty['original']['outputs'][] = $uncertainOriginalOutput;
+$multiWithUncertainty['replay']['outputs'][] = $uncertainReplayOutput;
+$multiWithUncertainty['bytes']['ART-ORIGINAL-UNCERTAIN'] = $uncertain['bytes']['ART-ORIGINAL-MEASUREMENT'];
+$multiWithUncertainty['bytes']['ART-REPLAY-UNCERTAIN'] = $uncertain['bytes']['ART-REPLAY-MEASUREMENT'];
 $multiWithUncertaintyReport = $evaluator->evaluate($multiWithUncertainty['plan'], $multiWithUncertainty['original'], $multiWithUncertainty['replay'], $multiWithUncertainty['bytes']);
 al186AcceptanceCheck($multiWithUncertaintyReport['status'] === 'INDETERMINATE', 'aggregate does not hide an indeterminate criterion behind a separate failure');
 al186AcceptanceCheck($multiWithUncertaintyReport['indeterminate_count'] === 1, 'mixed aggregate preserves indeterminate count');
-
 
 echo "AL-186 acceptance criteria harness: 37 assertions authored.\n";
