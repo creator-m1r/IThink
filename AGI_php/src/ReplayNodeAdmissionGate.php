@@ -123,6 +123,7 @@ final class ReplayNodeAdmissionGate
             'schema_id' => self::SCHEMA_ID,
             'schema_version' => self::SCHEMA_VERSION,
             'gate_version' => self::VERSION,
+            'status' => 'AL256_ADMISSION_ASSESSED',
             'request_sha256' => $requestDigest,
             'target_environment_id' => $targetManifest['environment_id'] ?? null,
             'target_manifest_sha256' => $targetDigest,
@@ -147,7 +148,7 @@ final class ReplayNodeAdmissionGate
             ],
             'human_approval' => [
                 'required' => true,
-                'decision' => 'NOT_REQUESTED',
+                'decision' => 'NOT_RECORDED',
                 'authorization_granted' => false,
                 'signature_verified' => false,
             ],
@@ -156,6 +157,7 @@ final class ReplayNodeAdmissionGate
             'claims' => [
                 'source_request_reverified' => true,
                 'target_manifest_schema_validated' => true,
+                'target_manifest_capture_authenticity_verified' => false,
                 'runner_compatibility_established' => $compatibility === 'COMPATIBLE',
                 'physical_host_independence_proven' => false,
                 'target_identity_authenticated' => false,
