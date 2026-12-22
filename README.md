@@ -592,3 +592,9 @@ AL-186: спецификация L1 и начальный PHP-срез (Environm
 
 - [AL-AR04-272-56 — Self-Modeling, Metacognition, Self-Knowledge and Internal State Monitoring](docs/architecture/00AR-04_AL-AR04-272-56_SELF_MODELING_METACOGNITION_SELF_KNOWLEDGE_AND_INTERNAL_STATE_MONITORING.md) — проверяемая модель архитектуры, знаний, алгоритмов, доступности памяти, возможностей, ресурсов, ошибок, калибровки и результатов собственной работы; мониторинг отделён от управления, а самоизменение запрещено.
 - [EXP-180 — проверка самомоделирования и метакогнитивного мониторинга](docs/experiments/180_AL272_56_SELF_MODELING_AND_METACOGNITIVE_MONITORING_VALIDATION_PLAN.md) — 300 сценариев, NOT_STARTED.
+
+
+## Внимание, рабочая память и динамическое интегрирование информации
+
+- [AL-AR04-272-57 — Attention, Working Memory, Cognitive Workspace and Dynamic Information Integration](docs/architecture/00AR-04_AL-AR04-272-57_ATTENTION_WORKING_MEMORY_COGNITIVE_WORKSPACE_AND_DYNAMIC_INFORMATION_INTEGRATION.md) — ограниченное рабочее пространство задачи, селективный допуск информации, приоритеты, типизированные указатели, сохранение связей, защита ограничений, переключение задач, восстановление контекста и проверяемое сжатие.
+- [EXP-181 — проверка внимания и рабочей памяти](docs/experiments/181_AL272_57_ATTENTION_AND_WORKING_MEMORY_VALIDATION_PLAN.md) — 328 сценариев, NOT_STARTED.
