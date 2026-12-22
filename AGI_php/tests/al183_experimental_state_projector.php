@@ -62,37 +62,43 @@ $events = [
     al183Event(5, 'E-005', 'RAW_ARTIFACT_REGISTERED', ['run_id' => 'RUN-01'], $artifact),
     al183Event(6, 'E-006', 'MEASUREMENT_CAPTURED', ['run_id' => 'RUN-01', 'measurement' => 'm1']),
     al183Event(7, 'E-007', 'DEVIATION_RECORDED', ['run_id' => 'RUN-01', 'planned' => 20, 'observed' => 21]),
-    al183Event(8, 'E-008', 'RUN_COMPLETED', ['run_id' => 'RUN-01']),
-    al183Event(9, 'E-009', 'ANALYSIS_EXECUTED', [
+    al183Event(8, 'E-008', 'DEVIATION_ASSESSMENT_RECORDED', [
+        'run_id' => 'RUN-01', 'deviation_event_id' => 'E-007',
+        'assessment_status' => 'ASSESSED_WITH_LIMITATION',
+        'rationale' => 'Temperature excursion is bounded and included in analysis limitations',
+        'reviewer_id' => 'reviewer:deviation-01',
+    ]),
+    al183Event(9, 'E-009', 'RUN_COMPLETED', ['run_id' => 'RUN-01']),
+    al183Event(10, 'E-010', 'ANALYSIS_EXECUTED', [
         'run_id' => 'RUN-01', 'analysis_id' => 'AN-01', 'analysis_version' => '1',
         'input_artifact_ids' => ['ART-183-01'],
     ]),
-    al183Event(10, 'E-010', 'RESULT_CLASSIFIED', [
-        'run_id' => 'RUN-01', 'analysis_event_id' => 'E-009',
+    al183Event(11, 'E-011', 'RESULT_CLASSIFIED', [
+        'run_id' => 'RUN-01', 'analysis_event_id' => 'E-010',
         'classification' => 'INCONCLUSIVE', 'uncertainty' => 'Measurement uncertainty not bounded',
-        'limitations' => ['single sample'],
+        'limitations' => ['single sample', 'temperature deviation assessed with limitation'],
     ]),
-    al183Event(11, 'E-011', 'HYPOTHESIS_REVIEW_REQUESTED', [
-        'review_request_id' => 'REV-01', 'hypothesis_ref' => $hypothesis, 'result_event_ids' => ['E-010'],
+    al183Event(12, 'E-012', 'HYPOTHESIS_REVIEW_REQUESTED', [
+        'review_request_id' => 'REV-01', 'hypothesis_ref' => $hypothesis, 'result_event_ids' => ['E-011'],
     ]),
-    al183Event(12, 'E-012', 'REVIEW_DECISION_RECORDED', [
+    al183Event(13, 'E-013', 'REVIEW_DECISION_RECORDED', [
         'review_request_id' => 'REV-01', 'decision' => 'INSUFFICIENT_EVIDENCE',
         'rationale' => 'Replication is required', 'reviewer_id' => 'reviewer:01',
     ]),
-    al183Event(13, 'E-013', 'DEPENDENCY_RECHECK_REQUESTED', [
+    al183Event(14, 'E-014', 'DEPENDENCY_RECHECK_REQUESTED', [
         'review_request_id' => 'REV-01', 'root_hypothesis_ref' => $hypothesis, 'reason' => 'Review completed',
     ]),
-    al183Event(14, 'E-014', 'CORRECTION_APPENDED', [
+    al183Event(15, 'E-015', 'CORRECTION_APPENDED', [
         'corrects_event_id' => 'E-007', 'correction_reason' => 'Clarify the impact assessment',
         'corrected_fields' => ['impact_assessment'],
     ], [], '2026-12-22T09:59:00Z'),
-    al183Event(15, 'E-015', 'AUTHORIZATION_RECORDED', [
+    al183Event(16, 'E-016', 'AUTHORIZATION_RECORDED', [
         'authorization_id' => 'AUTH-02', 'decision' => 'APPROVED', 'run_id' => 'RUN-02',
         'protocol_ref' => $protocol, 'scope' => 'Independent repeat on rig 1',
         'valid_from' => '2026-12-22T09:00:00Z', 'valid_until' => null,
     ]),
-    al183Event(16, 'E-016', 'RUN_STARTED', ['run_id' => 'RUN-02', 'authorization_id' => 'AUTH-02']),
-    al183Event(17, 'E-017', 'RUN_ABORTED', ['run_id' => 'RUN-02', 'abort_reason' => 'Safety interlock triggered']),
+    al183Event(17, 'E-017', 'RUN_STARTED', ['run_id' => 'RUN-02', 'authorization_id' => 'AUTH-02']),
+    al183Event(18, 'E-018', 'RUN_ABORTED', ['run_id' => 'RUN-02', 'abort_reason' => 'Safety interlock triggered']),
 ];
 
 $report = $projector->project($events);
@@ -101,8 +107,8 @@ al183Check($report['state'] === 'REVIEWED', 'completed run remains distinct from
 al183Check($report['run_states'] === ['RUN-01' => 'COMPLETED', 'RUN-02' => 'ABORTED'], 'runs are isolated by run_id');
 al183Check($report['analysis_count'] === 1 && $report['result_count'] === 1, 'analysis and result counts are projected');
 al183Check($report['closed_review_request_ids'] === ['REV-01'], 'review request is closed by one decision');
-al183Check($report['pending_deviation_run_ids'] === ['RUN-01'], 'unassessed deviation remains visible');
-al183Check($report['corrections'] === ['E-014' => 'E-007'], 'correction links to prior event without rewriting it');
+al183Check($report['pending_deviation_run_ids'] === [], 'explicit assessment closes the deviation review prerequisite');
+al183Check($report['corrections'] === ['E-015' => 'E-007'], 'correction links to prior event without rewriting it');
 al183Check(count($report['warnings']) === 1 && $report['warnings'][0]['code'] === 'TIMESTAMP_ORDER_CONFLICT', 'backdated occurred_at is warning only');
 al183Check($report['authorization_granted'] === false && $report['experiment_executed'] === false && $report['hypothesis_promoted'] === false, 'projection never authorizes, executes or promotes');
 al183Check(
@@ -149,7 +155,7 @@ $badTerminal = [
 al183Check($projector->project($badTerminal)['violations'][0]['code'] === 'RUN_TERMINAL_TRANSITION_INVALID', 'second terminal event is rejected');
 
 $duplicate = $events;
-$duplicate[] = al183Event(18, 'E-017', 'ACTION_RECORDED', ['run_id' => 'RUN-02'], [], '2026-12-22T10:20:00Z');
+$duplicate[] = al183Event(19, 'E-018', 'ACTION_RECORDED', ['run_id' => 'RUN-02'], [], '2026-12-22T10:20:00Z');
 al183Check($projector->project($duplicate)['violations'][0]['code'] === 'DUPLICATE_EVENT_ID', 'duplicate event IDs are rejected');
 
 $denied = [
@@ -195,6 +201,22 @@ $badArtifactProjection = [
 $badArtifactReport = $projector->project($badArtifactProjection);
 al183Check($badArtifactReport['violations'][0]['code'] === 'RAW_ARTIFACT_REFERENCE_MISSING', 'raw artifact event without artifact ref is rejected');
 al183Check($badArtifactReport['analysis_count'] === 0, 'invalid artifact event cannot leak into projected artifact state');
+
+$unresolvedDeviation = [
+    al183Event(1, 'V-001', 'EXPERIMENT_REGISTERED', ['hypothesis_ref' => $hypothesis, 'protocol_ref' => $protocol], [], '2026-12-22T10:00:00Z', 'EXP-183-09'),
+    al183Event(2, 'V-002', 'PROTOCOL_FROZEN', ['protocol_ref' => $protocol, 'protocol_digest' => hash('sha256', 'protocol-v4')], [], '2026-12-22T10:01:00Z', 'EXP-183-09'),
+    al183Event(3, 'V-003', 'AUTHORIZATION_RECORDED', [
+        'authorization_id' => 'AUTH-V', 'decision' => 'APPROVED', 'run_id' => 'RUN-V',
+        'protocol_ref' => $protocol, 'scope' => 'Deviation gate test',
+        'valid_from' => '2026-12-22T09:00:00Z', 'valid_until' => null,
+    ], [], '2026-12-22T10:02:00Z', 'EXP-183-09'),
+    al183Event(4, 'V-004', 'RUN_STARTED', ['run_id' => 'RUN-V', 'authorization_id' => 'AUTH-V'], [], '2026-12-22T10:03:00Z', 'EXP-183-09'),
+    al183Event(5, 'V-005', 'DEVIATION_RECORDED', ['run_id' => 'RUN-V'], [], '2026-12-22T10:04:00Z', 'EXP-183-09'),
+    al183Event(6, 'V-006', 'RUN_COMPLETED', ['run_id' => 'RUN-V'], [], '2026-12-22T10:05:00Z', 'EXP-183-09'),
+];
+$unresolvedReport = $projector->project($unresolvedDeviation);
+al183Check($unresolvedReport['violations'][0]['code'] === 'RUN_COMPLETION_BLOCKED_BY_UNASSESSED_DEVIATION', 'run completion is blocked while a deviation remains unassessed');
+al183Check($unresolvedReport['run_states']['RUN-V'] === 'RUNNING', 'blocked completion leaves the run projection active');
 
 $empty = $projector->project([]);
 al183Check($empty['state'] === 'INVALID_SEQUENCE' && $empty['violations'][0]['code'] === 'EMPTY_EVENT_HISTORY', 'empty history is rejected');
