@@ -330,4 +330,4 @@ al261Check($invalidArtifactDimension['status'] === 'INDETERMINATE'
     'invalid AL-231 report artifact is rejected and assessment downgraded');
 
 
-echo "AL-261 preflight harness: 30 assertions authored; NOT RUN.\n";
+echo "AL-261 preflight harness: 31 assertions authored; NOT RUN.\n";
