@@ -797,17 +797,34 @@ final class MemoryRepository
         $namespaceId = (int) $namespaceId;
 
         $historicalManifestQuery = $this->pdo->prepare(
-            'SELECT to_record_id FROM memory_relations
-             WHERE from_record_id=:dossier AND relation_type=:type
-             ORDER BY rowid LIMIT 1'
+            'SELECT to_record_id,context_json FROM memory_relations
+             WHERE from_record_id=:dossier AND relation_type=:type'
         );
         $historicalManifestQuery->execute([
             ':dossier' => $dossierRecord['record_id'],
             ':type' => 'derived_insight_has_provenance_manifest',
         ]);
-        $historicalManifestId = $historicalManifestQuery->fetchColumn();
-        if ($historicalManifestId !== false && $historicalManifestId !== $manifestId) {
-            throw new InvalidArgumentException('DID_PROVENANCE_MANIFEST_IDENTITY_CONFLICT');
+        $historicalManifestRows = $historicalManifestQuery->fetchAll();
+        $expectedHistoricalLinks = $unchangedDossier ? $dossierVersion : $dossierVersion - 1;
+        if (count($historicalManifestRows) !== $expectedHistoricalLinks) {
+            throw new InvalidArgumentException('DID_PROVENANCE_RELATION_CONFLICT');
+        }
+        $historicalDossierRevisions = [];
+        foreach ($historicalManifestRows as $historicalRow) {
+            $historicalContext = json_decode((string) $historicalRow['context_json'], true, 512, JSON_THROW_ON_ERROR);
+            $historicalRevision = $historicalContext['dossier_revision'] ?? null;
+            if ($historicalRow['to_record_id'] !== $manifestId
+                || !is_int($historicalRevision) || $historicalRevision < 1
+                || ($historicalContext['manifest_revision'] ?? null) !== $historicalRevision
+                || isset($historicalDossierRevisions[$historicalRevision])) {
+                throw new InvalidArgumentException('DID_PROVENANCE_MANIFEST_IDENTITY_CONFLICT');
+            }
+            $historicalDossierRevisions[$historicalRevision] = true;
+        }
+        for ($historicalRevision = 1; $historicalRevision <= $expectedHistoricalLinks; $historicalRevision++) {
+            if (!isset($historicalDossierRevisions[$historicalRevision])) {
+                throw new InvalidArgumentException('DID_PROVENANCE_RELATION_CONFLICT');
+            }
         }
 
         $existingQuery = $this->pdo->prepare(
