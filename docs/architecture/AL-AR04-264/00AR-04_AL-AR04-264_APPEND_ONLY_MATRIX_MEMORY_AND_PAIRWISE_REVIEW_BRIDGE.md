@@ -5,7 +5,7 @@
 **Review component:** \`IThink\AgiPhp\Memory\AL231MatrixTemporalReviewBridge\`  
 **Existing persistence:** \`HypothesisMemoryRepository\` (schema 007) and \`TemporalHypothesisComparisonSqliteRepository\`  
 **Parent:** AL-AR04-263  
-**Maturity:** L1 — implementation and 24 preflight assertions authored; NOT RUN.  
+**Maturity:** L1 — implementation and 27 preflight assertions authored; NOT RUN.  
 **Normative rule:** \`ITHINK_NO_SIMPLIFICATION = TRUE\`
 
 ## 1. Purpose
@@ -300,7 +300,7 @@ Implemented:
 - N-hypothesis to N*(N-1)/2 pairwise review projection;
 - append-only reviewer decision events through the existing temporal review workflow;
 - reviewer evidence scope constrained to the parent matrix;
-- 24 authored preflight assertions;
+- 27 authored preflight assertions;
 - no new SQL migration.
 
 Not implemented:
@@ -314,4 +314,4 @@ Not implemented:
 
 The existing temporal workflow stores reviewer references but does not authenticate them. A pairwise decision applies only to the exact pair and parent matrix version. A separate, explicitly authorized trust service is required before reviewer identity can be treated as authenticated.
 
-**Validation status:** 24 assertions authored, NOT RUN. EXP-140 NOT_STARTED. PHP lint NOT RUN. Full suite NOT RUN. CI NOT RUN. No production schema migration, experiment execution, authorization or knowledge promotion.
+**Validation status:** 27 assertions authored, NOT RUN. EXP-140 NOT_STARTED. PHP lint NOT RUN. Full suite NOT RUN. CI NOT RUN. No production schema migration, experiment execution, authorization or knowledge promotion.
