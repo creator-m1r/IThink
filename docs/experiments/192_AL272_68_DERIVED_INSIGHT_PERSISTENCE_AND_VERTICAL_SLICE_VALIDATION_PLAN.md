@@ -37,6 +37,8 @@ Every oracle checks exact database rows before/after, immutable version preserva
 - **EXP192-006 — Operation graph is not DID store.** Fixture: A dossier contains observations and alternatives. Oracle: It is not written into algorithm-operation graph tables.
 - **EXP192-007 — Namespace ownership conflict.** Fixture: Namespace exists but belongs to another knowledge domain. Oracle: Do not reuse merely because it exists.
 - **EXP192-008 — Read-only audit boundary.** Fixture: Repository inspection runs. Oracle: No source file, migration or database row is mutated.
+- **EXP192-065 — Namespace not provisioned.** Fixture: DID request names a namespace absent from `memory_namespaces`. Oracle: Reject with DID_NAMESPACE_NOT_CONFIGURED; no namespace or dossier row is created.
+- **EXP192-066 — Namespace ownership is external.** Fixture: Caller supplies a new namespace key. Oracle: DID persistence does not provision it implicitly; namespace creation remains an explicit administrative/setup operation.
 
 ### B. Exact input resolution and provenance
 
@@ -83,6 +85,9 @@ Every oracle checks exact database rows before/after, immutable version preserva
 - **EXP192-040 — Commit failure.** Fixture: Transaction commit fails. Oracle: No success receipt; persistence state is reread before retry.
 - **EXP192-041 — Nested transaction attempt.** Fixture: Caller already has active transaction. Oracle: Explicit rejection or documented savepoint semantics; no nested BEGIN assumption.
 - **EXP192-042 — Stale concurrent revision.** Fixture: Two writers read same current version; one commits first. Oracle: Second detects stale expected version and cannot overwrite.
+- **EXP192-067 — Revision without expected version.** Fixture: Existing dossier content changes but expected_current_version is absent. Oracle: Reject with DID_EXPECTED_CURRENT_VERSION_REQUIRED.
+- **EXP192-068 — Stale expected version.** Fixture: Current revision is 2 but writer submits expected_current_version 1. Oracle: Reject with DID_STALE_CURRENT_VERSION; no version, relation or event is appended.
+- **EXP192-069 — Concurrent stable identity insert.** Fixture: Two writers attempt the same record_id or logical identity. Oracle: SQL uniqueness permits at most one committed identity; the losing writer receives a conflict and must reread, not auto-retry.
 - **EXP192-043 — Failure before transaction.** Fixture: Graph validation fails. Oracle: No transaction and no rows are written.
 - **EXP192-044 — Rollback event count.** Fixture: Relation insertion fails after event preparation. Oracle: No orphan memory_events row survives.
 
@@ -104,6 +109,8 @@ Every oracle checks exact database rows before/after, immutable version preserva
 - **EXP192-055 — Scientific validation separation.** Fixture: Persistence succeeds without owner review. Oracle: Scientific validation remains NOT_PERFORMED.
 - **EXP192-056 — Receipt field separation.** Fixture: Atomic write and read-back succeed. Oracle: Receipt separately reports persistence, structural validation, scientific validation, owner review and promotion.
 - **EXP192-057 — Read-back failure after commit.** Fixture: Commit succeeds but read-back cannot verify. Oracle: COMMITTED_READBACK_UNVERIFIED, not full verified success.
+- **EXP192-070 — Read-back exception after commit.** Fixture: Exact revision read-back throws after successful commit. Oracle: Return COMMITTED_READBACK_UNVERIFIED with exact record/version/hash locator and reread-before-retry instruction; do not report rollback.
+- **EXP192-071 — Commit outcome exception.** Fixture: PDO commit raises an exception and durable outcome cannot be inferred from the exception alone. Oracle: Surface DID_COMMIT_OUTCOME_UNCERTAIN; caller must reread exact revision before retry.
 - **EXP192-058 — No code execution.** Fixture: Payload contains algorithm/AST reference. Oracle: Stored as data only; never executed.
 - **EXP192-059 — No physical experiment.** Fixture: Candidate includes a test proposal. Oracle: No hardware action occurs.
 - **EXP192-060 — No deployment or runtime activation.** Fixture: Candidate is marked ready in an external draft. Oracle: Adapter does not deploy or activate it.
@@ -114,10 +121,12 @@ Every oracle checks exact database rows before/after, immutable version preserva
 - **EXP192-062 — Edge-count budget.** Fixture: Edge count exceeds configured limit. Oracle: Reject before transaction.
 - **EXP192-063 — SQL injection payload.** Fixture: IDs and labels contain SQL metacharacters. Oracle: Parameterized storage preserves data or rejects by schema; SQL structure is unchanged.
 - **EXP192-064 — Audit and migration state.** Fixture: Test database reports migration versions and trigger inventory. Oracle: Audit records observed state and does not infer local production DB state from source inspection.
+- **EXP192-072 — Global relation ID reuse.** Fixture: A new dossier attempts to reuse a relation_id already bound to another dossier/revision. Oracle: Reject before writes; relation identifiers remain globally unique.
+- **EXP192-073 — Nested transaction request.** Fixture: Caller already owns a PDO transaction. Oracle: DID repository rejects nested begin and leaves the caller-owned transaction active.
 
 ## 4. Acceptance criteria
 
-- 64 unique scenarios with individual fixture/oracle contracts.
+- 73 unique scenarios with individual fixture/oracle contracts.
 - No new schema migration is required for the first slice.
 - Exact input revisions and hashes are enforced.
 - Atomic persistence covers dossier, relation projections and event.
@@ -137,11 +146,11 @@ Every oracle checks exact database rows before/after, immutable version preserva
 | Focused test script | ADDED_TO_BRANCH; NOT_EXECUTED |
 | First-slice contract | SPECIFIED |
 | Fixtures | NOT_STARTED |
-| Atomic repository API | SOURCE_ADDED_UNVERIFIED |
+| Atomic repository API | SOURCE_ADDED_UNVERIFIED; namespace/version/concurrency/read-back guards added |
 | DID graph validator | NOT_IMPLEMENTED |
 | DID persistence service | NOT_IMPLEMENTED |
 | Read-back/replay integration | NOT_IMPLEMENTED |
-| Focused test source | CREATED_NOT_EXECUTED (20 authored assertions) |
+| Focused test source | CREATED_NOT_EXECUTED (23 authored assertions; 10 rejection cases) |
 | Local tests | NOT_RUN |
 | PHP lint / static analysis | NOT_RUN |
 | GitHub Actions / CI | NOT_INVOKED |
