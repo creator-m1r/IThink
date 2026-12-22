@@ -164,8 +164,14 @@ final class TransactionalDagKnowledgeRepository
         if(($rootValidation['status']??null)!=='VERIFIED')return $this->failure('ROOT_NODE_INVALID','ROOT_GRAPH_VALIDATION_FAILED');
         $fingerprint=$this->digest(['model_id'=>$modelId,'branch_name'=>$branchName,'root'=>$root]);
         try{
-            if($this->fetchOperation($operationId)!==null)
-                return $this->failure('OPERATION_ID_ALREADY_EXISTS','INITIALIZATION_OPERATION_EXISTS');
+            $existing=$this->fetchOperation($operationId);
+            if($existing!==null){
+                if(!hash_equals((string)$existing['operation_fingerprint'],$fingerprint))
+                    return $this->failure('OPERATION_ID_REUSED','OPERATION_FINGERPRINT_MISMATCH');
+                if($existing['status']==='COMMITTED')return ['status'=>'ALREADY_INITIALIZED','operation_id'=>$operationId,'idempotent'=>true];
+                if($existing['status']==='STARTED')return ['status'=>'RECOVERY_REQUIRED','operation_id'=>$operationId];
+                return $this->failure('PREVIOUS_OPERATION_NOT_RETRYABLE',(string)$existing['status']);
+            }
             $this->insertStartedOperation($operationId,$modelId,$branchName,'',0,
                 (string)$root['node_id'],$fingerprint);
             $this->pdo->beginTransaction();
