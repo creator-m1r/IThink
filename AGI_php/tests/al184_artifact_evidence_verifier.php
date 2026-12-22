@@ -3,8 +3,8 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../src/autoload.php';
 
-use IThink\\AgiPhp\\ArtifactEvidenceVerifier;
-use IThink\\AgiPhp\\ArtifactStoreResolver;
+use IThink\AgiPhp\ArtifactEvidenceVerifier;
+use IThink\AgiPhp\ArtifactStoreResolver;
 
 function al184Check(bool $condition, string $message): void
 {
@@ -119,4 +119,4 @@ al184Check($invalidCollection['violations'] !== [], 'malformed event entries are
 @rmdir($store);
 @rmdir($base);
 
-echo "PASS: AL-184 artifact evidence verifier checks\\n";
+echo "PASS: AL-184 artifact evidence verifier checks\n";
