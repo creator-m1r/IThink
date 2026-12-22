@@ -165,6 +165,16 @@ $malformedRequirement = $assessor->assess($left, $right, ['requirements' => 'not
 al186IndependenceCheck($malformedRequirement['requirements']['status'] === 'NOT_EVALUATED', 'malformed requirements are not interpreted as satisfied');
 $noRequirements = $assessor->assess($left, $right);
 al186IndependenceCheck($noRequirements['requirements']['status'] === 'NOT_EVALUATED', 'absence of declared requirements is not reported as a successful assessment');
+$unknownDimensionRequirement = $assessor->assess($left, $right, [
+    'requirements' => [['dimension' => 'physical_host_magic', 'required_assessment' => 'INDEPENDENT', 'allow_unknown' => true]],
+]);
+al186IndependenceCheck($unknownDimensionRequirement['requirements']['status'] === 'INVALID', 'unknown requirement dimension cannot be hidden by allow_unknown');
+
+$unknownAssessmentLabel = $assessor->assess($left, $right, [
+    'requirements' => [['dimension' => 'host_identity', 'required_assessment' => 'TOTALLY_INDEPENDENT']],
+]);
+al186IndependenceCheck($unknownAssessmentLabel['requirements']['status'] === 'INVALID', 'unknown assessment label is rejected');
 
 
-echo "AL-186 environment independence harness: 31 assertions authored.\n";
+
+echo "AL-186 environment independence harness: 33 assertions authored.\n";
