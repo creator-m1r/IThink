@@ -5,7 +5,7 @@
 **Owner procedure:** AL-123-05  
 **Status:** NOT_STARTED  
 **Harness:** AGI_php/tests/al269_diagnostic_utility_profiler.php  
-**Authored assertions:** 40 (32 direct checks + 8 rejection scenarios); NOT RUN  
+**Authored assertions:** 44 (35 direct checks + 9 rejection scenarios); NOT RUN  
 **PHP lint:** NOT RUN  
 **GitHub Actions/CI:** NOT INVOKED  
 **Execution:** no physical, simulated or external experiment.
