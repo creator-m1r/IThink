@@ -282,6 +282,9 @@ al186EvidenceCheck($report['checks']['artifact_bytes_verified'] === true, 'all r
 al186EvidenceCheck($report['checks']['al182_history_valid'] === true, 'complete exported AL-182 chain verifies against its head');
 al186EvidenceCheck($report['checks']['plan_event_references_valid'] === true, 'plan event references resolve into the exported history');
 al186EvidenceCheck($report['checks']['record_event_references_valid'] === true, 'both run event references resolve into the exported history');
+al186EvidenceCheck($report['checks']['original_record_head_matches_event_refs'] === true, 'original record head hash matches its terminal referenced AL-182 event');
+al186EvidenceCheck($report['checks']['replay_record_head_matches_event_refs'] === true, 'replay record head hash matches its terminal referenced AL-182 event');
+
 al186EvidenceCheck($report['checks']['plan_created_after_original'] === true, 'plan registration occurs after original completion');
 al186EvidenceCheck($report['checks']['plan_preregistered_before_replay'] === true, 'plan registration occurs before replay start');
 al186EvidenceCheck($report['required_match_comparisons']['status'] === 'ALL_MATCHED', 'required output bytes compare successfully');
@@ -302,6 +305,12 @@ $badHead = $bundle;
 $badHead['al182_head_hash'] = str_repeat('f', 64);
 $badHeadReport = $verifier->verify($badHead);
 al186EvidenceCheck($badHeadReport['checks']['al182_history_valid'] === false, 'wrong AL-182 checkpoint invalidates the exported chain');
+$badRecordHead = $bundle;
+$badRecordHead['replay_record']['al182_head_hash'] = str_repeat('a', 64);
+$badRecordHead['replay_record'] = ExecutionRecordValidator::seal(array_diff_key($badRecordHead['replay_record'], ['record_sha256' => true]));
+$badRecordHeadReport = $verifier->verify($badRecordHead);
+al186EvidenceCheck($badRecordHeadReport['checks']['replay_record_head_matches_event_refs'] === false, 'record head hash must match the terminal event referenced by that run');
+
 
 $latePlanEvents = $bundle;
 foreach ($latePlanEvents['al182_events'] as &$event) {
@@ -332,4 +341,4 @@ $missingBundle = $verifier->verify(['original_record' => $originalRecord]);
 al186EvidenceCheck($missingBundle['status'] === 'REPRODUCIBILITY_EVIDENCE_INCOMPLETE', 'missing evidence components produce an explicit incomplete report');
 al186EvidenceCheck($missingBundle['claims']['reproduction_established'] === false, 'incomplete bundle cannot establish reproduction');
 
-echo "AL-186 reproducibility evidence harness: 25 assertions authored.\n";
+echo "AL-186 reproducibility evidence harness: 28 assertions authored.\n";
