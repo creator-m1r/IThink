@@ -335,6 +335,10 @@ al186EvidenceCheck($report['checks']['plan_event_references_valid'] === true, 'p
 al186EvidenceCheck($report['checks']['record_event_references_valid'] === true, 'both run event references resolve into the exported history');
 al186EvidenceCheck($report['checks']['original_record_head_matches_event_refs'] === true, 'original record head hash matches its terminal referenced AL-182 event');
 al186EvidenceCheck($report['checks']['replay_record_head_matches_event_refs'] === true, 'replay record head hash matches its terminal referenced AL-182 event');
+al186EvidenceCheck($report['checks']['environment_requirements_satisfied'] === true, 'declared explicit allowance for unknown host identity is evaluated');
+al186EvidenceCheck($report['environment_independence']['requirements']['items'][0]['status'] === 'EXPLICITLY_ALLOWED_UNKNOWN', 'unknown host identity is accepted only through an explicit preregistered allowance');
+al186EvidenceCheck($report['environment_independence']['claims']['physical_host_independence_proven'] === false, 'explicitly allowed unknown host identity never proves physical independence');
+
 
 al186EvidenceCheck($report['checks']['plan_created_after_original'] === true, 'plan registration occurs after original completion');
 al186EvidenceCheck($report['checks']['plan_preregistered_before_replay'] === true, 'plan registration occurs before replay start');
@@ -392,4 +396,4 @@ $missingBundle = $verifier->verify(['original_record' => $originalRecord]);
 al186EvidenceCheck($missingBundle['status'] === 'REPRODUCIBILITY_EVIDENCE_INCOMPLETE', 'missing evidence components produce an explicit incomplete report');
 al186EvidenceCheck($missingBundle['claims']['reproduction_established'] === false, 'incomplete bundle cannot establish reproduction');
 
-echo "AL-186 reproducibility evidence harness: 33 assertions authored.\n";
+echo "AL-186 reproducibility evidence harness: 36 assertions authored.\n";
