@@ -127,6 +127,28 @@ $badArtifact = $ledger->appendEvent(
 );
 al182Check($badArtifact['status'] === 'AL182_APPEND_INPUT_INVALID', 'malformed artifact reference is rejected');
 
+$badParents = $derivedRef;
+$badParents['artifact_id'] = 'ART-BAD-PARENTS';
+$badParents['source_artifact_ids'] = ['ART-RAW-001', 'ART-RAW-001'];
+$badParentsResult = $ledger->appendEvent(
+    'EXP-ROT-01', $head, 'EV-009', 'ANALYSIS_EXECUTED',
+    '2026-12-22T10:10:00Z', '2026-12-22T10:10:01Z',
+    'analyst:test', 'Reject duplicated parent references.',
+    ['run_id' => 'RUN-01'], [$badParents]
+);
+al182Check($badParentsResult['status'] === 'AL182_APPEND_INPUT_INVALID', 'duplicate source artifact IDs are rejected by AL-182');
+
+$badDerivation = $derivedRef;
+$badDerivation['artifact_id'] = 'ART-BAD-DERIVATION';
+$badDerivation['derivation'] = ['not-an-object-member'];
+$badDerivationResult = $ledger->appendEvent(
+    'EXP-ROT-01', $head, 'EV-010', 'ANALYSIS_EXECUTED',
+    '2026-12-22T10:11:00Z', '2026-12-22T10:11:01Z',
+    'analyst:test', 'Reject list-shaped derivation metadata.',
+    ['run_id' => 'RUN-01'], [$badDerivation]
+);
+al182Check($badDerivationResult['status'] === 'AL182_APPEND_INPUT_INVALID', 'derivation metadata must be an associative object');
+
 $integrity = $ledger->verifyIntegrity('EXP-ROT-01');
 al182Check($integrity['status'] === 'AL182_INTEGRITY_VERIFIED_LOCAL', 'full event chain verifies');
 al182Check($integrity['event_count'] === 6, 'six events exist after stale and malformed appends were rejected');
