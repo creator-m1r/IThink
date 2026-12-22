@@ -278,8 +278,10 @@ final class ProvenanceRevalidationService
         ]) || ($manifest['manifest_schema_version'] ?? null) !== '1.0.0'
             || ($manifest['manifest_id'] ?? null) !== $manifestRef['stable_id']
             || ($manifest['manifest_revision'] ?? null) !== $manifestRef['revision_id']
-            || !is_array($manifest['dossier_ref'] ?? null)
-            || !is_array($manifest['batch_ref'] ?? null)
+            || !is_array($manifest['dossier_ref'] ?? null) || count($manifest['dossier_ref']) !== 5
+            || !$this->exactKeys($manifest['dossier_ref'], ['owner_id','object_type','stable_id','revision_id','content_hash'])
+            || !is_array($manifest['batch_ref'] ?? null) || count($manifest['batch_ref']) !== 3
+            || !$this->exactKeys($manifest['batch_ref'], ['batch_id','batch_revision','snapshot_id'])
             || !is_string($manifest['dossier_content_hash'] ?? null)
             || !preg_match('/\A[a-f0-9]{64}\z/', $manifest['dossier_content_hash'])
             || !is_string($manifest['batch_snapshot_sha256'] ?? null)
@@ -289,8 +291,12 @@ final class ProvenanceRevalidationService
             || !is_string($manifest['binding_receipt_sha256'] ?? null)
             || !preg_match('/\A[a-f0-9]{64}\z/', $manifest['binding_receipt_sha256'])
             || !is_array($manifest['inputs'] ?? null) || !array_is_list($manifest['inputs'])
+            || $manifest['inputs'] === []
             || !is_array($manifest['optional_unresolved_request_ids'] ?? null) || !array_is_list($manifest['optional_unresolved_request_ids'])
-            || !is_array($manifest['optional_unused_request_ids'] ?? null) || !array_is_list($manifest['optional_unused_request_ids'])) return false;
+            || !is_array($manifest['optional_unused_request_ids'] ?? null) || !array_is_list($manifest['optional_unused_request_ids'])
+            || ($manifest['dossier_ref']['owner_id'] ?? null) === ''
+            || !is_int($manifest['dossier_ref']['revision_id'] ?? null)
+            || $manifest['dossier_ref']['revision_id'] < 1) return false;
 
         $receipt = $manifest['binding_receipt'];
         if (!$this->exactKeys($receipt, [
@@ -299,14 +305,30 @@ final class ProvenanceRevalidationService
                 'optional_unused_request_ids','diagnostics','status','service_id','receipt_sha256',
                 'scientific_validation','canonical_promotion','persistence','execution_authorization'
             ])
+            || ($receipt['policy_version'] ?? null) !== '1.0.0'
             || ($receipt['status'] ?? null) !== 'EVIDENCE_SNAPSHOT_ACCEPTED'
             || ($receipt['service_id'] ?? null) !== 'AL-AR04-272-73'
+            || ($receipt['scientific_validation'] ?? null) !== 'NOT_PERFORMED'
+            || ($receipt['canonical_promotion'] ?? null) !== 'NOT_PROMOTED'
+            || ($receipt['persistence'] ?? null) !== 'NOT_ATTEMPTED'
+            || ($receipt['execution_authorization'] ?? null) !== 'NOT_AUTHORIZED'
             || ($receipt['receipt_sha256'] ?? null) !== $manifest['binding_receipt_sha256']
-            || ($receipt['batch_snapshot_sha256'] ?? null) !== $manifest['batch_snapshot_sha256']) return false;
+            || ($receipt['batch_snapshot_sha256'] ?? null) !== $manifest['batch_snapshot_sha256']
+            || ($receipt['consistency_model'] ?? null) !== self::CONSISTENCY_MODEL
+            || ($receipt['batch_ref'] ?? null) !== $manifest['batch_ref']
+            || !is_array($receipt['bindings'] ?? null) || !array_is_list($receipt['bindings'])
+            || ($receipt['required_request_count'] ?? null) !== count($manifest['inputs'])
+            || ($receipt['bound_input_count'] ?? null) !== count($manifest['inputs'])
+            || ($receipt['diagnostics'] ?? null) !== []
+            || !is_array($receipt['optional_unresolved_request_ids'] ?? null)
+            || !array_is_list($receipt['optional_unresolved_request_ids'])
+            || !is_array($receipt['optional_unused_request_ids'] ?? null)
+            || !array_is_list($receipt['optional_unused_request_ids'])) return false;
+
         $body = $receipt;
         foreach (['status','service_id','receipt_sha256','scientific_validation','canonical_promotion','persistence','execution_authorization'] as $field) unset($body[$field]);
-        if (!hash_equals($manifest['binding_receipt_sha256'], hash('sha256', MemoryRepository::encodeCanonical($body)))) return false;
-        if (MemoryRepository::encodeCanonical($receipt['bindings'] ?? null) !== MemoryRepository::encodeCanonical($manifest['inputs'])) return false;
+        if (!hash_equals($manifest['binding_receipt_sha256'], hash('sha256', MemoryRepository::encodeCanonical($body)))
+            || MemoryRepository::encodeCanonical($receipt['bindings']) !== MemoryRepository::encodeCanonical($manifest['inputs'])) return false;
 
         $seen = $seenRequests = $seenNodes = $seenInputs = [];
         foreach ($manifest['inputs'] as $binding) {
@@ -315,12 +337,21 @@ final class ProvenanceRevalidationService
             ]) || !is_array($binding['object_ref'] ?? null) || !$this->validObjectRef($binding['object_ref'])
                 || !is_string($binding['request_id'] ?? null) || trim($binding['request_id']) === ''
                 || (!is_null($binding['input_id']) && (!is_string($binding['input_id']) || trim($binding['input_id']) === ''))
+                || !is_string($binding['node_id'] ?? null) || trim($binding['node_id']) === ''
+                || !is_string($binding['epistemic_type'] ?? null) || trim($binding['epistemic_type']) === ''
+                || !is_string($binding['role'] ?? null) || trim($binding['role']) === ''
                 || !is_string($binding['object_key'] ?? null)
                 || $binding['object_key'] !== hash('sha256', MemoryRepository::encodeCanonical($binding['object_ref']))
                 || !is_string($binding['content_hash'] ?? null)
                 || !preg_match('/\A[a-f0-9]{64}\z/', $binding['content_hash'])
-                || isset($seen[$binding['object_key']])) return false;
+                || isset($seen[$binding['object_key']])
+                || isset($seenRequests[$binding['request_id']])
+                || isset($seenNodes[$binding['node_id']])
+                || (is_string($binding['input_id']) && isset($seenInputs[$binding['input_id']]))) return false;
             $seen[$binding['object_key']] = true;
+            $seenRequests[$binding['request_id']] = true;
+            $seenNodes[$binding['node_id']] = true;
+            if (is_string($binding['input_id'])) $seenInputs[$binding['input_id']] = true;
         }
         return true;
     }
@@ -387,9 +418,9 @@ final class ProvenanceRevalidationService
 
     private function validTimestamp(mixed $value): bool
     {
-        return is_string($value)
-            && preg_match('/\A\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z\z/', $value) === 1
-            && strtotime($value) !== false;
+        if (!is_string($value) || preg_match('/\A\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z\z/', $value) !== 1) return false;
+        $parsed = \DateTimeImmutable::createFromFormat('!Y-m-d\TH:i:s\Z', $value);
+        return $parsed !== false && $parsed->format('Y-m-d\TH:i:s\Z') === $value;
     }
 
     private function validIdentifier(mixed $value): bool
