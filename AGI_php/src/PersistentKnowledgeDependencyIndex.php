@@ -158,6 +158,15 @@ final class PersistentKnowledgeDependencyIndex
      */
     public function rebuildWithDiff(array $previousIndex, array $currentModel, int $revision): array
     {
+        if (($previousIndex['schema'] ?? null) !== self::SCHEMA
+            || !is_array($previousIndex['index'] ?? null)
+            || !is_string($previousIndex['index_fingerprint'] ?? null)
+            || !hash_equals(
+                $this->fingerprint($previousIndex['index']),
+                $previousIndex['index_fingerprint']
+            )) {
+            return $this->invalid('PREVIOUS_INDEX_INVALID');
+        }
         $next = $this->build($currentModel, $revision);
         if (($next['status'] ?? null) === 'INVALID_INPUT') return $next;
 
