@@ -562,6 +562,18 @@ final class ResearchObjectPackager
                     || !in_array($packageStatus, ['COMPLETE', 'INCOMPLETE'], true)) {
                     $errors[] = 'PACKAGE_COMPLETENESS_STATUS_MISMATCH';
                 }
+                $claims = $package['claims'] ?? [];
+                if (!is_array($claims)
+                    || ($claims['source_event_history_integrity_verified'] ?? null) !== true
+                    || ($claims['experimental_lifecycle_sequence_valid'] ?? null) !== true
+                    || ($claims['artifact_byte_integrity_verified'] ?? null) !== (($artifactEvidence['byte_integrity_status'] ?? null) === 'VERIFIED')
+                    || ($claims['scientific_validity_verified'] ?? null) !== false
+                    || ($claims['measurement_authenticity_verified'] ?? null) !== false
+                    || ($claims['independent_reproducibility_verified'] ?? null) !== false
+                    || ($claims['workflow_reexecuted'] ?? null) !== false
+                    || ($claims['package_authenticity_verified'] ?? null) !== false) {
+                    $errors[] = 'PACKAGE_CLAIM_BOUNDARY_INVALID';
+                }
             }
 
             $allowedRootFiles = array_fill_keys([
