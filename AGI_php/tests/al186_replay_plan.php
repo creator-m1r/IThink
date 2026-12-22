@@ -351,7 +351,14 @@ al186ReplayCheck(
     in_array('IN_SET_REQUIRES_NON_EMPTY_LIST', array_column($validator->validate(ReplayPlanValidator::seal($emptySetCriterion))['issues'], 'code'), true),
     'IN_SET acceptance criterion cannot use an empty allowed-value list'
 );
+$malformedProfiles = $plan;
+$malformedProfiles['comparator_profiles'] = 'not-an-array';
+al186ReplayCheck(
+    in_array('COMPARATOR_PROFILES_MUST_BE_NON_EMPTY_LIST', array_column($validator->validate(ReplayPlanValidator::seal($malformedProfiles))['issues'], 'code'), true),
+    'malformed comparator profile container is rejected safely'
+);
 
 
 
-echo "AL-186 replay plan harness: 40 assertions authored.\n";
+
+echo "AL-186 replay plan harness: 41 assertions authored.\n";
