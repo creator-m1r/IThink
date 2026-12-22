@@ -285,4 +285,39 @@ $badEnvironment = $packageBuilder->build(
 );
 al252Check($badEnvironment['status'] === 'AL254_ENVIRONMENT_ENVELOPE_INVALID', 'environment envelope without schema identity is rejected');
 
+
+$al186IncompleteBundle = [
+    'original_record' => [],
+    'replay_record' => [],
+    'original_manifest' => [],
+    'replay_manifest' => [],
+    'workflow' => [],
+    'replay_plan' => [],
+    'al182_events' => $fixture['events'],
+    'al182_head_hash' => $fixture['head_hash'],
+    'artifact_bytes' => ['UNUSED-AL186-FIXTURE' => 'fixture-bytes'],
+];
+$binder = new \\IThink\\AgiPhp\\TransferEvaluationEvidenceBinder();
+$boundEvidence = $binder->buildSupplement($fixture['events'], $fixture['head_hash'], $al186IncompleteBundle);
+al252Check($boundEvidence['status'] === 'AL254_EVIDENCE_BINDING_INCOMPLETE', 'AL-254 preserves incomplete AL-186 evidence without promoting it');
+al252Check(isset($boundEvidence['supplemental_payloads'][\\IThink\\AgiPhp\\TransferEvaluationEvidenceBinder::SUPPLEMENT_PATH]), 'AL-254 emits a supplemental payload for the existing AL-185 package');
+$verifiedSupplement = $binder->verifySupplement(
+    $boundEvidence['supplement'],
+    $fixture['events'],
+    $fixture['head_hash'],
+    $al186IncompleteBundle['artifact_bytes']
+);
+al252Check($verifiedSupplement['status'] === 'AL254_SUPPLEMENT_VERIFIED', 'AL-254 independently recomputes AL-252 and AL-186 evidence reports');
+al252Check($verifiedSupplement['al186_reproduction_established'] === false, 'invalid/incomplete AL-186 evidence never becomes a reproduction claim');
+
+$modifiedSupplement = $boundEvidence['supplement'];
+$modifiedSupplement['transfer_evaluation']['report']['estimand'] = 'ALTERED';
+$modifiedSupplementCheck = $binder->verifySupplement(
+    $modifiedSupplement,
+    $fixture['events'],
+    $fixture['head_hash'],
+    $al186IncompleteBundle['artifact_bytes']
+);
+al252Check($modifiedSupplementCheck['status'] === 'AL254_SUPPLEMENT_DIGEST_MISMATCH', 'supplement tampering is rejected');
+
 echo "PASS: AL-252 transfer evaluation replay checks\n";
