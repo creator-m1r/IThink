@@ -4,7 +4,7 @@
 **Parent:** AL-186.66 / PR #57.  
 **PHP:** `AGI_php/src/IndependentRecoveryApplicationVerifier.php`.  
 **Migration:** none; this component reads migrations 059–062 and writes nothing.  
-**EXP-118:** T18667-01–T18667-40, global scenarios 2457–2496.
+**EXP-118:** T18667-01–T18667-41, global scenarios 2457–2497.
 
 ## 1. Purpose
 
@@ -160,7 +160,7 @@ The verifier must never label a hash match as proof of scientific truth or exter
 
 Any missing record, malformed JSON, fingerprint mismatch, event inconsistency, role/quorum violation, operation mismatch, immutable-record mismatch or invalid current DAG produces `VERIFICATION_ERRORS` with structured findings. SQL/runtime failures return a safe structured failure. No failure path performs a write.
 
-## 7. EXP-118 T18667-01–T18667-40
+## 7. EXP-118 T18667-01–T18667-41
 
 01. Empty application ID is rejected.  
 02. Empty decision ID is rejected.  
@@ -201,7 +201,8 @@ Any missing record, malformed JSON, fingerprint mismatch, event inconsistency, r
 37. FAILED historical evidence must prove no graph effect.  
 38. COMMITTED historical evidence must prove the expected atomic graph effect.  
 39. Independently reconstructed current DAG and canonical root lineage must validate.  
-40. Report is canonical, fingerprinted and strictly read-only.
+40. Report is canonical, fingerprinted and strictly read-only.  
+41. AL-186.65 rejects a new evaluation event after APPLIED while holding the decision row lock.
 
 All scenarios remain NOT_STARTED until manually executed.
 
