@@ -86,6 +86,9 @@ final class Al178MemoryConsolidator
 
                 $featureRef = [
                     'episode_id' => $episodeId,
+                    'feature_type' => $type,
+                    'value' => $value,
+                    'polarity' => $polarity,
                     'feature_index' => $featureIndex,
                     'source_refs' => array_values($sourceRefs),
                     'source_independence_group' => $feature['source_independence_group'] ?? null,
@@ -184,10 +187,6 @@ final class Al178MemoryConsolidator
                 'counterexample_evidence' => $counterexamples,
                 'independent_source_groups' => array_keys($independentGroups),
                 'episodes_with_unknown_source_independence' => $unknownIndependence,
-                'unknown_features' => array_values(array_filter(
-                    $unknown,
-                    static fn(array $item): bool => $item['feature_index'] !== null
-                )),
                 'support_count' => count($supporting),
                 'counterexample_count' => count($counterexamples),
                 'independent_source_group_count' => count($independentGroups),
