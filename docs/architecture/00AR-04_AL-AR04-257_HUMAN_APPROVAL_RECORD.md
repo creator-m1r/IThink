@@ -121,7 +121,7 @@ Trust anchor не входит в input. Он задаётся при созда
 | REJECT | REJECTED_REVOCATION_UNCHECKED | false |
 | REQUEST_MORE_EVIDENCE | MORE_EVIDENCE_REQUIRED_REVOCATION_UNCHECKED | false |
 
-`APPROVED` означает, что уполномоченный субъект криптографически подтвердил ровно одну ограниченную операцию. Это не означает, что executor проверил sandbox, что node identity аутентифицирован или что запуск разрешён текущей политикой.
+`APPROVED_REVOCATION_UNCHECKED` означает, что подпись субъекта и scope прошли криптографическую проверку и решение записано, но состояние отзыва сертификата неизвестно. Это не означает, что executor проверил sandbox, что node identity аутентифицирован или что запуск разрешён текущей политикой.
 
 ## 7. Одноразовость и защита от replay
 
