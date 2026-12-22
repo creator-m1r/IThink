@@ -29,7 +29,8 @@ final class AlgorithmBackedScientificClaimAssessmentProvider implements Scientif
     public function assessDimension(string $dimension, array $claim, array $context): array
     {
         $adapter = $this->registry->resolve($dimension);
-        if ($adapter === null) {
+        $descriptor = $this->registry->descriptor($dimension);
+        if ($adapter === null || $descriptor === null) {
             return $this->indeterminate(
                 'UNBOUND_DIMENSION:' . $dimension,
                 '1.0.0',
@@ -37,16 +38,26 @@ final class AlgorithmBackedScientificClaimAssessmentProvider implements Scientif
             );
         }
 
+        if ($descriptor['algorithm_id'] !== $descriptor['algorithm_id']
+            || $descriptor['algorithm_version'] !== $descriptor['algorithm_version']
+            || $adapter->requiredContextKeys() !== $descriptor['required_context_keys']) {
+            return $this->indeterminate(
+                $descriptor['algorithm_id'],
+                $descriptor['algorithm_version'],
+                ['Adapter identity or required-input declaration changed after registry construction.']
+            );
+        }
+
         $missing = [];
-        foreach ($adapter->requiredContextKeys() as $key) {
+        foreach ($descriptor['required_context_keys'] as $key) {
             if (!array_key_exists($key, $context) || $context[$key] === null) {
                 $missing[] = $key;
             }
         }
         if ($missing !== []) {
             return $this->indeterminate(
-                $adapter->algorithmId(),
-                $adapter->algorithmVersion(),
+                $descriptor['algorithm_id'],
+                $descriptor['algorithm_version'],
                 ['Required adapter inputs are missing: ' . implode(', ', $missing)]
             );
         }
@@ -55,46 +66,46 @@ final class AlgorithmBackedScientificClaimAssessmentProvider implements Scientif
             $result = $adapter->assess($claim, $context);
         } catch (Throwable $error) {
             return $this->indeterminate(
-                $adapter->algorithmId(),
-                $adapter->algorithmVersion(),
+                $descriptor['algorithm_id'],
+                $descriptor['algorithm_version'],
                 ['Delegated algorithm raised ' . $error::class . '.']
             );
         }
 
         if (!is_array($result)) {
             return $this->indeterminate(
-                $adapter->algorithmId(),
-                $adapter->algorithmVersion(),
+                $descriptor['algorithm_id'],
+                $descriptor['algorithm_version'],
                 ['Delegated algorithm returned a non-array result.']
             );
         }
 
-        if ((isset($result['provider_id']) && $result['provider_id'] !== $adapter->algorithmId())
-            || (isset($result['provider_version']) && $result['provider_version'] !== $adapter->algorithmVersion())) {
+        if ((isset($result['provider_id']) && $result['provider_id'] !== $descriptor['algorithm_id'])
+            || (isset($result['provider_version']) && $result['provider_version'] !== $descriptor['algorithm_version'])) {
             return $this->indeterminate(
-                $adapter->algorithmId(),
-                $adapter->algorithmVersion(),
+                $descriptor['algorithm_id'],
+                $descriptor['algorithm_version'],
                 ['Delegated result identity does not match the registered adapter identity.']
             );
         }
 
         unset($result['provider_id'], $result['provider_version']);
-        $result['provider_id'] = $adapter->algorithmId();
-        $result['provider_version'] = $adapter->algorithmVersion();
+        $result['provider_id'] = $descriptor['algorithm_id'];
+        $result['provider_version'] = $descriptor['algorithm_version'];
 
         foreach (['findings', 'evidence_refs', 'assumptions', 'limitations'] as $field) {
             if (!isset($result[$field]) || !is_array($result[$field]) || !array_is_list($result[$field])) {
                 return $this->indeterminate(
-                    $adapter->algorithmId(),
-                    $adapter->algorithmVersion(),
+                    $descriptor['algorithm_id'],
+                    $descriptor['algorithm_version'],
                     ['Delegated result has invalid or missing list field: ' . $field]
                 );
             }
         }
         if (!in_array($result['status'] ?? null, ['PASS', 'CONCERN', 'FAIL', 'INDETERMINATE', 'NOT_APPLICABLE'], true)) {
             return $this->indeterminate(
-                $adapter->algorithmId(),
-                $adapter->algorithmVersion(),
+                $descriptor['algorithm_id'],
+                $descriptor['algorithm_version'],
                 ['Delegated result has an unsupported status.']
             );
         }
