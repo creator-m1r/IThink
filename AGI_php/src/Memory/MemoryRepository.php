@@ -459,6 +459,15 @@ final class MemoryRepository
                 if ($expectedCurrentVersion !== null && $expectedCurrentVersion !== 0) {
                     throw new InvalidArgumentException('DID_STALE_CURRENT_VERSION');
                 }
+                foreach ($preparedRelations as $relation) {
+                    $relationIdQuery = $this->pdo->prepare(
+                        'SELECT relation_id FROM memory_relations WHERE relation_id=:id'
+                    );
+                    $relationIdQuery->execute([':id' => $relation['relation_id']]);
+                    if ($relationIdQuery->fetchColumn() !== false) {
+                        throw new InvalidArgumentException('DID_RELATION_ID_ALREADY_EXISTS:' . $relation['relation_id']);
+                    }
+                }
                 $version = 1;
                 $insert = $this->pdo->prepare(
                     'INSERT INTO memory_records
