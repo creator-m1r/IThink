@@ -404,21 +404,21 @@ See [AL-184](../docs/human-thought-algorithms/184_ARTIFACT_BYTE_INTEGRITY_AND_PR
 
 ## Portable research object packaging (AL-185)
 
-AL-185 builds a directory-based BagIt 1.0 package containing an Attached RO-Crate 1.2 metadata document. It requires a verified AL-182 event-log head, a valid AL-183 lifecycle projection, and an AL-184 artifact report pinned to the same head. Only artifacts whose AL-184 byte status is \`BYTE_INTEGRITY_VERIFIED\` are copied. Source bytes are streamed again while copying and checked against the event reference; changed or mismatching sources abort publication.
+AL-185 builds a directory-based BagIt 1.0 package containing an Attached RO-Crate 1.2 metadata document. It requires a verified AL-182 event-log head, a valid AL-183 lifecycle projection, and an AL-184 artifact report pinned to the same head. Only artifacts whose AL-184 byte status is `BYTE_INTEGRITY_VERIFIED` are copied. Source bytes are streamed again while copying and checked against the event reference; changed or mismatching sources abort publication.
 
 The package contains:
 - original AL-182 event history;
 - AL-183 lifecycle projection;
 - AL-184 artifact evidence report;
 - package completeness report;
-- verified artifact bytes under \`data/artifacts/\`;
+- verified artifact bytes under `data/artifacts/`;
 - SHA-256 and SHA-512 payload manifests;
 - SHA-256 tag manifest;
 - RO-Crate 1.2 JSON-LD metadata describing every payload file.
 
-An AL-184 incomplete report may produce an explicitly \`INCOMPLETE\` research object; unverified files are omitted and listed. An AL-184 hard failure blocks packaging. A valid BagIt container is not proof of scientific validity, measurement authenticity, package authenticity or independent reproducibility. The implementation does not execute workflows, fetch remote resources, sign packages or create ZIP/TAR archives.
+An AL-184 incomplete report may produce an explicitly `INCOMPLETE` research object; unverified files are omitted and listed. An AL-184 hard failure blocks packaging. A valid BagIt container is not proof of scientific validity, measurement authenticity, package authenticity or independent reproducibility. The implementation does not execute workflows, fetch remote resources, sign packages or create ZIP/TAR archives.
 
-\`\`\`php
+```php
 use IThink\\AgiPhp\\ArtifactStoreResolver;
 use IThink\\AgiPhp\\ResearchObjectPackager;
 
@@ -442,12 +442,12 @@ $package = (new ResearchObjectPackager(
     '/srv/ithink/packages',
     'EXP-001-v1'
 );
-\`\`\`
+```
 
 Standalone package verification:
-\`ResearchObjectPackager::verifyPackage('/srv/ithink/packages/EXP-001-v1')\`.
+`ResearchObjectPackager::verifyPackage('/srv/ithink/packages/EXP-001-v1')`. It rechecks the exported AL-182 hash chain against the package head, then checks AL-183/AL-184 cross-links and BagIt/RO-Crate payload coverage without SQLite.
 
-See [AL-185](../docs/human-thought-algorithms/185_PORTABLE_RESEARCH_OBJECT_PACKAGING_AND_REPRODUCIBILITY_BUNDLE.md), [Research 13](../docs/sources/13_BAGIT_ROCRATE_AND_WORKFLOW_RUN_PROVENANCE.md) and [EXP-117](../docs/experiments/117_AL185_RESEARCH_OBJECT_PACKAGE_VALIDATION_PLAN.md). Focused harness: \`php tests/al185_research_object_packager.php\`. It has been added but has not been executed locally.
+See [AL-185](../docs/human-thought-algorithms/185_PORTABLE_RESEARCH_OBJECT_PACKAGING_AND_REPRODUCIBILITY_BUNDLE.md), [Research 13](../docs/sources/13_BAGIT_ROCRATE_AND_WORKFLOW_RUN_PROVENANCE.md) and [EXP-117](../docs/experiments/117_AL185_RESEARCH_OBJECT_PACKAGE_VALIDATION_PLAN.md). Focused harness: `php tests/al185_research_object_packager.php`. It has been added but has not been executed locally.
 
 ## Repository document memory
 
