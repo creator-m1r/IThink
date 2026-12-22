@@ -131,5 +131,8 @@ al186IndependenceCheck($invalidAssessment['claims']['manifest_schemas_validated'
 
 $malformedRequirement = $assessor->assess($left, $right, ['requirements' => 'not-a-list']);
 al186IndependenceCheck($malformedRequirement['requirements']['status'] === 'NOT_EVALUATED', 'malformed requirements are not interpreted as satisfied');
+$noRequirements = $assessor->assess($left, $right);
+al186IndependenceCheck($noRequirements['requirements']['status'] === 'NOT_EVALUATED', 'absence of declared requirements is not reported as a successful assessment');
 
-echo "AL-186 environment independence harness: 25 assertions authored.\n";
+
+echo "AL-186 environment independence harness: 26 assertions authored.\n";
