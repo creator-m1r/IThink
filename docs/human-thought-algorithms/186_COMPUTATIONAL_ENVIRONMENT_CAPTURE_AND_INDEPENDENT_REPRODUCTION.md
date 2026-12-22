@@ -193,6 +193,33 @@ PHP validator принимает sealed JSON-объект со следующи�
 
 Эти утверждения должны проверяться последующим `ReproducibilityEvidenceVerifier` через AL-182/AL-184 и фактическую ExecutionRecord. Любое изменение после sealing требует новой revision; обновление digest старой ревизии вместо создания новой запрещено.
 
+#### 4.4.3 EnvironmentIndependenceAssessment v1.0.0
+
+Вход: два валидируемых EnvironmentManifest и необязательный список требований из заранее зарегистрированного ReplayPlan. Выход — структурированный набор измерений, общих причин и unknowns. Скалярный score не вычисляется.
+
+Реализуемые измерения:
+
+| Измерение | Сопоставляемые факты | Интерпретация совпадения |
+|---|---|---|
+| `host_identity` | machine ID, hostname, hardware UUID, serial number | совпадение идентификаторов — возможная общая идентичность хоста; не аутентификация |
+| `host_hardware_profile` | CPU model/architecture, logical CPU count, total memory | общая аппаратная конфигурация; не доказательство одного физического узла |
+| `operating_system_stack` | OS family/name/version, kernel, architecture, ABI | общая конфигурация ОС |
+| `runtime_stack` | language, interpreter, SAPI, integer size, runtime build, compiler | общая конфигурация runtime |
+| `container_stack` | runtime, immutable image digest, platform | общий контейнерный стек; digest обязателен для сильной идентификации образа |
+| `resource_limits` | PHP limits, CPU quota, process memory limit, disk quota | общие ограничения ресурсов |
+| `loaded_libraries` | полный список extension name/version | одинаковый перечень не доказывает одинаковые бинарные байты |
+| `dependency_lockfiles` | наблюдаемые lockfile SHA-256 | одинаковый lockfile не доказывает доверенность источника и установленных байтов |
+| `external_services` | явные service IDs | пересечение показывает потенциальную общую точку отказа |
+| `capture_implementation` | capture tool ID/version/source digest | общий сборщик может иметь общую ошибку наблюдения |
+
+Каждый путь сравнивается только если обе стороны имеют `status=OBSERVED` и ненулевое значение. `DECLARED`, `INFERRED`, `UNKNOWN`, `REDACTED`, отсутствующее или некорректное значение не становится фактом независимости. Возможные статусы измерения: `SHARED`, `DISTINCT`, `PARTIALLY_SHARED`, `PARTIALLY_KNOWN`, `UNKNOWN`. `DISTINCT` означает только различие всех сопоставимых наблюдаемых значений в измерении.
+
+Требования ReplayPlan с `required_assessment=INDEPENDENT` сопоставляются с `DISTINCT` в конкретном измерении. Совпадение критерия обозначается `MATCHED_UNAUTHENTICATED_OBSERVATION`, а не «доказана независимость». Неизвестное значение может быть явно допущено только через `allow_unknown=true`; это фиксируется как `EXPLICITLY_ALLOWED_UNKNOWN`, не как независимость.
+
+Каждая общая/частично общая размерность формирует common-cause edge с типом и потенциальным уровнем влияния. Это гипотеза о возможной общей причине, а не установленная причинная связь. Неизвестные значения сохраняются в отдельном списке. Отсутствие требований означает `NOT_EVALUATED`, а не автоматическое прохождение.
+
+Assessor не доказывает физическую независимость узлов, отдельное администрирование, отсутствие общих операторов, общих upstream-поставщиков, общих исходных данных, одинаковость бинарных файлов, изоляцию сети или причинное влияние совпавших компонентов. Эти измерения требуют дополнительных источников, независимых attestations и отдельного анализа. `physical_host_independence_proven` всегда остаётся `false` в текущей реализации.
+
 ### 4.5 ReproductionComparison
 
 Сравнение включает:
@@ -329,23 +356,26 @@ PHP validator принимает sealed JSON-объект со следующи�
 
 ## 11. Предлагаемая структура реализации PHP
 
-Реализован первый ограниченный срез PHP (неполный и пока не проверенный запуском):
+Реализован начальный PHP-срез AL-186; он опубликован, но не проверен запуском:
 
 - `AGI_php/src/EnvironmentManifestValidator.php` — проверка базовой схемы v1.0.0, observation envelope/status, источника и времени наблюдения, списков evidence refs и запрета на сохранение secret-like environment variables.
 - `AGI_php/src/EnvironmentManifestBuilder.php` — ограниченный сбор PHP runtime, части host facts через PHP API и чтение доступных системных файлов; shell-команды и сеть не используются. Неподдерживаемые сведения остаются UNKNOWN.
 - `AGI_php/src/WorkflowDefinitionValidator.php` — проверка immutable workflow envelope, digest syntax, runner identity, ordered steps, argv arrays, retry/timeout, network policy и safety approval metadata. Команды не исполняются.
 - `AGI_php/src/ExecutionRecordValidator.php` — проверка отдельной записи запуска, original/replay linkage, workflow/environment digests, временных границ, monotonic duration, runner, termination/exit code, step history, artifact references, AL-182 event refs и self-digest. Validator не доказывает подлинность исполнения.
-- `AGI_php/src/ReplayPlanValidator.php` — проверка запечатанного плана до replay: original run/record digest, workflow revision, обязательные входы, required matches, разрешённые различия, environment requirements, acceptance criteria, uncertainty model, nondeterminism, comparator digests, execution constraints, stop conditions, AL-182 event refs, self-digest и lineage ревизий.
+- `AGI_php/src/ReplayPlanValidator.php` — проверка sealed replay plan, original run/record digest, workflow revision, обязательных входов, required matches, разрешённых различий, environment requirements, acceptance criteria, uncertainty model, nondeterminism, comparator digests, execution constraints, stop conditions, AL-182 event refs, self-digest и revision lineage.
+- `AGI_php/src/EnvironmentIndependenceAssessor.php` — сравнение десяти измерений среды, явные common-cause edges, unknowns и проверка заранее заданных требований без общего балла и без утверждения аутентифицированной независимости.
 - `AGI_php/tests/al186_environment_manifest.php` — harness с 18 assertions.
 - `AGI_php/tests/al186_workflow_definition.php` — harness с 17 assertions.
 - `AGI_php/tests/al186_execution_record.php` — harness с 34 assertions.
 - `AGI_php/tests/al186_replay_plan.php` — harness с 42 assertions.
-- Все четыре harness зарегистрированы в локальном `AGI_php/tests/run.php`; 111 assertions написаны, но не запускались.
+- `AGI_php/tests/al186_environment_independence.php` — harness с 26 assertions.
+- Все пять harness зарегистрированы в локальном `AGI_php/tests/run.php`; 137 assertions написаны, но не запускались.
 
-ReplayPlanValidator проверяет структуру и контрольную сумму плана, но не может самостоятельно доказать, что план был зафиксирован до исполнения. Для этого необходима последующая сквозная проверка доверенной AL-182 event history, времени регистрации и ExecutionRecord. Self-digest не является электронной подписью и не аутентифицирует автора.
+EnvironmentIndependenceAssessor намеренно не доказывает независимость физического узла: различие machine identifiers остаётся неаутентифицированным наблюдением. Совпадение runtime, зависимостей, библиотек, контейнера или внешних сервисов фиксируется как возможная общая причина. Неизвестное не трактуется как независимость.
+
+ReplayPlanValidator проверяет структуру и контрольную сумму плана, но не доказывает, что план существовал до исполнения. Для этого необходима последующая сквозная проверка доверенной AL-182 event history, времени регистрации и ExecutionRecord. Self-digest не является электронной подписью и не аутентифицирует автора.
 
 Остальные компоненты остаются планируемыми:
-- `EnvironmentIndependenceAssessor.php` — классификация совпадающих/различающихся измерений без фиктивного суммарного score.
 - `ReproductionComparator.php` — диспетчер зарегистрированных comparator profiles; никакой эвристической нормализации по умолчанию.
 - `ReproducibilityReportBuilder.php` — формирование отчёта с явными unknowns/deviations.
 - `ReproducibilityEvidenceVerifier.php` — сквозная проверка ссылок, хешей, событий, preregistration chronology и статусов.
