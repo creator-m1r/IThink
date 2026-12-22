@@ -280,6 +280,23 @@ al186EvidenceCheck($report['checks']['original_manifest_valid'] === true, 'origi
 al186EvidenceCheck($report['checks']['replay_manifest_valid'] === true, 'replay environment manifest validates');
 al186EvidenceCheck($report['checks']['workflow_valid'] === true, 'workflow definition validates');
 al186EvidenceCheck($report['checks']['workflow_definition_digest_valid'] === true, 'workflow canonical digest matches the complete frozen definition');
+$changedWorkflow = $bundle;
+$changedWorkflow['workflow']['steps'][0]['argv'][0] = '/usr/bin/replaced-php';
+$changedWorkflowReport = $verifier->verify($changedWorkflow);
+al186EvidenceCheck(
+    in_array('WORKFLOW_DEFINITION_DIGEST_MISMATCH', array_column($changedWorkflowReport['issues'], 'code'), true),
+    'workflow mutation is detected even when its schema remains valid'
+);
+
+$missingReplayInput = $bundle;
+$missingReplayInput['replay_record']['inputs'] = [];
+$missingReplayInput['replay_record'] = ExecutionRecordValidator::seal(array_diff_key($missingReplayInput['replay_record'], ['record_sha256' => true]));
+$missingReplayInputReport = $verifier->verify($missingReplayInput);
+al186EvidenceCheck(
+    in_array('PLAN_REQUIRED_INPUT_NOT_USED_BY_BOTH_RUNS', array_column($missingReplayInputReport['issues'], 'code'), true),
+    'a required input omitted from replay record is rejected'
+);
+
 al186EvidenceCheck($report['checks']['replay_plan_valid'] === true, 'sealed replay plan validates');
 al186EvidenceCheck($report['checks']['record_links_valid'] === true, 'run, experiment, workflow and environment references agree');
 al186EvidenceCheck($report['checks']['manifest_digests_valid'] === true, 'manifest digests are recalculated and match records');
@@ -346,4 +363,4 @@ $missingBundle = $verifier->verify(['original_record' => $originalRecord]);
 al186EvidenceCheck($missingBundle['status'] === 'REPRODUCIBILITY_EVIDENCE_INCOMPLETE', 'missing evidence components produce an explicit incomplete report');
 al186EvidenceCheck($missingBundle['claims']['reproduction_established'] === false, 'incomplete bundle cannot establish reproduction');
 
-echo "AL-186 reproducibility evidence harness: 30 assertions authored.\n";
+echo "AL-186 reproducibility evidence harness: 32 assertions authored.\n";
