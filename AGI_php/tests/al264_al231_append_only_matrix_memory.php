@@ -268,4 +268,4 @@ $history = $memory->getHypothesisHistory('CLAIM-A');
 al264Check(count($history) === 1, 'matrix persistence does not create or revise hypotheses');
 al264Check($bridge->readVerifiedSnapshot('MATRIX-UNKNOWN', 'missing') === null, 'unknown snapshot read returns null');
 
-echo "AL-264 AL-231 append-only matrix memory harness: 31 assertions authored; NOT RUN.\n";
+echo "AL-264 AL-231 append-only matrix memory harness: 24 assertions authored; NOT RUN.\n";
