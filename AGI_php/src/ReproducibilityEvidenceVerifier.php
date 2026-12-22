@@ -83,7 +83,7 @@ final class ReproducibilityEvidenceVerifier
             $replayManifestValidation = $manifestValidator->validate($replayManifest);
             $workflowValidation = $workflowValidator->validate($workflow);
             $planValidation = $planValidator->validate($plan);
-        } catch (\\Throwable $error) {
+        } catch (\Throwable $error) {
             $issues[] = $this->issue('EVIDENCE_VALIDATOR_EXCEPTION', 'evidence_objects', [
                 'exception_type' => get_class($error),
             ]);
