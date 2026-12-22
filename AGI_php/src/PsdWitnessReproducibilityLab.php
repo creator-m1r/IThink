@@ -196,7 +196,7 @@ final class PsdWitnessReproducibilityLab
     {
         $canonical = $this->canonicalize($value);
         try {
-            $json = json_encode($canonical, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR);
+            $json = json_encode($canonical, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRESERVE_ZERO_FRACTION | JSON_THROW_ON_ERROR);
         } catch (\JsonException) {
             return null;
         }
