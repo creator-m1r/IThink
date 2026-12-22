@@ -165,10 +165,20 @@ final class ExactRationalWitnessReproducibilityCertificate
             return ['status'=>'REJECTED','certificate_verification'=>$integrity,'replay_performed'=>false];
         try {
             $replayed=$this->generator->generate($sourceInput);
-            if(($replayed['status']??null)!=='NEGATIVE_QUADRATIC_WITNESS_FOUND')
+            $replayedStatus=$replayed['status']??'UNKNOWN';
+            if($replayedStatus==='UNKNOWN')return ['status'=>'REPLAY_UNKNOWN','certificate_verification'=>$integrity,
+                'replay_performed'=>true,'replayed_generator_status'=>$replayedStatus,
+                'original_certificate_preserved'=>true,'analysis_authorized'=>false,'human_review_required'=>true];
+            if($replayedStatus==='INVALID_INPUT')return ['status'=>'REPLAY_FAILED','certificate_verification'=>$integrity,
+                'replay_performed'=>true,'replayed_generator_status'=>$replayedStatus,
+                'original_certificate_preserved'=>true,'analysis_authorized'=>false,'human_review_required'=>true];
+            if($replayedStatus==='NO_NEGATIVE_WITNESS_FOUND')
                 return ['status'=>'REPLAY_NO_WITNESS','certificate_verification'=>$integrity,
-                    'replay_performed'=>true,'replayed_generator_status'=>$replayed['status']??'UNKNOWN',
+                    'replay_performed'=>true,'replayed_generator_status'=>$replayedStatus,
                     'original_certificate_preserved'=>true];
+            if($replayedStatus!=='NEGATIVE_QUADRATIC_WITNESS_FOUND')return ['status'=>'REPLAY_FAILED',
+                'certificate_verification'=>$integrity,'replay_performed'=>true,
+                'replayed_generator_status'=>$replayedStatus,'original_certificate_preserved'=>true];
             $fresh=$this->verifier->verify($sourceInput,$replayed);
             if(($fresh['status']??null)!=='VERIFIED')
                 return ['status'=>'REPLAY_VERIFICATION_FAILED','certificate_verification'=>$integrity,
@@ -224,6 +234,12 @@ final class ExactRationalWitnessReproducibilityCertificate
     }
     private function canonicalize(mixed $value):mixed
     {
+        if(is_object($value)){
+            $value=get_object_vars($value);
+            ksort($value,SORT_STRING);
+            foreach($value as $key=>$item)$value[$key]=$this->canonicalize($item);
+            return (object)$value;
+        }
         if(!is_array($value))return $value;
         if(array_is_list($value))return array_map(fn($v)=>$this->canonicalize($v),$value);
         ksort($value,SORT_STRING);
