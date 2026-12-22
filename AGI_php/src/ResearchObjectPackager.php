@@ -170,6 +170,7 @@ final class ResearchObjectPackager
             $packageReport = [
                 'algorithm' => self::VERSION,
                 'package_id' => $packageId,
+                'experiment_id' => $experimentId,
                 'package_status' => $packageStatus,
                 'container_format' => 'BagIt 1.0',
                 'metadata_format' => 'RO-Crate 1.2',
@@ -292,6 +293,16 @@ final class ResearchObjectPackager
                 }
             }
             sort($payloadFiles, SORT_STRING);
+            foreach ([
+                'data/experiment-events.json',
+                'data/lifecycle-projection.json',
+                'data/artifact-evidence-report.json',
+                'data/package-report.json',
+            ] as $requiredPayload) {
+                if (!isset($files[$requiredPayload])) {
+                    $errors[] = 'REQUIRED_EVIDENCE_PAYLOAD_MISSING:' . $requiredPayload;
+                }
+            }
             foreach (['sha256', 'sha512'] as $algorithm) {
                 $manifestName = 'manifest-' . $algorithm . '.txt';
                 if (!isset($files[$manifestName])) {
@@ -367,6 +378,8 @@ final class ResearchObjectPackager
                     $ids = array_column($crate['@graph'], '@id');
                     if (!in_array('./', $ids, true) || !in_array('ro-crate-metadata.json', $ids, true)) {
                         $errors[] = 'RO_CRATE_ROOT_OR_DESCRIPTOR_MISSING';
+                    } elseif (count($ids) !== count(array_unique($ids))) {
+                        $errors[] = 'RO_CRATE_ENTITY_ID_DUPLICATE';
                     } else {
                         $rootEntity = null;
                         foreach ($crate['@graph'] as $entity) {
@@ -386,7 +399,131 @@ final class ResearchObjectPackager
                                 $errors[] = 'RO_CRATE_PAYLOAD_ENTITY_MISSING:' . $payloadFile;
                             }
                         }
+                        $sortedHasPartIds = array_values(array_unique($hasPartIds));
+                        sort($sortedHasPartIds, SORT_STRING);
+                        if ($sortedHasPartIds !== $payloadFiles) {
+                            $errors[] = 'RO_CRATE_HASPART_COVERAGE_MISMATCH';
+                        }
                     }
+                }
+            }
+
+            $evidencePaths = [
+                'data/experiment-events.json' => 'events',
+                'data/lifecycle-projection.json' => 'lifecycle',
+                'data/artifact-evidence-report.json' => 'artifacts',
+                'data/package-report.json' => 'package',
+            ];
+            $decodedEvidence = [];
+            foreach ($evidencePaths as $relative => $key) {
+                if (!isset($files[$relative])) {
+                    continue;
+                }
+                $decoded = json_decode((string) file_get_contents($files[$relative]), true);
+                if (!is_array($decoded)) {
+                    $errors[] = 'EVIDENCE_JSON_INVALID:' . $relative;
+                } else {
+                    $decodedEvidence[$key] = $decoded;
+                }
+            }
+            if (count($decodedEvidence) === 4) {
+                $eventEnvelope = $decodedEvidence['events'];
+                $lifecycle = $decodedEvidence['lifecycle'];
+                $artifactEvidence = $decodedEvidence['artifacts'];
+                $package = $decodedEvidence['package'];
+                $sourceHead = $package['source_head_hash'] ?? null;
+                $experimentId = $package['experiment_id'] ?? null;
+                $eventList = $eventEnvelope['events'] ?? null;
+                if (!is_string($sourceHead) || preg_match('/^[a-f0-9]{64}$/i', $sourceHead) !== 1
+                    || !is_string($experimentId) || !is_array($eventList) || !array_is_list($eventList)
+                    || ($eventEnvelope['source_head_hash'] ?? null) !== $sourceHead
+                    || ($eventEnvelope['experiment_id'] ?? null) !== $experimentId
+                    || ($package['source_event_count'] ?? null) !== count($eventList)) {
+                    $errors[] = 'PACKAGE_EVENT_ENVELOPE_INVALID';
+                }
+                foreach ($eventList ?? [] as $event) {
+                    if (!is_array($event) || ($event['experiment_id'] ?? null) !== $experimentId) {
+                        $errors[] = 'PACKAGE_EVENT_EXPERIMENT_SCOPE_MISMATCH';
+                        break;
+                    }
+                }
+                if (($lifecycle['status'] ?? null) !== 'AL183_STATE_VALID'
+                    || ($lifecycle['source_head_hash'] ?? null) !== $sourceHead
+                    || ($lifecycle['experiment_id'] ?? null) !== $experimentId) {
+                    $errors[] = 'PACKAGE_LIFECYCLE_HEAD_OR_SCOPE_MISMATCH';
+                }
+                if (!in_array($artifactEvidence['status'] ?? null, ['AL184_BYTE_INTEGRITY_VERIFIED', 'AL184_INCOMPLETE'], true)
+                    || ($artifactEvidence['source_head_hash'] ?? null) !== $sourceHead
+                    || ($artifactEvidence['source_event_count'] ?? null) !== count($eventList ?? [])) {
+                    $errors[] = 'PACKAGE_ARTIFACT_REPORT_HEAD_MISMATCH';
+                }
+                if (($package['source_checks']['al182'] ?? null) !== 'AL182_INTEGRITY_VERIFIED_LOCAL'
+                    || ($package['source_checks']['al183'] ?? null) !== 'AL183_STATE_VALID'
+                    || ($package['source_checks']['al184'] ?? null) !== ($artifactEvidence['status'] ?? null)) {
+                    $errors[] = 'PACKAGE_SOURCE_CHECK_SUMMARY_MISMATCH';
+                }
+                $referenceIds = [];
+                foreach ($eventList ?? [] as $event) {
+                    $refs = $event['artifact_refs'] ?? [];
+                    if (!is_array($refs) || ($refs !== [] && !array_is_list($refs))) {
+                        $errors[] = 'PACKAGE_EVENT_ARTIFACT_REFS_INVALID';
+                        continue;
+                    }
+                    foreach ($refs as $ref) {
+                        if (!is_array($ref) || !is_string($ref['artifact_id'] ?? null)
+                            || isset($referenceIds[$ref['artifact_id']])) {
+                            $errors[] = 'PACKAGE_ARTIFACT_REFERENCE_ID_INVALID_OR_DUPLICATE';
+                            continue;
+                        }
+                        $referenceIds[$ref['artifact_id']] = $ref;
+                    }
+                }
+                $included = $package['included_artifacts'] ?? [];
+                $omitted = $package['omitted_artifacts'] ?? [];
+                if (!is_array($included) || !array_is_list($included) || !is_array($omitted) || !array_is_list($omitted)
+                    || count($included) + count($omitted) !== count($referenceIds)) {
+                    $errors[] = 'PACKAGE_ARTIFACT_COVERAGE_MISMATCH';
+                } else {
+                    $coveredIds = [];
+                    foreach ($included as $item) {
+                        $id = $item['artifact_id'] ?? null;
+                        $relative = $item['path'] ?? null;
+                        if (!is_string($id) || !isset($referenceIds[$id]) || isset($coveredIds[$id])
+                            || !is_string($relative) || !str_starts_with($relative, 'data/artifacts/')
+                            || !isset($files[$relative])) {
+                            $errors[] = 'PACKAGE_INCLUDED_ARTIFACT_INVALID';
+                            continue;
+                        }
+                        $coveredIds[$id] = true;
+                        $expectedRef = $referenceIds[$id];
+                        if (($item['sha256'] ?? null) !== ($expectedRef['sha256'] ?? null)
+                            || ($item['byte_length'] ?? null) !== ($expectedRef['byte_length'] ?? null)
+                            || hash_file('sha256', $files[$relative]) !== ($item['sha256'] ?? null)
+                            || filesize($files[$relative]) !== ($item['byte_length'] ?? null)) {
+                            $errors[] = 'PACKAGE_INCLUDED_ARTIFACT_METADATA_MISMATCH:' . $id;
+                        }
+                    }
+                    foreach ($omitted as $item) {
+                        $id = $item['artifact_id'] ?? null;
+                        if (!is_string($id) || !isset($referenceIds[$id]) || isset($coveredIds[$id])) {
+                            $errors[] = 'PACKAGE_OMITTED_ARTIFACT_INVALID';
+                            continue;
+                        }
+                        $coveredIds[$id] = true;
+                    }
+                    if (count($coveredIds) !== count($referenceIds)) {
+                        $errors[] = 'PACKAGE_ARTIFACT_ID_COVERAGE_MISMATCH';
+                    }
+                }
+                $packageStatus = $package['package_status'] ?? null;
+                $shouldBeComplete = ($artifactEvidence['status'] ?? null) === 'AL184_BYTE_INTEGRITY_VERIFIED'
+                    && ($artifactEvidence['lineage']['status'] ?? null) === 'COMPLETE'
+                    && count($referenceIds) > 0
+                    && is_array($included) && count($included) === count($referenceIds)
+                    && is_array($omitted) && $omitted === [];
+                if (($packageStatus === 'COMPLETE') !== $shouldBeComplete
+                    || !in_array($packageStatus, ['COMPLETE', 'INCOMPLETE'], true)) {
+                    $errors[] = 'PACKAGE_COMPLETENESS_STATUS_MISMATCH';
                 }
             }
 
