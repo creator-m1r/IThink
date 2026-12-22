@@ -40,7 +40,8 @@ final class ResearchObjectPackager
         array $lifecycleReport,
         array $artifactReport,
         string $targetParentDirectory,
-        string $packageId
+        string $packageId,
+        array $supplementalPayloads = []
     ): array {
         if (!$this->validPackageId($packageId)) {
             return $this->failure('PACKAGE_ID_INVALID');
@@ -176,6 +177,29 @@ final class ResearchObjectPackager
             $this->writeJson($dataDirectory . DIRECTORY_SEPARATOR . 'lifecycle-projection.json', $lifecycleReport);
             $this->writeJson($dataDirectory . DIRECTORY_SEPARATOR . 'artifact-evidence-report.json', $artifactReport);
 
+            $supplementalSupportFiles = [];
+            $supplementalMetadata = [];
+            foreach ($supplementalPayloads as $relativePath => $payload) {
+                if (!is_string($relativePath)
+                    || preg_match('#^data/supplemental/[A-Za-z0-9][A-Za-z0-9._-]*\\.json$#', $relativePath) !== 1
+                    || !is_array($payload)
+                    || in_array($relativePath, $supplementalSupportFiles, true)) {
+                    throw new \\RuntimeException('SUPPLEMENTAL_PAYLOAD_PATH_OR_SHAPE_INVALID');
+                }
+                $supplementalDirectory = $dataDirectory . DIRECTORY_SEPARATOR . 'supplemental';
+                if (!is_dir($supplementalDirectory) && !mkdir($supplementalDirectory, 0700)) {
+                    throw new \\RuntimeException('SUPPLEMENTAL_DIRECTORY_CREATE_FAILED');
+                }
+                $target = $stage . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $relativePath);
+                $this->writeJson($target, $payload);
+                $digest = hash_file('sha256', $target);
+                if (!is_string($digest)) {
+                    throw new \\RuntimeException('SUPPLEMENTAL_PAYLOAD_HASH_FAILED');
+                }
+                $supplementalSupportFiles[] = $relativePath;
+                $supplementalMetadata[] = ['path' => $relativePath, 'sha256' => $digest];
+            }
+
             $packageReport = [
                 'algorithm' => self::VERSION,
                 'package_id' => $packageId,
@@ -199,7 +223,9 @@ final class ResearchObjectPackager
                     'protocol_and_hypothesis_documents' => 'REFERENCE_ONLY_UNLESS_REGISTERED_AS_ARTIFACTS',
                     'software_workflow_and_environment_dependencies' => 'REFERENCE_ONLY_UNLESS_REGISTERED_AS_ARTIFACTS',
                     'calibration_and_equipment_records' => 'REFERENCE_ONLY_UNLESS_REGISTERED_AS_ARTIFACTS',
+                    'supplemental_payloads' => $supplementalMetadata === [] ? 'NONE' : 'INCLUDED_AND_BAGIT_HASHED',
                 ],
+                'supplemental_payloads' => $supplementalMetadata,
                 'included_artifacts' => $included,
                 'omitted_artifacts' => $omitted,
                 'claims' => [
@@ -229,6 +255,7 @@ final class ResearchObjectPackager
                 'data/lifecycle-projection.json',
                 'data/artifact-evidence-report.json',
                 'data/package-report.json',
+                ...$supplementalSupportFiles,
             ]);
             $this->writeJson($stage . DIRECTORY_SEPARATOR . 'ro-crate-metadata.json', $roCrate);
 
