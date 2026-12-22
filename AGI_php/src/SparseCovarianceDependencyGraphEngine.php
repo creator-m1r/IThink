@@ -112,9 +112,9 @@ final class SparseCovarianceDependencyGraphEngine
         }
         if ($issues !== []) return $this->report('INVALID', $graph, $issues, null);
 
-        $matrix = array_fill(0, $n, array_fill(0, $n, null));
-        $resolved = array_fill(0, $n, array_fill(0, $n, false));
+        $knownEntries = [];
         $unknown = [];
+        $resolvedPairCount = 0;
         foreach ($records as $record) {
             $a = $ids[$record['left_id']];
             $b = $ids[$record['right_id']];
@@ -124,18 +124,54 @@ final class SparseCovarianceDependencyGraphEngine
                 continue;
             }
             $value = $state === 'KNOWN_ZERO' ? 0.0 : $record['value'];
-            $matrix[$a][$b] = $value;
-            $matrix[$b][$a] = $value;
-            $resolved[$a][$b] = true;
-            $resolved[$b][$a] = true;
+            $knownEntries[] = [
+                'left_index' => min($a, $b), 'right_index' => max($a, $b),
+                'left_id' => $order[min($a, $b)], 'right_id' => $order[max($a, $b)],
+                'covariance' => $value,
+            ];
+            $resolvedPairCount++;
         }
 
-        $unspecified = [];
-        for ($i = 0; $i < $n; $i++) for ($j = $i; $j < $n; $j++) {
-            if (!$resolved[$i][$j] && !$this->hasExplicitUnknown($records, $order[$i], $order[$j])) {
-                $unspecified[] = ['left_id' => $order[$i], 'right_id' => $order[$j], 'reason' => 'NO_EDGE_RECORD'];
+        $expectedPairCount = intdiv($n * ($n + 1), 2);
+        $unspecifiedPairCount = $expectedPairCount - count($records);
+        $unspecifiedSample = [];
+        if ($unspecifiedPairCount > 0) {
+            $explicitKeys = [];
+            foreach ($records as $record) {
+                $a = $ids[$record['left_id']];
+                $b = $ids[$record['right_id']];
+                $explicitKeys[$a <= $b ? $a . ':' . $b : $b . ':' . $a] = true;
+            }
+            for ($i = 0; $i < $n && count($unspecifiedSample) < 100; $i++) {
+                for ($j = $i; $j < $n && count($unspecifiedSample) < 100; $j++) {
+                    if (!isset($explicitKeys[$i . ':' . $j])) {
+                        $unspecifiedSample[] = ['left_id' => $order[$i], 'right_id' => $order[$j], 'reason' => 'NO_EDGE_RECORD'];
+                    }
+                }
             }
         }
+        $components = $this->components($adjacency, $order);
+        $complete = $unknown === [] && $unspecifiedPairCount === 0;
+        $psd = null;
+        $dense = null;
+        if ($complete) {
+            $dense = array_fill(0, $n, array_fill(0, $n, 0.0));
+            foreach ($knownEntries as $entry) {
+                $a = $entry['left_index'];
+                $b = $entry['right_index'];
+                $dense[$a][$b] = $entry['covariance'];
+                $dense[$b][$a] = $entry['covariance'];
+            }
+            $tol = $graph['numeric_tolerance'] ?? 1.0e-12;
+            if (!$this->finite($tol) || $tol < 0) {
+                $issues[] = $this->issue('NUMERIC_TOLERANCE_INVALID', 'numeric_tolerance');
+            } else {
+                $psd = $this->positiveSemidefinite($dense, (float) $tol);
+                if (!$psd) $issues[] = $this->issue('COVARIANCE_NOT_POSITIVE_SEMIDEFINITE', 'edges');
+            }
+        }
+        if ($issues !== []) return $this->report('INVALID', $graph, $issues, null);
+
         $components = $this->components($adjacency, $order);
         $complete = $unknown === [] && $unspecified === [];
         $psd = null;
@@ -155,11 +191,16 @@ final class SparseCovarianceDependencyGraphEngine
         $details = [
             'node_order' => $order,
             'edge_records' => $records,
-            'known_covariance_matrix' => $matrix,
+            'known_covariance_entries' => $knownEntries,
+            'known_covariance_matrix' => $complete ? $dense : null,
+            'expected_unordered_pair_count' => $expectedPairCount,
+            'resolved_pair_count' => $resolvedPairCount,
+            'unspecified_pair_count' => $unspecifiedPairCount,
+            'unspecified_pair_sample' => $unspecifiedSample,
             'matrix_complete' => $complete,
             'matrix_status' => $complete ? ($psd ? 'COMPLETE_PSD' : 'COMPLETE_PSD_NOT_CONFIRMED') : 'INCOMPLETE',
             'unknown_pairs' => $unknown,
-            'unspecified_pairs' => $unspecified,
+            'unspecified_pair_count' => $unspecifiedPairCount,
             'dependency_adjacency' => $this->adjacencyById($adjacency, $order),
             'connected_components' => $components,
             'claims' => [
@@ -178,22 +219,12 @@ final class SparseCovarianceDependencyGraphEngine
             'edge_records' => $records,
             'matrix_status' => $details['matrix_status'],
             'unknown_pairs' => $unknown,
-            'unspecified_pairs' => $unspecified,
+            'unspecified_pair_count' => $unspecifiedPairCount,
             'stage_versions' => $details['stage_versions'],
         ];
         $details['provenance_payload'] = $payload;
         $details['record_sha256'] = hash('sha256', json_encode($payload, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR));
         return $this->report($complete ? 'COMPLETE' : 'INCOMPLETE', $graph, [], $details);
-    }
-
-    private function hasExplicitUnknown(array $records, string $left, string $right): bool
-    {
-        foreach ($records as $record) {
-            if ($record['state'] !== 'UNKNOWN') continue;
-            if (($record['left_id'] === $left && $record['right_id'] === $right)
-                || ($record['left_id'] === $right && $record['right_id'] === $left)) return true;
-        }
-        return false;
     }
 
     private function components(array $adjacency, array $order): array
