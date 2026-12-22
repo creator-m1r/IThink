@@ -83,6 +83,7 @@ final class ReplayPlanValidator
         $this->validateStopConditions($plan['stop_conditions'] ?? null, $issues);
         $this->validateComparatorProfiles($plan['comparator_profiles'] ?? null, $issues);
         $this->validateEventRefs($plan['event_refs'] ?? null, $issues);
+        $this->validateCrossReferences($plan, $issues);
 
         return [
             'status' => $issues === [] ? 'AL186_REPLAY_PLAN_VALID' : 'AL186_REPLAY_PLAN_INVALID',
@@ -435,6 +436,51 @@ final class ReplayPlanValidator
                 $issues[] = $this->issue('EVENT_REF_DUPLICATE', $path . '.event_id');
             }
             $seen[$item['event_id']] = true;
+        }
+    }
+
+    private function validateCrossReferences(array $plan, array &$issues): void
+    {
+        $profileMap = [];
+        foreach (($plan['comparator_profiles'] ?? []) as $profile) {
+            if (is_array($profile) && $this->nonEmpty($profile['comparator_id'] ?? null)) {
+                $profileMap[$profile['comparator_id']] = $profile;
+            }
+        }
+        foreach (($plan['acceptance_criteria'] ?? []) as $index => $criterion) {
+            if (!is_array($criterion)) {
+                continue;
+            }
+            $id = $criterion['comparator_id'] ?? null;
+            $profile = is_string($id) ? ($profileMap[$id] ?? null) : null;
+            if (!is_array($profile)
+                || ($profile['version'] ?? null) !== ($criterion['comparator_version'] ?? null)
+                || !is_string($criterion['comparator_sha256'] ?? null)
+                || !hash_equals((string) ($profile['sha256'] ?? ''), $criterion['comparator_sha256'])) {
+                $issues[] = $this->issue('ACCEPTANCE_COMPARATOR_PROFILE_NOT_PINNED', 'acceptance_criteria[' . $index . '].comparator_id');
+            }
+        }
+
+        $requiredPaths = [];
+        foreach (($plan['required_matches'] ?? []) as $criterion) {
+            if (is_array($criterion) && is_string($criterion['subject_path'] ?? null)) {
+                $requiredPaths[$criterion['subject_path']] = true;
+            }
+        }
+        $allowedPaths = [];
+        foreach (($plan['allowed_differences'] ?? []) as $difference) {
+            if (is_array($difference) && is_string($difference['subject_path'] ?? null)) {
+                $allowedPaths[$difference['subject_path']] = true;
+                if (isset($requiredPaths[$difference['subject_path']])) {
+                    $issues[] = $this->issue('PATH_CANNOT_BE_REQUIRED_AND_ALLOWED_DIFFERENCE', 'allowed_differences');
+                }
+            }
+        }
+        foreach (($plan['nondeterminism'] ?? []) as $index => $entry) {
+            if (is_array($entry) && is_string($entry['field_path'] ?? null)
+                && !isset($allowedPaths[$entry['field_path']])) {
+                $issues[] = $this->issue('NONDETERMINISM_MUST_HAVE_ALLOWED_DIFFERENCE', 'nondeterminism[' . $index . '].field_path');
+            }
         }
     }
 
