@@ -836,7 +836,7 @@ The provider returns INDETERMINATE for unbound dimensions, missing required cont
 
 This is adapter infrastructure only. No concrete AL-030/181/231/EvidenceGroundedInferenceEngine adapter is claimed as complete. AL-031/037/053/054/070/123/239 remain specification-level where no executable validated API was established. AL-123 is specifically active experiment selection under uncertainty, not generic claim operationalization.
 
-Focused harness: 24 assertions authored, NOT RUN. EXP-138: 40 scenarios, NOT_STARTED. PHP lint, full suite and CI NOT RUN. No SQL migration, experiment execution or knowledge promotion.
+Focused harness: 27 assertions authored, NOT RUN. EXP-138: 40 scenarios, NOT_STARTED. PHP lint, full suite and CI NOT RUN. No SQL migration, experiment execution or knowledge promotion.
 See [AL-262 architecture](../docs/architecture/AL-AR04-262/00AR-04_AL-AR04-262_SCIENTIFIC_ASSESSMENT_ADAPTER_REGISTRY.md) and [EXP-138](../docs/experiments/138_AL262_SCIENTIFIC_ASSESSMENT_ADAPTER_REGISTRY_VALIDATION_PLAN.md).
 
 
@@ -863,6 +863,6 @@ The second bridge projects an N-hypothesis matrix into all unordered pairs and d
 
 No new SQL migration or parallel evidence/review ledger is introduced. Existing schema 007 and the existing temporal comparison schema are reused. The temporal schema must be installed only where an operator has approved it.
 
-Focused harness: 24 assertions authored, NOT RUN. EXP-140: 40 scenarios, NOT_STARTED. PHP lint, full suite and CI NOT RUN.
+Focused harness: 27 assertions authored, NOT RUN. EXP-140: 40 scenarios, NOT_STARTED. PHP lint, full suite and CI NOT RUN.
 
 See [AL-264 architecture](../docs/architecture/AL-AR04-264/00AR-04_AL-AR04-264_APPEND_ONLY_MATRIX_MEMORY_AND_PAIRWISE_REVIEW_BRIDGE.md) and [EXP-140](../docs/experiments/140_AL264_APPEND_ONLY_MATRIX_MEMORY_AND_PAIRWISE_REVIEW_VALIDATION_PLAN.md).
