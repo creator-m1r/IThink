@@ -17,7 +17,7 @@ final class IndependentPsdWitnessVerifier
     public function verify(array $witness, ?array $sourceGraph = null, array $options = []): array
     {
         $issues = [];
-        $tolerance = $options['numeric_tolerance'] ?? 1.0e-10;
+        $tolerance = $options['numeric_tolerance'] ?? ($witness['numeric_tolerance'] ?? 1.0e-10);
         $maxNodes = $options['max_nodes'] ?? 64;
         $maxCells = $options['max_matrix_cells'] ?? 4096;
 
