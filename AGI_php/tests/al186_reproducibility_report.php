@@ -108,11 +108,16 @@ $complete['checks'] = [
 ];
 $complete['artifact_verification'] = ['status' => 'VERIFIED'];
 $complete['required_match_comparisons'] = ['status' => 'ALL_MATCHED'];
-$complete['acceptance_criteria'] = ['status' => 'NOT_REQUIRED', 'criterion_count' => 0];
+$complete['acceptance_criteria'] = ['status' => 'ALL_PASSED', 'criterion_count' => 1];
 $completeReport = $builder->build($complete);
 al186ReportCheck($completeReport['verdict'] === 'REPRODUCED_WITHIN_DECLARED_SCOPE', 'complete verifier verdict is represented only within declared scope');
 al186ReportCheck($completeReport['claims']['reproduction_established'] === true, 'positive source claim is preserved when source verdict is complete');
 al186ReportCheck($completeReport['claims']['scientific_validity_verified'] === false, 'scientific validity is never inferred');
+$unevaluatedAcceptance = $complete;
+$unevaluatedAcceptance['acceptance_criteria'] = ['status' => 'NOT_EVALUATED', 'criterion_count' => 1];
+$unevaluatedAcceptanceReport = $builder->build($unevaluatedAcceptance);
+al186ReportCheck($unevaluatedAcceptanceReport['verdict'] === 'NOT_ESTABLISHED', 'un-evaluated acceptance criteria block a positive verdict');
+
 $conflictingCheck = $complete;
 $conflictingCheck['checks']['artifact_bytes_verified'] = false;
 $conflictingCheckReport = $builder->build($conflictingCheck);
@@ -144,4 +149,4 @@ $malformedFinding['issues'] = ['not-an-object'];
 $malformedFindingReport = $builder->build($malformedFinding);
 al186ReportCheck($malformedFindingReport['verdict'] === 'REPORT_BUILD_FAILED', 'malformed finding collection fails closed');
 
-echo "AL-186 reproducibility report harness: 34 assertions authored.\n";
+echo "AL-186 reproducibility report harness: 35 assertions authored.\n";
