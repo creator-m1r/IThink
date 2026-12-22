@@ -86,13 +86,17 @@ final class TransactionalKnowledgeSnapshotRepository
                 if (!hash_equals((string)$existing['operation_fingerprint'], $operationFingerprint)) {
                     return $this->failure('OPERATION_ID_REUSED', ['code'=>'OPERATION_FINGERPRINT_MISMATCH']);
                 }
-                if ($existing['status'] === 'COMMITTED') {
+                if (in_array($existing['status'], ['COMMITTED','RECOVERED_COMMITTED'], true)) {
                     return ['status'=>'ALREADY_COMMITTED','operation_id'=>$operationId,
-                        'revision'=>(int)$existing['revision'],'idempotent'=>true];
+                        'revision'=>(int)$existing['revision'],'idempotent'=>true,
+                        'recovered'=>$existing['status']==='RECOVERED_COMMITTED'];
                 }
-                if ($existing['status'] === 'STARTED') {
+                if ($existing['status'] === 'STARTED' || $existing['status'] === 'RECOVERY_REQUIRED') {
                     return ['status'=>'RECOVERY_REQUIRED','operation_id'=>$operationId,
-                        'reason'=>'OPERATION_LEFT_STARTED_BY_PRIOR_ATTEMPT'];
+                        'reason'=>'OPERATION_REQUIRES_RECOVERY_REVIEW'];
+                }
+                if ($existing['status'] === 'ABANDONED') {
+                    return $this->failure('PREVIOUS_ATTEMPT_ABANDONED', ['operation_id'=>$operationId]);
                 }
                 if ($existing['status'] === 'FAILED') {
                     return $this->failure('PREVIOUS_ATTEMPT_FAILED', ['operation_id'=>$operationId]);
