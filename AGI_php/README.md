@@ -751,23 +751,25 @@ Implemented initial PHP slice:
 - `src/ReproductionComparator.php` — digest-pinned exact-byte, SHA-256, canonical-JSON and numeric-tolerance comparators; numerical results preserve units, declared uncertainty model and MATCH/MISMATCH/INDETERMINATE guard-band outcome.
 - `src/ReproducibilityEvidenceVerifier.php` — cross-validates original/replay records, manifests, workflow, replay plan, supplied artifact bytes, AL-182 event history, per-run event heads and preregistration chronology; re-evaluates required matches against pinned expected values.
 - `src/ReproducibilityReportBuilder.php` — builds a digest-linked, machine-readable and human-oriented report with PASS/FAIL/UNKNOWN checks, preserved findings/evidence sections, bounded claims, limitations and next actions; it never re-verifies or upgrades the source verdict.
+- `src/AcceptanceCriteriaEvaluator.php` — extracts measurements from digest-verified output artifact bytes using sealed original/replay JSON Pointer bindings; enforces units, pinned numeric profiles and uncertainty models; returns PASS/FAIL/INDETERMINATE/NOT_EVALUATED.
 Run the end-to-end harness locally with `php tests/al186_reproducibility_evidence.php`; run all registered tests with `php tests/run.php`. These commands are documented for the owner; they have not been run in this work session.
 
 Focused harnesses:
 - `tests/al186_environment_manifest.php` — 21 assertions.
 - `tests/al186_workflow_definition.php` — 17 assertions.
 - `tests/al186_execution_record.php` — 34 assertions.
-- `tests/al186_replay_plan.php` — 44 assertions.
+- `tests/al186_replay_plan.php` — 46 assertions.
 - `tests/al186_environment_independence.php` — 33 assertions.
 - `tests/al186_reproduction_comparator.php` — 29 assertions.
 - `tests/al186_reproducibility_evidence.php` — 33 assertions.
-- `tests/al186_reproducibility_report.php` — 35 assertions.
-- All eight are registered in `tests/run.php`; 246 assertions are authored but have not been executed.
+- `tests/al186_reproducibility_report.php` — 38 assertions.
+- `tests/al186_acceptance_criteria.php` — 37 assertions.
+- All nine are registered in `tests/run.php`; 288 assertions are authored but have not been executed.
 
 ReplayPlanValidator verifies plan structure and its self-digest, but a self-digest does not prove that the plan existed before execution or authenticate its author. Temporal preregistration must be verified against trusted AL-182 event history and later execution records.
-When one or more acceptance criteria are declared, ReproducibilityEvidenceVerifier marks them NOT_EVALUATED and cannot return a positive reproduction verdict until a source-bound evaluator exists. ReplayPlanValidator requires a non-empty acceptance-criteria list. Until a source-bound evaluator exists, valid plans retain NOT_EVALUATED and cannot receive a positive reproduction verdict. A future positive verdict requires ALL_PASSED for every preregistered criterion. AL-182 hash-chain validity does not authenticate the exporter or trusted time source.
+ReplayPlan schema 1.1.0 requires each acceptance criterion to pin original/replay output artifact IDs and JSON Pointers. AcceptanceCriteriaEvaluator extracts measurements from the supplied bytes, rechecks artifact digest/length, enforces literal unit equality and a digest-pinned numeric comparator/uncertainty model. It supports LTE, GTE, ABS_DIFF_LTE, REL_DIFF_LTE, EQ, NEQ and IN_SET with explicit uncertainty decision states. Any unresolved criterion prevents ALL_PASSED; a complete set containing failures is reported as ACCEPTANCE_CRITERIA_FAILED. No automatic unit conversion or scientific-validity claim is made. AL-182 hash-chain validity does not authenticate the exporter or trusted time source.
 ReproducibilityReportBuilder preserves the source verdict and digest-links its output. It does not re-run the verifier, authenticate the source report, or elevate missing/unknown checks.
 
 EnvironmentIndependenceAssessor compares observed dimensions but cannot authenticate host identity or prove physical independence. ReproductionComparator compares only supplied values and does not verify external artifact bytes or establish scientific validity. The implementation is an unvalidated initial slice, not a complete AL-186 runtime. No independent replay or scientific reproducibility claim is made. Manual validation only; GitHub Actions/CI must not be used without explicit owner approval.
 
-Contract: `docs/human-thought-algorithms/186_COMPUTATIONAL_ENVIRONMENT_CAPTURE_AND_INDEPENDENT_REPRODUCTION.md`. Research: `docs/sources/14_COMPUTATIONAL_ENVIRONMENT_PROVENANCE_AND_REPRODUCIBILITY.md`. Validation plan: `docs/experiments/118_AL186_ENVIRONMENT_AND_REPRODUCIBILITY_VALIDATION_PLAN.md` (158 scenarios, NOT_STARTED).
+Contract: `docs/human-thought-algorithms/186_COMPUTATIONAL_ENVIRONMENT_CAPTURE_AND_INDEPENDENT_REPRODUCTION.md`. Research: `docs/sources/14_COMPUTATIONAL_ENVIRONMENT_PROVENANCE_AND_REPRODUCIBILITY.md`. Validation plan: `docs/experiments/118_AL186_ENVIRONMENT_AND_REPRODUCIBILITY_VALIDATION_PLAN.md` (185 scenarios, NOT_STARTED).
