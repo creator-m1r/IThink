@@ -399,4 +399,4 @@ Duplicate `ExperimentReplayPackage.php` codec was removed; AL-185 remains the on
 - SQL migrations/writes: NONE.
 - GitHub Actions/CI: NOT RUN.
 
-Следующий этап — выполнить локальные тесты и отдельно проверить AL-186 complete bundle на втором узле; затем провести реальный перенос BagIt/RO-Crate package и повторную независимую проверку.
+Следующий этап разделён: [AL-255](00AR-04_AL-AR04-255_INDEPENDENT_REPLAY_PREPARATION.md) готовит preregistered replay request без запуска workflow; затем AL-256 должен отдельно принять целевой узел и человеческое разрешение. Реальное исполнение и перенос BagIt/RO-Crate проверяются только после появления явно контролируемого executor.
