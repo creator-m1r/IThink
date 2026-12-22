@@ -472,3 +472,9 @@ AL-186: спецификация L1 и начальный PHP-срез (Environm
 
 - [AL-AR04-272-36 — Attention Allocation, Salience Detection and Dynamic Working Memory Management](docs/architecture/00AR-04_AL-AR04-272-36_ATTENTION_ALLOCATION_SALIENCE_DETECTION_AND_DYNAMIC_WORKING_MEMORY.md) — раздельная оценка целевой релевантности, стимульной заметности и истории отбора; управление рабочим набором, фокусом, прерываниями и возвращением к задачам.
 - [EXP-160 — проверка внимания и рабочей памяти](docs/experiments/160_AL272_36_ATTENTION_AND_WORKING_MEMORY_VALIDATION_PLAN.md) — 146 сценариев, NOT_STARTED.
+
+
+## Прогнозирование состояния мира и обучение на ошибках предсказания
+
+- [AL-AR04-272-37 — Predictive Processing, World-State Prediction and Prediction Error Learning](docs/architecture/00AR-04_AL-AR04-272-37_PREDICTIVE_PROCESSING_WORLD_STATE_PREDICTION_AND_PREDICTION_ERROR_LEARNING.md) — версионируемые прогнозы по объектам, отношениям и процессам; сопоставление наблюдений; диагностика расхождений; калибровка и управляемые предложения по обновлению модели мира.
+- [EXP-161 — проверка прогнозирования состояния мира и обучения на ошибках](docs/experiments/161_AL272_37_WORLD_STATE_PREDICTION_AND_ERROR_LEARNING_VALIDATION_PLAN.md) — 176 сценариев, NOT_STARTED.
