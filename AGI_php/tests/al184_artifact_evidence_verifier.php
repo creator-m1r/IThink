@@ -174,6 +174,17 @@ $roleMismatchReport = $verifier->verify([[
 ]]);
 al184Check($roleMismatchReport['status'] === 'AL184_FAILED', 'source_artifact_ids require an explicit DERIVED_ role');
 
+$wrongEventTypeDerived = $derived;
+$wrongEventTypeDerived['artifact_id'] = 'ART-DERIVED-WRONG-EVENT';
+$wrongEventTypeDerived['derivation']['created_by_event_id'] = 'EV-184-20';
+$wrongEventTypeReport = $verifier->verify([[
+    'event_id' => 'EV-184-20',
+    'event_type' => 'RAW_ARTIFACT_REGISTERED',
+    'payload' => ['capture_context' => $captureContext],
+    'artifact_refs' => [$wrongEventTypeDerived],
+]]);
+al184Check($wrongEventTypeReport['status'] === 'AL184_FAILED', 'derived artifact cannot be recorded as raw instrument output');
+
 $futureDerived = $derived;
 $futureDerived['derivation']['created_by_event_id'] = 'EV-184-18';
 $futureParentReport = $verifier->verify([
