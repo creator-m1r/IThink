@@ -488,7 +488,7 @@ The first atomic persistence primitive and a focused standalone test script have
 
 - `AGI_php/tests/al272_68_atomic_did_persistence.php` creates an isolated in-memory SQLite database from existing schema 001.
 - It covers initial persistence, exact input revision/hash, idempotency, relation-envelope conflict, candidate-only status, append-only revision behavior, unprovisioned namespace rejection, stale/missing expected-version rejection, relation-ID collision, nested-transaction rejection and injected relation/event rollback.
-- The harness currently contains 23 authored assertions (10 explicit rejection scenarios); it remains NOT RUN.
+- The harness currently contains 26 authored assertions (10 explicit rejection scenarios); it remains NOT RUN. The harness also exercises the post-commit read-back recovery contract and ambiguous-commit classification through the repository's internal receipt helpers.
 - Test source has been added but has NOT been executed. Fixtures remain NOT_STARTED as a separately governed EXP-192 activity.
 - PHP lint, local runtime, PDO SQLite availability and all test outcomes remain unverified.
 - GitHub Actions/CI were not invoked.
