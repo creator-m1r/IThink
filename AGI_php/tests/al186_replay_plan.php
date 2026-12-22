@@ -78,8 +78,8 @@ $plan = [
         'comparator_sha256' => $comparatorProfile['sha256'],
         'uncertainty_model' => 'NONE',
         'measurement_binding' => [
-            'original' => ['artifact_id' => 'ART-OUTPUT-001', 'json_pointer' => '/measurements/maximum_absolute_output_error'],
-            'replay' => ['artifact_id' => 'ART-OUTPUT-001', 'json_pointer' => '/measurements/maximum_absolute_output_error'],
+            'original' => ['artifact_id' => 'ART-OUTPUT-ORIGINAL-001', 'json_pointer' => '/measurements/maximum_absolute_output_error'],
+            'replay' => ['artifact_id' => 'ART-OUTPUT-REPLAY-001', 'json_pointer' => '/measurements/maximum_absolute_output_error'],
         ],
     ]],
     'nondeterminism' => [[
