@@ -502,3 +502,9 @@ AL-186: спецификация L1 и начальный PHP-срез (Environm
 
 - [AL-AR04-272-41 — Knowledge Graph Construction, Semantic Integration and Scientific Concept Discovery](docs/architecture/00AR-04_AL-AR04-272-41_KNOWLEDGE_GRAPH_CONSTRUCTION_SEMANTIC_INTEGRATION_AND_SCIENTIFIC_CONCEPT_DISCOVERY.md) — извлечение и разрешение сущностей и понятий, контекстные и n-арные отношения, процессы и состояния, единицы измерения, временная семантика, происхождение, неопределённость, противоречия, онтологическое выравнивание и обнаружение новых научных структур.
 - [EXP-165 — проверка графа знаний и семантической интеграции](docs/experiments/165_AL272_41_KNOWLEDGE_GRAPH_AND_SEMANTIC_INTEGRATION_VALIDATION_PLAN.md) — 160 сценариев, NOT_STARTED.
+
+
+## Формальное рассуждение и проверка согласованности знаний
+
+- [AL-AR04-272-42 — Scientific Knowledge Reasoning, Rule-Based Inference and Formal Consistency Checking](docs/architecture/00AR-04_AL-AR04-272-42_SCIENTIFIC_KNOWLEDGE_REASONING_RULE_BASED_INFERENCE_AND_FORMAL_CONSISTENCY_CHECKING.md) — типизированные правила, явные семантические профили, прямой и обратный вывод, доказательные цепочки, распространение происхождения, локализация противоречий, контрпримеры и ограничение вычислительных ресурсов.
+- [EXP-166 — проверка рассуждений и формальной согласованности](docs/experiments/166_AL272_42_KNOWLEDGE_REASONING_AND_FORMAL_CONSISTENCY_VALIDATION_PLAN.md) — 135 сценариев, NOT_STARTED.
