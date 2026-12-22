@@ -1,6 +1,6 @@
 # AL-AR04-272-75 — Source Provenance Revalidation and Change Assessment
 
-**Status:** implementation and focused test source added; 40 authored assertions NOT_RUN; EXP-199 has 145 scenarios, NOT_STARTED.
+**Status:** implementation and focused test source added; 44 authored assertions NOT_RUN; EXP-199 has 145 scenarios, NOT_STARTED.
 
 ## 1. Purpose
 
@@ -178,4 +178,4 @@ AL-272-75 does not invalidate dependent knowledge automatically. It does not rew
 
 ## 10. Implementation and verification state
 
-Implementation: `AGI_php/src/Analysis/ProvenanceRevalidationService.php`; adapter metadata extension: `AGI_php/src/Ownership/MemoryCoreOwnerObjectAdapter.php`; focused test source: `AGI_php/tests/al272_75_source_provenance_revalidation.php` (40 assertions, NOT_RUN). EXP-199 has 145 unique scenarios, all NOT_STARTED. PHP lint/tests remain NOT_RUN until the repository source and SQLite PDO driver are available in the execution environment. CI is NOT_INVOKED.
+Implementation: `AGI_php/src/Analysis/ProvenanceRevalidationService.php`; adapter metadata extension: `AGI_php/src/Ownership/MemoryCoreOwnerObjectAdapter.php`; focused test source: `AGI_php/tests/al272_75_source_provenance_revalidation.php` (44 assertions, NOT_RUN). EXP-199 has 145 unique scenarios, all NOT_STARTED. PHP lint/tests remain NOT_RUN until the repository source and SQLite PDO driver are available in the execution environment. CI is NOT_INVOKED.
