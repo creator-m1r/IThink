@@ -28,6 +28,7 @@ final class HumanApprovalRecord
     public const SCHEMA_ID = 'ithink.human-approval-record';
     public const SCHEMA_VERSION = '1.0.0';
     public const MAX_APPROVAL_TTL_SECONDS = 900;
+    public const MAX_CERTIFICATE_TTL_SECONDS = 7776000;
     public const REQUIRED_ROLE = 'REPLAY_APPROVER';
     public const REQUIRED_PERMISSION = 'ithink.replay.approve';
     public const APPROVED_ACTION = 'INDEPENDENT_REPLAY_ONCE';
@@ -368,6 +369,16 @@ final class HumanApprovalRecord
         if (!is_string($publicKey) || strlen($publicKey) !== SODIUM_CRYPTO_SIGN_PUBLICKEYBYTES) {
             return ['status' => 'INVALID', 'reason' => 'CERTIFICATE_PUBLIC_KEY_INVALID'];
         }
+        try {
+            $certificateFrom = new DateTimeImmutable($claims['valid_from']);
+            $certificateUntil = new DateTimeImmutable($claims['valid_until']);
+        } catch (Throwable) {
+            return ['status' => 'INVALID', 'reason' => 'CERTIFICATE_VALIDITY_PARSE_FAILED'];
+        }
+        $certificateTtl = $certificateUntil->getTimestamp() - $certificateFrom->getTimestamp();
+        if ($certificateTtl < 1 || $certificateTtl > self::MAX_CERTIFICATE_TTL_SECONDS) {
+            return ['status' => 'INVALID', 'reason' => 'CERTIFICATE_VALIDITY_RANGE_INVALID'];
+        }
         foreach (['roles', 'permissions', 'allowed_experiment_ids', 'allowed_workflow_ids', 'allowed_target_environment_ids'] as $field) {
             if (!is_array($claims[$field] ?? null) || !array_is_list($claims[$field])) {
                 return ['status' => 'INVALID', 'reason' => 'CERTIFICATE_SCOPE_INVALID:' . $field];
@@ -417,7 +428,7 @@ final class HumanApprovalRecord
             || preg_match('/^[A-Za-z0-9][A-Za-z0-9._:-]{7,199}$/', $decision['decision_id']) !== 1
             || !is_string($decision['nonce'] ?? null)
             || preg_match('/^[a-fA-F0-9]{32,128}$/', $decision['nonce']) !== 1
-            || !is_string($decision['reason'] ?? null) || trim($decision['reason']) === '') {
+            || !is_string($decision['reason'] ?? null) || trim($decision['reason']) === '' || strlen($decision['reason']) > 2000) {
             return ['status' => 'INVALID', 'reason' => 'DECISION_FIELDS_INVALID'];
         }
         foreach ([
