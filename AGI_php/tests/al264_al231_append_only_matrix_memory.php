@@ -227,6 +227,46 @@ $reviewCasesAgain = $reviewBridge->registerPairwiseReviewCases(
 );
 al264Check($reviewCasesAgain[0]['persistence_status'] === 'ALREADY_RECORDED_IDENTICALLY', 'pairwise review case registration is idempotent');
 
+$thirdHypothesis = [
+    'hypothesis_id' => 'CLAIM-C',
+    'statement' => 'The apparent change is caused by random sampling variation.',
+    'formalization' => [],
+    'scope' => ['population' => 'P-1', 'setting' => 'S-1'],
+    'assumptions' => [],
+    'predictions' => ['PRED-C'],
+    'falsifiers' => ['FALS-C'],
+];
+$memory->registerHypothesis($thirdHypothesis, 'researcher-1', 'third alternative snapshot');
+$threeInput = $adapterInput;
+$threeInput['hypotheses'][] = [
+    'id' => 'CLAIM-C',
+    'version' => '1',
+    'statement' => $thirdHypothesis['statement'],
+    'scope' => $thirdHypothesis['scope'],
+    'predictions' => $thirdHypothesis['predictions'],
+    'falsifiers' => $thirdHypothesis['falsifiers'],
+];
+$threeInput['relations'][] = [
+    'id' => 'REL-3', 'hypothesis_id' => 'CLAIM-C', 'evidence_ref' => 'EVID-1@7',
+    'relation' => 'NEUTRAL', 'diagnosticity' => 'LOW',
+    'rationale' => 'This observation does not distinguish the sampling-variation alternative.',
+    'coder_id' => 'REVIEWER-1',
+];
+$threeAssessment = $adapter->assess($claim, [
+    'al231_input' => $threeInput,
+    'evidence_bundle' => $canonicalBundle,
+]);
+$threeReport = $threeAssessment['matrix_report'];
+$bridge->persistSnapshot('MATRIX-8', $threeReport, $canonicalBundle, 'researcher-1');
+$threePairCases = $reviewBridge->registerPairwiseReviewCases(
+    'MATRIX-8',
+    $threeReport,
+    '2026-12-22T12:05:00Z'
+);
+al264Check(count($threePairCases) === 3, 'three hypotheses generate all three unordered review pairs');
+al264Check(count(array_unique(array_column($threePairCases, 'comparison_id'))) === 3, 'each unordered pair receives a unique stable case identity');
+al264Check($threePairCases[0]['parent_matrix_id'] === 'MATRIX-8', 'pairwise cases retain the exact parent matrix identity');
+
 $comparisonId = $reviewCases[0]['comparison_id'];
 $decisionOne = $reviewBridge->submitDecision(
     'EVALUATION-0001', $comparisonId, 'REVIEWER-1', 'SUPPORTS',
@@ -268,4 +308,4 @@ $history = $memory->getHypothesisHistory('CLAIM-A');
 al264Check(count($history) === 1, 'matrix persistence does not create or revise hypotheses');
 al264Check($bridge->readVerifiedSnapshot('MATRIX-UNKNOWN', 'missing') === null, 'unknown snapshot read returns null');
 
-echo "AL-264 AL-231 append-only matrix memory harness: 24 assertions authored; NOT RUN.\n";
+echo "AL-264 AL-231 append-only matrix memory harness: 27 assertions authored; NOT RUN.\n";
