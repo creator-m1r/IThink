@@ -203,6 +203,8 @@ final class CrossOwnerDossierPersistenceService
                 ? 'DID_PROVENANCE_COMMITTED_READBACK_UNVERIFIED'
                 : 'DID_PROVENANCE_PERSISTED',
             'service_id' => self::SERVICE_ID,
+            'repository_status' => $status,
+            'persistence' => $status === 'COMMITTED_READBACK_UNVERIFIED' ? 'COMMITTED_READBACK_UNVERIFIED' : 'COMMITTED_AND_READBACK_VERIFIED',
             'dossier_ref' => [
                 'owner_id' => 'memory_core',
                 'object_type' => 'derived_insight_dossier',
