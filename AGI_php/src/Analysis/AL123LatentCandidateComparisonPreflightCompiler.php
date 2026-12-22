@@ -387,6 +387,7 @@ final class AL123LatentCandidateComparisonPreflightCompiler
                 throw new InvalidArgumentException('AL272_CANDIDATE_FALSIFIABLE_IMPLICATIONS_REQUIRED');
             }
             $normalizedImplications = [];
+            $implicationIds = [];
             foreach ($implications as $implication) {
                 if (!is_array($implication) || !is_string($implication['implication_id'] ?? null)
                     || !is_string($implication['target_variable_id'] ?? null)
@@ -400,6 +401,10 @@ final class AL123LatentCandidateComparisonPreflightCompiler
                 if (!in_array($implication['target_variable_id'], $targetIds, true)) {
                     throw new InvalidArgumentException('AL272_CANDIDATE_IMPLICATION_TARGET_MISMATCH');
                 }
+                if (isset($implicationIds[$implication['implication_id']])) {
+                    throw new InvalidArgumentException('AL272_DUPLICATE_CANDIDATE_IMPLICATION_ID');
+                }
+                $implicationIds[$implication['implication_id']] = true;
                 $normalizedImplications[] = [
                     'implication_id' => $implication['implication_id'],
                     'target_variable_id' => $implication['target_variable_id'],
@@ -409,7 +414,16 @@ final class AL123LatentCandidateComparisonPreflightCompiler
                 ];
             }
             usort($normalizedImplications, static fn (array $a, array $b): int => strcmp($a['implication_id'], $b['implication_id']));
-            $normalizedAssumptions = $assumptions;
+            $normalizedAssumptions = [];
+            $assumptionIds = [];
+            foreach ($assumptions as $assumption) {
+                if (isset($assumptionIds[$assumption['assumption_id']])) {
+                    throw new InvalidArgumentException('AL272_DUPLICATE_CANDIDATE_ASSUMPTION_ID');
+                }
+                $assumptionIds[$assumption['assumption_id']] = true;
+                $assumption['evidence_refs'] = $this->validateRefList($assumption['evidence_refs'] ?? null, 'AL272_CANDIDATE_ASSUMPTION_EVIDENCE_REQUIRED');
+                $normalizedAssumptions[] = $assumption;
+            }
             usort($normalizedAssumptions, static fn (array $a, array $b): int => strcmp($a['assumption_id'], $b['assumption_id']));
             $normalizedPaths = $paths;
             usort($normalizedPaths, static fn (array $a, array $b): int => strcmp($a['target_variable_id'] . '|' . $a['path_basis_ref'], $b['target_variable_id'] . '|' . $b['path_basis_ref']));
@@ -489,14 +503,14 @@ final class AL123LatentCandidateComparisonPreflightCompiler
             if (!is_array($ids) || !array_is_list($ids) || $ids === []) {
                 throw new InvalidArgumentException('AL272_MODEL_CANDIDATE_IDS_REQUIRED');
             }
-            if (count(array_unique($ids, SORT_STRING)) !== count($ids)) {
-                throw new InvalidArgumentException('AL272_DUPLICATE_MODEL_CANDIDATE_ID');
-            }
             foreach ($ids as $id) {
                 if (!is_string($id) || !isset($candidateById[$id])) {
                     throw new InvalidArgumentException('AL272_MODEL_REFERENCES_UNKNOWN_CANDIDATE');
                 }
                 $coveredCandidates[$id] = true;
+            }
+            if (count(array_unique($ids, SORT_STRING)) !== count($ids)) {
+                throw new InvalidArgumentException('AL272_DUPLICATE_MODEL_CANDIDATE_ID');
             }
             $model['candidate_ids'] = array_values($ids);
             sort($model['candidate_ids'], SORT_STRING);
