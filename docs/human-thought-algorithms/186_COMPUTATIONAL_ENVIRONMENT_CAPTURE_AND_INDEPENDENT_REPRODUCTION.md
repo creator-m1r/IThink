@@ -171,7 +171,7 @@ PHP validator принимает sealed JSON-объект со следующи�
 | `nondeterminism` | список источников недетерминизма, seed policy, метода сравнения и обоснования; каждый такой путь обязан иметь явное правило в `allowed_differences` |
 | `execution_constraints` | положительный timeout/max attempts, network policy, side-effect policy и resource constraints |
 | `stop_conditions` | непустой список условий немедленной остановки |
-| `comparator_profiles` | непустой список зарегистрированных comparator с version и SHA-256 |
+| `comparator_profiles` | непустой список comparator profiles с ID, version, поддерживаемым algorithm, immutable configuration и SHA-256 канонического JSON profile без digest field |
 | `event_refs` | непустые ссылки на AL-182 event ID и event hash |
 | `supersedes` | `null` для revision 1; для последующих ревизий — plan ID, предыдущая revision и её digest |
 
@@ -391,10 +391,10 @@ Comparator не читает файлы, не проверяет artifact bytes 
 - `AGI_php/tests/al186_environment_manifest.php` — harness с 18 assertions.
 - `AGI_php/tests/al186_workflow_definition.php` — harness с 17 assertions.
 - `AGI_php/tests/al186_execution_record.php` — harness с 34 assertions.
-- `AGI_php/tests/al186_replay_plan.php` — harness с 42 assertions.
+- `AGI_php/tests/al186_replay_plan.php` — harness с 44 assertions.
 - `AGI_php/tests/al186_environment_independence.php` — harness с 28 assertions.
 - `AGI_php/tests/al186_reproduction_comparator.php` — harness с 28 assertions.
-- Все шесть harness зарегистрированы в локальном `AGI_php/tests/run.php`; 167 assertions написаны, но не запускались.
+- Все шесть harness зарегистрированы в локальном `AGI_php/tests/run.php`; 169 assertions написаны, но не запускались.
 
 EnvironmentIndependenceAssessor намеренно не доказывает независимость физического узла: различие machine identifiers остаётся неаутентифицированным наблюдением. Совпадение runtime, зависимостей, библиотек, контейнера или внешних сервисов фиксируется как возможная общая причина. Неизвестное не трактуется как независимость.
 
