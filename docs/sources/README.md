@@ -24,6 +24,7 @@
 | [09_FALSIFIABILITY_EXPERIMENT_PROTOCOL_AUDIT_AND_SEQUENTIAL_TESTING.md](09_FALSIFIABILITY_EXPERIMENT_PROTOCOL_AUDIT_AND_SEQUENTIAL_TESTING.md) | Фальсифицируемость, аудит экспериментальных протоколов, preregistration и последовательные тесты; AL-181 |
 | [10_EXPERIMENTAL_DATA_PROVENANCE_EVENT_SOURCING_AND_INTEGRITY.md](10_EXPERIMENTAL_DATA_PROVENANCE_EVENT_SOURCING_AND_INTEGRITY.md) | Происхождение экспериментальных данных, FAIR, raw data, event history и криптографическая целостность; AL-182 |
 | [11_PROVENANCE_CONSTRAINTS_EVENT_ORDERING_AND_WORKFLOW_STATE_MACHINES.md](11_PROVENANCE_CONSTRAINTS_EVENT_ORDERING_AND_WORKFLOW_STATE_MACHINES.md) | Ограничения W3C PROV, порядок событий, event sourcing/replay и проверка workflow; AL-183 |
+| [12_ARTIFACT_FIXITY_RESEARCH_OBJECT_PACKAGING_AND_PROVENANCE.md](12_ARTIFACT_FIXITY_RESEARCH_OBJECT_PACKAGING_AND_PROVENANCE.md) | Контрольные суммы, сохранение raw data, RO-Crate/BagIt и происхождение артефактов; AL-184 |
 | `03_SOURCE_CARDS/` | (будет создаваться) индивидуальные карточки источников и их связи с алгоритмами. Каталог ещё не создан, поэтому ссылка на него не оформляется как переход |
 
 ## Преобразование исторического опыта
