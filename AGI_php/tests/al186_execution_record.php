@@ -260,4 +260,4 @@ al186ExecutionCheck(
     'empty execution record identity is rejected'
 );
 
-echo "AL-186 execution record harness: 27 assertions authored.\n";
+echo "AL-186 execution record harness: 29 assertions authored.\n";
