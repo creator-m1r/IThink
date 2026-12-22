@@ -147,7 +147,9 @@ final class PolytopeVertexEnumerationCompletenessCertificate
     private function addInt(int $a,int $b):int
     {
         if(($b>0&&$a>PHP_INT_MAX-$b)||($b<0&&$a<PHP_INT_MIN-$b))throw new \OverflowException('Integer addition overflow');
-        return $a+$b;
+        $result=$a+$b;
+        if($result===PHP_INT_MIN)throw new \\OverflowException('Integer minimum value is outside the supported exact range');
+        return $result;
     }
     private function add(array $a,array $b):array
     {
