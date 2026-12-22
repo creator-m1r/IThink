@@ -101,9 +101,24 @@ final class AL123PairwisePredictionMapper
             }
         }
 
+        $allComparisons = [];
+        foreach ($pairs as $pair) {
+            foreach ($pair['prediction_comparisons'] as $comparison) {
+                $allComparisons[] = $comparison;
+            }
+        }
+        $hasUnresolved = $allComparisons === [];
+        foreach ($allComparisons as $comparison) {
+            if (($comparison['comparability'] ?? null) !== 'COMPARABLE') {
+                $hasUnresolved = true;
+                break;
+            }
+        }
         $status = $missingHypotheses !== [] || $missingContext !== []
             ? 'INCOMPLETE_OPERATIONALIZATION'
-            : 'MAPPED_WITH_UNRESOLVED_COMPARABILITY';
+            : ($hasUnresolved
+                ? 'MAPPED_WITH_UNRESOLVED_COMPARABILITY'
+                : 'MAPPED_COMPARABLE_PREDICTIONS_NOT_SCIENTIFIC_VERDICT');
 
         $result = [
             'format' => self::OUTPUT_FORMAT,
@@ -121,6 +136,12 @@ final class AL123PairwisePredictionMapper
             'missing_measurement_context' => $missingContext,
             'measurement_context' => $measurementContext,
             'hypothesis_pairs' => $pairs,
+            'comparison_summary' => [
+                'comparison_count' => count($allComparisons),
+                'comparable_count' => count(array_filter($allComparisons, static fn (array $item): bool => ($item['comparability'] ?? null) === 'COMPARABLE')),
+                'incomparable_count' => count(array_filter($allComparisons, static fn (array $item): bool => ($item['comparability'] ?? null) === 'INCOMPARABLE')),
+                'insufficient_count' => count(array_filter($allComparisons, static fn (array $item): bool => ($item['comparability'] ?? null) === 'INSUFFICIENT')),
+            ],
             'epistemic_boundaries' => [
                 'natural_language_prediction_extraction' => 'NOT_PERFORMED',
                 'untyped_prediction_inference' => 'NOT_PERFORMED',
