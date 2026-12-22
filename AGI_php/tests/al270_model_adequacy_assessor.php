@@ -115,6 +115,17 @@ al270Check($result['epistemic_boundaries']['active_model_mutation'] === false, '
 al270Check($result['epistemic_boundaries']['knowledge_promotion'] === false, 'no knowledge promotion');
 $again = $assessor->assess($utility, [$observation], $predictions, $contract);
 al270Check($again['assessment_sha256'] === $result['assessment_sha256'], 'deterministic digest');
+$reordered = $assessor->assess($utility, [$observation], array_reverse($predictions), $contract);
+al270Check($reordered['assessment_sha256'] === $result['assessment_sha256'], 'input order does not change canonical result');
+al270Check($result['input_manifest']['observation_count'] === 1, 'observation manifest count');
+al270Check($result['input_manifest']['model_prediction_count'] === 2, 'prediction manifest count');
+al270Check(strlen($result['input_manifest']['observation_set_sha256']) === 64, 'observation manifest digest');
+al270Check(strlen($result['input_manifest']['model_prediction_set_sha256']) === 64, 'prediction manifest digest');
+$touchingObservation = $observation;
+$touchingObservation['observed_interval'] = ['lower' => 12.0, 'upper' => 13.0];
+al270Check($assessor->assess($utility, [$touchingObservation], [$predictions[0]], $contract)['observation_results'][0]['status'] === 'AT_LEAST_ONE_MODEL_COMPATIBLE', 'touching interval boundaries are compatible');
+$emptyObservationSet = $assessor->assess($utility, [], $predictions, $contract);
+al270Check($emptyObservationSet['candidate_results'][0]['status'] === 'NOT_ASSESSED_NO_OBSERVATIONS', 'empty observation set remains unassessed');
 
 $unexplainedObservation = $observation;
 $unexplainedObservation['observation_id'] = 'OBS-2';
@@ -199,4 +210,4 @@ $missingBasis = $contract;
 unset($missingBasis['assessment_basis_refs']);
 al270Rejects(static fn () => $assessor->assess($utility, [$observation], $predictions, $missingBasis), 'assessment basis required', 'AL270_ASSESSMENT_BASIS_REFS_REQUIRED');
 
-echo "AL-270 model adequacy assessor harness: 44 assertions authored; NOT RUN.\n";
+echo "AL-270 model adequacy assessor harness: 54 assertions authored; NOT RUN.\n";
