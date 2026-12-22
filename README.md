@@ -574,3 +574,9 @@ AL-186: спецификация L1 и начальный PHP-срез (Environm
 
 - [AL-AR04-272-53 — Object Permanence, Object Tracking, Identity Continuity and Occlusion Reasoning](docs/architecture/00AR-04_AL-AR04-272-53_OBJECT_PERMANENCE_TRACKING_IDENTITY_CONTINUITY_AND_OCCLUSION_REASONING.md) — гипотезы идентичности экземпляров, временные траектории, окклюзия, вложенные контейнеры, скрытые состояния, повторная идентификация, мультикамерное наблюдение и события преобразования объектов.
 - [EXP-177 — проверка постоянства объектов и рассуждения об окклюзии](docs/experiments/177_AL272_53_OBJECT_PERMANENCE_AND_OCCLUSION_REASONING_VALIDATION_PLAN.md) — 350 сценариев, NOT_STARTED.
+
+
+## Сегментация событий и непрерывное моделирование ситуаций
+
+- [AL-AR04-272-54 — Event Segmentation, Temporal Structure, Event Understanding and Continuous Situation Modeling](docs/architecture/00AR-04_AL-AR04-272-54_EVENT_SEGMENTATION_TEMPORAL_STRUCTURE_EVENT_UNDERSTANDING_AND_CONTINUOUS_SITUATION_MODELING.md) — обнаружение границ событий, экземпляры и жизненные циклы событий, временные интервалы и частичный порядок, вложенные и параллельные процессы, модели текущей ситуации и проверка завершения.
+- [EXP-178 — проверка сегментации событий и моделей ситуаций](docs/experiments/178_AL272_54_EVENT_SEGMENTATION_AND_SITUATION_MODEL_VALIDATION_PLAN.md) — 360 сценариев, NOT_STARTED.
