@@ -296,6 +296,22 @@ al186EvidenceCheck(
     in_array('PLAN_REQUIRED_INPUT_NOT_USED_BY_BOTH_RUNS', array_column($missingReplayInputReport['issues'], 'code'), true),
     'a required input omitted from replay record is rejected'
 );
+$unplannedBytes = "unregistered extra input\n";
+$unplannedInput = $bundle;
+$unplannedInput['replay_record']['inputs'][] = [
+    'artifact_id' => 'ART-UNPLANNED-001',
+    'sha256' => $hash($unplannedBytes),
+    'byte_length' => strlen($unplannedBytes),
+    'role' => 'AUXILIARY_INPUT',
+];
+$unplannedInput['replay_record'] = ExecutionRecordValidator::seal(array_diff_key($unplannedInput['replay_record'], ['record_sha256' => true]));
+$unplannedInput['artifact_bytes']['ART-UNPLANNED-001'] = $unplannedBytes;
+$unplannedInputReport = $verifier->verify($unplannedInput);
+al186EvidenceCheck(
+    in_array('UNPLANNED_INPUT_ARTIFACT', array_column($unplannedInputReport['issues'], 'code'), true),
+    'additional replay input not preregistered in the plan is rejected'
+);
+
 
 al186EvidenceCheck($report['checks']['replay_plan_valid'] === true, 'sealed replay plan validates');
 al186EvidenceCheck($report['checks']['record_links_valid'] === true, 'run, experiment, workflow and environment references agree');
@@ -363,4 +379,4 @@ $missingBundle = $verifier->verify(['original_record' => $originalRecord]);
 al186EvidenceCheck($missingBundle['status'] === 'REPRODUCIBILITY_EVIDENCE_INCOMPLETE', 'missing evidence components produce an explicit incomplete report');
 al186EvidenceCheck($missingBundle['claims']['reproduction_established'] === false, 'incomplete bundle cannot establish reproduction');
 
-echo "AL-186 reproducibility evidence harness: 32 assertions authored.\n";
+echo "AL-186 reproducibility evidence harness: 33 assertions authored.\n";
