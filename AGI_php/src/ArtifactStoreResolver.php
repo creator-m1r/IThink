@@ -47,8 +47,8 @@ final class ArtifactStoreResolver
         foreach ($segments as $segment) {
             $value = rawurldecode($segment);
             if ($value === '' || $value === '.' || $value === '..'
-                || str_contains($value, '/') || str_contains($value, '\\\\')
-                || str_contains($value, "\\0")) {
+                || str_contains($value, '/') || str_contains($value, '\\')
+                || str_contains($value, "\0")) {
                 return ['status' => 'LOCATOR_PATH_INVALID', 'path' => null];
             }
             $decoded[] = $value;
