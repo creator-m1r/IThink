@@ -149,6 +149,103 @@ final class AL231MatrixTemporalReviewBridge
         );
     }
 
+    /**
+     * Read and verify that a persisted pairwise case is an exact projection of
+     * the named immutable AL-231 parent matrix.
+     *
+     * @return array<string,mixed>
+     */
+    public function readVerifiedPairwiseCase(string $comparisonId): array
+    {
+        $comparisonId = $this->required($comparisonId, 'comparisonId');
+        $stored = $this->repository->findComparison($comparisonId);
+        if ($stored === null) {
+            throw new InvalidArgumentException('AL264_PAIRWISE_REVIEW_CASE_NOT_FOUND');
+        }
+        $record = $stored['comparison'] ?? null;
+        if (!is_array($record)
+            || ($record['format'] ?? null) !== self::COMPARISON_FORMAT
+            || ($record['comparison_id'] ?? null) !== $comparisonId
+            || ($record['parent_analysis_contract'] ?? null) !== 'AL-AR04-231'
+            || ($record['review_scope'] ?? null) !== 'PAIRWISE_ONLY_NOT_GLOBAL_MATRIX_VERDICT'
+            || !is_string($record['parent_matrix_id'] ?? null)
+            || !is_string($record['parent_matrix_version'] ?? null)
+            || !is_string($record['left_hypothesis_id'] ?? null)
+            || !is_string($record['right_hypothesis_id'] ?? null)) {
+            throw new InvalidArgumentException('AL264_PAIRWISE_REVIEW_CASE_ENVELOPE_INVALID');
+        }
+        $matrixId = $record['parent_matrix_id'];
+        $matrixVersion = $record['parent_matrix_version'];
+        $parent = $this->matrixMemory->readVerifiedSnapshot($matrixId, $matrixVersion);
+        if ($parent === null) {
+            throw new InvalidArgumentException('AL264_PAIRWISE_PARENT_MATRIX_NOT_FOUND');
+        }
+        $report = $parent['report'] ?? null;
+        if (!is_array($report) || !is_array($report['hypotheses'] ?? null) || !is_array($report['evidence'] ?? null)) {
+            throw new InvalidArgumentException('AL264_PAIRWISE_PARENT_MATRIX_CONTENT_INVALID');
+        }
+        $hypothesisIndex = [];
+        foreach ($report['hypotheses'] as $hypothesis) {
+            if (is_array($hypothesis) && is_string($hypothesis['id'] ?? null)) {
+                $hypothesisIndex[$hypothesis['id']] = $hypothesis;
+            }
+        }
+        $leftId = $record['left_hypothesis_id'];
+        $rightId = $record['right_hypothesis_id'];
+        if ($leftId === $rightId || !isset($hypothesisIndex[$leftId], $hypothesisIndex[$rightId])) {
+            throw new InvalidArgumentException('AL264_PAIRWISE_HYPOTHESIS_NOT_IN_PARENT_MATRIX');
+        }
+        $expectedId = 'AL231-PAIR-' . hash('sha256', $matrixId . '|' . $matrixVersion . '|' . $leftId . '|' . $rightId);
+        if (!hash_equals($expectedId, $comparisonId)) {
+            throw new InvalidArgumentException('AL264_PAIRWISE_CASE_ID_PARENT_BINDING_MISMATCH');
+        }
+        $left = $this->reviewSnapshot($matrixId, $matrixVersion, $hypothesisIndex[$leftId]);
+        $right = $this->reviewSnapshot($matrixId, $matrixVersion, $hypothesisIndex[$rightId]);
+        if (!hash_equals((string) ($record['left_hypothesis_snapshot_sha256'] ?? ''), hash('sha256', $this->canonicalJson($left)))
+            || !hash_equals((string) ($record['right_hypothesis_snapshot_sha256'] ?? ''), hash('sha256', $this->canonicalJson($right)))) {
+            throw new InvalidArgumentException('AL264_PAIRWISE_SNAPSHOT_PARENT_BINDING_MISMATCH');
+        }
+        $storedSnapshots = $stored['snapshots'] ?? null;
+        if (!is_array($storedSnapshots) || count($storedSnapshots) !== 2) {
+            throw new InvalidArgumentException('AL264_PAIRWISE_SNAPSHOT_SET_INVALID');
+        }
+        $snapshotBySide = [];
+        foreach ($storedSnapshots as $item) {
+            if (!is_array($item) || !is_string($item['side'] ?? null) || isset($snapshotBySide[$item['side']])) {
+                throw new InvalidArgumentException('AL264_PAIRWISE_SNAPSHOT_SIDE_INVALID');
+            }
+            $snapshotBySide[$item['side']] = $item;
+        }
+        foreach (['LEFT' => [$leftId, $left], 'RIGHT' => [$rightId, $right]] as $side => [$expectedHypothesisId, $expectedSnapshot]) {
+            $item = $snapshotBySide[$side] ?? null;
+            if (!is_array($item)
+                || ($item['hypothesis_id'] ?? null) !== $expectedHypothesisId
+                || HypothesisMemoryRepository::encode($item['hypothesis'] ?? []) !== HypothesisMemoryRepository::encode($expectedSnapshot)
+                || !hash_equals(hash('sha256', $this->canonicalJson($expectedSnapshot)), (string) ($item['snapshot_sha256'] ?? ''))) {
+                throw new InvalidArgumentException('AL264_PAIRWISE_SNAPSHOT_DOES_NOT_MATCH_PARENT_MATRIX');
+            }
+        }
+        $actualEvidenceRefs = array_values(array_unique(array_column($report['evidence'], 'id')));
+        sort($actualEvidenceRefs, SORT_STRING);
+        $declaredEvidenceRefs = $record['matrix_evidence_refs'] ?? null;
+        if (!is_array($declaredEvidenceRefs) || !array_is_list($declaredEvidenceRefs)) {
+            throw new InvalidArgumentException('AL264_PAIRWISE_EVIDENCE_SCOPE_INVALID');
+        }
+        sort($declaredEvidenceRefs, SORT_STRING);
+        if ($actualEvidenceRefs !== $declaredEvidenceRefs) {
+            throw new InvalidArgumentException('AL264_PAIRWISE_EVIDENCE_SCOPE_MISMATCH');
+        }
+        return [
+            'comparison_id' => $comparisonId,
+            'comparison_sha256' => $stored['comparison_sha256'],
+            'parent_matrix_id' => $matrixId,
+            'parent_matrix_version' => $matrixVersion,
+            'left_hypothesis_id' => $leftId,
+            'right_hypothesis_id' => $rightId,
+            'evidence_refs' => $actualEvidenceRefs,
+        ];
+    }
+
     /** @return list<array<string,mixed>> */
     public function readDecisionHistory(string $comparisonId): array
     {
