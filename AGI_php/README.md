@@ -762,9 +762,9 @@ Focused harnesses:
 - `tests/al186_environment_independence.php` — 33 assertions.
 - `tests/al186_reproduction_comparator.php` — 29 assertions.
 - `tests/al186_reproducibility_evidence.php` — 36 assertions.
-- `tests/al186_reproducibility_report.php` — 44 assertions.
+- `tests/al186_reproducibility_report.php` — 45 assertions.
 - `tests/al186_acceptance_criteria.php` — 38 assertions.
-- All nine are registered in `tests/run.php`; 300 assertions are authored but have not been executed.
+- All nine are registered in `tests/run.php`; 301 assertions are authored but have not been executed.
 
 ReplayPlanValidator verifies plan structure and its self-digest, but a self-digest does not prove that the plan existed before execution or authenticate its author. Temporal preregistration must be verified against trusted AL-182 event history and later execution records.
 ReplayPlan schema 1.1.0 requires each acceptance criterion to pin distinct original/replay output artifact IDs and JSON Pointers. AcceptanceCriteriaEvaluator extracts measurements from the supplied bytes, rechecks artifact digest/length, enforces literal unit equality and a digest-pinned numeric comparator/uncertainty model. It supports LTE, GTE, ABS_DIFF_LTE, REL_DIFF_LTE, EQ, NEQ and IN_SET with explicit uncertainty decision states. Any unresolved criterion prevents ALL_PASSED; a complete set containing failures is reported as ACCEPTANCE_CRITERIA_FAILED. EnvironmentIndependenceAssessor also evaluates the ReplayPlan's declared environment requirements; an explicit UNKNOWN allowance is visible and never proves physical independence. No automatic unit conversion or scientific-validity claim is made. AL-182 hash-chain validity does not authenticate the exporter or trusted time source.
