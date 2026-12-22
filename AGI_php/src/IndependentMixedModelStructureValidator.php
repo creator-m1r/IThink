@@ -138,13 +138,14 @@ final class IndependentMixedModelStructureValidator
                 if(isset($declaredById[$id]))$this->add($findings,'ERROR','SOURCE_FACTOR_ROLE_DUPLICATE','source_declarations.factor_roles.'.$i);
                 $declaredById[$id]=$role['role']??null;
                 if(!isset($factorIds[$id]))$this->add($findings,'ERROR','SOURCE_ROLE_REFERENCES_UNKNOWN_FACTOR','source_declarations.factor_roles.'.$i);
+                foreach(['inference_scope','rationale','decision_source'] as $requiredField)if(!is_string($role[$requiredField]??null)||trim($role[$requiredField])==='')$this->add($findings,'WARNING','SOURCE_ROLE_PROVENANCE_FIELD_MISSING','source_declarations.factor_roles.'.$i.'.'.$requiredField);
             }
             foreach(array_keys($factorIds) as $id)if(!isset($declaredById[$id]))$this->add($findings,'ERROR','SOURCE_FACTOR_ROLE_MISSING','source_declarations.factor_roles.'.$id);
             foreach(['FIXED'=>'fixed_factor_ids','RANDOM'=>'random_factor_ids','UNRESOLVED'=>'unresolved_factor_ids'] as $role=>$field) {
-                $actual=$model[$field]??[];
+                $actual=$model[$field]??null;
                 $expected=array_keys(array_filter($declaredById,fn($v)=>$v===$role));
-                sort($actual); sort($expected);
-                if($actual!==$expected)$this->add($findings,'ERROR','MODEL_FACTOR_ROLE_DECLARATION_MISMATCH','model_specification.'.$field);
+                if(!is_array($actual)||!array_is_list($actual))$this->add($findings,'ERROR','MODEL_FACTOR_ROLE_LIST_INVALID','model_specification.'.$field);
+                else { sort($actual); sort($expected); if($actual!==$expected)$this->add($findings,'ERROR','MODEL_FACTOR_ROLE_DECLARATION_MISMATCH','model_specification.'.$field); }
             }
         }
 
@@ -158,7 +159,7 @@ final class IndependentMixedModelStructureValidator
                 if(!is_array($term)||!isset($levelById[$term['unit_level_id']??'']))$this->add($findings,'ERROR','SOURCE_RANDOM_TERM_UNKNOWN_LEVEL','source_declarations.random_terms.'.$i);
                 elseif(!in_array($term['structure']??null,['NESTED','CROSSED'],true))$this->add($findings,'ERROR','SOURCE_RANDOM_TERM_STRUCTURE_INVALID','source_declarations.random_terms.'.$i);
             }
-            if(is_array($modelTerms)&&count($modelTerms)!==count($randomTerms))$this->add($findings,'ERROR','RANDOM_TERM_COUNT_MISMATCH','model_specification.explicit_random_unit_effects');
+            if(is_array($modelTerms)&&$this->canonicalJson($modelTerms)!==$this->canonicalJson($randomTerms))$this->add($findings,'ERROR','RANDOM_TERM_DECLARATION_MISMATCH','model_specification.explicit_random_unit_effects');
         }
 
         $interactions=$sourceDeclarations['interactions']??null;
@@ -167,7 +168,7 @@ final class IndependentMixedModelStructureValidator
         } else {
             $modelInteractions=$model['declared_interactions']??null;
             if(!is_array($modelInteractions)||!array_is_list($modelInteractions))$this->add($findings,'ERROR','MODEL_INTERACTIONS_INVALID','model_specification.declared_interactions');
-            elseif(count($modelInteractions)!==count($interactions))$this->add($findings,'ERROR','INTERACTION_COUNT_MISMATCH','model_specification.declared_interactions');
+            elseif($this->canonicalJson($modelInteractions)!==$this->canonicalJson($interactions))$this->add($findings,'ERROR','INTERACTION_DECLARATION_MISMATCH','model_specification.declared_interactions');
             foreach($interactions as $i=>$interaction) {
                 if(!is_array($interaction)||!is_array($interaction['factor_ids']??null)){$this->add($findings,'ERROR','SOURCE_INTERACTION_INVALID','source_declarations.interactions.'.$i);continue;}
                 foreach($interaction['factor_ids'] as $factorId)if(!isset($factorIds[$factorId]))$this->add($findings,'ERROR','SOURCE_INTERACTION_UNKNOWN_FACTOR','source_declarations.interactions.'.$i);
