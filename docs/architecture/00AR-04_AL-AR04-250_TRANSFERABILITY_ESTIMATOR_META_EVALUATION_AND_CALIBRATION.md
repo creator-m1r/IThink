@@ -394,12 +394,15 @@ ECE допускается только с раскрытием binning, sample 
 
 ## 12. Следующий технический этап
 
-Интеграционный аудит выполнен в [AL-AR04-251](00AR-04_AL-AR04-251_EXISTING_MEMORY_INTEGRATION_AND_TRANSFER_EVALUATION_TRACEABILITY.md) и [EXP-126](../experiments/126_AL251_MEMORY_INTEGRATION_AUDIT_AND_VALIDATION_PLAN.md). Следующий этап — read-only adapter и deterministic replay harness; затем append-only writer через существующий AL-182. Новые SQL migrations не требуются на этапе проектирования.
+Интеграционный аудит выполнен в [AL-AR04-251](00AR-04_AL-AR04-251_EXISTING_MEMORY_INTEGRATION_AND_TRANSFER_EVALUATION_TRACEABILITY.md) и [EXP-126](../experiments/126_AL251_MEMORY_INTEGRATION_AUDIT_AND_VALIDATION_PLAN.md).
 
-1. Реализовать read-only mapping к существующим AL-018/034/163/165/249 refs.
-2. Воспроизвести synthetic known-outcome evaluation из AL-182 event stream.
-3. Проверить typed AL250 payload, idempotency, stale-head rejection, correction, censoring and non-comparable outcomes.
-4. Сформировать versioned meta-profile через существующие memory_records/versions.
-5. Только после независимого тестирования обсуждать promotion профиля.
+Первый read-only replay component реализован в [AL-AR04-252](00AR-04_AL-AR04-252_DETERMINISTIC_TRANSFER_EVALUATION_REPLAY.md), PHP: `AGI_php/src/TransferEvaluationReplay.php`. Он композиционно использует AL-182 detached history verification и AL-183 lifecycle projection. Focused test добавлен в `AGI_php/tests/al252_transfer_evaluation_replay.php` и подключён к общему runner; тесты ещё не запускались.
+
+Следующая стадия:
+1. Исполнить PHP lint и focused test в локальном контролируемом runtime.
+2. Исправить обнаруженные ошибки и сохранить точные test outputs.
+3. Провести negative/tamper/censoring/replay проверки из [EXP-128](../experiments/128_AL252_DETERMINISTIC_TRANSFER_REPLAY_VALIDATION_PLAN.md).
+4. После подтверждения read-only replay отдельно спроектировать durable report projection в существующие versioned memory records.
+5. Не создавать новые SQL migrations, пока доказано, что существующих структур недостаточно.
 
 **CI/GitHub Actions не запускать без отдельного разрешения владельца.**
