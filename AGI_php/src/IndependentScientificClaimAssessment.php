@@ -90,6 +90,11 @@ final class IndependentScientificClaimAssessment
         ];
         $assessmentContext['evidence_bundle'] = $bundle;
 
+        $knownEvidence = [];
+        foreach ($bundle['evidence_items'] as $item) {
+            $knownEvidence[$item['evidence_id'] . '@' . $item['version']] = $item;
+        }
+
         $assessments = [];
         foreach (self::DIMENSIONS as $dimension) {
             try {
@@ -112,7 +117,7 @@ final class IndependentScientificClaimAssessment
                 ];
                 continue;
             }
-            $assessments[$dimension] = $this->normalizeAssessment($dimension, $assessment);
+            $assessments[$dimension] = $this->normalizeAssessment($dimension, $assessment, $knownEvidence);
         }
 
         $verdict = $this->deriveVerdict($assessments);
@@ -262,7 +267,7 @@ final class IndependentScientificClaimAssessment
         return null;
     }
 
-    private function normalizeAssessment(string $dimension, mixed $assessment): array
+    private function normalizeAssessment(string $dimension, mixed $assessment, array $knownEvidence): array
     {
         if (!is_array($assessment)) {
             return [
@@ -295,7 +300,28 @@ final class IndependentScientificClaimAssessment
                 || trim($assessment['not_applicable_reason']) === '')) {
             $status = 'INDETERMINATE';
         }
-        if ($status === 'PASS' && $assessment['evidence_refs'] === []) {
+        $normalizedRefs = [];
+        foreach ($assessment['evidence_refs'] as $reference) {
+            if (!is_string($reference) || !isset($knownEvidence[$reference])) {
+                $status = 'INDETERMINATE';
+                continue;
+            }
+            $normalizedRefs[$reference] = true;
+            if ($status === 'PASS' && ($knownEvidence[$reference]['evidence_status'] ?? null) !== 'VERIFIED') {
+                $status = 'INDETERMINATE';
+            }
+        }
+        if ($status === 'PASS' && $normalizedRefs === []) {
+            $status = 'INDETERMINATE';
+        }
+        if ($dimension === 'causal_identification'
+            && ($assessment['status'] ?? null) === 'NOT_APPLICABLE'
+            && ($assessment['not_applicable_reason'] ?? null) !== 'CLAIM_TYPE_NOT_CAUSAL') {
+            $status = 'INDETERMINATE';
+        }
+        if (($assessment['status'] ?? null) === 'NOT_APPLICABLE'
+            && !in_array($dimension, ['causal_identification'], true)
+            && !is_string($assessment['not_applicable_reason'] ?? null)) {
             $status = 'INDETERMINATE';
         }
         return [
@@ -304,7 +330,7 @@ final class IndependentScientificClaimAssessment
             'provider_id' => $assessment['provider_id'],
             'provider_version' => $assessment['provider_version'],
             'findings' => array_values($assessment['findings']),
-            'evidence_refs' => array_values($assessment['evidence_refs']),
+            'evidence_refs' => array_keys($normalizedRefs),
             'assumptions' => array_values($assessment['assumptions']),
             'limitations' => array_values($assessment['limitations']),
             'not_applicable_reason' => $assessment['not_applicable_reason'] ?? null,
