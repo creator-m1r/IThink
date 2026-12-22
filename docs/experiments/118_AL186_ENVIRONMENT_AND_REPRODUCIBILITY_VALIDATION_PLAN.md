@@ -1,6 +1,6 @@
 # EXP-118 — план валидации AL-186: вычислительная среда и независимое воспроизведение
 
-**Версия:** 0.7.0  
+**Версия:** 0.8.0  
 **Статус:** NOT_STARTED. Сценарии описаны; запуск не заявляется.  
 **Связанный алгоритм:** AL-186.  
 **Источник:** Research 14.  
@@ -122,6 +122,23 @@
 122. CANONICAL_JSON comparator явно раскрывает ограничение PHP parser: duplicate object keys не детектируются отдельно; при требованиях к точному numeric token preservation используется byte comparator.
 123. Requirement с неизвестным dimension ID отклоняется даже при allow_unknown=true.
 124. Requirement с неизвестным assessment label отклоняется, а не трактуется как несоответствие или UNKNOWN.
+125. Полный bundle с двумя корректными ExecutionRecord, manifests, workflow, plan, artifacts и AL-182 export проходит все структурные и cross-reference проверки.
+126. Любой artifact bytes mismatch по SHA-256 или byte length исключает integrity success.
+127. Каждый required input должен присутствовать в обоих ExecutionRecord с теми же ID, digest и byte length.
+128. Required match SHA256 проверяет обе фактические последовательности bytes против preregistered expected digest.
+129. Required match EXACT_VALUE сравнивает обе стороны с preregistered expected value.
+130. Required match BYTE_LENGTH проверяет обе длины против preregistered expected length.
+131. Missing JSON Pointer в любом run record приводит к явному failure, а не к пропуску критерия.
+132. ExecutionRecord terminal event должен быть последним referenced event, совпадать с al182_head_hash и содержать соответствующий run_id.
+133. Каждый run должен ссылаться на RUN_STARTED и RUN_COMPLETED/RUN_ABORTED для своего run_id.
+134. Plan created_at не может быть позже registration event; registration event должен следовать после original completion.
+135. Registration event должен предшествовать replay start; поздняя регистрация исключает preregistration claim.
+136. Изменённый AL-182 head hash делает detached history invalid.
+137. Несовпадающий per-run AL-182 head hash отклоняется даже при корректном общем event chain.
+138. AL-182 export с корректным chain не получает claim exporter_authenticated.
+139. Acceptance criteria без source-bound evaluator получают NOT_EVALUATED; reproduction_established остаётся false.
+140. Неполный bundle возвращает INCOMPLETE и никогда не повышается до REPRODUCED.
+
 
 
 
@@ -194,4 +211,4 @@ EXP-118 не закрывается только unit harness. Требуетс�
 
 ## 5. Текущее состояние
 
-Все 124 сценария — NOT_STARTED. Начальные PHP-компоненты и шесть focused harness (177 assertions) опубликованы, но не запускались. Результаты локального запуска, независимые исполнения и внешние attestations не заявляются. AL-186 остаётся L1 до фактической реализации и проверки.
+Все 140 сценариев — NOT_STARTED. Начальные PHP-компоненты и семь focused harness (205 assertions) опубликованы, но не запускались. Результаты локального запуска, независимые исполнения и внешние attestations не заявляются. AL-186 остаётся L1 до фактической реализации и проверки.
