@@ -151,3 +151,8 @@ All scenarios remain NOT_STARTED until manually executed.
 ## 9. Maturity and limitations
 
 AL-186.65 is L1 implementation draft. Static source/documentation review only. PHP lint/runtime, MySQL migration/integration, role-authentication integration, concurrent attestation/evaluation tests, append-only privilege tests, mutation/fault injection, manual EXP-118 scenarios, GitHub Actions and CI have not run. The decision ledger is not a recovery executor and does not provide cryptographic non-repudiation.
+
+
+## AL-186.66 concurrency hardening addendum
+
+The `attest()` write path now begins its transaction and locks the decision row with `SELECT ... FOR UPDATE` before inserting an attestation. AL-186.66 locks the same decision row before checking quorum and applying a decision. This serializes a concurrent SUPPORT/REJECT attestation against the recovery application transaction. It does not authenticate actor identity; trusted middleware remains mandatory. This source-level change is included in the AL-186.66 stacked branch and has not been runtime-tested.

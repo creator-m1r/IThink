@@ -104,11 +104,28 @@ final class DagRecoveryDecisionLedger
 
         try{
             if($this->pdo->inTransaction())return $this->failure('TRANSACTION_ALREADY_ACTIVE','OWN_TRANSACTION_REQUIRED');
-            $decision=$this->fetchDecision($decisionId);
-            if($decision===null)return $this->failure('DECISION_NOT_FOUND','DECISION_NOT_FOUND');
-            if(!hash_equals((string)$decision['evidence_fingerprint'],$evidenceFingerprint))
-                return $this->failure('ATTESTATION_EVIDENCE_MISMATCH','EVIDENCE_FINGERPRINT_MISMATCH');
             $this->pdo->beginTransaction();
+            // Serialize attestations against a concurrent guarded application:
+            // the executor locks this same decision row before checking quorum.
+            $decisionStmt=$this->pdo->prepare('SELECT evidence_fingerprint FROM '.self::DECISIONS
+                .' WHERE decision_id=:decision FOR UPDATE');
+            $decisionStmt->execute(['decision'=>$decisionId]);
+            $decision=$decisionStmt->fetch(PDO::FETCH_ASSOC);
+            if(!$decision){
+                $this->pdo->rollBack();
+                return $this->failure('DECISION_NOT_FOUND','DECISION_NOT_FOUND');
+            }
+            if(!hash_equals((string)$decision['evidence_fingerprint'],$evidenceFingerprint)){
+                $this->pdo->rollBack();
+                return $this->failure('ATTESTATION_EVIDENCE_MISMATCH','EVIDENCE_FINGERPRINT_MISMATCH');
+            }
+            $applied=$this->pdo->prepare('SELECT event_id FROM '.self::EVENTS
+                .' WHERE decision_id=:decision AND event_type=:applied LIMIT 1 FOR UPDATE');
+            $applied->execute(['decision'=>$decisionId,'applied'=>'APPLIED']);
+            if($applied->fetch(PDO::FETCH_ASSOC)){
+                $this->pdo->rollBack();
+                return $this->failure('DECISION_ALREADY_APPLIED','ATTESTATIONS_FROZEN_AFTER_APPLICATION');
+            }
             $insert=$this->pdo->prepare('INSERT INTO '.self::ATTESTATIONS
                 .' (decision_id,actor_id,actor_role,attested_evidence_fingerprint,attestation,rationale,credential_reference)'
                 .' VALUES (:decision,:actor,:role,:fingerprint,:attestation,:rationale,:credential)');

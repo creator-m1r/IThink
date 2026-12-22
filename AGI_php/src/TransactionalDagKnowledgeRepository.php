@@ -86,7 +86,7 @@ final class TransactionalDagKnowledgeRepository
 
         try {
             $this->pdo->beginTransaction();
-            $modelCheck=$this->pdo->prepare('SELECT root_node_id FROM ithink_knowledge_dag_models WHERE model_id=:model');
+            $modelCheck=$this->pdo->prepare('SELECT root_node_id FROM ithink_knowledge_dag_models WHERE model_id=:model FOR UPDATE');
             $modelCheck->execute(['model'=>$modelId]);
             if(!$modelCheck->fetch(PDO::FETCH_ASSOC))throw new \\RuntimeException('MODEL_NOT_INITIALIZED');
             $branch=$this->lockBranch($modelId,$branchName);
@@ -226,7 +226,7 @@ final class TransactionalDagKnowledgeRepository
             $this->insertStartedOperation($operationId,$modelId,$branchName,$sourceNodeId,0,$sourceNodeId,$fingerprint);
             $operationStartedByThisCall=true;
             $this->pdo->beginTransaction();
-            $modelCheck=$this->pdo->prepare('SELECT root_node_id FROM ithink_knowledge_dag_models WHERE model_id=:model');
+            $modelCheck=$this->pdo->prepare('SELECT root_node_id FROM ithink_knowledge_dag_models WHERE model_id=:model FOR UPDATE');
             $modelCheck->execute(['model'=>$modelId]);
             if(!$modelCheck->fetch(PDO::FETCH_ASSOC))throw new \\RuntimeException('MODEL_NOT_INITIALIZED');
             $graph=$this->loadGraph($modelId);$nodes=[];foreach($graph['nodes'] as $node)$nodes[$node['node_id']]=$node;

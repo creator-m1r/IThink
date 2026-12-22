@@ -3388,3 +3388,62 @@ EXP-118 не закрывается только unit harness. Требуетс�
 - Изменение свидетельств переводит результат оценки в STALE.
 - READY_FOR_GUARDED_EXECUTION не является разрешением на пропуск повторной проверки и не изменяет DAG.
 - **Состояние T18665-01–T18665-40:** NOT_STARTED. PHP lint/runtime, MySQL, интеграция аутентификации, конкурентные проверки, privilege tests, fault injection, ручные сценарии, GitHub Actions и CI не запускались. AL-186.65 остаётся L1.
+
+
+## BK. AL-186.66 — Guarded DAG Recovery Executor
+
+Спецификация: [AL-186.66](../human-thought-algorithms/186_66_GUARDED_DAG_RECOVERY_EXECUTOR.md). Компонент: `AGI_php/src/GuardedDagRecoveryExecutor.php`; migration proposal: `AGI_php/migrations/062_guarded_dag_recovery_application.mysql.sql`. Добавлены T18666-01–T18666-40, номера сценариев 2415–2454.
+
+2415. Пустой decision ID отклоняется.
+2416. Пустой application ID отклоняется.
+2417. Пустой actor ID отклоняется.
+2418. Пустое rationale отклоняется.
+2419. Уже открытая транзакция вызывающего PDO отклоняется.
+2420. Неизвестный decision ID отклоняется.
+2421. Отсутствующая operation отклоняется.
+2422. Несовпадение model ID decision/operation отклоняется.
+2423. REVIEW_ONLY не может быть применено.
+2424. Статус операции, отличный от STARTED, отклоняется, кроме повтора уже применённого решения.
+2425. Повтор того же применённого решения возвращает ALREADY_APPLIED.
+2426. Другое решение не может применить повторное восстановление той же операции.
+2427. Branch row блокируется раньше operation row.
+2428. Operation row блокируется раньше decision row.
+2429. Decision row блокируется до чтения attestations.
+2430. Отсутствие INVESTIGATOR SUPPORT блокирует применение.
+2431. Отсутствие INDEPENDENT_VERIFIER SUPPORT блокирует применение.
+2432. Отсутствие APPROVER SUPPORT блокирует применение.
+2433. Повтор actor ID в нескольких ролях блокирует применение.
+2434. Любой REJECT блокирует применение.
+2435. Attestation с другим fingerprint не учитывается в quorum.
+2436. Actor применения должен совпадать с APPROVER actor.
+2437. Требуется EVALUATED_READY с тем же fingerprint.
+2438. Transaction-scoped inspection требует активную транзакцию.
+2439. Evidence fingerprint повторно вычисляется по текущим AL-186.64 evidence.
+2440. Изменившийся evidence fingerprint вызывает rollback.
+2441. Изменившаяся classification вызывает rollback.
+2442. Некорректный DAG модели блокирует применение.
+2443. Дополнительные или неожиданные findings блокируют FAILED reconciliation.
+2444. FAILED reconciliation требует NO_GRAPH_EFFECT_OBSERVED.
+2445. FAILED reconciliation требует отсутствующую ноду либо семантику pre-existing source node.
+2446. FAILED reconciliation требует отсутствующий либо точный pre-state branch pointer.
+2447. COMMITTED reconciliation требует ровно ожидаемый stale-status finding.
+2448. COMMITTED reconciliation требует operation node и branch event.
+2449. COMMITTED reconciliation требует проверенный post-state/descendant branch pointer.
+2450. Application receipt и обновление operation status фиксируются атомарно.
+2451. Compare-and-swap требует STARTED и совпадающий operation fingerprint.
+2452. Application receipt уникален по decision и operation.
+2453. Ноды, edges, entity changes, branch events и branch pointers не изменяются.
+2454. Любой отказ или SQL exception откатывает receipt и status transition.
+
+### Критерии AL-186.66
+
+- Исполнитель применяет только STARTED → FAILED при доказанном отсутствии graph effects либо STARTED → COMMITTED при уже существующем атомарном commit evidence.
+- Повторная проверка evidence, quorum и состояния ветви выполняется внутри транзакции с блокировками.
+- Attestation writer и executor сериализуются блокировкой decision row.
+- Receipt и переход статуса операции фиксируются одной транзакцией.
+- Повторное применение идемпотентно; второе решение для той же операции запрещено.
+- **Состояние T18666-01–T18666-40:** NOT_STARTED. PHP lint/runtime, MySQL, lock/deadlock, concurrency, rollback, auth integration, privilege tests, fault injection, ручные сценарии, GitHub Actions и CI не запускались. AL-186.66 остаётся L1.
+
+2455. Canonical model registry row serializes commits and branch creation against guarded evidence reconstruction; an unregistered model root blocks application.
+
+2456. После атомарной фиксации APPLIED событие блокирует добавление новых SUPPORT/REJECT attestations к decision.
