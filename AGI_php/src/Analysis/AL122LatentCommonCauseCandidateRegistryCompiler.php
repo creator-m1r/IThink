@@ -140,6 +140,15 @@ final class AL122LatentCommonCauseCandidateRegistryCompiler
                     ? 'DOMAIN_SUPPORTED_CANDIDATE_UNRANKED'
                     : 'PROVISIONAL_CANDIDATE_REQUIRES_REVIEW');
 
+            foreach ($paths as $pathRecord) {
+                if (!isset($seenRefs[$pathRecord['domain_mechanism_ref']])) {
+                    throw new InvalidArgumentException('AL272_INFLUENCE_PATH_EVIDENCE_REF_UNRESOLVED');
+                }
+            }
+            usort($resolvedEvidence, static fn (array $a, array $b): int => strcmp($a['evidence_ref'], $b['evidence_ref']));
+            $normalizedEvidenceRefs = array_keys($seenRefs);
+            sort($normalizedEvidenceRefs, SORT_STRING);
+
             $candidateId = 'LFC-' . substr(hash('sha256', $this->canonicalJson([
                 'intake_case_id' => $caseId,
                 'proposal_id' => $proposalId,
@@ -162,7 +171,7 @@ final class AL122LatentCommonCauseCandidateRegistryCompiler
                 'temporal_position' => $temporal,
                 'temporal_status' => $temporalStatus,
                 'falsifiable_implications' => $implications,
-                'domain_evidence_refs' => array_values(array_keys($seenRefs)),
+                'domain_evidence_refs' => $normalizedEvidenceRefs,
                 'resolved_evidence' => $resolvedEvidence,
                 'verified_source_count' => count($verifiedSources),
                 'verified_independence_group_count' => count($verifiedGroups),
