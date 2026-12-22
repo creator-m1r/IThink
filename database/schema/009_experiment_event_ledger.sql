@@ -8,7 +8,7 @@ PRAGMA foreign_keys = ON;
 CREATE TABLE IF NOT EXISTS memory_experiment_event_heads (
     experiment_id TEXT PRIMARY KEY,
     format_version INTEGER NOT NULL CHECK (format_version = 1),
-    event_count INTEGER NOT NULL CHECK (event_count >= 1),
+    event_count INTEGER NOT NULL CHECK (event_count >= 0),
     head_hash TEXT NOT NULL CHECK (length(head_hash) = 64),
     hypothesis_ref_json TEXT NOT NULL,
     protocol_ref_json TEXT NOT NULL,
