@@ -252,8 +252,9 @@ final class TruthMaintenanceSystem
     private function transitionReason(?string $old, string $new): string
     {
         if ($old === null) return 'INITIAL_STATUS';
+        if ($old === 'CONFLICTED' && $new === 'SUPPORTED') return 'CONFLICT_NO_LONGER_ACTIVE';
         if ($new === 'SUPPORTED') return 'SUPPORT_PRESENT_AFTER_RECONCILIATION';
-        if ($new === 'UNSUPPORTED') return 'PREVIOUSLY_ACTIVE_FACT_NO_LONGER_HAS_ACTIVE_SUPPORT';
+        if ($new === 'UNSUPPORTED') return 'NO_RULE_OR_BASE_FACT_SUPPORTS_PROPOSITION';
         if ($new === 'CONFLICTED') return 'BOTH_DECLARED_CONTRADICTORY_PROPOSITIONS_ARE_SUPPORTED';
         if ($old === 'CONFLICTED' && $new === 'SUPPORTED') return 'CONFLICT_NO_LONGER_ACTIVE';
         if ($old === 'SUPPORTED' && $new === 'UNKNOWN') return 'NO_CURRENT_SUPPORT_OR_ACTIVE_FACT_DECLARATION';
