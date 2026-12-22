@@ -214,7 +214,7 @@ Incomplete but structurally valid information remains represented as an incomple
 8. Reject tampered AL-266 map content.
 9. Reject map provenance from another intake packet.
 10. Reject missing typed-prediction collection.
-11. Reject candidate proposals that are not a list.
+11. Reject non-list candidate proposals and non-structured proposal entries.
 12. Reject fewer than two hypotheses.
 13. Reject duplicate hypothesis IDs.
 14. Preserve exact hypothesis versions.
@@ -248,7 +248,7 @@ Incomplete but structurally valid information remains represented as an incomple
 ## 10. Validation status
 
 - Harness: `AGI_php/tests/al267_experiment_candidate_space.php`.
-- 28 assertions authored (20 direct checks + 8 rejection scenarios); NOT RUN.
+- 29 assertions authored (20 direct checks + 9 rejection scenarios); NOT RUN.
 - PHP lint: NOT RUN.
 - EXP-143: NOT_STARTED.
 - GitHub Actions/CI: NOT INVOKED.
