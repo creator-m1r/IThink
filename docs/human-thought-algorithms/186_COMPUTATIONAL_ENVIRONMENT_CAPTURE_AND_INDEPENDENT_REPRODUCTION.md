@@ -390,17 +390,17 @@ Comparator не читает файлы, не проверяет artifact bytes 
 - `AGI_php/src/ReproductionComparator.php` — profile-pinned exact bytes, SHA-256, canonical JSON и численное сравнение с явной uncertainty model/guard-band decision rule.
 - `AGI_php/src/ReproducibilityEvidenceVerifier.php` — сквозная проверка двух ExecutionRecord, двух EnvironmentManifest, workflow, sealed ReplayPlan, digest links, предоставленных artifact bytes, detached AL-182 history, terminal run-event references и preregistration chronology; required matches вычисляются заново по закреплённым ожиданиям.
 - `AGI_php/src/ReproducibilityReportBuilder.php` — детерминированное представление verifier result: source digest, report self-digest, статусы PASS/FAIL/UNKNOWN, issue/warning provenance, evidence sections, ограничения и рекомендуемые действия. Builder не проверяет исходный bundle повторно и не повышает verdict.
-- `AGI_php/src/AcceptanceCriteriaEvaluator.php` — извлекает измерения только из байтов output artifacts, связанных с соответствующим ExecutionRecord; проверяет SHA-256/byte length, JSON Pointer, единицы, pinned comparator profile и неопределённость; выдаёт PASS/FAIL/INDETERMINATE/NOT_EVALUATED.
+- `AGI_php/src/AcceptanceCriteriaEvaluator.php` — извлекает original/replay измерения из разных output artifact instances, каждый из которых связан с соответствующим ExecutionRecord; проверяет SHA-256/byte length, JSON Pointer, единицы, pinned comparator profile и неопределённость; выдаёт PASS/FAIL/INDETERMINATE/NOT_EVALUATED.
 - `AGI_php/tests/al186_environment_manifest.php` — harness с 21 assertions.
 - `AGI_php/tests/al186_workflow_definition.php` — harness с 17 assertions.
 - `AGI_php/tests/al186_execution_record.php` — harness с 34 assertions.
-- `AGI_php/tests/al186_replay_plan.php` — harness с 47 assertions.
+- `AGI_php/tests/al186_replay_plan.php` — harness с 48 assertions.
 - `AGI_php/tests/al186_environment_independence.php` — harness с 33 assertions.
 - `AGI_php/tests/al186_reproduction_comparator.php` — harness с 29 assertions.
 - `AGI_php/tests/al186_reproducibility_evidence.php` — сквозной harness с 36 assertions.
 - `AGI_php/tests/al186_reproducibility_report.php` — harness report builder с 44 assertions.
-- `AGI_php/tests/al186_acceptance_criteria.php` — harness evaluator с 37 assertions.
-- Все девять harness зарегистрированы в локальном `AGI_php/tests/run.php`; 298 assertions написаны, но не запускались.
+- `AGI_php/tests/al186_acceptance_criteria.php` — harness evaluator с 38 assertions.
+- Все девять harness зарегистрированы в локальном `AGI_php/tests/run.php`; 300 assertions написаны, но не запускались.
 
 EnvironmentIndependenceAssessor намеренно не доказывает независимость физического узла: различие machine identifiers остаётся неаутентифицированным наблюдением. Совпадение runtime, зависимостей, библиотек, контейнера или внешних сервисов фиксируется как возможная общая причина. Неизвестное не трактуется как независимость.
 
@@ -413,7 +413,7 @@ ReproducibilityEvidenceVerifier в текущем срезе:
 - проверяет AL-182 event-chain consistency, ссылки событий обоих запусков и plan, terminal event/head binding каждого запуска, а также chronology: original завершён → plan зарегистрирован → replay начат;
 - пересчитывает required matches; SHA256/EXACT_BYTES сравниваются по фактическим bytes, а expected digest проверяется отдельно. EXACT_VALUE сопоставляет обе стороны с preregistered expected value; BYTE_LENGTH проверяет обе длины;
 - ReproducibilityEvidenceVerifier передаёт preregistered environment_requirements в EnvironmentIndependenceAssessor; положительный verdict требует совпадения всех наблюдаемых требований либо явно разрешённого UNKNOWN. Разрешение UNKNOWN не превращается в доказательство физической независимости;
-- каждый acceptance criterion в ReplayPlan schema 1.1.0 обязан содержать measurement_binding с отдельными original/replay ссылками на output artifact и абсолютным JSON Pointer; старые планы schema 1.0.0 не принимаются новой версией validator;
+- каждый acceptance criterion в ReplayPlan schema 1.1.0 обязан содержать measurement_binding с отдельными original/replay ссылками на разные output artifact instances и абсолютным JSON Pointer; старые планы schema 1.0.0 не принимаются новой версией validator;
 - AcceptanceCriteriaEvaluator повторно проверяет digest и длину output artifact, требует числовой measurement object {value, unit, optional standard_uncertainty}, не выполняет автоматическое преобразование единиц и сверяет pinned comparator id/version/digest и uncertainty model;
 - LTE/GTE используют replay measurement interval; ABS_DIFF_LTE использует uncertainty propagation с объявленной корреляцией; REL_DIFF_LTE использует консервативную прямоугольную оценку, а если исходный denominator interval включает ноль — возвращает INDETERMINATE; EQ/NEQ/IN_SET поддерживаются только при uncertainty_model=NONE;
 - comparator profile tolerance обязан быть нулевым для LTE/GTE/EQ/NEQ/IN_SET и совпадать с threshold для ABS_DIFF_LTE/REL_DIFF_LTE. Для ненулевой модели неопределённости обязателен coverage_factor; коррелированная модель требует correlation_coefficient в [-1,1];
