@@ -428,7 +428,7 @@ final class MemoryRepository
                     if (self::encodeCanonical($sortRows($expected)) !== self::encodeCanonical($sortRows($storedForVersion))) {
                         throw new RuntimeException('DID_RELATION_ENVELOPE_CONFLICT');
                     }
-                    $this->pdo->commit();
+                    $this->commitDidPersistence();
                     return $this->verifyDidPersistenceReadBack(
                         (string) $record['record_id'],
                         $version,
@@ -524,7 +524,22 @@ final class MemoryRepository
                     'lifecycle_status' => 'candidate',
                 ]
             );
-            $this->pdo->commit();
+            $this->commitDidPersistence();
+        } catch (\PDOException $error) {
+            if ($this->pdo->inTransaction()) {
+                $this->pdo->rollBack();
+            }
+            $databaseMessage = strtolower($error->getMessage());
+            if (str_contains($databaseMessage, 'unique constraint failed')
+                || str_contains($databaseMessage, 'database is locked')
+                || str_contains($databaseMessage, 'database table is locked')) {
+                throw new RuntimeException(
+                    'DID_CONCURRENT_WRITE_CONFLICT: reread the exact current revision before retry',
+                    0,
+                    $error
+                );
+            }
+            throw $error;
         } catch (\Throwable $error) {
             if ($this->pdo->inTransaction()) {
                 $this->pdo->rollBack();
@@ -539,6 +554,26 @@ final class MemoryRepository
             $preparedRelations,
             $existing ? 'REVISED' : 'CREATED'
         );
+    }
+
+    /**
+     * Commit a DID transaction without treating an ambiguous commit exception as
+     * proof that no durable write occurred. Callers must reread before retrying.
+     */
+    private function commitDidPersistence(): void
+    {
+        try {
+            $this->pdo->commit();
+        } catch (\Throwable $error) {
+            if ($this->pdo->inTransaction()) {
+                $this->pdo->rollBack();
+            }
+            throw new RuntimeException(
+                'DID_COMMIT_OUTCOME_UNCERTAIN: reread the exact dossier revision before retry',
+                0,
+                $error
+            );
+        }
     }
 
     /**
