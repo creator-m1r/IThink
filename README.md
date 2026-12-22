@@ -460,3 +460,9 @@ AL-186: спецификация L1 и начальный PHP-срез (Environm
 
 - [AL-AR04-272-34 — Recursive Problem Decomposition, Hierarchical Planning and Goal-Directed Reasoning](docs/architecture/00AR-04_AL-AR04-272-34_RECURSIVE_PROBLEM_DECOMPOSITION_HIERARCHICAL_PLANNING_AND_GOAL_DIRECTED_REASONING.md) — формализация целей, рекурсивное разложение задач, AND/OR-сети, частичный порядок, проверка зависимостей, обнаружение пробелов компетенций и выборочная перестройка планов.
 - [EXP-158 — проверка рекурсивной декомпозиции и целевого планирования](docs/experiments/158_AL272_34_RECURSIVE_DECOMPOSITION_AND_GOAL_PLANNING_VALIDATION_PLAN.md) — 156 сценариев, NOT_STARTED.
+
+
+## Метарассуждение и распределение вычислительных ресурсов
+
+- [AL-AR04-272-35 — Metareasoning, Cognitive Control and Computational Resource Allocation](docs/architecture/00AR-04_AL-AR04-272-35_METAREASONING_COGNITIVE_CONTROL_AND_COMPUTATIONAL_RESOURCE_ALLOCATION.md) — оценка ценности вычислений, распределение CPU/RAM/GPU/времени/токенов, управление anytime-алгоритмами, остановка, продолжение и переключение методов.
+- [EXP-159 — проверка метарассуждения и распределения ресурсов](docs/experiments/159_AL272_35_METAREASONING_AND_RESOURCE_ALLOCATION_VALIDATION_PLAN.md) — 160 сценариев, NOT_STARTED.
