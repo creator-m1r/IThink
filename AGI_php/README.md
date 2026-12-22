@@ -761,8 +761,8 @@ Focused harnesses:
 - `tests/al186_environment_independence.php` — 33 assertions.
 - `tests/al186_reproduction_comparator.php` — 29 assertions.
 - `tests/al186_reproducibility_evidence.php` — 33 assertions.
-- `tests/al186_reproducibility_report.php` — 30 assertions.
-- All eight are registered in `tests/run.php`; 241 assertions are authored but have not been executed.
+- `tests/al186_reproducibility_report.php` — 32 assertions.
+- All eight are registered in `tests/run.php`; 243 assertions are authored but have not been executed.
 
 ReplayPlanValidator verifies plan structure and its self-digest, but a self-digest does not prove that the plan existed before execution or authenticate its author. Temporal preregistration must be verified against trusted AL-182 event history and later execution records.
 When one or more acceptance criteria are declared, ReproducibilityEvidenceVerifier marks them NOT_EVALUATED and cannot return a positive reproduction verdict until a source-bound evaluator exists. A plan with zero acceptance criteria may receive a bounded result for structural checks and required matches only; this does not establish scientific acceptability. AL-182 hash-chain validity does not authenticate the exporter or trusted time source.
