@@ -389,14 +389,14 @@ Comparator не читает файлы, не проверяет artifact bytes 
 - `AGI_php/src/EnvironmentIndependenceAssessor.php` — сравнение десяти измерений среды, явные common-cause edges, unknowns и проверка заранее заданных требований без общего балла и без утверждения аутентифицированной независимости.
 - `AGI_php/src/ReproductionComparator.php` — profile-pinned exact bytes, SHA-256, canonical JSON и численное сравнение с явной uncertainty model/guard-band decision rule.
 - `AGI_php/src/ReproducibilityEvidenceVerifier.php` — сквозная проверка двух ExecutionRecord, двух EnvironmentManifest, workflow, sealed ReplayPlan, digest links, предоставленных artifact bytes, detached AL-182 history, terminal run-event references и preregistration chronology; required matches вычисляются заново по закреплённым ожиданиям.
-- `AGI_php/tests/al186_environment_manifest.php` — harness с 20 assertions.
+- `AGI_php/tests/al186_environment_manifest.php` — harness с 21 assertions.
 - `AGI_php/tests/al186_workflow_definition.php` — harness с 17 assertions.
 - `AGI_php/tests/al186_execution_record.php` — harness с 34 assertions.
 - `AGI_php/tests/al186_replay_plan.php` — harness с 44 assertions.
 - `AGI_php/tests/al186_environment_independence.php` — harness с 33 assertions.
 - `AGI_php/tests/al186_reproduction_comparator.php` — harness с 29 assertions.
 - `AGI_php/tests/al186_reproducibility_evidence.php` — сквозной harness с 32 assertions.
-- Все семь harness зарегистрированы в локальном `AGI_php/tests/run.php`; 209 assertions написаны, но не запускались.
+- Все семь harness зарегистрированы в локальном `AGI_php/tests/run.php`; 210 assertions написаны, но не запускались.
 
 EnvironmentIndependenceAssessor намеренно не доказывает независимость физического узла: различие machine identifiers остаётся неаутентифицированным наблюдением. Совпадение runtime, зависимостей, библиотек, контейнера или внешних сервисов фиксируется как возможная общая причина. Неизвестное не трактуется как независимость.
 
