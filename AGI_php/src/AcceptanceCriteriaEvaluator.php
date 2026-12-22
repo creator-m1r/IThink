@@ -134,9 +134,9 @@ final class AcceptanceCriteriaEvaluator
         $numericOperator = in_array($operator, ['LTE', 'GTE', 'ABS_DIFF_LTE', 'REL_DIFF_LTE'], true);
         $toleranceValid = (is_int($profileTolerance) || is_float($profileTolerance))
             && is_finite((float) $profileTolerance) && $profileTolerance >= 0;
-        $thresholdPinned = $numericOperator
+        $thresholdPinned = in_array($operator, ['ABS_DIFF_LTE', 'REL_DIFF_LTE'], true)
             ? ((is_int($threshold) || is_float($threshold)) && (float) $threshold === (float) $profileTolerance)
-            : ($profileTolerance === 0 || $profileTolerance === 0.0);
+            : ((float) $profileTolerance === 0.0);
         if (($profile['algorithm'] ?? null) !== 'NUMERIC_TOLERANCE'
             || !in_array($profile['uncertainty_model'] ?? null, self::UNCERTAINTY_MODELS, true)
             || ($criterion['uncertainty_model'] ?? null) !== ($profile['uncertainty_model'] ?? null)
@@ -309,7 +309,7 @@ final class AcceptanceCriteriaEvaluator
                 }
             }
         }
-        $coverage = $profile['coverage_factor'] ?? 1.0;
+        $coverage = $model === 'NONE' ? 0.0 : ($profile['coverage_factor'] ?? null);
         if ((!is_int($coverage) && !is_float($coverage)) || !is_finite((float) $coverage) || $coverage < 0) {
             return ['status' => 'ERROR', 'issues' => [['code' => 'COVERAGE_FACTOR_INVALID']]];
         }
@@ -359,11 +359,15 @@ final class AcceptanceCriteriaEvaluator
             if ((!is_int($threshold) && !is_float($threshold)) || $threshold < 0) {
                 return ['status' => 'UNSUPPORTED', 'details' => []];
             }
-            $minimum = ($leftHigh < $rightLow) ? $rightLow - $leftHigh
-                : (($rightHigh < $leftLow) ? $leftLow - $rightHigh : 0.0);
-            $maximum = max(abs($leftLow - $rightHigh), abs($leftHigh - $rightLow));
+            $nominal = abs($rightValue - $leftValue);
+            $allowance = $uncertainty['difference_uncertainty'];
+            $minimum = max(0.0, $nominal - $allowance);
+            $maximum = $nominal + $allowance;
             $status = $maximum <= $threshold ? 'PASS' : ($minimum > $threshold ? 'FAIL' : 'INDETERMINATE');
-            return ['status' => $status, 'details' => ['absolute_difference_interval' => [$minimum, $maximum]]];
+            return ['status' => $status, 'details' => [
+                'absolute_difference_interval' => [$minimum, $maximum],
+                'interval_method' => 'COVERAGE_INTERVAL_WITH_DECLARED_COVARIANCE',
+            ]];
         }
 
         if ($operator === 'REL_DIFF_LTE') {
@@ -384,7 +388,10 @@ final class AcceptanceCriteriaEvaluator
                 : min($corners);
             $maximum = max($corners);
             $status = $maximum <= $threshold ? 'PASS' : ($minimum > $threshold ? 'FAIL' : 'INDETERMINATE');
-            return ['status' => $status, 'details' => ['relative_difference_interval' => [$minimum, $maximum]]];
+            return ['status' => $status, 'details' => [
+                'relative_difference_interval' => [$minimum, $maximum],
+                'interval_method' => 'CONSERVATIVE_RECTANGULAR_INTERVAL',
+            ]];
         }
 
         if (in_array($operator, ['EQ', 'NEQ'], true)) {
