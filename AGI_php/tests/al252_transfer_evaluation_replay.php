@@ -119,8 +119,8 @@ $engine = new TransferEvaluationReplay();
 $fixture = al252Fixture();
 $report = $engine->replay($fixture['events'], $fixture['head_hash']);
 al252Check($report['status'] === 'AL252_REPLAY_COMPLETE', 'valid AL-182/AL-183/AL-250 chain produces a replay report');
-al252Check($report['report']['metrics']['brier_score_single_observation'] === 0.04, 'single-case Brier loss is calculated deterministically');
-al252Check($report['report']['metrics']['direction_adjusted_transfer_gain'] === 0.2, 'higher-is-better paired gain is calculated');
+al252Check(abs($report['report']['metrics']['brier_score_single_observation'] - 0.04) < 1e-12, 'single-case Brier loss is calculated deterministically');
+al252Check(abs($report['report']['metrics']['direction_adjusted_transfer_gain'] - 0.2) < 1e-12, 'higher-is-better paired gain is calculated');
 al252Check($report['report']['metrics']['transfer_class'] === 'POSITIVE', 'positive transfer is distinguished');
 al252Check($report['report']['claims']['estimator_calibration_established'] === false, 'one observation is not misrepresented as calibration');
 al252Check($report['writes_performed'] === false && $report['knowledge_promoted'] === false, 'replay is read-only and cannot promote knowledge');
@@ -129,7 +129,7 @@ $repeat = $engine->replay($fixture['events'], $fixture['head_hash']);
 al252Check($repeat['report']['report_sha256'] === $report['report']['report_sha256'], 'same events produce the same report digest');
 
 $tampered = $fixture['events'];
-$tampered[1]['payload']->al250_transfer_evaluation->predicted_success_probability = 0.1;
+$tampered[1]['payload']->al250_transfer_evaluation['predicted_success_probability'] = 0.1;
 $tamperedReport = $engine->replay($tampered, $fixture['head_hash']);
 al252Check($tamperedReport['status'] === 'AL252_SOURCE_CHAIN_INVALID', 'tampered prediction is rejected before projection');
 
