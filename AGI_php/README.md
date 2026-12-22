@@ -752,14 +752,14 @@ Implemented initial PHP slice:
 - `src/ReproducibilityEvidenceVerifier.php` — cross-validates original/replay records, manifests, workflow, replay plan, supplied artifact bytes, AL-182 event history, per-run event heads and preregistration chronology; re-evaluates required matches against pinned expected values.
 
 Focused harnesses:
-- `tests/al186_environment_manifest.php` — 20 assertions.
+- `tests/al186_environment_manifest.php` — 21 assertions.
 - `tests/al186_workflow_definition.php` — 17 assertions.
 - `tests/al186_execution_record.php` — 34 assertions.
 - `tests/al186_replay_plan.php` — 44 assertions.
 - `tests/al186_environment_independence.php` — 33 assertions.
 - `tests/al186_reproduction_comparator.php` — 29 assertions.
 - `tests/al186_reproducibility_evidence.php` — 32 assertions.
-- All seven are registered in `tests/run.php`; 209 assertions are authored but have not been executed.
+- All seven are registered in `tests/run.php`; 210 assertions are authored but have not been executed.
 
 ReplayPlanValidator verifies plan structure and its self-digest, but a self-digest does not prove that the plan existed before execution or authenticate its author. Temporal preregistration must be verified against trusted AL-182 event history and later execution records.
 ReproducibilityEvidenceVerifier currently treats acceptance criteria as NOT_EVALUATED and therefore never promotes a bundle to REPRODUCED. It verifies only declared required matches and the supplied evidence graph. AL-182 hash-chain validity does not authenticate the exporter or trusted time source.
