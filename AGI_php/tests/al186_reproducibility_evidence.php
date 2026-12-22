@@ -318,7 +318,7 @@ al186EvidenceCheck(
 $tamperedPreparation = $preparationBundle;
 $tamperedPreparation['artifact_bytes']['ART-INPUT-001'] = 'tampered preparation input';
 al186EvidenceCheck(
-    $preparation->prepare($tamperedPreparation)['status'] === 'AL255_REQUIRED_INPUT_INTEGRITY_MISMATCH',
+    $preparation->prepare($tamperedPreparation)['status'] === 'AL255_SOURCE_ARTIFACT_INTEGRITY_MISMATCH',
     'AL-255 refuses a source input whose bytes differ from the sealed plan'
 );
 $alreadyStartedPreparation = $preparationBundle;
