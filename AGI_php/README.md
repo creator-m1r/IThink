@@ -384,8 +384,8 @@ AL-184 checks the actual bytes behind artifact refs recorded in AL-182. Configur
 `ArtifactEvidenceVerifier` streams each file through SHA-256, compares the measured byte count and digest with the append-only artifact reference, and checks declared provenance. Raw acquisition records should include versioned equipment, calibration and acquisition software references, capture method and operator. Derived artifacts with role prefix `DERIVED_` require source artifact IDs, versioned software/workflow references, a parameter digest and the event ID that registered the output. The verifier reuses the existing typed `LineageGraph` (AL-195-A41) for ancestry and cycle checks.
 
 ```php
-use IThink\\AgiPhp\\ArtifactStoreResolver;
-use IThink\\AgiPhp\\ArtifactEvidenceVerifier;
+use IThink\AgiPhp\ArtifactStoreResolver;
+use IThink\AgiPhp\ArtifactEvidenceVerifier;
 
 $integrity = $ledger->verifyIntegrity('EXP-001');
 if ($integrity['status'] !== 'AL182_INTEGRITY_VERIFIED_LOCAL') {
