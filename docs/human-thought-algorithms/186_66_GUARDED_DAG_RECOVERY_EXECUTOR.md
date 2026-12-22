@@ -4,7 +4,7 @@
 **Parent:** AL-186.65 / PR #56.  
 **PHP:** `AGI_php/src/GuardedDagRecoveryExecutor.php`.  
 **Migration proposal:** `AGI_php/migrations/062_guarded_dag_recovery_application.mysql.sql`.  
-**EXP-118:** T18666-01–T18666-40, global scenarios 2415–2454.
+**EXP-118:** T18666-01–T18666-41, global scenarios 2415–2455.
 
 ## 1. Purpose
 
@@ -52,20 +52,23 @@ It changes only the operation journal status to COMMITTED and clears failure_cod
 
 The executor uses one caller-independent PDO transaction at REPEATABLE READ. Lock order follows AL-186.63's commit path to reduce deadlock risk:
 
-1. Read decision/operation identity hints.
-2. Lock the target branch row (or the indexed missing-row range for branch creation).
-3. Lock the operation row.
-4. Lock the decision row.
-5. Lock and read all attestation rows.
-6. Lock/read a matching EVALUATED_READY event.
-7. Call AL-186.64 `inspectOperationWithinTransaction()` to rebuild current graph evidence without opening a nested transaction.
-8. Recompute the exact AL-186.65 canonical SHA-256 evidence fingerprint.
-9. Recheck classification, findings, graph validity, node/event/pointer states and actor quorum.
-10. Insert the immutable application receipt.
-11. Compare-and-swap operation status using operation ID, model ID, STARTED status and operation fingerprint.
-12. Commit the receipt and status transition atomically.
+1. Read decision/operation identity hints in autocommit mode, before opening the transaction, so no stale consistent-read snapshot is created while waiting for locks.
+2. Lock the canonical model registry row as a per-model write mutex.
+3. Lock the target branch row (or the indexed missing-row range for branch creation).
+4. Lock the operation row.
+5. Lock the decision row.
+6. Lock and read all attestation rows.
+7. Lock/read a matching EVALUATED_READY event.
+8. Call AL-186.64 `inspectOperationWithinTransaction()` to rebuild current graph evidence without opening a nested transaction.
+9. Recompute the exact AL-186.65 canonical SHA-256 evidence fingerprint.
+10. Recheck classification, findings, graph validity, node/event/pointer states and actor quorum.
+11. Insert the immutable application receipt.
+12. Compare-and-swap operation status using operation ID, model ID, STARTED status and operation fingerprint.
+13. Commit the receipt and status transition atomically.
 
 AL-186.64 gained a transaction-scoped inspection entry point. It refuses to run outside an existing transaction and performs no transaction control itself.
+
+AL-186.63 `commitNode()` and `createBranch()` now lock the canonical model registry row before their branch lock. AL-186.66 takes the same model lock first. This prevents a different branch in the same model from extending the DAG between evidence reconstruction and application. The preflight identity lookups occur before the transaction; the first consistent-read snapshot is therefore established only after the model/branch/operation/decision locks have been acquired. Initialization of a not-yet-registered model is deliberately not recoverable by this executor: absence of a canonical model-root row blocks application and requires separate review.
 
 AL-186.65 attestation insertion now locks the decision row before appending. The executor locks the same decision row before reading the quorum. This serializes a concurrent attestation against application so that an additional REJECT cannot slip between quorum validation and commit.
 
@@ -125,7 +128,7 @@ Migration 062 is a proposal only. It requires migrations 059, 060 and 061. It ha
 
 No database grants are embedded in the migration because production role names and deployment privilege boundaries are environment-specific.
 
-## 8. EXP-118 T18666-01–T18666-40
+## 8. EXP-118 T18666-01–T18666-41
 
 01. Empty decision ID is rejected.  
 02. Empty application ID is rejected.  
@@ -139,9 +142,10 @@ No database grants are embedded in the migration because production role names a
 10. Operation status other than STARTED is rejected unless the same application already exists.  
 11. Replaying the same applied decision returns ALREADY_APPLIED.  
 12. A different decision cannot apply to an already recovered operation.  
-13. Branch row is locked before operation row.  
-14. Operation row is locked before decision row.  
-15. Decision row is locked before attestations are read.  
+13. Canonical model registry row is locked before any branch row.  
+14. Branch row is locked before operation row.  
+15. Operation row is locked before decision row.  
+16. Decision row is locked before attestations are read.  
 16. Missing INVESTIGATOR support blocks application.  
 17. Missing INDEPENDENT_VERIFIER support blocks application.  
 18. Missing APPROVER support blocks application.  
@@ -167,6 +171,8 @@ No database grants are embedded in the migration because production role names a
 38. Application receipt is unique by decision and operation.  
 39. No node, edge, entity-change, branch-event or branch-pointer mutation occurs.  
 40. Any rejection or SQL exception rolls back both receipt and status transition.
+
+41. Model registry lock serializes all normal DAG commits and branch creation against guarded evidence reconstruction.
 
 All scenarios remain NOT_STARTED until manually executed.
 
