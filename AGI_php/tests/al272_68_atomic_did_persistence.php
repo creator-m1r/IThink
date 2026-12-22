@@ -299,6 +299,8 @@ $unverified = $readBackMethod->invoke(
 );
 al27268Check($unverified['status'] === 'COMMITTED_READBACK_UNVERIFIED', 'post-commit projection read-back exception is not reported as rollback');
 al27268Check($unverified['recovery_action'] === 'REREAD_EXACT_REVISION_BEFORE_RETRY', 'unverified committed receipt requires exact revision reread');
+al27268Check($unverified['scientific_validation'] === 'NOT_PERFORMED', 'unverified persistence receipt does not imply scientific validation');
+al27268Check($unverified['canonical_promotion'] === 'NOT_PROMOTED', 'unverified persistence receipt cannot imply canonical promotion');
 
 $missingInputRelations = $relations;
 $missingInputRelations[0]['to_record_id'] = 'AL27268-NOT-FOUND';
