@@ -924,3 +924,15 @@ This is a deterministic diagnostic-coverage profile, not expected information ga
 Focused harness: 44 assertions authored (35 direct checks + 9 rejection scenarios), NOT RUN. EXP-145: 40 scenarios, NOT_STARTED. PHP lint, full suite and CI NOT RUN.
 
 See [AL-269 architecture](../docs/architecture/AL-AR04-269/00AR-04_AL-AR04-269_DIAGNOSTIC_UTILITY_PROFILE.md) and [EXP-145](../docs/experiments/145_AL269_DIAGNOSTIC_UTILITY_PROFILE_VALIDATION_PLAN.md).
+
+## AL-AR04-270 — Typed Model Adequacy and Open-World Coverage Audit
+
+`Analysis\\AL123ModelAdequacyAssessor` consumes the exact AL-269 parent profile and explicit versioned model prediction envelopes plus observation records. It compares only exact candidate, variable, outcome, unit, time-window and typed-condition matches. It requires finite ordered intervals and exact model-set identity/version pinning. Every observation must carry evidence references and explicit comparability, measurement, selection and scenario gate states.
+
+The algorithm distinguishes interval compatibility from confirmation. An observation disjoint from every matched in-scope prediction is reported as a coverage gap in the declared model set, not as proof that all hypotheses are false. Predictions outside their applicability domain are not counted as model failures; unknown scope remains unresolved. The model universe is explicitly OPEN_WORLD.
+
+AL-270 is deliberately a narrow typed integration stage, not a duplicate of AL-041. Full scientific model-adequacy interpretation remains with AL-041; AL-86 owns causal prediction-error decomposition; AL-122 owns latent-cause/measurement/selection differentiation; AL-129 owns gated model-change validation. AL-270 does not fit parameters, compute statistical goodness-of-fit, attribute causes, falsify theories, rank candidates, authorize or execute experiments, mutate active models or promote knowledge.
+
+Focused harness: 54 assertions authored (44 direct checks + 10 rejection scenarios), NOT RUN. EXP-146: 40 scenarios, NOT_STARTED. PHP lint, full suite and CI NOT RUN.
+
+See [AL-270 architecture](../docs/architecture/AL-AR04-270/00AR-04_AL-AR04-270_MODEL_ADEQUACY_ASSESSMENT.md) and [EXP-146](../docs/experiments/146_AL270_MODEL_ADEQUACY_ASSESSMENT_VALIDATION_PLAN.md).
