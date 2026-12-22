@@ -184,13 +184,13 @@ final class IndependentRecoveryApplicationVerifier
 
         $expectedAttestationEvents=[];
         foreach($attestations as $row){
-            $key=implode('|',[(string)$row['actor_id'],(string)$row['actor_role'],(string)$row['attestation'],
+            $key=$this->canonicalJson([(string)$row['actor_id'],(string)$row['actor_role'],(string)$row['attestation'],
                 (string)$row['attested_evidence_fingerprint']]);
             $expectedAttestationEvents[$key]=($expectedAttestationEvents[$key]??0)+1;
         }
         $actualAttestationEvents=[];
         foreach($attestedEvents as $entry){
-            $p=$entry['payload'];$key=implode('|',[(string)($p['actor_id']??''),(string)($p['actor_role']??''),
+            $p=$entry['payload'];$key=$this->canonicalJson([(string)($p['actor_id']??''),(string)($p['actor_role']??''),
                 (string)($p['attestation']??''),(string)$entry['event']['evidence_fingerprint']]);
             $actualAttestationEvents[$key]=($actualAttestationEvents[$key]??0)+1;
         }
@@ -202,8 +202,16 @@ final class IndependentRecoveryApplicationVerifier
         foreach($evaluationEvents as $entry){
             if($entry['event']['event_type']==='EVALUATED_READY'
                 &&hash_equals((string)$decision['evidence_fingerprint'],(string)$entry['event']['evidence_fingerprint'])
-                &&($entry['payload']['evaluation_status']??null)==='READY_FOR_GUARDED_EXECUTION')
+                &&($entry['payload']['evaluation_status']??null)==='READY_FOR_GUARDED_EXECUTION'){
+                $roles=$entry['payload']['supporting_roles']??[];
+                if(!is_array($roles))$roles=[];
+                sort($roles,SORT_STRING);
+                $expectedRoles=self::ROLES;sort($expectedRoles,SORT_STRING);
+                if($roles!==$expectedRoles||(int)($entry['payload']['reject_count']??-1)!==0
+                    ||($entry['payload']['distinct_actors']??false)!==true)
+                    $add('READY_EVALUATION_QUORUM_PAYLOAD_INVALID');
                 $ready[]=$entry;
+            }
         }
         if($ready===[])$add('READY_EVALUATION_EVENT_MISSING');
         $lastEvaluation=$evaluationEvents===[]?null:$evaluationEvents[count($evaluationEvents)-1];
@@ -331,7 +339,14 @@ final class IndependentRecoveryApplicationVerifier
         if($expectedNodeState==='ABSENT'&&$node!==null)$add('NODE_APPEARED_AFTER_NO_EFFECT_APPLICATION');
         if(in_array($expectedNodeState,['PRESENT','PREEXISTING_SOURCE_NODE'],true)&&$node===null)
             $add('HISTORICAL_NODE_MISSING');
+        if($node===null&&((int)($nodeEvidence['parent_count']??0)!==0
+            ||(int)($nodeEvidence['change_count']??0)!==0
+            ||($nodeEvidence['parent_rows']??[])!==[]||($nodeEvidence['change_rows']??[])!==[]))
+            $add('ABSENT_NODE_HAS_CHILD_EVIDENCE');
         if($node!==null){
+            if((int)($nodeEvidence['parent_count']??-1)!==count($nodeEvidence['parent_rows']??[])
+                ||(int)($nodeEvidence['change_count']??-1)!==count($nodeEvidence['change_rows']??[]))
+                $add('NODE_EVIDENCE_ROW_COUNTS_INVALID');
             if((string)($nodeEvidence['node_fingerprint']??'')!==(string)$node['node_fingerprint']
                 ||(string)($nodeEvidence['kind']??'')!==(string)$node['node_kind'])
                 $add('IMMUTABLE_NODE_EVIDENCE_MISMATCH');
