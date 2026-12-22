@@ -5,7 +5,7 @@
 **Owner procedure:** AL-123-03  
 **Status:** NOT_STARTED  
 **Harness:** `AGI_php/tests/al267_experiment_candidate_space.php`  
-**Authored assertions:** 27 (20 direct checks + 7 rejection scenarios); NOT RUN  
+**Authored assertions:** 28 (20 direct checks + 8 rejection scenarios); NOT RUN  
 **PHP lint:** NOT RUN  
 **GitHub Actions/CI:** NOT INVOKED  
 **Execution:** no physical, simulated or external experiment.
