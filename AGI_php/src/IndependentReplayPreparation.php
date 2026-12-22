@@ -139,6 +139,7 @@ final class IndependentReplayPreparation
         }
         $originalStartSequence = null;
         $originalTerminalSequence = null;
+        $lastOriginalRefSequence = 0;
         foreach ($recordRefs as $ref) {
             if (!is_array($ref) || !is_string($ref['event_id'] ?? null)
                 || !isset($eventIndex[$ref['event_id']])) {
@@ -148,6 +149,10 @@ final class IndependentReplayPreparation
             if (!hash_equals((string) ($event['event_hash'] ?? ''), (string) ($ref['event_hash'] ?? ''))) {
                 return $this->failure('AL255_ORIGINAL_EVENT_REFERENCE_HASH_MISMATCH');
             }
+            if (!is_int($event['sequence'] ?? null) || $event['sequence'] <= $lastOriginalRefSequence) {
+                return $this->failure('AL255_ORIGINAL_EVENT_REFERENCE_ORDER_INVALID');
+            }
+            $lastOriginalRefSequence = $event['sequence'];
             $payload = $this->toArray($event['payload'] ?? null) ?? [];
             if (($payload['run_id'] ?? null) !== ($record['run_id'] ?? null)) {
                 return $this->failure('AL255_ORIGINAL_EVENT_RUN_ID_MISMATCH');
@@ -155,13 +160,19 @@ final class IndependentReplayPreparation
             if (($event['event_type'] ?? null) === 'RUN_STARTED') {
                 $originalStartSequence = $event['sequence'] ?? null;
             }
-            if (in_array($event['event_type'] ?? null, ['RUN_COMPLETED', 'RUN_ABORTED'], true)) {
-                $originalTerminalSequence = $event['sequence'] ?? null;
+            if (($event['event_type'] ?? null) === 'RUN_COMPLETED') {
+                $originalTerminalSequence = $event['sequence'];
+            } elseif (($event['event_type'] ?? null) === 'RUN_ABORTED') {
+                return $this->failure('AL255_ORIGINAL_RUN_ABORTED');
             }
         }
+        $lastOriginalRef = $recordRefs[array_key_last($recordRefs)] ?? null;
         if (!is_int($originalStartSequence) || !is_int($originalTerminalSequence)
             || $originalTerminalSequence <= $originalStartSequence
-            || ($record['al182_head_hash'] ?? null) !== ($recordRefsLastHash = ($recordRefs[array_key_last($recordRefs)]['event_hash'] ?? null))) {
+            || !is_array($lastOriginalRef)
+            || ($lastOriginalRef['event_hash'] ?? null) !== ($record['al182_head_hash'] ?? null)
+            || ($eventIndex[$lastOriginalRef['event_id']]['event_type'] ?? null) !== 'RUN_COMPLETED'
+            || ($eventIndex[$lastOriginalRef['event_id']]['sequence'] ?? null) !== $originalTerminalSequence) {
             return $this->failure('AL255_ORIGINAL_RUN_EVENT_SEQUENCE_INVALID');
         }
 
