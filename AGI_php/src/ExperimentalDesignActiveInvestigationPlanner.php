@@ -57,6 +57,7 @@ final class ExperimentalDesignActiveInvestigationPlanner
         $evaluations = [];
         foreach ($candidateDesigns as $i => $design) {
             $path = 'candidate_designs.' . $i;
+            $issueCountBeforeDesign = count($issues);
             if (!is_array($design)) { $issues[] = $this->issue('DESIGN_INVALID', $path); continue; }
             $id = $design['design_id'] ?? null;
             if (!is_string($id) || trim($id) === '') { $issues[] = $this->issue('DESIGN_ID_REQUIRED', $path . '.design_id'); continue; }
@@ -74,7 +75,7 @@ final class ExperimentalDesignActiveInvestigationPlanner
             if (!is_array($design['predicted_outcomes'] ?? null) || array_is_list($design['predicted_outcomes'])) $issues[] = $this->issue('DESIGN_PREDICTIONS_INVALID', $path . '.predicted_outcomes');
             if (!is_string($design['safety_review_status'] ?? null) || !in_array($design['safety_review_status'], ['NOT_REVIEWED', 'REQUIRES_REVIEW', 'REVIEWED_WITH_RESTRICTIONS', 'REVIEWED'], true)) $issues[] = $this->issue('SAFETY_REVIEW_STATUS_INVALID', $path . '.safety_review_status');
             try { $this->encode($design); } catch (\JsonException) { $issues[] = $this->issue('DESIGN_NOT_JSON_SERIALIZABLE', $path); }
-            if (!isset($issues[array_key_last($issues)]) || !str_starts_with((string)($issues[array_key_last($issues)]['path'] ?? ''), $path)) {
+            if (count($issues) === $issueCountBeforeDesign) {
                 $evaluations[] = $this->evaluateDesign($design, $hypotheses, $constraints, $limits);
             }
         }
