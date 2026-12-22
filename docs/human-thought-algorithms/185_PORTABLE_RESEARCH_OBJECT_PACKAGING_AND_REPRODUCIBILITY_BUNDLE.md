@@ -273,4 +273,4 @@ AL-185 требует свежий отчёт AL-182 и дополнительн
 9. Проверка возможности восстановить пакет на отдельной чистой машине.
 10. Сценарии долгосрочного хранения, migration и форматной совместимости.
 
-До прохождения этих задач AL-185 нельзя называть полной системой воспроизводимости экспериментов.
+До прохождения этих задач AL-185 нельзя называть полной системой воспроизводимости экспериментов.\n\n### 12.1. Supplemental payload extension (AL-254)\n\nAL-185 принимает optional `supplementalPayloads` как седьмой аргумент `ResearchObjectPackager::build`. Допускаются только JSON object payloads под `data/supplemental/*.json`. Они включаются в общий BagIt payload inventory, SHA-256/SHA-512 manifests, package-report.json и RO-Crate `hasPart`. Старые вызовы с шестью аргументами сохраняют совместимость. AL-254 использует этот extension для transfer-evaluation evidence; отдельный package writer не создаётся. См. [AL-AR04-254](../architecture/00AR-04_AL-AR04-254_PORTABLE_EXPERIMENT_REPLAY_PACKAGE.md) и [EXP-130](../experiments/130_AL254_PORTABLE_REPLAY_PACKAGE_VALIDATION_PLAN.md).
