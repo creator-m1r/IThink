@@ -144,7 +144,7 @@ AL-256 не читает произвольные локальные файлы,
 - `AGI_php/src/EnvironmentManifestValidator.php` — target schema validation, reuse.
 - `AGI_php/src/EnvironmentIndependenceAssessor.php` — independence comparison, reuse.
 - `AGI_php/src/ReplayPlanValidator.php` — canonicalization, reuse.
-- `AGI_php/tests/al186_reproducibility_evidence.php` — добавлены пять AL-256 fixture assertions; общий authored count этого harness — 49, execution NOT RUN.
+- `AGI_php/tests/al186_reproducibility_evidence.php` — добавлены семь AL-256 fixture assertions; общий authored count этого harness — 51, execution NOT RUN.
 
 Реализация текущего среза намеренно поддерживает один runner adapter и один resource constraint. Она не доказывает исполнимость каждого argv, наличие всех исполняемых файлов/библиотек, полную dependency closure, sandbox enforcement или физическую независимость.
 
@@ -297,4 +297,4 @@ INCOMPATIBLE доминирует; UNKNOWN/NOT_EVALUATED не повышаютс
 - report self-digest воспроизводится;
 - несовпадающий PHP major/minor переводит admission в HOLD.
 
-Harness содержит 49 assertion calls. Ни один из них не запускался в рамках этой работы. EXP-132 содержит 60 ручных сценариев, все NOT_STARTED. GitHub Actions/CI не запускались.
+Harness содержит 51 assertion calls. Ни один из них не запускался в рамках этой работы. EXP-132 содержит 60 ручных сценариев, все NOT_STARTED. GitHub Actions/CI не запускались.
