@@ -94,7 +94,7 @@ final class DagAwareKnowledgeHistoryEngine
     public function sealNode(array $node): array
     {
         unset($node['node_fingerprint']);
-        $node=$this->sealNode($node);
+        $node['node_fingerprint']=$this->digest($node);
         return $node;
     }
 
