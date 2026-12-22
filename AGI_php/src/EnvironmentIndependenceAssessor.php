@@ -399,7 +399,12 @@ final class EnvironmentIndependenceAssessor
             }
             $dimension = $requirement['dimension'];
             $required = $requirement['required_assessment'] ?? null;
-            $actual = $dimensions[$dimension]['status'] ?? 'UNKNOWN';
+            if (!array_key_exists($dimension, $dimensions)
+                || !in_array($required, ['INDEPENDENT', 'SHARED', 'PARTIALLY_SHARED', 'DISTINCT', 'PARTIALLY_KNOWN', 'UNKNOWN', 'NOT_APPLICABLE'], true)) {
+                $items[] = ['index' => $index, 'dimension' => $dimension, 'status' => 'INVALID_REQUIREMENT'];
+                continue;
+            }
+            $actual = $dimensions[$dimension]['status'];
             $requiredComparable = $required === 'INDEPENDENT' ? 'DISTINCT' : $required;
             $items[] = [
                 'dimension' => $dimension,
