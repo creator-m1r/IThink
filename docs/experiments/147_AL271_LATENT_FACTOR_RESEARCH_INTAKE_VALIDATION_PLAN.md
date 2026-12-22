@@ -74,7 +74,7 @@ EXP-147 may be completed only after the focused harness and PHP lint actually ru
 - alternative explanations and holdout controls cannot be bypassed;
 - no active knowledge or model is modified.
 
-The current harness contains 51 authored assertions. They are NOT execution evidence. The 40 planned scenarios are NOT PASSED.
+The current harness contains 54 authored assertions. They are NOT execution evidence. The 40 planned scenarios are NOT PASSED.
 
 ## Scientific boundaries
 
