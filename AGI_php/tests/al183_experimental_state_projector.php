@@ -101,7 +101,8 @@ $events = [
     al183Event(18, 'E-018', 'RUN_ABORTED', ['run_id' => 'RUN-02', 'abort_reason' => 'Safety interlock triggered']),
 ];
 
-$report = $projector->project($events);
+$sourceHeadHash = hash('sha256', 'verified event-log head fixture');
+$report = $projector->project($events, $sourceHeadHash);
 al183Check($report['status'] === 'AL183_STATE_VALID', 'valid multi-run lifecycle is accepted');
 al183Check($report['state'] === 'REVIEWED', 'completed run remains distinct from separately aborted run and closed review is represented');
 al183Check($report['run_states'] === ['RUN-01' => 'COMPLETED', 'RUN-02' => 'ABORTED'], 'runs are isolated by run_id');
@@ -111,8 +112,9 @@ al183Check($report['pending_deviation_run_ids'] === [], 'explicit assessment clo
 al183Check($report['corrections'] === ['E-015' => 'E-007'], 'correction links to prior event without rewriting it');
 al183Check(count($report['warnings']) === 1 && $report['warnings'][0]['code'] === 'TIMESTAMP_ORDER_CONFLICT', 'backdated occurred_at is warning only');
 al183Check($report['authorization_granted'] === false && $report['experiment_executed'] === false && $report['hypothesis_promoted'] === false, 'projection never authorizes, executes or promotes');
+al183Check($report['source_head_hash'] === $sourceHeadHash, 'projection report is pinned to the supplied verified event-log head');
 al183Check(
-    json_encode($report, JSON_THROW_ON_ERROR) === json_encode($projector->project($events), JSON_THROW_ON_ERROR),
+    json_encode($report, JSON_THROW_ON_ERROR) === json_encode($projector->project($events, $sourceHeadHash), JSON_THROW_ON_ERROR),
     'replaying the same history is deterministic'
 );
 
@@ -241,6 +243,9 @@ $invalidatingReport = $projector->project($invalidatingDeviation);
 al183Check($invalidatingReport['violations'][0]['code'] === 'RUN_COMPLETION_BLOCKED_BY_INVALIDATING_DEVIATION', 'an invalidated run cannot be marked completed');
 al183Check($invalidatingReport['run_states']['RUN-I'] === 'ABORTED', 'an invalidated run can be explicitly aborted');
 al183Check($invalidatingReport['invalidated_run_ids'] === ['RUN-I'], 'invalidating deviation remains visible after abort');
+
+$invalidHead = $projector->project($events, 'not-a-sha256');
+al183Check($invalidHead['violations'][0]['code'] === 'SOURCE_HEAD_HASH_INVALID', 'invalid source head hash is rejected');
 
 $empty = $projector->project([]);
 al183Check($empty['state'] === 'INVALID_SEQUENCE' && $empty['violations'][0]['code'] === 'EMPTY_EVENT_HISTORY', 'empty history is rejected');
