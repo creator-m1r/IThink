@@ -55,6 +55,7 @@ $request = [
     'schema_version' => '1.0.0',
     'request_id' => 'IRR-AL257-001',
     'experiment_id' => $experimentId,
+    'human_approval_required' => true,
     'workflow' => $workflow,
     'original_record' => $originalRecord,
     'execution_authorized' => false,
