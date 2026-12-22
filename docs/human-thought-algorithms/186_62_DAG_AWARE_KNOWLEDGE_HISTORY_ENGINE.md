@@ -2,8 +2,8 @@
 
 **Status:** implementation draft; static source/documentation review only.  
 **Parent:** AL-186.61 / PR #52.  
-**Component:** \`AGI_php/src/DagAwareKnowledgeHistoryEngine.php\`.  
-**Migration proposal:** \`AGI_php/migrations/059_dag_aware_knowledge_history.mysql.sql\`.  
+**Component:** `AGI_php/src/DagAwareKnowledgeHistoryEngine.php`.  
+**Migration proposal:** `AGI_php/migrations/059_dag_aware_knowledge_history.mysql.sql`.  
 **EXP-118:** T18662-01–T18662-40, global scenario numbers 2255–2294.
 
 ## 1. Purpose
@@ -15,13 +15,13 @@ The engine is deliberately pure. It validates graphs, calculates deterministic t
 ## 2. Data model
 
 ### Node
-- \`node_id\`: stable unique identifier within one model.
-- \`model_id\`: model boundary; parent edges may not cross models.
-- \`node_kind\`: ROOT, CHANGE or MERGE.
-- \`parents[]\`: zero parents for ROOT; one or more for derived nodes; two parents for a two-branch merge.
-- \`payload_fingerprint\`: SHA-256 of the externally retained complete node payload.
-- \`changes[]\`: explicit entity-level deltas. Each delta has \`entity_id\`, \`operation\` (ASSERT/UPDATE/RETRACT), \`base_fingerprint\`, and \`value_fingerprint\`.
-- \`node_fingerprint\`: deterministic fingerprint of node metadata and change records.
+- `node_id`: stable unique identifier within one model.
+- `model_id`: model boundary; parent edges may not cross models.
+- `node_kind`: ROOT, CHANGE or MERGE.
+- `parents[]`: zero parents for ROOT; one or more for derived nodes; two parents for a two-branch merge.
+- `payload_fingerprint`: SHA-256 of the externally retained complete node payload.
+- `changes[]`: explicit entity-level deltas. Each delta has `entity_id`, `operation` (ASSERT/UPDATE/RETRACT), `base_fingerprint`, and `value_fingerprint`.
+- `node_fingerprint`: deterministic fingerprint of node metadata and change records.
 
 ### Branch
 A branch is a named pointer to one node. The pointer is mutable only through compare-and-swap: caller supplies expected head and new head. Node contents and parent edges remain immutable.
@@ -31,7 +31,7 @@ A merge node names both source heads as parents. The engine finds the unique max
 
 ## 3. Algorithms
 
-1. **Graph validation:** verify node identity, unique IDs, parent existence, same-model edges, parent uniqueness, root contract, payload fingerprint format, change record shape, branch head existence and acyclicity.
+1. **Graph validation:** verify node identity, unique IDs, parent existence, same-model edges, parent uniqueness, root/merge contracts, payload and node fingerprints, change record shape, branch head existence and acyclicity. Missing parents are not mislabeled as cycles.
 2. **Topological order:** Kahn's algorithm; lexical node ID breaks ties to guarantee deterministic output.
 3. **Ancestor closure:** iterative graph traversal with visited set; cycles are rejected before merge analysis.
 4. **Merge-base selection:** intersect ancestor closures and retain maximal common ancestors. Exactly one is required. Multiple maximal common ancestors are reported as ambiguous; caller must select/reconcile explicitly in a later extension.
@@ -57,7 +57,7 @@ A merge node names both source heads as parents. The engine finds the unique max
 
 ## 5. Merge limitations
 
-This first version accepts a unique maximal common ancestor. Criss-cross histories with multiple maximal common ancestors return \`AMBIGUOUS_MERGE_BASE\`; no arbitrary base is selected. Entity-level change folding is deterministic but is not a semantic theorem prover: the engine cannot decide whether two different facts are logically compatible. A future semantic conflict service must inspect typed entities, provenance, rule dependencies and domain constraints. Payload fingerprints refer to content managed by the caller; this component does not fetch or reconstruct payload bytes.
+This first version accepts a unique maximal common ancestor. Criss-cross histories with multiple maximal common ancestors return `AMBIGUOUS_MERGE_BASE`; no arbitrary base is selected. Entity-level change folding is deterministic but is not a semantic theorem prover: the engine cannot decide whether two different facts are logically compatible. A future semantic conflict service must inspect typed entities, provenance, rule dependencies and domain constraints. Payload fingerprints refer to content managed by the caller; this component does not fetch or reconstruct payload bytes.
 
 ## 6. Persistence proposal
 
@@ -71,11 +71,12 @@ Migration is a proposal only. No migration is executed. Append-only enforcement 
 
 ## 7. API
 
-- \`validateGraph(array $graph)\`
-- \`topologicalOrder(array $graph)\`
-- \`planMerge(array $graph, string $sourceBranch, string $targetBranch)\`
-- \`buildMergeNode(array $graph, array $plan, string $nodeId, string $payloadFingerprint, array $resolutions)\`
-- \`moveBranch(array $graph, string $branch, string $expectedHead, string $newHead)\`
+- `validateGraph(array $graph)`
+- `sealNode(array $node)`: calculate and attach the canonical node fingerprint
+- `topologicalOrder(array $graph)`
+- `planMerge(array $graph, string $sourceBranch, string $targetBranch)`
+- `buildMergeNode(array $graph, array $plan, string $nodeId, string $payloadFingerprint, array $resolutions)`
+- `moveBranch(array $graph, string $branch, string $expectedHead, string $newHead)`
 
 ## 8. EXP-118 scenarios T18662-01–T18662-40
 
