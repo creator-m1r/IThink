@@ -141,6 +141,7 @@ final class DesignMatrixRankEstimabilityAnalyzer
         }
         if($issues!==[])return $this->report('INVALID_INPUT',$issues,null);
 
+        $combinationDiagnostics=$this->missingCombinationDiagnostics($observations,$fixedTerms,$factorMap,(int)($options['maximum_combinations_per_term']??10000));
         $exactStructural=['x_zero_columns'=>$xDiagnostics['zero_columns'],'x_duplicate_columns'=>$xDiagnostics['duplicate_columns'],'z_zero_columns'=>$zDiagnostics['zero_columns'],'z_duplicate_columns'=>$zDiagnostics['duplicate_columns']];
         $xFull=$xRank['rank']===count($xColumns);
         $zFull=$zRank['rank']===count($zColumns);
@@ -151,8 +152,9 @@ final class DesignMatrixRankEstimabilityAnalyzer
             'random_matrix'=>['matrix_id'=>'Z','row_count'=>count($z),'column_count'=>count($zColumns),'column_ids'=>$zColumns,'values'=>$z,'rank'=>$zRank['rank'],'nullity'=>count($zColumns)-$zRank['rank'],'full_column_rank'=>$zFull,'pivot_column_indices'=>$zRank['pivot_columns'],'dependent_column_indices'=>$zRank['dependent_columns'],'diagnostics'=>$zDiagnostics],
             'contrasts'=>$contrastReports,
             'random_terms'=>$randomTermReports,
+            'factor_combination_diagnostics'=>$combinationDiagnostics,
             'exact_structural_checks'=>$exactStructural,
-            'rank_method'=>'SCALED_PARTIAL_PIVOT_GAUSSIAN_ELIMINATION',
+            'rank_method'=>'PARTIAL_PIVOT_GAUSSIAN_ELIMINATION',
             'absolute_tolerance'=>$absTol,'relative_tolerance'=>$relTol,
             'numerical_rank_is_tolerance_dependent'=>true,
             'covariance_parameter_identifiability_evaluated'=>false,
@@ -160,6 +162,40 @@ final class DesignMatrixRankEstimabilityAnalyzer
             'scientific_validity_established'=>false,'analysis_authorized'=>false,
             'human_statistical_review_required'=>true
         ]);
+    }
+
+
+    private function missingCombinationDiagnostics(array $observations,array $terms,array $factorMap,int $limit):array
+    {
+        $reports=[];
+        foreach($terms as $term){
+            $ids=$term['factor_ids'];$categorical=[];
+            foreach($ids as $id){
+                if(($factorMap[$id]['type']??null)!=='CATEGORICAL')continue;
+                $categorical[$id]=$factorMap[$id]['levels'];
+            }
+            if(count($categorical)<2){$reports[]=['term_id'=>$term['term_id'],'status'=>'NOT_APPLICABLE','reason'=>'FEWER_THAN_TWO_CATEGORICAL_FACTORS'];continue;}
+            $total=1;
+            foreach($categorical as $levels){if(count($levels)>0&&$total>intdiv(max(1,$limit),count($levels))){$total=$limit+1;break;}$total*=count($levels);}
+            if($total>$limit){$reports[]=['term_id'=>$term['term_id'],'status'=>'NOT_EVALUATED_LIMIT_EXCEEDED','declared_combination_count'=>$total,'limit'=>$limit];continue;}
+            $observed=[];
+            foreach($observations as $row){
+                $key=[];foreach($categorical as $id=>$_)$key[]=$this->typedKey($row['factor_values'][$id]);
+                $observed[implode("\x1f",$key)]=true;
+            }
+            $missing=[];$walk=function(int $index,array $selected)use(&$walk,&$missing,$categorical,$observed):void{
+                if($index===count($categorical)){
+                    $key=[];foreach($categorical as $id=>$_)$key[]=$this->typedKey($selected[$id]);
+                    if(!isset($observed[implode("\x1f",$key)]))$missing[]=$selected;
+                    return;
+                }
+                $ids=array_keys($categorical);$id=$ids[$index];
+                foreach($categorical[$id] as $level){$next=$selected;$next[$id]=$level;$walk($index+1,$next);}
+            };
+            $walk(0,[]);
+            $reports[]=['term_id'=>$term['term_id'],'status'=>$missing===[]?'ALL_DECLARED_COMBINATIONS_OBSERVED':'MISSING_COMBINATIONS_DETECTED','declared_combination_count'=>$total,'observed_combination_count'=>$total-count($missing),'missing_combinations'=>$missing];
+        }
+        return $reports;
     }
 
     private function factorColumns(string $id,array $factor,array $observations):array
@@ -183,7 +219,7 @@ final class DesignMatrixRankEstimabilityAnalyzer
     private function rank(array $matrix,float $absTol,float $relTol):array
     {
         $m=count($matrix);$n=$m>0?count($matrix[0]):0;
-        if($m===0||$n===0)return ['rank'=>0,'pivot_columns'=>[],'dependent_columns'=>range(0,max(-1,$n-1))];
+        if($m===0||$n===0)return ['rank'=>0,'pivot_columns'=>[],'dependent_columns'=>$n===0?[]:range(0,$n-1),'effective_tolerance'=>$absTol];
         $a=$matrix;$scale=0.0;foreach($a as $row)foreach($row as $v)$scale=max($scale,abs((float)$v));
         $tol=$absTol+$relTol*$scale;$pivotCols=[];$pivotRow=0;
         for($col=0;$col<$n&&$pivotRow<$m;$col++){
@@ -194,7 +230,7 @@ final class DesignMatrixRankEstimabilityAnalyzer
             $pivot=(float)$a[$pivotRow][$col];
             for($r=$pivotRow+1;$r<$m;$r++){
                 $factor=(float)$a[$r][$col]/$pivot;
-                if(abs($factor)<=$tol)continue;
+                if($factor===0.0)continue;
                 for($c=$col;$c<$n;$c++)$a[$r][$c]=(float)$a[$r][$c]-$factor*(float)$a[$pivotRow][$c];
             }
             $pivotCols[]=$col;$pivotRow++;
