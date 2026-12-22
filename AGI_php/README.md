@@ -742,3 +742,9 @@ The first PHP components are now present:
 This is an initial implementation slice, not a complete AL-186 runtime. The harness has been added but has not been executed. No independent replay or scientific reproducibility claim is made. Manual validation only; GitHub Actions/CI must not be used without explicit owner approval.
 
 Contract: `docs/human-thought-algorithms/186_COMPUTATIONAL_ENVIRONMENT_CAPTURE_AND_INDEPENDENT_REPRODUCTION.md`; validation plan: `docs/experiments/118_AL186_ENVIRONMENT_AND_REPRODUCIBILITY_VALIDATION_PLAN.md`.
+
+### AL-186 workflow definition validation
+
+`WorkflowDefinitionValidator` validates the immutable workflow envelope, digest syntax, runner identity, ordered steps, argv arrays, working directories, retry/timeout declarations, network policy and explicit safety approval metadata. It does not execute commands, resolve executables, certify sandboxing or prove dependency completeness.
+
+Focused harness: `tests/al186_workflow_definition.php` (15 assertions). Together with the environment-manifest harness, 32 focused assertions have been authored; neither harness has been executed. The AL-186 implementation remains an unvalidated initial slice.
