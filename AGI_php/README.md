@@ -734,9 +734,9 @@ Implemented initial PHP slice:
 - `src/WorkflowDefinitionValidator.php` — workflow envelope, digest syntax, runner identity, ordered steps, argv arrays, timeout/retry declarations, network policy and safety metadata. It never executes the workflow.
 
 Focused harnesses:
-- `tests/al186_environment_manifest.php` — 17 assertions.
-- `tests/al186_workflow_definition.php` — 15 assertions.
-- Both are registered in `tests/run.php`; 32 assertions are authored but have not been executed.
+- `tests/al186_environment_manifest.php` — 18 assertions.
+- `tests/al186_workflow_definition.php` — 17 assertions.
+- Both are registered in `tests/run.php`; 35 assertions are authored but have not been executed.
 
 The implementation is an unvalidated initial slice, not a complete AL-186 runtime. No independent replay or scientific reproducibility claim is made. Manual validation only; GitHub Actions/CI must not be used without explicit owner approval.
 
