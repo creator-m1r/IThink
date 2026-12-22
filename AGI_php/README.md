@@ -956,3 +956,12 @@ See [AL-271 architecture](../docs/architecture/AL-AR04-271/00AR-04_AL-AR04-271_L
 `MemoryRepository::storeRecordWithRelations()` is the first narrow persistence primitive for candidate Derived Insight Dossiers. It resolves exact Memory Core input revisions and SHA-256 hashes, requires an explicitly provisioned namespace, and commits the dossier version, revision-scoped `derived_insight_input` projections and one audit event in one transaction. Changed revisions require `expected_current_version`; stale and concurrent writes fail closed. Commit ambiguity and post-commit read-back failure have distinct recovery statuses. Identical retries are idempotent; relation-envelope conflicts and reused relation IDs are rejected. Candidate status is enforced and persistence does not claim scientific validation or canonical promotion.
 
 Focused harness: `tests/al272_68_atomic_did_persistence.php` (28 authored assertions; 10 explicit rejection cases; NOT RUN). The test script uses the existing `database/schema/001_memory_core.sql` in an isolated in-memory SQLite database. PHP lint, local runtime and PDO SQLite availability are NOT VERIFIED. EXP-192's 73 scenarios remain NOT_STARTED. No new migration was created and GitHub Actions/CI were not invoked.
+
+
+## AL-AR04-272-69 — Derived Insight Dossier Validation
+
+`Analysis\\DerivedInsightDossierValidator::validate()` is a pure structural gate for versioned DID envelopes. It checks the supported schema, exact ObjectRef shape, input/node identity binding, epistemic type preservation, edge endpoints and vocabulary, derivation premises/outputs, assumption references, specialist routing, derivation dependency cycles, explicit incomplete obligations and bounded resource budgets. It returns a deterministic report and canonical SHA-256 only after hard structural checks pass.
+
+It does not resolve external references, verify source authenticity or stored hashes, execute formal/statistical/causal reasoning, approve owner reviews, persist dossiers or promote canonical knowledge. Report boundaries remain `scientific_validation=NOT_PERFORMED`, `canonical_promotion=NOT_PROMOTED`, `execution_authorization=NOT_AUTHORIZED`.
+
+Focused harness: `tests/al272_69_derived_insight_dossier_validator.php` (45 authored assertions; NOT RUN). EXP-193: 72 scenarios, NOT_STARTED. PHP lint, local runtime and test outcomes are NOT VERIFIED. No migration or parallel knowledge store was added; CI was not invoked.
