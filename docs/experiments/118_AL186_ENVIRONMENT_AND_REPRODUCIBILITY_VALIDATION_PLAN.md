@@ -1,6 +1,6 @@
 # EXP-118 — план валидации AL-186: вычислительная среда и независимое воспроизведение
 
-**Версия:** 0.5.0  
+**Версия:** 0.6.0  
 **Статус:** NOT_STARTED. Сценарии описаны; запуск не заявляется.  
 **Связанный алгоритм:** AL-186.  
 **Источник:** Research 14.  
@@ -119,6 +119,8 @@
 119. Capture tool ID/version без source digest остаётся PARTIALLY_KNOWN, а не SHARED.
 120. Portable default EnvironmentManifestBuilder не собирает machine ID, hostname, hardware UUID или serial number; поля остаются UNKNOWN.
 121. Добавление host identity observations требует отдельного доверенного platform adapter и privacy review; объявленные значения не переименовываются в OBSERVED.
+122. CANONICAL_JSON comparator явно раскрывает ограничение PHP parser: duplicate object keys не детектируются отдельно; при требованиях к точному numeric token preservation используется byte comparator.
+
 
 
 
@@ -189,4 +191,4 @@ EXP-118 не закрывается только unit harness. Требуетс�
 
 ## 5. Текущее состояние
 
-Все 121 сценарий — NOT_STARTED. Начальные PHP-компоненты и шесть focused harness (174 assertions) опубликованы, но не запускались. Результаты локального запуска, независимые исполнения и внешние attestations не заявляются. AL-186 остаётся L1 до фактической реализации и проверки.
+Все 122 сценария — NOT_STARTED. Начальные PHP-компоненты и шесть focused harness (175 assertions) опубликованы, но не запускались. Результаты локального запуска, независимые исполнения и внешние attestations не заявляются. AL-186 остаётся L1 до фактической реализации и проверки.
