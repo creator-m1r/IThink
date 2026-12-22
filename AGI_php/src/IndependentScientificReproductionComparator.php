@@ -111,6 +111,7 @@ final class IndependentScientificReproductionComparator
                 'actual_event_count' => count($events),
                 'expected_head_hash' => $execution['event_head_hash'] ?? null,
                 'actual_head_hash' => $bundle['al182_head_hash'],
+                'execution_verification' => $execution,
             ]);
         }
 
