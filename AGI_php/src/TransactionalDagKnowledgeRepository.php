@@ -46,6 +46,8 @@ final class TransactionalDagKnowledgeRepository
             return $this->failure('INVALID_INPUT','COMMIT_ARGUMENT_INVALID');
         if(($node['model_id']??null)!==$modelId||!is_string($node['node_id']??null)||$node['node_id']==='')
             return $this->failure('INVALID_INPUT','NODE_MODEL_OR_ID_INVALID');
+        if(!is_array($node['parents']??null)||!is_array($node['changes']??null))
+            return $this->failure('INVALID_INPUT','NODE_PARENTS_OR_CHANGES_INVALID');
 
         $node=$this->normalizeNode($node);
         $node=$this->engine->sealNode($node);
@@ -140,6 +142,8 @@ final class TransactionalDagKnowledgeRepository
         if(trim($modelId)===''||trim($branchName)===''||trim($operationId)==='')
             return $this->failure('INVALID_INPUT','INITIALIZATION_ARGUMENT_INVALID');
         $root['model_id']=$modelId;$root['node_kind']='ROOT';$root['parents']=[];
+        if(!is_array($root['changes']??[]))return $this->failure('INVALID_INPUT','ROOT_CHANGES_INVALID');
+        $root['changes']=$root['changes']??[];
         $root=$this->normalizeNode($root);$root=$this->engine->sealNode($root);
         if(($root['node_id']??'')==='')return $this->failure('INVALID_INPUT','ROOT_NODE_ID_EMPTY');
         $rootValidation=$this->engine->validateGraph(['nodes'=>[$root],'branches'=>[$branchName=>$root['node_id']]]);
@@ -259,7 +263,7 @@ final class TransactionalDagKnowledgeRepository
     {
         $node['parents']=array_values($node['parents']??[]);
         $node['payload_location']=$node['payload_location']??null;
-        $node['changes']=array_map(static function($change): array {
+        $node['changes']=array_map(static function($change) {
             if(!is_array($change))return $change;
             $change['base_fingerprint']=$change['base_fingerprint']??null;
             $change['resolution']=$change['resolution']??null;
