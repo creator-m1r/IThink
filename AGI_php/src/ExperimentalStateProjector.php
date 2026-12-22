@@ -308,7 +308,7 @@ final class ExperimentalStateProjector
                         $allowedAssessments = ['ASSESSED_NO_MATERIAL_IMPACT', 'ASSESSED_WITH_LIMITATION', 'INVALIDATES_RUN', 'UNRESOLVED'];
                         if (!$this->nonEmptyString($runId) || !isset($runs[$runId]) || $runs[$runId]['status'] !== 'RUNNING'
                             || !is_string($deviationEventId) || !in_array($deviationEventId, $runs[$runId]['deviation_ids'], true)
-                            || isset($runs[$runId]['deviation_statuses'][$deviationEventId]) && $runs[$runId]['deviation_statuses'][$deviationEventId] !== 'PENDING'
+                            || isset($runs[$runId]['deviation_statuses'][$deviationEventId]) && !in_array($runs[$runId]['deviation_statuses'][$deviationEventId], ['PENDING', 'UNRESOLVED'], true)
                             || !in_array($assessmentStatus, $allowedAssessments, true)
                             || !$this->nonEmptyString($payload['rationale'] ?? null)
                             || !$this->nonEmptyString($payload['reviewer_id'] ?? null)) {
