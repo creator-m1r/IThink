@@ -266,6 +266,40 @@ try {
 al27268Check($pdo->inTransaction(), 'nested transaction rejection does not roll back caller-owned transaction');
 $pdo->rollBack();
 
+$commitMethod = new ReflectionMethod(MemoryRepository::class, 'commitDidPersistence');
+try {
+    $commitMethod->invoke($memory);
+    throw new RuntimeException('AL-272-68 TEST FAIL: commit outcome wrapper accepted missing transaction');
+} catch (Throwable $error) {
+    al27268Check(str_contains($error->getMessage(), 'DID_COMMIT_OUTCOME_UNCERTAIN'), 'commit exception is classified as uncertain outcome');
+}
+
+$pdo->prepare(
+    'INSERT INTO memory_relations
+     (relation_id,from_record_id,relation_type,to_record_id,context_json,evidence_json,created_at,created_by)
+     VALUES (:id,:from,:type,:to,:context,:evidence,:created,:actor)'
+)->execute([
+    ':id' => 'AL27268-MALFORMED-READBACK',
+    ':from' => 'AL27268-DID-1',
+    ':type' => 'derived_insight_input',
+    ':to' => 'AL27268-INPUT-1',
+    ':context' => '{',
+    ':evidence' => '[]',
+    ':created' => '2026-12-22T00:00:00Z',
+    ':actor' => 'al27268-test',
+]);
+$readBackMethod = new ReflectionMethod(MemoryRepository::class, 'verifyDidPersistenceReadBack');
+$unverified = $readBackMethod->invoke(
+    $memory,
+    'AL27268-DID-1',
+    2,
+    (string) $revised['content_hash'],
+    [],
+    'REVISED'
+);
+al27268Check($unverified['status'] === 'COMMITTED_READBACK_UNVERIFIED', 'post-commit projection read-back exception is not reported as rollback');
+al27268Check($unverified['recovery_action'] === 'REREAD_EXACT_REVISION_BEFORE_RETRY', 'unverified committed receipt requires exact revision reread');
+
 $missingInputRelations = $relations;
 $missingInputRelations[0]['to_record_id'] = 'AL27268-NOT-FOUND';
 $missingInputRelations[0]['object_ref']['stable_id'] = 'AL27268-NOT-FOUND';
