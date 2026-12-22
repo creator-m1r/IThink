@@ -1,0 +1,165 @@
+# EXP-118 — план валидации AL-186: вычислительная среда и независимое воспроизведение
+
+**Версия:** 0.1.0  
+**Статус:** NOT_STARTED. Сценарии описаны; запуск не заявляется.  
+**Связанный алгоритм:** AL-186.  
+**Источник:** Research 14.  
+**Политика:** ручная локальная проверка; GitHub Actions/CI не запускать без отдельного явного разрешения владельца.
+
+## 1. Цель
+
+Проверить, что AL-186 различает environment declaration, observed capture, execution record, replay attempt, comparison result и независимость. Ни один тест на наличие файлов или совпадение digest не должен самостоятельно приводить к REPRODUCED.
+
+## 2. Объекты проверки
+
+- EnvironmentManifest schema validator;
+- EnvironmentManifest field provenance;
+- WorkflowDefinition validator;
+- ExecutionRecord validator;
+- ReplayPlan immutability and pre-registration;
+- EnvironmentIndependenceAssessor;
+- deterministic byte comparator;
+- structured comparator profiles;
+- numeric comparator profiles with units/uncertainty;
+- ReproducibilityReportBuilder;
+- cross-links to AL-182/183/184/185;
+- privacy and sandbox boundaries.
+
+## 3. Сценарии
+
+### A. Environment manifest — структура и provenance
+
+1. Валидный manifest с полными обязательными полями принимается.
+2. Неизвестная версия schema отклоняется как unsupported, не интерпретируется по догадке.
+3. Отсутствующий обязательный host/runtime field не превращается в пустую строку или ноль.
+4. UNKNOWN сохраняется как UNKNOWN и блокирует профиль, который требует это поле.
+5. NOT_APPLICABLE отличается от UNKNOWN.
+6. DECLARED не переименовывается в OBSERVED.
+7. INFERRED не удовлетворяет обязательное наблюдаемое поле.
+8. Для каждого OBSERVED поля есть source/capture tool и evidence ref.
+9. Digest capture tool проверяется при наличии локального артефакта.
+10. Несогласованный timestamp/offset отклоняется.
+11. Некорректный architecture/ABI enum отклоняется.
+12. Дублированные package identifiers с конфликтующими digest помечаются как conflict.
+13. Lock file без digest исходного файла не считается зафиксированным артефактом.
+14. Floating container tag без immutable digest не удовлетворяет container identity.
+15. Container digest без platform/architecture не объявляет полную platform identity.
+16. Драйвер без версии сохраняется как partial/unknown, не заполняется текущей версией системы.
+17. Ресурсные ограничения фиксируются отдельно от физической ёмкости hardware.
+18. Allowlist environment variables исключает секретные значения.
+19. Redacted variable сохраняет факт пропуска, не раскрывая секрет.
+20. Невозможность получить hardware telemetry записывается как unknown с причиной.
+
+### B. Workflow definition
+
+21. Workflow с неизменяемой revision и digest принимается.
+22. Workflow без digest definition отклоняется.
+23. Порядок шагов сохраняется точно.
+24. Каждый step имеет уникальный ID.
+25. argv array сохраняет границы аргументов и пробелы.
+26. Shell execution требует явного shell identity/version.
+27. Недекларированный сетевой ресурс обнаруживается policy validator при доступной информации.
+28. Retry/timeout/parallelism/random seed фиксируются явно.
+29. Отсутствующий output declaration не превращается в «нет выходов».
+30. Side effect на внешний прибор требует отдельной safety policy.
+31. Изменение workflow после freeze создаёт новую revision.
+32. Неполная dependency resolution обозначается как incomplete.
+
+### C. Execution record и связь с AL-182…185
+
+33. Original и Replay имеют разные run IDs.
+34. Replay обязан ссылаться на существующий original run.
+35. Original run не может иметь parent replay run.
+36. Input artifact digest и byte length сверяются с AL-184.
+37. Output artifact digest и byte length сверяются с AL-184.
+38. Неполный stdout/stderr не выдаётся за полный лог.
+39. Exit code 0 не считается доказательством корректного научного результата.
+40. Timeout/OOM/signal/interrupt сохраняется как конкретный termination reason.
+41. Отсутствие start/end observation помечается unknown.
+42. Monotonic duration не подменяется wall-clock разностью без пояснения.
+43. Несовпадающий AL-182 head hash блокирует сквозной report.
+44. Несовпадающая experiment identity блокирует объединение записей.
+45. AL-183 lifecycle violations блокируют положительное заключение.
+46. AL-185 package missing отражается как not packaged, а не as verified.
+47. AL-186 report добавляется как новый artifact; существующие события не редактируются.
+
+### D. Replay plan и независимость
+
+48. ReplayPlan фиксирует критерии до запуска.
+49. Изменение comparator/tolerance после replay не меняет старый plan.
+50. Replay без заранее объявленного comparator не получает REPRODUCED status.
+51. Replay на том же host классифицируется как shared host.
+52. Разные host с одинаковым container digest не объявляются полностью независимыми.
+53. Разные runner с общим cache/registry отмечают shared dependency infrastructure.
+54. Неизвестная identity исполнителя остаётся UNKNOWN.
+55. Независимый исполнитель не выводится только из различия user-agent string.
+56. Общий исходный набор данных явно отражается в independence assessment.
+57. Повторный запуск в той же среде может подтвердить repeatability, но не independent reproduction.
+58. Любое обязательное UNKNOWN измерение блокирует INDEPENDENTLY_CONFIRMED.
+
+### E. Сравнение выходов
+
+59. Идентичные deterministic outputs проходят exact comparator.
+60. Изменённый байт приводит к exact mismatch.
+61. Изменение JSON key order обрабатывается только объявленным canonicalization profile.
+62. Canonicalization не удаляет неизвестные/лишние поля молча.
+63. Missing output приводит к divergence/incomplete, а не к пропуску сравнения.
+64. Extra output сохраняется и обрабатывается профилем.
+65. Численное сравнение отклоняет несовместимые units.
+66. Допуск после просмотра результатов не может быть принят для этого replay.
+67. Допуск без source/rationale не даёт положительного статуса.
+68. Неопределённость неизвестна — статус within-tolerance не присваивается.
+69. Корреляция неопределённостей учитывается, если применяемая формула этого требует.
+70. NaN/Inf/missing values имеют явную политику.
+71. Stochastic workflow не признаётся по одному удачному повтору.
+72. Seed и RNG version сохраняются, но не гарантируют cross-platform identity.
+73. Один провал обязательной метрики исключает REPRODUCED status.
+74. Агрегированный score не скрывает критический провал отдельного критерия.
+
+### F. Безопасность, приватность и отрицательные результаты
+
+75. Проверка пакета не исполняет workflow.
+76. Недоверенный workflow не исполняется автоматически при импорте.
+77. Replay без sandbox policy блокируется.
+78. Недекларированный network access запрещается policy.
+79. Привилегированный контейнер требует explicit exception и review.
+80. Secret-like environment variables не сохраняются открыто.
+81. Redaction map не попадает в публичный пакет без отдельного допуска.
+82. Replay failure сохраняется как evidence.
+83. Partial replay не превращается в successful replay.
+84. Перезапись original output запрещена.
+85. Изменение исходного event history обнаруживается integrity check.
+86. Ограничение CPU/RAM/disk/time применяется до запуска.
+
+### G. Сквозная и независимая валидация
+
+87. AL-186 report содержит ссылки на original/replay run и environment manifests.
+88. Повторная проверка отчёта возможна без исходной SQLite DB, если все нужные артефакты включены.
+89. Внешний reviewer может проверить digest входов/выходов.
+90. Независимый comparator implementation даёт тот же verdict на опубликованном fixture corpus.
+91. Минимум один deterministic fixture повторяется на отдельной машине.
+92. Минимум один numeric fixture сравнивается по заранее заданному uncertainty profile.
+93. Минимум один stochastic fixture проверяется серией запусков и заранее зарегистрированным статистическим критерием.
+94. Для каждого неизвестного поля report показывает, как оно ограничивает заключение.
+95. Package validator проверяет все AL-186 artifacts, включённые в AL-185.
+96. Privacy review документирует исключённые данные и остаточный риск.
+97. В отчёте явно указано, что reproducibility не доказывает scientific validity.
+98. Все статусы и отрицательные результаты сохраняются append-only.
+
+## 4. Критерии приёмки
+
+EXP-118 не закрывается только unit harness. Требуется:
+
+- все применимые сценарии выполнены локально и результат каждого зафиксирован;
+- deterministic replay проведён на отдельном host;
+- comparator profile зафиксирован до replay;
+- numeric profile имеет документированные единицы и модель неопределённости;
+- stochastic profile имеет несколько независимых попыток и заранее заданный критерий;
+- provenance и artifact integrity проверены независимо;
+- privacy/sandbox review завершён;
+- все отклонения, неизвестные поля и ограничения опубликованы;
+- CI/GitHub Actions не используются без явного разрешения владельца.
+
+## 5. Текущее состояние
+
+Все 98 сценариев — NOT_STARTED. Код, harness, результаты локального запуска, независимые исполнения и внешние attestations не заявляются. AL-186 остаётся L1 до фактической реализации и проверки.
