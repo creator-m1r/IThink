@@ -3255,8 +3255,8 @@ EXP-118 не закрывается только unit harness. Требуетс�
 2324. Merge node сохраняет обе parent edges.
 2325. При merge commit продвигается только target branch.
 2326. Две независимые ветви могут развиваться независимо.
-2327. Данные разных моделей изолированы.
-2328. Operation journal изолирован по модели.
+2327. Создание новой ветви на существующей вершине выполняется атомарно.
+2328. Данные разных моделей и operation journal изолированы.
 2329. Некорректная entity delta отклоняется.
 2330. Повтор entity ID внутри node отклоняется.
 2331. ROOT нельзя записать через commitNode.
@@ -3271,6 +3271,8 @@ EXP-118 не закрывается только unit harness. Требуетс�
 - Branch update использует expected head и pointer version.
 - Идемпотентность привязана к полному operation fingerprint.
 - Узлы и связи неизменяемы на уровне runtime DB privileges; mutable только branch pointer и operation state.
+- Новый branch pointer можно атомарно создать на существующей вершине.
+- Model registry фиксирует единственный canonical root; node/change metadata сохраняется без потери при round trip.
 - Merge node хранит оба parent edges, но один commit продвигает только target branch.
 - Crash recovery не выполняется автоматически; STARTED операции только инспектируются.
 - Migration 060 — предложение, не выполнено.
