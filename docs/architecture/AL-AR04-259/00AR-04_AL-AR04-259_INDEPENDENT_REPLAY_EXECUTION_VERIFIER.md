@@ -64,7 +64,7 @@ Must independently verify the isolation backend identity, policy digest, isolati
 
 Must resolve each immutable artifact reference, read actual bytes, verify byte length and SHA-256, compare the complete manifest to the terminal AL-182 event and confirm that no artifact was silently replaced or omitted. A manifest's self-digest without access to the underlying bytes is insufficient.
 
-All five provider interfaces are deployment contracts only. This repository does not yet contain production checkpoint, hardware attestation, sandbox attestation or artifact-resolution services.
+All five provider interfaces are deployment contracts only. This repository does not yet contain production checkpoint, approval-trust/revocation, hardware attestation, sandbox attestation or artifact-resolution services.
 
 ## 4. Event reconstruction
 
@@ -235,7 +235,7 @@ Implemented in this change:
 - process and isolation ID continuity checks;
 - independent target, isolation and artifact provider interfaces;
 - explicit rejection on missing, duplicate, mismatched or unavailable evidence;
-- 18 authored preflight assertions (NOT RUN).
+- 16 authored preflight assertions (NOT RUN).
 
 Not implemented:
 - production external checkpoint witness;
