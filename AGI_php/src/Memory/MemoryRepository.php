@@ -296,7 +296,30 @@ final class MemoryRepository
             }
             $manifestContent = $manifestRecord['content'];
             $didHash = hash('sha256', self::encodeCanonical($record['content']));
+            $manifestFields = [
+                'manifest_schema_version','manifest_id','manifest_revision','dossier_ref','dossier_content_hash',
+                'batch_ref','batch_snapshot_sha256','binding_receipt','binding_receipt_sha256',
+                'consistency_model','inputs','optional_unresolved_request_ids','optional_unused_request_ids',
+                'created_by','change_reason',
+            ];
+            if (count($manifestContent) !== count($manifestFields)) {
+                throw new InvalidArgumentException('DID_PROVENANCE_MANIFEST_SCHEMA_INVALID');
+            }
+            foreach ($manifestFields as $field) {
+                if (!array_key_exists($field, $manifestContent)) throw new InvalidArgumentException('DID_PROVENANCE_MANIFEST_SCHEMA_INVALID');
+            }
             if (($manifestContent['manifest_schema_version'] ?? null) !== '1.0.0'
+                || ($manifestContent['manifest_id'] ?? null) !== $manifestRecord['record_id']
+                || !is_int($manifestContent['manifest_revision'] ?? null) || $manifestContent['manifest_revision'] < 1
+                || !is_array($manifestContent['dossier_ref'] ?? null)
+                || count($manifestContent['dossier_ref']) !== 4
+                || !is_array($manifestContent['optional_unresolved_request_ids'] ?? null)
+                || !array_is_list($manifestContent['optional_unresolved_request_ids'])
+                || !is_array($manifestContent['optional_unused_request_ids'] ?? null)
+                || !array_is_list($manifestContent['optional_unused_request_ids'])
+                || ($manifestContent['optional_unresolved_request_ids'] ?? null) !== ($manifestContent['binding_receipt']['optional_unresolved_request_ids'] ?? null)
+                || ($manifestContent['optional_unused_request_ids'] ?? null) !== ($manifestContent['binding_receipt']['optional_unused_request_ids'] ?? null)
+                || ($manifestContent['manifest_schema_version'] ?? null) !== '1.0.0'
                 || ($manifestContent['dossier_content_hash'] ?? null) !== $didHash
                 || !is_array($manifestContent['dossier_ref'] ?? null)
                 || !is_array($manifestContent['binding_receipt'] ?? null)
@@ -791,6 +814,9 @@ final class MemoryRepository
             ]);
         }
 
+        if (($manifestContent['manifest_revision'] ?? null) !== $manifestVersion) {
+            throw new InvalidArgumentException('DID_PROVENANCE_MANIFEST_REVISION_CONFLICT');
+        }
         $collision = $this->pdo->prepare('SELECT relation_id FROM memory_relations WHERE relation_id=:id');
         $collision->execute([':id' => $prepared['relation_id']]);
         if ($collision->fetchColumn() !== false) throw new InvalidArgumentException('DID_PROVENANCE_RELATION_CONFLICT');
