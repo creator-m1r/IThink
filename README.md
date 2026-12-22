@@ -501,7 +501,7 @@ AL-186: спецификация L1 и начальный PHP-срез (Environm
 - [EXP-192 — проверка сохранения Derived Insight Dossier и первого сквозного контура](docs/experiments/192_AL272_68_DERIVED_INSIGHT_PERSISTENCE_AND_VERTICAL_SLICE_VALIDATION_PLAN.md) — 73 индивидуальных сценария; NOT_STARTED.
 - [EXP-191 — проверка интеграции объяснений и производных научных выводов](docs/experiments/191_AL272_67_EXPLANATORY_INTEGRATION_AND_DERIVED_INSIGHT_VALIDATION_PLAN.md) — 64 индивидуальных сценария в восьми группах; NOT_STARTED.
 - **AL-AR04-272-69 — Derived Insight Dossier Validation:** [спецификация](docs/architecture/00AR-04_AL-AR04-272-69_DERIVED_INSIGHT_DOSSIER_VALIDATION.md) — детерминированная проверка схемы DID, точных ObjectRef, происхождения и эпистемических типов узлов, целостности рёбер, шагов вывода, циклов зависимостей, полноты обязательств и ресурсных бюджетов; не подтверждает истинность и не продвигает знания. Реализация `DerivedInsightDossierValidator` и тестовый источник с 67 утверждениями добавлены; выполнение и PHP lint не подтверждены.
-- [EXP-193 — проверка валидатора Derived Insight Dossier](docs/experiments/193_AL272_69_DERIVED_INSIGHT_DOSSIER_VALIDATOR_VALIDATION_PLAN.md) — 72 сценария в девяти группах; NOT_STARTED.
+- [EXP-193 — проверка валидатора Derived Insight Dossier](docs/experiments/193_AL272_69_DERIVED_INSIGHT_DOSSIER_VALIDATOR_VALIDATION_PLAN.md) — 75 сценариев в девяти группах; NOT_STARTED.
 
 
 ## Построение графа знаний и семантическая интеграция
