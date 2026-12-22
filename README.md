@@ -71,6 +71,7 @@ IThink — не утверждение, что мозг работает как 
 - [Research 15 — сравнительная нейронаука и когнитивные алгоритмы животных](docs/sources/15_COMPARATIVE_NEUROSCIENCE_AND_CROSS_SPECIES_COGNITIVE_ALGORITHMS.md) — исследования гиппокампальных карт и replay, птичьего паллиума, грибовидных тел насекомых, центрального комплекса и распределённого управления осьминога.
 - [Research 16 — иерархическая память и выборочная консолидация](docs/sources/16_HIERARCHICAL_MEMORY_REPRESENTATIONS_AND_SELECTIVE_CONSOLIDATION.md) — генеративная реконструкция, приоритет повторного анализа, происхождение элементов памяти и защита от схемных искажений.
 - [Research 17 — внимание, приоритетный отбор и когнитивный контроль](docs/sources/17_ATTENTION_PRIORITY_SELECTION_AND_COGNITIVE_CONTROL.md) — распределённый контроль внимания, priority maps, переориентация, история выбора и локальная обработка.
+- [Research 18 — внутренние модели, предсказание и контрфактическое рассуждение](docs/sources/18_INTERNAL_MODELS_PREDICTION_ERROR_AND_COUNTERFACTUAL_REASONING.md) — forward/inverse models, hippocampal replay и planning, prediction error, причинные вмешательства и сценарии будущего.
 
 ## Документация
 
@@ -349,6 +350,8 @@ IThink — не утверждение, что мозг работает как 
 - [EXP-120 — проверка AL-AR04-245](docs/experiments/120_AL245_HIERARCHICAL_MEMORY_VALIDATION_PLAN.md) — 50 сценариев, все NOT_STARTED; код и CI не запускались.
 - **AL-AR04-246 — система внимания, приоритетного отбора и управления когнитивными ресурсами:** [спецификация](docs/architecture/00AR-04_AL-AR04-246_ATTENTION_CONTROL_AND_COGNITIVE_RESOURCE_ALLOCATION.md) — 24 алгоритма, 40 инвариантов и 60 сценариев; единый контур внимания, объяснимые приоритеты, сохранение контекста и координация с scheduler; L1.
 - [EXP-121 — проверка AL-AR04-246](docs/experiments/121_AL246_ATTENTION_CONTROL_VALIDATION_PLAN.md) — 60 сценариев, все NOT_STARTED; код и CI не запускались.
+- **AL-AR04-247 — внутренняя модель мира, предсказание и контрфактическая симуляция:** [спецификация](docs/architecture/00AR-04_AL-AR04-247_INTERNAL_WORLD_MODEL_PREDICTION_AND_COUNTERFACTUAL_SIMULATION.md) — 24 алгоритма, 40 инвариантов и 60 сценариев; версии world model, прогнозы, rollouts, контрфактические ветви и проверка фактическими исходами; L1.
+- [EXP-122 — проверка AL-AR04-247](docs/experiments/122_AL247_WORLD_MODEL_VALIDATION_PLAN.md) — 60 сценариев, все NOT_STARTED; код и CI не запускались.
 - **SQL Semantic Knowledge Learning:** [контракт](docs/architecture/08_SQL_SEMANTIC_KNOWLEDGE_LEARNING_AND_WORLD_MODEL.md) — проектируемые SQL-сущности для Learning Episodes, claims, entities, mentions, concepts, relations, evidence, hypotheses, algorithm candidates и world-model revisions; миграция 007 требует предварительной сверки с текущими migrations 001–006.
 - **EXP-98:** [план проверки автономного самообучения](docs/experiments/98_AUTONOMOUS_SELF_LEARNING_VALIDATION_PLAN.md) — 100 ручных сценариев; все NOT_STARTED; GitHub Actions не запускать.
 
