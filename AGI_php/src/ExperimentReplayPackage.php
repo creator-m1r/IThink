@@ -145,7 +145,8 @@ final class ExperimentReplayPackage
 
         foreach (['provenance' => 'PROVENANCE', 'environment' => 'ENVIRONMENT'] as $field => $kind) {
             $envelope = $package[$field] ?? null;
-            if (!is_array($envelope) || !is_array($envelope['content'] ?? null)
+            if (!is_array($envelope) || ($envelope['envelope_type'] ?? null) !== $kind
+                || !is_array($envelope['content'] ?? null)
                 || !is_string($envelope['content_sha256'] ?? null)) {
                 return $this->failure('AL254_' . $kind . '_ENVELOPE_INVALID');
             }
@@ -220,10 +221,17 @@ final class ExperimentReplayPackage
                     return ['status' => 'AL254_ARTIFACT_REFERENCE_INVALID'];
                 }
                 $id = $ref['artifact_id'];
-                if (isset($references[$id]) && $references[$id]['sha256'] !== ($ref['sha256'] ?? null)) {
+                if (isset($references[$id])
+                    && self::canonicalPackageJson($references[$id]) !== self::canonicalPackageJson($ref)) {
                     return ['status' => 'AL254_ARTIFACT_ID_COLLISION', 'artifact_id' => $id];
                 }
                 $references[$id] = $ref;
+            }
+        }
+
+        foreach ($artifactBytes as $providedId => $_bytes) {
+            if (!is_string($providedId) || !isset($references[$providedId])) {
+                return ['status' => 'AL254_UNREFERENCED_ARTIFACT_BYTES', 'artifact_id' => $providedId];
             }
         }
 
