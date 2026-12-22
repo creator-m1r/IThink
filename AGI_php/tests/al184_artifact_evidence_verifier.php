@@ -33,6 +33,14 @@ $events = [[
     'artifact_refs' => [$rawRef],
 ]];
 $verifier = new ArtifactEvidenceVerifier(new ArtifactStoreResolver($base));
+$captureContext = [
+    'equipment_ref' => ['id' => 'RIG-01', 'version' => '2'],
+    'calibration_ref' => ['id' => 'CAL-07', 'version' => '1'],
+    'acquisition_software_ref' => ['id' => 'DAQ-APP', 'version' => '4.2'],
+    'capture_method' => 'direct sensor export',
+    'operator_id' => 'operator:test',
+];
+$events[0]['payload'] = ['capture_context' => $captureContext];
 $report = $verifier->verify($events);
 al184Check($report['status'] === 'AL184_BYTE_INTEGRITY_VERIFIED', 'existing raw artifact with matching SHA-256 and byte length verifies');
 al184Check($report['verified_artifact_count'] === 1, 'verified artifact count is explicit');
@@ -41,26 +49,26 @@ al184Check($report['claims']['measurement_authenticity_verified'] === false, 'by
 $missing = $rawRef;
 $missing['artifact_id'] = 'ART-MISSING';
 $missing['locator'] = 'artifact-store://experiment/not-present.bin';
-$missingReport = $verifier->verify([['event_id' => 'EV-184-02', 'artifact_refs' => [$missing]]]);
+$missingReport = $verifier->verify([['event_id' => 'EV-184-02', 'event_type' => 'RAW_ARTIFACT_REGISTERED', 'payload' => ['capture_context' => $captureContext], 'artifact_refs' => [$missing]]]);
 al184Check($missingReport['status'] === 'AL184_INCOMPLETE', 'missing artifact produces incomplete package status');
 
 $tampered = $rawRef;
 $tampered['artifact_id'] = 'ART-TAMPERED';
 $tampered['sha256'] = str_repeat('0', 64);
-$tamperReport = $verifier->verify([['event_id' => 'EV-184-03', 'artifact_refs' => [$tampered]]]);
+$tamperReport = $verifier->verify([['event_id' => 'EV-184-03', 'event_type' => 'RAW_ARTIFACT_REGISTERED', 'payload' => ['capture_context' => $captureContext], 'artifact_refs' => [$tampered]]]);
 al184Check($tamperReport['status'] === 'AL184_FAILED', 'SHA-256 mismatch is a hard integrity failure');
 al184Check($tamperReport['artifact_reports']['ART-TAMPERED']['status'] === 'SHA256_MISMATCH', 'hash mismatch is reported per artifact');
 
 $wrongLength = $rawRef;
 $wrongLength['artifact_id'] = 'ART-WRONG-LENGTH';
 $wrongLength['byte_length']++;
-$lengthReport = $verifier->verify([['event_id' => 'EV-184-04', 'artifact_refs' => [$wrongLength]]]);
+$lengthReport = $verifier->verify([['event_id' => 'EV-184-04', 'event_type' => 'RAW_ARTIFACT_REGISTERED', 'payload' => ['capture_context' => $captureContext], 'artifact_refs' => [$wrongLength]]]);
 al184Check($lengthReport['status'] === 'AL184_FAILED', 'byte-length mismatch is a hard integrity failure');
 
 $unsupported = $rawRef;
 $unsupported['artifact_id'] = 'ART-REMOTE';
 $unsupported['locator'] = 'https://example.invalid/raw.bin';
-$remoteReport = $verifier->verify([['event_id' => 'EV-184-05', 'artifact_refs' => [$unsupported]]]);
+$remoteReport = $verifier->verify([['event_id' => 'EV-184-05', 'event_type' => 'RAW_ARTIFACT_REGISTERED', 'payload' => ['capture_context' => $captureContext], 'artifact_refs' => [$unsupported]]]);
 al184Check($remoteReport['status'] === 'AL184_INCOMPLETE', 'network and arbitrary URL locators are not followed');
 
 $derived = $rawRef;
@@ -74,7 +82,7 @@ $derived['derivation'] = [
     'created_by_event_id' => 'EV-184-06',
 ];
 $lineageReport = $verifier->verify([
-    ['event_id' => 'EV-184-01', 'artifact_refs' => [$rawRef]],
+    ['event_id' => 'EV-184-01', 'event_type' => 'RAW_ARTIFACT_REGISTERED', 'payload' => ['capture_context' => $captureContext], 'artifact_refs' => [$rawRef]],
     ['event_id' => 'EV-184-06', 'artifact_refs' => [$derived]],
 ]);
 al184Check($lineageReport['lineage']['edge_count'] === 1, 'derived artifact is linked to its exact source artifact');
@@ -92,9 +100,11 @@ al184Check($incompleteReport['status'] === 'AL184_INCOMPLETE', 'derived artifact
 $cycleA = $derived;
 $cycleA['artifact_id'] = 'ART-CYCLE-A';
 $cycleA['source_artifact_ids'] = ['ART-CYCLE-B'];
+$cycleA['derivation']['created_by_event_id'] = 'EV-184-08';
 $cycleB = $derived;
 $cycleB['artifact_id'] = 'ART-CYCLE-B';
 $cycleB['source_artifact_ids'] = ['ART-CYCLE-A'];
+$cycleB['derivation']['created_by_event_id'] = 'EV-184-08';
 $cycleReport = $verifier->verify([
     ['event_id' => 'EV-184-08', 'artifact_refs' => [$cycleA, $cycleB]],
 ]);
@@ -110,7 +120,7 @@ $duplicateReport = $verifier->verify([
     ['event_id' => 'EV-184-10', 'artifact_refs' => [$rawRef]],
     ['event_id' => 'EV-184-11', 'artifact_refs' => [$rawRef]],
 ]);
-al184Check($duplicateReport['status'] === 'AL184_INCOMPLETE', 'duplicate artifact IDs are surfaced instead of overwritten');
+al184Check($duplicateReport['status'] === 'AL184_FAILED', 'duplicate artifact IDs invalidate the evidence package instead of overwriting records');
 
 $invalidCollection = $verifier->verify(['not-an-event']);
 al184Check($invalidCollection['violations'] !== [], 'malformed event entries are reported');
