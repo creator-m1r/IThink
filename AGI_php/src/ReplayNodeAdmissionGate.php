@@ -167,20 +167,15 @@ final class ReplayNodeAdmissionGate
                 'request_sha256' => $requestDigest,
                 'target_environment_id' => $targetManifest['environment_id'],
                 'target_manifest_sha256' => $targetDigest,
-                'admission_report_sha256' => null,
                 'allowed_decisions' => ['APPROVE', 'REJECT', 'REQUEST_MORE_EVIDENCE'],
                 'execution_authorized' => false,
             ];
         }
 
         try {
+            // Self-digest covers the complete report body before this field
+            // is attached; it deliberately has no recursive self-reference.
             $report['report_sha256'] = hash('sha256', ReplayPlanValidator::canonicalJson($report));
-            if (isset($report['approval_request'])) {
-                $report['approval_request']['admission_report_sha256'] = $report['report_sha256'];
-                $report['report_sha256'] = hash('sha256', ReplayPlanValidator::canonicalJson($report));
-                $report['approval_request']['admission_report_sha256'] = $report['report_sha256'];
-                $report['report_sha256'] = hash('sha256', ReplayPlanValidator::canonicalJson($report));
-            }
         } catch (\Throwable $error) {
             return $this->failure('AL256_REPORT_CANONICALIZATION_FAILED', [
                 'exception_type' => get_class($error),
@@ -261,7 +256,18 @@ final class ReplayNodeAdmissionGate
         $checks = [];
         $unknown = [];
         $incompatible = [];
-        foreach (['max_memory_bytes' => 'resource_limits.process_memory_limit_bytes'] as $requiredKey => $path) {
+        $supported = ['max_memory_bytes' => 'resource_limits.process_memory_limit_bytes'];
+        foreach (array_keys($constraints) as $constraintKey) {
+            if (!isset($supported[$constraintKey])) {
+                $unknown[] = 'unsupported_resource_constraint:' . (string) $constraintKey;
+                $checks[] = [
+                    'requirement' => (string) $constraintKey,
+                    'status' => 'NOT_EVALUATED',
+                    'reason' => 'No AL-256 evaluator is registered for this resource constraint.',
+                ];
+            }
+        }
+        foreach ($supported as $requiredKey => $path) {
             if (!array_key_exists($requiredKey, $constraints)) {
                 continue;
             }
