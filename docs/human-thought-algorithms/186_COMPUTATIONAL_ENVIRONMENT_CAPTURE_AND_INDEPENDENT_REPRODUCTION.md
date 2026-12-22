@@ -397,8 +397,8 @@ Comparator не читает файлы, не проверяет artifact bytes 
 - `AGI_php/tests/al186_environment_independence.php` — harness с 33 assertions.
 - `AGI_php/tests/al186_reproduction_comparator.php` — harness с 29 assertions.
 - `AGI_php/tests/al186_reproducibility_evidence.php` — сквозной harness с 33 assertions.
-- `AGI_php/tests/al186_reproducibility_report.php` — harness report builder с 32 assertions.
-- Все восемь harness зарегистрированы в локальном `AGI_php/tests/run.php`; 243 assertions написаны, но не запускался.
+- `AGI_php/tests/al186_reproducibility_report.php` — harness report builder с 33 assertions.
+- Все восемь harness зарегистрированы в локальном `AGI_php/tests/run.php`; 244 assertions написаны, но не запускался.
 
 EnvironmentIndependenceAssessor намеренно не доказывает независимость физического узла: различие machine identifiers остаётся неаутентифицированным наблюдением. Совпадение runtime, зависимостей, библиотек, контейнера или внешних сервисов фиксируется как возможная общая причина. Неизвестное не трактуется как независимость.
 
@@ -421,7 +421,7 @@ ReproducibilityReportBuilder строит отдельный digest-linked repor
 - source report canonical JSON SHA-256 сохраняется как provenance reference;
 - все известные проверки отображаются как PASS, FAIL или UNKNOWN; отсутствующее поле не считается PASS;
 - issues, warnings, event history, artifact verification, environment independence, required-match comparisons и acceptance state сохраняются раздельно;
-- original source claims сохраняются отдельно от bounded claims итогового report; противоречивый положительный source claim без complete status не переносится в итоговый verdict;
+- original source claims сохраняются отдельно от bounded claims итогового report; положительный source verdict требует согласованных claims, пустого issues list, всех критических checks=true, ALL_MATCHED, VERIFIED artifact status и нулевого числа acceptance criteria; противоречивый статус не переносится в итоговый verdict;
 - итоговый report получает собственный SHA-256, вычисляемый по canonical JSON без поля report_sha256;
 - builder не повторяет верификацию bundle, не доказывает авторство и не подменяет verifier.
 
