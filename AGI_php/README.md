@@ -416,7 +416,7 @@ The package contains:
 - SHA-256 tag manifest;
 - RO-Crate 1.2 JSON-LD metadata describing every payload file.
 
-An AL-184 incomplete report may produce an explicitly `INCOMPLETE` research object; unverified files are omitted and listed. An AL-184 hard failure blocks packaging. A valid BagIt container is not proof of scientific validity, measurement authenticity, package authenticity or independent reproducibility. The implementation does not execute workflows, fetch remote resources, sign packages or create ZIP/TAR archives.
+An AL-184 incomplete report may produce an explicitly `INCOMPLETE` research object; unverified files are omitted and listed. An AL-184 hard failure blocks packaging. Protocol/hypothesis documents and software, workflow, calibration or environment dependencies are embedded only when registered as AL-182 artifact refs; otherwise their references remain visible but are not dereferenced. A valid BagIt container is not proof of scientific validity, measurement authenticity, package authenticity or independent reproducibility. The implementation does not execute workflows, fetch remote resources, sign packages or create ZIP/TAR archives.
 
 ```php
 use IThink\AgiPhp\ArtifactStoreResolver;
