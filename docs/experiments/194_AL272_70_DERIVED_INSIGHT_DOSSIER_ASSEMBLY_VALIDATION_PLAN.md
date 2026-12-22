@@ -153,7 +153,7 @@ Total: 77 scenarios in 8 groups.
 - Focused harness: AGI_php/tests/al272_70_derived_insight_dossier_assembly.php
 - Architecture: docs/architecture/00AR-04_AL-AR04-272-70_DERIVED_INSIGHT_DOSSIER_ASSEMBLY_SERVICE.md
 
-The focused harness currently contains 48 authored assertions and has NOT RUN. The 77 EXP-194 scenarios are planned, not executed. PHP lint and CI have NOT RUN.
+The focused harness currently contains 53 authored assertions and has NOT RUN. The 77 EXP-194 scenarios are planned, not executed. PHP lint and CI have NOT RUN.
 
 ## 6. Result ledger
 
