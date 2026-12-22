@@ -46,8 +46,11 @@ final class TransactionalDagKnowledgeRepository
             return $this->failure('INVALID_INPUT','COMMIT_ARGUMENT_INVALID');
         if(($node['model_id']??null)!==$modelId||!is_string($node['node_id']??null)||$node['node_id']==='')
             return $this->failure('INVALID_INPUT','NODE_MODEL_OR_ID_INVALID');
-        if(!is_array($node['parents']??null)||!is_array($node['changes']??null))
+        if(!is_array($node['parents']??null)||!array_is_list($node['parents'])
+            ||!is_array($node['changes']??null)||!array_is_list($node['changes']))
             return $this->failure('INVALID_INPUT','NODE_PARENTS_OR_CHANGES_INVALID');
+        foreach($node['changes'] as $change)if(!is_array($change))
+            return $this->failure('INVALID_INPUT','NODE_CHANGE_RECORD_INVALID');
 
         $node=$this->normalizeNode($node);
         $node=$this->engine->sealNode($node);
@@ -203,16 +206,18 @@ final class TransactionalDagKnowledgeRepository
             if(!isset($nodes[$edge['child_node_id']]))throw new \RuntimeException('PARENT_EDGE_CHILD_MISSING');
             $nodes[$edge['child_node_id']]['parents'][]=$edge['parent_node_id'];
         }
-        $changes=$this->pdo->prepare('SELECT node_id,entity_id,operation,base_fingerprint,value_fingerprint,resolution_kind'
+        $changes=$this->pdo->prepare('SELECT node_id,entity_id,operation,base_fingerprint,value_fingerprint,resolution_kind,change_metadata_json'
             .' FROM '.self::CHANGES.' WHERE model_id=:model ORDER BY node_id,entity_id');
         $changes->execute(['model'=>$modelId]);
         foreach($changes->fetchAll(PDO::FETCH_ASSOC) as $change){
             if(!isset($nodes[$change['node_id']]))throw new \RuntimeException('CHANGE_NODE_MISSING');
+            $metadata=json_decode((string)$change['change_metadata_json'],true,512,JSON_THROW_ON_ERROR);
+            if(!is_array($metadata))throw new \\RuntimeException('CHANGE_METADATA_INVALID');
             $nodes[$change['node_id']]['changes'][]=[
                 'entity_id'=>$change['entity_id'],'operation'=>$change['operation'],
                 'base_fingerprint'=>$change['base_fingerprint'],'value_fingerprint'=>$change['value_fingerprint'],
                 'resolution'=>$change['resolution_kind']==='EXPLICIT'?'EXPLICIT':null
-            ];
+            ]+$metadata;
         }
         $branches=$this->pdo->prepare('SELECT branch_name,head_node_id FROM '.self::BRANCHES
             .' WHERE model_id=:model ORDER BY branch_name');
@@ -293,12 +298,16 @@ final class TransactionalDagKnowledgeRepository
     private function insertChanges(array $node): void
     {
         $stmt=$this->pdo->prepare('INSERT INTO '.self::CHANGES
-            .' (model_id,node_id,entity_id,operation,base_fingerprint,value_fingerprint,resolution_kind)'
-            .' VALUES (:model,:node,:entity,:operation,:base,:value,:resolution)');
-        foreach($node['changes'] as $change)$stmt->execute([
-            'model'=>$node['model_id'],'node'=>$node['node_id'],'entity'=>$change['entity_id'],
-            'operation'=>$change['operation'],'base'=>$change['base_fingerprint']??null,
-            'value'=>$change['value_fingerprint'],'resolution'=>($change['resolution']??null)==='EXPLICIT'?'EXPLICIT':'NONE']);
+            .' (model_id,node_id,entity_id,operation,base_fingerprint,value_fingerprint,resolution_kind,change_metadata_json)'
+            .' VALUES (:model,:node,:entity,:operation,:base,:value,:resolution,:metadata)');
+        foreach($node['changes'] as $change){
+            $metadata=$change;foreach(['entity_id','operation','base_fingerprint','value_fingerprint','resolution'] as $field)unset($metadata[$field]);
+            $stmt->execute([
+                'model'=>$node['model_id'],'node'=>$node['node_id'],'entity'=>$change['entity_id'],
+                'operation'=>$change['operation'],'base'=>$change['base_fingerprint']??null,
+                'value'=>$change['value_fingerprint'],'resolution'=>($change['resolution']??null)==='EXPLICIT'?'EXPLICIT':'NONE',
+                'metadata'=>$this->encode($metadata)]);
+        }
     }
     private function insertStartedOperation(string $id,string $model,string $branch,string $head,int $version,string $node,string $fingerprint): void
     {
