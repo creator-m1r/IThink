@@ -93,6 +93,27 @@ al186ExecutionCheck($valid['claims']['execution_authenticity_verified'] === fals
 al186ExecutionCheck($valid['claims']['artifact_bytes_verified'] === false, 'artifact references do not verify external bytes');
 al186ExecutionCheck($valid['claims']['reproduction_established'] === false, 'one original run does not establish reproduction');
 al186ExecutionCheck($valid['claims']['scientific_validity_verified'] === false, 'execution record does not establish scientific validity');
+$emptyEvents = $record;
+$emptyEvents['event_refs'] = [];
+al186ExecutionCheck(
+    in_array('EVENT_REFERENCES_MUST_BE_NON_EMPTY_LIST', array_column($validator->validate(ExecutionRecordValidator::seal($emptyEvents))['issues'], 'code'), true),
+    'execution record must link to AL-182 events'
+);
+
+$emptySteps = $record;
+$emptySteps['step_records'] = [];
+al186ExecutionCheck(
+    in_array('STEP_RECORDS_MUST_BE_NON_EMPTY_LIST', array_column($validator->validate(ExecutionRecordValidator::seal($emptySteps))['issues'], 'code'), true),
+    'execution record must preserve the workflow step history'
+);
+
+$successfulRunWithFailure = $record;
+$successfulRunWithFailure['step_records'][0]['status'] = 'FAILED';
+al186ExecutionCheck(
+    in_array('SUCCESS_RUN_CONTAINS_FAILED_STEP', array_column($validator->validate(ExecutionRecordValidator::seal($successfulRunWithFailure))['issues'], 'code'), true),
+    'successful run cannot contain a failed or timed-out step'
+);
+
 
 $tampered = $sealed;
 $tampered['resolved_parameters']['seed'] = 99;
@@ -260,4 +281,4 @@ al186ExecutionCheck(
     'empty execution record identity is rejected'
 );
 
-echo "AL-186 execution record harness: 29 assertions authored.\n";
+echo "AL-186 execution record harness: 32 assertions authored.\n";
