@@ -32,6 +32,8 @@ final class DagAwareKnowledgeHistoryEngine
             }
             if(isset($byId[$id])){$findings[]=$this->finding('STRUCTURE','DUPLICATE_NODE_ID',['node_id'=>$id]);continue;}
             $byId[$id]=$node;
+            if(!in_array($node['node_kind']??null,['ROOT','CHANGE','MERGE'],true))
+                $findings[]=$this->finding('STRUCTURE','NODE_KIND_INVALID',['node_id'=>$id]);
             if(count($parents)!==count(array_unique($parents,SORT_REGULAR)))
                 $findings[]=$this->finding('STRUCTURE','DUPLICATE_PARENT_EDGE',['node_id'=>$id]);
             if(count($parents)===0&&($node['node_kind']??'ROOT')!=='ROOT')
@@ -41,11 +43,18 @@ final class DagAwareKnowledgeHistoryEngine
             $fingerprint=$node['payload_fingerprint']??null;
             if(!is_string($fingerprint)||!preg_match('/^[a-f0-9]{64}$/',$fingerprint))
                 $findings[]=$this->finding('INTEGRITY','NODE_PAYLOAD_FINGERPRINT_INVALID',['node_id'=>$id]);
-            foreach($node['changes']??[] as $changePosition=>$change){
+            $nodeFingerprint=$node['node_fingerprint']??null;$unsignedNode=$node;unset($unsignedNode['node_fingerprint']);
+            if(!is_string($nodeFingerprint)||!preg_match('/^[a-f0-9]{64}$/',$nodeFingerprint)
+                ||!hash_equals((string)$nodeFingerprint,$this->digest($unsignedNode)))
+                $findings[]=$this->finding('INTEGRITY','NODE_FINGERPRINT_MISMATCH',['node_id'=>$id]);
+            if(!is_array($node['changes']??[]))
+                $findings[]=$this->finding('STRUCTURE','NODE_CHANGES_NOT_ARRAY',['node_id'=>$id]);
+            foreach(is_array($node['changes']??[]) ? $node['changes'] : [] as $changePosition=>$change){
                 if(!is_array($change)||!is_string($change['entity_id']??null)||$change['entity_id']===''
                     ||!in_array($change['operation']??null,self::OPERATIONS,true)
                     ||!array_key_exists('value_fingerprint',$change)
-                    ||($change['value_fingerprint']!==null&&!preg_match('/^[a-f0-9]{64}$/',(string)$change['value_fingerprint'])))
+                    ||($change['value_fingerprint']!==null&&!preg_match('/^[a-f0-9]{64}$/',(string)$change['value_fingerprint']))
+                    ||(($change['base_fingerprint']??null)!==null&&!preg_match('/^[a-f0-9]{64}$/',(string)$change['base_fingerprint'])))
                     $findings[]=$this->finding('STRUCTURE','NODE_CHANGE_RECORD_INVALID',['node_id'=>$id,'position'=>$changePosition]);
             }
         }
@@ -143,11 +152,18 @@ final class DagAwareKnowledgeHistoryEngine
         if(($plan['schema']??null)!=='ithink.knowledge-merge-plan'
             ||!preg_match('/^[a-f0-9]{64}$/',$payloadFingerprint)||$nodeId==='')
             return ['status'=>'INVALID_MERGE_INPUT'];
+        $unsignedPlan=$plan;unset($unsignedPlan['plan_fingerprint']);
+        if(!is_string($plan['plan_fingerprint']??null)
+            ||!hash_equals($this->digest($unsignedPlan),$plan['plan_fingerprint']))
+            return ['status'=>'TAMPERED_MERGE_PLAN'];
         $current=$this->planMerge($graph,(string)$plan['source_branch'],(string)$plan['target_branch']);
         if(!in_array($current['status']??null,['MERGE_READY','MERGE_CONFLICTS'],true)
             ||!hash_equals((string)($current['plan']['plan_fingerprint']??''),(string)($plan['plan_fingerprint']??'')))
             return ['status'=>'STALE_MERGE_PLAN'];
-        $changes=$plan['merged_changes']??[];$unresolved=[];
+        $changes=$plan['merged_changes']??[];$unresolved=[];$conflictIds=[];
+        foreach($plan['conflicts']??[] as $conflict)$conflictIds[]=$conflict['entity_id']??null;
+        foreach(array_keys($resolutions) as $resolutionId)
+            if(!in_array($resolutionId,$conflictIds,true))return ['status'=>'UNEXPECTED_RESOLUTION_ENTITY','entity_id'=>$resolutionId];
         foreach($plan['conflicts']??[] as $conflict){
             $entity=$conflict['entity_id'];
             if(!isset($resolutions[$entity])||!is_array($resolutions[$entity])
