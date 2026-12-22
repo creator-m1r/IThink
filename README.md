@@ -370,6 +370,8 @@ IThink — не утверждение, что мозг работает как 
 - [EXP-129 — испытания AL-253](docs/experiments/129_AL253_REPLAY_REPRODUCIBILITY_VALIDATION_PLAN.md) — 68 сценариев, все NOT_STARTED.
 - **AL-AR04-254 — интеграция оценки переноса с исследовательским пакетом:** [спецификация](docs/architecture/00AR-04_AL-AR04-254_PORTABLE_EXPERIMENT_REPLAY_PACKAGE.md) — 20 алгоритмов, 59 инвариантов; расширяет AL-185 и использует валидаторы AL-186 без второго упаковщика.
 - [EXP-130 — испытания AL-254](docs/experiments/130_AL254_PORTABLE_REPLAY_PACKAGE_VALIDATION_PLAN.md) — 60 сценариев, все NOT_STARTED.
+- **AL-AR04-255 — подготовка независимого воспроизведения:** [спецификация](docs/architecture/00AR-04_AL-AR04-255_INDEPENDENT_REPLAY_PREPARATION.md) — 20 алгоритмов, 68 инвариантов; PHP pre-execution gate формирует переносимый replay request без запуска workflow.
+- [EXP-131 — испытания AL-255](docs/experiments/131_AL255_INDEPENDENT_REPLAY_PREPARATION_VALIDATION_PLAN.md) — 61 сценарий, все NOT_STARTED.
 - **SQL Semantic Knowledge Learning:** [контракт](docs/architecture/08_SQL_SEMANTIC_KNOWLEDGE_LEARNING_AND_WORLD_MODEL.md) — проектируемые SQL-сущности для Learning Episodes, claims, entities, mentions, concepts, relations, evidence, hypotheses, algorithm candidates и world-model revisions; миграция 007 требует предварительной сверки с текущими migrations 001–006.
 - **EXP-98:** [план проверки автономного самообучения](docs/experiments/98_AUTONOMOUS_SELF_LEARNING_VALIDATION_PLAN.md) — 100 ручных сценариев; все NOT_STARTED; GitHub Actions не запускать.
 
