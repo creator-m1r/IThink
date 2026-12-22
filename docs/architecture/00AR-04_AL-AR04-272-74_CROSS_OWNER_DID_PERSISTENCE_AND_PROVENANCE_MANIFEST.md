@@ -5,7 +5,7 @@
 **Implementation owner:** IThink\AgiPhp\Analysis\CrossOwnerDossierPersistenceService and a narrowly scoped atomic primitive in IThink\AgiPhp\Memory\MemoryRepository  
 **Version:** 1.0.0  
 **Date:** 2026-12-22  
-**Status:** architecture specified; implementation and verification pending  
+**Status:** repository primitive, orchestration service and focused test source added; execution verification pending  
 **Fixtures:** NOT_STARTED  
 **Tests:** NOT_RUN  
 **PHP lint:** NOT_RUN  
@@ -65,7 +65,7 @@ A separate Memory Core record is introduced with:
 - canonical JSON content and SHA-256 content hash;
 - no copied external source payloads.
 
-The manifest record is an internal provenance index, not a new canonical fact store. It is owned by Memory Core and is meaningful only as the provenance companion of the exact DID record revision.
+The manifest record is an internal provenance index, not a new canonical fact store. It is owned by Memory Core and is meaningful only as the provenance companion of the exact DID record revision. Its stable record ID remains the same across DID revisions; its Memory Core version number advances in lockstep with the DID version for records created through AL-272-74. Legacy DID records without a manifest require a separately governed bootstrap procedure and are not silently backfilled by this API.
 
 ### 4.3 Local relation
 
@@ -311,4 +311,4 @@ No owner call occurs after the binding receipt and before commit unless the enti
 
 ## 13. Implementation and verification state
 
-Architecture only. No PHP source has been added for AL-272-74 yet. The next implementation slice must first add repository-level atomic persistence with explicit manifest identity and dual optimistic concurrency, then add the orchestration service, tests and documentation. No test, lint or CI status is implied by this specification.
+Implementation source added: MemoryRepository::storeDossierWithProvenanceManifest() and Analysis/CrossOwnerDossierPersistenceService::persist(). The repository boundary rechecks the closed AL-272-73 receipt schema, canonical receipt digest, exact binding rows, manifest schema, stable manifest identity, dual optimistic concurrency, same-revision relation uniqueness and post-commit read-back. The service enforces a one-to-one mapping between receipt bindings and local Memory Core input projections; external ObjectRefs remain only in the manifest. The focused harness contains 57 authored assertions. PHP lint and tests remain NOT_RUN; CI remains NOT_INVOKED.
