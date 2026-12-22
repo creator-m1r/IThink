@@ -21,7 +21,7 @@ $hash = static fn(string $value): string => hash('sha256', $value);
 $inputBytes = "fixed experiment input\n";
 $outputBytes = "reproduced output bytes\n";
 $logBytes = "completed\n";
-$workflowDigest = $hash('workflow definition');
+$workflowDigest = null;
 
 $builder = new EnvironmentManifestBuilder();
 $originalManifest = $builder->capture('ENV-EVIDENCE-ORIGINAL');
@@ -33,7 +33,7 @@ $workflow = [
     'schema_version' => '1.0.0',
     'workflow_id' => 'WF-EVIDENCE-001',
     'revision' => '1',
-    'definition_sha256' => $workflowDigest,
+    'definition_sha256' => null,
     'runner' => ['id' => 'runner:php-cli', 'version' => '8.3'],
     'steps' => [[
         'step_id' => 'STEP-001',
@@ -50,6 +50,10 @@ $workflow = [
     'side_effects' => [],
     'safety' => ['approval_required' => true],
 ];
+$workflowDigestPayload = $workflow;
+unset($workflowDigestPayload['definition_sha256']);
+$workflowDigest = hash('sha256', ReplayPlanValidator::canonicalJson($workflowDigestPayload));
+$workflow['definition_sha256'] = $workflowDigest;
 
 $events = [];
 $previous = ExperimentEventLedger::GENESIS_HASH;
@@ -275,6 +279,7 @@ al186EvidenceCheck($report['checks']['replay_record_valid'] === true, 'replay ex
 al186EvidenceCheck($report['checks']['original_manifest_valid'] === true, 'original environment manifest validates');
 al186EvidenceCheck($report['checks']['replay_manifest_valid'] === true, 'replay environment manifest validates');
 al186EvidenceCheck($report['checks']['workflow_valid'] === true, 'workflow definition validates');
+al186EvidenceCheck($report['checks']['workflow_definition_digest_valid'] === true, 'workflow canonical digest matches the complete frozen definition');
 al186EvidenceCheck($report['checks']['replay_plan_valid'] === true, 'sealed replay plan validates');
 al186EvidenceCheck($report['checks']['record_links_valid'] === true, 'run, experiment, workflow and environment references agree');
 al186EvidenceCheck($report['checks']['manifest_digests_valid'] === true, 'manifest digests are recalculated and match records');
@@ -341,4 +346,4 @@ $missingBundle = $verifier->verify(['original_record' => $originalRecord]);
 al186EvidenceCheck($missingBundle['status'] === 'REPRODUCIBILITY_EVIDENCE_INCOMPLETE', 'missing evidence components produce an explicit incomplete report');
 al186EvidenceCheck($missingBundle['claims']['reproduction_established'] === false, 'incomplete bundle cannot establish reproduction');
 
-echo "AL-186 reproducibility evidence harness: 28 assertions authored.\n";
+echo "AL-186 reproducibility evidence harness: 30 assertions authored.\n";
