@@ -177,4 +177,4 @@ $badCausal = $contract;
 $badCausal['causal_path_status'] = 'OK';
 al268Rejects(static fn () => $assessor->assess($space, $map, ['C-1' => $badCausal]), 'unknown causal-path enum rejected', 'AL268_CAUSAL_PATH_STATUS_INVALID');
 
-echo "AL-268 discriminability assessor harness: 27 assertions authored; NOT RUN.\n";
+echo "AL-268 discriminability assessor harness: 32 assertions authored; NOT RUN.\n";
