@@ -37,12 +37,12 @@ final class FullHistoryPortableKnowledgeArchiveExporter
             $this->pdo->beginTransaction();
 
             $q=$this->pdo->prepare('SELECT snapshot_id,model_id,revision,parent_revision,snapshot_json,model_json,'
-                .'dependency_index_json,snapshot_fingerprint,model_fingerprint,index_fingerprint '
+                .'dependency_index_json,snapshot_fingerprint,model_fingerprint,index_fingerprint,created_at '
                 .'FROM '.self::SNAPSHOTS.' WHERE model_id=:model ORDER BY revision ASC');
             $q->execute(['model'=>$modelId]);$snapshots=$q->fetchAll(PDO::FETCH_ASSOC);
             if($snapshots===[])throw new \RuntimeException('MODEL_SNAPSHOTS_NOT_FOUND');
 
-            $q=$this->pdo->prepare('SELECT current_revision,current_snapshot_id FROM '.self::HEADS.' WHERE model_id=:model');
+            $q=$this->pdo->prepare('SELECT current_revision,current_snapshot_id,updated_at FROM '.self::HEADS.' WHERE model_id=:model');
             $q->execute(['model'=>$modelId]);$head=$q->fetch(PDO::FETCH_ASSOC);
             if(!$head)throw new \RuntimeException('MODEL_HEAD_NOT_FOUND');
             $lineage=[];
@@ -58,9 +58,9 @@ final class FullHistoryPortableKnowledgeArchiveExporter
             $eventQuery=$this->pdo->prepare('SELECT event_ordinal,event_json FROM '.self::EVENTS
                 .' WHERE snapshot_id=:snapshot ORDER BY event_ordinal');
             $operationQuery=$this->pdo->prepare('SELECT operation_id,model_id,revision,expected_parent_revision,expected_parent_known,'
-                .'operation_fingerprint,model_fingerprint,index_fingerprint,status,snapshot_id '
+                .'operation_fingerprint,model_fingerprint,index_fingerprint,status,snapshot_id,failure_code,created_at,completed_at '
                 .'FROM '.self::OPERATIONS.' WHERE model_id=:model AND revision=:revision');
-            $recoveryQuery=$this->pdo->prepare('SELECT recovery_event_id,operation_id,model_id,revision,from_status,to_status,assessment_json '
+            $recoveryQuery=$this->pdo->prepare('SELECT recovery_event_id,operation_id,model_id,revision,from_status,to_status,assessment_json,created_at '
                 .'FROM '.self::RECOVERY_EVENTS.' WHERE operation_id=:operation ORDER BY recovery_event_id');
 
             $packages=[];
