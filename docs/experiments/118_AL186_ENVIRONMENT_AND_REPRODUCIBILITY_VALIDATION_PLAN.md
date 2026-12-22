@@ -1,6 +1,6 @@
 # EXP-118 — план валидации AL-186: вычислительная среда и независимое воспроизведение
 
-**Версия:** 1.0.0  
+**Версия:** 1.1.0  
 **Статус:** NOT_STARTED. Сценарии описаны; запуск не заявляется.  
 **Связанный алгоритм:** AL-186.  
 **Источник:** Research 14.  
@@ -141,6 +141,19 @@
 141. Workflow mutation при сохранении структурно допустимой схемы обнаруживается пересчётом canonical definition digest.
 142. Required input, отсутствующий в replay ExecutionRecord, отклоняется даже если bytes доступны и digest совпадает.
 143. Дополнительный input artifact, отсутствующий в preregistered required_inputs, отклоняется как незапланированная переменная эксперимента.
+144. Report builder принимает только точную schema_id и поддерживаемую schema_version verifier report.
+145. Source report canonical digest включается в report provenance.
+146. Report self-digest проверяется после удаления report_sha256.
+147. Каждое известное boolean check отображается как PASS или FAIL; null и отсутствующие проверки остаются UNKNOWN.
+148. Source issues и warnings сохраняют code, path и details.
+149. Artifact verification, event history, environment independence, required matches и acceptance criteria представлены раздельными evidence sections.
+150. Incomplete или invalid source status никогда не повышается до REPRODUCED.
+151. Complete status без reproduction_established=true трактуется как NOT_ESTABLISHED.
+152. Положительный итоговый verdict ограничивается declared scope и не означает scientific validity, execution authenticity или universal reproducibility.
+153. Неподдерживаемая schema/version возвращает REPORT_BUILD_FAILED и reproduction_established=false.
+154. Неканонизируемый source report возвращает REPORT_BUILD_FAILED.
+155. Malformed issues/warnings collections не должны приводить к partial success или выбрасыванию неперехваченного исключения.
+
 
 
 
@@ -216,4 +229,4 @@ EXP-118 не закрывается только unit harness. Требуетс�
 
 ## 5. Текущее состояние
 
-Все 143 сценария — NOT_STARTED. Начальные PHP-компоненты и семь focused harness (211 assertions) опубликованы, но не запускались. Результаты локального запуска, независимые исполнения и внешние attestations не заявляются. AL-186 остаётся L1 до фактической реализации и проверки.
+Все 155 сценариев — NOT_STARTED. Начальные PHP-компоненты и восемь focused harness (241 assertion) опубликованы, но не запускались. Результаты локального запуска, независимые исполнения и внешние attestations не заявляются. AL-186 остаётся L1 до фактической реализации и проверки.
