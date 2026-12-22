@@ -359,6 +359,6 @@ A source-preserving transfer package from the private `creator-m1r/mir_web` repo
 
 - [AL-186](docs/human-thought-algorithms/186_COMPUTATIONAL_ENVIRONMENT_CAPTURE_AND_INDEPENDENT_REPRODUCTION.md) — фиксация вычислительной среды, provenance workflow, отдельные записи первоначального и повторного запуска, оценка независимости и сравнение результатов с учётом неопределённости.
 - [Research 14](docs/sources/14_COMPUTATIONAL_ENVIRONMENT_PROVENANCE_AND_REPRODUCIBILITY.md) — научные и технические основания.
-- [EXP-118](docs/experiments/118_AL186_ENVIRONMENT_AND_REPRODUCIBILITY_VALIDATION_PLAN.md) — 121 сценарий ручной валидации; все NOT_STARTED.
+- [EXP-118](docs/experiments/118_AL186_ENVIRONMENT_AND_REPRODUCIBILITY_VALIDATION_PLAN.md) — 122 сценария ручной валидации; все NOT_STARTED.
 
-AL-186: спецификация L1 и начальный PHP-срез (EnvironmentManifestBuilder, EnvironmentManifestValidator, WorkflowDefinitionValidator, ExecutionRecordValidator, ReplayPlanValidator, EnvironmentIndependenceAssessor, ReproductionComparator) опубликованы; шесть harness содержат 174 написанных assertions, но не запускались. Независимое воспроизведение не заявляется. GitHub Actions/CI не запускать без отдельного разрешения владельца.
+AL-186: спецификация L1 и начальный PHP-срез (EnvironmentManifestBuilder, EnvironmentManifestValidator, WorkflowDefinitionValidator, ExecutionRecordValidator, ReplayPlanValidator, EnvironmentIndependenceAssessor, ReproductionComparator) опубликованы; шесть harness содержат 175 написанных assertions, но не запускались. Независимое воспроизведение не заявляется. GitHub Actions/CI не запускать без отдельного разрешения владельца.
