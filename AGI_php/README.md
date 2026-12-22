@@ -921,6 +921,6 @@ The component computes the weighted share of pair relevance whose AL-268 status 
 
 This is a deterministic diagnostic-coverage profile, not expected information gain. Entropy, posterior probabilities, cost-effectiveness and scalar net utility are explicitly NOT_COMPUTED because the parent contracts do not establish the necessary likelihood, probability and cost models. Resource, availability, permission, safety and reversibility declarations are preserved as separate operational constraints. No ranking, selection, authorization, execution or knowledge promotion occurs.
 
-Focused harness: 40 assertions authored (32 direct checks + 8 rejection scenarios), NOT RUN. EXP-145: 40 scenarios, NOT_STARTED. PHP lint, full suite and CI NOT RUN.
+Focused harness: 44 assertions authored (35 direct checks + 9 rejection scenarios), NOT RUN. EXP-145: 40 scenarios, NOT_STARTED. PHP lint, full suite and CI NOT RUN.
 
 See [AL-269 architecture](../docs/architecture/AL-AR04-269/00AR-04_AL-AR04-269_DIAGNOSTIC_UTILITY_PROFILE.md) and [EXP-145](../docs/experiments/145_AL269_DIAGNOSTIC_UTILITY_PROFILE_VALIDATION_PLAN.md).
