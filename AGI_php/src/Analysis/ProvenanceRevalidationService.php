@@ -354,6 +354,7 @@ final class ProvenanceRevalidationService
             || !$this->exactKeys($receipt['dossier_ref'], ['dossier_id','dossier_revision','dossier_schema_version','content_hash_algorithm','dossier_content_sha256'])
             || ($receipt['dossier_ref']['dossier_id'] ?? null) !== $manifest['dossier_ref']['stable_id']
             || ($receipt['dossier_ref']['dossier_revision'] ?? null) !== $manifest['dossier_ref']['revision_id']
+            || ($receipt['dossier_ref']['dossier_schema_version'] ?? null) !== '1.0.0'
             || ($receipt['dossier_ref']['content_hash_algorithm'] ?? null) !== 'sha256'
             || ($receipt['dossier_ref']['dossier_content_sha256'] ?? null) !== $manifest['dossier_content_hash']
             || ($receipt['optional_unresolved_request_ids'] ?? null) !== $manifest['optional_unresolved_request_ids']
