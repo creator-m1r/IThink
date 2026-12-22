@@ -26,7 +26,7 @@ A recovery conclusion is relative to the stored database state and AL-186.57 sch
 
 ## 3. State transitions
 
-- `STARTED → RECOVERED_COMMITTED`: complete snapshot and child records verify, operation fingerprint matches, and the snapshot is present in a valid lineage ending at the current model head.
+- `STARTED → RECOVERED_COMMITTED`: complete snapshot and child records verify, operation fingerprint matches for rows with known parent metadata (legacy COMMITTED rows report that check as unavailable), and the snapshot is present in a valid lineage ending at the current model head.
 - `STARTED → ABANDONED`: target snapshot and child rows are absent, and the model head still equals the operation's expected parent.
 - `STARTED → RECOVERY_REQUIRED`: evidence is missing, divergent, corrupt, incomplete, or head has moved without a verifiable lineage.
 - Existing terminal states are not rewritten automatically.
@@ -35,7 +35,7 @@ The new states are distinct from the original AL-186.57 `COMMITTED`. `RECOVERED_
 
 ## 4. Transaction and concurrency
 
-Each reconciliation locks the operation row and model-head row using `SELECT ... FOR UPDATE`. The assessment, operation-state transition and recovery-event insertion occur in one InnoDB transaction. If the audit event cannot be written, the state transition rolls back. Batch reconciliation uses a separate transaction per operation.
+Each reconciliation locks the model-head row first and the operation row second using `SELECT ... FOR UPDATE`, matching the writer lock order and reducing lock-inversion deadlocks. The assessment, operation-state transition and recovery-event insertion occur in one InnoDB transaction. If the audit event cannot be written, the state transition rolls back. Batch reconciliation uses a separate transaction per operation.
 
 ## 5. Recovery event journal
 
@@ -45,7 +45,7 @@ Each reconciliation locks the operation row and model-head row using `SELECT ...
 
 AL-186.57's operation row must persist `expected_parent_revision` before the snapshot transaction. This stage extends the AL-186.57 PHP insert and supplies migration 058 to add that column and expand the status enum. Existing pre-migration operation rows cannot be reliably classified when their expected parent is unknown; they must remain operator-review cases rather than having the parent guessed.
 
-The recovery component expects the AL-186.57 schema and migration 058 to be applied before use. The migration adds an explicit `expected_parent_known` marker; pre-existing operation rows default to unknown and are never auto-reconciled. It also converts JSON payload columns to byte-preserving LONGTEXT because MySQL JSON storage may normalize serialized bytes. Existing snapshot fingerprints are recalculated over the stored representation during migration; legacy operation fingerprints with unknown parent remain unverifiable and are not used for automatic recovery. It receives PDO and the same `PersistentKnowledgeDependencyIndex` verifier. It does not execute migrations.
+The recovery component expects the AL-186.57 schema and migration 058 to be applied before use. New AL-186.57 operation rows persist `expected_parent_revision` plus `expected_parent_known = 1`. Pre-existing operation rows default to unknown and are never auto-reconciled when still STARTED. Historical COMMITTED rows may still be checked against their snapshot parent, but their old operation fingerprint check is explicitly reported as skipped because the original parent was not persisted. The migration adds an explicit `expected_parent_known` marker; pre-existing operation rows default to unknown and are never auto-reconciled. It also converts JSON payload columns to byte-preserving LONGTEXT because MySQL JSON storage may normalize serialized bytes. Existing snapshot fingerprints are recalculated over the stored representation during migration; legacy operation fingerprints with unknown parent remain unverifiable and are not used for automatic recovery. It receives PDO and the same `PersistentKnowledgeDependencyIndex` verifier. It does not execute migrations.
 
 ## 7. Limits
 
