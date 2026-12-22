@@ -160,7 +160,7 @@ Required:
 - `candidate_generation_used_holdout` boolean;
 - non-empty `holdout_refs[]`.
 
-The AL-89 candidate discovery stage must not use holdout observations for candidate generation or model selection. AL-271 checks the declared protocol flags; it cannot prove that the external data pipeline obeyed them. Independent provenance/audit remains necessary.
+The AL-122-07/08 candidate-generation and model-comparison stages must not use holdout observations for candidate generation, model selection or threshold tuning. AL-271 checks the declared protocol flags; it cannot prove that the external data pipeline obeyed them. Independent provenance/audit remains necessary.
 
 ## 5. Deterministic grouping semantics
 
