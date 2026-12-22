@@ -159,6 +159,13 @@ al267Rejects(
     'controlled intervention cannot self-declare that permission is unnecessary',
     'AL267_CONTROLLED_INTERVENTION_CANNOT_SELF_DECLARE_NO_PERMISSION'
 );
+$missingPermissionRef = $unavailable;
+$missingPermissionRef['required_permissions'] = [];
+al267Rejects(
+    static fn () => $compiler->compile($intake, $predictionMap, [$missingPermissionRef], $coverage),
+    'explicit permission state requires a permission reference',
+    'AL267_PERMISSION_STATE_WITHOUT_PERMISSION_REFERENCE'
+);
 $tamperedIntake = $intake;
 $tamperedIntake['hypotheses'][0]['version'] = 'tampered';
 al267Rejects(
@@ -182,4 +189,4 @@ al267Rejects(
     'AL267_INTAKE_MAP_PROVENANCE_MISMATCH'
 );
 
-echo "AL-267 experiment candidate space harness: 27 assertions authored; NOT RUN.\n";
+echo "AL-267 experiment candidate space harness: 28 assertions authored; NOT RUN.\n";
