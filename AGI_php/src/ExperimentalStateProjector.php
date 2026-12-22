@@ -41,7 +41,7 @@ final class ExperimentalStateProjector
         'RETAIN_AS_HYPOTHESIS', 'REVISE', 'REJECT', 'INSUFFICIENT_EVIDENCE',
     ];
 
-    public function project(array $events): array
+    public function project(array $events, ?string $sourceHeadHash = null): array
     {
         $violations = [];
         $warnings = [];
@@ -62,6 +62,9 @@ final class ExperimentalStateProjector
         $previousRecordedAt = null;
         $lastSequence = 0;
 
+        if ($sourceHeadHash !== null && preg_match('/^[a-f0-9]{64}$/i', $sourceHeadHash) !== 1) {
+            return $this->emptyFailure('SOURCE_HEAD_HASH_INVALID');
+        }
         if ($events === []) {
             return $this->emptyFailure('EMPTY_EVENT_HISTORY');
         }
@@ -531,6 +534,7 @@ final class ExperimentalStateProjector
             'warnings' => $warnings,
             'source_event_count' => count($events),
             'source_last_sequence' => $lastSequence,
+            'source_head_hash' => $sourceHeadHash === null ? null : strtolower($sourceHeadHash),
             'authorization_granted' => false,
             'experiment_executed' => false,
             'hypothesis_promoted' => false,
@@ -589,6 +593,7 @@ final class ExperimentalStateProjector
             'warnings' => [],
             'source_event_count' => 0,
             'source_last_sequence' => 0,
+            'source_head_hash' => null,
             'authorization_granted' => false,
             'experiment_executed' => false,
             'hypothesis_promoted' => false,
