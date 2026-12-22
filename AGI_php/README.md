@@ -988,4 +988,4 @@ Added a read-only owner resolution boundary:
 
 The first adapter resolves exact Memory Core record revisions through MemoryRepository::getRecord(record_id, revision), recomputes canonical SHA-256 and rejects type/revision/hash mismatches. Registry routing is explicit, owner IDs are unique, unknown owners fail closed, and malformed adapter responses are rejected. No schema migration, cache, shadow record or second knowledge store is introduced.
 
-Focused harness: 32 authored assertions; NOT_RUN. EXP-195: 90 scenarios; NOT_STARTED. PHP lint and tests are NOT_RUN; GitHub Actions/CI are NOT_INVOKED.
+Focused harness: 33 authored assertions; NOT_RUN. EXP-195: 90 scenarios; NOT_STARTED. PHP lint and tests are NOT_RUN; GitHub Actions/CI are NOT_INVOKED.
