@@ -65,20 +65,27 @@ final class ReplayNodeAdmissionGate
             return $this->failure('AL256_SOURCE_CONTEXT_INCOMPLETE');
         }
 
-        $independence = (new EnvironmentIndependenceAssessor())->assess(
-            $originalManifest,
-            $targetManifest,
-            ['requirements' => $plan['environment_requirements'] ?? []]
-        );
+        try {
+            $independence = (new EnvironmentIndependenceAssessor())->assess(
+                $originalManifest,
+                $targetManifest,
+                ['requirements' => $plan['environment_requirements'] ?? []]
+            );
 
-        $runnerCompatibility = $this->assessRunnerCompatibility(
-            $workflow['runner'] ?? null,
-            $targetManifest
-        );
-        $resourceCompatibility = $this->assessResourceCompatibility(
-            $plan['execution_constraints']['resource_constraints'] ?? null,
-            $targetManifest
-        );
+            $runnerCompatibility = $this->assessRunnerCompatibility(
+                $workflow['runner'] ?? null,
+                $targetManifest
+            );
+            $resourceCompatibility = $this->assessResourceCompatibility(
+                $plan['execution_constraints']['resource_constraints'] ?? null,
+                $targetManifest
+            );
+            $targetDigest = $this->digest($targetManifest);
+        } catch (\\Throwable $error) {
+            return $this->failure('AL256_ASSESSMENT_OR_CANONICALIZATION_FAILED', [
+                'exception_type' => get_class($error),
+            ]);
+        }
 
         $requirementStatus = $independence['requirements']['status'] ?? 'NOT_EVALUATED';
         $independenceGate = match ($requirementStatus) {
@@ -112,7 +119,6 @@ final class ReplayNodeAdmissionGate
 
         $admission = $issues === [] ? 'HUMAN_REVIEW_REQUIRED' : 'HOLD';
         $requestDigest = $request['request_sha256'] ?? null;
-        $targetDigest = $this->digest($targetManifest);
         $report = [
             'schema_id' => self::SCHEMA_ID,
             'schema_version' => self::SCHEMA_VERSION,
