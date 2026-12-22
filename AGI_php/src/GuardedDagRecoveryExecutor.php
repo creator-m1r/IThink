@@ -91,7 +91,7 @@ final class GuardedDagRecoveryExecutor
                         'to_status'=>$existing['to_status'],'idempotent'=>true,
                         'automatic_recovery'=>false,'graph_mutated'=>false];
                 }
-                throw new \RuntimeException('OPERATION_NOT_STARTed');
+                throw new \RuntimeException('OPERATION_NOT_STARTED');
             }
 
             // Lock the decision row. AL-186.65 attest() now locks this same row,
