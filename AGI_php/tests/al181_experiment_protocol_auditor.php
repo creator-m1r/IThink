@@ -98,7 +98,13 @@ $noAlternative = $auditor->audit($hypothesis, $plan, $contracts, $registration, 
 al181Check($noAlternative['status'] === 'READY_FOR_HUMAN_REVIEW', 'absence of alternative is warning, not automatic blocker');
 al181Check(in_array('NO_COMPETING_HYPOTHESIS_DECLARED', array_column($noAlternative['warnings'], 'code'), true), 'absence of alternatives is visible');
 
-$empty = $auditor->audit([], [], [], [], [], 'AUDIT-005');
+$malformedPlan = $plan;
+$malformedPlan['expected_outcomes_under_each_hypothesis'] = 'not-an-array';
+$malformed = $auditor->audit($hypothesis, $malformedPlan, $contracts, $registration, $alternatives, 'AUDIT-005');
+al181Check($malformed['status'] === 'BLOCKED', 'malformed outcome structure is blocked without fatal error');
+al181Check(in_array('INVALID_EXPECTED_OUTCOMES_STRUCTURE', array_column($malformed['blockers'], 'code'), true), 'malformed outcome structure is explicit');
+
+$empty = $auditor->audit([], [], [], [], [], 'AUDIT-006');
 al181Check($empty['status'] === 'BLOCKED', 'empty protocol is blocked');
 al181Check($empty['execution_authorized'] === false, 'blocked protocol cannot execute');
 
