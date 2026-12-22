@@ -291,25 +291,21 @@ Shell-команда как одна строка допускается тол�
 - `AGI_php/src/EnvironmentManifestValidator.php` — проверка базовой схемы v1.0.0, observation envelope/status, источника и времени наблюдения, списков evidence refs и запрета на сохранение secret-like environment variables.
 - `AGI_php/src/EnvironmentManifestBuilder.php` — ограниченный сбор PHP runtime, части host facts через PHP API и чтение доступных системных файлов; shell-команды и сеть не используются. Неподдерживаемые сведения остаются UNKNOWN.
 - `AGI_php/src/WorkflowDefinitionValidator.php` — проверка immutable workflow envelope, digest syntax, runner identity, ordered steps, argv arrays, retry/timeout, network policy и safety approval metadata. Команды не исполняются.
-- `AGI_php/src/ExecutionRecordValidator.php` — проверка immutable ExecutionRecord: role/attempt/parent run, workflow и environment digests, временные границы и monotonic duration, runner, termination/exit code, input/output/log artifact references, step records, AL-182 event refs, head hash и self-digest записи. Validator не утверждает, что запуск реально состоялся.
+- `AGI_php/src/ExecutionRecordValidator.php` — проверка отдельной записи запуска, original/replay linkage, workflow/environment digests, временных границ, monotonic duration, runner, termination/exit code, step history, artifact references, AL-182 event refs и self-digest. Validator не доказывает подлинность исполнения.
+- `AGI_php/src/ReplayPlanValidator.php` — проверка запечатанного плана до replay: original run/record digest, workflow revision, обязательные входы, required matches, разрешённые различия, environment requirements, acceptance criteria, uncertainty model, nondeterminism, comparator digests, execution constraints, stop conditions, AL-182 event refs, self-digest и lineage ревизий.
 - `AGI_php/tests/al186_environment_manifest.php` — harness с 18 assertions.
 - `AGI_php/tests/al186_workflow_definition.php` — harness с 17 assertions.
 - `AGI_php/tests/al186_execution_record.php` — harness с 34 assertions.
-- Все три harness зарегистрированы в локальном `AGI_php/tests/run.php`; 69 assertions написаны, но не запускались.
+- `AGI_php/tests/al186_replay_plan.php` — harness с 38 assertions.
+- Все четыре harness зарегистрированы в локальном `AGI_php/tests/run.php`; 107 assertions написаны, но не запускались.
 
-Остальные компоненты ниже остаются планируемыми:
-- `WorkflowDefinitionValidator.php` — проверка точной и безопасной формы workflow.
-- `ReplayPlanValidator.php` — фиксация критериев до replay и проверка неизменяемости плана.
-- `EnvironmentIndependenceAssessor.php` — классификация совпадающих/различающихся измерений без фиктивного суммарного score.
-- `ReproductionComparator.php` — только диспетчер зарегистрированных comparator profiles; никакой эвристической нормализации по умолчанию.
-- `ReproducibilityReportBuilder.php` — формирование отчёта с явными unknowns/deviations.
-- `ReproducibilityEvidenceVerifier.php` — сквозная проверка ссылок, хешей, событий и статусов.
-- `ReplayPlanValidator.php` — фиксация критериев до replay и проверка неизменяемости плана.
-- `EnvironmentIndependenceAssessor.php` — классификация совпадающих/различающихся измерений без фиктивного суммарного score.
-- `ReproductionComparator.php` — только диспетчер зарегистрированных comparator profiles; никакой эвристической нормализации по умолчанию.
-- `ReproducibilityReportBuilder.php` — формирование отчёта с явными unknowns/deviations.
-- `ReproducibilityEvidenceVerifier.php` — сквозная проверка ссылок, хешей, событий и статусов.
+ReplayPlanValidator проверяет структуру и контрольную сумму плана, но не может самостоятельно доказать, что план был зафиксирован до исполнения. Для этого необходима последующая сквозная проверка доверенной AL-182 event history, времени регистрации и ExecutionRecord. Self-digest не является электронной подписью и не аутентифицирует автора.
 
+Остальные компоненты остаются планируемыми:
+- `EnvironmentIndependenceAssessor.php` — классификация совпадающих/различающихся измерений без фиктивного суммарного score.
+- `ReproductionComparator.php` — диспетчер зарегистрированных comparator profiles; никакой эвристической нормализации по умолчанию.
+- `ReproducibilityReportBuilder.php` — формирование отчёта с явными unknowns/deviations.
+- `ReproducibilityEvidenceVerifier.php` — сквозная проверка ссылок, хешей, событий, preregistration chronology и статусов.
 Встроенные comparator должны быть чистыми функциями над уже проверенными данными. Исполнение workflow выполняется отдельным runner interface с allowlist, sandbox policy, лимитами и журналированием. AL-186 verifier не должен сам запускать эксперимент при проверке пакета.
 
 ## 12. Безопасность и приватность
