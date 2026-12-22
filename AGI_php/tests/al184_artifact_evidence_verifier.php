@@ -60,6 +60,7 @@ $tampered['artifact_id'] = 'ART-TAMPERED';
 $tampered['sha256'] = str_repeat('0', 64);
 $tamperReport = $verifier->verify([['event_id' => 'EV-184-03', 'event_type' => 'RAW_ARTIFACT_REGISTERED', 'payload' => ['capture_context' => $captureContext], 'artifact_refs' => [$tampered]]]);
 al184Check($tamperReport['status'] === 'AL184_FAILED', 'SHA-256 mismatch is a hard integrity failure');
+al184Check($tamperReport['byte_integrity_status'] === 'FAILED', 'SHA-256 mismatch fails the byte-integrity axis');
 al184Check($tamperReport['artifact_reports']['ART-TAMPERED']['status'] === 'SHA256_MISMATCH', 'hash mismatch is reported per artifact');
 
 $wrongLength = $rawRef;
@@ -96,6 +97,7 @@ $lineageReport = $verifier->verify([
 ]);
 al184Check($lineageReport['lineage']['edge_count'] === 1, 'derived artifact is linked to its exact source artifact');
 al184Check($lineageReport['lineage']['acyclic'] === true, 'acyclic lineage graph is reported');
+al184Check($lineageReport['lineage']['status'] === 'COMPLETE', 'complete derivation metadata produces a complete lineage report');
 
 $incompleteDerived = $derived;
 $incompleteDerived['artifact_id'] = 'ART-DERIVED-INCOMPLETE';
@@ -118,6 +120,7 @@ $cycleReport = $verifier->verify([
     ['event_id' => 'EV-184-08', 'event_type' => 'ANALYSIS_EXECUTED', 'artifact_refs' => [$cycleA, $cycleB]],
 ]);
 al184Check($cycleReport['lineage']['acyclic'] === false, 'lineage cycles are detected');
+al184Check($cycleReport['lineage']['status'] === 'INVALID', 'cyclic lineage is explicitly invalid');
 
 $traversal = $rawRef;
 $traversal['artifact_id'] = 'ART-TRAVERSAL';
@@ -137,6 +140,8 @@ $missingCapture = $verifier->verify([[
     'artifact_refs' => [$rawRef],
 ]]);
 al184Check($missingCapture['status'] === 'AL184_INCOMPLETE', 'raw artifact without equipment/calibration/software capture context is incomplete');
+al184Check($missingCapture['byte_integrity_status'] === 'VERIFIED' && $missingCapture['claims']['byte_integrity_verified'] === true, 'verified bytes remain distinct from incomplete capture provenance');
+al184Check($missingCapture['lineage']['status'] === 'INCOMPLETE', 'missing capture context is reflected in lineage completeness');
 
 $missingParent = $derived;
 $missingParent['artifact_id'] = 'ART-MISSING-PARENT';
