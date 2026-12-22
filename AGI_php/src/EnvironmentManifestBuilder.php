@@ -50,6 +50,10 @@ final class EnvironmentManifestBuilder
                 'source' => 'AGI_php/src/EnvironmentManifestBuilder.php',
             ],
             'host' => [
+                'machine_id' => $this->unknown('Machine identity is not captured by the portable default adapter.'),
+                'hostname' => $this->unknown('Hostname is not captured by default because it may disclose local infrastructure names and is not a stable physical identity.'),
+                'hardware_uuid' => $this->unknown('Hardware UUID requires a trusted platform-specific adapter and explicit privacy review.'),
+                'serial_number' => $this->unknown('Hardware serial number is not collected by the portable default adapter.'),
                 'os_family' => $this->observed(PHP_OS_FAMILY, 'PHP_OS_FAMILY', $now),
                 'os_name' => $this->observation($osRelease['name'], $osRelease['name'] === null ? 'UNKNOWN' : 'OBSERVED', 'read:/etc/os-release', $now),
                 'os_version' => $this->observation($osRelease['version'], $osRelease['version'] === null ? 'UNKNOWN' : 'OBSERVED', 'read:/etc/os-release', $now),
@@ -101,6 +105,10 @@ final class EnvironmentManifestBuilder
             ],
             'external_services' => [],
             'unknowns' => [
+                ['field' => 'host.machine_id', 'reason' => 'Machine identity is not captured by the portable default adapter.'],
+                ['field' => 'host.hostname', 'reason' => 'Hostname capture is disabled by default for privacy and because it is not a stable physical identity.'],
+                ['field' => 'host.hardware_uuid', 'reason' => 'No trusted platform-specific hardware identity adapter is configured.'],
+                ['field' => 'host.serial_number', 'reason' => 'Hardware serial numbers are not collected by the portable default adapter.'],
                 ['field' => 'compute.gpu', 'reason' => 'No GPU-specific capture adapter is configured.'],
                 ['field' => 'drivers.gpu_drivers', 'reason' => 'No GPU driver capture adapter is configured.'],
                 ['field' => 'container.image_digest', 'reason' => 'No trusted container metadata source is configured.'],
