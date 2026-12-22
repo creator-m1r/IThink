@@ -1,0 +1,185 @@
+<?php
+declare(strict_types=1);
+
+require_once __DIR__ . '/../src/autoload.php';
+
+use IThink\AgiPhp\Memory\MemoryRepository;
+
+function al27268Check(bool $condition, string $message): void
+{
+    if (!$condition) {
+        throw new RuntimeException('AL-272-68 TEST FAIL: ' . $message);
+    }
+}
+
+function al27268Rejects(callable $operation, string $fragment, string $message): void
+{
+    try {
+        $operation();
+    } catch (Throwable $error) {
+        al27268Check(str_contains($error->getMessage(), $fragment), $message . ': ' . $error->getMessage());
+        return;
+    }
+    throw new RuntimeException('AL-272-68 TEST FAIL: expected rejection: ' . $message);
+}
+
+$schemaPath = dirname(__DIR__, 2) . '/database/schema/001_memory_core.sql';
+$schema = file_get_contents($schemaPath);
+if (!is_string($schema) || $schema === '') {
+    throw new RuntimeException('AL-272-68 TEST FAIL: Memory Core schema is unavailable');
+}
+$pdo = new PDO('sqlite::memory:');
+$pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+$pdo->exec($schema);
+$memory = new MemoryRepository($pdo);
+
+$input = $memory->storeRecord([
+    'record_id' => 'AL27268-INPUT-1',
+    'namespace' => 'al27268-fixtures',
+    'record_type' => 'evidence_record',
+    'logical_key' => 'input-1',
+    'title' => 'Exact source evidence',
+    'content' => ['statement' => 'A fixture observation', 'value' => 42],
+    'status' => 'candidate',
+    'created_by' => 'al27268-test',
+]);
+$inputHash = (string) $input['content_hash'];
+
+$record = [
+    'record_id' => 'AL27268-DID-1',
+    'namespace' => 'al27268-fixtures',
+    'record_type' => 'derived_insight_dossier',
+    'logical_key' => 'did-1',
+    'title' => 'Candidate derived insight dossier',
+    'content' => [
+        'dossier_schema_version' => '1.0',
+        'dossier_id' => 'did-1',
+        'target_claim' => 'A testable candidate claim',
+        'lifecycle_status' => 'CANDIDATE',
+        'nodes' => [['node_id' => 'N-INPUT-1', 'epistemic_type' => 'OBSERVATION']],
+    ],
+    'status' => 'candidate',
+    'created_by' => 'al27268-test',
+    'change_reason' => 'initial_test_dossier',
+];
+$relations = [[
+    'relation_id' => 'AL27268-REL-1-R1',
+    'to_record_id' => 'AL27268-INPUT-1',
+    'object_ref' => [
+        'owner_id' => 'memory_core',
+        'object_type' => 'evidence_record',
+        'stable_id' => 'AL27268-INPUT-1',
+        'revision_id' => 1,
+    ],
+    'input_content_hash' => $inputHash,
+    'epistemic_type' => 'OBSERVATION',
+    'role' => 'supporting_input',
+    'node_id' => 'N-INPUT-1',
+    'relation_schema_version' => '1.0',
+    'evidence' => ['fixture_evidence_id' => 'E-1'],
+]];
+
+$created = $memory->storeRecordWithRelations($record, $relations);
+al27268Check($created['status'] === 'CREATED', 'first dossier write reports CREATED');
+al27268Check($created['verified'] === true, 'first dossier write is read-back verified');
+al27268Check($created['version_no'] === 1, 'first dossier version is one');
+al27268Check($created['relation_count'] === 1, 'one exact input projection is persisted');
+al27268Check($created['scientific_validation'] === 'NOT_PERFORMED', 'persistence does not claim scientific validation');
+al27268Check($created['canonical_promotion'] === 'NOT_PROMOTED', 'persistence does not promote the candidate');
+
+$eventCountAfterCreate = (int) $pdo->query('SELECT COUNT(*) FROM memory_events')->fetchColumn();
+$retry = $memory->storeRecordWithRelations($record, $relations);
+al27268Check($retry['status'] === 'UNCHANGED', 'identical request is idempotent');
+al27268Check((int) $pdo->query('SELECT COUNT(*) FROM memory_record_versions WHERE record_id="AL27268-DID-1"')->fetchColumn() === 1, 'identical retry creates no version');
+al27268Check((int) $pdo->query('SELECT COUNT(*) FROM memory_relations WHERE from_record_id="AL27268-DID-1"')->fetchColumn() === 1, 'identical retry creates no relation');
+al27268Check((int) $pdo->query('SELECT COUNT(*) FROM memory_events')->fetchColumn() === $eventCountAfterCreate, 'identical retry creates no event');
+
+$conflictingRelations = $relations;
+$conflictingRelations[0]['role'] = 'different_role';
+al27268Rejects(
+    static fn () => $memory->storeRecordWithRelations($record, $conflictingRelations),
+    'DID_RELATION_ENVELOPE_CONFLICT',
+    'same payload with different relation envelope is rejected'
+);
+
+$badHashRelations = $relations;
+$badHashRelations[0]['input_content_hash'] = str_repeat('0', 64);
+al27268Rejects(
+    static fn () => $memory->storeRecordWithRelations($record, $badHashRelations),
+    'DID_INPUT_CONTENT_HASH_MISMATCH',
+    'input content hash mismatch is rejected'
+);
+
+$floatingRelations = $relations;
+unset($floatingRelations[0]['object_ref']['revision_id']);
+al27268Rejects(
+    static fn () => $memory->storeRecordWithRelations($record, $floatingRelations),
+    'DID_OBJECT_REF_FIELD_MISSING:revision_id',
+    'floating input reference is rejected'
+);
+
+$promotedRecord = $record;
+$promotedRecord['record_id'] = 'AL27268-DID-PROMOTED';
+$promotedRecord['logical_key'] = 'did-promoted';
+$promotedRecord['status'] = 'accepted';
+al27268Rejects(
+    static fn () => $memory->storeRecordWithRelations($promotedRecord, $relations),
+    'DID_LIFECYCLE_MUST_REMAIN_CANDIDATE',
+    'non-candidate lifecycle status is rejected'
+);
+
+$revisedRecord = $record;
+$revisedRecord['content']['assumptions'] = ['ASSUMPTION-1'];
+$revisedRecord['change_reason'] = 'test_revision_with_new_assumption';
+$revisedRelations = $relations;
+$revisedRelations[0]['relation_id'] = 'AL27268-REL-1-R2';
+$revised = $memory->storeRecordWithRelations($revisedRecord, $revisedRelations);
+al27268Check($revised['status'] === 'REVISED', 'changed dossier appends a new version');
+al27268Check($revised['version_no'] === 2, 'second dossier revision has version two');
+al27268Check((int) $pdo->query('SELECT COUNT(*) FROM memory_record_versions WHERE record_id="AL27268-DID-1"')->fetchColumn() === 2, 'both immutable dossier versions remain');
+al27268Check((int) $pdo->query('SELECT COUNT(*) FROM memory_relations WHERE from_record_id="AL27268-DID-1"')->fetchColumn() === 2, 'old relation projection is retained beside new revision projection');
+$oldRelationContext = $pdo->query('SELECT context_json FROM memory_relations WHERE relation_id="AL27268-REL-1-R1"')->fetchColumn();
+$oldRelationContext = json_decode((string) $oldRelationContext, true, 512, JSON_THROW_ON_ERROR);
+al27268Check(($oldRelationContext['dossier_revision'] ?? null) === 1, 'old relation remains pinned to dossier revision one');
+
+$beforeFailure = [
+    'records' => (int) $pdo->query('SELECT COUNT(*) FROM memory_records')->fetchColumn(),
+    'versions' => (int) $pdo->query('SELECT COUNT(*) FROM memory_record_versions')->fetchColumn(),
+    'relations' => (int) $pdo->query('SELECT COUNT(*) FROM memory_relations')->fetchColumn(),
+    'events' => (int) $pdo->query('SELECT COUNT(*) FROM memory_events')->fetchColumn(),
+    'namespaces' => (int) $pdo->query('SELECT COUNT(*) FROM memory_namespaces')->fetchColumn(),
+];
+$pdo->exec("CREATE TRIGGER al27268_inject_relation_failure BEFORE INSERT ON memory_relations
+            WHEN NEW.relation_type='derived_insight_input'
+            BEGIN SELECT RAISE(ABORT, 'AL27268_INJECTED_RELATION_FAILURE'); END");
+$rollbackRecord = $record;
+$rollbackRecord['record_id'] = 'AL27268-DID-ROLLBACK';
+$rollbackRecord['namespace'] = 'al27268-rollback-namespace';
+$rollbackRecord['logical_key'] = 'did-rollback';
+$rollbackRelations = $relations;
+$rollbackRelations[0]['relation_id'] = 'AL27268-REL-ROLLBACK';
+try {
+    $memory->storeRecordWithRelations($rollbackRecord, $rollbackRelations);
+    throw new RuntimeException('AL-272-68 TEST FAIL: injected relation failure did not abort');
+} catch (Throwable $error) {
+    al27268Check(str_contains($error->getMessage(), 'AL27268_INJECTED_RELATION_FAILURE'), 'relation insertion failure is surfaced');
+}
+$afterFailure = [
+    'records' => (int) $pdo->query('SELECT COUNT(*) FROM memory_records')->fetchColumn(),
+    'versions' => (int) $pdo->query('SELECT COUNT(*) FROM memory_record_versions')->fetchColumn(),
+    'relations' => (int) $pdo->query('SELECT COUNT(*) FROM memory_relations')->fetchColumn(),
+    'events' => (int) $pdo->query('SELECT COUNT(*) FROM memory_events')->fetchColumn(),
+    'namespaces' => (int) $pdo->query('SELECT COUNT(*) FROM memory_namespaces')->fetchColumn(),
+];
+al27268Check($afterFailure === $beforeFailure, 'relation failure rolls back dossier, version, relations, event and namespace');
+
+$missingInputRelations = $relations;
+$missingInputRelations[0]['to_record_id'] = 'AL27268-NOT-FOUND';
+$missingInputRelations[0]['object_ref']['stable_id'] = 'AL27268-NOT-FOUND';
+al27268Rejects(
+    static fn () => $memory->storeRecordWithRelations($record, $missingInputRelations),
+    'DID_EXACT_INPUT_REVISION_NOT_FOUND',
+    'missing exact input revision is rejected'
+);
+
+echo "AL-272-68 atomic DID persistence tests: PASS\n";
