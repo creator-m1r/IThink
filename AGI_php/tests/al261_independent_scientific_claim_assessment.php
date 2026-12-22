@@ -23,6 +23,8 @@ final class AL261FixtureProvider implements ScientificClaimAssessmentProvider
     public array $refs = ['E-1@1'];
     public bool $throw = false;
     public int $calls = 0;
+    public string $providerId = 'AL261_FIXTURE_PROVIDER';
+    public ?array $matrixReport = null;
 
     public function assessDimension(string $dimension, array $claim, array $context): array
     {
@@ -35,7 +37,7 @@ final class AL261FixtureProvider implements ScientificClaimAssessmentProvider
             $status = 'NOT_APPLICABLE';
         }
         $result = [
-            'provider_id' => 'AL261_FIXTURE_PROVIDER',
+            'provider_id' => $this->providerId,
             'provider_version' => '1.0.0',
             'status' => $status,
             'findings' => ['Fixture assessment for ' . $dimension],
@@ -45,6 +47,9 @@ final class AL261FixtureProvider implements ScientificClaimAssessmentProvider
         ];
         if ($status === 'NOT_APPLICABLE') {
             $result['not_applicable_reason'] = 'CLAIM_TYPE_NOT_CAUSAL';
+        }
+        if ($dimension === 'competing_explanations_and_falsifiers' && $this->matrixReport !== null) {
+            $result['matrix_report'] = $this->matrixReport;
         }
         return $result;
     }
@@ -288,5 +293,41 @@ unset($copy['report_sha256']);
 al261Check(is_string($digest) && hash_equals($digest, hash('sha256', ReplayPlanValidator::canonicalJson($copy))), 'report digest is canonical and verifiable');
 
 al261Check($provider->calls === 10, 'exactly ten assessment dimensions were delegated');
+$matrixArtifact = [
+    'analysis_contract' => 'AL-AR04-231',
+    'analysis_version' => '1.0.0',
+    'matrix_version' => 'AL231-ARTIFACT-1',
+    'execution_authorized' => false,
+    'decision' => 'NO_HYPOTHESIS_SELECTED',
+    'ranking' => null,
+    'probabilities' => null,
+    'hypotheses' => [['id' => 'H-A'], ['id' => 'H-B']],
+    'evidence' => [['id' => 'E-1@1']],
+    'matrix' => [['evidence' => ['id' => 'E-1@1'], 'cells' => []]],
+];
+$artifactProvider = new AL261FixtureProvider();
+$artifactProvider->providerId = 'AL-AR04-231';
+$artifactProvider->statuses['competing_explanations_and_falsifiers'] = 'CONCERN';
+$artifactProvider->matrixReport = $matrixArtifact;
+$artifactReport = al261Engine($artifactProvider)->assess($input);
+$artifactDimension = array_values(array_filter(
+    $artifactReport['evidence']['dimension_assessments'],
+    static fn (array $item): bool => $item['dimension'] === 'competing_explanations_and_falsifiers'
+))[0];
+al261Check(($artifactDimension['algorithm_artifacts']['al231_matrix_report'] ?? null) === $matrixArtifact, 'validated AL-231 report survives AL-261 normalization');
 
-echo "AL-261 preflight harness: 28 assertions authored; NOT RUN.\n";
+$invalidArtifactProvider = new AL261FixtureProvider();
+$invalidArtifactProvider->providerId = 'AL-AR04-231';
+$invalidArtifactProvider->matrixReport = $matrixArtifact;
+$invalidArtifactProvider->matrixReport['decision'] = 'CLAIM_CONFIRMED';
+$invalidArtifactReport = al261Engine($invalidArtifactProvider)->assess($input);
+$invalidArtifactDimension = array_values(array_filter(
+    $invalidArtifactReport['evidence']['dimension_assessments'],
+    static fn (array $item): bool => $item['dimension'] === 'competing_explanations_and_falsifiers'
+))[0];
+al261Check($invalidArtifactDimension['status'] === 'INDETERMINATE'
+    && $invalidArtifactDimension['algorithm_artifacts'] === [],
+    'invalid AL-231 report artifact is rejected and assessment downgraded');
+
+
+echo "AL-261 preflight harness: 31 assertions authored; NOT RUN.\n";

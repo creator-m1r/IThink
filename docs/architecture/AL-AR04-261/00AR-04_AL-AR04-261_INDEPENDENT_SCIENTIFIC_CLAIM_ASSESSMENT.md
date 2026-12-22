@@ -149,6 +149,8 @@ A malformed provider result becomes INDETERMINATE. Provider exceptions become IN
 
 Provider adapters must preserve the detailed reports and source references from the algorithms they delegate to. They must not collapse all dimensions into a single opaque score or discard negative evidence.
 
+For the AL-231 competing-hypothesis adapter, the normalized dimension result preserves the complete report under `algorithm_artifacts.al231_matrix_report` only when the adapter identity, report version, hypothesis/evidence/matrix envelope and no-winner/no-authorization boundary are valid. An invalid artifact downgrades that dimension to `INDETERMINATE` and is not retained. This explicit artifact handoff allows AL-264 to persist the exact report without re-running or reconstructing the matrix.
+
 ## 9. Verdict model
 
 | Verdict | Meaning |
@@ -303,7 +305,7 @@ Implemented in this change:
 - VERIFIED evidence gate for PASS;
 - fail-closed handling for provider exceptions, malformed results and unsupported N/A;
 - bounded verdict reducer and canonical report digest;
-- 28 authored preflight assertions.
+- 31 authored preflight assertions.
 
 Not yet verified:
 - concrete adapters that call AL-123, AL-037, AL-053, AL-054, AL-070, AL-231 and AL-239;
@@ -319,4 +321,4 @@ No SQL migration is introduced. No GitHub Actions/CI is started. No experiment i
 
 ## 14. Handoff
 
-AL-262 should focus on a **Claim Evidence Graph and Dependency-Aware Synthesis Compiler** only if a repository audit confirms that the existing AL-037/AL-054/AL-239 evidence graph and synthesis mechanisms do not already cover the required execution. AL-262 must not duplicate the existing evidence graph, claim lifecycle or contradiction registry. Its first task should be to identify missing executable interfaces and add adapters to existing implementations.
+AL-262 implements the versioned scientific-assessment adapter registry. AL-263 connects the existing AL-231 competing-hypothesis matrix, and AL-264 persists its complete report and pairwise review history through existing append-only repositories. These stages intentionally reuse the existing evidence graph, claim lifecycle, hypothesis memory and temporal review stores rather than creating parallel registries.

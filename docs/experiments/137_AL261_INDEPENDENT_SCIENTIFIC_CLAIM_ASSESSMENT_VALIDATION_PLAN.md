@@ -60,7 +60,7 @@ The adapter must call existing implementations or their documented workflow. A p
 
 ## Current harness
 
-`AGI_php/tests/al261_independent_scientific_claim_assessment.php` contains 28 authored preflight assertions for required claim fields, AL-260 schema/digest/epistemic boundary, mandatory external attestation, evidence package shape, duplicate versions, independence metadata, evidence status, confirmatory-plan freeze, provider reference binding, provider exceptions, verdict reduction and no-promotion claims. It is NOT RUN and uses fixture adapters; it does not prove scientific assessment validity.
+`AGI_php/tests/al261_independent_scientific_claim_assessment.php` contains 31 authored preflight assertions for required claim fields, AL-260 schema/digest/epistemic boundary, mandatory external attestation, evidence package shape, duplicate versions, independence metadata, evidence status, confirmatory-plan freeze, provider reference binding, provider exceptions, verdict reduction and no-promotion claims. It is NOT RUN and uses fixture adapters; it does not prove scientific assessment validity.
 
 ## Execution record requirements
 
@@ -73,3 +73,12 @@ php AGI_php/tests/al261_independent_scientific_claim_assessment.php
 ```
 
 No GitHub Actions or CI is invoked by this plan.
+
+
+## AL-231 report artifact handoff (added in AL-264)
+
+- A valid AL-231 report is retained under `dimension_assessments[].algorithm_artifacts.al231_matrix_report`.
+- Artifact retention is limited to provider ID `AL-AR04-231`, provider version `1.0.0`, supported report version, exact `NO_HYPOTHESIS_SELECTED` decision, `execution_authorized=false`, `ranking=null`, and `probabilities=null`.
+- An invalid or mis-scoped artifact downgrades the dimension to `INDETERMINATE` and is not retained.
+- The full report must remain available to AL-264; the normalized AL-261 output must not reduce it to findings and evidence references only.
+- Test coverage for valid pass-through and invalid-artifact rejection is authored in the AL-261 harness. The harness remains NOT RUN.

@@ -415,6 +415,38 @@ final class IndependentScientificClaimAssessment
                 $status = 'INDETERMINATE';
             }
         }
+        $algorithmArtifacts = [];
+        $limitations = array_values($assessment['limitations']);
+        if (array_key_exists('matrix_report', $assessment)) {
+            $matrixReport = $assessment['matrix_report'];
+            $validMatrixArtifact = $dimension === 'competing_explanations_and_falsifiers'
+                && $assessment['provider_id'] === 'AL-AR04-231'
+                && $assessment['provider_version'] === '1.0.0'
+                && is_array($matrixReport)
+                && ($matrixReport['analysis_contract'] ?? null) === 'AL-AR04-231'
+                && ($matrixReport['analysis_version'] ?? null) === '1.0.0'
+                && is_string($matrixReport['matrix_version'] ?? null)
+                && trim($matrixReport['matrix_version']) !== ''
+                && ($matrixReport['execution_authorized'] ?? null) === false
+                && ($matrixReport['decision'] ?? null) === 'NO_HYPOTHESIS_SELECTED'
+                && ($matrixReport['ranking'] ?? null) === null
+                && ($matrixReport['probabilities'] ?? null) === null
+                && is_array($matrixReport['hypotheses'] ?? null)
+                && array_is_list($matrixReport['hypotheses'])
+                && count($matrixReport['hypotheses']) >= 2
+                && is_array($matrixReport['evidence'] ?? null)
+                && array_is_list($matrixReport['evidence'])
+                && $matrixReport['evidence'] !== []
+                && is_array($matrixReport['matrix'] ?? null)
+                && array_is_list($matrixReport['matrix'])
+                && $matrixReport['matrix'] !== [];
+            if ($validMatrixArtifact) {
+                $algorithmArtifacts['al231_matrix_report'] = $matrixReport;
+            } else {
+                $status = 'INDETERMINATE';
+                $limitations[] = 'AL-231 matrix artifact failed identity or epistemic-boundary validation and was not retained.';
+            }
+        }
         return [
             'dimension' => $dimension,
             'status' => $status,
@@ -423,7 +455,8 @@ final class IndependentScientificClaimAssessment
             'findings' => array_values($assessment['findings']),
             'evidence_refs' => array_keys($normalizedRefs),
             'assumptions' => array_values($assessment['assumptions']),
-            'limitations' => array_values($assessment['limitations']),
+            'limitations' => $limitations,
+            'algorithm_artifacts' => $algorithmArtifacts,
             'not_applicable_reason' => $assessment['not_applicable_reason'] ?? null,
         ];
     }
