@@ -364,6 +364,8 @@ IThink — не утверждение, что мозг работает как 
 - **AL-AR04-251 — интеграция AL-250 с существующей памятью:** [спецификация](docs/architecture/00AR-04_AL-AR04-251_EXISTING_MEMORY_INTEGRATION_AND_TRANSFER_EVALUATION_TRACEABILITY.md) — 18 алгоритмов, 41 инвариант и 60 сценариев; reuse SQL Memory Core, AL-182 hash-chained event ledger и ForecastLedger semantics без новой миграции.
 - [EXP-126 — read-only аудит памяти и журналов](docs/experiments/126_AL251_MEMORY_INTEGRATION_AUDIT_AND_VALIDATION_PLAN.md) — найдено соответствие существующим структурам; runtime integration не выполнена.
 - [EXP-127 — испытания интеграции AL-251](docs/experiments/127_AL251_MEMORY_INTEGRATION_VALIDATION_PLAN.md) — 60 сценариев, все NOT_STARTED.
+- **AL-AR04-252 — детерминированное воспроизведение оценки переносимости:** [спецификация](docs/architecture/00AR-04_AL-AR04-252_DETERMINISTIC_TRANSFER_EVALUATION_REPLAY.md) — 18 алгоритмов, 46 инвариантов; PHP read-only replay component added, runtime tests NOT RUN.
+- [EXP-128 — проверка AL-AR04-252](docs/experiments/128_AL252_DETERMINISTIC_TRANSFER_REPLAY_VALIDATION_PLAN.md) — 63 сценария, все NOT_STARTED.
 - **SQL Semantic Knowledge Learning:** [контракт](docs/architecture/08_SQL_SEMANTIC_KNOWLEDGE_LEARNING_AND_WORLD_MODEL.md) — проектируемые SQL-сущности для Learning Episodes, claims, entities, mentions, concepts, relations, evidence, hypotheses, algorithm candidates и world-model revisions; миграция 007 требует предварительной сверки с текущими migrations 001–006.
 - **EXP-98:** [план проверки автономного самообучения](docs/experiments/98_AUTONOMOUS_SELF_LEARNING_VALIDATION_PLAN.md) — 100 ручных сценариев; все NOT_STARTED; GitHub Actions не запускать.
 
