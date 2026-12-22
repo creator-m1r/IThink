@@ -195,6 +195,7 @@ final class ChordalCovarianceCliqueAnalyzer
         return ['chordal' => true, 'witness' => null];
     }
 
+    /** Enumerate maximal cliques with pivoted Bron-Kerbosch recursion. */
     private function maximalCliques(array $adj, int $n, int &$steps, int $limit, bool &$limitReached): array
     {
         $result = [];
