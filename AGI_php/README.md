@@ -964,4 +964,4 @@ Focused harness: `tests/al272_68_atomic_did_persistence.php` (28 authored assert
 
 It does not resolve external references, verify source authenticity or stored hashes, execute formal/statistical/causal reasoning, approve owner reviews, persist dossiers or promote canonical knowledge. Report boundaries remain `scientific_validation=NOT_PERFORMED`, `canonical_promotion=NOT_PROMOTED`, `execution_authorization=NOT_AUTHORIZED`.
 
-Focused harness: `tests/al272_69_derived_insight_dossier_validator.php` (55 authored assertions; NOT RUN). EXP-193: 72 scenarios, NOT_STARTED. PHP lint, local runtime and test outcomes are NOT VERIFIED. No migration or parallel knowledge store was added; CI was not invoked.
+Focused harness: `tests/al272_69_derived_insight_dossier_validator.php` (56 authored assertions; NOT RUN). EXP-193: 72 scenarios, NOT_STARTED. PHP lint, local runtime and test outcomes are NOT VERIFIED. No migration or parallel knowledge store was added; CI was not invoked.
