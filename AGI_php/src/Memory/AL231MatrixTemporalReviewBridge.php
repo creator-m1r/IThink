@@ -37,6 +37,11 @@ final class AL231MatrixTemporalReviewBridge
     ): array {
         $matrixId = $this->required($matrixId, 'matrixId');
         $this->validateReport($report);
+        $parentSnapshot = $this->matrixMemory->readVerifiedSnapshot($matrixId, $report['matrix_version']);
+        if ($parentSnapshot === null
+            || HypothesisMemoryRepository::encode($parentSnapshot['report'] ?? []) !== HypothesisMemoryRepository::encode($report)) {
+            throw new InvalidArgumentException('AL264_PAIRWISE_REVIEW_REQUIRES_EXACT_PERSISTED_PARENT_MATRIX');
+        }
         $hypotheses = $report['hypotheses'];
         $evidenceRefs = array_values(array_unique(array_column($report['evidence'], 'id')));
         sort($evidenceRefs, SORT_STRING);
@@ -109,7 +114,23 @@ final class AL231MatrixTemporalReviewBridge
             || !array_is_list($record['matrix_evidence_refs'])) {
             throw new InvalidArgumentException('AL264_PAIRWISE_REVIEW_CASE_ENVELOPE_INVALID');
         }
-        $allowed = array_fill_keys($record['matrix_evidence_refs'], true);
+        $parentMatrixId = $record['parent_matrix_id'] ?? null;
+        $parentMatrixVersion = $record['parent_matrix_version'] ?? null;
+        if (!is_string($parentMatrixId) || !is_string($parentMatrixVersion)) {
+            throw new InvalidArgumentException('AL264_PAIRWISE_PARENT_MATRIX_REFERENCE_INVALID');
+        }
+        $parentSnapshot = $this->matrixMemory->readVerifiedSnapshot($parentMatrixId, $parentMatrixVersion);
+        if ($parentSnapshot === null) {
+            throw new InvalidArgumentException('AL264_PAIRWISE_PARENT_MATRIX_NOT_FOUND');
+        }
+        $actualEvidenceRefs = array_values(array_unique(array_column($parentSnapshot['report']['evidence'] ?? [], 'id')));
+        sort($actualEvidenceRefs, SORT_STRING);
+        $declaredEvidenceRefs = $record['matrix_evidence_refs'];
+        sort($declaredEvidenceRefs, SORT_STRING);
+        if ($actualEvidenceRefs !== $declaredEvidenceRefs) {
+            throw new InvalidArgumentException('AL264_PAIRWISE_EVIDENCE_SCOPE_MISMATCH');
+        }
+        $allowed = array_fill_keys($actualEvidenceRefs, true);
         foreach ($evidenceRefs as $reference) {
             if (!is_string($reference) || !isset($allowed[$reference])) {
                 throw new InvalidArgumentException('AL264_REVIEW_EVIDENCE_OUTSIDE_PARENT_MATRIX');
