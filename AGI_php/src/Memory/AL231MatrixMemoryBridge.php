@@ -43,6 +43,7 @@ final class AL231MatrixMemoryBridge
         $bundleIndex = $this->indexCanonicalEvidence($canonicalEvidenceBundle);
         $this->validateHypothesisPins($report['hypotheses']);
         $this->validateEvidencePins($report['evidence'], $bundleIndex);
+        $this->validateMatrixStructure($report);
 
         $expectedHash = hash('sha256', HypothesisMemoryRepository::encode($report));
         $matrixVersion = $report['matrix_version'];
@@ -157,6 +158,7 @@ final class AL231MatrixMemoryBridge
     /** @param list<array<string,mixed>> $hypotheses */
     private function validateHypothesisPins(array $hypotheses): void
     {
+        $seen = [];
         foreach ($hypotheses as $hypothesis) {
             if (!is_array($hypothesis)
                 || !is_string($hypothesis['id'] ?? null)
@@ -164,6 +166,10 @@ final class AL231MatrixMemoryBridge
                 || preg_match('/^[1-9][0-9]*$/D', $hypothesis['version']) !== 1) {
                 throw new InvalidArgumentException('AL264_HYPOTHESIS_VERSION_MUST_MAP_TO_EXISTING_INTEGER_MEMORY_VERSION');
             }
+            if (isset($seen[$hypothesis['id']])) {
+                throw new InvalidArgumentException('AL264_DUPLICATE_HYPOTHESIS_ID:' . $hypothesis['id']);
+            }
+            $seen[$hypothesis['id']] = true;
             $version = (int) $hypothesis['version'];
             if ((string) $version !== $hypothesis['version']) {
                 throw new InvalidArgumentException('AL264_HYPOTHESIS_VERSION_OUT_OF_RANGE');
@@ -191,11 +197,16 @@ final class AL231MatrixMemoryBridge
      */
     private function validateEvidencePins(array $evidence, array $bundleIndex): void
     {
+        $seen = [];
         foreach ($evidence as $item) {
             if (!is_array($item) || !is_string($item['id'] ?? null) || trim($item['id']) === '') {
                 throw new InvalidArgumentException('AL264_MATRIX_EVIDENCE_ID_REQUIRED');
             }
             $reference = $item['id'];
+            if (isset($seen[$reference])) {
+                throw new InvalidArgumentException('AL264_DUPLICATE_MATRIX_EVIDENCE_ID:' . $reference);
+            }
+            $seen[$reference] = true;
             $canonical = $bundleIndex[$reference] ?? null;
             if ($canonical === null) {
                 throw new InvalidArgumentException('AL264_MATRIX_EVIDENCE_NOT_IN_CANONICAL_BUNDLE:' . $reference);
@@ -214,6 +225,54 @@ final class AL231MatrixMemoryBridge
                     throw new InvalidArgumentException('AL264_STORED_EVIDENCE_MISMATCH:' . $reference . ':' . $field);
                 }
             }
+        }
+    }
+
+    /**
+     * @param array<string,mixed> $report
+     */
+    private function validateMatrixStructure(array $report): void
+    {
+        $hypothesisIds = [];
+        foreach ($report['hypotheses'] as $hypothesis) {
+            $hypothesisIds[$hypothesis['id']] = true;
+        }
+        $evidenceIds = [];
+        foreach ($report['evidence'] as $evidence) {
+            $evidenceIds[$evidence['id']] = true;
+        }
+        $rowEvidenceIds = [];
+        foreach ($report['matrix'] as $row) {
+            if (!is_array($row) || !is_array($row['evidence'] ?? null)
+                || !is_string($row['evidence']['id'] ?? null)
+                || !is_array($row['cells'] ?? null) || !array_is_list($row['cells'])) {
+                throw new InvalidArgumentException('AL264_MATRIX_ROW_OR_CELL_LIST_INVALID');
+            }
+            $evidenceId = $row['evidence']['id'];
+            if (!isset($evidenceIds[$evidenceId]) || isset($rowEvidenceIds[$evidenceId])) {
+                throw new InvalidArgumentException('AL264_MATRIX_ROW_EVIDENCE_REFERENCE_INVALID:' . $evidenceId);
+            }
+            $rowEvidenceIds[$evidenceId] = true;
+            $cellHypotheses = [];
+            foreach ($row['cells'] as $cell) {
+                if (!is_array($cell) || !is_string($cell['hypothesis_id'] ?? null)
+                    || !isset($hypothesisIds[$cell['hypothesis_id']])
+                    || !is_string($cell['status'] ?? null)
+                    || !is_array($cell['assignments'] ?? null) || !array_is_list($cell['assignments'])) {
+                    throw new InvalidArgumentException('AL264_MATRIX_CELL_SHAPE_INVALID');
+                }
+                $hypothesisId = $cell['hypothesis_id'];
+                if (isset($cellHypotheses[$hypothesisId])) {
+                    throw new InvalidArgumentException('AL264_DUPLICATE_MATRIX_CELL:' . $evidenceId . ':' . $hypothesisId);
+                }
+                $cellHypotheses[$hypothesisId] = true;
+            }
+            if (count($cellHypotheses) !== count($hypothesisIds)) {
+                throw new InvalidArgumentException('AL264_MATRIX_ROW_DOES_NOT_COVER_EVERY_HYPOTHESIS:' . $evidenceId);
+            }
+        }
+        if (count($rowEvidenceIds) !== count($evidenceIds)) {
+            throw new InvalidArgumentException('AL264_MATRIX_DOES_NOT_COVER_EVERY_EVIDENCE_ITEM');
         }
     }
 
