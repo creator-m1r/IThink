@@ -752,7 +752,7 @@ Implemented initial PHP slice:
 - `src/ReproducibilityEvidenceVerifier.php` — cross-validates original/replay records, manifests, workflow, replay plan, supplied artifact bytes, AL-182 event history, per-run event heads and preregistration chronology; re-evaluates required matches against pinned expected values.
 - `src/ReproducibilityReportBuilder.php` — builds a digest-linked, machine-readable and human-oriented report with PASS/FAIL/UNKNOWN checks, preserved findings/evidence sections, bounded claims, limitations and next actions; it never re-verifies or upgrades the source verdict.
 - `src/AcceptanceCriteriaEvaluator.php` — extracts measurements from digest-verified output artifact bytes using sealed original/replay JSON Pointer bindings; enforces units, pinned numeric profiles and uncertainty models; returns PASS/FAIL/INDETERMINATE/NOT_EVALUATED.
-Run the end-to-end harness locally with `php tests/al186_reproducibility_evidence.php`; run all registered tests with `php tests/run.php`. These commands are documented for the owner; they have not been run in this work session.
+Run the acceptance evaluator harness locally with `php tests/al186_acceptance_criteria.php`; run the end-to-end evidence harness with `php tests/al186_reproducibility_evidence.php`; run all registered tests with `php tests/run.php`. These commands are documented for the owner; they have not been run in this work session.
 
 Focused harnesses:
 - `tests/al186_environment_manifest.php` — 21 assertions.
