@@ -309,10 +309,19 @@ final class HumanApprovalRecord
         $workflow = $request['workflow'] ?? null;
         $record = $request['original_record'] ?? null;
         if (!is_array($workflow) || !is_array($record)
-            || !is_string($request['experiment_id'] ?? null)
+            || !is_string($request['experiment_id'] ?? null) || trim($request['experiment_id']) === ''
+            || !is_string($workflow['workflow_id'] ?? null) || trim($workflow['workflow_id']) === ''
+            || !is_string($workflow['definition_sha256'] ?? null)
+            || preg_match('/^[a-f0-9]{64}$/', $workflow['definition_sha256']) !== 1
+            || !is_string($record['workflow_id'] ?? null)
+            || !is_string($record['workflow_sha256'] ?? null)
             || ($workflow['workflow_id'] ?? null) !== ($record['workflow_id'] ?? null)
-            || ($workflow['definition_sha256'] ?? null) !== ($record['workflow_sha256'] ?? null)) {
-            return ['status' => 'INVALID', 'reason' => 'REQUEST_WORKFLOW_BINDING_INVALID'];
+            || ($workflow['definition_sha256'] ?? null) !== ($record['workflow_sha256'] ?? null)
+            || !is_string($report['target_environment_id'] ?? null)
+            || trim($report['target_environment_id']) === ''
+            || !is_string($report['target_manifest_sha256'] ?? null)
+            || preg_match('/^[a-f0-9]{64}$/', $report['target_manifest_sha256']) !== 1) {
+            return ['status' => 'INVALID', 'reason' => 'REQUEST_WORKFLOW_OR_TARGET_BINDING_INVALID'];
         }
         return [
             'status' => 'VALID',
