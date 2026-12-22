@@ -3158,3 +3158,62 @@ EXP-118 не закрывается только unit harness. Требуетс�
 - Все данные экспортируются из одного MySQL REPEATABLE READ, READ ONLY transaction.
 - Формат описывает линейную историю; ветвление и merge revisions требуют отдельного DAG-профиля.
 - **Состояние T18661-01–T18661-40:** NOT_STARTED. PHP lint/runtime, MySQL integration, large-history memory tests, mutation/fault-injection, ручные сценарии, GitHub Actions и CI не запускались. AL-186.61 остаётся L1.
+
+
+## BG. AL-186.62 — DAG-aware история знаний
+
+Спецификация: [AL-186.62](../human-thought-algorithms/186_62_DAG_AWARE_KNOWLEDGE_HISTORY_ENGINE.md). Компонент: `AGI_php/src/DagAwareKnowledgeHistoryEngine.php`. SQL proposal: `AGI_php/migrations/059_dag_aware_knowledge_history.mysql.sql`. Добавлены T18662-01–T18662-40, номера сценариев 2255–2294.
+
+2255. Пустой граф без ветвей валидируется.
+2256. Корневой узел и ветвь валидируются.
+2257. Повторный node ID отклоняется.
+2258. Отсутствующий parent node обнаруживается.
+2259. Parent edge между разными model ID отклоняется.
+2260. Повторный parent edge обнаруживается.
+2261. Root с parent отклоняется.
+2262. Derived node без parent отклоняется.
+2263. Неверный payload fingerprint обнаруживается.
+2264. Некорректная запись entity change обнаруживается.
+2265. Отсутствующая branch head обнаруживается.
+2266. Цикл в истории обнаруживается.
+2267. Детерминированный topological order возвращается.
+2268. Lexical tie-breaking обеспечивает стабильный порядок.
+2269. Две ветви от общего root валидируются.
+2270. Отсутствие общего предка возвращается отдельным статусом.
+2271. Единственный maximal common ancestor выбирается как merge base.
+2272. Несколько maximal common ancestors приводят к AMBIGUOUS_MERGE_BASE.
+2273. Независимые изменения разных entities объединяются в плане.
+2274. Идентичные изменения одной entity классифицируются как convergent.
+2275. Различающиеся обновления одной entity создают конфликт.
+2276. RETRACT против UPDATE создаёт конфликт.
+2277. Fingerprint merge plan детерминирован.
+2278. Изменение branch head делает merge plan устаревшим.
+2279. Merge без явного разрешения конфликтов отклоняется.
+2280. Явное разрешение каждого конфликта позволяет построить candidate merge node.
+2281. Merge node содержит обе branch heads в parents.
+2282. Merge node сохраняет merge-base reference.
+2283. Построение merge node не меняет branch pointers.
+2284. Повторный merge node ID отклоняется.
+2285. Неверный merge payload fingerprint отклоняется.
+2286. Слияние разных моделей отклоняется.
+2287. Branch move с устаревшим expected head отклоняется.
+2288. Fast-forward branch move выполняется.
+2289. Non-fast-forward branch move отклоняется.
+2290. Branch move к отсутствующему node отклоняется.
+2291. Содержимое существующего node не изменяется.
+2292. Несколько ветвей могут ссылаться на один node.
+2293. Пустой changes list остаётся допустимым.
+2294. Повреждённый merge plan и malformed graph отклоняются без автоматического исправления.
+
+### Критерии AL-186.62
+
+- История представлена DAG с неизменяемыми узлами и отдельными изменяемыми branch pointers.
+- Parent edges проверяются на существование, уникальность, модельную принадлежность и ацикличность.
+- Topological ordering детерминирован.
+- Merge base выбирается только при единственном maximal common ancestor.
+- Изменения сравниваются по entity ID, operation, base fingerprint и value fingerprint.
+- Конфликты не разрешаются автоматически; каждое решение должно быть передано явно.
+- Merge node сохраняет обе исходные heads как parents.
+- Branch pointer изменяется только через compare-and-swap и fast-forward.
+- SQL migration 059 — предложение, не выполнено.
+- **Состояние T18662-01–T18662-40:** NOT_STARTED. PHP lint/runtime, graph property tests, SQL integration, concurrency tests, ручные сценарии, GitHub Actions и CI не запускались. AL-186.62 остаётся L1.
