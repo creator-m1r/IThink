@@ -95,6 +95,7 @@ $lineageReport = $verifier->verify([
     ['event_id' => 'EV-184-01', 'event_type' => 'RAW_ARTIFACT_REGISTERED', 'payload' => ['capture_context' => $captureContext], 'artifact_refs' => [$rawRef]],
     ['event_id' => 'EV-184-06', 'event_type' => 'ANALYSIS_EXECUTED', 'artifact_refs' => [$derived]],
 ]);
+al184Check($lineageReport['status'] === 'AL184_BYTE_INTEGRITY_VERIFIED', 'complete byte and provenance evidence receives the package verified status');
 al184Check($lineageReport['lineage']['edge_count'] === 1, 'derived artifact is linked to its exact source artifact');
 al184Check($lineageReport['lineage']['acyclic'] === true, 'acyclic lineage graph is reported');
 al184Check($lineageReport['lineage']['status'] === 'COMPLETE', 'complete derivation metadata produces a complete lineage report');
