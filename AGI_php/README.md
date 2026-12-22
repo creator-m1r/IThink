@@ -1036,4 +1036,4 @@ Implementation:
 - Repository-level validation independently checks the closed receipt and manifest envelopes, canonical receipt digest, exact binding rows, DID hash, stable manifest identity, dual optimistic concurrency and exact read-back.
 - The service requires every Memory Core binding to have exactly one local input projection and forbids external refs in that projection list.
 
-Focused test source: tests/al272_74_cross_owner_did_persistence.php (57 authored assertions; NOT RUN). EXP-198: 120 scenarios, NOT_STARTED. PHP lint and tests are NOT RUN; GitHub Actions/CI are NOT_INVOKED.
+Focused test source: tests/al272_74_cross_owner_did_persistence.php (67 authored assertions; NOT RUN). EXP-198: 120 scenarios, NOT_STARTED. PHP lint and tests are NOT RUN; GitHub Actions/CI are NOT_INVOKED.
