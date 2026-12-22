@@ -866,3 +866,15 @@ No new SQL migration or parallel evidence/review ledger is introduced. Existing 
 Focused harness: 40 assertions authored, NOT RUN. EXP-140: 40 scenarios, NOT_STARTED. PHP lint, full suite and CI NOT RUN.
 
 See [AL-264 architecture](../docs/architecture/AL-AR04-264/00AR-04_AL-AR04-264_APPEND_ONLY_MATRIX_MEMORY_AND_PAIRWISE_REVIEW_BRIDGE.md) and [EXP-140](../docs/experiments/140_AL264_APPEND_ONLY_MATRIX_MEMORY_AND_PAIRWISE_REVIEW_VALIDATION_PLAN.md).
+
+## AL-AR04-265 — Disagreement Decomposition and AL-123 Research Intake
+
+`AL231DisagreementResearchIntakeCompiler` reads only verified AL-264 matrix snapshots and complete append-only pairwise review histories. It surfaces relation-coding disagreement, diagnosticity disagreement, missing/unknown cells, incomplete evidence verification, incomplete hypothesis operationalization, reviewer requests and divergent pairwise positions. It preserves all evidence metadata, coder relations, reviewer events, rationales and source-independence groups.
+
+The compiler produces a deterministic AL-123 intake packet and lists the ten required AL-123 inputs. It does not interpret rationale semantics, compute votes/consensus, rank hypotheses, select experiments, invoke AL-123, authorize execution or promote knowledge. A ready packet means only READY_FOR_AL123_REVIEW; AL-123 remains NOT_INVOKED.
+
+The current PHP AL-131 hypothesis synthesis implementation is not used by AL-265 because its existing evaluation path is a placeholder heuristic and is not an adequate scientific verdict engine.
+
+Focused harness: 34 assertions authored (30 direct checks + 4 rejection scenarios), NOT RUN. EXP-141: 40 scenarios, NOT_STARTED. PHP lint, full suite and CI NOT RUN.
+
+See [AL-265 architecture](../docs/architecture/AL-AR04-265/00AR-04_AL-AR04-265_DISAGREEMENT_DECOMPOSITION_AND_AL123_RESEARCH_INTAKE.md) and [EXP-141](../docs/experiments/141_AL265_DISAGREEMENT_DECOMPOSITION_AND_AL123_RESEARCH_INTAKE_VALIDATION_PLAN.md).
