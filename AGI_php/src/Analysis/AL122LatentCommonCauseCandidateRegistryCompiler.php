@@ -137,7 +137,7 @@ final class AL122LatentCommonCauseCandidateRegistryCompiler
                 ? 'RETAINED_AS_ALTERNATIVE_NOT_COMMON_CAUSE'
                 : ($evidenceStatus === 'MULTI_SOURCE_PROVENANCE_VERIFIED'
                     && $temporal === 'BEFORE_ALL_TARGETS'
-                    ? 'DOMAIN_SUPPORTED_CANDIDATE_UNRANKED'
+                    ? 'PROVENANCE_COMPLETE_CANDIDATE_UNRANKED'
                     : 'PROVISIONAL_CANDIDATE_REQUIRES_REVIEW');
 
             foreach ($paths as $pathRecord) {
