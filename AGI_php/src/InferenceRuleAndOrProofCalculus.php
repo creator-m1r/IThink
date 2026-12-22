@@ -62,7 +62,7 @@ final class InferenceRuleAndOrProofCalculus
                 'real_world_truth_proven'=>false,
                 'rule_soundness_proven'=>false,
                 'source_independence_proven'=>false,
-                'global_completeness_proven'=>!$truncated,
+                'global_completeness_proven'=>false,
             ],
             'limits'=>['max_derivations'=>$maxDerivations,'bounded_enumeration'=>true],
         ];
