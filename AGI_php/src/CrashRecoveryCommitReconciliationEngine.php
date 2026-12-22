@@ -108,12 +108,16 @@ final class CrashRecoveryCommitReconciliationEngine
             ];
             $detailsJson = $this->encode($details);
 
+            $recoveredSnapshotId = $nextStatus === 'RECOVERED_COMMITTED'
+                ? ((string)$operation['model_id'].':'.(int)$operation['revision']) : null;
             $update = $this->pdo->prepare(
-                'UPDATE '.self::OPERATIONS.' SET status = :next_status, completed_at = CURRENT_TIMESTAMP '
+                'UPDATE '.self::OPERATIONS.' SET status = :next_status, '
+                .'snapshot_id = COALESCE(:snapshot_id, snapshot_id), completed_at = CURRENT_TIMESTAMP '
                 .'WHERE operation_id = :operation_id AND status = :started'
             );
             $update->execute([
-                'next_status'=>$nextStatus,'operation_id'=>$operationId,'started'=>'STARTED'
+                'next_status'=>$nextStatus,'snapshot_id'=>$recoveredSnapshotId,
+                'operation_id'=>$operationId,'started'=>'STARTED'
             ]);
             if ($update->rowCount() !== 1) {
                 throw new \RuntimeException('OPERATION_STATE_CHANGED_DURING_RECONCILIATION');
@@ -238,6 +242,11 @@ final class CrashRecoveryCommitReconciliationEngine
         }
         $expectedParent = $parentKnown && $operation['expected_parent_revision'] !== null
             ? (int)$operation['expected_parent_revision'] : null;
+        if ($revision < 1 || ($expectedParent !== null && $expectedParent >= $revision)) {
+            return $this->assessment('RECOVERY_REQUIRED', 'OPERATION_REVISION_LINEAGE_INVALID', [
+                'revision'=>$revision,'expected_parent_revision'=>$expectedParent,
+            ]);
+        }
 
         $snapshotStmt = $this->pdo->prepare(
             'SELECT snapshot_id, model_id, revision, parent_revision, snapshot_json, model_json, '
