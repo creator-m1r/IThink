@@ -163,7 +163,7 @@ $acceptanceProfile = ReproductionComparator::sealProfile([
 
 $plan = [
     'schema_id' => 'ithink.replay-plan',
-    'schema_version' => '1.0.0',
+    'schema_version' => '1.1.0',
     'plan_id' => 'RP-EVIDENCE-001',
     'revision' => 1,
     'experiment_id' => 'EXP-EVIDENCE-001',
