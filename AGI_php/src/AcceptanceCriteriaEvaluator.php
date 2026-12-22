@@ -78,9 +78,9 @@ final class AcceptanceCriteriaEvaluator
 
         $status = $notEvaluated > 0
             ? 'NOT_EVALUATED'
-            : ($failed > 0
-                ? 'HAS_FAILURES'
-                : ($indeterminate > 0 ? 'INDETERMINATE' : 'ALL_PASSED'));
+            : ($indeterminate > 0
+                ? 'INDETERMINATE'
+                : ($failed > 0 ? 'HAS_FAILURES' : 'ALL_PASSED'));
 
         return [
             'schema_id' => 'ithink.acceptance-criteria-evaluation',
@@ -131,7 +131,6 @@ final class AcceptanceCriteriaEvaluator
         $operator = $criterion['operator'] ?? null;
         $threshold = $criterion['threshold'] ?? null;
         $profileTolerance = $profile['tolerance'] ?? null;
-        $numericOperator = in_array($operator, ['LTE', 'GTE', 'ABS_DIFF_LTE', 'REL_DIFF_LTE'], true);
         $toleranceValid = (is_int($profileTolerance) || is_float($profileTolerance))
             && is_finite((float) $profileTolerance) && $profileTolerance >= 0;
         $thresholdPinned = in_array($operator, ['ABS_DIFF_LTE', 'REL_DIFF_LTE'], true)
@@ -356,7 +355,8 @@ final class AcceptanceCriteriaEvaluator
         }
 
         if ($operator === 'ABS_DIFF_LTE') {
-            if ((!is_int($threshold) && !is_float($threshold)) || $threshold < 0) {
+            if ((!is_int($threshold) && !is_float($threshold))
+                || !is_finite((float) $threshold) || $threshold < 0) {
                 return ['status' => 'UNSUPPORTED', 'details' => []];
             }
             $nominal = abs($rightValue - $leftValue);
@@ -371,7 +371,8 @@ final class AcceptanceCriteriaEvaluator
         }
 
         if ($operator === 'REL_DIFF_LTE') {
-            if ((!is_int($threshold) && !is_float($threshold)) || $threshold < 0) {
+            if ((!is_int($threshold) && !is_float($threshold))
+                || !is_finite((float) $threshold) || $threshold < 0) {
                 return ['status' => 'UNSUPPORTED', 'details' => []];
             }
             if ($leftLow <= 0.0 && $leftHigh >= 0.0) {
@@ -398,6 +399,9 @@ final class AcceptanceCriteriaEvaluator
             if ($uncertainty['details']['uncertainty_model'] !== 'NONE') {
                 return ['status' => 'UNSUPPORTED', 'details' => []];
             }
+            if ((!is_int($threshold) && !is_float($threshold)) || !is_finite((float) $threshold)) {
+                return ['status' => 'UNSUPPORTED', 'details' => []];
+            }
             $equal = $rightValue === (float) $threshold;
             $pass = $operator === 'EQ' ? $equal : !$equal;
             return ['status' => $pass ? 'PASS' : 'FAIL', 'details' => ['observed_value' => $rightValue]];
@@ -409,7 +413,7 @@ final class AcceptanceCriteriaEvaluator
                 return ['status' => 'UNSUPPORTED', 'details' => []];
             }
             foreach ($threshold as $allowed) {
-                if (is_int($allowed) || is_float($allowed)) {
+                if ((is_int($allowed) || is_float($allowed)) && is_finite((float) $allowed)) {
                     if ($rightValue === (float) $allowed) {
                         return ['status' => 'PASS', 'details' => ['observed_value' => $rightValue]];
                     }
