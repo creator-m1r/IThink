@@ -51,7 +51,7 @@ Mocks validate orchestration only. Production cryptographic, hardware, hyperviso
 
 ## Current harness
 
-`AGI_php/tests/al259_independent_replay_execution_verifier.php` contains 17 authored preflight assertions for required fields, malformed identifiers/digests, input shape and provider non-invocation. It is NOT RUN. It does not exercise a valid full event chain or the external providers. The complete EXP-135 suite remains NOT_STARTED.
+`AGI_php/tests/al259_independent_replay_execution_verifier.php` contains 16 authored preflight assertions for required fields, malformed identifiers/digests, input shape and provider non-invocation. It is NOT RUN. It does not exercise a valid full event chain or the external providers. The complete EXP-135 suite remains NOT_STARTED.
 
 Suggested manual command after identifying a compatible PHP runtime:
 
