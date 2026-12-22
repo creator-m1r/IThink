@@ -51,7 +51,7 @@ final class AutomatedExperimentalDesignGenerator
             }
             foreach ($generators as $target => $generator) {
                 if (!is_string($target) || !isset($ids[$target])) $issues[] = $this->issue('GENERATOR_TARGET_UNKNOWN', 'options.fractional_generators.' . (string)$target);
-                if (!is_array($generator) || !array_is_list($generator['factors'] ?? null) || ($generator['factors'] ?? []) === []) {
+                if (!is_array($generator) || !is_array($generator['factors'] ?? null) || !array_is_list($generator['factors']) || ($generator['factors'] ?? []) === []) {
                     $issues[] = $this->issue('GENERATOR_FACTORS_INVALID', 'options.fractional_generators.' . (string)$target);
                     continue;
                 }
@@ -167,39 +167,60 @@ final class AutomatedExperimentalDesignGenerator
 
     private function aliasStructure(array $factorIds, array $generators): array
     {
-        $words = [[]];
+        // Each defining word carries its sign. Discarding signs would lose the
+        // distinction between positive and negative alias relationships.
+        $words = ['' => ['factors' => [], 'sign' => 1]];
         foreach ($generators as $target => $generator) {
-            $word = array_values(array_unique(array_merge([$target], $generator['factors'])));
-            sort($word, SORT_STRING);
-            $new = [];
-            foreach ($words as $existing) {
-                $xor = array_values(array_unique(array_merge(array_diff($existing, $word), array_diff($word, $existing))));
+            $factors = array_values(array_unique(array_merge([$target], $generator['factors'])));
+            sort($factors, SORT_STRING);
+            $generatorSign = (int)($generator['sign'] ?? 1);
+            $snapshot = $words;
+            foreach ($snapshot as $entry) {
+                $xor = array_values(array_unique(array_merge(
+                    array_diff($entry['factors'], $factors),
+                    array_diff($factors, $entry['factors'])
+                )));
                 sort($xor, SORT_STRING);
-                $new[] = $xor;
+                $key = implode('*', $xor);
+                $words[$key] = ['factors' => $xor, 'sign' => $entry['sign'] * $generatorSign];
             }
-            $words = array_merge($words, $new);
         }
-        $unique = [];
-        foreach ($words as $word) $unique[implode('*', $word)] = $word;
-        $words = array_values($unique);
-        $nonIdentity = array_values(array_filter($words, fn($w) => count($w) > 0));
-        $resolution = $nonIdentity === [] ? 'INFINITY' : min(array_map('count', $nonIdentity));
+        $nonIdentity = array_values(array_filter($words, fn($entry) => count($entry['factors']) > 0));
+        $resolution = $nonIdentity === [] ? 'INFINITY' : min(array_map(fn($entry) => count($entry['factors']), $nonIdentity));
+        $defining = [];
+        foreach ($words as $entry) {
+            $term = $entry['factors'] === [] ? 'I' : implode('*', $entry['factors']);
+            $defining[] = ($entry['sign'] < 0 ? '- ' : '+ ') . $term;
+        }
+
         $effects = [];
         foreach ($factorIds as $id) $effects[] = [$id];
-        for ($i=0; $i<count($factorIds); $i++) for ($j=$i+1; $j<count($factorIds); $j++) $effects[] = [$factorIds[$i],$factorIds[$j]];
-        $groups = [];
+        for ($i = 0; $i < count($factorIds); $i++) {
+            for ($j = $i + 1; $j < count($factorIds); $j++) $effects[] = [$factorIds[$i], $factorIds[$j]];
+        }
+        $aliasGroups = [];
         foreach ($effects as $effect) {
             $members = [];
-            foreach ($words as $word) {
-                $alias = array_values(array_unique(array_merge(array_diff($effect,$word),array_diff($word,$effect))));
-                sort($alias,SORT_STRING);
-                $members[] = implode('*',$alias);
+            foreach ($words as $entry) {
+                $alias = array_values(array_unique(array_merge(
+                    array_diff($effect, $entry['factors']),
+                    array_diff($entry['factors'], $effect)
+                )));
+                sort($alias, SORT_STRING);
+                $label = $alias === [] ? 'I' : implode('*', $alias);
+                $members[] = ($entry['sign'] < 0 ? '- ' : '+ ') . $label;
             }
-            sort($members,SORT_STRING);
-            $key = implode(' = ',array_unique($members));
-            $groups[$key] = array_unique(array_merge($groups[$key] ?? [], array_map(fn($e)=>implode('*',$e), [$effect])));
+            sort($members, SORT_STRING);
+            $aliasGroups[] = [
+                'requested_effect' => implode('*', $effect),
+                'alias_class' => array_values(array_unique($members)),
+            ];
         }
-        return ['defining_relation'=>array_map(fn($w)=>$w===[]?'I':implode('*',$w),$words),'resolution'=>$resolution,'alias_groups'=>array_map(fn($members,$key)=>['effects'=>$members,'alias_class'=>$key],array_values($groups),array_keys($groups))];
+        return [
+            'defining_relation' => $defining,
+            'resolution' => $resolution,
+            'alias_groups' => $aliasGroups,
+        ];
     }
 
     private function encode(mixed $value): string
