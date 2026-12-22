@@ -85,8 +85,8 @@ final class AlgorithmBackedScientificClaimAssessmentProvider implements Scientif
             );
         }
 
-        if ((isset($result['provider_id']) && $result['provider_id'] !== $descriptor['algorithm_id'])
-            || (isset($result['provider_version']) && $result['provider_version'] !== $descriptor['algorithm_version'])) {
+        if ((array_key_exists('provider_id', $result) && $result['provider_id'] !== $descriptor['algorithm_id'])
+            || (array_key_exists('provider_version', $result) && $result['provider_version'] !== $descriptor['algorithm_version'])) {
             return $this->indeterminate(
                 $descriptor['algorithm_id'],
                 $descriptor['algorithm_version'],
