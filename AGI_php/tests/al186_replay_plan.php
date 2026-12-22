@@ -304,5 +304,34 @@ al186ReplayCheck(
     in_array('EVENT_REFS_MUST_BE_NON_EMPTY_LIST', array_column($validator->validate(ReplayPlanValidator::seal($missingEvent))['issues'], 'code'), true),
     'plan must link to its AL-182 preregistration event'
 );
+$unregisteredComparator = $plan;
+$unregisteredComparator['acceptance_criteria'][0]['comparator_id'] = 'CMP-OTHER';
+al186ReplayCheck(
+    in_array('ACCEPTANCE_COMPARATOR_PROFILE_NOT_PINNED', array_column($validator->validate(ReplayPlanValidator::seal($unregisteredComparator))['issues'], 'code'), true),
+    'acceptance criteria must reference the exact registered comparator profile'
+);
 
-echo "AL-186 replay plan harness: 30 assertions authored.\n";
+$overlappingPath = $plan;
+$overlappingPath['allowed_differences'][0]['subject_path'] = '/outputs/result/sha256';
+al186ReplayCheck(
+    in_array('PATH_CANNOT_BE_REQUIRED_AND_ALLOWED_DIFFERENCE', array_column($validator->validate(ReplayPlanValidator::seal($overlappingPath))['issues'], 'code'), true),
+    'one field cannot be both required-identical and an allowed difference'
+);
+
+$unapprovedNondeterminism = $plan;
+$unapprovedNondeterminism['nondeterminism'][0]['field_path'] = '/random/unregistered';
+al186ReplayCheck(
+    in_array('NONDETERMINISM_MUST_HAVE_ALLOWED_DIFFERENCE', array_column($validator->validate(ReplayPlanValidator::seal($unapprovedNondeterminism))['issues'], 'code'), true),
+    'nondeterministic field must be explicitly covered by an allowed-difference rule'
+);
+
+$badThresholdType = $plan;
+$badThresholdType['acceptance_criteria'][0]['operator'] = 'LTE';
+$badThresholdType['acceptance_criteria'][0]['threshold'] = ['value' => 1];
+al186ReplayCheck(
+    in_array('NUMERIC_THRESHOLD_REQUIRED', array_column($validator->validate(ReplayPlanValidator::seal($badThresholdType))['issues'], 'code'), true),
+    'numeric operators reject structured nonnumeric thresholds'
+);
+
+
+echo "AL-186 replay plan harness: 37 assertions authored.\n";
