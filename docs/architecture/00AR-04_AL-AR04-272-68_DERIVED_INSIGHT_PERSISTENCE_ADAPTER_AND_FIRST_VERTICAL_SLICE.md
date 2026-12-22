@@ -519,3 +519,10 @@ The implementation is intentionally a first repository primitive, not yet the fu
 14. How should a future reader handle a newer DID envelope schema?
 
 The repository primitive is source-added but unexecuted. These decisions do not authorize a schema migration, full service implementation or runtime activation.
+
+
+## 19. AL-272-69 validation dependency
+
+AL-272-69 adds the pure envelope/graph validation gate used before any future DID assembly request is admitted to AL-272-68 persistence. The validator is implemented in `AGI_php/src/Analysis/DerivedInsightDossierValidator.php`; its focused test source is `AGI_php/tests/al272_69_derived_insight_dossier_validator.php`. The current harness contains 45 authored assertions, NOT RUN. EXP-193 defines 72 scenarios, NOT_STARTED. PHP lint and CI were not run.
+
+The validator does not replace AL-272-68 exact database revision/hash resolution. It does not change the atomic repository API, create SQL structures or authorize scientific promotion. Integration into the persistence call path is deferred until the validator and its test harness are executed and reviewed.
