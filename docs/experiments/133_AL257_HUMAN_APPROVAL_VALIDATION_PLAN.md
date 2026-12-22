@@ -77,7 +77,7 @@
 | EXP133-052 | Decision signature and scope | Action other than INDEPENDENT_REPLAY_ONCE is rejected | NOT_STARTED |
 | EXP133-053 | Decision signature and scope | max_attempts other than one is rejected | NOT_STARTED |
 | EXP133-054 | Decision signature and scope | Decision ID outside identifier grammar is rejected | NOT_STARTED |
-| EXP133-055 | Decision signature and scope | Nonce shorter than 128 bits is rejected | NOT_STARTED |
+| EXP133-055 | Decision signature and scope | Nonce shorter than 256 bits is rejected | NOT_STARTED |
 | EXP133-056 | Decision signature and scope | Nonce with non-hex characters is rejected | NOT_STARTED |
 | EXP133-057 | Decision signature and scope | Empty decision reason is rejected | NOT_STARTED |
 | EXP133-058 | Decision signature and scope | Decision reason over 2000 bytes is rejected | NOT_STARTED |
