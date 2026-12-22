@@ -198,7 +198,7 @@ final class ReproducibilityEvidenceVerifier
             'required_match_comparisons' => $comparison,
             'acceptance_criteria' => $acceptance,
             'claims' => [
-                'record_and_manifest_links_verified' => ($checks['record_links_valid'] ?? false) && ($checks['manifest_digests_valid'] ?? false),
+                'record_and_manifest_links_verified' => ($checks['record_links_valid'] ?? false) && ($checks['manifest_digests_valid'] ?? false) && ($checks['workflow_definition_digest_valid'] ?? false),
                 'supplied_artifact_bytes_verified' => $checks['artifact_bytes_verified'],
                 'al182_exported_chain_consistency_verified' => $checks['al182_history_valid'],
                 'plan_precedes_replay_in_declared_event_history' => $checks['plan_preregistered_before_replay'],
@@ -312,7 +312,21 @@ final class ReproducibilityEvidenceVerifier
                 }
             }
         }
-        $planInputs = is_array($plan['required_inputs'] ?? null) ? $plan['required_inputs'] : [];
+        $plannedInputIds = [];
+        foreach ($planInputs = (is_array($plan['required_inputs'] ?? null) ? $plan['required_inputs'] : []) as $plannedInput) {
+            if (is_array($plannedInput) && is_string($plannedInput['artifact_id'] ?? null)) {
+                $plannedInputIds[$plannedInput['artifact_id']] = true;
+            }
+        }
+        foreach (['original' => $original, 'replay' => $replay] as $runLabel => $record) {
+            $runInputs = is_array($record['inputs'] ?? null) ? $record['inputs'] : [];
+            foreach ($runInputs as $runInput) {
+                if (is_array($runInput) && is_string($runInput['artifact_id'] ?? null)
+                    && !isset($plannedInputIds[$runInput['artifact_id']])) {
+                    $artifactIssues[] = $this->issue('UNPLANNED_INPUT_ARTIFACT', $runInput['artifact_id'], ['run' => $runLabel]);
+                }
+            }
+        }
         foreach ($planInputs as $ref) {
             if (is_array($ref) && is_string($ref['artifact_id'] ?? null)) {
                 $id = $ref['artifact_id'];
