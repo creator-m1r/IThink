@@ -205,7 +205,7 @@ $noArtifactsReport = $verifier->verify([['event_id' => 'EV-184-14', 'event_type'
 al184Check($noArtifactsReport['status'] === 'AL184_INCOMPLETE', 'event history without artifact references cannot receive a verified status');
 
 if (function_exists('symlink')) {
-    $outside = $base . DIRECTORY_SEPARATOR . 'outside-secret.bin';
+    $outside = dirname($base) . DIRECTORY_SEPARATOR . 'ithink-al184-outside-' . bin2hex(random_bytes(6)) . '.bin';
     file_put_contents($outside, 'outside');
     $linkPath = $store . DIRECTORY_SEPARATOR . 'escape-link.bin';
     if (@symlink($outside, $linkPath)) {
