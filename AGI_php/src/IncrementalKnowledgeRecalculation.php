@@ -38,6 +38,12 @@ final class IncrementalKnowledgeRecalculation
         }
 
         $oldFacts = $this->setOfStrings($previousModel['active_fact_ids']);
+        $snapshotFacts = $this->setOfStrings($previousSnapshot['active_fact_ids']);
+        if (array_keys($oldFacts) !== array_keys($snapshotFacts)) {
+            return $this->fullRecalculation(
+                $currentModel, $previousSnapshot, $revision, 'PREVIOUS_SNAPSHOT_FACT_SET_MISMATCH'
+            );
+        }
         $newFacts = $this->setOfStrings($currentModel['active_fact_ids']);
         $actualChanges = array_unique(array_merge(
             array_diff(array_keys($oldFacts), array_keys($newFacts)),
@@ -70,6 +76,14 @@ final class IncrementalKnowledgeRecalculation
         }
 
         $affected = $this->affectedClosure($actualChanges, $index);
+        foreach ($index['propositions'] as $id=>$_) {
+            if (!isset($affected[$id]) && !array_key_exists($id, $statusesBefore)) {
+                return $this->fullRecalculation(
+                    $currentModel, $previousSnapshot, $revision, 'PREVIOUS_SNAPSHOT_STATUS_INCOMPLETE'
+                );
+            }
+        }
+
         $allIds = $index['propositions'];
         $supported = [];
 
