@@ -164,7 +164,7 @@ final class CalibrationTraceabilityVerifier
             if (($nodeMap[$rootId]['node_type'] ?? null) !== 'REFERENCE_REALIZATION') {
                 $issues[] = $this->issue('ROOT_BASIS_NOT_REFERENCE_REALIZATION', 'root_basis.node_id');
             }
-            if (($incoming[$rootId] ?? 0) !== 0) {
+            if (count($adjacency[$rootId] ?? []) !== 0) {
                 $issues[] = $this->issue('ROOT_BASIS_HAS_PARENT', 'root_basis.node_id');
             }
         }
