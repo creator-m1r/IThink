@@ -220,6 +220,24 @@ $unresolvedReport = $projector->project($unresolvedDeviation);
 al183Check($unresolvedReport['violations'][0]['code'] === 'RUN_COMPLETION_BLOCKED_BY_UNASSESSED_DEVIATION', 'run completion is blocked while a deviation remains unassessed');
 al183Check($unresolvedReport['run_states']['RUN-V'] === 'RUNNING', 'blocked completion leaves the run projection active');
 
+$reassessedDeviation = array_slice($unresolvedDeviation, 0, 5);
+$reassessedDeviation[] = al183Event(6, 'V-006', 'DEVIATION_ASSESSMENT_RECORDED', [
+    'run_id' => 'RUN-V', 'deviation_event_id' => 'V-005',
+    'assessment_status' => 'UNRESOLVED',
+    'rationale' => 'Additional instrument metadata is pending',
+    'reviewer_id' => 'reviewer:pending',
+], [], '2026-12-22T10:05:00Z', 'EXP-183-09');
+$reassessedDeviation[] = al183Event(7, 'V-007', 'DEVIATION_ASSESSMENT_RECORDED', [
+    'run_id' => 'RUN-V', 'deviation_event_id' => 'V-005',
+    'assessment_status' => 'ASSESSED_NO_MATERIAL_IMPACT',
+    'rationale' => 'Additional metadata resolves the uncertainty',
+    'reviewer_id' => 'reviewer:final',
+], [], '2026-12-22T10:06:00Z', 'EXP-183-09');
+$reassessedDeviation[] = al183Event(8, 'V-008', 'RUN_COMPLETED', ['run_id' => 'RUN-V'], [], '2026-12-22T10:07:00Z', 'EXP-183-09');
+$reassessedReport = $projector->project($reassessedDeviation);
+al183Check($reassessedReport['status'] === 'AL183_STATE_VALID', 'an unresolved deviation can later receive a final assessment');
+al183Check($reassessedReport['run_states']['RUN-V'] === 'COMPLETED', 'run may complete after every deviation receives a final assessment');
+
 $invalidatingDeviation = [
     al183Event(1, 'I-001', 'EXPERIMENT_REGISTERED', ['hypothesis_ref' => $hypothesis, 'protocol_ref' => $protocol], [], '2026-12-22T10:00:00Z', 'EXP-183-10'),
     al183Event(2, 'I-002', 'PROTOCOL_FROZEN', ['protocol_ref' => $protocol, 'protocol_digest' => hash('sha256', 'protocol-v4')], [], '2026-12-22T10:01:00Z', 'EXP-183-10'),
