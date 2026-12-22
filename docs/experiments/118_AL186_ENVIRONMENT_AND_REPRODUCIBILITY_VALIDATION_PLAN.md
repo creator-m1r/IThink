@@ -3443,3 +3443,5 @@ EXP-118 не закрывается только unit harness. Требуетс�
 - Receipt и переход статуса операции фиксируются одной транзакцией.
 - Повторное применение идемпотентно; второе решение для той же операции запрещено.
 - **Состояние T18666-01–T18666-40:** NOT_STARTED. PHP lint/runtime, MySQL, lock/deadlock, concurrency, rollback, auth integration, privilege tests, fault injection, ручные сценарии, GitHub Actions и CI не запускались. AL-186.66 остаётся L1.
+
+2455. Canonical model registry row serializes commits and branch creation against guarded evidence reconstruction; an unregistered model root blocks application.
