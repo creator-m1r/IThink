@@ -82,6 +82,7 @@
 | EXP124-057 | Сравнение с несколькими baseline | Comparison reproducible | NOT_STARTED |
 | EXP124-058 | Новый домен без независимых данных | VALIDATION_PENDING | NOT_STARTED |
 | EXP124-059 | Полный цикл переноса и аудита | Certificate, provenance and limits complete | NOT_STARTED |
+| EXP124-060 | Повторная проверка сертификата после накопления новых данных | Certificate version incremented; prior decision preserved | NOT_STARTED |
 
 ## 4. Execution record
 
