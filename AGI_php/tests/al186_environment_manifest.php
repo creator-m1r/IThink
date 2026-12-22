@@ -75,6 +75,14 @@ $unknownIsNotNull['compute']['gpu'] = ['status' => 'UNKNOWN', 'value' => null, '
 $unknownResult = $validator->validate($unknownIsNotNull);
 al186ManifestCheck($unknownResult['status'] === 'AL186_ENVIRONMENT_MANIFEST_VALID', 'UNKNOWN is a valid explicit epistemic state');
 
+$unknownWithValue = $manifest;
+$unknownWithValue['compute']['gpu'] = ['status' => 'UNKNOWN', 'value' => 'NVIDIA RTX', 'reason' => 'Contradictory fixture'];
+$unknownWithValueResult = $validator->validate($unknownWithValue);
+al186ManifestCheck(
+    in_array('NON_OBSERVED_VALUE_MUST_BE_NULL', array_column($unknownWithValueResult['issues'], 'code'), true),
+    'UNKNOWN cannot carry a guessed value'
+);
+
 try {
     $builder->capture('   ');
     al186ManifestCheck(false, 'empty environment ID must throw');
@@ -82,4 +90,4 @@ try {
     al186ManifestCheck(true, 'empty environment ID is rejected');
 }
 
-echo "AL-186 environment manifest harness: 17 assertions passed.\n";
+echo "AL-186 environment manifest harness: 18 assertions passed.\n";
