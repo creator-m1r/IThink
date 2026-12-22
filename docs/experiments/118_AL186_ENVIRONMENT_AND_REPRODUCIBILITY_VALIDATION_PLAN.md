@@ -3045,3 +3045,59 @@ EXP-118 не закрывается только unit harness. Требуетс�
 - Детерминированный SHA-256 fingerprint отчёта и повторная проверка его envelope.
 - Только SELECT в компоненте; для эксплуатационной гарантии нужен отдельный SQL-пользователь с правами SELECT.
 - **Состояние T18659-01–T18659-40:** NOT_STARTED. PHP lint/runtime, MySQL integration, fault-injection, concurrent-read tests, ручные сценарии, GitHub Actions и CI не запускались. AL-186.59 остаётся L1.
+
+
+## BE. AL-186.60 — переносимый пакет проверки знаний
+
+Спецификация: [AL-186.60](../human-thought-algorithms/186_60_PORTABLE_KNOWLEDGE_VERIFICATION_PACKAGE.md). Компоненты: `AGI_php/src/PortableKnowledgeVerificationPackage.php`, `AGI_php/src/PortableKnowledgeVerificationPackageExporter.php`. Добавлены T18660-01–T18660-40, номера сценариев 2175–2214.
+
+2175. Отсутствующее поле source отклоняется.
+2176. Пустой model ID отклоняется.
+2177. Неположительная revision отклоняется.
+2178. Некорректные типы коллекций отклоняются.
+2179. Полный source fixture создаёт пакет.
+2180. Все семь обязательных артефактов присутствуют.
+2181. Manifest содержит каждый артефакт ровно один раз.
+2182. Отсутствующая запись manifest обнаруживается.
+2183. Дублированная запись manifest обнаруживается.
+2184. Изменённый digest артефакта обнаруживается.
+2185. Изменение содержимого артефакта обнаруживается.
+2186. Изменение package fingerprint обнаруживается.
+2187. Неподдерживаемая схема пакета обнаруживается.
+2188. Некорректный raw snapshot JSON обнаруживается.
+2189. Некорректный model JSON обнаруживается.
+2190. Некорректный dependency index JSON обнаруживается.
+2191. Несовпадение raw snapshot hash обнаруживается.
+2192. Несовпадение subject и snapshot identity обнаруживается.
+2193. Независимая перестройка индекса совпадает с корректной фикстурой.
+2194. Изменённый forward index обнаруживается.
+2195. Изменённый reverse index обнаруживается.
+2196. Изменённая карта conclusion обнаруживается.
+2197. Изменённый набор contradiction обнаруживается.
+2198. Отсутствующее dependency edge обнаруживается.
+2199. Лишнее dependency edge обнаруживается.
+2200. Несовпадение event JSON обнаруживается.
+2201. Отсутствующее event row обнаруживается.
+2202. Некорректный event ordinal обнаруживается.
+2203. Несовпадение identity operation обнаруживается.
+2204. Несовпадение expected parent обнаруживается.
+2205. Несовпадение operation fingerprint обнаруживается.
+2206. Нетерминальный статус operation обнаруживается.
+2207. Несовпадение target recovery event обнаруживается.
+2208. Нарушенная цепочка recovery status обнаруживается.
+2209. Отсутствующее событие RECOVERED_COMMITTED обнаруживается.
+2210. Нарушенная цепочка revision parent обнаруживается.
+2211. Отсутствие target revision в lineage обнаруживается.
+2212. Несовпадение model head обнаруживается.
+2213. Encode/decode round trip сохраняет результат проверки.
+2214. Офлайн-верификация не требует PDO или доступа к БД; SQL exporter читает согласованный снимок в READ ONLY REPEATABLE READ.
+
+### Критерии AL-186.60
+
+- JSON-пакет содержит snapshot/model/index, SQL edges, snapshot events, operation record, recovery journal, revision lineage и model head.
+- Исходные JSON payloads сохраняются как точные строки; исходные SHA-256 snapshot fingerprint проверяется по исходным байтам.
+- Manifest и package envelope имеют детерминированные SHA-256 fingerprints.
+- Офлайн-верификатор самостоятельно восстанавливает индекс и проверяет перекрёстные связи без PDO/SQL.
+- MySQL exporter использует отдельную транзакцию REPEATABLE READ, READ ONLY и не принимает уже открытую транзакцию.
+- Lineage включает метаданные всех ревизий; полные payloads исторических ревизий в профиле 1.0 не включаются.
+- **Состояние T18660-01–T18660-40:** NOT_STARTED. PHP lint/runtime, MySQL integration, mutation/fault-injection, exporter integration, ручные сценарии, GitHub Actions и CI не запускались. AL-186.60 остаётся L1.
