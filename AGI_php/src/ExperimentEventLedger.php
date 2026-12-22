@@ -87,7 +87,7 @@ final class ExperimentEventLedger
                 ':format' => self::FORMAT_VERSION,
                 ':genesis' => self::GENESIS_HASH,
                 ':hypothesis' => self::canonicalJson($hypothesisRef),
-                ':protocol' => $this->canonicalJson($protocolRef),
+                ':protocol' => self::canonicalJson($protocolRef),
                 ':created' => $createdAt,
                 ':updated' => $createdAt,
             ]);
@@ -280,13 +280,13 @@ final class ExperimentEventLedger
                 }
                 $storedHash = $event->event_hash;
                 unset($event->event_hash);
-                $calculatedHash = hash('sha256', $this->canonicalJson($event));
+                $calculatedHash = hash('sha256', self::canonicalJson($event));
                 if (!hash_equals((string) $storedHash, $calculatedHash)) {
                     $errors[] = 'EVENT_HASH_MISMATCH:' . $sequence;
                     break;
                 }
                 $event->event_hash = $storedHash;
-                if ($this->canonicalJson($event) !== (string) $row['event_json']) {
+                if (self::canonicalJson($event) !== (string) $row['event_json']) {
                     $errors[] = 'EVENT_JSON_NOT_CANONICAL:' . $sequence;
                     break;
                 }
@@ -351,7 +351,7 @@ final class ExperimentEventLedger
             'artifact_refs' => $artifactRefs,
             'previous_event_hash' => $previousHash,
         ];
-        $event['event_hash'] = hash('sha256', $this->canonicalJson($event));
+        $event['event_hash'] = hash('sha256', self::canonicalJson($event));
         return $event;
     }
 
@@ -367,7 +367,7 @@ final class ExperimentEventLedger
             ':event_id' => $event['event_id'], ':type' => $event['event_type'],
             ':occurred' => $event['occurred_at'], ':recorded' => $event['recorded_at'],
             ':actor' => $event['actor_id'], ':previous' => $event['previous_event_hash'],
-            ':hash' => $event['event_hash'], ':json' => $this->canonicalJson($event),
+            ':hash' => $event['event_hash'], ':json' => self::canonicalJson($event),
         ]);
     }
 
