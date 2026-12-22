@@ -881,7 +881,7 @@ See [AL-265 architecture](../docs/architecture/AL-AR04-265/00AR-04_AL-AR04-265_D
 
 ## AL-AR04-266 — Pairwise Prediction Mapping
 
-`Analysis\\AL123PairwisePredictionMapper` accepts the immutable AL-265 intake packet and separately supplied typed prediction records. It compares records only when variable ID, outcome ID, exact conditions, unit and time window match. EQ and INTERVAL records receive explicit interval comparison; additive uncertainty offsets expand those declared intervals without being treated as probability distributions. Categorical and directional inequality operators remain INSUFFICIENT pending dedicated comparators. No unit conversion, condition relaxation, natural-language extraction or missing-value inference is performed.
+`Analysis\AL123PairwisePredictionMapper` accepts the immutable AL-265 intake packet and separately supplied typed prediction records. It compares records only when variable ID, outcome ID, exact conditions, unit and time window match. EQ and INTERVAL records receive explicit interval comparison; additive uncertainty offsets expand those declared intervals without being treated as probability distributions. Categorical and directional inequality operators remain INSUFFICIENT pending dedicated comparators. No unit conversion, condition relaxation, natural-language extraction or missing-value inference is performed.
 
 The mapper enumerates every cross-product prediction pair for every unordered hypothesis pair, preserves hypothesis versions, reports missing operationalizations and measurement context, and emits a deterministic SHA-256 digest. Even a fully comparable map is explicitly NOT a scientific verdict and does not select an experiment or invoke AL-123-03.
 
@@ -891,7 +891,7 @@ See [AL-266 architecture](../docs/architecture/AL-AR04-266/00AR-04_AL-AR04-266_P
 
 ## AL-AR04-267 — Experiment Candidate Space
 
-`Analysis\\AL123ExperimentCandidateSpaceCompiler` implements the candidate-space compilation step AL-123-03. It consumes the verified AL-265 intake packet, the AL-266 typed pairwise prediction map, explicit candidate proposals and an explicit search-coverage declaration. It independently recomputes both parent SHA-256 digests and requires exact map-to-intake provenance.
+`Analysis\AL123ExperimentCandidateSpaceCompiler` implements the candidate-space compilation step AL-123-03. It consumes the verified AL-265 intake packet, the AL-266 typed pairwise prediction map, explicit candidate proposals and an explicit search-coverage declaration. It independently recomputes both parent SHA-256 digests and requires exact map-to-intake provenance.
 
 Candidate families distinguish repeated observations, independent measurement channels, hidden-variable measurements, temporal changes, natural/quasi experiments, controlled interventions, simulations and independent replications. Candidate declarations preserve goal, operation, conditions, measured outputs, possible outcomes, resource requirements, permissions, availability, unavailability reasons, safety state, reversibility and provenance references. Unavailable candidates remain in the output; UNKNOWN does not become AVAILABLE or safe. Search completeness is bounded to declared search coverage and never claims global exhaustiveness.
 
@@ -903,7 +903,7 @@ See [AL-267 architecture](../docs/architecture/AL-AR04-267/00AR-04_AL-AR04-267_E
 
 ## AL-AR04-268 — Conditional Discriminability Assessment
 
-Analysis\\AL123DiscriminabilityAssessor implements a narrow AL-123-04 check. It verifies AL-267 candidate-space and AL-266 prediction-map canonical digests and their exact provenance link. For each candidate, it requires an explicit candidate-specific measurement contract with exact variable, outcome, unit, time window, conditions, instrument resolution, measurement-error offsets, selection status and causal-path status.
+Analysis\AL123DiscriminabilityAssessor implements a narrow AL-123-04 check. It verifies AL-267 candidate-space and AL-266 prediction-map canonical digests and their exact provenance link. For each candidate, it requires an explicit candidate-specific measurement contract with exact variable, outcome, unit, time window, conditions, instrument resolution, measurement-error offsets, selection status and causal-path status.
 
 Only AL-266 EQ and INTERVAL predictions are currently compared. Matching is exact; no unit conversion or condition relaxation is attempted. Prediction uncertainty and candidate measurement-error offsets expand declared intervals. Overlapping intervals are non-discriminating; disjoint intervals are separable only when their gap is strictly greater than the declared instrument resolution. A gap equal to resolution is indeterminate. Unknown/possibly blocking selection or causal-path states block a separability claim.
 
@@ -915,7 +915,7 @@ See [AL-268 architecture](../docs/architecture/AL-AR04-268/00AR-04_AL-AR04-268_D
 
 ## AL-AR04-269 — Deterministic Diagnostic Utility Profile
 
-Analysis\\AL123DiagnosticUtilityProfiler consumes AL-267 candidate space, AL-268 assessment and the exact AL-266 versioned pair map. It verifies all canonical parent digests and provenance links. A decision contract must assign one finite positive, explicitly sourced decision-relevance weight to every exact hypothesis pair; unknown or missing pair weights are rejected.
+Analysis\AL123DiagnosticUtilityProfiler consumes AL-267 candidate space, AL-268 assessment and the exact AL-266 versioned pair map. It verifies all canonical parent digests and provenance links. A decision contract must assign one finite positive, explicitly sourced decision-relevance weight to every exact hypothesis pair; unknown or missing pair weights are rejected.
 
 The component computes the weighted share of pair relevance whose AL-268 status is SEPARABLE_WITHIN_DECLARED_MEASUREMENT_MODEL. Overlapping, indeterminate and not-assessed pair weights are accounted separately. Pair identifiers pin both hypothesis IDs and versions. Weights are not probabilities, priors, likelihoods or frequencies.
 
@@ -927,7 +927,7 @@ See [AL-269 architecture](../docs/architecture/AL-AR04-269/00AR-04_AL-AR04-269_D
 
 ## AL-AR04-270 — Typed Model Adequacy and Open-World Coverage Audit
 
-`Analysis\\AL123ModelAdequacyAssessor` consumes the exact AL-269 parent profile and explicit versioned model prediction envelopes plus observation records. It compares only exact candidate, variable, outcome, unit, time-window and typed-condition matches. It requires finite ordered intervals and exact model-set identity/version pinning. Every observation must carry evidence references and explicit comparability, measurement, selection and scenario gate states.
+`Analysis\AL123ModelAdequacyAssessor` consumes the exact AL-269 parent profile and explicit versioned model prediction envelopes plus observation records. It compares only exact candidate, variable, outcome, unit, time-window and typed-condition matches. It requires finite ordered intervals and exact model-set identity/version pinning. Every observation must carry evidence references and explicit comparability, measurement, selection and scenario gate states.
 
 The algorithm distinguishes interval compatibility from confirmation. An observation disjoint from every matched in-scope prediction is reported as a coverage gap in the declared model set, not as proof that all hypotheses are false. Predictions outside their applicability domain are not counted as model failures; unknown scope remains unresolved. The model universe is explicitly OPEN_WORLD.
 
@@ -939,7 +939,7 @@ See [AL-270 architecture](../docs/architecture/AL-AR04-270/00AR-04_AL-AR04-270_M
 
 ## AL-AR04-271 — Evidence-Gated Latent-Factor Research Intake
 
-`Analysis\\AL123LatentFactorResearchIntakeCompiler` verifies the canonical AL-270 assessment digest and recomputes the original observation/prediction input manifests. It requires exact one-to-one lineage from parent assessment rows to original observations, validates every parent status against the AL-270 status vocabulary, verifies unique original prediction IDs, and selects only `UNEXPLAINED_BY_ALL_DECLARED_IN_SCOPE_MODELS` records.
+`Analysis\AL123LatentFactorResearchIntakeCompiler` verifies the canonical AL-270 assessment digest and recomputes the original observation/prediction input manifests. It requires exact one-to-one lineage from parent assessment rows to original observations, validates every parent status against the AL-270 status vocabulary, verifies unique original prediction IDs, and selects only `UNEXPLAINED_BY_ALL_DECLARED_IN_SCOPE_MODELS` records.
 
 It groups such records deterministically by exact candidate ID, time window and typed conditions. Grouping is not statistical clustering: co-occurrence is not covariance, dependence or causation. The output preserves each distinct variable/outcome/unit dimension and all evidence references.
 
@@ -960,8 +960,8 @@ Focused harness: `tests/al272_68_atomic_did_persistence.php` (28 authored assert
 
 ## AL-AR04-272-69 — Derived Insight Dossier Validation
 
-`Analysis\\DerivedInsightDossierValidator::validate()` is a pure structural gate for versioned DID envelopes. It checks the supported schema, exact ObjectRef shape, input/node identity binding, epistemic type preservation, edge endpoints and vocabulary, derivation premises/outputs, assumption references, specialist routing, derivation dependency cycles, explicit incomplete obligations and bounded resource budgets. It returns a deterministic report and canonical SHA-256 only after hard structural checks pass.
+`Analysis\DerivedInsightDossierValidator::validate()` is a pure structural gate for versioned DID envelopes. It checks the supported schema, exact ObjectRef shape, input/node identity binding, epistemic type preservation, edge endpoints and vocabulary, derivation premises/outputs, assumption references, specialist routing, derivation dependency cycles, explicit incomplete obligations and bounded resource budgets. It returns a deterministic report and canonical SHA-256 only after hard structural checks pass.
 
 It does not resolve external references, verify source authenticity or stored hashes, execute formal/statistical/causal reasoning, approve owner reviews, persist dossiers or promote canonical knowledge. Report boundaries remain `scientific_validation=NOT_PERFORMED`, `canonical_promotion=NOT_PROMOTED`, `execution_authorization=NOT_AUTHORIZED`.
 
-Focused harness: `tests/al272_69_derived_insight_dossier_validator.php` (45 authored assertions; NOT RUN). EXP-193: 72 scenarios, NOT_STARTED. PHP lint, local runtime and test outcomes are NOT VERIFIED. No migration or parallel knowledge store was added; CI was not invoked.
+Focused harness: `tests/al272_69_derived_insight_dossier_validator.php` (48 authored assertions; NOT RUN). EXP-193: 72 scenarios, NOT_STARTED. PHP lint, local runtime and test outcomes are NOT VERIFIED. No migration or parallel knowledge store was added; CI was not invoked.
