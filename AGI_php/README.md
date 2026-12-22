@@ -176,7 +176,8 @@ AGI_php/
 │   ├── ExperimentEventLedger.php # AL-182 SQLite append-only, hash-chained experimental event history
 │   ├── TransferEvaluationReplay.php # AL-252 read-only AL-182/AL-183/AL-250 transfer evaluation replay
 │   ├── TransferEvaluationEvidenceBinder.php # AL-254 binds AL-252 report to AL-185 package and AL-186 evidence
-│   ├── IndependentReplayPreparation.php # AL-255 validates original evidence and seals a pre-execution replay request\n│   ├── ReplayNodeAdmissionGate.php # AL-256 verifies target node compatibility/independence; human review only, no execution
+│   ├── IndependentReplayPreparation.php # AL-255 validates original evidence and seals a pre-execution replay request
+│   ├── ReplayNodeAdmissionGate.php # AL-256 verifies target node compatibility/independence; human review only, no execution
 │   ├── ExperimentalStateProjector.php # AL-183 deterministic replay and lifecycle transition validator
 │   ├── ArtifactStoreResolver.php # confined local artifact-store:// locator resolver
 │   ├── ArtifactEvidenceVerifier.php # AL-184 streaming SHA-256/length and lineage audit
