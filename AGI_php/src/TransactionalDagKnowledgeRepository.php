@@ -142,6 +142,8 @@ final class TransactionalDagKnowledgeRepository
         $root['model_id']=$modelId;$root['node_kind']='ROOT';$root['parents']=[];
         $root=$this->normalizeNode($root);$root=$this->engine->sealNode($root);
         if(($root['node_id']??'')==='')return $this->failure('INVALID_INPUT','ROOT_NODE_ID_EMPTY');
+        $rootValidation=$this->engine->validateGraph(['nodes'=>[$root],'branches'=>[$branchName=>$root['node_id']]]);
+        if(($rootValidation['status']??null)!=='VERIFIED')return $this->failure('ROOT_NODE_INVALID','ROOT_GRAPH_VALIDATION_FAILED');
         $fingerprint=$this->digest(['model_id'=>$modelId,'branch_name'=>$branchName,'root'=>$root]);
         try{
             if($this->fetchOperation($operationId)!==null)
@@ -256,7 +258,13 @@ final class TransactionalDagKnowledgeRepository
     private function normalizeNode(array $node): array
     {
         $node['parents']=array_values($node['parents']??[]);
-        $node['changes']=array_values($node['changes']??[]);
+        $node['payload_location']=$node['payload_location']??null;
+        $node['changes']=array_map(static function($change): array {
+            if(!is_array($change))return $change;
+            $change['base_fingerprint']=$change['base_fingerprint']??null;
+            $change['resolution']=$change['resolution']??null;
+            return $change;
+        },array_values($node['changes']??[]));
         usort($node['changes'],static fn($a,$b)=>strcmp((string)($a['entity_id']??''),(string)($b['entity_id']??'')));
         return $node;
     }
