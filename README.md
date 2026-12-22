@@ -514,3 +514,9 @@ AL-186: спецификация L1 и начальный PHP-срез (Environm
 
 - [AL-AR04-272-43 — Scientific Hypothesis Generation, Abductive Reasoning and Alternative Explanation Discovery](docs/architecture/00AR-04_AL-AR04-272-43_SCIENTIFIC_HYPOTHESIS_GENERATION_ABDUCTIVE_REASONING_AND_ALTERNATIVE_EXPLANATION_DISCOVERY.md) — обнаружение пробелов в объяснении, генерация альтернативных механизмов, формализация допущений, вывод проверяемых предсказаний, сравнение конкурирующих гипотез и поиск различающих свидетельств.
 - [EXP-167 — проверка абдуктивного рассуждения и поиска гипотез](docs/experiments/167_AL272_43_ABDUCTIVE_REASONING_AND_HYPOTHESIS_DISCOVERY_VALIDATION_PLAN.md) — 140 сценариев, NOT_STARTED.
+
+
+## Научное моделирование, симуляция и рассуждение на основе механизмов
+
+- [AL-AR04-272-44 — Scientific Model Construction, Simulation and Mechanism-Based Reasoning](docs/architecture/00AR-04_AL-AR04-272-44_SCIENTIFIC_MODEL_CONSTRUCTION_SIMULATION_AND_MECHANISM_BASED_REASONING.md) — формализация механизмов, переменных, параметров, уравнений, начальных/граничных условий, моделирование, проверка численных решений, независимая валидация, анализ неопределённости и сравнение конкурирующих моделей.
+- [EXP-168 — проверка построения моделей и симуляции](docs/experiments/168_AL272_44_MODEL_CONSTRUCTION_SIMULATION_AND_MECHANISM_VALIDATION_PLAN.md) — 142 сценария, NOT_STARTED.
