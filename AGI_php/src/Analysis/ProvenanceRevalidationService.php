@@ -24,6 +24,8 @@ final class ProvenanceRevalidationService
     public const MAX_BINDINGS = 2500;
     public const MAX_MANIFEST_BYTES = 4194304;
     public const MAX_ASSESSMENT_BYTES = 4194304;
+    public const MAX_SINGLE_SOURCE_CONTENT_BYTES = 8388608;
+    public const MAX_TOTAL_SOURCE_CONTENT_BYTES = 16777216;
     private const REVOKED_STATES = ['revoked', 'withdrawn', 'retracted', 'deleted', 'invalidated'];
     private const ACCESS_REVOKED_STATES = ['access_revoked', 'access_withdrawn', 'restricted_access'];
 
@@ -82,8 +84,9 @@ final class ProvenanceRevalidationService
         }
 
         $sourceAssessments = [];
+        $resolvedContentBytes = 0;
         foreach ($bindings as $binding) {
-            $sourceAssessments[] = $this->assessBinding($binding);
+            $sourceAssessments[] = $this->assessBinding($binding, $resolvedContentBytes);
         }
         usort($sourceAssessments, static fn(array $a, array $b): int => strcmp($a['object_key'], $b['object_key']));
 
@@ -185,7 +188,7 @@ final class ProvenanceRevalidationService
     }
 
     /** @param array<string,mixed> $binding @return array<string,mixed> */
-    private function assessBinding(array $binding): array
+    private function assessBinding(array $binding, int &$resolvedContentBytes): array
     {
         $ref = $binding['object_ref'];
         $expectedHash = $binding['content_hash'];
@@ -219,8 +222,23 @@ final class ProvenanceRevalidationService
             return $base;
         }
 
+        $contentCanonical = MemoryRepository::encodeCanonical($result['content']);
+        $contentBytes = strlen($contentCanonical);
+        if ($contentBytes > self::MAX_SINGLE_SOURCE_CONTENT_BYTES
+            || $resolvedContentBytes + $contentBytes > self::MAX_TOTAL_SOURCE_CONTENT_BYTES) {
+            $base['status'] = 'SOURCE_CONTENT_BUDGET_EXCEEDED';
+            $base['diagnostics'][] = 'REVALIDATION_SOURCE_CONTENT_BUDGET_EXCEEDED';
+            return $base;
+        }
+        $resolvedContentBytes += $contentBytes;
+        $computedOwnerHash = hash('sha256', $contentCanonical);
+        if (!hash_equals($result['content_hash'], $computedOwnerHash)) {
+            $base['status'] = 'OWNER_CONTENT_INTEGRITY_FAILURE';
+            $base['diagnostics'][] = 'OWNER_HASH_DOES_NOT_MATCH_RETURNED_CONTENT';
+            return $base;
+        }
         $base['exact_revision_available'] = true;
-        $base['actual_content_hash'] = $result['content_hash'];
+        $base['actual_content_hash'] = $computedOwnerHash;
         $metadata = $result['metadata'] ?? [];
         $lifecycle = $metadata['lifecycle_status'] ?? $metadata['record_status'] ?? null;
         if ($lifecycle !== null) {
@@ -379,6 +397,7 @@ final class ProvenanceRevalidationService
             || in_array('OWNER_CONTENT_INTEGRITY_FAILURE', $statuses, true)) return 'SOURCE_INTEGRITY_FAILURE';
         if (in_array('SOURCE_REVOKED', $statuses, true)) return 'SOURCE_REVOKED';
         if (in_array('SOURCE_ACCESS_REVOKED', $statuses, true)) return 'SOURCE_ACCESS_REVOKED';
+        if (in_array('SOURCE_CONTENT_BUDGET_EXCEEDED', $statuses, true)) return 'REVALIDATION_RESOURCE_BUDGET_EXCEEDED';
         if (in_array('OWNER_UNAVAILABLE', $statuses, true)
             || in_array('OWNER_ADAPTER_NOT_REGISTERED', $statuses, true)
             || in_array('OWNER_ADAPTER_CONTRACT_VIOLATION', $statuses, true)
