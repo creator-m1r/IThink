@@ -440,7 +440,7 @@ final class ReplayPlanValidator
                     if (!hash_equals($claimedDigest, $actualDigest)) {
                         $issues[] = $this->issue('COMPARATOR_PROFILE_DIGEST_MISMATCH', $path . '.sha256');
                     }
-                } catch (\\Throwable) {
+                } catch (\Throwable) {
                     $issues[] = $this->issue('COMPARATOR_PROFILE_CANONICALIZATION_FAILED', $path);
                 }
             }
