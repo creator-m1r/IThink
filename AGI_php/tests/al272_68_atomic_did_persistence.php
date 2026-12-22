@@ -118,6 +118,16 @@ al27268Rejects(
     'floating input reference is rejected'
 );
 
+$promotedPayload = $record;
+$promotedPayload['record_id'] = 'AL27268-DID-PROMOTED-PAYLOAD';
+$promotedPayload['logical_key'] = 'did-promoted-payload';
+$promotedPayload['content']['lifecycle_status'] = 'ACCEPTED';
+al27268Rejects(
+    static fn () => $memory->storeRecordWithRelations($promotedPayload, $relations),
+    'DID_CONTENT_LIFECYCLE_MUST_REMAIN_CANDIDATE',
+    'non-candidate dossier payload lifecycle is rejected'
+);
+
 $promotedRecord = $record;
 $promotedRecord['record_id'] = 'AL27268-DID-PROMOTED';
 $promotedRecord['logical_key'] = 'did-promoted';
@@ -172,6 +182,39 @@ $afterFailure = [
     'namespaces' => (int) $pdo->query('SELECT COUNT(*) FROM memory_namespaces')->fetchColumn(),
 ];
 al27268Check($afterFailure === $beforeFailure, 'relation failure rolls back dossier, version, relations, event and namespace');
+
+$pdo->exec("DROP TRIGGER al27268_inject_relation_failure");
+$pdo->exec("CREATE TRIGGER al27268_inject_event_failure BEFORE INSERT ON memory_events
+            WHEN NEW.event_type='MEMORY_RECORD_CREATED_WITH_RELATIONS'
+            BEGIN SELECT RAISE(ABORT, 'AL27268_INJECTED_EVENT_FAILURE'); END");
+$beforeEventFailure = [
+    'records' => (int) $pdo->query('SELECT COUNT(*) FROM memory_records')->fetchColumn(),
+    'versions' => (int) $pdo->query('SELECT COUNT(*) FROM memory_record_versions')->fetchColumn(),
+    'relations' => (int) $pdo->query('SELECT COUNT(*) FROM memory_relations')->fetchColumn(),
+    'events' => (int) $pdo->query('SELECT COUNT(*) FROM memory_events')->fetchColumn(),
+    'namespaces' => (int) $pdo->query('SELECT COUNT(*) FROM memory_namespaces')->fetchColumn(),
+];
+$eventFailureRecord = $record;
+$eventFailureRecord['record_id'] = 'AL27268-DID-EVENT-ROLLBACK';
+$eventFailureRecord['namespace'] = 'al27268-event-rollback-namespace';
+$eventFailureRecord['logical_key'] = 'did-event-rollback';
+$eventFailureRelations = $relations;
+$eventFailureRelations[0]['relation_id'] = 'AL27268-REL-EVENT-ROLLBACK';
+try {
+    $memory->storeRecordWithRelations($eventFailureRecord, $eventFailureRelations);
+    throw new RuntimeException('AL-272-68 TEST FAIL: injected event failure did not abort');
+} catch (Throwable $error) {
+    al27268Check(str_contains($error->getMessage(), 'AL27268_INJECTED_EVENT_FAILURE'), 'event insertion failure is surfaced');
+}
+$afterEventFailure = [
+    'records' => (int) $pdo->query('SELECT COUNT(*) FROM memory_records')->fetchColumn(),
+    'versions' => (int) $pdo->query('SELECT COUNT(*) FROM memory_record_versions')->fetchColumn(),
+    'relations' => (int) $pdo->query('SELECT COUNT(*) FROM memory_relations')->fetchColumn(),
+    'events' => (int) $pdo->query('SELECT COUNT(*) FROM memory_events')->fetchColumn(),
+    'namespaces' => (int) $pdo->query('SELECT COUNT(*) FROM memory_namespaces')->fetchColumn(),
+];
+al27268Check($afterEventFailure === $beforeEventFailure, 'event failure rolls back dossier, version, relations and namespace');
+$pdo->exec("DROP TRIGGER al27268_inject_event_failure");
 
 $missingInputRelations = $relations;
 $missingInputRelations[0]['to_record_id'] = 'AL27268-NOT-FOUND';
