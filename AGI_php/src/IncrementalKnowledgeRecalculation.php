@@ -347,7 +347,7 @@ final class IncrementalKnowledgeRecalculation
         $full['engine_version'] = self::VERSION;
         $full['calculation_mode'] = 'FULL_FALLBACK';
         $full['fallback_reason'] = $reason;
-        $full['full_recalculation_audit'] = ['status'=>'REFERENCE_EXECUTION','equivalent'=>true];
+        $full['full_recalculation_audit'] = ['status'=>'NOT_PERFORMED','equivalent'=>null];
         return $full;
     }
 
