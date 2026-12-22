@@ -3,7 +3,7 @@
 **Component:** AL-AR04-264  
 **Status:** NOT_STARTED  
 **Harness:** `AGI_php/tests/al264_al231_append_only_matrix_memory.php`  
-**Authored assertions:** 24; NOT RUN  
+**Authored assertions:** 40; NOT RUN  
 **Validation scenarios:** 40  
 **CI:** NOT RUN; do not invoke GitHub Actions without explicit owner approval.  
 **Normative rule:** `ITHINK_NO_SIMPLIFICATION = TRUE`
@@ -30,7 +30,7 @@ Use an isolated in-memory SQLite database. The harness applies the existing memo
 
 ## Focused harness coverage
 
-The 24 authored assertions cover:
+The 40 authored assertions cover:
 - exact historical hypothesis versions;
 - exact version-pinned evidence references;
 - canonical evidence status, provenance and independence;
