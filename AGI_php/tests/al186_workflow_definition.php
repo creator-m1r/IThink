@@ -140,4 +140,4 @@ al186WorkflowCheck(
     'workflow cannot silently omit all steps'
 );
 
-echo "AL-186 workflow definition harness: 17 assertions passed.\n";
+echo "AL-186 workflow definition harness: 17 assertions authored.\n";
