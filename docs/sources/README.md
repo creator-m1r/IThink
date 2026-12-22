@@ -27,6 +27,7 @@
 | [12_ARTIFACT_FIXITY_RESEARCH_OBJECT_PACKAGING_AND_PROVENANCE.md](12_ARTIFACT_FIXITY_RESEARCH_OBJECT_PACKAGING_AND_PROVENANCE.md) | Контрольные суммы, сохранение raw data, RO-Crate/BagIt и происхождение артефактов; AL-184 |
 | [13_BAGIT_ROCRATE_AND_WORKFLOW_RUN_PROVENANCE.md](13_BAGIT_ROCRATE_AND_WORKFLOW_RUN_PROVENANCE.md) | BagIt 1.0 manifests, RO-Crate 1.2 JSON-LD и provenance workflow runs; AL-185 |
 | [14_COMPUTATIONAL_ENVIRONMENT_PROVENANCE_AND_REPRODUCIBILITY.md](14_COMPUTATIONAL_ENVIRONMENT_PROVENANCE_AND_REPRODUCIBILITY.md) | вычислительная среда, W3C PROV, SLSA provenance, Workflow Run RO-Crate и независимое воспроизведение; AL-186 |
+| [15_COMPARATIVE_NEUROSCIENCE_AND_CROSS_SPECIES_COGNITIVE_ALGORITHMS.md](15_COMPARATIVE_NEUROSCIENCE_AND_CROSS_SPECIES_COGNITIVE_ALGORITHMS.md) | сравнительная нейронаука: гиппокампальные карты и replay, птицы, насекомые, осьминоги, межвидовой перенос; AL-AR04-244 |
 | `03_SOURCE_CARDS/` | (будет создаваться) индивидуальные карточки источников и их связи с алгоритмами. Каталог ещё не создан, поэтому ссылка на него не оформляется как переход |
 
 ## Преобразование исторического опыта
