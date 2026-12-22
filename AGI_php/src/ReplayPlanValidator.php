@@ -515,6 +515,29 @@ final class ReplayPlanValidator
                 || !is_string($criterion['comparator_sha256'] ?? null)
                 || !hash_equals((string) ($profile['sha256'] ?? ''), $criterion['comparator_sha256'])) {
                 $issues[] = $this->issue('ACCEPTANCE_COMPARATOR_PROFILE_NOT_PINNED', 'acceptance_criteria[' . $index . '].comparator_id');
+                continue;
+            }
+            $operator = $criterion['operator'] ?? null;
+            if (($profile['algorithm'] ?? null) !== 'NUMERIC_TOLERANCE') {
+                $issues[] = $this->issue('ACCEPTANCE_COMPARATOR_ALGORITHM_MISMATCH', 'acceptance_criteria[' . $index . '].comparator_id');
+            }
+            if (($profile['unit'] ?? null) !== ($criterion['unit'] ?? null)) {
+                $issues[] = $this->issue('ACCEPTANCE_COMPARATOR_UNIT_MISMATCH', 'acceptance_criteria[' . $index . '].unit');
+            }
+            if (($profile['uncertainty_model'] ?? null) !== ($criterion['uncertainty_model'] ?? null)) {
+                $issues[] = $this->issue('ACCEPTANCE_UNCERTAINTY_MODEL_MISMATCH', 'acceptance_criteria[' . $index . '].uncertainty_model');
+            }
+            $profileTolerance = $profile['tolerance'] ?? null;
+            if ((!is_int($profileTolerance) && !is_float($profileTolerance))
+                || !is_finite((float) $profileTolerance) || $profileTolerance < 0) {
+                $issues[] = $this->issue('ACCEPTANCE_COMPARATOR_TOLERANCE_INVALID', 'acceptance_criteria[' . $index . '].comparator_id');
+            } elseif (in_array($operator, ['ABS_DIFF_LTE', 'REL_DIFF_LTE'], true)) {
+                if ((!is_int($criterion['threshold'] ?? null) && !is_float($criterion['threshold'] ?? null))
+                    || (float) $profileTolerance !== (float) $criterion['threshold']) {
+                    $issues[] = $this->issue('ACCEPTANCE_COMPARATOR_TOLERANCE_MISMATCH', 'acceptance_criteria[' . $index . '].threshold');
+                }
+            } elseif ((float) $profileTolerance !== 0.0) {
+                $issues[] = $this->issue('ACCEPTANCE_COMPARATOR_TOLERANCE_MISMATCH', 'acceptance_criteria[' . $index . '].comparator_id');
             }
         }
 
