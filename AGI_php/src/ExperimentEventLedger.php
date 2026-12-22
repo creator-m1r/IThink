@@ -259,7 +259,11 @@ final class ExperimentEventLedger
                     || ($event->experiment_id ?? null) !== $experimentId
                     || ($event->event_id ?? null) !== $row['event_id']
                     || ($event->previous_event_hash ?? null) !== $previous
-                    || ($event->event_hash ?? null) !== $row['event_hash']) {
+                    || ($event->event_hash ?? null) !== $row['event_hash']
+                    || ($event->event_type ?? null) !== $row['event_type']
+                    || ($event->occurred_at ?? null) !== $row['occurred_at']
+                    || ($event->recorded_at ?? null) !== $row['recorded_at']
+                    || ($event->actor_id ?? null) !== $row['actor_id']) {
                     $errors[] = 'EVENT_CHAIN_FIELDS_MISMATCH:' . $sequence;
                     break;
                 }
