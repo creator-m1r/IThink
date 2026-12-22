@@ -92,7 +92,7 @@ AL-256 сохраняет исходные статусы AL-186: SHARED, DISTIN
 
 ## 7. Ресурсный adapter
 
-Поддерживается только `max_memory_bytes` и только при наличии OBSERVED целевого `resource_limits.process_memory_limit_bytes`, представленного целым числом. Сравнивается именно лимит процесса. `compute.memory_total_bytes` не является заменой доступной памяти процесса и не используется как fallback.
+Поддерживается только `max_memory_bytes` и только при наличии OBSERVED целевого `resource_limits.process_memory_limit_bytes`, представленного целым числом. Сравнивается именно лимит процесса. `compute.memory_total_bytes` не является заменой доступной памяти процесса и не используется как fallback. Текущий `EnvironmentManifestBuilder` оставляет `process_memory_limit_bytes` UNKNOWN; поэтому план, содержащий `max_memory_bytes`, закономерно получает HOLD до появления доверенного capture adapter.
 
 Любое неизвестное имя ресурсного ограничения фиксируется как NOT_EVALUATED и переводит итоговую совместимость в UNKNOWN. Невалидное значение требования должно блокировать допуск; оно не должно приводить к неявному приведению типов.
 
@@ -297,4 +297,4 @@ INCOMPATIBLE доминирует; UNKNOWN/NOT_EVALUATED не повышаютс
 - report self-digest воспроизводится;
 - несовпадающий PHP major/minor переводит admission в HOLD; неизвестный process memory limit переводит admission в HOLD; изменение source-bound request отклоняется; повторный расчёт идентичного отчёта детерминирован.
 
-Harness содержит 52 assertion calls. Ни один из них не запускался в рамках этой работы. EXP-132 содержит 60 ручных сценариев, все NOT_STARTED. GitHub Actions/CI не запускались.
+Harness содержит 52 assertion calls. Ни один из них не запускался в рамках этой работы. EXP-132 содержит 70 ручных сценариев, все NOT_STARTED. GitHub Actions/CI не запускались.
