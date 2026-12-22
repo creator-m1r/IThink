@@ -287,7 +287,7 @@ Claims намеренно ограничены:
 | Файл | Назначение |
 |---|---|
 | `AGI_php/src/TransferEvaluationReplay.php` | Read-only AL-252 replay engine |
-| `AGI_php/tests/al252_transfer_evaluation_replay.php` | Detached synthetic chain, deterministic digest, tampering, censoring, invalid probability, lifecycle failure, LOWER_IS_BETTER, negative/null transfer, invalid outcome, schema version, run mismatch; 21 assertions authored |
+| `AGI_php/tests/al252_transfer_evaluation_replay.php` | Detached synthetic chain, deterministic digest, tampering, censoring, invalid probability, lifecycle failure, LOWER_IS_BETTER, negative/null transfer, invalid outcome, schema version, run mismatch; 29 assertions authored; includes AL-254 binding and portable AL-185 package verification |
 | `AGI_php/tests/run.php` | Фокусный тест подключён к общему runner |
 | `AGI_php/README.md` | Описание компонента и команда запуска |
 
