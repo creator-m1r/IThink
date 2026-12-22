@@ -185,10 +185,24 @@ final class AL231MatrixMemoryBridge
         foreach ([
             'hypotheses', 'evidence', 'relations', 'matrix', 'hypothesis_profiles',
             'diagnostic_contradictions', 'missing_cells', 'unknown_cells',
-            'coding_disagreements', 'source_independence_groups', 'limitations',
+            'coding_disagreements', 'limitations',
         ] as $field) {
             if (!is_array($report[$field] ?? null) || !array_is_list($report[$field])) {
                 throw new InvalidArgumentException('AL264_REPORT_LIST_REQUIRED:' . $field);
+            }
+        }
+        if (!is_array($report['source_independence_groups'] ?? null)) {
+            throw new InvalidArgumentException('AL264_SOURCE_INDEPENDENCE_GROUP_MAP_REQUIRED');
+        }
+        foreach ($report['source_independence_groups'] as $group => $members) {
+            if (!is_string($group) || trim($group) === ''
+                || !is_array($members) || !array_is_list($members)) {
+                throw new InvalidArgumentException('AL264_SOURCE_INDEPENDENCE_GROUP_ENTRY_INVALID');
+            }
+            foreach ($members as $evidenceId) {
+                if (!is_string($evidenceId) || trim($evidenceId) === '') {
+                    throw new InvalidArgumentException('AL264_SOURCE_INDEPENDENCE_MEMBER_INVALID');
+                }
             }
         }
         if (!in_array($report['status'] ?? null, [
