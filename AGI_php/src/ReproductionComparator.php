@@ -108,8 +108,7 @@ final class ReproductionComparator
         if (!is_string($left) || !is_string($right)) {
             return ['status' => 'INVALID_INPUT', 'issues' => [['code' => 'BYTE_STRINGS_REQUIRED']]];
         }
-        $same = hash_equals(hash('sha256', $left), hash('sha256', $right))
-            && strlen($left) === strlen($right);
+        $same = hash_equals($left, $right);
         return [
             'status' => $same ? 'MATCH' : 'MISMATCH',
             'issues' => [],
@@ -191,6 +190,10 @@ final class ReproductionComparator
         }
         $combinedUncertainty = 0.0;
         $coverageFactor = 0.0;
+        if ($model === 'NONE'
+            && (array_key_exists('standard_uncertainty', $left) || array_key_exists('standard_uncertainty', $right))) {
+            return ['status' => 'INVALID_INPUT', 'issues' => [['code' => 'UNCERTAINTY_SUPPLIED_WITH_NONE_MODEL']]];
+        }
         if ($model !== 'NONE') {
             $uLeft = $left['standard_uncertainty'] ?? null;
             $uRight = $right['standard_uncertainty'] ?? null;
