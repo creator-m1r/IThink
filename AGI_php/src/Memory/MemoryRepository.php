@@ -653,6 +653,8 @@ final class MemoryRepository
                 'content_hash' => $contentHash,
                 'verified' => false,
                 'lifecycle_status' => 'candidate',
+                'scientific_validation' => 'NOT_PERFORMED',
+                'canonical_promotion' => 'NOT_PROMOTED',
                 'recovery_action' => 'REREAD_EXACT_REVISION_BEFORE_RETRY',
             ];
         }
