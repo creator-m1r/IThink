@@ -160,6 +160,13 @@ final class IndependentPsdWitnessVerifier
 
         $sourceCheck = null;
         if ($sourceGraph !== null) {
+            if (($sourceGraph['graph_id'] ?? null) !== $witness['graph_id']) {
+                return $this->report('SOURCE_MISMATCH', [$this->issue('SOURCE_GRAPH_ID_MISMATCH', 'source.graph_id')], [
+                    'numerical_psd_check' => $psd,
+                    'fingerprint_checked' => true,
+                    'source_graph_checked' => true,
+                ]);
+            }
             $sourceCheck = $this->compareSource($sourceGraph, $nodes, $numeric, (float)$tolerance);
             if (!$sourceCheck['accepted']) {
                 return $this->report('SOURCE_MISMATCH', $sourceCheck['issues'], [
