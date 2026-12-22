@@ -41,7 +41,7 @@ final class PortableKnowledgeVerificationPackage
             if(!is_array($source[$key]))return $this->failure('SOURCE_RECORD_INVALID',['field'=>$key]);
 
         $artifacts=[];
-        foreach(self::ARTIFACTS as $name)$artifacts[$name]=$source[$name==='revision_lineage'?'revision_lineage':$name];
+        foreach(self::ARTIFACTS as $name)$artifacts[$name]=$source[$name];
         $manifest=[];
         foreach(self::ARTIFACTS as $name)$manifest[]=[
             'artifact'=>$name,'encoding'=>'canonical-json','sha256'=>$this->digest($artifacts[$name])
@@ -102,6 +102,8 @@ final class PortableKnowledgeVerificationPackage
                     $findings[]=$this->finding('STRUCTURAL','MANIFEST_ENTRY_INVALID','ERROR');continue;
                 }
                 $name=$entry['artifact'];
+                if(($entry['encoding']??null)!=='canonical-json')
+                    $findings[]=$this->finding('STRUCTURAL','MANIFEST_ENCODING_UNSUPPORTED','ERROR',['artifact'=>$name]);
                 if(isset($seen[$name])){$findings[]=$this->finding('STRUCTURAL','MANIFEST_DUPLICATE_ENTRY','ERROR',['artifact'=>$name]);continue;}
                 $seen[$name]=true;
                 if(!array_key_exists($name,$artifacts)){$findings[]=$this->finding('STRUCTURAL','MANIFEST_ARTIFACT_MISSING','ERROR',['artifact'=>$name]);continue;}
@@ -126,6 +128,18 @@ final class PortableKnowledgeVerificationPackage
         if(!is_array($record)){
             $findings[]=$this->finding('STRUCTURAL','SNAPSHOT_RECORD_INVALID','ERROR');
             return $this->report($package,$findings);
+        }
+        foreach(['dependency_edges','snapshot_event_rows','recovery_events','revision_lineage'] as $collection){
+            if(!is_array($artifacts[$collection]??null)){
+                $findings[]=$this->finding('STRUCTURAL','ARTIFACT_COLLECTION_INVALID','ERROR',['artifact'=>$collection]);
+                return $this->report($package,$findings);
+            }
+        }
+        foreach(['operation_record','model_head'] as $recordName){
+            if(!is_array($artifacts[$recordName]??null)){
+                $findings[]=$this->finding('STRUCTURAL','ARTIFACT_RECORD_INVALID','ERROR',['artifact'=>$recordName]);
+                return $this->report($package,$findings);
+            }
         }
         $modelId=(string)($subject['model_id']??'');$revision=(int)($subject['revision']??0);
         if($modelId===''||$revision<1||(string)($record['model_id']??'')!==$modelId
