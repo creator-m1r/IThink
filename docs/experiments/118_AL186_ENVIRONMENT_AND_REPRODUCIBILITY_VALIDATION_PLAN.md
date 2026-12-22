@@ -1,6 +1,6 @@
 # EXP-118 — план валидации AL-186: вычислительная среда и независимое воспроизведение
 
-**Версия:** 1.9.0  
+**Версия:** 2.0.0  
 **Статус:** NOT_STARTED. Сценарии описаны; запуск не заявляется.  
 **Связанный алгоритм:** AL-186.  
 **Источник:** Research 14.  
@@ -191,6 +191,8 @@
 191. ReplayPlanValidator отклоняет acceptance comparator profile, если его algorithm, unit, uncertainty_model или operator-specific tolerance не согласованы с sealed criterion.
 192. Original и replay measurement bindings не могут ссылаться на один artifact instance; каждая сторона должна иметь собственный output artifact ID в своём ExecutionRecord.
 193. ReportBuilder отклоняет положительный verifier result, если per-criterion provenance отсутствует, malformed или original/replay artifact IDs совпадают.
+194. AcceptanceCriteriaEvaluator пересчитывает ReplayPlan SHA-256 перед вычислением; изменение threshold после sealing без новой revision даёт NOT_EVALUATED.
+
 
 
 
@@ -274,4 +276,4 @@ EXP-118 не закрывается только unit harness. Требуетс�
 
 ## 5. Текущее состояние
 
-Все 193 сценария — NOT_STARTED. Начальные PHP-компоненты и девять focused harness (301 assertion) опубликованы, но не запускались. Результаты локального запуска, независимые исполнения и внешние attestations не заявляются. AL-186 остаётся L1 до фактической реализации и проверки.
+Все 194 сценария — NOT_STARTED. Начальные PHP-компоненты и девять focused harness (302 assertions) опубликованы, но не запускались. Результаты локального запуска, независимые исполнения и внешние attestations не заявляются. AL-186 остаётся L1 до фактической реализации и проверки.
