@@ -153,7 +153,7 @@ final class ExactRationalWitnessEvidenceLedger
         }
         try {
             $payloadBytes = $this->encode($replayReport);
-        } catch (\\Throwable $e) {
+        } catch (\Throwable $e) {
             return $this->report('UNKNOWN', [$this->issue('REPLAY_REPORT_SERIALIZATION_FAILED', 'replay_report', $e->getMessage())], null);
         }
         $artifact = [
