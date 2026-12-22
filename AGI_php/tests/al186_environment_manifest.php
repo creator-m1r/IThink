@@ -93,4 +93,4 @@ try {
     al186ManifestCheck(true, 'empty environment ID is rejected');
 }
 
-echo "AL-186 environment manifest harness: 20 assertions authored.\n";
+echo "AL-186 environment manifest harness: 21 assertions authored.\n";
