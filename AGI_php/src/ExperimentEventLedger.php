@@ -231,7 +231,7 @@ final class ExperimentEventLedger
             if ($head === false) {
                 return ['status' => 'AL182_NOT_FOUND', 'errors' => ['EXPERIMENT_NOT_FOUND']];
             }
-            if ((int) $head['format_version'] !== self::FORMAT_VERSION || !$this->isSha256((string) $head['head_hash'])) {
+            if ((int) $head['format_version'] !== self::FORMAT_VERSION || !$this->isSha256((string) $head['head_hash']) || (int) $head['event_count'] < 1) {
                 return ['status' => 'AL182_INTEGRITY_FAILED', 'errors' => ['HEAD_METADATA_INVALID']];
             }
 
@@ -258,7 +258,17 @@ final class ExperimentEventLedger
                 if (!is_object($event) || ($event->sequence ?? null) !== $sequence
                     || ($event->experiment_id ?? null) !== $experimentId
                     || ($event->event_id ?? null) !== $row['event_id']
+                    || ($event->format_version ?? null) !== self::FORMAT_VERSION
+                    || !is_string($event->event_id ?? null) || !$this->validIdentifier($event->event_id)
+                    || !in_array($event->event_type ?? null, self::EVENT_TYPES, true)
+                    || !$this->validTimestamp((string) ($event->occurred_at ?? ''))
+                    || !$this->validTimestamp((string) ($event->recorded_at ?? ''))
+                    || !is_string($event->actor_id ?? null) || trim($event->actor_id) === ''
+                    || !is_string($event->reason ?? null) || trim($event->reason) === ''
+                    || !is_object($event->payload ?? null)
+                    || !is_array($event->artifact_refs ?? null) || !array_is_list($event->artifact_refs)
                     || ($event->previous_event_hash ?? null) !== $previous
+                    || ($event->previous_event_hash ?? null) !== $row['previous_event_hash']
                     || ($event->event_hash ?? null) !== $row['event_hash']
                     || ($event->event_type ?? null) !== $row['event_type']
                     || ($event->occurred_at ?? null) !== $row['occurred_at']
@@ -388,6 +398,9 @@ final class ExperimentEventLedger
 
     private function validArtifactRefs(array $refs): bool
     {
+        if (!array_is_list($refs)) {
+            return false;
+        }
         foreach ($refs as $ref) {
             if (!is_array($ref) || !isset($ref['artifact_id'], $ref['sha256'], $ref['media_type'], $ref['byte_length'], $ref['locator'], $ref['role'])
                 || !$this->validIdentifier($ref['artifact_id'])
