@@ -18,7 +18,7 @@ The engine is deliberately pure. It validates graphs, calculates deterministic t
 - `node_id`: stable unique identifier within one model.
 - `model_id`: model boundary; parent edges may not cross models.
 - `node_kind`: ROOT, CHANGE or MERGE.
-- `parents[]`: zero parents for ROOT; one or more for derived nodes; two parents for a two-branch merge.
+- `parents[]`: zero parents for ROOT; exactly one for CHANGE; at least two for MERGE.
 - `payload_fingerprint`: SHA-256 of the externally retained complete node payload.
 - `changes[]`: explicit entity-level deltas. Each delta has `entity_id`, `operation` (ASSERT/UPDATE/RETRACT), `base_fingerprint`, and `value_fingerprint`.
 - `node_fingerprint`: deterministic fingerprint of node metadata and change records.
@@ -31,7 +31,7 @@ A merge node names both source heads as parents. The engine finds the unique max
 
 ## 3. Algorithms
 
-1. **Graph validation:** verify node identity, unique IDs, parent existence, same-model edges, parent uniqueness, root/merge contracts, payload and node fingerprints, change record shape, branch head existence and acyclicity. Missing parents are not mislabeled as cycles.
+1. **Graph validation:** verify node identity, unique IDs, parent existence, same-model edges, parent uniqueness, root/merge contracts, payload and node fingerprints, change record shape, unique entity deltas per node, branch head existence and acyclicity. Missing parents are not mislabeled as cycles. The public `sealNode(array $node)` helper creates the canonical node fingerprint needed for constructing root and change nodes.
 2. **Topological order:** Kahn's algorithm; lexical node ID breaks ties to guarantee deterministic output.
 3. **Ancestor closure:** iterative graph traversal with visited set; cycles are rejected before merge analysis.
 4. **Merge-base selection:** intersect ancestor closures and retain maximal common ancestors. Exactly one is required. Multiple maximal common ancestors are reported as ambiguous; caller must select/reconcile explicitly in a later extension.
