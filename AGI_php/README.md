@@ -1008,8 +1008,8 @@ Focused harness: tests/al272_72_owner_resolution_batch.php (43 authored assertio
 
 Added Analysis\EvidenceSnapshotIntegrationService::verifyAndBind(). This read-only gate independently recomputes the AL-272-72 snapshot digest, validates the exact request-manifest/request-result/object-result joins, verifies each resolved ObjectRef and rehashes canonical owner content. It then requires a one-to-one mapping between every required batch request, each DID input descriptor and exactly one persisted graph node. Expected hash, actual owner hash, content hash, node hash and epistemic type must agree.
 
-Optional unrelated requests remain visible as unused; unresolved optional requests do not block a DID whose required inputs are complete. Incomplete required batches, unused required requests, ambiguous duplicate mappings, hash/revision substitution and malformed snapshot envelopes fail closed. The receipt contains exact binding references and hashes, not copied source payloads.
+Optional unrelated requests remain visible as unused; unresolved optional requests do not block a DID whose required inputs are complete. Incomplete required batches, unused required requests, ambiguous duplicate mappings, hash/revision substitution and malformed snapshot envelopes fail closed. The receipt contains exact binding references and hashes, pins the complete canonical DID envelope digest, and does not copy source payloads.
 
 AL-272-73 does not invoke AL-272-69/70 or persist its receipt. AL-272-70 continues to reject external owners with OWNER_ADAPTER_REQUIRED; this verifier does not bypass that boundary.
 
-Focused harness: tests/al272_73_evidence_snapshot_integration.php (48 authored assertions; NOT RUN). EXP-197: 146 scenarios, NOT_STARTED. PHP lint and tests are NOT RUN; GitHub Actions/CI are NOT_INVOKED. No migration or second store was added.
+Focused harness: tests/al272_73_evidence_snapshot_integration.php (50 authored assertions; NOT RUN). EXP-197: 146 scenarios, NOT_STARTED. PHP lint and tests are NOT RUN; GitHub Actions/CI are NOT_INVOKED. No migration or second store was added.
