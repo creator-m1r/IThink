@@ -89,7 +89,10 @@ final class FullHistoryPortableKnowledgeArchiveExporter
             if(($created['status']??null)!=='ARCHIVE_CREATED')
                 throw new \RuntimeException('ARCHIVE_BUILD_FAILED');
             $this->pdo->commit();
-            return ['status'=>'EXPORTED','archive'=>$created['archive'],'verification'=>$created['verification'],
+            $verificationStatus=$created['verification']['status']??'VERIFICATION_ERRORS';
+            $exportStatus=$verificationStatus==='VERIFICATION_ERRORS'?'EXPORTED_WITH_VERIFICATION_ERRORS':
+                ($verificationStatus==='VERIFIED_WITH_WARNINGS'?'EXPORTED_WITH_WARNINGS':'EXPORTED');
+            return ['status'=>$exportStatus,'archive'=>$created['archive'],'verification'=>$created['verification'],
                 'source_read_only'=>true,'source_transaction'=>'REPEATABLE_READ_READ_ONLY',
                 'revision_count'=>count($packages)];
         }catch(Throwable $e){
