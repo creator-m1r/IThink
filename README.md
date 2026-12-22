@@ -598,3 +598,9 @@ AL-186: спецификация L1 и начальный PHP-срез (Environm
 
 - [AL-AR04-272-57 — Attention, Working Memory, Cognitive Workspace and Dynamic Information Integration](docs/architecture/00AR-04_AL-AR04-272-57_ATTENTION_WORKING_MEMORY_COGNITIVE_WORKSPACE_AND_DYNAMIC_INFORMATION_INTEGRATION.md) — ограниченное рабочее пространство задачи, селективный допуск информации, приоритеты, типизированные указатели, сохранение связей, защита ограничений, переключение задач, восстановление контекста и проверяемое сжатие.
 - [EXP-181 — проверка внимания и рабочей памяти](docs/experiments/181_AL272_57_ATTENTION_AND_WORKING_MEMORY_VALIDATION_PLAN.md) — 328 сценариев, NOT_STARTED.
+
+
+## Глобальная координация когнитивных компетенций
+
+- [AL-AR04-272-58 — Global Workspace Coordination, Information Broadcasting and Cross-Competency Integration](docs/architecture/00AR-04_AL-AR04-272-58_GLOBAL_WORKSPACE_COORDINATION_INFORMATION_BROADCASTING_AND_CROSS_COMPETENCY_INTEGRATION.md) — типизированный обмен сообщениями, подписки, селективная маршрутизация, сохранение происхождения, согласование противоречий, ограничение циклов и интеграция результатов компетенций единого IThink.
+- [EXP-182 — проверка глобальной координации](docs/experiments/182_AL272_58_GLOBAL_WORKSPACE_COORDINATION_VALIDATION_PLAN.md) — 320 сценариев, NOT_STARTED.
