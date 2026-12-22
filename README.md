@@ -562,3 +562,9 @@ AL-186: спецификация L1 и начальный PHP-срез (Environm
 
 - [AL-AR04-272-51 — Spatial Memory, Cognitive Maps, Topological Reasoning and Spatial World Models](docs/architecture/00AR-04_AL-AR04-272-51_SPATIAL_MEMORY_COGNITIVE_MAPS_TOPOLOGICAL_REASONING_AND_SPATIAL_WORLD_MODELS.md) — топологические, метрические, геометрические, семантические и динамические карты; системы координат и преобразования; локализация, регистрация, навигация, пространственное воображение и временные изменения.
 - [EXP-175 — проверка пространственной памяти и когнитивных карт](docs/experiments/175_AL272_51_SPATIAL_MEMORY_AND_COGNITIVE_MAP_VALIDATION_PLAN.md) — 200 сценариев, NOT_STARTED.
+
+
+## Сенсомоторная интеграция и взаимодействие с окружающим миром
+
+- [AL-AR04-272-52 — Embodied Cognition, Sensorimotor Integration, Perception–Action Loops and Grounded World Interaction](docs/architecture/00AR-04_AL-AR04-272-52_EMBODIED_COGNITION_SENSORIMOTOR_INTEGRATION_PERCEPTION_ACTION_LOOPS_AND_GROUNDED_WORLD_INTERACTION.md) — мультимодальное восприятие, синхронизация датчиков, оценка состояния, модели последствий действий, авторизация, исполнение, проверка результата и управляемое обучение на обратной связи.
+- [EXP-176 — проверка сенсомоторной интеграции и взаимодействия](docs/experiments/176_AL272_52_SENSORIMOTOR_INTEGRATION_AND_GROUNDED_INTERACTION_VALIDATION_PLAN.md) — 325 сценариев, NOT_STARTED.
