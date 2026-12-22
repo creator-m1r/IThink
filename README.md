@@ -556,3 +556,9 @@ AL-186: спецификация L1 и начальный PHP-срез (Environm
 
 - [AL-AR04-272-50 — Memory Systems: Episodic, Semantic, Procedural Memory and Governed Consolidation](docs/architecture/00AR-04_AL-AR04-272-50_MEMORY_SYSTEMS_EPISODIC_SEMANTIC_PROCEDURAL_MEMORY_AND_CONSOLIDATION.md) — эпизодические следы, семантические утверждения, процедурные записи, рабочий контекст, история действий системы, реконструкция воспоминаний, консолидация, извлечение, временная валидность и управляемое забывание.
 - [EXP-174 — проверка систем памяти и консолидации](docs/experiments/174_AL272_50_MEMORY_SYSTEMS_AND_CONSOLIDATION_VALIDATION_PLAN.md) — 250 сценариев, NOT_STARTED.
+
+
+## Пространственная память и когнитивные карты
+
+- [AL-AR04-272-51 — Spatial Memory, Cognitive Maps, Topological Reasoning and Spatial World Models](docs/architecture/00AR-04_AL-AR04-272-51_SPATIAL_MEMORY_COGNITIVE_MAPS_TOPOLOGICAL_REASONING_AND_SPATIAL_WORLD_MODELS.md) — топологические, метрические, геометрические, семантические и динамические карты; системы координат и преобразования; локализация, регистрация, навигация, пространственное воображение и временные изменения.
+- [EXP-175 — проверка пространственной памяти и когнитивных карт](docs/experiments/175_AL272_51_SPATIAL_MEMORY_AND_COGNITIVE_MAP_VALIDATION_PLAN.md) — 200 сценариев, NOT_STARTED.
