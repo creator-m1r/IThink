@@ -35,6 +35,7 @@ final class ReproducibilityReportBuilder
         'plan_preregistered_before_replay' => 'The plan registration event precedes the replay in the supplied event history.',
         'plan_created_after_original' => 'The declared plan creation time follows the original run completion.',
         'environment_assessment_available' => 'An environment-independence assessment was produced; its conclusion remains a separate dimension.',
+        'environment_requirements_satisfied' => 'Observed environment dimensions satisfy the ReplayPlan environment requirements or their explicit unknown allowances.',
         'required_matches_passed' => 'All declared required-match comparisons passed.',
         'acceptance_criteria_evaluated' => 'All preregistered acceptance criteria produced determinate results.',
         'acceptance_criteria_passed' => 'Every preregistered acceptance criterion passed its pinned decision rule.',
@@ -256,6 +257,8 @@ final class ReproducibilityReportBuilder
             'replay_record_head_matches_event_refs',
             'plan_preregistered_before_replay',
             'plan_created_after_original',
+            'environment_assessment_available',
+            'environment_requirements_satisfied',
             'acceptance_criteria_evaluated',
             'acceptance_criteria_passed',
         ];
@@ -282,6 +285,9 @@ final class ReproducibilityReportBuilder
         if ($status === 'REPRODUCIBILITY_EVIDENCE_COMPLETE' && $assessment === 'ACCEPTANCE_CRITERIA_FAILED') {
             return 'ACCEPTANCE_CRITERIA_FAILED';
         }
+        if ($status === 'REPRODUCIBILITY_EVIDENCE_COMPLETE' && $assessment === 'ENVIRONMENT_REQUIREMENTS_NOT_MET') {
+            return 'ENVIRONMENT_REQUIREMENTS_NOT_MET';
+        }
         return 'NOT_ESTABLISHED';
     }
 
@@ -292,6 +298,7 @@ final class ReproducibilityReportBuilder
             'INVALID_EVIDENCE' => 'The supplied evidence contains validation failures.',
             'INCOMPLETE_EVIDENCE' => 'The evidence package is incomplete or does not establish reproduction.',
             'ACCEPTANCE_CRITERIA_FAILED' => 'The evidence is complete, but one or more preregistered acceptance criteria failed.',
+            'ENVIRONMENT_REQUIREMENTS_NOT_MET' => 'The evidence is complete, but the observed environment does not satisfy the preregistered environment requirements.',
             default => 'Reproduction has not been established.',
         };
     }
@@ -303,6 +310,7 @@ final class ReproducibilityReportBuilder
             'INVALID_EVIDENCE' => "The verifier reported {$issues} issue(s), {$failed} failed check(s), and {$warnings} warning(s). Resolve the reported failures before relying on the result.",
             'INCOMPLETE_EVIDENCE' => "The verifier did not establish reproduction. The report contains {$unknown} unknown check(s), {$issues} issue(s), and {$warnings} warning(s). Missing evidence must remain unknown rather than being treated as a pass.",
             'ACCEPTANCE_CRITERIA_FAILED' => "The evidence package is structurally complete, but one or more preregistered acceptance criteria failed. Preserve the failed result; do not change the sealed threshold after observing the measurement.",
+            'ENVIRONMENT_REQUIREMENTS_NOT_MET' => "The evidence package is structurally complete, but at least one declared environment requirement was not met. A different observed runtime or host identifier must not be presented as authenticated physical independence.",
             default => "The verifier did not establish reproduction. There are {$failed} failed check(s), {$unknown} unknown check(s), {$issues} issue(s), and {$warnings} warning(s).",
         };
     }
@@ -357,6 +365,9 @@ final class ReproducibilityReportBuilder
         }
         if (($acceptance['status'] ?? null) === 'NOT_EVALUATED' || ($acceptance['status'] ?? null) === 'UNKNOWN') {
             $actions[] = 'Implement and bind a domain-specific acceptance-criteria evaluator before making acceptance claims.';
+        }
+        if ($verdict === 'ENVIRONMENT_REQUIREMENTS_NOT_MET') {
+            $actions[] = 'Preserve the environment assessment and identify which declared dimensions were not met. Do not relabel UNKNOWN or PARTIALLY_KNOWN observations as independent.';
         }
         if (($acceptance['status'] ?? null) === 'HAS_FAILURES') {
             $actions[] = 'Preserve the failed measurements and sealed plan. Investigate the cause; if the protocol must change, create a new plan revision rather than editing the observed threshold.';
