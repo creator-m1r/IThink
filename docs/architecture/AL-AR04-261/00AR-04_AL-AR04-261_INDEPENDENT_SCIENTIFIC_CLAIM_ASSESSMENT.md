@@ -303,7 +303,7 @@ Implemented in this change:
 - VERIFIED evidence gate for PASS;
 - fail-closed handling for provider exceptions, malformed results and unsupported N/A;
 - bounded verdict reducer and canonical report digest;
-- 25 authored preflight assertions.
+- 28 authored preflight assertions.
 
 Not yet verified:
 - concrete adapters that call AL-123, AL-037, AL-053, AL-054, AL-070, AL-231 and AL-239;
