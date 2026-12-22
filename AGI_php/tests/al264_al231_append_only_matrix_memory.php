@@ -7,6 +7,9 @@ use IThink\AgiPhp\Analysis\AL231CompetingHypothesisAssessmentAdapter;
 use IThink\AgiPhp\Memory\AL231MatrixMemoryBridge;
 use IThink\AgiPhp\Memory\HypothesisMemoryRepository;
 use IThink\AgiPhp\Memory\MemoryDatabase;
+use IThink\AgiPhp\Memory\AL231MatrixTemporalReviewBridge;
+use IThink\AgiPhp\Integration\MirWeb\TemporalHypothesisComparisonSqliteRepository;
+use IThink\AgiPhp\Integration\MirWeb\TemporalHypothesisReviewWorkflow;
 
 function al264Check(bool $condition, string $message): void
 {
@@ -202,8 +205,67 @@ al264Rejects(
     'AL264_DUPLICATE_CANONICAL_EVIDENCE_REFERENCE'
 );
 
+
+$temporalSchemaPath = dirname(__DIR__, 2) . '/AGI_php/knowledge/mir_web/schema/temporal_hypothesis_comparison.sql';
+$temporalSchema = file_get_contents($temporalSchemaPath);
+al264Check(is_string($temporalSchema) && $temporalSchema !== '', 'existing temporal review schema is available');
+$pdo->exec($temporalSchema);
+$temporalRepository = new TemporalHypothesisComparisonSqliteRepository($pdo);
+$reviewWorkflow = new TemporalHypothesisReviewWorkflow($temporalRepository);
+$reviewBridge = new AL231MatrixTemporalReviewBridge($temporalRepository, $reviewWorkflow);
+$reviewCases = $reviewBridge->registerPairwiseReviewCases(
+    'MATRIX-1',
+    $report,
+    '2026-12-22T12:00:00Z'
+);
+al264Check(count($reviewCases) === 1, 'two-hypothesis matrix creates exactly one pairwise review case');
+al264Check($reviewCases[0]['parent_matrix_version'] === $report['matrix_version'], 'pairwise review case pins parent matrix version');
+$reviewCasesAgain = $reviewBridge->registerPairwiseReviewCases(
+    'MATRIX-1',
+    $report,
+    '2026-12-22T12:00:00Z'
+);
+al264Check($reviewCasesAgain[0]['persistence_status'] === 'ALREADY_RECORDED_IDENTICALLY', 'pairwise review case registration is idempotent');
+
+$comparisonId = $reviewCases[0]['comparison_id'];
+$decisionOne = $reviewBridge->submitDecision(
+    'EVALUATION-0001', $comparisonId, 'REVIEWER-1', 'SUPPORTS',
+    'The focal hypothesis is consistent with the cited observation.',
+    ['EVID-1@7'], '2026-12-22T12:01:00Z', 'CLAIM-A'
+);
+$decisionTwo = $reviewBridge->submitDecision(
+    'EVALUATION-0002', $comparisonId, 'REVIEWER-2', 'CHALLENGES',
+    'The observation is not sufficiently diagnostic and the alternative remains viable.',
+    ['EVID-1@7'], '2026-12-22T12:02:00Z', 'CLAIM-A'
+);
+al264Check($decisionOne['workflow_status'] === 'HUMAN_REVIEW_EVENT_APPENDED', 'first reviewer decision is appended');
+al264Check($decisionTwo['workflow_status'] === 'HUMAN_REVIEW_EVENT_APPENDED', 'second independent reviewer decision is appended');
+$decisionHistory = $reviewBridge->readDecisionHistory($comparisonId);
+al264Check(count($decisionHistory) === 2, 'independent reviewer decisions remain separate events');
+al264Check($decisionHistory[0]['reviewer_ref'] !== $decisionHistory[1]['reviewer_ref'], 'reviewer identities are not merged');
+al264Check($decisionHistory[0]['decision'] !== $decisionHistory[1]['decision'], 'conflicting decisions are not averaged or overwritten');
+
+al264Rejects(
+    fn () => $reviewBridge->submitDecision(
+        'EVALUATION-0003', $comparisonId, 'REVIEWER-3', 'DEFERRED',
+        'Reference is outside the parent matrix.', ['UNRELATED-EVIDENCE@1'],
+        '2026-12-22T12:03:00Z'
+    ),
+    'review decision cannot cite evidence outside its parent matrix',
+    'AL264_REVIEW_EVIDENCE_OUTSIDE_PARENT_MATRIX'
+);
+al264Rejects(
+    fn () => $reviewBridge->submitDecision(
+        'EVALUATION-0004', $comparisonId, 'REVIEWER-3', 'SUPPORTS',
+        'Subject is not part of this pair.', ['EVID-1@7'],
+        '2026-12-22T12:04:00Z', 'CLAIM-NOT-IN-PAIR'
+    ),
+    'review subject must belong to the pairwise case',
+    'TEMPORAL_REVIEW_SUBJECT_NOT_IN_COMPARISON'
+);
+
 $history = $memory->getHypothesisHistory('CLAIM-A');
 al264Check(count($history) === 1, 'matrix persistence does not create or revise hypotheses');
 al264Check($bridge->readVerifiedSnapshot('MATRIX-UNKNOWN', 'missing') === null, 'unknown snapshot read returns null');
 
-echo "AL-264 AL-231 append-only matrix memory harness: 20 assertions authored; NOT RUN.\n";
+echo "AL-264 AL-231 append-only matrix memory harness: 31 assertions authored; NOT RUN.\n";
