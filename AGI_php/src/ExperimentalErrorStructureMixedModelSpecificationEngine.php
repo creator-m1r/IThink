@@ -56,13 +56,16 @@ final class ExperimentalErrorStructureMixedModelSpecificationEngine
                 else $factorIds[$factorId] = true;
             }
         }
+        $knownUnitIds = $this->unitIds($units);
+        if (count($knownUnitIds) !== count($units)) $issues[] = $this->issue('EXPERIMENTAL_UNIT_ID_DUPLICATE','design.result.all_units');
         foreach ($units as $i => $unit) {
             if (!is_array($unit) || !is_string($unit['unit_id'] ?? null) || !isset($levelIds[$unit['unit_level_id'] ?? ''])) {
                 $issues[] = $this->issue('EXPERIMENTAL_UNIT_INVALID','design.result.all_units.'.$i);
                 continue;
             }
             $parent = $unit['parent_unit_id'] ?? null;
-            if ($parent !== null && !isset($this->unitIds($units)[$parent])) $issues[] = $this->issue('UNIT_PARENT_UNKNOWN','design.result.all_units.'.$i.'.parent_unit_id');
+            if ($parent !== null && !isset($knownUnitIds[$parent])) $issues[] = $this->issue('UNIT_PARENT_UNKNOWN','design.result.all_units.'.$i.'.parent_unit_id');
+            if ($parent === ($unit['unit_id'] ?? null)) $issues[] = $this->issue('UNIT_SELF_PARENT','design.result.all_units.'.$i.'.parent_unit_id');
         }
 
         if (!is_array($response) || !is_string($response['response_id'] ?? null) || trim($response['response_id']) === '') {
@@ -124,6 +127,7 @@ final class ExperimentalErrorStructureMixedModelSpecificationEngine
             $members=$interaction['factor_ids']??null;
             if (!is_array($members)||!array_is_list($members)||count($members)<2) $issues[]=$this->issue('INTERACTION_REQUIRES_TWO_OR_MORE_FACTORS',$path.'.factor_ids');
             else foreach($members as $factorId) if(!is_string($factorId)||!isset($factorIds[$factorId]))$issues[]=$this->issue('INTERACTION_FACTOR_UNKNOWN',$path.'.factor_ids');
+            if (!in_array($interaction['model_role']??null,['FIXED','RANDOM','UNRESOLVED'],true))$issues[]=$this->issue('INTERACTION_MODEL_ROLE_INVALID',$path.'.model_role');
             if (!is_string($interaction['rationale']??null)||trim($interaction['rationale'])==='')$issues[]=$this->issue('INTERACTION_RATIONALE_REQUIRED',$path.'.rationale');
         }
 
@@ -157,8 +161,15 @@ final class ExperimentalErrorStructureMixedModelSpecificationEngine
             ];
         }
         $fixedTerms=$fixedFactors;
-        foreach($interactions as $interaction) $fixedTerms[]='('.implode(':',$interaction['factor_ids']).')';
-        $randomTermStrings=[];
+        $randomInteractionTerms=[];
+        $unresolvedInteractions=[];
+        foreach($interactions as $interaction) {
+            $term='('.implode(':',$interaction['factor_ids']).')';
+            if(($interaction['model_role']??null)==='FIXED')$fixedTerms[]=$term;
+            elseif(($interaction['model_role']??null)==='RANDOM')$randomInteractionTerms[]=$term;
+            else $unresolvedInteractions[]=$interaction['interaction_id'];
+        }
+        $randomTermStrings=$randomInteractionTerms;
         foreach($randomTerms as $term) {
             $level=$term['unit_level_id'];
             $parent=$parentLevelById[$level]??null;
@@ -170,6 +181,7 @@ final class ExperimentalErrorStructureMixedModelSpecificationEngine
 
         $warnings=[];
         if($unresolvedFactors!==[])$warnings[]=['code'=>'FACTOR_ROLE_UNRESOLVED','factor_ids'=>$unresolvedFactors];
+        if($unresolvedInteractions!==[])$warnings[]=['code'=>'INTERACTION_ROLE_UNRESOLVED','interaction_ids'=>$unresolvedInteractions];
         if($randomFactors!==[])$warnings[]=['code'=>'RANDOM_FACTOR_ROLE_REQUIRES_EXPLICIT_EFFECT_TERM','factor_ids'=>$randomFactors];
         if($randomTerms===[])$warnings[]=['code'=>'NO_RANDOM_UNIT_EFFECTS_DECLARED','message'=>'Hierarchy exists, but no random unit effects were explicitly declared.'];
         if($covariance==='UNSPECIFIED')$warnings[]=['code'=>'RESIDUAL_COVARIANCE_UNSPECIFIED'];
@@ -182,6 +194,7 @@ final class ExperimentalErrorStructureMixedModelSpecificationEngine
             'fixed_factor_ids'=>$fixedFactors,
             'random_factor_ids'=>$randomFactors,
             'unresolved_factor_ids'=>$unresolvedFactors,
+            'unresolved_interaction_ids'=>$unresolvedInteractions,
             'explicit_random_unit_effects'=>$randomTerms,
             'declared_interactions'=>$interactions,
             'candidate_error_strata'=>$candidateStrata,
@@ -201,7 +214,7 @@ final class ExperimentalErrorStructureMixedModelSpecificationEngine
             'assumptions'=> $assumptions
         ];
         $payload['specification_fingerprint']=hash('sha256',$this->canonicalJson($payload));
-        return $this->report($unresolvedFactors===[]?'CANDIDATE_READY_FOR_REVIEW':'INCOMPLETE_REQUIRES_ROLE_DECISIONS',$issues,['model_specification'=>$payload,'warnings'=>$warnings]);
+        return $this->report(($unresolvedFactors===[]&&$unresolvedInteractions===[])?'CANDIDATE_READY_FOR_REVIEW':'INCOMPLETE_REQUIRES_ROLE_DECISIONS',$issues,['model_specification'=>$payload,'warnings'=>$warnings]);
     }
 
     private function unitIds(array $units):array
