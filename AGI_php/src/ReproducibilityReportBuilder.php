@@ -99,7 +99,12 @@ final class ReproducibilityReportBuilder
         if ($verdict === 'REPRODUCED_WITHIN_DECLARED_SCOPE'
             && ($sourceClaims['reproduction_established'] ?? false) !== true) {
             $verdict = 'NOT_ESTABLISHED';
-            $sourceWarnings[] = $this->issue('SOURCE_VERDICT_CLAIM_INCONSISTENT', 'claims.reproduction_established');
+            $sourceWarnings[] = [
+                'finding_id' => 'SOURCE-FINDING-VERDICT-CONFLICT',
+                'code' => 'SOURCE_VERDICT_CLAIM_INCONSISTENT',
+                'path' => 'claims.reproduction_established',
+                'details' => [],
+            ];
         }
         $acceptance = is_array($evidenceReport['acceptance_criteria'] ?? null)
             ? $evidenceReport['acceptance_criteria']
