@@ -386,6 +386,8 @@ IThink — не утверждение, что мозг работает как 
 - [EXP-137 — испытания AL-261](docs/experiments/137_AL261_INDEPENDENT_SCIENTIFIC_CLAIM_ASSESSMENT_VALIDATION_PLAN.md) — 40 сценариев, NOT_STARTED; 28 preflight assertions, NOT RUN.
 - **AL-AR04-262 — Scientific Assessment Adapter Registry:** [спецификация](docs/architecture/AL-AR04-262/00AR-04_AL-AR04-262_SCIENTIFIC_ASSESSMENT_ADAPTER_REGISTRY.md) — версионированный реестр адаптеров, явная привязка десяти измерений AL-261, fail-closed делегирование существующим алгоритмам.
 - [EXP-138 — испытания AL-262](docs/experiments/138_AL262_SCIENTIFIC_ASSESSMENT_ADAPTER_REGISTRY_VALIDATION_PLAN.md) — 40 сценариев, NOT_STARTED; 24 preflight assertions, NOT RUN.
+- **AL-AR04-263 — AL-231 Competing Hypothesis Assessment Adapter:** [спецификация](docs/architecture/AL-AR04-263/00AR-04_AL-AR04-263_AL231_COMPETING_HYPOTHESIS_ASSESSMENT_ADAPTER.md) — подключает существующую матрицу конкурирующих гипотез к измерению AL-261 с точной привязкой evidence ID/version.
+- [EXP-139 — испытания AL-263](docs/experiments/139_AL263_AL231_COMPETING_HYPOTHESIS_ADAPTER_VALIDATION_PLAN.md) — 40 сценариев, NOT_STARTED; 17 assertions authored, NOT RUN.
 - **SQL Semantic Knowledge Learning:** [контракт](docs/architecture/08_SQL_SEMANTIC_KNOWLEDGE_LEARNING_AND_WORLD_MODEL.md) — проектируемые SQL-сущности для Learning Episodes, claims, entities, mentions, concepts, relations, evidence, hypotheses, algorithm candidates и world-model revisions; миграция 007 требует предварительной сверки с текущими migrations 001–006.
 - **EXP-98:** [план проверки автономного самообучения](docs/experiments/98_AUTONOMOUS_SELF_LEARNING_VALIDATION_PLAN.md) — 100 ручных сценариев; все NOT_STARTED; GitHub Actions не запускать.
 
