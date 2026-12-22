@@ -99,7 +99,17 @@ final class MeasurementProvenanceValidator
             $warnings
         );
 
-        if (is_array($measurement['instrument'] ?? null) && is_array($measurement['calibration'] ?? null)\n            && ($measurement['instrument']['instrument_id'] ?? null) !== ($measurement['calibration']['instrument_id'] ?? null)) {\n            $issues[] = $this->issue('CALIBRATION_INSTRUMENT_MISMATCH', 'calibration.instrument_id');\n        }\n\n        $this->validateMethod($measurement['method'] ?? null, $artifactBytes, $issues, $warnings);
+        if (is_array($measurement['instrument'] ?? null) && is_array($measurement['calibration'] ?? null)\n            && ($measurement['instrument']['instrument_id'] ?? null) !== ($measurement['calibration']['instrument_id'] ?? null)) {\n            $issues[] = $this->issue('CALIBRATION_INSTRUMENT_MISMATCH', 'calibration.instrument_id');\n        }\n\n        $calibrationScope = $measurement['calibration']['scope'] ?? null;
+        if (is_array($calibrationScope)) {
+            if (($calibrationScope['measurand'] ?? null) !== ($measurement['measurand']['quantity'] ?? null)) {
+                $issues[] = $this->issue('CALIBRATION_MEASURAND_SCOPE_MISMATCH', 'calibration.scope.measurand');
+            }
+            if (($calibrationScope['unit'] ?? null) !== ($measurement['unit'] ?? null)) {
+                $issues[] = $this->issue('CALIBRATION_UNIT_SCOPE_MISMATCH', 'calibration.scope.unit');
+            }
+        }
+
+        $this->validateMethod($measurement['method'] ?? null, $measurement['measured_at'] ?? null, $artifactBytes, $issues, $warnings);
         $this->validateAcquisition($measurement['acquisition'] ?? null, $measurement['measured_at'] ?? null, $issues, $warnings);
         $this->validateRawData($measurement['raw_data'] ?? null, $artifactBytes, $issues, $warnings);
         $this->validateUncertaintyBudget($measurement['uncertainty_budget'] ?? null, $issues, $warnings);
@@ -219,7 +229,7 @@ final class MeasurementProvenanceValidator
         return $status;
     }
 
-    private function validateMethod(mixed $method, array $artifactBytes, array &$issues, array &$warnings): void
+    private function validateMethod(mixed $method, mixed $measuredAt, array $artifactBytes, array &$issues, array &$warnings): void
     {
         if (!is_array($method)) {
             $issues[] = $this->issue('METHOD_RECORD_INVALID', 'method');
@@ -233,6 +243,20 @@ final class MeasurementProvenanceValidator
         if (isset($method['effective_until']) && $method['effective_until'] !== null
             && !$this->validTimestamp($method['effective_until'])) {
             $issues[] = $this->issue('METHOD_EFFECTIVE_UNTIL_INVALID', 'method.effective_until');
+        }
+        $effectiveFrom = $this->timestamp($method['effective_from'] ?? null);
+        $effectiveUntil = $this->timestamp($method['effective_until'] ?? null);
+        $measurementTime = $this->timestamp($measuredAt);
+        if ($effectiveFrom === null) {
+            $issues[] = $this->issue('METHOD_EFFECTIVE_FROM_INVALID', 'method.effective_from');
+        } elseif ($measurementTime !== null && $measurementTime < $effectiveFrom) {
+            $issues[] = $this->issue('METHOD_NOT_YET_EFFECTIVE_AT_MEASUREMENT', 'method.effective_from');
+        }
+        if ($effectiveUntil !== null && $measurementTime !== null && $measurementTime > $effectiveUntil) {
+            $issues[] = $this->issue('METHOD_EXPIRED_AT_MEASUREMENT', 'method.effective_until');
+        }
+        if ($effectiveFrom !== null && $effectiveUntil !== null && $effectiveUntil < $effectiveFrom) {
+            $issues[] = $this->issue('METHOD_EFFECTIVE_INTERVAL_INVALID', 'method');
         }
         if (!$this->isSha256($method['procedure_sha256'] ?? null)) {
             $issues[] = $this->issue('METHOD_PROCEDURE_DIGEST_INVALID', 'method.procedure_sha256');
