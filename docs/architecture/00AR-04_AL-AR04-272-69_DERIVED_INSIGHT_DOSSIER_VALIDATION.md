@@ -168,7 +168,9 @@ Report fields:
 - `canonical_sha256` only when there are no hard violations and canonical serialization succeeds;
 - metrics, effective limits, sorted `violations`, `unknown_fields`, and `incomplete_obligations`.
 
-ObjectRef fields are checked for valid UTF-8. Procedure and owner-validation references represented as objects must themselves be exact ObjectRefs. Edge context/scope must be non-empty, and each supporting reference must be non-empty text or an exact ObjectRef.\n\nEvery issue has a stable code, path and human-readable explanation. Lists are sorted by path, code and message. The validator must never report success merely because it did not understand a field.
+ObjectRef fields are checked for valid UTF-8. Procedure and owner-validation references represented as objects must themselves be exact ObjectRefs. Edge context/scope must be non-empty, and each supporting reference must be non-empty text or an exact ObjectRef.
+
+Every issue has a stable code, path and human-readable explanation. Lists are sorted by path, code and message. The validator must never report success merely because it did not understand a field.
 
 `valid` means the structural contract passed. `persistable` means the structure passed and lifecycle is not rejected or superseded. It does not bypass the AL-272-68 transaction gate, namespace provisioning, exact external ObjectRef resolution or human approval.
 
@@ -336,7 +338,21 @@ The current implementation is a pure first validator. It does not yet resolve ex
 113. No migration is introduced.
 114. No duplicate repository is introduced.
 115. No parallel canonical knowledge store is introduced.
-116. Test and runtime status are reported honestly.\n117. ObjectRef text fields must be valid UTF-8.\n118. Procedure ObjectRef values must pin an exact revision.\n119. Owner-validation references must pin an exact revision.\n120. Edge context or scope cannot be an empty placeholder.\n121. Derivation-cycle detection is iterative and does not recurse over graph depth.\n122. All alternative producers of a premise node participate in cycle detection.\n123. Invalid node ObjectRefs are not re-canonicalized during input coverage checks.\n124. Knowledge snapshot identity is non-empty.\n125. Knowledge snapshot revision is exact and positive.\n126. Knowledge snapshot content hash uses SHA-256 syntax.\n127. Unknown knowledge snapshot fields are rejected.\n128. Alternative, residual, prediction, falsifier and limitation records have typed unique identities.\n129. Owner review references pin exact revisions.\n130. Assumptions declare ASSUMPTION epistemic type explicitly.
+116. Test and runtime status are reported honestly.
+117. ObjectRef text fields must be valid UTF-8.
+118. Procedure ObjectRef values must pin an exact revision.
+119. Owner-validation references must pin an exact revision.
+120. Edge context or scope cannot be an empty placeholder.
+121. Derivation-cycle detection is iterative and does not recurse over graph depth.
+122. All alternative producers of a premise node participate in cycle detection.
+123. Invalid node ObjectRefs are not re-canonicalized during input coverage checks.
+124. Knowledge snapshot identity is non-empty.
+125. Knowledge snapshot revision is exact and positive.
+126. Knowledge snapshot content hash uses SHA-256 syntax.
+127. Unknown knowledge snapshot fields are rejected.
+128. Alternative, residual, prediction, falsifier and limitation records have typed unique identities.
+129. Owner review references pin exact revisions.
+130. Assumptions declare ASSUMPTION epistemic type explicitly.
 
 ## 13. Next steps
 
