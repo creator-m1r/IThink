@@ -897,6 +897,6 @@ Candidate families distinguish repeated observations, independent measurement ch
 
 The compiler does not autonomously invent physical actions, assess actual safety or feasibility, assess discriminability, compute diagnostic utility, rank/select experiments, authorize actions, lock protocols, execute experiments or promote knowledge. A complete declaration is not scientific validity or permission to act.
 
-Focused harness: 28 assertions authored (20 direct checks + 8 rejection scenarios), NOT RUN. EXP-143: 40 scenarios, NOT_STARTED. PHP lint, full suite and CI NOT RUN.
+Focused harness: 29 assertions authored (20 direct checks + 9 rejection scenarios), NOT RUN. EXP-143: 40 scenarios, NOT_STARTED. PHP lint, full suite and CI NOT RUN.
 
 See [AL-267 architecture](../docs/architecture/AL-AR04-267/00AR-04_AL-AR04-267_EXPERIMENT_CANDIDATE_SPACE.md) and [EXP-143](../docs/experiments/143_AL267_EXPERIMENT_CANDIDATE_SPACE_VALIDATION_PLAN.md).
