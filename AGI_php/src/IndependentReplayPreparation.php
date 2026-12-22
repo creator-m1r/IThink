@@ -130,10 +130,30 @@ final class IndependentReplayPreparation
         if (!is_array($constraints) || ($constraints['side_effects_allowed'] ?? null) !== false) {
             return $this->failure('AL255_SIDE_EFFECT_POLICY_NOT_RESTRICTIVE');
         }
+        $planNetworkPolicy = $constraints['network_policy'] ?? null;
+        $networkPolicyMatches = ($networkMode === 'DISABLED' && $planNetworkPolicy === 'DENY')
+            || ($networkMode === 'ALLOWLIST' && $planNetworkPolicy === 'ALLOWLIST');
+        if (!$networkPolicyMatches) {
+            return $this->failure('AL255_NETWORK_POLICY_BINDING_MISMATCH', [
+                'workflow_network_mode' => $networkMode,
+                'plan_network_policy' => $planNetworkPolicy,
+            ]);
+        }
         if ($networkMode === 'ALLOWLIST'
             && (!is_array($workflow['network_policy']['allowlist'] ?? null)
                 || $workflow['network_policy']['allowlist'] === [])) {
             return $this->failure('AL255_NETWORK_ALLOWLIST_EMPTY');
+        }
+        if (($workflow['side_effects'] ?? null) !== []) {
+            return $this->failure('AL255_WORKFLOW_DECLARES_FORBIDDEN_SIDE_EFFECTS');
+        }
+        foreach ($workflow['steps'] as $step) {
+            if (is_array($step) && isset($step['timeout_seconds'])
+                && $step['timeout_seconds'] > $constraints['timeout_seconds']) {
+                return $this->failure('AL255_STEP_TIMEOUT_EXCEEDS_PLAN_LIMIT', [
+                    'step_id' => $step['step_id'] ?? null,
+                ]);
+            }
         }
 
         $eventIndex = [];
@@ -425,9 +445,16 @@ final class IndependentReplayPreparation
             return $this->failure('AL255_REQUEST_DIGEST_MISMATCH');
         }
         $rebuilt = $this->prepare($bundle);
-        if (($rebuilt['status'] ?? null) !== 'AL255_REPLAY_REQUEST_READY'
-            || !is_array($rebuilt['request'] ?? null)
-            || ReplayPlanValidator::canonicalJson($rebuilt['request']) !== ReplayPlanValidator::canonicalJson($request)) {
+        try {
+            $requestMatchesSource = ($rebuilt['status'] ?? null) === 'AL255_REPLAY_REQUEST_READY'
+                && is_array($rebuilt['request'] ?? null)
+                && ReplayPlanValidator::canonicalJson($rebuilt['request']) === ReplayPlanValidator::canonicalJson($request);
+        } catch (\\Throwable $error) {
+            return $this->failure('AL255_REQUEST_CANONICALIZATION_FAILED', [
+                'exception_type' => get_class($error),
+            ]);
+        }
+        if (!$requestMatchesSource) {
             return $this->failure('AL255_REQUEST_SOURCE_REBINDING_FAILED', [
                 'preparation_status' => $rebuilt['status'] ?? null,
             ]);
