@@ -249,10 +249,10 @@ $al186IncompleteBundle = [
     'al182_head_hash' => $fixture['head_hash'],
     'artifact_bytes' => ['UNUSED-AL186-FIXTURE' => 'fixture-bytes'],
 ];
-$binder = new \\IThink\\AgiPhp\\TransferEvaluationEvidenceBinder();
+$binder = new \IThink\AgiPhp\TransferEvaluationEvidenceBinder();
 $boundEvidence = $binder->buildSupplement($fixture['events'], $fixture['head_hash'], $al186IncompleteBundle);
 al252Check($boundEvidence['status'] === 'AL254_EVIDENCE_BINDING_INCOMPLETE', 'AL-254 preserves incomplete AL-186 evidence without promoting it');
-al252Check(isset($boundEvidence['supplemental_payloads'][\\IThink\\AgiPhp\\TransferEvaluationEvidenceBinder::SUPPLEMENT_PATH]), 'AL-254 emits a supplemental payload for the existing AL-185 package');
+al252Check(isset($boundEvidence['supplemental_payloads'][\IThink\AgiPhp\TransferEvaluationEvidenceBinder::SUPPLEMENT_PATH]), 'AL-254 emits a supplemental payload for the existing AL-185 package');
 $verifiedSupplement = $binder->verifySupplement(
     $boundEvidence['supplement'],
     $fixture['events'],
