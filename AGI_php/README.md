@@ -426,7 +426,7 @@ use IThink\AgiPhp\ResearchObjectPackager;
 
 $integrity = $ledger->verifyIntegrity('EXP-001');
 if ($integrity['status'] !== 'AL182_INTEGRITY_VERIFIED_LOCAL') {
-    throw new \\RuntimeException('AL-182 event history is not verified.');
+    throw new \RuntimeException('AL-182 event history is not verified.');
 }
 $history = $ledger->loadEvents('EXP-001');
 $projection = (new ExperimentalStateProjector())->project(
