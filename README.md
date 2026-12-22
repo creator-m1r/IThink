@@ -586,3 +586,9 @@ AL-186: спецификация L1 и начальный PHP-срез (Environm
 
 - [AL-AR04-272-55 — Action Understanding, Goal Recognition, Intention Inference and Agent Behavior Modeling](docs/architecture/00AR-04_AL-AR04-272-55_ACTION_UNDERSTANDING_GOAL_RECOGNITION_INTENTION_INFERENCE_AND_AGENT_BEHAVIOR_MODELING.md) — раздельное моделирование наблюдаемых действий, планов, целей, гипотез намерений, агентных убеждений, предпочтений и ограничений; конкурирующие модели поведения и распознавание целей при неполных наблюдениях.
 - [EXP-179 — проверка распознавания целей и поведения агентов](docs/experiments/179_AL272_55_GOAL_RECOGNITION_AND_AGENT_BEHAVIOR_VALIDATION_PLAN.md) — 300 сценариев, NOT_STARTED.
+
+
+## Самомоделирование, метакогниция и мониторинг внутреннего состояния
+
+- [AL-AR04-272-56 — Self-Modeling, Metacognition, Self-Knowledge and Internal State Monitoring](docs/architecture/00AR-04_AL-AR04-272-56_SELF_MODELING_METACOGNITION_SELF_KNOWLEDGE_AND_INTERNAL_STATE_MONITORING.md) — проверяемая модель архитектуры, знаний, алгоритмов, доступности памяти, возможностей, ресурсов, ошибок, калибровки и результатов собственной работы; мониторинг отделён от управления, а самоизменение запрещено.
+- [EXP-180 — проверка самомоделирования и метакогнитивного мониторинга](docs/experiments/180_AL272_56_SELF_MODELING_AND_METACOGNITIVE_MONITORING_VALIDATION_PLAN.md) — 300 сценариев, NOT_STARTED.
