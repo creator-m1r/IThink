@@ -99,7 +99,12 @@ final class MeasurementProvenanceValidator
             $warnings
         );
 
-        if (is_array($measurement['instrument'] ?? null) && is_array($measurement['calibration'] ?? null)\n            && ($measurement['instrument']['instrument_id'] ?? null) !== ($measurement['calibration']['instrument_id'] ?? null)) {\n            $issues[] = $this->issue('CALIBRATION_INSTRUMENT_MISMATCH', 'calibration.instrument_id');\n        }\n\n        $calibrationScope = $measurement['calibration']['scope'] ?? null;
+        if (is_array($measurement['instrument'] ?? null) && is_array($measurement['calibration'] ?? null)
+            && ($measurement['instrument']['instrument_id'] ?? null) !== ($measurement['calibration']['instrument_id'] ?? null)) {
+            $issues[] = $this->issue('CALIBRATION_INSTRUMENT_MISMATCH', 'calibration.instrument_id');
+        }
+
+        $calibrationScope = $measurement['calibration']['scope'] ?? null;
         if (is_array($calibrationScope)) {
             if (($calibrationScope['measurand'] ?? null) !== ($measurement['measurand']['quantity'] ?? null)) {
                 $issues[] = $this->issue('CALIBRATION_MEASURAND_SCOPE_MISMATCH', 'calibration.scope.measurand');
@@ -261,6 +266,7 @@ final class MeasurementProvenanceValidator
         if (!$this->isSha256($method['procedure_sha256'] ?? null)) {
             $issues[] = $this->issue('METHOD_PROCEDURE_DIGEST_INVALID', 'method.procedure_sha256');
         }
+        $this->validateArtifact($method['procedure_artifact'] ?? null, 'method.procedure_artifact', $artifactBytes, $issues);
         $this->validateEvidenceState($method, 'method', $issues, $warnings);
     }
 
@@ -481,6 +487,9 @@ final class MeasurementProvenanceValidator
         }
         if (($chain[3]['record_id'] ?? null) !== ($measurement['acquisition']['acquisition_id'] ?? null)) {
             $issues[] = $this->issue('CHAIN_ACQUISITION_MISMATCH', 'provenance_chain.3.record_id');
+        }
+        if (($chain[7]['record_id'] ?? null) !== ($measurement['result_artifact']['artifact_id'] ?? null)) {
+            $issues[] = $this->issue('CHAIN_RESULT_ARTIFACT_MISMATCH', 'provenance_chain.7.record_id');
         }
         return $issues === [];
     }
