@@ -64,6 +64,15 @@ foreach ($hypotheses as $hypothesis) {
         'falsifiers' => $hypothesis['falsifiers'],
     ], 'researcher-1', 'AL-265 immutable hypothesis fixture');
 }
+$memory->reviseHypothesis('H-B', 1, [
+    'hypothesis_id' => 'H-B',
+    'statement' => $hypotheses[1]['statement'],
+    'formalization' => [],
+    'scope' => $hypotheses[1]['scope'],
+    'assumptions' => $hypotheses[1]['assumptions'],
+    'predictions' => $hypotheses[1]['predictions'],
+    'falsifiers' => $hypotheses[1]['falsifiers'],
+], 'Version two used by the matrix snapshot.', 'researcher-1');
 $memory->recordEvidence([
     'evidence_id' => 'E-1@3',
     'description' => 'Version-pinned observed outcome.',
@@ -196,4 +205,4 @@ al265Rejects(
     'AL265_PARENT_MATRIX_NOT_FOUND'
 );
 
-echo "AL-265 disagreement research intake harness: 27 assertions authored; NOT RUN.\n";
+echo "AL-265 disagreement research intake harness: 30 assertions authored; NOT RUN.\n";
