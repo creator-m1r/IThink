@@ -38,6 +38,11 @@ al186ComparatorCheck($comparator->compare($sha, 'left', 'right')['status'] === '
 $json = $profile('CMP-JSON', 'CANONICAL_JSON');
 $jsonMatch = $comparator->compare($json, '{"b":2,"a":1}', '{"a":1,"b":2}');
 al186ComparatorCheck($jsonMatch['status'] === 'MATCH', 'canonical JSON comparator sorts object keys');
+al186ComparatorCheck(
+    count(array_filter($jsonMatch['limitations'], static fn(string $item): bool => str_contains($item, 'duplicate object keys'))) === 1,
+    'canonical JSON limitations explicitly disclose duplicate-key parser semantics'
+);
+
 $jsonArrayMismatch = $comparator->compare($json, '{"values":[1,2]}', '{"values":[2,1]}');
 al186ComparatorCheck($jsonArrayMismatch['status'] === 'MISMATCH', 'canonical JSON comparator preserves array order');
 $jsonInvalid = $comparator->compare($json, '{"a":', '{"a":1}');
@@ -139,4 +144,4 @@ $unknownModel = $profile('CMP-UNKNOWN-UNC', 'NUMERIC_TOLERANCE', [
 al186ComparatorCheck($comparator->compare($unknownModel, ['value' => 1, 'unit' => 'mm'], ['value' => 1, 'unit' => 'mm'])['status'] === 'INVALID_PROFILE', 'unknown uncertainty model is rejected');
 al186ComparatorCheck($numericMatch['claims']['reproduction_established'] === false, 'comparator result alone does not establish reproduction');
 
-echo "AL-186 reproduction comparator harness: 28 assertions authored.\n";
+echo "AL-186 reproduction comparator harness: 29 assertions authored.\n";
