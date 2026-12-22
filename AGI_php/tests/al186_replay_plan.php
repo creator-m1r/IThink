@@ -124,6 +124,13 @@ al186ReplayCheck(
     in_array('PLAN_DIGEST_MISMATCH', array_column($validator->validate($badDigest)['issues'], 'code'), true),
     'incorrect plan digest is rejected'
 );
+$invalidUtf8 = $sealed;
+$invalidUtf8['created_by'] = "\\xB1";
+al186ReplayCheck(
+    in_array('PLAN_CANONICALIZATION_FAILED', array_column($validator->validate($invalidUtf8)['issues'], 'code'), true),
+    'invalid UTF-8 cannot crash canonical digest validation'
+);
+
 
 $draft = $plan;
 $draft['status'] = 'DRAFT';
@@ -361,4 +368,4 @@ al186ReplayCheck(
 
 
 
-echo "AL-186 replay plan harness: 41 assertions authored.\n";
+echo "AL-186 replay plan harness: 42 assertions authored.\n";
