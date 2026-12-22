@@ -449,7 +449,7 @@ final class IndependentReplayPreparation
             $requestMatchesSource = ($rebuilt['status'] ?? null) === 'AL255_REPLAY_REQUEST_READY'
                 && is_array($rebuilt['request'] ?? null)
                 && ReplayPlanValidator::canonicalJson($rebuilt['request']) === ReplayPlanValidator::canonicalJson($request);
-        } catch (\\Throwable $error) {
+        } catch (\Throwable $error) {
             return $this->failure('AL255_REQUEST_CANONICALIZATION_FAILED', [
                 'exception_type' => get_class($error),
             ]);
