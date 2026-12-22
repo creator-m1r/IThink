@@ -4,7 +4,7 @@
 **Parent:** AL-186.65 / PR #56.  
 **PHP:** `AGI_php/src/GuardedDagRecoveryExecutor.php`.  
 **Migration proposal:** `AGI_php/migrations/062_guarded_dag_recovery_application.mysql.sql`.  
-**EXP-118:** T18666-01–T18666-41, global scenarios 2415–2455.
+**EXP-118:** T18666-01–T18666-42, global scenarios 2415–2456.
 
 ## 1. Purpose
 
@@ -96,7 +96,7 @@ Migration 062 proposes `ithink_knowledge_dag_recovery_applications`, with:
 - canonical application fingerprint;
 - database timestamp.
 
-The receipt is inserted in the same transaction as the operation status update. A unique decision and unique operation constraint prevent two decisions from applying to the same operation. Repeating the same already-applied decision returns ALREADY_APPLIED without another mutation. A different decision cannot recover an operation that already has an application receipt.
+The receipt is inserted in the same transaction as the operation status update, together with an immutable `APPLIED` decision event. The migration extends the decision-event enum with `APPLIED`. AL-186.65 `attest()` checks this event while holding the decision row lock and refuses all later attestations, freezing the approval set after application. A unique decision and unique operation constraint prevent two decisions from applying to the same operation. Repeating the same already-applied decision returns ALREADY_APPLIED without another mutation. A different decision cannot recover an operation that already has an application receipt.
 
 The application receipt table must be INSERT/SELECT-only for the runtime executor role. The operation journal UPDATE privilege must be narrowly scoped to the executor deployment role; application-level code alone is not a database security boundary.
 
@@ -128,7 +128,7 @@ Migration 062 is a proposal only. It requires migrations 059, 060 and 061. It ha
 
 No database grants are embedded in the migration because production role names and deployment privilege boundaries are environment-specific.
 
-## 8. EXP-118 T18666-01–T18666-41
+## 8. EXP-118 T18666-01–T18666-42
 
 01. Empty decision ID is rejected.  
 02. Empty application ID is rejected.  
@@ -172,7 +172,8 @@ No database grants are embedded in the migration because production role names a
 39. No node, edge, entity-change, branch-event or branch-pointer mutation occurs.  
 40. Any rejection or SQL exception rolls back both receipt and status transition.
 
-41. Model registry lock serializes all normal DAG commits and branch creation against guarded evidence reconstruction.
+41. Model registry lock serializes all normal DAG commits and branch creation against guarded evidence reconstruction.  
+42. After APPLIED is committed, AL-186.65 rejects any further SUPPORT or REJECT attestation for that decision.
 
 All scenarios remain NOT_STARTED until manually executed.
 
