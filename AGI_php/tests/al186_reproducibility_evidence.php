@@ -328,6 +328,27 @@ al186EvidenceCheck(
     $preparation->prepare($alreadyStartedPreparation)['status'] === 'AL255_REPLAY_ALREADY_STARTED',
     'AL-255 refuses to prepare a plan after replay has already started'
 );
+$reorderedPreparation = $preparationBundle;
+$reorderedPreparation['artifact_bytes'] = array_reverse($reorderedPreparation['artifact_bytes'], true);
+$reorderedPrepared = $preparation->prepare($reorderedPreparation);
+al186EvidenceCheck(
+    $reorderedPrepared['status'] === 'AL255_REPLAY_REQUEST_READY'
+        && $reorderedPrepared['request_sha256'] === $prepared['request_sha256'],
+    'AL-255 request digest is invariant to associative artifact map order'
+);
+$missingBaselineOutput = $preparationBundle;
+unset($missingBaselineOutput['artifact_bytes']['ART-OUTPUT-ORIGINAL-001']);
+al186EvidenceCheck(
+    $preparation->prepare($missingBaselineOutput)['status'] === 'AL255_SOURCE_ARTIFACT_CLOSURE_MISMATCH',
+    'AL-255 requires original output bytes for later independent comparison'
+);
+$extraPreparationArtifact = $preparationBundle;
+$extraPreparationArtifact['artifact_bytes']['UNPLANNED-EXTRA'] = 'extra';
+al186EvidenceCheck(
+    $preparation->prepare($extraPreparationArtifact)['status'] === 'AL255_SOURCE_ARTIFACT_CLOSURE_MISMATCH',
+    'AL-255 rejects artifact bytes outside the exact original-run closure'
+);
+
 $tamperedRequest = $prepared['request'];
 $tamperedRequest['workflow']['steps'][0]['argv'][0] = '/tmp/other-executable';
 al186EvidenceCheck(
@@ -447,4 +468,4 @@ $missingBundle = $verifier->verify(['original_record' => $originalRecord]);
 al186EvidenceCheck($missingBundle['status'] === 'REPRODUCIBILITY_EVIDENCE_INCOMPLETE', 'missing evidence components produce an explicit incomplete report');
 al186EvidenceCheck($missingBundle['claims']['reproduction_established'] === false, 'incomplete bundle cannot establish reproduction');
 
-echo "AL-186/AL-255 reproducibility and preparation harness: 41 assertions authored.\n";
+echo "AL-186/AL-255 reproducibility and preparation harness: 44 assertions authored.\n";
