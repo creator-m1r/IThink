@@ -158,16 +158,23 @@ final class IndependentVerificationAttestationConsensus
      * Compare already-verified attestations for one archive.
      * This is a divergence report, not a majority-vote truth oracle.
      */
-    public function compare(array $verifiedAttestations): array
+    public function compare(array $attestations, array $trustedKeys): array
     {
         $accepted = [];
         $rejected = [];
-        foreach ($verifiedAttestations as $index => $item) {
-            if (!is_array($item) || ($item['status'] ?? null) !== 'SIGNATURE_VALID') {
-                $rejected[] = ['index' => $index, 'reason' => 'ATTESTATION_NOT_VERIFIED'];
+        foreach ($attestations as $index => $attestation) {
+            if (!is_array($attestation)) {
+                $rejected[] = ['index' => $index, 'reason' => 'ATTESTATION_INVALID'];
                 continue;
             }
-            $accepted[] = $item;
+            // Never trust caller-supplied "SIGNATURE_VALID" flags: verify every
+            // original signed object inside the comparison boundary.
+            $checked = $this->verifyAttestation($attestation, $trustedKeys);
+            if (($checked['status'] ?? null) !== 'SIGNATURE_VALID') {
+                $rejected[] = ['index' => $index, 'reason' => $checked['issue']['code'] ?? 'ATTESTATION_REJECTED'];
+                continue;
+            }
+            $accepted[] = $checked;
         }
         if ($accepted === []) {
             return [
