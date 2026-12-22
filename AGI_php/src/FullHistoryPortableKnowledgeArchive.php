@@ -81,8 +81,17 @@ final class FullHistoryPortableKnowledgeArchive
         }catch(Throwable $e){return $this->failure('ARCHIVE_DECODING_FAILED',['code'=>$this->safeCode($e)]);}
     }
 
-    /** Offline verification; no database, network, filesystem or write access. */
+    /** Offline verification; malformed untrusted input is reported, not allowed to escape. */
     public function verify(array $archive): array
+    {
+        try{return $this->verifyInternal($archive);}
+        catch(Throwable $e){
+            return $this->report($archive,[$this->finding('STRUCTURAL','ARCHIVE_VERIFICATION_EXCEPTION','ERROR',[
+                'code'=>$this->safeCode($e)])]);
+        }
+    }
+
+    private function verifyInternal(array $archive): array
     {
         $findings=[];
         if(($archive['schema']??null)!==self::SCHEMA||($archive['schema_version']??null)!=='1.0.0')
