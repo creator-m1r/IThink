@@ -220,6 +220,12 @@ final class CrashRecoveryCommitReconciliationEngine
     {
         $modelId = (string)$operation['model_id'];
         $revision = (int)$operation['revision'];
+        if ((int)($operation['expected_parent_known'] ?? 0) !== 1) {
+            return $this->assessment('RECOVERY_REQUIRED', 'LEGACY_EXPECTED_PARENT_UNKNOWN', [
+                'operation_status'=>$operation['status'],
+                'revision'=>$revision,
+            ]);
+        }
         $expectedParent = $operation['expected_parent_revision'] === null
             ? null : (int)$operation['expected_parent_revision'];
 
