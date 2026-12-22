@@ -269,7 +269,7 @@ INCOMPATIBLE доминирует; UNKNOWN/NOT_EVALUATED не повышаютс
 55. Admission report сохраняет source request digest.
 56. Approval request связан с точным target environment ID.
 57. Approval request связан с target manifest digest.
-58. Approval request связан с admission report digest через отдельный report reference, без циклического поля внутри хешируемого тела.
+58. Approval request входит в digest-covered report body; внутри него нет рекурсивного поля ссылки на собственный digest.
 59. Новая версия runner adapter требует отдельного тестового профиля.
 60. Новый resource adapter требует явной схемы, единиц и сравнения.
 61. Любой расширенный capability check должен сохранять provenance наблюдения.
