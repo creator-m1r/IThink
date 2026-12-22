@@ -309,7 +309,7 @@ $portableResearchObject = $al185Packager->build(
 );
 al252Check(in_array($portableResearchObject['status'], ['AL185_PACKAGE_CREATED', 'AL185_INCOMPLETE_PACKAGE_CREATED'], true), 'AL-185 builds the existing BagIt/RO-Crate with AL-254 supplemental evidence');
 $portableVerification = $binder->verifyResearchObjectPackage($portableResearchObject['package_path']);
-al252Check($portableVerification['status'] === 'AL254_RESEARCH_OBJECT_VERIFIED', 'AL-254 replays transfer and AL-186 evidence from the portable AL-185 package without source database');
+al252Check($portableVerification['status'] === 'AL254_PORTABLE_PACKAGE_VERIFIED', 'AL-254 replays transfer and AL-186 evidence from the portable AL-185 package without source database');
 $removePackageTree = static function (string $path) use (&$removePackageTree): void {
     if (is_link($path) || is_file($path)) {
         @unlink($path);
