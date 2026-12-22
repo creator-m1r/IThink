@@ -303,8 +303,13 @@ final class ExecutionRecordValidator
             if (isset($step['started_at']) && $this->parseTimestamp($step['started_at']) === null) {
                 $issues[] = $this->issue('STEP_START_TIMESTAMP_INVALID', $path . '.started_at');
             }
-            if (isset($step['ended_at']) && $this->parseTimestamp($step['ended_at']) === null) {
+            $stepStart = isset($step['started_at']) ? $this->parseTimestamp($step['started_at']) : null;
+            $stepEnd = isset($step['ended_at']) ? $this->parseTimestamp($step['ended_at']) : null;
+            if (isset($step['ended_at']) && $stepEnd === null) {
                 $issues[] = $this->issue('STEP_END_TIMESTAMP_INVALID', $path . '.ended_at');
+            }
+            if ($stepStart !== null && $stepEnd !== null && $stepEnd < $stepStart) {
+                $issues[] = $this->issue('STEP_END_BEFORE_START', $path . '.ended_at');
             }
         }
     }
