@@ -38,6 +38,11 @@ final class HumanApprovalRecord
         private readonly ExperimentEventLedger $ledger,
         string $trustAnchorPublicKeyBase64
     ) {
+        if (!function_exists('sodium_crypto_sign_verify_detached')
+            || !defined('SODIUM_CRYPTO_SIGN_PUBLICKEYBYTES')
+            || !defined('SODIUM_CRYPTO_SIGN_BYTES')) {
+            throw new \RuntimeException('AL257_SODIUM_UNAVAILABLE');
+        }
         $decoded = base64_decode($trustAnchorPublicKeyBase64, true);
         if (!is_string($decoded) || strlen($decoded) !== SODIUM_CRYPTO_SIGN_PUBLICKEYBYTES) {
             throw new \InvalidArgumentException('AL257_TRUST_ANCHOR_KEY_INVALID');
@@ -104,6 +109,10 @@ final class HumanApprovalRecord
         if (!is_string($signerPublicKey) || strlen($signerPublicKey) !== SODIUM_CRYPTO_SIGN_PUBLICKEYBYTES
             || !sodium_crypto_sign_verify_detached($decisionSignature, $decisionBytes, $signerPublicKey)) {
             return $this->failure('AL257_DECISION_SIGNATURE_INVALID');
+        }
+
+        if (!in_array($decisionClaims['decision'] ?? null, $report['approval_request']['allowed_decisions'], true)) {
+            return $this->failure('AL257_DECISION_NOT_ALLOWED_BY_ADMISSION_REPORT');
         }
 
         $scope = $this->verifyDecisionScope(
@@ -247,6 +256,8 @@ final class HumanApprovalRecord
     {
         if (($report['schema_id'] ?? null) !== ReplayNodeAdmissionGate::SCHEMA_ID
             || ($report['schema_version'] ?? null) !== ReplayNodeAdmissionGate::SCHEMA_VERSION
+            || !is_array($report['approval_request']['allowed_decisions'] ?? null)
+            || !array_is_list($report['approval_request']['allowed_decisions'])
             || ($report['admission_status'] ?? null) !== 'HUMAN_REVIEW_REQUIRED'
             || ($report['human_approval']['required'] ?? null) !== true
             || ($report['human_approval']['authorization_granted'] ?? null) !== false
@@ -277,6 +288,12 @@ final class HumanApprovalRecord
             || ($report['target_environment_id'] ?? null) !== ($report['approval_request']['target_environment_id'] ?? null)) {
             return ['status' => 'INVALID', 'reason' => 'REPORT_OR_REQUEST_BINDING_MISMATCH'];
         }
+        if (($request['execution_authorized'] ?? null) !== false
+            || ($request['workflow_executed'] ?? null) !== false
+            || ($request['replay_attempted'] ?? null) !== false
+            || ($report['claims']['source_request_reverified'] ?? null) !== true) {
+            return ['status' => 'INVALID', 'reason' => 'SOURCE_OR_ADMISSION_CLAIMS_INVALID'];
+        }
         $workflow = $request['workflow'] ?? null;
         $record = $request['original_record'] ?? null;
         if (!is_array($workflow) || !is_array($record)
@@ -302,8 +319,16 @@ final class HumanApprovalRecord
     {
         $claims = $certificate['claims'] ?? null;
         $signature = $this->decodeSignature($certificate['signature_base64'] ?? null);
-        if (!is_array($claims) || array_is_list($claims) || $signature === null) {
+        if (!is_array($claims) || array_is_list($claims) || $signature === null
+            || ($claims['schema_id'] ?? null) !== 'ithink.human-approval-certificate'
+            || ($claims['schema_version'] ?? null) !== '1.0.0') {
             return ['status' => 'INVALID', 'reason' => 'CERTIFICATE_ENVELOPE_INVALID'];
+        }
+        foreach (['valid_from', 'valid_until'] as $timestampField) {
+            if (!is_string($claims[$timestampField] ?? null)
+                || preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $claims[$timestampField]) !== 1) {
+                return ['status' => 'INVALID', 'reason' => 'CERTIFICATE_TIMESTAMP_INVALID:' . $timestampField];
+            }
         }
         try {
             $bytes = ReplayPlanValidator::canonicalJson($claims);
