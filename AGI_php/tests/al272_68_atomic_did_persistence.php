@@ -79,6 +79,17 @@ $relations = [[
     'evidence' => ['fixture_evidence_id' => 'E-1'],
 ]];
 
+$unconfiguredRecord = $record;
+$unconfiguredRecord['record_id'] = 'AL27268-DID-NAMESPACE-MISSING';
+$unconfiguredRecord['namespace'] = 'al27268-never-provisioned';
+$unconfiguredRecord['logical_key'] = 'did-namespace-missing';
+al27268Rejects(
+    static fn () => $memory->storeRecordWithRelations($unconfiguredRecord, $relations),
+    'DID_NAMESPACE_NOT_CONFIGURED',
+    'DID persistence refuses to create an unprovisioned namespace'
+);
+al27268Check((int) $pdo->query("SELECT COUNT(*) FROM memory_records WHERE record_id='AL27268-DID-NAMESPACE-MISSING'")->fetchColumn() === 0, 'unconfigured namespace rejection leaves no dossier row');
+
 $created = $memory->storeRecordWithRelations($record, $relations);
 al27268Check($created['status'] === 'CREATED', 'first dossier write reports CREATED');
 al27268Check($created['verified'] === true, 'first dossier write is read-back verified');
@@ -93,6 +104,15 @@ al27268Check($retry['status'] === 'UNCHANGED', 'identical request is idempotent'
 al27268Check((int) $pdo->query('SELECT COUNT(*) FROM memory_record_versions WHERE record_id="AL27268-DID-1"')->fetchColumn() === 1, 'identical retry creates no version');
 al27268Check((int) $pdo->query('SELECT COUNT(*) FROM memory_relations WHERE from_record_id="AL27268-DID-1"')->fetchColumn() === 1, 'identical retry creates no relation');
 al27268Check((int) $pdo->query('SELECT COUNT(*) FROM memory_events')->fetchColumn() === $eventCountAfterCreate, 'identical retry creates no event');
+
+$collisionRecord = $record;
+$collisionRecord['record_id'] = 'AL27268-DID-RELATION-ID-COLLISION';
+$collisionRecord['logical_key'] = 'did-relation-id-collision';
+al27268Rejects(
+    static fn () => $memory->storeRecordWithRelations($collisionRecord, $relations),
+    'DID_RELATION_ID_ALREADY_EXISTS',
+    'relation identifiers cannot be reused by another dossier'
+);
 
 $conflictingRelations = $relations;
 $conflictingRelations[0]['role'] = 'different_role';
@@ -138,7 +158,25 @@ al27268Rejects(
     'non-candidate lifecycle status is rejected'
 );
 
+$missingExpectedVersion = $record;
+$missingExpectedVersion['content']['assumptions'] = ['ASSUMPTION-WITHOUT-EXPECTED-VERSION'];
+al27268Rejects(
+    static fn () => $memory->storeRecordWithRelations($missingExpectedVersion, $relations),
+    'DID_EXPECTED_CURRENT_VERSION_REQUIRED',
+    'changed content requires an expected current version'
+);
+
+$staleRecord = $record;
+$staleRecord['content']['assumptions'] = ['ASSUMPTION-STALE'];
+$staleRecord['expected_current_version'] = 0;
+al27268Rejects(
+    static fn () => $memory->storeRecordWithRelations($staleRecord, $relations),
+    'DID_STALE_CURRENT_VERSION',
+    'stale expected version cannot overwrite an existing dossier'
+);
+
 $revisedRecord = $record;
+$revisedRecord['expected_current_version'] = 1;
 $revisedRecord['content']['assumptions'] = ['ASSUMPTION-1'];
 $revisedRecord['change_reason'] = 'test_revision_with_new_assumption';
 $revisedRelations = $relations;
@@ -152,6 +190,7 @@ $oldRelationContext = $pdo->query('SELECT context_json FROM memory_relations WHE
 $oldRelationContext = json_decode((string) $oldRelationContext, true, 512, JSON_THROW_ON_ERROR);
 al27268Check(($oldRelationContext['dossier_revision'] ?? null) === 1, 'old relation remains pinned to dossier revision one');
 
+$pdo->exec("INSERT INTO memory_namespaces (namespace_key,description,created_at) VALUES ('al27268-rollback-namespace','pre-provisioned test namespace','2026-12-22T00:00:00Z')");
 $beforeFailure = [
     'records' => (int) $pdo->query('SELECT COUNT(*) FROM memory_records')->fetchColumn(),
     'versions' => (int) $pdo->query('SELECT COUNT(*) FROM memory_record_versions')->fetchColumn(),
@@ -181,9 +220,10 @@ $afterFailure = [
     'events' => (int) $pdo->query('SELECT COUNT(*) FROM memory_events')->fetchColumn(),
     'namespaces' => (int) $pdo->query('SELECT COUNT(*) FROM memory_namespaces')->fetchColumn(),
 ];
-al27268Check($afterFailure === $beforeFailure, 'relation failure rolls back dossier, version, relations, event and namespace');
+al27268Check($afterFailure === $beforeFailure, 'relation failure rolls back dossier, version, relations and event');
 
 $pdo->exec("DROP TRIGGER al27268_inject_relation_failure");
+$pdo->exec("INSERT INTO memory_namespaces (namespace_key,description,created_at) VALUES ('al27268-event-rollback-namespace','pre-provisioned event rollback test namespace','2026-12-22T00:00:00Z')");
 $pdo->exec("CREATE TRIGGER al27268_inject_event_failure BEFORE INSERT ON memory_events
             WHEN NEW.event_type='MEMORY_RECORD_CREATED_WITH_RELATIONS'
             BEGIN SELECT RAISE(ABORT, 'AL27268_INJECTED_EVENT_FAILURE'); END");
@@ -215,6 +255,16 @@ $afterEventFailure = [
 ];
 al27268Check($afterEventFailure === $beforeEventFailure, 'event failure rolls back dossier, version, relations and namespace');
 $pdo->exec("DROP TRIGGER al27268_inject_event_failure");
+
+$pdo->beginTransaction();
+try {
+    $memory->storeRecordWithRelations($record, $relations);
+    throw new RuntimeException('AL-272-68 TEST FAIL: nested transaction was accepted');
+} catch (Throwable $error) {
+    al27268Check(str_contains($error->getMessage(), 'does not accept nested transactions'), 'nested repository transaction is rejected');
+}
+al27268Check($pdo->inTransaction(), 'nested transaction rejection does not roll back caller-owned transaction');
+$pdo->rollBack();
 
 $missingInputRelations = $relations;
 $missingInputRelations[0]['to_record_id'] = 'AL27268-NOT-FOUND';
