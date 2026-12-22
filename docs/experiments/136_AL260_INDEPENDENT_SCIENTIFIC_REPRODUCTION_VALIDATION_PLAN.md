@@ -45,7 +45,7 @@ Provider mocks prove only orchestration. Deployment trust claims require separat
 
 ## Current harness
 
-`AGI_php/tests/al260_independent_scientific_reproduction_comparator.php` contains 21 authored preflight assertions for required inputs, invalid shapes, caller-assertion bypass attempts, AL-259 rejection, non-promotion claims, provider non-invocation and report digest consistency. It is NOT RUN and does not prove a positive end-to-end reproduction.
+`AGI_php/tests/al260_independent_scientific_reproduction_comparator.php` contains 20 authored preflight assertions for required inputs, invalid shapes, caller-assertion bypass attempts, AL-259 rejection, non-promotion claims, provider non-invocation and report digest consistency. It is NOT RUN and does not prove a positive end-to-end reproduction.
 
 ## Acceptance criteria
 
