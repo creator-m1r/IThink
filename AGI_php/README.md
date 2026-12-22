@@ -161,6 +161,7 @@ AGI_php/
 │   ├── Al180AnalogyEvaluator.php # AL-180 explicit graph mapping evaluation; unverified transfer candidates only
 │   ├── Al181ExperimentProtocolAuditor.php # AL-181 preregistered experiment protocol readiness audit; no execution
 │   ├── ExperimentEventLedger.php # AL-182 SQLite append-only, hash-chained experimental event history
+│   ├── ExperimentalStateProjector.php # AL-183 deterministic replay and lifecycle transition validator
 │   ├── AgencyAttribution.php    # AL-113 agency attribution (match/contribution verdicts, role vector)
 │   ├── Intentions.php           # AL-114 intentions (trigger → registered → active → monitoring)
 │   ├── ScenarioBranches.php     # AL-115 scenario branches (portfolio, evaluation, pruning)
