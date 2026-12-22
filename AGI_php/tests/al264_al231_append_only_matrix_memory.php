@@ -129,9 +129,33 @@ $assessment = $adapter->assess($claim, [
 ]);
 $report = $assessment['matrix_report'];
 $bridge = new AL231MatrixMemoryBridge($memory);
+$claimAssessmentReport = [
+    'schema_id' => 'ithink.independent-scientific-claim-assessment',
+    'claims' => [
+        'claim_truth_established' => false,
+        'knowledge_promoted' => false,
+        'authorization_granted' => false,
+        'execution_performed' => false,
+    ],
+    'evidence' => [
+        'dimension_assessments' => [[
+            'dimension' => 'competing_explanations_and_falsifiers',
+            'status' => $assessment['status'],
+            'provider_id' => 'AL-AR04-231',
+            'provider_version' => '1.0.0',
+            'algorithm_artifacts' => ['al231_matrix_report' => $report],
+        ]],
+        'evidence_bundle' => $canonicalBundle,
+    ],
+];
 
-$persisted = $bridge->persistSnapshot('MATRIX-1', $report, $canonicalBundle, 'researcher-1');
+$persisted = $bridge->persistFromClaimAssessment('MATRIX-1', $claimAssessmentReport, 'researcher-1');
 al264Check($persisted['status'] === 'PERSISTED', 'first snapshot is appended');
+al264Rejects(
+    fn () => $bridge->persistFromClaimAssessment('MATRIX-INVALID', array_replace_recursive($claimAssessmentReport, ['claims' => ['claim_truth_established' => true]]), 'researcher-1'),
+    'AL-261 report cannot claim established truth',
+    'AL264_AL261_ASSESSMENT_ENVELOPE_INVALID'
+);
 al264Check($persisted['matrix_id'] === 'MATRIX-1', 'matrix identity is preserved');
 al264Check($persisted['matrix_version'] === $report['matrix_version'], 'analyzer matrix version is preserved');
 al264Check($persisted['cell_count'] === 2, 'every hypothesis/evidence cell is persisted');
