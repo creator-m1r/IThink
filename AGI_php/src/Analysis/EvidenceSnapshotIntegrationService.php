@@ -116,17 +116,25 @@ final class EvidenceSnapshotIntegrationService
         $inputs = $dossier['inputs'] ?? null;
         $nodes = $dossier['nodes'] ?? null;
         if ($dossierBytes > self::MAX_DOSSIER_BYTES
-            || !is_array($inputs) || !array_is_list($inputs) || count($inputs) < 1 || count($inputs) > self::MAX_INPUTS
-            || !is_array($nodes) || !array_is_list($nodes) || count($nodes) > self::MAX_NODES
-            || ($dossier['dossier_schema_version'] ?? null) !== '1.0.0'
-            || ($dossier['content_hash_algorithm'] ?? null) !== 'sha256'
-            || !is_string($dossier['dossier_id'] ?? null) || trim($dossier['dossier_id']) === ''
-            || !is_int($dossier['dossier_revision'] ?? null) || $dossier['dossier_revision'] < 1) {
+            || (is_array($inputs) && count($inputs) > self::MAX_INPUTS)
+            || (is_array($nodes) && count($nodes) > self::MAX_NODES)) {
             return $this->rejected([['code' => 'EVIDENCE_RESOURCE_BUDGET_EXCEEDED', 'path' => '$dossier']], [
                 'dossier_bytes' => $dossierBytes,
                 'input_count' => is_array($inputs) ? count($inputs) : null,
                 'node_count' => is_array($nodes) ? count($nodes) : null,
             ]);
+        }
+        if (!is_array($inputs) || !array_is_list($inputs) || $inputs === []
+            || !is_array($nodes) || !array_is_list($nodes)) {
+            return $this->rejected([['code' => 'EVIDENCE_BATCH_COLLECTION_INVALID', 'path' => '$dossier.inputs_or_nodes']]);
+        }
+        if (($dossier['dossier_schema_version'] ?? null) !== '1.0.0'
+            || ($dossier['content_hash_algorithm'] ?? null) !== 'sha256') {
+            return $this->rejected([['code' => 'EVIDENCE_DOSSIER_SCHEMA_UNSUPPORTED', 'path' => '$dossier.dossier_schema_version']]);
+        }
+        if (!$this->validIdentifier($dossier['dossier_id'] ?? null)
+            || !is_int($dossier['dossier_revision'] ?? null) || $dossier['dossier_revision'] < 1) {
+            return $this->rejected([['code' => 'EVIDENCE_BATCH_COLLECTION_INVALID', 'path' => '$dossier.identity']]);
         }
 
         $manifestById = [];
