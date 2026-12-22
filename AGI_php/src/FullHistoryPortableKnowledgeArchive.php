@@ -102,7 +102,7 @@ final class FullHistoryPortableKnowledgeArchive
 
         $manifestExpected=[];$chainExpected=[];$previousChain=null;
         $packageByRevision=[];$revisionReports=[];$lineageReference=null;$headReference=null;
-        $previousRevision=null;
+        $previousRevision=null;$lineageEntriesReference=null;
         foreach($packages as $position=>$package){
             if(!is_array($package)){
                 $findings[]=$this->finding('STRUCTURAL','REVISION_PACKAGE_INVALID','ERROR',['position'=>$position]);
@@ -165,7 +165,7 @@ final class FullHistoryPortableKnowledgeArchive
                 $findings[]=$this->finding('STRUCTURAL','REVISION_LINEAGE_OR_HEAD_MISSING','ERROR',['revision'=>$revision]);
             else{
                 $lineageDigest=$this->digest($lineage);$headDigest=$this->digest($head);
-                if($lineageReference===null)$lineageReference=$lineageDigest;
+                if($lineageReference===null){$lineageReference=$lineageDigest;$lineageEntriesReference=$lineage;}
                 elseif(!hash_equals($lineageReference,$lineageDigest))
                     $findings[]=$this->finding('STRUCTURAL','REVISION_LINEAGE_DIFFERS_BETWEEN_PACKAGES','ERROR',['revision'=>$revision]);
                 if($headReference===null)$headReference=$headDigest;
@@ -187,8 +187,7 @@ final class FullHistoryPortableKnowledgeArchive
             $findings[]=$this->finding('STRUCTURAL','REVISION_PACKAGE_COVERAGE_INVALID','ERROR');
 
         if($lineageReference!==null){
-            $referencePackage=$packages[0];
-            $lineage=$referencePackage['artifacts']['revision_lineage']??[];
+            $lineage=$lineageEntriesReference??[];
             if(count($lineage)!==count($packages))
                 $findings[]=$this->finding('STRUCTURAL','FULL_HISTORY_REVISION_COVERAGE_INCOMPLETE','ERROR',[
                     'lineage_count'=>count($lineage),'package_count'=>count($packages)]);
