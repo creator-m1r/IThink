@@ -77,7 +77,7 @@ final class ProvenanceRevalidationService
         }
 
         $bindings = $manifest['inputs'];
-        if (count($bindings) > self::MAX_BINDINGS) {
+        if ($bindings === [] || count($bindings) > self::MAX_BINDINGS) {
             return $this->failure('PROVENANCE_REVALIDATION_RESOURCE_BUDGET_EXCEEDED');
         }
 
@@ -150,10 +150,13 @@ final class ProvenanceRevalidationService
                 if (($existing['record_type'] ?? null) !== self::ASSESSMENT_RECORD_TYPE) {
                     return $this->failure('PROVENANCE_ASSESSMENT_IDENTITY_CONFLICT');
                 }
-                $existingHash = hash('sha256', MemoryRepository::encodeCanonical($existing['content']));
+                $existingCanonicalHash = hash('sha256', MemoryRepository::encodeCanonical($existing['content']));
                 $expectedHash = hash('sha256', $assessmentCanonical);
-                if (!hash_equals($expectedHash, $existingHash)) {
+                if (!hash_equals((string) ($existing['content_hash'] ?? ''), $existingCanonicalHash)) {
                     return $this->failure('PROVENANCE_ASSESSMENT_COMMITTED_READBACK_UNVERIFIED');
+                }
+                if (!hash_equals($expectedHash, $existingCanonicalHash)) {
+                    return $this->failure('PROVENANCE_ASSESSMENT_IDENTITY_CONFLICT');
                 }
                 return $this->successReceipt($existing, 'UNCHANGED', $aggregate, $counts);
             } catch (Throwable) {
@@ -173,6 +176,8 @@ final class ProvenanceRevalidationService
         $readBack = $this->memory->getRecord($request['assessment_id'], 1);
         if ($readBack === null
             || ($readBack['record_type'] ?? null) !== self::ASSESSMENT_RECORD_TYPE
+            || ($readBack['version_no'] ?? null) !== 1
+            || !hash_equals((string) ($readBack['content_hash'] ?? ''), hash('sha256', MemoryRepository::encodeCanonical($readBack['content'] ?? [])))
             || !hash_equals(hash('sha256', $assessmentCanonical), hash('sha256', MemoryRepository::encodeCanonical($readBack['content'] ?? [])))) {
             return $this->failure('PROVENANCE_ASSESSMENT_COMMITTED_READBACK_UNVERIFIED');
         }
@@ -197,7 +202,7 @@ final class ProvenanceRevalidationService
             'current_revision_id' => null,
             'lifecycle_status' => null,
             'actual_content_hash' => null,
-            'diagnostics' => $result['diagnostics'] ?? [],
+            'diagnostics' => $this->safeDiagnostics($result['diagnostics'] ?? []),
         ];
         $resolutionStatus = $result['status'] ?? 'ADAPTER_CONTRACT_VIOLATION';
         if ($resolutionStatus !== 'RESOLVED') {
@@ -218,7 +223,13 @@ final class ProvenanceRevalidationService
         $base['actual_content_hash'] = $result['content_hash'];
         $metadata = $result['metadata'] ?? [];
         $lifecycle = $metadata['lifecycle_status'] ?? $metadata['record_status'] ?? null;
-        if (is_string($lifecycle)) {
+        if ($lifecycle !== null) {
+            if (!is_string($lifecycle) || strlen($lifecycle) > 64 || !preg_match('/\\A[a-zA-Z0-9_:-]+\\z/', $lifecycle)) {
+                $base['status'] = 'OWNER_ADAPTER_CONTRACT_VIOLATION';
+                $base['diagnostics'][] = 'LIFECYCLE_METADATA_INVALID';
+                $base['exact_revision_available'] = false;
+                return $base;
+            }
             $lifecycle = strtolower(trim($lifecycle));
             $base['lifecycle_status'] = $lifecycle;
         }
@@ -282,7 +293,13 @@ final class ProvenanceRevalidationService
             || !is_array($manifest['optional_unused_request_ids'] ?? null) || !array_is_list($manifest['optional_unused_request_ids'])) return false;
 
         $receipt = $manifest['binding_receipt'];
-        if (($receipt['status'] ?? null) !== 'EVIDENCE_SNAPSHOT_ACCEPTED'
+        if (!$this->exactKeys($receipt, [
+                'policy_version','batch_ref','batch_snapshot_sha256','consistency_model','dossier_ref',
+                'bindings','required_request_count','bound_input_count','optional_unresolved_request_ids',
+                'optional_unused_request_ids','diagnostics','status','service_id','receipt_sha256',
+                'scientific_validation','canonical_promotion','persistence','execution_authorization'
+            ])
+            || ($receipt['status'] ?? null) !== 'EVIDENCE_SNAPSHOT_ACCEPTED'
             || ($receipt['service_id'] ?? null) !== 'AL-AR04-272-73'
             || ($receipt['receipt_sha256'] ?? null) !== $manifest['binding_receipt_sha256']
             || ($receipt['batch_snapshot_sha256'] ?? null) !== $manifest['batch_snapshot_sha256']) return false;
@@ -291,7 +308,7 @@ final class ProvenanceRevalidationService
         if (!hash_equals($manifest['binding_receipt_sha256'], hash('sha256', MemoryRepository::encodeCanonical($body)))) return false;
         if (MemoryRepository::encodeCanonical($receipt['bindings'] ?? null) !== MemoryRepository::encodeCanonical($manifest['inputs'])) return false;
 
-        $seen = [];
+        $seen = $seenRequests = $seenNodes = $seenInputs = [];
         foreach ($manifest['inputs'] as $binding) {
             if (!is_array($binding) || !$this->exactKeys($binding, [
                 'input_id','request_id','object_key','object_ref','node_id','epistemic_type','role','content_hash'
@@ -306,6 +323,22 @@ final class ProvenanceRevalidationService
             $seen[$binding['object_key']] = true;
         }
         return true;
+    }
+
+    /** @param mixed $diagnostics @return list<string> */
+    private function safeDiagnostics(mixed $diagnostics): array
+    {
+        if (!is_array($diagnostics) || !array_is_list($diagnostics)) return ['OWNER_DIAGNOSTICS_MALFORMED'];
+        $safe = [];
+        foreach (array_slice($diagnostics, 0, 16) as $diagnostic) {
+            if (!is_string($diagnostic) || strlen($diagnostic) > 256
+                || !preg_match('/\\A[A-Z0-9_:-]+\\z/', $diagnostic)) {
+                $safe[] = 'OWNER_DIAGNOSTIC_OMITTED';
+            } else {
+                $safe[] = $diagnostic;
+            }
+        }
+        return array_values(array_unique($safe));
     }
 
     private function aggregateStatus(array $sources): string
