@@ -4,7 +4,7 @@
 **Algorithm:** AL-AR04-272  
 **Status:** NOT_STARTED  
 **Harness:** `AGI_php/tests/al272_latent_candidate_comparison_preflight_compiler.php`  
-**Authored assertions:** 74 (39 direct checks + 35 rejection scenarios); NOT RUN  
+**Authored assertions:** 74 (39 direct checks + 38 rejection scenarios); NOT RUN  
 **PHP lint:** NOT RUN  
 **GitHub Actions/CI:** NOT INVOKED  
 **Execution:** no statistical model fit; no physical, simulated or external experiment.
@@ -74,7 +74,7 @@ EXP-148 may be completed only after the focused harness and PHP lint actually ru
 - no holdout leakage;
 - no scores, rankings, probabilities or scientific claims emitted by the preflight compiler.
 
-The 74 assertions are authored checks, not execution evidence. The 40 planned scenarios are NOT PASSED.
+The 77 assertions are authored checks, not execution evidence. The 40 planned scenarios are NOT PASSED.
 
 ## Scientific boundaries
 
