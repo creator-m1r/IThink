@@ -66,7 +66,7 @@ final class ArtifactEvidenceVerifier
             $eventId = $eventData['event_id'] ?? null;
             $eventSequence = is_int($eventData['sequence'] ?? null) && $eventData['sequence'] > 0
                 ? $eventData['sequence'] : $eventIndex + 1;
-            if (!$this->nonEmptyString($eventId)) {
+            if (!$this->validIdentifier($eventId)) {
                 $violations[] = $this->issue('EVENT_ID_MISSING', $eventSequence, null, 'Every artifact evidence event must carry its stable event_id.');
             }
             if (!$this->nonEmptyString($eventData['event_type'] ?? null)) {
@@ -316,7 +316,7 @@ final class ArtifactEvidenceVerifier
                     || !$this->validVersionedRef($derivation['software_ref'] ?? null)
                     || !$this->validVersionedRef($derivation['workflow_ref'] ?? null)
                     || !$this->validSha256($derivation['parameters_sha256'] ?? null)
-                    || !$this->nonEmptyString($derivation['created_by_event_id'] ?? null)
+                    || !$this->validIdentifier($derivation['created_by_event_id'] ?? null)
                     || $derivation['created_by_event_id'] !== $record['event_id']
                     || ($eventIds[$derivation['created_by_event_id']] ?? 0) !== 1) {
                     $incomplete++;
@@ -326,7 +326,7 @@ final class ArtifactEvidenceVerifier
                 }
                 $edges[$id] = $parents;
                 foreach ($parents as $parentId) {
-                    if (!$this->nonEmptyString($parentId) || !isset($artifacts[$parentId])) {
+                    if (!$this->validIdentifier($parentId) || !isset($artifacts[$parentId])) {
                         $incomplete++;
                         $incompleteNodes[$id] = true;
                         $violations[] = $this->issue('LINEAGE_PARENT_MISSING', $record['event_sequence'], $record['event_id'], 'Every declared parent artifact must be present in the supplied evidence history.', [$id, is_string($parentId) ? $parentId : 'INVALID_PARENT_ID']);
@@ -424,7 +424,8 @@ final class ArtifactEvidenceVerifier
         $ref = $this->toArray($value);
         return $ref !== null && $this->validIdentifier($ref['id'] ?? null)
             && (is_string($ref['version'] ?? null) || is_int($ref['version'] ?? null))
-            && trim((string) $ref['version']) !== '';
+            && trim((string) $ref['version']) !== ''
+            && (string) $ref['version'] === trim((string) $ref['version']);
     }
 
     private function validSha256(mixed $value): bool
