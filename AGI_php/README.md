@@ -1029,7 +1029,7 @@ EXP-198 contains 120 scenarios. AL-272-74 implementation has NOT_STARTED; tests,
 ## AL-AR04-272-74 — Cross-owner DID Persistence and Provenance Manifest
 
 Implementation:
-- Analysis/CrossOwnerDossierPersistenceService.php exposes persist(). It accepts the exact DID, an accepted AL-272-73 binding receipt, Memory Core record metadata, local input relation projections and a stable manifest identity.
+- Analysis/CrossOwnerDossierPersistenceService.php exposes persist(). It reruns the deterministic AL-272-69 structural validator and accepts the exact DID only when its report is valid and persistable; it then checks an accepted AL-272-73 binding receipt, Memory Core record metadata, local input relation projections and a stable manifest identity.
 - MemoryRepository::storeDossierWithProvenanceManifest() persists the DID and manifest through one transaction using the existing memory_records, memory_record_versions, memory_relations and memory_events tables. No migration or new table is added.
 - The provenance manifest is a Memory Core-owned record of type derived_insight_provenance_manifest. It stores owner-qualified ObjectRefs, exact revisions, content hashes, the batch snapshot digest and the AL-272-73 binding receipt; it does not store external source payloads.
 - memory_relations links the DID to its local manifest record. External owner stable IDs are never used as memory_relations.to_record_id.
