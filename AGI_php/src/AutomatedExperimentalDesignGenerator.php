@@ -56,8 +56,15 @@ final class AutomatedExperimentalDesignGenerator
                     continue;
                 }
                 if (!in_array($generator['sign'] ?? 1, [-1, 1], true)) $issues[] = $this->issue('GENERATOR_SIGN_INVALID', 'options.fractional_generators.' . (string)$target . '.sign');
+                $seenSources = [];
                 foreach ($generator['factors'] as $source) {
-                    if (!is_string($source) || !isset($ids[$source]) || $source === $target) $issues[] = $this->issue('GENERATOR_SOURCE_INVALID', 'options.fractional_generators.' . (string)$target . '.factors');
+                    if (!is_string($source) || !isset($ids[$source]) || $source === $target) {
+                        $issues[] = $this->issue('GENERATOR_SOURCE_INVALID', 'options.fractional_generators.' . (string)$target . '.factors');
+                    } elseif (isset($seenSources[$source])) {
+                        $issues[] = $this->issue('GENERATOR_SOURCE_DUPLICATE', 'options.fractional_generators.' . (string)$target . '.factors');
+                    } else {
+                        $seenSources[$source] = true;
+                    }
                 }
             }
         } elseif ($generators !== []) {
