@@ -94,6 +94,10 @@ final class AL231MatrixMemoryBridge
         if (!is_array($report)) {
             throw new RuntimeException('AL264_STORED_REPORT_INVALID');
         }
+        $this->validateReportEnvelope($report);
+        if (($report['matrix_version'] ?? null) !== $matrixVersion) {
+            throw new RuntimeException('AL264_STORED_REPORT_VERSION_MISMATCH');
+        }
         $expectedHash = hash('sha256', HypothesisMemoryRepository::encode($report));
         return $this->verifiedExisting($snapshot, $expectedHash, $matrixId, $matrixVersion);
     }
@@ -228,9 +232,56 @@ final class AL231MatrixMemoryBridge
             || !hash_equals($expectedHash, $snapshot['content_hash'])) {
             throw new RuntimeException('AL264_IMMUTABLE_SNAPSHOT_ID_COLLISION_OR_CONTENT_HASH_MISMATCH');
         }
+        $report = $snapshot['report'] ?? null;
+        if (!is_array($report)
+            || ($report['analysis_contract'] ?? null) !== 'AL-AR04-231'
+            || ($report['matrix_version'] ?? null) !== $matrixVersion) {
+            throw new RuntimeException('AL264_STORED_REPORT_IDENTITY_MISMATCH');
+        }
         $cells = $snapshot['cells'] ?? null;
         if (!is_array($cells) || !array_is_list($cells)) {
             throw new RuntimeException('AL264_MATRIX_CELL_READBACK_INVALID');
+        }
+        $expectedCells = [];
+        foreach (($report['matrix'] ?? []) as $row) {
+            if (!is_array($row) || !is_array($row['evidence'] ?? null) || !is_array($row['cells'] ?? null)) {
+                throw new RuntimeException('AL264_STORED_MATRIX_ROW_INVALID');
+            }
+            $evidenceId = $row['evidence']['id'] ?? null;
+            if (!is_string($evidenceId) || trim($evidenceId) === '') {
+                throw new RuntimeException('AL264_STORED_MATRIX_EVIDENCE_ID_INVALID');
+            }
+            foreach ($row['cells'] as $cell) {
+                if (!is_array($cell) || !is_string($cell['hypothesis_id'] ?? null)) {
+                    throw new RuntimeException('AL264_STORED_MATRIX_CELL_INVALID');
+                }
+                $key = $evidenceId . '|' . $cell['hypothesis_id'];
+                if (isset($expectedCells[$key])) {
+                    throw new RuntimeException('AL264_DUPLICATE_MATRIX_CELL_IN_REPORT');
+                }
+                $expectedCells[$key] = [
+                    'status' => $cell['status'] ?? null,
+                    'assignments' => $cell['assignments'] ?? [],
+                ];
+            }
+        }
+        $storedCells = [];
+        foreach ($cells as $cell) {
+            if (!is_array($cell) || !is_string($cell['evidence_id'] ?? null)
+                || !is_string($cell['hypothesis_id'] ?? null)) {
+                throw new RuntimeException('AL264_MATRIX_CELL_READBACK_INVALID');
+            }
+            $key = $cell['evidence_id'] . '|' . $cell['hypothesis_id'];
+            if (isset($storedCells[$key])) {
+                throw new RuntimeException('AL264_DUPLICATE_MATRIX_CELL_IN_STORAGE');
+            }
+            $storedCells[$key] = [
+                'status' => $cell['cell_status'] ?? null,
+                'assignments' => $cell['assignments'] ?? [],
+            ];
+        }
+        if ($expectedCells !== $storedCells) {
+            throw new RuntimeException('AL264_MATRIX_CELL_READBACK_CONTENT_MISMATCH');
         }
         return [
             'status' => 'ALREADY_PERSISTED_IDENTICALLY',
