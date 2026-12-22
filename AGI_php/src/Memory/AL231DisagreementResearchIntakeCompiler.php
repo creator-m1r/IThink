@@ -3,9 +3,7 @@ declare(strict_types=1);
 
 namespace IThink\AgiPhp\Memory;
 
-use IThink\AgiPhp\Integration\MirWeb\TemporalHypothesisReviewWorkflow;
 use InvalidArgumentException;
-use JsonException;
 
 /**
  * AL-265 — deterministic disagreement decomposition and AL-123 intake compiler.
@@ -62,7 +60,8 @@ final class AL231DisagreementResearchIntakeCompiler
             throw new InvalidArgumentException('AL265_PARENT_MATRIX_ENVELOPE_INVALID');
         }
 
-        $expectedCases = $this->expectedComparisonIds($matrixId, $matrixVersion, $report['hypotheses']);
+        $expectedCasePairs = $this->expectedComparisonPairs($matrixId, $matrixVersion, $report['hypotheses']);
+        $expectedCases = array_keys($expectedCasePairs);
         $providedCases = $this->validateComparisonIds($comparisonIds);
         $expectedSorted = $expectedCases;
         $providedSorted = $providedCases;
@@ -82,7 +81,7 @@ final class AL231DisagreementResearchIntakeCompiler
             $this->collectReviewIssues(
                 $issues,
                 $comparisonId,
-                $report['hypotheses'],
+                $expectedCasePairs[$comparisonId],
                 $history
             );
         }
@@ -188,10 +187,13 @@ final class AL231DisagreementResearchIntakeCompiler
         return $packet;
     }
 
-    /** @param list<array<string,mixed>> $hypotheses @return list<string> */
-    private function expectedComparisonIds(string $matrixId, string $matrixVersion, array $hypotheses): array
+    /**
+     * @param list<array<string,mixed>> $hypotheses
+     * @return array<string,array{left:string,right:string}>
+     */
+    private function expectedComparisonPairs(string $matrixId, string $matrixVersion, array $hypotheses): array
     {
-        $ids = [];
+        $pairs = [];
         for ($i = 0; $i < count($hypotheses); $i++) {
             for ($j = $i + 1; $j < count($hypotheses); $j++) {
                 $left = $hypotheses[$i]['id'] ?? null;
@@ -199,10 +201,11 @@ final class AL231DisagreementResearchIntakeCompiler
                 if (!is_string($left) || !is_string($right)) {
                     throw new InvalidArgumentException('AL265_HYPOTHESIS_ID_INVALID');
                 }
-                $ids[] = 'AL231-PAIR-' . hash('sha256', $matrixId . '|' . $matrixVersion . '|' . $left . '|' . $right);
+                $id = 'AL231-PAIR-' . hash('sha256', $matrixId . '|' . $matrixVersion . '|' . $left . '|' . $right);
+                $pairs[$id] = ['left' => $left, 'right' => $right];
             }
         }
-        return $ids;
+        return $pairs;
     }
 
     /** @param list<string> $comparisonIds @return list<string> */
@@ -223,50 +226,54 @@ final class AL231DisagreementResearchIntakeCompiler
 
     /**
      * @param array<string,array<string,mixed>> $issues
-     * @param list<array<string,mixed>> $hypotheses
+     * @param array{left:string,right:string} $pair
      * @param list<array<string,mixed>> $history
      */
     private function collectReviewIssues(
         array &$issues,
         string $comparisonId,
-        array $hypotheses,
+        array $pair,
         array $history
     ): void {
-        $pairHypotheses = [];
-        foreach ($hypotheses as $hypothesis) {
-            $pairHypotheses[$hypothesis['id']] = true;
-        }
-        $stances = [];
+        $leftStances = [];
+        $rightStances = [];
         foreach ($history as $event) {
             $decision = $event['decision'] ?? null;
             $subject = $event['subject_hypothesis_id'] ?? null;
-            if (!in_array($decision, ['SUPPORTS', 'CHALLENGES'], true)
-                || !is_string($subject) || !isset($pairHypotheses[$subject])) {
+            if (!in_array($decision, ['SUPPORTS', 'CHALLENGES'], true) || !is_string($subject)) {
                 continue;
             }
-            $stances[$decision === 'SUPPORTS' ? 'SUPPORTS:' . $subject : 'CHALLENGES:' . $subject][] = $event['evaluation_id'];
+            if ($subject === $pair['left']) {
+                $side = $decision === 'SUPPORTS' ? 'LEFT' : 'RIGHT';
+            } elseif ($subject === $pair['right']) {
+                $side = $decision === 'SUPPORTS' ? 'RIGHT' : 'LEFT';
+            } else {
+                throw new InvalidArgumentException('AL265_REVIEW_EVENT_SUBJECT_OUTSIDE_EXPECTED_PAIR');
+            }
+            if ($side === 'LEFT') {
+                $leftStances[] = $event['evaluation_id'];
+            } else {
+                $rightStances[] = $event['evaluation_id'];
+            }
         }
 
-        // A conflict is reported only when persisted reviewers recorded opposite
-        // positions about the same pair member. Events remain separate; no vote
-        // count, reviewer weighting or majority is computed.
-        foreach ($hypotheses as $hypothesis) {
-            $id = $hypothesis['id'];
-            $supports = $stances['SUPPORTS:' . $id] ?? [];
-            $challenges = $stances['CHALLENGES:' . $id] ?? [];
-            if ($supports !== [] && $challenges !== []) {
-                $this->addIssue($issues, 'PAIRWISE_REVIEW_POSITION_CONFLICT', [
-                    'comparison_id' => $comparisonId,
-                    'hypothesis_id' => $id,
-                    'supporting_evaluation_ids' => $supports,
-                    'challenging_evaluation_ids' => $challenges,
-                    'source' => 'APPEND_ONLY_HUMAN_REVIEW_HISTORY',
-                ]);
-            }
+        // Opposing pairwise positions are reported as a request for contextual
+        // review, never as a vote, majority, consensus, or scientific verdict.
+        if ($leftStances !== [] && $rightStances !== []) {
+            $this->addIssue($issues, 'PAIRWISE_REVIEW_POSITION_DIVERGENCE', [
+                'comparison_id' => $comparisonId,
+                'left_hypothesis_id' => $pair['left'],
+                'right_hypothesis_id' => $pair['right'],
+                'left_position_evaluation_ids' => $leftStances,
+                'right_position_evaluation_ids' => $rightStances,
+                'source' => 'APPEND_ONLY_HUMAN_REVIEW_HISTORY',
+            ]);
         }
         if ($history === []) {
             $this->addIssue($issues, 'PAIRWISE_REVIEW_NOT_YET_RECORDED', [
                 'comparison_id' => $comparisonId,
+                'left_hypothesis_id' => $pair['left'],
+                'right_hypothesis_id' => $pair['right'],
                 'source' => 'APPEND_ONLY_HUMAN_REVIEW_HISTORY',
             ]);
         }
@@ -374,7 +381,7 @@ final class AL231DisagreementResearchIntakeCompiler
         $map = [
             'RELATION_CODING_DISAGREEMENT' => 'Which operational coding rule and evidence feature explain the different reviewer relation assignments?',
             'DIAGNOSTICITY_CODING_DISAGREEMENT' => 'Which predeclared diagnosticity criterion explains the different assessments of how strongly this evidence distinguishes the hypothesis?',
-            'PAIRWISE_REVIEW_POSITION_CONFLICT' => 'Which explicit prediction, assumption, scope condition, or falsifier leads reviewers to opposite positions on this hypothesis?',
+            'PAIRWISE_REVIEW_POSITION_DIVERGENCE' => 'Which explicit prediction, assumption, scope condition, evidence subset, or falsifier explains the divergent positions recorded for this pair?',
             'MISSING_MATRIX_CODING' => 'What prevents a reviewer from coding this evidence against this hypothesis, and is the observation available and measurable?',
             'UNKNOWN_MATRIX_CODING' => 'Which missing information or measurement limitation prevents a determinate relation assignment?',
             'EVIDENCE_VERIFICATION_INCOMPLETE' => 'What provenance, integrity, calibration, or independent verification is still required for this evidence?',
