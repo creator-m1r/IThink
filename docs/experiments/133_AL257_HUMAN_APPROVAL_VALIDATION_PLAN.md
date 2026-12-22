@@ -102,9 +102,9 @@
 | EXP133-077 | Ledger and authorization boundary | Valid approval appends REVIEW_DECISION_RECORDED | NOT_STARTED |
 | EXP133-078 | Ledger and authorization boundary | Approval record preserves signer certificate and signatures | NOT_STARTED |
 | EXP133-079 | Ledger and authorization boundary | Approval record digest is deterministic | NOT_STARTED |
-| EXP133-080 | Ledger and authorization boundary | APPROVE yields human status APPROVED only | NOT_STARTED |
-| EXP133-081 | Ledger and authorization boundary | REJECT yields human status REJECTED only | NOT_STARTED |
-| EXP133-082 | Ledger and authorization boundary | REQUEST_MORE_EVIDENCE yields MORE_EVIDENCE_REQUIRED | NOT_STARTED |
+| EXP133-080 | Ledger and authorization boundary | APPROVE yields human status APPROVED_REVOCATION_UNCHECKED only | NOT_STARTED |
+| EXP133-081 | Ledger and authorization boundary | REJECT yields human status REJECTED_REVOCATION_UNCHECKED only | NOT_STARTED |
+| EXP133-082 | Ledger and authorization boundary | REQUEST_MORE_EVIDENCE yields MORE_EVIDENCE_REQUIRED_REVOCATION_UNCHECKED | NOT_STARTED |
 | EXP133-083 | Ledger and authorization boundary | Every decision keeps execution_authorized false | NOT_STARTED |
 | EXP133-084 | Ledger and authorization boundary | No process is launched while recording a decision | NOT_STARTED |
 | EXP133-085 | Ledger and authorization boundary | AL-182 event chain verifies after decision append | NOT_STARTED |
