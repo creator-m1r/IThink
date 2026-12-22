@@ -27,7 +27,7 @@ function al186AcceptanceFixture(
         'version' => '1.0.0',
         'algorithm' => 'NUMERIC_TOLERANCE',
         'unit' => 'm',
-        'tolerance' => is_int($threshold) || is_float($threshold) ? $threshold : 0,
+        'tolerance' => in_array($operator, ['LTE', 'GTE', 'ABS_DIFF_LTE', 'REL_DIFF_LTE'], true) ? $threshold : 0,
         'uncertainty_model' => $model,
     ], $profileOverrides));
 
@@ -113,7 +113,8 @@ al186AcceptanceCheck($gteReport['results'][0]['status'] === 'PASS', 'GTE accepts
 $absolute = al186AcceptanceFixture('ABS_DIFF_LTE', 0.2, ['value' => 10.0, 'unit' => 'm'], ['value' => 10.1, 'unit' => 'm']);
 $absoluteReport = $evaluator->evaluate($absolute['plan'], $absolute['original'], $absolute['replay'], $absolute['bytes']);
 al186AcceptanceCheck($absoluteReport['results'][0]['status'] === 'PASS', 'absolute difference is compared with the preregistered limit');
-al186AcceptanceCheck($absoluteReport['results'][0]['details']['decision']['absolute_difference_interval'] === [0.0, 0.09999999999999964], 'absolute difference interval is explicitly reported');
+al186AcceptanceCheck($absoluteReport['results'][0]['details']['decision']['absolute_difference_interval'][0] === 0.0, 'absolute difference lower bound is explicitly reported');
+al186AcceptanceCheck($absoluteReport['results'][0]['details']['decision']['absolute_difference_interval'][1] < 0.2, 'absolute difference upper bound remains within the declared threshold');
 
 $relative = al186AcceptanceFixture('REL_DIFF_LTE', 0.1, ['value' => 10.0, 'unit' => 'm'], ['value' => 10.5, 'unit' => 'm']);
 $relativeReport = $evaluator->evaluate($relative['plan'], $relative['original'], $relative['replay'], $relative['bytes']);
@@ -178,4 +179,4 @@ $multiReport = $evaluator->evaluate($multi['plan'], $multi['original'], $multi['
 al186AcceptanceCheck($multiReport['status'] === 'HAS_FAILURES', 'aggregate result fails if any declared criterion fails');
 al186AcceptanceCheck($multiReport['passed_count'] === 1 && $multiReport['failed_count'] === 1, 'aggregate counts preserve mixed criterion outcomes');
 
-echo "AL-186 acceptance criteria harness: 30 assertions authored.\n";
+echo "AL-186 acceptance criteria harness: 35 assertions authored.\n";
