@@ -12,6 +12,7 @@ CREATE TABLE ithink_knowledge_snapshots (
     snapshot_json JSON NOT NULL,
     model_json JSON NOT NULL,
     dependency_index_json JSON NOT NULL,
+    snapshot_fingerprint CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
     model_fingerprint CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
     index_fingerprint CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
