@@ -377,6 +377,9 @@ final class AL123LatentCandidateComparisonPreflightCompiler
                 if (isset($pathTargets[$path['target_variable_id']])) {
                     throw new InvalidArgumentException('AL272_DUPLICATE_CANDIDATE_INFLUENCE_TARGET');
                 }
+                if (isset($pathTargets[$path['target_variable_id']])) {
+                    throw new InvalidArgumentException('AL272_DUPLICATE_CANDIDATE_INFLUENCE_TARGET');
+                }
                 $pathTargets[$path['target_variable_id']] = true;
             }
             foreach ($targetIds as $targetId) {
