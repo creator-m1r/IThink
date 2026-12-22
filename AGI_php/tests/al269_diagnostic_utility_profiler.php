@@ -109,6 +109,8 @@ al269Check($profile['indeterminate_pair_weight'] === 0.0, 'indeterminate pair we
 al269Check($profile['not_assessed_pair_weight'] === 0.0, 'not-assessed pair weight');
 al269Check($profile['weighted_pair_coverage_ratio'] === 1.0, 'coverage ratio');
 al269Check($profile['separable_pairs'][0]['pair_id'] === $pairId, 'pair ID pins exact hypothesis versions');
+al269Check($profile['separable_pairs'][0]['left_hypothesis_version'] === '3', 'left hypothesis version preserved');
+al269Check($profile['separable_pairs'][0]['right_hypothesis_version'] === '7', 'right hypothesis version preserved');
 al269Check($profile['separable_pairs'][0]['decision_relevance_weight'] === 4.0, 'declared pair weight preserved');
 al269Check($profile['candidate_operational_constraints']['resource_requirements']['compute_hours'] === 4, 'resource requirements preserved');
 al269Check($profile['candidate_operational_constraints']['availability'] === 'AVAILABLE', 'availability preserved');
@@ -182,5 +184,9 @@ $badLink = $assessment;
 $badLink['parent_prediction_map']['map_sha256'] = str_repeat('f', 64);
 $badLink = al269Seal($badLink, 'assessment_sha256');
 al269Rejects(static fn () => $profiler->profile($space, $badLink, $map, $contract), 'assessment map provenance mismatch rejected', 'AL269_PARENT_PROVENANCE_OR_STRUCTURE_INVALID');
+$extraCandidateAssessment = $assessment;
+$extraCandidateAssessment['candidate_assessments'][] = ['candidate_id' => 'C-EXTRA', 'pair_results' => []];
+$extraCandidateAssessment = al269Seal($extraCandidateAssessment, 'assessment_sha256');
+al269Rejects(static fn () => $profiler->profile($space, $extraCandidateAssessment, $map, $contract), 'extra assessment candidate rejected', 'AL269_CANDIDATE_ASSESSMENT_SET_MISMATCH');
 
-echo "AL-269 diagnostic utility profiler harness: 40 assertions authored; NOT RUN.\n";
+echo "AL-269 diagnostic utility profiler harness: 43 assertions authored; NOT RUN.\n";
