@@ -20,6 +20,7 @@ final class IndependentReplayExecutionVerifier
 
     public function __construct(
         private readonly ReplayExternalCheckpointVerifier $checkpointVerifier,
+        private readonly ReplayApprovalEvidenceVerifier $approvalVerifier,
         private readonly ReplayTargetEvidenceVerifier $targetVerifier,
         private readonly ReplayIsolationEvidenceVerifier $isolationVerifier,
         private readonly ReplayArtifactEvidenceVerifier $artifactVerifier
@@ -104,6 +105,29 @@ final class IndependentReplayExecutionVerifier
         }
         $decision = $approval['decision'];
         $approvalEventPayload = $this->toArray($approval['event']['payload'] ?? null) ?? [];
+        $approvalRecord = $this->toArray($approvalEventPayload['approval_record'] ?? null);
+        if ($approvalRecord === null) {
+            return $this->rejected('AL259_APPROVAL_RECORD_MISSING');
+        }
+        try {
+            $approvalTrust = $this->approvalVerifier->verifyApprovalEvidence(
+                $approvalRecord, $decision, $approval['event']
+            );
+        } catch (Throwable $error) {
+            return $this->rejected('AL259_APPROVAL_VERIFIER_UNAVAILABLE', [
+                'exception_type' => $error::class,
+            ]);
+        }
+        if (($approvalTrust['status'] ?? null) !== 'VERIFIED'
+            || ($approvalTrust['certificate_chain_verified'] ?? null) !== true
+            || ($approvalTrust['decision_signature_verified'] ?? null) !== true
+            || ($approvalTrust['signer_authorized'] ?? null) !== true
+            || ($approvalTrust['revocation_checked'] ?? null) !== true
+            || ($approvalTrust['revocation_status'] ?? null) !== 'NOT_REVOKED') {
+            return $this->rejected('AL259_APPROVAL_CRYPTOGRAPHIC_TRUST_NOT_VERIFIED', [
+                'approval_trust' => $approvalTrust,
+            ]);
+        }
         if (($decision['experiment_id'] ?? null) !== $input['experiment_id']
             || ($decision['workflow_id'] ?? null) !== $input['expected_workflow_id']
             || ($decision['workflow_sha256'] ?? null) !== $input['expected_workflow_sha256']
@@ -327,6 +351,12 @@ final class IndependentReplayExecutionVerifier
             'execution_performed' => false,
         ];
     }
+}
+
+/** Independently re-verifies AL-257 certificate chain, signature, role and current revocation. */
+interface ReplayApprovalEvidenceVerifier
+{
+    public function verifyApprovalEvidence(array $approvalRecord, array $decision, array $approvalEvent): array;
 }
 
 /** Verifies independently published AL-182 head checkpoints (e.g. signed/WORM). */
