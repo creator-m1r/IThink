@@ -232,21 +232,21 @@ final class Al180AnalogyEvaluator
             }
             $id = $relation['relation_id'];
             if (!is_string($id) || trim($id) === '') {
-                throw new \\InvalidArgumentException('INVALID_RELATION_ARGUMENTS: relation_id must be non-empty text');
+                throw new \InvalidArgumentException('INVALID_RELATION_ARGUMENTS: relation_id must be non-empty text');
             }
             if (isset($seen[$id])) {
-                throw new \\InvalidArgumentException('DUPLICATE_RELATION_ID: ' . $id);
+                throw new \InvalidArgumentException('DUPLICATE_RELATION_ID: ' . $id);
             }
             $seen[$id] = true;
             if (!is_string($relation['from_concept_id']) || !is_string($relation['to_concept_id'])
                 || !is_string($relation['relation_type'])) {
-                throw new \\InvalidArgumentException('INVALID_RELATION_ARGUMENTS: endpoints and relation_type must be text');
+                throw new \InvalidArgumentException('INVALID_RELATION_ARGUMENTS: endpoints and relation_type must be text');
             }
             if (!isset($nodes[$relation['from_concept_id']], $nodes[$relation['to_concept_id']])) {
-                throw new \\InvalidArgumentException('UNKNOWN_RELATION_ENDPOINT: ' . $id);
+                throw new \InvalidArgumentException('UNKNOWN_RELATION_ENDPOINT: ' . $id);
             }
             if (!is_array($relation['source_refs']) || $relation['source_refs'] === []) {
-                throw new \\InvalidArgumentException('MISSING_RELATION_PROVENANCE: ' . $id);
+                throw new \InvalidArgumentException('MISSING_RELATION_PROVENANCE: ' . $id);
             }
             $index[] = $relation;
         }
