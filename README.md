@@ -568,3 +568,9 @@ AL-186: спецификация L1 и начальный PHP-срез (Environm
 
 - [AL-AR04-272-52 — Embodied Cognition, Sensorimotor Integration, Perception–Action Loops and Grounded World Interaction](docs/architecture/00AR-04_AL-AR04-272-52_EMBODIED_COGNITION_SENSORIMOTOR_INTEGRATION_PERCEPTION_ACTION_LOOPS_AND_GROUNDED_WORLD_INTERACTION.md) — мультимодальное восприятие, синхронизация датчиков, оценка состояния, модели последствий действий, авторизация, исполнение, проверка результата и управляемое обучение на обратной связи.
 - [EXP-176 — проверка сенсомоторной интеграции и взаимодействия](docs/experiments/176_AL272_52_SENSORIMOTOR_INTEGRATION_AND_GROUNDED_INTERACTION_VALIDATION_PLAN.md) — 325 сценариев, NOT_STARTED.
+
+
+## Постоянство объектов, отслеживание и непрерывность идентичности
+
+- [AL-AR04-272-53 — Object Permanence, Object Tracking, Identity Continuity and Occlusion Reasoning](docs/architecture/00AR-04_AL-AR04-272-53_OBJECT_PERMANENCE_TRACKING_IDENTITY_CONTINUITY_AND_OCCLUSION_REASONING.md) — гипотезы идентичности экземпляров, временные траектории, окклюзия, вложенные контейнеры, скрытые состояния, повторная идентификация, мультикамерное наблюдение и события преобразования объектов.
+- [EXP-177 — проверка постоянства объектов и рассуждения об окклюзии](docs/experiments/177_AL272_53_OBJECT_PERMANENCE_AND_OCCLUSION_REASONING_VALIDATION_PLAN.md) — 350 сценариев, NOT_STARTED.
