@@ -42,8 +42,8 @@ final class MultiOutputMeasurementCovarianceEngine
         if ($issues !== []) return $this->report('INVALID', $model, $issues, $warnings, null);
         $n = count($inputs);
         $m = count($outputs);
-        $jacobian = $model['jacobian'];
-        $inputCovariance = $model['input_covariance'];
+        $jacobian = $model['jacobian'] ?? null;
+        $inputCovariance = $model['input_covariance'] ?? null;
         if (!is_array($jacobian) || !array_is_list($jacobian) || count($jacobian) !== $m) {
             $issues[] = $this->issue('JACOBIAN_ROW_COUNT_MISMATCH', 'jacobian');
         }
@@ -149,7 +149,7 @@ final class MultiOutputMeasurementCovarianceEngine
             $normalizedOutputs[] = $normalized;
         }
         $sourceJ = [];
-        if (count($jacobian) === $m) {
+        if (is_array($jacobian) && count($jacobian) === $m) {
             foreach ($jacobian as $i => $row) {
                 if (!is_array($row) || !array_is_list($row) || count($row) !== $n) {
                     $issues[] = $this->issue('JACOBIAN_COLUMN_COUNT_MISMATCH', 'jacobian.' . $i);
@@ -163,7 +163,7 @@ final class MultiOutputMeasurementCovarianceEngine
             }
         }
         $sourceU = [];
-        if (count($inputCovariance) === $n) {
+        if (is_array($inputCovariance) && count($inputCovariance) === $n) {
             foreach ($inputCovariance as $i => $row) {
                 if (!is_array($row) || !array_is_list($row) || count($row) !== $n) {
                     $issues[] = $this->issue('INPUT_COVARIANCE_ROW_INVALID', 'input_covariance.' . $i);
