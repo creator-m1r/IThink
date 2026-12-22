@@ -117,6 +117,9 @@ php tests/al182_experiment_event_ledger.php
 
 # Focused AL-183 experimental lifecycle state projector checks
 php tests/al183_experimental_state_projector.php
+
+# Focused AL-184 artifact byte-integrity and provenance checks
+php tests/al184_artifact_evidence_verifier.php
 ```
 
 ## File Layout (AGI_php)
@@ -162,6 +165,8 @@ AGI_php/
 │   ├── Al181ExperimentProtocolAuditor.php # AL-181 preregistered experiment protocol readiness audit; no execution
 │   ├── ExperimentEventLedger.php # AL-182 SQLite append-only, hash-chained experimental event history
 │   ├── ExperimentalStateProjector.php # AL-183 deterministic replay and lifecycle transition validator
+│   ├── ArtifactStoreResolver.php # confined local artifact-store:// locator resolver
+│   ├── ArtifactEvidenceVerifier.php # AL-184 streaming SHA-256/length and lineage audit
 │   ├── AgencyAttribution.php    # AL-113 agency attribution (match/contribution verdicts, role vector)
 │   ├── Intentions.php           # AL-114 intentions (trigger → registered → active → monitoring)
 │   ├── ScenarioBranches.php     # AL-115 scenario branches (portfolio, evaluation, pruning)
@@ -371,6 +376,30 @@ $projection = (new ExperimentalStateProjector())->project($history['events'], $i
 ```
 
 A state-valid report means only that the supplied sequence satisfies the implemented AL-183 transition rules. It does not prove that the external authorization is authentic or that a physical experiment occurred.
+
+## Experimental artifact evidence verification (AL-184)
+
+AL-184 checks the actual bytes behind artifact refs recorded in AL-182. Configure an explicit local artifact root; a locator such as `artifact-store://experiment/raw/run-01.bin` resolves only below that root. HTTP(S), `file://`, arbitrary absolute paths and path traversal are not followed.
+
+`ArtifactEvidenceVerifier` streams each file through SHA-256, compares the measured byte count and digest with the append-only artifact reference, and checks declared provenance. Raw acquisition records should include versioned equipment, calibration and acquisition software references, capture method and operator. Derived artifacts with role prefix `DERIVED_` require source artifact IDs, versioned software/workflow references, a parameter digest and the event ID that registered the output. The verifier reuses the existing typed `LineageGraph` (AL-195-A41) for ancestry and cycle checks.
+
+```php
+use IThink\\AgiPhp\\ArtifactStoreResolver;
+use IThink\\AgiPhp\\ArtifactEvidenceVerifier;
+
+$integrity = $ledger->verifyIntegrity('EXP-001');
+if ($integrity['status'] !== 'AL182_INTEGRITY_VERIFIED_LOCAL') {
+    throw new RuntimeException('Experiment event history integrity check failed.');
+}
+$history = $ledger->loadEvents('EXP-001');
+$report = (new ArtifactEvidenceVerifier(
+    new ArtifactStoreResolver('/srv/ithink/artifact-store')
+))->verify($history['events']);
+```
+
+Statuses are `AL184_BYTE_INTEGRITY_VERIFIED`, `AL184_INCOMPLETE` and `AL184_FAILED`. Missing files or incomplete provenance never become PASS; hash/length mismatches and unsafe locators fail. Byte integrity does not authenticate the recorder, prove that a sensor made the measurement, validate calibration, establish scientific validity or prove independent reproducibility. The verifier does not fetch remote URLs, execute workflows, mutate events or build a BagIt/RO-Crate archive.
+
+See [AL-184](../docs/human-thought-algorithms/184_ARTIFACT_BYTE_INTEGRITY_AND_PROVENANCE_VERIFICATION.md), [Research 12](../docs/sources/12_ARTIFACT_FIXITY_RESEARCH_OBJECT_PACKAGING_AND_PROVENANCE.md) and [EXP-116](../docs/experiments/116_AL184_ARTIFACT_EVIDENCE_VALIDATION_PLAN.md). The focused test harness has been added but has not been executed locally.
 
 ## Repository document memory
 
