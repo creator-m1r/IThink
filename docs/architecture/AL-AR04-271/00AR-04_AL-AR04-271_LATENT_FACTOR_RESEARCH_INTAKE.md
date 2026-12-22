@@ -386,7 +386,7 @@ AL-271 does not claim that any downstream procedure has executed, passed validat
 ## 12. Validation status
 
 - Focused harness: `AGI_php/tests/al271_latent_factor_research_intake_compiler.php`.
-- 51 assertions authored (31 direct checks + 20 rejection scenarios); NOT RUN.
+- 54 assertions authored (34 direct checks + 20 rejection scenarios); NOT RUN.
 - PHP lint: NOT RUN.
 - EXP-147: NOT_STARTED.
 - GitHub Actions/CI: NOT INVOKED.
