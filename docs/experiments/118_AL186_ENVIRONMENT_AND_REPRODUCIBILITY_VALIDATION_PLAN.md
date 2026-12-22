@@ -1,6 +1,6 @@
 # EXP-118 — план валидации AL-186: вычислительная среда и независимое воспроизведение
 
-**Версия:** 1.7.0  
+**Версия:** 1.8.0  
 **Статус:** NOT_STARTED. Сценарии описаны; запуск не заявляется.  
 **Связанный алгоритм:** AL-186.  
 **Источник:** Research 14.  
@@ -189,6 +189,8 @@
 189. Report builder принудительно оставляет false для physical-host authentication, exporter authentication, execution authenticity, scientific validity и universal reproducibility.
 190. Environment requirement failure отображается отдельным ENVIRONMENT_REQUIREMENTS_NOT_MET verdict.
 191. ReplayPlanValidator отклоняет acceptance comparator profile, если его algorithm, unit, uncertainty_model или operator-specific tolerance не согласованы с sealed criterion.
+192. Original и replay measurement bindings не могут ссылаться на один artifact instance; каждая сторона должна иметь собственный output artifact ID в своём ExecutionRecord.
+
 
 
 
@@ -270,4 +272,4 @@ EXP-118 не закрывается только unit harness. Требуетс�
 
 ## 5. Текущее состояние
 
-Все 191 сценарий — NOT_STARTED. Начальные PHP-компоненты и девять focused harness (298 assertions) опубликованы, но не запускались. Результаты локального запуска, независимые исполнения и внешние attestations не заявляются. AL-186 остаётся L1 до фактической реализации и проверки.
+Все 192 сценария — NOT_STARTED. Начальные PHP-компоненты и девять focused harness (300 assertions) опубликованы, но не запускались. Результаты локального запуска, независимые исполнения и внешние attestations не заявляются. AL-186 остаётся L1 до фактической реализации и проверки.
