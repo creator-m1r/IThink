@@ -21,6 +21,7 @@ require_once __DIR__ . '/al180_analogy_evaluator.php';
 require_once __DIR__ . '/al181_experiment_protocol_auditor.php';
 require_once __DIR__ . '/al182_experiment_event_ledger.php';
 require_once __DIR__ . '/al183_experimental_state_projector.php';
+require_once __DIR__ . '/al184_artifact_evidence_verifier.php';
 require_once __DIR__ . '/../src/Lemma.php';
 require_once __DIR__ . '/../src/GoalStack.php';
 require_once __DIR__ . '/../src/Workspace.php';
