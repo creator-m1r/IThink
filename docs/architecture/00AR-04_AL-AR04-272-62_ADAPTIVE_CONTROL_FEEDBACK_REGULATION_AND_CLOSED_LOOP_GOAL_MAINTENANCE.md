@@ -1017,3 +1017,21 @@ All modules remain NOT_IMPLEMENTED until source code, fixtures and tests exist.
 - NASA. *Systems Engineering Handbook, 2.0 Fundamentals of Systems Engineering*. https://www.nasa.gov/reference/2-0-fundamentals-of-systems-engineering/
 
 Research informs the architecture; it is not evidence that IThink has implemented, verified or validated a physical controller.
+
+
+### AL272-62-40 — Portable closed-loop experiment package and controlled import
+Package an isolated feedback experiment with its objective, process model, observation traces, calibration references, estimator/controller versions, disturbances, constraints, uncertainty sets, solver settings, predicted and observed trajectories, review state and provenance. On import, verify integrity and compatibility, quarantine the package and never inherit approval or physical-control authority.
+
+**Inputs:** immutable experiment/cycle records; objective and model bindings; observation and calibration references; controller/estimator versions; safety policy; package schema. **Outputs:** content-addressed experiment package, dependency manifest, compatibility report and quarantined import record. **Failure behavior:** reject incomplete or incompatible packages and preserve diagnostics; no automatic substitution or execution.
+
+**Invariants**
+- **I391.** Export preserves exact objective, model, observation and controller versions.
+- **I392.** Every referenced artifact is included or declared as an external dependency.
+- **I393.** Dependency hashes and schema versions are verified before import.
+- **I394.** Missing calibration or provenance is reported as an explicit package defect.
+- **I395.** Imported observations remain observations and are never relabeled as estimates.
+- **I396.** Imported predictions remain predictions and are never relabeled as measurements.
+- **I397.** Controller state and estimator state are preserved with declared serialization semantics.
+- **I398.** Import creates a quarantined research artifact, not an operational controller.
+- **I399.** Package compatibility includes units, timestamps, model class and safety envelope.
+- **I400.** Portable experiment data never transfers approval or actuator authority.
