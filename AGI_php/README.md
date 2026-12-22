@@ -976,3 +976,16 @@ The first slice supports only owner_id=memory_core. External-owner or mixed-owne
 The service preserves scientific_validation=NOT_PERFORMED, canonical_promotion=NOT_PROMOTED and execution_authorization=NOT_AUTHORIZED. Current Memory Core persistence accepts only lifecycle_status=CANDIDATE; other validator-safe lifecycle states are rejected rather than silently rewritten.
 
 Focused harness: tests/al272_70_derived_insight_dossier_assembly.php (53 authored assertions; NOT RUN). EXP-194: 77 scenarios, NOT_STARTED. PHP lint and local tests are NOT RUN; GitHub Actions/CI were not invoked.
+
+
+## AL-AR04-272-71 — Owner Adapter Contracts
+
+Added a read-only owner resolution boundary:
+- src/Ownership/OwnerObjectAdapterInterface.php
+- src/Ownership/OwnerAdapterRegistry.php
+- src/Ownership/MemoryCoreOwnerObjectAdapter.php
+- tests/al272_71_owner_adapter_contracts.php
+
+The first adapter resolves exact Memory Core record revisions through MemoryRepository::getRecord(record_id, revision), recomputes canonical SHA-256 and rejects type/revision/hash mismatches. Registry routing is explicit, owner IDs are unique, unknown owners fail closed, and malformed adapter responses are rejected. No schema migration, cache, shadow record or second knowledge store is introduced.
+
+Focused harness: 32 authored assertions; NOT_RUN. EXP-195: 90 scenarios; NOT_STARTED. PHP lint and tests are NOT_RUN; GitHub Actions/CI are NOT_INVOKED.
