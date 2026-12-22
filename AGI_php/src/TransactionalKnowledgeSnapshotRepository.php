@@ -100,7 +100,7 @@ final class TransactionalKnowledgeSnapshotRepository
             }
 
             $this->insertStartedOperation(
-                $operationId, $modelId, $revision, $operationFingerprint, $dependencyIndex
+                $operationId, $modelId, $revision, $parentRevision, $operationFingerprint, $dependencyIndex
             );
             $operationStartedByThisCall = true;
 
@@ -278,7 +278,8 @@ final class TransactionalKnowledgeSnapshotRepository
     }
 
     private function insertStartedOperation(
-        string $operationId, string $modelId, int $revision, string $fingerprint, array $index
+        string $operationId, string $modelId, int $revision, ?int $parentRevision,
+        string $fingerprint, array $index
     ): void {
         $stmt = $this->pdo->prepare(
             'INSERT INTO '.self::OPERATIONS
@@ -286,7 +287,7 @@ final class TransactionalKnowledgeSnapshotRepository
             .' VALUES (:id,:model,:revision,:fingerprint,:model_fp,:index_fp,:status)'
         );
         $stmt->execute([
-            'id'=>$operationId,'model'=>$modelId,'revision'=>$revision,'fingerprint'=>$fingerprint,
+            'id'=>$operationId,'model'=>$modelId,'revision'=>$revision,'parent'=>$parentRevision,'fingerprint'=>$fingerprint,
             'model_fp'=>$index['model_fingerprint'],'index_fp'=>$index['index_fingerprint'],'status'=>'STARTED'
         ]);
     }
