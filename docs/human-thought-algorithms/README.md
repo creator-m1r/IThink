@@ -8,7 +8,7 @@
 
 [15 Cycle](15_UNIFIED_COGNITIVE_CYCLE.md) · [00BB Runtime](../architecture/00BB_AGI_RUNTIME_MODULE_MAP.md) · [00BA Theory](../architecture/00BA_FUNCTIONAL_UNIFIED_BRAIN_ALGORITHMS.md) · [00T-14 Temporal Credit](../architecture/00T-14_TEMPORAL_CREDIT_ASSIGNMENT_AND_DELAYED_OUTCOMES.md)
 
-## Рецепты единого мозга (07–181)
+## Рецепты единого мозга (07–182)
 
 | # | Файл | Зерно |
 |---|------|-------|
