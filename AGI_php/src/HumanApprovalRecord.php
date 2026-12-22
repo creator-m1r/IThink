@@ -185,9 +185,9 @@ final class HumanApprovalRecord
 
         $decision = (string) $decisionClaims['decision'];
         $approvalStatus = match ($decision) {
-            'APPROVE' => 'APPROVED',
-            'REJECT' => 'REJECTED',
-            'REQUEST_MORE_EVIDENCE' => 'MORE_EVIDENCE_REQUIRED',
+            'APPROVE' => 'APPROVED_REVOCATION_UNCHECKED',
+            'REJECT' => 'REJECTED_REVOCATION_UNCHECKED',
+            'REQUEST_MORE_EVIDENCE' => 'MORE_EVIDENCE_REQUIRED_REVOCATION_UNCHECKED',
             default => 'INVALID',
         };
         $record = [
@@ -205,6 +205,9 @@ final class HumanApprovalRecord
                 'scope_binding_verified' => true,
                 'time_window_verified' => true,
                 'ledger_integrity_verified_before_append' => true,
+                'certificate_revocation_checked' => false,
+                'trusted_time_source_authenticated' => false,
+                'admission_report_provenance_authenticated' => false,
             ],
             'approval_status' => $approvalStatus,
             'execution_authorized' => false,
@@ -257,6 +260,9 @@ final class HumanApprovalRecord
             'execution_performed' => false,
             'replay_attempted' => false,
             'nonce_consumed_in_event_history' => true,
+            'certificate_revocation_status' => 'UNKNOWN_NOT_CHECKED',
+            'trusted_time_source_status' => 'DEPLOYMENT_TRUST_REQUIRED',
+            'admission_report_provenance_status' => 'DIGEST_VERIFIED_ORIGIN_NOT_AUTHENTICATED',
             'claims' => [
                 'signer_certificate_chain_verified' => true,
                 'human_decision_signature_verified' => true,
@@ -264,6 +270,9 @@ final class HumanApprovalRecord
                 'decision_scope_bound_to_exact_admission_report' => true,
                 'decision_scope_bound_to_exact_target_manifest' => true,
                 'human_approval_recorded' => true,
+                'certificate_revocation_verified' => false,
+                'trusted_time_source_authenticated' => false,
+                'admission_report_provenance_authenticated' => false,
                 'executor_authorized' => false,
                 'workflow_executed' => false,
                 'reproduction_established' => false,
