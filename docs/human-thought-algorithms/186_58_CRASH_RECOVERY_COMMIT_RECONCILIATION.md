@@ -45,7 +45,7 @@ Each reconciliation locks the operation row and model-head row using `SELECT ...
 
 AL-186.57's operation row must persist `expected_parent_revision` before the snapshot transaction. This stage extends the AL-186.57 PHP insert and supplies migration 058 to add that column and expand the status enum. Existing pre-migration operation rows cannot be reliably classified when their expected parent is unknown; they must remain operator-review cases rather than having the parent guessed.
 
-The recovery component expects the AL-186.57 schema and migration 058 to be applied before use. It receives PDO and the same `PersistentKnowledgeDependencyIndex` verifier. It does not execute migrations.
+The recovery component expects the AL-186.57 schema and migration 058 to be applied before use. The migration adds an explicit `expected_parent_known` marker; pre-existing operation rows default to unknown and are never auto-reconciled. It also converts JSON payload columns to byte-preserving LONGTEXT because MySQL JSON storage may normalize serialized bytes. Existing snapshot fingerprints are recalculated over the stored representation during migration; legacy operation fingerprints with unknown parent remain unverifiable and are not used for automatic recovery. It receives PDO and the same `PersistentKnowledgeDependencyIndex` verifier. It does not execute migrations.
 
 ## 7. Limits
 
