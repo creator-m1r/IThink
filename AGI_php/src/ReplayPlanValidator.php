@@ -333,7 +333,8 @@ final class ReplayPlanValidator
                 }
             } elseif (in_array($operator, ['LTE', 'GTE', 'ABS_DIFF_LTE', 'REL_DIFF_LTE'], true)) {
                 if ((!is_int($threshold) && !is_float($threshold))
-                    || !is_finite((float) $threshold) || $threshold < 0) {
+                    || !is_finite((float) $threshold)
+                    || (in_array($operator, ['ABS_DIFF_LTE', 'REL_DIFF_LTE'], true) && $threshold < 0)) {
                     $issues[] = $this->issue('NUMERIC_THRESHOLD_REQUIRED', $path . '.threshold');
                 }
             } elseif (in_array($operator, ['EQ', 'NEQ'], true)) {
