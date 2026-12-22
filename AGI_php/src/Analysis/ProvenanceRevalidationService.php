@@ -192,7 +192,6 @@ final class ProvenanceRevalidationService
     {
         $ref = $binding['object_ref'];
         $expectedHash = $binding['content_hash'];
-        $result = $this->registry->resolve($ref);
         $base = [
             'request_id' => $binding['request_id'],
             'input_id' => $binding['input_id'],
