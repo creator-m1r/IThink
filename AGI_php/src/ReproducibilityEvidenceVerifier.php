@@ -312,8 +312,9 @@ final class ReproducibilityEvidenceVerifier
                 }
             }
         }
+        $planInputs = is_array($plan['required_inputs'] ?? null) ? $plan['required_inputs'] : [];
         $plannedInputIds = [];
-        foreach ($planInputs = (is_array($plan['required_inputs'] ?? null) ? $plan['required_inputs'] : []) as $plannedInput) {
+        foreach ($planInputs as $plannedInput) {
             if (is_array($plannedInput) && is_string($plannedInput['artifact_id'] ?? null)) {
                 $plannedInputIds[$plannedInput['artifact_id']] = true;
             }
