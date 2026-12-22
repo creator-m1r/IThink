@@ -1013,3 +1013,14 @@ Optional unrelated requests remain visible as unused; unresolved optional reques
 AL-272-73 does not invoke AL-272-69/70 or persist its receipt. AL-272-70 continues to reject external owners with OWNER_ADAPTER_REQUIRED; this verifier does not bypass that boundary.
 
 Focused harness: tests/al272_73_evidence_snapshot_integration.php (50 authored assertions; NOT RUN). EXP-197: 146 scenarios, NOT_STARTED. PHP lint and tests are NOT RUN; GitHub Actions/CI are NOT_INVOKED. No migration or second store was added.
+
+
+## AL-AR04-272-74 — Cross-owner DID Persistence and Provenance Manifest
+
+Architecture and EXP-198 specify a Memory Core-owned provenance manifest record linked to the exact DID revision by an append-only local relation. The manifest stores exact owner-qualified ObjectRefs, revisions, content hashes, batch identity/digest and the accepted AL-272-73 binding receipt. It never stores external source payloads or creates shadow source records.
+
+The current schema's memory_relations endpoints are foreign-key constrained to Memory Core records. Therefore external ObjectRefs must remain inside the provenance manifest; they must never be written as memory_relations.to_record_id. No new table, migration, cache or second store is planned.
+
+The required repository operation must atomically write the DID revision, manifest revision, local Memory Core input projections, DID-to-manifest relation and audit events, with optimistic concurrency on both records and exact post-commit read-back. Historical manifests remain immutable; later owner availability or revocation checks require separate assessment records.
+
+EXP-198 contains 120 scenarios. AL-272-74 implementation has NOT_STARTED; tests, lint and CI remain NOT_RUN / NOT_INVOKED.
