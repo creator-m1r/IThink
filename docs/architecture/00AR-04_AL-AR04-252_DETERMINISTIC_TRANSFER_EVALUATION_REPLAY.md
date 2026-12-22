@@ -287,7 +287,7 @@ Claims намеренно ограничены:
 | Файл | Назначение |
 |---|---|
 | `AGI_php/src/TransferEvaluationReplay.php` | Read-only AL-252 replay engine |
-| `AGI_php/tests/al252_transfer_evaluation_replay.php` | Detached synthetic chain, deterministic report, tampering, censoring, invalid probability, lifecycle failure |
+| `AGI_php/tests/al252_transfer_evaluation_replay.php` | Detached synthetic chain, deterministic digest, tampering, censoring, invalid probability, lifecycle failure, LOWER_IS_BETTER, negative/null transfer, invalid outcome, schema version, run mismatch; 21 assertions authored |
 | `AGI_php/tests/run.php` | Фокусный тест подключён к общему runner |
 | `AGI_php/README.md` | Описание компонента и команда запуска |
 
@@ -307,7 +307,7 @@ Claims намеренно ограничены:
 - Focused test and complete suite pass on an authorized local runtime before status changes.
 - CI/GitHub Actions remain disabled absent explicit owner authorization.
 
-## 10. Реальный статус
+Independent source and reproducibility audit is documented in [AL-AR04-253](00AR-04_AL-AR04-253_INDEPENDENT_REPLAY_REPRODUCIBILITY_AUDIT.md) and [EXP-129](../experiments/129_AL253_REPLAY_REPRODUCIBILITY_VALIDATION_PLAN.md).\n\n## 10. Реальный статус
 
 - PHP implementation committed: YES.
 - Focused tests added: YES.
