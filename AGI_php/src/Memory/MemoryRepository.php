@@ -313,6 +313,7 @@ final class MemoryRepository
                 || !is_int($manifestContent['manifest_revision'] ?? null) || $manifestContent['manifest_revision'] < 1
                 || !is_array($manifestContent['dossier_ref'] ?? null)
                 || count($manifestContent['dossier_ref']) !== 4
+                || !is_array($manifestContent['binding_receipt'] ?? null)
                 || !is_array($manifestContent['optional_unresolved_request_ids'] ?? null)
                 || !array_is_list($manifestContent['optional_unresolved_request_ids'])
                 || !is_array($manifestContent['optional_unused_request_ids'] ?? null)
@@ -847,6 +848,13 @@ final class MemoryRepository
             ':context' => self::encodeCanonical($context), ':evidence' => self::encodeCanonical($evidence),
             ':created' => $now, ':actor' => $actor,
         ]);
+        $this->event('MEMORY_DID_PROVENANCE_MANIFEST_LINKED', 'memory_relation', $prepared['relation_id'], $now, $actor,
+            'derived_insight_provenance_manifest_linked', [
+                'dossier_record_id' => $dossierRecord['record_id'],
+                'dossier_revision' => $dossierVersion,
+                'manifest_record_id' => $manifestId,
+                'manifest_revision' => $manifestVersion,
+            ]);
         $this->event('MEMORY_DID_PROVENANCE_MANIFEST_STORED', 'memory_record', $manifestId, $now, $actor,
             'derived_insight_provenance_manifest_stored', [
                 'dossier_record_id' => $dossierRecord['record_id'],
