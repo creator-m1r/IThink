@@ -129,9 +129,9 @@ final class ReproducibilityReportBuilder
             'scientific_validity_verified',
             'universal_reproducibility_proven',
         ] as $neverInferredClaim) {
-            if (($claims[$neverInferredClaim] ?? false) !== true) {
-                $claims[$neverInferredClaim] = false;
-            }
+            // These claims are outside the evidence report's proof boundary.
+            // A source report cannot promote them through this presentation layer.
+            $claims[$neverInferredClaim] = false;
         }
 
         $claims['reproduction_established'] = $verdict === 'REPRODUCED_WITHIN_DECLARED_SCOPE';
