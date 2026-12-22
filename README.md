@@ -454,3 +454,9 @@ AL-186: спецификация L1 и начальный PHP-срез (Environm
 
 - [AL-AR04-272-33 — Generalized Algorithm Schema Induction and Compositional Synthesis](docs/architecture/00AR-04_AL-AR04-272-33_GENERALIZED_ALGORITHM_SCHEMA_INDUCTION_AND_COMPOSITIONAL_SYNTHESIS.md) — вывод типизированных схем из проверенных экземпляров, заполнение параметризованных слотов, композиция компонентов по контрактам, сквозная верификация и контроль переобучения.
 - [EXP-157 — проверка индукции схем и композиционного синтеза](docs/experiments/157_AL272_33_SCHEMA_INDUCTION_AND_COMPOSITIONAL_SYNTHESIS_VALIDATION_PLAN.md) — 150 сценариев, NOT_STARTED.
+
+
+## Рекурсивная декомпозиция задач и целевое планирование
+
+- [AL-AR04-272-34 — Recursive Problem Decomposition, Hierarchical Planning and Goal-Directed Reasoning](docs/architecture/00AR-04_AL-AR04-272-34_RECURSIVE_PROBLEM_DECOMPOSITION_HIERARCHICAL_PLANNING_AND_GOAL_DIRECTED_REASONING.md) — формализация целей, рекурсивное разложение задач, AND/OR-сети, частичный порядок, проверка зависимостей, обнаружение пробелов компетенций и выборочная перестройка планов.
+- [EXP-158 — проверка рекурсивной декомпозиции и целевого планирования](docs/experiments/158_AL272_34_RECURSIVE_DECOMPOSITION_AND_GOAL_PLANNING_VALIDATION_PLAN.md) — 156 сценариев, NOT_STARTED.
