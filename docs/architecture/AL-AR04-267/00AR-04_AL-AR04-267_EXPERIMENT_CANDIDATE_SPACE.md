@@ -151,7 +151,7 @@ Incomplete but structurally valid information remains represented as an incomple
 31. Validate availability state.
 32. Require reasons for unavailable candidates.
 33. Reject contradictory available/unavailable declarations.
-34. Validate permission state and prevent intervention self-exemption.
+34. Validate permission state, require exact permission references and prevent intervention self-exemption.
 35. Validate safety state without inferring safety.
 36. Preserve reversibility, search basis, source references and notes.
 37. Compute per-candidate declaration completeness.
@@ -180,7 +180,7 @@ Incomplete but structurally valid information remains represented as an incomple
 17. Possible outcomes are declared, not invented.
 18. Resource requirements are preserved.
 19. Required permissions are preserved.
-20. Permission state is distinct from safety state.
+20. Permission state is distinct from safety state and explicit permission decisions require permission references.
 21. Availability is never inferred from missing information.
 22. UNAVAILABLE requires an explicit reason.
 23. AVAILABLE cannot carry unavailability reasons.
@@ -238,7 +238,7 @@ Incomplete but structurally valid information remains represented as an incomple
 32. Reject unavailable candidate without a reason.
 33. Reject available candidate with an unavailability reason.
 34. Reject controlled intervention self-declaring no permission required.
-35. Reject reviewed-permitted state without a permission basis.
+35. Reject reviewed-permitted state without a permission basis or explicit permission states without permission references.
 36. Preserve unavailable candidate and its reason.
 37. Preserve unknown availability and mark the set incomplete.
 38. Mark missing safety/permission review as incomplete.
@@ -248,7 +248,7 @@ Incomplete but structurally valid information remains represented as an incomple
 ## 10. Validation status
 
 - Harness: `AGI_php/tests/al267_experiment_candidate_space.php`.
-- 27 assertions authored (20 direct checks + 7 rejection scenarios); NOT RUN.
+- 28 assertions authored (20 direct checks + 8 rejection scenarios); NOT RUN.
 - PHP lint: NOT RUN.
 - EXP-143: NOT_STARTED.
 - GitHub Actions/CI: NOT INVOKED.
