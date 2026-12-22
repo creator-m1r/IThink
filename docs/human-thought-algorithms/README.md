@@ -144,6 +144,7 @@
 | 179 | [Иерархическое построение понятий, категорий и структур знаний](179_HIERARCHICAL_CONCEPT_CATEGORY_AND_KNOWLEDGE_STRUCTURE_BUILDING.md) | Concept formation / hierarchical categories / typed relations / compositional knowledge / structural analogy |
 | 180 | [Структурное сопоставление аналогий и контролируемый перенос отношений](180_STRUCTURAL_ANALOGY_MAPPING_AND_CONTROLLED_RELATION_TRANSFER.md) | Structure mapping / relational correspondence / disanalogy / transfer candidates / scientific analogy |
 | 181 | [Аудит проверяемости гипотезы и готовности экспериментального протокола](181_EXPERIMENT_PROTOCOL_FALSIFIABILITY_AND_READINESS_AUDIT.md) | Falsifiability / protocol audit / preregistration integrity / measurable predictions / human review gate |
+| 182 | [Неизменяемая история эксперимента и происхождение данных](182_APPEND_ONLY_EXPERIMENTAL_EVENT_HISTORY_AND_EVIDENCE_LINEAGE.md) | Append-only event history / raw artifact provenance / deviations / corrections / hash-chain integrity / dependent-knowledge review |
 
 ## Базовый контур
 
