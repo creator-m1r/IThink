@@ -296,8 +296,8 @@ Shell-команда как одна строка допускается тол�
 - `AGI_php/tests/al186_environment_manifest.php` — harness с 18 assertions.
 - `AGI_php/tests/al186_workflow_definition.php` — harness с 17 assertions.
 - `AGI_php/tests/al186_execution_record.php` — harness с 34 assertions.
-- `AGI_php/tests/al186_replay_plan.php` — harness с 38 assertions.
-- Все четыре harness зарегистрированы в локальном `AGI_php/tests/run.php`; 107 assertions написаны, но не запускались.
+- `AGI_php/tests/al186_replay_plan.php` — harness с 40 assertions.
+- Все четыре harness зарегистрированы в локальном `AGI_php/tests/run.php`; 109 assertions написаны, но не запускались.
 
 ReplayPlanValidator проверяет структуру и контрольную сумму плана, но не может самостоятельно доказать, что план был зафиксирован до исполнения. Для этого необходима последующая сквозная проверка доверенной AL-182 event history, времени регистрации и ExecutionRecord. Self-digest не является электронной подписью и не аутентифицирует автора.
 
