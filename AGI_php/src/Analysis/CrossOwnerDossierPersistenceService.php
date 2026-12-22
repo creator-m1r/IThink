@@ -37,8 +37,21 @@ final class CrossOwnerDossierPersistenceService
         try {
             return $this->persistInternal($request);
         } catch (Throwable $error) {
+            $code = $this->stableErrorCode($error);
+            if ($code === 'DID_COMMIT_OUTCOME_UNCERTAIN' || $code === 'DID_PROVENANCE_COMMIT_OUTCOME_UNCERTAIN') {
+                return [
+                    'status' => 'DID_PROVENANCE_COMMIT_OUTCOME_UNCERTAIN',
+                    'service_id' => self::SERVICE_ID,
+                    'diagnostics' => ['code' => 'DID_PROVENANCE_COMMIT_OUTCOME_UNCERTAIN'],
+                    'persistence' => 'COMMIT_OUTCOME_UNCERTAIN',
+                    'recovery_action' => 'REREAD_EXACT_DID_AND_MANIFEST_REVISIONS_BEFORE_RETRY',
+                    'scientific_validation' => 'NOT_PERFORMED',
+                    'canonical_promotion' => 'NOT_PROMOTED',
+                    'execution_authorization' => 'NOT_AUTHORIZED',
+                ];
+            }
             return $this->rejected('DID_PROVENANCE_PERSISTENCE_REJECTED', [
-                'diagnostic_code' => $this->stableErrorCode($error),
+                'diagnostic_code' => $code,
             ]);
         }
     }
