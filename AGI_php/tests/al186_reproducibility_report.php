@@ -105,6 +105,8 @@ $complete['checks'] = [
     'replay_record_head_matches_event_refs' => true,
     'plan_preregistered_before_replay' => true,
     'plan_created_after_original' => true,
+    'environment_assessment_available' => true,
+    'environment_requirements_satisfied' => true,
     'acceptance_criteria_evaluated' => true,
     'acceptance_criteria_passed' => true,
 ];
