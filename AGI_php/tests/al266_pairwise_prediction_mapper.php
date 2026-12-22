@@ -71,6 +71,8 @@ al266Check($result['format'] === 'ithink.al123-pairwise-prediction-map/1', 'outp
 al266Check($result['algorithm_id'] === 'AL-AR04-266', 'algorithm identity is explicit');
 al266Check($result['hypothesis_count'] === 2, 'both hypotheses are retained');
 al266Check($result['prediction_count'] === 2, 'both typed predictions are retained');
+al266Check($result['typed_predictions'][0]['measurement_model_ref'] === 'MM-1', 'measurement-model references are retained in the normalized input ledger');
+al266Check($result['typed_predictions'][0]['assumptions'] === ['calibration valid'], 'prediction assumptions are retained without rewriting');
 al266Check($result['status'] === 'MAPPED_COMPARABLE_PREDICTIONS_NOT_SCIENTIFIC_VERDICT', 'complete comparability is not presented as a scientific verdict');
 al266Check($result['comparison_summary']['comparable_count'] === 1, 'comparable pair count is explicit');
 al266Check($result['hypothesis_pairs'][0]['left_hypothesis']['version'] === '3', 'left hypothesis version is preserved');
@@ -136,4 +138,4 @@ al266Rejects(
     'AL266_PREDICTION_FIELD_REQUIRED_UNIT'
 );
 
-echo "AL-266 pairwise prediction mapper harness: 28 assertions authored; NOT RUN.\n";
+echo "AL-266 pairwise prediction mapper harness: 30 assertions authored; NOT RUN.\n";
