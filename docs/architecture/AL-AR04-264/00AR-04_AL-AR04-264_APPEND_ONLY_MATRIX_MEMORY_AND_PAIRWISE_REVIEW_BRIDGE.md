@@ -82,7 +82,7 @@ The version string itself is retained in the evidence ID. The bridge never upgra
 
 The preferred end-to-end entry point is `persistFromClaimAssessment(matrixId, claimAssessment, actor)`. It verifies the complete AL-261 report's canonical `report_sha256` before reading any embedded artifact. It extracts exactly one `competing_explanations_and_falsifiers` dimension from the AL-261 report, requires provider identity `AL-AR04-231@1.0.0`, requires the normalized `algorithm_artifacts.al231_matrix_report`, and obtains the canonical evidence bundle from the same AL-261 report. It also checks that AL-261 did not claim established truth, knowledge promotion, authorization or execution.
 
-AL-261's normalizer retains the complete AL-231 report only after validating its identity, version, list-shaped report envelope, and no-winner/no-authorization boundary. Invalid artifacts downgrade the dimension to `INDETERMINATE` and are not retained.
+AL-261's normalizer retains the complete AL-231 report only after validating its identity, version, list-shaped report envelope, and no-winner/no-authorization boundary. Invalid artifacts downgrade the dimension to `INDETERMINATE` and are not retained. The AL-261 SHA-256 digest detects content changes relative to the supplied digest; it is not a digital signature, producer authentication or independent attestation of the AL-261 report.
 
 The lower-level `persistSnapshot(matrixId, report, canonicalEvidenceBundle, actor)` remains available for explicit internal integration and performs these steps:
 
@@ -309,6 +309,7 @@ Implemented:
 
 Not implemented:
 - reviewer authentication, signature verification, role/credential validation or revocation;
+- external signature/attestation of the AL-261 report itself; the local SHA-256 check is integrity-only;
 - automated semantic extraction of reviewer assignments;
 - global adjudication across all pairwise review cases;
 - automatic consensus, voting, scoring, ranking or truth determination;
