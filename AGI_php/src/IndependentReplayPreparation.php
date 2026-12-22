@@ -308,7 +308,7 @@ final class IndependentReplayPreparation
                 $workflowInputIds[$input['artifact_id']] = true;
             }
         }
-        foreach ($expectedIds as $id) {
+        foreach (array_keys($requiredIds) as $id) {
             if (!isset($workflowInputIds[$id])) {
                 return $this->failure('AL255_WORKFLOW_INPUT_NOT_DECLARED', ['artifact_id' => $id]);
             }
@@ -327,15 +327,6 @@ final class IndependentReplayPreparation
                 'original_record_sha256' => $record['record_sha256'],
                 'original_environment_id' => $manifest['environment_id'],
                 'original_environment_manifest_sha256' => $manifestDigest,
-            ],
-            'workflow' => [
-                'workflow_id' => $workflow['workflow_id'],
-                'revision' => $workflow['revision'],
-                'definition_sha256' => $workflowDigest,
-                'runner' => $workflow['runner'],
-                'network_policy' => $workflow['network_policy'],
-                'safety' => $workflow['safety'],
-                'steps' => $workflow['steps'],
             ],
             'replay_plan' => $plan,
             'original_record' => $record,
