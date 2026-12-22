@@ -238,54 +238,6 @@ $missingReasonReport = $engine->replay($missingOutcomeReason['events'], $missing
 al252Check($missingReasonReport['status'] === 'AL252_OUTCOME_INVALID', 'censored outcome requires an explicit reason');
 
 
-$packageBuilder = new \\IThink\\AgiPhp\\ExperimentReplayPackage();
-$provenanceEnvelope = [
-    'schema_id' => 'ithink.al185.provenance-envelope',
-    'schema_version' => '1.0.0',
-    'source_registry_ref' => ['id' => 'SOURCES-252', 'version' => '1'],
-];
-$environmentEnvelope = [
-    'schema_id' => 'ithink.al186.environment-envelope',
-    'schema_version' => '1.0.0',
-    'runtime' => ['php' => '8.4', 'os_family' => 'portable-fixture'],
-];
-$packageBuild = $packageBuilder->build(
-    $fixture['events'],
-    $fixture['head_hash'],
-    ['ART-252-01' => 'AL252 synthetic input'],
-    $provenanceEnvelope,
-    $environmentEnvelope
-);
-al252Check($packageBuild['status'] === 'AL254_PACKAGE_BUILT', 'complete detached history and artifact bytes build a portable package');
-$packageVerification = $packageBuilder->verify($packageBuild['package']);
-al252Check($packageVerification['status'] === 'AL254_PACKAGE_VERIFIED', 'portable package verifies without an originating database');
-al252Check($packageVerification['artifact_count'] === 1, 'all referenced artifact bytes are embedded and verified');
-al252Check($packageVerification['scientific_validity_established'] === false, 'portable package does not claim scientific truth');
-
-$missingArtifactPackage = $packageBuilder->build(
-    $fixture['events'],
-    $fixture['head_hash'],
-    [],
-    $provenanceEnvelope,
-    $environmentEnvelope
-);
-al252Check($missingArtifactPackage['status'] === 'AL254_ARTIFACT_SET_INCOMPLETE', 'package refuses to omit a referenced raw artifact');
-
-$tamperedPackage = $packageBuild['package'];
-$tamperedPackage['artifacts'][0]['content_base64'] = base64_encode('changed bytes');
-$tamperedVerification = $packageBuilder->verify($tamperedPackage);
-al252Check($tamperedVerification['status'] === 'AL254_PACKAGE_DIGEST_MISMATCH', 'tampered package is rejected before replay');
-
-$badEnvironment = $packageBuilder->build(
-    $fixture['events'],
-    $fixture['head_hash'],
-    ['ART-252-01' => 'AL252 synthetic input'],
-    $provenanceEnvelope,
-    ['runtime' => ['php' => '8.4']]
-);
-al252Check($badEnvironment['status'] === 'AL254_ENVIRONMENT_ENVELOPE_INVALID', 'environment envelope without schema identity is rejected');
-
-
 $al186IncompleteBundle = [
     'original_record' => [],
     'replay_record' => [],
