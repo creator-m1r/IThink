@@ -2249,6 +2249,7 @@ if (!in_array('sqlite', PDO::getAvailableDrivers(), true)) {
     $memoryPdo = new PDO('sqlite::memory:');
     $memoryDatabase = \IThink\AgiPhp\Memory\MemoryDatabase::fromPdo($memoryPdo);
     $memoryDatabase->installSchema(dirname(__DIR__, 2) . '/database/schema/001_memory_core.sql');
+    check('MemoryDatabase installs the AL-182 experiment event ledger migration', (int) $memoryPdo->query("SELECT COUNT(*) FROM sqlite_master WHERE type='table' AND name='memory_experiment_events'")->fetchColumn() === 1 && (int) $memoryPdo->query("SELECT COUNT(*) FROM memory_schema_migrations WHERE migration_id='memory-experiment-event-ledger-v1'")->fetchColumn() === 1);
     $memoryRepository = new \IThink\AgiPhp\Memory\MemoryRepository($memoryPdo);
     $memoryRecord = $memoryRepository->storeRecord([
         'record_id' => 'memory-test-rule-001',
