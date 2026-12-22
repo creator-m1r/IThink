@@ -138,6 +138,11 @@ al267Rejects(
     'duplicate candidate IDs are rejected',
     'AL267_DUPLICATE_CANDIDATE_ID'
 );
+al267Rejects(
+    static fn () => $compiler->compile($intake, $predictionMap, ['not-a-structured-candidate'], $coverage),
+    'non-structured candidate proposals are rejected',
+    'AL267_CANDIDATE_PROPOSAL_MUST_BE_STRUCTURED'
+);
 $badCoverage = $coverage;
 unset($badCoverage['search_limitations']);
 al267Rejects(
@@ -189,4 +194,4 @@ al267Rejects(
     'AL267_INTAKE_MAP_PROVENANCE_MISMATCH'
 );
 
-echo "AL-267 experiment candidate space harness: 28 assertions authored; NOT RUN.\n";
+echo "AL-267 experiment candidate space harness: 29 assertions authored; NOT RUN.\n";
