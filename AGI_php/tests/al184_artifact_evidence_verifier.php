@@ -71,7 +71,13 @@ $unsupported['locator'] = 'https://example.invalid/raw.bin';
 $remoteReport = $verifier->verify([['event_id' => 'EV-184-05', 'event_type' => 'RAW_ARTIFACT_REGISTERED', 'payload' => ['capture_context' => $captureContext], 'artifact_refs' => [$unsupported]]]);
 al184Check($remoteReport['status'] === 'AL184_INCOMPLETE', 'network and arbitrary URL locators are not followed');
 
+$derivedBytes = "derived analysis output\\n";
+$derivedPath = $store . DIRECTORY_SEPARATOR . 'derived.csv';
+file_put_contents($derivedPath, $derivedBytes);
 $derived = $rawRef;
+$derived['sha256'] = hash('sha256', $derivedBytes);
+$derived['byte_length'] = strlen($derivedBytes);
+$derived['locator'] = 'artifact-store://experiment/derived.csv';
 $derived['artifact_id'] = 'ART-DERIVED';
 $derived['role'] = 'DERIVED_ANALYSIS_OUTPUT';
 $derived['source_artifact_ids'] = ['ART-RAW-184'];
@@ -122,9 +128,47 @@ $duplicateReport = $verifier->verify([
 ]);
 al184Check($duplicateReport['status'] === 'AL184_FAILED', 'duplicate artifact IDs invalidate the evidence package instead of overwriting records');
 
+$missingCapture = $verifier->verify([[
+    'event_id' => 'EV-184-12',
+    'event_type' => 'RAW_ARTIFACT_REGISTERED',
+    'artifact_refs' => [$rawRef],
+]]);
+al184Check($missingCapture['status'] === 'AL184_INCOMPLETE', 'raw artifact without equipment/calibration/software capture context is incomplete');
+
+$missingParent = $derived;
+$missingParent['artifact_id'] = 'ART-MISSING-PARENT';
+$missingParent['source_artifact_ids'] = ['ART-NOT-IN-ARCHIVE'];
+$missingParent['derivation']['created_by_event_id'] = 'EV-184-13';
+$missingParentReport = $verifier->verify([[
+    'event_id' => 'EV-184-13',
+    'artifact_refs' => [$missingParent],
+]]);
+al184Check($missingParentReport['status'] === 'AL184_INCOMPLETE', 'missing lineage parent is preserved as an explicit provenance gap');
+
+$emptyReport = $verifier->verify([]);
+al184Check($emptyReport['status'] === 'AL184_INCOMPLETE', 'empty event history cannot receive a verified status');
+$noArtifactsReport = $verifier->verify([['event_id' => 'EV-184-14', 'event_type' => 'ACTION_RECORDED']]);
+al184Check($noArtifactsReport['status'] === 'AL184_INCOMPLETE', 'event history without artifact references cannot receive a verified status');
+
+if (function_exists('symlink')) {
+    $outside = $base . DIRECTORY_SEPARATOR . 'outside-secret.bin';
+    file_put_contents($outside, 'outside');
+    $linkPath = $store . DIRECTORY_SEPARATOR . 'escape-link.bin';
+    if (@symlink($outside, $linkPath)) {
+        $escape = $rawRef;
+        $escape['artifact_id'] = 'ART-SYMLINK-ESCAPE';
+        $escape['locator'] = 'artifact-store://experiment/escape-link.bin';
+        $escapeReport = $verifier->verify([['event_id' => 'EV-184-15', 'artifact_refs' => [$escape]]]);
+        al184Check($escapeReport['artifact_reports']['ART-SYMLINK-ESCAPE']['status'] === 'LOCATOR_ESCAPES_STORE_ROOT', 'symlink escaping the configured root is rejected');
+        @unlink($linkPath);
+    }
+    @unlink($outside);
+}
+
 $invalidCollection = $verifier->verify(['not-an-event']);
 al184Check($invalidCollection['violations'] !== [], 'malformed event entries are reported');
 
+@unlink($derivedPath);
 @unlink($rawPath);
 @rmdir($store);
 @rmdir($base);
