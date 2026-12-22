@@ -107,6 +107,11 @@ final class CrossOwnerDossierPersistenceService
             return $this->rejected('DID_PROVENANCE_DOSSIER_BINDING_MISMATCH');
         }
 
+        $localRelationCheck = $this->validateLocalRelations($localRelations, $receipt['bindings']);
+        if ($localRelationCheck !== null) {
+            return $this->rejected($localRelationCheck);
+        }
+
         if (!is_string($manifestRecord['record_id'] ?? null)
             || trim($manifestRecord['record_id']) === ''
             || $manifestRecord['record_id'] === $dossierRecord['record_id']
@@ -214,6 +219,44 @@ final class CrossOwnerDossierPersistenceService
         ];
     }
 
+    /** @param list<array<string,mixed>> $relations @param list<array<string,mixed>> $bindings */
+    private function validateLocalRelations(array $relations, array $bindings): ?string
+    {
+        $bindingByRef = [];
+        foreach ($bindings as $binding) {
+            $key = hash('sha256', MemoryRepository::encodeCanonical($binding['object_ref']));
+            $bindingByRef[$key] = $binding;
+        }
+        $seen = [];
+        foreach ($relations as $relation) {
+            if (!is_array($relation) || !is_array($relation['object_ref'] ?? null)
+                || ($relation['object_ref']['owner_id'] ?? null) !== 'memory_core') {
+                return 'DID_PROVENANCE_EXTERNAL_RELATION_FORBIDDEN';
+            }
+            $ref = $relation['object_ref'];
+            $key = hash('sha256', MemoryRepository::encodeCanonical($ref));
+            if (!isset($bindingByRef[$key]) || isset($seen[$key])) {
+                return 'DID_PROVENANCE_INPUT_SET_MISMATCH';
+            }
+            $binding = $bindingByRef[$key];
+            if (($relation['to_record_id'] ?? null) !== $ref['stable_id']
+                || ($relation['input_content_hash'] ?? null) !== $binding['content_hash']
+                || ($relation['epistemic_type'] ?? null) !== $binding['epistemic_type']
+                || ($relation['role'] ?? null) !== $binding['role']
+                || ($relation['node_id'] ?? null) !== $binding['node_id']) {
+                return 'DID_PROVENANCE_INPUT_SET_MISMATCH';
+            }
+            $seen[$key] = true;
+        }
+        foreach ($bindings as $binding) {
+            if ($binding['object_ref']['owner_id'] === 'memory_core') {
+                $key = hash('sha256', MemoryRepository::encodeCanonical($binding['object_ref']));
+                if (!isset($seen[$key])) return 'DID_PROVENANCE_INPUT_SET_MISMATCH';
+            }
+        }
+        return null;
+    }
+
     /** @param array<string,mixed> $dossier @param array<string,mixed> $receipt */
     private function verifyBindingReceipt(array $dossier, string $dossierHash, array $receipt): ?string
     {
@@ -250,6 +293,7 @@ final class CrossOwnerDossierPersistenceService
             || ($receipt['diagnostics'] ?? null) !== []) {
             return 'DID_PROVENANCE_INPUT_SET_MISMATCH';
         }
+        $seenRequests = $seenNodes = $seenRefs = [];
         foreach ($receipt['bindings'] as $binding) {
             if (!is_array($binding)
                 || !is_array($binding['object_ref'] ?? null)
@@ -259,9 +303,16 @@ final class CrossOwnerDossierPersistenceService
                 || !is_string($binding['epistemic_type'] ?? null) || trim($binding['epistemic_type']) === ''
                 || !is_string($binding['role'] ?? null) || trim($binding['role']) === ''
                 || !is_string($binding['content_hash'] ?? null)
-                || !preg_match('/\A[a-f0-9]{64}\z/', $binding['content_hash'])) {
+                || !preg_match('/\\A[a-f0-9]{64}\\z/', $binding['content_hash'])
+                || ($binding['object_key'] ?? null) !== hash('sha256', MemoryRepository::encodeCanonical($binding['object_ref']))
+                || isset($seenRequests[$binding['request_id']])
+                || isset($seenNodes[$binding['node_id']])
+                || isset($seenRefs[$binding['object_key']])) {
                 return 'DID_PROVENANCE_INPUT_SET_MISMATCH';
             }
+            $seenRequests[$binding['request_id']] = true;
+            $seenNodes[$binding['node_id']] = true;
+            $seenRefs[$binding['object_key']] = true;
         }
         return null;
     }
