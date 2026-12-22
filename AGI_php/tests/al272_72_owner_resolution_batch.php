@@ -196,4 +196,4 @@ $beforeLarge = count($alpha->calls);
 al27272Check($service->resolveBatch($largeRequest)['status'] === 'RESOURCE_BUDGET_EXCEEDED', 'canonical request byte limit is enforced');
 al27272Check(count($alpha->calls) === $beforeLarge, 'oversized request is rejected before owner calls');
 
-echo "AL-272-72: 36 assertions authored; execution status NOT_RUN.\n";
+echo "AL-272-72: 43 assertions authored; execution status NOT_RUN.\n";
