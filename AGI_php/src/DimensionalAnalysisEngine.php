@@ -177,6 +177,13 @@ final class DimensionalAnalysisEngine
                 $issues[] = $this->issue('POWER_EXPONENT_MUST_BE_FINITE_CONSTANT', $path . '.args.1');
                 return null;
             }
+            if (isset($args[1]['dimension'])) {
+                $exponentDimension = $this->normalizeDimension($args[1]['dimension'], $path . '.args.1.dimension', $issues);
+                if ($exponentDimension !== null && !$this->isDimensionless($exponentDimension)) {
+                    $issues[] = $this->issue('POWER_EXPONENT_NOT_DIMENSIONLESS', $path . '.args.1.dimension');
+                    return null;
+                }
+            }
             return $this->scale($a, (float) $args[1]['value']);
         }
         $issues[] = $this->issue('OPERATOR_NOT_SUPPORTED', $path . '.op');
