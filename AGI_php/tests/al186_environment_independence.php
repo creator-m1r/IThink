@@ -107,6 +107,15 @@ $declaredRight['host']['machine_id'] = [
 ];
 $declaredAssessment = $assessor->assess($declaredLeft, $declaredRight);
 al186IndependenceCheck($declaredAssessment['dimensions']['host_identity']['status'] === 'UNKNOWN', 'declared host identifiers are not treated as observed identity');
+$sameMachine = $right;
+$sameMachine['host']['machine_id'] = $left['host']['machine_id'];
+$sameMachineAssessment = $assessor->assess($left, $sameMachine);
+al186IndependenceCheck($sameMachineAssessment['dimensions']['host_identity']['status'] === 'PARTIALLY_SHARED', 'one matching observed host identifier flags possible shared identity even when other identifiers differ');
+al186IndependenceCheck(
+    count(array_filter($sameMachineAssessment['common_cause_edges'], static fn(array $edge): bool => $edge['dimension'] === 'host_identity')) === 1,
+    'matching host identity produces an explicit common-cause edge'
+);
+
 al186IndependenceCheck(in_array('host.machine_id', $declaredAssessment['dimensions']['host_identity']['unobserved_paths'], true), 'declared-only path is listed as unobserved');
 
 $changedLibraries = $right;
@@ -135,4 +144,4 @@ $noRequirements = $assessor->assess($left, $right);
 al186IndependenceCheck($noRequirements['requirements']['status'] === 'NOT_EVALUATED', 'absence of declared requirements is not reported as a successful assessment');
 
 
-echo "AL-186 environment independence harness: 26 assertions authored.\n";
+echo "AL-186 environment independence harness: 28 assertions authored.\n";
