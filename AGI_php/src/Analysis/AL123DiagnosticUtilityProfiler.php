@@ -51,6 +51,19 @@ final class AL123DiagnosticUtilityProfiler
             $assessmentByCandidate[$id] = $item;
         }
 
+        $candidateIds = [];
+        foreach ($candidateSpace['candidates'] as $candidate) {
+            $candidateId = $candidate['candidate_id'] ?? null;
+            if (!is_string($candidateId) || $candidateId === '' || isset($candidateIds[$candidateId])) {
+                throw new InvalidArgumentException('AL269_DUPLICATE_OR_INVALID_CANDIDATE_ID');
+            }
+            $candidateIds[$candidateId] = true;
+        }
+        if (array_diff_key($assessmentByCandidate, $candidateIds) !== []
+            || array_diff_key($candidateIds, $assessmentByCandidate) !== []) {
+            throw new InvalidArgumentException('AL269_CANDIDATE_ASSESSMENT_SET_MISMATCH');
+        }
+
         $profiles = [];
         foreach ($candidateSpace['candidates'] as $candidate) {
             $candidateId = $candidate['candidate_id'];
@@ -79,7 +92,9 @@ final class AL123DiagnosticUtilityProfiler
                 $record = [
                     'pair_id' => $pairId,
                     'left_hypothesis_id' => $pairResult['left_hypothesis_id'],
+                    'left_hypothesis_version' => $pairIndex[$pairId]['left_hypothesis_version'],
                     'right_hypothesis_id' => $pairResult['right_hypothesis_id'],
+                    'right_hypothesis_version' => $pairIndex[$pairId]['right_hypothesis_version'],
                     'decision_relevance_weight' => $weight,
                     'discriminability_status' => $status,
                 ];
@@ -105,7 +120,9 @@ final class AL123DiagnosticUtilityProfiler
                     $notAssessed[] = [
                         'pair_id' => $pairId,
                         'left_hypothesis_id' => $pairIndex[$pairId]['left_hypothesis_id'],
+                        'left_hypothesis_version' => $pairIndex[$pairId]['left_hypothesis_version'],
                         'right_hypothesis_id' => $pairIndex[$pairId]['right_hypothesis_id'],
+                        'right_hypothesis_version' => $pairIndex[$pairId]['right_hypothesis_version'],
                         'decision_relevance_weight' => $contract['pair_relevance_weights'][$pairId],
                         'discriminability_status' => 'NOT_ASSESSED',
                         'reason' => 'PAIR_RESULT_MISSING_FROM_AL268_OUTPUT',
