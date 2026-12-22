@@ -221,6 +221,7 @@ final class IncrementalKnowledgeRecalculation
             }
             $propositions[$id] = true;
         }
+        $seenRuleIds = [];
         foreach ($model['rules'] as $i=>$rule) {
             if (!is_array($rule) || !is_string($rule['rule_id'] ?? null)
                 || trim($rule['rule_id'])==='' || !is_string($rule['conclusion_id'] ?? null)
@@ -228,6 +229,11 @@ final class IncrementalKnowledgeRecalculation
                 $issues[] = ['code'=>'RULE_INVALID','index'=>$i];
                 continue;
             }
+            if (isset($seenRuleIds[$rule['rule_id']])) {
+                $issues[] = ['code'=>'RULE_ID_DUPLICATE','rule_id'=>$rule['rule_id']];
+                continue;
+            }
+            $seenRuleIds[$rule['rule_id']] = true;
             $premises = [];
             $valid = true;
             foreach ($rule['premises'] as $premise) {
@@ -302,6 +308,18 @@ final class IncrementalKnowledgeRecalculation
                     'previous_status'=>$old,
                     'new_status'=>$status,
                     'reason'=>'INCREMENTAL_DEPENDENCY_RECALCULATION',
+                ];
+            }
+        }
+        foreach ($before as $id=>$old) {
+            if (!array_key_exists($id, $after)) {
+                $events[] = [
+                    'event_type'=>'PROPOSITION_NOT_IN_CURRENT_MODEL',
+                    'revision'=>$revision,
+                    'proposition_id'=>(string)$id,
+                    'previous_status'=>$old,
+                    'new_status'=>null,
+                    'reason'=>'PROPOSITION_OMITTED_FROM_CURRENT_DECLARATION_HISTORY_RETAINED',
                 ];
             }
         }
