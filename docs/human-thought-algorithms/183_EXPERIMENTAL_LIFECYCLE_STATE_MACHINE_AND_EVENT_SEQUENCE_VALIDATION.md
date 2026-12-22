@@ -47,7 +47,6 @@ Hash-chain integrity и state-machine validity — независимые оси
 - REVIEWED — есть завершённый run, нет активных run, все открытые review закрыты хотя бы одним решением.
 - ABORTED_ONLY — все начатые run прерваны, ни один не завершён, активных нет.
 - REVIEW_PENDING — открыт запрос пересмотра гипотезы.
-- REVIEWED — последний открытый запрос получил решение.
 - INVALID_SEQUENCE — есть хотя бы одно нарушение перехода/структуры.
 
 COMPLETED описывает состояние зарегистрированных запусков, а не успешность научной гипотезы. REVIEWED не означает «гипотеза подтверждена».
@@ -138,9 +137,11 @@ PROV constraints описывает event ordering отдельно от wall-cl
 
 ## 7. Выходная модель
 
-status; experiment_id; state; protocol_frozen; approved_authorization_count; run_states; active_run_ids; completed_run_ids; aborted_run_ids; analysis_count; result_count; open_review_request_ids; closed_review_request_ids; pending_deviation_run_ids; violations[]; warnings[]; source_event_count; source_last_sequence; authorization_granted=false; experiment_executed=false; hypothesis_promoted=false.
+status; experiment_id; state; protocol_frozen; approved_authorization_count; run_states; active_run_ids; completed_run_ids; aborted_run_ids; analysis_count; result_count; open_review_request_ids; closed_review_request_ids; pending_deviation_run_ids; invalidated_run_ids; violations[]; warnings[]; source_event_count; source_last_sequence; authorization_granted=false; experiment_executed=false; hypothesis_promoted=false.
 
 Каждое violation содержит code, sequence, event_id, event_type, message и related_event_ids. Каждое warning содержит code, sequence и explanatory message.
+
+PHP API: ExperimentalStateProjector::project(array $events, ?string $sourceHeadHash = null). sourceHeadHash — необязательный SHA-256 head hash, который вызывающая сторона передаёт после успешного AL-182 integrity check; он связывает проекцию с точной версией журнала, но сам не проверяется как цепочка.
 
 ## 8. Сложность и воспроизводимость
 
