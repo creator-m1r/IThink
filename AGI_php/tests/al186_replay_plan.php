@@ -387,6 +387,9 @@ al186ReplayCheck(
 $validSetCriterion = $plan;
 $validSetCriterion['acceptance_criteria'][0]['operator'] = 'IN_SET';
 $validSetCriterion['acceptance_criteria'][0]['threshold'] = [0, 1];
+$validSetCriterion['comparator_profiles'][0]['tolerance'] = 0.0;
+$validSetCriterion['comparator_profiles'][0] = ReproductionComparator::sealProfile(array_diff_key($validSetCriterion['comparator_profiles'][0], ['sha256' => true]));
+$validSetCriterion['acceptance_criteria'][0]['comparator_sha256'] = $validSetCriterion['comparator_profiles'][0]['sha256'];
 al186ReplayCheck(
     $validator->validate(ReplayPlanValidator::seal($validSetCriterion))['status'] === 'AL186_REPLAY_PLAN_VALID',
     'IN_SET acceptance criterion accepts a nonempty explicit numeric allowed-value list'
