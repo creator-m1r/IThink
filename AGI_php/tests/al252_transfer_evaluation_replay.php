@@ -158,4 +158,83 @@ unset($event);
 $badLifecycleReport = $engine->replay($badLifecycle, $previous);
 al252Check($badLifecycleReport['status'] === 'AL252_EXPERIMENT_LIFECYCLE_INVALID', 'valid hash chain cannot bypass AL-183 lifecycle prerequisites');
 
+
+$headMismatch = $engine->replay($fixture['events'], str_repeat('a', 64));
+al252Check($headMismatch['status'] === 'AL252_SOURCE_CHAIN_INVALID', 'wrong expected head hash is rejected');
+
+$lowerBetterFixture = al252Fixture([], [
+    'metric_direction' => 'LOWER_IS_BETTER',
+    'null_effect_tolerance' => 0.01,
+]);
+$lowerBetterFixture['events'][7]['payload']->al250_transfer_outcome['target_metric'] = 0.4;
+$lowerBetterFixture['events'][7]['payload']->al250_transfer_outcome['baseline_metric'] = 0.7;
+$previous = ExperimentEventLedger::GENESIS_HASH;
+foreach ($lowerBetterFixture['events'] as $index => &$event) {
+    $event['previous_event_hash'] = $previous;
+    unset($event['event_hash']);
+    $event['event_hash'] = hash('sha256', ExperimentEventLedger::canonicalJson($event));
+    $previous = $event['event_hash'];
+}
+unset($event);
+$lowerBetterFixture['head_hash'] = $previous;
+$lowerBetter = $engine->replay($lowerBetterFixture['events'], $previous);
+al252Check($lowerBetter['status'] === 'AL252_REPLAY_COMPLETE', 'lower-is-better metric direction is supported');
+al252Check(abs($lowerBetter['report']['metrics']['direction_adjusted_transfer_gain'] - 0.3) < 1e-12, 'lower-is-better gain reverses raw difference');
+
+$negativeFixture = al252Fixture();
+$negativeFixture['events'][7]['payload']->al250_transfer_outcome['target_metric'] = 0.4;
+$negativeFixture['events'][7]['payload']->al250_transfer_outcome['baseline_metric'] = 0.7;
+$previous = ExperimentEventLedger::GENESIS_HASH;
+foreach ($negativeFixture['events'] as $index => &$event) {
+    $event['previous_event_hash'] = $previous;
+    unset($event['event_hash']);
+    $event['event_hash'] = hash('sha256', ExperimentEventLedger::canonicalJson($event));
+    $previous = $event['event_hash'];
+}
+unset($event);
+$negative = $engine->replay($negativeFixture['events'], $previous);
+al252Check($negative['report']['metrics']['transfer_class'] === 'NEGATIVE', 'negative transfer is not collapsed into null');
+
+$nullFixture = al252Fixture();
+$nullFixture['events'][7]['payload']->al250_transfer_outcome['target_metric'] = 0.705;
+$nullFixture['events'][7]['payload']->al250_transfer_outcome['baseline_metric'] = 0.7;
+$previous = ExperimentEventLedger::GENESIS_HASH;
+foreach ($nullFixture['events'] as $index => &$event) {
+    $event['previous_event_hash'] = $previous;
+    unset($event['event_hash']);
+    $event['event_hash'] = hash('sha256', ExperimentEventLedger::canonicalJson($event));
+    $previous = $event['event_hash'];
+}
+unset($event);
+$nullTransfer = $engine->replay($nullFixture['events'], $previous);
+al252Check($nullTransfer['report']['metrics']['transfer_class'] === 'NULL_WITHIN_DECLARED_TOLERANCE', 'preregistered null tolerance is applied symmetrically');
+
+$badOutcomeFixture = al252Fixture(['target_success' => 1]);
+$badOutcome = $engine->replay($badOutcomeFixture['events'], $badOutcomeFixture['head_hash']);
+al252Check($badOutcome['status'] === 'AL252_OUTCOME_INVALID', 'non-boolean binary outcome is rejected');
+
+$badVersionFixture = al252Fixture([], ['schema_version' => '9.9.9']);
+$badVersion = $engine->replay($badVersionFixture['events'], $badVersionFixture['head_hash']);
+al252Check($badVersion['status'] === 'AL252_EVALUATION_SPEC_INVALID', 'unknown AL-250 payload version is rejected');
+
+$runMismatch = al252Fixture();
+$runMismatch['events'][7]['payload']->run_id = 'RUN-OTHER';
+$previous = ExperimentEventLedger::GENESIS_HASH;
+foreach ($runMismatch['events'] as $index => &$event) {
+    $event['previous_event_hash'] = $previous;
+    unset($event['event_hash']);
+    $event['event_hash'] = hash('sha256', ExperimentEventLedger::canonicalJson($event));
+    $previous = $event['event_hash'];
+}
+unset($event);
+$runMismatchReport = $engine->replay($runMismatch['events'], $previous);
+al252Check($runMismatchReport['status'] === 'AL252_EXPERIMENT_LIFECYCLE_INVALID', 'cross-run result reference is rejected by AL-183');
+
+$missingOutcomeReason = al252Fixture([
+    'outcome_status' => 'CENSORED',
+    'reason' => '',
+]);
+$missingReasonReport = $engine->replay($missingOutcomeReason['events'], $missingOutcomeReason['head_hash']);
+al252Check($missingReasonReport['status'] === 'AL252_OUTCOME_INVALID', 'censored outcome requires an explicit reason');
+
 echo "PASS: AL-252 transfer evaluation replay checks\n";
