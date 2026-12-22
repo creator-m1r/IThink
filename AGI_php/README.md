@@ -965,3 +965,14 @@ Focused harness: `tests/al272_68_atomic_did_persistence.php` (28 authored assert
 It does not resolve external references, verify source authenticity or stored hashes, execute formal/statistical/causal reasoning, approve owner reviews, persist dossiers or promote canonical knowledge. Report boundaries remain `scientific_validation=NOT_PERFORMED`, `canonical_promotion=NOT_PROMOTED`, `execution_authorization=NOT_AUTHORIZED`.
 
 Focused harness: `tests/al272_69_derived_insight_dossier_validator.php` (67 authored assertions; NOT RUN). EXP-193: 75 scenarios, NOT_STARTED. PHP lint, local runtime and test outcomes are NOT VERIFIED. No migration or parallel knowledge store was added; CI was not invoked.
+
+
+## AL-AR04-272-70 — Derived Insight Dossier Assembly Service
+
+Analysis\DerivedInsightDossierAssemblyService::assembleAndPersist() coordinates the existing AL-272-69 structural validator and AL-272-68 atomic Memory Core repository. It validates the exact supplied dossier, checks the candidate-only payload lifecycle, verifies canonical hash agreement, preflights dossier ID/revision against the actual Memory Core record, partitions owner references, requires exactly one persisted graph node per Memory Core input, and derives deterministic revision-scoped relation IDs.
+
+The first slice supports only owner_id=memory_core. External-owner or mixed-owner inputs return OWNER_ADAPTER_REQUIRED and are never shadow-copied or partially persisted. The service delegates the single atomic write to MemoryRepository::storeRecordWithRelations(); it does not introduce a migration or a second knowledge store.
+
+The service preserves scientific_validation=NOT_PERFORMED, canonical_promotion=NOT_PROMOTED and execution_authorization=NOT_AUTHORIZED. Current Memory Core persistence accepts only lifecycle_status=CANDIDATE; other validator-safe lifecycle states are rejected rather than silently rewritten.
+
+Focused harness: tests/al272_70_derived_insight_dossier_assembly.php (44 authored assertions; NOT RUN). EXP-194: 77 scenarios, NOT_STARTED. PHP lint and local tests are NOT RUN; GitHub Actions/CI were not invoked.
