@@ -156,9 +156,20 @@ final class ComparativeNeurofunctionalCoordinator
                 continue;
             }
 
+            $sourceModuleId = $signal['source_module_id'] ?? 'EXTERNAL';
+            if (!is_string($sourceModuleId)
+                || ($sourceModuleId !== 'EXTERNAL' && !isset($moduleMap[$sourceModuleId]))) {
+                $rejected[] = [
+                    'code' => 'SIGNAL_SOURCE_MODULE_UNKNOWN',
+                    'signal_id' => $signal['signal_id'],
+                    'source_module_id' => $sourceModuleId,
+                ];
+                continue;
+            }
+
             $matched = 0;
             foreach ($connections as $connection) {
-                if ($connection['from_module_id'] !== 'EXTERNAL'
+                if ($connection['from_module_id'] !== $sourceModuleId
                     || $connection['signal_type'] !== $signal['signal_type']) {
                     continue;
                 }
@@ -179,6 +190,7 @@ final class ComparativeNeurofunctionalCoordinator
                         . $connection['connection_id'] . '|' . $target['module_id']),
                     'signal_id' => $signal['signal_id'],
                     'signal_type' => $signal['signal_type'],
+                    'source_module_id' => $sourceModuleId,
                     'target_module_id' => $target['module_id'],
                     'input_port' => $connection['input_port'],
                     'payload' => $signal['payload'],
@@ -232,6 +244,7 @@ final class ComparativeNeurofunctionalCoordinator
                 || !is_string($report['claim_key'] ?? null)
                 || trim($report['claim_key']) === ''
                 || !is_string($report['polarity'] ?? null)
+                || trim($report['polarity']) === ''
                 || !is_array($report['evidence'] ?? null)
                 || !array_is_list($report['evidence'])
                 || !is_array($report['source_lineage'] ?? null)
