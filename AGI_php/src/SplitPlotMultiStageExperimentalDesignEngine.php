@@ -35,7 +35,7 @@ final class SplitPlotMultiStageExperimentalDesignEngine
             else $levelIds[$id] = $i;
             $parent = $level['parent_unit_level_id'] ?? null;
             if ($i === 0 && $parent !== null) $issues[] = $this->issue('ROOT_PARENT_MUST_BE_NULL', $path . '.parent_unit_level_id');
-            if ($i > 0 && (!is_string($parent) || !isset($levelIds[$parent]))) $issues[] = $this->issue('PARENT_LEVEL_MUST_PRECEDE_CHILD', $path . '.parent_unit_level_id');
+            if ($i > 0 && (!is_string($parent) || !isset($levelIds[$parent]) || $levelIds[$parent] >= $i)) $issues[] = $this->issue('PARENT_LEVEL_MUST_PRECEDE_CHILD', $path . '.parent_unit_level_id');
             $rep = $level['replicates_per_parent'] ?? 1;
             if (!is_int($rep) || $rep < 1) $issues[] = $this->issue('REPLICATES_INVALID', $path . '.replicates_per_parent');
             if (!in_array($level['unit_type'] ?? null, ['WHOLE_PLOT','SUBPLOT','SUB_SUBPLOT','BATCH','LOT','SAMPLE','CUSTOM'], true)) $issues[] = $this->issue('UNIT_TYPE_INVALID', $path . '.unit_type');
@@ -69,8 +69,12 @@ final class SplitPlotMultiStageExperimentalDesignEngine
         foreach ($unitLevels as $levelIndex => $level) {
             $levelId = $level['unit_level_id'];
             $localFactors = $factorsByLevel[$levelId] ?? [];
-            $combinations = $this->cartesian($localFactors);
             $replicates = $level['replicates_per_parent'] ?? 1;
+            $combinationCount = $this->combinationCount($localFactors, $maxUnits);
+            if ($combinationCount === null || $combinationCount > intdiv($maxUnits, max(1, count($contexts) * $replicates)) || count($contexts) * $combinationCount * $replicates > $maxRuns || count($allUnits) + count($contexts) * $combinationCount * $replicates > $maxUnits) {
+                return $this->report('RESOURCE_LIMIT_EXCEEDED', [$this->issue('DESIGN_STAGE_EXCEEDS_LIMIT_BEFORE_MATERIALIZATION', 'unit_levels.' . $levelIndex)], null);
+            }
+            $combinations = $this->cartesian($localFactors);
             $nextContexts = [];
             $stageUnits = [];
             foreach ($contexts as $contextIndex => $context) {
@@ -182,6 +186,16 @@ final class SplitPlotMultiStageExperimentalDesignEngine
         return $this->report('GENERATED', [], $result);
     }
 
+    private function combinationCount(array $factors, int $limit): ?int
+    {
+        $count = 1;
+        foreach ($factors as $factor) {
+            $levelCount = count($factor['levels']);
+            if ($levelCount < 1 || $count > intdiv($limit, $levelCount)) return null;
+            $count *= $levelCount;
+        }
+        return $count;
+    }
     private function cartesian(array $factors): array
     {
         $rows = [[]];
