@@ -81,6 +81,8 @@ al263Check($adapter->algorithmVersion() === '1.0.0', 'adapter pins AL-231 versio
 al263Check($adapter->requiredContextKeys() === ['al231_input', 'evidence_bundle'], 'adapter declares exact required inputs');
 al263Check($result['status'] === 'CONCERN', 'complete coded matrix is never reported as scientific PASS');
 al263Check($result['evidence_refs'] === ['EVID-1@7'], 'evidence version reference is preserved exactly');
+al263Check(($result['matrix_report']['analysis_contract'] ?? null) === 'AL-AR04-231', 'complete immutable AL-231 report is exposed for persistence');
+al263Check(($result['matrix_report']['decision'] ?? null) === 'NO_HYPOTHESIS_SELECTED', 'persistable report preserves no-winner decision');
 al263Check(count($result['findings']) >= 9, 'result exposes matrix status, counts and non-selection');
 al263Check(in_array('No hypothesis selected; no ranking or probability generated.', $result['findings'], true), 'adapter preserves no-winner boundary');
 al263Check(str_contains(implode(' ', $result['limitations']), 'complete matrix as confirmation'), 'adapter states that completeness is not confirmation');
@@ -136,4 +138,4 @@ al263Check($delegated['status'] === 'CONCERN', 'AL-262 registry delegates the AL
 al263Check($delegated['provider_id'] === 'AL-AR04-231', 'AL-262 provider binds exact AL-231 algorithm identity');
 al263Check($delegated['evidence_refs'] === ['EVID-1@7'], 'AL-262 provider preserves AL-231 evidence references');
 
-echo "AL-263 AL-231 adapter harness: 17 assertions authored; NOT RUN.\\n";
+echo "AL-263 AL-231 adapter harness: 19 assertions authored; NOT RUN.\\n";
