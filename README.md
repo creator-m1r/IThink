@@ -616,3 +616,9 @@ AL-186: спецификация L1 и начальный PHP-срез (Environm
 
 - [AL-AR04-272-60 — Counterfactual Reasoning, Alternative Worlds and Scenario Simulation](docs/architecture/00AR-04_AL-AR04-272-60_COUNTERFACTUAL_REASONING_ALTERNATIVE_WORLDS_AND_SCENARIO_SIMULATION.md) — изолированные альтернативные состояния мира, явные вмешательства, причинное распространение последствий, симуляция, неопределённость, сравнение сценариев и проверка достоверности моделей.
 - [EXP-184 — проверка контрфактического рассуждения](docs/experiments/184_AL272_60_COUNTERFACTUAL_REASONING_VALIDATION_PLAN.md) — 320 сценариев, NOT_STARTED.
+
+
+## Причинное планирование и оптимизация достижения целей
+
+- [AL-AR04-272-61 — Causal Planning, Goal-Directed Intervention and Consequence Optimization](docs/architecture/00AR-04_AL-AR04-272-61_CAUSAL_PLANNING_GOAL_DIRECTED_INTERVENTION_AND_CONSEQUENCE_OPTIMIZATION.md) — формализация целей, контракты действий, обратное регрессионное планирование, прямое причинное распространение последствий, временные и ресурсные ограничения, риск, неопределённость, многокритериальное сравнение и управляемая передача плана.
+- [EXP-185 — проверка причинного планирования](docs/experiments/185_AL272_61_CAUSAL_PLANNING_VALIDATION_PLAN.md) — 320 сценариев, NOT_STARTED.
