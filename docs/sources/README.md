@@ -18,6 +18,7 @@
 | [01_KEY_SCIENTIFIC_SOURCES.md](01_KEY_SCIENTIFIC_SOURCES.md) | Курируемый список ключевых научных источников |
 | [02_OPEN_QUESTIONS_AND_HYPOTHESES.md](02_OPEN_QUESTIONS_AND_HYPOTHESES.md) | Открытые вопросы и явно помеченные гипотезы |
 | [05_CONTEXTUAL_EPISODIC_MEMORY_AND_RECONSTRUCTION.md](05_CONTEXTUAL_EPISODIC_MEMORY_AND_RECONSTRUCTION.md) | Исследования контекстной и эпизодической памяти; научные основания AL-177 |
+| [06_MEMORY_CONSOLIDATION_REPLAY_AND_CATEGORY_LEARNING.md](06_MEMORY_CONSOLIDATION_REPLAY_AND_CATEGORY_LEARNING.md) | Replay, системная консолидация, гибкость памяти и образование категорий; AL-178 |
 | `03_SOURCE_CARDS/` | (будет создаваться) индивидуальные карточки источников и их связи с алгоритмами. Каталог ещё не создан, поэтому ссылка на него не оформляется как переход |
 
 ## Преобразование исторического опыта
