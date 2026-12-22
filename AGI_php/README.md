@@ -318,6 +318,7 @@ The CLI initializes a local SQLite database at `var/memory/ithink.sqlite` and pa
 - Knowledge repository: `src/Memory/MemoryRepository.php`
 - Legacy seed importer: `src/Memory/MemoryBootstrap.php`
 - Explicit initialization: `php bin/memory-init.php`
+- Migration 009: `../database/schema/009_experiment_event_ledger.sql` — append-only experiment event history and local hash-chain integrity
 
 The Engine's episodic buffer and structured rule store use SQL when a repository is injected. Tests or isolated callers that instantiate `Engine` without a repository retain the in-memory adapter. This is a deliberate dependency-injection boundary, not a second production knowledge store.
 
