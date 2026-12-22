@@ -950,3 +950,9 @@ A ready case means `READY_FOR_AL122_REVIEW_ONLY`; it is not a latent-factor disc
 Focused harness: 54 assertions authored (34 direct checks + 20 rejection scenarios), NOT RUN. EXP-147: 40 scenarios, NOT_STARTED. PHP lint, full suite and CI NOT RUN.
 
 See [AL-271 architecture](../docs/architecture/AL-AR04-271/00AR-04_AL-AR04-271_LATENT_FACTOR_RESEARCH_INTAKE.md) and [EXP-147](../docs/experiments/147_AL271_LATENT_FACTOR_RESEARCH_INTAKE_VALIDATION_PLAN.md).
+
+## AL-AR04-272-68 — Atomic Derived Insight Dossier Persistence
+
+`MemoryRepository::storeRecordWithRelations()` is the first narrow persistence primitive for candidate Derived Insight Dossiers. It resolves exact Memory Core input revisions and SHA-256 hashes, then commits the dossier version, revision-scoped `derived_insight_input` projections and one audit event in one transaction. Identical retries are idempotent; changed content appends a version; relation-envelope conflicts are rejected. Candidate status is enforced and persistence does not claim scientific validation or canonical promotion.
+
+Focused harness: `tests/al272_68_atomic_did_persistence.php` (20 authored assertions, NOT RUN). The test script uses the existing `database/schema/001_memory_core.sql` in an isolated in-memory SQLite database. PHP lint, local runtime and PDO SQLite availability are NOT VERIFIED. EXP-192's 64 scenarios remain NOT_STARTED. No new migration was created and GitHub Actions/CI were not invoked.
