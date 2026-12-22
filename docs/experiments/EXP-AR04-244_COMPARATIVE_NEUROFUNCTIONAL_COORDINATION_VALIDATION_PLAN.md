@@ -51,6 +51,7 @@
 | EXP-AR04-244-22 | Прогноз и наблюдение с одинаковыми типом, единицей и значением | EXACT_MATCH |
 | EXP-AR04-244-23 | Прогноз и наблюдение с разными representation_id/unit | NOT_COMPARABLE_TYPE_OR_UNIT_MISMATCH |
 | EXP-AR04-244-24 | Прогноз и наблюдение одного типа с разным значением | STRUCTURAL_MISMATCH |
+| EXP-AR04-244-25 | Сигнал от зарегистрированного, но выключенного локального источника | SOURCE_MODULE_DISABLED |
 
 ## Критерии приёмки
 
@@ -66,5 +67,5 @@
 
 ## Фактический статус
 
-Все 24 сценария — **NOT_STARTED**. PHP lint, unit execution и runtime integration не запускались. Отсутствие запуска не является успешным результатом. SQL integration и когнитивный runtime hand-off находятся вне текущей фикстуры и требуют отдельных планов.
+Все 25 сценариев — **NOT_STARTED**. PHP lint, unit execution и runtime integration не запускались. Отсутствие запуска не является успешным результатом. SQL integration и когнитивный runtime hand-off находятся вне текущей фикстуры и требуют отдельных планов.
 
