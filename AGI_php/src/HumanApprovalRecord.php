@@ -423,7 +423,6 @@ final class HumanApprovalRecord
             }
         }
         if (!in_array($decision['decision'] ?? null, ['APPROVE', 'REJECT', 'REQUEST_MORE_EVIDENCE'], true)
-            || !in_array($decision['decision'], ['APPROVE', 'REJECT', 'REQUEST_MORE_EVIDENCE'], true)
             || !is_string($decision['decision_id'] ?? null)
             || preg_match('/^[A-Za-z0-9][A-Za-z0-9._:-]{7,199}$/', $decision['decision_id']) !== 1
             || !is_string($decision['nonce'] ?? null)
