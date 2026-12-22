@@ -1,6 +1,6 @@
 # EXP-118 — план валидации AL-186: вычислительная среда и независимое воспроизведение
 
-**Версия:** 1.3.0  
+**Версия:** 1.4.0  
 **Статус:** NOT_STARTED. Сценарии описаны; запуск не заявляется.  
 **Связанный алгоритм:** AL-186.  
 **Источник:** Research 14.  
@@ -154,7 +154,7 @@
 154. Неканонизируемый source report возвращает REPORT_BUILD_FAILED.
 155. Malformed issues/warnings collections не должны приводить к partial success или выбрасыванию неперехваченного исключения.
 156. Positive source status при false/missing critical check не может быть отображён как положительный report verdict.
-157. Positive source status без required_match_comparisons=ALL_MATCHED, artifact_verification=VERIFIED или zero acceptance criteria не принимается как REPRODUCED.
+157. Positive source status без required_match_comparisons=ALL_MATCHED, artifact_verification=VERIFIED или acceptance_criteria.status=ALL_PASSED при непустом наборе критериев не принимается как REPRODUCED.
 158. Malformed nested verifier sections (checks, comparisons, acceptance criteria, artifact verification or claims) блокируют positive report verdict без uncaught exception.
 
 
