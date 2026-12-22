@@ -280,7 +280,7 @@ final class AL231MatrixMemoryBridge
                 'assignments' => $cell['assignments'] ?? [],
             ];
         }
-        if ($expectedCells !== $storedCells) {
+        if (HypothesisMemoryRepository::encode($expectedCells) !== HypothesisMemoryRepository::encode($storedCells)) {
             throw new RuntimeException('AL264_MATRIX_CELL_READBACK_CONTENT_MISMATCH');
         }
         return [
