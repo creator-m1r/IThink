@@ -812,3 +812,14 @@ AL-259 `IndependentReplayExecutionVerifier` is a read-only verifier for detached
 Verdicts are bounded to one original run, one replay run, one sealed ReplayPlan and its declared criteria: REPRODUCED, PARTIAL, NOT_REPRODUCED, INCONCLUSIVE or INVALID_EVIDENCE. Reproduction never establishes scientific validity, hypothesis truth or universal reproducibility and never promotes knowledge.
 
 The focused harness contains 20 authored preflight assertions and remains NOT RUN. EXP-136's 40 scenarios remain NOT_STARTED. No PHP lint, full suite or CI was run. See [AL-260 architecture](../docs/architecture/AL-AR04-260/00AR-04_AL-AR04-260_INDEPENDENT_SCIENTIFIC_REPRODUCTION_COMPARATOR.md) and [EXP-136](../docs/experiments/136_AL260_INDEPENDENT_SCIENTIFIC_REPRODUCTION_VALIDATION_PLAN.md).
+
+
+## AL-AR04-261 — Independent Scientific Claim Assessment
+
+`IndependentScientificClaimAssessment` is an orchestration/evidence gate, not a new statistical or causal inference engine. It requires a versioned claim, operational definitions, predictions, falsifiers, a versioned evidence bundle, independently attested AL-260 report, and (for confirmatory mode) an independently witnessed preregistration plan.
+
+Ten dimensions are delegated to versioned adapters for the existing AL-123, AL-037, AL-053, AL-054, AL-070, AL-231 and AL-239 algorithms: operationalization; provenance/protocol fidelity; measurement/uncertainty; sampling/selection; statistical robustness; causal identification; competing explanations/falsifiers; cross-study independence; replication scope; applicability/transportability.
+
+PASS requires exact evidence ID/version references and VERIFIED evidence. A p-value alone cannot establish a claim. Computational reproduction is not independent replication. Verdicts are SUPPORTED_WITHIN_DECLARED_SCOPE, SUPPORTED_WITH_LIMITATIONS, INSUFFICIENT_SUPPORT, INCONCLUSIVE or INVALID_EVIDENCE; none asserts absolute truth or promotes knowledge.
+
+The focused harness contains 28 authored preflight assertions and remains NOT RUN. EXP-137's 40 scenarios remain NOT_STARTED. PHP lint, full suite and CI were not run. No SQL migration or experiment execution was introduced. See [AL-261 architecture](../docs/architecture/AL-AR04-261/00AR-04_AL-AR04-261_INDEPENDENT_SCIENTIFIC_CLAIM_ASSESSMENT.md) and [EXP-137](../docs/experiments/137_AL261_INDEPENDENT_SCIENTIFIC_CLAIM_ASSESSMENT_VALIDATION_PLAN.md).
