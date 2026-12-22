@@ -151,8 +151,20 @@ final class HumanApprovalRecord
             $eventData = is_object($event) ? get_object_vars($event) : (is_array($event) ? $event : []);
             $payload = $eventData['payload'] ?? null;
             $payloadData = is_object($payload) ? get_object_vars($payload) : (is_array($payload) ? $payload : []);
-            $recordedNonce = $payloadData['approval_record']['decision']['nonce']
-                ?? $payloadData['decision']['nonce']
+            $approvalRecord = $payloadData['approval_record'] ?? null;
+            $approvalRecordData = is_object($approvalRecord)
+                ? get_object_vars($approvalRecord)
+                : (is_array($approvalRecord) ? $approvalRecord : []);
+            $recordedDecision = $approvalRecordData['decision'] ?? null;
+            $recordedDecisionData = is_object($recordedDecision)
+                ? get_object_vars($recordedDecision)
+                : (is_array($recordedDecision) ? $recordedDecision : []);
+            $directDecision = $payloadData['decision'] ?? null;
+            $directDecisionData = is_object($directDecision)
+                ? get_object_vars($directDecision)
+                : (is_array($directDecision) ? $directDecision : []);
+            $recordedNonce = $recordedDecisionData['nonce']
+                ?? $directDecisionData['nonce']
                 ?? $payloadData['nonce']
                 ?? null;
             if (($eventData['event_type'] ?? null) === 'REVIEW_DECISION_RECORDED'
