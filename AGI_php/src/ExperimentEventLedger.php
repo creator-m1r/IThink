@@ -425,7 +425,7 @@ final class ExperimentEventLedger
 
     private function validIdentifier(string $value): bool
     {
-        return trim($value) !== '' && strlen($value) <= 200 && !str_contains($value, "\0");
+        return trim($value) !== '' && $value === trim($value) && strlen($value) <= 200 && !str_contains($value, "\0");
     }
 
     private function validTimestamp(string $value): bool
