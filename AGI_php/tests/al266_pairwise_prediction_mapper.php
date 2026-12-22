@@ -23,9 +23,29 @@ function al266Rejects(callable $operation, string $message, string $fragment): v
     throw new RuntimeException('AL-266 TEST FAIL: ' . $message . ' (no exception)');
 }
 
+function al266Canonical(mixed $value): string
+{
+    $sort = static function (mixed $item) use (&$sort): mixed {
+        if (!is_array($item)) {
+            return $item;
+        }
+        if (!array_is_list($item)) {
+            ksort($item, SORT_STRING);
+        }
+        foreach ($item as $key => $child) {
+            $item[$key] = $sort($child);
+        }
+        return $item;
+    };
+    $json = json_encode($sort($value), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRESERVE_ZERO_FRACTION);
+    if (!is_string($json)) {
+        throw new RuntimeException('AL-266 TEST FIXTURE CANONICALIZATION FAILED');
+    }
+    return $json;
+}
+
 $intake = [
     'format' => 'ithink.al231-disagreement-research-intake/1',
-    'packet_sha256' => str_repeat('a', 64),
     'source_matrix' => [
         'matrix_id' => 'M-266',
         'matrix_version' => '7',
@@ -65,6 +85,7 @@ $predictions = [
         'assumptions' => ['calibration valid'],
     ],
 ];
+$intake['packet_sha256'] = hash('sha256', al266Canonical($intake));
 $mapper = new AL123PairwisePredictionMapper();
 $result = $mapper->map($intake, $predictions, $context);
 al266Check($result['format'] === 'ithink.al123-pairwise-prediction-map/1', 'output contract is versioned');
@@ -137,5 +158,12 @@ al266Rejects(
     'missing units are rejected',
     'AL266_PREDICTION_FIELD_REQUIRED_UNIT'
 );
+$tamperedIntake = $intake;
+$tamperedIntake['hypotheses'][0]['statement'] = 'Changed after packet digest creation.';
+al266Rejects(
+    static fn () => $mapper->map($tamperedIntake, $predictions, $context),
+    'tampered AL-265 packet is rejected before mapping',
+    'AL266_AL265_PACKET_DIGEST_MISMATCH'
+);
 
-echo "AL-266 pairwise prediction mapper harness: 30 assertions authored; NOT RUN.\n";
+echo "AL-266 pairwise prediction mapper harness: 31 assertions authored; NOT RUN.\n";
