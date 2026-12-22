@@ -11,7 +11,7 @@ use InvalidArgumentException;
  * This component does not discover, instantiate, estimate or assert a latent
  * variable. It validates an AL-270 coverage-gap artifact against its original
  * immutable input manifests, groups co-occurring unexplained observations by
- * exact declared context, and routes only sufficiently audited cases to AL-89.
+ * exact declared context, and routes only sufficiently audited cases to AL-122 review.
  *
  * It deliberately does not call the legacy AL-131 generateCandidate() or
  * evaluateCandidate() heuristics. It does not treat an interval coverage gap
@@ -137,7 +137,7 @@ final class AL123LatentFactorResearchIntakeCompiler
             } elseif ($alternativeGate === 'ALL_ALTERNATIVES_ASSESSED_ABSENT' && !$holdoutReady) {
                 $caseStatus = 'BLOCKED_HOLDOUT_PROTOCOL_INVALID';
             } elseif ($alternativeGate === 'ALL_ALTERNATIVES_ASSESSED_ABSENT') {
-                $caseStatus = 'READY_FOR_AL89_REVIEW_ONLY';
+                $caseStatus = 'READY_FOR_AL122_REVIEW_ONLY';
             }
 
             $caseId = 'LFC-INTAKE-' . substr(hash('sha256', $this->canonicalJson([
@@ -161,8 +161,8 @@ final class AL123LatentFactorResearchIntakeCompiler
                 'grouping_method' => 'EXACT_CANDIDATE_TIME_WINDOW_AND_TYPED_CONDITIONS; NO_STATISTICAL_CLUSTERING',
                 'alternative_audits' => $audit['alternative_audits'],
                 'latent_factor_status' => 'NOT_ESTABLISHED_BY_AL270_COVERAGE_GAP',
-                'required_next_competence' => 'AL-89_LATENT_FACTOR_CANDIDATE_DISCOVERY',
-                'required_parallel_review' => ['AL-122', 'AL-130', 'AL-041'],
+                'required_next_competence' => 'AL-122-07_08_LATENT_COMMON_FACTOR_CANDIDATE_AND_MODEL_COMPARISON',
+                'required_parallel_review' => ['AL-130', 'AL-131', 'AL-041'],
                 'candidate_generation_performed' => false,
                 'latent_variable_entity_created' => false,
                 'causal_edges_created' => false,
@@ -195,11 +195,13 @@ final class AL123LatentFactorResearchIntakeCompiler
             'intake_case_count' => count($cases),
             'intake_cases' => $cases,
             'routing' => [
-                'latent_factor_candidate_discovery' => 'AL-89_REVIEW_REQUIRED',
+                'latent_factor_candidate_discovery' => 'AL-122-07_08_REVIEW_REQUIRED',
                 'latent_cause_measurement_artifact_and_selection_differentiation' => 'AL-122',
                 'structured_discrepancy_diagnosis' => 'AL-130',
                 'full_scientific_interpretation' => 'AL-041',
-                'hypothesis_governance' => 'AL-131_AND_AL-123_REVIEW; LEGACY_HEURISTIC_NOT_INVOKED',
+                'hypothesis_governance' => 'AL-131_GOVERNED_REVIEW; LEGACY_HEURISTIC_NOT_INVOKED',
+                'dynamic_state_estimation' => 'AL-164_ONLY_AFTER_CANDIDATE_REGISTRATION_AND_MODEL_CONTRACT',
+                'measurement_construct_validity' => 'AL-210_WHEN_MULTI_METHOD_CONSTRUCT_CLAIMED',
             ],
             'epistemic_boundaries' => [
                 'latent_factor_discovered' => false,
