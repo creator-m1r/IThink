@@ -129,6 +129,13 @@ final class ExecutionRecordValidator
         }
 
         $this->validateSteps($record['step_records'] ?? null, $issues);
+        if (($record['run_status'] ?? null) === 'SUCCEEDED' && is_array($record['step_records'] ?? null)) {
+            foreach ($record['step_records'] as $index => $step) {
+                if (is_array($step) && in_array($step['status'] ?? null, ['FAILED', 'ABORTED', 'TIMED_OUT'], true)) {
+                    $issues[] = $this->issue('SUCCESS_RUN_CONTAINS_FAILED_STEP', 'step_records[' . $index . '].status');
+                }
+            }
+        }
         $this->validateEventRefs($record['event_refs'] ?? null, $issues);
 
         if (($record['package_id'] ?? null) !== null && !$this->nonEmpty($record['package_id'])) {
@@ -255,8 +262,8 @@ final class ExecutionRecordValidator
 
     private function validateSteps(mixed $steps, array &$issues): void
     {
-        if (!is_array($steps) || !array_is_list($steps)) {
-            $issues[] = $this->issue('STEP_RECORDS_MUST_BE_LIST', 'step_records');
+        if (!is_array($steps) || !array_is_list($steps) || $steps === []) {
+            $issues[] = $this->issue('STEP_RECORDS_MUST_BE_NON_EMPTY_LIST', 'step_records');
             return;
         }
         $seen = [];
@@ -304,7 +311,8 @@ final class ExecutionRecordValidator
 
     private function validateEventRefs(mixed $refs, array &$issues): void
     {
-        if (!is_array($refs) || !array_is_list($refs)) {
+        if (!is_array($refs) || !array_is_list($refs) || $refs === []) {
+            $issues[] = $this->issue('EVENT_REFERENCES_MUST_BE_NON_EMPTY_LIST', 'event_refs');
             return;
         }
         $seen = [];
