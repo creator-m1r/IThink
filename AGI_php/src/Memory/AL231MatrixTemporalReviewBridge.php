@@ -219,8 +219,9 @@ final class AL231MatrixTemporalReviewBridge
         foreach (['LEFT' => [$leftId, $left], 'RIGHT' => [$rightId, $right]] as $side => [$expectedHypothesisId, $expectedSnapshot]) {
             $item = $snapshotBySide[$side] ?? null;
             if (!is_array($item)
+                || !is_array($item['hypothesis'] ?? null)
                 || ($item['hypothesis_id'] ?? null) !== $expectedHypothesisId
-                || HypothesisMemoryRepository::encode($item['hypothesis'] ?? []) !== HypothesisMemoryRepository::encode($expectedSnapshot)
+                || HypothesisMemoryRepository::encode($item['hypothesis']) !== HypothesisMemoryRepository::encode($expectedSnapshot)
                 || !hash_equals(hash('sha256', $this->canonicalJson($expectedSnapshot)), (string) ($item['snapshot_sha256'] ?? ''))) {
                 throw new InvalidArgumentException('AL264_PAIRWISE_SNAPSHOT_DOES_NOT_MATCH_PARENT_MATRIX');
             }
