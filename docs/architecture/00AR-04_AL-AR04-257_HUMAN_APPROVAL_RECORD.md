@@ -383,6 +383,11 @@ REJECT и REQUEST_MORE_EVIDENCE также сохраняются как под�
 98. AL-258 обязан независимо проверять sandbox enforcement.
 99. AL-258 обязан отказать при истёкшем, отозванном или уже использованном решении.
 100. Любое расширение ролей, scopes или алгоритмов требует отдельного review и тестов.
+101. Проверка report_sha256 подтверждает целостность тела, но не происхождение AL-256 report.
+102. Human signature связывает решение с точным report digest, но не удостоверяет, кто вычислил report.
+103. AL-258 обязан повторно собрать AL-255 request и AL-256 report из source bundle и target manifest.
+104. Certificate revocation status остаётся UNKNOWN_NOT_CHECKED до отдельного trusted revocation adapter.
+105. APPROVED_REVOCATION_UNCHECKED не является executor permit и не может запускать workflow.
 
 ## 14. Следующий этап
 
