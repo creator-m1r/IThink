@@ -80,6 +80,15 @@ final class CrossOwnerDossierPersistenceService
 
         $dossierCanonical = MemoryRepository::encodeCanonical($dossier);
         $dossierHash = hash('sha256', $dossierCanonical);
+        $structuralReport = (new DerivedInsightDossierValidator())->validate($dossier);
+        if (($structuralReport['valid'] ?? false) !== true
+            || ($structuralReport['persistable'] ?? false) !== true
+            || !in_array($structuralReport['status'] ?? null, ['STRUCTURALLY_VALID', 'STRUCTURALLY_INCOMPLETE'], true)
+            || ($structuralReport['canonical_sha256'] ?? null) !== $dossierHash
+            || ($structuralReport['scientific_validation'] ?? null) !== 'NOT_PERFORMED'
+            || ($structuralReport['canonical_promotion'] ?? null) !== 'NOT_PROMOTED') {
+            return $this->rejected('DID_PROVENANCE_DOSSIER_NOT_PERSISTABLE');
+        }
         if (strlen($dossierCanonical) > self::MAX_DOSSIER_BYTES) {
             return $this->rejected('DID_PROVENANCE_RESOURCE_BUDGET_EXCEEDED');
         }
