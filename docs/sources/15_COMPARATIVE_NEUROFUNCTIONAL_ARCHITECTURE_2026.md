@@ -1,7 +1,7 @@
-# Научные основания AL-AR04-122: сравнительная нейрофункциональная архитектура
+# Научные основания AL-AR04-244: сравнительная нейрофункциональная архитектура
 
 **Дата доступа:** 2026-12-22  
-**Связанный алгоритм:** [AL-AR04-122](../architecture/00AR-04_AL-AR04-122_COMPARATIVE_NEUROFUNCTIONAL_ARCHITECTURE_DISTRIBUTED_CIRCUITS_AND_GLOBAL_COORDINATION.md)  
+**Связанный алгоритм:** [AL-AR04-244](../architecture/00AR-04_AL-AR04-244_COMPARATIVE_NEUROFUNCTIONAL_ARCHITECTURE_DISTRIBUTED_CIRCUITS_AND_GLOBAL_COORDINATION.md)  
 **Статус:** обзор источников и контролируемый инженерный перенос; не доказательство биологической эквивалентности IThink.
 
 ## 1. Человеческий мозг: распределённые системы памяти и контроля
@@ -23,7 +23,7 @@
 
 4. **Revisiting the Functional Anatomy of the Human Brain: Toward a Meta-Networking Theory of Cerebral Functions.** *Physiological Reviews* (2020). DOI: https://doi.org/10.1152/physrev.00033.2019  
    Обзор функциональных систем, включая сенсомоторную когницию, рабочую и эпизодическую память и распределённые взаимодействия.  
-   **Поддерживает:** общий сетевой принцип AL-AR04-122.  
+   **Поддерживает:** общий сетевой принцип AL-AR04-244.  
    **Ограничение:** широкая интегративная карта, а не исчерпывающая модель причинной архитектуры.
 
 5. Miller, E. K. & Cohen, J. D. (2001). **An Integrative Theory of Prefrontal Cortex Function.** *Annual Review of Neuroscience*, 24, 167–202. DOI: https://doi.org/10.1146/annurev.neuro.24.1.167  
