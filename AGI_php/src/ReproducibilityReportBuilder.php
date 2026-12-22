@@ -1,0 +1,297 @@
+<?php
+declare(strict_types=1);
+
+namespace IThink\AgiPhp;
+
+/**
+ * AL-186.9 — renders a bounded, auditable report from a verifier result.
+ *
+ * This class does not inspect or re-verify the original evidence bundle. It
+ * preserves the verifier's verdict and provenance, explains known checks,
+ * and makes missing/unsupported claims visible. It never upgrades a verdict.
+ */
+final class ReproducibilityReportBuilder
+{
+    public const VERSION = 'AL-186-PHP-0.1.0';
+    private const SOURCE_SCHEMA = 'ithink.reproducibility-evidence-report';
+
+    /** @var array<string,string> */
+    private const CHECK_DESCRIPTIONS = [
+        'original_record_valid' => 'The original execution record passed structural validation.',
+        'replay_record_valid' => 'The replay execution record passed structural validation.',
+        'original_manifest_valid' => 'The original environment manifest passed structural validation.',
+        'replay_manifest_valid' => 'The replay environment manifest passed structural validation.',
+        'workflow_valid' => 'The frozen workflow definition passed structural validation.',
+        'workflow_definition_digest_valid' => 'The canonical workflow definition digest matches its declared digest.',
+        'replay_plan_valid' => 'The sealed replay plan passed structural validation.',
+        'record_links_valid' => 'Run, experiment, workflow and environment references are mutually consistent.',
+        'manifest_digests_valid' => 'The environment manifest digests match the execution records.',
+        'artifact_bytes_verified' => 'All artifact bytes supplied to the verifier passed the declared integrity checks.',
+        'al182_history_valid' => 'The supplied AL-182 event export is internally consistent with its supplied head hash.',
+        'plan_event_references_valid' => 'Replay plan event references resolve into the supplied event history.',
+        'record_event_references_valid' => 'Execution record event references resolve into the supplied event history.',
+        'original_record_head_matches_event_refs' => 'The original record head hash matches its terminal referenced event.',
+        'replay_record_head_matches_event_refs' => 'The replay record head hash matches its terminal referenced event.',
+        'plan_preregistered_before_replay' => 'The plan registration event precedes the replay in the supplied event history.',
+        'plan_created_after_original' => 'The declared plan creation time follows the original run completion.',
+        'environment_assessment_available' => 'An environment-independence assessment was produced; its conclusion remains a separate dimension.',
+        'required_matches_passed' => 'All declared required-match comparisons passed.',
+    ];
+
+    /** @param array<string,mixed> $evidenceReport
+     *  @return array<string,mixed>
+     */
+    public function build(array $evidenceReport): array
+    {
+        $issues = [];
+        if (($evidenceReport['schema_id'] ?? null) !== self::SOURCE_SCHEMA) {
+            $issues[] = $this->issue('SOURCE_REPORT_SCHEMA_UNSUPPORTED', 'schema_id');
+        }
+        if (($evidenceReport['schema_version'] ?? null) !== '1.0.0') {
+            $issues[] = $this->issue('SOURCE_REPORT_VERSION_UNSUPPORTED', 'schema_version');
+        }
+        if (!is_string($evidenceReport['status'] ?? null)) {
+            $issues[] = $this->issue('SOURCE_REPORT_STATUS_MISSING', 'status');
+        }
+        if (!is_array($evidenceReport['checks'] ?? null)) {
+            $issues[] = $this->issue('SOURCE_REPORT_CHECKS_INVALID', 'checks');
+        }
+        if (!is_array($evidenceReport['issues'] ?? null) || !array_is_list($evidenceReport['issues'])) {
+            $issues[] = $this->issue('SOURCE_REPORT_ISSUES_INVALID', 'issues');
+        }
+        if (!is_array($evidenceReport['warnings'] ?? null) || !array_is_list($evidenceReport['warnings'])) {
+            $issues[] = $this->issue('SOURCE_REPORT_WARNINGS_INVALID', 'warnings');
+        }
+        if ($issues !== []) {
+            return $this->invalidReport($issues);
+        }
+
+        try {
+            $sourceDigest = hash('sha256', ReplayPlanValidator::canonicalJson($evidenceReport));
+        } catch (\Throwable) {
+            return $this->invalidReport([$this->issue('SOURCE_REPORT_CANONICALIZATION_FAILED', null)]);
+        }
+
+        $checks = $evidenceReport['checks'];
+        $checkFindings = [];
+        foreach (self::CHECK_DESCRIPTIONS as $name => $description) {
+            $value = $checks[$name] ?? null;
+            $state = is_bool($value) ? ($value ? 'PASS' : 'FAIL') : 'UNKNOWN';
+            $checkFindings[] = [
+                'check_id' => $name,
+                'state' => $state,
+                'description' => $description,
+                'source_value_present' => is_bool($value),
+            ];
+        }
+
+        $sourceIssues = $this->normalizeFindings($evidenceReport['issues']);
+        $sourceWarnings = $this->normalizeFindings($evidenceReport['warnings']);
+        $failedChecks = array_values(array_filter($checkFindings, static fn(array $item): bool => $item['state'] === 'FAIL'));
+        $unknownChecks = array_values(array_filter($checkFindings, static fn(array $item): bool => $item['state'] === 'UNKNOWN'));
+
+        $sourceStatus = $evidenceReport['status'];
+        $assessment = is_string($evidenceReport['assessment'] ?? null)
+            ? $evidenceReport['assessment']
+            : 'NOT_ESTABLISHED';
+        $verdict = $this->mapVerdict($sourceStatus, $assessment);
+        $acceptance = is_array($evidenceReport['acceptance_criteria'] ?? null)
+            ? $evidenceReport['acceptance_criteria']
+            : ['status' => 'UNKNOWN', 'criterion_count' => null, 'reason' => 'The verifier did not provide acceptance-criteria results.'];
+
+        $limitations = is_array($evidenceReport['limitations'] ?? null)
+            ? array_values(array_filter($evidenceReport['limitations'], 'is_string'))
+            : [];
+        $limitations[] = 'This report is a presentation of the supplied verifier result; it does not independently re-run evidence verification.';
+        $limitations[] = 'A digest proves byte identity relative to the supplied object, not author identity, trusted time, exporter authenticity, or physical execution.';
+        $limitations[] = 'Reproducibility does not establish scientific validity or universal reproducibility.';
+
+        $nextActions = $this->nextActions($verdict, $failedChecks, $unknownChecks, $sourceWarnings, $acceptance);
+        $claims = is_array($evidenceReport['claims'] ?? null) ? $evidenceReport['claims'] : [];
+        foreach ([
+            'independent_physical_host_authenticated',
+            'event_exporter_authenticated',
+            'execution_authenticity_verified',
+            'scientific_validity_verified',
+            'universal_reproducibility_proven',
+        ] as $neverInferredClaim) {
+            if (($claims[$neverInferredClaim] ?? false) !== true) {
+                $claims[$neverInferredClaim] = false;
+            }
+        }
+
+        $report = [
+            'schema_id' => 'ithink.reproducibility-report',
+            'schema_version' => '1.0.0',
+            'builder_version' => self::VERSION,
+            'source' => [
+                'schema_id' => self::SOURCE_SCHEMA,
+                'schema_version' => $evidenceReport['schema_version'],
+                'verifier_version' => $evidenceReport['verifier_version'] ?? null,
+                'status' => $sourceStatus,
+                'assessment' => $assessment,
+                'sha256' => $sourceDigest,
+            ],
+            'verdict' => $verdict,
+            'summary' => [
+                'headline' => $this->headline($verdict),
+                'explanation' => $this->explanation($verdict, count($sourceIssues), count($sourceWarnings), count($failedChecks), count($unknownChecks)),
+                'issue_count' => count($sourceIssues),
+                'warning_count' => count($sourceWarnings),
+                'failed_check_count' => count($failedChecks),
+                'unknown_check_count' => count($unknownChecks),
+                'reproduction_established' => ($claims['reproduction_established'] ?? false) === true,
+            ],
+            'checks' => $checkFindings,
+            'issues' => $sourceIssues,
+            'warnings' => $sourceWarnings,
+            'evidence_sections' => [
+                'artifact_verification' => $this->preserveObject($evidenceReport['artifact_verification'] ?? null),
+                'event_history' => $this->preserveObject($evidenceReport['event_history'] ?? null),
+                'environment_independence' => $this->preserveObject($evidenceReport['environment_independence'] ?? null),
+                'required_match_comparisons' => $this->preserveObject($evidenceReport['required_match_comparisons'] ?? null),
+                'acceptance_criteria' => $acceptance,
+            ],
+            'claims' => $claims,
+            'limitations' => array_values(array_unique($limitations)),
+            'recommended_actions' => $nextActions,
+        ];
+
+        try {
+            $report['report_sha256'] = hash('sha256', ReplayPlanValidator::canonicalJson($report));
+        } catch (\Throwable) {
+            return $this->invalidReport([$this->issue('REPORT_CANONICALIZATION_FAILED', null)]);
+        }
+        return $report;
+    }
+
+    /** @return array<string,mixed> */
+    private function invalidReport(array $issues): array
+    {
+        $report = [
+            'schema_id' => 'ithink.reproducibility-report',
+            'schema_version' => '1.0.0',
+            'builder_version' => self::VERSION,
+            'verdict' => 'REPORT_BUILD_FAILED',
+            'summary' => [
+                'headline' => 'A report could not be built safely.',
+                'explanation' => 'The supplied verifier result did not satisfy the report input contract.',
+                'issue_count' => count($issues),
+                'warning_count' => 0,
+                'failed_check_count' => 0,
+                'unknown_check_count' => 0,
+                'reproduction_established' => false,
+            ],
+            'issues' => $issues,
+            'claims' => ['reproduction_established' => false],
+            'limitations' => ['No conclusion about reproducibility can be drawn from an invalid source report.'],
+            'recommended_actions' => ['Repair or regenerate the verifier report before interpreting its contents.'],
+        ];
+        try {
+            $report['report_sha256'] = hash('sha256', ReplayPlanValidator::canonicalJson($report));
+        } catch (\Throwable) {
+            // The fixed fallback is deliberately returned without a digest.
+        }
+        return $report;
+    }
+
+    private function mapVerdict(string $status, string $assessment): string
+    {
+        if ($status === 'REPRODUCIBILITY_EVIDENCE_COMPLETE'
+            && $assessment === 'REPRODUCED_WITHIN_DECLARED_REQUIRED_MATCHES') {
+            return 'REPRODUCED_WITHIN_DECLARED_SCOPE';
+        }
+        if ($status === 'REPRODUCIBILITY_EVIDENCE_INVALID') {
+            return 'INVALID_EVIDENCE';
+        }
+        if ($status === 'REPRODUCIBILITY_EVIDENCE_INCOMPLETE') {
+            return 'INCOMPLETE_EVIDENCE';
+        }
+        return 'NOT_ESTABLISHED';
+    }
+
+    private function headline(string $verdict): string
+    {
+        return match ($verdict) {
+            'REPRODUCED_WITHIN_DECLARED_SCOPE' => 'The declared replay checks passed within the stated scope.',
+            'INVALID_EVIDENCE' => 'The supplied evidence contains validation failures.',
+            'INCOMPLETE_EVIDENCE' => 'The evidence package is incomplete or does not establish reproduction.',
+            default => 'Reproduction has not been established.',
+        };
+    }
+
+    private function explanation(string $verdict, int $issues, int $warnings, int $failed, int $unknown): string
+    {
+        return match ($verdict) {
+            'REPRODUCED_WITHIN_DECLARED_SCOPE' => 'The verifier reported a bounded reproduction result for the declared run pair and required-match set. This is not a claim of scientific validity or universal reproducibility.',
+            'INVALID_EVIDENCE' => "The verifier reported {$issues} issue(s), {$failed} failed check(s), and {$warnings} warning(s). Resolve the reported failures before relying on the result.",
+            'INCOMPLETE_EVIDENCE' => "The verifier did not establish reproduction. The report contains {$unknown} unknown check(s), {$issues} issue(s), and {$warnings} warning(s). Missing evidence must remain unknown rather than being treated as a pass.",
+            default => "The verifier did not establish reproduction. There are {$failed} failed check(s), {$unknown} unknown check(s), {$issues} issue(s), and {$warnings} warning(s).",
+        };
+    }
+
+    private function normalizeFindings(array $findings): array
+    {
+        $normalized = [];
+        foreach ($findings as $index => $finding) {
+            if (!is_array($finding)) {
+                $normalized[] = [
+                    'finding_id' => 'SOURCE-FINDING-' . (string) $index,
+                    'code' => 'MALFORMED_SOURCE_FINDING',
+                    'path' => null,
+                    'details' => ['raw_type' => get_debug_type($finding)],
+                ];
+                continue;
+            }
+            $normalized[] = [
+                'finding_id' => is_string($finding['id'] ?? null) ? $finding['id'] : 'SOURCE-FINDING-' . (string) $index,
+                'code' => is_string($finding['code'] ?? null) ? $finding['code'] : 'UNSPECIFIED_SOURCE_FINDING',
+                'path' => is_string($finding['path'] ?? null) ? $finding['path'] : null,
+                'details' => is_array($finding['details'] ?? null) ? $finding['details'] : [],
+            ];
+        }
+        return $normalized;
+    }
+
+    private function preserveObject(mixed $value): array
+    {
+        if (is_array($value)) {
+            return $value;
+        }
+        if (is_object($value)) {
+            return get_object_vars($value);
+        }
+        return ['status' => 'NOT_PROVIDED'];
+    }
+
+    private function nextActions(string $verdict, array $failedChecks, array $unknownChecks, array $warnings, array $acceptance): array
+    {
+        $actions = [];
+        if ($verdict === 'INVALID_EVIDENCE') {
+            $actions[] = 'Resolve every verifier issue and failed check, then rebuild the evidence bundle and verify it again.';
+        } elseif ($verdict !== 'REPRODUCED_WITHIN_DECLARED_SCOPE') {
+            $actions[] = 'Collect missing evidence and rerun the verifier; do not convert UNKNOWN or NOT_EVALUATED states into passes.';
+        }
+        if ($failedChecks !== []) {
+            $actions[] = 'Inspect the failed check identifiers and their source issue paths; preserve the failed attempt as evidence.';
+        }
+        if ($unknownChecks !== []) {
+            $actions[] = 'Supply provenance-backed values for unknown checks or explicitly document why the dimension is unavailable.';
+        }
+        if (($acceptance['status'] ?? null) === 'NOT_EVALUATED' || ($acceptance['status'] ?? null) === 'UNKNOWN') {
+            $actions[] = 'Implement and bind a domain-specific acceptance-criteria evaluator before making acceptance claims.';
+        }
+        if ($warnings !== []) {
+            $actions[] = 'Review warnings individually; warnings are not silently promoted to successful checks.';
+        }
+        if ($actions === []) {
+            $actions[] = 'Retain the source verifier report and this digest-linked rendering as an immutable evidence pair.';
+        }
+        return array_values(array_unique($actions));
+    }
+
+    private function issue(string $code, ?string $path): array
+    {
+        return ['code' => $code, 'path' => $path, 'details' => []];
+    }
+}
