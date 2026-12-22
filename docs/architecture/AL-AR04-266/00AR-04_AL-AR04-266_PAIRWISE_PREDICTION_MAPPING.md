@@ -132,44 +132,43 @@ AL-266 does not:
 
 1. Validate the AL-265 packet format.
 2. Validate the AL-123 handoff identity.
-3. Validate the AL-265 packet digest format and recompute its canonical content hash.
+3. Validate packet digest syntax and recompute the canonical packet content hash.
 4. Require the inherited no-winner decision.
-4. Require at least two hypotheses.
-5. Validate every hypothesis ID.
-6. Validate every hypothesis version.
-7. Reject duplicate hypothesis IDs.
-8. Require typed operationalizations to be a list.
-9. Validate each prediction record is structured.
-10. Require a unique prediction ID.
-11. Reject duplicate prediction IDs.
-12. Require exact hypothesis ID membership.
-13. Require a variable ID.
-14. Require an outcome ID.
-15. Require a non-empty condition map.
-16. Require a supported operator.
-17. Require a typed value map.
-18. Validate finite numeric EQ values.
-19. Validate finite numeric INTERVAL bounds.
-20. Reject reversed interval bounds.
-21. Validate non-empty categorical values.
-22. Validate exact unit identifiers.
-23. Validate exact time-window identifiers.
-24. Validate optional uncertainty structure.
-25. Reject reversed uncertainty offsets.
-26. Preserve measurement-model references.
-27. Preserve selection-model references.
-28. Group predictions by exact hypothesis ID.
-29. Enumerate all unordered hypothesis pairs.
-30. Build the Cartesian product of prediction records for each pair.
-31. Compare variable identity exactly.
-32. Compare outcome identity exactly.
-33. Compare unit identity exactly without conversion.
-34. Compare time-window identity exactly.
-35. Compare condition maps canonically.
-36. Construct only supported numeric intervals.
-37. Apply explicit additive uncertainty offsets.
-38. Classify identical, disjoint or overlapping intervals.
-39. Count unresolved comparisons and missing inputs.
+5. Require at least two hypotheses.
+6. Validate every hypothesis ID.
+7. Validate every hypothesis version.
+8. Reject duplicate hypothesis IDs.
+9. Require typed operationalizations to be a list.
+10. Validate each prediction record is structured.
+11. Require a unique prediction ID.
+12. Reject duplicate prediction IDs.
+13. Require exact hypothesis ID membership.
+14. Require a variable ID.
+15. Require an outcome ID.
+16. Require a non-empty condition map.
+17. Require a supported operator.
+18. Require a typed value map.
+19. Validate finite numeric EQ values.
+20. Validate finite numeric INTERVAL bounds.
+21. Reject reversed interval bounds.
+22. Validate non-empty categorical values.
+23. Validate exact unit identifiers.
+24. Validate exact time-window identifiers.
+25. Validate optional uncertainty structure.
+26. Reject reversed uncertainty offsets.
+27. Preserve measurement-model references.
+28. Preserve selection-model references.
+29. Group predictions by exact hypothesis ID.
+30. Enumerate all unordered hypothesis pairs.
+31. Build the Cartesian product of prediction records for each pair.
+32. Compare variable identity exactly.
+33. Compare outcome identity exactly.
+34. Compare unit identity exactly without conversion.
+35. Compare time-window identity exactly.
+36. Compare condition maps canonically.
+37. Construct only supported numeric intervals.
+38. Apply explicit additive uncertainty offsets.
+39. Classify interval relations and count unresolved comparisons/missing inputs.
 40. Canonicalize the result and calculate its SHA-256 digest.
 
 ## 7. Forty invariants
@@ -177,12 +176,10 @@ AL-266 does not:
 1. AL-265 is the only accepted intake format.
 2. The AL-265 packet digest is mandatory and canonical.
 3. The packet digest must match the packet content before mapping.
-4. The parent matrix identity is preserved.
-5. The parent matrix version is preserved.
-6. The parent no-winner decision is preserved.
-7. At least two hypotheses are required.
-6. Hypothesis IDs are never rewritten.
-7. Hypothesis versions are never coerced.
+4. The parent matrix identity and exact version are preserved.
+5. The parent no-winner decision is preserved.
+6. At least two hypotheses are required.
+7. Hypothesis IDs and versions are never rewritten or coerced.
 8. Prediction IDs are unique.
 9. Prediction IDs remain stable in output.
 10. Predictions reference known hypotheses only.
