@@ -132,14 +132,17 @@ Every oracle checks exact database rows before/after, immutable version preserva
 
 | Activity | Status |
 |---|---|
-| Repository/source/schema inspection | COMPLETED (source inspection only) |\n| Atomic MemoryRepository primitive | ADDED_TO_BRANCH; NOT_EXECUTED |\n| Focused test script | ADDED_TO_BRANCH; NOT_EXECUTED |
+| Repository/source/schema inspection | COMPLETED (source inspection only) |
+| Atomic MemoryRepository primitive | ADDED_TO_BRANCH; NOT_EXECUTED |
+| Focused test script | ADDED_TO_BRANCH; NOT_EXECUTED |
 | First-slice contract | SPECIFIED |
 | Fixtures | NOT_STARTED |
 | Atomic repository API | SOURCE_ADDED_UNVERIFIED |
 | DID graph validator | NOT_IMPLEMENTED |
 | DID persistence service | NOT_IMPLEMENTED |
 | Read-back/replay integration | NOT_IMPLEMENTED |
-| Focused test source | CREATED_NOT_EXECUTED |\n| Local tests | NOT_RUN |
+| Focused test source | CREATED_NOT_EXECUTED |
+| Local tests | NOT_RUN |
 | PHP lint / static analysis | NOT_RUN |
 | GitHub Actions / CI | NOT_INVOKED |
 | Runtime activation / deployment | NOT_AUTHORIZED |
