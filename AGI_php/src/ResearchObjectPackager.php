@@ -71,6 +71,10 @@ final class ResearchObjectPackager
                 return $this->failure('EVENT_EXPERIMENT_SCOPE_MISMATCH');
             }
         }
+        $exportedChain = ExperimentEventLedger::verifyExportedHistory($events, $headHash, $experimentId);
+        if ($exportedChain['status'] !== 'AL182_EXPORTED_HISTORY_VERIFIED') {
+            return $this->failure('AL182_EXPORTED_HISTORY_INVALID', implode(',', $exportedChain['errors']));
+        }
         if (($lifecycleReport['status'] ?? null) !== 'AL183_STATE_VALID'
             || !hash_equals(strtolower($headHash), strtolower((string) ($lifecycleReport['source_head_hash'] ?? '')))) {
             return $this->failure('AL183_PROJECTION_NOT_VALID_OR_NOT_PINNED_TO_HEAD');
@@ -419,7 +423,9 @@ final class ResearchObjectPackager
                 if (!isset($files[$relative])) {
                     continue;
                 }
-                $decoded = json_decode((string) file_get_contents($files[$relative]), true);
+                $decoded = $key === 'events'
+                    ? json_decode((string) file_get_contents($files[$relative]))
+                    : json_decode((string) file_get_contents($files[$relative]), true);
                 if (!is_array($decoded)) {
                     $errors[] = 'EVIDENCE_JSON_INVALID:' . $relative;
                 } else {
@@ -427,7 +433,7 @@ final class ResearchObjectPackager
                 }
             }
             if (count($decodedEvidence) === 4) {
-                $eventEnvelope = $decodedEvidence['events'];
+                $eventEnvelope = is_object($decodedEvidence['events']) ? get_object_vars($decodedEvidence['events']) : $decodedEvidence['events'];
                 $lifecycle = $decodedEvidence['lifecycle'];
                 $artifactEvidence = $decodedEvidence['artifacts'];
                 $package = $decodedEvidence['package'];
@@ -442,10 +448,17 @@ final class ResearchObjectPackager
                     $errors[] = 'PACKAGE_EVENT_ENVELOPE_INVALID';
                 }
                 foreach ($eventList ?? [] as $event) {
-                    if (!is_array($event) || ($event['experiment_id'] ?? null) !== $experimentId) {
+                    $eventData = is_object($event) ? get_object_vars($event) : $event;
+                    if (!is_array($eventData) || ($eventData['experiment_id'] ?? null) !== $experimentId) {
                         $errors[] = 'PACKAGE_EVENT_EXPERIMENT_SCOPE_MISMATCH';
                         break;
                     }
+                }
+                $exportedChain = is_array($eventList)
+                    ? ExperimentEventLedger::verifyExportedHistory($eventList, (string) $sourceHead, (string) $experimentId)
+                    : ['status' => 'AL182_EXPORTED_HISTORY_INVALID', 'errors' => ['EVENT_LIST_INVALID']];
+                if ($exportedChain['status'] !== 'AL182_EXPORTED_HISTORY_VERIFIED') {
+                    $errors[] = 'PACKAGE_EXPORTED_EVENT_CHAIN_INVALID';
                 }
                 if (($lifecycle['status'] ?? null) !== 'AL183_STATE_VALID'
                     || ($lifecycle['source_head_hash'] ?? null) !== $sourceHead
@@ -464,12 +477,14 @@ final class ResearchObjectPackager
                 }
                 $referenceIds = [];
                 foreach ($eventList ?? [] as $event) {
-                    $refs = $event['artifact_refs'] ?? [];
+                    $eventData = is_object($event) ? get_object_vars($event) : $event;
+                    $refs = $eventData['artifact_refs'] ?? [];
                     if (!is_array($refs) || ($refs !== [] && !array_is_list($refs))) {
                         $errors[] = 'PACKAGE_EVENT_ARTIFACT_REFS_INVALID';
                         continue;
                     }
-                    foreach ($refs as $ref) {
+                    foreach ($refs as $refValue) {
+                        $ref = is_object($refValue) ? get_object_vars($refValue) : $refValue;
                         if (!is_array($ref) || !is_string($ref['artifact_id'] ?? null)
                             || isset($referenceIds[$ref['artifact_id']])) {
                             $errors[] = 'PACKAGE_ARTIFACT_REFERENCE_ID_INVALID_OR_DUPLICATE';
