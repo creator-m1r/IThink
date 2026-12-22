@@ -263,7 +263,9 @@ final class MemoryRepository
 
         $preparedManifest = null;
         if ($provenanceManifest !== null) {
-            if (array_keys($provenanceManifest) !== ['record', 'relation']
+            if (count($provenanceManifest) !== 2
+                || !array_key_exists('record', $provenanceManifest)
+                || !array_key_exists('relation', $provenanceManifest)
                 || !is_array($provenanceManifest['record']) || !is_array($provenanceManifest['relation'])) {
                 throw new InvalidArgumentException('DID_PROVENANCE_MANIFEST_SCHEMA_INVALID');
             }
@@ -286,7 +288,10 @@ final class MemoryRepository
                 throw new InvalidArgumentException('DID_PROVENANCE_MANIFEST_REVISION_CONFLICT');
             }
             if (!is_string($manifestRelation['relation_id'] ?? null) || trim($manifestRelation['relation_id']) === ''
-                || !is_array($manifestRelation['evidence'] ?? [])) {
+                || !is_array($manifestRelation['evidence'] ?? [])
+                || count($manifestRelation) !== 2
+                || !array_key_exists('evidence', $manifestRelation)
+                || $manifestRecord['record_id'] === $record['record_id']) {
                 throw new InvalidArgumentException('DID_PROVENANCE_RELATION_CONFLICT');
             }
             $manifestContent = $manifestRecord['content'];
@@ -301,6 +306,19 @@ final class MemoryRepository
                 || !preg_match('/\A[a-f0-9]{64}\z/', $manifestContent['batch_snapshot_sha256'])
                 || ($manifestContent['consistency_model'] ?? null) !== 'PINNED_REVISIONS_NOT_ATOMIC_CROSS_OWNER') {
                 throw new InvalidArgumentException('DID_PROVENANCE_MANIFEST_SCHEMA_INVALID');
+            }
+            $receipt = $manifestContent['binding_receipt'];
+            if (!is_array($manifestContent['inputs'] ?? null) || !array_is_list($manifestContent['inputs'])
+                || !is_array($receipt['bindings'] ?? null) || !array_is_list($receipt['bindings'])
+                || self::encodeCanonical($manifestContent['inputs']) !== self::encodeCanonical($receipt['bindings'])
+                || ($manifestContent['batch_snapshot_sha256'] ?? null) !== ($receipt['batch_snapshot_sha256'] ?? null)
+                || self::encodeCanonical($manifestContent['batch_ref'] ?? null) !== self::encodeCanonical($receipt['batch_ref'] ?? null)) {
+                throw new InvalidArgumentException('DID_PROVENANCE_INPUT_SET_MISMATCH');
+            }
+            foreach ($preparedRelations as $localRelation) {
+                if ($localRelation['relation_id'] === $manifestRelation['relation_id']) {
+                    throw new InvalidArgumentException('DID_PROVENANCE_RELATION_CONFLICT');
+                }
             }
             $receipt = $manifestContent['binding_receipt'];
             if (($receipt['status'] ?? null) !== 'EVIDENCE_SNAPSHOT_ACCEPTED'
