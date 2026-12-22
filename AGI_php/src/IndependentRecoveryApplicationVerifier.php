@@ -379,6 +379,17 @@ final class IndependentRecoveryApplicationVerifier
                     $add('HISTORICAL_EVENT_PRE_STATUS_INVALID');
                 if((string)($current['linked_operation_status']??'')!==(string)$application['to_status'])
                     $add('CURRENT_EVENT_OPERATION_STATUS_MISMATCH');
+                $expectedVersion=(int)$operation['expected_version'];
+                $expectedHead=(string)$operation['expected_head'];
+                $kind=$expectedVersion===0?($expectedHead===''?'INITIALIZE':'CREATE_BRANCH'):'COMMIT_NODE';
+                $expectedFrom=$kind==='COMMIT_NODE'?$expectedHead:null;
+                $expectedTo=$kind==='CREATE_BRANCH'?$expectedHead:(string)$operation['node_id'];
+                $fromVersion=$kind==='COMMIT_NODE'?$expectedVersion:0;
+                if(($old['from_node_id']??null)!==$expectedFrom
+                    ||(string)($old['to_node_id']??'')!==$expectedTo
+                    ||(int)($old['from_version']??-1)!==$fromVersion
+                    ||(int)($old['to_version']??-1)!==$fromVersion+1)
+                    $add('HISTORICAL_BRANCH_EVENT_DOES_NOT_MATCH_OPERATION');
             }
         }
 
