@@ -137,6 +137,15 @@ $inconsistent['claims']['reproduction_established'] = false;
 $inconsistentReport = $builder->build($inconsistent);
 al186ReportCheck($inconsistentReport['verdict'] === 'NOT_ESTABLISHED', 'complete status without source reproduction claim is downgraded to not established');
 al186ReportCheck($inconsistentReport['claims']['reproduction_established'] === false, 'inconsistent source claim cannot leak into rendered claim');
+$failedAcceptance = $complete;
+$failedAcceptance['assessment'] = 'ACCEPTANCE_CRITERIA_FAILED';
+$failedAcceptance['acceptance_criteria'] = ['status' => 'HAS_FAILURES', 'criterion_count' => 1];
+$failedAcceptance['claims']['reproduction_established'] = false;
+$failedAcceptance['checks']['acceptance_criteria_passed'] = false;
+$failedAcceptanceReport = $builder->build($failedAcceptance);
+al186ReportCheck($failedAcceptanceReport['verdict'] === 'ACCEPTANCE_CRITERIA_FAILED', 'complete evidence with failed acceptance is not mislabeled as invalid or reproduced');
+al186ReportCheck($failedAcceptanceReport['claims']['reproduction_established'] === false, 'failed acceptance cannot establish reproduction');
+
 
 $invalid = $builder->build(['schema_id' => 'wrong']);
 al186ReportCheck($invalid['verdict'] === 'REPORT_BUILD_FAILED', 'unsupported source schema fails closed');
@@ -151,4 +160,4 @@ $malformedFinding['issues'] = ['not-an-object'];
 $malformedFindingReport = $builder->build($malformedFinding);
 al186ReportCheck($malformedFindingReport['verdict'] === 'REPORT_BUILD_FAILED', 'malformed finding collection fails closed');
 
-echo "AL-186 reproducibility report harness: 35 assertions authored.\n";
+echo "AL-186 reproducibility report harness: 37 assertions authored.\n";
