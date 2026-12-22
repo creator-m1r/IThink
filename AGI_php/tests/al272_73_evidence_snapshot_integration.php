@@ -360,13 +360,12 @@ $bad = al27273Reseal($bad);
 al27273Check($service->verifyAndBind($dossier, $bad)['status'] === 'EVIDENCE_SNAPSHOT_REJECTED', 'aggregate status and result flags must agree');
 
 $bad = $dossier;
-$bad['nodes'][0]['node_type'] = 'task_local_candidate';
 $bad['nodes'][0]['candidate_local'] = true;
-al27273Check($service->verifyAndBind($bad, $batch)['status'] === 'EVIDENCE_SNAPSHOT_ACCEPTED', 'persisted node binding is based on exact ObjectRef and preserved type rather than display label');
+al27273Check($service->verifyAndBind($bad, $batch)['status'] === 'EVIDENCE_SNAPSHOT_REJECTED', 'task-local node cannot simultaneously claim a persisted ObjectRef');
 
 al27273Check($accepted['persistence'] === 'NOT_ATTEMPTED', 'accepted binding receipt remains non-persistent');
 al27273Check(!array_key_exists('content', $accepted['bindings'][0]), 'receipt does not mirror source payload');
 al27273Check($accepted['canonical_promotion'] === 'NOT_PROMOTED', 'receipt does not promote canonical knowledge');
 al27273Check(count($accepted['diagnostics']) === 0, 'accepted receipt contains no unresolved diagnostics');
 
-echo "AL-272-73: 43 assertions authored; execution status NOT_RUN.\n";
+echo "AL-272-73: 48 assertions authored; execution status NOT_RUN.\n";
