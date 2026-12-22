@@ -76,7 +76,11 @@ $plan = [
         'comparator_id' => 'CMP-NUMERIC',
         'comparator_version' => '1.0.0',
         'comparator_sha256' => $comparatorProfile['sha256'],
-        'uncertainty_model' => 'independent_standard_uncertainty_v1',
+        'uncertainty_model' => 'NONE',
+        'measurement_binding' => [
+            'original' => ['artifact_id' => 'ART-OUTPUT-001', 'json_pointer' => '/measurements/maximum_absolute_output_error'],
+            'replay' => ['artifact_id' => 'ART-OUTPUT-001', 'json_pointer' => '/measurements/maximum_absolute_output_error'],
+        ],
     ]],
     'nondeterminism' => [[
         'field_path' => '/metrics/elapsed_ns',
@@ -115,6 +119,21 @@ al186ReplayCheck($valid['claims']['plan_digest_verified'] === true, 'canonical p
 al186ReplayCheck($valid['claims']['plan_temporal_preregistration_verified'] === false, 'self-digest does not prove preregistration time');
 al186ReplayCheck($valid['claims']['author_authenticated'] === false, 'plan identity does not authenticate author');
 al186ReplayCheck($valid['claims']['reproduction_established'] === false, 'a plan does not establish a future reproduction');
+$missingMeasurementBinding = $sealed;
+unset($missingMeasurementBinding['acceptance_criteria'][0]['measurement_binding']);
+$missingMeasurementBinding = ReplayPlanValidator::seal($missingMeasurementBinding);
+al186ReplayCheck(
+    in_array('MEASUREMENT_BINDING_INVALID', array_column($validator->validate($missingMeasurementBinding)['issues'], 'code'), true),
+    'acceptance criterion cannot rely on an unbound metric label'
+);
+$invalidMeasurementPointer = $sealed;
+$invalidMeasurementPointer['acceptance_criteria'][0]['measurement_binding']['replay']['json_pointer'] = 'metrics/value';
+$invalidMeasurementPointer = ReplayPlanValidator::seal($invalidMeasurementPointer);
+al186ReplayCheck(
+    in_array('MEASUREMENT_JSON_POINTER_INVALID', array_column($validator->validate($invalidMeasurementPointer)['issues'], 'code'), true),
+    'measurement binding requires a valid absolute JSON Pointer'
+);
+
 
 $tampered = $sealed;
 $tampered['acceptance_criteria'][0]['threshold'] = 0.5;
