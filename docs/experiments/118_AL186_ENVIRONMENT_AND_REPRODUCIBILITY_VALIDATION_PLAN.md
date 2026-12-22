@@ -1,6 +1,6 @@
 # EXP-118 — план валидации AL-186: вычислительная среда и независимое воспроизведение
 
-**Версия:** 0.3.0  
+**Версия:** 0.4.0  
 **Статус:** NOT_STARTED. Сценарии описаны; запуск не заявляется.  
 **Связанный алгоритм:** AL-186.  
 **Источник:** Research 14.  
@@ -114,6 +114,10 @@
 114. Independent standard uncertainty применяется только при наличии обеих standard uncertainty и заранее заданного coverage factor.
 115. Correlated uncertainty требует rho в диапазоне [-1,1] и использует объявленную covariance formula.
 116. Numeric result возвращает INDETERMINATE, если uncertainty interval пересекает границу tolerance.
+117. Два пустых external service arrays без observation marker дают UNKNOWN, а не DISTINCT.
+118. Library inventory с null version не считается полностью наблюдаемым и не подтверждает shared library.
+119. Capture tool ID/version без source digest остаётся PARTIALLY_KNOWN, а не SHARED.
+
 
 
 
@@ -182,4 +186,4 @@ EXP-118 не закрывается только unit harness. Требуетс�
 
 ## 5. Текущее состояние
 
-Все 116 сценариев — NOT_STARTED. Начальные PHP-компоненты и шесть focused harness (169 assertions) опубликованы, но не запускались. Результаты локального запуска, независимые исполнения и внешние attestations не заявляются. AL-186 остаётся L1 до фактической реализации и проверки.
+Все 119 сценариев — NOT_STARTED. Начальные PHP-компоненты и шесть focused harness (172 assertions) опубликованы, но не запускались. Результаты локального запуска, независимые исполнения и внешние attestations не заявляются. AL-186 остаётся L1 до фактической реализации и проверки.
