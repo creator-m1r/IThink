@@ -138,7 +138,8 @@ final class KnowledgeConflictEvidenceAnalyzer
                 'human_review_required' => true,
             ],
             'claims' => [
-                'logical_conflict_detected' => false,
+                'candidate_disagreement_detected' => $pairs !== [],
+                'formal_logical_contradiction_proven' => false,
                 'scientific_truth_established' => false,
                 'source_authenticity_proven' => false,
                 'causal_dependency_proven' => false,
