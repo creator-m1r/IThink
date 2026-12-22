@@ -183,9 +183,13 @@ al27275Check($result['repository_status'] === 'CREATED', 'first assessment recor
 $assessment = $memory->getRecord('AL27275-ASSESSMENT-1', 1);
 al27275Check($assessment['record_type'] === 'source_provenance_assessment', 'assessment has dedicated Memory Core record type');
 al27275Check($assessment['lifecycle_status'] === 'candidate', 'assessment remains candidate');
-al27275Check($assessment['content']['sources'][0]['status'] === 'SOURCE_REVISION_SUPERSEDED', 'local source reports superseded pinned revision');
-al27275Check($assessment['content']['sources'][1]['status'] === 'SOURCE_REVISION_CURRENT', 'external source reports current pinned revision');
-al27275Check($assessment['content']['sources'][0]['current_revision_id'] === 2, 'current revision is explicit and exact');
+$sourceByStableId = [];
+foreach ($assessment['content']['sources'] as $sourceAssessment) {
+    $sourceByStableId[$sourceAssessment['object_ref']['stable_id']] = $sourceAssessment;
+}
+al27275Check($sourceByStableId['AL27275-LOCAL-SOURCE']['status'] === 'SOURCE_REVISION_SUPERSEDED', 'local source reports superseded pinned revision');
+al27275Check($sourceByStableId['AL27275-EXTERNAL-1']['status'] === 'SOURCE_REVISION_CURRENT', 'external source reports current pinned revision');
+al27275Check($sourceByStableId['AL27275-LOCAL-SOURCE']['current_revision_id'] === 2, 'current revision is explicit and exact');
 al27275Check(!array_key_exists('content', $assessment['content']['sources'][0]), 'assessment does not persist resolved source payload');
 al27275Check($assessment['content']['manifest_ref'] === $manifestRef, 'assessment pins exact manifest reference');
 al27275Check($assessment['content']['manifest_content_sha256'] === $manifestBefore['content_hash'], 'assessment pins exact manifest hash');
