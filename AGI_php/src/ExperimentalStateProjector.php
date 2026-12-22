@@ -158,12 +158,15 @@ final class ExperimentalStateProjector
             if ($valid) {
                 switch ($eventType) {
                     case 'EXPERIMENT_REGISTERED':
-                        $hypothesisRef = $payload['hypothesis_ref'] ?? null;
-                        $protocolRef = $payload['protocol_ref'] ?? null;
-                        if ($sequence !== 1 || !$this->validVersionedRef($hypothesisRef) || !$this->validVersionedRef($protocolRef)) {
+                        $candidateHypothesisRef = $payload['hypothesis_ref'] ?? null;
+                        $candidateProtocolRef = $payload['protocol_ref'] ?? null;
+                        if ($sequence !== 1 || !$this->validVersionedRef($candidateHypothesisRef) || !$this->validVersionedRef($candidateProtocolRef)) {
                             $valid = false;
                             $code = 'REGISTRATION_PAYLOAD_INVALID';
                             $message = 'Registration requires sequence 1 and versioned hypothesis_ref and protocol_ref.';
+                        } else {
+                            $hypothesisRef = $candidateHypothesisRef;
+                            $protocolRef = $candidateProtocolRef;
                         }
                         break;
 
@@ -269,8 +272,12 @@ final class ExperimentalStateProjector
                             }
                             if ($valid) {
                                 $runs[$runId]['event_ids'][] = $eventId;
-                                if ($eventType === 'DEVIATION_RECORDED' && !$this->nonEmptyString($payload['impact_assessment'] ?? null)) {
-                                    $runs[$runId]['deviation_pending'] = true;
+                                if ($eventType === 'DEVIATION_RECORDED') {
+                                    $impactAssessment = $payload['impact_assessment'] ?? null;
+                                    if (!$this->nonEmptyString($impactAssessment)
+                                        || in_array(strtoupper(trim((string) $impactAssessment)), ['PENDING', 'PENDING_REVIEW', 'UNKNOWN', 'IMPACT_UNKNOWN'], true)) {
+                                        $runs[$runId]['deviation_pending'] = true;
+                                    }
                                 }
                                 foreach ($newArtifactRecords as $artifactId => $record) {
                                     $artifacts[$artifactId] = $record;
