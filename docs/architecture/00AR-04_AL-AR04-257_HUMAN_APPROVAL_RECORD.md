@@ -150,7 +150,7 @@ AL-257 не выполняет автоматический retry со стар�
 - target_manifest_sha256;
 - target_environment_id.
 
-В record сохраняются сертификат, обе подписи и проверочные результаты. Это позволяет повторно проверить подписи, когда trust anchor и сертификатная политика доступны.
+В record сохраняются сертификат, обе подписи, fingerprint закреплённого trust anchor (SHA-256) и проверочные результаты; сам root public key повторно не публикуется. Это позволяет повторно проверить подписи, когда trust anchor и сертификатная политика доступны.
 
 AL-182 event hash связывает запись с историей. Это не внешний timestamp, не независимый signed checkpoint и не защита от privileged database rewrite.
 
@@ -310,7 +310,7 @@ REJECT и REQUEST_MORE_EVIDENCE также сохраняются как под�
 25. Decision key ID совпадает с certificate key ID.
 26. Decision signature проверяется сертифицированным public key.
 27. Подпись покрывает все decision claims через canonical JSON.
-28. Неизвестное поле decision остаётся частью подписанного сообщения.
+28. Неизвестное поле decision отклоняется для schema 1.0.0, чтобы не допустить скрытую семантику.
 29. Решение ограничено allowed_decisions из AL-256.
 30. Решение содержит точный request digest.
 31. Решение содержит точный admission report digest.
