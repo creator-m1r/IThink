@@ -98,7 +98,14 @@ final class HumanApprovalRecord
 
         $decisionClaims = $decisionEnvelope['claims'] ?? null;
         $decisionSignature = $this->decodeSignature($decisionEnvelope['signature_base64'] ?? null);
-        if (!is_array($decisionClaims) || array_is_list($decisionClaims) || $decisionSignature === null) {
+        if (!is_array($decisionClaims) || array_is_list($decisionClaims) || $decisionSignature === null
+            || !$this->hasExactKeys($decisionClaims, [
+                'schema_id', 'schema_version', 'decision_id', 'subject_id', 'key_id',
+                'decision', 'issued_at', 'expires_at', 'nonce', 'reason',
+                'request_sha256', 'admission_report_sha256', 'target_manifest_sha256',
+                'target_environment_id', 'experiment_id', 'workflow_id', 'workflow_sha256',
+                'action', 'max_attempts',
+            ])) {
             return $this->failure('AL257_DECISION_ENVELOPE_INVALID');
         }
         try {
@@ -346,6 +353,11 @@ final class HumanApprovalRecord
         $claims = $certificate['claims'] ?? null;
         $signature = $this->decodeSignature($certificate['signature_base64'] ?? null);
         if (!is_array($claims) || array_is_list($claims) || $signature === null
+            || !$this->hasExactKeys($claims, [
+                'schema_id', 'schema_version', 'certificate_id', 'subject_id', 'key_id',
+                'public_key_base64', 'roles', 'permissions', 'allowed_experiment_ids',
+                'allowed_workflow_ids', 'allowed_target_environment_ids', 'valid_from', 'valid_until',
+            ])
             || ($claims['schema_id'] ?? null) !== 'ithink.human-approval-certificate'
             || ($claims['schema_version'] ?? null) !== '1.0.0') {
             return ['status' => 'INVALID', 'reason' => 'CERTIFICATE_ENVELOPE_INVALID'];
@@ -471,6 +483,14 @@ final class HumanApprovalRecord
             return ['status' => 'INVALID', 'reason' => 'DECISION_OR_CERTIFICATE_OUTSIDE_VALIDITY_WINDOW'];
         }
         return ['status' => 'VALID', 'ttl_seconds' => $ttl];
+    }
+
+    private function hasExactKeys(array $value, array $expected): bool
+    {
+        $actual = array_keys($value);
+        sort($actual, SORT_STRING);
+        sort($expected, SORT_STRING);
+        return $actual === $expected;
     }
 
     private function decodeSignature(mixed $value): ?string
