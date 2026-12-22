@@ -208,7 +208,8 @@ final class IndependentRecoveryApplicationVerifier
                 sort($roles,SORT_STRING);
                 $expectedRoles=self::ROLES;sort($expectedRoles,SORT_STRING);
                 if($roles!==$expectedRoles||(int)($entry['payload']['reject_count']??-1)!==0
-                    ||($entry['payload']['distinct_actors']??false)!==true)
+                    ||($entry['payload']['distinct_actors']??false)!==true
+                    ||($entry['payload']['duplicate_support_roles']??[])!==[])
                     $add('READY_EVALUATION_QUORUM_PAYLOAD_INVALID');
                 $ready[]=$entry;
             }
