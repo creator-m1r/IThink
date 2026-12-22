@@ -419,8 +419,8 @@ The package contains:
 An AL-184 incomplete report may produce an explicitly `INCOMPLETE` research object; unverified files are omitted and listed. An AL-184 hard failure blocks packaging. A valid BagIt container is not proof of scientific validity, measurement authenticity, package authenticity or independent reproducibility. The implementation does not execute workflows, fetch remote resources, sign packages or create ZIP/TAR archives.
 
 ```php
-use IThink\\AgiPhp\\ArtifactStoreResolver;
-use IThink\\AgiPhp\\ResearchObjectPackager;
+use IThink\AgiPhp\\ArtifactStoreResolver;
+use IThink\AgiPhp\\ResearchObjectPackager;
 
 $integrity = $ledger->verifyIntegrity('EXP-001');
 $history = $ledger->loadEvents('EXP-001');
@@ -428,13 +428,11 @@ $projection = (new ExperimentalStateProjector())->project(
     $history['events'],
     $integrity['head_hash']
 );
-$artifactReport = (new ArtifactEvidenceVerifier(
-    new ArtifactStoreResolver('/srv/ithink/artifact-store')
-))->verify($history['events'], $integrity['head_hash']);
+$artifactResolver = new ArtifactStoreResolver('/srv/ithink/artifact-store');
+$artifactReport = (new ArtifactEvidenceVerifier($artifactResolver))
+    ->verify($history['events'], $integrity['head_hash']);
 
-$package = (new ResearchObjectPackager(
-    new ArtifactStoreResolver('/srv/ithink/artifact-store')
-))->build(
+$package = (new ResearchObjectPackager($artifactResolver))->build(
     $history['events'],
     $integrity,
     $projection,
