@@ -67,7 +67,7 @@ Sense → Workspace → Route → Predict → Act → Learn → (повтор)
 ### Фаза 3. Route (какой процессор)
 
 - По состоянию Workspace выбрать **один** основной процессор:
-  Interpret / Model / Alt+Counter / Verify / PredictiveLoop / Decide / Memory / Meta / Conflict / Reachability…
+  Interpret / Model / Alt+Counter / Verify / PredictiveLoop / Decide / Memory / Meta / Conflict / Reachability / ArtifactAudit…
 - Записать: «сейчас работает процессор X, потому что …».
 
 *Decide, Write · `13_MODULAR_ROUTING...`*
