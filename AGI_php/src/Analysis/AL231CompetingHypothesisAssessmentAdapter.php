@@ -182,6 +182,9 @@ final class AL231CompetingHypothesisAssessmentAdapter implements ScientificAsses
             'status' => $unresolved ? 'INDETERMINATE' : 'CONCERN',
             'findings' => $findings,
             'evidence_refs' => array_keys($evidenceRefs),
+            // Preserve the complete deterministic AL-231 report for AL-264's
+            // append-only memory bridge; provider consumers may ignore this field.
+            'matrix_report' => $matrix,
             'assumptions' => $assumptions,
             'limitations' => $limitations,
         ];
