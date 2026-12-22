@@ -726,10 +726,21 @@ Contract: [ALG-LOGIC-005](../docs/architecture/15_KNOWLEDGE_DEPENDENCY_AND_IMPAC
 
 ## Computational environment and independent reproduction (AL-186)
 
-AL-186 defines the evidence model for computational environment capture, immutable workflow definitions, original execution records, preregistered replay plans, independent replay attempts, independence assessment and uncertainty-aware result comparison. It explicitly separates environment declaration from observed capture, replay attempt from successful reproduction, and reproducibility from scientific validity. The specification is L1 only; no AL-186 PHP implementation or successful validation is claimed yet.
+AL-186 defines the evidence model for computational environment capture, immutable workflow definitions, original execution records, preregistered replay plans, independent replay attempts, independence assessment and uncertainty-aware result comparison. It separates environment declaration from observed capture, replay attempt from successful reproduction, and reproducibility from scientific validity.
 
-Contract: `docs/human-thought-algorithms/186_COMPUTATIONAL_ENVIRONMENT_CAPTURE_AND_INDEPENDENT_REPRODUCTION.md`. Research: `docs/sources/14_COMPUTATIONAL_ENVIRONMENT_PROVENANCE_AND_REPRODUCIBILITY.md`. Manual validation plan: `docs/experiments/118_AL186_ENVIRONMENT_AND_REPRODUCIBILITY_VALIDATION_PLAN.md` (98 scenarios, NOT_STARTED). GitHub Actions/CI must not be used without explicit owner approval.
+Implemented initial PHP slice:
+- `src/EnvironmentManifestBuilder.php` — bounded PHP/runtime and host capture using PHP APIs and readable system files; no shell execution or network probing. Unsupported facts remain UNKNOWN.
+- `src/EnvironmentManifestValidator.php` — v1.0.0 manifest envelope, observation provenance, timestamps, evidence references and secret-like environment-variable validation.
+- `src/WorkflowDefinitionValidator.php` — workflow envelope, digest syntax, runner identity, ordered steps, argv arrays, timeout/retry declarations, network policy and safety metadata. It never executes the workflow.
 
+Focused harnesses:
+- `tests/al186_environment_manifest.php` — 17 assertions.
+- `tests/al186_workflow_definition.php` — 15 assertions.
+- Both are registered in `tests/run.php`; 32 assertions are authored but have not been executed.
+
+The implementation is an unvalidated initial slice, not a complete AL-186 runtime. No independent replay or scientific reproducibility claim is made. Manual validation only; GitHub Actions/CI must not be used without explicit owner approval.
+
+Contract: `docs/human-thought-algorithms/186_COMPUTATIONAL_ENVIRONMENT_CAPTURE_AND_INDEPENDENT_REPRODUCTION.md`. Research: `docs/sources/14_COMPUTATIONAL_ENVIRONMENT_PROVENANCE_AND_REPRODUCIBILITY.md`. Validation plan: `docs/experiments/118_AL186_ENVIRONMENT_AND_REPRODUCIBILITY_VALIDATION_PLAN.md` (98 scenarios, NOT_STARTED).
 
 ## AL-186 environment capture foundation
 
