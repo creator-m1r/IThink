@@ -1,6 +1,6 @@
 # EXP-118 — план валидации AL-186: вычислительная среда и независимое воспроизведение
 
-**Версия:** 1.1.0  
+**Версия:** 1.2.0  
 **Статус:** NOT_STARTED. Сценарии описаны; запуск не заявляется.  
 **Связанный алгоритм:** AL-186.  
 **Источник:** Research 14.  
@@ -153,6 +153,9 @@
 153. Неподдерживаемая schema/version возвращает REPORT_BUILD_FAILED и reproduction_established=false.
 154. Неканонизируемый source report возвращает REPORT_BUILD_FAILED.
 155. Malformed issues/warnings collections не должны приводить к partial success или выбрасыванию неперехваченного исключения.
+156. Positive source status при false/missing critical check не может быть отображён как положительный report verdict.
+157. Positive source status без required_match_comparisons=ALL_MATCHED, artifact_verification=VERIFIED или zero acceptance criteria не принимается как REPRODUCED.
+
 
 
 
@@ -229,4 +232,4 @@ EXP-118 не закрывается только unit harness. Требуетс�
 
 ## 5. Текущее состояние
 
-Все 155 сценариев — NOT_STARTED. Начальные PHP-компоненты и восемь focused harness (241 assertion) опубликованы, но не запускались. Результаты локального запуска, независимые исполнения и внешние attestations не заявляются. AL-186 остаётся L1 до фактической реализации и проверки.
+Все 157 сценариев — NOT_STARTED. Начальные PHP-компоненты и восемь focused harness (243 assertions) опубликованы, но не запускались. Результаты локального запуска, независимые исполнения и внешние attestations не заявляются. AL-186 остаётся L1 до фактической реализации и проверки.
