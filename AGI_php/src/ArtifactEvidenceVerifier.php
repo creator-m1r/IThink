@@ -124,7 +124,7 @@ final class ArtifactEvidenceVerifier
             }
         }
         foreach ($violations as $violation) {
-            if (in_array($violation['code'], ['ARTIFACT_SHA256_INVALID', 'ARTIFACT_BYTE_LENGTH_INVALID', 'ARTIFACT_MEDIA_TYPE_INVALID', 'ARTIFACT_LOCATOR_INVALID', 'ARTIFACT_ROLE_INVALID', 'ARTIFACT_ID_INVALID', 'ARTIFACT_ID_DUPLICATE', 'DERIVATION_METADATA_INVALID', 'LINEAGE_PARENT_SELF_REFERENCE', 'LINEAGE_PARENT_NOT_PRIOR_EVENT', 'LINEAGE_CYCLE_DETECTED', 'LINEAGE_GRAPH_INVALID', 'LINEAGE_PARENT_LIST_INVALID', 'RAW_ARTIFACT_HAS_PARENTS', 'EVENT_ID_DUPLICATE', 'EVENT_ID_MISSING', 'EVENT_TYPE_MISSING', 'EVENT_SHAPE_INVALID', 'ARTIFACT_REFERENCE_COLLECTION_INVALID', 'ARTIFACT_REFERENCE_INVALID', 'RAW_ARTIFACT_EVENT_TYPE_MISMATCH', 'LINEAGE_ROLE_MISMATCH'], true)) {
+            if (in_array($violation['code'], ['ARTIFACT_SHA256_INVALID', 'ARTIFACT_BYTE_LENGTH_INVALID', 'ARTIFACT_MEDIA_TYPE_INVALID', 'ARTIFACT_LOCATOR_INVALID', 'ARTIFACT_ROLE_INVALID', 'ARTIFACT_ID_INVALID', 'ARTIFACT_ID_DUPLICATE', 'DERIVATION_METADATA_INVALID', 'LINEAGE_PARENT_SELF_REFERENCE', 'LINEAGE_PARENT_NOT_PRIOR_EVENT', 'LINEAGE_CYCLE_DETECTED', 'LINEAGE_GRAPH_INVALID', 'LINEAGE_PARENT_LIST_INVALID', 'RAW_ARTIFACT_HAS_PARENTS', 'EVENT_ID_DUPLICATE', 'EVENT_ID_MISSING', 'EVENT_TYPE_MISSING', 'EVENT_SHAPE_INVALID', 'ARTIFACT_REFERENCE_COLLECTION_INVALID', 'ARTIFACT_REFERENCE_INVALID', 'RAW_ARTIFACT_EVENT_TYPE_MISMATCH', 'DERIVED_ARTIFACT_EVENT_TYPE_MISMATCH', 'LINEAGE_ROLE_MISMATCH'], true)) {
                 $hasFailure = true;
             }
         }
@@ -150,7 +150,7 @@ final class ArtifactEvidenceVerifier
             ? 'NOT_ASSESSED'
             : ($byteIntegrityFailed ? 'FAILED'
                 : ($verifiedArtifactCount === $artifactReferenceCount ? 'VERIFIED' : 'INCOMPLETE'));
-        $lineageInvalidCodes = ['LINEAGE_PARENT_LIST_INVALID', 'RAW_ARTIFACT_HAS_PARENTS', 'LINEAGE_PARENT_SELF_REFERENCE', 'LINEAGE_PARENT_NOT_PRIOR_EVENT', 'LINEAGE_GRAPH_INVALID', 'LINEAGE_ROLE_MISMATCH', 'EVENT_ID_DUPLICATE', 'EVENT_ID_MISSING', 'EVENT_TYPE_MISSING', 'ARTIFACT_ID_DUPLICATE', 'ARTIFACT_ID_INVALID', 'ARTIFACT_ROLE_INVALID', 'ARTIFACT_REFERENCE_INVALID', 'ARTIFACT_REFERENCE_COLLECTION_INVALID', 'EVENT_SHAPE_INVALID'];
+        $lineageInvalidCodes = ['LINEAGE_PARENT_LIST_INVALID', 'RAW_ARTIFACT_HAS_PARENTS', 'LINEAGE_PARENT_SELF_REFERENCE', 'LINEAGE_PARENT_NOT_PRIOR_EVENT', 'LINEAGE_GRAPH_INVALID', 'LINEAGE_ROLE_MISMATCH', 'EVENT_ID_DUPLICATE', 'EVENT_ID_MISSING', 'EVENT_TYPE_MISSING', 'ARTIFACT_ID_DUPLICATE', 'ARTIFACT_ID_INVALID', 'ARTIFACT_ROLE_INVALID', 'ARTIFACT_REFERENCE_INVALID', 'ARTIFACT_REFERENCE_COLLECTION_INVALID', 'EVENT_SHAPE_INVALID', 'DERIVED_ARTIFACT_EVENT_TYPE_MISMATCH'];
         $lineageInvalid = !$lineage['acyclic'];
         foreach ($violations as $violation) {
             if (in_array($violation['code'], $lineageInvalidCodes, true)) {
@@ -307,6 +307,9 @@ final class ArtifactEvidenceVerifier
                 }
             }
             $isDerivedRole = is_string($role) && str_starts_with($role, 'DERIVED_');
+            if ($isDerivedRole && $record['event_type'] === 'RAW_ARTIFACT_REGISTERED') {
+                $violations[] = $this->issue('DERIVED_ARTIFACT_EVENT_TYPE_MISMATCH', $record['event_sequence'], $record['event_id'], 'Derived artifacts cannot be registered as raw instrument output.', [$id]);
+            }
             if ($parents !== [] && !$isDerivedRole) {
                 $violations[] = $this->issue('LINEAGE_ROLE_MISMATCH', $record['event_sequence'], $record['event_id'], 'Artifacts with source_artifact_ids must use a DERIVED_ role.', [$id]);
             }
