@@ -24,7 +24,7 @@ Required:
 - `NO_HYPOTHESIS_SELECTED` decision;
 - at least two versioned hypotheses.
 
-The mapper retains the AL-265 packet digest and exact hypothesis IDs/versions. It does not modify or rewrite the parent packet.
+The mapper retains the AL-265 packet digest and exact hypothesis IDs/versions. It does not modify or rewrite the parent packet. Before using any hypothesis data, it recomputes the canonical SHA-256 digest over the packet with `packet_sha256` omitted and rejects malformed or mismatched digests. This is integrity consistency checking, not a digital signature or producer authentication.
 
 ### 2.2 Typed prediction record
 
@@ -132,7 +132,8 @@ AL-266 does not:
 
 1. Validate the AL-265 packet format.
 2. Validate the AL-123 handoff identity.
-3. Require the inherited no-winner decision.
+3. Validate the AL-265 packet digest format and recompute its canonical content hash.
+4. Require the inherited no-winner decision.
 4. Require at least two hypotheses.
 5. Validate every hypothesis ID.
 6. Validate every hypothesis version.
@@ -174,10 +175,12 @@ AL-266 does not:
 ## 7. Forty invariants
 
 1. AL-265 is the only accepted intake format.
-2. The parent matrix identity is preserved.
-3. The parent matrix version is preserved.
-4. The parent no-winner decision is preserved.
-5. At least two hypotheses are required.
+2. The AL-265 packet digest is mandatory and canonical.
+3. The packet digest must match the packet content before mapping.
+4. The parent matrix identity is preserved.
+5. The parent matrix version is preserved.
+6. The parent no-winner decision is preserved.
+7. At least two hypotheses are required.
 6. Hypothesis IDs are never rewritten.
 7. Hypothesis versions are never coerced.
 8. Prediction IDs are unique.
