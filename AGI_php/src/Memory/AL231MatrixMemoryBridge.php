@@ -182,10 +182,22 @@ final class AL231MatrixMemoryBridge
             || ($report['probabilities'] ?? null) !== null) {
             throw new InvalidArgumentException('AL264_REPORT_ENVELOPE_OR_EPISTEMIC_BOUNDARY_INVALID');
         }
-        foreach (['hypotheses', 'evidence', 'matrix'] as $field) {
+        foreach ([
+            'hypotheses', 'evidence', 'relations', 'matrix', 'hypothesis_profiles',
+            'diagnostic_contradictions', 'missing_cells', 'unknown_cells',
+            'coding_disagreements', 'source_independence_groups', 'limitations',
+        ] as $field) {
             if (!is_array($report[$field] ?? null) || !array_is_list($report[$field])) {
                 throw new InvalidArgumentException('AL264_REPORT_LIST_REQUIRED:' . $field);
             }
+        }
+        if (!in_array($report['status'] ?? null, [
+            'COMPLETE_WITH_UNRESOLVED_MATRIX_CELLS',
+            'COMPLETE_CODED_MATRIX_REQUIRES_HUMAN_INTERPRETATION',
+        ], true)
+            || !is_bool($report['all_hypotheses_have_verified_contradictions'] ?? null)
+            || !is_bool($report['new_hypothesis_branch_recommended'] ?? null)) {
+            throw new InvalidArgumentException('AL264_REPORT_STATUS_OR_BOOLEAN_FIELDS_INVALID');
         }
         if (count($report['hypotheses']) < 2 || $report['evidence'] === [] || $report['matrix'] === []) {
             throw new InvalidArgumentException('AL264_REPORT_REQUIRES_COMPETING_HYPOTHESES_AND_EVIDENCE');
@@ -308,6 +320,8 @@ final class AL231MatrixMemoryBridge
             $evidenceIds[$evidence['id']] = true;
         }
         $rowEvidenceIds = [];
+        $matrixAssignments = [];
+        $relationIds = [];
         foreach ($report['matrix'] as $row) {
             if (!is_array($row) || !is_array($row['evidence'] ?? null)
                 || !is_string($row['evidence']['id'] ?? null)
@@ -332,6 +346,26 @@ final class AL231MatrixMemoryBridge
                     throw new InvalidArgumentException('AL264_DUPLICATE_MATRIX_CELL:' . $evidenceId . ':' . $hypothesisId);
                 }
                 $cellHypotheses[$hypothesisId] = true;
+                foreach ($cell['assignments'] as $assignment) {
+                    if (!is_array($assignment)
+                        || !is_string($assignment['id'] ?? null) || trim($assignment['id']) === ''
+                        || !is_string($assignment['hypothesis_id'] ?? null)
+                        || $assignment['hypothesis_id'] !== $hypothesisId
+                        || !is_string($assignment['evidence_id'] ?? null)
+                        || $assignment['evidence_id'] !== $evidenceId
+                        || !in_array($assignment['relation'] ?? null, ['CONSISTENT', 'INCONSISTENT', 'NEUTRAL', 'NOT_APPLICABLE', 'UNKNOWN'], true)
+                        || !in_array($assignment['diagnosticity'] ?? null, ['HIGH', 'MEDIUM', 'LOW', 'UNKNOWN'], true)
+                        || !is_string($assignment['rationale'] ?? null) || trim($assignment['rationale']) === ''
+                        || !is_string($assignment['coder_id'] ?? null) || trim($assignment['coder_id']) === ''
+                        || !is_array($assignment['assumptions'] ?? null)) {
+                        throw new InvalidArgumentException('AL264_MATRIX_ASSIGNMENT_INVALID');
+                    }
+                    if (isset($relationIds[$assignment['id']])) {
+                        throw new InvalidArgumentException('AL264_DUPLICATE_MATRIX_RELATION_ID:' . $assignment['id']);
+                    }
+                    $relationIds[$assignment['id']] = true;
+                    $matrixAssignments[] = $assignment;
+                }
             }
             if (count($cellHypotheses) !== count($hypothesisIds)) {
                 throw new InvalidArgumentException('AL264_MATRIX_ROW_DOES_NOT_COVER_EVERY_HYPOTHESIS:' . $evidenceId);
@@ -339,6 +373,17 @@ final class AL231MatrixMemoryBridge
         }
         if (count($rowEvidenceIds) !== count($evidenceIds)) {
             throw new InvalidArgumentException('AL264_MATRIX_DOES_NOT_COVER_EVERY_EVIDENCE_ITEM');
+        }
+        $declaredRelations = $report['relations'];
+        foreach ($declaredRelations as $relation) {
+            if (!is_array($relation) || !is_string($relation['id'] ?? null) || trim($relation['id']) === '') {
+                throw new InvalidArgumentException('AL264_DECLARED_RELATION_INVALID');
+            }
+        }
+        usort($matrixAssignments, static fn (array $a, array $b): int => $a['id'] <=> $b['id']);
+        usort($declaredRelations, static fn (array $a, array $b): int => $a['id'] <=> $b['id']);
+        if (HypothesisMemoryRepository::encode($matrixAssignments) !== HypothesisMemoryRepository::encode($declaredRelations)) {
+            throw new InvalidArgumentException('AL264_MATRIX_ASSIGNMENTS_DIFFER_FROM_DECLARED_RELATIONS');
         }
     }
 
