@@ -157,7 +157,7 @@ $unknownAudit = $audit;
 $unknownAudit['alternative_audits'][0]['status'] = 'UNKNOWN';
 $unknownAudit['alternative_audits'][0]['evidence_refs'] = [];
 $unknownResult = $compiler->compile($parent, $cleanObservations, $predictions, $unknownAudit, $protocol);
-al271Check($unknownResult['intake_cases'][0]['status'] === 'BLOCKED_INCOMPLETE_ALTERNATIVE_AUDIT', 'unknown alternative blocks AL-89 readiness');
+al271Check($unknownResult['intake_cases'][0]['status'] === 'BLOCKED_INCOMPLETE_ALTERNATIVE_AUDIT', 'unknown alternative blocks AL-122 readiness');
 $notAssessedAudit = $audit;
 $notAssessedAudit['alternative_audits'][2]['status'] = 'NOT_ASSESSED';
 $notAssessedAudit['alternative_audits'][2]['evidence_refs'] = [];
