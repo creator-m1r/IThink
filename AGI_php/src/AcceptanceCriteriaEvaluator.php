@@ -153,6 +153,11 @@ final class AcceptanceCriteriaEvaluator
                 'code' => 'MEASUREMENT_BINDING_INVALID',
             ]]);
         }
+        if (($binding['original']['artifact_id'] ?? null) === ($binding['replay']['artifact_id'] ?? null)) {
+            return $this->criterionResult($id, 'NOT_EVALUATED', [[
+                'code' => 'ORIGINAL_AND_REPLAY_MEASUREMENTS_MUST_REFERENCE_DISTINCT_ARTIFACTS',
+            ]]);
+        }
 
         $left = $this->extractMeasurement($binding['original'], $original, $artifactBytes);
         $right = $this->extractMeasurement($binding['replay'], $replay, $artifactBytes);
