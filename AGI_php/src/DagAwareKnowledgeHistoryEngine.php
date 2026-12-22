@@ -40,6 +40,8 @@ final class DagAwareKnowledgeHistoryEngine
                 $findings[]=$this->finding('STRUCTURE','NON_ROOT_NODE_WITHOUT_PARENT',['node_id'=>$id]);
             if(count($parents)>0&&($node['node_kind']??'')==='ROOT')
                 $findings[]=$this->finding('STRUCTURE','ROOT_NODE_HAS_PARENT',['node_id'=>$id]);
+            if(($node['node_kind']??null)==='MERGE'&&count($parents)<2)
+                $findings[]=$this->finding('STRUCTURE','MERGE_NODE_REQUIRES_MULTIPLE_PARENTS',['node_id'=>$id]);
             $fingerprint=$node['payload_fingerprint']??null;
             if(!is_string($fingerprint)||!preg_match('/^[a-f0-9]{64}$/',$fingerprint))
                 $findings[]=$this->finding('INTEGRITY','NODE_PAYLOAD_FINGERPRINT_INVALID',['node_id'=>$id]);
@@ -239,7 +241,9 @@ final class DagAwareKnowledgeHistoryEngine
         return count($order)===count($nodes)?$order:null;
     }
     private function sameState(array $a,array $b): bool
-    {return ($a['operation']??null)===($b['operation']??null)&&($a['value_fingerprint']??null)===($b['value_fingerprint']??null);}
+    {return ($a['operation']??null)===($b['operation']??null)
+        &&($a['value_fingerprint']??null)===($b['value_fingerprint']??null)
+        &&($a['base_fingerprint']??null)===($b['base_fingerprint']??null);}
     private function canonicalize(mixed $value): mixed
     {if(!is_array($value))return $value;foreach($value as $key=>$item)$value[$key]=$this->canonicalize($item);if(!array_is_list($value))ksort($value,SORT_STRING);return $value;}
     private function digest(mixed $value): string
