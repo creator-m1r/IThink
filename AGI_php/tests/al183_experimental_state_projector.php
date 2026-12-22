@@ -97,7 +97,7 @@ $events = [
 
 $report = $projector->project($events);
 al183Check($report['status'] === 'AL183_STATE_VALID', 'valid multi-run lifecycle is accepted');
-al183Check($report['state'] === 'COMPLETED', 'completed run remains distinct from separately aborted run');
+al183Check($report['state'] === 'REVIEWED', 'completed run remains distinct from separately aborted run and closed review is represented');
 al183Check($report['run_states'] === ['RUN-01' => 'COMPLETED', 'RUN-02' => 'ABORTED'], 'runs are isolated by run_id');
 al183Check($report['analysis_count'] === 1 && $report['result_count'] === 1, 'analysis and result counts are projected');
 al183Check($report['closed_review_request_ids'] === ['REV-01'], 'review request is closed by one decision');
@@ -151,6 +151,50 @@ al183Check($projector->project($badTerminal)['violations'][0]['code'] === 'RUN_T
 $duplicate = $events;
 $duplicate[] = al183Event(18, 'E-017', 'ACTION_RECORDED', ['run_id' => 'RUN-02'], [], '2026-12-22T10:20:00Z');
 al183Check($projector->project($duplicate)['violations'][0]['code'] === 'DUPLICATE_EVENT_ID', 'duplicate event IDs are rejected');
+
+$denied = [
+    al183Event(1, 'D-001', 'EXPERIMENT_REGISTERED', ['hypothesis_ref' => $hypothesis, 'protocol_ref' => $protocol], [], '2026-12-22T10:00:00Z', 'EXP-183-06'),
+    al183Event(2, 'D-002', 'PROTOCOL_FROZEN', ['protocol_ref' => $protocol, 'protocol_digest' => hash('sha256', 'protocol-v4')], [], '2026-12-22T10:01:00Z', 'EXP-183-06'),
+    al183Event(3, 'D-003', 'AUTHORIZATION_RECORDED', [
+        'authorization_id' => 'AUTH-D', 'decision' => 'DENIED', 'run_id' => 'RUN-D',
+        'protocol_ref' => $protocol, 'scope' => 'Denied test scope',
+        'valid_from' => '2026-12-22T09:00:00Z', 'valid_until' => null,
+    ], [], '2026-12-22T10:02:00Z', 'EXP-183-06'),
+    al183Event(4, 'D-004', 'RUN_STARTED', ['run_id' => 'RUN-D', 'authorization_id' => 'AUTH-D'], [], '2026-12-22T10:03:00Z', 'EXP-183-06'),
+];
+al183Check($projector->project($denied)['violations'][0]['code'] === 'RUN_START_PREREQUISITE_FAILED', 'DENIED authorization cannot satisfy run prerequisite');
+
+$expired = [
+    al183Event(1, 'X-001', 'EXPERIMENT_REGISTERED', ['hypothesis_ref' => $hypothesis, 'protocol_ref' => $protocol], [], '2026-12-22T10:00:00Z', 'EXP-183-07'),
+    al183Event(2, 'X-002', 'PROTOCOL_FROZEN', ['protocol_ref' => $protocol, 'protocol_digest' => hash('sha256', 'protocol-v4')], [], '2026-12-22T10:01:00Z', 'EXP-183-07'),
+    al183Event(3, 'X-003', 'AUTHORIZATION_RECORDED', [
+        'authorization_id' => 'AUTH-X', 'decision' => 'APPROVED', 'run_id' => 'RUN-X',
+        'protocol_ref' => $protocol, 'scope' => 'Expired authorization test',
+        'valid_from' => '2026-12-22T09:00:00Z', 'valid_until' => '2026-12-22T09:30:00Z',
+    ], [], '2026-12-22T10:02:00Z', 'EXP-183-07'),
+    al183Event(4, 'X-004', 'RUN_STARTED', ['run_id' => 'RUN-X', 'authorization_id' => 'AUTH-X'], [], '2026-12-22T10:03:00Z', 'EXP-183-07'),
+];
+al183Check($projector->project($expired)['violations'][0]['code'] === 'RUN_START_PREREQUISITE_FAILED', 'expired authorization cannot start a run');
+
+$badArtifactProjection = [
+    al183Event(1, 'B-001', 'EXPERIMENT_REGISTERED', ['hypothesis_ref' => $hypothesis, 'protocol_ref' => $protocol], [], '2026-12-22T10:00:00Z', 'EXP-183-08'),
+    al183Event(2, 'B-002', 'PROTOCOL_FROZEN', ['protocol_ref' => $protocol, 'protocol_digest' => hash('sha256', 'protocol-v4')], [], '2026-12-22T10:01:00Z', 'EXP-183-08'),
+    al183Event(3, 'B-003', 'AUTHORIZATION_RECORDED', [
+        'authorization_id' => 'AUTH-B', 'decision' => 'APPROVED', 'run_id' => 'RUN-B',
+        'protocol_ref' => $protocol, 'scope' => 'Artifact validation test',
+        'valid_from' => '2026-12-22T09:00:00Z', 'valid_until' => null,
+    ], [], '2026-12-22T10:02:00Z', 'EXP-183-08'),
+    al183Event(4, 'B-004', 'RUN_STARTED', ['run_id' => 'RUN-B', 'authorization_id' => 'AUTH-B'], [], '2026-12-22T10:03:00Z', 'EXP-183-08'),
+    al183Event(5, 'B-005', 'RAW_ARTIFACT_REGISTERED', ['run_id' => 'RUN-B'], [], '2026-12-22T10:04:00Z', 'EXP-183-08'),
+    al183Event(6, 'B-006', 'RUN_COMPLETED', ['run_id' => 'RUN-B'], [], '2026-12-22T10:05:00Z', 'EXP-183-08'),
+    al183Event(7, 'B-007', 'ANALYSIS_EXECUTED', [
+        'run_id' => 'RUN-B', 'analysis_id' => 'AN-B', 'analysis_version' => '1',
+        'input_artifact_ids' => ['ART-NOT-REGISTERED'],
+    ], [], '2026-12-22T10:06:00Z', 'EXP-183-08'),
+];
+$badArtifactReport = $projector->project($badArtifactProjection);
+al183Check($badArtifactReport['violations'][0]['code'] === 'RAW_ARTIFACT_REFERENCE_MISSING', 'raw artifact event without artifact ref is rejected');
+al183Check($badArtifactReport['analysis_count'] === 0, 'invalid artifact event cannot leak into projected artifact state');
 
 $empty = $projector->project([]);
 al183Check($empty['state'] === 'INVALID_SEQUENCE' && $empty['violations'][0]['code'] === 'EMPTY_EVENT_HISTORY', 'empty history is rejected');
