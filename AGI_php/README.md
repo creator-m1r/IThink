@@ -116,7 +116,7 @@ php tests/al181_experiment_protocol_auditor.php
 php tests/al182_experiment_event_ledger.php
 
 # Focused AL-252 deterministic transfer-evaluation replay checks
-php tests/al252_transfer_evaluation_replay.php\n\n# AL-252 independent reproducibility and lifecycle audit: see EXP-129\n# php tests/run.php includes the AL-252 focused harness; runtime execution not yet recorded.
+php tests/al252_transfer_evaluation_replay.php\n\n# AL-252/AL-254 focused harness (29 authored AL-252/AL-254 assertions; NOT RUN)\n# AL-185 packager harness (35 authored assertions; NOT RUN)\nphp tests/al185_research_object_packager.php\n\n# Full AL-186 reproducibility evidence harness (NOT RUN)\nphp tests/al186_reproducibility_evidence.php
 
 # Focused AL-183 experimental lifecycle state projector checks
 php tests/al183_experimental_state_projector.php
@@ -167,7 +167,7 @@ AGI_php/
 │   ├── Al180AnalogyEvaluator.php # AL-180 explicit graph mapping evaluation; unverified transfer candidates only
 │   ├── Al181ExperimentProtocolAuditor.php # AL-181 preregistered experiment protocol readiness audit; no execution
 │   ├── ExperimentEventLedger.php # AL-182 SQLite append-only, hash-chained experimental event history
-│   ├── TransferEvaluationReplay.php # AL-252 read-only AL-182/AL-183/AL-250 transfer evaluation replay
+│   ├── TransferEvaluationReplay.php # AL-252 read-only AL-182/AL-183/AL-250 transfer evaluation replay\n│   ├── TransferEvaluationEvidenceBinder.php # AL-254 binds AL-252 report to AL-185 package and AL-186 evidence
 │   ├── ExperimentalStateProjector.php # AL-183 deterministic replay and lifecycle transition validator
 │   ├── ArtifactStoreResolver.php # confined local artifact-store:// locator resolver
 │   ├── ArtifactEvidenceVerifier.php # AL-184 streaming SHA-256/length and lineage audit
@@ -776,4 +776,4 @@ ReproducibilityReportBuilder preserves the source verdict and digest-links its o
 
 EnvironmentIndependenceAssessor compares observed dimensions but cannot authenticate host identity or prove physical independence. ReproductionComparator compares only supplied values and does not verify external artifact bytes or establish scientific validity. The implementation is an unvalidated initial slice, not a complete AL-186 runtime. No independent replay or scientific reproducibility claim is made. Manual validation only; GitHub Actions/CI must not be used without explicit owner approval.
 
-Contract: `docs/human-thought-algorithms/186_COMPUTATIONAL_ENVIRONMENT_CAPTURE_AND_INDEPENDENT_REPRODUCTION.md`. Research: `docs/sources/14_COMPUTATIONAL_ENVIRONMENT_PROVENANCE_AND_REPRODUCIBILITY.md`. Validation plan: `docs/experiments/118_AL186_ENVIRONMENT_AND_REPRODUCIBILITY_VALIDATION_PLAN.md` (194 scenarios, NOT_STARTED).
+AL-254 binds the AL-252 transfer-evaluation report to the existing AL-185 package through `TransferEvaluationEvidenceBinder`. The binder calls `ReproducibilityEvidenceVerifier`, stores its complete input bundle except repeated AL-182 history and artifact bytes, and later reconstructs those bytes from the verified AL-185 package. AL-185 accepts optional `data/supplemental/*.json` payloads and includes them in BagIt SHA-256/SHA-512 manifests and the RO-Crate graph. The AL-254 supplement is not a second package format. AL-186 verdicts remain bounded; an INCOMPLETE/INVALID report is preserved as such and never promoted to REPRODUCED.\n\nContract: `docs/human-thought-algorithms/186_COMPUTATIONAL_ENVIRONMENT_CAPTURE_AND_INDEPENDENT_REPRODUCTION.md`. Research: `docs/sources/14_COMPUTATIONAL_ENVIRONMENT_PROVENANCE_AND_REPRODUCIBILITY.md`. Validation plan: `docs/experiments/118_AL186_ENVIRONMENT_AND_REPRODUCIBILITY_VALIDATION_PLAN.md` (194 scenarios, NOT_STARTED).
