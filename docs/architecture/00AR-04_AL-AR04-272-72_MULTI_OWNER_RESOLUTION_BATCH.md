@@ -4,7 +4,7 @@
 **Predecessors:** AL-272-65 through AL-272-71  
 **Version:** 1.0.0  
 **Date:** 2026-12-22  
-**Status:** architecture and experiment plan authored; implementation NOT_STARTED  
+**Status:** implementation source and focused test harness added to the existing draft branch; execution NOT VERIFIED  
 **Canonical storage:** none; owner stores remain authoritative
 
 ## 1. Purpose
@@ -230,4 +230,10 @@ Planned implementation:
 Experiment:
 - docs/experiments/196_AL272_72_MULTI_OWNER_RESOLUTION_BATCH_VALIDATION_PLAN.md
 
-Implementation NOT_STARTED. Focused test NOT_STARTED. EXP-196 scenarios NOT_RUN until executed in the target PHP runtime. No migration or CI run is part of this stage.
+Implementation files added:
+- AGI_php/src/Ownership/OwnerResolutionBatchService.php
+- AGI_php/tests/al272_72_owner_resolution_batch.php
+
+The focused harness contains 43 authored assertions covering multi-owner routing, exact-reference deduplication, per-request expected hashes, required/optional completeness, deterministic snapshot digests, unknown owners, stable failures and request/content budgets. The source validates the full request before owner calls, uses one registry resolution per unique canonical ObjectRef, and emits an explicit non-atomic cross-owner consistency model.
+
+PHP lint and the focused harness are NOT RUN. EXP-196 contains 114 scenarios and remains NOT_STARTED. GitHub Actions/CI are NOT INVOKED. No migration, second store, inference, persistence or authorization was added. Source presence is not a test result.
