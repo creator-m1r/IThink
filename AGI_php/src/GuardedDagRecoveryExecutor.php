@@ -136,7 +136,11 @@ final class GuardedDagRecoveryExecutor
                 if(!hash_equals((string)$decision['evidence_fingerprint'],(string)$attestation['attested_evidence_fingerprint']))
                     continue;
                 if($attestation['attestation']==='REJECT'){$rejects++;continue;}
-                if($attestation['attestation']==='SUPPORT')$support[$attestation['actor_role']]=$attestation;
+                if($attestation['attestation']==='SUPPORT'){
+                    if(isset($support[$attestation['actor_role']]))
+                        throw new \RuntimeException('DUPLICATE_SUPPORT_ROLE');
+                    $support[$attestation['actor_role']]=$attestation;
+                }
             }
             if($rejects>0)throw new \RuntimeException('DECISION_HAS_REJECTION');
             $actors=[];

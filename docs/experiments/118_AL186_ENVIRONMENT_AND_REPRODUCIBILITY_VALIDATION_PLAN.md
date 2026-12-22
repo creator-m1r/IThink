@@ -3447,3 +3447,64 @@ EXP-118 не закрывается только unit harness. Требуетс�
 2455. Canonical model registry row serializes commits and branch creation against guarded evidence reconstruction; an unregistered model root blocks application.
 
 2456. После атомарной фиксации APPLIED событие блокирует добавление новых SUPPORT/REJECT attestations к decision.
+
+
+## BL. AL-186.67 — Independent Recovery Application Verifier
+
+Спецификация: [AL-186.67](../human-thought-algorithms/186_67_INDEPENDENT_RECOVERY_APPLICATION_VERIFIER.md). Компонент: `AGI_php/src/IndependentRecoveryApplicationVerifier.php`. Миграция не требуется: компонент использует существующие таблицы AL-186.62–186.66 и выполняет только чтение. Добавлены T18667-01–T18667-40, номера сценариев 2457–2496.
+
+2457. Пустой application ID отклоняется.
+2458. Пустой decision ID отклоняется.
+2459. Пустой operation ID отклоняется.
+2460. Уже открытая транзакция вызывающего PDO отклоняется.
+2461. Неизвестный application ID возвращает NOT_FOUND.
+2462. Decision без application receipt возвращает NOT_APPLIED.
+2463. Отсутствующая decision record обнаруживается.
+2464. Отсутствующая operation record обнаруживается.
+2465. Некорректный proposal JSON обнаруживается.
+2466. Отсутствующий объект исходных evidence обнаруживается.
+2467. SHA-256 исходных proposal evidence вычисляется независимо.
+2468. Fingerprint decision и application должны совпадать.
+2469. Метаданные proposal должны соответствовать колонкам decision.
+2470. Требуется ровно одно PROPOSED event, расположенное первым.
+2471. Payload PROPOSED должен соответствовать operation, classification и resolution.
+2472. Каждый ATTESTED event должен соответствовать одной attestation row.
+2473. Отсутствующий ATTESTED event обнаруживается.
+2474. Неизвестный тип decision event отклоняется.
+2475. Требуется ровно один APPLIED event.
+2476. APPLIED должен быть последним decision event.
+2477. Payload APPLIED должен соответствовать application receipt.
+2478. Требуется matching EVALUATED_READY event.
+2479. Последняя evaluation должна быть READY для сохранённого fingerprint.
+2480. В READY payload должны быть указаны три роли, нулевой REJECT и distinct actors.
+2481. Требуются ровно три role attestations.
+2482. Все три обязательные роли должны присутствовать.
+2483. Все actor IDs должны быть различны.
+2484. Fingerprint каждой attestation должен совпадать.
+2485. Любой REJECT или не-SUPPORT является ошибкой.
+2486. Applying actor должен совпадать с APPROVER actor.
+2487. Application fingerprint независимо пересчитывается.
+2488. Текущий operation status должен совпадать с receipt target status.
+2489. FAILED должен иметь RECOVERED_NO_GRAPH_EFFECT.
+2490. COMMITTED должен иметь очищенный failure_code.
+2491. Исторические operation identity и fingerprint должны совпадать с SQL.
+2492. Исторические node fingerprint, parent rows и change rows должны совпадать с неизменяемыми SQL-записями.
+2493. Исторические branch-event поля и cardinality должны совпадать с SQL.
+2494. FAILED historical evidence должно доказывать отсутствие graph effects.
+2495. COMMITTED historical evidence должно доказывать ожидаемый атомарный graph effect.
+2496. Независимо восстановленный текущий DAG, canonical root и branch event timeline должны быть проверены; отчёт должен быть canonical, fingerprinted и read-only.
+
+### Критерии AL-186.67
+
+- Проверяющий не вызывает AL-186.66 и не использует его runtime response.
+- Проверка выполняется в одном REPEATABLE READ / READ ONLY snapshot.
+- Proposal evidence и application receipt fingerprints вычисляются заново.
+- Approval quorum и полный event ledger сверяются с отдельными SQL-строками.
+- DAG реконструируется отдельными SELECT-запросами, а не через repository loader.
+- Текущая история событий ветви и указатель проверяются независимо.
+- Выдаётся переносимый canonical JSON report с SHA-256 fingerprint.
+- **Состояние T18667-01–T18667-40:** NOT_STARTED. PHP lint/runtime, MySQL, privilege tests, mutation fixtures, malformed-ledger fixtures, concurrency snapshots, later-branch-advance scenarios, ручные проверки, GitHub Actions и CI не запускались. AL-186.67 остаётся L1.
+
+2497. После APPLIED event метод AL-186.65 evaluate отклоняет добавление новой evaluation event под decision-row lock.
+
+2498. Повторные SUPPORT attestations одной роли блокируют quorum; executor отклоняет duplicate role, verifier обнаруживает нарушение.

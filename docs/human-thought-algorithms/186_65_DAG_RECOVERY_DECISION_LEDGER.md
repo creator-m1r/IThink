@@ -156,3 +156,13 @@ AL-186.65 is L1 implementation draft. Static source/documentation review only. P
 ## AL-186.66 concurrency hardening addendum
 
 The `attest()` write path now begins its transaction and locks the decision row with `SELECT ... FOR UPDATE` before inserting an attestation. AL-186.66 locks the same decision row before checking quorum and applying a decision. This serializes a concurrent SUPPORT/REJECT attestation against the recovery application transaction. It does not authenticate actor identity; trusted middleware remains mandatory. This source-level change is included in the AL-186.66 stacked branch and has not been runtime-tested.
+
+
+## AL-186.67 evaluation serialization addendum
+
+The `evaluate()` path now acquires the decision row with `SELECT ... FOR UPDATE` before reading attestations and appending an evaluation event. It checks for an existing `APPLIED` event while holding that same lock and rejects evaluation after application. This closes the event-order race in which an evaluation could otherwise be appended after the terminal APPLIED event. The operation inspection used by evaluation remains advisory; AL-186.66 still performs its own fresh evidence inspection under the model/branch/operation/decision lock protocol. This source-level change is included in the AL-186.67 stacked branch and has not been runtime-tested.
+
+
+## AL-186.67 quorum hardening addendum
+
+During evaluation, the ledger now records duplicate SUPPORT roles and refuses READY when more than one matching-fingerprint SUPPORT attestation exists for the same role. The guarded executor independently rejects the same condition. This aligns the evaluator, executor and independent verifier on an exact three-role quorum with three distinct actors. Source-level change only; runtime and concurrency validation remain NOT_STARTED.
