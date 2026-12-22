@@ -448,3 +448,9 @@ A source-preserving transfer package from the private `creator-m1r/mir_web` repo
 - [EXP-118](docs/experiments/118_AL186_ENVIRONMENT_AND_REPRODUCIBILITY_VALIDATION_PLAN.md) — 124 сценария ручной валидации; все NOT_STARTED.
 
 AL-186: спецификация L1 и начальный PHP-срез (EnvironmentManifestBuilder, EnvironmentManifestValidator, WorkflowDefinitionValidator, ExecutionRecordValidator, ReplayPlanValidator, EnvironmentIndependenceAssessor, ReproductionComparator, ReproducibilityEvidenceVerifier, ReproducibilityReportBuilder, AcceptanceCriteriaEvaluator) опубликованы; девять harness содержат 302 написанных assertions, но не запускались. Acceptance criteria теперь извлекаются из digest-проверенных output artifacts; ReplayPlan schema 1.1.0 требует sealed measurement bindings. Тесты не запускались, независимое воспроизведение не заявляется. GitHub Actions/CI не запускать без отдельного разрешения владельца.
+
+
+## Индукция обобщённых схем и композиционный синтез алгоритмов
+
+- [AL-AR04-272-33 — Generalized Algorithm Schema Induction and Compositional Synthesis](docs/architecture/00AR-04_AL-AR04-272-33_GENERALIZED_ALGORITHM_SCHEMA_INDUCTION_AND_COMPOSITIONAL_SYNTHESIS.md) — вывод типизированных схем из проверенных экземпляров, заполнение параметризованных слотов, композиция компонентов по контрактам, сквозная верификация и контроль переобучения.
+- [EXP-157 — проверка индукции схем и композиционного синтеза](docs/experiments/157_AL272_33_SCHEMA_INDUCTION_AND_COMPOSITIONAL_SYNTHESIS_VALIDATION_PLAN.md) — 150 сценариев, NOT_STARTED.
