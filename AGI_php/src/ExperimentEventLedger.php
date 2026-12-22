@@ -18,7 +18,7 @@ use Throwable;
  */
 final class ExperimentEventLedger
 {
-    public const VERSION = 'AL-182-PHP-0.1.0';
+    public const VERSION = 'AL-182-PHP-0.1.1';
     public const FORMAT_VERSION = 1;
     public const GENESIS_HASH = '0000000000000000000000000000000000000000000000000000000000000000';
 
