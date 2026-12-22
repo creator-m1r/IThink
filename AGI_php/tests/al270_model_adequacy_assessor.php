@@ -66,14 +66,14 @@ $basePrediction = [
     'applicability_status' => 'WITHIN_DECLARED_SCOPE',
 ];
 $predictions = [
-    $basePrediction + [
+    array_replace($basePrediction, [
         'prediction_id' => 'P-A', 'hypothesis_id' => 'H-A', 'hypothesis_version' => '1',
         'prediction_ref' => 'MODEL-REF-A', 'predicted_interval' => ['lower' => 8.0, 'upper' => 12.0],
-    ],
-    $basePrediction + [
+    ]),
+    array_replace($basePrediction, [
         'prediction_id' => 'P-B', 'hypothesis_id' => 'H-B', 'hypothesis_version' => '2',
         'model_version' => 'M-2', 'prediction_ref' => 'MODEL-REF-B', 'predicted_interval' => ['lower' => 20.0, 'upper' => 22.0],
-    ],
+    ]),
 ];
 $observation = [
     'observation_id' => 'OBS-1',
