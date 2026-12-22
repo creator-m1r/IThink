@@ -838,3 +838,16 @@ This is adapter infrastructure only. No concrete AL-030/181/231/EvidenceGrounded
 
 Focused harness: 24 assertions authored, NOT RUN. EXP-138: 40 scenarios, NOT_STARTED. PHP lint, full suite and CI NOT RUN. No SQL migration, experiment execution or knowledge promotion.
 See [AL-262 architecture](../docs/architecture/AL-AR04-262/00AR-04_AL-AR04-262_SCIENTIFIC_ASSESSMENT_ADAPTER_REGISTRY.md) and [EXP-138](../docs/experiments/138_AL262_SCIENTIFIC_ASSESSMENT_ADAPTER_REGISTRY_VALIDATION_PLAN.md).
+
+
+## AL-AR04-263 — AL-231 Competing Hypothesis Assessment Adapter
+
+Added `Analysis/AL231CompetingHypothesisAssessmentAdapter`, which delegates to the existing `Analysis/CompetingHypothesisMatrixAnalyzer` and registers through the AL-262 `ScientificAssessmentAdapterRegistry`.
+
+The adapter pins evidence references as exact `evidence_id@version` values from AL-261's canonical evidence bundle. Review status, provenance reference and source-independence group are taken from that bundle, not from caller-provided duplicate fields. The focal hypothesis must exactly match the AL-261 claim ID, version, statement, scope, predictions and falsifiers.
+
+The adapter returns only `CONCERN` for a complete coded matrix or `INDETERMINATE` when matrix cells, coder assignments or operationalization are unresolved. It never returns PASS, ranks hypotheses, generates probabilities, selects a winner, interprets source content, executes experiments or promotes knowledge.
+
+Focused harness: 17 assertions authored, NOT RUN. EXP-139: 40 scenarios, NOT_STARTED. PHP lint, full suite and CI NOT RUN.
+
+See [AL-263 architecture](../docs/architecture/AL-AR04-263/00AR-04_AL-AR04-263_AL231_COMPETING_HYPOTHESIS_ASSESSMENT_ADAPTER.md) and [EXP-139](../docs/experiments/139_AL263_AL231_COMPETING_HYPOTHESIS_ADAPTER_VALIDATION_PLAN.md).
