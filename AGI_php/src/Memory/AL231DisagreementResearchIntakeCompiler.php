@@ -136,12 +136,16 @@ final class AL231DisagreementResearchIntakeCompiler
                 'analysis_contract' => 'AL-AR04-231',
                 'analysis_version' => $report['analysis_version'] ?? null,
                 'decision' => 'NO_HYPOTHESIS_SELECTED',
+                'matrix_status' => $report['status'] ?? 'UNKNOWN',
                 'evidence_refs' => array_values(array_map(
                     static fn (array $item): string => $item['id'],
                     $report['evidence']
                 )),
+                'source_independence_groups' => $report['source_independence_groups'] ?? [],
             ],
             'hypotheses' => $hypotheses,
+            'evidence_records' => $report['evidence'],
+            'coded_relations' => $report['relations'],
             'pairwise_review_case_ids' => $expectedCases,
             'review_events' => $reviewEvents,
             'disagreement_items' => $issues,
