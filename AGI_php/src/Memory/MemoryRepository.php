@@ -332,6 +332,21 @@ final class MemoryRepository
                 throw new InvalidArgumentException('DID_PROVENANCE_MANIFEST_SCHEMA_INVALID');
             }
             $receipt = $manifestContent['binding_receipt'];
+            foreach ($receipt['bindings'] ?? [] as $binding) {
+                if (!is_array($binding) || count($binding) !== 8
+                    || !isset($binding['request_id'], $binding['object_key'], $binding['object_ref'], $binding['node_id'], $binding['epistemic_type'], $binding['role'], $binding['content_hash'])
+                    || !array_key_exists('input_id', $binding)
+                    || (!is_null($binding['input_id']) && !is_string($binding['input_id']))
+                    || !is_array($binding['object_ref']) || count($binding['object_ref']) !== 4
+                    || !is_string($binding['object_ref']['owner_id'] ?? null)
+                    || !is_string($binding['object_ref']['object_type'] ?? null)
+                    || !is_string($binding['object_ref']['stable_id'] ?? null)
+                    || !is_int($binding['object_ref']['revision_id'] ?? null)
+                    || !is_string($binding['content_hash'] ?? null)
+                    || !preg_match('/\\A[a-f0-9]{64}\\z/', $binding['content_hash'])) {
+                    throw new InvalidArgumentException('DID_PROVENANCE_INPUT_SET_MISMATCH');
+                }
+            }
             if (!is_array($manifestContent['inputs'] ?? null) || !array_is_list($manifestContent['inputs'])
                 || !is_array($receipt['bindings'] ?? null) || !array_is_list($receipt['bindings'])
                 || self::encodeCanonical($manifestContent['inputs']) !== self::encodeCanonical($receipt['bindings'])
