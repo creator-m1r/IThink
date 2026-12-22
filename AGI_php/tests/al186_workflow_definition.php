@@ -119,6 +119,20 @@ al186WorkflowCheck(
     'shell execution requires explicit executable, version and script metadata'
 );
 
+$malformedShell = $workflow;
+$malformedShell['steps'][0]['shell'] = 'sh -c';
+al186WorkflowCheck(
+    in_array('SHELL_POLICY_INVALID', array_column($validator->validate($malformedShell)['issues'], 'code'), true),
+    'shell policy must be a structured object, not an unparsed command string'
+);
+
+$missingExecutable = $workflow;
+$missingExecutable['steps'][0]['argv'][0] = '';
+al186WorkflowCheck(
+    in_array('EXECUTABLE_ARGUMENT_MISSING', array_column($validator->validate($missingExecutable)['issues'], 'code'), true),
+    'argv must identify a non-empty executable argument'
+);
+
 $emptySteps = $workflow;
 $emptySteps['steps'] = [];
 al186WorkflowCheck(
@@ -126,4 +140,4 @@ al186WorkflowCheck(
     'workflow cannot silently omit all steps'
 );
 
-echo "AL-186 workflow definition harness: 15 assertions passed.\n";
+echo "AL-186 workflow definition harness: 17 assertions passed.\n";
