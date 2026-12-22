@@ -284,18 +284,26 @@ final class PortableKnowledgeVerificationPackage
 
     private function checkRecoveryEvents(array $events,array $op,string $modelId,int $revision,array &$findings): void
     {
-        $previous=null;$last=null;
+        $previous=null;$last=null;$lastEventId=null;
         foreach($events as $event){
             if(!is_array($event)){$findings[]=$this->finding('STRUCTURAL','RECOVERY_EVENT_INVALID','ERROR');continue;}
             if((string)($event['model_id']??'')!==$modelId||(int)($event['revision']??0)!==$revision)
                 $findings[]=$this->finding('STRUCTURAL','RECOVERY_EVENT_TARGET_MISMATCH','ERROR');
             if($previous!==null&&($event['from_status']??null)!==$previous)
                 $findings[]=$this->finding('STRUCTURAL','RECOVERY_STATUS_CHAIN_BROKEN','ERROR');
-            try{$assessment=$this->decodeArtifact($event['assessment_json']??null,'assessment_json');}
+            try{$details=$this->decodeArtifact($event['assessment_json']??null,'assessment_json');}
             catch(Throwable){$findings[]=$this->finding('INTEGRITY','RECOVERY_ASSESSMENT_INVALID','ERROR');continue;}
-            if(($assessment['to_status']??null)!==($event['to_status']??null)
-                ||($assessment['model_id']??null)!==$modelId||(int)($assessment['revision']??0)!==$revision)
+            // AL-186.58 persists an envelope: {assessment, from_status, to_status, model_id, revision, ...}.
+            if(($details['from_status']??null)!==($event['from_status']??null)
+                ||($details['to_status']??null)!==($event['to_status']??null)
+                ||($details['model_id']??null)!==$modelId||(int)($details['revision']??0)!==$revision)
                 $findings[]=$this->finding('INTEGRITY','RECOVERY_ASSESSMENT_FIELDS_MISMATCH','ERROR');
+            if($previous===null&&($event['from_status']??null)!=='STARTED')
+                $findings[]=$this->finding('STRUCTURAL','RECOVERY_JOURNAL_INITIAL_STATE_INVALID','ERROR');
+            $eventId=(int)($event['recovery_event_id']??0);
+            if($eventId<1||($lastEventId!==null&&$eventId<=$lastEventId))
+                $findings[]=$this->finding('STRUCTURAL','RECOVERY_EVENT_ORDER_INVALID','ERROR');
+            $lastEventId=$eventId;
             $previous=$event['to_status']??null;$last=$previous;
         }
         if(($op['status']??null)==='RECOVERED_COMMITTED'&&$last!=='RECOVERED_COMMITTED')
