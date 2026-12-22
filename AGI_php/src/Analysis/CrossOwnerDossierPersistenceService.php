@@ -260,7 +260,13 @@ final class CrossOwnerDossierPersistenceService
     /** @param array<string,mixed> $dossier @param array<string,mixed> $receipt */
     private function verifyBindingReceipt(array $dossier, string $dossierHash, array $receipt): ?string
     {
-        if (($receipt['status'] ?? null) !== 'EVIDENCE_SNAPSHOT_ACCEPTED'
+        if (!$this->exactKeys($receipt, [
+                'policy_version','batch_ref','batch_snapshot_sha256','consistency_model','dossier_ref',
+                'bindings','required_request_count','bound_input_count','optional_unresolved_request_ids',
+                'optional_unused_request_ids','diagnostics','status','service_id','receipt_sha256',
+                'scientific_validation','canonical_promotion','persistence','execution_authorization',
+            ])
+            || ($receipt['status'] ?? null) !== 'EVIDENCE_SNAPSHOT_ACCEPTED'
             || ($receipt['service_id'] ?? null) !== 'AL-AR04-272-73'
             || ($receipt['policy_version'] ?? null) !== '1.0.0'
             || ($receipt['scientific_validation'] ?? null) !== 'NOT_PERFORMED'
@@ -272,7 +278,7 @@ final class CrossOwnerDossierPersistenceService
             || !isset($receipt['batch_ref']['batch_id'], $receipt['batch_ref']['batch_revision'], $receipt['batch_ref']['snapshot_id'])
             || !is_string($receipt['receipt_sha256'] ?? null)
             || !preg_match('/\A[a-f0-9]{64}\z/', $receipt['receipt_sha256'])
-            || !is_array($receipt['dossier_ref'] ?? null)
+            || !is_array($receipt['dossier_ref'] ?? null) || count($receipt['dossier_ref']) !== 5
             || !is_array($receipt['bindings'] ?? null) || !array_is_list($receipt['bindings'])
             || !is_array($receipt['batch_ref'] ?? null)
             || !is_string($receipt['batch_snapshot_sha256'] ?? null)
@@ -281,7 +287,9 @@ final class CrossOwnerDossierPersistenceService
             || !is_array($receipt['optional_unresolved_request_ids'] ?? null)
             || !array_is_list($receipt['optional_unresolved_request_ids'])
             || !is_array($receipt['optional_unused_request_ids'] ?? null)
-            || !array_is_list($receipt['optional_unused_request_ids'])) {
+            || !array_is_list($receipt['optional_unused_request_ids'])
+            || !$this->sortedUniqueStrings($receipt['optional_unresolved_request_ids'])
+            || !$this->sortedUniqueStrings($receipt['optional_unused_request_ids'])) {
             return 'DID_PROVENANCE_RECEIPT_INVALID';
         }
         if (($receipt['dossier_ref']['dossier_id'] ?? null) !== ($dossier['dossier_id'] ?? null)
@@ -325,6 +333,15 @@ final class CrossOwnerDossierPersistenceService
             $seenRefs[$binding['object_key']] = true;
         }
         return null;
+    }
+
+    /** @param list<mixed> $values */
+    private function sortedUniqueStrings(array $values): bool
+    {
+        foreach ($values as $value) if (!is_string($value) || trim($value) === '') return false;
+        $sorted = $values;
+        sort($sorted, SORT_STRING);
+        return $sorted === $values && count(array_unique($values, SORT_STRING)) === count($values);
     }
 
     /** @param array<string,mixed> $ref */
