@@ -450,12 +450,14 @@ final class ReplayPlanValidator
     private function validateCrossReferences(array $plan, array &$issues): void
     {
         $profileMap = [];
-        foreach (($plan['comparator_profiles'] ?? []) as $profile) {
+        $profiles = is_array($plan['comparator_profiles'] ?? null) ? $plan['comparator_profiles'] : [];
+        foreach ($profiles as $profile) {
             if (is_array($profile) && $this->nonEmpty($profile['comparator_id'] ?? null)) {
                 $profileMap[$profile['comparator_id']] = $profile;
             }
         }
-        foreach (($plan['acceptance_criteria'] ?? []) as $index => $criterion) {
+        $acceptanceCriteria = is_array($plan['acceptance_criteria'] ?? null) ? $plan['acceptance_criteria'] : [];
+        foreach ($acceptanceCriteria as $index => $criterion) {
             if (!is_array($criterion)) {
                 continue;
             }
@@ -470,13 +472,15 @@ final class ReplayPlanValidator
         }
 
         $requiredPaths = [];
-        foreach (($plan['required_matches'] ?? []) as $criterion) {
+        $requiredMatches = is_array($plan['required_matches'] ?? null) ? $plan['required_matches'] : [];
+        foreach ($requiredMatches as $criterion) {
             if (is_array($criterion) && is_string($criterion['subject_path'] ?? null)) {
                 $requiredPaths[$criterion['subject_path']] = true;
             }
         }
         $allowedPaths = [];
-        foreach (($plan['allowed_differences'] ?? []) as $difference) {
+        $allowedDifferences = is_array($plan['allowed_differences'] ?? null) ? $plan['allowed_differences'] : [];
+        foreach ($allowedDifferences as $difference) {
             if (is_array($difference) && is_string($difference['subject_path'] ?? null)) {
                 $allowedPaths[$difference['subject_path']] = true;
                 if (isset($requiredPaths[$difference['subject_path']])) {
@@ -484,7 +488,8 @@ final class ReplayPlanValidator
                 }
             }
         }
-        foreach (($plan['nondeterminism'] ?? []) as $index => $entry) {
+        $nondeterminism = is_array($plan['nondeterminism'] ?? null) ? $plan['nondeterminism'] : [];
+        foreach ($nondeterminism as $index => $entry) {
             if (is_array($entry) && is_string($entry['field_path'] ?? null)
                 && !isset($allowedPaths[$entry['field_path']])) {
                 $issues[] = $this->issue('NONDETERMINISM_MUST_HAVE_ALLOWED_DIFFERENCE', 'nondeterminism[' . $index . '].field_path');
