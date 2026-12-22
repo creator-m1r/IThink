@@ -228,6 +228,18 @@ $hashManifest = al27275StoreManifest($memory, 'AL27275-MANIFEST-HASH', [al27275B
 $hashResult = $service->assess(al27275Request($hashManifest, 'AL27275-ASSESSMENT-HASH'));
 al27275Check($hashResult['aggregate_status'] === 'SOURCE_INTEGRITY_FAILURE', 'different valid owner hash is an integrity failure');
 
+$badOwnerHashRef = ['owner_id' => 'AL-050', 'object_type' => 'source_evidence', 'stable_id' => 'AL27275-BAD-OWNER-HASH', 'revision_id' => 1];
+$badOwnerContent = ['payload' => 'actual-owner-content'];
+$claimedOwnerHash = hash('sha256', MemoryRepository::encodeCanonical(['payload' => 'different-claimed-content']));
+$fake->responses['AL27275-BAD-OWNER-HASH'] = [
+    'status' => 'RESOLVED', 'content_hash' => $claimedOwnerHash,
+    'content' => $badOwnerContent, 'metadata' => ['current_revision_id' => 1],
+];
+$badOwnerHashManifest = al27275StoreManifest($memory, 'AL27275-MANIFEST-BAD-OWNER-HASH', [al27275Binding($badOwnerHashRef, $claimedOwnerHash, 'BAD-OWNER-HASH')]);
+$badOwnerHashResult = $service->assess(al27275Request($badOwnerHashManifest, 'AL27275-ASSESSMENT-BAD-OWNER-HASH'));
+al27275Check($badOwnerHashResult['aggregate_status'] === 'SOURCE_INTEGRITY_FAILURE', 'owner hash is recomputed against returned canonical content');
+al27275Check($memory->getRecord('AL27275-ASSESSMENT-BAD-OWNER-HASH', 1)['content']['sources'][0]['status'] === 'OWNER_CONTENT_INTEGRITY_FAILURE', 'adapter-supplied hash inconsistent with content is rejected');
+
 $unavailableRef = ['owner_id' => 'AL-050', 'object_type' => 'source_evidence', 'stable_id' => 'AL27275-UNAVAILABLE', 'revision_id' => 1];
 $fake->responses['AL27275-UNAVAILABLE'] = ['status' => 'OWNER_UNAVAILABLE', 'diagnostics' => ['TEST_OWNER_OFFLINE']];
 $unavailableManifest = al27275StoreManifest($memory, 'AL27275-MANIFEST-UNAVAILABLE', [al27275Binding($unavailableRef, hash('sha256', 'unavailable'), 'UNAVAILABLE')]);
@@ -281,13 +293,13 @@ $afterLocal = $memory->getRecord($localRef['stable_id'], 1);
 al27275Check($afterManifest['content_hash'] === $manifestBefore['content_hash'], 'revalidation does not mutate historical manifest');
 al27275Check($afterLocal['content_hash'] === $localBefore['content_hash'], 'revalidation does not mutate pinned source revision');
 al27275Check((int) $pdo->query("SELECT COUNT(*) FROM memory_relations")->fetchColumn() === 0, 'assessment does not create non-atomic relation side effects');
-al27275Check((int) $pdo->query("SELECT COUNT(*) FROM memory_records WHERE record_type='source_provenance_assessment'")->fetchColumn() === 10, 'each completed revalidation creates one assessment record');
+al27275Check((int) $pdo->query("SELECT COUNT(*) FROM memory_records WHERE record_type='source_provenance_assessment'")->fetchColumn() === 11, 'each completed revalidation creates one assessment record');
 $assessmentRows = $memory->listRecords('source_provenance_assessment', null, 100);
-al27275Check(count($assessmentRows) === 10, 'assessments are retrievable from existing Memory Core');
+al27275Check(count($assessmentRows) === 11, 'assessments are retrievable from existing Memory Core');
 $allAssessmentJson = implode("\n", array_map(static fn(array $r): string => MemoryRepository::encodeCanonical($r['content']), $assessmentRows));
 al27275Check(!str_contains($allAssessmentJson, 'transient-source-payload'), 'external owner payload never enters assessment memory');
 al27275Check($result['scientific_validation'] === 'NOT_PERFORMED', 'assessment does not claim scientific validation');
 al27275Check($result['canonical_promotion'] === 'NOT_PROMOTED', 'assessment does not promote canonical knowledge');
 al27275Check($result['execution_authorization'] === 'NOT_AUTHORIZED', 'assessment does not authorize execution');
 
-echo "AL-272-75: 38 assertions authored; execution status NOT_RUN.\n";
+echo "AL-272-75: 40 assertions authored; execution status NOT_RUN.\n";
