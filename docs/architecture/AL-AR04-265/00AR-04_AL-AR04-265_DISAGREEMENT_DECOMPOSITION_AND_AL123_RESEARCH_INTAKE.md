@@ -279,4 +279,4 @@ Implementation:
 - `AGI_php/src/Memory/AL231DisagreementResearchIntakeCompiler.php`
 - `AGI_php/tests/al265_disagreement_research_intake.php`
 
-The harness contains 34 authored assertions (30 direct checks and 4 rejection scenarios). It has NOT RUN. PHP lint has NOT RUN. EXP-141 is NOT_STARTED. No GitHub Actions/CI was invoked. No production experiment was executed.
+The harness contains 40 authored assertions (36 direct checks and 4 rejection scenarios). It has NOT RUN. PHP lint has NOT RUN. EXP-141 is NOT_STARTED. No GitHub Actions/CI was invoked. No production experiment was executed.
