@@ -365,13 +365,20 @@ final class EnvironmentIndependenceAssessor
         ];
         foreach ($edgeMap as $dimension => $edge) {
             if (in_array($dimensions[$dimension]['status'] ?? null, ['SHARED', 'PARTIALLY_SHARED'], true)) {
+                $kind = $edge['kind'];
+                $evidence = $edge['evidence'];
+                if ($dimension === 'capture_implementation'
+                    && ($dimensions[$dimension]['status'] ?? null) === 'PARTIALLY_SHARED') {
+                    $kind = 'CAPTURE_TOOL_DECLARATION_MATCH';
+                    $evidence = 'DECLARED_TOOL_IDENTITY_MATCH';
+                }
                 $edges[] = [
                     'source' => 'left_environment',
                     'target' => 'right_environment',
                     'dimension' => $dimension,
-                    'kind' => $edge['kind'],
+                    'kind' => $kind,
                     'potential_impact' => $edge['impact'],
-                    'evidence_status' => $edge['evidence'],
+                    'evidence_status' => $evidence,
                     'causal_effect_confirmed' => false,
                 ];
             }
