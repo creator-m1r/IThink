@@ -254,6 +254,8 @@ final class ComparativeNeurofunctionalCoordinator
                 || trim($report['module_id']) === ''
                 || !is_string($report['claim_key'] ?? null)
                 || trim($report['claim_key']) === ''
+                || !is_string($report['context_id'] ?? null)
+                || trim($report['context_id']) === ''
                 || !is_string($report['polarity'] ?? null)
                 || trim($report['polarity']) === ''
                 || !is_array($report['evidence'] ?? null)
@@ -275,17 +277,20 @@ final class ComparativeNeurofunctionalCoordinator
             $seenReportIds[$reportId] = true;
 
             $claimKey = $report['claim_key'];
-            if (!isset($claims[$claimKey])) {
-                $claims[$claimKey] = [
+            $contextId = $report['context_id'];
+            $groupKey = hash('sha256', $this->canonicalJson([$claimKey, $contextId]));
+            if (!isset($claims[$groupKey])) {
+                $claims[$groupKey] = [
                     'claim_key' => $claimKey,
+                    'context_id' => $contextId,
                     'reports' => [],
                     'polarities' => [],
                     'status' => 'UNRESOLVED',
                 ];
             }
 
-            $claims[$claimKey]['reports'][] = $report;
-            $claims[$claimKey]['polarities'][$report['polarity']] = true;
+            $claims[$groupKey]['reports'][] = $report;
+            $claims[$groupKey]['polarities'][$report['polarity']] = true;
         }
 
         foreach ($claims as &$claim) {
