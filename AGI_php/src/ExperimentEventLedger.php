@@ -446,7 +446,7 @@ final class ExperimentEventLedger
                 $errors[] = 'EVENT_ACTOR_OR_REASON_INVALID:' . $sequence;
             }
             if (!is_object($data['payload'] ?? null)
-                && !(is_array($data['payload'] ?? null) && !array_is_list($data['payload']))) {
+                && !(is_array($data['payload'] ?? null) && ($data['payload'] === [] || !array_is_list($data['payload'])))) {
                 $errors[] = 'EVENT_PAYLOAD_INVALID:' . $sequence;
             }
             $refs = $data['artifact_refs'] ?? null;
@@ -478,6 +478,9 @@ final class ExperimentEventLedger
                 unset($event->event_hash);
             } else {
                 unset($event['event_hash']);
+                if (($event['payload'] ?? null) === []) {
+                    $event['payload'] = (object) [];
+                }
             }
             try {
                 $calculated = hash('sha256', self::canonicalJson($event));
