@@ -159,7 +159,7 @@ These are coverage descriptions, not candidate rankings or recommendations.
 7. AL-268 must reference the exact AL-266 digest.
 8. AL-267 must reference the exact AL-266 digest.
 9. Candidate IDs are not regenerated.
-10. Candidate IDs are not silently deduplicated.
+10. The AL-267 candidate ID set and AL-268 assessment candidate ID set must match exactly.
 11. Hypothesis pair identity is derived from AL-266, not AL-268 ordering guesses.
 12. Hypothesis versions are included in stable pair identity.
 13. Pair orientation is preserved.
@@ -221,7 +221,7 @@ These are coverage descriptions, not candidate rankings or recommendations.
 26. Preserve exact hypothesis versions in pair IDs.
 27. Match AL-268 pair results to AL-266 identities.
 28. Reject pair results outside the parent pair universe.
-29. Reject duplicate candidate assessment IDs.
+29. Reject missing or extra candidate assessment IDs.
 30. Reject unknown discriminability status.
 31. Count separable pair weight.
 32. Count overlapping pair weight as non-discriminating.
@@ -237,7 +237,7 @@ These are coverage descriptions, not candidate rankings or recommendations.
 ## 10. Validation status
 
 - Harness: `AGI_php/tests/al269_diagnostic_utility_profiler.php`.
-- 40 assertions authored (32 direct checks + 8 rejection scenarios); NOT RUN.
+- 44 assertions authored (35 direct checks + 9 rejection scenarios); NOT RUN.
 - PHP lint: NOT RUN.
 - EXP-145: NOT_STARTED.
 - GitHub Actions/CI: NOT INVOKED.
