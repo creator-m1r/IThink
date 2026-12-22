@@ -35,6 +35,7 @@ The 24 authored assertions cover:
 - exact version-pinned evidence references;
 - canonical evidence status, provenance and independence;
 - append-only matrix persistence and full cell readback;
+- canonical AL-261 report digest verification before artifact extraction;
 - report hash verification;
 - idempotent retry without duplicate events;
 - rejection of content collision, evidence mismatch and unknown versions;
