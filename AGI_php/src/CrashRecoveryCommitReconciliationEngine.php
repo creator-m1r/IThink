@@ -394,6 +394,9 @@ final class CrashRecoveryCommitReconciliationEngine
             'rule_id'=>(string)$row['rule_id'],
         ], $edgeStmt->fetchAll(PDO::FETCH_ASSOC));
 
+        usort($actualEdges, fn(array $a,array $b): int => [$a['premise_id'],$a['conclusion_id'],$a['rule_id']]
+            <=> [$b['premise_id'],$b['conclusion_id'],$b['rule_id']]);
+
         $expectedEvents = is_array($snapshot['events'] ?? null) ? array_values($snapshot['events']) : [];
         $eventStmt = $this->pdo->prepare(
             'SELECT event_ordinal, event_json FROM '.self::EVENTS
@@ -411,7 +414,7 @@ final class CrashRecoveryCommitReconciliationEngine
 
         return [
             'valid'=>$expectedEdges === $actualEdges
-                && $expectedEvents === $actualEvents
+                && $this->canonicalize($expectedEvents) === $this->canonicalize($actualEvents)
                 && $expectedOrdinals === $eventOrdinals,
             'expected_edge_count'=>count($expectedEdges),
             'actual_edge_count'=>count($actualEdges),
@@ -515,6 +518,18 @@ final class CrashRecoveryCommitReconciliationEngine
     {
         $value = json_decode($json, true, 512, JSON_THROW_ON_ERROR);
         if (!is_array($value)) throw new \RuntimeException('JSON_ROOT_NOT_ARRAY');
+        return $value;
+    }
+
+    private function canonicalize(array $value): array
+    {
+        if (array_is_list($value)) {
+            return array_map(fn(mixed $item): mixed => is_array($item) ? $this->canonicalize($item) : $item, $value);
+        }
+        ksort($value, SORT_STRING);
+        foreach ($value as $key=>$item) {
+            if (is_array($item)) $value[$key] = $this->canonicalize($item);
+        }
         return $value;
     }
 
