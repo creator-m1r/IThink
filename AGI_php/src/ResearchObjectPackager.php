@@ -56,9 +56,20 @@ final class ResearchObjectPackager
         if (!is_string($headHash) || preg_match('/^[a-f0-9]{64}$/i', $headHash) !== 1) {
             return $this->failure('AL182_HEAD_HASH_INVALID');
         }
+        $experimentId = $ledgerIntegrity['experiment_id'] ?? null;
+        if (!is_string($experimentId) || trim($experimentId) === ''
+            || ($lifecycleReport['experiment_id'] ?? null) !== $experimentId) {
+            return $this->failure('EXPERIMENT_ID_SCOPE_MISMATCH');
+        }
         if (!array_is_list($events) || $events === []
             || (isset($ledgerIntegrity['event_count']) && $ledgerIntegrity['event_count'] !== count($events))) {
             return $this->failure('EVENT_HISTORY_SHAPE_OR_COUNT_INVALID');
+        }
+        foreach ($events as $event) {
+            $eventData = $this->toArray($event);
+            if ($eventData === null || ($eventData['experiment_id'] ?? null) !== $experimentId) {
+                return $this->failure('EVENT_EXPERIMENT_SCOPE_MISMATCH');
+            }
         }
         if (($lifecycleReport['status'] ?? null) !== 'AL183_STATE_VALID'
             || !hash_equals(strtolower($headHash), strtolower((string) ($lifecycleReport['source_head_hash'] ?? '')))) {
@@ -149,7 +160,7 @@ final class ResearchObjectPackager
 
             $this->writeJson($dataDirectory . DIRECTORY_SEPARATOR . 'experiment-events.json', [
                 'format' => 'ithink-al182-event-history-v1',
-                'experiment_id' => $this->firstExperimentId($events),
+                'experiment_id' => $experimentId,
                 'source_head_hash' => strtolower($headHash),
                 'events' => $events,
             ]);
