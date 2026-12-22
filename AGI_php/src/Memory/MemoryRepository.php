@@ -336,7 +336,7 @@ final class MemoryRepository
                 || !is_array($receipt['batch_ref'] ?? null) || count($receipt['batch_ref']) !== 3) {
                 throw new InvalidArgumentException('DID_PROVENANCE_RECEIPT_INVALID');
             }
-            $seenRequestIds = $seenObjectKeys = $seenNodeIds = [];
+            $seenRequestIds = $seenObjectKeys = $seenNodeIds = $seenInputIds = [];
             foreach ($receipt['bindings'] as $binding) {
                 if (!is_array($binding) || count($binding) !== 8
                     || !isset($binding['request_id'], $binding['object_key'], $binding['object_ref'], $binding['node_id'], $binding['epistemic_type'], $binding['role'], $binding['content_hash'])
@@ -356,12 +356,14 @@ final class MemoryRepository
                     || $binding['object_key'] !== hash('sha256', self::encodeCanonical($binding['object_ref']))
                     || isset($seenRequestIds[$binding['request_id']])
                     || isset($seenObjectKeys[$binding['object_key']])
-                    || isset($seenNodeIds[$binding['node_id']])) {
+                    || isset($seenNodeIds[$binding['node_id']])
+                    || (is_string($binding['input_id']) && isset($seenInputIds[$binding['input_id']]))) {
                     throw new InvalidArgumentException('DID_PROVENANCE_INPUT_SET_MISMATCH');
                 }
                 $seenRequestIds[$binding['request_id']] = true;
                 $seenObjectKeys[$binding['object_key']] = true;
                 $seenNodeIds[$binding['node_id']] = true;
+                if (is_string($binding['input_id'])) $seenInputIds[$binding['input_id']] = true;
             }
             if (!is_array($manifestContent['inputs'] ?? null) || !array_is_list($manifestContent['inputs'])
                 || !is_array($receipt['bindings'] ?? null) || !array_is_list($receipt['bindings'])
