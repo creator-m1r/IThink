@@ -4,6 +4,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/../src/autoload.php';
 
 use IThink\AgiPhp\ReplayPlanValidator;
+use IThink\AgiPhp\ReproductionComparator;
 
 function al186ReplayCheck(bool $condition, string $message): void
 {
@@ -13,6 +14,14 @@ function al186ReplayCheck(bool $condition, string $message): void
 }
 
 $hash = static fn(string $value): string => hash('sha256', $value);
+$comparatorProfile = ReproductionComparator::sealProfile([
+    'comparator_id' => 'CMP-NUMERIC',
+    'version' => '1.0.0',
+    'algorithm' => 'NUMERIC_TOLERANCE',
+    'unit' => 'dimensionless',
+    'tolerance' => 0.001,
+    'uncertainty_model' => 'NONE',
+]);
 $plan = [
     'schema_id' => 'ithink.replay-plan',
     'schema_version' => '1.0.0',
@@ -66,7 +75,7 @@ $plan = [
         'rationale' => 'Predeclared tolerance from the measurement protocol.',
         'comparator_id' => 'CMP-NUMERIC',
         'comparator_version' => '1.0.0',
-        'comparator_sha256' => $hash('numeric comparator v1'),
+        'comparator_sha256' => $comparatorProfile['sha256'],
         'uncertainty_model' => 'independent_standard_uncertainty_v1',
     ]],
     'nondeterminism' => [[
@@ -89,11 +98,7 @@ $plan = [
         'Stop if an unapproved external side effect is detected.',
         'Stop if the runner reports an integrity failure.',
     ],
-    'comparator_profiles' => [[
-        'comparator_id' => 'CMP-NUMERIC',
-        'version' => '1.0.0',
-        'sha256' => $hash('numeric comparator v1'),
-    ]],
+    'comparator_profiles' => [$comparatorProfile],
     'event_refs' => [[
         'event_id' => 'EV-PLAN-REGISTERED',
         'event_hash' => $hash('event plan registered'),
@@ -322,6 +327,21 @@ al186ReplayCheck(
     in_array('ACCEPTANCE_COMPARATOR_PROFILE_NOT_PINNED', array_column($validator->validate(ReplayPlanValidator::seal($unregisteredComparator))['issues'], 'code'), true),
     'acceptance criteria must reference the exact registered comparator profile'
 );
+$badProfileDigest = $plan;
+$badProfileDigest['comparator_profiles'][0]['sha256'] = str_repeat('f', 64);
+al186ReplayCheck(
+    in_array('COMPARATOR_PROFILE_DIGEST_MISMATCH', array_column($validator->validate(ReplayPlanValidator::seal($badProfileDigest))['issues'], 'code'), true),
+    'comparator profile digest must authenticate its complete canonical configuration'
+);
+
+$missingProfileAlgorithm = $plan;
+unset($missingProfileAlgorithm['comparator_profiles'][0]['algorithm']);
+$missingProfileAlgorithm['comparator_profiles'][0] = ReproductionComparator::sealProfile($missingProfileAlgorithm['comparator_profiles'][0]);
+al186ReplayCheck(
+    in_array('COMPARATOR_ALGORITHM_UNSUPPORTED', array_column($validator->validate(ReplayPlanValidator::seal($missingProfileAlgorithm))['issues'], 'code'), true),
+    'comparator profile must declare an implemented algorithm'
+);
+
 
 $overlappingPath = $plan;
 $overlappingPath['allowed_differences'][0]['subject_path'] = '/outputs/result/sha256';
@@ -368,4 +388,4 @@ al186ReplayCheck(
 
 
 
-echo "AL-186 replay plan harness: 42 assertions authored.\n";
+echo "AL-186 replay plan harness: 44 assertions authored.\n";
