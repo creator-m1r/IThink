@@ -52,6 +52,13 @@ al180Check($result['unmapped_source_nodes'] === ['S-LOAD'], 'unmapped source nod
 al180Check($result['unmapped_target_nodes'] === ['T-EXTRA'], 'target-only node retained');
 al180Check($result['target_goal'] === 'explain energy conversion', 'target goal retained separately');
 al180Check($result['target_relevance_status'] === 'GOAL_DECLARED_NOT_EVALUATED', 'goal is not treated as evaluated relevance');
+$candidateResult = $evaluator->evaluate($sourceNodes, $sourceRelations, $targetNodes, [$targetRelations[0]], $mapping, 'AL180-TEST-003');
+al180Check($candidateResult['transfer_candidate_count'] === 1, 'missing target counterpart creates one candidate');
+al180Check($candidateResult['transfer_candidates'][0]['status'] === 'UNVERIFIED', 'transfer candidate remains unverified');
+al180Check($candidateResult['invariants']['transfer_candidates_admitted'] === false, 'transfer candidate is not admitted');
+al180Check($candidateResult['invariants']['source_graph_unchanged'] === true, 'source graph remains unchanged');
+al180Check($candidateResult['invariants']['target_graph_unchanged'] === true, 'target graph remains unchanged');
+
 al180Check($result['invariants']['target_graph_mutated'] === false, 'target graph never mutated');
 al180Check($result['invariants']['transfer_candidates_admitted'] === false, 'candidate never admitted');
 al180Check(serialize([$sourceNodes, $sourceRelations, $targetNodes, $targetRelations, $mapping]) === $before, 'input structures unchanged');
