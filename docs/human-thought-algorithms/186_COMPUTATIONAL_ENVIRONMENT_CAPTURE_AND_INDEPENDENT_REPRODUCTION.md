@@ -430,6 +430,7 @@ ReproducibilityReportBuilder строит отдельный digest-linked repor
 - все известные проверки отображаются как PASS, FAIL или UNKNOWN; отсутствующее поле не считается PASS;
 - issues, warnings, event history, artifact verification, environment independence, required-match comparisons и acceptance state сохраняются раздельно;
 - original source claims сохраняются отдельно от bounded claims итогового report; положительный source verdict требует согласованных claims, пустого issues list, всех критических checks=true, environment requirements satisfied, ALL_MATCHED, VERIFIED artifact status и статуса ALL_PASSED с каждым per-criterion result=PASS; противоречивый статус не переносится в итоговый verdict;
+- для каждого PASS acceptance result report builder требует original/replay measurement provenance: разные artifact IDs, SHA-256, byte length, JSON Pointer, конечное числовое value и одинаковую unit. Это проверка внутренней согласованности отчёта, а не повторное хеширование исходных bytes;
 - claims physical host authentication, event exporter authentication, execution authenticity, scientific validity и universal reproducibility принудительно остаются false в rendered report, даже если исходный report пытается передать true;
 - итоговый report получает собственный SHA-256, вычисляемый по canonical JSON без поля report_sha256;
 - builder не повторяет верификацию bundle, не доказывает авторство и не подменяет verifier.
