@@ -80,6 +80,9 @@ final class AL123ExperimentCandidateSpaceCompiler
         $candidates = [];
         $seen = [];
         foreach ($candidateProposals as $index => $proposal) {
+            if (!is_array($proposal)) {
+                throw new InvalidArgumentException('AL267_CANDIDATE_PROPOSAL_MUST_BE_STRUCTURED');
+            }
             $candidate = $this->validateCandidate($proposal, $index);
             if (isset($seen[$candidate['candidate_id']])) {
                 throw new InvalidArgumentException('AL267_DUPLICATE_CANDIDATE_ID');
