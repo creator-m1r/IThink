@@ -86,6 +86,13 @@ final class AL123PairwisePredictionMapper
             }
         }
 
+        $normalizedPredictions = [];
+        foreach ($hypothesisIndex as $hypothesisId => $_hypothesis) {
+            foreach ($normalized[$hypothesisId] ?? [] as $prediction) {
+                $normalizedPredictions[] = $prediction;
+            }
+        }
+
         $pairs = [];
         $ids = array_keys($hypothesisIndex);
         for ($i = 0; $i < count($ids); $i++) {
@@ -132,6 +139,7 @@ final class AL123PairwisePredictionMapper
             'status' => $status,
             'hypothesis_count' => count($hypothesisIndex),
             'prediction_count' => count($operationalizations),
+            'typed_predictions' => $normalizedPredictions,
             'missing_hypothesis_operationalizations' => $missingHypotheses,
             'missing_measurement_context' => $missingContext,
             'measurement_context' => $measurementContext,
