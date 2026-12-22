@@ -94,6 +94,7 @@ al182Check($badArtifact['status'] === 'AL182_APPEND_INPUT_INVALID', 'malformed a
 $integrity = $ledger->verifyIntegrity('EXP-ROT-01');
 al182Check($integrity['status'] === 'AL182_INTEGRITY_VERIFIED_LOCAL', 'full event chain verifies');
 al182Check($integrity['event_count'] === 4, 'four events exist after stale and malformed appends were rejected');
+al182Check($integrity['external_checkpoint_verified'] === false && $integrity['scientific_validity_established'] === false, 'local integrity is not overstated as external trust or scientific validity');
 
 $events = $ledger->loadEvents('EXP-ROT-01');
 al182Check($events['event_count'] === 4, 'events can be reconstructed in sequence');
