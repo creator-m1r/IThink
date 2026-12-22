@@ -94,6 +94,34 @@ final class IndependentScientificClaimAssessment
         if ($contextValidation !== null) {
             return $this->report('INVALID_EVIDENCE', $contextValidation);
         }
+        $planAttestation = null;
+        if ($context['review_mode'] === 'CONFIRMATORY') {
+            $plan = $context['assessment_plan'];
+            $planAttestation = $context['assessment_plan_attestation'] ?? null;
+            if (!is_array($planAttestation)) {
+                return $this->report('INCONCLUSIVE', 'AL261_CONFIRMATORY_PLAN_ATTESTATION_MISSING');
+            }
+            try {
+                $planVerification = $this->assessmentPlanVerifier->verifyPlan($plan, $planAttestation);
+            } catch (Throwable $error) {
+                return $this->report('INCONCLUSIVE', 'AL261_CONFIRMATORY_PLAN_VERIFIER_UNAVAILABLE', [
+                    'exception_type' => $error::class,
+                ]);
+            }
+            if (($planVerification['status'] ?? null) !== 'VERIFIED'
+                || ($planVerification['plan_sha256'] ?? null) !== ($plan['plan_sha256'] ?? null)
+                || !is_string($planVerification['provider_id'] ?? null)
+                || trim($planVerification['provider_id']) === ''
+                || !is_string($planVerification['provider_version'] ?? null)
+                || trim($planVerification['provider_version']) === '') {
+                return $this->report(
+                    in_array($planVerification['status'] ?? null, ['UNAVAILABLE', 'INDETERMINATE'], true)
+                        ? 'INCONCLUSIVE' : 'INVALID_EVIDENCE',
+                    'AL261_CONFIRMATORY_PLAN_NOT_INDEPENDENTLY_VERIFIED',
+                    ['plan_verification' => $planVerification]
+                );
+            }
+        }
 
         $scope = $al260['evidence']['scope'] ?? [];
         $experimentId = $scope['experiment_id'] ?? null;
@@ -103,6 +131,7 @@ final class IndependentScientificClaimAssessment
 
         $assessmentContext = $context;
         $assessmentContext['al260_external_attestation'] = $attestation;
+        $assessmentContext['confirmatory_plan_attestation'] = $planAttestation;
         $assessmentContext['computational_reproduction'] = [
             'al260_verdict' => $al260['verdict'],
             'experiment_id' => $experimentId,
@@ -281,11 +310,38 @@ final class IndependentScientificClaimAssessment
             || !is_array($context['assessment_plan'])) {
             return 'AL261_CONTEXT_INVALID';
         }
-        if ($context['review_mode'] === 'CONFIRMATORY'
-            && (($context['assessment_plan']['frozen_before_result_review'] ?? null) !== true
-                || !is_string($context['assessment_plan']['plan_sha256'] ?? null)
-                || !preg_match('/^[a-f0-9]{64}$/D', $context['assessment_plan']['plan_sha256']))) {
-            return 'AL261_CONFIRMATORY_PLAN_NOT_FROZEN';
+        if ($context['review_mode'] === 'CONFIRMATORY') {
+            $plan = $context['assessment_plan'];
+            if (($plan['frozen_before_result_review'] ?? null) !== true
+                || !is_string($plan['plan_sha256'] ?? null)
+                || !preg_match('/^[a-f0-9]{64}$/D', $plan['plan_sha256'])) {
+                return 'AL261_CONFIRMATORY_PLAN_NOT_FROZEN';
+            }
+            $copy = $plan;
+            unset($copy['plan_sha256']);
+            try {
+                $expected = hash('sha256', ReplayPlanValidator::canonicalJson($copy));
+            } catch (Throwable) {
+                return 'AL261_CONFIRMATORY_PLAN_CANONICALIZATION_FAILED';
+            }
+            if (!hash_equals($expected, $plan['plan_sha256'])) {
+                return 'AL261_CONFIRMATORY_PLAN_DIGEST_MISMATCH';
+            }
+            foreach (['preregistered_at', 'result_review_started_at'] as $timeField) {
+                if (!is_string($plan[$timeField] ?? null)
+                    || !preg_match('/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|[+-]\\d{2}:\\d{2})$/D', $plan[$timeField])) {
+                    return 'AL261_CONFIRMATORY_PLAN_TIME_INVALID';
+                }
+            }
+            try {
+                $registered = new \\DateTimeImmutable($plan['preregistered_at']);
+                $reviewStarted = new \\DateTimeImmutable($plan['result_review_started_at']);
+                if ($registered >= $reviewStarted) {
+                    return 'AL261_CONFIRMATORY_PLAN_NOT_PREREGISTERED';
+                }
+            } catch (Throwable) {
+                return 'AL261_CONFIRMATORY_PLAN_TIME_INVALID';
+            }
         }
         return null;
     }
