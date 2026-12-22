@@ -2,7 +2,7 @@
 
 **Status:** implementation draft; static source/documentation review only.  
 **Parent:** AL-186.60 / PR #51.  
-**Components:** \`AGI_php/src/FullHistoryPortableKnowledgeArchive.php\` and \`AGI_php/src/FullHistoryPortableKnowledgeArchiveExporter.php\`.  
+**Components:** `AGI_php/src/FullHistoryPortableKnowledgeArchive.php` and `AGI_php/src/FullHistoryPortableKnowledgeArchiveExporter.php`.  
 **EXP-118:** T18661-01–T18661-40, global scenario numbers 2215–2254.
 
 ## 1. Purpose
@@ -16,14 +16,14 @@ The archive is a portable evidence object, not a database backup and not permiss
 ## 2. Archive structure
 
 Top-level fields:
-- \`schema\`, \`schema_version\`, \`archive_format\`;
-- \`producer\` and single-model \`subject\`;
-- \`revision_count\`;
-- \`revision_packages[]\`: full AL-186.60 package for every revision;
-- \`manifest[]\`: position, revision and package fingerprint;
-- \`revision_chain[]\`: position, revision, previous chain fingerprint, package fingerprint and chain fingerprint;
-- \`assurance\`;
-- \`archive_fingerprint\`.
+- `schema`, `schema_version`, `archive_format`;
+- `producer` and single-model `subject`;
+- `revision_count`;
+- `revision_packages[]`: full AL-186.60 package for every revision;
+- `manifest[]`: position, revision and package fingerprint;
+- `revision_chain[]`: position, revision, previous chain fingerprint, package fingerprint and chain fingerprint;
+- `assurance`;
+- `archive_fingerprint`.
 
 No source payload is replaced with a summary or truncated. The archive contains all selected model revisions in full, including model/index and event payloads, and all recovery journal entries linked to their operations.
 
@@ -58,17 +58,17 @@ A warning in any revision remains a warning in the archive result. Any revision 
 
 ## 5. Consistent database export
 
-\`FullHistoryPortableKnowledgeArchiveExporter::export(string $modelId)\` reads all snapshots, edges, events, operation records, recovery events and model head inside one MySQL \`REPEATABLE READ, READ ONLY\` transaction. It creates a complete AL-186.60 package for each revision and then assembles the full-history archive before committing the read transaction.
+`FullHistoryPortableKnowledgeArchiveExporter::export(string $modelId)` reads all snapshots, edges, events, operation records, recovery events and model head inside one MySQL `REPEATABLE READ, READ ONLY` transaction. It creates a complete AL-186.60 package for each revision and then assembles the full-history archive before committing the read transaction.
 
 The exporter rejects an empty model ID and a PDO connection with an already active transaction. It performs SELECT statements only. The caller must provide a SELECT-only database principal and ensure migrations 057/058 are installed.
 
 ## 6. API contract
 
-- \`create(array $source): array\`: builds an archive from complete AL-186.60 revision packages.
-- \`encode(array $archive): array\`: returns portable JSON text.
-- \`decode(string $json): array\`: parses untrusted archive JSON without executing it.
-- \`verify(array $archive): array\`: performs offline archive and per-revision verification.
-- \`FullHistoryPortableKnowledgeArchiveExporter::export(string $modelId): array\`: exports all revisions from a consistent read-only database snapshot.
+- `create(array $source): array`: builds an archive from complete AL-186.60 revision packages.
+- `encode(array $archive): array`: returns portable JSON text.
+- `decode(string $json): array`: parses untrusted archive JSON without executing it.
+- `verify(array $archive): array`: performs offline archive and per-revision verification.
+- `FullHistoryPortableKnowledgeArchiveExporter::export(string $modelId): array`: exports all revisions from a consistent read-only database snapshot.
 
 No import, restore, merge, deletion, repair, SQL mutation, or automatic knowledge activation is implemented.
 
