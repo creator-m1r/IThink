@@ -51,26 +51,33 @@ final class GuardedDagRecoveryExecutor
             return $this->failure('TRANSACTION_ALREADY_ACTIVE','OWN_TRANSACTION_REQUIRED');
 
         try{
-            $this->pdo->exec('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ');
-            $this->pdo->beginTransaction();
-
-            // Initial non-locking lookup discovers the branch lock key. Every
-            // decision and operation field is re-read under locks afterwards.
+            // Preflight lookups run in autocommit mode; they do not establish a
+            // transaction snapshot that could become stale while waiting for locks.
             $decisionLookup=$this->pdo->prepare('SELECT operation_id,model_id FROM '.self::DECISIONS
                 .' WHERE decision_id=:decision');
             $decisionLookup->execute(['decision'=>$decisionId]);
             $decisionHint=$decisionLookup->fetch(PDO::FETCH_ASSOC);
-            if(!$decisionHint)throw new \RuntimeException('DECISION_NOT_FOUND');
+            if(!$decisionHint)throw new \\RuntimeException('DECISION_NOT_FOUND');
 
             $operationLookup=$this->pdo->prepare('SELECT operation_id,model_id,branch_name FROM '.self::OPERATIONS
                 .' WHERE operation_id=:operation');
             $operationLookup->execute(['operation'=>$decisionHint['operation_id']]);
             $operationHint=$operationLookup->fetch(PDO::FETCH_ASSOC);
-            if(!$operationHint)throw new \RuntimeException('OPERATION_NOT_FOUND');
+            if(!$operationHint)throw new \\RuntimeException('OPERATION_NOT_FOUND');
             if((string)$operationHint['model_id']!==(string)$decisionHint['model_id'])
-                throw new \RuntimeException('DECISION_OPERATION_MODEL_MISMATCH');
+                throw new \\RuntimeException('DECISION_OPERATION_MODEL_MISMATCH');
 
-            // Match AL-186.63 commit lock order: branch first, operation second.
+            $this->pdo->exec('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ');
+            $this->pdo->beginTransaction();
+
+            // Model registry is a per-model write mutex. AL-186.63 commitNode()
+            // and createBranch() acquire the same lock before branch locks.
+            $modelLock=$this->pdo->prepare('SELECT root_node_id FROM ithink_knowledge_dag_models'
+                .' WHERE model_id=:model FOR UPDATE');
+            $modelLock->execute(['model'=>$operationHint['model_id']]);
+            if(!$modelLock->fetch(PDO::FETCH_ASSOC))throw new \\RuntimeException('MODEL_ROOT_NOT_REGISTERED');
+
+            // Lock order: model registry -> branch -> operation -> decision -> attestations.
             $branchLock=$this->pdo->prepare('SELECT head_node_id,pointer_version FROM '.self::BRANCHES
                 .' WHERE model_id=:model AND branch_name=:branch FOR UPDATE');
             $branchLock->execute(['model'=>$operationHint['model_id'],'branch'=>$operationHint['branch_name']]);
