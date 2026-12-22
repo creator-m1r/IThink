@@ -279,7 +279,13 @@ al27274Check($memory->getRecord('AL27274-DID-1', 1)['content_hash'] === $did['co
 al27274Check($memory->getRecord('AL27274-MANIFEST-1', 1)['content_hash'] === $manifest['content_hash'], 'historical manifest revision remains immutable');
 al27274Check((int) $pdo->query("SELECT COUNT(*) FROM memory_relations WHERE relation_type='derived_insight_has_provenance_manifest'")->fetchColumn() === 2, 'one historical provenance relation is retained per DID revision');
 
-$stale = al27274Request($dossier2, $receipt2, 'AL27274-LOCAL-INPUT', 'AL27274-MANIFEST-1', 2, 0, 'AL27274-MANIFEST-LINK-STALE', $localRelation2);
+$dossier3 = $dossier2;
+$dossier3['dossier_revision'] = 3;
+$dossier3['question'] = 'Third revision must reject stale manifest concurrency token';
+$receipt3 = al27274Receipt($dossier3, $bindings);
+$localRelation3 = $localRelation;
+$localRelation3['relation_id'] = 'AL27274-LOCAL-REL-R3';
+$stale = al27274Request($dossier3, $receipt3, 'AL27274-LOCAL-INPUT', 'AL27274-MANIFEST-1', 2, 0, 'AL27274-MANIFEST-LINK-STALE', $localRelation3);
 $staleResult = $service->persist($stale);
 al27274Check($staleResult['status'] === 'DID_PROVENANCE_PERSISTENCE_REJECTED', 'stale manifest expected version rejects the complete operation');
 al27274Check($staleResult['diagnostics']['code'] === 'DID_PROVENANCE_CONTENT_CONFLICT' || $staleResult['diagnostics']['code'] === 'DID_PROVENANCE_STALE_MANIFEST_REVISION', 'stale manifest conflict is explicit');
@@ -295,6 +301,7 @@ $rollbackRequest = al27274Request($rollbackDossier, $rollbackReceipt, 'AL27274-L
 $rollbackRequest['dossier_record']['record_id'] = 'AL27274-DID-ROLLBACK';
 $rollbackRequest['dossier_record']['logical_key'] = 'did-74-rollback';
 $rollbackRequest['manifest_record']['logical_key'] = 'did-74-rollback-provenance';
+$rollbackRequest['local_input_relations'][0]['relation_id'] = 'AL27274-LOCAL-REL-ROLLBACK';
 $pdo->exec("CREATE TRIGGER al27274_fail_manifest_link BEFORE INSERT ON memory_relations
             WHEN NEW.relation_type='derived_insight_has_provenance_manifest'
             BEGIN SELECT RAISE(ABORT, 'AL27274_INJECTED_MANIFEST_LINK_FAILURE'); END");
@@ -317,4 +324,4 @@ al27274Check($memory->getRecord('AL27274-DID-ROLLBACK', 1) === null, 'rolled-bac
 al27274Check($memory->getRecord('AL27274-MANIFEST-ROLLBACK', 1) === null, 'rolled-back manifest is absent');
 $pdo->exec("DROP TRIGGER al27274_fail_manifest_link");
 
-echo "AL-272-74: 50 assertions authored; execution status NOT_RUN.\n";
+echo "AL-272-74: 57 assertions authored; execution status NOT_RUN.\n";
