@@ -21,6 +21,7 @@ final class MemoryDatabase
     public const EXPRESSION_AST_SCHEMA_VERSION = 'memory-expression-ast-v1';
     public const HYPOTHESIS_EVIDENCE_SCHEMA_VERSION = 'memory-hypothesis-evidence-v1';
     public const KNOWLEDGE_DEPENDENCY_SCHEMA_VERSION = 'memory-knowledge-dependency-impact-v1';
+    public const EXPERIMENT_EVENT_LEDGER_SCHEMA_VERSION = 'memory-experiment-event-ledger-v1';
 
     public static function connectFromConfig(?string $configPath = null): PDO
     {
