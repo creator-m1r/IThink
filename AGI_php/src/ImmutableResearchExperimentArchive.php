@@ -63,6 +63,11 @@ final class ImmutableResearchExperimentArchive
             'algorithm_refs' => $experiment['algorithm_refs'] ?? [],
             'knowledge_refs' => $experiment['knowledge_refs'] ?? [],
         ];
+        try {
+            $this->encode([$created, $normalized, $environment]);
+        } catch (\\JsonException) {
+            return $this->report('INVALID_INPUT', [$this->issue('ARCHIVE_INPUT_NOT_JSON_SERIALIZABLE', 'experiment_artifacts_environment')], null);
+        }
         $genesis = [
             'event_id' => 'GENESIS',
             'sequence' => 0,
@@ -96,6 +101,11 @@ final class ImmutableResearchExperimentArchive
         $verified = $this->verify($archive);
         if (($verified['status'] ?? null) !== 'ARCHIVE_VALID') {
             return $this->report('ARCHIVE_INVALID', $verified['issues'] ?? [], ['verification' => $verified]);
+        }
+        try {
+            $this->encode($payload);
+        } catch (\\JsonException) {
+            return $this->report('INVALID_INPUT', [$this->issue('EVENT_PAYLOAD_NOT_JSON_SERIALIZABLE', 'payload')], null);
         }
         if (trim($eventType) === '' || trim($eventId) === '') {
             return $this->report('INVALID_INPUT', [$this->issue('EVENT_ID_OR_TYPE_INVALID', 'event')], null);
@@ -154,16 +164,27 @@ final class ImmutableResearchExperimentArchive
             if (!is_array($event)) { $issues[] = $this->issue('EVENT_INVALID', $path); continue; }
             if (($event['sequence'] ?? null) !== $index) $issues[] = $this->issue('EVENT_SEQUENCE_INVALID', $path . '.sequence');
             if (($event['previous_event_sha256'] ?? null) !== $previous) $issues[] = $this->issue('EVENT_CHAIN_LINK_INVALID', $path . '.previous_event_sha256');
-            $expected = $this->eventHash($event);
+            try {
+                $expected = $this->eventHash($event);
+            } catch (\\JsonException) {
+                $issues[] = $this->issue('EVENT_PAYLOAD_NOT_JSON_SERIALIZABLE', $path);
+                $previous = null;
+                continue;
+            }
             if (!is_string($event['event_sha256'] ?? null) || !hash_equals($expected, $event['event_sha256'])) {
                 $issues[] = $this->issue('EVENT_HASH_MISMATCH', $path . '.event_sha256');
             }
             $previous = $event['event_sha256'] ?? null;
         }
         if (($archive['archive_head_sha256'] ?? null) !== $previous) $issues[] = $this->issue('ARCHIVE_HEAD_MISMATCH', 'archive_head_sha256');
-        $expectedArchiveHash = $this->archiveHash($archive);
-        if (!is_string($archive['archive_sha256'] ?? null) || !hash_equals($expectedArchiveHash, $archive['archive_sha256'])) {
-            $issues[] = $this->issue('ARCHIVE_HASH_MISMATCH', 'archive_sha256');
+        try {
+            $expectedArchiveHash = $this->archiveHash($archive);
+            if (!is_string($archive['archive_sha256'] ?? null) || !hash_equals($expectedArchiveHash, $archive['archive_sha256'])) {
+                $issues[] = $this->issue('ARCHIVE_HASH_MISMATCH', 'archive_sha256');
+            }
+        } catch (\\JsonException) {
+            $expectedArchiveHash = null;
+            $issues[] = $this->issue('ARCHIVE_NOT_JSON_SERIALIZABLE', 'archive');
         }
         return $this->report($issues === [] ? 'ARCHIVE_VALID' : 'ARCHIVE_INVALID', $issues, [
             'event_count' => count($archive['events']),
