@@ -141,13 +141,16 @@ final class ReproducibilityEvidenceVerifier
         $comparison = $this->compareRequiredMatches($original, $replay, $plan, $artifactBytes, $issues);
         $checks['required_matches_passed'] = $comparison['status'] === 'ALL_MATCHED';
 
-        $acceptance = [
-            'status' => 'NOT_EVALUATED',
-            'criterion_count' => is_array($plan['acceptance_criteria'] ?? null) ? count($plan['acceptance_criteria']) : 0,
-            'reason' => 'Acceptance metrics require separately sourced measurement bindings; the current evidence contract does not infer them from arbitrary labels.',
-        ];
-        if (($acceptance['criterion_count'] ?? 0) > 0) {
-            $warnings[] = $this->issue('ACCEPTANCE_CRITERIA_NOT_EVALUATED', 'replay_plan.acceptance_criteria');
+        $acceptance = (new AcceptanceCriteriaEvaluator())->evaluate($plan, $original, $replay, $artifactBytes);
+        $checks['acceptance_criteria_evaluated'] = in_array($acceptance['status'], ['ALL_PASSED', 'HAS_FAILURES'], true);
+        $checks['acceptance_criteria_passed'] = $acceptance['status'] === 'ALL_PASSED';
+        if ($acceptance['status'] !== 'ALL_PASSED') {
+            $warnings[] = $this->issue('ACCEPTANCE_CRITERIA_NOT_PASSED', 'replay_plan.acceptance_criteria', [
+                'status' => $acceptance['status'],
+                'failed_count' => $acceptance['failed_count'] ?? 0,
+                'indeterminate_count' => $acceptance['indeterminate_count'] ?? 0,
+                'not_evaluated_count' => $acceptance['not_evaluated_count'] ?? 0,
+            ]);
         }
 
         $structuralChecks = [
@@ -173,16 +176,20 @@ final class ReproducibilityEvidenceVerifier
         foreach ($structuralChecks as $name) {
             $allStructural = $allStructural && (($checks[$name] ?? false) === true);
         }
+        $acceptanceDeterminatelyEvaluated = in_array($acceptance['status'], ['ALL_PASSED', 'HAS_FAILURES'], true);
         $reproduced = $allStructural
             && $comparison['status'] === 'ALL_MATCHED'
-            && $acceptance['criterion_count'] === 0;
+            && $acceptance['status'] === 'ALL_PASSED';
+        $evidenceComplete = $allStructural
+            && $comparison['status'] === 'ALL_MATCHED'
+            && $acceptanceDeterminatelyEvaluated;
 
         return [
             'schema_id' => 'ithink.reproducibility-evidence-report',
             'schema_version' => '1.0.0',
             'verifier_version' => self::VERSION,
-            'status' => $reproduced ? 'REPRODUCIBILITY_EVIDENCE_COMPLETE' : ($issues === [] ? 'REPRODUCIBILITY_EVIDENCE_INCOMPLETE' : 'REPRODUCIBILITY_EVIDENCE_INVALID'),
-            'assessment' => $reproduced ? 'REPRODUCED_WITHIN_DECLARED_REQUIRED_MATCHES' : 'NOT_ESTABLISHED',
+            'status' => $evidenceComplete ? 'REPRODUCIBILITY_EVIDENCE_COMPLETE' : ($issues === [] ? 'REPRODUCIBILITY_EVIDENCE_INCOMPLETE' : 'REPRODUCIBILITY_EVIDENCE_INVALID'),
+            'assessment' => $reproduced ? 'REPRODUCED_WITHIN_DECLARED_REQUIRED_MATCHES' : ($acceptance['status'] === 'HAS_FAILURES' ? 'ACCEPTANCE_CRITERIA_FAILED' : 'NOT_ESTABLISHED'),
             'issue_count' => count($issues),
             'issues' => $issues,
             'warnings' => $warnings,
