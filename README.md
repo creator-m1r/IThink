@@ -374,6 +374,8 @@ IThink — не утверждение, что мозг работает как 
 - [EXP-131 — испытания AL-255](docs/experiments/131_AL255_INDEPENDENT_REPLAY_PREPARATION_VALIDATION_PLAN.md) — 61 сценарий, все NOT_STARTED.
 - **AL-AR04-256 — допуск целевого узла независимого воспроизведения:** [спецификация](docs/architecture/00AR-04_AL-AR04-256_TARGET_NODE_ADMISSION_GATE.md) — 20 алгоритмов, 68 инвариантов; повторная проверка AL-255 request, reuse AL-186 independence assessor, ограниченные runner/resource adapters, только human review без исполнения.
 - [EXP-132 — испытания AL-256](docs/experiments/132_AL256_TARGET_NODE_ADMISSION_VALIDATION_PLAN.md) — 70 сценариев, все NOT_STARTED.
+- **AL-AR04-257 — криптографическая запись человеческого решения:** [спецификация](docs/architecture/00AR-04_AL-AR04-257_HUMAN_APPROVAL_RECORD.md) — Ed25519 root-pinned certificate chain, signer role/scope, подпись решения, одноразовый nonce и AL-182 CAS append; APPROVE не авторизует исполнение.
+- [EXP-133 — испытания AL-257](docs/experiments/133_AL257_HUMAN_APPROVAL_VALIDATION_PLAN.md) — 90 сценариев, все NOT_STARTED.
 - **SQL Semantic Knowledge Learning:** [контракт](docs/architecture/08_SQL_SEMANTIC_KNOWLEDGE_LEARNING_AND_WORLD_MODEL.md) — проектируемые SQL-сущности для Learning Episodes, claims, entities, mentions, concepts, relations, evidence, hypotheses, algorithm candidates и world-model revisions; миграция 007 требует предварительной сверки с текущими migrations 001–006.
 - **EXP-98:** [план проверки автономного самообучения](docs/experiments/98_AUTONOMOUS_SELF_LEARNING_VALIDATION_PLAN.md) — 100 ручных сценариев; все NOT_STARTED; GitHub Actions не запускать.
 
