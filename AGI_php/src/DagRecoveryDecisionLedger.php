@@ -152,19 +152,42 @@ final class DagRecoveryDecisionLedger
         if(trim($decisionId)==='')return $this->failure('INVALID_INPUT','DECISION_ID_EMPTY');
         if($this->pdo->inTransaction())return $this->failure('TRANSACTION_ALREADY_ACTIVE','OWN_CONNECTION_REQUIRED');
         try{
-            $decision=$this->fetchDecision($decisionId);
-            if($decision===null)return $this->failure('DECISION_NOT_FOUND','DECISION_NOT_FOUND');
-            $inspection=$this->reconciler->inspectOperation((string)$decision['operation_id']);
+            // The first inspection is advisory. The decision lock below serializes
+            // evaluation against attestations and guarded application.
+            $decisionHint=$this->fetchDecision($decisionId);
+            if($decisionHint===null)return $this->failure('DECISION_NOT_FOUND','DECISION_NOT_FOUND');
+            $inspection=$this->reconciler->inspectOperation((string)$decisionHint['operation_id']);
             if(!isset($inspection['evidence'])||!is_array($inspection['evidence']))
                 return $this->failure('CURRENT_INSPECTION_FAILED','CURRENT_EVIDENCE_UNAVAILABLE');
             $currentFingerprint=$this->fingerprint($inspection['evidence']);
+
+            $this->pdo->beginTransaction();
+            $lock=$this->pdo->prepare('SELECT decision_id,operation_id,model_id,evidence_fingerprint,'
+                .'classification,requested_resolution FROM '.self::DECISIONS
+                .' WHERE decision_id=:decision FOR UPDATE');
+            $lock->execute(['decision'=>$decisionId]);
+            $decision=$lock->fetch(PDO::FETCH_ASSOC);
+            if(!$decision){
+                $this->pdo->rollBack();
+                return $this->failure('DECISION_NOT_FOUND','DECISION_NOT_FOUND');
+            }
+            $applied=$this->pdo->prepare('SELECT event_id FROM '.self::EVENTS
+                .' WHERE decision_id=:decision AND event_type=:applied LIMIT 1 FOR UPDATE');
+            $applied->execute(['decision'=>$decisionId,'applied'=>'APPLIED']);
+            if($applied->fetch(PDO::FETCH_ASSOC)){
+                $this->pdo->rollBack();
+                return $this->failure('DECISION_ALREADY_APPLIED','EVALUATION_AFTER_APPLICATION_FORBIDDEN');
+            }
+
             $sameEvidence=hash_equals((string)$decision['evidence_fingerprint'],$currentFingerprint);
             $sameClassification=(string)$decision['classification']===(string)($inspection['classification']??'UNRESOLVED');
             $resolutionAllowed=$this->resolutionMatchesEvidence(
                 (string)$decision['requested_resolution'],(string)($inspection['classification']??'UNRESOLVED'));
 
+            // Read attestations only after taking the same decision-row lock used
+            // by attest() and AL-186.66 apply().
             $stmt=$this->pdo->prepare('SELECT actor_id,actor_role,attestation,attested_evidence_fingerprint'
-                .' FROM '.self::ATTESTATIONS.' WHERE decision_id=:decision ORDER BY attestation_id');
+                .' FROM '.self::ATTESTATIONS.' WHERE decision_id=:decision ORDER BY attestation_id FOR UPDATE');
             $stmt->execute(['decision'=>$decisionId]);$rows=$stmt->fetchAll(PDO::FETCH_ASSOC);
             $support=[];$rejects=[];
             foreach($rows as $row){
@@ -192,7 +215,6 @@ final class DagRecoveryDecisionLedger
                 'INSUFFICIENT_ATTESTATIONS','BLOCKED'=>'EVALUATED_INSUFFICIENT',
                 default=>'EVALUATED_READY'
             };
-            $this->pdo->beginTransaction();
             $this->appendEvent($decisionId,$eventType,$currentFingerprint,[
                 'evaluation_status'=>$status,'same_evidence'=>$sameEvidence,
                 'same_classification'=>$sameClassification,'resolution_allowed'=>$resolutionAllowed,
