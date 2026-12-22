@@ -150,7 +150,7 @@ final class SIUnitRegistryAndConversionEngine
         if ($quantityKind === 'point' && ($from['kind'] !== 'point' || $to['kind'] !== 'point')) {
             return $this->report('QUANTITY_SEMANTICS_MISMATCH', [$this->issue('POINT_REQUIRES_POINT_UNITS', 'quantity_kind')], null);
         }
-        if ($quantityKind === 'interval' && !in_array($from['kind'], ['interval', 'point'], true) || $quantityKind === 'interval' && !in_array($to['kind'], ['interval', 'point'], true)) {
+        if ($quantityKind === 'interval' && (!in_array($from['kind'], ['interval', 'point'], true) || !in_array($to['kind'], ['interval', 'point'], true))) {
             return $this->report('QUANTITY_SEMANTICS_MISMATCH', [$this->issue('INTERVAL_REQUIRES_INTERVAL_UNITS', 'quantity_kind')], null);
         }
         if ($quantityKind === 'linear' && ($from['kind'] !== 'linear' || $to['kind'] !== 'linear')) {
@@ -175,8 +175,8 @@ final class SIUnitRegistryAndConversionEngine
             'schema_version' => '1.0.0',
             'engine_version' => self::ENGINE_VERSION,
             'registry_version' => self::REGISTRY_VERSION,
-            'source' => ['unit_id' => $from['id'], 'scale' => $from['scale'], 'offset' => $from['offset']],
-            'target' => ['unit_id' => $to['id'], 'scale' => $to['scale'], 'offset' => $to['offset']],
+            'source' => ['unit_id' => $from['id'], 'scale' => $from['scale'], 'offset' => $from['offset'], 'prefix' => $from['prefix'] ?? null],
+            'target' => ['unit_id' => $to['id'], 'scale' => $to['scale'], 'offset' => $to['offset'], 'prefix' => $to['prefix'] ?? null],
             'quantity_kind' => $quantityKind,
             'input_value' => $value,
             'output_value' => $converted,
