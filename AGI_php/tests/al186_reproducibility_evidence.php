@@ -417,6 +417,34 @@ al186EvidenceCheck(
     'AL-256 holds a target whose PHP runner major/minor version differs'
 );
 
+$unknownResourceTarget = $targetManifest;
+$unknownResourceTarget['resource_limits']['process_memory_limit_bytes'] = [
+    'value' => null,
+    'status' => 'UNKNOWN',
+];
+$unknownResourceAdmission = $admissionGate->assess([
+    'request' => $prepared['request'],
+    'source_bundle' => $preparationBundle,
+    'target_manifest' => $unknownResourceTarget,
+]);
+al186EvidenceCheck(
+    $unknownResourceAdmission['admission_status'] === 'HOLD'
+        && $unknownResourceAdmission['compatibility']['resources']['status'] === 'UNKNOWN',
+    'AL-256 holds admission when process memory limit is not observed'
+);
+$tamperedAdmissionRequest = $prepared['request'];
+$tamperedAdmissionRequest['workflow']['runner']['version'] = '8.4';
+$tamperedAdmission = $admissionGate->assess([
+    'request' => $tamperedAdmissionRequest,
+    'source_bundle' => $preparationBundle,
+    'target_manifest' => $targetManifest,
+]);
+al186EvidenceCheck(
+    $tamperedAdmission['status'] === 'AL256_ADMISSION_REJECTED'
+        && $tamperedAdmission['error'] === 'AL256_SOURCE_REQUEST_NOT_VERIFIED',
+    'AL-256 rejects a request whose source-bound workflow was modified'
+);
+
 $verifier = new ReproducibilityEvidenceVerifier();
 $report = $verifier->verify($bundle);
 al186EvidenceCheck($report['status'] === 'REPRODUCIBILITY_EVIDENCE_COMPLETE', 'structurally linked evidence and acceptance criteria are completely evaluated');
@@ -529,4 +557,4 @@ $missingBundle = $verifier->verify(['original_record' => $originalRecord]);
 al186EvidenceCheck($missingBundle['status'] === 'REPRODUCIBILITY_EVIDENCE_INCOMPLETE', 'missing evidence components produce an explicit incomplete report');
 al186EvidenceCheck($missingBundle['claims']['reproduction_established'] === false, 'incomplete bundle cannot establish reproduction');
 
-echo "AL-186/AL-255/AL-256 reproducibility, preparation and admission harness: 49 assertions authored.\n";
+echo "AL-186/AL-255/AL-256 reproducibility, preparation and admission harness: 51 assertions authored.\n";
