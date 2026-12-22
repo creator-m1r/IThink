@@ -25,7 +25,7 @@ final class ExperimentalDesignActiveInvestigationPlanner
         if (!is_array($researchQuestion['target_observables'] ?? null) || !array_is_list($researchQuestion['target_observables']) || ($researchQuestion['target_observables'] ?? []) === []) $issues[] = $this->issue('TARGET_OBSERVABLES_REQUIRED', 'research_question.target_observables');
         if (!array_is_list($hypotheses) || $hypotheses === []) $issues[] = $this->issue('HYPOTHESES_REQUIRED', 'hypotheses');
         if (!array_is_list($candidateDesigns) || $candidateDesigns === []) $issues[] = $this->issue('CANDIDATE_DESIGNS_REQUIRED', 'candidate_designs');
-        if (!is_array($constraints) || array_is_list($constraints)) $issues[] = $this->issue('CONSTRAINTS_INVALID', 'constraints');
+        if (!is_array($constraints) || ($constraints !== [] && array_is_list($constraints))) $issues[] = $this->issue('CONSTRAINTS_INVALID', 'constraints');
         if ($issues !== []) return $this->report('INVALID_INPUT', $issues, null);
 
         $hypothesisIds = [];
@@ -37,7 +37,7 @@ final class ExperimentalDesignActiveInvestigationPlanner
             elseif (isset($hypothesisIds[$id])) $issues[] = $this->issue('HYPOTHESIS_ID_DUPLICATE', $path . '.hypothesis_id');
             else $hypothesisIds[$id] = true;
             if (!is_string($hypothesis['statement'] ?? null) || trim($hypothesis['statement']) === '') $issues[] = $this->issue('HYPOTHESIS_STATEMENT_REQUIRED', $path . '.statement');
-            if (!is_array($hypothesis['predictions'] ?? null) || array_is_list($hypothesis['predictions'])) $issues[] = $this->issue('HYPOTHESIS_PREDICTIONS_INVALID', $path . '.predictions');
+            if (!is_array($hypothesis['predictions'] ?? null) || (($hypothesis['predictions'] ?? []) !== [] && array_is_list($hypothesis['predictions']))) $issues[] = $this->issue('HYPOTHESIS_PREDICTIONS_INVALID', $path . '.predictions');
             try { $this->encode($hypothesis); } catch (\JsonException) { $issues[] = $this->issue('HYPOTHESIS_NOT_JSON_SERIALIZABLE', $path); }
         }
 
@@ -72,7 +72,7 @@ final class ExperimentalDesignActiveInvestigationPlanner
             foreach (['factors', 'resources', 'controls', 'prohibited_condition_exposure'] as $field) {
                 if (!is_array($design[$field] ?? null) || !array_is_list($design[$field])) $issues[] = $this->issue('DESIGN_LIST_INVALID', $path . '.' . $field);
             }
-            if (!is_array($design['predicted_outcomes'] ?? null) || array_is_list($design['predicted_outcomes'])) $issues[] = $this->issue('DESIGN_PREDICTIONS_INVALID', $path . '.predicted_outcomes');
+            if (!is_array($design['predicted_outcomes'] ?? null) || (($design['predicted_outcomes'] ?? []) !== [] && array_is_list($design['predicted_outcomes']))) $issues[] = $this->issue('DESIGN_PREDICTIONS_INVALID', $path . '.predicted_outcomes');
             if (!is_string($design['safety_review_status'] ?? null) || !in_array($design['safety_review_status'], ['NOT_REVIEWED', 'REQUIRES_REVIEW', 'REVIEWED_WITH_RESTRICTIONS', 'REVIEWED'], true)) $issues[] = $this->issue('SAFETY_REVIEW_STATUS_INVALID', $path . '.safety_review_status');
             try { $this->encode($design); } catch (\JsonException) { $issues[] = $this->issue('DESIGN_NOT_JSON_SERIALIZABLE', $path); }
             if (count($issues) === $issueCountBeforeDesign) {
