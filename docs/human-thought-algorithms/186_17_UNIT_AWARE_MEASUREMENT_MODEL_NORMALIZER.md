@@ -84,7 +84,7 @@ AL-186.16 handles linear, point and interval conversions.
 
 For a point-valued temperature variable, its value is converted using point semantics, including the affine offset. However, covariance and sensitivity transformations use the corresponding interval scale, not the point offset.
 
-For a temperature interval, conversion uses the interval scale and no offset.
+For a temperature interval, conversion uses the interval scale and no offset. For an interval expressed in an ordinary linear unit (for example a length difference in metres), the normalizer routes the conversion through AL-186.16's linear scale path because the registry reserves its interval kind for affine temperature interval definitions. Both paths are offset-free.
 
 For ordinary linear variables, the scale factor is obtained through an explicit AL-186.16 conversion record.
 
@@ -126,8 +126,8 @@ $result = $normalizer->normalize([
         [
             'quantity_id' => 'velocity',
             'value' => 2.0,
-            'from_unit' => 'm/s',
-            'to_unit' => 'm/s',
+            'from_unit' => 'm',
+            'to_unit' => 'm',
             'quantity_kind' => 'linear',
             'sensitivity_coefficient' => 3.0,
         ],
@@ -327,7 +327,7 @@ Nested AL-186.16 diagnostics are retained in the details of the corresponding no
 26. Confirm Celsius point offset does not enter covariance scale.
 27. Confirm Celsius point offset does not enter sensitivity scale.
 28. Convert Celsius interval to Fahrenheit interval.
-29. Confirm interval conversion has no affine offset.
+29. Convert an interval expressed in ordinary linear units without an affine offset.
 30. Transform optional output variance by output scale squared.
 31. Transform optional output standard uncertainty by absolute output scale.
 32. Convert optional output value using declared point semantics.
