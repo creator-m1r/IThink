@@ -97,9 +97,9 @@ al182Check($integrity['event_count'] === 4, 'four events exist after stale and m
 
 $events = $ledger->loadEvents('EXP-ROT-01');
 al182Check($events['event_count'] === 4, 'events can be reconstructed in sequence');
-al182Check($events['events'][1]['artifact_refs'][0]['sha256'] === hash('sha256', $rawBytes), 'raw artifact digest survives round trip');
-al182Check($events['events'][2]['event_type'] === 'DEVIATION_RECORDED', 'deviation remains visible after later correction');
-al182Check($events['events'][3]['payload']->corrects_event_id === 'EV-003', 'correction explicitly points to original event');
+al182Check($events['events'][1]->artifact_refs[0]->sha256 === hash('sha256', $rawBytes), 'raw artifact digest survives round trip');
+al182Check($events['events'][2]->event_type === 'DEVIATION_RECORDED', 'deviation remains visible after later correction');
+al182Check($events['events'][3]->payload->corrects_event_id === 'EV-003', 'correction explicitly points to original event');
 
 $updateRejected = false;
 try {
