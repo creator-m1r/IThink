@@ -452,6 +452,8 @@ final class ProvenanceRevalidationService
             && ($record['logical_key'] ?? null) === 'source-provenance-assessment:' . $request['assessment_id']
             && ($record['title'] ?? null) === 'Source provenance assessment ' . $request['assessment_id']
             && ($record['created_by'] ?? null) === $request['actor_id']
+            && ($record['created_at'] ?? null) === $request['assessed_at']
+            && ($record['change_reason'] ?? null) === 'append_only_source_provenance_revalidation'
             && ($record['lifecycle_status'] ?? null) === 'candidate'
             && (int) ($record['current_version'] ?? 0) === 1
             && ($record['version_no'] ?? null) === 1
