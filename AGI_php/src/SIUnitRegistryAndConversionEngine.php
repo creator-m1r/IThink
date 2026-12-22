@@ -17,13 +17,12 @@ final class SIUnitRegistryAndConversionEngine
     public const REGISTRY_VERSION = 'ithink-si-core-2026.1';
     private const BASES = ['L', 'M', 'T', 'I', 'Theta', 'N', 'J'];
     private const PREFIXES = [
-        'Q' => [10, 30], 'R' => [10, 27], 'Y' => [10, 24], 'Z' => [10, 21],
-        'E' => [10, 18], 'P' => [10, 15], 'T' => [10, 12], 'G' => [10, 9],
-        'M' => [10, 6], 'k' => [10, 3], 'h' => [10, 2], 'da' => [10, 1],
-        'd' => [1, 10], 'c' => [1, 100], 'm' => [1, 1000],
-        'u' => [1, 1000000], 'µ' => [1, 1000000], 'n' => [1, 1000000000],
-        'p' => [1, 1000000000000], 'f' => [1, 1000000000000000],
-        'a' => [1, 1000000000000000000], 'z' => [1, 1000000000000000000],
+        'Q' => 30, 'R' => 27, 'Y' => 24, 'Z' => 21,
+        'E' => 18, 'P' => 15, 'T' => 12, 'G' => 9,
+        'M' => 6, 'k' => 3, 'h' => 2, 'da' => 1,
+        'd' => -1, 'c' => -2, 'm' => -3, 'u' => -6, 'µ' => -6,
+        'n' => -9, 'p' => -12, 'f' => -15, 'a' => -18,
+        'z' => -21, 'y' => -24, 'r' => -27, 'q' => -30,
     ];
 
     /** @var array<string,array<string,mixed>> */
@@ -198,19 +197,17 @@ final class SIUnitRegistryAndConversionEngine
         // Prefix expansion is intentionally limited to unambiguous supported units.
         $prefixes = self::PREFIXES;
         uksort($prefixes, static fn(string $a, string $b): int => strlen($b) <=> strlen($a));
-        foreach ($prefixes as $prefix => [$numerator, $denominator]) {
+        foreach ($prefixes as $prefix => $power10) {
             if (!str_starts_with($id, $prefix) || strlen($id) <= strlen($prefix)) continue;
             $baseId = substr($id, strlen($prefix));
-            if (!in_array($baseId, ['m', 's', 'g', 'Pa', 'J', 'W', 'Hz', 'N', 'V', 'A', 'F', 'Wb', 'H', 'L'], true)) continue;
+            if (!in_array($baseId, ['m', 's', 'g', 'Pa', 'J', 'Hz', 'N', 'V', 'A', 'F', 'Wb', 'H', 'L'], true)) continue;
             if (!isset($this->units[$baseId])) continue;
             $base = $this->units[$baseId];
             if ($base['kind'] !== 'linear') continue;
             $base['id'] = $id;
             $base['name'] = $prefix . $base['name'];
-            $base['scale'] = [
-                'numerator' => $base['scale']['numerator'] * $numerator,
-                'denominator' => $base['scale']['denominator'] * $denominator,
-            ];
+            $base['prefix'] = ['symbol' => $prefix, 'power_of_ten' => $power10];
+            $base['scale_factor'] = $this->ratioFloat($base['scale']) * (10.0 ** $power10);
             $base['aliases'] = [];
             return $base;
         }
@@ -219,6 +216,7 @@ final class SIUnitRegistryAndConversionEngine
 
     private function ratioFloat(array $ratio): float
     {
+        if (isset($ratio['scale_factor'])) return (float) $ratio['scale_factor'];
         return (float) $ratio['numerator'] / (float) $ratio['denominator'];
     }
 
