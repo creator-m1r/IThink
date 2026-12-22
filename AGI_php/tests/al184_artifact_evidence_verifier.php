@@ -149,6 +149,16 @@ $missingParentReport = $verifier->verify([[
 ]]);
 al184Check($missingParentReport['status'] === 'AL184_INCOMPLETE', 'missing lineage parent is preserved as an explicit provenance gap');
 
+$roleMismatch = $derived;
+$roleMismatch['artifact_id'] = 'ART-ROLE-MISMATCH';
+$roleMismatch['role'] = 'ANALYSIS_OUTPUT';
+$roleMismatchReport = $verifier->verify([[
+    'event_id' => 'EV-184-17',
+    'event_type' => 'ANALYSIS_EXECUTED',
+    'artifact_refs' => [$roleMismatch],
+]]);
+al184Check($roleMismatchReport['status'] === 'AL184_FAILED', 'source_artifact_ids require an explicit DERIVED_ role');
+
 $numericId = $rawRef;
 $numericId['artifact_id'] = '0';
 $numericIdReport = $verifier->verify([['event_id' => 'EV-184-16', 'event_type' => 'RAW_ARTIFACT_REGISTERED', 'payload' => ['capture_context' => $captureContext], 'artifact_refs' => [$numericId]]]);
