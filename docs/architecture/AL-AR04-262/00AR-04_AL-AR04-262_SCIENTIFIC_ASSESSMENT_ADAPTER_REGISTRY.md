@@ -281,7 +281,7 @@ Implemented in this change:
 - exact adapter identity/version binding;
 - exception, malformed-result and unknown-status handling;
 - preservation of findings, evidence references, assumptions, limitations and negative statuses;
-- 23 authored preflight assertions.
+- 24 authored preflight assertions.
 
 Not implemented:
 - concrete validated adapters for AL-030, AL-181, AL-231 or EvidenceGroundedInferenceEngine;
