@@ -260,7 +260,7 @@ AL-266 does not:
 ## 9. Validation status
 
 - Harness: `AGI_php/tests/al266_pairwise_prediction_mapper.php`.
-- 28 assertions authored (24 direct checks + 4 rejection scenarios); NOT RUN.
+- 30 assertions authored (26 direct checks + 4 rejection scenarios); NOT RUN.
 - PHP lint: NOT RUN.
 - EXP-142: NOT_STARTED.
 - GitHub Actions/CI: NOT INVOKED.
