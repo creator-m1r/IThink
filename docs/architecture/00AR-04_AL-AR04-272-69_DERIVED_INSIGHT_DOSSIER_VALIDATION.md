@@ -217,7 +217,7 @@ Source added:
 - `AGI_php/src/Analysis/DerivedInsightDossierValidator.php`
 - `AGI_php/tests/al272_69_derived_insight_dossier_validator.php`
 
-The focused test source contains 64 authored assertions. The validator is source-added, but tests and PHP lint have NOT been run. EXP-193 scenarios are defined separately and remain NOT_STARTED. No schema migration, SQL table, Memory Core mutation, GitHub Actions run or CI invocation was performed.
+The focused test source contains 67 authored assertions. The validator is source-added, but tests and PHP lint have NOT been run. EXP-193 scenarios are defined separately and remain NOT_STARTED. No schema migration, SQL table, Memory Core mutation, GitHub Actions run or CI invocation was performed.
 
 The current implementation is a pure first validator. It does not yet resolve external ObjectRefs, validate owner review signatures, perform scientific checks or integrate a dossier assembly service. These are explicit non-goals, not implied capabilities.
 
@@ -352,7 +352,7 @@ The current implementation is a pure first validator. It does not yet resolve ex
 127. Unknown knowledge snapshot fields are rejected.
 128. Alternative, residual, prediction, falsifier and limitation records have typed unique identities.
 129. Owner review references pin exact revisions.
-130. Assumptions declare ASSUMPTION epistemic type explicitly.
+130. Assumptions declare ASSUMPTION epistemic type explicitly.\n131. Pending owner reviews do not require a fabricated review reference.\n132. Completed owner reviews require an exact review reference.\n133. Untested alternatives may carry an empty evidence-reference list without invented support.
 
 ## 13. Next steps
 
