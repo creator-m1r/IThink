@@ -80,6 +80,14 @@ No package import, DB write, automatic repair, trust promotion or code execution
 
 All scenarios remain NOT_STARTED until manually executed.
 
-## 9. Maturity
+## 9. Compatibility corrections discovered during independent implementation
+
+While reproducing the AL-186.56 fingerprint contract, review found that the independent normalization in AL-186.59 had omitted the empty `issues` member included by the original normalizer. The AL-186.59 implementation carried on this branch now includes `issues: []` in the normalized model fingerprint input.
+
+The same review found that AL-186.58 stores recovery event JSON as an envelope with top-level `from_status`, `to_status`, `model_id` and `revision`, plus a nested `assessment`. The AL-186.59 verifier on this branch now checks those actual envelope fields rather than looking for them inside the nested assessment object.
+
+These are source-level corrections only; no runtime validation has been performed.
+
+## 10. Maturity
 
 AL-186.60 is L1 implementation draft. Static source/documentation review only. PHP lint/runtime, cross-version portability, mutation/fault-injection, database-export adapter integration, manual EXP-118 scenarios, GitHub Actions and CI have not run.
