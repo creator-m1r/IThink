@@ -46,8 +46,8 @@ AL-255 **не исполняет** workflow. Он не запускает argv/s
 5. Находит ACTION_RECORDED с `evidence_kind=REPLAY_PLAN_SEALED`, exact plan ID и digest.
 6. Проверяет chronology: исходный run → sealed plan → plan registration.
 7. Отклоняет заявку, если replay уже стартовал после регистрации плана.
-8. Требует network mode DISABLED или ALLOWLIST с непустым allowlist.
-9. Требует approval_required=true и side_effects_allowed=false.
+8. Сверяет network policy workflow с ReplayPlan: DISABLED↔DENY или ALLOWLIST↔ALLOWLIST; для ALLOWLIST требует непустой allowlist.
+9. Требует approval_required=true, side_effects_allowed=false, пустой workflow side_effects и step timeout не выше глобального plan timeout.
 10. Проверяет полное множество исходных artifact IDs: inputs, original outputs и log artifacts; пересчитывает SHA-256/byte length каждого байтового объекта.
 11. Сверяет required input subset с original record и sealed plan, а также проверяет объявление входов в workflow.
 12. Включает полные original ExecutionRecord, EnvironmentManifest, WorkflowDefinition, ReplayPlan и artifact descriptors в request; bytes остаются в AL-185 payload.
@@ -89,7 +89,7 @@ Artifact bytes остаются в AL-185 payload, не дублируются �
 ### AL255-01 — Проверка состава заявки
 
 **Вход:** Replay preparation bundle.  
-**Действия:** Потребовать исходную запись, манифест, workflow, ReplayPlan, историю AL-182, head и map байтов входов.  
+**Действия:** Потребовать исходную запись, манифест, workflow, ReplayPlan, историю AL-182, head и map байтов полного source artifact closure.  
 **Выход:** PreparedInput.  
 **Ограничение:** Неполная заявка не запускает дальнейшую проверку.
 
@@ -180,14 +180,14 @@ Artifact bytes остаются в AL-185 payload, не дублируются �
 ### AL255-14 — Проверка политики сети
 
 **Вход:** Workflow network policy.  
-**Действия:** Допускать DISABLED или ALLOWLIST с непустым allowlist; отвергать UNRESTRICTED.  
+**Действия:** Требовать точное соответствие DISABLED↔DENY или ALLOWLIST↔ALLOWLIST; allowlist должен быть непустым.  
 **Выход:** NetworkBoundary.  
 **Ограничение:** Подготовка не подключается к сети.
 
 ### AL255-15 — Проверка side effects
 
 **Вход:** ReplayPlan execution constraints.  
-**Действия:** Требовать side_effects_allowed=false для этого безопасного preparation profile.  
+**Действия:** Требовать side_effects_allowed=false, пустой список workflow side_effects и step timeout не выше ReplayPlan timeout.  
 **Выход:** SideEffectBoundary.  
 **Ограничение:** Разрешение побочных эффектов не предполагается.
 
@@ -208,7 +208,7 @@ Artifact bytes остаются в AL-185 payload, не дублируются �
 ### AL255-18 — Проверка байтов входов
 
 **Вход:** Exact input byte map.  
-**Действия:** Пересчитать SHA-256 и byte length каждого входа; сверить plan и original record.  
+**Действия:** Пересчитать SHA-256 и byte length всех исходных inputs/outputs/logs; required inputs дополнительно сверить с plan.  
 **Выход:** VerifiedInputBytes.  
 **Ограничение:** Хеш из декларации не заменяет проверку байтов.
 
@@ -264,10 +264,10 @@ Artifact bytes остаются в AL-185 payload, не дублируются �
 34. Plan registration timestamp must not precede plan created_at.
 35. No RUN_STARTED may occur after plan registration in this single-replay preparation slice.
 36. An already-started replay cannot be re-labelled as preregistered.
-37. Workflow network mode UNRESTRICTED is rejected.
+37. Workflow network policy must match ReplayPlan: DISABLED↔DENY or ALLOWLIST↔ALLOWLIST; unrestricted modes are rejected.
 38. ALLOWLIST network mode requires a non-empty allowlist.
 39. Workflow safety.approval_required must be true.
-40. ReplayPlan side_effects_allowed must be false for this preparation profile.
+40. ReplayPlan side_effects_allowed=false; workflow side_effects is empty; every step timeout is within the global plan limit.
 41. Required input IDs must be unique.
 42. Every required input must exist in original record inputs.
 43. Every required input must be declared in WorkflowDefinition inputs.
