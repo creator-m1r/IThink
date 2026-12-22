@@ -121,6 +121,7 @@ final class EvidenceSnapshotIntegrationService
         $manifestByKey = [];
         $requiredCount = 0;
         $manifestKeys = [];
+        $previousManifestId = null;
         foreach ($manifest as $index => $entry) {
             $path = '$batch.request_manifest[' . $index . ']';
             if (!is_array($entry) || !$this->hasExactKeys($entry, [
@@ -138,6 +139,10 @@ final class EvidenceSnapshotIntegrationService
             if (isset($manifestById[$entry['request_id']])) {
                 return $this->rejected([['code' => 'EVIDENCE_BATCH_REQUEST_ID_DUPLICATE', 'path' => $path . '.request_id']]);
             }
+            if ($previousManifestId !== null && strcmp($previousManifestId, $entry['request_id']) >= 0) {
+                return $this->rejected([['code' => 'EVIDENCE_BATCH_COLLECTION_INVALID', 'path' => $path . '.request_id']]);
+            }
+            $previousManifestId = $entry['request_id'];
             $refCanonical = $this->canonical($entry['object_ref']);
             $computedKey = hash('sha256', $refCanonical);
             if (!hash_equals($computedKey, $entry['object_key'])) {
@@ -182,6 +187,14 @@ final class EvidenceSnapshotIntegrationService
             if (!isset($manifestKeys[$key]) || !hash_equals($manifestKeys[$key], $this->canonical($object['requested_ref']))) {
                 return $this->rejected([['code' => 'EVIDENCE_BATCH_REQUEST_OBJECT_MISMATCH', 'path' => $path . '.requested_ref']]);
             }
+            $allowedObjectStatuses = [
+                'RESOLVED', 'INVALID_OBJECT_REF', 'OBJECT_NOT_FOUND', 'OBJECT_TYPE_MISMATCH',
+                'REVISION_MISMATCH', 'CONTENT_HASH_MISMATCH', 'OWNER_UNAVAILABLE',
+                'OWNER_ADAPTER_NOT_REGISTERED', 'ADAPTER_CONTRACT_VIOLATION', 'CONTENT_BUDGET_EXCEEDED',
+            ];
+            if (!in_array($object['status'], $allowedObjectStatuses, true)) {
+                return $this->rejected([['code' => 'EVIDENCE_BATCH_COLLECTION_INVALID', 'path' => $path . '.status']]);
+            }
             if ($object['status'] === 'RESOLVED') {
                 if (!isset($object['resolved_ref'], $object['content_hash'], $object['content'])
                     || !is_array($object['resolved_ref']) || !$this->validObjectRef($object['resolved_ref'])
@@ -203,6 +216,15 @@ final class EvidenceSnapshotIntegrationService
                 if (!hash_equals($object['content_hash'], hash('sha256', $this->canonical($object['content'])))) {
                     return $this->rejected([['code' => 'EVIDENCE_INPUT_CONTENT_HASH_MISMATCH', 'path' => $path . '.content']]);
                 }
+            } elseif ($object['status'] === 'CONTENT_BUDGET_EXCEEDED') {
+                if (!isset($object['resolved_ref'], $object['content_hash'])
+                    || !is_array($object['resolved_ref']) || !$this->validObjectRef($object['resolved_ref'])
+                    || $this->canonical($object['resolved_ref']) !== $this->canonical($object['requested_ref'])
+                    || !is_string($object['content_hash']) || !preg_match('/\\A[a-f0-9]{64}\\z/', $object['content_hash'])
+                    || array_key_exists('content', $object) || $object['content_bytes'] < 1) {
+                    return $this->rejected([['code' => 'EVIDENCE_BATCH_COLLECTION_INVALID', 'path' => $path . '.status']]);
+                }
+                $aggregateContentBytes += $object['content_bytes'];
             } else {
                 if (array_key_exists('content', $object) || array_key_exists('resolved_ref', $object)
                     || array_key_exists('content_hash', $object) || $object['content_bytes'] !== 0) {
@@ -298,12 +320,23 @@ final class EvidenceSnapshotIntegrationService
         }
 
         $resource = $batch['resource_usage'] ?? null;
-        if (!is_array($resource) || ($resource['request_count'] ?? null) !== count($manifest)
-            || ($resource['unique_object_count'] ?? null) !== count($objectByKey)
-            || ($resource['included_content_bytes'] ?? null) !== $aggregateContentBytes
-            || ($resource['request_count'] ?? 0) > self::MAX_REQUESTS
-            || ($resource['unique_object_count'] ?? 0) > self::MAX_OBJECTS
-            || ($resource['included_content_bytes'] ?? 0) > self::MAX_CONTENT_BYTES) {
+        if (!is_array($resource)
+            || !$this->hasExactKeys($resource, [
+                'request_bytes', 'request_count', 'unique_object_count', 'included_content_bytes',
+                'max_request_bytes', 'max_requests', 'max_unique_objects', 'max_content_bytes',
+            ])
+            || !is_int($resource['request_bytes']) || $resource['request_bytes'] < 1
+            || $resource['request_bytes'] > 1048576
+            || $resource['request_count'] !== count($manifest)
+            || $resource['unique_object_count'] !== count($objectByKey)
+            || $resource['included_content_bytes'] !== $aggregateContentBytes
+            || $resource['max_request_bytes'] !== 1048576
+            || $resource['max_requests'] !== self::MAX_REQUESTS
+            || $resource['max_unique_objects'] !== self::MAX_OBJECTS
+            || $resource['max_content_bytes'] !== self::MAX_CONTENT_BYTES
+            || $resource['request_count'] > self::MAX_REQUESTS
+            || $resource['unique_object_count'] > self::MAX_OBJECTS
+            || $resource['included_content_bytes'] > self::MAX_CONTENT_BYTES) {
             return $this->rejected([['code' => 'EVIDENCE_BATCH_COLLECTION_INVALID', 'path' => '$batch.resource_usage']]);
         }
 
