@@ -250,27 +250,27 @@ final class ExperimentEventLedger
                     break;
                 }
                 try {
-                    $event = json_decode((string) $row['event_json'], true, 512, JSON_THROW_ON_ERROR);
+                    $event = json_decode((string) $row['event_json'], false, 512, JSON_THROW_ON_ERROR);
                 } catch (Throwable) {
                     $errors[] = 'EVENT_JSON_INVALID:' . $sequence;
                     break;
                 }
-                if (!is_array($event) || ($event['sequence'] ?? null) !== $sequence
-                    || ($event['experiment_id'] ?? null) !== $experimentId
-                    || ($event['event_id'] ?? null) !== $row['event_id']
-                    || ($event['previous_event_hash'] ?? null) !== $previous
-                    || ($event['event_hash'] ?? null) !== $row['event_hash']) {
+                if (!is_object($event) || ($event->sequence ?? null) !== $sequence
+                    || ($event->experiment_id ?? null) !== $experimentId
+                    || ($event->event_id ?? null) !== $row['event_id']
+                    || ($event->previous_event_hash ?? null) !== $previous
+                    || ($event->event_hash ?? null) !== $row['event_hash']) {
                     $errors[] = 'EVENT_CHAIN_FIELDS_MISMATCH:' . $sequence;
                     break;
                 }
-                $storedHash = $event['event_hash'];
-                unset($event['event_hash']);
+                $storedHash = $event->event_hash;
+                unset($event->event_hash);
                 $calculatedHash = hash('sha256', $this->canonicalJson($event));
                 if (!hash_equals((string) $storedHash, $calculatedHash)) {
                     $errors[] = 'EVENT_HASH_MISMATCH:' . $sequence;
                     break;
                 }
-                $event['event_hash'] = $storedHash;
+                $event->event_hash = $storedHash;
                 if ($this->canonicalJson($event) !== (string) $row['event_json']) {
                     $errors[] = 'EVENT_JSON_NOT_CANONICAL:' . $sequence;
                     break;
@@ -309,7 +309,7 @@ final class ExperimentEventLedger
         $events = [];
         while (($row = $query->fetch()) !== false) {
             try {
-                $events[] = json_decode((string) $row['event_json'], true, 512, JSON_THROW_ON_ERROR);
+                $events[] = json_decode((string) $row['event_json'], false, 512, JSON_THROW_ON_ERROR);
             } catch (Throwable) {
                 return ['status' => 'AL182_READ_FAILED', 'events' => [], 'error' => 'EVENT_JSON_INVALID'];
             }
