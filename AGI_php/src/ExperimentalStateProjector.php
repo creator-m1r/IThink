@@ -59,10 +59,14 @@ final class ExperimentalStateProjector
         $closedReviews = [];
         $corrections = [];
         $previousOccurredAt = null;
+        $previousRecordedAt = null;
         $lastSequence = 0;
 
         if ($events === []) {
             return $this->emptyFailure('EMPTY_EVENT_HISTORY');
+        }
+        if (!array_is_list($events)) {
+            return $this->emptyFailure('EVENT_COLLECTION_NOT_LIST');
         }
 
         foreach ($events as $index => $event) {
@@ -138,6 +142,14 @@ final class ExperimentalStateProjector
                 ];
             }
             $previousOccurredAt = $occurredAt;
+            if ($previousRecordedAt !== null && $this->timestampLessThan($recordedAt, $previousRecordedAt)) {
+                $warnings[] = [
+                    'code' => 'RECORDED_AT_ORDER_CONFLICT',
+                    'sequence' => $sequence,
+                    'message' => 'recorded_at is earlier than the previous registration timestamp; sequence remains the replay order.',
+                ];
+            }
+            $previousRecordedAt = $recordedAt;
 
             $valid = true;
             $related = [];
@@ -513,7 +525,7 @@ final class ExperimentalStateProjector
             return 'ABORTED_ONLY';
         }
         if ($approved > 0) {
-            return 'AUTHORIZED';
+            return 'APPROVAL_EVIDENCE_RECORDED';
         }
         if ($protocolFrozen) {
             return 'PROTOCOL_FROZEN';
@@ -604,7 +616,7 @@ final class ExperimentalStateProjector
 
     private function nonEmptyString(mixed $value): bool
     {
-        return is_string($value) && trim($value) !== '';
+        return is_string($value) && trim($value) !== '' && $value === trim($value);
     }
 
     private function validUniqueStringList(mixed $value, bool $mustBeNonEmpty): bool
