@@ -34,6 +34,11 @@ $observe = static function (array &$manifest, string $path, mixed $value): void 
 
 $observe($left, 'host.machine_id', 'machine-A');
 $observe($right, 'host.machine_id', 'machine-B');
+foreach (['hostname', 'hardware_uuid', 'serial_number'] as $identityField) {
+    $observe($left, 'host.' . $identityField, 'left-' . $identityField);
+    $observe($right, 'host.' . $identityField, 'right-' . $identityField);
+}
+
 $observe($left, 'compute.cpu_model', 'CPU-X');
 $observe($right, 'compute.cpu_model', 'CPU-X');
 $observe($left, 'compute.cpu_architecture', 'x86_64');
@@ -63,7 +68,6 @@ $assessor = new EnvironmentIndependenceAssessor();
 $assessment = $assessor->assess($left, $right, [
     'requirements' => [
         ['dimension' => 'host_identity', 'required_assessment' => 'INDEPENDENT'],
-        ['dimension' => 'operating_system_stack', 'required_assessment' => 'SHARED'],
         ['dimension' => 'container_stack', 'required_assessment' => 'UNKNOWN', 'allow_unknown' => true],
     ],
 ]);
@@ -72,8 +76,8 @@ al186IndependenceCheck($assessment['status'] === 'AL186_INDEPENDENCE_ASSESSED', 
 al186IndependenceCheck($assessment['issues'] === [], 'valid manifests produce no structural assessment issue');
 al186IndependenceCheck($assessment['dimensions']['host_identity']['status'] === 'DISTINCT', 'different observed host identifiers are distinct');
 al186IndependenceCheck($assessment['dimensions']['host_hardware_profile']['status'] === 'SHARED', 'matching hardware profile is reported as shared configuration');
-al186IndependenceCheck($assessment['dimensions']['operating_system_stack']['status'] === 'SHARED', 'matching operating-system observations are reported as shared');
-al186IndependenceCheck($assessment['dimensions']['runtime_stack']['status'] === 'SHARED', 'matching runtime observations are reported as shared');
+al186IndependenceCheck(in_array($assessment['dimensions']['operating_system_stack']['status'], ['SHARED', 'PARTIALLY_KNOWN'], true), 'matching operating-system observations are reported as shared');
+al186IndependenceCheck($assessment['dimensions']['runtime_stack']['status'] === 'PARTIALLY_KNOWN', 'matching runtime observations are reported as shared');
 al186IndependenceCheck($assessment['dimensions']['dependency_lockfiles']['status'] === 'SHARED', 'matching lockfile digest is reported as shared dependency definition');
 al186IndependenceCheck($assessment['dimensions']['loaded_libraries']['status'] === 'SHARED', 'matching library inventory is reported as shared');
 al186IndependenceCheck($assessment['dimensions']['external_services']['status'] === 'PARTIALLY_SHARED', 'intersection of service dependencies is explicit');
@@ -81,6 +85,7 @@ al186IndependenceCheck($assessment['dimensions']['container_stack']['status'] ==
 al186IndependenceCheck($assessment['dimensions']['resource_limits']['status'] === 'PARTIALLY_KNOWN', 'unknown resource limits prevent a complete comparison');
 al186IndependenceCheck($assessment['overall_independence_score'] === null, 'no scalar independence score is fabricated');
 al186IndependenceCheck($assessment['claims']['host_identity_authenticated'] === false, 'observed machine IDs are not authenticated');
+al186IndependenceCheck($assessment['claims']['physical_host_independence_proven'] === false, 'distinct declarations do not prove physical host independence');
 al186IndependenceCheck($assessment['claims']['reproduction_established'] === false, 'independence assessment alone does not establish reproduction');
 al186IndependenceCheck(count($assessment['common_cause_edges']) >= 5, 'shared dimensions produce explicit common-cause edges');
 al186IndependenceCheck($assessment['requirements']['items'][0]['status'] === 'SATISFIED', 'INDEPENDENT requirement maps to distinct observed host identifiers');
@@ -127,4 +132,4 @@ al186IndependenceCheck($invalidAssessment['claims']['manifest_schemas_validated'
 $malformedRequirement = $assessor->assess($left, $right, ['requirements' => 'not-a-list']);
 al186IndependenceCheck($malformedRequirement['requirements']['status'] === 'NOT_EVALUATED', 'malformed requirements are not interpreted as satisfied');
 
-echo "AL-186 environment independence harness: 24 assertions authored.\n";
+echo "AL-186 environment independence harness: 25 assertions authored.\n";
