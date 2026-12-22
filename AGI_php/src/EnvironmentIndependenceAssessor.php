@@ -320,7 +320,7 @@ final class EnvironmentIndependenceAssessor
                 'dimension' => $dimension,
                 'required_assessment' => $required,
                 'actual_assessment' => $actual,
-                'status' => $actual === $requiredComparable ? 'SATISFIED' : 'NOT_SATISFIED',
+                'status' => $actual === $requiredComparable ? 'MATCHED_UNAUTHENTICATED_OBSERVATION' : 'NOT_MATCHED',
                 'allow_unknown' => ($requirement['allow_unknown'] ?? false) === true,
             ];
             if ($actual === 'UNKNOWN' && ($requirement['allow_unknown'] ?? false) === true) {
@@ -331,7 +331,7 @@ final class EnvironmentIndependenceAssessor
         return [
             'status' => in_array('INVALID_REQUIREMENT', $statuses, true)
                 ? 'INVALID'
-                : (in_array('NOT_SATISFIED', $statuses, true) ? 'NOT_SATISFIED' : 'SATISFIED'),
+                : (in_array('NOT_MATCHED', $statuses, true) ? 'NOT_MATCHED' : 'OBSERVATION_CRITERIA_MATCHED'),
             'items' => $items,
         ];
     }
