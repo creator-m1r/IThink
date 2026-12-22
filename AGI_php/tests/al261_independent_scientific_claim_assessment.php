@@ -7,6 +7,7 @@ use IThink\AgiPhp\IndependentScientificClaimAssessment;
 use IThink\AgiPhp\IndependentScientificReproductionComparator;
 use IThink\AgiPhp\ReplayPlanValidator;
 use IThink\AgiPhp\ScientificClaimAssessmentProvider;
+use IThink\AgiPhp\ScientificReproductionReportVerifier;
 
 function al261Check(bool $condition, string $message): void
 {
@@ -46,6 +47,33 @@ final class AL261FixtureProvider implements ScientificClaimAssessmentProvider
         }
         return $result;
     }
+}
+
+final class AL261FixtureReportVerifier implements ScientificReproductionReportVerifier
+{
+    public string $status = 'VERIFIED';
+    public bool $throw = false;
+
+    public function verifyReport(array $report, array $attestation): array
+    {
+        if ($this->throw) {
+            throw new LogicException('fixture attestation verifier unavailable');
+        }
+        return [
+            'status' => $this->status,
+            'report_sha256' => $report['report_sha256'] ?? null,
+            'provider_id' => 'AL261_FIXTURE_ATTESTOR',
+            'provider_version' => '1.0.0',
+        ];
+    }
+}
+
+function al261Engine(?AL261FixtureProvider $provider = null, ?AL261FixtureReportVerifier $attestor = null): IndependentScientificClaimAssessment
+{
+    return new IndependentScientificClaimAssessment(
+        $provider ?? new AL261FixtureProvider(),
+        $attestor ?? new AL261FixtureReportVerifier()
+    );
 }
 
 function al261Fixture(): array
@@ -88,6 +116,10 @@ function al261Fixture(): array
             'falsifiers' => ['F-1'],
         ],
         'al260_report' => $al260,
+        'al260_attestation' => [
+            'attestation_id' => 'ATTEST-AL260-1',
+            'signature_ref' => 'witness://fixture/ATTEST-AL260-1',
+        ],
         'evidence_bundle' => [
             'evidence_items' => [[
                 'evidence_id' => 'E-1',
@@ -108,7 +140,7 @@ function al261Fixture(): array
 }
 
 $provider = new AL261FixtureProvider();
-$engine = new IndependentScientificClaimAssessment($provider);
+$engine = al261Engine($provider);
 $input = al261Fixture();
 
 $r = $engine->assess(['al260_report' => $input['al260_report'], 'evidence_bundle' => $input['evidence_bundle'], 'assessment_context' => $input['assessment_context']]);
@@ -116,11 +148,11 @@ al261Check($r['verdict'] === 'INCONCLUSIVE', 'missing claim is inconclusive');
 
 $bad = $input;
 $bad['claim']['claim_type'] = 'TRUTH';
-al261Check((new IndependentScientificClaimAssessment(new AL261FixtureProvider()))->assess($bad)['verdict'] === 'INVALID_EVIDENCE', 'unknown claim type rejected');
+al261Check((al261Engine(new AL261FixtureProvider()))->assess($bad)['verdict'] === 'INVALID_EVIDENCE', 'unknown claim type rejected');
 
 $bad = $input;
 unset($bad['claim']['operational_definitions']);
-al261Check((new IndependentScientificClaimAssessment(new AL261FixtureProvider()))->assess($bad)['verdict'] === 'INVALID_EVIDENCE', 'operational definitions required');
+al261Check((al261Engine(new AL261FixtureProvider()))->assess($bad)['verdict'] === 'INVALID_EVIDENCE', 'operational definitions required');
 
 $bad = $input;
 $bad['al260_report']['schema_id'] = 'forged';
@@ -156,9 +188,17 @@ $bad['assessment_context']['review_mode'] = 'CONFIRMATORY';
 $bad['assessment_context']['assessment_plan'] = ['frozen_before_result_review' => false, 'plan_sha256' => str_repeat('a', 64)];
 al261Check((new IndependentScientificClaimAssessment(new AL261FixtureProvider()))->assess($bad)['error'] === 'AL261_CONFIRMATORY_PLAN_NOT_FROZEN', 'confirmatory assessment requires frozen plan');
 
+$bad = $input;
+unset($bad['al260_attestation']);
+al261Check(al261Engine()->assess($bad)['verdict'] === 'INCONCLUSIVE', 'independent AL-260 attestation is mandatory');
+
+$attestor = new AL261FixtureReportVerifier();
+$attestor->status = 'UNAVAILABLE';
+al261Check(al261Engine(new AL261FixtureProvider(), $attestor)->assess($input)['verdict'] === 'INCONCLUSIVE', 'unavailable external attestation fails closed');
+
 $p = new AL261FixtureProvider();
 $p->refs = ['MISSING@1'];
-$r = (new IndependentScientificClaimAssessment($p))->assess($input);
+$r = (al261Engine($p))->assess($input);
 al261Check($r['verdict'] === 'INCONCLUSIVE', 'provider cannot cite unknown evidence');
 
 $unverified = $input;
@@ -204,4 +244,4 @@ al261Check(is_string($digest) && hash_equals($digest, hash('sha256', ReplayPlanV
 
 al261Check($provider->calls === 10, 'exactly ten assessment dimensions were delegated');
 
-echo "AL-261 preflight harness: 23 assertions authored; NOT RUN.\n";
+echo "AL-261 preflight harness: 25 assertions authored; NOT RUN.\n";
