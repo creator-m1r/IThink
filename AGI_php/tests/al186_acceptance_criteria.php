@@ -178,5 +178,15 @@ $multi['plan']['comparator_profiles'][] = $fail['plan']['comparator_profiles'][0
 $multiReport = $evaluator->evaluate($multi['plan'], $multi['original'], $multi['replay'], $multi['bytes']);
 al186AcceptanceCheck($multiReport['status'] === 'HAS_FAILURES', 'aggregate result fails if any declared criterion fails');
 al186AcceptanceCheck($multiReport['passed_count'] === 1 && $multiReport['failed_count'] === 1, 'aggregate counts preserve mixed criterion outcomes');
+$multiWithUncertainty = $multi;
+$multiWithUncertainty['plan']['acceptance_criteria'][] = $uncertain['plan']['acceptance_criteria'][0];
+$multiWithUncertainty['plan']['comparator_profiles'][] = $uncertain['plan']['comparator_profiles'][0];
+$multiWithUncertainty['original']['outputs'][] = $uncertain['original']['outputs'][0];
+$multiWithUncertainty['replay']['outputs'][] = $uncertain['replay']['outputs'][0];
+$multiWithUncertainty['bytes'] = array_merge($multiWithUncertainty['bytes'], $uncertain['bytes']);
+$multiWithUncertaintyReport = $evaluator->evaluate($multiWithUncertainty['plan'], $multiWithUncertainty['original'], $multiWithUncertainty['replay'], $multiWithUncertainty['bytes']);
+al186AcceptanceCheck($multiWithUncertaintyReport['status'] === 'INDETERMINATE', 'aggregate does not hide an indeterminate criterion behind a separate failure');
+al186AcceptanceCheck($multiWithUncertaintyReport['indeterminate_count'] === 1, 'mixed aggregate preserves indeterminate count');
 
-echo "AL-186 acceptance criteria harness: 35 assertions authored.\n";
+
+echo "AL-186 acceptance criteria harness: 37 assertions authored.\n";
