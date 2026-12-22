@@ -389,6 +389,7 @@ Comparator не читает файлы, не проверяет artifact bytes 
 - `AGI_php/src/EnvironmentIndependenceAssessor.php` — сравнение десяти измерений среды, явные common-cause edges, unknowns и проверка заранее заданных требований без общего балла и без утверждения аутентифицированной независимости.
 - `AGI_php/src/ReproductionComparator.php` — profile-pinned exact bytes, SHA-256, canonical JSON и численное сравнение с явной uncertainty model/guard-band decision rule.
 - `AGI_php/src/ReproducibilityEvidenceVerifier.php` — сквозная проверка двух ExecutionRecord, двух EnvironmentManifest, workflow, sealed ReplayPlan, digest links, предоставленных artifact bytes, detached AL-182 history, terminal run-event references и preregistration chronology; required matches вычисляются заново по закреплённым ожиданиям.
+- `AGI_php/src/ReproducibilityReportBuilder.php` — детерминированное представление verifier result: source digest, report self-digest, статусы PASS/FAIL/UNKNOWN, issue/warning provenance, evidence sections, ограничения и рекомендуемые действия. Builder не проверяет исходный bundle повторно и не повышает verdict.
 - `AGI_php/tests/al186_environment_manifest.php` — harness с 21 assertions.
 - `AGI_php/tests/al186_workflow_definition.php` — harness с 17 assertions.
 - `AGI_php/tests/al186_execution_record.php` — harness с 34 assertions.
@@ -396,7 +397,8 @@ Comparator не читает файлы, не проверяет artifact bytes 
 - `AGI_php/tests/al186_environment_independence.php` — harness с 33 assertions.
 - `AGI_php/tests/al186_reproduction_comparator.php` — harness с 29 assertions.
 - `AGI_php/tests/al186_reproducibility_evidence.php` — сквозной harness с 33 assertions.
-- Все семь harness зарегистрированы в локальном `AGI_php/tests/run.php`; 211 assertions написаны, но не запускались.
+- `AGI_php/tests/al186_reproducibility_report.php` — harness report builder с 30 assertions.
+- Все восемь harness зарегистрированы в локальном `AGI_php/tests/run.php`; 241 assertion написан, но не запускался.
 
 EnvironmentIndependenceAssessor намеренно не доказывает независимость физического узла: различие machine identifiers остаётся неаутентифицированным наблюдением. Совпадение runtime, зависимостей, библиотек, контейнера или внешних сервисов фиксируется как возможная общая причина. Неизвестное не трактуется как независимость.
 
@@ -408,14 +410,22 @@ ReproducibilityEvidenceVerifier в текущем срезе:
 - требует, чтобы каждый required input из ReplayPlan присутствовал в обоих ExecutionRecord с теми же digest и byte length; дополнительные незапланированные входы также отклоняются как потенциально влияющие на результат;
 - проверяет AL-182 event-chain consistency, ссылки событий обоих запусков и plan, terminal event/head binding каждого запуска, а также chronology: original завершён → plan зарегистрирован → replay начат;
 - пересчитывает required matches; SHA256/EXACT_BYTES сравниваются по фактическим bytes, а expected digest проверяется отдельно. EXACT_VALUE сопоставляет обе стороны с preregistered expected value; BYTE_LENGTH проверяет обе длины;
-- не утверждает REPRODUCED, пока acceptance criteria не получили отдельный source-bound evaluator. В этой версии они явно остаются NOT_EVALUATED, поэтому итоговый reproduction claim остаётся false даже при успешной проверке остальных связей.
+- acceptance criteria имеют статус NOT_EVALUATED, если в плане есть такие критерии: отдельный source-bound evaluator пока не реализован. В этом случае положительный reproduction verdict невозможен. Если критерии отсутствуют (criterion_count = 0), verifier может выдать ограниченный verdict по structural checks и required matches; это не является оценкой научной приемлемости.
 
 Verifier не аутентифицирует AL-182 exporter, физический host, оператора, trusted timestamp или факт исполнения. Согласованная цепочка с корректным hash head — проверка внутренней целостности предоставленного экспорта, а не криптографическое доказательство его происхождения.
 
 ReplayPlanValidator проверяет структуру и контрольную сумму плана, но не доказывает, что план существовал до исполнения. ReproducibilityEvidenceVerifier сопоставляет plan registration event с sealed plan digest, original end и replay start, проверяет exported AL-182 chain, record event references и per-run terminal head hashes. Это подтверждает лишь внутреннюю согласованность предоставленной истории и заявленную хронологию, но не аутентифицирует экспортера или доверенную временную метку. Self-digest не является электронной подписью и не аутентифицирует автора.
 
-Следующий отдельный компонент:
-- `ReproducibilityReportBuilder.php` — формирование человекочитаемого и машинно-проверяемого отчёта с явными unknowns, deviations, отказами, ограничениями, provenance и объяснением каждого статуса.
+ReproducibilityReportBuilder строит отдельный digest-linked report:
+- source report должен иметь точные schema_id/schema_version и обязательные collections;
+- source report canonical JSON SHA-256 сохраняется как provenance reference;
+- все известные проверки отображаются как PASS, FAIL или UNKNOWN; отсутствующее поле не считается PASS;
+- issues, warnings, event history, artifact verification, environment independence, required-match comparisons и acceptance state сохраняются раздельно;
+- original source claims сохраняются отдельно от bounded claims итогового report; противоречивый положительный source claim без complete status не переносится в итоговый verdict;
+- итоговый report получает собственный SHA-256, вычисляемый по canonical JSON без поля report_sha256;
+- builder не повторяет верификацию bundle, не доказывает авторство и не подменяет verifier.
+
+Report builder не повышает verdict: REPRODUCED_WITHIN_DECLARED_SCOPE возможен только при согласованном complete status, assessment и reproduction_established=true от verifier. Даже этот статус ограничен заявленной парой запусков и required-match scope.
 Встроенные comparator должны быть чистыми функциями над уже проверенными данными. Исполнение workflow выполняется отдельным runner interface с allowlist, sandbox policy, лимитами и журналированием. AL-186 verifier не должен сам запускать эксперимент при проверке пакета.
 
 ## 12. Безопасность и приватность
