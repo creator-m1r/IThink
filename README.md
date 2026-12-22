@@ -508,3 +508,9 @@ AL-186: спецификация L1 и начальный PHP-срез (Environm
 
 - [AL-AR04-272-42 — Scientific Knowledge Reasoning, Rule-Based Inference and Formal Consistency Checking](docs/architecture/00AR-04_AL-AR04-272-42_SCIENTIFIC_KNOWLEDGE_REASONING_RULE_BASED_INFERENCE_AND_FORMAL_CONSISTENCY_CHECKING.md) — типизированные правила, явные семантические профили, прямой и обратный вывод, доказательные цепочки, распространение происхождения, локализация противоречий, контрпримеры и ограничение вычислительных ресурсов.
 - [EXP-166 — проверка рассуждений и формальной согласованности](docs/experiments/166_AL272_42_KNOWLEDGE_REASONING_AND_FORMAL_CONSISTENCY_VALIDATION_PLAN.md) — 135 сценариев, NOT_STARTED.
+
+
+## Научное выдвижение гипотез и абдуктивное рассуждение
+
+- [AL-AR04-272-43 — Scientific Hypothesis Generation, Abductive Reasoning and Alternative Explanation Discovery](docs/architecture/00AR-04_AL-AR04-272-43_SCIENTIFIC_HYPOTHESIS_GENERATION_ABDUCTIVE_REASONING_AND_ALTERNATIVE_EXPLANATION_DISCOVERY.md) — обнаружение пробелов в объяснении, генерация альтернативных механизмов, формализация допущений, вывод проверяемых предсказаний, сравнение конкурирующих гипотез и поиск различающих свидетельств.
+- [EXP-167 — проверка абдуктивного рассуждения и поиска гипотез](docs/experiments/167_AL272_43_ABDUCTIVE_REASONING_AND_HYPOTHESIS_DISCOVERY_VALIDATION_PLAN.md) — 140 сценариев, NOT_STARTED.
