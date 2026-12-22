@@ -77,11 +77,13 @@ $invalidRefs = [
     ['owner_id' => 'memory_core', 'object_type' => 'evidence_record', 'stable_id' => 'X', 'revision_id' => 0],
     ['owner_id' => 'memory_core', 'object_type' => 'evidence_record', 'stable_id' => 'X', 'revision_id' => '1'],
     ['owner_id' => 'memory_core', 'object_type' => 'evidence_record', 'stable_id' => 'X', 'revision_id' => 1, 'extra' => true],
-    ['owner_id' => ' memory_core ', 'object_type' => 'evidence_record', 'stable_id' => 'X', 'revision_id' => 1],
+    ['owner_id' => '', 'object_type' => 'evidence_record', 'stable_id' => 'X', 'revision_id' => 1],
 ];
 foreach ($invalidRefs as $invalidRef) al27271Check($registry->resolve($invalidRef)['status'] === 'INVALID_OBJECT_REF', 'malformed ObjectRef is rejected without coercion');
 $caseOwner = $registry->resolve(['owner_id' => 'MEMORY_CORE', 'object_type' => 'evidence_record', 'stable_id' => 'AL27271-OBJECT-1', 'revision_id' => 1]);
 al27271Check($caseOwner['status'] === 'OWNER_ADAPTER_NOT_REGISTERED', 'owner routing is case-sensitive');
+$spacedOwner = $registry->resolve(['owner_id' => ' memory_core ', 'object_type' => 'evidence_record', 'stable_id' => 'AL27271-OBJECT-1', 'revision_id' => 1]);
+al27271Check($spacedOwner['status'] === 'OWNER_ADAPTER_NOT_REGISTERED', 'owner identifier is exact and never whitespace-normalized');
 
 $fakeRef = ['owner_id' => 'AL-050', 'object_type' => 'source_evidence', 'stable_id' => 'SRC-1', 'revision_id' => 4];
 $fakeResponse = [
@@ -135,4 +137,4 @@ $tampered = $registry->resolve($ref1);
 al27271Check($tampered['status'] === 'CONTENT_HASH_MISMATCH', 'stored hash mismatch is detected');
 al27271Check((string) $pdo->query("SELECT content_hash FROM memory_record_versions WHERE record_id='AL27271-OBJECT-1' AND version_no=1")->fetchColumn() === $tamperedStoredHash, 'adapter never repairs owner hash');
 
-echo "AL-272-71: 32 assertions authored; execution status NOT_RUN.\n";
+echo "AL-272-71: 33 assertions authored; execution status NOT_RUN.\n";
