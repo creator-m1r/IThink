@@ -29,6 +29,7 @@ final class ExperimentEventLedger
         'RUN_STARTED',
         'ACTION_RECORDED',
         'DEVIATION_RECORDED',
+        'DEVIATION_ASSESSMENT_RECORDED',
         'OBSERVATION_CAPTURED',
         'MEASUREMENT_CAPTURED',
         'RAW_ARTIFACT_REGISTERED',
