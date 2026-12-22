@@ -484,6 +484,6 @@ AcceptanceCriteriaEvaluator не принимает metric value из отдел
 6. Как удостоверять независимость времени, runner и оператора без инфраструктуры доверенной аттестации?
 7. Как согласовать приватную redaction map с переносимым публичным объектом?
 
-## 16. Источники
+## 16. Интеграция AL-254\n\nAL-254 не создаёт параллельные environment manifests, execution records, replay plans или reproduction comparators. `TransferEvaluationEvidenceBinder` передаёт исходный bundle в `ReproducibilityEvidenceVerifier`, сохраняет исходные records/manifests/workflow/replay plan и список artifact IDs в supplemental payload AL-185. При переносе bytes восстанавливаются из проверенного AL-185 package, затем AL-186 verifier запускается повторно. Статусы COMPLETE/INCOMPLETE/INVALID и claim `reproduction_established` сохраняются без повышения. См. [AL-AR04-254](../architecture/00AR-04_AL-AR04-254_PORTABLE_EXPERIMENT_REPLAY_PACKAGE.md) и [EXP-130](../experiments/130_AL254_PORTABLE_REPLAY_PACKAGE_VALIDATION_PLAN.md).\n\n## 17. Источники
 
 См. [Research 14 — вычислительная среда, provenance и воспроизводимость](../sources/14_COMPUTATIONAL_ENVIRONMENT_PROVENANCE_AND_REPRODUCIBILITY.md) и [EXP-118 — план валидации AL-186](../experiments/118_AL186_ENVIRONMENT_AND_REPRODUCIBILITY_VALIDATION_PLAN.md).
