@@ -1,0 +1,335 @@
+<?php
+declare(strict_types=1);
+
+require_once __DIR__ . '/../src/autoload.php';
+
+use IThink\AgiPhp\EnvironmentManifestBuilder;
+use IThink\AgiPhp\ExecutionRecordValidator;
+use IThink\AgiPhp\ExperimentEventLedger;
+use IThink\AgiPhp\ReplayPlanValidator;
+use IThink\AgiPhp\ReproducibilityEvidenceVerifier;
+use IThink\AgiPhp\ReproductionComparator;
+
+function al186EvidenceCheck(bool $condition, string $message): void
+{
+    if (!$condition) {
+        throw new RuntimeException('AL-186 EVIDENCE FAIL: ' . $message);
+    }
+}
+
+$hash = static fn(string $value): string => hash('sha256', $value);
+$inputBytes = "fixed experiment input\n";
+$outputBytes = "reproduced output bytes\n";
+$logBytes = "completed\n";
+$workflowDigest = $hash('workflow definition');
+
+$builder = new EnvironmentManifestBuilder();
+$originalManifest = $builder->capture('ENV-EVIDENCE-ORIGINAL');
+$replayManifest = $builder->capture('ENV-EVIDENCE-REPLAY');
+$manifestDigest = static fn(array $manifest): string => hash('sha256', ReplayPlanValidator::canonicalJson($manifest));
+
+$workflow = [
+    'schema_id' => 'ithink.workflow-definition',
+    'schema_version' => '1.0.0',
+    'workflow_id' => 'WF-EVIDENCE-001',
+    'revision' => '1',
+    'definition_sha256' => $workflowDigest,
+    'runner' => ['id' => 'runner:php-cli', 'version' => '8.3'],
+    'steps' => [[
+        'step_id' => 'STEP-001',
+        'order' => 1,
+        'argv' => ['/usr/bin/php', 'analyze.php'],
+        'working_directory' => '/workspace',
+        'timeout_seconds' => 60,
+        'retry' => ['max_attempts' => 0],
+    ]],
+    'inputs' => [['artifact_id' => 'ART-INPUT-001']],
+    'outputs' => [['artifact_id' => 'ART-OUTPUT-001']],
+    'parameters' => ['seed' => 7],
+    'network_policy' => ['mode' => 'DISABLED', 'allowlist' => []],
+    'side_effects' => [],
+    'safety' => ['approval_required' => true],
+];
+
+$events = [];
+$previous = ExperimentEventLedger::GENESIS_HASH;
+$appendEvent = static function (string $id, int $sequence, string $type, string $at, array $payload) use (&$events, &$previous, $hash): array {
+    $event = [
+        'format_version' => 1,
+        'event_id' => $id,
+        'experiment_id' => 'EXP-EVIDENCE-001',
+        'sequence' => $sequence,
+        'event_type' => $type,
+        'occurred_at' => $at,
+        'recorded_at' => $at,
+        'actor_id' => 'actor:test',
+        'reason' => 'deterministic test fixture',
+        'payload' => (object) $payload,
+        'artifact_refs' => [],
+        'previous_event_hash' => $previous,
+    ];
+    $event['event_hash'] = hash('sha256', ExperimentEventLedger::canonicalJson($event));
+    $previous = $event['event_hash'];
+    $events[] = $event;
+    return $event;
+};
+
+$event1 = $appendEvent('EV-EXP-REGISTERED', 1, 'EXPERIMENT_REGISTERED', '2026-12-22T10:00:00Z', []);
+$event2 = $appendEvent('EV-ORIGINAL-START', 2, 'RUN_STARTED', '2026-12-22T10:01:00Z', ['run_id' => 'RUN-ORIGINAL-001']);
+$event3 = $appendEvent('EV-ORIGINAL-COMPLETE', 3, 'RUN_COMPLETED', '2026-12-22T10:02:00Z', ['run_id' => 'RUN-ORIGINAL-001']);
+
+$recordBase = [
+    'schema_id' => 'ithink.execution-record',
+    'schema_version' => '1.0.0',
+    'experiment_id' => 'EXP-EVIDENCE-001',
+    'attempt_number' => 1,
+    'workflow_id' => 'WF-EVIDENCE-001',
+    'workflow_revision' => '1',
+    'workflow_sha256' => $workflowDigest,
+    'started_at' => '2026-12-22T10:01:00Z',
+    'ended_at' => '2026-12-22T10:02:00Z',
+    'duration_monotonic_ns' => 1000000000,
+    'clock_source' => 'CLOCK_MONOTONIC',
+    'clock_uncertainty_ns' => 1000,
+    'runner' => ['id' => 'runner:php-cli', 'version' => '8.3'],
+    'run_status' => 'SUCCEEDED',
+    'termination' => ['reason' => 'COMPLETED', 'exit_code' => 0],
+    'inputs' => [[
+        'artifact_id' => 'ART-INPUT-001',
+        'sha256' => $hash($inputBytes),
+        'byte_length' => strlen($inputBytes),
+        'role' => 'INPUT_DATA',
+    ]],
+    'resolved_parameters' => ['seed' => 7],
+    'step_records' => [[
+        'step_id' => 'STEP-001',
+        'order' => 1,
+        'status' => 'SUCCEEDED',
+        'argv' => ['/usr/bin/php', 'analyze.php'],
+        'exit_code' => 0,
+        'started_at' => '2026-12-22T10:01:00Z',
+        'ended_at' => '2026-12-22T10:01:01Z',
+    ]],
+    'outputs' => [[
+        'artifact_id' => 'ART-OUTPUT-001',
+        'sha256' => $hash($outputBytes),
+        'byte_length' => strlen($outputBytes),
+        'role' => 'RESULT_DATA',
+    ]],
+    'log_artifacts' => [[
+        'artifact_id' => 'ART-LOG-001',
+        'sha256' => $hash($logBytes),
+        'byte_length' => strlen($logBytes),
+        'role' => 'STDOUT_LOG',
+    ]],
+    'resource_observations' => [],
+    'warnings' => [],
+    'deviations' => [],
+    'missing_observations' => [],
+    'package_id' => 'PKG-EVIDENCE-001',
+];
+
+$originalRecord = $recordBase;
+$originalRecord['record_id'] = 'REC-ORIGINAL-001';
+$originalRecord['run_id'] = 'RUN-ORIGINAL-001';
+$originalRecord['run_role'] = 'ORIGINAL';
+$originalRecord['parent_run_id'] = null;
+$originalRecord['environment_id'] = 'ENV-EVIDENCE-ORIGINAL';
+$originalRecord['environment_manifest_sha256'] = $manifestDigest($originalManifest);
+$originalRecord['event_refs'] = [
+    ['event_id' => $event2['event_id'], 'event_hash' => $event2['event_hash']],
+    ['event_id' => $event3['event_id'], 'event_hash' => $event3['event_hash']],
+];
+$originalRecord['al182_head_hash'] = $event3['event_hash'];
+$originalRecord = ExecutionRecordValidator::seal($originalRecord);
+
+$comparatorProfile = ReproductionComparator::sealProfile([
+    'comparator_id' => 'CMP-OUTPUT-SHA',
+    'version' => '1.0.0',
+    'algorithm' => 'SHA256',
+]);
+
+$plan = [
+    'schema_id' => 'ithink.replay-plan',
+    'schema_version' => '1.0.0',
+    'plan_id' => 'RP-EVIDENCE-001',
+    'revision' => 1,
+    'experiment_id' => 'EXP-EVIDENCE-001',
+    'created_at' => '2026-12-22T10:03:00Z',
+    'created_by' => 'actor:test',
+    'status' => 'SEALED',
+    'target_original_run_id' => 'RUN-ORIGINAL-001',
+    'target_original_record_sha256' => $originalRecord['record_sha256'],
+    'workflow_id' => 'WF-EVIDENCE-001',
+    'workflow_revision' => '1',
+    'workflow_sha256' => $workflowDigest,
+    'required_inputs' => [[
+        'artifact_id' => 'ART-INPUT-001',
+        'sha256' => $hash($inputBytes),
+        'byte_length' => strlen($inputBytes),
+        'role' => 'INPUT_DATA',
+    ]],
+    'required_matches' => [[
+        'criterion_id' => 'MATCH-OUTPUT-001',
+        'subject_path' => '/outputs/0',
+        'comparator' => 'SHA256',
+        'expected_value' => $hash($outputBytes),
+        'rationale' => 'The result artifact must be byte-identical.',
+    ]],
+    'allowed_differences' => [[
+        'difference_id' => 'DIFF-RUNTIME',
+        'subject_path' => '/duration_monotonic_ns',
+        'expected_variation' => ['kind' => 'NON_EQUAL'],
+        'reason' => 'Runtime varies across hosts.',
+        'scope' => 'Duration only.',
+        'handling' => 'Report without waiving output comparison.',
+    ]],
+    'environment_requirements' => [[
+        'dimension' => 'host_identity',
+        'required_assessment' => 'INDEPENDENT',
+        'rationale' => 'Replay host is expected to be independently administered.',
+    ]],
+    'acceptance_criteria' => [[
+        'criterion_id' => 'AC-OUTPUT-001',
+        'metric' => 'maximum_absolute_output_error',
+        'operator' => 'LTE',
+        'threshold' => 0,
+        'unit' => 'dimensionless',
+        'rationale' => 'Predeclared exact output requirement.',
+        'comparator_id' => 'CMP-OUTPUT-SHA',
+        'comparator_version' => '1.0.0',
+        'comparator_sha256' => $comparatorProfile['sha256'],
+        'uncertainty_model' => 'none',
+    ]],
+    'nondeterminism' => [[
+        'field_path' => '/duration_monotonic_ns',
+        'source' => 'host scheduling',
+        'method' => 'duration observation',
+        'seed_policy' => 'not applicable',
+        'comparison_method' => 'report only',
+        'rationale' => 'Execution duration is not deterministic.',
+    ]],
+    'execution_constraints' => [
+        'timeout_seconds' => 60,
+        'max_attempts' => 1,
+        'network_policy' => 'DENY',
+        'side_effects_allowed' => false,
+        'resource_constraints' => ['max_memory_bytes' => 1048576],
+    ],
+    'stop_conditions' => ['Stop on any input digest mismatch.'],
+    'comparator_profiles' => [$comparatorProfile],
+    'event_refs' => [[
+        'event_id' => $event3['event_id'],
+        'event_hash' => $event3['event_hash'],
+    ]],
+    'supersedes' => null,
+];
+$plan = ReplayPlanValidator::seal($plan);
+
+$event4 = $appendEvent('EV-PLAN-SEALED', 4, 'ACTION_RECORDED', '2026-12-22T10:03:00Z', [
+    'evidence_kind' => 'REPLAY_PLAN_SEALED',
+    'plan_id' => $plan['plan_id'],
+    'plan_sha256' => $plan['plan_sha256'],
+]);
+$event5 = $appendEvent('EV-REPLAY-START', 5, 'RUN_STARTED', '2026-12-22T10:04:00Z', ['run_id' => 'RUN-REPLAY-001']);
+$event6 = $appendEvent('EV-REPLAY-COMPLETE', 6, 'RUN_COMPLETED', '2026-12-22T10:05:00Z', ['run_id' => 'RUN-REPLAY-001']);
+
+$replayRecord = $recordBase;
+$replayRecord['record_id'] = 'REC-REPLAY-001';
+$replayRecord['run_id'] = 'RUN-REPLAY-001';
+$replayRecord['run_role'] = 'REPLAY';
+$replayRecord['attempt_number'] = 2;
+$replayRecord['parent_run_id'] = 'RUN-ORIGINAL-001';
+$replayRecord['environment_id'] = 'ENV-EVIDENCE-REPLAY';
+$replayRecord['environment_manifest_sha256'] = $manifestDigest($replayManifest);
+$replayRecord['started_at'] = '2026-12-22T10:04:00Z';
+$replayRecord['ended_at'] = '2026-12-22T10:05:00Z';
+$replayRecord['event_refs'] = [
+    ['event_id' => $event5['event_id'], 'event_hash' => $event5['event_hash']],
+    ['event_id' => $event6['event_id'], 'event_hash' => $event6['event_hash']],
+];
+$replayRecord['al182_head_hash'] = $event6['event_hash'];
+$replayRecord = ExecutionRecordValidator::seal($replayRecord);
+
+$bundle = [
+    'original_record' => $originalRecord,
+    'replay_record' => $replayRecord,
+    'original_manifest' => $originalManifest,
+    'replay_manifest' => $replayManifest,
+    'workflow' => $workflow,
+    'replay_plan' => $plan,
+    'al182_events' => $events,
+    'al182_head_hash' => $event6['event_hash'],
+    'artifact_bytes' => [
+        'ART-INPUT-001' => $inputBytes,
+        'ART-OUTPUT-001' => $outputBytes,
+        'ART-LOG-001' => $logBytes,
+    ],
+];
+
+$verifier = new ReproducibilityEvidenceVerifier();
+$report = $verifier->verify($bundle);
+al186EvidenceCheck($report['status'] === 'REPRODUCIBILITY_EVIDENCE_INCOMPLETE', 'structurally linked evidence remains incomplete while acceptance criteria are not evaluated');
+al186EvidenceCheck($report['checks']['original_record_valid'] === true, 'original execution record validates');
+al186EvidenceCheck($report['checks']['replay_record_valid'] === true, 'replay execution record validates');
+al186EvidenceCheck($report['checks']['original_manifest_valid'] === true, 'original environment manifest validates');
+al186EvidenceCheck($report['checks']['replay_manifest_valid'] === true, 'replay environment manifest validates');
+al186EvidenceCheck($report['checks']['workflow_valid'] === true, 'workflow definition validates');
+al186EvidenceCheck($report['checks']['replay_plan_valid'] === true, 'sealed replay plan validates');
+al186EvidenceCheck($report['checks']['record_links_valid'] === true, 'run, experiment, workflow and environment references agree');
+al186EvidenceCheck($report['checks']['manifest_digests_valid'] === true, 'manifest digests are recalculated and match records');
+al186EvidenceCheck($report['checks']['artifact_bytes_verified'] === true, 'all referenced input, output and log bytes match digest and length');
+al186EvidenceCheck($report['checks']['al182_history_valid'] === true, 'complete exported AL-182 chain verifies against its head');
+al186EvidenceCheck($report['checks']['plan_event_references_valid'] === true, 'plan event references resolve into the exported history');
+al186EvidenceCheck($report['checks']['record_event_references_valid'] === true, 'both run event references resolve into the exported history');
+al186EvidenceCheck($report['checks']['plan_created_after_original'] === true, 'plan registration occurs after original completion');
+al186EvidenceCheck($report['checks']['plan_preregistered_before_replay'] === true, 'plan registration occurs before replay start');
+al186EvidenceCheck($report['required_match_comparisons']['status'] === 'ALL_MATCHED', 'required output bytes compare successfully');
+al186EvidenceCheck($report['acceptance_criteria']['status'] === 'NOT_EVALUATED', 'acceptance criteria are explicitly not evaluated');
+al186EvidenceCheck($report['claims']['reproduction_established'] === false, 'no reproduction claim is made while acceptance criteria remain unevaluated');
+al186EvidenceCheck($report['claims']['event_exporter_authenticated'] === false, 'valid chain does not authenticate its exporter');
+
+$badBytes = $bundle;
+$badBytes['artifact_bytes']['ART-OUTPUT-001'] = 'tampered output';
+$badBytesReport = $verifier->verify($badBytes);
+al186EvidenceCheck($badBytesReport['checks']['artifact_bytes_verified'] === false, 'tampered output bytes are detected');
+al186EvidenceCheck(
+    in_array('ARTIFACT_BYTE_INTEGRITY_MISMATCH', array_column($badBytesReport['issues'], 'code'), true),
+    'tampered artifact produces a specific integrity issue'
+);
+
+$badHead = $bundle;
+$badHead['al182_head_hash'] = str_repeat('f', 64);
+$badHeadReport = $verifier->verify($badHead);
+al186EvidenceCheck($badHeadReport['checks']['al182_history_valid'] === false, 'wrong AL-182 checkpoint invalidates the exported chain');
+
+$latePlanEvents = $bundle;
+foreach ($latePlanEvents['al182_events'] as &$event) {
+    if ($event['event_id'] === 'EV-PLAN-SEALED') {
+        $event['occurred_at'] = '2026-12-22T10:04:30Z';
+        unset($event['event_hash']);
+        $event['event_hash'] = hash('sha256', ExperimentEventLedger::canonicalJson($event));
+    }
+}
+unset($event);
+$previous = ExperimentEventLedger::GENESIS_HASH;
+foreach ($latePlanEvents['al182_events'] as &$event) {
+    $event['previous_event_hash'] = $previous;
+    unset($event['event_hash']);
+    $event['event_hash'] = hash('sha256', ExperimentEventLedger::canonicalJson($event));
+    $previous = $event['event_hash'];
+}
+unset($event);
+$latePlanEvents['al182_head_hash'] = $previous;
+$latePlanEventsReport = $verifier->verify($latePlanEvents);
+al186EvidenceCheck($latePlanEventsReport['checks']['plan_preregistered_before_replay'] === false, 'plan registered after replay start is not preregistered');
+al186EvidenceCheck(
+    in_array('PLAN_NOT_PREREGISTERED_BEFORE_REPLAY', array_column($latePlanEventsReport['issues'], 'code'), true),
+    'late plan registration produces a chronology issue'
+);
+
+$missingBundle = $verifier->verify(['original_record' => $originalRecord]);
+al186EvidenceCheck($missingBundle['status'] === 'REPRODUCIBILITY_EVIDENCE_INCOMPLETE', 'missing evidence components produce an explicit incomplete report');
+al186EvidenceCheck($missingBundle['claims']['reproduction_established'] === false, 'incomplete bundle cannot establish reproduction');
+
+echo "AL-186 reproducibility evidence harness: 25 assertions authored.\n";
