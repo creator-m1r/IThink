@@ -236,7 +236,7 @@ Implemented:
 - relation version-reference validation;
 - bounded output status (CONCERN / INDETERMINATE only);
 - AL-262 registry/provider integration fixture;
-- 17 authored preflight assertions.
+- 19 authored preflight assertions.
 
 Not implemented:
 - automatic extraction of hypotheses or relations from source documents;
@@ -248,4 +248,4 @@ Not implemented:
 
 The next capability should be source-grounded reviewer support that proposes candidate relations but never writes them as verified without an explicit review process. It should remain separate from this deterministic adapter.
 
-**Validation status:** 17 assertions authored, NOT RUN. PHP lint NOT RUN. EXP-139 NOT_STARTED. CI NOT RUN. No SQL migration, experiment execution, authorization or knowledge promotion.
+**Validation status:** 19 assertions authored, NOT RUN. PHP lint NOT RUN. EXP-139 NOT_STARTED. CI NOT RUN. No SQL migration, experiment execution, authorization or knowledge promotion.
