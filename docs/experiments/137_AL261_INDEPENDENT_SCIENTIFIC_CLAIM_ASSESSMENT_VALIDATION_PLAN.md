@@ -60,7 +60,7 @@ The adapter must call existing implementations or their documented workflow. A p
 
 ## Current harness
 
-`AGI_php/tests/al261_independent_scientific_claim_assessment.php` contains 25 authored preflight assertions for required claim fields, AL-260 schema/digest/epistemic boundary, mandatory external attestation, evidence package shape, duplicate versions, independence metadata, evidence status, confirmatory-plan freeze, provider reference binding, provider exceptions, verdict reduction and no-promotion claims. It is NOT RUN and uses fixture adapters; it does not prove scientific assessment validity.
+`AGI_php/tests/al261_independent_scientific_claim_assessment.php` contains 28 authored preflight assertions for required claim fields, AL-260 schema/digest/epistemic boundary, mandatory external attestation, evidence package shape, duplicate versions, independence metadata, evidence status, confirmatory-plan freeze, provider reference binding, provider exceptions, verdict reduction and no-promotion claims. It is NOT RUN and uses fixture adapters; it does not prove scientific assessment validity.
 
 ## Execution record requirements
 
