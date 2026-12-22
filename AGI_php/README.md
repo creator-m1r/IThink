@@ -775,7 +775,7 @@ Focused harnesses:
 - `tests/al186_replay_plan.php` — 48 assertions.
 - `tests/al186_environment_independence.php` — 33 assertions.
 - `tests/al186_reproduction_comparator.php` — 29 assertions.
-- `tests/al186_reproducibility_evidence.php` — 52 assertions (8 AL-255 preparation + 8 AL-256 admission checks).
+- `tests/al186_reproducibility_evidence.php` — 53 assertions (8 AL-255 preparation + 8 AL-256 admission checks; one pre-existing assertion count corrected).
 - `tests/al186_reproducibility_report.php` — 45 assertions.
 - `tests/al186_acceptance_criteria.php` — 39 assertions.
 - All nine are registered in `tests/run.php`; 318 assertions are authored but have not been executed.
