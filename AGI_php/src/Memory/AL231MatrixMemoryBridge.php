@@ -78,6 +78,58 @@ final class AL231MatrixMemoryBridge
     }
 
     /**
+     * Extract the validated AL-231 artifact from a complete AL-261 report and
+     * persist it through the same canonical bridge.
+     *
+     * @param array<string,mixed> $claimAssessment
+     * @return array<string,mixed>
+     */
+    public function persistFromClaimAssessment(
+        string $matrixId,
+        array $claimAssessment,
+        string $actor
+    ): array {
+        if (($claimAssessment['schema_id'] ?? null) !== 'ithink.independent-scientific-claim-assessment'
+            || !is_array($claimAssessment['claims'] ?? null)
+            || ($claimAssessment['claims']['claim_truth_established'] ?? null) !== false
+            || ($claimAssessment['claims']['knowledge_promoted'] ?? null) !== false
+            || ($claimAssessment['claims']['authorization_granted'] ?? null) !== false
+            || ($claimAssessment['claims']['execution_performed'] ?? null) !== false
+            || !is_array($claimAssessment['evidence'] ?? null)) {
+            throw new InvalidArgumentException('AL264_AL261_ASSESSMENT_ENVELOPE_INVALID');
+        }
+        $dimensionAssessments = $claimAssessment['evidence']['dimension_assessments'] ?? null;
+        $bundle = $claimAssessment['evidence']['evidence_bundle'] ?? null;
+        if (!is_array($dimensionAssessments) || !array_is_list($dimensionAssessments) || !is_array($bundle)) {
+            throw new InvalidArgumentException('AL264_AL261_DIMENSION_ASSESSMENTS_OR_BUNDLE_MISSING');
+        }
+        $matches = [];
+        foreach ($dimensionAssessments as $dimensionAssessment) {
+            if (is_array($dimensionAssessment)
+                && ($dimensionAssessment['dimension'] ?? null) === 'competing_explanations_and_falsifiers') {
+                $matches[] = $dimensionAssessment;
+            }
+        }
+        if (count($matches) !== 1) {
+            throw new InvalidArgumentException('AL264_AL231_DIMENSION_ARTIFACT_MUST_BE_UNIQUE');
+        }
+        $dimensionAssessment = $matches[0];
+        if (($dimensionAssessment['provider_id'] ?? null) !== 'AL-AR04-231'
+            || ($dimensionAssessment['provider_version'] ?? null) !== '1.0.0'
+            || !in_array($dimensionAssessment['status'] ?? null, ['CONCERN', 'INDETERMINATE'], true)
+            || !is_array($dimensionAssessment['algorithm_artifacts'] ?? null)
+            || !is_array($dimensionAssessment['algorithm_artifacts']['al231_matrix_report'] ?? null)) {
+            throw new InvalidArgumentException('AL264_AL231_NORMALIZED_ARTIFACT_MISSING_OR_UNTRUSTED');
+        }
+        return $this->persistSnapshot(
+            $matrixId,
+            $dimensionAssessment['algorithm_artifacts']['al231_matrix_report'],
+            $bundle,
+            $actor
+        );
+    }
+
+    /**
      * Read an immutable snapshot and verify its canonical content hash.
      * This is a read operation; it never rewinds or changes memory history.
      *
