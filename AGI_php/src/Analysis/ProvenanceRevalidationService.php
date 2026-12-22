@@ -312,9 +312,18 @@ final class ProvenanceRevalidationService
             || $manifest['inputs'] === []
             || !is_array($manifest['optional_unresolved_request_ids'] ?? null) || !array_is_list($manifest['optional_unresolved_request_ids'])
             || !is_array($manifest['optional_unused_request_ids'] ?? null) || !array_is_list($manifest['optional_unused_request_ids'])
-            || ($manifest['dossier_ref']['owner_id'] ?? null) === ''
-            || !is_int($manifest['dossier_ref']['revision_id'] ?? null)
-            || $manifest['dossier_ref']['revision_id'] < 1) return false;
+            || ($manifest['dossier_ref']['owner_id'] ?? null) !== 'memory_core'
+            || ($manifest['dossier_ref']['object_type'] ?? null) !== 'derived_insight_dossier'
+            || !is_string($manifest['dossier_ref']['stable_id'] ?? null) || trim($manifest['dossier_ref']['stable_id']) === ''
+            || !is_int($manifest['dossier_ref']['revision_id'] ?? null) || $manifest['dossier_ref']['revision_id'] < 1
+            || ($manifest['dossier_ref']['content_hash'] ?? null) !== $manifest['dossier_content_hash']
+            || !is_string($manifest['batch_ref']['batch_id'] ?? null) || trim($manifest['batch_ref']['batch_id']) === ''
+            || !is_int($manifest['batch_ref']['batch_revision'] ?? null) || $manifest['batch_ref']['batch_revision'] < 1
+            || !is_string($manifest['batch_ref']['snapshot_id'] ?? null) || trim($manifest['batch_ref']['snapshot_id']) === ''
+            || !is_string($manifest['created_by'] ?? null) || trim($manifest['created_by']) === ''
+            || !is_string($manifest['change_reason'] ?? null) || trim($manifest['change_reason']) === ''
+            || !$this->sortedUniqueStrings($manifest['optional_unresolved_request_ids'])
+            || !$this->sortedUniqueStrings($manifest['optional_unused_request_ids'])) return false;
 
         $receipt = $manifest['binding_receipt'];
         if (!$this->exactKeys($receipt, [
@@ -334,6 +343,14 @@ final class ProvenanceRevalidationService
             || ($receipt['batch_snapshot_sha256'] ?? null) !== $manifest['batch_snapshot_sha256']
             || ($receipt['consistency_model'] ?? null) !== self::CONSISTENCY_MODEL
             || ($receipt['batch_ref'] ?? null) !== $manifest['batch_ref']
+            || !is_array($receipt['dossier_ref'] ?? null)
+            || !$this->exactKeys($receipt['dossier_ref'], ['dossier_id','dossier_revision','dossier_schema_version','content_hash_algorithm','dossier_content_sha256'])
+            || ($receipt['dossier_ref']['dossier_id'] ?? null) !== $manifest['dossier_ref']['stable_id']
+            || ($receipt['dossier_ref']['dossier_revision'] ?? null) !== $manifest['dossier_ref']['revision_id']
+            || ($receipt['dossier_ref']['content_hash_algorithm'] ?? null) !== 'sha256'
+            || ($receipt['dossier_ref']['dossier_content_sha256'] ?? null) !== $manifest['dossier_content_hash']
+            || ($receipt['optional_unresolved_request_ids'] ?? null) !== $manifest['optional_unresolved_request_ids']
+            || ($receipt['optional_unused_request_ids'] ?? null) !== $manifest['optional_unused_request_ids']
             || !is_array($receipt['bindings'] ?? null) || !array_is_list($receipt['bindings'])
             || ($receipt['required_request_count'] ?? null) !== count($manifest['inputs'])
             || ($receipt['bound_input_count'] ?? null) !== count($manifest['inputs'])
@@ -372,6 +389,15 @@ final class ProvenanceRevalidationService
             if (is_string($binding['input_id'])) $seenInputs[$binding['input_id']] = true;
         }
         return true;
+    }
+
+    /** @param list<mixed> $values */
+    private function sortedUniqueStrings(array $values): bool
+    {
+        foreach ($values as $value) if (!is_string($value) || trim($value) === '') return false;
+        $sorted = $values;
+        sort($sorted, SORT_STRING);
+        return $sorted === $values && count(array_unique($values, SORT_STRING)) === count($values);
     }
 
     /** @param mixed $diagnostics @return list<string> */
