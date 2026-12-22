@@ -225,7 +225,7 @@ final class MeasurementProvenanceValidator
             $issues[] = $this->issue('METHOD_RECORD_INVALID', 'method');
             return;
         }
-        foreach (['method_id', 'revision', 'title', 'procedure_artifact', 'effective_from'] as $field) {
+        foreach (['method_id', 'revision', 'title', 'effective_from'] as $field) {
             if (!$this->nonEmpty($method[$field] ?? null)) {
                 $issues[] = $this->issue('METHOD_FIELD_MISSING', 'method.' . $field);
             }
