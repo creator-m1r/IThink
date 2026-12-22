@@ -2,7 +2,7 @@
 
 **Architecture:** AL-AR04-272-68  
 **Version:** 1.0 · **Date:** 2026-12-22  
-**Status:** scenarios specified; fixtures NOT_STARTED; tests NOT_RUN
+**Status:** scenarios specified; atomic repository primitive and test source added; fixtures NOT_STARTED; tests NOT_RUN
 
 ## 1. Objective
 
@@ -132,14 +132,14 @@ Every oracle checks exact database rows before/after, immutable version preserva
 
 | Activity | Status |
 |---|---|
-| Repository/source/schema inspection | COMPLETED (source inspection only) |
+| Repository/source/schema inspection | COMPLETED (source inspection only) |\n| Atomic MemoryRepository primitive | ADDED_TO_BRANCH; NOT_EXECUTED |\n| Focused test script | ADDED_TO_BRANCH; NOT_EXECUTED |
 | First-slice contract | SPECIFIED |
 | Fixtures | NOT_STARTED |
-| Atomic repository API | NOT_IMPLEMENTED |
+| Atomic repository API | SOURCE_ADDED_UNVERIFIED |
 | DID graph validator | NOT_IMPLEMENTED |
 | DID persistence service | NOT_IMPLEMENTED |
 | Read-back/replay integration | NOT_IMPLEMENTED |
-| Local tests | NOT_RUN |
+| Focused test source | CREATED_NOT_EXECUTED |\n| Local tests | NOT_RUN |
 | PHP lint / static analysis | NOT_RUN |
 | GitHub Actions / CI | NOT_INVOKED |
 | Runtime activation / deployment | NOT_AUTHORIZED |
