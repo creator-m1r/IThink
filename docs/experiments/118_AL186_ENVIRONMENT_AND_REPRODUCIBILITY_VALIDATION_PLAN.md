@@ -3332,3 +3332,59 @@ EXP-118 не закрывается только unit harness. Требуетс�
 - Отсутствие наблюдаемых эффектов не считается разрешением на повтор.
 - Ни один статус операции не меняется автоматически.
 - **Состояние T18664-01–T18664-40:** NOT_STARTED. PHP lint/runtime, MySQL, интеграция, конкурентные snapshot-проверки, fault injection, ручные сценарии, GitHub Actions и CI не запускались. AL-186.64 остаётся L1.
+
+
+## BJ. AL-186.65 — DAG Recovery Decision Ledger and Guarded Resolution Protocol
+
+Спецификация: [AL-186.65](../human-thought-algorithms/186_65_DAG_RECOVERY_DECISION_LEDGER.md). Компонент: `AGI_php/src/DagRecoveryDecisionLedger.php`; migration proposal: `AGI_php/migrations/061_dag_recovery_decision_ledger.mysql.sql`. Добавлены T18665-01–T18665-40, номера сценариев 2375–2414.
+
+2375. Пустой operation ID отклоняется.
+2376. Пустой decision ID отклоняется.
+2377. Пустая identity создателя отклоняется.
+2378. Неизвестный тип resolution отклоняется.
+2379. Неизвестная операция не создаёт proposal.
+2380. Инспекция без evidence не создаёт proposal.
+2381. RECONCILE_AS_FAILED допустим только при NO_GRAPH_EFFECT_OBSERVED.
+2382. RECONCILE_AS_COMMITTED допустим только при ATOMIC_COMMIT_EVIDENCE_WITH_STALE_OPERATION_STATUS.
+2383. REVIEW_ONLY допускается для исследуемой классификации.
+2384. Proposal сохраняет canonical evidence fingerprint.
+2385. Proposal сохраняет полный inspection report.
+2386. Повторный decision ID отклоняется первичным ключом.
+2387. Уже открытая транзакция вызывающего PDO отклоняется для записи proposal.
+2388. Событие PROPOSED записывается атомарно с proposal.
+2389. Пустой actor ID отклоняется.
+2390. Неизвестная роль отклоняется.
+2391. Неизвестный тип attestation отклоняется.
+2392. Некорректный evidence fingerprint отклоняется.
+2393. Attestation с другим fingerprint отклоняется.
+2394. Неизвестное decision ID не принимает attestation.
+2395. Повтор actor/role блокируется уникальным ключом.
+2396. Для quorum нужны различные actor ID.
+2397. Необходимы все три роли.
+2398. Любой REJECT запрещает READY.
+2399. SUPPORT attestation привязана к fingerprint proposal.
+2400. Evaluation повторно инспектирует текущую операцию.
+2401. Изменившееся evidence возвращает STALE.
+2402. Изменившаяся classification возвращает STALE.
+2403. Несоответствие resolution/classification возвращает BLOCKED.
+2404. Менее трёх ролей возвращает INSUFFICIENT_ATTESTATIONS.
+2405. Повтор actor в нескольких ролях не засчитывается как quorum.
+2406. Три различных supporting actor могут получить READY_FOR_GUARDED_EXECUTION.
+2407. READY не меняет статус операции.
+2408. READY не перемещает branch pointer.
+2409. Evaluation добавляет неизменяемое событие.
+2410. Evaluation event содержит текущий evidence fingerprint.
+2411. Decision, attestation и event таблицы защищаются append-only правами БД.
+2412. Credential reference не считается криптографическим доказательством.
+2413. Actor identity без trusted middleware не считается аутентифицированной.
+2414. Изменения после evaluation требуют повторной проверки будущим executor под блокировками.
+
+### Критерии AL-186.65
+
+- Proposal привязан к canonical SHA-256 fingerprint полного evidence AL-186.64.
+- Решения, аттестации и evaluation events сохраняются в отдельных append-only таблицах.
+- Три различные роли: INVESTIGATOR, INDEPENDENT_VERIFIER, APPROVER; actor ID не повторяются.
+- Любой REJECT блокирует готовность.
+- Изменение свидетельств переводит результат оценки в STALE.
+- READY_FOR_GUARDED_EXECUTION не является разрешением на пропуск повторной проверки и не изменяет DAG.
+- **Состояние T18665-01–T18665-40:** NOT_STARTED. PHP lint/runtime, MySQL, интеграция аутентификации, конкурентные проверки, privilege tests, fault injection, ручные сценарии, GitHub Actions и CI не запускались. AL-186.65 остаётся L1.
