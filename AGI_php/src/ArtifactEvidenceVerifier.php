@@ -44,6 +44,7 @@ final class ArtifactEvidenceVerifier
         $artifacts = [];
         $violations = [];
         $warnings = [];
+        $eventIds = [];
         $eventCount = count($events);
 
         if (!array_is_list($events)) {
@@ -55,6 +56,13 @@ final class ArtifactEvidenceVerifier
             if ($eventData === null) {
                 $violations[] = $this->issue('EVENT_SHAPE_INVALID', $eventIndex, null, 'Event must be an object or associative array.');
                 continue;
+            }
+            $eventId = $eventData['event_id'] ?? null;
+            if ($this->nonEmptyString($eventId)) {
+                if (isset($eventIds[$eventId])) {
+                    $violations[] = $this->issue('EVENT_ID_DUPLICATE', $eventIndex, $eventId, 'Event ID occurs more than once in the supplied history.');
+                }
+                $eventIds[$eventId] = true;
             }
             $refs = $eventData['artifact_refs'] ?? [];
             if (!is_array($refs) || ($refs !== [] && !array_is_list($refs))) {
@@ -80,6 +88,7 @@ final class ArtifactEvidenceVerifier
                     'ref' => $ref,
                     'event_id' => $eventData['event_id'] ?? null,
                     'event_type' => $eventData['event_type'] ?? null,
+                    'payload' => $this->toArray($eventData['payload'] ?? null) ?? [],
                     'event_index' => $eventIndex,
                     'ref_index' => $refIndex,
                 ];
@@ -92,7 +101,7 @@ final class ArtifactEvidenceVerifier
             $artifactReports[$id] = $this->verifyOne($id, $ref, $record['event_index'], $record['event_id'], $violations);
         }
 
-        $lineage = $this->verifyLineage($artifacts, $violations, $warnings);
+        $lineage = $this->verifyLineage($artifacts, $eventIds, $violations, $warnings);
         $hasFailure = false;
         foreach ($artifactReports as $report) {
             if (in_array($report['status'], ['SHA256_MISMATCH', 'BYTE_LENGTH_MISMATCH', 'FILE_CHANGED_DURING_READ', 'FILE_READ_FAILED'], true)) {
@@ -200,7 +209,7 @@ final class ArtifactEvidenceVerifier
         }
     }
 
-    private function verifyLineage(array $artifacts, array &$violations, array &$warnings): array
+    private function verifyLineage(array $artifacts, array $eventIds, array &$violations, array &$warnings): array
     {
         $edges = [];
         $incomplete = 0;
@@ -208,9 +217,31 @@ final class ArtifactEvidenceVerifier
             $ref = $record['ref'];
             $role = $ref['role'] ?? null;
             $parents = $ref['source_artifact_ids'] ?? [];
-            if (!is_array($parents) || ($parents !== [] && !array_is_list($parents))) {
-                $violations[] = $this->issue('LINEAGE_PARENT_LIST_INVALID', $record['event_index'], $record['event_id'], 'source_artifact_ids must be a list.', [$id]);
+            if (!is_array($parents) || ($parents !== [] && !array_is_list($parents))
+                || count($parents) !== count(array_unique(array_filter($parents, 'is_string')))) {
+                $violations[] = $this->issue('LINEAGE_PARENT_LIST_INVALID', $record['event_index'], $record['event_id'], 'source_artifact_ids must be a list of unique string IDs.', [$id]);
                 continue;
+            }
+            if ($record['event_type'] === 'RAW_ARTIFACT_REGISTERED') {
+                $capture = $this->toArray($record['payload']['capture_context'] ?? null);
+                if ($capture === null
+                    || !$this->validVersionedRef($capture['equipment_ref'] ?? null)
+                    || !$this->validVersionedRef($capture['calibration_ref'] ?? null)
+                    || !$this->validVersionedRef($capture['acquisition_software_ref'] ?? null)
+                    || !$this->nonEmptyString($capture['capture_method'] ?? null)
+                    || !$this->nonEmptyString($capture['operator_id'] ?? null)) {
+                    $incomplete++;
+                    $warnings[] = [
+                        'code' => 'RAW_CAPTURE_CONTEXT_INCOMPLETE',
+                        'sequence' => $record['event_index'],
+                        'event_id' => $record['event_id'],
+                        'message' => 'Raw acquisition should identify versioned equipment, calibration and acquisition software, plus capture method and operator.',
+                        'related_artifact_ids' => [$id],
+                    ];
+                }
+                if ($parents !== []) {
+                    $violations[] = $this->issue('RAW_ARTIFACT_HAS_PARENTS', $record['event_index'], $record['event_id'], 'Raw instrument output must not declare upstream derived artifacts.', [$id]);
+                }
             }
             if (is_string($role) && str_starts_with($role, 'DERIVED_')) {
                 $derivation = $this->toArray($ref['derivation'] ?? null);
@@ -218,7 +249,9 @@ final class ArtifactEvidenceVerifier
                     || !$this->validVersionedRef($derivation['software_ref'] ?? null)
                     || !$this->validVersionedRef($derivation['workflow_ref'] ?? null)
                     || !$this->validSha256($derivation['parameters_sha256'] ?? null)
-                    || !$this->nonEmptyString($derivation['created_by_event_id'] ?? null)) {
+                    || !$this->nonEmptyString($derivation['created_by_event_id'] ?? null)
+                    || $derivation['created_by_event_id'] !== $record['event_id']
+                    || !isset($eventIds[$derivation['created_by_event_id']])) {
                     $incomplete++;
                     $violations[] = $this->issue('DERIVATION_METADATA_INCOMPLETE', $record['event_index'], $record['event_id'], 'Derived artifacts require source_artifact_ids, versioned software/workflow references, parameters_sha256 and created_by_event_id.', [$id]);
                     continue;
@@ -237,29 +270,47 @@ final class ArtifactEvidenceVerifier
             }
         }
 
-        $visiting = [];
-        $visited = [];
-        $cycleCount = 0;
-        $visit = function (string $id) use (&$visit, &$visiting, &$visited, &$cycleCount, $edges, &$violations, $artifacts): void {
-            if (isset($visited[$id])) {
-                return;
-            }
-            if (isset($visiting[$id])) {
-                $cycleCount++;
-                $violations[] = $this->issue('LINEAGE_CYCLE_DETECTED', $artifacts[$id]['event_index'], $artifacts[$id]['event_id'], 'Artifact lineage graph contains a directed cycle.', [$id]);
-                return;
-            }
-            $visiting[$id] = true;
-            foreach ($edges[$id] ?? [] as $parent) {
+        // Kahn's algorithm detects cycles without recursive calls or stack growth.
+        $children = [];
+        $remainingParents = [];
+        foreach (array_keys($artifacts) as $id) {
+            $remainingParents[$id] = 0;
+        }
+        foreach ($edges as $child => $parents) {
+            foreach ($parents as $parent) {
                 if (is_string($parent) && isset($artifacts[$parent])) {
-                    $visit($parent);
+                    $children[$parent][] = $child;
+                    $remainingParents[$child]++;
                 }
             }
-            unset($visiting[$id]);
-            $visited[$id] = true;
-        };
-        foreach (array_keys($artifacts) as $id) {
-            $visit($id);
+        }
+        $queue = [];
+        foreach ($remainingParents as $id => $count) {
+            if ($count === 0) {
+                $queue[] = $id;
+            }
+        }
+        $cursor = 0;
+        $processed = 0;
+        while ($cursor < count($queue)) {
+            $id = $queue[$cursor++];
+            $processed++;
+            foreach ($children[$id] ?? [] as $child) {
+                $remainingParents[$child]--;
+                if ($remainingParents[$child] === 0) {
+                    $queue[] = $child;
+                }
+            }
+        }
+        $cycleCount = count($remainingParents) - $processed;
+        if ($cycleCount > 0) {
+            $cycleIds = [];
+            foreach ($remainingParents as $id => $remaining) {
+                if ($remaining > 0) {
+                    $cycleIds[] = $id;
+                }
+            }
+            $violations[] = $this->issue('LINEAGE_CYCLE_DETECTED', 0, null, 'Artifact lineage graph contains a directed cycle or a node downstream of a cycle.', $cycleIds);
         }
 
         if ($incomplete > 0) {
