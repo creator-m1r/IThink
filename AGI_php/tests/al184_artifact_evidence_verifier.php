@@ -185,6 +185,7 @@ $wrongEventTypeReport = $verifier->verify([[
     'artifact_refs' => [$wrongEventTypeDerived],
 ]]);
 al184Check($wrongEventTypeReport['status'] === 'AL184_FAILED', 'derived artifact cannot be recorded as raw instrument output');
+al184Check($wrongEventTypeReport['lineage']['status'] === 'INVALID', 'derived-versus-raw event mismatch invalidates provenance');
 
 $futureDerived = $derived;
 $futureDerived['derivation']['created_by_event_id'] = 'EV-184-18';
