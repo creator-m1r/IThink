@@ -255,6 +255,25 @@ final class UnitAwareMeasurementModelNormalizer
                 'measurement_uncertainty_recomputed_from_raw_observations' => false,
             ],
         ];
+        $provenance = [
+            'schema_id' => 'ithink.unit-aware-normalization-record',
+            'schema_version' => '1.0.0',
+            'engine_version' => self::VERSION,
+            'unit_registry_version' => SIUnitRegistryAndConversionEngine::REGISTRY_VERSION,
+            'model_id' => $model['model_id'],
+            'input_order' => $details['input_order'],
+            'normalized_inputs' => $details['normalized_inputs'],
+            'normalized_covariance_matrix' => $details['normalized_covariance_matrix'],
+            'normalized_sensitivity_coefficients' => $details['normalized_sensitivity_coefficients'],
+            'output' => $details['output'],
+            'conversion_records' => $details['conversion_records'],
+            'equations' => $details['equations'],
+        ];
+        $details['normalization_record_sha256'] = hash(
+            'sha256',
+            json_encode($provenance, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR)
+        );
+        $details['provenance_record'] = $provenance;
         return $this->report('NORMALIZED', $model, $issues, $warnings, $details);
     }
 
