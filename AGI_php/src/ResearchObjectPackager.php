@@ -504,6 +504,9 @@ final class ResearchObjectPackager
                 $referenceIds = [];
                 foreach ($eventList ?? [] as $event) {
                     $eventData = is_object($event) ? get_object_vars($event) : $event;
+                    if (!is_array($eventData)) {
+                        continue;
+                    }
                     $refs = $eventData['artifact_refs'] ?? [];
                     if (!is_array($refs) || ($refs !== [] && !array_is_list($refs))) {
                         $errors[] = 'PACKAGE_EVENT_ARTIFACT_REFS_INVALID';
