@@ -372,16 +372,6 @@ final class MemoryRepository
                 throw new InvalidArgumentException('DID_LOGICAL_IDENTITY_ALREADY_BOUND');
             }
 
-            foreach ($preparedRelations as $relation) {
-                $relationIdQuery = $this->pdo->prepare(
-                    'SELECT relation_id FROM memory_relations WHERE relation_id=:id'
-                );
-                $relationIdQuery->execute([':id' => $relation['relation_id']]);
-                if ($relationIdQuery->fetchColumn() !== false) {
-                    throw new InvalidArgumentException('DID_RELATION_ID_ALREADY_EXISTS:' . $relation['relation_id']);
-                }
-            }
-
             if ($existing) {
                 if ((int) $existing['namespace_id'] !== $namespaceId
                     || $existing['record_type'] !== $record['record_type']
@@ -437,6 +427,16 @@ final class MemoryRepository
                         'UNCHANGED'
                     );
                 }
+            foreach ($preparedRelations as $relation) {
+                $relationIdQuery = $this->pdo->prepare(
+                    'SELECT relation_id FROM memory_relations WHERE relation_id=:id'
+                );
+                $relationIdQuery->execute([':id' => $relation['relation_id']]);
+                if ($relationIdQuery->fetchColumn() !== false) {
+                    throw new InvalidArgumentException('DID_RELATION_ID_ALREADY_EXISTS:' . $relation['relation_id']);
+                }
+            }
+
                 if ($expectedCurrentVersion === null) {
                     throw new InvalidArgumentException('DID_EXPECTED_CURRENT_VERSION_REQUIRED');
                 }
