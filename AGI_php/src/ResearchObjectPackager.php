@@ -184,17 +184,17 @@ final class ResearchObjectPackager
                     || preg_match('#^data/supplemental/[A-Za-z0-9][A-Za-z0-9._-]*\\.json$#', $relativePath) !== 1
                     || !is_array($payload)
                     || in_array($relativePath, $supplementalSupportFiles, true)) {
-                    throw new \\RuntimeException('SUPPLEMENTAL_PAYLOAD_PATH_OR_SHAPE_INVALID');
+                    throw new \RuntimeException('SUPPLEMENTAL_PAYLOAD_PATH_OR_SHAPE_INVALID');
                 }
                 $supplementalDirectory = $dataDirectory . DIRECTORY_SEPARATOR . 'supplemental';
                 if (!is_dir($supplementalDirectory) && !mkdir($supplementalDirectory, 0700)) {
-                    throw new \\RuntimeException('SUPPLEMENTAL_DIRECTORY_CREATE_FAILED');
+                    throw new \RuntimeException('SUPPLEMENTAL_DIRECTORY_CREATE_FAILED');
                 }
                 $target = $stage . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $relativePath);
                 $this->writeJson($target, $payload);
                 $digest = hash_file('sha256', $target);
                 if (!is_string($digest)) {
-                    throw new \\RuntimeException('SUPPLEMENTAL_PAYLOAD_HASH_FAILED');
+                    throw new \RuntimeException('SUPPLEMENTAL_PAYLOAD_HASH_FAILED');
                 }
                 $supplementalSupportFiles[] = $relativePath;
                 $supplementalMetadata[] = ['path' => $relativePath, 'sha256' => $digest];
