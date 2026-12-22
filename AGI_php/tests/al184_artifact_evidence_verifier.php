@@ -41,9 +41,12 @@ $captureContext = [
     'operator_id' => 'operator:test',
 ];
 $events[0]['payload'] = ['capture_context' => $captureContext];
-$report = $verifier->verify($events);
+$verifiedHeadHash = hash('sha256', 'AL-182 verified event-log head');
+$report = $verifier->verify($events, $verifiedHeadHash);
 al184Check($report['status'] === 'AL184_BYTE_INTEGRITY_VERIFIED', 'existing raw artifact with matching SHA-256 and byte length verifies');
 al184Check($report['verified_artifact_count'] === 1, 'verified artifact count is explicit');
+al184Check($report['source_head_hash'] === $verifiedHeadHash, 'artifact report is pinned to the verified AL-182 head hash');
+al184Check($verifier->verify($events, 'not-a-digest')['violations'][0]['code'] === 'SOURCE_HEAD_HASH_INVALID', 'invalid source head hash is rejected');
 al184Check($report['claims']['measurement_authenticity_verified'] === false, 'byte verification never claims measurement authenticity');
 
 $missing = $rawRef;
@@ -144,6 +147,11 @@ $missingParentReport = $verifier->verify([[
     'artifact_refs' => [$missingParent],
 ]]);
 al184Check($missingParentReport['status'] === 'AL184_INCOMPLETE', 'missing lineage parent is preserved as an explicit provenance gap');
+
+$numericId = $rawRef;
+$numericId['artifact_id'] = '0';
+$numericIdReport = $verifier->verify([['event_id' => 'EV-184-16', 'event_type' => 'RAW_ARTIFACT_REGISTERED', 'payload' => ['capture_context' => $captureContext], 'artifact_refs' => [$numericId]]]);
+al184Check($numericIdReport['verified_artifact_count'] === 1, 'numeric-looking artifact IDs are handled without PHP array-key type errors');
 
 $emptyReport = $verifier->verify([]);
 al184Check($emptyReport['status'] === 'AL184_INCOMPLETE', 'empty event history cannot receive a verified status');
