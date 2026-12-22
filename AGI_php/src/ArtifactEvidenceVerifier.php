@@ -44,6 +44,7 @@ final class ArtifactEvidenceVerifier
         $violations = [];
         $warnings = [];
         $eventIds = [];
+        $artifactReferenceCount = 0;
         $eventCount = count($events);
 
         if ($sourceHeadHash !== null && preg_match('/^[a-f0-9]{64}$/i', $sourceHeadHash) !== 1) {
@@ -83,6 +84,7 @@ final class ArtifactEvidenceVerifier
                 continue;
             }
             foreach ($refs as $refIndex => $refValue) {
+                $artifactReferenceCount++;
                 $ref = $this->toArray($refValue);
                 if ($ref === null) {
                     $violations[] = $this->issue('ARTIFACT_REFERENCE_INVALID', $eventSequence, $eventData['event_id'] ?? null, 'Artifact reference must be an object or associative array.');
@@ -117,7 +119,7 @@ final class ArtifactEvidenceVerifier
         $lineage = $this->verifyLineage($artifacts, $eventIds, $violations, $warnings);
         $hasFailure = false;
         foreach ($artifactReports as $report) {
-            if (in_array($report['status'], ['SHA256_MISMATCH', 'BYTE_LENGTH_MISMATCH', 'FILE_CHANGED_DURING_READ', 'FILE_READ_FAILED', 'LOCATOR_PATH_INVALID', 'LOCATOR_ESCAPES_STORE_ROOT', 'LOCATOR_NOT_REGULAR_FILE'], true)) {
+            if (in_array($report['status'], ['SHA256_MISMATCH', 'BYTE_LENGTH_MISMATCH', 'FILE_CHANGED_DURING_READ', 'LOCATOR_PATH_INVALID', 'LOCATOR_ESCAPES_STORE_ROOT', 'LOCATOR_NOT_REGULAR_FILE'], true)) {
                 $hasFailure = true;
             }
         }
@@ -126,6 +128,38 @@ final class ArtifactEvidenceVerifier
                 $hasFailure = true;
             }
         }
+
+        $verifiedArtifactCount = count(array_filter($artifactReports, static fn(array $r): bool => $r['status'] === 'BYTE_INTEGRITY_VERIFIED'));
+        $byteIntegrityFailureCodes = [
+            'ARTIFACT_SHA256_INVALID', 'ARTIFACT_BYTE_LENGTH_INVALID', 'ARTIFACT_MEDIA_TYPE_INVALID',
+            'ARTIFACT_LOCATOR_INVALID', 'ARTIFACT_ROLE_INVALID', 'ARTIFACT_ID_INVALID',
+            'ARTIFACT_ID_DUPLICATE', 'ARTIFACT_REFERENCE_COLLECTION_INVALID', 'ARTIFACT_REFERENCE_INVALID',
+        ];
+        $byteIntegrityFailed = false;
+        foreach ($violations as $violation) {
+            if (in_array($violation['code'], $byteIntegrityFailureCodes, true)) {
+                $byteIntegrityFailed = true;
+            }
+        }
+        foreach ($artifactReports as $report) {
+            if (in_array($report['status'], ['SHA256_MISMATCH', 'BYTE_LENGTH_MISMATCH', 'FILE_CHANGED_DURING_READ', 'LOCATOR_PATH_INVALID', 'LOCATOR_ESCAPES_STORE_ROOT', 'LOCATOR_NOT_REGULAR_FILE'], true)) {
+                $byteIntegrityFailed = true;
+            }
+        }
+        $byteIntegrityStatus = $artifactReferenceCount === 0
+            ? 'NOT_ASSESSED'
+            : ($byteIntegrityFailed ? 'FAILED'
+                : ($verifiedArtifactCount === $artifactReferenceCount ? 'VERIFIED' : 'INCOMPLETE'));
+        $lineageInvalidCodes = ['LINEAGE_PARENT_LIST_INVALID', 'RAW_ARTIFACT_HAS_PARENTS', 'LINEAGE_PARENT_SELF_REFERENCE', 'LINEAGE_GRAPH_INVALID', 'LINEAGE_ROLE_MISMATCH'];
+        $lineageInvalid = !$lineage['acyclic'];
+        foreach ($violations as $violation) {
+            if (in_array($violation['code'], $lineageInvalidCodes, true)) {
+                $lineageInvalid = true;
+            }
+        }
+        $lineage['status'] = $artifactReferenceCount === 0
+            ? 'NOT_ASSESSED'
+            : ($lineageInvalid ? 'INVALID' : ($lineage['incomplete_count'] > 0 ? 'INCOMPLETE' : 'COMPLETE'));
 
         $missingOrIncomplete = $artifactReports === [];
         if ($artifactReports === []) {
@@ -147,14 +181,16 @@ final class ArtifactEvidenceVerifier
             'status' => $status,
             'source_event_count' => $eventCount,
             'source_head_hash' => $sourceHeadHash === null ? null : strtolower($sourceHeadHash),
+            'artifact_reference_count' => $artifactReferenceCount,
             'artifact_count' => count($artifactReports),
-            'verified_artifact_count' => count(array_filter($artifactReports, static fn(array $r): bool => $r['status'] === 'BYTE_INTEGRITY_VERIFIED')),
+            'verified_artifact_count' => $verifiedArtifactCount,
+            'byte_integrity_status' => $byteIntegrityStatus,
             'artifact_reports' => $artifactReports,
             'lineage' => $lineage,
             'violations' => $violations,
             'warnings' => $warnings,
             'claims' => [
-                'byte_integrity_verified' => $status === 'AL184_BYTE_INTEGRITY_VERIFIED',
+                'byte_integrity_verified' => $byteIntegrityStatus === 'VERIFIED',
                 'recorder_authenticity_verified' => false,
                 'measurement_authenticity_verified' => false,
                 'scientific_validity_verified' => false,
@@ -413,10 +449,12 @@ final class ArtifactEvidenceVerifier
             'status' => 'AL184_FAILED',
             'source_event_count' => 0,
             'source_head_hash' => null,
+            'artifact_reference_count' => 0,
             'artifact_count' => 0,
             'verified_artifact_count' => 0,
+            'byte_integrity_status' => 'NOT_ASSESSED',
             'artifact_reports' => [],
-            'lineage' => ['node_count' => 0, 'edge_count' => 0, 'incomplete_count' => 0, 'cycle_count' => 0, 'acyclic' => true, 'edges' => [], 'lineage_reports' => []],
+            'lineage' => ['status' => 'NOT_ASSESSED', 'node_count' => 0, 'edge_count' => 0, 'incomplete_count' => 0, 'cycle_count' => 0, 'acyclic' => true, 'edges' => [], 'lineage_reports' => []],
             'violations' => [['code' => $code, 'sequence' => null, 'event_id' => null, 'message' => $code, 'related_artifact_ids' => []]],
             'warnings' => [],
             'claims' => [
