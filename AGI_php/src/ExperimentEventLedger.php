@@ -86,7 +86,7 @@ final class ExperimentEventLedger
                 ':id' => $experimentId,
                 ':format' => self::FORMAT_VERSION,
                 ':genesis' => self::GENESIS_HASH,
-                ':hypothesis' => $this->canonicalJson($hypothesisRef),
+                ':hypothesis' => self::canonicalJson($hypothesisRef),
                 ':protocol' => $this->canonicalJson($protocolRef),
                 ':created' => $createdAt,
                 ':updated' => $createdAt,
@@ -371,7 +371,136 @@ final class ExperimentEventLedger
         ]);
     }
 
-    private function canonicalJson(array|object $value): string
+    /**
+     * Verify a detached export of the exact AL-182 event chain without opening SQLite.
+     * This is the portable verification path used by AL-185 consumers.
+     *
+     * @param array $events Ordered event objects or associative arrays.
+     * @return array status, experiment_id, event_count, head_hash, errors.
+     */
+    public static function verifyExportedHistory(
+        array $events,
+        string $expectedHeadHash,
+        ?string $expectedExperimentId = null
+    ): array {
+        $errors = [];
+        if (!array_is_list($events) || $events === []) {
+            return ['status' => 'AL182_EXPORTED_HISTORY_INVALID', 'event_count' => 0, 'head_hash' => null, 'errors' => ['EVENT_LIST_EMPTY_OR_INVALID']];
+        }
+        if (preg_match('/^[a-f0-9]{64}$/i', $expectedHeadHash) !== 1) {
+            return ['status' => 'AL182_EXPORTED_HISTORY_INVALID', 'event_count' => 0, 'head_hash' => null, 'errors' => ['EXPECTED_HEAD_HASH_INVALID']];
+        }
+        $previous = self::GENESIS_HASH;
+        $experimentId = $expectedExperimentId;
+        foreach ($events as $index => $eventValue) {
+            $sequence = $index + 1;
+            if (is_object($eventValue)) {
+                $event = clone $eventValue;
+                $data = get_object_vars($event);
+            } elseif (is_array($eventValue) && !array_is_list($eventValue)) {
+                $data = $eventValue;
+                $event = $eventValue;
+            } else {
+                $errors[] = 'EVENT_SHAPE_INVALID:' . $sequence;
+                continue;
+            }
+            $id = $data['event_id'] ?? null;
+            $currentExperimentId = $data['experiment_id'] ?? null;
+            if (($data['format_version'] ?? null) !== self::FORMAT_VERSION
+                || ($data['sequence'] ?? null) !== $sequence
+                || !is_string($id) || trim($id) === '' || $id !== trim($id) || strlen($id) > 200
+                || !is_string($currentExperimentId) || trim($currentExperimentId) === ''
+                || $currentExperimentId !== trim($currentExperimentId) || strlen($currentExperimentId) > 200) {
+                $errors[] = 'EVENT_IDENTITY_OR_SEQUENCE_INVALID:' . $sequence;
+                continue;
+            }
+            if ($experimentId === null) {
+                $experimentId = $currentExperimentId;
+            }
+            if ($currentExperimentId !== $experimentId) {
+                $errors[] = 'EVENT_EXPERIMENT_SCOPE_MISMATCH:' . $sequence;
+            }
+            if (!is_string($data['event_type'] ?? null) || !in_array($data['event_type'], self::EVENT_TYPES, true)) {
+                $errors[] = 'EVENT_TYPE_INVALID:' . $sequence;
+            }
+            foreach (['occurred_at', 'recorded_at'] as $timestampField) {
+                $timestamp = $data[$timestampField] ?? null;
+                if (!is_string($timestamp)
+                    || preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $timestamp) !== 1) {
+                    $errors[] = strtoupper($timestampField) . '_INVALID:' . $sequence;
+                } else {
+                    try {
+                        new \DateTimeImmutable($timestamp);
+                    } catch (Throwable) {
+                        $errors[] = strtoupper($timestampField) . '_INVALID:' . $sequence;
+                    }
+                }
+            }
+            if (!is_string($data['actor_id'] ?? null) || trim($data['actor_id']) === ''
+                || !is_string($data['reason'] ?? null) || trim($data['reason']) === '') {
+                $errors[] = 'EVENT_ACTOR_OR_REASON_INVALID:' . $sequence;
+            }
+            if (!is_object($data['payload'] ?? null)
+                && !(is_array($data['payload'] ?? null) && !array_is_list($data['payload']))) {
+                $errors[] = 'EVENT_PAYLOAD_INVALID:' . $sequence;
+            }
+            $refs = $data['artifact_refs'] ?? null;
+            if (!is_array($refs) || !array_is_list($refs)) {
+                $errors[] = 'EVENT_ARTIFACT_REFS_INVALID:' . $sequence;
+            } else {
+                foreach ($refs as $refIndex => $refValue) {
+                    $ref = is_object($refValue) ? get_object_vars($refValue) : $refValue;
+                    if (!is_array($ref) || !isset($ref['artifact_id'], $ref['sha256'], $ref['media_type'], $ref['byte_length'], $ref['locator'], $ref['role'])
+                        || !is_string($ref['artifact_id']) || trim($ref['artifact_id']) === ''
+                        || !is_string($ref['sha256']) || preg_match('/^[a-f0-9]{64}$/i', $ref['sha256']) !== 1
+                        || !is_string($ref['media_type']) || trim($ref['media_type']) === ''
+                        || !is_int($ref['byte_length']) || $ref['byte_length'] < 0
+                        || !is_string($ref['locator']) || trim($ref['locator']) === ''
+                        || !is_string($ref['role']) || trim($ref['role']) === '') {
+                        $errors[] = 'EVENT_ARTIFACT_REF_INVALID:' . $sequence . ':' . $refIndex;
+                    }
+                }
+            }
+            if (($data['previous_event_hash'] ?? null) !== $previous) {
+                $errors[] = 'EVENT_PREVIOUS_HASH_MISMATCH:' . $sequence;
+            }
+            $eventHash = $data['event_hash'] ?? null;
+            if (!is_string($eventHash) || preg_match('/^[a-f0-9]{64}$/i', $eventHash) !== 1) {
+                $errors[] = 'EVENT_HASH_INVALID:' . $sequence;
+                continue;
+            }
+            if (is_object($event)) {
+                unset($event->event_hash);
+            } else {
+                unset($event['event_hash']);
+            }
+            try {
+                $calculated = hash('sha256', self::canonicalJson($event));
+            } catch (Throwable) {
+                $errors[] = 'EVENT_CANONICAL_JSON_INVALID:' . $sequence;
+                continue;
+            }
+            if (!hash_equals(strtolower($eventHash), $calculated)) {
+                $errors[] = 'EVENT_HASH_MISMATCH:' . $sequence;
+            }
+            $previous = strtolower($eventHash);
+        }
+        if ($experimentId === null || trim($experimentId) === '') {
+            $errors[] = 'EXPERIMENT_ID_MISSING';
+        }
+        if (!hash_equals(strtolower($expectedHeadHash), $previous)) {
+            $errors[] = 'EVENT_HEAD_HASH_MISMATCH';
+        }
+        return [
+            'status' => $errors === [] ? 'AL182_EXPORTED_HISTORY_VERIFIED' : 'AL182_EXPORTED_HISTORY_INVALID',
+            'experiment_id' => $experimentId,
+            'event_count' => count($events),
+            'head_hash' => $previous,
+            'errors' => $errors,
+        ];
+    }
+
+    public static function canonicalJson(array|object $value): string
     {
         $normalize = function (mixed $item) use (&$normalize): mixed {
             if (is_object($item)) {
