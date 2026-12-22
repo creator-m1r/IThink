@@ -156,37 +156,37 @@ al261Check((al261Engine(new AL261FixtureProvider()))->assess($bad)['verdict'] ==
 
 $bad = $input;
 $bad['al260_report']['schema_id'] = 'forged';
-al261Check((new IndependentScientificClaimAssessment(new AL261FixtureProvider()))->assess($bad)['verdict'] === 'INVALID_EVIDENCE', 'unknown AL-260 schema rejected');
+al261Check((al261Engine(new AL261FixtureProvider()))->assess($bad)['verdict'] === 'INVALID_EVIDENCE', 'unknown AL-260 schema rejected');
 
 $bad = $input;
 $bad['al260_report']['report_sha256'] = str_repeat('0', 64);
-al261Check((new IndependentScientificClaimAssessment(new AL261FixtureProvider()))->assess($bad)['error'] === 'AL261_AL260_REPORT_DIGEST_MISMATCH', 'tampered AL-260 report rejected');
+al261Check((al261Engine(new AL261FixtureProvider()))->assess($bad)['error'] === 'AL261_AL260_REPORT_DIGEST_MISMATCH', 'tampered AL-260 report rejected');
 
 $bad = $input;
 $bad['al260_report']['claims']['hypothesis_truth_established'] = true;
 $bad['al260_report']['report_sha256'] = hash('sha256', ReplayPlanValidator::canonicalJson(array_diff_key($bad['al260_report'], ['report_sha256' => true])));
-al261Check((new IndependentScientificClaimAssessment(new AL261FixtureProvider()))->assess($bad)['error'] === 'AL261_AL260_EPISTEMIC_BOUNDARY_INVALID', 'AL-260 epistemic boundary enforced');
+al261Check((al261Engine(new AL261FixtureProvider()))->assess($bad)['error'] === 'AL261_AL260_EPISTEMIC_BOUNDARY_INVALID', 'AL-260 epistemic boundary enforced');
 
 $bad = $input;
 $bad['evidence_bundle']['evidence_items'] = [];
-al261Check((new IndependentScientificClaimAssessment(new AL261FixtureProvider()))->assess($bad)['error'] === 'AL261_EVIDENCE_ITEMS_REQUIRED', 'empty evidence bundle rejected');
+al261Check((al261Engine(new AL261FixtureProvider()))->assess($bad)['error'] === 'AL261_EVIDENCE_ITEMS_REQUIRED', 'empty evidence bundle rejected');
 
 $bad = $input;
 $bad['evidence_bundle']['evidence_items'][] = $bad['evidence_bundle']['evidence_items'][0];
-al261Check((new IndependentScientificClaimAssessment(new AL261FixtureProvider()))->assess($bad)['error'] === 'AL261_DUPLICATE_EVIDENCE_VERSION', 'duplicate evidence version rejected');
+al261Check((al261Engine(new AL261FixtureProvider()))->assess($bad)['error'] === 'AL261_DUPLICATE_EVIDENCE_VERSION', 'duplicate evidence version rejected');
 
 $bad = $input;
 unset($bad['evidence_bundle']['evidence_items'][0]['source_independence_group']);
-al261Check((new IndependentScientificClaimAssessment(new AL261FixtureProvider()))->assess($bad)['error'] === 'AL261_SOURCE_INDEPENDENCE_GROUP_REQUIRED', 'source independence group required');
+al261Check((al261Engine(new AL261FixtureProvider()))->assess($bad)['error'] === 'AL261_SOURCE_INDEPENDENCE_GROUP_REQUIRED', 'source independence group required');
 
 $bad = $input;
 $bad['evidence_bundle']['evidence_items'][0]['evidence_status'] = 'MAYBE';
-al261Check((new IndependentScientificClaimAssessment(new AL261FixtureProvider()))->assess($bad)['error'] === 'AL261_EVIDENCE_STATUS_INVALID', 'unknown evidence status rejected');
+al261Check((al261Engine(new AL261FixtureProvider()))->assess($bad)['error'] === 'AL261_EVIDENCE_STATUS_INVALID', 'unknown evidence status rejected');
 
 $bad = $input;
 $bad['assessment_context']['review_mode'] = 'CONFIRMATORY';
 $bad['assessment_context']['assessment_plan'] = ['frozen_before_result_review' => false, 'plan_sha256' => str_repeat('a', 64)];
-al261Check((new IndependentScientificClaimAssessment(new AL261FixtureProvider()))->assess($bad)['error'] === 'AL261_CONFIRMATORY_PLAN_NOT_FROZEN', 'confirmatory assessment requires frozen plan');
+al261Check((al261Engine(new AL261FixtureProvider()))->assess($bad)['error'] === 'AL261_CONFIRMATORY_PLAN_NOT_FROZEN', 'confirmatory assessment requires frozen plan');
 
 $bad = $input;
 unset($bad['al260_attestation']);
@@ -203,28 +203,28 @@ al261Check($r['verdict'] === 'INCONCLUSIVE', 'provider cannot cite unknown evide
 
 $unverified = $input;
 $unverified['evidence_bundle']['evidence_items'][0]['evidence_status'] = 'UNVERIFIED';
-$r = (new IndependentScientificClaimAssessment(new AL261FixtureProvider()))->assess($unverified);
+$r = (al261Engine(new AL261FixtureProvider()))->assess($unverified);
 al261Check($r['verdict'] === 'INCONCLUSIVE', 'unverified evidence cannot support PASS');
 
 $p = new AL261FixtureProvider();
 $p->throw = true;
-$r = (new IndependentScientificClaimAssessment($p))->assess($input);
+$r = (al261Engine($p))->assess($input);
 al261Check($r['verdict'] === 'INCONCLUSIVE', 'provider exception fails closed');
 
 $p = new AL261FixtureProvider();
 $p->statuses['measurement_validity_and_uncertainty'] = 'CONCERN';
-$r = (new IndependentScientificClaimAssessment($p))->assess($input);
+$r = (al261Engine($p))->assess($input);
 al261Check($r['verdict'] === 'SUPPORTED_WITH_LIMITATIONS', 'concern produces bounded support');
 
 $p = new AL261FixtureProvider();
 $p->statuses['sampling_and_selection'] = 'FAIL';
-$r = (new IndependentScientificClaimAssessment($p))->assess($input);
+$r = (al261Engine($p))->assess($input);
 al261Check($r['verdict'] === 'INSUFFICIENT_SUPPORT', 'failed critical dimension blocks support');
 
 $causal = $input;
 $causal['claim']['claim_type'] = 'CAUSAL';
 $p = new AL261FixtureProvider();
-$r = (new IndependentScientificClaimAssessment($p))->assess($causal);
+$r = (al261Engine($p))->assess($causal);
 al261Check($r['verdict'] === 'INCONCLUSIVE', 'causal claim cannot mark causal identification not applicable');
 
 $r = $engine->assess($input);
