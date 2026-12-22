@@ -42,7 +42,7 @@ final class AL123ModelAdequacyAssessor
             throw new InvalidArgumentException('AL270_INPUT_COLLECTIONS_MUST_BE_LISTS');
         }
 
-        $predictionIndex = $this->indexPredictions($modelPredictions);
+        $predictionIndex = $this->indexPredictions($modelPredictions, $validatedContract);
         $seenObservations = [];
         $observationResults = [];
         $candidateIds = [];
@@ -52,6 +52,12 @@ final class AL123ModelAdequacyAssessor
                 throw new InvalidArgumentException('AL270_PARENT_CANDIDATE_ID_INVALID_OR_DUPLICATE');
             }
             $candidateIds[$id] = true;
+        }
+
+        foreach ($predictionIndex as $prediction) {
+            if (!isset($candidateIds[$prediction['candidate_id']])) {
+                throw new InvalidArgumentException('AL270_PREDICTION_CANDIDATE_OUTSIDE_PARENT');
+            }
         }
 
         foreach ($observations as $observation) {
@@ -208,17 +214,21 @@ final class AL123ModelAdequacyAssessor
         ];
     }
 
-    private function indexPredictions(array $predictions): array
+    private function indexPredictions(array $predictions, array $contract): array
     {
         $index = [];
         foreach ($predictions as $prediction) {
             if (!is_array($prediction)) {
                 throw new InvalidArgumentException('AL270_PREDICTION_RECORD_INVALID');
             }
-            foreach (['prediction_id', 'candidate_id', 'hypothesis_id', 'hypothesis_version', 'model_version', 'variable_id', 'outcome_id', 'unit', 'time_window'] as $field) {
+            foreach (['prediction_id', 'candidate_id', 'hypothesis_id', 'hypothesis_version', 'model_version', 'model_set_id', 'model_set_version', 'prediction_ref', 'variable_id', 'outcome_id', 'unit', 'time_window'] as $field) {
                 if (!is_string($prediction[$field] ?? null) || trim($prediction[$field]) === '') {
                     throw new InvalidArgumentException('AL270_PREDICTION_FIELD_REQUIRED_' . strtoupper($field));
                 }
+            }
+            if ($prediction['model_set_id'] !== $contract['model_set_id']
+                || $prediction['model_set_version'] !== $contract['model_set_version']) {
+                throw new InvalidArgumentException('AL270_PREDICTION_MODEL_SET_VERSION_MISMATCH');
             }
             if (isset($index[$prediction['prediction_id']])) {
                 throw new InvalidArgumentException('AL270_DUPLICATE_PREDICTION_ID');
@@ -238,6 +248,8 @@ final class AL123ModelAdequacyAssessor
                 'hypothesis_id' => $prediction['hypothesis_id'],
                 'hypothesis_version' => $prediction['hypothesis_version'],
                 'model_version' => $prediction['model_version'],
+                'model_set_id' => $prediction['model_set_id'],
+                'model_set_version' => $prediction['model_set_version'],
                 'variable_id' => $prediction['variable_id'],
                 'outcome_id' => $prediction['outcome_id'],
                 'unit' => $prediction['unit'],
@@ -245,7 +257,7 @@ final class AL123ModelAdequacyAssessor
                 'conditions' => $conditions,
                 'predicted_interval' => $interval,
                 'applicability_status' => $scope,
-                'prediction_ref' => $prediction['prediction_ref'] ?? null,
+                'prediction_ref' => $prediction['prediction_ref'],
             ];
         }
         ksort($index, SORT_STRING);
@@ -263,6 +275,7 @@ final class AL123ModelAdequacyAssessor
         if (!is_array($conditions) || $conditions === []) {
             throw new InvalidArgumentException('AL270_OBSERVATION_CONDITIONS_REQUIRED');
         }
+        $observed = $this->validateInterval($observation['observed_interval'] ?? null, 'OBSERVED');
         foreach (self::OBSERVATION_GATES as $field => $allowed) {
             if (!in_array($observation[$field] ?? null, $allowed, true)) {
                 throw new InvalidArgumentException('AL270_OBSERVATION_GATE_INVALID_' . strtoupper($field));
@@ -285,6 +298,7 @@ final class AL123ModelAdequacyAssessor
             'measurement_status' => $observation['measurement_status'],
             'selection_status' => $observation['selection_status'],
             'scenario_status' => $observation['scenario_status'],
+            'observed_interval' => $observed,
             'comparability_status' => $observation['comparability_status'],
             'matched_prediction_ids' => [],
             'compatible_prediction_ids' => [],
@@ -317,7 +331,6 @@ final class AL123ModelAdequacyAssessor
             return $base + ['status' => 'INDETERMINATE_SCENARIO', 'reason' => 'SCENARIO_MATCH_UNKNOWN'];
         }
 
-        $observed = $this->validateInterval($observation['observed_interval'] ?? null, 'OBSERVED');
         $matched = [];
         foreach ($predictionIndex as $prediction) {
             if ($prediction['candidate_id'] !== $observation['candidate_id']
@@ -331,6 +344,15 @@ final class AL123ModelAdequacyAssessor
             $matched[] = $prediction;
         }
         $base['matched_prediction_ids'] = array_column($matched, 'prediction_id');
+        $base['matched_prediction_records'] = array_map(static fn (array $prediction): array => [
+            'prediction_id' => $prediction['prediction_id'],
+            'hypothesis_id' => $prediction['hypothesis_id'],
+            'hypothesis_version' => $prediction['hypothesis_version'],
+            'model_version' => $prediction['model_version'],
+            'prediction_ref' => $prediction['prediction_ref'],
+            'predicted_interval' => $prediction['predicted_interval'],
+            'applicability_status' => $prediction['applicability_status'],
+        ], $matched);
         if ($matched === []) {
             return $base + ['status' => 'NOT_ASSESSED_NO_MATCHING_PREDICTIONS', 'reason' => 'NO_EXACT_CONTEXT_PREDICTION'];
         }
