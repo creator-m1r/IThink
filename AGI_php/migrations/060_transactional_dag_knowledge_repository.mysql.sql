@@ -10,6 +10,22 @@ UPDATE ithink_knowledge_history_nodes SET node_metadata_json='{}' WHERE node_met
 ALTER TABLE ithink_knowledge_history_nodes
     MODIFY COLUMN node_metadata_json LONGTEXT NOT NULL;
 
+ALTER TABLE ithink_knowledge_history_changes
+    ADD COLUMN change_metadata_json LONGTEXT NULL AFTER resolution_kind;
+UPDATE ithink_knowledge_history_changes SET change_metadata_json='{}' WHERE change_metadata_json IS NULL;
+ALTER TABLE ithink_knowledge_history_changes
+    MODIFY COLUMN change_metadata_json LONGTEXT NOT NULL;
+
+CREATE TABLE ithink_knowledge_dag_models (
+    model_id VARCHAR(128) NOT NULL,
+    root_node_id VARCHAR(255) NOT NULL,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (model_id),
+    CONSTRAINT fk_dag_model_root FOREIGN KEY (model_id,root_node_id)
+      REFERENCES ithink_knowledge_history_nodes(model_id,node_id)
+      ON DELETE RESTRICT ON UPDATE RESTRICT
+) ENGINE=InnoDB;
+
 CREATE TABLE ithink_knowledge_dag_operations (
     operation_id VARCHAR(128) NOT NULL,
     model_id VARCHAR(128) NOT NULL,
