@@ -286,6 +286,51 @@ $bundle = [
     ],
 ];
 
+$preparationBundle = [
+    'original_record' => $originalRecord,
+    'original_manifest' => $originalManifest,
+    'workflow' => $workflow,
+    'replay_plan' => $plan,
+    'al182_events' => array_slice($events, 0, 4),
+    'al182_head_hash' => $event4['event_hash'],
+    'artifact_bytes' => ['ART-INPUT-001' => $inputBytes],
+];
+$preparation = new \IThink\AgiPhp\IndependentReplayPreparation();
+$prepared = $preparation->prepare($preparationBundle);
+al186EvidenceCheck(
+    $prepared['status'] === 'AL255_REPLAY_REQUEST_READY',
+    'AL-255 prepares a sealed portable request from original evidence before replay starts'
+);
+al186EvidenceCheck(
+    $prepared['claims']['workflow_executed'] === false
+        && $prepared['claims']['execution_authorized'] === false
+        && $prepared['claims']['replay_attempted'] === false,
+    'AL-255 readiness never claims execution or authorizes a process'
+);
+al186EvidenceCheck(
+    $preparation->verifyRequest($prepared['request'], $preparationBundle)['status'] === 'AL255_REPLAY_REQUEST_VERIFIED',
+    'AL-255 request is independently rebound to exact source records and input bytes'
+);
+$tamperedPreparation = $preparationBundle;
+$tamperedPreparation['artifact_bytes']['ART-INPUT-001'] = 'tampered preparation input';
+al186EvidenceCheck(
+    $preparation->prepare($tamperedPreparation)['status'] === 'AL255_REQUIRED_INPUT_INTEGRITY_MISMATCH',
+    'AL-255 refuses a source input whose bytes differ from the sealed plan'
+);
+$alreadyStartedPreparation = $preparationBundle;
+$alreadyStartedPreparation['al182_events'] = $events;
+$alreadyStartedPreparation['al182_head_hash'] = $event6['event_hash'];
+al186EvidenceCheck(
+    $preparation->prepare($alreadyStartedPreparation)['status'] === 'AL255_REPLAY_ALREADY_STARTED',
+    'AL-255 refuses to prepare a plan after replay has already started'
+);
+$tamperedRequest = $prepared['request'];
+$tamperedRequest['workflow']['steps'][0]['argv'][0] = '/tmp/other-executable';
+al186EvidenceCheck(
+    $preparation->verifyRequest($tamperedRequest, $preparationBundle)['status'] === 'AL255_REQUEST_DIGEST_MISMATCH',
+    'AL-255 detects post-seal mutation of the portable replay request'
+);
+
 $verifier = new ReproducibilityEvidenceVerifier();
 $report = $verifier->verify($bundle);
 al186EvidenceCheck($report['status'] === 'REPRODUCIBILITY_EVIDENCE_COMPLETE', 'structurally linked evidence and acceptance criteria are completely evaluated');
