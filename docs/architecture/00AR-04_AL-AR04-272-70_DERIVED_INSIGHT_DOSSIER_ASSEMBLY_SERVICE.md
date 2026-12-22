@@ -305,7 +305,7 @@ Added:
 - \`AGI_php/src/Analysis/DerivedInsightDossierAssemblyService.php\`;
 - \`AGI_php/tests/al272_70_derived_insight_dossier_assembly.php\`.
 
-The focused test source contains 48 authored assertions. It exercises valid assembly, exact relation projection, provenance preservation, deterministic idempotent replay, validation rejection, external-owner refusal, ambiguous node mapping, revision conflict prevention, missing exact input rejection and next-revision persistence.
+The focused test source contains 53 authored assertions. It exercises valid assembly, exact relation projection, provenance preservation, deterministic idempotent replay, validation rejection, external-owner refusal, ambiguous node mapping, revision conflict prevention, missing exact input rejection and next-revision persistence.
 
 The source is committed to the existing PR branch. PHP lint and the focused test were NOT RUN. GitHub Actions/CI were NOT INVOKED. No migration was created. Source presence is not a test result.
 
