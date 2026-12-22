@@ -337,6 +337,21 @@ al186ReplayCheck(
     in_array('NUMERIC_THRESHOLD_REQUIRED', array_column($validator->validate(ReplayPlanValidator::seal($badThresholdType))['issues'], 'code'), true),
     'numeric operators reject structured nonnumeric thresholds'
 );
+$validSetCriterion = $plan;
+$validSetCriterion['acceptance_criteria'][0]['operator'] = 'IN_SET';
+$validSetCriterion['acceptance_criteria'][0]['threshold'] = ['PASS', 'PASS_WITH_WARNING'];
+al186ReplayCheck(
+    $validator->validate(ReplayPlanValidator::seal($validSetCriterion))['status'] === 'AL186_REPLAY_PLAN_VALID',
+    'IN_SET acceptance criterion accepts a nonempty explicit allowed-value list'
+);
+
+$emptySetCriterion = $validSetCriterion;
+$emptySetCriterion['acceptance_criteria'][0]['threshold'] = [];
+al186ReplayCheck(
+    in_array('IN_SET_REQUIRES_NON_EMPTY_LIST', array_column($validator->validate(ReplayPlanValidator::seal($emptySetCriterion))['issues'], 'code'), true),
+    'IN_SET acceptance criterion cannot use an empty allowed-value list'
+);
 
 
-echo "AL-186 replay plan harness: 38 assertions authored.\n";
+
+echo "AL-186 replay plan harness: 40 assertions authored.\n";
