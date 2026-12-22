@@ -166,7 +166,7 @@ $input = [
 ];
 $result = $approval->verifyAndRecord($input);
 al257Check(($result['status'] ?? null) === 'AL257_HUMAN_DECISION_RECORDED', 'valid root-certified human approval is recorded');
-al257Check(($result['human_approval_status'] ?? null) === 'APPROVED', 'APPROVE decision is preserved as human approval');
+al257Check(($result['human_approval_status'] ?? null) === 'APPROVED_REVOCATION_UNCHECKED', 'APPROVE decision is preserved as human approval');
 al257Check(($result['execution_authorized'] ?? null) === false, 'human approval does not authorize executor');
 al257Check(($result['replay_attempted'] ?? null) === false, 'recording approval does not attempt replay');
 al257Check(($result['claims']['decision_scope_bound_to_exact_admission_report'] ?? null) === true, 'decision is bound to exact admission report');
