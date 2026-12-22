@@ -143,6 +143,7 @@
 | 178 | [Консолидация памяти, обнаружение повторяющихся структур и образование проверяемых понятий](178_MEMORY_CONSOLIDATION_RECURRING_STRUCTURE_DISCOVERY_AND_VERIFIABLE_CONCEPT_FORMATION.md) | Memory consolidation / replay / recurrence / exemplars / prototypes / rules / exceptions |
 | 179 | [Иерархическое построение понятий, категорий и структур знаний](179_HIERARCHICAL_CONCEPT_CATEGORY_AND_KNOWLEDGE_STRUCTURE_BUILDING.md) | Concept formation / hierarchical categories / typed relations / compositional knowledge / structural analogy |
 | 180 | [Структурное сопоставление аналогий и контролируемый перенос отношений](180_STRUCTURAL_ANALOGY_MAPPING_AND_CONTROLLED_RELATION_TRANSFER.md) | Structure mapping / relational correspondence / disanalogy / transfer candidates / scientific analogy |
+| 181 | [Аудит проверяемости гипотезы и готовности экспериментального протокола](181_EXPERIMENT_PROTOCOL_FALSIFIABILITY_AND_READINESS_AUDIT.md) | Falsifiability / protocol audit / preregistration integrity / measurable predictions / human review gate |
 
 ## Базовый контур
 
