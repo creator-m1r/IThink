@@ -96,6 +96,7 @@ final class AL231MatrixMemoryBridge
             throw new RuntimeException('AL264_STORED_REPORT_INVALID');
         }
         $this->validateReportEnvelope($report);
+        $this->validateMatrixStructure($report);
         if (($report['matrix_version'] ?? null) !== $matrixVersion) {
             throw new RuntimeException('AL264_STORED_REPORT_VERSION_MISMATCH');
         }
@@ -297,6 +298,8 @@ final class AL231MatrixMemoryBridge
             || ($report['matrix_version'] ?? null) !== $matrixVersion) {
             throw new RuntimeException('AL264_STORED_REPORT_IDENTITY_MISMATCH');
         }
+        $this->validateReportEnvelope($report);
+        $this->validateMatrixStructure($report);
         $cells = $snapshot['cells'] ?? null;
         if (!is_array($cells) || !array_is_list($cells)) {
             throw new RuntimeException('AL264_MATRIX_CELL_READBACK_INVALID');
