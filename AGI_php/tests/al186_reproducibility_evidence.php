@@ -198,8 +198,9 @@ $plan = [
     ]],
     'environment_requirements' => [[
         'dimension' => 'host_identity',
-        'required_assessment' => 'INDEPENDENT',
-        'rationale' => 'Replay host is expected to be independently administered.',
+        'required_assessment' => 'UNKNOWN',
+        'allow_unknown' => true,
+        'rationale' => 'This same-host harness deliberately accepts unknown physical identity and does not claim independent hardware.',
     ]],
     'acceptance_criteria' => [[
         'criterion_id' => 'AC-OUTPUT-001',
