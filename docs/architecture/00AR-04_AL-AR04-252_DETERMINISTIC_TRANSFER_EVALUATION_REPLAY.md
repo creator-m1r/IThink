@@ -307,7 +307,9 @@ Claims намеренно ограничены:
 - Focused test and complete suite pass on an authorized local runtime before status changes.
 - CI/GitHub Actions remain disabled absent explicit owner authorization.
 
-Independent source and reproducibility audit is documented in [AL-AR04-253](00AR-04_AL-AR04-253_INDEPENDENT_REPLAY_REPRODUCIBILITY_AUDIT.md) and [EXP-129](../experiments/129_AL253_REPLAY_REPRODUCIBILITY_VALIDATION_PLAN.md).\n\n## 10. Реальный статус
+Independent source and reproducibility audit is documented in [AL-AR04-253](00AR-04_AL-AR04-253_INDEPENDENT_REPLAY_REPRODUCIBILITY_AUDIT.md) and [EXP-129](../experiments/129_AL253_REPLAY_REPRODUCIBILITY_VALIDATION_PLAN.md). AL-254 now binds this report to the existing AL-185 BagIt/RO-Crate package and AL-186 reproduction evidence; see [AL-AR04-254](00AR-04_AL-AR04-254_PORTABLE_EXPERIMENT_REPLAY_PACKAGE.md) and [EXP-130](../experiments/130_AL254_PORTABLE_REPLAY_PACKAGE_VALIDATION_PLAN.md).
+
+## 10. Реальный статус
 
 - PHP implementation committed: YES.
 - Focused tests added: YES.
