@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace IThink\AgiPhp;
 
 /**
- * AL-AR04-122 — generic coordination primitives for one distributed cognitive system.
+ * AL-AR04-244 — generic coordination primitives for one distributed cognitive system.
  *
  * Biological facts and domain vocabularies are deliberately not hard-coded here.
  * Module descriptors, signal types, ports and routing policies are supplied by
@@ -13,7 +13,7 @@ namespace IThink\AgiPhp;
  */
 final class ComparativeNeurofunctionalCoordinator
 {
-    public const VERSION = 'AL-AR04-122-PHP-0.1.0';
+    public const VERSION = 'AL-AR04-244-PHP-0.1.0';
 
     /**
      * Validate a data-driven processor registry and its directed connections.
@@ -44,7 +44,7 @@ final class ComparativeNeurofunctionalCoordinator
             }
 
             $ports = $module['input_ports'] ?? null;
-            if (!is_array($ports) || array_is_list($ports) === false && $ports === []) {
+            if (!is_array($ports) || !array_is_list($ports) || $ports === []) {
                 $errors[] = ['code' => 'INPUT_PORTS_INVALID', 'module_id' => $id];
                 continue;
             }
@@ -95,6 +95,21 @@ final class ComparativeNeurofunctionalCoordinator
                     'module_id' => $to,
                     'input_port' => $inputPort,
                 ];
+            }
+
+            if ($from !== 'EXTERNAL') {
+                $outputPort = $connection['output_port'] ?? null;
+                $sourcePorts = $moduleMap[$from]['output_ports'] ?? null;
+                if (!is_string($outputPort) || trim($outputPort) === ''
+                    || !is_array($sourcePorts) || !array_is_list($sourcePorts)
+                    || !in_array($outputPort, $sourcePorts, true)) {
+                    $errors[] = [
+                        'code' => 'SOURCE_PORT_NOT_DECLARED',
+                        'connection_id' => $connectionId,
+                        'module_id' => $from,
+                        'output_port' => $outputPort,
+                    ];
+                }
             }
         }
 
