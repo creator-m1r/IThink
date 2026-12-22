@@ -218,7 +218,9 @@ final class ReproducibilityReportBuilder
         if (($claims['reproduction_established'] ?? false) !== true
             || ($source['issues'] ?? null) !== []
             || ($comparisons['status'] ?? null) !== 'ALL_MATCHED'
-            || ($acceptance['criterion_count'] ?? null) !== 0
+            || ($acceptance['status'] ?? null) !== 'ALL_PASSED'
+            || !is_int($acceptance['criterion_count'] ?? null)
+            || $acceptance['criterion_count'] < 1
             || ($artifacts['status'] ?? null) !== 'VERIFIED') {
             return false;
         }
