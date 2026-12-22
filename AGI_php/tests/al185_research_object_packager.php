@@ -118,6 +118,11 @@ $tampered = ResearchObjectPackager::verifyPackage($created['package_path']);
 al185Check($tampered['status'] === 'AL185_PACKAGE_INVALID', 'payload tampering is detected from the manifest');
 al185Check(in_array('PAYLOAD_DIGEST_MISMATCH:data/artifacts/artifact-000001.bin', $tampered['errors'], true), 'tamper report identifies the exact payload path');
 
+file_put_contents($sourcePath, "changed between AL-184 and AL-185");
+$sourceChanged = $packager->build($events, $ledgerIntegrity, $lifecycle, $artifactEvidence, $packages, 'EXP-185-SOURCE-CHANGED');
+al185Check($sourceChanged['status'] === 'AL185_FAILED', 'source bytes changed after AL-184 cannot be packaged');
+file_put_contents($sourcePath, $bytes);
+
 $incompleteEvidence = $artifactEvidence;
 $incompleteEvidence['status'] = 'AL184_INCOMPLETE';
 $incompleteEvidence['byte_integrity_status'] = 'INCOMPLETE';
@@ -132,6 +137,16 @@ al185Check($incomplete['omitted_artifact_count'] === 1, 'unverified artifact is 
 al185Check($incomplete['verification']['status'] === 'AL185_PACKAGE_VALID', 'incomplete research evidence can still have a valid BagIt container');
 $incompleteReport = json_decode((string) file_get_contents($incomplete['package_path'] . '/data/package-report.json'), true);
 al185Check($incompleteReport['claims']['scientific_validity_verified'] === false, 'incomplete package explicitly does not claim scientific validity');
+
+$tamperedEvents = $events;
+$tamperedEvents[0]['reason'] = 'Changed after AL-182 verification.';
+$tamperedHistory = $packager->build($tamperedEvents, $ledgerIntegrity, $lifecycle, $artifactEvidence, $packages, 'EXP-185-TAMPERED-HISTORY');
+al185Check($tamperedHistory['error'] === 'AL182_EXPORTED_HISTORY_INVALID', 'package builder independently rejects modified exported event history');
+
+$changedEvidenceHead = $artifactEvidence;
+$changedEvidenceHead['source_head_hash'] = str_repeat('b', 64);
+$evidenceHeadMismatch = $packager->build($events, $ledgerIntegrity, $lifecycle, $changedEvidenceHead, $packages, 'EXP-185-EVIDENCE-HEAD');
+al185Check($evidenceHeadMismatch['error'] === 'AL184_REPORT_NOT_ACCEPTABLE_OR_NOT_PINNED_TO_HEAD', 'AL-184 report must be pinned to the same event head');
 
 $badHead = $ledgerIntegrity;
 $badHead['head_hash'] = str_repeat('f', 64);
@@ -192,5 +207,22 @@ if (function_exists('symlink')) {
         al185Check($symlinkResult['status'] === 'AL185_PACKAGE_INVALID', 'package verifier rejects symlinks');
     }
 }
+
+$removeTree = static function (string $path) use (&$removeTree): void {
+    if (is_link($path) || is_file($path)) {
+        @unlink($path);
+        return;
+    }
+    if (!is_dir($path)) {
+        return;
+    }
+    foreach (scandir($path) ?: [] as $entry) {
+        if ($entry !== '.' && $entry !== '..') {
+            $removeTree($path . DIRECTORY_SEPARATOR . $entry);
+        }
+    }
+    @rmdir($path);
+};
+$removeTree($base);
 
 echo "AL-185 checks passed.\n";
