@@ -947,6 +947,6 @@ Before a case can be routed for AL-122-07/08 review, the compiler requires expli
 
 A ready case means `READY_FOR_AL122_REVIEW_ONLY`; it is not a latent-factor discovery. AL-271 does not generate hypotheses, create latent entities or causal edges, estimate correlations/covariances, call AL-131's legacy placeholder/key-intersection heuristics, select or authorize experiments, mutate active models or promote knowledge. Candidate generation and comparison belong to AL-122-07/08; AL-130, AL-131 and AL-041 retain specialist diagnosis, governance and scientific review roles. AL-164 performs dynamic-state estimation only after a candidate and model contract exist; AL-210 evaluates measurement-construct validity where relevant.
 
-Focused harness: 51 assertions authored (31 direct checks + 20 rejection scenarios), NOT RUN. EXP-147: 40 scenarios, NOT_STARTED. PHP lint, full suite and CI NOT RUN.
+Focused harness: 54 assertions authored (34 direct checks + 20 rejection scenarios), NOT RUN. EXP-147: 40 scenarios, NOT_STARTED. PHP lint, full suite and CI NOT RUN.
 
 See [AL-271 architecture](../docs/architecture/AL-AR04-271/00AR-04_AL-AR04-271_LATENT_FACTOR_RESEARCH_INTAKE.md) and [EXP-147](../docs/experiments/147_AL271_LATENT_FACTOR_RESEARCH_INTAKE_VALIDATION_PLAN.md).
