@@ -3,7 +3,7 @@
 **Версия:** 1.0  
 **Дата:** 2026-12-22  
 **Статус зрелости:** L0 — спецификация и PHP-прототип добавлены; тестовый план записан, тесты не исполнены.  
-**Компонент:** \`IThink\\AgiPhp\\ResearchObjectPackager\`  
+**Компонент:** `IThink\\AgiPhp\\ResearchObjectPackager`  
 **Связанные алгоритмы:** AL-181, AL-182, AL-183, AL-184, AL-195-A41, AL-75.  
 **Исследовательские форматы:** BagIt 1.0 (RFC 8493), RO-Crate 1.2 (версия намеренно закреплена).
 
@@ -49,23 +49,23 @@ AL-185 — упаковщик и локальный проверяющий. Он
 ### 3.1 BagIt 1.0
 
 AL-185 формирует directory-based BagIt 1.0:
-- \`bagit.txt\`;
-- \`data/\` с payload;
-- \`manifest-sha256.txt\`;
-- \`manifest-sha512.txt\`;
-- \`tagmanifest-sha256.txt\`;
-- \`bag-info.txt\` как дополнительный tag file.
+- `bagit.txt`;
+- `data/` с payload;
+- `manifest-sha256.txt`;
+- `manifest-sha512.txt`;
+- `tagmanifest-sha256.txt`;
+- `bag-info.txt` как дополнительный tag file.
 
-Каждый payload-файл перечисляется ровно один раз в каждом payload manifest. Tag manifest включает все tag files профиля, включая оба payload manifest, но не включает сам себя. Путь payload всегда относительный и начинается с \`data/\`. В профиле AL-185 имена файлов генерируются системой из последовательных индексов, а не из пользовательских имён и locator.
+Каждый payload-файл перечисляется ровно один раз в каждом payload manifest. Tag manifest включает все tag files профиля, включая оба payload manifest, но не включает сам себя. Путь payload всегда относительный и начинается с `data/`. В профиле AL-185 имена файлов генерируются системой из последовательных индексов, а не из пользовательских имён и locator.
 
 Профиль использует SHA-256 и SHA-512. Архив ZIP/TAR не создаётся: результатом является переносимая директория BagIt. Архивирование может быть добавлено отдельным адаптером после проверки директории.
 
 ### 3.2 RO-Crate 1.2
 
-В корне пакета создаётся \`ro-crate-metadata.json\`:
-- контекст закреплён на \`https://w3id.org/ro/crate/1.2/context\`;
+В корне пакета создаётся `ro-crate-metadata.json`:
+- контекст закреплён на `https://w3id.org/ro/crate/1.2/context`;
 - metadata descriptor ссылается на корневой Dataset;
-- корневой Dataset перечисляет каждый payload-файл через \`hasPart\`;
+- корневой Dataset перечисляет каждый payload-файл через `hasPart`;
 - каждый payload представлен File entity;
 - для артефактов записываются ID, роль, media type, размер, SHA-256 и доступные связи с родителями.
 
@@ -80,20 +80,20 @@ BagIt отвечает за физическую упаковку и fixity. RO-
 ## 4. Входной контракт
 
 Метод:
-\`ResearchObjectPackager::build(events, ledgerIntegrity, lifecycleReport, artifactReport, targetParentDirectory, packageId)\`.
+`ResearchObjectPackager::build(events, ledgerIntegrity, lifecycleReport, artifactReport, targetParentDirectory, packageId)`.
 
 ### 4.1 Обязательные предусловия
 
-1. \`events\` — непустой упорядоченный list событий AL-182.
-2. \`ledgerIntegrity.status\` равен \`AL182_INTEGRITY_VERIFIED_LOCAL\`.
-3. \`ledgerIntegrity.head_hash\` — 64 hex-символа.
-4. Если \`ledgerIntegrity.event_count\` присутствует, он равен числу переданных событий.
-5. \`lifecycleReport.status\` равен \`AL183_STATE_VALID\`.
-6. \`lifecycleReport.source_head_hash\` совпадает с AL-182 head.
-7. \`artifactReport.status\` — только \`AL184_BYTE_INTEGRITY_VERIFIED\` или \`AL184_INCOMPLETE\`.
-8. \`artifactReport.source_head_hash\` совпадает с AL-182 head.
-9. \`artifactReport.source_event_count\` равен числу событий.
-10. В отчёте AL-184 присутствует карта \`artifact_reports\`.
+1. `events` — непустой упорядоченный list событий AL-182.
+2. `ledgerIntegrity.status` равен `AL182_INTEGRITY_VERIFIED_LOCAL`.
+3. `ledgerIntegrity.head_hash` — 64 hex-символа.
+4. Если `ledgerIntegrity.event_count` присутствует, он равен числу переданных событий.
+5. `lifecycleReport.status` равен `AL183_STATE_VALID`.
+6. `lifecycleReport.source_head_hash` совпадает с AL-182 head.
+7. `artifactReport.status` — только `AL184_BYTE_INTEGRITY_VERIFIED` или `AL184_INCOMPLETE`.
+8. `artifactReport.source_head_hash` совпадает с AL-182 head.
+9. `artifactReport.source_event_count` равен числу событий.
+10. В отчёте AL-184 присутствует карта `artifact_reports`.
 11. Структурные нарушения AL-184 не допускаются к упаковке.
 12. Каталог назначения существует, доступен для записи, а итоговый package ID ещё не занят.
 
@@ -105,16 +105,16 @@ AL-185 требует свежий отчёт AL-182 и дополнительн
 
 ### 4.3 Политика по статусам AL-184
 
-- \`AL184_BYTE_INTEGRITY_VERIFIED\`: разрешено копирование всех refs со статусом \`BYTE_INTEGRITY_VERIFIED\`.
-- \`AL184_INCOMPLETE\`: допускается создание явно неполного исследовательского объекта. Копируются только refs, чьи байты действительно проверены; остальные перечисляются в \`omitted_artifacts\`.
-- \`AL184_FAILED\`: создание запрещено.
-- Отсутствие refs не трактуется как полнота: объект получает \`INCOMPLETE\`.
+- `AL184_BYTE_INTEGRITY_VERIFIED`: разрешено копирование всех refs со статусом `BYTE_INTEGRITY_VERIFIED`.
+- `AL184_INCOMPLETE`: допускается создание явно неполного исследовательского объекта. Копируются только refs, чьи байты действительно проверены; остальные перечисляются в `omitted_artifacts`.
+- `AL184_FAILED`: создание запрещено.
+- Отсутствие refs не трактуется как полнота: объект получает `INCOMPLETE`.
 
 Неполный BagIt-контейнер и неполное исследование — разные понятия. Контейнер может быть полностью валиден по своим манифестам, даже если исходный эксперимент не имеет части данных.
 
 ## 5. Структура пакета
 
-\`\`\`text
+```text
 <package-id>/
   bagit.txt
   bag-info.txt
@@ -131,11 +131,11 @@ AL-185 требует свежий отчёт AL-182 и дополнительн
       artifact-000001.bin
       artifact-000002.bin
       ...
-\`\`\`
+```
 
 Имена payload-артефактов назначаются по порядку появления refs в event history. Пользовательский ID хранится в метаданных. Это исключает path traversal и неоднозначность нормализации имён.
 
-Исходные байты копируются без преобразования. Содержимое исходных файлов не декодируется, не нормализуется и не переписывается. Расширение файла не угадывается: универсальное имя \`.bin\` намеренно не заявляет формат содержимого. Фактический media type хранится в RO-Crate.
+Исходные байты копируются без преобразования. Содержимое исходных файлов не декодируется, не нормализуется и не переписывается. Расширение файла не угадывается: универсальное имя `.bin` намеренно не заявляет формат содержимого. Фактический media type хранится в RO-Crate.
 
 ## 6. Алгоритм построения
 
@@ -167,12 +167,12 @@ AL-185 требует свежий отчёт AL-182 и дополнительн
 
 ## 7. Самостоятельная проверка пакета
 
-Метод \`ResearchObjectPackager::verifyPackage(directory)\` не обращается к исходной БД и локальному хранилищу артефактов.
+Метод `ResearchObjectPackager::verifyPackage(directory)` не обращается к исходной БД и локальному хранилищу артефактов.
 
 Проверки:
 - BagIt declaration точно соответствует профилю 1.0;
 - нет symlink и нестандартных файловых объектов;
-- все payload files находятся под \`data/\`;
+- все payload files находятся под `data/`;
 - SHA-256 manifest покрывает каждый payload file ровно один раз;
 - SHA-512 manifest покрывает каждый payload file ровно один раз;
 - каждый checksum совпадает с фактическим содержимым;
@@ -180,7 +180,7 @@ AL-185 требует свежий отчёт AL-182 и дополнительн
 - checksum каждого tag file совпадает;
 - RO-Crate metadata является корректным JSON с ожидаемым контекстом;
 - присутствуют root Dataset и metadata descriptor;
-- каждый payload path включён в root \`hasPart\` и имеет File entity;
+- каждый payload path включён в root `hasPart` и имеет File entity;
 - в корне нет неописанных файлов и директорий вне профиля.
 
 Это внутренняя проверка профиля AL-185. Для независимого подтверждения совместимости следует прогонять пакет также через независимые реализации BagIt и RO-Crate; такие проверки пока не выполнены.
@@ -189,38 +189,38 @@ AL-185 требует свежий отчёт AL-182 и дополнительн
 
 ### 8.1 Успешные статусы
 
-- \`AL185_PACKAGE_CREATED\` — исследовательский объект имеет полные доступные байтовые и lineage-свидетельства в рамках входного отчёта.
-- \`AL185_INCOMPLETE_PACKAGE_CREATED\` — пакет собран и его BagIt-структура проверена, но часть свидетельств отсутствует или неполна.
+- `AL185_PACKAGE_CREATED` — исследовательский объект имеет полные доступные байтовые и lineage-свидетельства в рамках входного отчёта.
+- `AL185_INCOMPLETE_PACKAGE_CREATED` — пакет собран и его BagIt-структура проверена, но часть свидетельств отсутствует или неполна.
 
 ### 8.2 Ошибки
 
-Ошибки предусловий и входов возвращаются как \`AL185_FAILED\` с кодом, например:
-- \`AL182_HEAD_NOT_VERIFIED\`;
-- \`AL183_PROJECTION_NOT_VALID_OR_NOT_PINNED_TO_HEAD\`;
-- \`AL184_REPORT_NOT_ACCEPTABLE_OR_NOT_PINNED_TO_HEAD\`;
-- \`AL184_HAS_STRUCTURAL_VIOLATIONS\`;
-- \`DUPLICATE_ARTIFACT_ID\`;
-- \`SOURCE_CHANGED_DURING_PACKAGE_COPY\`;
-- \`SOURCE_BYTES_NO_LONGER_MATCH_AL184\`;
-- \`PACKAGE_DESTINATION_ALREADY_EXISTS\`;
-- \`SELF_VALIDATION_FAILED\`.
+Ошибки предусловий и входов возвращаются как `AL185_FAILED` с кодом, например:
+- `AL182_HEAD_NOT_VERIFIED`;
+- `AL183_PROJECTION_NOT_VALID_OR_NOT_PINNED_TO_HEAD`;
+- `AL184_REPORT_NOT_ACCEPTABLE_OR_NOT_PINNED_TO_HEAD`;
+- `AL184_HAS_STRUCTURAL_VIOLATIONS`;
+- `DUPLICATE_ARTIFACT_ID`;
+- `SOURCE_CHANGED_DURING_PACKAGE_COPY`;
+- `SOURCE_BYTES_NO_LONGER_MATCH_AL184`;
+- `PACKAGE_DESTINATION_ALREADY_EXISTS`;
+- `SELF_VALIDATION_FAILED`.
 
 Ошибка не должна оставлять опубликованный частичный каталог.
 
 ### 8.3 Отдельные утверждения
 
 В package report намеренно разнесены:
-- \`bag_payload_fixity_verified\`;
-- \`source_event_history_integrity_verified\`;
-- \`experimental_lifecycle_sequence_valid\`;
-- \`artifact_byte_integrity_verified\`;
-- \`scientific_validity_verified\`;
-- \`measurement_authenticity_verified\`;
-- \`independent_reproducibility_verified\`;
-- \`workflow_reexecuted\`;
-- \`package_authenticity_verified\`.
+- `bag_payload_fixity_verified`;
+- `source_event_history_integrity_verified`;
+- `experimental_lifecycle_sequence_valid`;
+- `artifact_byte_integrity_verified`;
+- `scientific_validity_verified`;
+- `measurement_authenticity_verified`;
+- `independent_reproducibility_verified`;
+- `workflow_reexecuted`;
+- `package_authenticity_verified`.
 
-Последние пять остаются false в текущей реализации. Внутренняя проверка BagIt после построения отражается отдельным результатом \`verification\`; исходный package report не может сам утверждать, что его собственная будущая проверка уже произошла.
+Последние пять остаются false в текущей реализации. Внутренняя проверка BagIt после построения отражается отдельным результатом `verification`; исходный package report не может сам утверждать, что его собственная будущая проверка уже произошла.
 
 ## 9. Детерминизм и воспроизводимость упаковки
 
