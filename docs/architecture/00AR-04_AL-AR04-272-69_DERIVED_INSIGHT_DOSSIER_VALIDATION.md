@@ -122,7 +122,7 @@ The derivation dependency graph is constructed by connecting a step to the step 
 - `FORMAL_RESULT` requires a DEDUCTIVE step, AL-272-42, `VALIDATED_BY_OWNER` and a validation reference.
 - `VALIDATED_RESULT, CAUSAL_RESULT, SYNTHESIS_RESULT, REPLICATION_RESULT, ANALYTICAL_RESULT` require explicit owner validation state and reference.
 - A non-deductive step cannot claim formal proof.
-- No generic numeric confidence score or universal epistemic rank is created.
+- No generic numeric confidence score or universal epistemic rank is created. A pending owner review is represented as PENDING/REQUESTED without a fabricated review reference; once a review is marked RECEIVED, APPROVED, REJECTED or INCONCLUSIVE, an exact review ObjectRef is mandatory. An untested alternative may have an empty evidence_refs list while remaining explicitly marked UNTESTED; the validator must not invent supporting evidence.
 
 ## 6. Complete versus explicitly incomplete dossiers
 
@@ -352,7 +352,10 @@ The current implementation is a pure first validator. It does not yet resolve ex
 127. Unknown knowledge snapshot fields are rejected.
 128. Alternative, residual, prediction, falsifier and limitation records have typed unique identities.
 129. Owner review references pin exact revisions.
-130. Assumptions declare ASSUMPTION epistemic type explicitly.\n131. Pending owner reviews do not require a fabricated review reference.\n132. Completed owner reviews require an exact review reference.\n133. Untested alternatives may carry an empty evidence-reference list without invented support.
+130. Assumptions declare ASSUMPTION epistemic type explicitly.
+131. Pending owner reviews do not require a fabricated review reference.
+132. Completed owner reviews require an exact review reference.
+133. Untested alternatives may carry an empty evidence-reference list without invented support.
 
 ## 13. Next steps
 
