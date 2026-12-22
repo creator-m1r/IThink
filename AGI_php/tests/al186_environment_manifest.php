@@ -25,6 +25,9 @@ $validation = $validator->validate($manifest);
 al186ManifestCheck($validation['status'] === 'AL186_ENVIRONMENT_MANIFEST_VALID', 'builder output satisfies the manifest schema');
 al186ManifestCheck($manifest['schema_id'] === 'ithink.environment-manifest', 'manifest has the IThink schema identifier');
 al186ManifestCheck($manifest['capture_method'] === 'MIXED', 'automated observations and explicit unknowns are distinguished');
+al186ManifestCheck($manifest['host']['machine_id']['status'] === 'UNKNOWN', 'machine identity is not collected by the portable default adapter');
+al186ManifestCheck($manifest['host']['hostname']['status'] === 'UNKNOWN', 'hostname remains unknown by default for privacy and identity ambiguity');
+
 al186ManifestCheck($manifest['runtime']['interpreter_version']['status'] === 'OBSERVED', 'PHP interpreter version is captured as observed');
 al186ManifestCheck($manifest['compute']['gpu']['status'] === 'UNKNOWN', 'unsupported GPU inventory remains unknown');
 al186ManifestCheck($manifest['container']['image_digest']['status'] === 'UNKNOWN', 'container digest is not guessed');
@@ -90,4 +93,4 @@ try {
     al186ManifestCheck(true, 'empty environment ID is rejected');
 }
 
-echo "AL-186 environment manifest harness: 18 assertions passed.\n";
+echo "AL-186 environment manifest harness: 20 assertions authored.\n";
