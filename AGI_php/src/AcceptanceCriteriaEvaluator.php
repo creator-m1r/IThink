@@ -121,10 +121,21 @@ final class AcceptanceCriteriaEvaluator
                 'comparator_id' => $profileId,
             ]]);
         }
+        $operator = $criterion['operator'] ?? null;
+        $threshold = $criterion['threshold'] ?? null;
+        $profileTolerance = $profile['tolerance'] ?? null;
+        $numericOperator = in_array($operator, ['LTE', 'GTE', 'ABS_DIFF_LTE', 'REL_DIFF_LTE'], true);
+        $toleranceValid = (is_int($profileTolerance) || is_float($profileTolerance))
+            && is_finite((float) $profileTolerance) && $profileTolerance >= 0;
+        $thresholdPinned = $numericOperator
+            ? ((is_int($threshold) || is_float($threshold)) && (float) $threshold === (float) $profileTolerance)
+            : ($profileTolerance === 0 || $profileTolerance === 0.0);
         if (($profile['algorithm'] ?? null) !== 'NUMERIC_TOLERANCE'
             || !in_array($profile['uncertainty_model'] ?? null, self::UNCERTAINTY_MODELS, true)
             || ($criterion['uncertainty_model'] ?? null) !== ($profile['uncertainty_model'] ?? null)
-            || ($profile['unit'] ?? null) !== ($criterion['unit'] ?? null)) {
+            || ($profile['unit'] ?? null) !== ($criterion['unit'] ?? null)
+            || !$toleranceValid
+            || !$thresholdPinned) {
             return $this->criterionResult($id, 'NOT_EVALUATED', [[
                 'code' => 'ACCEPTANCE_COMPARATOR_PROFILE_UNSUPPORTED_OR_INCONSISTENT',
             ]]);
