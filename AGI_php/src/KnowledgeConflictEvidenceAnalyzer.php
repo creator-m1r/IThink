@@ -37,12 +37,14 @@ final class KnowledgeConflictEvidenceAnalyzer
                 $issues[] = $this->issue('ASSERTION_NOT_OBJECT', $path);
                 continue;
             }
+            $assertionValid = true;
             foreach (self::REQUIRED as $field) {
                 if (!array_key_exists($field, $assertion)) {
                     $issues[] = $this->issue('ASSERTION_FIELD_MISSING', $path . '.' . $field);
+                    $assertionValid = false;
                 }
             }
-            if (count($issues) > 0 && !isset($assertion['assertion_id'])) continue;
+            if (!$assertionValid) continue;
             $id = $assertion['assertion_id'] ?? null;
             if (!is_string($id) || trim($id) === '') {
                 $issues[] = $this->issue('ASSERTION_ID_INVALID', $path . '.assertion_id');
@@ -76,6 +78,10 @@ final class KnowledgeConflictEvidenceAnalyzer
             if (!is_array($record) || !is_string($record['evidence_id'] ?? null)
                 || trim($record['evidence_id']) === '') {
                 $issues[] = $this->issue('EVIDENCE_RECORD_INVALID', 'evidence.' . $index);
+                continue;
+            }
+            if (isset($evidenceIndex[$record['evidence_id']])) {
+                $issues[] = $this->issue('EVIDENCE_ID_DUPLICATE', 'evidence.' . $index . '.evidence_id');
                 continue;
             }
             $evidenceIndex[$record['evidence_id']] = $record;
