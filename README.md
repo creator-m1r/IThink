@@ -580,3 +580,9 @@ AL-186: спецификация L1 и начальный PHP-срез (Environm
 
 - [AL-AR04-272-54 — Event Segmentation, Temporal Structure, Event Understanding and Continuous Situation Modeling](docs/architecture/00AR-04_AL-AR04-272-54_EVENT_SEGMENTATION_TEMPORAL_STRUCTURE_EVENT_UNDERSTANDING_AND_CONTINUOUS_SITUATION_MODELING.md) — обнаружение границ событий, экземпляры и жизненные циклы событий, временные интервалы и частичный порядок, вложенные и параллельные процессы, модели текущей ситуации и проверка завершения.
 - [EXP-178 — проверка сегментации событий и моделей ситуаций](docs/experiments/178_AL272_54_EVENT_SEGMENTATION_AND_SITUATION_MODEL_VALIDATION_PLAN.md) — 360 сценариев, NOT_STARTED.
+
+
+## Понимание действий, распознавание целей и моделирование поведения агентов
+
+- [AL-AR04-272-55 — Action Understanding, Goal Recognition, Intention Inference and Agent Behavior Modeling](docs/architecture/00AR-04_AL-AR04-272-55_ACTION_UNDERSTANDING_GOAL_RECOGNITION_INTENTION_INFERENCE_AND_AGENT_BEHAVIOR_MODELING.md) — раздельное моделирование наблюдаемых действий, планов, целей, гипотез намерений, агентных убеждений, предпочтений и ограничений; конкурирующие модели поведения и распознавание целей при неполных наблюдениях.
+- [EXP-179 — проверка распознавания целей и поведения агентов](docs/experiments/179_AL272_55_GOAL_RECOGNITION_AND_AGENT_BEHAVIOR_VALIDATION_PLAN.md) — 300 сценариев, NOT_STARTED.
