@@ -443,4 +443,4 @@ $missingBundle = $verifier->verify(['original_record' => $originalRecord]);
 al186EvidenceCheck($missingBundle['status'] === 'REPRODUCIBILITY_EVIDENCE_INCOMPLETE', 'missing evidence components produce an explicit incomplete report');
 al186EvidenceCheck($missingBundle['claims']['reproduction_established'] === false, 'incomplete bundle cannot establish reproduction');
 
-echo "AL-186 reproducibility evidence harness: 36 assertions authored.\n";
+echo "AL-186/AL-255 reproducibility and preparation harness: 41 assertions authored.\n";
