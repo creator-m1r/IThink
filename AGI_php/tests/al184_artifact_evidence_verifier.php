@@ -162,6 +162,7 @@ $duplicateEventIdReport = $verifier->verify([
     ['event_id' => 'EV-184-DUP', 'event_type' => 'ANALYSIS_EXECUTED', 'artifact_refs' => [$duplicateEventIdArtifact]],
 ]);
 al184Check($duplicateEventIdReport['status'] === 'AL184_FAILED', 'duplicate event IDs make derived artifact creation provenance ambiguous');
+al184Check($duplicateEventIdReport['lineage']['status'] === 'INVALID', 'duplicate event IDs invalidate declared provenance');
 
 $roleMismatch = $derived;
 $roleMismatch['artifact_id'] = 'ART-ROLE-MISMATCH';
