@@ -38,7 +38,7 @@ final class ArtifactEvidenceVerifier
      * @param array $events Ordered AL-182 event objects or associative arrays.
      * @return array Deterministic report; no source event is modified.
      */
-    public function verify(array $events): array
+    public function verify(array $events, ?string $sourceHeadHash = null): array
     {
         $artifacts = [];
         $violations = [];
@@ -46,6 +46,9 @@ final class ArtifactEvidenceVerifier
         $eventIds = [];
         $eventCount = count($events);
 
+        if ($sourceHeadHash !== null && preg_match('/^[a-f0-9]{64}$/i', $sourceHeadHash) !== 1) {
+            return $this->failure('SOURCE_HEAD_HASH_INVALID');
+        }
         if (!array_is_list($events)) {
             return $this->failure('EVENT_COLLECTION_NOT_LIST');
         }
@@ -143,6 +146,7 @@ final class ArtifactEvidenceVerifier
             'algorithm' => self::VERSION,
             'status' => $status,
             'source_event_count' => $eventCount,
+            'source_head_hash' => $sourceHeadHash === null ? null : strtolower($sourceHeadHash),
             'artifact_count' => count($artifactReports),
             'verified_artifact_count' => count(array_filter($artifactReports, static fn(array $r): bool => $r['status'] === 'BYTE_INTEGRITY_VERIFIED')),
             'artifact_reports' => $artifactReports,
@@ -396,6 +400,7 @@ final class ArtifactEvidenceVerifier
             'algorithm' => self::VERSION,
             'status' => 'AL184_FAILED',
             'source_event_count' => 0,
+            'source_head_hash' => null,
             'artifact_count' => 0,
             'verified_artifact_count' => 0,
             'artifact_reports' => [],
