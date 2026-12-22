@@ -140,6 +140,7 @@
 | 174 | [Метрологическая прослеживаемость: цепочка сопоставлений, калибровка и происхождение чисел](174_METROLOGICAL_TRACEABILITY_CHAIN_COMPARISONS_CALIBRATION_AND_PROVENANCE.md) | Traceability / calibration chain / uncertainty / reference hierarchy |
 | 175 | [Информационная релевантность: меры, информационный след и выборка в информационном поиске](175_INFORMATION_RELEVANCE_MEASURES_INFORMATION_SCENT_AND_SEARCH_SAMPLING.md) | Relevance / information scent / precision-recall / coverage / stopping |
 | 177 | [Контекстуальная реконструкция эпизодической памяти и навигация по понятиям, событиям и контекстам](177_CONTEXTUAL_EPISODIC_MEMORY_RECONSTRUCTION_AND_CONCEPT_EVENT_CONTEXT_NAVIGATION.md) | Contextual episodic memory / concepts–events–contexts / source-grounded reconstruction |
+| 178 | [Консолидация памяти, обнаружение повторяющихся структур и образование проверяемых понятий](178_MEMORY_CONSOLIDATION_RECURRING_STRUCTURE_DISCOVERY_AND_VERIFIABLE_CONCEPT_FORMATION.md) | Memory consolidation / replay / recurrence / exemplars / prototypes / rules / exceptions |
 
 ## Базовый контур
 
