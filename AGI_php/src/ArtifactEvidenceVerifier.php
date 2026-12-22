@@ -212,6 +212,7 @@ final class ArtifactEvidenceVerifier
     private function verifyLineage(array $artifacts, array $eventIds, array &$violations, array &$warnings): array
     {
         $edges = [];
+        $incompleteNodes = [];
         $incomplete = 0;
         foreach ($artifacts as $id => $record) {
             $ref = $record['ref'];
@@ -231,6 +232,7 @@ final class ArtifactEvidenceVerifier
                     || !$this->nonEmptyString($capture['capture_method'] ?? null)
                     || !$this->nonEmptyString($capture['operator_id'] ?? null)) {
                     $incomplete++;
+                    $incompleteNodes[$id] = true;
                     $warnings[] = [
                         'code' => 'RAW_CAPTURE_CONTEXT_INCOMPLETE',
                         'sequence' => $record['event_index'],
@@ -253,6 +255,7 @@ final class ArtifactEvidenceVerifier
                     || $derivation['created_by_event_id'] !== $record['event_id']
                     || !isset($eventIds[$derivation['created_by_event_id']])) {
                     $incomplete++;
+                    $incompleteNodes[$id] = true;
                     $violations[] = $this->issue('DERIVATION_METADATA_INCOMPLETE', $record['event_index'], $record['event_id'], 'Derived artifacts require source_artifact_ids, versioned software/workflow references, parameters_sha256 and created_by_event_id.', [$id]);
                     continue;
                 }
@@ -260,6 +263,7 @@ final class ArtifactEvidenceVerifier
                 foreach ($parents as $parentId) {
                     if (!$this->nonEmptyString($parentId) || !isset($artifacts[$parentId])) {
                         $incomplete++;
+                        $incompleteNodes[$id] = true;
                         $violations[] = $this->issue('LINEAGE_PARENT_MISSING', $record['event_index'], $record['event_id'], 'Every declared parent artifact must be present in the supplied evidence history.', [$id, is_string($parentId) ? $parentId : 'INVALID_PARENT_ID']);
                     } elseif ($parentId === $id) {
                         $violations[] = $this->issue('LINEAGE_PARENT_SELF_REFERENCE', $record['event_index'], $record['event_id'], 'Artifact cannot be its own parent.', [$id]);
@@ -270,47 +274,41 @@ final class ArtifactEvidenceVerifier
             }
         }
 
-        // Kahn's algorithm detects cycles without recursive calls or stack growth.
-        $children = [];
-        $remainingParents = [];
-        foreach (array_keys($artifacts) as $id) {
-            $remainingParents[$id] = 0;
+        // Reuse the repository's typed AL-195-A41 LineageGraph rather than
+        // maintaining a second independent graph/cycle implementation.
+        $nodes = [];
+        foreach ($artifacts as $id => $_record) {
+            $nodes[] = [
+                'id' => 'artifact:' . $id,
+                'kind' => 'artifact',
+                'lineageComplete' => !isset($incompleteNodes[$id]),
+            ];
         }
+        $graphEdges = [];
         foreach ($edges as $child => $parents) {
             foreach ($parents as $parent) {
                 if (is_string($parent) && isset($artifacts[$parent])) {
-                    $children[$parent][] = $child;
-                    $remainingParents[$child]++;
+                    $graphEdges[] = [
+                        'from' => 'artifact:' . $parent,
+                        'to' => 'artifact:' . $child,
+                        'type' => 'DERIVED_FROM',
+                    ];
                 }
             }
         }
-        $queue = [];
-        foreach ($remainingParents as $id => $count) {
-            if ($count === 0) {
-                $queue[] = $id;
+
+        $cycleCount = 0;
+        $lineageReports = [];
+        try {
+            $graph = new LineageGraph($nodes, $graphEdges);
+            foreach (array_keys($artifacts) as $id) {
+                $lineageReports[$id] = $graph->ancestorReport('artifact:' . $id);
             }
-        }
-        $cursor = 0;
-        $processed = 0;
-        while ($cursor < count($queue)) {
-            $id = $queue[$cursor++];
-            $processed++;
-            foreach ($children[$id] ?? [] as $child) {
-                $remainingParents[$child]--;
-                if ($remainingParents[$child] === 0) {
-                    $queue[] = $child;
-                }
-            }
-        }
-        $cycleCount = count($remainingParents) - $processed;
-        if ($cycleCount > 0) {
-            $cycleIds = [];
-            foreach ($remainingParents as $id => $remaining) {
-                if ($remaining > 0) {
-                    $cycleIds[] = $id;
-                }
-            }
-            $violations[] = $this->issue('LINEAGE_CYCLE_DETECTED', 0, null, 'Artifact lineage graph contains a directed cycle or a node downstream of a cycle.', $cycleIds);
+            $acyclic = true;
+        } catch (\\InvalidArgumentException $exception) {
+            $cycleCount = 1;
+            $acyclic = false;
+            $violations[] = $this->issue('LINEAGE_GRAPH_INVALID', 0, null, $exception->getMessage());
         }
 
         if ($incomplete > 0) {
@@ -321,8 +319,9 @@ final class ArtifactEvidenceVerifier
             'edge_count' => array_sum(array_map('count', $edges)),
             'incomplete_count' => $incomplete,
             'cycle_count' => $cycleCount,
-            'acyclic' => $cycleCount === 0,
+            'acyclic' => $acyclic,
             'edges' => $edges,
+            'lineage_reports' => $lineageReports,
         ];
     }
 
@@ -384,7 +383,7 @@ final class ArtifactEvidenceVerifier
             'artifact_count' => 0,
             'verified_artifact_count' => 0,
             'artifact_reports' => [],
-            'lineage' => ['node_count' => 0, 'edge_count' => 0, 'incomplete_count' => 0, 'cycle_count' => 0, 'acyclic' => true, 'edges' => []],
+            'lineage' => ['node_count' => 0, 'edge_count' => 0, 'incomplete_count' => 0, 'cycle_count' => 0, 'acyclic' => true, 'edges' => [], 'lineage_reports' => []],
             'violations' => [['code' => $code, 'sequence' => null, 'event_id' => null, 'message' => $code, 'related_artifact_ids' => []]],
             'warnings' => [],
             'claims' => [
