@@ -394,13 +394,13 @@ Comparator не читает файлы, не проверяет artifact bytes 
 - `AGI_php/tests/al186_environment_manifest.php` — harness с 21 assertions.
 - `AGI_php/tests/al186_workflow_definition.php` — harness с 17 assertions.
 - `AGI_php/tests/al186_execution_record.php` — harness с 34 assertions.
-- `AGI_php/tests/al186_replay_plan.php` — harness с 46 assertions.
+- `AGI_php/tests/al186_replay_plan.php` — harness с 47 assertions.
 - `AGI_php/tests/al186_environment_independence.php` — harness с 33 assertions.
 - `AGI_php/tests/al186_reproduction_comparator.php` — harness с 29 assertions.
 - `AGI_php/tests/al186_reproducibility_evidence.php` — сквозной harness с 36 assertions.
 - `AGI_php/tests/al186_reproducibility_report.php` — harness report builder с 44 assertions.
 - `AGI_php/tests/al186_acceptance_criteria.php` — harness evaluator с 37 assertions.
-- Все девять harness зарегистрированы в локальном `AGI_php/tests/run.php`; 297 assertions написаны, но не запускались.
+- Все девять harness зарегистрированы в локальном `AGI_php/tests/run.php`; 298 assertions написаны, но не запускались.
 
 EnvironmentIndependenceAssessor намеренно не доказывает независимость физического узла: различие machine identifiers остаётся неаутентифицированным наблюдением. Совпадение runtime, зависимостей, библиотек, контейнера или внешних сервисов фиксируется как возможная общая причина. Неизвестное не трактуется как независимость.
 
@@ -429,7 +429,8 @@ ReproducibilityReportBuilder строит отдельный digest-linked repor
 - source report canonical JSON SHA-256 сохраняется как provenance reference;
 - все известные проверки отображаются как PASS, FAIL или UNKNOWN; отсутствующее поле не считается PASS;
 - issues, warnings, event history, artifact verification, environment independence, required-match comparisons и acceptance state сохраняются раздельно;
-- original source claims сохраняются отдельно от bounded claims итогового report; положительный source verdict требует согласованных claims, пустого issues list, всех критических checks=true, ALL_MATCHED, VERIFIED artifact status и статуса ALL_PASSED и непустого набора acceptance criteria; противоречивый статус не переносится в итоговый verdict;
+- original source claims сохраняются отдельно от bounded claims итогового report; положительный source verdict требует согласованных claims, пустого issues list, всех критических checks=true, environment requirements satisfied, ALL_MATCHED, VERIFIED artifact status и статуса ALL_PASSED с каждым per-criterion result=PASS; противоречивый статус не переносится в итоговый verdict;
+- claims physical host authentication, event exporter authentication, execution authenticity, scientific validity и universal reproducibility принудительно остаются false в rendered report, даже если исходный report пытается передать true;
 - итоговый report получает собственный SHA-256, вычисляемый по canonical JSON без поля report_sha256;
 - builder не повторяет верификацию bundle, не доказывает авторство и не подменяет verifier.
 
