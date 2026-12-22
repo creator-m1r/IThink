@@ -353,6 +353,12 @@ $integrity = $ledger->verifyIntegrity('EXP-001');
 
 A successful local integrity check is not proof of authenticity, scientific validity, or protection against a privileged database administrator. L1 does not execute experiments, authorize actions, verify physical instruments, or promote hypotheses. See [AL-182](../docs/human-thought-algorithms/182_APPEND_ONLY_EXPERIMENTAL_EVENT_HISTORY_AND_EVIDENCE_LINEAGE.md), [Research 10](../docs/sources/10_EXPERIMENTAL_DATA_PROVENANCE_EVENT_SOURCING_AND_INTEGRITY.md) and [EXP-114](../docs/experiments/114_AL182_EXPERIMENT_EVENT_LEDGER_VALIDATION_PLAN.md).
 
+## Experimental lifecycle state projection (AL-183)
+
+`ExperimentalStateProjector::project($events)` replays AL-182 event objects in sequence order and validates protocol freeze, run-scoped external authorization records, isolated run lifecycles, acquisition boundaries, analysis/result prerequisites, hypothesis review and dependency-recheck ordering, and correction references. It returns a versioned state projection with structured violations and timestamp warnings. Invalid transitions do not update the projected lifecycle state.
+
+The projector does not verify the AL-182 hash chain itself. Call `ExperimentEventLedger::verifyIntegrity()` before `loadEvents()` and projection. It does not grant authorization, execute equipment, verify the real-world signer, or promote hypotheses. See [AL-183](../docs/human-thought-algorithms/183_EXPERIMENTAL_LIFECYCLE_STATE_MACHINE_AND_EVENT_SEQUENCE_VALIDATION.md), [Research 11](../docs/sources/11_PROVENANCE_CONSTRAINTS_EVENT_ORDERING_AND_WORKFLOW_STATE_MACHINES.md), and [EXP-115](../docs/experiments/115_AL183_EXPERIMENTAL_STATE_MACHINE_VALIDATION_PLAN.md).
+
 ## Repository document memory
 
 Full Markdown/TXT knowledge documents can be imported explicitly into SQL:
