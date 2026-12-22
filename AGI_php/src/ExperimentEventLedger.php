@@ -412,6 +412,24 @@ final class ExperimentEventLedger
                 || !is_string($ref['role']) || trim($ref['role']) === '') {
                 return false;
             }
+            if (array_key_exists('source_artifact_ids', $ref)) {
+                $parents = $ref['source_artifact_ids'];
+                if (!is_array($parents) || !array_is_list($parents)) {
+                    return false;
+                }
+                $seenParents = [];
+                foreach ($parents as $parentId) {
+                    if (!is_string($parentId) || !$this->validIdentifier($parentId) || isset($seenParents[$parentId])) {
+                        return false;
+                    }
+                    $seenParents[$parentId] = true;
+                }
+            }
+            if (array_key_exists('derivation', $ref)) {
+                if (!is_array($ref['derivation']) || array_is_list($ref['derivation'])) {
+                    return false;
+                }
+            }
         }
         return true;
     }
