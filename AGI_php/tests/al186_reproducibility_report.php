@@ -118,6 +118,11 @@ $conflictingCheck['checks']['artifact_bytes_verified'] = false;
 $conflictingCheckReport = $builder->build($conflictingCheck);
 al186ReportCheck($conflictingCheckReport['verdict'] === 'NOT_ESTABLISHED', 'positive source status conflicts with failed required check and is not promoted');
 al186ReportCheck($conflictingCheckReport['claims']['reproduction_established'] === false, 'conflicting source report cannot produce positive reproduction claim');
+$malformedComplete = $complete;
+$malformedComplete['acceptance_criteria'] = 'not-an-object';
+$malformedCompleteReport = $builder->build($malformedComplete);
+al186ReportCheck($malformedCompleteReport['verdict'] === 'NOT_ESTABLISHED', 'malformed nested acceptance section blocks a positive verdict without crashing');
+
 
 
 $inconsistent = $complete;
@@ -139,4 +144,4 @@ $malformedFinding['issues'] = ['not-an-object'];
 $malformedFindingReport = $builder->build($malformedFinding);
 al186ReportCheck($malformedFindingReport['verdict'] === 'REPORT_BUILD_FAILED', 'malformed finding collection fails closed');
 
-echo "AL-186 reproducibility report harness: 32 assertions authored.\n";
+echo "AL-186 reproducibility report harness: 33 assertions authored.\n";
