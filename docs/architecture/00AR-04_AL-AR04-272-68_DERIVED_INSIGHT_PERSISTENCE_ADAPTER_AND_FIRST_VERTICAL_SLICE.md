@@ -4,7 +4,7 @@
 **Related:** AL-073, AL-118, AL-218, AL-224, AL-239, AL-243, AL-251, AL-264, AL-272-50, AL-272-63 through AL-272-67  
 **Version:** 1.0 · **Date:** 2026-12-22  
 **Status:** implementation contract and source/schema audit  
-**Implementation:** NOT_IMPLEMENTED · **Fixtures:** NOT_STARTED · **Tests:** NOT_RUN · **CI:** NOT_INVOKED  
+**Implementation:** PARTIALLY_IMPLEMENTED_IN_SOURCE · **Fixtures:** NOT_STARTED · **Tests:** NOT_RUN · **CI:** NOT_INVOKED  
 **Database migrations:** NONE AUTHORIZED
 
 ## 1. Purpose
@@ -456,6 +456,32 @@ Confirm structured request can be resolved, validated, stored atomically, read b
 - No new migration, table, vector store, graph database or duplicate lineage repository is introduced.
 - Source inspection, local execution and test results are reported separately.
 
+## 17. Implementation checkpoint — 2026-12-22
+
+The first atomic persistence primitive and a focused standalone test script have now been added to the active PR branch.
+
+### Source changes
+
+- `AGI_php/src/Memory/MemoryRepository.php`: added `storeRecordWithRelations()`, restricted to `derived_insight_dossier` records and `derived_insight_input` relation projections.
+- The method resolves every input through an exact Memory Core record version and verifies the stored SHA-256 before opening the write transaction.
+- Namespace creation, dossier record/version writes, all relation projections and one audit event are committed in the same transaction.
+- Relation context pins the dossier revision and exact input ObjectRef/hash.
+- Identical payload plus identical relation envelope returns UNCHANGED; identical payload with a different relation envelope is rejected.
+- Changed payload appends a version and preserves prior relation projections.
+- Candidate-only lifecycle is enforced. Receipt keeps scientific validation NOT_PERFORMED and canonical promotion NOT_PROMOTED.
+- Post-commit read-back verifies dossier hash and exact relation projection set.
+- No migration, new table, typed projection, or second repository was added.
+
+### Focused test source
+
+- `AGI_php/tests/al272_68_atomic_did_persistence.php` creates an isolated in-memory SQLite database from existing schema 001.
+- It covers initial persistence, exact input revision/hash, idempotency, relation-envelope conflict, candidate-only status, append-only revision behavior, and injected relation-insert rollback including namespace/event counts.
+- Test source has been added but has NOT been executed. Fixtures remain NOT_STARTED as a separately governed EXP-192 activity.
+- PHP lint, local runtime, PDO SQLite availability and all test outcomes remain unverified.
+- GitHub Actions/CI were not invoked.
+
+The implementation is intentionally a first repository primitive, not yet the full DID envelope validator, assembly service, replay service or external-owner adapter.
+
 ## 17. Open questions before implementation
 
 1. Which existing namespace is authorized for scientific candidate dossiers in the initialized database?
@@ -474,4 +500,4 @@ Confirm structured request can be resolved, validated, stored atomically, read b
 14. How should a future reader handle a newer DID envelope schema?
 15. Should read-back verification occur before commit or as a post-commit receipt with explicit COMMITTED_READBACK_UNVERIFIED recovery semantics?
 
-No implementation begins until these correctness questions are resolved. The first code change should be the atomic MemoryRepository primitive plus focused tests, not a new migration.
+The atomic MemoryRepository primitive and focused test source are now present. The remaining correctness questions must be resolved before the full assembly/replay service is implemented; no new migration is currently justified.
