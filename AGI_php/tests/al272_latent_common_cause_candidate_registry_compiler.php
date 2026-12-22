@@ -102,7 +102,7 @@ al272Check($candidate['temporal_status'] === 'TEMPORALLY_COMPATIBLE_WITH_COMMON_
 al272Check($candidate['evidence_status'] === 'MULTI_SOURCE_PROVENANCE_VERIFIED', 'independent provenance groups counted');
 al272Check($candidate['verified_source_count'] === 2, 'verified source count');
 al272Check($candidate['verified_independence_group_count'] === 2, 'verified independence group count');
-al272Check($candidate['candidate_status'] === 'DOMAIN_SUPPORTED_CANDIDATE_UNRANKED', 'candidate remains unranked');
+al272Check($candidate['candidate_status'] === 'PROVENANCE_COMPLETE_CANDIDATE_UNRANKED', 'candidate remains unranked');
 al272Check($candidate['ranking'] === 'NOT_PERFORMED', 'ranking not performed');
 al272Check($candidate['model_comparison'] === 'NOT_PERFORMED', 'model comparison not performed');
 al272Check($candidate['causal_edges_created'] === false, 'no causal edges created');
