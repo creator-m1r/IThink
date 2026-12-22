@@ -36,6 +36,8 @@ final class ReproducibilityReportBuilder
         'plan_created_after_original' => 'The declared plan creation time follows the original run completion.',
         'environment_assessment_available' => 'An environment-independence assessment was produced; its conclusion remains a separate dimension.',
         'required_matches_passed' => 'All declared required-match comparisons passed.',
+        'acceptance_criteria_evaluated' => 'All preregistered acceptance criteria produced determinate results.',
+        'acceptance_criteria_passed' => 'Every preregistered acceptance criterion passed its pinned decision rule.',
     ];
 
     /** @param array<string,mixed> $evidenceReport
@@ -242,6 +244,8 @@ final class ReproducibilityReportBuilder
             'replay_record_head_matches_event_refs',
             'plan_preregistered_before_replay',
             'plan_created_after_original',
+            'acceptance_criteria_evaluated',
+            'acceptance_criteria_passed',
         ];
         foreach ($requiredChecks as $name) {
             if (($checks[$name] ?? null) !== true) {
