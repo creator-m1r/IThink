@@ -3217,3 +3217,63 @@ EXP-118 не закрывается только unit harness. Требуетс�
 - Branch pointer изменяется только через compare-and-swap и fast-forward.
 - SQL migration 059 — предложение, не выполнено.
 - **Состояние T18662-01–T18662-40:** NOT_STARTED. PHP lint/runtime, graph property tests, SQL integration, concurrency tests, ручные сценарии, GitHub Actions и CI не запускались. AL-186.62 остаётся L1.
+
+
+## BH. AL-186.63 — Transactional DAG Knowledge Repository
+
+Спецификация: [AL-186.63](../human-thought-algorithms/186_63_TRANSACTIONAL_DAG_KNOWLEDGE_REPOSITORY.md). Компонент: `AGI_php/src/TransactionalDagKnowledgeRepository.php`. SQL proposal: `AGI_php/migrations/060_transactional_dag_knowledge_repository.mysql.sql`. Добавлены T18663-01–T18663-40, номера сценариев 2295–2334.
+
+2295. Инициализация модели создаёт ROOT и первую ветвь одной транзакцией.
+2296. Пустой model ID отклоняется.
+2297. Пустое имя ветви отклоняется.
+2298. Повторная инициализация модели отклоняется.
+2299. Валидный CHANGE node фиксируется и продвигает branch head.
+2300. Валидный MERGE node сохраняет две parent edges.
+2301. Отсутствующий parent node отклоняется.
+2302. Parent node из другой модели отклоняется.
+2303. Node fingerprint канонически пересчитывается перед записью.
+2304. Неверный payload fingerprint отклоняется DAG validator.
+2305. Несовпадающий expected head отклоняется.
+2306. Несовпадающий expected pointer version отклоняется.
+2307. Второй конкурентный writer с устаревшей версией отклоняется.
+2308. Повтор operation ID с тем же fingerprint возвращает идемпотентный результат.
+2309. Повтор operation ID с другим payload отклоняется.
+2310. Повторный node ID отклоняется ограничением уникальности.
+2311. Node и parent edges фиксируются атомарно.
+2312. Entity changes фиксируются атомарно с node.
+2313. Branch pointer увеличивает версию ровно на единицу.
+2314. Branch event фиксируется вместе с branch pointer.
+2315. Ошибка после вставки node откатывает все graph writes.
+2316. STARTED operation остаётся доступной для инспекции после crash boundary.
+2317. FAILED operation не повторяется автоматически.
+2318. Порядок parent edges сохраняется при round trip.
+2319. Node metadata сохраняется при loadGraph.
+2320. Загруженный граф проходит независимую DAG-валидацию.
+2321. Branch event chain проходит проверку непрерывности.
+2322. Отсутствующее событие обнаруживается сравнением pointer version.
+2323. Расхождение branch pointer и event history обнаруживается.
+2324. Merge node сохраняет обе parent edges.
+2325. При merge commit продвигается только target branch.
+2326. Две независимые ветви могут развиваться независимо.
+2327. Создание новой ветви на существующей вершине выполняется атомарно.
+2328. Данные разных моделей и operation journal изолированы.
+2329. Некорректная entity delta отклоняется.
+2330. Повтор entity ID внутри node отклоняется.
+2331. ROOT нельзя записать через commitNode.
+2332. Branch pointer и branch event фиксируются одной транзакцией.
+2333. Инспекция незавершённых операций не изменяет состояние.
+2334. Повреждённый сохранённый граф отклоняется без автоматического исправления; конфликтная вставка operation ID не изменяет чужую STARTED запись.
+
+### Критерии AL-186.63
+
+- Durable STARTED operation создаётся до транзакции записи DAG.
+- Node, parent edges, entity changes, branch pointer, branch event и COMMITTED status атомарны.
+- Branch update использует expected head и pointer version.
+- Идемпотентность привязана к полному operation fingerprint.
+- Узлы и связи неизменяемы на уровне runtime DB privileges; mutable только branch pointer и operation state.
+- Новый branch pointer можно атомарно создать на существующей вершине.
+- Model registry фиксирует единственный canonical root; node/change metadata сохраняется без потери при round trip.
+- Merge node хранит оба parent edges, но один commit продвигает только target branch.
+- Crash recovery не выполняется автоматически; STARTED операции только инспектируются.
+- Migration 060 — предложение, не выполнено.
+- **Состояние T18663-01–T18663-40:** NOT_STARTED. PHP lint/runtime, MySQL integration, двухсоединённая concurrency проверка, fault injection, ручные сценарии, GitHub Actions и CI не запускались. AL-186.63 остаётся L1.
