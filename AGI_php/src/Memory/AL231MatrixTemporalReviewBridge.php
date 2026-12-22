@@ -164,6 +164,7 @@ final class AL231MatrixTemporalReviewBridge
         }
         $record = $stored['comparison'] ?? null;
         if (!is_array($record)
+            || ($stored['comparison_format'] ?? null) !== self::COMPARISON_FORMAT
             || ($record['format'] ?? null) !== self::COMPARISON_FORMAT
             || ($record['comparison_id'] ?? null) !== $comparisonId
             || ($record['parent_analysis_contract'] ?? null) !== 'AL-AR04-231'
