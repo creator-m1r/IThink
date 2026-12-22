@@ -110,11 +110,24 @@ $complete['checks'] = [
 ];
 $complete['artifact_verification'] = ['status' => 'VERIFIED'];
 $complete['required_match_comparisons'] = ['status' => 'ALL_MATCHED'];
-$complete['acceptance_criteria'] = ['status' => 'ALL_PASSED', 'criterion_count' => 1];
+$complete['acceptance_criteria'] = [
+    'status' => 'ALL_PASSED',
+    'criterion_count' => 1,
+    'passed_count' => 1,
+    'failed_count' => 0,
+    'indeterminate_count' => 0,
+    'not_evaluated_count' => 0,
+    'results' => [['criterion_id' => 'AC-REPORT-001', 'status' => 'PASS']],
+];
 $completeReport = $builder->build($complete);
 al186ReportCheck($completeReport['verdict'] === 'REPRODUCED_WITHIN_DECLARED_SCOPE', 'complete verifier verdict is represented only within declared scope');
 al186ReportCheck($completeReport['claims']['reproduction_established'] === true, 'positive source claim is preserved when source verdict is complete');
 al186ReportCheck($completeReport['claims']['scientific_validity_verified'] === false, 'scientific validity is never inferred');
+$contradictoryAcceptance = $complete;
+$contradictoryAcceptance['acceptance_criteria']['results'][0]['status'] = 'FAIL';
+$contradictoryAcceptanceReport = $builder->build($contradictoryAcceptance);
+al186ReportCheck($contradictoryAcceptanceReport['verdict'] === 'NOT_ESTABLISHED', 'ALL_PASSED label cannot override an individual failed criterion result');
+
 $unevaluatedAcceptance = $complete;
 $unevaluatedAcceptance['acceptance_criteria'] = ['status' => 'NOT_EVALUATED', 'criterion_count' => 1];
 $unevaluatedAcceptanceReport = $builder->build($unevaluatedAcceptance);
@@ -139,7 +152,15 @@ al186ReportCheck($inconsistentReport['verdict'] === 'NOT_ESTABLISHED', 'complete
 al186ReportCheck($inconsistentReport['claims']['reproduction_established'] === false, 'inconsistent source claim cannot leak into rendered claim');
 $failedAcceptance = $complete;
 $failedAcceptance['assessment'] = 'ACCEPTANCE_CRITERIA_FAILED';
-$failedAcceptance['acceptance_criteria'] = ['status' => 'HAS_FAILURES', 'criterion_count' => 1];
+$failedAcceptance['acceptance_criteria'] = [
+    'status' => 'HAS_FAILURES',
+    'criterion_count' => 1,
+    'passed_count' => 0,
+    'failed_count' => 1,
+    'indeterminate_count' => 0,
+    'not_evaluated_count' => 0,
+    'results' => [['criterion_id' => 'AC-REPORT-001', 'status' => 'FAIL']],
+];
 $failedAcceptance['claims']['reproduction_established'] = false;
 $failedAcceptance['checks']['acceptance_criteria_passed'] = false;
 $failedAcceptanceReport = $builder->build($failedAcceptance);
@@ -160,4 +181,4 @@ $malformedFinding['issues'] = ['not-an-object'];
 $malformedFindingReport = $builder->build($malformedFinding);
 al186ReportCheck($malformedFindingReport['verdict'] === 'REPORT_BUILD_FAILED', 'malformed finding collection fails closed');
 
-echo "AL-186 reproducibility report harness: 37 assertions authored.\n";
+echo "AL-186 reproducibility report harness: 38 assertions authored.\n";
