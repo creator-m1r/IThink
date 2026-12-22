@@ -70,7 +70,7 @@ final class ReplayPlanValidator
         if (!$this->isSha256($plan['workflow_sha256'] ?? null)) {
             $issues[] = $this->issue('WORKFLOW_DIGEST_INVALID', 'workflow_sha256');
         }
-        $this->validatePlanDigest($plan, $issues);
+        $digestVerified = $this->validatePlanDigest($plan, $issues);
         $this->validateSupersedes($plan, $issues);
 
         $this->validateArtifactRefs($plan['required_inputs'] ?? null, 'required_inputs', $issues);
@@ -92,7 +92,7 @@ final class ReplayPlanValidator
             'issues' => $issues,
             'claims' => [
                 'plan_structure_validated' => $issues === [],
-                'plan_digest_verified' => $issues === [],
+                'plan_digest_verified' => $digestVerified,
                 'plan_temporal_preregistration_verified' => false,
                 'author_authenticated' => false,
                 'original_execution_authenticated' => false,
@@ -103,19 +103,21 @@ final class ReplayPlanValidator
         ];
     }
 
-    private function validatePlanDigest(array $plan, array &$issues): void
+    private function validatePlanDigest(array $plan, array &$issues): bool
     {
         $claimed = $plan['plan_sha256'] ?? null;
         if (!$this->isSha256($claimed)) {
             $issues[] = $this->issue('PLAN_DIGEST_INVALID', 'plan_sha256');
-            return;
+            return false;
         }
         $copy = $plan;
         unset($copy['plan_sha256']);
         $actual = hash('sha256', self::canonicalJson($copy));
         if (!hash_equals($claimed, $actual)) {
             $issues[] = $this->issue('PLAN_DIGEST_MISMATCH', 'plan_sha256');
+            return false;
         }
+        return true;
     }
 
     private function validateSupersedes(array $plan, array &$issues): void
