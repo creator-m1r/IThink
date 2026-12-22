@@ -936,3 +936,17 @@ AL-270 is deliberately a narrow typed integration stage, not a duplicate of AL-0
 Focused harness: 54 assertions authored (44 direct checks + 10 rejection scenarios), NOT RUN. EXP-146: 40 scenarios, NOT_STARTED. PHP lint, full suite and CI NOT RUN.
 
 See [AL-270 architecture](../docs/architecture/AL-AR04-270/00AR-04_AL-AR04-270_MODEL_ADEQUACY_ASSESSMENT.md) and [EXP-146](../docs/experiments/146_AL270_MODEL_ADEQUACY_ASSESSMENT_VALIDATION_PLAN.md).
+
+## AL-AR04-271 — Evidence-Gated Latent-Factor Research Intake
+
+`Analysis\\AL123LatentFactorResearchIntakeCompiler` verifies the canonical AL-270 assessment digest and recomputes the original observation/prediction input manifests. It requires exact one-to-one lineage from parent assessment rows to original observations and selects only `UNEXPLAINED_BY_ALL_DECLARED_IN_SCOPE_MODELS` records.
+
+It groups such records deterministically by exact candidate ID, time window and typed conditions. Grouping is not statistical clustering: co-occurrence is not covariance, dependence or causation. The output preserves each distinct variable/outcome/unit dimension and all evidence references.
+
+Before a case can be routed for AL-89 review, the compiler requires explicit AL-122/AL-130 alternative audits for measurement artifacts, selection bias, source dependence, regime mixture/shift, known functional form/interactions, parameter mismatch, and stochastic variation/multiple search. Every assessed status requires evidence and review references. UNKNOWN and NOT_ASSESSED remain blocking. A verified predeclared residual baseline and a frozen, unused holdout are also required.
+
+A ready case means `READY_FOR_AL89_REVIEW_ONLY`; it is not a latent-factor discovery. AL-271 does not generate hypotheses, create latent entities or causal edges, estimate correlations/covariances, call AL-131's legacy placeholder/key-intersection heuristics, select or authorize experiments, mutate active models or promote knowledge. Full candidate discovery remains with AL-89; AL-122, AL-130 and AL-041 retain their specialist review roles.
+
+Focused harness: 46 assertions authored (30 direct checks + 16 rejection scenarios), NOT RUN. EXP-147: 40 scenarios, NOT_STARTED. PHP lint, full suite and CI NOT RUN.
+
+See [AL-271 architecture](../docs/architecture/AL-AR04-271/00AR-04_AL-AR04-271_LATENT_FACTOR_RESEARCH_INTAKE.md) and [EXP-147](../docs/experiments/147_AL271_LATENT_FACTOR_RESEARCH_INTAKE_VALIDATION_PLAN.md).
