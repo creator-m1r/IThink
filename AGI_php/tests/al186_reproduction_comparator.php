@@ -61,6 +61,13 @@ $numeric = $profile('CMP-NUMERIC', 'NUMERIC_TOLERANCE', [
 ]);
 $numericMatch = $comparator->compare($numeric, ['value' => 10.001, 'unit' => 'mm'], ['value' => 10.002, 'unit' => 'mm']);
 al186ComparatorCheck($numericMatch['status'] === 'MATCH', 'numeric delta inside absolute tolerance matches');
+$unexpectedUncertainty = $comparator->compare(
+    $numeric,
+    ['value' => 1.0, 'unit' => 'mm', 'standard_uncertainty' => 0.1],
+    ['value' => 1.0, 'unit' => 'mm']
+);
+al186ComparatorCheck($unexpectedUncertainty['status'] === 'INVALID_INPUT', 'uncertainty data cannot be silently ignored under NONE model');
+
 $numericMismatch = $comparator->compare($numeric, ['value' => 10.0, 'unit' => 'mm'], ['value' => 10.1, 'unit' => 'mm']);
 al186ComparatorCheck($numericMismatch['status'] === 'MISMATCH', 'numeric delta outside absolute tolerance mismatches');
 $numericUnitMismatch = $comparator->compare($numeric, ['value' => 1.0, 'unit' => 'cm'], ['value' => 10.0, 'unit' => 'mm']);
@@ -132,4 +139,4 @@ $unknownModel = $profile('CMP-UNKNOWN-UNC', 'NUMERIC_TOLERANCE', [
 al186ComparatorCheck($comparator->compare($unknownModel, ['value' => 1, 'unit' => 'mm'], ['value' => 1, 'unit' => 'mm'])['status'] === 'INVALID_PROFILE', 'unknown uncertainty model is rejected');
 al186ComparatorCheck($numericMatch['claims']['reproduction_established'] === false, 'comparator result alone does not establish reproduction');
 
-echo "AL-186 reproduction comparator harness: 25 assertions authored.\n";
+echo "AL-186 reproduction comparator harness: 26 assertions authored.\n";
