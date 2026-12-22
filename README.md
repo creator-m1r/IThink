@@ -359,7 +359,7 @@ A source-preserving transfer package from the private `creator-m1r/mir_web` repo
 
 - [AL-186](docs/human-thought-algorithms/186_COMPUTATIONAL_ENVIRONMENT_CAPTURE_AND_INDEPENDENT_REPRODUCTION.md) — фиксация вычислительной среды, provenance workflow, отдельные записи первоначального и повторного запуска, оценка независимости и сравнение результатов с учётом неопределённости.
 - [Research 14](docs/sources/14_COMPUTATIONAL_ENVIRONMENT_PROVENANCE_AND_REPRODUCIBILITY.md) — научные и технические основания.
-- [EXP-118](docs/experiments/118_AL186_ENVIRONMENT_AND_REPRODUCIBILITY_VALIDATION_PLAN.md) — 894 сценария ручной валидации, включая AL-186.11–AL-186.28; все NOT_STARTED;
+- [EXP-118](docs/experiments/118_AL186_ENVIRONMENT_AND_REPRODUCIBILITY_VALIDATION_PLAN.md) — 934 сценария ручной валидации, включая AL-186.11–AL-186.29; все NOT_STARTED;
 
 AL-186: спецификация L1 и начальный PHP-срез (EnvironmentManifestBuilder, EnvironmentManifestValidator, WorkflowDefinitionValidator, ExecutionRecordValidator, ReplayPlanValidator, EnvironmentIndependenceAssessor, ReproductionComparator, ReproducibilityEvidenceVerifier, ReproducibilityReportBuilder, AcceptanceCriteriaEvaluator, MeasurementProvenanceValidator, CalibrationTraceabilityVerifier, CalibrationUncertaintyPropagationEngine, MeasurementModelSensitivityAnalyzer, DimensionalAnalysisEngine, SIUnitRegistryAndConversionEngine, UnitAwareMeasurementModelNormalizer) опубликованы; девять harness содержат 302 написанных assertions, но не запускались. Acceptance criteria теперь извлекаются из digest-проверенных output artifacts; ReplayPlan schema 1.1.0 требует sealed measurement bindings. Тесты не запускались, независимое воспроизведение не заявляется. GitHub Actions/CI не запускать без отдельного разрешения владельца.
 
@@ -416,3 +416,6 @@ AL-186: спецификация L1 и начальный PHP-срез (Environm
 
 
 - **AL-186.28 — EvidenceQualityIndependenceAnalyzer:** [спецификация](docs/human-thought-algorithms/186_28_EVIDENCE_QUALITY_INDEPENDENCE_ANALYZER.md) и [PHP-компонент](AGI_php/src/EvidenceQualityIndependenceAnalyzer.php) — группировка свидетельств по первичному происхождению, анализ общего upstream lineage, обнаружение точных digest-дубликатов, сравнение методик и качественные домены без числового рейтинга. 40 сценариев EXP-118, NOT_STARTED; L1, tests/CI not run.
+
+
+- **AL-186.29 — EvidenceSynthesisContradictionFramework:** [спецификация](docs/human-thought-algorithms/186_29_EVIDENCE_SYNTHESIS_CONTRADICTION_RESOLUTION_FRAMEWORK.md) и [PHP-компонент](AGI_php/src/EvidenceSynthesisContradictionFramework.php) — проверка сопоставимости результатов, обнаружение кандидатов на конфликт, сохранение конкурирующих объяснений и формирование перечня различающих наблюдений без автоматического выбора победителя. 40 сценариев EXP-118, NOT_STARTED; L1, tests/CI not run.
