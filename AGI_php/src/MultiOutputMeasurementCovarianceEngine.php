@@ -77,7 +77,8 @@ final class MultiOutputMeasurementCovarianceEngine
                 $issues[] = $this->issue('INPUT_UNIT_CONTRACT_INVALID', 'input_quantities.' . $i);
                 continue;
             }
-            $scale = $this->differentialScale($from, $to, $kind);
+            $engineKind = $this->unitEngineKind($from, $to, $kind);
+            $scale = $this->differentialScale($from, $to, $engineKind);
             if (($scale['status'] ?? null) !== 'RESOLVED') {
                 $issues[] = $this->issue('INPUT_UNIT_CONVERSION_FAILED', 'input_quantities.' . $i, $scale);
                 continue;
@@ -85,7 +86,7 @@ final class MultiOutputMeasurementCovarianceEngine
             $inputScales[$i] = $scale['scale'];
             $valueConversion = $this->units->convert([
                 'value' => $input['value'], 'from_unit' => $from,
-                'to_unit' => $to, 'quantity_kind' => $kind,
+                'to_unit' => $to, 'quantity_kind' => $engineKind,
             ]);
             if (($valueConversion['status'] ?? null) !== 'CONVERTED') {
                 $issues[] = $this->issue('INPUT_VALUE_CONVERSION_FAILED', 'input_quantities.' . $i, $valueConversion);
@@ -117,7 +118,8 @@ final class MultiOutputMeasurementCovarianceEngine
                 $issues[] = $this->issue('OUTPUT_UNIT_CONTRACT_INVALID', 'output_quantities.' . $i);
                 continue;
             }
-            $scale = $this->differentialScale($from, $to, $kind);
+            $engineKind = $this->unitEngineKind($from, $to, $kind);
+            $scale = $this->differentialScale($from, $to, $engineKind);
             if (($scale['status'] ?? null) !== 'RESOLVED') {
                 $issues[] = $this->issue('OUTPUT_UNIT_CONVERSION_FAILED', 'output_quantities.' . $i, $scale);
                 continue;
@@ -133,7 +135,7 @@ final class MultiOutputMeasurementCovarianceEngine
                 } else {
                     $converted = $this->units->convert([
                         'value' => $output['value'], 'from_unit' => $from,
-                        'to_unit' => $to, 'quantity_kind' => $kind,
+                        'to_unit' => $to, 'quantity_kind' => $engineKind,
                     ]);
                     if (($converted['status'] ?? null) !== 'CONVERTED') {
                         $issues[] = $this->issue('OUTPUT_VALUE_CONVERSION_FAILED', 'output_quantities.' . $i, $converted);
@@ -196,9 +198,14 @@ final class MultiOutputMeasurementCovarianceEngine
             $targetJ[$i] = [];
             for ($j = 0; $j < $n; $j++) $targetJ[$i][$j] = $outputScales[$i] * $sourceJ[$i][$j] / $inputScales[$j];
         }
+        if (!$this->matrixHasShapeFinite($targetU, $n, $n) || !$this->matrixHasShapeFinite($targetJ, $m, $n)) {
+            $issues[] = $this->issue('NORMALIZED_MATRIX_NOT_FINITE', 'result.normalized_matrices');
+            return $this->report('NUMERIC_OR_COVARIANCE_FAILURE', $model, $issues, $warnings, null);
+        }
         $sourceUy = $this->multiply($this->multiply($sourceJ, $sourceU), $this->transpose($sourceJ));
         $targetUy = $this->multiply($this->multiply($targetJ, $targetU), $this->transpose($targetJ));
-        if (!$this->matrixFinite($targetUy) || !$this->symmetric($sourceUy, (float) $tolerance) || !$this->symmetric($targetUy, (float) $tolerance)
+        if (!$this->matrixHasShapeFinite($sourceUy, $m, $m) || !$this->matrixHasShapeFinite($targetUy, $m, $m)
+            || !$this->symmetric($sourceUy, (float) $tolerance) || !$this->symmetric($targetUy, (float) $tolerance)
             || !$this->positiveSemidefinite($sourceUy, (float) $tolerance) || !$this->positiveSemidefinite($targetUy, (float) $tolerance)) {
             $issues[] = $this->issue('OUTPUT_COVARIANCE_INVALID', 'result.output_covariance');
             return $this->report('NUMERIC_OR_COVARIANCE_FAILURE', $model, $issues, $warnings, null);
@@ -283,6 +290,21 @@ final class MultiOutputMeasurementCovarianceEngine
         return $this->report('CALCULATED', $model, $issues, $warnings, $details);
     }
 
+    /**
+     * Ordinary linear units can represent intervals without affine offsets.
+     * AL-186.16 reserves its interval kind for affine temperature intervals;
+     * route ordinary linear intervals through its offset-free linear path.
+     */
+    private function unitEngineKind(string $from, string $to, string $requested): string
+    {
+        if ($requested !== 'interval') return $requested;
+        $fromDescription = $this->units->describe($from);
+        $toDescription = $this->units->describe($to);
+        if (($fromDescription['unit']['kind'] ?? null) === 'linear'
+            && ($toDescription['unit']['kind'] ?? null) === 'linear') return 'linear';
+        return 'interval';
+    }
+
     private function differentialScale(string $from, string $to, string $kind): array
     {
         $zero = $this->units->convert(['value' => 0.0, 'from_unit' => $from, 'to_unit' => $to, 'quantity_kind' => $kind]);
@@ -351,9 +373,13 @@ final class MultiOutputMeasurementCovarianceEngine
         return true;
     }
 
-    private function matrixFinite(array $matrix): bool
+    private function matrixHasShapeFinite(array $matrix, int $rows, int $columns): bool
     {
-        foreach ($matrix as $row) foreach ($row as $value) if (!$this->finite($value)) return false;
+        if (!array_is_list($matrix) || count($matrix) !== $rows) return false;
+        foreach ($matrix as $row) {
+            if (!is_array($row) || !array_is_list($row) || count($row) !== $columns) return false;
+            foreach ($row as $value) if (!$this->finite($value)) return false;
+        }
         return true;
     }
 
