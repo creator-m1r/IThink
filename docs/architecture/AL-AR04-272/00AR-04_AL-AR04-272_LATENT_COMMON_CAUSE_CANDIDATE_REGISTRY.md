@@ -108,7 +108,7 @@ No fuzzy matching, unit conversion, alias resolution, automatic ontology lookup,
 
 ## 5. Candidate statuses
 
-- `DOMAIN_SUPPORTED_CANDIDATE_UNRANKED`: at least two declared distinct verified sources and independence groups, and declared temporal position BEFORE_ALL_TARGETS. This means provenance and temporal declarations meet the compiler's threshold; it is not scientific confirmation.
+- `PROVENANCE_COMPLETE_CANDIDATE_UNRANKED`: at least two declared distinct verified sources and independence groups, and declared temporal position BEFORE_ALL_TARGETS. This means provenance and temporal declarations meet the compiler's threshold; it is not scientific confirmation.
 - `PROVISIONAL_CANDIDATE_REQUIRES_REVIEW`: one verified source, no verified source provenance, a single declared independence group, concurrent temporal position or unknown temporal position.
 - `RETAINED_AS_ALTERNATIVE_NOT_COMMON_CAUSE`: declared candidate occurs AFTER_TARGETS, so it cannot serve as a temporally prior common cause for those target observations. It remains in the registry as a possible alternative mechanism, not silently deleted.
 
