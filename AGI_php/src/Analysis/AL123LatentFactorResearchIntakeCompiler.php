@@ -244,11 +244,16 @@ final class AL123LatentFactorResearchIntakeCompiler
                 throw new InvalidArgumentException('AL271_ORIGINAL_OBSERVATION_ID_INVALID');
             }
         }
+        $seenPredictionIds = [];
         foreach ($predictions as $prediction) {
             if (!is_array($prediction) || !is_string($prediction['prediction_id'] ?? null)
                 || trim($prediction['prediction_id']) === '') {
                 throw new InvalidArgumentException('AL271_ORIGINAL_PREDICTION_ID_INVALID');
             }
+            if (isset($seenPredictionIds[$prediction['prediction_id']])) {
+                throw new InvalidArgumentException('AL271_DUPLICATE_ORIGINAL_PREDICTION_ID');
+            }
+            $seenPredictionIds[$prediction['prediction_id']] = true;
         }
         $manifest = $assessment['input_manifest'] ?? null;
         if (!is_array($manifest)
