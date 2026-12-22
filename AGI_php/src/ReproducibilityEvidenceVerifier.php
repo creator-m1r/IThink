@@ -318,7 +318,8 @@ final class ReproducibilityEvidenceVerifier
                 $id = $ref['artifact_id'];
                 foreach (['original' => $original, 'replay' => $replay] as $runLabel => $record) {
                     $present = false;
-                    foreach (($record['inputs'] ?? []) as $runInput) {
+                    $runInputs = is_array($record['inputs'] ?? null) ? $record['inputs'] : [];
+                    foreach ($runInputs as $runInput) {
                         if (is_array($runInput) && ($runInput['artifact_id'] ?? null) === $id
                             && ($runInput['sha256'] ?? null) === ($ref['sha256'] ?? null)
                             && ($runInput['byte_length'] ?? null) === ($ref['byte_length'] ?? null)) {
@@ -422,7 +423,8 @@ final class ReproducibilityEvidenceVerifier
         $originalEnd = $this->timestamp($original['ended_at'] ?? null);
         $replayStart = $this->timestamp($replay['started_at'] ?? null);
         $afterOriginal = $planTime !== null && $originalEnd !== null && $planTime >= $originalEnd
-            && $declaredPlanTime !== null && $declaredPlanTime <= $planTime;
+            && $declaredPlanTime !== null && $declaredPlanTime >= $originalEnd
+            && $declaredPlanTime <= $planTime;
         $beforeReplay = $planTime !== null && $replayStart !== null && $planTime <= $replayStart;
         if (!$afterOriginal) {
             $issues[] = $this->issue('PLAN_REGISTRATION_NOT_AFTER_ORIGINAL_OR_CREATED_AT_MISMATCH', 'al182_events');
@@ -643,6 +645,7 @@ final class ReproducibilityEvidenceVerifier
         $payload = $this->toArray($event['payload'] ?? null) ?? [];
         $runId = $record['run_id'] ?? null;
         $hasStart = false;
+        $startSequence = null;
         foreach ($refs as $ref) {
             if (!is_array($ref) || !is_string($ref['event_id'] ?? null)
                 || !isset($eventIndex[$ref['event_id']])) {
@@ -653,9 +656,12 @@ final class ReproducibilityEvidenceVerifier
             if (($candidatePayload['run_id'] ?? null) === $runId
                 && ($candidate['event_type'] ?? null) === 'RUN_STARTED') {
                 $hasStart = true;
+                $startSequence = $candidate['sequence'] ?? null;
             }
         }
-        return $hasStart
+        $terminalSequence = $event['sequence'] ?? null;
+        return $hasStart && is_int($startSequence) && is_int($terminalSequence)
+            && $startSequence < $terminalSequence
             && ($payload['run_id'] ?? null) === $runId
             && in_array($event['event_type'] ?? null, ['RUN_COMPLETED', 'RUN_ABORTED'], true);
     }
