@@ -129,7 +129,7 @@ REPLICATION_LINKED, DATA_WITHDRAWAL_RECORDED, HYPOTHESIS_VERSION_SUPERSEDED ра
 12. Если violations не пусты — AL183_SEQUENCE_INVALID; иначе AL183_STATE_VALID.
 13. Всегда вернуть authorization_granted=false, experiment_executed=false, hypothesis_promoted=false.
 14. Не использовать текущую системную дату для вычисления истечения разрешения; сравнивать только timestamp RUN_STARTED с valid_from/valid_until.
-15. Для аудита сохранять AL183_VERSION, experiment_id, input_event_count, input_last_sequence, status, violations и warnings вместе со ссылкой на точный event-log head.
+15. Для аудита сохранять AL183_VERSION, experiment_id, input_event_count, input_last_sequence, source_head_hash, status, violations и warnings. Вызывающая сторона передаёт head hash только после успешной проверки AL-182; AL-183 проверяет его формат, но не пересчитывает hash chain.
 
 ## 6. Временная семантика
 
@@ -137,7 +137,7 @@ PROV constraints описывает event ordering отдельно от wall-cl
 
 ## 7. Выходная модель
 
-status; experiment_id; state; protocol_frozen; approved_authorization_count; run_states; active_run_ids; completed_run_ids; aborted_run_ids; analysis_count; result_count; open_review_request_ids; closed_review_request_ids; pending_deviation_run_ids; invalidated_run_ids; violations[]; warnings[]; source_event_count; source_last_sequence; authorization_granted=false; experiment_executed=false; hypothesis_promoted=false.
+status; experiment_id; state; protocol_frozen; approved_authorization_count; run_states; active_run_ids; completed_run_ids; aborted_run_ids; analysis_count; result_count; open_review_request_ids; closed_review_request_ids; pending_deviation_run_ids; invalidated_run_ids; violations[]; warnings[]; source_event_count; source_last_sequence; source_head_hash (optional SHA-256 reference to the AL-182 head already verified by the caller); authorization_granted=false; experiment_executed=false; hypothesis_promoted=false.
 
 Каждое violation содержит code, sequence, event_id, event_type, message и related_event_ids. Каждое warning содержит code, sequence и explanatory message.
 
