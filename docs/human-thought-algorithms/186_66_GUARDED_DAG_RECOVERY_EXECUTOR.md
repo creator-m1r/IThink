@@ -180,3 +180,8 @@ All scenarios remain NOT_STARTED until manually executed.
 ## 9. Maturity and limitations
 
 AL-186.66 is L1 implementation draft. Static source/documentation review only. PHP lint/runtime, MySQL migration/integration, lock-order and deadlock tests, concurrent attestation/application tests, transaction rollback tests, role-authentication integration, privilege tests, fault injection, manual EXP-118 scenarios, GitHub Actions and CI have not run. No automatic retries or DAG repairs are implemented.
+
+
+## AL-186.67 quorum hardening addendum
+
+The guarded executor now rejects a second matching-fingerprint SUPPORT attestation for a role already represented in the quorum (`DUPLICATE_SUPPORT_ROLE`). The decision ledger's evaluation path records duplicate roles and does not issue READY when one role has multiple SUPPORT attestations. This makes the executor's accepted approval set exactly one SUPPORT per required role, with three distinct actors. The change is included in the AL-186.67 stacked branch and has not been runtime-tested.
