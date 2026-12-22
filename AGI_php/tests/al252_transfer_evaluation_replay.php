@@ -272,4 +272,59 @@ $modifiedSupplementCheck = $binder->verifySupplement(
 );
 al252Check($modifiedSupplementCheck['status'] === 'AL254_SUPPLEMENT_DIGEST_MISMATCH', 'supplement tampering is rejected');
 
+
+$packageRoot = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'ithink-al254-' . bin2hex(random_bytes(6));
+$artifactRoot = $packageRoot . DIRECTORY_SEPARATOR . 'artifact-store';
+$packageDirectory = $packageRoot . DIRECTORY_SEPARATOR . 'packages';
+mkdir($artifactRoot . DIRECTORY_SEPARATOR . 'experiment', 0770, true);
+mkdir($packageDirectory, 0770, true);
+file_put_contents($artifactRoot . DIRECTORY_SEPARATOR . 'experiment' . DIRECTORY_SEPARATOR . 'ART-252-01', 'AL252 synthetic input');
+
+$al186PackageBundle = $al186IncompleteBundle;
+$al186PackageBundle['artifact_bytes'] = ['ART-252-01' => 'AL252 synthetic input'];
+$packageBoundEvidence = $binder->buildSupplement($fixture['events'], $fixture['head_hash'], $al186PackageBundle);
+al252Check($packageBoundEvidence['status'] === 'AL254_EVIDENCE_BINDING_INCOMPLETE', 'AL-254 creates a bounded supplement when AL-186 evidence is incomplete');
+
+$al183Projection = (new \\IThink\\AgiPhp\\ExperimentalStateProjector())->project($fixture['events'], $fixture['head_hash']);
+$al184ArtifactReport = (new \\IThink\\AgiPhp\\ArtifactEvidenceVerifier(
+    new \\IThink\\AgiPhp\\ArtifactStoreResolver($artifactRoot)
+))->verify($fixture['events'], $fixture['head_hash']);
+$localLedgerHead = [
+    'status' => 'AL182_INTEGRITY_VERIFIED_LOCAL',
+    'experiment_id' => 'EXP-252-01',
+    'event_count' => count($fixture['events']),
+    'head_hash' => $fixture['head_hash'],
+];
+$al185Packager = new \\IThink\\AgiPhp\\ResearchObjectPackager(
+    new \\IThink\\AgiPhp\\ArtifactStoreResolver($artifactRoot)
+);
+$portableResearchObject = $al185Packager->build(
+    $fixture['events'],
+    $localLedgerHead,
+    $al183Projection,
+    $al184ArtifactReport,
+    $packageDirectory,
+    'EXP-252-AL254',
+    $packageBoundEvidence['supplemental_payloads']
+);
+al252Check(in_array($portableResearchObject['status'], ['AL185_PACKAGE_CREATED', 'AL185_INCOMPLETE_PACKAGE_CREATED'], true), 'AL-185 builds the existing BagIt/RO-Crate with AL-254 supplemental evidence');
+$portableVerification = $binder->verifyResearchObjectPackage($portableResearchObject['package_path']);
+al252Check($portableVerification['status'] === 'AL254_RESEARCH_OBJECT_VERIFIED', 'AL-254 replays transfer and AL-186 evidence from the portable AL-185 package without source database');
+$removePackageTree = static function (string $path) use (&$removePackageTree): void {
+    if (is_link($path) || is_file($path)) {
+        @unlink($path);
+        return;
+    }
+    if (!is_dir($path)) {
+        return;
+    }
+    foreach (scandir($path) ?: [] as $entry) {
+        if ($entry !== '.' && $entry !== '..') {
+            $removePackageTree($path . DIRECTORY_SEPARATOR . $entry);
+        }
+    }
+    @rmdir($path);
+};
+$removePackageTree($packageRoot);
+
 echo "PASS: AL-252 transfer evaluation replay checks\n";
