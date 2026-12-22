@@ -323,6 +323,32 @@ The CLI initializes a local SQLite database at `var/memory/ithink.sqlite` and pa
 The Engine's episodic buffer and structured rule store use SQL when a repository is injected. Tests or isolated callers that instantiate `Engine` without a repository retain the in-memory adapter. This is a deliberate dependency-injection boundary, not a second production knowledge store.
 
 
+## Experimental event history (AL-182)
+
+Migration 009 is installed by `MemoryDatabase::installSchema()`. `ExperimentEventLedger` records experiment registration, protocol/version references, authorization records, actions, deviations, observations, measurements, artifact digests, corrections, analysis and review requests. Event rows are append-only in SQLite; the current head is a compare-and-swap index. Corrections are new events and never rewrite old event payloads.
+
+```php
+use IThink\\AgiPhp\\Memory\\MemoryDatabase;
+use IThink\\AgiPhp\\ExperimentEventLedger;
+
+$pdo = MemoryDatabase::connectFromConfig();
+$database = new MemoryDatabase($pdo);
+$database->installSchema();
+$ledger = new ExperimentEventLedger($pdo);
+
+$created = $ledger->createExperiment(
+    'EXP-001', '2026-12-22T10:00:00Z', 'researcher-1',
+    'Register approved protocol run.',
+    ['id' => 'H-001', 'version' => '3'],
+    ['id' => 'P-001', 'version' => '1'],
+    'EV-001'
+);
+
+$integrity = $ledger->verifyIntegrity('EXP-001');
+```
+
+A successful local integrity check is not proof of authenticity, scientific validity, or protection against a privileged database administrator. L1 does not execute experiments, authorize actions, verify physical instruments, or promote hypotheses. See [AL-182](../docs/human-thought-algorithms/182_APPEND_ONLY_EXPERIMENTAL_EVENT_HISTORY_AND_EVIDENCE_LINEAGE.md), [Research 10](../docs/sources/10_EXPERIMENTAL_DATA_PROVENANCE_EVENT_SOURCING_AND_INTEGRITY.md) and [EXP-114](../docs/experiments/114_AL182_EXPERIMENT_EVENT_LEDGER_VALIDATION_PLAN.md).
+
 ## Repository document memory
 
 Full Markdown/TXT knowledge documents can be imported explicitly into SQL:
