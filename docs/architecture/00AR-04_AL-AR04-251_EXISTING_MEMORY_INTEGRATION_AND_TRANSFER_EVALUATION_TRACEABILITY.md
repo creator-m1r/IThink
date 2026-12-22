@@ -368,4 +368,4 @@ ForecastLedger AL-85 — полезный локальный пример для
 
 ## 8. Реальный статус
 
-Этот документ — интеграционная спецификация по чтению репозитория. Он не утверждает, что AL-250 уже подключён к SQL или что runtime vertical slice прошёл тесты. Следующий этап — реализация read-only adapter и deterministic replay harness, затем append-only writer под текущий AL-182 contract, с отдельными тестами и без новых migrations.
+Этот документ — интеграционная спецификация по чтению репозитория. Он не утверждает, что AL-250 уже подключён к SQL или что runtime vertical slice прошёл тесты. Следующий этап AL-252 реализует read-only transfer replay поверх AL-182/AL-183; см. [AL-AR04-252](00AR-04_AL-AR04-252_DETERMINISTIC_TRANSFER_EVALUATION_REPLAY.md) и [EXP-128](../experiments/128_AL252_DETERMINISTIC_TRANSFER_REPLAY_VALIDATION_PLAN.md). Append-only writer остаётся отдельной последующей стадией и требует review.
