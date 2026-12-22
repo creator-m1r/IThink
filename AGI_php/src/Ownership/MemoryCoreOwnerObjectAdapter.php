@@ -70,6 +70,8 @@ final class MemoryCoreOwnerObjectAdapter implements OwnerObjectAdapterInterface
                     'namespace' => is_string($record['namespace_key'] ?? null) ? $record['namespace_key'] : null,
                     'record_status' => is_string($record['lifecycle_status'] ?? null) ? $record['lifecycle_status'] : null,
                     'version_no' => $record['version_no'],
+                    'current_revision_id' => is_int($record['current_version'] ?? null) ? $record['current_version'] : (int) ($record['current_version'] ?? 0),
+                    'lifecycle_status' => is_string($record['lifecycle_status'] ?? null) ? $record['lifecycle_status'] : null,
                     'version_created_at' => $record['version_created_at'] ?? null,
                     'version_created_by' => $record['version_created_by'] ?? null,
                     'change_reason' => $record['change_reason'] ?? null,
