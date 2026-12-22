@@ -30,6 +30,12 @@ final class AcceptanceCriteriaEvaluator
      */
     public function evaluate(array $plan, array $original, array $replay, array $artifactBytes): array
     {
+        if (!$this->planDigestValid($plan)) {
+            return $this->report('NOT_EVALUATED', [], [[
+                'code' => 'REPLAY_PLAN_DIGEST_INVALID_OR_MISSING',
+                'path' => 'plan_sha256',
+            ]]);
+        }
         $criteria = $plan['acceptance_criteria'] ?? null;
         if (!is_array($criteria) || !array_is_list($criteria) || $criteria === []) {
             return $this->report('NOT_EVALUATED', [], [[
@@ -428,6 +434,21 @@ final class AcceptanceCriteriaEvaluator
         }
 
         return ['status' => 'UNSUPPORTED', 'details' => []];
+    }
+
+    private function planDigestValid(array $plan): bool
+    {
+        $claimed = $plan['plan_sha256'] ?? null;
+        if (!is_string($claimed) || preg_match('/^[a-f0-9]{64}$/', $claimed) !== 1) {
+            return false;
+        }
+        $copy = $plan;
+        unset($copy['plan_sha256']);
+        try {
+            return hash_equals($claimed, hash('sha256', ReplayPlanValidator::canonicalJson($copy)));
+        } catch (\\Throwable) {
+            return false;
+        }
     }
 
     private function profileDigestValid(array $profile): bool
