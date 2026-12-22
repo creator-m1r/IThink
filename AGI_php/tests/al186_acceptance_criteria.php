@@ -86,6 +86,10 @@ al186AcceptanceCheck($passReport['results'][0]['status'] === 'PASS', 'LTE thresh
 al186AcceptanceCheck($passReport['results'][0]['details']['replay']['source']['sha256'] === hash('sha256', $pass['bytes']['ART-REPLAY-MEASUREMENT']), 'report pins the replay measurement to exact artifact bytes');
 al186AcceptanceCheck($passReport['claims']['measurements_extracted_from_verified_output_bytes'] === true, 'positive evaluation records artifact-bound extraction');
 al186AcceptanceCheck($passReport['claims']['scientific_validity_verified'] === false, 'passing criteria never claims scientific validity');
+$sameMeasurementArtifact = $pass;
+$sameMeasurementArtifact['plan']['acceptance_criteria'][0]['measurement_binding']['replay']['artifact_id'] = 'ART-ORIGINAL-MEASUREMENT';
+al186AcceptanceCheck($evaluator->evaluate($sameMeasurementArtifact['plan'], $sameMeasurementArtifact['original'], $sameMeasurementArtifact['replay'], $sameMeasurementArtifact['bytes'])['status'] === 'NOT_EVALUATED', 'evaluator rejects one artifact instance reused for both runs');
+
 
 $fail = al186AcceptanceFixture('LTE', 0.001, $baseOriginal, ['value' => 0.002, 'unit' => 'm']);
 $failReport = $evaluator->evaluate($fail['plan'], $fail['original'], $fail['replay'], $fail['bytes']);
@@ -205,4 +209,4 @@ $multiWithUncertaintyReport = $evaluator->evaluate($multiWithUncertainty['plan']
 al186AcceptanceCheck($multiWithUncertaintyReport['status'] === 'INDETERMINATE', 'aggregate does not hide an indeterminate criterion behind a separate failure');
 al186AcceptanceCheck($multiWithUncertaintyReport['indeterminate_count'] === 1, 'mixed aggregate preserves indeterminate count');
 
-echo "AL-186 acceptance criteria harness: 37 assertions authored.\n";
+echo "AL-186 acceptance criteria harness: 38 assertions authored.\n";
