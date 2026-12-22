@@ -289,7 +289,7 @@ The analyzer does not output the value of covariance(a,c).
 
 Let n be the number of nodes, m the number of specified off-diagonal pairs and q the number of maximal cliques.
 - Graph construction: O(n+m) expected.
-- MCS and PEO validation: O(n+m) with adjacency-set operations, excluding implementation-language hash overhead.
+- MCS selection: O(n²+m) in this straightforward implementation because each selection scans all unselected vertices; PEO validation: O(n+m) expected with adjacency-set membership checks.
 - Bron–Kerbosch maximal-clique enumeration: exponential worst case; bounded by \`max_clique_search_steps\`.
 - Clique-intersection candidate construction: O(q² * c), where c is intersection processing cost.
 - Kruskal forest: O(q² log q) candidate sorting in the current implementation.
