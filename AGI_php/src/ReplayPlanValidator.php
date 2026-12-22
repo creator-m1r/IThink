@@ -338,6 +338,22 @@ final class ReplayPlanValidator
             if (!$this->nonEmpty($item['uncertainty_model'] ?? null)) {
                 $issues[] = $this->issue('UNCERTAINTY_MODEL_REQUIRED', $path . '.uncertainty_model');
             }
+            $binding = $item['measurement_binding'] ?? null;
+            if (!is_array($binding)
+                || !is_array($binding['original'] ?? null)
+                || !is_array($binding['replay'] ?? null)) {
+                $issues[] = $this->issue('MEASUREMENT_BINDING_INVALID', $path . '.measurement_binding');
+            } else {
+                foreach (['original', 'replay'] as $side) {
+                    $reference = $binding[$side];
+                    if (!$this->nonEmpty($reference['artifact_id'] ?? null)) {
+                        $issues[] = $this->issue('MEASUREMENT_ARTIFACT_ID_REQUIRED', $path . '.measurement_binding.' . $side . '.artifact_id');
+                    }
+                    if (!$this->validJsonPointer($reference['json_pointer'] ?? null)) {
+                        $issues[] = $this->issue('MEASUREMENT_JSON_POINTER_INVALID', $path . '.measurement_binding.' . $side . '.json_pointer');
+                    }
+                }
+            }
         }
     }
 
