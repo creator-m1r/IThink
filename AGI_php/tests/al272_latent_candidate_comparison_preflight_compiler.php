@@ -296,4 +296,11 @@ al272Rejects(static fn() => $compiler->compile($i,$id,$r,$c,$missingBayesPrior),
 $wrongMethod=$p; $wrongMethod['comparison_criteria'][0]['method']='UNDECLARED';
 al272Rejects(static fn() => $compiler->compile($i,$id,$r,$c,$wrongMethod), 'unknown comparison method rejected', 'AL272_COMPARISON_CRITERION_INVALID');
 
-echo "AL-272 latent candidate comparison preflight harness: 74 assertions authored; NOT RUN.\n";
+$duplicateAssumption=$c; $duplicateAssumption[0]['assumptions'][]=$duplicateAssumption[0]['assumptions'][0];
+al272Rejects(static fn() => $compiler->compile($i,$id,$r,$duplicateAssumption,$p), 'duplicate candidate assumption ID rejected', 'AL272_DUPLICATE_CANDIDATE_ASSUMPTION_ID');
+$duplicateImplication=$c; $duplicateImplication[0]['falsifiable_implications'][]=$duplicateImplication[0]['falsifiable_implications'][0];
+al272Rejects(static fn() => $compiler->compile($i,$id,$r,$duplicateImplication,$p), 'duplicate candidate implication ID rejected', 'AL272_DUPLICATE_CANDIDATE_IMPLICATION_ID');
+$duplicateModelCandidate=$p; $duplicateModelCandidate['candidate_models'][0]['candidate_ids']=['LF-1','LF-1'];
+al272Rejects(static fn() => $compiler->compile($i,$id,$r,$c,$duplicateModelCandidate), 'duplicate model candidate binding rejected', 'AL272_DUPLICATE_MODEL_CANDIDATE_ID');
+
+echo "AL-272 latent candidate comparison preflight harness: 77 assertions authored; NOT RUN.\n";
