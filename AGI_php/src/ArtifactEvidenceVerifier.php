@@ -3,7 +3,6 @@ declare(strict_types=1);
 
 namespace IThink\AgiPhp;
 
-use RuntimeException;
 use Throwable;
 
 /**
@@ -305,7 +304,7 @@ final class ArtifactEvidenceVerifier
                 $lineageReports[$id] = $graph->ancestorReport('artifact:' . $id);
             }
             $acyclic = true;
-        } catch (\\InvalidArgumentException $exception) {
+        } catch (\InvalidArgumentException $exception) {
             $cycleCount = 1;
             $acyclic = false;
             $violations[] = $this->issue('LINEAGE_GRAPH_INVALID', 0, null, $exception->getMessage());
