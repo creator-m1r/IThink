@@ -145,8 +145,9 @@ al27269Check(al27269HasCode($validator->validate($bad), 'DID_UNKNOWN_FIELD'), 'u
 
 $bad = $valid;
 $bad['inputs'][0]['content_hash'] = str_repeat('0', 64);
-al27269Check(al27269HasCode($validator->validate($bad), 'DID_NODE_INPUT_HASH_MISMATCH') === false, 'input hash is syntactically checked without pretending to resolve external content');
-al27269Check($validator->validate($bad)['valid'] === true, 'external hash verification is explicitly outside this pure structural validator');
+$bad['nodes'][0]['content_hash'] = str_repeat('0', 64);
+al27269Check(al27269HasCode($validator->validate($bad), 'DID_NODE_INPUT_HASH_MISMATCH') === false, 'node and input envelope hashes remain internally consistent');
+al27269Check($validator->validate($bad)['valid'] === true, 'external hash resolution is explicitly outside this pure structural validator');
 
 $bad = $valid;
 $bad['nodes'][1]['epistemic_type'] = 'VALIDATED_RESULT';
