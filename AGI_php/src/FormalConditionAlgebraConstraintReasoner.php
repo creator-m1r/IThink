@@ -216,7 +216,7 @@ final class FormalConditionAlgebraConstraintReasoner
     {
         if (array_key_exists('bool', $node)) return $node['bool'];
         if (array_key_exists('var', $node)) return array_key_exists($node['var'], $context) ? null : null;
-        if (array_key_exists('value', $node)) return null;
+        if (array_key_exists('value', $node) || array_key_exists('set', $node)) return null;
         $op = $node['op'];
         if ($op === 'exists') return array_key_exists($node['var'], $context);
         if ($op === 'not') {
@@ -256,7 +256,7 @@ final class FormalConditionAlgebraConstraintReasoner
 
     private function resolveOperand(array $node, array $context): array
     {
-        if (array_key_exists('value', $node)) return ['known' => true, 'value' => $node['value']];
+        if (array_key_exists('value', $node)) return ['known' => true, 'value' => $node['value']];\n        if (array_key_exists('set', $node)) return ['known' => true, 'value' => $node['set']];
         if (array_key_exists('var', $node) && array_key_exists($node['var'], $context)) {
             return ['known' => true, 'value' => $context[$node['var']]];
         }
