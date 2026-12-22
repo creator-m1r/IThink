@@ -64,3 +64,8 @@ All scenarios remain NOT_STARTED until manually executed.
 ## 9. Maturity
 
 AL-186.63 is L1 implementation draft. Static source/documentation review only. PHP lint/runtime, MySQL migration execution, integration, two-connection concurrency, crash/fault injection, manual EXP-118 scenarios, GitHub Actions and CI have not run.
+
+
+## AL-186.66 concurrency hardening addendum
+
+AL-186.66 requires a per-model serialization point during guarded evidence reconstruction. Accordingly, the repository's `commitNode()` and `createBranch()` now acquire `SELECT root_node_id ... FOR UPDATE` on the canonical `ithink_knowledge_dag_models` row before locking a branch. The guarded executor acquires the same model-row lock first. This prevents a commit on another branch of the same model from changing the DAG between evidence reinspection and recovery application. This is a source-level concurrency hardening included in the AL-186.66 stacked branch; it has not been runtime-tested.
