@@ -1,0 +1,118 @@
+<?php
+declare(strict_types=1);
+
+namespace IThink\AgiPhp;
+
+use Throwable;
+
+/**
+ * AL-261 provider that delegates only to explicitly registered, versioned
+ * adapters for existing IThink algorithms.
+ *
+ * It never substitutes a generic score, invents evidence references, or
+ * upgrades a delegated result. AL-261 remains responsible for the final
+ * evidence-reference validation and verdict reduction.
+ */
+final class AlgorithmBackedScientificClaimAssessmentProvider implements ScientificClaimAssessmentProvider
+{
+    public const VERSION = 'AL-AR04-262-PROVIDER-0.1.0';
+
+    public function __construct(
+        private readonly ScientificAssessmentAdapterRegistry $registry
+    ) {
+    }
+
+    /** @param array<string,mixed> $claim
+     *  @param array<string,mixed> $context
+     *  @return array<string,mixed>
+     */
+    public function assessDimension(string $dimension, array $claim, array $context): array
+    {
+        $adapter = $this->registry->resolve($dimension);
+        if ($adapter === null) {
+            return $this->indeterminate(
+                'UNBOUND_DIMENSION:' . $dimension,
+                '1.0.0',
+                ['No existing algorithm adapter is registered for this dimension.']
+            );
+        }
+
+        $missing = [];
+        foreach ($adapter->requiredContextKeys() as $key) {
+            if (!array_key_exists($key, $context) || $context[$key] === null) {
+                $missing[] = $key;
+            }
+        }
+        if ($missing !== []) {
+            return $this->indeterminate(
+                $adapter->algorithmId(),
+                $adapter->algorithmVersion(),
+                ['Required adapter inputs are missing: ' . implode(', ', $missing)]
+            );
+        }
+
+        try {
+            $result = $adapter->assess($claim, $context);
+        } catch (Throwable $error) {
+            return $this->indeterminate(
+                $adapter->algorithmId(),
+                $adapter->algorithmVersion(),
+                ['Delegated algorithm raised ' . $error::class . '.']
+            );
+        }
+
+        if (!is_array($result)) {
+            return $this->indeterminate(
+                $adapter->algorithmId(),
+                $adapter->algorithmVersion(),
+                ['Delegated algorithm returned a non-array result.']
+            );
+        }
+
+        if ((isset($result['provider_id']) && $result['provider_id'] !== $adapter->algorithmId())
+            || (isset($result['provider_version']) && $result['provider_version'] !== $adapter->algorithmVersion())) {
+            return $this->indeterminate(
+                $adapter->algorithmId(),
+                $adapter->algorithmVersion(),
+                ['Delegated result identity does not match the registered adapter identity.']
+            );
+        }
+
+        unset($result['provider_id'], $result['provider_version']);
+        $result['provider_id'] = $adapter->algorithmId();
+        $result['provider_version'] = $adapter->algorithmVersion();
+
+        foreach (['findings', 'evidence_refs', 'assumptions', 'limitations'] as $field) {
+            if (!isset($result[$field]) || !is_array($result[$field]) || !array_is_list($result[$field])) {
+                return $this->indeterminate(
+                    $adapter->algorithmId(),
+                    $adapter->algorithmVersion(),
+                    ['Delegated result has invalid or missing list field: ' . $field]
+                );
+            }
+        }
+        if (!in_array($result['status'] ?? null, ['PASS', 'CONCERN', 'FAIL', 'INDETERMINATE', 'NOT_APPLICABLE'], true)) {
+            return $this->indeterminate(
+                $adapter->algorithmId(),
+                $adapter->algorithmVersion(),
+                ['Delegated result has an unsupported status.']
+            );
+        }
+
+        return $result;
+    }
+
+    /** @return array<string,mixed> */
+    private function indeterminate(string $id, string $version, array $limitations): array
+    {
+        return [
+            'status' => 'INDETERMINATE',
+            'provider_id' => $id,
+            'provider_version' => $version,
+            'findings' => [],
+            'evidence_refs' => [],
+            'assumptions' => [],
+            'limitations' => $limitations,
+        ];
+    }
+}
