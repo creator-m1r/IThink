@@ -776,8 +776,7 @@ final class ResearchObjectPackager
 
     private function currentStagePath(string $relative): string
     {
-        // The current working directory is not used; this method is replaced
-        // by a stable package-root lookup set during each build.
+        // Resolve a payload path only inside the active private staging directory.
         if ($this->activeStage === null) {
             throw new \LogicException('PACKAGE_STAGE_NOT_ACTIVE');
         }
