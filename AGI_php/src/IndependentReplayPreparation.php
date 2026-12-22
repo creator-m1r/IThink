@@ -7,7 +7,7 @@ namespace IThink\AgiPhp;
  * AL-255 — prepares a sealed, offline replay request without executing it.
  *
  * The class validates the original run, source history, frozen workflow,
- * preregistered AL-186 ReplayPlan and exact input bytes. It emits a portable
+ * preregistered AL-186 ReplayPlan and exact original-run artifact closure (inputs, outputs and logs). It emits a portable
  * request descriptor. It never starts a process, installs dependencies,
  * accesses the network, writes SQL, or claims that replay occurred.
  */
