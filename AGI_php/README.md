@@ -848,6 +848,6 @@ The adapter pins evidence references as exact `evidence_id@version` values from 
 
 The adapter returns only `CONCERN` for a complete coded matrix or `INDETERMINATE` when matrix cells, coder assignments or operationalization are unresolved. It never returns PASS, ranks hypotheses, generates probabilities, selects a winner, interprets source content, executes experiments or promotes knowledge.
 
-Focused harness: 17 assertions authored, NOT RUN. EXP-139: 40 scenarios, NOT_STARTED. PHP lint, full suite and CI NOT RUN.
+Focused harness: 19 assertions authored, NOT RUN. EXP-139: 40 scenarios, NOT_STARTED. PHP lint, full suite and CI NOT RUN.
 
 See [AL-263 architecture](../docs/architecture/AL-AR04-263/00AR-04_AL-AR04-263_AL231_COMPETING_HYPOTHESIS_ASSESSMENT_ADAPTER.md) and [EXP-139](../docs/experiments/139_AL263_AL231_COMPETING_HYPOTHESIS_ADAPTER_VALIDATION_PLAN.md).
