@@ -773,7 +773,7 @@ Implemented initial PHP slice:
 Run the acceptance evaluator harness locally with `php tests/al186_acceptance_criteria.php`; run the end-to-end evidence harness with `php tests/al186_reproducibility_evidence.php`; run all registered tests with `php tests/run.php`. These commands are documented for the owner; they have not been run in this work session.
 
 Focused harnesses:
-- `tests/al186_environment_manifest.php` — 21 assertions.
+- `tests/al186_environment_manifest.php` — 20 assertions.
 - `tests/al186_workflow_definition.php` — 16 assertions.
 - `tests/al186_execution_record.php` — 34 assertions.
 - `tests/al186_replay_plan.php` — 48 assertions.
@@ -811,4 +811,4 @@ AL-259 `IndependentReplayExecutionVerifier` is a read-only verifier for detached
 
 Verdicts are bounded to one original run, one replay run, one sealed ReplayPlan and its declared criteria: REPRODUCED, PARTIAL, NOT_REPRODUCED, INCONCLUSIVE or INVALID_EVIDENCE. Reproduction never establishes scientific validity, hypothesis truth or universal reproducibility and never promotes knowledge.
 
-The focused harness contains 21 authored preflight assertions and remains NOT RUN. EXP-136's 40 scenarios remain NOT_STARTED. No PHP lint, full suite or CI was run. See [AL-260 architecture](../docs/architecture/AL-AR04-260/00AR-04_AL-AR04-260_INDEPENDENT_SCIENTIFIC_REPRODUCTION_COMPARATOR.md) and [EXP-136](../docs/experiments/136_AL260_INDEPENDENT_SCIENTIFIC_REPRODUCTION_VALIDATION_PLAN.md).
+The focused harness contains 20 authored preflight assertions and remains NOT RUN. EXP-136's 40 scenarios remain NOT_STARTED. No PHP lint, full suite or CI was run. See [AL-260 architecture](../docs/architecture/AL-AR04-260/00AR-04_AL-AR04-260_INDEPENDENT_SCIENTIFIC_REPRODUCTION_COMPARATOR.md) and [EXP-136](../docs/experiments/136_AL260_INDEPENDENT_SCIENTIFIC_REPRODUCTION_VALIDATION_PLAN.md).
