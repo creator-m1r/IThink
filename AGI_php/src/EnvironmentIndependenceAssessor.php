@@ -303,7 +303,7 @@ final class EnvironmentIndependenceAssessor
 
     private function evaluateRequirements(mixed $requirements, array $dimensions): array
     {
-        if (!is_array($requirements) || !array_is_list($requirements)) {
+        if (!is_array($requirements) || !array_is_list($requirements) || $requirements === []) {
             return ['status' => 'NOT_EVALUATED', 'items' => []];
         }
         $items = [];
