@@ -122,7 +122,7 @@ php tests/al252_transfer_evaluation_replay.php
 # AL-185 packager harness (35 authored assertions; NOT RUN)
 php tests/al185_research_object_packager.php
 
-# Full AL-186 reproducibility evidence harness (NOT RUN)
+# AL-186/AL-255 reproducibility evidence + replay preparation harness (41 authored assertions; NOT RUN)
 php tests/al186_reproducibility_evidence.php
 
 # Focused AL-183 experimental lifecycle state projector checks
@@ -176,6 +176,7 @@ AGI_php/
 │   ├── ExperimentEventLedger.php # AL-182 SQLite append-only, hash-chained experimental event history
 │   ├── TransferEvaluationReplay.php # AL-252 read-only AL-182/AL-183/AL-250 transfer evaluation replay
 │   ├── TransferEvaluationEvidenceBinder.php # AL-254 binds AL-252 report to AL-185 package and AL-186 evidence
+│   ├── IndependentReplayPreparation.php # AL-255 validates original evidence and seals a pre-execution replay request
 │   ├── ExperimentalStateProjector.php # AL-183 deterministic replay and lifecycle transition validator
 │   ├── ArtifactStoreResolver.php # confined local artifact-store:// locator resolver
 │   ├── ArtifactEvidenceVerifier.php # AL-184 streaming SHA-256/length and lineage audit
@@ -773,7 +774,7 @@ Focused harnesses:
 - `tests/al186_replay_plan.php` — 48 assertions.
 - `tests/al186_environment_independence.php` — 33 assertions.
 - `tests/al186_reproduction_comparator.php` — 29 assertions.
-- `tests/al186_reproducibility_evidence.php` — 36 assertions.
+- `tests/al186_reproducibility_evidence.php` — 41 assertions (includes 5 AL-255 preparation checks).
 - `tests/al186_reproducibility_report.php` — 45 assertions.
 - `tests/al186_acceptance_criteria.php` — 39 assertions.
 - All nine are registered in `tests/run.php`; 302 assertions are authored but have not been executed.
