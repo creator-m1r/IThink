@@ -97,13 +97,13 @@ final class ReproducibilityReportBuilder
         $sourceClaims = is_array($evidenceReport['claims'] ?? null) ? $evidenceReport['claims'] : [];
         $verdict = $this->mapVerdict($sourceStatus, $assessment);
         if ($verdict === 'REPRODUCED_WITHIN_DECLARED_SCOPE'
-            && ($sourceClaims['reproduction_established'] ?? false) !== true) {
+            && !$this->sourcePositiveVerdictIsConsistent($evidenceReport)) {
             $verdict = 'NOT_ESTABLISHED';
             $sourceWarnings[] = [
                 'finding_id' => 'SOURCE-FINDING-VERDICT-CONFLICT',
-                'code' => 'SOURCE_VERDICT_CLAIM_INCONSISTENT',
-                'path' => 'claims.reproduction_established',
-                'details' => [],
+                'code' => 'SOURCE_VERDICT_EVIDENCE_CONFLICT',
+                'path' => 'status',
+                'details' => ['reason' => 'Positive status conflicts with one or more required source-report fields.'],
             ];
         }
         $acceptance = is_array($evidenceReport['acceptance_criteria'] ?? null)
@@ -206,6 +206,42 @@ final class ReproducibilityReportBuilder
             // The fixed fallback is deliberately returned without a digest.
         }
         return $report;
+    }
+
+    private function sourcePositiveVerdictIsConsistent(array $source): bool
+    {
+        if (($source['claims']['reproduction_established'] ?? false) !== true
+            || ($source['issues'] ?? null) !== []
+            || ($source['required_match_comparisons']['status'] ?? null) !== 'ALL_MATCHED'
+            || ($source['acceptance_criteria']['criterion_count'] ?? null) !== 0
+            || ($source['artifact_verification']['status'] ?? null) !== 'VERIFIED') {
+            return false;
+        }
+        $requiredChecks = [
+            'original_record_valid',
+            'replay_record_valid',
+            'original_manifest_valid',
+            'replay_manifest_valid',
+            'workflow_valid',
+            'workflow_definition_digest_valid',
+            'replay_plan_valid',
+            'record_links_valid',
+            'manifest_digests_valid',
+            'artifact_bytes_verified',
+            'al182_history_valid',
+            'plan_event_references_valid',
+            'record_event_references_valid',
+            'original_record_head_matches_event_refs',
+            'replay_record_head_matches_event_refs',
+            'plan_preregistered_before_replay',
+            'plan_created_after_original',
+        ];
+        foreach ($requiredChecks as $name) {
+            if (($source['checks'][$name] ?? null) !== true) {
+                return false;
+            }
+        }
+        return true;
     }
 
     private function mapVerdict(string $status, string $assessment): string
