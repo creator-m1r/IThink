@@ -72,7 +72,7 @@ final class TruthMaintenanceSystem
                 $statuses[$id] = 'CONFLICTED';
             } elseif (isset($supported[$id])) {
                 $statuses[$id] = 'SUPPORTED';
-            } elseif (isset($compiled['active_fact_ids_seen'][$id])) {
+            } elseif (isset($compiled['conclusion_ids'][$id])) {
                 $statuses[$id] = 'UNSUPPORTED';
             } else {
                 $statuses[$id] = 'UNKNOWN';
@@ -186,6 +186,7 @@ final class TruthMaintenanceSystem
         }
 
         $ruleMap = [];
+        $conclusionIds = [];
         foreach ($rules as $i=>$rule) {
             if (!is_array($rule) || !is_string($rule['rule_id'] ?? null)
                 || trim($rule['rule_id']) === ''
@@ -214,6 +215,7 @@ final class TruthMaintenanceSystem
             if (!$valid) continue;
             $conclusion = $rule['conclusion_id'];
             $propositions[$conclusion] = true;
+            $conclusionIds[$conclusion] = true;
             $ruleMap[$id] = [
                 'rule_id'=>$id,
                 'conclusion_id'=>$conclusion,
@@ -240,6 +242,7 @@ final class TruthMaintenanceSystem
             'propositions'=>$propositions,
             'active_facts'=>$activeFacts,
             'active_fact_ids_seen'=>$activeSeen,
+            'conclusion_ids'=>$conclusionIds,
             'rules'=>array_values($ruleMap),
             'contradictions'=>$contradictions,
             'issues'=>$issues,
