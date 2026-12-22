@@ -59,6 +59,7 @@ $events = [[
 $ledgerIntegrity = [
     'status' => 'AL182_INTEGRITY_VERIFIED_LOCAL',
     'head_hash' => $headHash,
+    'experiment_id' => 'EXP-185-01',
     'event_count' => 1,
 ];
 $lifecycle = [
@@ -131,6 +132,11 @@ $badHead['head_hash'] = str_repeat('f', 64);
 $headMismatch = $packager->build($events, $badHead, $lifecycle, $artifactEvidence, $packages, 'EXP-185-03');
 al185Check($headMismatch['status'] === 'AL185_FAILED', 'different source heads cannot be combined');
 al185Check($headMismatch['error'] === 'AL183_PROJECTION_NOT_VALID_OR_NOT_PINNED_TO_HEAD', 'head mismatch is diagnosed at the lifecycle boundary');
+
+$wrongExperiment = $lifecycle;
+$wrongExperiment['experiment_id'] = 'EXP-OTHER';
+$experimentMismatch = $packager->build($events, $ledgerIntegrity, $wrongExperiment, $artifactEvidence, $packages, 'EXP-185-SCOPE');
+al185Check($experimentMismatch['error'] === 'EXPERIMENT_ID_SCOPE_MISMATCH', 'AL-182 and AL-183 experiment identities must match');
 
 $badLifecycle = $lifecycle;
 $badLifecycle['status'] = 'AL183_SEQUENCE_INVALID';
