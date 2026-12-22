@@ -169,7 +169,6 @@ final class IndependentReplayPreparation
         if (!is_array($planRefs) || !array_is_list($planRefs) || $planRefs === []) {
             return $this->failure('AL255_PLAN_EVENT_REFS_INVALID');
         }
-        $planRegistration = null;
         foreach ($planRefs as $ref) {
             if (!is_array($ref) || !is_string($ref['event_id'] ?? null)
                 || !isset($eventIndex[$ref['event_id']])) {
@@ -179,12 +178,17 @@ final class IndependentReplayPreparation
             if (!hash_equals((string) ($event['event_hash'] ?? ''), (string) ($ref['event_hash'] ?? ''))) {
                 return $this->failure('AL255_PLAN_EVENT_REFERENCE_HASH_MISMATCH');
             }
+        }
+        $planRegistration = null;
+        foreach ($events as $eventValue) {
+            $event = $this->toArray($eventValue) ?? [];
             $payload = $this->toArray($event['payload'] ?? null) ?? [];
             if (($event['event_type'] ?? null) === 'ACTION_RECORDED'
                 && ($payload['evidence_kind'] ?? null) === 'REPLAY_PLAN_SEALED'
                 && ($payload['plan_id'] ?? null) === ($plan['plan_id'] ?? null)
                 && ($payload['plan_sha256'] ?? null) === ($plan['plan_sha256'] ?? null)) {
                 $planRegistration = $event;
+                break;
             }
         }
         if ($planRegistration === null
