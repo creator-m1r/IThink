@@ -151,6 +151,11 @@ al265Check($packet['format'] === 'ithink.al231-disagreement-research-intake/1', 
 al265Check($packet['source_matrix']['matrix_version'] === $report['matrix_version'], 'packet pins exact matrix version');
 al265Check(count($packet['hypotheses']) === 2, 'both versioned hypotheses are preserved');
 al265Check($packet['hypotheses'][1]['version'] === '2', 'hypothesis version is preserved without integer coercion');
+al265Check($packet['evidence_records'][0]['source_independence_group'] === 'STUDY-1', 'evidence provenance and source-independence metadata are preserved');
+al265Check(count($packet['coded_relations']) === 3, 'all reviewer-coded relations are retained for downstream assessment');
+al265Check($packet['coded_relations'][1]['coder_id'] !== $packet['coded_relations'][0]['coder_id'], 'coder identities remain distinct in the handoff');
+$packetAgain = $compiler->compile('MATRIX-265', $report['matrix_version'], [$cases[0]['comparison_id']]);
+al265Check($packetAgain['packet_sha256'] === $packet['packet_sha256'], 'identical immutable inputs produce a deterministic packet digest');
 al265Check(count($packet['review_events']) === 2, 'every append-only review event is preserved');
 al265Check($packet['review_events'][0]['rationale'] !== '', 'review rationales are retained as opaque text');
 al265Check(in_array('RELATION_CODING_DISAGREEMENT', array_column($packet['disagreement_items'], 'issue_type'), true), 'relation coding disagreement is surfaced');
@@ -205,4 +210,4 @@ al265Rejects(
     'AL265_PARENT_MATRIX_NOT_FOUND'
 );
 
-echo "AL-265 disagreement research intake harness: 30 assertions authored; NOT RUN.\n";
+echo "AL-265 disagreement research intake harness: 34 assertions authored; NOT RUN.\n";
