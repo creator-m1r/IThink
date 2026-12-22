@@ -54,7 +54,7 @@
 | `verify` | Verify | Verify | `03` этап 7, `54`–`57` | статус свидетельств |
 | `workspace` | Workspace | — (фаза 2) | `12` | active / deferred / broadcast |
 | `decide` | Decide | Decide | `04`, `97`–`100` | обязательство или отсрочка |
-| `memory` | Memory | Memory | `14`, `82`–`84` | эпизод, урок-кандидат |
+| `memory` | Memory | Memory | `14`, `82`–`84`, `177` | эпизод, урок-кандидат, контекстная реконструкция |
 | `meta` | Meta | Meta | `09`, `77`, `79` | отчёт о процессе, стоп-условие |
 | `conflict` | — (не был выделен) | — | `103`, `60` | Contradiction Case, MCS |
 | `reachability` | — (не был выделен) | — | `105`, `104` | карта достижимости, absence warrant |
