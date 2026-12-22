@@ -212,12 +212,20 @@ final class ExactRationalWitnessEvidenceLedger
             if (($event['event_type'] ?? null) === 'WITNESS_EVIDENCE_REGISTERED') {
                 $registrationCount++;
                 $ids = $payload['artifact_ids'] ?? null;
-                if (!is_array($ids) || !array_is_list($ids) || count($ids) !== 5) {
+                if (!is_array($ids) || !array_is_list($ids) || count($ids) !== 5 || count(array_unique($ids, SORT_REGULAR)) !== 5) {
                     $issues[] = $this->issue('REGISTRATION_ARTIFACT_SET_INVALID', 'events.' . $index . '.payload.artifact_ids');
                 } else {
                     foreach ($ids as $id) if (!is_string($id) || !isset($artifactIds[$id])) {
                         $issues[] = $this->issue('REGISTRATION_ARTIFACT_MISSING', 'events.' . $index . '.payload.artifact_ids');
                     }
+                    $roles = [];
+                    foreach (($archive['artifacts'] ?? []) as $registeredArtifact) {
+                        if (in_array($registeredArtifact['artifact_id'] ?? null, $ids, true)) $roles[] = $registeredArtifact['role'] ?? null;
+                    }
+                    sort($roles);
+                    $expectedRoles = ['EXACT_RATIONAL_WITNESS', 'EXACT_SOURCE_MATRIX', 'INDEPENDENT_VERIFICATION_REPORT', 'ORIGINAL_SOURCE_INPUT', 'REPRODUCIBILITY_CERTIFICATE'];
+                    sort($expectedRoles);
+                    if ($roles !== $expectedRoles) $issues[] = $this->issue('REGISTRATION_ARTIFACT_ROLES_INVALID', 'events.' . $index . '.payload.artifact_ids');
                 }
                 $this->verifyRelations($payload['relations'] ?? null, $artifactIds, $issues, 'events.' . $index . '.payload.relations');
             } elseif (($event['event_type'] ?? null) === 'WITNESS_REPLAY_RECORDED') {
@@ -236,13 +244,17 @@ final class ExactRationalWitnessEvidenceLedger
                     $issues[] = $this->issue('REPLAY_ARTIFACT_LENGTH_MISMATCH', 'events.' . $index . '.payload.replay_artifact.byte_length');
                 }
                 $decoded = json_decode($artifact['payload'], true);
-                if (!is_array($decoded) || ($decoded['status'] ?? null) !== ($payload['replay_status'] ?? null)) {
+                $allowedReplayStatuses = ['EXACT_REPLAY_MATCH', 'VALID_WITNESS_DIFFERENT', 'REPLAY_NO_WITNESS', 'REPLAY_UNKNOWN', 'REJECTED'];
+                if (!is_array($decoded) || ($decoded['status'] ?? null) !== ($payload['replay_status'] ?? null)
+                    || !in_array($payload['replay_status'] ?? null, $allowedReplayStatuses, true)) {
                     $issues[] = $this->issue('REPLAY_ARTIFACT_CONTENT_MISMATCH', 'events.' . $index . '.payload.replay_artifact.payload');
                 }
                 $this->verifyRelations($payload['relations'] ?? null, $artifactIds + $replayIds, $issues, 'events.' . $index . '.payload.relations');
                 if (($payload['original_evidence_mutated'] ?? null) !== false) {
                     $issues[] = $this->issue('ORIGINAL_EVIDENCE_MUTATION_CLAIM_INVALID', 'events.' . $index . '.payload.original_evidence_mutated');
                 }
+            } else {
+                $issues[] = $this->issue('LEDGER_EVENT_TYPE_UNSUPPORTED', 'events.' . $index . '.event_type');
             }
         }
         if ($registrationCount !== 1) $issues[] = $this->issue('REGISTRATION_EVENT_COUNT_INVALID', 'events');
