@@ -398,9 +398,9 @@ Comparator не читает файлы, не проверяет artifact bytes 
 - `AGI_php/tests/al186_environment_independence.php` — harness с 33 assertions.
 - `AGI_php/tests/al186_reproduction_comparator.php` — harness с 29 assertions.
 - `AGI_php/tests/al186_reproducibility_evidence.php` — сквозной harness с 36 assertions.
-- `AGI_php/tests/al186_reproducibility_report.php` — harness report builder с 44 assertions.
+- `AGI_php/tests/al186_reproducibility_report.php` — harness report builder с 45 assertions.
 - `AGI_php/tests/al186_acceptance_criteria.php` — harness evaluator с 38 assertions.
-- Все девять harness зарегистрированы в локальном `AGI_php/tests/run.php`; 300 assertions написаны, но не запускались.
+- Все девять harness зарегистрированы в локальном `AGI_php/tests/run.php`; 301 assertions написаны, но не запускались.
 
 EnvironmentIndependenceAssessor намеренно не доказывает независимость физического узла: различие machine identifiers остаётся неаутентифицированным наблюдением. Совпадение runtime, зависимостей, библиотек, контейнера или внешних сервисов фиксируется как возможная общая причина. Неизвестное не трактуется как независимость.
 
