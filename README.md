@@ -422,3 +422,6 @@ AL-186: спецификация L1 и начальный PHP-срез (Environm
 
 
 - **AL-186.30 — ExperimentalDesignActiveInvestigationPlanner:** [спецификация](docs/human-thought-algorithms/186_30_EXPERIMENTAL_DESIGN_ACTIVE_INVESTIGATION_PLANNER.md) и [PHP-компонент](AGI_php/src/ExperimentalDesignActiveInvestigationPlanner.php) — проверка допустимости и детерминированное ранжирование кандидатных планов по различающей способности гипотез и явным ограничениям ресурсов, бюджета, времени и safety review. 40 сценариев EXP-118, NOT_STARTED; L1, tests/CI not run.
+
+
+- **AL-186.31 — AutomatedExperimentalDesignGenerator:** [спецификация](docs/human-thought-algorithms/186_31_AUTOMATED_EXPERIMENTAL_DESIGN_GENERATOR.md) и [PHP-компонент](AGI_php/src/AutomatedExperimentalDesignGenerator.php) — генерация полных и регулярных дробных двухуровневых факторных матриц, репликация, воспроизводимый порядок запусков, defining relation, разрешение и классы алиасов. 40 сценариев EXP-118 (1015–1054), NOT_STARTED; L1, tests/CI not run.
