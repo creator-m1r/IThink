@@ -147,7 +147,7 @@ Total: 72 scenarios in 9 groups.
 - Focused harness: `AGI_php/tests/al272_69_derived_insight_dossier_validator.php`
 - Architecture: `docs/architecture/00AR-04_AL-AR04-272-69_DERIVED_INSIGHT_DOSSIER_VALIDATION.md`
 
-The focused harness currently contains 57 authored assertions and has NOT RUN. The 72 EXP-193 scenarios are planned, not executed. PHP lint and CI have NOT RUN.
+The focused harness currently contains 64 authored assertions and has NOT RUN. The 72 EXP-193 scenarios are planned, not executed. PHP lint and CI have NOT RUN.
 
 ## 6. Result ledger
 
@@ -159,7 +159,7 @@ The focused harness currently contains 57 authored assertions and has NOT RUN. T
 | Incomplete-safe cases | Multiple | NOT_RUN |
 | Resource cases | Multiple | NOT_RUN |
 | Determinism cases | Multiple | NOT_RUN |
-| Focused assertions | 57 authored | NOT_RUN |
+| Focused assertions | 64 authored | NOT_RUN |
 | PHP lint | Required | NOT_RUN |
 | CI | Not invoked by default | NOT_INVOKED |
 
