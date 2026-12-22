@@ -202,6 +202,10 @@ $conflict = $service->assess(al27275Request($manifestRef, 'AL27275-ASSESSMENT-1'
 al27275Check($conflict['status'] === 'PROVENANCE_REVALIDATION_REJECTED', 'assessment ID cannot be reused for changed content');
 al27275Check($conflict['diagnostics']['code'] === 'PROVENANCE_ASSESSMENT_IDENTITY_CONFLICT', 'assessment ID conflict is explicit');
 
+$allCurrentManifest = al27275StoreManifest($memory, 'AL27275-MANIFEST-ALL-CURRENT', [$externalBinding]);
+$allCurrentResult = $service->assess(al27275Request($allCurrentManifest, 'AL27275-ASSESSMENT-ALL-CURRENT'));
+al27275Check($allCurrentResult['aggregate_status'] === 'ALL_PINNED_SOURCES_CURRENT', 'all exact current heads receive the all-current aggregate');
+
 $withdrawnRef = ['owner_id' => 'AL-050', 'object_type' => 'source_evidence', 'stable_id' => 'AL27275-WITHDRAWN', 'revision_id' => 1];
 $withdrawnContent = ['payload' => 'withdrawn-source'];
 $withdrawnHash = hash('sha256', MemoryRepository::encodeCanonical($withdrawnContent));
@@ -297,13 +301,20 @@ $afterLocal = $memory->getRecord($localRef['stable_id'], 1);
 al27275Check($afterManifest['content_hash'] === $manifestBefore['content_hash'], 'revalidation does not mutate historical manifest');
 al27275Check($afterLocal['content_hash'] === $localBefore['content_hash'], 'revalidation does not mutate pinned source revision');
 al27275Check((int) $pdo->query("SELECT COUNT(*) FROM memory_relations")->fetchColumn() === 0, 'assessment does not create non-atomic relation side effects');
-al27275Check((int) $pdo->query("SELECT COUNT(*) FROM memory_records WHERE record_type='source_provenance_assessment'")->fetchColumn() === 11, 'each completed revalidation creates one assessment record');
+al27275Check((int) $pdo->query("SELECT COUNT(*) FROM memory_records WHERE record_type='source_provenance_assessment'")->fetchColumn() === 12, 'each completed revalidation creates one assessment record');
 $assessmentRows = $memory->listRecords('source_provenance_assessment', null, 100);
-al27275Check(count($assessmentRows) === 11, 'assessments are retrievable from existing Memory Core');
+al27275Check(count($assessmentRows) === 12, 'assessments are retrievable from existing Memory Core');
 $allAssessmentJson = implode("\n", array_map(static fn(array $r): string => MemoryRepository::encodeCanonical($r['content']), $assessmentRows));
-al27275Check(!str_contains($allAssessmentJson, 'transient-source-payload'), 'external owner payload never enters assessment memory');
+al27275Check(!str_contains($allAssessmentJson, 'external-source-v3'), 'resolved external source content is not persisted');
+al27275Check(!str_contains($allAssessmentJson, 'withdrawn-source'), 'withdrawn source payload is not persisted');
+al27275Check(!str_contains($allAssessmentJson, 'actual-owner-content'), 'owner integrity fixture payload is not persisted');
+foreach ($assessmentRows as $assessmentRow) {
+    foreach ($assessmentRow['content']['sources'] as $sourceRow) {
+        al27275Check(!array_key_exists('content', $sourceRow), 'assessment source rows never contain owner payloads');
+    }
+}
 al27275Check($result['scientific_validation'] === 'NOT_PERFORMED', 'assessment does not claim scientific validation');
 al27275Check($result['canonical_promotion'] === 'NOT_PROMOTED', 'assessment does not promote canonical knowledge');
 al27275Check($result['execution_authorization'] === 'NOT_AUTHORIZED', 'assessment does not authorize execution');
 
-echo "AL-272-75: 40 assertions authored; execution status NOT_RUN.\n";
+echo "AL-272-75: 44 assertions authored; execution status NOT_RUN.\n";
