@@ -145,6 +145,7 @@
 | 180 | [Структурное сопоставление аналогий и контролируемый перенос отношений](180_STRUCTURAL_ANALOGY_MAPPING_AND_CONTROLLED_RELATION_TRANSFER.md) | Structure mapping / relational correspondence / disanalogy / transfer candidates / scientific analogy |
 | 181 | [Аудит проверяемости гипотезы и готовности экспериментального протокола](181_EXPERIMENT_PROTOCOL_FALSIFIABILITY_AND_READINESS_AUDIT.md) | Falsifiability / protocol audit / preregistration integrity / measurable predictions / human review gate |
 | 182 | [Неизменяемая история эксперимента и происхождение данных](182_APPEND_ONLY_EXPERIMENTAL_EVENT_HISTORY_AND_EVIDENCE_LINEAGE.md) | Append-only event history / raw artifact provenance / deviations / corrections / hash-chain integrity / dependent-knowledge review |
+| 183 | [Конечный автомат экспериментального процесса и проверка последовательности событий](183_EXPERIMENTAL_LIFECYCLE_STATE_MACHINE_AND_EVENT_SEQUENCE_VALIDATION.md) | Deterministic replay / protocol freeze / scoped authorization evidence / run lifecycle / analysis and review prerequisites / structured violations |
 
 ## Базовый контур
 
