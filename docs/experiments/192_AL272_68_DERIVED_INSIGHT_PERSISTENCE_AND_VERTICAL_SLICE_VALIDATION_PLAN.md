@@ -141,7 +141,7 @@ Every oracle checks exact database rows before/after, immutable version preserva
 | DID graph validator | NOT_IMPLEMENTED |
 | DID persistence service | NOT_IMPLEMENTED |
 | Read-back/replay integration | NOT_IMPLEMENTED |
-| Focused test source | CREATED_NOT_EXECUTED |
+| Focused test source | CREATED_NOT_EXECUTED (20 authored assertions) |
 | Local tests | NOT_RUN |
 | PHP lint / static analysis | NOT_RUN |
 | GitHub Actions / CI | NOT_INVOKED |
