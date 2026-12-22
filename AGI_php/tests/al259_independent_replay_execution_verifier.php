@@ -101,4 +101,4 @@ al259Check(($verifier->verify($badShape)['error'] ?? null) === 'AL259_EVENT_SHAP
 al259Check($checkpoint->calls === 0, 'checkpoint provider not called for invalid preflight');
 al259Check($target->calls === 0 && $isolation->calls === 0 && $artifacts->calls === 0, 'external evidence providers not called for invalid preflight');
 
-echo "AL-259 preflight assertions passed: 18\n";
+echo "AL-259 preflight assertions passed: 17\n";
