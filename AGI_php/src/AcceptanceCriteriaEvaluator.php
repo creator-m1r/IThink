@@ -38,8 +38,15 @@ final class AcceptanceCriteriaEvaluator
             ]]);
         }
 
+        $profileList = $plan['comparator_profiles'] ?? [];
+        if (!is_array($profileList) || !array_is_list($profileList)) {
+            return $this->report('NOT_EVALUATED', [], [[
+                'code' => 'COMPARATOR_PROFILE_LIST_INVALID',
+                'path' => 'comparator_profiles',
+            ]]);
+        }
         $profiles = [];
-        foreach (($plan['comparator_profiles'] ?? []) as $profile) {
+        foreach ($profileList as $profile) {
             if (is_array($profile) && is_string($profile['comparator_id'] ?? null)) {
                 if (isset($profiles[$profile['comparator_id']])) {
                     return $this->report('NOT_EVALUATED', [], [[
@@ -216,8 +223,12 @@ final class AcceptanceCriteriaEvaluator
             return ['status' => 'ERROR', 'issues' => [['code' => 'MEASUREMENT_ARTIFACT_REFERENCE_INVALID']]];
         }
 
+        $outputs = $record['outputs'] ?? [];
+        if (!is_array($outputs) || !array_is_list($outputs)) {
+            return ['status' => 'ERROR', 'issues' => [['code' => 'MEASUREMENT_OUTPUT_LIST_INVALID']]];
+        }
         $reference = null;
-        foreach (($record['outputs'] ?? []) as $output) {
+        foreach ($outputs as $output) {
             if (is_array($output) && ($output['artifact_id'] ?? null) === $artifactId) {
                 if ($reference !== null) {
                     return ['status' => 'ERROR', 'issues' => [['code' => 'MEASUREMENT_ARTIFACT_REFERENCE_AMBIGUOUS']]];
