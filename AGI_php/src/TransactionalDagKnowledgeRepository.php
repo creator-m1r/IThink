@@ -160,6 +160,8 @@ final class TransactionalDagKnowledgeRepository
             $this->pdo->beginTransaction();
             if($this->loadGraph($modelId)['nodes']!==[])throw new \RuntimeException('MODEL_ALREADY_INITIALIZED');
             $this->insertNode($root);$this->insertParents($root);$this->insertChanges($root);
+            $modelRow=$this->pdo->prepare('INSERT INTO ithink_knowledge_dag_models (model_id,root_node_id) VALUES (:model,:root)');
+            $modelRow->execute(['model'=>$modelId,'root'=>$root['node_id']]);
             $branch=$this->pdo->prepare('INSERT INTO '.self::BRANCHES
                 .' (model_id,branch_name,head_node_id,pointer_version) VALUES (:model,:branch,:head,1)');
             $branch->execute(['model'=>$modelId,'branch'=>$branchName,'head'=>$root['node_id']]);
@@ -180,6 +182,50 @@ final class TransactionalDagKnowledgeRepository
             if($this->pdo->inTransaction())$this->pdo->rollBack();
             $this->markOperationFailedBestEffort($operationId,$this->safeCode($e));
             return $this->failure('INITIALIZATION_FAILED',$this->safeCode($e));
+        }
+    }
+
+    /** Create a new branch pointer at an existing node without modifying history. */
+    public function createBranch(string $modelId,string $branchName,string $sourceNodeId,string $operationId): array
+    {
+        if(trim($modelId)===''||trim($branchName)===''||trim($sourceNodeId)===''||trim($operationId)==='')
+            return $this->failure('INVALID_INPUT','BRANCH_CREATION_ARGUMENT_INVALID');
+        $fingerprint=$this->digest(['model_id'=>$modelId,'branch_name'=>$branchName,'source_node_id'=>$sourceNodeId]);
+        try{
+            $existing=$this->fetchOperation($operationId);
+            if($existing!==null){
+                if(!hash_equals((string)$existing['operation_fingerprint'],$fingerprint))
+                    return $this->failure('OPERATION_ID_REUSED','OPERATION_FINGERPRINT_MISMATCH');
+                if($existing['status']==='COMMITTED')return ['status'=>'ALREADY_COMMITTED','operation_id'=>$operationId,'idempotent'=>true];
+                return ['status'=>'RECOVERY_REQUIRED','operation_id'=>$operationId];
+            }
+            $this->insertStartedOperation($operationId,$modelId,$branchName,$sourceNodeId,0,$sourceNodeId,$fingerprint);
+            $this->pdo->beginTransaction();
+            $graph=$this->loadGraph($modelId);$nodes=[];foreach($graph['nodes'] as $node)$nodes[$node['node_id']]=$node;
+            if(!isset($nodes[$sourceNodeId]))throw new \\RuntimeException('SOURCE_NODE_NOT_FOUND');
+            if(isset($graph['branches'][$branchName]))throw new \\RuntimeException('BRANCH_ALREADY_EXISTS');
+            $graph['branches'][$branchName]=$sourceNodeId;
+            $validation=$this->engine->validateGraph($graph);
+            if(($validation['status']??null)!=='VERIFIED')throw new \\RuntimeException('SOURCE_GRAPH_INVALID');
+            $insert=$this->pdo->prepare('INSERT INTO '.self::BRANCHES
+                .' (model_id,branch_name,head_node_id,pointer_version) VALUES (:model,:branch,:head,1)');
+            $insert->execute(['model'=>$modelId,'branch'=>$branchName,'head'=>$sourceNodeId]);
+            $event=$this->pdo->prepare('INSERT INTO '.self::BRANCH_EVENTS
+                .' (operation_id,model_id,branch_name,from_node_id,to_node_id,from_version,to_version,node_fingerprint)'
+                .' VALUES (:operation,:model,:branch,NULL,:head,0,1,:fingerprint)');
+            $event->execute(['operation'=>$operationId,'model'=>$modelId,'branch'=>$branchName,
+                'head'=>$sourceNodeId,'fingerprint'=>$nodes[$sourceNodeId]['node_fingerprint']]);
+            $done=$this->pdo->prepare('UPDATE '.self::OPERATIONS
+                .' SET status=:committed,completed_at=CURRENT_TIMESTAMP WHERE operation_id=:operation AND status=:started');
+            $done->execute(['committed'=>'COMMITTED','operation'=>$operationId,'started'=>'STARTED']);
+            if($done->rowCount()!==1)throw new \\RuntimeException('OPERATION_STATE_CHANGED');
+            $this->pdo->commit();
+            return ['status'=>'BRANCH_CREATED','operation_id'=>$operationId,'model_id'=>$modelId,
+                'branch_name'=>$branchName,'head_node_id'=>$sourceNodeId,'pointer_version'=>1,'transaction_committed'=>true];
+        }catch(Throwable $e){
+            if($this->pdo->inTransaction())$this->pdo->rollBack();
+            $this->markOperationFailedBestEffort($operationId,$this->safeCode($e));
+            return $this->failure('BRANCH_CREATION_FAILED',$this->safeCode($e));
         }
     }
 
@@ -242,8 +288,10 @@ final class TransactionalDagKnowledgeRepository
     /** Verify branch pointers and append-only event continuity without mutation. */
     public function verifyBranchHistory(string $modelId,string $branchName): array
     {
-        $stmt=$this->pdo->prepare('SELECT branch_name,from_node_id,to_node_id,from_version,to_version,node_fingerprint'
-            .' FROM '.self::BRANCH_EVENTS.' WHERE model_id=:model AND branch_name=:branch ORDER BY branch_event_id');
+        $stmt=$this->pdo->prepare('SELECT e.branch_name,e.from_node_id,e.to_node_id,e.from_version,e.to_version,e.node_fingerprint,o.status AS operation_status,n.node_fingerprint AS stored_node_fingerprint'
+            .' FROM '.self::BRANCH_EVENTS.' e JOIN '.self::OPERATIONS.' o ON o.operation_id=e.operation_id'
+            .' JOIN '.self::NODES.' n ON n.model_id=e.model_id AND n.node_id=e.to_node_id'
+            .' WHERE e.model_id=:model AND e.branch_name=:branch ORDER BY e.branch_event_id');
         $stmt->execute(['model'=>$modelId,'branch'=>$branchName]);$events=$stmt->fetchAll(PDO::FETCH_ASSOC);
         $issues=[];$previousNode=null;$previousVersion=0;
         foreach($events as $position=>$event){
@@ -251,6 +299,8 @@ final class TransactionalDagKnowledgeRepository
             if($from!==$previousNode||(int)$event['from_version']!==$previousVersion
                 ||(int)$event['to_version']!==(int)$event['from_version']+1)
                 $issues[]=['code'=>'BRANCH_EVENT_CHAIN_BROKEN','position'=>$position];
+            if($event['operation_status']!=='COMMITTED'||!hash_equals((string)$event['node_fingerprint'],(string)$event['stored_node_fingerprint']))
+                $issues[]=['code'=>'BRANCH_EVENT_PROVENANCE_INVALID','position'=>$position];
             $previousNode=$to;$previousVersion=(int)$event['to_version'];
         }
         $head=$this->pdo->prepare('SELECT head_node_id,pointer_version FROM '.self::BRANCHES
