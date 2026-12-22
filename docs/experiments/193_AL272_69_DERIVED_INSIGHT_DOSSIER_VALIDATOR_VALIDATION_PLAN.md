@@ -97,9 +97,6 @@ Total: 75 scenarios in 9 groups.
 
 ### EXP193-07 — Assumptions, lifecycle and trust boundaries
 
-- **EXP193-073 — Pending owner review.** Fixture: Review status PENDING without review_ref. Oracle: Accepted as pending; no fabricated review reference.
-- **EXP193-074 — Received owner review without reference.** Fixture: Review status RECEIVED with review_ref absent. Oracle: Rejected with DID_OWNER_REVIEW_REFERENCE_MISSING.
-- **EXP193-075 — Untested alternative without evidence.** Fixture: Alternative status UNTESTED and evidence_refs empty. Oracle: Accepted as an explicit untested alternative; no evidence is invented.
 - **EXP193-049 — Declared assumption.** Fixture: Unique ID and ASSUMPTION type. Oracle: Accepted.
 - **EXP193-050 — Assumption relabeled observation.** Fixture: epistemic_type=OBSERVATION. Oracle: Rejected.
 - **EXP193-051 — Unknown assumption reference.** Fixture: Step refers to absent ID. Oracle: Rejected.
@@ -130,6 +127,9 @@ Total: 75 scenarios in 9 groups.
 - **EXP193-070 — Unsupported object value.** Fixture: Object in envelope. Oracle: Rejected.
 - **EXP193-071 — Associative key order.** Fixture: Reorder object keys. Oracle: Canonical hash unchanged.
 - **EXP193-072 — List order.** Fixture: Reorder premise list. Oracle: Canonical hash changes.
+- **EXP193-073 — Pending owner review.** Fixture: Review status PENDING without review_ref. Oracle: Accepted as pending; no fabricated review reference.
+- **EXP193-074 — Received owner review without reference.** Fixture: Review status RECEIVED with review_ref absent. Oracle: Rejected with DID_OWNER_REVIEW_REFERENCE_MISSING.
+- **EXP193-075 — Untested alternative without evidence.** Fixture: Alternative status UNTESTED and evidence_refs empty. Oracle: Accepted as an explicit untested alternative; no evidence is invented.
 
 ## 4. Aggregate acceptance criteria
 
