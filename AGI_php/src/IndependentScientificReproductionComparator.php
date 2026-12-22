@@ -120,7 +120,9 @@ final class IndependentScientificReproductionComparator
             static fn(array $event): bool => ($event['event_hash'] ?? null) === $terminalHash
         ));
         if (!is_string($terminalHash) || count($terminalMatches) !== 1) {
-            return $this->result('INVALID_EVIDENCE', 'AL260_TERMINAL_EVENT_NOT_UNIQUELY_BOUND');
+            return $this->result('INVALID_EVIDENCE', 'AL260_TERMINAL_EVENT_NOT_UNIQUELY_BOUND', [
+                'execution_verification' => $execution,
+            ]);
         }
         $replayRefs = is_array($replay['event_refs'] ?? null) ? $replay['event_refs'] : [];
         $terminalReferencedByReplayRecord = count(array_filter(
@@ -129,7 +131,9 @@ final class IndependentScientificReproductionComparator
                 && ($ref['event_hash'] ?? null) === $terminalHash
         )) === 1;
         if (!$terminalReferencedByReplayRecord) {
-            return $this->result('INVALID_EVIDENCE', 'AL260_TERMINAL_EVENT_NOT_BOUND_TO_REPLAY_RECORD');
+            return $this->result('INVALID_EVIDENCE', 'AL260_TERMINAL_EVENT_NOT_BOUND_TO_REPLAY_RECORD', [
+                'execution_verification' => $execution,
+            ]);
         }
         $terminal = $terminalMatches[0];
         $terminalPayload = $this->toArray($terminal['payload'] ?? null) ?? [];
@@ -207,6 +211,7 @@ final class IndependentScientificReproductionComparator
             'plan_event_references_valid', 'record_event_references_valid',
             'original_record_head_matches_event_refs', 'replay_record_head_matches_event_refs',
             'plan_preregistered_before_replay', 'plan_created_after_original',
+            'environment_assessment_available', 'environment_requirements_satisfied',
         ];
         $allOtherStructureValid = true;
         foreach ($structuralChecks as $check) {
@@ -263,6 +268,9 @@ final class IndependentScientificReproductionComparator
         array $details,
         array $evidence = []
     ): array {
+        $executionVerification = $evidence['execution_verification']
+            ?? $details['execution_verification']
+            ?? null;
         $report = [
             'schema_id' => self::SCHEMA_ID,
             'schema_version' => '1.0.0',
@@ -272,7 +280,7 @@ final class IndependentScientificReproductionComparator
             'details' => $details,
             'evidence' => $evidence,
             'claims' => [
-                'execution_evidence_verified' => ($evidence['execution_verification']['status'] ?? null) === 'AL259_EXECUTION_EVIDENCE_VERIFIED',
+                'execution_evidence_verified' => ($executionVerification['status'] ?? null) === 'AL259_EXECUTION_EVIDENCE_VERIFIED',
                 'reproduction_established_within_declared_scope' => $verdict === 'REPRODUCED',
                 'scientific_validity_verified' => false,
                 'hypothesis_truth_established' => false,
