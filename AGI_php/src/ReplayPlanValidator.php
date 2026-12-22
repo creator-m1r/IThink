@@ -323,14 +323,23 @@ final class ReplayPlanValidator
             if ($operator === 'IN_SET') {
                 if (!is_array($threshold) || !array_is_list($threshold) || $threshold === []) {
                     $issues[] = $this->issue('IN_SET_REQUIRES_NON_EMPTY_LIST', $path . '.threshold');
+                } else {
+                    foreach ($threshold as $allowedIndex => $allowedValue) {
+                        if ((!is_int($allowedValue) && !is_float($allowedValue))
+                            || !is_finite((float) $allowedValue)) {
+                            $issues[] = $this->issue('IN_SET_NUMERIC_VALUE_INVALID', $path . '.threshold[' . $allowedIndex . ']');
+                        }
+                    }
                 }
             } elseif (in_array($operator, ['LTE', 'GTE', 'ABS_DIFF_LTE', 'REL_DIFF_LTE'], true)) {
-                if ((!is_int($threshold) && !is_float($threshold)) || $threshold < 0) {
+                if ((!is_int($threshold) && !is_float($threshold))
+                    || !is_finite((float) $threshold) || $threshold < 0) {
                     $issues[] = $this->issue('NUMERIC_THRESHOLD_REQUIRED', $path . '.threshold');
                 }
-            } elseif (in_array($operator, ['EQ', 'NEQ'], true)
-                && (is_array($threshold) || is_object($threshold) || is_resource($threshold))) {
-                $issues[] = $this->issue('ACCEPTANCE_THRESHOLD_INVALID', $path . '.threshold');
+            } elseif (in_array($operator, ['EQ', 'NEQ'], true)) {
+                if ((!is_int($threshold) && !is_float($threshold)) || !is_finite((float) $threshold)) {
+                    $issues[] = $this->issue('ACCEPTANCE_THRESHOLD_INVALID', $path . '.threshold');
+                }
             }
             if (!$this->isSha256($item['comparator_sha256'] ?? null)) {
                 $issues[] = $this->issue('COMPARATOR_DIGEST_INVALID', $path . '.comparator_sha256');
