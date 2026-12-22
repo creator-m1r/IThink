@@ -4,7 +4,7 @@
 **Algorithm:** AL-AR04-266  
 **Status:** NOT_STARTED  
 **Harness:** `AGI_php/tests/al266_pairwise_prediction_mapper.php`  
-**Authored assertions:** 28 (24 direct checks + 4 rejection scenarios); NOT RUN  
+**Authored assertions:** 30 (26 direct checks + 4 rejection scenarios); NOT RUN  
 **PHP lint:** NOT RUN  
 **CI / GitHub Actions:** NOT INVOKED  
 **Execution:** deterministic in-memory fixture only; no external or physical experiment.
