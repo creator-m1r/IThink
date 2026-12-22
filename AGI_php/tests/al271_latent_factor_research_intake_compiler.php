@@ -258,4 +258,4 @@ $badGroupingParent['input_manifest']['observation_set_sha256'] = hash('sha256', 
 $badGroupingParent = al271Seal($badGroupingParent, 'assessment_sha256');
 al271Rejects(static fn () => $compiler->compile($badGroupingParent, $badGrouping, $predictions, $audit, $protocol), 'missing grouping field rejected', 'AL271_GROUPING_FIELD_REQUIRED_TIME_WINDOW');
 
-echo "AL-271 latent-factor research intake harness: 41 assertions authored; NOT RUN.\n";
+echo "AL-271 latent-factor research intake harness: 46 assertions authored; NOT RUN.\n";
