@@ -45,7 +45,8 @@ final class AL123DiagnosticUtilityProfiler
         $assessmentByCandidate = [];
         foreach ($discriminability['candidate_assessments'] as $item) {
             $id = $item['candidate_id'] ?? null;
-            if (!is_string($id) || $id === '' || isset($assessmentByCandidate[$id])) {
+            if (!is_array($item) || !is_string($id) || $id === '' || isset($assessmentByCandidate[$id])
+                || !is_array($item['pair_results'] ?? null) || !array_is_list($item['pair_results'])) {
                 throw new InvalidArgumentException('AL269_DUPLICATE_OR_INVALID_ASSESSMENT_CANDIDATE_ID');
             }
             $assessmentByCandidate[$id] = $item;
@@ -54,7 +55,7 @@ final class AL123DiagnosticUtilityProfiler
         $candidateIds = [];
         foreach ($candidateSpace['candidates'] as $candidate) {
             $candidateId = $candidate['candidate_id'] ?? null;
-            if (!is_string($candidateId) || $candidateId === '' || isset($candidateIds[$candidateId])) {
+            if (!is_array($candidate) || !is_string($candidateId) || $candidateId === '' || isset($candidateIds[$candidateId])) {
                 throw new InvalidArgumentException('AL269_DUPLICATE_OR_INVALID_CANDIDATE_ID');
             }
             $candidateIds[$candidateId] = true;
@@ -222,6 +223,7 @@ final class AL123DiagnosticUtilityProfiler
             || ($assessment['parent_prediction_map']['map_sha256'] ?? null) !== $predictionMap['map_sha256']
             || ($space['parent_prediction_map']['map_sha256'] ?? null) !== $predictionMap['map_sha256']
             || !is_array($predictionMap['hypothesis_pairs'] ?? null)
+            || !array_is_list($predictionMap['hypothesis_pairs'])
             || !is_array($space['candidates'] ?? null)
             || !array_is_list($space['candidates'])
             || !is_array($assessment['candidate_assessments'] ?? null)
