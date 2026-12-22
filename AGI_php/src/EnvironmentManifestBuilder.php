@@ -104,8 +104,6 @@ final class EnvironmentManifestBuilder
             'evidence_refs' => $evidenceRefs,
         ];
 
-        $validation = (new EnvironmentManifestValidator())->validate($manifest);
-        $manifest['_capture_validation'] = $validation;
         return $manifest;
     }
 
