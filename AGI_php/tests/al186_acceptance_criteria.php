@@ -4,6 +4,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/../src/autoload.php';
 
 use IThink\AgiPhp\AcceptanceCriteriaEvaluator;
+use IThink\AgiPhp\ReplayPlanValidator;
 use IThink\AgiPhp\ReproductionComparator;
 
 function al186AcceptanceCheck(bool $condition, string $message): void
@@ -46,7 +47,9 @@ function al186AcceptanceFixture(
     };
 
     return [
-        'plan' => [
+        'plan' => ReplayPlanValidator::seal([
+            'schema_id' => 'ithink.replay-plan',
+            'schema_version' => '1.1.0',
             'acceptance_criteria' => [[
                 'criterion_id' => 'AC-TEST-001',
                 'metric' => 'measured_engineering_value',
@@ -64,7 +67,7 @@ function al186AcceptanceFixture(
                 ],
             ]],
             'comparator_profiles' => [$profile],
-        ],
+        ]),
         'original' => $record($originalId, $originalBytes),
         'replay' => $record($replayId, $replayBytes),
         'bytes' => [
@@ -72,6 +75,11 @@ function al186AcceptanceFixture(
             $replayId => $replayBytes,
         ],
     ];
+}
+
+function al186AcceptanceReseal(array &$fixture): void
+{
+    $fixture['plan'] = ReplayPlanValidator::seal(array_diff_key($fixture['plan'], ['plan_sha256' => true]));
 }
 
 $evaluator = new AcceptanceCriteriaEvaluator();
@@ -86,8 +94,13 @@ al186AcceptanceCheck($passReport['results'][0]['status'] === 'PASS', 'LTE thresh
 al186AcceptanceCheck($passReport['results'][0]['details']['replay']['source']['sha256'] === hash('sha256', $pass['bytes']['ART-REPLAY-MEASUREMENT']), 'report pins the replay measurement to exact artifact bytes');
 al186AcceptanceCheck($passReport['claims']['measurements_extracted_from_verified_output_bytes'] === true, 'positive evaluation records artifact-bound extraction');
 al186AcceptanceCheck($passReport['claims']['scientific_validity_verified'] === false, 'passing criteria never claims scientific validity');
+$badPlanDigest = $pass;
+$badPlanDigest['plan']['plan_sha256'] = str_repeat('f', 64);
+al186AcceptanceCheck($evaluator->evaluate($badPlanDigest['plan'], $badPlanDigest['original'], $badPlanDigest['replay'], $badPlanDigest['bytes'])['status'] === 'NOT_EVALUATED', 'mutated or missing ReplayPlan digest prevents threshold evaluation');
+
 $sameMeasurementArtifact = $pass;
 $sameMeasurementArtifact['plan']['acceptance_criteria'][0]['measurement_binding']['replay']['artifact_id'] = 'ART-ORIGINAL-MEASUREMENT';
+al186AcceptanceReseal($sameMeasurementArtifact);
 al186AcceptanceCheck($evaluator->evaluate($sameMeasurementArtifact['plan'], $sameMeasurementArtifact['original'], $sameMeasurementArtifact['replay'], $sameMeasurementArtifact['bytes'])['status'] === 'NOT_EVALUATED', 'evaluator rejects one artifact instance reused for both runs');
 
 
@@ -144,9 +157,12 @@ $tampered['bytes']['ART-REPLAY-MEASUREMENT'] .= 'tamper';
 al186AcceptanceCheck($evaluator->evaluate($tampered['plan'], $tampered['original'], $tampered['replay'], $tampered['bytes'])['status'] === 'NOT_EVALUATED', 'artifact digest mismatch prevents evaluation');
 $invalidJson = $pass;
 $invalidJson['bytes']['ART-REPLAY-MEASUREMENT'] = '{invalid';
+$invalidJson['replay']['outputs'][0]['sha256'] = hash('sha256', '{invalid');
+$invalidJson['replay']['outputs'][0]['byte_length'] = strlen('{invalid');
 al186AcceptanceCheck($evaluator->evaluate($invalidJson['plan'], $invalidJson['original'], $invalidJson['replay'], $invalidJson['bytes'])['status'] === 'NOT_EVALUATED', 'invalid JSON artifact is rejected');
 $missingPointer = $pass;
 $missingPointer['plan']['acceptance_criteria'][0]['measurement_binding']['replay']['json_pointer'] = '/missing';
+al186AcceptanceReseal($missingPointer);
 al186AcceptanceCheck($evaluator->evaluate($missingPointer['plan'], $missingPointer['original'], $missingPointer['replay'], $missingPointer['bytes'])['status'] === 'NOT_EVALUATED', 'unresolved JSON Pointer remains unevaluated');
 $missingUncertainty = al186AcceptanceFixture(
     'LTE',
@@ -159,28 +175,39 @@ $missingUncertainty = al186AcceptanceFixture(
 al186AcceptanceCheck($evaluator->evaluate($missingUncertainty['plan'], $missingUncertainty['original'], $missingUncertainty['replay'], $missingUncertainty['bytes'])['status'] === 'NOT_EVALUATED', 'uncertainty model requires uncertainty values for both runs');
 $badProfileDigest = $pass;
 $badProfileDigest['plan']['comparator_profiles'][0]['sha256'] = str_repeat('f', 64);
+al186AcceptanceReseal($badProfileDigest);
 al186AcceptanceCheck($evaluator->evaluate($badProfileDigest['plan'], $badProfileDigest['original'], $badProfileDigest['replay'], $badProfileDigest['bytes'])['status'] === 'NOT_EVALUATED', 'comparator profile digest is independently verified');
 $badBinding = $pass;
 unset($badBinding['plan']['acceptance_criteria'][0]['measurement_binding']);
+al186AcceptanceReseal($badBinding);
 al186AcceptanceCheck($evaluator->evaluate($badBinding['plan'], $badBinding['original'], $badBinding['replay'], $badBinding['bytes'])['status'] === 'NOT_EVALUATED', 'missing binding never falls back to caller-supplied values');
 $missingOutputReference = $pass;
 $missingOutputReference['replay']['outputs'] = [];
 al186AcceptanceCheck($evaluator->evaluate($missingOutputReference['plan'], $missingOutputReference['original'], $missingOutputReference['replay'], $missingOutputReference['bytes'])['status'] === 'NOT_EVALUATED', 'measurement artifact must be declared in that run output record');
-$badThresholdPin = $pass;
-$badThresholdPin['plan']['acceptance_criteria'][0]['threshold'] = 0.9;
+$badThresholdPin = $absolute;
+$badThresholdPin['plan']['acceptance_criteria'][0]['threshold'] = 0.3;
+al186AcceptanceReseal($badThresholdPin);
 al186AcceptanceCheck($evaluator->evaluate($badThresholdPin['plan'], $badThresholdPin['original'], $badThresholdPin['replay'], $badThresholdPin['bytes'])['status'] === 'NOT_EVALUATED', 'numeric threshold must match the pinned comparator profile');
 $uncertaintyContradiction = al186AcceptanceFixture('LTE', 1.0, $baseOriginal, $baseReplay);
 $uncertaintyContradiction['bytes']['ART-REPLAY-MEASUREMENT'] = str_replace('0.0002', '0.0002', $uncertaintyContradiction['bytes']['ART-REPLAY-MEASUREMENT']);
 $uncertaintyContradiction['plan']['acceptance_criteria'][0]['uncertainty_model'] = 'INDEPENDENT_STANDARD_UNCERTAINTY';
+al186AcceptanceReseal($uncertaintyContradiction);
 al186AcceptanceCheck($evaluator->evaluate($uncertaintyContradiction['plan'], $uncertaintyContradiction['original'], $uncertaintyContradiction['replay'], $uncertaintyContradiction['bytes'])['status'] === 'NOT_EVALUATED', 'criterion uncertainty model must match the comparator profile');
 
-$empty = $evaluator->evaluate(['acceptance_criteria' => []], [], [], []);
+$emptyPlan = ReplayPlanValidator::seal([
+    'schema_id' => 'ithink.replay-plan',
+    'schema_version' => '1.1.0',
+    'acceptance_criteria' => [],
+    'comparator_profiles' => [],
+]);
+$empty = $evaluator->evaluate($emptyPlan, [], [], []);
 al186AcceptanceCheck($empty['status'] === 'NOT_EVALUATED', 'empty criteria set cannot pass vacuously');
 $multi = $pass;
 $failedCriterion = $pass['plan']['acceptance_criteria'][0];
 $failedCriterion['criterion_id'] = 'AC-TEST-FAIL';
 $failedCriterion['threshold'] = 0.0001;
 $multi['plan']['acceptance_criteria'][] = $failedCriterion;
+al186AcceptanceReseal($multi);
 $multiReport = $evaluator->evaluate($multi['plan'], $multi['original'], $multi['replay'], $multi['bytes']);
 al186AcceptanceCheck($multiReport['status'] === 'HAS_FAILURES', 'aggregate result fails if any declared criterion fails');
 al186AcceptanceCheck($multiReport['passed_count'] === 1 && $multiReport['failed_count'] === 1, 'aggregate counts preserve mixed criterion outcomes');
@@ -205,8 +232,9 @@ $multiWithUncertainty['original']['outputs'][] = $uncertainOriginalOutput;
 $multiWithUncertainty['replay']['outputs'][] = $uncertainReplayOutput;
 $multiWithUncertainty['bytes']['ART-ORIGINAL-UNCERTAIN'] = $uncertain['bytes']['ART-ORIGINAL-MEASUREMENT'];
 $multiWithUncertainty['bytes']['ART-REPLAY-UNCERTAIN'] = $uncertain['bytes']['ART-REPLAY-MEASUREMENT'];
+al186AcceptanceReseal($multiWithUncertainty);
 $multiWithUncertaintyReport = $evaluator->evaluate($multiWithUncertainty['plan'], $multiWithUncertainty['original'], $multiWithUncertainty['replay'], $multiWithUncertainty['bytes']);
 al186AcceptanceCheck($multiWithUncertaintyReport['status'] === 'INDETERMINATE', 'aggregate does not hide an indeterminate criterion behind a separate failure');
 al186AcceptanceCheck($multiWithUncertaintyReport['indeterminate_count'] === 1, 'mixed aggregate preserves indeterminate count');
 
-echo "AL-186 acceptance criteria harness: 38 assertions authored.\n";
+echo "AL-186 acceptance criteria harness: 39 assertions authored.\n";
