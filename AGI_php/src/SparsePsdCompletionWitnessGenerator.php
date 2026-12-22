@@ -222,7 +222,7 @@ final class SparsePsdCompletionWitnessGenerator
                 'source_graph_modified' => false,
                 'unknown_covariance_inferred_as_measurement' => false,
                 'unspecified_covariance_inferred_as_measurement' => false,
-                'witness_is_psd_by_gram_construction' => $status === 'WITNESS_ACCEPTED' || $status === 'CANDIDATE_REJECTED',
+                'witness_is_psd_by_gram_construction' => $status === 'WITNESS_ACCEPTED',
                 'candidate_vectors_are_measurements' => false,
             ],
         ];
