@@ -155,7 +155,11 @@ final class TransactionalDagKnowledgeRepository
         $root['model_id']=$modelId;$root['node_kind']='ROOT';$root['parents']=[];
         if(!is_array($root['changes']??[]))return $this->failure('INVALID_INPUT','ROOT_CHANGES_INVALID');
         $root['changes']=$root['changes']??[];
-        foreach($root['changes'] as $change)if(!is_array($change))return $this->failure('INVALID_INPUT','ROOT_CHANGE_RECORD_INVALID');
+        foreach($root['changes'] as $change){
+            if(!is_array($change))return $this->failure('INVALID_INPUT','ROOT_CHANGE_RECORD_INVALID');
+            if(isset($change['resolution'])&&!in_array($change['resolution'],[null,'EXPLICIT'],true))
+                return $this->failure('INVALID_INPUT','ROOT_CHANGE_RESOLUTION_INVALID');
+        }
         if(isset($root['payload_location'])&&$root['payload_location']!==null&&!is_string($root['payload_location']))
             return $this->failure('INVALID_INPUT','ROOT_PAYLOAD_LOCATION_INVALID');
         $root=$this->normalizeNode($root);$root=$this->engine->sealNode($root);
