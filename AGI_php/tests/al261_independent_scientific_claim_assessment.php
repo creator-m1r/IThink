@@ -204,4 +204,4 @@ al261Check(is_string($digest) && hash_equals($digest, hash('sha256', ReplayPlanV
 
 al261Check($provider->calls === 10, 'exactly ten assessment dimensions were delegated');
 
-echo "AL-261 preflight harness: 21 assertions authored; NOT RUN.\n";
+echo "AL-261 preflight harness: 23 assertions authored; NOT RUN.\n";
