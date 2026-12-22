@@ -504,9 +504,6 @@ final class ResearchObjectPackager
                     $errors[] = 'PACKAGE_SOURCE_CHECK_SUMMARY_MISMATCH';
                 }
                 $coverage = $package['coverage'] ?? [];
-                $expectedArtifactCoverage = count($eventList ?? []) > 0
-                    ? null
-                    : 'NO_ARTIFACT_REFS_REGISTERED';
                 if (!is_array($coverage)
                     || !in_array($coverage['protocol_and_hypothesis_documents'] ?? null, ['REFERENCE_ONLY_UNLESS_REGISTERED_AS_ARTIFACTS'], true)
                     || !in_array($coverage['software_workflow_and_environment_dependencies'] ?? null, ['REFERENCE_ONLY_UNLESS_REGISTERED_AS_ARTIFACTS'], true)
@@ -605,6 +602,14 @@ final class ResearchObjectPackager
                     if (count($coveredIds) !== count($referenceIds)) {
                         $errors[] = 'PACKAGE_ARTIFACT_ID_COVERAGE_MISMATCH';
                     }
+                }
+                $expectedArtifactCoverage = count($referenceIds) === 0
+                    ? 'NO_ARTIFACT_REFS_REGISTERED'
+                    : (is_array($included) && count($included) === count($referenceIds)
+                        && is_array($omitted) && $omitted === []
+                        ? 'ALL_VERIFIED_REFS_INCLUDED' : 'SOME_REFS_OMITTED');
+                if (($coverage['registered_artifact_refs'] ?? null) !== $expectedArtifactCoverage) {
+                    $errors[] = 'PACKAGE_ARTIFACT_COVERAGE_SUMMARY_MISMATCH';
                 }
                 $expectedPayloadPaths = [
                     'data/experiment-events.json',
