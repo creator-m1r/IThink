@@ -65,6 +65,7 @@ final class TransactionalKnowledgeSnapshotRepository
         }
 
         $snapshotJson = $this->encode($snapshot);
+        $snapshotFingerprint = hash('sha256', $snapshotJson);
         $indexJson = $this->encode($dependencyIndex);
         $modelJson = $this->encode($model);
         $events = is_array($snapshot['events'] ?? null) ? $snapshot['events'] : [];
@@ -78,6 +79,7 @@ final class TransactionalKnowledgeSnapshotRepository
             .$dependencyIndex['model_fingerprint']."\0".$dependencyIndex['index_fingerprint']."\0"
             .hash('sha256', $snapshotJson));
 
+        $operationStartedByThisCall = false;
         try {
             $existing = $this->findOperation($operationId);
             if ($existing !== null) {
@@ -100,6 +102,7 @@ final class TransactionalKnowledgeSnapshotRepository
             $this->insertStartedOperation(
                 $operationId, $modelId, $revision, $operationFingerprint, $dependencyIndex
             );
+            $operationStartedByThisCall = true;
 
             $this->pdo->beginTransaction();
             $this->ensureHeadRow($modelId);
@@ -117,7 +120,7 @@ final class TransactionalKnowledgeSnapshotRepository
             $snapshotId = $modelId.':'.$revision;
             $this->insertSnapshot(
                 $snapshotId, $modelId, $revision, $parentRevision, $snapshotJson,
-                $modelJson, $indexJson, $dependencyIndex
+                $modelJson, $indexJson, $dependencyIndex, $snapshotFingerprint
             );
             $this->insertEdges($snapshotId, $dependencyIndex);
             $this->insertEvents($snapshotId, $eventJson);
@@ -139,7 +142,9 @@ final class TransactionalKnowledgeSnapshotRepository
         } catch (Throwable $error) {
             if ($this->pdo->inTransaction()) $this->pdo->rollBack();
             $code = $error instanceof PDOException ? 'SQL_TRANSACTION_FAILED' : $error->getMessage();
-            $this->markOperationFailedBestEffort($operationId, $code);
+            if ($operationStartedByThisCall) {
+                $this->markOperationFailedBestEffort($operationId, $code);
+            }
             return $this->failure('COMMIT_FAILED', ['code'=>$code]);
         }
     }
@@ -151,7 +156,7 @@ final class TransactionalKnowledgeSnapshotRepository
         }
         $stmt = $this->pdo->prepare(
             'SELECT snapshot_id, model_id, revision, parent_revision, snapshot_json, model_json, '
-            .'dependency_index_json, model_fingerprint, index_fingerprint '
+            .'dependency_index_json, snapshot_fingerprint, model_fingerprint, index_fingerprint '
             .'FROM '.self::SNAPSHOTS.' WHERE model_id = :model_id AND revision = :revision'
         );
         $stmt->execute(['model_id'=>$modelId,'revision'=>$revision]);
@@ -166,8 +171,11 @@ final class TransactionalKnowledgeSnapshotRepository
             return $this->failure('CORRUPT_SNAPSHOT', ['code'=>'JSON_DECODE_FAILED']);
         }
 
+        $snapshotFingerprint = hash('sha256', $this->encode($snapshot));
+        $snapshotPayloadMatches = is_string($row['snapshot_fingerprint'] ?? null)
+            && hash_equals($row['snapshot_fingerprint'], $snapshotFingerprint);
         $verification = $this->indexEngine->verify($index, $model);
-        if (!($verification['valid'] ?? false)
+        if (!$snapshotPayloadMatches || !($verification['valid'] ?? false)
             || !hash_equals((string)$row['model_fingerprint'], (string)$index['model_fingerprint'])
             || !hash_equals((string)$row['index_fingerprint'], (string)$index['index_fingerprint'])) {
             return $this->failure('SNAPSHOT_INTEGRITY_FAILED', $verification);
@@ -305,18 +313,19 @@ final class TransactionalKnowledgeSnapshotRepository
 
     private function insertSnapshot(
         string $snapshotId, string $modelId, int $revision, ?int $parentRevision,
-        string $snapshotJson, string $modelJson, string $indexJson, array $index
+        string $snapshotJson, string $modelJson, string $indexJson, array $index,
+        string $snapshotFingerprint
     ): void {
         $stmt = $this->pdo->prepare(
             'INSERT INTO '.self::SNAPSHOTS
             .' (snapshot_id, model_id, revision, parent_revision, snapshot_json, model_json, '
-            .'dependency_index_json, model_fingerprint, index_fingerprint)'
-            .' VALUES (:id,:model,:revision,:parent,:snapshot,:model_json,:index_json,:model_fp,:index_fp)'
+            .'dependency_index_json, snapshot_fingerprint, model_fingerprint, index_fingerprint)'
+            .' VALUES (:id,:model,:revision,:parent,:snapshot,:model_json,:index_json,:snapshot_fp,:model_fp,:index_fp)'
         );
         $stmt->execute([
             'id'=>$snapshotId,'model'=>$modelId,'revision'=>$revision,'parent'=>$parentRevision,
             'snapshot'=>$snapshotJson,'model_json'=>$modelJson,'index_json'=>$indexJson,
-            'model_fp'=>$index['model_fingerprint'],'index_fp'=>$index['index_fingerprint'],
+            'snapshot_fp'=>$snapshotFingerprint,'model_fp'=>$index['model_fingerprint'],'index_fp'=>$index['index_fingerprint'],
         ]);
     }
 
