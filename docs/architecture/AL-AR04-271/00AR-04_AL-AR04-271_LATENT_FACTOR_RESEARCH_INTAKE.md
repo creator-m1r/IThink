@@ -365,7 +365,7 @@ AL-271 does not skip, shorten or claim completion of any of these AL-89 steps.
 ## 12. Validation status
 
 - Focused harness: `AGI_php/tests/al271_latent_factor_research_intake_compiler.php`.
-- 46 assertions authored (30 direct checks + 16 rejection scenarios); NOT RUN.
+- 51 assertions authored (31 direct checks + 20 rejection scenarios); NOT RUN.
 - PHP lint: NOT RUN.
 - EXP-147: NOT_STARTED.
 - GitHub Actions/CI: NOT INVOKED.
