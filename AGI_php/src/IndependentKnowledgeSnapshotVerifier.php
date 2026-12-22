@@ -51,11 +51,13 @@ final class IndependentKnowledgeSnapshotVerifier
             $q=$this->pdo->prepare(
                 'SELECT snapshot_id,model_id,revision,parent_revision,snapshot_json,model_json,'
                 .'dependency_index_json,snapshot_fingerprint,model_fingerprint,index_fingerprint '
-                .'FROM '.self::SNAPSHOTS.' WHERE model_id=:model_id ORDER BY revision ASC LIMIT '.$limit
+                .'FROM '.self::SNAPSHOTS.' WHERE model_id=:model_id ORDER BY revision ASC LIMIT '.($limit+1)
             );
             $q->execute(['model_id'=>$modelId]);
             $rows=$q->fetchAll(PDO::FETCH_ASSOC);
-            $reports=[];$findings=[];$previous=null;$lastId=null;$truncated=count($rows)===$limit;
+            $truncated=count($rows)>$limit;
+            if($truncated)$rows=array_slice($rows,0,$limit);
+            $reports=[];$findings=[];$previous=null;$lastId=null;
             foreach($rows as $row){
                 $r=$this->verifyLoadedRevision($row,false);$reports[]=$r;
                 foreach($r['findings'] as $f)$findings[]=$f;
