@@ -4,7 +4,7 @@
 **Algorithm:** AL-AR04-272  
 **Status:** NOT_STARTED  
 **Harness:** `AGI_php/tests/al272_latent_candidate_comparison_preflight_compiler.php`  
-**Authored assertions:** 77 (39 direct checks + 38 rejection scenarios); NOT RUN  
+**Authored assertions:** 81 (39 check assertions + 42 rejection scenarios); NOT RUN  
 **PHP lint:** NOT RUN  
 **GitHub Actions/CI:** NOT INVOKED  
 **Execution:** no statistical model fit; no physical, simulated or external experiment.
