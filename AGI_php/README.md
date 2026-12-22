@@ -737,8 +737,8 @@ Implemented initial PHP slice:
 Focused harnesses:
 - `tests/al186_environment_manifest.php` — 18 assertions.
 - `tests/al186_workflow_definition.php` — 17 assertions.
-- `tests/al186_execution_record.php` — 29 assertions.
-- All three are registered in `tests/run.php`; 64 assertions are authored but have not been executed.
+- `tests/al186_execution_record.php` — 32 assertions.
+- All three are registered in `tests/run.php`; 67 assertions are authored but have not been executed.
 
 The implementation is an unvalidated initial slice, not a complete AL-186 runtime. No independent replay or scientific reproducibility claim is made. Manual validation only; GitHub Actions/CI must not be used without explicit owner approval.
 
