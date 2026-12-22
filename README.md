@@ -359,7 +359,7 @@ A source-preserving transfer package from the private `creator-m1r/mir_web` repo
 
 - [AL-186](docs/human-thought-algorithms/186_COMPUTATIONAL_ENVIRONMENT_CAPTURE_AND_INDEPENDENT_REPRODUCTION.md) — фиксация вычислительной среды, provenance workflow, отдельные записи первоначального и повторного запуска, оценка независимости и сравнение результатов с учётом неопределённости.
 - [Research 14](docs/sources/14_COMPUTATIONAL_ENVIRONMENT_PROVENANCE_AND_REPRODUCIBILITY.md) — научные и технические основания.
-- [EXP-118](docs/experiments/118_AL186_ENVIRONMENT_AND_REPRODUCIBILITY_VALIDATION_PLAN.md) — 734 сценария ручной валидации, включая AL-186.11–AL-186.24; все NOT_STARTED;
+- [EXP-118](docs/experiments/118_AL186_ENVIRONMENT_AND_REPRODUCIBILITY_VALIDATION_PLAN.md) — 774 сценария ручной валидации, включая AL-186.11–AL-186.25; все NOT_STARTED;
 
 AL-186: спецификация L1 и начальный PHP-срез (EnvironmentManifestBuilder, EnvironmentManifestValidator, WorkflowDefinitionValidator, ExecutionRecordValidator, ReplayPlanValidator, EnvironmentIndependenceAssessor, ReproductionComparator, ReproducibilityEvidenceVerifier, ReproducibilityReportBuilder, AcceptanceCriteriaEvaluator, MeasurementProvenanceValidator, CalibrationTraceabilityVerifier, CalibrationUncertaintyPropagationEngine, MeasurementModelSensitivityAnalyzer, DimensionalAnalysisEngine, SIUnitRegistryAndConversionEngine, UnitAwareMeasurementModelNormalizer) опубликованы; девять harness содержат 302 написанных assertions, но не запускались. Acceptance criteria теперь извлекаются из digest-проверенных output artifacts; ReplayPlan schema 1.1.0 требует sealed measurement bindings. Тесты не запускались, независимое воспроизведение не заявляется. GitHub Actions/CI не запускать без отдельного разрешения владельца.
 
@@ -404,3 +404,6 @@ AL-186: спецификация L1 и начальный PHP-срез (Environm
 
 
 - **AL-186.24 — IndependentPsdWitnessVerifier:** [спецификация](docs/human-thought-algorithms/186_24_INDEPENDENT_PSD_WITNESS_VERIFIER.md) и [PHP-компонент](AGI_php/src/IndependentPsdWitnessVerifier.php) — независимая проверка структуры PSD-свидетеля, симметричности, численной положительной полуопределённости, fingerprint и согласованности с исходным графом. 40 сценариев добавлены в EXP-118; все NOT_STARTED. L1, tests/CI not run.
+
+
+- **AL-186.25 — PsdWitnessReproducibilityLab:** [спецификация](docs/human-thought-algorithms/186_25_PSD_WITNESS_REPRODUCIBILITY_LAB.md) и [PHP-компонент](AGI_php/src/PsdWitnessReproducibilityLab.php) — повторный запуск кандидата, независимая проверка архивного и повторно построенного PSD-свидетелей, сравнение точной идентичности и численной эквивалентности. 40 сценариев добавлены в EXP-118; все NOT_STARTED. L1, tests/CI not run.
