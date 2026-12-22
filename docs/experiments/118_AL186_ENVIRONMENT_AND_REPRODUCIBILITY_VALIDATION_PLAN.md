@@ -1,6 +1,6 @@
 # EXP-118 — план валидации AL-186: вычислительная среда и независимое воспроизведение
 
-**Версия:** 0.2.0  
+**Версия:** 0.3.0  
 **Статус:** NOT_STARTED. Сценарии описаны; запуск не заявляется.  
 **Связанный алгоритм:** AL-186.  
 **Источник:** Research 14.  
@@ -106,6 +106,15 @@
 106. Совпадающий capture tool ID/version/source digest отмечается как возможная общая причина ошибки измерения.
 107. UNKNOWN environment requirement допускается только при явном allow_unknown=true и сохраняется как EXPLICITLY_ALLOWED_UNKNOWN, не как independent.
 108. Assessment не вычисляет scalar independence score и не утверждает authenticated physical host independence.
+109. EXACT_BYTES сравнивает binary-safe содержимое, включая нулевые байты и различие длины.
+110. SHA256 comparator вычисляет digest обеих переданных последовательностей и сохраняет оба результата.
+111. CANONICAL_JSON сортирует object keys, сохраняет array order и отклоняет malformed JSON.
+112. Изменение comparator profile после sealing обнаруживается по SHA-256 profile.
+113. Numeric comparator отклоняет несовпадающие единицы и не выполняет неявное преобразование.
+114. Independent standard uncertainty применяется только при наличии обеих standard uncertainty и заранее заданного coverage factor.
+115. Correlated uncertainty требует rho в диапазоне [-1,1] и использует объявленную covariance formula.
+116. Numeric result возвращает INDETERMINATE, если uncertainty interval пересекает границу tolerance.
+
 
 
 ### E. Сравнение выходов
@@ -173,4 +182,4 @@ EXP-118 не закрывается только unit harness. Требуетс�
 
 ## 5. Текущее состояние
 
-Все 108 сценариев — NOT_STARTED. Начальные PHP-компоненты и пять focused harness (139 assertions) опубликованы, но не запускались. Результаты локального запуска, независимые исполнения и внешние attestations не заявляются. AL-186 остаётся L1 до фактической реализации и проверки.
+Все 116 сценариев — NOT_STARTED. Начальные PHP-компоненты и шесть focused harness (165 assertions) опубликованы, но не запускались. Результаты локального запуска, независимые исполнения и внешние attestations не заявляются. AL-186 остаётся L1 до фактической реализации и проверки.
