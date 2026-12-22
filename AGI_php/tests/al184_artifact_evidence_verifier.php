@@ -144,6 +144,7 @@ $missingParent['source_artifact_ids'] = ['ART-NOT-IN-ARCHIVE'];
 $missingParent['derivation']['created_by_event_id'] = 'EV-184-13';
 $missingParentReport = $verifier->verify([[
     'event_id' => 'EV-184-13',
+    'event_type' => 'ANALYSIS_EXECUTED',
     'artifact_refs' => [$missingParent],
 ]]);
 al184Check($missingParentReport['status'] === 'AL184_INCOMPLETE', 'missing lineage parent is preserved as an explicit provenance gap');
@@ -166,7 +167,7 @@ if (function_exists('symlink')) {
         $escape = $rawRef;
         $escape['artifact_id'] = 'ART-SYMLINK-ESCAPE';
         $escape['locator'] = 'artifact-store://experiment/escape-link.bin';
-        $escapeReport = $verifier->verify([['event_id' => 'EV-184-15', 'artifact_refs' => [$escape]]]);
+        $escapeReport = $verifier->verify([['event_id' => 'EV-184-15', 'event_type' => 'RAW_ARTIFACT_REGISTERED', 'payload' => ['capture_context' => $captureContext], 'artifact_refs' => [$escape]]]);
         al184Check($escapeReport['artifact_reports']['ART-SYMLINK-ESCAPE']['status'] === 'LOCATOR_ESCAPES_STORE_ROOT', 'symlink escaping the configured root is rejected');
         @unlink($linkPath);
     }
