@@ -355,6 +355,9 @@ IThink — не утверждение, что мозг работает как 
 - [EXP-122 — проверка AL-AR04-247](docs/experiments/122_AL247_WORLD_MODEL_VALIDATION_PLAN.md) — 60 сценариев, все NOT_STARTED; код и CI не запускались.
 - **AL-AR04-248 — причинное активное экспериментирование и выбор следующего познавательного действия:** [спецификация](docs/architecture/00AR-04_AL-AR04-248_CAUSAL_ACTIVE_EXPERIMENTATION_AND_INFORMATION_VALUE.md) — 25 алгоритмов, 41 инвариант и 60 сценариев; адаптивный выбор измерений/вмешательств, сравнение гипотез, стоимость, безопасность и остановка; L1.
 - [EXP-123 — проверка AL-AR04-248](docs/experiments/123_AL248_ACTIVE_EXPERIMENTATION_VALIDATION_PLAN.md) — 60 сценариев, все NOT_STARTED; код и CI не запускались.
+- **AL-AR04-249 — управление переносом причинных механизмов и междоменной проверкой:** [спецификация](docs/architecture/00AR-04_AL-AR04-249_CAUSAL_MECHANISM_TRANSFER_AND_TRANSPORTABILITY_GOVERNANCE.md) — 20 алгоритмов, 41 инвариант и 60 сценариев; сертификаты переноса, классификация сдвигов домена, проверка инвариантности и ограничение области применимости; L1.
+- [Research 20 — причинный перенос механизмов между областями](docs/sources/20_CAUSAL_MECHANISM_TRANSFER_AND_CROSS_DOMAIN_VALIDATION.md).
+- [EXP-124 — проверка AL-AR04-249](docs/experiments/124_AL249_CROSS_DOMAIN_TRANSFER_VALIDATION_PLAN.md) — 60 сценариев, все NOT_STARTED; код и CI не запускались.
 - **SQL Semantic Knowledge Learning:** [контракт](docs/architecture/08_SQL_SEMANTIC_KNOWLEDGE_LEARNING_AND_WORLD_MODEL.md) — проектируемые SQL-сущности для Learning Episodes, claims, entities, mentions, concepts, relations, evidence, hypotheses, algorithm candidates и world-model revisions; миграция 007 требует предварительной сверки с текущими migrations 001–006.
 - **EXP-98:** [план проверки автономного самообучения](docs/experiments/98_AUTONOMOUS_SELF_LEARNING_VALIDATION_PLAN.md) — 100 ручных сценариев; все NOT_STARTED; GitHub Actions не запускать.
 
