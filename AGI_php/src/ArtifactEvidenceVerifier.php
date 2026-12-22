@@ -76,7 +76,7 @@ final class ArtifactEvidenceVerifier
                 if (isset($eventIds[$eventId])) {
                     $violations[] = $this->issue('EVENT_ID_DUPLICATE', $eventSequence, $eventId, 'Event ID occurs more than once in the supplied history.');
                 }
-                $eventIds[$eventId] = true;
+                $eventIds[$eventId] = ($eventIds[$eventId] ?? 0) + 1;
             }
             $refs = $eventData['artifact_refs'] ?? [];
             if (!is_array($refs) || ($refs !== [] && !array_is_list($refs))) {
@@ -150,7 +150,7 @@ final class ArtifactEvidenceVerifier
             ? 'NOT_ASSESSED'
             : ($byteIntegrityFailed ? 'FAILED'
                 : ($verifiedArtifactCount === $artifactReferenceCount ? 'VERIFIED' : 'INCOMPLETE'));
-        $lineageInvalidCodes = ['LINEAGE_PARENT_LIST_INVALID', 'RAW_ARTIFACT_HAS_PARENTS', 'LINEAGE_PARENT_SELF_REFERENCE', 'LINEAGE_GRAPH_INVALID', 'LINEAGE_ROLE_MISMATCH'];
+        $lineageInvalidCodes = ['LINEAGE_PARENT_LIST_INVALID', 'RAW_ARTIFACT_HAS_PARENTS', 'LINEAGE_PARENT_SELF_REFERENCE', 'LINEAGE_GRAPH_INVALID', 'LINEAGE_ROLE_MISMATCH', 'EVENT_ID_DUPLICATE', 'EVENT_ID_MISSING', 'EVENT_TYPE_MISSING'];
         $lineageInvalid = !$lineage['acyclic'];
         foreach ($violations as $violation) {
             if (in_array($violation['code'], $lineageInvalidCodes, true)) {
@@ -318,7 +318,7 @@ final class ArtifactEvidenceVerifier
                     || !$this->validSha256($derivation['parameters_sha256'] ?? null)
                     || !$this->nonEmptyString($derivation['created_by_event_id'] ?? null)
                     || $derivation['created_by_event_id'] !== $record['event_id']
-                    || !isset($eventIds[$derivation['created_by_event_id']])) {
+                    || ($eventIds[$derivation['created_by_event_id']] ?? 0) !== 1) {
                     $incomplete++;
                     $incompleteNodes[$id] = true;
                     $violations[] = $this->issue('DERIVATION_METADATA_INCOMPLETE', $record['event_sequence'], $record['event_id'], 'Derived artifacts require source_artifact_ids, versioned software/workflow references, parameters_sha256 and created_by_event_id.', [$id]);
