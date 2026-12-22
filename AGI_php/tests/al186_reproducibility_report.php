@@ -87,10 +87,38 @@ $complete['assessment'] = 'REPRODUCED_WITHIN_DECLARED_REQUIRED_MATCHES';
 $complete['issues'] = [];
 $complete['warnings'] = [];
 $complete['claims']['reproduction_established'] = true;
+$complete['checks'] = [
+    'original_record_valid' => true,
+    'replay_record_valid' => true,
+    'original_manifest_valid' => true,
+    'replay_manifest_valid' => true,
+    'workflow_valid' => true,
+    'workflow_definition_digest_valid' => true,
+    'replay_plan_valid' => true,
+    'record_links_valid' => true,
+    'manifest_digests_valid' => true,
+    'artifact_bytes_verified' => true,
+    'al182_history_valid' => true,
+    'plan_event_references_valid' => true,
+    'record_event_references_valid' => true,
+    'original_record_head_matches_event_refs' => true,
+    'replay_record_head_matches_event_refs' => true,
+    'plan_preregistered_before_replay' => true,
+    'plan_created_after_original' => true,
+];
+$complete['artifact_verification'] = ['status' => 'VERIFIED'];
+$complete['required_match_comparisons'] = ['status' => 'ALL_MATCHED'];
+$complete['acceptance_criteria'] = ['status' => 'NOT_REQUIRED', 'criterion_count' => 0];
 $completeReport = $builder->build($complete);
 al186ReportCheck($completeReport['verdict'] === 'REPRODUCED_WITHIN_DECLARED_SCOPE', 'complete verifier verdict is represented only within declared scope');
 al186ReportCheck($completeReport['claims']['reproduction_established'] === true, 'positive source claim is preserved when source verdict is complete');
 al186ReportCheck($completeReport['claims']['scientific_validity_verified'] === false, 'scientific validity is never inferred');
+$conflictingCheck = $complete;
+$conflictingCheck['checks']['artifact_bytes_verified'] = false;
+$conflictingCheckReport = $builder->build($conflictingCheck);
+al186ReportCheck($conflictingCheckReport['verdict'] === 'NOT_ESTABLISHED', 'positive source status conflicts with failed required check and is not promoted');
+al186ReportCheck($conflictingCheckReport['claims']['reproduction_established'] === false, 'conflicting source report cannot produce positive reproduction claim');
+
 
 $inconsistent = $complete;
 $inconsistent['claims']['reproduction_established'] = false;
@@ -111,4 +139,4 @@ $malformedFinding['issues'] = ['not-an-object'];
 $malformedFindingReport = $builder->build($malformedFinding);
 al186ReportCheck($malformedFindingReport['verdict'] === 'REPORT_BUILD_FAILED', 'malformed finding collection fails closed');
 
-echo "AL-186 reproducibility report harness: 30 assertions authored.\n";
+echo "AL-186 reproducibility report harness: 32 assertions authored.\n";
