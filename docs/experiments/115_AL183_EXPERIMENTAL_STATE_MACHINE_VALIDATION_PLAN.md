@@ -51,6 +51,10 @@
 33. Два независимых run_id сохраняют раздельные event/artifact sets.
 34. Открытый RUNNING на конце истории классифицируется как incomplete.
 35. Завершение не выдаёт scientific success.
+36. RUN_COMPLETED при незакрытом отклонении отклоняется.
+37. DEVIATION_ASSESSMENT_RECORDED ссылается на ранее зарегистрированное отклонение того же run_id.
+38. UNRESOLVED assessment оставляет обязательство открытым.
+39. INVALIDATES_RUN запрещает RUN_COMPLETED, но допускает RUN_ABORTED.
 
 ## D. Analysis и result
 36. ANALYSIS_EXECUTED до завершения run — нарушение.
