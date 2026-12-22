@@ -989,3 +989,16 @@ Added a read-only owner resolution boundary:
 The first adapter resolves exact Memory Core record revisions through MemoryRepository::getRecord(record_id, revision), recomputes canonical SHA-256 and rejects type/revision/hash mismatches. Registry routing is explicit, owner IDs are unique, unknown owners fail closed, and malformed adapter responses are rejected. No schema migration, cache, shadow record or second knowledge store is introduced.
 
 Focused harness: 33 authored assertions; NOT_RUN. EXP-195: 90 scenarios; NOT_STARTED. PHP lint and tests are NOT_RUN; GitHub Actions/CI are NOT_INVOKED.
+
+
+## AL-AR04-272-72 — Multi-owner Resolution Batch
+
+Added Ownership\OwnerResolutionBatchService::resolveBatch().
+
+The coordinator validates the entire request before owner calls, routes through the explicit AL-272-71 OwnerAdapterRegistry, canonicalizes and deduplicates exact ObjectRefs, resolves each unique reference once, and preserves every caller request independently. Required and optional failures remain visible. Caller-expected content hashes are checked per request even when multiple requests share one owner object.
+
+The output contains sorted request/object manifests, exact owner revisions, hashes, owner metadata, resource accounting and a deterministic SHA-256 snapshot digest. Its consistency model is explicitly PINNED_REVISIONS_NOT_ATOMIC_CROSS_OWNER. No global simultaneity, currentness, scientific validity, truth, persistence or execution authorization is claimed.
+
+Limits: 256 request entries, 1 MiB canonical request, 256 unique ObjectRefs, and 16 MiB aggregate canonical content. Content is omitted whole when it exceeds the remaining budget; it is never truncated.
+
+Focused harness: tests/al272_72_owner_resolution_batch.php (43 authored assertions; NOT RUN). EXP-196: 114 scenarios, NOT_STARTED. PHP lint and tests are NOT RUN; GitHub Actions/CI are NOT_INVOKED. No migration or second store was added.
