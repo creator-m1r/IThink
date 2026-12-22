@@ -104,7 +104,7 @@ final class MeasurementProvenanceValidator
         $this->validateRawData($measurement['raw_data'] ?? null, $artifactBytes, $issues, $warnings);
         $this->validateUncertaintyBudget($measurement['uncertainty_budget'] ?? null, $issues, $warnings);
         $this->validateEnvironment($measurement['environment'] ?? null, $issues, $warnings);
-        $this->validateProcessing($measurement['processing'] ?? null, $issues, $warnings);
+        $this->validateProcessing($measurement['processing'] ?? null, $artifactBytes, $issues, $warnings);
 
         $resultArtifact = $measurement['result_artifact'] ?? null;
         $resultArtifactValid = $this->validateArtifact(
@@ -389,7 +389,7 @@ final class MeasurementProvenanceValidator
         $this->validateEvidenceState($environment, 'environment', $issues, $warnings);
     }
 
-    private function validateProcessing(mixed $processing, array &$issues, array &$warnings): void
+    private function validateProcessing(mixed $processing, array $artifactBytes, array &$issues, array &$warnings): void
     {
         if (!is_array($processing) || !array_is_list($processing) || $processing === []) {
             $issues[] = $this->issue('PROCESSING_CHAIN_INVALID', 'processing');
@@ -409,7 +409,7 @@ final class MeasurementProvenanceValidator
             }
             foreach (['input_artifacts', 'output_artifacts'] as $listField) {
                 foreach ($step[$listField] as $i => $artifact) {
-                    $this->validateArtifact($artifact, $path . '.' . $listField . '.' . $i, $GLOBALS['__ithink_artifact_bytes'] ?? [], $issues);
+                    $this->validateArtifact($artifact, $path . '.' . $listField . '.' . $i, $artifactBytes, $issues);
                 }
             }
         }
