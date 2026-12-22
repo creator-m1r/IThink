@@ -297,4 +297,4 @@ INCOMPATIBLE доминирует; UNKNOWN/NOT_EVALUATED не повышаютс
 - report self-digest воспроизводится;
 - несовпадающий PHP major/minor переводит admission в HOLD; неизвестный process memory limit переводит admission в HOLD; изменение source-bound request отклоняется; повторный расчёт идентичного отчёта детерминирован.
 
-Harness содержит 52 assertion calls. Ни один из них не запускался в рамках этой работы. EXP-132 содержит 70 ручных сценариев, все NOT_STARTED. GitHub Actions/CI не запускались.
+Harness содержит 53 assertion calls; README count was reconciled against actual assertion call sites. Ни один из них не запускался в рамках этой работы. EXP-132 содержит 70 ручных сценариев, все NOT_STARTED. GitHub Actions/CI не запускались.
