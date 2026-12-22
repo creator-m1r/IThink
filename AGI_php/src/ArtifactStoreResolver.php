@@ -16,7 +16,7 @@ final class ArtifactStoreResolver
     {
         $root = realpath($rootDirectory);
         if ($root === false || !is_dir($root) || !is_readable($root)) {
-            throw new \\InvalidArgumentException('Artifact store root must be an existing readable directory.');
+            throw new \InvalidArgumentException('Artifact store root must be an existing readable directory.');
         }
         $this->root = $root === DIRECTORY_SEPARATOR ? '' : rtrim($root, DIRECTORY_SEPARATOR);
     }
