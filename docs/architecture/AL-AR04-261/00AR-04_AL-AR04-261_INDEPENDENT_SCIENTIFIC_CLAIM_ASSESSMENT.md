@@ -5,6 +5,7 @@
 **Implementation:** `AGI_php/src/IndependentScientificClaimAssessment.php`  
 **Provider contract:** `ScientificClaimAssessmentProvider`  
 **Independent AL-260 report trust contract:** `ScientificReproductionReportVerifier`  
+**Confirmatory preregistration trust contract:** `ScientificAssessmentPlanVerifier`  
 **Version:** AL-AR04-261-PHP-0.1.0  
 **Maturity:** L1 orchestration and fail-closed evidence gate; domain adapters, independent attestation infrastructure and end-to-end validation are NOT VERIFIED.  
 **Normative rule:** `ITHINK_NO_SIMPLIFICATION = TRUE`
@@ -105,7 +106,10 @@ AL-261 requires:
 2. a valid canonical SHA-256 digest over the report payload;
 3. all AL-260 epistemic boundary claims to remain false;
 4. an `al260_attestation` object;
-5. successful verification of that attestation by an injected `ScientificReproductionReportVerifier`.
+5. successful verification of that attestation by an injected `ScientificReproductionReportVerifier`;
+6. for CONFIRMATORY mode, a canonical assessment-plan digest, explicit preregistered and result-review timestamps in correct order, an external `assessment_plan_attestation`, and successful verification by `ScientificAssessmentPlanVerifier`.
+
+A local `frozen_before_result_review=true` flag is not accepted as proof of preregistration. The plan verifier must bind its external witness to the exact plan digest.
 
 The external verifier must independently bind the attestation to the exact AL-260 report digest and verify the applicable witness/signature/trust policy. The local self-reported digest alone is not authentication: an attacker could rewrite a report and recompute its digest. The verifier's positive response is still only evidence that the AL-260 report envelope is authentic under that trust policy; it does not prove the experiment scientifically valid.
 
@@ -292,6 +296,7 @@ Implemented in this change:
 - claim envelope, type, scope and operationalization preflight;
 - AL-260 schema/version/digest and epistemic-boundary checks;
 - mandatory independent AL-260 report-attestation adapter;
+- independent confirmatory-plan witness adapter with canonical digest and chronology checks;
 - versioned evidence item and source-independence-group validation;
 - ten mandatory domain assessment dimensions;
 - provider result schema and evidence-reference binding;
