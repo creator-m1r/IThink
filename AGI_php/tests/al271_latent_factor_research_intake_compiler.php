@@ -144,6 +144,9 @@ al271Check($case['causal_edges_created'] === false, 'no causal edges created');
 al271Check($case['latent_factor_status'] === 'NOT_ESTABLISHED_BY_AL270_COVERAGE_GAP', 'coverage gap is not latent-factor evidence');
 al271Check($case['required_next_competence'] === 'AL-122-07_08_LATENT_COMMON_FACTOR_CANDIDATE_AND_MODEL_COMPARISON', 'routes to existing AL-122-07/08');
 al271Check($case['required_parallel_review'] === ['AL-130', 'AL-131', 'AL-041'], 'parallel reviews retained');
+al271Check($result['routing']['latent_factor_candidate_discovery'] === 'AL-122-07_08_REVIEW_REQUIRED', 'candidate discovery routes to actual AL-122 owner');
+al271Check($result['routing']['dynamic_state_estimation'] === 'AL-164_ONLY_AFTER_CANDIDATE_REGISTRATION_AND_MODEL_CONTRACT', 'AL-164 is downstream only after model contract');
+al271Check($result['routing']['measurement_construct_validity'] === 'AL-210_WHEN_MULTI_METHOD_CONSTRUCT_CLAIMED', 'AL-210 owns multi-method construct validity');
 al271Check($case['holdout_protocol']['candidate_generation_used_holdout'] === false, 'holdout exclusion preserved');
 al271Check($case['limitations'][1] === 'CO_OCCURRENCE_IS_NOT_COVARIANCE_OR_CAUSAL_DEPENDENCE', 'co-occurrence boundary explicit');
 al271Check($result['epistemic_boundaries']['latent_factor_exists'] === 'NOT_ESTABLISHED', 'latent factor existence not claimed');
@@ -284,4 +287,4 @@ $invalidParentStatus['observation_results'][0]['status'] = 'LATENT_FACTOR_PROVEN
 $invalidParentStatus = al271Seal($invalidParentStatus, 'assessment_sha256');
 al271Rejects(static fn () => $compiler->compile($invalidParentStatus, $cleanObservations, $predictions, $audit, $protocol), 'unknown AL-270 parent status rejected', 'AL271_PARENT_OBSERVATION_STATUS_INVALID');
 
-echo "AL-271 latent-factor research intake harness: 51 assertions authored; NOT RUN.\n";
+echo "AL-271 latent-factor research intake harness: 54 assertions authored; NOT RUN.\n";
