@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace IThink\\AgiPhp;
+namespace IThink\AgiPhp;
 
 /**
  * AL-186.29 — structured comparison of research results and preservation of
@@ -41,7 +41,7 @@ final class EvidenceSynthesisContradictionFramework
                 if (!is_int($u) && !is_float($u)) $issues[] = $this->issue('UNCERTAINTY_NOT_NUMERIC', $path . '.uncertainty');
                 elseif (!is_finite((float)$u) || $u < 0) $issues[] = $this->issue('UNCERTAINTY_INVALID', $path . '.uncertainty');
             }
-            try { $this->encode($item); } catch (\\JsonException) { $issues[] = $this->issue('RESULT_NOT_JSON_SERIALIZABLE', $path); }
+            try { $this->encode($item); } catch (\JsonException) { $issues[] = $this->issue('RESULT_NOT_JSON_SERIALIZABLE', $path); }
             $resultIndex[$id] = $item;
         }
 
@@ -81,7 +81,7 @@ final class EvidenceSynthesisContradictionFramework
             if (!is_string($hypothesis['state'] ?? null) || !in_array($hypothesis['state'], self::HYPOTHESIS_STATES, true)) $issues[] = $this->issue('HYPOTHESIS_STATE_INVALID', $path . '.state');
             if (!is_array($hypothesis['discriminating_observations'] ?? null) || !array_is_list($hypothesis['discriminating_observations'])) $issues[] = $this->issue('DISCRIMINATING_OBSERVATIONS_INVALID', $path . '.discriminating_observations');
             if (!is_array($hypothesis['supporting_evidence_ids'] ?? null) || !array_is_list($hypothesis['supporting_evidence_ids'])) $issues[] = $this->issue('HYPOTHESIS_EVIDENCE_INVALID', $path . '.supporting_evidence_ids');
-            try { $this->encode($hypothesis); } catch (\\JsonException) { $issues[] = $this->issue('HYPOTHESIS_NOT_JSON_SERIALIZABLE', $path); }
+            try { $this->encode($hypothesis); } catch (\JsonException) { $issues[] = $this->issue('HYPOTHESIS_NOT_JSON_SERIALIZABLE', $path); }
         }
 
         if ($issues !== []) return $this->report('INVALID_GRAPH', $issues, null);
@@ -130,6 +130,7 @@ final class EvidenceSynthesisContradictionFramework
         $intervalsOverlap = null;
         if (!in_array('QUANTITY_MISMATCH', $differences, true) && !in_array('UNIT_MISMATCH', $differences, true)
             && !in_array('CONTEXT_MISMATCH', $differences, true)
+            && !in_array('METHOD_MISMATCH', $differences, true)
             && is_numeric($a['value'] ?? null) && is_numeric($b['value'] ?? null)) {
             $delta = abs((float)$a['value'] - (float)$b['value']);
             $aLow = (float)$a['value'] - (float)($a['uncertainty'] ?? 0.0);
@@ -138,7 +139,11 @@ final class EvidenceSynthesisContradictionFramework
             $bHigh = (float)$b['value'] + (float)($b['uncertainty'] ?? 0.0);
             $intervalsOverlap = max($aLow, $bLow) <= min($aHigh, $bHigh) + $tolerance;
             $classification = $intervalsOverlap ? 'NO_DIRECT_CONFLICT_DETECTED' : 'CONFLICT_CANDIDATE';
-        } elseif (in_array('CONTEXT_MISMATCH', $differences, true) && !in_array('UNIT_MISMATCH', $differences, true) && !in_array('QUANTITY_MISMATCH', $differences, true)) {
+        } elseif (in_array('METHOD_MISMATCH', $differences, true)
+            && !in_array('UNIT_MISMATCH', $differences, true) && !in_array('QUANTITY_MISMATCH', $differences, true)) {
+            $classification = 'METHOD_DIFFERENCE_REQUIRES_REVIEW';
+        } elseif (in_array('CONTEXT_MISMATCH', $differences, true)
+            && !in_array('UNIT_MISMATCH', $differences, true) && !in_array('QUANTITY_MISMATCH', $differences, true)) {
             $classification = 'CONTEXT_DIFFERENCE_REQUIRES_REVIEW';
         }
         return [
