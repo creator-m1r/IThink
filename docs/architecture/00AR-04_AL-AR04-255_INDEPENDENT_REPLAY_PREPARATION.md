@@ -48,9 +48,10 @@ AL-255 **не исполняет** workflow. Он не запускает argv/s
 7. Отклоняет заявку, если replay уже стартовал после регистрации плана.
 8. Требует network mode DISABLED или ALLOWLIST с непустым allowlist.
 9. Требует approval_required=true и side_effects_allowed=false.
-10. Проверяет точное множество required input IDs и пересчитывает SHA-256/byte length.
-11. Проверяет, что каждый input объявлен и в original record, и в workflow.
-12. Формирует canonical JSON request и его SHA-256.
+10. Проверяет полное множество исходных artifact IDs: inputs, original outputs и log artifacts; пересчитывает SHA-256/byte length каждого байтового объекта.
+11. Сверяет required input subset с original record и sealed plan, а также проверяет объявление входов в workflow.
+12. Включает полные original ExecutionRecord, EnvironmentManifest, WorkflowDefinition, ReplayPlan и artifact descriptors в request; bytes остаются в AL-185 payload.
+13. Формирует canonical JSON request и его SHA-256.
 
 ### 3.3. Request verification
 
@@ -73,15 +74,15 @@ AL-255 **не исполняет** workflow. Он не запускает argv/s
 - AL-182 source head and event count;
 - original run ID/record digest;
 - original environment ID/manifest digest;
-- exact workflow identity, revision and digest;
+- complete immutable WorkflowDefinition and digest;
 - sealed ReplayPlan;
-- required input artifact IDs, SHA-256, byte length and roles;
+- complete original-run artifact closure (inputs, outputs, logs) with SHA-256/byte length; required inputs separately bound to ReplayPlan;
 - execution constraints;
 - target environment requirements;
 - mandatory human approval flag;
 - explicit false claims for execution/authorization/replay.
 
-Artifact bytes остаются в AL-185 payload, не дублируются в request JSON.
+Artifact bytes остаются в AL-185 payload, не дублируются в request JSON. Request содержит полные исходные record/manifest/workflow/plan и descriptors всего исходного artifact closure.
 
 ## 6. Алгоритмы AL-255
 
@@ -301,7 +302,7 @@ Artifact bytes остаются в AL-185 payload, не дублируются �
 | Файл | Изменение |
 |---|---|
 | `AGI_php/src/IndependentReplayPreparation.php` | New AL-255 preparation gate |
-| `AGI_php/tests/al186_reproducibility_evidence.php` | 41 assertion calls, including 5 AL-255 checks |
+| `AGI_php/tests/al186_reproducibility_evidence.php` | 44 assertion calls, including 8 AL-255 checks |
 | `AGI_php/tests/run.php` | Existing runner already includes AL-186 harness |
 | `AGI_php/README.md` | AL-255 component and preparation contract |
 | `docs/human-thought-algorithms/186_COMPUTATIONAL_ENVIRONMENT_CAPTURE_AND_INDEPENDENT_REPRODUCTION.md` | AL-255 integration boundary |
