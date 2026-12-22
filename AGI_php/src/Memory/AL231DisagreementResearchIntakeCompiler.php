@@ -74,8 +74,16 @@ final class AL231DisagreementResearchIntakeCompiler
         $issues = [];
         $historyByComparison = [];
         foreach ($expectedCases as $comparisonId) {
-            // readHistory verifies that the persisted comparison exists and that
-            // every append-only event's canonical content hash is valid.
+            // Verify the stored case's parent matrix binding, both immutable
+            // hypothesis snapshots, and evidence scope before reading events.
+            $verifiedCase = $this->reviewBridge->readVerifiedPairwiseCase($comparisonId);
+            if (($verifiedCase['parent_matrix_id'] ?? null) !== $matrixId
+                || ($verifiedCase['parent_matrix_version'] ?? null) !== $matrixVersion
+                || ($verifiedCase['left_hypothesis_id'] ?? null) !== $expectedCasePairs[$comparisonId]['left']
+                || ($verifiedCase['right_hypothesis_id'] ?? null) !== $expectedCasePairs[$comparisonId]['right']) {
+                throw new InvalidArgumentException('AL265_PAIRWISE_CASE_PARENT_BINDING_MISMATCH');
+            }
+            // readHistory verifies every append-only event's canonical digest.
             $history = $this->reviewBridge->readDecisionHistory($comparisonId);
             $historyByComparison[$comparisonId] = $history;
             $this->collectReviewIssues(
