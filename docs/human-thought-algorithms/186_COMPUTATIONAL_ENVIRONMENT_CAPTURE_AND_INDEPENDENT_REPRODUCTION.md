@@ -286,10 +286,20 @@ Shell-команда как одна строка допускается тол�
 
 ## 11. Предлагаемая структура реализации PHP
 
-Планируемые отдельные компоненты (это проектный контракт, не заявление об уже существующих классах):
+Реализован первый ограниченный срез PHP (неполный и пока не проверенный запуском):
 
-- `EnvironmentManifestValidator.php` — проверка схемы, типов, enum, неизвестных полей и provenance каждого обязательного поля.
-- `EnvironmentManifestBuilder.php` — сбор allowlisted фактов из явно подключённых capture adapters; никакого произвольного выполнения shell-команд из недоверенного манифеста.
+- `AGI_php/src/EnvironmentManifestValidator.php` — проверка базовой схемы v1.0.0, observation envelope/status, источника и времени наблюдения, списков evidence refs и запрета на сохранение secret-like environment variables.
+- `AGI_php/src/EnvironmentManifestBuilder.php` — ограниченный сбор PHP runtime, части host facts через PHP API и чтение доступных системных файлов; shell-команды и сеть не используются. Неподдерживаемые сведения остаются UNKNOWN.
+- `AGI_php/tests/al186_environment_manifest.php` — harness с 17 assertions; тесты добавлены, но не запускались.
+
+Остальные компоненты ниже остаются планируемыми:
+- `WorkflowDefinitionValidator.php` — проверка точной и безопасной формы workflow.
+- `ExecutionRecordValidator.php` — проверка связей, digest, входов, выходов, временных интервалов и статусов завершения.
+- `ReplayPlanValidator.php` — фиксация критериев до replay и проверка неизменяемости плана.
+- `EnvironmentIndependenceAssessor.php` — классификация совпадающих/различающихся измерений без фиктивного суммарного score.
+- `ReproductionComparator.php` — только диспетчер зарегистрированных comparator profiles; никакой эвристической нормализации по умолчанию.
+- `ReproducibilityReportBuilder.php` — формирование отчёта с явными unknowns/deviations.
+- `ReproducibilityEvidenceVerifier.php` — сквозная проверка ссылок, хешей, событий и статусов.
 - `WorkflowDefinitionValidator.php` — проверка точной и безопасной формы workflow.
 - `ExecutionRecordValidator.php` — проверка связей, digest, входов, выходов, временных интервалов и статусов завершения.
 - `ReplayPlanValidator.php` — фиксация критериев до replay и проверка неизменяемости плана.
