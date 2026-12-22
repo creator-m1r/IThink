@@ -77,6 +77,9 @@ final class WorkflowDefinitionValidator
             if (!is_array($argv) || !array_is_list($argv) || $argv === []) {
                 $issues[] = $this->issue('ARGV_MUST_BE_NON_EMPTY_LIST', $path . '.argv');
             } else {
+                if (!is_string($argv[0] ?? null) || trim($argv[0]) === '') {
+                    $issues[] = $this->issue('EXECUTABLE_ARGUMENT_MISSING', $path . '.argv[0]');
+                }
                 foreach ($argv as $argIndex => $arg) {
                     if (!is_string($arg) || str_contains($arg, "\0")) {
                         $issues[] = $this->issue('ARGV_ELEMENT_INVALID', $path . '.argv[' . $argIndex . ']');
@@ -97,9 +100,10 @@ final class WorkflowDefinitionValidator
                     || $step['retry']['max_attempts'] < 0)) {
                 $issues[] = $this->issue('RETRY_POLICY_INVALID', $path . '.retry');
             }
-            if (($step['shell']['enabled'] ?? false) === true) {
-                if (!is_array($step['shell'])
-                    || !$this->nonEmpty($step['shell']['executable'] ?? null)
+            if (array_key_exists('shell', $step) && !is_array($step['shell'])) {
+                $issues[] = $this->issue('SHELL_POLICY_INVALID', $path . '.shell');
+            } elseif (($step['shell']['enabled'] ?? false) === true) {
+                if (!$this->nonEmpty($step['shell']['executable'] ?? null)
                     || !$this->nonEmpty($step['shell']['version'] ?? null)
                     || !$this->nonEmpty($step['shell']['script'] ?? null)) {
                     $issues[] = $this->issue('SHELL_IDENTITY_OR_SCRIPT_INCOMPLETE', $path . '.shell');
