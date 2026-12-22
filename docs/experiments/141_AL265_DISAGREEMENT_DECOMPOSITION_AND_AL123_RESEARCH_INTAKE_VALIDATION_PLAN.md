@@ -75,7 +75,7 @@ The fixture is synthetic. It validates contract behavior only; it does not estab
 Current test file includes:
 - 30 direct assertions;
 - 4 rejection scenarios;
-- 34 total authored assertions.
+- 40 total authored assertions.
 
 This count describes source code only. It is not a test result. The harness has not been executed.
 
