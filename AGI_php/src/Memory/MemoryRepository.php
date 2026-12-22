@@ -218,7 +218,16 @@ final class MemoryRepository
      * @param list<array<string,mixed>> $relations
      * @return array<string,mixed>
      */
-    public function storeRecordWithRelations(array $record, array $relations): array
+    /** Atomically persist a candidate DID, its provenance manifest and local input projections. */
+    public function storeDossierWithProvenanceManifest(array $record, array $localInputRelations, array $manifestRecord, array $manifestRelation): array
+    {
+        return $this->storeRecordWithRelations($record, $localInputRelations, [
+            'record' => $manifestRecord,
+            'relation' => $manifestRelation,
+        ]);
+    }
+
+    public function storeRecordWithRelations(array $record, array $relations, ?array $provenanceManifest = null): array
     {
         foreach (['record_id', 'namespace', 'record_type', 'logical_key', 'title', 'content'] as $field) {
             if (!array_key_exists($field, $record)) {
@@ -250,6 +259,69 @@ final class MemoryRepository
         }
         if (!array_is_list($relations)) {
             throw new InvalidArgumentException('DID_RELATIONS_MUST_BE_A_LIST');
+        }
+
+        $preparedManifest = null;
+        if ($provenanceManifest !== null) {
+            if (array_keys($provenanceManifest) !== ['record', 'relation']
+                || !is_array($provenanceManifest['record']) || !is_array($provenanceManifest['relation'])) {
+                throw new InvalidArgumentException('DID_PROVENANCE_MANIFEST_SCHEMA_INVALID');
+            }
+            $manifestRecord = $provenanceManifest['record'];
+            $manifestRelation = $provenanceManifest['relation'];
+            foreach (['record_id','namespace','record_type','logical_key','title','content'] as $field) {
+                if (!array_key_exists($field, $manifestRecord)) throw new InvalidArgumentException('DID_PROVENANCE_MANIFEST_FIELD_MISSING:' . $field);
+            }
+            foreach (['record_id','namespace','record_type','logical_key','title'] as $field) {
+                if (!is_string($manifestRecord[$field]) || trim($manifestRecord[$field]) === '') throw new InvalidArgumentException('DID_PROVENANCE_MANIFEST_FIELD_INVALID:' . $field);
+            }
+            if ($manifestRecord['record_type'] !== 'derived_insight_provenance_manifest'
+                || $manifestRecord['namespace'] !== $record['namespace']
+                || !is_array($manifestRecord['content'])
+                || ($manifestRecord['status'] ?? 'candidate') !== 'candidate') {
+                throw new InvalidArgumentException('DID_PROVENANCE_MANIFEST_SCHEMA_INVALID');
+            }
+            $manifestExpected = $manifestRecord['expected_current_version'] ?? null;
+            if ($manifestExpected !== null && (!is_int($manifestExpected) || $manifestExpected < 0)) {
+                throw new InvalidArgumentException('DID_PROVENANCE_MANIFEST_REVISION_CONFLICT');
+            }
+            if (!is_string($manifestRelation['relation_id'] ?? null) || trim($manifestRelation['relation_id']) === ''
+                || !is_array($manifestRelation['evidence'] ?? [])) {
+                throw new InvalidArgumentException('DID_PROVENANCE_RELATION_CONFLICT');
+            }
+            $manifestContent = $manifestRecord['content'];
+            $didHash = hash('sha256', self::encodeCanonical($record['content']));
+            if (($manifestContent['manifest_schema_version'] ?? null) !== '1.0.0'
+                || ($manifestContent['dossier_content_hash'] ?? null) !== $didHash
+                || !is_array($manifestContent['dossier_ref'] ?? null)
+                || !is_array($manifestContent['binding_receipt'] ?? null)
+                || !is_string($manifestContent['binding_receipt_sha256'] ?? null)
+                || !preg_match('/\A[a-f0-9]{64}\z/', $manifestContent['binding_receipt_sha256'])
+                || !is_string($manifestContent['batch_snapshot_sha256'] ?? null)
+                || !preg_match('/\A[a-f0-9]{64}\z/', $manifestContent['batch_snapshot_sha256'])
+                || ($manifestContent['consistency_model'] ?? null) !== 'PINNED_REVISIONS_NOT_ATOMIC_CROSS_OWNER') {
+                throw new InvalidArgumentException('DID_PROVENANCE_MANIFEST_SCHEMA_INVALID');
+            }
+            $receipt = $manifestContent['binding_receipt'];
+            if (($receipt['status'] ?? null) !== 'EVIDENCE_SNAPSHOT_ACCEPTED'
+                || ($receipt['service_id'] ?? null) !== 'AL-AR04-272-73'
+                || ($receipt['receipt_sha256'] ?? null) !== $manifestContent['binding_receipt_sha256']
+                || !is_array($receipt['dossier_ref'] ?? null)
+                || ($receipt['dossier_ref']['dossier_content_sha256'] ?? null) !== $didHash) {
+                throw new InvalidArgumentException('DID_PROVENANCE_RECEIPT_INVALID');
+            }
+            $receiptBody = $receipt;
+            foreach (['status','service_id','receipt_sha256','scientific_validation','canonical_promotion','persistence','execution_authorization'] as $field) unset($receiptBody[$field]);
+            if (!hash_equals($receipt['receipt_sha256'], hash('sha256', self::encodeCanonical($receiptBody)))) {
+                throw new InvalidArgumentException('DID_PROVENANCE_RECEIPT_DIGEST_MISMATCH');
+            }
+            $preparedManifest = [
+                'record' => $manifestRecord,
+                'content_json' => self::encodeCanonical($manifestRecord['content']),
+                'content_hash' => hash('sha256', self::encodeCanonical($manifestRecord['content'])),
+                'expected_current_version' => $manifestExpected,
+                'relation_id' => $manifestRelation['relation_id'],
+            ];
         }
 
         $now = $record['created_at'] ?? gmdate('Y-m-d\TH:i:s\Z');
@@ -418,13 +490,13 @@ final class MemoryRepository
                     if (self::encodeCanonical($sortRows($expected)) !== self::encodeCanonical($sortRows($storedForVersion))) {
                         throw new RuntimeException('DID_RELATION_ENVELOPE_CONFLICT');
                     }
+                    $manifestResult = null;
+                    if ($preparedManifest !== null) {
+                        $manifestResult = $this->persistDidProvenanceManifest($record, $version, $contentHash, $preparedManifest, true, $now, (string) $actor);
+                    }
                     $this->commitDidPersistence();
                     return $this->verifyDidPersistenceReadBack(
-                        (string) $record['record_id'],
-                        $version,
-                        $contentHash,
-                        $preparedRelations,
-                        'UNCHANGED'
+                        (string) $record['record_id'], $version, $contentHash, $preparedRelations, 'UNCHANGED', $manifestResult
                     );
                 }
             foreach ($preparedRelations as $relation) {
@@ -517,6 +589,11 @@ final class MemoryRepository
                 ]);
             }
 
+            $manifestResult = null;
+            if ($preparedManifest !== null) {
+                $manifestResult = $this->persistDidProvenanceManifest($record, $version, $contentHash, $preparedManifest, false, $now, (string) $actor);
+            }
+
             $this->event(
                 $existing ? 'MEMORY_RECORD_REVISED_WITH_RELATIONS' : 'MEMORY_RECORD_CREATED_WITH_RELATIONS',
                 'memory_record',
@@ -561,7 +638,8 @@ final class MemoryRepository
             $version,
             $contentHash,
             $preparedRelations,
-            $existing ? 'REVISED' : 'CREATED'
+            $existing ? 'REVISED' : 'CREATED',
+            $manifestResult
         );
     }
 
@@ -592,12 +670,162 @@ final class MemoryRepository
      * @param list<array<string,mixed>> $preparedRelations
      * @return array<string,mixed>
      */
+    private function persistDidProvenanceManifest(
+        array $dossierRecord,
+        int $dossierVersion,
+        string $dossierContentHash,
+        array $prepared,
+        bool $unchangedDossier,
+        string $now,
+        string $actor
+    ): array {
+        $manifest = $prepared['record'];
+        $manifestId = (string) $manifest['record_id'];
+        $manifestContent = $manifest['content'];
+        $ref = $manifestContent['dossier_ref'];
+        if (($ref['owner_id'] ?? null) !== 'memory_core'
+            || ($ref['object_type'] ?? null) !== 'derived_insight_dossier'
+            || ($ref['stable_id'] ?? null) !== $dossierRecord['record_id']
+            || ($ref['revision_id'] ?? null) !== $dossierVersion
+            || ($manifestContent['dossier_content_hash'] ?? null) !== $dossierContentHash) {
+            throw new InvalidArgumentException('DID_PROVENANCE_DOSSIER_BINDING_MISMATCH');
+        }
+
+        $namespaceQuery = $this->pdo->prepare('SELECT namespace_id FROM memory_namespaces WHERE namespace_key=:key');
+        $namespaceQuery->execute([':key' => $manifest['namespace']]);
+        $namespaceId = $namespaceQuery->fetchColumn();
+        if ($namespaceId === false) throw new InvalidArgumentException('DID_NAMESPACE_NOT_CONFIGURED');
+        $namespaceId = (int) $namespaceId;
+
+        $existingQuery = $this->pdo->prepare(
+            'SELECT record_id,namespace_id,record_type,logical_key,title,current_version
+             FROM memory_records WHERE record_id=:id'
+        );
+        $existingQuery->execute([':id' => $manifestId]);
+        $existing = $existingQuery->fetch();
+        $logicalQuery = $this->pdo->prepare(
+            'SELECT record_id FROM memory_records WHERE namespace_id=:namespace AND record_type=:type AND logical_key=:key'
+        );
+        $logicalQuery->execute([':namespace' => $namespaceId, ':type' => $manifest['record_type'], ':key' => $manifest['logical_key']]);
+        $logicalOwner = $logicalQuery->fetchColumn();
+        if ($logicalOwner !== false && $logicalOwner !== $manifestId) throw new InvalidArgumentException('DID_PROVENANCE_MANIFEST_IDENTITY_CONFLICT');
+
+        if ($existing) {
+            if ((int) $existing['namespace_id'] !== $namespaceId
+                || $existing['record_type'] !== $manifest['record_type']
+                || $existing['logical_key'] !== $manifest['logical_key']
+                || $existing['title'] !== $manifest['title']) {
+                throw new InvalidArgumentException('DID_PROVENANCE_MANIFEST_IDENTITY_CONFLICT');
+            }
+            $currentVersion = (int) $existing['current_version'];
+            $current = $this->getRecord($manifestId, $currentVersion);
+            if ($current === null) throw new RuntimeException('DID_PROVENANCE_MANIFEST_CURRENT_VERSION_UNREADABLE');
+            if (hash_equals((string) $current['content_hash'], $prepared['content_hash'])) {
+                if (!$unchangedDossier) throw new InvalidArgumentException('DID_PROVENANCE_MANIFEST_REVISION_CONFLICT');
+                $manifestVersion = $currentVersion;
+                $context = [
+                    'dossier_revision' => $dossierVersion,
+                    'manifest_revision' => $manifestVersion,
+                    'dossier_content_hash' => $dossierContentHash,
+                    'manifest_content_hash' => $prepared['content_hash'],
+                ];
+                $evidence = [
+                    'binding_receipt_sha256' => $manifestContent['binding_receipt_sha256'],
+                    'batch_snapshot_sha256' => $manifestContent['batch_snapshot_sha256'],
+                ];
+                $q = $this->pdo->prepare(
+                    'SELECT relation_id,to_record_id,context_json,evidence_json FROM memory_relations
+                     WHERE relation_id=:id AND from_record_id=:from AND relation_type=:type'
+                );
+                $q->execute([':id' => $prepared['relation_id'], ':from' => $dossierRecord['record_id'], ':type' => 'derived_insight_has_provenance_manifest']);
+                $row = $q->fetch();
+                if (!$row || $row['to_record_id'] !== $manifestId
+                    || $row['context_json'] !== self::encodeCanonical($context)
+                    || $row['evidence_json'] !== self::encodeCanonical($evidence)) {
+                    throw new RuntimeException('DID_PROVENANCE_RELATION_CONFLICT');
+                }
+                return [
+                    'record_id' => $manifestId, 'version_no' => $manifestVersion,
+                    'content_hash' => $prepared['content_hash'], 'relation_id' => $prepared['relation_id'],
+                    'relation_context' => $context, 'relation_evidence' => $evidence,
+                ];
+            }
+            if ($unchangedDossier) throw new InvalidArgumentException('DID_PROVENANCE_CONTENT_CONFLICT');
+            $expected = $prepared['expected_current_version'];
+            if ($expected === null || $expected !== $currentVersion) throw new InvalidArgumentException('DID_PROVENANCE_STALE_MANIFEST_REVISION');
+            $manifestVersion = $currentVersion + 1;
+            $u = $this->pdo->prepare('UPDATE memory_records SET current_version=:v,lifecycle_status=:s WHERE record_id=:id AND current_version=:e');
+            $u->execute([':v' => $manifestVersion, ':s' => 'candidate', ':id' => $manifestId, ':e' => $currentVersion]);
+            if ($u->rowCount() !== 1) throw new InvalidArgumentException('DID_PROVENANCE_STALE_MANIFEST_REVISION');
+        } else {
+            if ($unchangedDossier || ($prepared['expected_current_version'] !== null && $prepared['expected_current_version'] !== 0)) {
+                throw new InvalidArgumentException('DID_PROVENANCE_STALE_MANIFEST_REVISION');
+            }
+            $manifestVersion = 1;
+            $i = $this->pdo->prepare(
+                'INSERT INTO memory_records (record_id,namespace_id,record_type,logical_key,title,current_version,lifecycle_status,created_at,created_by)
+                 VALUES (:id,:ns,:type,:key,:title,1,:status,:created,:actor)'
+            );
+            $i->execute([
+                ':id' => $manifestId, ':ns' => $namespaceId, ':type' => $manifest['record_type'],
+                ':key' => $manifest['logical_key'], ':title' => $manifest['title'],
+                ':status' => 'candidate', ':created' => $now, ':actor' => $actor,
+            ]);
+        }
+
+        $collision = $this->pdo->prepare('SELECT relation_id FROM memory_relations WHERE relation_id=:id');
+        $collision->execute([':id' => $prepared['relation_id']]);
+        if ($collision->fetchColumn() !== false) throw new InvalidArgumentException('DID_PROVENANCE_RELATION_CONFLICT');
+
+        $this->insertVersion(
+            $manifestId, $manifestVersion, $prepared['content_json'], $prepared['content_hash'],
+            'candidate', (string) ($manifest['created_at'] ?? $now),
+            (string) ($manifest['created_by'] ?? $actor),
+            (string) ($manifest['change_reason'] ?? 'derived_insight_provenance_manifest_created')
+        );
+        $context = [
+            'dossier_revision' => $dossierVersion,
+            'manifest_revision' => $manifestVersion,
+            'dossier_content_hash' => $dossierContentHash,
+            'manifest_content_hash' => $prepared['content_hash'],
+        ];
+        $evidence = [
+            'binding_receipt_sha256' => $manifestContent['binding_receipt_sha256'],
+            'batch_snapshot_sha256' => $manifestContent['batch_snapshot_sha256'],
+        ];
+        $r = $this->pdo->prepare(
+            'INSERT INTO memory_relations (relation_id,from_record_id,relation_type,to_record_id,context_json,evidence_json,created_at,created_by)
+             VALUES (:id,:from,:type,:to,:context,:evidence,:created,:actor)'
+        );
+        $r->execute([
+            ':id' => $prepared['relation_id'], ':from' => $dossierRecord['record_id'],
+            ':type' => 'derived_insight_has_provenance_manifest', ':to' => $manifestId,
+            ':context' => self::encodeCanonical($context), ':evidence' => self::encodeCanonical($evidence),
+            ':created' => $now, ':actor' => $actor,
+        ]);
+        $this->event('MEMORY_DID_PROVENANCE_MANIFEST_STORED', 'memory_record', $manifestId, $now, $actor,
+            'derived_insight_provenance_manifest_stored', [
+                'dossier_record_id' => $dossierRecord['record_id'],
+                'dossier_revision' => $dossierVersion,
+                'dossier_content_hash' => $dossierContentHash,
+                'manifest_revision' => $manifestVersion,
+                'manifest_content_hash' => $prepared['content_hash'],
+                'binding_receipt_sha256' => $manifestContent['binding_receipt_sha256'],
+            ]);
+        return [
+            'record_id' => $manifestId, 'version_no' => $manifestVersion,
+            'content_hash' => $prepared['content_hash'], 'relation_id' => $prepared['relation_id'],
+            'relation_context' => $context, 'relation_evidence' => $evidence,
+        ];
+    }
+
     private function verifyDidPersistenceReadBack(
         string $recordId,
         int $version,
         string $contentHash,
         array $preparedRelations,
-        string $verifiedStatus
+        string $verifiedStatus,
+        ?array $manifestResult = null
     ): array {
         try {
             $readBack = $this->getRecord($recordId, $version);
@@ -634,6 +862,24 @@ final class MemoryRepository
             if (self::encodeCanonical($sortRows($expected)) !== self::encodeCanonical($sortRows($actual))) {
                 throw new RuntimeException('DID_COMMITTED_RELATION_READBACK_MISMATCH');
             }
+            $manifestReadBack = null;
+            if ($manifestResult !== null) {
+                $manifestReadBack = $this->getRecord($manifestResult['record_id'], $manifestResult['version_no']);
+                if ($manifestReadBack === null || !hash_equals((string) $manifestReadBack['content_hash'], (string) $manifestResult['content_hash'])) {
+                    throw new RuntimeException('DID_PROVENANCE_MANIFEST_READBACK_MISMATCH');
+                }
+                $q = $this->pdo->prepare(
+                    'SELECT to_record_id,context_json,evidence_json FROM memory_relations
+                     WHERE relation_id=:id AND from_record_id=:from AND relation_type=:type'
+                );
+                $q->execute([':id' => $manifestResult['relation_id'], ':from' => $recordId, ':type' => 'derived_insight_has_provenance_manifest']);
+                $row = $q->fetch();
+                if (!$row || $row['to_record_id'] !== $manifestResult['record_id']
+                    || $row['context_json'] !== self::encodeCanonical($manifestResult['relation_context'])
+                    || $row['evidence_json'] !== self::encodeCanonical($manifestResult['relation_evidence'])) {
+                    throw new RuntimeException('DID_PROVENANCE_RELATION_READBACK_MISMATCH');
+                }
+            }
             return [
                 'status' => $verifiedStatus,
                 'record' => $readBack,
@@ -641,6 +887,11 @@ final class MemoryRepository
                 'version_no' => $version,
                 'content_hash' => $contentHash,
                 'relation_count' => count($expected),
+                'provenance_manifest' => $manifestReadBack,
+                'provenance_manifest_record_id' => $manifestResult['record_id'] ?? null,
+                'provenance_manifest_version_no' => $manifestResult['version_no'] ?? null,
+                'provenance_manifest_content_hash' => $manifestResult['content_hash'] ?? null,
+                'provenance_relation_id' => $manifestResult['relation_id'] ?? null,
                 'verified' => true,
                 'scientific_validation' => 'NOT_PERFORMED',
                 'canonical_promotion' => 'NOT_PROMOTED',
