@@ -50,6 +50,9 @@ final class CovarianceParameterDomainFeasibilityAnalyzer
         }
         $maxVertices=$options['maximum_vertices']??4096;
         if(!is_int($maxVertices)||$maxVertices<1)$this->issue($issues,'MAXIMUM_VERTICES_INVALID','options.maximum_vertices');
+        $constraintTolerance=$options['constraint_tolerance']??1.0e-10;
+        if((!is_int($constraintTolerance)&&!is_float($constraintTolerance))||!is_finite((float)$constraintTolerance)||(float)$constraintTolerance<0)$this->issue($issues,'CONSTRAINT_TOLERANCE_INVALID','options.constraint_tolerance');
+        $constraintTolerance=(float)$constraintTolerance;
         if($issues!==[])return $this->report('INVALID_INPUT',$issues,[]);
 
         $vertices=[];
@@ -116,16 +119,18 @@ final class CovarianceParameterDomainFeasibilityAnalyzer
             }
             foreach(array_keys($vertex) as $id)if(!in_array($id,$parameterIds,true))$this->issue($issues,'VERTEX_HAS_UNKNOWN_PARAMETER',$path.'.'.$id);
             $key=$this->canonicalJson($point);
-            if(isset($seenVertices[$key])){$this->issue($issues,'VERTEX_DUPLICATE',$path);continue;}
+            if(isset($seenVertices[$key])){
+                if($type==='BOX')continue;
+                $this->issue($issues,'VERTEX_DUPLICATE',$path);continue;
+            }
             $seenVertices[$key]=true;
             foreach($constraints as $ci=>$constraint){
                 $lhs=0.0;
                 foreach($constraint['coefficients'] as $id=>$coefficient)$lhs+=(float)$coefficient*$point[$id];
                 $rhs=(float)$constraint['bound'];
-                $tol=(float)($options['constraint_tolerance']??1.0e-10);
-                if(!is_finite($lhs)||(!is_finite($tol))||$tol<0){$this->issue($issues,'CONSTRAINT_EVALUATION_INVALID','domain.linear_constraints.'.$ci);continue;}
-                if($constraint['relation']==='LE'&&$lhs>$rhs+$tol)$this->issue($issues,'VERTEX_VIOLATES_LINEAR_CONSTRAINT',$path.'.linear_constraints.'.$ci);
-                if($constraint['relation']==='EQ'&&abs($lhs-$rhs)>$tol)$this->issue($issues,'VERTEX_VIOLATES_LINEAR_CONSTRAINT',$path.'.linear_constraints.'.$ci);
+                if(!is_finite($lhs)){$this->issue($issues,'CONSTRAINT_EVALUATION_INVALID','domain.linear_constraints.'.$ci);continue;}
+                if($constraint['relation']==='LE'&&$lhs>$rhs+$constraintTolerance)$this->issue($issues,'VERTEX_VIOLATES_LINEAR_CONSTRAINT',$path.'.linear_constraints.'.$ci);
+                if($constraint['relation']==='EQ'&&abs($lhs-$rhs)>$constraintTolerance)$this->issue($issues,'VERTEX_VIOLATES_LINEAR_CONSTRAINT',$path.'.linear_constraints.'.$ci);
             }
             $normalizedVertices[]=$point;
         }
