@@ -6,7 +6,7 @@
 
 ## 1. Назначение
 
-AL-255 реализует pre-execution preparation gate для независимого повторения вычислительного эксперимента. Он проверяет исходную запись, исходную среду, неизменяемый workflow, sealed AL-186 ReplayPlan, AL-182 chronology и точные байты обязательных входов. На выходе формирует детерминированный переносимый replay request.
+AL-255 реализует pre-execution preparation gate для независимого повторения вычислительного эксперимента. Он проверяет исходную запись, исходную среду, неизменяемый workflow, sealed AL-186 ReplayPlan, AL-182 chronology и точные байты исходных входов, выходов и журналов. На выходе формирует детерминированный переносимый replay request.
 
 AL-255 **не исполняет** workflow. Он не запускает argv/shell, не устанавливает зависимости, не подключается к сети, не создаёт execution record для будущего запуска и не утверждает, что replay состоялся.
 
@@ -35,7 +35,7 @@ AL-255 **не исполняет** workflow. Он не запускает argv/s
 - `workflow` — неизменяемое описание команд/шагов как данные;
 - `replay_plan` — sealed AL-186 ReplayPlan;
 - `al182_events`, `al182_head_hash` — точная цепочка до регистрации плана включительно;
-- `artifact_bytes` — map только обязательных входных байтов.
+- `artifact_bytes` — map полного исходного artifact closure: inputs, original outputs и log artifacts.
 
 ### 3.2. Preparation gate
 
@@ -271,12 +271,12 @@ Artifact bytes остаются в AL-185 payload, не дублируются �
 42. Every required input must exist in original record inputs.
 43. Every required input must be declared in WorkflowDefinition inputs.
 44. Every required input must have exact bytes supplied to preparation.
-45. Input SHA-256 is recalculated from bytes, not trusted from metadata.
+45. SHA-256/byte length of every original input, output and log artifact is recalculated from bytes, not trusted from metadata.
 46. Input byte length is recalculated from bytes.
 47. Input digest and length must match both original record and sealed ReplayPlan.
-48. Supplied artifact byte map must equal the exact required input closure.
+48. Supplied artifact byte map must equal the exact original-run closure (inputs + outputs + logs).
 49. Unplanned extra bytes are rejected rather than silently carried forward.
-50. Replay request contains artifact descriptors, not duplicated artifact bytes.
+50. Replay request contains complete original record, original environment manifest, complete workflow, sealed plan and source artifact descriptors; artifact bytes are not duplicated in request JSON.
 51. Replay request includes exact source head, event count and original record digest.
 52. Replay request includes exact workflow and sealed ReplayPlan.
 53. Replay request includes execution constraints and target environment requirements.
@@ -310,7 +310,7 @@ Artifact bytes остаются в AL-185 payload, не дублируются �
 
 ## 9. EXP-131
 
-61 scenarios, all NOT_STARTED. Includes valid preparation, malformed inputs, chronology, plan sealing, source digests, network/side-effect/approval boundaries, exact input closure, request determinism and tamper/rebinding.
+61 scenarios, all NOT_STARTED. Includes valid preparation, malformed inputs, chronology, plan sealing, source digests, network/side-effect/approval boundaries, exact source artifact closure, request determinism and tamper/rebinding.
 
 | ID | Сценарий | Ожидаемый результат | Статус |
 | EXP131-001 | Complete source bundle and sealed preregistered plan | AL255_REPLAY_REQUEST_READY | NOT_STARTED |
