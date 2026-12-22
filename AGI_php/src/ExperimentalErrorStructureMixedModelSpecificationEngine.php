@@ -51,12 +51,16 @@ final class ExperimentalErrorStructureMixedModelSpecificationEngine
             if (isset($levelIds[$id])) $issues[] = $this->issue('UNIT_LEVEL_DUPLICATE','design.result.unit_levels.'.$i);
             $levelIds[$id] = $i;
             $parentLevelById[$id] = $level['parent_unit_level_id'] ?? null;
-            foreach (($level['factor_ids'] ?? []) as $factorId) {
+            $stageFactorIds = $level['factor_ids'] ?? [];
+            if (!is_array($stageFactorIds) || !array_is_list($stageFactorIds)) $issues[] = $this->issue('DESIGN_FACTOR_IDS_INVALID','design.result.unit_levels.'.$i.'.factor_ids');
+            else foreach ($stageFactorIds as $factorId) {
                 if (!is_string($factorId) || $factorId === '') $issues[] = $this->issue('DESIGN_FACTOR_ID_INVALID','design.result.unit_levels.'.$i.'.factor_ids');
                 else $factorIds[$factorId] = true;
             }
         }
         $knownUnitIds = $this->unitIds($units);
+        $unitById = [];
+        foreach ($units as $candidateUnit) if (is_array($candidateUnit) && is_string($candidateUnit['unit_id'] ?? null)) $unitById[$candidateUnit['unit_id']] = $candidateUnit;
         if (count($knownUnitIds) !== count($units)) $issues[] = $this->issue('EXPERIMENTAL_UNIT_ID_DUPLICATE','design.result.all_units');
         foreach ($units as $i => $unit) {
             if (!is_array($unit) || !is_string($unit['unit_id'] ?? null) || !isset($levelIds[$unit['unit_level_id'] ?? ''])) {
@@ -66,6 +70,7 @@ final class ExperimentalErrorStructureMixedModelSpecificationEngine
             $parent = $unit['parent_unit_id'] ?? null;
             if ($parent !== null && !isset($knownUnitIds[$parent])) $issues[] = $this->issue('UNIT_PARENT_UNKNOWN','design.result.all_units.'.$i.'.parent_unit_id');
             if ($parent === ($unit['unit_id'] ?? null)) $issues[] = $this->issue('UNIT_SELF_PARENT','design.result.all_units.'.$i.'.parent_unit_id');
+            if ($parent !== null && isset($unitById[$parent]) && isset($levelIds[$unitById[$parent]['unit_level_id'] ?? ''], $levelIds[$unit['unit_level_id']]) && $levelIds[$unitById[$parent]['unit_level_id']] >= $levelIds[$unit['unit_level_id']]) $issues[] = $this->issue('UNIT_PARENT_LEVEL_ORDER_INVALID','design.result.all_units.'.$i.'.parent_unit_id');
         }
 
         if (!is_array($response) || !is_string($response['response_id'] ?? null) || trim($response['response_id']) === '') {
@@ -173,7 +178,8 @@ final class ExperimentalErrorStructureMixedModelSpecificationEngine
         foreach($randomTerms as $term) {
             $level=$term['unit_level_id'];
             $parent=$parentLevelById[$level]??null;
-            $randomTermStrings[]=$parent===null?$term['effect_id']:$term['effect_id'].'('.$parent.')';
+            if ($term['structure'] === 'CROSSED') $randomTermStrings[]='CROSSED{'.$term['effect_id'].'}';
+            else $randomTermStrings[]=$parent===null?$term['effect_id']:$term['effect_id'].'('.$parent.')';
         }
         $formula=$responseName.' ~ '.($fixedTerms===[]?'1':implode(' + ',$fixedTerms));
         if($randomTermStrings!==[])$formula.=' + RANDOM{'.implode(' + ',$randomTermStrings).'}';
