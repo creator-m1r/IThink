@@ -165,16 +165,16 @@ final class DagCrashRecoveryReconciliationEngine
             &&(string)$branch['head_node_id']===$expectedHead
             &&(int)$branch['pointer_version']===$expectedVersion;
         $pointerMatchesAfter=$branch!==null
-            &&(string)$branch['head_node_id']===$expectedEventTo
-            &&(int)$branch['pointer_version']===$expectedVersion+1;
+            &&(int)$branch['pointer_version']>=$expectedVersion+1
+            &&$this->isAncestorInGraph($expectedEventTo,(string)$branch['head_node_id'],$graphReport);
         if($kind==='INITIALIZE'||$kind==='CREATE_BRANCH'){
             $pointerMatchesBefore=$branch===null;
-            $pointerMatchesAfter=$branch!==null&&(string)$branch['head_node_id']===$expectedEventTo
-                &&(int)$branch['pointer_version']===1;
+            $pointerMatchesAfter=$branch!==null&&(int)$branch['pointer_version']>=1
+                &&$this->isAncestorInGraph($expectedEventTo,(string)$branch['head_node_id'],$graphReport);
         }
 
         $nodeExpected=$kind!=='CREATE_BRANCH';
-        if($nodeExpected&&$node===null)$nodeState='ABSENT';
+        if($node===null)$nodeState='ABSENT';
         elseif(!$nodeExpected)$nodeState='PREEXISTING_SOURCE_NODE';
         else $nodeState='PRESENT';
         $eventState=count($events)===0?'ABSENT':(count($events)===1?'PRESENT':'MULTIPLE');
@@ -189,10 +189,10 @@ final class DagCrashRecoveryReconciliationEngine
                     'node_state'=>$nodeState,'event_state'=>$eventState,'pointer_state'=>$pointerState]);
             }else{$classification='COMMITTED_EVIDENCE_CONSISTENT';}
         }elseif($status==='STARTED'){
-            if($nodeExpected&&$node===null&&$eventState==='ABSENT'&&$pointerMatchesBefore){
+            if((!$nodeExpected||$node===null)&&$eventState==='ABSENT'&&$pointerMatchesBefore){
                 $classification='NO_GRAPH_EFFECT_OBSERVED';
                 $proposal='HUMAN_REVIEW_BEFORE_RETRY_OR_TERMINALIZATION';
-            }elseif($nodeExpected&&$node!==null&&$eventState==='PRESENT'&&$pointerMatchesAfter){
+            }elseif($node!==null&&$eventState==='PRESENT'&&$pointerMatchesAfter){
                 $classification='ATOMIC_COMMIT_EVIDENCE_WITH_STALE_OPERATION_STATUS';
                 $findings[]=$this->finding('ATOMIC_COMMIT_EVIDENCE_BUT_OPERATION_NOT_COMMITTED',[]);
             }else{
@@ -201,7 +201,7 @@ final class DagCrashRecoveryReconciliationEngine
                     'node_state'=>$nodeState,'event_state'=>$eventState,'pointer_state'=>$pointerState]);
             }
         }elseif($status==='FAILED'){
-            if($nodeExpected&&$node===null&&$eventState==='ABSENT'&&$pointerMatchesBefore)
+            if((!$nodeExpected||$node===null)&&$eventState==='ABSENT'&&$pointerMatchesBefore)
                 $classification='FAILED_WITH_NO_GRAPH_EFFECT';
             else{
                 $classification='FAILED_WITH_GRAPH_EVIDENCE';
@@ -226,7 +226,7 @@ final class DagCrashRecoveryReconciliationEngine
             'branch_events'=>$events,
             'branch_pointer'=>['state'=>$pointerState,'head_node_id'=>$branch['head_node_id']??null,
                 'pointer_version'=>isset($branch['pointer_version'])?(int)$branch['pointer_version']:null],
-            'graph_validation'=>$graphReport
+            'graph_validation'=>$graphReport===null?null:array_diff_key($graphReport,['graph'=>true])
         ];
         return ['status'=>$findings===[]?'EVIDENCE_CONSISTENT':'EVIDENCE_REQUIRES_REVIEW',
             'classification'=>$classification,'proposal'=>$proposal,'operation_id'=>$operationId,
@@ -238,11 +238,27 @@ final class DagCrashRecoveryReconciliationEngine
     {
         try{
             $graph=$this->repository->loadGraph($modelId);
-            return $this->graphEngine->validateGraph($graph);
+            return $this->graphEngine->validateGraph($graph)+['graph'=>$graph];
         }catch(Throwable $e){
             return ['status'=>'GRAPH_LOAD_FAILED','findings'=>[
                 $this->finding('PERSISTED_GRAPH_CANNOT_BE_RECONSTRUCTED',['error_code'=>$this->safeCode($e)])]];
         }
+    }
+
+    private function isAncestorInGraph(string $ancestor,string $descendant,?array $graphReport): bool
+    {
+        $graph=$graphReport['graph']??null;
+        if(!is_array($graph)||!is_array($graph['nodes']??null))return false;
+        $nodes=[];foreach($graph['nodes'] as $node)if(is_array($node)&&is_string($node['node_id']??null))$nodes[$node['node_id']]=$node;
+        if(!isset($nodes[$ancestor],$nodes[$descendant]))return false;
+        $pending=[$descendant];$seen=[];
+        while($pending!==[]){
+            $current=array_pop($pending);
+            if($current===$ancestor)return true;
+            if(isset($seen[$current]))continue;$seen[$current]=true;
+            foreach($nodes[$current]['parents']??[] as $parent)if(is_string($parent)&&isset($nodes[$parent]))$pending[]=$parent;
+        }
+        return false;
     }
 
     private function fetchOperation(string $operationId): ?array
