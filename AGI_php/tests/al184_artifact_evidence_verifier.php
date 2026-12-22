@@ -174,12 +174,14 @@ $roleMismatchReport = $verifier->verify([[
 ]]);
 al184Check($roleMismatchReport['status'] === 'AL184_FAILED', 'source_artifact_ids require an explicit DERIVED_ role');
 
+$futureDerived = $derived;
+$futureDerived['derivation']['created_by_event_id'] = 'EV-184-18';
 $futureParentReport = $verifier->verify([
     [
         'event_id' => 'EV-184-18',
         'sequence' => 1,
         'event_type' => 'ANALYSIS_EXECUTED',
-        'artifact_refs' => [$derived],
+        'artifact_refs' => [$futureDerived],
     ],
     [
         'event_id' => 'EV-184-19',
