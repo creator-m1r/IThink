@@ -262,6 +262,13 @@ final class CrossOwnerDossierPersistenceService
     {
         if (($receipt['status'] ?? null) !== 'EVIDENCE_SNAPSHOT_ACCEPTED'
             || ($receipt['service_id'] ?? null) !== 'AL-AR04-272-73'
+            || ($receipt['policy_version'] ?? null) !== '1.0.0'
+            || ($receipt['scientific_validation'] ?? null) !== 'NOT_PERFORMED'
+            || ($receipt['canonical_promotion'] ?? null) !== 'NOT_PROMOTED'
+            || ($receipt['persistence'] ?? null) !== 'NOT_ATTEMPTED'
+            || ($receipt['execution_authorization'] ?? null) !== 'NOT_AUTHORIZED'
+            || count($receipt['batch_ref'] ?? []) !== 3
+            || !isset($receipt['batch_ref']['batch_id'], $receipt['batch_ref']['batch_revision'], $receipt['batch_ref']['snapshot_id'])
             || !is_string($receipt['receipt_sha256'] ?? null)
             || !preg_match('/\A[a-f0-9]{64}\z/', $receipt['receipt_sha256'])
             || !is_array($receipt['dossier_ref'] ?? null)
@@ -296,6 +303,8 @@ final class CrossOwnerDossierPersistenceService
         $seenRequests = $seenNodes = $seenRefs = [];
         foreach ($receipt['bindings'] as $binding) {
             if (!is_array($binding)
+                || !$this->exactKeys($binding, ['input_id','request_id','object_key','object_ref','node_id','epistemic_type','role','content_hash'])
+                || (!is_null($binding['input_id']) && (!is_string($binding['input_id']) || trim($binding['input_id']) === ''))
                 || !is_array($binding['object_ref'] ?? null)
                 || !$this->validObjectRef($binding['object_ref'])
                 || !is_string($binding['request_id'] ?? null) || trim($binding['request_id']) === ''
