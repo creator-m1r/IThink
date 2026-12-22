@@ -31,6 +31,8 @@ final class Al180AnalogyEvaluator
             throw new \InvalidArgumentException('runId must be non-empty');
         }
         $before = serialize([$sourceNodes, $sourceRelations, $targetNodes, $targetRelations, $mapping]);
+        $sourceBefore = serialize([$sourceNodes, $sourceRelations]);
+        $targetBefore = serialize([$targetNodes, $targetRelations]);
 
         $sourceIndex = $this->indexNodes($sourceNodes, 'source');
         $targetIndex = $this->indexNodes($targetNodes, 'target');
@@ -181,8 +183,8 @@ final class Al180AnalogyEvaluator
             'unmapped_source_nodes' => array_values(array_diff(array_keys($sourceIndex), array_keys($mapping))),
             'unmapped_target_nodes' => array_values(array_diff(array_keys($targetIndex), array_values($mapping))),
             'invariants' => [
-                'source_graph_unchanged' => serialize([$sourceNodes, $sourceRelations]) === serialize([$sourceNodes, $sourceRelations]),
-                'target_graph_unchanged' => serialize([$targetNodes, $targetRelations]) === serialize([$targetNodes, $targetRelations]),
+                'source_graph_unchanged' => serialize([$sourceNodes, $sourceRelations]) === $sourceBefore,
+                'target_graph_unchanged' => serialize([$targetNodes, $targetRelations]) === $targetBefore,
                 'mapping_is_injective' => count($usedTargets) === count($mapping),
                 'target_graph_mutated' => false,
                 'transfer_candidates_admitted' => false,
@@ -229,15 +231,22 @@ final class Al180AnalogyEvaluator
                 }
             }
             $id = $relation['relation_id'];
-            if (!is_string($id) || trim($id) === '' || isset($seen[$id])) {
-                throw new \InvalidArgumentException('DUPLICATE_RELATION_ID: ' . (string) $id);
+            if (!is_string($id) || trim($id) === '') {
+                throw new \\InvalidArgumentException('INVALID_RELATION_ARGUMENTS: relation_id must be non-empty text');
+            }
+            if (isset($seen[$id])) {
+                throw new \\InvalidArgumentException('DUPLICATE_RELATION_ID: ' . $id);
             }
             $seen[$id] = true;
+            if (!is_string($relation['from_concept_id']) || !is_string($relation['to_concept_id'])
+                || !is_string($relation['relation_type'])) {
+                throw new \\InvalidArgumentException('INVALID_RELATION_ARGUMENTS: endpoints and relation_type must be text');
+            }
             if (!isset($nodes[$relation['from_concept_id']], $nodes[$relation['to_concept_id']])) {
-                throw new \InvalidArgumentException('UNKNOWN_RELATION_ENDPOINT: ' . $id);
+                throw new \\InvalidArgumentException('UNKNOWN_RELATION_ENDPOINT: ' . $id);
             }
             if (!is_array($relation['source_refs']) || $relation['source_refs'] === []) {
-                throw new \InvalidArgumentException('MISSING_RELATION_PROVENANCE: ' . $id);
+                throw new \\InvalidArgumentException('MISSING_RELATION_PROVENANCE: ' . $id);
             }
             $index[] = $relation;
         }
