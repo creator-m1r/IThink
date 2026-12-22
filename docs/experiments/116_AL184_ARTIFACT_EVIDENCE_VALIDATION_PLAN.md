@@ -91,6 +91,8 @@
 68. История без artifact refs возвращает INCOMPLETE.
 69. Числовой строковый artifact_id не вызывает преобразование PHP array key с TypeError.
 70. Symlink, ведущий за пределы настроенного root, отклоняется.
+71. Наличие source_artifact_ids без роли DERIVED_* отклоняется.
+72. Повторный event_id не позволяет неоднозначно разрешить created_by_event_id.
 
 ## G. Условия приёмки
 
