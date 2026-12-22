@@ -145,10 +145,8 @@ AL-265 does not implement these procedures. In particular, it does not select an
 11. Reject blank case IDs.
 12. Reject duplicate case IDs.
 13. Require exact set equality between supplied and expected pairwise IDs.
-14. Read and verify every persisted pairwise case against its exact AL-231 parent matrix.
-15. Verify both hypothesis snapshot digests and evidence scope.
-16. Read every pairwise history through AL-264.
-17. Rely on repository-level event digest verification.
+14. Verify every persisted pairwise case against its exact AL-231 parent matrix, both hypothesis snapshot digests/content, and evidence scope.
+15. Read every pairwise history through AL-264 and rely on repository-level event digest verification.
 16. Preserve every review event separately.
 17. Map SUPPORTS/CHALLENGES events to the exact left/right pair position.
 18. Detect positions recorded on both sides without computing a vote.
