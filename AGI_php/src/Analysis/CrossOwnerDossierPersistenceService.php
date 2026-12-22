@@ -267,7 +267,8 @@ final class CrossOwnerDossierPersistenceService
             || ($receipt['canonical_promotion'] ?? null) !== 'NOT_PROMOTED'
             || ($receipt['persistence'] ?? null) !== 'NOT_ATTEMPTED'
             || ($receipt['execution_authorization'] ?? null) !== 'NOT_AUTHORIZED'
-            || count($receipt['batch_ref'] ?? []) !== 3
+            || !is_array($receipt['batch_ref'] ?? null)
+            || count($receipt['batch_ref']) !== 3
             || !isset($receipt['batch_ref']['batch_id'], $receipt['batch_ref']['batch_revision'], $receipt['batch_ref']['snapshot_id'])
             || !is_string($receipt['receipt_sha256'] ?? null)
             || !preg_match('/\A[a-f0-9]{64}\z/', $receipt['receipt_sha256'])
