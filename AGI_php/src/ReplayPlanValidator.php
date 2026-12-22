@@ -363,6 +363,9 @@ final class ReplayPlanValidator
                         $issues[] = $this->issue('MEASUREMENT_JSON_POINTER_INVALID', $path . '.measurement_binding.' . $side . '.json_pointer');
                     }
                 }
+                if (($binding['original']['artifact_id'] ?? null) === ($binding['replay']['artifact_id'] ?? null)) {
+                    $issues[] = $this->issue('MEASUREMENT_ARTIFACT_IDS_MUST_BE_DISTINCT', $path . '.measurement_binding');
+                }
             }
         }
     }
