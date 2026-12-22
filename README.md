@@ -68,6 +68,7 @@ IThink — не утверждение, что мозг работает как 
 
 - **[Дорожная карта и программа развития](docs/roadmap/README.md)** — фазы, архитектурные улучшения, ближайший план работ и программа исследований.
 - **[Источники, доказательства и уровни уверенности](docs/sources/README.md)** — система учёта научных оснований, уровни уверенности, ключевые источники и открытые вопросы.
+- [Research 15 — сравнительная нейронаука и когнитивные алгоритмы животных](docs/sources/15_COMPARATIVE_NEUROSCIENCE_AND_CROSS_SPECIES_COGNITIVE_ALGORITHMS.md) — исследования гиппокампальных карт и replay, птичьего паллиума, грибовидных тел насекомых, центрального комплекса и распределённого управления осьминога.
 
 ## Документация
 
@@ -340,6 +341,8 @@ IThink — не утверждение, что мозг работает как 
 
 
 - **AL-AR04-243 — единое автономное самообучение, извлечение знаний и эволюция модели мира:** [спецификация](docs/architecture/00AR-04_AL-AR04-243_UNIFIED_AUTONOMOUS_SELF_LEARNING_KNOWLEDGE_ACQUISITION_WORLD_MODEL_AND_MEMORY_EVOLUTION.md) — 36 процедур единого контура от захвата источника до обратной связи; сущности, понятия, утверждения, отношения, алгоритмические кандидаты, доказательства, допуск и пересборка модели мира; L1, реализация полного контура не заявляется.
+- **AL-AR04-244 — сравнительная нейрофункциональная архитектура и перенос вычислительных принципов между видами:** [спецификация](docs/architecture/00AR-04_AL-AR04-244_COMPARATIVE_NEUROFUNCTIONAL_ARCHITECTURE_AND_CROSS_SPECIES_ALGORITHM_TRANSFER.md) — 24 алгоритма, 24 инварианта и 40 проектных сценариев; pattern separation, параллельные следы памяти, replay, когнитивные карты, векторная навигация, локальная обработка и глобальная координация; L1.
+- [EXP-119 — проверка AL-AR04-244](docs/experiments/119_AL244_COMPARATIVE_NEUROSCIENCE_VALIDATION_PLAN.md) — 40 сценариев, все NOT_STARTED; GitHub Actions/CI не запускались.
 - **SQL Semantic Knowledge Learning:** [контракт](docs/architecture/08_SQL_SEMANTIC_KNOWLEDGE_LEARNING_AND_WORLD_MODEL.md) — проектируемые SQL-сущности для Learning Episodes, claims, entities, mentions, concepts, relations, evidence, hypotheses, algorithm candidates и world-model revisions; миграция 007 требует предварительной сверки с текущими migrations 001–006.
 - **EXP-98:** [план проверки автономного самообучения](docs/experiments/98_AUTONOMOUS_SELF_LEARNING_VALIDATION_PLAN.md) — 100 ручных сценариев; все NOT_STARTED; GitHub Actions не запускать.
 
