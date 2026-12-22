@@ -803,3 +803,12 @@ AL-258 `ControlledReplayExecutor` adds a fail-closed orchestration boundary for 
 
 
 AL-259 `IndependentReplayExecutionVerifier` is a read-only verifier for detached AL-258 execution evidence. It validates the exported AL-182 chain, requires an independently published head checkpoint, binds the unique AL-257 approval / AL-258 permit consumption / RUN_STARTED / terminal event sequence, and delegates target, isolation and immutable artifact verification to independent deployment providers. A verified execution record does not establish scientific reproduction or promote knowledge. Production evidence providers are interfaces only. The focused harness contains 16 authored preflight assertions and remains NOT RUN; EXP-135's 40 scenarios remain NOT_STARTED. See [AL-259 architecture](../docs/architecture/AL-AR04-259/00AR-04_AL-AR04-259_INDEPENDENT_REPLAY_EXECUTION_VERIFIER.md) and [EXP-135](../docs/experiments/135_AL259_INDEPENDENT_REPLAY_EXECUTION_VERIFIER_VALIDATION_PLAN.md).
+
+
+## AL-AR04-260 — Independent Scientific Reproduction Comparator
+
+`IndependentScientificReproductionComparator` invokes the AL-259 independent execution verifier directly from raw execution evidence, cross-binds its event head/count and terminal event to the AL-186 reproducibility bundle, then delegates the scientific comparison to the existing `ReproducibilityEvidenceVerifier`. It deliberately reuses `ReplayPlanValidator`, `ReproductionComparator`, `AcceptanceCriteriaEvaluator` and `EnvironmentIndependenceAssessor`; no duplicate comparator, tolerance engine, event ledger or authorization system is introduced.
+
+Verdicts are bounded to one original run, one replay run, one sealed ReplayPlan and its declared criteria: REPRODUCED, PARTIAL, NOT_REPRODUCED, INCONCLUSIVE or INVALID_EVIDENCE. Reproduction never establishes scientific validity, hypothesis truth or universal reproducibility and never promotes knowledge.
+
+The focused harness contains 21 authored preflight assertions and remains NOT RUN. EXP-136's 40 scenarios remain NOT_STARTED. No PHP lint, full suite or CI was run. See [AL-260 architecture](../docs/architecture/AL-AR04-260/00AR-04_AL-AR04-260_INDEPENDENT_SCIENTIFIC_REPRODUCTION_COMPARATOR.md) and [EXP-136](../docs/experiments/136_AL260_INDEPENDENT_SCIENTIFIC_REPRODUCTION_VALIDATION_PLAN.md).
