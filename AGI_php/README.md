@@ -367,7 +367,7 @@ if ($integrity['status'] !== 'AL182_INTEGRITY_VERIFIED_LOCAL') {
     throw new RuntimeException('Experiment event history integrity check failed.');
 }
 $history = $ledger->loadEvents('EXP-001');
-$projection = (new ExperimentalStateProjector())->project($history['events']);
+$projection = (new ExperimentalStateProjector())->project($history['events'], $integrity['head_hash']);
 ```
 
 A state-valid report means only that the supplied sequence satisfies the implemented AL-183 transition rules. It does not prove that the external authorization is authentic or that a physical experiment occurred.
