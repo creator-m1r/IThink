@@ -123,6 +123,11 @@ final class AL123ModelAdequacyAssessor
         }
         usort($candidateResults, static fn (array $a, array $b): int => strcmp($a['candidate_id'], $b['candidate_id']));
 
+        $observationManifest = $observations;
+        usort($observationManifest, static fn (array $a, array $b): int => strcmp((string) ($a['observation_id'] ?? ''), (string) ($b['observation_id'] ?? '')));
+        $predictionManifest = $modelPredictions;
+        usort($predictionManifest, static fn (array $a, array $b): int => strcmp((string) ($a['prediction_id'] ?? ''), (string) ($b['prediction_id'] ?? '')));
+
         $result = [
             'format' => self::OUTPUT_FORMAT,
             'schema_version' => '1.0.0',
@@ -132,6 +137,12 @@ final class AL123ModelAdequacyAssessor
                 'utility_profile_sha256' => $utilityProfile['utility_profile_sha256'],
             ],
             'assessment_contract' => $validatedContract,
+            'input_manifest' => [
+                'observation_set_sha256' => hash('sha256', $this->canonicalJson($observationManifest)),
+                'model_prediction_set_sha256' => hash('sha256', $this->canonicalJson($predictionManifest)),
+                'observation_count' => count($observations),
+                'model_prediction_count' => count($modelPredictions),
+            ],
             'observation_results' => $observationResults,
             'candidate_results' => $candidateResults,
             'coverage_semantics' => [
