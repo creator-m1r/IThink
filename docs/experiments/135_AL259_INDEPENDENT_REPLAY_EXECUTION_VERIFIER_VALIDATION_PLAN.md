@@ -15,7 +15,8 @@ Validate AL-259 as a read-only independent evidence verifier. The suite must pro
 
 1. Input envelope, identifier, digest and evidence-shape validation.
 2. Detached AL-182 chain verification including sequence, event hashes, previous hashes, experiment binding and expected head.
-3. Independent checkpoint verification using a trust root external to the submitted evidence package.\n4. Independent AL-257 certificate chain, decision signature, signer authorization and current revocation verification.
+3. Independent checkpoint verification using a trust root external to the submitted evidence package.
+4. Independent AL-257 certificate chain, decision signature, signer authorization and current revocation verification.
 5. AL-257 approval event uniqueness, scope and exact digest binding.
 6. AL-258 permit consumption, nonce, process-start and terminal event ordering.
 7. Stable process/isolation identity across event and provider evidence.
