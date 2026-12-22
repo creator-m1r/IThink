@@ -150,15 +150,12 @@ final class ProvenanceRevalidationService
             try {
                 $existing = $this->memory->getRecord($request['assessment_id'], 1);
                 if ($existing === null) return $this->failure('PROVENANCE_ASSESSMENT_PERSISTENCE_REJECTED');
-                if (($existing['record_type'] ?? null) !== self::ASSESSMENT_RECORD_TYPE) {
-                    return $this->failure('PROVENANCE_ASSESSMENT_IDENTITY_CONFLICT');
-                }
                 $existingCanonicalHash = hash('sha256', MemoryRepository::encodeCanonical($existing['content']));
                 $expectedHash = hash('sha256', $assessmentCanonical);
                 if (!hash_equals((string) ($existing['content_hash'] ?? ''), $existingCanonicalHash)) {
                     return $this->failure('PROVENANCE_ASSESSMENT_COMMITTED_READBACK_UNVERIFIED');
                 }
-                if (!hash_equals($expectedHash, $existingCanonicalHash)) {
+                if (!$this->assessmentRecordIdentityMatches($existing, $request, $expectedHash)) {
                     return $this->failure('PROVENANCE_ASSESSMENT_IDENTITY_CONFLICT');
                 }
                 return $this->successReceipt($existing, 'UNCHANGED', $aggregate, $counts);
@@ -177,11 +174,10 @@ final class ProvenanceRevalidationService
         }
 
         $readBack = $this->memory->getRecord($request['assessment_id'], 1);
+        $expectedAssessmentHash = hash('sha256', $assessmentCanonical);
         if ($readBack === null
-            || ($readBack['record_type'] ?? null) !== self::ASSESSMENT_RECORD_TYPE
-            || ($readBack['version_no'] ?? null) !== 1
             || !hash_equals((string) ($readBack['content_hash'] ?? ''), hash('sha256', MemoryRepository::encodeCanonical($readBack['content'] ?? [])))
-            || !hash_equals(hash('sha256', $assessmentCanonical), hash('sha256', MemoryRepository::encodeCanonical($readBack['content'] ?? [])))) {
+            || !$this->assessmentRecordIdentityMatches($readBack, $request, $expectedAssessmentHash)) {
             return $this->failure('PROVENANCE_ASSESSMENT_COMMITTED_READBACK_UNVERIFIED');
         }
         return $this->successReceipt($readBack, 'CREATED', $aggregate, $counts);
@@ -445,6 +441,23 @@ final class ProvenanceRevalidationService
             return 'ALL_PINNED_SOURCES_CURRENT';
         }
         return 'ALL_PINNED_REVISIONS_INTACT_CURRENT_HEAD_UNKNOWN';
+    }
+
+    /** @param array<string,mixed> $record @param array<string,mixed> $request */
+    private function assessmentRecordIdentityMatches(array $record, array $request, string $expectedHash): bool
+    {
+        $content = $record['content'] ?? null;
+        return ($record['record_type'] ?? null) === self::ASSESSMENT_RECORD_TYPE
+            && ($record['namespace_key'] ?? null) === $request['namespace']
+            && ($record['logical_key'] ?? null) === 'source-provenance-assessment:' . $request['assessment_id']
+            && ($record['title'] ?? null) === 'Source provenance assessment ' . $request['assessment_id']
+            && ($record['created_by'] ?? null) === $request['actor_id']
+            && ($record['lifecycle_status'] ?? null) === 'candidate'
+            && (int) ($record['current_version'] ?? 0) === 1
+            && ($record['version_no'] ?? null) === 1
+            && is_array($content)
+            && hash_equals($expectedHash, hash('sha256', MemoryRepository::encodeCanonical($content)))
+            && hash_equals($expectedHash, (string) ($record['content_hash'] ?? ''));
     }
 
     private function successReceipt(array $record, string $writeStatus, string $aggregate, array $counts): array
