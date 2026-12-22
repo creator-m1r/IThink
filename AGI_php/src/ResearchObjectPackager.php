@@ -381,7 +381,9 @@ final class ResearchObjectPackager
                 $crate = json_decode((string) file_get_contents($cratePath), true);
                 if (!is_array($crate)
                     || ($crate['@context'] ?? null) !== 'https://w3id.org/ro/crate/1.2/context'
-                    || !is_array($crate['@graph'] ?? null)) {
+                    || !is_array($crate['@graph'] ?? null)
+                    || !array_is_list($crate['@graph'])
+                    || array_filter($crate['@graph'], static fn(mixed $entity): bool => !is_array($entity)) !== []) {
                     $errors[] = 'RO_CRATE_METADATA_SHAPE_INVALID';
                 } else {
                     $ids = array_column($crate['@graph'], '@id');
@@ -398,9 +400,16 @@ final class ResearchObjectPackager
                             }
                         }
                         $hasPartIds = [];
-                        foreach (($rootEntity['hasPart'] ?? []) as $part) {
+                        $hasParts = $rootEntity['hasPart'] ?? [];
+                        if (!is_array($hasParts) || !array_is_list($hasParts)) {
+                            $errors[] = 'RO_CRATE_HASPART_SHAPE_INVALID';
+                            $hasParts = [];
+                        }
+                        foreach ($hasParts as $part) {
                             if (is_array($part) && is_string($part['@id'] ?? null)) {
                                 $hasPartIds[] = $part['@id'];
+                            } else {
+                                $errors[] = 'RO_CRATE_HASPART_ENTRY_INVALID';
                             }
                         }
                         foreach ($payloadFiles as $payloadFile) {
@@ -518,6 +527,10 @@ final class ResearchObjectPackager
                 } else {
                     $coveredIds = [];
                     foreach ($included as $item) {
+                        if (!is_array($item)) {
+                            $errors[] = 'PACKAGE_INCLUDED_ARTIFACT_SHAPE_INVALID';
+                            continue;
+                        }
                         $id = $item['artifact_id'] ?? null;
                         $relative = $item['path'] ?? null;
                         if (!is_string($id) || !isset($referenceIds[$id]) || isset($coveredIds[$id])
@@ -551,6 +564,10 @@ final class ResearchObjectPackager
                         }
                     }
                     foreach ($omitted as $item) {
+                        if (!is_array($item)) {
+                            $errors[] = 'PACKAGE_OMITTED_ARTIFACT_SHAPE_INVALID';
+                            continue;
+                        }
                         $id = $item['artifact_id'] ?? null;
                         if (!is_string($id) || !isset($referenceIds[$id]) || isset($coveredIds[$id])) {
                             $errors[] = 'PACKAGE_OMITTED_ARTIFACT_INVALID';
