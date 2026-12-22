@@ -66,8 +66,8 @@ function al272Proposal(array $overrides = []): array
             ['variable_id' => 'PRESSURE', 'outcome_id' => 'OUT-PRESSURE', 'unit' => 'kPa'],
         ],
         'hypothesized_influence_paths' => [
-            ['target_variable_id' => 'TEMP', 'path_statement' => 'Thermal load changes temperature.', 'domain_mechanism_ref' => 'MECH-T'],
-            ['target_variable_id' => 'PRESSURE', 'path_statement' => 'Thermal load changes pressure.', 'domain_mechanism_ref' => 'MECH-P'],
+            ['target_variable_id' => 'TEMP', 'path_statement' => 'Thermal load changes temperature.', 'domain_mechanism_ref' => 'EV-1'],
+            ['target_variable_id' => 'PRESSURE', 'path_statement' => 'Thermal load changes pressure.', 'domain_mechanism_ref' => 'EV-2'],
         ],
         'temporal_position' => 'BEFORE_ALL_TARGETS',
         'falsifiable_implications' => [[
@@ -144,6 +144,10 @@ al272Rejects(static fn () => $compiler->compile($intake, [$proposal], [['evidenc
 al272Rejects(static fn () => $compiler->compile($intake, [al272Proposal(['hypothesized_influence_paths' => [[
     'target_variable_id' => 'UNKNOWN', 'path_statement' => 'x', 'domain_mechanism_ref' => 'x',
 ], $proposal['hypothesized_influence_paths'][1]]])], $evidence), 'influence path target mismatch rejected', 'AL272_INFLUENCE_PATH_TARGET_MISMATCH');
+al272Rejects(static fn () => $compiler->compile($intake, [al272Proposal(['hypothesized_influence_paths' => [
+    ['target_variable_id' => 'TEMP', 'path_statement' => 'x', 'domain_mechanism_ref' => 'UNRESOLVED'],
+    ['target_variable_id' => 'PRESSURE', 'path_statement' => 'y', 'domain_mechanism_ref' => 'EV-2'],
+]])], $evidence), 'influence path evidence must resolve', 'AL272_INFLUENCE_PATH_EVIDENCE_REF_UNRESOLVED');
 al272Rejects(static fn () => $compiler->compile($intake, [al272Proposal(['falsifiable_implications' => [[
     'implication_id' => 'F-1', 'description' => 'x', 'observation_that_would_count_against_candidate' => 'y',
 ], [
