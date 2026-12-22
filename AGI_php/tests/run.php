@@ -17,6 +17,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/../src/autoload.php';
 require_once __DIR__ . '/al178_memory_consolidator.php';
 require_once __DIR__ . '/al179_concept_graph_builder.php';
+require_once __DIR__ . '/al180_analogy_evaluator.php';
 require_once __DIR__ . '/../src/Lemma.php';
 require_once __DIR__ . '/../src/GoalStack.php';
 require_once __DIR__ . '/../src/Workspace.php';
