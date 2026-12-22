@@ -293,7 +293,11 @@ $preparationBundle = [
     'replay_plan' => $plan,
     'al182_events' => array_slice($events, 0, 4),
     'al182_head_hash' => $event4['event_hash'],
-    'artifact_bytes' => ['ART-INPUT-001' => $inputBytes],
+    'artifact_bytes' => [
+        'ART-INPUT-001' => $inputBytes,
+        'ART-OUTPUT-ORIGINAL-001' => $outputBytes,
+        'ART-LOG-001' => $logBytes,
+    ],
 ];
 $preparation = new \IThink\AgiPhp\IndependentReplayPreparation();
 $prepared = $preparation->prepare($preparationBundle);
