@@ -392,6 +392,7 @@ if ($integrity['status'] !== 'AL182_INTEGRITY_VERIFIED_LOCAL') {
     throw new RuntimeException('Experiment event history integrity check failed.');
 }
 $history = $ledger->loadEvents('EXP-001');
+$projection = (new ExperimentalStateProjector())->project($history['events'], $integrity['head_hash']);
 $report = (new ArtifactEvidenceVerifier(
     new ArtifactStoreResolver('/srv/ithink/artifact-store')
 ))->verify($history['events'], $integrity['head_hash']);
