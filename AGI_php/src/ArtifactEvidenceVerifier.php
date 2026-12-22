@@ -60,6 +60,12 @@ final class ArtifactEvidenceVerifier
                 continue;
             }
             $eventId = $eventData['event_id'] ?? null;
+            if (!$this->nonEmptyString($eventId)) {
+                $violations[] = $this->issue('EVENT_ID_MISSING', $eventIndex, null, 'Every artifact evidence event must carry its stable event_id.');
+            }
+            if (!$this->nonEmptyString($eventData['event_type'] ?? null)) {
+                $violations[] = $this->issue('EVENT_TYPE_MISSING', $eventIndex, $eventId, 'Every artifact evidence event must carry its event_type.');
+            }
             if ($this->nonEmptyString($eventId)) {
                 if (isset($eventIds[$eventId])) {
                     $violations[] = $this->issue('EVENT_ID_DUPLICATE', $eventIndex, $eventId, 'Event ID occurs more than once in the supplied history.');
@@ -100,7 +106,7 @@ final class ArtifactEvidenceVerifier
         $artifactReports = [];
         foreach ($artifacts as $id => $record) {
             $ref = $record['ref'];
-            $artifactReports[$id] = $this->verifyOne($id, $ref, $record['event_index'], $record['event_id'], $violations);
+            $artifactReports[$id] = $this->verifyOne((string) $id, $ref, $record['event_index'], $record['event_id'], $violations);
         }
 
         $lineage = $this->verifyLineage($artifacts, $eventIds, $violations, $warnings);
@@ -111,7 +117,7 @@ final class ArtifactEvidenceVerifier
             }
         }
         foreach ($violations as $violation) {
-            if (in_array($violation['code'], ['ARTIFACT_SHA256_INVALID', 'ARTIFACT_BYTE_LENGTH_INVALID', 'ARTIFACT_MEDIA_TYPE_INVALID', 'ARTIFACT_LOCATOR_INVALID', 'ARTIFACT_ID_INVALID', 'ARTIFACT_ID_DUPLICATE', 'DERIVATION_METADATA_INVALID', 'LINEAGE_PARENT_SELF_REFERENCE', 'LINEAGE_CYCLE_DETECTED', 'LINEAGE_GRAPH_INVALID', 'LINEAGE_PARENT_LIST_INVALID', 'RAW_ARTIFACT_HAS_PARENTS', 'EVENT_ID_DUPLICATE', 'EVENT_SHAPE_INVALID', 'ARTIFACT_REFERENCE_COLLECTION_INVALID', 'ARTIFACT_REFERENCE_INVALID'], true)) {
+            if (in_array($violation['code'], ['ARTIFACT_SHA256_INVALID', 'ARTIFACT_BYTE_LENGTH_INVALID', 'ARTIFACT_MEDIA_TYPE_INVALID', 'ARTIFACT_LOCATOR_INVALID', 'ARTIFACT_ID_INVALID', 'ARTIFACT_ID_DUPLICATE', 'DERIVATION_METADATA_INVALID', 'LINEAGE_PARENT_SELF_REFERENCE', 'LINEAGE_CYCLE_DETECTED', 'LINEAGE_GRAPH_INVALID', 'LINEAGE_PARENT_LIST_INVALID', 'RAW_ARTIFACT_HAS_PARENTS', 'EVENT_ID_DUPLICATE', 'EVENT_ID_MISSING', 'EVENT_TYPE_MISSING', 'EVENT_SHAPE_INVALID', 'ARTIFACT_REFERENCE_COLLECTION_INVALID', 'ARTIFACT_REFERENCE_INVALID'], true)) {
                 $hasFailure = true;
             }
         }
@@ -196,7 +202,7 @@ final class ArtifactEvidenceVerifier
                 return $this->artifactReport($id, 'FILE_READ_FAILED', $ref);
             }
             if ($before['dev'] !== $after['dev'] || $before['ino'] !== $after['ino']
-                || $before['size'] !== $after['size'] || $before['mtime'] !== $after['mtime']
+                || $before['size'] !== $after['size'] || $before['mtime'] !== $after['mtime'] || $before['ctime'] !== $after['ctime']
                 || $bytesRead !== $after['size']) {
                 return $this->artifactReport($id, 'FILE_CHANGED_DURING_READ', $ref);
             }
