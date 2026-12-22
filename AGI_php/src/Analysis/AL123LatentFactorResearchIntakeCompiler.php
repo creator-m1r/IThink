@@ -82,6 +82,26 @@ final class AL123LatentFactorResearchIntakeCompiler
             if (isset($resultById[$id])) {
                 throw new InvalidArgumentException('AL271_PARENT_DUPLICATE_OBSERVATION_RESULT');
             }
+            $allowedStatuses = [
+                'BLOCKED_NON_COMPARABLE',
+                'INDETERMINATE_CONTEXT',
+                'BLOCKED_MEASUREMENT_DEFECT',
+                'INDETERMINATE_MEASUREMENT',
+                'BLOCKED_SELECTION',
+                'INDETERMINATE_SELECTION',
+                'BLOCKED_SCENARIO_DEVIATION',
+                'INDETERMINATE_SCENARIO',
+                'NOT_ASSESSED_NO_MATCHING_PREDICTIONS',
+                'NOT_ASSESSED_NO_IN_SCOPE_PREDICTIONS',
+                'INDETERMINATE_MODEL_APPLICABILITY',
+                'OUTSIDE_DECLARED_APPLICABILITY',
+                'PARTIALLY_UNRESOLVED_APPLICABILITY',
+                'AT_LEAST_ONE_MODEL_COMPATIBLE',
+                'UNEXPLAINED_BY_ALL_DECLARED_IN_SCOPE_MODELS',
+            ];
+            if (!in_array($row['status'] ?? null, $allowedStatuses, true)) {
+                throw new InvalidArgumentException('AL271_PARENT_OBSERVATION_STATUS_INVALID');
+            }
             if (($row['candidate_id'] ?? null) !== ($observationIndex[$id]['candidate_id'] ?? null)) {
                 throw new InvalidArgumentException('AL271_PARENT_OBSERVATION_CANDIDATE_MISMATCH');
             }
@@ -214,6 +234,21 @@ final class AL123LatentFactorResearchIntakeCompiler
         unset($without['assessment_sha256']);
         if (!hash_equals(hash('sha256', $this->canonicalJson($without)), $digest)) {
             throw new InvalidArgumentException('AL271_PARENT_DIGEST_MISMATCH');
+        }
+        if (!array_is_list($observations) || !array_is_list($predictions)) {
+            throw new InvalidArgumentException('AL271_ORIGINAL_INPUTS_MUST_BE_LISTS');
+        }
+        foreach ($observations as $observation) {
+            if (!is_array($observation) || !is_string($observation['observation_id'] ?? null)
+                || trim($observation['observation_id']) === '') {
+                throw new InvalidArgumentException('AL271_ORIGINAL_OBSERVATION_ID_INVALID');
+            }
+        }
+        foreach ($predictions as $prediction) {
+            if (!is_array($prediction) || !is_string($prediction['prediction_id'] ?? null)
+                || trim($prediction['prediction_id']) === '') {
+                throw new InvalidArgumentException('AL271_ORIGINAL_PREDICTION_ID_INVALID');
+            }
         }
         $manifest = $assessment['input_manifest'] ?? null;
         if (!is_array($manifest)
