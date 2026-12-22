@@ -552,6 +552,22 @@ final class ResearchObjectPackager
                         $errors[] = 'PACKAGE_ARTIFACT_ID_COVERAGE_MISMATCH';
                     }
                 }
+                $expectedPayloadPaths = [
+                    'data/experiment-events.json',
+                    'data/lifecycle-projection.json',
+                    'data/artifact-evidence-report.json',
+                    'data/package-report.json',
+                ];
+                foreach ($included as $item) {
+                    if (is_array($item) && is_string($item['path'] ?? null)) {
+                        $expectedPayloadPaths[] = $item['path'];
+                    }
+                }
+                sort($expectedPayloadPaths, SORT_STRING);
+                if ($expectedPayloadPaths !== $payloadFiles) {
+                    $errors[] = 'PACKAGE_PAYLOAD_SET_DIFFERS_FROM_EVIDENCE_INVENTORY';
+                }
+
                 $packageStatus = $package['package_status'] ?? null;
                 $shouldBeComplete = ($artifactEvidence['status'] ?? null) === 'AL184_BYTE_INTEGRITY_VERIFIED'
                     && ($artifactEvidence['lineage']['status'] ?? null) === 'COMPLETE'
