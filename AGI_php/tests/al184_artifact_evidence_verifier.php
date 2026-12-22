@@ -149,6 +149,15 @@ $missingParentReport = $verifier->verify([[
 ]]);
 al184Check($missingParentReport['status'] === 'AL184_INCOMPLETE', 'missing lineage parent is preserved as an explicit provenance gap');
 
+$duplicateEventIdArtifact = $derived;
+$duplicateEventIdArtifact['artifact_id'] = 'ART-DUPLICATE-EVENT';
+$duplicateEventIdArtifact['derivation']['created_by_event_id'] = 'EV-184-DUP';
+$duplicateEventIdReport = $verifier->verify([
+    ['event_id' => 'EV-184-DUP', 'event_type' => 'ACTION_RECORDED'],
+    ['event_id' => 'EV-184-DUP', 'event_type' => 'ANALYSIS_EXECUTED', 'artifact_refs' => [$duplicateEventIdArtifact]],
+]);
+al184Check($duplicateEventIdReport['status'] === 'AL184_FAILED', 'duplicate event IDs make derived artifact creation provenance ambiguous');
+
 $roleMismatch = $derived;
 $roleMismatch['artifact_id'] = 'ART-ROLE-MISMATCH';
 $roleMismatch['role'] = 'ANALYSIS_OUTPUT';
