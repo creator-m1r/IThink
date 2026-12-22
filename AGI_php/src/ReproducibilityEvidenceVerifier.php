@@ -264,6 +264,7 @@ final class ReproducibilityEvidenceVerifier
 
     private function verifyArtifactBytes(array $original, array $replay, array $plan, array $bytesById, array &$issues): array
     {
+        $artifactIssues = [];
         $refs = [];
         foreach (['inputs', 'outputs', 'log_artifacts'] as $field) {
             foreach ([$original, $replay] as $record) {
@@ -271,7 +272,7 @@ final class ReproducibilityEvidenceVerifier
                     if (is_array($ref) && is_string($ref['artifact_id'] ?? null)) {
                         $id = $ref['artifact_id'];
                         if (isset($refs[$id]) && ($refs[$id]['sha256'] ?? null) !== ($ref['sha256'] ?? null)) {
-                            $issues[] = $this->issue('ARTIFACT_ID_CONTENT_CONFLICT', $id);
+                            $artifactIssues[] = $this->issue('ARTIFACT_ID_CONTENT_CONFLICT', $id);
                         }
                         $refs[$id] = $ref;
                     }
@@ -282,7 +283,7 @@ final class ReproducibilityEvidenceVerifier
             if (is_array($ref) && is_string($ref['artifact_id'] ?? null)) {
                 $id = $ref['artifact_id'];
                 if (isset($refs[$id]) && ($refs[$id]['sha256'] ?? null) !== ($ref['sha256'] ?? null)) {
-                    $issues[] = $this->issue('PLAN_INPUT_DIGEST_CONFLICT', $id);
+                    $artifactIssues[] = $this->issue('PLAN_INPUT_DIGEST_CONFLICT', $id);
                 }
                 $refs[$id] = $ref;
             }
@@ -291,7 +292,7 @@ final class ReproducibilityEvidenceVerifier
         foreach ($refs as $id => $ref) {
             if (!array_key_exists($id, $bytesById) || !is_string($bytesById[$id])) {
                 $reports[] = ['artifact_id' => $id, 'status' => 'BYTES_NOT_SUPPLIED'];
-                $issues[] = $this->issue('ARTIFACT_BYTES_NOT_SUPPLIED', $id);
+                $artifactIssues[] = $this->issue('ARTIFACT_BYTES_NOT_SUPPLIED', $id);
                 continue;
             }
             $bytes = $bytesById[$id];
@@ -310,11 +311,14 @@ final class ReproducibilityEvidenceVerifier
                 'actual_byte_length' => $actualLength,
             ];
             if (!$matches) {
-                $issues[] = $this->issue('ARTIFACT_BYTE_INTEGRITY_MISMATCH', $id);
+                $artifactIssues[] = $this->issue('ARTIFACT_BYTE_INTEGRITY_MISMATCH', $id);
             }
         }
+        foreach ($artifactIssues as $artifactIssue) {
+            $issues[] = $artifactIssue;
+        }
         return [
-            'status' => $issues === [] && $reports !== [] ? 'VERIFIED' : 'INCOMPLETE_OR_INVALID',
+            'status' => $artifactIssues === [] && $reports !== [] ? 'VERIFIED' : 'INCOMPLETE_OR_INVALID',
             'artifact_count' => count($reports),
             'verified_count' => count(array_filter($reports, static fn(array $item): bool => $item['status'] === 'VERIFIED')),
             'reports' => $reports,
