@@ -345,7 +345,7 @@ A refusal is not evidence that the candidate is false. It means the preflight co
 ## 9. Validation status
 
 - Focused harness: `AGI_php/tests/al272_latent_candidate_comparison_preflight_compiler.php`.
-- 74 assertions authored (39 direct checks + 35 rejection scenarios); NOT RUN.
+- 77 assertions authored (39 direct checks + 38 rejection scenarios); NOT RUN.
 - PHP lint: NOT RUN.
 - EXP-148: NOT_STARTED.
 - GitHub Actions/CI: NOT INVOKED.
