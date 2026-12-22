@@ -189,11 +189,14 @@ final class DagRecoveryDecisionLedger
             $stmt=$this->pdo->prepare('SELECT actor_id,actor_role,attestation,attested_evidence_fingerprint'
                 .' FROM '.self::ATTESTATIONS.' WHERE decision_id=:decision ORDER BY attestation_id FOR UPDATE');
             $stmt->execute(['decision'=>$decisionId]);$rows=$stmt->fetchAll(PDO::FETCH_ASSOC);
-            $support=[];$rejects=[];
+            $support=[];$rejects=[];$duplicateSupportRoles=[];
             foreach($rows as $row){
                 if(!hash_equals((string)$decision['evidence_fingerprint'],(string)$row['attested_evidence_fingerprint']))continue;
                 if($row['attestation']==='REJECT')$rejects[]=$row;
-                if($row['attestation']==='SUPPORT')$support[$row['actor_role']]=$row;
+                if($row['attestation']==='SUPPORT'){
+                    if(isset($support[$row['actor_role']]))$duplicateSupportRoles[]=(string)$row['actor_role'];
+                    $support[$row['actor_role']]=$row;
+                }
             }
             $actors=[];$distinct=true;
             foreach(self::ROLES as $role){
@@ -202,7 +205,7 @@ final class DagRecoveryDecisionLedger
                 if(isset($actors[$actor]))$distinct=false;
                 $actors[$actor]=true;
             }
-            $quorum=count($support)===3&&$distinct;
+            $quorum=count($support)===3&&$distinct&&$duplicateSupportRoles===[];
             if(!$sameEvidence||!$sameClassification)$status='STALE';
             elseif(!$resolutionAllowed)$status='BLOCKED';
             elseif($rejects!==[])$status='REJECTED';
@@ -219,13 +222,13 @@ final class DagRecoveryDecisionLedger
                 'evaluation_status'=>$status,'same_evidence'=>$sameEvidence,
                 'same_classification'=>$sameClassification,'resolution_allowed'=>$resolutionAllowed,
                 'supporting_roles'=>array_keys($support),'reject_count'=>count($rejects),
-                'distinct_actors'=>$distinct]);
+                'distinct_actors'=>$distinct,'duplicate_support_roles'=>$duplicateSupportRoles]);
             $this->pdo->commit();
             return ['status'=>$status,'decision_id'=>$decisionId,
                 'stored_evidence_fingerprint'=>$decision['evidence_fingerprint'],
                 'current_evidence_fingerprint'=>$currentFingerprint,
                 'supporting_roles'=>array_keys($support),'reject_count'=>count($rejects),
-                'distinct_actors'=>$distinct,'automatic_recovery'=>false,
+                'distinct_actors'=>$distinct,'duplicate_support_roles'=>$duplicateSupportRoles,'automatic_recovery'=>false,
                 'operation_mutated'=>false,'writes_performed'=>true,
                 'next_boundary'=>'A separate guarded executor must revalidate under row locks.'];
         }catch(Throwable $e){
