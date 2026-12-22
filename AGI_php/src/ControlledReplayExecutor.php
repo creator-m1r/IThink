@@ -142,11 +142,13 @@ final class ControlledReplayExecutor
             return $this->failure('AL258_APPROVAL_NOT_FOUND_IN_AL182');
         }
         $approvalRecord = $approvalEvent['approval_record'] ?? null;
+        $recordedApprovalDigest = is_array($approvalRecord) ? $this->canonicalDigest($approvalRecord) : null;
+        $suppliedApprovalDigest = $this->canonicalDigest($approval);
         if (!is_array($approvalRecord)
-            || !hash_equals(
-                (string) ($approvalEvent['approval_record_sha256'] ?? ''),
-                $this->canonicalDigest($approvalRecord) ?? ''
-            )
+            || $recordedApprovalDigest === null
+            || $suppliedApprovalDigest === null
+            || !hash_equals((string) ($approvalEvent['approval_record_sha256'] ?? ''), $recordedApprovalDigest)
+            || !hash_equals($recordedApprovalDigest, $suppliedApprovalDigest)
             || !hash_equals(
                 (string) ($approvalEvent['nonce'] ?? ''),
                 (string) ($decision['nonce'] ?? '')
@@ -272,7 +274,16 @@ final class ControlledReplayExecutor
             || !is_string($launch['process_id'] ?? null)
             || trim($launch['process_id']) === '') {
             if (($launch['status'] ?? null) === 'NOT_STARTED_CONFIRMED') {
-                $this->appendRunAborted($experimentId, $executorId, $clock['utc'], $decision, $consume, 'BACKEND_CONFIRMED_NOT_STARTED');
+                $abortEvent = $this->appendRunAborted(
+                    $experimentId, $executorId, $clock['utc'], $decision, $consume,
+                    'BACKEND_CONFIRMED_NOT_STARTED'
+                );
+                if (($abortEvent['status'] ?? null) !== 'AL182_EVENT_APPENDED') {
+                    return $this->ambiguous(
+                        $experimentId, $executorId, $decision, $consume,
+                        'CONFIRMED_NOT_STARTED_BUT_ABORT_EVENT_APPEND_FAILED', null
+                    );
+                }
                 return $this->failure('AL258_LAUNCH_NOT_STARTED_PERMIT_BURNED');
             }
             return $this->ambiguous($experimentId, $executorId, $decision, $consume, 'LAUNCH_STATE_UNKNOWN', null);
@@ -322,12 +333,23 @@ final class ControlledReplayExecutor
             return $this->ambiguous($experimentId, $executorId, $decision, $consume, 'ARTIFACT_COLLECTION_UNVERIFIED', null);
         }
 
+        $finalClock = $this->clock->trustedNow();
+        if (($finalClock['status'] ?? null) !== 'TRUSTED'
+            || !is_string($finalClock['utc'] ?? null)
+            || !$this->validTimestamp($finalClock['utc'])
+            || !is_string($finalClock['attestation_ref'] ?? null)
+            || trim($finalClock['attestation_ref']) === '') {
+            return $this->ambiguous(
+                $experimentId, $executorId, $decision, $consume,
+                'TRUSTED_TIME_LOST_DURING_FINALIZATION', null
+            );
+        }
         $eventType = ($outcome['status'] === 'SUCCEEDED') ? 'RUN_COMPLETED' : 'RUN_ABORTED';
         $finalEvent = $this->appendAfterHead(
             $experimentId,
             $eventType,
             'AL258-FINAL-' . substr(hash('sha256', (string) $decision['decision_id']), 0, 24),
-            $clock['utc'],
+            $finalClock['utc'],
             $executorId,
             'Controlled replay reached a backend-reported terminal state',
             [
@@ -337,6 +359,7 @@ final class ControlledReplayExecutor
                     'backend_outcome' => $outcome,
                     'artifact_manifest' => $artifacts['manifest'] ?? null,
                     'artifact_manifest_sha256' => $artifacts['manifest_sha256'] ?? null,
+                    'final_time_attestation_ref' => $finalClock['attestation_ref'],
                     'execution_result' => $outcome['status'],
                     'reproduction_established' => false,
                     'knowledge_promoted' => false,
@@ -388,8 +411,8 @@ final class ControlledReplayExecutor
     private function appendRunAborted(
         string $experimentId, string $actor, string $at, array $decision,
         array $consume, string $reason
-    ): void {
-        $this->appendAfterHead(
+    ): array {
+        return $this->appendAfterHead(
             $experimentId, 'RUN_ABORTED',
             'AL258-ABORT-' . substr(hash('sha256', (string) $decision['decision_id']), 0, 24),
             $at, $actor, $reason,
@@ -424,14 +447,14 @@ final class ControlledReplayExecutor
     private function findApprovalEvent(array $events, array $decision): ?array
     {
         foreach ($events as $event) {
-            $event = is_object($event) ? get_object_vars($event) : $event;
+            $event = $this->normalizeArray($event);
             if (!is_array($event) || ($event['event_type'] ?? null) !== 'REVIEW_DECISION_RECORDED') {
                 continue;
             }
             $payload = $event['payload'] ?? [];
             $payload = is_object($payload) ? get_object_vars($payload) : $payload;
             $record = is_array($payload) ? ($payload['approval_record'] ?? null) : null;
-            $record = is_object($record) ? get_object_vars($record) : $record;
+            $record = $this->normalizeArray($record);
             $claims = is_array($record) ? ($record['decision'] ?? null) : null;
             $claims = is_object($claims) ? get_object_vars($claims) : $claims;
             if (is_array($claims)
@@ -447,6 +470,20 @@ final class ControlledReplayExecutor
             }
         }
         return null;
+    }
+
+    private function normalizeArray(mixed $value): mixed
+    {
+        if (is_object($value)) {
+            $value = get_object_vars($value);
+        }
+        if (!is_array($value)) {
+            return $value;
+        }
+        foreach ($value as $key => $entry) {
+            $value[$key] = $this->normalizeArray($entry);
+        }
+        return $value;
     }
 
     private function permitAlreadyConsumed(array $events, array $decision): bool
