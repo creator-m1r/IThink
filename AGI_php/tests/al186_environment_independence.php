@@ -88,7 +88,7 @@ al186IndependenceCheck($assessment['claims']['host_identity_authenticated'] === 
 al186IndependenceCheck($assessment['claims']['physical_host_independence_proven'] === false, 'distinct declarations do not prove physical host independence');
 al186IndependenceCheck($assessment['claims']['reproduction_established'] === false, 'independence assessment alone does not establish reproduction');
 al186IndependenceCheck(count($assessment['common_cause_edges']) >= 5, 'shared dimensions produce explicit common-cause edges');
-al186IndependenceCheck($assessment['requirements']['items'][0]['status'] === 'SATISFIED', 'INDEPENDENT requirement maps to distinct observed host identifiers');
+al186IndependenceCheck($assessment['requirements']['items'][0]['status'] === 'MATCHED_UNAUTHENTICATED_OBSERVATION', 'INDEPENDENT requirement maps to distinct observed host identifiers');
 al186IndependenceCheck($assessment['requirements']['items'][2]['status'] === 'EXPLICITLY_ALLOWED_UNKNOWN', 'unknown requirement is accepted only with explicit allowance');
 
 $declaredLeft = $left;
