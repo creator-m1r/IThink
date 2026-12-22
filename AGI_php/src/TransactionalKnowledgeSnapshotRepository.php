@@ -68,7 +68,7 @@ final class TransactionalKnowledgeSnapshotRepository
         $snapshotFingerprint = hash('sha256', $snapshotJson);
         $indexJson = $this->encode($dependencyIndex);
         $modelJson = $this->encode($model);
-        $events = is_array($snapshot['events'] ?? null) ? $snapshot['events'] : [];
+        $events = is_array($snapshot['events'] ?? null) ? array_values($snapshot['events']) : [];
         foreach ($events as $event) {
             if (!is_array($event)) {
                 return $this->failure('SNAPSHOT_INVALID', ['code'=>'SNAPSHOT_EVENT_INVALID']);
@@ -86,13 +86,17 @@ final class TransactionalKnowledgeSnapshotRepository
                 if (!hash_equals((string)$existing['operation_fingerprint'], $operationFingerprint)) {
                     return $this->failure('OPERATION_ID_REUSED', ['code'=>'OPERATION_FINGERPRINT_MISMATCH']);
                 }
-                if ($existing['status'] === 'COMMITTED') {
+                if (in_array($existing['status'], ['COMMITTED','RECOVERED_COMMITTED'], true)) {
                     return ['status'=>'ALREADY_COMMITTED','operation_id'=>$operationId,
-                        'revision'=>(int)$existing['revision'],'idempotent'=>true];
+                        'revision'=>(int)$existing['revision'],'idempotent'=>true,
+                        'recovered'=>$existing['status']==='RECOVERED_COMMITTED'];
                 }
-                if ($existing['status'] === 'STARTED') {
+                if ($existing['status'] === 'STARTED' || $existing['status'] === 'RECOVERY_REQUIRED') {
                     return ['status'=>'RECOVERY_REQUIRED','operation_id'=>$operationId,
-                        'reason'=>'OPERATION_LEFT_STARTED_BY_PRIOR_ATTEMPT'];
+                        'reason'=>'OPERATION_REQUIRES_RECOVERY_REVIEW'];
+                }
+                if ($existing['status'] === 'ABANDONED') {
+                    return $this->failure('PREVIOUS_ATTEMPT_ABANDONED', ['operation_id'=>$operationId]);
                 }
                 if ($existing['status'] === 'FAILED') {
                     return $this->failure('PREVIOUS_ATTEMPT_FAILED', ['operation_id'=>$operationId]);
@@ -100,7 +104,7 @@ final class TransactionalKnowledgeSnapshotRepository
             }
 
             $this->insertStartedOperation(
-                $operationId, $modelId, $revision, $operationFingerprint, $dependencyIndex
+                $operationId, $modelId, $revision, $parentRevision, $operationFingerprint, $dependencyIndex
             );
             $operationStartedByThisCall = true;
 
@@ -278,15 +282,16 @@ final class TransactionalKnowledgeSnapshotRepository
     }
 
     private function insertStartedOperation(
-        string $operationId, string $modelId, int $revision, string $fingerprint, array $index
+        string $operationId, string $modelId, int $revision, ?int $parentRevision,
+        string $fingerprint, array $index
     ): void {
         $stmt = $this->pdo->prepare(
             'INSERT INTO '.self::OPERATIONS
-            .' (operation_id, model_id, revision, operation_fingerprint, model_fingerprint, index_fingerprint, status)'
-            .' VALUES (:id,:model,:revision,:fingerprint,:model_fp,:index_fp,:status)'
+            .' (operation_id, model_id, revision, expected_parent_revision, expected_parent_known, operation_fingerprint, model_fingerprint, index_fingerprint, status)'
+            .' VALUES (:id,:model,:revision,:parent,:parent_known,:fingerprint,:model_fp,:index_fp,:status)'
         );
         $stmt->execute([
-            'id'=>$operationId,'model'=>$modelId,'revision'=>$revision,'fingerprint'=>$fingerprint,
+            'id'=>$operationId,'model'=>$modelId,'revision'=>$revision,'parent'=>$parentRevision,'parent_known'=>1,'fingerprint'=>$fingerprint,
             'model_fp'=>$index['model_fingerprint'],'index_fp'=>$index['index_fingerprint'],'status'=>'STARTED'
         ]);
     }
