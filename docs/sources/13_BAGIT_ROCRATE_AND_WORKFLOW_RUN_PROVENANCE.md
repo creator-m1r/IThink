@@ -9,10 +9,10 @@
 **Источник:** Kunze et al., RFC 8493, October 2018.  
 URL: https://www.rfc-editor.org/rfc/rfc8493.html
 
-BagIt определяет directory-based структуру для переноса произвольных файлов и tag metadata. Обязательные элементы включают \`bagit.txt\`, каталог \`data/\` и как минимум один payload manifest. В BagIt 1.0 каждый payload manifest должен перечислять каждый payload file ровно один раз. Проверка валидности включает полноту пакета и успешную проверку checksum в payload/tag manifests.
+BagIt определяет directory-based структуру для переноса произвольных файлов и tag metadata. Обязательные элементы включают `bagit.txt`, каталог `data/` и как минимум один payload manifest. В BagIt 1.0 каждый payload manifest должен перечислять каждый payload file ровно один раз. Проверка валидности включает полноту пакета и успешную проверку checksum в payload/tag manifests.
 
 **Решения AL-185:**
-- \`data/\` содержит байты артефактов и JSON-представления событий/отчётов;
+- `data/` содержит байты артефактов и JSON-представления событий/отчётов;
 - создаются SHA-256 и SHA-512 payload manifests;
 - tag manifest включает BagIt declaration, bag-info, RO-Crate metadata и оба payload manifests;
 - внутренний verifier проверяет точное покрытие payload и контрольные суммы.
@@ -24,14 +24,14 @@ BagIt определяет directory-based структуру для перен�
 **Источник:** RO-Crate 1.2 specification.  
 URL: https://www.researchobject.org/ro-crate/specification/1.2/
 
-RO-Crate описывает исследовательский объект в JSON-LD. Attached RO-Crate содержит \`ro-crate-metadata.json\` в корне директории; root data entity является Dataset; файлы и каталоги описываются как Data Entities. Root Dataset связывает части через \`hasPart\`. Метаданные используют закреплённый JSON-LD context.
+RO-Crate описывает исследовательский объект в JSON-LD. Attached RO-Crate содержит `ro-crate-metadata.json` в корне директории; root data entity является Dataset; файлы и каталоги описываются как Data Entities. Root Dataset связывает части через `hasPart`. Метаданные используют закреплённый JSON-LD context.
 
 **Решения AL-185:**
 - корневой Dataset представляет один пакет эксперимента;
 - события, проекции и отчёты представлены как File entities;
 - каждый включённый экспериментальный артефакт получает File entity с ID, ролью, media type, размером и SHA-256;
-- доступные parent-child связи отражаются как \`isBasedOn\`;
-- \`hasPart\` перечисляет все payload entities.
+- доступные parent-child связи отражаются как `isBasedOn`;
+- `hasPart` перечисляет все payload entities.
 
 **Версионное решение:** сайт спецификации уже предлагает RO-Crate 1.3 как более новую редакцию. Для AL-185 фиксируется 1.2, поскольку этот проектный этап продолжает ранее выбранную версию. Автоматически менять контекст и правила при обновлении сайта нельзя; переход требует отдельной миграции и тестов.
 
