@@ -40,7 +40,7 @@ Hash-chain integrity и state-machine validity — независимые оси
 
 - REGISTERED — существует единственное первое событие EXPERIMENT_REGISTERED.
 - PROTOCOL_FROZEN — точная версия протокола зафиксирована.
-- AUTHORIZED — есть хотя бы одна допустимая запись внешнего разрешения.
+- APPROVAL_EVIDENCE_RECORDED — есть хотя бы одна запись APPROVED; это запись о внешнем решении, а не разрешение, выданное IThink.
 - IN_PROGRESS — существует хотя бы один активный run.
 - PARTIALLY_COMPLETED — есть завершённые/прерванные run и/или ещё активные run.
 - COMPLETED — есть хотя бы один завершённый run, нет активных run, и review не открыт.
@@ -80,7 +80,7 @@ Payload: run_id; authorization_id. Требуется замороженный �
 
 ACTION_RECORDED, DEVIATION_RECORDED, OBSERVATION_CAPTURED, MEASUREMENT_CAPTURED, RAW_ARTIFACT_REGISTERED требуют run_id активного запуска.
 
-DEVIATION_RECORDED не блокирует запуск автоматически, но переводит deviation_assessment в PENDING_REVIEW, если payload не содержит явного impact_assessment. Наличие явного значения не означает, что оно научно обосновано.
+DEVIATION_RECORDED не блокирует запуск автоматически, но переводит deviation_assessment в PENDING_REVIEW, если impact_assessment отсутствует или явно имеет значение PENDING, PENDING_REVIEW, UNKNOWN либо IMPACT_UNKNOWN. Наличие другого явного значения не означает, что оно научно обосновано.
 
 ### 4.6 RUN_COMPLETED / RUN_ABORTED
 
