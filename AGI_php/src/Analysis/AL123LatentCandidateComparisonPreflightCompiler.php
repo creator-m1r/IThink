@@ -464,6 +464,9 @@ final class AL123LatentCandidateComparisonPreflightCompiler
             throw new InvalidArgumentException('AL272_BASELINE_MODEL_REQUIRED');
         }
         $this->validateModelSpec($baseline, $protocol, $residual, $observedIds, true);
+        $baseline['observed_variable_ids'] = $this->validateRefList($baseline['observed_variable_ids'] ?? null, 'AL272_MODEL_VARIABLES_REQUIRED');
+        $baseline['assumption_refs'] = $this->validateRefList($baseline['assumption_refs'] ?? null, 'AL272_MODEL_ASSUMPTIONS_REQUIRED');
+        $baseline['candidate_ids'] = [];
         $candidateModels = $protocol['candidate_models'] ?? null;
         if (!is_array($candidateModels) || !array_is_list($candidateModels) || $candidateModels === []) {
             throw new InvalidArgumentException('AL272_CANDIDATE_MODELS_REQUIRED');
@@ -485,6 +488,9 @@ final class AL123LatentCandidateComparisonPreflightCompiler
             $ids = $model['candidate_ids'] ?? null;
             if (!is_array($ids) || !array_is_list($ids) || $ids === []) {
                 throw new InvalidArgumentException('AL272_MODEL_CANDIDATE_IDS_REQUIRED');
+            }
+            if (count(array_unique($ids, SORT_STRING)) !== count($ids)) {
+                throw new InvalidArgumentException('AL272_DUPLICATE_MODEL_CANDIDATE_ID');
             }
             foreach ($ids as $id) {
                 if (!is_string($id) || !isset($candidateById[$id])) {
