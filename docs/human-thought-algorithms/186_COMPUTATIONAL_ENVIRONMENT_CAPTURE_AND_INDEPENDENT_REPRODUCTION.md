@@ -498,6 +498,10 @@ AL-255 не удостоверяет target host, не выдаёт execution au
 
 `ReplayNodeAdmissionGate` повторно проверяет AL-255 request на исходном bundle, валидирует target EnvironmentManifest, использует существующий `EnvironmentIndependenceAssessor` и оценивает только зарегистрированные адаптеры совместимости runner/resources. В L1 поддержан `runner:php-cli` (OBSERVED PHP language, CLI SAPI, совпадающий major/minor) и `max_memory_bytes` (только OBSERVED `process_memory_limit_bytes`). Неизвестные/неподдерживаемые требования блокируют admission; общий RAM не подменяет лимит процесса. `HUMAN_REVIEW_REQUIRED` означает только передачу человеку на рассмотрение, а не APPROVED. Human decision/signature и execution authorization не создаются; target-side sandbox enforcement остаётся `NOT_ASSESSED`. См. [AL-AR04-256](../architecture/00AR-04_AL-AR04-256_TARGET_NODE_ADMISSION_GATE.md) и [EXP-132](../experiments/132_AL256_TARGET_NODE_ADMISSION_VALIDATION_PLAN.md).
 
-## 19. Источники
+## 19. Интеграция AL-257 — human approval record
+
+AL-257 использует существующий AL-182 `REVIEW_DECISION_RECORDED` event type и CAS append; новой таблицы/миграции не добавляет. Root-pinned Ed25519 certificate связывает signer subject/key, REPLAY_APPROVER role, permission и exact experiment/workflow/target allowlists. Подписанное решение привязано к request/report/target digests, nonce, сроку до 900 секунд и `INDEPENDENT_REPLAY_ONCE`. Решение сохраняется только после AL-182 integrity check. `APPROVED_REVOCATION_UNCHECKED` не является execution authorization: revocation status, trusted time и происхождение unsigned AL-256 report остаются неподтверждёнными. AL-258 обязан повторно выполнить AL-255/256 проверки и проверить revocation до исполнения. См. [AL-AR04-257](../architecture/00AR-04_AL-AR04-257_HUMAN_APPROVAL_RECORD.md) и [EXP-133](../experiments/133_AL257_HUMAN_APPROVAL_VALIDATION_PLAN.md).
+
+## 20. Источники
 
 См. [Research 14 — вычислительная среда, provenance и воспроизводимость](../sources/14_COMPUTATIONAL_ENVIRONMENT_PROVENANCE_AND_REPRODUCIBILITY.md) и [EXP-118 — план валидации AL-186](../experiments/118_AL186_ENVIRONMENT_AND_REPRODUCIBILITY_VALIDATION_PLAN.md).
