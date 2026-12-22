@@ -2,7 +2,7 @@
 
 **Parent:** AL-272 — Algorithm Ownership and Routing Integrity  
 **Predecessors:** AL-272-67 (explanatory integration and governance), AL-272-68 (atomic DID persistence)  
-**Implementation owner:** `IThink\\AgiPhp\\Analysis\\DerivedInsightDossierValidator`  
+**Implementation owner:** `IThink\AgiPhp\Analysis\DerivedInsightDossierValidator`  
 **Version:** 1.0.0  
 **Date:** 2026-12-22  
 **Status:** source added; verification pending  
@@ -215,7 +215,7 @@ Source added:
 - `AGI_php/src/Analysis/DerivedInsightDossierValidator.php`
 - `AGI_php/tests/al272_69_derived_insight_dossier_validator.php`
 
-The focused test source contains 45 authored assertions. The validator is source-added, but tests and PHP lint have NOT been run. EXP-193 scenarios are defined separately and remain NOT_STARTED. No schema migration, SQL table, Memory Core mutation, GitHub Actions run or CI invocation was performed.
+The focused test source contains 48 authored assertions. The validator is source-added, but tests and PHP lint have NOT been run. EXP-193 scenarios are defined separately and remain NOT_STARTED. No schema migration, SQL table, Memory Core mutation, GitHub Actions run or CI invocation was performed.
 
 The current implementation is a pure first validator. It does not yet resolve external ObjectRefs, validate owner review signatures, perform scientific checks or integrate a dossier assembly service. These are explicit non-goals, not implied capabilities.
 
