@@ -64,7 +64,7 @@ final class IndependentReplayPreparation
             $manifestValidation = (new EnvironmentManifestValidator())->validate($manifest);
             $workflowValidation = (new WorkflowDefinitionValidator())->validate($workflow);
             $planValidation = (new ReplayPlanValidator())->validate($plan);
-        } catch (\\Throwable $error) {
+        } catch (\Throwable $error) {
             return $this->failure('AL255_VALIDATOR_EXCEPTION', [
                 'exception_type' => get_class($error),
             ]);
@@ -101,7 +101,7 @@ final class IndependentReplayPreparation
             unset($workflowWithoutDigest['definition_sha256']);
             $workflowDigest = hash('sha256', ReplayPlanValidator::canonicalJson($workflowWithoutDigest));
             $manifestDigest = hash('sha256', ReplayPlanValidator::canonicalJson($manifest));
-        } catch (\\Throwable $error) {
+        } catch (\Throwable $error) {
             return $this->failure('AL255_SOURCE_CANONICALIZATION_FAILED', [
                 'exception_type' => get_class($error),
             ]);
@@ -366,7 +366,7 @@ final class IndependentReplayPreparation
         ];
         try {
             $request['request_sha256'] = hash('sha256', ReplayPlanValidator::canonicalJson($request));
-        } catch (\\Throwable $error) {
+        } catch (\Throwable $error) {
             return $this->failure('AL255_REQUEST_CANONICALIZATION_FAILED', [
                 'exception_type' => get_class($error),
             ]);
@@ -416,7 +416,7 @@ final class IndependentReplayPreparation
         unset($withoutDigest['request_sha256']);
         try {
             $actual = hash('sha256', ReplayPlanValidator::canonicalJson($withoutDigest));
-        } catch (\\Throwable $error) {
+        } catch (\Throwable $error) {
             return $this->failure('AL255_REQUEST_CANONICALIZATION_FAILED', [
                 'exception_type' => get_class($error),
             ]);
