@@ -130,6 +130,11 @@ final class ResearchObjectPackager
                 $expectedLength = $item['ref']['byte_length'] ?? null;
                 if (!is_string($expectedHash) || preg_match('/^[a-f0-9]{64}$/i', $expectedHash) !== 1
                     || !is_int($expectedLength) || $expectedLength < 0
+                    || ($report['expected_sha256'] ?? null) !== $expectedHash
+                    || ($report['expected_byte_length'] ?? null) !== $expectedLength
+                    || ($report['locator'] ?? null) !== ($item['ref']['locator'] ?? null)
+                    || ($report['media_type'] ?? null) !== ($item['ref']['media_type'] ?? null)
+                    || ($report['role'] ?? null) !== ($item['ref']['role'] ?? null)
                     || !hash_equals(strtolower($expectedHash), strtolower((string) ($report['actual_sha256'] ?? '')))
                     || ($report['actual_byte_length'] ?? null) !== $expectedLength) {
                     throw new \RuntimeException('AL184_REPORT_AND_EVENT_ARTIFACT_REFERENCE_DISAGREE:' . $id);
@@ -529,6 +534,13 @@ final class ResearchObjectPackager
                         }
                         if (($item['sha256'] ?? null) !== ($expectedRef['sha256'] ?? null)
                             || ($item['byte_length'] ?? null) !== ($expectedRef['byte_length'] ?? null)
+                            || ($item['media_type'] ?? null) !== ($expectedRef['media_type'] ?? null)
+                            || ($item['role'] ?? null) !== ($expectedRef['role'] ?? null)
+                            || ($evidenceEntry['expected_sha256'] ?? null) !== ($expectedRef['sha256'] ?? null)
+                            || ($evidenceEntry['expected_byte_length'] ?? null) !== ($expectedRef['byte_length'] ?? null)
+                            || ($evidenceEntry['locator'] ?? null) !== ($expectedRef['locator'] ?? null)
+                            || ($evidenceEntry['media_type'] ?? null) !== ($expectedRef['media_type'] ?? null)
+                            || ($evidenceEntry['role'] ?? null) !== ($expectedRef['role'] ?? null)
                             || ($evidenceEntry['actual_sha256'] ?? null) !== ($item['sha256'] ?? null)
                             || ($evidenceEntry['actual_byte_length'] ?? null) !== ($item['byte_length'] ?? null)
                             || hash_file('sha256', $files[$relative]) !== ($item['sha256'] ?? null)
