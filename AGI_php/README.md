@@ -741,10 +741,10 @@ Focused harnesses:
 - `tests/al186_environment_manifest.php` — 18 assertions.
 - `tests/al186_workflow_definition.php` — 17 assertions.
 - `tests/al186_execution_record.php` — 34 assertions.
-- `tests/al186_replay_plan.php` — 42 assertions.
+- `tests/al186_replay_plan.php` — 44 assertions.
 - `tests/al186_environment_independence.php` — 28 assertions.
 - `tests/al186_reproduction_comparator.php` — 28 assertions.
-- All six are registered in `tests/run.php`; 167 assertions are authored but have not been executed.
+- All six are registered in `tests/run.php`; 169 assertions are authored but have not been executed.
 
 ReplayPlanValidator verifies plan structure and its self-digest, but a self-digest does not prove that the plan existed before execution or authenticate its author. Temporal preregistration must be verified against trusted AL-182 event history and later execution records.
 
