@@ -139,4 +139,4 @@ $unknownModel = $profile('CMP-UNKNOWN-UNC', 'NUMERIC_TOLERANCE', [
 al186ComparatorCheck($comparator->compare($unknownModel, ['value' => 1, 'unit' => 'mm'], ['value' => 1, 'unit' => 'mm'])['status'] === 'INVALID_PROFILE', 'unknown uncertainty model is rejected');
 al186ComparatorCheck($numericMatch['claims']['reproduction_established'] === false, 'comparator result alone does not establish reproduction');
 
-echo "AL-186 reproduction comparator harness: 26 assertions authored.\n";
+echo "AL-186 reproduction comparator harness: 28 assertions authored.\n";
