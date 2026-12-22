@@ -912,3 +912,15 @@ This is conditional interval arithmetic, not instrument calibration, statistical
 Focused harness: 32 assertions authored (24 direct checks + 8 rejection scenarios), NOT RUN. EXP-144: 40 scenarios, NOT_STARTED. PHP lint, full suite and CI NOT RUN.
 
 See [AL-268 architecture](../docs/architecture/AL-AR04-268/00AR-04_AL-AR04-268_DISCRIMINABILITY_ASSESSMENT.md) and [EXP-144](../docs/experiments/144_AL268_DISCRIMINABILITY_ASSESSMENT_VALIDATION_PLAN.md).
+
+## AL-AR04-269 — Deterministic Diagnostic Utility Profile
+
+Analysis\\AL123DiagnosticUtilityProfiler consumes AL-267 candidate space, AL-268 assessment and the exact AL-266 versioned pair map. It verifies all canonical parent digests and provenance links. A decision contract must assign one finite positive, explicitly sourced decision-relevance weight to every exact hypothesis pair; unknown or missing pair weights are rejected.
+
+The component computes the weighted share of pair relevance whose AL-268 status is SEPARABLE_WITHIN_DECLARED_MEASUREMENT_MODEL. Overlapping, indeterminate and not-assessed pair weights are accounted separately. Pair identifiers pin both hypothesis IDs and versions. Weights are not probabilities, priors, likelihoods or frequencies.
+
+This is a deterministic diagnostic-coverage profile, not expected information gain. Entropy, posterior probabilities, cost-effectiveness and scalar net utility are explicitly NOT_COMPUTED because the parent contracts do not establish the necessary likelihood, probability and cost models. Resource, availability, permission, safety and reversibility declarations are preserved as separate operational constraints. No ranking, selection, authorization, execution or knowledge promotion occurs.
+
+Focused harness: 44 assertions authored (35 direct checks + 9 rejection scenarios), NOT RUN. EXP-145: 40 scenarios, NOT_STARTED. PHP lint, full suite and CI NOT RUN.
+
+See [AL-269 architecture](../docs/architecture/AL-AR04-269/00AR-04_AL-AR04-269_DIAGNOSTIC_UTILITY_PROFILE.md) and [EXP-145](../docs/experiments/145_AL269_DIAGNOSTIC_UTILITY_PROFILE_VALIDATION_PLAN.md).
