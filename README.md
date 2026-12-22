@@ -538,3 +538,9 @@ AL-186: спецификация L1 и начальный PHP-срез (Environm
 
 - [AL-AR04-272-47 — Multiscale Scientific Modeling, Coupled Equations and Hierarchical System Composition](docs/architecture/00AR-04_AL-AR04-272-47_MULTISCALE_SCIENTIFIC_MODELING_COUPLED_EQUATIONS_AND_HIERARCHICAL_SYSTEM_COMPOSITION.md) — композиция иерархических моделей, типизированные порты, графы связей, обратные связи, алгебраические циклы, согласованная инициализация, временные и пространственные масштабы, co-simulation, сохранение балансов, распространение неопределённости и анализ возникающего поведения.
 - [EXP-171 — проверка многомасштабной композиции и связанных моделей](docs/experiments/171_AL272_47_MULTISCALE_MODEL_COMPOSITION_AND_COUPLING_VALIDATION_PLAN.md) — 255 сценариев, NOT_STARTED.
+
+
+## Динамика систем, обратные связи и анализ устойчивости
+
+- [AL-AR04-272-48 — System Dynamics, Feedback Control, Stability Analysis and Self-Regulating Systems](docs/architecture/00AR-04_AL-AR04-272-48_SYSTEM_DYNAMICS_FEEDBACK_CONTROL_STABILITY_ANALYSIS_AND_SELF_REGULATING_SYSTEMS.md) — динамические системы, обратные связи, накопления и задержки, равновесия, устойчивость Ляпунова, линеаризация, робастность, задержанные/гибридные системы, бифуркации, саморегуляция и анализ предложений регуляторов.
+- [EXP-172 — проверка динамики, устойчивости и обратных связей](docs/experiments/172_AL272_48_SYSTEM_DYNAMICS_STABILITY_AND_FEEDBACK_VALIDATION_PLAN.md) — 275 сценариев, NOT_STARTED.
