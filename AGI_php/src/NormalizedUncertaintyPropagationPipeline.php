@@ -93,12 +93,12 @@ final class NormalizedUncertaintyPropagationPipeline
             'output_unit' => $model['output_to_unit'],
             'input_quantities' => [],
         ];
-        foreach ($normalizedInputs as $input) {
+        foreach ($normalizedInputs as $index => $input) {
             $targetPropagationModel['input_quantities'][] = [
                 'quantity_id' => $input['quantity_id'],
                 'value' => $input['normalized_value'],
                 'unit' => $input['to_unit'],
-                'sensitivity_coefficient' => $normalized['normalized_sensitivity_coefficients'][$_index = count($targetPropagationModel['input_quantities'])],
+                'sensitivity_coefficient' => $normalized['normalized_sensitivity_coefficients'][$index],
             ];
         }
 
