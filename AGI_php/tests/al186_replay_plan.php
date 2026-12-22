@@ -119,6 +119,14 @@ al186ReplayCheck($valid['claims']['plan_digest_verified'] === true, 'canonical p
 al186ReplayCheck($valid['claims']['plan_temporal_preregistration_verified'] === false, 'self-digest does not prove preregistration time');
 al186ReplayCheck($valid['claims']['author_authenticated'] === false, 'plan identity does not authenticate author');
 al186ReplayCheck($valid['claims']['reproduction_established'] === false, 'a plan does not establish a future reproduction');
+$sameArtifactBinding = $sealed;
+$sameArtifactBinding['acceptance_criteria'][0]['measurement_binding']['replay']['artifact_id'] = 'ART-OUTPUT-ORIGINAL-001';
+$sameArtifactBinding = ReplayPlanValidator::seal($sameArtifactBinding);
+al186ReplayCheck(
+    in_array('MEASUREMENT_ARTIFACT_IDS_MUST_BE_DISTINCT', array_column($validator->validate($sameArtifactBinding)['issues'], 'code'), true),
+    'original and replay measurements cannot alias one artifact instance'
+);
+
 $missingMeasurementBinding = $sealed;
 unset($missingMeasurementBinding['acceptance_criteria'][0]['measurement_binding']);
 $missingMeasurementBinding = ReplayPlanValidator::seal($missingMeasurementBinding);
@@ -422,4 +430,4 @@ al186ReplayCheck(
 
 
 
-echo "AL-186 replay plan harness: 47 assertions authored.\n";
+echo "AL-186 replay plan harness: 48 assertions authored.\n";
