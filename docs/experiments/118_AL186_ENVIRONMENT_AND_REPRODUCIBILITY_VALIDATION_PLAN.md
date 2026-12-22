@@ -1,6 +1,6 @@
 # EXP-118 — план валидации AL-186: вычислительная среда и независимое воспроизведение
 
-**Версия:** 0.1.0  
+**Версия:** 0.2.0  
 **Статус:** NOT_STARTED. Сценарии описаны; запуск не заявляется.  
 **Связанный алгоритм:** AL-186.  
 **Источник:** Research 14.  
@@ -96,6 +96,17 @@
 56. Общий исходный набор данных явно отражается в independence assessment.
 57. Повторный запуск в той же среде может подтвердить repeatability, но не independent reproduction.
 58. Любое обязательное UNKNOWN измерение блокирует INDEPENDENTLY_CONFIRMED.
+99. EnvironmentIndependenceAssessor сравнивает только пары полей со статусом OBSERVED.
+100. DECLARED/INFERRED/REDACTED/MISSING значения остаются unknown для целей сравнения независимости.
+101. Одно совпадающее наблюдаемое host identity поле формирует common-cause edge даже при отсутствии дополнительных identity fields.
+102. Совпадающая CPU model не трактуется как доказательство одного физического host.
+103. Совпадающие OS/runtime значения классифицируются как shared configuration, а не как shared physical host.
+104. Совпадающие Composer lockfile SHA-256 формируют shared dependency-definition edge, но не доказывают идентичность установленных package bytes.
+105. Пересечение external service IDs формирует common external-service edge; причинное влияние не объявляется доказанным.
+106. Совпадающий capture tool ID/version/source digest отмечается как возможная общая причина ошибки измерения.
+107. UNKNOWN environment requirement допускается только при явном allow_unknown=true и сохраняется как EXPLICITLY_ALLOWED_UNKNOWN, не как independent.
+108. Assessment не вычисляет scalar independence score и не утверждает authenticated physical host independence.
+
 
 ### E. Сравнение выходов
 
@@ -162,4 +173,4 @@ EXP-118 не закрывается только unit harness. Требуетс�
 
 ## 5. Текущее состояние
 
-Все 98 сценариев — NOT_STARTED. Код, harness, результаты локального запуска, независимые исполнения и внешние attestations не заявляются. AL-186 остаётся L1 до фактической реализации и проверки.
+Все 108 сценариев — NOT_STARTED. Начальные PHP-компоненты и пять focused harness (139 assertions) опубликованы, но не запускались. Результаты локального запуска, независимые исполнения и внешние attestations не заявляются. AL-186 остаётся L1 до фактической реализации и проверки.
