@@ -173,10 +173,21 @@ final class ProvenanceRevalidationService
             }
         }
 
-        $readBack = $this->memory->getRecord($request['assessment_id'], 1);
+        try {
+            $readBack = $this->memory->getRecord($request['assessment_id'], 1);
+        } catch (Throwable) {
+            return $this->uncertainCommitReceipt();
+        }
         $expectedAssessmentHash = hash('sha256', $assessmentCanonical);
+        try {
+            $readBackCanonicalHash = is_array($readBack['content'] ?? null)
+                ? hash('sha256', MemoryRepository::encodeCanonical($readBack['content']))
+                : '';
+        } catch (Throwable) {
+            return $this->failure('PROVENANCE_ASSESSMENT_COMMITTED_READBACK_UNVERIFIED');
+        }
         if ($readBack === null
-            || !hash_equals((string) ($readBack['content_hash'] ?? ''), hash('sha256', MemoryRepository::encodeCanonical($readBack['content'] ?? [])))
+            || !hash_equals((string) ($readBack['content_hash'] ?? ''), $readBackCanonicalHash)
             || !$this->assessmentRecordIdentityMatches($readBack, $request, $expectedAssessmentHash)) {
             return $this->failure('PROVENANCE_ASSESSMENT_COMMITTED_READBACK_UNVERIFIED');
         }
@@ -441,6 +452,21 @@ final class ProvenanceRevalidationService
             return 'ALL_PINNED_SOURCES_CURRENT';
         }
         return 'ALL_PINNED_REVISIONS_INTACT_CURRENT_HEAD_UNKNOWN';
+    }
+
+    /** @return array<string,mixed> */
+    private function uncertainCommitReceipt(): array
+    {
+        return [
+            'status' => 'PROVENANCE_ASSESSMENT_COMMIT_OUTCOME_UNCERTAIN',
+            'service_id' => self::SERVICE_ID,
+            'persistence' => 'COMMIT_OUTCOME_UNCERTAIN',
+            'recovery_action' => 'REREAD_EXACT_ASSESSMENT_RECORD_BEFORE_RETRY',
+            'diagnostics' => ['code' => 'PROVENANCE_ASSESSMENT_COMMIT_OUTCOME_UNCERTAIN'],
+            'scientific_validation' => 'NOT_PERFORMED',
+            'canonical_promotion' => 'NOT_PROMOTED',
+            'execution_authorization' => 'NOT_AUTHORIZED',
+        ];
     }
 
     /** @param array<string,mixed> $record @param array<string,mixed> $request */
