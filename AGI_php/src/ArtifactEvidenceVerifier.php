@@ -89,7 +89,7 @@ final class ArtifactEvidenceVerifier
                     continue;
                 }
                 $id = $ref['artifact_id'] ?? null;
-                if (!$this->nonEmptyString($id)) {
+                if (!$this->validIdentifier($id)) {
                     $violations[] = $this->issue('ARTIFACT_ID_INVALID', $eventSequence, $eventData['event_id'] ?? null, 'Artifact reference requires a non-empty artifact_id.');
                     continue;
                 }
@@ -122,7 +122,7 @@ final class ArtifactEvidenceVerifier
             }
         }
         foreach ($violations as $violation) {
-            if (in_array($violation['code'], ['ARTIFACT_SHA256_INVALID', 'ARTIFACT_BYTE_LENGTH_INVALID', 'ARTIFACT_MEDIA_TYPE_INVALID', 'ARTIFACT_LOCATOR_INVALID', 'ARTIFACT_ID_INVALID', 'ARTIFACT_ID_DUPLICATE', 'DERIVATION_METADATA_INVALID', 'LINEAGE_PARENT_SELF_REFERENCE', 'LINEAGE_CYCLE_DETECTED', 'LINEAGE_GRAPH_INVALID', 'LINEAGE_PARENT_LIST_INVALID', 'RAW_ARTIFACT_HAS_PARENTS', 'EVENT_ID_DUPLICATE', 'EVENT_ID_MISSING', 'EVENT_TYPE_MISSING', 'EVENT_SHAPE_INVALID', 'ARTIFACT_REFERENCE_COLLECTION_INVALID', 'ARTIFACT_REFERENCE_INVALID', 'RAW_ARTIFACT_EVENT_TYPE_MISMATCH'], true)) {
+            if (in_array($violation['code'], ['ARTIFACT_SHA256_INVALID', 'ARTIFACT_BYTE_LENGTH_INVALID', 'ARTIFACT_MEDIA_TYPE_INVALID', 'ARTIFACT_LOCATOR_INVALID', 'ARTIFACT_ROLE_INVALID', 'ARTIFACT_ID_INVALID', 'ARTIFACT_ID_DUPLICATE', 'DERIVATION_METADATA_INVALID', 'LINEAGE_PARENT_SELF_REFERENCE', 'LINEAGE_CYCLE_DETECTED', 'LINEAGE_GRAPH_INVALID', 'LINEAGE_PARENT_LIST_INVALID', 'RAW_ARTIFACT_HAS_PARENTS', 'EVENT_ID_DUPLICATE', 'EVENT_ID_MISSING', 'EVENT_TYPE_MISSING', 'EVENT_SHAPE_INVALID', 'ARTIFACT_REFERENCE_COLLECTION_INVALID', 'ARTIFACT_REFERENCE_INVALID', 'RAW_ARTIFACT_EVENT_TYPE_MISMATCH'], true)) {
                 $hasFailure = true;
             }
         }
@@ -169,6 +169,11 @@ final class ArtifactEvidenceVerifier
         $byteLength = $ref['byte_length'] ?? null;
         $mediaType = $ref['media_type'] ?? null;
         $locator = $ref['locator'] ?? null;
+        $role = $ref['role'] ?? null;
+        if (!$this->nonEmptyString($role)) {
+            $violations[] = $this->issue('ARTIFACT_ROLE_INVALID', $eventSequence, $eventId, 'Artifact role must be a non-empty trimmed string.', [$id]);
+            return $this->artifactReport($id, 'METADATA_INVALID', $ref);
+        }
         if (!is_string($sha256) || preg_match('/^[a-f0-9]{64}$/i', $sha256) !== 1) {
             $violations[] = $this->issue('ARTIFACT_SHA256_INVALID', $eventSequence, $eventId, 'Expected SHA-256 must contain exactly 64 hexadecimal characters.', [$id]);
             return $this->artifactReport($id, 'METADATA_INVALID', $ref);
@@ -262,7 +267,7 @@ final class ArtifactEvidenceVerifier
                     ];
                 }
                 if ($parents !== []) {
-                    $violations[] = $this->issue('RAW_ARTIFACT_HAS_PARENTS', $record['event_index'], $record['event_id'], 'Raw instrument output must not declare upstream derived artifacts.', [$id]);
+                    $violations[] = $this->issue('RAW_ARTIFACT_HAS_PARENTS', $record['event_sequence'], $record['event_id'], 'Raw instrument output must not declare upstream derived artifacts.', [$id]);
                 }
             }
             if (is_string($role) && str_starts_with($role, 'DERIVED_')) {
@@ -276,7 +281,7 @@ final class ArtifactEvidenceVerifier
                     || !isset($eventIds[$derivation['created_by_event_id']])) {
                     $incomplete++;
                     $incompleteNodes[$id] = true;
-                    $violations[] = $this->issue('DERIVATION_METADATA_INCOMPLETE', $record['event_index'], $record['event_id'], 'Derived artifacts require source_artifact_ids, versioned software/workflow references, parameters_sha256 and created_by_event_id.', [$id]);
+                    $violations[] = $this->issue('DERIVATION_METADATA_INCOMPLETE', $record['event_sequence'], $record['event_id'], 'Derived artifacts require source_artifact_ids, versioned software/workflow references, parameters_sha256 and created_by_event_id.', [$id]);
                     continue;
                 }
                 $edges[$id] = $parents;
@@ -284,9 +289,9 @@ final class ArtifactEvidenceVerifier
                     if (!$this->nonEmptyString($parentId) || !isset($artifacts[$parentId])) {
                         $incomplete++;
                         $incompleteNodes[$id] = true;
-                        $violations[] = $this->issue('LINEAGE_PARENT_MISSING', $record['event_index'], $record['event_id'], 'Every declared parent artifact must be present in the supplied evidence history.', [$id, is_string($parentId) ? $parentId : 'INVALID_PARENT_ID']);
+                        $violations[] = $this->issue('LINEAGE_PARENT_MISSING', $record['event_sequence'], $record['event_id'], 'Every declared parent artifact must be present in the supplied evidence history.', [$id, is_string($parentId) ? $parentId : 'INVALID_PARENT_ID']);
                     } elseif ($parentId === $id) {
-                        $violations[] = $this->issue('LINEAGE_PARENT_SELF_REFERENCE', $record['event_index'], $record['event_id'], 'Artifact cannot be its own parent.', [$id]);
+                        $violations[] = $this->issue('LINEAGE_PARENT_SELF_REFERENCE', $record['event_sequence'], $record['event_id'], 'Artifact cannot be its own parent.', [$id]);
                     }
                 }
             } elseif ($parents !== []) {
@@ -379,7 +384,7 @@ final class ArtifactEvidenceVerifier
     private function validVersionedRef(mixed $value): bool
     {
         $ref = $this->toArray($value);
-        return $ref !== null && $this->nonEmptyString($ref['id'] ?? null)
+        return $ref !== null && $this->validIdentifier($ref['id'] ?? null)
             && (is_string($ref['version'] ?? null) || is_int($ref['version'] ?? null))
             && trim((string) $ref['version']) !== '';
     }
@@ -387,6 +392,11 @@ final class ArtifactEvidenceVerifier
     private function validSha256(mixed $value): bool
     {
         return is_string($value) && preg_match('/^[a-f0-9]{64}$/i', $value) === 1;
+    }
+
+    private function validIdentifier(mixed $value): bool
+    {
+        return $this->nonEmptyString($value) && strlen($value) <= 200 && !str_contains($value, "\\0");
     }
 
     private function nonEmptyString(mixed $value): bool
