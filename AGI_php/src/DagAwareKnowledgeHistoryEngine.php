@@ -21,7 +21,7 @@ final class DagAwareKnowledgeHistoryEngine
     {
         $findings=[];
         $nodes=$graph['nodes']??null;$branches=$graph['branches']??null;
-        if(!is_array($nodes)||!array_is_list($nodes)||!is_array($branches)||array_is_list($branches))
+        if(!is_array($nodes)||!array_is_list($nodes)||!is_array($branches)||($branches!==[]&&array_is_list($branches)))
             return $this->report([ $this->finding('STRUCTURE','GRAPH_NODES_OR_BRANCHES_INVALID',[]) ]);
         $byId=[];
         foreach($nodes as $position=>$node){
@@ -34,7 +34,10 @@ final class DagAwareKnowledgeHistoryEngine
             $byId[$id]=$node;
             if(!in_array($node['node_kind']??null,['ROOT','CHANGE','MERGE'],true))
                 $findings[]=$this->finding('STRUCTURE','NODE_KIND_INVALID',['node_id'=>$id]);
-            if(count($parents)!==count(array_unique($parents,SORT_REGULAR)))
+            $parentsAreStrings=count(array_filter($parents,static fn($parent)=>is_string($parent)&&$parent!==''))===count($parents);
+            if(!$parentsAreStrings)
+                $findings[]=$this->finding('STRUCTURE','PARENT_ID_INVALID',['node_id'=>$id]);
+            elseif(count($parents)!==count(array_unique($parents,SORT_STRING)))
                 $findings[]=$this->finding('STRUCTURE','DUPLICATE_PARENT_EDGE',['node_id'=>$id]);
             if(count($parents)===0&&($node['node_kind']??'ROOT')!=='ROOT')
                 $findings[]=$this->finding('STRUCTURE','NON_ROOT_NODE_WITHOUT_PARENT',['node_id'=>$id]);
@@ -62,7 +65,7 @@ final class DagAwareKnowledgeHistoryEngine
         }
         foreach($byId as $id=>$node){
             foreach($node['parents'] as $parentId){
-                if(!is_string($parentId)||!isset($byId[$parentId])){
+                if(!is_string($parentId)||$parentId===''||!isset($byId[$parentId])){
                     $findings[]=$this->finding('STRUCTURE','PARENT_NODE_MISSING',['node_id'=>$id,'parent_id'=>$parentId]);continue;
                 }
                 if(($byId[$parentId]['model_id']??null)!==($node['model_id']??null))
@@ -234,7 +237,7 @@ final class DagAwareKnowledgeHistoryEngine
     {
         $indegree=[];$children=[];
         foreach($nodes as $id=>$node){$indegree[$id]=count($node['parents']??[]);
-            foreach($node['parents']??[] as $parent){if(!isset($nodes[$parent]))return null;$children[$parent][]=$id;}}
+            foreach($node['parents']??[] as $parent){if(!is_string($parent)||!isset($nodes[$parent]))return null;$children[$parent][]=$id;}}
         $ready=[];foreach($indegree as $id=>$degree)if($degree===0)$ready[]=$id;sort($ready,SORT_STRING);$order=[];
         while($ready!==[]){$id=array_shift($ready);$order[]=$id;
             foreach($children[$id]??[] as $child){$indegree[$child]--;if($indegree[$child]===0){$ready[]=$child;sort($ready,SORT_STRING);}}}
