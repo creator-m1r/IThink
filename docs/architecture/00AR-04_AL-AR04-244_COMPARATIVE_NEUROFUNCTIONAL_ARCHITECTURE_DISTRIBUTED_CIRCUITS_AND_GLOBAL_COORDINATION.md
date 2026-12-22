@@ -449,7 +449,7 @@ PHP-компонент реализует только общие механиз
 
 ## 8. Программа экспериментов
 
-Подробный план: [EXP-AR04-244](../experiments/EXP-AR04-244_COMPARATIVE_NEUROFUNCTIONAL_COORDINATION_VALIDATION_PLAN.md). План содержит 25 ручных сценариев и остаётся NOT_STARTED. Минимальный набор:
+Подробный план: [EXP-AR04-244](../experiments/EXP-AR04-244_COMPARATIVE_NEUROFUNCTIONAL_COORDINATION_VALIDATION_PLAN.md). План содержит 26 ручных сценариев и остаётся NOT_STARTED. Минимальный набор:
 1. Один сигнал, один совместимый контур.
 2. Один сигнал, несколько совместимых контуров.
 3. Нет совместимого контура.
