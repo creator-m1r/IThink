@@ -398,7 +398,7 @@ $report = (new ArtifactEvidenceVerifier(
 ))->verify($history['events'], $integrity['head_hash']);
 ```
 
-Statuses are `AL184_BYTE_INTEGRITY_VERIFIED`, `AL184_INCOMPLETE` and `AL184_FAILED`. Missing files or incomplete provenance never become PASS; hash/length mismatches and unsafe locators fail. Byte integrity does not authenticate the recorder, prove that a sensor made the measurement, validate calibration, establish scientific validity or prove independent reproducibility. The verifier does not fetch remote URLs, execute workflows, mutate events or build a BagIt/RO-Crate archive.
+Overall statuses are `AL184_BYTE_INTEGRITY_VERIFIED`, `AL184_INCOMPLETE` and `AL184_FAILED`. The report also separates `byte_integrity_status` from `lineage.status`: a file can have VERIFIED bytes while its capture provenance remains INCOMPLETE. Missing files or incomplete provenance never become overall PASS; hash/length mismatches and unsafe locators fail. Byte integrity does not authenticate the recorder, prove that a sensor made the measurement, validate calibration, establish scientific validity or prove independent reproducibility. The verifier does not fetch remote URLs, execute workflows, mutate events or build a BagIt/RO-Crate archive.
 
 See [AL-184](../docs/human-thought-algorithms/184_ARTIFACT_BYTE_INTEGRITY_AND_PROVENANCE_VERIFICATION.md), [Research 12](../docs/sources/12_ARTIFACT_FIXITY_RESEARCH_OBJECT_PACKAGING_AND_PROVENANCE.md) and [EXP-116](../docs/experiments/116_AL184_ARTIFACT_EVIDENCE_VALIDATION_PLAN.md). The focused test harness has been added but has not been executed locally.
 
