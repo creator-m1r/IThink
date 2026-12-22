@@ -1,7 +1,7 @@
 # EXP-128 — План проверки AL-AR04-252: детерминированное воспроизведение transfer evaluation
 
 **Дата:** 2026-12-22  
-**Статус:** 60 сценариев NOT_STARTED. Код добавлен, но не исполнялся.  
+**Статус:** 63 сценария NOT_STARTED. Код добавлен, но не исполнялся.  
 **Implementation:** `AGI_php/src/TransferEvaluationReplay.php`.  
 **Focused test:** `AGI_php/tests/al252_transfer_evaluation_replay.php`.
 
