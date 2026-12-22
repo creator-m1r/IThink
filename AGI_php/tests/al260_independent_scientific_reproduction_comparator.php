@@ -128,4 +128,4 @@ al260Check(
     'report digest covers canonical report payload'
 );
 
-echo "AL-260 preflight harness: 21 assertions authored; NOT RUN.\n";
+echo "AL-260 preflight harness: 20 assertions authored; NOT RUN.\n";
