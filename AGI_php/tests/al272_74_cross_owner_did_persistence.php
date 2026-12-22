@@ -49,6 +49,107 @@ function al27274Receipt(array $dossier, array $bindings, string $batchHash = '')
     ];
 }
 
+function al27274Dossier(array $localRef, string $localHash, array $externalRef, string $externalHash, int $revision = 1): array
+{
+    return [
+        'dossier_schema_version' => '1.0.0',
+        'dossier_id' => 'DID-74-1',
+        'dossier_revision' => $revision,
+        'question' => 'Can the two owner-scoped inputs support this candidate?',
+        'target_claim' => 'A candidate mechanism may explain both observations within a bounded scope.',
+        'knowledge_snapshot' => [
+            'snapshot_id' => 'SNAPSHOT-74-KNOWLEDGE',
+            'snapshot_revision' => 1,
+            'content_hash' => hash('sha256', 'pinned-knowledge-snapshot'),
+        ],
+        'inputs' => [
+            ['input_id' => 'INPUT-LOCAL', 'object_ref' => $localRef, 'content_hash' => $localHash, 'epistemic_type' => 'OBSERVATION', 'role' => 'premise'],
+            ['input_id' => 'INPUT-EXTERNAL', 'object_ref' => $externalRef, 'content_hash' => $externalHash, 'epistemic_type' => 'SOURCE_ASSERTION', 'role' => 'supporting_input'],
+        ],
+        'nodes' => [
+            [
+                'node_id' => 'NODE-LOCAL',
+                'node_type' => 'persisted_input',
+                'epistemic_type' => 'OBSERVATION',
+                'object_ref' => $localRef,
+                'content_hash' => $localHash,
+                'scope_status' => 'UNKNOWN',
+                'schema_version' => '1.0.0',
+            ],
+            [
+                'node_id' => 'NODE-EXTERNAL',
+                'node_type' => 'persisted_input',
+                'epistemic_type' => 'SOURCE_ASSERTION',
+                'object_ref' => $externalRef,
+                'content_hash' => $externalHash,
+                'scope_status' => 'UNKNOWN',
+                'schema_version' => '1.0.0',
+            ],
+            [
+                'node_id' => 'NODE-CANDIDATE',
+                'node_type' => 'candidate_explanation',
+                'epistemic_type' => 'DERIVED_INSIGHT_CANDIDATE',
+                'candidate_local' => true,
+                'scope_status' => 'UNKNOWN',
+                'schema_version' => '1.0.0',
+            ],
+        ],
+        'edges' => [
+            [
+                'edge_id' => 'EDGE-LOCAL',
+                'from_node_id' => 'NODE-LOCAL',
+                'to_node_id' => 'NODE-CANDIDATE',
+                'edge_type' => 'DERIVED_FROM',
+                'epistemic_type' => 'INFERENCE_STEP',
+                'derivation_step_id' => 'STEP-1',
+                'supporting_refs' => ['INPUT-LOCAL'],
+                'context' => ['scope_status' => 'UNKNOWN'],
+                'schema_version' => '1.0.0',
+            ],
+            [
+                'edge_id' => 'EDGE-EXTERNAL',
+                'from_node_id' => 'NODE-EXTERNAL',
+                'to_node_id' => 'NODE-CANDIDATE',
+                'edge_type' => 'DERIVED_FROM',
+                'epistemic_type' => 'INFERENCE_STEP',
+                'derivation_step_id' => 'STEP-1',
+                'supporting_refs' => ['INPUT-EXTERNAL'],
+                'context' => ['scope_status' => 'UNKNOWN'],
+                'schema_version' => '1.0.0',
+            ],
+        ],
+        'derivation_steps' => [[
+            'step_id' => 'STEP-1',
+            'inference_kind' => 'ABDUCTIVE',
+            'premise_node_ids' => ['NODE-LOCAL', 'NODE-EXTERNAL'],
+            'output_node_id' => 'NODE-CANDIDATE',
+            'procedure_ref' => 'AL-272-67:abductive-explanation',
+            'procedure_version' => '1.0.0',
+            'transformation' => 'Generate a defeasible explanation candidate from the declared premises.',
+            'assumptions' => [],
+            'preconditions' => ['Both source revisions are pinned.'],
+            'scope' => ['status' => 'UNKNOWN'],
+            'required_validation_owner' => 'AL-131',
+            'validation_state' => 'PENDING',
+            'uncertainty_propagation' => ['owner' => 'AL-107', 'status' => 'NOT_PERFORMED'],
+            'expected_invariants' => ['Input epistemic statuses are preserved.'],
+            'known_failure_modes' => ['Alternative explanations may remain viable.'],
+            'required_test' => 'Compare predictions and falsifiers against alternatives.',
+        ]],
+        'assumptions' => [],
+        'alternatives' => [],
+        'residuals' => [],
+        'scope' => ['status' => 'UNKNOWN'],
+        'predictions' => [],
+        'falsifiers' => [],
+        'owner_reviews' => [],
+        'uncertainty' => ['status' => 'NOT_ASSESSED'],
+        'limitations' => [],
+        'lifecycle_status' => 'GRAPH_VALIDATED_STRUCTURALLY',
+        'content_hash_algorithm' => 'sha256',
+    ];
+}
+
 function al27274Request(
     array $dossier,
     array $receipt,
@@ -135,22 +236,7 @@ $bindings = [
         'content_hash' => $externalHash,
     ],
 ];
-$dossier = [
-    'dossier_schema_version' => '1.0.0',
-    'dossier_id' => 'DID-74-1',
-    'dossier_revision' => 1,
-    'content_hash_algorithm' => 'sha256',
-    'lifecycle_status' => 'CANDIDATE',
-    'question' => 'Can the two owner-scoped inputs support this candidate?',
-    'inputs' => [
-        ['input_id' => 'INPUT-LOCAL', 'object_ref' => $localRef, 'content_hash' => $localHash, 'epistemic_type' => 'OBSERVATION', 'role' => 'premise'],
-        ['input_id' => 'INPUT-EXTERNAL', 'object_ref' => $externalRef, 'content_hash' => $externalHash, 'epistemic_type' => 'SOURCE_ASSERTION', 'role' => 'supporting_input'],
-    ],
-    'nodes' => [
-        ['node_id' => 'NODE-LOCAL', 'object_ref' => $localRef, 'content_hash' => $localHash, 'epistemic_type' => 'OBSERVATION'],
-        ['node_id' => 'NODE-EXTERNAL', 'object_ref' => $externalRef, 'content_hash' => $externalHash, 'epistemic_type' => 'SOURCE_ASSERTION'],
-    ],
-];
+$dossier = al27274Dossier($localRef, $localHash, $externalRef, $externalHash);
 $receipt = al27274Receipt($dossier, $bindings);
 $localRelation = [
     'relation_id' => 'AL27274-LOCAL-REL-R1',
@@ -264,8 +350,7 @@ $changedManifestOnly['binding_receipt']['receipt_sha256'] = str_repeat('f', 64);
 $changedManifestOnlyResult = $service->persist($changedManifestOnly);
 al27274Check($changedManifestOnlyResult['status'] === 'DID_PROVENANCE_PERSISTENCE_REJECTED', 'modified receipt without matching digest is rejected');
 
-$dossier2 = $dossier;
-$dossier2['dossier_revision'] = 2;
+$dossier2 = al27274Dossier($localRef, $localHash, $externalRef, $externalHash, 2);
 $dossier2['question'] = 'Revised candidate question with same exact source revisions';
 $receipt2 = al27274Receipt($dossier2, $bindings);
 $localRelation2 = $localRelation;
@@ -279,8 +364,7 @@ al27274Check($memory->getRecord('AL27274-DID-1', 1)['content_hash'] === $did['co
 al27274Check($memory->getRecord('AL27274-MANIFEST-1', 1)['content_hash'] === $manifest['content_hash'], 'historical manifest revision remains immutable');
 al27274Check((int) $pdo->query("SELECT COUNT(*) FROM memory_relations WHERE relation_type='derived_insight_has_provenance_manifest'")->fetchColumn() === 2, 'one historical provenance relation is retained per DID revision');
 
-$dossier3 = $dossier2;
-$dossier3['dossier_revision'] = 3;
+$dossier3 = al27274Dossier($localRef, $localHash, $externalRef, $externalHash, 3);
 $dossier3['question'] = 'Third revision must reject stale manifest concurrency token';
 $receipt3 = al27274Receipt($dossier3, $bindings);
 $localRelation3 = $localRelation;
@@ -292,9 +376,8 @@ al27274Check($staleResult['diagnostics']['code'] === 'DID_PROVENANCE_CONTENT_CON
 al27274Check((int) $pdo->query("SELECT COUNT(*) FROM memory_record_versions WHERE record_id='AL27274-DID-1'")->fetchColumn() === 2, 'failed dual-version write leaves DID history unchanged');
 al27274Check((int) $pdo->query("SELECT COUNT(*) FROM memory_record_versions WHERE record_id='AL27274-MANIFEST-1'")->fetchColumn() === 2, 'failed dual-version write leaves manifest history unchanged');
 
-$rollbackDossier = $dossier;
+$rollbackDossier = al27274Dossier($localRef, $localHash, $externalRef, $externalHash, 1);
 $rollbackDossier['dossier_id'] = 'DID-74-ROLLBACK';
-$rollbackDossier['dossier_revision'] = 1;
 $rollbackDossier['question'] = 'Injected manifest relation rollback';
 $rollbackReceipt = al27274Receipt($rollbackDossier, $bindings);
 $rollbackRequest = al27274Request($rollbackDossier, $rollbackReceipt, 'AL27274-LOCAL-INPUT', 'AL27274-MANIFEST-ROLLBACK', null, null, 'AL27274-MANIFEST-LINK-ROLLBACK', $localRelation);
