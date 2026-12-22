@@ -167,6 +167,7 @@ final class TransactionalDagKnowledgeRepository
         $rootValidation=$this->engine->validateGraph(['nodes'=>[$root],'branches'=>[$branchName=>$root['node_id']]]);
         if(($rootValidation['status']??null)!=='VERIFIED')return $this->failure('ROOT_NODE_INVALID','ROOT_GRAPH_VALIDATION_FAILED');
         $fingerprint=$this->digest(['model_id'=>$modelId,'branch_name'=>$branchName,'root'=>$root]);
+        $operationStartedByThisCall=false;
         try{
             $existing=$this->fetchOperation($operationId);
             if($existing!==null){
@@ -178,6 +179,7 @@ final class TransactionalDagKnowledgeRepository
             }
             $this->insertStartedOperation($operationId,$modelId,$branchName,'',0,
                 (string)$root['node_id'],$fingerprint);
+            $operationStartedByThisCall=true;
             $this->pdo->beginTransaction();
             if($this->loadGraph($modelId)['nodes']!==[])throw new \RuntimeException('MODEL_ALREADY_INITIALIZED');
             $this->insertNode($root);$this->insertParents($root);$this->insertChanges($root);
@@ -201,7 +203,7 @@ final class TransactionalDagKnowledgeRepository
                 'transaction_committed'=>true];
         }catch(Throwable $e){
             if($this->pdo->inTransaction())$this->pdo->rollBack();
-            $this->markOperationFailedBestEffort($operationId,$this->safeCode($e));
+            if($operationStartedByThisCall)$this->markOperationFailedBestEffort($operationId,$this->safeCode($e));
             return $this->failure('INITIALIZATION_FAILED',$this->safeCode($e));
         }
     }
@@ -212,6 +214,7 @@ final class TransactionalDagKnowledgeRepository
         if(trim($modelId)===''||trim($branchName)===''||trim($sourceNodeId)===''||trim($operationId)==='')
             return $this->failure('INVALID_INPUT','BRANCH_CREATION_ARGUMENT_INVALID');
         $fingerprint=$this->digest(['model_id'=>$modelId,'branch_name'=>$branchName,'source_node_id'=>$sourceNodeId]);
+        $operationStartedByThisCall=false;
         try{
             $existing=$this->fetchOperation($operationId);
             if($existing!==null){
@@ -221,6 +224,7 @@ final class TransactionalDagKnowledgeRepository
                 return ['status'=>'RECOVERY_REQUIRED','operation_id'=>$operationId];
             }
             $this->insertStartedOperation($operationId,$modelId,$branchName,$sourceNodeId,0,$sourceNodeId,$fingerprint);
+            $operationStartedByThisCall=true;
             $this->pdo->beginTransaction();
             $modelCheck=$this->pdo->prepare('SELECT root_node_id FROM ithink_knowledge_dag_models WHERE model_id=:model');
             $modelCheck->execute(['model'=>$modelId]);
@@ -248,7 +252,7 @@ final class TransactionalDagKnowledgeRepository
                 'branch_name'=>$branchName,'head_node_id'=>$sourceNodeId,'pointer_version'=>1,'transaction_committed'=>true];
         }catch(Throwable $e){
             if($this->pdo->inTransaction())$this->pdo->rollBack();
-            $this->markOperationFailedBestEffort($operationId,$this->safeCode($e));
+            if($operationStartedByThisCall)$this->markOperationFailedBestEffort($operationId,$this->safeCode($e));
             return $this->failure('BRANCH_CREATION_FAILED',$this->safeCode($e));
         }
     }
