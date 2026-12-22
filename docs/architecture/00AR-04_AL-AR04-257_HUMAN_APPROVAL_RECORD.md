@@ -117,9 +117,9 @@ Trust anchor не входит в input. Он задаётся при созда
 
 | Подписанное решение | human_approval_status | execution_authorized |
 |---|---|---|
-| APPROVE | APPROVED | false |
-| REJECT | REJECTED | false |
-| REQUEST_MORE_EVIDENCE | MORE_EVIDENCE_REQUIRED | false |
+| APPROVE | APPROVED_REVOCATION_UNCHECKED | false |
+| REJECT | REJECTED_REVOCATION_UNCHECKED | false |
+| REQUEST_MORE_EVIDENCE | MORE_EVIDENCE_REQUIRED_REVOCATION_UNCHECKED | false |
 
 `APPROVED` означает, что уполномоченный субъект криптографически подтвердил ровно одну ограниченную операцию. Это не означает, что executor проверил sandbox, что node identity аутентифицирован или что запуск разрешён текущей политикой.
 
@@ -170,6 +170,12 @@ AL-182 event hash связывает запись с историей. Это н
 - AL-182 локальная hash chain не доказывает подлинность записи против привилегированного администратора.
 
 До production применения необходимы отдельная политика отзыва, защищённое root key custody, управляемое enrollment/revocation и проверяемый trusted time.
+
+## 9.1 Граница доказанности admission report и статуса сертификата
+
+AL-257 пересчитывает self-digest AL-256 report и сверяет его bindings, но AL-256 report в текущем контракте не имеет отдельной подписи доверенного gate. Поэтому AL-257 доказывает целостность представленного report относительно его digest, но **не доказывает, что report действительно произведён доверенным экземпляром AL-256**. Подпись человека фиксирует решение по точному digest, а не происхождение вычисления. AL-258 обязан заново выполнить AL-255 source verification и AL-256 assessment на исходном bundle и target manifest и сравнить полный report перед любым исполнением.
+
+Сертификатная подпись и срок действия проверяются, но revocation service пока отсутствует. Поэтому результат APPROVE записывается как `APPROVED_REVOCATION_UNCHECKED`; он не становится полноценным execution permit. Аналогично проверка срока использует системные часы deployment, которые AL-257 не аутентифицирует. В record явно сохраняются `certificate_revocation_checked=false`, `trusted_time_source_authenticated=false` и `admission_report_provenance_authenticated=false`.
 
 ## 10. Запреты
 
@@ -346,9 +352,9 @@ REJECT и REQUEST_MORE_EVIDENCE также сохраняются как под�
 67. Событие содержит подписи и certificate.
 68. Событие содержит digest approval record.
 69. Событие содержит все привязанные digests.
-70. APPROVE даёт только human_approval_status=APPROVED.
-71. REJECT даёт только human_approval_status=REJECTED.
-72. REQUEST_MORE_EVIDENCE даёт только MORE_EVIDENCE_REQUIRED.
+70. APPROVE даёт только human_approval_status=APPROVED_REVOCATION_UNCHECKED.
+71. REJECT даёт только human_approval_status=REJECTED_REVOCATION_UNCHECKED.
+72. REQUEST_MORE_EVIDENCE даёт только MORE_EVIDENCE_REQUIRED_REVOCATION_UNCHECKED.
 73. Любое решение потребляет nonce после успешной записи.
 74. execution_authorized всегда false.
 75. execution_performed всегда false.
