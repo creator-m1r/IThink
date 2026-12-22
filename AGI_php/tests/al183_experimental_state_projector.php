@@ -218,6 +218,30 @@ $unresolvedReport = $projector->project($unresolvedDeviation);
 al183Check($unresolvedReport['violations'][0]['code'] === 'RUN_COMPLETION_BLOCKED_BY_UNASSESSED_DEVIATION', 'run completion is blocked while a deviation remains unassessed');
 al183Check($unresolvedReport['run_states']['RUN-V'] === 'RUNNING', 'blocked completion leaves the run projection active');
 
+$invalidatingDeviation = [
+    al183Event(1, 'I-001', 'EXPERIMENT_REGISTERED', ['hypothesis_ref' => $hypothesis, 'protocol_ref' => $protocol], [], '2026-12-22T10:00:00Z', 'EXP-183-10'),
+    al183Event(2, 'I-002', 'PROTOCOL_FROZEN', ['protocol_ref' => $protocol, 'protocol_digest' => hash('sha256', 'protocol-v4')], [], '2026-12-22T10:01:00Z', 'EXP-183-10'),
+    al183Event(3, 'I-003', 'AUTHORIZATION_RECORDED', [
+        'authorization_id' => 'AUTH-I', 'decision' => 'APPROVED', 'run_id' => 'RUN-I',
+        'protocol_ref' => $protocol, 'scope' => 'Invalidating deviation test',
+        'valid_from' => '2026-12-22T09:00:00Z', 'valid_until' => null,
+    ], [], '2026-12-22T10:02:00Z', 'EXP-183-10'),
+    al183Event(4, 'I-004', 'RUN_STARTED', ['run_id' => 'RUN-I', 'authorization_id' => 'AUTH-I'], [], '2026-12-22T10:03:00Z', 'EXP-183-10'),
+    al183Event(5, 'I-005', 'DEVIATION_RECORDED', ['run_id' => 'RUN-I'], [], '2026-12-22T10:04:00Z', 'EXP-183-10'),
+    al183Event(6, 'I-006', 'DEVIATION_ASSESSMENT_RECORDED', [
+        'run_id' => 'RUN-I', 'deviation_event_id' => 'I-005',
+        'assessment_status' => 'INVALIDATES_RUN',
+        'rationale' => 'Deviation invalidates the run conditions',
+        'reviewer_id' => 'reviewer:invalidating',
+    ], [], '2026-12-22T10:05:00Z', 'EXP-183-10'),
+    al183Event(7, 'I-007', 'RUN_COMPLETED', ['run_id' => 'RUN-I'], [], '2026-12-22T10:06:00Z', 'EXP-183-10'),
+    al183Event(8, 'I-008', 'RUN_ABORTED', ['run_id' => 'RUN-I', 'abort_reason' => 'Run invalidated by assessed deviation'], [], '2026-12-22T10:07:00Z', 'EXP-183-10'),
+];
+$invalidatingReport = $projector->project($invalidatingDeviation);
+al183Check($invalidatingReport['violations'][0]['code'] === 'RUN_COMPLETION_BLOCKED_BY_INVALIDATING_DEVIATION', 'an invalidated run cannot be marked completed');
+al183Check($invalidatingReport['run_states']['RUN-I'] === 'ABORTED', 'an invalidated run can be explicitly aborted');
+al183Check($invalidatingReport['invalidated_run_ids'] === ['RUN-I'], 'invalidating deviation remains visible after abort');
+
 $empty = $projector->project([]);
 al183Check($empty['state'] === 'INVALID_SEQUENCE' && $empty['violations'][0]['code'] === 'EMPTY_EVENT_HISTORY', 'empty history is rejected');
 
