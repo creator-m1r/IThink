@@ -239,7 +239,7 @@ final class ReproducibilityEvidenceVerifier
                 'AL-182 verification proves consistency of the supplied exported chain against its supplied head hash, not authenticity or completeness of the export.',
                 'The verifier does not authenticate physical machines, operators, capture tools, clocks, or the fact that a process actually ran.',
                 'Artifact byte verification covers only bytes explicitly supplied in artifact_bytes; absent artifacts remain unverifiable.',
-                'Acceptance criteria are not evaluated in this version; therefore a plan containing acceptance criteria cannot receive a reproduced verdict.',
+                'Acceptance criteria are evaluated against supplied artifact bytes using the sealed plan and digest-pinned comparator profiles; this does not establish that the criteria, measurements or uncertainty model are scientifically justified.',
                 'Environment independence is reported separately and is not inferred from different environment IDs.',
                 'A reproduced verdict is limited to the exact run pair, declared inputs, workflow revision and required-match set.',
             ],
