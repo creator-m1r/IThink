@@ -136,7 +136,7 @@ $badHead = $ledgerIntegrity;
 $badHead['head_hash'] = str_repeat('f', 64);
 $headMismatch = $packager->build($events, $badHead, $lifecycle, $artifactEvidence, $packages, 'EXP-185-03');
 al185Check($headMismatch['status'] === 'AL185_FAILED', 'different source heads cannot be combined');
-al185Check($headMismatch['error'] === 'AL183_PROJECTION_NOT_VALID_OR_NOT_PINNED_TO_HEAD', 'head mismatch is diagnosed at the lifecycle boundary');
+al185Check($headMismatch['error'] === 'AL182_EXPORTED_HISTORY_INVALID', 'a detached event chain cannot be rebound to a different head hash');
 
 $wrongExperiment = $lifecycle;
 $wrongExperiment['experiment_id'] = 'EXP-OTHER';
