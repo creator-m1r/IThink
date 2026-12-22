@@ -22,7 +22,11 @@ final class ExperimentalDesignActiveInvestigationPlanner
         $issues = [];
         if (!is_string($researchQuestion['question_id'] ?? null) || trim($researchQuestion['question_id']) === '') $issues[] = $this->issue('QUESTION_ID_REQUIRED', 'research_question.question_id');
         if (!is_string($researchQuestion['description'] ?? null) || trim($researchQuestion['description']) === '') $issues[] = $this->issue('QUESTION_DESCRIPTION_REQUIRED', 'research_question.description');
-        if (!is_array($researchQuestion['target_observables'] ?? null) || !array_is_list($researchQuestion['target_observables']) || ($researchQuestion['target_observables'] ?? []) === []) $issues[] = $this->issue('TARGET_OBSERVABLES_REQUIRED', 'research_question.target_observables');
+        if (!is_array($researchQuestion['target_observables'] ?? null) || !array_is_list($researchQuestion['target_observables']) || ($researchQuestion['target_observables'] ?? []) === []) {
+            $issues[] = $this->issue('TARGET_OBSERVABLES_REQUIRED', 'research_question.target_observables');
+        } else foreach ($researchQuestion['target_observables'] as $observable) {
+            if (!is_string($observable) || trim($observable) === '') $issues[] = $this->issue('TARGET_OBSERVABLE_INVALID', 'research_question.target_observables');
+        }
         if (!array_is_list($hypotheses) || $hypotheses === []) $issues[] = $this->issue('HYPOTHESES_REQUIRED', 'hypotheses');
         if (!array_is_list($candidateDesigns) || $candidateDesigns === []) $issues[] = $this->issue('CANDIDATE_DESIGNS_REQUIRED', 'candidate_designs');
         if (!is_array($constraints) || ($constraints !== [] && array_is_list($constraints))) $issues[] = $this->issue('CONSTRAINTS_INVALID', 'constraints');
@@ -50,7 +54,11 @@ final class ExperimentalDesignActiveInvestigationPlanner
             }
         }
         foreach (['available_resources', 'required_controls', 'prohibited_conditions'] as $key) {
-            if (isset($constraints[$key]) && (!is_array($constraints[$key]) || !array_is_list($constraints[$key]))) $issues[] = $this->issue('CONSTRAINT_LIST_INVALID', 'constraints.' . $key);
+            if (isset($constraints[$key]) && (!is_array($constraints[$key]) || !array_is_list($constraints[$key]))) {
+                $issues[] = $this->issue('CONSTRAINT_LIST_INVALID', 'constraints.' . $key);
+            } elseif (isset($constraints[$key])) foreach ($constraints[$key] as $entry) {
+                if (!is_string($entry) || trim($entry) === '') $issues[] = $this->issue('CONSTRAINT_VALUE_INVALID', 'constraints.' . $key);
+            }
         }
 
         $designIds = [];
@@ -70,7 +78,11 @@ final class ExperimentalDesignActiveInvestigationPlanner
                 if ((!is_int($value) && !is_float($value)) || !is_finite((float)$value) || $value < 0) $issues[] = $this->issue('DESIGN_ESTIMATE_INVALID', $path . '.' . $field);
             }
             foreach (['factors', 'resources', 'controls', 'prohibited_condition_exposure'] as $field) {
-                if (!is_array($design[$field] ?? null) || !array_is_list($design[$field])) $issues[] = $this->issue('DESIGN_LIST_INVALID', $path . '.' . $field);
+                if (!is_array($design[$field] ?? null) || !array_is_list($design[$field])) {
+                    $issues[] = $this->issue('DESIGN_LIST_INVALID', $path . '.' . $field);
+                } else foreach ($design[$field] as $entry) {
+                    if (!is_string($entry) || trim($entry) === '') $issues[] = $this->issue('DESIGN_LIST_VALUE_INVALID', $path . '.' . $field);
+                }
             }
             if (!is_array($design['predicted_outcomes'] ?? null) || (($design['predicted_outcomes'] ?? []) !== [] && array_is_list($design['predicted_outcomes']))) $issues[] = $this->issue('DESIGN_PREDICTIONS_INVALID', $path . '.predicted_outcomes');
             if (!is_string($design['safety_review_status'] ?? null) || !in_array($design['safety_review_status'], ['NOT_REVIEWED', 'REQUIRES_REVIEW', 'REVIEWED_WITH_RESTRICTIONS', 'REVIEWED'], true)) $issues[] = $this->issue('SAFETY_REVIEW_STATUS_INVALID', $path . '.safety_review_status');
