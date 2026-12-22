@@ -113,7 +113,7 @@ Canonical routing constraints:
 
 Other inference kinds still require an explicit validation owner, but AL-272-69 does not invent an owner where the architecture has not assigned one.
 
-The derivation dependency graph is constructed by connecting a step to the step that produces each of its premise nodes. A cycle is rejected because a derivation cannot depend on its own downstream output. This rule does not apply to the wider explanatory graph.
+The derivation dependency graph is constructed by connecting a step to the step that produces each of its premise nodes. A cycle is rejected because a derivation cannot depend on its own downstream output. Cycle detection uses iterative Kahn topological elimination, not recursive traversal, so the graph budget does not become PHP call-stack depth. This rule does not apply to the wider explanatory graph.
 
 ### 5.4 Epistemic status preservation
 
@@ -168,7 +168,7 @@ Report fields:
 - `canonical_sha256` only when there are no hard violations and canonical serialization succeeds;
 - metrics, effective limits, sorted `violations`, `unknown_fields`, and `incomplete_obligations`.
 
-Every issue has a stable code, path and human-readable explanation. Lists are sorted by path, code and message. The validator must never report success merely because it did not understand a field.
+ObjectRef fields are checked for valid UTF-8. Procedure and owner-validation references represented as objects must themselves be exact ObjectRefs. Edge context/scope must be non-empty, and each supporting reference must be non-empty text or an exact ObjectRef.\n\nEvery issue has a stable code, path and human-readable explanation. Lists are sorted by path, code and message. The validator must never report success merely because it did not understand a field.
 
 `valid` means the structural contract passed. `persistable` means the structure passed and lifecycle is not rejected or superseded. It does not bypass the AL-272-68 transaction gate, namespace provisioning, exact external ObjectRef resolution or human approval.
 
@@ -336,7 +336,7 @@ The current implementation is a pure first validator. It does not yet resolve ex
 113. No migration is introduced.
 114. No duplicate repository is introduced.
 115. No parallel canonical knowledge store is introduced.
-116. Test and runtime status are reported honestly.
+116. Test and runtime status are reported honestly.\n117. ObjectRef text fields must be valid UTF-8.\n118. Procedure ObjectRef values must pin an exact revision.\n119. Owner-validation references must pin an exact revision.\n120. Edge context or scope cannot be an empty placeholder.\n121. Derivation-cycle detection is iterative and does not recurse over graph depth.
 
 ## 13. Next steps
 
