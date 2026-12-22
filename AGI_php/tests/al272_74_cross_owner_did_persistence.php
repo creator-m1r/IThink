@@ -254,6 +254,8 @@ $result = $service->persist($request);
 
 al27274Check($result['status'] === 'DID_PROVENANCE_PERSISTED', 'first cross-owner DID and manifest persist');
 al27274Check($result['verified'] === true, 'both records and relation are read-back verified');
+al27274Check($result['repository_status'] === 'CREATED', 'repository creation outcome is retained');
+al27274Check($result['persistence'] === 'COMMITTED_AND_READBACK_VERIFIED', 'commit and read-back state are explicit');
 al27274Check($result['dossier_ref']['revision_id'] === 1, 'first DID revision is exact');
 al27274Check($result['manifest_ref']['revision_id'] === 1, 'first manifest revision is exact');
 al27274Check($result['manifest_ref']['object_type'] === 'derived_insight_provenance_manifest', 'manifest has dedicated Memory Core type');
@@ -298,6 +300,7 @@ $countsBeforeRetry = [
 $retry = $service->persist($request);
 al27274Check($retry['status'] === 'DID_PROVENANCE_PERSISTED', 'identical retry remains accepted');
 al27274Check($retry['verified'] === true, 'identical retry verifies exact prior records');
+al27274Check($retry['repository_status'] === 'UNCHANGED', 'idempotent repository outcome is explicit');
 $countsAfterRetry = [
     (int) $pdo->query("SELECT COUNT(*) FROM memory_records")->fetchColumn(),
     (int) $pdo->query("SELECT COUNT(*) FROM memory_record_versions")->fetchColumn(),
@@ -305,6 +308,32 @@ $countsAfterRetry = [
     (int) $pdo->query("SELECT COUNT(*) FROM memory_events")->fetchColumn(),
 ];
 al27274Check($countsAfterRetry === $countsBeforeRetry, 'identical retry creates no records, versions, relations or events');
+
+$invalidStructure = $request;
+$invalidStructure['dossier']['unregistered_extension'] = ['must' => 'be rejected'];
+$invalidStructure['dossier_record']['content'] = $invalidStructure['dossier'];
+$invalidStructureResult = $service->persist($invalidStructure);
+al27274Check($invalidStructureResult['status'] === 'DID_PROVENANCE_PERSISTENCE_REJECTED', 'AL-272-69 structural violations block persistence');
+al27274Check($invalidStructureResult['diagnostics']['code'] === 'DID_PROVENANCE_DOSSIER_NOT_PERSISTABLE', 'structural rejection has stable diagnostic');
+
+$changedReceiptBody = $receipt;
+foreach (['status','service_id','receipt_sha256','scientific_validation','canonical_promotion','persistence','execution_authorization'] as $field) unset($changedReceiptBody[$field]);
+$changedReceiptBody['optional_unresolved_request_ids'] = ['OPTIONAL-74'];
+$changedReceiptBody['optional_unused_request_ids'] = ['OPTIONAL-74'];
+$changedReceipt = $changedReceiptBody + [
+    'status' => 'EVIDENCE_SNAPSHOT_ACCEPTED',
+    'service_id' => 'AL-AR04-272-73',
+    'receipt_sha256' => hash('sha256', MemoryRepository::encodeCanonical($changedReceiptBody)),
+    'scientific_validation' => 'NOT_PERFORMED',
+    'canonical_promotion' => 'NOT_PROMOTED',
+    'persistence' => 'NOT_ATTEMPTED',
+    'execution_authorization' => 'NOT_AUTHORIZED',
+];
+$changedManifestOnly = $request;
+$changedManifestOnly['binding_receipt'] = $changedReceipt;
+$changedManifestOnlyResult = $service->persist($changedManifestOnly);
+al27274Check($changedManifestOnlyResult['status'] === 'DID_PROVENANCE_PERSISTENCE_REJECTED', 'manifest cannot change independently of an unchanged DID');
+al27274Check($changedManifestOnlyResult['diagnostics']['code'] === 'DID_PROVENANCE_CONTENT_CONFLICT', 'manifest-only change has stable provenance conflict');
 
 $badReceiptRequest = $request;
 $badReceiptRequest['binding_receipt']['receipt_sha256'] = str_repeat('0', 64);
@@ -344,12 +373,6 @@ $externalAsLocalResult = $service->persist($externalAsLocal);
 al27274Check($externalAsLocalResult['status'] === 'DID_PROVENANCE_PERSISTENCE_REJECTED', 'external ObjectRef cannot enter SQL input relation list');
 al27274Check($externalAsLocalResult['diagnostics']['code'] === 'DID_PROVENANCE_EXTERNAL_RELATION_FORBIDDEN', 'external relation boundary has stable diagnostic');
 
-$changedManifestOnly = $request;
-$changedManifestOnly['binding_receipt']['optional_unused_request_ids'] = ['OPTIONAL-CHANGED'];
-$changedManifestOnly['binding_receipt']['receipt_sha256'] = str_repeat('f', 64);
-$changedManifestOnlyResult = $service->persist($changedManifestOnly);
-al27274Check($changedManifestOnlyResult['status'] === 'DID_PROVENANCE_PERSISTENCE_REJECTED', 'modified receipt without matching digest is rejected');
-
 $dossier2 = al27274Dossier($localRef, $localHash, $externalRef, $externalHash, 2);
 $dossier2['question'] = 'Revised candidate question with same exact source revisions';
 $receipt2 = al27274Receipt($dossier2, $bindings);
@@ -360,6 +383,7 @@ $revised = $service->persist($request2);
 al27274Check($revised['status'] === 'DID_PROVENANCE_PERSISTED', 'DID and manifest advance together');
 al27274Check($revised['dossier_ref']['revision_id'] === 2, 'DID second revision is exact');
 al27274Check($revised['manifest_ref']['revision_id'] === 2, 'manifest second revision is exact');
+al27274Check($revised['repository_status'] === 'REVISED', 'dual-record revision outcome is explicit');
 al27274Check($memory->getRecord('AL27274-DID-1', 1)['content_hash'] === $did['content_hash'], 'historical DID revision remains immutable');
 al27274Check($memory->getRecord('AL27274-MANIFEST-1', 1)['content_hash'] === $manifest['content_hash'], 'historical manifest revision remains immutable');
 al27274Check((int) $pdo->query("SELECT COUNT(*) FROM memory_relations WHERE relation_type='derived_insight_has_provenance_manifest'")->fetchColumn() === 2, 'one historical provenance relation is retained per DID revision');
@@ -369,6 +393,12 @@ $dossier3['question'] = 'Third revision must reject stale manifest concurrency t
 $receipt3 = al27274Receipt($dossier3, $bindings);
 $localRelation3 = $localRelation;
 $localRelation3['relation_id'] = 'AL27274-LOCAL-REL-R3';
+$newManifestIdRequest = al27274Request($dossier3, $receipt3, 'AL27274-LOCAL-INPUT', 'AL27274-MANIFEST-OTHER', 2, 1, 'AL27274-MANIFEST-LINK-OTHER', $localRelation3);
+$newManifestIdResult = $service->persist($newManifestIdRequest);
+al27274Check($newManifestIdResult['status'] === 'DID_PROVENANCE_PERSISTENCE_REJECTED', 'manifest stable identity cannot change across DID revisions');
+al27274Check($newManifestIdResult['diagnostics']['code'] === 'DID_PROVENANCE_MANIFEST_IDENTITY_CONFLICT', 'manifest identity substitution has stable diagnostic');
+al27274Check($memory->getRecord('AL27274-MANIFEST-OTHER', 1) === null, 'alternate manifest identity leaves no shadow manifest');
+
 $stale = al27274Request($dossier3, $receipt3, 'AL27274-LOCAL-INPUT', 'AL27274-MANIFEST-1', 2, 0, 'AL27274-MANIFEST-LINK-STALE', $localRelation3);
 $staleResult = $service->persist($stale);
 al27274Check($staleResult['status'] === 'DID_PROVENANCE_PERSISTENCE_REJECTED', 'stale manifest expected version rejects the complete operation');
@@ -407,4 +437,4 @@ al27274Check($memory->getRecord('AL27274-DID-ROLLBACK', 1) === null, 'rolled-bac
 al27274Check($memory->getRecord('AL27274-MANIFEST-ROLLBACK', 1) === null, 'rolled-back manifest is absent');
 $pdo->exec("DROP TRIGGER al27274_fail_manifest_link");
 
-echo "AL-272-74: 57 assertions authored; execution status NOT_RUN.\n";
+echo "AL-272-74: 65 assertions authored; execution status NOT_RUN.\n";
