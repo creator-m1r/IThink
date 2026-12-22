@@ -336,8 +336,8 @@ final class IndependentScientificClaimAssessment
                 }
             }
             try {
-                $registered = new \\DateTimeImmutable($plan['preregistered_at']);
-                $reviewStarted = new \\DateTimeImmutable($plan['result_review_started_at']);
+                $registered = new \DateTimeImmutable($plan['preregistered_at']);
+                $reviewStarted = new \DateTimeImmutable($plan['result_review_started_at']);
                 if ($registered >= $reviewStarted) {
                     return 'AL261_CONFIRMATORY_PLAN_NOT_PREREGISTERED';
                 }
