@@ -222,7 +222,20 @@ final class GuardedDagRecoveryExecutor
             $update->execute(['target'=>$targetStatus,'failure'=>$failureCode,
                 'operation'=>$operation['operation_id'],'model'=>$operation['model_id'],
                 'started'=>'STARTED','operation_fingerprint'=>$operation['operation_fingerprint']]);
-            if($update->rowCount()!==1)throw new \RuntimeException('OPERATION_COMPARE_AND_SWAP_FAILED');
+            if($update->rowCount()!==1)throw new \\RuntimeException('OPERATION_COMPARE_AND_SWAP_FAILED');
+
+            // Freeze the decision's attestation set after successful application.
+            // AL-186.65 attest() checks this APPLIED event while holding the same
+            // decision-row lock, so no later SUPPORT/REJECT can be appended.
+            $appliedEvent=$this->pdo->prepare('INSERT INTO '.self::DECISION_EVENTS
+                .' (decision_id,event_type,evidence_fingerprint,event_payload_json)'
+                .' VALUES (:decision,:event,:fingerprint,:payload)');
+            $appliedEvent->execute(['decision'=>$decisionId,'event'=>'APPLIED',
+                'fingerprint'=>$currentFingerprint,'payload'=>$this->encode([
+                    'application_id'=>$applicationId,'operation_id'=>$operation['operation_id'],
+                    'actor_id'=>$actorId,'resolution'=>$resolution,'from_status'=>'STARTED',
+                    'to_status'=>$targetStatus,'application_fingerprint'=>$applicationFingerprint
+                ])]);
 
             $this->pdo->commit();
             return ['status'=>'APPLIED','application_id'=>$applicationId,'decision_id'=>$decisionId,
