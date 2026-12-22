@@ -14,7 +14,8 @@ use Throwable;
  */
 final class ExperimentalStateProjector
 {
-    public const VERSION = 'AL-183-PHP-0.1.0';
+    public const VERSION = 'AL-183-PHP-0.1.1';
+    public const EVENT_FORMAT_VERSION = 1;
 
     private const EVENT_TYPES = [
         'EXPERIMENT_REGISTERED', 'PROTOCOL_FROZEN', 'AUTHORIZATION_RECORDED',
@@ -75,13 +76,21 @@ final class ExperimentalStateProjector
             $eventType = is_string($event->event_type ?? null) ? $event->event_type : null;
             $eventSequence = $event->sequence ?? null;
             $currentExperimentId = is_string($event->experiment_id ?? null) ? $event->experiment_id : null;
-            $payload = $this->objectToArray($event->payload ?? null);
+            $payload = is_object($event->payload ?? null) ? $this->objectToArray($event->payload) : null;
 
             if (!is_int($eventSequence) || $eventSequence !== $sequence) {
                 $violations[] = $this->violation('NON_CONTIGUOUS_SEQUENCE', $sequence, $eventId, $eventType, 'Event sequence must equal its one-based position in the supplied history.');
                 continue;
             }
             $lastSequence = $eventSequence;
+
+            if (($event->format_version ?? null) !== self::EVENT_FORMAT_VERSION) {
+                $violations[] = $this->violation('EVENT_FORMAT_VERSION_UNSUPPORTED', $sequence, $eventId, $eventType, 'Event format_version is not supported by this projector.');
+                if ($eventId !== null) {
+                    $seenEvents[$eventId] = $sequence;
+                }
+                continue;
+            }
 
             if ($eventId === null || trim($eventId) === '') {
                 $violations[] = $this->violation('EVENT_ID_INVALID', $sequence, null, $eventType, 'event_id must be a non-empty string.');
@@ -329,7 +338,7 @@ final class ExperimentalStateProjector
                             || !isset($analyses[$analysisEventId]) || $analyses[$analysisEventId]['run_id'] !== $runId
                             || !in_array($classification, self::CLASSIFICATIONS, true)
                             || !$this->nonEmptyString($payload['uncertainty'] ?? null)
-                            || !is_array($payload['limitations'] ?? null)
+                            || !$this->validStringList($payload['limitations'] ?? null, true)
                             || $runs[$runId]['result_event_id'] !== null) {
                             $valid = false;
                             $code = 'RESULT_CLASSIFICATION_INVALID';
@@ -345,7 +354,7 @@ final class ExperimentalStateProjector
                         $resultIds = $payload['result_event_ids'] ?? null;
                         if (!$this->nonEmptyString($requestId) || isset($reviewRequests[$requestId])
                             || !$this->sameVersionedRef($payload['hypothesis_ref'] ?? null, $hypothesisRef)
-                            || !is_array($resultIds) || $resultIds === []) {
+                            || !$this->validUniqueStringList($resultIds, true)) {
                             $valid = false;
                             $code = 'REVIEW_REQUEST_INVALID';
                             $message = 'Review request requires a unique ID, matching hypothesis version and non-empty result references.';
@@ -394,7 +403,7 @@ final class ExperimentalStateProjector
                         $targetId = $payload['corrects_event_id'] ?? null;
                         $fields = $payload['corrected_fields'] ?? null;
                         if (!$this->nonEmptyString($targetId) || !isset($seenEvents[$targetId])
-                            || !is_array($fields) || $fields === []
+                            || !$this->validUniqueStringList($fields, true)
                             || !$this->nonEmptyString($payload['correction_reason'] ?? null)) {
                             $valid = false;
                             $code = 'CORRECTION_REFERENCE_INVALID';
@@ -447,7 +456,7 @@ final class ExperimentalStateProjector
         $approvedCount = count(array_filter($authorizations, static fn(array $a): bool => $a['decision'] === 'APPROVED'));
         $state = $this->deriveState(
             $violations, $frozenProtocol !== null, $runs, $openReviewIds,
-            $approvedCount, count($completedRunIds), count($abortedRunIds)
+            $approvedCount, count($completedRunIds), count($abortedRunIds), count($closedReviews)
         );
 
         return [
@@ -477,7 +486,7 @@ final class ExperimentalStateProjector
         ];
     }
 
-    private function deriveState(array $violations, bool $protocolFrozen, array $runs, array $openReviews, int $approved, int $completed, int $aborted): string
+    private function deriveState(array $violations, bool $protocolFrozen, array $runs, array $openReviews, int $approved, int $completed, int $aborted, int $closedReviewCount): string
     {
         if ($violations !== []) {
             return 'INVALID_SEQUENCE';
@@ -491,7 +500,7 @@ final class ExperimentalStateProjector
             }
         }
         if ($completed > 0) {
-            return 'COMPLETED';
+            return $closedReviewCount > 0 ? 'REVIEWED' : 'COMPLETED';
         }
         if ($aborted > 0) {
             return 'ABORTED_ONLY';
@@ -593,7 +602,7 @@ final class ExperimentalStateProjector
 
     private function validUniqueStringList(mixed $value, bool $mustBeNonEmpty): bool
     {
-        if (!is_array($value) || ($mustBeNonEmpty && $value === [])) {
+        if (!is_array($value) || !array_is_list($value) || ($mustBeNonEmpty && $value === [])) {
             return false;
         }
         $seen = [];
@@ -602,6 +611,19 @@ final class ExperimentalStateProjector
                 return false;
             }
             $seen[$item] = true;
+        }
+        return true;
+    }
+
+    private function validStringList(mixed $value, bool $allowEmpty): bool
+    {
+        if (!is_array($value) || !array_is_list($value) || (!$allowEmpty && $value === [])) {
+            return false;
+        }
+        foreach ($value as $item) {
+            if (!$this->nonEmptyString($item)) {
+                return false;
+            }
         }
         return true;
     }
