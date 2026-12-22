@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace IThink\\AgiPhp;
+namespace IThink\AgiPhp;
 
 /**
  * AL-186.12 — validates a declared calibration traceability graph.
@@ -249,20 +249,24 @@ final class CalibrationTraceabilityVerifier
             $issues[] = $this->issue('EDGE_CALIBRATION_RECORD_MISSING', $path . '.calibration_record');
             return;
         }
-        foreach (['calibration_id', 'certificate_artifact', 'valid_from', 'valid_until', 'status', 'measurand', 'range', 'unit', 'standard_uncertainty'] as $field) {
+        foreach (['calibration_id', 'certificate_artifact', 'calibrated_at', 'valid_from', 'valid_until', 'status', 'measurand', 'range', 'unit', 'standard_uncertainty'] as $field) {
             if (!array_key_exists($field, $cal)) {
                 $issues[] = $this->issue('EDGE_CALIBRATION_FIELD_MISSING', $path . '.calibration_record.' . $field);
             }
         }
+        $calibratedAt = $this->timestamp($cal['calibrated_at'] ?? null);
+        if ($calibratedAt === null) {
+            $issues[] = $this->issue('EDGE_CALIBRATION_TIMESTAMP_INVALID', $path . '.calibration_record.calibrated_at');
+        }
         if (!$this->validInterval($cal['valid_from'] ?? null, $cal['valid_until'] ?? null)) {
             $issues[] = $this->issue('EDGE_CALIBRATION_INTERVAL_INVALID', $path . '.calibration_record');
-        } elseif ($measuredAt !== null) {
+        } elseif ($calibratedAt !== null) {
             $from = $this->timestamp($cal['valid_from']);
             $until = $this->timestamp($cal['valid_until']);
-            if ($from !== null && $measuredAt < $from) {
+            if ($from !== null && $calibratedAt < $from) {
                 $issues[] = $this->issue('EDGE_CALIBRATION_NOT_YET_VALID', $path . '.calibration_record.valid_from');
             }
-            if ($until !== null && $measuredAt > $until) {
+            if ($until !== null && $calibratedAt > $until) {
                 $issues[] = $this->issue('EDGE_CALIBRATION_EXPIRED', $path . '.calibration_record.valid_until');
             }
         }
@@ -274,6 +278,16 @@ final class CalibrationTraceabilityVerifier
         }
         if (($cal['reference_entity_id'] ?? null) !== ($toNode['entity_id'] ?? null)) {
             $issues[] = $this->issue('EDGE_REFERENCE_ENTITY_MISMATCH', $path . '.calibration_record.reference_entity_id');
+        }
+        foreach ([$fromNode, $toNode] as $nodeIndex => $linkedNode) {
+            $nodeFrom = $this->timestamp($linkedNode['valid_from'] ?? null);
+            $nodeUntil = $this->timestamp($linkedNode['valid_until'] ?? null);
+            if ($calibratedAt !== null && $nodeFrom !== null && $calibratedAt < $nodeFrom) {
+                $issues[] = $this->issue('EDGE_NODE_NOT_VALID_AT_CALIBRATION', $path . '.linked_nodes.' . $nodeIndex . '.valid_from');
+            }
+            if ($calibratedAt !== null && $nodeUntil !== null && $calibratedAt > $nodeUntil) {
+                $issues[] = $this->issue('EDGE_NODE_EXPIRED_AT_CALIBRATION', $path . '.linked_nodes.' . $nodeIndex . '.valid_until');
+            }
         }
         if (($cal['measurand'] ?? null) !== ($traceability['measurand'] ?? null)) {
             $issues[] = $this->issue('EDGE_MEASURAND_SCOPE_MISMATCH', $path . '.calibration_record.measurand');
@@ -430,8 +444,8 @@ final class CalibrationTraceabilityVerifier
             return null;
         }
         try {
-            return (new \\DateTimeImmutable($value))->getTimestamp();
-        } catch (\\Throwable) {
+            return (new \DateTimeImmutable($value))->getTimestamp();
+        } catch (\Throwable) {
             return null;
         }
     }
