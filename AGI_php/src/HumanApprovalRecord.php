@@ -269,11 +269,14 @@ final class HumanApprovalRecord
     {
         if (($report['schema_id'] ?? null) !== ReplayNodeAdmissionGate::SCHEMA_ID
             || ($report['schema_version'] ?? null) !== ReplayNodeAdmissionGate::SCHEMA_VERSION
+            || ($report['status'] ?? null) !== 'AL256_ADMISSION_ASSESSED'
             || !is_array($report['approval_request']['allowed_decisions'] ?? null)
             || !array_is_list($report['approval_request']['allowed_decisions'])
             || ($report['admission_status'] ?? null) !== 'HUMAN_REVIEW_REQUIRED'
             || ($report['human_approval']['required'] ?? null) !== true
             || ($report['human_approval']['authorization_granted'] ?? null) !== false
+            || ($report['human_approval']['signature_verified'] ?? null) !== false
+            || ($report['claims']['human_authorization_granted'] ?? null) !== false
             || ($report['claims']['workflow_executed'] ?? null) !== false
             || ($report['approval_request']['execution_authorized'] ?? null) !== false) {
             return ['status' => 'INVALID', 'reason' => 'AL256_REPORT_NOT_ELIGIBLE_FOR_HUMAN_APPROVAL'];
@@ -301,7 +304,8 @@ final class HumanApprovalRecord
             || ($report['target_environment_id'] ?? null) !== ($report['approval_request']['target_environment_id'] ?? null)) {
             return ['status' => 'INVALID', 'reason' => 'REPORT_OR_REQUEST_BINDING_MISMATCH'];
         }
-        if (($request['execution_authorized'] ?? null) !== false
+        if (($request['human_approval_required'] ?? null) !== true
+            || ($request['execution_authorized'] ?? null) !== false
             || ($request['workflow_executed'] ?? null) !== false
             || ($request['replay_attempted'] ?? null) !== false
             || ($report['claims']['source_request_reverified'] ?? null) !== true) {
@@ -426,7 +430,7 @@ final class HumanApprovalRecord
             || !is_string($decision['decision_id'] ?? null)
             || preg_match('/^[A-Za-z0-9][A-Za-z0-9._:-]{7,199}$/', $decision['decision_id']) !== 1
             || !is_string($decision['nonce'] ?? null)
-            || preg_match('/^[a-fA-F0-9]{32,128}$/', $decision['nonce']) !== 1
+            || preg_match('/^[a-fA-F0-9]{64,128}$/', $decision['nonce']) !== 1
             || !is_string($decision['reason'] ?? null) || trim($decision['reason']) === '' || strlen($decision['reason']) > 2000) {
             return ['status' => 'INVALID', 'reason' => 'DECISION_FIELDS_INVALID'];
         }
