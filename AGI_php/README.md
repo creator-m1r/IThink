@@ -761,13 +761,13 @@ Focused harnesses:
 - `tests/al186_replay_plan.php` — 46 assertions.
 - `tests/al186_environment_independence.php` — 33 assertions.
 - `tests/al186_reproduction_comparator.php` — 29 assertions.
-- `tests/al186_reproducibility_evidence.php` — 33 assertions.
-- `tests/al186_reproducibility_report.php` — 38 assertions.
+- `tests/al186_reproducibility_evidence.php` — 36 assertions.
+- `tests/al186_reproducibility_report.php` — 44 assertions.
 - `tests/al186_acceptance_criteria.php` — 37 assertions.
-- All nine are registered in `tests/run.php`; 288 assertions are authored but have not been executed.
+- All nine are registered in `tests/run.php`; 297 assertions are authored but have not been executed.
 
 ReplayPlanValidator verifies plan structure and its self-digest, but a self-digest does not prove that the plan existed before execution or authenticate its author. Temporal preregistration must be verified against trusted AL-182 event history and later execution records.
-ReplayPlan schema 1.1.0 requires each acceptance criterion to pin original/replay output artifact IDs and JSON Pointers. AcceptanceCriteriaEvaluator extracts measurements from the supplied bytes, rechecks artifact digest/length, enforces literal unit equality and a digest-pinned numeric comparator/uncertainty model. It supports LTE, GTE, ABS_DIFF_LTE, REL_DIFF_LTE, EQ, NEQ and IN_SET with explicit uncertainty decision states. Any unresolved criterion prevents ALL_PASSED; a complete set containing failures is reported as ACCEPTANCE_CRITERIA_FAILED. No automatic unit conversion or scientific-validity claim is made. AL-182 hash-chain validity does not authenticate the exporter or trusted time source.
+ReplayPlan schema 1.1.0 requires each acceptance criterion to pin original/replay output artifact IDs and JSON Pointers. AcceptanceCriteriaEvaluator extracts measurements from the supplied bytes, rechecks artifact digest/length, enforces literal unit equality and a digest-pinned numeric comparator/uncertainty model. It supports LTE, GTE, ABS_DIFF_LTE, REL_DIFF_LTE, EQ, NEQ and IN_SET with explicit uncertainty decision states. Any unresolved criterion prevents ALL_PASSED; a complete set containing failures is reported as ACCEPTANCE_CRITERIA_FAILED. EnvironmentIndependenceAssessor also evaluates the ReplayPlan's declared environment requirements; an explicit UNKNOWN allowance is visible and never proves physical independence. No automatic unit conversion or scientific-validity claim is made. AL-182 hash-chain validity does not authenticate the exporter or trusted time source.
 ReproducibilityReportBuilder preserves the source verdict and digest-links its output. It does not re-run the verifier, authenticate the source report, or elevate missing/unknown checks.
 
 EnvironmentIndependenceAssessor compares observed dimensions but cannot authenticate host identity or prove physical independence. ReproductionComparator compares only supplied values and does not verify external artifact bytes or establish scientific validity. The implementation is an unvalidated initial slice, not a complete AL-186 runtime. No independent replay or scientific reproducibility claim is made. Manual validation only; GitHub Actions/CI must not be used without explicit owner approval.
