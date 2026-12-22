@@ -395,7 +395,7 @@ IThink — не утверждение, что мозг работает как 
 - **AL-AR04-266 — Pairwise Prediction Mapping:** [спецификация](docs/architecture/AL-AR04-266/00AR-04_AL-AR04-266_PAIRWISE_PREDICTION_MAPPING.md) — сопоставляет только явно типизированные прогнозы конкурирующих гипотез по переменной, исходу, условиям, единицам и временному окну; не извлекает численные прогнозы из текста и не выбирает эксперимент.
 - [EXP-142 — испытания AL-266](docs/experiments/142_AL266_PAIRWISE_PREDICTION_MAPPING_VALIDATION_PLAN.md) — 40 сценариев, NOT_STARTED; 31 assertions authored, NOT RUN.
 - **AL-AR04-267 — Experiment Candidate Space:** [спецификация](docs/architecture/AL-AR04-267/00AR-04_AL-AR04-267_EXPERIMENT_CANDIDATE_SPACE.md) — компилирует явно описанные варианты наблюдений, измерений, симуляций, репликаций и вмешательств; сохраняет недоступные и неизвестные варианты, не выбирая эксперимент.
-- [EXP-143 — испытания AL-267](docs/experiments/143_AL267_EXPERIMENT_CANDIDATE_SPACE_VALIDATION_PLAN.md) — 40 сценариев, NOT_STARTED; 27 assertions authored, NOT RUN.
+- [EXP-143 — испытания AL-267](docs/experiments/143_AL267_EXPERIMENT_CANDIDATE_SPACE_VALIDATION_PLAN.md) — 40 сценариев, NOT_STARTED; 28 assertions authored, NOT RUN.
 - **SQL Semantic Knowledge Learning:** [контракт](docs/architecture/08_SQL_SEMANTIC_KNOWLEDGE_LEARNING_AND_WORLD_MODEL.md) — проектируемые SQL-сущности для Learning Episodes, claims, entities, mentions, concepts, relations, evidence, hypotheses, algorithm candidates и world-model revisions; миграция 007 требует предварительной сверки с текущими migrations 001–006.
 - **EXP-98:** [план проверки автономного самообучения](docs/experiments/98_AUTONOMOUS_SELF_LEARNING_VALIDATION_PLAN.md) — 100 ручных сценариев; все NOT_STARTED; GitHub Actions не запускать.
 
