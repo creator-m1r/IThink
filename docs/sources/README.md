@@ -259,3 +259,5 @@ Research index registration
 | [152_CAUSAL_DISCOVERY_STRUCTURAL_MODELS_MECHANISMS.md](152_CAUSAL_DISCOVERY_STRUCTURAL_MODELS_MECHANISMS.md) | Причинное открытие, структурные причинные модели, графовые методы, интервенции, контрфактические запросы, идентифицируемость, инвариантное предсказание, механистические объяснения и научные принципы; AL-AR04-564 |
 
 | [153_SCIENTIFIC_EXPERIMENT_PLANNING_ACTIVE_INQUIRY.md](153_SCIENTIFIC_EXPERIMENT_PLANNING_ACTIVE_INQUIRY.md) | Bayesian и классическое планирование экспериментов, active learning, expected information gain, адаптивные исследования, preregistration, воспроизводимость и интерпретация отрицательных результатов; AL-AR04-565 |
+
+| [154_SCIENTIFIC_EVIDENCE_EVALUATION_REPRODUCIBILITY_CERTIFICATION.md](154_SCIENTIFIC_EVIDENCE_EVALUATION_REPRODUCIBILITY_CERTIFICATION.md) | Оценка достоверности и риска смещения, GRADE и инструменты appraisal, систематические обзоры, метаанализ, статистическая интерпретация, репликация и вычислительная воспроизводимость; AL-AR04-566 |
