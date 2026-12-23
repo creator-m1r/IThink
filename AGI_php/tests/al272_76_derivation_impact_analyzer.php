@@ -53,5 +53,7 @@ try {
     $invalidBudgetRejected = true;
 }
 al27276DerivationCheck($invalidBudgetRejected,'invalid resource budget is rejected');
+$collectionBounded = $analyzer->analyze($nodes,$steps,['A'],2,100);
+al27276DerivationCheck($collectionBounded['status']==='ANALYSIS_INCOMPLETE','oversized graph input collections are rejected before indexing');
 
-echo "AL-272-76 DerivationImpactAnalyzer: PASS (10 assertions)\\n";
+echo "AL-272-76 DerivationImpactAnalyzer: PASS (11 assertions)\\n";
