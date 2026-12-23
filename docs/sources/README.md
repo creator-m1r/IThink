@@ -265,3 +265,5 @@ Research index registration
 | [155_KNOWLEDGE_CONSOLIDATION_LONG_TERM_MEMORY_EVOLVING_GRAPHS.md](155_KNOWLEDGE_CONSOLIDATION_LONG_TERM_MEMORY_EVOLVING_GRAPHS.md) | Консолидация долговременной памяти, эпизодическое и семантическое знание, provenance, версии и временные графы знаний, FAIR, онтологии и управляемое забывание; AL-AR04-567 |
 
 | [156_CONTEXTUAL_RETRIEVAL_KGQA_EVIDENCE_GROUNDED_ANSWERS.md](156_CONTEXTUAL_RETRIEVAL_KGQA_EVIDENCE_GROUNDED_ANSWERS.md) | Контекстное извлечение, hybrid retrieval, knowledge graph QA, multi-hop reasoning, source restoration, evidence grounding, claim attribution and retrieval evaluation; AL-AR04-568 |
+
+| [157_COGNITIVE_REASONING_HYPOTHESIS_TESTING_FALSIFICATION.md](157_COGNITIVE_REASONING_HYPOTHESIS_TESTING_FALSIFICATION.md) | Когнитивное рассуждение, проверка гипотез, контрпримеры, фальсификация, причинные и вероятностные выводы; AL-AR04-569 |
