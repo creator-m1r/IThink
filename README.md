@@ -1131,3 +1131,12 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Граница ответственности: AL-149 владеет event identity/time/partial order; AL-207 — temporal ontology/interval reasoning; AL-238 — reconstruction; AL-031/100 и причинные владельцы — causal inference; AL-092 — state consistency; AL-130 — trace/replay; AL-050 — provenance/evidence lifecycle; AL-074 — canonical persistence; AL-028 — runtime execution. AL-333 не создаёт события, временной движок, causal graph, event ledger или новые канонические записи.
 - Research 32: `docs/sources/32_EVENT_SEMANTICS_PROVENANCE_ORDERING_AND_OBSERVABILITY_CONTRACTS.md`.
 - EXP-245: 72 сценария, NOT_STARTED. Owner review, API/schema inspection, implementation, fixtures, tests, benchmarks and independent validation не выполнены. GitHub Actions/CI не запускались.
+
+## AL-AR04-334 — аудит полноты контрактов переходов состояния и межсистемных зависимостей инвариантов
+
+- Спецификация: `docs/architecture/00AR-04_AL-AR04-334_CROSS_OWNER_STATE_TRANSITION_CONTRACT_COMPLETENESS_AND_INVARIANT_DEPENDENCY_AUDIT.md`.
+- 36 алгоритмов AL334.01–AL334.36; 44 инварианта INV334-01–INV334-44; 72 сценария T246-001–T246-072 в EXP-246; 10 read-only audit projections.
+- AL-334 проверяет полноту owner-authored transition declarations: source/target state semantics, trigger, guards, authority dependencies, affected state, invariant refs, cross-owner impact, safety/liveness, commit boundary, recovery/reversibility and provenance. Это аудит деклараций, а не исполнение переходов и не доказательство сохранения инвариантов.
+- Граница ответственности: AL-092 — общая согласованность когнитивного состояния; AL-029 — distributed synchronization/recovery; AL-066/067 — knowledge transactions/conflict arbitration; AL-129 — branch merge/invariant execution checks; AL-098/120 — discovery/parameterization/applicability of invariants; AL-074/Memory Core — canonical persistence; AL-147/097/131 — belief revision; AL-221/272-56 — self-model; AL-330 — governed change lifecycle. AL-334 не создаёт собственную state machine, invariant registry, transaction, snapshot, event ledger or rollback engine.
+- Research 33: `docs/sources/33_STATE_TRANSITION_FORMAL_SEMANTICS_INVARIANTS_AND_COMPOSITIONALITY.md`.
+- EXP-246: 72 сценария, NOT_STARTED. Owner review, API/schema inspection, implementation, fixtures, tests, benchmarks and independent validation не выполнены. GitHub Actions/CI не запускались.
