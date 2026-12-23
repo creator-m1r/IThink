@@ -32,7 +32,7 @@ UnifiedRecoveryEvidenceBinding::reconcile() performs:
 
 For COMMIT_NOT_OBSERVED, the result records that the registered intent was verified but no commit was observed in the consistent snapshot. It does not claim that a remote side effect never occurred.
 
-Partial/corrupt/unknown reconciliation statuses remain unchanged and do not receive a successful Receipt evidence binding.
+Partial/corrupt/unknown reconciliation statuses remain unchanged and do not receive a successful Receipt evidence binding. If snapshot acquisition itself throws, the orchestrator returns COMMIT_UNKNOWN with RECOVERY_SNAPSHOT_READ_FAILED; a failed read is never converted into COMMIT_NOT_OBSERVED.
 
 ## 3. Exact proof semantics
 
