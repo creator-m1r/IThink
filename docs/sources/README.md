@@ -137,3 +137,5 @@
 - [66_TRUTH_MAINTENANCE_BELIEF_REVISION_AND_HISTORICAL_EXPOSURE.md](66_TRUTH_MAINTENANCE_BELIEF_REVISION_AND_HISTORICAL_EXPOSURE.md) — truth maintenance, dependency-directed belief revision/reconsideration, historical context and downstream exposure; AL-AR04-367.
 
 - [67_PARACONSISTENT_REASONING_TRUTH_MAINTENANCE_AND_CONTEXT_BOUNDED_INFERENCE.md](67_PARACONSISTENT_REASONING_TRUTH_MAINTENANCE_AND_CONTEXT_BOUNDED_INFERENCE.md) — paraconsistent logic, non-explosive inference, truth maintenance, assumption-set contexts and downstream query isolation; AL-AR04-368.
+
+- [68_PROVENANCE_EXPLANATION_FAITHFULNESS_AND_HUMAN_VERIFIABILITY.md](68_PROVENANCE_EXPLANATION_FAITHFULNESS_AND_HUMAN_VERIFIABILITY.md) — PROV-DM provenance, path coverage, explanation faithfulness, transformation lineage and human verifiability; AL-AR04-369.
