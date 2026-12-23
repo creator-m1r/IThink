@@ -88,6 +88,7 @@ $planner=new ImpactReviewRoutePlanner(
 );
 $result=$planner->plan($assessment,$owners,$competencies);
 al27277Check($result['status']==='REVIEW_ROUTE_PLAN_COMPLETE','complete exact assessment and explicit registries produce complete route plan');
+al27277Check($result['routing_policy_snapshot']['owner_directory']===$owners && $result['routing_policy_snapshot']['competency_registry']===$competencies,'route plan retains exact owner and competency registry snapshots');
 al27277Check($result['counts']['obligations']===1 && $result['counts']['ready_proposals']===1,'one declared review requirement produces one ready proposal');
 al27277Check($result['obligations'][0]['canonical_owner']['owner_id']==='owner-causal-lab','canonical owner is resolved from explicit owner directory');
 al27277Check(count($result['obligations'][0]['competencies'])===2,'all declared active competencies are resolved');
@@ -161,4 +162,4 @@ try {
 }
 al27277Check($scientificStateRejected,'planner accepts only dependency assessment without scientific truth evaluation');
 
-echo "AL-272-77 ImpactReviewRoutePlanner: PASS (20 assertions)\n";
+echo "AL-272-77 ImpactReviewRoutePlanner: PASS (21 assertions)\n";
