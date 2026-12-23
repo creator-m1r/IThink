@@ -277,5 +277,3 @@
 - **INV-541-248** [Extended inquiry governance] Repeated surprising outcomes are checked for shared measurement/systematic error.
 - **INV-541-249** [Extended inquiry governance] Anomaly investigation preserves original raw data.
 - **INV-541-250** [Extended inquiry governance] Learning candidate includes evidence and counterevidence.
-- **INV-541-251** [Extended inquiry governance] Knowledge update requires authorized review and versioning.
-- **INV-541-252** [Extended inquiry governance] Inquiry closure preserves residual uncertainty and future questions.
