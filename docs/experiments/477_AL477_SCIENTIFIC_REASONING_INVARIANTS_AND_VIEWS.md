@@ -3,7 +3,7 @@
 **Связанный пакет:** [AL-AR04-477](../architecture/00AR-04_AL-AR04-477_NEUROBIOLOGY_SCIENTIFIC_REASONING_EXPLANATORY_MODELS_THEORY_CHANGE.md).  
 **Статус:** documentary L1; no new runtime owner.
 
-## 86 invariants
+## 88 invariants
 
 1. AL-477 является documentary evidence supplement; он не создаёт новый runtime owner.
 2. Единая Cognitive Identity и runtime остаются у AL-073.
