@@ -461,7 +461,7 @@ WorkloadVector {
 **Выход:** типизированная запись результата, provenance, версия входов, uncertainty/missingness и reason code.
 
 
-## 10. Инварианты INV342-01–INV342-41
+## 10. Инварианты INV342-01–INV342-44
 
 - **INV342-01:** Оценка всегда имеет явный workspace/thread/task scope и snapshot revision.
 - **INV342-02:** AL-342 работает read-only и не изменяет canonical task graph.
