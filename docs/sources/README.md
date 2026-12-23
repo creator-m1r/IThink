@@ -244,3 +244,6 @@
 
 
 - [116_PERCEPTION_ACTION_FEEDBACK_EXECUTION_SUPERVISION_AND_ADAPTIVE_REPLANNING.md](116_PERCEPTION_ACTION_FEEDBACK_EXECUTION_SUPERVISION_AND_ADAPTIVE_REPLANNING.md) — observation integrity, monitoring, verification/validation, incident response and adaptive replanning (AL-AR04-417).
+
+
+- [117_EPISODIC_MEMORY_EXPERIENCE_CONSOLIDATION_AND_TEMPORAL_WORLD_MODEL.md](117_EPISODIC_MEMORY_EXPERIENCE_CONSOLIDATION_AND_TEMPORAL_WORLD_MODEL.md) — episodic memory, event segmentation, consolidation, retrieval, temporal world models and provenance (AL-AR04-418).
