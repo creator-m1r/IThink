@@ -1810,3 +1810,13 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Scope: read-only audit of approved configuration baselines, artifact revision/fingerprint/effectivity, engineering/manufacturing/service BOM concordance, CAD/drawing/PMI/specification, routing/work instructions, NC/CAM/robot/PLC/firmware, tooling, inspection plans and as-designed through as-maintained lifecycle configuration.
 - Canonical boundaries: AL-330 owns governed change lifecycle; AL-355/065/272-76 own generic dependency impact; AL-066 owns change transactions/consistency; AL-367 owns downstream knowledge exposure; AL-403 owns manufacturing nonconformance lifecycle. AL-404 consumes their receipts and does not approve changes, edit/release artifacts, operate PLM/ERP/MES or authorize production.
 - EXP-317: 84 authored scenarios, NOT_STARTED. Owner review NOT_STARTED; runtime API/schema inspection NOT_STARTED; implementation NOT_IMPLEMENTED; fixtures NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED. GitHub Actions/CI not run.
+
+
+## AL-AR04-405 — Manufacturing Process Plan, Resource Feasibility & Execution Readiness Integrity Audit
+
+- Architecture: `docs/architecture/00AR-04_AL-AR04-405_MANUFACTURING_PROCESS_PLAN_RESOURCE_FEASIBILITY_AND_EXECUTION_READINESS_INTEGRITY_AUDIT.md`.
+- 36 algorithms AL405.01–AL405.36; 44 invariants INV405-01–INV405-44; 10 transient read-only projections; EXP-318 contains 84 scenarios T318-001–T318-084.
+- Research 104: ISO 14649-10 general NC process data; ISO/TS 14649-201 machine-tool resource data; ISO 23247 manufacturing digital-twin framework (including 2026 Parts 5 and 6); public DoD producibility guide and NIST Smart Manufacturing Systems Test Bed.
+- Scope: read-only audit of a specific process plan's operation graph, workpiece-state continuity, machine/resource envelope compatibility, material/blank, tooling/fixture/setup, NC/CAM/postprocessor/controller, process parameters, personnel, facility/utilities, inspection readiness, quality holds, resource concurrency and snapshot freshness.
+- Ownership: AL-027 plans; AL-028 dispatches and coordinates runtime; AL-242 owns operations research/resource optimization; AL-402 owns statistical process capability; AL-403 owns quality holds/nonconformance; AL-404 owns engineering configuration. AL-405 consumes their evidence and cannot plan, optimize, reserve, dispatch, actuate or authorize production.
+- EXP-318: 84 authored scenarios, NOT_STARTED. Owner review NOT_STARTED; runtime API/schema inspection NOT_STARTED; implementation NOT_IMPLEMENTED; fixtures NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED. GitHub Actions/CI not run.
