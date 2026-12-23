@@ -142,6 +142,19 @@
 - EXP200-119 — No automatic claim invalidation occurs.
 - EXP200-120 — No human/owner approval is fabricated.
 
+
+### Exact dependent-DID resolution and orchestration addendum
+- EXP200-121 — Registered owner reader returns the exact requested DID revision and canonical body hash.
+- EXP200-122 — Owner reader returns a different revision; resolver rejects the envelope without fallback.
+- EXP200-123 — Exact pinned revision is absent; resolver preserves NOT_FOUND as unresolved.
+- EXP200-124 — Owner-reported content hash differs from recomputed canonical body hash.
+- EXP200-125 — Manifest-pinned DID hash differs from the exact body's canonical hash.
+- EXP200-126 — Owner adapter is not registered; assessment remains incomplete.
+- EXP200-127 — Graph closure is complete but one exact DID body cannot be verified; aggregate assessment remains incomplete.
+- EXP200-128 — Verified dossier bodies are excluded from aggregate assessment payload; only ObjectRefs, hashes and verification metadata remain.
+
+The addendum extends the planned scenario set from 120 to 128. These scenarios are NOT_STARTED and do not imply that the corresponding PHP tests have executed.
+
 ## Execution record template
 
 For each executed scenario preserve:
