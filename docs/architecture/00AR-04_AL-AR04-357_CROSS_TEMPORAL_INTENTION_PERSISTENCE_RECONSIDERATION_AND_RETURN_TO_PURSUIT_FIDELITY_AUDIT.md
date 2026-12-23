@@ -391,7 +391,7 @@ Verify canonical before/after hashes and deterministic output for identical pinn
 
 **Выход:** read-only continuity finding with exact identity/revision, temporal interval, owner evidence, uncertainty boundary and canonical owner route.
 
-## 10. Инварианты INV357-01–INV357-44
+## 10. Инварианты INV357-01–INV357-43
 
 - **INV357-01:** AL-357 is a read-only cross-owner audit, not a goal manager, attention scheduler, reminder service or memory subsystem.
 - **INV357-02:** AL-357 does not replace AL-078 goal formation, intention lifecycle or commitment revision.
@@ -402,42 +402,41 @@ Verify canonical before/after hashes and deterministic output for identical pinn
 - **INV357-07:** AL-357 does not replace AL-219 salience and active cognition.
 - **INV357-08:** AL-357 does not replace AL-222 goal-to-plan-to-execution control.
 - **INV357-09:** AL-357 does not replace AL-081 outcome integration or causal learning.
-- **INV357-10:** AL-357 does not replace AL-335 version/context compatibility or AL-356 execution conformance.
-- **INV357-11:** All audited intentions remain owned by one Cognitive Identity.
-- **INV357-12:** An adopted intention retains a stable identity across focus switches unless an authorized lifecycle transition occurs.
-- **INV357-13:** Goal identity and goal revision are distinct and both are preserved.
-- **INV357-14:** Intention identity and intention revision are distinct and both are preserved.
-- **INV357-15:** Foreground attention is not a prerequisite for intention persistence.
-- **INV357-16:** Absence of execution is not evidence of abandonment.
-- **INV357-17:** Pause, interruption, suspension, blocked progress, deferral, withdrawal and abandonment are distinct states or events.
-- **INV357-18:** Every inactivity interval is classified or explicitly marked UNKNOWN.
-- **INV357-19:** Context save preserves the exact goal/intention/plan revision and unresolved dependencies.
-- **INV357-20:** Context restoration does not silently substitute a newer or semantically different goal revision.
-- **INV357-21:** Return-to-pursuit is an explicit, evidence-backed transition.
-- **INV357-22:** Opportunity recognition does not itself grant authority or prove readiness to act.
-- **INV357-23:** Reactivated goals undergo current validity, authority, feasibility, safety and version checks.
-- **INV357-24:** Expired, completed, withdrawn or superseded goals are not reactivated from stale cues without authorized review.
-- **INV357-25:** Every reconsideration event has a traceable trigger or is marked unsupported.
-- **INV357-26:** Repeated reconsideration without material change is detectable and cannot be called rational by default.
-- **INV357-27:** Persistence is defeasible when material assumptions, authority, constraints, feasibility or safety change.
-- **INV357-28:** Sunk cost alone never justifies continuing an invalid goal.
-- **INV357-29:** Absence of immediate reward alone never proves that a valid goal should be abandoned.
-- **INV357-30:** Attention displacement cannot silently delete or mutate a displaced intention.
-- **INV357-31:** Dormant-goal fairness does not require every goal to receive foreground attention.
-- **INV357-32:** Progress, partial outcomes and completed substeps survive interruption and resumption.
-- **INV357-33:** Evidence, provenance, uncertainty and unresolved questions survive context handoff.
-- **INV357-34:** External commitments retain recipient, scope, deadline, conditions and required notification.
-- **INV357-35:** Revision history is append-preserving; prior goal/intention revisions are not overwritten.
-- **INV357-36:** Terminal states require evidence and preserve residual obligations.
-- **INV357-37:** Memory suppression or archival cannot silently erase active commitments.
-- **INV357-38:** Cross-owner timestamps and logical ordering assumptions are explicit.
-- **INV357-39:** Missing events or clock uncertainty produce UNKNOWN/INCOMPLETE, not an invented continuity story.
-- **INV357-40:** Return explanations distinguish unchanged assumptions from newly acquired evidence.
-- **INV357-41:** Audit verdicts are bounded to the pinned identity, versions, observation interval and owner coverage.
-- **INV357-42:** Identical pinned histories and policy yield deterministic audit receipts.
-- **INV357-43:** Audit is non-mutating and verifies canonical before/after hashes.
-- **INV357-44:** No audit finding itself authorizes goal creation, revision, resumption, cancellation or external action.
-- **INV357-45:** Human/external commitments cannot be changed or discharged by internal inference without required authority.
+- **INV357-10:** All audited intentions remain owned by one Cognitive Identity.
+- **INV357-11:** An adopted intention retains a stable identity across focus switches unless an authorized lifecycle transition occurs.
+- **INV357-12:** Goal identity and goal revision are distinct and both are preserved.
+- **INV357-13:** Intention identity and intention revision are distinct and both are preserved.
+- **INV357-14:** Foreground attention is not a prerequisite for intention persistence.
+- **INV357-15:** Absence of execution is not evidence of abandonment.
+- **INV357-16:** Pause, interruption, suspension, blocked progress, deferral, withdrawal and abandonment are distinct states or events.
+- **INV357-17:** Every inactivity interval is classified or explicitly marked UNKNOWN.
+- **INV357-18:** Context save preserves the exact goal/intention/plan revision and unresolved dependencies.
+- **INV357-19:** Context restoration does not silently substitute a newer or semantically different goal revision.
+- **INV357-20:** Return-to-pursuit is an explicit, evidence-backed transition.
+- **INV357-21:** Opportunity recognition does not itself grant authority or prove readiness to act.
+- **INV357-22:** Reactivated goals undergo current validity, authority, feasibility, safety and version checks.
+- **INV357-23:** Expired, completed, withdrawn or superseded goals are not reactivated from stale cues without authorized review.
+- **INV357-24:** Every reconsideration event has a traceable trigger or is marked unsupported.
+- **INV357-25:** Repeated reconsideration without material change is detectable and cannot be called rational by default.
+- **INV357-26:** Persistence is defeasible when material assumptions, authority, constraints, feasibility or safety change.
+- **INV357-27:** Sunk cost alone never justifies continuing an invalid goal.
+- **INV357-28:** Absence of immediate reward alone never proves that a valid goal should be abandoned.
+- **INV357-29:** Attention displacement cannot silently delete or mutate a displaced intention.
+- **INV357-30:** Dormant-goal fairness does not require every goal to receive foreground attention.
+- **INV357-31:** Progress, partial outcomes and completed substeps survive interruption and resumption.
+- **INV357-32:** Evidence, provenance, uncertainty and unresolved questions survive context handoff.
+- **INV357-33:** External commitments retain recipient, scope, deadline, conditions and required notification.
+- **INV357-34:** Revision history is append-preserving; prior goal/intention revisions are not overwritten.
+- **INV357-35:** Terminal states require evidence and preserve residual obligations.
+- **INV357-36:** Memory suppression or archival cannot silently erase active commitments.
+- **INV357-37:** Cross-owner timestamps and logical ordering assumptions are explicit.
+- **INV357-38:** Missing events or clock uncertainty produce UNKNOWN/INCOMPLETE, not an invented continuity story.
+- **INV357-39:** Return explanations distinguish unchanged assumptions from newly acquired evidence.
+- **INV357-40:** Audit verdicts are bounded to the pinned identity, versions, observation interval and owner coverage.
+- **INV357-41:** Identical pinned histories and policy yield deterministic audit receipts.
+- **INV357-42:** Audit is non-mutating and verifies canonical before/after hashes.
+- **INV357-43:** No audit finding itself authorizes goal creation, revision, resumption, cancellation or external action.
+- **INV357-44:** Human/external commitments cannot be changed or discharged by internal inference without required authority.
 
 ## 11. Десять временных read-only projections
 
