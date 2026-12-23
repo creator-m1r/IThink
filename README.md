@@ -1065,3 +1065,13 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Научные основания: hierarchical abstraction from sequences (Wu et al., CogSci 2024); categorization systems review (Minda et al., Nature Reviews Psychology 2024); flexible conceptual representations (Truman & Kutas, Cognitive Science 2024); disentangled representations for causal cognition (Torresan & Baltieri, 2024); generalization levels (Rohlfs, Neurocomputing 2025); limitations of invariance-based causal representation learning (Bing et al., 2023).
 - Research 25: `docs/sources/25_ABSTRACTION_HIERARCHICAL_CONCEPTS_INVARIANCE_AND_APPLICABILITY.md`.
 - EXP-237: NOT_STARTED. Реализация, fixtures, тесты, benchmark и независимая валидация не заявляются. GitHub Actions/CI не запускались.
+
+## AL-AR04-327 — причинная модель мира и обнаружение механизмов
+
+- Спецификация: `docs/architecture/00AR-04_AL-AR04-327_CAUSAL_WORLD_MODEL_MECHANISM_DISCOVERY_AND_COUNTERFACTUAL_GOVERNANCE.md`.
+- 36 алгоритмов AL327.01–AL327.36; 40 инвариантов INV327-01–INV327-40; 60 сценариев T238-001–T238-060 в EXP-238; 10 семейств логических структур данных.
+- AL-327 различает наблюдения, ассоциации, предсказания, причинные гипотезы и идентифицированные эффекты; строит конкурирующие causal models; хранит Markov-equivalent alternatives, assumptions, confounding, identification status, intervention fidelity and formalism-specific counterfactuals.
+- Граница ответственности: AL-243 владеет admission в World Model; AL-326 — applicability envelopes; AL-247 — simulation; AL-248 — experiment design/execution; AL-250 — transfer evaluation; AL-129/130 — reconciliation/provenance. AL-327 не исполняет реальные вмешательства и не пишет в canonical memory напрямую.
+- Научные основания: Huber (2024), causal discovery; Morioka & Hyvärinen (ICML 2024), identifiability of causal representations; Choo et al. (AISTATS 2024), off-target interventions; Elahi et al. (ICML 2024), adaptive experimental design; De Lara (2025), counterfactual semantics; Bulbulia (2024), causal diagrams/confounding; Hernán et al. (JAMA 2024), observational causal inference.
+- Research 26: `docs/sources/26_CAUSAL_DISCOVERY_IDENTIFIABILITY_INTERVENTIONS_AND_COUNTERFACTUAL_SEMANTICS.md`.
+- EXP-238: NOT_STARTED. Реализация, fixtures, тесты, benchmark и независимая валидация не заявляются. GitHub Actions/CI не запускались.
