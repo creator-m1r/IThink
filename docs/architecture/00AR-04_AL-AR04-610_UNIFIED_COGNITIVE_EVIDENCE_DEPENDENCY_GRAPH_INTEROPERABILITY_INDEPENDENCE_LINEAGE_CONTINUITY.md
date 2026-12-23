@@ -93,7 +93,7 @@ Independence is multidimensional and scope-bounded. It MUST NOT be collapsed int
 - No graph conformance or provenance completeness proves truth, causal validity or statistical admissibility.
 - No AL-610 operation writes canonical EDG/EIG, claim status, memory, World Model, certificate or action permission.
 
-## 8. Twenty-eight detailed procedures
+## 8. Twenty-nine detailed procedures
 
 ### AL610.01 — Establish cross-owner graph contract
 
@@ -706,4 +706,4 @@ Independence is multidimensional and scope-bounded. It MUST NOT be collapsed int
 
 ## 9. Maturity and explicit non-claims
 
-L1 documentary architecture and interoperability contract only. The 28 procedures, 280 invariants, 28 read-only views and 112 scenarios are specification artifacts; all scenarios are NOT_STARTED. No new graph store, graph merge engine, independence score, replication evaluator, statistical model, runtime, database migration, production integration or empirical assessment is implemented or claimed. No GitHub Actions workflow is added or invoked.
+L1 documentary architecture and interoperability contract only. The 29 procedures, 290 invariants, 29 read-only views and 116 scenarios are specification artifacts; all scenarios are NOT_STARTED. No new graph store, graph merge engine, independence score, replication evaluator, statistical model, runtime, database migration, production integration or empirical assessment is implemented or claimed. No GitHub Actions workflow is added or invoked.
