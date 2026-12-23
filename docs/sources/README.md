@@ -133,3 +133,5 @@
 - [64_ANALOGICAL_REASONING_CROSS_DOMAIN_TRANSFER_STRUCTURAL_ALIGNMENT_AND_NEGATIVE_TRANSFER.md](64_ANALOGICAL_REASONING_CROSS_DOMAIN_TRANSFER_STRUCTURAL_ALIGNMENT_AND_NEGATIVE_TRANSFER.md) — structure-mapping, cross-domain analogy, transfer learning vs analogical inference, validity envelopes and negative transfer; AL-AR04-365.
 
 - [65_INVARIANT_PREDICTION_ABSTRACTION_SOUNDNESS_AND_COUNTEREXAMPLE_GUIDED_REFINEMENT.md](65_INVARIANT_PREDICTION_ABSTRACTION_SOUNDNESS_AND_COUNTEREXAMPLE_GUIDED_REFINEMENT.md) — invariant causal prediction, IRM limitations, abstract interpretation soundness, CEGAR counterexample concretization and domain validity; AL-AR04-366.
+
+- [66_TRUTH_MAINTENANCE_BELIEF_REVISION_AND_HISTORICAL_EXPOSURE.md](66_TRUTH_MAINTENANCE_BELIEF_REVISION_AND_HISTORICAL_EXPOSURE.md) — truth maintenance, dependency-directed belief revision/reconsideration, historical context and downstream exposure; AL-AR04-367.
