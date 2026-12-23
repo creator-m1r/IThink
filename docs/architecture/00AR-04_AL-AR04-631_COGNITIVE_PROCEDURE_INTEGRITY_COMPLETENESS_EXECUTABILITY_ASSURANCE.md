@@ -628,17 +628,135 @@ A chain is not considered complete merely because a final sentence has a citatio
 
 **Verification obligation:** An independent reviewer can move from each material answer span backward to its source and operation receipts, and from each included source/operation forward to the answer spans it actually supports.
 
+## 8B. Cross-owner cognitive decision-process reconstruction assurance
+
+This extension assesses whether a specific cognitive decision process can be reconstructed faithfully from existing owner-native records. It deliberately does not define another execution episode, decision record, cognitive event stream, claim trajectory, context assembler, candidate generator, planner, replay engine, learning loop or explanation store. AL-144 remains the authority for execution episodes, observed computation and decision provenance; AL-613 for claim-centric longitudinal trajectories and hypothesis/test history; AL-615 for actual reasoning-input binding; AL-619 for accountability question and account semantics; AL-600/443/435/627 for revision and owner decisions; AL-559/560/616/617 for working-state, cycle, handoff and recovery records; AL-588 for governed learning candidates. AL-631 consumes their exact references and receipts to assess cross-owner reconstruction completeness and fidelity.
+
+The assessment must not claim access to private latent cognition that was never captured. It distinguishes (1) observed runtime events, (2) owner-recorded decision reasons, (3) reconstructed links supported by owner records, (4) assessor interpretations, (5) counterfactuals and (6) unknown history. It also distinguishes a recorded candidate set from an exhaustive set of all conceivable alternatives. A traceable account is not proof that the decision was optimal, correct or inevitable.
+
+### AL631.36 — Pin the cognitive decision episode and reconstruction boundary
+
+**Purpose:** Establish whether the requested reconstruction refers to one exact cognitive task/decision episode, a linked set of nested episodes, or a historical claim trajectory, without conflating those subjects.
+
+**Inputs:** Requester question and intended-use profile; canonical AL-144 ExecutionEpisode and DecisionRecord references; AL-613 claim/revision trajectory anchors; AL-615 reasoning-input binding; AL-619 account/decision-episode scope; owner snapshot revisions and temporal cutoff.
+
+**Operations:** Resolve the requested subject against owner-native episode, decision, claim and account identities; distinguish execution episode, decision point, claim trajectory, revision case and accountability account; pin exact revisions, parent/child relations, cutoff, purpose and access scope; record incompatible or unresolved subject mappings; do not mint a new canonical episode or join unrelated episodes by topic similarity.
+
+**Output:** Pinned reconstruction target manifest with canonical subject references, owner revisions, declared episode boundaries, cutoff, purpose, nested/linked scope and unresolved identity mappings.
+
+**Failure and recovery:** If no canonical decision/episode identity exists, classify the reconstruction as NOT_IDENTIFIABLE; if several possible episodes remain, preserve alternatives and prohibit a falsely unified narrative.
+
+**Verification obligation:** An independent reviewer can resolve every included event to the exact canonical episode/decision/claim identity and reproduce the declared inclusion/exclusion boundary.
+
+### AL631.37 — Assess task, question, goal and constraint formation traceability
+
+**Purpose:** Determine whether the initiating request, interpreted question, operational goal, success conditions and constraints can be reconstructed from their actual owner records rather than inferred from the final outcome.
+
+**Inputs:** Pinned reconstruction target; task/request identity and revision; AL-028/101 planning/task contracts where applicable; AL-144 episode and decision records; AL-619 question decomposition and account scope; AL-615 initial reasoning-input binding; goal/constraint owner references.
+
+**Operations:** Compare the externally received request with the task interpretation and goal actually bound to the episode; resolve each transformation, clarification, narrowing, assumption and constraint through owner-native records; distinguish user-stated goals from system-inferred subgoals, policy constraints and execution prerequisites; preserve changes and unresolved intent; do not generate a replacement plan or infer original intent from the selected action.
+
+**Output:** Task-to-decision framing assessment linking request spans, interpreted questions, goal/constraint revisions and episode start, with source references and unverified interpretation gaps.
+
+**Failure and recovery:** Missing request payload, undocumented reinterpretation or unpinned goal revision yields FRAME_INCOMPLETE or INTENT_UNRESOLVED; no retrospective rationalization may fill the gap.
+
+**Verification obligation:** A reviewer can trace every material goal and constraint to an explicit request, authorized policy or clearly labeled inference that existed before the decision point.
+
+### AL631.38 — Reconcile actual reasoning context with episode event history
+
+**Purpose:** Assess whether the information, memory, evidence, tool outputs and context actually available at each decision point match the corresponding AL-615 input bindings and AL-144 execution events.
+
+**Inputs:** Pinned reconstruction target; AL-615 immutable input manifests and context cutoff receipts; AL-144 event/input/output references; AL-614 snapshot consistency metadata; AL-613 evidence-arrival/use events; late-arrival and interruption/resume receipts.
+
+**Operations:** For each material decision point compare the exact input manifest with observed consumed inputs and event references; classify available-but-not-read, read-but-not-used, consumed, inherited, late-arriving, unavailable and access-blocked information; check snapshot and revision compatibility; preserve branch-specific contexts and cutoff differences; do not infer availability from publication time or causal influence from context presence.
+
+**Output:** Decision-point context reconciliation table with exact input revisions, actual-use states, owner receipts, temporal availability and unresolved context drift boundaries.
+
+**Failure and recovery:** A context/event mismatch, missing read receipt, mixed snapshot or unbounded late arrival marks the affected decision segment CONTEXT_UNRESOLVED; downstream explanation must retain the gap.
+
+**Verification obligation:** A reviewer can independently identify what was available, what was actually consumed and what was not used at every assessed decision point without treating those categories as equivalent.
+
+### AL631.39 — Assess hypothesis, candidate and alternative branch history
+
+**Purpose:** Determine whether the recorded candidate set and competing reasoning branches are sufficiently complete to explain the decision without confusing generated possibilities, tested hypotheses and executable actions.
+
+**Inputs:** AL-144 DecisionRecord candidate_actions, eligibility results and rejected-candidate reasons; AL-613 hypothesis formation, discriminating tests and alternative branches; AL-442 argument/premise/defeater references; AL-521 contradiction episodes; AL-615 branch-specific input manifests.
+
+**Operations:** Resolve candidate and hypothesis identities, generation events, branch-specific premises, test status, defeaters, exclusions and termination reasons; distinguish a conceptual hypothesis from an executable candidate action; compare the declared candidate universe with the recorded evaluated set and coverage limits; preserve alternatives that were generated but not evaluated, evaluated but rejected, or unavailable; do not invent omitted candidates or require exhaustive imagination where no such contract exists.
+
+**Output:** Branch-history assessment mapping generated, considered, tested, eligible, rejected, deferred and unresolved alternatives to their exact owner records, contexts and decision points.
+
+**Failure and recovery:** Unknown candidate-set completeness yields CANDIDATE_COVERAGE_UNKNOWN; missing branch premises or silent exclusion yields BRANCH_HISTORY_INCOMPLETE rather than a guessed explanation.
+
+**Verification obligation:** A reviewer can reproduce the status and reason for every recorded alternative and can see which alternatives were never generated, never evaluated or have unknown status.
+
+### AL631.40 — Verify decision evaluation and selection trace fidelity
+
+**Purpose:** Determine whether the selected decision can be explained from the actual recorded evaluations, objective/constraint semantics, selection rule and authority rather than a post-hoc story.
+
+**Inputs:** AL-144 DecisionBasis and DecisionRecord; exact candidate evaluation artifacts; objective vector and constraints; policy/selection-rule revision; tie-break and authorization references; AL-615 actual context; AL-626 independence findings where an independent evaluation is claimed.
+
+**Operations:** Compare the recorded candidate set and evaluation values with the selected action and declared selection rule; verify objective dimensions, hard constraints, eligibility filters, tie-breaks, uncertainty and policy revision; distinguish factual inputs from normative reasons and authority; identify missing or changed evaluation data; do not recompute the decision or claim that a plausible rationale was the actual cause.
+
+**Output:** Decision-selection fidelity assessment containing exact candidate/evaluation references, rule and policy versions, factual/normative partition, authorization evidence and the first unsupported selection step.
+
+**Failure and recovery:** Incomplete candidate set, absent selection rule, inconsistent evaluation snapshot or missing authority produces PARTIAL_DECISION_TRACE or SELECTION_BASIS_UNRESOLVED; the final selection is not retrospectively justified.
+
+**Verification obligation:** A reviewer can follow the recorded decision procedure from its actual candidate evaluations to the selected action and distinguish recorded selection logic from any later independent critique.
+
+### AL631.41 — Assess interruption, branch resumption and cognitive state continuity
+
+**Purpose:** Determine whether a multi-step reasoning episode that pauses, branches, retries or resumes preserves the exact working state and input context required for continuity.
+
+**Inputs:** AL-144 parent/child episodes and event sequence; AL-615 interruption/resume and branch binding receipts; AL-559 Working State references; AL-560 cycle/checkpoint references; AL-616 handoff semantics; AL-617 recovery reconciliation; owner version and snapshot metadata.
+
+**Operations:** Compare pre-interruption and resumed state references, active goals, completed/pending operations, branch identity, context manifest, memory/input revisions and outstanding obligations; identify duplicate, skipped, reordered or superseded operations; distinguish a valid continuation from a new episode or replay; do not restore, mutate or schedule runtime state.
+
+**Output:** Continuity assessment with interruption boundaries, resumed episode mapping, preserved and changed state dimensions, branch lineage, duplicate/omitted work and unresolved recovery obligations.
+
+**Failure and recovery:** Missing checkpoint, incompatible context revision, ambiguous branch identity or unknown partial effects yields RESUME_CONTINUITY_UNPROVEN; no continuity is inferred from matching task labels alone.
+
+**Verification obligation:** A reviewer can reconstruct the exact state and obligations carried across every interruption and determine whether the resumed work continued the same branch or began a new one.
+
+### AL631.42 — Trace outcome feedback and owner-routed reconsideration
+
+**Purpose:** Assess whether observed outcomes, errors, failed predictions and new evidence were linked to the relevant prior decision and routed to the canonical owners for reconsideration where required.
+
+**Inputs:** AL-144 decision and execution outcome references; AL-613 hypothesis/test and claim trajectory events; AL-600 revision coordination cases; AL-443 belief-revision and AL-435 epistemic decision receipts; AL-627 publication/recovery outcomes; AL-588 learning candidate evaluation; AL-521 contradiction findings.
+
+**Operations:** Compare predicted and observed outcomes under the exact declared context; resolve error, surprise, counterexample, feedback and correction events; trace affected claims, assumptions, procedures and candidate skills through canonical dependency references; verify that reconsideration requests and owner acknowledgements exist where required; distinguish feedback receipt from accepted belief change, learned rule, published revision or runtime adaptation; do not update beliefs or promote skills.
+
+**Output:** Outcome-feedback continuity assessment linking predictions, observations, discrepancy classifications, affected owner objects, routed reassessment requests and canonical owner decisions.
+
+**Failure and recovery:** Missing outcome provenance, unresolved discrepancy, unacknowledged reassessment or unknown descendant impact yields FEEDBACK_LOOP_INCOMPLETE; no learning or correction is claimed without owner-issued evidence.
+
+**Verification obligation:** A reviewer can trace each material prediction error or new observation to its canonical outcome record and determine whether it was ignored, assessed, rejected, accepted or left unresolved.
+
+### AL631.43 — Audit process explanation against observed cognitive history
+
+**Purpose:** Determine whether a human-readable account of how a decision was reached accurately distinguishes captured events, owner-recorded reasons, inferred links, retrospective interpretation and unknown history.
+
+**Inputs:** All preceding AL631 decision-process assessment projections; AL-144 DecisionExplanation and captured execution trace; AL-613 explanation clauses and trajectory completeness vector; AL-619 account response and disclosure obligations; AL-602 assurance receipts; AL-626 producer/verifier independence findings; access and privacy constraints.
+
+**Operations:** Compare every explanation clause with the exact event, decision, context, branch, outcome or owner receipt it describes; classify statements as directly observed, owner-recorded rationale, derived reconstruction, counterfactual, interpretation, disputed or unknown; detect omitted alternatives, missing context, chronology/cause conflation, retrospective rationalization and certainty inflation; apply audience/privacy limits; issue a read-only assessment and route defects to canonical owners without rewriting the account.
+
+**Output:** Cognitive-process reconstruction assurance handoff with clause-level support class, event/decision/context references, coverage vector, contradiction and omission findings, privacy restrictions and conclusion ceiling.
+
+**Failure and recovery:** Any material clause lacking a traceable basis or exceeding owner evidence yields EXPLANATION_UNSUPPORTED or RECONSTRUCTION_PARTIAL; an attractive narrative cannot substitute for missing event history.
+
+**Verification obligation:** An independent reviewer can distinguish what the system demonstrably did, what it recorded as its reason, what the assessor inferred and what remains unknowable, without attributing unobserved internal states.
+
 ## 9. Assessment order and dependencies
 
-The procedures are not a mandatory single linear pipeline. Identity and provenance are prerequisites for all semantic findings. Semantic-unit extraction precedes terminology, typing, flow and invariant assessment. Control-flow reconstruction precedes reachability and progress assessment. Failure/recovery analysis depends on operation and state identification. Final disposition depends on coverage, evidence admissibility and finding status. For answer-chain assessments, AL631.28 precedes source and transformation binding; AL631.29–31 establish source use and step preservation; AL631.32–33 reconcile branches and corrections; AL631.34 determines bounded chain closure; AL631.35 checks final answer coverage. These are dependency constraints, not a requirement to execute unrelated procedures or a new scheduler.
+The procedures are not a mandatory single linear pipeline. Identity and provenance are prerequisites for all semantic findings. Semantic-unit extraction precedes terminology, typing, flow and invariant assessment. Control-flow reconstruction precedes reachability and progress assessment. Failure/recovery analysis depends on operation and state identification. Final disposition depends on coverage, evidence admissibility and finding status. For answer-chain assessments, AL631.28 precedes source and transformation binding; AL631.29–31 establish source use and step preservation; AL631.32–33 reconcile branches and corrections; AL631.34 determines bounded chain closure; AL631.35 checks final answer coverage. For decision-process reconstruction, AL631.36 pins the subject; AL631.37–38 establish framing and actual context; AL631.39–40 assess branches and selection; AL631.41–42 assess continuity and feedback; AL631.43 checks the resulting explanation. These are dependency constraints, not a requirement to execute unrelated procedures or a new scheduler.
 
 The assessment may revisit a procedure when a previously unresolved definition becomes available. Every revisit creates a new assessment revision linked to the prior one; it does not overwrite historical findings. AL-443/600 own knowledge revision and history semantics; AL-627 owns cross-owner publication and recovery.
 
 ## 10. Read-only projections
 
-The assessment may expose 34 read-only projections: (1) target identity; (2) provenance chain; (3) source-span inventory; (4) terminology occurrences; (5) typed-value flow; (6) atomic claim map; (7) precondition coverage; (8) postcondition observability; (9) branch inventory; (10) control-flow reachability; (11) termination obligations; (12) invariant initiation/preservation; (13) contradiction candidates; (14) assumption dependencies; (15) causal/order claims; (16) temporal/resource constraints; (17) environment boundary; (18) failure/recovery coverage; (19) information-loss map; (20) side-effect/authority boundary; (21) evidence/uncertainty map; (22) applicability envelope; (23) manual walkthrough record; (24) implementation correspondence; (25) change/coverage impact; (26) bounded integrity receipt; (27) final-answer span inventory; (28) source-use bindings; (29) transformation-path projection; (30) step-preservation findings; (31) branch/synthesis coverage; (32) correction-impact projection; (33) claim-level derivation closure; (34) final-answer traceability handoff.
+The assessment may expose 42 read-only projections: (1) target identity; (2) provenance chain; (3) source-span inventory; (4) terminology occurrences; (5) typed-value flow; (6) atomic claim map; (7) precondition coverage; (8) postcondition observability; (9) branch inventory; (10) control-flow reachability; (11) termination obligations; (12) invariant initiation/preservation; (13) contradiction candidates; (14) assumption dependencies; (15) causal/order claims; (16) temporal/resource constraints; (17) environment boundary; (18) failure/recovery coverage; (19) information-loss map; (20) side-effect/authority boundary; (21) evidence/uncertainty map; (22) applicability envelope; (23) manual walkthrough record; (24) implementation correspondence; (25) change/coverage impact; (26) bounded integrity receipt; (27) final-answer span inventory; (28) source-use bindings; (29) transformation-path projection; (30) step-preservation findings; (31) branch/synthesis coverage; (32) correction-impact projection; (33) claim-level derivation closure; (34) final-answer traceability handoff; (35) pinned decision-process target manifest; (36) task/goal framing assessment; (37) decision-point context reconciliation; (38) candidate/alternative branch history; (39) decision-selection fidelity; (40) interruption/resume continuity; (41) outcome-feedback continuity; (42) cognitive-process reconstruction assurance handoff.
 
-Each projection is derived from canonical source artifacts and the current assessment record. It is not a new source of truth and must retain the exact references and restrictions of its inputs. The complete 340-invariant catalogue and 34 projection identifiers are defined in [AL-631 integrity invariants and projections](../experiments/631_AL631_PROCEDURE_INTEGRITY_INVARIANTS_AND_PROJECTIONS.md); the scenario-specific validation designs are in [EXP-631](../experiments/631_AL631_COGNITIVE_PROCEDURE_INTEGRITY_VALIDATION_PLAN.md).
+Each projection is derived from canonical source artifacts and the current assessment record. It is not a new source of truth and must retain the exact references and restrictions of its inputs. The complete 420-invariant catalogue and 42 projection identifiers are defined in [AL-631 integrity invariants and projections](../experiments/631_AL631_PROCEDURE_INTEGRITY_INVARIANTS_AND_PROJECTIONS.md); the scenario-specific validation designs are in [EXP-631](../experiments/631_AL631_COGNITIVE_PROCEDURE_INTEGRITY_VALIDATION_PLAN.md).
 
 ## 11. Explicit non-goals
 
