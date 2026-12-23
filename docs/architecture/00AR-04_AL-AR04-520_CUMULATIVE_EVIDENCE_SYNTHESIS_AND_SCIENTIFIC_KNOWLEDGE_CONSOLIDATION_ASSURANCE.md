@@ -269,6 +269,80 @@ A dossier is reconstructible only if an independent reviewer can trace every syn
 
 AL-520 does not create a second truth engine, universal evidence score, automatic meta-analysis of incompatible studies, majority-vote truth mechanism, replacement for domain-specific systematic review methods, independent causal inference engine, automatic paper credibility detector, automatic source authenticity oracle, autonomous medical/engineering approval, or self-updating factual memory without owner review. It does not treat citation count, journal prestige, author reputation, repeated abstracts, reviews or LLM-generated summaries as independent primary evidence.
 
-## 15. Maturity and verification boundary
+## 16. Operational procedures
+
+**AL520.01 — Register synthesis question.** Define claim, target system/population, outcomes, context, time horizon and intended use.
+
+**AL520.02 — Create synthesis protocol.** Pin eligibility, search, appraisal, extraction, analysis and update methods before screening where possible.
+
+**AL520.03 — Execute and record searches.** Preserve databases, queries, date, language, filters, coverage and inaccessible records.
+
+**AL520.04 — Normalize source artifacts.** Assign stable artifact identity, version, type, license, language and content provenance.
+
+**AL520.05 — Deduplicate artifacts.** Detect duplicate records without merging distinct reports of one study.
+
+**AL520.06 — Resolve report-to-study identity.** Link reports to underlying evidence-generating units using explicit evidence and uncertainty.
+
+**AL520.07 — Resolve study-to-dataset identity.** Map datasets, cohorts, samples, sites, protocols and registries to study identities.
+
+**AL520.08 — Represent uncertain identity links.** Retain candidate matches, evidence, alternatives and reviewer status.
+
+**AL520.09 — Screen evidence eligibility.** Apply protocol criteria at report, study, result and outcome levels.
+
+**AL520.10 — Record exclusions and missing sources.** Preserve reason, stage, unavailable source and potential bias.
+
+**AL520.11 — Extract study characteristics.** Capture design, setting, population, exposure, comparator, instrument, timepoint and funding.
+
+**AL520.12 — Extract result records.** Capture outcome, estimate, unit, uncertainty, denominator, subgroup, adjustment and missingness.
+
+**AL520.13 — Trace extraction provenance.** Link every extracted field to source location, transformation and reviewer.
+
+**AL520.14 — Appraise individual study bias.** Use domain- and design-appropriate criteria with item-level evidence.
+
+**AL520.15 — Appraise review methodology.** Evaluate secondary syntheses separately from primary study risk of bias.
+
+**AL520.16 — Construct evidence dependence graph.** Represent shared data, cohorts, controls, instruments, pipelines, sites and review overlap.
+
+**AL520.17 — Qualify dependence edges.** Attach edge type, supporting evidence, uncertainty, temporal scope and reviewer.
+
+**AL520.18 — Harmonize outcome semantics.** Map outcomes only through validated definitions while retaining source-native values.
+
+**AL520.19 — Harmonize units and measures.** Apply versioned conversions and measurement correspondence; preserve original units.
+
+**AL520.20 — Map population and context.** Record directness, effect modifiers, setting and scope differences.
+
+**AL520.21 — Select synthesis method.** Choose narrative, qualitative, quantitative, meta-analysis or other method with justification.
+
+**AL520.22 — Assess pooling eligibility.** Check question, outcome, population, dependence, measurement and model assumptions.
+
+**AL520.23 — Perform dependence-aware quantitative synthesis.** Use a justified model for shared controls, repeated measures and correlated estimates.
+
+**AL520.24 — Perform qualitative and narrative synthesis.** Preserve context, mechanism, negative cases and contradictions without forced pooling.
+
+**AL520.25 — Assess heterogeneity.** Separate design, context, measurement, statistical and mechanistic differences.
+
+**AL520.26 — Investigate contradictory results.** Compare definitions, populations, bias, precision, context and alternative explanations.
+
+**AL520.27 — Assess missing evidence.** Review publication, non-reporting, inaccessible data and selective outcome risks.
+
+**AL520.28 — Run robustness and sensitivity analyses.** Vary justified assumptions, eligibility, dependence, measures and synthesis models.
+
+**AL520.29 — Assess outcome-specific certainty.** Record directness, precision, consistency, bias and scope-specific rationale.
+
+**AL520.30 — Construct synthesis dossier.** Connect protocol, search, sources, studies, results, appraisals, dependence and conclusions.
+
+**AL520.31 — Prepare consolidation proposal.** Propose scoped epistemic update with supporting, conflicting and unresolved evidence.
+
+**AL520.32 — Route to canonical owners.** Request AL-512/041/435 claim qualification, AL-477 model review and AL-437 generalization review.
+
+**AL520.33 — Monitor living evidence triggers.** Apply bounded schedules and event triggers for new studies, corrections and retractions.
+
+**AL520.34 — Supersede or reopen synthesis.** Create new version when evidence, context, standards or assumptions change.
+
+**AL520.35 — Publish reconstructible audit view.** Expose search, extraction, dependence, exclusions, uncertainty, owner receipts and revision history.
+
+**AL520.36 — Preserve unresolved states.** Keep unknown, underdetermined, inaccessible and conflicting evidence explicit.
+
+## 17. Maturity and verification boundary
 
 AL-520 is an L1 documentary architecture specification. Its invariants and scenarios are proposed assurance obligations, not runtime evidence. No database schema migration, extraction pipeline, meta-analysis, systematic review execution, source verification, empirical experiment, runtime integration, CI or GitHub Actions validation is claimed or introduced.
