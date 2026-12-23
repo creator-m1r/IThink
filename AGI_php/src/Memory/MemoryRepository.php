@@ -1795,6 +1795,8 @@ final class MemoryRepository
             'candidate_revision' => (int) $revisionLookup->fetchColumn(),
         ];
     }
+
+    /** Read one immutable structured candidate with its ordered fields. */
     public function getStructuredCandidate(string $candidateId): ?array
     {
         $query = $this->pdo->prepare('SELECT * FROM memory_structured_candidates WHERE candidate_id=:id');
