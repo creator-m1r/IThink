@@ -95,6 +95,20 @@ final class OwnerResolutionAdmissionReconciliationService
             return ['status' => 'ATTEMPT_INTENT_OUTCOME_LINK_MISMATCH', 'human_review' => 'REQUIRED'];
         }
 
+        if (($gate['gate_status'] ?? null) === 'HELD'
+            && ($gate['phase'] ?? null) === 'CIRCUIT_OUTCOME_RECORDED') {
+            if (!$this->circuits->hasRecordedOutcome($ownerId, $requestId)) {
+                return ['status' => 'GATE_CLAIMS_CIRCUIT_OUTCOME_BUT_LEDGER_DISAGREES', 'human_review' => 'REQUIRED'];
+            }
+            $released = $this->gate->release($ownerId, $requestId, $fence, $actor, $now);
+            return [
+                'status' => ($released['released'] ?? false) ? 'ADMISSION_TRANSACTION_RECONCILED' : 'GATE_RELEASE_PENDING',
+                'gate_release' => $released,
+                'network_call' => 'NOT_PERFORMED',
+                'automatic_replay' => 'FORBIDDEN',
+            ];
+        }
+
         if (($gate['gate_status'] ?? null) === 'QUARANTINED') {
             $restored = $this->gate->restoreVerifiedOutcome($ownerId, $requestId, $fence, $actor, $now);
             if (($restored['restored'] ?? false) !== true) {
