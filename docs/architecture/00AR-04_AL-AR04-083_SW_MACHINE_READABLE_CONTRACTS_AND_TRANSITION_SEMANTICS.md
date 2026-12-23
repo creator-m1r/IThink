@@ -122,11 +122,15 @@ Model/tool contribution не становится человеческим ав�
 - repository identity;
 - source revision binding;
 - artifact manifest;
+- authorship/contribution record;
+- requirement trace map;
+- architecture impact closure;
+- dependency/license manifest;
 - verification bundles;
 - human decisions;
 - build provenance records;
 - release manifests;
-- migration envelope;
+- migration envelope при наличии миграции;
 - переходные свидетельства;
 - открытые обязательства.
 
@@ -178,7 +182,39 @@ Model/tool contribution не становится человеческим ав�
 
 Отсутствующий blob, неразрешённый rename, скрытый generated output или бинарный объект без способа проверки оставляет manifest INCOMPLETE.
 
-### 4.5. VerificationEvidenceBundle
+### 4.5. AuthorshipAndContributionRecord
+
+Запись фиксирует вклад человека, модели, инструмента или службы, связанный с конкретной source revision. Contribution kind и disclosure state разделены: факт использования модели не означает, что вся работа создана моделью; commit actor не доказывает автора каждой строки; reviewer не становится автором; ни один contributor не получает approval authority из факта вклада.
+
+Каждый contribution может ссылаться на конкретные artifact paths и provenance evidence. Неизвестное или частичное происхождение остаётся явно неразрешённым.
+
+### 4.6. RequirementTraceMap
+
+Для каждого requirement сохраняются owner reference, invariant references, artifact paths, review criteria, verification check IDs, release artifact names и trace state. Карта должна быть двунаправленной: каждый обязательный requirement имеет артефакт/проверку либо OPEN/UNKNOWN, а каждый изменённый artifact объяснён требованием или явным rationale.
+
+Необъяснённый diff не удаляется из карты. Пустая карта не считается полным покрытием.
+
+### 4.7. ArchitectureImpactClosure
+
+Содержит прямые, транзитивные и потенциальные зависимости, затронутые домены (API, schema, data, memory, skills, identity, policy, permissions, security, privacy, safety, performance, resources, failure, build/release), владельца и его receipt, состояние оценки и rationale.
+
+Исключение компонента требует обоснования. Отсутствие найденной связи не является доказательством отсутствия влияния. Неразрешённые зависимости сохраняются в closure.
+
+### 4.8. DependencyAndLicenseManifest
+
+Для каждой зависимости фиксируются имя, точная версия, package URL/source URI, digest, scope (direct/transitive/build/runtime/development), license expression/state, vulnerability state и provenance reference.
+
+Completeness указывает, что именно охвачено: COMPLETE_WITHIN_DECLARED_SCOPE, PARTIAL, UNKNOWN или NOT_CREATED. SBOM reference — ссылка на внешний документ SPDX/CycloneDX, а не утверждение, что SBOM автоматически полон или безопасен.
+
+Unknown license/vulnerability state не преобразуется в «чисто». Уязвимость не исчезает из-за того, что сканер недоступен.
+
+### 4.9. MigrationSafetyEnvelope
+
+Содержит migration ID/digest, from/to schema versions, preconditions, data inventory reference, backup reference/state, forward/rollback/compensation procedure references, mixed-version compatibility state, recovery state, destructive flag, data preservation criteria и execution state.
+
+VERIFIED_RESTORABLE отличается от CREATED_NOT_RESTORED; COMPENSATION_ONLY отличается от REVERSIBLE_VERIFIED; NOT_AUTHORIZED отличается от NOT_RUN. Наличие migration script или backup file не доказывает восстановимость. Для C7 требуется соответствующий L4 допуск AL-083.
+
+### 4.10. VerificationEvidenceBundle
 
 Содержит точную candidate binding, заранее закреплённый plan reference, execution mode, environment reference и per-check outcomes.
 
@@ -202,7 +238,7 @@ Model/tool contribution не становится человеческим ав�
 - результат с другого commit/tree является STALE/MISMATCH;
 - отсутствие логов ограничивает воспроизводимость и силу утверждения.
 
-### 4.6. HumanDecisionBinding
+### 4.11. HumanDecisionBinding
 
 Решение должно быть привязано к:
 - точной candidate revision reference;
@@ -236,7 +272,7 @@ Decision scopes:
 
 Нельзя считать \`APPROVE\` универсальным разрешением. Решение MERGE_ONLY не даёт разрешения на release/deploy. Решение для candidate A не распространяется на candidate B. Наличие signatureEvidenceRef не доказывает валидность подписи, доверие к ключу, отсутствие отзыва ключа или полномочия подписанта.
 
-### 4.7. BuildProvenanceRecord
+### 4.12. BuildProvenanceRecord
 
 Содержит source revision reference, builder identity, digest build definition, toolchain, materials, external parameters digest, outputs и trust assessment.
 
@@ -260,7 +296,7 @@ Decision scopes:
 
 Повторяемость сборки и доверенность provenance — разные свойства.
 
-### 4.8. ReleaseManifest
+### 4.13. ReleaseManifest
 
 Содержит release version, source revision, build provenance, package digests, SBOM references, signature references, migration reference, target environments, release state и known limitations.
 
