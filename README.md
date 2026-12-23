@@ -768,3 +768,7 @@ README roadmap registration
 
 ## AL-AR04-579 — Unified Cognitive Temporal Reasoning
 - [AL-AR04-579 — временное мышление, интеграция прошлого, настоящего и будущего](docs/architecture/00AR-04_AL-AR04-579_UNIFIED_COGNITIVE_TEMPORAL_REASONING_PAST_PRESENT_FUTURE_INTEGRATION_PROSPECTIVE_CONTINUITY.md) — 40 процедур, 275 инвариантов, 15 read-only views, EXP-579 (120 сценариев, все NOT_STARTED), Research 167 (28 источников). L1 documentary specification; depends on AL-578.
+
+
+## AL-AR04-580 — Unified Cognitive World Model
+- [AL-AR04-580 — единая модель мира, отношения и динамическое понимание среды](docs/architecture/00AR-04_AL-AR04-580_UNIFIED_COGNITIVE_WORLD_MODEL_RELATIONAL_REALITY_REPRESENTATION_DYNAMIC_ENVIRONMENT_UNDERSTANDING.md) — 40 процедур, 275 инвариантов, 15 read-only views, EXP-580 (120 сценариев, все NOT_STARTED), Research 168 (28 источников). L1 documentary specification; depends on AL-579.
