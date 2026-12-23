@@ -97,11 +97,4 @@ The test is authored but not executed. Local PHP 8.4.24 has PDO and Sodium; pdo_
 
 ## 9. Next required stage
 
-AL-272-99 must bind the operation transaction writer to the exact registered contract hash:
-1. require assertRegistered() output, not raw caller-provided manifest;
-2. validate the full provenance result and current authorization gates;
-3. derive all participant writes and expected events from the registered contract;
-4. reject any changed participant, version, event payload, Receipt identity, or hash;
-5. embed contract ID/hash and registration event ID/hash in Receipt content before calculating Receipt content hash;
-6. update AL-272-94 reconciliation to verify this Receipt binding;
-7. add crash tests proving that the exact pre-registered intent survives failure and recovery.
+AL-272-99 first established the acyclic staged commitment protocol. It does not yet execute the operation. AL-273-00 must version and integrate this protocol across contract creation, registration, Receipt writing, snapshot reading, and AL-272-94 reconciliation. Only after those components agree on the same binding semantics, and a distinct verified execution authorization exists, may a transaction executor be introduced. The registration event hash is external proof and must not be embedded in the Receipt content whose hash was committed before registration.
