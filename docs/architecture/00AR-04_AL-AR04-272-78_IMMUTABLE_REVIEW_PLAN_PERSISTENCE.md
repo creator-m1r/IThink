@@ -79,7 +79,7 @@ This is a snapshot of the planner inputs, not a claim that the owner or competen
 
 - `Analysis/ReviewPlanPersistenceService.php` — deterministic immutable storage, idempotent retry, exact revision read-back.
 - `ImpactReviewRoutePlanner` now returns `routing_policy_snapshot` containing the exact owner directory and competency registry used for the plan.
-- Test fixture: `tests/al272_78_review_plan_persistence.php` — 12 authored assertions, NOT_RUN.
+- Test fixture: `tests/al272_78_review_plan_persistence.php` — 13 authored assertions, NOT_RUN.
 
 ## 8. Acceptance invariants
 
@@ -98,6 +98,7 @@ This is a snapshot of the planner inputs, not a claim that the owner or competen
 13. Persistence does not dispatch review tasks.
 14. Persistence does not request or imply human approval.
 15. Scientific truth and canonical promotion remain unchanged.
+16. Recovered route plan is revalidated against its embedded assessment digest and registry snapshot.
 
 ## 9. Verification state
 
