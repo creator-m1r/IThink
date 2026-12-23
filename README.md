@@ -854,3 +854,15 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Added architecture specification `docs/architecture/00AR-04_AL-AR04-272-91_TRANSACTIONAL_RECOVERY_EXECUTOR_EVIDENCE_ASSEMBLY.md` and 30-scenario plan `docs/experiments/215_AL272_91_READ_ONLY_RECOVERY_SNAPSHOT_BUILDER.md`.
 - Important limitation: Memory Core currently exposes per-record CAS, not an atomic multi-record transaction. The mutating transactional recovery executor and immutable recovery receipt are therefore DEFERRED; no sequential per-record writes are mislabeled as one transaction.
 - PHP lint/runtime NOT_RUN; EXP-215 NOT_STARTED; CI NOT_INVOKED; no external calls.
+
+
+### AL-272-92 — Memory Core atomic multi-record transaction boundary
+
+- Added `MemoryRepository::transaction()` as the root SQLite transaction owner.
+- Existing mutators now use nested SAVEPOINT scopes when called inside the root transaction; only the outer transaction commits. Namespace creation in `storeRecord()` is inside its mutation scope.
+- Added `MemoryTransactionContext`, a narrow local persistence capability exposing exact reads, record creation, and CAS updates without PDO or transaction controls.
+- CAS conflicts through the context throw and therefore abort the complete outer transaction unless deliberately caught by the caller.
+- Added `AGI_php/tests/al272_92_memory_core_atomic_transaction.php` with 22 authored assertions (NOT_RUN).
+- Added architecture specification `docs/architecture/00AR-04_AL-AR04-272-92_MEMORY_CORE_ATOMIC_MULTI_RECORD_TRANSACTION_BOUNDARY.md` and 38-scenario plan `docs/experiments/216_AL272_92_MEMORY_CORE_ATOMIC_MULTI_RECORD_TRANSACTION.md`.
+- Crash/SIGKILL, DELETE/WAL multiprocess contention, and commit-acknowledgement ambiguity remain planned, not tested. PHP lint/runtime NOT_RUN; CI NOT_INVOKED.
+- Transaction callbacks are local-only by contract. No network, adapter, filesystem, or process side effect may be performed inside a SQLite transaction.
