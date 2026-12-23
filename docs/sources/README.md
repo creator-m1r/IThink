@@ -151,3 +151,5 @@
 - [73_TEMPORAL_CONTEXT_REINSTATEMENT_EPISODIC_RETRIEVAL_AND_RECONSTRUCTIVE_TIME.md](73_TEMPORAL_CONTEXT_REINSTATEMENT_EPISODIC_RETRIEVAL_AND_RECONSTRUCTIVE_TIME.md) — temporal context reinstatement, episodic retrieval, source/context reconstruction and reconstructive temporal memory; AL-AR04-374.
 
 - [74_METAMEMORY_PROSPECTIVE_RETRIEVAL_JUDGMENTS_AND_HISTORICAL_SELF_KNOWLEDGE.md](74_METAMEMORY_PROSPECTIVE_RETRIEVAL_JUDGMENTS_AND_HISTORICAL_SELF_KNOWLEDGE.md) — metamemory, monitoring/control, prospective retrieval judgments, confidence targets and historical self-knowledge claim boundaries; AL-AR04-375.
+
+- [75_METACOGNITIVE_MEASUREMENT_UNAWARENESS_OOD_AND_RESIDUAL_IGNORANCE.md](75_METACOGNITIVE_MEASUREMENT_UNAWARENESS_OOD_AND_RESIDUAL_IGNORANCE.md) — метапознавательные ограничения измерения, различие uncertainty/unawareness, OOD detection, dataset shift, независимость challenge-методов и residual ignorance; AL-AR04-376.
