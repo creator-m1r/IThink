@@ -253,3 +253,5 @@ Research index registration
 | [81_METACOGNITIVE_MONITORING_RECURSIVE_REASONING_SELF_CORRECTION.md](81_METACOGNITIVE_MONITORING_RECURSIVE_REASONING_SELF_CORRECTION.md) | Метакогнитивный мониторинг и контроль, meta-reasoning, error/conflict monitoring, belief revision, truth-maintenance, калибровка уверенности, научная фальсификация, отрицательные результаты и правила остановки; AL-AR04-561 |
 
 | [150_BELIEF_REVISION_PARACONSISTENT_REASONING_EPISTEMIC_CONSISTENCY.md](150_BELIEF_REVISION_PARACONSISTENT_REASONING_EPISTEMIC_CONSISTENCY.md) | AGM belief revision, truth-maintenance systems, paraconsistent and four-valued logic, epistemic entrenchment, dynamic epistemic logic, provenance and knowledge graphs; AL-AR04-562 |
+
+| [151_CONCEPT_FORMATION_ONTOLOGY_LEARNING_ABSTRACTION.md](151_CONCEPT_FORMATION_ONTOLOGY_LEARNING_ABSTRACTION.md) | Concept formation, conceptual clustering, prototypes and exemplars, analogy, ontology learning, description logics, knowledge graphs, RDF/SKOS and provenance; AL-AR04-563 |
