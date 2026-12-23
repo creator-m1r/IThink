@@ -416,3 +416,8 @@ AL-524 owns general information-gap detection, attention allocation and permitte
 ## AL-525 interface — learned regularities are not established hypotheses
 
 AL-525 may propose patterns, candidate rules and unresolved questions from linked episodes. AL-519 retains scientific hypothesis formation, discriminating tests and experimental orchestration. Consolidation does not establish a hypothesis or authorize an experiment; counterexamples and scope limits must travel with every candidate pattern.
+
+
+## AL-526 interface — scientific goals and experiment requests
+
+AL-526 may create epistemic goals and propose experiment-related subgoals. AL-519 retains hypothesis lifecycle, discriminating-test design and scientific experiment orchestration. A plan can request an experiment but cannot authorize or execute it. Test results return with provenance and uncertainty before a plan assumption is updated.
