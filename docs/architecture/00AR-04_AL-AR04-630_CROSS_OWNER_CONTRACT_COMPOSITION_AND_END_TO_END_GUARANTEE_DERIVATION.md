@@ -125,7 +125,7 @@ No global composition cache, contract registry, proof database, solver, interfac
 
 **Inputs:** Canonical owner/contract/interface/configuration references; typed assumptions and guarantees; exact topology; environment and requested property; AL-602/625/628/629 receipts where applicable.
 
-**Operations:** Resolve and pin exact revisions; evaluate typed semantics and proof obligations for this procedure; preserve scope, modality, uncertainty and failure assumptions; retain source-native evidence and unresolved conditions.
+**Operations:** Create a stable candidate identity; state one requested property in typed, bounded terms; declare assessment purpose, consumer, environment boundary, exclusions and mandatory participants; reject compound requests that conflate non-equivalent properties..
 
 **Output:** CCCA/CPM.
 
@@ -139,7 +139,7 @@ No global composition cache, contract registry, proof database, solver, interfac
 
 **Inputs:** Canonical owner/contract/interface/configuration references; typed assumptions and guarantees; exact topology; environment and requested property; AL-602/625/628/629 receipts where applicable.
 
-**Operations:** Resolve and pin exact revisions; evaluate typed semantics and proof obligations for this procedure; preserve scope, modality, uncertainty and failure assumptions; retain source-native evidence and unresolved conditions.
+**Operations:** Resolve every participant reference through its declared canonical owner; pin contract, interface, schema, implementation and configuration revisions; record immutable digests and resolution time; mark unresolved, ambiguous or mutable references VERSION_UNBOUND..
 
 **Output:** Pinned participant manifest.
 
@@ -153,7 +153,7 @@ No global composition cache, contract registry, proof database, solver, interfac
 
 **Inputs:** Canonical owner/contract/interface/configuration references; typed assumptions and guarantees; exact topology; environment and requested property; AL-602/625/628/629 receipts where applicable.
 
-**Operations:** Resolve and pin exact revisions; evaluate typed semantics and proof obligations for this procedure; preserve scope, modality, uncertainty and failure assumptions; retain source-native evidence and unresolved conditions.
+**Operations:** Read native assumption and guarantee predicates without rewriting their semantics; extract type, modality, quantifiers, units, scope, horizon, conditions, uncertainty and failure behavior; retain source predicate references and mark predicates that cannot be compared losslessly..
 
 **Output:** Typed TAP/TGP.
 
@@ -167,7 +167,7 @@ No global composition cache, contract registry, proof database, solver, interfac
 
 **Inputs:** Canonical owner/contract/interface/configuration references; typed assumptions and guarantees; exact topology; environment and requested property; AL-602/625/628/629 receipts where applicable.
 
-**Operations:** Resolve and pin exact revisions; evaluate typed semantics and proof obligations for this procedure; preserve scope, modality, uncertainty and failure assumptions; retain source-native evidence and unresolved conditions.
+**Operations:** Construct directed producer-to-consumer edges from declared endpoints; distinguish data, control, temporal and causal relations; enumerate feedback, fan-in, fan-out and shared-resource edges; reject inferred edges based only on names or temporal proximity..
 
 **Output:** COR topology and ICM input.
 
@@ -181,7 +181,7 @@ No global composition cache, contract registry, proof database, solver, interfac
 
 **Inputs:** Canonical owner/contract/interface/configuration references; typed assumptions and guarantees; exact topology; environment and requested property; AL-602/625/628/629 receipts where applicable.
 
-**Operations:** Resolve and pin exact revisions; evaluate typed semantics and proof obligations for this procedure; preserve scope, modality, uncertainty and failure assumptions; retain source-native evidence and unresolved conditions.
+**Operations:** For each directed edge, compare semantic type, schema version, units, coordinate frame, cardinality, nullability, modality, security label and error/timeout semantics; require an owner-backed transformation contract for every conversion and prove preservation of required predicates..
 
 **Output:** ICM per-edge disposition.
 
@@ -195,7 +195,7 @@ No global composition cache, contract registry, proof database, solver, interfac
 
 **Inputs:** Canonical owner/contract/interface/configuration references; typed assumptions and guarantees; exact topology; environment and requested property; AL-602/625/628/629 receipts where applicable.
 
-**Operations:** Resolve and pin exact revisions; evaluate typed semantics and proof obligations for this procedure; preserve scope, modality, uncertainty and failure assumptions; retain source-native evidence and unresolved conditions.
+**Operations:** Resolve the authority that owns each assumption; bind its original justification, evidence, validity interval, revocation state and discharge event; distinguish owner declaration from independent support and preserve ownership conflicts as unresolved..
 
 **Output:** AODR per mandatory assumption.
 
@@ -209,7 +209,7 @@ No global composition cache, contract registry, proof database, solver, interfac
 
 **Inputs:** Canonical owner/contract/interface/configuration references; typed assumptions and guarantees; exact topology; environment and requested property; AL-602/625/628/629 receipts where applicable.
 
-**Operations:** Resolve and pin exact revisions; evaluate typed semantics and proof obligations for this procedure; preserve scope, modality, uncertainty and failure assumptions; retain source-native evidence and unresolved conditions.
+**Operations:** Enumerate external actors, services, operators, infrastructure, shared resources, environmental conditions and hidden dependencies that can affect the requested property; compare them with the declared boundary and produce explicit residual-environment obligations for omissions..
 
 **Output:** ECA and residual-environment obligations.
 
@@ -223,7 +223,7 @@ No global composition cache, contract registry, proof database, solver, interfac
 
 **Inputs:** Canonical owner/contract/interface/configuration references; typed assumptions and guarantees; exact topology; environment and requested property; AL-602/625/628/629 receipts where applicable.
 
-**Operations:** Resolve and pin exact revisions; evaluate typed semantics and proof obligations for this procedure; preserve scope, modality, uncertainty and failure assumptions; retain source-native evidence and unresolved conditions.
+**Operations:** For every mandatory consumer assumption, identify candidate upstream guarantees and environment premises; prove typed implication with matching scope, time horizon and configuration; do not count the assumption itself or a merely similar label as its support..
 
 **Output:** ASO per mandatory assumption.
 
@@ -237,7 +237,7 @@ No global composition cache, contract registry, proof database, solver, interfac
 
 **Inputs:** Canonical owner/contract/interface/configuration references; typed assumptions and guarantees; exact topology; environment and requested property; AL-602/625/628/629 receipts where applicable.
 
-**Operations:** Resolve and pin exact revisions; evaluate typed semantics and proof obligations for this procedure; preserve scope, modality, uncertainty and failure assumptions; retain source-native evidence and unresolved conditions.
+**Operations:** For every required intermediate property, construct a derivation from exact producer guarantees and discharged assumptions; check logical implication, quantifier direction, units, scope narrowing and failure conditions; retain countermodels or missing premises when entailment fails..
 
 **Output:** GEO per required property transition.
 
@@ -251,7 +251,7 @@ No global composition cache, contract registry, proof database, solver, interfac
 
 **Inputs:** Canonical owner/contract/interface/configuration references; typed assumptions and guarantees; exact topology; environment and requested property; AL-602/625/628/629 receipts where applicable.
 
-**Operations:** Resolve and pin exact revisions; evaluate typed semantics and proof obligations for this procedure; preserve scope, modality, uncertainty and failure assumptions; retain source-native evidence and unresolved conditions.
+**Operations:** Order sequential participants and verify each predecessor postcondition entails the next participant's precondition after the exact interface transformation; propagate failure, timeout, cancellation and partial-result semantics across every boundary..
 
 **Output:** Sequential proof obligations.
 
@@ -265,7 +265,7 @@ No global composition cache, contract registry, proof database, solver, interfac
 
 **Inputs:** Canonical owner/contract/interface/configuration references; typed assumptions and guarantees; exact topology; environment and requested property; AL-602/625/628/629 receipts where applicable.
 
-**Operations:** Resolve and pin exact revisions; evaluate typed semantics and proof obligations for this procedure; preserve scope, modality, uncertainty and failure assumptions; retain source-native evidence and unresolved conditions.
+**Operations:** Identify concurrently executing participants and shared mutable state/resources; analyze interference, race conditions, isolation, capacity, fairness and joint assumptions; do not infer parallel composition from independent local correctness..
 
 **Output:** Parallel obligations and interaction findings.
 
@@ -279,7 +279,7 @@ No global composition cache, contract registry, proof database, solver, interfac
 
 **Inputs:** Canonical owner/contract/interface/configuration references; typed assumptions and guarantees; exact topology; environment and requested property; AL-602/625/628/629 receipts where applicable.
 
-**Operations:** Resolve and pin exact revisions; evaluate typed semantics and proof obligations for this procedure; preserve scope, modality, uncertainty and failure assumptions; retain source-native evidence and unresolved conditions.
+**Operations:** Identify feedback strongly connected components; select an explicitly supported fixed-point or circular assume-guarantee rule; prove its side conditions and grounded base obligations; otherwise classify the cycle CIRCULARITY_UNRESOLVED..
 
 **Output:** CWA and cycle-specific obligations.
 
@@ -293,7 +293,7 @@ No global composition cache, contract registry, proof database, solver, interfac
 
 **Inputs:** Canonical owner/contract/interface/configuration references; typed assumptions and guarantees; exact topology; environment and requested property; AL-602/625/628/629 receipts where applicable.
 
-**Operations:** Resolve and pin exact revisions; evaluate typed semantics and proof obligations for this procedure; preserve scope, modality, uncertainty and failure assumptions; retain source-native evidence and unresolved conditions.
+**Operations:** Compare source and target contract revisions in both directions required by refinement: target assumptions must not be stronger than the available environment, and target guarantees must entail the required source guarantees; preserve interface and failure-semantic compatibility..
 
 **Output:** CRR and revalidation obligations.
 
@@ -307,7 +307,7 @@ No global composition cache, contract registry, proof database, solver, interfac
 
 **Inputs:** Canonical owner/contract/interface/configuration references; typed assumptions and guarantees; exact topology; environment and requested property; AL-602/625/628/629 receipts where applicable.
 
-**Operations:** Resolve and pin exact revisions; evaluate typed semantics and proof obligations for this procedure; preserve scope, modality, uncertainty and failure assumptions; retain source-native evidence and unresolved conditions.
+**Operations:** Compose fault models across edges; trace propagation, containment, fallback, degraded modes, recovery and partial availability; calculate no aggregate reliability unless probability spaces, dependence and population assumptions are explicit..
 
 **Output:** FDCR and failure-specific GEOs.
 
@@ -321,7 +321,7 @@ No global composition cache, contract registry, proof database, solver, interfac
 
 **Inputs:** Canonical owner/contract/interface/configuration references; typed assumptions and guarantees; exact topology; environment and requested property; AL-602/625/628/629 receipts where applicable.
 
-**Operations:** Resolve and pin exact revisions; evaluate typed semantics and proof obligations for this procedure; preserve scope, modality, uncertainty and failure assumptions; retain source-native evidence and unresolved conditions.
+**Operations:** Build a temporal/resource constraint model from owner-declared bounds; check clock domains, latency composition, deadlines, concurrency, capacity, contention, fairness and reservation assumptions; keep unknown bounds unresolved rather than inventing budgets..
 
 **Output:** TRBC and temporal/resource obligations.
 
@@ -335,7 +335,7 @@ No global composition cache, contract registry, proof database, solver, interfac
 
 **Inputs:** Canonical owner/contract/interface/configuration references; typed assumptions and guarantees; exact topology; environment and requested property; AL-602/625/628/629 receipts where applicable.
 
-**Operations:** Resolve and pin exact revisions; evaluate typed semantics and proof obligations for this procedure; preserve scope, modality, uncertainty and failure assumptions; retain source-native evidence and unresolved conditions.
+**Operations:** Identify each uncertainty representation and its semantics; distinguish aleatoric, epistemic, interval, statistical and logical uncertainty; compose only under declared dependence/calibration assumptions and reject unsupported independence or probability aggregation..
 
 **Output:** UCA and uncertainty derivation.
 
@@ -349,7 +349,7 @@ No global composition cache, contract registry, proof database, solver, interfac
 
 **Inputs:** Canonical owner/contract/interface/configuration references; typed assumptions and guarantees; exact topology; environment and requested property; AL-602/625/628/629 receipts where applicable.
 
-**Operations:** Resolve and pin exact revisions; evaluate typed semantics and proof obligations for this procedure; preserve scope, modality, uncertainty and failure assumptions; retain source-native evidence and unresolved conditions.
+**Operations:** Map safety, security, privacy, integrity, confidentiality and authority obligations across each boundary; verify noninterference and information-flow constraints where specified; preserve distinct property classes and route canonical decisions to their owners..
 
 **Output:** SSCA and owner-routed obligations.
 
@@ -363,7 +363,7 @@ No global composition cache, contract registry, proof database, solver, interfac
 
 **Inputs:** Canonical owner/contract/interface/configuration references; typed assumptions and guarantees; exact topology; environment and requested property; AL-602/625/628/629 receipts where applicable.
 
-**Operations:** Resolve and pin exact revisions; evaluate typed semantics and proof obligations for this procedure; preserve scope, modality, uncertainty and failure assumptions; retain source-native evidence and unresolved conditions.
+**Operations:** Consume exact AL-629 causal lineage and visibility receipts for required paths; verify that predecessor evidence is causally closed and version-compatible; distinguish causal compatibility from provenance, trace correlation and consistency guarantees..
 
 **Output:** CCA with exact AL-629/628 receipts.
 
@@ -377,7 +377,7 @@ No global composition cache, contract registry, proof database, solver, interfac
 
 **Inputs:** Canonical owner/contract/interface/configuration references; typed assumptions and guarantees; exact topology; environment and requested property; AL-602/625/628/629 receipts where applicable.
 
-**Operations:** Resolve and pin exact revisions; evaluate typed semantics and proof obligations for this procedure; preserve scope, modality, uncertainty and failure assumptions; retain source-native evidence and unresolved conditions.
+**Operations:** Resolve owner-native AL-602 verification receipts; compare method, claim, artifact, scope, status, limitations and independence semantics; reject lossy status mapping and do not treat a receipt as permission or universal proof..
 
 **Output:** VSC and semantic mapping findings.
 
@@ -391,7 +391,7 @@ No global composition cache, contract registry, proof database, solver, interfac
 
 **Inputs:** Canonical owner/contract/interface/configuration references; typed assumptions and guarantees; exact topology; environment and requested property; AL-602/625/628/629 receipts where applicable.
 
-**Operations:** Resolve and pin exact revisions; evaluate typed semantics and proof obligations for this procedure; preserve scope, modality, uncertainty and failure assumptions; retain source-native evidence and unresolved conditions.
+**Operations:** Build a directed graph of assumption and proof dependencies solely as an assessment-local representation; detect cycles, identify independent base premises, and verify any declared circular rule's soundness conditions; do not create or persist a second canonical dependency graph..
 
 **Output:** CWA with cycle classifications.
 
@@ -405,7 +405,7 @@ No global composition cache, contract registry, proof database, solver, interfac
 
 **Inputs:** Canonical owner/contract/interface/configuration references; typed assumptions and guarantees; exact topology; environment and requested property; AL-602/625/628/629 receipts where applicable.
 
-**Operations:** Resolve and pin exact revisions; evaluate typed semantics and proof obligations for this procedure; preserve scope, modality, uncertainty and failure assumptions; retain source-native evidence and unresolved conditions.
+**Operations:** Evaluate whether the chosen composition operator is associative, commutative or order-sensitive under the exact declared semantics; compare alternative parenthesizations only when a theorem permits it; preserve evaluation order where reassociation is not proven..
 
 **Output:** Composition algebra assessment.
 
@@ -419,7 +419,7 @@ No global composition cache, contract registry, proof database, solver, interfac
 
 **Inputs:** Canonical owner/contract/interface/configuration references; typed assumptions and guarantees; exact topology; environment and requested property; AL-602/625/628/629 receipts where applicable.
 
-**Operations:** Resolve and pin exact revisions; evaluate typed semantics and proof obligations for this procedure; preserve scope, modality, uncertainty and failure assumptions; retain source-native evidence and unresolved conditions.
+**Operations:** Compose nonfunctional properties separately, including latency, throughput, capacity, availability, durability, maintainability and resource use; state trade-offs and Pareto constraints without collapsing unlike dimensions into one score..
 
 **Output:** Property-specific GEO records.
 
@@ -433,7 +433,7 @@ No global composition cache, contract registry, proof database, solver, interfac
 
 **Inputs:** Canonical owner/contract/interface/configuration references; typed assumptions and guarantees; exact topology; environment and requested property; AL-602/625/628/629 receipts where applicable.
 
-**Operations:** Resolve and pin exact revisions; evaluate typed semantics and proof obligations for this procedure; preserve scope, modality, uncertainty and failure assumptions; retain source-native evidence and unresolved conditions.
+**Operations:** Enumerate finite proof obligations for each requested property; bind every obligation to premises, rule, exact contract digests, model and intended checker; classify obligations as discharged, refuted, open or not applicable with rationale..
 
 **Output:** CPOS with stable identities and dependencies.
 
@@ -447,7 +447,7 @@ No global composition cache, contract registry, proof database, solver, interfac
 
 **Inputs:** Canonical owner/contract/interface/configuration references; typed assumptions and guarantees; exact topology; environment and requested property; AL-602/625/628/629 receipts where applicable.
 
-**Operations:** Resolve and pin exact revisions; evaluate typed semantics and proof obligations for this procedure; preserve scope, modality, uncertainty and failure assumptions; retain source-native evidence and unresolved conditions.
+**Operations:** Check admissibility of each proof/evidence item against AL-599/602/626 semantics; verify artifact integrity, checker identity, version, assumptions, scope, independence and reproducibility boundary; reject stale, circular or producer-self-certified evidence where independence is required..
 
 **Output:** PEB entries and obligation dispositions.
 
@@ -461,7 +461,7 @@ No global composition cache, contract registry, proof database, solver, interfac
 
 **Inputs:** Canonical owner/contract/interface/configuration references; typed assumptions and guarantees; exact topology; environment and requested property; AL-602/625/628/629 receipts where applicable.
 
-**Operations:** Resolve and pin exact revisions; evaluate typed semantics and proof obligations for this procedure; preserve scope, modality, uncertainty and failure assumptions; retain source-native evidence and unresolved conditions.
+**Operations:** Construct the top-level derivation tree from only discharged premises and sound composition rules; verify every leaf and inference step; derive the narrowest justified property and scope; return GUARANTEE_NOT_ENTAILED when any mandatory premise is missing..
 
 **Output:** TLGD and bounded composition verdict.
 
@@ -475,7 +475,7 @@ No global composition cache, contract registry, proof database, solver, interfac
 
 **Inputs:** Canonical owner/contract/interface/configuration references; typed assumptions and guarantees; exact topology; environment and requested property; AL-602/625/628/629 receipts where applicable.
 
-**Operations:** Resolve and pin exact revisions; evaluate typed semantics and proof obligations for this procedure; preserve scope, modality, uncertainty and failure assumptions; retain source-native evidence and unresolved conditions.
+**Operations:** Compare current participant, topology, adapter, environment, assumption, guarantee, proof-model and configuration revisions with the pinned validity envelope; identify exactly which obligations are affected; invalidate only proven dependents and request targeted recomposition..
 
 **Output:** CVE and CDIA.
 
@@ -489,7 +489,7 @@ No global composition cache, contract registry, proof database, solver, interfac
 
 **Inputs:** Canonical owner/contract/interface/configuration references; typed assumptions and guarantees; exact topology; environment and requested property; AL-602/625/628/629 receipts where applicable.
 
-**Operations:** Resolve and pin exact revisions; evaluate typed semantics and proof obligations for this procedure; preserve scope, modality, uncertainty and failure assumptions; retain source-native evidence and unresolved conditions.
+**Operations:** Create a consumer-scoped receipt containing verdict, exact revisions, supported property, restrictions, validity, unresolved obligations and evidence references; assemble a challenge bundle and ensure consumers cannot interpret the receipt as authorization, certification or broader proof..
 
 **Output:** CCAR and CACB.
 
