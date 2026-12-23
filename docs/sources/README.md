@@ -299,3 +299,5 @@ Research index registration
 | [172_FORMAL_REASONING_HYPOTHESIS_MANAGEMENT_ARGUMENTATION_AND_PROOF_CHECKING.md](172_FORMAL_REASONING_HYPOTHESIS_MANAGEMENT_ARGUMENTATION_AND_PROOF_CHECKING.md) | Формальные системы вывода, гипотезы, аргументация, причинное и вероятностное рассуждение, SAT/SMT и проверка доказательств; AL-AR04-584 |
 
 | [173_DECISION_ANALYSIS_MULTICRITERIA_RISK_AND_GOVERNED_PLANNING.md](173_DECISION_ANALYSIS_MULTICRITERIA_RISK_AND_GOVERNED_PLANNING.md) | Теория решений, многокритериальный выбор, анализ рисков, ценность информации, ограниченная рациональность и управляемое планирование; AL-AR04-585 |
+
+| [174_AGENT_AUTHORIZATION_PRIVILEGE_LIFECYCLE_POLICY_ENFORCEMENT_FUNCTIONAL_SAFETY.md](174_AGENT_AUTHORIZATION_PRIVILEGE_LIFECYCLE_POLICY_ENFORCEMENT_FUNCTIONAL_SAFETY.md) | Авторизация AI-агентов, управление привилегиями, PDP/PEP, Zero Trust, JIT grants, функциональная безопасность и промышленные роботы; AL-AR04-586 |
