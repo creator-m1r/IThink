@@ -5,6 +5,7 @@ require_once __DIR__ . '/../src/autoload.php';
 
 use IThink\AgiPhp\Analysis\CanonicalOwnerResolver;
 use IThink\AgiPhp\Analysis\CompetencyRequirementResolver;
+use IThink\AgiPhp\Analysis\CompetencyRequirementResolver;
 use IThink\AgiPhp\Analysis\ImpactReviewRoutePlanner;
 use IThink\AgiPhp\Analysis\ReviewObligationBuilder;
 use IThink\AgiPhp\Analysis\ReviewRouteConflictAnalyzer;
@@ -109,4 +110,17 @@ $duplicate=$result['obligations'][0];
 $conflict=$conflictAnalyzer->analyze([$duplicate,$duplicate]);
 al27277Check($conflict['conflicts_present']===true,'duplicate obligation records are surfaced as conflicts');
 
-echo "AL-272-77 ImpactReviewRoutePlanner: PASS (13 assertions)\n";
+$mixedTaxonomy=$competencies;
+$mixedTaxonomy['experimental-design']['taxonomy_version']='2.0.0';
+$mixedResult=$planner->plan($assessment,$owners,$mixedTaxonomy);
+al27277Check($mixedResult['counts']['blocked_proposals']===1,'mixed competency taxonomy versions block proposal readiness');
+
+$emptyCompetencyRejected=false;
+try {
+    (new CompetencyRequirementResolver())->resolve([],[]);
+} catch(InvalidArgumentException) {
+    $emptyCompetencyRejected=true;
+}
+al27277Check($emptyCompetencyRejected,'direct competency resolution rejects an empty requirement list');
+
+echo "AL-272-77 ImpactReviewRoutePlanner: PASS (15 assertions)\n";
