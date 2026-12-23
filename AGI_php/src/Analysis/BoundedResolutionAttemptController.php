@@ -44,6 +44,115 @@ final class BoundedResolutionAttemptController
     }
 
     /**
+     * Read-only preflight. It determines whether the next invocation would
+     * contact the owner, wait, return a prior result, or stop for review.
+     * It never reserves an attempt and must be followed by runNext() only
+     * after the caller has passed owner admission controls.
+     *
+     * @param array{owner_id:string,object_type:string,stable_id:string,revision_id:int} $objectRef
+     * @param array<string,int> $policy
+     * @return array<string,mixed>
+     */
+    public function inspectNext(
+        array $objectRef,
+        string $expectedContentHash,
+        string $resolutionRunId,
+        string $actor,
+        string $now,
+        array $policy = []
+    ): array {
+        $this->assertObjectRef($objectRef);
+        if (preg_match('/\\A[a-f0-9]{64}\\z/', $expectedContentHash) !== 1
+            || preg_match('/\\A[a-zA-Z0-9._:-]{1,128}\\z/', $resolutionRunId) !== 1
+            || trim($actor) === '' || strlen($actor) > 256) {
+            throw new InvalidArgumentException('AL27285_PREFLIGHT_INPUT_INVALID');
+        }
+        $nowUtc = $this->parseTimestamp($now);
+        $normalizedPolicy = $this->normalizePolicy($policy);
+        $campaignBody = [
+            'schema_version' => self::SCHEMA_VERSION,
+            'object_ref' => $objectRef,
+            'expected_content_hash' => $expectedContentHash,
+            'resolution_run_id' => $resolutionRunId,
+            'policy' => $normalizedPolicy,
+        ];
+        $campaignKey = hash('sha256', MemoryRepository::encodeCanonical($campaignBody));
+
+        for ($attemptNo = 1; $attemptNo <= $normalizedPolicy['max_attempts']; $attemptNo++) {
+            $intentId = $this->intentId($campaignKey, $attemptNo);
+            $outcomeId = $this->outcomeId($intentId);
+            $outcomeRecord = $this->readVerifiedRecord($outcomeId, self::OUTCOME_TYPE);
+            if ($outcomeRecord !== null) {
+                $outcome = $outcomeRecord['content'];
+                if (($outcome['campaign_key'] ?? null) !== $campaignKey
+                    || ($outcome['attempt_no'] ?? null) !== $attemptNo
+                    || ($outcome['intent_id'] ?? null) !== $intentId
+                    || ($outcome['object_ref'] ?? null) !== $objectRef
+                    || ($outcome['expected_content_hash'] ?? null) !== $expectedContentHash) {
+                    throw new InvalidArgumentException('AL27285_OUTCOME_IDENTITY_MISMATCH');
+                }
+                $decision = $outcome['decision'] ?? null;
+                if ($decision === 'SUCCEEDED') return ['status' => 'ALREADY_SUCCEEDED', 'campaign_key' => $campaignKey];
+                if ($decision === 'TERMINAL_FAILURE') return ['status' => 'ALREADY_TERMINAL', 'campaign_key' => $campaignKey];
+                if ($decision !== 'RETRY_SCHEDULED') throw new InvalidArgumentException('AL27285_OUTCOME_DECISION_INVALID');
+                if ($attemptNo >= $normalizedPolicy['max_attempts']) {
+                    return ['status' => 'RETRY_BUDGET_EXHAUSTED', 'campaign_key' => $campaignKey];
+                }
+                $notBefore = $this->parseTimestamp((string) ($outcome['next_attempt_not_before'] ?? ''));
+                if ($nowUtc < $notBefore) {
+                    return [
+                        'status' => 'WAITING_UNTIL',
+                        'campaign_key' => $campaignKey,
+                        'attempt_no' => $attemptNo,
+                        'next_attempt_not_before' => $outcome['next_attempt_not_before'],
+                        'attempt_executed' => false,
+                    ];
+                }
+                continue;
+            }
+
+            $intentRecord = $this->readVerifiedRecord($intentId, self::INTENT_TYPE);
+            if ($intentRecord !== null) {
+                $intentContent = $intentRecord['content'];
+                if (($intentContent['campaign_key'] ?? null) !== $campaignKey
+                    || ($intentContent['attempt_no'] ?? null) !== $attemptNo
+                    || ($intentContent['object_ref'] ?? null) !== $objectRef
+                    || ($intentContent['expected_content_hash'] ?? null) !== $expectedContentHash) {
+                    throw new InvalidArgumentException('AL27285_INTENT_IDENTITY_MISMATCH');
+                }
+                return [
+                    'status' => 'ATTEMPT_OUTCOME_UNKNOWN',
+                    'campaign_key' => $campaignKey,
+                    'attempt_no' => $attemptNo,
+                    'attempt_id' => $intentId,
+                    'automatic_replay' => 'FORBIDDEN',
+                    'recovery' => 'HUMAN_REVIEW_REQUIRED',
+                ];
+            }
+
+            if ($attemptNo > 1) {
+                $firstIntent = $this->readVerifiedRecord($this->intentId($campaignKey, 1), self::INTENT_TYPE);
+                if ($firstIntent === null) throw new InvalidArgumentException('AL27285_FIRST_ATTEMPT_INTENT_MISSING');
+                $startedAt = $this->parseTimestamp((string) ($firstIntent['content']['claimed_at'] ?? ''));
+                $deadline = $startedAt->modify('+' . $normalizedPolicy['max_total_window_seconds'] . ' seconds');
+                if ($nowUtc > $deadline) return ['status' => 'RETRY_WINDOW_EXPIRED', 'campaign_key' => $campaignKey];
+            }
+
+            return [
+                'status' => 'READY_TO_ATTEMPT',
+                'campaign_key' => $campaignKey,
+                'attempt_no' => $attemptNo,
+                'attempt_id' => $intentId,
+                'request_id' => 'r-' . hash('sha256', $campaignKey . ':' . $attemptNo),
+                'object_ref' => $objectRef,
+                'expected_content_hash' => $expectedContentHash,
+                'network_policy_revalidation' => 'REQUIRED_INSIDE_ADAPTER_EACH_CALL',
+            ];
+        }
+        return ['status' => 'RETRY_BUDGET_EXHAUSTED', 'campaign_key' => $campaignKey];
+    }
+
+    /**
      * Execute at most one attempt for one immutable resolution campaign.
      *
      * @param array{owner_id:string,object_type:string,stable_id:string,revision_id:int} $objectRef
@@ -277,7 +386,8 @@ final class BoundedResolutionAttemptController
                 $campaignKey,
                 $attemptNo,
                 $outcome,
-                $responseContent
+                $responseContent,
+                true
             );
         }
 
@@ -429,12 +539,20 @@ final class BoundedResolutionAttemptController
     }
 
     /** @param array<string,mixed> $outcome @return array<string,mixed> */
-    private function result(string $status, string $campaignKey, int $attemptNo, array $outcome, ?array $content): array
+    private function result(
+        string $status,
+        string $campaignKey,
+        int $attemptNo,
+        array $outcome,
+        ?array $content,
+        bool $attemptExecuted = false
+    ): array
     {
         return [
             'status' => $status,
             'campaign_key' => $campaignKey,
             'attempt_no' => $attemptNo,
+            'attempt_executed' => $attemptExecuted,
             'attempt_id' => $outcome['intent_id'] ?? null,
             'outcome_id' => $this->outcomeId((string) ($outcome['intent_id'] ?? '')),
             'diagnostic_code' => $outcome['diagnostic_code'] ?? null,
