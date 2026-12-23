@@ -369,3 +369,7 @@ Research index registration
 ## Research 198 — Evidence dependence, provenance interoperability and scientific replication
 
 - [Research 198](198_EVIDENCE_DEPENDENCE_PROVENANCE_INTEROPERABILITY_SCIENTIFIC_REPLICATION.md) — 10 W3C, National Academies and Cochrane sources; AL-AR04-610.
+
+## Research 199 — Scientific disagreement, heterogeneity, sensitivity and evidence synthesis
+
+- [Research 199](199_SCIENTIFIC_DISAGREEMENT_HETEROGENEITY_SENSITIVITY_EVIDENCE_SYNTHESIS.md) — 10 National Academies and Institute of Medicine sources; AL-AR04-611.
