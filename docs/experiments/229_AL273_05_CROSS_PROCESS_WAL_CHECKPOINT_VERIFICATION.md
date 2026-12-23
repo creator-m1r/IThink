@@ -30,7 +30,7 @@ The test fails closed when a required extension or WAL mode is unavailable. It d
 9. Run PRAGMA integrity_check.
 10. Reopen through the production RecoveryReceiptSnapshotReader using a three-event manifest. Verify the exact historical revision 2, current head 3 for the advanced participant, unchanged hashes, all three event candidates, and the exact Receipt hash.
 
-## Expected assertions\n\n22 assertion executions are authored: 3 fixture CAS checks, 8 process/checkpoint/snapshot setup checks, 9 per-participant checks, and 1 Receipt hash check. They remain NOT_RUN until executed in an environment with the required extensions.\n\n## Expected invariants
+## Expected assertions\n\n22 assertion executions are authored: 3 fixture CAS checks, 9 process/checkpoint/snapshot checks, 9 per-participant checks, and 1 Receipt hash check. They remain NOT_RUN until executed in an environment with the required extensions.\n\n## Expected invariants
 
 - A reader transaction does not mix a later committed head into its already-established WAL snapshot.
 - A writer can commit a newer revision while a WAL reader remains active.
