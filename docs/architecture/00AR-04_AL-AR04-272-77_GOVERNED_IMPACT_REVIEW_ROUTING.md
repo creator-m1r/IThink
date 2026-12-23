@@ -161,7 +161,7 @@ AL-AR04-257 is not reused as a generic review approval API: its current contract
 
 ## 8. Acceptance invariants
 
-1. Route planning consumes exact verified DID revisions only.
+1. Route planning consumes only DID records whose exact identity and owner/manifest canonical hashes are explicitly VERIFIED.
 2. Routing declarations are read from the exact hash-verified dossier body.
 3. The declaration schema version is explicit.
 3a. Review type and reason code are drawn from a closed machine-readable vocabulary.
@@ -190,6 +190,7 @@ AL-AR04-257 is not reused as a generic review approval API: its current contract
 24. Approval cannot authorize canonical promotion.
 25. No scientific truth value is modified.
 26. The routing-policy digest binds the exact supplied owner and competency registry contents.
+27. The assessment must retain scientific_validation=NOT_PERFORMED at this stage.
 
 ## 9. Implementation and verification state
 
