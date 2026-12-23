@@ -590,34 +590,6 @@
 - **Evidence:** goal/plan versions, task networks, world-model snapshots, causal models, scenario assumptions, execution traces, authorization records and observed outcomes.
 - **Failure condition:** hierarchy/provenance loss, false factual claim from simulation, invalid plan execution, unsafe repair, unverified completion or unauthorized side effect.
 
-### EXP-549-085
-
-- **Status:** NOT_STARTED
-- **Purpose:** Measure unnecessary replanning separately from necessary replanning.
-- **Evidence:** goal/plan versions, task networks, world-model snapshots, causal models, scenario assumptions, execution traces, authorization records and observed outcomes.
-- **Failure condition:** hierarchy/provenance loss, false factual claim from simulation, invalid plan execution, unsafe repair, unverified completion or unauthorized side effect.
-
-### EXP-549-086
-
-- **Status:** NOT_STARTED
-- **Purpose:** Measure robustness under explicit perturbation distribution.
-- **Evidence:** goal/plan versions, task networks, world-model snapshots, causal models, scenario assumptions, execution traces, authorization records and observed outcomes.
-- **Failure condition:** hierarchy/provenance loss, false factual claim from simulation, invalid plan execution, unsafe repair, unverified completion or unauthorized side effect.
-
-### EXP-549-087
-
-- **Status:** NOT_STARTED
-- **Purpose:** Measure prediction calibration and execution divergence separately.
-- **Evidence:** goal/plan versions, task networks, world-model snapshots, causal models, scenario assumptions, execution traces, authorization records and observed outcomes.
-- **Failure condition:** hierarchy/provenance loss, false factual claim from simulation, invalid plan execution, unsafe repair, unverified completion or unauthorized side effect.
-
-### EXP-549-088
-
-- **Status:** NOT_STARTED
-- **Purpose:** Review unintended side effects after goal completion.
-- **Evidence:** goal/plan versions, task networks, world-model snapshots, causal models, scenario assumptions, execution traces, authorization records and observed outcomes.
-- **Failure condition:** hierarchy/provenance loss, false factual claim from simulation, invalid plan execution, unsafe repair, unverified completion or unauthorized side effect.
-
 ## Exit criteria
 
 - Hierarchical decomposition preserves goal and provenance lineage.
