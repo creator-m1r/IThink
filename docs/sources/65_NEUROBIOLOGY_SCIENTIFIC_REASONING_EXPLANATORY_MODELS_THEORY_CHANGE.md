@@ -18,8 +18,8 @@
 12. Hommel, B. (2020). **Pseudo-mechanistic Explanations in Psychology and Cognitive Neuroscience.** *Topics in Cognitive Science*, 12(4), 1294–1305. https://doi.org/10.1111/tops.12448.
 13. Zemla, J. C., Sloman, S. A., Bechlivanidis, C. & Lagnado, D. A. (2023). **Not so simple! Causal mechanisms increase preference for complex explanations.** *Cognition*, 239, 105551. https://doi.org/10.1016/j.cognition.2023.105551.
 14. Hölken, A. M. (2024). **Mechanistic Explanations in the Cognitive Sciences: Beyond Linear Storytelling.** https://escholarship.org/uc/item/7x1215w9.
-15. Fresco, N. & Elber-Dorozko, L. (2024). **Scientists Invent New Hypotheses, Do Brains?** Open manuscript and methodological discussion. https://pubmed.ncbi.nlm.nih.gov/38196160/.
-16. Danks, D. & Davis, I. (2023). **Causal inference in cognitive neuroscience.** PubMed record and methodological abstract. https://pubmed.ncbi.nlm.nih.gov/37032464/.
+15. Thompson, J. A. F. (2021). **Forms of explanation and understanding for neuroscience and artificial intelligence.** *Journal of Neurophysiology*, 126(6), 1860–1874. https://doi.org/10.1152/jn.00195.2021.
+16. van Bree, S. (2024). **A Critical Perspective on Neural Mechanisms in Cognitive Neuroscience: Towards Unification.** *Perspectives on Psychological Science*, 19(6), 993–1010. https://doi.org/10.1177/17456916231191744.
 
 ## Синтезирующие записи
 
