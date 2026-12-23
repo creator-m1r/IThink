@@ -64,7 +64,7 @@ function al27289Run(int $workerCount): array
             $requestId = 'r-' . hash('sha256', 'al27289:' . $workerCount . ':' . $workerId);
             $command = [
                 PHP_BINARY, $workerPath, '--worker', $canonicalPath,
-                $ownerId, $workerId, $requestId, $barrierPath,
+                $ownerId, $workerId, $requestId, $barrierPath, $directory . '/' . $workerId . '.ready',
             ];
             $descriptorSpec = [
                 0 => ['pipe', 'r'],
