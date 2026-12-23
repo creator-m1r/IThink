@@ -135,7 +135,7 @@ final class ExactDependentDossierResolver
                     'RIGHTS_REVIEW','DATA_QUALITY_REVIEW',
                 ],true)
                 || !is_string($requirement['reason_code']??null)
-                || preg_match('/\\A[A-Z0-9_]{3,96}\\z/',$requirement['reason_code'])!==1
+                || preg_match('/\A[A-Z0-9_]{3,96}\z/',$requirement['reason_code'])!==1
                 || !is_array($requirement['competency_ids']??null)
                 || !array_is_list($requirement['competency_ids'])) {
                 return ['status'=>'DECLARATION_INVALID','declaration'=>null,'invalid_position'=>$position];
