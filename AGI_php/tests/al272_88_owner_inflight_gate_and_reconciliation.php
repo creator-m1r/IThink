@@ -87,6 +87,26 @@ $staleCas88 = $memory88->compareAndSwapRecord(
 );
 al27288Check($staleCas88['status'] === 'CAS_VERSION_CONFLICT', 'Memory Core compare-and-swap rejects stale observed revision');
 
+$reqCorrupt88 = 'r-' . hash('sha256', 'al27288-corrupt-owner');
+$corruptGate88 = $gate88->acquire('owner-corrupt', $reqCorrupt88, 'worker-corrupt', 'al27288-test', $now88);
+$corruptRecord88 = $memory88->getRecord($corruptGate88['record_id'], 1);
+$corruptContent88 = $corruptRecord88['content'];
+$corruptContent88['last_event']['previous_hash'] = str_repeat('f', 64);
+$eventForHash88 = $corruptContent88['last_event'];
+unset($eventForHash88['event_hash']);
+$corruptEventHash88 = hash('sha256', MemoryRepository::encodeCanonical($eventForHash88));
+$corruptContent88['last_event']['event_hash'] = $corruptEventHash88;
+$corruptContent88['journal_head_hash'] = $corruptEventHash88;
+$corruptJson88 = MemoryRepository::encodeCanonical($corruptContent88);
+$corruptUpdate88 = $pdo88->prepare('UPDATE memory_record_versions SET content_json=:json,content_hash=:hash WHERE record_id=:id AND version_no=1');
+$corruptUpdate88->execute([
+    ':json' => $corruptJson88,
+    ':hash' => hash('sha256', $corruptJson88),
+    ':id' => $corruptGate88['record_id'],
+]);
+$corruptInspection88 = $gate88->inspect('owner-corrupt');
+al27288Check($corruptInspection88['status'] === 'GATE_INTEGRITY_FAILURE', 'gate rejects a rehashed but broken predecessor event chain');
+
 $reqR88 = 'r-' . hash('sha256', 'al27288-reconcile-request');
 $gateR88 = $gate88->acquire('owner-reconcile', $reqR88, 'worker-reconcile', 'al27288-test', $now88);
 al27288Check($gateR88['permitted'] === true, 'independent owner has independent gate');
@@ -164,4 +184,4 @@ al27288Check($unknown88['status'] === 'REMOTE_OUTCOME_UNKNOWN_OWNER_QUARANTINED'
 al27288Check($unknown88['automatic_replay'] === 'FORBIDDEN', 'unknown remote outcome never replays automatically');
 al27288Check($gate88->inspect('owner-unknown')['gate_status'] === 'QUARANTINED', 'unknown remote outcome keeps owner unavailable');
 
-echo "AL-272-88 Owner In-Flight Gate and Reconciliation: PASS (24 assertions)\n";
+echo "AL-272-88 Owner In-Flight Gate and Reconciliation: PASS (25 assertions)\n";
