@@ -27,7 +27,8 @@ Verify that AL-272-95 builds the exact AL-272-94 evidence schema from one SQLite
 15. Externally managed transaction is rejected.
 16. A query-only connection rejects attempted writes.
 17. Identical evidence and database identity yield the same snapshot ID;
-18. Receipt record cannot also be declared as a participant.
+18. Receipt record cannot also be declared as a participant;
+19. Oversized event manifest is rejected before database reads.
 
 ## Execution
 
