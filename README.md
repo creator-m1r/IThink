@@ -1370,3 +1370,12 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Не создаёт второй goal manager, deliberation engine, plan generator, portfolio optimizer, scheduler, resource allocator, dependency store или causal simulator. Использует канонических владельцев AL-078/079/032/046/047/065/076/084/094/101/242/272-59/60/61/356/357.
 - Research 57: `docs/sources/57_CROSS_GOAL_INTERACTION_SYNERGY_RESOURCE_INTERFERENCE_AND_PORTFOLIO_COHERENCE.md`.
 - EXP-270: 84 scenarios, NOT_STARTED. Owner review, API/schema inspection, implementation, fixtures, tests and independent validation не выполнены. GitHub Actions/CI не запускались.
+
+## AL-AR04-359 — Portfolio-to-Execution Traceability & Goal Coverage Audit
+
+- Спецификация: `docs/architecture/00AR-04_AL-AR04-359_PORTFOLIO_TO_EXECUTION_TRACEABILITY_AND_GOAL_COVERAGE_AUDIT.md`.
+- 36 алгоритмов AL359.01–AL359.36; 44 инварианта INV359-01–INV359-44; 10 transient read-only projections; EXP-272 содержит 84 сценария T272-001–T272-084.
+- AL-359 — read-only cross-owner audit of bidirectional semantic traceability: goal → intention → plan → decision → action → authorization → dispatch → execution → effect → verified outcome, plus backward justification from each action/outcome to its originating goal. Detects orphan goals/actions/plan nodes/outcomes, broken revision lineage, false completion candidates and maintenance-obligation gaps.
+- Не создаёт второй goal manager, planner, decision engine, authorization gate, executor, outcome evaluator, event ledger или trace database. Использует канонических владельцев AL-078/357, AL-027/079, AL-080, AL-257, AL-028/029, AL-072/130, AL-101/222, AL-272-62, AL-044, AL-356 и AL-358.
+- Research 58: `docs/sources/58_GOAL_PLAN_ACTION_EXECUTION_TRACEABILITY_AND_GOAL_COVERAGE.md`.
+- EXP-272: 84 scenarios, NOT_STARTED. Owner review, API/schema inspection, implementation, fixtures, tests and independent validation не выполнены. GitHub Actions/CI не запускались.
