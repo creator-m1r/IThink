@@ -14,6 +14,9 @@ use InvalidArgumentException;
 final class MemoryRepository
 {
     private PDO $pdo;
+    /** @var list<array{kind:string,name?:string}> */
+    private array $transactionScopes = [];
+    private int $savepointSequence = 0;
 
     public function __construct(PDO $pdo)
     {
@@ -24,6 +27,36 @@ final class MemoryRepository
         $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
         $pdo->exec('PRAGMA foreign_keys = ON');
         $this->pdo = $pdo;
+    }
+
+    /**
+     * Execute multiple Memory Core writes as one atomic SQLite transaction.
+     *
+     * Every repository mutator invoked through the supplied context opens a
+     * SAVEPOINT and releases only that savepoint. Only this method commits the
+     * outer transaction. Throwing from the callback rolls back the complete unit.
+     *
+     * The callback is a local persistence boundary: it must not perform network,
+     * adapter, filesystem, process, or other external side effects. SQLite cannot
+     * roll those effects back.
+     */
+    public function transaction(callable $operation): mixed
+    {
+        if ($this->transactionScopes !== []) {
+            throw new RuntimeException('MEMORY_TRANSACTION_NESTED_ROOT_FORBIDDEN');
+        }
+        $this->begin();
+        $context = new MemoryTransactionContext($this);
+        try {
+            $result = $operation($context);
+            $this->commitScope();
+            return $result;
+        } catch (\\Throwable $error) {
+            if ($this->transactionScopes !== []) {
+                $this->rollbackScope();
+            }
+            throw $error;
+        }
     }
 
     /** @param array<string,mixed> $record */
@@ -57,7 +90,7 @@ final class MemoryRepository
             $existing->execute([':id' => $record['record_id']]);
             $current = $existing->fetch();
             if ($current) {
-                $this->pdo->commit();
+                $this->commitScope();
                 throw new InvalidArgumentException('Memory record_id already exists: ' . $record['record_id']);
             }
             $insert = $this->pdo->prepare(
@@ -78,7 +111,7 @@ final class MemoryRepository
             $this->pdo->commit();
         } catch (\Throwable $error) {
             if ($this->pdo->inTransaction()) {
-                $this->pdo->rollBack();
+                $this->rollbackScope();
             }
             throw $error;
         }
@@ -2028,10 +2061,53 @@ final class MemoryRepository
 
     private function begin(): void
     {
-        if ($this->pdo->inTransaction()) {
-            throw new RuntimeException('MemoryRepository does not accept nested transactions');
+        if (!$this->pdo->inTransaction()) {
+            if ($this->transactionScopes !== []) {
+                throw new RuntimeException('MEMORY_TRANSACTION_SCOPE_WITHOUT_SQLITE_TRANSACTION');
+            }
+            $this->pdo->beginTransaction();
+            $this->transactionScopes[] = ['kind' => 'transaction'];
+            return;
         }
-        $this->pdo->beginTransaction();
+
+        if ($this->transactionScopes === []) {
+            throw new RuntimeException('MEMORY_UNMANAGED_EXTERNAL_TRANSACTION_FORBIDDEN');
+        }
+
+        $name = 'memory_sp_' . (++$this->savepointSequence);
+        $this->pdo->exec('SAVEPOINT ' . $name);
+        $this->transactionScopes[] = ['kind' => 'savepoint', 'name' => $name];
+    }
+
+    private function commitScope(): void
+    {
+        if ($this->transactionScopes === []) {
+            throw new RuntimeException('MEMORY_TRANSACTION_SCOPE_MISSING_ON_COMMIT');
+        }
+        $scope = $this->transactionScopes[array_key_last($this->transactionScopes)];
+        if ($scope['kind'] === 'transaction') {
+            $this->pdo->commit();
+        } else {
+            $this->pdo->exec('RELEASE SAVEPOINT ' . $scope['name']);
+        }
+        array_pop($this->transactionScopes);
+    }
+
+    private function rollbackScope(): void
+    {
+        if ($this->transactionScopes === []) {
+            throw new RuntimeException('MEMORY_TRANSACTION_SCOPE_MISSING_ON_ROLLBACK');
+        }
+        $scope = $this->transactionScopes[array_key_last($this->transactionScopes)];
+        if ($scope['kind'] === 'transaction') {
+            if ($this->pdo->inTransaction()) {
+                $this->pdo->rollBack();
+            }
+        } elseif ($this->pdo->inTransaction()) {
+            $this->pdo->exec('ROLLBACK TO SAVEPOINT ' . $scope['name']);
+            $this->pdo->exec('RELEASE SAVEPOINT ' . $scope['name']);
+        }
+        array_pop($this->transactionScopes);
     }
 
     public static function encodeCanonical(array $value): string
