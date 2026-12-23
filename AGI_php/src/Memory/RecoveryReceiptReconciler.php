@@ -142,12 +142,15 @@ final class RecoveryReceiptReconciler
             }
 
             $eventResult = self::verifyEvents($snapshot['expected_events'], $snapshot['observed_events']);
+            if ($eventResult['status'] === 'CORRUPT') {
+                return self::corrupt($result, $eventResult['reason']);
+            }
             if ($eventResult['status'] === 'INVALID') {
                 return self::unknown($result, $eventResult['reason']);
             }
             $result['verified_event_count'] = $eventResult['matched'];
             $allEventsMatched = $eventResult['matched'] === count($snapshot['expected_events']);
-            $noEventsMatched = $eventResult['matched'] === 0;
+            $noEventsMatched = $eventResult['candidate_count'] === 0;
 
             $receipt = $snapshot['receipt'];
             if ($receipt === null) {
@@ -224,19 +227,20 @@ final class RecoveryReceiptReconciler
                 return ['status' => 'INVALID', 'matched' => 0, 'reason' => 'OBSERVED_EVENT_PAYLOAD_INVALID'];
             }
             if (isset($seenIds[$event['event_id']])) {
-                return ['status' => 'INVALID', 'matched' => 0, 'reason' => 'OBSERVED_EVENT_ID_DUPLICATED'];
+                return ['status' => 'CORRUPT', 'matched' => 0, 'candidate_count' => 0, 'reason' => 'OBSERVED_EVENT_ID_DUPLICATED'];
             }
             $seenIds[$event['event_id']] = true;
             if (!hash_equals($event['payload_hash'], self::hashPayload($event['payload']))) {
-                return ['status' => 'INVALID', 'matched' => 0, 'reason' => 'OBSERVED_EVENT_PAYLOAD_HASH_MISMATCH'];
+                return ['status' => 'CORRUPT', 'matched' => 0, 'candidate_count' => 0, 'reason' => 'OBSERVED_EVENT_PAYLOAD_HASH_MISMATCH'];
             }
         }
 
         $matched = 0;
+        $candidateCount = 0;
         $used = [];
         foreach ($expected as $descriptor) {
             if (!is_array($descriptor)) {
-                return ['status' => 'INVALID', 'matched' => $matched, 'reason' => 'EXPECTED_EVENT_ENTRY_INVALID'];
+                return ['status' => 'INVALID', 'matched' => $matched, 'candidate_count' => 0, 'reason' => 'EXPECTED_EVENT_ENTRY_INVALID'];
             }
             self::requireExactKeys($descriptor, [
                 'event_type', 'entity_type', 'entity_id', 'actor_id', 'reason', 'payload',
@@ -259,6 +263,7 @@ final class RecoveryReceiptReconciler
                     $matches[] = $index;
                 }
             }
+            $candidateCount += count($matches);
             if (count($matches) !== 1 || isset($used[$matches[0] ?? -1])) {
                 continue;
             }
@@ -266,7 +271,7 @@ final class RecoveryReceiptReconciler
             $matched++;
         }
 
-        return ['status' => 'OK', 'matched' => $matched, 'reason' => ''];
+        return ['status' => 'OK', 'matched' => $matched, 'candidate_count' => $candidateCount, 'reason' => ''];
     }
 
     private static function hashPayload(array $payload): string
