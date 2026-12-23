@@ -3,29 +3,25 @@ declare(strict_types=1);
 
 namespace IThink\AgiPhp\Analysis;
 
+use Throwable;
 use IThink\AgiPhp\Memory\MemoryRepository;
 
 /**
- * AL-AR04-272-87 — single-layer owner admission and retry coordination.
+ * AL-AR04-272-88 — serialized owner admission with durable reconciliation.
  *
- * The read-only attempt preflight runs before circuit admission so a campaign
- * that is merely waiting, already complete, or ambiguous does not consume a
- * HALF_OPEN probe. For a ready attempt, the owner circuit must admit the exact
- * attempt identity before the attempt controller can contact the adapter.
- *
- * This facade does not add another retry loop: BoundedResolutionAttemptController
- * remains the only retry owner. Each invocation can execute at most one exact
- * owner read. A circuit outcome is recorded only when the attempt controller
- * confirms that this invocation actually executed an attempt.
+ * The per-owner gate is acquired before budget/circuit admission. The attempt
+ * controller remains the only retry owner and emits lifecycle checkpoints
+ * after immutable intent/outcome commits. Unknown dispatch outcomes quarantine
+ * the owner; no lease timeout silently transfers in-flight authority.
  */
 final class OwnerResolutionAdmissionCoordinator
 {
-    public const SERVICE_ID = 'AL-AR04-272-87';
-    public const SCHEMA_VERSION = '1.0.0';
+    public const SERVICE_ID = 'AL-AR04-272-88';
 
     private readonly BoundedResolutionAttemptController $attempts;
     private readonly OwnerCircuitBreakerStateService $circuits;
     private readonly OwnerResolutionAdmissionBudgetService $budgets;
+    private readonly OwnerInFlightConcurrencyGateService $gate;
 
     public function __construct(
         MemoryRepository $memory,
@@ -34,6 +30,7 @@ final class OwnerResolutionAdmissionCoordinator
         $this->attempts = new BoundedResolutionAttemptController($memory, $reader);
         $this->circuits = new OwnerCircuitBreakerStateService($memory);
         $this->budgets = new OwnerResolutionAdmissionBudgetService($memory);
+        $this->gate = new OwnerInFlightConcurrencyGateService($memory);
     }
 
     /**
@@ -42,6 +39,7 @@ final class OwnerResolutionAdmissionCoordinator
      * @param array{owner_id:string,object_type:string,stable_id:string,revision_id:int} $objectRef
      * @param array<string,int> $attemptPolicy
      * @param array<string,int> $circuitPolicy
+     * @param array<string,int> $budgetPolicy
      * @return array<string,mixed>
      */
     public function runNext(
@@ -52,17 +50,12 @@ final class OwnerResolutionAdmissionCoordinator
         string $now,
         array $attemptPolicy = [],
         array $circuitPolicy = [],
-        array $budgetPolicy = []
+        array $budgetPolicy = [],
+        ?string $workerId = null
     ): array {
         $preflight = $this->attempts->inspectNext(
-            $objectRef,
-            $expectedContentHash,
-            $resolutionRunId,
-            $actor,
-            $now,
-            $attemptPolicy
+            $objectRef, $expectedContentHash, $resolutionRunId, $actor, $now, $attemptPolicy
         );
-
         if (($preflight['status'] ?? null) !== 'READY_TO_ATTEMPT') {
             return [
                 'status' => 'ATTEMPT_NOT_ADMITTED',
@@ -77,95 +70,174 @@ final class OwnerResolutionAdmissionCoordinator
 
         $ownerId = $objectRef['owner_id'];
         $requestId = $preflight['request_id'];
-        $observedOwnerState = $this->circuits->inspect($ownerId);
-        if (($observedOwnerState['state'] ?? null) === 'OPEN'
-            && is_string($observedOwnerState['open_until'] ?? null)
-            && $now < $observedOwnerState['open_until']) {
+        $workerId ??= 'worker-' . substr(hash('sha256', $actor), 0, 24);
+        $gate = $this->gate->acquire($ownerId, $requestId, $workerId, $actor, $now);
+        if (($gate['permitted'] ?? false) !== true) {
             return [
-                'status' => 'OWNER_CIRCUIT_BLOCKED',
+                'status' => 'OWNER_IN_FLIGHT_BLOCKED',
                 'preflight' => $preflight,
-                'owner_state' => $observedOwnerState,
+                'gate' => $gate,
                 'attempt_executed' => false,
                 'owner_call' => 'NOT_PERFORMED',
                 'automatic_owner_reassignment' => 'FORBIDDEN',
                 'latest_fallback' => 'FORBIDDEN',
             ];
         }
-        $budgetCircuitState = ($observedOwnerState['state'] ?? null) === 'OPEN'
-            ? 'HALF_OPEN'
-            : (string) ($observedOwnerState['state'] ?? 'CLOSED');
+        $fence = (int) $gate['fencing_token'];
+        $phase = 'GATE_ACQUIRED';
+
+        $transition = $this->gate->transition(
+            $ownerId, $requestId, $fence, $phase, 'BUDGET_RESERVED',
+            ['budget_reservation_pending' => true], $actor, $now
+        );
+        if (($transition['status'] ?? null) !== 'GATE_PHASE_RECORDED') {
+            $this->gate->quarantine($ownerId, $requestId, $fence, 'GATE_TRANSITION_FAILED_BEFORE_BUDGET', $actor, $now);
+            return ['status' => 'OWNER_GATE_REQUIRES_RECONCILIATION', 'gate' => $transition, 'attempt_executed' => false];
+        }
+        $phase = 'BUDGET_RESERVED';
+
+        $ownerState = $this->circuits->inspect($ownerId);
+        if (($ownerState['state'] ?? null) === 'OPEN'
+            && is_string($ownerState['open_until'] ?? null)
+            && $now < $ownerState['open_until']) {
+            $this->gate->transition($ownerId, $requestId, $fence, $phase, 'ADMISSION_REJECTED',
+                ['reason' => 'CIRCUIT_OPEN'], $actor, $now);
+            $released = $this->gate->release($ownerId, $requestId, $fence, $actor, $now);
+            return [
+                'status' => 'OWNER_CIRCUIT_BLOCKED',
+                'preflight' => $preflight,
+                'owner_state' => $ownerState,
+                'gate_release' => $released,
+                'attempt_executed' => false,
+                'owner_call' => 'NOT_PERFORMED',
+                'automatic_owner_reassignment' => 'FORBIDDEN',
+            ];
+        }
+
+        $budgetState = ($ownerState['state'] ?? null) === 'OPEN' ? 'HALF_OPEN' : (string) ($ownerState['state'] ?? 'CLOSED');
         $budget = $this->budgets->reserve(
-            $ownerId,
-            $requestId,
-            (int) $preflight['attempt_no'],
-            $budgetCircuitState,
-            $now,
-            $actor,
-            $budgetPolicy
+            $ownerId, $requestId, (int) $preflight['attempt_no'], $budgetState, $now, $actor, $budgetPolicy
         );
         if (($budget['permitted'] ?? false) !== true) {
+            $this->gate->transition($ownerId, $requestId, $fence, $phase, 'ADMISSION_REJECTED',
+                ['reason' => 'OWNER_ADMISSION_BUDGET_BLOCKED', 'budget_status' => $budget['status'] ?? 'UNKNOWN'],
+                $actor, $now);
+            $released = $this->gate->release($ownerId, $requestId, $fence, $actor, $now);
             return [
                 'status' => 'OWNER_ADMISSION_BUDGET_BLOCKED',
                 'preflight' => $preflight,
                 'budget' => $budget,
+                'gate_release' => $released,
                 'attempt_executed' => false,
                 'owner_call' => 'NOT_PERFORMED',
-                'automatic_owner_reassignment' => 'FORBIDDEN',
-                'latest_fallback' => 'FORBIDDEN',
             ];
         }
-
-        $admission = $this->circuits->authorize(
-            $ownerId,
-            $requestId,
-            $actor,
-            $now,
-            $circuitPolicy
+        $transition = $this->gate->transition(
+            $ownerId, $requestId, $fence, $phase, 'CIRCUIT_AUTHORIZED',
+            ['budget_reservation_id' => $budget['reservation_id'] ?? null], $actor, $now
         );
+        if (($transition['status'] ?? null) !== 'GATE_PHASE_RECORDED') {
+            $this->gate->quarantine($ownerId, $requestId, $fence, 'GATE_TRANSITION_FAILED_AFTER_BUDGET', $actor, $now);
+            return ['status' => 'OWNER_GATE_REQUIRES_RECONCILIATION', 'budget' => $budget, 'gate' => $transition];
+        }
+        $phase = 'CIRCUIT_AUTHORIZED';
 
+        $admission = $this->circuits->authorize($ownerId, $requestId, $actor, $now, $circuitPolicy);
         if (($admission['permitted'] ?? false) !== true) {
+            $this->gate->transition($ownerId, $requestId, $fence, $phase, 'ADMISSION_REJECTED',
+                ['reason' => 'CIRCUIT_ADMISSION_DENIED', 'admission_status' => $admission['status'] ?? 'UNKNOWN'],
+                $actor, $now);
+            $released = $this->gate->release($ownerId, $requestId, $fence, $actor, $now);
             return [
                 'status' => 'OWNER_CIRCUIT_BLOCKED',
                 'preflight' => $preflight,
                 'admission' => $admission,
                 'budget' => $budget,
+                'gate_release' => $released,
                 'attempt_executed' => false,
                 'owner_call' => 'NOT_PERFORMED',
-                'automatic_owner_reassignment' => 'FORBIDDEN',
-                'latest_fallback' => 'FORBIDDEN',
-                'scientific_validation' => 'NOT_PERFORMED',
-                'canonical_promotion' => 'NOT_PROMOTED',
             ];
         }
 
-        $attemptResult = $this->attempts->runNext(
-            $objectRef,
-            $expectedContentHash,
-            $resolutionRunId,
-            $actor,
-            $now,
-            $attemptPolicy
-        );
+        $observer = function (string $event, array $metadata) use (
+            $ownerId, $requestId, $fence, $actor, $now, &$phase
+        ): void {
+            $next = $event;
+            $result = $this->gate->transition(
+                $ownerId, $requestId, $fence, $phase, $next, $metadata, $actor, $now
+            );
+            if (($result['status'] ?? null) !== 'GATE_PHASE_RECORDED') {
+                throw new \RuntimeException('AL27288_GATE_LIFECYCLE_CHECKPOINT_FAILED:' . $event);
+            }
+            $phase = $next;
+        };
+
+        try {
+            $attemptResult = $this->attempts->runNext(
+                $objectRef, $expectedContentHash, $resolutionRunId, $actor, $now, $attemptPolicy, $observer
+            );
+        } catch (Throwable $error) {
+            $this->gate->quarantine(
+                $ownerId, $requestId, $fence,
+                'ATTEMPT_EXECUTION_EXCEPTION:' . substr(hash('sha256', $error->getMessage()), 0, 16),
+                $actor, $now
+            );
+            return [
+                'status' => 'OWNER_GATE_QUARANTINED_AFTER_ATTEMPT_EXCEPTION',
+                'gate' => $this->gate->inspect($ownerId),
+                'attempt_executed' => false,
+                'automatic_replay' => 'FORBIDDEN',
+                'human_reconciliation' => 'REQUIRED',
+            ];
+        }
 
         $attemptExecuted = ($attemptResult['attempt_executed'] ?? false) === true;
-        $circuitOutcome = null;
-        if ($attemptExecuted) {
-            $succeeded = ($attemptResult['status'] ?? null) === 'RESOLUTION_SUCCEEDED';
-            $diagnostic = $succeeded
-                ? null
-                : (is_string($attemptResult['diagnostic_code'] ?? null)
-                    ? $attemptResult['diagnostic_code']
-                    : 'OWNER_ADAPTER_RESPONSE_INVALID');
-
-            $circuitOutcome = $this->circuits->recordOutcome(
-                $ownerId,
-                $requestId,
-                $succeeded,
-                $diagnostic,
-                $actor,
-                $now,
-                $circuitPolicy
+        if (!$attemptExecuted || $phase !== 'ATTEMPT_OUTCOME_COMMITTED') {
+            $this->gate->quarantine(
+                $ownerId, $requestId, $fence, 'ATTEMPT_OUTCOME_NOT_CONFIRMED',
+                $actor, $now
             );
+            return [
+                'status' => 'OWNER_GATE_QUARANTINED_OUTCOME_UNKNOWN',
+                'preflight' => $preflight,
+                'admission' => $admission,
+                'budget' => $budget,
+                'attempt' => $attemptResult,
+                'attempt_executed' => false,
+                'automatic_replay' => 'FORBIDDEN',
+                'human_reconciliation' => 'REQUIRED',
+            ];
+        }
+
+        $succeeded = ($attemptResult['status'] ?? null) === 'RESOLUTION_SUCCEEDED';
+        $diagnostic = $succeeded ? null : (is_string($attemptResult['diagnostic_code'] ?? null)
+            ? $attemptResult['diagnostic_code'] : 'OWNER_ADAPTER_RESPONSE_INVALID');
+
+        try {
+            $circuitOutcome = $this->circuits->recordOutcome(
+                $ownerId, $requestId, $succeeded, $diagnostic, $actor, $now, $circuitPolicy
+            );
+            $transition = $this->gate->transition(
+                $ownerId, $requestId, $fence, 'ATTEMPT_OUTCOME_COMMITTED', 'CIRCUIT_OUTCOME_RECORDED',
+                ['circuit_outcome_status' => $circuitOutcome['status'] ?? 'UNKNOWN'], $actor, $now
+            );
+            if (($transition['status'] ?? null) !== 'GATE_PHASE_RECORDED') {
+                throw new \RuntimeException('AL27288_CIRCUIT_OUTCOME_CHECKPOINT_FAILED');
+            }
+            $released = $this->gate->release($ownerId, $requestId, $fence, $actor, $now);
+        } catch (Throwable $error) {
+            $this->gate->quarantine(
+                $ownerId, $requestId, $fence,
+                'CIRCUIT_OUTCOME_RECONCILIATION_REQUIRED:' . substr(hash('sha256', $error->getMessage()), 0, 16),
+                $actor, $now
+            );
+            return [
+                'status' => 'OWNER_GATE_QUARANTINED_AFTER_OUTCOME',
+                'attempt' => $attemptResult,
+                'attempt_executed' => true,
+                'human_reconciliation' => 'REQUIRED',
+                'automatic_replay' => 'FORBIDDEN',
+            ];
         }
 
         return [
@@ -173,10 +245,12 @@ final class OwnerResolutionAdmissionCoordinator
             'preflight' => $preflight,
             'admission' => $admission,
             'budget' => $budget,
+            'gate' => $gate,
             'attempt' => $attemptResult,
-            'attempt_executed' => $attemptExecuted,
+            'attempt_executed' => true,
             'circuit_outcome' => $circuitOutcome,
-            'owner_call' => $attemptExecuted ? 'ONE_EXACT_READ_PERFORMED' : 'NOT_CONFIRMED',
+            'gate_release' => $released,
+            'owner_call' => 'ONE_EXACT_READ_PERFORMED',
             'request_id' => $requestId,
             'object_ref' => $objectRef,
             'latest_fallback' => 'FORBIDDEN',
@@ -189,9 +263,13 @@ final class OwnerResolutionAdmissionCoordinator
         ];
     }
 
-    /** Read-only owner circuit state projection. */
     public function inspectOwner(string $ownerId): array
     {
         return $this->circuits->inspect($ownerId);
+    }
+
+    public function inspectInFlightGate(string $ownerId): array
+    {
+        return $this->gate->inspect($ownerId);
     }
 }
