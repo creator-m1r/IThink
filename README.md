@@ -792,3 +792,7 @@ README roadmap registration
 
 ## AL-AR04-585 — Unified Cognitive Decision Engine
 - [AL-AR04-585 — goals, value-based choice, risk analysis and governed action planning](docs/architecture/00AR-04_AL-AR04-585_UNIFIED_COGNITIVE_DECISION_ENGINE_GOAL_EVALUATION_VALUE_BASED_CHOICE_RISK_ANALYSIS_GOVERNED_ACTION_PLANNING.md) — 40 процедур, 275 инвариантов, 15 read-only views, EXP-585 (120 сценариев, все NOT_STARTED), Research 173 (28 источников). L1 documentary specification; depends on AL-584. Evaluation, selection, planning and authorization remain separate.
+
+
+## AL-AR04-586 — Unified Cognitive Action Governance
+- [AL-AR04-586 — intention management, permission verification and safe execution lifecycle](docs/architecture/00AR-04_AL-AR04-586_UNIFIED_COGNITIVE_ACTION_GOVERNANCE_INTENTION_MANAGEMENT_PERMISSION_VERIFICATION_SAFE_EXECUTION_LIFECYCLE.md) — 40 процедур, 275 инвариантов, 15 read-only views, EXP-586 (120 сценариев, все NOT_STARTED), Research 174 (28 источников). L1 documentary specification; depends on AL-585. Reasoning, authorization, enforcement and safety planes remain independent.
