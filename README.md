@@ -807,3 +807,15 @@ AL-272-88 serializes one in-flight resolution per owner for workers sharing the 
 - Реализация harness/verifier: NOT_IMPLEMENTED; PHP lint/runtime: NOT_RUN; многопроцессные испытания: NOT_RUN; GitHub Actions/CI: NOT_INVOKED.
 
 AL-272-89 уточняет гарантию AL-272-88: single-flight может быть заявлен только для процессов, использующих один и тот же канонический SQLite-файл на одном поддерживаемом host. WAL не является межхостовой координацией. Pre-dispatch abandonment требует проверяемого доказательства идентичности и завершения процесса, отсутствия дочерних dispatch-capable процессов и отсутствия durable dispatch-start checkpoint. Неизвестный результат после dispatch-start остаётся в карантине.
+
+
+### AL-272-89 initial implementation update
+
+- Multi-process harness: `AGI_php/tests/al272_89_owner_gate_multiprocess.php`.
+- Worker: `AGI_php/tests/al272_89_owner_gate_worker.php`.
+- Supervisor evidence verifier: `AGI_php/src/Analysis/SupervisorTerminationEvidenceVerifier.php`.
+- Evidence verifier assertions: `AGI_php/tests/al272_89_supervisor_evidence_verifier.php` — 10 authored assertions.
+- Current harness scope: persistent SQLite file, DELETE journal mode, independent PHP/PDO workers, synchronized readiness barrier, device/inode identity, one admitted generation, no adapter call.
+- Default worker counts: 2, 4, 8; configurable up to 32.
+- PHP lint/runtime: NOT_RUN; EXP-213 execution: NOT_STARTED; GitHub Actions / CI: NOT_INVOKED.
+- WAL, crash injection, real supervisor integration, production key lifecycle and remote fencing remain NOT_IMPLEMENTED.
