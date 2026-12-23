@@ -235,3 +235,6 @@
 
 
 - [113_SEMANTIC_UNDERSTANDING_CONTEXT_AND_COMPOSITION.md](113_SEMANTIC_UNDERSTANDING_CONTEXT_AND_COMPOSITION.md) — RDF graph semantics, frame semantics, dialogue acts, contextual and compositional meaning (AL-AR04-414).
+
+
+- [114_CAUSAL_LOGICAL_AND_COUNTERFACTUAL_REASONING.md](114_CAUSAL_LOGICAL_AND_COUNTERFACTUAL_REASONING.md) — structural causal models, identification, counterfactuals, decision analysis and reasoning integrity (AL-AR04-415).
