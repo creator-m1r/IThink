@@ -9,9 +9,9 @@ This research set supports AL-AR04-621. It informs bounded semantic contracts on
 5. **Google Cloud Spanner — Exactly-once processing and at-most-once acknowledgment.** Unknown commit status when connection failure occurs before client learns whether commit succeeded. https://docs.cloud.google.com/spanner/docs/queues/queues-at-most-once
 6. **Microsoft Azure Architecture Center — Idempotent Consumer pattern.** At-least-once delivery, duplicate delivery, consumer deduplication and limits around external side effects. https://learn.microsoft.com/en-us/azure/architecture/patterns/idempotent-consumer
 7. **Manning — Think Distributed Systems, Chapter 4: Message delivery and processing.** Delivery versus processing, failure ambiguity, idempotence and end-to-end semantic equivalence. https://www.manning.com/preview/think-distributed-systems/chapter-4
-8. **Google Cloud — Exactly-once processing and at-most-once acknowledgment (transaction outcome ambiguity).** Illustrates why automatic retry after unknown commit can duplicate business effects. https://docs.cloud.google.com/spanner/docs/queues/queues-at-most-once
+8. **Amazon SQS — Exactly-once processing in FIFO queues.** Documents deduplication identifiers and a bounded five-minute deduplication interval; demonstrates why a provider's exactly-once claim is scoped to its queue contract. https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues-exactly-once-processing.html
 9. **Harvard Edge — Agentic Machine Learning Systems, Tool Calling chapter.** Treats timed-out mutating tool calls as unsettled/unknown rather than failed; useful application context, not a normative standard. https://harvard-edge.github.io/cs249r_book_dev/vol3/07_tool_calling/07_tool_calling.html
-10. **Microsoft Learn — Idempotent Consumer pattern (duplicate causes and atomic deduplication).** Describes producer retry, lost acknowledgment and consumer crash windows. https://learn.microsoft.com/en-us/azure/architecture/patterns/idempotent-consumer
+10. **Amazon SNS — Message deduplication for FIFO topics.** States explicit conditions and limitations for exactly-once delivery/processing across SNS FIFO topics and SQS FIFO subscriptions. https://docs.aws.amazon.com/sns/latest/dg/fifo-message-dedup.html
 
 ## Synthesis and limitations
 
