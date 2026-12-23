@@ -241,3 +241,6 @@
 
 
 - [115_GOAL_DIRECTED_PLANNING_STRATEGY_AND_RESOURCE_AWARE_EXECUTION.md](115_GOAL_DIRECTED_PLANNING_STRATEGY_AND_RESOURCE_AWARE_EXECUTION.md) — temporal/numeric planning, technical planning, decision analysis and authority boundaries (AL-AR04-416).
+
+
+- [116_PERCEPTION_ACTION_FEEDBACK_EXECUTION_SUPERVISION_AND_ADAPTIVE_REPLANNING.md](116_PERCEPTION_ACTION_FEEDBACK_EXECUTION_SUPERVISION_AND_ADAPTIVE_REPLANNING.md) — observation integrity, monitoring, verification/validation, incident response and adaptive replanning (AL-AR04-417).

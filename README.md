@@ -1936,3 +1936,14 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Non-duplication: AL-414 interprets meaning; AL-415 reasons about consequences; AL-416 constructs and audits plans. AL-413 governs learning from outcomes; AL-386 retains risk acceptance and operational authority.
 - No autonomous physical execution, no self-authorization, no silent mutation of knowledge/action schemas and no claim of subjective consciousness.
 - Owner review NOT_STARTED; runtime API/schema inspection NOT_STARTED; implementation NOT_IMPLEMENTED; fixtures NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED. GitHub Actions/CI not run.
+
+
+## AL-AR04-417 — Perception-Action Feedback, Execution Supervision & Adaptive Replanning
+
+- Architecture: `docs/architecture/00AR-04_AL-AR04-417_PERCEPTION_ACTION_FEEDBACK_EXECUTION_SUPERVISION_AND_ADAPTIVE_REPLANNING.md`.
+- 36 algorithms AL417.01–AL417.36; 51 invariants INV417-01–INV417-51; 10 transient read-only projections; EXP-330 contains 84 authored scenarios T330-001–T330-084.
+- Research dossier 116: NIST AI RMF monitoring/measure/manage, NASA verification/validation and technical assessment.
+- Scope: observation envelopes, provenance, time semantics, calibration/quality, evidence fusion, observed-state snapshots, prediction residuals, anomaly/drift, execution lifecycle, discrepancy handling and adaptive replanning.
+- Non-duplication: AL-414 interprets observation semantics; AL-415 reasons and predicts; AL-416 plans and authorizes; AL-417 supervises evidence and feedback; AL-413 governs learning; AL-386 retains risk acceptance/operational authority.
+- No perfect perception, no causal overclaim from anomaly, no dispatch-as-completion, no self-authorization, no autonomous physical control and no silent knowledge mutation.
+- Owner review NOT_STARTED; runtime API/schema inspection NOT_STARTED; implementation NOT_IMPLEMENTED; fixtures NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED. GitHub Actions/CI not run.
