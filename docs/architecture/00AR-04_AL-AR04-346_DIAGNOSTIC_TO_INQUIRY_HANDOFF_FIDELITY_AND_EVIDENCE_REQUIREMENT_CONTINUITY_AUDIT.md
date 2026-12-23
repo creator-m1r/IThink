@@ -443,8 +443,7 @@ Structural identifiability не заменяет practical identifiability. Ни
 - **INV346-41:** AL-272-39 owns scientific inquiry lifecycle and governed hypothesis testing.
 - **INV346-42:** AL-041 owns scientific-result interpretation, adequacy and calibrated conclusions.
 - **INV346-43:** AL-330 owns canonical hypothesis/model revision where applicable.
-- **INV346-44:** Every handoff gap is explicit, typed, scoped and traceable.
-- **INV346-45:** Identical source snapshots, consumer contracts and audit rules produce deterministic output.
+- **INV346-44:** Every handoff gap is explicit, typed, scoped and traceable; identical source snapshots, consumer contracts and audit rules produce deterministic output.
 
 ## 12. Временные read-only проекции
 
