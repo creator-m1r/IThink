@@ -7,7 +7,7 @@
 
 Закрепить 71 инвариант для оценки нейробиологических данных о внутренней мотивации, устойчивом интересе и саморегуляции. Десять проекций — аналитические представления, доступные только для чтения; они не являются новыми подсистемами.
 
-## Шестьдесят девять инвариантов
+## Семьдесят один инвариант
 
 1. AL-469 is a documentary neuroscience/evidence specification, not an executable motivational subsystem.
 2. AL-073 remains the sole owner of cognitive identity and shared runtime.
