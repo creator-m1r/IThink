@@ -2090,3 +2090,13 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Scope: physical system boundaries, spatial frames, geometry/topology, assemblies, constraints, kinematics, dynamics, materials, contact, multiphysics, simulation, VVUQ, uncertainty and digital-twin synchronization.
 - Ownership: AL-429 owns empirical inquiry; AL-430 owns formal mathematics; AL-431 owns physical-system representation and simulation; AL-421 assesses claims; AL-413 governs durable knowledge; AL-416/AL-386 retain operational authority.
 - Owner review NOT_STARTED; production geometry/physics/simulation engines NOT_IMPLEMENTED; VVUQ and digital-twin synchronization NOT_IMPLEMENTED; CAD/STEP validation NOT_IMPLEMENTED; SQL schema NOT_IMPLEMENTED; evaluation corpus NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED. GitHub Actions/CI not run.
+
+
+## AL-AR04-432 — Perception Intelligence, Sensor Fusion & Multimodal World Understanding
+
+- Architecture: `docs/architecture/00AR-04_AL-AR04-432_MULTIMODAL_PERCEPTION_SENSOR_FUSION_AND_WORLD_UNDERSTANDING.md`.
+- 36 algorithms AL432.01–AL432.36; 61 invariants INV432-01–INV432-61; 10 transient read-only projections; EXP-345 contains 96 authored scenarios T345-001–T345-096 (8 groups × 12).
+- Research dossier 131: OGC SensorThings API 2.0, ISO 19156 observations, W3C PROV-O/PROV-DM, W3C Web of Things Thing Description and NIST metrology resources.
+- Scope: sensor registry, observation provenance, temporal/spatial synchronization, image/audio/depth perception, tracking, multimodal fusion, uncertainty, open-set recognition, scene graphs, active perception, privacy and evaluation.
+- Ownership: AL-431 physical models; AL-432 perception; AL-423 world entities; AL-424 concepts; AL-429 empirical inquiry; AL-421 quality; AL-422 learning; AL-413 durable governance; AL-416/AL-386 operational authority.
+- Owner review NOT_STARTED; production sensor/perception/fusion runtimes NOT_IMPLEMENTED; calibration/synchronization NOT_IMPLEMENTED; evaluation corpus NOT_CREATED; SQL schema NOT_IMPLEMENTED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED. GitHub Actions/CI not run.
