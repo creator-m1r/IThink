@@ -81,7 +81,7 @@ No writes, repair, retry, receipt creation, event insertion, replay, adapter cal
 
 ## 8. Authored test coverage
 
-The test script includes 19 assertions covering:
+The test script includes 20 assertions covering:
 - one coherent committed snapshot;
 - deterministic non-empty snapshot ID;
 - database identity propagation;
