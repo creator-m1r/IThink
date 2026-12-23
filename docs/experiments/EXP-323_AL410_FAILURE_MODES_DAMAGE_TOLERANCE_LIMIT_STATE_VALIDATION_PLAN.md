@@ -114,8 +114,6 @@ PASS means the evidence-integrity contract is satisfied for the scenario, not th
 - T323-061–072: proof tests, repair, transfer, reliability, margins and uncertainty, INV410-28–36.
 - T323-073–084: lifecycle, conflicts, authority and claim graph, INV410-37–45.
 
-- **T323-084:** Claim asserts universal completeness of the declared failure-mode taxonomy → `FAIL_SCOPE_BOUNDARY`.
-
 ## Validation record
 
 All 84 scenarios are authored plans, not executed tests. Fixtures NOT_CREATED. Runtime API/schema inspection NOT_STARTED. Tests NOT_CREATED/NOT_RUN. Independent validation NOT_STARTED. GitHub Actions/CI NOT_RUN by repository rule.
