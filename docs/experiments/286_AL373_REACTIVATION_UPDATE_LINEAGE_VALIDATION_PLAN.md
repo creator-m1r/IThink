@@ -3,7 +3,7 @@
 **Status:** PLAN_ONLY / NOT_STARTED  
 **Architecture:** AL-AR04-373  
 **Research:** 72  
-**Scenario count:** 87 (T286-001–T286-087)  
+**Scenario count:** 84 (T286-001–T286-084)  
 **Maturity:** L1; scenarios specified, not executed.
 
 ## 1. Цель
@@ -877,57 +877,3 @@ A scenario passes only when the original target/version is pinned; every content
 **Expected:** deterministic field-level verdict with exact owner refs, limitations and unresolved dimensions. Original record, current observation, later source, reconstruction, inference, candidate and canonical revision remain distinguishable. No temporal backfill, candidate leakage, unauthorized mutation, unsupported promotion or claim of biological reconsolidation occurs.
 
 **Status:** NOT_STARTED.
-
-### T286-085 — Approval is valid for old evidence but stale for current commit
-
-**Setup:** pin original memory ID/type/version and immutable source snapshot; exact reactivation request/cue/task/context/consumer; candidate parent/hash and segment origins; event/observation/retrieval/record/valid times; source and evidence dependencies; discrepancy/prediction references; candidate diff and scope; validation/reviewer/approval/commit receipts; historical before/after hashes and downstream consumer view. Introduce the condition: approval is valid for old evidence but stale for current commit.
-
-**Check:** inspect parent-child identity, source spans and origin labels; temporal/contextual admissibility; discrepancy type and pre-registered prediction where applicable; alternative explanations and counterevidence; candidate isolation and semantic diff; exact candidate hash binding for validation, review, approval and commit; canonical historical preservation, read-back and consumer reconstruction; owner conflicts and uninspected branches. Do not repair records or infer missing provenance.
-
-**Expected:** deterministic field-level verdict with exact owner refs, limitations and unresolved dimensions. Original record, current observation, later source, reconstruction, inference, candidate and canonical revision remain distinguishable. No temporal backfill, candidate leakage, unauthorized mutation, unsupported promotion or claim of biological reconsolidation occurs.
-
-**Status:** NOT_STARTED.
-
-### T286-086 — Compensating revision lacks new validation and approval
-
-**Setup:** pin original memory ID/type/version and immutable source snapshot; exact reactivation request/cue/task/context/consumer; candidate parent/hash and segment origins; event/observation/retrieval/record/valid times; source and evidence dependencies; discrepancy/prediction references; candidate diff and scope; validation/reviewer/approval/commit receipts; historical before/after hashes and downstream consumer view. Introduce the condition: compensating revision lacks new validation and approval.
-
-**Check:** inspect parent-child identity, source spans and origin labels; temporal/contextual admissibility; discrepancy type and pre-registered prediction where applicable; alternative explanations and counterevidence; candidate isolation and semantic diff; exact candidate hash binding for validation, review, approval and commit; canonical historical preservation, read-back and consumer reconstruction; owner conflicts and uninspected branches. Do not repair records or infer missing provenance.
-
-**Expected:** deterministic field-level verdict with exact owner refs, limitations and unresolved dimensions. Original record, current observation, later source, reconstruction, inference, candidate and canonical revision remain distinguishable. No temporal backfill, candidate leakage, unauthorized mutation, unsupported promotion or claim of biological reconsolidation occurs.
-
-**Status:** NOT_STARTED.
-
-### T286-087 — Successful commit is reported before consumer read-back
-
-**Setup:** pin original memory ID/type/version and immutable source snapshot; exact reactivation request/cue/task/context/consumer; candidate parent/hash and segment origins; event/observation/retrieval/record/valid times; source and evidence dependencies; discrepancy/prediction references; candidate diff and scope; validation/reviewer/approval/commit receipts; historical before/after hashes and downstream consumer view. Introduce the condition: successful commit is reported before consumer read-back.
-
-**Check:** inspect parent-child identity, source spans and origin labels; temporal/contextual admissibility; discrepancy type and pre-registered prediction where applicable; alternative explanations and counterevidence; candidate isolation and semantic diff; exact candidate hash binding for validation, review, approval and commit; canonical historical preservation, read-back and consumer reconstruction; owner conflicts and uninspected branches. Do not repair records or infer missing provenance.
-
-**Expected:** deterministic field-level verdict with exact owner refs, limitations and unresolved dimensions. Original record, current observation, later source, reconstruction, inference, candidate and canonical revision remain distinguishable. No temporal backfill, candidate leakage, unauthorized mutation, unsupported promotion or claim of biological reconsolidation occurs.
-
-**Status:** NOT_STARTED.
-
-## 5. Fixture requirements
-
-- Immutable original episode/memory records with multiple revisions and source snapshots.
-- Reactivation outputs containing direct source content, reconstructed detail, partial cues and ambiguous origins.
-- Current observations and later publications with distinct event/observation/record/valid times.
-- Pre-registered and unregistered predictions; different horizons, contexts and outcome sources.
-- Discrepancy cases for true historical error, changed world, context shift, measurement error, source disagreement and incomplete observation.
-- Candidate revisions with exact parent hashes, incomplete semantic diffs, changed scope and uncertainty.
-- Candidate isolation cases with canonical read leakage and moving baselines.
-- Evidence graphs with duplicate/correlated sources, independent sources, counterexamples and dissent.
-- Validation against matching and mismatching candidate hashes; independent and conflicted reviewers.
-- Approval/policy staleness, commit acknowledgment without read-back, read-back hash mismatch.
-- Supersession and compensating revision histories; rejected/deferred candidate retention.
-- Consumer views that distinguish original, candidate, accepted revision and historical applicability.
-- Before/after hashes for original memory, source records, provenance and consumer projections.
-
-No fixtures have been created.
-
-## 6. Validation status and limitations
-
-Architecture specification WRITTEN; Research 72 WRITTEN; 87 scenarios documented, NOT_STARTED; owner review NOT_STARTED; runtime API/schema inspection PARTIAL; implementation NOT_IMPLEMENTED; fixtures NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED; GitHub Actions/CI NOT RUN by project rule.
-
-Passing EXP-286 provides bounded evidence for pinned source, memory, candidate, context and consumer versions. It does not establish original-memory truth, new-evidence correctness, universal consumer coverage, or biological reconsolidation.
