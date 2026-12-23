@@ -1168,3 +1168,20 @@ The service rejects requests while OPEN, enters HALF_OPEN only after the cooldow
 No network transport, scheduler, retries, automatic owner reassignment, latest-version fallback, SQL table or migration was added. This is an operational availability mechanism only; it does not validate scientific claims or promote knowledge.
 
 Focused harness: tests/al272_86_owner_circuit_breaker_state_service.php (39 assertions; NOT_RUN). EXP-210 has 39 scenarios (NOT_STARTED). PHP lint/runtime tests NOT_RUN; GitHub Actions/CI NOT_INVOKED.
+
+
+## AL-272-87 — Owner Resolution Admission and Retry Budget Coordinator
+
+Added:
+- Analysis/OwnerResolutionAdmissionCoordinator.php
+- Analysis/OwnerResolutionAdmissionBudgetService.php
+- read-only BoundedResolutionAttemptController::inspectNext() and explicit attempt_executed result field
+- tests/al272_87_owner_resolution_admission_coordinator.php
+- architecture document 00AR-04_AL-AR04-272-87_OWNER_RESOLUTION_ADMISSION_AND_RETRY_BUDGET_COORDINATOR.md
+- EXP-211 with 25 scenarios (NOT_STARTED)
+
+The coordinator preflights the exact campaign, rejects already-completed/waiting/ambiguous attempts without consuming a circuit probe, reserves a shared owner-wide budget, asks AL-272-86 for circuit permission, and only then invokes AL-272-85. AL-272-85 remains the sole retry owner. Only a newly executed exact read is counted as a circuit outcome; recovered results are not counted twice.
+
+The budget ledger uses immutable records in the existing Memory Core and separate UTC-minute quotas for INITIAL (60/min default), RETRY (6/min default), and RECOVERY_PROBE (2/min default). These are initial conservative configuration values, not measured capacity claims. Reservations are not refunded if a later admission step blocks; stale reservations fail closed. No new SQL table or migration was added.
+
+Focused harness: 25 assertions (NOT_RUN). EXP-211: 25 scenarios (NOT_STARTED). PHP lint/runtime tests NOT_RUN; GitHub Actions/CI NOT_INVOKED. The coordinator does not provide a CLOSED-state concurrency semaphore; production caller must enforce an in-flight limit.
