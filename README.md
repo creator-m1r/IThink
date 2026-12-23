@@ -776,3 +776,7 @@ README roadmap registration
 
 ## AL-AR04-581 — Unified Cognitive Reality Grounding
 - [AL-AR04-581 — grounding восприятия и сопоставление наблюдений с моделью мира](docs/architecture/00AR-04_AL-AR04-581_UNIFIED_COGNITIVE_REALITY_GROUNDING_PERCEPTION_TO_WORLD_ALIGNMENT_EVIDENCE_BASED_ENVIRONMENTAL_UNDERSTANDING.md) — 40 процедур, 275 инвариантов, 15 read-only views, EXP-581 (120 сценариев, все NOT_STARTED), Research 169 (28 источников). L1 documentary specification; depends on AL-580.
+
+
+## AL-AR04-582 — Unified Cognitive Attention
+- [AL-AR04-582 — внимание, приоритеты и распределение когнитивных ресурсов](docs/architecture/00AR-04_AL-AR04-582_UNIFIED_COGNITIVE_ATTENTION_SALIENCE_INFORMATION_PRIORITIZATION_RESOURCE_ALLOCATION.md) — 40 процедур, 275 инвариантов, 15 read-only views, EXP-582 (120 сценариев, все NOT_STARTED), Research 170 (28 источников). L1 documentary specification; depends on AL-581.
