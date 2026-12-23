@@ -469,3 +469,8 @@ AL-525 is an L1 documentary architecture specification. Invariants and scenarios
 ## AL-526 interface — goals, plans and prospective memory
 
 AL-526 owns current goal formation, qualification, prioritization, hierarchical decomposition, plan selection and executive monitoring. AL-525 retains memory lifecycle and prospective-intention records. Goal/plan revisions, interruption checkpoints, execution episodes and verified lessons are sent to AL-525 with provenance. Remembered intention is not authorization or execution evidence; retrieved prior plans must be revalidated against current state, constraints and permissions.
+
+
+## AL-526 interface — goals, plans and prospective memory
+
+AL-526 owns current goal formation, qualification, prioritization, hierarchical decomposition, plan selection and executive monitoring. AL-525 retains memory lifecycle and prospective-intention records. Goal/plan revisions, interruption checkpoints, execution episodes and verified lessons are sent to AL-525 with provenance. Remembered intention is not authorization or execution evidence; retrieved prior plans must be revalidated against current state, constraints and permissions.
