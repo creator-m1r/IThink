@@ -213,6 +213,7 @@ final class ReviewPlanPersistenceService
             || ($record['record_type'] ?? null) !== self::RECORD_TYPE
             || ($record['namespace_key'] ?? null) !== self::NAMESPACE
             || (int) ($record['version_no'] ?? 0) !== 1
+            || (int) ($record['current_version'] ?? 0) !== 1
             || !hash_equals($expectedHash, $actual)
             || !hash_equals((string) ($record['content_hash'] ?? ''), $actual)
             || ($record['content']['plan_sha256'] ?? null) !== $planHash) {
