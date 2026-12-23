@@ -42,7 +42,7 @@ Curated references for AL-AR04-574. Topics: cognitive maps, model-based control,
 
 20. Russell, S., & Wefald, E. (1991). Do the Right Thing: Studies in Limited Rationality. MIT Press.
 
-21. Griffiths, T. L., Lieder, F., & Goodman, N. D. (2015). Rational use of cognitive resources: Levels of analysis between the computational and the algorithmic. Topics in Cognitive Science, 7(2), 217–229. https://doi.org/10.1111/tops.121 a
+21. Griffiths, T. L., Lieder, F., & Goodman, N. D. (2015). Rational use of cognitive resources: Levels of analysis between the computational and the algorithmic. Topics in Cognitive Science, 7(2), 217–229. (Topics in Cognitive Science, 7(2), 217–229)
 
 22. Howard, R. A. (1960). Dynamic Programming and Markov Processes. MIT Press.
 
