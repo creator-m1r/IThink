@@ -349,3 +349,7 @@ Research index registration
 - [Research 192 — Argument interchange, formal argumentation semantics, graph serialization and provenance](192_ARGUMENT_INTERCHANGE_ARGUMENTATION_SEMANTICS_GRAPH_SERIALIZATION_PROVENANCE.md) — 12 sources on AIF, Dung argumentation frameworks, ASPIC+, argumentation semantics, W3C PROV-DM/PROV-O, RDF, JSON-LD and SHACL; AL-AR04-604.
 
 - [Research 193 — Dialogue protocols, commitment, critical discussion and procedural fairness](193_DIALOGUE_PROTOCOLS_COMMITMENT_CRITICAL_DISCUSSION_PROCEDURAL_FAIRNESS.md) — 12 sources on dialogue games, commitment stores, critical discussion, dialogue types, procedural rules and provenance; AL-AR04-605.
+
+## Research 194 — Provenance, entity revision, valid lineage and conditional concurrency
+
+- [Research 194](194_PROVENANCE_ENTITY_REVISION_VALID_LINEAGE_CONDITIONAL_CONCURRENCY.md) — 6 sources on W3C PROV entity/activity lineage, provenance constraints and HTTP conditional updates; AL-AR04-606.
