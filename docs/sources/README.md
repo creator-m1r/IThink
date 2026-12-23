@@ -322,3 +322,6 @@ Research index registration
 
 
 | [182_SPATIAL_INTELLIGENCE_MAPPING_LOCALIZATION_NAVIGATION.md](182_SPATIAL_INTELLIGENCE_MAPPING_LOCALIZATION_NAVIGATION.md) | пространственные системы координат, GIS, геометрия и топология, сенсорные наблюдения, SLAM, локализация, occupancy maps, динамические объекты, исследование неизвестного пространства, навигация и валидация; AL-AR04-594 |
+
+
+| [183_TEMPORAL_INTELLIGENCE_EVENT_TIME_DISTRIBUTED_CLOCKS_CAUSALITY_FORECASTING.md](183_TEMPORAL_INTELLIGENCE_EVENT_TIME_DISTRIBUTED_CLOCKS_CAUSALITY_FORECASTING.md) | временные шкалы, ISO 8601, часовые домены, синхронизация распределённых часов, event-time/processing-time, bitemporal databases, event sourcing, interval algebra, причинность, forecasting, replay и temporal validation; AL-AR04-595 |
