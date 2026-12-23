@@ -62,7 +62,8 @@ al27286Check($probeOne86['state'] === 'HALF_OPEN', 'first recovery probe sees HA
 $probeOneRepeat86 = $breaker86->authorize(
     'owner-alpha', 'probe-1', 'test-actor', '2026-12-22T00:00:13Z', $policy86
 );
-al27286Check($probeOneRepeat86['status'] === 'PERMITTED_HALF_OPEN_PROBE', 'same active probe request is idempotently recognized');
+al27286Check($probeOneRepeat86['status'] === 'BLOCKED_PROBE_OUTCOME_UNKNOWN', 'claimed probe with no outcome is never automatically replayed');
+al27286Check($probeOneRepeat86['automatic_replay'] === 'FORBIDDEN', 'ambiguous probe claim requires human review');
 
 $probeTwo86 = $breaker86->authorize(
     'owner-alpha', 'probe-2', 'test-actor', '2026-12-22T00:00:14Z', $policy86
@@ -186,4 +187,4 @@ try {
 }
 al27286Check($badTimeRejected86, 'caller time must be strict UTC timestamp');
 
-echo "AL-272-86 OwnerCircuitBreakerStateService: PASS (38 assertions)\n";
+echo "AL-272-86 OwnerCircuitBreakerStateService: PASS (39 assertions)\n";
