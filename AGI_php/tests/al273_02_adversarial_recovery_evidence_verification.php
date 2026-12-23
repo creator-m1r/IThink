@@ -169,6 +169,7 @@ $expectFailure(
     'origin digest substitution must be rejected'
 );
 
+$pdo->exec('PRAGMA query_only = OFF');
 $wrongApprovalClaims = $claims;
 $wrongApprovalClaims['contract_id'] = str_repeat('d', 32);
 $wrongApprovalClaims['human_approval']['event_hash'] = str_repeat('f', 64);
