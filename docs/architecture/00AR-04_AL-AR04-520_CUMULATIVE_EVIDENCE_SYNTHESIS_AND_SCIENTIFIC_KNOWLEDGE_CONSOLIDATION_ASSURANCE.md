@@ -371,3 +371,8 @@ AL-524 supplies acquisition intent, candidate source diversity, source lineage a
 ## AL-525 interface — memory consolidation versus evidence synthesis
 
 AL-525 consolidates experience into traceable candidate semantic/procedural representations. AL-520 retains evidential synthesis, dependence and scientific knowledge consolidation. Repeated memories or duplicated source traces are not independent evidence; abstraction lineage must preserve the evidence graph and source dependence.
+
+
+## AL-526 interface — evidence-backed plan assumptions
+
+AL-526 records evidence lineage for critical plan assumptions and uses AL-520 evidence synthesis and source-dependence analysis. Plan selection cannot upgrade weak or dependent evidence. Outcome verification references qualified evidence; completion of steps is not a substitute for independent outcome assessment.
