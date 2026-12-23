@@ -196,6 +196,15 @@ try {
 }
 $assert($thrown, 'reader must reject an externally managed transaction');
 $pdo->rollBack();
+$invalidManifest = $manifest;
+$invalidManifest['participants'][] = ['record_id' => 'receipt-001', 'before_version' => 1, 'after_version' => 2];
+$thrown = false;
+try {
+    RecoveryReceiptSnapshotReader::read($makeDatabase('committed'), 'sqlite-memory:invalid-manifest', $invalidManifest);
+} catch (Throwable $error) {
+    $thrown = $error->getMessage() === 'RECOVERY_SNAPSHOT_RECEIPT_CANNOT_BE_A_PARTICIPANT';
+}
+$assert($thrown, 'receipt record must not also appear as a participant');
 
 echo json_encode([
     'test' => 'AL-272-95 Recovery Receipt Snapshot Reader',
