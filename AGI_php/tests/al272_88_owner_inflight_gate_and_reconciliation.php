@@ -107,6 +107,14 @@ $corruptUpdate88->execute([
 $corruptInspection88 = $gate88->inspect('owner-corrupt');
 al27288Check($corruptInspection88['status'] === 'GATE_INTEGRITY_FAILURE', 'gate rejects a rehashed but broken predecessor event chain');
 
+$reqNamespace88 = 'r-' . hash('sha256', 'al27288-namespace-owner');
+$namespaceGate88 = $gate88->acquire('owner-namespace', $reqNamespace88, 'worker-namespace', 'al27288-test', $now88);
+$namespaceId88 = $memory88->getRecord($namespaceGate88['record_id'], 1)['namespace_id'];
+$renameNamespace88 = $pdo88->prepare('UPDATE memory_namespaces SET namespace_key=:key WHERE namespace_id=:id');
+$renameNamespace88->execute([':key' => 'analysis/tampered_owner_namespace', ':id' => $namespaceId88]);
+$namespaceInspection88 = $gate88->inspect('owner-namespace');
+al27288Check($namespaceInspection88['status'] === 'GATE_INTEGRITY_FAILURE', 'gate rejects owner namespace substitution');
+
 $reqR88 = 'r-' . hash('sha256', 'al27288-reconcile-request');
 $gateR88 = $gate88->acquire('owner-reconcile', $reqR88, 'worker-reconcile', 'al27288-test', $now88);
 al27288Check($gateR88['permitted'] === true, 'independent owner has independent gate');
@@ -184,4 +192,4 @@ al27288Check($unknown88['status'] === 'REMOTE_OUTCOME_UNKNOWN_OWNER_QUARANTINED'
 al27288Check($unknown88['automatic_replay'] === 'FORBIDDEN', 'unknown remote outcome never replays automatically');
 al27288Check($gate88->inspect('owner-unknown')['gate_status'] === 'QUARANTINED', 'unknown remote outcome keeps owner unavailable');
 
-echo "AL-272-88 Owner In-Flight Gate and Reconciliation: PASS (25 assertions)\n";
+echo "AL-272-88 Owner In-Flight Gate and Reconciliation: PASS (26 assertions)\n";
