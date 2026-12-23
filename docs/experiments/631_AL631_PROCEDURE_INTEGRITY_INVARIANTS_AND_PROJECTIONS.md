@@ -382,3 +382,125 @@ Each projection is derived for one assessment revision and retains canonical ref
 5. A formal proof is admissible only under AL-599; AL-631 does not execute or certify a proof.
 6. A procedure's local integrity does not establish cross-owner composition; use AL-630 for that question.
 7. Assessment findings do not authorize deployment, external effects or changes to canonical records.
+
+## 4. End-to-end derivation-chain integrity invariants
+
+These additional invariants extend AL-631 from procedure executability to the traceability of final cognitive answer claims. They are assessment rules over canonical references, not a new evidence/causal/provenance graph. Every item remains tied to exact source and owner revisions.
+
+### Final-answer claim spans
+- **INV-631-261:** The answer artifact revision and digest are pinned before any output span is classified.
+- **INV-631-262:** Every material proposition in the answer is represented by at least one exact source span in the answer-span inventory.
+- **INV-631-263:** A span containing multiple independent propositions is not silently assigned one source or one support relation.
+- **INV-631-264:** Generated connective wording is distinguished from source-derived, quoted, paraphrased, inferred and synthesized content.
+- **INV-631-265:** Negation, modality, quantifier, temporal qualifier and population qualifier remain attached to the exact proposition span they modify.
+- **INV-631-266:** Every citation marker is bound to the exact output span it purports to support, not merely to the containing paragraph.
+- **INV-631-267:** An omitted answer span cannot be treated as having no evidentiary significance merely because it lacks a citation.
+- **INV-631-268:** Answer-span segmentation preserves original order and structural parentage across paragraphs, lists, tables and code.
+- **INV-631-269:** Every unresolved span-to-claim mapping remains visible in the final traceability handoff.
+- **INV-631-270:** The answer-span inventory can be reconstructed from the pinned answer bytes without assessor memory.
+
+### Actual source use
+- **INV-631-271:** A cited source is not classified as directly inspected unless a canonical acquisition or read event establishes actual use.
+- **INV-631-272:** The exact source revision and fragment consumed by the reasoning operation are distinguished from the current landing page or latest revision.
+- **INV-631-273:** An inherited citation is not represented as a source independently consulted by the current reasoning operation.
+- **INV-631-274:** Cached, extracted, OCR, translated and summarized source payloads retain their own transformation and revision references.
+- **INV-631-275:** A source-use binding identifies the operation that consumed the material, not merely the answer that later cites it.
+- **INV-631-276:** Unavailable source payloads and access restrictions remain explicit gaps and are not reconstructed from a citation title.
+- **INV-631-277:** Source identity matching by title, URL, filename or semantic similarity cannot substitute for canonical artifact identity.
+- **INV-631-278:** Every direct-source assertion is bounded by the retrieved fragment and its actual inspected context.
+- **INV-631-279:** Source-use evidence retains acquisition time and owner-issued event identity without treating wall-clock order as causality.
+- **INV-631-280:** Duplicate access events to the same canonical source do not create independent evidentiary support.
+
+### Transformation path
+- **INV-631-281:** Every material transformation edge identifies exact canonical input and output artifact revisions.
+- **INV-631-282:** Each transformation edge identifies its actor or tool, version, operation reference and declared parameter reference.
+- **INV-631-283:** An output artifact cannot be attached to a transformation unless the canonical operation record identifies that output.
+- **INV-631-284:** Missing intermediate artifacts break the path; semantic similarity cannot be used to invent a replacement edge.
+- **INV-631-285:** Descriptive provenance edges are not promoted to causal consumption edges without an owner-issued operation relation.
+- **INV-631-286:** Parallel input branches remain distinct until a declared operation joins them.
+- **INV-631-287:** Every transformation's input set is compared with the actual context consumed by the operation.
+- **INV-631-288:** Every transformation's output is pinned independently from a later paraphrase or display rendering.
+- **INV-631-289:** Transformation order is taken from canonical operation/event semantics rather than timestamps alone.
+- **INV-631-290:** The path projection is assessment-local and never persisted as a competing canonical provenance or causal graph.
+
+### Intermediate step preservation
+- **INV-631-291:** A transformation's declared input is not assumed to equal its actual consumed input without an AL-615 or equivalent owner receipt.
+- **INV-631-292:** An operation name match does not establish that its implementation or model revision matches the claimed operation.
+- **INV-631-293:** Every intermediate output is compared with the exact downstream input reference before semantic continuity is asserted.
+- **INV-631-294:** Polarity changes across a transformation require an explicit operation rationale and downstream disclosure.
+- **INV-631-295:** Modality strengthening from possibility to certainty is treated as a semantic scope violation unless independently supported.
+- **INV-631-296:** Quantifier, population and temporal changes are recorded as explicit scope deltas rather than stylistic normalization.
+- **INV-631-297:** Unit, coordinate-frame and precision changes preserve the declared conversion and loss semantics.
+- **INV-631-298:** Uncertainty removed by a transformation remains a downstream limitation unless a canonical operation justifies its resolution.
+- **INV-631-299:** An operation receipt establishes only the owner-native fact it declares and cannot prove an unreported semantic property.
+- **INV-631-300:** An unexplained intermediate output prevents the final claim from inheriting support from the original source.
+
+### Branch and synthesis coverage
+- **INV-631-301:** Every source branch that materially contributes to a synthesized answer claim is represented in the branch coverage projection.
+- **INV-631-302:** Rejected or excluded branches remain visible with the exact exclusion rationale and responsible operation.
+- **INV-631-303:** Evidence dependence and source overlap are taken from canonical AL-520/566/610 findings rather than inferred from URL diversity.
+- **INV-631-304:** Duplicate or derivative sources are not counted as independent support merely because they appear as separate answer citations.
+- **INV-631-305:** Conflicting source branches remain distinguishable until the canonical conflict owner resolves or preserves the disagreement.
+- **INV-631-306:** An aggregation result is bound to the exact method, method revision, input set and scope it used.
+- **INV-631-307:** Missing aggregation semantics cannot be replaced with an assumed average, majority vote or consensus.
+- **INV-631-308:** Negative evidence and failed branches are not dropped solely because they do not support the selected answer.
+- **INV-631-309:** Branch omission invalidates only the affected synthesis coverage and dependent answer claims, not unrelated source paths.
+- **INV-631-310:** An answer synthesis claim cannot have a broader population, time or domain scope than its contributing branches jointly support.
+
+### Correction and revision history
+- **INV-631-311:** Correction, retraction, supersession and revocation events are resolved from the canonical owner that issued them.
+- **INV-631-312:** A correction event is pinned to the exact prior and successor source revisions it changes.
+- **INV-631-313:** Historical answer and derivation artifacts remain immutable after a source correction.
+- **INV-631-314:** Every affected descendant is identified through canonical dependency-impact and lineage owners, not by text search alone.
+- **INV-631-315:** An unresolved descendant set is represented as IMPACT_UNKNOWN rather than assumed complete.
+- **INV-631-316:** A correction that was only cited but not consumed is distinguished from a correction incorporated into a derived artifact.
+- **INV-631-317:** Retraction and supersession semantics remain distinct from ordinary new-version publication.
+- **INV-631-318:** Stale verification receipts are not reused after a relevant source, criterion, method or target revision changes.
+- **INV-631-319:** Reassessment produces a new finding or answer revision and does not overwrite the historical disposition.
+- **INV-631-320:** Unrelated branches retain their original pinned validity only when canonical dependency closure establishes non-impact.
+
+### End-to-end chain closure
+- **INV-631-321:** Every material final-answer claim has an explicit chain start, chain end and declared chain scope.
+- **INV-631-322:** Chain closure requires identity, source-use, transformation, intermediate-preservation, branch and correction checks where applicable.
+- **INV-631-323:** A complete provenance path is not by itself proof that the final claim is true or adequately evidenced.
+- **INV-631-324:** A causal operation path is not substituted for an evidentiary support relation or formal proof relation.
+- **INV-631-325:** Every path segment is revision-compatible with the exact target and intended-use context.
+- **INV-631-326:** Any mandatory missing edge yields PARTIAL, BROKEN or UNRESOLVED rather than COMPLETE_WITHIN_SCOPE.
+- **INV-631-327:** Closure classification preserves the first broken boundary and the complete downstream affected set when known.
+- **INV-631-328:** Owner-native receipt limitations and access restrictions propagate to the chain's conclusion ceiling.
+- **INV-631-329:** Chain completeness is not inferred from a count of nodes, edges, citations or nonempty references.
+- **INV-631-330:** An independent reviewer can reconstruct the closure decision solely from pinned owner-native references and the assessment record.
+
+### Final answer traceability handoff
+- **INV-631-331:** Every material answer span is classified as source-derived, quoted, paraphrased, synthesized, inferred, calculated, connective, uncertain or unsupported.
+- **INV-631-332:** The final answer's certainty and modality do not exceed the strongest justified conclusion under all mandatory premises.
+- **INV-631-333:** Every citation-bearing span has a traceable source fragment and an admissible attribution relation.
+- **INV-631-334:** Every calculation or transformation claim identifies the exact operation, input and output references needed to reproduce its derivation.
+- **INV-631-335:** Unsupported or unresolved material is explicitly qualified in the assessment handoff rather than hidden by neighboring citations.
+- **INV-631-336:** Producer-only or self-attested evidence is not described as independently verified without AL-626 evidence.
+- **INV-631-337:** Formal proof claims require the exact AL-599 admission and claim-binding scope; proof reports alone remain distinct.
+- **INV-631-338:** Verification receipts retain AL-602 native meaning, scope, limitations and issuer identity.
+- **INV-631-339:** The handoff is read-only and cannot edit the answer, promote a belief, authorize publication or change a canonical owner record.
+- **INV-631-340:** A reviewer can traverse from each final answer span backward to sources and operations and forward from each included source to the spans it actually supports.
+
+## 5. Additional read-only projections
+
+- **PROJ-631-027: Final-answer claim-span inventory.** Exact answer revision, output spans, claim roles, proposition snapshots, modality and unresolved span bindings. This is an assessment-local projection; canonical records remain with their source owners.
+- **PROJ-631-028: Actual source-use bindings.** Answer spans mapped to source fragments, exact revisions, acquisition/read events, consuming operations and source-role classifications. This is an assessment-local projection; canonical records remain with their source owners.
+- **PROJ-631-029: Transformation-path projection.** Assessment-local ordered references to canonical transformation operations, actor/tool versions, exact input/output artifacts and missing-edge frontier. This is an assessment-local projection; canonical records remain with their source owners.
+- **PROJ-631-030: Intermediate step-preservation findings.** Per-edge input-use match, output identity, polarity/modality/scope/uncertainty deltas, owner receipts and unresolved semantic obligations. This is an assessment-local projection; canonical records remain with their source owners.
+- **PROJ-631-031: Branch and synthesis coverage.** Contributing, rejected, conflicting and unresolved branches; canonical dependence findings; exact aggregation method and version. This is an assessment-local projection; canonical records remain with their source owners.
+- **PROJ-631-032: Correction-impact projection.** Canonical correction/retraction/supersession events linked to affected source, intermediate and answer revisions, plus unknown descendant frontier. This is an assessment-local projection; canonical records remain with their source owners.
+- **PROJ-631-033: Claim-level derivation closure.** Per-answer-claim path state, covered segments, first broken boundary, stale descendants, receipt restrictions and conclusion ceiling. This is an assessment-local projection; canonical records remain with their source owners.
+- **PROJ-631-034: Final-answer traceability handoff.** Read-only per-span support class, source/operation/receipt references, correction state, scope limits, unresolved items and explicit non-claims. This is an assessment-local projection; canonical records remain with their source owners.
+
+## 6. Chain-closure interpretation constraints
+
+1. Provenance answers where material came from; causal lineage answers what an operation actually depended on; evidence relations answer what supports a claim; proof receipts answer what a checker established. These relation types are never interchangeable.
+2. A citation is not proof of actual source use. Actual source use requires an owner-native acquisition/read or reasoning-context reference.
+3. A complete chain proves traceability within scope, not truth, adequacy, correctness or safety.
+4. A broken chain does not imply that the conclusion is false; it means the asserted derivation cannot be reconstructed to the required level.
+5. Corrections preserve historical artifacts and require impact assessment; they do not silently rewrite past answers.
+6. No path, branch or evidence dependency is fabricated to close a gap. Missing information remains missing.
+7. AL-631 never creates or persists a second canonical graph. It composes read-only references from AL-050/130/182/183, AL-604/607, AL-610, AL-615, AL-629, AL-602, AL-626, AL-599 and AL-600/627.
+8. The final handoff does not authorize publication, action, belief promotion or owner-state mutation.
