@@ -699,3 +699,12 @@ AL-272-77 partially implements proposal-only review routing from exact, hash-ver
 - `AGI_php/tests/al272_79_review_plan_catalog.php` — 18 утверждений теста, NOT_RUN.
 
 Каталог использует только существующие API Memory Core. Он не выбирает каноническую версию, не исправляет историю автоматически, не запускает перепроверку и не изменяет научную истинность. PHP lint/tests NOT_RUN; CI NOT_INVOKED.
+
+
+## AL-272-80 — Временное сопоставление маршрутов научной перепроверки
+
+- [Архитектура AL-AR04-272-80](docs/architecture/00AR-04_AL-AR04-272-80_TEMPORAL_REVIEW_PLAN_RECONCILIATION.md) — сравнение точных исторических маршрутов с новым состоянием оценки, политики владельцев/компетенций и обязательств.
+- [EXP-204 — проверка временного сопоставления](docs/experiments/204_AL272_80_TEMPORAL_RECONCILIATION_VALIDATION_PLAN.md) — 26 сценариев; NOT_STARTED.
+- `AGI_php/tests/al272_80_review_plan_temporal_reconciliation.php` — 28 утверждений теста, NOT_RUN.
+
+Реализация read-only: без миграций, новых таблиц, изменения истории, научной истинности, одобрения или диспетчеризации. Установлены лимиты числа сравнений и канонического объёма данных. PHP lint/tests NOT_RUN; CI NOT_INVOKED.
