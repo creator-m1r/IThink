@@ -44,6 +44,23 @@ try {
         'result' => $result,
     ], JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES) . PHP_EOL;
     exit(0);
+} catch (PDOException $error) {
+    $message = strtolower($error->getMessage());
+    $safeContention = str_contains($message, 'database is locked')
+        || str_contains($message, 'database is busy')
+        || str_contains($message, 'sqlite_busy')
+        || str_contains($message, 'sqlite_locked');
+    echo json_encode([
+        'worker_id' => $workerId,
+        'request_id' => $requestId,
+        'pid' => getmypid(),
+        'result' => [
+            'status' => $safeContention ? 'SQLITE_CONTENTION_FAIL_CLOSED' : 'WORKER_RUNTIME_ERROR',
+            'permitted' => false,
+            'diagnostic' => get_class($error) . ':' . $error->getMessage(),
+        ],
+    ], JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES) . PHP_EOL;
+    exit($safeContention ? 0 : 1);
 } catch (Throwable $error) {
     echo json_encode([
         'worker_id' => $workerId,
