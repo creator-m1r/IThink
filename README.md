@@ -1897,7 +1897,7 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 ## AL-AR04-413 — Evidence-Grounded Knowledge Evolution, Hypothesis Learning & Transfer Integrity Audit
 
 - Architecture: `docs/architecture/00AR-04_AL-AR04-413_EVIDENCE_GROUNDED_KNOWLEDGE_EVOLUTION_HYPOTHESIS_LEARNING_AND_TRANSFER_INTEGRITY_AUDIT.md`.
-- 36 algorithms AL413.01–AL413.36; 47 invariants INV413-01–INV413-47; 10 transient read-only projections; EXP-326 contains 84 authored scenarios T326-001–T326-084.
+- 36 algorithms AL413.01–AL413.36; 48 invariants INV413-01–INV413-48; 10 transient read-only projections; EXP-326 contains 84 authored scenarios T326-001–T326-084.
 - Research 112: W3C PROV-O and PROV Primer; NIST AI RMF 1.0; ISO 30401:2018 and status of ISO/FDIS 30401:2026.
 - Scope: source-grounded knowledge acquisition, epistemic typing, concept/rule/procedure formation, hypothesis testing, versioned revision, applicability boundaries, cross-domain transfer and dependency impact.
 - Non-duplication: AL-407–410 retain domain evidence; AL-411 assurance-case integrity; AL-412 lifecycle feedback; AL-413 general knowledge evolution and transfer proposals.
