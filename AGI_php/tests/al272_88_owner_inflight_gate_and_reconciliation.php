@@ -44,8 +44,12 @@ $budgetPhase88 = $gate88->transition(
     'owner-alpha', $reqA88, 1, 'GATE_ACQUIRED', 'BUDGET_RESERVED', ['reservation_id' => 'notional'], 'al27288-test', $now88
 );
 al27288Check($budgetPhase88['status'] === 'GATE_PHASE_RECORDED', 'CAS transition records budget phase');
+$circuitStart88 = $gate88->transition(
+    'owner-alpha', $reqA88, 1, 'BUDGET_RESERVED', 'CIRCUIT_AUTHORIZATION_STARTED', [], 'al27288-test', $now88
+);
+al27288Check($circuitStart88['status'] === 'GATE_PHASE_RECORDED', 'circuit authorization intent is distinct from committed permission');
 $circuitPhase88 = $gate88->transition(
-    'owner-alpha', $reqA88, 1, 'BUDGET_RESERVED', 'CIRCUIT_AUTHORIZED', [], 'al27288-test', $now88
+    'owner-alpha', $reqA88, 1, 'CIRCUIT_AUTHORIZATION_STARTED', 'CIRCUIT_AUTHORIZED', [], 'al27288-test', $now88
 );
 al27288Check($circuitPhase88['status'] === 'GATE_PHASE_RECORDED', 'CAS transition records circuit admission phase');
 
@@ -84,8 +88,9 @@ al27288Check($gateR88['permitted'] === true, 'independent owner has independent 
 $intentId88 = 'ORAI-' . hash('sha256', 'fixture-intent-88');
 $outcomeId88 = 'ORAO-' . hash('sha256', $intentId88);
 $gate88->transition('owner-reconcile', $reqR88, 1, 'GATE_ACQUIRED', 'BUDGET_RESERVED', [], 'al27288-test', $now88);
+$gate88->transition('owner-reconcile', $reqR88, 1, 'BUDGET_RESERVED', 'CIRCUIT_AUTHORIZATION_STARTED', [], 'al27288-test', $now88);
 $gate88->transition(
-    'owner-reconcile', $reqR88, 1, 'BUDGET_RESERVED', 'CIRCUIT_AUTHORIZED',
+    'owner-reconcile', $reqR88, 1, 'CIRCUIT_AUTHORIZATION_STARTED', 'CIRCUIT_AUTHORIZED',
     ['attempt_intent_id' => $intentId88, 'attempt_outcome_id' => $outcomeId88],
     'al27288-test', $now88
 );
@@ -136,7 +141,8 @@ $gateUnknown88 = $gate88->acquire('owner-unknown', $reqUnknown88, 'worker-unknow
 $intentUnknown88 = 'ORAI-' . hash('sha256', 'unknown-intent-88');
 $outcomeUnknown88 = 'ORAO-' . hash('sha256', $intentUnknown88);
 $gate88->transition('owner-unknown', $reqUnknown88, 1, 'GATE_ACQUIRED', 'BUDGET_RESERVED', [], 'al27288-test', $now88);
-$gate88->transition('owner-unknown', $reqUnknown88, 1, 'BUDGET_RESERVED', 'CIRCUIT_AUTHORIZED', [
+$gate88->transition('owner-unknown', $reqUnknown88, 1, 'BUDGET_RESERVED', 'CIRCUIT_AUTHORIZATION_STARTED', [], 'al27288-test', $now88);
+$gate88->transition('owner-unknown', $reqUnknown88, 1, 'CIRCUIT_AUTHORIZATION_STARTED', 'CIRCUIT_AUTHORIZED', [
     'attempt_intent_id' => $intentUnknown88, 'attempt_outcome_id' => $outcomeUnknown88,
 ], 'al27288-test', $now88);
 $gate88->transition('owner-unknown', $reqUnknown88, 1, 'CIRCUIT_AUTHORIZED', 'ATTEMPT_INTENT_COMMITTED', [
@@ -153,4 +159,4 @@ al27288Check($unknown88['status'] === 'REMOTE_OUTCOME_UNKNOWN_OWNER_QUARANTINED'
 al27288Check($unknown88['automatic_replay'] === 'FORBIDDEN', 'unknown remote outcome never replays automatically');
 al27288Check($gate88->inspect('owner-unknown')['gate_status'] === 'QUARANTINED', 'unknown remote outcome keeps owner unavailable');
 
-echo "AL-272-88 Owner In-Flight Gate and Reconciliation: PASS (25 assertions)\n";
+echo "AL-272-88 Owner In-Flight Gate and Reconciliation: PASS (23 assertions)\n";
