@@ -768,3 +768,15 @@ AL-272-77 partially implements proposal-only review routing from exact, hash-ver
 - Проверки: AGI_php/tests/al272_86_owner_circuit_breaker_state_service.php — 39 авторских утверждений, NOT_RUN.
 
 Для каждого владельца используется отдельное пространство существующего Memory Core. Реализованы CLOSED / OPEN / HALF_OPEN, экспоненциальное увеличение cooldown, ограниченные уникальные recovery probes, проверка SHA-256 и цепочки событий, фиксация ручного вмешательства. Отказ одного владельца не переключает источник автоматически. Новые SQL-таблицы не добавлялись. PHP lint/tests NOT_RUN; CI NOT_INVOKED.
+
+
+## AL-272-87 — координация допуска к владельцам знаний
+
+- Архитектура: docs/architecture/00AR-04_AL-AR04-272-87_OWNER_RESOLUTION_ADMISSION_AND_RETRY_BUDGET_COORDINATOR.md
+- EXP-211: docs/experiments/211_AL272_87_OWNER_RESOLUTION_ADMISSION_VALIDATION_PLAN.md — 25 сценариев, NOT_STARTED.
+- Координатор: AGI_php/src/Analysis/OwnerResolutionAdmissionCoordinator.php.
+- Бюджеты: AGI_php/src/Analysis/OwnerResolutionAdmissionBudgetService.php.
+- Обновление AL-272-85: read-only inspectNext() и явный признак attempt_executed.
+- Проверки: AGI_php/tests/al272_87_owner_resolution_admission_coordinator.php — 25 утверждений, NOT_RUN.
+
+AL-272-87 объединяет preflight AL-272-85, circuit breaker AL-272-86 и общие бюджеты владельца INITIAL / RETRY / RECOVERY_PROBE. Резервы неизменяемо хранятся в существующем Memory Core; новые SQL-таблицы не добавлялись. Только AL-272-85 выполняет повторы; один вызов координатора допускает не более одного точного чтения. PHP lint/runtime NOT_RUN; CI NOT_INVOKED.
