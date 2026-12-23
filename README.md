@@ -844,3 +844,7 @@ README roadmap registration
 
 ## AL-AR04-598 — Unified Cognitive Formalization Assurance
 - [AL-AR04-598 — formalization assurance, semantic-to-logic translation and model adequacy](docs/architecture/00AR-04_AL-AR04-598_UNIFIED_COGNITIVE_FORMALIZATION_ASSURANCE_SEMANTIC_LOGIC_TRANSLATION_MODEL_ADEQUACY.md) — 41 procedures, 410 unique contiguous invariants, 42 read-only views, EXP-598 (164 scenarios, all NOT_STARTED), Research 186 (35 sources). L1 documentary specification; extends AL-597/00G and AL-584/00I boundaries without creating a second reasoning engine, proof checker or concept/grounding lifecycle.
+
+
+## AL-AR04-599 — Unified Cognitive Formal Evidence Admission
+- [AL-AR04-599 — formal evidence admission, proof provenance and epistemic claim binding](docs/architecture/00AR-04_AL-AR04-599_UNIFIED_COGNITIVE_FORMAL_EVIDENCE_ADMISSION_PROOF_PROVENANCE_EPISTEMIC_CLAIM_BINDING.md) — 36 procedures, 360 unique contiguous invariants, 36 read-only audit projections, EXP-599 (144 scenarios, all NOT_STARTED), Research 187 (19 sources). L1 documentary specification; binds AL-584 proof/solver artifacts through AL-598 formalization assurance to AL-435 epistemic claims and AL-050/AL-588 governed evidence/candidate handoffs without creating duplicate stores or engines.
