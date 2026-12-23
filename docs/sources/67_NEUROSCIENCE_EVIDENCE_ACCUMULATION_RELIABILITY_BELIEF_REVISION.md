@@ -18,8 +18,8 @@
 12. **Confidence in Science.** National Academies Press (2019). https://www.ncbi.nlm.nih.gov/books/NBK547523/.
 13. **Estimation for Better Inference in Neuroscience.** (2019). https://pmc.ncbi.nlm.nih.gov/articles/PMC6709209/.
 14. **Evidence accumulation models in decision making: current limitations and future directions.** (2022). https://pubmed.ncbi.nlm.nih.gov/35349777/.
-15. **The role of confidence in perceptual decision making.** (2023). https://pubmed.ncbi.nlm.nih.gov/36917370/.
-16. **Research synthesis and evidence integration in the behavioral sciences.** (2024). https://pubmed.ncbi.nlm.nih.gov/37589708/.
+15. **Belief updating in the face of misinformation: The role of source reliability.** (2025). https://pubmed.ncbi.nlm.nih.gov/39986181/.
+16. Pilgrim, C., Sanborn, A., Malthouse, E., & Hills, T. T. (2024). **Confirmation bias emerges from an approximation to Bayesian reasoning.** *Cognition*, 245, 105693. https://doi.org/10.1016/j.cognition.2023.105693.
 
 ## Синтезирующие записи
 
