@@ -1655,3 +1655,13 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Scope: read-only audit of prospective episode identity, future-mode separation (simulation/prediction/intention/plan), projected self-state and capability evidence, temporal commitments, prospective triggers, actualization and discrepancy lineage.
 - Canonical owners remain AL-222 (goals/intentions/planning/execution), AL-221 (self-model/capabilities), AL-247 (world model/prediction/rollouts), AL-234 (alternative future scenarios), AL-141 (control/action feedback), AL-105/370 (metacognition/handoff), AL-218 (memory/prospective-memory lifecycle), AL-387 (consequence evidence) and AL-388 (counterfactual past). AL-389 consumes receipts; it does not simulate, predict, plan, commit, remember, self-modify or authorize.
 - EXP-302: 84 scenarios, all NOT_STARTED. Owner review NOT_STARTED; runtime API/schema inspection NOT_STARTED; implementation NOT_IMPLEMENTED; fixtures NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED. GitHub Actions/CI not run.
+
+
+## AL-AR04-390 — Cognitive Architecture Evolution Identity, Component Lineage & Capability Continuity Integrity Audit
+
+- Architecture: `docs/architecture/00AR-04_AL-AR04-390_COGNITIVE_ARCHITECTURE_EVOLUTION_IDENTITY_COMPONENT_LINEAGE_AND_CAPABILITY_CONTINUITY_INTEGRITY_AUDIT.md`.
+- 36 algorithms AL390.01–AL390.36; 44 invariants INV390-01–INV390-44; 10 transient read-only projections; EXP-303 contains 84 scenarios T303-001–T303-084.
+- Research 89: `docs/sources/89_EVOLUTIONARY_IDENTITY_SELF_MODELING_SOFTWARE_EVOLUTION_AND_LIFELONG_ADAPTATION.md`.
+- Scope: read-only audit of component and capability lineage across exact versioned snapshots, including one-to-one evolution, rename, split, merge, replacement, deprecation, removal, migration semantics, evidence invalidation, regression, rollback lineage and continuity claims.
+- Canonical owners remain AL-143 (operational self-model/capability registry/runtime introspection), AL-221 (unified self-model/capability envelope), AL-330 (governed revisions/change impact), AL-217 (causal world-model evolution), AL-129 (branch reconciliation/merge), AL-130/182 (immutable provenance), AL-257/258/259 (approval/execution/verification), AL-354/375 (self-claim and historical self-knowledge), AL-356 (execution conformance), AL-367 (downstream correction). AL-390 consumes receipts and does not mutate canonical state, migrate, deploy, test or rollback.
+- EXP-303: 84 scenarios, all NOT_STARTED. Owner review NOT_STARTED; runtime API/schema inspection NOT_STARTED; implementation NOT_IMPLEMENTED; fixtures NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED. GitHub Actions/CI not run.
