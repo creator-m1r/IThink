@@ -1062,3 +1062,6 @@ EXP-200: 120 individually specified scenarios, NOT_STARTED. Architecture and exp
 ### AL-272-76 implementation progress
 
 Implemented repository foundation: MemoryRepository::listRecordVersionsByType() performs bounded, deterministic, read-only enumeration of all exact historical versions for a record type within a namespace. It returns revision metadata only; callers must load and independently rehash each exact revision. Added AGI_php/tests/al272_76_memory_version_enumeration.php (8 assertions authored; NOT_RUN). The dependency-impact service, graph traversal, review routing and full EXP-200 fixtures remain NOT_IMPLEMENTED. PHP lint/tests NOT_RUN; CI NOT_INVOKED.
+
+
+Exact dependency index progress: added `Analysis/ExactDependencyIndex.php`. It rehashes each supplied manifest content, rejects duplicate exact manifest revisions, indexes input bindings by canonical full four-field ObjectRef identity, sorts results deterministically, and excludes hash-mismatched/incomplete manifests with explicit diagnostics. Added `tests/al272_76_exact_dependency_index.php` (10 assertions authored; NOT_RUN).
