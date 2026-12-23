@@ -401,3 +401,8 @@ AL-519 owns hypothesis generation, competing explanations, predictions, test des
 ## AL-522 interface — causal hypotheses and discriminating tests
 
 AL-519 retains hypothesis generation, discrimination and test orchestration. AL-522 supplies competing causal structures, mechanism signatures, observable implications and unresolved identification questions. AL-519 owns hypothesis/test lifecycle; AL-522 owns causal representation and query contracts.
+
+
+## AL-523 interface — forecast-derived hypotheses
+
+AL-523 provides residual patterns, change-point candidates, regime shifts and alternative dynamic-model implications to AL-519. AL-519 retains hypothesis lifecycle and discriminating-test orchestration. A residual or detected temporal change is not by itself a causal explanation.
