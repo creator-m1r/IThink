@@ -376,3 +376,8 @@ AL-525 consolidates experience into traceable candidate semantic/procedural repr
 ## AL-526 interface — evidence-backed plan assumptions
 
 AL-526 records evidence lineage for critical plan assumptions and uses AL-520 evidence synthesis and source-dependence analysis. Plan selection cannot upgrade weak or dependent evidence. Outcome verification references qualified evidence; completion of steps is not a substitute for independent outcome assessment.
+
+
+## AL-526 interface — evidence-backed plan assumptions
+
+AL-526 records evidence lineage for critical plan assumptions and uses AL-520 evidence synthesis and source-dependence analysis. Plan selection cannot upgrade weak or dependent evidence. Outcome verification references qualified evidence; completion of steps is not a substitute for independent outcome assessment.
