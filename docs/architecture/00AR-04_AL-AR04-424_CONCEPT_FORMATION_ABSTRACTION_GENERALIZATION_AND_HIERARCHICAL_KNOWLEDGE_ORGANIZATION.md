@@ -240,7 +240,7 @@ Submit candidate concept versions, evidence, validation, counterexamples and imp
 ### AL424.36 — Replay concept formation and generalization
 Reconstruct candidate generation, feature selection, abstraction, hierarchy changes, evaluations and revisions from source and algorithm versions.
 
-## 13. Invariants INV424-01–INV424-54
+## 13. Invariants INV424-01–INV424-55
 
 1. **INV424-01:** Every concept-learning process declares target task, domain, context and intended generalization scope.
 2. **INV424-02:** Every candidate instance retains source identity and selection provenance.
