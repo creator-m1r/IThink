@@ -441,12 +441,11 @@ Emit read-only forward/backward coverage, orphan findings, invalidated links, un
 - **INV359-37:** Event order and causal dependencies must be consistent with the pinned time and clock semantics.
 - **INV359-38:** External commitments, notifications and side effects remain traceable until their obligations are closed or explicitly unresolved.
 - **INV359-39:** Ambiguous or duplicated identities cannot be repaired by matching labels or nearest timestamps alone.
-- **INV359-40:** AL-359 never creates, edits, drops, reprioritizes or marks a canonical goal achieved.
-- **INV359-41:** AL-359 never creates plans, decisions, action contracts, approvals, authorizations, dispatches or execution events.
-- **INV359-42:** AL-359 never issues commands, retries actions, compensates effects or reserves resources.
-- **INV359-43:** Identical pinned inputs, owner receipts and audit policy yield deterministic traceability receipts.
-- **INV359-44:** Canonical before/after hashes prove the audit is non-mutating.
-- **INV359-45:** Verdicts are bounded by portfolio membership, exact revisions, owner evidence, observation interval and trace coverage.
+- **INV359-40:** AL-359 never creates plans, decisions, action contracts, approvals, authorizations, dispatches or execution events.
+- **INV359-41:** AL-359 never issues commands, retries actions, compensates effects or reserves resources.
+- **INV359-42:** Identical pinned inputs, owner receipts and audit policy yield deterministic traceability receipts.
+- **INV359-43:** Canonical before/after hashes prove the audit is non-mutating.
+- **INV359-44:** Verdicts are bounded by portfolio membership, exact revisions, owner evidence, observation interval and trace coverage.
 
 ## 11. Десять временных read-only projections
 
