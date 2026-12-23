@@ -1157,3 +1157,14 @@ No scheduler, sleep, HTTP client, background worker, Retry-After header parsing,
 Focused harness: `tests/al272_85_bounded_resolution_attempt_controller.php` (42 assertions; NOT_RUN). EXP-209 has 42 scenarios (NOT_STARTED). PHP lint/tests NOT_RUN; GitHub Actions/CI NOT_INVOKED.
 
 Production must supply trusted UTC time to the controller; timestamp syntax validation is not proof of clock authenticity or monotonicity.
+
+
+## AL-272-86 — Owner Circuit Breaker and Recovery Isolation
+
+Added Analysis/OwnerCircuitBreakerStateService.php. It maintains independent CLOSED / OPEN / HALF_OPEN state per exact owner ID using owner-partitioned namespaces in the existing Memory Core. Each state event is immutable, sequence-addressed and SHA-256 verified. The event chain detects gaps and conflicting writes; a competing writer must re-inspect rather than create a divergent branch.
+
+The service rejects requests while OPEN, enters HALF_OPEN only after the cooldown, and persists bounded unique probe claims before a recovery call. A circuit closes only after the configured number of successful probes. Transient availability failures use an explicit allow-list; permanent access/integrity errors do not masquerade as transient outages. Cooldown increases exponentially and is capped. Policy is pinned for the owner's history. Human manual close records actor, reason and health_verified=false.
+
+No network transport, scheduler, retries, automatic owner reassignment, latest-version fallback, SQL table or migration was added. This is an operational availability mechanism only; it does not validate scientific claims or promote knowledge.
+
+Focused harness: tests/al272_86_owner_circuit_breaker_state_service.php (38 assertions; NOT_RUN). EXP-210 has 38 scenarios (NOT_STARTED). PHP lint/runtime tests NOT_RUN; GitHub Actions/CI NOT_INVOKED.
