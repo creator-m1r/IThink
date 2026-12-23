@@ -1645,3 +1645,13 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Scope: read-only audit of factual episode anchoring, decision-time vs hindsight information, alternative branch identity/mutations, baseline and simulation provenance, observed vs hypothetical outcomes, regret semantics, source monitoring and safe transfer of lessons to future planning.
 - Strict non-duplication: AL-214 owns counterfactual world construction/simulation; AL-218 owns counterfactual memory/source monitoring/consolidation; AL-378 owns cross-formalism semantic equivalence; AL-327 owns causal estimands/identification; AL-387 owns consequence and experience-to-knowledge audit; AL-386 owns evidence-to-decision governance. AL-388 does not simulate, calculate regret, rewrite memory, revise beliefs or choose actions.
 - EXP-301: 84 scenarios, all NOT_STARTED. Owner review NOT_STARTED; runtime API/schema inspection NOT_STARTED; implementation NOT_IMPLEMENTED; fixtures NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED. GitHub Actions/CI not run.
+
+
+## AL-AR04-389 — Episodic Future Simulation, Prospective Self-Continuity & Intention Integrity Audit
+
+- Architecture: `docs/architecture/00AR-04_AL-AR04-389_EPISODIC_FUTURE_SIMULATION_PROSPECTIVE_SELF_CONTINUITY_AND_INTENTION_INTEGRITY_AUDIT.md`.
+- 36 algorithms AL389.01–AL389.36; 44 invariants INV389-01–INV389-44; 10 transient read-only projections; EXP-302 contains 84 scenarios T302-001–T302-084.
+- Research 88: `docs/sources/88_EPISODIC_FUTURE_THINKING_PROSPECTION_PROSPECTIVE_MEMORY_AND_SELF_CONTINUITY.md`.
+- Scope: read-only audit of prospective episode identity, future-mode separation (simulation/prediction/intention/plan), projected self-state and capability evidence, temporal commitments, prospective triggers, actualization and discrepancy lineage.
+- Canonical owners remain AL-222 (goals/intentions/planning/execution), AL-221 (self-model/capabilities), AL-247 (world model/prediction/rollouts), AL-234 (alternative future scenarios), AL-141 (control/action feedback), AL-105/370 (metacognition/handoff), AL-218 (memory/prospective-memory lifecycle), AL-387 (consequence evidence) and AL-388 (counterfactual past). AL-389 consumes receipts; it does not simulate, predict, plan, commit, remember, self-modify or authorize.
+- EXP-302: 84 scenarios, all NOT_STARTED. Owner review NOT_STARTED; runtime API/schema inspection NOT_STARTED; implementation NOT_IMPLEMENTED; fixtures NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED. GitHub Actions/CI not run.
