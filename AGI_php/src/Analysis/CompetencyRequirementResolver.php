@@ -11,8 +11,8 @@ final class CompetencyRequirementResolver
     /** @param list<string> $competencyIds @param array<string,array<string,mixed>> $registry */
     public function resolve(array $competencyIds,array $registry): array
     {
-        if(!array_is_list($competencyIds)) throw new InvalidArgumentException('AL27277_COMPETENCIES_MUST_BE_LIST');
-        $resolved=[];$unresolved=[];
+        if(!array_is_list($competencyIds) || $competencyIds===[]) throw new InvalidArgumentException('AL27277_COMPETENCIES_MUST_BE_NONEMPTY_LIST');
+        $resolved=[];$unresolved=[];$taxonomyVersions=[];
         $unique=[];
         foreach($competencyIds as $id) {
             if(!is_string($id)||trim($id)==='') throw new InvalidArgumentException('AL27277_COMPETENCY_ID_INVALID');
@@ -33,11 +33,17 @@ final class CompetencyRequirementResolver
                 $unresolved[]=['competency_id'=>$id,'reason'=>'COMPETENCY_NOT_ACTIVE','registry_status'=>$entry['status']];
                 continue;
             }
+            $taxonomyVersions[$entry['taxonomy_version']]=true;
             $resolved[]=[
                 'competency_id'=>$id,
                 'taxonomy_version'=>$entry['taxonomy_version'],
                 'definition_ref'=>$entry['definition_ref'],
             ];
+        }
+        if(count($taxonomyVersions)>1) {
+            $versions=array_keys($taxonomyVersions);
+            sort($versions,SORT_STRING);
+            $unresolved[]=['reason'=>'MIXED_COMPETENCY_TAXONOMY_VERSIONS','taxonomy_versions'=>$versions];
         }
         return [
             'status'=>$unresolved===[]?'COMPETENCIES_RESOLVED':'COMPETENCIES_UNRESOLVED',
