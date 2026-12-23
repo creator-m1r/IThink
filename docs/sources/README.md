@@ -281,3 +281,5 @@ Research index registration
 | [163_RUNTIME_ASSURANCE_EXECUTION_MONITORING_OUTCOME_VERIFICATION.md](163_RUNTIME_ASSURANCE_EXECUTION_MONITORING_OUTCOME_VERIFICATION.md) | Runtime assurance, мониторинг исполнения, проверка результата и восстановление; AL-AR04-575 |
 
 | [164_EPISODIC_LEARNING_SKILL_ACQUISITION_TRANSFER.md](164_EPISODIC_LEARNING_SKILL_ACQUISITION_TRANSFER.md) | Эпизодическое обучение, приобретение навыков, перенос знаний и continual learning; AL-AR04-576 |
+
+| [165_METACOGNITION_CONFIDENCE_CALIBRATION_CAPABILITY_SELF_MODEL.md](165_METACOGNITION_CONFIDENCE_CALIBRATION_CAPABILITY_SELF_MODEL.md) | Метакогнитивный мониторинг, уверенность, калибровка и модель собственных возможностей; AL-AR04-577 |
