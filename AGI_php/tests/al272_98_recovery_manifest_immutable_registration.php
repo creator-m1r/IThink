@@ -39,21 +39,21 @@ $pdo->exec($ledgerSchema);
 $memory = new MemoryRepository($pdo);
 $originContent = [
     'operation_plan' => 'AL27298_SYNTHETIC_ORIGIN',
-    'operation_id' => 'operation-al27297-001',
+    'operation_id' => 'operation-al27298-001',
     'intent' => ['record-a' => ['from' => 1, 'to' => 2]],
 ];
 $origin = $memory->storeRecord([
-    'record_id' => 'origin-al27297-001',
+    'record_id' => 'origin-al27298-001',
     'namespace' => 'provenance-fixtures',
     'record_type' => 'operation_plan',
-    'logical_key' => 'operation-al27297-001',
+    'logical_key' => 'operation-al27298-001',
     'title' => 'Synthetic AL-272-98 operation origin',
     'content' => $originContent,
     'created_by' => 'fixture',
     'change_reason' => 'AL27298_SYNTHETIC_FIXTURE',
 ]);
 $originHash = $hash($originContent);
-$assert(($origin['record_id'] ?? null) === 'origin-al27297-001', 'origin fixture must be stored');
+$assert(($origin['record_id'] ?? null) === 'origin-al27298-001', 'origin fixture must be stored');
 $assert(($origin['content_hash'] ?? null) === $originHash, 'origin fixture hash must use Memory Core canonical content');
 
 $ledger = new ExperimentEventLedger($pdo);
@@ -71,7 +71,7 @@ $created = $ledger->createExperiment(
 );
 $assert(($created['status'] ?? null) === 'AL182_EXPERIMENT_CREATED', 'AL-182 fixture stream must be created');
 
-$workflow = ['workflow_id' => 'WF-AL27298-001', 'definition_sha256' => hash('sha256', 'workflow-al27297')];
+$workflow = ['workflow_id' => 'WF-AL27298-001', 'definition_sha256' => hash('sha256', 'workflow-al27298')];
 $request = [
     'schema_id' => 'ithink.independent-replay-request',
     'schema_version' => '1.0.0',
@@ -88,7 +88,7 @@ $request = [
     'replay_attempted' => false,
 ];
 $request['request_sha256'] = hash('sha256', ReplayPlanValidator::canonicalJson($request));
-$targetHash = hash('sha256', 'target-manifest-al27297');
+$targetHash = hash('sha256', 'target-manifest-al27298');
 $report = [
     'schema_id' => 'ithink.replay-node-admission',
     'schema_version' => '1.0.0',
@@ -127,8 +127,8 @@ $certificateClaims = [
     'schema_id' => 'ithink.human-approval-certificate',
     'schema_version' => '1.0.0',
     'certificate_id' => 'CERT-AL27298-001',
-    'subject_id' => 'person:reviewer-al27297',
-    'key_id' => 'key:reviewer-al27297',
+    'subject_id' => 'person:reviewer-al27298',
+    'key_id' => 'key:reviewer-al27298',
     'public_key_base64' => base64_encode($signerPublic),
     'roles' => ['REPLAY_APPROVER'],
     'permissions' => ['ithink.replay.approve'],
@@ -188,10 +188,10 @@ $participantContent = ['planned_result' => 'revision-2'];
 $participantHash = $hash($participantContent);
 $claims = [
     'contract_id' => str_repeat('b', 32),
-    'operation_id' => 'operation-al27297-001',
+    'operation_id' => 'operation-al27298-001',
     'created_at' => $nowText,
     'origin' => [
-        'record_id' => 'origin-al27297-001',
+        'record_id' => 'origin-al27298-001',
         'version_no' => 1,
         'content_hash' => $originHash,
     ],
@@ -207,12 +207,12 @@ $claims = [
         'execution_authorized' => false,
     ],
     'expected_receipt' => [
-        'record_id' => 'receipt-al27297-001',
+        'record_id' => 'receipt-al27298-001',
         'version_no' => 1,
         'content_hash' => hash('sha256', 'receipt-content-fixture'),
     ],
     'participants' => [[
-        'record_id' => 'participant-al27297-001',
+        'record_id' => 'participant-al27298-001',
         'before_version' => 1,
         'after_version' => 2,
         'expected_content_hash' => $participantHash,
@@ -220,7 +220,7 @@ $claims = [
     'expected_events' => [[
         'event_type' => 'MEMORY_RECORD_CAS_REVISED',
         'entity_type' => 'memory_record',
-        'entity_id' => 'participant-al27297-001',
+        'entity_id' => 'participant-al27298-001',
         'actor_id' => 'fixture:operator',
         'reason' => 'AL27298_FIXTURE',
         'payload' => ['expected_version' => 1, 'new_version' => 2, 'content_hash' => $participantHash],
@@ -229,7 +229,7 @@ $claims = [
 $contract = RecoveryReceiptManifestContract::create($claims);
 $verified = RecoveryReceiptManifestProvenanceVerifier::verify(
     $pdo,
-    'sqlite-al27297-test-db',
+    'sqlite-al27298-test-db',
     $contract,
     base64_encode($rootPublic)
 );
@@ -328,7 +328,7 @@ $wrongEventRejected = false;
 try {
     RecoveryReceiptManifestProvenanceVerifier::verify(
         $pdo,
-        'sqlite-al27297-test-db',
+        'sqlite-al27298-test-db',
         $wrongEventContract,
         base64_encode($rootPublic)
     );
@@ -346,7 +346,7 @@ $wrongOriginRejected = false;
 try {
     RecoveryReceiptManifestProvenanceVerifier::verify(
         $pdo,
-        'sqlite-al27297-test-db',
+        'sqlite-al27298-test-db',
         $wrongOriginContract,
         base64_encode($rootPublic)
     );
