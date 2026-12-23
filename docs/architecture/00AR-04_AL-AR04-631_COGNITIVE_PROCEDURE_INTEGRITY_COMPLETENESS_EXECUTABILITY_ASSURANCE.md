@@ -1040,6 +1040,35 @@ These procedures assess how existing model artifacts are consumed by goal, plann
 
 **Verification obligation:** A reviewer can determine which uncertainty reached the decision, which was transformed under a documented owner method, and which was lost, ignored or never observed.
 
+
+### AL631.64 — Assess causal consequence and counterfactual support for plan ranking
+
+**Purpose:** Determine whether predicted consequences, action effects, causal dependencies and counterfactual comparisons used to rank candidate plans are supported by applicable canonical causal and world-model evidence.
+
+**Inputs:** AL-101 causal planning and consequence control; AL-100 causal model and counterfactual reasoning; AL-144 causal computation/decision trace; AL-032 risk-sensitive utility and policy evaluation; AL-079 plan search and alternatives; AL-080 decision selection; AL-135 multilevel causal mechanisms; AL631.54–58 findings.
+
+**Operations:** Trace each material predicted consequence to causal model revision, intervention/evidence basis, action preconditions/effects, operating regime and counterfactual assumptions. Separate observational association, predictive correlation, mechanistic causal claim, simulation output and counterfactual estimate. Check whether plan ranking depends on unsupported causal edges, omitted side effects, incompatible regimes or extrapolation. Do not author causal relations, run simulations or rank alternatives.
+
+**Output:** A causal-consequence support dossier for candidate plans, including supported and unsupported consequence claims, side-effect coverage, counterfactual scope and unresolved mechanisms.
+
+**Failure and recovery:** Predictive fit, graph connectivity, analogy or an unvalidated simulation is not accepted as causal proof; unmodeled side effects and unidentifiable counterfactuals remain explicit limitations.
+
+**Verification obligation:** Every causal claim materially used to distinguish plans has a traceable owner-controlled basis and a bounded validity envelope, or is visibly marked as assumption/unknown.
+
+### AL631.65 — Assess temporal freshness, state divergence and replanning trigger fidelity
+
+**Purpose:** Assess whether the decision and execution loop detects when the world-model snapshot, observations, operating context or predicted state becomes stale or diverges from reality, and whether such divergence reaches existing replanning/reassessment owners.
+
+**Inputs:** AL-058 retrieval freshness and incremental replanning; AL-064 drift/change monitoring; AL-065/600 dependency impact; AL-079 adaptive replanning and contingencies; AL-080 commitment/decision control; AL-028 runtime execution state; AL-072 decision/event trace; AL-113/147/148 state synchronization; AL631.56–57 findings.
+
+**Operations:** Reconcile model revision time, observation timestamps, state-estimation intervals, plan assumptions, action start/finish times, predicted-versus-observed state and trigger thresholds. Check whether material divergence, stale dependencies, exogenous events, regime changes and delayed observations are recorded and routed before a dependent next action. Distinguish local disturbance handling from a plan-invalidating contingency. Consume existing revalidation/replanning receipts; do not schedule or perform replanning.
+
+**Output:** A temporal-consistency and divergence dossier with stale inputs, exceeded validity intervals, detected/undetected discrepancies, existing trigger outcomes and owner-routed reassessment status.
+
+**Failure and recovery:** Missing timestamps, delayed telemetry or unknown divergence is not interpreted as stable state; absence of a replanning event is not evidence that no trigger condition occurred.
+
+**Verification obligation:** A reviewer can reconstruct whether the model and plan were current at each decision/commitment boundary and whether observed divergence reached the correct canonical owner.
+
 ## 9. Assessment order and dependencies
 
 The procedures are not a mandatory single linear pipeline. Identity and provenance are prerequisites for all semantic findings. Semantic-unit extraction precedes terminology, typing, flow and invariant assessment. Control-flow reconstruction precedes reachability and progress assessment. Failure/recovery analysis depends on operation and state identification. Final disposition depends on coverage, evidence admissibility and finding status. For answer-chain assessments, AL631.28 precedes source and transformation binding; AL631.29–31 establish source use and step preservation; AL631.32–33 reconcile branches and corrections; AL631.34 determines bounded chain closure; AL631.35 checks final answer coverage. For decision-process reconstruction, AL631.36 pins the subject; AL631.37–38 establish framing and actual context; AL631.39–40 assess branches and selection; AL631.41–42 assess continuity and feedback; AL631.43 checks the resulting explanation. For research-cycle assurance, AL631.44 verifies the gap; AL631.45 assesses question discrimination; AL631.46 checks method suitability and authority; AL631.47 assesses value-policy justification; AL631.48 checks actual acquisition integrity; AL631.49 compares predictions and observations; AL631.50 checks model-change and independent-confirmation evidence; AL631.51 assesses closure and residual unknowns. For world-model adequacy assurance, AL631.52 pins purpose and scope; AL631.53 assesses entity/concept coverage; AL631.54 checks relation semantics; AL631.55 assesses hierarchical and cross-scale composition; AL631.56 checks observability and latent-state boundaries; AL631.57 assesses dynamic/predictive/causal fit; AL631.58 checks transfer and domain boundaries; AL631.59 reconciles discrepancies and routes them to canonical owners. These are dependency constraints, not a requirement to execute unrelated procedures or a new scheduler.
