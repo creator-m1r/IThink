@@ -74,13 +74,9 @@ final class RecoveryReceiptManifestRegistry
             || !is_string($integrity['head_hash'] ?? null)) {
             throw new RuntimeException('AL27298_LEDGER_INTEGRITY_NOT_VERIFIED');
         }
-        $history = $ledger->loadEvents($ledgerId);
-        if (($history['status'] ?? null) !== 'AL182_EVENTS_LOADED') {
-            throw new RuntimeException('AL27298_LEDGER_HISTORY_UNAVAILABLE');
-        }
-
+        $history = self::loadAllRegistrations($pdo);
         $eventId = self::eventId($validated['contract_id']);
-        $existing = self::findRegistration($history['events'], $validated['contract_id'], $validated['operation_id']);
+        $existing = self::findRegistration($history, $validated['contract_id'], $validated['operation_id']);
         if ($existing !== null) {
             if (($existing['event_id'] ?? null) !== $eventId
                 || ($existing['payload']['contract_hash'] ?? null) !== $validated['contract_hash']
@@ -128,7 +124,7 @@ final class RecoveryReceiptManifestRegistry
             $integrity['head_hash'],
             $eventId,
             self::EVENT_TYPE,
-            $contract['created_at'],
+            $registeredAt,
             $registeredAt,
             $actorId,
             $reason,
@@ -205,6 +201,9 @@ final class RecoveryReceiptManifestRegistry
             || ($payload['contract_hash'] ?? null) !== $expectedContractHash
             || ($payload['operation_id'] ?? null) !== $expectedOperationId
             || ($event['event_id'] ?? null) !== self::eventId($contractId)
+            || ($payload['execution_authorized'] ?? null) !== false
+            || ($payload['automatic_replay'] ?? null) !== 'FORBIDDEN'
+            || ($payload['release_authority'] ?? null) !== 'NONE'
             || !is_array($payload['contract'] ?? null)) {
             throw new RuntimeException('AL27298_REGISTERED_CONTRACT_BINDING_MISMATCH');
         }
@@ -235,6 +234,33 @@ final class RecoveryReceiptManifestRegistry
     private static function eventId(string $contractId): string
     {
         return 'RECOVERY-MANIFEST-' . $contractId;
+    }
+
+
+    /**
+     * Read every registration event in this SQLite database, not only the
+     * approval's experiment stream. This makes operation_id uniqueness
+     * database-wide while the deterministic event_id makes contract_id
+     * globally unique through AL-182's UNIQUE(event_id) constraint.
+     *
+     * @return list<array<string,mixed>>
+     */
+    private static function loadAllRegistrations(PDO $pdo): array
+    {
+        $query = $pdo->prepare(
+            'SELECT event_json FROM memory_experiment_events WHERE event_type = :type ORDER BY experiment_id, sequence'
+        );
+        $query->execute([':type' => self::EVENT_TYPE]);
+        $events = [];
+        while (($row = $query->fetch(PDO::FETCH_ASSOC)) !== false) {
+            try {
+                $event = json_decode((string) $row['event_json'], false, 512, JSON_THROW_ON_ERROR);
+            } catch (Throwable) {
+                throw new RuntimeException('AL27298_REGISTRATION_EVENT_JSON_INVALID');
+            }
+            $events[] = self::toArray($event);
+        }
+        return $events;
     }
 
     private static function findRegistration(array $events, string $contractId, string $operationId): ?array
