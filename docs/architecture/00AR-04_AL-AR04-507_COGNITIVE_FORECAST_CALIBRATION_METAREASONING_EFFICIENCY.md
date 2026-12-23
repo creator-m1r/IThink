@@ -333,3 +333,12 @@ Proper scoring rules оценивают прогнозы относительн�
 **AL507.39 — Reproducible audit replay.** Воспроизвести вычисление метрик из frozen forecast/outcome refs и versioned evaluator; replay не повторяет внешние эффекты.
 
 **AL507.40 — Calibration report publication.** Опубликовать read-only report с cohort, sample count, metrics, uncertainty, applicability, missingness, limitations, review state и точным maturity status. Не заявлять runtime improvement без независимого evidence.
+
+
+## 16. Dependency availability and merge-order constraint
+
+The canonical AL-AR04-310 specification is discoverable at `docs/architecture/AL-AR04-310/00AR-04_AL-AR04-310_FEEDBACK_OUTCOME_EVALUATION_AND_LEARNING.md` on the separate branch associated with open PR #1 (`codex/ithink-al237-al241-opportunity-composition`). It is **not present in the AL-AR04-506 base branch** used by this draft PR. Therefore AL-507 treats AL-310 as the intended general learning/governance owner in the wider architecture, but does not claim that the AL-310 document is already integrated into this branch.
+
+Before merging AL-507, maintainers must reconcile the AL-310 dependency: either integrate the relevant AL-310 specification through its own reviewed merge path, or explicitly retarget the dependency to the canonical feedback/learning owner that exists in the resulting base. A branch reference is not a substitute for a merged dependency. Until that reconciliation and owner review occur, the AL-310 handoff is an architectural dependency proposal and remains BLOCKED for implementation.
+
+No content from PR #1 has been copied into this branch. This note preserves branch provenance and prevents the PR from overstating dependency availability.
