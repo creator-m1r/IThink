@@ -232,3 +232,6 @@
 
 
 - [112_EVIDENCE_GROUNDED_KNOWLEDGE_EVOLUTION_AND_TRANSFER.md](112_EVIDENCE_GROUNDED_KNOWLEDGE_EVOLUTION_AND_TRANSFER.md) — provenance, epistemic typing, rule and concept formation, hypothesis testing, knowledge revision and cross-domain transfer (AL-AR04-413).
+
+
+- [113_SEMANTIC_UNDERSTANDING_CONTEXT_AND_COMPOSITION.md](113_SEMANTIC_UNDERSTANDING_CONTEXT_AND_COMPOSITION.md) — RDF graph semantics, frame semantics, dialogue acts, contextual and compositional meaning (AL-AR04-414).
