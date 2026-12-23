@@ -1856,7 +1856,7 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 ## AL-AR04-409 — Manufacturing Structural Integrity, Load-Path & Failure-Resistance Evidence Integrity Audit
 
 - Architecture: `docs/architecture/00AR-04_AL-AR04-409_MANUFACTURING_STRUCTURAL_INTEGRITY_LOAD_PATH_AND_FAILURE_RESISTANCE_EVIDENCE_INTEGRITY_AUDIT.md`.
-- 36 algorithms AL409.01–AL409.36; 44 invariants INV409-01–INV409-44; 10 transient read-only projections; EXP-322 contains 84 scenarios T322-001–T322-084.
+- 36 algorithms AL409.01–AL409.36; 46 invariants INV409-01–INV409-46; 10 transient read-only projections; EXP-322 contains 84 scenarios T322-001–T322-084.
 - Research 108: NASA-STD-7009B; NASA-HDBK-7009B (2026); NASA-STD-5001B with Change 3; ISO 2394:2015 (confirmed 2026); JRC Eurocode stability worked examples.
 - Scope: read-only audit of exact structural configuration, assessment boundary, load-case provenance, load-path continuity, member response, joint/contact evidence, imperfections/residual state, local/global stability, deformation, model credibility and experimental correlation.
 - Non-duplication: AL-403/404 own genealogy/configuration; AL-405 manufacturing sequence; AL-406 model applicability; AL-407 material state; AL-408 damage/NDT; AL-200/272 model and V&V; AL-136/140/215 physical models; AL-386 authority. AL-409 does not solve FEA, calculate capacity/safety factors, predict failure or authorize operation.
