@@ -58,7 +58,7 @@ Run:
 
 php AGI_php/tests/al273_02_adversarial_recovery_evidence_verification.php
 
-The test requires pdo_sqlite and sodium. It contains adversarial assertion call sites plus helper assertions; actual runtime count is reported by the script. It also executes the prerequisite AL-272-98 fixture and its 31 established assertions.
+The test requires pdo_sqlite and sodium. It contains 12 negative-case helper invocations and 5 direct positive-state assertions, for 17 expected AL-273-02 assertions when all expected failures occur. The helper also contains one assertion branch for an unexpected acceptance and one for a wrong failure code; exactly one branch is counted per negative-case invocation. It also executes the prerequisite AL-272-98 fixture and its 31 established assertions.
 
 Runtime NOT_RUN because the current PHP environment does not provide pdo_sqlite. CI NOT_INVOKED. Static delimiter checks are not equivalent to PHP syntax validation or runtime execution.
 
