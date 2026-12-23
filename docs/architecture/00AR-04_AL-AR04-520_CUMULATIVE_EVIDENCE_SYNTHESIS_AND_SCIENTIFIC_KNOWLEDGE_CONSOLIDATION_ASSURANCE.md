@@ -361,3 +361,8 @@ AL-520 retains study identity, evidence dependence, cumulative synthesis and cer
 ## AL-523 interface — time-indexed evidence synthesis
 
 AL-523 supplies frozen forecast records, target horizons, state/model revisions, temporal alignment and qualified outcomes to AL-520. Evidence synthesis must compare only sufficiently aligned outcomes, horizons, populations/systems, measurement definitions and model versions; repeated time points from one system are not automatically independent studies.
+
+
+## AL-524 interface — evidence acquisition and source dependence
+
+AL-524 supplies acquisition intent, candidate source diversity, source lineage and dependence warnings. AL-520 retains evidence synthesis, dependency analysis and consolidation. Distinct presentations or URLs are not treated as independent evidence when they share upstream data, authorship or measurement pipelines.
