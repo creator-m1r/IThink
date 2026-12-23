@@ -28,49 +28,79 @@ $ref = [
     'revision_id' => 3,
 ];
 $hash = str_repeat('a', 64);
+$ref = [
+    'owner_id' => 'owner-two',
+    'object_type' => 'derived_insight_dossier',
+    'stable_id' => 'DID-AL27281-002',
+    'revision_id' => 1,
+];
+$hash2 = str_repeat('d', 64);
+$edgeId = str_repeat('e', 64);
+$manifestHash = str_repeat('f', 64);
+
 $assessment = [
     'status' => 'DEPENDENCY_IMPACT_ASSESSMENT_COMPLETE',
     'graph' => [
         'status' => 'TRAVERSAL_COMPLETE',
         'seed_count' => 1,
-        'nodes' => [[
-            'object_ref' => $ref,
-            'content_hash' => $hash,
-            'depth' => 0,
-            'seed' => true,
+        'nodes' => [
+            ['object_ref' => $ref, 'content_hash' => $hash, 'depth' => 0, 'seed' => true],
+            ['object_ref' => $ref2, 'content_hash' => $hash2, 'depth' => 1, 'seed' => false],
+        ],
+        'edges' => [[
+            'edge_id' => $edgeId,
+            'from_object_ref' => $ref,
+            'to_object_ref' => $ref2,
+            'manifest_record_id' => 'DM-AL27281-001',
+            'manifest_revision' => 1,
+            'manifest_content_hash' => $manifestHash,
+            'binding_node_id' => 'node-1',
+            'binding_input_id' => 'input-1',
+            'binding_request_id' => 'request-1',
         ]],
-        'edges' => [],
-        'paths' => [],
+        'paths' => [[
+            'seed_object_ref' => $ref,
+            'dependent_object_ref' => $ref2,
+            'edge_ids' => [$edgeId],
+        ]],
         'cycle_report' => ['cyclic_object_ref_keys' => []],
-        'counts' => ['nodes' => 1, 'edges' => 0, 'paths' => 0, 'expanded_nodes' => 1],
+        'counts' => ['nodes' => 2, 'edges' => 1, 'paths' => 1, 'expanded_nodes' => 2],
         'diagnostics' => [],
         'scientific_validation' => 'NOT_PERFORMED',
         'claim_truth_changed' => false,
         'revision_substitution' => 'FORBIDDEN',
     ],
-    'verified_dossiers' => [[
-        'status' => 'EXACT_REVISION_VERIFIED',
-        'object_ref' => $ref,
-        'content_hash' => $hash,
-        'verification' => [
-            'identity' => 'VERIFIED',
-            'owner_reported_hash' => 'MATCHES_CANONICAL_CONTENT',
-            'manifest_hash' => 'MATCHES_CANONICAL_CONTENT',
-            'revision_substitution' => 'NOT_PERFORMED',
+    'verified_dossiers' => [
+        [
+            'status' => 'EXACT_REVISION_VERIFIED',
+            'object_ref' => $ref,
+            'content_hash' => $hash,
+            'verification' => ['identity' => 'VERIFIED', 'owner_reported_hash' => 'MATCHES_CANONICAL_CONTENT', 'manifest_hash' => 'MATCHES_CANONICAL_CONTENT', 'revision_substitution' => 'NOT_PERFORMED'],
+            'canonical_content_bytes' => 128,
+            'review_routing_declaration' => ['status' => 'NOT_DECLARED', 'declaration' => null],
+            'scientific_validation' => 'NOT_PERFORMED',
+            'claim_truth_changed' => false,
+            'canonical_promotion' => 'NOT_PROMOTED',
         ],
-        'canonical_content_bytes' => 128,
-        'review_routing_declaration' => ['status' => 'NOT_DECLARED', 'declaration' => null],
-        'scientific_validation' => 'NOT_PERFORMED',
-        'claim_truth_changed' => false,
-        'canonical_promotion' => 'NOT_PROMOTED',
-    ]],
+        [
+            'status' => 'EXACT_REVISION_VERIFIED',
+            'object_ref' => $ref2,
+            'content_hash' => $hash2,
+            'verification' => ['identity' => 'VERIFIED', 'owner_reported_hash' => 'MATCHES_CANONICAL_CONTENT', 'manifest_hash' => 'MATCHES_CANONICAL_CONTENT', 'revision_substitution' => 'NOT_PERFORMED'],
+            'canonical_content_bytes' => 96,
+            'review_routing_declaration' => ['status' => 'NOT_DECLARED', 'declaration' => null],
+            'scientific_validation' => 'NOT_PERFORMED',
+            'claim_truth_changed' => false,
+            'canonical_promotion' => 'NOT_PROMOTED',
+        ],
+    ],
     'unresolved_dossiers' => [],
     'counts' => [
-        'discovered_dossiers' => 1,
-        'verified_dossiers' => 1,
+        'discovered_dossiers' => 2,
+        'verified_dossiers' => 2,
         'unresolved_dossiers' => 0,
-        'dependency_edges' => 0,
-        'dependency_paths' => 0,
+        'dependency_edges' => 1,
+        'dependency_paths' => 1,
     ],
     'diagnostics' => [],
     'scientific_validation' => 'NOT_PERFORMED',
@@ -90,7 +120,17 @@ $provenance = [
         'path' => 'AGI_php/src/Analysis/DependencyImpactAssessmentService.php',
         'source_sha256' => str_repeat('c', 64),
     ]],
-    'dependency_manifests' => [],
+    'dependency_manifests' => [[
+        'record_id' => 'DM-AL27281-001',
+        'revision_id' => 1,
+        'object_ref' => [
+            'owner_id' => 'memory_core',
+            'object_type' => 'dependency_manifest',
+            'stable_id' => 'DM-AL27281-001',
+            'revision_id' => 1,
+        ],
+        'content_hash' => $manifestHash,
+    ]],
     'parameters' => [
         'max_depth' => 64,
         'max_nodes' => 20000,
@@ -193,4 +233,4 @@ al27281Check($changed['record_id'] !== $first['record_id'], 'snapshot identity i
 $record = $memory->getRecord($first['record_id']);
 al27281Check((int) $record['current_version'] === 1, 'identical retry never appends a revision');
 
-echo "AL-272-81 ScientificAssessmentSnapshotPersistenceService: PASS (20 assertions)\n";
+echo "AL-272-81 ScientificAssessmentSnapshotPersistenceService: PASS (24 assertions)\n";
