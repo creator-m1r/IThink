@@ -457,3 +457,8 @@ AL-477 retains scientific/mechanistic model validity and theory review. AL-522 p
 ## AL-523 interface — dynamic mechanism validity
 
 AL-477 reviews whether dynamic mechanisms, transition laws, feedback, constraints and model revisions are scientifically adequate. AL-523 supplies time-indexed mechanism trajectories and validation evidence; predictive fit alone does not establish a correct mechanism.
+
+
+## AL-524 interface — attention to model-relevant evidence
+
+AL-524 uses scientific model uncertainty, mechanism-specific gaps and evidence needs to allocate acquisition effort. AL-477 retains scientific/mechanistic model validity and theory review. Information acquisition may reveal model inadequacy but does not independently revise or validate a theory.
