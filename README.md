@@ -1756,3 +1756,15 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Non-duplication: AL-396 owns acquisition/sampling/source substitution; AL-397 owns diagnostic coverage and diagnostic restoration; AL-361 owns source epoch bridging and first fresh evidence; AL-398 owns voter semantics and per-event input eligibility; AL-145 owns diagnosis and repair governance; AL-360 owns cognitive/runtime re-entry.
 - AL-399 does not isolate, repair, calibrate, reconfigure, requalify, authorize or return a live channel to service.
 - EXP-312: 84 scenarios, all NOT_STARTED. Owner review NOT_STARTED; runtime API/schema inspection NOT_STARTED; implementation NOT_IMPLEMENTED; fixtures NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED. GitHub Actions/CI not run.
+
+
+## AL-AR04-400 — Measurement Validity Envelope, Operating-Domain Applicability & Out-of-Domain Claim Integrity Audit
+
+- Architecture: `docs/architecture/00AR-04_AL-AR04-400_MEASUREMENT_VALIDITY_ENVELOPE_OPERATING_DOMAIN_APPLICABILITY_AND_OUT_OF_DOMAIN_CLAIM_INTEGRITY_AUDIT.md`.
+- 36 algorithms AL400.01–AL400.36; 44 invariants INV400-01–INV400-44; 10 transient read-only projections; EXP-313 contains 84 scenarios T313-001–T313-084.
+- Research 99: JCGM GUM measurement models and uncertainty; NIST TN 1297 uncertainty components/covariance/reporting; NIST sensor handbook; sensor dynamic response and environmental influence; Vaisala performance specifications; ASHRAE uncertainty sources.
+- Scope: read-only audit that exact observation and claim are within the evidenced physical, performance, calibration, model-validation and task applicability domains under actual operating conditions.
+- Non-duplication: AL-114 owns sensor profile, calibration inputs, signal quality and measurement uncertainty; AL-173 owns embodiment mapping/calibration and physical validity envelopes; AL-210 owns construct validity/invariance; AL-331 owns evaluation instrument comparability; AL-396 owns sampling; AL-398 owns voter semantics; AL-399 owns channel lifecycle. AL-400 reconciles applicability without recalculating or updating any owner model.
+- Critical distinctions: device survival limit ≠ measurement performance domain ≠ calibration domain ≠ validated model domain ≠ task/claim applicability. Static calibration ≠ dynamic validity. In-range ≠ accurate, linear or sufficiently resolved. Unknown ≠ invalid; not-characterized ≠ valid.
+- AL-400 preserves out-of-domain observations, does not silently extrapolate or discard data, and does not calibrate, correct, filter, calculate uncertainty or authorize operation.
+- EXP-313: 84 authored scenarios, NOT_STARTED. Owner review NOT_STARTED; runtime API/schema inspection NOT_STARTED; implementation NOT_IMPLEMENTED; fixtures NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED. GitHub Actions/CI not run.
