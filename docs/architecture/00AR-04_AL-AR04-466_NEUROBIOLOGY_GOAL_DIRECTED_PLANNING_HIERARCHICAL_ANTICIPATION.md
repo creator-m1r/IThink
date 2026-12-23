@@ -748,7 +748,7 @@ No CI, GitHub Actions, implementation, SQL changes, runtime execution, empirical
 
 ## 11. L1 acceptance criteria
 
-- 36 fully specified evidence-analysis algorithms AL466.01–AL466.36.
+- 37 fully specified evidence-analysis algorithms AL466.01–AL466.37.
 - 63 explicit invariants.
 - 10 read-only projections IM466-P01–P10.
 - 96 unique sequential scenarios T379-001–T379-096; eight groups of twelve; every status NOT_STARTED.
