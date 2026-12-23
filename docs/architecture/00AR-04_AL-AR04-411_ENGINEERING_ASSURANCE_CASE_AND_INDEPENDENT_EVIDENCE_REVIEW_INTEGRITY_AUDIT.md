@@ -245,7 +245,7 @@ Create new case epochs for changes; preserve source snapshots, prior verdicts, d
 ### AL411.36 — Emit bounded independent-review dossier
 Return claim-level support, gaps, contradictions, defeaters, dependency concerns, reviewer scope, stale nodes, abstentions and authority referrals.
 
-## 9. Invariants INV411-01–INV411-45
+## 9. Invariants INV411-01–INV411-46
 
 01. **INV411-01:** Every assurance case is bound to an exact system-of-interest, configuration epoch, lifecycle phase, operating context and intended decision.
 02. **INV411-02:** Claim, argument, evidence, context, assumption, inference, warrant, rebuttal and decision are separate typed entities.
@@ -293,6 +293,8 @@ Return claim-level support, gaps, contradictions, defeaters, dependency concerns
 44. **INV411-44:** Independent review is not equivalent to independent testing or independent evidence generation.
 45. **INV411-45:** Case completeness is always relative to a declared scope, taxonomy and requirement baseline.
 46. **INV411-46:** AL-411 audits assurance-case integrity; it does not authoritatively determine the truth of physical or regulatory claims.
+
+46. **INV411-46:** The audit never equates structural completeness of a case with truth or adequacy of the underlying engineering proposition.
 
 ## 10. Transient read-only projections
 
