@@ -332,7 +332,13 @@ Produce bounded navigation/motion request with map revision, localization confid
 
 **Inputs:** versioned spatial observations, task/context, map/transform revisions, sensor contracts and evidence. **Method:** retain coordinate reference, time, frame, units, provenance, uncertainty, validity, alternatives and limitations; distinguish raw data from derived claims. **Outputs:** versioned spatial estimate/map/plan, linked evidence, quality report, unresolved conflicts and candidate knowledge. **Stop conditions:** missing frame/CRS, stale transforms, unsynchronized clocks, invalid calibration, unbounded uncertainty, ambiguous association, unsupported map merge, unknown hazard boundary or absent authorization blocks the dependent claim or action.
 
-### AL594.39 — Spatial experience learning and AL-588 handoff
+### AL594.39 — Spatial query, measurement and geometric reasoning
+
+Resolve spatial queries such as containment, nearest-neighbour, distance, visibility, intersection, clearance, reachability and route connectivity against a named map/geometry revision. Each query declares metric, reference frame, units, approximation tolerance, spatial index revision, time validity and treatment of uncertainty. Exact predicates and approximate queries must not be conflated; query results retain candidate set, rejected candidates and boundary ambiguity.
+
+**Inputs:** versioned spatial observations, task/context, map/transform revisions, sensor contracts and evidence. **Method:** retain coordinate reference, time, frame, units, provenance, uncertainty, validity, alternatives and limitations; distinguish raw data from derived claims. **Outputs:** versioned spatial estimate/map/plan, linked evidence, quality report, unresolved conflicts and candidate knowledge. **Stop conditions:** missing frame/CRS, stale transforms, unsynchronized clocks, invalid calibration, unbounded uncertainty, ambiguous association, unsupported map merge, unknown hazard boundary or absent authorization blocks the dependent claim or action.
+
+### AL594.40 — Spatial experience learning and AL-588 handoff
 
 Convert validated episodes, landmark models, mapping methods, navigation lessons and failure signatures into provenance-rich candidate knowledge for AL-588; promotion remains owner-governed.
 
