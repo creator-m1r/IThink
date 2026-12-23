@@ -329,8 +329,9 @@ The initial implementation now adds:
 - `AGI_php/tests/al272_89_owner_gate_worker.php` — isolated worker process with its own PDO connection and fail-closed SQLite contention classification;
 - `AGI_php/src/Analysis/SupervisorTerminationEvidenceVerifier.php` — typed, HMAC-authenticated evidence verifier bound to process, host, boot and exact gate journal identity;
 - `AGI_php/tests/al272_89_supervisor_evidence_verifier.php` — ten authored evidence-verifier assertions.
+- `AGI_php/tests/al272_89_crash_after_gate_acquire.php` — POSIX SIGKILL immediately after durable acquisition, followed by a fresh-process inspection asserting the gate remains HELD; authored but NOT_RUN.
 
-The multi-process harness supports selectable DELETE and WAL journal modes and configurable worker counts 2/4/8 by default (up to 32). It asserts that the requested mode was actually activated and independently observed by every worker. WAL execution remains NOT_RUN; injected crash boundaries, production supervisor integration and adapter capability declarations remain unimplemented.
+The multi-process harness supports selectable DELETE and WAL journal modes and configurable worker counts 2/4/8 by default (up to 32). It asserts that the requested mode was actually activated and independently observed by every worker. WAL execution remains NOT_RUN; additional injected crash boundaries beyond post-acquisition SIGKILL, production supervisor integration and adapter capability declarations remain unimplemented.
 
 Do not implement automatic lease expiry, cross-host locking, a new database, a new retry loop, or a remote-fencing claim without an owner-specific contract.
 
