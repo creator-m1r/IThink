@@ -65,6 +65,8 @@
 61. Every scenario remains NOT_STARTED until executed and documented.
 62. No CI or GitHub Actions run is required or implied.
 
+63. Entanglement claims preserve subsystem partition, state representation and measurement assumptions; statistical correlation alone is not sufficient evidence.
+
 ## 10 read-only projections
 
 ### IM455-P01 — Quantum system and state representation
