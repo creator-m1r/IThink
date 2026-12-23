@@ -1070,6 +1070,23 @@ Derivation impact progress: added `Analysis/DerivationImpactAnalyzer.php`. The a
 
 Inter-DID impact traversal progress: added `Analysis/InterDossierImpactTraversal.php`. It traverses exact owner-qualified DID revision references through the verified manifest dependency index, records distinct dependency edges, preserves alternate simple paths by separating graph discovery from path enumeration, detects exact cyclic DID revision components, and enforces independent depth/node/edge/path ceilings. Claimed dependent-DID hashes are format-checked and conflicts are surfaced; exact DID body read-back and canonical hash verification remain an orchestration responsibility. Added `tests/al272_76_inter_dossier_impact_traversal.php` (10 assertions authored; NOT_RUN).
 
-Exact DID verification and impact orchestration progress: added `Analysis/ExactObjectRevisionReader.php`, `MemoryCoreExactObjectRevisionReader.php`, and `ExactDependentDossierResolver.php`. The resolver checks the exact owner-qualified DID reference, record type, stable ID, immutable revision, owner-stored hash, recomputed canonical body hash, and manifest-pinned hash. Missing exact revisions and hash conflicts remain unresolved; there is no latest-revision fallback. Added read-only `Analysis/DependencyImpactAssessmentService.php`, which composes traversal and exact verification and reports COMPLETE only when graph closure and every discovered exact dossier revision are verified. It strips dossier bodies from the aggregate result and does not persist, route reviews, change truth or promote knowledge. Focused tests authored: resolver (8 assertions) and assessment service (6 assertions); NOT_RUN.
+Exact DID verification and impact orchestration progress: added `Analysis/ExactObjectRevisionReader.php`, `MemoryCoreExactObjectRevisionReader.php`, and `ExactDependentDossierResolver.php`. The resolver checks the exact owner-qualified DID reference, record type, stable ID, immutable revision, owner-stored hash, recomputed canonical body hash, and manifest-pinned hash. Missing exact revisions and hash conflicts remain unresolved; there is no latest-revision fallback. Added read-only `Analysis/DependencyImpactAssessmentService.php`, which composes traversal and exact verification and reports COMPLETE only when graph closure and every discovered exact dossier revision are verified. It strips dossier bodies from the aggregate result and does not persist, route reviews, change truth or promote knowledge. Focused tests authored: resolver (10 assertions) and assessment service (6 assertions); NOT_RUN.
 
 AL-272-76 assessment orchestration test: `tests/al272_76_dependency_impact_assessment_service.php` contains 6 authored assertions (NOT_RUN). EXP-200 has been extended with exact dependent-DID resolution and aggregate completeness cases EXP200-121 through EXP200-128; the full 128-scenario plan remains NOT_STARTED.
+
+## AL-272-77 — Governed impact review routing
+
+Added deterministic, proposal-only routing components:
+- `Analysis/CanonicalOwnerResolver.php` resolves explicitly declared owners against an active owner directory.
+- `Analysis/CompetencyRequirementResolver.php` resolves declared competency IDs against a versioned taxonomy.
+- `Analysis/ReviewObligationBuilder.php` creates deterministic obligations pinned to exact DID references, content hashes and assessment digest.
+- `Analysis/ReviewRouteConflictAnalyzer.php` reports duplicate or conflicting owner/competency assignments without choosing a winner.
+- `Analysis/ImpactReviewRoutePlanner.php` composes the routing pipeline and returns complete/incomplete proposals.
+- `Analysis/HumanReviewDecisionVerifier.php` defines the separate signed-decision verifier contract.
+- `Analysis/HumanApprovalBoundary.php` fails closed and can authorize only exact review dispatch, never experiment execution or canonical promotion.
+
+The exact dossier resolver extracts the versioned `review_routing` declaration only after exact DID identity and canonical hash verification. The aggregate assessment carries only the bounded declaration projection, not the dossier body.
+
+Focused tests authored: `tests/al272_77_impact_review_route_planner.php` (13 assertions; NOT_RUN), `tests/al272_77_human_approval_boundary.php` (5 assertions; NOT_RUN). The resolver test now includes two routing-declaration assertions (10 total; NOT_RUN).
+
+EXP-201 defines 64 scenarios and is NOT_STARTED. The human-approval test uses a fake verifier and does not establish cryptographic signature validation. No real review-dispatch adapter, persistent review-plan storage, or signed review-decision implementation exists yet. PHP lint/tests NOT_RUN; GitHub Actions/CI NOT_INVOKED.
