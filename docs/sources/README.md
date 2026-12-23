@@ -303,3 +303,5 @@ Research index registration
 | [174_AGENT_AUTHORIZATION_PRIVILEGE_LIFECYCLE_POLICY_ENFORCEMENT_FUNCTIONAL_SAFETY.md](174_AGENT_AUTHORIZATION_PRIVILEGE_LIFECYCLE_POLICY_ENFORCEMENT_FUNCTIONAL_SAFETY.md) | Авторизация AI-агентов, управление привилегиями, PDP/PEP, Zero Trust, JIT grants, функциональная безопасность и промышленные роботы; AL-AR04-586 |
 
 | [175_METACOGNITION_CONFIDENCE_CALIBRATION_ERROR_MONITORING_COGNITIVE_INTEGRITY.md](175_METACOGNITION_CONFIDENCE_CALIBRATION_ERROR_MONITORING_COGNITIVE_INTEGRITY.md) | Метакогниция, мониторинг ошибок, калибровка уверенности, селективное предсказание, проверка и целостность когнитивных процессов; AL-AR04-587 |
+
+| [176_CONTINUAL_LEARNING_EXPERIENCE_INTEGRATION_KNOWLEDGE_ACQUISITION_GOVERNED_ADAPTATION.md](176_CONTINUAL_LEARNING_EXPERIENCE_INTEGRATION_KNOWLEDGE_ACQUISITION_GOVERNED_ADAPTATION.md) | Непрерывное обучение, забывание, перенос знаний, извлечение алгоритмов и навыков, оценка сохранения компетенций и управляемая адаптация; AL-AR04-588 |
