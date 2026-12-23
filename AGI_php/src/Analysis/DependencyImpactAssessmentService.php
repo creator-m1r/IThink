@@ -54,7 +54,11 @@ final class DependencyImpactAssessmentService
                 'object_ref'=>$node['object_ref'],
                 'content_hash'=>$hash,
             ]);
-            if(($result['status']??null)==='EXACT_REVISION_VERIFIED') $verified[]=$result;
+            if(($result['status']??null)==='EXACT_REVISION_VERIFIED') {
+                $result['canonical_content_bytes']=strlen(\IThink\AgiPhp\Memory\MemoryRepository::encodeCanonical($result['content']));
+                unset($result['content']);
+                $verified[]=$result;
+            }
             else $unresolved[]=$result;
         }
         $diagnostics=$graph['diagnostics'];
