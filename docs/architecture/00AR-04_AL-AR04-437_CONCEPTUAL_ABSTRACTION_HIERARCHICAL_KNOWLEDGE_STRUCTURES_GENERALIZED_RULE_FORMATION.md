@@ -274,3 +274,8 @@ Abstraction is an epistemic operation over representations, not a guarantee of t
 ## AL-515 interface contract — abstraction in explanatory packages
 
 AL-437 remains owner of abstraction candidate discovery, invariant identification, hierarchical knowledge structures, generalized rule formation and transfer evaluation. AL-515 consumes the selected abstraction candidate and its evidence/transfer receipts to determine whether the abstraction level covers the explanation contract's obligations and permits drill-down to source instances, exceptions and counterexamples. AL-515 does not discover abstractions, promote generalized rules or independently certify transfer. If an abstraction hides a required mechanism, boundary condition or local failure, AL-515 requests a lower-level view or marks the explanation inadequate for the intended use.
+
+
+## AL-516 interface — abstraction levels
+
+AL-516 consumes AL-437-owned abstraction hierarchy and transfer constraints to expose overview-to-detail paths. It MUST retain links from each abstraction to source instances, exceptions, disanalogies and validity conditions. Layering does not authorize creation of new abstractions or omission of known counterexamples.

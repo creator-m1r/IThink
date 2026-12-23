@@ -274,3 +274,8 @@ AL-436 remains owner of task-conditioned meaning integration, ContextFrame assem
 ## AL-515 interface contract — explanatory sufficiency and reconstructibility
 
 AL-436 remains owner of task-conditioned meaning integration, ContextFrame, IntegratedSituationModel, semantic composition, coherence and operational understanding tests. AL-515 consumes the exact integration episode and assembles an explanation-specific obligation map, claim/evidence/model lineage, omission justifications and multi-level presentation views. AL-515 does not decide overall understanding, create another situation model or replace AL436.18 Scale and Abstraction Coordination. AL-436 determines how the dossier contributes to integrated meaning and selects the required understanding tests (reconstruction, role identification, consequences, counterexamples, boundary changes, novel examples and transfer). A fluent or structurally complete explanation does not itself establish understanding.
+
+
+## AL-516 interface — semantic prerequisites and understanding boundary
+
+AL-516 consumes AL-436-owned contextual meaning and semantic prerequisite receipts to order explanatory nodes. AL-516 does not create an IntegratedSituationModel, infer reader understanding from navigation, or replace AL-436 operational understanding evaluation. A presentation plan is only a structured opportunity for understanding, not evidence that understanding occurred.

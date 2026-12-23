@@ -154,3 +154,6 @@
 
 
 - [Research 103 — достаточность объяснения, полнота, глубина и реконструируемость](103_EXPLANATORY_SUFFICIENCY_COMPLETENESS_DEPTH_AND_RECONSTRUCTIBILITY.md) — 12 научных и методологических источников о полноте механистических объяснений, глубине, точности, робастности, evidence fidelity и human-centered evaluation.
+
+
+- [Research 104 — порядок объяснения, графы зависимостей и прогрессивное раскрытие](104_EXPLANATORY_ORDERING_DEPENDENCY_GRAPHS_AND_PROGRESSIVE_DISCLOSURE.md) — 12 научных и методологических источников о причинных и механистических объяснениях, provenance, cognitive load, адаптации к знаниям аудитории и принципах взаимодействия.

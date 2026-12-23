@@ -427,3 +427,8 @@ Read-only mapping to AL-095/100/247/248/249/250/423/427/435/436/437/441/214/182/
 ## AL-515 interface contract — scientific explanation adequacy
 
 AL-477 remains owner of scientific reasoning, explanation-family analysis, hypothesis comparison, mechanistic/causal model review, empirical fit, falsification, theory revision and scientific explanatory limits. AL-515 consumes AL-477 review receipts to assemble the explanation contract and check obligation coverage, provenance, scope, omissions and reconstructibility. It does not create a second scientific reasoning or theory-evaluation engine. AL-477 determines whether scientific claims and explanatory models meet the relevant scientific norms; AL-515 checks that a particular explanation package faithfully presents those results and limitations for its declared use. A completed AL-515 dossier cannot upgrade a hypothesis or model to established scientific truth.
+
+
+## AL-516 interface — scientific explanation order
+
+AL-516 consumes AL-477/domain-reviewed explanation-mode and theory-comparison receipts. It MUST keep empirical support, model assumptions, explanatory mechanism, prediction, contrast and unresolved anomalies distinguishable. A preferred pedagogical order cannot upgrade a hypothesis or theory into an established fact.

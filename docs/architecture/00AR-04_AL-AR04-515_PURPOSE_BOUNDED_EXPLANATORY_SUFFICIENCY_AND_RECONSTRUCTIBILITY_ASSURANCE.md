@@ -362,3 +362,8 @@ All dossiers and receipts are immutable, versioned and superseded rather than si
 4. How should explanatory alternatives be compared when they explain different contrasts or operate at different abstraction levels?
 5. How can explanation usefulness to a human audience be separated from factual soundness and model fidelity?
 6. How can compact explanatory views preserve the exact source lineage and allow safe drill-down under retention/privacy constraints?
+
+
+## 16. Downstream presentation-ordering interface — AL-516
+
+AL-515 owns explanatory obligation coverage, adequacy and reconstructibility. It does not choose a reader-facing sequence. AL-516 consumes the revision-pinned Explanation Adequacy Dossier (EAD), its obligation manifest, source lineage, assumptions, alternatives, caveats and unresolved gaps. AL-516 then constructs a typed dependency graph and progressive presentation plan. AL-516 MUST NOT alter AL-515 adequacy verdicts, infer missing explanatory obligations, or treat a presentation ordering as a causal or inferential proof. Missing or stale AL-515 receipts block or qualify the downstream plan. Canonical EAD records remain unchanged and reachable.
