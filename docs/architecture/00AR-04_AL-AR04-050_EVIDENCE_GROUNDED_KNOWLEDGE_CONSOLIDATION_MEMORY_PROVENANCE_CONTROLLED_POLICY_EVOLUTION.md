@@ -527,3 +527,8 @@ AL-051 не повторяет консолидацию и lifecycle AL-050: е�
 ## AL-510 interface adoption — memory consolidation handoff
 
 AL-050 remains canonical owner of evidence-grounded memory consolidation, provenance, deduplication, lifecycle and controlled policy-evolution proposal. AL-510 supplies a cross-representation change dossier identifying which already-governed knowledge items may require consolidation, separation, recontextualization or consumer refresh. AL-510 does not merge memory items, change retrieval authority, alter policy or create a second memory registry. AL-050 independently decides whether and how an accepted change is consolidated; policy changes continue through AL-050/AL-033 governance and required approvals.
+
+
+## AL-510 interface adoption — discovery-to-world-model evolution
+
+AL-050 remains canonical owner of evidence-grounded memory consolidation, provenance, deduplication, lifecycle and controlled policy-evolution proposal. AL-510 supplies a cross-representation change dossier identifying which already-governed knowledge items may require consolidation, separation, recontextualization or consumer refresh. AL-510 does not merge memory items, change retrieval authority, alter policy or create a second memory registry. AL-050 independently decides whether and how an accepted change is consolidated; policy changes continue through AL-050/AL-033 governance and required approvals.
