@@ -511,3 +511,8 @@ Research index registration
 ## Research 232 — Cognitive Error-Detection Coverage, Observability and Diagnostic Evidence
 
 - [Research 232](232_COGNITIVE_ERROR_DETECTION_OBSERVABILITY_DIAGNOSTIC_EVIDENCE.md) — 8 sources covering NIST AI RMF, NIST Playbook, Google SRE monitoring, OpenTelemetry observability, measurement-vs-mechanism anomaly diagnosis, MA-RCA, C-ADL and a clearly labeled non-standard Internet-Draft on semantic-drift diagnostics. Supports bounded detection coverage, signal provenance/missingness, diagnostic separation, common-mode risk and temporal observability; AL-AR04-640.
+
+
+## Research 233 — Recovery Strategy Semantics, Reversibility, Compensation and Integrity
+
+- [Research 233](233_RECOVERY_STRATEGY_REVERSIBILITY_COMPENSATION_INTEGRITY.md) — 8 source entries covering Microsoft event sourcing and saga patterns, NIST SP 800-34 contingency planning, NIST contingency-planning guidance and Google SRE incident management/graceful degradation. Supports explicit recovery-mode distinctions, append-only compensation, pivot/irreversible boundaries, idempotency scope, degraded-mode limits and recovery evidence; AL-AR04-641.
