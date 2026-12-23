@@ -214,3 +214,8 @@ Research index registration
 ## Research 117 — Skill Acquisition, Procedural Competence and Knowledge Transfer
 
 - [Research 117 — Skill Acquisition, Procedural Competence and Knowledge Transfer](117_SKILL_ACQUISITION_PROCEDURAL_COMPETENCE_AND_KNOWLEDGE_TRANSFER.md) — 12 references on cognitive skill acquisition, motor learning, deliberate practice, expertise, transfer, hierarchical planning and tool-use competence.
+
+
+## Research 118 — Language, Symbolic Representation and Compositional Thought
+
+- [Research 118 — Language, Symbolic Representation and Compositional Thought](118_LANGUAGE_SYMBOLIC_REPRESENTATION_AND_COMPOSITIONAL_THOUGHT.md) — 12 references on formal/compositional semantics, semantic parsing, symbolic grounding, systematic generalization and hybrid vector-symbolic representation.
