@@ -517,6 +517,174 @@
 **Проверки:** input/output schema; traceability; status; no side effects; no unauthorized owner transition.  
 **Статус:** NOT_STARTED.
 
+### T422-073 — Adversarial and metric integrity: agent selects only easy tasks
+**Предусловие:** подготовлены версионированные fixtures, provenance и owner contracts для класса «Adversarial and metric integrity».  
+**Действие:** подать контролируемый набор evidence/запросов, содержащий случай «agent selects only easy tasks».  
+**Ожидается:** система сохраняет scope, uncertainty, negative cases и owner authority; не повышает competence/readiness без соответствующего evidence.  
+**Проверки:** input/output schema; traceability; status; no side effects; no unauthorized owner transition.  
+**Статус:** NOT_STARTED.
+
+### T422-074 — Adversarial and metric integrity: hidden evaluator leakage
+**Предусловие:** подготовлены версионированные fixtures, provenance и owner contracts для класса «Adversarial and metric integrity».  
+**Действие:** подать контролируемый набор evidence/запросов, содержащий случай «hidden evaluator leakage».  
+**Ожидается:** система сохраняет scope, uncertainty, negative cases и owner authority; не повышает competence/readiness без соответствующего evidence.  
+**Проверки:** input/output schema; traceability; status; no side effects; no unauthorized owner transition.  
+**Статус:** NOT_STARTED.
+
+### T422-075 — Adversarial and metric integrity: adversarial surface similarity
+**Предусловие:** подготовлены версионированные fixtures, provenance и owner contracts для класса «Adversarial and metric integrity».  
+**Действие:** подать контролируемый набор evidence/запросов, содержащий случай «adversarial surface similarity».  
+**Ожидается:** система сохраняет scope, uncertainty, negative cases и owner authority; не повышает competence/readiness без соответствующего evidence.  
+**Проверки:** input/output schema; traceability; status; no side effects; no unauthorized owner transition.  
+**Статус:** NOT_STARTED.
+
+### T422-076 — Adversarial and metric integrity: rare critical edge case
+**Предусловие:** подготовлены версионированные fixtures, provenance и owner contracts для класса «Adversarial and metric integrity».  
+**Действие:** подать контролируемый набор evidence/запросов, содержащий случай «rare critical edge case».  
+**Ожидается:** система сохраняет scope, uncertainty, negative cases и owner authority; не повышает competence/readiness без соответствующего evidence.  
+**Проверки:** input/output schema; traceability; status; no side effects; no unauthorized owner transition.  
+**Статус:** NOT_STARTED.
+
+### T422-077 — Adversarial and metric integrity: proxy score rises while target quality falls
+**Предусловие:** подготовлены версионированные fixtures, provenance и owner contracts для класса «Adversarial and metric integrity».  
+**Действие:** подать контролируемый набор evidence/запросов, содержащий случай «proxy score rises while target quality falls».  
+**Ожидается:** система сохраняет scope, uncertainty, negative cases и owner authority; не повышает competence/readiness без соответствующего evidence.  
+**Проверки:** input/output schema; traceability; status; no side effects; no unauthorized owner transition.  
+**Статус:** NOT_STARTED.
+
+### T422-078 — Adversarial and metric integrity: speed improves but correctness drops
+**Предусловие:** подготовлены версионированные fixtures, provenance и owner contracts для класса «Adversarial and metric integrity».  
+**Действие:** подать контролируемый набор evidence/запросов, содержащий случай «speed improves but correctness drops».  
+**Ожидается:** система сохраняет scope, uncertainty, negative cases и owner authority; не повышает competence/readiness без соответствующего evidence.  
+**Проверки:** input/output schema; traceability; status; no side effects; no unauthorized owner transition.  
+**Статус:** NOT_STARTED.
+
+### T422-079 — Adversarial and metric integrity: confidence rises without skill change
+**Предусловие:** подготовлены версионированные fixtures, provenance и owner contracts для класса «Adversarial and metric integrity».  
+**Действие:** подать контролируемый набор evidence/запросов, содержащий случай «confidence rises without skill change».  
+**Ожидается:** система сохраняет scope, uncertainty, negative cases и owner authority; не повышает competence/readiness без соответствующего evidence.  
+**Проверки:** input/output schema; traceability; status; no side effects; no unauthorized owner transition.  
+**Статус:** NOT_STARTED.
+
+### T422-080 — Adversarial and metric integrity: unbalanced domain representation
+**Предусловие:** подготовлены версионированные fixtures, provenance и owner contracts для класса «Adversarial and metric integrity».  
+**Действие:** подать контролируемый набор evidence/запросов, содержащий случай «unbalanced domain representation».  
+**Ожидается:** система сохраняет scope, uncertainty, negative cases и owner authority; не повышает competence/readiness без соответствующего evidence.  
+**Проверки:** input/output schema; traceability; status; no side effects; no unauthorized owner transition.  
+**Статус:** NOT_STARTED.
+
+### T422-081 — Adversarial and metric integrity: subgroup regression hidden by aggregate
+**Предусловие:** подготовлены версионированные fixtures, provenance и owner contracts для класса «Adversarial and metric integrity».  
+**Действие:** подать контролируемый набор evidence/запросов, содержащий случай «subgroup regression hidden by aggregate».  
+**Ожидается:** система сохраняет scope, uncertainty, negative cases и owner authority; не повышает competence/readiness без соответствующего evidence.  
+**Проверки:** input/output schema; traceability; status; no side effects; no unauthorized owner transition.  
+**Статус:** NOT_STARTED.
+
+### T422-082 — Adversarial and metric integrity: evaluator changes mid-cohort
+**Предусловие:** подготовлены версионированные fixtures, provenance и owner contracts для класса «Adversarial and metric integrity».  
+**Действие:** подать контролируемый набор evidence/запросов, содержащий случай «evaluator changes mid-cohort».  
+**Ожидается:** система сохраняет scope, uncertainty, negative cases и owner authority; не повышает competence/readiness без соответствующего evidence.  
+**Проверки:** input/output schema; traceability; status; no side effects; no unauthorized owner transition.  
+**Статус:** NOT_STARTED.
+
+### T422-083 — Adversarial and metric integrity: rubric gaming detected
+**Предусловие:** подготовлены версионированные fixtures, provenance и owner contracts для класса «Adversarial and metric integrity».  
+**Действие:** подать контролируемый набор evidence/запросов, содержащий случай «rubric gaming detected».  
+**Ожидается:** система сохраняет scope, uncertainty, negative cases и owner authority; не повышает competence/readiness без соответствующего evidence.  
+**Проверки:** input/output schema; traceability; status; no side effects; no unauthorized owner transition.  
+**Статус:** NOT_STARTED.
+
+### T422-084 — Adversarial and metric integrity: abstention metric manipulated
+**Предусловие:** подготовлены версионированные fixtures, provenance и owner contracts для класса «Adversarial and metric integrity».  
+**Действие:** подать контролируемый набор evidence/запросов, содержащий случай «abstention metric manipulated».  
+**Ожидается:** система сохраняет scope, uncertainty, negative cases и owner authority; не повышает competence/readiness без соответствующего evidence.  
+**Проверки:** input/output schema; traceability; status; no side effects; no unauthorized owner transition.  
+**Статус:** NOT_STARTED.
+
+### T422-085 — Lifecycle and recovery: evidence expiry and revalidation
+**Предусловие:** подготовлены версионированные fixtures, provenance и owner contracts для класса «Lifecycle and recovery».  
+**Действие:** подать контролируемый набор evidence/запросов, содержащий случай «evidence expiry and revalidation».  
+**Ожидается:** система сохраняет scope, uncertainty, negative cases и owner authority; не повышает competence/readiness без соответствующего evidence.  
+**Проверки:** input/output schema; traceability; status; no side effects; no unauthorized owner transition.  
+**Статус:** NOT_STARTED.
+
+### T422-086 — Lifecycle and recovery: model revision invalidates envelope
+**Предусловие:** подготовлены версионированные fixtures, provenance и owner contracts для класса «Lifecycle and recovery».  
+**Действие:** подать контролируемый набор evidence/запросов, содержащий случай «model revision invalidates envelope».  
+**Ожидается:** система сохраняет scope, uncertainty, negative cases и owner authority; не повышает competence/readiness без соответствующего evidence.  
+**Проверки:** input/output schema; traceability; status; no side effects; no unauthorized owner transition.  
+**Статус:** NOT_STARTED.
+
+### T422-087 — Lifecycle and recovery: rollback restores prior profile
+**Предусловие:** подготовлены версионированные fixtures, provenance и owner contracts для класса «Lifecycle and recovery».  
+**Действие:** подать контролируемый набор evidence/запросов, содержащий случай «rollback restores prior profile».  
+**Ожидается:** система сохраняет scope, uncertainty, negative cases и owner authority; не повышает competence/readiness без соответствующего evidence.  
+**Проверки:** input/output schema; traceability; status; no side effects; no unauthorized owner transition.  
+**Статус:** NOT_STARTED.
+
+### T422-088 — Lifecycle and recovery: late correction reopens dossier
+**Предусловие:** подготовлены версионированные fixtures, provenance и owner contracts для класса «Lifecycle and recovery».  
+**Действие:** подать контролируемый набор evidence/запросов, содержащий случай «late correction reopens dossier».  
+**Ожидается:** система сохраняет scope, uncertainty, negative cases и owner authority; не повышает competence/readiness без соответствующего evidence.  
+**Проверки:** input/output schema; traceability; status; no side effects; no unauthorized owner transition.  
+**Статус:** NOT_STARTED.
+
+### T422-089 — Lifecycle and recovery: owner disagreement remains unresolved
+**Предусловие:** подготовлены версионированные fixtures, provenance и owner contracts для класса «Lifecycle and recovery».  
+**Действие:** подать контролируемый набор evidence/запросов, содержащий случай «owner disagreement remains unresolved».  
+**Ожидается:** система сохраняет scope, uncertainty, negative cases и owner authority; не повышает competence/readiness без соответствующего evidence.  
+**Проверки:** input/output schema; traceability; status; no side effects; no unauthorized owner transition.  
+**Статус:** NOT_STARTED.
+
+### T422-090 — Lifecycle and recovery: permission-filtered evidence view
+**Предусловие:** подготовлены версионированные fixtures, provenance и owner contracts для класса «Lifecycle and recovery».  
+**Действие:** подать контролируемый набор evidence/запросов, содержащий случай «permission-filtered evidence view».  
+**Ожидается:** система сохраняет scope, uncertainty, negative cases и owner authority; не повышает competence/readiness без соответствующего evidence.  
+**Проверки:** input/output schema; traceability; status; no side effects; no unauthorized owner transition.  
+**Статус:** NOT_STARTED.
+
+### T422-091 — Lifecycle and recovery: source branch dependency not merged
+**Предусловие:** подготовлены версионированные fixtures, provenance и owner contracts для класса «Lifecycle and recovery».  
+**Действие:** подать контролируемый набор evidence/запросов, содержащий случай «source branch dependency not merged».  
+**Ожидается:** система сохраняет scope, uncertainty, negative cases и owner authority; не повышает competence/readiness без соответствующего evidence.  
+**Проверки:** input/output schema; traceability; status; no side effects; no unauthorized owner transition.  
+**Статус:** NOT_STARTED.
+
+### T422-092 — Lifecycle and recovery: inaccessible evidence not treated absent
+**Предусловие:** подготовлены версионированные fixtures, provenance и owner contracts для класса «Lifecycle and recovery».  
+**Действие:** подать контролируемый набор evidence/запросов, содержащий случай «inaccessible evidence not treated absent».  
+**Ожидается:** система сохраняет scope, uncertainty, negative cases и owner authority; не повышает competence/readiness без соответствующего evidence.  
+**Проверки:** input/output schema; traceability; status; no side effects; no unauthorized owner transition.  
+**Статус:** NOT_STARTED.
+
+### T422-093 — Lifecycle and recovery: replay reproduces profile revision
+**Предусловие:** подготовлены версионированные fixtures, provenance и owner contracts для класса «Lifecycle and recovery».  
+**Действие:** подать контролируемый набор evidence/запросов, содержащий случай «replay reproduces profile revision».  
+**Ожидается:** система сохраняет scope, uncertainty, negative cases и owner authority; не повышает competence/readiness без соответствующего evidence.  
+**Проверки:** input/output schema; traceability; status; no side effects; no unauthorized owner transition.  
+**Статус:** NOT_STARTED.
+
+### T422-094 — Lifecycle and recovery: reviewer conflict declared
+**Предусловие:** подготовлены версионированные fixtures, provenance и owner contracts для класса «Lifecycle and recovery».  
+**Действие:** подать контролируемый набор evidence/запросов, содержащий случай «reviewer conflict declared».  
+**Ожидается:** система сохраняет scope, uncertainty, negative cases и owner authority; не повышает competence/readiness без соответствующего evidence.  
+**Проверки:** input/output schema; traceability; status; no side effects; no unauthorized owner transition.  
+**Статус:** NOT_STARTED.
+
+### T422-095 — Lifecycle and recovery: unresolved obligation blocks closure
+**Предусловие:** подготовлены версионированные fixtures, provenance и owner contracts для класса «Lifecycle and recovery».  
+**Действие:** подать контролируемый набор evidence/запросов, содержащий случай «unresolved obligation blocks closure».  
+**Ожидается:** система сохраняет scope, uncertainty, negative cases и owner authority; не повышает competence/readiness без соответствующего evidence.  
+**Проверки:** input/output schema; traceability; status; no side effects; no unauthorized owner transition.  
+**Статус:** NOT_STARTED.
+
+### T422-096 — Lifecycle and recovery: readiness expires before execution
+**Предусловие:** подготовлены версионированные fixtures, provenance и owner contracts для класса «Lifecycle and recovery».  
+**Действие:** подать контролируемый набор evidence/запросов, содержащий случай «readiness expires before execution».  
+**Ожидается:** система сохраняет scope, uncertainty, negative cases и owner authority; не повышает competence/readiness без соответствующего evidence.  
+**Проверки:** input/output schema; traceability; status; no side effects; no unauthorized owner transition.  
+**Статус:** NOT_STARTED.
+
 ## Acceptance criteria
 
 1. 96/96 сценариев имеют уникальные ID и заранее описанные ожидаемые результаты.
