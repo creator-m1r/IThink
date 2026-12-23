@@ -1316,3 +1316,12 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Не дублирует AL-050/054/098/237/243/272-41/272-65/209/339/330 и не создаёт второе хранилище, graph, ontology, conflict engine или memory subsystem. Не adjudicates truth, не merges entities, не performs synthesis/consolidation, не mutates memory or belief state.
 - Research 51: `docs/sources/51_KNOWLEDGE_CONSOLIDATION_FIDELITY_PROVENANCE_PRESERVATION_AND_PARACONSISTENT_REPRESENTATION.md`.
 - EXP-264: 84 scenarios, NOT_STARTED. Owner review, API/schema inspection, implementation, fixtures, tests and independent validation не выполнены. GitHub Actions/CI не запускались.
+
+## AL-AR04-353 — Knowledge-Gap Evidence Adequacy & Observability Coverage Audit
+
+- Спецификация: `docs/architecture/00AR-04_AL-AR04-353_KNOWLEDGE_GAP_EVIDENCE_ADEQUACY_AND_OBSERVABILITY_COVERAGE_AUDIT.md`.
+- 36 алгоритмов AL353.01–AL353.36; 44 инварианта INV353-01–INV353-44; 10 transient read-only projections; EXP-265 содержит 84 сценария T265-001–T265-084.
+- AL-353 — read-only audit of owner-issued knowledge-gap assertions: exact knowledge snapshot, declared search universe, observation/monitoring channels, search attempts, access and extraction failures, OWA/CWA/LCWA closure semantics, missingness assumptions, selection/detection risks and residual unknowns.
+- Не дублирует AL-234/AL-272-63 gap generation, question prioritization and research planning; AL-107 ignorance mapping; AL-243 knowledge acquisition; AL-124 observation-quality discovery; AL-040/096 experiment design; AL-352 consolidation fidelity. Не создаёт вторую карту неизвестного, генератор вопросов или хранилище знаний.
+- Research 52: `docs/sources/52_KNOWLEDGE_GAP_EVIDENCE_ADEQUACY_OPEN_WORLD_AND_OBSERVATION_COVERAGE.md`.
+- EXP-265: 84 scenarios, NOT_STARTED. Owner review, API/schema inspection, implementation, fixtures, tests and independent validation не выполнены. GitHub Actions/CI не запускались.
