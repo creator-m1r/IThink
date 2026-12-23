@@ -167,3 +167,10 @@ AL-512 adds a typed contract for claim–target–evidence correspondence. It di
 AL-512 does not replace AL-171 referent grounding, AL-199 RealityStatus, AL-436 integrated understanding, AL-113 World Model, AL-115 multisensory fusion or AL-511 epistemic coverage. It composes their exact versioned receipts into a scope-bounded correspondence contract. It creates no canonical evidence registry, second grounding engine or world model.
 
 The new specification contains 30 procedures, 109 invariants, 8 read-only views, EXP-426 with 81 scenarios (all NOT_STARTED), and Research 100 with 10 sources. Documentary structure is not implementation or operational evidence.
+
+
+## Addendum 2026-12-23 — AL-513 cross-representation identity and invariance
+
+AL-513 defines a scoped assurance contract for correspondence among physical referents, digital artifacts, representation versions and views. It separates referent identity from artifact/version identity, derivation from equivalence, and property-level invariance from whole-representation equivalence. It consumes AL-199 representation lineage and transformation receipts, AL-116 physical identity decisions, AL-113 state/configuration snapshots, AL-055/171 semantic/reference mappings, AL-173 calibration/transform receipts, and AL-510 change coordination. It creates no second entity registry, representation catalog, geometry engine, transform engine, digital thread database or World Model.
+
+The specification contains 30 procedures, 100 unique invariants, 8 read-only views, EXP-513 with 72 scenarios (all NOT_STARTED), and Research 101 with 10 sources. The scenario catalogue is a documentary plan only; no runtime, geometry, metrology, physical, SQL or CI validation was executed. No GitHub Actions workflow was added or run.
