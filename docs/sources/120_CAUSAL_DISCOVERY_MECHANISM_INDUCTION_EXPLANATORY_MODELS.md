@@ -12,7 +12,7 @@
 4. Woodward, J. (2003). *Making Things Happen: A Theory of Causal Explanation*. Oxford University Press. — интервенционистская теория причинного объяснения и инвариантность зависимостей.
 5. Pearl, J. (2009). *Causality: Models, Reasoning, and Inference*, 2nd ed. Cambridge University Press. — DAG, SCM, do-calculus, mediation и counterfactuals.
 6. Peters, J., Janzing, D. & Schölkopf, B. (2017). *Elements of Causal Inference: Foundations and Learning Algorithms*. MIT Press. https://mitpress.mit.edu/9780262037310/elements-of-causal-inference/ — причинное обучение, инвариантность и алгоритмические основы.
-7. Huber, M. (2024). An introduction to causal discovery. *Empirical Economics*, 67, 1751–1778. https://doi.org/10.1007/s00181-024-02550-9 — современное введение в data-driven causal discovery и причинные графы.
+7. Huber, M. (2024). An introduction to causal discovery. *Empirical Economics*, 67, 1751–1778. https://doi.org/10.1186/s41937-024-00131-4 — современное введение в data-driven causal discovery и причинные графы.
 8. Bulbulia, J. A. (2024). Methods in causal inference. Part 1: causal diagrams and confounding. *Evolutionary Human Sciences*. https://doi.org/10.1017/ehs.2024.7 — причинные диаграммы, конфаундинг и требования к наблюдательным выводам.
 9. Zanga, A., Ozkirimli, E. & Stella, F. (2022). A Survey on Causal Discovery: Theory and Practice. *International Journal of Approximate Reasoning*, 151, 101–129. https://doi.org/10.1016/j.ijar.2022.09.004 — обзор методов, задач и применений causal discovery.
 10. Halpern, J. Y. (2016). *Actual Causality*. MIT Press. — формальные вопросы actual causation, причинных объяснений и контрфактуалов.
