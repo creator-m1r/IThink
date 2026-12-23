@@ -40,6 +40,7 @@
 | [25_ABSTRACTION_HIERARCHICAL_CONCEPTS_INVARIANCE_AND_APPLICABILITY.md](25_ABSTRACTION_HIERARCHICAL_CONCEPTS_INVARIANCE_AND_APPLICABILITY.md) | hierarchical abstraction, invariant stability, applicability envelopes, abstraction loss, task-conditioned concepts and transfer scope; AL-AR04-326 |
 | [26_CAUSAL_DISCOVERY_IDENTIFIABILITY_INTERVENTIONS_AND_COUNTERFACTUAL_SEMANTICS.md](26_CAUSAL_DISCOVERY_IDENTIFIABILITY_INTERVENTIONS_AND_COUNTERFACTUAL_SEMANTICS.md) | causal discovery, Markov equivalence, identifiability, confounding, off-target interventions, adaptive experiments and counterfactual semantics; AL-AR04-327 |
 | [27_FORECAST_COMBINATION_DEPENDENCE_AND_RECONCILIATION.md](27_FORECAST_COMBINATION_DEPENDENCE_AND_RECONCILIATION.md) | forecast combinations, dependence-aware pooling, proper scoring rules, probabilistic coherence, hierarchy and forecast reconciliation; AL-AR04-328 |
+| [28_FORECAST_RELIABILITY_MONITORING_CONCEPT_DRIFT_AND_ONLINE_CALIBRATION.md](28_FORECAST_RELIABILITY_MONITORING_CONCEPT_DRIFT_AND_ONLINE_CALIBRATION.md) | forecast error monitoring, concept drift, online conformal inference, calibration under covariate shift and predictive uncertainty; AL-AR04-329 |
 | `03_SOURCE_CARDS/` | (будет создаваться) индивидуальные карточки источников и их связи с алгоритмами. Каталог ещё не создан, поэтому ссылка на него не оформляется как переход |
 
 ## Преобразование исторического опыта
