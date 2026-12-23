@@ -158,9 +158,12 @@ Network policy must be revalidated inside the adapter on every actual call. AL-2
 ## 9. Validation status
 
 - Focused harness: \`AGI_php/tests/al272_85_bounded_resolution_attempt_controller.php\`.
-- Authored assertions: 39 (NOT_RUN).
-- EXP-209: 39 scenarios (NOT_STARTED).
+- Authored assertions: 42 (NOT_RUN).
+- EXP-209: 42 scenarios (NOT_STARTED).
 - PHP lint/runtime tests: NOT_RUN.
 - GitHub Actions / CI: NOT_INVOKED.
 
 An authored test assertion is not evidence of runtime execution.
+
+
+**Clock trust boundary:** `now` is supplied by the caller so tests and replay are deterministic. The controller validates strict UTC syntax but cannot prove clock authenticity or monotonicity. Production callers must supply trusted UTC time from the host scheduler and must not accept time values from the remote owner or knowledge payload.
