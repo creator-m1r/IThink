@@ -92,9 +92,14 @@ final class OwnerResolutionAdmissionBudgetService
             if (($entry['owner_id'] ?? null) !== $ownerId
                 || !is_string($entry['request_id'] ?? null)
                 || !is_string($entry['category'] ?? null)
+                || !in_array($entry['category'], ['INITIAL', 'RETRY', 'RECOVERY_PROBE'], true)
                 || !is_string($entry['window_start'] ?? null)
                 || !is_int($entry['slot'] ?? null)
-                || ($entry['slot'] ?? 0) < 1) {
+                || ($entry['slot'] ?? 0) < 1
+                || ($record['record_id'] ?? null) !== 'OARB-' . hash(
+                    'sha256',
+                    $ownerId . ':' . $entry['window_start'] . ':' . $entry['category'] . ':' . $entry['slot']
+                )) {
                 throw new InvalidArgumentException('AL27287_BUDGET_RECORD_IDENTITY_INVALID');
             }
             if ($entry['request_id'] === $requestId) {
@@ -186,6 +191,18 @@ final class OwnerResolutionAdmissionBudgetService
         } catch (Throwable $error) {
             $raced = $this->memory->getRecord($reservationId, 1);
             if ($raced !== null) {
+                $racedHash = hash('sha256', MemoryRepository::encodeCanonical($raced['content']));
+                if (($raced['record_type'] ?? null) !== self::RECORD_TYPE
+                    || ($raced['namespace_key'] ?? null) !== $namespace
+                    || ($raced['version_no'] ?? null) !== 1
+                    || ($raced['current_version'] ?? null) !== 1
+                    || !hash_equals((string) ($raced['content_hash'] ?? ''), $racedHash)
+                    || ($raced['content']['owner_id'] ?? null) !== $ownerId
+                    || ($raced['content']['window_start'] ?? null) !== $windowStart
+                    || ($raced['content']['category'] ?? null) !== $category
+                    || ($raced['content']['slot'] ?? null) !== $slot) {
+                    throw new InvalidArgumentException('AL27287_BUDGET_SLOT_IDENTITY_CONFLICT');
+                }
                 return [
                     'status' => 'BUDGET_SLOT_RACE_LOST',
                     'permitted' => false,
