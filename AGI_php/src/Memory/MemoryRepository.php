@@ -2092,7 +2092,9 @@ final class MemoryRepository
         }
         $scope = $this->transactionScopes[array_key_last($this->transactionScopes)];
         if ($scope['kind'] === 'transaction') {
-            $this->pdo->commit();
+            if (!$this->pdo->commit()) {
+                throw new RuntimeException('MEMORY_ROOT_COMMIT_RETURNED_FALSE');
+            }
         } else {
             $this->pdo->exec('RELEASE SAVEPOINT ' . $scope['name']);
         }
