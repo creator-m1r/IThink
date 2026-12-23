@@ -1,0 +1,303 @@
+# AL-630 — Contract Composition Invariants and Read-Only Projections
+
+These invariants constrain composition assessments; they do not assert current runtime implementation conformance.
+
+## 1. Invariants
+
+- **INV-630-001:** Every candidate has an exact identity, purpose, requested property and boundary.
+- **INV-630-002:** Every participant resolves to its canonical owner and exact contract revision.
+- **INV-630-003:** Contract, interface and deployed implementation versions remain distinct.
+- **INV-630-004:** Assumptions and guarantees are separate typed predicates.
+- **INV-630-005:** Assumptions are conditional environment obligations, not facts by default.
+- **INV-630-006:** Guarantees remain conditional on declared assumptions.
+- **INV-630-007:** Normalization preserves quantifiers, modality, scope, units and exclusions.
+- **INV-630-008:** Name equality does not establish semantic type equality.
+- **INV-630-009:** Every interface edge has explicit producer and consumer endpoints.
+- **INV-630-010:** Every required interface is matched or remains an open obligation.
+- **INV-630-011:** For identity and authority, the assessment MUST preserve exact owner-native semantics when evaluating resolve a noncanonical contract.
+- **INV-630-012:** For identity and authority, the assessment MUST preserve exact owner-native semantics when evaluating divergent revisions share one identifier.
+- **INV-630-013:** For identity and authority, the assessment MUST preserve exact owner-native semantics when evaluating contract authority is missing.
+- **INV-630-014:** For identity and authority, the assessment MUST preserve exact owner-native semantics when evaluating interface version changes mid-assessment.
+- **INV-630-015:** For identity and authority, the assessment MUST preserve exact owner-native semantics when evaluating resolve a noncanonical contract.
+- **INV-630-016:** For identity and authority, the assessment MUST preserve exact owner-native semantics when evaluating divergent revisions share one identifier.
+- **INV-630-017:** For identity and authority, the assessment MUST preserve exact owner-native semantics when evaluating contract authority is missing.
+- **INV-630-018:** For identity and authority, the assessment MUST preserve exact owner-native semantics when evaluating interface version changes mid-assessment.
+- **INV-630-019:** For identity and authority, the assessment MUST preserve exact owner-native semantics when evaluating resolve a noncanonical contract.
+- **INV-630-020:** For identity and authority, the assessment MUST preserve exact owner-native semantics when evaluating divergent revisions share one identifier.
+- **INV-630-021:** For assumption semantics, the assessment MUST preserve exact owner-native semantics when evaluating environment assumption is implicit.
+- **INV-630-022:** For assumption semantics, the assessment MUST preserve exact owner-native semantics when evaluating assumption scope exceeds evidence.
+- **INV-630-023:** For assumption semantics, the assessment MUST preserve exact owner-native semantics when evaluating assumption is circularly justified.
+- **INV-630-024:** For assumption semantics, the assessment MUST preserve exact owner-native semantics when evaluating assumption is treated as unconditional fact.
+- **INV-630-025:** For assumption semantics, the assessment MUST preserve exact owner-native semantics when evaluating environment assumption is implicit.
+- **INV-630-026:** For assumption semantics, the assessment MUST preserve exact owner-native semantics when evaluating assumption scope exceeds evidence.
+- **INV-630-027:** For assumption semantics, the assessment MUST preserve exact owner-native semantics when evaluating assumption is circularly justified.
+- **INV-630-028:** For assumption semantics, the assessment MUST preserve exact owner-native semantics when evaluating assumption is treated as unconditional fact.
+- **INV-630-029:** For assumption semantics, the assessment MUST preserve exact owner-native semantics when evaluating environment assumption is implicit.
+- **INV-630-030:** For assumption semantics, the assessment MUST preserve exact owner-native semantics when evaluating assumption scope exceeds evidence.
+- **INV-630-031:** For guarantee semantics, the assessment MUST preserve exact owner-native semantics when evaluating guarantee omits enabling assumptions.
+- **INV-630-032:** For guarantee semantics, the assessment MUST preserve exact owner-native semantics when evaluating probabilistic guarantee becomes deterministic.
+- **INV-630-033:** For guarantee semantics, the assessment MUST preserve exact owner-native semantics when evaluating safety is confused with progress.
+- **INV-630-034:** For guarantee semantics, the assessment MUST preserve exact owner-native semantics when evaluating local guarantee is presented as global.
+- **INV-630-035:** For guarantee semantics, the assessment MUST preserve exact owner-native semantics when evaluating guarantee omits enabling assumptions.
+- **INV-630-036:** For guarantee semantics, the assessment MUST preserve exact owner-native semantics when evaluating probabilistic guarantee becomes deterministic.
+- **INV-630-037:** For guarantee semantics, the assessment MUST preserve exact owner-native semantics when evaluating safety is confused with progress.
+- **INV-630-038:** For guarantee semantics, the assessment MUST preserve exact owner-native semantics when evaluating local guarantee is presented as global.
+- **INV-630-039:** For guarantee semantics, the assessment MUST preserve exact owner-native semantics when evaluating guarantee omits enabling assumptions.
+- **INV-630-040:** For guarantee semantics, the assessment MUST preserve exact owner-native semantics when evaluating probabilistic guarantee becomes deterministic.
+- **INV-630-041:** For interface matching, the assessment MUST preserve exact owner-native semantics when evaluating producer output type mismatches consumer input.
+- **INV-630-042:** For interface matching, the assessment MUST preserve exact owner-native semantics when evaluating units or coordinate frames differ.
+- **INV-630-043:** For interface matching, the assessment MUST preserve exact owner-native semantics when evaluating required field is optional.
+- **INV-630-044:** For interface matching, the assessment MUST preserve exact owner-native semantics when evaluating error and timeout semantics disagree.
+- **INV-630-045:** For interface matching, the assessment MUST preserve exact owner-native semantics when evaluating producer output type mismatches consumer input.
+- **INV-630-046:** For interface matching, the assessment MUST preserve exact owner-native semantics when evaluating units or coordinate frames differ.
+- **INV-630-047:** For interface matching, the assessment MUST preserve exact owner-native semantics when evaluating required field is optional.
+- **INV-630-048:** For interface matching, the assessment MUST preserve exact owner-native semantics when evaluating error and timeout semantics disagree.
+- **INV-630-049:** For interface matching, the assessment MUST preserve exact owner-native semantics when evaluating producer output type mismatches consumer input.
+- **INV-630-050:** For interface matching, the assessment MUST preserve exact owner-native semantics when evaluating units or coordinate frames differ.
+- **INV-630-051:** For assumption satisfaction, the assessment MUST preserve exact owner-native semantics when evaluating consumer assumption is not entailed upstream.
+- **INV-630-052:** For assumption satisfaction, the assessment MUST preserve exact owner-native semantics when evaluating assumption depends on unmodeled environment.
+- **INV-630-053:** For assumption satisfaction, the assessment MUST preserve exact owner-native semantics when evaluating assumption has only statistical support.
+- **INV-630-054:** For assumption satisfaction, the assessment MUST preserve exact owner-native semantics when evaluating assumption relies on stale configuration.
+- **INV-630-055:** For assumption satisfaction, the assessment MUST preserve exact owner-native semantics when evaluating consumer assumption is not entailed upstream.
+- **INV-630-056:** For assumption satisfaction, the assessment MUST preserve exact owner-native semantics when evaluating assumption depends on unmodeled environment.
+- **INV-630-057:** For assumption satisfaction, the assessment MUST preserve exact owner-native semantics when evaluating assumption has only statistical support.
+- **INV-630-058:** For assumption satisfaction, the assessment MUST preserve exact owner-native semantics when evaluating assumption relies on stale configuration.
+- **INV-630-059:** For assumption satisfaction, the assessment MUST preserve exact owner-native semantics when evaluating consumer assumption is not entailed upstream.
+- **INV-630-060:** For assumption satisfaction, the assessment MUST preserve exact owner-native semantics when evaluating assumption depends on unmodeled environment.
+- **INV-630-061:** For guarantee entailment, the assessment MUST preserve exact owner-native semantics when evaluating component guarantee does not entail requested property.
+- **INV-630-062:** For guarantee entailment, the assessment MUST preserve exact owner-native semantics when evaluating guarantee weakened but marked unchanged.
+- **INV-630-063:** For guarantee entailment, the assessment MUST preserve exact owner-native semantics when evaluating derived guarantee exceeds weakest premise.
+- **INV-630-064:** For guarantee entailment, the assessment MUST preserve exact owner-native semantics when evaluating scope restriction is dropped.
+- **INV-630-065:** For guarantee entailment, the assessment MUST preserve exact owner-native semantics when evaluating component guarantee does not entail requested property.
+- **INV-630-066:** For guarantee entailment, the assessment MUST preserve exact owner-native semantics when evaluating guarantee weakened but marked unchanged.
+- **INV-630-067:** For guarantee entailment, the assessment MUST preserve exact owner-native semantics when evaluating derived guarantee exceeds weakest premise.
+- **INV-630-068:** For guarantee entailment, the assessment MUST preserve exact owner-native semantics when evaluating scope restriction is dropped.
+- **INV-630-069:** For guarantee entailment, the assessment MUST preserve exact owner-native semantics when evaluating component guarantee does not entail requested property.
+- **INV-630-070:** For guarantee entailment, the assessment MUST preserve exact owner-native semantics when evaluating guarantee weakened but marked unchanged.
+- **INV-630-071:** For parallel composition, the assessment MUST preserve exact owner-native semantics when evaluating parallel assumptions conflict.
+- **INV-630-072:** For parallel composition, the assessment MUST preserve exact owner-native semantics when evaluating shared output ownership is ambiguous.
+- **INV-630-073:** For parallel composition, the assessment MUST preserve exact owner-native semantics when evaluating interference invalidates local guarantee.
+- **INV-630-074:** For parallel composition, the assessment MUST preserve exact owner-native semantics when evaluating components share hidden mutable state.
+- **INV-630-075:** For parallel composition, the assessment MUST preserve exact owner-native semantics when evaluating parallel assumptions conflict.
+- **INV-630-076:** For parallel composition, the assessment MUST preserve exact owner-native semantics when evaluating shared output ownership is ambiguous.
+- **INV-630-077:** For parallel composition, the assessment MUST preserve exact owner-native semantics when evaluating interference invalidates local guarantee.
+- **INV-630-078:** For parallel composition, the assessment MUST preserve exact owner-native semantics when evaluating components share hidden mutable state.
+- **INV-630-079:** For parallel composition, the assessment MUST preserve exact owner-native semantics when evaluating parallel assumptions conflict.
+- **INV-630-080:** For parallel composition, the assessment MUST preserve exact owner-native semantics when evaluating shared output ownership is ambiguous.
+- **INV-630-081:** For sequential composition, the assessment MUST preserve exact owner-native semantics when evaluating postcondition fails next precondition.
+- **INV-630-082:** For sequential composition, the assessment MUST preserve exact owner-native semantics when evaluating intermediate transformation is lossy.
+- **INV-630-083:** For sequential composition, the assessment MUST preserve exact owner-native semantics when evaluating handoff changes modality or uncertainty.
+- **INV-630-084:** For sequential composition, the assessment MUST preserve exact owner-native semantics when evaluating sequence assumes unsupported ordering.
+- **INV-630-085:** For sequential composition, the assessment MUST preserve exact owner-native semantics when evaluating postcondition fails next precondition.
+- **INV-630-086:** For sequential composition, the assessment MUST preserve exact owner-native semantics when evaluating intermediate transformation is lossy.
+- **INV-630-087:** For sequential composition, the assessment MUST preserve exact owner-native semantics when evaluating handoff changes modality or uncertainty.
+- **INV-630-088:** For sequential composition, the assessment MUST preserve exact owner-native semantics when evaluating sequence assumes unsupported ordering.
+- **INV-630-089:** For sequential composition, the assessment MUST preserve exact owner-native semantics when evaluating postcondition fails next precondition.
+- **INV-630-090:** For sequential composition, the assessment MUST preserve exact owner-native semantics when evaluating intermediate transformation is lossy.
+- **INV-630-091:** For feedback composition, the assessment MUST preserve exact owner-native semantics when evaluating feedback loop has circular assumptions.
+- **INV-630-092:** For feedback composition, the assessment MUST preserve exact owner-native semantics when evaluating controller relies on unproved plant response.
+- **INV-630-093:** For feedback composition, the assessment MUST preserve exact owner-native semantics when evaluating feedback delay violates timing contract.
+- **INV-630-094:** For feedback composition, the assessment MUST preserve exact owner-native semantics when evaluating progress fails under deadlock.
+- **INV-630-095:** For feedback composition, the assessment MUST preserve exact owner-native semantics when evaluating feedback loop has circular assumptions.
+- **INV-630-096:** For feedback composition, the assessment MUST preserve exact owner-native semantics when evaluating controller relies on unproved plant response.
+- **INV-630-097:** For feedback composition, the assessment MUST preserve exact owner-native semantics when evaluating feedback delay violates timing contract.
+- **INV-630-098:** For feedback composition, the assessment MUST preserve exact owner-native semantics when evaluating progress fails under deadlock.
+- **INV-630-099:** For feedback composition, the assessment MUST preserve exact owner-native semantics when evaluating feedback loop has circular assumptions.
+- **INV-630-100:** For feedback composition, the assessment MUST preserve exact owner-native semantics when evaluating controller relies on unproved plant response.
+- **INV-630-101:** For refinement and substitution, the assessment MUST preserve exact owner-native semantics when evaluating replacement strengthens assumptions.
+- **INV-630-102:** For refinement and substitution, the assessment MUST preserve exact owner-native semantics when evaluating refinement weakens required guarantee.
+- **INV-630-103:** For refinement and substitution, the assessment MUST preserve exact owner-native semantics when evaluating replacement adds uncovered behavior.
+- **INV-630-104:** For refinement and substitution, the assessment MUST preserve exact owner-native semantics when evaluating substitute changes failure semantics.
+- **INV-630-105:** For refinement and substitution, the assessment MUST preserve exact owner-native semantics when evaluating replacement strengthens assumptions.
+- **INV-630-106:** For refinement and substitution, the assessment MUST preserve exact owner-native semantics when evaluating refinement weakens required guarantee.
+- **INV-630-107:** For refinement and substitution, the assessment MUST preserve exact owner-native semantics when evaluating replacement adds uncovered behavior.
+- **INV-630-108:** For refinement and substitution, the assessment MUST preserve exact owner-native semantics when evaluating substitute changes failure semantics.
+- **INV-630-109:** For refinement and substitution, the assessment MUST preserve exact owner-native semantics when evaluating replacement strengthens assumptions.
+- **INV-630-110:** For refinement and substitution, the assessment MUST preserve exact owner-native semantics when evaluating refinement weakens required guarantee.
+- **INV-630-111:** For contract version drift, the assessment MUST preserve exact owner-native semantics when evaluating owner revision changes after composition.
+- **INV-630-112:** For contract version drift, the assessment MUST preserve exact owner-native semantics when evaluating schema changes without contract revision.
+- **INV-630-113:** For contract version drift, the assessment MUST preserve exact owner-native semantics when evaluating configuration profile is stale.
+- **INV-630-114:** For contract version drift, the assessment MUST preserve exact owner-native semantics when evaluating proof reused after dependency drift.
+- **INV-630-115:** For contract version drift, the assessment MUST preserve exact owner-native semantics when evaluating owner revision changes after composition.
+- **INV-630-116:** For contract version drift, the assessment MUST preserve exact owner-native semantics when evaluating schema changes without contract revision.
+- **INV-630-117:** For contract version drift, the assessment MUST preserve exact owner-native semantics when evaluating configuration profile is stale.
+- **INV-630-118:** For contract version drift, the assessment MUST preserve exact owner-native semantics when evaluating proof reused after dependency drift.
+- **INV-630-119:** For contract version drift, the assessment MUST preserve exact owner-native semantics when evaluating owner revision changes after composition.
+- **INV-630-120:** For contract version drift, the assessment MUST preserve exact owner-native semantics when evaluating schema changes without contract revision.
+- **INV-630-121:** For failure and degradation, the assessment MUST preserve exact owner-native semantics when evaluating component fails outside declared fault model.
+- **INV-630-122:** For failure and degradation, the assessment MUST preserve exact owner-native semantics when evaluating fallback violates downstream assumptions.
+- **INV-630-123:** For failure and degradation, the assessment MUST preserve exact owner-native semantics when evaluating degraded mode is treated as nominal.
+- **INV-630-124:** For failure and degradation, the assessment MUST preserve exact owner-native semantics when evaluating partial availability promoted to full guarantee.
+- **INV-630-125:** For failure and degradation, the assessment MUST preserve exact owner-native semantics when evaluating component fails outside declared fault model.
+- **INV-630-126:** For failure and degradation, the assessment MUST preserve exact owner-native semantics when evaluating fallback violates downstream assumptions.
+- **INV-630-127:** For failure and degradation, the assessment MUST preserve exact owner-native semantics when evaluating degraded mode is treated as nominal.
+- **INV-630-128:** For failure and degradation, the assessment MUST preserve exact owner-native semantics when evaluating partial availability promoted to full guarantee.
+- **INV-630-129:** For failure and degradation, the assessment MUST preserve exact owner-native semantics when evaluating component fails outside declared fault model.
+- **INV-630-130:** For failure and degradation, the assessment MUST preserve exact owner-native semantics when evaluating fallback violates downstream assumptions.
+- **INV-630-131:** For time and resource budgets, the assessment MUST preserve exact owner-native semantics when evaluating local latency exceeds end-to-end deadline.
+- **INV-630-132:** For time and resource budgets, the assessment MUST preserve exact owner-native semantics when evaluating resource assumptions double count capacity.
+- **INV-630-133:** For time and resource budgets, the assessment MUST preserve exact owner-native semantics when evaluating clock domains are incompatible.
+- **INV-630-134:** For time and resource budgets, the assessment MUST preserve exact owner-native semantics when evaluating liveness omits fairness assumptions.
+- **INV-630-135:** For time and resource budgets, the assessment MUST preserve exact owner-native semantics when evaluating local latency exceeds end-to-end deadline.
+- **INV-630-136:** For time and resource budgets, the assessment MUST preserve exact owner-native semantics when evaluating resource assumptions double count capacity.
+- **INV-630-137:** For time and resource budgets, the assessment MUST preserve exact owner-native semantics when evaluating clock domains are incompatible.
+- **INV-630-138:** For time and resource budgets, the assessment MUST preserve exact owner-native semantics when evaluating liveness omits fairness assumptions.
+- **INV-630-139:** For time and resource budgets, the assessment MUST preserve exact owner-native semantics when evaluating local latency exceeds end-to-end deadline.
+- **INV-630-140:** For time and resource budgets, the assessment MUST preserve exact owner-native semantics when evaluating resource assumptions double count capacity.
+- **INV-630-141:** For uncertainty and probability, the assessment MUST preserve exact owner-native semantics when evaluating probability spaces are incompatible.
+- **INV-630-142:** For uncertainty and probability, the assessment MUST preserve exact owner-native semantics when evaluating correlated failures assumed independent.
+- **INV-630-143:** For uncertainty and probability, the assessment MUST preserve exact owner-native semantics when evaluating confidence levels combined without model.
+- **INV-630-144:** For uncertainty and probability, the assessment MUST preserve exact owner-native semantics when evaluating unknown probability treated as zero.
+- **INV-630-145:** For uncertainty and probability, the assessment MUST preserve exact owner-native semantics when evaluating probability spaces are incompatible.
+- **INV-630-146:** For uncertainty and probability, the assessment MUST preserve exact owner-native semantics when evaluating correlated failures assumed independent.
+- **INV-630-147:** For uncertainty and probability, the assessment MUST preserve exact owner-native semantics when evaluating confidence levels combined without model.
+- **INV-630-148:** For uncertainty and probability, the assessment MUST preserve exact owner-native semantics when evaluating unknown probability treated as zero.
+- **INV-630-149:** For uncertainty and probability, the assessment MUST preserve exact owner-native semantics when evaluating probability spaces are incompatible.
+- **INV-630-150:** For uncertainty and probability, the assessment MUST preserve exact owner-native semantics when evaluating correlated failures assumed independent.
+- **INV-630-151:** For safety and security composition, the assessment MUST preserve exact owner-native semantics when evaluating local access controls do not compose.
+- **INV-630-152:** For safety and security composition, the assessment MUST preserve exact owner-native semantics when evaluating adapter leaks across information-flow boundary.
+- **INV-630-153:** For safety and security composition, the assessment MUST preserve exact owner-native semantics when evaluating monitor guarantee lacks integration assumption.
+- **INV-630-154:** For safety and security composition, the assessment MUST preserve exact owner-native semantics when evaluating one safe state is another component's unsafe input.
+- **INV-630-155:** For safety and security composition, the assessment MUST preserve exact owner-native semantics when evaluating local access controls do not compose.
+- **INV-630-156:** For safety and security composition, the assessment MUST preserve exact owner-native semantics when evaluating adapter leaks across information-flow boundary.
+- **INV-630-157:** For safety and security composition, the assessment MUST preserve exact owner-native semantics when evaluating monitor guarantee lacks integration assumption.
+- **INV-630-158:** For safety and security composition, the assessment MUST preserve exact owner-native semantics when evaluating one safe state is another component's unsafe input.
+- **INV-630-159:** For safety and security composition, the assessment MUST preserve exact owner-native semantics when evaluating local access controls do not compose.
+- **INV-630-160:** For safety and security composition, the assessment MUST preserve exact owner-native semantics when evaluating adapter leaks across information-flow boundary.
+- **INV-630-161:** For causal and visibility compatibility, the assessment MUST preserve exact owner-native semantics when evaluating composition assumes unsupported causal order.
+- **INV-630-162:** For causal and visibility compatibility, the assessment MUST preserve exact owner-native semantics when evaluating predecessor visibility weaker than consumer needs.
+- **INV-630-163:** For causal and visibility compatibility, the assessment MUST preserve exact owner-native semantics when evaluating snapshot guarantees are incomparable.
+- **INV-630-164:** For causal and visibility compatibility, the assessment MUST preserve exact owner-native semantics when evaluating causal closure mistaken for atomicity.
+- **INV-630-165:** For causal and visibility compatibility, the assessment MUST preserve exact owner-native semantics when evaluating composition assumes unsupported causal order.
+- **INV-630-166:** For causal and visibility compatibility, the assessment MUST preserve exact owner-native semantics when evaluating predecessor visibility weaker than consumer needs.
+- **INV-630-167:** For causal and visibility compatibility, the assessment MUST preserve exact owner-native semantics when evaluating snapshot guarantees are incomparable.
+- **INV-630-168:** For causal and visibility compatibility, the assessment MUST preserve exact owner-native semantics when evaluating causal closure mistaken for atomicity.
+- **INV-630-169:** For causal and visibility compatibility, the assessment MUST preserve exact owner-native semantics when evaluating composition assumes unsupported causal order.
+- **INV-630-170:** For causal and visibility compatibility, the assessment MUST preserve exact owner-native semantics when evaluating predecessor visibility weaker than consumer needs.
+- **INV-630-171:** For verification semantics, the assessment MUST preserve exact owner-native semantics when evaluating receipt scope differs across components.
+- **INV-630-172:** For verification semantics, the assessment MUST preserve exact owner-native semantics when evaluating result status strengthened at boundary.
+- **INV-630-173:** For verification semantics, the assessment MUST preserve exact owner-native semantics when evaluating assurance method labels are not equivalent.
+- **INV-630-174:** For verification semantics, the assessment MUST preserve exact owner-native semantics when evaluating unverified premise hidden by aggregate success.
+- **INV-630-175:** For verification semantics, the assessment MUST preserve exact owner-native semantics when evaluating receipt scope differs across components.
+- **INV-630-176:** For verification semantics, the assessment MUST preserve exact owner-native semantics when evaluating result status strengthened at boundary.
+- **INV-630-177:** For verification semantics, the assessment MUST preserve exact owner-native semantics when evaluating assurance method labels are not equivalent.
+- **INV-630-178:** For verification semantics, the assessment MUST preserve exact owner-native semantics when evaluating unverified premise hidden by aggregate success.
+- **INV-630-179:** For verification semantics, the assessment MUST preserve exact owner-native semantics when evaluating receipt scope differs across components.
+- **INV-630-180:** For verification semantics, the assessment MUST preserve exact owner-native semantics when evaluating result status strengthened at boundary.
+- **INV-630-181:** For assumption ownership, the assessment MUST preserve exact owner-native semantics when evaluating no canonical assumption owner.
+- **INV-630-182:** For assumption ownership, the assessment MUST preserve exact owner-native semantics when evaluating two owners claim contradictory authority.
+- **INV-630-183:** For assumption ownership, the assessment MUST preserve exact owner-native semantics when evaluating assumption discharge evidence missing.
+- **INV-630-184:** For assumption ownership, the assessment MUST preserve exact owner-native semantics when evaluating assumption silently transferred downstream.
+- **INV-630-185:** For assumption ownership, the assessment MUST preserve exact owner-native semantics when evaluating no canonical assumption owner.
+- **INV-630-186:** For assumption ownership, the assessment MUST preserve exact owner-native semantics when evaluating two owners claim contradictory authority.
+- **INV-630-187:** For assumption ownership, the assessment MUST preserve exact owner-native semantics when evaluating assumption discharge evidence missing.
+- **INV-630-188:** For assumption ownership, the assessment MUST preserve exact owner-native semantics when evaluating assumption silently transferred downstream.
+- **INV-630-189:** For assumption ownership, the assessment MUST preserve exact owner-native semantics when evaluating no canonical assumption owner.
+- **INV-630-190:** For assumption ownership, the assessment MUST preserve exact owner-native semantics when evaluating two owners claim contradictory authority.
+- **INV-630-191:** For environment closure, the assessment MUST preserve exact owner-native semantics when evaluating external actor behavior omitted.
+- **INV-630-192:** For environment closure, the assessment MUST preserve exact owner-native semantics when evaluating shared service outside boundary.
+- **INV-630-193:** For environment closure, the assessment MUST preserve exact owner-native semantics when evaluating environment event invalidates guarantee.
+- **INV-630-194:** For environment closure, the assessment MUST preserve exact owner-native semantics when evaluating boundary excludes required dependency.
+- **INV-630-195:** For environment closure, the assessment MUST preserve exact owner-native semantics when evaluating external actor behavior omitted.
+- **INV-630-196:** For environment closure, the assessment MUST preserve exact owner-native semantics when evaluating shared service outside boundary.
+- **INV-630-197:** For environment closure, the assessment MUST preserve exact owner-native semantics when evaluating environment event invalidates guarantee.
+- **INV-630-198:** For environment closure, the assessment MUST preserve exact owner-native semantics when evaluating boundary excludes required dependency.
+- **INV-630-199:** For environment closure, the assessment MUST preserve exact owner-native semantics when evaluating external actor behavior omitted.
+- **INV-630-200:** For environment closure, the assessment MUST preserve exact owner-native semantics when evaluating shared service outside boundary.
+- **INV-630-201:** For circular reasoning, the assessment MUST preserve exact owner-native semantics when evaluating A assumes B while B assumes A.
+- **INV-630-202:** For circular reasoning, the assessment MUST preserve exact owner-native semantics when evaluating circular proof lacks independent base.
+- **INV-630-203:** For circular reasoning, the assessment MUST preserve exact owner-native semantics when evaluating mutual assumptions mistaken for satisfaction.
+- **INV-630-204:** For circular reasoning, the assessment MUST preserve exact owner-native semantics when evaluating cycle hidden by flattened graph.
+- **INV-630-205:** For circular reasoning, the assessment MUST preserve exact owner-native semantics when evaluating A assumes B while B assumes A.
+- **INV-630-206:** For circular reasoning, the assessment MUST preserve exact owner-native semantics when evaluating circular proof lacks independent base.
+- **INV-630-207:** For circular reasoning, the assessment MUST preserve exact owner-native semantics when evaluating mutual assumptions mistaken for satisfaction.
+- **INV-630-208:** For circular reasoning, the assessment MUST preserve exact owner-native semantics when evaluating cycle hidden by flattened graph.
+- **INV-630-209:** For circular reasoning, the assessment MUST preserve exact owner-native semantics when evaluating A assumes B while B assumes A.
+- **INV-630-210:** For circular reasoning, the assessment MUST preserve exact owner-native semantics when evaluating circular proof lacks independent base.
+- **INV-630-211:** For composition algebra, the assessment MUST preserve exact owner-native semantics when evaluating composition order changes meaning.
+- **INV-630-212:** For composition algebra, the assessment MUST preserve exact owner-native semantics when evaluating intermediate abstraction loses constraint.
+- **INV-630-213:** For composition algebra, the assessment MUST preserve exact owner-native semantics when evaluating associativity assumed without theorem.
+- **INV-630-214:** For composition algebra, the assessment MUST preserve exact owner-native semantics when evaluating parenthesization hides mismatch.
+- **INV-630-215:** For composition algebra, the assessment MUST preserve exact owner-native semantics when evaluating composition order changes meaning.
+- **INV-630-216:** For composition algebra, the assessment MUST preserve exact owner-native semantics when evaluating intermediate abstraction loses constraint.
+- **INV-630-217:** For composition algebra, the assessment MUST preserve exact owner-native semantics when evaluating associativity assumed without theorem.
+- **INV-630-218:** For composition algebra, the assessment MUST preserve exact owner-native semantics when evaluating parenthesization hides mismatch.
+- **INV-630-219:** For composition algebra, the assessment MUST preserve exact owner-native semantics when evaluating composition order changes meaning.
+- **INV-630-220:** For composition algebra, the assessment MUST preserve exact owner-native semantics when evaluating intermediate abstraction loses constraint.
+- **INV-630-221:** For nonfunctional properties, the assessment MUST preserve exact owner-native semantics when evaluating availability combined incorrectly.
+- **INV-630-222:** For nonfunctional properties, the assessment MUST preserve exact owner-native semantics when evaluating durability inferred from acknowledgment.
+- **INV-630-223:** For nonfunctional properties, the assessment MUST preserve exact owner-native semantics when evaluating latency percentile composition unsound.
+- **INV-630-224:** For nonfunctional properties, the assessment MUST preserve exact owner-native semantics when evaluating efficiency omits contention.
+- **INV-630-225:** For nonfunctional properties, the assessment MUST preserve exact owner-native semantics when evaluating availability combined incorrectly.
+- **INV-630-226:** For nonfunctional properties, the assessment MUST preserve exact owner-native semantics when evaluating durability inferred from acknowledgment.
+- **INV-630-227:** For nonfunctional properties, the assessment MUST preserve exact owner-native semantics when evaluating latency percentile composition unsound.
+- **INV-630-228:** For nonfunctional properties, the assessment MUST preserve exact owner-native semantics when evaluating efficiency omits contention.
+- **INV-630-229:** For nonfunctional properties, the assessment MUST preserve exact owner-native semantics when evaluating availability combined incorrectly.
+- **INV-630-230:** For nonfunctional properties, the assessment MUST preserve exact owner-native semantics when evaluating durability inferred from acknowledgment.
+- **INV-630-231:** For proof obligations, the assessment MUST preserve exact owner-native semantics when evaluating proof obligation has no owner.
+- **INV-630-232:** For proof obligations, the assessment MUST preserve exact owner-native semantics when evaluating proof uses stale contract digest.
+- **INV-630-233:** For proof obligations, the assessment MUST preserve exact owner-native semantics when evaluating solver result not bound to model.
+- **INV-630-234:** For proof obligations, the assessment MUST preserve exact owner-native semantics when evaluating finite tests presented as universal proof.
+- **INV-630-235:** For proof obligations, the assessment MUST preserve exact owner-native semantics when evaluating proof obligation has no owner.
+- **INV-630-236:** For proof obligations, the assessment MUST preserve exact owner-native semantics when evaluating proof uses stale contract digest.
+- **INV-630-237:** For proof obligations, the assessment MUST preserve exact owner-native semantics when evaluating solver result not bound to model.
+- **INV-630-238:** For proof obligations, the assessment MUST preserve exact owner-native semantics when evaluating finite tests presented as universal proof.
+- **INV-630-239:** For proof obligations, the assessment MUST preserve exact owner-native semantics when evaluating proof obligation has no owner.
+- **INV-630-240:** For proof obligations, the assessment MUST preserve exact owner-native semantics when evaluating proof uses stale contract digest.
+- **INV-630-241:** For top-level derivation, the assessment MUST preserve exact owner-native semantics when evaluating top-level guarantee lacks derivation tree.
+- **INV-630-242:** For top-level derivation, the assessment MUST preserve exact owner-native semantics when evaluating mandatory component omitted.
+- **INV-630-243:** For top-level derivation, the assessment MUST preserve exact owner-native semantics when evaluating claim stronger than premises.
+- **INV-630-244:** For top-level derivation, the assessment MUST preserve exact owner-native semantics when evaluating claim scope differs from system scope.
+- **INV-630-245:** For top-level derivation, the assessment MUST preserve exact owner-native semantics when evaluating top-level guarantee lacks derivation tree.
+- **INV-630-246:** For top-level derivation, the assessment MUST preserve exact owner-native semantics when evaluating mandatory component omitted.
+- **INV-630-247:** For top-level derivation, the assessment MUST preserve exact owner-native semantics when evaluating claim stronger than premises.
+- **INV-630-248:** For top-level derivation, the assessment MUST preserve exact owner-native semantics when evaluating claim scope differs from system scope.
+- **INV-630-249:** For top-level derivation, the assessment MUST preserve exact owner-native semantics when evaluating top-level guarantee lacks derivation tree.
+- **INV-630-250:** For top-level derivation, the assessment MUST preserve exact owner-native semantics when evaluating mandatory component omitted.
+- **INV-630-251:** For change impact, the assessment MUST preserve exact owner-native semantics when evaluating component change fails to invalidate composition.
+- **INV-630-252:** For change impact, the assessment MUST preserve exact owner-native semantics when evaluating unaffected subproof discarded.
+- **INV-630-253:** For change impact, the assessment MUST preserve exact owner-native semantics when evaluating transitive consumer omitted.
+- **INV-630-254:** For change impact, the assessment MUST preserve exact owner-native semantics when evaluating recomposition reuses obsolete discharge.
+- **INV-630-255:** For change impact, the assessment MUST preserve exact owner-native semantics when evaluating component change fails to invalidate composition.
+- **INV-630-256:** For change impact, the assessment MUST preserve exact owner-native semantics when evaluating unaffected subproof discarded.
+- **INV-630-257:** For change impact, the assessment MUST preserve exact owner-native semantics when evaluating transitive consumer omitted.
+- **INV-630-258:** For change impact, the assessment MUST preserve exact owner-native semantics when evaluating recomposition reuses obsolete discharge.
+- **INV-630-259:** For change impact, the assessment MUST preserve exact owner-native semantics when evaluating component change fails to invalidate composition.
+- **INV-630-260:** For change impact, the assessment MUST preserve exact owner-native semantics when evaluating unaffected subproof discarded.
+
+## 2. Read-only projections
+
+- **VIEW-630-01 — Canonical Contract Composition Anchor:** canonical source references; exact revisions; candidate topology; typed assumptions/guarantees; interface edges; obligation dependencies; evidence bindings; verdict; restrictions; validity; unresolved items; reviewer challenge. Read-only; no contract mutation, solver execution, adapter execution or action authorization.
+- **VIEW-630-02 — Contract Participant Manifest:** canonical source references; exact revisions; candidate topology; typed assumptions/guarantees; interface edges; obligation dependencies; evidence bindings; verdict; restrictions; validity; unresolved items; reviewer challenge. Read-only; no contract mutation, solver execution, adapter execution or action authorization.
+- **VIEW-630-03 — Typed Assumption Predicate:** canonical source references; exact revisions; candidate topology; typed assumptions/guarantees; interface edges; obligation dependencies; evidence bindings; verdict; restrictions; validity; unresolved items; reviewer challenge. Read-only; no contract mutation, solver execution, adapter execution or action authorization.
+- **VIEW-630-04 — Typed Guarantee Predicate:** canonical source references; exact revisions; candidate topology; typed assumptions/guarantees; interface edges; obligation dependencies; evidence bindings; verdict; restrictions; validity; unresolved items; reviewer challenge. Read-only; no contract mutation, solver execution, adapter execution or action authorization.
+- **VIEW-630-05 — Interface Compatibility Matrix:** canonical source references; exact revisions; candidate topology; typed assumptions/guarantees; interface edges; obligation dependencies; evidence bindings; verdict; restrictions; validity; unresolved items; reviewer challenge. Read-only; no contract mutation, solver execution, adapter execution or action authorization.
+- **VIEW-630-06 — Assumption Satisfaction Obligation:** canonical source references; exact revisions; candidate topology; typed assumptions/guarantees; interface edges; obligation dependencies; evidence bindings; verdict; restrictions; validity; unresolved items; reviewer challenge. Read-only; no contract mutation, solver execution, adapter execution or action authorization.
+- **VIEW-630-07 — Guarantee Entailment Obligation:** canonical source references; exact revisions; candidate topology; typed assumptions/guarantees; interface edges; obligation dependencies; evidence bindings; verdict; restrictions; validity; unresolved items; reviewer challenge. Read-only; no contract mutation, solver execution, adapter execution or action authorization.
+- **VIEW-630-08 — Composition Operator Record:** canonical source references; exact revisions; candidate topology; typed assumptions/guarantees; interface edges; obligation dependencies; evidence bindings; verdict; restrictions; validity; unresolved items; reviewer challenge. Read-only; no contract mutation, solver execution, adapter execution or action authorization.
+- **VIEW-630-09 — Environment Closure Assessment:** canonical source references; exact revisions; candidate topology; typed assumptions/guarantees; interface edges; obligation dependencies; evidence bindings; verdict; restrictions; validity; unresolved items; reviewer challenge. Read-only; no contract mutation, solver execution, adapter execution or action authorization.
+- **VIEW-630-10 — Circularity and Well-Foundedness Assessment:** canonical source references; exact revisions; candidate topology; typed assumptions/guarantees; interface edges; obligation dependencies; evidence bindings; verdict; restrictions; validity; unresolved items; reviewer challenge. Read-only; no contract mutation, solver execution, adapter execution or action authorization.
+- **VIEW-630-11 — Contract Refinement Relation:** canonical source references; exact revisions; candidate topology; typed assumptions/guarantees; interface edges; obligation dependencies; evidence bindings; verdict; restrictions; validity; unresolved items; reviewer challenge. Read-only; no contract mutation, solver execution, adapter execution or action authorization.
+- **VIEW-630-12 — Failure and Degradation Composition Record:** canonical source references; exact revisions; candidate topology; typed assumptions/guarantees; interface edges; obligation dependencies; evidence bindings; verdict; restrictions; validity; unresolved items; reviewer challenge. Read-only; no contract mutation, solver execution, adapter execution or action authorization.
+- **VIEW-630-13 — Temporal and Resource Budget Composition:** canonical source references; exact revisions; candidate topology; typed assumptions/guarantees; interface edges; obligation dependencies; evidence bindings; verdict; restrictions; validity; unresolved items; reviewer challenge. Read-only; no contract mutation, solver execution, adapter execution or action authorization.
+- **VIEW-630-14 — Uncertainty Composition Assessment:** canonical source references; exact revisions; candidate topology; typed assumptions/guarantees; interface edges; obligation dependencies; evidence bindings; verdict; restrictions; validity; unresolved items; reviewer challenge. Read-only; no contract mutation, solver execution, adapter execution or action authorization.
+- **VIEW-630-15 — Safety and Security Composition Assessment:** canonical source references; exact revisions; candidate topology; typed assumptions/guarantees; interface edges; obligation dependencies; evidence bindings; verdict; restrictions; validity; unresolved items; reviewer challenge. Read-only; no contract mutation, solver execution, adapter execution or action authorization.
+- **VIEW-630-16 — Causal Compatibility Assessment:** canonical source references; exact revisions; candidate topology; typed assumptions/guarantees; interface edges; obligation dependencies; evidence bindings; verdict; restrictions; validity; unresolved items; reviewer challenge. Read-only; no contract mutation, solver execution, adapter execution or action authorization.
+- **VIEW-630-17 — Verification Semantics Compatibility:** canonical source references; exact revisions; candidate topology; typed assumptions/guarantees; interface edges; obligation dependencies; evidence bindings; verdict; restrictions; validity; unresolved items; reviewer challenge. Read-only; no contract mutation, solver execution, adapter execution or action authorization.
+- **VIEW-630-18 — Assumption Ownership and Discharge Record:** canonical source references; exact revisions; candidate topology; typed assumptions/guarantees; interface edges; obligation dependencies; evidence bindings; verdict; restrictions; validity; unresolved items; reviewer challenge. Read-only; no contract mutation, solver execution, adapter execution or action authorization.
+- **VIEW-630-19 — Composition Proof Obligation Set:** canonical source references; exact revisions; candidate topology; typed assumptions/guarantees; interface edges; obligation dependencies; evidence bindings; verdict; restrictions; validity; unresolved items; reviewer challenge. Read-only; no contract mutation, solver execution, adapter execution or action authorization.
+- **VIEW-630-20 — Proof Evidence Binding:** canonical source references; exact revisions; candidate topology; typed assumptions/guarantees; interface edges; obligation dependencies; evidence bindings; verdict; restrictions; validity; unresolved items; reviewer challenge. Read-only; no contract mutation, solver execution, adapter execution or action authorization.
+- **VIEW-630-21 — Top-Level Guarantee Derivation:** canonical source references; exact revisions; candidate topology; typed assumptions/guarantees; interface edges; obligation dependencies; evidence bindings; verdict; restrictions; validity; unresolved items; reviewer challenge. Read-only; no contract mutation, solver execution, adapter execution or action authorization.
+- **VIEW-630-22 — Composition Validity Envelope:** canonical source references; exact revisions; candidate topology; typed assumptions/guarantees; interface edges; obligation dependencies; evidence bindings; verdict; restrictions; validity; unresolved items; reviewer challenge. Read-only; no contract mutation, solver execution, adapter execution or action authorization.
+- **VIEW-630-23 — Contract Drift Impact Assessment:** canonical source references; exact revisions; candidate topology; typed assumptions/guarantees; interface edges; obligation dependencies; evidence bindings; verdict; restrictions; validity; unresolved items; reviewer challenge. Read-only; no contract mutation, solver execution, adapter execution or action authorization.
+- **VIEW-630-24 — Recomposition Decision Record:** canonical source references; exact revisions; candidate topology; typed assumptions/guarantees; interface edges; obligation dependencies; evidence bindings; verdict; restrictions; validity; unresolved items; reviewer challenge. Read-only; no contract mutation, solver execution, adapter execution or action authorization.
+- **VIEW-630-25 — Consumer Composition Admission Receipt:** canonical source references; exact revisions; candidate topology; typed assumptions/guarantees; interface edges; obligation dependencies; evidence bindings; verdict; restrictions; validity; unresolved items; reviewer challenge. Read-only; no contract mutation, solver execution, adapter execution or action authorization.
+- **VIEW-630-26 — Composition Audit and Challenge Bundle:** canonical source references; exact revisions; candidate topology; typed assumptions/guarantees; interface edges; obligation dependencies; evidence bindings; verdict; restrictions; validity; unresolved items; reviewer challenge. Read-only; no contract mutation, solver execution, adapter execution or action authorization.
+
+## 3. Global ownership invariants
+
+- One Cognitive Identity remains the only mind; component owners are authorities over their own state, not independent minds.
+- Contract composition does not create a contract registry, proof database, dependency graph, solver, scheduler or middleware.
+- AL-630 composes references and proof obligations; it does not replace canonical owner decisions.
+- A valid composition is bounded by the weakest mandatory premise and declared environment.
+- A receipt cannot be used outside its scope, purpose, validity and restrictions.
