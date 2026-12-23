@@ -44,11 +44,11 @@ The research base supports five architecture decisions:
 
 15. **IEC 61512-1 — Batch control — Part 1: Models and terminology.** https://webstore.iec.ch/en/publication/5513 — batch process control models and terminology where applicable.
 
-16. **ISO 286-1:2010 — Geometrical product specifications — ISO code system for tolerances on linear sizes — Part 1.** https://www.iso.org/standard/54915.html — tolerance and fit system principles.
+16. **ISO 286-1:2010 — Geometrical product specifications — ISO code system for tolerances on linear sizes — Part 1.** https://www.iso.org/standard/45975.html — tolerance and fit system principles.
 
 17. **ISO 1101:2017 — Geometrical product specifications — Geometrical tolerancing.** https://www.iso.org/standard/66777.html — geometrical tolerance specification language.
 
-18. **ISO 8015:2011 — Geometrical product specifications — Fundamentals — Concepts, principles and rules.** https://www.iso.org/standard/54915.html — GPS fundamental principles; confirm the exact edition and catalogue record before normative use.
+18. **ISO 8015:2011 — Geometrical product specifications — Fundamentals — Concepts, principles and rules.** https://www.iso.org/standard/55979.html — GPS fundamental principles.
 
 19. **ISO 14253-1:2017 — Geometrical product specifications — Inspection by measurement — Part 1.** https://www.iso.org/standard/70137.html — decision rules for proving conformity or nonconformity with specifications.
 
