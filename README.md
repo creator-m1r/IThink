@@ -1225,3 +1225,13 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Formal soundness/Galois connection допускается только при явно заданных domains, orders и mapping conditions; эвристические соответствия не получают формальных гарантий.
 - Research 42: `docs/sources/42_CROSS_LEVEL_ABSTRACTION_CORRESPONDENCE_AND_SOUND_CONCRETIZATION.md`.
 - EXP-255: 84 сценария, NOT_STARTED. Owner review, API/schema inspection, implementation, fixtures, tests and independent validation не выполнены. GitHub Actions/CI не запускались.
+
+## AL-AR04-344 — Explanatory Model Portfolio Coverage & Complementarity Audit
+
+- Спецификация: `docs/architecture/00AR-04_AL-AR04-344_EXPLANATORY_MODEL_PORTFOLIO_COVERAGE_AND_COMPLEMENTARITY_AUDIT.md`.
+- 36 алгоритмов AL344.01–AL344.36; 44 инварианта INV344-01–INV344-44; 10 transient read-only projections; EXP-256 содержит 84 сценария T256-001–T256-084.
+- AL-344 формирует task-scoped карту покрытия явления несколькими моделями и классифицирует complementarity, overlap, specialization, refinement, redundancy candidates, orthogonal relations, incompatibility и competing-model candidates.
+- Не дублирует AL-193 (causal model families/adjudication), AL-231 (competing hypotheses), AL-054 (evidence synthesis), AL-272-59 (conflict arbitration), AL-261 (independent claim assessment), AL-340 (provenance), AL-326/343 (applicability and cross-level continuity).
+- AL-344 не выбирает лучшую модель, не решает истинность, не объединяет evidence и не создаёт второй canonical model registry. Интеграция требует явных bridge assumptions; completeness требует candidate universe и cutoff.
+- Research 43: `docs/sources/43_SCIENTIFIC_MODEL_PLURALISM_AND_EXPLANATORY_COMPLEMENTARITY.md`.
+- EXP-256: 84 сценария, NOT_STARTED. Owner review, API/schema inspection, implementation, fixtures, tests and independent validation не выполнены. GitHub Actions/CI не запускались.
