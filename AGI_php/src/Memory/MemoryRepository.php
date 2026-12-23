@@ -149,6 +149,50 @@ final class MemoryRepository
         return $row;
     }
 
+    /**
+     * Enumerate immutable historical revisions of one record type.
+     *
+     * This is a bounded, read-only projection over existing Memory Core tables.
+     * It intentionally returns metadata only; callers must load each exact
+     * revision with getRecord(record_id, version_no) and verify its content hash.
+     *
+     * @return list<array{record_id:string,record_type:string,namespace_key:string,version_no:int,current_version:int,content_hash:string}>
+     */
+    public function listRecordVersionsByType(string $recordType, string $namespace, int $limit): array
+    {
+        if (trim($recordType) === '' || trim($namespace) === '') {
+            throw new InvalidArgumentException('MEMORY_VERSION_ENUMERATION_FILTER_INVALID');
+        }
+        if ($limit < 1 || $limit > 10000) {
+            throw new InvalidArgumentException('MEMORY_VERSION_ENUMERATION_LIMIT_INVALID');
+        }
+
+        $stmt = $this->pdo->prepare(
+            'SELECT r.record_id,r.record_type,n.namespace_key,v.version_no,r.current_version,v.content_hash
+             FROM memory_records r
+             INNER JOIN memory_namespaces n ON n.namespace_id=r.namespace_id
+             INNER JOIN memory_record_versions v ON v.record_id=r.record_id
+             WHERE r.record_type=:type AND n.namespace_key=:namespace
+             ORDER BY r.record_id ASC,v.version_no ASC
+             LIMIT :limit'
+        );
+        $stmt->bindValue(':type', $recordType, PDO::PARAM_STR);
+        $stmt->bindValue(':namespace', $namespace, PDO::PARAM_STR);
+        $stmt->bindValue(':limit', $limit, PDO::PARAM_INT);
+        $stmt->execute();
+
+        $rows = $stmt->fetchAll();
+        foreach ($rows as &$row) {
+            $row['version_no'] = (int) $row['version_no'];
+            $row['current_version'] = (int) $row['current_version'];
+            if (!is_string($row['content_hash']) || preg_match('/\\A[a-f0-9]{64}\\z/', $row['content_hash']) !== 1) {
+                throw new RuntimeException('MEMORY_VERSION_ENUMERATION_HASH_METADATA_INVALID');
+            }
+        }
+        unset($row);
+        return $rows;
+    }
+
     /** @return list<array<string,mixed>> */
     public function search(string $query, ?string $recordType = null, int $limit = 50): array
     {
