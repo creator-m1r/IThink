@@ -1560,3 +1560,12 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - AL-379 не создаёт experiment runner, preregistration manager, raw-data store, evidence graph, meta-analysis/pooling engine, dependence estimator, causal/mechanism inference engine или belief updater. Не дублирует AL-054 (evidence synthesis/dependence), AL-181/363 (falsifiability/protocol/preregistration), AL-182/050/074 (data provenance), AL-137 (scientific hypothesis/experiment/theory revision), AL-347 (traceability), AL-345 (correlated failure), AL-376 (challenge independence), AL-377 (independent validation) и AL-378 (causal query semantics).
 - Research 78: `docs/sources/78_REPLICATION_DIAGNOSTICITY_INDEPENDENT_EVIDENCE_AND_MECHANISM_CONFIRMATION.md`.
 - EXP-292: 84 сценария, NOT_STARTED. Owner review NOT_STARTED; runtime API/schema inspection PARTIAL; implementation, fixtures, tests and independent validation не выполнены. GitHub Actions/CI не запускались.
+
+## AL-AR04-380 — Mechanism Evidence Quality & Feature-Level Confirmation Integrity Audit
+
+- Спецификация: `docs/architecture/00AR-04_AL-AR04-380_MECHANISM_EVIDENCE_QUALITY_AND_FEATURE_LEVEL_CONFIRMATION_INTEGRITY_AUDIT.md`.
+- 36 алгоритмов AL380.01–AL380.36; 44 инварианта INV380-01–INV380-44; 10 transient read-only projections; EXP-293 содержит 89 сценариев T293-001–T293-089.
+- AL-380 — read-only cross-owner audit доказательной обоснованности конкретного механистического утверждения. Проверяет, поддержаны ли необходимые сущности, свойства, активности, организация, взаимодействия, промежуточные состояния и граничные условия; сопоставляет доказательства с конкретными признаками механизма; разделяет качество метода, качество реализации и стабильность результатов; сохраняет противоречия, неизвестные признаки, симуляционные допущения и противодействующие процессы.
+- AL-380 не создаёт mechanism discovery, hypothesis generation, experiment design/execution, causal identification, counterfactual simulation, evidence synthesis, mechanism transfer или belief-update engine. Не дублирует AL-272-43/38/44/39, AL-248, AL-231/263, AL-266, AL-165/135/249, AL-378/379, AL-366/369/377 и AL-050/053/054/074. Его узкая ответственность — аудит feature-level evidence quality и корректности обобщения признаков в общий механизм.
+- Research 79: `docs/sources/79_MECHANISM_EVIDENCE_QUALITY_AND_FEATURE_LEVEL_CONFIRMATION.md`.
+- EXP-293: 89 сценариев, NOT_STARTED. Owner review NOT_STARTED; runtime API/schema inspection PARTIAL; implementation, fixtures, tests and independent validation не выполнены. GitHub Actions/CI не запускались.
