@@ -387,3 +387,8 @@ AL-522 is an L1 documentary architecture specification. Invariants and scenarios
 ## AL-523 interface — temporalization of causal models
 
 AL-523 consumes AL-522 causal models and intervention semantics to construct time-indexed state transitions, trajectories and forecast scenarios. AL-522 retains causal graph/SCM semantics and causal identification; AL-523 does not infer a causal edge merely from temporal precedence or forecast correlation. A simulated trajectory under do(X=x) remains a model-conditional scenario, not an observed intervention.
+
+
+## AL-524 interface — information acquisition for causal understanding
+
+AL-524 identifies and prioritizes missing causal-relevant observations and source coverage using AL-522 model structure and uncertainty. AL-522 retains causal graph, identification and intervention semantics. Experimental tests remain under AL-519 and domain authorization; AL-524 may suggest information needs but cannot execute or authorize interventions.
