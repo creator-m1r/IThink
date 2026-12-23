@@ -5,8 +5,6 @@ require_once __DIR__ . '/../src/autoload.php';
 
 use IThink\AgiPhp\Memory\MemoryRepository;
 use IThink\AgiPhp\Memory\RecoveryReceiptManifestContract;
-use RuntimeException;
-use Throwable;
 
 $assertions = 0;
 $assert = static function (bool $condition, string $message) use (&$assertions): void {
