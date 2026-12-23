@@ -1047,3 +1047,12 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Научные основания: hippocampal replay и системная консолидация (Brodt et al., 2023); forward/reverse replay (Gillespie, 2025); осторожная трактовка awake replay как приоритетного офлайн-обучения (Gillespie et al., 2025); генеративная реконструкция (Spens & Burgess, 2024).
 - Research 23: `docs/sources/23_HIPPOCAMPAL_REPLAY_SEQUENTIAL_REACTIVATION_AND_EXPERIENCE_BASED_LEARNING.md`.
 - EXP-235: NOT_STARTED. Реализация, fixtures, тесты, benchmark и независимая валидация не заявляются. GitHub Actions/CI не запускались.
+
+## AL-AR04-325 — ассоциативный доступ к памяти и реляционное извлечение
+
+- Спецификация: `docs/architecture/00AR-04_AL-AR04-325_ASSOCIATIVE_MEMORY_ACCESS_PATTERN_COMPLETION_SEPARATION_AND_RELATIONAL_RETRIEVAL.md`.
+- 32 алгоритма AL325.01–AL325.32; 32 инварианта INV325-01–INV325-32; 70 сценариев T236-001–T236-070 в EXP-236; 6 семейств логических структур данных.
+- AL-325 не дублирует AL-179 (категории и реляционное обучение), AL-180 (аналогическое отображение), AL-243 (извлечение сущностей/отношений и допуск знаний), AL-245 (консолидация), AL-324 (replay). Он управляет ассоциативным доступом по частичным cues, pattern completion/separation, ограниченными relation neighborhoods, multi-hop retrieval, collision detection и evidence-preserving handoff.
+- Научные основания: Vector-HaSH и scaffolded associative/episodic memory (Chandra et al., Nature, 2025); композиционная память и replay (Bakermans et al., Nature Neuroscience, 2025); человеческое associative recognition (To et al., Nature Communications, 2025); associative memory models (Ravichandran et al., 2024); взаимодействие capacity/sparsity/sequence (Noh et al., 2026); relational luring (Ichien et al., 2023).
+- Research 24: `docs/sources/24_ASSOCIATIVE_MEMORY_PATTERN_COMPLETION_SEPARATION_AND_RELATIONAL_ACCESS.md`.
+- EXP-236: NOT_STARTED. Реализация, fixtures, тесты, benchmark и независимая валидация не заявляются. GitHub Actions/CI не запускались.
