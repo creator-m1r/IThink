@@ -39,7 +39,7 @@ The fixture creates three participant records and three distinct CAS events. The
 
 Requires PHP pdo_sqlite and pcntl, a writable temporary directory, and SQLite WAL support. The test is authored for a local file-backed database and starts one independent reader process. The parent is the independent writer process.
 
-The test contains 22 authored assertion executions: 3 fixture CAS checks, 8 process/checkpoint/snapshot setup checks, 9 per-participant historical-head-hash checks, and 1 Receipt hash check. This specification does not claim that the test has run.
+The test contains 22 authored assertion executions: 3 fixture CAS checks, 9 process/checkpoint/snapshot checks, 9 per-participant historical-head-hash checks, and 1 Receipt hash check. This specification does not claim that the test has run.
 
 ## Deferred
 
