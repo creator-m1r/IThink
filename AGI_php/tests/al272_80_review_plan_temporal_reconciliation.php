@@ -226,4 +226,19 @@ try {
 }
 al27280Check($invalidPolicyRejected, 'routing-policy snapshot digest mismatch is rejected');
 
-echo "AL-272-80 ReviewPlanTemporalReconciliationService: PASS (26 assertions)\n";
+$byteLimited = $reconciler->reconcile($catalog, $historicalPlan, 10, 1);
+al27280Check(
+    $byteLimited['status'] === 'TEMPORAL_RECONCILIATION_INCOMPLETE'
+        && $byteLimited['counts']['historical_revisions_compared'] === 0,
+    'canonical byte budget prevents processing beyond the configured bound'
+);
+
+$invalidByteBudgetRejected = false;
+try {
+    $reconciler->reconcile($catalog, $historicalPlan, 10, 0);
+} catch (InvalidArgumentException $error) {
+    $invalidByteBudgetRejected = $error->getMessage() === 'AL27280_BYTE_BUDGET_INVALID';
+}
+al27280Check($invalidByteBudgetRejected, 'invalid byte budget is rejected');
+
+echo "AL-272-80 ReviewPlanTemporalReconciliationService: PASS (28 assertions)\n";
