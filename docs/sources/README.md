@@ -506,3 +506,8 @@ Research index registration
 ## Research 231 — Intent Preservation, Provenance, Requirements Traceability and Knowledge-to-Action Assurance
 
 - [Research 231](231_INTENT_PRESERVATION_PROVENANCE_TRACEABILITY_AND_KNOWLEDGE_TO_ACTION_ASSURANCE.md) — 9 sources: W3C PROV-DM and PROV constraints, NASA systems/software requirements flowdown and bidirectional traceability, Bratman's intention and partial-plan coherence, Norman's gulfs of execution/evaluation, DeepMind specification-gaming analysis, Concrete Problems in AI Safety and NIST AI RMF. Supports source-to-action lineage, semantic and requirements coverage, means-end coherence, action/outcome feedback, proxy-divergence detection and lifecycle monitoring; AL-AR04-639.
+
+
+## Research 232 — Cognitive Error-Detection Coverage, Observability and Diagnostic Evidence
+
+- [Research 232](232_COGNITIVE_ERROR_DETECTION_OBSERVABILITY_DIAGNOSTIC_EVIDENCE.md) — 8 sources covering NIST AI RMF, NIST Playbook, Google SRE monitoring, OpenTelemetry observability, measurement-vs-mechanism anomaly diagnosis, MA-RCA, C-ADL and a clearly labeled non-standard Internet-Draft on semantic-drift diagnostics. Supports bounded detection coverage, signal provenance/missingness, diagnostic separation, common-mode risk and temporal observability; AL-AR04-640.
