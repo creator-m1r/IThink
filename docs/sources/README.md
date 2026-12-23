@@ -481,3 +481,7 @@ Research index registration
 ## Research 222 — World-Model Consumption, Planning, Decision and Execution Assurance
 
 - [Research 222](222_WORLD_MODEL_CONSUMPTION_PLANNING_DECISION_AND_EXECUTION_ASSURANCE.md) — 9 sources on model-to-planning handoffs, descriptive versus operational action models, uncertainty-aware and closed-loop decision-making, plan executability, exogenous events, causal consequence support and semantic errors in generated planning representations; AL-AR04-631 procedures AL631.60–67.
+
+## Research 223 — End-to-End Cognitive Cycle: Perception, Action, Feedback and Learning
+
+- [Research 223](223_END_TO_END_COGNITIVE_CYCLE_PERCEPTION_ACTION_FEEDBACK_AND_LEARNING.md) — 9 sources on perception–action coupling, active perception, cognitive robotics, distributed sensorimotor control, integrated planning/learning, predictive processing, sim-to-real discrepancy and cumulative adaptation; AL-AR04-631 procedures AL631.68–75.
