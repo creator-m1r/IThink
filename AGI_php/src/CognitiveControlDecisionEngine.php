@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace IThink\\AgiPhp;
+namespace IThink\AgiPhp;
 
 use DateTimeImmutable;
 use InvalidArgumentException;
@@ -532,22 +532,23 @@ final class CognitiveControlDecisionEngine
     private function resolveNoSelectionStatus(array $codes): string
     {
         foreach ($codes as $code) {
+            if (str_contains($code, 'SAFETY_GATE_FAILED') || str_contains($code, 'AUTHORITY_DENIED')
+                || str_contains($code, 'HUMAN_APPROVAL_DENIED') || str_contains($code, 'EXECUTION_PERMIT_INVALID')) {
+                return 'ABSTAINED';
+            }
+        }
+        foreach ($codes as $code) {
             if (str_starts_with($code, 'HUMAN_APPROVAL_')) return 'WAITING_FOR_USER';
         }
         foreach ($codes as $code) {
-            if (str_contains($code, 'UNKNOWN') || str_contains($code, 'REVIEW_REQUIRED') || str_contains($code, 'PENDING')) {
+            if (str_contains($code, 'UNKNOWN') || str_contains($code, 'REVIEW_REQUIRED')
+                || str_contains($code, 'REQUIRES_INDEPENDENT_REVIEW') || str_contains($code, 'PENDING')) {
                 return 'WAITING_FOR_EVIDENCE';
             }
         }
         foreach ($codes as $code) {
             if (str_starts_with($code, 'RESOURCE_BUDGET_') || str_starts_with($code, 'RESOURCE_CAPACITY_')) {
                 return 'RESOURCE_EXHAUSTED';
-            }
-        }
-        foreach ($codes as $code) {
-            if (str_contains($code, 'SAFETY_GATE_FAILED') || str_contains($code, 'AUTHORITY_DENIED')
-                || str_contains($code, 'HUMAN_APPROVAL_DENIED') || str_contains($code, 'EXECUTION_PERMIT_INVALID')) {
-                return 'ABSTAINED';
             }
         }
         return $codes === [] ? 'NO_OPTIONS' : 'BLOCKED';
@@ -563,12 +564,12 @@ final class CognitiveControlDecisionEngine
 
     private function assertTimestamp(string $value, string $errorCode): void
     {
-        if (preg_match('/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|[+-]\\d{2}:\\d{2})$/', $value) !== 1) {
+        if (preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $value) !== 1) {
             throw new InvalidArgumentException($errorCode);
         }
         try {
             new DateTimeImmutable($value);
-        } catch (\\Throwable) {
+        } catch (\Throwable) {
             throw new InvalidArgumentException($errorCode);
         }
     }
