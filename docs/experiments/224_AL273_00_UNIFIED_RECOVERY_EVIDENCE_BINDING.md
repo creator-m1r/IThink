@@ -16,7 +16,7 @@ The test exercises the pure proof helpers. It does not claim to authenticate the
 
 ## Assertions
 
-The executable test contains 18 authored assertions covering:
+The executable test contains 17 authored assertions covering:
 - reconstruct exact intent from final contract;
 - preserve deterministic registration event ID;
 - accept exact committed Receipt snapshot;
