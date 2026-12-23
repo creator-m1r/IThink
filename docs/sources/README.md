@@ -229,3 +229,6 @@
 
 
 - [111_ASSET_LIFECYCLE_OPERATIONAL_MONITORING_AND_FEEDBACK_INTEGRITY.md](111_ASSET_LIFECYCLE_OPERATIONAL_MONITORING_AND_FEEDBACK_INTEGRITY.md) — system and asset lifecycle, condition monitoring, technical data/configuration history and operational evidence feedback (AL-AR04-412).
+
+
+- [112_EVIDENCE_GROUNDED_KNOWLEDGE_EVOLUTION_AND_TRANSFER.md](112_EVIDENCE_GROUNDED_KNOWLEDGE_EVOLUTION_AND_TRANSFER.md) — provenance, epistemic typing, rule and concept formation, hypothesis testing, knowledge revision and cross-domain transfer (AL-AR04-413).
