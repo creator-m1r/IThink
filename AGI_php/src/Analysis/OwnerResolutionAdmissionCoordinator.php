@@ -137,14 +137,14 @@ final class OwnerResolutionAdmissionCoordinator
         $phase = 'BUDGET_RESERVED';
 
         $transition = $this->gate->transition(
-            $ownerId, $requestId, $fence, $phase, 'CIRCUIT_AUTHORIZED',
+            $ownerId, $requestId, $fence, $phase, 'CIRCUIT_AUTHORIZATION_STARTED',
             ['budget_reservation_id' => $budget['reservation_id'] ?? null], $actor, $now
         );
         if (($transition['status'] ?? null) !== 'GATE_PHASE_RECORDED') {
-            $this->gate->quarantine($ownerId, $requestId, $fence, 'GATE_TRANSITION_FAILED_AFTER_BUDGET', $actor, $now);
+            $this->gate->quarantine($ownerId, $requestId, $fence, 'GATE_TRANSITION_FAILED_BEFORE_CIRCUIT_AUTHORIZATION', $actor, $now);
             return ['status' => 'OWNER_GATE_REQUIRES_RECONCILIATION', 'budget' => $budget, 'gate' => $transition];
         }
-        $phase = 'CIRCUIT_AUTHORIZED';
+        $phase = 'CIRCUIT_AUTHORIZATION_STARTED';
 
         $admission = $this->circuits->authorize($ownerId, $requestId, $actor, $now, $circuitPolicy);
         if (($admission['permitted'] ?? false) !== true) {
@@ -162,6 +162,16 @@ final class OwnerResolutionAdmissionCoordinator
                 'owner_call' => 'NOT_PERFORMED',
             ];
         }
+
+        $transition = $this->gate->transition(
+            $ownerId, $requestId, $fence, $phase, 'CIRCUIT_AUTHORIZED',
+            ['circuit_state_event_id' => $admission['state_event_id'] ?? null], $actor, $now
+        );
+        if (($transition['status'] ?? null) !== 'GATE_PHASE_RECORDED') {
+            $this->gate->quarantine($ownerId, $requestId, $fence, 'CIRCUIT_AUTHORIZED_GATE_CHECKPOINT_FAILED', $actor, $now);
+            return ['status' => 'OWNER_GATE_REQUIRES_RECONCILIATION', 'admission' => $admission, 'gate' => $transition];
+        }
+        $phase = 'CIRCUIT_AUTHORIZED';
 
         $observer = function (string $event, array $metadata) use (
             $ownerId, $requestId, $fence, $actor, $now, &$phase
