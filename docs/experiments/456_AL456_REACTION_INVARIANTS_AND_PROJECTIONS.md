@@ -63,6 +63,11 @@
 59. Every scenario remains NOT_STARTED until executed and documented.
 60. No CI or GitHub Actions run is required or implied.
 
+
+61. A mechanism's applicability domain is explicit across temperature, pressure, solvent, concentration and catalyst state.
+62. Mechanism switching across conditions is represented as a condition-dependent change, not silently averaged into one universal pathway.
+63. Reaction-network and process-scale predictions preserve parameter covariance and uncertainty propagation.
+
 ## 10 read-only projections
 
 ### IM456-P01 — Reaction system and species state
