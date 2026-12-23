@@ -128,18 +128,6 @@ final class BoundedResolutionAttemptController
                 ];
             }
 
-            if ($attemptNo > 1) {
-                // A missing prior outcome is never interpreted as permission
-                // to skip ahead in the attempt sequence.
-                return [
-                    'status' => 'ATTEMPT_SEQUENCE_GAP',
-                    'campaign_key' => $campaignKey,
-                    'attempt_no' => $attemptNo,
-                    'recovery' => 'HUMAN_REVIEW_REQUIRED',
-                    'automatic_replay' => 'FORBIDDEN',
-                ];
-            }
-
             $intent = [
                 'schema_version' => self::SCHEMA_VERSION,
                 'service_id' => self::SERVICE_ID,
