@@ -71,6 +71,7 @@ For each unique manifest binding, in deterministic ObjectRef-key order:
 | explicit lifecycle is revoked/withdrawn/retracted/deleted/invalidated | `SOURCE_REVOKED` |
 | explicit lifecycle is access_revoked/access_withdrawn/restricted_access | `SOURCE_ACCESS_REVOKED` |
 | current revision is below the pinned revision | `SOURCE_REVISION_REGRESSION` |
+| source content exceeds the per-source or aggregate byte budget | `SOURCE_CONTENT_BUDGET_EXCEEDED` |
 | current revision equals pinned revision | `SOURCE_REVISION_CURRENT` |
 | current revision is greater than pinned revision | `SOURCE_REVISION_SUPERSEDED` |
 | exact revision and hash match, but current head is not exposed | `PINNED_REVISION_INTACT_CURRENT_HEAD_UNKNOWN` |
@@ -84,12 +85,13 @@ Unknown lifecycle strings are retained as metadata but never treated as revocati
 1. `SOURCE_INTEGRITY_FAILURE`
 2. `SOURCE_REVOKED`
 3. `SOURCE_ACCESS_REVOKED`
-4. `REVALIDATION_INCOMPLETE`
-5. `SOURCE_REVISION_UNAVAILABLE`
-6. `OWNER_REVISION_REGRESSION`
-7. `SOURCE_SET_CHANGED`
-8. `ALL_PINNED_SOURCES_CURRENT`
-9. `ALL_PINNED_REVISIONS_INTACT_CURRENT_HEAD_UNKNOWN`
+4. `REVALIDATION_RESOURCE_BUDGET_EXCEEDED`
+5. `REVALIDATION_INCOMPLETE`
+6. `SOURCE_REVISION_UNAVAILABLE`
+7. `OWNER_REVISION_REGRESSION`
+8. `SOURCE_SET_CHANGED`
+9. `ALL_PINNED_SOURCES_CURRENT`
+10. `ALL_PINNED_REVISIONS_INTACT_CURRENT_HEAD_UNKNOWN`
 
 An aggregate is a routing/attention state, not a scalar truth score. Individual source statuses remain available; a higher-precedence status does not erase lower-precedence findings.
 
