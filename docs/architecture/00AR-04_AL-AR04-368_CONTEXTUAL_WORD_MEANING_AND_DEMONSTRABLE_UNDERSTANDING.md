@@ -4,7 +4,7 @@
 **Version:** 1.0  
 **Date:** 2026-12-23  
 **Status:** Research-to-engineering specification; no implementation or empirical validation is claimed.  
-**Predecessors / interfaces:** 00G Understanding Semantics and World Model; AL-AR04-055 Semantic Knowledge Representation; AL-AR04-073 Unified Cognitive Runtime; AL-AR04-098 Concept Formation; AL-AR04-103 Communication and Language Grounding; AL-AR04-104 Teaching and Knowledge Transmission; AL-AR04-121 Skill Composition; AL-AR04-209 Adaptive Concept Representation; AL-AR04-365–367 provenance, evidence and revision audits; Research 22.
+**Predecessors / interfaces:** 00G Understanding Semantics and World Model; AL-AR04-055 Semantic Knowledge Representation; AL-AR04-073 Unified Cognitive Runtime; AL-AR04-098 Concept Formation; AL-AR04-103 Communication and Language Grounding; AL-AR04-104 Teaching and Knowledge Transmission; AL-AR04-121 Skill Composition; AL-AR04-209 Adaptive Concept Representation; AL-AR04-365–367 provenance, evidence and revision audits; Research 67.
 
 ## 1. Purpose
 
@@ -332,7 +332,7 @@ Every scenario must specify raw input, context, expected interpretation set, una
 AL-368 is specification-complete only when:
 1. all 24 procedures have inputs, actions, outputs, failure branches and checks;
 2. existing canonical owners and no-duplication boundaries are reviewed;
-3. every semantic assertion is traceable to Research 22 or another source;
+3. every semantic assertion is traceable to Research 67 or another source;
 4. abstract and embodied meaning are both represented;
 5. prediction mismatch is separated from truth and confidence;
 6. unseen compositional and contrastive tests are defined;
