@@ -716,3 +716,7 @@ README roadmap registration
 
 ## AL-AR04-566 — Unified Scientific Evidence Evaluation and Knowledge Certification
 - [AL-AR04-566 — оценка научных свидетельств, репликация, воспроизводимость и сертификация знания](docs/architecture/00AR-04_AL-AR04-566_UNIFIED_SCIENTIFIC_EVIDENCE_EVALUATION_REPRODUCIBILITY_KNOWLEDGE_CERTIFICATION.md) — 40 процедур, 250 инвариантов, 15 read-only views, EXP-566 (120 сценариев, все NOT_STARTED), Research 154 (27 источников). L1 documentary specification; depends on AL-565.
+
+
+## AL-AR04-567 — Unified Knowledge Consolidation and Long-Term Memory Evolution
+- [AL-AR04-567 — консолидация знаний, долговременная память и эволюция научных знаний](docs/architecture/00AR-04_AL-AR04-567_UNIFIED_KNOWLEDGE_CONSOLIDATION_LONG_TERM_MEMORY_EVOLUTION.md) — 40 процедур, 275 инвариантов, 15 read-only views, EXP-567 (120 сценариев, все NOT_STARTED), Research 155 (27 источников). L1 documentary specification; depends on AL-566.
