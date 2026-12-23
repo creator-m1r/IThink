@@ -1969,3 +1969,14 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Non-duplication: AL-418 owns durable episodic memory; AL-419 manages active context and focus; AL-415 reasons; AL-416 plans and authorizes within its scope; AL-417 supervises observations/actions; AL-413 governs durable knowledge/policy changes.
 - No silent truncation, cross-task leakage, self-authorization, action dispatch or unreviewed attention-policy self-modification.
 - Owner review NOT_STARTED; runtime API/schema inspection NOT_STARTED; SQL schema/runtime NOT_IMPLEMENTED; fixtures NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED. GitHub Actions/CI not run.
+
+
+## AL-AR04-420 — Executive Control, Cognitive Coordination & Unified Reasoning Orchestration
+
+- Architecture: `docs/architecture/00AR-04_AL-AR04-420_EXECUTIVE_CONTROL_COGNITIVE_COORDINATION_AND_UNIFIED_REASONING_ORCHESTRATION.md`.
+- 36 algorithms AL420.01–AL420.36; 51 invariants INV420-01–INV420-51; 10 transient read-only projections; EXP-333 contains 84 authored scenarios T333-001–T333-084.
+- Research dossier 119: cognitive architectures and control (SOAR/ACT-R), cognitive control, module coordination and NIST AI RMF.
+- Scope: task contracts, capability registry, workflow graph, serial/parallel orchestration, shared reasoning state, impasses, disagreement, verification, branch management and integrated conclusions.
+- Non-duplication: specialist modules retain domain reasoning and state ownership; AL-420 coordinates but does not replace AL-415/416/417/418/419, AL-413 or AL-386.
+- No module consensus-as-proof, silent conflict resolution, unbounded loops, external action dispatch, self-authorization or ungoverned policy mutation.
+- Owner review NOT_STARTED; runtime registry/orchestrator NOT_IMPLEMENTED; SQL schema/runtime NOT_IMPLEMENTED; fixtures NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED. GitHub Actions/CI not run.
