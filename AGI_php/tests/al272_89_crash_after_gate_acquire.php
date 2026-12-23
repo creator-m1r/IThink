@@ -25,7 +25,7 @@ function al27289CrashAssert(bool $condition, string $message): void
 }
 
 if (($argv[1] ?? '') === '--worker') {
-    if (count($argv) !== 5) {
+    if (count($argv) !== 4) {
         fwrite(STDERR, "WORKER_USAGE_INVALID\n");
         exit(64);
     }
@@ -112,6 +112,11 @@ try {
     }
     al27289CrashAssert(file_put_contents($barrierPath, "release\n", LOCK_EX) !== false, 'barrier release failed');
 
+    $read = [$pipes[1]];
+    $write = [];
+    $except = [];
+    $readable = stream_select($read, $write, $except, 15);
+    al27289CrashAssert($readable === 1, 'worker did not report acquisition before deadline');
     $line = fgets($pipes[1]);
     $acquisition = json_decode(trim((string) $line), true);
     al27289CrashAssert(is_array($acquisition), 'worker acquisition result is invalid JSON');
