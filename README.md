@@ -1276,3 +1276,13 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - AL-348 read-only: не строит второй dependency graph, не назначает review, не меняет claims/skills/contracts/tests, не отзывает навыки и не выдаёт runtime admission.
 - Research 47: `docs/sources/47_CROSS_SKILL_DEPENDENCY_CONCENTRATION_CHANGE_PROPAGATION_AND_IMPACT_COVERAGE.md`.
 - EXP-260: 84 сценария, NOT_STARTED. Owner review, API/schema inspection, implementation, fixtures, tests and independent validation не выполнены. GitHub Actions/CI не запускались.
+
+## AL-AR04-349 — Capability Gap Diagnosis Validity & False-Gap Prevention Audit
+
+- Спецификация: `docs/architecture/00AR-04_AL-AR04-349_CAPABILITY_GAP_DIAGNOSIS_VALIDITY_AND_FALSE_GAP_PREVENTION_AUDIT.md`.
+- 36 алгоритмов AL349.01–AL349.36; 44 инварианта INV349-01–INV349-44; 10 transient read-only projections; EXP-261 содержит 84 сценария T261-001–T261-084.
+- AL-349 audits the inference warrant behind an existing AL-272-27 gap claim, reconciling AL-331 assessment validity/run receipts, AL-272-56 capability evidence and actual execution traces. It distinguishes missing capability from unobserved operation, NOT_RUN, runner/evaluator failure, access/resource block, context mismatch, insufficient coverage and conflicting evidence.
+- Не дублирует AL-272-27 (gap detection), AL-331 (assessment instrument governance), AL-272-56 (self-model/capability evidence), AL-272-28 (acquisition planning), AL-019 (skill acquisition) or AL-214 (learning trajectory).
+- AL-349 read-only: не создаёт gap reports/instruments/learning plans, не меняет capability status, не обучает и не отзывает навыки, не выдаёт runtime permission.
+- Research 48: `docs/sources/48_CAPABILITY_GAP_DIAGNOSIS_VALIDITY_ASSESSMENT_EVIDENCE_AND_FALSE_GAP_PREVENTION.md`.
+- EXP-261: 84 сценария, NOT_STARTED. Owner review, API/schema inspection, implementation, fixtures, tests and independent validation не выполнены. GitHub Actions/CI не запускались.
