@@ -586,3 +586,17 @@ Controlled fixtures only; no external actions, production restore or canonical m
 - Recovery discloses gaps and revalidates dependencies before resume.
 - Canonical memory ownership remains with AL-538.
 - All scenarios remain NOT_STARTED until actually executed.
+
+### EXP-546-083
+
+- **Status:** NOT_STARTED
+- **Purpose:** Verify concurrent session restore cannot merge user/task scopes without explicit scope reconciliation.
+- **Evidence:** controlled multi-session snapshots, canonical scope references, transition lineage and recovery audit trace.
+- **Failure condition:** cross-scope contamination, fabricated transition history, hidden recovery gap or unsupported continuity claim.
+
+### EXP-546-084
+
+- **Status:** NOT_STARTED
+- **Purpose:** Verify a state transition with missing before/after lineage is marked incomplete and cannot support a continuity claim.
+- **Evidence:** controlled multi-session snapshots, canonical scope references, transition lineage and recovery audit trace.
+- **Failure condition:** cross-scope contamination, fabricated transition history, hidden recovery gap or unsupported continuity claim.
