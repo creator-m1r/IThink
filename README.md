@@ -582,3 +582,8 @@ README roadmap registration
 ## AL-AR04-526 — Goal Formation, Hierarchical Planning and Executive Control
 
 - [AL-AR04-526 — формирование целей, иерархическое планирование и исполнительный контроль](docs/architecture/00AR-04_AL-AR04-526_GOAL_FORMATION_HIERARCHICAL_PLANNING_AND_EXECUTIVE_CONTROL.md) — 36 процедур, 220 инвариантов, 8 read-only views, EXP-526 (72 сценария), Research 114 (12 источников); one unified goal-directed control process, explicit goal/plan/intention/decision/authorization/execution/outcome distinctions, hierarchical dependency graphs, robust plan alternatives, executive focus/switching, interruption/resumption and verified outcome learning. L1; scenarios NOT_STARTED; depends on unmerged AL-525.
+
+
+## AL-AR04-527 — Decision Making, Deliberation and Choice Governance
+
+- [AL-AR04-527 — принятие решений, обсуждение альтернатив и управление выбором](docs/architecture/00AR-04_AL-AR04-527_DECISION_MAKING_DELIBERATION_AND_CHOICE_GOVERNANCE.md) — 36 процедур, 280 инвариантов, 8 read-only views, EXP-527 (72 сценария), Research 115 (12 источников); one unified decision process, alternative-space governance, separation of facts/values/preferences/constraints, multi-criteria deliberation, bounded rationality, bias review, consequence/risk/reversibility analysis, rationale and reconsideration. L1 documentary specification; all scenarios NOT_STARTED; depends on unmerged AL-526.
