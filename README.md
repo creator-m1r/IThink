@@ -1397,3 +1397,13 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Не создаёт sensor manager, stream processor, watermark service, replay engine, event segmenter, belief engine или World Model. Переиспользует AL-091/092/113/114/147/149/150/172/187/238/333/360.
 - Research 60: `docs/sources/60_POST_RECOVERY_STREAM_EPOCH_BRIDGING_EVENT_TIME_WATERMARKS_AND_LATE_OBSERVATION_RECONCILIATION.md`.
 - EXP-274: 84 scenarios, NOT_STARTED. Owner review, API/schema inspection, implementation, fixtures, tests and independent validation не выполнены. GitHub Actions/CI не запускались.
+
+## AL-AR04-362 — Post-Recovery Forecast Validity & Hypothesis Reactivation Audit
+
+- Спецификация: `docs/architecture/00AR-04_AL-AR04-362_POST_RECOVERY_FORECAST_VALIDITY_AND_HYPOTHESIS_REACTIVATION_AUDIT.md`.
+- 36 алгоритмов AL362.01–AL362.36; 44 инварианта INV362-01–INV362-44; 10 transient read-only projections; EXP-275 содержит 84 сценария T275-001–T275-084.
+- Разделяет два независимых вопроса: историческая оцениваемость неизменяемого прогноза и возможность его повторного использования после восстановления. Истёкший горизонт без достоверного исхода не считается опровержением; позднее свидетельство оценивается по event time и исходному горизонту; новый прогноз всегда получает новую идентичность.
+- Проверяет связь прогноза с issue-time knowledge cut, версией модели мира, условиями, горизонтом, источником наблюдения, качеством измерения, scoring contract, конкурирующими объяснениями и зависимыми гипотезами/намерениями.
+- Не создаёт forecast engine, prediction-error engine, change-point detector, causal diagnosis engine, hypothesis manager или World Model. Переиспользует AL-095/107/113/130/131/145/146/176/217/237/272-37/330/357/358/359/360/361.
+- Research 61: `docs/sources/61_POST_RECOVERY_FORECAST_VALIDITY_PROPER_SCORING_OBSERVATION_QUALITY_AND_PREDICTION_ERROR_INTERPRETATION.md`.
+- EXP-275: 84 scenarios, NOT_STARTED. Owner review, API/schema inspection, implementation, fixtures, tests and independent validation не выполнены. GitHub Actions/CI не запускались.
