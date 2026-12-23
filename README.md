@@ -1892,3 +1892,14 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Non-duplication: AL-407–410 own domain evidence; AL-411 owns integrated assurance-case integrity; AL-412 owns chronological lifecycle and operational feedback. AL-386 retains risk acceptance and operational authority.
 - AL-412 does not diagnose root cause, calculate remaining life, prescribe maintenance, approve repair or authorize return to service.
 - Owner review NOT_STARTED; runtime API/schema inspection NOT_STARTED; implementation NOT_IMPLEMENTED; fixtures NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED. GitHub Actions/CI not run.
+
+
+## AL-AR04-413 — Evidence-Grounded Knowledge Evolution, Hypothesis Learning & Transfer Integrity Audit
+
+- Architecture: `docs/architecture/00AR-04_AL-AR04-413_EVIDENCE_GROUNDED_KNOWLEDGE_EVOLUTION_HYPOTHESIS_LEARNING_AND_TRANSFER_INTEGRITY_AUDIT.md`.
+- 36 algorithms AL413.01–AL413.36; 48 invariants INV413-01–INV413-48; 10 transient read-only projections; EXP-326 contains 84 authored scenarios T326-001–T326-084.
+- Research 112: W3C PROV-O and PROV Primer; NIST AI RMF 1.0; ISO 30401:2018 and status of ISO/FDIS 30401:2026.
+- Scope: source-grounded knowledge acquisition, epistemic typing, concept/rule/procedure formation, hypothesis testing, versioned revision, applicability boundaries, cross-domain transfer and dependency impact.
+- Non-duplication: AL-407–410 retain domain evidence; AL-411 assurance-case integrity; AL-412 lifecycle feedback; AL-413 general knowledge evolution and transfer proposals.
+- AL-413 does not self-modify production systems, self-certify high-consequence knowledge, establish universal truth or autonomously approve cross-domain transfer.
+- Owner review NOT_STARTED; runtime API/schema inspection NOT_STARTED; implementation NOT_IMPLEMENTED; fixtures NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED. GitHub Actions/CI not run.
