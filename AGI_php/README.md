@@ -1241,3 +1241,14 @@ Added:
 The owner gate permits one in-flight resolution per owner among workers sharing the same SQLite Memory Core database. Every state transition is a CAS revision with a verified event hash chain and monotonically increasing local fencing generation. No automatic TTL takeover is allowed. A verified immutable outcome can reconcile circuit bookkeeping and release the gate without network access; an intent without outcome quarantines the owner. Pre-dispatch release requires explicit supervisor attestation. CLOSED-state circuit outcomes now require a persisted admission permit.
 
 Important boundary: separate SQLite files on different hosts are not coordinated, and the external owner does not yet enforce the local fencing token. No new SQL table or schema migration was added. PHP lint/runtime tests NOT_RUN; multi-process race tests NOT_RUN; CI NOT_INVOKED.
+## AL-AR04-272 — Typed Latent-Candidate and Model-Comparison Preflight
+
+`Analysis\\AL123LatentCandidateComparisonPreflightCompiler` implements a deterministic contract preflight for AL-122-07/08. It verifies the sealed AL-271 case, reproducible residual evidence and digest, exact source observation/variable/unit/time lineage, explicit residual-pattern and common-dependence assessments, cleared measurement/selection audits, typed candidate proposals, domain basis, assumptions, influence paths and falsifiable observable implications.
+
+It requires a no-latent baseline and candidate models evaluated on the same target, observed-variable set, model class, preprocessing, loss and residual-set digest. MDL requires explicit encoding and complexity-penalty references; Bayesian score requires prior and likelihood references; predictive methods require metric and split-strategy references. Candidate generation must not use holdout; the holdout is frozen before generation and sealed until final evaluation.
+
+The compiler does NOT calculate correlation/covariance, fit models, compute MDL/likelihood/posterior scores, rank models, infer causal structure, declare a latent entity, select/authorize experiments, mutate models or promote knowledge. Output status is `READY_FOR_GOVERNED_AL122_07_08_REVIEW`, `NOT_EXECUTED`, `NOT_COMPUTED`, `PROPOSAL_ONLY`.
+
+Focused harness: 81 assertions authored (39 check assertions + 42 rejection scenarios), NOT RUN. EXP-148: 40 scenarios, NOT_STARTED. PHP lint, full suite and CI NOT RUN.
+
+See [AL-272 architecture](../docs/architecture/AL-AR04-272/00AR-04_AL-AR04-272_LATENT_CANDIDATE_COMPARISON_PREFLIGHT.md) and [EXP-148](../docs/experiments/148_AL272_LATENT_CANDIDATE_COMPARISON_PREFLIGHT_VALIDATION_PLAN.md).
