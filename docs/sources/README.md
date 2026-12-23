@@ -273,3 +273,5 @@ Research index registration
 | [159_DISTRIBUTED_COGNITION_GLOBAL_WORKSPACE_DISTRIBUTED_SYSTEMS.md](159_DISTRIBUTED_COGNITION_GLOBAL_WORKSPACE_DISTRIBUTED_SYSTEMS.md) | Распределённая когнитивная обработка, нервная система осьминогов, глобальное рабочее пространство, blackboard architecture и распределённые системы; AL-AR04-571 |
 
 | [160_MULTIMODAL_PERCEPTION_CAUSAL_BINDING_WORLD_MODELS.md](160_MULTIMODAL_PERCEPTION_CAUSAL_BINDING_WORLD_MODELS.md) | Мультимодальное восприятие, причинное связывание сигналов, неопределённость, сенсорная калибровка и модели окружающего мира; AL-AR04-572 |
+
+| [161_ATTENTION_CONTROL_INFORMATION_SEEKING_ACTIVE_OBSERVATION.md](161_ATTENTION_CONTROL_INFORMATION_SEEKING_ACTIVE_OBSERVATION.md) | Управление вниманием, ценность информации, активное наблюдение, переключение задач и остановка поиска; AL-AR04-573 |
