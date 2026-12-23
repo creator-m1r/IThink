@@ -1382,3 +1382,8 @@ AL-524 supplies predicted versus actual information value, source reliability, g
 ## AL-525 interface — memory confidence and epistemic interpretation
 
 AL-525 exposes capture fidelity, provenance completeness, retrieval relevance, reconstruction dependence, contradiction and applicability as separate dimensions. AL-041 retains scientific interpretation and model adequacy. No single memory score substitutes for evidence quality or epistemic calibration.
+
+
+## AL-526 interface — metareasoning and plan adequacy
+
+AL-526 exposes uncertainty, model adequacy, sensitivity, robustness, resource costs and unresolved assumptions to AL-041. AL-041 retains interpretation and scientific conclusion calibration. Plan scores must not conceal uncertainty or make incomparable values appear objectively commensurable.
