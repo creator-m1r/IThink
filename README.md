@@ -724,3 +724,7 @@ README roadmap registration
 
 ## AL-AR04-568 — Contextual Knowledge Retrieval and Evidence-Grounded Answers
 - [AL-AR04-568 — контекстное извлечение знаний, воспоминание и построение ответов на основе свидетельств](docs/architecture/00AR-04_AL-AR04-568_UNIFIED_CONTEXTUAL_KNOWLEDGE_RETRIEVAL_EVIDENCE_GROUNDED_ANSWER_CONSTRUCTION.md) — 40 процедур, 275 инвариантов, 15 read-only views, 120 сценариев (NOT_STARTED), Research 156 (28 источников). L1 documentary specification; depends on AL-567.
+
+
+## AL-AR04-569 — Unified Cognitive Reasoning and Hypothesis Evaluation
+- [AL-AR04-569 — единое когнитивное рассуждение, проверка гипотез и многоступенчатое обдумывание](docs/architecture/00AR-04_AL-AR04-569_UNIFIED_COGNITIVE_REASONING_HYPOTHESIS_EVALUATION_MULTI_STAGE_DELIBERATION.md) — 40 процедур, 275 инвариантов, 15 read-only views, EXP-569 (120 сценариев, все NOT_STARTED), Research 157 (28 источников). L1 documentary specification; depends on AL-568.
