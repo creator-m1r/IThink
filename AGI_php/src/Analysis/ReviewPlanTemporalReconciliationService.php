@@ -216,6 +216,15 @@ final class ReviewPlanTemporalReconciliationService
             $details['competency_registry'] = $competencyDiff;
         }
 
+        $unroutableDiff = $this->compareUnroutable(
+            $historicalPlan['unroutable_dossiers'],
+            $currentPlan['unroutable_dossiers']
+        );
+        if ($unroutableDiff['added'] !== [] || $unroutableDiff['removed'] !== [] || $unroutableDiff['changed'] !== []) {
+            $dimensions[] = 'UNROUTABLE_DOSSIERS_CHANGED';
+            $details['unroutable_dossiers'] = $unroutableDiff;
+        }
+
         $obligationDiff = $this->compareObligations($historicalObligations, $currentObligations);
         if ($obligationDiff['added'] !== [] || $obligationDiff['removed'] !== []) {
             $dimensions[] = 'OBLIGATION_SET_CHANGED';
@@ -306,6 +315,22 @@ final class ReviewPlanTemporalReconciliationService
             || !is_array($plan['unroutable_dossiers'] ?? null)
             || !array_is_list($plan['unroutable_dossiers'])) {
             throw new InvalidArgumentException($errorCode);
+        }
+        foreach ($plan['unroutable_dossiers'] as $position => $unroutable) {
+            if (!is_array($unroutable)
+                || !is_array($unroutable['object_ref'] ?? null)
+                || count($unroutable['object_ref']) !== 4
+                || !is_string($unroutable['object_ref']['owner_id'] ?? null)
+                || !is_string($unroutable['object_ref']['object_type'] ?? null)
+                || !is_string($unroutable['object_ref']['stable_id'] ?? null)
+                || !is_int($unroutable['object_ref']['revision_id'] ?? null)
+                || $unroutable['object_ref']['revision_id'] < 1
+                || !is_string($unroutable['content_hash'] ?? null)
+                || preg_match('/\\A[a-f0-9]{64}\\z/', $unroutable['content_hash']) !== 1
+                || !is_string($unroutable['reason'] ?? null)
+                || trim($unroutable['reason']) === '') {
+                throw new InvalidArgumentException($errorCode . ':UNROUTABLE_DOSSIER:' . $position);
+            }
         }
         foreach ($plan['obligations'] as $position => $obligation) {
             if (!is_array($obligation)
@@ -423,6 +448,49 @@ final class ReviewPlanTemporalReconciliationService
             'impact_paths_changed' => $pathsChanged,
             'status_changed' => $statusChanged,
         ];
+    }
+
+    /**
+     * @param list<array<string,mixed>> $historical
+     * @param list<array<string,mixed>> $current
+     * @return array<string,list<string>>
+     */
+    private function compareUnroutable(array $historical, array $current): array
+    {
+        $old = [];
+        $new = [];
+        foreach ($historical as $item) {
+            $key = ExactDependencyIndex::objectRefKey($item['object_ref']);
+            $old[$key] = [
+                'content_hash' => $item['content_hash'],
+                'reason' => $item['reason'],
+                'declared_canonical_owner_id' => $item['declared_canonical_owner_id'] ?? null,
+            ];
+        }
+        foreach ($current as $item) {
+            $key = ExactDependencyIndex::objectRefKey($item['object_ref']);
+            $new[$key] = [
+                'content_hash' => $item['content_hash'],
+                'reason' => $item['reason'],
+                'declared_canonical_owner_id' => $item['declared_canonical_owner_id'] ?? null,
+            ];
+        }
+        ksort($old, SORT_STRING);
+        ksort($new, SORT_STRING);
+        $oldKeys = array_keys($old);
+        $newKeys = array_keys($new);
+        $added = array_values(array_diff($newKeys, $oldKeys));
+        $removed = array_values(array_diff($oldKeys, $newKeys));
+        $changed = [];
+        foreach (array_intersect($oldKeys, $newKeys) as $key) {
+            if (MemoryRepository::encodeCanonical($old[$key]) !== MemoryRepository::encodeCanonical($new[$key])) {
+                $changed[] = $key;
+            }
+        }
+        sort($added, SORT_STRING);
+        sort($removed, SORT_STRING);
+        sort($changed, SORT_STRING);
+        return ['added' => $added, 'removed' => $removed, 'changed' => $changed];
     }
 
     /**
