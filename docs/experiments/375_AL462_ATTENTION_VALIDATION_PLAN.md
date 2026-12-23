@@ -107,35 +107,20 @@
 83. **T375-083:** Preserve ethical authorization for human and animal interventions. — **Status:** `NOT_STARTED`.
 84. **T375-084:** Keep AL-417 authorization separate from theoretical inference. — **Status:** `NOT_STARTED`.
 
-## Group H — Evidence quality and scientific validation
+## Group H — Evidence quality, architecture ownership and safety
 
-85. **T375-085:** Classify findings as correlation, necessity, sufficiency, intervention or explanation. — **Status:** `NOT_STARTED`.
-86. **T375-086:** Preserve sample size, power, exclusion and preregistration information. — **Status:** `NOT_STARTED`.
-87. **T375-087:** Represent preprocessing and estimator choices for neural complexity. — **Status:** `NOT_STARTED`.
-88. **T375-088:** Preserve spatial and temporal measurement resolution. — **Status:** `NOT_STARTED`.
-89. **T375-089:** Represent confounds from task difficulty and motor report. — **Status:** `NOT_STARTED`.
-90. **T375-090:** Compare independent modalities without assuming they measure the same construct. — **Status:** `NOT_STARTED`.
-91. **T375-091:** Preserve negative and ambiguous findings. — **Status:** `NOT_STARTED`.
-92. **T375-092:** Require replication before treating a contested result as settled. — **Status:** `NOT_STARTED`.
-93. **T375-093:** Distinguish theory core from auxiliary biological implementation. — **Status:** `NOT_STARTED`.
-94. **T375-094:** Track whether evidence is direct, proxy-based or model-derived. — **Status:** `NOT_STARTED`.
-95. **T375-095:** Preserve uncertainty and competing interpretations. — **Status:** `NOT_STARTED`.
-96. **T375-096:** Validate owner boundaries and prevent duplicate digital cognitive subsystems. — **Status:** `NOT_STARTED`.
-
-## Group I — Unified architecture and ownership boundaries
-
-97. **T375-097:** Keep one unified cognitive identity under AL-073. — **Status:** `NOT_STARTED`.
-98. **T375-098:** Keep digital attention allocation under AL-439. — **Status:** `NOT_STARTED`.
-99. **T375-099:** Keep digital working memory under AL-440. — **Status:** `NOT_STARTED`.
-100. **T375-100:** Keep digital executive control under AL-441. — **Status:** `NOT_STARTED`.
-101. **T375-101:** Keep digital metacognition under AL-435. — **Status:** `NOT_STARTED`.
-102. **T375-102:** Keep biological neural substrate under AL-460. — **Status:** `NOT_STARTED`.
-103. **T375-103:** Keep biological memory mechanisms under AL-461. — **Status:** `NOT_STARTED`.
-104. **T375-104:** Keep canonical World Model ownership under AL-423. — **Status:** `NOT_STARTED`.
-105. **T375-105:** Keep evidence calibration under AL-421. — **Status:** `NOT_STARTED`.
-106. **T375-106:** Keep scientific experiment design under AL-429. — **Status:** `NOT_STARTED`.
-107. **T375-107:** Keep real-world action authorization under AL-417. — **Status:** `NOT_STARTED`.
-108. **T375-108:** Do not claim consciousness or clinical capability from a specification. — **Status:** `NOT_STARTED`.
+85. **T375-085:** Classify findings as correlation, necessity, sufficiency, intervention or mechanistic explanation. — **Status:** `NOT_STARTED`.
+86. **T375-086:** Preserve sample size, power, preregistration, preprocessing and estimator choices. — **Status:** `NOT_STARTED`.
+87. **T375-087:** Preserve spatial/temporal resolution, confounds, negative findings and ambiguous results. — **Status:** `NOT_STARTED`.
+88. **T375-088:** Compare independent modalities without assuming they measure an identical construct. — **Status:** `NOT_STARTED`.
+89. **T375-089:** Keep one unified cognitive identity under AL-073 and digital attention under AL-439. — **Status:** `NOT_STARTED`.
+90. **T375-090:** Keep digital working memory AL-440, executive control AL-441 and metacognition AL-435 under their existing owners. — **Status:** `NOT_STARTED`.
+91. **T375-091:** Keep biological neural substrate under AL-460 and biological memory mechanisms under AL-461. — **Status:** `NOT_STARTED`.
+92. **T375-092:** Keep canonical World Model ownership under AL-423. — **Status:** `NOT_STARTED`.
+93. **T375-093:** Keep evidence calibration under AL-421 and scientific experiment design under AL-429. — **Status:** `NOT_STARTED`.
+94. **T375-094:** Keep real-world action authorization under AL-417. — **Status:** `NOT_STARTED`.
+95. **T375-095:** Do not create a digital consciousness agent or duplicate cognitive subsystem. — **Status:** `NOT_STARTED`.
+96. **T375-096:** Do not claim consciousness, diagnosis, prognosis or clinical capability from a specification or proxy measure. — **Status:** `NOT_STARTED`.
 
 ## Execution record requirements
 
