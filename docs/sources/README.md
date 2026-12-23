@@ -104,6 +104,7 @@
 | [84_NEUROSCIENCE_GOAL_FORMATION_MOTIVATION_SELF_REGULATION.md](84_NEUROSCIENCE_GOAL_FORMATION_MOTIVATION_SELF_REGULATION.md) | Neuroscience and psychology of goal formation, motivation and self-regulation; AL-AR04-496 |
 | [85_SELF_REPRESENTATION_METACOGNITION_AGENCY_REALITY_MONITORING.md](85_SELF_REPRESENTATION_METACOGNITION_AGENCY_REALITY_MONITORING.md) | Self-representation, metacognition, agency and reality monitoring; AL-AR04-497 |
 | [86_GLOBAL_INFORMATION_INTEGRATION_WORKSPACE_BROADCASTING.md](86_GLOBAL_INFORMATION_INTEGRATION_WORKSPACE_BROADCASTING.md) | Global information integration, workspace theories and cognitive broadcasting; AL-AR04-498 |
+| [87_EVENT_COGNITION_SITUATION_MODEL_UPDATING.md](87_EVENT_COGNITION_SITUATION_MODEL_UPDATING.md) | Event cognition, event segmentation and situation-model updating; AL-AR04-499 |
 
 - [Принцип преобразования исторического опыта человечества в проверяемые созидательные знания](../principles/HUMANITY_KNOWLEDGE_CONVERSION_PRINCIPLE.md) — обязательная трассировка источника, метода и гражданского применения; оценка риска, доказательств, контрпримеров и независимая валидация.
 
