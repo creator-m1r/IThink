@@ -290,6 +290,8 @@ final class ReviewPlanTemporalReconciliationService
             || !is_string($plan['routing_policy_digest'] ?? null)
             || preg_match('/\A[a-f0-9]{64}\z/', $plan['routing_policy_digest']) !== 1
             || !is_array($plan['routing_policy_snapshot'] ?? null)
+            || count($plan['routing_policy_snapshot']) !== 2
+            || array_diff(array_keys($plan['routing_policy_snapshot']), ['owner_directory', 'competency_registry']) !== []
             || !is_array($plan['routing_policy_snapshot']['owner_directory'] ?? null)
             || !is_array($plan['routing_policy_snapshot']['competency_registry'] ?? null)
             || count($plan['routing_policy_snapshot']['owner_directory']) > self::MAX_REGISTRY_ENTRIES
@@ -406,10 +408,11 @@ final class ReviewPlanTemporalReconciliationService
             }
         }
 
-        foreach ([$modified, $targetChanged, $assignmentChanged, $pathsChanged, $statusChanged] as &$list) {
-            sort($list, SORT_STRING);
-        }
-        unset($list);
+        sort($modified, SORT_STRING);
+        sort($targetChanged, SORT_STRING);
+        sort($assignmentChanged, SORT_STRING);
+        sort($pathsChanged, SORT_STRING);
+        sort($statusChanged, SORT_STRING);
 
         return [
             'added' => $added,
