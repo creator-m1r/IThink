@@ -97,3 +97,6 @@ AL-273-04 should:
 - verify the output schema compatibility of the new current_version and head_advanced_after_commit fields across all consumers.
 
 No transaction executor or release-authority mechanism should be introduced by this work.
+
+
+The corrupted-hash case inserts a second event with a distinct ID and a forged payload_hash; it does not UPDATE the append-only memory_events table.
