@@ -86,16 +86,6 @@ final class OwnerResolutionAdmissionCoordinator
         $fence = (int) $gate['fencing_token'];
         $phase = 'GATE_ACQUIRED';
 
-        $transition = $this->gate->transition(
-            $ownerId, $requestId, $fence, $phase, 'BUDGET_RESERVED',
-            ['budget_reservation_pending' => true], $actor, $now
-        );
-        if (($transition['status'] ?? null) !== 'GATE_PHASE_RECORDED') {
-            $this->gate->quarantine($ownerId, $requestId, $fence, 'GATE_TRANSITION_FAILED_BEFORE_BUDGET', $actor, $now);
-            return ['status' => 'OWNER_GATE_REQUIRES_RECONCILIATION', 'gate' => $transition, 'attempt_executed' => false];
-        }
-        $phase = 'BUDGET_RESERVED';
-
         $ownerState = $this->circuits->inspect($ownerId);
         if (($ownerState['state'] ?? null) === 'OPEN'
             && is_string($ownerState['open_until'] ?? null)
@@ -132,6 +122,16 @@ final class OwnerResolutionAdmissionCoordinator
                 'owner_call' => 'NOT_PERFORMED',
             ];
         }
+        $transition = $this->gate->transition(
+            $ownerId, $requestId, $fence, $phase, 'BUDGET_RESERVED',
+            ['budget_reservation_id' => $budget['reservation_id'] ?? null], $actor, $now
+        );
+        if (($transition['status'] ?? null) !== 'GATE_PHASE_RECORDED') {
+            $this->gate->quarantine($ownerId, $requestId, $fence, 'GATE_TRANSITION_FAILED_AFTER_BUDGET', $actor, $now);
+            return ['status' => 'OWNER_GATE_REQUIRES_RECONCILIATION', 'budget' => $budget, 'gate' => $transition];
+        }
+        $phase = 'BUDGET_RESERVED';
+
         $transition = $this->gate->transition(
             $ownerId, $requestId, $fence, $phase, 'CIRCUIT_AUTHORIZED',
             ['budget_reservation_id' => $budget['reservation_id'] ?? null], $actor, $now
