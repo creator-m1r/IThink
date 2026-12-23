@@ -456,3 +456,8 @@ AL-523 is not a second world model, universal physics engine, general-purpose au
 ## 20. Maturity and verification boundary
 
 AL-523 is an L1 documentary architecture specification. All invariants and scenarios are proposed assurance obligations, not runtime evidence. No temporal state engine, event store, database migration, forecasting model, simulator, runtime integration, autonomous controller, CI or GitHub Actions validation is claimed or introduced.
+
+
+## AL-524 interface — active acquisition of temporal observations
+
+AL-524 consumes temporal freshness, state uncertainty, forecast residuals, event coverage and observability gaps from AL-523 to prioritize information acquisition. AL-523 retains dynamic state, forecasting and verification semantics; AL-524 does not rewrite state history or convert a scenario into an observation. New observations return through qualification and canonical-state ownership.
