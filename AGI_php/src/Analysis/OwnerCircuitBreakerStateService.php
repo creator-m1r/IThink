@@ -170,7 +170,7 @@ final class OwnerCircuitBreakerStateService
             || !in_array($diagnosticCode, self::RETRYABLE_FAILURES, true))) {
             $ignored = [
                 'event_kind' => 'NON_AVAILABILITY_FAILURE_IGNORED',
-                'occurred_at' => $nowUtc->format('Y-m-d\\TH:i:s\\Z'),
+                'occurred_at' => $nowUtc->format('Y-m-d\TH:i:s\Z'),
                 'actor' => $actor,
                 'request_id' => $requestId,
                 'state' => $state['state'],
