@@ -263,6 +263,46 @@ Route proposals, protocol changes, high-risk work and evidence acceptance to acc
 
 Deliver reproducible evidence package to AL-564/562/554/538 and canonical owners; preserve unresolved questions and prohibit automatic promotion.
 
+### AL565.31 — Sequential decision-state management
+
+Maintain explicit state transitions for each inquiry action, including planned, eligible, authorized, executed, paused, invalidated and closed states; preserve actor and timestamp.
+
+### AL565.32 — Protocol deviation impact analysis
+
+Classify deviations by timing, scope, outcome visibility, affected estimand, safety implications and whether they invalidate confirmatory interpretation.
+
+### AL565.33 — Measurement-system qualification
+
+Assess repeatability, reproducibility, bias, linearity, range, stability, resolution and traceability of a measurement system before relying on its outputs.
+
+### AL565.34 — Blinding and information leakage control
+
+Specify who is blinded to allocation or outcomes, what information each role can access, when unblinding is allowed and how accidental disclosure is audited.
+
+### AL565.35 — Multiplicity and research-family control
+
+Define the family of hypotheses/outcomes, error-control objective, hierarchical testing or false-discovery policy and interpretation limits.
+
+### AL565.36 — Missing-data and attrition strategy
+
+Specify anticipated missingness, censoring, dropout, sensitivity models, follow-up recovery and how missingness affects estimands and identification.
+
+### AL565.37 — External validity and transport planning
+
+Define source and target environments, effect modifiers, contextual differences, sampling requirements and evidence needed before transporting conclusions.
+
+### AL565.38 — Independent protocol and analysis review
+
+Route design, safety, statistical analysis and data governance to distinct qualified reviewers where required; preserve conflicts of interest and review outcomes.
+
+### AL565.39 — Research artifact preservation
+
+Package protocols, raw data references, code, environment, instrument metadata, decisions, negative results and licenses for durable reproducibility.
+
+### AL565.40 — Post-study learning and inquiry portfolio update
+
+Compare predicted and actual information value, resource use and outcomes; update future inquiry estimates without retroactively changing the preregistered study.
+
 ## 16. Обязательный выходной пакет
 
 InquiryPlanPackage содержит исходный вопрос, gap diagnosis, hypothesis set, predictions, candidate designs, constraint-screening results, multi-criteria utility vector, expected-information-gain calculation, cost/risk/resource ledger, protocol, preregistration, sampling/randomization/control plan, instrumentation/calibration, data governance, stopping/adaptation rules, review/authorization state, provenance manifest, result schema, deviation log, negative-result policy and owner handoff. Каждый элемент имеет revision и status; отсутствие не маскируется.
