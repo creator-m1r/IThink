@@ -1587,3 +1587,12 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Non-duplication: AL-216 remains the canonical owner of macro/micro correspondence and realizability; AL-028/AL-356 own orchestration/execution lifecycle; AL-071/089 own authority and safety; AL-214 owns counterfactual simulation; causal owners own estimands and causal inference. AL-382 is read-only and neither authorizes nor executes operations.
 - Research 81: `docs/sources/81_INTERVENTION_REALIZATION_IMPLEMENTATION_FIDELITY_AND_CROSS_SCALE_CAUSAL_ATTRIBUTION.md`.
 - EXP-295: 84 scenarios, NOT_STARTED. Owner review NOT_STARTED; runtime API/schema inspection PARTIAL; implementation, fixtures, tests and independent validation not performed. GitHub Actions/CI not run.
+
+## AL-AR04-383 — Joint Intervention Strategy Identity, Temporal History & Estimand Continuity Audit
+
+- Architecture: `docs/architecture/00AR-04_AL-AR04-383_JOINT_INTERVENTION_STRATEGY_IDENTITY_TEMPORAL_HISTORY_AND_ESTIMAND_CONTINUITY_AUDIT.md`.
+- 36 algorithms AL383.01–AL383.36; 44 invariants INV383-01–INV383-44; 10 transient read-only projections; EXP-296 contains 84 scenarios T296-001–T296-084.
+- Read-only cross-owner audit of versioned joint-strategy identity, member multiplicity, comparator, simultaneous/overlapping/sequential/recurrent/adaptive semantics, time-indexed history, actual member exposure, cumulative-exposure definition, carryover, joint estimand and downstream claim continuity.
+- Non-duplication: AL-211 owns interaction discovery; AL-135/212 own mechanism/feedback analysis; AL-214 owns counterfactual simulation and order comparisons; AL-327 owns causal estimands and identification; AL-382 owns member-level execution fidelity. AL-383 only audits identity/history/estimand continuity.
+- Research 82: `docs/sources/82_JOINT_INTERVENTION_STRATEGIES_TIME_VARYING_TREATMENTS_INTERACTION_SCALES_AND_INTERFERENCE.md`.
+- EXP-296: 84 scenarios, NOT_STARTED. Owner review NOT_STARTED; runtime API/schema inspection PARTIAL; implementation, fixtures, tests and independent validation not performed. GitHub Actions/CI not run.
