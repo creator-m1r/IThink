@@ -99,3 +99,11 @@ No scenario has been executed by this plan. Record runtime, PHP version, command
 - EXP201-066 — Direct competency resolver call with an empty list is rejected.
 
 The plan now contains 66 scenarios. All remain NOT_STARTED.
+
+
+## H. Closed review declaration schema addendum (67–68)
+
+- EXP201-067 — Unsupported review_type is rejected by both declaration extraction and planner-boundary validation.
+- EXP201-068 — A declared review_routing object with an empty requirements list is invalid and cannot produce a complete route plan.
+
+The plan now contains 68 scenarios. All remain NOT_STARTED.
