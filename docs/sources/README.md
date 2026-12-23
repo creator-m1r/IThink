@@ -157,3 +157,5 @@
 - [76_SEQUENTIAL_CHANGE_DETECTION_PREDICTIVE_MODEL_CRITICISM_AND_REVISION_EVIDENCE.md](76_SEQUENTIAL_CHANGE_DETECTION_PREDICTIVE_MODEL_CRITICISM_AND_REVISION_EVIDENCE.md) — Bayesian online change-point detection, false-alarm/missed-change trade-offs, concept drift, posterior predictive checks, independent validation и ограничения model revision; AL-AR04-377.
 
 - [77_CROSS_FORMALISM_COUNTERFACTUAL_SEMANTICS_EQUIVALENCE_AND_TRANSPORT.md](77_CROSS_FORMALISM_COUNTERFACTUAL_SEMANTICS_EQUIVALENCE_AND_TRANSPORT.md) — формальные различия SCM и potential outcomes, уровни контрфактической эквивалентности, cross-domain counterfactual transport и ограничения межформального преобразования; AL-AR04-378.
+
+- [78_REPLICATION_DIAGNOSTICITY_INDEPENDENT_EVIDENCE_AND_MECHANISM_CONFIRMATION.md](78_REPLICATION_DIAGNOSTICITY_INDEPENDENT_EVIDENCE_AND_MECHANISM_CONFIRMATION.md) — computational reproducibility vs scientific replicability, diagnosticity prior claims, dependence across studies, preregistration limitations, selective reporting and phenomenon/mechanism confirmation boundaries; AL-AR04-379.
