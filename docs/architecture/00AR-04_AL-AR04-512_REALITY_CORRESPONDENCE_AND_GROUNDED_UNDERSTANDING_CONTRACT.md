@@ -525,3 +525,8 @@ AL-526 distinguishes desired outcomes, assumptions, predictions, reported progre
 ## AL-527 interface — grounded decision premises and outcomes
 
 AL-527 links material factual premises and observed consequences to AL-512 reality-correspondence qualification. Preferences and values are not empirical truth claims. A decision rationale must distinguish evidence-backed facts, model-based predictions, assumptions and normative judgments.
+
+
+## AL-527 interface — grounded decision premises and outcomes
+
+AL-527 links material factual premises and observed consequences to AL-512 reality-correspondence qualification. Preferences and values are not empirical truth claims. A decision rationale must distinguish evidence-backed facts, model-based predictions, assumptions and normative judgments.
