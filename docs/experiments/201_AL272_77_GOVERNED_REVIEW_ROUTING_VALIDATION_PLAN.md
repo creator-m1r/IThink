@@ -91,3 +91,11 @@
 ## Execution record
 
 No scenario has been executed by this plan. Record runtime, PHP version, command, exact commit SHA, output digest, and reviewer approval only after a real run. Do not mark scenarios PASS from source inspection or test-file creation.
+
+
+## G. Taxonomy coherence addendum (65–66)
+
+- EXP201-065 — Competencies drawn from different taxonomy versions block proposal readiness.
+- EXP201-066 — Direct competency resolver call with an empty list is rejected.
+
+The plan now contains 66 scenarios. All remain NOT_STARTED.
