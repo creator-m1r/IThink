@@ -271,3 +271,6 @@
 
 
 - [125_INTENT_RECOGNITION_GOAL_UNDERSTANDING_AND_COMMUNICATIVE_INTELLIGENCE.md](125_INTENT_RECOGNITION_GOAL_UNDERSTANDING_AND_COMMUNICATIVE_INTELLIGENCE.md) — dialogue acts, goal recognition, intent inference, domain adaptation and authority boundaries (AL-AR04-426).
+
+
+- [126_DECISION_MAKING_VALUE_EVALUATION_AND_CHOICE_INTELLIGENCE.md](126_DECISION_MAKING_VALUE_EVALUATION_AND_CHOICE_INTELLIGENCE.md) — multi-criteria decision analysis, risk-informed choices, robust decision making and uncertainty (AL-AR04-427).
