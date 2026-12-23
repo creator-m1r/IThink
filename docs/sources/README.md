@@ -112,6 +112,7 @@
 | [92_SCIENTIFIC_MODEL_INTERFACES_AND_COMPOSITIONAL_COMPATIBILITY.md](92_SCIENTIFIC_MODEL_INTERFACES_AND_COMPOSITIONAL_COMPATIBILITY.md) | Scientific model interfaces, semantic and dimensional contracts, temporal coupling, adapters and compositional compatibility; AL-AR04-504 |
 | [93_TEMPORAL_COORDINATION_CLOCKS_EVENT_TIME_AND_MULTIRATE_EXECUTION.md](93_TEMPORAL_COORDINATION_CLOCKS_EVENT_TIME_AND_MULTIRATE_EXECUTION.md) | Clock domains, partial event order, event-time watermarks, late data, temporal contracts and multirate coordination; AL-AR04-505 |
 | [94_INFORMATION_VALUE_RATIONAL_METAREASONING_AND_RESOURCE_RATIONALITY.md](94_INFORMATION_VALUE_RATIONAL_METAREASONING_AND_RESOURCE_RATIONALITY.md) | Information gain versus decision-dependent VOI, expected value of computation, resource-rational strategy selection, active information acquisition and stopping; AL-AR04-506 |
+| [95_FORECAST_VERIFICATION_CALIBRATION_OUTCOME_ATTRIBUTION_AND_ADAPTIVE_EVALUATION.md](95_FORECAST_VERIFICATION_CALIBRATION_OUTCOME_ATTRIBUTION_AND_ADAPTIVE_EVALUATION.md) | Forecast/outcome matching, proper scoring rules, confidence and EVC calibration, attribution uncertainty, adaptive holdout exposure, evaluator validity and model-update governance; AL-AR04-507 |
 
 - [Принцип преобразования исторического опыта человечества в проверяемые созидательные знания](../principles/HUMANITY_KNOWLEDGE_CONVERSION_PRINCIPLE.md) — обязательная трассировка источника, метода и гражданского применения; оценка риска, доказательств, контрпримеров и независимая валидация.
 

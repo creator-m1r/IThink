@@ -792,3 +792,8 @@ AL-214 преобразует цель обучения и проверенны�
 - версия и полная история решений.
 
 **Главное правило:** IThink выбирает не самый короткий маршрут, а допустимый маршрут, который ведёт к заявленной компетентности, сохраняет обязательные знания, уважает автономию ученика и может доказать, почему каждый следующий шаг был выбран.
+
+
+## AL-507 interface adoption — cross-owner outcome evidence
+
+AL-214 remains sole owner of canonical learning trajectory, learner-state interpretation, competency progression, prerequisite graph, route proposal and replanning. AL-507 does not create a second learner, learning scheduler or mastery estimator. AL-214 may receive qualified outcome evidence distinguishing acquisition, immediate performance, retention, retrieval, transfer, fluency, generalization and regression. Each result binds to learning objective, assessment version, task/domain, interval and prior exposure. A successful answer immediately after instruction does not establish durable mastery or transfer. AL-214 decides whether learner evidence changes trajectory or competence state under its criteria.

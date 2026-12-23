@@ -415,3 +415,8 @@ Source-to-algorithm traceability, evidence level, owner mapping, unresolved ques
 - Нет нового runtime, SQL schema, confidence engine, metacognitive controller, self-model, memory или World Model.
 - Не заявляются человеческие/животные эксперименты, нейрозаписи, стимуляции, lesion-процедуры, клиническая оценка, независимые репликации, benchmark, CI или GitHub Actions.
 - Структурные проверки документов не доказывают научную истинность, нейронную причинность, субъективное сознание или эквивалентность человеческому метапознанию.
+
+
+## AL-507 interface adoption — cross-owner outcome evidence
+
+AL-470 remains a neurobiological and cognitive evidence supplement. It does not own production confidence estimation, calibration, runtime monitoring or policy changes; these remain with AL-105 and other canonical owners. AL-507 may reference AL-470's distinctions and evidence when defining calibration target types, evaluator limitations and metacognitive measures. Research evidence preserves population, task, method, measurement, causal strength and uncertainty. Neural correlation or analogy cannot prove that an IThink software mechanism exists or is calibrated.

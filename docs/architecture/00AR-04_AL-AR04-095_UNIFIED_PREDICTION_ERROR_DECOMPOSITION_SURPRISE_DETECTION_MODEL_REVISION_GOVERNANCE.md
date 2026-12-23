@@ -1207,3 +1207,8 @@ AL-095 создаёт структурированную неопределён�
 **Итоговый принцип:** единый мозг не должен менять свои представления при каждом неожиданном событии и не должен защищать старую модель от противоречащих данных. Он обязан проверять наблюдение, разбирать ошибку на компоненты, удерживать несколько объяснений, искать различающие свидетельства и менять ровно ту часть модели, для которой накоплено достаточное основание.
 
 **Переносим не нейронный носитель, а формализуемую процедуру познания. Её качество определяется воспроизводимостью, точностью, способностью обнаруживать собственные ошибки, устойчивостью к ложным свидетельствам и проверяемостью на разных средах исполнения.**
+
+
+## AL-507 interface adoption — cross-owner outcome evidence
+
+AL-095 remains canonical owner of prediction-error decomposition, surprise/novelty distinction, regime-change analysis and model-revision evidence. AL-507 does not implement a second discrepancy detector or model revision gate. AL-507 supplies matched immutable forecast/outcome pairs with target semantics, horizon, measurement validity, evaluator version, provenance, uncertainty, cohort and evaluation-exposure lineage. AL-095 retains authority to classify discrepancies and determine local correction, quarantine, model revision or no change. Measurement, evaluator, selection, execution, environment and model errors remain distinct. Late outcomes create revisions without rewriting what was known at the original decision time.

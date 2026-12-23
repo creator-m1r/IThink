@@ -2222,3 +2222,8 @@ AL-045 remains the canonical owner of within-task strategy selection, EVC/VOI as
 AL-045 consumes `EpistemicWorkItem`, `DecisionContext`, `AttentionDemandRequest`, `CostVector` and AL-505 temporal constraints as references in a `DeliberationRequest`. It returns its own EVC/VOI estimates, minimum/expected/maximum effort, verification/recovery reserves, obligations, and stop conditions. It sends a task-local effort demand to AL-046 and receives portfolio admission/capacity feedback. AL-039 continues to own external acquisition; AL-427/032 owns strategic preferences and decision value.
 
 Information gain is not substituted for VOI; EVC remains the value of additional internal computation; budget exhaustion is not success. Mandatory verification gates override negative EVC. The full chain is traceable through AL-506, but AL-045 retains the final stop/continue decision.
+
+
+## AL-507 interface adoption — cross-owner outcome evidence
+
+AL-045 remains canonical owner of strategy selection, EVC/VOI, within-task compute budgets, verification reserve, stop/continue and strategy experience. AL-507 does not recalculate EVC, choose strategies or update policy. AL-045 may emit immutable predicted marginal benefit and multidimensional cost for a named computation stage. AL-507 matches these with actual episode/resource ledger and qualified outcome. Predicted computation benefit, actual cost, final utility, answer correctness, verification and opportunity cost remain separate. An observed task success cannot be assigned wholly to the last computation stage. Proposals return to AL-045 for owner review.
