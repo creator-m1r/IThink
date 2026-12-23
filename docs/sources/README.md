@@ -85,3 +85,5 @@
 - [40_INTENT_PRESERVATION_INSTRUCTION_FOLLOWING_AND_MULTITURN_DIALOGUE_COVERAGE.md](40_INTENT_PRESERVATION_INSTRUCTION_FOLLOWING_AND_MULTITURN_DIALOGUE_COVERAGE.md) — сохранение пользовательского намерения, проверяемое выполнение инструкций и структурные зависимости многоходового диалога; AL-AR04-341.
 
 - [41_COGNITIVE_LOAD_ELEMENT_INTERACTIVITY_AND_WORKLOAD_MEASUREMENT.md](41_COGNITIVE_LOAD_ELEMENT_INTERACTIVITY_AND_WORKLOAD_MEASUREMENT.md) — элементная интерактивность, многомерная когнитивная нагрузка, task complexity и ограничения измерения; AL-AR04-342.
+
+- [42_CROSS_LEVEL_ABSTRACTION_CORRESPONDENCE_AND_SOUND_CONCRETIZATION.md](42_CROSS_LEVEL_ABSTRACTION_CORRESPONDENCE_AND_SOUND_CONCRETIZATION.md) — типы абстракции, контекст, forward/reverse mapping, formal soundness и ограничения конкретизации; AL-AR04-343.

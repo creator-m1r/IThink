@@ -1214,3 +1214,14 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - AL-342 read-only; не планирует, не распределяет бюджеты, не меняет приоритеты, не прерывает процессы и не создаёт вторую память/очередь. AL-322 остаётся владельцем управляющих решений; AL-321 — workspace; AL-272-35 — metareasoning/VOC и allocation policies.
 - Research 41: `docs/sources/41_COGNITIVE_LOAD_ELEMENT_INTERACTIVITY_AND_WORKLOAD_MEASUREMENT.md`.
 - EXP-254: 84 сценария, NOT_STARTED. Owner review, API/schema inspection, metric calibration, implementation, fixtures, tests and independent validation не выполнены. GitHub Actions/CI не запускались.
+
+## AL-AR04-343 — Cross-Level Representation Continuity & Grounding Audit
+
+- Спецификация: `docs/architecture/00AR-04_AL-AR04-343_CROSS_LEVEL_REPRESENTATION_CONTINUITY_AND_GROUNDING_AUDIT.md`.
+- 36 алгоритмов AL343.01–AL343.36; 44 инварианта INV343-01–INV343-44; 10 transient read-only projections; EXP-255 содержит 84 сценария T255-001–T255-084.
+- AL-343 проверяет межсистемную непрерывность переходов между конкретными, атрибутивными, категориальными, реляционными, механизмными, принципиальными и междоменными представлениями.
+- Он не дублирует AL-241 (формирование понятий), AL-133 (инварианты и обобщение), AL-134 (композиция иерархий), AL-326 (abstraction governance), AL-055 (semantic identity) или AL-340 (provenance). AL-343 только аудирует cross-owner mapping contracts.
+- Forward mapping и reverse concretization имеют отдельные контракты. Потери, неизвестность, context, uncertainty, epistemic status и provenance не могут исчезать молча. Обратная реконструкция не объявляется точной без доказательства.
+- Formal soundness/Galois connection допускается только при явно заданных domains, orders и mapping conditions; эвристические соответствия не получают формальных гарантий.
+- Research 42: `docs/sources/42_CROSS_LEVEL_ABSTRACTION_CORRESPONDENCE_AND_SOUND_CONCRETIZATION.md`.
+- EXP-255: 84 сценария, NOT_STARTED. Owner review, API/schema inspection, implementation, fixtures, tests and independent validation не выполнены. GitHub Actions/CI не запускались.
