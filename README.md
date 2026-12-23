@@ -885,3 +885,13 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Added 28 authored assertions in `AGI_php/tests/al272_94_recovery_receipt_reconciliation.php`, architecture contract, and EXP-218.
 - Snapshot acquisition is intentionally not implemented yet: a read-only SQLite provider must supply all evidence from one consistent read transaction. Receipt schema must persist the complete expected participant and event manifest before this can be end-to-end.
 - Runtime NOT_RUN; CI NOT_INVOKED. Authored assertions are not claimed as passed.
+
+
+### AL-272-95 — Recovery Receipt Snapshot Reader
+
+- Added `RecoveryReceiptSnapshotReader::read(PDO $pdo, string $databaseIdentity, array $manifest)` to build the strict AL-272-94 snapshot from one SQLite read transaction.
+- Requires a dedicated SQLite PDO connection with no active transaction; enables and verifies `PRAGMA query_only=ON` for the connection and rejects externally managed transactions.
+- Reads exact Receipt version, each participant's current head and exact after-version, and every event candidate matching expected event identity. Payload near-matches are preserved for the reconciler rather than filtered away.
+- Returns `consistent=true` only after successful read-transaction closure; derives a deterministic SHA-256 snapshot ID from canonical evidence and runtime/schema identity.
+- Tightened AL-272-94: COMMIT_NOT_OBSERVED now requires the observed event candidate list to be completely empty, not merely to have zero exact payload matches.
+- Added in-memory SQLite integration fixtures and EXP-219. Runtime NOT_RUN; CI NOT_INVOKED. File-backed DELETE/WAL contention, crash, and busy tests remain pending.
