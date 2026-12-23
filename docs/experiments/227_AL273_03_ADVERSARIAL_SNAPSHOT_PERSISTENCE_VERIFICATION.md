@@ -17,7 +17,7 @@ Uses the repository's actual database/schema/001_memory_core.sql, production Mem
 28 assertion executions:
 - CAS result: 1;
 - WAL reopen cycles: 12 (integrity, current head, exact historical version hash × 4);
-- baseline and later head: 8 (4 baseline and 5 later-head);
+- baseline and later head: 9 (4 baseline and 5 later-head);
 - duplicate candidate: 2;
 - corrupted payload hash: 2;
 - missing event table read failure: 1;
