@@ -65,11 +65,8 @@ Companion to [AL-AR04-449](../architecture/00AR-04_AL-AR04-449_SPATIOTEMPORAL_RE
 59. AL-449 may submit candidate canonical updates but cannot silently rewrite world state.
 60. Simulation or reachability results do not authorize robot movement.
 61. High-consequence spatial-temporal conclusions require qualified domain review.
-62. All validation scenarios remain NOT_STARTED until actually executed.
-63. CI and GitHub Actions are not required or implied by this specification.
-64. Every derived result preserves source, transform, clock, algorithm and parameter lineage.
-65. Unresolved ambiguity remains explicit rather than being hidden by a single best guess.
-
+62. Every derived result preserves source, transform, clock, algorithm and parameter lineage, including uncertainty and dependencies.
+63. Unresolved ambiguity remains explicit rather than being hidden by a single best guess.
 ## 10 read-only projections
 
 ### IM449-P01 — Episode overview
