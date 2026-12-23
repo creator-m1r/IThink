@@ -297,3 +297,5 @@ Research index registration
 | [171_WORKING_MEMORY_CONTEXT_BINDING_INTERMEDIATE_REPRESENTATION_THOUGHT_CONTINUITY.md](171_WORKING_MEMORY_CONTEXT_BINDING_INTERMEDIATE_REPRESENTATION_THOUGHT_CONTINUITY.md) | Рабочая память, контекстные указатели, композиция, промежуточные представления и непрерывность рассуждений; AL-AR04-583 |
 
 | [172_FORMAL_REASONING_HYPOTHESIS_MANAGEMENT_ARGUMENTATION_AND_PROOF_CHECKING.md](172_FORMAL_REASONING_HYPOTHESIS_MANAGEMENT_ARGUMENTATION_AND_PROOF_CHECKING.md) | Формальные системы вывода, гипотезы, аргументация, причинное и вероятностное рассуждение, SAT/SMT и проверка доказательств; AL-AR04-584 |
+
+| [173_DECISION_ANALYSIS_MULTICRITERIA_RISK_AND_GOVERNED_PLANNING.md](173_DECISION_ANALYSIS_MULTICRITERIA_RISK_AND_GOVERNED_PLANNING.md) | Теория решений, многокритериальный выбор, анализ рисков, ценность информации, ограниченная рациональность и управляемое планирование; AL-AR04-585 |
