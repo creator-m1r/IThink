@@ -471,3 +471,8 @@ AL-525 episode records reference AL-523 event, state and temporal identities, in
 ## AL-526 interface — planning against dynamic world states
 
 AL-526 plans against time-stamped AL-523 state/belief snapshots, dynamic models and forecast horizons. Predicted effects remain forecasts; they are not observations or guarantees. Plan validity is bounded by model applicability, temporal horizon and state changes. Execution monitoring refreshes state through AL-523 and does not mutate canonical world facts.
+
+
+## AL-526 interface — planning against dynamic world states
+
+AL-526 plans against time-stamped AL-523 state/belief snapshots, dynamic models and forecast horizons. Predicted effects remain forecasts; they are not observations or guarantees. Plan validity is bounded by model applicability, temporal horizon and state changes. Execution monitoring refreshes state through AL-523 and does not mutate canonical world facts.
