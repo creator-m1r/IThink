@@ -30,12 +30,14 @@ al27286Check($permit86['latest_fallback'] === 'FORBIDDEN', 'authorization cannot
 al27286Check($permit86['automatic_owner_reassignment'] === 'FORBIDDEN', 'owner failure does not reassign another owner');
 
 for ($i = 1; $i <= 2; $i++) {
+    $breaker86->authorize('owner-alpha', 'failure-' . $i, 'test-actor', '2026-12-22T00:00:0' . $i . 'Z', $policy86);
     $recorded = $breaker86->recordOutcome(
         'owner-alpha', 'failure-' . $i, false, 'TIMEOUT', 'test-actor',
         '2026-12-22T00:00:0' . $i . 'Z', $policy86
     );
     al27286Check($recorded['state'] === 'CLOSED', 'breaker remains closed below failure threshold');
 }
+$breaker86->authorize('owner-alpha', 'failure-3', 'test-actor', '2026-12-22T00:00:03Z', $policy86);
 $thirdFailure86 = $breaker86->recordOutcome(
     'owner-alpha', 'failure-3', false, 'OWNER_UNREACHABLE', 'test-actor',
     '2026-12-22T00:00:03Z', $policy86
@@ -98,12 +100,14 @@ try {
 }
 al27286Check($duplicateOutcomeRejected86, 'duplicate outcome request ID cannot change counters twice');
 
+$breaker86->authorize('owner-alpha', 'forbidden-diagnostic', 'test-actor', '2026-12-22T00:00:19Z', $policy86);
 $nonAvailability86 = $breaker86->recordOutcome(
     'owner-alpha', 'forbidden-diagnostic', false, 'FORBIDDEN', 'test-actor',
     '2026-12-22T00:00:19Z', $policy86
 );
 al27286Check($nonAvailability86['status'] === 'OUTCOME_NOT_COUNTED_AS_AVAILABILITY_FAILURE', 'permanent denial is not classified as transient outage');
 
+$breaker86->authorize('owner-alpha', 'failure-new-1', 'test-actor', '2026-12-22T00:00:20Z', $policy86);
 $firstFailureNewCycle86 = $breaker86->recordOutcome(
     'owner-alpha', 'failure-new-1', false, 'TIMEOUT', 'test-actor',
     '2026-12-22T00:00:20Z', $policy86
@@ -121,6 +125,7 @@ try {
 }
 al27286Check($policyDriftRejected86, 'policy cannot silently change inside an existing owner history');
 
+$breaker86->authorize('owner-beta', 'beta-failure-1', 'test-actor', '2026-12-22T00:00:21Z', $policy86);
 $otherOwnerOpen86 = $breaker86->recordOutcome(
     'owner-beta', 'beta-failure-1', false, 'TIMEOUT', 'test-actor',
     '2026-12-22T00:00:21Z', $policy86
@@ -129,6 +134,10 @@ al27286Check($otherOwnerOpen86['state'] === 'CLOSED', 'separate owner has indepe
 
 $halfOpenFailureBreaker86 = new OwnerCircuitBreakerStateService($memory);
 for ($i = 1; $i <= 3; $i++) {
+    $halfOpenFailureBreaker86->authorize(
+        'owner-gamma', 'gamma-failure-' . $i, 'test-actor',
+        '2026-12-22T00:01:0' . $i . 'Z', $policy86
+    );
     $halfOpenFailureBreaker86->recordOutcome(
         'owner-gamma', 'gamma-failure-' . $i, false, 'TIMEOUT', 'test-actor',
         '2026-12-22T00:01:0' . $i . 'Z', $policy86
