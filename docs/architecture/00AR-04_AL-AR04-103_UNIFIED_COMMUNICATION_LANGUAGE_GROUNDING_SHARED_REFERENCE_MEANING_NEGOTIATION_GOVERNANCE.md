@@ -900,3 +900,8 @@ AL-AR04-103 connects:
 The resulting architecture treats communication as a cognitive process spanning perception, memory, concept formation, reasoning, social interaction and action—not as an isolated text module.
 
 **Final principle:** a system has operational evidence of understanding only to the extent that its interpretation is grounded in traceable context, survives discriminating tests, supports correct predictions or actions, and remains open to correction. Similarity to human or animal communication algorithms is a research claim to be tested, never a shortcut to claiming consciousness or biological equivalence.
+
+
+## AL-512 interface contract — reality correspondence qualification
+
+AL-103 remains owner of language grounding, shared reference and meaning negotiation. AL-512 consumes interpretation/reference receipts and adds only claim-to-target correspondence classification and evidence-route constraints. It does not reparse language, resolve common ground or replace communication repair.
