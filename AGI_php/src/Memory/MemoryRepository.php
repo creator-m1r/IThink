@@ -49,12 +49,20 @@ final class MemoryRepository
         $context = new MemoryTransactionContext($this);
         try {
             $result = $operation($context);
+            if (count($this->transactionScopes) !== 1
+                || ($this->transactionScopes[0]['kind'] ?? null) !== 'transaction') {
+                throw new RuntimeException('MEMORY_TRANSACTION_SCOPE_LEAKED');
+            }
             $this->commitScope();
             return $result;
         } catch (\Throwable $error) {
-            if ($this->transactionScopes !== []) {
-                $this->rollbackScope();
+            // The root owner must abort every nested SAVEPOINT at once.
+            // Never roll back only the top scope and accidentally leave the
+            // outer transaction active after an exception.
+            if ($this->pdo->inTransaction()) {
+                $this->pdo->rollBack();
             }
+            $this->transactionScopes = [];
             throw $error;
         }
     }
