@@ -820,3 +820,7 @@ README roadmap registration
 
 ## AL-AR04-592 — Unified Cognitive Production Engineering
 - [AL-AR04-592 — production engineering, manufacturing process planning, quality control and lifecycle optimization](docs/architecture/00AR-04_AL-AR04-592_UNIFIED_COGNITIVE_PRODUCTION_ENGINEERING_MANUFACTURING_PROCESS_PLANNING_QUALITY_CONTROL_LIFECYCLE_OPTIMIZATION.md) — 40 procedures, 300 unique contiguous invariants, 15 read-only views, EXP-592 (120 scenarios, all NOT_STARTED), Research 180 (28 sources). L1 documentary specification; planning does not authorize physical or external execution.
+
+
+## AL-AR04-593 — Unified Cognitive Robotics
+- [AL-AR04-593 — robotics, mechatronics, autonomous systems and physical world interaction](docs/architecture/00AR-04_AL-AR04-593_UNIFIED_COGNITIVE_ROBOTICS_MECHATRONICS_AUTONOMOUS_SYSTEMS_PHYSICAL_WORLD_INTERACTION.md) — 40 procedures, 300 unique contiguous invariants, 26 read-only views, EXP-593 (120 scenarios, all NOT_STARTED), Research 181 (28 sources). L1 documentary specification; simulation and planning do not authorize physical execution.
