@@ -1102,3 +1102,13 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Граница ответственности: AL-131 — epistemic self-audit and KnowledgeRevision; AL-243 — extraction/candidate/admission/World Model projection; AL-129 — deterministic reconciliation/commit transaction; AL-130 — provenance/replay; AL-329 — forecast reliability and post-change monitoring; Memory Core — canonical persistence. AL-330 не выполняет каноническую запись и не переизобретает перечисленные алгоритмы.
 - Research 29: `docs/sources/29_KNOWLEDGE_EDITING_SEQUENTIAL_INTERFERENCE_CONNECTED_PRESERVATION_AND_UPDATE_OPACITY.md`.
 - EXP-241: NOT_STARTED. Реализация, fixtures, тесты, benchmark и независимая валидация не заявляются. GitHub Actions/CI не запускались.
+
+## AL-AR04-331 — управление измерительными инструментами и продольная сравнимость оценки способностей
+
+- Спецификация: `docs/architecture/00AR-04_AL-AR04-331_CAPABILITY_ASSESSMENT_INSTRUMENT_GOVERNANCE_LONGITUDINAL_MEASUREMENT_COMPARABILITY_AND_EVALUATION_COVERAGE.md`.
+- 34 алгоритма AL331.01–AL331.34; 44 инварианта INV331-01–INV331-44; 88 сценариев T242-001–T242-088 в EXP-242; 10 логических структур данных.
+- AL-331 владеет инструментами оценки, construct/task mapping, coverage, sampling, contamination checks, scoring contracts, evaluator calibration, uncertainty, measurement invariance, comparability and longitudinal manifests.
+- Важная граница: AL-272-56 уже владеет self-model, capability inventory, capability evidence ladder, learning-outcome assessment and self-claim validation. AL-331 не создаёт параллельный реестр способностей и не меняет capability status; он публикует валидированные evaluation receipts владельцам.
+- AL-250 сохраняет ownership transferability estimator meta-evaluation; AL-272-39 — научную валидацию; AL-329 — мониторинг деградации; AL-330 — управляемое изменение знания/модели; Memory Core — каноническое хранение.
+- Research 30: `docs/sources/30_CAPABILITY_CENTRIC_EVALUATION_CONTINUAL_LEARNING_RETENTION_AND_MEASUREMENT_COMPARABILITY.md`.
+- EXP-242: NOT_STARTED. Реализация, fixtures, тесты, benchmark и независимая валидация не заявляются. GitHub Actions/CI не запускались.
