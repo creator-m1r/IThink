@@ -97,8 +97,8 @@ al27287Check($blocked87['status'] === 'OWNER_CIRCUIT_BLOCKED', 'OPEN circuit blo
 al27287Check($blocked87['attempt_executed'] === false, 'blocked campaign executes no attempt');
 al27287Check($reader87->calls === 2, 'blocked campaign does not increase remote read count');
 
-$inspect87 = $coordinator87->inspectOwner('owner-alpha');
+$inspect87 = $coordinator87->inspectOwner($refB['owner_id']);
 al27287Check($inspect87['history_integrity'] === 'VERIFIED', 'coordinator exposes only verified owner-state projection');
 al27287Check($timeout87['automatic_owner_reassignment'] === 'FORBIDDEN', 'coordinator never substitutes another owner');
 
-echo "AL-272-87 OwnerResolutionAdmissionCoordinator: PASS (15 assertions)\n";
+echo "AL-272-87 OwnerResolutionAdmissionCoordinator: PASS (18 assertions)\n";
