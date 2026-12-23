@@ -554,3 +554,8 @@ AL-055 remains owner of canonical concepts, semantic entities, ontology mappings
 ## AL-514 interface contract — context-dependent property significance
 
 AL-055 remains owner of canonical property concepts, semantic types, units/quantity concepts, ontology constraints and versioned meaning. AL-514 consumes canonical property references and typed relations, distinguishing characteristics, properties, state variables, outcomes, requirements and measurements at the assessment boundary. It creates no alternate property ontology or canonical registry. Unknown or conflicting property semantics remain unresolved and are routed to AL-055.
+
+
+## AL-530 interface — compositional semantic contracts
+
+AL-055 remains canonical owner of concept/entity alignment, ontology consistency and versioned meaning. AL-530 references canonical concept/sense IDs and composes typed structures under declared rules; it must not create a second concept registry, merge senses by spelling or overwrite ontology definitions. Mapping receipts point to exact AL-055 revisions.
