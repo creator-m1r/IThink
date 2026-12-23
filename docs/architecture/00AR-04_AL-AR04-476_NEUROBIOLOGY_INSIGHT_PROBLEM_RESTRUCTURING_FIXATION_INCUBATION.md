@@ -256,7 +256,7 @@ EEG-исследования анализируют временную дина�
 | AL-423 | only validated updates to the single World Model |
 | AL-182/183 | provenance and history of failed/successful attempts |
 
-## 8. Восемьдесят инвариантов
+## 8. Восемьдесят шесть инвариантов
 
 1. AL-476 является documentary neuroscience evidence supplement, не новым runtime owner.
 2. AL-476 не создаёт отдельный insight engine, creativity engine, incubation scheduler или problem-restructuring subsystem.
@@ -412,7 +412,7 @@ Read-only mapping to AL-073/214/423/427/435/436/437/438/441/247/246/439/440/475/
 ## 10. Критерии документальной зрелости L1
 
 - 36 алгоритмов AL476.01–AL476.36.
-- 80 инвариантов.
+- 86 инвариантов.
 - 10 read-only evidence views.
 - EXP-389: 96 уникальных сценариев T389-001–T389-096, восемь групп по 12; все NOT_STARTED.
 - Research 64: 16 библиографических источников и 3 синтеза.
