@@ -976,3 +976,15 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Added EXP-227 and the AL-273-03 architecture specification. 28 assertion executions are expected.
 - Runtime NOT_RUN because pdo_sqlite is unavailable. CI NOT_INVOKED. No runtime pass is claimed.
 - Signed AL-182/AL-257 fixture extraction and per-query read-fault injection remain explicitly deferred to AL-273-04.
+
+
+### AL-273-04 — Independent Provenance Fixture and Read-Fault Isolation
+
+- Extracted signed AL-182 / AL-257 fixture construction into the independent al27304CreateSignedRecoveryFixture() builder. It creates a fresh Memory Core + ledger, origin record, ephemeral Ed25519 root/signer keys, signed approval event, manifest contract, and provenance verification result. It does not execute another test file and does not register or authorize execution.
+- Migrated AL-272-98 to consume the builder; changed the AL-273-02 fixture adapter to consume the same builder and perform its explicit immutable registration step. Removed the old test-to-test require adapter.
+- Added RecoverySnapshotReadFaultInjector, a fail-closed seam that can throw before a named read but cannot supply or mutate evidence.
+- Instrumented metadata, Receipt, participant head, exact participant revision, each expected-event descriptor query, and final data-version read boundaries.
+- Added al273_04_snapshot_read_fault_isolation.php: baseline snapshot plus nine independently injected read failures. Each failure must preserve its exact exception, roll back the transaction, and leave the connection query-only.
+- EXP-228 and the AL-AR04-273-04 architecture specification document the scope. 39 assertion executions are expected.
+- Runtime NOT_RUN because PHP has no pdo_sqlite in the current environment. CI NOT_INVOKED. No runtime pass is claimed.
+- Cross-process WAL contention, checkpoint interruption, multi-event stress, and external signed checkpoints remain deferred to AL-273-05 or later.
