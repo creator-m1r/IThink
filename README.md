@@ -3035,3 +3035,11 @@ README roadmap registration
 - Существующие BudgetAllocator (AL-109), ResourceEnvelopeManager (AL-139), ControlledReplayExecutor (AL-258), AL-309 и AL-321 не заменяются и не дублируются.
 - Важное ограничение: реализация только выбирает допустимую опцию. Она не исполняет процедуру, не меняет workspace, не пишет долговременный журнал и не выдаёт разрешения. Поле `journal_persisted` всегда false до отдельного persistence adapter.
 - L2 source/test artifacts added. Local isolated mirror: PHP 8.4.24 syntax checks passed and 34 targeted assertions passed. The repository checkout itself was not executed; no integrated runtime, SQLite journal, benchmark or CI result is claimed. `pdo_sqlite` was unavailable in the local environment. GitHub Actions remain prohibited without separate explicit approval.
+## AL-AR04-341 — Request-to-Outcome Fulfillment Integrity Audit
+
+- Спецификация: `docs/architecture/00AR-04_AL-AR04-341_REQUEST_TO_OUTCOME_FULFILLMENT_INTEGRITY_AUDIT.md`.
+- 36 алгоритмов AL341.01–AL341.36; 44 инварианта INV341-01–INV341-44; 10 transient read-only projections; EXP-253 содержит 84 сценария T253-001–T253-084.
+- AL-341 проверяет сквозную непрерывность от исходных требований пользователя через ResponseObjective, GoalPredicate, PlanRecord, execution receipts и postconditions до DeliveredResponse. Различает explicit/inferred requirements, constraints/preferences/prohibitions, requested outputs, authorization, dispatch, execution, verification, delivery and user acceptance.
+- Владельцы: AL-057 — многоходовой диалог; AL-274 — intent/ResponseObjective/AnswerPlan/response; AL-078 — goal/intention/commitment lifecycle; AL-222 — planning and goal verification; AL-028 — runtime execution. AL-341 не создаёт goal/task/fulfillment registries, не планирует, не исполняет и не изменяет каноническое состояние.
+- Research 40: `docs/sources/40_REQUEST_FULFILLMENT_TASK_SUCCESS_AND_DIALOGUE_STATE_EVALUATION.md`.
+- EXP-253: 84 сценария, NOT_STARTED. Owner review, API/schema inspection, implementation, fixtures, tests, benchmarks and independent validation не выполнены. GitHub Actions/CI не запускались.
