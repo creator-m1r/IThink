@@ -1114,4 +1114,4 @@ Added `Analysis/ScientificAssessmentSnapshotPersistenceService.php`. It persists
 
 The service stores DID references and hashes rather than duplicating external dossier payloads. It uses existing Memory Core APIs only; no new SQL tables, migrations or parallel registries. A verified snapshot is not scientific validation, proof of source publisher authenticity or authorization to execute a review.
 
-Focused test authored: `tests/al272_81_scientific_assessment_snapshot.php` (32 assertions; NOT_RUN). EXP-205 contains 26 scenarios (NOT_STARTED). PHP lint/tests NOT_RUN; GitHub Actions/CI NOT_INVOKED.
+Focused test authored: `tests/al272_81_scientific_assessment_snapshot.php` (34 assertions; NOT_RUN). EXP-205 contains 28 scenarios (NOT_STARTED). PHP lint/tests NOT_RUN; GitHub Actions/CI NOT_INVOKED.
