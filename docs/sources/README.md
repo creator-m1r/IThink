@@ -87,6 +87,7 @@
 | [67_NEUROSCIENCE_EVIDENCE_ACCUMULATION_RELIABILITY_BELIEF_REVISION.md](67_NEUROSCIENCE_EVIDENCE_ACCUMULATION_RELIABILITY_BELIEF_REVISION.md) | Evidence accumulation, source reliability, dependence, convergence, contradictions, sufficiency, confidence calibration and belief revision; AL-AR04-479 |
 | [68_NEUROSCIENCE_SCIENTIFIC_MEMORY_KNOWLEDGE_INTEGRATION.md](68_NEUROSCIENCE_SCIENTIFIC_MEMORY_KNOWLEDGE_INTEGRATION.md) | Scientific memory, systems consolidation, replay, schema integration, reconsolidation, knowledge revision and retrieval; AL-AR04-480 |
 | [69_NEUROSCIENCE_CONTINUAL_LEARNING_STABILITY_PLASTICITY.md](69_NEUROSCIENCE_CONTINUAL_LEARNING_STABILITY_PLASTICITY.md) | Continual learning, stability–plasticity dilemma, metaplasticity, forgetting, replay, relearning, transfer and lifelong neuroplasticity; AL-AR04-481 |
+| [70_NEUROSCIENCE_PROCEDURAL_SKILL_AUTOMATICITY.md](70_NEUROSCIENCE_PROCEDURAL_SKILL_AUTOMATICITY.md) | Procedural learning, skill acquisition, action sequences, chunking, automaticity, habit distinction, context-sensitive control and transfer; AL-AR04-482 |
 
 - [Принцип преобразования исторического опыта человечества в проверяемые созидательные знания](../principles/HUMANITY_KNOWLEDGE_CONVERSION_PRINCIPLE.md) — обязательная трассировка источника, метода и гражданского применения; оценка риска, доказательств, контрпримеров и независимая валидация.
 
