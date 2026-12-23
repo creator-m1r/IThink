@@ -153,3 +153,5 @@
 - [74_METAMEMORY_PROSPECTIVE_RETRIEVAL_JUDGMENTS_AND_HISTORICAL_SELF_KNOWLEDGE.md](74_METAMEMORY_PROSPECTIVE_RETRIEVAL_JUDGMENTS_AND_HISTORICAL_SELF_KNOWLEDGE.md) — metamemory, monitoring/control, prospective retrieval judgments, confidence targets and historical self-knowledge claim boundaries; AL-AR04-375.
 
 - [75_METACOGNITIVE_MEASUREMENT_UNAWARENESS_OOD_AND_RESIDUAL_IGNORANCE.md](75_METACOGNITIVE_MEASUREMENT_UNAWARENESS_OOD_AND_RESIDUAL_IGNORANCE.md) — метапознавательные ограничения измерения, различие uncertainty/unawareness, OOD detection, dataset shift, независимость challenge-методов и residual ignorance; AL-AR04-376.
+
+- [76_SEQUENTIAL_CHANGE_DETECTION_PREDICTIVE_MODEL_CRITICISM_AND_REVISION_EVIDENCE.md](76_SEQUENTIAL_CHANGE_DETECTION_PREDICTIVE_MODEL_CRITICISM_AND_REVISION_EVIDENCE.md) — Bayesian online change-point detection, false-alarm/missed-change trade-offs, concept drift, posterior predictive checks, independent validation и ограничения model revision; AL-AR04-377.
