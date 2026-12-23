@@ -1001,3 +1001,133 @@ These invariants inspect actual consumption and handoffs across canonical planni
 8. Expected/observed mismatch must not be attributed to the world model without discriminating evidence.
 9. AL-631 does not duplicate AL-027/028/032/071/072/075/076/079/080/081/100/101 or their runtime state, planner, utility, authorization and causal mechanisms.
 10. No new decision ledger, planner, action controller, authorization service, validity graph, causal graph or outcome-learning system is introduced.
+
+## 19. End-to-end cognitive-cycle integrity invariants
+
+### Perception, grounding and canonical world-state update
+
+- **INV-631-661:** Every assessed perception-to-state transition is pinned to one canonical sensory episode and its source observation identities.
+- **INV-631-662:** Measurement time and ingestion time remain distinct; ingestion time cannot silently replace acquisition time.
+- **INV-631-663:** Calibration revision, sensor health, coordinate frame, units and transformation version remain bound to each material observation.
+- **INV-631-664:** Direct observation, perceptual hypothesis, inferred relation, prior expectation and missing signal remain different evidence classes.
+- **INV-631-665:** A grounded entity/referent identity is accepted only with canonical identity evidence and applicable context.
+- **INV-631-666:** Correlated sensors are not counted as independent confirmation without an explicit dependence assessment.
+- **INV-631-667:** Fusion preserves source disagreement, covariance/dependence assumptions and unresolved alternatives at the fidelity required by the owner contract.
+- **INV-631-668:** Occlusion, non-identifiability and missing observations are not silently converted into negative facts or stable-state claims.
+- **INV-631-669:** A canonical world-state update is attributable to the exact observation and transformation chain actually used.
+- **INV-631-670:** AL-631 assesses perception/state lineage without creating a second sensory store, identity registry, fusion engine or world-state writer.
+
+### World-state, task and goal/intention grounding
+
+- **INV-631-671:** Every active goal or intention is linked to its originating instruction, canonical owner or explicitly marked inference.
+- **INV-631-672:** Externally supplied objectives, delegated subgoals, inferred needs, constraints and preferences remain distinguishable.
+- **INV-631-673:** An inferred need is never represented as a user instruction or consent without an explicit authorization record.
+- **INV-631-674:** Each goal condition retains its canonical state dependencies, scope, horizon and validity boundary.
+- **INV-631-675:** Goal priority and conflict resolution retain the decision frame and owner-issued preference/authority basis.
+- **INV-631-676:** A satisfied, expired, invalidated, suspended or revoked goal is not silently treated as an unchanged active intention.
+- **INV-631-677:** A material world-state change is assessed against the active intention's supporting assumptions and dependency receipts.
+- **INV-631-678:** A delegated subgoal preserves its parent-goal identity, scope and constraints.
+- **INV-631-679:** Persistence or revision of an intention has a contemporaneous reason and canonical event lineage.
+- **INV-631-680:** AL-631 does not create motives, infer consent, reorder goals or maintain a parallel intention stack.
+
+### Intention-to-plan continuity and decision alternative discrimination
+
+- **INV-631-681:** Each selected plan is bound to the exact goal/intention revision it claims to serve.
+- **INV-631-682:** Candidate generation, feasibility filtering, evaluation, pruning, selection and explanation remain distinct recorded operations.
+- **INV-631-683:** A proxy objective cannot silently replace the originating goal or relax a hard constraint.
+- **INV-631-684:** Each material plan premise is traceable to a canonical world-model claim or an explicit planner assumption.
+- **INV-631-685:** Candidate feasibility is assessed under the same applicable context, resource and temporal assumptions used by the decision frame.
+- **INV-631-686:** Rejected material alternatives retain their reason, evidence and decision-frame revision.
+- **INV-631-687:** Missing or unexamined alternatives are not represented as evaluated and rejected.
+- **INV-631-688:** Utility, risk, preference and hard-constraint criteria retain their distinct owner definitions and cannot be collapsed into one unsupported score.
+- **INV-631-689:** Post-hoc explanation does not substitute for contemporaneous evidence of the selection process.
+- **INV-631-690:** AL-631 does not generate, repair, prune, score or rank plans and does not create a second decision ledger.
+
+### Decision-to-action identity and authorization commitment continuity
+
+- **INV-631-691:** The selected action, authorization request, granted action and committed action retain exact canonical identity and version links.
+- **INV-631-692:** Target identity, parameter values, units, coordinate frames and action semantics are preserved across serialization and dispatch preparation.
+- **INV-631-693:** A label match or similar action name does not prove payload equivalence.
+- **INV-631-694:** Capability, authority, consent, resource lease, idempotency, expiry and interlock evidence remain separate required barrier receipts.
+- **INV-631-695:** Proposal, selection, authorization request, authorization grant, commitment, dispatch and execution start remain distinct states.
+- **INV-631-696:** Any material payload, target or context change after authorization is checked against canonical invalidation and reauthorization rules.
+- **INV-631-697:** Duplicate or replayed action requests remain detectable and are not counted as independent authorized commitments.
+- **INV-631-698:** Resource availability or technical feasibility does not imply consent or action authority.
+- **INV-631-699:** A missing, stale or contradictory barrier receipt prevents a positive commitment-integrity conclusion.
+- **INV-631-700:** AL-631 does not grant, revoke, extend, renew or exercise action authority and does not dispatch commands.
+
+### Execution-to-observation feedback and side-effect reconciliation
+
+- **INV-631-701:** Execution events and post-action observations are bound to the exact committed action and episode.
+- **INV-631-702:** Command requested, command accepted, dispatch delivered, actuator started, physical effect occurred and outcome observed remain distinct evidence states.
+- **INV-631-703:** Acknowledgment or delivery alone does not establish physical execution or completion.
+- **INV-631-704:** Sensor acquisition time, actuator event time and ingestion time remain distinct and are reconciled under owner clock/synchronization contracts.
+- **INV-631-705:** Post-action observation retains calibration, health, coordinate frame and uncertainty provenance.
+- **INV-631-706:** Predicted and observed transitions are compared at compatible times, frames, units and state definitions.
+- **INV-631-707:** Partial completion, interruption, rollback, compensation and unknown side effects are represented distinctly.
+- **INV-631-708:** A missing telemetry sample is not interpreted as evidence that no side effect occurred.
+- **INV-631-709:** Canonical world-state updates after execution cite the actual post-action evidence used.
+- **INV-631-710:** AL-631 does not issue actuator commands, assert completion or write canonical world state.
+
+### Discrepancy, causal analysis and model revision continuity
+
+- **INV-631-711:** Every discrepancy is bound to its original prediction, model revision, decision, committed action and observation evidence.
+- **INV-631-712:** Observation fault, perception error, stale context, model misspecification, planning transformation, decision evaluation, authorization, execution and exogenous disturbance remain distinct candidate causes.
+- **INV-631-713:** Multiple plausible causes remain unresolved when available evidence cannot discriminate them.
+- **INV-631-714:** Correlation, temporal precedence or outcome success alone does not establish a causal mechanism.
+- **INV-631-715:** Each proposed cause retains supporting evidence, counterevidence, scope, uncertainty and provenance.
+- **INV-631-716:** A discriminating test is not claimed to have occurred unless its execution and evidence are recorded by the canonical owner.
+- **INV-631-717:** A proposed correction, owner assignment or experiment result is distinct from an accepted model revision.
+- **INV-631-718:** An accepted revision is linked to owner approval, validation basis, new artifact identity and publication/recovery state.
+- **INV-631-719:** Impacted dependent artifacts and prior versions remain traceable after a correction.
+- **INV-631-720:** AL-631 does not author causal explanations, execute experiments, rewrite models or promote revisions.
+
+### Experience-to-competence learning governance
+
+- **INV-631-721:** Every learning candidate retains source episode, task, domain, environment and evidence provenance.
+- **INV-631-722:** Raw experience, curated evidence, hypothesis, candidate, evaluation, validation, acceptance, promotion and deployment remain distinct lifecycle states.
+- **INV-631-723:** A successful episode is not generalized into a universal competence rule without target-domain evidence.
+- **INV-631-724:** Ambiguous, failed and negative episodes are not silently discarded from the evidence accounting.
+- **INV-631-725:** Training, selection, validation and final evaluation partitions preserve the canonical separation required to prevent leakage.
+- **INV-631-726:** Evaluation representativeness, counterexamples, subgroup/domain coverage and negative transfer remain explicit.
+- **INV-631-727:** A competence change is evaluated for regression, interference and previously supported capabilities, not only its target task.
+- **INV-631-728:** Independent evidence admission and canonical owner acceptance are required before promotion when specified by the owner contract.
+- **INV-631-729:** Publication, staged deployment, rollback and revalidation obligations retain versioned receipts.
+- **INV-631-730:** AL-631 does not train, modify, promote, deploy or discard a competence candidate.
+
+### Repeated cognitive-cycle continuity and evidence-based improvement
+
+- **INV-631-731:** Every compared cycle pins task definition, environment regime, initial conditions, model/skill versions and evaluation protocol.
+- **INV-631-732:** Episode comparability is demonstrated rather than assumed from shared task labels.
+- **INV-631-733:** One cognitive identity is preserved across perception, goals, plans, decisions, actions, feedback and learning through canonical lineage.
+- **INV-631-734:** Missing links in cycle lineage remain explicit and are not filled by temporal proximity or narrative plausibility.
+- **INV-631-735:** Baseline and post-change performance use predeclared task-relevant measures and compatible observation quality.
+- **INV-631-736:** Outcome quality, explanation quality, record completeness and confidence calibration are separate evaluation dimensions.
+- **INV-631-737:** Improvement claims include uncertainty, sample coverage, failure severity, resource/time cost and regression evidence.
+- **INV-631-738:** Human intervention, environment drift, changed task difficulty, selection bias and evaluation leakage are accounted for as possible confounders.
+- **INV-631-739:** Null, negative and inconclusive results remain part of the evidence record and are not replaced by retrospective metric changes.
+- **INV-631-740:** AL-631 issues only a bounded improvement assessment; it does not certify general intelligence or autonomously alter competence.
+
+## 20. End-to-end cognitive-cycle read-only projections
+
+- **PROJ-631-067: Perception-to-world-state evidence lineage.** Observation identity, acquisition/ingestion times, calibration, transforms, grounding, fusion, uncertainty and canonical state revision.
+- **PROJ-631-068: World-state-to-goal/intention grounding.** Originating instruction, inferred needs, state dependencies, preferences, authority, conflicts, validity and intention revisions.
+- **PROJ-631-069: Intention-to-plan-to-choice continuity.** Goal revision, candidate set, feasibility, evaluation frame, rejected alternatives, selected plan and contemporaneous rationale.
+- **PROJ-631-070: Decision-to-authorized-action identity.** Selected action, exact payload, target, parameters, authorization, resource/consent receipts, commitment and invalidation events.
+- **PROJ-631-071: Execution-to-observation feedback.** Dispatch/start/completion distinctions, actuator telemetry, sensor observations, time/frame alignment, partial effects and state updates.
+- **PROJ-631-072: Discrepancy-to-causal-revision lineage.** Original prediction, observations, competing causes, evidence, owner decisions, accepted revisions and impact receipts.
+- **PROJ-631-073: Experience-to-competence governance.** Source episodes, candidate lifecycle, data partitions, evaluation, independent acceptance, promotion, deployment and rollback.
+- **PROJ-631-074: Repeated-cycle integrity and bounded improvement.** Comparable episodes, cognitive identity continuity, baseline/post-change measures, uncertainty, regression, confounders and claim boundaries.
+
+## 21. Additional end-to-end cognitive-cycle conclusion constraints
+
+1. A cognitive cycle is not a single monolithic procedure; it is a traceable composition of canonical owner operations with explicit boundaries and independently verifiable handoffs.
+2. Perception is not world-state truth; a world-state update is not automatically a goal; an inferred need is not an instruction or consent.
+3. Goal continuity is not plan validity; plan selection is not authorization; authorization is not execution; execution acknowledgment is not observed outcome.
+4. The system must preserve observation provenance, model revisions, task context, uncertainty, authority and timing across every handoff.
+5. A discrepancy initiates evidence-based attribution and owner routing, not automatic model rewriting.
+6. Experience becomes a competence change only through canonical evidence preparation, evaluation, owner acceptance, publication and revalidation.
+7. Improvement must be demonstrated on comparable episodes under a predeclared protocol; changed explanations or confidence alone are not evidence of improved competence.
+8. No cycle-level assurance projection may become a new canonical state store, event ledger, planner, goal manager, action controller, causal engine or learning system.
+9. AL-631 remains read-only and does not perform perception, goal generation, planning, decision-making, authorization, execution, state updates, experiments or learning promotion.
+10. All positive conclusions are bounded by available evidence, owner contracts, task/domain and the exact revisions inspected.
