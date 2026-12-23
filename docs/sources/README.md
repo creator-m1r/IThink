@@ -38,6 +38,8 @@
 | [23_SEMANTIC_COGNITION_CONCEPTUAL_COMPOSITION_EVENT_MODELS_AND_FORMAL_MEANING.md](23_SEMANTIC_COGNITION_CONCEPTUAL_COMPOSITION_EVENT_MODELS_AND_FORMAL_MEANING.md) | controlled semantic cognition, контекстное значение, композиция понятий, event/situation models, формальные графовые семантики; AL-AR04-436 |
 | [24_CONCEPT_ABSTRACTION_CATEGORY_LEARNING_RELATIONAL_SCHEMAS_GENERALIZATION.md](24_CONCEPT_ABSTRACTION_CATEGORY_LEARNING_RELATIONAL_SCHEMAS_GENERALIZATION.md) | образование понятий, abstraction vs abstractness, category learning, relational schemas, rule abstraction, иерархии и negative transfer; AL-AR04-437 |
 | [26_CURIOSITY_DRIVEN_EXPLORATION_ANOMALY_RECOGNITION_SCIENTIFIC_SERENDIPITY.md](26_CURIOSITY_DRIVEN_EXPLORATION_ANOMALY_RECOGNITION_SCIENTIFIC_SERENDIPITY.md) | curiosity-driven exploration, anomaly recognition, scientific serendipity, source diversity, open-world coverage, tool-enabled discovery; AL-AR04-438 |
+| [27_ATTENTION_CONTROL_SALIENCE_SELECTION_HISTORY_WORKING_MEMORY.md](27_ATTENTION_CONTROL_SALIENCE_SELECTION_HISTORY_WORKING_MEMORY.md) | attentional control, salience, top-down/bottom-up capture, selection history, working-memory prioritization; AL-AR04-439 |
+| [28_WORKING_MEMORY_ACTIVE_MAINTENANCE_GATING_BINDING_CONTEXT_CONTINUITY.md](28_WORKING_MEMORY_ACTIVE_MAINTENANCE_GATING_BINDING_CONTEXT_CONTINUITY.md) | active maintenance, input gating, item-versus-binding updates, task-set stability/flexibility, context continuity; AL-AR04-440 |
 | `03_SOURCE_CARDS/` | (будет создаваться) индивидуальные карточки источников и их связи с алгоритмами. Каталог ещё не создан, поэтому ссылка на него не оформляется как переход |
 
 ## Преобразование исторического опыта
