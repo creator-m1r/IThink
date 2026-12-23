@@ -68,10 +68,10 @@ Run:
 
 php AGI_php/tests/al273_03_adversarial_snapshot_persistence_verification.php
 
-Requires PHP CLI with pdo_sqlite. The test has 19 expected assertion executions:
+Requires PHP CLI with pdo_sqlite. The test has 28 expected assertion executions:
 - 1 CAS result assertion;
 - 12 assertions across four WAL reopen cycles;
-- 3 baseline assertions;
+- 4 baseline assertions;
 - 5 later-head assertions;
 - 2 duplicate-event assertions;
 - 2 payload-hash assertions;
