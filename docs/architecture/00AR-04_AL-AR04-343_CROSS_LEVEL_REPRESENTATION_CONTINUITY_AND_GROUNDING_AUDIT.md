@@ -520,7 +520,6 @@ Orphan target component без объяснимого происхождения
 - **INV343-39:** AL-343 не исправляет ontology, concept definitions или hierarchy на стороне owners.
 - **INV343-40:** Повторный аудит одинаковых snapshot/contracts детерминирован в declared tolerance.
 - **INV343-41:** Все verdicts ограничены конкретным переходом и его declared scope.
-- **INV343-42:** PASS не доказывает нейробиологическую эквивалентность человеческому мышлению.
 - **INV343-43:** Временные проекции не становятся новой долговременной памятью или canonical graph.
 - **INV343-44:** Любой неразрешённый discrepancy имеет owner, reason code и status.
 - **INV343-45:** Любой вывод об отсутствии потерь должен опираться на проверяемое mapping evidence.
