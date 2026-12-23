@@ -192,3 +192,65 @@ Persist privacy-aware monitoring events and reproducible evaluation references; 
 ## 12. Implementation boundary
 
 L1 documentary specification only. No executable metacognitive controller, confidence estimator, calibration trainer, proof checker, source verifier, drift detector, self-modifying learner, SQL migration, benchmark execution or runtime test is claimed. All 120 validation scenarios remain NOT_STARTED. No GitHub Actions workflow is added.
+
+## 10.1 Additional procedures AL587.26–AL587.40
+
+### AL587.26 — Monitoring coverage and completeness
+
+Compute coverage across claims, assumptions, evidence links, checks, outcomes and unresolved questions; disclose excluded objects and sampling limits.
+
+### AL587.27 — Risk-tiered verification planning
+
+Map claim impact, reversibility and downstream use to minimum verification depth, independent review and abstention thresholds.
+
+### AL587.28 — Task-family evaluation design
+
+Define task families, outcome labels, adjudication protocol, data partitions, environmental strata and evaluation horizon before calibration measurement.
+
+### AL587.29 — Calibration dataset governance
+
+Preserve prediction-time confidence, exact proposition, model/version, evidence context, later outcome, adjudicator and inclusion/exclusion rationale.
+
+### AL587.30 — Calibration metric computation
+
+Compute declared proper scoring and calibration metrics with sample counts, uncertainty estimates, binning details and known limitations.
+
+### AL587.31 — Confidence-resolution evaluation
+
+Measure ranking/discrimination between correct and incorrect outputs separately from average calibration and raw task accuracy.
+
+### AL587.32 — Selective risk and coverage evaluation
+
+Evaluate error risk as coverage changes; report abstention, deferral, escalation and subgroup effects.
+
+### AL587.33 — Checker independence analysis
+
+Map shared model, data, retrieval, tool and implementation dependencies to avoid overstating independence between verifiers.
+
+### AL587.34 — Drift alarm adjudication
+
+Compare current distributions with pinned baselines, test alarm thresholds and false-alarm rates, and route findings for review.
+
+### AL587.35 — Root-cause and recurrence analysis
+
+Group repeated failures by causal mechanism, affected subsystem, trigger conditions and recurrence after correction.
+
+### AL587.36 — Correction impact and dependency propagation
+
+Identify every derived claim, decision, skill or artifact affected by a correction and require revalidation before reuse.
+
+### AL587.37 — Metacognitive policy threshold governance
+
+Version thresholds for qualification, verification, escalation and abstention; document rationale, owner and rollback.
+
+### AL587.38 — Human review and disagreement resolution
+
+Route designated cases to qualified reviewers; retain dissent, evidence and adjudication instead of forcing false consensus.
+
+### AL587.39 — Monitoring privacy and retention enforcement
+
+Apply purpose limitation, minimization, access controls, retention schedules, deletion propagation and audit to metacognitive records.
+
+### AL587.40 — Episode closure and assurance statement
+
+Summarize performed checks, evidence coverage, calibration applicability, unresolved risks, known limits and next review triggers.
