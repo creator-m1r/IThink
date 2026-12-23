@@ -109,4 +109,4 @@ $duplicate=$result['obligations'][0];
 $conflict=$conflictAnalyzer->analyze([$duplicate,$duplicate]);
 al27277Check($conflict['conflicts_present']===true,'duplicate obligation records are surfaced as conflicts');
 
-echo "AL-272-77 ImpactReviewRoutePlanner: PASS (13 assertions)\\n";
+echo "AL-272-77 ImpactReviewRoutePlanner: PASS (13 assertions)\n";
