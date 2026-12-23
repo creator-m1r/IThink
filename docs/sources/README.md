@@ -61,6 +61,7 @@
 | [42_OPTICS_PHOTONS_PHOTOMETRY_METROLOGY.md](42_OPTICS_PHOTONS_PHOTOMETRY_METROLOGY.md) | TU Delft Interactive Optics, NIST photometry and optical radiation metrology, coherence, polarization, diffraction, imaging and photodetection; AL-AR04-454 |
 | [43_ATOMIC_MOLECULAR_QUANTUM_REFERENCE_DATA.md](43_ATOMIC_MOLECULAR_QUANTUM_REFERENCE_DATA.md) | NIST Atomic Spectra Database, atomic state/selection-rule compendium, NIST Chemistry WebBook and molecular microwave spectra, open-access atomic physics text; AL-AR04-455 |
 | [44_CHEMICAL_REACTION_MECHANISMS_KINETICS.md](44_CHEMICAL_REACTION_MECHANISMS_KINETICS.md) | IUPAC Gold Book: reaction mechanism, elementary reaction, transition state, transition-state theory, rate law, activation energy and catalyst; OpenStax Chemistry 2e; AL-AR04-456 |
+| [45_BIOCHEMISTRY_ENZYMES_MOLECULAR_SYSTEMS.md](45_BIOCHEMISTRY_ENZYMES_MOLECULAR_SYSTEMS.md) | IUPAC Michaelis–Menten definitions; RCSB PDB and ligand resources; UniProtKB evidence annotations; 2025 allostery review; enzyme kinetic/network literature; AL-AR04-457 |
 
 
 - [Принцип преобразования исторического опыта человечества в проверяемые созидательные знания](../principles/HUMANITY_KNOWLEDGE_CONVERSION_PRINCIPLE.md) — обязательная трассировка источника, метода и гражданского применения; оценка риска, доказательств, контрпримеров и независимая валидация.
