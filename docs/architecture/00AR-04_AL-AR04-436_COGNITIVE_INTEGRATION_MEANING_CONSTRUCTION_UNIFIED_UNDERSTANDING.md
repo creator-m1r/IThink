@@ -284,3 +284,8 @@ AL-516 consumes AL-436-owned contextual meaning and semantic prerequisite receip
 ## AL-517 interface — understanding evidence and refinement
 
 AL-436 remains the sole owner of the unified understanding model and its authorized operational evaluation. AL-517 consumes target-scoped evidence and evaluation receipts, coordinates differential diagnosis and explanatory interventions, and returns new observations for AL-436 to assess. A correct answer, verbal agreement, navigation event or self-reported confidence alone MUST NOT be interpreted as complete understanding. AL-517 does not create a second learner model or infer hidden mental contents.
+
+
+## AL-518 interface — transfer evidence as a scoped understanding capability
+
+AL-436 remains the sole owner of unified understanding and its operational evaluation. AL-518 returns task-scoped near/far transfer, negative-transfer, boundary-recognition and counterfactual-reasoning evidence to AL-436 through versioned receipts. Evidence of transfer in one domain or task MUST NOT be generalized to a global capability or learner score. AL-518 does not create a second understanding model.
