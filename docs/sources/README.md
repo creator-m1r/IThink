@@ -247,3 +247,6 @@
 
 
 - [117_EPISODIC_MEMORY_EXPERIENCE_CONSOLIDATION_AND_TEMPORAL_WORLD_MODEL.md](117_EPISODIC_MEMORY_EXPERIENCE_CONSOLIDATION_AND_TEMPORAL_WORLD_MODEL.md) — episodic memory, event segmentation, consolidation, retrieval, temporal world models and provenance (AL-AR04-418).
+
+
+- [118_WORKING_MEMORY_ATTENTION_ALLOCATION_AND_COGNITIVE_CONTEXT_MANAGEMENT.md](118_WORKING_MEMORY_ATTENTION_ALLOCATION_AND_COGNITIVE_CONTEXT_MANAGEMENT.md) — working memory, attention allocation, task switching, context restoration and cognitive context governance (AL-AR04-419).
