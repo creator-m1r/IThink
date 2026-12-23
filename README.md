@@ -2010,3 +2010,13 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Scope: typed assertions, entity identity, semantic relations, state/event/process representation, temporal/spatial context, causal model candidates, conflict preservation, bounded inference, uncertainty, explanations and governed world-model revisions.
 - Non-duplication: AL-423 owns the structured world model; AL-418 retains episodic records; AL-415 performs specialist causal/logical reasoning; AL-421 evaluates reasoning quality; AL-413 governs durable promotion; AL-386 retains operational risk authority.
 - Owner review NOT_STARTED; runtime world-model engine NOT_IMPLEMENTED; canonical SQL schema NOT_IMPLEMENTED; ontology/identity registry NOT_IMPLEMENTED; inference runtime NOT_IMPLEMENTED; fixtures NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED. GitHub Actions/CI not run.
+
+
+## AL-AR04-424 — Concept Formation, Abstraction, Generalization & Hierarchical Knowledge Organization
+
+- Architecture: `docs/architecture/00AR-04_AL-AR04-424_CONCEPT_FORMATION_ABSTRACTION_GENERALIZATION_AND_HIERARCHICAL_KNOWLEDGE_ORGANIZATION.md`.
+- 36 algorithms AL424.01–AL424.36; 54 invariants INV424-01–INV424-54; 10 transient read-only projections; EXP-337 contains 84 authored scenarios T337-001–T337-084.
+- Research dossier 123: flexible conceptual representations, exemplar/prototype categorization, W3C SKOS concept schemes and semantic hierarchy, and human-machine generalization.
+- Scope: concept representation families, feature evidence, abstraction and information loss, hierarchy semantics, polyhierarchy, analogy, counterexamples, boundary tests and scoped generalization.
+- Non-duplication: AL-423 owns typed world-model instances and relations; AL-424 forms concepts and abstractions over them; AL-415 owns specialist causal reasoning; AL-421 assesses quality; AL-413 governs durable concept promotion.
+- Owner review NOT_STARTED; runtime concept-learning engine NOT_IMPLEMENTED; canonical SQL schema NOT_IMPLEMENTED; feature registry NOT_IMPLEMENTED; concept hierarchy service NOT_IMPLEMENTED; evaluation corpus NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED. GitHub Actions/CI not run.
