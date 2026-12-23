@@ -97,4 +97,4 @@ al27278Check($rejected, 'registry snapshot cannot be altered without updating th
 $record = $memory->getRecord($first['object_ref']['stable_id']);
 al27278Check((int) $record['current_version'] === 1, 'idempotent persistence never revises an existing plan record');
 
-echo "AL-272-78 ReviewPlanPersistenceService: PASS (11 assertions)\n";
+echo "AL-272-78 ReviewPlanPersistenceService: PASS (12 assertions)\n";
