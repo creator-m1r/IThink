@@ -129,7 +129,7 @@ final class ExactExternalReferenceResolutionAuditService
             if ($result['availability'] === 'AVAILABLE') $counts['exact_revision_available']++;
             if ($result['identity'] === 'EXACT_MATCH') $counts['exact_identity_matches']++;
             if ($result['content_integrity'] === 'MATCH') $counts['content_integrity_matches']++;
-            if ($result['owner_origin'] === 'CONFIRMED') $counts['owner_origin_confirmed']++;
+            if ($result['owner_origin'] === 'CRYPTOGRAPHICALLY_VERIFIED') $counts['owner_origin_confirmed']++;
             if (in_array($result['availability'], ['NOT_FOUND','GONE','FORBIDDEN','TEMPORARILY_UNAVAILABLE','TIMEOUT','OWNER_UNREACHABLE','UNSUPPORTED_RESOLVER','NOT_ATTEMPTED','MALFORMED_RESPONSE'], true)) {
                 $counts['unresolved_or_unavailable']++;
             }
@@ -266,7 +266,7 @@ final class ExactExternalReferenceResolutionAuditService
         $observedAt = $observation['observed_at'] ?? null;
         $transportStatus = $observation['transport_status'] ?? null;
 
-        if (!is_string($ownerOrigin) || !in_array($ownerOrigin, ['CONFIRMED','UNCONFIRMED','NOT_ASSESSED'], true)
+        if (!is_string($ownerOrigin) || !in_array($ownerOrigin, ['OWNER_ASSERTED','UNCONFIRMED','NOT_ASSESSED'], true)
             || !is_string($resolverId) || trim($resolverId) === ''
             || !is_string($observedAt) || trim($observedAt) === '') {
             throw new InvalidArgumentException('AL27283_OBSERVATION_PROVENANCE_INVALID');
@@ -323,7 +323,7 @@ final class ExactExternalReferenceResolutionAuditService
             'observed_object_ref' => $observedRef,
             'content_integrity' => $contentIntegrity,
             'observed_content_hash' => $actualHash,
-            'owner_origin' => $ownerOrigin,
+            'owner_origin' => $ownerOrigin === 'OWNER_ASSERTED' ? 'ASSERTED_NOT_VERIFIED' : $ownerOrigin,
             'resolver_id' => $resolverId,
             'transport_status' => $transportStatus,
             'observed_at' => $observedAt,
