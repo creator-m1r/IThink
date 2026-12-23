@@ -35,13 +35,20 @@ final class ImpactReviewRoutePlanner
             || !is_array($assessment['graph']??null)
             || !is_array($assessment['graph']['paths']??null)
             || !array_is_list($assessment['graph']['paths'])
-            || ($assessment['claim_truth_changed']??null)!==false) {
+            || ($assessment['claim_truth_changed']??null)!==false
+            || ($assessment['scientific_validation']??null)!=='NOT_PERFORMED') {
             throw new InvalidArgumentException('AL27277_IMPACT_ASSESSMENT_ENVELOPE_INVALID');
         }
         foreach($assessment['verified_dossiers'] as $position=>$dossier) {
-            if(!is_array($dossier)||!is_array($dossier['object_ref']??null)
+            if(!is_array($dossier)||($dossier['status']??null)!=='EXACT_REVISION_VERIFIED'
+                || !is_array($dossier['object_ref']??null)
                 || !is_string($dossier['content_hash']??null)
-                || preg_match('/\A[a-f0-9]{64}\z/',$dossier['content_hash'])!==1) {
+                || preg_match('/\A[a-f0-9]{64}\z/',$dossier['content_hash'])!==1
+                || !is_array($dossier['verification']??null)
+                || ($dossier['verification']['identity']??null)!=='VERIFIED'
+                || ($dossier['verification']['owner_reported_hash']??null)!=='MATCHES_CANONICAL_CONTENT'
+                || ($dossier['verification']['manifest_hash']??null)!=='MATCHES_CANONICAL_CONTENT'
+                || ($dossier['verification']['revision_substitution']??null)!=='NOT_PERFORMED') {
                 throw new InvalidArgumentException('AL27277_VERIFIED_DOSSIER_INVALID:'.$position);
             }
             $this->assertExactDossierRef($dossier['object_ref'],'AL27277_VERIFIED_DOSSIER_REF_INVALID:'.$position);
