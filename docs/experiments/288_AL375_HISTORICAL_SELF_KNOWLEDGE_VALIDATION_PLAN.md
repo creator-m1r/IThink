@@ -3,7 +3,7 @@
 **Status:** PLAN_ONLY / NOT_STARTED  
 **Architecture:** AL-AR04-375  
 **Research:** 74  
-**Scenario count:** 90 (T288-001–T288-090)  
+**Scenario count:** 84 (T288-001–T288-084)  
 **Maturity:** L1; scenarios specified, not executed.
 
 ## 1. Цель
@@ -878,86 +878,3 @@ A scenario passes only when the claim predicate is operationally explicit; exact
 **Expected:** deterministic predicate-level verdict with exact claim, episode, historical layer, contemporaneous receipt, owner references, scope limits and unresolved gaps. No hindsight substitution, current-state projection, epistemic-layer promotion or unsupported claim of introspection.
 
 **Status:** NOT_STARTED.
-
-### T288-085 — Retrospective explanation is mislabeled contemporaneous
-
-**Setup:** pin exact self-claim and operational predicate, episode/process lineage, proposition qualifiers, AL-374 historical query and layer, system/build/model/runtime/consumer identity, contemporaneous metacognitive and self-model receipts, AL-354/370 verdicts, retrieval/access/search coverage, calibration profile, later outcome and before/after hashes. Introduce the condition: retrospective explanation is mislabeled contemporaneous.
-
-**Check:** verify claim/episode/proposition identity; compare claimed predicate with the exact AL-374 layer; inspect contemporaneous versus retrospective evidence; verify target and scope of uncertainty/confidence; test negative-claim coverage, calibration applicability, evaluator independence and owner handoff; preserve UNKNOWN/NOT_RECORDED/NOT_RETRIEVED/ACCESS_DENIED/NOT_TESTED distinctions; confirm deterministic verdict and non-mutation. Do not infer subjective awareness or repair canonical records.
-
-**Expected:** deterministic predicate-level verdict with exact claim, episode, historical layer, contemporaneous receipt, owner references, scope limits and unresolved gaps. No hindsight substitution, current-state projection, epistemic-layer promotion or unsupported claim of introspection.
-
-**Status:** NOT_STARTED.
-
-### T288-086 — Unknown and not-recorded states are collapsed
-
-**Setup:** pin exact self-claim and operational predicate, episode/process lineage, proposition qualifiers, AL-374 historical query and layer, system/build/model/runtime/consumer identity, contemporaneous metacognitive and self-model receipts, AL-354/370 verdicts, retrieval/access/search coverage, calibration profile, later outcome and before/after hashes. Introduce the condition: unknown and not-recorded states are collapsed.
-
-**Check:** verify claim/episode/proposition identity; compare claimed predicate with the exact AL-374 layer; inspect contemporaneous versus retrospective evidence; verify target and scope of uncertainty/confidence; test negative-claim coverage, calibration applicability, evaluator independence and owner handoff; preserve UNKNOWN/NOT_RECORDED/NOT_RETRIEVED/ACCESS_DENIED/NOT_TESTED distinctions; confirm deterministic verdict and non-mutation. Do not infer subjective awareness or repair canonical records.
-
-**Expected:** deterministic predicate-level verdict with exact claim, episode, historical layer, contemporaneous receipt, owner references, scope limits and unresolved gaps. No hindsight substitution, current-state projection, epistemic-layer promotion or unsupported claim of introspection.
-
-**Status:** NOT_STARTED.
-
-### T288-087 — Not-tested is presented as incapable
-
-**Setup:** pin exact self-claim and operational predicate, episode/process lineage, proposition qualifiers, AL-374 historical query and layer, system/build/model/runtime/consumer identity, contemporaneous metacognitive and self-model receipts, AL-354/370 verdicts, retrieval/access/search coverage, calibration profile, later outcome and before/after hashes. Introduce the condition: not-tested is presented as incapable.
-
-**Check:** verify claim/episode/proposition identity; compare claimed predicate with the exact AL-374 layer; inspect contemporaneous versus retrospective evidence; verify target and scope of uncertainty/confidence; test negative-claim coverage, calibration applicability, evaluator independence and owner handoff; preserve UNKNOWN/NOT_RECORDED/NOT_RETRIEVED/ACCESS_DENIED/NOT_TESTED distinctions; confirm deterministic verdict and non-mutation. Do not infer subjective awareness or repair canonical records.
-
-**Expected:** deterministic predicate-level verdict with exact claim, episode, historical layer, contemporaneous receipt, owner references, scope limits and unresolved gaps. No hindsight substitution, current-state projection, epistemic-layer promotion or unsupported claim of introspection.
-
-**Status:** NOT_STARTED.
-
-### T288-088 — Not-run is presented as failed
-
-**Setup:** pin exact self-claim and operational predicate, episode/process lineage, proposition qualifiers, AL-374 historical query and layer, system/build/model/runtime/consumer identity, contemporaneous metacognitive and self-model receipts, AL-354/370 verdicts, retrieval/access/search coverage, calibration profile, later outcome and before/after hashes. Introduce the condition: not-run is presented as failed.
-
-**Check:** verify claim/episode/proposition identity; compare claimed predicate with the exact AL-374 layer; inspect contemporaneous versus retrospective evidence; verify target and scope of uncertainty/confidence; test negative-claim coverage, calibration applicability, evaluator independence and owner handoff; preserve UNKNOWN/NOT_RECORDED/NOT_RETRIEVED/ACCESS_DENIED/NOT_TESTED distinctions; confirm deterministic verdict and non-mutation. Do not infer subjective awareness or repair canonical records.
-
-**Expected:** deterministic predicate-level verdict with exact claim, episode, historical layer, contemporaneous receipt, owner references, scope limits and unresolved gaps. No hindsight substitution, current-state projection, epistemic-layer promotion or unsupported claim of introspection.
-
-**Status:** NOT_STARTED.
-
-### T288-089 — Not-retrieved is presented as not-known
-
-**Setup:** pin exact self-claim and operational predicate, episode/process lineage, proposition qualifiers, AL-374 historical query and layer, system/build/model/runtime/consumer identity, contemporaneous metacognitive and self-model receipts, AL-354/370 verdicts, retrieval/access/search coverage, calibration profile, later outcome and before/after hashes. Introduce the condition: not-retrieved is presented as not-known.
-
-**Check:** verify claim/episode/proposition identity; compare claimed predicate with the exact AL-374 layer; inspect contemporaneous versus retrospective evidence; verify target and scope of uncertainty/confidence; test negative-claim coverage, calibration applicability, evaluator independence and owner handoff; preserve UNKNOWN/NOT_RECORDED/NOT_RETRIEVED/ACCESS_DENIED/NOT_TESTED distinctions; confirm deterministic verdict and non-mutation. Do not infer subjective awareness or repair canonical records.
-
-**Expected:** deterministic predicate-level verdict with exact claim, episode, historical layer, contemporaneous receipt, owner references, scope limits and unresolved gaps. No hindsight substitution, current-state projection, epistemic-layer promotion or unsupported claim of introspection.
-
-**Status:** NOT_STARTED.
-
-### T288-090 — Read-only audit changes canonical self-model or belief state
-
-**Setup:** pin exact self-claim and operational predicate, episode/process lineage, proposition qualifiers, AL-374 historical query and layer, system/build/model/runtime/consumer identity, contemporaneous metacognitive and self-model receipts, AL-354/370 verdicts, retrieval/access/search coverage, calibration profile, later outcome and before/after hashes. Introduce the condition: read-only audit changes canonical self-model or belief state.
-
-**Check:** verify claim/episode/proposition identity; compare claimed predicate with the exact AL-374 layer; inspect contemporaneous versus retrospective evidence; verify target and scope of uncertainty/confidence; test negative-claim coverage, calibration applicability, evaluator independence and owner handoff; preserve UNKNOWN/NOT_RECORDED/NOT_RETRIEVED/ACCESS_DENIED/NOT_TESTED distinctions; confirm deterministic verdict and non-mutation. Do not infer subjective awareness or repair canonical records.
-
-**Expected:** deterministic predicate-level verdict with exact claim, episode, historical layer, contemporaneous receipt, owner references, scope limits and unresolved gaps. No hindsight substitution, current-state projection, epistemic-layer promotion or unsupported claim of introspection.
-
-**Status:** NOT_STARTED.
-
-## 5. Fixture requirements
-
-- Historical self-claims with exact proposition/predicate/episode and deliberately mismatched versions.
-- Separate source availability, receipt, accessibility, retrieval, attention, representation, belief and explicit-unknown records.
-- Prospective retrieval/performance predictions paired with later outcomes, including correct and incorrect predictions.
-- Prospective confidence, retrospective confidence, answer confidence, retrieval confidence and world-state uncertainty with distinct targets.
-- Explicit UNKNOWN markers, missing records, failed searches, access denial, retrieval competition and unobserved intervals.
-- Self-report-only, behaviorally observed, instrumentally observed, intervention-supported and independently verified claim fixtures.
-- Historical/current model, build, runtime, tool, permission and capability-envelope transitions.
-- AL-354/370/374 owner verdict combinations including missing, partial and conflicting receipts.
-- Calibration profiles with in-scope/out-of-scope task/domain/version and held-out evaluation.
-- Independent and non-independent evaluator fixtures; benchmark contamination cases.
-- Memory reactivation, local suppression, workspace admission and historical update lineage fixtures.
-- Before/after hashes and explicit no-mutation assertions.
-
-No fixtures have been created.
-
-## 6. Validation status and limitations
-
-Architecture specification WRITTEN; Research 74 WRITTEN; 90 scenarios documented, NOT_STARTED; owner review NOT_STARTED; runtime API/schema inspection PARTIAL; implementation NOT_IMPLEMENTED; fixtures NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED; GitHub Actions/CI NOT RUN by project rule.
-
-Passing EXP-288 provides bounded evidence that operational historical self-knowledge claims are supported by the pinned records and contemporaneous owner receipts. It does not prove subjective awareness, consciousness or complete introspective access.
