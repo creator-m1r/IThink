@@ -121,6 +121,88 @@ final class MemoryRepository
         return $this->getRecord($recordId) ?? throw new RuntimeException('Revised memory record cannot be read back');
     }
 
+    /**
+     * Atomically append a revision only when the current version equals the
+     * caller's observed version. Used for compare-and-swap coordination state.
+     *
+     * @return array{status:string,record?:array<string,mixed>,observed_version?:int}
+     */
+    public function compareAndSwapRecord(
+        string $recordId,
+        int $expectedCurrentVersion,
+        array $content,
+        string $reason,
+        string $actor = 'system',
+        ?string $status = null,
+        ?string $occurredAt = null
+    ): array {
+        if (trim($recordId) === '' || $expectedCurrentVersion < 1
+            || trim($reason) === '' || trim($actor) === '') {
+            throw new InvalidArgumentException('MEMORY_CAS_INPUT_INVALID');
+        }
+        $now = $occurredAt ?? gmdate('Y-m-d\TH:i:s\Z');
+        $json = self::encodeCanonical($content);
+        $hash = hash('sha256', $json);
+
+        $this->begin();
+        try {
+            $query = $this->pdo->prepare(
+                'SELECT current_version,lifecycle_status,record_type FROM memory_records WHERE record_id=:id'
+            );
+            $query->execute([':id' => $recordId]);
+            $row = $query->fetch();
+            if (!$row) {
+                $this->pdo->rollBack();
+                return ['status' => 'CAS_RECORD_NOT_FOUND'];
+            }
+            $currentVersion = (int) $row['current_version'];
+            if ($currentVersion !== $expectedCurrentVersion) {
+                $this->pdo->rollBack();
+                return [
+                    'status' => 'CAS_VERSION_CONFLICT',
+                    'observed_version' => $currentVersion,
+                ];
+            }
+
+            $nextVersion = $currentVersion + 1;
+            $newStatus = $status ?? (string) $row['lifecycle_status'];
+            $this->insertVersion(
+                $recordId, $nextVersion, $json, $hash, $newStatus,
+                $now, $actor, $reason
+            );
+            $update = $this->pdo->prepare(
+                'UPDATE memory_records
+                 SET current_version=:next,lifecycle_status=:status
+                 WHERE record_id=:id AND current_version=:expected'
+            );
+            $update->execute([
+                ':next' => $nextVersion,
+                ':status' => $newStatus,
+                ':id' => $recordId,
+                ':expected' => $expectedCurrentVersion,
+            ]);
+            if ($update->rowCount() !== 1) {
+                throw new RuntimeException('MEMORY_CAS_CONDITIONAL_UPDATE_FAILED');
+            }
+            $this->updateTypedProjection($recordId, (string) $row['record_type'], $content);
+            $this->event('MEMORY_RECORD_CAS_REVISED', 'memory_record', $recordId, $now, $actor, $reason, [
+                'expected_version' => $expectedCurrentVersion,
+                'new_version' => $nextVersion,
+                'content_hash' => $hash,
+            ]);
+            $this->pdo->commit();
+        } catch (\Throwable $error) {
+            if ($this->pdo->inTransaction()) $this->pdo->rollBack();
+            throw $error;
+        }
+
+        return [
+            'status' => 'CAS_UPDATED',
+            'record' => $this->getRecord($recordId, $nextVersion),
+            'observed_version' => $nextVersion,
+        ];
+    }
+
     public function getRecord(string $recordId, ?int $version = null): ?array
     {
         if ($version === null) {
