@@ -44,6 +44,8 @@ Available amount is computed independently for each resource as:
 
 `available[r] = capacity[r] - protected_reserve[r] - consumed[r]`
 
+Для `protected_obligation=true` дополнительно рассчитывается `protected_available[r] = capacity[r] - consumed[r]`, то есть защищённый резерв остаётся доступен только защищённым обязательствам. Обычная опция не может использовать эту часть бюджета. Выбор опции не резервирует и не списывает ресурс; фактическое выделение остаётся отдельной обязанностью AL-109 / runtime allocator.
+
 No resource dimensions are summed or exchanged. Unknown resources and unknown candidate costs are not represented as zero. Reserve plus consumption exceeding capacity is an invalid budget and fails before ranking.
 
 ### 2.3 Candidate option
@@ -128,7 +130,7 @@ php AGI_php/tests/al322_l2_cognitive_control_decision_engine.php
 
 The test fixture covers selection order, hard-constraint filtering, deterministic replay, protected reserves, resource dimension separation, unknown estimates, human approval, critical-risk review, external-effect handoff without execution, insufficient budgets, unknown safety, expired deadlines, duplicate identities, invalid budget snapshots, invalid cycle identity, and unknown resource costs.
 
-A test result is recorded only after the command is actually run in a PHP environment. GitHub Actions remain prohibited without the owner's separate explicit approval.
+A test result is recorded only after the command is actually run in a PHP environment. A local isolated mirror of the committed source and fixture was syntax-checked with PHP 8.4.24 and ran 34 targeted assertions successfully. This was not a repository checkout run, not a GitHub Actions run, and not an integration test. The available PHP environment did not include `pdo_sqlite`; no SQL journal was exercised. GitHub Actions remain prohibited without the owner's separate explicit approval.
 
 ## 8. Deliberately not implemented in this slice
 
