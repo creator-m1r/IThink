@@ -42,6 +42,7 @@
 | [27_FORECAST_COMBINATION_DEPENDENCE_AND_RECONCILIATION.md](27_FORECAST_COMBINATION_DEPENDENCE_AND_RECONCILIATION.md) | forecast combinations, dependence-aware pooling, proper scoring rules, probabilistic coherence, hierarchy and forecast reconciliation; AL-AR04-328 |
 | [28_FORECAST_RELIABILITY_MONITORING_CONCEPT_DRIFT_AND_ONLINE_CALIBRATION.md](28_FORECAST_RELIABILITY_MONITORING_CONCEPT_DRIFT_AND_ONLINE_CALIBRATION.md) | forecast error monitoring, concept drift, online conformal inference, calibration under covariate shift and predictive uncertainty; AL-AR04-329 |
 | [29_KNOWLEDGE_EDITING_SEQUENTIAL_INTERFERENCE_CONNECTED_PRESERVATION_AND_UPDATE_OPACITY.md](29_KNOWLEDGE_EDITING_SEQUENTIAL_INTERFERENCE_CONNECTED_PRESERVATION_AND_UPDATE_OPACITY.md) | sequential model editing and forgetting, connected-knowledge consistency, knowledge editing taxonomy, update opacity and machine unlearning; AL-AR04-330 |
+| [30_CAPABILITY_CENTRIC_EVALUATION_CONTINUAL_LEARNING_RETENTION_AND_MEASUREMENT_COMPARABILITY.md](30_CAPABILITY_CENTRIC_EVALUATION_CONTINUAL_LEARNING_RETENTION_AND_MEASUREMENT_COMPARABILITY.md) | capability-centric evaluation, continual-learning retention, reproducible task order and measurement comparability; AL-AR04-331 |
 | `03_SOURCE_CARDS/` | (будет создаваться) индивидуальные карточки источников и их связи с алгоритмами. Каталог ещё не создан, поэтому ссылка на него не оформляется как переход |
 
 ## Преобразование исторического опыта
