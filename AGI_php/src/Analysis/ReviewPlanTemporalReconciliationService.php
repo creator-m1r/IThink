@@ -80,8 +80,19 @@ final class ReviewPlanTemporalReconciliationService
                 || ($revision['verification'] ?? null) !== 'VERIFIED'
                 || !is_array($revision['route_plan'] ?? null)
                 || !is_array($revision['object_ref'] ?? null)
+                || !is_string($revision['record_id'] ?? null)
+                || !is_int($revision['revision_id'] ?? null)
+                || $revision['revision_id'] < 1
+                || count($revision['object_ref']) !== 4
+                || ($revision['object_ref']['owner_id'] ?? null) !== 'memory_core'
+                || ($revision['object_ref']['object_type'] ?? null) !== ReviewPlanPersistenceService::RECORD_TYPE
+                || ($revision['object_ref']['stable_id'] ?? null) !== $revision['record_id']
+                || ($revision['object_ref']['revision_id'] ?? null) !== $revision['revision_id']
                 || !is_string($revision['content_hash'] ?? null)
-                || preg_match('/\A[a-f0-9]{64}\z/', $revision['content_hash']) !== 1) {
+                || preg_match('/\A[a-f0-9]{64}\z/', $revision['content_hash']) !== 1
+                || !is_string($revision['plan_sha256'] ?? null)
+                || preg_match('/\A[a-f0-9]{64}\z/', $revision['plan_sha256']) !== 1
+                || !hash_equals($revision['plan_sha256'], hash('sha256', MemoryRepository::encodeCanonical($revision['route_plan'])))) {
                 $skipped++;
                 $diagnostics[] = [
                     'code' => 'HISTORICAL_ROUTE_REVISION_NOT_VERIFIED_OR_NOT_EXPOSED',
