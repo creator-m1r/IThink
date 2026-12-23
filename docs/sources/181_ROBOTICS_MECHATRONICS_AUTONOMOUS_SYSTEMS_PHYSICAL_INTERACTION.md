@@ -32,7 +32,7 @@ Standards catalogue records can change. ISO 8373:2021 currently shows revision w
 
 3. **ISO 9283:1998 — Manipulating industrial robots — Performance criteria and related test methods.** https://www.iso.org/standard/22244.html — Robot performance characteristics and test methods; verify scope and current status.
 
-4. **ISO 9409-1:2004 — Manipulating industrial robots — Mechanical interfaces — Part 1: Plates.** https://www.iso.org/standard/36599.html — Mechanical interface dimensions and interchangeability context.
+4. **ISO 9409-1:2004 — Manipulating industrial robots — Mechanical interfaces — Part 1: Plates.** https://www.iso.org/standard/36578.html — Mechanical interface dimensions and interchangeability context.
 
 5. **ISO 10218-1:2025 — Robotics — Safety requirements — Part 1: Industrial robots.** https://www.iso.org/standard/73933.html — Robot-level industrial safety requirements; edition published February 2025.
 
@@ -86,7 +86,7 @@ Standards catalogue records can change. ISO 8373:2021 currently shows revision w
 
 - The register is a research index; no standard clause-by-clause compliance assessment has been performed.
 - Obtain authorized standards and verify exact edition, amendments, corrigenda, national adoption and legal applicability.
-- The 2025 ISO 10218 series applies to industrial robots and industrial robot applications within its stated scope; service, medical, personal-care, mobile and other robot categories may require different standards.
+- The 2025 ISO 10218 series applies to industrial robots and industrial robot applications within its stated scope; service, medical, personal-care, mobile and other robot categories may require different standards. ISO 21423:2026 addresses communications/interoperability for industrial mobile robots and is explicitly not a safety standard or navigation specification. ISO 13850:2015 is under revision (ISO/WD 13850); check the current project before normative use.
 - ISO/TS 15066 must be interpreted in the context of the revised ISO 10218 series and the specific collaborative application.
 - ROS 2, MoveIt 2 and Gazebo are implementation ecosystems, not safety certification or evidence that a physical system is safe.
 - No source citation by itself validates a model, controller, trajectory or robot application.
