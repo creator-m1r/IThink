@@ -398,53 +398,52 @@ Emit bounded verdict, gap/source/snapshot manifests, observation coverage, closu
 
 **Выход:** read-only evidence-adequacy finding with exact references, observation boundaries, uncertainty and canonical owner route.
 
-## 11. Инварианты INV353-01–INV353-44
+## 11. Инварианты INV353-01–INV353-43
 
 - **INV353-01:** AL-353 audits owner-issued gap assertions; it does not generate, prioritize, merge, close or delete canonical knowledge gaps.
 - **INV353-02:** AL-353 does not generate research questions or manage curiosity portfolios owned by AL-234 and AL-272-63.
 - **INV353-03:** AL-353 does not create or maintain a second IgnoranceMap owned by AL-107.
 - **INV353-04:** AL-353 does not repeat knowledge acquisition, source crawling, extraction or admission owned by AL-243.
-- **INV353-05:** AL-353 does not repeat observation-quality or unknown-mechanism discovery owned by AL-124.
-- **INV353-06:** AL-353 does not design experiments or calculate expected information gain owned by AL-040/AL-096.
-- **INV353-07:** AL-353 does not audit semantic preservation during consolidation, which remains AL-352's responsibility.
-- **INV353-08:** Every gap verdict is pinned to an exact knowledge snapshot and gap-record version.
-- **INV353-09:** Every gap assertion has a declared proposition or target scope.
-- **INV353-10:** Every gap assertion retains the canonical owner-issued gap type.
-- **INV353-11:** An absent memory item is not automatically a negative fact.
-- **INV353-12:** An empty search result is not proof of absence unless a justified local closure contract applies.
-- **INV353-13:** Open-world domains cannot receive a global completeness or global negative verdict.
-- **INV353-14:** Closed-world/local-closure assumptions require explicit scope, owner, source universe and validity interval.
-- **INV353-15:** Not searched, searched with no result, inaccessible, timed out and not parsed remain distinct states.
-- **INV353-16:** Access denial is a coverage limitation, not evidence that the proposition is false or absent.
-- **INV353-17:** Source discovery, retrieval, extraction, normalization, quality rejection and memory admission are distinct stages.
-- **INV353-18:** Monitoring absence is not observation of a null event.
-- **INV353-19:** Monitoring coverage declares channels, variables, conditions, intervals and blind spots.
-- **INV353-20:** Temporal gaps and stale knowledge are distinct from never-acquired knowledge.
-- **INV353-21:** Selection and detection bias indicators are recorded without claiming an unidentifiable mechanism.
-- **INV353-22:** Source and language diversity are evaluated only against a declared scope; no target distribution is invented.
-- **INV353-23:** MCAR/MAR/MNAR labels require owner-supported assumptions and rationale.
-- **INV353-24:** Missingness mechanisms are not inferred solely from observed data.
-- **INV353-25:** Contradictions remain conflicts, not missing facts.
-- **INV353-26:** Uncertainty and ambiguity retain AL-107 epistemic types and are not collapsed into gaps.
-- **INV353-27:** Explicit negative evidence requires an actual negative observation or justified closed-world inference.
-- **INV353-28:** Structural blind-spot methods and residual unknown unknowns are disclosed.
-- **INV353-29:** Unknown unknowns are never claimed to be exhaustively enumerated.
-- **INV353-30:** Search saturation requires a declared universe, stopping rule and residual coverage statement.
-- **INV353-31:** Query count, result count or empty result pages alone do not prove search exhaustion.
-- **INV353-32:** Gap deduplication and identity remain owned by AL-234; AL-353 only consumes receipts.
-- **INV353-33:** Evidence supporting and countering the gap assertion is linked at the smallest claim-bearing unit.
-- **INV353-34:** Owner receipts with incompatible versions, scopes or cutoffs remain visibly conflicted.
-- **INV353-35:** Every discrepancy routes to the exact canonical owner and source evidence.
-- **INV353-36:** No aggregate coverage score can override a critical access, observability or closure failure.
-- **INV353-37:** An adequate audit verdict is bounded to the pinned snapshot, observation channels, time and domain.
-- **INV353-38:** A gap-evidence audit does not establish truth, falsity, novelty or research value.
-- **INV353-39:** AL-353 creates no canonical fact, source, question, hypothesis, experiment or memory record.
-- **INV353-40:** AL-353 does not initiate web searches, experiments, external access or physical observations.
-- **INV353-41:** Canonical gap, uncertainty, question, research and memory state remain unchanged.
-- **INV353-42:** Identical pinned inputs, receipts and audit policy produce deterministic output.
-- **INV353-43:** Downstream consumers receive explicit coverage limits and may not overstate completeness.
-- **INV353-44:** Missing required receipts yield UNKNOWN or INCOMPLETE, never implicit PASS.
-- **INV353-45:** Audit maturity is not implementation maturity; no tests are claimed before execution.
+- **INV353-05:** AL-353 does not design experiments or calculate expected information gain owned by AL-040/AL-096.
+- **INV353-06:** AL-353 does not audit semantic preservation during consolidation, which remains AL-352's responsibility.
+- **INV353-07:** Every gap verdict is pinned to an exact knowledge snapshot and gap-record version.
+- **INV353-08:** Every gap assertion has a declared proposition or target scope.
+- **INV353-09:** Every gap assertion retains the canonical owner-issued gap type.
+- **INV353-10:** An absent memory item is not automatically a negative fact.
+- **INV353-11:** An empty search result is not proof of absence unless a justified local closure contract applies.
+- **INV353-12:** Open-world domains cannot receive a global completeness or global negative verdict.
+- **INV353-13:** Closed-world/local-closure assumptions require explicit scope, owner, source universe and validity interval.
+- **INV353-14:** Not searched, searched with no result, inaccessible, timed out and not parsed remain distinct states.
+- **INV353-15:** Access denial is a coverage limitation, not evidence that the proposition is false or absent.
+- **INV353-16:** Source discovery, retrieval, extraction, normalization, quality rejection and memory admission are distinct stages.
+- **INV353-17:** Monitoring absence is not observation of a null event.
+- **INV353-18:** Monitoring coverage declares channels, variables, conditions, intervals and blind spots.
+- **INV353-19:** Temporal gaps and stale knowledge are distinct from never-acquired knowledge.
+- **INV353-20:** Selection and detection bias indicators are recorded without claiming an unidentifiable mechanism.
+- **INV353-21:** Source and language diversity are evaluated only against a declared scope; no target distribution is invented.
+- **INV353-22:** MCAR/MAR/MNAR labels require owner-supported assumptions and rationale.
+- **INV353-23:** Missingness mechanisms are not inferred solely from observed data.
+- **INV353-24:** Contradictions remain conflicts, not missing facts.
+- **INV353-25:** Uncertainty and ambiguity retain AL-107 epistemic types and are not collapsed into gaps.
+- **INV353-26:** Explicit negative evidence requires an actual negative observation or justified closed-world inference.
+- **INV353-27:** Structural blind-spot methods and residual unknown unknowns are disclosed.
+- **INV353-28:** Unknown unknowns are never claimed to be exhaustively enumerated.
+- **INV353-29:** Search saturation requires a declared universe, stopping rule and residual coverage statement.
+- **INV353-30:** Query count, result count or empty result pages alone do not prove search exhaustion.
+- **INV353-31:** Gap deduplication and identity remain owned by AL-234; AL-353 only consumes receipts.
+- **INV353-32:** Evidence supporting and countering the gap assertion is linked at the smallest claim-bearing unit.
+- **INV353-33:** Owner receipts with incompatible versions, scopes or cutoffs remain visibly conflicted.
+- **INV353-34:** Every discrepancy routes to the exact canonical owner and source evidence.
+- **INV353-35:** No aggregate coverage score can override a critical access, observability or closure failure.
+- **INV353-36:** An adequate audit verdict is bounded to the pinned snapshot, observation channels, time and domain.
+- **INV353-37:** A gap-evidence audit does not establish truth, falsity, novelty or research value.
+- **INV353-38:** AL-353 creates no canonical fact, source, question, hypothesis, experiment or memory record.
+- **INV353-39:** AL-353 does not initiate web searches, experiments, external access or physical observations.
+- **INV353-40:** Canonical gap, uncertainty, question, research and memory state remain unchanged.
+- **INV353-41:** Identical pinned inputs, receipts and audit policy produce deterministic output.
+- **INV353-42:** Downstream consumers receive explicit coverage limits and may not overstate completeness.
+- **INV353-43:** Missing required receipts yield UNKNOWN or INCOMPLETE, never implicit PASS.
+- **INV353-44:** Audit maturity is not implementation maturity; no tests are claimed before execution.
 
 ## 12. Десять временных read-only projections
 
