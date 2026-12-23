@@ -127,16 +127,19 @@ final class ReviewPlanCatalogService
             }
         }
 
+        $verifiedByRecord = [];
+        foreach ($records as $revisionRecord) {
+            if ($revisionRecord['verification'] === 'VERIFIED') {
+                $verifiedByRecord[$revisionRecord['record_id']] = ($verifiedByRecord[$revisionRecord['record_id']] ?? 0) + 1;
+            }
+        }
+
         $recordSummaries = [];
         foreach ($groups as $recordId => $group) {
             $versions = $group['versions'];
             sort($versions, SORT_NUMERIC);
             $head = (int) $group['metadata'][0]['current_version'];
-            $verifiedCount = count(array_filter(
-                $records,
-                static fn(array $item): bool => $item['record_id'] === $recordId
-                    && $item['verification'] === 'VERIFIED'
-            ));
+            $verifiedCount = $verifiedByRecord[$recordId] ?? 0;
             $unexpectedRevision = $head !== 1 || count($versions) !== 1 || $versions !== [1];
             $recordSummaries[] = [
                 'record_id' => $recordId,
