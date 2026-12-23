@@ -305,3 +305,5 @@ Research index registration
 | [175_METACOGNITION_CONFIDENCE_CALIBRATION_ERROR_MONITORING_COGNITIVE_INTEGRITY.md](175_METACOGNITION_CONFIDENCE_CALIBRATION_ERROR_MONITORING_COGNITIVE_INTEGRITY.md) | Метакогниция, мониторинг ошибок, калибровка уверенности, селективное предсказание, проверка и целостность когнитивных процессов; AL-AR04-587 |
 
 | [176_CONTINUAL_LEARNING_EXPERIENCE_INTEGRATION_KNOWLEDGE_ACQUISITION_GOVERNED_ADAPTATION.md](176_CONTINUAL_LEARNING_EXPERIENCE_INTEGRATION_KNOWLEDGE_ACQUISITION_GOVERNED_ADAPTATION.md) | Непрерывное обучение, забывание, перенос знаний, извлечение алгоритмов и навыков, оценка сохранения компетенций и управляемая адаптация; AL-AR04-588 |
+
+| [177_SCIENTIFIC_INQUIRY_ACTIVE_DISCOVERY_EXPERIMENT_DESIGN_EVIDENCE_SYNTHESIS.md](177_SCIENTIFIC_INQUIRY_ACTIVE_DISCOVERY_EXPERIMENT_DESIGN_EVIDENCE_SYNTHESIS.md) | Научное исследование, активный поиск, экспериментальный дизайн, причинный вывод, воспроизводимость и синтез доказательств; AL-AR04-589 |
