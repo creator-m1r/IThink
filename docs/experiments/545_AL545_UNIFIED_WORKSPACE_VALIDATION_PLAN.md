@@ -593,3 +593,10 @@ Scenarios use controlled fixtures and mock consumers. They do not execute extern
 - Workspace state is reconstructible as a derived view.
 - No consciousness or runtime implementation claim is made.
 - All scenarios remain NOT_STARTED until actually executed.
+
+### EXP-545-084
+
+- **Status:** NOT_STARTED
+- **Purpose:** Verify that all workspace functions use one logical coordination contract while canonical ownership, local processing autonomy, provenance and policy boundaries remain intact across a multi-task integration fixture.
+- **Evidence:** end-to-end event fixture, canonical owner references, task scopes, consumer traces, versioned snapshots, access decisions and audit lineage.
+- **Failure condition:** creation of parallel ontology/memory/agent, cross-task contamination, hidden context loss, authority escalation or irreproducible reconstruction.
