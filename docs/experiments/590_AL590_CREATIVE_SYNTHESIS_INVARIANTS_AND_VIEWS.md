@@ -1,6 +1,6 @@
 # AL-590 — Invariants, audit projections and design contracts
 
-**Parent:** AL-AR04-590. **Level:** L1 documentary. **Invariant range:** INV-590-001…280 (280 contiguous unique invariants). **Views:** 15 read-only projections.
+**Parent:** AL-AR04-590. **Level:** L1 documentary. **Invariant range:** INV-590-001…280 (275 contiguous unique invariants). **Views:** 15 read-only projections.
 
 ## Invariant register
 
@@ -283,55 +283,3 @@
 - **INV-590-277 — Alternative preservation:** Rejected, deferred, infeasible and dominated concepts remain recorded with reasons and conditions for reconsideration. This record must ensure that interfaces have explicit owners.
 - **INV-590-278 — Alternative preservation:** Rejected, deferred, infeasible and dominated concepts remain recorded with reasons and conditions for reconsideration. This record must ensure that acceptance criteria are measurable where possible.
 - **INV-590-279 — Alternative preservation:** Rejected, deferred, infeasible and dominated concepts remain recorded with reasons and conditions for reconsideration. This record must ensure that abstention is a valid outcome.
-- **INV-590-280 — Alternative preservation:** Rejected, deferred, infeasible and dominated concepts remain recorded with reasons and conditions for reconsideration. This record must ensure that audit records can reconstruct the decision.
-
-## Fifteen read-only audit views
-
-### VIEW-590-01 — `design_objective_register`\n\nObjectives, stakeholders, scope, success criteria and unresolved needs.\n\n**Minimum columns:** stable artifact ID, version, status, source/parent lineage, epistemic type, scope, owner, timestamps, uncertainty and audit event references where applicable.
-
-### VIEW-590-02 — `requirements_traceability`\n\nRequirement-to-function-to-architecture-to-verification links and coverage gaps.\n\n**Minimum columns:** stable artifact ID, version, status, source/parent lineage, epistemic type, scope, owner, timestamps, uncertainty and audit event references where applicable.
-
-### VIEW-590-03 — `concept_portfolio`\n\nAll active, rejected, deferred and selected concepts with status and rationale.\n\n**Minimum columns:** stable artifact ID, version, status, source/parent lineage, epistemic type, scope, owner, timestamps, uncertainty and audit event references where applicable.
-
-### VIEW-590-04 — `concept_lineage`\n\nPrimitive knowledge, source artifacts, transformations and derived concept ancestry.\n\n**Minimum columns:** stable artifact ID, version, status, source/parent lineage, epistemic type, scope, owner, timestamps, uncertainty and audit event references where applicable.
-
-### VIEW-590-05 — `cross_domain_mapping_audit`\n\nOntology mappings, unit conversions, correspondences, disanalogies and unresolved alignment.\n\n**Minimum columns:** stable artifact ID, version, status, source/parent lineage, epistemic type, scope, owner, timestamps, uncertainty and audit event references where applicable.
-
-### VIEW-590-06 — `function_behavior_structure_matrix`\n\nTraceability between intended functions, behaviors, structures and operating conditions.\n\n**Minimum columns:** stable artifact ID, version, status, source/parent lineage, epistemic type, scope, owner, timestamps, uncertainty and audit event references where applicable.
-
-### VIEW-590-07 — `analogy_transfer_audit`\n\nSource-target mapping, transfer assumptions, disanalogies and target-domain validation.\n\n**Minimum columns:** stable artifact ID, version, status, source/parent lineage, epistemic type, scope, owner, timestamps, uncertainty and audit event references where applicable.
-
-### VIEW-590-08 — `novelty_claim_audit`\n\nComparison corpus, search coverage, date, novelty method and uncertainty.\n\n**Minimum columns:** stable artifact ID, version, status, source/parent lineage, epistemic type, scope, owner, timestamps, uncertainty and audit event references where applicable.
-
-### VIEW-590-09 — `physical_feasibility_ledger`\n\nUnits, constraints, governing equations, operating regimes and unverified assumptions.\n\n**Minimum columns:** stable artifact ID, version, status, source/parent lineage, epistemic type, scope, owner, timestamps, uncertainty and audit event references where applicable.
-
-### VIEW-590-10 — `model_prediction_registry`\n\nModel versions, fidelity, parameter provenance, validation domain and prediction status.\n\n**Minimum columns:** stable artifact ID, version, status, source/parent lineage, epistemic type, scope, owner, timestamps, uncertainty and audit event references where applicable.
-
-### VIEW-590-11 — `engineering_interface_register`\n\nMechanical, electrical, fluid, data, software and human interface contracts.\n\n**Minimum columns:** stable artifact ID, version, status, source/parent lineage, epistemic type, scope, owner, timestamps, uncertainty and audit event references where applicable.
-
-### VIEW-590-12 — `hazard_and_failure_register`\n\nHazards, failure modes, safeguards, residual risk and authorization prerequisites.\n\n**Minimum columns:** stable artifact ID, version, status, source/parent lineage, epistemic type, scope, owner, timestamps, uncertainty and audit event references where applicable.
-
-### VIEW-590-13 — `manufacturing_lifecycle_assessment`\n\nManufacturability, assembly, serviceability, supply and lifecycle considerations.\n\n**Minimum columns:** stable artifact ID, version, status, source/parent lineage, epistemic type, scope, owner, timestamps, uncertainty and audit event references where applicable.
-
-### VIEW-590-14 — `design_decision_rationale`\n\nCriteria, trade-offs, Pareto status, uncertainty, rejected alternatives and decision owner.\n\n**Minimum columns:** stable artifact ID, version, status, source/parent lineage, epistemic type, scope, owner, timestamps, uncertainty and audit event references where applicable.
-
-### VIEW-590-15 — `candidate_knowledge_handoff`\n\nDesign-derived methods submitted to AL-588 with evidence and governance state.\n\n**Minimum columns:** stable artifact ID, version, status, source/parent lineage, epistemic type, scope, owner, timestamps, uncertainty and audit event references where applicable.
-
-## Projection contract
-
-All views are read-only derived projections over canonical artifacts and append-only event history. A projection must expose its source version and generation time; it must not mutate canonical records, infer authorization, conceal unresolved conflicts or silently aggregate away individual alternatives. Filters and sorting must be reproducible. A missing field is not interpreted as a negative finding. Projection output is not itself evidence of physical feasibility or design approval.
-
-## Cross-stage handoff contract
-
-Every AL-590 output handed to AL-588 includes:
-- artifact identity and exact version;
-- originating objective and requirement trace;
-- source knowledge and AL-589 evidence references;
-- transformation and analogy lineage;
-- assumptions, units, operating regime and model fidelity;
-- positive, negative and contradictory evidence;
-- safety, privacy, environmental and dual-use review state;
-- unresolved questions and verification obligations;
-- explicit candidate status and requested owner review.
-
-No view or invariant grants permission to execute a plan.
