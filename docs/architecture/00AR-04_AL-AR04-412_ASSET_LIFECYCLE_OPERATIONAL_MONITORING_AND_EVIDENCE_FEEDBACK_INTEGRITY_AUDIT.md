@@ -267,7 +267,7 @@ Emit bounded, versioned events, discrepancies, stale assumptions, evidence gaps 
 ### AL412.36 — Emit lifecycle integrity dossier
 Return exact state reconstruction, event lineage, monitoring coverage, data-quality limitations, model discrepancies, interventions, open findings and authority referrals.
 
-## 11. Invariants INV412-01–INV412-46
+## 11. Invariants INV412-01–INV412-47
 
 1. **INV412-01:** Every lifecycle record is bound to an exact asset or explicitly declared asset class and scope.
 2. **INV412-02:** Asset identity, hierarchy position and configuration epoch are explicit and temporally bounded.
