@@ -16,7 +16,7 @@
 4. **Lazer et al. (2014). The Parable of Google Flu: Traps in Big Data Analysis. Science, 343(6176), 1203–1205.** https://doi.org/10.1126/science.1248506  
    Релевантность: высокое качество подгонки/доступность больших данных не исключают смещения, деградацию внешней валидности и систематические ошибки.
 
-5. **Testing for ontological errors in probabilistic forecasting models of natural systems (2014).** https://doi.org/10.1016/j.ecolmodel.2014.04.013  
+5. **Testing for ontological errors in probabilistic forecasting models of natural systems (2014).** https://doi.org/10.1073/pnas.1410183111  
    Релевантность: проверка вероятностных моделей может выявлять ошибки онтологических предпосылок и неполноту представления неопределённости; тест зависит от выбранных наблюдений и модели.
 
 6. **Gelman, Meng & Stern (1996). Posterior Predictive Assessment of Model Fitness via Realized Discrepancies. Statistica Sinica, 6, 733–760.** https://www3.stat.sinica.edu.tw/statistica/j6n4/j6n41/j6n41.htm  
@@ -28,10 +28,10 @@
 8. **Ernala et al. (2019). Methodological Gaps in Predicting Mental Health States from Social Media: Triangulating Diagnostic Signals. CHI.** https://doi.org/10.1145/3290605.3300364  
    Релевантность: proxy signals и внутренняя валидность могут не переноситься на целевую популяцию из-за sampling bias и construct validity.
 
-9. **Monfardini, Salamon & Barcellos (2023). Use of Competency Questions in Ontology Engineering: a Survey.** https://doi.org/10.1007/978-3-031-47243-5_4  
+9. **Monfardini, Salamon & Barcellos (2023). Use of Competency Questions in Ontology Engineering: a Survey.** https://doi.org/10.1007/978-3-031-47262-6_3  
    Релевантность: competency questions помогают определять scope и оценивать концептуализацию, но практика их формулирования и управления сама создаёт методологические трудности.
 
-10. **A conceptual model for ontology quality assessment (2023). Semantic Web / IOS Press.** https://doi.org/10.3233/SW-233393  
+10. **Wilson et al. (2023). A conceptual model for ontology quality assessment: A systematic review. Semantic Web.** https://doi.org/10.3233/SW-233393  
     Релевантность: functional completeness относительно контекста использования и требований; completeness не является абсолютным свойством онтологии вне intended use.
 
 ## 2. Синтез
