@@ -295,6 +295,12 @@ final class ScientificAssessmentSnapshotPersistenceService
                 || !isset($nodes[ExactDependencyIndex::objectRefKey($edge['to_object_ref'])])
                 || !is_string($edge['edge_id'] ?? null)
                 || preg_match('/\A[a-f0-9]{64}\z/', $edge['edge_id']) !== 1
+                || !is_string($edge['manifest_record_id'] ?? null)
+                || trim($edge['manifest_record_id']) === ''
+                || !is_int($edge['manifest_revision'] ?? null)
+                || $edge['manifest_revision'] < 1
+                || !is_string($edge['manifest_content_hash'] ?? null)
+                || preg_match('/\A[a-f0-9]{64}\z/', $edge['manifest_content_hash']) !== 1
                 || isset($edgeIds[$edge['edge_id']])) {
                 throw new InvalidArgumentException('AL27281_GRAPH_EDGE_INVALID');
             }
@@ -387,25 +393,21 @@ final class ScientificAssessmentSnapshotPersistenceService
         }
         $edgeManifestIds = [];
         foreach ($assessment['graph']['edges'] as $edge) {
-            if (is_string($edge['manifest_record_id'] ?? null)
-                && is_int($edge['manifest_revision'] ?? null)) {
-                $key = $edge['manifest_record_id'] . ':' . $edge['manifest_revision'];
-                $edgeManifestIds[$key] = true;
-                if (!isset($manifestIds[$key])) {
-                    throw new InvalidArgumentException('AL27281_DEPENDENCY_MANIFEST_PROVENANCE_INCOMPLETE');
+            $key = $edge['manifest_record_id'] . ':' . $edge['manifest_revision'];
+            $edgeManifestIds[$key] = true;
+            if (!isset($manifestIds[$key])) {
+                throw new InvalidArgumentException('AL27281_DEPENDENCY_MANIFEST_PROVENANCE_INCOMPLETE');
+            }
+            $provided = null;
+            foreach ($provenance['dependency_manifests'] as $manifest) {
+                if ($manifest['record_id'] . ':' . $manifest['revision_id'] === $key) {
+                    $provided = $manifest;
+                    break;
                 }
-                $provided = null;
-                foreach ($provenance['dependency_manifests'] as $manifest) {
-                    if ($manifest['record_id'] . ':' . $manifest['revision_id'] === $key) {
-                        $provided = $manifest;
-                        break;
-                    }
-                }
-                if ($provided === null
-                    || !is_string($edge['manifest_content_hash'] ?? null)
-                    || !hash_equals($provided['content_hash'], $edge['manifest_content_hash'])) {
-                    throw new InvalidArgumentException('AL27281_DEPENDENCY_MANIFEST_HASH_MISMATCH');
-                }
+            }
+            if ($provided === null
+                || !hash_equals($provided['content_hash'], $edge['manifest_content_hash'])) {
+                throw new InvalidArgumentException('AL27281_DEPENDENCY_MANIFEST_HASH_MISMATCH');
             }
         }
         if (count($edgeManifestIds) !== count($manifestIds)) {
