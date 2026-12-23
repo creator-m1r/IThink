@@ -1820,3 +1820,14 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Scope: read-only audit of a specific process plan's operation graph, workpiece-state continuity, machine/resource envelope compatibility, material/blank, tooling/fixture/setup, NC/CAM/postprocessor/controller, process parameters, personnel, facility/utilities, inspection readiness, quality holds, resource concurrency and snapshot freshness.
 - Ownership: AL-027 plans; AL-028 dispatches and coordinates runtime; AL-242 owns operations research/resource optimization; AL-402 owns statistical process capability; AL-403 owns quality holds/nonconformance; AL-404 owns engineering configuration. AL-405 consumes their evidence and cannot plan, optimize, reserve, dispatch, actuate or authorize production.
 - EXP-318: 84 authored scenarios, NOT_STARTED. Owner review NOT_STARTED; runtime API/schema inspection NOT_STARTED; implementation NOT_IMPLEMENTED; fixtures NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED. GitHub Actions/CI not run.
+
+
+## AL-AR04-406 — Manufacturing Physical-Model Applicability, Process Regime & Transformation Evidence Integrity Audit
+
+- Architecture: `docs/architecture/00AR-04_AL-AR04-406_MANUFACTURING_PHYSICAL_MODEL_APPLICABILITY_AND_TRANSFORMATION_EVIDENCE_INTEGRITY_AUDIT.md`.
+- 36 algorithms AL406.01–AL406.36; 44 invariants INV406-01–INV406-44; 10 transient read-only projections; EXP-319 contains 84 scenarios T319-001–T319-084.
+- Research 105: NASA-STD-7009B model/simulation credibility; NIST additive-manufacturing model validation; NIST inverse machining shear-stress estimation; ISO 23247 manufacturing digital-twin framework and 2026 composition part.
+- Scope: read-only audit of physical-model applicability to an exact manufacturing intended use, product feature, material lot/state, operation, machine/setup, process regime, initial/boundary conditions, model domain, validation evidence, observation operator, metrology uncertainty and physical transformation claims.
+- Non-duplication: AL-136/140/215 own physical modeling/laws/constitutive reasoning; AL-200 owns multi-fidelity simulation and experiment calibration; AL-272-44 owns generic model construction and V&V; AL-327 owns causal discovery; AL-380 owns mechanism-feature evidence. AL-406 consumes these owner contracts; it does not implement a physics engine or solver.
+- AL-402 remains process capability owner; AL-403 quality holds; AL-404 product baseline; AL-405 process plan/resource readiness; AL-386 authority.
+- EXP-319: 84 authored scenarios, NOT_STARTED. Owner review NOT_STARTED; runtime API/schema inspection NOT_STARTED; implementation NOT_IMPLEMENTED; fixtures NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED. GitHub Actions/CI not run.
