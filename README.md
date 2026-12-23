@@ -1075,3 +1075,12 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Научные основания: Huber (2024), causal discovery; Morioka & Hyvärinen (ICML 2024), identifiability of causal representations; Choo et al. (AISTATS 2024), off-target interventions; Elahi et al. (ICML 2024), adaptive experimental design; De Lara (2025), counterfactual semantics; Bulbulia (2024), causal diagrams/confounding; Hernán et al. (JAMA 2024), observational causal inference.
 - Research 26: `docs/sources/26_CAUSAL_DISCOVERY_IDENTIFIABILITY_INTERVENTIONS_AND_COUNTERFACTUAL_SEMANTICS.md`.
 - EXP-238: NOT_STARTED. Реализация, fixtures, тесты, benchmark и независимая валидация не заявляются. GitHub Actions/CI не запускались.
+
+## AL-AR04-328 — интеграция прогнозов, учёт зависимости и согласование
+
+- Спецификация: `docs/architecture/00AR-04_AL-AR04-328_FORECAST_INTEGRATION_DEPENDENCE_AWARE_COMBINATION_AND_COHERENCE_RECONCILIATION.md`.
+- 34 алгоритма AL328.01–AL328.34; 40 инвариантов INV328-01–INV328-40; 72 сценария T239-001–T239-072 в EXP-239; 10 логических структур данных.
+- AL-328 интегрирует совместимые прогнозы, проверяет общий target/estimand/origin/horizon/evidence cutoff, оценивает зависимость ошибок и реальное разнообразие источников, сравнивает простые и сложные комбинации, сохраняет мультимодальность и хвостовые риски, отдельно выполняет forecast reconciliation для математически связанных величин.
+- Граница ответственности: AL-247 создаёт и ведёт жизненный цикл исходных прогнозов; AL-328 отвечает за их совместимость, комбинацию и reconciliation; AL-164 — оценка скрытого состояния; AL-166/207 — временные сетки и отношения; AL-327 — причинные механизмы; AL-250 — оценка переносимости estimator; AL-243 — admission в canonical World Model; AL-129/130 — provenance/reconciliation.
+- Research 27: `docs/sources/27_FORECAST_COMBINATION_DEPENDENCE_AND_RECONCILIATION.md`.
+- EXP-239: NOT_STARTED. Реализация, fixtures, тесты, benchmark и независимая валидация не заявляются. GitHub Actions/CI не запускались.
