@@ -56,7 +56,7 @@ Companion to [AL-AR04-448](../architecture/00AR-04_AL-AR04-448_PREDICTIVE_SIMULA
 50. AL-439/440/441 retain attention, working memory and executive control.
 51. AL-448 may propose canonical corrections but cannot silently apply them.
 52. Every model correction preserves prior versions, evidence and rollback lineage.
-53. Model applicability is bounded by a tested envelope.
+53. Model applicability is bounded by an envelope of exact tested model versions, methods, target conditions and evidence.
 54. Transfer to another domain, scale or population requires target-specific evidence.
 55. Simulation-to-reality gaps are explicitly assessed.
 56. Simulation success never certifies deployment safety.
@@ -66,7 +66,6 @@ Companion to [AL-AR04-448](../architecture/00AR-04_AL-AR04-448_PREDICTIVE_SIMULA
 60. Unknown and inconclusive results remain explicit.
 61. All validation scenarios start NOT_STARTED until actually executed.
 62. CI and GitHub Actions are not required or implied by this specification.
-63. Every claim about model capability is bounded by exact tested versions and conditions.
 64. Counterfactual conclusions report dependence on structural assumptions.
 
 ## 10 read-only projections
