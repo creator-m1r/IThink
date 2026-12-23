@@ -5,7 +5,7 @@
 
 ## 1. Purpose
 
-This plan defines 81 discriminating scenarios for identity, representation lineage, scoped equivalence, invariance, loss, scale, time, provenance and owner governance. The scenarios are not executed. They do not prove implementation, operational readiness or physical correspondence.
+This plan defines 72 discriminating scenarios for identity, representation lineage, scoped equivalence, invariance, loss, scale, time, provenance and owner governance. The scenarios are not executed. They do not prove implementation, operational readiness or physical correspondence.
 
 ## 2. Required fixture record
 
@@ -499,7 +499,7 @@ Missing required fields produce BLOCKED/NOT_COMPARABLE, never implicit success.
 - **G7 — Governance:** no canonical writes or owner bypass occurred.
 - **G8 — Reproducibility:** independent reviewer can reproduce the decision from preserved inputs.
 
-Passing a gate is limited to the tested scope. The 81 planned scenarios do not imply that any gate has passed.
+Passing a gate is limited to the tested scope. The 72 planned scenarios do not imply that any gate has passed.
 
 ## 6. Metrics
 
