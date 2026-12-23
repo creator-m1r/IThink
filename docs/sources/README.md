@@ -226,3 +226,6 @@
 
 
 - [110_ENGINEERING_ASSURANCE_CASE_ARGUMENT_EVIDENCE_INDEPENDENT_REVIEW.md](110_ENGINEERING_ASSURANCE_CASE_ARGUMENT_EVIDENCE_INDEPENDENT_REVIEW.md) — engineering assurance cases, argument structure, evidence provenance and independent review (AL-AR04-411).
+
+
+- [111_ASSET_LIFECYCLE_OPERATIONAL_MONITORING_AND_FEEDBACK_INTEGRITY.md](111_ASSET_LIFECYCLE_OPERATIONAL_MONITORING_AND_FEEDBACK_INTEGRITY.md) — system and asset lifecycle, condition monitoring, technical data/configuration history and operational evidence feedback (AL-AR04-412).

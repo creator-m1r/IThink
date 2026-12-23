@@ -1881,3 +1881,14 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Scope: read-only audit of claim/argument/evidence/context/assumption/warrant/defeater structure, provenance, applicability, independence, counterevidence, requirement coverage, review findings, lifecycle changes and decision authority.
 - Non-duplication: AL-407–410 own domain evidence; AL-411 audits the integrated assurance case; AL-386 retains risk acceptance and operational authority. AL-411 does not prove physical truth, certify compliance, calculate risk or authorize operation.
 - Owner review NOT_STARTED; runtime API/schema inspection NOT_STARTED; implementation NOT_IMPLEMENTED; fixtures NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED. GitHub Actions/CI not run.
+
+
+## AL-AR04-412 — Asset Lifecycle, Operational Monitoring & Evidence Feedback Integrity Audit
+
+- Architecture: `docs/architecture/00AR-04_AL-AR04-412_ASSET_LIFECYCLE_OPERATIONAL_MONITORING_AND_EVIDENCE_FEEDBACK_INTEGRITY_AUDIT.md`.
+- 36 algorithms AL412.01–AL412.36; 47 invariants INV412-01–INV412-47; 10 transient read-only projections; EXP-325 contains 84 authored scenarios T325-001–T325-084.
+- Research 111: ISO/IEC/IEEE 15288:2023 (tailorable lifecycle process framework); ISO 55000:2024 (asset-management principles); ISO 17359:2018 (condition-monitoring programme guidance); NASA technical-data management guidance.
+- Scope: read-only lifecycle event integrity, configuration reconstruction, monitoring data quality, model-observation discrepancy, maintenance/repair genealogy, change impact and evidence feedback.
+- Non-duplication: AL-407–410 own domain evidence; AL-411 owns integrated assurance-case integrity; AL-412 owns chronological lifecycle and operational feedback. AL-386 retains risk acceptance and operational authority.
+- AL-412 does not diagnose root cause, calculate remaining life, prescribe maintenance, approve repair or authorize return to service.
+- Owner review NOT_STARTED; runtime API/schema inspection NOT_STARTED; implementation NOT_IMPLEMENTED; fixtures NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED. GitHub Actions/CI not run.
