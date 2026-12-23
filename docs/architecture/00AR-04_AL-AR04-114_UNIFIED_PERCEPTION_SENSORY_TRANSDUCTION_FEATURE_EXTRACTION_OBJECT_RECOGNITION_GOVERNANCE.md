@@ -1176,3 +1176,8 @@ END FUNCTION
 ## AL-512 interface contract — reality correspondence qualification
 
 AL-114 remains owner of sensory transduction, feature extraction and object-recognition candidates. AL-512 consumes qualified perceptual outputs with sensor/source provenance and declared detection limits. A perceptual label is not by itself proof of a physical property, identity, causal mechanism or measurement result; AL-512 only qualifies the claim/evidence route and does not process raw signals.
+
+
+## AL-513 interface contract — cross-representation identity and invariance
+
+AL-114 remains owner of raw sensory processing, feature extraction, segmentation and object-recognition candidates. AL-513 consumes qualified perception outputs and source revisions; it does not inspect raw signals, create a competing recognition model or turn a representation match into a physical identity claim.
