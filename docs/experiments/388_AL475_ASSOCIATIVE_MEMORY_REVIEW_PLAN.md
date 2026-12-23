@@ -1,7 +1,7 @@
 # EXP-388 — План исследовательской проверки AL-475
 
 **Статус:** NOT_STARTED. **Тип:** документальный обзор и архитектурная проверка.  
-**Пакет:** AL-AR04-475; 36 evidence-analysis algorithms, 74 invariants, 10 read-only evidence views.
+**Пакет:** AL-AR04-475; 36 evidence-analysis algorithms, 86 invariants, 10 read-only evidence views.
 
 ## Цель
 
