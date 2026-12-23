@@ -1056,3 +1056,12 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Научные основания: Vector-HaSH и scaffolded associative/episodic memory (Chandra et al., Nature, 2025); композиционная память и replay (Bakermans et al., Nature Neuroscience, 2025); человеческое associative recognition (To et al., Nature Communications, 2025); associative memory models (Ravichandran et al., 2024); взаимодействие capacity/sparsity/sequence (Noh et al., 2026); relational luring (Ichien et al., 2023).
 - Research 24: `docs/sources/24_ASSOCIATIVE_MEMORY_PATTERN_COMPLETION_SEPARATION_AND_RELATIONAL_ACCESS.md`.
 - EXP-236: NOT_STARTED. Реализация, fixtures, тесты, benchmark и независимая валидация не заявляются. GitHub Actions/CI не запускались.
+
+## AL-AR04-326 — управление иерархической абстракцией и границами применимости
+
+- Спецификация: `docs/architecture/00AR-04_AL-AR04-326_HIERARCHICAL_ABSTRACTION_GOVERNANCE_INVARIANCE_AND_APPLICABILITY.md`.
+- 32 алгоритма AL326.01–AL326.32; 36 инвариантов INV326-01–INV326-36; 60 сценариев T237-001–T237-060 в EXP-237; 8 семейств логических структур данных.
+- AL-326 не создаёт категории и понятия заново (AL-179), не выполняет аналогическое отображение (AL-180), не извлекает утверждения/отношения и не допускает их в модель мира (AL-243), не владеет физической консолидацией памяти (AL-245). Его ответственность — проверка уровня абстракции, инвариантов, applicability envelope, abstraction loss, task-conditioned projections, уровней переноса и предложений обратимого пересмотра.
+- Научные основания: hierarchical abstraction from sequences (Wu et al., CogSci 2024); categorization systems review (Minda et al., Nature Reviews Psychology 2024); flexible conceptual representations (Truman & Kutas, Cognitive Science 2024); disentangled representations for causal cognition (Torresan & Baltieri, 2024); generalization levels (Rohlfs, Neurocomputing 2025); limitations of invariance-based causal representation learning (Bing et al., 2023).
+- Research 25: `docs/sources/25_ABSTRACTION_HIERARCHICAL_CONCEPTS_INVARIANCE_AND_APPLICABILITY.md`.
+- EXP-237: NOT_STARTED. Реализация, fixtures, тесты, benchmark и независимая валидация не заявляются. GitHub Actions/CI не запускались.
