@@ -497,3 +497,4 @@ Research index registration
 ## Research 226 — Computational Self-Models, Competence Awareness and Introspective Evidence
 
 - [Research 226](226_COMPUTATIONAL_SELF_MODELS_COMPETENCE_AWARENESS_INTROSPECTIVE_EVIDENCE.md) — 8 sources on computational metacognitive architectures, competence awareness in novel tasks, behavioral self-assessment, introspective mechanism probes, NIST risk governance and W3C provenance; AL-AR04-634.
+- [Research 227 — Learning Evidence Integrity, Lifelong-Agent Evaluation and Skill Transfer Assurance](227_LEARNING_EVIDENCE_INTEGRITY_LIFELONG_AGENT_EVALUATION_SKILL_TRANSFER_ASSURANCE.md) — 8 sources on path-dependent lifelong-agent evaluation, skill quality/trajectory/outcome separation, online-learning attribution, evaluation overfitting, and stability/plasticity; supplements Research 176 for AL-AR04-635.
