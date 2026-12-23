@@ -881,3 +881,8 @@ AL-528 records the computation trace, model versions, decision and plan referenc
 ## AL-528 interface — learning and execution provenance
 
 AL-528 records the computation trace, model versions, decision and plan references, authorization links and execution evidence needed to reconstruct an experience. AL-144 retains ownership of internal-computation and execution provenance. A logged proposal is not an executed action; execution is not proof of outcome efficacy.
+
+
+## AL-529 interface — skill execution provenance
+
+Every invocation references Skill ID/version, Task ID, Working State revision, Execution ID, inputs, outputs, tool calls, authorization, state transitions and deviations. AL-144 retains execution and computation provenance; a proposed operation is not an executed operation.
