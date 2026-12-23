@@ -337,7 +337,7 @@ Do not implement automatic lease expiry, cross-host locking, a new database, a n
 
 - Architecture procedures: 22.
 - Invariants: 38.
-- EXP-213: 40 planned scenarios, NOT_STARTED.
+- EXP-213: 56 planned scenarios, NOT_STARTED.
 - Multi-process harness: NOT_IMPLEMENTED.
 - Supervisor evidence verifier: NOT_IMPLEMENTED.
 - Adapter capability declarations: NOT_IMPLEMENTED.
