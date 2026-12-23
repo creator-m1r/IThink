@@ -44,6 +44,12 @@
     },
     {
       "$ref": "#/$defs/ValidationAssessmentReceipt"
+    },
+    {
+      "$ref": "#/$defs/PolicyBundleRecord"
+    },
+    {
+      "$ref": "#/$defs/PolicyExceptionBinding"
     }
   ],
   "$defs": {
@@ -1835,7 +1841,7 @@
               "$ref": "#/$defs/Digest"
             },
             "policyRef": {
-              "$ref": "#/$defs/EvidenceRef"
+              "$ref": "#/$defs/PolicyBundleRef"
             },
             "trustStoreRef": {
               "$ref": "#/$defs/EvidenceRef"
@@ -1948,6 +1954,842 @@
             },
             "supersedesAssessmentRef": {
               "$ref": "#/$defs/EvidenceRef"
+            }
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "PolicyBundleRef": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/EvidenceRef"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "recordKind": {
+              "const": "PolicyBundleRecord"
+            }
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "PolicyScope": {
+      "type": "object",
+      "required": [
+        "repositoryScopes",
+        "artifactClasses",
+        "transitions",
+        "environments",
+        "riskClasses",
+        "ownerDomains"
+      ],
+      "properties": {
+        "repositoryScopes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "artifactClasses": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "SOURCE",
+              "TEST",
+              "API_INTERFACE",
+              "SCHEMA",
+              "MIGRATION",
+              "CONFIGURATION",
+              "POLICY",
+              "WORKFLOW",
+              "DEPENDENCY",
+              "MODEL_DATA",
+              "BUILD",
+              "RELEASE",
+              "DEPLOYMENT",
+              "OTHER"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "transitions": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "PREPARE",
+              "REVIEW",
+              "APPROVE",
+              "MERGE",
+              "BUILD",
+              "RELEASE",
+              "MIGRATE",
+              "DEPLOY",
+              "ROLLBACK",
+              "OTHER"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "environments": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "LOCAL",
+              "DEVELOPMENT",
+              "STAGING",
+              "PRODUCTION",
+              "OTHER_EXPLICIT"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "riskClasses": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "C0",
+              "C1",
+              "C2",
+              "C3",
+              "C4",
+              "C5",
+              "C6",
+              "C7"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "ownerDomains": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "subjectClasses": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "explicitWildcard": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "PolicyCondition": {
+      "type": "object",
+      "required": [
+        "nodeType",
+        "operator"
+      ],
+      "properties": {
+        "nodeType": {
+          "enum": [
+            "PREDICATE",
+            "ALL",
+            "ANY",
+            "NOT"
+          ]
+        },
+        "operator": {
+          "enum": [
+            "EXISTS",
+            "EQ",
+            "NE",
+            "IN",
+            "NOT_IN",
+            "GT",
+            "GTE",
+            "LT",
+            "LTE",
+            "REF_EQUALS",
+            "DIGEST_EQUALS",
+            "AGE_WITHIN",
+            "IS_AUTHENTICATED",
+            "IS_AUTHORIZED",
+            "HAS_EVIDENCE",
+            "IS_FRESH",
+            "IS_REVOKED"
+          ]
+        },
+        "subjectPath": {
+          "type": "string",
+          "pattern": "^(/[^/]+)+$"
+        },
+        "operandType": {
+          "enum": [
+            "STRING",
+            "NUMBER",
+            "BOOLEAN",
+            "STRING_ARRAY",
+            "NUMBER_ARRAY",
+            "DIGEST",
+            "REFERENCE",
+            "DURATION_SECONDS"
+          ]
+        },
+        "stringOperand": {
+          "type": "string"
+        },
+        "numberOperand": {
+          "type": "number"
+        },
+        "booleanOperand": {
+          "type": "boolean"
+        },
+        "stringOperands": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "numberOperands": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "digestOperand": {
+          "$ref": "#/$defs/Digest"
+        },
+        "referenceOperand": {
+          "$ref": "#/$defs/EvidenceRef"
+        },
+        "durationSeconds": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "children": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PolicyCondition"
+          },
+          "minItems": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "PolicyRule": {
+      "type": "object",
+      "required": [
+        "ruleId",
+        "ruleVersion",
+        "domain",
+        "scope",
+        "priorityClass",
+        "effect",
+        "condition",
+        "unknownBehavior",
+        "ownerRef",
+        "rationale",
+        "waivable",
+        "mandatory"
+      ],
+      "properties": {
+        "ruleId": {
+          "type": "string",
+          "pattern": "^[A-Z0-9][A-Z0-9._-]{2,100}$"
+        },
+        "ruleVersion": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+        },
+        "domain": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scope": {
+          "$ref": "#/$defs/PolicyScope"
+        },
+        "priorityClass": {
+          "enum": [
+            "P0_CONSTITUTION_IDENTITY_SAFETY",
+            "P1_BINDING_LAW_RIGHTS",
+            "P2_CANONICAL_OWNER_GOVERNANCE",
+            "P3_PROJECT_REPOSITORY",
+            "P4_CHANGE_SPECIFIC",
+            "P5_ADVISORY"
+          ]
+        },
+        "effect": {
+          "enum": [
+            "REQUIRE_EVIDENCE",
+            "REQUIRE_CHECK",
+            "REQUIRE_OWNER_REVIEW",
+            "REQUIRE_HUMAN_DECISION",
+            "PROHIBIT",
+            "BLOCK_IF",
+            "PERMIT_IF",
+            "LIMIT",
+            "REQUIRE_COMPENSATING_CONTROL",
+            "ADVISORY"
+          ]
+        },
+        "condition": {
+          "$ref": "#/$defs/PolicyCondition"
+        },
+        "requiredEvidenceKinds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "requiredCheckIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "requiredOwnerDomains": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "requiredDecisionScope": {
+          "type": "string"
+        },
+        "unknownBehavior": {
+          "enum": [
+            "BLOCK",
+            "UNKNOWN",
+            "PARTIAL"
+          ]
+        },
+        "ownerRef": {
+          "$ref": "#/$defs/EvidenceRef"
+        },
+        "sourceRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EvidenceRef"
+          },
+          "minItems": 1
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1
+        },
+        "waivable": {
+          "type": "boolean"
+        },
+        "mandatory": {
+          "type": "boolean"
+        },
+        "effectiveAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "expiresAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "supersedesRuleId": {
+          "type": "string"
+        },
+        "revocationRef": {
+          "$ref": "#/$defs/EvidenceRef"
+        }
+      },
+      "additionalProperties": false
+    },
+    "TransitionRule": {
+      "type": "object",
+      "required": [
+        "transitionRuleId",
+        "fromStates",
+        "requestedTransition",
+        "targetState",
+        "requiredRuleIds",
+        "requiredEvidenceKinds",
+        "requiredOwnerDomains",
+        "requiredChecks",
+        "unknownBehavior",
+        "rollbackRequired"
+      ],
+      "properties": {
+        "transitionRuleId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "fromStates": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "requestedTransition": {
+          "enum": [
+            "PREPARE",
+            "REVIEW",
+            "APPROVE",
+            "MERGE",
+            "BUILD",
+            "RELEASE",
+            "MIGRATE",
+            "DEPLOY",
+            "ROLLBACK",
+            "OTHER"
+          ]
+        },
+        "targetState": {
+          "type": "string",
+          "minLength": 1
+        },
+        "allowedActorClasses": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "requiredRuleIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "requiredEvidenceKinds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "requiredOwnerDomains": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "requiredDecisionScope": {
+          "type": "string"
+        },
+        "requiredChecks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "prohibitedPredecessorStates": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "maxEvidenceAgeSeconds": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unknownBehavior": {
+          "enum": [
+            "BLOCK",
+            "UNKNOWN",
+            "PARTIAL"
+          ]
+        },
+        "rollbackRequired": {
+          "type": "boolean"
+        },
+        "compensationRequired": {
+          "type": "boolean"
+        },
+        "nonWaivable": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "PolicyExceptionRule": {
+      "type": "object",
+      "required": [
+        "ruleId",
+        "waivable",
+        "maxDurationSeconds",
+        "maxUses",
+        "approverClasses",
+        "requiredCompensatingControls"
+      ],
+      "properties": {
+        "ruleId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "waivable": {
+          "type": "boolean"
+        },
+        "maxDurationSeconds": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "maxUses": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "approverClasses": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "requiredCompensatingControls": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "prohibitedOverrideClasses": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "P0_CONSTITUTION_IDENTITY_SAFETY",
+              "P1_BINDING_LAW_RIGHTS",
+              "P2_CANONICAL_OWNER_GOVERNANCE"
+            ]
+          },
+          "uniqueItems": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "PolicyEvaluationLimits": {
+      "type": "object",
+      "required": [
+        "maxInputBytes",
+        "maxNestingDepth",
+        "maxPolicyRules",
+        "maxReferenceCount",
+        "maxConditionNodes",
+        "maxEvaluationMilliseconds",
+        "maxRetries"
+      ],
+      "properties": {
+        "maxInputBytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "maxNestingDepth": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "maxPolicyRules": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "maxReferenceCount": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "maxConditionNodes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "maxEvaluationMilliseconds": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "maxRetries": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "PolicyBundleRecord": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/RecordHeader"
+        },
+        {
+          "type": "object",
+          "required": [
+            "recordKind",
+            "policyId",
+            "policySemanticsVersion",
+            "lifecycleState",
+            "policyScope",
+            "priorityClasses",
+            "rules",
+            "transitionRules",
+            "exceptionRules",
+            "precedencePolicy",
+            "evaluationLimits",
+            "effectiveAt",
+            "nonWaivableRuleIds"
+          ],
+          "properties": {
+            "recordKind": {
+              "const": "PolicyBundleRecord"
+            },
+            "policyId": {
+              "type": "string",
+              "pattern": "^AL083SW-POL-[A-Z0-9][A-Z0-9-]{2,80}$"
+            },
+            "policySemanticsVersion": {
+              "type": "string",
+              "minLength": 1
+            },
+            "lifecycleState": {
+              "enum": [
+                "DRAFT",
+                "OWNER_REVIEW",
+                "HUMAN_AUTHORIZED",
+                "SCHEDULED",
+                "ACTIVE",
+                "SUPERSEDED",
+                "REVOKED",
+                "EXPIRED",
+                "WITHDRAWN"
+              ]
+            },
+            "policyScope": {
+              "$ref": "#/$defs/PolicyScope"
+            },
+            "priorityClasses": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "P0_CONSTITUTION_IDENTITY_SAFETY",
+                  "P1_BINDING_LAW_RIGHTS",
+                  "P2_CANONICAL_OWNER_GOVERNANCE",
+                  "P3_PROJECT_REPOSITORY",
+                  "P4_CHANGE_SPECIFIC",
+                  "P5_ADVISORY"
+                ]
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "rules": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/PolicyRule"
+              },
+              "minItems": 1
+            },
+            "transitionRules": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/TransitionRule"
+              },
+              "minItems": 1
+            },
+            "exceptionRules": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/PolicyExceptionRule"
+              }
+            },
+            "precedencePolicy": {
+              "enum": [
+                "FIXED_P0_TO_P5_FAIL_CLOSED"
+              ]
+            },
+            "evaluationLimits": {
+              "$ref": "#/$defs/PolicyEvaluationLimits"
+            },
+            "effectiveAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "expiresAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "supersedesPolicyRef": {
+              "$ref": "#/$defs/PolicyBundleRef"
+            },
+            "revocationRef": {
+              "$ref": "#/$defs/EvidenceRef"
+            },
+            "nonWaivableRuleIds": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "uniqueItems": true
+            },
+            "requiredHumanApprovalScope": {
+              "type": "string"
+            },
+            "requiredOwnerDomains": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "uniqueItems": true
+            },
+            "schemaCompatibility": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "limitations": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "PolicyExceptionBinding": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/RecordHeader"
+        },
+        {
+          "type": "object",
+          "required": [
+            "recordKind",
+            "policyBundleRef",
+            "ruleId",
+            "targetPackageRef",
+            "candidateDigest",
+            "requestedTransition",
+            "exceptionScope",
+            "reason",
+            "riskAssessment",
+            "compensatingControlRefs",
+            "requestedAt",
+            "expiresAt",
+            "maxUses",
+            "useCount",
+            "state",
+            "authorityEvidenceRef",
+            "humanDecisionRef"
+          ],
+          "properties": {
+            "recordKind": {
+              "const": "PolicyExceptionBinding"
+            },
+            "policyBundleRef": {
+              "$ref": "#/$defs/PolicyBundleRef"
+            },
+            "ruleId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "targetPackageRef": {
+              "$ref": "#/$defs/EvidenceRef"
+            },
+            "candidateDigest": {
+              "$ref": "#/$defs/Digest"
+            },
+            "requestedTransition": {
+              "enum": [
+                "PREPARE",
+                "REVIEW",
+                "APPROVE",
+                "MERGE",
+                "BUILD",
+                "RELEASE",
+                "MIGRATE",
+                "DEPLOY",
+                "ROLLBACK",
+                "OTHER"
+              ]
+            },
+            "exceptionScope": {
+              "type": "string",
+              "minLength": 1
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1
+            },
+            "riskAssessment": {
+              "type": "string",
+              "minLength": 1
+            },
+            "compensatingControlRefs": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/EvidenceRef"
+              }
+            },
+            "requestedAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "effectiveAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "expiresAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "maxUses": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "useCount": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "state": {
+              "enum": [
+                "REQUESTED",
+                "GRANTED",
+                "REJECTED",
+                "REVOKED",
+                "EXPIRED",
+                "CONSUMED",
+                "SUPERSEDED"
+              ]
+            },
+            "authorityEvidenceRef": {
+              "$ref": "#/$defs/EvidenceRef"
+            },
+            "humanDecisionRef": {
+              "$ref": "#/$defs/EvidenceRef"
+            },
+            "revocationRef": {
+              "$ref": "#/$defs/EvidenceRef"
+            },
+            "consumptionReceiptRef": {
+              "$ref": "#/$defs/EvidenceRef"
+            },
+            "limitations": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
             }
           }
         }
