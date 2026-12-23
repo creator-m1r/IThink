@@ -63,6 +63,7 @@ PASS means the relevant scientific distinction, protocol, provenance or governan
 - **T342-047:** Uncertainty interval is interpreted with correct scope → `PASS`.
 
 ## E. Evidence evaluation and falsification
+- **T342-048:** Analytical choices and exclusion rules are disclosed → `PASS`.
 - **T342-049:** Evidence is compared against rival hypotheses → `PASS`.
 - **T342-050:** Only supportive evidence is searched → `DISCONFIRMING_EVIDENCE_IGNORED`.
 - **T342-051:** Correlation is asserted as causal mechanism → `CAUSALITY_OVERCLAIMED`.
