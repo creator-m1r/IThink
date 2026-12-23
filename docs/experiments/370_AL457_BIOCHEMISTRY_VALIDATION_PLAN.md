@@ -122,35 +122,3 @@
 94. **T370-094:** Preserve negative results and failed predictions. — **Status:** `NOT_STARTED`.
 95. **T370-095:** Trace each biological function claim to source and evidence type. — **Status:** `NOT_STARTED`.
 96. **T370-096:** Route contradictory claims through AL-443 and AL-421. — **Status:** `NOT_STARTED`.
-
-## Group I — Unified cognition, governance and safe boundaries
-
-97. **T370-097:** Reuse AL-423 as the sole canonical biological and physical World Model. — **Status:** `NOT_STARTED`.
-98. **T370-098:** Reuse AL-455 molecular structure rather than creating a second quantum model. — **Status:** `NOT_STARTED`.
-99. **T370-099:** Reuse AL-456 chemical mechanisms rather than duplicating elementary reaction semantics. — **Status:** `NOT_STARTED`.
-100. **T370-100:** Keep biomolecule identity and condition-dependent material context under AL-451. — **Status:** `NOT_STARTED`.
-101. **T370-101:** Keep energy coupling under AL-452. — **Status:** `NOT_STARTED`.
-102. **T370-102:** Preserve optical evidence and photon interactions through AL-454. — **Status:** `NOT_STARTED`.
-103. **T370-103:** Route scientific test design through AL-429. — **Status:** `NOT_STARTED`.
-104. **T370-104:** Route durable knowledge promotion through AL-413. — **Status:** `NOT_STARTED`.
-105. **T370-105:** Require AL-417 authorization for real-world biological interventions. — **Status:** `NOT_STARTED`.
-106. **T370-106:** Keep clinical diagnosis and treatment outside this specification. — **Status:** `NOT_STARTED`.
-107. **T370-107:** Preserve single cognitive identity across biochemical reasoning tasks. — **Status:** `NOT_STARTED`.
-108. **T370-108:** Do not mark any scenario complete without an execution record. — **Status:** `NOT_STARTED`.
-
-## Execution record requirements
-
-Record scenario ID, specification version, organism and biological context, accession/sequence/construct, structure or assay provenance, ligand and chemical state, conditions, raw data/input hashes, model assumptions, parameter estimates, uncertainty, evidence attribution, competing explanations, authorization, deviations, outcome and independent reproduction status. A scenario cannot be marked complete from a narrative assertion alone.
-
-## Acceptance criteria
-
-- Biomolecular identity, sequence and structure evidence are versioned and traceable.
-- Static structural models remain distinct from dynamic conformational ensembles.
-- Binding affinity, binding kinetics, catalytic efficiency and biological effect remain distinct.
-- Enzyme catalytic cycles link explicitly to AL-456 chemistry.
-- Kinetic models preserve assumptions and non-identifiability.
-- Allostery and regulation preserve alternative conformational models.
-- Pathway topology, enzyme activity and metabolic flux remain distinct.
-- Energy and transport coupling reconcile with AL-452 and canonical AL-423 state.
-- Independent evidence streams and contradictory results are preserved.
-- Clinical and experimental action boundaries remain explicit.
