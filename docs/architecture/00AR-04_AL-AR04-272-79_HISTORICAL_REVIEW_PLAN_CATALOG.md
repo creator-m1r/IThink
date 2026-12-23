@@ -28,7 +28,7 @@ The implementation reuses:
 
 No SQL table, migration, index, typed projection or parallel registry is introduced.
 
-The catalog requests one more metadata row than its configured maximum. If that extra row exists, it returns TRUNCATED and explicitly reports that the listing is incomplete. The maximum is 9,999 because Memory Core's enumerator accepts at most 10,000 rows. The catalog also enforces a canonical payload byte budget (64 MiB by default, 512 MiB maximum); an over-budget revision is explicitly marked unprocessed and the catalog becomes TRUNCATED.
+The catalog requests one more metadata row than its configured maximum. If that extra row exists, it returns TRUNCATED and explicitly reports that the listing is incomplete. The maximum is 9,999 because Memory Core's enumerator accepts at most 10,000 rows. The catalog also enforces a canonical payload byte budget (64 MiB by default, 512 MiB maximum); an over-budget revision is explicitly marked unprocessed and the catalog becomes TRUNCATED. The catalog also enforces a canonical payload byte budget (64 MiB by default, 512 MiB maximum); an over-budget revision is explicitly marked unprocessed and the catalog becomes TRUNCATED.
 
 ## 3. Enumeration and exact verification
 
@@ -64,6 +64,7 @@ Each revision reports its own verification status. Each record summary reports i
 
 - Caller limit: 1..9,999.
 - Memory Core query limit: caller limit + 1.
+- Canonical payload budget: 64 MiB default; 512 MiB maximum.
 - The catalog does not load bodies outside the enumerated result.
 - Grouping is linear in enumerated revision count.
 - Output revisions, record summaries and diagnostics are sorted deterministically.
@@ -74,7 +75,7 @@ Each revision reports its own verification status. Each record summary reports i
 
 - Analysis/ReviewPlanCatalogService.php — bounded metadata enumeration, exact-version reads, canonical hash checks, envelope verification, grouping, and immutable-history findings.
 - ReviewPlanPersistenceService::readExact additionally verifies that plan_id is exactly RRP- plus the embedded plan digest.
-- tests/al272_79_review_plan_catalog.php — 18 authored assertions, NOT_RUN.
+- tests/al272_79_review_plan_catalog.php — 20 authored assertions, NOT_RUN.
 
 ## 8. Acceptance invariants
 
