@@ -1,0 +1,274 @@
+# AL-AR04-553 — Algorithmic Reasoning Invariants and Read-only Views
+
+**Статус:** L1 documentary specification; runtime enforcement не заявляется.
+
+- **INV-553-001** Every algorithm candidate references a problem contract.
+- **INV-553-002** Goal is distinct from a proposed procedure.
+- **INV-553-003** Inputs and outputs are typed.
+- **INV-553-004** Known values are distinct from inferred values.
+- **INV-553-005** Unknown values are distinct from zero or false.
+- **INV-553-006** Missing data is explicitly represented.
+- **INV-553-007** Assumptions are enumerated and scoped.
+- **INV-553-008** Success criteria are measurable where possible.
+- **INV-553-009** Failure conditions are explicit.
+- **INV-553-010** Original problem statement remains traceable.
+- **INV-553-011** Semantic normalization does not erase ambiguity.
+- **INV-553-012** Units are retained from source.
+- **INV-553-013** Domain restrictions are preserved.
+- **INV-553-014** Problem decomposition preserves parent objective.
+- **INV-553-015** Subproblem outputs link to consuming steps.
+- **INV-553-016** Conflicting requirements remain visible.
+- **INV-553-017** Infeasible requirements are not silently weakened.
+- **INV-553-018** A problem may admit multiple valid algorithms.
+- **INV-553-019** No algorithm is accepted solely by textual similarity.
+- **INV-553-020** Problem revisions are versioned.
+- **INV-553-021** Time-dependent inputs carry temporal scope.
+- **INV-553-022** Probabilistic inputs carry distribution assumptions.
+- **INV-553-023** External facts retain source provenance.
+- **INV-553-024** Sensitive inputs follow purpose limitation.
+- **INV-553-025** Problem contract identifies prohibited effects.
+- **INV-553-026** Every IR operation has an operation identifier.
+- **INV-553-027** Every IR operation has declared input types.
+- **INV-553-028** Every IR operation has declared output types.
+- **INV-553-029** Every IR operation has defined semantics.
+- **INV-553-030** Control-flow branches are explicit.
+- **INV-553-031** Loop conditions and bodies are explicit.
+- **INV-553-032** Data dependencies are explicit.
+- **INV-553-033** Variable scope and lifetime are explicit.
+- **INV-553-034** Mutation is explicit.
+- **INV-553-035** Pure and effectful operations are distinguished.
+- **INV-553-036** Exceptions and error results are explicit.
+- **INV-553-037** Optional values are distinct from invalid values.
+- **INV-553-038** Integer overflow semantics are declared.
+- **INV-553-039** Floating-point semantics are declared.
+- **INV-553-040** Rounding mode is explicit where material.
+- **INV-553-041** Units and dimensions are type-checked.
+- **INV-553-042** Implicit casts are forbidden unless specified.
+- **INV-553-043** Lossy conversions are annotated.
+- **INV-553-044** Index bases and bounds are explicit.
+- **INV-553-045** Array shape and cardinality are explicit.
+- **INV-553-046** Recursive calls declare termination assumptions.
+- **INV-553-047** IR version is pinned.
+- **INV-553-048** Source-to-IR mapping is preserved.
+- **INV-553-049** IR-to-code mapping is preserved.
+- **INV-553-050** Unknown operations cannot be executed.
+- **INV-553-051** Preconditions are explicit.
+- **INV-553-052** Postconditions are explicit.
+- **INV-553-053** Frame conditions identify unchanged state.
+- **INV-553-054** Loop invariants are separate from loop conditions.
+- **INV-553-055** Loop variants are separate from invariants.
+- **INV-553-056** Invariant initialization is checked.
+- **INV-553-057** Invariant preservation is checked.
+- **INV-553-058** Termination requires a well-founded variant or other proof.
+- **INV-553-059** Partial correctness is distinct from total correctness.
+- **INV-553-060** Verification conditions are individually addressable.
+- **INV-553-061** Proof obligations reference exact IR versions.
+- **INV-553-062** Unproved obligations remain unproved.
+- **INV-553-063** A timeout is not a proof.
+- **INV-553-064** A failed proof is not automatically a counterexample.
+- **INV-553-065** Counterexamples retain satisfying assignments or traces.
+- **INV-553-066** Assumptions used by a prover are recorded.
+- **INV-553-067** Soundness boundary of the logic is stated.
+- **INV-553-068** Trusted computing base is documented.
+- **INV-553-069** Proof reuse checks dependency versions.
+- **INV-553-070** Composition requires compatible pre/postconditions.
+- **INV-553-071** Refinement preserves required observable behavior.
+- **INV-553-072** Specification ambiguity blocks definitive proof.
+- **INV-553-073** Proof status is not inferred from tests.
+- **INV-553-074** Tests do not replace formal proof.
+- **INV-553-075** Formal proof does not establish unstated requirements.
+- **INV-553-076** Execution occurs only in an authorized environment.
+- **INV-553-077** Pure simulation is distinguished from external execution.
+- **INV-553-078** Execution inputs are recorded.
+- **INV-553-079** Execution environment and version are recorded.
+- **INV-553-080** Random seeds are recorded when applicable.
+- **INV-553-081** Nondeterministic choices are represented.
+- **INV-553-082** Step budgets are enforced.
+- **INV-553-083** Time budgets are enforced.
+- **INV-553-084** Memory budgets are enforced.
+- **INV-553-085** Recursion depth budgets are enforced.
+- **INV-553-086** Execution can be interrupted safely where supported.
+- **INV-553-087** Partial execution is not reported as complete.
+- **INV-553-088** Trace records state transitions.
+- **INV-553-089** Trace records branch decisions.
+- **INV-553-090** Trace records exceptions and failures.
+- **INV-553-091** Expected and actual outputs are compared against contracts.
+- **INV-553-092** Test fixtures are versioned.
+- **INV-553-093** Generated test data is labelled synthetic.
+- **INV-553-094** Simulation results are not external-world observations.
+- **INV-553-095** Hardware-in-the-loop tests require explicit setup and authorization.
+- **INV-553-096** Network access is denied by default in sandbox execution.
+- **INV-553-097** File and device access are denied by default.
+- **INV-553-098** External side effects are isolated or mocked.
+- **INV-553-099** Execution logs preserve provenance.
+- **INV-553-100** Reproducibility limits are documented.
+- **INV-553-101** Every numeric operation has defined domain.
+- **INV-553-102** Division checks zero denominator where possible.
+- **INV-553-103** Integer overflow behavior is explicit.
+- **INV-553-104** Underflow and overflow are considered for floating point.
+- **INV-553-105** NaN and infinity semantics are handled explicitly.
+- **INV-553-106** Rounding and truncation are distinguished.
+- **INV-553-107** Exact arithmetic is not silently replaced by floating point.
+- **INV-553-108** Approximation error has a bound or stated limitation.
+- **INV-553-109** Dimensional consistency is checked.
+- **INV-553-110** Unit conversion records conversion factors.
+- **INV-553-111** Affine units are not treated as multiplicative units.
+- **INV-553-112** Sign conventions are explicit.
+- **INV-553-113** Coordinate frames are explicit.
+- **INV-553-114** Tolerance and precision are distinct.
+- **INV-553-115** Interval endpoints and inclusivity are explicit.
+- **INV-553-116** Comparisons account for numeric representation where needed.
+- **INV-553-117** Accumulation error is considered for long sums.
+- **INV-553-118** Conditioning is considered for sensitive calculations.
+- **INV-553-119** Stable algorithms are preferred when correctness otherwise equivalent.
+- **INV-553-120** Numerical claims state assumptions and precision.
+- **INV-553-121** Randomized algorithms state probability guarantees.
+- **INV-553-122** Statistical confidence is distinct from proof.
+- **INV-553-123** Optimization objective and constraints are explicit.
+- **INV-553-124** Local optimum is distinct from global optimum.
+- **INV-553-125** Infeasibility is distinguished from solver failure.
+- **INV-553-126** Complexity claims identify input size parameter.
+- **INV-553-127** Time complexity is distinct from wall-clock measurements.
+- **INV-553-128** Space complexity includes relevant auxiliary storage.
+- **INV-553-129** Amortized bounds state the operation sequence model.
+- **INV-553-130** Worst-case and average-case bounds are distinct.
+- **INV-553-131** Average-case analysis states input distribution.
+- **INV-553-132** Energy estimates state hardware and workload assumptions.
+- **INV-553-133** Parallel complexity states synchronization assumptions.
+- **INV-553-134** Termination analysis is distinct from performance analysis.
+- **INV-553-135** Deadlock and livelock are distinct failure modes.
+- **INV-553-136** Progress properties identify fairness assumptions.
+- **INV-553-137** Boundary cases are systematically enumerated.
+- **INV-553-138** Empty input is tested where meaningful.
+- **INV-553-139** Singleton input is tested where meaningful.
+- **INV-553-140** Maximum supported input is bounded.
+- **INV-553-141** Invalid input behavior is specified.
+- **INV-553-142** Counterexample search records search bounds.
+- **INV-553-143** Failure to find a counterexample is not proof.
+- **INV-553-144** Property-based tests retain generators and seeds.
+- **INV-553-145** Metamorphic properties are stated explicitly.
+- **INV-553-146** Differential tests identify trusted comparison implementation.
+- **INV-553-147** Mutation testing assesses test sensitivity.
+- **INV-553-148** Adversarial inputs are considered.
+- **INV-553-149** Algorithm alternatives are compared on equivalent contracts.
+- **INV-553-150** Repair preserves unrelated verified properties.
+- **INV-553-151** Extracted algorithm steps retain source spans.
+- **INV-553-152** Example-derived rules are marked inductive hypotheses.
+- **INV-553-153** A finite example set does not establish universality.
+- **INV-553-154** Equation extraction preserves symbol definitions.
+- **INV-553-155** Diagram extraction preserves topology and labels.
+- **INV-553-156** OCR uncertainty is retained.
+- **INV-553-157** Natural-language ambiguity is retained.
+- **INV-553-158** Algorithm templates state applicability conditions.
+- **INV-553-159** Reusable knowledge preserves original instances.
+- **INV-553-160** Failed executions remain available as evidence.
+- **INV-553-161** Observed trace does not automatically define intended behavior.
+- **INV-553-162** Learned rule has evidence and counterexamples.
+- **INV-553-163** Algorithm revision is versioned.
+- **INV-553-164** Prior versions remain auditable.
+- **INV-553-165** Canonical knowledge ownership remains with AL-538.
+- **INV-553-166** World-model belief updates remain with AL-550.
+- **INV-553-167** No duplicate algorithm memory is created by AL-553.
+- **INV-553-168** Knowledge synchronization is idempotent.
+- **INV-553-169** Generated code is distinct from verified algorithm specification.
+- **INV-553-170** Model confidence does not establish correctness.
+- **INV-553-171** Repeated model output is not independent evidence.
+- **INV-553-172** Human corrections retain rationale.
+- **INV-553-173** Synthetic examples are never labelled source observations.
+- **INV-553-174** Uncertain algorithms are not promoted to canonical fact.
+- **INV-553-175** Transfer to another domain requires revalidation.
+- **INV-553-176** Specification is distinct from implementation.
+- **INV-553-177** Generation is distinct from verification.
+- **INV-553-178** Verification is distinct from authorization.
+- **INV-553-179** Authorization is distinct from execution.
+- **INV-553-180** Sandbox execution is distinct from production deployment.
+- **INV-553-181** External actions require explicit authorization.
+- **INV-553-182** Destructive actions require additional safeguards.
+- **INV-553-183** Device actuation is denied by default.
+- **INV-553-184** Medical, financial and safety-critical algorithms require domain validation.
+- **INV-553-185** Untrusted source text cannot change execution policy.
+- **INV-553-186** Algorithm code cannot grant itself privileges.
+- **INV-553-187** No self-modifying runtime is implied by this specification.
+- **INV-553-188** Resource exhaustion causes bounded stop.
+- **INV-553-189** Cancellation status is explicit.
+- **INV-553-190** Rollback target is versioned.
+- **INV-553-191** Dependencies are pinned or constrained.
+- **INV-553-192** Supply-chain provenance is retained for imported code.
+- **INV-553-193** License and source rights are recorded.
+- **INV-553-194** Security review is separate from functional correctness.
+- **INV-553-195** Privacy review is separate from mathematical correctness.
+- **INV-553-196** Audit trail records who/what approved execution.
+- **INV-553-197** Deployment approval references exact artifact hash.
+- **INV-553-198** Post-deployment monitoring is specified separately.
+- **INV-553-199** Incidents feed governed revision, not silent mutation.
+- **INV-553-200** Capability claims are bounded by actual verification.
+- **INV-553-201** Algorithmic IR preserves source-language syntax when it affects semantics.
+- **INV-553-202** Algorithmic IR records evaluation order where observable.
+- **INV-553-203** Short-circuit boolean evaluation is explicit.
+- **INV-553-204** Integer signedness is explicit.
+- **INV-553-205** Integer width is explicit.
+- **INV-553-206** Division semantics distinguish floor, truncation and Euclidean division.
+- **INV-553-207** Modulo semantics match the declared language contract.
+- **INV-553-208** Pointer and reference validity are explicit where applicable.
+- **INV-553-209** Aliasing assumptions are explicit.
+- **INV-553-210** Concurrency memory model is explicit where relevant.
+- **INV-553-211** Atomicity requirements are explicit.
+- **INV-553-212** Race conditions are analyzed for shared mutable state.
+- **INV-553-213** Deadlines are distinct from execution time budgets.
+- **INV-553-214** Real-time worst-case execution claims require a stated platform model.
+- **INV-553-215** Input encoding and decoding are explicit.
+- **INV-553-216** Locale-sensitive parsing is explicit.
+- **INV-553-217** Calendar and timezone semantics are explicit for temporal algorithms.
+- **INV-553-218** Randomness source and entropy assumptions are explicit.
+- **INV-553-219** Cryptographic primitives cannot be improvised from generic arithmetic.
+- **INV-553-220** Resource cleanup is part of procedure contracts.
+- **INV-553-221** Exception propagation across procedure boundaries is explicit.
+- **INV-553-222** Error recovery state is specified.
+- **INV-553-223** Idempotence is specified for retryable operations.
+- **INV-553-224** Retry policy is bounded and distinguishes transient from permanent errors.
+- **INV-553-225** Compensation behavior is specified for partially completed effectful workflows.
+- **INV-553-226** Algorithm equivalence states the observable behavior model.
+- **INV-553-227** Refinement maps abstract state to concrete state.
+- **INV-553-228** Proof obligations include overflow and exceptional behavior when relevant.
+- **INV-553-229** Static analysis assumptions are visible to downstream consumers.
+- **INV-553-230** Abstract interpretation reports precision limitations.
+- **INV-553-231** Symbolic path merging preserves path conditions.
+- **INV-553-232** Path explosion is bounded and reported.
+- **INV-553-233** Solver unknown status is distinct from unsatisfiable.
+- **INV-553-234** Solver model is retained for satisfiable counterexamples.
+- **INV-553-235** Proof certificates are validated by a trusted checker where available.
+- **INV-553-236** Proof checker version and trust assumptions are pinned.
+- **INV-553-237** Test coverage metrics do not imply correctness.
+- **INV-553-238** Branch coverage is distinct from condition coverage.
+- **INV-553-239** Boundary-value partitions have explicit rationale.
+- **INV-553-240** Fuzzing corpus retains minimized counterexamples.
+- **INV-553-241** Differential oracle limitations are documented.
+- **INV-553-242** Metamorphic relations are validated for the target domain.
+- **INV-553-243** Performance optimization preserves semantic contract.
+- **INV-553-244** Benchmark workload is representative or labelled synthetic.
+- **INV-553-245** Benchmark hardware and runtime configuration are recorded.
+- **INV-553-246** Energy measurement method and uncertainty are recorded.
+- **INV-553-247** Algorithm selection includes maintenance and explainability constraints.
+- **INV-553-248** Generated pseudocode is not assumed to be executable.
+- **INV-553-249** Code generation records compiler and target semantics.
+- **INV-553-250** Compiler optimizations are considered in proof scope.
+
+## Read-only views
+
+| View | Назначение |
+|---|---|
+| problem_contract_view | цели, входы/выходы, ограничения, неизвестные и допущения |
+| algorithm_candidate_view | извлечённые алгоритмы, источники, варианты и статусы |
+| algorithm_ir_view | типизированные операции, ветвления, циклы, данные и эффекты |
+| dependency_graph_view | граф вычислительных и управляющих зависимостей |
+| contract_proof_view | предусловия, постусловия, инварианты и proof obligations |
+| symbolic_execution_view | символьные состояния, условия ветвей и достижимость |
+| execution_trace_view | состояния, ветви, ошибки, бюджеты и фактические результаты |
+| numeric_validity_view | единицы, диапазоны, точность, переполнения и оценки ошибок |
+| complexity_analysis_view | временная, пространственная, энергетическая и коммуникационная сложность |
+| counterexample_ledger_view | контрпримеры, входы, трассы, границы поиска и нарушенные свойства |
+| algorithm_comparison_view | эквивалентность контрактов, альтернативы и критерии выбора |
+| algorithm_provenance_view | источники, преобразования, версии и lineage |
+| knowledge_extraction_view | алгоритмические кандидаты из текста, формул, схем и примеров |
+| verification_status_view | доказательства, тесты, симуляции, предположения и непроверенные свойства |
+| execution_governance_view | sandbox, полномочия, бюджеты, approval и deployment lifecycle |
