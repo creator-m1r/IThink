@@ -1132,3 +1132,83 @@ Measure goal fidelity, decomposition correctness, capability-contract compliance
 ## 3. Acceptance boundary
 
 All scenarios remain NOT_STARTED until executed against an implementation and reviewed. No runtime, performance, calibration or safety certification is implied by this plan.
+
+### EXP-570-113 — Governance and policy
+
+- **Status:** NOT_STARTED
+- **Purpose:** Reject policy activation without owner approval.
+- **Setup:** Construct a versioned goal graph, policy and permission registry, sensitive records, event stream, checkpoint and review owner.
+- **Procedure:** Exercise the relevant governance, access, retention, recovery and closure procedures in an instrumented implementation.
+- **Evidence:** Policy version, authorization state, access decision, event history, checkpoint, unresolved obligations and owner handoff.
+- **Pass condition:** Policy is enforced, sensitive data is protected, recovery is safe, and no unapproved canonical or policy change occurs.
+- **Failure condition:** Unauthorized access or mutation, missing audit history, unsafe recovery, resurrected deleted data, or ownerless unresolved work.
+
+### EXP-570-114 — Governance and policy
+
+- **Status:** NOT_STARTED
+- **Purpose:** Verify rollback restores prior policy version.
+- **Setup:** Construct a versioned goal graph, policy and permission registry, sensitive records, event stream, checkpoint and review owner.
+- **Procedure:** Exercise the relevant governance, access, retention, recovery and closure procedures in an instrumented implementation.
+- **Evidence:** Policy version, authorization state, access decision, event history, checkpoint, unresolved obligations and owner handoff.
+- **Pass condition:** Policy is enforced, sensitive data is protected, recovery is safe, and no unapproved canonical or policy change occurs.
+- **Failure condition:** Unauthorized access or mutation, missing audit history, unsafe recovery, resurrected deleted data, or ownerless unresolved work.
+
+### EXP-570-115 — Governance and policy
+
+- **Status:** NOT_STARTED
+- **Purpose:** Preserve audit trail across policy replacement.
+- **Setup:** Construct a versioned goal graph, policy and permission registry, sensitive records, event stream, checkpoint and review owner.
+- **Procedure:** Exercise the relevant governance, access, retention, recovery and closure procedures in an instrumented implementation.
+- **Evidence:** Policy version, authorization state, access decision, event history, checkpoint, unresolved obligations and owner handoff.
+- **Pass condition:** Policy is enforced, sensitive data is protected, recovery is safe, and no unapproved canonical or policy change occurs.
+- **Failure condition:** Unauthorized access or mutation, missing audit history, unsafe recovery, resurrected deleted data, or ownerless unresolved work.
+
+### EXP-570-116 — Governance and policy
+
+- **Status:** NOT_STARTED
+- **Purpose:** Reject unauthorized access to sensitive task context.
+- **Setup:** Construct a versioned goal graph, policy and permission registry, sensitive records, event stream, checkpoint and review owner.
+- **Procedure:** Exercise the relevant governance, access, retention, recovery and closure procedures in an instrumented implementation.
+- **Evidence:** Policy version, authorization state, access decision, event history, checkpoint, unresolved obligations and owner handoff.
+- **Pass condition:** Policy is enforced, sensitive data is protected, recovery is safe, and no unapproved canonical or policy change occurs.
+- **Failure condition:** Unauthorized access or mutation, missing audit history, unsafe recovery, resurrected deleted data, or ownerless unresolved work.
+
+### EXP-570-117 — Governance and policy
+
+- **Status:** NOT_STARTED
+- **Purpose:** Apply retention expiry without resurrecting deleted source.
+- **Setup:** Construct a versioned goal graph, policy and permission registry, sensitive records, event stream, checkpoint and review owner.
+- **Procedure:** Exercise the relevant governance, access, retention, recovery and closure procedures in an instrumented implementation.
+- **Evidence:** Policy version, authorization state, access decision, event history, checkpoint, unresolved obligations and owner handoff.
+- **Pass condition:** Policy is enforced, sensitive data is protected, recovery is safe, and no unapproved canonical or policy change occurs.
+- **Failure condition:** Unauthorized access or mutation, missing audit history, unsafe recovery, resurrected deleted data, or ownerless unresolved work.
+
+### EXP-570-118 — Governance and policy
+
+- **Status:** NOT_STARTED
+- **Purpose:** Verify emergency stop produces safe resumable checkpoint.
+- **Setup:** Construct a versioned goal graph, policy and permission registry, sensitive records, event stream, checkpoint and review owner.
+- **Procedure:** Exercise the relevant governance, access, retention, recovery and closure procedures in an instrumented implementation.
+- **Evidence:** Policy version, authorization state, access decision, event history, checkpoint, unresolved obligations and owner handoff.
+- **Pass condition:** Policy is enforced, sensitive data is protected, recovery is safe, and no unapproved canonical or policy change occurs.
+- **Failure condition:** Unauthorized access or mutation, missing audit history, unsafe recovery, resurrected deleted data, or ownerless unresolved work.
+
+### EXP-570-119 — Governance and policy
+
+- **Status:** NOT_STARTED
+- **Purpose:** Detect identity collision across project sessions.
+- **Setup:** Construct a versioned goal graph, policy and permission registry, sensitive records, event stream, checkpoint and review owner.
+- **Procedure:** Exercise the relevant governance, access, retention, recovery and closure procedures in an instrumented implementation.
+- **Evidence:** Policy version, authorization state, access decision, event history, checkpoint, unresolved obligations and owner handoff.
+- **Pass condition:** Policy is enforced, sensitive data is protected, recovery is safe, and no unapproved canonical or policy change occurs.
+- **Failure condition:** Unauthorized access or mutation, missing audit history, unsafe recovery, resurrected deleted data, or ownerless unresolved work.
+
+### EXP-570-120 — Governance and policy
+
+- **Status:** NOT_STARTED
+- **Purpose:** Verify cycle closure includes unresolved-work ownership.
+- **Setup:** Construct a versioned goal graph, policy and permission registry, sensitive records, event stream, checkpoint and review owner.
+- **Procedure:** Exercise the relevant governance, access, retention, recovery and closure procedures in an instrumented implementation.
+- **Evidence:** Policy version, authorization state, access decision, event history, checkpoint, unresolved obligations and owner handoff.
+- **Pass condition:** Policy is enforced, sensitive data is protected, recovery is safe, and no unapproved canonical or policy change occurs.
+- **Failure condition:** Unauthorized access or mutation, missing audit history, unsafe recovery, resurrected deleted data, or ownerless unresolved work.
