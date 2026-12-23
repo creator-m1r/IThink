@@ -270,7 +270,7 @@ AL-423 должна представлять пространственные о
 | AL-028/420 | execution provenance and tool-chain observations | не dispatch/execute/cancel |
 | AL-182/183 | sensor/action provenance requirements | не создаёт provenance graph |
 
-## 11. Семьдесят шесть инвариантов
+## 11. Восемьдесят семь инвариантов
 
 1. AL-472 является документальным исследовательским дополнением L1; runtime реализация отсутствует.
 2. AL-073 остаётся единственным владельцем Cognitive Identity/runtime.
@@ -425,7 +425,7 @@ Read-only evidence proposals to AL-423/247/441/214/435/417/028/182/183 with owne
 ## 13. Критерии документальной зрелости L1
 
 - 36 алгоритмов AL472.01–AL472.36.
-- 76 инвариантов.
+- 87 инвариантов.
 - 10 read-only projections IM472-P01–P10.
 - EXP-385: 96 уникальных сценариев T385-001–T385-096, восемь групп по 12, все NOT_STARTED.
 - Research 60: 12 библиографических записей и 3 синтезирующие записи.
