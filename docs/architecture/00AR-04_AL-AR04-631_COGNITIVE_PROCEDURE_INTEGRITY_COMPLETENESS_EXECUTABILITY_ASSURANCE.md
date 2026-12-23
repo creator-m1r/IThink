@@ -746,17 +746,137 @@ The assessment must not claim access to private latent cognition that was never 
 
 **Verification obligation:** An independent reviewer can distinguish what the system demonstrably did, what it recorded as its reason, what the assessor inferred and what remains unknowable, without attributing unobserved internal states.
 
+## 8C. Knowledge-gap-to-research-cycle assurance
+
+This extension assesses whether a specific knowledge-acquisition or scientific-investigation cycle is justified, traceable and epistemically bounded. It addresses a deliberate gap between AL-435 metacognitive gap/unknown assessment and AL-588 governed learning/experiment design: those owners define the underlying cognitive and learning operations; AL-631 checks whether a particular cycle's records support the claims made about its question, method, information value, observations, hypothesis evaluation, model revision and closure.
+
+AL-631 is not the discovery controller. It does not generate questions, rank experiments, retrieve sources, operate instruments, execute simulations, estimate uncertainty, calculate information gain, revise a world model, promote a candidate, schedule a curriculum or authorize external action. Canonical ownership remains with AL-435, AL-588, AL-107/248, AL-071/075, AL-050/130/144, AL-613/615, AL-443/599/600/601/602/604/607/610/621/626/627 and AL-586. The assessment consumes their exact owner records, methods, revisions and receipts.
+
+Uncertainty, novelty, model disagreement, information gain and expected model change are not interchangeable. An acquisition policy must declare its objective and assumptions. A high-uncertainty item is not automatically informative; a novel observation is not automatically reliable; an observed correlation is not a causal mechanism; a completed experiment is not a validated hypothesis; a learning proposal is not an approved knowledge change. The assessment must preserve negative, null, failed and inconclusive results and distinguish planned work from actual observation.
+
+### AL631.44 — Assess knowledge-gap identity, scope and epistemic status
+
+**Purpose:** Determine whether a reported knowledge gap is a real, task-relevant missing prerequisite, an unknown, an unassessed region, an unavailable source, a competence boundary or a merely low-confidence claim.
+
+**Inputs:** AL-435 KnowledgeGap and epistemic snapshot; task epistemic contract; AL-588 candidate knowledge; AL-613 trajectory cutoff; AL-615 exact input manifest; source search coverage and owner receipts.
+
+**Operations:** Resolve gap identity against canonical AL-435 and task/claim references; compare the required proposition or capability with known, unknown, unassessed, stale, unavailable, disputed and out-of-scope states; verify that a search or assessment actually occurred before accepting a bounded absence claim; preserve unknown-unknown caveats and search cutoff; distinguish absence of evidence from evidence of absence; do not create or close canonical gaps.
+
+**Output:** Gap-assessment projection with canonical gap refs, exact task relevance, missing prerequisite, epistemic state, search/assessment coverage, cutoff and unresolved scope.
+
+**Failure and recovery:** If gap identity or assessment coverage is unavailable, return GAP_UNRESOLVED or SEARCH_UNASSESSED; do not infer a gap solely from low confidence or claim completeness from an empty result.
+
+**Verification obligation:** A reviewer can trace every reported gap to a task requirement and establish whether the relevant knowledge region was searched, tested, unavailable or simply not assessed.
+
+### AL631.45 — Assess research-question formulation and discriminating power
+
+**Purpose:** Determine whether an investigation question follows from an identified gap and distinguishes among the live competing explanations or missing facts.
+
+**Inputs:** AL-435 gap and clarification records; AL-588 learning proposal and experiment-design artifacts; AL-442 premises/defeaters; AL-521 contradiction case; AL-613 hypothesis and test trajectory; task purpose and decision relevance.
+
+**Operations:** Trace the question to the exact gap and affected claim/decision; identify its target variable, population/domain, conditions, temporal scope and answer form; compare it with live alternatives and determine whether plausible outcomes would discriminate among them; separate exploratory questions from confirmatory tests and operational requests; detect question leakage from a preferred answer; preserve alternative formulations and ambiguity; do not generate or select a research program.
+
+**Output:** Question-quality assessment linking gap, question revisions, target variables, competing hypotheses, predicted discriminating outcomes and unresolved design assumptions.
+
+**Failure and recovery:** A vague, circular, leading or non-discriminating question is QUESTION_UNDER_SPECIFIED or QUESTION_NON_DISCRIMINATING; no downstream method is treated as justified until the limitation is explicit.
+
+**Verification obligation:** A reviewer can explain which live uncertainty the question targets and how different possible results would change the relevant knowledge or decision.
+
+### AL631.46 — Assess information-acquisition method selection and source suitability
+
+**Purpose:** Determine whether the chosen source, tool, observation or experiment can answer the research question under its declared scope, authority, quality and cost constraints.
+
+**Inputs:** AL-435 Information Acquisition Value Request and risk records; AL-588 source acquisition, experiment design and resource allocation artifacts; AL-071 applicability; AL-075 authority; AL-050 provenance; AL-610 evidence independence; AL-586 action governance where external effects are involved.
+
+**Operations:** Resolve each proposed method and source to its owner identity, capability, access and version; compare method observables with question variables; inspect validity, calibration, sampling, selection bias, measurement error, independence, licensing, privacy, safety, cost and latency; distinguish simulation, literature retrieval, tool output, physical measurement and human observation; verify that required permissions and human approvals exist before any external action; do not execute acquisition or authorize it.
+
+**Output:** Method-to-question suitability assessment with source/method identity, observable mapping, quality limitations, independence, authority, governance prerequisites and resource estimate references.
+
+**Failure and recovery:** A method that cannot observe the target, lacks authority, has unknown calibration or violates a declared constraint is METHOD_UNSUITABLE or METHOD_NOT_AUTHORIZED; no substitute method is silently assumed equivalent.
+
+**Verification obligation:** A reviewer can trace every selected acquisition method to the question variables it can observe and to its applicable quality, authority and governance evidence.
+
+### AL631.47 — Assess information-value, uncertainty and exploration-policy justification
+
+**Purpose:** Determine whether the selected research action is justified by an explicit value criterion without treating uncertainty or novelty as an automatic priority.
+
+**Inputs:** AL-435 Information Acquisition Value Request; AL-588 curriculum/exploration selection and resource-bounded learning; AL-107/248 value-of-information and resource/risk owners; AL-601 uncertainty; declared utility, epistemic objective and stop policy.
+
+**Operations:** Resolve the declared objective: expected information gain, hypothesis discrimination, uncertainty reduction, coverage/diversity, model change, expected decision value, novelty or another owner-approved criterion; check that the measure is defined for the target type and calibrated or explicitly heuristic; preserve multiple criteria and trade-offs instead of inventing a universal scalar; include experiment cost, risk, delay, resource budget and opportunity cost; compare against baseline/random or simpler acquisition when a superiority claim is made; do not calculate or choose the next action.
+
+**Output:** Value-justification assessment with objective semantics, estimator provenance, candidate comparison, cost/risk trade-offs, baseline scope and sensitivity limitations.
+
+**Failure and recovery:** An undefined objective, uncalibrated uncertainty proxy, missing baseline or incomparable costs yields VALUE_JUSTIFICATION_PARTIAL; no claim of optimal exploration or information gain is permitted.
+
+**Verification obligation:** A reviewer can reproduce why the selected action was preferred under the declared policy and identify which assumptions or estimator limitations could reverse that preference.
+
+### AL631.48 — Assess acquisition execution, observation quality and data integrity
+
+**Purpose:** Determine whether acquired observations are attributable to the intended method and conditions and whether raw-to-derived transformations preserve enough information for later evaluation.
+
+**Inputs:** AL-588 ExperienceEpisode and source/experiment records; AL-050 provenance; AL-130 trace records; AL-144 execution events; AL-604 artifact interchange; AL-607 span attribution; AL-615 input binding; AL-621 external outcome reconciliation when applicable.
+
+**Operations:** Compare intended protocol with actual execution and observed conditions; resolve instrument, tool, operator, environment, calibration, sample identity, time, units, coordinate frame, missingness and deviation records; distinguish planned from executed steps and raw from processed observations; trace every transformation and quality filter; inspect exclusions, failed runs, censoring, retries and partial effects; verify that observations were actually acquired rather than inferred from a plan; do not repair or synthesize missing measurements.
+
+**Output:** Acquisition-integrity assessment linking question, protocol, actual execution, raw observations, derived values, deviations, calibration and exact provenance references.
+
+**Failure and recovery:** Missing calibration, sample mismatch, undocumented exclusion, untraceable transformation or ambiguous execution yields OBSERVATION_INTEGRITY_UNRESOLVED; affected results cannot be promoted as clean observations.
+
+**Verification obligation:** An independent reviewer can reconstruct what was actually observed, under which conditions, by which method, and which transformations or exclusions affected the result.
+
+### AL631.49 — Assess prediction-to-observation comparison and hypothesis discrimination
+
+**Purpose:** Determine whether observed results were compared with predictions and alternatives using predeclared criteria without moving thresholds or retrospectively changing the hypothesis.
+
+**Inputs:** AL-613 hypothesis/test trajectory; AL-588 experiment and candidate evaluation; AL-435 epistemic assessments; AL-144 decision/execution provenance; AL-521 contradiction and disagreement; AL-601 uncertainty and calibration records.
+
+**Operations:** Pin the hypothesis, model, prediction, outcome criterion, context and method revisions that existed before observation; compare observation with the predicted range and discriminating alternatives; inspect uncertainty, measurement error, nuisance variables, multiplicity, selection effects and missing outcomes; classify support, contradiction, inconclusive result, failed test, non-replication or scope mismatch; preserve null and negative results; detect post-hoc threshold changes and unregistered analysis; do not promote or revise beliefs.
+
+**Output:** Prediction-observation comparison assessment with pre-registration boundary, result class, uncertainty, alternative discrimination and exact hypothesis/test references.
+
+**Failure and recovery:** A missing prediction baseline, changed outcome criterion, selective reporting or unresolved measurement model yields COMPARISON_NOT_ADMISSIBLE or RESULT_INCONCLUSIVE; no confirmation is inferred.
+
+**Verification obligation:** A reviewer can reproduce the comparison under the original criteria and distinguish a failed test, an inconclusive result, a contradictory observation and a genuinely discriminating result.
+
+### AL631.50 — Assess model revision proposal, counterexample handling and independent confirmation
+
+**Purpose:** Determine whether a proposed model or rule change responds to evidence, survives counterexamples and receives the appropriate independent confirmation before owner-controlled promotion.
+
+**Inputs:** AL-435 error/revision proposals; AL-443 belief revision; AL-588 candidate knowledge, falsification, independent review and governed promotion; AL-599 formal proof admission; AL-626 producer/verifier separation; AL-600 impact analysis; AL-627 publication receipts.
+
+**Operations:** Trace each proposed change to exact observations and prior model version; preserve old and competing models; inspect counterexamples, falsification attempts, holdout data, replication and transfer tests; distinguish model fit from mechanistic explanation and predictive success from causal validity; verify checker/data/method independence dimensions; identify affected downstream claims and skills; require canonical owner decisions and authorization receipts; do not revise, approve, publish or deploy the candidate.
+
+**Output:** Model-change assurance assessment with candidate lineage, preserved alternatives, counterexample disposition, independent confirmation coverage, impact references and owner decision state.
+
+**Failure and recovery:** One supporting dataset, same-source replication, failed counterexample search or producer self-review cannot establish independent confirmation; missing owner approval yields PROMOTION_NOT_AUTHORIZED.
+
+**Verification obligation:** A reviewer can reconstruct why the candidate differs from the prior model, which counterexamples were considered, what independent confirmation exists and which owner actually authorized promotion.
+
+### AL631.51 — Assess research-cycle closure, stopping conditions and residual unknowns
+
+**Purpose:** Determine whether an investigation ended for an explicit reason and whether unresolved questions, failed methods, resource limits and restart triggers remain visible.
+
+**Inputs:** AL-435 metacognitive cycle closure and stop/abstention decisions; AL-588 lifecycle closure, resource-bounded learning and review triggers; AL-600 revision dossier; AL-613 trajectory cutoff; AL-619 account completeness; AL-602 assurance receipts.
+
+**Operations:** Resolve the declared stopping rule and compare it with actual termination; classify completion, resource exhaustion, safety stop, diminishing value, blocked access, inconclusive evidence, abandoned question or owner handoff; enumerate answered, partially answered, contradicted, unassessed and unresolved items; preserve failed acquisition paths and discarded branches; verify that any knowledge proposal was handed to the correct owner and that no approval is inferred from closure; record restart triggers, review dates and residual risk; do not restart, schedule or close canonical learning cases.
+
+**Output:** Research-cycle closure assessment with stopping rationale, question disposition vector, residual unknowns, failed-path history, owner handoffs, restart triggers and bounded conclusion.
+
+**Failure and recovery:** Missing stopping rationale or unowned material obligation yields CYCLE_OPEN or CLOSURE_INCOMPLETE; a completed report cannot silently imply knowledge promotion.
+
+**Verification obligation:** A reviewer can identify why the investigation stopped, what it established, what it did not establish, which obligations remain and what event would justify reopening.
+
 ## 9. Assessment order and dependencies
 
-The procedures are not a mandatory single linear pipeline. Identity and provenance are prerequisites for all semantic findings. Semantic-unit extraction precedes terminology, typing, flow and invariant assessment. Control-flow reconstruction precedes reachability and progress assessment. Failure/recovery analysis depends on operation and state identification. Final disposition depends on coverage, evidence admissibility and finding status. For answer-chain assessments, AL631.28 precedes source and transformation binding; AL631.29–31 establish source use and step preservation; AL631.32–33 reconcile branches and corrections; AL631.34 determines bounded chain closure; AL631.35 checks final answer coverage. For decision-process reconstruction, AL631.36 pins the subject; AL631.37–38 establish framing and actual context; AL631.39–40 assess branches and selection; AL631.41–42 assess continuity and feedback; AL631.43 checks the resulting explanation. These are dependency constraints, not a requirement to execute unrelated procedures or a new scheduler.
+The procedures are not a mandatory single linear pipeline. Identity and provenance are prerequisites for all semantic findings. Semantic-unit extraction precedes terminology, typing, flow and invariant assessment. Control-flow reconstruction precedes reachability and progress assessment. Failure/recovery analysis depends on operation and state identification. Final disposition depends on coverage, evidence admissibility and finding status. For answer-chain assessments, AL631.28 precedes source and transformation binding; AL631.29–31 establish source use and step preservation; AL631.32–33 reconcile branches and corrections; AL631.34 determines bounded chain closure; AL631.35 checks final answer coverage. For decision-process reconstruction, AL631.36 pins the subject; AL631.37–38 establish framing and actual context; AL631.39–40 assess branches and selection; AL631.41–42 assess continuity and feedback; AL631.43 checks the resulting explanation. For research-cycle assurance, AL631.44 verifies the gap; AL631.45 assesses question discrimination; AL631.46 checks method suitability and authority; AL631.47 assesses value-policy justification; AL631.48 checks actual acquisition integrity; AL631.49 compares predictions and observations; AL631.50 checks model-change and independent-confirmation evidence; AL631.51 assesses closure and residual unknowns. These are dependency constraints, not a requirement to execute unrelated procedures or a new scheduler.
 
 The assessment may revisit a procedure when a previously unresolved definition becomes available. Every revisit creates a new assessment revision linked to the prior one; it does not overwrite historical findings. AL-443/600 own knowledge revision and history semantics; AL-627 owns cross-owner publication and recovery.
 
 ## 10. Read-only projections
 
-The assessment may expose 42 read-only projections: (1) target identity; (2) provenance chain; (3) source-span inventory; (4) terminology occurrences; (5) typed-value flow; (6) atomic claim map; (7) precondition coverage; (8) postcondition observability; (9) branch inventory; (10) control-flow reachability; (11) termination obligations; (12) invariant initiation/preservation; (13) contradiction candidates; (14) assumption dependencies; (15) causal/order claims; (16) temporal/resource constraints; (17) environment boundary; (18) failure/recovery coverage; (19) information-loss map; (20) side-effect/authority boundary; (21) evidence/uncertainty map; (22) applicability envelope; (23) manual walkthrough record; (24) implementation correspondence; (25) change/coverage impact; (26) bounded integrity receipt; (27) final-answer span inventory; (28) source-use bindings; (29) transformation-path projection; (30) step-preservation findings; (31) branch/synthesis coverage; (32) correction-impact projection; (33) claim-level derivation closure; (34) final-answer traceability handoff; (35) pinned decision-process target manifest; (36) task/goal framing assessment; (37) decision-point context reconciliation; (38) candidate/alternative branch history; (39) decision-selection fidelity; (40) interruption/resume continuity; (41) outcome-feedback continuity; (42) cognitive-process reconstruction assurance handoff.
+The assessment may expose 50 read-only projections: (1) target identity; (2) provenance chain; (3) source-span inventory; (4) terminology occurrences; (5) typed-value flow; (6) atomic claim map; (7) precondition coverage; (8) postcondition observability; (9) branch inventory; (10) control-flow reachability; (11) termination obligations; (12) invariant initiation/preservation; (13) contradiction candidates; (14) assumption dependencies; (15) causal/order claims; (16) temporal/resource constraints; (17) environment boundary; (18) failure/recovery coverage; (19) information-loss map; (20) side-effect/authority boundary; (21) evidence/uncertainty map; (22) applicability envelope; (23) manual walkthrough record; (24) implementation correspondence; (25) change/coverage impact; (26) bounded integrity receipt; (27) final-answer span inventory; (28) source-use bindings; (29) transformation-path projection; (30) step-preservation findings; (31) branch/synthesis coverage; (32) correction-impact projection; (33) claim-level derivation closure; (34) final-answer traceability handoff; (35) pinned decision-process target manifest; (36) task/goal framing assessment; (37) decision-point context reconciliation; (38) candidate/alternative branch history; (39) decision-selection fidelity; (40) interruption/resume continuity; (41) outcome-feedback continuity; (42) cognitive-process reconstruction assurance handoff; (43) task-relevant knowledge-gap assessment; (44) research-question discrimination assessment; (45) acquisition-method suitability and authority; (46) information-value and exploration-policy justification; (47) observation/acquisition integrity; (48) prediction-observation and hypothesis-discrimination assessment; (49) model-change and independent-confirmation assurance; (50) research-cycle closure and residual-unknowns handoff.
 
-Each projection is derived from canonical source artifacts and the current assessment record. It is not a new source of truth and must retain the exact references and restrictions of its inputs. The complete 420-invariant catalogue and 42 projection identifiers are defined in [AL-631 integrity invariants and projections](../experiments/631_AL631_PROCEDURE_INTEGRITY_INVARIANTS_AND_PROJECTIONS.md); the scenario-specific validation designs are in [EXP-631](../experiments/631_AL631_COGNITIVE_PROCEDURE_INTEGRITY_VALIDATION_PLAN.md).
+Each projection is derived from canonical source artifacts and the current assessment record. It is not a new source of truth and must retain the exact references and restrictions of its inputs. The complete 500-invariant catalogue and 50 projection identifiers are defined in [AL-631 integrity invariants and projections](../experiments/631_AL631_PROCEDURE_INTEGRITY_INVARIANTS_AND_PROJECTIONS.md); the scenario-specific validation designs are in [EXP-631](../experiments/631_AL631_COGNITIVE_PROCEDURE_INTEGRITY_VALIDATION_PLAN.md).
 
 ## 11. Explicit non-goals
 
