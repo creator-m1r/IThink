@@ -113,7 +113,7 @@ PASS means the specified reasoning integrity obligation is met. It does not prov
 - T328-037–048: counterfactual reasoning; INV415-24–26, INV415-34, INV415-43.
 - T328-049–060: simulation, model checking and uncertainty; INV415-27–33, INV415-45–47.
 - T328-061–072: revision, explanation and information gathering; INV415-34–43.
-- T328-073–084: reproducibility, governance and integration; INV415-35–48.
+- T328-073–084: reproducibility, governance and integration; INV415-35–50. T328-074 covers versioned rule/model history (INV415-49); T328-083 covers the consciousness/non-universality boundary (INV415-50).
 
 ## Validation record
 
