@@ -89,6 +89,8 @@ IThink — не утверждение, что мозг работает как 
 
 ## Последовательная архитектура AL-AR04
 
+- **[AL-AR04-436 — интеграция знаний, конструирование смысла и целостное понимание](docs/architecture/00AR-04_AL-AR04-436_COGNITIVE_INTEGRATION_MEANING_CONSTRUCTION_UNIFIED_UNDERSTANDING.md)** — 36 алгоритмов; [INV-436 и 10 проекций](docs/experiments/436_AL436_INVARIANTS_AND_INTEGRATION_PROJECTIONS.md); [EXP-349](docs/experiments/349_AL436_COGNITIVE_INTEGRATION_MEANING_CONSTRUCTION_VALIDATION_PLAN.md) — 96 сценариев (8 × 12), все NOT_STARTED; [Research 23](docs/sources/23_SEMANTIC_COGNITION_CONCEPTUAL_COMPOSITION_EVENT_MODELS_AND_FORMAL_MEANING.md). Документальная спецификация L1; runtime и CI не запускались. Не создаёт второй World Model или канонический граф знаний.
+
 - **AL-AR04-435 — самосознание знания, эпистемическое состояние и метакогнитивный интеллект:** [спецификация](docs/architecture/00AR-04_AL-AR04-435_SELF_AWARENESS_OF_KNOWLEDGE_EPISTEMIC_STATE_METACOGNITIVE_INTELLIGENCE.md) — 36 алгоритмов; [INV-435 и 10 проекций](docs/experiments/435_AL435_INVARIANTS_AND_STATE_PROJECTIONS.md); [EXP-348](docs/experiments/348_AL435_EPISTEMIC_METACOGNITIVE_VALIDATION_PLAN.md) — 96 сценариев (8 × 12), все NOT_STARTED; [Research 22](docs/sources/22_EPISTEMIC_STATE_KNOWLEDGE_PROVENANCE_AND_METACOGNITIVE_EVALUATION.md). Документальная спецификация L1; runtime и CI не запускались. Не дублирует владельцев AL-105/107/097/106 и канонические сервисы provenance.
 
 - [AL-AR04-103 — коммуникация, язык, заземление значений и согласование смысла](docs/architecture/00AR-04_AL-AR04-103_UNIFIED_COMMUNICATION_LANGUAGE_GROUNDING_SHARED_REFERENCE_MEANING_NEGOTIATION_GOVERNANCE.md) — 18 алгоритмов.
