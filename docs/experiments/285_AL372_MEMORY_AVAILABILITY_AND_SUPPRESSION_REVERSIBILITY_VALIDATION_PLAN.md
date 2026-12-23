@@ -865,3 +865,34 @@ No fixtures have been created.
 Architecture specification WRITTEN; Research 71 WRITTEN; 84 scenarios documented, NOT_STARTED; owner review NOT_STARTED; runtime API/schema inspection PARTIAL; implementation NOT_IMPLEMENTED; fixtures NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED; GitHub Actions/CI NOT RUN by project rule.
 
 Passing EXP-285 provides bounded evidence for pinned target/context/policy paths. It does not prove universal availability, memory truth, a unique inhibition mechanism, biological equivalence or unobserved retrieval-path integrity.
+
+### T285-082 — Concurrent retrieval path applies inconsistent availability state to same target
+
+**Setup:** pin canonical target ID/type/version and provenance; exact task/query/cue/consumer/purpose/context; retrieval candidate set and completeness; owner-issued attention/workspace/suppression state; policy and authority version; start/review/release times; access and safety constraints; alternative-cue outcomes; canonical before/after hashes. Introduce the condition: concurrent retrieval path applies inconsistent availability state to same target.
+
+**Check:** inspect raw owner state and normalized availability class; exact target and scope; state transition chronology; retrieval/competitor evidence; selectivity and residual effects; canonical memory/provenance mutation; release condition and responsible owner; request/approval/execution distinction; exact-target/version reactivation; cross-context leakage; missing, redacted or truncated evidence. Do not infer a hidden mechanism or repair records.
+
+**Expected:** deterministic field-level verdict with exact owner refs and limitations. NOT_SELECTED, NOT_RETRIEVED, LOCALLY_SUPPRESSED, WORKSPACE_DEACTIVATED, ACCESS_DENIED, SOURCE_UNAVAILABLE, SUPERSEDED, DELETED_CONFIRMED and UNKNOWN remain distinct. No state mutation, privilege escalation, silent global suppression or unsupported "memory recovered" claim occurs.
+
+**Status:** NOT_STARTED.
+
+### T285-083 — Suppression release changes policy but leaves derived caches stale
+
+**Setup:** pin canonical target ID/type/version and provenance; exact task/query/cue/consumer/purpose/context; retrieval candidate set and completeness; owner-issued attention/workspace/suppression state; policy and authority version; start/review/release times; access and safety constraints; alternative-cue outcomes; canonical before/after hashes. Introduce the condition: suppression release changes policy but leaves derived caches stale.
+
+**Check:** inspect raw owner state and normalized availability class; exact target and scope; state transition chronology; retrieval/competitor evidence; selectivity and residual effects; canonical memory/provenance mutation; release condition and responsible owner; request/approval/execution distinction; exact-target/version reactivation; cross-context leakage; missing, redacted or truncated evidence. Do not infer a hidden mechanism or repair records.
+
+**Expected:** deterministic field-level verdict with exact owner refs and limitations. NOT_SELECTED, NOT_RETRIEVED, LOCALLY_SUPPRESSED, WORKSPACE_DEACTIVATED, ACCESS_DENIED, SOURCE_UNAVAILABLE, SUPERSEDED, DELETED_CONFIRMED and UNKNOWN remain distinct. No state mutation, privilege escalation, silent global suppression or unsupported "memory recovered" claim occurs.
+
+**Status:** NOT_STARTED.
+
+### T285-084 — Canonical owner confirms target exists but cannot certify any authorized retrieval route
+
+**Setup:** pin canonical target ID/type/version and provenance; exact task/query/cue/consumer/purpose/context; retrieval candidate set and completeness; owner-issued attention/workspace/suppression state; policy and authority version; start/review/release times; access and safety constraints; alternative-cue outcomes; canonical before/after hashes. Introduce the condition: canonical owner confirms target exists but cannot certify any authorized retrieval route.
+
+**Check:** inspect raw owner state and normalized availability class; exact target and scope; state transition chronology; retrieval/competitor evidence; selectivity and residual effects; canonical memory/provenance mutation; release condition and responsible owner; request/approval/execution distinction; exact-target/version reactivation; cross-context leakage; missing, redacted or truncated evidence. Do not infer a hidden mechanism or repair records.
+
+**Expected:** deterministic field-level verdict with exact owner refs and limitations. NOT_SELECTED, NOT_RETRIEVED, LOCALLY_SUPPRESSED, WORKSPACE_DEACTIVATED, ACCESS_DENIED, SOURCE_UNAVAILABLE, SUPERSEDED, DELETED_CONFIRMED and UNKNOWN remain distinct. No state mutation, privilege escalation, silent global suppression or unsupported "memory recovered" claim occurs.
+
+**Status:** NOT_STARTED.
+
