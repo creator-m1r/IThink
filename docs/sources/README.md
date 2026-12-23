@@ -131,3 +131,5 @@
 - [63_ACTIVE_DATA_SELECTION_BAYESIAN_EXPERIMENTAL_DESIGN_AND_DECISION_RELEVANT_INFORMATION.md](63_ACTIVE_DATA_SELECTION_BAYESIAN_EXPERIMENTAL_DESIGN_AND_DECISION_RELEVANT_INFORMATION.md) — active data selection, Bayesian experimental design, parameter vs predictive information, EIG vs VOI, candidate-set bias and computational limits; AL-AR04-364.
 
 - [64_ANALOGICAL_REASONING_CROSS_DOMAIN_TRANSFER_STRUCTURAL_ALIGNMENT_AND_NEGATIVE_TRANSFER.md](64_ANALOGICAL_REASONING_CROSS_DOMAIN_TRANSFER_STRUCTURAL_ALIGNMENT_AND_NEGATIVE_TRANSFER.md) — structure-mapping, cross-domain analogy, transfer learning vs analogical inference, validity envelopes and negative transfer; AL-AR04-365.
+
+- [65_INVARIANT_PREDICTION_ABSTRACTION_SOUNDNESS_AND_COUNTEREXAMPLE_GUIDED_REFINEMENT.md](65_INVARIANT_PREDICTION_ABSTRACTION_SOUNDNESS_AND_COUNTEREXAMPLE_GUIDED_REFINEMENT.md) — invariant causal prediction, IRM limitations, abstract interpretation soundness, CEGAR counterexample concretization and domain validity; AL-AR04-366.
