@@ -523,6 +523,6 @@ No causal metadata may be dropped merely to make a handoff succeed. If an owner 
 
 ## 11. Maturity and acceptance
 
-L1 documentary protocol and interface specification only. Structural acceptance requires 27 detailed procedures with six mandatory sections each, 260 unique invariants, 26 read-only projections, 104 validation scenarios, ten research sources and README/source-index registration. All 104 scenarios remain NOT_STARTED. No empirical cross-service causal conformance, formal proof, benchmark, runtime integration, database migration, test execution, production contact, CI or GitHub Actions run is claimed.
+L1 documentary protocol and interface specification only. Structural acceptance requires 27 detailed procedures with six mandatory sections each, 260 unique invariants, 26 read-only projections, 104 validation scenarios, ten research sources and README/source-index registration. All 104 scenarios remain NOT_STARTED. No empirical cross-service causal conformance, formal proof, benchmark, runtime integration, database migration, test execution or production contact is claimed. No CI workflow or GitHub Actions run was added or invoked.
 
 The stage specifies how IThink should preserve and assess causal dependencies across independently owned state systems. It does not claim that any existing owner interface currently propagates or enforces those dependencies. A future implementation requires owner-specific interface agreements, exact operation/version receipts, independently checked histories and separately authorized isolated fault testing.
