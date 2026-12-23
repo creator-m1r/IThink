@@ -1,0 +1,298 @@
+# AL-AR04-555 — Unified Knowledge Integration Invariants and Read-only Views
+
+**Статус:** L1 documentary specification; runtime enforcement не заявляется.
+
+- **INV-555-001** Every knowledge item has a stable identifier and version.
+- **INV-555-002** Identity resolution preserves source identifiers.
+- **INV-555-003** A label match alone does not establish entity identity.
+- **INV-555-004** Ambiguous identity remains unresolved until evidence discriminates candidates.
+- **INV-555-005** Canonical identity does not erase aliases.
+- **INV-555-006** Aliases retain language and domain context.
+- **INV-555-007** Homonyms remain distinct entities when meanings differ.
+- **INV-555-008** Synonyms may be context-dependent.
+- **INV-555-009** A concept definition is versioned.
+- **INV-555-010** A concept definition records its source and scope.
+- **INV-555-011** Operational definitions remain distinct from theoretical definitions.
+- **INV-555-012** Concept alignment compares defining properties, not spelling alone.
+- **INV-555-013** A relation type has explicit semantics.
+- **INV-555-014** Relation alignment preserves directionality.
+- **INV-555-015** Part-of is not subclass-of.
+- **INV-555-016** Correlation is not causation.
+- **INV-555-017** Analogy is not identity.
+- **INV-555-018** A process is distinct from its outcome.
+- **INV-555-019** A model variable is linked to its represented entity or construct.
+- **INV-555-020** A proxy is not silently equated with its target construct.
+- **INV-555-021** Units and dimensions are explicit for quantitative values.
+- **INV-555-022** Unit conversion preserves precision and conversion provenance.
+- **INV-555-023** Temporal scope is explicit for time-sensitive claims.
+- **INV-555-024** Scale and granularity are explicit where material.
+- **INV-555-025** Cross-domain mapping records unresolved semantic loss.
+- **INV-555-026** Claims are atomic where possible.
+- **INV-555-027** Compound claims retain links to decomposed subclaims.
+- **INV-555-028** Every factual claim links to supporting evidence or is marked unsupported.
+- **INV-555-029** Evidence links identify the exact source version.
+- **INV-555-030** Evidence links identify relevant passages, tables or data when available.
+- **INV-555-031** Source statements are distinct from system interpretations.
+- **INV-555-032** Reported results are distinct from author interpretations.
+- **INV-555-033** Interpretations are distinct from established facts.
+- **INV-555-034** A claim records domain and applicability conditions.
+- **INV-555-035** A claim records temporal validity where relevant.
+- **INV-555-036** A claim records population or system scope.
+- **INV-555-037** A claim preserves uncertainty and confidence rationale.
+- **INV-555-038** A claim preserves contradictory evidence.
+- **INV-555-039** A claim may be supported for one context and contradicted in another.
+- **INV-555-040** Evidence quality is assessed separately from claim popularity.
+- **INV-555-041** Evidence independence is assessed separately from source count.
+- **INV-555-042** Derived claims retain parent claim lineage.
+- **INV-555-043** Mathematical derivations retain premises and transformations.
+- **INV-555-044** Experimental claims link to protocol and data provenance.
+- **INV-555-045** Model claims link to model version and assumptions.
+- **INV-555-046** A missing citation is not fabricated.
+- **INV-555-047** A citation does not imply the cited source supports the claim.
+- **INV-555-048** Retractions and corrections propagate to dependent claims.
+- **INV-555-049** Superseded claims remain historically inspectable.
+- **INV-555-050** Canonical promotion requires governed review.
+- **INV-555-051** Contradictions are represented explicitly, not overwritten.
+- **INV-555-052** A contradiction record identifies both conflicting propositions.
+- **INV-555-053** Contradiction scope includes shared terms and context.
+- **INV-555-054** Logical contradiction is distinguished from empirical disagreement.
+- **INV-555-055** Empirical disagreement is distinguished from measurement disagreement.
+- **INV-555-056** Terminological conflict is distinguished from substantive conflict.
+- **INV-555-057** Temporal disagreement is checked against claim validity intervals.
+- **INV-555-058** Scale disagreement is checked against levels of description.
+- **INV-555-059** Population disagreement is checked against target populations.
+- **INV-555-060** Boundary-condition differences are evaluated before declaring incompatibility.
+- **INV-555-061** Unit mismatch is checked before numeric conflict assessment.
+- **INV-555-062** Opposite predictions are compared under the same conditions.
+- **INV-555-063** Different estimands are not treated as contradictory results.
+- **INV-555-064** Different operationalizations are recorded before result comparison.
+- **INV-555-065** Methodological limitations qualify evidence weight.
+- **INV-555-066** A contradiction may remain unresolved.
+- **INV-555-067** Unresolved conflicts retain competing explanations.
+- **INV-555-068** Evidence weighting does not erase minority findings.
+- **INV-555-069** Source reliability and result relevance are separate dimensions.
+- **INV-555-070** Independent evidence is distinguished from duplicated reporting.
+- **INV-555-071** A meta-analysis does not automatically settle heterogeneity.
+- **INV-555-072** A null result does not automatically refute a theory.
+- **INV-555-073** An anomaly is not silently discarded as noise.
+- **INV-555-074** Conflict resolution records rationale and reviewer.
+- **INV-555-075** Resolution can be reopened by new evidence.
+- **INV-555-076** A theory is distinct from a single hypothesis.
+- **INV-555-077** A theory is distinct from a single predictive model.
+- **INV-555-078** A theory has explicit scope and target phenomena.
+- **INV-555-079** Theory components distinguish axioms, assumptions, mechanisms and consequences.
+- **INV-555-080** A law-like statement records domain and conditions.
+- **INV-555-081** A mechanism contains entities, activities and organization where applicable.
+- **INV-555-082** A causal mechanism is not inferred solely from curve fitting.
+- **INV-555-083** Explanatory coverage is assessed against declared phenomena.
+- **INV-555-084** A theory's predictive success is recorded separately from explanatory adequacy.
+- **INV-555-085** A theory may be useful without being universally true.
+- **INV-555-086** Competing theories may coexist within different domains.
+- **INV-555-087** Theory comparison states shared target questions.
+- **INV-555-088** Theory comparison states differences in assumptions.
+- **INV-555-089** Theory comparison evaluates empirical predictions.
+- **INV-555-090** Theory comparison evaluates boundary behavior.
+- **INV-555-091** Theory comparison preserves unresolved trade-offs.
+- **INV-555-092** A theory's historical version is retained.
+- **INV-555-093** A theory revision identifies changed assumptions.
+- **INV-555-094** An effective model is not automatically a fundamental theory.
+- **INV-555-095** An idealization is recorded as an idealization.
+- **INV-555-096** An approximation states its error or validity regime.
+- **INV-555-097** An exception is linked to the theory version it qualifies.
+- **INV-555-098** A theory may contain mutually dependent submodels.
+- **INV-555-099** Theory dependency graphs are acyclic or explicitly model cycles.
+- **INV-555-100** Explanatory claims state what they do not explain.
+- **INV-555-101** Composed models declare interfaces between component models.
+- **INV-555-102** Shared variables have explicit correspondence rules.
+- **INV-555-103** Variable name equality does not imply semantic equality.
+- **INV-555-104** Units are compatible at every model interface.
+- **INV-555-105** Dimensional consistency is checked before composition.
+- **INV-555-106** Boundary conditions are preserved or explicitly transformed.
+- **INV-555-107** Initial conditions are preserved or explicitly transformed.
+- **INV-555-108** Parameter mappings state assumptions and uncertainty.
+- **INV-555-109** Time scales are aligned before coupling dynamic models.
+- **INV-555-110** Spatial scales are aligned before coupling spatial models.
+- **INV-555-111** Model resolution differences are recorded.
+- **INV-555-112** Numerical approximation error propagates into composed outputs.
+- **INV-555-113** Solver assumptions are retained.
+- **INV-555-114** Stability conditions are checked for coupled dynamics.
+- **INV-555-115** Conservation laws are preserved or deviations justified.
+- **INV-555-116** Constraints remain explicit after composition.
+- **INV-555-117** A model composition has a versioned dependency graph.
+- **INV-555-118** A composed model has a declared domain of validity.
+- **INV-555-119** A model reduction records discarded degrees of freedom.
+- **INV-555-120** An emergent variable has an operational interpretation.
+- **INV-555-121** A macro-property is not assumed to be a micro-property.
+- **INV-555-122** A limiting case is derived, not merely asserted.
+- **INV-555-123** A unification candidate recovers relevant special cases.
+- **INV-555-124** Novel predictions are traceable to composition assumptions.
+- **INV-555-125** A simulation result remains conditional on its model.
+- **INV-555-126** Unification candidates are hypotheses until validated.
+- **INV-555-127** Unification states which theories or domains it connects.
+- **INV-555-128** Unification identifies common primitives and relations.
+- **INV-555-129** Unification identifies incompatible assumptions.
+- **INV-555-130** Unification does not force distinct concepts into one label.
+- **INV-555-131** Reduction is distinguished from analogy.
+- **INV-555-132** Emergence is distinguished from ignorance of micro-details.
+- **INV-555-133** A shared mathematical form does not prove shared mechanism.
+- **INV-555-134** Cross-domain analogy maps source and target relations explicitly.
+- **INV-555-135** Analogy lists preserved structural relations.
+- **INV-555-136** Analogy lists failed or unverified correspondences.
+- **INV-555-137** Transfer states domain-specific assumptions.
+- **INV-555-138** Transfer states scale and environment differences.
+- **INV-555-139** Transfer requires independent target-domain validation.
+- **INV-555-140** A mechanism transferred across domains has a testable prediction.
+- **INV-555-141** An explanatory compression metric does not replace truth criteria.
+- **INV-555-142** Simplicity is evaluated alongside coverage and predictive accuracy.
+- **INV-555-143** A compact model retains exceptions and uncertainty.
+- **INV-555-144** A unifying theory must not erase domain expertise.
+- **INV-555-145** A general law states its scope and limiting assumptions.
+- **INV-555-146** Universality claims require evidence across relevant regimes.
+- **INV-555-147** A special case relation is mathematically demonstrated.
+- **INV-555-148** Novel cross-domain hypotheses enter AL-554 inquiry.
+- **INV-555-149** Unification confidence is distinct from rhetorical elegance.
+- **INV-555-150** Failed unification attempts remain in research history.
+- **INV-555-151** Uncertainty is attached to the relevant claim, parameter or relation.
+- **INV-555-152** Source uncertainty propagates into synthesis.
+- **INV-555-153** Measurement uncertainty propagates into model comparison.
+- **INV-555-154** Parameter uncertainty is distinguished from structural uncertainty.
+- **INV-555-155** Model uncertainty is retained when alternatives remain plausible.
+- **INV-555-156** Unknown values are not replaced with unjustified point estimates.
+- **INV-555-157** Intervals retain their interpretation and method.
+- **INV-555-158** Probabilistic confidence is not conflated with logical certainty.
+- **INV-555-159** Evidence dependence is considered in combined support.
+- **INV-555-160** Repeated citations of one dataset are not independent support.
+- **INV-555-161** Sensitivity analysis identifies influential assumptions.
+- **INV-555-162** Robustness is tested across plausible model specifications.
+- **INV-555-163** Out-of-domain extrapolation is labelled.
+- **INV-555-164** Prediction accuracy is assessed on relevant independent data.
+- **INV-555-165** Explanatory fit is distinct from predictive fit.
+- **INV-555-166** Model selection criteria are not treated as proof.
+- **INV-555-167** Prior assumptions remain inspectable where Bayesian comparison is used.
+- **INV-555-168** Measurement error is not hidden in residual noise without analysis.
+- **INV-555-169** Missing mechanisms are marked as unknown.
+- **INV-555-170** Conflicting posterior beliefs retain their model dependence.
+- **INV-555-171** An uncertainty reduction claim states the metric used.
+- **INV-555-172** A confidence label has documented criteria.
+- **INV-555-173** A model comparison records excluded alternatives and reasons.
+- **INV-555-174** A high-scoring model can still be misspecified.
+- **INV-555-175** Conclusions are calibrated to combined uncertainty.
+- **INV-555-176** Knowledge claims may have validity intervals.
+- **INV-555-177** Publication date is distinct from phenomenon time.
+- **INV-555-178** Model version date is distinct from data collection date.
+- **INV-555-179** Historical theories are represented in their historical context.
+- **INV-555-180** Terminology changes are tracked across eras.
+- **INV-555-181** A later theory does not retroactively alter what earlier authors claimed.
+- **INV-555-182** Supersession records what replaced a prior model.
+- **INV-555-183** Superseded knowledge is not deleted from history.
+- **INV-555-184** Retractions change current evidential status while preserving history.
+- **INV-555-185** Corrections are linked to affected assertions.
+- **INV-555-186** Temporal causal order is preserved in dynamic models.
+- **INV-555-187** Time zones and calendars are explicit where relevant.
+- **INV-555-188** Rates are compared only with compatible time bases.
+- **INV-555-189** Parameter drift is considered in evolving systems.
+- **INV-555-190** Nonstationarity is not forced into a stationary model.
+- **INV-555-191** Regime changes are represented explicitly.
+- **INV-555-192** A model's validity may be conditional on epoch.
+- **INV-555-193** Forecast horizon is stated.
+- **INV-555-194** Historical data provenance remains intact.
+- **INV-555-195** Time aggregation does not hide meaningful variation.
+- **INV-555-196** Version comparison identifies semantic as well as textual changes.
+- **INV-555-197** Knowledge update timestamps are monotonic within the ledger.
+- **INV-555-198** Delayed evidence can revise earlier conclusions.
+- **INV-555-199** Current consensus is distinct from historical consensus.
+- **INV-555-200** Temporal conflict resolution retains the period-specific conclusion.
+- **INV-555-201** AL-554 owns inquiry design; AL-555 owns synthesis specifications only.
+- **INV-555-202** AL-538 remains the single canonical long-term memory owner.
+- **INV-555-203** AL-550 remains the owner of the unified world model.
+- **INV-555-204** AL-552 remains the owner of canonical semantic concept formation.
+- **INV-555-205** AL-555 does not create a parallel ontology.
+- **INV-555-206** AL-555 does not create a second source-of-truth graph.
+- **INV-555-207** Synthesis outputs are versioned proposals until reviewed.
+- **INV-555-208** Canonical writes pass through AL-538 governance.
+- **INV-555-209** Evidence references remain immutable or versioned.
+- **INV-555-210** Conflicting claims can coexist pending resolution.
+- **INV-555-211** Review decisions record reviewer, rationale and scope.
+- **INV-555-212** Rejected synthesis candidates remain auditable where appropriate.
+- **INV-555-213** Human review is required for consequential unresolved domain conflicts.
+- **INV-555-214** Sensitive knowledge access follows existing access controls.
+- **INV-555-215** External publication requires separate authorization.
+- **INV-555-216** Physical interventions are outside this specification.
+- **INV-555-217** Autonomous self-modification is not authorized.
+- **INV-555-218** No runtime implementation is implied by documentation.
+- **INV-555-219** No SQL migration is implied by this specification.
+- **INV-555-220** No CI workflow is added by this stage.
+- **INV-555-221** Read-only projections do not mutate canonical records.
+- **INV-555-222** A worldview snapshot is reproducible from identified versions.
+- **INV-555-223** Audit failure blocks promotion.
+- **INV-555-224** ITHINK_NO_SIMPLIFICATION remains TRUE.
+- **INV-555-225** Every synthesized conclusion can be traced to premises.
+- **INV-555-226** Explanations distinguish observation, inference and assumption.
+- **INV-555-227** Explanations expose the relevant model and boundary conditions.
+- **INV-555-228** An analogy is labelled as an analogy.
+- **INV-555-229** Uncertainty is communicated at the point it matters.
+- **INV-555-230** A contradiction is not hidden to produce a smooth narrative.
+- **INV-555-231** The strongest alternative explanation is considered where relevant.
+- **INV-555-232** A conclusion states what evidence would change it.
+- **INV-555-233** A theory is not described as proven solely by explanatory elegance.
+- **INV-555-234** A model output is not presented as direct observation.
+- **INV-555-235** Mathematical transformations preserve domain restrictions.
+- **INV-555-236** A derivation exposes omitted conditions.
+- **INV-555-237** A causal explanation identifies its causal assumptions.
+- **INV-555-238** A multi-scale explanation identifies level transitions.
+- **INV-555-239** An explanation may present multiple compatible models.
+- **INV-555-240** An unresolved question is explicitly named.
+- **INV-555-241** A simplified view links to the full technical record.
+- **INV-555-242** Simplification for presentation does not simplify canonical knowledge.
+- **INV-555-243** Terminology is defined for the intended audience.
+- **INV-555-244** Cross-domain terms retain domain-specific meanings.
+- **INV-555-245** The explanation distinguishes necessary from sufficient conditions.
+- **INV-555-246** A prediction includes its assumptions and uncertainty.
+- **INV-555-247** A counterexample is included when it limits the claim.
+- **INV-555-248** A generated synthesis is marked as a synthesis artifact.
+- **INV-555-249** The system does not claim consensus where evidence is divided.
+- **INV-555-250** Every synthesis run records input versions.
+- **INV-555-251** Every synthesis run records method version.
+- **INV-555-252** Entity mappings are versioned.
+- **INV-555-253** Relation mappings are versioned.
+- **INV-555-254** Ontology alignment decisions are reversible or supersedable.
+- **INV-555-255** Duplicate detection never deletes source records.
+- **INV-555-256** Conflict classifications are reproducible from evidence links.
+- **INV-555-257** Model composition records dependency versions.
+- **INV-555-258** Theory comparison criteria are declared.
+- **INV-555-259** Unification evaluation records negative results.
+- **INV-555-260** Validation status is distinct from publication status.
+- **INV-555-261** A failed validation does not silently promote a candidate.
+- **INV-555-262** Regression checks include previously valid special cases.
+- **INV-555-263** New evidence triggers dependency impact analysis.
+- **INV-555-264** Retractions trigger dependent-claim review.
+- **INV-555-265** Stale knowledge is identified by source and validity period.
+- **INV-555-266** Quality scores expose their components.
+- **INV-555-267** No opaque scalar score replaces the evidence record.
+- **INV-555-268** Manual overrides record actor and rationale.
+- **INV-555-269** Review disagreement is preserved.
+- **INV-555-270** A snapshot identifies unresolved issues.
+- **INV-555-271** An audit records missing inputs and coverage limits.
+- **INV-555-272** A completed synthesis can still be revised.
+- **INV-555-273** Lifecycle state transitions are explicit.
+- **INV-555-274** All acceptance tests remain NOT_STARTED until executed.
+
+## Read-only views
+
+| View | Назначение |
+|---|---|
+| unified_knowledge_inventory_view | типы знаний, идентификаторы, версии и происхождение |
+| entity_identity_alignment_view | кандидаты сущностей, алиасы и неоднозначности |
+| concept_definition_alignment_view | определения, контексты и семантические соответствия |
+| claim_evidence_lineage_view | атомарные утверждения и поддерживающие свидетельства |
+| contradiction_register_view | конфликты, классификация и состояние разрешения |
+| theory_structure_view | постулаты, механизмы, законы, модели и следствия |
+| theory_comparison_view | области объяснения, предпосылки, предсказания и ограничения |
+| causal_mechanism_compatibility_view | причинные механизмы и несовместимости |
+| cross_domain_analogy_view | структурные соответствия и границы переноса |
+| model_composition_view | интерфейсы, размерности, параметры и зависимости |
+| unification_candidates_view | кандидаты общей теории и предельные случаи |
+| uncertainty_propagation_view | источники неопределённости и их распространение |
+| theory_boundary_anomaly_view | аномалии, режимы отказа и границы применимости |
+| worldview_snapshot_view | версионируемый срез согласованных и конкурирующих моделей |
+| canonical_promotion_audit_view | проверка, решения и передача в AL-538 |
