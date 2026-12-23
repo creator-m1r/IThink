@@ -577,9 +577,40 @@ final class OwnerInFlightConcurrencyGateService
             $expectedSequence++;
             $lastVersion = $version;
         }
-        return $lastVersion !== null
-            && ($lastVersion['content_hash'] ?? null) === ($record['content_hash'] ?? null)
-            && ($lastVersion['current_version'] ?? null) === ($record['current_version'] ?? null);
+        if ($lastVersion === null
+            || ($lastVersion['content_hash'] ?? null) !== ($record['content_hash'] ?? null)
+            || ($lastVersion['current_version'] ?? null) !== ($record['current_version'] ?? null)) {
+            return false;
+        }
+
+        $current = $record['content'];
+        $lastEvent = $current['last_event'];
+        $eventKind = $lastEvent['event_kind'] ?? null;
+        if ($eventKind === 'GATE_INITIALIZED') {
+            return ($current['status'] ?? null) === 'FREE'
+                && ($current['phase'] ?? null) === 'FREE'
+                && ($current['operation_id'] ?? null) === null
+                && ($current['fencing_token'] ?? null) === 0;
+        }
+        if ($eventKind === 'OWNER_GATE_RELEASED') {
+            return ($current['status'] ?? null) === 'FREE'
+                && ($current['phase'] ?? null) === 'FREE'
+                && ($current['operation_id'] ?? null) === null
+                && ($current['last_operation_id'] ?? null) === ($lastEvent['request_id'] ?? null)
+                && ($current['last_fencing_token'] ?? null) === ($lastEvent['fencing_token'] ?? null)
+                && ($current['fencing_token'] ?? null) === ($lastEvent['fencing_token'] ?? null);
+        }
+        if ($eventKind === 'OWNER_GATE_QUARANTINED') {
+            return ($current['status'] ?? null) === 'QUARANTINED'
+                && ($current['phase'] ?? null) === 'ATTEMPT_OUTCOME_UNKNOWN'
+                && ($current['operation_id'] ?? null) === ($lastEvent['request_id'] ?? null)
+                && ($current['fencing_token'] ?? null) === ($lastEvent['fencing_token'] ?? null);
+        }
+        return ($current['status'] ?? null) === 'HELD'
+            && ($current['phase'] ?? null) === ($lastEvent['phase'] ?? null)
+            && ($current['operation_id'] ?? null) === ($lastEvent['request_id'] ?? null)
+            && ($current['worker_id'] ?? null) === ($lastEvent['worker_id'] ?? null)
+            && ($current['fencing_token'] ?? null) === ($lastEvent['fencing_token'] ?? null);
     }
 
     private function isAllowedTransition(string $from, string $to): bool
