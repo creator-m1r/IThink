@@ -800,3 +800,7 @@ README roadmap registration
 
 ## AL-AR04-587 — Unified Cognitive Self-Monitoring
 - [AL-AR04-587 — metacognition, error detection, confidence calibration and cognitive integrity](docs/architecture/00AR-04_AL-AR04-587_UNIFIED_COGNITIVE_SELF_MONITORING_METACOGNITION_ERROR_DETECTION_CONFIDENCE_CALIBRATION_COGNITIVE_INTEGRITY.md) — 40 процедур, 275 уникальных последовательных инвариантов, 15 read-only views, EXP-587 (120 сценариев, все NOT_STARTED), Research 175 (28 источников). L1 documentary specification; monitoring and authorization remain independent.
+
+
+## AL-AR04-588 — Unified Cognitive Learning
+- [AL-AR04-588 — experience integration, knowledge acquisition and governed adaptation](docs/architecture/00AR-04_AL-AR04-588_UNIFIED_COGNITIVE_LEARNING_EXPERIENCE_INTEGRATION_KNOWLEDGE_ACQUISITION_GOVERNED_ADAPTATION.md) — 40 процедур, 275 уникальных последовательных инвариантов, 15 read-only views, EXP-588 (120 сценариев, все NOT_STARTED), Research 176 (28 источников). L1 documentary specification; candidate learning and canonical promotion remain separate.
