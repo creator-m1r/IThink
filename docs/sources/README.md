@@ -86,6 +86,7 @@
 | [66_NEUROBIOLOGY_EXPERIMENTAL_REASONING_ACTIVE_SCIENCE.md](66_NEUROBIOLOGY_EXPERIMENTAL_REASONING_ACTIVE_SCIENCE.md) | Experimental reasoning, active information sampling, expected information gain, Bayesian optimal design, controls, measurement validity, preregistration, replication and evidence update; AL-AR04-478 |
 | [67_NEUROSCIENCE_EVIDENCE_ACCUMULATION_RELIABILITY_BELIEF_REVISION.md](67_NEUROSCIENCE_EVIDENCE_ACCUMULATION_RELIABILITY_BELIEF_REVISION.md) | Evidence accumulation, source reliability, dependence, convergence, contradictions, sufficiency, confidence calibration and belief revision; AL-AR04-479 |
 | [68_NEUROSCIENCE_SCIENTIFIC_MEMORY_KNOWLEDGE_INTEGRATION.md](68_NEUROSCIENCE_SCIENTIFIC_MEMORY_KNOWLEDGE_INTEGRATION.md) | Scientific memory, systems consolidation, replay, schema integration, reconsolidation, knowledge revision and retrieval; AL-AR04-480 |
+| [69_NEUROSCIENCE_CONTINUAL_LEARNING_STABILITY_PLASTICITY.md](69_NEUROSCIENCE_CONTINUAL_LEARNING_STABILITY_PLASTICITY.md) | Continual learning, stability–plasticity dilemma, metaplasticity, forgetting, replay, relearning, transfer and lifelong neuroplasticity; AL-AR04-481 |
 
 - [Принцип преобразования исторического опыта человечества в проверяемые созидательные знания](../principles/HUMANITY_KNOWLEDGE_CONVERSION_PRINCIPLE.md) — обязательная трассировка источника, метода и гражданского применения; оценка риска, доказательств, контрпримеров и независимая валидация.
 
