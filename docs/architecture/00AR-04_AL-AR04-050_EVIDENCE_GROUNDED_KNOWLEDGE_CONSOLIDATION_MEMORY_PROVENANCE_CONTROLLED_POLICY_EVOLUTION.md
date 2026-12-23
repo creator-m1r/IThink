@@ -522,3 +522,8 @@ AL-051 не повторяет консолидацию и lifecycle AL-050: е�
 ## 24. Итоговый принцип
 
 **Система должна помнить не только вывод, но и почему она вправе его использовать, где он действует, что ему противоречит, кто подтвердил его и как безопасно прекратить его использование.**
+
+
+## AL-510 interface adoption — memory consolidation handoff
+
+AL-050 remains canonical owner of evidence-grounded memory consolidation, provenance, deduplication, lifecycle and controlled policy-evolution proposal. AL-510 supplies a cross-representation change dossier identifying which already-governed knowledge items may require consolidation, separation, recontextualization or consumer refresh. AL-510 does not merge memory items, change retrieval authority, alter policy or create a second memory registry. AL-050 independently decides whether and how an accepted change is consolidated; policy changes continue through AL-050/AL-033 governance and required approvals.
