@@ -1258,3 +1258,8 @@ AL-528 consumes revision-pinned canonical state and time-aligned observations fr
 ## AL-529 interface — skill context and canonical world state
 
 AL-529 resolves skill applicability against the revision-pinned canonical world state from AL-113. A skill cannot maintain a competing environment or entity model. Context changes, state uncertainty and time alignment may invalidate preconditions and require safe stop or re-evaluation.
+
+
+## AL-530 interface — context and canonical world state
+
+AL-530 binds indexicals, temporal qualifiers, spatial frames and context-sensitive semantic structures to version-pinned AL-113 state. AL-113 remains the sole canonical world-state owner. A symbolic expression does not create or alter world facts merely by being parsed; conflicting or absent context remains unresolved.
