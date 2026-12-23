@@ -666,3 +666,5 @@ AL-186: спецификация L1 и начальный PHP-срез (Environm
 
 
 AL-272-76 implementation progress: in addition to bounded historical manifest enumeration, `AGI_php/src/Analysis/ExactDependencyIndex.php` now builds a deterministic exact four-field ObjectRef index from hash-verified manifest revisions. Hash mismatches are excluded with explicit diagnostics; duplicate revision keys and malformed references fail closed. Focused test files are authored but NOT_RUN.
+
+AL-272-76 now also includes a bounded intra-DID derivation impact analyzer. It tracks independent affected input origins through premise/output links, preserves alternate affected premises, detects exact cyclic components, and never changes scientific truth status. Its focused test file is authored but NOT_RUN.
