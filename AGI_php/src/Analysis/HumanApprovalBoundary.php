@@ -1,0 +1,70 @@
+<?php
+declare(strict_types=1);
+
+namespace IThink\AgiPhp\Analysis;
+
+use InvalidArgumentException;
+
+/**
+ * Fail-closed boundary between a proposed review route and dispatch approval.
+ * This boundary never authorizes experiment execution or canonical promotion.
+ */
+final class HumanApprovalBoundary
+{
+    public function __construct(private readonly HumanReviewDecisionVerifier $verifier)
+    {
+    }
+
+    /** @param array<string,mixed> $obligation @param array<string,mixed>|null $approvalEnvelope */
+    public function evaluate(array $obligation,?array $approvalEnvelope): array
+    {
+        if(!is_string($obligation['obligation_id']??null)
+            || !is_array($obligation['target_object_ref']??null)
+            || !is_string($obligation['target_content_hash']??null)
+            || !is_string($obligation['review_type']??null)) {
+            throw new InvalidArgumentException('AL27277_OBLIGATION_ENVELOPE_INVALID');
+        }
+        if(($obligation['status']??null)!=='ROUTE_PROPOSAL_READY') {
+            return $this->denied('ROUTE_PROPOSAL_NOT_READY');
+        }
+        if($approvalEnvelope===null) return $this->denied('HUMAN_APPROVAL_REQUIRED');
+        try {
+            $verified=$this->verifier->verifyExactReviewDecision($approvalEnvelope,$obligation);
+        } catch(\Throwable) {
+            return $this->denied('HUMAN_DECISION_VERIFICATION_FAILED');
+        }
+        if(!is_array($verified)
+            || ($verified['status']??null)!=='VERIFIED'
+            || ($verified['decision']??null)!=='APPROVE'
+            || ($verified['obligation_id']??null)!==$obligation['obligation_id']
+            || ($verified['target_object_ref']??null)!==$obligation['target_object_ref']
+            || ($verified['target_content_hash']??null)!==$obligation['target_content_hash']
+            || ($verified['review_type']??null)!==$obligation['review_type']
+            || !is_string($verified['approval_record_ref']??null)
+            || trim($verified['approval_record_ref'])===''
+            || !is_string($verified['signature_digest']??null)
+            || preg_match('/\A[a-f0-9]{64}\z/',$verified['signature_digest'])!==1) {
+            return $this->denied('HUMAN_DECISION_SCOPE_OR_PROOF_MISMATCH');
+        }
+        return [
+            'status'=>'REVIEW_DISPATCH_APPROVED',
+            'approval_record_ref'=>$verified['approval_record_ref'],
+            'signature_digest'=>$verified['signature_digest'],
+            'review_dispatch_authorized'=>true,
+            'execution_authorized'=>false,
+            'canonical_promotion'=>'NOT_AUTHORIZED',
+            'decision'=>'APPROVE',
+        ];
+    }
+
+    private function denied(string $reason): array
+    {
+        return [
+            'status'=>'REVIEW_DISPATCH_BLOCKED',
+            'diagnostics'=>[['code'=>$reason]],
+            'review_dispatch_authorized'=>false,
+            'execution_authorized'=>false,
+            'canonical_promotion'=>'NOT_AUTHORIZED',
+        ];
+    }
+}
