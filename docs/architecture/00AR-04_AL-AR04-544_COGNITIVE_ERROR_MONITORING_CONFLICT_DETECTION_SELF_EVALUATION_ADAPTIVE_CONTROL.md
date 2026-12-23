@@ -229,3 +229,5 @@ AL-544 не реализует runtime error monitor, causal discovery engine, e
 ## 19. Нормативное правило
 
 `ITHINK_NO_SIMPLIFICATION = TRUE`. Запрещено терять исходный вывод, доказательства, scope, assumptions, альтернативные причины, конфликтующие источники, версии evaluator, исходный snapshot, approvals, correction trace, regression results и residual risk. Сжатое представление обязано ссылаться на полный контекст и его версию.
+
+**AL544.40 — Review monitoring coverage and blind spots.** Сопоставлять критичные цели, операции и выводы с реально действующими проверками; явно регистрировать непокрытые области, невидимые состояния, невалидированные evaluator paths и пределы наблюдаемости.
