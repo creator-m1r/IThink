@@ -5,7 +5,7 @@
 **Version:** 1.0.0  
 **Date:** 2026-12-22  
 **Status:** architecture specification added to the existing draft branch  
-**Implementation:** PARTIAL — bounded historical manifest-version enumeration and exact ObjectRef dependency index added; impact service and graph traversal NOT_IMPLEMENTED  
+**Implementation:** PARTIAL — bounded historical manifest-version enumeration, exact ObjectRef dependency index, and intra-DID derivation impact propagation added; inter-DID traversal and orchestration NOT_IMPLEMENTED  
 **Fixtures:** NOT_STARTED  
 **Execution:** NOT_RUN
 
@@ -98,6 +98,22 @@ The traversal must:
 - report partial closure when any ceiling is reached.
 
 A stable DID ID at revision 2 is not interchangeable with revision 3. A dependency on revision 2 remains historically attached to revision 2.
+
+
+## 4.5 Implemented intra-DID propagation component
+
+`Analysis/DerivationImpactAnalyzer.php` implements a bounded, deterministic graph-reachability pass over the dossier's declared `nodes` and `derivation_steps`:
+
+1. It accepts only list-shaped node, step and affected-input collections, validates positive bounded visit budgets, and rejects malformed container contracts.
+2. It indexes unique node and step identifiers. Steps with unknown premises or outputs are excluded from propagation and reported as graph findings; duplicate identifiers are not silently overwritten.
+3. It propagates each affected input origin independently through the directed premise-to-output relation. A step is impacted when at least one of its declared premises is reachable from an affected input; this is a dependency-impact rule, not a claim that the inference is invalid.
+4. It preserves all affected premise nodes for a given input origin and derivation step, including the case where two independently affected premises enter the same multi-premise inference.
+5. It preserves independent input origins and separate derivation paths; visited (step, origin) pairs prevent cycles from causing unbounded propagation.
+6. It applies explicit node-visit and step-visit budgets. Budget exhaustion returns `ANALYSIS_INCOMPLETE`, never a complete closure.
+7. It detects exact cyclic strongly connected components using iterative Kosaraju traversal, avoiding recursion depth dependence and avoiding labeling merely downstream nodes as members of a cycle.
+8. It returns sorted affected nodes, steps, paths, counts and diagnostics, with `scientific_validation=NOT_PERFORMED` and `claim_truth_changed=false`.
+
+This component deliberately does not resolve source owners, load dossiers, traverse manifest dependencies between DIDs, persist impact assessments or dispatch review. Those remain separate orchestration responsibilities. Test coverage is authored in `tests/al272_76_derivation_impact_analyzer.php`; it has NOT_RUN.
 
 ## 5. Source-state interpretation
 
@@ -232,4 +248,4 @@ AL-272-76 does not decide truth, invalidate claims, revise DIDs, replace sources
 
 ## 12. Implementation and verification state
 
-Repository foundation partially implemented: MemoryRepository::listRecordVersionsByType() provides bounded, deterministic, read-only enumeration of exact historical record versions filtered by record type and namespace. Analysis::ExactDependencyIndex builds a deterministic index keyed by the SHA-256 of the canonical four-field ObjectRef and independently rehashes each supplied manifest content before indexing. Hash-mismatched or structurally incomplete manifests are excluded and reported; duplicate exact manifest revisions and malformed ObjectRefs fail closed. Focused test files for enumeration and exact matching are authored. DependencyImpactAssessmentService, derivation reachability, downstream DID traversal and full EXP-200 fixtures remain NOT_IMPLEMENTED. EXP-200 is NOT_STARTED. PHP lint/tests are NOT_RUN; both focused test files have NOT_RUN. GitHub Actions/CI are NOT_INVOKED.
+Repository foundation partially implemented: MemoryRepository::listRecordVersionsByType() provides bounded, deterministic, read-only enumeration of exact historical record versions filtered by record type and namespace. Analysis::ExactDependencyIndex builds a deterministic index keyed by the SHA-256 of the canonical four-field ObjectRef and independently rehashes each supplied manifest content before indexing. Analysis::DerivationImpactAnalyzer performs bounded, origin-aware intra-DID derivation reachability and exact strongly connected component detection. Hash-mismatched or structurally incomplete manifests are excluded and reported; duplicate exact manifest revisions and malformed ObjectRefs fail closed. Focused test files for enumeration, exact matching and derivation propagation are authored. DependencyImpactAssessmentService, inter-DID transitive traversal and full EXP-200 fixtures remain NOT_IMPLEMENTED. EXP-200 is NOT_STARTED. PHP lint/tests are NOT_RUN; all focused test files have NOT_RUN. GitHub Actions/CI are NOT_INVOKED.
