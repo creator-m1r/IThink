@@ -445,3 +445,8 @@ Research index registration
 ## Research 214 — Cognitive Outcome Evidence Producer–Verifier Separation
 
 - [Research 214](214_COGNITIVE_OUTCOME_EVIDENCE_PRODUCER_VERIFIER_SEPARATION.md) — 10 sources on agentic outcome assurance, independent review, test-oracle limitations, lifecycle V&V, IV&V, laboratory impartiality and assurance-case evidence binding; AL-AR04-626.
+
+
+## Research 215 — Cross-Owner Epistemic Revision Publication and Recovery
+
+- [Research 215](215_CROSS_OWNER_EPISTEMIC_REVISION_PUBLICATION_RECOVERY.md) — 10 sources on two-phase commit, transactional outbox, saga recovery, distributed commit, idempotency and consistency; AL-AR04-627.
