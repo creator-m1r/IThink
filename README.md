@@ -680,3 +680,6 @@ README roadmap registration
 
 ## AL-AR04-556 — Unified Reasoning Across Knowledge, Models and Reality
 - [AL-AR04-556 — единый механизм рассуждения](docs/architecture/00AR-04_AL-AR04-556_UNIFIED_REASONING_ACROSS_KNOWLEDGE_MODELS_REALITY.md) — 40 процедур, 250 инвариантов, 15 read-only views, EXP-556 (84 сценария, все NOT_STARTED), Research 144 (24 источника). L1 documentary specification; depends on AL-555.
+
+## AL-AR04-557 — Unified Memory, Experience and Lifelong Learning
+- [AL-AR04-557 — память, опыт и непрерывное обучение](docs/architecture/00AR-04_AL-AR04-557_UNIFIED_MEMORY_EXPERIENCE_LIFELONG_LEARNING.md) — 40 процедур, 250 инвариантов, 15 read-only views, EXP-557 (84 сценария, все NOT_STARTED), Research 145 (24 источника). L1 documentary specification; depends on AL-556.
