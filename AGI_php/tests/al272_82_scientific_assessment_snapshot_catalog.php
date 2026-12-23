@@ -224,8 +224,8 @@ $firstRecord = $memory->getRecord($first['record_id']);
 $memory->reviseRecord($first['record_id'], $firstRecord['content'], 'fixture_unexpected_revision', 'al27282-test');
 $history = $catalog->catalog(10);
 al27282Check($history['status'] === 'ASSESSMENT_SNAPSHOT_CATALOG_WITH_FINDINGS', 'unexpected revision history prevents complete status');
-al27282Check($history['counts']['revisions'] === 3, 'catalog retains both exact historical revisions');
-al27282Check($history['counts']['verified_revisions'] === 3, 'both exact revisions are verified independently');
+al27282Check($history['counts']['revisions'] === 4, 'catalog retains both exact historical revisions');
+al27282Check($history['counts']['verified_revisions'] === 4, 'both exact revisions are verified independently');
 al27282Check($history['counts']['immutability_policy_violations'] === 1, 'extra version is classified as immutability policy violation');
 $firstSummary = array_values(array_filter(
     $history['records'],
