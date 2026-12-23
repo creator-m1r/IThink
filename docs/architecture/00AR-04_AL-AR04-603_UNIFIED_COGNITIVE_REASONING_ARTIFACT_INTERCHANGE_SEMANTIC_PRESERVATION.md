@@ -34,7 +34,7 @@ Existing canonical responsibilities are deliberately retained:
 - **AL-601** owns uncertainty semantics preservation.
 - **AL-602** owns verification/assurance receipt interoperability.
 - **AL-101/107/028** own planning, uncertainty/risk/abstention and runtime orchestration.
-- **AL-575/586** remain the exclusive authorization and execution boundary for external/physical actions.
+- **AL-575** owns authorization of external/physical actions; **AL-586** owns their governed execution. Neither boundary can be bypassed by an artifact, projection or handoff.
 
 AL-603 does not duplicate these owners. It defines how to preserve exact references and semantics while moving their artifacts between consumers.
 
@@ -927,7 +927,7 @@ Every metric records numerator, denominator, sampling frame, owner types, schema
 3. formal proof to AL-584/598/599
 4. transfer to AL-518
 5. scientific appraisal to AL-041/479/520
-6. retain AL-575/586 action boundary.
+6. retain AL-575 authorization and AL-586 execution boundaries.
 
 **Output.** OwnerRoutingReceipt.
 
@@ -982,7 +982,7 @@ A future implementation proposal must demonstrate, at minimum:
 - semantic-delta reports for every non-identical transformation;
 - deterministic replay only where source contracts define determinism;
 - correct handling of multiple extensions, undecided outcomes, stale artifacts, revocations and partial owner responses;
-- no writes to canonical owner stores and no bypass of AL-575/586;
+- no writes to canonical owner stores and no bypass of AL-575 authorization or AL-586 execution;
 - independently reviewable fixtures and adversarial round-trip tests.
 
 Passing structural schema validation is not proof of argument validity, proof soundness, premise truth, empirical adequacy or conclusion acceptance.
