@@ -37,6 +37,8 @@ AL-639 makes those risks inspectable. It does not author goals, choose metrics, 
 - **AL-AR04-635** owns learning-evidence integrity, evaluation validity, metric gaming review, transfer, negative transfer, drift and competence-promotion assurance.
 - **AL-AR04-598/604/608** own formalization, artifact interchange and semantic/context continuity.
 - **AL-AR04-613** owns claim-centric provenance and knowledge trajectories.
+- **AL-AR04-604** owns reasoning-artifact interchange semantics; **AL-AR04-608** owns semantic/context revision continuity.
+- **AL-AR04-627** owns cross-owner revision publication/recovery; **AL-AR04-629** owns causal lineage propagation and dependency-closed visibility; **AL-AR04-636** owns temporal semantics and point-in-time reconstruction.
 - **AL-AR04-626** owns producer/verifier separation and independent outcome evidence.
 - **AL-AR04-600/627/629/636** own revision coordination, publication/recovery, dependency-closed visibility and point-in-time history.
 - **AL-AR04-638** owns normative value, preference, stakeholder, rights and authority continuity assurance.
