@@ -93,6 +93,13 @@ final class ExactExternalReferenceResolutionAuditService
             if (!is_array($observation) || !is_array($observation['object_ref'] ?? null)) {
                 throw new InvalidArgumentException('AL27283_OBSERVATION_ENVELOPE_INVALID:' . $position);
             }
+            $allowedKeys = [
+                'object_ref','outcome','observed_object_ref','observed_content_hash',
+                'owner_origin','resolver_id','transport_status','observed_at','diagnostic_code',
+            ];
+            if (array_diff(array_keys($observation), $allowedKeys) !== []) {
+                throw new InvalidArgumentException('AL27283_OBSERVATION_UNKNOWN_FIELDS:' . $position);
+            }
             $ref = $observation['object_ref'];
             $this->assertObjectRef($ref, 'AL27283_OBSERVATION_OBJECT_REF_INVALID:' . $position);
             $key = self::objectRefKey($ref);
@@ -274,6 +281,22 @@ final class ExactExternalReferenceResolutionAuditService
         if ($transportStatus !== null && (!is_int($transportStatus) || $transportStatus < 100 || $transportStatus > 599)) {
             throw new InvalidArgumentException('AL27283_TRANSPORT_STATUS_INVALID');
         }
+        $statusCompatible = match ($outcome) {
+            'EXACT_REVISION_RETURNED' => $transportStatus !== null && $transportStatus >= 200 && $transportStatus < 300,
+            'NOT_FOUND' => $transportStatus === 404,
+            'GONE' => $transportStatus === 410,
+            'FORBIDDEN' => in_array($transportStatus, [403, 404], true),
+            'TEMPORARILY_UNAVAILABLE' => $transportStatus === 503,
+            'TIMEOUT' => $transportStatus === null || in_array($transportStatus, [408, 504], true),
+            default => $transportStatus === null,
+        };
+        if (!$statusCompatible) {
+            throw new InvalidArgumentException('AL27283_OUTCOME_TRANSPORT_STATUS_MISMATCH');
+        }
+        $diagnosticCode = $observation['diagnostic_code'] ?? null;
+        if ($diagnosticCode !== null && (!is_string($diagnosticCode) || trim($diagnosticCode) === '')) {
+            throw new InvalidArgumentException('AL27283_DIAGNOSTIC_CODE_INVALID');
+        }
 
         $availability = match ($outcome) {
             'EXACT_REVISION_RETURNED' => 'AVAILABLE',
@@ -327,7 +350,7 @@ final class ExactExternalReferenceResolutionAuditService
             'resolver_id' => $resolverId,
             'transport_status' => $transportStatus,
             'observed_at' => $observedAt,
-            'diagnostic_code' => $observation['diagnostic_code'] ?? null,
+            'diagnostic_code' => $diagnosticCode,
         ];
     }
 
@@ -387,7 +410,11 @@ final class ExactExternalReferenceResolutionAuditService
         bool $created,
         int $version = 1
     ): array {
-        $actual = hash('sha256', MemoryRepository::encodeCanonical($record['content'] ?? []));
+        $storedContent = $record['content'] ?? [];
+        $storedDigestBody = $storedContent;
+        unset($storedDigestBody['audit_id'], $storedDigestBody['audit_sha256']);
+        $actual = hash('sha256', MemoryRepository::encodeCanonical($storedContent));
+        $actualDigest = hash('sha256', MemoryRepository::encodeCanonical($storedDigestBody));
         if (($record['record_id'] ?? null) !== $recordId
             || ($record['record_type'] ?? null) !== self::RECORD_TYPE
             || ($record['namespace_key'] ?? null) !== self::MEMORY_NAMESPACE
@@ -396,7 +423,8 @@ final class ExactExternalReferenceResolutionAuditService
             || !hash_equals($expectedHash, $actual)
             || !hash_equals((string) ($record['content_hash'] ?? ''), $actual)
             || ($record['content']['audit_id'] ?? null) !== $recordId
-            || ($record['content']['audit_sha256'] ?? null) !== $digest) {
+            || ($record['content']['audit_sha256'] ?? null) !== $digest
+            || !hash_equals($digest, $actualDigest)) {
             return [
                 'status' => 'EXTERNAL_REFERENCE_AUDIT_IDENTITY_CONFLICT',
                 'record_id' => $recordId,
