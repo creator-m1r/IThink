@@ -454,3 +454,13 @@ Deprecated, revoked, superseded, archived и deleted — разные состо
 Следующий этап определит, как несколько агентов и подсистем согласованно меняют связанные знания: подготовка транзакции, проверка конфликтов версий, фиксация набора изменений, барьеры согласованности, частичный отказ, компенсация, повтор и восстановление без потери истории.
 
 
+
+
+## AL-510 interface adoption — discovery-driven semantic impact request
+
+AL-065 remains canonical owner of the knowledge dependency graph, validity relations, impact traversal, decision reassessment and safe retirement. AL-510 submits version-pinned semantic delta requests and consumes AL-065 impact results, including direct/transitive/conditional dependencies, unaffected determinations, graph coverage and unknown edges. AL-510 must not create a shadow dependency graph or infer that no impact exists from an empty/incomplete result. Unresolved dependency coverage remains explicit and can block publication or constrain the approved scope.
+
+
+## AL-510 interface adoption — discovery-to-world-model evolution
+
+AL-065 remains canonical owner of the knowledge dependency graph, validity relations, impact traversal, decision reassessment and safe retirement. AL-510 submits version-pinned semantic delta requests and consumes AL-065 impact results, including direct/transitive/conditional dependencies, unaffected determinations, graph coverage and unknown edges. AL-510 must not create a shadow dependency graph or infer that no impact exists from an empty/incomplete result. Unresolved dependency coverage remains explicit and can block publication or constrain the approved scope.

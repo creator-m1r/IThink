@@ -1095,3 +1095,13 @@ AL-034 remains the sole owner of model/component update lifecycle, including dat
 ## AL-508 interface adoption — competence envelope and transfer evidence
 
 AL-034 remains the sole owner of continual learning, candidate model/skill updates, validation, transfer governance, approval, deployment, monitoring and rollback. AL-508 may submit a scoped change proposal containing source/target competence dossiers, prerequisite mapping, target-domain probe results, retention and regression evidence, applicability limits, evaluator independence, provenance, uncertainty, license/consent checks and rollback baseline. A transfer hypothesis or improved proxy metric is not permission to update. AL-034 independently validates candidates and decides whether any model/skill change is approved. No AL-508 operation trains, recalibrates, promotes or deploys a model.
+
+
+## AL-510 interface adoption — model and skill update boundary
+
+AL-034 remains canonical owner of model/skill update requests, data governance, training/evaluation, capability retention, transfer assessment, approval, deployment, monitoring and rollback. AL-510 may identify that a semantic discovery has implications for a model, skill or capability and create an owner-specific request with versioned evidence and impact obligations. It cannot change parameters, training data, model artifacts, skill registry or deployment state. An accepted knowledge claim is not automatically a valid training target or permission to update a model.
+
+
+## AL-510 interface adoption — model and skill update boundary
+
+AL-034 remains canonical owner of model/skill update requests, data governance, training/evaluation, capability retention, transfer assessment, approval, deployment, monitoring and rollback. AL-510 may identify that a semantic discovery has implications for a model, skill or capability and create an owner-specific request with versioned evidence and impact obligations. It cannot change parameters, training data, model artifacts, skill registry or deployment state. An accepted knowledge claim is not automatically a valid training target or permission to update a model.

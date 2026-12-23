@@ -491,3 +491,13 @@ AL-067 описывает разрешение конфликтов между �
 Следующий этап должен научить IThink сохранять не только результат разрешения, но и структуру аргументов: тезисы, основания, возражения, контрпримеры, ответы, степень согласия и условия пересмотра. Цель — сделать прошлые разногласия доступным материалом для новых задач, не превращая прежний консенсус в вечную истину.
 
 
+
+
+## AL-510 interface adoption — semantic conflict handoff
+
+AL-067 remains canonical owner of semantic conflict classification, branch comparison, merge admissibility, causal ordering and human arbitration. AL-510 routes cross-representation conflicts and competing change plans to AL-067 with exact before/after semantics, provenance, scope, dependent objects and impact obligations. AL-510 does not resolve semantic conflicts by majority, lexical similarity, last-write-wins or preferred simplicity. Unresolved conflicts remain visible and may block or restrict the dossier.
+
+
+## AL-510 interface adoption — discovery-to-world-model evolution
+
+AL-067 remains canonical owner of semantic conflict classification, branch comparison, merge admissibility, causal ordering and human arbitration. AL-510 routes cross-representation conflicts and competing change plans to AL-067 with exact before/after semantics, provenance, scope, dependent objects and impact obligations. AL-510 does not resolve semantic conflicts by majority, lexical similarity, last-write-wins or preferred simplicity. Unresolved conflicts remain visible and may block or restrict the dossier.

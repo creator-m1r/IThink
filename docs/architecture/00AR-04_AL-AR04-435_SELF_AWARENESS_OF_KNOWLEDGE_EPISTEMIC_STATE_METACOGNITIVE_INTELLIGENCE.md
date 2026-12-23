@@ -277,3 +277,13 @@ AL-435 remains owner of integrated epistemic self-model, claim states, knowledge
 ## AL-508 interface adoption — scoped competence dossiers
 
 AL-435 remains the sole owner of the integrated epistemic self-model, knowledge/claim states, competence boundaries, knowledge gaps and understanding coverage. AL-508 supplies versioned competence dossiers: atomic skill definitions, performance envelopes, evidence lineage, prerequisite closure, multidimensional performance, transfer hypotheses, target-domain probes, conflicts, uncertainty and reopen triggers. AL-435 decides how these records alter the integrated self-model. A local capability assessment is not a complete self-model; a successful task is not proof of broad competence; a readiness statement is not authorization. Unknown and out-of-scope conditions remain explicit.
+
+
+## AL-510 interface adoption — epistemic self-model synchronization
+
+AL-435 remains the owner of the integrated epistemic self-model and its knowledge/competence state coordination. AL-510 supplies references to approved and actually published claim/model revisions, their declared scope, unresolved conflicts and downstream limitations. AL-435 decides how these owner-confirmed states are reflected in the epistemic self-model. A proposed delta, prepared transaction or partial publication must not be represented as accepted knowledge or completed world-model evolution.
+
+
+## AL-510 interface adoption — discovery-to-world-model evolution
+
+AL-435 remains owner of the integrated epistemic self-model and its knowledge/competence state coordination. AL-510 supplies references to approved and actually published claim/model revisions, their declared scope, unresolved conflicts and downstream limitations. AL-435 decides how these owner-confirmed states are reflected in the epistemic self-model. A proposed delta, prepared transaction or partial publication must not be represented as accepted knowledge or completed world-model evolution.
