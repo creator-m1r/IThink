@@ -1099,6 +1099,120 @@ These procedures assess how existing model artifacts are consumed by goal, plann
 
 **Verification obligation:** Every material discrepancy can be traced from the original decision assumptions to observed outcome and canonical owner disposition, while preserving unresolved causes and history.
 
+
+### AL631.68 — Verify perception-to-world-state identity, temporal and evidential continuity
+
+**Purpose:** Assess whether sensory observations are transformed into task-relevant perceptual claims and updates to the canonical world state without losing source identity, calibration, temporal alignment, coordinate frame, uncertainty, provenance or unresolved ambiguity.
+
+**Inputs:** AL-113 canonical world/situation state and its revision history; AL-114/115 perception and multisensory integration records; AL-147 partially observable state and belief alternatives; AL-148 hierarchical world-model context; AL-170/171 symbol-to-referent grounding; AL-064 sensor/model quality and drift; AL-071 applicability; AL-615 actual reasoning-input bindings; AL631.52–59 world-model adequacy findings.
+
+**Operations:** Pin the sensory episode, observation batch and downstream state revision. Trace raw or preprocessed observation identifiers through calibration, synchronization, coordinate transforms, feature/claim extraction, identity grounding, fusion and canonical state update. Distinguish observation, perceptual hypothesis, inferred entity/relation, prior expectation, missing signal and owner-approved state assertion. Verify timestamp versus ingestion time, sensor health, calibration revision, frame/unit conversions, source independence, correlation and fusion assumptions. Preserve alternative identities, occlusion, non-identifiability, contradictory channels and unobserved state. Check that the canonical world-state update cites the evidence and transformation chain actually used; identify dropped, duplicated, stale or misbound observations. Route corrections to perception, grounding, sensor, fusion or world-state owners; do not create a second perceptual state store or perform recognition/fusion.
+
+**Output:** A perception-to-state lineage dossier with observation identities, transformation chain, canonical state revision, uncertainty/alternatives, timing and calibration checks, missing evidence and owner-routed findings.
+
+**Failure and recovery:** Missing source data, ambiguous referents, clock skew, invalid calibration, frame mismatch, correlated sensors or incomplete state-update receipts produce a bounded UNRESOLVED finding. Recovery requests owner evidence or revalidation; it does not invent an observation, choose an identity or rewrite world state.
+
+**Verification obligation:** An independent reviewer can trace every material state assertion back to the exact observations and transformations used, identify which alternatives remained unresolved, and confirm that no unobserved state was represented as directly sensed.
+
+### AL631.69 — Verify world-state-to-goal, need and intention grounding
+
+**Purpose:** Assess whether goals and intentions are grounded in the current canonical state, explicit task context, authorized preferences, constraints and originating requests, and whether their persistence or revision is justified by recorded evidence.
+
+**Inputs:** AL-113/148 world and hierarchical context; AL-027 goal-to-plan transformation; AL-032 preferences, utility and decision frame; AL-071 applicability and runtime guardrails; AL-072 decision/incident trace; AL-130 event lineage; AL-131 epistemic self-audit; AL-615 actual reasoning inputs; AL-600 impact/revision coordination; originating user/task instruction and canonical goal/intent records.
+
+**Operations:** Pin the goal episode and distinguish externally supplied objectives, delegated subgoals, internally inferred needs, constraints, preferences and provisional hypotheses. Trace each goal condition to its originating request or authorized owner, relevant state facts, time horizon and validity boundary. Verify that inferred needs are not silently promoted into user instructions; that goal conflicts, priority decisions and unresolved trade-offs retain their provenance; and that goals remain feasible and applicable under current state and authority constraints. Compare goal revision, intention commitment and any interruption/suspension/revocation events. Detect goals whose supporting state has changed, whose conditions are already satisfied, whose assumptions expired or whose authority was withdrawn. Route revisions to canonical goal/decision owners without creating a parallel goal stack or autonomous motive generator.
+
+**Output:** A goal/intention grounding dossier linking source instruction, canonical state, derived subgoals, constraints, preference/authority basis, revision history and unresolved conflicts.
+
+**Failure and recovery:** Ambiguous instruction, unsupported inferred need, stale state premise, unresolved conflict or missing authority is reported as UNRESOLVED/REQUIRES_OWNER_DECISION. The assessor must not infer consent, silently reprioritize goals or rewrite intention state.
+
+**Verification obligation:** Each active intention has a traceable origin, explicit scope, applicable state basis, authority/preference basis where required, and a recorded reason for persistence or revision.
+
+### AL631.70 — Verify intention-to-plan-to-choice continuity and alternative discrimination
+
+**Purpose:** Assess whether the selected plan and decision actually serve the pinned goal/intention, preserve its constraints and distinguish alternatives using the declared decision frame rather than post-hoc rationalization.
+
+**Inputs:** AL-027 planning and goal-to-plan transformation; AL-032 utility/risk/preferences and decision-value frame; AL-079 unified planning; AL-080 decision and action authorization; AL-071 applicability; AL-072 decision trace; AL-100/101 causal planning and models; AL-113/148 world state/model; AL-615 actual reasoning-input bindings; AL631.60–67 decision-consumption findings.
+
+**Operations:** Bind goal revision, plan candidates, candidate evaluations, selected alternative and decision event to one episode. Verify each candidate's preconditions, effects, constraints, resource assumptions, time horizon and predicted consequences against canonical owners. Distinguish candidate generation, pruning, feasibility rejection, preference/utility evaluation, risk constraints, tie-breaking, selection and later explanation. Confirm that rejected alternatives retain sufficient reason codes and evidence; check that a selected plan does not satisfy a proxy objective while violating the originating goal or hard constraint. Reconstruct the exact decision frame and inputs actually consumed. Identify unexamined alternatives, unsupported score changes, hidden constraint relaxation, inconsistent units and post-hoc explanation. Route defects to planning/decision owners; do not generate or rank plans.
+
+**Output:** An intention-plan-choice continuity dossier with goal binding, candidate coverage, evaluation frame, selection rationale, rejected alternatives, constraints and unresolved decision defects.
+
+**Failure and recovery:** Missing candidate provenance, absent decision frame, untraceable selection or unsupported preference inference prevents a positive continuity conclusion. The assessor requests canonical records and preserves unknowns rather than reconstructing an imagined decision.
+
+**Verification obligation:** A reviewer can reproduce the relationship between the active intention, considered alternatives, decision frame and selected plan from contemporaneous records, including why material alternatives were rejected.
+
+### AL631.71 — Verify decision-to-authorized-action identity and commitment continuity
+
+**Purpose:** Assess whether the action presented for authorization is exactly the action selected by the decision, with its parameters, target, preconditions, authority, resource commitments and context preserved through commitment.
+
+**Inputs:** AL-080 authorization/commitment; AL-075 authority and capability boundaries; AL-076 resource arbitration; AL-071 applicability and guardrails; AL-027/079 selected plan and action schema; AL-028 execution orchestration; AL-072 decision trace; AL-130 event lineage; AL-615 actual-use context; AL-600 impact/revision receipts; current state and world-model revision.
+
+**Operations:** Bind selected action identity and version to the authorization request, target asset/entity, parameters, units, preconditions, expected effects, deadline and context. Compare the exact action payload before and after serialization, routing, parameter binding and commitment. Verify capability, consent/authority, resource lease, idempotency, expiry, interlocks and owner-defined commitment checks. Distinguish proposal, selection, authorization request, grant, commitment, dispatch and start. Detect substitution, parameter drift, target aliasing, replay, duplicate request, stale authorization, altered context and mismatched resource reservation. Recheck owner-defined invalidation conditions between grant and commitment. Route mismatches to canonical authority/dispatch owners; do not authorize or send commands.
+
+**Output:** An action-commitment continuity dossier with selected-action identity, authorization request/grant, parameter equality, target, preconditions, authority and resource receipts, expiry and event sequence.
+
+**Failure and recovery:** Any unexplained payload difference, missing authority receipt, expired lease, context change, duplicate/replayed command or ambiguous action identity blocks a positive integrity conclusion. The assessor reports the barrier defect and does not issue, revoke or renew authorization.
+
+**Verification obligation:** The committed action is demonstrably the same authorized action selected by the decision, with all required parameters and barrier receipts intact and no unrecorded substitution.
+
+### AL631.72 — Verify execution-to-observation feedback and side-effect reconciliation
+
+**Purpose:** Assess whether execution events and resulting environmental changes are observed, time-aligned and reconciled with the exact committed action, without confusing command delivery, actuator response, inferred completion and independently observed side effects.
+
+**Inputs:** AL-028 execution orchestration and runtime records; AL-072 decision/incident trace; AL-113 world-state updates; AL-114/115 perception and sensor fusion; AL-147 partially observable state; AL-058 replanning/freshness; AL-064 drift/quality; AL-071 guardrails; AL-081 outcome integration; AL-130 event lineage; AL-615 actual-use bindings; AL631.65–67 findings.
+
+**Operations:** Bind commitment, dispatch, acknowledgment, execution start, actuator/worker telemetry, completion claim and post-action observations to the same action and episode. Preserve the distinctions between requested command, accepted command, physical actuation, measured response, inferred side effect and independently confirmed outcome. Check sensor time, actuator time, clock synchronization, calibration, frame alignment, delayed/duplicate telemetry, missing samples, occlusion and observation independence. Compare expected transition with observed state change using owner-defined tolerances and uncertainty; retain partial completion, interruption, rollback, compensation and unknown effects. Verify that canonical state updates reference actual post-action evidence. Route missing or contradictory feedback to execution/perception/state owners; do not issue commands or update state.
+
+**Output:** An execution-feedback dossier with event sequence, committed action identity, actuator and observation evidence, expected/observed transition, partial/unknown effects and owner-routed discrepancies.
+
+**Failure and recovery:** Missing start/completion evidence, telemetry gaps, conflicting sensors or non-identifiable side effects remain unresolved; delivery or acknowledgment is never substituted for physical completion. Recovery requests corroborating owner evidence and preserves the original event history.
+
+**Verification obligation:** Every asserted action outcome is traceable to appropriate execution and observation evidence, with explicit distinction between commanded, acknowledged, executed, inferred and observed states.
+
+### AL631.73 — Verify discrepancy-to-causal-analysis and model-revision continuity
+
+**Purpose:** Assess whether a detected difference between predicted and observed behavior is analyzed with competing explanations, causal evidence and controlled model revision, rather than converted directly into an unsupported model correction.
+
+**Inputs:** AL-081 outcome integration/error attribution; AL-072 incident and decision forensics; AL-100/101 causal models/planning; AL-123 model misspecification and experiment evidence; AL-131 epistemic self-audit; AL-142 causal model revision; AL-144 causal computation/decision trace; AL-064 model quality/drift; AL-065/600 dependency and impact propagation; AL-588 governed learning candidates; AL-602 assurance receipts; AL631.52–67 findings.
+
+**Operations:** Pin the original prediction, model revision, action, execution trace, observation evidence and discrepancy. Generate no causal conclusion; instead assess whether canonical owner records distinguish observation fault, perception error, stale context, model misspecification, invalid applicability, planner transformation, utility evaluation, authorization/dispatch, execution deviation, exogenous disturbance and interaction effects. Verify that each proposed cause has supporting and counterevidence, scope, confidence/uncertainty and a discriminating test or explicit non-identifiability statement. Check that causal attribution is not inferred from correlation or outcome alone. Trace accepted correction proposals through owner acknowledgment, experiment/revalidation when required, model revision, impact analysis, dependent-artifact review and publication/recovery receipts. Preserve rejected hypotheses and historical versions.
+
+**Output:** A discrepancy-to-causal-revision dossier with competing explanations, evidence sufficiency, causal-owner disposition, correction lineage, impact propagation and residual uncertainty.
+
+**Failure and recovery:** If evidence cannot discriminate causes, the finding remains MULTIPLE_PLAUSIBLE_CAUSES/UNRESOLVED. A proposed correction, experiment result or owner assignment is not treated as an accepted model revision or publication.
+
+**Verification obligation:** Every accepted model change is traceable from an observed discrepancy through causal evidence, owner decision, validation, revision and impact handling; unsupported or unresolved explanations remain explicit.
+
+### AL631.74 — Verify experience-to-competence learning governance and provenance
+
+**Purpose:** Assess whether experience from perception, decisions and action outcomes is converted into a bounded learning candidate, evaluated against relevant evidence and promoted only through canonical learning owners with preserved provenance and rollback/revalidation obligations.
+
+**Inputs:** AL-588 learning candidate/evaluation/governed promotion; AL-064 quality, calibration and drift; AL-065/600 validity and impact dependencies; AL-081 outcome/error attribution; AL-123/142 model/causal revision; AL-131 epistemic audit; AL-602 assurance receipts; AL-626 verifier independence; AL-627 publication/recovery; source experience and episode records; AL631.68–73 dossiers.
+
+**Operations:** Trace each proposed competence change to source episodes, observation quality, action/outcome attribution, task/domain, model and algorithm revisions, labels and uncertainty. Distinguish raw experience, curated evidence, hypothesis, candidate rule/model/skill, offline evaluation, controlled validation, owner acceptance, promotion, publication and deployment. Verify training/evaluation separation, data leakage controls, representativeness, counterexamples, negative transfer, catastrophic interference, regression coverage, resource limits and domain boundaries as defined by canonical learning owners. Check that a successful episode is not automatically generalized into a universal rule and that failed or ambiguous episodes are not discarded without accounting. Verify independent evidence admission, versioned artifacts, impact analysis, staged rollout/rollback and revalidation triggers. AL-631 does not train, modify, promote or deploy a competence.
+
+**Output:** An experience-to-learning-governance dossier with source lineage, candidate identity, evidence partition, evaluation scope, acceptance/promotion receipts, deployment boundary, rollback/revalidation obligations and unresolved risks.
+
+**Failure and recovery:** Missing provenance, contaminated evaluation, unrepresentative evidence, absent owner acceptance or missing rollback/revalidation controls prevents a positive promotion-integrity conclusion. The candidate remains at its canonical owner state; the assessor does not promote or discard it.
+
+**Verification obligation:** Every deployed competence change can be traced to source experience, evidence preparation, independent evaluation, authorized owner acceptance, versioned publication and applicable rollback/revalidation controls.
+
+### AL631.75 — Verify repeated cognitive-cycle integrity and evidence-based competence improvement
+
+**Purpose:** Assess whether repeated perception–goal–planning–decision–action–feedback–learning cycles preserve one coherent cognitive identity and produce measurable, task-bounded improvement supported by comparable evidence, rather than merely changing explanations, thresholds or recorded confidence.
+
+**Inputs:** AL-050/130 canonical event/provenance; AL-072 decision and incident traces; AL-113/148 world state/model; AL-027/032/079 planning and decision records; AL-028 execution; AL-064 quality/drift; AL-081 outcome integration; AL-588 learning lifecycle; AL-602/626/627 assurance and independent verification; AL-615 reasoning-input bindings; AL-600 impact/revision; AL631.68–74 cycle dossiers.
+
+**Operations:** Select comparable task episodes and pin task definition, environment regime, initial-state distribution, capability/constraint set, evaluation protocol, model/skill versions and observation quality. Reconstruct each cycle's canonical event lineage and verify continuity of entity identity, goals, model revisions, decisions, action authority and outcome evidence. Compare baseline and post-change performance using predeclared task-relevant measures, uncertainty intervals, sample coverage, failure severity, resource/time costs and distributional slices. Check for data leakage, changed task difficulty, selection bias, regression, overfitting, confidence inflation, metric gaming, hidden human intervention and environment drift. Separate improvement in outcome quality from improvement in explanation quality or record completeness. Verify that a claimed improvement is attributable only to the extent supported by evaluation design; preserve null, negative and inconclusive results. Route accepted conclusions to AL-588/064 and relevant owners; do not alter competence or declare general intelligence.
+
+**Output:** A repeated-cycle integrity and bounded-improvement dossier with episode comparability, identity continuity, baseline/post-change evidence, performance and regression analysis, attribution limits, owner disposition and residual unknowns.
+
+**Failure and recovery:** Non-comparable episodes, changed evaluation conditions, insufficient samples, leaked evaluation data, missing execution evidence or untracked human intervention make the improvement claim INCONCLUSIVE. Recovery requires a canonical evaluation design or additional evidence, not retrospective metric substitution.
+
+**Verification obligation:** Every improvement claim is tied to a predeclared evaluation protocol and comparable episodes, includes uncertainty and regression analysis, and states exactly which task/domain changes are supported and which remain unproven.
+
+
 ## 9. Assessment order and dependencies
 
 The procedures are not a mandatory single linear pipeline. Identity and provenance are prerequisites for all semantic findings. Semantic-unit extraction precedes terminology, typing, flow and invariant assessment. Control-flow reconstruction precedes reachability and progress assessment. Failure/recovery analysis depends on operation and state identification. Final disposition depends on coverage, evidence admissibility and finding status. For answer-chain assessments, AL631.28 precedes source and transformation binding; AL631.29–31 establish source use and step preservation; AL631.32–33 reconcile branches and corrections; AL631.34 determines bounded chain closure; AL631.35 checks final answer coverage. For decision-process reconstruction, AL631.36 pins the subject; AL631.37–38 establish framing and actual context; AL631.39–40 assess branches and selection; AL631.41–42 assess continuity and feedback; AL631.43 checks the resulting explanation. For research-cycle assurance, AL631.44 verifies the gap; AL631.45 assesses question discrimination; AL631.46 checks method suitability and authority; AL631.47 assesses value-policy justification; AL631.48 checks actual acquisition integrity; AL631.49 compares predictions and observations; AL631.50 checks model-change and independent-confirmation evidence; AL631.51 assesses closure and residual unknowns. For world-model adequacy assurance, AL631.52 pins purpose and scope; AL631.53 assesses entity/concept coverage; AL631.54 checks relation semantics; AL631.55 assesses hierarchical and cross-scale composition; AL631.56 checks observability and latent-state boundaries; AL631.57 assesses dynamic/predictive/causal fit; AL631.58 checks transfer and domain boundaries; AL631.59 reconciles discrepancies and routes them to canonical owners. These are dependency constraints, not a requirement to execute unrelated procedures or a new scheduler. For world-model-to-decision consumption assurance, AL631.60 pins the decision episode and actual model consumption; AL631.61 traces model claims into plan inputs; AL631.62 checks decision-time applicability; AL631.63 verifies uncertainty preservation; AL631.64 assesses causal consequence support for plan ranking; AL631.65 checks freshness, divergence and replanning-trigger fidelity; AL631.66 audits the decision-to-action authority barrier; AL631.67 reconciles expected and observed outcomes and routes defects. These procedures assess AL-027/028/032/071/072/075/076/079/080/081/100/101 and do not replace their owners.
