@@ -384,6 +384,68 @@ final class OwnerCircuitBreakerStateService
     }
 
     /** @return array<string,mixed> */
+    /**
+     * Cancel a CLOSED-state permit only after the caller has independently
+     * verified that no attempt intent was committed and the worker is stopped.
+     */
+    public function cancelUnusedAuthorization(
+        string $ownerId,
+        string $requestId,
+        string $actor,
+        string $reason,
+        string $now,
+        array $policy = []
+    ): array {
+        $this->assertOwnerAndRequest($ownerId, $requestId, $actor);
+        if (trim($reason) === '') throw new InvalidArgumentException('AL27286_CANCELLATION_REASON_REQUIRED');
+        $timestamp = $this->parseUtc($now);
+        $p = $this->normalizePolicy($policy);
+        $state = $this->readState($ownerId);
+        $this->assertPolicyCompatibility($state, $p);
+        if ($state['state'] !== 'CLOSED'
+            || !in_array($requestId, $state['authorized_request_ids'], true)
+            || in_array($requestId, $state['processed_request_ids'], true)) {
+            return ['status' => 'UNUSED_AUTHORIZATION_NOT_CANCELLABLE', 'cancelled' => false];
+        }
+        $authorized = array_values(array_filter(
+            $state['authorized_request_ids'],
+            static fn (string $id): bool => $id !== $requestId
+        ));
+        $cancelled = array_slice(array_merge($state['cancelled_request_ids'], [$requestId]), -self::MAX_HISTORY_EVENTS);
+        $saved = $this->appendEvent($ownerId, $state, [
+            'event_kind' => 'CLOSED_AUTHORIZATION_CANCELLED_PRE_DISPATCH',
+            'occurred_at' => $timestamp->format('Y-m-d\TH:i:s\Z'),
+            'actor' => $actor,
+            'request_id' => $requestId,
+            'state' => 'CLOSED',
+            'consecutive_failures' => $state['consecutive_failures'],
+            'half_open_successes' => $state['half_open_successes'],
+            'probe_claims' => $state['probe_claims'],
+            'processed_request_ids' => $state['processed_request_ids'],
+            'authorized_request_ids' => $authorized,
+            'cancelled_request_ids' => $cancelled,
+            'opened_at' => $state['opened_at'],
+            'open_until' => $state['open_until'],
+            'open_count' => $state['open_count'],
+            'diagnostic_code' => 'PRE_DISPATCH_ABANDONMENT:' . substr(hash('sha256', $reason), 0, 16),
+            'manual_override' => null,
+            'policy' => $p,
+        ]);
+        return [
+            'status' => 'UNUSED_AUTHORIZATION_CANCELLED',
+            'cancelled' => true,
+            'event_id' => $saved['head_event_id'],
+            'owner_id' => $ownerId,
+            'request_id' => $requestId,
+        ];
+    }
+
+    public function hasRecordedOutcome(string $ownerId, string $requestId): bool
+    {
+        $state = $this->readState($ownerId);
+        return in_array($requestId, $state['processed_request_ids'], true);
+    }
+
     public function inspect(string $ownerId): array
     {
         $this->assertOwnerAndRequest($ownerId, 'inspect', 'system');
@@ -461,6 +523,7 @@ final class OwnerCircuitBreakerStateService
                 'probe_claims' => $event['probe_claims'],
                 'processed_request_ids' => is_array($event['processed_request_ids'] ?? null) ? $event['processed_request_ids'] : $state['processed_request_ids'],
                 'authorized_request_ids' => is_array($event['authorized_request_ids'] ?? null) ? $event['authorized_request_ids'] : $state['authorized_request_ids'],
+                'cancelled_request_ids' => is_array($event['cancelled_request_ids'] ?? null) ? $event['cancelled_request_ids'] : $state['cancelled_request_ids'],
                 'policy' => is_array($event['policy'] ?? null) ? $event['policy'] : null,
                 'opened_at' => $event['opened_at'],
                 'open_until' => $event['open_until'],
@@ -567,6 +630,7 @@ final class OwnerCircuitBreakerStateService
             'probe_claims' => [],
             'processed_request_ids' => [],
             'authorized_request_ids' => [],
+            'cancelled_request_ids' => [],
             'policy' => null,
             'opened_at' => null,
             'open_until' => null,
