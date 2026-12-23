@@ -1256,3 +1256,13 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - AL-346 не выбирает/не выполняет эксперимент, не adjudicates hypotheses и не меняет canonical state. Он только проверяет fidelity конкретного handoff для конкретного consumer contract.
 - Research 45: `docs/sources/45_PRACTICAL_IDENTIFIABILITY_ROBUST_MODEL_DISCRIMINATION_AND_INQUIRY_HANDOFF.md`.
 - EXP-258: 84 сценария, NOT_STARTED. Owner review, API/schema inspection, implementation, fixtures, tests and independent validation не выполнены. GitHub Actions/CI не запускались.
+
+## AL-AR04-347 — Evidence-to-Skill Contract Traceability & Assurance Argument Completeness Audit
+
+- Спецификация: `docs/architecture/00AR-04_AL-AR04-347_EVIDENCE_TO_SKILL_CONTRACT_TRACEABILITY_AND_ASSURANCE_ARGUMENT_COMPLETENESS_AUDIT.md`.
+- 36 алгоритмов AL347.01–AL347.36; 44 инварианта INV347-01–INV347-44; 10 transient read-only projections; EXP-259 содержит 84 сценария T259-001–T259-084.
+- AL-347 проверяет сквозную доказательную трассу `source/evidence → canonical claim → requirement → skill contract clause → implementation → verification/validation`, выявляет semantic strengthening, скрытые assumptions, unsupported guarantees, scope widening, orphan requirements/code/tests and evidence gaps.
+- Не дублирует AL-042 (claim lifecycle/promotion), AL-050 (provenance), AL-071 (runtime applicability/guardrails), AL-073 (skill registry/runtime), AL-121 (composition verification), AL-330 (revision/change impact), AL-334/335 (generic transition/context contracts).
+- AL-347 read-only: не создаёт claims, requirements, skills, tests or approvals; не выполняет code review/test execution/formal proof; не выдаёт runtime admission или safety certification.
+- Research 46: `docs/sources/46_EVIDENCE_TRACEABILITY_ASSURANCE_ARGUMENTS_AND_OPERATIONAL_SKILL_CONTRACTS.md`.
+- EXP-259: 84 сценария, NOT_STARTED. Owner review, API/schema inspection, implementation, fixtures, tests and independent validation не выполнены. GitHub Actions/CI не запускались.
