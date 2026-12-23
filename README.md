@@ -1008,3 +1008,13 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Reopens through the production RecoveryReceiptSnapshotReader with three expected event descriptors. Verifies all three event candidates, exact historical revision 2, separately reported current heads, unchanged content hashes, and exact Receipt hash.
 - Added EXP-229 and the AL-AR04-273-05 architecture specification. Requires pdo_sqlite, pcntl, and WAL support. The test fails closed rather than silently degrading to same-process behavior.
 - Runtime NOT_RUN; CI NOT_INVOKED. No runtime pass is claimed. This is not a physical checkpoint interruption or power-loss simulation.
+
+
+### AL-AR04-321 — Транзакционное согласование изменений мысли между несколькими представлениями
+
+- Спецификация: `docs/architecture/00AR-04_AL-AR04-321_CROSS_REPRESENTATION_THOUGHT_REVISION_TRANSACTIONS_AND_CONSISTENCY_BARRIERS.md`.
+- 40 процедур AL321.01–AL321.40; 50 инвариантов INV321-01–INV321-50; 50 проектных сценариев T321-01–T321-50 в EXP-232; 6 семейств проектных типов данных.
+- Введены Semantic Transaction, Thought Object reference, Representation Dependency Graph, staging, consistency barriers, generation manifest, commit receipt, read-back и read-only reconciliation.
+- Отличает локальную валидность представлений от межпредставительной согласованности; сохраняет конфликты и устаревшие проекции; не допускает выдачи staging за опубликованное состояние.
+- Границы ответственности: AL275/276 — представления и операции; AL272-57/58 — workspace и координация; AL129 — согласование ветвей; AL272-92 — атомарная граница хранения; AL130 — трассировка. AL275/276 находятся в отдельной незавершённой линии PR #1 и пока не включены в базовую ветку AL321.
+- CPU-first / SQL-friendly. Статус L1; EXP-232 NOT_STARTED; реализация, выполнение тестов, benchmark и независимая валидация не заявляются; CI NOT_INVOKED.
