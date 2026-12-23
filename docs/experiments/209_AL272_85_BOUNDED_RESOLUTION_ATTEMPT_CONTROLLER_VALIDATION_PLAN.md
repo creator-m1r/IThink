@@ -3,7 +3,7 @@
 **Status:** NOT_STARTED  
 **Runtime execution:** NOT_RUN  
 **CI:** NOT_INVOKED  
-**Planned scenarios:** 39  
+**Planned scenarios:** 42  
 **Rule:** authored scenarios are not execution evidence.
 
 - EXP209-001 — The controller accepts a valid exact four-field ObjectRef.
@@ -60,3 +60,7 @@ These are deployment integration obligations; the PHP harness has not executed t
 ## Execution record
 
 No scenario has been executed by this plan. Record exact commit, PHP version, command, output, environment and reviewer approval only after a real run.
+
+- EXP209-040 — A persisted intent with no outcome returns ATTEMPT_OUTCOME_UNKNOWN.
+- EXP209-041 — An ambiguous intent is never automatically replayed.
+- EXP209-042 — An ambiguous intent prevents another owner read.
