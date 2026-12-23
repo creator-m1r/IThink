@@ -160,3 +160,5 @@
 
 
 - [Research 105 — адаптивные объяснения, диагностика ошибочных представлений и свидетельства понимания](105_ADAPTIVE_EXPLANATIONS_MISCONCEPTION_DIAGNOSIS_AND_UNDERSTANDING_EVIDENCE.md) — 12 научных и методологических источников о formative feedback, tutoring, knowledge tracing, misconception diagnosis, transfer, scaffolding and adaptive instruction.
+
+- [Research 106 — перенос, аналогическое обобщение и контрфактическое рассуждение](106_TRANSFER_GENERALIZATION_AND_COUNTERFACTUAL_REASONING.md) — 12 sources on transfer taxonomy, analogical encoding, counterfactual reasoning, structural causal models, interventions and causal inference.
