@@ -66,11 +66,7 @@ Companion to [AL-AR04-450](../architecture/00AR-04_AL-AR04-450_PHYSICAL_INTERACT
 60. AL-443 retains belief revision and dependency reconciliation.
 61. AL-417 authorizes physical intervention, load testing, actuation and deployment.
 62. Physical feasibility or simulation output does not authorize an external action.
-63. Domain standards and qualified human engineering review remain mandatory where applicable.
-64. All validation scenarios remain NOT_STARTED until actually executed.
-65. CI and GitHub Actions are not required or implied by this specification.
-66. Every explanation preserves source, model, parameter, assumption and applicability lineage.
-
+63. Every explanation preserves source, model, parameter, assumption and applicability lineage; all validation scenarios remain NOT_STARTED until executed, and no CI/GitHub Actions run is required or implied.
 ## 10 read-only projections
 
 ### IM450-P01 — Physical reasoning episode
