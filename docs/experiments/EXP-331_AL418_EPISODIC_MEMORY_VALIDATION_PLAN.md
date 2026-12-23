@@ -47,6 +47,7 @@ PASS means the memory integrity condition is met under the scenario assumptions.
 - **T331-033:** A derived schema records algorithm and inputs → `PASS`.
 - **T331-034:** A semantic candidate preserves counterexamples → `PASS`.
 - **T331-035:** Consolidation is reproducible from recorded inputs → `PASS`.
+- **T331-036:** Candidate extraction preserves domain restrictions and context conditions → `PASS`.
 
 ## D. Retrieval, reconstruction and similarity
 - **T331-037:** Retrieval uses entity, time and context constraints → `PASS`.
