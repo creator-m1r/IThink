@@ -202,7 +202,27 @@ try {
         'created_by' => $actor, 'change_reason' => 'AL27303_RECEIPT_CREATED',
     ]);
     unset($cleanMemory);
-    $cleanWriter->exec("UPDATE memory_events SET payload_hash='" . str_repeat('f', 64) . "' WHERE event_type='MEMORY_RECORD_CAS_REVISED' AND entity_id='" . $participantId . "'");
+    $cleanEvent = $cleanWriter->query(
+        "SELECT event_type,entity_type,entity_id,actor_id,reason,payload_json,occurred_at FROM memory_events WHERE event_type='MEMORY_RECORD_CAS_REVISED' AND entity_id='" . $participantId . "'"
+    )->fetch(PDO::FETCH_ASSOC);
+    if (!is_array($cleanEvent)) {
+        throw new RuntimeException('AL27303_CLEAN_CAS_EVENT_MISSING');
+    }
+    $insertCorruptEvent = $cleanWriter->prepare(
+        'INSERT INTO memory_events(event_id,event_type,entity_type,entity_id,occurred_at,actor_id,reason,payload_json,payload_hash)
+         VALUES(:id,:type,:entity_type,:entity_id,:occurred,:actor,:reason,:payload,:hash)'
+    );
+    $insertCorruptEvent->execute([
+        ':id' => 'event-al27303-corrupt-hash',
+        ':type' => $cleanEvent['event_type'],
+        ':entity_type' => $cleanEvent['entity_type'],
+        ':entity_id' => $cleanEvent['entity_id'],
+        ':occurred' => $cleanEvent['occurred_at'],
+        ':actor' => $cleanEvent['actor_id'],
+        ':reason' => $cleanEvent['reason'],
+        ':payload' => $cleanEvent['payload_json'],
+        ':hash' => str_repeat('f', 64),
+    ]);
     $corruptSnapshot = $readSnapshot($cleanPath, $databaseIdentity . ':bad-event-hash', $manifest);
     $corrupt = RecoveryReceiptReconciler::reconcile($corruptSnapshot);
     $assert(($corrupt['status'] ?? null) === 'COMMIT_PARTIAL_OR_CORRUPT', 'event payload hash substitution must be classified as corrupt');
