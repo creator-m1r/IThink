@@ -1,6 +1,6 @@
 # AL-AR04-534 — Adaptive Planning Validation Plan
 
-**Статус:** proposed documentary test plan. Все 80 сценариев NOT_STARTED. Фактическое выполнение не заявляется.
+**Статус:** proposed documentary test plan. Все 82 сценария NOT_STARTED. Фактическое выполнение не заявляется.
 
 Каждый прогон должен фиксировать исходный запрос, goal contract, состояние мира, версии доменных моделей, decomposition methods, search budget, ресурсные оценки, критерии приемки, результат и provenance.
 
