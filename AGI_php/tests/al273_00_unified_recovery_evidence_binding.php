@@ -185,7 +185,7 @@ $mutatedSnapshot = $snapshot;
 $mutatedSnapshot['participants'][0]['exact_version']['content']['temperature'] = 99;
 $assert($throws(
     static fn() => UnifiedRecoveryEvidenceBinding::verifyCommittedSnapshot($contract, $rebuiltIntent, $mutatedSnapshot),
-    'RECOVERY_MANIFEST_EXPECTED_PARTICIPANT_HASH_MISMATCH:participant-al27300-001'
+    'RECOVERY_MANIFEST_OBSERVED_PARTICIPANT_CONTENT_MISMATCH:participant-al27300-001'
 ), 'substituted participant revision must be rejected');
 
 $mutatedSnapshot = $snapshot;
