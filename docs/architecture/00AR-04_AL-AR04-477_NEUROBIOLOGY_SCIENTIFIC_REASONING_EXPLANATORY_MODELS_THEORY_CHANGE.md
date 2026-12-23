@@ -452,3 +452,8 @@ AL-477 retains scientific/mechanistic model validity and theory-change review. A
 ## AL-522 interface — mechanism and theory validity
 
 AL-477 retains scientific/mechanistic model validity and theory review. AL-522 provides traceable mechanism representations, intermediate signatures, causal graphs and competing structural models. AL-477 evaluates explanatory adequacy and scientific validity; mechanistic narrative plausibility alone is insufficient.
+
+
+## AL-523 interface — dynamic mechanism validity
+
+AL-477 reviews whether dynamic mechanisms, transition laws, feedback, constraints and model revisions are scientifically adequate. AL-523 supplies time-indexed mechanism trajectories and validation evidence; predictive fit alone does not establish a correct mechanism.
