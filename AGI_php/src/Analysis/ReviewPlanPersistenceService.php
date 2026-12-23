@@ -1,11 +1,11 @@
 <?php
 declare(strict_types=1);
 
-namespace IThink\\AgiPhp\\Analysis;
+namespace IThink\AgiPhp\Analysis;
 
 use InvalidArgumentException;
 use Throwable;
-use IThink\\AgiPhp\\Memory\\MemoryRepository;
+use IThink\AgiPhp\Memory\MemoryRepository;
 
 /**
  * AL-272-78 — immutable persistence and exact read-back of governed review plans.
@@ -107,7 +107,7 @@ final class ReviewPlanPersistenceService
             || $objectRef['owner_id'] !== 'memory_core'
             || $objectRef['object_type'] !== self::RECORD_TYPE
             || !is_string($expectedContentHash)
-            || preg_match('/\\A[a-f0-9]{64}\\z/', $expectedContentHash) !== 1) {
+            || preg_match('/\A[a-f0-9]{64}\z/', $expectedContentHash) !== 1) {
             throw new InvalidArgumentException('AL27278_EXACT_PLAN_REFERENCE_INVALID');
         }
         $record = $this->memory->getRecord($objectRef['stable_id'], $objectRef['revision_id']);
@@ -159,9 +159,9 @@ final class ReviewPlanPersistenceService
         }
         if (!($statusValid ?? false)
             || !is_string($plan['assessment_digest'] ?? null)
-            || preg_match('/\\A[a-f0-9]{64}\\z/', $plan['assessment_digest']) !== 1
+            || preg_match('/\A[a-f0-9]{64}\z/', $plan['assessment_digest']) !== 1
             || !is_string($plan['routing_policy_digest'] ?? null)
-            || preg_match('/\\A[a-f0-9]{64}\\z/', $plan['routing_policy_digest']) !== 1
+            || preg_match('/\A[a-f0-9]{64}\z/', $plan['routing_policy_digest']) !== 1
             || !is_array($plan['routing_policy_snapshot'] ?? null)
             || count($plan['routing_policy_snapshot']) !== 2
             || !is_array($plan['routing_policy_snapshot']['owner_directory'] ?? null)
