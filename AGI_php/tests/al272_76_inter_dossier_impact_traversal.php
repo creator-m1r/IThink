@@ -63,6 +63,10 @@ al27276TraversalCheck($result['status']==='TRAVERSAL_COMPLETE','bounded graph tr
 al27276TraversalCheck($result['counts']['nodes']===4 && $result['counts']['edges']===5,'all exact DID nodes and dependency edges are retained');
 al27276TraversalCheck($result['cycle_report']['is_acyclic']===false,'inter-dossier cycle is detected');
 al27276TraversalCheck(count($result['paths'])===4,'both independent paths to the common dependent dossier are preserved');
+$edgeIds=array_column($result['edges'],'edge_id');
+$allPathEdgeIds=[];
+foreach($result['paths'] as $pathRecord) foreach($pathRecord['edge_ids'] as $edgeId) $allPathEdgeIds[]=$edgeId;
+al27276TraversalCheck(array_diff(array_unique($allPathEdgeIds),$edgeIds)===[],'every path edge identifier resolves to an emitted edge record');
 al27276TraversalCheck($result['scientific_validation']==='NOT_PERFORMED' && $result['claim_truth_changed']===false,'traversal does not alter scientific truth');
 
 $nearMiss=$traversal->traverse([['object_ref'=>$B2]],$index['index']);
@@ -82,4 +86,4 @@ try {
 }
 al27276TraversalCheck($invalidRefRejected,'revision type is strict and is not coerced');
 
-echo "AL-272-76 InterDossierImpactTraversal: PASS (9 assertions)\\n";
+echo "AL-272-76 InterDossierImpactTraversal: PASS (10 assertions)\\n";
