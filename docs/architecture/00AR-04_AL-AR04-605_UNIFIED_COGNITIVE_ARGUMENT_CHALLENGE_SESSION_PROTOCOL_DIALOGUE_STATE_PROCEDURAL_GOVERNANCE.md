@@ -59,7 +59,7 @@ The state machine includes DRAFT, WAITING_FOR_PARTICIPANTS, READY, OPENING, ACTI
 
 These records are session-local and append-oriented. Canonical argument/evidence/claim objects remain with their owners.
 
-## 6. Forty procedures
+## 6. Forty-six procedures
 
 ### AL605.01 — Establish challenge-session identity
 
@@ -992,4 +992,4 @@ These records are session-local and append-oriented. Canonical argument/evidence
 
 ## 8. Verification and maturity
 
-L1 documentary maturity only. The 40 procedures, 400 invariants, 40 read-only projections and 160 validation scenarios are design artifacts. All scenarios are NOT_STARTED. No runtime dialogue engine, participant identity service, notification system, database schema, API, moderation classifier, consensus engine, action authorization or empirical user study is implemented or claimed. No GitHub Actions workflow is added or invoked.
+L1 documentary maturity only. The 46 procedures, 460 invariants, 46 read-only projections and 184 validation scenarios are design artifacts. All scenarios are NOT_STARTED. No runtime dialogue engine, participant identity service, notification system, database schema, API, moderation classifier, consensus engine, action authorization or empirical user study is implemented or claimed. No GitHub Actions workflow is added or invoked.
