@@ -1876,7 +1876,7 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 ## AL-AR04-411 — Engineering Assurance Case & Independent Evidence Review Integrity Audit
 
 - Architecture: `docs/architecture/00AR-04_AL-AR04-411_ENGINEERING_ASSURANCE_CASE_AND_INDEPENDENT_EVIDENCE_REVIEW_INTEGRITY_AUDIT.md`.
-- 36 algorithms AL411.01–AL411.36; 45 invariants INV411-01–INV411-45; 10 transient read-only projections; EXP-324 contains 84 authored scenarios T324-001–T324-084.
+- 36 algorithms AL411.01–AL411.36; 46 invariants INV411-01–INV411-46; 10 transient read-only projections; EXP-324 contains 84 authored scenarios T324-001–T324-084.
 - Research 110: ISO/IEC/IEEE 15026-2:2022 (assurance-case structure/terminology; not a content-quality certification); GSN Standard Working Group portal; NASA safety assurance case guidance.
 - Scope: read-only audit of claim/argument/evidence/context/assumption/warrant/defeater structure, provenance, applicability, independence, counterevidence, requirement coverage, review findings, lifecycle changes and decision authority.
 - Non-duplication: AL-407–410 own domain evidence; AL-411 audits the integrated assurance case; AL-386 retains risk acceptance and operational authority. AL-411 does not prove physical truth, certify compliance, calculate risk or authorize operation.
