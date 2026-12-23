@@ -856,3 +856,8 @@ AL-144 remains owner of causal modeling of actual internal computation, decision
 ## AL-516 interface — runtime provenance
 
 AL-516 may consume actual execution/event ordering only from AL-144 revision-pinned traces. A displayed explanatory sequence is not an execution trace. AL-516 MUST label narrative, pedagogical and navigation ordering separately and MUST NOT reconstruct events absent from the authoritative trace.
+
+
+## AL-517 interface — adaptation decision trace
+
+AL-144 owns actual internal computation, decision provenance and replay. Each AL-517 diagnosis, probe selection, intervention choice, rejection, update and escalation MUST be traceable to actual runtime events when implemented. A proposed trace schema or planned procedure is not evidence that an event occurred. Replay must preserve source revisions, owner receipts, candidate hypotheses, observed outcomes and the exact delivered explanation.
