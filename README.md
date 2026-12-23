@@ -708,3 +708,7 @@ README roadmap registration
 
 ## AL-AR04-564 — Unified Causal Discovery and Mechanism Formation
 - [AL-AR04-564 — причинное открытие, формирование механизмов и научных принципов](docs/architecture/00AR-04_AL-AR04-564_UNIFIED_CAUSAL_DISCOVERY_MECHANISM_FORMATION_SCIENTIFIC_PRINCIPLE_INDUCTION.md) — 40 процедур, 250 инвариантов, 15 read-only views, EXP-564 (120 сценариев, все NOT_STARTED), Research 152 (26 источников). L1 documentary specification; depends on AL-563.
+
+
+## AL-AR04-565 — Unified Scientific Experiment Planning and Active Inquiry
+- [AL-AR04-565 — планирование научных экспериментов, активный поиск и получение свидетельств](docs/architecture/00AR-04_AL-AR04-565_UNIFIED_SCIENTIFIC_EXPERIMENT_PLANNING_ACTIVE_INQUIRY_EVIDENCE_ACQUISITION.md) — 40 процедур, 275 инвариантов, 15 read-only views, EXP-565 (120 сценариев, все NOT_STARTED), Research 153 (27 источников). L1 documentary specification; depends on AL-564.
