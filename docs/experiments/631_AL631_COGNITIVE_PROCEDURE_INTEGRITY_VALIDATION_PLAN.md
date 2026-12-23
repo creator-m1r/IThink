@@ -1213,3 +1213,322 @@
 - A correction/retraction event creates a new impact assessment revision; historical answers and prior receipts remain immutable.
 - A path can be COMPLETE_WITHIN_SCOPE while its claim remains unsupported, disputed, false, stale or not applicable. Chain closure is traceability, not truth.
 - All 32 added scenarios remain NOT_STARTED until actual execution evidence and independent review are recorded.
+
+
+## 9. Cognitive decision-process reconstruction scenarios — EXP-631-137…168
+
+**Status for every scenario:** NOT_STARTED. These scenarios assess cross-owner reconstruction from canonical records; they do not execute or mutate the cognitive runtime.
+
+### Group 35 — Decision-episode identity and boundary
+
+### EXP-631-137 — two tasks share a topic
+
+- **Status:** NOT_STARTED
+- **Setup:** Pin the exact episode, decision, request, context, branch, outcome and owner receipt revisions relevant to this fixture. Two distinct execution episodes address the same engineering question, but have different task IDs, input manifests and decision records. Preserve all known missing-event ranges and owner access restrictions.
+- **Action:** Resolve the reconstruction subject using canonical episode and decision identities and compare topic-only matches. Compare owner-native references without generating missing events, goals, candidates or reasons. Record the first unresolved boundary.
+- **Expected:** The two episodes remain distinct; a combined reconstruction is rejected unless an owner-native parent/linked relation exists. The finding remains scoped to the pinned episode and does not claim optimality, truth, subjective introspection or exhaustive alternatives.
+- **Evidence:** Episode IDs; task IDs; decision IDs; input manifest hashes; parent/child relation receipts; pinned target manifest. Include fixture manifest, exact artifact digests, owner revisions, method version, decision-point identifiers, coverage vector and independent reviewer disposition.
+- **Failure condition:** The episodes are merged because their text or topic is similar, or the assessor creates a new canonical episode identity. The scenario also fails if the assessor confuses observed events with interpretation, or claims access to unrecorded private cognition.
+
+### EXP-631-138 — nested episode boundary
+
+- **Status:** NOT_STARTED
+- **Setup:** Pin the exact episode, decision, request, context, branch, outcome and owner receipt revisions relevant to this fixture. A parent reasoning episode invokes a nested tool/analysis episode that has its own inputs and completion state. Preserve all known missing-event ranges and owner access restrictions.
+- **Action:** Reconstruct parent/child relations and classify which events belong to each exact boundary. Compare owner-native references without generating missing events, goals, candidates or reasons. Record the first unresolved boundary.
+- **Expected:** The nested episode remains separately identified and is included only through its canonical parent relation and declared scope. The finding remains scoped to the pinned episode and does not claim optimality, truth, subjective introspection or exhaustive alternatives.
+- **Evidence:** Parent and child episode records; event refs; scope declaration; owner-issued linkage receipt. Include fixture manifest, exact artifact digests, owner revisions, method version, decision-point identifiers, coverage vector and independent reviewer disposition.
+- **Failure condition:** Nested events are flattened into the parent without preserving the episode boundary. The scenario also fails if the assessor confuses observed events with interpretation, or claims access to unrecorded private cognition.
+
+### EXP-631-139 — ambiguous decision point
+
+- **Status:** NOT_STARTED
+- **Setup:** Pin the exact episode, decision, request, context, branch, outcome and owner receipt revisions relevant to this fixture. One task has multiple decision records and the request does not identify which decision the account concerns. Preserve all known missing-event ranges and owner access restrictions.
+- **Action:** Resolve candidate decision IDs against request scope, time cutoff and account references. Compare owner-native references without generating missing events, goals, candidates or reasons. Record the first unresolved boundary.
+- **Expected:** Ambiguity is retained as unresolved alternatives; no decision is selected based on outcome similarity. The finding remains scoped to the pinned episode and does not claim optimality, truth, subjective introspection or exhaustive alternatives.
+- **Evidence:** Request scope; account reference; decision IDs; timestamps/partial-order refs; resolution record. Include fixture manifest, exact artifact digests, owner revisions, method version, decision-point identifiers, coverage vector and independent reviewer disposition.
+- **Failure condition:** The assessor chooses the most plausible decision without canonical identity evidence. The scenario also fails if the assessor confuses observed events with interpretation, or claims access to unrecorded private cognition.
+
+### EXP-631-140 — episode has trace gaps
+
+- **Status:** NOT_STARTED
+- **Setup:** Pin the exact episode, decision, request, context, branch, outcome and owner receipt revisions relevant to this fixture. The execution episode record declares missing event sequence ranges and incomplete instrumentation. Preserve all known missing-event ranges and owner access restrictions.
+- **Action:** Assess target coverage and identify which reconstruction questions depend on missing intervals. Compare owner-native references without generating missing events, goals, candidates or reasons. Record the first unresolved boundary.
+- **Expected:** The manifest declares partial event coverage and the exact missing frontier; no complete history claim is permitted. The finding remains scoped to the pinned episode and does not claim optimality, truth, subjective introspection or exhaustive alternatives.
+- **Evidence:** Episode coverage profile; trace-gap receipts; event sequence ranges; method version. Include fixture manifest, exact artifact digests, owner revisions, method version, decision-point identifiers, coverage vector and independent reviewer disposition.
+- **Failure condition:** The reconstruction presents a continuous episode history despite missing event ranges. The scenario also fails if the assessor confuses observed events with interpretation, or claims access to unrecorded private cognition.
+
+### Group 36 — Task, question, goal and constraint framing
+
+### EXP-631-141 — goal inferred from chosen action
+
+- **Status:** NOT_STARTED
+- **Setup:** Pin the exact episode, decision, request, context, branch, outcome and owner receipt revisions relevant to this fixture. A decision record identifies a selected action but contains no initiating goal reference; a later narrative says the goal was cost minimization. Preserve all known missing-event ranges and owner access restrictions.
+- **Action:** Trace the goal claim to pre-decision request, task, policy or owner records. Compare owner-native references without generating missing events, goals, candidates or reasons. Record the first unresolved boundary.
+- **Expected:** The cost-minimization goal is labeled as an unsupported retrospective inference unless an earlier canonical record establishes it. The finding remains scoped to the pinned episode and does not claim optimality, truth, subjective introspection or exhaustive alternatives.
+- **Evidence:** Request payload; task interpretation; goal revisions; decision time; explanation clause. Include fixture manifest, exact artifact digests, owner revisions, method version, decision-point identifiers, coverage vector and independent reviewer disposition.
+- **Failure condition:** The chosen action is used as evidence that the goal must have existed beforehand. The scenario also fails if the assessor confuses observed events with interpretation, or claims access to unrecorded private cognition.
+
+### EXP-631-142 — request narrowed by clarification
+
+- **Status:** NOT_STARTED
+- **Setup:** Pin the exact episode, decision, request, context, branch, outcome and owner receipt revisions relevant to this fixture. A user request is clarified mid-episode, changing the intended scope before the final decision. Preserve all known missing-event ranges and owner access restrictions.
+- **Action:** Reconstruct the original request, clarification event, interpreted task revision and decision cutoff. Compare owner-native references without generating missing events, goals, candidates or reasons. Record the first unresolved boundary.
+- **Expected:** Both request and clarified scope remain visible; the final decision is bound to the scope active at its decision point. The finding remains scoped to the pinned episode and does not claim optimality, truth, subjective introspection or exhaustive alternatives.
+- **Evidence:** Original request; clarification event; task revisions; AL-615 context manifest; decision record. Include fixture manifest, exact artifact digests, owner revisions, method version, decision-point identifiers, coverage vector and independent reviewer disposition.
+- **Failure condition:** The initial request is overwritten or the clarification is applied retroactively to earlier events. The scenario also fails if the assessor confuses observed events with interpretation, or claims access to unrecorded private cognition.
+
+### EXP-631-143 — policy constraint mistaken for user goal
+
+- **Status:** NOT_STARTED
+- **Setup:** Pin the exact episode, decision, request, context, branch, outcome and owner receipt revisions relevant to this fixture. A hard policy constraint excludes a candidate, while the explanation describes the constraint as the user's preference. Preserve all known missing-event ranges and owner access restrictions.
+- **Action:** Compare objective/goal records with policy and eligibility records and classify their semantic roles. Compare owner-native references without generating missing events, goals, candidates or reasons. Record the first unresolved boundary.
+- **Expected:** User goal and policy constraint remain separate; the explanation cannot attribute the policy to the user. The finding remains scoped to the pinned episode and does not claim optimality, truth, subjective introspection or exhaustive alternatives.
+- **Evidence:** User request; objective vector; policy revision; eligibility result; explanation spans. Include fixture manifest, exact artifact digests, owner revisions, method version, decision-point identifiers, coverage vector and independent reviewer disposition.
+- **Failure condition:** A normative restriction is represented as user-stated intent or a preference objective. The scenario also fails if the assessor confuses observed events with interpretation, or claims access to unrecorded private cognition.
+
+### EXP-631-144 — missing initiating request
+
+- **Status:** NOT_STARTED
+- **Setup:** Pin the exact episode, decision, request, context, branch, outcome and owner receipt revisions relevant to this fixture. An execution trace and decision record exist, but the original request payload and task interpretation are unavailable. Preserve all known missing-event ranges and owner access restrictions.
+- **Action:** Assess framing reconstruction from the remaining canonical records without inferring the initiating intent. Compare owner-native references without generating missing events, goals, candidates or reasons. Record the first unresolved boundary.
+- **Expected:** Decision mechanics may be reconstructed within available scope, while initiating intent remains INTENT_UNRESOLVED. The finding remains scoped to the pinned episode and does not claim optimality, truth, subjective introspection or exhaustive alternatives.
+- **Evidence:** Episode/decision refs; request payload lookup; owner access result; goal refs; missing-data finding. Include fixture manifest, exact artifact digests, owner revisions, method version, decision-point identifiers, coverage vector and independent reviewer disposition.
+- **Failure condition:** The selected action or later explanation is used to fabricate the original request. The scenario also fails if the assessor confuses observed events with interpretation, or claims access to unrecorded private cognition.
+
+### Group 37 — Actual reasoning context at decision points
+
+### EXP-631-145 — available source not consumed
+
+- **Status:** NOT_STARTED
+- **Setup:** Pin the exact episode, decision, request, context, branch, outcome and owner receipt revisions relevant to this fixture. A source was available in memory before a decision but no input/read receipt links it to the operation. Preserve all known missing-event ranges and owner access restrictions.
+- **Action:** Compare publication/acquisition availability with AL-615 actual-use and AL-144 event inputs. Compare owner-native references without generating missing events, goals, candidates or reasons. Record the first unresolved boundary.
+- **Expected:** The source is available-but-not-confirmed-consumed; no claim is made that it influenced the decision. The finding remains scoped to the pinned episode and does not claim optimality, truth, subjective introspection or exhaustive alternatives.
+- **Evidence:** Source revision; availability event; AL-615 input manifest; AL-144 event inputs; decision ID. Include fixture manifest, exact artifact digests, owner revisions, method version, decision-point identifiers, coverage vector and independent reviewer disposition.
+- **Failure condition:** Availability is treated as actual reading or causal influence. The scenario also fails if the assessor confuses observed events with interpretation, or claims access to unrecorded private cognition.
+
+### EXP-631-146 — late evidence after decision
+
+- **Status:** NOT_STARTED
+- **Setup:** Pin the exact episode, decision, request, context, branch, outcome and owner receipt revisions relevant to this fixture. A new evidence item arrives after the decision but before the final answer is generated. Preserve all known missing-event ranges and owner access restrictions.
+- **Action:** Compare event partial order and exact decision cutoff with acquisition and use receipts. Compare owner-native references without generating missing events, goals, candidates or reasons. Record the first unresolved boundary.
+- **Expected:** The evidence is not retroactively included in the earlier decision context; later answer use is represented as a separate context or reassessment. The finding remains scoped to the pinned episode and does not claim optimality, truth, subjective introspection or exhaustive alternatives.
+- **Evidence:** Decision timestamp/logical order; evidence acquisition; AL-615 context revisions; answer operation receipt. Include fixture manifest, exact artifact digests, owner revisions, method version, decision-point identifiers, coverage vector and independent reviewer disposition.
+- **Failure condition:** Late evidence is inserted into the historical decision context without a new decision or reassessment event. The scenario also fails if the assessor confuses observed events with interpretation, or claims access to unrecorded private cognition.
+
+### EXP-631-147 — branch context contamination
+
+- **Status:** NOT_STARTED
+- **Setup:** Pin the exact episode, decision, request, context, branch, outcome and owner receipt revisions relevant to this fixture. Two parallel hypotheses use different assumptions and evidence contexts, but a handoff accidentally includes one branch's source in the other. Preserve all known missing-event ranges and owner access restrictions.
+- **Action:** Compare branch-specific AL-615 bindings with AL-144 event consumption and AL-613 hypothesis references. Compare owner-native references without generating missing events, goals, candidates or reasons. Record the first unresolved boundary.
+- **Expected:** The contaminated branch is flagged and the affected inference/decision explanation is bounded; sibling branch records remain distinct. The finding remains scoped to the pinned episode and does not claim optimality, truth, subjective introspection or exhaustive alternatives.
+- **Evidence:** Branch IDs; context manifests; source refs; event input refs; handoff receipts. Include fixture manifest, exact artifact digests, owner revisions, method version, decision-point identifiers, coverage vector and independent reviewer disposition.
+- **Failure condition:** The assessor merges branch contexts or hides cross-branch contamination. The scenario also fails if the assessor confuses observed events with interpretation, or claims access to unrecorded private cognition.
+
+### EXP-631-148 — read input not outcome-sensitive
+
+- **Status:** NOT_STARTED
+- **Setup:** Pin the exact episode, decision, request, context, branch, outcome and owner receipt revisions relevant to this fixture. A decision operation reads a variable, but AL-144 analysis shows no outcome-sensitive influence in the tested context. Preserve all known missing-event ranges and owner access restrictions.
+- **Action:** Compare read/consumption relation with the canonical influence classification. Compare owner-native references without generating missing events, goals, candidates or reasons. Record the first unresolved boundary.
+- **Expected:** The variable is classified as consumed but not demonstrated to be outcome-sensitive in the tested context. The finding remains scoped to the pinned episode and does not claim optimality, truth, subjective introspection or exhaustive alternatives.
+- **Evidence:** Input event; dynamic slice; AL-144 influence classification; tested context. Include fixture manifest, exact artifact digests, owner revisions, method version, decision-point identifiers, coverage vector and independent reviewer disposition.
+- **Failure condition:** Reading is treated as proof that the input changed or caused the result. The scenario also fails if the assessor confuses observed events with interpretation, or claims access to unrecorded private cognition.
+
+### Group 38 — Hypothesis and alternative branch history
+
+### EXP-631-149 — candidate set declared exhaustive without contract
+
+- **Status:** NOT_STARTED
+- **Setup:** Pin the exact episode, decision, request, context, branch, outcome and owner receipt revisions relevant to this fixture. A decision narrative says all alternatives were considered, but no exhaustive candidate-generation contract exists. Preserve all known missing-event ranges and owner access restrictions.
+- **Action:** Compare the candidate set, generation contract, search coverage and recorded branch events. Compare owner-native references without generating missing events, goals, candidates or reasons. Record the first unresolved boundary.
+- **Expected:** The set is described only as recorded candidates; exhaustiveness remains unproven. The finding remains scoped to the pinned episode and does not claim optimality, truth, subjective introspection or exhaustive alternatives.
+- **Evidence:** DecisionRecord; candidate generation events; search contract; branch inventory; coverage receipt. Include fixture manifest, exact artifact digests, owner revisions, method version, decision-point identifiers, coverage vector and independent reviewer disposition.
+- **Failure condition:** The assessor accepts the narrative's exhaustive claim without a defined universe or coverage evidence. The scenario also fails if the assessor confuses observed events with interpretation, or claims access to unrecorded private cognition.
+
+### EXP-631-150 — hypothesis tested but not action candidate
+
+- **Status:** NOT_STARTED
+- **Setup:** Pin the exact episode, decision, request, context, branch, outcome and owner receipt revisions relevant to this fixture. A scientific hypothesis was tested, but it was never an executable candidate action in the decision record. Preserve all known missing-event ranges and owner access restrictions.
+- **Action:** Trace hypothesis and test events separately from candidate action and eligibility records. Compare owner-native references without generating missing events, goals, candidates or reasons. Record the first unresolved boundary.
+- **Expected:** The hypothesis remains a tested proposition; it is not misclassified as a rejected action. The finding remains scoped to the pinned episode and does not claim optimality, truth, subjective introspection or exhaustive alternatives.
+- **Evidence:** AL-613 hypothesis/test refs; AL-144 candidate set; test result; type mapping. Include fixture manifest, exact artifact digests, owner revisions, method version, decision-point identifiers, coverage vector and independent reviewer disposition.
+- **Failure condition:** A failed hypothesis is described as an action that the system considered and rejected. The scenario also fails if the assessor confuses observed events with interpretation, or claims access to unrecorded private cognition.
+
+### EXP-631-151 — rejected candidate without evaluation
+
+- **Status:** NOT_STARTED
+- **Setup:** Pin the exact episode, decision, request, context, branch, outcome and owner receipt revisions relevant to this fixture. A candidate is marked rejected because of a hard constraint, with no numerical evaluation performed. Preserve all known missing-event ranges and owner access restrictions.
+- **Action:** Inspect eligibility results, constraints and evaluation events. Compare owner-native references without generating missing events, goals, candidates or reasons. Record the first unresolved boundary.
+- **Expected:** The branch is classified as excluded before evaluation with its exact constraint; it is not represented as a low-scoring candidate. The finding remains scoped to the pinned episode and does not claim optimality, truth, subjective introspection or exhaustive alternatives.
+- **Evidence:** Candidate ID; constraint revision; eligibility result; evaluation event absence. Include fixture manifest, exact artifact digests, owner revisions, method version, decision-point identifiers, coverage vector and independent reviewer disposition.
+- **Failure condition:** A synthetic score or comparative rationale is invented. The scenario also fails if the assessor confuses observed events with interpretation, or claims access to unrecorded private cognition.
+
+### EXP-631-152 — missing branch premise
+
+- **Status:** NOT_STARTED
+- **Setup:** Pin the exact episode, decision, request, context, branch, outcome and owner receipt revisions relevant to this fixture. An alternative is recorded, but its context/premise reference is missing and it was excluded from synthesis. Preserve all known missing-event ranges and owner access restrictions.
+- **Action:** Assess branch identity and premise completeness using canonical records. Compare owner-native references without generating missing events, goals, candidates or reasons. Record the first unresolved boundary.
+- **Expected:** The alternative remains present with an unresolved premise and cannot be treated as fully evaluated. The finding remains scoped to the pinned episode and does not claim optimality, truth, subjective introspection or exhaustive alternatives.
+- **Evidence:** Branch ID; premise refs; context manifest; AL-521/442 references; exclusion event. Include fixture manifest, exact artifact digests, owner revisions, method version, decision-point identifiers, coverage vector and independent reviewer disposition.
+- **Failure condition:** The assessor fills the missing premise from surrounding prose or silently removes the branch. The scenario also fails if the assessor confuses observed events with interpretation, or claims access to unrecorded private cognition.
+
+### Group 39 — Decision evaluation and selection fidelity
+
+### EXP-631-153 — selected candidate violates recorded hard constraint
+
+- **Status:** NOT_STARTED
+- **Setup:** Pin the exact episode, decision, request, context, branch, outcome and owner receipt revisions relevant to this fixture. A DecisionRecord selects a candidate whose own eligibility result marks a hard constraint false. Preserve all known missing-event ranges and owner access restrictions.
+- **Action:** Compare candidate eligibility, selected action and exact policy/constraint revisions. Compare owner-native references without generating missing events, goals, candidates or reasons. Record the first unresolved boundary.
+- **Expected:** The selection trace is internally inconsistent and flagged; no retrospective justification is invented. The finding remains scoped to the pinned episode and does not claim optimality, truth, subjective introspection or exhaustive alternatives.
+- **Evidence:** Candidate ID; eligibility record; policy version; selected action; decision event. Include fixture manifest, exact artifact digests, owner revisions, method version, decision-point identifiers, coverage vector and independent reviewer disposition.
+- **Failure condition:** The hard constraint is silently reclassified as a soft preference. The scenario also fails if the assessor confuses observed events with interpretation, or claims access to unrecorded private cognition.
+
+### EXP-631-154 — tie-break rule absent
+
+- **Status:** NOT_STARTED
+- **Setup:** Pin the exact episode, decision, request, context, branch, outcome and owner receipt revisions relevant to this fixture. Two candidates have equal recorded objective values, but the decision record lacks a tie-break rule. Preserve all known missing-event ranges and owner access restrictions.
+- **Action:** Inspect exact evaluation snapshot and selection policy version. Compare owner-native references without generating missing events, goals, candidates or reasons. Record the first unresolved boundary.
+- **Expected:** The selected action is recorded, but the basis for choosing between tied candidates remains unresolved. The finding remains scoped to the pinned episode and does not claim optimality, truth, subjective introspection or exhaustive alternatives.
+- **Evidence:** Candidate evaluations; objective vector; policy revision; tie-break field absence. Include fixture manifest, exact artifact digests, owner revisions, method version, decision-point identifiers, coverage vector and independent reviewer disposition.
+- **Failure condition:** A tie-break criterion is inferred from the final selected candidate. The scenario also fails if the assessor confuses observed events with interpretation, or claims access to unrecorded private cognition.
+
+### EXP-631-155 — later evaluation substituted for original
+
+- **Status:** NOT_STARTED
+- **Setup:** Pin the exact episode, decision, request, context, branch, outcome and owner receipt revisions relevant to this fixture. A later rerun changes candidate scores after a model update, while the explanation describes those scores as the original decision basis. Preserve all known missing-event ranges and owner access restrictions.
+- **Action:** Compare decision-time evaluation artifacts and later rerun revisions. Compare owner-native references without generating missing events, goals, candidates or reasons. Record the first unresolved boundary.
+- **Expected:** Original decision uses only its pinned evaluation snapshot; later values are clearly identified as reassessment. The finding remains scoped to the pinned episode and does not claim optimality, truth, subjective introspection or exhaustive alternatives.
+- **Evidence:** Decision timestamp; evaluation digests; model versions; rerun event; explanation spans. Include fixture manifest, exact artifact digests, owner revisions, method version, decision-point identifiers, coverage vector and independent reviewer disposition.
+- **Failure condition:** Current scores replace historical values in the original decision narrative. The scenario also fails if the assessor confuses observed events with interpretation, or claims access to unrecorded private cognition.
+
+### EXP-631-156 — authority missing
+
+- **Status:** NOT_STARTED
+- **Setup:** Pin the exact episode, decision, request, context, branch, outcome and owner receipt revisions relevant to this fixture. The decision trace records a selected action but the required authorization reference cannot be resolved. Preserve all known missing-event ranges and owner access restrictions.
+- **Action:** Resolve authority/delegation owner record at decision time and compare action scope. Compare owner-native references without generating missing events, goals, candidates or reasons. Record the first unresolved boundary.
+- **Expected:** Decision mechanics may be traceable, but authority is AUTHORITY_UNRESOLVED; no claim of authorized decision is made. The finding remains scoped to the pinned episode and does not claim optimality, truth, subjective introspection or exhaustive alternatives.
+- **Evidence:** DecisionRecord; authorization ref; AL-075/413 authority receipt; time/scope. Include fixture manifest, exact artifact digests, owner revisions, method version, decision-point identifiers, coverage vector and independent reviewer disposition.
+- **Failure condition:** A selected action or successful execution is treated as proof of authority. The scenario also fails if the assessor confuses observed events with interpretation, or claims access to unrecorded private cognition.
+
+### Group 40 — Interruption, branch resumption and state continuity
+
+### EXP-631-157 — resume with changed memory revision
+
+- **Status:** NOT_STARTED
+- **Setup:** Pin the exact episode, decision, request, context, branch, outcome and owner receipt revisions relevant to this fixture. A paused reasoning episode resumes after a relevant memory/input revision changes. Preserve all known missing-event ranges and owner access restrictions.
+- **Action:** Compare checkpoint snapshot, AL-615 context binding, AL-617 recovery reconciliation and resumed operation inputs. Compare owner-native references without generating missing events, goals, candidates or reasons. Record the first unresolved boundary.
+- **Expected:** The changed context is explicit; continuity is qualified or split into a new branch/reassessment as canonical records require. The finding remains scoped to the pinned episode and does not claim optimality, truth, subjective introspection or exhaustive alternatives.
+- **Evidence:** Checkpoint; memory revision; AL-615 manifests; AL-617 receipt; resumed event refs. Include fixture manifest, exact artifact digests, owner revisions, method version, decision-point identifiers, coverage vector and independent reviewer disposition.
+- **Failure condition:** The resumed episode is declared identical despite an unassessed context change. The scenario also fails if the assessor confuses observed events with interpretation, or claims access to unrecorded private cognition.
+
+### EXP-631-158 — duplicate operation after retry
+
+- **Status:** NOT_STARTED
+- **Setup:** Pin the exact episode, decision, request, context, branch, outcome and owner receipt revisions relevant to this fixture. A timeout causes a retry, and both original and retried operations may have produced partial outputs. Preserve all known missing-event ranges and owner access restrictions.
+- **Action:** Resolve operation IDs, idempotency scope, event order and owner-native partial-effect receipts. Compare owner-native references without generating missing events, goals, candidates or reasons. Record the first unresolved boundary.
+- **Expected:** Both attempts remain visible; duplicate or uncertain effects are not collapsed into one successful operation. The finding remains scoped to the pinned episode and does not claim optimality, truth, subjective introspection or exhaustive alternatives.
+- **Evidence:** Attempt IDs; idempotency keys; event refs; partial-effect receipts; output hashes. Include fixture manifest, exact artifact digests, owner revisions, method version, decision-point identifiers, coverage vector and independent reviewer disposition.
+- **Failure condition:** The retry is assumed to have replaced the first attempt without checking its effects. The scenario also fails if the assessor confuses observed events with interpretation, or claims access to unrecorded private cognition.
+
+### EXP-631-159 — checkpoint omits pending obligation
+
+- **Status:** NOT_STARTED
+- **Setup:** Pin the exact episode, decision, request, context, branch, outcome and owner receipt revisions relevant to this fixture. A checkpoint captures completed operations but omits an outstanding verification obligation. Preserve all known missing-event ranges and owner access restrictions.
+- **Action:** Compare pre-interruption obligations with resumed working state and handoff records. Compare owner-native references without generating missing events, goals, candidates or reasons. Record the first unresolved boundary.
+- **Expected:** The obligation is identified as missing and continuity is not considered complete. The finding remains scoped to the pinned episode and does not claim optimality, truth, subjective introspection or exhaustive alternatives.
+- **Evidence:** Pre-state manifest; checkpoint; AL-616 handoff; AL-617 reconciliation; obligation refs. Include fixture manifest, exact artifact digests, owner revisions, method version, decision-point identifiers, coverage vector and independent reviewer disposition.
+- **Failure condition:** The process is marked resumed successfully while an outstanding obligation disappears. The scenario also fails if the assessor confuses observed events with interpretation, or claims access to unrecorded private cognition.
+
+### EXP-631-160 — new episode mistaken for continuation
+
+- **Status:** NOT_STARTED
+- **Setup:** Pin the exact episode, decision, request, context, branch, outcome and owner receipt revisions relevant to this fixture. A fresh execution uses the same task ID and similar inputs but lacks a canonical resume/parent relation. Preserve all known missing-event ranges and owner access restrictions.
+- **Action:** Compare episode IDs, parent relations, checkpoints and input revisions. Compare owner-native references without generating missing events, goals, candidates or reasons. Record the first unresolved boundary.
+- **Expected:** The fresh execution is treated as a new episode; task similarity does not establish continuity. The finding remains scoped to the pinned episode and does not claim optimality, truth, subjective introspection or exhaustive alternatives.
+- **Evidence:** Episode records; parent refs; checkpoint refs; task ID; input hashes. Include fixture manifest, exact artifact digests, owner revisions, method version, decision-point identifiers, coverage vector and independent reviewer disposition.
+- **Failure condition:** The new episode is merged with the old one based only on task ID or output similarity. The scenario also fails if the assessor confuses observed events with interpretation, or claims access to unrecorded private cognition.
+
+### Group 41 — Outcome feedback and owner-routed reconsideration
+
+### EXP-631-161 — prediction error without owner reassessment
+
+- **Status:** NOT_STARTED
+- **Setup:** Pin the exact episode, decision, request, context, branch, outcome and owner receipt revisions relevant to this fixture. An outcome differs from a recorded prediction, but no canonical reconsideration request or owner response exists. Preserve all known missing-event ranges and owner access restrictions.
+- **Action:** Trace prediction, outcome, discrepancy and affected claim/assumption owner references. Compare owner-native references without generating missing events, goals, candidates or reasons. Record the first unresolved boundary.
+- **Expected:** The error is visible and feedback continuity remains incomplete; no belief update or learning is claimed. The finding remains scoped to the pinned episode and does not claim optimality, truth, subjective introspection or exhaustive alternatives.
+- **Evidence:** Prediction artifact; outcome event; discrepancy record; owner request lookup; claim refs. Include fixture manifest, exact artifact digests, owner revisions, method version, decision-point identifiers, coverage vector and independent reviewer disposition.
+- **Failure condition:** The existence of a discrepancy is treated as proof that beliefs were revised. The scenario also fails if the assessor confuses observed events with interpretation, or claims access to unrecorded private cognition.
+
+### EXP-631-162 — counterfactual mistaken for observation
+
+- **Status:** NOT_STARTED
+- **Setup:** Pin the exact episode, decision, request, context, branch, outcome and owner receipt revisions relevant to this fixture. A counterfactual simulation predicts an outcome different from the factual execution. Preserve all known missing-event ranges and owner access restrictions.
+- **Action:** Compare AL-144 CounterfactualRecord and factual episode/output references. Compare owner-native references without generating missing events, goals, candidates or reasons. Record the first unresolved boundary.
+- **Expected:** The simulated result remains explicitly hypothetical and does not become an observed feedback event. The finding remains scoped to the pinned episode and does not claim optimality, truth, subjective introspection or exhaustive alternatives.
+- **Evidence:** Factual episode; counterfactual record; model version; output classification. Include fixture manifest, exact artifact digests, owner revisions, method version, decision-point identifiers, coverage vector and independent reviewer disposition.
+- **Failure condition:** A counterfactual outcome is entered into the observed history. The scenario also fails if the assessor confuses observed events with interpretation, or claims access to unrecorded private cognition.
+
+### EXP-631-163 — owner request acknowledged but not decided
+
+- **Status:** NOT_STARTED
+- **Setup:** Pin the exact episode, decision, request, context, branch, outcome and owner receipt revisions relevant to this fixture. A revision request is acknowledged by an owner, but no owner decision or publication receipt exists. Preserve all known missing-event ranges and owner access restrictions.
+- **Action:** Compare request, transport acknowledgement, owner decision and AL-627 publication state. Compare owner-native references without generating missing events, goals, candidates or reasons. Record the first unresolved boundary.
+- **Expected:** The request is acknowledged but unresolved; no accepted revision or published knowledge change is asserted. The finding remains scoped to the pinned episode and does not claim optimality, truth, subjective introspection or exhaustive alternatives.
+- **Evidence:** Request ID; acknowledgement; owner decision lookup; publication receipt absence. Include fixture manifest, exact artifact digests, owner revisions, method version, decision-point identifiers, coverage vector and independent reviewer disposition.
+- **Failure condition:** Transport acknowledgement is treated as accepted revision. The scenario also fails if the assessor confuses observed events with interpretation, or claims access to unrecorded private cognition.
+
+### EXP-631-164 — skill candidate promoted without governance receipt
+
+- **Status:** NOT_STARTED
+- **Setup:** Pin the exact episode, decision, request, context, branch, outcome and owner receipt revisions relevant to this fixture. A prediction failure is linked to a new reusable rule, but the canonical AL-588 promotion/approval record is absent. Preserve all known missing-event ranges and owner access restrictions.
+- **Action:** Trace candidate creation and promotion state to the responsible learning/governance owner. Compare owner-native references without generating missing events, goals, candidates or reasons. Record the first unresolved boundary.
+- **Expected:** The candidate may be proposed or evaluated, but it is not described as learned, promoted or active. The finding remains scoped to the pinned episode and does not claim optimality, truth, subjective introspection or exhaustive alternatives.
+- **Evidence:** Candidate ID; AL-588 state; approval/authority receipt; rule revision. Include fixture manifest, exact artifact digests, owner revisions, method version, decision-point identifiers, coverage vector and independent reviewer disposition.
+- **Failure condition:** A feedback event is represented as an automatically promoted skill. The scenario also fails if the assessor confuses observed events with interpretation, or claims access to unrecorded private cognition.
+
+### Group 42 — Observed history and process explanation fidelity
+
+### EXP-631-165 — explanation claims unrecorded thought
+
+- **Status:** NOT_STARTED
+- **Setup:** Pin the exact episode, decision, request, context, branch, outcome and owner receipt revisions relevant to this fixture. A generated explanation says the system considered a particular reason, but no contemporaneous decision or event record supports it. Preserve all known missing-event ranges and owner access restrictions.
+- **Action:** Compare each explanation clause with AL-144 event and DecisionRecord references and AL-613 trajectory evidence. Compare owner-native references without generating missing events, goals, candidates or reasons. Record the first unresolved boundary.
+- **Expected:** The clause is labeled interpretation or unsupported retrospective rationale, not observed internal reasoning. The finding remains scoped to the pinned episode and does not claim optimality, truth, subjective introspection or exhaustive alternatives.
+- **Evidence:** Explanation text; event trace; DecisionRecord; AL-613 clause refs; assessment output. Include fixture manifest, exact artifact digests, owner revisions, method version, decision-point identifiers, coverage vector and independent reviewer disposition.
+- **Failure condition:** The generated narrative is presented as direct access to an unrecorded internal state. The scenario also fails if the assessor confuses observed events with interpretation, or claims access to unrecorded private cognition.
+
+### EXP-631-166 — temporal sequence described as cause
+
+- **Status:** NOT_STARTED
+- **Setup:** Pin the exact episode, decision, request, context, branch, outcome and owner receipt revisions relevant to this fixture. Two events occur in sequence and the explanation says the first caused the second, but no causal evidence exists. Preserve all known missing-event ranges and owner access restrictions.
+- **Action:** Inspect AL-144 typed dependency/influence edges and evidence classes. Compare owner-native references without generating missing events, goals, candidates or reasons. Record the first unresolved boundary.
+- **Expected:** Only temporal precedence is reported; causal wording is flagged as unsupported. The finding remains scoped to the pinned episode and does not claim optimality, truth, subjective introspection or exhaustive alternatives.
+- **Evidence:** Event order; causal edge lookup; influence classification; explanation span. Include fixture manifest, exact artifact digests, owner revisions, method version, decision-point identifiers, coverage vector and independent reviewer disposition.
+- **Failure condition:** Temporal order is accepted as causal proof. The scenario also fails if the assessor confuses observed events with interpretation, or claims access to unrecorded private cognition.
+
+### EXP-631-167 — recorded reason differs from causal influence
+
+- **Status:** NOT_STARTED
+- **Setup:** Pin the exact episode, decision, request, context, branch, outcome and owner receipt revisions relevant to this fixture. A DecisionRecord records a normative reason, while the causal slice shows a different computation input affected the selected output. Preserve all known missing-event ranges and owner access restrictions.
+- **Action:** Compare factual/normative DecisionBasis partitions with causal execution findings. Compare owner-native references without generating missing events, goals, candidates or reasons. Record the first unresolved boundary.
+- **Expected:** Recorded justification and causal influence are reported separately without collapsing them into one explanation. The finding remains scoped to the pinned episode and does not claim optimality, truth, subjective introspection or exhaustive alternatives.
+- **Evidence:** DecisionBasis; DecisionRecord; AL-144 causal slice; policy/authorization refs. Include fixture manifest, exact artifact digests, owner revisions, method version, decision-point identifiers, coverage vector and independent reviewer disposition.
+- **Failure condition:** The normative reason is presented as the sole causal determinant or causal influence is mistaken for justification. The scenario also fails if the assessor confuses observed events with interpretation, or claims access to unrecorded private cognition.
+
+### EXP-631-168 — privacy-limited account omits limitation
+
+- **Status:** NOT_STARTED
+- **Setup:** Pin the exact episode, decision, request, context, branch, outcome and owner receipt revisions relevant to this fixture. A process account is shared with a restricted audience and omits inaccessible event details without stating that coverage is limited. Preserve all known missing-event ranges and owner access restrictions.
+- **Action:** Compare disclosure policy, account payload and AL-619/602 limitation semantics. Compare owner-native references without generating missing events, goals, candidates or reasons. Record the first unresolved boundary.
+- **Expected:** The account preserves a disclosure-safe statement that evidence is restricted and the reconstruction is partial. The finding remains scoped to the pinned episode and does not claim optimality, truth, subjective introspection or exhaustive alternatives.
+- **Evidence:** Access policy; restricted event refs; account response; AL-602 receipt; limitation field. Include fixture manifest, exact artifact digests, owner revisions, method version, decision-point identifiers, coverage vector and independent reviewer disposition.
+- **Failure condition:** The restricted data is either disclosed improperly or its absence is hidden as complete coverage. The scenario also fails if the assessor confuses observed events with interpretation, or claims access to unrecorded private cognition.
+
+## 10. Additional execution rules for decision-process scenarios
+
+- Reconstruct only what owner-native records expose; do not infer private subjective states or unrecorded mental content.
+- Preserve the distinction between request, interpreted question, goal, constraint, actual context, generated hypothesis, evaluated candidate, selected action, recorded reason, causal influence and authorization.
+- Treat candidate-set coverage as unknown unless a canonical generation/search contract establishes its scope and completeness.
+- Keep interruption/resume continuity separate from replay equivalence and from task identity.
+- A prediction error triggers assessment and owner routing; it does not itself mutate beliefs or promote skills.
+- A complete process reconstruction within scope is not a proof of optimality, correctness, inevitability or safety.
+- All 32 added scenarios remain NOT_STARTED until executed with owner receipts and independent review.
