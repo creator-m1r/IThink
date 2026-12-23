@@ -44,8 +44,8 @@ All outcomes are read-only audit classifications. Scenarios do not authorize act
 - **T308-030:** A missing channel is filled with predicted-as-observed data → FAIL.
 
 ## D. Reafference, exafference and mixed origin
-- **T308-031:** Measured sensory component is supported by exact realized action and forward prediction → REafference_SUPPORTED.
-- **T308-032:** External perturbation has independent source evidence → EXafference_SUPPORTED.
+- **T308-031:** Measured sensory component is supported by exact realized action and forward prediction → REAFFERENCE_SUPPORTED.
+- **T308-032:** External perturbation has independent source evidence → EXAFFERENCE_SUPPORTED.
 - **T308-033:** Own movement and external force contribute to one observation → MIXED_ORIGIN_SUPPORTED.
 - **T308-034:** Prediction match is treated as exclusive self-cause → EXCLUSIVE_SELF_CAUSE_OVERCLAIM.
 - **T308-035:** Prediction mismatch is treated as proof of external origin → EXTERNAL_ORIGIN_OVERCLAIM.
