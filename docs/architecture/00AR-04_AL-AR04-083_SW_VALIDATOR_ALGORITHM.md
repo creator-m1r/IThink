@@ -205,22 +205,37 @@ For each required check:
 
 Output: VerificationAssessmentReceipt.
 
-### Phase 7 — Human decision and authority binding
+### Phase 7 — Policy evaluation, human decision and authority binding
 
-1. Resolve the exact human principal and authentication evidence.
-2. Resolve the authority grant from the canonical authority owner.
-3. Check authority status, role, scope, repository, operation, environment, validity interval, revocation and separation-of-duty requirements.
-4. Resolve the decision record and verify its content digest and immutable history.
-5. Confirm that decision references the exact candidate commit, tree, diff/manifest digest, package version, policy version and requested operation.
-6. Confirm that the decision scope covers only the requested transition; never widen scope by implication.
-7. Check that the approver is not prohibited from approving their own contribution under the applicable policy.
-8. Check expiry, revocation, supersession and later candidate changes.
-9. Ensure model/tool outputs cannot impersonate a human decision.
-10. Preserve decision, approval, merge, build, release and deployment as separate event types.
+**Policy evaluation subphase**
 
-If authority cannot be proven, return BLOCKED or UNKNOWN. Do not infer authority from a GitHub account role or UI label unless the canonical policy explicitly accepts that source and its evidence is verified.
+1. Resolve the exact PolicyBundleRecord by record kind, version and content digest; never use a mutable "latest" reference.
+2. Verify policy lifecycle from authorized append-only history, effective interval, supersession, revocation, signature/trust requirements and policy dependency closure.
+3. Validate condition AST node/operator/operand compatibility, rule-ID uniqueness, explicit scope selectors, owner/source references and transition matrix completeness.
+4. Determine applicability against the frozen repository, artifact, transition, environment, risk, owner-domain and actor context. Missing scope evidence is UNKNOWN, not NOT_APPLICABLE.
+5. Evaluate each applicable rule independently with the closed operator set and explicit resource limits.
+6. Apply fixed P0→P5 precedence; preserve all same-class mandatory conflicts as CONFLICT. Specificity cannot raise authority and advisory cannot satisfy mandatory gates.
+7. Evaluate exceptions separately against exact bundle/rule/package/candidate/transition/scope digests, human authority, compensating controls, expiry, usage limits, revocation and consumption state.
+8. Produce a PolicyDecisionReceipt with per-rule outcomes, precedence trace, exception references, mandatory gate vector, final outcome, transition eligibility and explanation graph.
+9. If the policy bundle, evaluator semantics or frozen context changes during evaluation, mark the result STALE and restart with a new context.
+10. ALLOW_ELIGIBILITY is only a policy-layer result; it is not permission to execute a transition.
 
-Output: DecisionAuthorityReceipt.
+**Human decision and authority subphase**
+
+11. Resolve the exact human principal and authentication evidence.
+12. Resolve the authority grant from the canonical authority owner.
+13. Check authority status, role, scope, repository, operation, environment, validity interval, revocation and separation-of-duty requirements.
+14. Resolve the decision record and verify its content digest and immutable history.
+15. Confirm that decision references the exact candidate commit, tree, diff/manifest digest, package version, policy version and requested operation.
+16. Confirm that the decision scope covers only the requested transition; never widen scope by implication.
+17. Check that the approver is not prohibited from approving their own contribution under the applicable policy.
+18. Check expiry, revocation, supersession and later candidate changes.
+19. Ensure model/tool outputs cannot impersonate a human decision.
+20. Preserve decision, approval, merge, build, release and deployment as separate event types.
+
+If policy identity, applicability, authority or human authority cannot be proven, return BLOCKED or UNKNOWN. Do not infer authority from a GitHub account role or UI label unless the canonical policy explicitly accepts that source and its evidence is verified.
+
+Outputs: PolicyDecisionReceipt and DecisionAuthorityReceipt.
 
 ### Phase 8 — Dependency, build, attestation and release evaluation
 
@@ -259,7 +274,7 @@ Output: InvalidationClosureReceipt.
 1. Resolve requested transition and its canonical AL-083 gate requirements.
 2. Build the full set of required checks, references, owner receipts, authority grants and human decisions.
 3. Evaluate every prerequisite independently.
-4. Apply explicit policy rules; no arithmetic score can override a required gate.
+4. Consume the PolicyDecisionReceipt from Phase 7 and independently verify its exact policy/context digest, freshness, mandatory gate vector, precedence trace and exception state; no arithmetic score can override a required gate.
 5. Determine one of:
    - ELIGIBLE_FOR_OWNER_REVIEW;
    - ELIGIBLE_FOR_HUMAN_DECISION;
@@ -272,7 +287,7 @@ Output: InvalidationClosureReceipt.
 7. Produce a complete explanation tree: conclusion → gate → check → evidence → source → exact digest.
 8. For each blocker, state what is missing, why it is required, which owner controls it, what evidence would resolve it and whether the issue is repairable or requires a new candidate.
 9. Include passed checks as well as blockers; do not hide negative or contradictory evidence.
-10. Emit the receipt to the existing AL-083 ChangeRecord lineage only through its authorized write path. This specification itself does not perform that write.
+10. Embed the PolicyDecisionReceipt in the ValidationAssessmentReceipt; emit the combined receipt to the existing AL-083 ChangeRecord lineage only through its authorized write path. This specification itself does not perform that write.
 
 ## 6. Deterministic execution and bounded resources
 
