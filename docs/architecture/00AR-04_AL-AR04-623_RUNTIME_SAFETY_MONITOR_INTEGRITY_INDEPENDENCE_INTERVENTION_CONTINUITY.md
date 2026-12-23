@@ -544,7 +544,7 @@ AL-623 does not build or run a safety monitor, safety PLC, backup controller, wa
 
 ## 13. Maturity and acceptance
 
-Documentary maturity L1 only. No monitor implementation, PLC programming, hardware integration, physical actuation, proof test, safety validation, cybersecurity assessment, performance benchmark, formal proof, SIL calculation, certification or CI/GitHub Actions run is included. All 104 validation scenarios are NOT_STARTED. Structural acceptance requires 26 procedures with all six mandatory sections, 260 unique invariants, 26 read-only views, 104 scenarios, ten research sources and README/source-index registration.
+Documentary maturity L1 only. No monitor implementation, PLC programming, hardware integration, physical actuation, proof test, safety validation, cybersecurity assessment, performance benchmark, formal proof, SIL calculation, certification or CI/GitHub Actions run is included. All 104 validation scenarios are NOT_STARTED. Structural acceptance requires 27 procedures with all six mandatory sections, 260 unique invariants, 26 read-only views, 104 scenarios, ten research sources and README/source-index registration.
 
 ## 14. Research interpretation and limits
 
