@@ -81,6 +81,8 @@ IThink — не утверждение, что мозг работает как 
 
 - **[AL-AR04-465 — нейробиология причинного мышления и физического понимания](docs/architecture/00AR-04_AL-AR04-465_NEUROBIOLOGY_CAUSAL_PHYSICAL_REASONING.md)** — 36 алгоритмов; [INV-465 и 10 проекций](docs/experiments/465_AL465_CAUSAL_PHYSICAL_INVARIANTS_AND_PROJECTIONS.md); [EXP-378](docs/experiments/378_AL465_CAUSAL_PHYSICAL_VALIDATION_PLAN.md) — 96 сценариев (8 × 12), все NOT_STARTED; [Research 53](docs/sources/53_NEUROBIOLOGY_CAUSAL_PHYSICAL_REASONING.md). Документальная спецификация L1; без реализации, эмпирических экспериментов, CI и GitHub Actions. Не создаёт отдельный причинный интеллект, физический симулятор или второй World Model.
 
+- **[AL-AR04-466 — нейробиология целенаправленного поведения, перспективного планирования и иерархического предвосхищения](docs/architecture/00AR-04_AL-AR04-466_NEUROBIOLOGY_GOAL_DIRECTED_PLANNING_HIERARCHICAL_ANTICIPATION.md)** — 37 алгоритмов анализа научных данных; [INV-466 и 10 read-only проекций](docs/experiments/466_AL466_GOAL_PLANNING_INVARIANTS_AND_PROJECTIONS.md); [EXP-379](docs/experiments/379_AL466_GOAL_DIRECTED_PLANNING_RESEARCH_REVIEW_PLAN.md) — 96 сценариев (8 × 12), все NOT_STARTED; [Research 54](docs/sources/54_NEUROBIOLOGY_GOAL_DIRECTED_PLANNING_HIERARCHICAL_ANTICIPATION.md). L1, без реализации, эмпирической проверки, CI и GitHub Actions. Не создаёт отдельный планировщик, менеджер целей, память, World Model или исполнительный контур; сохраняет владельцев AL-073/423/441/295/028/023/074/247/427/417.
+
 ## Документация
 
 - [Практическое руководство: алгоритмы человеческого мышления](docs/human-thought-algorithms/README.md)

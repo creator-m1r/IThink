@@ -71,6 +71,7 @@
 
 | [52_NEUROBIOLOGY_MATHEMATICAL_LOGICAL_ABSTRACT_REASONING.md](52_NEUROBIOLOGY_MATHEMATICAL_LOGICAL_ABSTRACT_REASONING.md) | Nieder 2025 *The calculating brain*; Visibelli et al. 2024 numerical learning; 2024 stimulation review; 2025 parietal lesion review; spatial–mathematical cognition; AL-AR04-464 |
 | [53_NEUROBIOLOGY_CAUSAL_PHYSICAL_REASONING.md](53_NEUROBIOLOGY_CAUSAL_PHYSICAL_REASONING.md) | Ross & Bassett 2024; Gerstenberg 2024 counterfactual simulation; intuitive physics 2024–2025; causal learning; AL-AR04-465 |
+| [54_NEUROBIOLOGY_GOAL_DIRECTED_PLANNING_HIERARCHICAL_ANTICIPATION.md](54_NEUROBIOLOGY_GOAL_DIRECTED_PLANNING_HIERARCHICAL_ANTICIPATION.md) | Mattar & Daw 2026 planning as learning; Jensen et al. 2024 hippocampal replay and planning; Tarder-Stoll et al. 2024 multiscale anticipation; Miller & Constantinidis 2024 prefrontal timescales; prospective memory; hierarchical subgoals; AL-AR04-466 |
 
 - [Принцип преобразования исторического опыта человечества в проверяемые созидательные знания](../principles/HUMANITY_KNOWLEDGE_CONVERSION_PRINCIPLE.md) — обязательная трассировка источника, метода и гражданского применения; оценка риска, доказательств, контрпримеров и независимая валидация.
 
