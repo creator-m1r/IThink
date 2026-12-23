@@ -473,3 +473,7 @@ Research index registration
 ## Research 220 — Knowledge-Gap, Active Information Acquisition and Research-Cycle Assurance
 
 - [Research 220](220_KNOWLEDGE_GAP_RESEARCH_CYCLE_AND_EXPERIMENTAL_DESIGN_ASSURANCE.md) — 10 sources on active data selection, Bayesian experimental design, scientific automation, physical experimentation, reproducibility, uncertainty, independent confirmation and claim-specific discovery assessment; AL-AR04-631 procedures AL631.44–51.
+
+## Research 221 — World-Model, Ontology and Knowledge-Structure Adequacy Evaluation
+
+- [Research 221](221_WORLD_MODEL_ONTOLOGY_AND_KNOWLEDGE_STRUCTURE_ADEQUACY_EVALUATION.md) — 10 sources on ontology verification/validation, knowledge-graph completeness under open-world assumptions, competency-question evaluation, entity/relation semantics, world-model benchmarks and claim-specific generalization; AL-AR04-631 procedures AL631.52–59.
