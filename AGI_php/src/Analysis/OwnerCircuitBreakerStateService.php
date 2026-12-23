@@ -486,6 +486,7 @@ final class OwnerCircuitBreakerStateService
             'half_open_successes' => $event['half_open_successes'],
             'probe_claims' => $event['probe_claims'],
             'processed_request_ids' => $event['processed_request_ids'],
+            'policy' => $event['policy'],
             'opened_at' => $event['opened_at'],
             'open_until' => $event['open_until'],
             'open_count' => $event['open_count'],
