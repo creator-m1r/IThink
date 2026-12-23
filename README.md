@@ -933,3 +933,14 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Added reconstruction of the pre-Receipt commitment from the final sealed contract and structural verification of the separate registration proof, including exact approval-ledger, contract, operation, and event identities.
 - This stage does not execute Memory Core writes: AL-257 currently records `execution_authorized=false`, certificate revocation and trusted-time checks remain unresolved, and AL-255/AL-256 scope re-execution is pending.
 - Added EXP-223 and 18 authored assertions. Runtime NOT_RUN; CI NOT_INVOKED.
+
+
+### AL-273-00 — Unified Recovery Evidence Binding
+
+- Added `UnifiedRecoveryEvidenceBinding` as a read-only orchestration boundary joining exact AL-182 registration, AL-272-99 intent reconstruction, AL-272-95 single-snapshot reading, AL-272-96 contract evidence verification, and AL-272-94 reconciliation.
+- The authoritative entry point receives two distinct idle SQLite PDO connections and exact ledger/contract/hash/operation identities. It obtains registration itself through `RecoveryReceiptManifestRegistry::assertRegistered()`; callers cannot inject a claimed registration or snapshot into this path.
+- For `COMMIT_CONFIRMED`, the orchestrator additionally verifies exact participant/event evidence and the Receipt's AL-272-99 binding. Other reconciliation outcomes are preserved without being promoted to successful evidence binding.
+- The top-level status preserves the underlying reconciler outcome. The separate orchestration status indicates that the unified path completed.
+- The pure proof helpers are explicitly non-authoritative when used with caller-supplied structures; only `reconcile()` establishes the AL-182 lookup path.
+- No writes, operation execution, retries, repair, replay, or release authority. AL-257 remains non-authorizing; revocation, trusted-time, AL-255/AL-256 re-execution, and external database authenticity remain unresolved.
+- Added EXP-224 and 17 authored assertions. Runtime NOT_RUN; CI NOT_INVOKED.
