@@ -269,7 +269,7 @@ Record forecast errors, realized consequences and preference feedback; submit du
 ### AL427.36 — Replay and audit the decision process
 Reconstruct alternatives, evidence, criteria, method, parameters, versions, human approvals and outcome updates from immutable lineage.
 
-## 13. Invariants INV427-01–INV427-56
+## 13. Invariants INV427-01–INV427-57
 
 1. **INV427-01:** Every decision episode is linked to a versioned AL-426 goal contract.
 2. **INV427-02:** Decision scope, owner and authority are explicit.

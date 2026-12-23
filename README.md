@@ -2045,7 +2045,7 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 ## AL-AR04-427 — Decision Making, Value Evaluation & Choice Intelligence
 
 - Architecture: `docs/architecture/00AR-04_AL-AR04-427_DECISION_MAKING_VALUE_EVALUATION_AND_CHOICE_INTELLIGENCE.md`.
-- 36 algorithms AL427.01–AL427.36; 56 invariants INV427-01–INV427-56; 10 transient read-only projections; EXP-340 contains 84 authored scenarios T340-001–T340-084.
+- 36 algorithms AL427.01–AL427.36; 57 invariants INV427-01–INV427-57; 10 transient read-only projections; EXP-340 contains 96 authored scenarios T340-001–T340-096 (8 groups × 12).
 - Research dossier 126: NIST AI RMF, MCDA4AI (2026), Robust Decision Making and multi-criteria uncertainty analysis.
 - Scope: decision framing, alternative generation, constraints, criterion hierarchies, stakeholder values, uncertainty, risk, trade-offs, sensitivity, robustness, value of information, conditional recommendations and decision contracts.
 - Ownership: AL-426 supplies goals; AL-427 evaluates choices; AL-416 owns planning and CAN/MAY/SHOULD; AL-417 verifies outcomes; AL-421 evaluates evidence quality; AL-413 governs durable model changes; AL-386 retains operational risk authority.

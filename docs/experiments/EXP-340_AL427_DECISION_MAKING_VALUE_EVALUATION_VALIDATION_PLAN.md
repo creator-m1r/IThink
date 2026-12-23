@@ -2,7 +2,7 @@
 
 **Status:** NOT_STARTED  
 **Target:** AL-AR04-427  
-**Scenario count:** 84 (T340-001–T340-084)  
+**Scenario count:** 96 (T340-001–T340-096)  
 **Execution status:** authored validation plan only; fixtures NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED; GitHub Actions/CI NOT_RUN by repository rule.
 
 PASS means the intended decision boundary, evidence, constraints, trade-offs or authority distinction is preserved. It does not prove that the selected alternative is objectively optimal.
