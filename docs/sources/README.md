@@ -141,6 +141,8 @@
 
 - [Research 98 — эволюция модели мира, семантические изменения и пересмотр знаний](98_WORLD_MODEL_EVOLUTION_SEMANTIC_CHANGE_AND_BELIEF_REVISION.md) — 8 источников; ontology evolution, consistent change propagation, belief revision/update и совместимость версий.
 
-- [Research 99 — эпистемические границы
+- [Research 99 — эпистемические границы, неизвестные неизвестные и оценка покрытия моделей](99_EPISTEMIC_BOUNDARIES_UNKNOWN_UNKNOWNS_AND_MODEL_COVERAGE.md) — 10 источников; open-world unknown unknowns, competency questions, model criticism, external validity и intended-use coverage.
 
-- [Research 100 — типы заземления, соответствие утверждений реальности и операциональная проверка понимания](100_REALITY_CORRESPONDENCE_SYMBOL_GROUNDING_AND_OPERATIONAL_UNDERSTANDING.md) — 10 источников; symbol grounding, grounded cognition, robotic language grounding, semantic constructs и scene understanding., неизвестные неизвестные и оценка покрытия моделей](99_EPISTEMIC_BOUNDARIES_UNKNOWN_UNKNOWNS_AND_MODEL_COVERAGE.md) — 10 источников; open-world unknown unknowns, competency questions, model criticism, external validity и intended-use coverage.
+- [Research 100 — типы заземления, соответствие утверждений реальности и операциональная проверка понимания](100_REALITY_CORRESPONDENCE_SYMBOL_GROUNDING_AND_OPERATIONAL_UNDERSTANDING.md) — 10 источников; symbol grounding, grounded cognition, robotic language grounding, semantic constructs и scene understanding.
+
+- [Research 101 — тождество представлений, provenance и жизненный цикл изделия](101_CROSS_REPRESENTATION_IDENTITY_PROVENANCE_AND_PRODUCT_LIFECYCLE.md) — 10 источников; PROV-O, derivation, artifact/version identity, product lifecycle, configuration management и representation lineage.

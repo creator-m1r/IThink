@@ -332,3 +332,8 @@ AL-510 remains owner of cross-representation change dossier coordination and rec
 ## AL-512 interface contract — reality correspondence qualification
 
 AL-510 remains owner of cross-representation semantic change coordination. AL-512 emits a typed semantic/correspondence delta when a claim's target, evidence relation, scope or interpretation changes, and consumes AL-510's reconciliation receipts. It does not mutate canonical world-model or ontology records.
+
+
+## AL-513 interface contract — cross-representation identity and invariance
+
+AL-510 remains owner of cross-representation semantic change coordination, owner routing and reconciliation dossier. AL-513 emits typed deltas for changed mappings, revisions, property correspondence, component configuration or invalidated equivalence scope. AL-510 coordinates canonical updates; AL-513 cannot write World Model, ontology, entity or representation records.

@@ -383,3 +383,8 @@ Entity и Track получают отдельные идентификаторы
 ## AL-512 interface contract — reality correspondence qualification
 
 AL-116 remains owner of persistent entity correspondence across gaps, occlusion and reappearance. AL-512 consumes the owner-qualified identity result and competing identity candidates. Similarity, category membership and persistent instance identity remain distinct; AL-512 cannot merge or split canonical entities.
+
+
+## AL-513 interface contract — cross-representation identity and invariance
+
+AL-116 remains the sole owner of persistent physical entity correspondence, track association, merge/split and identity confidence across perceptual gaps. AL-513 consumes exact owner identity receipts and distinguishes them from representation/artifact identity and property equivalence. Geometric similarity, matching serial-like labels or representation lineage cannot override AL-116's identity decision.

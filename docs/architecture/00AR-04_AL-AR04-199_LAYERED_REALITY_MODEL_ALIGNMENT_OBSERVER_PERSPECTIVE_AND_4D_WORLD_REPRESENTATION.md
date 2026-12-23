@@ -1166,3 +1166,8 @@ IThink должен поддерживать проверяемую запись
 ## AL-512 interface contract — reality correspondence qualification
 
 AL-199 remains the canonical owner of RealityStatus, observer perspective, reality/model separation, representation lineage and model-reality discrepancies. AL-512 consumes version-pinned RealityStatus and perspective records to prevent simulation/observation, reconstruction/history and counterfactual/fact substitutions. AL-512 does not define a second reality taxonomy or update WorldState.
+
+
+## AL-513 interface contract — cross-representation identity and invariance
+
+AL-199 remains canonical owner of RepresentationRecord, observer perspective, transformation chain, RealityStatus, scale alignment and model/reality discrepancy. AL-513 consumes exact RepresentationRecord revisions and owner-computed transformation receipts to assess cross-representation identity/equivalence within a declared scope. It must not create a second representation registry, transform engine, coordinate-frame authority or reality taxonomy. Loss and invariant profiles are dossier projections; transformation semantics and source lineage remain with AL-199 and the source owner.

@@ -905,3 +905,8 @@ The resulting architecture treats communication as a cognitive process spanning 
 ## AL-512 interface contract — reality correspondence qualification
 
 AL-103 remains owner of language grounding, shared reference and meaning negotiation. AL-512 consumes interpretation/reference receipts and adds only claim-to-target correspondence classification and evidence-route constraints. It does not reparse language, resolve common ground or replace communication repair.
+
+
+## AL-513 interface contract — cross-representation identity and invariance
+
+AL-103 remains owner of language grounding, shared reference and meaning negotiation. AL-513 consumes language/reference outcomes to compare document and model representations but does not parse language, repair dialogue or infer referent identity from shared wording.

@@ -465,3 +465,8 @@ AL-512 связывает:
 - AL-510: semantic change reconciliation.
 
 Следующая исследовательская задача после AL-512 — проверить, как система поддерживает одинаковый смысловой объект при изменении представления, перспективы, масштаба, времени и домена, не уничтожая важные различия и не подменяя тождество сходством. Это следует делать как анализ существующих владельцев, а не как автоматическое создание ещё одного world model.
+
+
+## AL-513 interface contract — cross-representation identity and invariance
+
+AL-512 remains owner of claim–target–evidence correspondence qualification and reality-grounded claim routes. AL-513 supplies a scoped correspondence decision distinguishing referent identity, representation identity, derivation and property-level equivalence. AL-512 decides how that receipt affects a claim's admissible evidence route; AL-513 does not replace claim classification or reality-status qualification.

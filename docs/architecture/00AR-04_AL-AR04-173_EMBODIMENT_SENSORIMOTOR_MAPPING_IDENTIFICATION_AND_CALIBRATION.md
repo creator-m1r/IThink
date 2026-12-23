@@ -1336,3 +1336,8 @@ Zheng, Y. et al. (2025). *A Survey of Embodied Learning for Object-centric Robot
 ## AL-512 interface contract — reality correspondence qualification
 
 AL-173 remains owner of embodiment/sensorimotor mapping identification, calibration and instrument-chain validity. AL-512 consumes calibration version, range, transform, uncertainty and action-outcome receipts when evaluating measurement or functional-capability claims. Understanding a command, simulating an action and having authority/physical capability to execute it remain separate.
+
+
+## AL-513 interface contract — cross-representation identity and invariance
+
+AL-173 remains owner of sensorimotor mapping, instrument calibration and physical coordinate/measurement chain qualification. AL-513 consumes exact calibration, unit, frame, transform and uncertainty receipts for measurement/geometry correspondence. It must not recalibrate instruments, generate transforms or treat numerical similarity as metrological equivalence.

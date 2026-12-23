@@ -1268,3 +1268,8 @@ AL-087 remains canonical owner of assurance-case argument structure, safety evid
 ## AL-512 interface contract — reality correspondence qualification
 
 AL-087 remains owner of assurance-case argumentation, independent review and residual-risk acceptance. AL-512 provides claim-class, target, correspondence relation, evidence-route and limitation references as inputs to an assurance case. AL-512 cannot certify a system, accept residual risk or authorize physical actions.
+
+
+## AL-513 interface contract — cross-representation identity and invariance
+
+AL-087 remains owner of assurance-case structure, independent review and residual-risk acceptance. AL-513 provides scoped identity/equivalence decisions, owner receipts, loss profiles and limitations as evidence inputs. It cannot certify engineering conformity, accept residual risk or authorize physical operations.
