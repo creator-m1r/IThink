@@ -13,7 +13,7 @@
 ## Bibliography (28 sources)
 
 1. Finke, R. A., Ward, T. B., & Smith, S. M. (1992). *Creative Cognition: Theory, Research, and Applications*. MIT Press. https://mitpress.mit.edu/9780262560961/creative-cognition/
-2. Ward, T. B. (1994). Structured imagination: The role of category structure in exemplar generation. *Cognitive Psychology, 27*(1), 1–40. https://doi.org/10.1006/cogp.1994.101рукт
+2. Ward, T. B. (1994). Structured imagination: The role of category structure in exemplar generation. *Cognitive Psychology, 27*(1), 1–40. https://doi.org/10.1006/cogp.1994.1012
 3. Smith, S. M., Ward, T. B., & Finke, R. A. (Eds.). (1995). *The Creative Cognition Approach*. MIT Press. https://mitpress.mit.edu/
 4. Boden, M. A. (1990). *The Creative Mind: Myths and Mechanisms*. Weidenfeld & Nicolson.
 5. Gentner, D. (1983). Structure-mapping: A theoretical framework for analogy. *Cognitive Science, 7*(2), 155–170. https://doi.org/10.1207/s15516709cog0702_3
