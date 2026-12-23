@@ -261,3 +261,5 @@ Research index registration
 | [153_SCIENTIFIC_EXPERIMENT_PLANNING_ACTIVE_INQUIRY.md](153_SCIENTIFIC_EXPERIMENT_PLANNING_ACTIVE_INQUIRY.md) | Bayesian и классическое планирование экспериментов, active learning, expected information gain, адаптивные исследования, preregistration, воспроизводимость и интерпретация отрицательных результатов; AL-AR04-565 |
 
 | [154_SCIENTIFIC_EVIDENCE_EVALUATION_REPRODUCIBILITY_CERTIFICATION.md](154_SCIENTIFIC_EVIDENCE_EVALUATION_REPRODUCIBILITY_CERTIFICATION.md) | Оценка достоверности и риска смещения, GRADE и инструменты appraisal, систематические обзоры, метаанализ, статистическая интерпретация, репликация и вычислительная воспроизводимость; AL-AR04-566 |
+
+| [155_KNOWLEDGE_CONSOLIDATION_LONG_TERM_MEMORY_EVOLVING_GRAPHS.md](155_KNOWLEDGE_CONSOLIDATION_LONG_TERM_MEMORY_EVOLVING_GRAPHS.md) | Консолидация долговременной памяти, эпизодическое и семантическое знание, provenance, версии и временные графы знаний, FAIR, онтологии и управляемое забывание; AL-AR04-567 |
