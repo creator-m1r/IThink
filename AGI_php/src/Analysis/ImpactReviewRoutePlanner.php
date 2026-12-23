@@ -1,0 +1,122 @@
+<?php
+declare(strict_types=1);
+
+namespace IThink\AgiPhp\Analysis;
+
+use InvalidArgumentException;
+use IThink\AgiPhp\Memory\MemoryRepository;
+
+/**
+ * AL-272-77 — deterministic review-route proposal planner.
+ * Proposals are not messages, assignments, approvals, or execution authority.
+ */
+final class ImpactReviewRoutePlanner
+{
+    public function __construct(
+        private readonly CanonicalOwnerResolver $owners,
+        private readonly CompetencyRequirementResolver $competencies,
+        private readonly ReviewObligationBuilder $obligations,
+        private readonly ReviewRouteConflictAnalyzer $conflicts
+    ) {}
+
+    /**
+     * @param array<string,mixed> $assessment
+     * @param array<string,array<string,mixed>> $ownerDirectory
+     * @param array<string,array<string,mixed>> $competencyRegistry
+     * @return array<string,mixed>
+     */
+    public function plan(array $assessment,array $ownerDirectory,array $competencyRegistry): array
+    {
+        if(!in_array($assessment['status']??null,['DEPENDENCY_IMPACT_ASSESSMENT_COMPLETE','DEPENDENCY_IMPACT_ASSESSMENT_INCOMPLETE'],true)
+            || !is_array($assessment['verified_dossiers']??null)
+            || !array_is_list($assessment['verified_dossiers'])
+            || !is_array($assessment['unresolved_dossiers']??null)
+            || !array_is_list($assessment['unresolved_dossiers'])
+            || ($assessment['claim_truth_changed']??null)!==false) {
+            throw new InvalidArgumentException('AL27277_IMPACT_ASSESSMENT_ENVELOPE_INVALID');
+        }
+        $digestInput=[
+            'status'=>$assessment['status'],
+            'graph'=>$assessment['graph']??[],
+            'counts'=>$assessment['counts']??[],
+            'verified_dossiers'=>array_map(static fn(array $d):array=>[
+                'object_ref'=>$d['object_ref']??null,
+                'content_hash'=>$d['content_hash']??null,
+                'review_routing_declaration'=>$d['review_routing_declaration']??null,
+            ],$assessment['verified_dossiers']),
+            'unresolved_dossiers'=>$assessment['unresolved_dossiers'],
+        ];
+        $assessmentDigest=hash('sha256',MemoryRepository::encodeCanonical($digestInput));
+        $proposals=[];$unroutable=[];
+        foreach($assessment['verified_dossiers'] as $position=>$dossier) {
+            if(!is_array($dossier)||!is_array($dossier['object_ref']??null)
+                || !is_string($dossier['content_hash']??null)
+                || preg_match('/\A[a-f0-9]{64}\z/',$dossier['content_hash'])!==1) {
+                throw new InvalidArgumentException('AL27277_VERIFIED_DOSSIER_INVALID:'.$position);
+            }
+            $declaration=$dossier['review_routing_declaration']??['status'=>'NOT_DECLARED','declaration'=>null];
+            if(($declaration['status']??null)!=='DECLARED' || !is_array($declaration['declaration']??null)) {
+                $unroutable[]=[
+                    'object_ref'=>$dossier['object_ref'],
+                    'content_hash'=>$dossier['content_hash'],
+                    'reason'=>$declaration['status']??'DECLARATION_STATUS_MISSING',
+                ];
+                continue;
+            }
+            $decl=$declaration['declaration'];
+            $owner=$this->owners->resolve($decl['canonical_owner_id']??'', $ownerDirectory);
+            if(($owner['status']??null)!=='OWNER_RESOLVED') {
+                $unroutable[]=['object_ref'=>$dossier['object_ref'],'content_hash'=>$dossier['content_hash'],'reason'=>$owner['reason']??'OWNER_UNRESOLVED'];
+                continue;
+            }
+            $pathIds=[];
+            foreach(($assessment['graph']['paths']??[]) as $path) {
+                if(($path['dependent_object_ref']??null)===$dossier['object_ref']) {
+                    $pathIds[]=hash('sha256',MemoryRepository::encodeCanonical($path));
+                }
+            }
+            foreach($decl['requirements'] as $requirement) {
+                $competencies=$this->competencies->resolve($requirement['competency_ids'],$competencyRegistry);
+                $proposals[]=$this->obligations->build(
+                    $dossier['object_ref'],
+                    $dossier['content_hash'],
+                    $assessmentDigest,
+                    $requirement,
+                    $owner,
+                    $competencies,
+                    $pathIds
+                );
+            }
+        }
+        $conflictReport=$this->conflicts->analyze($proposals);
+        usort($proposals,static fn(array $a,array $b):int=>[$a['target_object_ref_key'],$a['requirement_id'],$a['obligation_id']]<=>[$b['target_object_ref_key'],$b['requirement_id'],$b['obligation_id']]);
+        usort($unroutable,static fn(array $a,array $b):int=>ExactDependencyIndex::objectRefKey($a['object_ref'])<=>ExactDependencyIndex::objectRefKey($b['object_ref']));
+        $assessmentComplete=$assessment['status']==='DEPENDENCY_IMPACT_ASSESSMENT_COMPLETE'
+            && $assessment['unresolved_dossiers']===[];
+        $ready=count(array_filter($proposals,static fn(array $p):bool=>$p['status']==='ROUTE_PROPOSAL_READY'));
+        $blocked=count($proposals)-$ready;
+        $complete=$assessmentComplete && $unroutable===[] && $blocked===0 && !$conflictReport['conflicts_present'];
+        return [
+            'status'=>$complete?'REVIEW_ROUTE_PLAN_COMPLETE':'REVIEW_ROUTE_PLAN_INCOMPLETE',
+            'assessment_digest'=>$assessmentDigest,
+            'obligations'=>$proposals,
+            'unroutable_dossiers'=>$unroutable,
+            'conflict_report'=>$conflictReport,
+            'counts'=>[
+                'verified_dossiers'=>count($assessment['verified_dossiers']),
+                'unresolved_dossiers'=>count($assessment['unresolved_dossiers']),
+                'obligations'=>count($proposals),
+                'ready_proposals'=>$ready,
+                'blocked_proposals'=>$blocked,
+                'unroutable_dossiers'=>count($unroutable),
+            ],
+            'dispatch_status'=>'NOT_DISPATCHED',
+            'approval_status'=>'NOT_REQUESTED',
+            'human_decision_required'=>true,
+            'execution_authorized'=>false,
+            'canonical_promotion'=>'NOT_AUTHORIZED',
+            'scientific_validation'=>'NOT_PERFORMED',
+            'claim_truth_changed'=>false,
+        ];
+    }
+}
