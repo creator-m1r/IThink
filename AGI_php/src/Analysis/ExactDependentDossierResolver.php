@@ -86,6 +86,7 @@ final class ExactDependentDossierResolver
             'object_ref'=>$ref,
             'content_hash'=>$computed,
             'content'=>$read['content'],
+            'review_routing_declaration'=>$this->extractReviewRoutingDeclaration($read['content']),
             'verification'=>[
                 'identity'=>'VERIFIED',
                 'owner_reported_hash'=>'MATCHES_CANONICAL_CONTENT',
@@ -95,6 +96,72 @@ final class ExactDependentDossierResolver
             'scientific_validation'=>'NOT_PERFORMED',
             'claim_truth_changed'=>false,
             'canonical_promotion'=>'NOT_PROMOTED',
+        ];
+    }
+
+
+    /**
+     * Extract only an explicit, versioned review-routing declaration.
+     * Absence is not permission to guess an owner or competency.
+     *
+     * @param array<string,mixed> $content
+     * @return array<string,mixed>
+     */
+    private function extractReviewRoutingDeclaration(array $content): array
+    {
+        if (!array_key_exists('review_routing', $content)) {
+            return ['status'=>'NOT_DECLARED','declaration'=>null];
+        }
+        $routing=$content['review_routing'];
+        if (!is_array($routing) || array_is_list($routing)
+            || ($routing['schema_version']??null)!=='1.0.0'
+            || !is_string($routing['canonical_owner_id']??null)
+            || trim($routing['canonical_owner_id'])===''
+            || !is_array($routing['requirements']??null)
+            || !array_is_list($routing['requirements'])) {
+            return ['status'=>'DECLARATION_INVALID','declaration'=>null];
+        }
+        $requirements=[];
+        $seen=[];
+        foreach($routing['requirements'] as $position=>$requirement) {
+            if (!is_array($requirement) || array_is_list($requirement)
+                || count($requirement)!==4
+                || array_diff(array_keys($requirement),['requirement_id','review_type','competency_ids','reason_code'])!==[]
+                || !is_string($requirement['requirement_id']??null) || trim($requirement['requirement_id'])===''
+                || !is_string($requirement['review_type']??null) || trim($requirement['review_type'])===''
+                || !is_string($requirement['reason_code']??null) || trim($requirement['reason_code'])===''
+                || !is_array($requirement['competency_ids']??null)
+                || !array_is_list($requirement['competency_ids'])) {
+                return ['status'=>'DECLARATION_INVALID','declaration'=>null,'invalid_position'=>$position];
+            }
+            $id=$requirement['requirement_id'];
+            if(isset($seen[$id])) return ['status'=>'DECLARATION_INVALID','declaration'=>null,'duplicate_requirement_id'=>$id];
+            $seen[$id]=true;
+            $competencies=[];
+            foreach($requirement['competency_ids'] as $competencyId) {
+                if(!is_string($competencyId) || trim($competencyId)==='') {
+                    return ['status'=>'DECLARATION_INVALID','declaration'=>null,'invalid_position'=>$position];
+                }
+                $competencies[$competencyId]=true;
+            }
+            if($competencies===[]) return ['status'=>'DECLARATION_INVALID','declaration'=>null,'invalid_position'=>$position];
+            $competencyIds=array_keys($competencies);
+            sort($competencyIds,SORT_STRING);
+            $requirements[]=[
+                'requirement_id'=>$id,
+                'review_type'=>$requirement['review_type'],
+                'competency_ids'=>$competencyIds,
+                'reason_code'=>$requirement['reason_code'],
+            ];
+        }
+        usort($requirements,static fn(array $a,array $b):int=>$a['requirement_id']<=>$b['requirement_id']);
+        return [
+            'status'=>'DECLARED',
+            'declaration'=>[
+                'schema_version'=>'1.0.0',
+                'canonical_owner_id'=>$routing['canonical_owner_id'],
+                'requirements'=>$requirements,
+            ],
         ];
     }
 
