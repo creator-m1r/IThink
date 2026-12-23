@@ -111,4 +111,29 @@ try {
 }
 al27279Check($invalidLimitRejected, 'invalid catalog limits are rejected');
 
-echo "AL-272-79 ReviewPlanCatalogService: PASS (17 assertions)\n";
+$invalidPlanId = 'RRP-' . str_repeat('f', 64);
+$memory->storeRecord([
+    'record_id' => $invalidPlanId,
+    'namespace' => ReviewPlanPersistenceService::MEMORY_NAMESPACE,
+    'record_type' => ReviewPlanPersistenceService::RECORD_TYPE,
+    'logical_key' => $invalidPlanId,
+    'title' => 'Invalid deterministic plan identity',
+    'content' => [
+        'schema_version' => ReviewPlanPersistenceService::SCHEMA_VERSION,
+        'plan_id' => $invalidPlanId,
+        'plan_sha256' => str_repeat('e', 64),
+        'assessment_digest' => $firstPlan['assessment_digest'],
+        'routing_policy_digest' => $firstPlan['routing_policy_digest'],
+        'routing_policy_snapshot' => $firstPlan['routing_policy_snapshot'],
+        'route_plan' => $firstPlan,
+    ],
+    'status' => 'candidate',
+    'created_by' => 'al27279-test',
+]);
+$invalidIdentityCatalog = $catalog->catalog(10);
+al27279Check(
+    $invalidIdentityCatalog['counts']['invalid_revisions'] === 1,
+    'catalog rejects a body whose stable record ID is not derived from its plan digest'
+);
+
+echo "AL-272-79 ReviewPlanCatalogService: PASS (18 assertions)\n";"AL-272-79 ReviewPlanCatalogService: PASS (17 assertions)\n";
