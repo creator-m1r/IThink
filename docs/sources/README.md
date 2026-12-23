@@ -204,3 +204,8 @@ Research index registration
 ## Research 115 — Decision Making, Deliberation and Choice Governance
 
 - [Research 115 — Decision Making, Deliberation and Choice Governance](115_DECISION_MAKING_DELIBERATION_AND_CHOICE_GOVERNANCE.md) — 12 references on bounded rationality, heuristics and biases, prospect theory, adaptive choice, multi-criteria decision analysis, preference elicitation and cognitive burden.
+
+
+## Research 116 — Learning from Experience, Error Analysis and Adaptive Knowledge Refinement
+
+- [Research 116 — Learning from Experience, Error Analysis and Adaptive Knowledge Refinement](116_LEARNING_FROM_EXPERIENCE_ERROR_ANALYSIS_AND_ADAPTIVE_KNOWLEDGE_REFINEMENT.md) — 12 references on error-based learning, self-explanation, adaptive feedback, continual learning, stability-plasticity, catastrophic forgetting and causal inference limitations.

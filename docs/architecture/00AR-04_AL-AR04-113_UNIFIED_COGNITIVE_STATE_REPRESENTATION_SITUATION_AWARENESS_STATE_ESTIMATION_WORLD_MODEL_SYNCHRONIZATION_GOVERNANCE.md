@@ -1243,3 +1243,13 @@ AL-527 consumes revision-pinned canonical state and temporal context from AL-113
 ## AL-527 interface — decisions over canonical world state
 
 AL-527 consumes revision-pinned canonical state and temporal context from AL-113. A selected alternative never mutates canonical facts. Decision premises reference the exact world-state revision and evidence cutoff used; counterfactual and simulated outcomes remain hypothetical.
+
+
+## AL-528 interface — canonical world-state learning boundary
+
+AL-528 consumes revision-pinned canonical state and time-aligned observations from AL-113. It may propose a world-model correction but cannot directly rewrite canonical facts. Accepted updates must pass AL-113 governance, retain observation/inference distinctions and preserve historical as-of state.
+
+
+## AL-528 interface — canonical world-state learning boundary
+
+AL-528 consumes revision-pinned canonical state and time-aligned observations from AL-113. It may propose a world-model correction but cannot directly rewrite canonical facts. Accepted updates must pass AL-113 governance, retain observation/inference distinctions and preserve historical as-of state.

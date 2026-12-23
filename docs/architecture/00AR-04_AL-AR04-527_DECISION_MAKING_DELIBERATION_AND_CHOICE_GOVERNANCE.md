@@ -184,3 +184,8 @@ The specification is documentary. It does not claim an implemented decision engi
 ## 18. Dependency and change governance
 
 AL-527 depends on AL-526 and must not be merged ahead of it. It introduces no GitHub Actions/CI workflow and no SQL migration. Changes to owner boundaries require explicit cross-specification review.
+
+
+## AL-528 interface — decision outcome and choice-process learning
+
+AL-528 analyzes decision outcomes against the evidence and criteria available at decision time. AL-527 retains deliberation, alternatives, values and decision status. Outcome regret alone does not prove a decision process was irrational; lessons must distinguish process quality, evidence quality, calibration and realized outcome.

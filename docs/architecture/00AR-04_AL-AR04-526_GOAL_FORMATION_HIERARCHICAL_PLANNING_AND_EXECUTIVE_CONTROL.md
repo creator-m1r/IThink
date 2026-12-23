@@ -476,3 +476,8 @@ AL-526 is an L1 documentary architecture specification. Invariants and scenarios
 ## AL-527 interface — deliberation versus goal and plan control
 
 AL-527 owns deliberation and choice status; AL-526 owns goal formation, hierarchical plans, executive monitoring and replanning. AL-527 hands selected alternatives to AL-526 for plan integration. AL-526 must not silently convert a plan preference into decision authority, and AL-527 must not duplicate plan decomposition.
+
+
+## AL-528 interface — plan outcome and executive learning
+
+AL-528 consumes AL-526 goal, plan and monitoring traces to distinguish plan-design error, changed conditions, resource mismatch and execution deviation. AL-526 retains goal formation, plan decomposition and executive replanning. AL-528 may propose a lesson but cannot silently rewrite goals or plans.

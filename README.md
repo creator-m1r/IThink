@@ -587,3 +587,8 @@ README roadmap registration
 ## AL-AR04-527 — Decision Making, Deliberation and Choice Governance
 
 - [AL-AR04-527 — принятие решений, обсуждение альтернатив и управление выбором](docs/architecture/00AR-04_AL-AR04-527_DECISION_MAKING_DELIBERATION_AND_CHOICE_GOVERNANCE.md) — 36 процедур, 280 инвариантов, 8 read-only views, EXP-527 (72 сценария), Research 115 (12 источников); one unified decision process, alternative-space governance, separation of facts/values/preferences/constraints, multi-criteria deliberation, bounded rationality, bias review, consequence/risk/reversibility analysis, rationale and reconsideration. L1 documentary specification; all scenarios NOT_STARTED; depends on unmerged AL-526.
+
+
+## AL-AR04-528 — Learning from Experience, Error Analysis and Adaptive Knowledge Refinement
+
+- [AL-AR04-528 — обучение на опыте, анализ ошибок и управляемое уточнение знаний](docs/architecture/00AR-04_AL-AR04-528_LEARNING_FROM_EXPERIENCE_ERROR_ANALYSIS_AND_ADAPTIVE_KNOWLEDGE_REFINEMENT.md) — 36 процедур, 220 инвариантов, 8 read-only views, EXP-528 (78 сценариев), Research 116 (12 источников); experience capture, discrepancy qualification, cognitive-pipeline error localization, competing root-cause hypotheses, causal attribution boundaries, candidate lessons, regression/transfer validation, stability-plasticity governance, approved knowledge revisions, monitoring and rollback. L1 documentary specification; all scenarios NOT_STARTED; depends on unmerged AL-527.
