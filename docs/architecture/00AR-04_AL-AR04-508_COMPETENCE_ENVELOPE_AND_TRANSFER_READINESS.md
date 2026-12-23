@@ -344,3 +344,8 @@ This specification is based on the open PR #272 branch `al-ar04-507-outcome-attr
 No new runtime, SQL schema, self-model, skill registry, learner, confidence estimator, calibration engine, scheduler, agent identity, reward system or automatic model update is introduced. No external actions, physical operations, medical/engineering authorization, human or animal experiments, CI or GitHub Actions are claimed. No evidence of actual intelligence, consciousness, human-equivalent understanding or generalized competence is inferred from this specification.
 
 **End of AL-AR04-508.**
+
+
+## AL-509 interface adoption — competence-related failure resolution
+
+AL-508 remains canonical owner of scoped competence dossiers, prerequisite gaps, performance/applicability envelopes and transfer-readiness assessments. AL-509 routes competence-related failure cases to AL-508 with task scope, negative/positive evidence, support level, transfer context and unresolved prerequisites. AL-509 cannot promote or degrade competence state, infer broad incapability from one failure, or declare successful transfer. AL-508 updates its dossier only under its own evidence rules and returns a versioned result for the diagnostic case.
