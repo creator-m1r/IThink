@@ -650,3 +650,6 @@ README roadmap registration
 
 ## AL-AR04-546 — Cognitive State Continuity and Temporal Self-Consistency
 - [AL-AR04-546 — непрерывность состояния и временная согласованность](docs/architecture/00AR-04_AL-AR04-546_COGNITIVE_STATE_CONTINUITY_TEMPORAL_SELF_CONSISTENCY_PERSISTENT_IDENTITY.md) — 40 процедур, 275 инвариантов, 15 read-only views, EXP-546 (84 сценария, все NOT_STARTED), Research 134 (15 источников). Versioned state lineage, temporal semantics, decision-time evidence and recovery; L1 documentary specification; depends on AL-545.
+
+## AL-AR04-547 — Cognitive Self-Model and Metacognitive Capability Awareness
+- [AL-AR04-547 — модель собственных возможностей и метакогнитивный контроль](docs/architecture/00AR-04_AL-AR04-547_COGNITIVE_SELF_MODEL_CAPABILITY_AWARENESS_LIMITATION_RECOGNITION.md) — 40 процедур, 250 инвариантов, 15 read-only views, EXP-547 (84 сценария, все NOT_STARTED), Research 135 (15 источников). Evidence-backed capability awareness, competence calibration, limitation recognition, abstention and transparency; L1 documentary specification; depends on AL-546.
