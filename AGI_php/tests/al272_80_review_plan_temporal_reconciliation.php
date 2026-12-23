@@ -164,6 +164,18 @@ $currentPlan = $makePlan(
     str_repeat('f', 64),
     ['path-b']
 );
+$currentPlan['status'] = 'REVIEW_ROUTE_PLAN_INCOMPLETE';
+$currentPlan['unroutable_dossiers'] = [[
+    'object_ref' => [
+        'owner_id' => 'memory_core',
+        'object_type' => 'derived_insight_dossier',
+        'stable_id' => 'DID-TEST-002',
+        'revision_id' => 1,
+    ],
+    'content_hash' => str_repeat('1', 64),
+    'declared_canonical_owner_id' => 'owner-b',
+    'reason' => 'OWNER_NOT_REGISTERED',
+]];
 $changed = $reconciler->reconcile($catalog, $currentPlan);
 al27280Check($changed['status'] === 'TEMPORAL_RECONCILIATION_COMPLETE_WITH_CHANGES', 'changed observation is detected');
 $dimensions = $changed['comparisons'][0]['dimensions_changed'];
@@ -174,6 +186,8 @@ al27280Check(in_array('COMPETENCY_REGISTRY_CHANGED', $dimensions, true), 'compet
 al27280Check(in_array('TARGET_CONTENT_CHANGED', $dimensions, true), 'target content hash change is distinguished');
 al27280Check(in_array('REVIEW_ASSIGNMENT_CHANGED', $dimensions, true), 'review assignment change is distinguished');
 al27280Check(in_array('DEPENDENCY_PATHS_CHANGED', $dimensions, true), 'dependency path change is distinguished');
+al27280Check(in_array('UNROUTABLE_DOSSIERS_CHANGED', $dimensions, true), 'unroutable dossier changes are distinguished');
+al27280Check(in_array('ROUTE_PLAN_STATUS_CHANGED', $dimensions, true), 'complete/incomplete route state is compared independently');
 al27280Check($changed['comparisons'][0]['follow_up'] === 'HUMAN_REVIEW_RECOMMENDED', 'changed route recommends human review without dispatch');
 al27280Check($changed['interpretation_boundary']['claim_truth_changed'] === false, 'reconciliation does not change scientific truth');
 al27280Check($changed['interpretation_boundary']['review_dispatch'] === 'NOT_DISPATCHED', 'reconciliation does not dispatch review');
@@ -202,4 +216,14 @@ try {
 }
 al27280Check($duplicateRejected, 'duplicate semantic obligation key is rejected');
 
-echo "AL-272-80 ReviewPlanTemporalReconciliationService: PASS (23 assertions)\n";
+$invalidPolicyPlan = $historicalPlan;
+$invalidPolicyPlan['routing_policy_digest'] = str_repeat('9', 64);
+$invalidPolicyRejected = false;
+try {
+    $reconciler->reconcile($catalog, $invalidPolicyPlan);
+} catch (InvalidArgumentException $error) {
+    $invalidPolicyRejected = $error->getMessage() === 'AL27280_CURRENT_ROUTE_PLAN_INVALID';
+}
+al27280Check($invalidPolicyRejected, 'routing-policy snapshot digest mismatch is rejected');
+
+echo "AL-272-80 ReviewPlanTemporalReconciliationService: PASS (26 assertions)\n";
