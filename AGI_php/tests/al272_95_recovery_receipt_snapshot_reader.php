@@ -160,6 +160,16 @@ $assert($snapshot['participants'][0]['exact_version']['version_no'] === 2, 'exac
 $assert(count($snapshot['observed_events']) === 3, 'all matching expected event candidates must be read');
 $assert((int) $pdo->query('PRAGMA query_only')->fetchColumn() === 1, 'reader must enforce query_only on its dedicated connection');
 $assert(!$pdo->inTransaction(), 'reader must close the read transaction before returning');
+$writeBlocked = false;
+try {
+    $pdo->exec("UPDATE memory_records SET title='forbidden' WHERE record_id='record-a'");
+} catch (Throwable) {
+    $writeBlocked = true;
+}
+$assert($writeBlocked, 'query-only connection must reject write attempts');
+$pdoRepeat = $makeDatabase('committed');
+$repeatSnapshot = RecoveryReceiptSnapshotReader::read($pdoRepeat, 'sqlite-memory:al27295-committed', $manifest);
+$assert($repeatSnapshot['snapshot_id'] === $snapshot['snapshot_id'], 'identical evidence and database identity must produce the same snapshot ID');
 $result = RecoveryReceiptReconciler::reconcile($snapshot);
 $assert($result['status'] === 'COMMIT_CONFIRMED', 'reader snapshot must reconcile as confirmed');
 
