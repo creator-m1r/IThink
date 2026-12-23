@@ -105,6 +105,7 @@ Objects and resources are not valid payload values. A malformed hash is not norm
 
 Every output includes:
 - one of the four statuses;
+- database identity and snapshot ID, when safely available;
 - snapshot ID, if safely available;
 - receipt, participant, and event sub-states;
 - explicit reason codes;
@@ -123,7 +124,7 @@ The reconciler cannot grant permission to mutate a gate, circuit, owner lock, ad
 
 ## 8. Test coverage authored
 
-The test script includes 20 assertions for:
+The test script includes 28 assertions for:
 - complete confirmation;
 - no-commit-observed state;
 - missing receipt with advanced participants;
@@ -136,6 +137,9 @@ The test script includes 20 assertions for:
 - malformed expected hash;
 - receipt identity mismatch;
 - valid later head with exact historical revision;
+- receipt payload tampering without a matching stored hash;
+- database identity retained in the output;
+- non-replay/no-release invariants on confirmed, partial, and unknown outcomes;
 - event without receipt/revisions;
 - non-adjacent participant transition;
 - missing event manifest;
