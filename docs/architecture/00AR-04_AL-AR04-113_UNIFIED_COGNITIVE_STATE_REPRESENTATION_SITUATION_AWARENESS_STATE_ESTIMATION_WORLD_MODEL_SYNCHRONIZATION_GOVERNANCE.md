@@ -1238,3 +1238,8 @@ AL-113 remains owner of ContextModel, SituationModel, state estimation, temporal
 ## AL-527 interface — decisions over canonical world state
 
 AL-527 consumes revision-pinned canonical state and temporal context from AL-113. A selected alternative never mutates canonical facts. Decision premises reference the exact world-state revision and evidence cutoff used; counterfactual and simulated outcomes remain hypothetical.
+
+
+## AL-527 interface — decisions over canonical world state
+
+AL-527 consumes revision-pinned canonical state and temporal context from AL-113. A selected alternative never mutates canonical facts. Decision premises reference the exact world-state revision and evidence cutoff used; counterfactual and simulated outcomes remain hypothetical.
