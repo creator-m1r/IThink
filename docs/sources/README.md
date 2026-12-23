@@ -469,3 +469,7 @@ Research index registration
 ## Research 219 — Procedure Specification Integrity, Completeness and Executability
 
 - [Research 219](219_PROCEDURE_SPECIFICATION_INTEGRITY_COMPLETENESS_EXECUTABILITY_VERIFICATION.md) — 10 sources on requirements engineering, systems/software V&V, traceability, Hoare pre/postconditions, guarded nondeterminism, temporal logic/model checking, counterexamples and formal-methods limitations; AL-AR04-631.
+
+## Research 220 — Knowledge-Gap, Active Information Acquisition and Research-Cycle Assurance
+
+- [Research 220](220_KNOWLEDGE_GAP_RESEARCH_CYCLE_AND_EXPERIMENTAL_DESIGN_ASSURANCE.md) — 10 sources on active data selection, Bayesian experimental design, scientific automation, physical experimentation, reproducibility, uncertainty, independent confirmation and claim-specific discovery assessment; AL-AR04-631 procedures AL631.44–51.
