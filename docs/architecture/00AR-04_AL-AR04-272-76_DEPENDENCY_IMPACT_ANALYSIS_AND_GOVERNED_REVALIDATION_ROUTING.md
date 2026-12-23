@@ -5,7 +5,7 @@
 **Version:** 1.0.0  
 **Date:** 2026-12-22  
 **Status:** architecture specification added to the existing draft branch  
-**Implementation:** PARTIAL — bounded historical manifest-version enumeration, exact ObjectRef dependency index, and intra-DID derivation impact propagation added; inter-DID traversal and orchestration NOT_IMPLEMENTED  
+**Implementation:** PARTIAL — bounded historical manifest-version enumeration, exact ObjectRef dependency index, intra-DID derivation impact propagation, and bounded inter-DID traversal added; orchestration NOT_IMPLEMENTED  
 **Fixtures:** NOT_STARTED  
 **Execution:** NOT_RUN
 
@@ -114,6 +114,22 @@ A stable DID ID at revision 2 is not interchangeable with revision 3. A dependen
 8. It returns sorted affected nodes, steps, paths, counts and diagnostics, with `scientific_validation=NOT_PERFORMED` and `claim_truth_changed=false`.
 
 This component deliberately does not resolve source owners, load dossiers, traverse manifest dependencies between DIDs, persist impact assessments or dispatch review. Those remain separate orchestration responsibilities. Test coverage is authored in `tests/al272_76_derivation_impact_analyzer.php`; it has NOT_RUN.
+
+
+## 4.6 Implemented inter-DID traversal component
+
+`Analysis/InterDossierImpactTraversal.php` consumes the dependency index produced by `ExactDependencyIndex` and traverses exact DID-to-DID references:
+
+1. Seeds must be exact owner-qualified `derived_insight_dossier` ObjectRefs with positive integer revisions. No stable-ID-only lookup or revision coercion is accepted.
+2. A dependent DID is discovered only when its exact four-field ObjectRef is the input key of a verified manifest binding. A newer or older revision is a different graph node.
+3. The traversal discovers each exact DID node once and records each distinct dependency edge with its exact manifest record/revision/hash and bound input node/request identifiers.
+4. Graph discovery and path enumeration are separate. After bounded graph discovery, all node-simple seed-to-dependent paths are enumerated over the discovered graph. This preserves alternate routes even when a shared downstream DID was already expanded through another route.
+5. Node-simple path enumeration prevents cycles from creating infinite path families. Iterative strongly connected component detection identifies exact cyclic DID revision nodes.
+6. Independent limits bound depth, unique nodes, edges and path count. Any reached ceiling returns `TRAVERSAL_INCOMPLETE`; no partial result is represented as a complete closure.
+7. A conflicting or malformed dossier content-hash claim is reported as an unresolved graph finding. The manifest's claimed dossier hash is not itself proof that the DID body was loaded or verified; the future orchestration service must load each discovered DID at its exact revision and recompute its canonical hash before accepting its content.
+8. The result explicitly reports `scientific_validation=NOT_PERFORMED`, `claim_truth_changed=false` and `revision_substitution=FORBIDDEN`.
+
+The component is read-only and does not persist assessments, route owner reviews or perform source revalidation. Its test plan is authored in `tests/al272_76_inter_dossier_impact_traversal.php`; it has NOT_RUN.
 
 ## 5. Source-state interpretation
 
@@ -248,4 +264,4 @@ AL-272-76 does not decide truth, invalidate claims, revise DIDs, replace sources
 
 ## 12. Implementation and verification state
 
-Repository foundation partially implemented: MemoryRepository::listRecordVersionsByType() provides bounded, deterministic, read-only enumeration of exact historical record versions filtered by record type and namespace. Analysis::ExactDependencyIndex builds a deterministic index keyed by the SHA-256 of the canonical four-field ObjectRef and independently rehashes each supplied manifest content before indexing. Analysis::DerivationImpactAnalyzer performs bounded, origin-aware intra-DID derivation reachability and exact strongly connected component detection. Hash-mismatched or structurally incomplete manifests are excluded and reported; duplicate exact manifest revisions and malformed ObjectRefs fail closed. Focused test files for enumeration, exact matching and derivation propagation are authored. DependencyImpactAssessmentService, inter-DID transitive traversal and full EXP-200 fixtures remain NOT_IMPLEMENTED. EXP-200 is NOT_STARTED. PHP lint/tests are NOT_RUN; all focused test files have NOT_RUN. GitHub Actions/CI are NOT_INVOKED.
+Repository foundation partially implemented: MemoryRepository::listRecordVersionsByType() provides bounded, deterministic, read-only enumeration of exact historical record versions filtered by record type and namespace. Analysis::ExactDependencyIndex builds a deterministic index keyed by the SHA-256 of the canonical four-field ObjectRef and independently rehashes each supplied manifest content before indexing. Analysis::DerivationImpactAnalyzer performs bounded, origin-aware intra-DID derivation reachability and exact strongly connected component detection. Hash-mismatched or structurally incomplete manifests are excluded and reported; duplicate exact manifest revisions and malformed ObjectRefs fail closed. Focused test files for enumeration, exact matching and derivation propagation are authored. DependencyImpactAssessmentService, exact dependent-DID body read-back/hash verification, governed review routing and full EXP-200 fixtures remain NOT_IMPLEMENTED. EXP-200 is NOT_STARTED. PHP lint/tests are NOT_RUN; all focused test files have NOT_RUN. GitHub Actions/CI are NOT_INVOKED.
