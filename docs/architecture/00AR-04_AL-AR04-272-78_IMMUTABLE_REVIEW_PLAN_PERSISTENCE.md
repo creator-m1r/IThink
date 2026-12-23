@@ -79,7 +79,7 @@ This is a snapshot of the planner inputs, not a claim that the owner or competen
 
 - `Analysis/ReviewPlanPersistenceService.php` — deterministic immutable storage, idempotent retry, exact revision read-back.
 - `ImpactReviewRoutePlanner` now returns `routing_policy_snapshot` containing the exact owner directory and competency registry used for the plan.
-- Test fixture: `tests/al272_78_review_plan_persistence.php` — 13 authored assertions, NOT_RUN.
+- Test fixture: `tests/al272_78_review_plan_persistence.php` — 14 authored assertions, NOT_RUN.
 
 ## 8. Acceptance invariants
 
@@ -87,7 +87,7 @@ This is a snapshot of the planner inputs, not a claim that the owner or competen
 2. Snapshot digest equals the planner's routing-policy digest.
 3. Plan ID is deterministic from canonical complete route plan.
 4. Same exact plan retry does not create a new revision.
-5. Different plan content cannot silently reuse the same record identity.
+5. Different plan content cannot silently reuse the same record identity; a collision is surfaced and never overwritten.
 6. Memory Core record type and namespace are exact.
 7. Stored content is read back from exact version 1.
 8. Canonical stored-content hash is independently verified.
