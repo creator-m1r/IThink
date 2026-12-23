@@ -471,3 +471,8 @@ AL-526 is not a separate executive agent, independent world model, autonomous au
 ## 18. Maturity and verification boundary
 
 AL-526 is an L1 documentary architecture specification. Invariants and scenarios are proposed assurance obligations, not runtime evidence. No goal planner, scheduling engine, execution engine, SQL schema/migration, autonomous external-action system, runtime integration, CI or GitHub Actions validation is claimed or introduced.
+
+
+## AL-527 interface — deliberation versus goal and plan control
+
+AL-527 owns deliberation and choice status; AL-526 owns goal formation, hierarchical plans, executive monitoring and replanning. AL-527 hands selected alternatives to AL-526 for plan integration. AL-526 must not silently convert a plan preference into decision authority, and AL-527 must not duplicate plan decomposition.
