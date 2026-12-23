@@ -8,6 +8,7 @@ use IThink\AgiPhp\HumanApprovalRecord;
 use IThink\AgiPhp\Memory\MemoryRepository;
 use IThink\AgiPhp\Memory\RecoveryReceiptManifestContract;
 use IThink\AgiPhp\Memory\RecoveryReceiptManifestProvenanceVerifier;
+use IThink\AgiPhp\Memory\RecoveryReceiptManifestRegistry;
 use IThink\AgiPhp\ReplayPlanValidator;
 
 if (!extension_loaded('sodium') || !extension_loaded('pdo_sqlite')) {
@@ -245,6 +246,44 @@ $assert(($verified['automatic_replay'] ?? null) === 'FORBIDDEN', 'provenance ver
 $assert(($verified['release_authority'] ?? null) === 'NONE', 'provenance verification must never grant release authority');
 $assert((int) $pdo->query('PRAGMA query_only')->fetchColumn() === 1, 'verifier must leave its dedicated connection read-only');
 
+
+
+$pdo->exec('PRAGMA query_only = OFF');
+$registered = RecoveryReceiptManifestRegistry::register(
+    $pdo,
+    'sqlite-al27297-test-db',
+    $contract,
+    base64_encode($rootPublic),
+    'fixture:manifest-registrar',
+    'Register sealed recovery manifest before any operation execution',
+    $now->modify('+1 seconds')->format('Y-m-d\TH:i:s\Z')
+);
+$assert(($registered['status'] ?? null) === RecoveryReceiptManifestRegistry::STATUS_REGISTERED, 'manifest must be appended to AL-182 before execution');
+$assert(($registered['contract_hash'] ?? null) === $contract['contract_hash'], 'registration must bind exact contract hash');
+$assert(($registered['execution_authorized'] ?? null) === false, 'registration must not authorize execution');
+
+$resolved = RecoveryReceiptManifestRegistry::assertRegistered(
+    $pdo,
+    $experimentId,
+    $contract['contract_id'],
+    $contract['contract_hash'],
+    $contract['operation_id']
+);
+$assert(($resolved['status'] ?? null) === 'AL27298_REGISTERED_CONTRACT_VERIFIED', 'executor lookup must resolve exact registered contract');
+$assert($resolved['contract'] === $contract, 'executor lookup must return byte-equivalent contract structure');
+$assert(($resolved['release_authority'] ?? 'NONE') === 'NONE', 'registration lookup must not grant release authority');
+
+$registeredAgain = RecoveryReceiptManifestRegistry::register(
+    $pdo,
+    'sqlite-al27297-test-db',
+    $contract,
+    base64_encode($rootPublic),
+    'fixture:manifest-registrar',
+    'Idempotent registration retry',
+    $now->modify('+2 seconds')->format('Y-m-d\TH:i:s\Z')
+);
+$assert(($registeredAgain['status'] ?? null) === RecoveryReceiptManifestRegistry::STATUS_ALREADY_REGISTERED, 'same contract registration must be idempotent');
+$assert(($registeredAgain['event_hash'] ?? null) === ($registered['event_hash'] ?? null), 'idempotent registration must preserve original event identity');
 
 $pdo->exec('PRAGMA query_only = OFF');
 $wrongEventClaims = $claims;
