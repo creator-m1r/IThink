@@ -176,6 +176,31 @@ $window85 = $windowController85->runNext(
 al27285Check($window85['status'] === 'RESOLUTION_STOPPED', 'retry beyond campaign deadline is not scheduled');
 al27285Check($window85['diagnostic_code'] === 'TOTAL_RETRY_WINDOW_EXCEEDED', 'campaign-wide deadline violation is explicit');
 
+$expiredReader85 = new class implements ExactObjectRevisionReader {
+    public int $calls = 0;
+    public function readExact(array $objectRef): array
+    {
+        $this->calls++;
+        return ['status' => 'EXACT_REVISION_READ_FAILED', 'diagnostics' => [['code' => 'TIMEOUT']]];
+    }
+};
+$expiredController85 = new BoundedResolutionAttemptController($memory, $expiredReader85);
+$expiredPolicy85 = [
+    'max_attempts' => 3,
+    'base_delay_seconds' => 5,
+    'max_delay_seconds' => 5,
+    'max_total_window_seconds' => 10,
+];
+$expiredFirst85 = $expiredController85->runNext(
+    $refB, $payloadHash85, 'campaign-expired-window', 'al27285-test', $now85, $expiredPolicy85
+);
+al27285Check($expiredFirst85['status'] === 'WAITING_UNTIL', 'first retry is scheduled within campaign deadline');
+$expiredResume85 = $expiredController85->runNext(
+    $refB, $payloadHash85, 'campaign-expired-window', 'al27285-test', '2026-12-22T00:00:11Z', $expiredPolicy85
+);
+al27285Check($expiredResume85['status'] === 'RETRY_WINDOW_EXPIRED', 'expired campaign cannot start another owner read');
+al27285Check($expiredReader85->calls === 1, 'expired campaign performs no hidden late retry');
+
 $badPolicyRejected85 = false;
 try {
     $controller85->runNext($refB, $payloadHash85, 'campaign-invalid-policy', 'al27285-test', $now85, ['max_attempts' => 99]);
@@ -200,4 +225,4 @@ try {
 }
 al27285Check($badTimeRejected85, 'caller time must be strict UTC timestamp');
 
-echo "AL-272-85 BoundedResolutionAttemptController: PASS (34 assertions)\n";
+echo "AL-272-85 BoundedResolutionAttemptController: PASS (39 assertions)\n";
