@@ -59,8 +59,12 @@
 55. Negative results and detection limits are preserved.
 56. Derived conclusions preserve equations, input versions and provenance.
 57. Field explanations distinguish observation, inference and intervention.
-58. All 96 scenarios remain NOT_STARTED until actually executed.
-59. No CI or GitHub Actions run is required or implied.
+58. Model boundaries preserve all external sources, return paths and relevant coupling interfaces.
+59. Field/potential gauge choices cannot change observable predictions and are recorded when used.
+60. Radiation and near-field calculations preserve source bandwidth and temporal waveform assumptions.
+61. Measurement fixture and probe geometry are included when they materially perturb the field.
+62. Solver output is not treated as calibrated measurement without a traceable comparison.
+63. All 96 scenarios remain NOT_STARTED until actually executed; no CI or GitHub Actions run is required or implied.
 
 ## 10 read-only projections
 
@@ -127,66 +131,3 @@ Research sources, model limits, AL-417 authorization and AL-413/443 state.
 ## Ownership rule
 
 These projections are task-scoped read-only views. They do not create a second canonical field graph, circuit registry, material database, measurement store or simulation engine.
-
-
-## 10 read-only projections
-
-### IM453-P01 — Source, charge and current map
-
-Charge/current distributions, source identity, temporal support and continuity status.
-
-**Access:** read-only projection over canonical AL-423 and owner-managed records.
-
-### IM453-P02 — Electric-field and potential view
-
-E field, scalar potential, references, boundaries and uncertainty.
-
-**Access:** read-only projection over canonical AL-423 and owner-managed records.
-
-### IM453-P03 — Magnetic-field and flux view
-
-H/B fields, magnetic flux, sources, material response and coordinate frames.
-
-**Access:** read-only projection over canonical AL-423 and owner-managed records.
-
-### IM453-P04 — Maxwell constraint ledger
-
-Integral/local laws, boundary conditions, residuals and regime assumptions.
-
-**Access:** read-only projection over canonical AL-423 and owner-managed records.
-
-### IM453-P05 — Material constitutive profile
-
-Permittivity, permeability, conductivity, dispersion, anisotropy and sample lineage.
-
-**Access:** read-only projection over canonical AL-423 and owner-managed records.
-
-### IM453-P06 — Induction and coupled-circuit view
-
-Flux changes, induced emf, circuit ports, transient state and parasitics.
-
-**Access:** read-only projection over canonical AL-423 and owner-managed records.
-
-### IM453-P07 — Wave propagation and radiation view
-
-Frequency, wavelength, polarization, impedance, attenuation and near/far-field classification.
-
-**Access:** read-only projection over canonical AL-423 and owner-managed records.
-
-### IM453-P08 — Electromagnetic energy and loss ledger
-
-Poynting flux, field storage, work, Joule/dielectric/hysteresis/radiation losses.
-
-**Access:** read-only projection over canonical AL-423 and owner-managed records.
-
-### IM453-P09 — Measurement and numerical validation report
-
-Probes, calibration, bandwidth, mesh, solver, convergence, residual and uncertainty.
-
-**Access:** read-only projection over canonical AL-423 and owner-managed records.
-
-### IM453-P10 — Safety, provenance and governance trace
-
-Research sources, model limits, AL-417 authorization and AL-413/443 state.
-
-**Access:** read-only projection over canonical AL-423 and owner-managed records.
