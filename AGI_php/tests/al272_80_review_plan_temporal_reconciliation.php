@@ -241,4 +241,14 @@ try {
 }
 al27280Check($invalidByteBudgetRejected, 'invalid byte budget is rejected');
 
-echo "AL-272-80 ReviewPlanTemporalReconciliationService: PASS (28 assertions)\n";
+$duplicateUnroutablePlan = $currentPlan;
+$duplicateUnroutablePlan['unroutable_dossiers'][] = $duplicateUnroutablePlan['unroutable_dossiers'][0];
+$duplicateUnroutableRejected = false;
+try {
+    $reconciler->reconcile($catalog, $duplicateUnroutablePlan);
+} catch (InvalidArgumentException $error) {
+    $duplicateUnroutableRejected = str_contains($error->getMessage(), 'UNROUTABLE_DOSSIER_DUPLICATE');
+}
+al27280Check($duplicateUnroutableRejected, 'duplicate unroutable dossier identities are rejected');
+
+echo "AL-272-80 ReviewPlanTemporalReconciliationService: PASS (29 assertions)\n";
