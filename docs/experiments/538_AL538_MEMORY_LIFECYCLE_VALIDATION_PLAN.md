@@ -581,3 +581,24 @@
 - Производные записи, индексы, реплики и backups учтены в lifecycle plan.
 - Нет независимого второго хранилища и автономного владельца постоянной памяти.
 - Непроверенные сценарии остаются NOT_STARTED.
+
+### EXP-538-082
+
+- **Status:** NOT_STARTED
+- **Purpose:** Verify concurrent revision conflict detection using canonical version checks.
+- **Evidence:** lifecycle event record, canonical version references, policy and authority references, before/after state, propagation report, independent labels and audit trace.
+- **Failure condition:** silent last-write-wins, prohibited data restoration, missing tombstone propagation or non-reproducible metric denominator.
+
+### EXP-538-083
+
+- **Status:** NOT_STARTED
+- **Purpose:** Verify backup restoration reapplies applicable deletion and restriction tombstones.
+- **Evidence:** lifecycle event record, canonical version references, policy and authority references, before/after state, propagation report, independent labels and audit trace.
+- **Failure condition:** silent last-write-wins, prohibited data restoration, missing tombstone propagation or non-reproducible metric denominator.
+
+### EXP-538-084
+
+- **Status:** NOT_STARTED
+- **Purpose:** Verify lifecycle metrics disclose denominator, cohort, time window and exclusions.
+- **Evidence:** lifecycle event record, canonical version references, policy and authority references, before/after state, propagation report, independent labels and audit trace.
+- **Failure condition:** silent last-write-wins, prohibited data restoration, missing tombstone propagation or non-reproducible metric denominator.
