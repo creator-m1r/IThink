@@ -1,7 +1,7 @@
 # EXP-387 — План исследовательской проверки AL-474
 
 **Статус:** NOT_STARTED. **Тип:** документальный обзор и архитектурная проверка.  
-**Пакет:** AL-AR04-474; 36 evidence-analysis algorithms, 72 invariants, 10 read-only evidence views.
+**Пакет:** AL-AR04-474; 36 evidence-analysis algorithms, 74 invariants, 10 read-only evidence views.
 
 ## Цель
 
