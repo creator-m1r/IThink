@@ -58,6 +58,7 @@ final class OwnerCircuitBreakerStateService
         $nowUtc = $this->parseUtc($now);
         $p = $this->normalizePolicy($policy);
         $state = $this->readState($ownerId);
+        $this->assertPolicyCompatibility($state, $p);
 
         if ($state['state'] === 'OPEN') {
             $openUntil = $this->parseUtc((string) $state['open_until']);
@@ -78,6 +79,7 @@ final class OwnerCircuitBreakerStateService
                 'open_count' => $state['open_count'],
                 'diagnostic_code' => 'OPEN_COOLDOWN_ELAPSED',
                 'manual_override' => null,
+                'policy' => $p,
             ]);
         }
 
@@ -116,6 +118,7 @@ final class OwnerCircuitBreakerStateService
                 'open_count' => $state['open_count'],
                 'diagnostic_code' => 'HALF_OPEN_PROBE_SLOT_RESERVED',
                 'manual_override' => null,
+                'policy' => $p,
             ]);
             return $this->authorizationResult('PERMITTED_HALF_OPEN_PROBE', $ownerId, $state, $requestId);
         }
@@ -145,6 +148,7 @@ final class OwnerCircuitBreakerStateService
         $nowUtc = $this->parseUtc($now);
         $p = $this->normalizePolicy($policy);
         $state = $this->readState($ownerId);
+        $this->assertPolicyCompatibility($state, $p);
         if (in_array($requestId, $state['processed_request_ids'], true)) {
             throw new InvalidArgumentException('AL27286_DUPLICATE_OUTCOME_REQUEST_ID');
         }
@@ -190,6 +194,7 @@ final class OwnerCircuitBreakerStateService
             'open_count' => $state['open_count'],
             'diagnostic_code' => $success ? null : $diagnosticCode,
             'manual_override' => null,
+            'policy' => $p,
         ];
 
         if ($state['state'] === 'HALF_OPEN') {
@@ -294,6 +299,7 @@ final class OwnerCircuitBreakerStateService
             'half_open_successes' => 0,
             'probe_claims' => [],
             'processed_request_ids' => [],
+            'policy' => null,
             'opened_at' => null,
             'open_until' => null,
             'open_count' => 0,
@@ -366,7 +372,8 @@ final class OwnerCircuitBreakerStateService
             $event = $record['content'];
             if (($event['owner_id'] ?? null) !== $ownerId
                 || !is_int($event['sequence'] ?? null)
-                || ($event['event_id'] ?? null) !== $record['record_id']) {
+                || ($event['event_id'] ?? null) !== $record['record_id']
+                || $record['record_id'] !== 'OCBE-' . hash('sha256', $ownerId . ':' . $event['sequence'])) {
                 throw new InvalidArgumentException('AL27286_EVENT_SEQUENCE_INVALID');
             }
             $events[] = $event;
@@ -392,6 +399,7 @@ final class OwnerCircuitBreakerStateService
                 'half_open_successes' => $event['half_open_successes'],
                 'probe_claims' => $event['probe_claims'],
                 'processed_request_ids' => is_array($event['processed_request_ids'] ?? null) ? $event['processed_request_ids'] : [],
+                'policy' => is_array($event['policy'] ?? null) ? $event['policy'] : null,
                 'opened_at' => $event['opened_at'],
                 'open_until' => $event['open_until'],
                 'open_count' => $event['open_count'],
@@ -437,6 +445,7 @@ final class OwnerCircuitBreakerStateService
             'diagnostic_code' => $eventData['diagnostic_code'],
             'manual_override' => $eventData['manual_override'],
             'processed_request_ids' => $eventData['processed_request_ids'] ?? $state['processed_request_ids'],
+            'policy' => $eventData['policy'] ?? $state['policy'],
             'automatic_owner_reassignment' => 'FORBIDDEN',
             'latest_fallback' => 'FORBIDDEN',
             'scientific_validation' => 'NOT_PERFORMED',
@@ -558,6 +567,14 @@ final class OwnerCircuitBreakerStateService
             throw new InvalidArgumentException('AL27286_POLICY_BOUNDS_INVALID');
         }
         return $p;
+    }
+
+    /** Reject policy drift within one immutable owner-state history. */
+    private function assertPolicyCompatibility(array $state, array $policy): void
+    {
+        if ($state['policy'] !== null && $state['policy'] !== $policy) {
+            throw new InvalidArgumentException('AL27286_POLICY_CHANGED_WITHIN_STATE_HISTORY');
+        }
     }
 
     private function openDuration(array $policy, int $openCount): int
