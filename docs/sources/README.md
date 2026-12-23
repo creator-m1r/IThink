@@ -268,3 +268,6 @@
 
 
 - [124_SEMANTIC_MEMORY_MEANING_COMPOSITION_AND_CONTEXTUAL_UNDERSTANDING.md](124_SEMANTIC_MEMORY_MEANING_COMPOSITION_AND_CONTEXTUAL_UNDERSTANDING.md) — compositional semantics, context-sensitive interpretation, discourse and semantic record validation (AL-AR04-425).
+
+
+- [125_INTENT_RECOGNITION_GOAL_UNDERSTANDING_AND_COMMUNICATIVE_INTELLIGENCE.md](125_INTENT_RECOGNITION_GOAL_UNDERSTANDING_AND_COMMUNICATIVE_INTELLIGENCE.md) — dialogue acts, goal recognition, intent inference, domain adaptation and authority boundaries (AL-AR04-426).
