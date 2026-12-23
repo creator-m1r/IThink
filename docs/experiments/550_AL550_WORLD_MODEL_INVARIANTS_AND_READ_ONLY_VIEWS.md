@@ -1,0 +1,299 @@
+# AL-AR04-550 — Predictive World Modeling and Reality Synchronization Invariants
+
+**Статус:** L1 documentary invariants; runtime enforcement не заявляется.
+
+- **INV-550-001** [Observation provenance and identity] Every observation has a stable observation identifier.
+- **INV-550-002** [Observation provenance and identity] Every observation has a source reference.
+- **INV-550-003** [Observation provenance and identity] Every observation records event time when known.
+- **INV-550-004** [Observation provenance and identity] Every observation records ingest time.
+- **INV-550-005** [Observation provenance and identity] Unknown event time remains explicitly unknown.
+- **INV-550-006** [Observation provenance and identity] Event time and ingest time are never conflated.
+- **INV-550-007** [Observation provenance and identity] Every observation declares its semantic type.
+- **INV-550-008** [Observation provenance and identity] Every observation declares units for quantitative values.
+- **INV-550-009** [Observation provenance and identity] Unit conversion retains original value and unit.
+- **INV-550-010** [Observation provenance and identity] Every transformation records method and version.
+- **INV-550-011** [Observation provenance and identity] Raw evidence remains addressable after normalization.
+- **INV-550-012** [Observation provenance and identity] Observation source identity is distinct from observed entity identity.
+- **INV-550-013** [Observation provenance and identity] Entity matching records match confidence and method.
+- **INV-550-014** [Observation provenance and identity] Ambiguous entity identity is not silently merged.
+- **INV-550-015** [Observation provenance and identity] Entity merge is reversible or auditable.
+- **INV-550-016** [Observation provenance and identity] Observation context includes relevant location/time scope.
+- **INV-550-017** [Observation provenance and identity] Source reliability is domain-specific.
+- **INV-550-018** [Observation provenance and identity] Source reliability is evidence-based and revisable.
+- **INV-550-019** [Observation provenance and identity] Source independence is assessed before evidence aggregation.
+- **INV-550-020** [Observation provenance and identity] Mirrored reports are not counted as independent corroboration.
+- **INV-550-021** [Observation provenance and identity] Missing data is not interpreted as negative evidence by default.
+- **INV-550-022** [Observation provenance and identity] Observation quality includes resolution and measurement limitations.
+- **INV-550-023** [Observation provenance and identity] Sensor calibration state is recorded where available.
+- **INV-550-024** [Observation provenance and identity] Outlier classification does not delete the original observation.
+- **INV-550-025** [Observation provenance and identity] Observation retention follows applicable privacy and governance policy.
+- **INV-550-026** [Evidence fusion and belief state] Evidence fusion references all contributing observations.
+- **INV-550-027** [Evidence fusion and belief state] Evidence fusion models dependence between sources.
+- **INV-550-028** [Evidence fusion and belief state] Correlated sources do not multiply confidence as independent evidence.
+- **INV-550-029** [Evidence fusion and belief state] Conflicting observations remain separately inspectable.
+- **INV-550-030** [Evidence fusion and belief state] Fusion method and assumptions are versioned.
+- **INV-550-031** [Evidence fusion and belief state] Belief state distinguishes observed, inferred and unknown values.
+- **INV-550-032** [Evidence fusion and belief state] Belief state has a reference time.
+- **INV-550-033** [Evidence fusion and belief state] Belief state has a domain and scope.
+- **INV-550-034** [Evidence fusion and belief state] Belief state includes uncertainty representation.
+- **INV-550-035** [Evidence fusion and belief state] Point estimate does not hide multimodality.
+- **INV-550-036** [Evidence fusion and belief state] Alternative hypotheses remain available when material.
+- **INV-550-037** [Evidence fusion and belief state] Evidence weight is not inferred solely from repetition.
+- **INV-550-038** [Evidence fusion and belief state] Source authority does not guarantee factual correctness.
+- **INV-550-039** [Evidence fusion and belief state] New evidence can reduce confidence.
+- **INV-550-040** [Evidence fusion and belief state] Contradiction triggers targeted reconciliation.
+- **INV-550-041** [Evidence fusion and belief state] Missingness mechanism is considered when material.
+- **INV-550-042** [Evidence fusion and belief state] Temporal decay is domain-specific and explicit.
+- **INV-550-043** [Evidence fusion and belief state] Belief update is reproducible from evidence and method where feasible.
+- **INV-550-044** [Evidence fusion and belief state] Belief state does not overwrite raw evidence.
+- **INV-550-045** [Evidence fusion and belief state] Belief revision preserves previous versions.
+- **INV-550-046** [Evidence fusion and belief state] Uncertainty is propagated through derived claims.
+- **INV-550-047** [Evidence fusion and belief state] Belief confidence is not action authorization.
+- **INV-550-048** [Evidence fusion and belief state] Evidence sufficiency thresholds are task-specific.
+- **INV-550-049** [Evidence fusion and belief state] Abstention is allowed when evidence is inadequate.
+- **INV-550-050** [Evidence fusion and belief state] Human review can challenge a fused belief with provenance.
+- **INV-550-051** [Temporal and dynamic state] State estimates are indexed by valid time.
+- **INV-550-052** [Temporal and dynamic state] State estimates record processing time.
+- **INV-550-053** [Temporal and dynamic state] Delayed observations trigger a versioned revision.
+- **INV-550-054** [Temporal and dynamic state] Out-of-order events are reconciled by event-time semantics.
+- **INV-550-055** [Temporal and dynamic state] Late-arriving evidence does not erase the original record.
+- **INV-550-056** [Temporal and dynamic state] State transition has a defined source state.
+- **INV-550-057** [Temporal and dynamic state] State transition has a defined target state.
+- **INV-550-058** [Temporal and dynamic state] Transition model has a version.
+- **INV-550-059** [Temporal and dynamic state] Transition model has a domain of applicability.
+- **INV-550-060** [Temporal and dynamic state] Transition model has time horizon.
+- **INV-550-061** [Temporal and dynamic state] Transition uncertainty is explicit.
+- **INV-550-062** [Temporal and dynamic state] Missing intervals are represented as gaps.
+- **INV-550-063** [Temporal and dynamic state] Interpolation is labelled as inferred.
+- **INV-550-064** [Temporal and dynamic state] Extrapolation is labelled as predicted.
+- **INV-550-065** [Temporal and dynamic state] Forecasts do not become observations on time passage alone.
+- **INV-550-066** [Temporal and dynamic state] State continuity assumptions are explicit.
+- **INV-550-067** [Temporal and dynamic state] Change-point detection is distinct from outlier detection.
+- **INV-550-068** [Temporal and dynamic state] Seasonality is considered where relevant.
+- **INV-550-069** [Temporal and dynamic state] Regime changes invalidate affected forecasts.
+- **INV-550-070** [Temporal and dynamic state] Temporal aggregation preserves relevant extrema where needed.
+- **INV-550-071** [Temporal and dynamic state] Sampling frequency is recorded.
+- **INV-550-072** [Temporal and dynamic state] Aliasing risk is documented where material.
+- **INV-550-073** [Temporal and dynamic state] Clock skew is detected or declared unknown.
+- **INV-550-074** [Temporal and dynamic state] Temporal state can be reconstructed from event history.
+- **INV-550-075** [Temporal and dynamic state] Temporal corrections preserve audit trail.
+- **INV-550-076** [Causal hypothesis discipline] Causal graph candidates are hypotheses until supported.
+- **INV-550-077** [Causal hypothesis discipline] Correlation is not sufficient for causal assertion.
+- **INV-550-078** [Causal hypothesis discipline] Temporal precedence is not sufficient for causal assertion.
+- **INV-550-079** [Causal hypothesis discipline] Predictive usefulness is not causal identification.
+- **INV-550-080** [Causal hypothesis discipline] Every causal claim declares assumptions.
+- **INV-550-081** [Causal hypothesis discipline] Every causal claim declares target population/domain.
+- **INV-550-082** [Causal hypothesis discipline] Confounding is considered where plausible.
+- **INV-550-083** [Causal hypothesis discipline] Selection bias is considered where plausible.
+- **INV-550-084** [Causal hypothesis discipline] Measurement error is considered where plausible.
+- **INV-550-085** [Causal hypothesis discipline] Unobserved variables are acknowledged where relevant.
+- **INV-550-086** [Causal hypothesis discipline] Causal direction uncertainty is represented.
+- **INV-550-087** [Causal hypothesis discipline] Markov equivalence is not concealed.
+- **INV-550-088** [Causal hypothesis discipline] Non-identifiable edges remain unresolved.
+- **INV-550-089** [Causal hypothesis discipline] Causal graph version is immutable after publication.
+- **INV-550-090** [Causal hypothesis discipline] Graph revisions retain prior hypotheses.
+- **INV-550-091** [Causal hypothesis discipline] Mechanism invariance is tested across environments.
+- **INV-550-092** [Causal hypothesis discipline] Mechanism transfer requires scope evidence.
+- **INV-550-093** [Causal hypothesis discipline] Interventions specify the manipulated variable.
+- **INV-550-094** [Causal hypothesis discipline] Interventions specify intervention timing.
+- **INV-550-095** [Causal hypothesis discipline] Interventions specify context and conditions.
+- **INV-550-096** [Causal hypothesis discipline] Intervention effects distinguish direct and mediated pathways where identified.
+- **INV-550-097** [Causal hypothesis discipline] Counterfactual claims state their structural assumptions.
+- **INV-550-098** [Causal hypothesis discipline] Natural experiments are not treated as randomized by default.
+- **INV-550-099** [Causal hypothesis discipline] Simulation output is not causal evidence about real world by itself.
+- **INV-550-100** [Causal hypothesis discipline] Causal claims have falsification conditions.
+- **INV-550-101** [Causal discovery and experimentation] Discovery method is identified and versioned.
+- **INV-550-102** [Causal discovery and experimentation] Discovery method assumptions are documented.
+- **INV-550-103** [Causal discovery and experimentation] Discovery result records sample and selection process.
+- **INV-550-104** [Causal discovery and experimentation] Discovery result records variable coverage.
+- **INV-550-105** [Causal discovery and experimentation] Discovery result records temporal resolution.
+- **INV-550-106** [Causal discovery and experimentation] Discovery result records missingness handling.
+- **INV-550-107** [Causal discovery and experimentation] Discovery result records measurement noise assumptions.
+- **INV-550-108** [Causal discovery and experimentation] Discovery result is tested on independent or held-out data where feasible.
+- **INV-550-109** [Causal discovery and experimentation] Synthetic benchmark success is not generalized automatically.
+- **INV-550-110** [Causal discovery and experimentation] Real-world validation is domain-specific.
+- **INV-550-111** [Causal discovery and experimentation] Negative results are retained.
+- **INV-550-112** [Causal discovery and experimentation] Alternative causal structures are compared.
+- **INV-550-113** [Causal discovery and experimentation] Discovery uncertainty is quantified where method permits.
+- **INV-550-114** [Causal discovery and experimentation] Constraint-based results expose conditional-independence assumptions.
+- **INV-550-115** [Causal discovery and experimentation] Score-based results expose score and search limitations.
+- **INV-550-116** [Causal discovery and experimentation] Functional causal models expose noise and functional assumptions.
+- **INV-550-117** [Causal discovery and experimentation] Temporal causal methods model lag structure explicitly.
+- **INV-550-118** [Causal discovery and experimentation] Nonstationarity is tested before stationary assumptions are used.
+- **INV-550-119** [Causal discovery and experimentation] Latent confounding risk is documented.
+- **INV-550-120** [Causal discovery and experimentation] Causal discovery cannot create intervention permission.
+- **INV-550-121** [Causal discovery and experimentation] Experiment proposals include expected information gain.
+- **INV-550-122** [Causal discovery and experimentation] Experiment proposals include cost and risk.
+- **INV-550-123** [Causal discovery and experimentation] Experiment proposals include ethical and privacy constraints.
+- **INV-550-124** [Causal discovery and experimentation] Active sensing is authorized before external collection.
+- **INV-550-125** [Causal discovery and experimentation] Experiment results are separated from model-generated expectations.
+- **INV-550-126** [Prediction and world dynamics] Prediction identifies target state variables.
+- **INV-550-127** [Prediction and world dynamics] Prediction identifies forecast horizon.
+- **INV-550-128** [Prediction and world dynamics] Prediction identifies reference snapshot.
+- **INV-550-129** [Prediction and world dynamics] Prediction identifies model version.
+- **INV-550-130** [Prediction and world dynamics] Prediction identifies action/intervention condition when applicable.
+- **INV-550-131** [Prediction and world dynamics] Prediction includes uncertainty where meaningful.
+- **INV-550-132** [Prediction and world dynamics] Prediction separates aleatoric and epistemic uncertainty when supported.
+- **INV-550-133** [Prediction and world dynamics] Forecast calibration is evaluated per domain.
+- **INV-550-134** [Prediction and world dynamics] Forecast coverage is evaluated per horizon.
+- **INV-550-135** [Prediction and world dynamics] Forecast accuracy is not a substitute for calibration.
+- **INV-550-136** [Prediction and world dynamics] Forecast metrics include baseline comparisons.
+- **INV-550-137** [Prediction and world dynamics] Long-horizon error accumulation is evaluated.
+- **INV-550-138** [Prediction and world dynamics] Predictions are tested under distribution shift.
+- **INV-550-139** [Prediction and world dynamics] Out-of-domain prediction is flagged.
+- **INV-550-140** [Prediction and world dynamics] Model confidence is not treated as proof.
+- **INV-550-141** [Prediction and world dynamics] World model distinguishes predictive sufficiency from causal sufficiency.
+- **INV-550-142** [Prediction and world dynamics] Action-conditioned prediction is not automatically interventionally valid.
+- **INV-550-143** [Prediction and world dynamics] Control utility is not evidence of causal identifiability.
+- **INV-550-144** [Prediction and world dynamics] Prediction outputs include applicability limits.
+- **INV-550-145** [Prediction and world dynamics] Predictions retain original values after outcome arrives.
+- **INV-550-146** [Prediction and world dynamics] Prediction errors are recorded against the correct horizon.
+- **INV-550-147** [Prediction and world dynamics] Forecast revisions preserve forecast vintage.
+- **INV-550-148** [Prediction and world dynamics] Model ensemble disagreement is visible where used.
+- **INV-550-149** [Prediction and world dynamics] Uncertainty intervals have stated coverage interpretation.
+- **INV-550-150** [Prediction and world dynamics] Forecasts do not silently become facts.
+- **INV-550-151** [Reality synchronization and model updates] Every synchronization cycle has an identifier.
+- **INV-550-152** [Reality synchronization and model updates] Cycle records observation cutoff time.
+- **INV-550-153** [Reality synchronization and model updates] Cycle records model snapshot before update.
+- **INV-550-154** [Reality synchronization and model updates] Cycle records evidence included and excluded.
+- **INV-550-155** [Reality synchronization and model updates] Cycle records update method and version.
+- **INV-550-156** [Reality synchronization and model updates] Only supported state components are updated.
+- **INV-550-157** [Reality synchronization and model updates] Unchanged components retain their prior provenance.
+- **INV-550-158** [Reality synchronization and model updates] Contradictory updates create conflict records.
+- **INV-550-159** [Reality synchronization and model updates] Delayed evidence triggers replay or smoothing with versioning.
+- **INV-550-160** [Reality synchronization and model updates] Synchronization is idempotent for duplicate events.
+- **INV-550-161** [Reality synchronization and model updates] Duplicate event IDs do not double-count evidence.
+- **INV-550-162** [Reality synchronization and model updates] Partial synchronization is labelled incomplete.
+- **INV-550-163** [Reality synchronization and model updates] Failed update does not corrupt prior coherent snapshot.
+- **INV-550-164** [Reality synchronization and model updates] Model update is atomic at declared consistency boundary.
+- **INV-550-165** [Reality synchronization and model updates] Cross-domain updates preserve dependency lineage.
+- **INV-550-166** [Reality synchronization and model updates] Update ordering is deterministic where required.
+- **INV-550-167** [Reality synchronization and model updates] Model revision can invalidate downstream inferences.
+- **INV-550-168** [Reality synchronization and model updates] Invalidation is propagated to dependent predictions and plans.
+- **INV-550-169** [Reality synchronization and model updates] Reality mismatch is not hidden by smoothing.
+- **INV-550-170** [Reality synchronization and model updates] Smoothing does not erase abrupt real change.
+- **INV-550-171** [Reality synchronization and model updates] Snapshot includes source watermarks.
+- **INV-550-172** [Reality synchronization and model updates] Recovery identifies missing event ranges.
+- **INV-550-173** [Reality synchronization and model updates] Recovery reconciles late and duplicate events.
+- **INV-550-174** [Reality synchronization and model updates] Human correction retains author and rationale.
+- **INV-550-175** [Reality synchronization and model updates] Synchronization status is externally inspectable.
+- **INV-550-176** [Drift, anomalies and model error] Drift detection has a baseline window.
+- **INV-550-177** [Drift, anomalies and model error] Drift detection has a detection horizon.
+- **INV-550-178** [Drift, anomalies and model error] Drift threshold is domain-specific.
+- **INV-550-179** [Drift, anomalies and model error] False positive and false negative costs are documented.
+- **INV-550-180** [Drift, anomalies and model error] Anomaly is distinct from error.
+- **INV-550-181** [Drift, anomalies and model error] Anomaly is distinct from regime change.
+- **INV-550-182** [Drift, anomalies and model error] Change-point evidence is retained.
+- **INV-550-183** [Drift, anomalies and model error] Model residuals are monitored by relevant variable.
+- **INV-550-184** [Drift, anomalies and model error] Residual autocorrelation is considered where material.
+- **INV-550-185** [Drift, anomalies and model error] Error localization references the failed prediction.
+- **INV-550-186** [Drift, anomalies and model error] Data drift is distinguished from concept drift.
+- **INV-550-187** [Drift, anomalies and model error] Concept drift is distinguished from sensor fault.
+- **INV-550-188** [Drift, anomalies and model error] Sensor fault is distinguished from environmental change.
+- **INV-550-189** [Drift, anomalies and model error] Model degradation can trigger abstention.
+- **INV-550-190** [Drift, anomalies and model error] Model degradation can invalidate planning context.
+- **INV-550-191** [Drift, anomalies and model error] Drift alarm has severity and evidence.
+- **INV-550-192** [Drift, anomalies and model error] Drift alarm has owner and response path.
+- **INV-550-193** [Drift, anomalies and model error] Model rollback preserves audit history.
+- **INV-550-194** [Drift, anomalies and model error] Rollback does not restore stale external facts as current.
+- **INV-550-195** [Drift, anomalies and model error] Recalibration requires representative data.
+- **INV-550-196** [Drift, anomalies and model error] Relearning is governed by AL-528.
+- **INV-550-197** [Drift, anomalies and model error] No silent automatic model replacement occurs.
+- **INV-550-198** [Drift, anomalies and model error] Unresolved drift remains visible.
+- **INV-550-199** [Drift, anomalies and model error] Model repair is evaluated against held-out outcomes.
+- **INV-550-200** [Drift, anomalies and model error] Drift monitoring cost is bounded.
+- **INV-550-201** [Uncertainty, calibration and epistemic limits] Uncertainty sources are typed.
+- **INV-550-202** [Uncertainty, calibration and epistemic limits] Measurement uncertainty is distinct from model uncertainty.
+- **INV-550-203** [Uncertainty, calibration and epistemic limits] Identity uncertainty is distinct from state uncertainty.
+- **INV-550-204** [Uncertainty, calibration and epistemic limits] Causal uncertainty is distinct from predictive uncertainty.
+- **INV-550-205** [Uncertainty, calibration and epistemic limits] Aleatoric uncertainty is not removed by more samples alone.
+- **INV-550-206** [Uncertainty, calibration and epistemic limits] Epistemic uncertainty may reduce with informative evidence.
+- **INV-550-207** [Uncertainty, calibration and epistemic limits] Uncertainty aggregation records dependence assumptions.
+- **INV-550-208** [Uncertainty, calibration and epistemic limits] Confidence scores have empirical interpretation or are labelled heuristic.
+- **INV-550-209** [Uncertainty, calibration and epistemic limits] Calibration dataset is separated from training where feasible.
+- **INV-550-210** [Uncertainty, calibration and epistemic limits] Calibration sample size is disclosed.
+- **INV-550-211** [Uncertainty, calibration and epistemic limits] Calibration is stratified when domains differ.
+- **INV-550-212** [Uncertainty, calibration and epistemic limits] Selective prediction risk is measured at coverage levels.
+- **INV-550-213** [Uncertainty, calibration and epistemic limits] Abstention behavior is evaluated.
+- **INV-550-214** [Uncertainty, calibration and epistemic limits] Unknown is not encoded as zero probability without justification.
+- **INV-550-215** [Uncertainty, calibration and epistemic limits] Probability mass is normalized when probabilistic representation is used.
+- **INV-550-216** [Uncertainty, calibration and epistemic limits] Intervals state whether confidence or prediction intervals.
+- **INV-550-217** [Uncertainty, calibration and epistemic limits] Uncertainty changes are versioned.
+- **INV-550-218** [Uncertainty, calibration and epistemic limits] High confidence does not bypass evidence checks.
+- **INV-550-219** [Uncertainty, calibration and epistemic limits] Model disagreement is not averaged away without analysis.
+- **INV-550-220** [Uncertainty, calibration and epistemic limits] Epistemic limits are visible in explanations.
+- **INV-550-221** [Uncertainty, calibration and epistemic limits] Unsupported extrapolation is labelled.
+- **INV-550-222** [Uncertainty, calibration and epistemic limits] Insufficient evidence is a valid terminal state.
+- **INV-550-223** [Uncertainty, calibration and epistemic limits] Uncertainty is propagated to plans and goals.
+- **INV-550-224** [Uncertainty, calibration and epistemic limits] Uncertainty thresholds are task-specific.
+- **INV-550-225** [Uncertainty, calibration and epistemic limits] Calibration drift triggers review.
+- **INV-550-226** [Integration, memory and planning] AL-538 remains canonical owner of persistent memory and world facts.
+- **INV-550-227** [Integration, memory and planning] AL-545 remains owner of shared cognitive workspace.
+- **INV-550-228** [Integration, memory and planning] AL-546 remains owner of continuity and recovery snapshots.
+- **INV-550-229** [Integration, memory and planning] AL-547 supplies capability and limitation evidence.
+- **INV-550-230** [Integration, memory and planning] AL-548 remains owner of goals and action governance.
+- **INV-550-231** [Integration, memory and planning] AL-549 consumes world-model snapshots for planning.
+- **INV-550-232** [Integration, memory and planning] AL-543 remains executive control owner.
+- **INV-550-233** [Integration, memory and planning] AL-544 receives anomaly and contradiction events.
+- **INV-550-234** [Integration, memory and planning] AL-535 supplies uncertainty contracts.
+- **INV-550-235** [Integration, memory and planning] AL-528 governs learning and model updates.
+- **INV-550-236** [Integration, memory and planning] AL-550 does not create a duplicate knowledge graph.
+- **INV-550-237** [Integration, memory and planning] AL-550 does not create a parallel memory store.
+- **INV-550-238** [Integration, memory and planning] All cross-component references are versioned.
+- **INV-550-239** [Integration, memory and planning] Fact promotion to canonical memory follows AL-538 policy.
+- **INV-550-240** [Integration, memory and planning] Predictions are stored separately from observed episodes.
+- **INV-550-241** [Integration, memory and planning] Hypotheses are stored separately from verified facts.
+- **INV-550-242** [Integration, memory and planning] Causal graph candidates retain their epistemic status.
+- **INV-550-243** [Integration, memory and planning] Planning context identifies the exact world-model version.
+- **INV-550-244** [Integration, memory and planning] Goal evaluation identifies the exact belief-state version.
+- **INV-550-245** [Integration, memory and planning] Model changes notify dependent plans.
+- **INV-550-246** [Integration, memory and planning] Recovery reconciles snapshots with event journal.
+- **INV-550-247** [Integration, memory and planning] In-flight observation processing is idempotent after recovery.
+- **INV-550-248** [Integration, memory and planning] Conflicts are visible to the unified mind.
+- **INV-550-249** [Integration, memory and planning] No independent cognitive identity is introduced.
+- **INV-550-250** [Integration, memory and planning] Shared world-model semantics are consistent across components.
+- **INV-550-251** [Governance, security and evaluation] External sensing requires appropriate authorization.
+- **INV-550-252** [Governance, security and evaluation] Passive public information does not imply permission to access private data.
+- **INV-550-253** [Governance, security and evaluation] Sensitive data is purpose-limited.
+- **INV-550-254** [Governance, security and evaluation] Data minimization is applied to observation collection.
+- **INV-550-255** [Governance, security and evaluation] Untrusted source content cannot alter system policy.
+- **INV-550-256** [Governance, security and evaluation] Observation payloads are treated as data, not privileged instructions.
+- **INV-550-257** [Governance, security and evaluation] Model updates cannot grant new permissions.
+- **INV-550-258** [Governance, security and evaluation] Causal confidence cannot authorize intervention.
+- **INV-550-259** [Governance, security and evaluation] Experiment risk is assessed before execution.
+- **INV-550-260** [Governance, security and evaluation] Human approval is required where policy specifies.
+- **INV-550-261** [Governance, security and evaluation] Revoked access stops dependent collection.
+- **INV-550-262** [Governance, security and evaluation] Retention and deletion follow applicable governance.
+- **INV-550-263** [Governance, security and evaluation] Audit logs avoid unnecessary sensitive payload duplication.
+- **INV-550-264** [Governance, security and evaluation] Model provenance is available for review.
+- **INV-550-265** [Governance, security and evaluation] Every major claim can be traced to evidence and method.
+- **INV-550-266** [Governance, security and evaluation] Evaluation includes observational and interventional tests where feasible.
+- **INV-550-267** [Governance, security and evaluation] Prediction benchmarks include realistic distribution shifts.
+- **INV-550-268** [Governance, security and evaluation] Causal benchmarks include confounding and latent-variable conditions.
+- **INV-550-269** [Governance, security and evaluation] Evaluation distinguishes synthetic from real-world data.
+- **INV-550-270** [Governance, security and evaluation] Evaluation includes negative controls where appropriate.
+- **INV-550-271** [Governance, security and evaluation] Model updates are evaluated before promotion.
+- **INV-550-272** [Governance, security and evaluation] Performance is measured by domain and horizon.
+- **INV-550-273** [Governance, security and evaluation] Failure cases remain available for regression tests.
+- **INV-550-274** [Governance, security and evaluation] No consciousness claim follows from world-model capability.
+- **INV-550-275** [Governance, security and evaluation] No autonomous external side effect is implied by synchronization.
+
+## Read-only views
+
+| View | Назначение |
+|---|---|
+| observation_ledger_view | raw observation references, source, event/ingest time, quality and transformation lineage |
+| entity_resolution_view | candidate entity matches, confidence, conflicts and merge lineage |
+| evidence_fusion_view | contributing sources, dependence assumptions, fusion method and unresolved conflicts |
+| belief_state_snapshot_view | time-indexed state, facts, inferences, unknowns and uncertainty |
+| temporal_event_stream_view | event-time ordering, late arrivals, gaps, watermarks and revisions |
+| causal_graph_hypothesis_view | candidate graphs, edge status, assumptions, equivalence and identifiability |
+| causal_claim_evidence_view | causal claims, target domain, intervention evidence and falsification conditions |
+| intervention_and_experiment_view | proposals, manipulated variables, permissions, risks and results |
+| world_dynamics_model_view | state variables, transition mechanisms, model versions and applicability |
+| prediction_vintage_view | forecast target, horizon, snapshot, uncertainty, vintage and observed outcome |
+| calibration_and_uncertainty_view | calibration, coverage, selective risk, uncertainty types and sample sizes |
+| drift_and_anomaly_view | baselines, alarms, residuals, change points and localization |
+| reality_sync_audit_view | sync cycles, included evidence, snapshots, idempotency and recovery status |
+| inference_dependency_view | fact/hypothesis/prediction dependencies and invalidation propagation |
+| world_model_quality_view | predictive, causal, temporal, calibration, robustness and governance metrics |
