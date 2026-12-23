@@ -465,3 +465,7 @@ Research index registration
 ## Research 218 — Cross-Owner Contract Composition and End-to-End Guarantee Derivation
 
 - [Research 218](218_CROSS_OWNER_CONTRACT_COMPOSITION_AND_GUARANTEE_DERIVATION.md) — 10 sources on assume-guarantee reasoning, contract refinement, interface compatibility, compositional verification and hierarchical contract systems; AL-AR04-630.
+
+## Research 219 — Procedure Specification Integrity, Completeness and Executability
+
+- [Research 219](219_PROCEDURE_SPECIFICATION_INTEGRITY_COMPLETENESS_EXECUTABILITY_VERIFICATION.md) — 10 sources on requirements engineering, systems/software V&V, traceability, Hoare pre/postconditions, guarded nondeterminism, temporal logic/model checking, counterexamples and formal-methods limitations; AL-AR04-631.
