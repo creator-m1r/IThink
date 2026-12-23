@@ -2070,3 +2070,13 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Scope: epistemic gap detection, question formulation, hypothesis competition, prediction derivation, study design, causal identification, controls, sampling, measurement uncertainty, preregistration, data custody, analysis, falsification, negative results, reproduction, replication and evidence synthesis.
 - Ownership: AL-428 frames and generates concepts; AL-429 conducts the scientific inquiry lifecycle; AL-421 assesses claim quality; AL-413 governs durable knowledge; AL-417 verifies real-world observations; AL-416/AL-386 retain operational authorization and risk authority.
 - Owner review NOT_STARTED; production research engine NOT_IMPLEMENTED; hypothesis registry NOT_IMPLEMENTED; study-design planner NOT_IMPLEMENTED; measurement uncertainty engine NOT_IMPLEMENTED; preregistration store NOT_IMPLEMENTED; data custody layer NOT_IMPLEMENTED; analysis runtime NOT_IMPLEMENTED; evidence synthesis engine NOT_IMPLEMENTED; reproduction/replication harness NOT_IMPLEMENTED; SQL schema NOT_IMPLEMENTED; evaluation corpus NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED. GitHub Actions/CI not run.
+
+
+## AL-AR04-430 — Mathematical Intelligence, Formal Systems & Computational Reasoning
+
+- Architecture: `docs/architecture/00AR-04_AL-AR04-430_MATHEMATICAL_INTELLIGENCE_FORMAL_SYSTEMS_AND_COMPUTATIONAL_REASONING.md`.
+- 36 algorithms AL430.01–AL430.36; 59 invariants INV430-01–INV430-59; 10 transient read-only projections; EXP-343 contains 96 authored scenarios T343-001–T343-096 (8 groups × 12).
+- Research dossier 129: Lean 4 proof kernel and dependent type theory, formal mathematics, SMT-LIB 2.7, IEEE 754-2019 and NIST measurement uncertainty.
+- Scope: mathematical language, typed expressions, definitions and theories, proof obligations, proof certificates, counterexamples, symbolic/exact computation, numerical analysis, units, uncertainty propagation, SAT/SMT, optimization and algorithm verification.
+- Ownership: AL-429 owns empirical scientific inquiry; AL-430 owns formal mathematical reasoning and computational proof; AL-421 assesses claim quality; AL-413 governs durable knowledge; AL-416/AL-386 retain operational authority.
+- Owner review NOT_STARTED; production typed representation NOT_IMPLEMENTED; proof search/kernel integration NOT_IMPLEMENTED; symbolic and exact arithmetic runtimes NOT_IMPLEMENTED; numerical analysis and unit engines NOT_IMPLEMENTED; SAT/SMT and optimization integrations NOT_IMPLEMENTED; SQL schema NOT_IMPLEMENTED; evaluation corpus NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED. GitHub Actions/CI not run.
