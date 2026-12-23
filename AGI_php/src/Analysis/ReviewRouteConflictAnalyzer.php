@@ -3,6 +3,8 @@ declare(strict_types=1);
 
 namespace IThink\AgiPhp\Analysis;
 
+use IThink\AgiPhp\Memory\MemoryRepository;
+
 /** Detects deterministic assignment conflicts without selecting a winner. */
 final class ReviewRouteConflictAnalyzer
 {
@@ -19,7 +21,7 @@ final class ReviewRouteConflictAnalyzer
             $owner=$obligation['canonical_owner']['owner_id']??null;
             $competencies=array_column($obligation['competencies']??[],'competency_id');
             sort($competencies,SORT_STRING);
-            $signature=hash('sha256',json_encode([$owner,$competencies],JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE|JSON_THROW_ON_ERROR));
+            $signature=hash('sha256',MemoryRepository::encodeCanonical(['owner_id'=>$owner,'competency_ids'=>$competencies]));
             $idOwners[$id][$signature]=true;
             $target=$obligation['target_object_ref_key']??'';
             $requirement=$obligation['requirement_id']??'';
