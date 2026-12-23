@@ -17,7 +17,7 @@
 9. Hacohen, G. & Tuytelaars, T. (2024). Forgetting Order of Continual Learning: Examples That are Learned First are Forgotten Last. arXiv:2406.09935. https://arxiv.org/abs/2406.09935 — зависимость забывания от истории обучения и стратегии replay.
 10. RMAF: A replay method based on active forgetting for continual learning (2025). *Neurocomputing*, 652, 131098. https://doi.org/10.1016/j.neucom.2025.131098 — replay и селективное забывание как ML метод, не как общая политика удаления фактов.
 11. Interagency Technology Regulatory Council (ITRC). Data Lifecycle — Retain. https://edm-1.itrcweb.org/data-lifecycle/ — retention planning: owner, purpose, duration, archive/deletion authority, backup and secure disposal.
-12. Nadel, L. & Sederberg, P. B. (2024). Memory reconsolidation chapter. Oxford Academic. https://doi.org/10.1093/oxfordhb/9780190917982.013.44 — retrieval-triggered instability и контекстные условия обновления; используется совместно с обзором источника 4, не как независимое подтверждение.
+12. Cognitive neuroscience perspective on memory: overview and summary (2023). *PMC*. https://pmc.ncbi.nlm.nih.gov/articles/PMC10410470/ — системная консолидация, взаимодействие гиппокампальных и неокортикальных процессов и организация долговременного хранения; обзорная перспектива, не спецификация цифровой архитектуры.
 
 ## Архитектурный синтез
 
