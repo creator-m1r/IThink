@@ -753,8 +753,8 @@ AL-272-77 partially implements proposal-only review routing from exact, hash-ver
 ## AL-272-85 — Контроллер ограниченных попыток восстановления ссылок
 
 - Архитектура: docs/architecture/00AR-04_AL-AR04-272-85_BOUNDED_RESOLUTION_ATTEMPT_CONTROLLER.md
-- EXP-209: docs/experiments/209_AL272_85_BOUNDED_RESOLUTION_ATTEMPT_CONTROLLER_VALIDATION_PLAN.md — 39 сценариев, NOT_STARTED.
+- EXP-209: docs/experiments/209_AL272_85_BOUNDED_RESOLUTION_ATTEMPT_CONTROLLER_VALIDATION_PLAN.md — 42 сценария, NOT_STARTED.
 - Контроллер: AGI_php/src/Analysis/BoundedResolutionAttemptController.php.
-- Проверки: AGI_php/tests/al272_85_bounded_resolution_attempt_controller.php — 39 авторских утверждений, NOT_RUN.
+- Проверки: AGI_php/tests/al272_85_bounded_resolution_attempt_controller.php — 42 авторских утверждения, NOT_RUN.
 
 Контроллер выполняет максимум одну попытку чтения за вызов. Для каждой попытки сначала создаёт неизменяемое намерение ORAI-, затем неизменяемый результат ORAO- в существующем Memory Core. Повторяемыми считаются только OWNER_UNREACHABLE, TIMEOUT и TEMPORARILY_UNAVAILABLE. Применяются детерминированный exponential backoff с jitter, лимит попыток и единый срок кампании, отсчитываемый от первого намерения. До наступления срока повторного обращения контроллер не вызывает адаптер. При намерении без результата автоматическое воспроизведение запрещено и требуется человеческая проверка. Никаких sleep, фоновых задач, сетевого клиента или новых SQL-таблиц не добавлено. PHP lint/tests NOT_RUN; CI NOT_INVOKED.
