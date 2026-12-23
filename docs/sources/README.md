@@ -256,3 +256,6 @@
 
 
 - [120_METACOGNITION_SELF_MONITORING_AND_REASONING_QUALITY_ASSESSMENT.md](120_METACOGNITION_SELF_MONITORING_AND_REASONING_QUALITY_ASSESSMENT.md) — metacognition, uncertainty communication, confidence calibration, self-review bias, evaluation and explanation fidelity (AL-AR04-421).
+
+
+- [121_SELF_DIRECTED_LEARNING_ERROR_DRIVEN_SKILL_ACQUISITION_AND_GOVERNED_ADAPTATION.md](121_SELF_DIRECTED_LEARNING_ERROR_DRIVEN_SKILL_ACQUISITION_AND_GOVERNED_ADAPTATION.md) — self-directed learning, skill synthesis, verification-in-the-loop and governed adaptation (AL-AR04-422).

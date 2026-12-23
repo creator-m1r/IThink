@@ -1990,3 +1990,13 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Scope: task understanding, claim/evidence audit, inference/provenance, uncertainty and calibration, independent verification, robustness, defect diagnosis, correction and readiness.
 - Non-duplication: AL-421 assesses quality; AL-420 orchestrates; specialist modules retain reasoning and memory ownership; AL-413 governs durable policy/knowledge promotion.
 - Owner review NOT_STARTED; runtime evaluator NOT_IMPLEMENTED; calibration datasets NOT_CREATED; SQL schema NOT_IMPLEMENTED; fixtures NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED. GitHub Actions/CI not run.
+
+
+## AL-AR04-422 — Self-Directed Learning, Error-Driven Skill Acquisition & Governed Cognitive Adaptation
+
+- Architecture: `docs/architecture/00AR-04_AL-AR04-422_SELF_DIRECTED_LEARNING_ERROR_DRIVEN_SKILL_ACQUISITION_AND_GOVERNED_ADAPTATION.md`.
+- 36 algorithms AL422.01–AL422.36; 53 invariants INV422-01–INV422-53; 10 transient read-only projections; EXP-335 contains 84 authored scenarios T335-001–T335-084.
+- Research dossier 121: self-directed learning, formal and iterative program synthesis, verification-in-the-loop, NIST AI RMF governance and continuous monitoring.
+- Scope: competency gap detection, learning objectives, source admissibility, knowledge extraction, candidate skill construction, sandboxed experiments, error-driven repair, transfer, retention and governed promotion.
+- Non-duplication: AL-422 learns and proposes; AL-421 assesses quality; AL-420 orchestrates; AL-413 governs durable knowledge/policy promotion; AL-386 retains operational risk authority.
+- Owner review NOT_STARTED; runtime learning engine NOT_IMPLEMENTED; skill registry NOT_IMPLEMENTED; sandbox NOT_IMPLEMENTED; SQL schema NOT_IMPLEMENTED; fixtures NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED. GitHub Actions/CI not run.
