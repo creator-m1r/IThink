@@ -485,3 +485,7 @@ Research index registration
 ## Research 223 — End-to-End Cognitive Cycle: Perception, Action, Feedback and Learning
 
 - [Research 223](223_END_TO_END_COGNITIVE_CYCLE_PERCEPTION_ACTION_FEEDBACK_AND_LEARNING.md) — 9 sources on perception–action coupling, active perception, cognitive robotics, distributed sensorimotor control, integrated planning/learning, predictive processing, sim-to-real discrepancy and cumulative adaptation; AL-AR04-631 procedures AL631.68–75.
+
+## Research 224 — Unified Cognitive Coordination, Shared Context and Distributed-State Integrity
+
+- [Research 224](224_UNIFIED_COGNITIVE_COORDINATION_SHARED_CONTEXT_AND_DISTRIBUTED_STATE_INTEGRITY.md) — 9 sources on blackboard/knowledge-source coordination, parallel transactions, distributed cognition, causal event ordering, replicated state convergence and the limits of semantic merge; AL-AR04-632 procedures AL632.01–08.
