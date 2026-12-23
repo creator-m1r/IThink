@@ -14,7 +14,7 @@ The central question is not merely how the brain recognizes a word. It is how li
 
 ## 2. One digital mind; no duplicate language or meaning engine
 
-AL-463 is a scientific capability within AL-073. It does not create a second language agent, semantic database, concept graph, lexicon, translation engine or parallel comprehension pipeline. The cognitive identity remains singular under AL-073.
+AL-463 is a scientific capability within AL-073. It does not create a second language agent, semantic database, concept graph, lexicon, translation engine or parallel comprehension pipeline. One digital mind remains under AL-073; AL-463 adds scientific knowledge, not another cognitive identity.
 
 **Ownership boundaries:**
 - AL-073: one unified digital cognitive identity.
