@@ -1958,3 +1958,14 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Non-duplication: AL-417 supervises observations/feedback; AL-418 forms episodic memory and temporal projections; AL-413 governs promotion of knowledge; AL-415 reasons over retrieved evidence; AL-416 plans using applicability-checked experience.
 - No fabricated recollection, destructive consolidation, similarity-as-identity, unapproved generalization, silent historical rewrite or claim of consciousness.
 - Owner review NOT_STARTED; runtime API/schema inspection NOT_STARTED; SQL schema/runtime NOT_IMPLEMENTED; fixtures NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED. GitHub Actions/CI not run.
+
+
+## AL-AR04-419 — Working Memory, Attention Allocation & Cognitive Context Management
+
+- Architecture: `docs/architecture/00AR-04_AL-AR04-419_WORKING_MEMORY_ATTENTION_ALLOCATION_AND_COGNITIVE_CONTEXT_MANAGEMENT.md`.
+- 36 algorithms AL419.01–AL419.36; 50 invariants INV419-01–INV419-50; 10 transient read-only projections; EXP-332 contains 84 authored scenarios T332-001–T332-084.
+- Research dossier 118: working-memory models, cognitive stability/flexibility, task switching, load management and NIST human-AI context/oversight.
+- Scope: task workspaces, focus allocation, context retrieval/compression/restoration, interruption, task switching, isolation, overload and decision-specific readiness.
+- Non-duplication: AL-418 owns durable episodic memory; AL-419 manages active context and focus; AL-415 reasons; AL-416 plans and authorizes within its scope; AL-417 supervises observations/actions; AL-413 governs durable knowledge/policy changes.
+- No silent truncation, cross-task leakage, self-authorization, action dispatch or unreviewed attention-policy self-modification.
+- Owner review NOT_STARTED; runtime API/schema inspection NOT_STARTED; SQL schema/runtime NOT_IMPLEMENTED; fixtures NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED. GitHub Actions/CI not run.
