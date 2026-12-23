@@ -37,7 +37,7 @@ The planner accepts only an assessment produced by the exact-revision impact ass
 
 The planner does not accept a free-form owner or competency guess. Owner and competency directories are explicit inputs from the trusted deployment configuration. Their entries are identifiers and references, not communication endpoints. No email, webhook, task queue, external service, or network dispatch is performed.
 
-The current implementation uses an in-process typed contract between AL-272-76 and AL-272-77. It computes a deterministic routing_policy_digest over the supplied owner and competency registries and includes that digest in each obligation identity. It does not yet cryptographically seal the complete assessment object or authenticate registry snapshots for cross-process transport. A future persisted review-plan record must pin the assessment digest and exact directory/taxonomy revisions before leaving this trust boundary.
+The current implementation uses an in-process typed contract between AL-272-76 and AL-272-77. It computes a deterministic routing_policy_digest over the supplied owner and competency registries, includes that digest in each obligation identity, and returns the complete exact owner-directory and competency-registry snapshots in the route-plan envelope. AL-272-78 persists these snapshots with the plan in Memory Core. It does not yet cryptographically seal the complete assessment object or authenticate registry snapshots for cross-process transport. A future persisted review-plan record must pin the assessment digest and exact directory/taxonomy revisions before leaving this trust boundary.
 
 ## 4. Versioned DID routing declaration
 
@@ -121,7 +121,7 @@ The boundary is separate from route planning. It requires a `HumanReviewDecision
 
 The boundary can authorize only the later dispatch of that exact review obligation. Even a verified APPROVE result never sets `execution_authorized=true` and never authorizes canonical promotion.
 
-AL-AR04-257 is not reused as a generic review approval API: its current contract is scoped to one-time experiment replay approval. A dedicated implementation of `HumanReviewDecisionVerifier` must be built against an explicitly defined review-decision certificate and ledger contract before review dispatch can be enabled. The current fake verifier in the focused test validates the boundary contract only; it is not cryptographic validation.
+AL-AR04-257 is not reused as a generic review approval API: its current contract is scoped to one-time experiment replay approval. A dedicated implementation of `HumanReviewDecisionVerifier` must be built against an explicitly defined review-decision certificate and ledger contract before review dispatch can be enabled. The current fake verifier in the focused test validates the boundary contract only; it is not cryptographic validation. AL-272-78 persists route-plan snapshots but does not implement signed human-decision verification or dispatch.
 
 ## 6. Deterministic algorithm
 
