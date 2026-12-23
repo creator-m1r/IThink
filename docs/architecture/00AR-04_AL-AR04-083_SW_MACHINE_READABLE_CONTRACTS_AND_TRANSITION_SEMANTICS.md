@@ -44,16 +44,21 @@
 
 ## 3. Состав контракта
 
-Машинно-читаемая схема определяет восемь корневых типов:
+Машинно-читаемая схема определяет тринадцать корневых типов:
 
 1. \`SoftwareChangePackage\` — агрегирующая запись конкретного программного изменения.
 2. \`RepositoryIdentityRecord\` — идентичность репозитория и наблюдения его enforcement-настроек.
 3. \`SourceRevisionBinding\` — точная привязка baseline и candidate source revisions.
 4. \`ChangedArtifactManifest\` — полный состав изменённых исходных объектов.
-5. \`VerificationEvidenceBundle\` — результаты фактически исполненных проверок.
-6. \`HumanDecisionBinding\` — решение человека, привязанное к точному кандидату и scope.
-7. \`BuildProvenanceRecord\` — происхождение конкретных выходов сборки.
-8. \`ReleaseManifest\` — точный состав пакета выпуска.
+5. \`AuthorshipAndContributionRecord\` — человеческий, модельный и инструментальный вклад с provenance.
+6. \`RequirementTraceMap\` — трассировка требований, артефактов, проверок и выходов.
+7. \`ArchitectureImpactClosure\` — затронутые компоненты, домены влияния и receipts владельцев.
+8. \`DependencyAndLicenseManifest\` — зависимости, версии, digests, лицензии, уязвимости и SBOM reference.
+9. \`VerificationEvidenceBundle\` — результаты фактически исполненных проверок.
+10. \`HumanDecisionBinding\` — решение человека, привязанное к точному кандидату и scope.
+11. \`BuildProvenanceRecord\` — происхождение конкретных выходов сборки.
+12. \`MigrationSafetyEnvelope\` — условия, backup, совместимость и границы recovery для миграций.
+13. \`ReleaseManifest\` — точный состав пакета выпуска.
 
 Общие типы \`Digest\`, \`EvidenceRef\`, \`IdentityClaim\`, \`ChangeRecordRef\`, \`RepositoryRef\`, \`RevisionRef\` и \`RecordHeader\` повторно используются через \`$defs\`. Они не являются самостоятельными хранилищами.
 
