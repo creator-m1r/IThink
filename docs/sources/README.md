@@ -516,3 +516,8 @@ Research index registration
 ## Research 233 — Recovery Strategy Semantics, Reversibility, Compensation and Integrity
 
 - [Research 233](233_RECOVERY_STRATEGY_REVERSIBILITY_COMPENSATION_INTEGRITY.md) — 8 source entries covering Microsoft event sourcing and saga patterns, NIST SP 800-34 contingency planning, NIST contingency-planning guidance and Google SRE incident management/graceful degradation. Supports explicit recovery-mode distinctions, append-only compensation, pivot/irreversible boundaries, idempotency scope, degraded-mode limits and recovery evidence; AL-AR04-641.
+
+
+## Research 234 — System-Level Hazard Interaction, Common-Cause Failure and Cumulative Safety Assurance
+
+- [Research 234](234_CROSS_HAZARD_INTERACTION_COMMON_CAUSE_CUMULATIVE_SAFETY.md) — 8 sources covering the MIT STPA Handbook and STAMP materials, ICAO STPA guidance, NASA Fault Tree Handbook, IEC functional-safety guidance, STPA Primer, JCGM GUM and NIST AI RMF. Supports system-level unsafe-interaction analysis, common-cause/dependent failure distinctions, control/feedback constraints, configuration-specific safety evidence and limits on unsupported independence claims; AL-AR04-642.
