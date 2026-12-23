@@ -1,6 +1,6 @@
 # EXP-605 — Argument challenge session protocol validation scenarios
 
-**Parent:** AL-AR04-605. **Procedures:** 40. **Scenarios:** 160. **Execution status:** all NOT_STARTED. **Maturity:** L1 documentary validation plan.
+**Parent:** AL-AR04-605. **Procedures:** 46. **Scenarios:** 184. **Execution status:** all NOT_STARTED. **Maturity:** L1 documentary validation plan.
 
 Each scenario requires a fixture, protocol version, exact canonical references, event log, participant/role snapshot, state-transition trace, expected receipt, privacy/access accounting and reviewer disposition. The scenarios below are specifications, not executed tests.
 
