@@ -674,3 +674,6 @@ README roadmap registration
 
 ## AL-AR04-554 — Autonomous Scientific Inquiry, Experimental Design and Evidence Discovery
 - [AL-AR04-554 — научное исследование, экспериментальный дизайн и обнаружение свидетельств](docs/architecture/00AR-04_AL-AR04-554_AUTONOMOUS_SCIENTIFIC_INQUIRY_EXPERIMENTAL_DESIGN_EVIDENCE_DISCOVERY.md) — 40 процедур, 250 инвариантов, 15 read-only views, EXP-554 (84 сценария, все NOT_STARTED), Research 142 (24 источника). L1 documentary specification; depends on AL-553.
+
+## AL-AR04-555 — Unified Knowledge Integration, Scientific Theory Formation and Worldview
+- [AL-AR04-555 — интеграция знаний, формирование научных теорий и единая картина мира](docs/architecture/00AR-04_AL-AR04-555_UNIFIED_KNOWLEDGE_INTEGRATION_SCIENTIFIC_THEORY_FORMATION_WORLDVIEW.md) — 40 процедур, 250 инвариантов, 15 read-only views, EXP-555 (84 сценария, все NOT_STARTED), Research 143 (24 источника). L1 documentary specification; depends on AL-554.
