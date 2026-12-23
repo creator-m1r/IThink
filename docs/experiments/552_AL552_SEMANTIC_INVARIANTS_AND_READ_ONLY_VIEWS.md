@@ -197,3 +197,128 @@
 | concept_revision_view | изменения определений, split/merge, supersession и история |
 | knowledge_gap_view | недостающие определения, примеры, контрпримеры, единицы и контекст |
 | semantic_evaluation_view | наборы задач, метрики, распределение ошибок, abstention и domain shift |
+- **INV-552-176** [Formal scope, typed graph and inference governance] Concept identifiers are stable across label changes unless a governed split or merge occurs.
+- **INV-552-177** [Formal scope, typed graph and inference governance] Concept candidate identifiers are distinct from canonical concept identifiers.
+- **INV-552-178** [Formal scope, typed graph and inference governance] Concept merge records equivalence criteria and rejected alternatives.
+- **INV-552-179** [Formal scope, typed graph and inference governance] Concept split records the evidence that distinguishes resulting concepts.
+- **INV-552-180** [Formal scope, typed graph and inference governance] Definition scope includes discipline, jurisdiction or technical domain where applicable.
+- **INV-552-181** [Formal scope, typed graph and inference governance] Definition scope includes population or object class where applicable.
+- **INV-552-182** [Formal scope, typed graph and inference governance] Definition scope includes operating regime where applicable.
+- **INV-552-183** [Formal scope, typed graph and inference governance] Definition scope includes measurement conditions where applicable.
+- **INV-552-184** [Formal scope, typed graph and inference governance] A definition may be partial and explicitly incomplete.
+- **INV-552-185** [Formal scope, typed graph and inference governance] An informal definition is not silently treated as a formal axiom.
+- **INV-552-186** [Formal scope, typed graph and inference governance] Formal axioms are distinguished from empirical regularities.
+- **INV-552-187** [Formal scope, typed graph and inference governance] Empirical regularities retain their observation domain.
+- **INV-552-188** [Formal scope, typed graph and inference governance] Conventional definitions are distinguished from discovered categories.
+- **INV-552-189** [Formal scope, typed graph and inference governance] A concept label cannot override contradictory definition content.
+- **INV-552-190** [Formal scope, typed graph and inference governance] Concept labels preserve original script and notation where relevant.
+- **INV-552-191** [Formal scope, typed graph and inference governance] Attribute provenance distinguishes directly stated from inferred values.
+- **INV-552-192** [Formal scope, typed graph and inference governance] Derived attributes identify the derivation rule and inputs.
+- **INV-552-193** [Formal scope, typed graph and inference governance] Attribute confidence is not copied from the concept-level confidence.
+- **INV-552-194** [Formal scope, typed graph and inference governance] Attribute cardinality constraints are explicit.
+- **INV-552-195** [Formal scope, typed graph and inference governance] Mutually exclusive attributes declare their exclusivity conditions.
+- **INV-552-196** [Formal scope, typed graph and inference governance] Attribute dependencies are represented when one value constrains another.
+- **INV-552-197** [Formal scope, typed graph and inference governance] Attribute inheritance states whether it is strict or defeasible.
+- **INV-552-198** [Formal scope, typed graph and inference governance] Inherited attributes retain the parent definition lineage.
+- **INV-552-199** [Formal scope, typed graph and inference governance] Conflicting inherited attributes remain visible.
+- **INV-552-200** [Formal scope, typed graph and inference governance] Unknown units block unsupported numerical comparison.
+- **INV-552-201** [Formal scope, typed graph and inference governance] Relation arity is explicit for relations with more than two participants.
+- **INV-552-202** [Formal scope, typed graph and inference governance] N-ary relations preserve participant roles.
+- **INV-552-203** [Formal scope, typed graph and inference governance] Event roles are not collapsed into untyped edges.
+- **INV-552-204** [Formal scope, typed graph and inference governance] Relation applicability conditions are machine-readable where feasible.
+- **INV-552-205** [Formal scope, typed graph and inference governance] Relation temporal granularity is explicit where material.
+- **INV-552-206** [Formal scope, typed graph and inference governance] Relation provenance distinguishes direct statement from inferred relation.
+- **INV-552-207** [Formal scope, typed graph and inference governance] Relation confidence calibration is relation-type specific.
+- **INV-552-208** [Formal scope, typed graph and inference governance] Relation update preserves prior edge versions.
+- **INV-552-209** [Formal scope, typed graph and inference governance] A relation's absence is not evidence of its negation by default.
+- **INV-552-210** [Formal scope, typed graph and inference governance] Open-world and closed-world assumptions are explicitly scoped.
+- **INV-552-211** [Formal scope, typed graph and inference governance] Graph projection does not become a second canonical knowledge store.
+- **INV-552-212** [Formal scope, typed graph and inference governance] Graph query results identify source snapshot/version.
+- **INV-552-213** [Formal scope, typed graph and inference governance] Graph traversal records path constraints.
+- **INV-552-214** [Formal scope, typed graph and inference governance] Path composition does not assume arbitrary relation composition is valid.
+- **INV-552-215** [Formal scope, typed graph and inference governance] Semantic graph materialization is reproducible from canonical records and rules.
+- **INV-552-216** [Formal scope, typed graph and inference governance] Graph summarization retains references to omitted substructures.
+- **INV-552-217** [Formal scope, typed graph and inference governance] Graph pruning records criteria and excluded nodes/edges.
+- **INV-552-218** [Formal scope, typed graph and inference governance] Cycles are reported according to relation-specific constraints.
+- **INV-552-219** [Formal scope, typed graph and inference governance] Graph connectivity is not treated as proof of semantic relevance.
+- **INV-552-220** [Formal scope, typed graph and inference governance] Graph density is not treated as concept completeness.
+- **INV-552-221** [Formal scope, typed graph and inference governance] Scope resolution records the selected parse and competing parses.
+- **INV-552-222** [Formal scope, typed graph and inference governance] Ambiguous quantifier scope remains unresolved when evidence is insufficient.
+- **INV-552-223** [Formal scope, typed graph and inference governance] Negation propagation follows explicit scope rules.
+- **INV-552-224** [Formal scope, typed graph and inference governance] Double negation is not simplified across modal boundaries without proof.
+- **INV-552-225** [Formal scope, typed graph and inference governance] Conditional claims distinguish necessary and sufficient conditions.
+- **INV-552-226** [Formal scope, typed graph and inference governance] Counterfactual conditionals are distinct from ordinary conditionals.
+- **INV-552-227** [Formal scope, typed graph and inference governance] Deontic operators preserve authority source and jurisdiction.
+- **INV-552-228** [Formal scope, typed graph and inference governance] Permission is scoped to actor, action, object and context.
+- **INV-552-229** [Formal scope, typed graph and inference governance] Prohibition is scoped to actor, action, object and context.
+- **INV-552-230** [Formal scope, typed graph and inference governance] Capability claims are not inferred from permission claims.
+- **INV-552-231** [Formal scope, typed graph and inference governance] Deduction rules declare soundness assumptions and domain limits.
+- **INV-552-232** [Formal scope, typed graph and inference governance] Nonmonotonic rules identify their defeaters.
+- **INV-552-233** [Formal scope, typed graph and inference governance] Rule priority and conflict resolution are explicit.
+- **INV-552-234** [Formal scope, typed graph and inference governance] Default inheritance can be retracted when an exception is found.
+- **INV-552-235** [Formal scope, typed graph and inference governance] Inference depth and branching budgets are bounded.
+- **INV-552-236** [Formal scope, typed graph and inference governance] Inference timeout yields partial/unknown status, not fabricated completion.
+- **INV-552-237** [Formal scope, typed graph and inference governance] Proof or support trace is preserved for accepted conclusions.
+- **INV-552-238** [Formal scope, typed graph and inference governance] Probabilistic support does not masquerade as deductive proof.
+- **INV-552-239** [Formal scope, typed graph and inference governance] Multiple dependent premises are not counted as independent evidence.
+- **INV-552-240** [Formal scope, typed graph and inference governance] Inference result is invalidated when a premise version changes.
+- **INV-552-241** [Formal scope, typed graph and inference governance] Category criteria declare whether they are necessary, sufficient or heuristic.
+- **INV-552-242** [Formal scope, typed graph and inference governance] Classification supports explicit unknown and out-of-scope labels.
+- **INV-552-243** [Formal scope, typed graph and inference governance] Multiple class membership is allowed where categories are not exclusive.
+- **INV-552-244** [Formal scope, typed graph and inference governance] Disjointness constraints are evidence-backed and scoped.
+- **INV-552-245** [Formal scope, typed graph and inference governance] Category prototypes are not authoritative membership rules.
+- **INV-552-246** [Formal scope, typed graph and inference governance] Category discovery avoids circular feature selection.
+- **INV-552-247** [Formal scope, typed graph and inference governance] Class imbalance is considered in category evaluation.
+- **INV-552-248** [Formal scope, typed graph and inference governance] Negative examples represent near-boundary and hard-negative cases.
+- **INV-552-249** [Formal scope, typed graph and inference governance] Novel category proposal records competing existing categories.
+- **INV-552-250** [Formal scope, typed graph and inference governance] Category approval does not occur solely from model confidence.
+- **INV-552-251** [Formal scope, typed graph and inference governance] Analogy source and target domains are explicit.
+- **INV-552-252** [Formal scope, typed graph and inference governance] Analogy mapping preserves relation direction and participant roles.
+- **INV-552-253** [Formal scope, typed graph and inference governance] Analogy identifies unmatched source relations.
+- **INV-552-254** [Formal scope, typed graph and inference governance] Analogy identifies target relations without source counterparts.
+- **INV-552-255** [Formal scope, typed graph and inference governance] Analogy distinguishes structural mapping from metaphorical wording.
+- **INV-552-256** [Formal scope, typed graph and inference governance] Analogical inference labels transferred claims as hypotheses.
+- **INV-552-257** [Formal scope, typed graph and inference governance] Analogical transfer includes a search for disconfirming cases.
+- **INV-552-258** [Formal scope, typed graph and inference governance] Transfer requires unit compatibility for quantitative relations.
+- **INV-552-259** [Formal scope, typed graph and inference governance] Transfer requires causal mechanism compatibility when causal claims are transferred.
+- **INV-552-260** [Formal scope, typed graph and inference governance] Domain experts or validated evidence govern high-impact transfer.
+- **INV-552-261** [Formal scope, typed graph and inference governance] Revision records actor or process responsible for change.
+- **INV-552-262** [Formal scope, typed graph and inference governance] Revision records reason, evidence and affected scope.
+- **INV-552-263** [Formal scope, typed graph and inference governance] Supersession does not imply the old definition was always false.
+- **INV-552-264** [Formal scope, typed graph and inference governance] Concurrent revisions retain both proposals until conflict resolution.
+- **INV-552-265** [Formal scope, typed graph and inference governance] Canonical synchronization has explicit transaction boundary.
+- **INV-552-266** [Formal scope, typed graph and inference governance] Partial synchronization can be resumed idempotently.
+- **INV-552-267** [Formal scope, typed graph and inference governance] Cache invalidation follows changed semantic dependencies.
+- **INV-552-268** [Formal scope, typed graph and inference governance] Historical query returns the definition valid at requested time.
+- **INV-552-269** [Formal scope, typed graph and inference governance] Audit records rejected as well as accepted merge candidates.
+- **INV-552-270** [Formal scope, typed graph and inference governance] Human correction can be appealed or superseded with provenance.
+- **INV-552-271** [Formal scope, typed graph and inference governance] Evaluation separates exact-match from semantic equivalence.
+- **INV-552-272** [Formal scope, typed graph and inference governance] Evaluation uses independent annotation where practical.
+- **INV-552-273** [Formal scope, typed graph and inference governance] Annotation disagreements are retained and adjudication documented.
+- **INV-552-274** [Formal scope, typed graph and inference governance] Evaluation includes compositional depth strata.
+- **INV-552-275** [Formal scope, typed graph and inference governance] Evaluation includes rare relation types.
+- **INV-552-276** [Formal scope, typed graph and inference governance] Evaluation includes nested quantifier and modal scope.
+- **INV-552-277** [Formal scope, typed graph and inference governance] Evaluation includes long-distance reference resolution.
+- **INV-552-278** [Formal scope, typed graph and inference governance] Evaluation includes cross-sentence and cross-document context.
+- **INV-552-279** [Formal scope, typed graph and inference governance] Evaluation includes technical notation and symbol-rich definitions.
+- **INV-552-280** [Formal scope, typed graph and inference governance] Evaluation includes mixed natural language and formal expressions.
+- **INV-552-281** [Formal scope, typed graph and inference governance] Evaluation measures counterexample detection sensitivity.
+- **INV-552-282** [Formal scope, typed graph and inference governance] Evaluation measures false rejection of valid atypical instances.
+- **INV-552-283** [Formal scope, typed graph and inference governance] Evaluation measures overgeneralization into out-of-scope domains.
+- **INV-552-284** [Formal scope, typed graph and inference governance] Evaluation reports performance by domain and language.
+- **INV-552-285** [Formal scope, typed graph and inference governance] Evaluation reports calibration by concept/relation family.
+- **INV-552-286** [Formal scope, typed graph and inference governance] Evaluation checks explanation trace completeness against gold premises.
+- **INV-552-287** [Formal scope, typed graph and inference governance] Evaluation checks provenance retention through normalization and composition.
+- **INV-552-288** [Formal scope, typed graph and inference governance] Evaluation includes version migration and rollback cases.
+- **INV-552-289** [Formal scope, typed graph and inference governance] Evaluation includes adversarially conflicting source definitions.
+- **INV-552-290** [Formal scope, typed graph and inference governance] Evaluation includes incomplete, noisy and contradictory input.
+- **INV-552-291** [Formal scope, typed graph and inference governance] Semantic outputs expose limitations to downstream planning.
+- **INV-552-292** [Formal scope, typed graph and inference governance] Downstream consumers can query the applicable definition version.
+- **INV-552-293** [Formal scope, typed graph and inference governance] Downstream consumers can inspect unresolved ambiguity.
+- **INV-552-294** [Formal scope, typed graph and inference governance] Downstream consumers cannot treat heuristic classifications as verified facts.
+- **INV-552-295** [Formal scope, typed graph and inference governance] Semantic interpretation cannot override explicit safety constraints.
+- **INV-552-296** [Formal scope, typed graph and inference governance] Semantic inference cannot grant access to restricted records.
+- **INV-552-297** [Formal scope, typed graph and inference governance] Semantic graph queries respect source-level access permissions.
+- **INV-552-298** [Formal scope, typed graph and inference governance] Sensitive concept inference is minimized to the stated purpose.
+- **INV-552-299** [Formal scope, typed graph and inference governance] Retention policy applies to source evidence and derived semantic records.
+- **INV-552-300** [Formal scope, typed graph and inference governance] No semantic confidence score implies consciousness or subjective experience.
