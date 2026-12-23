@@ -250,3 +250,6 @@
 
 
 - [118_WORKING_MEMORY_ATTENTION_ALLOCATION_AND_COGNITIVE_CONTEXT_MANAGEMENT.md](118_WORKING_MEMORY_ATTENTION_ALLOCATION_AND_COGNITIVE_CONTEXT_MANAGEMENT.md) — working memory, attention allocation, task switching, context restoration and cognitive context governance (AL-AR04-419).
+
+
+- [119_EXECUTIVE_CONTROL_COGNITIVE_COORDINATION_AND_REASONING_ORCHESTRATION.md](119_EXECUTIVE_CONTROL_COGNITIVE_COORDINATION_AND_REASONING_ORCHESTRATION.md) — executive control, cognitive workflow coordination, impasse handling, disagreement, verification and unified reasoning orchestration (AL-AR04-420).
