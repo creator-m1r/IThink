@@ -110,7 +110,7 @@ A verified snapshot means that the stored assessment envelope and its declared p
 - tests/al272_81_scientific_assessment_snapshot.php
 - docs/experiments/205_AL272_81_SCIENTIFIC_ASSESSMENT_SNAPSHOT_VALIDATION_PLAN.md
 
-The focused harness contains 32 authored assertions (NOT_RUN). EXP-205 contains 26 planned scenarios (NOT_STARTED).
+The focused harness contains 34 authored assertions (NOT_RUN). EXP-205 contains 26 planned scenarios (NOT_STARTED).
 
 ## 9. Acceptance invariants
 
@@ -127,19 +127,20 @@ The focused harness contains 32 authored assertions (NOT_RUN). EXP-205 contains 
 11. Every graph path is continuous and has matching endpoints.
 12. Graph and assessment counts match actual content.
 13. Complete/incomplete assessment status is internally consistent.
-14. Every graph manifest reference has an exact provenance entry.
-15. Manifest hashes match graph edge hashes.
-16. Duplicate and unused manifest provenance entries are rejected.
-17. At least one algorithm artifact declaration is required.
-18. Algorithm declarations include repository, commit, path, version and source hash.
-19. Execution parameters and initiating actor are retained.
-20. Exact retries are idempotent.
-21. Deterministic identity collisions are never overwritten.
-22. Exact reads never fall back to latest revision.
-23. Oversized snapshots are rejected.
-24. Exact revision one remains readable after a later revision is appended.
-25. No scientific truth, approval, dispatch or execution authority is changed.
-26. Stored verification is not represented as scientific validation or publisher authentication.
+14. Every graph edge contains an exact dependency-manifest record ID, revision and hash.
+15. Every graph manifest reference has an exact provenance entry.
+16. Manifest hashes match graph edge hashes.
+17. Duplicate and unused manifest provenance entries are rejected.
+18. At least one algorithm artifact declaration is required.
+19. Algorithm declarations include repository, commit, path, version and source hash.
+20. Execution parameters and initiating actor are retained.
+21. Exact retries are idempotent.
+22. Deterministic identity collisions are never overwritten.
+23. Exact reads never fall back to latest revision.
+24. Oversized snapshots are rejected.
+25. Exact revision one remains readable after a later revision is appended.
+26. No scientific truth, approval, dispatch or execution authority is changed.
+27. Stored verification is not represented as scientific validation or publisher authentication.
 
 ## 10. Verification state
 
