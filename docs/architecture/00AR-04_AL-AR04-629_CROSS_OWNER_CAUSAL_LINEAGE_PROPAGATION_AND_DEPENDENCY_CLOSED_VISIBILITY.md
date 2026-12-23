@@ -33,7 +33,7 @@ AL-629 defines the missing **cross-owner causal lineage propagation and dependen
 | AL-628 | One owner implementation/interface guarantee profile | Does this owner conform to its declared local snapshot guarantee? | Does not prove end-to-end causal closure across multiple owners. |
 | **AL-629** | One causal operation lineage and its descendant visibility path | Did every required causal dependency survive each owner boundary and become visible before its dependent descendant? | Does not own canonical state, event history, context assembly or transaction publication. |
 
-The distinction is not that AL-629 creates another dependency graph. It uses exact owner-native operation, version and provenance references. Its unique responsibility is the **protocol semantics connecting operation lineage to visibility obligations across independently owned systems**.
+The distinction is not that AL-629 creates another dependency graph. It uses exact owner-native operation, version and provenance references from AL-050/130/145/182/183. AL-610's scientific evidence dependence remains a different relation type. Its unique responsibility is the **protocol semantics connecting operation lineage to visibility obligations across independently owned systems**.
 
 ## 3. Causal semantics
 
@@ -103,8 +103,8 @@ These are not confidence scores and do not authorize actions. A transport ACK is
 
 ## 7. Canonical ownership and boundaries
 
-- **AL-130/145/182/183 and AL-050:** canonical event, trace, provenance and evidence lineage. AL-629 references their records; it creates no parallel graph or event ledger.
-- **AL-610:** evidence graph interoperability and dependence/independence semantics. AL-629 distinguishes evidence dependency from operation causality.
+- **AL-050, AL-130, AL-145, AL-182 and AL-183:** canonical event, trace, provenance, causal/derivation lineage and integrity records. AL-629 references their records; it creates no parallel graph or event ledger.
+- **AL-610:** interoperability of AL-520's Evidence Dependency Graph and AL-566's Evidence Independence Graph. Those are evidence-generation dependencies and independence relations; AL-629 does not reinterpret them as runtime operation-causality edges. An operation's reads-from or message dependency requires its own exact operation/version evidence.
 - **AL-614:** task-scoped CCE/CCA/CAS and causal closure; consumes CCVR as evidence for one context assembly.
 - **AL-615:** exact reasoning input binding and actual consumption; consumes exact CCVR and owner versions.
 - **AL-627:** revision transaction publication, participant ordering and recovery. AL-629 references transaction lineage when an operation is part of a revision.
