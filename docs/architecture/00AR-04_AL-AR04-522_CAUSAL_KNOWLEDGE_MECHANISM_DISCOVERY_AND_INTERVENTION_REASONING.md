@@ -417,3 +417,8 @@ AL-527 uses AL-522 for causal mechanism, intervention and counterfactual interpr
 ## AL-528 interface — causal error attribution
 
 AL-528 delegates causal mechanism, intervention and counterfactual semantics to AL-522. Error recurrence, temporal order and correlation do not establish root cause. Candidate causal lessons require mechanism and identification evidence appropriate to their domain; counterfactual reconstructions remain hypothetical.
+
+
+## AL-529 interface — causal structure in procedural skills
+
+AL-529 may encode causal rationale and mechanism preconditions in skill contracts, while AL-522 retains causal identification, intervention and counterfactual semantics. Correlation between a procedure and success does not prove that every step is causally necessary.
