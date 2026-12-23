@@ -467,3 +467,8 @@ AL-527 identifies which uncertainty could change a choice and submits a bounded 
 ## AL-528 interface — targeted information acquisition
 
 AL-528 identifies observations that could discriminate between error explanations and requests them through AL-524. AL-524 retains attention allocation, source/sensor selection and acquisition governance. A learning objective cannot bypass consent, privacy, licensing, resource or action authorization constraints.
+
+
+## AL-529 interface — acquiring skill evidence
+
+AL-529 identifies missing demonstrations, observations and assessment cases and requests them through AL-524. AL-524 retains attention and acquisition governance. A skill-learning objective cannot bypass consent, privacy, licensing, safety, resource or action authorization.
