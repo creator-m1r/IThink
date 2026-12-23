@@ -851,3 +851,8 @@ AL-144 получает:
 ## AL-515 interface contract — explanation package lineage
 
 AL-144 remains owner of causal modeling of actual internal computation, decision provenance, runtime traces, replay, intervention and counterfactual analysis. AL-515 consumes exact AL-144 trace and replay receipts when explaining an IThink internal computation or decision. It may present a read-only, task-scoped claim-to-trace projection, but it does not construct a second runtime causal graph, infer actual execution from static source code, fill missing events with plausible narrative or certify an unobserved mechanism. If trace coverage is incomplete, the dossier exposes the exact missing span and limits the explanation to what the recorded evidence supports. External-world causal explanations remain with AL-100 and domain causal owners.
+
+
+## AL-516 interface — runtime provenance
+
+AL-516 may consume actual execution/event ordering only from AL-144 revision-pinned traces. A displayed explanatory sequence is not an execution trace. AL-516 MUST label narrative, pedagogical and navigation ordering separately and MUST NOT reconstruct events absent from the authoritative trace.
