@@ -546,3 +546,8 @@ README roadmap registration
 ## README roadmap registration
 
 - [AL-AR04-520 — накопительный синтез свидетельств и консолидация научных знаний](docs/architecture/00AR-04_AL-AR04-520_CUMULATIVE_EVIDENCE_SYNTHESIS_AND_SCIENTIFIC_KNOWLEDGE_CONSOLIDATION_ASSURANCE.md) — 36 процедур, 100 инвариантов, 8 read-only views, EXP-520 (72 сценария), Research 108 (12 источников); distinguishes artifacts/reports/studies/results, maps dependence and overlap, qualifies heterogeneity/conflicts/missing evidence, and routes versioned consolidation proposals to canonical owners. L1; scenarios NOT_STARTED; depends on unmerged AL-519.
+
+
+## README roadmap registration
+
+- [AL-AR04-521 — обнаружение противоречий знаний, контекстное согласование и контроль целостности](docs/architecture/00AR-04_AL-AR04-521_KNOWLEDGE_CONTRADICTION_DETECTION_CONTEXTUAL_RECONCILIATION_AND_COHERENCE_ASSURANCE.md) — 36 процедур, 110 инвариантов, 8 read-only views, EXP-521 (72 сценария), Research 109 (12 источников); classifies formal/contextual/temporal/semantic/measurement/modality/model conflicts, uses scoped four-valued information states and non-explosive inference containment, and routes revisions to canonical owners. L1; scenarios NOT_STARTED; depends on unmerged AL-520.
