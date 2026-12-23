@@ -481,3 +481,8 @@ AL-527 owns deliberation and choice status; AL-526 owns goal formation, hierarch
 ## AL-528 interface — plan outcome and executive learning
 
 AL-528 consumes AL-526 goal, plan and monitoring traces to distinguish plan-design error, changed conditions, resource mismatch and execution deviation. AL-526 retains goal formation, plan decomposition and executive replanning. AL-528 may propose a lesson but cannot silently rewrite goals or plans.
+
+
+## AL-529 interface — skill use in plans and executive control
+
+AL-529 exposes skill contracts, prerequisites, estimated resources and applicability to AL-526. AL-526 retains goals, plans, scheduling, interruption and replanning. Skill selection does not override goal priority, global resource budget or executive stop decisions.
