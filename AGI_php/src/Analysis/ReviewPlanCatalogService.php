@@ -16,6 +16,8 @@ final class ReviewPlanCatalogService
 {
     public const DEFAULT_MAX_RECORDS = 1000;
     public const MAX_RECORDS = 9999;
+    public const DEFAULT_MAX_TOTAL_BYTES = 67108864;
+    public const MAX_TOTAL_BYTES = 536870912;
 
     public function __construct(
         private readonly MemoryRepository $memory,
@@ -26,10 +28,15 @@ final class ReviewPlanCatalogService
     /**
      * @return array<string,mixed>
      */
-    public function catalog(int $maxRecords = self::DEFAULT_MAX_RECORDS): array
-    {
+    public function catalog(
+        int $maxRecords = self::DEFAULT_MAX_RECORDS,
+        int $maxTotalBytes = self::DEFAULT_MAX_TOTAL_BYTES
+    ): array {
         if ($maxRecords < 1 || $maxRecords > self::MAX_RECORDS) {
             throw new InvalidArgumentException('AL27279_CATALOG_LIMIT_INVALID');
+        }
+        if ($maxTotalBytes < 1 || $maxTotalBytes > self::MAX_TOTAL_BYTES) {
+            throw new InvalidArgumentException('AL27279_CATALOG_BYTE_BUDGET_INVALID');
         }
 
         // Fetch one extra row to distinguish a complete result from truncation.
@@ -46,6 +53,7 @@ final class ReviewPlanCatalogService
         $records = [];
         $groups = [];
         $diagnostics = [];
+        $bytesExamined = 0;
         foreach ($rows as $metadata) {
             $recordId = $metadata['record_id'];
             $version = $metadata['version_no'];
@@ -74,7 +82,28 @@ final class ReviewPlanCatalogService
                 continue;
             }
 
-            $canonicalHash = hash('sha256', MemoryRepository::encodeCanonical($exact['content'] ?? []));
+            $canonicalJson = MemoryRepository::encodeCanonical($exact['content'] ?? []);
+            $canonicalBytes = strlen($canonicalJson);
+            if ($bytesExamined + $canonicalBytes > $maxTotalBytes) {
+                $records[] = [
+                    'record_id' => $recordId,
+                    'revision_id' => $version,
+                    'status' => 'CATALOG_BYTE_BUDGET_NOT_PROCESSED',
+                    'verification' => 'NOT_VERIFIED',
+                ];
+                $diagnostics[] = [
+                    'code' => 'CATALOG_BYTE_BUDGET_EXCEEDED',
+                    'record_id' => $recordId,
+                    'revision_id' => $version,
+                    'bytes_examined' => $bytesExamined,
+                    'next_revision_bytes' => $canonicalBytes,
+                    'max_total_bytes' => $maxTotalBytes,
+                ];
+                $truncated = true;
+                break;
+            }
+            $bytesExamined += $canonicalBytes;
+            $canonicalHash = hash('sha256', $canonicalJson);
             $metadataMatches = ($exact['record_id'] ?? null) === $recordId
                 && ($exact['record_type'] ?? null) === ReviewPlanPersistenceService::RECORD_TYPE
                 && ($exact['namespace_key'] ?? null) === ReviewPlanPersistenceService::MEMORY_NAMESPACE
@@ -193,6 +222,8 @@ final class ReviewPlanCatalogService
                 'record_type' => ReviewPlanPersistenceService::RECORD_TYPE,
                 'namespace' => ReviewPlanPersistenceService::MEMORY_NAMESPACE,
                 'max_records' => $maxRecords,
+                'max_total_bytes' => $maxTotalBytes,
+                'bytes_examined' => $bytesExamined,
                 'truncated' => $truncated,
             ],
             'counts' => [
