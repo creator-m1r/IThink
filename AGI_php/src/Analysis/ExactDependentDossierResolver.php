@@ -128,8 +128,14 @@ final class ExactDependentDossierResolver
                 || count($requirement)!==4
                 || array_diff(array_keys($requirement),['requirement_id','review_type','competency_ids','reason_code'])!==[]
                 || !is_string($requirement['requirement_id']??null) || trim($requirement['requirement_id'])===''
-                || !is_string($requirement['review_type']??null) || trim($requirement['review_type'])===''
-                || !is_string($requirement['reason_code']??null) || trim($requirement['reason_code'])===''
+                || !is_string($requirement['review_type']??null)
+                || !in_array($requirement['review_type'],[
+                    'SOURCE_REVALIDATION','CAUSAL_REVIEW','STATISTICAL_REVIEW',
+                    'DEDUCTIVE_REVIEW','DOMAIN_REVIEW','HYPOTHESIS_REVIEW',
+                    'RIGHTS_REVIEW','DATA_QUALITY_REVIEW',
+                ],true)
+                || !is_string($requirement['reason_code']??null)
+                || preg_match('/\\A[A-Z0-9_]{3,96}\\z/',$requirement['reason_code'])!==1
                 || !is_array($requirement['competency_ids']??null)
                 || !array_is_list($requirement['competency_ids'])) {
                 return ['status'=>'DECLARATION_INVALID','declaration'=>null,'invalid_position'=>$position];
