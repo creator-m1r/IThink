@@ -689,3 +689,6 @@ README roadmap registration
 
 ## AL-AR04-559 — Unified Attention, Working Memory and Cognitive Resource Allocation
 - [AL-AR04-559 — внимание, рабочая память и распределение вычислительных ресурсов](docs/architecture/00AR-04_AL-AR04-559_UNIFIED_ATTENTION_WORKING_MEMORY_COGNITIVE_RESOURCE_ALLOCATION.md) — 40 процедур, 250 инвариантов, 15 read-only views, EXP-559 (84 сценария, все NOT_STARTED), Research 147 (24 источника). L1 documentary specification; depends on AL-558.
+
+## AL-AR04-560 — Unified Cognitive Cycles
+- [AL-AR04-560 — единые когнитивные циклы](docs/architecture/00AR-04_AL-AR04-560_UNIFIED_COGNITIVE_CYCLES_GLOBAL_INTEGRATION_COHERENT_THOUGHT_EXECUTION.md) — 40 процедур, 250 инвариантов, 15 read-only views, EXP-560 (120 сценариев, NOT_STARTED), Research 148 (24 источника). L1; depends on AL-559.
