@@ -159,3 +159,5 @@
 - [77_CROSS_FORMALISM_COUNTERFACTUAL_SEMANTICS_EQUIVALENCE_AND_TRANSPORT.md](77_CROSS_FORMALISM_COUNTERFACTUAL_SEMANTICS_EQUIVALENCE_AND_TRANSPORT.md) — формальные различия SCM и potential outcomes, уровни контрфактической эквивалентности, cross-domain counterfactual transport и ограничения межформального преобразования; AL-AR04-378.
 
 - [78_REPLICATION_DIAGNOSTICITY_INDEPENDENT_EVIDENCE_AND_MECHANISM_CONFIRMATION.md](78_REPLICATION_DIAGNOSTICITY_INDEPENDENT_EVIDENCE_AND_MECHANISM_CONFIRMATION.md) — computational reproducibility vs scientific replicability, diagnosticity prior claims, dependence across studies, preregistration limitations, selective reporting and phenomenon/mechanism confirmation boundaries; AL-AR04-379.
+
+- [79_MECHANISM_EVIDENCE_QUALITY_AND_FEATURE_LEVEL_CONFIRMATION.md](79_MECHANISM_EVIDENCE_QUALITY_AND_FEATURE_LEVEL_CONFIRMATION.md) — механизм как организованные сущности и активности; feature-level доказательства; оценка методов, реализации и стабильности результатов; роль симуляций, противодействующих процессов и ограничений механистических утверждений; AL-AR04-380.
