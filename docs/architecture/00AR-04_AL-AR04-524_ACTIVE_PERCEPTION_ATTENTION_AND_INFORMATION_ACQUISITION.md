@@ -447,3 +447,13 @@ AL-524 is an L1 documentary architecture specification. Invariants and scenarios
 ## AL-525 interface — from attended information to memory
 
 AL-524 determines attention and acquisition priorities; AL-525 determines what is encoded, linked, consolidated, retrieved and retained under memory governance. Attention priority does not guarantee durable encoding. Encoding preserves AL-524 acquisition provenance, permissions and gap context. Retrieval failures and stale memory needs may be returned to AL-524 as information gaps.
+
+
+## AL-526 interface — executive allocation of attention and information requests
+
+AL-526 identifies decision-relevant information gaps in goals/plans and submits bounded acquisition requests to AL-524. AL-524 retains attention allocation and acquisition method/source/sensor choice. AL-526 may prioritize the question and deadline but cannot bypass source access, privacy, acquisition cost or authorization policy. Information acquisition results update plan assumptions only through qualified provenance.
+
+
+## AL-526 interface — executive allocation of attention and information requests
+
+AL-526 identifies decision-relevant information gaps in goals/plans and submits bounded acquisition requests to AL-524. AL-524 retains attention allocation and acquisition method/source/sensor choice. AL-526 may prioritize the question and deadline but cannot bypass source access, privacy, acquisition cost or authorization policy. Information acquisition results update plan assumptions only through qualified provenance.

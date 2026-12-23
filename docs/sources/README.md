@@ -194,3 +194,8 @@ Research index registration
 ## Research 113 — Memory Formation, Consolidation, Retrieval and Forgetting Governance
 
 - [Research 113 — Memory Formation, Consolidation, Retrieval and Forgetting Governance](113_MEMORY_FORMATION_CONSOLIDATION_RETRIEVAL_AND_FORGETTING_GOVERNANCE.md) — 12 references on episodic and semantic memory, consolidation, reconstructive retrieval, reconsolidation, forgetting and long-term memory evaluation.
+
+
+## Research 114 — Goal Formation, Hierarchical Planning and Executive Control
+
+- [Research 114 — Goal Formation, Hierarchical Planning and Executive Control](114_GOAL_FORMATION_HIERARCHICAL_PLANNING_AND_EXECUTIVE_CONTROL.md) — 12 references on cognitive control, goal pursuit, hierarchical/automated planning, task switching, metareasoning and plan evaluation.

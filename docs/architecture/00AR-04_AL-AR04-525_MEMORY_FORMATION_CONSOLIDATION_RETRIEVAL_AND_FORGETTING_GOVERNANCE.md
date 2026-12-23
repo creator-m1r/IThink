@@ -464,3 +464,13 @@ AL-525 is not a duplicate world model, unrestricted transcript archive, vector-s
 ## 16. Maturity and verification boundary
 
 AL-525 is an L1 documentary architecture specification. Invariants and scenarios are proposed assurance obligations, not runtime evidence. No memory engine, vector database, SQL schema/migration, embedding pipeline, automated consolidation, deletion service, runtime integration, autonomous skill mutation, CI or GitHub Actions validation is claimed or introduced.
+
+
+## AL-526 interface — goals, plans and prospective memory
+
+AL-526 owns current goal formation, qualification, prioritization, hierarchical decomposition, plan selection and executive monitoring. AL-525 retains memory lifecycle and prospective-intention records. Goal/plan revisions, interruption checkpoints, execution episodes and verified lessons are sent to AL-525 with provenance. Remembered intention is not authorization or execution evidence; retrieved prior plans must be revalidated against current state, constraints and permissions.
+
+
+## AL-526 interface — goals, plans and prospective memory
+
+AL-526 owns current goal formation, qualification, prioritization, hierarchical decomposition, plan selection and executive monitoring. AL-525 retains memory lifecycle and prospective-intention records. Goal/plan revisions, interruption checkpoints, execution episodes and verified lessons are sent to AL-525 with provenance. Remembered intention is not authorization or execution evidence; retrieved prior plans must be revalidated against current state, constraints and permissions.
