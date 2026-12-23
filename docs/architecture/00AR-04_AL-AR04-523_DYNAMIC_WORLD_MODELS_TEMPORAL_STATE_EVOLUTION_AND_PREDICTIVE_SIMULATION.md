@@ -461,3 +461,8 @@ AL-523 is an L1 documentary architecture specification. All invariants and scena
 ## AL-524 interface — active acquisition of temporal observations
 
 AL-524 consumes temporal freshness, state uncertainty, forecast residuals, event coverage and observability gaps from AL-523 to prioritize information acquisition. AL-523 retains dynamic state, forecasting and verification semantics; AL-524 does not rewrite state history or convert a scenario into an observation. New observations return through qualification and canonical-state ownership.
+
+
+## AL-525 interface — episodic memory and temporal world history
+
+AL-525 episode records reference AL-523 event, state and temporal identities, including interval and partial-order semantics. AL-523 remains authoritative for dynamic world-state and forecast semantics; AL-525 preserves experience traces and historical knowledge revisions. A reconstructed episode or forecast is not a new observation.
