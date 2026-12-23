@@ -128,3 +128,8 @@
 - Havelund, K. & Peled, D. (2023). *Monitorability for Runtime Verification*. https://www.havelund.com/Publications/rv-2023-tutorial.pdf — не каждое свойство допускает окончательный verdict по конечному префиксу.
 
 Научные основания поддерживают многофакторную оценку тестирования и ограничения runtime verdict. Completion Contract и статусы IThink — инженерный перенос, который требует отдельной проверки.
+
+
+## AL-515 interface contract — explanation adequacy handoff
+
+AL-80 remains the owner of CompletionContract, acceptance criteria, independent verification, residual risk and completion verdict. AL-515 supplies a version-pinned ExplanationAdequacyDossier and dimensioned ExplanationAdequacyReceipt as evidence for an explanation-specific acceptance criterion. AL-515 cannot mark an unrelated task COMPLETE, relax AL-80 criteria, accept residual risk or substitute explanation fluency for evidence. AL-80 evaluates the dossier against the actual task's completion contract and authorized reviewer requirements. An explanation receipt of ADEQUATE_FOR_DECLARED_USE is scoped to its exact explanandum, context, evidence cutoff and intended use; it is not universal correctness or completion.
