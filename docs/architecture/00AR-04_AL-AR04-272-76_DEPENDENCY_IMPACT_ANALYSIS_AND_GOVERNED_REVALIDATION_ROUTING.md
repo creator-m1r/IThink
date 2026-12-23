@@ -280,3 +280,10 @@ AL-272-76 does not decide truth, invalidate claims, revise DIDs, replace sources
 ## 12. Implementation and verification state
 
 Repository foundation partially implemented: MemoryRepository::listRecordVersionsByType() provides bounded, deterministic, read-only enumeration of exact historical record versions filtered by record type and namespace. Analysis::ExactDependencyIndex builds a deterministic index keyed by the SHA-256 of the canonical four-field ObjectRef and independently rehashes each supplied manifest content before indexing. Analysis::DerivationImpactAnalyzer performs bounded, origin-aware intra-DID derivation reachability and exact strongly connected component detection. Hash-mismatched or structurally incomplete manifests are excluded and reported; duplicate exact manifest revisions and malformed ObjectRefs fail closed. Focused test files for enumeration, exact matching and derivation propagation are authored. automatic persisted manifest enumeration, candidate assessment persistence/read-back, governed review routing and full EXP-200 fixtures remain NOT_IMPLEMENTED. EXP-200 is NOT_STARTED. PHP lint/tests are NOT_RUN; all focused test files have NOT_RUN. GitHub Actions/CI are NOT_INVOKED.
+
+
+## 13. AL-272-77 routing hand-off
+
+The next stage is specified in [AL-AR04-272-77 — Governed Impact Review Routing](00AR-04_AL-AR04-272-77_GOVERNED_IMPACT_REVIEW_ROUTING.md). The exact dependent-DID resolver now exposes a bounded routing declaration projection only after the DID body's exact revision and canonical hash are verified. AL-272-77 consumes that projection to propose canonical-owner and competency-bound review obligations. It does not dispatch them or change scientific truth.
+
+The current AL-272-76 runtime service still consumes a prebuilt dependency index. Persisted manifest enumeration, impact-assessment persistence/read-back and the full EXP-200 run remain outstanding. The inter-DID traversal now retains edge IDs in emitted edge records so each path edge reference can be resolved without reconstructing identity.
