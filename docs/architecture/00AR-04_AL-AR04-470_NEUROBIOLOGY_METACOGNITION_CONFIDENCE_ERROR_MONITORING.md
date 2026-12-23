@@ -269,7 +269,7 @@ Synthesize evidence by construct, task, measure, species, neural method, causal 
 
 Передача — read-only/evidence proposal. Получатель принимает собственное решение о включении данных в нормативную спецификацию. AL-470 не обладает правом записи в каноническую память, принятия знания, управления вниманием, изменения целей, исполнения действий или самоизменения.
 
-## 9. Семьдесят два инварианта
+## 9. Семьдесят восемь инвариантов
 
 1. AL-470 is a documentary neuroscience and evidence specification, not an executable metacognition subsystem.
 2. AL-073 remains the sole owner of cognitive identity and shared runtime.
@@ -406,7 +406,7 @@ Source-to-algorithm traceability, evidence level, owner mapping, unresolved ques
 ## 11. Критерии документальной зрелости L1
 
 - 36 алгоритмов AL470.01–AL470.36.
-- 72 инварианта.
+- 78 инвариантов.
 - 10 read-only проекций IM470-P01–P10.
 - EXP-383 содержит 96 уникальных сценариев T383-001–T383-096, восемь групп по двенадцать, все NOT_STARTED.
 - Research 58 содержит 10 библиографических записей (включая одну явно помеченную full-text duplicate entry) и 3 синтезирующие записи.
