@@ -136,6 +136,11 @@ function al27293RunScenario(string $mode, string $journalMode): array
             al27293Assert((int) $recordB['current_version'] === 2, 'committed second record revision is missing');
             al27293Assert(($recordA['content']['value'] ?? null) === 2, 'committed first record content mismatch');
             al27293Assert(($recordB['content']['value'] ?? null) === 2, 'committed second record content mismatch');
+            $expectedContentHash = hash('sha256', MemoryRepository::encodeCanonical(['value' => 2, 'recovery_test' => 'committed']));
+            al27293Assert(($recordA['content_hash'] ?? null) === $expectedContentHash, 'committed first revision content hash mismatch');
+            al27293Assert(($recordB['content_hash'] ?? null) === $expectedContentHash, 'committed second revision content hash mismatch');
+            al27293Assert($verify->getRecord('crash-record-a', 2) !== null, 'exact committed revision A cannot be loaded');
+            al27293Assert($verify->getRecord('crash-record-b', 2) !== null, 'exact committed revision B cannot be loaded');
             al27293Assert($receipt !== null && (int) $receipt['version_no'] === 1, 'committed recovery receipt is missing');
             al27293Assert(($receipt['content']['external_replay'] ?? null) === 'FORBIDDEN', 'receipt replay prohibition missing');
             al27293Assert($eventCount === 5, 'expected two fixture events plus two CAS events and one receipt event');
@@ -145,6 +150,8 @@ function al27293RunScenario(string $mode, string $journalMode): array
             al27293Assert((int) $recordB['current_version'] === 1, 'uncommitted second record revision survived process kill');
             al27293Assert(($recordA['content']['value'] ?? null) === 1, 'first fixture content changed despite uncommitted transaction');
             al27293Assert(($recordB['content']['value'] ?? null) === 1, 'second fixture content changed despite uncommitted transaction');
+            al27293Assert($verify->getRecord('crash-record-a', 2) === null, 'uncommitted exact revision A survived process kill');
+            al27293Assert($verify->getRecord('crash-record-b', 2) === null, 'uncommitted exact revision B survived process kill');
             al27293Assert($receipt === null, 'uncommitted receipt survived process kill');
             al27293Assert($eventCount === 2, 'uncommitted events survived process kill');
             $expectedOutcome = 'UNCOMMITTED_TRANSACTION_ROLLED_BACK';
