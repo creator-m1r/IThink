@@ -3,7 +3,7 @@
 **Status:** NOT_STARTED  
 **Runtime execution:** NOT_RUN  
 **CI:** NOT_INVOKED  
-**Planned scenarios:** 38
+**Planned scenarios:** 39
 
 - EXP210-001 — An owner with no event history begins CLOSED without a fabricated event.
 - EXP210-002 — A CLOSED circuit permits an owner request.
@@ -17,7 +17,8 @@
 - EXP210-010 — OPEN rejection does not authorize an external request.
 - EXP210-011 — Cooldown expiry records HALF_OPEN transition.
 - EXP210-012 — HALF_OPEN reserves probe slot before external request.
-- EXP210-013 — Repeated active probe request ID is idempotently recognized.
+- EXP210-013 — Repeated active probe request ID returns PROBE_OUTCOME_UNKNOWN and is not permitted.
+- EXP210-039 — A claimed probe with no outcome cannot be automatically replayed after process interruption.
 - EXP210-014 — Unique second probe can be reserved within configured limit.
 - EXP210-015 — Probe request beyond configured maximum is rejected.
 - EXP210-016 — One successful probe does not close circuit before threshold.
