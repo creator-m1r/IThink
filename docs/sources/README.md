@@ -150,3 +150,7 @@
 
 
 - [Research 102 — контекстно-зависимые свойства, функциональная релевантность и значимость изделия](102_CONTEXT_DEPENDENT_PROPERTIES_FUNCTIONAL_RELEVANCE_AND_PRODUCT_SIGNIFICANCE.md) — 10 источников; ISO 13584-24, ISO 10303-235, characteristics-properties modelling, contextual requirements, functional properties, affordances and lifecycle relevance.
+
+
+
+- [Research 103 — достаточность объяснения, полнота, глубина и реконструируемость](103_EXPLANATORY_SUFFICIENCY_COMPLETENESS_DEPTH_AND_RECONSTRUCTIBILITY.md) — 12 научных и методологических источников о полноте механистических объяснений, глубине, точности, робастности, evidence fidelity и human-centered evaluation.

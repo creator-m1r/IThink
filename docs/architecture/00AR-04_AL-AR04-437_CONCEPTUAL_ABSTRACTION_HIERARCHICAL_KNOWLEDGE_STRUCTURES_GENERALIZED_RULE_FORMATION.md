@@ -269,3 +269,8 @@ Acceptance requires:
 Open questions: how to discover task-relevant invariants without overfitting; how to distinguish defining properties from correlates under confounding; how to combine feature and relational abstraction; how to represent fuzzy boundaries without making decisions irreproducible; how to discover mathematical concepts from examples while preserving proof obligations; how to detect when one concept should split; how to distinguish stable cross-domain mechanisms from superficial analogy; how to prevent hierarchy inheritance from amplifying errors; how to evaluate generalization beyond a finite sample; how to set minimum evidence thresholds for different risks.
 
 Abstraction is an epistemic operation over representations, not a guarantee of truth. Generalization remains conditional on sample coverage, domain assumptions and test design. Biological theories provide hypotheses and inspiration, not proof that the software reproduces human cognition.
+
+
+## AL-515 interface contract — abstraction in explanatory packages
+
+AL-437 remains owner of abstraction candidate discovery, invariant identification, hierarchical knowledge structures, generalized rule formation and transfer evaluation. AL-515 consumes the selected abstraction candidate and its evidence/transfer receipts to determine whether the abstraction level covers the explanation contract's obligations and permits drill-down to source instances, exceptions and counterexamples. AL-515 does not discover abstractions, promote generalized rules or independently certify transfer. If an abstraction hides a required mechanism, boundary condition or local failure, AL-515 requests a lower-level view or marks the explanation inadequate for the intended use.

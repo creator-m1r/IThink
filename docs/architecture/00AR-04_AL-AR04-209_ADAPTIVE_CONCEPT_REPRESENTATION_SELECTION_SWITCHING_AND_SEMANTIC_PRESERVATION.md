@@ -583,3 +583,8 @@ AL-209 не утверждает, что:
 **Критерий успеха:** IThink выбирает формат не по абстрактному предпочтению, а по требованиям задачи; умеет раскрывать и сворачивать представления; обнаруживает потерю смысла; сохраняет исходную версию и альтернативы; может объяснить, почему переключилось и какие ограничения остались.
 
 Документ остаётся L1 до фактической реализации, benchmark, независимой репликации и предметной проверки.
+
+
+## AL-515 interface contract — explanation-level representation and loss
+
+AL-209 remains owner of representation suitability, switching, transformation validation, semantic preservation, round-trip and representation loss. AL-515 consumes AL-209 TransformationValidation and loss receipts when producing linked overview, intermediate and detailed explanation views. It does not select or transform concept representations itself. A compact explanation view must retain canonical claim semantics, polarity, modality, quantifiers, uncertainty, source lineage and required obligations; any loss that affects these must block the relevant adequacy dimension. A source drill-down route is not proof of mathematical reversibility or recovery of an irreversibly deleted source.

@@ -184,3 +184,12 @@ AL-514 defines a task- and context-scoped assurance contract for assessing the s
 
 The specification contains 30 procedures, 100 unique invariants, 8 read-only views, EXP-514 with 72 scenarios (all NOT_STARTED), and Research 102 with 10 sources. The scenario catalogue is documentary only; no runtime, model, physical, measurement, SQL, CI or GitHub Actions validation was executed. No workflow was added or run.
 
+
+
+
+
+## Addendum 2026-12-23 — AL-515 purpose-bounded explanatory sufficiency
+
+AL-515 defines a governed integration contract for explanations that are sufficient for an explicitly declared explanandum and intended use while remaining traceable to evidence, models, assumptions, alternatives, omissions and unresolved gaps. It consumes AL-58 task-sufficiency/retention receipts, AL-80 completion/acceptance contracts, AL-436 meaning integration and understanding tests, AL-437 abstraction/transfer, AL-209 representation and semantic-preservation receipts, AL-144 internal execution lineage, AL-477 scientific explanation review, AL-512 claim/evidence correspondence, AL-513 representation correspondence and AL-514 contextual property significance. It creates no second explanation generator, causal engine, abstraction system, information bottleneck, sufficiency estimator, understanding evaluator or completion authority.
+
+The specification contains 30 procedures, 100 unique invariants, 8 read-only views, EXP-515 with 72 scenarios (all NOT_STARTED), and Research 103 with 12 bibliographic entries. Seven existing owner documents and repository indexes were updated with explicit boundaries. Documentary structural checks only; no runtime, SQL, model, physical, empirical, CI or GitHub Actions validation was run or added. AL-515 is based on the AL-514 branch and must not be merged ahead of its dependency chain.

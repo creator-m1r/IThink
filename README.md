@@ -527,3 +527,7 @@ AL-186: спецификация L1 и начальный PHP-срез (Environm
 
 
 - [AL-AR04-514 — контекстно-зависимая существенность свойств и функциональная релевантность](docs/architecture/00AR-04_AL-AR04-514_CONTEXT_DEPENDENT_PROPERTY_SIGNIFICANCE_AND_FUNCTIONAL_RELEVANCE_ASSURANCE.md) — 30 процедур, 100 уникальных инвариантов, 8 read-only views, EXP-514 (72 сценария), Research 102 (10 источников); task/context-scoped property significance без глобального рейтинга, второго ContextModel, causal engine или scheduler.
+
+
+
+- [AL-AR04-515 — достаточность объяснения и реконструируемость](docs/architecture/00AR-04_AL-AR04-515_PURPOSE_BOUNDED_EXPLANATORY_SUFFICIENCY_AND_RECONSTRUCTIBILITY_ASSURANCE.md) — 30 процедур, 100 уникальных инвариантов, 8 read-only views, EXP-515 (72 сценария), Research 103 (12 источников); интеграционный контракт AL-58/80/144/209/437/436/477/512/513/514 без дублирования их алгоритмов.

@@ -846,3 +846,8 @@ AL-144 получает:
 12. privacy, retention, resource limits и independent validation.
 
 **Критерий завершения L1:** определены понятия, типы зависимостей, схемы данных, 24 алгоритма, 76 инвариантов, 68 тестовых сценариев, метрики, ограничения, источники и порядок реализации. Наличие спецификации не означает, что IThink уже способен объяснять все свои вычисления или достоверно восстанавливать недоступные внутренние процессы.
+
+
+## AL-515 interface contract — explanation package lineage
+
+AL-144 remains owner of causal modeling of actual internal computation, decision provenance, runtime traces, replay, intervention and counterfactual analysis. AL-515 consumes exact AL-144 trace and replay receipts when explaining an IThink internal computation or decision. It may present a read-only, task-scoped claim-to-trace projection, but it does not construct a second runtime causal graph, infer actual execution from static source code, fill missing events with plausible narrative or certify an unobserved mechanism. If trace coverage is incomplete, the dossier exposes the exact missing span and limits the explanation to what the recorded evidence supports. External-world causal explanations remain with AL-100 and domain causal owners.

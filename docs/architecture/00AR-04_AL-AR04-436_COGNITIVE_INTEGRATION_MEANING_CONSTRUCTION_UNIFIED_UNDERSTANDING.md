@@ -269,3 +269,8 @@ AL-436 remains owner of IntegratedSituationModel, semantic composition, coherenc
 ## AL-514 interface contract — context-dependent property significance
 
 AL-436 remains owner of task-conditioned meaning integration, ContextFrame assembly, IntegratedSituationModel, semantic composition, coherence and operational understanding tests. AL-514 consumes the exact task/context/integration contract and qualifies the significance of individual properties for a declared task, lifecycle phase and decision scope. It does not create another ContextFrame, task-relevance engine, whole-situation integration engine or understanding evaluator. AL-436 decides how property-significance receipts contribute to the integrated interpretation; AL-514 only supplies the scoped property-level dossier and limitations.
+
+
+## AL-515 interface contract — explanatory sufficiency and reconstructibility
+
+AL-436 remains owner of task-conditioned meaning integration, ContextFrame, IntegratedSituationModel, semantic composition, coherence and operational understanding tests. AL-515 consumes the exact integration episode and assembles an explanation-specific obligation map, claim/evidence/model lineage, omission justifications and multi-level presentation views. AL-515 does not decide overall understanding, create another situation model or replace AL436.18 Scale and Abstraction Coordination. AL-436 determines how the dossier contributes to integrated meaning and selects the required understanding tests (reconstruction, role identification, consequences, counterexamples, boundary changes, novel examples and transfer). A fluent or structurally complete explanation does not itself establish understanding.
