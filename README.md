@@ -614,3 +614,6 @@ README roadmap registration
 
 ## AL-AR04-534 — Adaptive Planning, Goal Decomposition and Hierarchical Problem Solving
 - [AL-AR04-534 — адаптивное планирование и иерархическое решение задач](docs/architecture/00AR-04_AL-AR04-534_ADAPTIVE_PLANNING_GOAL_DECOMPOSITION_HIERARCHICAL_PROBLEM_SOLVING.md) — 36 процедур, 250 инвариантов, 15 read-only views, EXP-534 (82 сценария), Research 122 (14 источников). Включает goal contracts, HTN-inspired decomposition, partial-order plans, feasibility, resource scheduling, contingent planning, multi-criteria evaluation, monitoring and plan repair. L1 documentary specification; all scenarios NOT_STARTED. Depends on AL-533 / Draft PR #299.
+
+## AL-AR04-535 — Metacognition, Self-Monitoring and Cognitive Control
+- [AL-AR04-535 — метапознание, самонаблюдение и когнитивный контроль](docs/architecture/00AR-04_AL-AR04-535_METACOGNITION_SELF_MONITORING_COGNITIVE_CONTROL.md) — 36 процедур, 275 инвариантов в 11 группах, 15 read-only views, EXP-535 (85 сценариев, все NOT_STARTED), Research 123 (15 источников). Включает monitoring/control, confidence calibration, metacognitive sensitivity, knowledge boundaries, error detection, verification selection, resource allocation, abstention and governed policy proposals. L1 documentary specification; depends on AL-534.
