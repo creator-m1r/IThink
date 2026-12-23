@@ -1452,3 +1452,12 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Не дублирует AL-065/AL-272-76/77/AL-355 (dependency closure and impact routing), AL-131 (belief revision), AL-330 (governed revision lifecycle), AL-335 (consumer compatibility), AL-340 (claim/status handoff continuity), AL-336 (historical decision explanation), AL-274 (response generation/correction), AL-356 (execution semantics), AL-359 (goal/action/outcome trace) и AL-348 (skill impact). AL-367 не строит dependency graph, не меняет claims, не генерирует/не отправляет corrections, не контактирует recipients и не отменяет/не обращает actions.
 - Research 66: `docs/sources/66_TRUTH_MAINTENANCE_BELIEF_REVISION_AND_HISTORICAL_EXPOSURE.md`.
 - EXP-280: 84 сценария, NOT_STARTED. Owner review NOT_STARTED; runtime API/schema inspection PARTIAL; implementation, fixtures, tests and independent validation не выполнены. GitHub Actions/CI не запускались.
+
+## AL-AR04-368 — Cross-Context Query Isolation & Non-Explosive Inference Assurance Audit
+
+- Спецификация: `docs/architecture/00AR-04_AL-AR04-368_CROSS_CONTEXT_QUERY_ISOLATION_AND_NON_EXPLOSIVE_INFERENCE_ASSURANCE_AUDIT.md`.
+- 36 алгоритмов AL368.01–AL368.36; 44 инварианта INV368-01–INV368-44; 10 transient read-only projections; EXP-281 содержит 84 сценария T281-001–T281-084.
+- AL-368 проверяет runtime handoffs от conflict/arbitration/context owners к retrieval, inference, analogy, response, planning and decision consumers: exact query/context/logic pins, four-valued state preservation, premise/defeater scope, non-explosive inference, context leakage, cache identity, trace completeness and downstream contract conformance.
+- Не дублирует AL-237 (conflict/anomaly detection), AL-272-59 (conflict arbitration and paraconsistent query semantics), AL-352 (consolidation-fidelity audit), AL-335 (context compatibility), AL-339 (retrieval), AL-098 (concept/transfer applicability), AL-340 (claim lineage), AL-274 (response construction), AL-129 (branch merge), AL-130 (provenance/replay), AL-131 (belief revision) or AL-356 (execution). AL-368 не создаёт logic engine, conflict registry, context store, belief updater, query broker or action authority.
+- Research 67: `docs/sources/67_PARACONSISTENT_REASONING_TRUTH_MAINTENANCE_AND_CONTEXT_BOUNDED_INFERENCE.md`.
+- EXP-281: 84 scenarios, NOT_STARTED. Owner review NOT_STARTED; runtime API/schema inspection PARTIAL; implementation, fixtures, tests and independent validation не выполнены. GitHub Actions/CI не запускались.
