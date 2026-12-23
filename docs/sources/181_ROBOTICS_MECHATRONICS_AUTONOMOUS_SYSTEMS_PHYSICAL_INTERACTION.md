@@ -64,7 +64,7 @@ Standards catalogue records can change. ISO 8373:2021 currently shows revision w
 
 19. **ISO 22166-1:2021 — Robotics — Modularity for service robots — Part 1: General requirements.** https://www.iso.org/standard/72715.html — Modular framework and integration concepts; not a safety standard.
 
-20. **ISO 21423:2026 — Robotics — Industrial mobile robots — Communications and interoperability.** https://www.iso.org/standard/85846.html — Communications/interoperability context for industrial mobile robots; verify publication scope and applicability.
+20. **ISO 21423:2026 — Robotics — Industrial mobile robots — Communications and interoperability.** https://www.iso.org/standard/86749.html — Communications/interoperability context for industrial mobile robots; verify publication scope and applicability.
 
 21. **ROS 2 Documentation — ROS 2 framework: nodes, interfaces, lifecycle and middleware.** https://docs.ros.org/en/rolling/ — Open robotics middleware documentation; version-specific behavior must be pinned for a real deployment.
 
