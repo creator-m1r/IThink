@@ -196,14 +196,24 @@ final class BoundedResolutionAttemptController
             $delay = null;
             $nextAt = null;
             if ($decision === 'RETRY_SCHEDULED') {
-                $delay = $this->deterministicDelay($campaignKey, $attemptNo, $normalizedPolicy);
-                $nextAt = $nowUtc->modify('+' . $delay . ' seconds')->format('Y-m-d\TH:i:s\Z');
-                $deadline = $nowUtc->modify('+' . $normalizedPolicy['max_total_window_seconds'] . ' seconds');
-                if ($this->parseTimestamp($nextAt) > $deadline) {
+                if ($attemptNo >= $normalizedPolicy['max_attempts']) {
                     $decision = 'TERMINAL_FAILURE';
-                    $diagnostic = 'TOTAL_RETRY_WINDOW_EXCEEDED';
-                    $delay = null;
-                    $nextAt = null;
+                    $diagnostic = 'RETRY_BUDGET_EXHAUSTED';
+                } else {
+                    $delay = $this->deterministicDelay($campaignKey, $attemptNo, $normalizedPolicy);
+                    $nextAt = $nowUtc->modify('+' . $delay . ' seconds')->format('Y-m-d\TH:i:s\Z');
+                    $firstIntent = $this->readVerifiedRecord($this->intentId($campaignKey, 1), self::INTENT_TYPE);
+                    if ($firstIntent === null) {
+                        throw new InvalidArgumentException('AL27285_FIRST_ATTEMPT_INTENT_MISSING');
+                    }
+                    $startedAt = $this->parseTimestamp((string) ($firstIntent['content']['claimed_at'] ?? ''));
+                    $deadline = $startedAt->modify('+' . $normalizedPolicy['max_total_window_seconds'] . ' seconds');
+                    if ($this->parseTimestamp($nextAt) > $deadline) {
+                        $decision = 'TERMINAL_FAILURE';
+                        $diagnostic = 'TOTAL_RETRY_WINDOW_EXCEEDED';
+                        $delay = null;
+                        $nextAt = null;
+                    }
                 }
             }
 
