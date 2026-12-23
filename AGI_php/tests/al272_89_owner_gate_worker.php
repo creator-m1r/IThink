@@ -6,12 +6,12 @@ require_once __DIR__ . '/../src/autoload.php';
 use IThink\AgiPhp\Analysis\OwnerInFlightConcurrencyGateService;
 use IThink\AgiPhp\Memory\MemoryRepository;
 
-if (($argv[1] ?? '') !== '--worker' || count($argv) !== 9) {
+if (($argv[1] ?? '') !== '--worker' || count($argv) !== 8) {
     fwrite(STDERR, "USAGE: worker --worker DB_PATH OWNER_ID WORKER_ID REQUEST_ID BARRIER_PATH READY_PATH\n");
     exit(64);
 }
 
-[, , , $databasePath, $ownerId, $workerId, $requestId, $barrierPath, $readyPath] = $argv;
+[, , $databasePath, $ownerId, $workerId, $requestId, $barrierPath, $readyPath] = $argv;
 try {
     if (file_put_contents($readyPath, (string) getmypid(), LOCK_EX) === false) {
         throw new RuntimeException('READY_MARKER_WRITE_FAILED');
@@ -29,6 +29,7 @@ try {
         PDO::ATTR_TIMEOUT => 2,
     ]);
     $pdo->exec('PRAGMA busy_timeout = 2000');
+    $journalMode = strtoupper((string) $pdo->query('PRAGMA journal_mode')->fetchColumn());
     $memory = new MemoryRepository($pdo);
     $gate = new OwnerInFlightConcurrencyGateService($memory);
     $result = $gate->acquire(
@@ -44,6 +45,7 @@ try {
         'pid' => getmypid(),
         'database_path' => realpath($databasePath),
         'database_identity' => databaseIdentity($databasePath),
+        'journal_mode' => $journalMode,
         'result' => $result,
     ], JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES) . PHP_EOL;
     exit(0);
@@ -59,6 +61,7 @@ try {
         'pid' => getmypid(),
         'database_path' => realpath($databasePath),
         'database_identity' => databaseIdentity($databasePath),
+        'journal_mode' => $journalMode ?? 'UNKNOWN',
         'result' => [
             'status' => $safeContention ? 'SQLITE_CONTENTION_FAIL_CLOSED' : 'WORKER_RUNTIME_ERROR',
             'permitted' => false,
