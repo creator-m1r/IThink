@@ -14,7 +14,7 @@ Verify deterministic classification of a supplied consistent Memory Core evidenc
 
 ## Test inventory
 
-The authored PHP script contains 20 assertions covering:
+The authored PHP script contains 28 assertions covering:
 1. complete receipt/participant/event confirmation;
 2. absent receipt with all participants at before-version and no expected events;
 3. absent receipt with an advanced participant;
@@ -34,7 +34,11 @@ The authored PHP script contains 20 assertions covering:
 17. expected event present without receipt or revisions;
 18. non-adjacent before/after transition;
 19. absent expected event manifest;
-20. duplicate participant identity.
+20. duplicate participant identity;
+21. receipt payload tampering;
+22. database identity propagation;
+23. partial-result replay/release prohibition;
+24. unknown-result replay/release prohibition.
 
 Every result must retain automatic_replay=FORBIDDEN and release_authority=NONE.
 
