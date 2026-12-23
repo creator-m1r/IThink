@@ -168,7 +168,8 @@ final class BoundedResolutionAttemptController
         string $resolutionRunId,
         string $actor,
         string $now,
-        array $policy = []
+        array $policy = [],
+        ?callable $lifecycleObserver = null
     ): array {
         $this->assertObjectRef($objectRef);
         if (preg_match('/\A[a-f0-9]{64}\z/', $expectedContentHash) !== 1) {
@@ -310,6 +311,19 @@ final class BoundedResolutionAttemptController
                 throw $error;
             }
 
+            if ($lifecycleObserver !== null) {
+                $lifecycleObserver('ATTEMPT_INTENT_COMMITTED', [
+                    'attempt_intent_id' => $intentId,
+                    'attempt_outcome_id' => $outcomeId,
+                    'attempt_no' => $attemptNo,
+                ]);
+                $lifecycleObserver('REMOTE_CALL_STARTED', [
+                    'attempt_intent_id' => $intentId,
+                    'attempt_outcome_id' => $outcomeId,
+                    'attempt_no' => $attemptNo,
+                ]);
+            }
+
             try {
                 $read = $this->reader->readExact($objectRef);
             } catch (Throwable $error) {
@@ -380,6 +394,15 @@ final class BoundedResolutionAttemptController
                 'created_at' => $outcome['recorded_at'],
                 'change_reason' => 'immutable_owner_resolution_attempt_outcome',
             ]);
+
+            if ($lifecycleObserver !== null) {
+                $lifecycleObserver('ATTEMPT_OUTCOME_COMMITTED', [
+                    'attempt_intent_id' => $intentId,
+                    'attempt_outcome_id' => $outcomeId,
+                    'attempt_no' => $attemptNo,
+                    'diagnostic_code' => $diagnostic,
+                ]);
+            }
 
             $responseContent = $decision === 'SUCCEEDED' && is_array($read['content'] ?? null)
                 ? $read['content'] : null;
