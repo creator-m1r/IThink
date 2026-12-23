@@ -244,6 +244,80 @@ Evidence evaluation MUST consider:
 
 Evidence count is not evidence strength. Several dependent measurements from one source do not equal independent replications. A single high-quality severe test can be highly informative, but its implications remain bounded by its design and assumptions.
 
+## 10. Procedures
+
+**AL519.01 — Register research question.** Create a scoped question with purpose, domain, risk and decision relevance.
+
+**AL519.02 — Pin observation and anomaly.** Capture raw observation, source, timestamp, instrument and baseline revision.
+
+**AL519.03 — Characterize measurement process.** Record operational definition, calibration, precision, missingness and known biases.
+
+**AL519.04 — Pin factual context.** Capture AL-113 context snapshot and distinguish facts, reports, interpretations and simulations.
+
+**AL519.05 — Frame research scope.** Define population/system, variables, time horizon, target phenomenon and exclusions.
+
+**AL519.06 — Retrieve existing knowledge.** Collect relevant models, prior evidence, accepted claims, unresolved contradictions and provenance.
+
+**AL519.07 — Register anomaly or knowledge gap.** Compare observation with explicit expectation; avoid calling mere novelty an anomaly without baseline.
+
+**AL519.08 — Generate hypothesis candidates.** Use declared induction, abduction, deduction, analogy, theory or anomaly routes.
+
+**AL519.09 — Generate alternative explanations.** Construct materially distinct mechanisms and non-causal alternatives where appropriate.
+
+**AL519.10 — Construct baseline model.** Define reference expectation or null/baseline model without assuming absence of effect.
+
+**AL519.11 — Formalize candidate claims.** Specify terms, entities, relations, scope, quantifier, assumptions and status.
+
+**AL519.12 — Audit candidate diversity.** Detect paraphrases, shared hidden assumptions and omitted alternatives.
+
+**AL519.13 — Derive candidate predictions.** Deduce observable consequences from hypothesis plus auxiliary assumptions.
+
+**AL519.14 — Build prediction comparison matrix.** Compare direction, magnitude, distribution, timing and boundary predictions.
+
+**AL519.15 — Detect observational equivalence.** Identify hypotheses that current observations or instruments cannot distinguish.
+
+**AL519.16 — Define disconfirming conditions.** State outcomes that conflict with each candidate and conditions under which test is valid.
+
+**AL519.17 — Assess testability and identifiability.** Check whether observable differences can be measured and inferred under available assumptions.
+
+**AL519.18 — Select test family.** Choose observation, reanalysis, reproduction, simulation, experiment, field test or replication.
+
+**AL519.19 — Design discriminating test.** Select design and variables that create material contrast among alternatives.
+
+**AL519.20 — Audit confounders and bias.** Review sampling, selection, measurement, confounding, missing data and leakage risks.
+
+**AL519.21 — Define analysis and stopping plan.** Predefine outcomes, exclusions, analysis, multiplicity treatment and stopping rule.
+
+**AL519.22 — Preregister confirmatory plan.** Timestamp hypotheses and decisions before confirmatory outcome inspection.
+
+**AL519.23 — Authorize research activity.** Obtain domain, safety, ethics, consent and human approvals before any regulated or physical intervention.
+
+**AL519.24 — Execute authorized test.** Record actual execution through AL-144; plans and simulations are not execution receipts.
+
+**AL519.25 — Validate resulting data.** Check lineage, integrity, calibration, deviations, completeness and measurement validity.
+
+**AL519.26 — Evaluate evidence against predictions.** Compare observed outcomes with each prediction and its uncertainty.
+
+**AL519.27 — Evaluate alternative explanations.** Assess whether confounding, artifact, chance or alternative mechanism accounts for the result.
+
+**AL519.28 — Assess evidence strength.** Consider severity, design validity, dependence, uncertainty, robustness and independent support.
+
+**AL519.29 — Classify test outcome.** Assign compatible, contradicted, inconclusive, invalid, underdetermined or stale as justified.
+
+**AL519.30 — Revise hypothesis with provenance.** Retain, narrow, split, revise, suspend or reject through a new immutable revision.
+
+**AL519.31 — Audit ad hoc rescue.** Require independent justification and new testable predictions for changed auxiliary assumptions.
+
+**AL519.32 — Plan replication and triangulation.** Seek independent data, methods or evidence channels where appropriate and feasible.
+
+**AL519.33 — Request scientific owner review.** Submit mechanism/model claims to AL-477 and evidence qualification to AL-512.
+
+**AL519.34 — Update epistemic claim state.** Submit qualified evidence and status proposal to AL-041/435/512; no self-issued truth promotion.
+
+**AL519.35 — Publish discovery dossier.** Provide reconstructible question-to-conclusion trace, uncertainty, alternatives and limitations.
+
+**AL519.36 — Reopen stale or contradicted conclusions.** Reassess when new evidence, context, model, method or assumptions invalidate prior scope.
+
 ## 11. Hypothesis outcomes and revision policy
 
 Permitted outcomes:
