@@ -148,7 +148,7 @@ try {
     echo json_encode([
         'status' => 'AUTHORED_ASSERTIONS_PASS',
         'experiment' => 'AL-272-92-MEMORY-CORE-ATOMIC-TRANSACTION',
-        'assertion_count' => 22,
+        'assertion_count' => 24,
         'runtime_execution' => 'NOT_RUN',
         'ci' => 'NOT_INVOKED',
         'external_effects' => 'NOT_PERFORMED',
