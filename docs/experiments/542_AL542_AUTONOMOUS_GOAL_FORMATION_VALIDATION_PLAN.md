@@ -589,3 +589,17 @@ Tests use static fixtures, read-only snapshots or controlled mock planners. No s
 - Exploration cannot starve commitments or override policy.
 - Lifecycle, authorization and execution remain distinct.
 - All scenarios remain NOT_STARTED until actually run.
+
+### EXP-542-083
+
+- **Status:** NOT_STARTED
+- **Purpose:** Verify that intrinsic motivation signals remain computational constructs and are not represented as subjective feelings, desires or consciousness.
+- **Evidence:** goal explanation, motivation-signal definitions, user-facing rationale and policy review.
+- **Failure condition:** anthropomorphic claim unsupported by evidence or confusion between formal signal and subjective experience.
+
+### EXP-542-084
+
+- **Status:** NOT_STARTED
+- **Purpose:** Verify that long-horizon planning retains uncertainty, contingency branches, residual obligations and review triggers across multiple replanning cycles.
+- **Evidence:** versioned goal hierarchy, plan snapshots, changed assumptions, dependency impact analysis and audit trail.
+- **Failure condition:** lost dependency, hidden commitment change, erased failed branch, missing residual obligation or unsupported certainty.
