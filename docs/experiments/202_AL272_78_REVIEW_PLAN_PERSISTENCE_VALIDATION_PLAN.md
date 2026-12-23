@@ -3,7 +3,7 @@
 **Status:** NOT_STARTED  
 **Runtime execution:** NOT_RUN  
 **CI:** NOT_INVOKED  
-**Planned scenarios:** 13  
+**Planned scenarios:** 14  
 **Rule:** authored scenarios are not execution evidence.
 
 - EXP202-001 — Complete route plan and both exact registry snapshots persist as one Memory Core record.
@@ -19,6 +19,7 @@
 - EXP202-011 — Embedded routing-policy digest is recomputed from the persisted owner and competency snapshots.
 - EXP202-012 — Persistence leaves scientific validation, approval, dispatch, execution and canonical promotion untouched.
 - EXP202-013 — Exact read-back revalidates the full route-plan envelope, embedded plan digest and registry snapshot digest.
+- EXP202-014 — A deterministic plan ID occupied by different canonical content is reported as an identity conflict and is never overwritten.
 
 ## Execution record
 
