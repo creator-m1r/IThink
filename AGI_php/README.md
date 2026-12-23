@@ -811,8 +811,8 @@ Implemented initial PHP slice:
 Run the acceptance evaluator harness locally with `php tests/al186_acceptance_criteria.php`; run the end-to-end evidence harness with `php tests/al186_reproducibility_evidence.php`; run all registered tests with `php tests/run.php`. These commands are documented for the owner; they have not been run in this work session.
 
 Focused harnesses:
-- `tests/al186_environment_manifest.php` — 21 assertions.
-- `tests/al186_workflow_definition.php` — 17 assertions.
+- `tests/al186_environment_manifest.php` — 20 assertions.
+- `tests/al186_workflow_definition.php` — 16 assertions.
 - `tests/al186_execution_record.php` — 34 assertions.
 - `tests/al186_replay_plan.php` — 48 assertions.
 - `tests/al186_environment_independence.php` — 33 assertions.
@@ -836,3 +836,408 @@ AL-254 binds the AL-252 transfer-evaluation report to the existing AL-185 packag
 
 Contract: `docs/human-thought-algorithms/186_COMPUTATIONAL_ENVIRONMENT_CAPTURE_AND_INDEPENDENT_REPRODUCTION.md`. Research: `docs/sources/14_COMPUTATIONAL_ENVIRONMENT_PROVENANCE_AND_REPRODUCIBILITY.md`. Validation plan: `docs/experiments/118_AL186_ENVIRONMENT_AND_REPRODUCIBILITY_VALIDATION_PLAN.md` (194 scenarios, NOT_STARTED).
 
+
+AL-258 `ControlledReplayExecutor` adds a fail-closed orchestration boundary for one independent replay. It reconstructs AL-255 from source evidence, reassesses AL-256, binds the exact AL-257 approval to request/report/target digests, requires deployment-provided trusted time, signature+revocation verification, target identity attestation and an independently attested isolation backend. It consumes the permit exactly once by appending `AUTHORIZATION_RECORDED` through AL-182 CAS before launch; `RUN_STARTED` is appended only after positive backend process-creation evidence. Unknown launch/outcome/finalization states are AMBIGUOUS and never trigger automatic retry. No SQL migration, self-issued approval, default sandbox or exactly-once completion claim is introduced. Production trust/isolation/artifact providers are interfaces only and are not yet supplied. See [AL-258](../docs/architecture/AL-AR04-258/00AR-04_AL-AR04-258_CONTROLLED_REPLAY_EXECUTOR.md) and `tests/al258_controlled_replay_executor.php` (13 preflight assertions, NOT RUN).
+
+
+AL-259 `IndependentReplayExecutionVerifier` is a read-only verifier for detached AL-258 execution evidence. It validates the exported AL-182 chain, requires an independently published head checkpoint, binds the unique AL-257 approval / AL-258 permit consumption / RUN_STARTED / terminal event sequence, and delegates target, isolation and immutable artifact verification to independent deployment providers. A verified execution record does not establish scientific reproduction or promote knowledge. Production evidence providers are interfaces only. The focused harness contains 16 authored preflight assertions and remains NOT RUN; EXP-135's 40 scenarios remain NOT_STARTED. See [AL-259 architecture](../docs/architecture/AL-AR04-259/00AR-04_AL-AR04-259_INDEPENDENT_REPLAY_EXECUTION_VERIFIER.md) and [EXP-135](../docs/experiments/135_AL259_INDEPENDENT_REPLAY_EXECUTION_VERIFIER_VALIDATION_PLAN.md).
+
+
+## AL-AR04-260 — Independent Scientific Reproduction Comparator
+
+`IndependentScientificReproductionComparator` invokes the AL-259 independent execution verifier directly from raw execution evidence, cross-binds its event head/count and terminal event to the AL-186 reproducibility bundle, then delegates the scientific comparison to the existing `ReproducibilityEvidenceVerifier`. It deliberately reuses `ReplayPlanValidator`, `ReproductionComparator`, `AcceptanceCriteriaEvaluator` and `EnvironmentIndependenceAssessor`; no duplicate comparator, tolerance engine, event ledger or authorization system is introduced.
+
+Verdicts are bounded to one original run, one replay run, one sealed ReplayPlan and its declared criteria: REPRODUCED, PARTIAL, NOT_REPRODUCED, INCONCLUSIVE or INVALID_EVIDENCE. Reproduction never establishes scientific validity, hypothesis truth or universal reproducibility and never promotes knowledge.
+
+The focused harness contains 20 authored preflight assertions and remains NOT RUN. EXP-136's 40 scenarios remain NOT_STARTED. No PHP lint, full suite or CI was run. See [AL-260 architecture](../docs/architecture/AL-AR04-260/00AR-04_AL-AR04-260_INDEPENDENT_SCIENTIFIC_REPRODUCTION_COMPARATOR.md) and [EXP-136](../docs/experiments/136_AL260_INDEPENDENT_SCIENTIFIC_REPRODUCTION_VALIDATION_PLAN.md).
+
+
+## AL-AR04-261 — Independent Scientific Claim Assessment
+
+`IndependentScientificClaimAssessment` is an orchestration/evidence gate, not a new statistical or causal inference engine. It requires a versioned claim, operational definitions, predictions, falsifiers, a versioned evidence bundle, independently attested AL-260 report, and (for confirmatory mode) an independently witnessed preregistration plan.
+
+Ten dimensions are delegated to versioned adapters for the existing AL-123, AL-037, AL-053, AL-054, AL-070, AL-231 and AL-239 algorithms: operationalization; provenance/protocol fidelity; measurement/uncertainty; sampling/selection; statistical robustness; causal identification; competing explanations/falsifiers; cross-study independence; replication scope; applicability/transportability.
+
+PASS requires exact evidence ID/version references and VERIFIED evidence. A p-value alone cannot establish a claim. Computational reproduction is not independent replication. Verdicts are SUPPORTED_WITHIN_DECLARED_SCOPE, SUPPORTED_WITH_LIMITATIONS, INSUFFICIENT_SUPPORT, INCONCLUSIVE or INVALID_EVIDENCE; none asserts absolute truth or promotes knowledge.
+
+The focused harness contains 31 authored preflight assertions and remains NOT RUN. EXP-137's 40 scenarios remain NOT_STARTED. PHP lint, full suite and CI were not run. No SQL migration or experiment execution was introduced. See [AL-261 architecture](../docs/architecture/AL-AR04-261/00AR-04_AL-AR04-261_INDEPENDENT_SCIENTIFIC_CLAIM_ASSESSMENT.md) and [EXP-137](../docs/experiments/137_AL261_INDEPENDENT_SCIENTIFIC_CLAIM_ASSESSMENT_VALIDATION_PLAN.md).
+
+
+## AL-AR04-262 — Scientific Assessment Adapter Registry
+
+Added:
+- `ScientificAssessmentAlgorithmAdapter` — versioned boundary for an existing algorithm.
+- `ScientificAssessmentAdapterRegistry` — explicit dimension binding, manifest and missing-dimension reporting.
+- `AlgorithmBackedScientificClaimAssessmentProvider` — fail-closed implementation of AL-261's provider interface.
+
+The provider returns INDETERMINATE for unbound dimensions, missing required context, exceptions, malformed results, unsupported statuses or conflicting adapter identity. It preserves delegated negative outcomes and evidence references. No generic fallback or scientific score is introduced.
+
+This is adapter infrastructure only. No concrete AL-030/181/231/EvidenceGroundedInferenceEngine adapter is claimed as complete. AL-031/037/053/054/070/123/239 remain specification-level where no executable validated API was established. AL-123 is specifically active experiment selection under uncertainty, not generic claim operationalization.
+
+Focused harness: 24 assertions authored, NOT RUN. EXP-138: 40 scenarios, NOT_STARTED. PHP lint, full suite and CI NOT RUN. No SQL migration, experiment execution or knowledge promotion.
+See [AL-262 architecture](../docs/architecture/AL-AR04-262/00AR-04_AL-AR04-262_SCIENTIFIC_ASSESSMENT_ADAPTER_REGISTRY.md) and [EXP-138](../docs/experiments/138_AL262_SCIENTIFIC_ASSESSMENT_ADAPTER_REGISTRY_VALIDATION_PLAN.md).
+
+
+## AL-AR04-263 — AL-231 Competing Hypothesis Assessment Adapter
+
+Added `Analysis/AL231CompetingHypothesisAssessmentAdapter`, which delegates to the existing `Analysis/CompetingHypothesisMatrixAnalyzer` and registers through the AL-262 `ScientificAssessmentAdapterRegistry`.
+
+The adapter pins evidence references as exact `evidence_id@version` values from AL-261's canonical evidence bundle. Review status, provenance reference and source-independence group are taken from that bundle, not from caller-provided duplicate fields. The focal hypothesis must exactly match the AL-261 claim ID, version, statement, scope, predictions and falsifiers.
+
+The adapter returns only `CONCERN` for a complete coded matrix or `INDETERMINATE` when matrix cells, coder assignments or operationalization are unresolved. It never returns PASS, ranks hypotheses, generates probabilities, selects a winner, interprets source content, executes experiments or promotes knowledge.
+
+Focused harness: 19 assertions authored, NOT RUN. EXP-139: 40 scenarios, NOT_STARTED. PHP lint, full suite and CI NOT RUN.
+
+See [AL-263 architecture](../docs/architecture/AL-AR04-263/00AR-04_AL-AR04-263_AL231_COMPETING_HYPOTHESIS_ASSESSMENT_ADAPTER.md) and [EXP-139](../docs/experiments/139_AL263_AL231_COMPETING_HYPOTHESIS_ADAPTER_VALIDATION_PLAN.md).
+
+
+## AL-AR04-264 — Append-Only AL-231 Matrix Memory and Pairwise Review Bridge
+
+Added `Memory/AL231MatrixMemoryBridge` and `Memory/AL231MatrixTemporalReviewBridge`.
+
+The first bridge persists the complete AL-231 report and all matrix cells through the existing `HypothesisMemoryRepository`. It verifies exact historical hypothesis versions, exact `evidence_id@version` references against the AL-261 canonical evidence bundle and existing memory records, report SHA-256, cell content, idempotent retries and immutable identity collisions. It does not create missing evidence or hypothesis records.
+
+The second bridge projects an N-hypothesis matrix into all unordered pairs and delegates immutable pairwise snapshots and append-only reviewer decisions to the existing `TemporalHypothesisComparisonSqliteRepository` and `TemporalHypothesisReviewWorkflow`. Decisions remain pairwise, separate and non-aggregated. Reviewer references are not authenticated by this workflow.
+
+No new SQL migration or parallel evidence/review ledger is introduced. Existing schema 007 and the existing temporal comparison schema are reused. The temporal schema must be installed only where an operator has approved it.
+
+Focused harness: 44 assertions authored, NOT RUN. EXP-140: 40 scenarios, NOT_STARTED. PHP lint, full suite and CI NOT RUN.
+
+See [AL-264 architecture](../docs/architecture/AL-AR04-264/00AR-04_AL-AR04-264_APPEND_ONLY_MATRIX_MEMORY_AND_PAIRWISE_REVIEW_BRIDGE.md) and [EXP-140](../docs/experiments/140_AL264_APPEND_ONLY_MATRIX_MEMORY_AND_PAIRWISE_REVIEW_VALIDATION_PLAN.md).
+
+## AL-AR04-265 — Disagreement Decomposition and AL-123 Research Intake
+
+`AL231DisagreementResearchIntakeCompiler` reads only verified AL-264 matrix snapshots and complete append-only pairwise review histories. It surfaces relation-coding disagreement, diagnosticity disagreement, missing/unknown cells, incomplete evidence verification, incomplete hypothesis operationalization, reviewer requests and divergent pairwise positions. It preserves all evidence metadata, coder relations, reviewer events, rationales and source-independence groups.
+
+The compiler produces a deterministic AL-123 intake packet and lists the ten required AL-123 inputs. It does not interpret rationale semantics, compute votes/consensus, rank hypotheses, select experiments, invoke AL-123, authorize execution or promote knowledge. A ready packet means only READY_FOR_AL123_REVIEW; AL-123 remains NOT_INVOKED.
+
+The current PHP AL-131 hypothesis synthesis implementation is not used by AL-265 because its existing evaluation path is a placeholder heuristic and is not an adequate scientific verdict engine.
+
+Focused harness: 44 assertions authored (36 direct checks + 4 rejection scenarios), NOT RUN. EXP-141: 40 scenarios, NOT_STARTED. PHP lint, full suite and CI NOT RUN.
+
+See [AL-265 architecture](../docs/architecture/AL-AR04-265/00AR-04_AL-AR04-265_DISAGREEMENT_DECOMPOSITION_AND_AL123_RESEARCH_INTAKE.md) and [EXP-141](../docs/experiments/141_AL265_DISAGREEMENT_DECOMPOSITION_AND_AL123_RESEARCH_INTAKE_VALIDATION_PLAN.md).
+
+## AL-AR04-266 — Pairwise Prediction Mapping
+
+`Analysis\AL123PairwisePredictionMapper` accepts the immutable AL-265 intake packet and separately supplied typed prediction records. It compares records only when variable ID, outcome ID, exact conditions, unit and time window match. EQ and INTERVAL records receive explicit interval comparison; additive uncertainty offsets expand those declared intervals without being treated as probability distributions. Categorical and directional inequality operators remain INSUFFICIENT pending dedicated comparators. No unit conversion, condition relaxation, natural-language extraction or missing-value inference is performed.
+
+The mapper enumerates every cross-product prediction pair for every unordered hypothesis pair, preserves hypothesis versions, reports missing operationalizations and measurement context, and emits a deterministic SHA-256 digest. Even a fully comparable map is explicitly NOT a scientific verdict and does not select an experiment or invoke AL-123-03.
+
+Focused harness: 31 assertions authored (26 direct checks + 5 rejection scenarios), NOT RUN. EXP-142: 40 scenarios, NOT_STARTED. PHP lint, full suite and CI NOT RUN.
+
+See [AL-266 architecture](../docs/architecture/AL-AR04-266/00AR-04_AL-AR04-266_PAIRWISE_PREDICTION_MAPPING.md) and [EXP-142](../docs/experiments/142_AL266_PAIRWISE_PREDICTION_MAPPING_VALIDATION_PLAN.md).
+
+## AL-AR04-267 — Experiment Candidate Space
+
+`Analysis\AL123ExperimentCandidateSpaceCompiler` implements the candidate-space compilation step AL-123-03. It consumes the verified AL-265 intake packet, the AL-266 typed pairwise prediction map, explicit candidate proposals and an explicit search-coverage declaration. It independently recomputes both parent SHA-256 digests and requires exact map-to-intake provenance.
+
+Candidate families distinguish repeated observations, independent measurement channels, hidden-variable measurements, temporal changes, natural/quasi experiments, controlled interventions, simulations and independent replications. Candidate declarations preserve goal, operation, conditions, measured outputs, possible outcomes, resource requirements, permissions, availability, unavailability reasons, safety state, reversibility and provenance references. Unavailable candidates remain in the output; UNKNOWN does not become AVAILABLE or safe. Search completeness is bounded to declared search coverage and never claims global exhaustiveness.
+
+The compiler does not autonomously invent physical actions, assess actual safety or feasibility, assess discriminability, compute diagnostic utility, rank/select experiments, authorize actions, lock protocols, execute experiments or promote knowledge. A complete declaration is not scientific validity or permission to act.
+
+Focused harness: 29 assertions authored (20 direct checks + 9 rejection scenarios), NOT RUN. EXP-143: 40 scenarios, NOT_STARTED. PHP lint, full suite and CI NOT RUN.
+
+See [AL-267 architecture](../docs/architecture/AL-AR04-267/00AR-04_AL-AR04-267_EXPERIMENT_CANDIDATE_SPACE.md) and [EXP-143](../docs/experiments/143_AL267_EXPERIMENT_CANDIDATE_SPACE_VALIDATION_PLAN.md).
+
+## AL-AR04-268 — Conditional Discriminability Assessment
+
+Analysis\AL123DiscriminabilityAssessor implements a narrow AL-123-04 check. It verifies AL-267 candidate-space and AL-266 prediction-map canonical digests and their exact provenance link. For each candidate, it requires an explicit candidate-specific measurement contract with exact variable, outcome, unit, time window, conditions, instrument resolution, measurement-error offsets, selection status and causal-path status.
+
+Only AL-266 EQ and INTERVAL predictions are currently compared. Matching is exact; no unit conversion or condition relaxation is attempted. Prediction uncertainty and candidate measurement-error offsets expand declared intervals. Overlapping intervals are non-discriminating; disjoint intervals are separable only when their gap is strictly greater than the declared instrument resolution. A gap equal to resolution is indeterminate. Unknown/possibly blocking selection or causal-path states block a separability claim.
+
+This is conditional interval arithmetic, not instrument calibration, statistical power, sampling-bias analysis, causal identification, hypothesis truth, candidate ranking, experiment selection, authorization or execution. Contract references are preserved but not independently verified.
+
+Focused harness: 32 assertions authored (24 direct checks + 8 rejection scenarios), NOT RUN. EXP-144: 40 scenarios, NOT_STARTED. PHP lint, full suite and CI NOT RUN.
+
+See [AL-268 architecture](../docs/architecture/AL-AR04-268/00AR-04_AL-AR04-268_DISCRIMINABILITY_ASSESSMENT.md) and [EXP-144](../docs/experiments/144_AL268_DISCRIMINABILITY_ASSESSMENT_VALIDATION_PLAN.md).
+
+## AL-AR04-269 — Deterministic Diagnostic Utility Profile
+
+Analysis\AL123DiagnosticUtilityProfiler consumes AL-267 candidate space, AL-268 assessment and the exact AL-266 versioned pair map. It verifies all canonical parent digests and provenance links. A decision contract must assign one finite positive, explicitly sourced decision-relevance weight to every exact hypothesis pair; unknown or missing pair weights are rejected.
+
+The component computes the weighted share of pair relevance whose AL-268 status is SEPARABLE_WITHIN_DECLARED_MEASUREMENT_MODEL. Overlapping, indeterminate and not-assessed pair weights are accounted separately. Pair identifiers pin both hypothesis IDs and versions. Weights are not probabilities, priors, likelihoods or frequencies.
+
+This is a deterministic diagnostic-coverage profile, not expected information gain. Entropy, posterior probabilities, cost-effectiveness and scalar net utility are explicitly NOT_COMPUTED because the parent contracts do not establish the necessary likelihood, probability and cost models. Resource, availability, permission, safety and reversibility declarations are preserved as separate operational constraints. No ranking, selection, authorization, execution or knowledge promotion occurs.
+
+Focused harness: 44 assertions authored (35 direct checks + 9 rejection scenarios), NOT RUN. EXP-145: 40 scenarios, NOT_STARTED. PHP lint, full suite and CI NOT RUN.
+
+See [AL-269 architecture](../docs/architecture/AL-AR04-269/00AR-04_AL-AR04-269_DIAGNOSTIC_UTILITY_PROFILE.md) and [EXP-145](../docs/experiments/145_AL269_DIAGNOSTIC_UTILITY_PROFILE_VALIDATION_PLAN.md).
+
+## AL-AR04-270 — Typed Model Adequacy and Open-World Coverage Audit
+
+`Analysis\AL123ModelAdequacyAssessor` consumes the exact AL-269 parent profile and explicit versioned model prediction envelopes plus observation records. It compares only exact candidate, variable, outcome, unit, time-window and typed-condition matches. It requires finite ordered intervals and exact model-set identity/version pinning. Every observation must carry evidence references and explicit comparability, measurement, selection and scenario gate states.
+
+The algorithm distinguishes interval compatibility from confirmation. An observation disjoint from every matched in-scope prediction is reported as a coverage gap in the declared model set, not as proof that all hypotheses are false. Predictions outside their applicability domain are not counted as model failures; unknown scope remains unresolved. The model universe is explicitly OPEN_WORLD.
+
+AL-270 is deliberately a narrow typed integration stage, not a duplicate of AL-041. Full scientific model-adequacy interpretation remains with AL-041; AL-86 owns causal prediction-error decomposition; AL-122 owns latent-cause/measurement/selection differentiation; AL-129 owns gated model-change validation. AL-270 does not fit parameters, compute statistical goodness-of-fit, attribute causes, falsify theories, rank candidates, authorize or execute experiments, mutate active models or promote knowledge.
+
+Focused harness: 54 assertions authored (44 direct checks + 10 rejection scenarios), NOT RUN. EXP-146: 40 scenarios, NOT_STARTED. PHP lint, full suite and CI NOT RUN.
+
+See [AL-270 architecture](../docs/architecture/AL-AR04-270/00AR-04_AL-AR04-270_MODEL_ADEQUACY_ASSESSMENT.md) and [EXP-146](../docs/experiments/146_AL270_MODEL_ADEQUACY_ASSESSMENT_VALIDATION_PLAN.md).
+
+## AL-AR04-271 — Evidence-Gated Latent-Factor Research Intake
+
+`Analysis\AL123LatentFactorResearchIntakeCompiler` verifies the canonical AL-270 assessment digest and recomputes the original observation/prediction input manifests. It requires exact one-to-one lineage from parent assessment rows to original observations, validates every parent status against the AL-270 status vocabulary, verifies unique original prediction IDs, and selects only `UNEXPLAINED_BY_ALL_DECLARED_IN_SCOPE_MODELS` records.
+
+It groups such records deterministically by exact candidate ID, time window and typed conditions. Grouping is not statistical clustering: co-occurrence is not covariance, dependence or causation. The output preserves each distinct variable/outcome/unit dimension and all evidence references.
+
+Before a case can be routed for AL-122-07/08 review, the compiler requires explicit AL-122/AL-130 alternative audits for measurement artifacts, selection bias, source dependence, regime mixture/shift, known functional form/interactions, parameter mismatch, and stochastic variation/multiple search. Every assessed status requires evidence and review references. UNKNOWN and NOT_ASSESSED remain blocking. A verified predeclared residual baseline and a frozen, unused holdout are also required.
+
+A ready case means `READY_FOR_AL122_REVIEW_ONLY`; it is not a latent-factor discovery. AL-271 does not generate hypotheses, create latent entities or causal edges, estimate correlations/covariances, call AL-131's legacy placeholder/key-intersection heuristics, select or authorize experiments, mutate active models or promote knowledge. Candidate generation and comparison belong to AL-122-07/08; AL-130, AL-131 and AL-041 retain specialist diagnosis, governance and scientific review roles. AL-164 performs dynamic-state estimation only after a candidate and model contract exist; AL-210 evaluates measurement-construct validity where relevant.
+
+Focused harness: 54 assertions authored (34 direct checks + 20 rejection scenarios), NOT RUN. EXP-147: 40 scenarios, NOT_STARTED. PHP lint, full suite and CI NOT RUN.
+
+See [AL-271 architecture](../docs/architecture/AL-AR04-271/00AR-04_AL-AR04-271_LATENT_FACTOR_RESEARCH_INTAKE.md) and [EXP-147](../docs/experiments/147_AL271_LATENT_FACTOR_RESEARCH_INTAKE_VALIDATION_PLAN.md).
+
+## AL-AR04-272-68 — Atomic Derived Insight Dossier Persistence
+
+`MemoryRepository::storeRecordWithRelations()` is the first narrow persistence primitive for candidate Derived Insight Dossiers. It resolves exact Memory Core input revisions and SHA-256 hashes, requires an explicitly provisioned namespace, and commits the dossier version, revision-scoped `derived_insight_input` projections and one audit event in one transaction. Changed revisions require `expected_current_version`; stale and concurrent writes fail closed. Commit ambiguity and post-commit read-back failure have distinct recovery statuses. Identical retries are idempotent; relation-envelope conflicts and reused relation IDs are rejected. Candidate status is enforced and persistence does not claim scientific validation or canonical promotion.
+
+Focused harness: `tests/al272_68_atomic_did_persistence.php` (28 authored assertions; 10 explicit rejection cases; NOT RUN). The test script uses the existing `database/schema/001_memory_core.sql` in an isolated in-memory SQLite database. PHP lint, local runtime and PDO SQLite availability are NOT VERIFIED. EXP-192's 73 scenarios remain NOT_STARTED. No new migration was created and GitHub Actions/CI were not invoked.
+
+
+## AL-AR04-272-69 — Derived Insight Dossier Validation
+
+`Analysis\DerivedInsightDossierValidator::validate()` is a pure structural gate for versioned DID envelopes. It checks the supported schema, exact ObjectRef shape, input/node identity binding, epistemic type preservation, edge endpoints and vocabulary, derivation premises/outputs, assumption references, specialist routing, derivation dependency cycles, explicit incomplete obligations and bounded resource budgets. It returns a deterministic report and canonical SHA-256 only after hard structural checks pass.
+
+It does not resolve external references, verify source authenticity or stored hashes, execute formal/statistical/causal reasoning, approve owner reviews, persist dossiers or promote canonical knowledge. Report boundaries remain `scientific_validation=NOT_PERFORMED`, `canonical_promotion=NOT_PROMOTED`, `execution_authorization=NOT_AUTHORIZED`.
+
+Focused harness: `tests/al272_69_derived_insight_dossier_validator.php` (67 authored assertions; NOT RUN). EXP-193: 75 scenarios, NOT_STARTED. PHP lint, local runtime and test outcomes are NOT VERIFIED. No migration or parallel knowledge store was added; CI was not invoked.
+
+
+## AL-AR04-272-70 — Derived Insight Dossier Assembly Service
+
+Analysis\DerivedInsightDossierAssemblyService::assembleAndPersist() coordinates the existing AL-272-69 structural validator and AL-272-68 atomic Memory Core repository. It validates the exact supplied dossier, checks the candidate-only payload lifecycle, verifies canonical hash agreement, preflights dossier ID/revision against the actual Memory Core record, partitions owner references, requires exactly one persisted graph node per Memory Core input, and derives deterministic revision-scoped relation IDs.
+
+The first slice supports only owner_id=memory_core. External-owner or mixed-owner inputs return OWNER_ADAPTER_REQUIRED and are never shadow-copied or partially persisted. The service delegates the single atomic write to MemoryRepository::storeRecordWithRelations(); it does not introduce a migration or a second knowledge store.
+
+The service preserves scientific_validation=NOT_PERFORMED, canonical_promotion=NOT_PROMOTED and execution_authorization=NOT_AUTHORIZED. Current Memory Core persistence accepts only lifecycle_status=CANDIDATE; other validator-safe lifecycle states are rejected rather than silently rewritten.
+
+Focused harness: tests/al272_70_derived_insight_dossier_assembly.php (53 authored assertions; NOT RUN). EXP-194: 77 scenarios, NOT_STARTED. PHP lint and local tests are NOT RUN; GitHub Actions/CI were not invoked.
+
+
+## AL-AR04-272-71 — Owner Adapter Contracts
+
+Added a read-only owner resolution boundary:
+- src/Ownership/OwnerObjectAdapterInterface.php
+- src/Ownership/OwnerAdapterRegistry.php
+- src/Ownership/MemoryCoreOwnerObjectAdapter.php
+- tests/al272_71_owner_adapter_contracts.php
+
+The first adapter resolves exact Memory Core record revisions through MemoryRepository::getRecord(record_id, revision), recomputes canonical SHA-256 and rejects type/revision/hash mismatches. Registry routing is explicit, owner IDs are unique, unknown owners fail closed, and malformed adapter responses are rejected. No schema migration, cache, shadow record or second knowledge store is introduced.
+
+Focused harness: 33 authored assertions; NOT_RUN. EXP-195: 90 scenarios; NOT_STARTED. PHP lint and tests are NOT_RUN; GitHub Actions/CI are NOT_INVOKED.
+
+
+## AL-AR04-272-72 — Multi-owner Resolution Batch
+
+Added Ownership\OwnerResolutionBatchService::resolveBatch().
+
+The coordinator validates the entire request before owner calls, routes through the explicit AL-272-71 OwnerAdapterRegistry, canonicalizes and deduplicates exact ObjectRefs, resolves each unique reference once, and preserves every caller request independently. Required and optional failures remain visible. Caller-expected content hashes are checked per request even when multiple requests share one owner object.
+
+The output contains sorted request/object manifests, exact owner revisions, hashes, owner metadata, resource accounting and a deterministic SHA-256 snapshot digest. Its consistency model is explicitly PINNED_REVISIONS_NOT_ATOMIC_CROSS_OWNER. No global simultaneity, currentness, scientific validity, truth, persistence or execution authorization is claimed.
+
+Limits: 256 request entries, 1 MiB canonical request, 256 unique ObjectRefs, and 16 MiB aggregate canonical content. Content is omitted whole when it exceeds the remaining budget; it is never truncated.
+
+Focused harness: tests/al272_72_owner_resolution_batch.php (43 authored assertions; NOT RUN). EXP-196: 114 scenarios, NOT_STARTED. PHP lint and tests are NOT RUN; GitHub Actions/CI are NOT_INVOKED. No migration or second store was added.
+
+
+## AL-AR04-272-73 — Evidence Snapshot Verification and DID Input Binding
+
+Added Analysis\EvidenceSnapshotIntegrationService::verifyAndBind(). This read-only gate independently recomputes the AL-272-72 snapshot digest, validates the exact request-manifest/request-result/object-result joins, verifies each resolved ObjectRef and rehashes canonical owner content. It then requires a one-to-one mapping between every required batch request, each DID input descriptor and exactly one persisted graph node. Expected hash, actual owner hash, content hash, node hash and epistemic type must agree.
+
+Optional unrelated requests remain visible as unused; unresolved optional requests do not block a DID whose required inputs are complete. Incomplete required batches, unused required requests, ambiguous duplicate mappings, hash/revision substitution and malformed snapshot envelopes fail closed. The receipt contains exact binding references and hashes, pins the complete canonical DID envelope digest, and does not copy source payloads.
+
+AL-272-73 does not invoke AL-272-69/70 or persist its receipt. AL-272-70 continues to reject external owners with OWNER_ADAPTER_REQUIRED; this verifier does not bypass that boundary.
+
+Focused harness: tests/al272_73_evidence_snapshot_integration.php (50 authored assertions; NOT RUN). EXP-197: 146 scenarios, NOT_STARTED. PHP lint and tests are NOT RUN; GitHub Actions/CI are NOT_INVOKED. No migration or second store was added.
+
+
+## AL-AR04-272-74 — Cross-owner DID Persistence and Provenance Manifest
+
+Architecture and EXP-198 specify a Memory Core-owned provenance manifest record linked to the exact DID revision by an append-only local relation. The manifest stores exact owner-qualified ObjectRefs, revisions, content hashes, batch identity/digest and the accepted AL-272-73 binding receipt. It never stores external source payloads or creates shadow source records.
+
+The current schema's memory_relations endpoints are foreign-key constrained to Memory Core records. Therefore external ObjectRefs must remain inside the provenance manifest; they must never be written as memory_relations.to_record_id. No new table, migration, cache or second store is planned.
+
+The required repository operation must atomically write the DID revision, manifest revision, local Memory Core input projections, DID-to-manifest relation and audit events, with optimistic concurrency on both records and exact post-commit read-back. Historical manifests remain immutable; later owner availability or revocation checks require separate assessment records.
+
+EXP-198 contains 120 scenarios. AL-272-74 implementation is described in the section below; 67 assertions are authored but NOT_RUN. PHP lint/tests remain NOT_RUN and CI is NOT_INVOKED.
+
+
+## AL-AR04-272-74 — Cross-owner DID Persistence and Provenance Manifest
+
+Implementation:
+- Analysis/CrossOwnerDossierPersistenceService.php exposes persist(). It reruns the deterministic AL-272-69 structural validator and accepts the exact DID only when its report is valid and persistable; it then checks an accepted AL-272-73 binding receipt, Memory Core record metadata, local input relation projections and a stable manifest identity.
+- MemoryRepository::storeDossierWithProvenanceManifest() persists the DID and manifest through one transaction using the existing memory_records, memory_record_versions, memory_relations and memory_events tables. No migration or new table is added.
+- The provenance manifest is a Memory Core-owned record of type derived_insight_provenance_manifest. It stores owner-qualified ObjectRefs, exact revisions, content hashes, the batch snapshot digest and the AL-272-73 binding receipt; it does not store external source payloads.
+- memory_relations links the DID to its local manifest record. External owner stable IDs are never used as memory_relations.to_record_id.
+- Repository-level validation independently checks the closed receipt and manifest envelopes, canonical receipt digest, exact binding rows, DID hash, stable manifest identity, dual optimistic concurrency and exact read-back.
+- The service requires every Memory Core binding to have exactly one local input projection and forbids external refs in that projection list.
+
+Focused test source: tests/al272_74_cross_owner_did_persistence.php (67 authored assertions; NOT RUN). EXP-198: 120 scenarios, NOT_STARTED. PHP lint and tests are NOT RUN; GitHub Actions/CI are NOT_INVOKED.
+
+
+## AL-AR04-272-75 — Source Provenance Revalidation and Change Assessment
+
+Analysis/ProvenanceRevalidationService.php resolves the exact manifest revision through the existing OwnerAdapterRegistry, verifies the AL-272-73 receipt digest and exact manifest bindings, resolves each exact source ObjectRef, recomputes SHA-256 from the returned canonical content, and compares it with the historical pinned hash. It never substitutes a latest revision.
+
+Per-source outcomes distinguish current, superseded, unknown current head, missing pinned revision, revoked, access-revoked, content mismatch, owner integrity failure, owner unavailable and adapter contract violation. Unknown metadata is not interpreted as approval or currentness. The Memory Core adapter exposes current_revision_id and lifecycle_status as explicit optional metadata.
+
+Each assessment is persisted as a new candidate source_provenance_assessment record using the existing Memory Core storeRecord() transaction. Assessment content pins exact manifest/dossier/batch/receipt hashes and contains no source payload. Duplicate identical assessment creation is read-back verified; reusing an assessment ID for different content is rejected. Historical DID and manifest records are never revised by revalidation.
+
+Focused test source: tests/al272_75_source_provenance_revalidation.php (44 authored assertions; NOT RUN). EXP-199: 145 scenarios, NOT_STARTED. PHP lint/tests NOT_RUN; GitHub Actions/CI NOT_INVOKED.
+
+
+## AL-AR04-272-76 — Dependency Impact Analysis and Governed Revalidation Routing
+
+Architecture: docs/architecture/00AR-04_AL-AR04-272-76_DEPENDENCY_IMPACT_ANALYSIS_AND_GOVERNED_REVALIDATION_ROUTING.md.
+
+This stage consumes an exact, hash-verified AL-272-75 assessment and the corresponding AL-272-74 provenance manifest. It defines exact-revision dependency discovery across historical manifest versions, source-to-node-to-derivation-output reachability inside each DID, and bounded transitive traversal when one DID is an exact input to another. It preserves independent impact paths, reports incomplete closure, and derives review-route proposals from declared canonical owners (AL-272-38/40/42, AL-050 and AL-131). It does not rewrite DIDs, invalidate claims, dispatch reviews, promote knowledge or authorize execution.
+
+EXP-200: 120 individually specified scenarios, NOT_STARTED. Architecture and experiment plan only; service, repository version-enumeration query, fixtures and tests are NOT_IMPLEMENTED / NOT_STARTED. PHP lint/tests are NOT_RUN; GitHub Actions/CI are NOT_INVOKED. No SQL table or parallel registry is introduced.
+
+
+### AL-272-76 implementation progress
+
+Implemented repository foundation: MemoryRepository::listRecordVersionsByType() performs bounded, deterministic, read-only enumeration of all exact historical versions for a record type within a namespace. It returns revision metadata only; callers must load and independently rehash each exact revision. Added AGI_php/tests/al272_76_memory_version_enumeration.php (8 assertions authored; NOT_RUN). The end-to-end persisted manifest scan, impact-assessment persistence/read-back and full EXP-200 execution remain NOT_IMPLEMENTED; bounded graph traversal and read-only assessment orchestration are implemented as described below. PHP lint/tests NOT_RUN; CI NOT_INVOKED.
+
+
+Exact dependency index progress: added `Analysis/ExactDependencyIndex.php`. It rehashes each supplied manifest content, rejects duplicate exact manifest revisions, indexes input bindings by canonical full four-field ObjectRef identity, sorts results deterministically, and excludes hash-mismatched/incomplete manifests with explicit diagnostics. Added `tests/al272_76_exact_dependency_index.php` (11 assertions authored; NOT_RUN).
+
+Derivation impact progress: added `Analysis/DerivationImpactAnalyzer.php`. The analyzer performs bounded, origin-aware propagation from affected input nodes through premise-to-output derivation steps, preserves alternate affected premises and independent origins, reports exact cyclic strongly connected components using iterative traversal, and returns incomplete status when a visit budget is exceeded. Added `tests/al272_76_derivation_impact_analyzer.php` (9 assertions authored; NOT_RUN).
+
+Inter-DID impact traversal progress: added `Analysis/InterDossierImpactTraversal.php`. It traverses exact owner-qualified DID revision references through the verified manifest dependency index, records distinct dependency edges, preserves alternate simple paths by separating graph discovery from path enumeration, detects exact cyclic DID revision components, and enforces independent depth/node/edge/path ceilings. Claimed dependent-DID hashes are format-checked and conflicts are surfaced; exact DID body read-back and canonical hash verification are performed by the separate exact-revision resolver. Added `tests/al272_76_inter_dossier_impact_traversal.php` (11 assertions authored; NOT_RUN).
+
+Exact DID verification and impact orchestration progress: added `Analysis/ExactObjectRevisionReader.php`, `MemoryCoreExactObjectRevisionReader.php`, and `ExactDependentDossierResolver.php`. The resolver checks the exact owner-qualified DID reference, record type, stable ID, immutable revision, owner-stored hash, recomputed canonical body hash, and manifest-pinned hash. Missing exact revisions and hash conflicts remain unresolved; there is no latest-revision fallback. Added read-only `Analysis/DependencyImpactAssessmentService.php`, which composes traversal and exact verification and reports COMPLETE only when graph closure and every discovered exact dossier revision are verified. It strips dossier bodies from the aggregate result and does not persist, route reviews, change truth or promote knowledge. Focused tests authored: resolver (11 assertions) and assessment service (6 assertions); NOT_RUN.
+
+AL-272-76 assessment orchestration test: `tests/al272_76_dependency_impact_assessment_service.php` contains 6 authored assertions (NOT_RUN). EXP-200 has been extended with exact dependent-DID resolution and aggregate completeness cases EXP200-121 through EXP200-128; the full 128-scenario plan remains NOT_STARTED.
+
+## AL-272-77 — Governed impact review routing
+
+Added deterministic, proposal-only routing components:
+- `Analysis/CanonicalOwnerResolver.php` resolves explicitly declared owners against an active owner directory.
+- `Analysis/CompetencyRequirementResolver.php` resolves declared competency IDs against a versioned taxonomy.
+- `Analysis/ReviewObligationBuilder.php` creates deterministic obligations pinned to exact DID references, content hashes and assessment digest.
+- `Analysis/ReviewRouteConflictAnalyzer.php` reports duplicate or conflicting owner/competency assignments without choosing a winner.
+- `Analysis/ImpactReviewRoutePlanner.php` composes the routing pipeline and returns complete/incomplete proposals.
+- `Analysis/HumanReviewDecisionVerifier.php` defines the separate signed-decision verifier contract.
+- `Analysis/HumanApprovalBoundary.php` fails closed and can authorize only exact review dispatch, never experiment execution or canonical promotion.
+
+The exact dossier resolver extracts the versioned `review_routing` declaration only after exact DID identity and canonical hash verification. The aggregate assessment carries only the bounded declaration projection, not the dossier body.
+
+Focused tests authored: `tests/al272_77_impact_review_route_planner.php` (21 assertions; NOT_RUN), `tests/al272_77_human_approval_boundary.php` (6 assertions; NOT_RUN). The resolver test now includes two routing-declaration assertions (11 total; NOT_RUN).
+
+EXP-201 defines 72 scenarios and is NOT_STARTED. The human-approval test uses a fake verifier and does not establish cryptographic signature validation. No real review-dispatch adapter or signed review-decision implementation exists yet. AL-272-78 adds immutable review-plan persistence through the existing Memory Core record/version API, including complete owner and competency registry snapshots, deterministic identity, idempotent retry, and exact-revision hash-verified read-back. `tests/al272_78_review_plan_persistence.php` contains 14 authored assertions (NOT_RUN). EXP-202 contains 14 scenarios (NOT_STARTED). PHP lint/tests NOT_RUN; GitHub Actions/CI NOT_INVOKED.
+
+
+## AL-272-79 — Historical governed review-plan catalog
+
+Added read-only `Analysis/ReviewPlanCatalogService.php`. It enumerates bounded exact-version metadata from the existing Memory Core, fetches every exact revision, independently verifies canonical body hashes and delegates full plan-envelope verification to `ReviewPlanPersistenceService::readExact`. It groups record histories, detects unexpected later revisions against the immutable version-one contract, and reports truncation explicitly. It also enforces a canonical payload byte budget (64 MiB default; 512 MiB maximum). It does not choose a canonical head, mutate records, request approval, dispatch review, or change scientific truth.
+
+Focused test authored: `tests/al272_79_review_plan_catalog.php` (20 assertions; NOT_RUN). EXP-203 contains 20 scenarios (NOT_STARTED). PHP lint/tests NOT_RUN; GitHub Actions/CI NOT_INVOKED.
+
+
+## AL-272-80 — Temporal review-plan reconciliation
+
+Added read-only `Analysis/ReviewPlanTemporalReconciliationService.php`. It compares each verified exact historical route-plan revision with a newly prepared AL-272-77 route plan. It separates assessment-digest changes, owner-directory and competency-registry changes, obligation additions/removals/modifications, target content changes, owner/competency assignment changes, dependency-path changes, unroutable dossier changes and route readiness changes. Matching uses the stable target ObjectRef key plus requirement ID, not generated obligation IDs.
+
+The catalog now exposes verified exact route-plan snapshots, exact ObjectRefs and Memory Core version provenance (creation time, actor and change reason). Reconciliation enforces comparison-count and canonical-byte budgets, and refuses completeness when the catalog is truncated or historical entries cannot be verified. Differences are observations, not causal proof. No history mutation, scientific truth change, approval, dispatch or canonical promotion occurs.
+
+Focused test authored: `tests/al272_80_review_plan_temporal_reconciliation.php` (29 assertions; NOT_RUN). EXP-204 contains 27 scenarios (NOT_STARTED). PHP lint/tests NOT_RUN; GitHub Actions/CI NOT_INVOKED.
+
+
+## AL-272-81 — Immutable scientific assessment snapshot
+
+Added `Analysis/ScientificAssessmentSnapshotPersistenceService.php`. It persists the full dependency-impact assessment graph and diagnostics together with exact DID ObjectRefs and hashes, exact dependency-manifest revisions referenced by graph edges, an explicit algorithm artifact manifest, execution parameters and initiating actor. The snapshot uses deterministic identity, idempotent retry, exact-revision hash-verified read-back and bounded payload sizes. Graph node classifications, edge references, path continuity, count consistency, assessment completeness and dependency-manifest provenance are validated before persistence.
+
+The service stores DID references and hashes rather than duplicating external dossier payloads. It uses existing Memory Core APIs only; no new SQL tables, migrations or parallel registries. A verified snapshot is not scientific validation, proof of source publisher authenticity or authorization to execute a review.
+
+Focused test authored: `tests/al272_81_scientific_assessment_snapshot.php` (34 assertions; NOT_RUN). EXP-205 contains 28 scenarios (NOT_STARTED). PHP lint/tests NOT_RUN; GitHub Actions/CI NOT_INVOKED.
+
+
+## AL-272-82 — Scientific assessment snapshot catalog
+
+Added Analysis/ScientificAssessmentSnapshotCatalogService.php. It enumerates exact Memory Core versions for scientific_assessment_snapshot records, checks enumeration metadata and canonical content hashes, and delegates exact envelope verification to ScientificAssessmentSnapshotPersistenceService::readExact. Verified entries expose compact navigation indexes for exact DID revisions, dependency-manifest revisions and algorithm artifact declarations. The catalog preserves explicitly incomplete assessments, distinguishes failed from unprocessed revisions, detects unexpected appended revision history, and applies bounded revision/byte budgets.
+
+This is a read-only projection over existing Memory Core records. It creates no tables, migrations or parallel knowledge registry; it does not resolve external DID owners to latest, select a canonical assessment, change claim truth, approve, dispatch or authorize execution.
+
+Focused test authored: tests/al272_82_scientific_assessment_snapshot_catalog.php (36 assertions; NOT_RUN). EXP-206 contains 36 scenarios (NOT_STARTED). PHP lint/tests NOT_RUN; GitHub Actions/CI NOT_INVOKED.
+
+
+## AL-272-83 — Exact external reference resolution audit
+
+Added Analysis/ExactExternalReferenceResolutionAuditService.php. It requires an AL-272-81 exact verified snapshot and derives the complete expected reference set from verified/unresolved DID entries plus exact dependency-manifest references. Owner-adapter observations are matched to four-field ObjectRefs; missing observations are materialized as NOT_ATTEMPTED. Availability, exact identity, expected-vs-observed content hash, and owner-origin evidence are separate dimensions. HTTP outcomes are checked against status semantics. An owner assertion is never counted as cryptographically confirmed.
+
+The service persists a deterministic immutable audit entity in existing Memory Core. It does not perform network requests, redirects, retries, latest-version substitution, scientific validation, truth mutation, approval, dispatch, or execution authorization. No SQL tables or migrations were added.
+
+Focused test authored: tests/al272_83_exact_external_reference_resolution_audit.php (36 assertions; NOT_RUN). EXP-207 contains 36 scenarios (NOT_STARTED). PHP lint/tests NOT_RUN; GitHub Actions/CI NOT_INVOKED.
+
+
+## AL-272-84 — Owner Resolution Adapter Contract
+
+Added `Analysis/OwnerResolutionAdapterRegistry.php`, implementing the existing `ExactObjectRevisionReader` interface. Owner-specific adapters are injected through trusted configuration and selected only by an exact allow-listed owner ID. The registry accepts only a four-field exact ObjectRef; it rejects URL, endpoint and redirect locators; validates the exact returned ID/type/revision; canonicalizes returned content; recomputes SHA-256; and applies an 8 MiB post-return canonical content limit. Failure status strings are allow-listed and exception messages are not exposed.
+
+The existing `ExactDependentDossierResolver` can consume the registry as an exact reader. No new SQL table, migration or parallel knowledge registry is introduced.
+
+Important boundary: this is not an HTTP/DNS client. Network-backed adapters must independently implement strict endpoint allow-lists, DNS/IP validation and connection pinning, TLS hostname verification, redirect denial, bounded connect/handshake/first-byte/total timeouts, streaming byte limits, read-only operations and credential isolation. The PHP registry cannot pre-empt synchronous adapter code; its byte limit applies after adapter return.
+
+Focused harness: `tests/al272_84_owner_resolution_adapter_registry.php` (24 assertions; NOT_RUN). EXP-208 has 24 scenarios (NOT_STARTED). PHP lint/tests NOT_RUN; GitHub Actions/CI NOT_INVOKED.
+
+
+## AL-272-85 — Bounded Resolution Attempt Controller
+
+Added `Analysis/BoundedResolutionAttemptController.php`. It performs at most one exact read per invocation and returns a due timestamp instead of sleeping. Retryable diagnostic codes are an explicit allow-list: `OWNER_UNREACHABLE`, `TIMEOUT`, `TEMPORARILY_UNAVAILABLE`. Access denial, not-found/gone, unsupported resolver, malformed response, exact identity mismatch, hash mismatch and unknown failures are terminal.
+
+Each attempt is represented by two immutable Memory Core records in the existing `analysis/owner_resolution_attempts` namespace: an `owner_resolution_attempt_intent` (`ORAI-`) persisted before the adapter call and an `owner_resolution_attempt_outcome` (`ORAO-`) persisted after it. The campaign key binds exact ObjectRef, expected SHA-256, explicit resolution run ID and normalized policy. Backoff uses bounded exponential caps and deterministic hash-derived jitter. The total deadline is anchored to the first intent; late attempts are refused. An intent without an outcome is ambiguous and requires human review; it is never automatically replayed.
+
+No scheduler, sleep, HTTP client, background worker, Retry-After header parsing, SQL table or migration was added. The scheduler/authorized operator must call the controller again when `next_attempt_not_before` is due. The adapter must reapply network policy on each actual read.
+
+Focused harness: `tests/al272_85_bounded_resolution_attempt_controller.php` (42 assertions; NOT_RUN). EXP-209 has 42 scenarios (NOT_STARTED). PHP lint/tests NOT_RUN; GitHub Actions/CI NOT_INVOKED.
+
+Production must supply trusted UTC time to the controller; timestamp syntax validation is not proof of clock authenticity or monotonicity.
+
+
+## AL-272-86 — Owner Circuit Breaker and Recovery Isolation
+
+Added Analysis/OwnerCircuitBreakerStateService.php. It maintains independent CLOSED / OPEN / HALF_OPEN state per exact owner ID using owner-partitioned namespaces in the existing Memory Core. Each state event is immutable, sequence-addressed and SHA-256 verified. The event chain detects gaps and conflicting writes; a competing writer must re-inspect rather than create a divergent branch.
+
+The service rejects requests while OPEN, enters HALF_OPEN only after the cooldown, and persists bounded unique probe claims before a recovery call. A claimed probe without a recorded outcome is never automatically replayed; it requires human review. A circuit closes only after the configured number of successful probes. Transient availability failures use an explicit allow-list; permanent access/integrity errors do not masquerade as transient outages. Cooldown increases exponentially and is capped. Policy is pinned for the owner's history. Human manual close records actor, reason and health_verified=false.
+
+No network transport, scheduler, retries, automatic owner reassignment, latest-version fallback, SQL table or migration was added. This is an operational availability mechanism only; it does not validate scientific claims or promote knowledge.
+
+Focused harness: tests/al272_86_owner_circuit_breaker_state_service.php (42 assertions; NOT_RUN). EXP-210 has 42 scenarios (NOT_STARTED). PHP lint/runtime tests NOT_RUN; GitHub Actions/CI NOT_INVOKED.
+
+
+## AL-272-87 — Owner Resolution Admission and Retry Budget Coordinator
+
+Added:
+- Analysis/OwnerResolutionAdmissionCoordinator.php
+- Analysis/OwnerResolutionAdmissionBudgetService.php
+- read-only BoundedResolutionAttemptController::inspectNext() and explicit attempt_executed result field
+- tests/al272_87_owner_resolution_admission_coordinator.php
+- architecture document 00AR-04_AL-AR04-272-87_OWNER_RESOLUTION_ADMISSION_AND_RETRY_BUDGET_COORDINATOR.md
+- EXP-211 with 25 scenarios (NOT_STARTED)
+
+The coordinator preflights the exact campaign, rejects already-completed/waiting/ambiguous attempts without consuming a circuit probe, reserves a shared owner-wide budget, asks AL-272-86 for circuit permission, and only then invokes AL-272-85. AL-272-85 remains the sole retry owner. Only a newly executed exact read is counted as a circuit outcome; recovered results are not counted twice.
+
+The budget ledger uses immutable records in the existing Memory Core and separate UTC-minute quotas for INITIAL (60/min default), RETRY (6/min default), and RECOVERY_PROBE (2/min default). These are initial conservative configuration values, not measured capacity claims. Reservations are not refunded if a later admission step blocks; stale reservations fail closed. No new SQL table or migration was added.
+
+Focused harness: 25 assertions (NOT_RUN). EXP-211: 25 scenarios (NOT_STARTED). PHP lint/runtime tests NOT_RUN; GitHub Actions/CI NOT_INVOKED. The coordinator does not provide a CLOSED-state concurrency semaphore; production caller must enforce an in-flight limit.
+
+
+## AL-272-88 — Owner In-Flight Gate and Admission Reconciliation
+
+Added:
+- Analysis/OwnerInFlightConcurrencyGateService.php
+- Analysis/OwnerResolutionAdmissionReconciliationService.php
+- Analysis/OwnerResolutionAdmissionCoordinator.php integration
+- Memory/MemoryRepository::compareAndSwapRecord() for atomic expected-version appends
+- BoundedResolutionAttemptController lifecycle observer checkpoints
+- Circuit-breaker CLOSED-state persisted authorization permits
+- tests/al272_88_owner_inflight_gate_and_reconciliation.php (26 assertions, NOT_RUN)
+- architecture 00AR-04_AL-AR04-272-88_OWNER_INFLIGHT_GATE_AND_ADMISSION_RECONCILIATION.md
+- EXP-212 (26 scenarios, NOT_STARTED)
+
+The owner gate permits one in-flight resolution per owner among workers sharing the same SQLite Memory Core database. Every state transition is a CAS revision with a verified event hash chain and monotonically increasing local fencing generation. No automatic TTL takeover is allowed. A verified immutable outcome can reconcile circuit bookkeeping and release the gate without network access; an intent without outcome quarantines the owner. Pre-dispatch release requires explicit supervisor attestation. CLOSED-state circuit outcomes now require a persisted admission permit.
+
+Important boundary: separate SQLite files on different hosts are not coordinated, and the external owner does not yet enforce the local fencing token. No new SQL table or schema migration was added. PHP lint/runtime tests NOT_RUN; multi-process race tests NOT_RUN; CI NOT_INVOKED.

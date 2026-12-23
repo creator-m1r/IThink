@@ -34,6 +34,21 @@
 | [19_CAUSAL_ACTIVE_EXPERIMENT_DESIGN_AND_HYPOTHESIS_DISCRIMINATION.md](19_CAUSAL_ACTIVE_EXPERIMENT_DESIGN_AND_HYPOTHESIS_DISCRIMINATION.md) | адаптивный дизайн причинных экспериментов, различение гипотез, интервенционные временные ряды, латентные причинные переменные и value of information; AL-AR04-248 |
 | [20_CAUSAL_MECHANISM_TRANSFER_AND_CROSS_DOMAIN_VALIDATION.md](20_CAUSAL_MECHANISM_TRANSFER_AND_CROSS_DOMAIN_VALIDATION.md) | междоменный перенос причинных механизмов, causal abstraction, invariant mechanisms, domain shifts, отрицательные эмпирические результаты и проверка переносимости; AL-AR04-249 |
 | [21_TRANSFERABILITY_ESTIMATION_META_CALIBRATION_AND_NEGATIVE_TRANSFER.md](21_TRANSFERABILITY_ESTIMATION_META_CALIBRATION_AND_NEGATIVE_TRANSFER.md) | transferability estimation, source-free/source-dependent постановки, метакалибровка, отрицательный перенос, task confounders и независимая оценка доменов/задач; AL-AR04-250 |
+| [22_DISTRIBUTED_LOCAL_PROCESSING_CROSS_SCALE_COORDINATION_AND_NAVIGATION.md](22_DISTRIBUTED_LOCAL_PROCESSING_CROSS_SCALE_COORDINATION_AND_NAVIGATION.md) | сравнительная нейронаука локальной обработки у осьминогов, птиц и насекомых; межмасштабная координация, мультимодальные ориентиры, pattern separation и навигационные представления; AL-AR04-323 |
+| [23_HIPPOCAMPAL_REPLAY_SEQUENTIAL_REACTIVATION_AND_EXPERIENCE_BASED_LEARNING.md](23_HIPPOCAMPAL_REPLAY_SEQUENTIAL_REACTIVATION_AND_EXPERIENCE_BASED_LEARNING.md) | hippocampal replay, forward/reverse and compositional recall, offline learning, temporal credit assignment, lineage-safe evidence accounting; AL-AR04-324 |
+| [24_ASSOCIATIVE_MEMORY_PATTERN_COMPLETION_SEPARATION_AND_RELATIONAL_ACCESS.md](24_ASSOCIATIVE_MEMORY_PATTERN_COMPLETION_SEPARATION_AND_RELATIONAL_ACCESS.md) | associative memory, pattern completion/separation, partial-cue retrieval, relational paths, compositional memory and interference control; AL-AR04-325 |
+| [25_ABSTRACTION_HIERARCHICAL_CONCEPTS_INVARIANCE_AND_APPLICABILITY.md](25_ABSTRACTION_HIERARCHICAL_CONCEPTS_INVARIANCE_AND_APPLICABILITY.md) | hierarchical abstraction, invariant stability, applicability envelopes, abstraction loss, task-conditioned concepts and transfer scope; AL-AR04-326 |
+| [26_CAUSAL_DISCOVERY_IDENTIFIABILITY_INTERVENTIONS_AND_COUNTERFACTUAL_SEMANTICS.md](26_CAUSAL_DISCOVERY_IDENTIFIABILITY_INTERVENTIONS_AND_COUNTERFACTUAL_SEMANTICS.md) | causal discovery, Markov equivalence, identifiability, confounding, off-target interventions, adaptive experiments and counterfactual semantics; AL-AR04-327 |
+| [27_FORECAST_COMBINATION_DEPENDENCE_AND_RECONCILIATION.md](27_FORECAST_COMBINATION_DEPENDENCE_AND_RECONCILIATION.md) | forecast combinations, dependence-aware pooling, proper scoring rules, probabilistic coherence, hierarchy and forecast reconciliation; AL-AR04-328 |
+| [28_FORECAST_RELIABILITY_MONITORING_CONCEPT_DRIFT_AND_ONLINE_CALIBRATION.md](28_FORECAST_RELIABILITY_MONITORING_CONCEPT_DRIFT_AND_ONLINE_CALIBRATION.md) | forecast error monitoring, concept drift, online conformal inference, calibration under covariate shift and predictive uncertainty; AL-AR04-329 |
+| [29_KNOWLEDGE_EDITING_SEQUENTIAL_INTERFERENCE_CONNECTED_PRESERVATION_AND_UPDATE_OPACITY.md](29_KNOWLEDGE_EDITING_SEQUENTIAL_INTERFERENCE_CONNECTED_PRESERVATION_AND_UPDATE_OPACITY.md) | sequential model editing and forgetting, connected-knowledge consistency, knowledge editing taxonomy, update opacity and machine unlearning; AL-AR04-330 |
+| [30_CAPABILITY_CENTRIC_EVALUATION_CONTINUAL_LEARNING_RETENTION_AND_MEASUREMENT_COMPARABILITY.md](30_CAPABILITY_CENTRIC_EVALUATION_CONTINUAL_LEARNING_RETENTION_AND_MEASUREMENT_COMPARABILITY.md) | capability-centric evaluation, continual-learning retention, reproducible task order and measurement comparability; AL-AR04-331 |
+| [31_CONTEXT_DEPENDENT_PRACTICE_TEMPORAL_DISTRIBUTION_AND_LEARNING_SEQUENCE_MODERATORS.md](31_CONTEXT_DEPENDENT_PRACTICE_TEMPORAL_DISTRIBUTION_AND_LEARNING_SEQUENCE_MODERATORS.md) | 2026 meta-analysis of retrieval, distributed and interleaved practice; temporal distribution and task-sequence moderators; AL-AR04-332 |
+| [32_EVENT_SEMANTICS_PROVENANCE_ORDERING_AND_OBSERVABILITY_CONTRACTS.md](32_EVENT_SEMANTICS_PROVENANCE_ORDERING_AND_OBSERVABILITY_CONTRACTS.md) | W3C PROV event-ordering constraints, Lamport happens-before, CloudEvents occurrence/event/message distinction, OpenTelemetry Timestamp vs ObservedTimestamp; AL-AR04-333 |
+| [36_TEMPORAL_CREDIT_ASSIGNMENT_OUTCOME_ATTRIBUTION_AND_EXPERIENCE_BASED_LEARNING.md](36_TEMPORAL_CREDIT_ASSIGNMENT_OUTCOME_ATTRIBUTION_AND_EXPERIENCE_BASED_LEARNING.md) | Temporal credit assignment, cognitive-map-based outcome relevance, execution-error separation, counterfactual credit and retrospective inference; AL-AR04-337 |
+| [35_DECISION_EXPLANATION_FAITHFULNESS_POST_HOC_RATIONALIZATION_AND_COUNTERFACTUAL_VALIDITY.md](35_DECISION_EXPLANATION_FAITHFULNESS_POST_HOC_RATIONALIZATION_AND_COUNTERFACTUAL_VALIDITY.md) | Faithfulness tests for natural-language explanations, post-hoc counterfactual validity, LLM explanation faithfulness and PROV temporal constraints; AL-AR04-336 |
+| [34_CROSS_DOMAIN_VERSION_COMPATIBILITY_DECISION_CONTEXT_AND_SNAPSHOT_SEMANTICS.md](34_CROSS_DOMAIN_VERSION_COMPATIBILITY_DECISION_CONTEXT_AND_SNAPSHOT_SEMANTICS.md) | W3C PROV-O provenance, Lamport partial order, Apache Iceberg pinned snapshots and version compatibility; AL-AR04-335 |
+| [33_STATE_TRANSITION_FORMAL_SEMANTICS_INVARIANTS_AND_COMPOSITIONALITY.md](33_STATE_TRANSITION_FORMAL_SEMANTICS_INVARIANTS_AND_COMPOSITIONALITY.md) | Statecharts hierarchy/concurrency, TLA+ Init/Next, invariant preservation, safety/liveness distinction; AL-AR04-334 |
 | `03_SOURCE_CARDS/` | (будет создаваться) индивидуальные карточки источников и их связи с алгоритмами. Каталог ещё не создан, поэтому ссылка на него не оформляется как переход |
 
 ## Преобразование исторического опыта
@@ -60,3 +75,226 @@
 3. Указать, какие именно части модели он касается.
 4. Отметить ограничения и возможные альтернативные интерпретации.
 5. Добавить запись в соответствующий файл или создать карточку.
+
+- [37_LONGITUDINAL_RETENTION_INTERFERENCE_TRANSFER_AND_CONTINUAL_LEARNING_EVALUATION.md](37_LONGITUDINAL_RETENTION_INTERFERENCE_TRANSFER_AND_CONTINUAL_LEARNING_EVALUATION.md) — долговременное сохранение, интерференция, перенос и оценка непрерывного обучения; AL-AR04-338.
+
+- [38_CONTEXTUAL_KNOWLEDGE_RETRIEVAL_ENTITY_DISAMBIGUATION_AND_PROVENANCE.md](38_CONTEXTUAL_KNOWLEDGE_RETRIEVAL_ENTITY_DISAMBIGUATION_AND_PROVENANCE.md) — контекстное извлечение, разрешение сущностей и происхождение знаний; AL-AR04-339.
+
+- [39_CROSS_OWNER_CLAIM_LINEAGE_EPISTEMIC_STATUS_AND_RESEARCH_OBJECT_INTEROPERABILITY.md](39_CROSS_OWNER_CLAIM_LINEAGE_EPISTEMIC_STATUS_AND_RESEARCH_OBJECT_INTEROPERABILITY.md) — сквозная непрерывность provenance, claim lineage и машинно-читаемая интероперабельность; AL-AR04-340.
+
+- [40_INTENT_PRESERVATION_INSTRUCTION_FOLLOWING_AND_MULTITURN_DIALOGUE_COVERAGE.md](40_INTENT_PRESERVATION_INSTRUCTION_FOLLOWING_AND_MULTITURN_DIALOGUE_COVERAGE.md) — сохранение пользовательского намерения, проверяемое выполнение инструкций и структурные зависимости многоходового диалога; AL-AR04-341.
+
+- [41_COGNITIVE_LOAD_ELEMENT_INTERACTIVITY_AND_WORKLOAD_MEASUREMENT.md](41_COGNITIVE_LOAD_ELEMENT_INTERACTIVITY_AND_WORKLOAD_MEASUREMENT.md) — элементная интерактивность, многомерная когнитивная нагрузка, task complexity и ограничения измерения; AL-AR04-342.
+
+- [42_CROSS_LEVEL_ABSTRACTION_CORRESPONDENCE_AND_SOUND_CONCRETIZATION.md](42_CROSS_LEVEL_ABSTRACTION_CORRESPONDENCE_AND_SOUND_CONCRETIZATION.md) — типы абстракции, контекст, forward/reverse mapping, formal soundness и ограничения конкретизации; AL-AR04-343.
+
+- [43_SCIENTIFIC_MODEL_PLURALISM_AND_EXPLANATORY_COMPLEMENTARITY.md](43_SCIENTIFIC_MODEL_PLURALISM_AND_EXPLANATORY_COMPLEMENTARITY.md) — научный плюрализм, множество моделей, локальная согласованность, дополнительное покрытие и интегративный плюрализм; AL-AR04-344.
+
+- [44_CROSS_MODEL_DEGRADATION_CORRELATED_FAILURE_AND_FAULT_ATTRIBUTION.md](44_CROSS_MODEL_DEGRADATION_CORRELATED_FAILURE_AND_FAULT_ATTRIBUTION.md) — group concept drift, correlated model errors, analytical redundancy, sensor/source fault diagnosis and triangulation of drift signals; AL-AR04-345.
+
+- [45_PRACTICAL_IDENTIFIABILITY_ROBUST_MODEL_DISCRIMINATION_AND_INQUIRY_HANDOFF.md](45_PRACTICAL_IDENTIFIABILITY_ROBUST_MODEL_DISCRIMINATION_AND_INQUIRY_HANDOFF.md) — practical identifiability, model-robust designs, Bayesian model discrimination and preservation of inquiry objectives; AL-AR04-346.
+
+- [46_EVIDENCE_TRACEABILITY_ASSURANCE_ARGUMENTS_AND_OPERATIONAL_SKILL_CONTRACTS.md](46_EVIDENCE_TRACEABILITY_ASSURANCE_ARGUMENTS_AND_OPERATIONAL_SKILL_CONTRACTS.md) — pre-requirements traceability, dependable-system evidence chains, assurance arguments, lifecycle evidence management and research-software V&V; AL-AR04-347.
+
+- [47_CROSS_SKILL_DEPENDENCY_CONCENTRATION_CHANGE_PROPAGATION_AND_IMPACT_COVERAGE.md](47_CROSS_SKILL_DEPENDENCY_CONCENTRATION_CHANGE_PROPAGATION_AND_IMPACT_COVERAGE.md) — dependency concentration, change propagation, temporal impact graphs, traceability and path-specific test coverage; AL-AR04-348.
+
+- [48_CAPABILITY_GAP_DIAGNOSIS_VALIDITY_ASSESSMENT_EVIDENCE_AND_FALSE_GAP_PREVENTION.md](48_CAPABILITY_GAP_DIAGNOSIS_VALIDITY_ASSESSMENT_EVIDENCE_AND_FALSE_GAP_PREVENTION.md) — assessment validity, task decomposition, construct coverage, prerequisite uncertainty and self-directed learning assessment; AL-AR04-349.
+
+- [49_CROSS_OWNER_TRANSFER_CLAIM_INTEGRITY_EVIDENCE_RECONCILIATION_AND_SAFE_DOMAIN_ADAPTATION.md](49_CROSS_OWNER_TRANSFER_CLAIM_INTEGRITY_EVIDENCE_RECONCILIATION_AND_SAFE_DOMAIN_ADAPTATION.md) — negative transfer, structural analogy, domain adaptation validation, target holdout leakage and transfer regime boundaries; AL-AR04-350.
+
+- [50_FEEDBACK_SIGNAL_INTEGRITY_PERFORMATIVE_EFFECTS_PROXY_GAMING_AND_LEARNING_LOOP_CONTAMINATION.md](50_FEEDBACK_SIGNAL_INTEGRITY_PERFORMATIVE_EFFECTS_PROXY_GAMING_AND_LEARNING_LOOP_CONTAMINATION.md) — performative prediction, recommender feedback loops, Goodhart/reward gaming, exposure selection and delayed-feedback uncertainty; AL-AR04-351.
+
+- [51_KNOWLEDGE_CONSOLIDATION_FIDELITY_PROVENANCE_PRESERVATION_AND_PARACONSISTENT_REPRESENTATION.md](51_KNOWLEDGE_CONSOLIDATION_FIDELITY_PROVENANCE_PRESERVATION_AND_PARACONSISTENT_REPRESENTATION.md) — PROV-O, provenance semirings, knowledge-graph quality/completeness, paraconsistent logic and belief revision; AL-AR04-352.
+
+- [52_KNOWLEDGE_GAP_EVIDENCE_ADEQUACY_OPEN_WORLD_AND_OBSERVATION_COVERAGE.md](52_KNOWLEDGE_GAP_EVIDENCE_ADEQUACY_OPEN_WORLD_AND_OBSERVATION_COVERAGE.md) — open-world knowledge graph semantics, missing-data mechanisms, selection/detection bias and observability boundaries; AL-AR04-353.
+
+- [53_SELF_MODEL_CLAIM_FIDELITY_INTROSPECTION_LIMITS_AND_INDEPENDENT_VALIDATION.md](53_SELF_MODEL_CLAIM_FIDELITY_INTROSPECTION_LIMITS_AND_INDEPENDENT_VALIDATION.md) — functional introspection limits, behavioral self-modeling, metacognitive evaluation and independent validation; AL-AR04-354.
+
+- [54_CROSS_PROCESS_DEPENDENCY_INTEGRITY_INCREMENTAL_REASONING_AND_PROVENANCE.md](54_CROSS_PROCESS_DEPENDENCY_INTEGRITY_INCREMENTAL_REASONING_AND_PROVENANCE.md) — incremental Datalog maintenance, dependency scheduling, observed input reads, typed information graphs and provenance-guided localization; AL-AR04-355.
+
+- [55_COGNITIVE_EXECUTION_SEMANTICS_STRUCTURED_CONCURRENCY_DETERMINISM_AND_RUNTIME_VERIFICATION.md](55_COGNITIVE_EXECUTION_SEMANTICS_STRUCTURED_CONCURRENCY_DETERMINISM_AND_RUNTIME_VERIFICATION.md) — формальная семантика workflow, structured concurrency, cooperative cancellation, deterministic execution and runtime verification; AL-AR04-356.
+
+- [56_INTENTION_STABILITY_GOAL_PERSISTENCE_EPISODIC_RETURN_AND_RATIONAL_RECONSIDERATION.md](56_INTENTION_STABILITY_GOAL_PERSISTENCE_EPISODIC_RETURN_AND_RATIONAL_RECONSIDERATION.md) — intention stability, rational reconsideration, episodic goal persistence, interruption and return-to-pursuit; AL-AR04-357.
+
+- [57_CROSS_GOAL_INTERACTION_SYNERGY_RESOURCE_INTERFERENCE_AND_PORTFOLIO_COHERENCE.md](57_CROSS_GOAL_INTERACTION_SYNERGY_RESOURCE_INTERFERENCE_AND_PORTFOLIO_COHERENCE.md) — goal interference and synergy, protected conditions, incompatible plans, limited-interaction multi-goal planning and resource conflicts; AL-AR04-358.
+
+- [58_GOAL_PLAN_ACTION_EXECUTION_TRACEABILITY_AND_GOAL_COVERAGE.md](58_GOAL_PLAN_ACTION_EXECUTION_TRACEABILITY_AND_GOAL_COVERAGE.md) — BDI goal/plan/action distinctions, goal lifecycle semantics, intention continuity, goal specification checking and forward/backward debugging; AL-AR04-359.
+
+- [59_DISTRIBUTED_STATE_RECONSTITUTION_AND_COGNITIVE_RECOVERY_READINESS.md](59_DISTRIBUTED_STATE_RECONSTITUTION_AND_COGNITIVE_RECOVERY_READINESS.md) — consistent distributed snapshots, event replay, snapshot reconstruction, projection lag and consumer-specific cognitive re-entry; AL-AR04-360.
+
+- [60_POST_RECOVERY_STREAM_EPOCH_BRIDGING_EVENT_TIME_WATERMARKS_AND_LATE_OBSERVATION_RECONCILIATION.md](60_POST_RECOVERY_STREAM_EPOCH_BRIDGING_EVENT_TIME_WATERMARKS_AND_LATE_OBSERVATION_RECONCILIATION.md) — event/acquisition/ingestion/processing time, source cursors, checkpoint/replay semantics, watermarks and late observations; AL-AR04-361.
+
+- [61_POST_RECOVERY_FORECAST_VALIDITY_PROPER_SCORING_OBSERVATION_QUALITY_AND_PREDICTION_ERROR_INTERPRETATION.md](61_POST_RECOVERY_FORECAST_VALIDITY_PROPER_SCORING_OBSERVATION_QUALITY_AND_PREDICTION_ERROR_INTERPRETATION.md) — forecast issue-time knowledge, proper scoring rules, observation error, predictive-processing evidence limits and post-recovery forecast reuse; AL-AR04-362.
+
+- [62_RESEARCH_EPISODE_CONTINUITY_PREREGISTRATION_AND_BELIEF_MAINTENANCE.md](62_RESEARCH_EPISODE_CONTINUITY_PREREGISTRATION_AND_BELIEF_MAINTENANCE.md) — reproducibility vs replicability, preregistration and amendments, assumption-based truth maintenance, research episode continuity and evidence exposure; AL-AR04-363.
+
+- [63_ACTIVE_DATA_SELECTION_BAYESIAN_EXPERIMENTAL_DESIGN_AND_DECISION_RELEVANT_INFORMATION.md](63_ACTIVE_DATA_SELECTION_BAYESIAN_EXPERIMENTAL_DESIGN_AND_DECISION_RELEVANT_INFORMATION.md) — active data selection, Bayesian experimental design, parameter vs predictive information, EIG vs VOI, candidate-set bias and computational limits; AL-AR04-364.
+
+- [64_ANALOGICAL_REASONING_CROSS_DOMAIN_TRANSFER_STRUCTURAL_ALIGNMENT_AND_NEGATIVE_TRANSFER.md](64_ANALOGICAL_REASONING_CROSS_DOMAIN_TRANSFER_STRUCTURAL_ALIGNMENT_AND_NEGATIVE_TRANSFER.md) — structure-mapping, cross-domain analogy, transfer learning vs analogical inference, validity envelopes and negative transfer; AL-AR04-365.
+
+- [65_INVARIANT_PREDICTION_ABSTRACTION_SOUNDNESS_AND_COUNTEREXAMPLE_GUIDED_REFINEMENT.md](65_INVARIANT_PREDICTION_ABSTRACTION_SOUNDNESS_AND_COUNTEREXAMPLE_GUIDED_REFINEMENT.md) — invariant causal prediction, IRM limitations, abstract interpretation soundness, CEGAR counterexample concretization and domain validity; AL-AR04-366.
+
+- [66_TRUTH_MAINTENANCE_BELIEF_REVISION_AND_HISTORICAL_EXPOSURE.md](66_TRUTH_MAINTENANCE_BELIEF_REVISION_AND_HISTORICAL_EXPOSURE.md) — truth maintenance, dependency-directed belief revision/reconsideration, historical context and downstream exposure; AL-AR04-367.
+
+- [67_PARACONSISTENT_REASONING_TRUTH_MAINTENANCE_AND_CONTEXT_BOUNDED_INFERENCE.md](67_PARACONSISTENT_REASONING_TRUTH_MAINTENANCE_AND_CONTEXT_BOUNDED_INFERENCE.md) — paraconsistent logic, non-explosive inference, truth maintenance, assumption-set contexts and downstream query isolation; AL-AR04-368.
+
+- [68_PROVENANCE_EXPLANATION_FAITHFULNESS_AND_HUMAN_VERIFIABILITY.md](68_PROVENANCE_EXPLANATION_FAITHFULNESS_AND_HUMAN_VERIFIABILITY.md) — PROV-DM provenance, path coverage, explanation faithfulness, transformation lineage and human verifiability; AL-AR04-369.
+
+- [69_METACOGNITIVE_MONITORING_CONTROL_INFORMATION_SEEKING_AND_FEEDBACK_INTEGRITY.md](69_METACOGNITIVE_MONITORING_CONTROL_INFORMATION_SEEKING_AND_FEEDBACK_INTEGRITY.md) — metacognitive monitoring/control distinction, confidence, information seeking, human-AI reliance and selective feedback; AL-AR04-370.
+
+- [70_EPISODIC_CONTEXT_SOURCE_MONITORING_AND_WORKING_MEMORY_ADMISSION.md](70_EPISODIC_CONTEXT_SOURCE_MONITORING_AND_WORKING_MEMORY_ADMISSION.md) — episodic context reinstatement, source monitoring, working-memory gating/pointers and retrieval-induced reconstruction limits; AL-AR04-371.
+
+- [71_SELECTIVE_RETRIEVAL_MEMORY_COMPETITION_AND_ACTIVE_FORGETTING.md](71_SELECTIVE_RETRIEVAL_MEMORY_COMPETITION_AND_ACTIVE_FORGETTING.md) — selective retrieval, retrieval-induced forgetting, interference vs inhibition, competitor costs and limits of scientific transfer; AL-AR04-372.
+
+- [72_MEMORY_REACTIVATION_UPDATING_DISTORTION_AND_TRACE_PRESERVATION.md](72_MEMORY_REACTIVATION_UPDATING_DISTORTION_AND_TRACE_PRESERVATION.md) — memory retrieval's double-edged effects, reactivation-induced updating, source/temporal distortion and trace-preserving revision boundaries; AL-AR04-373.
+
+- [73_TEMPORAL_CONTEXT_REINSTATEMENT_EPISODIC_RETRIEVAL_AND_RECONSTRUCTIVE_TIME.md](73_TEMPORAL_CONTEXT_REINSTATEMENT_EPISODIC_RETRIEVAL_AND_RECONSTRUCTIVE_TIME.md) — temporal context reinstatement, episodic retrieval, source/context reconstruction and reconstructive temporal memory; AL-AR04-374.
+
+- [74_METAMEMORY_PROSPECTIVE_RETRIEVAL_JUDGMENTS_AND_HISTORICAL_SELF_KNOWLEDGE.md](74_METAMEMORY_PROSPECTIVE_RETRIEVAL_JUDGMENTS_AND_HISTORICAL_SELF_KNOWLEDGE.md) — metamemory, monitoring/control, prospective retrieval judgments, confidence targets and historical self-knowledge claim boundaries; AL-AR04-375.
+
+- [75_METACOGNITIVE_MEASUREMENT_UNAWARENESS_OOD_AND_RESIDUAL_IGNORANCE.md](75_METACOGNITIVE_MEASUREMENT_UNAWARENESS_OOD_AND_RESIDUAL_IGNORANCE.md) — метапознавательные ограничения измерения, различие uncertainty/unawareness, OOD detection, dataset shift, независимость challenge-методов и residual ignorance; AL-AR04-376.
+
+- [76_SEQUENTIAL_CHANGE_DETECTION_PREDICTIVE_MODEL_CRITICISM_AND_REVISION_EVIDENCE.md](76_SEQUENTIAL_CHANGE_DETECTION_PREDICTIVE_MODEL_CRITICISM_AND_REVISION_EVIDENCE.md) — Bayesian online change-point detection, false-alarm/missed-change trade-offs, concept drift, posterior predictive checks, independent validation и ограничения model revision; AL-AR04-377.
+
+- [77_CROSS_FORMALISM_COUNTERFACTUAL_SEMANTICS_EQUIVALENCE_AND_TRANSPORT.md](77_CROSS_FORMALISM_COUNTERFACTUAL_SEMANTICS_EQUIVALENCE_AND_TRANSPORT.md) — формальные различия SCM и potential outcomes, уровни контрфактической эквивалентности, cross-domain counterfactual transport и ограничения межформального преобразования; AL-AR04-378.
+
+- [78_REPLICATION_DIAGNOSTICITY_INDEPENDENT_EVIDENCE_AND_MECHANISM_CONFIRMATION.md](78_REPLICATION_DIAGNOSTICITY_INDEPENDENT_EVIDENCE_AND_MECHANISM_CONFIRMATION.md) — computational reproducibility vs scientific replicability, diagnosticity prior claims, dependence across studies, preregistration limitations, selective reporting and phenomenon/mechanism confirmation boundaries; AL-AR04-379.
+
+- [79_MECHANISM_EVIDENCE_QUALITY_AND_FEATURE_LEVEL_CONFIRMATION.md](79_MECHANISM_EVIDENCE_QUALITY_AND_FEATURE_LEVEL_CONFIRMATION.md) — механизм как организованные сущности и активности; feature-level доказательства; оценка методов, реализации и стабильности результатов; роль симуляций, противодействующих процессов и ограничений механистических утверждений; AL-AR04-380.
+
+- [80_EMERGENT_PROPERTIES_CAUSAL_EMERGENCE_AND_COMPOSITIONAL_ATTRIBUTION.md](80_EMERGENT_PROPERTIES_CAUSAL_EMERGENCE_AND_COMPOSITIONAL_ATTRIBUTION.md) — эмерджентные свойства, локальные уровни механизмов, различие агрегирования и организации, причинная эмерджентность, композиционная ошибка абстракции и границы AL-AR04-381.
+
+- [81_INTERVENTION_REALIZATION_IMPLEMENTATION_FIDELITY_AND_CROSS_SCALE_CAUSAL_ATTRIBUTION.md](81_INTERVENTION_REALIZATION_IMPLEMENTATION_FIDELITY_AND_CROSS_SCALE_CAUSAL_ATTRIBUTION.md) — cross-scale intervention correspondence vs. actual realization, implementation fidelity, treatment versions, delivery/receipt/adherence, interference and effect-attribution limits (AL-AR04-382).
+
+- [82_JOINT_INTERVENTION_STRATEGIES_TIME_VARYING_TREATMENTS_INTERACTION_SCALES_AND_INTERFERENCE.md](82_JOINT_INTERVENTION_STRATEGIES_TIME_VARYING_TREATMENTS_INTERACTION_SCALES_AND_INTERFERENCE.md) — joint intervention strategies, repeated/time-varying treatment, interaction scale, time-varying confounding, interference and estimand continuity (AL-AR04-383).
+
+- [83_ADAPTIVE_POLICIES_SEQUENTIAL_DECISIONS_AS_OF_INFORMATION_AND_REVISION_INTEGRITY.md](83_ADAPTIVE_POLICIES_SEQUENTIAL_DECISIONS_AS_OF_INFORMATION_AND_REVISION_INTEGRITY.md) — adaptive treatment strategies, sequential decision rules, time-varying confounding, valid/event/availability/ingestion time, as-of information, informative decision timing, policy evaluation and prospective revision governance (AL-AR04-384).
+
+- [84_OFF_POLICY_EVALUATION_COMPARATIVE_POLICY_EVIDENCE_EXTERNAL_VALIDATION_AND_GENERALIZATION_LIMITS.md](84_OFF_POLICY_EVALUATION_COMPARATIVE_POLICY_EVIDENCE_EXTERNAL_VALIDATION_AND_GENERALIZATION_LIMITS.md) — off-policy evaluation, behavior/target policy mismatch, support and confounding limits, adaptive policy selection, multiple comparisons, holdout independence, external validation and target-specific generalization (AL-AR04-385).
+
+- [85_EVIDENCE_TO_DECISION_GOVERNANCE_HUMAN_OVERSIGHT_AND_DEPLOYMENT_LIFECYCLE.md](85_EVIDENCE_TO_DECISION_GOVERNANCE_HUMAN_OVERSIGHT_AND_DEPLOYMENT_LIFECYCLE.md) — evidence-to-decision governance, human oversight vs operational control, residual-risk ownership, enforceable deployment guardrails, incident response and post-deployment audit (AL-AR04-386).
+
+- [86_TEMPORAL_CREDIT_ASSIGNMENT_CAUSAL_EXPERIENCE_LEARNING_AND_PERFORMATIVE_FEEDBACK.md](86_TEMPORAL_CREDIT_ASSIGNMENT_CAUSAL_EXPERIENCE_LEARNING_AND_PERFORMATIVE_FEEDBACK.md) — temporal credit assignment, causal learning from intervention and dynamics, replay, selective labels and model-induced feedback loops (AL-AR04-387).
+
+- [87_EPISODIC_COUNTERFACTUAL_THINKING_CONSTRUCTIVE_MEMORY_SOURCE_MONITORING_HINDSIGHT_AND_REGRET.md](87_EPISODIC_COUNTERFACTUAL_THINKING_CONSTRUCTIVE_MEMORY_SOURCE_MONITORING_HINDSIGHT_AND_REGRET.md) — episodic counterfactual thinking, constructive memory, source-monitoring interference, hindsight bias, regret and decision review (AL-AR04-388).
+
+- [88_EPISODIC_FUTURE_THINKING_PROSPECTION_PROSPECTIVE_MEMORY_AND_SELF_CONTINUITY.md](88_EPISODIC_FUTURE_THINKING_PROSPECTION_PROSPECTIVE_MEMORY_AND_SELF_CONTINUITY.md) — prospective cognition, episodic future simulation, intention retrieval, prospective memory and self-continuity (AL-AR04-389).
+
+- [89_EVOLUTIONARY_IDENTITY_SELF_MODELING_SOFTWARE_EVOLUTION_AND_LIFELONG_ADAPTATION.md](89_EVOLUTIONARY_IDENTITY_SELF_MODELING_SOFTWARE_EVOLUTION_AND_LIFELONG_ADAPTATION.md) — evolutionary identity, runtime self-models, versioned software architecture, capability continuity and lifelong adaptation (AL-AR04-390).
+
+- [90_NEGATIVE_TRANSFER_DOMAIN_GENERALIZATION_ANALOGICAL_MAPPING_AND_CROSS_DOMAIN_COMPETENCE.md](90_NEGATIVE_TRANSFER_DOMAIN_GENERALIZATION_ANALOGICAL_MAPPING_AND_CROSS_DOMAIN_COMPETENCE.md) — negative transfer, out-of-distribution generalization, analogical mapping and transfer limits (AL-AR04-391).
+
+- [91_COMPOSITIONALITY_SYSTEMATIC_GENERALIZATION_CONTRACT_BASED_DESIGN_AND_JOINT_SYSTEM_VALIDITY.md](91_COMPOSITIONALITY_SYSTEMATIC_GENERALIZATION_CONTRACT_BASED_DESIGN_AND_JOINT_SYSTEM_VALIDITY.md) — compositionality, systematic generalization, formal contracts and joint-system evidence limits (AL-AR04-392).
+
+- [92_COGNITIVE_OVERLOAD_INTERRUPTION_RESUMPTION_AND_FEEDBACK_DRIVEN_OVERLOAD_MANAGEMENT.md](92_COGNITIVE_OVERLOAD_INTERRUPTION_RESUMPTION_AND_FEEDBACK_DRIVEN_OVERLOAD_MANAGEMENT.md) — interruption costs, task resumption, cognitive load and explicit feedback-driven overload management (AL-AR04-393).
+
+- [93_MULTISENSORY_CAUSAL_INFERENCE_RELIABILITY_WEIGHTED_BINDING_AND_PERCEPTUAL_UNCERTAINTY.md](93_MULTISENSORY_CAUSAL_INFERENCE_RELIABILITY_WEIGHTED_BINDING_AND_PERCEPTUAL_UNCERTAINTY.md) — multisensory causal binding, source segregation, reliability-weighted integration and uncertainty (AL-AR04-394).
+
+- [94_COROLLARY_DISCHARGE_REAFFERENCE_EXAFFERENCE_PREDICTIVE_SENSING_AND_AGENCY.md](94_COROLLARY_DISCHARGE_REAFFERENCE_EXAFFERENCE_PREDICTIVE_SENSING_AND_AGENCY.md) — corollary discharge, action-conditioned sensory predictions, reafference/exafference and bounded agency models (AL-AR04-395).
+
+- [95_ACTIVE_PERCEPTION_SENSOR_SCHEDULING_EVENT_TRIGGERED_ACQUISITION_AND_TEMPORAL_SAMPLING.md](95_ACTIVE_PERCEPTION_SENSOR_SCHEDULING_EVENT_TRIGGERED_ACQUISITION_AND_TEMPORAL_SAMPLING.md) — active perception, sensor scheduling, event-triggered acquisition, asynchronous sampling and temporal coverage (AL-AR04-396).
+
+- [96_SENSOR_SELF_DIAGNOSTICS_DIAGNOSTIC_COVERAGE_PROOF_TESTS_AND_LATENT_FAULTS.md](96_SENSOR_SELF_DIAGNOSTICS_DIAGNOSTIC_COVERAGE_PROOF_TESTS_AND_LATENT_FAULTS.md) — sensor self-diagnostics, diagnostic coverage, proof tests and latent faults (AL-AR04-397).
+
+- [97_MULTISENSOR_REDUNDANCY_VOTING_COMMON_CAUSE_AND_SENSOR_DISAGREEMENT.md](97_MULTISENSOR_REDUNDANCY_VOTING_COMMON_CAUSE_AND_SENSOR_DISAGREEMENT.md) — multi-sensor redundancy, voter semantics, common-cause failures and disagreement (AL-AR04-398).
+
+- [98_SENSOR_CHANNEL_LIFECYCLE_MAINTENANCE_BYPASS_REVALIDATION_AND_RETURN_TO_SERVICE.md](98_SENSOR_CHANNEL_LIFECYCLE_MAINTENANCE_BYPASS_REVALIDATION_AND_RETURN_TO_SERVICE.md) — sensor-channel lifecycle, bypass, maintenance, revalidation and return-to-service (AL-AR04-399).
+
+- [99_MEASUREMENT_VALIDITY_ENVELOPES_OPERATING_DOMAINS_AND_UNCERTAINTY.md](99_MEASUREMENT_VALIDITY_ENVELOPES_OPERATING_DOMAINS_AND_UNCERTAINTY.md) — measurement validity envelopes, physical operating domains, dynamic response and uncertainty (AL-AR04-400).
+
+- [100_MEASUREMENT_UNCERTAINTY_CONFORMITY_ASSESSMENT_DECISION_RULES_AND_GUARD_BANDS.md](100_MEASUREMENT_UNCERTAINTY_CONFORMITY_ASSESSMENT_DECISION_RULES_AND_GUARD_BANDS.md) — measurement uncertainty in conformity assessment, decision rules, guard bands and consumer/producer risk (AL-AR04-401).
+
+- [101_MANUFACTURING_PROCESS_STABILITY_CAPABILITY_PERFORMANCE_AND_STATISTICAL_PROCESS_CONTROL.md](101_MANUFACTURING_PROCESS_STABILITY_CAPABILITY_PERFORMANCE_AND_STATISTICAL_PROCESS_CONTROL.md) — manufacturing process stability, capability, performance and SPC (AL-AR04-402).
+
+- [102_MANUFACTURING_NONCONFORMANCE_TRACEABILITY_CONTAINMENT_AND_CAPA_EFFECTIVENESS.md](102_MANUFACTURING_NONCONFORMANCE_TRACEABILITY_CONTAINMENT_AND_CAPA_EFFECTIVENESS.md) — manufacturing nonconformance, genealogy, containment and corrective-action effectiveness (AL-AR04-403).
+
+- [103_CONFIGURATION_MANAGEMENT_ENGINEERING_PRODUCT_DEFINITION_REVISION_AND_CHANGE_CONTROL.md](103_CONFIGURATION_MANAGEMENT_ENGINEERING_PRODUCT_DEFINITION_REVISION_AND_CHANGE_CONTROL.md) — configuration baselines, product-definition revision and change-control references (AL-AR04-404).
+
+- [104_MANUFACTURING_PROCESS_PLANNING_RESOURCE_MODELS_DIGITAL_THREAD_AND_EXECUTION_READINESS.md](104_MANUFACTURING_PROCESS_PLANNING_RESOURCE_MODELS_DIGITAL_THREAD_AND_EXECUTION_READINESS.md) — process planning, manufacturing resource models, digital thread and readiness research (AL-AR04-405).
+
+- [105_MANUFACTURING_PHYSICAL_MODELS_MODEL_CREDIBILITY_PROCESS_OBSERVATIONS_AND_DIGITAL_TWIN_EVIDENCE.md](105_MANUFACTURING_PHYSICAL_MODELS_MODEL_CREDIBILITY_PROCESS_OBSERVATIONS_AND_DIGITAL_TWIN_EVIDENCE.md) — physical-model credibility, process observations and manufacturing digital-twin evidence (AL-AR04-406).
+
+- [106_MATERIAL_STATE_EVOLUTION_MICROSTRUCTURE_METROLOGY_AND_PROPERTY_TEST_EVIDENCE.md](106_MATERIAL_STATE_EVOLUTION_MICROSTRUCTURE_METROLOGY_AND_PROPERTY_TEST_EVIDENCE.md) — material-state evolution, microstructure metrology and property-test evidence (AL-AR04-407).
+
+- [107_NDT_DETECTION_CAPABILITY_FATIGUE_CRACK_GROWTH_AND_FRACTURE_CONTROL_EVIDENCE.md](107_NDT_DETECTION_CAPABILITY_FATIGUE_CRACK_GROWTH_AND_FRACTURE_CONTROL_EVIDENCE.md) — NDT detection capability, fatigue crack-growth testing and fracture-control evidence (AL-AR04-408).
+
+
+- [108_STRUCTURAL_INTEGRITY_LOAD_PATH_CONNECTION_STABILITY_AND_MODEL_TEST_CREDIBILITY.md](108_STRUCTURAL_INTEGRITY_LOAD_PATH_CONNECTION_STABILITY_AND_MODEL_TEST_CREDIBILITY.md) — structural integrity, load paths, connection evidence, stability, model credibility and experimental correlation (AL-AR04-409).
+
+
+- [109_FAILURE_MODES_DAMAGE_TOLERANCE_LIMIT_STATES_AND_FRACTURE_EVIDENCE.md](109_FAILURE_MODES_DAMAGE_TOLERANCE_LIMIT_STATES_AND_FRACTURE_EVIDENCE.md) — failure modes, damage tolerance, limit states and fracture evidence (AL-AR04-410).
+
+
+- [110_ENGINEERING_ASSURANCE_CASE_ARGUMENT_EVIDENCE_INDEPENDENT_REVIEW.md](110_ENGINEERING_ASSURANCE_CASE_ARGUMENT_EVIDENCE_INDEPENDENT_REVIEW.md) — engineering assurance cases, argument structure, evidence provenance and independent review (AL-AR04-411).
+
+
+- [111_ASSET_LIFECYCLE_OPERATIONAL_MONITORING_AND_FEEDBACK_INTEGRITY.md](111_ASSET_LIFECYCLE_OPERATIONAL_MONITORING_AND_FEEDBACK_INTEGRITY.md) — system and asset lifecycle, condition monitoring, technical data/configuration history and operational evidence feedback (AL-AR04-412).
+
+
+- [112_EVIDENCE_GROUNDED_KNOWLEDGE_EVOLUTION_AND_TRANSFER.md](112_EVIDENCE_GROUNDED_KNOWLEDGE_EVOLUTION_AND_TRANSFER.md) — provenance, epistemic typing, rule and concept formation, hypothesis testing, knowledge revision and cross-domain transfer (AL-AR04-413).
+
+
+- [113_SEMANTIC_UNDERSTANDING_CONTEXT_AND_COMPOSITION.md](113_SEMANTIC_UNDERSTANDING_CONTEXT_AND_COMPOSITION.md) — RDF graph semantics, frame semantics, dialogue acts, contextual and compositional meaning (AL-AR04-414).
+
+
+- [114_CAUSAL_LOGICAL_AND_COUNTERFACTUAL_REASONING.md](114_CAUSAL_LOGICAL_AND_COUNTERFACTUAL_REASONING.md) — structural causal models, identification, counterfactuals, decision analysis and reasoning integrity (AL-AR04-415).
+
+
+- [115_GOAL_DIRECTED_PLANNING_STRATEGY_AND_RESOURCE_AWARE_EXECUTION.md](115_GOAL_DIRECTED_PLANNING_STRATEGY_AND_RESOURCE_AWARE_EXECUTION.md) — temporal/numeric planning, technical planning, decision analysis and authority boundaries (AL-AR04-416).
+
+
+- [116_PERCEPTION_ACTION_FEEDBACK_EXECUTION_SUPERVISION_AND_ADAPTIVE_REPLANNING.md](116_PERCEPTION_ACTION_FEEDBACK_EXECUTION_SUPERVISION_AND_ADAPTIVE_REPLANNING.md) — observation integrity, monitoring, verification/validation, incident response and adaptive replanning (AL-AR04-417).
+
+
+- [117_EPISODIC_MEMORY_EXPERIENCE_CONSOLIDATION_AND_TEMPORAL_WORLD_MODEL.md](117_EPISODIC_MEMORY_EXPERIENCE_CONSOLIDATION_AND_TEMPORAL_WORLD_MODEL.md) — episodic memory, event segmentation, consolidation, retrieval, temporal world models and provenance (AL-AR04-418).
+
+
+- [118_WORKING_MEMORY_ATTENTION_ALLOCATION_AND_COGNITIVE_CONTEXT_MANAGEMENT.md](118_WORKING_MEMORY_ATTENTION_ALLOCATION_AND_COGNITIVE_CONTEXT_MANAGEMENT.md) — working memory, attention allocation, task switching, context restoration and cognitive context governance (AL-AR04-419).
+
+
+- [119_EXECUTIVE_CONTROL_COGNITIVE_COORDINATION_AND_REASONING_ORCHESTRATION.md](119_EXECUTIVE_CONTROL_COGNITIVE_COORDINATION_AND_REASONING_ORCHESTRATION.md) — executive control, cognitive workflow coordination, impasse handling, disagreement, verification and unified reasoning orchestration (AL-AR04-420).
+
+
+- [120_METACOGNITION_SELF_MONITORING_AND_REASONING_QUALITY_ASSESSMENT.md](120_METACOGNITION_SELF_MONITORING_AND_REASONING_QUALITY_ASSESSMENT.md) — metacognition, uncertainty communication, confidence calibration, self-review bias, evaluation and explanation fidelity (AL-AR04-421).
+
+
+- [121_SELF_DIRECTED_LEARNING_ERROR_DRIVEN_SKILL_ACQUISITION_AND_GOVERNED_ADAPTATION.md](121_SELF_DIRECTED_LEARNING_ERROR_DRIVEN_SKILL_ACQUISITION_AND_GOVERNED_ADAPTATION.md) — self-directed learning, skill synthesis, verification-in-the-loop and governed adaptation (AL-AR04-422).
+
+
+- [122_WORLD_MODEL_CONSTRUCTION_KNOWLEDGE_INTEGRATION_AND_SEMANTIC_CAUSAL_UNDERSTANDING.md](122_WORLD_MODEL_CONSTRUCTION_KNOWLEDGE_INTEGRATION_AND_SEMANTIC_CAUSAL_UNDERSTANDING.md) — world-model representation, temporal/causal knowledge integration, uncertainty and provenance (AL-AR04-423).
+
+
+- [123_CONCEPT_FORMATION_ABSTRACTION_GENERALIZATION_AND_HIERARCHICAL_KNOWLEDGE.md](123_CONCEPT_FORMATION_ABSTRACTION_GENERALIZATION_AND_HIERARCHICAL_KNOWLEDGE.md) — concept formation, flexible representations, abstraction, hierarchy semantics and generalization limits (AL-AR04-424).
+
+
+- [124_SEMANTIC_MEMORY_MEANING_COMPOSITION_AND_CONTEXTUAL_UNDERSTANDING.md](124_SEMANTIC_MEMORY_MEANING_COMPOSITION_AND_CONTEXTUAL_UNDERSTANDING.md) — compositional semantics, context-sensitive interpretation, discourse and semantic record validation (AL-AR04-425).
+
+
+- [125_INTENT_RECOGNITION_GOAL_UNDERSTANDING_AND_COMMUNICATIVE_INTELLIGENCE.md](125_INTENT_RECOGNITION_GOAL_UNDERSTANDING_AND_COMMUNICATIVE_INTELLIGENCE.md) — dialogue acts, goal recognition, intent inference, domain adaptation and authority boundaries (AL-AR04-426).
+
+
+- [126_DECISION_MAKING_VALUE_EVALUATION_AND_CHOICE_INTELLIGENCE.md](126_DECISION_MAKING_VALUE_EVALUATION_AND_CHOICE_INTELLIGENCE.md) — multi-criteria decision analysis, risk-informed choices, robust decision making and uncertainty (AL-AR04-427).
+
+
+- [127_CREATIVE_INTELLIGENCE_PROBLEM_SOLVING_AND_INNOVATION_SYNTHESIS.md](127_CREATIVE_INTELLIGENCE_PROBLEM_SOLVING_AND_INNOVATION_SYNTHESIS.md) — TRIZ/OTSM, systematic invention, Design Science Research and artifact evaluation (AL-AR04-428).
+
+
+- [128_SCIENTIFIC_DISCOVERY_HYPOTHESIS_TESTING_AND_EVIDENCE_SYNTHESIS.md](128_SCIENTIFIC_DISCOVERY_HYPOTHESIS_TESTING_AND_EVIDENCE_SYNTHESIS.md) — scientific method, hypothesis testing, research data provenance, preregistration, verification/validation and reproducibility/replicability (AL-AR04-429).
+
+
+- [129_MATHEMATICAL_INTELLIGENCE_FORMAL_SYSTEMS_AND_COMPUTATIONAL_REASONING.md](129_MATHEMATICAL_INTELLIGENCE_FORMAL_SYSTEMS_AND_COMPUTATIONAL_REASONING.md) — formal proof systems, typed mathematics, SMT theories, floating-point arithmetic and measurement uncertainty (AL-AR04-430).
+
+
+- [130_PHYSICAL_SYSTEMS_SPATIAL_REASONING_AND_ENGINEERING_SIMULATION.md](130_PHYSICAL_SYSTEMS_SPATIAL_REASONING_AND_ENGINEERING_SIMULATION.md) — digital-twin standards, kinematics and assembly exchange, verification, validation and uncertainty quantification (AL-AR04-431).
+
+
+- [131_MULTIMODAL_PERCEPTION_SENSOR_FUSION_AND_OBSERVATION_PROVENANCE.md](131_MULTIMODAL_PERCEPTION_SENSOR_FUSION_AND_OBSERVATION_PROVENANCE.md) — OGC/ISO observation semantics, W3C provenance and device descriptions, metrology and sensor interoperability (AL-AR04-432).
+
+
+- [132_EMBODIED_COGNITION_SENSORIMOTOR_GROUNDING_AND_SELF_MODEL.md](132_EMBODIED_COGNITION_SENSORIMOTOR_GROUNDING_AND_SELF_MODEL.md) — embodied sensorimotor control, hardware interfaces, industrial/collaborative robot safety and body-description formats (AL-AR04-433).
+
+
+- [133_INTEROCEPTION_INTERNAL_STATE_REGULATION_AND_HOMEOSTATIC_INTELLIGENCE.md](133_INTEROCEPTION_INTERNAL_STATE_REGULATION_AND_HOMEOSTATIC_INTELLIGENCE.md) — internal telemetry, multidimensional resource pressure, resource limits/eviction, energy-aware deep-learning infrastructure and HPC security (AL-AR04-434).
+
+
+- [134_METACOGNITIVE_INTELLIGENCE_EPISTEMIC_STATE_AND_SELF_EVALUATION.md](134_METACOGNITIVE_INTELLIGENCE_EPISTEMIC_STATE_AND_SELF_EVALUATION.md) — metacognition and confidence, evidence provenance, uncertainty, calibration and epistemic self-evaluation (AL-AR04-435).
