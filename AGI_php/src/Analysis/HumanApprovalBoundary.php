@@ -21,7 +21,7 @@ final class HumanApprovalBoundary
         if(!is_string($obligation['obligation_id']??null)
             || !is_array($obligation['target_object_ref']??null)
             || !is_string($obligation['target_content_hash']??null)
-            || preg_match('/\\A[a-f0-9]{64}\\z/',$obligation['target_content_hash'])!==1
+            || preg_match('/\A[a-f0-9]{64}\z/',$obligation['target_content_hash'])!==1
             || !is_string($obligation['review_type']??null)) {
             throw new InvalidArgumentException('AL27277_OBLIGATION_ENVELOPE_INVALID');
         }
