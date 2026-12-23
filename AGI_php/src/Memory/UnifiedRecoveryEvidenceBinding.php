@@ -166,6 +166,11 @@ final class UnifiedRecoveryEvidenceBinding
         array $snapshot
     ): array {
         RecoveryReceiptManifestContract::validate($contract);
+        $rebuiltIntent = RecoveryReceiptCommitmentProtocol::rebuildIntentCommitment($contract);
+        if (($intentCommitment['intent_hash'] ?? null) !== $rebuiltIntent['intent_hash']
+            || ($intentCommitment['registration_event_id'] ?? null) !== $rebuiltIntent['registration_event_id']) {
+            throw new InvalidArgumentException('AL27300_INTENT_CONTRACT_MISMATCH');
+        }
         if (($snapshot['consistent'] ?? null) !== true
             || !is_string($snapshot['snapshot_id'] ?? null)
             || trim($snapshot['snapshot_id']) === ''
