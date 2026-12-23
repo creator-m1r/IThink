@@ -95,7 +95,7 @@ These are coordination labels, not replacements for the canonical epistemic stat
 20. Reopen through a new linked event when new evidence or dependency information arrives.
 21. Preserve point-in-time reconstruction and post-revision regression evidence.
 
-## 7. Thirty-six coordination procedures
+## 7. Thirty-seven coordination procedures
 
 ### AL600.01 — Open a knowledge-revision coordination episode
 
