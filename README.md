@@ -1768,3 +1768,14 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Critical distinctions: device survival limit ≠ measurement performance domain ≠ calibration domain ≠ validated model domain ≠ task/claim applicability. Static calibration ≠ dynamic validity. In-range ≠ accurate, linear or sufficiently resolved. Unknown ≠ invalid; not-characterized ≠ valid.
 - AL-400 preserves out-of-domain observations, does not silently extrapolate or discard data, and does not calibrate, correct, filter, calculate uncertainty or authorize operation.
 - EXP-313: 84 authored scenarios, NOT_STARTED. Owner review NOT_STARTED; runtime API/schema inspection NOT_STARTED; implementation NOT_IMPLEMENTED; fixtures NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED. GitHub Actions/CI not run.
+
+
+## AL-AR04-401 — Measurement Decision-Rule, Conformity-Risk & Guard-Band Integrity Audit
+
+- Architecture: `docs/architecture/00AR-04_AL-AR04-401_MEASUREMENT_DECISION_RULE_CONFORMITY_RISK_AND_GUARD_BAND_INTEGRITY_AUDIT.md`.
+- 36 algorithms AL401.01–AL401.36; 44 invariants INV401-01–INV401-44; 10 transient read-only projections; EXP-314 contains 84 scenarios T314-001–T314-084.
+- Research 100: JCGM 106:2012 conformity assessment and measurement decision risk; JCGM GUM-1:2023; JCGM 101/102 distribution propagation; Eurachem 2021 compliance assessment; ILAC-G8 decision rules.
+- Scope: read-only audit that a measurement-based conformity decision is bound to the exact requirement, measurement, uncertainty, AL-400 validity receipt, declared decision rule, risk allocation and authorized decision scope.
+- Distinctions: tolerance limits != acceptance limits; simple acceptance != zero risk; guarded acceptance trades consumer and producer risk; specific item risk != global/process risk; coverage factor != universal coverage probability.
+- Owners: AL-114/186 measurement uncertainty; AL-400 physical measurement applicability; AL-107 uncertainty governance; AL-080 decision principles; AL-386 authority/risk acceptance; AL-340 provenance; AL-343 representation continuity. AL-401 does not calculate uncertainty/risk, select rules, set guard bands, accept risk or release items.
+- EXP-314: 84 authored scenarios, NOT_STARTED. Owner review NOT_STARTED; runtime API/schema inspection NOT_STARTED; implementation NOT_IMPLEMENTED; fixtures NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED. GitHub Actions/CI not run.
