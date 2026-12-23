@@ -236,3 +236,100 @@ Proper scoring rules оценивают прогнозы относительн�
 Рациональное метарассуждение формализует выбор вычислений как задачу с ожидаемыми выгодами и затратами, однако точный оптимальный контроль часто вычислительно дорог. Изученные методы learning-to-select-computations демонстрируют исследовательские подходы, а не универсальное решение для IThink. Нейробиологические измерения метакогниции могут подсказать гипотезы о confidence/error monitoring, но не доказывают эквивалентность программной реализации или сознание.
 
 **Статус:** L1. Реализация, фактическая калибровка IThink, независимое подтверждение прогнозной точности, улучшение решений и автономное обучение не заявляются.
+
+
+## 15. Каталог процедур AL507.01–AL507.40
+
+Каждая процедура ниже является самостоятельным контрактом с явными входами, действиями, выходами, проверками, отказами и владельцем. Каталог не означает, что процедуры реализованы.
+
+### Intake, target definition and preregistration
+
+**AL507.01 — Приём прогноза.** Вход: forecast от AL-045 или другого владельца. Проверить идентичность задачи/операции, revision, provenance, время создания и неизменяемый hash. Выход: ACCEPTED, INCOMPLETE или BLOCKED. Неизвестные поля сохраняются как UNKNOWN.
+
+**AL507.02 — Разрешение target semantics.** Связать forecast с версионированным определением события/величины, единицами, горизонтом и способом наблюдения. При несовместимости запретить scoring.
+
+**AL507.03 — Определение cohort.** Зафиксировать population, task class, environment, inclusion/exclusion rules, временное окно и зависимости до просмотра outcomes.
+
+**AL507.04 — Регистрация baseline.** Сохранить простую базовую модель, prior/base rate, no-computation baseline и альтернативные стратегии, если применимо. Baseline не подменяет целевой результат.
+
+**AL507.05 — Регистрация uncertainty.** Проверить распределение, интервалы, confidence semantics, uncertainty decomposition и ограничения модели. При отсутствии валидного uncertainty representation не придумывать его.
+
+**AL507.06 — Preregistration metric contract.** Зафиксировать primary/secondary metrics, loss functions, aggregation, bins, confidence intervals, missingness, holdout и критерии принятия до раскрытия исходов.
+
+### Outcome acquisition and pairing
+
+**AL507.07 — Получение outcome reference.** Получить outcome refs от владельца исполнения/измерения; не создавать outcome на основании ожидания или текста forecast.
+
+**AL507.08 — Проверка outcome eligibility.** Проверить завершённость, качество измерения, verification level, censoring, missingness и temporal compatibility.
+
+**AL507.09 — Pairing forecast/outcome.** Сопоставить только совместимые target definition, context, units, population и horizon. Неоднозначные пары переводить в CONFLICTED/NOT_EVALUABLE.
+
+**AL507.10 — Обработка partial execution.** Определить, какие targets допускают частичное наблюдение. Не закрывать непроверенные обязательства и не маркировать partial как complete.
+
+**AL507.11 — Обработка delayed outcome.** Сохранить event time, processing time, forecast horizon и задержку. Не перемещать прогнозное окно задним числом.
+
+**AL507.12 — Обработка missing/censored outcome.** Сохранить причину отсутствия и правила цензурирования. Не импутировать ноль или успех без заранее обоснованной статистической модели.
+
+### Metric computation
+
+**AL507.13 — Brier evaluation.** Рассчитать Brier только для заранее определённых вероятностных событий с проверенным бинарным/мультиклассовым исходом; сохранить coding, cohort и metric version.
+
+**AL507.14 — Log-score evaluation.** Применить log score с заранее определённой обработкой нулевых вероятностей и численной стабильности; не выбирать clipping после просмотра результата.
+
+**AL507.15 — Reliability analysis.** Построить reliability bins/curve с количеством наблюдений, uncertainty intervals и binning metadata.
+
+**AL507.16 — Calibration decomposition.** Разделить calibration, discrimination/resolution и uncertainty/base-rate effects там, где метод корректно применим.
+
+**AL507.17 — Regression forecast evaluation.** Рассчитать подходящие point forecast losses (например MAE/RMSE) с единицами, baseline и оценкой неопределённости; не трактовать единственную метрику как универсальную.
+
+**AL507.18 — Interval/quantile evaluation.** Проверить coverage, interval width, quantile loss и хвостовые ошибки совместно; обнаружить чрезмерно широкие интервалы и ложную точность.
+
+**AL507.19 — Resource-vector evaluation.** Сопоставить прогноз и telemetry отдельно для каждой размерности ресурсов; сохранить units, hardware/load context и missing dimensions.
+
+**AL507.20 — Completion and verification forecast evaluation.** Раздельно оценить вероятность завершения, прохождения проверки, обнаружения ошибки и исправления; не сводить их к одному success flag.
+
+### Cohort integrity and diagnostics
+
+**AL507.21 — Dependence audit.** Выявить repeated tasks, shared source/model, common run, correlated outcomes и зависимость выборки; оценить effective sample size.
+
+**AL507.22 — Selection audit.** Проверить, какие задачи не попали в лог/когорту, кто инициировал выбор, какие исходы чаще измеряются и как это влияет на вывод.
+
+**AL507.23 — Leakage and holdout audit.** Проверить train/evaluation/holdout separation, benchmark reuse, temporal leakage и доступ к исходам до preregistration.
+
+**AL507.24 — Residual decomposition.** Построить error dossier по target-level residuals, bias, variance, outliers, subgroup performance и uncertainty; не назначать причину автоматически.
+
+**AL507.25 — Competing explanation analysis.** Сформировать альтернативные объяснения расхождения и различающие предсказания; направить причинные вопросы владельцам AL-130/131.
+
+**AL507.26 — Applicability envelope assessment.** Сравнить текущие условия с областью калибровки; вывести IN_SCOPE, QUALIFIED, OUT_OF_SCOPE или UNKNOWN с доказательствами.
+
+**AL507.27 — Drift assessment.** Отдельно проверять covariate, label/base-rate, concept, measurement, hardware и runtime drift; сигнал drift не меняет policy.
+
+**AL507.28 — Abstention decision support.** Выдать evidence о недостаточности выборки/изменении условий для решения владельцем; AL-507 не переопределяет решение AL-045.
+
+### Anti-gaming, governance and handoff
+
+**AL507.29 — Proxy integrity review.** Сопоставить primary target, proxy metrics, constraints и adverse outcomes; обнаружить ситуации, когда proxy улучшается при ухудшении целевого результата.
+
+**AL507.30 — Negative-case preservation.** Проверить наличие failed, interrupted, inconclusive, adverse и excluded cases; неполная выборка блокирует confirmatory claim.
+
+**AL507.31 — Metric sensitivity analysis.** Проверить чувствительность к binning, threshold, loss, aggregation, subgroup и time window; представить все заранее разрешённые варианты.
+
+**AL507.32 — Calibration evidence packaging.** Собрать forecast/outcome refs, metric definitions, uncertainty, cohort, limitations, negative results, provenance и reproducibility manifest.
+
+**AL507.33 — AL-310 handoff.** Передать dossier в общий learning lifecycle AL-310; получить receipt/acknowledgement; при отсутствии подтверждения сохранить HANDOFF_UNKNOWN.
+
+**AL507.34 — Learning proposal assessment.** Проверить, что proposal ссылается на evidence, target model/rule, revision, expected/adverse effects, holdout, rollback и scope. Не утверждать proposal.
+
+**AL507.35 — Independent validation request.** Передать candidate независимому reviewer/test harness, не контролируемому автором forecast; сохранить конфликт интересов и ограничения независимости.
+
+**AL507.36 — Governance state reconciliation.** Отразить APPROVED, REJECTED, DEFERRED, BLOCKED или UNKNOWN от AL-310/authorized owner; не выводить approval из отсутствия ответа.
+
+### Recovery, audit and lifecycle
+
+**AL507.37 — Rollback evidence verification.** Проверить наличие baseline revision, hash, recovery plan и условий rollback; выполнение rollback остаётся у владельца deployment/governance.
+
+**AL507.38 — Forecast lifecycle closure.** Закрыть evaluation только при явном исходе всех обязательных targets; unresolved obligations сохраняются с reopen triggers.
+
+**AL507.39 — Reproducible audit replay.** Воспроизвести вычисление метрик из frozen forecast/outcome refs и versioned evaluator; replay не повторяет внешние эффекты.
+
+**AL507.40 — Calibration report publication.** Опубликовать read-only report с cohort, sample count, metrics, uncertainty, applicability, missingness, limitations, review state и точным maturity status. Не заявлять runtime improvement без независимого evidence.
