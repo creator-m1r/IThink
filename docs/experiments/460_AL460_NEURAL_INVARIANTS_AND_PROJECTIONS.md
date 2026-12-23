@@ -64,6 +64,9 @@
 60. All validation scenarios remain NOT_STARTED until executed.
 61. No runtime, empirical, clinical or CI validation is implied.
 
+62. Neural datasets preserve source provenance, consent/licensing status, processing lineage and permitted-use constraints.
+63. Cross-modal neural alignment preserves temporal synchronization, spatial registration uncertainty and transformation history.
+
 ## 10 read-only projections
 
 ### IM460-P01 — Neural context and cell taxonomy
