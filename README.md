@@ -662,7 +662,7 @@ AL-186: спецификация L1 и начальный PHP-срез (Environm
 ## Анализ влияния изменений происхождения научных знаний
 
 - [AL-AR04-272-76 — Dependency Impact Analysis and Governed Revalidation Routing](docs/architecture/00AR-04_AL-AR04-272-76_DEPENDENCY_IMPACT_ANALYSIS_AND_GOVERNED_REVALIDATION_ROUTING.md) — точное обнаружение прямых и транзитивных зависимостей между версиями DID, распространение затронутости по графу выводов, сохранение независимых путей влияния и маршрутизация на проверку владельцам научных компетенций без автоматического изменения знаний.
-- [EXP-200 — проверка анализа влияния и маршрутизации повторной оценки](docs/experiments/200_AL272_76_DEPENDENCY_IMPACT_VALIDATION_PLAN.md) — 120 индивидуальных сценариев; NOT_STARTED.
+- [EXP-200 — проверка анализа влияния и маршрутизации повторной оценки](docs/experiments/200_AL272_76_DEPENDENCY_IMPACT_VALIDATION_PLAN.md) — 128 индивидуальных сценариев; NOT_STARTED.
 
 
 AL-272-76 implementation progress: in addition to bounded historical manifest enumeration, `AGI_php/src/Analysis/ExactDependencyIndex.php` now builds a deterministic exact four-field ObjectRef index from hash-verified manifest revisions. Hash mismatches are excluded with explicit diagnostics; duplicate revision keys and malformed references fail closed. Focused test files are authored but NOT_RUN.
@@ -671,6 +671,13 @@ AL-272-76 now also includes a bounded intra-DID derivation impact analyzer. It t
 
 AL-272-76 now includes bounded inter-DID traversal over exact four-field DID ObjectRefs. It preserves alternate dependency paths, distinguishes revisions, detects cycles, and reports incomplete closure when traversal budgets are reached. Exact dependent dossier body read-back/hash verification and impact-assessment orchestration remain pending. The focused traversal test is authored but NOT_RUN.
 
-AL-272-76 now has an owner-reader contract, a Memory Core exact-revision adapter, an exact dependent-DID body/hash resolver, and a read-only DependencyImpactAssessmentService. The aggregate assessment is complete only when the dependency closure is complete and every discovered DID revision is verified against its exact manifest hash. Persistence, automatic manifest enumeration, and governed review routing remain pending. New focused tests are authored but NOT_RUN.
+AL-272-76 now has an owner-reader contract, a Memory Core exact-revision adapter, an exact dependent-DID body/hash resolver, and a read-only DependencyImpactAssessmentService. The aggregate assessment is complete only when the dependency closure is complete and every discovered DID revision is verified against its exact manifest hash. Persistence and automatic manifest enumeration remain pending. Governed review-route proposals are now partially implemented; dispatch authorization and persistent review-plan storage remain pending. New focused tests are authored but NOT_RUN.
 
 The AL-272-76 EXP-200 validation plan now contains 128 scenarios, including exact owner-revision read-back, hash verification, no-fallback behavior and aggregate assessment completeness. All remain NOT_STARTED; CI was not invoked.
+
+## AL-272-77 — Управляемая маршрутизация научной перепроверки
+
+- [Архитектура AL-AR04-272-77](docs/architecture/00AR-04_AL-AR04-272-77_GOVERNED_IMPACT_REVIEW_ROUTING.md) — канонические владельцы, компетенции, детерминированные обязательства, конфликты маршрутов и отдельная граница человеческого одобрения.
+- [EXP-201 — проверка маршрутизации](docs/experiments/201_AL272_77_GOVERNED_REVIEW_ROUTING_VALIDATION_PLAN.md) — 64 сценария; NOT_STARTED.
+
+AL-272-77 partially implements proposal-only review routing from exact, hash-verified DID declarations. Unknown owners and competencies remain unresolved; conflicts are reported rather than silently resolved. No messages or tasks are dispatched. Human approval is a separate fail-closed boundary; the current verifier is an interface contract only. Tests are authored but NOT_RUN.
