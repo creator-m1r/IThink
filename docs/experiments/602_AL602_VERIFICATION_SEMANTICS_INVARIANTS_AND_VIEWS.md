@@ -685,6 +685,15 @@ Every invariant applies to the exact request, owner receipt, source revision, ta
 
 **Read-only restrictions.** The projection cannot issue or change a native verdict, verify a proof, validate a model, calibrate a forecast, assess a laboratory, update epistemic claim state, resolve contradictions, write memory, promote a candidate, select a plan, accept risk or authorize an action. It cannot infer missing data, independence, truth or universal applicability.
 
+
+### VIEW-602-38 — Native schema migration and owner compatibility
+
+**Purpose.** Expose the exact owner-native schema migration path and compatibility assessment for one pinned receipt.
+
+**Required fields.** Receipt ID/revision; issuer owner; source and target schema IDs/versions; migration and mapping policy versions; native status vocabulary before and after; field additions/removals/renames; semantic changes; unsupported values; approval references; replay result; unresolved compatibility fields.
+
+**Read-only restrictions.** The projection cannot rewrite historical receipts, silently migrate status meanings, accept an unreviewed schema, change owner authority or mark an incompatible receipt as current. It must preserve the original schema and show any new interpretation as a separate revision.
+
 ## 3. Cross-projection invariants
 
 - Each projection is pinned to one immutable request revision, owner receipt revision, schema version and mapping policy version.
