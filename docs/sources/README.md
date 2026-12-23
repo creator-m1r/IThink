@@ -279,3 +279,5 @@ Research index registration
 | [162_COGNITIVE_PLANNING_PROSPECTIVE_SIMULATION_ACTION_SELECTION.md](162_COGNITIVE_PLANNING_PROSPECTIVE_SIMULATION_ACTION_SELECTION.md) | Когнитивное планирование, перспективное моделирование, ограниченный поиск, оценка рисков и выбор действий; AL-AR04-574 |
 
 | [163_RUNTIME_ASSURANCE_EXECUTION_MONITORING_OUTCOME_VERIFICATION.md](163_RUNTIME_ASSURANCE_EXECUTION_MONITORING_OUTCOME_VERIFICATION.md) | Runtime assurance, мониторинг исполнения, проверка результата и восстановление; AL-AR04-575 |
+
+| [164_EPISODIC_LEARNING_SKILL_ACQUISITION_TRANSFER.md](164_EPISODIC_LEARNING_SKILL_ACQUISITION_TRANSFER.md) | Эпизодическое обучение, приобретение навыков, перенос знаний и continual learning; AL-AR04-576 |

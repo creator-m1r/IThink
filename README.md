@@ -752,3 +752,7 @@ README roadmap registration
 
 ## AL-AR04-575 — Unified Cognitive Action Execution and Outcome Verification
 - [AL-AR04-575 — исполнение действий, замкнутый контроль и проверка результатов](docs/architecture/00AR-04_AL-AR04-575_UNIFIED_COGNITIVE_ACTION_EXECUTION_CLOSED_LOOP_CONTROL_OUTCOME_VERIFICATION.md) — 40 процедур, 275 инвариантов, 15 read-only views, EXP-575 (120 сценариев, все NOT_STARTED), Research 163 (28 источников). L1 documentary specification; depends on AL-574.
+
+
+## AL-AR04-576 — Unified Cognitive Learning and Evidence-Governed Skill Acquisition
+- [AL-AR04-576 — обучение на опыте, интерпретация эпизодов и приобретение навыков](docs/architecture/00AR-04_AL-AR04-576_UNIFIED_COGNITIVE_LEARNING_EXPERIENCE_INTERPRETATION_EVIDENCE_GOVERNED_SKILL_ACQUISITION.md) — 40 процедур, 275 инвариантов, 15 read-only views, EXP-576 (120 сценариев, все NOT_STARTED), Research 164 (28 источников). L1 documentary specification; depends on AL-575.
