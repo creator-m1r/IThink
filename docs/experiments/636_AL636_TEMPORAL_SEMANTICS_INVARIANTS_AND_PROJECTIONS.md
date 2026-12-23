@@ -58,7 +58,7 @@
 - **INV-636-037:** Retroactive corrections preserve both the corrected world-time interval and the later system time when the correction became known.
 - **INV-636-038:** Historical snapshots bind exact owner revisions, event watermarks, query parameters and consistency guarantees.
 - **INV-636-039:** Non-atomic owner snapshots and missing event history are reported as reconstruction gaps rather than silently reconciled.
-- **INV-636-040:** Both as-of results can be reproduced independently with their respective cutoffs and source references.
+- **INV-636-040:** AL-636 verifies the existing AL-600 as-of-world and as-known outputs against their respective cutoffs and owner source references; it does not produce replacement reconstructions.
 
 ### Historical truth, epistemic revision and retroactive correction
 
