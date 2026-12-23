@@ -297,3 +297,8 @@ AL-435 retains authority over IThink's epistemic self-state and knowledge-state 
 ## AL-521 interface — epistemic state and controlled revision
 
 AL-435 retains epistemic self-state authority. AL-521 represents supported, refuted, both and neither as scoped information states and prepares revision alternatives. These states are not global truth values. Only AL-435 and the relevant canonical owners may accept epistemic transitions; previous states, dissent and unresolved conflicts remain auditable.
+
+
+## AL-522 interface — epistemic status of causal knowledge
+
+AL-522 supplies scoped causal claims, model alternatives, identification status and uncertainty decomposition. AL-435 retains epistemic-state authority and decides whether evidence changes the system's knowledge state. Association, discovered graph edges, simulated effects and unobserved counterfactuals MUST NOT be promoted as established causal facts by AL-522.
