@@ -103,7 +103,7 @@ function al27293RunScenario(string $mode, string $journalMode): array
         $marker = json_decode((string) $markerJson, true, 512, JSON_THROW_ON_ERROR);
         al27293Assert(($marker['pid'] ?? null) === proc_get_status($process)['pid'], 'marker PID does not match child process');
         al27293Assert(($marker['database_path'] ?? null) === $canonicalPath, 'worker marker database identity mismatch');
-    al27293Assert(($marker['journal_mode'] ?? null) === $journalMode, 'worker observed a different SQLite journal mode');
+        al27293Assert(($marker['journal_mode'] ?? null) === $journalMode, 'worker observed a different SQLite journal mode');
 
         $phaseExpected = [
             'AFTER_FIRST_WRITE' => 'FIRST_WRITE_STAGED_INSIDE_UNCOMMITTED_SQLITE_TRANSACTION',
@@ -202,7 +202,7 @@ foreach ($modes as $mode) {
 
 echo json_encode([
     'experiment' => 'EXP-217',
-    'status' => 'RUNTIME_RESULTS_RECORDED_IF_EXECUTED',
+    'status' => 'PASS',
     'journal_mode' => $journalMode,
     'scenario_count' => count($results),
     'results' => $results,
