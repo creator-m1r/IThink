@@ -263,7 +263,7 @@ Map each evidence-supported functional distinction to AL-00L, AL-438, AL-441, AL
 
 Передача — документальная и read-only. Получатель самостоятельно решает, требуется ли изменение его спецификации. Отсутствие решения остаётся UNKNOWN/BLOCKED.
 
-## 8. Шестьдесят девять инвариантов
+## 8. Семьдесят один инвариант
 
 1. AL-469 is a documentary neuroscience/evidence specification, not an executable motivational subsystem.
 2. AL-073 remains the sole owner of cognitive identity and shared runtime.
@@ -392,7 +392,7 @@ Evidence-to-owner mapping, analogy level, falsifiable predictions, prohibited du
 
 ## 10. Ограничения и критерии L1
 
-- 37 алгоритмов AL469.01–AL469.37; 69 инвариантов; 10 read-only проекций.
+- 37 алгоритмов AL469.01–AL469.37; 71 инвариант; 10 read-only проекций.
 - EXP-382 содержит 96 уникальных сценариев T382-001–T382-096, восемь групп по двенадцать; все NOT_STARTED.
 - Research 57 содержит 11 библиографических источников и 3 тематические синтезирующие записи.
 - Все научные утверждения должны сохранять provenance, популяцию, задачу, метод, временной масштаб, причинный статус, ограничения и уровень уверенности.
