@@ -124,7 +124,11 @@ final class OwnerResolutionAdmissionCoordinator
         }
         $transition = $this->gate->transition(
             $ownerId, $requestId, $fence, $phase, 'BUDGET_RESERVED',
-            ['budget_reservation_id' => $budget['reservation_id'] ?? null], $actor, $now
+            [
+                'budget_reservation_id' => $budget['reservation_id'] ?? null,
+                'attempt_intent_id' => $preflight['attempt_id'],
+                'attempt_outcome_id' => 'ORAO-' . hash('sha256', $preflight['attempt_id']),
+            ], $actor, $now
         );
         if (($transition['status'] ?? null) !== 'GATE_PHASE_RECORDED') {
             $this->gate->quarantine($ownerId, $requestId, $fence, 'GATE_TRANSITION_FAILED_AFTER_BUDGET', $actor, $now);
