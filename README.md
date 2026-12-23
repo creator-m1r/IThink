@@ -411,6 +411,15 @@ IThink — не утверждение, что мозг работает как 
 - **AL-AR04-271 — Latent-Factor Research Intake:** [спецификация](docs/architecture/AL-AR04-271/00AR-04_AL-AR04-271_LATENT_FACTOR_RESEARCH_INTAKE.md) — проверяет происхождение AL-270, группирует необъяснённые наблюдения по точному контексту и передаёт их на AL-122-07/08 после аудита альтернатив и holdout; AL-164 отвечает за динамическую реконструкцию, AL-210 — за валидность измерительного конструкта.
 - **AL-AR04-272 — Algorithm Ownership and Routing Integrity:** [спецификация](docs/architecture/00AR-04_AL-AR04-272_ALGORITHM_OWNERSHIP_AND_ROUTING_INTEGRITY.md) — проверка канонических владельцев, области компетенции, версий контрактов, жизненного цикла, исторических/отменённых ссылок, межслойной согласованности и графа маршрутов; 24 процедуры и 40 инвариантов; L1/S2, реализация и enforcement не заявлены.
 
+## AL-AR04-320 — Непрерывное диалоговое мышление и непрерывность смысловых линий
+
+- Спецификация: `docs/architecture/00AR-04_AL-AR04-320_CONTINUOUS_DIALOGIC_THINKING_AND_CONVERSATION_THREAD_CONTINUITY.md`.
+- 40 алгоритмов AL320.01–AL320.40; 50 инвариантов INV320-01–INV320-50; 50 проектных сценариев T320-01–T320-50; 6 семейств проектных типов данных.
+- Формализованы неизменяемые события, conversation/session identity, смысловые threads, открытые вопросы, обязательства, переключения/перебивания, resume points, межсессионное восстановление, контекстная компрессия, синхронизация с владельцами памяти, приватность и оценка непрерывности.
+- EXP-231: `docs/experiments/231_AL320_CONTINUOUS_DIALOGIC_THINKING_VALIDATION_PLAN.md`; NOT_STARTED.
+- Научные основания: dialogue state tracking survey; Beyond Goldfish Memory; LoCoMo; Beyond Prompts; LongMemEval; ECDG-DST; Clark & Brennan; incremental semantic update; PM-Bench. Ограничения переноса описаны.
+- Статус L1: спецификация и план испытаний; реализация, выполнение тестов и независимая валидация не заявляются.
+
 - **AL-AR04-274 — преобразование информации в живые ответы, доказательная привязка тезисов и проверка языкового дрейфа:** [спецификация](docs/architecture/00AR-04_AL-AR04-274_GROUNDED_LIVE_RESPONSE_CONSTRUCTION_CONVERSATIONAL_REALIZATION_CLAIM_LEVEL_VERIFICATION.md) — 32 алгоритма, 70 инвариантов; AnswerPlan, SupportGraph, ClaimVerificationSet, ResponseTrace, DiscoursePlan, CommonGroundLedger, ResponseSegment, RepairRecord и ChannelRealizationMap; L1, реализация и независимая валидация не заявляются.
 - [EXP-230 — проверка построения обоснованных живых ответов](docs/experiments/230_AL274_GROUNDED_LIVE_RESPONSE_CONSTRUCTION_VALIDATION_PLAN.md) — 90 сценариев: контекст, происхождение, семантика, дискурсивная связность, общее основание, потоковая выдача, ремонт, межканальная согласованность, приватность и коррекция; NOT_STARTED.
 - [EXP-148 — проверка AL-272](docs/experiments/148_AL272_ALGORITHM_OWNERSHIP_ROUTING_INTEGRITY_VALIDATION_PLAN.md) — 60 сценариев, NOT_STARTED; PHP и CI не запускались.
