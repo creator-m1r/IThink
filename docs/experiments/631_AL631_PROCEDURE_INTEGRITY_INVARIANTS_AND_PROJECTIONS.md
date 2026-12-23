@@ -504,3 +504,126 @@ These additional invariants extend AL-631 from procedure executability to the tr
 6. No path, branch or evidence dependency is fabricated to close a gap. Missing information remains missing.
 7. AL-631 never creates or persists a second canonical graph. It composes read-only references from AL-050/130/182/183, AL-604/607, AL-610, AL-615, AL-629, AL-602, AL-626, AL-599 and AL-600/627.
 8. The final handoff does not authorize publication, action, belief promotion or owner-state mutation.
+
+
+## 7. Cross-owner cognitive decision-process reconstruction invariants
+
+These invariants assess whether a decision process can be faithfully reconstructed from canonical AL-144, AL-613, AL-615, AL-619 and related owner records. They do not define a second episode/event/decision store or a new planner, memory, learning or replay mechanism.
+
+### Decision-episode identity and boundary
+- **INV-631-341:** Every reconstruction target resolves to an owner-native episode, decision, claim trajectory or account identity; a topic label is not an identity.
+- **INV-631-342:** Execution episodes, decision points, claim trajectories, revision cases and accountability accounts remain distinct subject types.
+- **INV-631-343:** Nested and linked episodes retain canonical parent/child references and are not flattened into one episode without an owner-issued relation.
+- **INV-631-344:** The reconstruction cutoff and intended-use purpose are pinned before owner records are compared.
+- **INV-631-345:** Every included event and decision record is revision-pinned to its canonical owner and exact source revision.
+- **INV-631-346:** Ambiguous mappings between a task, decision point and execution episode remain unresolved rather than being selected by semantic similarity.
+- **INV-631-347:** An absent canonical episode identity yields NOT_IDENTIFIABLE and cannot be replaced with a newly invented AL-631 identity.
+- **INV-631-348:** Episode boundary gaps, missing start/end events and instrumentation limitations remain explicit in coverage.
+- **INV-631-349:** Owner-native temporal ordering and partial-order constraints are preserved; wall-clock order alone does not establish causal influence.
+- **INV-631-350:** The same pinned target and owner revisions produce the same inclusion/exclusion boundary under the same assessment method version.
+
+### Task, question, goal and constraint framing
+- **INV-631-351:** The externally received request is distinguished from the system's interpreted question and derived subgoals.
+- **INV-631-352:** Every material goal is linked to a request, authorized policy, canonical task record or explicitly labeled inference.
+- **INV-631-353:** Clarifications and scope changes are represented as separate revisions or events rather than silently replacing the initial request.
+- **INV-631-354:** User-stated objectives, system-inferred objectives, hard constraints and execution prerequisites remain different semantic classes.
+- **INV-631-355:** Success criteria are pinned to the version that applied at the relevant decision point.
+- **INV-631-356:** A goal inferred after observing the outcome is not represented as an original pre-decision goal.
+- **INV-631-357:** Every material constraint identifies its source, applicability scope and temporal validity.
+- **INV-631-358:** Missing request payload or unavailable clarification history is reported as intent uncertainty, not reconstructed from the chosen action.
+- **INV-631-359:** Question decomposition retains the relation from each sub-question to the initiating request and account scope.
+- **INV-631-360:** The final decision explanation cannot claim that an unstated objective motivated the decision without owner-recorded evidence.
+
+### Actual reasoning context at decision points
+- **INV-631-361:** Each decision point is bound to the exact AL-615 input manifest or an explicit absence of one.
+- **INV-631-362:** Information published before a decision is not assumed to have been acquired or consumed by that decision.
+- **INV-631-363:** Information available to the system is distinguished from information actually read, loaded, considered and used.
+- **INV-631-364:** An input consumed by an operation is not automatically classified as outcome-sensitive or evidentially supportive.
+- **INV-631-365:** Late-arriving information is assigned to the correct decision point and cannot be retroactively inserted into an earlier context.
+- **INV-631-366:** Branch-specific contexts remain separate and cannot leak into sibling branch explanations without an explicit handoff.
+- **INV-631-367:** Owner snapshot revision mismatches and read-skew limitations propagate to the affected decision-point context.
+- **INV-631-368:** Access-blocked and unavailable context remains visible as a coverage limitation without bypassing owner access policy.
+- **INV-631-369:** Context presence, causal influence, evidentiary support and normative justification are assessed as distinct relations.
+- **INV-631-370:** An independent reviewer can reconstruct the available-versus-consumed context distinction for every material decision point.
+
+### Hypothesis and alternative branch history
+- **INV-631-371:** Generated hypotheses, evaluated hypotheses, tested hypotheses and executable candidate actions remain distinct record types.
+- **INV-631-372:** Every recorded alternative preserves its branch-specific premises, context and origin references.
+- **INV-631-373:** The recorded candidate set is not described as exhaustive unless its owner contract defines and verifies exhaustive enumeration.
+- **INV-631-374:** An alternative rejected before evaluation is distinguished from one evaluated and rejected by a recorded criterion.
+- **INV-631-375:** An untested hypothesis is not described as disproven or confirmed.
+- **INV-631-376:** Negative and inconclusive test outcomes remain linked to the exact hypothesis and test context.
+- **INV-631-377:** Defeaters and contradictory evidence are retained even when a branch is not selected.
+- **INV-631-378:** Candidate exclusions identify the exact rule, constraint, authority or owner decision that caused exclusion.
+- **INV-631-379:** Missing branch lineage yields unknown branch history rather than a guessed rationale.
+- **INV-631-380:** AL-631 never creates new hypotheses, generates candidate actions or resolves scientific disagreement during reconstruction.
+
+### Decision evaluation and selection fidelity
+- **INV-631-381:** Every selected action is bound to the exact DecisionRecord and candidate set that existed at the decision point.
+- **INV-631-382:** Candidate evaluations are pinned to their input context, evaluation method, policy and version.
+- **INV-631-383:** Hard eligibility constraints are distinguished from preference objectives and tie-break rules.
+- **INV-631-384:** Factual decision inputs and normative reasons remain separately represented.
+- **INV-631-385:** A selection rule is not inferred solely from the action that was ultimately selected.
+- **INV-631-386:** An incomplete candidate set prevents claims that the selected action was optimal among all possible actions.
+- **INV-631-387:** Authorization and delegated authority are resolved from their canonical owner records and exact revisions.
+- **INV-631-388:** Recomputed or independently critiqued evaluations are distinguished from the evaluations actually used by the original decision.
+- **INV-631-389:** A plausible post-hoc rationale cannot replace a missing decision trace or be represented as the actual cause.
+- **INV-631-390:** Selection-fidelity findings are bounded by the recorded alternatives, context, method and decision scope; they do not prove optimality.
+
+### Interruption, branch resumption and state continuity
+- **INV-631-391:** Every interruption boundary is linked to an owner-native episode, checkpoint, handoff or recovery event.
+- **INV-631-392:** Resumed work is matched to its exact prior branch identity and working-state revision.
+- **INV-631-393:** Task labels and matching output text alone do not prove that a resumed process continued the same cognitive state.
+- **INV-631-394:** Active goals, completed operations, pending obligations and context manifests are reconciled independently across resume.
+- **INV-631-395:** Late changes to memory or evidence are not silently inserted into a frozen pre-interruption context.
+- **INV-631-396:** Duplicate, skipped, reordered and retried operations remain separately visible in the continuity assessment.
+- **INV-631-397:** A new execution episode is not represented as a continuation unless canonical parent/resume relations support that claim.
+- **INV-631-398:** Unknown partial effects or missing checkpoint fields yield RESUME_CONTINUITY_UNPROVEN.
+- **INV-631-399:** AL-631 assesses continuity from records but never restores, mutates, schedules or resumes runtime state.
+- **INV-631-400:** An independent reviewer can reconstruct which state dimensions were preserved, changed or unresolved at each interruption.
+
+### Outcome feedback and owner-routed reconsideration
+- **INV-631-401:** Every assessed prediction is bound to its exact context, target, time horizon and outcome criterion.
+- **INV-631-402:** Observed outcomes are distinguished from later interpretations, simulations and counterfactual predictions.
+- **INV-631-403:** A prediction error is not automatically a contradiction or proof of a false belief without the applicable owner assessment.
+- **INV-631-404:** New evidence and correction events retain their canonical source and acquisition provenance.
+- **INV-631-405:** Feedback receipt is distinct from an accepted belief revision, published knowledge update or learned reusable rule.
+- **INV-631-406:** Reconsideration requests are linked to the exact affected claim, assumption, skill or procedure and the responsible canonical owner.
+- **INV-631-407:** An owner request, transport acknowledgement or timeout is not treated as an owner decision.
+- **INV-631-408:** Unacknowledged or incomplete reassessment remains open and visible in the feedback continuity result.
+- **INV-631-409:** Learning candidate promotion remains exclusively with AL-588 and its governance/authority contracts.
+- **INV-631-410:** Every feedback path preserves historical decision and outcome records rather than overwriting the earlier state.
+
+### Observed history and process explanation fidelity
+- **INV-631-411:** Every material process-explanation clause is classified as observed event, owner-recorded rationale, derived reconstruction, interpretation, counterfactual, disputed or unknown.
+- **INV-631-412:** A generated explanation is never presented as a captured execution trace.
+- **INV-631-413:** An owner-recorded reason is not automatically a causal explanation of the decision outcome.
+- **INV-631-414:** Temporal precedence is not represented as causal influence without the applicable AL-144 causal evidence.
+- **INV-631-415:** Counterfactual statements retain their hypothetical status and are not described as observed events.
+- **INV-631-416:** Missing instrumentation and incomplete episode coverage constrain the explanation's conclusion ceiling.
+- **INV-631-417:** Retrospective rationalization is detected when an explanation claims a reason absent from the contemporaneous decision record.
+- **INV-631-418:** Audience-specific disclosure does not remove a material uncertainty or limitation from the underlying assessment.
+- **INV-631-419:** Privacy and access restrictions are preserved when process evidence is handed to an account requester.
+- **INV-631-420:** An independent reviewer can distinguish what the system demonstrably did, what it recorded as its reason, what the assessor inferred and what remains unknowable.
+
+## 8. Additional read-only decision-process projections
+
+- **PROJ-631-035: Pinned decision-process target manifest.** Canonical episode/decision/claim/account refs, exact owner revisions, cutoff, purpose, scope and unresolved subject mappings. Read-only assessment projection; canonical records remain with their existing owners.
+- **PROJ-631-036: Task/goal framing assessment.** Request spans, interpreted questions, goal/constraint revisions, authority sources and pre-decision availability. Read-only assessment projection; canonical records remain with their existing owners.
+- **PROJ-631-037: Decision-point context reconciliation.** Exact AL-615 input manifests, AL-144 consumed inputs, availability/use states, snapshot consistency and context drift. Read-only assessment projection; canonical records remain with their existing owners.
+- **PROJ-631-038: Candidate/alternative branch history.** Generated, considered, tested, eligible, rejected, deferred and unresolved alternatives with branch-specific premises and context. Read-only assessment projection; canonical records remain with their existing owners.
+- **PROJ-631-039: Decision-selection fidelity.** Exact candidate evaluations, objective/constraint semantics, policy/selection rule versions, factual/normative partition and authority receipts. Read-only assessment projection; canonical records remain with their existing owners.
+- **PROJ-631-040: Interruption/resume continuity.** Checkpoint and handoff references, preserved/changed working-state dimensions, branch continuity and unresolved recovery obligations. Read-only assessment projection; canonical records remain with their existing owners.
+- **PROJ-631-041: Outcome-feedback continuity.** Predictions, observed outcomes, discrepancy findings, affected owner objects, routed reassessment requests and canonical owner decisions. Read-only assessment projection; canonical records remain with their existing owners.
+- **PROJ-631-042: Cognitive-process reconstruction assurance handoff.** Clause-level distinction between observed events, recorded reasons, derived reconstruction, interpretation, counterfactual, disputed and unknown history. Read-only assessment projection; canonical records remain with their existing owners.
+
+## 9. Decision-process reconstruction conclusion constraints
+
+1. Reconstruction coverage is not a measure of consciousness, subjective experience, intelligence or introspective access. It reports only what the canonical records make inspectable.
+2. A recorded candidate set is not the universe of all conceivable alternatives. Claims of exhaustive search require an explicit owner contract and evidence.
+3. Actual input consumption does not by itself establish that an input influenced the outcome; AL-144 owns causal influence analysis.
+4. A recorded reason does not automatically establish causal influence, normative validity or optimality.
+5. A complete reconstruction within scope does not prove that the selected decision was correct, optimal, necessary or inevitable.
+6. Missing history remains missing. No event, goal, candidate, internal state or reason is fabricated to make a narrative coherent.
+7. AL-631 is read-only and cannot mutate beliefs, working state, memory, plans, runtime execution, candidate skills, owner records or publication state.
+8. The reconstruction is a temporary assessment over canonical owner references, not a new event stream, decision graph, timeline database, replay engine or explanation store.
