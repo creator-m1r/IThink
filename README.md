@@ -1605,3 +1605,13 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Research 83: `docs/sources/83_ADAPTIVE_POLICIES_SEQUENTIAL_DECISIONS_AS_OF_INFORMATION_AND_REVISION_INTEGRITY.md`.
 - EXP-297: 84 scenarios, all NOT_STARTED. Owner review NOT_STARTED; runtime API/schema inspection NOT_STARTED; implementation NOT_IMPLEMENTED; fixtures NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED. GitHub Actions/CI not run.
 - Scope: cross-owner audit of policy version at decision time, as-of information availability, temporal leakage, sequential history, overrides, prospective policy activation, in-flight trajectories, revision evidence cutoffs and evaluation partition integrity. No policy learning, causal estimation, execution, authorization or second event store.
+
+
+## AL-AR04-385 — Causal Policy Evaluation, Counterfactual Policy Comparison & Adaptive Strategy Generalization Audit
+
+- Architecture: `docs/architecture/00AR-04_AL-AR04-385_CAUSAL_POLICY_EVALUATION_COUNTERFACTUAL_POLICY_COMPARISON_AND_ADAPTIVE_STRATEGY_GENERALIZATION_AUDIT.md`.
+- 36 algorithms AL385.01–AL385.36; 44 invariants INV385-01–INV385-44; 10 transient read-only projections; EXP-298 contains 84 scenarios T298-001–T298-084.
+- Research 84: `docs/sources/84_OFF_POLICY_EVALUATION_COMPARATIVE_POLICY_EVIDENCE_EXTERNAL_VALIDATION_AND_GENERALIZATION_LIMITS.md`.
+- Scope: read-only audit of comparative causal/adaptive policy claims, evaluation-regime interpretation, comparator/estimand alignment, off-policy support and identification receipts, uncertainty, adaptive selection/multiplicity, holdout independence, external validation and bounded generalization. No causal/OPE estimator, counterfactual simulator, transferability estimator, policy ranking, optimizer or deployment authority.
+- Non-duplication: reuse AL-214, AL-249/250/350, AL-327, AL-378/379/376/377 and AL-383/384 owner receipts; no duplicate engines or stores.
+- EXP-298: 84 scenarios, all NOT_STARTED. Owner review NOT_STARTED; runtime API/schema inspection NOT_STARTED; implementation NOT_IMPLEMENTED; fixtures NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED. GitHub Actions/CI not run.
