@@ -644,3 +644,6 @@ README roadmap registration
 
 ## AL-AR04-544 — Cognitive Error Monitoring, Conflict Detection, Self-Evaluation and Adaptive Control
 - [AL-AR04-544 — мониторинг ошибок, конфликты и адаптивный контроль](docs/architecture/00AR-04_AL-AR04-544_COGNITIVE_ERROR_MONITORING_CONFLICT_DETECTION_SELF_EVALUATION_ADAPTIVE_CONTROL.md) — 40 процедур, 250 инвариантов, 15 read-only views, EXP-544 (84 сценария, все NOT_STARTED), Research 132 (15 источников). Detection, diagnosis, correction and verification разделены; L1 documentary specification; depends on AL-543.
+
+## AL-AR04-545 — Unified Cognitive Workspace and Global Information Integration
+- [AL-AR04-545 — единое когнитивное рабочее пространство](docs/architecture/00AR-04_AL-AR04-545_UNIFIED_COGNITIVE_WORKSPACE_GLOBAL_INFORMATION_INTEGRATION.md) — 40 процедур, 250 инвариантов, 15 read-only views, EXP-545 (84 сценария, все NOT_STARTED), Research 133 (15 источников). Единый контракт координации с сохранением canonical ownership; L1 documentary specification; depends on AL-544.
