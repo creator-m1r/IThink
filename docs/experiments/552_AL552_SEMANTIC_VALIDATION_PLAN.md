@@ -569,6 +569,27 @@
 - **Evidence:** source passages, lexical/context records, concept definitions, typed semantic graphs, inference premises and rules, counterexamples, classification alternatives, revision lineage and downstream belief updates.
 - **Failure condition:** lexical/concept conflation, unsupported relation, scope loss, circular support, erased ambiguity, invalid cross-domain transfer, provenance loss or unsupported certainty.
 
+### EXP-552-082
+
+- **Status:** NOT_STARTED
+- **Purpose:** Test a three-participant relation with distinct semantic roles and argument ordering.
+- **Evidence:** typed relation records, versioned semantic graph, premise/rule lineage, category criteria, defeaters and invalidation events.
+- **Failure condition:** role collapse, invalid default persistence, stale inference reuse or loss of semantic provenance.
+
+### EXP-552-083
+
+- **Status:** NOT_STARTED
+- **Purpose:** Test nonmonotonic default inheritance when a newly supplied exception defeats a prior classification.
+- **Evidence:** typed relation records, versioned semantic graph, premise/rule lineage, category criteria, defeaters and invalidation events.
+- **Failure condition:** role collapse, invalid default persistence, stale inference reuse or loss of semantic provenance.
+
+### EXP-552-084
+
+- **Status:** NOT_STARTED
+- **Purpose:** Test a semantic graph query after an upstream definition revision and verify stale dependent conclusions are invalidated.
+- **Evidence:** typed relation records, versioned semantic graph, premise/rule lineage, category criteria, defeaters and invalidation events.
+- **Failure condition:** role collapse, invalid default persistence, stale inference reuse or loss of semantic provenance.
+
 ## Exit criteria
 
 - Lexical, conceptual, entity, type and class layers remain distinct.
