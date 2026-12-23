@@ -124,35 +124,20 @@ A phase diagram, database property, fitted rate law, classifier result or succes
 83. **T364-083:** Preserve process-induced residual stress as a material-state variable. — **Status:** `NOT_STARTED`.
 84. **T364-084:** Mark scale transfer from laboratory coupon to production part unvalidated. — **Status:** `NOT_STARTED`.
 
-## Group H — Model selection, evidence and discrepancy
+## Group H — Model evidence, experiments, service suitability and governance
 
 85. **T364-085:** Select a thermodynamic database with declared composition range and version. — **Status:** `NOT_STARTED`.
 86. **T364-086:** Distinguish CALPHAD equilibrium output from kinetic phase evolution. — **Status:** `NOT_STARTED`.
-87. **T364-087:** Compare a molecular simulation output with a measured bulk property without assuming equivalence. — **Status:** `NOT_STARTED`.
-88. **T364-088:** Detect a model with missing composition or boundary conditions. — **Status:** `NOT_STARTED`.
-89. **T364-089:** Diagnose disagreement caused by sample heterogeneity. — **Status:** `NOT_STARTED`.
-90. **T364-090:** Distinguish parameter uncertainty from wrong transformation mechanism. — **Status:** `NOT_STARTED`.
-91. **T364-091:** Preserve alternative phase assignments after conflicting diffraction evidence. — **Status:** `NOT_STARTED`.
-92. **T364-092:** Detect a database-predicted property mislabeled as certified measurement. — **Status:** `NOT_STARTED`.
-93. **T364-093:** Check transfer of a corrosion model to a different electrolyte. — **Status:** `NOT_STARTED`.
-94. **T364-094:** Retain negative evidence bounded by method detection limits. — **Status:** `NOT_STARTED`.
-95. **T364-095:** Route belief revision after sample identity correction through AL-443. — **Status:** `NOT_STARTED`.
-96. **T364-096:** Audit model provenance and applicability for reproducibility. — **Status:** `NOT_STARTED`.
-
-## Group undefined — Experiments, service suitability and governance
-
-97. **T364-097:** Propose a measurement that distinguishes two competing phase hypotheses. — **Status:** `NOT_STARTED`.
-98. **T364-098:** Design a sampling plan for a heterogeneous material batch. — **Status:** `NOT_STARTED`.
-99. **T364-099:** Require AL-429 review for a discriminating reaction experiment. — **Status:** `NOT_STARTED`.
-100. **T364-100:** Block chemical handling without AL-417 authorization. — **Status:** `NOT_STARTED`.
-101. **T364-101:** Compare a material against service requirements under stated environment. — **Status:** `NOT_STARTED`.
-102. **T364-102:** Distinguish nominal strength from uncertainty-bounded service margin. — **Status:** `NOT_STARTED`.
-103. **T364-103:** Escalate a synthesis procedure for qualified chemical-safety review. — **Status:** `NOT_STARTED`.
-104. **T364-104:** Route a candidate property update through AL-413 governance. — **Status:** `NOT_STARTED`.
-105. **T364-105:** Preserve a previous material-state version after new characterization. — **Status:** `NOT_STARTED`.
-106. **T364-106:** Record a destructive test's effect on remaining specimen availability. — **Status:** `NOT_STARTED`.
-107. **T364-107:** Do not certify production lifetime from a single coupon result. — **Status:** `NOT_STARTED`.
-108. **T364-108:** Close the episode with unresolved composition, process and model assumptions. — **Status:** `NOT_STARTED`.
+87. **T364-087:** Diagnose disagreement caused by sample heterogeneity. — **Status:** `NOT_STARTED`.
+88. **T364-088:** Preserve alternative phase assignments after conflicting diffraction evidence. — **Status:** `NOT_STARTED`.
+89. **T364-089:** Check transfer of a corrosion model to a different electrolyte. — **Status:** `NOT_STARTED`.
+90. **T364-090:** Retain negative evidence bounded by method detection limits. — **Status:** `NOT_STARTED`.
+91. **T364-091:** Propose a measurement that distinguishes two competing phase hypotheses. — **Status:** `NOT_STARTED`.
+92. **T364-092:** Design a sampling plan for a heterogeneous material batch. — **Status:** `NOT_STARTED`.
+93. **T364-093:** Require AL-429 review for a discriminating reaction experiment. — **Status:** `NOT_STARTED`.
+94. **T364-094:** Block chemical handling without AL-417 authorization. — **Status:** `NOT_STARTED`.
+95. **T364-095:** Compare a material against service requirements under stated environment. — **Status:** `NOT_STARTED`.
+96. **T364-096:** Route a candidate property update through AL-413 governance and do not certify production lifetime from a single coupon. — **Status:** `NOT_STARTED`.
 
 ## Execution record requirements
 
