@@ -2030,3 +2030,13 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Scope: lexical/syntactic analysis, semantic composition, proposition structure, scope, reference, deixis, anaphora, ellipsis, time, modality, pragmatics, discourse, grounding and governed semantic memory.
 - Non-duplication: AL-423 owns world entities and relations; AL-424 owns concept formation; AL-425 interprets communicative artifacts and composes contextual meaning; AL-415 owns specialist logical/causal reasoning; AL-413 governs durable promotion.
 - Owner review NOT_STARTED; production semantic parser NOT_IMPLEMENTED; discourse engine NOT_IMPLEMENTED; lexical/construction registry NOT_IMPLEMENTED; semantic memory SQL schema NOT_IMPLEMENTED; evaluation corpus NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED. GitHub Actions/CI not run.
+
+
+## AL-AR04-426 — Intent Recognition, Goal Understanding & Communicative Intelligence
+
+- Architecture: `docs/architecture/00AR-04_AL-AR04-426_INTENT_RECOGNITION_GOAL_UNDERSTANDING_AND_COMMUNICATIVE_INTELLIGENCE.md`.
+- 36 algorithms AL426.01–AL426.36; 56 invariants INV426-01–INV426-56; 10 transient read-only projections; EXP-339 contains 84 authored scenarios T339-001–T339-084.
+- Research dossier 125: model-free goal recognition, ISO 24617-2 dialogue acts and domain adaptation in intent classification.
+- Scope: communicative function, explicit and inferred goals, goal hierarchy, constraints, success criteria, stakeholders, clarification, abstention, goal contracts and governed revision.
+- Non-duplication: AL-425 owns semantic composition and dialogue-act interpretation; AL-426 infers communicative intention and goal hypotheses; AL-416 owns planning and authorization checks; AL-417 verifies observed progress; AL-413 governs durable preference learning.
+- Owner review NOT_STARTED; production intent recognizer NOT_IMPLEMENTED; goal-inference runtime NOT_IMPLEMENTED; dialogue policy engine NOT_IMPLEMENTED; goal graph SQL schema NOT_IMPLEMENTED; evaluation corpus NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED. GitHub Actions/CI not run.
