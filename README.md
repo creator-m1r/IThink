@@ -3050,3 +3050,11 @@ README roadmap registration
 - [Research 67 — нейрокогнитивные механизмы понимания слов](docs/sources/67_NEUROCOGNITIVE_MECHANISMS_OF_WORD_UNDERSTANDING.md) — распределённая семантическая сеть, controlled semantic cognition, контекстная динамика и N400.
 - [EXP-279 — проверка AL-368](docs/experiments/279_AL368_CONTEXTUAL_UNDERSTANDING_VALIDATION_PLAN.md) — матрица минимум из 100 сценариев; все NOT_STARTED.
 - [CMP-MED-001 — медицинская научная грамотность и системное понимание медицины](skills/medicine/CMP-MED-001_MEDICAL_SCIENTIFIC_LITERACY_AND_SYSTEMATIC_MEDICINE.md) — предметная компетенция и спиральная программа медицинского образования Риты с границами клинической безопасности.
+## AL-AR04-384 — Sequential Policy Evaluation Support & Counterfactual Action-Probability Integrity Audit
+
+- Architecture: `docs/architecture/00AR-04_AL-AR04-384_SEQUENTIAL_POLICY_EVALUATION_SUPPORT_AND_COUNTERFACTUAL_ACTION_PROBABILITY_INTEGRITY_AUDIT.md`.
+- 36 algorithms AL384.01–AL384.36; 44 invariants INV384-01–INV384-44; 10 transient read-only projections; EXP-297 contains 84 scenarios T297-001–T297-084.
+- Read-only cross-owner audit of target/behavior policy identity, action-probability provenance, decision-time history, sequential support, trajectory censoring/selection, evaluation leakage, estimator assumptions, weight concentration, distribution shift and claim scope.
+- Non-duplication: AL-248 owns adaptation and behavior-policy change; AL-249 owns nested learning evaluation and leakage; AL-327 owns causal identification and positivity; AL-329 owns drift surveillance; AL-330 owns governed policy revision; AL-337/351/370 own outcome/feedback integrity; AL-383 owns joint strategy identity. AL-384 only audits sequential policy-evaluation support and evidence continuity.
+- Research 83: `docs/sources/83_DYNAMIC_POLICIES_SEQUENTIAL_SUPPORT_PROPENSITY_PROVENANCE_AND_OFF_POLICY_EVALUATION_LIMITS.md`.
+- EXP-297: 84 scenarios, NOT_STARTED. Owner review NOT_STARTED; runtime API/schema inspection PARTIAL; implementation, fixtures, tests and independent validation not performed. GitHub Actions/CI not run.
