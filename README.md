@@ -728,3 +728,7 @@ README roadmap registration
 
 ## AL-AR04-569 — Unified Cognitive Reasoning and Hypothesis Evaluation
 - [AL-AR04-569 — единое когнитивное рассуждение, проверка гипотез и многоступенчатое обдумывание](docs/architecture/00AR-04_AL-AR04-569_UNIFIED_COGNITIVE_REASONING_HYPOTHESIS_EVALUATION_MULTI_STAGE_DELIBERATION.md) — 40 процедур, 275 инвариантов, 15 read-only views, EXP-569 (120 сценариев, все NOT_STARTED), Research 157 (28 источников). L1 documentary specification; depends on AL-568.
+
+
+## AL-AR04-570 — Unified Cognitive Integration and Executive Control
+- [AL-AR04-570 — единая когнитивная интеграция, исполнительное управление и целенаправленное мышление](docs/architecture/00AR-04_AL-AR04-570_UNIFIED_COGNITIVE_INTEGRATION_EXECUTIVE_CONTROL_GOAL_DIRECTED_THOUGHT.md) — 40 процедур, 275 инвариантов, 15 read-only views, EXP-570 (120 сценариев, все NOT_STARTED), Research 158 (28 источников). L1 documentary specification; depends on AL-569.
