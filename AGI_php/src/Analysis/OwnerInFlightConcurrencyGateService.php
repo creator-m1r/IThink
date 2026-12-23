@@ -84,6 +84,13 @@ final class OwnerInFlightConcurrencyGateService
                 'automatic_takeover' => 'FORBIDDEN',
             ];
         }
+        if ($state['fencing_token'] >= PHP_INT_MAX) {
+            return [
+                'status' => 'OWNER_GATE_FENCING_GENERATION_EXHAUSTED',
+                'permitted' => false,
+                'human_review' => 'REQUIRED',
+            ];
+        }
         if ($state['status'] === 'QUARANTINED') {
             return [
                 'status' => 'OWNER_GATE_QUARANTINED',
