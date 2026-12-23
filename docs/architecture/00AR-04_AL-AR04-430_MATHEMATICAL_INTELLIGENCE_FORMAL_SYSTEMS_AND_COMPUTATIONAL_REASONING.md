@@ -241,7 +241,7 @@ Supply scoped formal results to AL-429, AL-428, CAD/engineering and world-model 
 ### AL430.36 — Govern mathematical knowledge and uncertainty
 Classify result status, unresolved conditions, proof gaps, numerical limits and promotion requests through AL-421 and AL-413.
 
-## 13. Invariants INV430-01–INV430-58
+## 13. Invariants INV430-01–INV430-59
 
 1. **INV430-01:** Every mathematical task has a stable identifier, version, domain and declared result type.
 2. **INV430-02:** Mathematical prose is not treated as a formal expression until parsing and ambiguity checks complete.

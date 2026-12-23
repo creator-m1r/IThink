@@ -78,6 +78,7 @@ PASS means the formal, computational, numerical or governance distinction is pre
 - **T343-060:** Optimization stopping condition is confused with optimality proof → `STOPPING_AS_OPTIMALITY`.
 
 ## F. Computational verification and complexity
+- **T343-072:** Algorithm correctness obligations are distinct from observed test execution → `PASS`.
 - **T343-061:** Algorithm preconditions and postconditions are explicit → `PASS`.
 - **T343-062:** Loop invariant is preserved by each transition → `PASS`.
 - **T343-063:** Termination argument is missing → `TERMINATION_UNPROVED`.

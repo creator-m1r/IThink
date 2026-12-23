@@ -2075,7 +2075,7 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 ## AL-AR04-430 — Mathematical Intelligence, Formal Systems & Computational Reasoning
 
 - Architecture: `docs/architecture/00AR-04_AL-AR04-430_MATHEMATICAL_INTELLIGENCE_FORMAL_SYSTEMS_AND_COMPUTATIONAL_REASONING.md`.
-- 36 algorithms AL430.01–AL430.36; 58 invariants INV430-01–INV430-58; 10 transient read-only projections; EXP-343 contains 96 authored scenarios T343-001–T343-096 (8 groups × 12).
+- 36 algorithms AL430.01–AL430.36; 59 invariants INV430-01–INV430-59; 10 transient read-only projections; EXP-343 contains 96 authored scenarios T343-001–T343-096 (8 groups × 12).
 - Research dossier 129: Lean 4 proof kernel and dependent type theory, formal mathematics, SMT-LIB 2.7, IEEE 754-2019 and NIST measurement uncertainty.
 - Scope: mathematical language, typed expressions, definitions and theories, proof obligations, proof certificates, counterexamples, symbolic/exact computation, numerical analysis, units, uncertainty propagation, SAT/SMT, optimization and algorithm verification.
 - Ownership: AL-429 owns empirical scientific inquiry; AL-430 owns formal mathematical reasoning and computational proof; AL-421 assesses claim quality; AL-413 governs durable knowledge; AL-416/AL-386 retain operational authority.
