@@ -64,6 +64,8 @@
 60. All validation scenarios remain NOT_STARTED until actually executed.
 61. No CI or GitHub Actions run is required or implied.
 
+62. Cross-scale cellular explanations declare intermediate mechanisms and preserve modality-specific uncertainty; no scale transition is treated as self-evident.
+
 ## 10 read-only projections
 
 ### IM458-P01 — Cell identity and context
