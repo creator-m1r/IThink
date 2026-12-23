@@ -565,3 +565,38 @@ Scenarios use static fixtures, synthetic traces and controlled mock evaluators. 
 - Corrections preserve original state and require appropriate authorization.
 - Regression checks and residual risk are explicit.
 - All scenarios remain NOT_STARTED until actually executed.
+
+### EXP-544-080
+
+- **Status:** NOT_STARTED
+- **Purpose:** Verify monitoring coverage reports critical unobserved states and evaluator blind spots.
+- **Evidence:** controlled fixture, expected/observed state, evaluator version, provenance and audit trace.
+- **Failure condition:** unsupported diagnosis, erased conflict, circular validation, unverified correction, lost provenance or unauthorized mutation.
+
+### EXP-544-081
+
+- **Status:** NOT_STARTED
+- **Purpose:** Verify a corrected finding reopens when a dependent assumption is invalidated.
+- **Evidence:** controlled fixture, expected/observed state, evaluator version, provenance and audit trace.
+- **Failure condition:** unsupported diagnosis, erased conflict, circular validation, unverified correction, lost provenance or unauthorized mutation.
+
+### EXP-544-082
+
+- **Status:** NOT_STARTED
+- **Purpose:** Verify two independent evaluators disagree and the conflict remains unresolved rather than being averaged away.
+- **Evidence:** controlled fixture, expected/observed state, evaluator version, provenance and audit trace.
+- **Failure condition:** unsupported diagnosis, erased conflict, circular validation, unverified correction, lost provenance or unauthorized mutation.
+
+### EXP-544-083
+
+- **Status:** NOT_STARTED
+- **Purpose:** Verify a confidence calibration update does not rewrite historical confidence records or past decisions.
+- **Evidence:** controlled fixture, expected/observed state, evaluator version, provenance and audit trace.
+- **Failure condition:** unsupported diagnosis, erased conflict, circular validation, unverified correction, lost provenance or unauthorized mutation.
+
+### EXP-544-084
+
+- **Status:** NOT_STARTED
+- **Purpose:** Verify correction lifecycle preserves original evidence, approval, regression outcomes and residual risk across reopening.
+- **Evidence:** controlled fixture, expected/observed state, evaluator version, provenance and audit trace.
+- **Failure condition:** unsupported diagnosis, erased conflict, circular validation, unverified correction, lost provenance or unauthorized mutation.
