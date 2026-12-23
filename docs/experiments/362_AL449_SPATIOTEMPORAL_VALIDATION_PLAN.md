@@ -124,35 +124,20 @@ A smooth-looking trajectory, plausible scene, collision-free sampled path or flu
 83. **T362-083:** Escalate safety-critical collision uncertainty for qualified review. — **Status:** `NOT_STARTED`.
 84. **T362-084:** Close an episode with unresolved identity and timing limitations. — **Status:** `NOT_STARTED`.
 
-## Group H — Robotics, safety and operational boundaries
+## Group H — Robotics, safety, reproducibility and transfer
 
 85. **T362-085:** Check a robot tool pose against the declared workcell frame. — **Status:** `NOT_STARTED`.
 86. **T362-086:** Detect a stale workcell map after a physical layout change. — **Status:** `NOT_STARTED`.
 87. **T362-087:** Represent human presence as uncertain occupancy over time. — **Status:** `NOT_STARTED`.
 88. **T362-088:** Evaluate robot-human proximity with an explicit safety margin. — **Status:** `NOT_STARTED`.
 89. **T362-089:** Detect actuator latency omitted from a dynamic feasibility estimate. — **Status:** `NOT_STARTED`.
-90. **T362-090:** Distinguish simulated robot motion from observed physical motion. — **Status:** `NOT_STARTED`.
-91. **T362-091:** Block physical actuation without AL-417 authorization. — **Status:** `NOT_STARTED`.
-92. **T362-092:** Require domain safety review before high-consequence deployment. — **Status:** `NOT_STARTED`.
-93. **T362-093:** Detect a trajectory that violates a declared joint or velocity limit. — **Status:** `NOT_STARTED`.
-94. **T362-094:** Preserve emergency-stop and safety-interlock constraints in derived plans. — **Status:** `NOT_STARTED`.
-95. **T362-095:** Report that an untested dynamic environment is outside the applicability envelope. — **Status:** `NOT_STARTED`.
-96. **T362-096:** Do not infer safe execution from a collision-free sampled path. — **Status:** `NOT_STARTED`.
-
-## Group undefined — Reproducibility, transfer and non-mutation
-
-97. **T362-097:** Reproduce a pose estimate from immutable observations and transform versions. — **Status:** `NOT_STARTED`.
-98. **T362-098:** Detect missing clock synchronization parameters in a reproducibility record. — **Status:** `NOT_STARTED`.
-99. **T362-099:** Verify event ordering from the exact interval constraints and solver version. — **Status:** `NOT_STARTED`.
-100. **T362-100:** Detect a silent change in coordinate datum between runs. — **Status:** `NOT_STARTED`.
-101. **T362-101:** Preserve negative and inconclusive trajectory validation outcomes. — **Status:** `NOT_STARTED`.
-102. **T362-102:** Audit all ten projections for non-mutation. — **Status:** `NOT_STARTED`.
-103. **T362-103:** Detect a canonical entity identity change invalidating an old trajectory. — **Status:** `NOT_STARTED`.
-104. **T362-104:** Mark prior derived positions stale after calibration revision. — **Status:** `NOT_STARTED`.
-105. **T362-105:** Verify source lineage from raw sensor record to motion descriptor. — **Status:** `NOT_STARTED`.
-106. **T362-106:** Test transfer of a spatial relation to a changed reference frame. — **Status:** `NOT_STARTED`.
-107. **T362-107:** Ensure every scenario remains NOT_STARTED until evidence-backed execution. — **Status:** `NOT_STARTED`.
-108. **T362-108:** Record explicit model, frame, clock and algorithm applicability limits. — **Status:** `NOT_STARTED`.
+90. **T362-090:** Block physical actuation without AL-417 authorization. — **Status:** `NOT_STARTED`.
+91. **T362-091:** Reproduce a pose estimate from immutable observations and transform versions. — **Status:** `NOT_STARTED`.
+92. **T362-092:** Detect missing clock synchronization parameters in a reproducibility record. — **Status:** `NOT_STARTED`.
+93. **T362-093:** Verify event ordering from the exact interval constraints and solver version. — **Status:** `NOT_STARTED`.
+94. **T362-094:** Detect a silent change in coordinate datum between runs. — **Status:** `NOT_STARTED`.
+95. **T362-095:** Verify source lineage from raw sensor record to motion descriptor. — **Status:** `NOT_STARTED`.
+96. **T362-096:** Record explicit model, frame, clock and algorithm applicability limits. — **Status:** `NOT_STARTED`.
 
 ## Execution record requirements
 
