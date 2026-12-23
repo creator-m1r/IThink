@@ -1149,3 +1149,12 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Важная граница: AL-058 владеет retrieval freshness/revalidation/invalidation; AL-092 — общей когнитивной согласованностью и транзакционными snapshot; AL-113 — World Model/Situation Model synchronization; AL-074 — memory/index versions and watermarks; AL-050 — provenance/evidence; AL-129 — branch freshness/merge; AL-149/333 — event identity and causal semantics; AL-331 — assessment comparability. AL-335 не вычисляет freshness, не строит snapshot, не инвалидирует кэш, не обновляет World Model и не выдаёт разрешения.
 - Research 34: `docs/sources/34_CROSS_DOMAIN_VERSION_COMPATIBILITY_DECISION_CONTEXT_AND_SNAPSHOT_SEMANTICS.md`.
 - EXP-247: 80 сценариев, NOT_STARTED. Owner review, API/schema inspection, implementation, fixtures, tests, benchmarks and independent validation не выполнены. GitHub Actions/CI не запускались.
+
+## AL-AR04-336 — доказательная точность объяснений решений и аудит постфактум-рационализации
+
+- Спецификация: `docs/architecture/00AR-04_AL-AR04-336_EVIDENCE_BOUND_DECISION_EXPLANATION_FIDELITY_AND_POST_HOC_RATIONALIZATION_AUDIT.md`.
+- 32 алгоритма AL336.01–AL336.32; 44 инварианта INV336-01–INV336-44; 84 сценария T248-001–T248-084 в EXP-248; 10 transient read-only projections.
+- AL-336 проверяет, соответствует ли ретроспективное объяснение фактически сохранённым DecisionRecord/Trace/Evidence refs. Строго различает доступность, получение, рассмотрение, влияние, доказательную поддержку, решающую роль, одобрение и исполнение; обнаруживает temporal leakage, backdated alternatives, causal overclaim и смешение исторического пути с контрфактической ветвью.
+- Граница ответственности: AL-130 владеет CognitiveTrace/DecisionRecord/replay/trace-based explanation; AL-149 — temporal identity/order; AL-238 — реконструкция событий; AL-050/074 — provenance/evidence и canonical persistence; AL-335 — совместимость версий; AL-261 — независимая научная оценка утверждений; AL-272-38/327 — причинные и контрфактические оценки; AL-274 — построение ответа и claim-to-text verification. AL-336 не создаёт трассы/события, не выполняет replay, реконструкцию, причинный вывод, симуляцию, одобрение или каноническую запись.
+- Research 35: `docs/sources/35_DECISION_EXPLANATION_FAITHFULNESS_POST_HOC_RATIONALIZATION_AND_COUNTERFACTUAL_VALIDITY.md`.
+- EXP-248: 84 сценария, NOT_STARTED. Owner review, API/schema inspection, implementation, fixtures, tests, benchmarks and independent validation не выполнены. GitHub Actions/CI не запускались.
