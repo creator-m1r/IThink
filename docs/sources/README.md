@@ -415,3 +415,8 @@ Research index registration
 ## Research 208 — External witnessing, transparency logs and checkpoint consistency
 
 - [Research 208](208_EXTERNAL_WITNESS_TRANSPARENCY_CHECKPOINT_CONSISTENCY.md) — 10 sources on Certificate Transparency, SCITT, attestation, external witnessing, disconnected audit records and evidentiary limits; AL-AR04-620.
+
+
+## Research 209 — Distributed side-effect semantics, idempotency and uncertain outcome reconciliation
+
+- [Research 209](209_DISTRIBUTED_SIDE_EFFECT_IDEMPOTENCY_UNCERTAIN_OUTCOME_RECONCILIATION.md) — 10 RFC, AWS, Google Cloud, Microsoft and distributed-systems sources on idempotency, unknown commit outcomes, duplicate delivery, retry limits and external side-effect semantics; AL-AR04-621.
