@@ -249,3 +249,5 @@ Research index registration
 | [146_UNIFIED_SELF_MODEL_IDENTITY_AUTOBIOGRAPHICAL_CONTINUITY.md](146_UNIFIED_SELF_MODEL_IDENTITY_AUTOBIOGRAPHICAL_CONTINUITY.md) | Self-model, autobiographical continuity, metacognition, identity versioning and provenance; AL-AR04-558 |
 | [147_UNIFIED_ATTENTION_WORKING_MEMORY_COGNITIVE_RESOURCE_ALLOCATION.md](147_UNIFIED_ATTENTION_WORKING_MEMORY_COGNITIVE_RESOURCE_ALLOCATION.md) | Attention, working memory, task switching, metareasoning, scheduling and resource allocation; AL-AR04-559 |
 | [148_UNIFIED_COGNITIVE_CYCLES_GLOBAL_INTEGRATION_COHERENT_THOUGHT_EXECUTION.md](148_UNIFIED_COGNITIVE_CYCLES_GLOBAL_INTEGRATION_COHERENT_THOUGHT_EXECUTION.md) | Unified cognitive cycles, global integration, predictive processing, causal inference and verification; AL-AR04-560 |
+
+| [81_METACOGNITIVE_MONITORING_RECURSIVE_REASONING_SELF_CORRECTION.md](81_METACOGNITIVE_MONITORING_RECURSIVE_REASONING_SELF_CORRECTION.md) | Метакогнитивный мониторинг и контроль, meta-reasoning, error/conflict monitoring, belief revision, truth-maintenance, калибровка уверенности, научная фальсификация, отрицательные результаты и правила остановки; AL-AR04-561 |
