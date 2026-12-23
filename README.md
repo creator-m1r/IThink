@@ -1871,3 +1871,13 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Scope: read-only audit of declared failure-mode coverage, limit-state criteria, fatigue/fracture/degradation evidence, damage-tolerance strategy, assumed flaw basis, inspection/POD linkage, residual resistance, repairs, proof tests, reliability/margin provenance and reassessment triggers.
 - Non-duplication: AL-407 owns material state; AL-408 owns NDT/POD and indication progression; AL-409 owns structure/load path/stability/model-test evidence; AL-145/327/345/380 own causal/mechanism reasoning; AL-386 retains authority. AL-410 does not discover modes, calculate fatigue/fracture/crack growth/residual strength/reliability, perform fitness-for-service or authorize operation.
 - Owner review NOT_STARTED; runtime API/schema inspection NOT_STARTED; implementation NOT_IMPLEMENTED; fixtures NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED. GitHub Actions/CI not run.
+
+
+## AL-AR04-411 — Engineering Assurance Case & Independent Evidence Review Integrity Audit
+
+- Architecture: `docs/architecture/00AR-04_AL-AR04-411_ENGINEERING_ASSURANCE_CASE_AND_INDEPENDENT_EVIDENCE_REVIEW_INTEGRITY_AUDIT.md`.
+- 36 algorithms AL411.01–AL411.36; 45 invariants INV411-01–INV411-45; 10 transient read-only projections; EXP-324 contains 84 authored scenarios T324-001–T324-084.
+- Research 110: ISO/IEC/IEEE 15026-2:2022 (assurance-case structure/terminology; not a content-quality certification); GSN Standard Working Group portal; NASA safety assurance case guidance.
+- Scope: read-only audit of claim/argument/evidence/context/assumption/warrant/defeater structure, provenance, applicability, independence, counterevidence, requirement coverage, review findings, lifecycle changes and decision authority.
+- Non-duplication: AL-407–410 own domain evidence; AL-411 audits the integrated assurance case; AL-386 retains risk acceptance and operational authority. AL-411 does not prove physical truth, certify compliance, calculate risk or authorize operation.
+- Owner review NOT_STARTED; runtime API/schema inspection NOT_STARTED; implementation NOT_IMPLEMENTED; fixtures NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED. GitHub Actions/CI not run.
