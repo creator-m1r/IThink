@@ -1851,3 +1851,13 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Scope: read-only audit of inspection target/execution identity, NDT capability and POD evidence, realized coverage, raw-data provenance, indication registration/sizing uncertainty, repeat-inspection correspondence, apparent damage progression and intervening load/environment/repair history.
 - Non-duplication: AL-145/327 own causal diagnosis and mechanism discovery; AL-380 owns feature-level mechanism evidence; AL-403/407 own genealogy and material-state continuity; AL-114/186/400 own metrology and applicability; AL-386 retains authority. AL-408 does not calculate crack growth, remaining life, fitness-for-service or inspection intervals.
 - Owner review NOT_STARTED; runtime API/schema inspection NOT_STARTED; implementation NOT_IMPLEMENTED; fixtures NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED. GitHub Actions/CI not run.
+
+
+## AL-AR04-409 — Manufacturing Structural Load-Path, Connection-Behavior & Strength-Claim Evidence Integrity Audit
+
+- Architecture: `docs/architecture/00AR-04_AL-AR04-409_MANUFACTURING_STRUCTURAL_LOAD_PATH_CONNECTION_BEHAVIOR_AND_STRENGTH_CLAIM_EVIDENCE_INTEGRITY_AUDIT.md`.
+- 36 algorithms AL409.01–AL409.36; 44 invariants INV409-01–INV409-44; 10 transient read-only projections; EXP-322 contains 84 scenarios T322-001–T322-084.
+- Research 108: ASME V&V 10-2019 (R2025); NASA-STD-5001B w/Change 3; NASA FEM/load-path lessons; JSC 65829 Rev B; NASA-HDBK-5026; NASA FEM verification example; NIST FEM verification/uncertainty research.
+- Scope: read-only audit of structural intended use, released/as-built configuration, load derivation and combinations, physical load-path continuity, joints and boundary conditions, model idealizations, numerical verification/convergence, test/model commensurability and evidence behind strength/stiffness/stability claims.
+- Non-duplication: AL-140/136 own physical reasoning and model principles; AL-200/AL-272-44 own simulation and general V&V; AL-406 owns manufacturing model applicability; AL-404/405 own configuration/process plan; AL-407/408 own material and inspection evidence; AL-386 retains authority. AL-409 does not solve FEA, calculate stress/strength/margins, select factors or certify designs.
+- Owner review NOT_STARTED; runtime API/schema inspection NOT_STARTED; implementation NOT_IMPLEMENTED; fixtures NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED. GitHub Actions/CI not run.
