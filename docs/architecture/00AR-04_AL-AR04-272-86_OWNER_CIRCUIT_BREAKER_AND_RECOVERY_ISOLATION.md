@@ -173,7 +173,7 @@ Circuit state is an operational availability observation, not a scientific confi
 ## 11. Validation status
 
 - Focused harness: AGI_php/tests/al272_86_owner_circuit_breaker_state_service.php.
-- Authored assertions: 39 (NOT_RUN).
+- Authored assertions: 41 (NOT_RUN).
 - EXP-210: 39 scenarios (NOT_STARTED).
 - PHP lint/runtime tests: NOT_RUN.
 - GitHub Actions / CI: NOT_INVOKED.
