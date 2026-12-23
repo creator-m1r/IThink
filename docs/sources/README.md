@@ -132,3 +132,5 @@
 3. Указать, какие именно части модели он касается.
 4. Отметить ограничения и возможные альтернативные интерпретации.
 5. Добавить запись в соответствующий файл или создать карточку.
+
+| [95_COGNITIVE_FORECAST_CALIBRATION_METACOGNITION_AND_COMPUTATION_SELECTION.md](95_COGNITIVE_FORECAST_CALIBRATION_METACOGNITION_AND_COMPUTATION_SELECTION.md) | Proper scoring rules, probabilistic and interval calibration, metacognitive sensitivity, rational metareasoning, computation selection, distribution shift and Goodhart safeguards; AL-AR04-507 |
