@@ -1963,7 +1963,7 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 ## AL-AR04-419 — Working Memory, Attention Allocation & Cognitive Context Management
 
 - Architecture: `docs/architecture/00AR-04_AL-AR04-419_WORKING_MEMORY_ATTENTION_ALLOCATION_AND_COGNITIVE_CONTEXT_MANAGEMENT.md`.
-- 36 algorithms AL419.01–AL419.36; 50 invariants INV419-01–INV419-50; 10 transient read-only projections; EXP-332 contains 84 authored scenarios T332-001–T332-084.
+- 36 algorithms AL419.01–AL419.36; 51 invariants INV419-01–INV419-51; 10 transient read-only projections; EXP-332 contains 84 authored scenarios T332-001–T332-084.
 - Research dossier 118: working-memory models, cognitive stability/flexibility, task switching, load management and NIST human-AI context/oversight.
 - Scope: task workspaces, focus allocation, context retrieval/compression/restoration, interruption, task switching, isolation, overload and decision-specific readiness.
 - Non-duplication: AL-418 owns durable episodic memory; AL-419 manages active context and focus; AL-415 reasons; AL-416 plans and authorizes within its scope; AL-417 supervises observations/actions; AL-413 governs durable knowledge/policy changes.

@@ -113,7 +113,7 @@ PASS means the specified context-integrity or attention-governance condition is 
 - T332-037–048: task switching, suspension and interruption; INV419-21–26, INV419-31–32, INV419-41.
 - T332-049–060: conflict, drift and context isolation; INV419-27–30, INV419-36–39, INV419-47–49.
 - T332-061–072: decision readiness and coordination; INV419-33–35, INV419-42–46.
-- T332-073–084: governance, audit and adaptive policy; INV419-36–50.
+- T332-073–084: governance, audit and adaptive policy; INV419-36–51.
 
 ## Validation record
 

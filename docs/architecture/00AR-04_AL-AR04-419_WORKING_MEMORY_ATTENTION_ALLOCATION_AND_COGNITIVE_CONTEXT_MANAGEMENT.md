@@ -252,7 +252,7 @@ Propose adjustments from task outcomes and interruption history as reviewable po
 ### AL419.36 — Coordinate working memory with planning and execution
 Expose context snapshots and readiness findings to AL-415/416/417 while preserving their separate reasoning, planning and execution authority.
 
-## 12. Invariants INV419-01–INV419-50
+## 12. Invariants INV419-01–INV419-51
 
 1. **INV419-01:** Every working-memory workspace has a stable identity, owner scope and lifecycle status.
 2. **INV419-02:** Every active context declares the task and goal it serves.
