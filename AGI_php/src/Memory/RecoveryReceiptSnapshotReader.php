@@ -37,6 +37,7 @@ final class RecoveryReceiptSnapshotReader
         if ($pdo->inTransaction()) {
             throw new RuntimeException('RECOVERY_SNAPSHOT_EXTERNAL_TRANSACTION_FORBIDDEN');
         }
+        $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
         self::validateManifest($manifest);
 
         $queryOnly = (int) $pdo->query('PRAGMA query_only')->fetchColumn();
