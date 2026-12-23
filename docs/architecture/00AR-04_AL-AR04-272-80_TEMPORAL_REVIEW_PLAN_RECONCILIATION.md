@@ -83,6 +83,7 @@ For matched obligations compare:
 - resolved and unresolved competencies;
 - impact path identifiers;
 - readiness status;
+- unroutable dossier additions, removals, changed content hashes and changed reasons;
 - all remaining obligation fields after excluding generated identity and the two enclosing digests.
 
 Added and removed obligations remain explicit. They are not silently merged into a replacement obligation.
@@ -113,6 +114,7 @@ The current observation is represented by its digest and supplied route status. 
 ## 6. Bounded execution and completeness
 
 - Maximum comparisons: 9,999; default 1,000.
+- Maximum canonical bytes processed: 512 MiB; default 64 MiB, including the current observation and each historical route plan.
 - Maximum obligations per route plan: 10,000.
 - Maximum entries per owner or competency registry: 50,000.
 - Catalog truncation remains a reconciliation truncation.
@@ -141,7 +143,7 @@ A detected difference may recommend human review. It does not create an approval
 
 - Analysis/ReviewPlanCatalogService.php now exposes the verified exact route plan, exact ObjectRef, complete routing-policy snapshot and version provenance fields needed for comparison.
 - Analysis/ReviewPlanTemporalReconciliationService.php performs bounded, deterministic read-only comparison.
-- tests/al272_80_review_plan_temporal_reconciliation.php contains 23 authored assertions (NOT_RUN).
+- tests/al272_80_review_plan_temporal_reconciliation.php contains 28 authored assertions (NOT_RUN).
 - EXP-204 contains 23 planned scenarios (NOT_STARTED).
 
 ## 9. Acceptance invariants
@@ -162,13 +164,15 @@ A detected difference may recommend human review. It does not create an approval
 14. Target content changes are distinguished from route assignment changes.
 15. Dependency path changes are distinguished from readiness changes.
 16. Added and removed obligations remain explicit.
-17. Route completeness changes are independently reported.
-18. Every comparison ID is deterministic.
-19. Catalog truncation prevents a completeness claim.
-20. Skipped invalid revisions prevent a completeness claim.
-21. Differences are not interpreted as scientific invalidity or causal proof.
-22. No historical plan is mutated.
-23. No approval, dispatch, execution or canonical promotion occurs.
+17. Unroutable dossier additions, removals and changed reasons are independently reported.
+18. Route completeness changes are independently reported.
+19. Every comparison ID is deterministic.
+20. Comparison count and canonical byte budgets are enforced.
+21. Catalog truncation prevents a completeness claim.
+22. Skipped invalid revisions prevent a completeness claim.
+23. Differences are not interpreted as scientific invalidity or causal proof.
+24. No historical plan is mutated.
+25. No approval, dispatch, execution or canonical promotion occurs.
 
 ## 10. Verification state
 
