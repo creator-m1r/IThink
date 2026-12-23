@@ -56,6 +56,7 @@
 | [37_SPATIOTEMPORAL_REASONING_EVENT_CALCULI_DYNAMIC_SCENES.md](37_SPATIOTEMPORAL_REASONING_EVENT_CALCULI_DYNAMIC_SCENES.md) | spatiotemporal reasoning, temporal interval/event calculi, spatial relations, dynamic scenes and motion; AL-AR04-449 |
 | [38_INTUITIVE_PHYSICS_CONTACT_MECHANICS_UNITS.md](38_INTUITIVE_PHYSICS_CONTACT_MECHANICS_UNITS.md) | intuitive physics, contact mechanics, physical quantities/units, mechanism interaction and solver limitations; AL-AR04-450 |
 | [39_MATERIALS_STRUCTURE_PROPERTY_TRANSFORMATIONS.md](39_MATERIALS_STRUCTURE_PROPERTY_TRANSFORMATIONS.md) | materials science, composition/structure/property relations, phases, reactions, diffusion, characterization and uncertainty; AL-AR04-451 |
+| [40_ENERGY_THERMODYNAMICS_HEAT_TRANSFER_EXERGY.md](40_ENERGY_THERMODYNAMICS_HEAT_TRANSFER_EXERGY.md) | thermodynamics, first/second laws, system boundaries, heat transfer, entropy, exergy, energy balances and sign conventions; AL-AR04-452 |
 
 
 - [Принцип преобразования исторического опыта человечества в проверяемые созидательные знания](../principles/HUMANITY_KNOWLEDGE_CONVERSION_PRINCIPLE.md) — обязательная трассировка источника, метода и гражданского применения; оценка риска, доказательств, контрпримеров и независимая валидация.
