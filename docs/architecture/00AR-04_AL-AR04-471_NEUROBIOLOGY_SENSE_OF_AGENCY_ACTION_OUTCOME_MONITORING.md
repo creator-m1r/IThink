@@ -279,7 +279,7 @@ Implicit and explicit measures могут расходиться. Intentional bi
 
 Передача — read-only evidence proposal. Канонический владелец самостоятельно оценивает возможность включения. Никакая agency assessment не заменяет action authorization, safety constraints, tool permission or real-world verification.
 
-## 9. Семьдесят два инварианта
+## 9. Семьдесят шесть инвариантов
 
 1. AL-471 является исследовательским и документальным дополнением; runtime реализации нет.
 2. AL-073 остаётся единственным владельцем Cognitive Identity/runtime.
@@ -414,7 +414,7 @@ Traceability to AL-247/441/417/028/423/435/214, evidence maturity, open question
 ## 11. Критерии документальной зрелости L1
 
 - 36 алгоритмов AL471.01–AL471.36.
-- 72 инварианта.
+- 76 инвариантов.
 - 10 read-only projections IM471-P01–P10.
 - EXP-384: 96 уникальных сценариев T384-001–T384-096, восемь групп по 12, все NOT_STARTED.
 - Research 59: 12 библиографических источников и 3 синтезирующие записи.
