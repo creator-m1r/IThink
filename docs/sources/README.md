@@ -450,3 +450,8 @@ Research index registration
 ## Research 215 — Cross-Owner Epistemic Revision Publication and Recovery
 
 - [Research 215](215_CROSS_OWNER_EPISTEMIC_REVISION_PUBLICATION_RECOVERY.md) — 10 sources on two-phase commit, transactional outbox, saga recovery, distributed commit, idempotency and consistency; AL-AR04-627.
+
+
+## Research 216 — Canonical Snapshot Guarantee Conformance and Drift Assurance
+
+- [Research 216](216_CANONICAL_SNAPSHOT_GUARANTEE_CONFORMANCE_AND_DRIFT.md) — 10 sources on consistency models, operation histories, causal consistency, linearizability, distributed snapshots and independent conformance testing; AL-AR04-628.
