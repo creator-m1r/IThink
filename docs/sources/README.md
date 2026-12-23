@@ -149,3 +149,5 @@
 - [72_MEMORY_REACTIVATION_UPDATING_DISTORTION_AND_TRACE_PRESERVATION.md](72_MEMORY_REACTIVATION_UPDATING_DISTORTION_AND_TRACE_PRESERVATION.md) — memory retrieval's double-edged effects, reactivation-induced updating, source/temporal distortion and trace-preserving revision boundaries; AL-AR04-373.
 
 - [73_TEMPORAL_CONTEXT_REINSTATEMENT_EPISODIC_RETRIEVAL_AND_RECONSTRUCTIVE_TIME.md](73_TEMPORAL_CONTEXT_REINSTATEMENT_EPISODIC_RETRIEVAL_AND_RECONSTRUCTIVE_TIME.md) — temporal context reinstatement, episodic retrieval, source/context reconstruction and reconstructive temporal memory; AL-AR04-374.
+
+- [74_METAMEMORY_PROSPECTIVE_RETRIEVAL_JUDGMENTS_AND_HISTORICAL_SELF_KNOWLEDGE.md](74_METAMEMORY_PROSPECTIVE_RETRIEVAL_JUDGMENTS_AND_HISTORICAL_SELF_KNOWLEDGE.md) — metamemory, monitoring/control, prospective retrieval judgments, confidence targets and historical self-knowledge claim boundaries; AL-AR04-375.
