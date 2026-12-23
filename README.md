@@ -2020,3 +2020,13 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Scope: concept representation families, feature evidence, abstraction and information loss, hierarchy semantics, polyhierarchy, analogy, counterexamples, boundary tests and scoped generalization.
 - Non-duplication: AL-423 owns typed world-model instances and relations; AL-424 forms concepts and abstractions over them; AL-415 owns specialist causal reasoning; AL-421 assesses quality; AL-413 governs durable concept promotion.
 - Owner review NOT_STARTED; runtime concept-learning engine NOT_IMPLEMENTED; canonical SQL schema NOT_IMPLEMENTED; feature registry NOT_IMPLEMENTED; concept hierarchy service NOT_IMPLEMENTED; evaluation corpus NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED. GitHub Actions/CI not run.
+
+
+## AL-AR04-425 — Semantic Memory, Meaning Composition & Contextual Understanding
+
+- Architecture: `docs/architecture/00AR-04_AL-AR04-425_SEMANTIC_MEMORY_MEANING_COMPOSITION_AND_CONTEXTUAL_UNDERSTANDING.md`.
+- 36 algorithms AL425.01–AL425.36; 56 invariants INV425-01–INV425-56; 10 transient read-only projections; EXP-338 contains 84 authored scenarios T338-001–T338-084.
+- Research dossier 124: compositional behavior in neural models, computational linguistics, distributional semantics, RDF 1.2 semantics and SHACL 1.2 drafts.
+- Scope: lexical/syntactic analysis, semantic composition, proposition structure, scope, reference, deixis, anaphora, ellipsis, time, modality, pragmatics, discourse, grounding and governed semantic memory.
+- Non-duplication: AL-423 owns world entities and relations; AL-424 owns concept formation; AL-425 interprets communicative artifacts and composes contextual meaning; AL-415 owns specialist logical/causal reasoning; AL-413 governs durable promotion.
+- Owner review NOT_STARTED; production semantic parser NOT_IMPLEMENTED; discourse engine NOT_IMPLEMENTED; lexical/construction registry NOT_IMPLEMENTED; semantic memory SQL schema NOT_IMPLEMENTED; evaluation corpus NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED. GitHub Actions/CI not run.
