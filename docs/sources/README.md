@@ -110,6 +110,7 @@
 | [90_THEORY_GROUNDED_CROSS_SOURCE_PRINCIPLE_SYNTHESIS.md](90_THEORY_GROUNDED_CROSS_SOURCE_PRINCIPLE_SYNTHESIS.md) | Theory-grounded cross-source synthesis, interfield integration, explanatory unification and premise-to-conclusion provenance; AL-AR04-502 |
 | [91_EXPLANATORY_ADEQUACY_AND_GAP_DIAGNOSIS.md](91_EXPLANATORY_ADEQUACY_AND_GAP_DIAGNOSIS.md) | Explanatory adequacy, explanandum/explanans, mechanistic depth, auxiliary assumptions and theory gap diagnosis; AL-AR04-503 |
 | [92_SCIENTIFIC_MODEL_INTERFACES_AND_COMPOSITIONAL_COMPATIBILITY.md](92_SCIENTIFIC_MODEL_INTERFACES_AND_COMPOSITIONAL_COMPATIBILITY.md) | Scientific model interfaces, semantic and dimensional contracts, temporal coupling, adapters and compositional compatibility; AL-AR04-504 |
+| [93_TEMPORAL_COORDINATION_CLOCKS_EVENT_TIME_AND_MULTIRATE_EXECUTION.md](93_TEMPORAL_COORDINATION_CLOCKS_EVENT_TIME_AND_MULTIRATE_EXECUTION.md) | Clock domains, partial event order, event-time watermarks, late data, temporal contracts and multirate coordination; AL-AR04-505 |
 
 - [Принцип преобразования исторического опыта человечества в проверяемые созидательные знания](../principles/HUMANITY_KNOWLEDGE_CONVERSION_PRINCIPLE.md) — обязательная трассировка источника, метода и гражданского применения; оценка риска, доказательств, контрпримеров и независимая валидация.
 

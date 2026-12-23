@@ -505,3 +505,5 @@ AL-186: спецификация L1 и начальный PHP-срез (Environm
 - [AL-AR04-503 — диагностика объяснительной достаточности теорий и карта необъяснённых обязательств](docs/architecture/00AR-04_AL-AR04-503_EXPLANATORY_ADEQUACY_GAP_DIAGNOSIS.md) — 40 процедур, 120 инвариантов, 10 read-only views, EXP-417 (96 сценариев), Research 91 (16 источников).
 
 - [AL-AR04-504 — контракты интерфейсов научных моделей и аудит композиционной совместимости](docs/architecture/00AR-04_AL-AR04-504_SCIENTIFIC_MODEL_INTERFACE_COMPATIBILITY.md) — 40 процедур, 120 инвариантов, 10 read-only views, EXP-418 (96 сценариев), Research 92 (16 источников).
+
+- [AL-AR04-505 — контракты временной координации когнитивных операций и событийных потоков](docs/architecture/00AR-04_AL-AR04-505_TEMPORAL_COORDINATION_CONTRACTS_COGNITIVE_OPERATIONS_EVENT_STREAMS.md) — 42 алгоритма, 120 инвариантов, 10 read-only views, EXP-419 (96 сценариев), Research 93 (16 источников).
