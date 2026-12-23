@@ -37,7 +37,7 @@ AL-437 owns orchestration of abstraction discovery, candidate concept/rule const
 | AL-127/128/129 | generalization/search, bounded search, algorithm verification | delegate search budget, candidate exploration and formal verification |
 | AL-179 | category learning and relational categorization | AL-437 coordinates cross-category abstraction/hierarchy proposals; does not duplicate its learner |
 | AL-180 | analogical structural mapping | consume mappings and disanalogies; does not create a second analogy engine |
-| AL-095/100/247–250 | causal models, internal simulation, causal transfer and transferability estimation | request mechanism/scope validation; do not infer causal invariance independently |
+| AL-095/100/247–250 (including AL-AR04-250 transferability estimation) | causal models, internal simulation, causal transfer and transferability estimation | request mechanism/scope validation; do not infer causal invariance independently |
 | AL-435 | canonical epistemic state, provenance, uncertainty, competence and understanding assessment | attach claims and evidence references; do not duplicate epistemic profiles |
 | AL-436 | task-scoped semantic integration and whole-model coherence | consume integrated episodes and submit abstraction requests; do not duplicate meaning construction |
 | AL-434 | resource telemetry and homeostatic budgets | request bounded work; no duplicate scheduler or telemetry |
