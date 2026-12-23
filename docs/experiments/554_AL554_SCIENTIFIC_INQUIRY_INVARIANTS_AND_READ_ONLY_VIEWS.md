@@ -197,3 +197,144 @@
 | replication_ledger_view | reproduction, replication, failures and independent evidence |
 | research_authorization_view | этика, разрешения, ограничения и исполнение |
 | scientific_knowledge_update_view | выводы, review, canonical promotion и invalidation |
+- **INV-554-176** Research question scope is not silently widened during analysis.
+- **INV-554-177** Question wording preserves distinctions in the original problem.
+- **INV-554-178** Evidence search queries and filters are retained for audit.
+- **INV-554-179** Search ranking is not a measure of evidence quality.
+- **INV-554-180** Citation count is not a measure of truth.
+- **INV-554-181** A source's publication venue does not replace methodological appraisal.
+- **INV-554-182** Conflicts of interest are evaluated in context.
+- **INV-554-183** Source language and translation uncertainty are recorded.
+- **INV-554-184** Machine-translated evidence is distinguishable from original text.
+- **INV-554-185** A claim is linked to the exact passage or data supporting it.
+- **INV-554-186** A source may support one subclaim and contradict another.
+- **INV-554-187** Evidence relevance is distinct from evidence reliability.
+- **INV-554-188** Evidence strength is not assigned by source popularity.
+- **INV-554-189** Hypothesis generation preserves provenance of each premise.
+- **INV-554-190** Hypothesis novelty is not assumed from unfamiliar phrasing.
+- **INV-554-191** A hypothesis may be decomposed into testable subclaims.
+- **INV-554-192** Subclaims preserve logical dependence on the parent hypothesis.
+- **INV-554-193** A necessary implication is distinguished from a merely compatible observation.
+- **INV-554-194** A sufficient condition is distinguished from a necessary condition.
+- **INV-554-195** A counterexample's scope is checked against the hypothesis domain.
+- **INV-554-196** A hypothesis revision creates a new version.
+- **INV-554-197** A hypothesis is not declared false from absence of evidence alone.
+- **INV-554-198** Alternative mechanisms are considered before causal attribution.
+- **INV-554-199** Causal direction is not inferred from correlation alone.
+- **INV-554-200** Temporal precedence is necessary but not sufficient for causality.
+- **INV-554-201** Collider conditioning risks are considered in causal analysis.
+- **INV-554-202** Mediation analysis records assumptions about mediator-outcome confounding.
+- **INV-554-203** Effect modification is distinguished from confounding.
+- **INV-554-204** Target estimand is fixed before effect interpretation.
+- **INV-554-205** Transportability assumptions are explicit when generalizing populations.
+- **INV-554-206** Experimental unit determines the level of random assignment.
+- **INV-554-207** Randomization unit and analysis unit are not conflated.
+- **INV-554-208** Cluster randomization accounts for within-cluster dependence.
+- **INV-554-209** Repeated measures account for within-subject correlation.
+- **INV-554-210** Crossover designs state carryover and washout assumptions.
+- **INV-554-211** Factorial designs identify interaction estimands.
+- **INV-554-212** Blocking factors are specified before allocation.
+- **INV-554-213** Allocation sequence generation is reproducible.
+- **INV-554-214** Blinding success is assessed where relevant.
+- **INV-554-215** Outcome assessors are distinct from intervention operators where feasible.
+- **INV-554-216** Measurement validity is distinct from measurement reliability.
+- **INV-554-217** Construct validity is assessed for latent variables.
+- **INV-554-218** Proxy variables state limitations and possible construct mismatch.
+- **INV-554-219** Instrument resolution bounds reported precision.
+- **INV-554-220** Detection limits and censoring are represented.
+- **INV-554-221** Calibration uncertainty propagates into derived values.
+- **INV-554-222** Batch effects are considered in multi-batch studies.
+- **INV-554-223** Sample size calculation states primary endpoint and model.
+- **INV-554-224** Power is not optimized by post hoc changing the target effect.
+- **INV-554-225** Equivalence and non-inferiority require distinct margins and designs.
+- **INV-554-226** Interim analysis boundaries are predeclared for confirmatory sequential studies.
+- **INV-554-227** Stopping for efficacy differs from stopping for futility or harm.
+- **INV-554-228** Adaptive randomization records adaptation rules.
+- **INV-554-229** Adaptive designs preserve valid inference under their declared method.
+- **INV-554-230** Information gain calculation states the posterior or uncertainty representation.
+- **INV-554-231** Information gain accounts for model uncertainty when feasible.
+- **INV-554-232** Expected utility states stakeholder and outcome preferences.
+- **INV-554-233** Experiment selection respects hard safety constraints before utility ranking.
+- **INV-554-234** A low-cost experiment is not automatically scientifically informative.
+- **INV-554-235** A high-information experiment is not automatically ethical.
+- **INV-554-236** Simulation model validation is separate from design simulation.
+- **INV-554-237** Simulation parameters and distributions are versioned.
+- **INV-554-238** Sensitivity analysis explores plausible parameter ranges.
+- **INV-554-239** Monte Carlo uncertainty is reported for simulated design metrics.
+- **INV-554-240** Synthetic observations are never presented as empirical evidence.
+- **INV-554-241** Simulation-to-reality gap is explicitly considered.
+- **INV-554-242** Data collection protocol specifies inclusion and exclusion rules.
+- **INV-554-243** Instrument failure is recorded as a protocol deviation.
+- **INV-554-244** Environmental conditions are captured when they affect measurements.
+- **INV-554-245** Operator identity or role is recorded when methodologically relevant.
+- **INV-554-246** Chain of custody is retained for physical samples where required.
+- **INV-554-247** Raw data is immutable or changes are versioned with audit trail.
+- **INV-554-248** Data cleaning rules are defined and reproducible.
+- **INV-554-249** Data normalization choices are recorded.
+- **INV-554-250** Missingness assumptions are not inferred from convenience.
+- **INV-554-251** Missing not at random is considered when plausible.
+- **INV-554-252** Outlier treatment is assessed for influence on conclusions.
+- **INV-554-253** Data provenance identifies third-party transformations.
+- **INV-554-254** Access logs protect sensitive datasets.
+- **INV-554-255** Data retention respects legal and consent requirements.
+- **INV-554-256** Analysis plan identifies primary and secondary outcomes.
+- **INV-554-257** Analysis code is linked to the exact data snapshot.
+- **INV-554-258** Exploratory analysis is labelled in result metadata.
+- **INV-554-259** Unplanned analyses are not silently added to preregistration.
+- **INV-554-260** Multiplicity correction matches the family of tested claims.
+- **INV-554-261** Sequential evidence aggregation states validity assumptions.
+- **INV-554-262** Repeated tests are not combined using invalid independence assumptions.
+- **INV-554-263** Bayesian model comparison states candidate model set.
+- **INV-554-264** Posterior odds depend on prior odds and likelihood ratio.
+- **INV-554-265** Bayesian model averaging preserves model uncertainty.
+- **INV-554-266** Frequentist and Bayesian summaries are not blended without explanation.
+- **INV-554-267** Effect estimates include units and scale.
+- **INV-554-268** Standardized effect size does not replace original-scale interpretation.
+- **INV-554-269** Statistical significance does not establish practical importance.
+- **INV-554-270** Non-significant result does not establish equivalence.
+- **INV-554-271** Equivalence claims require predeclared margins and suitable design.
+- **INV-554-272** Confidence interval width is interpreted with design and power.
+- **INV-554-273** Prediction interval differs from confidence interval.
+- **INV-554-274** Uncertainty in model parameters propagates to predictions.
+- **INV-554-275** Robustness checks are not selected only after seeing favorable outcomes.
+- **INV-554-276** Alternative analysis specifications are disclosed.
+- **INV-554-277** Data exclusions receive sensitivity analysis when consequential.
+- **INV-554-278** Subgroup findings account for multiplicity and power.
+- **INV-554-279** Post hoc subgroup patterns are hypothesis-generating only.
+- **INV-554-280** A failed analysis is recorded, not silently omitted.
+- **INV-554-281** Conclusions distinguish evidence against a null from proof of an alternative.
+- **INV-554-282** Evidence for one hypothesis does not prove all competitors false.
+- **INV-554-283** Posterior predictive fit does not prove causal identification.
+- **INV-554-284** Independent replication assesses independence of data and analytical decisions.
+- **INV-554-285** Replication protocol is sufficiently specified to compare outcomes.
+- **INV-554-286** Reproduction records software and environment differences.
+- **INV-554-287** Replication failures are not automatically attributed to misconduct.
+- **INV-554-288** A single replication does not establish universal reproducibility.
+- **INV-554-289** Meta-analysis assesses heterogeneity and dependence.
+- **INV-554-290** Publication bias is considered in evidence synthesis.
+- **INV-554-291** Retraction status is checked before canonical promotion.
+- **INV-554-292** Correction notices update affected claim lineage.
+- **INV-554-293** Evidence version changes trigger dependent conclusion review.
+- **INV-554-294** Canonical knowledge update is append-only or versioned.
+- **INV-554-295** Superseded scientific claims remain historically inspectable.
+- **INV-554-296** A confidence label is tied to explicit evidence criteria.
+- **INV-554-297** Unresolved disagreements remain represented in canonical memory.
+- **INV-554-298** Research outputs distinguish fact, model, estimate, hypothesis and recommendation.
+- **INV-554-299** Human review records scope and rationale.
+- **INV-554-300** Ethics approval identifiers are not fabricated.
+- **INV-554-301** Consent constraints are checked before secondary data use.
+- **INV-554-302** Animal welfare refinement and humane endpoints are documented where applicable.
+- **INV-554-303** Hazard assessment precedes physical protocol authorization.
+- **INV-554-304** Biological containment requirements are domain-reviewed.
+- **INV-554-305** Clinical study decisions require qualified human oversight.
+- **INV-554-306** Environmental release or field intervention requires separate authorization.
+- **INV-554-307** Physical experiment cancellation leaves a complete audit trail.
+- **INV-554-308** External service calls are not implied by literature analysis.
+- **INV-554-309** No research plan can grant its own execution permission.
+- **INV-554-310** Budget exhaustion produces an inconclusive or partial status.
+- **INV-554-311** Research priority is not determined solely by novelty score.
+- **INV-554-312** Research agenda considers societal impact and neglected questions.
+- **INV-554-313** The inquiry may explicitly conclude that evidence is insufficient.
+- **INV-554-314** A conclusion states the population, conditions and timeframe it covers.
+- **INV-554-315** A recommendation is distinct from an empirical finding.
+- **INV-554-316** An open question remains open until evidence criteria are met.
