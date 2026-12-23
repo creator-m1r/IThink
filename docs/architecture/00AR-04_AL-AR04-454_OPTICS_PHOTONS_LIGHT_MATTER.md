@@ -235,6 +235,11 @@ Produce a traceable explanation from source spectrum and geometry through propag
 
 Maintain versioned optical conclusions and dependencies; contradictions trigger AL-443 revision and AL-413 governance. Integrate with AL-453 fields, AL-451 materials, AL-452 energy, AL-449 geometry/time and AL-423 canonical World Model without duplicate optical databases or autonomous self-modification.
 
+
+### AL454.36 — Coordinate optical models with perception and scene reconstruction
+
+Align optical predictions and measurements with AL-114/115 perception records and AL-449 scene geometry while preserving the distinction between scene state, image evidence, optical forward model and interpretation. Track occlusion, calibration, coordinate transforms, timestamps and uncertainty; do not overwrite canonical World Model state with an image-derived hypothesis.
+
 ## 12. Acceptance boundary
 
 Structural completeness requires exactly 36 algorithms, 63 invariants, 10 read-only projections and 96 unique sequential scenarios in eight groups of twelve. All scenarios remain NOT_STARTED until actually executed. No optical accuracy, metrology traceability, laser safety, machine-vision accuracy or equipment certification is implied.
