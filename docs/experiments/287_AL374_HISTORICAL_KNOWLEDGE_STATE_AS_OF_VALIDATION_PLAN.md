@@ -3,7 +3,7 @@
 **Status:** PLAN_ONLY / NOT_STARTED  
 **Architecture:** AL-AR04-374  
 **Research:** 73  
-**Scenario count:** 88 (T287-001–T287-088)  
+**Scenario count:** 84 (T287-001–T287-084)  
 **Maturity:** L1; scenarios specified, not executed.
 
 ## 1. Цель
@@ -878,67 +878,3 @@ A scenario passes only when the query semantics are explicit; valid-time and kno
 **Expected:** deterministic layer-specific verdict with exact owner references, source/version/time pins, coverage boundaries and unresolved dimensions. No future leakage, current-head substitution, unjustified total order, unsupported absence claim or invented historical awareness.
 
 **Status:** NOT_STARTED.
-
-### T287-085 — Historical policy authorization is inferred from current permission
-
-**Setup:** pin historical query target(s), valid-time and knowledge-time, requested layer, consumer/context, snapshot cut, schema/model/policy versions, owner records and revision histories, source and receipt times, clock precision/uncertainty, partition coverage/watermarks, access/retrieval/workspace/belief receipts, hindsight records and before/after hashes. Introduce the condition: historical policy authorization is inferred from current permission.
-
-**Check:** inspect temporal inclusion predicates separately for world validity and knowledge availability; exact historical version and consumer contract; owner-issued layer evidence; partial order and clock uncertainty; late-arriving evidence and hindsight separation; source/partition coverage and negative-result semantics; missing owner receipts, incompatible snapshots and recovery epochs; deterministic verdict and non-mutation. Do not repair records, infer missing events or substitute current state.
-
-**Expected:** deterministic layer-specific verdict with exact owner references, source/version/time pins, coverage boundaries and unresolved dimensions. No future leakage, current-head substitution, unjustified total order, unsupported absence claim or invented historical awareness.
-
-**Status:** NOT_STARTED.
-
-### T287-086 — Temporal context reinstatement is treated as exact event timestamp
-
-**Setup:** pin historical query target(s), valid-time and knowledge-time, requested layer, consumer/context, snapshot cut, schema/model/policy versions, owner records and revision histories, source and receipt times, clock precision/uncertainty, partition coverage/watermarks, access/retrieval/workspace/belief receipts, hindsight records and before/after hashes. Introduce the condition: temporal context reinstatement is treated as exact event timestamp.
-
-**Check:** inspect temporal inclusion predicates separately for world validity and knowledge availability; exact historical version and consumer contract; owner-issued layer evidence; partial order and clock uncertainty; late-arriving evidence and hindsight separation; source/partition coverage and negative-result semantics; missing owner receipts, incompatible snapshots and recovery epochs; deterministic verdict and non-mutation. Do not repair records, infer missing events or substitute current state.
-
-**Expected:** deterministic layer-specific verdict with exact owner references, source/version/time pins, coverage boundaries and unresolved dimensions. No future leakage, current-head substitution, unjustified total order, unsupported absence claim or invented historical awareness.
-
-**Status:** NOT_STARTED.
-
-### T287-087 — Temporal neighborhood reconstruction omits alternative adjacent events
-
-**Setup:** pin historical query target(s), valid-time and knowledge-time, requested layer, consumer/context, snapshot cut, schema/model/policy versions, owner records and revision histories, source and receipt times, clock precision/uncertainty, partition coverage/watermarks, access/retrieval/workspace/belief receipts, hindsight records and before/after hashes. Introduce the condition: temporal neighborhood reconstruction omits alternative adjacent events.
-
-**Check:** inspect temporal inclusion predicates separately for world validity and knowledge availability; exact historical version and consumer contract; owner-issued layer evidence; partial order and clock uncertainty; late-arriving evidence and hindsight separation; source/partition coverage and negative-result semantics; missing owner receipts, incompatible snapshots and recovery epochs; deterministic verdict and non-mutation. Do not repair records, infer missing events or substitute current state.
-
-**Expected:** deterministic layer-specific verdict with exact owner references, source/version/time pins, coverage boundaries and unresolved dimensions. No future leakage, current-head substitution, unjustified total order, unsupported absence claim or invented historical awareness.
-
-**Status:** NOT_STARTED.
-
-### T287-088 — Historical state query lacks explicit hindsight separation
-
-**Setup:** pin historical query target(s), valid-time and knowledge-time, requested layer, consumer/context, snapshot cut, schema/model/policy versions, owner records and revision histories, source and receipt times, clock precision/uncertainty, partition coverage/watermarks, access/retrieval/workspace/belief receipts, hindsight records and before/after hashes. Introduce the condition: historical state query lacks explicit hindsight separation.
-
-**Check:** inspect temporal inclusion predicates separately for world validity and knowledge availability; exact historical version and consumer contract; owner-issued layer evidence; partial order and clock uncertainty; late-arriving evidence and hindsight separation; source/partition coverage and negative-result semantics; missing owner receipts, incompatible snapshots and recovery epochs; deterministic verdict and non-mutation. Do not repair records, infer missing events or substitute current state.
-
-**Expected:** deterministic layer-specific verdict with exact owner references, source/version/time pins, coverage boundaries and unresolved dimensions. No future leakage, current-head substitution, unjustified total order, unsupported absence claim or invented historical awareness.
-
-**Status:** NOT_STARTED.
-
-## 5. Fixture requirements
-
-- Bitemporal claim fixtures with independent valid-time and transaction/knowledge-time intervals.
-- Source publication, external availability, receipt, ingestion, persistence, retrieval, attention, representation and belief events with intentionally different timestamps.
-- Late-arriving observations and corrections about earlier world events.
-- Historical object revisions, current heads, deleted/retained historical versions and missing revision events.
-- Multiple consumers with different historical access policies and schema/model compatibility.
-- Partial-order event sets, clock offsets, coarse timestamps, uncertain intervals and incomparable events.
-- Snapshot cuts with consistent and inconsistent owner watermarks, missing partitions and late-event policies.
-- Recovery epoch transitions and post-recovery reconciliation.
-- Source availability without system receipt; persisted without retrieval; retrieved without workspace admission; represented without belief.
-- Hindsight evidence, historical belief changes, retracted sources and current corrections.
-- Absence/no-result/access-denial/retrieval-failure/unobserved-interval cases with complete and incomplete search coverage.
-- Temporal context-neighbor reconstructions with direct, inferred and ambiguous adjacency.
-- Before/after hashes for all canonical records and query projections.
-
-No fixtures have been created.
-
-## 6. Validation status and limitations
-
-Architecture specification WRITTEN; Research 73 WRITTEN; 88 scenarios documented, NOT_STARTED; owner review NOT_STARTED; runtime API/schema inspection PARTIAL; implementation NOT_IMPLEMENTED; fixtures NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED; GitHub Actions/CI NOT RUN by project rule.
-
-Passing EXP-287 provides bounded evidence that the specified historical layers are faithfully reconstructed from pinned records. It does not prove objective world truth, complete source-universe capture, or recoverability of unrecorded cognitive states.
