@@ -3011,3 +3011,11 @@ README roadmap registration
 - 193 078 символов; 50 процедур AL319.01–AL319.50; 55 инвариантов INV319-01–INV319-55; 52 проектных тестовых сценария T319-01–T319-52; 128 проектных типов данных в 6 семействах.
 - Охват: генерация конкурирующих гипотез, prior-art и knowledge-gap analysis, проверяемые предсказания, preregistration, experiment design, controls/randomization/blinding, sample and measurement planning, Bayesian expected information gain, model discrimination, adaptive/sequential experiments, negative results, replication and active evidence acquisition.
 - Hypothesis generation не равна подтверждению; exploratory и confirmatory этапы разделены; prediction ledger неизменяем; проектирование эксперимента не даёт разрешения на его исполнение. L1; runtime и выполнение тестов не заявляются.
+### AL-AR04-321 — Транзакционное согласование изменений мысли между несколькими представлениями
+
+- Спецификация: `docs/architecture/00AR-04_AL-AR04-321_CROSS_REPRESENTATION_THOUGHT_REVISION_TRANSACTIONS_AND_CONSISTENCY_BARRIERS.md`.
+- 40 процедур AL321.01–AL321.40; 50 инвариантов INV321-01–INV321-50; 50 проектных сценариев T321-01–T321-50 в EXP-232; 6 семейств проектных типов данных.
+- Введены Semantic Transaction, Thought Object reference, Representation Dependency Graph, staging, consistency barriers, generation manifest, commit receipt, read-back и read-only reconciliation.
+- Отличает локальную валидность представлений от межпредставительной согласованности; сохраняет конфликты и устаревшие проекции; не допускает выдачи staging за опубликованное состояние.
+- Границы ответственности: AL275/276 — представления и операции; AL272-57/58 — workspace и координация; AL129 — согласование ветвей; AL272-92 — атомарная граница хранения; AL130 — трассировка. AL275/276 находятся в отдельной незавершённой линии PR #1 и пока не включены в базовую ветку AL321.
+- CPU-first / SQL-friendly. Статус L1; EXP-232 NOT_STARTED; реализация, выполнение тестов, benchmark и независимая валидация не заявляются; CI NOT_INVOKED.
