@@ -406,3 +406,8 @@ AL-519 retains hypothesis generation, discrimination and test orchestration. AL-
 ## AL-523 interface — forecast-derived hypotheses
 
 AL-523 provides residual patterns, change-point candidates, regime shifts and alternative dynamic-model implications to AL-519. AL-519 retains hypothesis lifecycle and discriminating-test orchestration. A residual or detected temporal change is not by itself a causal explanation.
+
+
+## AL-524 interface — boundary between information seeking and scientific testing
+
+AL-524 owns general information-gap detection, attention allocation and permitted acquisition-option comparison. AL-519 retains scientific hypothesis lifecycle, discriminating test design, experimental protocol and test orchestration. When a candidate acquisition is an experiment or consequential measurement, AL-524 routes it to AL-519 and domain owners; it cannot bypass their authorization.
