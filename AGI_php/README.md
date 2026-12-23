@@ -1185,3 +1185,21 @@ The coordinator preflights the exact campaign, rejects already-completed/waiting
 The budget ledger uses immutable records in the existing Memory Core and separate UTC-minute quotas for INITIAL (60/min default), RETRY (6/min default), and RECOVERY_PROBE (2/min default). These are initial conservative configuration values, not measured capacity claims. Reservations are not refunded if a later admission step blocks; stale reservations fail closed. No new SQL table or migration was added.
 
 Focused harness: 25 assertions (NOT_RUN). EXP-211: 25 scenarios (NOT_STARTED). PHP lint/runtime tests NOT_RUN; GitHub Actions/CI NOT_INVOKED. The coordinator does not provide a CLOSED-state concurrency semaphore; production caller must enforce an in-flight limit.
+
+
+## AL-272-88 — Owner In-Flight Gate and Admission Reconciliation
+
+Added:
+- Analysis/OwnerInFlightConcurrencyGateService.php
+- Analysis/OwnerResolutionAdmissionReconciliationService.php
+- Analysis/OwnerResolutionAdmissionCoordinator.php integration
+- Memory/MemoryRepository::compareAndSwapRecord() for atomic expected-version appends
+- BoundedResolutionAttemptController lifecycle observer checkpoints
+- Circuit-breaker CLOSED-state persisted authorization permits
+- tests/al272_88_owner_inflight_gate_and_reconciliation.php (23 assertions, NOT_RUN)
+- architecture 00AR-04_AL-AR04-272-88_OWNER_INFLIGHT_GATE_AND_ADMISSION_RECONCILIATION.md
+- EXP-212 (23 scenarios, NOT_STARTED)
+
+The owner gate permits one in-flight resolution per owner among workers sharing the same SQLite Memory Core database. Every state transition is a CAS revision with a verified event hash chain and monotonically increasing local fencing generation. No automatic TTL takeover is allowed. A verified immutable outcome can reconcile circuit bookkeeping and release the gate without network access; an intent without outcome quarantines the owner. Pre-dispatch release requires explicit supervisor attestation. CLOSED-state circuit outcomes now require a persisted admission permit.
+
+Important boundary: separate SQLite files on different hosts are not coordinated, and the external owner does not yet enforce the local fencing token. No new SQL table or schema migration was added. PHP lint/runtime tests NOT_RUN; multi-process race tests NOT_RUN; CI NOT_INVOKED.
