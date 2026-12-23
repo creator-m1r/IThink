@@ -145,6 +145,9 @@ final class OwnerCircuitBreakerStateService
         $nowUtc = $this->parseUtc($now);
         $p = $this->normalizePolicy($policy);
         $state = $this->readState($ownerId);
+        if (in_array($requestId, $state['processed_request_ids'], true)) {
+            throw new InvalidArgumentException('AL27286_DUPLICATE_OUTCOME_REQUEST_ID');
+        }
 
         if ($state['state'] === 'HALF_OPEN') {
             $claimed = false;
@@ -241,6 +244,10 @@ final class OwnerCircuitBreakerStateService
         }
 
         $next['diagnostic_code'] = $success ? null : $diagnosticCode;
+        $next['processed_request_ids'] = array_slice(
+            array_merge($state['processed_request_ids'], [$requestId]),
+            -self::MAX_HISTORY_EVENTS
+        );
         $saved = $this->appendEvent($ownerId, $state, $next);
         return [
             'status' => 'OUTCOME_RECORDED',
@@ -286,6 +293,7 @@ final class OwnerCircuitBreakerStateService
             'consecutive_failures' => 0,
             'half_open_successes' => 0,
             'probe_claims' => [],
+            'processed_request_ids' => [],
             'opened_at' => null,
             'open_until' => null,
             'open_count' => 0,
@@ -383,6 +391,7 @@ final class OwnerCircuitBreakerStateService
                 'consecutive_failures' => $event['consecutive_failures'],
                 'half_open_successes' => $event['half_open_successes'],
                 'probe_claims' => $event['probe_claims'],
+                'processed_request_ids' => is_array($event['processed_request_ids'] ?? null) ? $event['processed_request_ids'] : [],
                 'opened_at' => $event['opened_at'],
                 'open_until' => $event['open_until'],
                 'open_count' => $event['open_count'],
@@ -427,6 +436,7 @@ final class OwnerCircuitBreakerStateService
             'open_count' => $eventData['open_count'],
             'diagnostic_code' => $eventData['diagnostic_code'],
             'manual_override' => $eventData['manual_override'],
+            'processed_request_ids' => $eventData['processed_request_ids'] ?? $state['processed_request_ids'],
             'automatic_owner_reassignment' => 'FORBIDDEN',
             'latest_fallback' => 'FORBIDDEN',
             'scientific_validation' => 'NOT_PERFORMED',
@@ -466,6 +476,7 @@ final class OwnerCircuitBreakerStateService
             'consecutive_failures' => $event['consecutive_failures'],
             'half_open_successes' => $event['half_open_successes'],
             'probe_claims' => $event['probe_claims'],
+            'processed_request_ids' => $event['processed_request_ids'],
             'opened_at' => $event['opened_at'],
             'open_until' => $event['open_until'],
             'open_count' => $event['open_count'],
