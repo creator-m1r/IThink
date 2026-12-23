@@ -339,3 +339,5 @@ Research index registration
 - [Research 187 — Formal proof evidence admission, checker trust, provenance and epistemic claim binding](187_FORMAL_PROOF_EVIDENCE_ADMISSION_TRUST_AND_EPISTEMIC_BINDING.md) — 19 sources on Lean/Rocq/Isabelle proof kernels, axioms, assumptions, oracles, independent checkers, proof-carrying code and W3C provenance; AL-AR04-599.
 
 - [Research 188 — Knowledge revision coordination, dependency-directed impact and historical consistency](188_KNOWLEDGE_REVISION_DEPENDENCY_IMPACT_HISTORICAL_CONSISTENCY.md) — 18 sources on AGM belief revision, truth-maintenance systems, relevance-sensitive change, incremental computation, database provenance and immutable event histories; AL-AR04-600.
+
+- [Research 189 — Uncertainty representation, measurement semantics, calibration and cross-domain communication](189_UNCERTAINTY_SEMANTICS_MEASUREMENT_CALIBRATION_COMMUNICATION.md) — 18 sources including JCGM GUM and 2026 amendment, measurement uncertainty propagation, interval semantics, aleatoric/epistemic uncertainty, proper scoring rules, forecast calibration and scientific uncertainty communication; AL-AR04-601.
