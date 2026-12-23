@@ -647,3 +647,6 @@ README roadmap registration
 
 ## AL-AR04-545 — Unified Cognitive Workspace and Global Information Integration
 - [AL-AR04-545 — единое когнитивное рабочее пространство](docs/architecture/00AR-04_AL-AR04-545_UNIFIED_COGNITIVE_WORKSPACE_GLOBAL_INFORMATION_INTEGRATION.md) — 40 процедур, 250 инвариантов, 15 read-only views, EXP-545 (84 сценария, все NOT_STARTED), Research 133 (15 источников). Единый контракт координации с сохранением canonical ownership; L1 documentary specification; depends on AL-544.
+
+## AL-AR04-546 — Cognitive State Continuity and Temporal Self-Consistency
+- [AL-AR04-546 — непрерывность состояния и временная согласованность](docs/architecture/00AR-04_AL-AR04-546_COGNITIVE_STATE_CONTINUITY_TEMPORAL_SELF_CONSISTENCY_PERSISTENT_IDENTITY.md) — 40 процедур, 275 инвариантов, 15 read-only views, EXP-546 (84 сценария, все NOT_STARTED), Research 134 (15 источников). Versioned state lineage, temporal semantics, decision-time evidence and recovery; L1 documentary specification; depends on AL-545.
