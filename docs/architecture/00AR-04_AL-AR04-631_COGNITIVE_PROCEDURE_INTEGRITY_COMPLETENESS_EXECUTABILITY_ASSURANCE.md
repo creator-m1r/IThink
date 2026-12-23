@@ -1084,6 +1084,21 @@ These procedures assess how existing model artifacts are consumed by goal, plann
 
 **Verification obligation:** A reviewer can establish which checks occurred before the side effect, which owner supplied each receipt and whether the action matched the authorized and currently applicable decision.
 
+
+### AL631.67 — Reconcile expected and observed decision outcomes and route model-use defects
+
+**Purpose:** Assess whether outcomes of model-informed decisions are compared with the predictions and constraints that justified them, and whether discrepancies are attributed and routed without conflating model, planning, decision, execution and environment errors.
+
+**Inputs:** AL-072 runtime decision trace and incident forensics; AL-081 outcome integration and error attribution; AL-144 causal/decision records; AL-064 model quality/drift; AL-123 misspecification and experiment evidence; AL-079/080 plan/decision records; AL-028 execution results; AL-600 impact analysis; AL-588 governed learning candidate lifecycle; AL631.57–59 findings.
+
+**Operations:** Bind expected state, predicted consequence, chosen alternative, declared uncertainty, authorized action and observed outcome to the same decision episode and model revision. Classify discrepancies as model representation, model applicability, observation, prediction, planning transformation, utility/risk evaluation, authority/dispatch, execution, exogenous environment or unresolved/multiple causes. Preserve counterevidence and owner disagreements. Verify that corrective proposals and model/plan revisions are issued by canonical owners; do not promote knowledge or close incidents.
+
+**Output:** A decision outcome reconciliation dossier with expected/observed comparison, error attribution alternatives, owner routing, acknowledgment/revision receipts and unresolved residual risk.
+
+**Failure and recovery:** Outcome mismatch is not automatically attributed to the world model; a corrective assignment is not a correction, and an observed success does not prove that the model or decision was valid.
+
+**Verification obligation:** Every material discrepancy can be traced from the original decision assumptions to observed outcome and canonical owner disposition, while preserving unresolved causes and history.
+
 ## 9. Assessment order and dependencies
 
 The procedures are not a mandatory single linear pipeline. Identity and provenance are prerequisites for all semantic findings. Semantic-unit extraction precedes terminology, typing, flow and invariant assessment. Control-flow reconstruction precedes reachability and progress assessment. Failure/recovery analysis depends on operation and state identification. Final disposition depends on coverage, evidence admissibility and finding status. For answer-chain assessments, AL631.28 precedes source and transformation binding; AL631.29–31 establish source use and step preservation; AL631.32–33 reconcile branches and corrections; AL631.34 determines bounded chain closure; AL631.35 checks final answer coverage. For decision-process reconstruction, AL631.36 pins the subject; AL631.37–38 establish framing and actual context; AL631.39–40 assess branches and selection; AL631.41–42 assess continuity and feedback; AL631.43 checks the resulting explanation. For research-cycle assurance, AL631.44 verifies the gap; AL631.45 assesses question discrimination; AL631.46 checks method suitability and authority; AL631.47 assesses value-policy justification; AL631.48 checks actual acquisition integrity; AL631.49 compares predictions and observations; AL631.50 checks model-change and independent-confirmation evidence; AL631.51 assesses closure and residual unknowns. For world-model adequacy assurance, AL631.52 pins purpose and scope; AL631.53 assesses entity/concept coverage; AL631.54 checks relation semantics; AL631.55 assesses hierarchical and cross-scale composition; AL631.56 checks observability and latent-state boundaries; AL631.57 assesses dynamic/predictive/causal fit; AL631.58 checks transfer and domain boundaries; AL631.59 reconciles discrepancies and routes them to canonical owners. These are dependency constraints, not a requirement to execute unrelated procedures or a new scheduler.
