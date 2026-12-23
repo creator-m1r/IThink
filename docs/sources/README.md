@@ -93,6 +93,7 @@
 | [73_NEUROSCIENCE_COGNITIVE_EFFORT_FATIGUE_RECOVERY.md](73_NEUROSCIENCE_COGNITIVE_EFFORT_FATIGUE_RECOVERY.md) | Cognitive work vs subjective effort, effort valuation, fatigue, performance, recovery and resource constraints; AL-AR04-485 |
 | [74_NEUROSCIENCE_SLEEP_MEMORY_CONSOLIDATION.md](74_NEUROSCIENCE_SLEEP_MEMORY_CONSOLIDATION.md) | Sleep-dependent memory consolidation, replay, reconsolidation, interference and offline integration; AL-AR04-486 |
 | [75_NEUROSCIENCE_MEMORY_RETRIEVAL_RECONSTRUCTION.md](75_NEUROSCIENCE_MEMORY_RETRIEVAL_RECONSTRUCTION.md) | Memory retrieval, context reinstatement, source monitoring and reconstructive remembering; AL-AR04-487 |
+| [76_NEUROSCIENCE_PROSPECTIVE_MEMORY_INTENTION.md](76_NEUROSCIENCE_PROSPECTIVE_MEMORY_INTENTION.md) | Prospective memory, intention maintenance, cue-triggered retrieval and action authorization boundaries; AL-AR04-488 |
 
 - [Принцип преобразования исторического опыта человечества в проверяемые созидательные знания](../principles/HUMANITY_KNOWLEDGE_CONVERSION_PRINCIPLE.md) — обязательная трассировка источника, метода и гражданского применения; оценка риска, доказательств, контрпримеров и независимая валидация.
 
