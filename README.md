@@ -1361,3 +1361,12 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Не создаёт второй goal manager, attention scheduler, reminder/prospective-memory service, working-memory store, episodic-memory store, plan executor или lifecycle state machine. Использует канонических владельцев AL-078/077/272-57/023/178/219/222/081/335/356.
 - Research 56: `docs/sources/56_INTENTION_STABILITY_GOAL_PERSISTENCE_EPISODIC_RETURN_AND_RATIONAL_RECONSIDERATION.md`.
 - EXP-269: 84 scenarios, NOT_STARTED. Owner review, API/schema inspection, implementation, fixtures, tests and independent validation не выполнены. GitHub Actions/CI не запускались.
+
+## AL-AR04-358 — Cross-Goal Interaction Closure & Portfolio Coherence Audit
+
+- Спецификация: `docs/architecture/00AR-04_AL-AR04-358_CROSS_GOAL_INTERACTION_CLOSURE_AND_PORTFOLIO_COHERENCE_AUDIT.md`.
+- 36 алгоритмов AL358.01–AL358.36; 44 инварианта INV358-01–INV358-44; 10 transient read-only projections; EXP-270 содержит 84 сценария T270-001–T270-084.
+- AL-358 — read-only cross-owner audit of whether individually adopted goals, intentions, commitments and candidate plans compose into a coherent joint portfolio. Проверяет goal-level vs plan-level interaction, positive synergy, negative interference, protected conditions, shared prerequisites, shared subplans, resource/temporal compatibility, cumulative higher-order conflicts, objective incomparability and interaction coverage.
+- Не создаёт второй goal manager, deliberation engine, plan generator, portfolio optimizer, scheduler, resource allocator, dependency store или causal simulator. Использует канонических владельцев AL-078/079/032/046/047/065/076/084/094/101/242/272-59/60/61/356/357.
+- Research 57: `docs/sources/57_CROSS_GOAL_INTERACTION_SYNERGY_RESOURCE_INTERFERENCE_AND_PORTFOLIO_COHERENCE.md`.
+- EXP-270: 84 scenarios, NOT_STARTED. Owner review, API/schema inspection, implementation, fixtures, tests and independent validation не выполнены. GitHub Actions/CI не запускались.
