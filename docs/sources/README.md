@@ -239,3 +239,4 @@ Research index registration
 | [136_COGNITIVE_AGENCY_GOAL_REASONING_AND_ACTION_GOVERNANCE.md](136_COGNITIVE_AGENCY_GOAL_REASONING_AND_ACTION_GOVERNANCE.md) | Goal reasoning, autonomous initiative, action governance and human oversight; AL-AR04-548 |
 | [137_HIERARCHICAL_PLANNING_COUNTERFACTUAL_SIMULATION_PLAN_REPAIR.md](137_HIERARCHICAL_PLANNING_COUNTERFACTUAL_SIMULATION_PLAN_REPAIR.md) | Hierarchical planning, counterfactual simulation, robustness and plan repair; AL-AR04-549 |
 | [138_PREDICTIVE_WORLD_MODELS_CAUSAL_DISCOVERY_REALITY_SYNCHRONIZATION.md](138_PREDICTIVE_WORLD_MODELS_CAUSAL_DISCOVERY_REALITY_SYNCHRONIZATION.md) | Predictive world models, causal discovery, temporal state estimation and reality synchronization; AL-AR04-550 |
+| [139_MULTIMODAL_PERCEPTION_ATTENTION_ACTIVE_OBSERVATION.md](139_MULTIMODAL_PERCEPTION_ATTENTION_ACTIVE_OBSERVATION.md) | Multimodal perception, attention, active observation and robust sensor fusion; AL-AR04-551 |
