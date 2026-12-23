@@ -414,6 +414,62 @@
 **Проверки:** identity; semantic delta; temporal scope; owner authority; dependency completeness; transaction receipt; cross-representation invariants; residual risk; no direct write.  
 **Статус:** NOT_STARTED.
 
+### T424-058 — Discovery intake and identity: one candidate yields separate world update and belief revision deltas
+**Предусловие:** frozen discovery package, before-state snapshot, owner map, dependency fixture and acceptance criteria для класса «Discovery intake and identity».  
+**Действие:** подать change dossier с условием «one candidate yields separate world update and belief revision deltas» и пройти только разрешённые owner handoffs.  
+**Ожидается:** типизированное изменение, его scope и lineage сохраняются; impact obligations направляются владельцам; неизвестное не скрывается; publication и verification не подменяют друг друга.  
+**Проверки:** identity; semantic delta; temporal scope; owner authority; dependency completeness; transaction receipt; cross-representation invariants; residual risk; no direct write.  
+**Статус:** NOT_STARTED.
+
+### T424-059 — Decomposition and impact: same entity has different valid-time revisions
+**Предусловие:** frozen discovery package, before-state snapshot, owner map, dependency fixture and acceptance criteria для класса «Decomposition and impact».  
+**Действие:** подать change dossier с условием «same entity has different valid-time revisions» и пройти только разрешённые owner handoffs.  
+**Ожидается:** типизированное изменение, его scope и lineage сохраняются; impact obligations направляются владельцам; неизвестное не скрывается; publication и verification не подменяют друг друга.  
+**Проверки:** identity; semantic delta; temporal scope; owner authority; dependency completeness; transaction receipt; cross-representation invariants; residual risk; no direct write.  
+**Статус:** NOT_STARTED.
+
+### T424-060 — Reconciliation and governance: unknown semantic mapping blocks automatic merge
+**Предусловие:** frozen discovery package, before-state snapshot, owner map, dependency fixture and acceptance criteria для класса «Reconciliation and governance».  
+**Действие:** подать change dossier с условием «unknown semantic mapping blocks automatic merge» и пройти только разрешённые owner handoffs.  
+**Ожидается:** типизированное изменение, его scope и lineage сохраняются; impact obligations направляются владельцам; неизвестное не скрывается; publication и verification не подменяют друг друга.  
+**Проверки:** identity; semantic delta; temporal scope; owner authority; dependency completeness; transaction receipt; cross-representation invariants; residual risk; no direct write.  
+**Статус:** NOT_STARTED.
+
+### T424-061 — Reconciliation and governance: independent model owner approves only its own representation
+**Предусловие:** frozen discovery package, before-state snapshot, owner map, dependency fixture and acceptance criteria для класса «Reconciliation and governance».  
+**Действие:** подать change dossier с условием «independent model owner approves only its own representation» и пройти только разрешённые owner handoffs.  
+**Ожидается:** типизированное изменение, его scope и lineage сохраняются; impact obligations направляются владельцам; неизвестное не скрывается; publication и verification не подменяют друг друга.  
+**Проверки:** identity; semantic delta; temporal scope; owner authority; dependency completeness; transaction receipt; cross-representation invariants; residual risk; no direct write.  
+**Статус:** NOT_STARTED.
+
+### T424-062 — Transaction and publication: participant acknowledges commit but consumer cache remains stale
+**Предусловие:** frozen discovery package, before-state snapshot, owner map, dependency fixture and acceptance criteria для класса «Transaction and publication».  
+**Действие:** подать change dossier с условием «participant acknowledges commit but consumer cache remains stale» и пройти только разрешённые owner handoffs.  
+**Ожидается:** типизированное изменение, его scope и lineage сохраняются; impact obligations направляются владельцам; неизвестное не скрывается; publication и verification не подменяют друг друга.  
+**Проверки:** identity; semantic delta; temporal scope; owner authority; dependency completeness; transaction receipt; cross-representation invariants; residual risk; no direct write.  
+**Статус:** NOT_STARTED.
+
+### T424-063 — Transaction and publication: recovery discovers one participant has advanced beyond manifest
+**Предусловие:** frozen discovery package, before-state snapshot, owner map, dependency fixture and acceptance criteria для класса «Transaction and publication».  
+**Действие:** подать change dossier с условием «recovery discovers one participant has advanced beyond manifest» и пройти только разрешённые owner handoffs.  
+**Ожидается:** типизированное изменение, его scope и lineage сохраняются; impact obligations направляются владельцам; неизвестное не скрывается; publication и verification не подменяют друг друга.  
+**Проверки:** identity; semantic delta; temporal scope; owner authority; dependency completeness; transaction receipt; cross-representation invariants; residual risk; no direct write.  
+**Статус:** NOT_STARTED.
+
+### T424-064 — Post-publication verification: consumer is safe only after applicability contract refresh
+**Предусловие:** frozen discovery package, before-state snapshot, owner map, dependency fixture and acceptance criteria для класса «Post-publication verification».  
+**Действие:** подать change dossier с условием «consumer is safe only after applicability contract refresh» и пройти только разрешённые owner handoffs.  
+**Ожидается:** типизированное изменение, его scope и lineage сохраняются; impact obligations направляются владельцам; неизвестное не скрывается; publication и verification не подменяют друг друга.  
+**Проверки:** identity; semantic delta; temporal scope; owner authority; dependency completeness; transaction receipt; cross-representation invariants; residual risk; no direct write.  
+**Статус:** NOT_STARTED.
+
+### T424-065 — Post-publication verification: new discovery contradicts one delta but leaves sibling deltas valid
+**Предусловие:** frozen discovery package, before-state snapshot, owner map, dependency fixture and acceptance criteria для класса «Post-publication verification».  
+**Действие:** подать change dossier с условием «new discovery contradicts one delta but leaves sibling deltas valid» и пройти только разрешённые owner handoffs.  
+**Ожидается:** типизированное изменение, его scope и lineage сохраняются; impact obligations направляются владельцам; неизвестное не скрывается; publication и verification не подменяют друг друга.  
+**Проверки:** identity; semantic delta; temporal scope; owner authority; dependency completeness; transaction receipt; cross-representation invariants; residual risk; no direct write.  
+**Статус:** NOT_STARTED.
+
 ## Acceptance criteria
 
 1. Все 65 сценариев имеют уникальный ID, предусловие, действие, ожидаемый результат и проверки.
