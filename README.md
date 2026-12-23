@@ -1675,3 +1675,13 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Scope: read-only audit of a specific source-to-target competence transfer claim, including atomic transfer-object decomposition, source-target mapping, assumption disposition, target evidence independence, baseline comparability, negative/null/inconclusive transfer, adaptation boundaries, safety and exact claim scope.
 - Non-duplication: AL-249 owns causal mechanism transportability; AL-250 owns transfer estimator meta-evaluation and calibration; AL-243 owns learning/admission; AL-330 owns governed revisions; AL-143/221 own capability registry and competence envelope; AL-248 owns experiment design; AL-380 owns mechanistic feature evidence. AL-391 consumes their receipts and does not score, learn, adapt, test, experiment, admit, execute or update canonical state.
 - EXP-304: 84 scenarios, all NOT_STARTED. Owner review NOT_STARTED; runtime API/schema inspection NOT_STARTED; implementation NOT_IMPLEMENTED; fixtures NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED. GitHub Actions/CI not run.
+
+
+## AL-AR04-392 — Compositional Competence, Skill Interaction & Joint Validity Integrity Audit
+
+- Architecture: `docs/architecture/00AR-04_AL-AR04-392_COMPOSITIONAL_COMPETENCE_SKILL_INTERACTION_AND_JOINT_VALIDITY_INTEGRITY_AUDIT.md`.
+- 36 algorithms AL392.01–AL392.36; 44 invariants INV392-01–INV392-44; 10 transient read-only projections; EXP-305 contains 84 scenarios T305-001–T305-084.
+- Research 91: compositionality, systematic generalization, structure/content binding, assume-guarantee contracts and joint-system validity.
+- Scope: read-only audit that evidence for an exact composite competence is genuinely joint rather than a collection of isolated component results; checks versioned topology, interface semantics, dependencies, ordering/concurrency, state, timing, resources, failure propagation, pairwise/higher-order interactions, composition-level validation, uncertainty and claim scope.
+- Non-duplication: AL-121 owns composition construction/contracts/formal verification; AL-125 and AL-272-33 own algorithm synthesis; AL-272-47 owns multiscale model coupling; AL-211/135/212 own interaction analysis; AL-381 owns emergence attribution; AL-358 owns goal/plan portfolio coherence; AL-391 owns cross-domain transfer. AL-392 consumes their receipts and does not construct, verify, estimate, execute, learn, admit or authorize.
+- EXP-305: 84 scenarios, all NOT_STARTED. Owner review NOT_STARTED; runtime API/schema inspection NOT_STARTED; implementation NOT_IMPLEMENTED; fixtures NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED. GitHub Actions/CI not run.
