@@ -3,7 +3,7 @@
 **Status:** NOT_STARTED  
 **Runtime execution:** NOT_RUN  
 **CI:** NOT_INVOKED  
-**Planned scenarios:** 23  
+**Planned scenarios:** 26  
 **Rule:** scenario authorship is not runtime evidence.
 
 - EXP204-001 — A verified historical plan is accepted from the AL-272-79 catalog.
@@ -33,3 +33,7 @@
 ## Execution record
 
 No scenario has been executed by this plan. Record PHP version, command, exact commit SHA, output digest, environment and reviewer approval only after a real run.
+
+- EXP204-024 — Unroutable dossier additions, removals and reason changes are distinguished.
+- EXP204-025 — Canonical byte budget prevents processing beyond the configured bound.
+- EXP204-026 — Invalid byte budgets are rejected.
