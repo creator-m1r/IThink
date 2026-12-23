@@ -245,6 +245,17 @@
 
 **Count:** 240 unique normative invariants. They specify required architecture behavior; they do not prove runtime enforcement.
 
+- **INV-530-241:** [compositional semantics] Composition may depend on construction-level meaning not reducible to independently interpreted words.
+- **INV-530-242:** [compositional semantics] Lexical decomposition is not imposed on idioms or conventional multiword expressions when it destroys established meaning.
+- **INV-530-243:** [compositional semantics] Semantic functions declare whether they are total, partial, context-dependent or defeasible.
+- **INV-530-244:** [compositional semantics] Partial functions return an explicit undefined or unresolved status outside their domain.
+- **INV-530-245:** [compositional semantics] Context-dependent functions record the context variables that materially affect interpretation.
+- **INV-530-246:** [compositional semantics] Compositional depth limits are explicit for recursive or resource-intensive structures.
+- **INV-530-247:** [compositional semantics] Recursion failure is not repaired by silently truncating meaning-bearing branches.
+- **INV-530-248:** [compositional semantics] Structural generalization tests include held-out combinations at multiple depths and not only one-slot substitutions.
+- **INV-530-249:** [compositional semantics] Semantic preservation claims distinguish truth-conditional, referential, pragmatic, procedural and pedagogical criteria.
+- **INV-530-250:** [compositional semantics] A transformation may preserve a proposition while changing communicative force; these outcomes are reported separately.
+
 ## 2. Read-only views
 
 ### V530.01 — Representation provenance map
