@@ -1578,3 +1578,12 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - AL-381 не создаёт новый механизм композиции, обнаружения эмерджентности, causal emergence metrics, multiscale modeling, self-organization, causal discovery или simulation. Он использует владельцев AL-135/165/167/168/194/203/205/216/272-43/44/47/60/327/378/380 и AL-050/053/054/074/130/131/330. Его узкая ответственность — аудит корректности атрибуции и межсистемной непрерывности эмерджентного утверждения.
 - Research 80: `docs/sources/80_EMERGENT_PROPERTIES_CAUSAL_EMERGENCE_AND_COMPOSITIONAL_ATTRIBUTION.md`.
 - EXP-294: 84 сценария, NOT_STARTED. Canonical owner review NOT_STARTED; runtime API/schema inspection PARTIAL; implementation, fixtures, tests and independent validation не выполнены. GitHub Actions/CI не запускались.
+
+## AL-AR04-382 — Cross-Scale Intervention Realization, Execution Fidelity & Effect Attribution Audit
+
+- Architecture: `docs/architecture/00AR-04_AL-AR04-382_CROSS_SCALE_INTERVENTION_REALIZATION_EXECUTION_FIDELITY_AND_EFFECT_ATTRIBUTION_AUDIT.md`.
+- 36 algorithms AL382.01–AL382.36; 44 invariants INV382-01–INV382-44; 10 transient read-only projections; EXP-295 contains 84 scenarios T295-001–T295-084.
+- AL-382 audits the downstream operational chain after AL-216 has already defined cross-scale correspondence: exact selected realization, authorization/preconditions, dispatch, delivery, execution, target-specific exposure, multidimensional fidelity, deviations/treatment versions, telemetry and outcome attribution.
+- Non-duplication: AL-216 remains the canonical owner of macro/micro correspondence and realizability; AL-028/AL-356 own orchestration/execution lifecycle; AL-071/089 own authority and safety; AL-214 owns counterfactual simulation; causal owners own estimands and causal inference. AL-382 is read-only and neither authorizes nor executes operations.
+- Research 81: `docs/sources/81_INTERVENTION_REALIZATION_IMPLEMENTATION_FIDELITY_AND_CROSS_SCALE_CAUSAL_ATTRIBUTION.md`.
+- EXP-295: 84 scenarios, NOT_STARTED. Owner review NOT_STARTED; runtime API/schema inspection PARTIAL; implementation, fixtures, tests and independent validation not performed. GitHub Actions/CI not run.
