@@ -7,7 +7,7 @@ use IThink\AgiPhp\Analysis\OwnerInFlightConcurrencyGateService;
 use IThink\AgiPhp\Memory\MemoryRepository;
 
 if (($argv[1] ?? '') !== '--worker' || count($argv) !== 9) {
-    fwrite(STDERR, "USAGE: worker --worker DB_PATH OWNER_ID WORKER_ID REQUEST_ID BARRIER_PATH\n");
+    fwrite(STDERR, "USAGE: worker --worker DB_PATH OWNER_ID WORKER_ID REQUEST_ID BARRIER_PATH READY_PATH\n");
     exit(64);
 }
 
@@ -57,6 +57,8 @@ try {
         'worker_id' => $workerId,
         'request_id' => $requestId,
         'pid' => getmypid(),
+        'database_path' => realpath($databasePath),
+        'database_identity' => databaseIdentity($databasePath),
         'result' => [
             'status' => $safeContention ? 'SQLITE_CONTENTION_FAIL_CLOSED' : 'WORKER_RUNTIME_ERROR',
             'permitted' => false,
