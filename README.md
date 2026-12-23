@@ -620,3 +620,6 @@ README roadmap registration
 
 ## AL-AR04-536 — Attention, Cognitive Resource Allocation and Dynamic Focus
 - [AL-AR04-536 — внимание, распределение когнитивных ресурсов и динамический фокус](docs/architecture/00AR-04_AL-AR04-536_ATTENTION_COGNITIVE_RESOURCE_ALLOCATION_DYNAMIC_FOCUS.md) — 36 процедур, 275 инвариантов в 11 группах, 15 read-only views, EXP-536 (89 сценариев, все NOT_STARTED), Research 124 (12 источников). Включает selective attention, relevance/priority separation, broad context and narrow focus, stability/flexibility, interruption, checkpoint/resume, context loss accounting and resource allocation. L1 documentary specification; depends on AL-535.
+
+## AL-AR04-537 — Working Memory, Context Integration and Active Representation Management
+- [AL-AR04-537 — рабочая память, интеграция контекста и управление активными представлениями](docs/architecture/00AR-04_AL-AR04-537_WORKING_MEMORY_CONTEXT_INTEGRATION_ACTIVE_REPRESENTATIONS.md) — 36 процедур, 250 инвариантов в 10 группах, 15 read-only views, EXP-537 (84 сценария, все NOT_STARTED), Research 125 (12 источников). Временные активные представления и рабочие наборы остаются проекциями канонической общей памяти; определены entity/context/time/provenance bindings, интеграция, реконструкция и передача обучения. L1 documentary specification; depends on AL-536.
