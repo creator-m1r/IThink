@@ -486,3 +486,8 @@ AL-528 consumes AL-526 goal, plan and monitoring traces to distinguish plan-desi
 ## AL-529 interface — skill use in plans and executive control
 
 AL-529 exposes skill contracts, prerequisites, estimated resources and applicability to AL-526. AL-526 retains goals, plans, scheduling, interruption and replanning. Skill selection does not override goal priority, global resource budget or executive stop decisions.
+
+
+## AL-530 interface — task goals and representation requirements
+
+AL-530 receives the target task, required guarantees, risk and resource budget from AL-526. AL-526 retains goals, planning and executive control. A representation transformation cannot redefine the user's task or continue after executive interruption.
