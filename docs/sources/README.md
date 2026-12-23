@@ -145,3 +145,5 @@
 - [70_EPISODIC_CONTEXT_SOURCE_MONITORING_AND_WORKING_MEMORY_ADMISSION.md](70_EPISODIC_CONTEXT_SOURCE_MONITORING_AND_WORKING_MEMORY_ADMISSION.md) — episodic context reinstatement, source monitoring, working-memory gating/pointers and retrieval-induced reconstruction limits; AL-AR04-371.
 
 - [71_SELECTIVE_RETRIEVAL_MEMORY_COMPETITION_AND_ACTIVE_FORGETTING.md](71_SELECTIVE_RETRIEVAL_MEMORY_COMPETITION_AND_ACTIVE_FORGETTING.md) — selective retrieval, retrieval-induced forgetting, interference vs inhibition, competitor costs and limits of scientific transfer; AL-AR04-372.
+
+- [72_MEMORY_REACTIVATION_UPDATING_DISTORTION_AND_TRACE_PRESERVATION.md](72_MEMORY_REACTIVATION_UPDATING_DISTORTION_AND_TRACE_PRESERVATION.md) — memory retrieval's double-edged effects, reactivation-induced updating, source/temporal distortion and trace-preserving revision boundaries; AL-AR04-373.
