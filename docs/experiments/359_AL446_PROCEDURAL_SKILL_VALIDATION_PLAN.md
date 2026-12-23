@@ -140,3 +140,18 @@ Each executed scenario must record:
 - uncertainty, exclusions, deviations and limitations.
 
 A test result applies only to the exact tested scope. Changes to skill model, task family, simulator, instrumentation, prerequisites or safety constraints may require regression and revalidation. GitHub Actions/CI are not part of this plan and must not be started without separate authorization.
+
+## Group H — Lifecycle, observability and reproducibility
+
+85. **T359-085:** resume an acquisition episode only when task, skill, prerequisite and environment versions remain compatible.
+86. **T359-086:** suspend a skill after a newly discovered severe failure mode and preserve the triggering evidence.
+87. **T359-087:** compare two independent evaluators and record disagreement without silently averaging results.
+88. **T359-088:** detect duplicate or near-duplicate training/test examples that would leak evaluation evidence.
+89. **T359-089:** verify that every competence claim links to raw trace evidence and a declared scoring method.
+90. **T359-090:** invalidate a transfer claim after the target-context mapping changes materially.
+91. **T359-091:** detect an untracked change to the simulator or instrumentation and mark affected results stale.
+92. **T359-092:** reproduce a practice result from immutable inputs, environment identity and recorded configuration.
+93. **T359-093:** preserve a negative result and prevent it from being overwritten by a later successful run.
+94. **T359-094:** close a partially completed episode with explicit coverage gaps and unresolved dependencies.
+95. **T359-095:** reject a maturity transition whose evidence is outside the declared applicability envelope.
+96. **T359-096:** audit the complete learning lineage from source/example through practice, evaluation, revision and canonical owner disposition.
