@@ -1266,3 +1266,13 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - AL-347 read-only: не создаёт claims, requirements, skills, tests or approvals; не выполняет code review/test execution/formal proof; не выдаёт runtime admission или safety certification.
 - Research 46: `docs/sources/46_EVIDENCE_TRACEABILITY_ASSURANCE_ARGUMENTS_AND_OPERATIONAL_SKILL_CONTRACTS.md`.
 - EXP-259: 84 сценария, NOT_STARTED. Owner review, API/schema inspection, implementation, fixtures, tests and independent validation не выполнены. GitHub Actions/CI не запускались.
+
+## AL-AR04-348 — Cross-Skill Capability Impact Coverage & Shared-Knowledge Exposure Audit
+
+- Спецификация: `docs/architecture/00AR-04_AL-AR04-348_CROSS_SKILL_CAPABILITY_IMPACT_COVERAGE_AND_SHARED_KNOWLEDGE_EXPOSURE_AUDIT.md`.
+- 36 алгоритмов AL348.01–AL348.36; 44 инварианта INV348-01–INV348-44; 10 transient read-only projections; EXP-260 содержит 84 сценария T260-001–T260-084.
+- AL-348 сверяет owner-issued dependency impact assessments с AL-073 skill registry, AL-121 composition snapshots, AL-347 per-skill evidence trace reports and AL-335 compatibility verdicts. Выявляет missing consumers, stale snapshots, alias/version ambiguity, shared-knowledge concentration and path-specific validation gaps.
+- Не дублирует AL-065 (canonical dependency graph and impact propagation), AL-272-76/77 (scientific dossier traversal and review routing), AL-330 (revision lifecycle), AL-073 (skill registry), AL-121 (composition proof), AL-347 (per-skill evidence traceability) or AL-335 (compatibility).
+- AL-348 read-only: не строит второй dependency graph, не назначает review, не меняет claims/skills/contracts/tests, не отзывает навыки и не выдаёт runtime admission.
+- Research 47: `docs/sources/47_CROSS_SKILL_DEPENDENCY_CONCENTRATION_CHANGE_PROPAGATION_AND_IMPACT_COVERAGE.md`.
+- EXP-260: 84 сценария, NOT_STARTED. Owner review, API/schema inspection, implementation, fixtures, tests and independent validation не выполнены. GitHub Actions/CI не запускались.
