@@ -373,3 +373,7 @@ Research index registration
 ## Research 199 — Scientific disagreement, heterogeneity, sensitivity and evidence synthesis
 
 - [Research 199](199_SCIENTIFIC_DISAGREEMENT_HETEROGENEITY_SENSITIVITY_EVIDENCE_SYNTHESIS.md) — 10 National Academies and Institute of Medicine sources; AL-AR04-611.
+
+## Research 200 — Epistemic lifecycle semantic interoperability, provenance and constraint validation
+
+- [Research 200](200_EPISTEMIC_LIFECYCLE_SEMANTIC_INTEROPERABILITY_PROVENANCE.md) — 10 W3C standards sources; AL-AR04-612.
