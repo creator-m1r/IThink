@@ -577,3 +577,8 @@ README roadmap registration
 ## AL-AR04-525 — Memory Formation, Consolidation, Retrieval and Forgetting Governance
 
 - [AL-AR04-525 — формирование, консолидация, извлечение и управление забыванием памяти](docs/architecture/00AR-04_AL-AR04-525_MEMORY_FORMATION_CONSOLIDATION_RETRIEVAL_AND_FORGETTING_GOVERNANCE.md) — 36 процедур, 180 инвариантов, 8 read-only views, EXP-525 (72 сценария), Research 113 (12 источников); one provenance-preserving memory fabric linked to the unified world model, episodic/semantic/procedural/prospective distinctions, reconstructive retrieval labels, versioned reconsolidation and governed archival/deletion. L1; scenarios NOT_STARTED; depends on unmerged AL-524.
+
+
+## AL-AR04-526 — Goal Formation, Hierarchical Planning and Executive Control
+
+- [AL-AR04-526 — формирование целей, иерархическое планирование и исполнительный контроль](docs/architecture/00AR-04_AL-AR04-526_GOAL_FORMATION_HIERARCHICAL_PLANNING_AND_EXECUTIVE_CONTROL.md) — 36 процедур, 220 инвариантов, 8 read-only views, EXP-526 (72 сценария), Research 114 (12 источников); one unified goal-directed control process, explicit goal/plan/intention/decision/authorization/execution/outcome distinctions, hierarchical dependency graphs, robust plan alternatives, executive focus/switching, interruption/resumption and verified outcome learning. L1; scenarios NOT_STARTED; depends on unmerged AL-525.
