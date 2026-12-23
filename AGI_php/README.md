@@ -1252,3 +1252,15 @@ The compiler does NOT calculate correlation/covariance, fit models, compute MDL/
 Focused harness: 81 assertions authored (39 check assertions + 42 rejection scenarios), NOT RUN. EXP-148: 40 scenarios, NOT_STARTED. PHP lint, full suite and CI NOT RUN.
 
 See [AL-272 architecture](../docs/architecture/AL-AR04-272/00AR-04_AL-AR04-272_LATENT_CANDIDATE_COMPARISON_PREFLIGHT.md) and [EXP-148](../docs/experiments/148_AL272_LATENT_CANDIDATE_COMPARISON_PREFLIGHT_VALIDATION_PLAN.md).
+
+## AL-AR04-272 — Evidence-Linked Latent Common-Cause Candidate Registry
+
+`Analysis\\AL122LatentCommonCauseCandidateRegistryCompiler` implements a narrow executable boundary of AL-122-07. It accepts only a digest-verified AL-271 intake and only cases marked `READY_FOR_AL122_REVIEW_ONLY`. Candidate proposals must be externally supplied from a declared domain mechanism record, independent source or expert review; the compiler never invents a hidden factor from AL-270 coverage gaps or AL-271 co-occurrence.
+
+Every proposal requires at least two exact observed dimensions, a hypothesized influence path for each target, a declared temporal position, falsifiable implications, and resolvable domain evidence references. Every path must cite one of the proposal's evidence refs. Evidence provenance and independence groups are counted as declarations, not treated as truth or statistical independence.
+
+Candidates are kept unranked. AL-122-08 comparison is NOT PERFORMED. No causal edge, latent entity, experiment authorization, World Model mutation or knowledge promotion occurs. AL-131 governance and AL-130/AL-041 specialist reviews remain required; AL-164 and AL-210 retain their conditional downstream roles.
+
+Focused harness: 50 assertions authored (30 direct checks + 20 rejection scenarios), NOT RUN. EXP-148: 40 scenarios, NOT_STARTED. PHP lint, full suite and CI NOT RUN.
+
+See [AL-272 architecture](../docs/architecture/AL-AR04-272/00AR-04_AL-AR04-272_LATENT_COMMON_CAUSE_CANDIDATE_REGISTRY.md) and [EXP-148](../docs/experiments/148_AL272_LATENT_COMMON_CAUSE_CANDIDATE_REGISTRY_VALIDATION_PLAN.md).
