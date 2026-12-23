@@ -3,7 +3,7 @@
 **Связанный пакет:** [AL-AR04-479](../architecture/00AR-04_AL-AR04-479_NEUROSCIENCE_EVIDENCE_ACCUMULATION_RELIABILITY_BELIEF_REVISION.md).  
 **Статус:** documentary L1; no new runtime owner.
 
-## 90 invariants
+## 105 invariants
 
 1. AL-479 является documentary evidence supplement; он не создаёт новый runtime owner.
 2. AL-073 остаётся владельцем единой Cognitive Identity/runtime.
