@@ -64,6 +64,7 @@
 | [45_BIOCHEMISTRY_ENZYMES_MOLECULAR_SYSTEMS.md](45_BIOCHEMISTRY_ENZYMES_MOLECULAR_SYSTEMS.md) | IUPAC Michaelis–Menten definitions; RCSB PDB and ligand resources; UniProtKB evidence annotations; 2025 allostery review; enzyme kinetic/network literature; AL-AR04-457 |
 | [46_CELL_BIOLOGY_CELLULAR_SYSTEMS.md](46_CELL_BIOLOGY_CELLULAR_SYSTEMS.md) | Cell Ontology; Gene Ontology and GO-CAM; Reactome data model and Cytomics; 2024–2025 reviews of membrane contact sites, organelle positioning and intracellular transport; AL-AR04-458 |
 | [47_MULTICELLULAR_ORGANIZATION_INTEGRATED_PHYSIOLOGY.md](47_MULTICELLULAR_ORGANIZATION_INTEGRATED_PHYSIOLOGY.md) | OpenStax Anatomy & Physiology 2e; McMillen & Levin 2024; Mao & Wickström 2024; Parker 2024; Human Cell Atlas; APS multicellular tissue analysis and microphysiological systems; AL-AR04-459 |
+| [48_NEURAL_SYSTEMS_BRAIN_ORGANIZATION_NEUROPHYSIOLOGY.md](48_NEURAL_SYSTEMS_BRAIN_ORGANIZATION_NEUROPHYSIOLOGY.md) | NIH BICCN/BICAN; Allen Brain Atlas Cell Types; Rabinowitch et al. 2024; Barabási et al. 2025; homeostatic plasticity review 2024; Faust et al. 2024; multimodal neural interfaces 2025; developmental network review 2024 |
 
 
 - [Принцип преобразования исторического опыта человечества в проверяемые созидательные знания](../principles/HUMANITY_KNOWLEDGE_CONVERSION_PRINCIPLE.md) — обязательная трассировка источника, метода и гражданского применения; оценка риска, доказательств, контрпримеров и независимая валидация.
