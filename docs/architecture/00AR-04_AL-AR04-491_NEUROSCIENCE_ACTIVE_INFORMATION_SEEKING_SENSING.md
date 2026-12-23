@@ -20,7 +20,7 @@
 9. The Many Roles of Precision in Action (2024), precision в восприятии, решениях и действии в рамках active inference. [Open access](https://pmc.ncbi.nlm.nih.gov/articles/PMC11431491/).
 10. Solopchuk & Zénon (2021), вычислительные трудности оценки information gain и приближённые методы. [Neural Networks](https://doi.org/10.1016/j.neunet.2021.08.007).
 11. He et al. (2024), ошибки оценки information gain в active perception. [arXiv](https://arxiv.org/abs/2404.00769).
-12. Neural mechanisms of information seeking (2024), информационный спрос и субъективная ценность информации. [Neuron](https://doi.org/10.1016/j.neuron.2024.04.007).
+12. Kidd & Hayden (2015), обзор психологии и нейронауки любопытства и информационного поиска; авторы отмечают, что механизмы curiosity и её операциональное определение остаются открытыми. [Neuron](https://doi.org/10.1016/j.neuron.2015.09.010).
 13. A neural code supporting prospective probabilistic reasoning for instrumental information demand in humans (2024), ожидаемая posterior certainty и диагностичность. [PubMed](https://pubmed.ncbi.nlm.nih.gov/39358516/).
 14. Hodson, Mehta & Smith (2024), неоднородная эмпирическая поддержка predictive coding и active inference. [Neuroscience & Biobehavioral Reviews](https://doi.org/10.1016/j.neubiorev.2023.105473).
 15. Sprevak & Smith (2023), различие predictive coding и active inference. [Topics in Cognitive Science](https://doi.org/10.1111/tops.12704).
