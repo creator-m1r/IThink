@@ -207,7 +207,7 @@ Emit task definition, premises, proof/argument graph, causal/counterfactual mode
 ### AL415.36 — Preserve replayable reasoning history
 Store immutable reasoning runs with input snapshots, rule/model versions, execution environment and derivation dependencies.
 
-## 11. Invariants INV415-01–INV415-48
+## 11. Invariants INV415-01–INV415-50
 
 1. **INV415-01:** Every conclusion is linked to an explicit target question, task scope and premise snapshot.
 2. **INV415-02:** Every premise retains source provenance, attribution, time, modality and epistemic status.
