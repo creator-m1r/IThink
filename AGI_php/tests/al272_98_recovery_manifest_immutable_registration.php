@@ -19,7 +19,7 @@ $assertions = 0;
 $assert = static function (bool $condition, string $message) use (&$assertions): void {
     $assertions++;
     if (!$condition) {
-        throw new RuntimeException('AL-272-97 FAIL: ' . $message);
+        throw new RuntimeException('AL-272-98 FAIL: ' . $message);
     }
 };
 $hash = static fn(array $value): string => hash('sha256', MemoryRepository::encodeCanonical($value));
@@ -28,7 +28,7 @@ $memorySchema = file_get_contents(__DIR__ . '/../../database/schema/001_memory_c
 $ledgerSchema = file_get_contents(__DIR__ . '/../../database/schema/009_experiment_event_ledger.sql');
 if (!is_string($memorySchema) || trim($memorySchema) === ''
     || !is_string($ledgerSchema) || trim($ledgerSchema) === '') {
-    throw new RuntimeException('AL27297_TEST_SCHEMA_MISSING');
+    throw new RuntimeException('AL27298_TEST_SCHEMA_MISSING');
 }
 
 $pdo = new PDO('sqlite::memory:');
@@ -38,7 +38,7 @@ $pdo->exec($ledgerSchema);
 
 $memory = new MemoryRepository($pdo);
 $originContent = [
-    'operation_plan' => 'AL27297_SYNTHETIC_ORIGIN',
+    'operation_plan' => 'AL27298_SYNTHETIC_ORIGIN',
     'operation_id' => 'operation-al27297-001',
     'intent' => ['record-a' => ['from' => 1, 'to' => 2]],
 ];
@@ -47,35 +47,35 @@ $origin = $memory->storeRecord([
     'namespace' => 'provenance-fixtures',
     'record_type' => 'operation_plan',
     'logical_key' => 'operation-al27297-001',
-    'title' => 'Synthetic AL-272-97 operation origin',
+    'title' => 'Synthetic AL-272-98 operation origin',
     'content' => $originContent,
     'created_by' => 'fixture',
-    'change_reason' => 'AL27297_SYNTHETIC_FIXTURE',
+    'change_reason' => 'AL27298_SYNTHETIC_FIXTURE',
 ]);
 $originHash = $hash($originContent);
 $assert(($origin['record_id'] ?? null) === 'origin-al27297-001', 'origin fixture must be stored');
 $assert(($origin['content_hash'] ?? null) === $originHash, 'origin fixture hash must use Memory Core canonical content');
 
 $ledger = new ExperimentEventLedger($pdo);
-$experimentId = 'EXP-AL27297-001';
+$experimentId = 'EXP-AL27298-001';
 $now = new DateTimeImmutable('now', new DateTimeZone('UTC'));
 $nowText = $now->format('Y-m-d\TH:i:s\Z');
 $created = $ledger->createExperiment(
     $experimentId,
     $now->modify('-60 seconds')->format('Y-m-d\TH:i:s\Z'),
     'fixture:system',
-    'Create AL-272-97 provenance fixture',
-    ['id' => 'HYP-AL27297-001', 'version' => '1'],
-    ['id' => 'PROTOCOL-AL27297-001', 'version' => '1'],
-    'EV-AL27297-REGISTERED'
+    'Create AL-272-98 provenance fixture',
+    ['id' => 'HYP-AL27298-001', 'version' => '1'],
+    ['id' => 'PROTOCOL-AL27298-001', 'version' => '1'],
+    'EV-AL27298-REGISTERED'
 );
 $assert(($created['status'] ?? null) === 'AL182_EXPERIMENT_CREATED', 'AL-182 fixture stream must be created');
 
-$workflow = ['workflow_id' => 'WF-AL27297-001', 'definition_sha256' => hash('sha256', 'workflow-al27297')];
+$workflow = ['workflow_id' => 'WF-AL27298-001', 'definition_sha256' => hash('sha256', 'workflow-al27297')];
 $request = [
     'schema_id' => 'ithink.independent-replay-request',
     'schema_version' => '1.0.0',
-    'request_id' => 'IRR-AL27297-001',
+    'request_id' => 'IRR-AL27298-001',
     'experiment_id' => $experimentId,
     'human_approval_required' => true,
     'workflow' => $workflow,
@@ -95,7 +95,7 @@ $report = [
     'gate_version' => 'AL-256-PHP-0.1.0',
     'status' => 'AL256_ADMISSION_ASSESSED',
     'request_sha256' => $request['request_sha256'],
-    'target_environment_id' => 'ENV-AL27297',
+    'target_environment_id' => 'ENV-AL27298',
     'target_manifest_sha256' => $targetHash,
     'admission_status' => 'HUMAN_REVIEW_REQUIRED',
     'human_approval' => ['required' => true, 'decision' => 'NOT_RECORDED', 'authorization_granted' => false, 'signature_verified' => false],
@@ -103,7 +103,7 @@ $report = [
         'schema_id' => 'ithink.replay-human-review-request',
         'schema_version' => '1.0.0',
         'request_sha256' => $request['request_sha256'],
-        'target_environment_id' => 'ENV-AL27297',
+        'target_environment_id' => 'ENV-AL27298',
         'target_manifest_sha256' => $targetHash,
         'allowed_decisions' => ['APPROVE', 'REJECT', 'REQUEST_MORE_EVIDENCE'],
         'execution_authorized' => false,
@@ -126,7 +126,7 @@ $signerPublic = sodium_crypto_sign_publickey($signerPair);
 $certificateClaims = [
     'schema_id' => 'ithink.human-approval-certificate',
     'schema_version' => '1.0.0',
-    'certificate_id' => 'CERT-AL27297-001',
+    'certificate_id' => 'CERT-AL27298-001',
     'subject_id' => 'person:reviewer-al27297',
     'key_id' => 'key:reviewer-al27297',
     'public_key_base64' => base64_encode($signerPublic),
@@ -134,7 +134,7 @@ $certificateClaims = [
     'permissions' => ['ithink.replay.approve'],
     'allowed_experiment_ids' => [$experimentId],
     'allowed_workflow_ids' => [$workflow['workflow_id']],
-    'allowed_target_environment_ids' => ['ENV-AL27297'],
+    'allowed_target_environment_ids' => ['ENV-AL27298'],
     'valid_from' => $now->modify('-60 seconds')->format('Y-m-d\TH:i:s\Z'),
     'valid_until' => $now->modify('+3600 seconds')->format('Y-m-d\TH:i:s\Z'),
 ];
@@ -156,11 +156,11 @@ $decisionClaims = [
     'issued_at' => $nowText,
     'expires_at' => $now->modify('+300 seconds')->format('Y-m-d\TH:i:s\Z'),
     'nonce' => bin2hex(random_bytes(32)),
-    'reason' => 'Synthetic AL-272-97 approval fixture',
+    'reason' => 'Synthetic AL-272-98 approval fixture',
     'request_sha256' => $request['request_sha256'],
     'admission_report_sha256' => $report['report_sha256'],
     'target_manifest_sha256' => $targetHash,
-    'target_environment_id' => 'ENV-AL27297',
+    'target_environment_id' => 'ENV-AL27298',
     'experiment_id' => $experimentId,
     'workflow_id' => $workflow['workflow_id'],
     'workflow_sha256' => $workflow['definition_sha256'],
@@ -222,7 +222,7 @@ $claims = [
         'entity_type' => 'memory_record',
         'entity_id' => 'participant-al27297-001',
         'actor_id' => 'fixture:operator',
-        'reason' => 'AL27297_FIXTURE',
+        'reason' => 'AL27298_FIXTURE',
         'payload' => ['expected_version' => 1, 'new_version' => 2, 'content_hash' => $participantHash],
     ]],
 ];
