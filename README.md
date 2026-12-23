@@ -708,3 +708,12 @@ AL-272-77 partially implements proposal-only review routing from exact, hash-ver
 - `AGI_php/tests/al272_80_review_plan_temporal_reconciliation.php` — 29 утверждений теста, NOT_RUN.
 
 Реализация read-only: без миграций, новых таблиц, изменения истории, научной истинности, одобрения или диспетчеризации. Установлены лимиты числа сравнений и канонического объёма данных. PHP lint/tests NOT_RUN; CI NOT_INVOKED.
+
+
+## AL-272-81 — Неизменяемый снимок научной оценки
+
+- [Архитектура AL-AR04-272-81](docs/architecture/00AR-04_AL-AR04-272-81_IMMUTABLE_SCIENTIFIC_ASSESSMENT_SNAPSHOT.md) — сохранение полного графа оценки, точных DID-ревизий, происхождения dependency manifests, алгоритмических артефактов и параметров выполнения.
+- [EXP-205 — проверка снимка научной оценки](docs/experiments/205_AL272_81_SCIENTIFIC_ASSESSMENT_SNAPSHOT_VALIDATION_PLAN.md) — 26 сценариев; NOT_STARTED.
+- `AGI_php/tests/al272_81_scientific_assessment_snapshot.php` — 32 авторских утверждения, NOT_RUN.
+
+Реализация использует существующий Memory Core без новых таблиц и миграций. Сохраняются ObjectRef и хеши DID, а не дублируются тела внешних досье. Точная историческая ревизия читается без fallback на latest. Верификация снимка не означает научную валидацию или аутентификацию издателя. PHP lint/tests NOT_RUN; CI NOT_INVOKED.
