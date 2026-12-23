@@ -816,3 +816,7 @@ README roadmap registration
 
 ## AL-AR04-591 — Unified Cognitive Engineering Validation
 - [AL-AR04-591 — engineering validation, virtual prototyping, verification and physical realization planning](docs/architecture/00AR-04_AL-AR04-591_UNIFIED_COGNITIVE_ENGINEERING_VALIDATION_VIRTUAL_PROTOTYPING_VERIFICATION_PHYSICAL_REALIZATION_PLANNING.md) — 40 процедур, 293 уникальных последовательных инварианта, 15 read-only views, EXP-591 (120 сценариев, все NOT_STARTED), Research 179 (28 источников). L1 documentary specification; verification planning does not authorize external or physical execution.
+
+
+## AL-AR04-592 — Unified Cognitive Production Engineering
+- [AL-AR04-592 — production engineering, manufacturing process planning, quality control and lifecycle optimization](docs/architecture/00AR-04_AL-AR04-592_UNIFIED_COGNITIVE_PRODUCTION_ENGINEERING_MANUFACTURING_PROCESS_PLANNING_QUALITY_CONTROL_LIFECYCLE_OPTIMIZATION.md) — 40 procedures, 300 unique contiguous invariants, 15 read-only views, EXP-592 (120 scenarios, all NOT_STARTED), Research 180 (28 sources). L1 documentary specification; planning does not authorize physical or external execution.
