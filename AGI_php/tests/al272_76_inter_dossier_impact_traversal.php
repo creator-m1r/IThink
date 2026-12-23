@@ -82,4 +82,4 @@ try {
 }
 al27276TraversalCheck($invalidRefRejected,'revision type is strict and is not coerced');
 
-echo "AL-272-76 InterDossierImpactTraversal: PASS (10 assertions)\\n";
+echo "AL-272-76 InterDossierImpactTraversal: PASS (9 assertions)\\n";
