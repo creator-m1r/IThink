@@ -307,3 +307,8 @@ AL-522 supplies scoped causal claims, model alternatives, identification status 
 ## AL-523 interface — epistemic state and temporal knowledge
 
 AL-435 retains epistemic-state authority. AL-523 distinguishes what was observed, what was estimated as of a cutoff, what is predicted, what was simulated and what became known retrospectively. Later evidence may revise a historical estimate but cannot rewrite what was available at the earlier time.
+
+
+## AL-524 interface — knowing what is not known and whether to ask
+
+AL-524 operationalizes selected information gaps and decides whether to retrieve, observe, ask the user or accept residual uncertainty. AL-435 retains epistemic-state authority. The controller must not infer sensitive facts merely to avoid clarification, and must not equate absence from memory with falsity.
