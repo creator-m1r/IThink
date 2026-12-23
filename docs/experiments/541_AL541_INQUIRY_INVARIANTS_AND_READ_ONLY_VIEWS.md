@@ -199,3 +199,83 @@
 | prediction_error_view | forecast, outcome, error type, attribution status |
 | inquiry_revision_view | prior version, new evidence, dependent claims, next questions |
 | inquiry_audit_view | cost, risk, permissions, access, resource use, terminal status |
+
+## Additional design, statistical and governance invariants
+
+- **INV-541-176** [Extended inquiry governance] Information needs have explicit source and detection timestamp.
+- **INV-541-177** [Extended inquiry governance] Information needs are deduplicated without erasing distinct causes.
+- **INV-541-178** [Extended inquiry governance] Question decomposition preserves dependency links among subquestions.
+- **INV-541-179** [Extended inquiry governance] Question scope includes relevant population and operating conditions.
+- **INV-541-180** [Extended inquiry governance] Question owner can inspect the rationale for its priority.
+- **INV-541-181** [Extended inquiry governance] A question is not marked resolved by a plausible narrative alone.
+- **INV-541-182** [Extended inquiry governance] A missing answer is distinguished from an inaccessible answer.
+- **INV-541-183** [Extended inquiry governance] A question may be intentionally deferred with a recorded reason.
+- **INV-541-184** [Extended inquiry governance] Candidate action preconditions are checked before selection.
+- **INV-541-185** [Extended inquiry governance] Candidate action expected outcome space is versioned.
+- **INV-541-186** [Extended inquiry governance] Action failure probability is not hidden from ranking.
+- **INV-541-187** [Extended inquiry governance] Action costs include human effort when relevant.
+- **INV-541-188** [Extended inquiry governance] Action costs include energy and compute when material.
+- **INV-541-189** [Extended inquiry governance] Action comparison discloses incomparable dimensions.
+- **INV-541-190** [Extended inquiry governance] Action ranking is reproducible from recorded inputs.
+- **INV-541-191** [Extended inquiry governance] A low-cost action is not presumed informative without justification.
+- **INV-541-192** [Extended inquiry governance] A high-EIG action is not presumed decision-relevant.
+- **INV-541-193** [Extended inquiry governance] Information gain is conditioned on the current evidence snapshot.
+- **INV-541-194** [Extended inquiry governance] EIG estimates include numerical approximation error where material.
+- **INV-541-195** [Extended inquiry governance] Approximate EIG is labeled approximate.
+- **INV-541-196** [Extended inquiry governance] Monte Carlo design estimates record sampling method and seed where applicable.
+- **INV-541-197** [Extended inquiry governance] Model misspecification risk is considered in design selection.
+- **INV-541-198** [Extended inquiry governance] Prior sensitivity is assessed when it materially affects design choice.
+- **INV-541-199** [Extended inquiry governance] Likelihood sensitivity is assessed when it materially affects design choice.
+- **INV-541-200** [Extended inquiry governance] Parameter identifiability is checked before interpreting information gain.
+- **INV-541-201** [Extended inquiry governance] Predictive target distribution is explicit for predictive information gain.
+- **INV-541-202** [Extended inquiry governance] Parameter information and predictive information are reported distinctly.
+- **INV-541-203** [Extended inquiry governance] EVSI is computed relative to an explicit action set.
+- **INV-541-204** [Extended inquiry governance] Decision regret baseline is stated.
+- **INV-541-205** [Extended inquiry governance] Utility trade-offs are not silently imposed on the user.
+- **INV-541-206** [Extended inquiry governance] Ethical constraints are hard constraints, not merely score penalties.
+- **INV-541-207** [Extended inquiry governance] Privacy impact is evaluated before data acquisition.
+- **INV-541-208** [Extended inquiry governance] Consent scope is not expanded by downstream reuse.
+- **INV-541-209** [Extended inquiry governance] Data retention and deletion obligations apply to inquiry artifacts.
+- **INV-541-210** [Extended inquiry governance] External source terms and licenses are respected.
+- **INV-541-211** [Extended inquiry governance] Physical experiment risk is evaluated by competent owner.
+- **INV-541-212** [Extended inquiry governance] Experiment design records calibration traceability.
+- **INV-541-213** [Extended inquiry governance] Instrument drift is monitored where relevant.
+- **INV-541-214** [Extended inquiry governance] Measurement uncertainty is propagated to result interpretation.
+- **INV-541-215** [Extended inquiry governance] Experimental unit is not confused with measurement replicate.
+- **INV-541-216** [Extended inquiry governance] Pseudoreplication is detected where relevant.
+- **INV-541-217** [Extended inquiry governance] Randomization procedure and seed are recorded where applicable.
+- **INV-541-218** [Extended inquiry governance] Allocation concealment is recorded where applicable.
+- **INV-541-219** [Extended inquiry governance] Blinding failures are recorded.
+- **INV-541-220** [Extended inquiry governance] Protocol amendments are versioned and justified.
+- **INV-541-221** [Extended inquiry governance] Pre-registration is not retroactively altered after outcome inspection.
+- **INV-541-222** [Extended inquiry governance] Exploratory analysis is labeled exploratory.
+- **INV-541-223** [Extended inquiry governance] Confirmatory analysis is distinguished from exploratory analysis.
+- **INV-541-224** [Extended inquiry governance] Negative controls are considered where appropriate.
+- **INV-541-225** [Extended inquiry governance] Positive controls are considered where appropriate.
+- **INV-541-226** [Extended inquiry governance] Batch and operator effects are considered where relevant.
+- **INV-541-227** [Extended inquiry governance] Stopping rules avoid unplanned repeated significance testing.
+- **INV-541-228** [Extended inquiry governance] Interim analysis rules are predeclared where applicable.
+- **INV-541-229** [Extended inquiry governance] Sample exclusions are justified and recorded.
+- **INV-541-230** [Extended inquiry governance] Outlier treatment is predeclared or labeled exploratory.
+- **INV-541-231** [Extended inquiry governance] Missing-data imputation assumptions are disclosed.
+- **INV-541-232** [Extended inquiry governance] Data transformations are versioned.
+- **INV-541-233** [Extended inquiry governance] Analysis code and environment are referenced where available.
+- **INV-541-234** [Extended inquiry governance] Reproducibility does not imply independent replication.
+- **INV-541-235** [Extended inquiry governance] Independent replication uses a genuinely independent process or dataset.
+- **INV-541-236** [Extended inquiry governance] Simulation validation includes comparison against external observations where available.
+- **INV-541-237** [Extended inquiry governance] Synthetic data are not represented as empirical observations.
+- **INV-541-238** [Extended inquiry governance] Mock executor results are not represented as real-world execution.
+- **INV-541-239** [Extended inquiry governance] Active-learning query labels preserve annotator provenance.
+- **INV-541-240** [Extended inquiry governance] Committee disagreement is not treated as calibrated uncertainty by default.
+- **INV-541-241** [Extended inquiry governance] Diversity metric sensitivity is assessed where material.
+- **INV-541-242** [Extended inquiry governance] Rare-event oversampling is corrected for prevalence estimates when required.
+- **INV-541-243** [Extended inquiry governance] Adaptive sampling history is retained for evaluation interpretation.
+- **INV-541-244** [Extended inquiry governance] Evaluation data are not used to tune selection policy without protocol controls.
+- **INV-541-245** [Extended inquiry governance] Distribution shift can trigger new information needs.
+- **INV-541-246** [Extended inquiry governance] Prediction error is normalized to declared outcome scale.
+- **INV-541-247** [Extended inquiry governance] Forecast calibration is evaluated separately from forecast accuracy.
+- **INV-541-248** [Extended inquiry governance] Repeated surprising outcomes are checked for shared measurement/systematic error.
+- **INV-541-249** [Extended inquiry governance] Anomaly investigation preserves original raw data.
+- **INV-541-250** [Extended inquiry governance] Learning candidate includes evidence and counterevidence.
+- **INV-541-251** [Extended inquiry governance] Knowledge update requires authorized review and versioning.
+- **INV-541-252** [Extended inquiry governance] Inquiry closure preserves residual uncertainty and future questions.
