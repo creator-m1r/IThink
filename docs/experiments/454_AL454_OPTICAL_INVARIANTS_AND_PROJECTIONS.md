@@ -63,6 +63,10 @@
 59. All 96 scenarios remain NOT_STARTED until actually executed.
 60. No CI or GitHub Actions run is required or implied.
 
+61. Optical coordinate transforms preserve reference frames, handedness and calibrated alignment.
+62. Optical forward models and image-derived hypotheses remain separate from canonical scene state.
+63. All validation scenarios remain NOT_STARTED until executed; no CI or GitHub Actions run is required or implied.
+
 ## 10 read-only projections
 
 ### IM454-P01 — Optical source and spectrum
