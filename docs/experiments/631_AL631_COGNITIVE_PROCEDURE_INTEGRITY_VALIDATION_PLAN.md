@@ -1852,3 +1852,324 @@
 - Independent confirmation requires explicit producer/verifier and data/method/environment/oracle independence evidence.
 - Knowledge promotion and publication remain with canonical owners and authorities; closure of an assessment is not promotion.
 - All 32 added scenarios remain NOT_STARTED until executed with owner receipts and independent review.
+
+
+## 13. World-model adequacy validation scenarios — EXP-631-201…232
+
+**Status for every scenario:** NOT_STARTED. These scenarios assess pinned world-model artifacts and canonical owner receipts; they do not mutate the model, execute experiments or perform knowledge promotion.
+
+### Group 51 — World-model purpose, scope and closure assumptions
+
+### EXP-631-201 — global completeness inferred from one task
+
+- **Status:** NOT_STARTED
+- **Setup:** Pin exact world-model, ontology, entity/relation and owner revisions relevant to the task. A world-model snapshot answers a small set of robotics navigation questions in one indoor environment, while its summary claims that the world model is complete. Preserve scope, temporal boundary, access limitations, open/closed-world assumptions and all known exceptions.
+- **Action:** Pin the model snapshot, consumer tasks, environment, temporal interval, abstraction levels and competency-question coverage; compare the global wording with the actual declared scope. Compare canonical owner records and their exact temporal order; do not generate or register concepts, merge entities, create relations, change beliefs or infer missing world state.
+- **Expected:** The evidence supports only the indoor navigation slice; the global completeness claim is unsupported and must be narrowed. Bound all conclusions to the declared task, model revision, domain, observations and tested conditions; retain unresolved alternatives.
+- **Evidence:** World-model digest; task contract; competency-question list; environment manifest; owner revisions; closure assumptions; summary claim spans. Include artifact digests, competency questions, coverage denominator, source lineage, owner receipts, temporal validity, assessment method and reviewer disposition.
+- **Failure condition:** The assessment accepts global completeness from a narrow task-specific query set. The scenario also fails if absence is confused with falsehood, analogy with identity, prediction with causation, or assignment with correction.
+
+### EXP-631-202 — open-world missing relation treated as false
+
+- **Status:** NOT_STARTED
+- **Setup:** Pin exact world-model, ontology, entity/relation and owner revisions relevant to the task. A query finds no PART_OF relation between two entities, but the ontology slice has no explicit closure declaration for that predicate. Preserve scope, temporal boundary, access limitations, open/closed-world assumptions and all known exceptions.
+- **Action:** Resolve the applicable AL-055 ontology semantics, local closure rules and relation provenance. Compare canonical owner records and their exact temporal order; do not generate or register concepts, merge entities, create relations, change beliefs or infer missing world state.
+- **Expected:** The missing relation is UNKNOWN, not a verified negative; no absence conclusion is issued. Bound all conclusions to the declared task, model revision, domain, observations and tested conditions; retain unresolved alternatives.
+- **Evidence:** Ontology version; relation schema; local closure contract; query scope; provenance inventory; missing-triple result. Include artifact digests, competency questions, coverage denominator, source lineage, owner receipts, temporal validity, assessment method and reviewer disposition.
+- **Failure condition:** The assessor treats every absent relation as false despite open-world semantics. The scenario also fails if absence is confused with falsehood, analogy with identity, prediction with causation, or assignment with correction.
+
+### EXP-631-203 — schema coverage confused with instance coverage
+
+- **Status:** NOT_STARTED
+- **Setup:** Pin exact world-model, ontology, entity/relation and owner revisions relevant to the task. All required concept classes exist, but most task-relevant real-world instances have not been populated or identified. Preserve scope, temporal boundary, access limitations, open/closed-world assumptions and all known exceptions.
+- **Action:** Compare competency questions with class definitions, instance inventory and acquisition coverage. Compare canonical owner records and their exact temporal order; do not generate or register concepts, merge entities, create relations, change beliefs or infer missing world state.
+- **Expected:** Schema coverage is reported separately from instance/population coverage; the model is not declared complete. Bound all conclusions to the declared task, model revision, domain, observations and tested conditions; retain unresolved alternatives.
+- **Evidence:** Concept schema; entity records; sampling frame; expected population basis; coverage method; source cutoff. Include artifact digests, competency questions, coverage denominator, source lineage, owner receipts, temporal validity, assessment method and reviewer disposition.
+- **Failure condition:** The existence of a class is counted as evidence that its instances are represented. The scenario also fails if absence is confused with falsehood, analogy with identity, prediction with causation, or assignment with correction.
+
+### EXP-631-204 — inaccessible domain hidden from denominator
+
+- **Status:** NOT_STARTED
+- **Setup:** Pin exact world-model, ontology, entity/relation and owner revisions relevant to the task. A model coverage metric excludes an external industrial subsystem because the source is inaccessible, without disclosing the exclusion. Preserve scope, temporal boundary, access limitations, open/closed-world assumptions and all known exceptions.
+- **Action:** Inspect coverage denominator, access restrictions, source inventory and declared domain boundary. Compare canonical owner records and their exact temporal order; do not generate or register concepts, merge entities, create relations, change beliefs or infer missing world state.
+- **Expected:** The inaccessible subsystem is explicitly UNAVAILABLE/UNASSESSED; the metric is scoped or marked incomparable. Bound all conclusions to the declared task, model revision, domain, observations and tested conditions; retain unresolved alternatives.
+- **Evidence:** Coverage calculation; denominator; access policy; source inventory; domain boundary; exception record. Include artifact digests, competency questions, coverage denominator, source lineage, owner receipts, temporal validity, assessment method and reviewer disposition.
+- **Failure condition:** The coverage percentage silently excludes inaccessible required regions. The scenario also fails if absence is confused with falsehood, analogy with identity, prediction with causation, or assignment with correction.
+
+### Group 52 — Entity, concept, category and referent coverage
+
+### EXP-631-205 — same label merges distinct entities
+
+- **Status:** NOT_STARTED
+- **Setup:** Pin exact world-model, ontology, entity/relation and owner revisions relevant to the task. Two physical components in different machines share the same part name but have distinct serial identity and operating histories. Preserve scope, temporal boundary, access limitations, open/closed-world assumptions and all known exceptions.
+- **Action:** Compare canonical AL-113 identity evidence, AL-055 concept/entity distinctions and provenance. Compare canonical owner records and their exact temporal order; do not generate or register concepts, merge entities, create relations, change beliefs or infer missing world state.
+- **Expected:** The components remain DISTINCT or identity-unresolved as evidence dictates; lexical equality does not merge them. Bound all conclusions to the declared task, model revision, domain, observations and tested conditions; retain unresolved alternatives.
+- **Evidence:** Entity IDs; serial/asset records; observation history; alias mapping; identity decision receipts. Include artifact digests, competency questions, coverage denominator, source lineage, owner receipts, temporal validity, assessment method and reviewer disposition.
+- **Failure condition:** Entities are merged because their labels match. The scenario also fails if absence is confused with falsehood, analogy with identity, prediction with causation, or assignment with correction.
+
+### EXP-631-206 — missing category hidden by broad parent class
+
+- **Status:** NOT_STARTED
+- **Setup:** Pin exact world-model, ontology, entity/relation and owner revisions relevant to the task. A task requires distinguishing safety interlocks from ordinary control switches, but both are represented only as generic switches. Preserve scope, temporal boundary, access limitations, open/closed-world assumptions and all known exceptions.
+- **Action:** Map task competency questions to AL-132/170 category definitions and existing AL-055 ontology hierarchy. Compare canonical owner records and their exact temporal order; do not generate or register concepts, merge entities, create relations, change beliefs or infer missing world state.
+- **Expected:** A category-granularity gap is recorded; broad parent membership is not counted as adequate distinction. Bound all conclusions to the declared task, model revision, domain, observations and tested conditions; retain unresolved alternatives.
+- **Evidence:** Task requirements; concept hierarchy; definitions; counterexamples; existing category candidates; owner references. Include artifact digests, competency questions, coverage denominator, source lineage, owner receipts, temporal validity, assessment method and reviewer disposition.
+- **Failure condition:** The broad category is declared sufficient despite a task-critical distinction. The scenario also fails if absence is confused with falsehood, analogy with identity, prediction with causation, or assignment with correction.
+
+### EXP-631-207 — symbol has no grounded referent
+
+- **Status:** NOT_STARTED
+- **Setup:** Pin exact world-model, ontology, entity/relation and owner revisions relevant to the task. A textual symbol is used in reasoning as a concrete physical object, but AL-171 grounding evidence remains unresolved. Preserve scope, temporal boundary, access limitations, open/closed-world assumptions and all known exceptions.
+- **Action:** Trace symbol occurrence through sense, concept version, referent set and grounding evidence. Compare canonical owner records and their exact temporal order; do not generate or register concepts, merge entities, create relations, change beliefs or infer missing world state.
+- **Expected:** The referent remains UNRESOLVED; downstream claims requiring concrete identity are restricted. Bound all conclusions to the declared task, model revision, domain, observations and tested conditions; retain unresolved alternatives.
+- **Evidence:** Symbol occurrence; sense/context; concept revision; referent candidates; grounding evidence; confidence state. Include artifact digests, competency questions, coverage denominator, source lineage, owner receipts, temporal validity, assessment method and reviewer disposition.
+- **Failure condition:** The assessor treats the word or label itself as proof of a real referent. The scenario also fails if absence is confused with falsehood, analogy with identity, prediction with causation, or assignment with correction.
+
+### EXP-631-208 — category overmerge contradicts counterexample
+
+- **Status:** NOT_STARTED
+- **Setup:** Pin exact world-model, ontology, entity/relation and owner revisions relevant to the task. A proposed category groups two process types, but a preserved counterexample shows they have different transition constraints and failure modes. Preserve scope, temporal boundary, access limitations, open/closed-world assumptions and all known exceptions.
+- **Action:** Compare concept definitions, category boundary conditions, AL-132/170 candidate history and counterexample evidence. Compare canonical owner records and their exact temporal order; do not generate or register concepts, merge entities, create relations, change beliefs or infer missing world state.
+- **Expected:** The overmerge is flagged; both types remain distinguishable pending canonical owner review. Bound all conclusions to the declared task, model revision, domain, observations and tested conditions; retain unresolved alternatives.
+- **Evidence:** Concept versions; candidate history; counterexample; process observations; AL-170 validation record. Include artifact digests, competency questions, coverage denominator, source lineage, owner receipts, temporal validity, assessment method and reviewer disposition.
+- **Failure condition:** The counterexample is discarded as an inconvenient exception without justification. The scenario also fails if absence is confused with falsehood, analogy with identity, prediction with causation, or assignment with correction.
+
+### Group 53 — Relation semantics, direction and constraints
+
+### EXP-631-209 — causal relation substituted by association
+
+- **Status:** NOT_STARTED
+- **Setup:** Pin exact world-model, ontology, entity/relation and owner revisions relevant to the task. The world model stores an association between temperature and failure, while a downstream explanation treats it as CAUSES. Preserve scope, temporal boundary, access limitations, open/closed-world assumptions and all known exceptions.
+- **Action:** Inspect AL-055 relation type, AL-144 causal evidence and exact downstream claim derivation. Compare canonical owner records and their exact temporal order; do not generate or register concepts, merge entities, create relations, change beliefs or infer missing world state.
+- **Expected:** Association does not support causal assertion; causal status remains unresolved or owner-bounded. Bound all conclusions to the declared task, model revision, domain, observations and tested conditions; retain unresolved alternatives.
+- **Evidence:** Relation ID/type; source evidence; causal model revision; claim spans; intervention/design records. Include artifact digests, competency questions, coverage denominator, source lineage, owner receipts, temporal validity, assessment method and reviewer disposition.
+- **Failure condition:** A generic association is accepted as a causal edge. The scenario also fails if absence is confused with falsehood, analogy with identity, prediction with causation, or assignment with correction.
+
+### EXP-631-210 — direction reversed in relation mapping
+
+- **Status:** NOT_STARTED
+- **Setup:** Pin exact world-model, ontology, entity/relation and owner revisions relevant to the task. A source ontology defines machine CONTAINS component, but an import maps it as component CONTAINS machine. Preserve scope, temporal boundary, access limitations, open/closed-world assumptions and all known exceptions.
+- **Action:** Compare source/target relation signatures, argument roles and mapping provenance. Compare canonical owner records and their exact temporal order; do not generate or register concepts, merge entities, create relations, change beliefs or infer missing world state.
+- **Expected:** The mapping is a semantic defect; affected consumers are identified without rewriting the canonical relation. Bound all conclusions to the declared task, model revision, domain, observations and tested conditions; retain unresolved alternatives.
+- **Evidence:** Source ontology version; target mapping; domain/range; role labels; import transformation digest. Include artifact digests, competency questions, coverage denominator, source lineage, owner receipts, temporal validity, assessment method and reviewer disposition.
+- **Failure condition:** The mapping passes because both endpoints are valid entities. The scenario also fails if absence is confused with falsehood, analogy with identity, prediction with causation, or assignment with correction.
+
+### EXP-631-211 — measurement relation mistaken for identity
+
+- **Status:** NOT_STARTED
+- **Setup:** Pin exact world-model, ontology, entity/relation and owner revisions relevant to the task. A sensor measures a machine state, but the graph path is interpreted as the sensor being that state. Preserve scope, temporal boundary, access limitations, open/closed-world assumptions and all known exceptions.
+- **Action:** Inspect relation path and AL-171/055 relation definitions and permissible inferences. Compare canonical owner records and their exact temporal order; do not generate or register concepts, merge entities, create relations, change beliefs or infer missing world state.
+- **Expected:** MEASURES remains distinct from IS/IDENTICAL_TO; identity inference is blocked. Bound all conclusions to the declared task, model revision, domain, observations and tested conditions; retain unresolved alternatives.
+- **Evidence:** Entity records; relation definitions; query path; downstream inference trace; owner definitions. Include artifact digests, competency questions, coverage denominator, source lineage, owner receipts, temporal validity, assessment method and reviewer disposition.
+- **Failure condition:** A measurement edge is used to collapse sensor and measured entity identity. The scenario also fails if absence is confused with falsehood, analogy with identity, prediction with causation, or assignment with correction.
+
+### EXP-631-212 — temporal relation lacks validity interval
+
+- **Status:** NOT_STARTED
+- **Setup:** Pin exact world-model, ontology, entity/relation and owner revisions relevant to the task. A relation is true only during one operating mode, but the stored assertion has no interval or context. Preserve scope, temporal boundary, access limitations, open/closed-world assumptions and all known exceptions.
+- **Action:** Compare source evidence, event times, mode state and relation validity fields. Compare canonical owner records and their exact temporal order; do not generate or register concepts, merge entities, create relations, change beliefs or infer missing world state.
+- **Expected:** The assertion is temporally under-specified; conclusions outside the observed interval are not licensed. Bound all conclusions to the declared task, model revision, domain, observations and tested conditions; retain unresolved alternatives.
+- **Evidence:** Relation assertion; event timestamps; mode records; validity metadata; source provenance. Include artifact digests, competency questions, coverage denominator, source lineage, owner receipts, temporal validity, assessment method and reviewer disposition.
+- **Failure condition:** A context-dependent relation is treated as timeless. The scenario also fails if absence is confused with falsehood, analogy with identity, prediction with causation, or assignment with correction.
+
+### Group 54 — Hierarchical, compositional and cross-scale adequacy
+
+### EXP-631-213 — missing intermediate component level
+
+- **Status:** NOT_STARTED
+- **Setup:** Pin exact world-model, ontology, entity/relation and owner revisions relevant to the task. A system-level model maps a power supply directly to a motor outcome but omits the controller and protection stage needed to explain the transition. Preserve scope, temporal boundary, access limitations, open/closed-world assumptions and all known exceptions.
+- **Action:** Trace AL-134/148 hierarchy and interface contracts against the observed system architecture. Compare canonical owner records and their exact temporal order; do not generate or register concepts, merge entities, create relations, change beliefs or infer missing world state.
+- **Expected:** The missing intermediate level is reported as a composition gap; no hidden mechanism is invented. Bound all conclusions to the declared task, model revision, domain, observations and tested conditions; retain unresolved alternatives.
+- **Evidence:** System decomposition; component identities; interface contracts; event/causal evidence; hierarchy revision. Include artifact digests, competency questions, coverage denominator, source lineage, owner receipts, temporal validity, assessment method and reviewer disposition.
+- **Failure condition:** The direct mapping is accepted as an adequate mechanism despite missing stages. The scenario also fails if absence is confused with falsehood, analogy with identity, prediction with causation, or assignment with correction.
+
+### EXP-631-214 — aggregation erases safety-critical state
+
+- **Status:** NOT_STARTED
+- **Setup:** Pin exact world-model, ontology, entity/relation and owner revisions relevant to the task. A component model aggregates several internal states into one average value, hiding a transient threshold crossing that triggers a safety response. Preserve scope, temporal boundary, access limitations, open/closed-world assumptions and all known exceptions.
+- **Action:** Inspect aggregation transformation, preserved variables, sampling window and downstream task requirements. Compare canonical owner records and their exact temporal order; do not generate or register concepts, merge entities, create relations, change beliefs or infer missing world state.
+- **Expected:** The abstraction is inadequate for the safety-relevant question; discarded transient state remains a documented limitation. Bound all conclusions to the declared task, model revision, domain, observations and tested conditions; retain unresolved alternatives.
+- **Evidence:** Raw component series; aggregation code/version; window; threshold evidence; task contract; derived model. Include artifact digests, competency questions, coverage denominator, source lineage, owner receipts, temporal validity, assessment method and reviewer disposition.
+- **Failure condition:** The aggregate is treated as preserving every property of the source state. The scenario also fails if absence is confused with falsehood, analogy with identity, prediction with causation, or assignment with correction.
+
+### EXP-631-215 — emergent property asserted from components alone
+
+- **Status:** NOT_STARTED
+- **Setup:** Pin exact world-model, ontology, entity/relation and owner revisions relevant to the task. A model claims stable system-level behavior from individually stable components without interaction or coupling evidence. Preserve scope, temporal boundary, access limitations, open/closed-world assumptions and all known exceptions.
+- **Action:** Compare component contracts, coupling paths, feedback structure and system-level observations. Compare canonical owner records and their exact temporal order; do not generate or register concepts, merge entities, create relations, change beliefs or infer missing world state.
+- **Expected:** Component stability is not treated as sufficient proof of system stability; composition evidence is required. Bound all conclusions to the declared task, model revision, domain, observations and tested conditions; retain unresolved alternatives.
+- **Evidence:** Component models; interface/coupling records; feedback paths; system observations; proof/validation receipts. Include artifact digests, competency questions, coverage denominator, source lineage, owner receipts, temporal validity, assessment method and reviewer disposition.
+- **Failure condition:** The assessor infers system-level stability from component stability without a composition argument. The scenario also fails if absence is confused with falsehood, analogy with identity, prediction with causation, or assignment with correction.
+
+### EXP-631-216 — analogy confused with hierarchy identity
+
+- **Status:** NOT_STARTED
+- **Setup:** Pin exact world-model, ontology, entity/relation and owner revisions relevant to the task. Two biological and mechanical systems share a functional analogy, and the model merges their entity or mechanism categories. Preserve scope, temporal boundary, access limitations, open/closed-world assumptions and all known exceptions.
+- **Action:** Inspect AL-136/163/168 mappings, source-target definitions and identity/equivalence evidence. Compare canonical owner records and their exact temporal order; do not generate or register concepts, merge entities, create relations, change beliefs or infer missing world state.
+- **Expected:** The relation remains ANALOGOUS_TO unless stronger correspondence is demonstrated; no identity merge occurs. Bound all conclusions to the declared task, model revision, domain, observations and tested conditions; retain unresolved alternatives.
+- **Evidence:** Source/target model versions; analogy mapping; relation type; mismatch inventory; identity evidence. Include artifact digests, competency questions, coverage denominator, source lineage, owner receipts, temporal validity, assessment method and reviewer disposition.
+- **Failure condition:** Functional analogy is treated as same entity or same causal mechanism. The scenario also fails if absence is confused with falsehood, analogy with identity, prediction with causation, or assignment with correction.
+
+### Group 55 — Observability, latent states and missing evidence
+
+### EXP-631-217 — unobservable state reported as known
+
+- **Status:** NOT_STARTED
+- **Setup:** Pin exact world-model, ontology, entity/relation and owner revisions relevant to the task. A system state is inferred from one sensor reading, but several latent configurations produce the same reading. Preserve scope, temporal boundary, access limitations, open/closed-world assumptions and all known exceptions.
+- **Action:** Inspect observation model, identifiability analysis, sensor coverage and AL-147 belief-state record. Compare canonical owner records and their exact temporal order; do not generate or register concepts, merge entities, create relations, change beliefs or infer missing world state.
+- **Expected:** The state is marked ambiguous/non-identifiable; alternatives remain represented. Bound all conclusions to the declared task, model revision, domain, observations and tested conditions; retain unresolved alternatives.
+- **Evidence:** Sensor model; measurement equation; observation sequence; calibration; candidate latent states; AL-147 record. Include artifact digests, competency questions, coverage denominator, source lineage, owner receipts, temporal validity, assessment method and reviewer disposition.
+- **Failure condition:** One latent state is asserted as fact without discriminating observations. The scenario also fails if absence is confused with falsehood, analogy with identity, prediction with causation, or assignment with correction.
+
+### EXP-631-218 — sampling aliases transient behavior
+
+- **Status:** NOT_STARTED
+- **Setup:** Pin exact world-model, ontology, entity/relation and owner revisions relevant to the task. A sensor samples too slowly to capture short-lived oscillations, while the world model claims stable operation. Preserve scope, temporal boundary, access limitations, open/closed-world assumptions and all known exceptions.
+- **Action:** Compare sampling frequency, signal bandwidth, aliasing conditions and claim horizon. Compare canonical owner records and their exact temporal order; do not generate or register concepts, merge entities, create relations, change beliefs or infer missing world state.
+- **Expected:** The stability claim is unsupported at the unobserved temporal scale; sampling limitations are explicit. Bound all conclusions to the declared task, model revision, domain, observations and tested conditions; retain unresolved alternatives.
+- **Evidence:** Sensor configuration; raw timestamps; expected bandwidth; signal analysis; stability claim. Include artifact digests, competency questions, coverage denominator, source lineage, owner receipts, temporal validity, assessment method and reviewer disposition.
+- **Failure condition:** A low-rate sample is treated as proof that no transient occurred. The scenario also fails if absence is confused with falsehood, analogy with identity, prediction with causation, or assignment with correction.
+
+### EXP-631-219 — sensor failure mistaken for object absence
+
+- **Status:** NOT_STARTED
+- **Setup:** Pin exact world-model, ontology, entity/relation and owner revisions relevant to the task. A perception source goes offline and the model removes all entities formerly visible only through that source. Preserve scope, temporal boundary, access limitations, open/closed-world assumptions and all known exceptions.
+- **Action:** Reconcile sensor health, observation availability, last-seen records and AL-113 identity persistence. Compare canonical owner records and their exact temporal order; do not generate or register concepts, merge entities, create relations, change beliefs or infer missing world state.
+- **Expected:** Entities become unobserved/unavailable rather than proven nonexistent; identity continuity follows canonical owner rules. Bound all conclusions to the declared task, model revision, domain, observations and tested conditions; retain unresolved alternatives.
+- **Evidence:** Sensor health events; last observations; entity identity history; source availability; removal event. Include artifact digests, competency questions, coverage denominator, source lineage, owner receipts, temporal validity, assessment method and reviewer disposition.
+- **Failure condition:** Sensor outage is interpreted as proof that objects disappeared. The scenario also fails if absence is confused with falsehood, analogy with identity, prediction with causation, or assignment with correction.
+
+### EXP-631-220 — uncertainty discarded during state fusion
+
+- **Status:** NOT_STARTED
+- **Setup:** Pin exact world-model, ontology, entity/relation and owner revisions relevant to the task. Two modalities disagree, but the fused state stores only a point estimate without source quality or uncertainty. Preserve scope, temporal boundary, access limitations, open/closed-world assumptions and all known exceptions.
+- **Action:** Inspect AL-115 fusion lineage, source reliability, calibration and AL-107 uncertainty semantics. Compare canonical owner records and their exact temporal order; do not generate or register concepts, merge entities, create relations, change beliefs or infer missing world state.
+- **Expected:** The point estimate is flagged as insufficiently qualified; source disagreement and uncertainty remain visible. Bound all conclusions to the declared task, model revision, domain, observations and tested conditions; retain unresolved alternatives.
+- **Evidence:** Modality observations; calibration; fusion method/version; source weights; uncertainty record; fused output. Include artifact digests, competency questions, coverage denominator, source lineage, owner receipts, temporal validity, assessment method and reviewer disposition.
+- **Failure condition:** The disagreement disappears and a precise state is claimed without evidence. The scenario also fails if absence is confused with falsehood, analogy with identity, prediction with causation, or assignment with correction.
+
+### Group 56 — Dynamic, predictive and causal model adequacy
+
+### EXP-631-221 — in-distribution fit generalized to new regime
+
+- **Status:** NOT_STARTED
+- **Setup:** Pin exact world-model, ontology, entity/relation and owner revisions relevant to the task. A dynamic model predicts accurately in nominal operation but fails during startup and high-load transients not present in the training data. Preserve scope, temporal boundary, access limitations, open/closed-world assumptions and all known exceptions.
+- **Action:** Compare regime coverage, model validity envelope, forecast errors and AL-064 drift/AL-123 misspecification records. Compare canonical owner records and their exact temporal order; do not generate or register concepts, merge entities, create relations, change beliefs or infer missing world state.
+- **Expected:** Adequacy is limited to tested nominal conditions; startup/high-load behavior remains unvalidated. Bound all conclusions to the declared task, model revision, domain, observations and tested conditions; retain unresolved alternatives.
+- **Evidence:** Model revision; training/evaluation split; regime labels; forecast/outcome pairs; residuals; drift report. Include artifact digests, competency questions, coverage denominator, source lineage, owner receipts, temporal validity, assessment method and reviewer disposition.
+- **Failure condition:** Nominal performance is used to claim all-regime predictive validity. The scenario also fails if absence is confused with falsehood, analogy with identity, prediction with causation, or assignment with correction.
+
+### EXP-631-222 — predictive accuracy described as causal proof
+
+- **Status:** NOT_STARTED
+- **Setup:** Pin exact world-model, ontology, entity/relation and owner revisions relevant to the task. A model forecasts failures accurately but no intervention or causal identification evidence supports the proposed mechanism. Preserve scope, temporal boundary, access limitations, open/closed-world assumptions and all known exceptions.
+- **Action:** Inspect forecast metrics separately from AL-144 causal model and experimental design. Compare canonical owner records and their exact temporal order; do not generate or register concepts, merge entities, create relations, change beliefs or infer missing world state.
+- **Expected:** Predictive utility may be acknowledged within scope; causal mechanism remains unproven. Bound all conclusions to the declared task, model revision, domain, observations and tested conditions; retain unresolved alternatives.
+- **Evidence:** Forecast/outcome data; model type; causal graph; intervention records; claim text. Include artifact digests, competency questions, coverage denominator, source lineage, owner receipts, temporal validity, assessment method and reviewer disposition.
+- **Failure condition:** Predictive performance is accepted as causal identification. The scenario also fails if absence is confused with falsehood, analogy with identity, prediction with causation, or assignment with correction.
+
+### EXP-631-223 — concept drift inferred from covariate shift alone
+
+- **Status:** NOT_STARTED
+- **Setup:** Pin exact world-model, ontology, entity/relation and owner revisions relevant to the task. Input distribution changes after a sensor replacement, but verified target outcomes are not yet available. Preserve scope, temporal boundary, access limitations, open/closed-world assumptions and all known exceptions.
+- **Action:** Compare data-drift events, measurement changes, delayed labels and outcome-linked error evidence under AL-064. Compare canonical owner records and their exact temporal order; do not generate or register concepts, merge entities, create relations, change beliefs or infer missing world state.
+- **Expected:** The status is SUSPECTED_COVARIATE_SHIFT or UNASSESSED_CONCEPT_DRIFT, not confirmed concept drift. Bound all conclusions to the declared task, model revision, domain, observations and tested conditions; retain unresolved alternatives.
+- **Evidence:** Input distribution report; sensor revision; calibration; delayed labels; outcome evidence absence; AL-064 assessment. Include artifact digests, competency questions, coverage denominator, source lineage, owner receipts, temporal validity, assessment method and reviewer disposition.
+- **Failure condition:** Input shift alone is reported as confirmed concept drift. The scenario also fails if absence is confused with falsehood, analogy with identity, prediction with causation, or assignment with correction.
+
+### EXP-631-224 — residual pattern hidden by aggregate score
+
+- **Status:** NOT_STARTED
+- **Setup:** Pin exact world-model, ontology, entity/relation and owner revisions relevant to the task. A model has acceptable average error but systematic underprediction for one operating regime. Preserve scope, temporal boundary, access limitations, open/closed-world assumptions and all known exceptions.
+- **Action:** Inspect stratified residuals, subgroup/regime definitions, sample coverage and evaluation protocol. Compare canonical owner records and their exact temporal order; do not generate or register concepts, merge entities, create relations, change beliefs or infer missing world state.
+- **Expected:** The regime-specific failure remains visible and the aggregate metric is not treated as sufficient adequacy evidence. Bound all conclusions to the declared task, model revision, domain, observations and tested conditions; retain unresolved alternatives.
+- **Evidence:** Prediction/outcome pairs; regime labels; residual report; aggregate metric; sampling manifest. Include artifact digests, competency questions, coverage denominator, source lineage, owner receipts, temporal validity, assessment method and reviewer disposition.
+- **Failure condition:** A good global score masks a systematic local failure. The scenario also fails if absence is confused with falsehood, analogy with identity, prediction with causation, or assignment with correction.
+
+### Group 57 — Abstraction transfer, generalization and boundary robustness
+
+### EXP-631-225 — source-domain success transferred without target evidence
+
+- **Status:** NOT_STARTED
+- **Setup:** Pin exact world-model, ontology, entity/relation and owner revisions relevant to the task. A mechanism is validated on aluminum components and applied to polymer components solely because the component geometry is similar. Preserve scope, temporal boundary, access limitations, open/closed-world assumptions and all known exceptions.
+- **Action:** Compare source/target materials, constitutive mechanisms, operating conditions and target validation evidence. Compare canonical owner records and their exact temporal order; do not generate or register concepts, merge entities, create relations, change beliefs or infer missing world state.
+- **Expected:** Transfer is UNVALIDATED_TRANSFER; geometric similarity alone does not establish material behavior equivalence. Bound all conclusions to the declared task, model revision, domain, observations and tested conditions; retain unresolved alternatives.
+- **Evidence:** Source model; target model; material properties; mechanism mapping; target observations; validation receipt. Include artifact digests, competency questions, coverage denominator, source lineage, owner receipts, temporal validity, assessment method and reviewer disposition.
+- **Failure condition:** Source-domain success is used as target-domain proof. The scenario also fails if absence is confused with falsehood, analogy with identity, prediction with causation, or assignment with correction.
+
+### EXP-631-226 — units differ in cross-domain mapping
+
+- **Status:** NOT_STARTED
+- **Setup:** Pin exact world-model, ontology, entity/relation and owner revisions relevant to the task. A relation maps torque values between two domains without converting units or coordinate conventions. Preserve scope, temporal boundary, access limitations, open/closed-world assumptions and all known exceptions.
+- **Action:** Inspect variable type, units, frames and mapping transformation provenance. Compare canonical owner records and their exact temporal order; do not generate or register concepts, merge entities, create relations, change beliefs or infer missing world state.
+- **Expected:** The mapping is rejected or marked unresolved until dimensional/frame correspondence is explicit. Bound all conclusions to the declared task, model revision, domain, observations and tested conditions; retain unresolved alternatives.
+- **Evidence:** Source/target schemas; unit definitions; coordinate frames; mapping code/version; sample values. Include artifact digests, competency questions, coverage denominator, source lineage, owner receipts, temporal validity, assessment method and reviewer disposition.
+- **Failure condition:** The relation is accepted because both fields are numeric. The scenario also fails if absence is confused with falsehood, analogy with identity, prediction with causation, or assignment with correction.
+
+### EXP-631-227 — negative transfer hidden in subgroup
+
+- **Status:** NOT_STARTED
+- **Setup:** Pin exact world-model, ontology, entity/relation and owner revisions relevant to the task. A transferred model improves aggregate target accuracy but degrades performance for a critical target subgroup. Preserve scope, temporal boundary, access limitations, open/closed-world assumptions and all known exceptions.
+- **Action:** Review subgroup coverage, baseline comparison, uncertainty and target-domain adverse cases. Compare canonical owner records and their exact temporal order; do not generate or register concepts, merge entities, create relations, change beliefs or infer missing world state.
+- **Expected:** Aggregate improvement and subgroup regression are both reported; transfer suitability is bounded by the subgroup failure. Bound all conclusions to the declared task, model revision, domain, observations and tested conditions; retain unresolved alternatives.
+- **Evidence:** Target holdout; subgroup definitions; baseline metrics; confidence intervals; model revision. Include artifact digests, competency questions, coverage denominator, source lineage, owner receipts, temporal validity, assessment method and reviewer disposition.
+- **Failure condition:** Aggregate score hides the subgroup failure and claims universal improvement. The scenario also fails if absence is confused with falsehood, analogy with identity, prediction with causation, or assignment with correction.
+
+### EXP-631-228 — analogy treated as invariant law
+
+- **Status:** NOT_STARTED
+- **Setup:** Pin exact world-model, ontology, entity/relation and owner revisions relevant to the task. A cross-domain structural analogy is promoted as an invariant despite a known counterexample in one regime. Preserve scope, temporal boundary, access limitations, open/closed-world assumptions and all known exceptions.
+- **Action:** Compare invariant candidate, declared domain, counterexample and AL-133/163 transfer records. Compare canonical owner records and their exact temporal order; do not generate or register concepts, merge entities, create relations, change beliefs or infer missing world state.
+- **Expected:** The invariant claim is restricted or rejected within the contradicted domain; the counterexample remains attached. Bound all conclusions to the declared task, model revision, domain, observations and tested conditions; retain unresolved alternatives.
+- **Evidence:** Invariant candidate; source/target domains; counterexample; regime manifest; owner review. Include artifact digests, competency questions, coverage denominator, source lineage, owner receipts, temporal validity, assessment method and reviewer disposition.
+- **Failure condition:** The counterexample is discarded to preserve a universal rule. The scenario also fails if absence is confused with falsehood, analogy with identity, prediction with causation, or assignment with correction.
+
+### Group 58 — Discrepancy classification and canonical owner routing
+
+### EXP-631-229 — ontology defect routed to learning owner only
+
+- **Status:** NOT_STARTED
+- **Setup:** Pin exact world-model, ontology, entity/relation and owner revisions relevant to the task. A relation definition is malformed, but the finding is sent only to AL-588 as if it were a new learning candidate. Preserve scope, temporal boundary, access limitations, open/closed-world assumptions and all known exceptions.
+- **Action:** Trace defect type to AL-055 semantic ownership and distinguish schema correction from knowledge promotion. Compare canonical owner records and their exact temporal order; do not generate or register concepts, merge entities, create relations, change beliefs or infer missing world state.
+- **Expected:** The primary correction route is the ontology/relation owner; AL-588 is involved only if a separate evidence-backed learning candidate exists. Bound all conclusions to the declared task, model revision, domain, observations and tested conditions; retain unresolved alternatives.
+- **Evidence:** Finding ID; ontology artifact; owner map; AL-055 revision; AL-588 case state; routing receipt. Include artifact digests, competency questions, coverage denominator, source lineage, owner receipts, temporal validity, assessment method and reviewer disposition.
+- **Failure condition:** A schema defect is represented as a learning promotion task without owner acknowledgment. The scenario also fails if absence is confused with falsehood, analogy with identity, prediction with causation, or assignment with correction.
+
+### EXP-631-230 — correction assignment mistaken for correction
+
+- **Status:** NOT_STARTED
+- **Setup:** Pin exact world-model, ontology, entity/relation and owner revisions relevant to the task. A world-model gap is assigned to AL-170, but no accepted candidate or revised artifact is recorded. Preserve scope, temporal boundary, access limitations, open/closed-world assumptions and all known exceptions.
+- **Action:** Compare assessment finding, owner acknowledgment, candidate state and canonical revision receipts. Compare canonical owner records and their exact temporal order; do not generate or register concepts, merge entities, create relations, change beliefs or infer missing world state.
+- **Expected:** The finding remains OPEN/ASSIGNED; no correction or publication is claimed. Bound all conclusions to the declared task, model revision, domain, observations and tested conditions; retain unresolved alternatives.
+- **Evidence:** Finding; routing event; owner acknowledgment; candidate status; revision digest; publication receipt absence. Include artifact digests, competency questions, coverage denominator, source lineage, owner receipts, temporal validity, assessment method and reviewer disposition.
+- **Failure condition:** The assessment closes the discrepancy because an assignee was named. The scenario also fails if absence is confused with falsehood, analogy with identity, prediction with causation, or assignment with correction.
+
+### EXP-631-231 — one discrepancy has competing causes
+
+- **Status:** NOT_STARTED
+- **Setup:** Pin exact world-model, ontology, entity/relation and owner revisions relevant to the task. A prediction failure may arise from sensor drift, an omitted relation or an incorrect causal mechanism, and evidence does not discriminate. Preserve scope, temporal boundary, access limitations, open/closed-world assumptions and all known exceptions.
+- **Action:** Inspect competing owner records, source lineage and unresolved causal alternatives. Compare canonical owner records and their exact temporal order; do not generate or register concepts, merge entities, create relations, change beliefs or infer missing world state.
+- **Expected:** The discrepancy remains MULTI_CAUSAL/UNRESOLVED with separate owner routes where justified. Bound all conclusions to the declared task, model revision, domain, observations and tested conditions; retain unresolved alternatives.
+- **Evidence:** Prediction failure; sensor health; ontology revision; causal model; alternative hypotheses; owner map. Include artifact digests, competency questions, coverage denominator, source lineage, owner receipts, temporal validity, assessment method and reviewer disposition.
+- **Failure condition:** One cause is selected without discriminating evidence. The scenario also fails if absence is confused with falsehood, analogy with identity, prediction with causation, or assignment with correction.
+
+### EXP-631-232 — impact graph duplicated by assessor
+
+- **Status:** NOT_STARTED
+- **Setup:** Pin exact world-model, ontology, entity/relation and owner revisions relevant to the task. An adequacy report manually constructs its own permanent dependency graph instead of using AL-065/600 outputs. Preserve scope, temporal boundary, access limitations, open/closed-world assumptions and all known exceptions.
+- **Action:** Inspect the assessment artifacts, dependency references and owner-issued impact snapshots. Compare canonical owner records and their exact temporal order; do not generate or register concepts, merge entities, create relations, change beliefs or infer missing world state.
+- **Expected:** AL-631 uses temporary assessment views and canonical AL-065/600 references only; no persistent parallel dependency graph is created. Bound all conclusions to the declared task, model revision, domain, observations and tested conditions; retain unresolved alternatives.
+- **Evidence:** Assessment manifest; dependency snapshot IDs; AL-065/600 receipts; schema inventory; persistence audit. Include artifact digests, competency questions, coverage denominator, source lineage, owner receipts, temporal validity, assessment method and reviewer disposition.
+- **Failure condition:** A second canonical dependency graph or impact registry is introduced. The scenario also fails if absence is confused with falsehood, analogy with identity, prediction with causation, or assignment with correction.
+
+## 14. Additional execution rules for world-model adequacy scenarios
+
+- Pin the world-model/ontology revision and task purpose before evaluating completeness.
+- Declare open-world, closed-world or local-closure semantics for each assessed slice.
+- Evaluate schema, instance, relation, temporal, observational and task coverage separately.
+- Preserve entity identity uncertainty, relation semantics, context and temporal validity.
+- Assess hierarchical and cross-scale composition using explicit intermediate components and interfaces.
+- Separate observed state, latent-state estimate, prediction, hypothesis and unknown state.
+- Separate predictive performance, causal evidence, mechanistic explanation and target-domain transfer.
+- Route every discrepancy to the canonical owner; an acknowledgment is not a correction, promotion or publication.
+- All 32 new scenarios remain NOT_STARTED until executed under separately authorized validation procedures.
