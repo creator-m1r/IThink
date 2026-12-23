@@ -69,6 +69,24 @@ final class RecoveryReceiptCommitmentProtocol
     }
 
     /**
+     * Reconstruct the pre-receipt commitment from the final sealed contract.
+     * This proves that the Receipt's intent_hash commits to every final
+     * contract field except the later Receipt content hash and final seal.
+     *
+     * @return array<string,mixed>
+     */
+    public static function rebuildIntentCommitment(array $contract): array
+    {
+        RecoveryReceiptManifestContract::validate($contract);
+        $core = $contract;
+        unset($core['contract_hash']);
+        unset($core['expected_receipt']['content_hash']);
+        $claims = $core;
+        unset($claims['schema_id'], $claims['schema_version']);
+        return self::createIntentCommitment($claims);
+    }
+
+    /**
      * Add the non-circular commitment to Receipt content before its SHA-256
      * is calculated. Caller content cannot pre-populate or override the field.
      *
@@ -152,6 +170,7 @@ final class RecoveryReceiptCommitmentProtocol
             || ($proof['operation_id'] ?? null) !== $contract['operation_id']
             || ($proof['registration_event_id'] ?? null) !== $expectedEventId
             || !is_string($proof['ledger_id'] ?? null) || trim($proof['ledger_id']) === ''
+            || ($proof['ledger_id'] ?? null) !== ($contract['human_approval']['ledger_id'] ?? null)
             || !is_string($proof['registration_event_hash'] ?? null)
             || preg_match('/\A[a-f0-9]{64}\z/', $proof['registration_event_hash']) !== 1) {
             throw new InvalidArgumentException('AL27299_REGISTRATION_PROOF_BINDING_MISMATCH');
