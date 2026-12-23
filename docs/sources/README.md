@@ -455,3 +455,8 @@ Research index registration
 ## Research 216 — Canonical Snapshot Guarantee Conformance and Drift Assurance
 
 - [Research 216](216_CANONICAL_SNAPSHOT_GUARANTEE_CONFORMANCE_AND_DRIFT.md) — 10 sources on consistency models, operation histories, causal consistency, linearizability, distributed snapshots and independent conformance testing; AL-AR04-628.
+
+
+## Research 217 — Cross-Owner Causal Lineage Propagation and Dependency-Closed Visibility
+
+- [Research 217](217_CROSS_OWNER_CAUSAL_LINEAGE_PROPAGATION_AND_VISIBILITY.md) — 10 sources on cross-service causal consistency, causal lineage, distributed operation histories, happens-before, provenance and tracing boundaries; AL-AR04-629.
