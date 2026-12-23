@@ -189,3 +189,8 @@ Research index registration
 ## Research 112 — Active Perception, Attention and Information Acquisition
 
 - [Research 112 — Active Perception, Attention and Information Acquisition](112_ACTIVE_PERCEPTION_ATTENTION_AND_INFORMATION_ACQUISITION.md) — 12 references on active sensing, information seeking, attention, active learning, expected information gain, source selection, experimental design and acquisition policy.
+
+
+## Research 113 — Memory Formation, Consolidation, Retrieval and Forgetting Governance
+
+- [Research 113 — Memory Formation, Consolidation, Retrieval and Forgetting Governance](113_MEMORY_FORMATION_CONSOLIDATION_RETRIEVAL_AND_FORGETTING_GOVERNANCE.md) — 12 references on episodic and semantic memory, consolidation, reconstructive retrieval, reconsolidation, forgetting and long-term memory evaluation.
