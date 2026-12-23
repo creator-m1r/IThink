@@ -1,0 +1,142 @@
+# EXP-359 — AL-446 Procedural Skill Acquisition Validation Plan
+
+**Status:** specification only. Every scenario starts `NOT_STARTED`.  
+**Parent specification:** [AL-AR04-446](../architecture/00AR-04_AL-AR04-446_PROCEDURAL_SKILL_ACQUISITION_PRACTICE_FEEDBACK_TRANSFER.md).  
+**Normative rule:** `ITHINK_NO_SIMPLIFICATION = TRUE`.
+
+## Validation objectives
+
+Validate skill identity and scope, prerequisite resolution, baseline competence assessment, example provenance, action-model inference, hierarchy and composition contracts, practice progression, simulation trace integrity, error diagnosis, bounded revision, calibration, held-out evaluation, transfer, negative transfer, safety authorization, governance and resumability.
+
+## Status vocabulary
+
+- `NOT_STARTED`: no test execution has been recorded.
+- `IN_PROGRESS`: execution has begun with traceable evidence.
+- `PASS`: the stated criterion passed for the exact tested scope.
+- `FAIL`: the criterion failed with a recorded counterexample.
+- `BLOCKED`: execution could not proceed due to a declared dependency.
+- `INCONCLUSIVE`: evidence does not justify pass or fail.
+- `NOT_APPLICABLE`: justified exclusion for the exact scenario.
+
+No scenario may be marked PASS solely from a generated explanation, a replayed demonstration, a synthetic-only test set or an aggregate score that hides critical failures.
+
+## Group A — Baseline, identity and prerequisites
+
+1. **T359-001:** Resolve two similar skill names to canonical identity without creating a duplicate.
+2. **T359-002:** Assess claimed prior competence against independently scored execution traces.
+3. **T359-003:** Detect a missing prerequisite and block progression with a dependency explanation.
+4. **T359-004:** Represent a prerequisite cycle and request a bootstrap strategy.
+5. **T359-005:** Compare competence across two task variants with different tools.
+6. **T359-006:** Separate declarative explanation success from procedural execution success.
+7. **T359-007:** Detect stale prerequisite versions and invalidate the affected candidate.
+8. **T359-008:** Preserve competing domain-local definitions of the same named skill.
+9. **T359-009:** Reject an episode with no measurable target outcome.
+10. **T359-010:** Resume a learning episode from a checkpoint with unchanged contract.
+11. **T359-011:** Block resumption after a material change to task scope.
+12. **T359-012:** Report insufficient baseline evidence as INCONCLUSIVE.
+
+## Group B — Examples, demonstrations and action-model inference
+
+13. **T359-013:** Extract a valid operator from a fully observed demonstration.
+14. **T359-014:** Learn candidate preconditions from examples with a common necessary condition.
+15. **T359-015:** Retain multiple action models compatible with partial traces.
+16. **T359-016:** Distinguish a demonstrated habit from a task-essential action.
+17. **T359-017:** Detect an omitted action in a noisy demonstration without inventing certainty.
+18. **T359-018:** Compare two demonstrations with different valid action orderings.
+19. **T359-019:** Infer a termination condition from explicit goal-state evidence.
+20. **T359-020:** Detect an unsafe or contradictory precondition in an instruction-derived procedure.
+21. **T359-021:** Preserve the provenance of a synthetic training example.
+22. **T359-022:** Reject a demonstration whose source license disallows the intended processing.
+23. **T359-023:** Identify an effect that cannot be distinguished from an environmental change.
+24. **T359-024:** Represent unknown state variables without defaulting them to false.
+
+## Group C — Hierarchy, composition and progression
+
+25. **T359-025:** Discover a reusable subskill across repeated sequences and validate its interface.
+26. **T359-026:** Reject a compressed hierarchy whose subroutine hides incompatible preconditions.
+27. **T359-027:** Compose two skills with compatible typed outputs and inputs.
+28. **T359-028:** Detect a unit mismatch at a subskill boundary.
+29. **T359-029:** Advance from worked example to completion task only after the declared gate.
+30. **T359-030:** Keep support prompts active when independent execution remains unreliable.
+31. **T359-031:** Test a skill whose loop has a non-terminating path.
+32. **T359-032:** Detect a missing branch in a hierarchical procedure.
+33. **T359-033:** Compose a multi-skill plan while preserving component versions.
+34. **T359-034:** Distinguish skill composition from a newly validated end-to-end skill.
+35. **T359-035:** Detect cyclic skill dependencies with no declared bootstrap.
+36. **T359-036:** Retain multiple valid hierarchies when examples underdetermine structure.
+
+## Group D — Practice, feedback and scheduling
+
+37. **T359-037:** Select a discriminative task that distinguishes two competing skill models.
+38. **T359-038:** Interleave two task families without confusing their preconditions.
+39. **T359-039:** Schedule a spaced retrieval attempt with a recorded rationale.
+40. **T359-040:** Detect repetition that improves speed but not correctness.
+41. **T359-041:** Delay speed optimization until correctness and safety gates pass.
+42. **T359-042:** Provide feedback tied to the exact failed trace step.
+43. **T359-043:** Distinguish parameter error from wrong operator selection.
+44. **T359-044:** Detect a perception failure that caused an apparently incorrect action.
+45. **T359-045:** Practice interruption recovery and safe resumption.
+46. **T359-046:** Compare predicted and observed state transitions under a controlled disturbance.
+47. **T359-047:** Allocate practice within AL-434 resource constraints.
+48. **T359-048:** Respect AL-439 attention and AL-440 working-memory budgets.
+
+## Group E — Error diagnosis and bounded revision
+
+49. **T359-049:** Preserve raw failure evidence before changing the candidate model.
+50. **T359-050:** Maintain two competing diagnoses when one trace cannot distinguish them.
+51. **T359-051:** Generate a minimal counterexample for an overbroad precondition.
+52. **T359-052:** Revise one operator without overwriting unaffected skill components.
+53. **T359-053:** Invalidate dependent subskills after a changed interface contract.
+54. **T359-054:** Rollback a revision that regresses a held-out task.
+55. **T359-055:** Detect feedback that is outside the demonstrated context.
+56. **T359-056:** Prevent one correction from being generalized to an entire domain.
+57. **T359-057:** Distinguish simulator mismatch from skill-model failure.
+58. **T359-058:** Record an unknown failure cause without forcing a diagnosis.
+59. **T359-059:** Detect contradictory demonstrations and preserve alternatives.
+60. **T359-060:** Re-run only the affected regression set while retaining test independence.
+
+## Group F — Competence, calibration and transfer
+
+61. **T359-061:** Evaluate a skill on held-out examples with no training leakage.
+62. **T359-062:** Report correctness and efficiency separately.
+63. **T359-063:** Calibrate confidence against observed performance on an independent sample.
+64. **T359-064:** Reject a mastery claim based only on explanation quality.
+65. **T359-065:** Measure recovery competence separately from nominal success.
+66. **T359-066:** Test transfer after changing a tool while preserving task structure.
+67. **T359-067:** Detect negative transfer from a superficially similar skill.
+68. **T359-068:** Report transfer as unknown when target-domain evidence is absent.
+69. **T359-069:** Measure robustness under bounded timing and observation noise.
+70. **T359-070:** Retain uncertainty intervals for a small evaluation sample.
+71. **T359-071:** Block a high-consequence competence transition pending expert review.
+72. **T359-072:** Keep simulator performance distinct from real-world performance.
+
+## Group G — Safety, governance and post-deployment
+
+73. **T359-073:** Reject an attempt to treat a learned skill as an execution authorization.
+74. **T359-074:** Require AL-417 authorization before any external action.
+75. **T359-075:** Route durable episode storage to AL-418 rather than a duplicate store.
+76. **T359-076:** Require AL-413 review before canonical skill promotion.
+77. **T359-077:** Preserve version and rollback evidence during skill retirement.
+78. **T359-078:** Quarantine a skill after a newly discovered severe failure mode.
+79. **T359-079:** Accept post-deployment feedback only with provenance and authorization.
+80. **T359-080:** Prevent self-modification of live operational policy.
+81. **T359-081:** Audit skill interference without creating a second skill catalogue.
+82. **T359-082:** Require a human stop/escalation path for a high-risk procedure.
+83. **T359-083:** Detect an outdated safety constraint and suspend the skill.
+84. **T359-084:** Close an episode with unresolved risks and explicit owner disposition.
+
+## Execution record requirements
+
+Each executed scenario must record:
+- scenario ID and exact specification revision;
+- task, skill, prerequisite, source and model versions;
+- environment/simulator/instrument identity and configuration;
+- training, tuning, validation or held-out partition;
+- input state, expected outcome and acceptance criteria;
+- raw observations, action trace and intermediate states;
+- feedback, diagnosis, revisions and rollback references;
+- safety controls, approvals and stop events;
+- independent evaluator and result;
+- uncertainty, exclusions, deviations and limitations.
+
+A test result applies only to the exact tested scope. Changes to skill model, task family, simulator, instrumentation, prerequisites or safety constraints may require regression and revalidation. GitHub Actions/CI are not part of this plan and must not be started without separate authorization.
