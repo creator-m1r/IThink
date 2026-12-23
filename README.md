@@ -1343,3 +1343,12 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Не создаёт второй граф зависимостей, хранилище, scheduler или invalidation engine. Повторно использует владельцев AL-065, AL-272-65/76, AL-130, AL-334, AL-129, AL-330, ALG-LOGIC-005 и ALG-EXPR-DEP-001 и существующие PHP-компоненты.
 - Research 54: `docs/sources/54_CROSS_PROCESS_DEPENDENCY_INTEGRITY_INCREMENTAL_REASONING_AND_PROVENANCE.md`.
 - EXP-267: 84 scenarios, NOT_STARTED. Owner review, API/schema inspection, implementation, fixtures, tests and independent validation не выполнены. GitHub Actions/CI не запускались.
+
+## AL-AR04-356 — End-to-End Cognitive Execution Semantics & Cross-Owner Conformance Audit
+
+- Спецификация: `docs/architecture/00AR-04_AL-AR04-356_END_TO_END_COGNITIVE_EXECUTION_SEMANTICS_AND_CROSS_OWNER_CONFORMANCE_AUDIT.md`.
+- 36 алгоритмов AL356.01–AL356.36; 44 инварианта INV356-01–INV356-44; 10 transient read-only projections; EXP-268 содержит 84 сценария T268-001–T268-084.
+- AL-356 — read-only audit of end-to-end execution conformance across goal/plan pinning, lifecycle events, guarded transitions, parent/child ownership, join policies, partial results, cancellation, failure/retry/idempotency, causal ordering, state snapshots, checkpoint/replay, runtime monitor coverage, safety/liveness, recovery, result synthesis and human intervention.
+- Не создаёт второй runtime, scheduler, orchestrator, state machine, event bus, task registry, trace store, cancellation service или recovery engine. Проверяет композицию владельцев AL-008/028/029/076/129/130/187/322/012/073.
+- Research 55: `docs/sources/55_COGNITIVE_EXECUTION_SEMANTICS_STRUCTURED_CONCURRENCY_DETERMINISM_AND_RUNTIME_VERIFICATION.md`.
+- EXP-268: 84 scenarios, NOT_STARTED. Owner review, API/schema inspection, implementation, fixtures, tests and independent validation не выполнены. GitHub Actions/CI не запускались.

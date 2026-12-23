@@ -111,3 +111,5 @@
 - [53_SELF_MODEL_CLAIM_FIDELITY_INTROSPECTION_LIMITS_AND_INDEPENDENT_VALIDATION.md](53_SELF_MODEL_CLAIM_FIDELITY_INTROSPECTION_LIMITS_AND_INDEPENDENT_VALIDATION.md) — functional introspection limits, behavioral self-modeling, metacognitive evaluation and independent validation; AL-AR04-354.
 
 - [54_CROSS_PROCESS_DEPENDENCY_INTEGRITY_INCREMENTAL_REASONING_AND_PROVENANCE.md](54_CROSS_PROCESS_DEPENDENCY_INTEGRITY_INCREMENTAL_REASONING_AND_PROVENANCE.md) — incremental Datalog maintenance, dependency scheduling, observed input reads, typed information graphs and provenance-guided localization; AL-AR04-355.
+
+- [55_COGNITIVE_EXECUTION_SEMANTICS_STRUCTURED_CONCURRENCY_DETERMINISM_AND_RUNTIME_VERIFICATION.md](55_COGNITIVE_EXECUTION_SEMANTICS_STRUCTURED_CONCURRENCY_DETERMINISM_AND_RUNTIME_VERIFICATION.md) — формальная семантика workflow, structured concurrency, cooperative cancellation, deterministic execution and runtime verification; AL-AR04-356.
