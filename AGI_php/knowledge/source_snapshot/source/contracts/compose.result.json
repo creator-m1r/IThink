@@ -1,0 +1,26 @@
+{
+ "name": "compose.result",
+ "version": 1,
+ "provider": "RitaCompose (containing | compare | similar)",
+ "consumers": [
+  "инструменты исследования",
+  "задачи сознания"
+ ],
+ "about": "Результат исследования состава: вид вопроса и ответ — группы содержащих, сравнение (общее, только у A, только у B, сходство, глубина расхождения) или похожие.",
+ "shape": {
+  "type": "object",
+  "fields": {
+   "ask": {
+    "type": "enum",
+    "values": [
+     "containing",
+     "compare",
+     "similar"
+    ]
+   },
+   "result": {
+    "type": "any"
+   }
+  }
+ }
+}

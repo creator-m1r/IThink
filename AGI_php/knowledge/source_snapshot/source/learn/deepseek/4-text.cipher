@@ -1,0 +1,112 @@
+@ ds_text.php
+F1 tx_tables out:str -> map ; правила токенизатора из SQL в память один раз: словарь токен → номер и обратно, ранги слияний, особые токены, образцы разбиения, байты ↔ символы byte-level
+  d = db_open(out + "/ds.sqlite")
+  vocab = {}
+  back = {}
+  for r in db_query(d, "SELECT id, token FROM ds_vocab", []) {
+  vocab[str(r["token"])] = int(r["id"])
+  back[str(r["id"])] = str(r["token"])
+  }
+  rank = {}
+  for r in db_query(d, "SELECT rank, pair FROM ds_merge", []) { rank[str(r["pair"])] = int(r["rank"]) }
+  special = {}
+  alts = []
+  for r in db_query(d, "SELECT id, content FROM ds_special ORDER BY length(content) DESC", []) {
+  special[str(r["content"])] = int(r["id"])
+  alts.push(regex_quote(str(r["content"])))
+  }
+  pre = []
+  for r in db_query(d, "SELECT pattern FROM ds_pretok ORDER BY step", []) { pre.push(str(r["pattern"])) }
+  bm = []
+  for b in 0..256 { bm.push(-1) }
+  for b in 33..127 { bm[b] = b }
+  for b in 161..173 { bm[b] = b }
+  for b in 174..256 { bm[b] = b }
+  n = 0
+  for b in 0..256 {
+  if bm[b] < 0 {
+  bm[b] = 256 + n
+  n += 1
+  }
+  }
+  chars = []
+  unb = {}
+  for b in 0..256 {
+  chars.push(chr_u(bm[b]))
+  unb[chr_u(bm[b])] = b
+  }
+  return {"vocab": vocab, "back": back, "rank": rank, "special": special, "alt": alts.join("|"), "pre": pre, "chars": chars, "unbytes": unb}
+F2 tx_bpe word:str rank:map vocab:map -> list ; слияния BPE: пока есть соседняя пара из таблицы рангов — сливается пара с наименьшим рангом (все её вхождения слева направо); итог — номера токенов
+  syms = word.chars()
+  while syms.len > 1 {
+  best = -1
+  key = ""
+  for i in 0..syms.len - 1 {
+  pk = syms[i] + " " + syms[i + 1]
+  if rank.has(pk) {
+  rk = int(rank[pk])
+  if best < 0 or rk < best {
+  best = rk
+  key = pk
+  }
+  }
+  }
+  if best < 0 { break }
+  merged = []
+  i = 0
+  while i < syms.len {
+  if i < syms.len - 1 and syms[i] + " " + syms[i + 1] == key {
+  merged.push(syms[i] + syms[i + 1])
+  i += 2
+  } else {
+  merged.push(syms[i])
+  i += 1
+  }
+  }
+  syms = merged
+  }
+  ids = []
+  for s in syms { ids.push(int(vocab[s])) }
+  return ids
+F3 tx_encode text:str t:map -> list ; текст → номера: особые токены целиком; остальное — образцы разбиения по порядку (каждый делит все куски), байты UTF-8 → символы byte-level, слияния BPE
+  ids = []
+  chars = t["chars"]
+  for piece in regex_pieces(str(t["alt"]), text) {
+  if F6(t["special"], piece) {
+  ids.push(int(t["special"][piece]))
+  } else {
+  parts = [piece]
+  for pat in t["pre"] {
+  nxt = []
+  for p in parts {
+  for q in regex_pieces(str(pat), p) { nxt.push(q) }
+  }
+  parts = nxt
+  }
+  for p in parts {
+  w = ""
+  for b in u8_list(p) { w += str(chars[b]) }
+  for id in F2(w, t["rank"], t["vocab"]) { ids.push(id) }
+  }
+  }
+  }
+  return ids
+F4 tx_decode ids:list t:map -> str ; номера → текст: особый токен — как есть, обычный — символы byte-level обратно в байты UTF-8
+  back = t["back"]
+  unb = t["unbytes"]
+  res = ""
+  bs = []
+  for id in ids {
+  tok = str(back[str(id)])
+  if F6(t["special"], tok) {
+  res += bytes_str(bs) + tok
+  bs = []
+  } else {
+  for ch in tok.chars() { bs.push(int(unb[ch])) }
+  }
+  }
+  return res + bytes_str(bs)
+F5 tx_chat system:str user:str -> str ; шаблон разговора DeepSeek-R1-0528 (chat_template): начало текста, системный текст, <｜User｜> вопрос <｜Assistant｜>
+  return "<｜begin▁of▁sentence｜>" + system + "<｜User｜>" + user + "<｜Assistant｜>"
+F6 tx_is_special special:map piece:str -> bool ; кусок текста — особый токен целиком (ключ в таблице особых)
+  return special.has(piece)

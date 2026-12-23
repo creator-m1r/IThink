@@ -1,0 +1,140 @@
+@ mind_ling_n_code.php
+
+F1 ln_code d:any unit:map -> list ; собрать лексические строки для слова и паремиологические строки для единицы
+  kind = str(unit.get_or("kind", "word"))
+  label = str(unit.get_or("label", "w1"))
+  text = str(unit.get_or("text", ""))
+  out = []
+  if kind == "word" {
+  raw = text.lower().trim().replace("ё", "е")
+  lemma = raw
+  parts = unit.get_or("parts", [])
+  if parts.len > 0 and str(parts[0].get_or("lemma", "")) != "" { lemma = str(parts[0]["lemma"]).lower().trim().replace("ё", "е") }
+   fallback = F2(d, lemma)
+   lex = db_query(d, "SELECT stock, origin, register FROM rita_ling_n_lexeme WHERE lemma = ? LIMIT 1", [lemma])
+  layer = db_query(d, "SELECT layer, feature FROM rita_ling_n_layer WHERE word = ? LIMIT 1", [lemma])
+  origin = db_query(d, "SELECT origin FROM rita_ling_n_origin WHERE word = ? LIMIT 1", [lemma])
+   stock = str(fallback.get_or("stock", "?")); origin_name = str(fallback.get_or("origin", "?")); register = str(fallback.get_or("register", "?"))
+  if layer.len > 0 { stock = str(layer[0]["layer"]) }
+   if lex.len > 0 { if stock == "?" { stock = str(lex[0]["stock"]) }; if origin_name == "?" { origin_name = str(lex[0]["origin"]) }; register = str(lex[0]["register"]) }
+  if origin.len > 0 { origin_name = str(origin[0]["origin"]) }
+  usage = db_query(d, "SELECT register FROM rita_ling_n_usage WHERE word = ? LIMIT 1", [lemma])
+  if usage.len > 0 { register = str(usage[0]["register"]) }
+  out.push("LEX " + label + ", " + lemma + ", " + stock + ", " + origin_name + ", " + register)
+  for row in db_query(d, "SELECT sense_no, type, gloss FROM rita_ling_n_sense WHERE word = ? ORDER BY sense_no", [lemma]) { out.push("SNS " + label + ", " + lemma + ", " + str(row["sense_no"]) + ", " + str(row["type"]) + ", " + str(row["gloss"])) }
+  for row in db_query(d, "SELECT kind, word1, word2, distinction FROM rita_ling_n_rel WHERE word1 = ? OR word2 = ? ORDER BY id", [lemma, lemma]) {
+  other = str(row["word2"]); if str(row["word1"]) != lemma { other = str(row["word1"]) }
+  out.push("REL " + label + ", " + str(row["kind"]) + ", " + other + ", " + str(row["distinction"]))
+  }
+   return out
+  }
+  if kind != "sentence" and kind != "text" and kind != "phrase" { return out }
+  return F5(d, label, text)
+; Examples: F1(db_open(":memory:"), {kind: "word", label: "w1", text: "лист"}) = ["LEX w1, лист, лист", "SNS w1, лист, 1, direct, зелёная часть растения с пластинкой и черешком"]
+ ; Examples: F1(db_open(":memory:"), {kind: "sentence", label: "s1", text: "Без труда не вытащишь и рыбку из пруда"}) = ["PRV s1, Без труда не вытащишь и рыбку из пруда, пословица, Результат требует усилий."]
+
+F2 ln_lex_fallback d:any word:str -> map ; классифицировать слово по карточке, частоте, спискам окраски и признакам происхождения
+  w = str(word).lower().trim().replace("ё", "е")
+  out = {stock: "?", origin: "исконное?", register: "нейтральное"}
+  if w == "" { return {stock: "?", origin: "?", register: "?"} }
+  layer = db_query(d, "SELECT layer FROM rita_ling_n_layer WHERE word = ? LIMIT 1", [w])
+  if layer.len > 0 { out["stock"] = str(layer[0]["layer"]) }
+  else {
+  ld = db_open("Rita/var/lang.sqlite")
+  freq = db_query(ld, "SELECT n FROM uni WHERE w = ? LIMIT 1", [w])
+  if freq.len > 0 { if int(freq[0]["n"]) >= 3 { out["stock"] = "активный" } else { out["stock"] = "пассивный?" } }
+  }
+  marks = db_query(d, "SELECT register FROM rita_ling_n_register WHERE word = ? LIMIT 1", [w])
+  if marks.len > 0 { out["register"] = str(marks[0]["register"]) }
+  exact = db_query(d, "SELECT origin FROM rita_ling_n_origin WHERE word = ? LIMIT 1", [w])
+  if exact.len > 0 { out["origin"] = str(exact[0]["origin"]) }
+  else {
+  for feature in db_query(d, "SELECT pattern, origin FROM rita_ling_n_origin_feature ORDER BY priority DESC, id", []) {
+  if regex_find(str(feature["pattern"]), w) != "" { out["origin"] = str(feature["origin"]); break }
+  }
+  }
+  return out
+; Examples: F2(db_open(":memory:"), "собака") = {stock: "активный", origin: "исконное?", register: "нейтральное"}
+; Examples: F2(db_open(":memory:"), "пюре") = {stock: "активный", origin: "заимствованное", register: "нейтральное"}
+
+F3 m_ln_lex ctx:map -> map ; разговорный маршрутизатор трёх запросов лексического слоя
+  dbp = str(ctx.get_or("db", ""))
+  if dbp == "" { return {} }
+  d = db_open(dbp)
+  text = str(ctx.get_or("text", "")).trim()
+  low = text.lower().replace("ё", "е")
+  intent = ""
+  if low.index("лексический разбор") >= 0 { intent = "lex" }
+  if low.index("это пословица или поговорка") >= 0 { intent = "paremia" }
+  if low.index("устаревшее ли слово") >= 0 { intent = "obsolete" }
+  if intent == "" { return {} }
+  word = text
+  p = text.index(":")
+  if p >= 0 { word = text.slice(p + 1, text.len).trim() }
+  if intent == "obsolete" and p < 0 { word = text.slice(20, text.len).trim() }
+  if intent == "paremia" { return {intent: intent, text: word, code: F1(d, {kind: "sentence", label: str(ctx.get_or("label", "s1")), text: word})} }
+  if intent == "obsolete" {
+  w = word.lower().trim().replace("ё", "е")
+  rows = db_query(d, "SELECT layer, replacement, feature FROM rita_ling_n_layer WHERE word = ? LIMIT 1", [w])
+  if rows.len == 0 { return {intent: intent, word: w, found: false, code: []} }
+  return {intent: intent, word: w, found: true, layer: str(rows[0]["layer"]), replacement: str(rows[0]["replacement"]), feature: str(rows[0]["feature"]), code: F1(d, {kind: "word", label: str(ctx.get_or("label", "w1")), text: w})}
+  }
+  w = word.lower().trim().replace("ё", "е")
+  rows = db_query(d, "SELECT lemma, content, functions, stock, origin, sphere, register FROM rita_ling_n_lexeme WHERE lemma = ? LIMIT 1", [w])
+  if rows.len == 0 { return {intent: intent, word: w, found: false, code: []} }
+  return {intent: intent, word: w, found: true, card: rows[0], code: F1(d, {kind: "word", label: str(ctx.get_or("label", "w1")), text: w})}
+
+F4 ln_lemmas d:any text:str -> list ; леммы слов текста по порядку (порт word, первая разбор-лемма; знаки препинания — разделители)
+  t = text.lower().replace("ё", "е")
+  for mark in ".,!?;:()[]{}«»\"'—–" { t = t.replace(mark, " ") }
+  out = []
+  for token in t.split(" ") {
+  w = str(token).trim()
+  if w == "" { continue }
+  lemma = w
+  parsed = rita_port("word", {word: w})
+  if parsed.len > 0 and str(parsed[0].get_or("lemma", "")) != "" { lemma = str(parsed[0]["lemma"]).lower().replace("ё", "е") }
+  out.push(lemma)
+  }
+  return out
+
+F6 ln_seq_match have:list want:list gap:int -> bool ; леммы выражения встречаются в тексте по порядку; между соседними — не больше gap вставленных слов (бил весь день баклуши = бить баклуши)
+  if want.len == 0 { return false }
+  for start in 0..have.len {
+  if have[start] != want[0] { continue }
+  pos = start
+  ok = true
+  for k in 1..want.len {
+  found = -1
+  limit = pos + gap + 1
+  if limit >= have.len { limit = have.len - 1 }
+  for j in (pos + 1)..(limit + 1) { if found < 0 and have[j] == want[k] { found = j } }
+  if found < 0 { ok = false; break }
+  pos = found
+  }
+  if ok { return true }
+  }
+  return false
+
+F5 ln_paremia_match d:any label:str text:str -> list ; фразеологизмы и паремии единицы текста: леммы выражений из rita_ling_n_paremia кэшируются в rita_ling_n_paremia_lem (производные данные, строятся один раз), совпадение — по порядку лемм с допуском двух вставленных слов; одно выражение — одна строка
+  out = []
+  if db_query(d, "SELECT name FROM sqlite_master WHERE name = 'rita_ling_n_paremia'", []).len == 0 { return out }
+  db_exec(d, "CREATE TABLE IF NOT EXISTS rita_ling_n_paremia_lem (id TEXT PRIMARY KEY, expression TEXT NOT NULL, lemmas TEXT NOT NULL)", [])
+  if db_query(d, "SELECT id FROM rita_ling_n_paremia_lem LIMIT 1", []).len == 0 or db_query(d, "SELECT p.id FROM rita_ling_n_paremia p LEFT JOIN rita_ling_n_paremia_lem l ON l.id = p.id AND l.expression = p.expression WHERE l.id IS NULL LIMIT 1", []).len > 0 {
+  for row in db_query(d, "SELECT id, expression FROM rita_ling_n_paremia", []) {
+  db_exec(d, "REPLACE INTO rita_ling_n_paremia_lem (id, expression, lemmas) VALUES (?, ?, ?)", [str(row["id"]), str(row["expression"]), F4(d, str(row["expression"])).join(" ")])
+  }
+  }
+  have = F4(d, text)
+  seen = {}
+  for row in db_query(d, "SELECT p.expression, p.kind, p.meaning, p.asm_mnem, l.lemmas FROM rita_ling_n_paremia p JOIN rita_ling_n_paremia_lem l ON l.id = p.id ORDER BY LENGTH(p.expression) DESC", []) {
+  want = []
+  for x in str(row["lemmas"]).split(" ") { if str(x) != "" { want.push(str(x)) } }
+  if want.len < 2 { continue }
+  if seen.has(str(row["lemmas"])) { continue }
+  if F6(have, want, 2) {
+  seen[str(row["lemmas"])] = true
+  out.push(str(row["asm_mnem"]) + " " + label + ", " + str(row["expression"]) + ", " + str(row["kind"]) + ", " + str(row["meaning"]))
+  }
+  }
+  return out

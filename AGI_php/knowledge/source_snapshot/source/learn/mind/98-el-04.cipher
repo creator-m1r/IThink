@@ -1,0 +1,90 @@
+@ mind_el_hazard.php
+A bl_equiv
+A bl_vars
+A bl_sets
+A lg_norm
+A lg_rpn
+A lg_eval
+
+F1 el_term_literals term:str -> map ; разобрать произведение в карту переменная -> отрицание
+  lits = {}
+  body = str(term).replace("(", "").replace(")", "")
+  for raw in body.split("&") {
+  lit = str(raw).trim()
+  if lit == "" { next }
+  neg = false
+  if lit.slice(0, 1) == "!" { neg = true; lit = lit.slice(1, lit.len).trim() }
+  if lit != "" { lits[lit] = neg }
+  }
+  return lits
+
+F2 el_consensus left:str right:str -> str ; консенсус двух произведений: общий набор без одной противоположной переменной
+  a = F1(left)
+  b = F1(right)
+  opposite = 0
+  out = []
+  for k in a.keys() {
+  key = str(k)
+  if b.has(key) {
+  if a[key] != b[key] { opposite = opposite + 1 }
+  if opposite > 1 { return "" }
+  }
+  if !b.has(key) { if a[key] { out.push("!" + key) } else { out.push(key) } }
+  }
+  for k in b.keys() {
+  key = str(k)
+  if !a.has(key) { if b[key] { out.push("!" + key) } else { out.push(key) } }
+  }
+  if opposite != 1 { return "" }
+  return out.sorted().join("&")
+
+F3 el_term_value term:str assignment:map -> bool ; значение произведения на наборе входов
+  rpn = lg_rpn(lg_norm(str(term)))
+  if rpn.len == 0 { return false }
+  return lg_eval(rpn, assignment) == 1
+
+F4 el_hazard e:str -> map ; статический риск SOP и равносильная формула с добавленными термами согласования
+  expression = str(e).upper().trim()
+  rpn = lg_rpn(lg_norm(expression))
+  if rpn.len == 0 { return {ok: false, risk: false, formula: expression, equivalent: false, consensus: []} }
+  vars = bl_vars(rpn)
+  sets = bl_sets(vars)
+  terms = []
+  for raw in expression.replace("(", "").replace(")", "").split("|") {
+  term = str(raw).trim()
+  if term != "" { terms.push(term) }
+  }
+  risk = false
+  for i in 0..sets.len {
+  for j in 0..sets.len {
+  if j > i {
+  left = sets[i]
+  right = sets[j]
+  different = 0
+  for v in vars { if int(left[str(v)]) != int(right[str(v)]) { different = different + 1 } }
+  if different == 1 and lg_eval(rpn, left) == 1 and lg_eval(rpn, right) == 1 {
+  shared = false
+  for term in terms { if F3(str(term), left) and F3(str(term), right) { shared = true } }
+  if !shared { risk = true }
+  }
+  }
+  }
+  }
+  consensus = []
+  seen = {}
+  for i in 0..terms.len {
+  for j in 0..terms.len {
+  if j > i {
+  term = F2(str(terms[i]), str(terms[j]))
+  if term != "" and !seen.has(term) { seen[term] = 1; consensus.push(term) }
+  }
+  }
+  }
+  formula = expression
+  if consensus.len > 0 { formula = expression + "|" + consensus.join("|") }
+  return {ok: true, risk: risk, formula: formula, equivalent: bl_equiv(expression, formula), consensus: consensus}
+
+F5 el_reset d:any -> map ; сбросить известные состояния включаемойся машины в безопасное начальное состояние
+  rows = db_query(d, "SELECT name FROM rita_el_state ORDER BY name", [])
+  db_exec(d, "UPDATE rita_el_state SET state = 0, level = 0, at = datetime('now')", [])
+  return {ok: true, count: rows.len, state: 0}

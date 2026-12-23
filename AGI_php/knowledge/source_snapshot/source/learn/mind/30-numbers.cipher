@@ -1,0 +1,100 @@
+@ mind_numbers.php
+A c_context
+A c_fail
+A wy_item
+F1 nu_prop text:str -> map ; числовой вопрос о предмете (план 93, 1.2.16): {p, unit, what} — высота, население, площадь, длина, масса, диаметр, плотность, температуры плавления и кипения
+  t = text.trim().replace("?", "").trim()
+  ps = [["(?i)^(какова |какая )?(высота|высоту) (над уровнем моря )?(горы |вершины |вулкана )?", "elevation", "м"], ["(?i)^(какой |сколько )?(высоты|высок[аоийя]*) (гора |вершина )?", "elevation", "м"], ["(?i)^(какое |сколько )?(население|жителей|людей живет|человек живет)( в| у)? ", "population", "чел."], ["(?i)^(какова |какая )?(площадь)( у)? ", "area", "км²"], ["(?i)^(какова |какая )?(длина|протяж[её]нность)( у)?( реки)? ", "length", "км"], ["(?i)^(какова |какая )?(масса|вес)( у)? ", "mass", "кг"], ["(?i)^(какой |каков )?(диаметр|поперечник)( у)? ", "diameter", "км"], ["(?i)^(какова |какая )?(плотность)( у)? ", "density", "кг/м³"], ["(?i)^(какая |при какой )?(температура плавления|температуре плавится)( у)? ", "melting", "°C"], ["(?i)^(какая |при какой )?(температура кипения|температуре кипит)( у)? ", "boiling", "°C"]]
+  for x in ps {
+  m = regex_find(str(x[0]), t)
+  if m != "" { return {p: str(x[1]), unit: str(x[2]), what: t.slice(m.len, t.len).trim()} }
+  }
+  return {}
+T F1("какая высота Эвереста?") = {p: "elevation", unit: "м", what: "Эвереста"}
+T F1("сколько жителей в Москве") = {p: "population", unit: "чел.", what: "Москве"}
+T F1("площадь России") = {p: "area", unit: "км²", what: "России"}
+T F1("что такое север") = {}
+F2 nu_super text:str -> map ; «самая высокая гора», «самая длинная река», «самый большой город» → {p, cls, word}
+  t = text.lower().replace("ё", "е").replace("?", "").trim()
+  t = t.slice(regex_find("^(какая |какой |какое |назови |скажи )?", t).len, t.len)
+  ps = [["^(самая|самый|самое) (высокая|высокий|высокое) ", "elevation", "высокая"], ["^(самая|самый) (длинная|длинный) ", "length", "длинная"], ["^(самый|самая) (большой|большая|крупный|крупная) (по населению )?(город|страна)", "population", "большой"], ["^(самая|самый) (большая|большой|крупная|крупный) (по площади )?", "area", "большая"], ["^(самая|самый) (тяжелая|тяжелый) ", "mass", "тяжелая"]]
+  for x in ps {
+  m = regex_find(str(x[0]), t)
+  if m != "" {
+  c = t.slice(m.len, t.len).trim()
+  if c == "" { c = regex_find("(город|страна)$", m) }
+  return {p: str(x[1]), cls: c, word: str(x[2])}
+  }
+  }
+  return {}
+T F2("какая самая высокая гора") = {p: "elevation", cls: "гора", word: "высокая"}
+T F2("самая длинная река?") = {p: "length", cls: "река", word: "длинная"}
+F3 nu_fmt v:float -> str ; число по-человечески: целое без дроби, большие — с пробелами по тысячам, дробное — до двух знаков
+  if v == float(int(v)) {
+  s = str(int(v))
+  out = ""
+  k = 0
+  i = s.len - 1
+  while i >= 0 {
+  out = s.slice(i, i + 1) + out
+  k = k + 1
+  if k % 3 == 0 and i > 0 and s.slice(i - 1, i) != "-" { out = " " + out }
+  i = i - 1
+  }
+  return out
+  }
+  return str(round(v * 100.0) / 100.0).replace(".", ",")
+T F3(8848.0) = "8 848"
+T F3(12655050.0) = "12 655 050"
+T F3(0.5) = "0,5"
+F4 nu_time text:str -> str ; счёт времени по календарю: дни в году (обычном, високосном), неделе, месяце; часы в сутках; минуты, секунды
+  t = text.lower().replace("ё", "е")
+  if regex_find("сколько дней в високосном году", t) != "" { return "В високосном году 366 дней: в феврале 29 дней." }
+  if regex_find("сколько дней в (обычном |невисокосном )?году", t) != "" { return "В обычном году 365 дней, в високосном — 366." }
+  if regex_find("сколько дней в неделе", t) != "" { return "В неделе 7 дней." }
+  if regex_find("сколько дней в феврале", t) != "" { return "В феврале 28 дней, в високосный год — 29." }
+  if regex_find("сколько дней в месяце", t) != "" { return "В месяце от 28 до 31 дня: в феврале 28 или 29, в апреле, июне, сентябре и ноябре — 30, в остальных — 31." }
+  if regex_find("сколько (часов|ч) в сутках", t) != "" { return "В сутках 24 часа." }
+  if regex_find("сколько минут в (часе|час)", t) != "" { return "В часе 60 минут." }
+  if regex_find("сколько секунд в минуте", t) != "" { return "В минуте 60 секунд." }
+  if regex_find("сколько секунд в (часе|час)", t) != "" { return "В часе 3 600 секунд." }
+  if regex_find("сколько секунд в сутках", t) != "" { return "В сутках 86 400 секунд." }
+  if regex_find("сколько недель в году", t) != "" { return "В году 52 недели и ещё один-два дня." }
+  if regex_find("сколько месяцев в году", t) != "" { return "В году 12 месяцев." }
+  if regex_find("сколько лет в (веке|столетии)", t) != "" { return "В веке 100 лет." }
+  return ""
+T F4("Сколько дней в високосном году?") = "В високосном году 366 дней: в феврале 29 дней."
+F5 m_numbers ctx:map -> map ; модуль мышления стадии reply: числовые факты из своей базы (свойство предмета, наибольшее в классе) и счёт времени — если ядро не ответило
+  reply = str(ctx.get_or("reply", ""))
+  text = str(ctx.get_or("text", ""))
+  if !c_fail(reply) { return {} }
+  tm = F4(text)
+  if tm != "" { return {reply: tm, note: "числа: время"} }
+  cx = c_context(str(ctx.get_or("db", "")), str(ctx.get_or("session", "")))
+  path = rita_var() + "wikidata-ru.sqlite"
+  if !file_exists(path) { return {} }
+  g = db_open(path)
+  if db_query(g, "SELECT name FROM sqlite_master WHERE name = 'num'", []).len == 0 { return {} }
+  units = {elevation: "м над уровнем моря", population: "человек", area: "км²", length: "км", mass: "кг", diameter: "км", density: "кг/м³", melting: "°C", boiling: "°C", height: "м", radius: "км", width: "м"}
+  s = F2(text)
+  if s.has("p") {
+  cq = wy_item(g, str(s["cls"]), cx)
+  if cq == "" { return {} }
+  r = db_query(g, "SELECT i.label, num.v FROM rel JOIN num ON num.q = rel.q JOIN item i ON i.q = rel.q WHERE rel.p = 'is_a' AND rel.o = ? AND num.p = ? ORDER BY num.v DESC LIMIT 1", [cq, str(s["p"])])
+  if r.len == 0 { return {} }
+  return {reply: "По моей базе — " + str(r[0]["label"]) + ": " + F3(float(r[0]["v"])) + " " + str(units[str(s["p"])]) + ".", note: "числа: наибольшее"}
+  }
+  q0 = F1(text)
+  if !q0.has("p") { return {} }
+  w = str(q0["what"])
+  q = wy_item(g, w, cx)
+  if q == "" {
+  m = rita_port("morph", {word: regex_find("[^ ]+$", w)})
+  l = str(m.get_or("lemma", ""))
+  if l != "" { q = wy_item(g, w.slice(0, w.len - regex_find("[^ ]+$", w).len) + l.slice(0, 1).upper() + l.slice(1, l.len), cx) }
+  }
+  if q == "" { return {} }
+  r = db_query(g, "SELECT v FROM num WHERE q = ? AND p = ? ORDER BY v DESC LIMIT 1", [q, str(q0["p"])])
+  if r.len == 0 { return {} }
+  lab = db_query(g, "SELECT label FROM item WHERE q = ?", [q])
+  return {reply: str(lab[0]["label"]) + ": " + F3(float(r[0]["v"])) + " " + str(units[str(q0["p"])]) + " (по моей базе).", note: "числа: свойство"}

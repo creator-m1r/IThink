@@ -1,0 +1,15 @@
+{
+  "provider": "wikidata",
+  "recorded_at": "2026-11-14",
+  "queries": {
+    "клапан": [
+      {"title": "клапан", "locator": "https://www.wikidata.org/wiki/Q184451", "snippet": "устройство для управления потоком", "kind": "wikidata"}
+    ],
+    "valve": [
+      {"title": "valve", "locator": "https://www.wikidata.org/wiki/Q184451", "snippet": "device that regulates flow", "kind": "wikidata"}
+    ],
+    "default": [
+      {"title": "valve", "locator": "https://www.wikidata.org/wiki/Q184451", "snippet": "device that regulates flow", "kind": "wikidata"}
+    ]
+  }
+}

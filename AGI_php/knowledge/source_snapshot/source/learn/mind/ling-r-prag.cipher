@@ -1,0 +1,229 @@
+@ mind_ling_r_prag.php
+A lr_sci_code
+A lr_annotate
+A lr_tropes
+A lr_meter
+A lr_lit_code
+A lr_poetics_code
+
+F1 lr_norm text:str -> str ; нормализация реплики перед сопоставлением правил
+  return str(text).lower().replace("ё", "е").trim()
+
+F2 lr_context_value ctx:map key:str fallback:str -> str ; участник или обстановка из контекста
+  value = str(ctx.get_or(key, "")).trim()
+  if value == "" { return fallback }
+  return value
+
+F3 lr_act d:any sentence:str context:map -> map ; классификация речевого акта и его прагматическая рамка
+  text = F1(sentence)
+  if text == "" { return {} }
+  features = {}
+  for row in db_query(d, "SELECT name, pattern FROM rita_ling_r_feature ORDER BY id", []) {
+  if regex_find(str(row["pattern"]), text) != "" { features[str(row["name"])] = true }
+  }
+  if features.has("imperative") {
+  imperative = false
+  for token in text.split(" ") {
+  word = str(token).replace(".", "").replace(",", "").replace("!", "").replace("?", "").trim()
+  if word == "" { continue }
+  token_imperative = false; token_other = false
+  for reading in rita_port("word", {word: word}) {
+  gram = str(reading.get_or("gram", "")).lower()
+  pos = str(reading.get_or("pos", "")).upper()
+  if pos == "VERB" and (gram.index("imper") >= 0 or gram.index("imp") >= 0) { token_imperative = true }
+  else if pos != "" { token_other = true }
+  }
+  if token_imperative and !token_other { imperative = true }
+  }
+  features["imperative"] = imperative
+  }
+  for k in F12(d, text).keys() { features[k] = true }
+  candidates = db_query(d, "SELECT act_id, purpose, why, required_features, direct, priority FROM rita_ling_r_feature_rule ORDER BY priority DESC, id", [])
+  for candidate in candidates {
+  ok = true
+  for required in str(candidate["required_features"]).split(",") { if str(required).trim() != "" and (!features.has(str(required).trim()) or !features[str(required).trim()]) { ok = false } }
+  if ok {
+  result = {}
+  result["class"] = str(candidate["act_id"]); result["direct"] = int(candidate["direct"]) == 1; result["purpose"] = str(candidate["purpose"])
+  result["speaker"] = F2(context, "speaker", "speaker"); result["addressee"] = F2(context, "addressee", "addressee"); result["why"] = str(candidate["why"])
+  result["asm"] = "SPA " + str(candidate["act_id"]) + ", " + str(candidate["purpose"])
+  return result
+  }
+  }
+  acts = db_query(d, "SELECT a.id, a.name, a.effect AS purpose, m.pattern, m.speaker_role, m.addressee_role, m.why, m.priority FROM rita_ling_r_act a JOIN rita_ling_r_act_meta m ON m.act_id = a.id ORDER BY m.priority DESC, a.id", [])
+  best = {}
+  for act in acts {
+  pattern = str(act["pattern"])
+  if pattern == "" or regex_find(pattern, text) == "" { continue }
+  if best.len == 0 or int(act["priority"]) > int(best["priority"]) { best = act }
+  }
+  if best.len == 0 {
+  contextual = lr_context_act(d, text, context)
+  if contextual.len > 0 { return contextual }
+  return {"class": "unknown", direct: false, purpose: "unknown", speaker: F2(context, "speaker", "speaker"), addressee: F2(context, "addressee", "addressee"), why: "no_matching_act"}
+  }
+  direct = true
+  rules = db_query(d, "SELECT r.effect, m.why, m.pattern, m.is_indirect FROM rita_ling_r_rule r JOIN rita_ling_r_rule_meta m ON m.rule_id = r.id WHERE r.act_id = ? ORDER BY m.priority DESC", [str(best["id"])])
+  purpose = str(best["purpose"])
+  why = str(best["why"])
+  for rule in rules {
+  if regex_find(str(rule["pattern"]), text) != "" {
+  if int(rule["is_indirect"]) == 1 {
+  purpose = str(rule["effect"])
+  why = str(rule["why"])
+  direct = false
+  }
+  }
+  }
+  speaker = F2(context, "speaker", str(best["speaker_role"]))
+  addressee = F2(context, "addressee", str(best["addressee_role"]))
+  return {"class": str(best["id"]), direct: direct, purpose: purpose, speaker: speaker, addressee: addressee, why: why, asm: "SPA " + str(best["id"]) + ", " + purpose}
+
+F4 lr_context_act d:any sentence:str context:map -> map ; контекстная интерпретация косвенного речевого акта по предыдущей цели или обстановке
+  text = F1(sentence)
+  if text == "" { return {} }
+  rows = db_query(d, "SELECT id, sentence_pattern, context_key, context_pattern, act_id, purpose, why, priority FROM rita_ling_r_context_act ORDER BY priority DESC, id", [])
+  for row in rows {
+  if regex_find(str(row["sentence_pattern"]), text) == "" { continue }
+  key = str(row["context_key"])
+  value = str(context.get_or(key, ""))
+  if value == "" or regex_find(str(row["context_pattern"]), F1(value)) == "" { continue }
+  return {"class": str(row["act_id"]), direct: false, purpose: str(row["purpose"]), speaker: F2(context, "speaker", "speaker"), addressee: F2(context, "addressee", "addressee"), why: str(row["why"]), asm: "SPA " + str(row["act_id"]) + ", " + str(row["purpose"]), context_rule: str(row["id"])}
+  }
+  return {}
+
+F5 lr_code unit:map -> list ; ассемблерные строки прагматического слоя для предложения
+  text = str(unit.get_or("text", ""))
+  context = unit.get_or("context", {})
+  dbp = str(context.get_or("db", ""))
+  if dbp == "" { return [] }
+  d = db_open(dbp)
+  label = str(unit.get_or("label", "s1"))
+  out = []
+  prefix = label + ": "
+  first = true
+  result = lr_act(d, text, context)
+  if result.len > 0 and str(result.get_or("class", "unknown")) != "unknown" { out.push(label + ": SPA " + label + ", " + str(result["class"]) + ", " + str(result["purpose"])); first = false }
+  for item in lr_implicature(d, text, context) {
+  line = label + ": " + str(item["asm"])
+  if !first and line.index(prefix) == 0 { line = line.slice(prefix.len, line.len) }
+  out.push(line); first = false
+  }
+  for line in lr_sci_code(d, {kind: "text", label: label, text: text, parts: unit.get_or("parts", [])}) {
+  line = str(line); if !first and line.index(prefix) == 0 { line = line.slice(prefix.len, line.len) }; out.push(line); first = false
+  }
+  for line in lr_lit_code(d, {kind: "text", label: label, text: text, parts: unit.get_or("parts", [])}) {
+  line = str(line); if !first and line.index(prefix) == 0 { line = line.slice(prefix.len, line.len) }; out.push(line); first = false
+  }
+  for line in lr_poetics_code(d, {kind: "sentence", label: label, text: text, parts: unit.get_or("parts", [])}) {
+  line = str(line); if !first and line.index(prefix) == 0 { line = line.slice(prefix.len, line.len) }; out.push(line); first = false
+  }
+  return out
+
+F6 lr_presup d:any sentence:str -> list ; presuppositions triggered by lexical or syntactic forms
+  text = F1(sentence)
+  if text == "" { return [] }
+  out = []
+  for rule in db_query(d, "SELECT id, trigger, assumption, priority FROM rita_ling_r_presup ORDER BY priority DESC, id", []) {
+  if regex_find(str(rule["trigger"]), text) != "" {
+  out.push({id: str(rule["id"]), trigger: str(rule["trigger"]), assumption: str(rule["assumption"]), asm: "PRS " + str(rule["id"]) + ", " + str(rule["assumption"])})
+  }
+  }
+  return out
+
+F7 lr_implicature d:any sentence:str context:map -> list ; infer conversational implicatures from maxim violations and context
+  text = F1(sentence)
+  if text == "" { return [] }
+  out = []
+  for rule in db_query(d, "SELECT id, maxim_id, pattern, context_key, context_value, inference, priority FROM rita_ling_r_maxim_meta ORDER BY priority DESC, id", []) {
+  if regex_find(str(rule["pattern"]), text) == "" { continue }
+  key = str(rule["context_key"])
+  expected = str(rule["context_value"])
+  actual = str(context.get_or(key, ""))
+  if expected != "" and actual != expected { continue }
+  out.push({id: str(rule["id"]), maxim: str(rule["maxim_id"]), inference: str(rule["inference"]), asm: "IMQ " + str(rule["maxim_id"]) + ", " + str(rule["inference"])})
+  }
+  return out
+
+F8 lr_compose_rules d:any -> list ; ordered creation protocol: goal, act, form, politeness
+  out = []
+  for rule in db_query(d, "SELECT position, step, instruction FROM rita_ling_r_compose ORDER BY position", []) {
+  out.push({position: int(rule["position"]), step: str(rule["step"]), instruction: str(rule["instruction"])})
+  }
+  return out
+
+F9 lr_interpret d:any sentence:str context:map -> map ; combined interpretation of act, presupposition and implicature
+  act = lr_act(d, sentence, context)
+  return {act: act, presup: lr_presup(d, sentence), implicature: lr_implicature(d, sentence, context)}
+
+F10 lr_reply d:any kind:str value:str -> str ; ответ разговорного модуля по шаблону данных
+  rows = db_query(d, "SELECT template FROM rita_ling_r_reply WHERE kind = ?", [kind])
+  if rows.len == 0 { return value }
+  return str(rows[0]["template"]).replace("{value}", value)
+
+F11 m_lr_prag ctx:map -> map ; разговорный вход для речевого акта, аннотации, тропов и стихового размера
+  dbp = str(ctx.get_or("db", ""))
+  text = str(ctx.get_or("text", "")).trim()
+  if dbp == "" or text == "" { return {} }
+  d = db_open(dbp)
+  normalized = lr_norm(text)
+  p = normalized.index(":")
+  if p < 0 { return {} }
+  request = normalized.slice(0, p).trim()
+  sample = text.slice(p + 1, text.len).trim()
+  if sample == "" { return {} }
+  if request == "какой это речевой акт" or request == "речевой акт" {
+  result = lr_act(d, sample, ctx)
+  if result.len == 0 or str(result.get_or("class", "unknown")) == "unknown" { return {} }
+  reply = lr_reply(d, "act", str(result["class"]) + "; " + str(result["purpose"]))
+  return {reply: reply, act: result, final: true}
+  }
+  if request == "аннотация" {
+  value = lr_annotate(d, sample)
+  return {reply: lr_reply(d, "annotation", value), annotation: value, final: true}
+  }
+  if request == "какие тропы" or request == "тропы" {
+  names = []
+  for trope in lr_tropes(d, sample) { names.push(str(trope["name"])) }
+  value = names.join(", ")
+  return {reply: lr_reply(d, "tropes", value), tropes: names, final: true}
+  }
+  if request == "размер стиха" or request == "стихотворный размер" {
+  result = lr_meter(d, sample)
+  value = str(result.get_or("meter", "unknown"))
+  if str(result.get_or("pattern", "")) != "" { value = value + "; " + str(result["pattern"]) }
+  return {reply: lr_reply(d, "meter", value), meter: result, final: true}
+  }
+  return {}
+
+F12 lr_gram_features d:any text:str -> map ; грамматические признаки речевого акта по разбору слов: класс леммы из rita_ling_r_lexclass (modal, subjunctive, second_person), граммемы 2s/2p — second_person, инфинитив или 2-е лицо — addressee_action, «бы» при прошедшем — subjunctive; вопрос — знак в конце
+  out = {}
+  if text.trim().slice(text.trim().len - 1, text.trim().len) == "?" { out["question"] = true }
+  has_table = db_query(d, "SELECT name FROM sqlite_master WHERE name = 'rita_ling_r_lexclass'", []).len > 0
+  t = text.lower()
+  for mark in ".,!?;:—«»\"" { t = t.replace(mark, " ") }
+  past = false
+  subj_particle = false
+  for token in t.split(" ") {
+  w = str(token).trim()
+  if w == "" { continue }
+  readings = rita_port("word", {word: w})
+  lemmas = [w]
+  for r in readings {
+  lemmas.push(str(r.get_or("lemma", "")).lower())
+  g = str(r.get_or("gram", ""))
+  if g == "2s" or g == "2p" or g == "imper_sg" or g == "imper_pl" { out["second_person"] = true; out["addressee_action"] = true }
+  if g == "inf" { out["addressee_action"] = true }
+  if g.index("past") == 0 { past = true }
+  }
+  if has_table {
+  for lm in lemmas {
+  for c in db_query(d, "SELECT class FROM rita_ling_r_lexclass WHERE lemma = ?", [lm]) {
+  cl = str(c["class"])
+  if cl == "subjunctive" { subj_particle = true } else { out[cl] = true }
+  }
+  }
+  }
+  }
+  if subj_particle and past { out["subjunctive"] = true }
+  return out

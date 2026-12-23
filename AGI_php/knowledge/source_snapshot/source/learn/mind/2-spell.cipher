@@ -1,0 +1,193 @@
+@ mind_spell.php
+A c_payload
+F1 s_build main:str lang:str -> int ; языковая модель Риты из её текстов: частоты слов и пар соседних слов (суть понятий, названия) и словарь — корпус для исправления опечаток
+  d = db_open(main)
+  g = db_open(lang)
+  db_exec(g, "CREATE TABLE IF NOT EXISTS uni (w TEXT PRIMARY KEY, n INTEGER)", [])
+  db_exec(g, "CREATE TABLE IF NOT EXISTS bi (a TEXT, b TEXT, n INTEGER, PRIMARY KEY (a, b))", [])
+  db_exec(g, "DELETE FROM uni", [])
+  db_exec(g, "DELETE FROM bi", [])
+  uni = {}
+  bi = {}
+  for r in db_query(d, "SELECT note_ru AS t FROM rita_essence UNION ALL SELECT head AS t FROM rita_concept", []) {
+  t = " " + str(r["t"]).lower() + " "
+  for c in [".", ",", ";", ":", "—", "(", ")", "«", "»", "!", "?", "\"", "\n"] {
+  t = t.replace(c, " ")
+  }
+  prev = ""
+  for w in t.split(" ") {
+  if w != "" {
+  uni[w] = uni.get_or(w, 0.0) + 1.0
+  if prev != "" {
+  k = prev + " " + w
+  bi[k] = bi.get_or(k, 0.0) + 1.0
+  }
+  prev = w
+  }
+  }
+  }
+  for r in db_query(d, "SELECT lemma FROM rita_lex WHERE kind = 'common'", []) {
+  l = str(r["lemma"]).lower()
+  uni[l] = uni.get_or(l, 0.0) + 1.0
+  }
+  db_exec(g, "BEGIN", [])
+  for w in uni.keys() {
+  db_exec(g, "INSERT INTO uni (w, n) VALUES (?, ?)", [w, int(uni[w])])
+  }
+  for k in bi.keys() {
+  if bi[k] >= 2.0 {
+  p = k.split(" ")
+  db_exec(g, "INSERT OR IGNORE INTO bi (a, b, n) VALUES (?, ?, ?)", [p[0], p[1], int(bi[k])])
+  }
+  }
+  db_exec(g, "COMMIT", [])
+  return uni.len
+F2 s_layout w:str -> str ; слово, набранное в английской раскладке, — русскими буквами («ghbdtn» → «привет»)
+  lat = "qwertyuiop[]asdfghjkl;'zxcvbnm,."
+  cyr = "йцукенгшщзхъфывапролджэячсмитьбю"
+  out = ""
+  for c in w.lower().chars() {
+  i = lat.index(c)
+  if i < 0 { out = out + c } else { out = out + cyr.slice(i, i + 1) }
+  }
+  return out
+F3 s_adj a:str b:str -> bool ; буквы — соседние клавиши русской раскладки
+  rows = ["йцукенгшщзхъ", "фывапролджэ", "ячсмитьбю"]
+  ra = -1
+  ca = -1
+  rb = -1
+  cb = -1
+  for i in 0..3 {
+  if rows[i].index(a) >= 0 {
+  ra = i
+  ca = rows[i].index(a)
+  }
+  if rows[i].index(b) >= 0 {
+  rb = i
+  cb = rows[i].index(b)
+  }
+  }
+  if ra < 0 or rb < 0 { return false }
+  if ra == rb { return abs(ca - cb) == 1 }
+  return abs(ra - rb) == 1 and abs(ca - cb) <= 1
+F4 s_cost a:str b:str -> float ; цена замены буквы: ё/е почти даром, безударные о/а и е/и — дешевле, соседняя клавиша — дешевле, остальное — полная
+  pair = a + b
+  if pair == "её" or pair == "ёе" { return 0.1 }
+  if pair == "оа" or pair == "ао" or pair == "еи" or pair == "ие" or pair == "ея" or pair == "яе" { return 0.5 }
+  if F3(a, b) { return 0.6 }
+  return 1.0
+F5 s_cands w:str -> map ; кандидаты на одну правку (SymSpell): пропуск, лишняя, замена, перестановка букв — с ценой
+  abc = "абвгдеёжзийклмнопрстуфхцчшщъыьэюя"
+  out = {}
+  n = w.len
+  for i in 0..n {
+  out[w.slice(0, i) + w.slice(i + 1, n)] = 1.0
+  }
+  for i in 0..n - 1 {
+  out[w.slice(0, i) + w.slice(i + 1, i + 2) + w.slice(i, i + 1) + w.slice(i + 2, n)] = 0.7
+  }
+  for i in 0..n {
+  for c in abc.chars() {
+  if c != w.slice(i, i + 1) {
+  k = w.slice(0, i) + c + w.slice(i + 1, n)
+  cost = F4(w.slice(i, i + 1), c)
+  if !out.has(k) or out[k] > cost { out[k] = cost }
+  }
+  }
+  }
+  for i in 0..n + 1 {
+  for c in abc.chars() {
+  k = w.slice(0, i) + c + w.slice(i, n)
+  if !out.has(k) { out[k] = 1.0 }
+  }
+  }
+  return out
+F6 s_count g:any w:str -> float ; частота слова в языковой модели Риты
+  r = db_query(g, "SELECT n FROM uni WHERE w = ?", [w])
+  if r.len == 0 { return 0.0 }
+  return float(r[0]["n"])
+F7 s_pair g:any a:str b:str -> float ; частота пары соседних слов (контекст — по образцу внимания)
+  if a == "" or b == "" { return 0.0 }
+  r = db_query(g, "SELECT n FROM bi WHERE a = ? AND b = ?", [a, b])
+  if r.len == 0 { return 0.0 }
+  return float(r[0]["n"])
+F8 s_word g:any w:str prev:str next:str known:bool -> str ; лучшее чтение слова: шумный канал — частота слова плюс подходит ли к соседям минус цена правки; знакомое морфологии слово заменяется только при сильном перевесе контекста
+  n0 = F6(g, w)
+  if known and n0 < 1.0 { n0 = 1.0 }
+  base = log(n0 + 1.0) + 1.5 * log(1.0 + F7(g, prev, w)) + 1.5 * log(1.0 + F7(g, w, next))
+  cands = F5(w)
+  keys = cands.keys()
+  marks = []
+  for k in keys {
+  marks.push("?")
+  }
+  best = w
+  bestScore = -1000.0
+  for r in db_query(g, "SELECT w, n FROM uni WHERE w IN (" + marks.join(",") + ")", keys) {
+  c = str(r["w"])
+  ctx = F7(g, prev, c) + F7(g, c, next)
+  s = log(float(r["n"]) + 1.0) + 1.5 * log(1.0 + F7(g, prev, c)) + 1.5 * log(1.0 + F7(g, c, next)) - 2.0 * cands[c]
+  if n0 > 0.0 and (F7(g, prev, c) == 0.0 or next == "" or F7(g, c, next) == 0.0 or F7(g, prev, w) + F7(g, w, next) > 0.0) { s = -1000.0 }
+  if s > bestScore {
+  best = c
+  bestScore = s
+  }
+  }
+  if n0 == 0.0 and bestScore > -1000.0 { return best }
+  if n0 > 0.0 and bestScore > base + 2.0 { return best }
+  return w
+F11 s_colloq w:str -> str ; разговорное и сокращения → книжное слово (план 93, 1.1.3): «скока» → «сколько», «щас» → «сейчас»; нет — пусто
+  m = {скока: "сколько", скоко: "сколько", щас: "сейчас", счас: "сейчас", чё: "что", че: "что", шо: "что", што: "что", чо: "что", норм: "нормально", спс: "спасибо", пжлст: "пожалуйста", пж: "пожалуйста", плз: "пожалуйста", ваще: "вообще", вообщем: "в общем", тож: "тоже", тыщ: "тысяч", тыща: "тысяча", чел: "человек", прив: "привет", здрасте: "здравствуйте", кароч: "короче", канеш: "конечно", конеш: "конечно", сёдня: "сегодня", седня: "сегодня", щя: "сейчас", ничё: "ничего", ниче: "ничего", чтоль: "что ли", тока: "только", токо: "только", када: "когда", кагда: "когда", тада: "тогда", ктото: "кто-то", чтото: "что-то", гдето: "где-то", какойто: "какой-то", оч: "очень"}
+  return str(m.get_or(w, ""))
+F9 s_fix text:str lang:str -> str ; исправить реплику до разбора: раскладка, опечатки, фонетические ошибки — слово за словом; имя с заглавной не в начале не трогается с учётом соседей; знакомость и собственные исправления — морфология Риты (порт morph)
+  g = db_open(lang)
+  toks = text.split(" ")
+  low = []
+  for t in toks {
+  low.push(regex_find("[A-Za-zА-Яа-яЁё;'\\[\\],.-]+", t).lower())
+  }
+  out = []
+  for i in 0..toks.len {
+  t = toks[i]
+  core = regex_find("[A-Za-zА-Яа-яЁё]+", t)
+  w = core.lower()
+  if regex_find("^[a-z;'\\[\\],.]{2,}$", low[i]) != "" and regex_find("[0-9]", t) == "" {
+  lw = F2(low[i])
+  if F6(g, lw) > 0.0 { t = lw }
+  } else {
+  cq = F11(w)
+  if cq != "" {
+  if core.slice(0, 1) != w.slice(0, 1) { cq = cq.slice(0, 1).upper() + cq.slice(1, cq.len) }
+  t = t.replace(core, cq)
+  } else {
+  if regex_find("^[а-яё]{3,}$", w) != "" and (i == 0 or core.slice(0, 1) == w.slice(0, 1)) {
+  prev = ""
+  next = ""
+  if i > 0 { prev = regex_find("[а-яё]+", low[i - 1]) }
+  if i + 1 < toks.len { next = regex_find("[а-яё]+", low[i + 1]) }
+  m = rita_port("morph", {word: w})
+  f = w
+  if m.get_or("fixed_from", []).len > 0 and str(m.get_or("normalized", "")) != "" and F6(g, str(m.get_or("normalized", ""))) > 0.0 {
+  f = str(m["normalized"])
+  } else {
+  f = F8(g, w, prev, next, m.get_or("found", false) and !m.get_or("guess", false))
+  }
+  if f != w {
+  if core.slice(0, 1) != w.slice(0, 1) { f = f.slice(0, 1).upper() + f.slice(1, f.len) }
+  t = t.replace(core, f)
+  }
+  }
+  }
+  }
+  out.push(t)
+  }
+  return out.join(" ")
+F10 m_spell ctx:map -> map ; модуль мышления стадии input: понять реплику с любыми опечатками — исправленный текст идёт в разбор
+  db = str(ctx.get_or("db", ""))
+  lang = rita_var() + "lang.sqlite"
+  if db == "" or !file_exists(lang) { return {} }
+  text = str(ctx.get_or("text", ""))
+  if c_payload(text) { return {} }
+  f = F9(text, lang)
+  if f == text { return {} }
+  return {text: f, note: "прочитала как: " + f}

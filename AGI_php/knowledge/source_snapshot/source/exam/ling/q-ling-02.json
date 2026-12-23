@@ -1,0 +1,27 @@
+{
+  "id": "q-ling-02",
+  "layer": "text",
+  "cases": [
+    {
+      "text": "Станок включился. Он загудел.",
+      "paragraphs": 1,
+      "sentences": 2,
+      "theme": ["станок", "он"],
+      "link": {"kind": "chain", "means": ["pronoun"]}
+    },
+    {
+      "text": "Мастер проверил вал. Вал оказался ровным.",
+      "paragraphs": 1,
+      "sentences": 2,
+      "theme": ["мастер", "вал"],
+      "link": {"kind": "chain", "means": ["lexical_repeat"]}
+    },
+    {
+      "text": "Слева стоит станок. Справа стоит пресс.",
+      "paragraphs": 1,
+      "sentences": 2,
+      "theme": ["слева", "справа"],
+      "link": {"kind": "parallel", "means": ["order"]}
+    }
+  ]
+}

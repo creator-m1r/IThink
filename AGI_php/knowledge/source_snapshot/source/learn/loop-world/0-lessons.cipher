@@ -1,0 +1,28 @@
+@ wlearn_lessons.php
+F1 l_db -> str ; база уроков — опыт Риты об ошибках учителя, отдельно от памяти (П-246)
+  return "Rita/var/learn/lessons.sqlite"
+F2 l_key reason:str -> str ; вид ошибки: текст до двоеточия и до адреса понятия («понятие: суть не с названия», «связь: вид связи»)
+  k = reason
+  m = regex_find("^[^:]+:[^:]+?(?= obj:| act:|:|$)", reason)
+  if m != "" { k = m }
+  return k.trim()
+F3 l_note report:str -> int ; записать уроки из отказов проверки: вид ошибки, сколько раз, последний пример
+  p = json_decode(report)
+  if p == nil { return 0 }
+  d = db_open(F1())
+  db_exec(d, "CREATE TABLE IF NOT EXISTS learn_lesson (key TEXT PRIMARY KEY, n INTEGER, example TEXT, last_at TEXT)", [])
+  k = 0
+  for r in p.get_or("rejected", []) {
+  db_exec(d, "INSERT INTO learn_lesson (key, n, example, last_at) VALUES (?, 1, ?, datetime('now')) ON CONFLICT (key) DO UPDATE SET n = n + 1, example = excluded.example, last_at = excluded.last_at", [F2(str(r)), str(r)])
+  k += 1
+  }
+  return k
+F4 l_advice limit:int -> str ; самые частые уроки — текстом для учителя перед новым ответом
+  d = db_open(F1())
+  db_exec(d, "CREATE TABLE IF NOT EXISTS learn_lesson (key TEXT PRIMARY KEY, n INTEGER, example TEXT, last_at TEXT)", [])
+  out = ""
+  for r in db_query(d, "SELECT key, n, example FROM learn_lesson ORDER BY n DESC LIMIT ?", [limit]) {
+  out = out + "- " + str(r["key"]) + " (" + str(r["n"]) + " раз; пример: " + str(r["example"]) + ")\n"
+  }
+  if out == "" { return "" }
+  return "Твои частые ошибки в прошлых ответах — не повторяй их:\n" + out

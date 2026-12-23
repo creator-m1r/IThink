@@ -1,0 +1,58 @@
+@ mind_explain.php
+F1 ex_ask text:str -> str ; просьба объяснить прошлый ответ: «почему ты так ответила», «откуда это», «как ты это поняла» — why; «покажи ход мысли», «отладка», «покажи журнал» — trace
+  t = text.lower().replace("ё", "е")
+  if regex_find("(покажи|выведи) (ход мысли|ход рассуждения|журнал|отладку|трассу)|^отладка[?!.]*$|^ход мысли[?!.]*$", t) != "" { return "trace" }
+  if regex_find("почему ты (так )?(ответила|сказала|решила)|откуда (ты )?(это|такой ответ)|как ты (это )?(поняла|решила|нашла)|на чем основан", t) != "" { return "why" }
+  return ""
+T F1("Почему ты так ответила?") = "why"
+T F1("покажи ход мысли") = "trace"
+T F1("что такое север") = ""
+F2 ex_line e:map -> str ; строка журнала по-человечески: модуль, что сделал, пометка, ошибка
+  m = str(e.get_or("module", ""))
+  if str(e.get_or("routed", "")) != "" { return m + " — пропущен: " + str(e["routed"]) }
+  s = m
+  if int(e.get_or("changed", 0)) == 1 { s = s + " — изменил" } else { s = s + " — не изменил" }
+  if str(e.get_or("note", "")) != "" { s = s + " (" + str(e["note"]) + ")" }
+  if str(e.get_or("cand", "")) != "" { s = s + ", кандидат: " + str(e["cand"]) }
+  if str(e.get_or("err", "")) != "" { s = s + ", ОШИБКА: " + str(e["err"]) }
+  return s
+F3 m_explain ctx:map -> map ; модуль мышления стадии reply (прослеживаемость, D-576m): объяснение прошлого ответа по журналу хода мысли — как поняла ядро, какие модули изменили текст и ответ, кто победил; «ход мысли» — весь журнал с пропущенными модулями и ошибками (одно место для исправления)
+  k = F1(str(ctx.get_or("text", "")))
+  if k == "" { return {} }
+  dbp = str(ctx.get_or("db", ""))
+  if dbp == "" { return {} }
+  d = db_open(dbp)
+  if db_query(d, "SELECT name FROM sqlite_master WHERE name = 'rita_think_log'", []).len == 0 { return {reply: "Журнала хода мысли пока нет.", note: "объяснение: нет журнала"} }
+  ses = str(ctx.get_or("session", ""))
+  rows = db_query(d, "SELECT stage, log FROM rita_think_log WHERE session = ? ORDER BY rowid DESC LIMIT 4", [ses])
+  inp = []
+  rep = []
+  skip = 0
+  for r in rows {
+  if str(r["stage"]) == "reply" and rep.len == 0 and skip >= 0 { rep = json_decode(str(r["log"])) }
+  if str(r["stage"]) == "input" and rep.len > 0 and inp.len == 0 { inp = json_decode(str(r["log"])) }
+  }
+  if rep.len == 0 { return {reply: "Прошлого ответа в журнале не нашла.", note: "объяснение: пусто"} }
+  lines = []
+  for e in inp {
+  if k == "trace" or int(e.get_or("changed", 0)) == 1 or str(e.get_or("module", "")) == "реплика" {
+  if str(e.get_or("module", "")) == "реплика" { lines.push("Реплика: «" + str(e.get_or("text", "")) + "»") } else {
+  ln = F2(e)
+  if str(e.get_or("text", "")) != "" { ln = ln + " → «" + str(e["text"]) + "»" }
+  lines.push(ln)
+  }
+  }
+  }
+  for e in rep {
+  m = str(e.get_or("module", ""))
+  if m == "ядро" { lines.push("Ядро поняло так: " + str(e.get_or("note", "")) + "; его ответ: «" + str(e.get_or("reply", "")) + "»") } else {
+  if k == "trace" or int(e.get_or("changed", 0)) == 1 or str(e.get_or("err", "")) != "" or m == "выбор кандидата" {
+  ln = F2(e)
+  if int(e.get_or("changed", 0)) == 1 and str(e.get_or("reply", "")) != "" { ln = ln + " → «" + str(e["reply"]) + "»" }
+  lines.push(ln)
+  }
+  }
+  }
+  head = "Как я пришла к прошлому ответу:"
+  if k == "trace" { head = "Ход мысли по прошлой реплике (все модули по порядку):" }
+  return {reply: head + "\n" + lines.join("\n"), note: "объяснение: " + k}

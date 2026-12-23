@@ -1,0 +1,291 @@
+@ mind_a2_io.php
+A ck_eval
+A a2b_init
+A a2b_read
+A a2b_write
+A a2c_flag
+A a2b_bank_get
+A a2b_bank_set
+A a2b_bank_selected
+A a2b_bank_select
+A m_sp_indirect
+A m_bl_ask
+A m_ck_ask
+A m_mn_observe
+A m_dialog
+
+F1 a2i_init d:any -> bool ; создать регистры устройств, не меняя состояния
+  a2b_init(d)
+  db_exec(d, "CREATE TABLE IF NOT EXISTS rita_a2_reg (name TEXT PRIMARY KEY, val INTEGER)", [])
+  return true
+
+F2 a2i_reg_get d:any name:str -> bool ; бит состояния устройства
+  a2i_init(d)
+  rows = db_query(d, "SELECT val FROM rita_a2_reg WHERE name = ?", [name])
+  if rows.len == 0 { return false }
+  return int(rows[0]["val"]) == 1
+
+F3 a2i_reg_set d:any name:str val:bool -> bool ; записать бит состояния устройства
+  a2i_init(d)
+  n = 0
+  if val { n = 1 }
+  db_exec(d, "REPLACE INTO rita_a2_reg (name, val) VALUES (?, ?)", [name, n])
+  return true
+
+F4 a2i_latch d:any name:str set:bool reset:bool -> bool ; RS-защёлка устройства через схему
+  old = a2i_reg_get(d, "io.switch." + name)
+  sig = ck_eval(d, "a2_h_latch", {S: set, R: reset}, {Q: old, QN: !old})
+  now = sig.get_or("Q", old) == true
+  a2i_reg_set(d, "io.switch." + name, now)
+  return now
+
+F5 a2i_bus_read d:any addr:int -> int ; чтение порта через шину с локальным временным адаптером
+  value = a2b_read(d, addr)
+  rows = db_query(d, "SELECT val FROM rita_a2_mem WHERE addr = ?", [addr])
+  if rows.len > 0 { return int(rows[0]["val"]) }
+  return value
+
+F6 a2i_bus_write d:any addr:int val:int -> bool ; запись порта через шину с локальным временным адаптером
+  if a2b_write(d, addr, val) { return true }
+  if addr < 49152 or addr > 49407 or val < 0 or val > 255 { return false }
+  db_exec(d, "REPLACE INTO rita_a2_mem (addr, val) VALUES (?, ?)", [addr, val])
+  return true
+
+F7 a2i_switch d:any name:str -> bool ; состояние мягкого переключателя по имени
+  rows = db_query(d, "SELECT name FROM rita_a2_switch WHERE name = ?", [name])
+  if rows.len == 0 { return false }
+  return a2i_reg_get(d, "io.switch." + name)
+
+F8 a2i_switch_addr d:any addr:int -> bool ; адресное чтение или запись переключает защёлку
+  rows = db_query(d, "SELECT name, on_addr, off_addr FROM rita_a2_switch WHERE on_addr = ? OR off_addr = ? ORDER BY name", [addr, addr])
+  if rows.len == 0 { return false }
+  row = rows[0]
+  set = int(row["on_addr"]) == addr
+  reset = int(row["off_addr"]) == addr
+  return a2i_latch(d, str(row["name"]), set, reset)
+
+F9 a2i_key_put d:any ch:int -> bool ; положить код символа с установленным стробом
+  if ch < 0 or ch > 127 { return false }
+  good = a2i_bus_write(d, 49152, ch + 128)
+  if good { a2i_irq_raise(d, "irq") }
+  return good
+
+F10 a2i_key_get d:any -> int ; прочитать код символа вместе со стробом
+  return a2i_bus_read(d, 49152)
+
+F11 a2i_key_clear d:any -> bool ; сбросить строб рукопожатием
+  if !a2i_bus_write(d, 49168, 0) { return false }
+  db_exec(d, "UPDATE rita_a2_mem SET val = val & 127 WHERE addr = ?", [49152])
+  a2i_reg_set(d, "io.irq.irq", false)
+  return true
+
+F12 a2i_io_read d:any addr:int -> int ; чтение порта устройства
+  banked = a2i_bank_control(d, addr)
+  if banked { return 0 }
+  switched = a2i_switch_addr(d, addr)
+  if switched or db_query(d, "SELECT 1 FROM rita_a2_switch WHERE on_addr = ? OR off_addr = ? LIMIT 1", [addr, addr]).len > 0 { return 0 }
+  if addr == 49168 { a2i_key_clear(d); return 0 }
+  if addr == 49152 { return a2i_key_get(d) }
+  return a2i_bus_read(d, addr)
+
+F13 a2i_io_write d:any addr:int val:int -> bool ; запись порта устройства
+  banked = a2i_bank_control(d, addr)
+  if banked { return true }
+  switched = a2i_switch_addr(d, addr)
+  if switched or db_query(d, "SELECT 1 FROM rita_a2_switch WHERE on_addr = ? OR off_addr = ? LIMIT 1", [addr, addr]).len > 0 { return true }
+  if addr == 49168 { return a2i_key_clear(d) }
+  if addr == 49152 { return a2i_key_put(d, val) }
+  return a2i_bus_write(d, addr, val)
+
+F23 a2i_bank_control d:any addr:int -> bool ; адресные переключатели Language Card: включение и выбор банка
+  rows = db_query(d, "SELECT action, value FROM rita_a2_bank_port WHERE addr = ? LIMIT 1", [addr])
+  if rows.len == 0 { return false }
+  action = str(rows[0]["action"])
+  value = int(rows[0]["value"])
+  if action == "enable" { a2b_bank_set(d, 1); return true }
+  if action == "disable" { a2b_bank_set(d, 0); return true }
+  if action == "select" { a2b_bank_select(d, value); return true }
+  return false
+
+F24 a2i_bank_status d:any -> map ; состояние overlay и выбранного банка для живого входа
+  return {enabled: a2b_bank_get(d) == 1, bank: a2b_bank_selected(d)}
+
+F14 a2i_slot_scan d:any -> list ; опрос карт компетенций от седьмого слота к первому по двум байтам подписи
+  out = []
+  for row in db_query(d, "SELECT slot, module, signature_a, signature_b, handler, meaning, base, limit_addr FROM rita_a2_slot WHERE enabled = 1 ORDER BY slot DESC", []) {
+  slot = int(row["slot"])
+  io_base = 49152 + slot * 256
+  device_base = 49280 + slot * 16
+  a = slot == 1 or slot == 3 or slot == 5 or slot == 7
+  b = slot == 2 or slot == 3 or slot == 6 or slot == 7
+  c = slot >= 4
+  selected = ck_eval(d, "a2_t_138", {A: a, B: b, C: c, G: true, H: false, K: false}, {})
+  if !selected.get_or("Y" + str(slot), true) {
+  sig_a = a2i_bus_read(d, io_base + 5)
+  sig_b = a2i_bus_read(d, io_base + 7)
+  if sig_a == int(row["signature_a"]) and sig_b == int(row["signature_b"]) {
+  out.push({slot: slot, module: str(row["module"]), signature: [sig_a, sig_b], handler: str(row["handler"]), meaning: str(row["meaning"]), device: device_base, io: io_base, base: int(row["base"]), limit: int(row["limit_addr"])})
+  }
+  }
+  }
+  return out
+
+F15 a2i_slot_of d:any module:str -> int ; номер слота по имени модуля
+  for item in a2i_slot_scan(d) {
+  if str(item["module"]) == module { return int(item["slot"]) }
+  }
+  return 0
+
+F16 a2i_slot_dispatch d:any module:str ctx:map -> map ; маршрут подтверждённой карты к настоящему обработчику hook
+  for item in a2i_slot_scan(d) {
+  if str(item["module"]) == module {
+   routed = a2i_context_modes(d, ctx)
+  routed["slot"] = int(item["slot"])
+  routed["device"] = int(item["device"])
+  routed["handler"] = str(item["handler"])
+  routed["module"] = str(item["module"])
+  return {ok: true, slot: int(item["slot"]), module: str(item["module"]), handler: str(item["handler"]), ctx: routed}
+  }
+  }
+  return {ok: false, module: module, handler: "", ctx: ctx}
+
+F25 a2i_slot_invoke d:any module:str ctx:map -> map ; передать контекст подтверждённой карты её настоящему модулю
+  routed = a2i_slot_dispatch(d, module, ctx)
+  if !routed.get_or("ok", false) { return routed }
+  callctx = routed["ctx"]
+  result = {}
+  if module == "speech" { result = m_sp_indirect(callctx) }
+  if module == "boolean" { result = m_bl_ask(callctx) }
+  if module == "schemes" { result = m_ck_ask(callctx) }
+  if module == "meaning" { result = m_mn_observe(callctx) }
+  if module == "conversation" { result = m_dialog(callctx) }
+  if module == "books" { return routed }
+  if result.len == 0 { return {ok: false, module: module, handler: str(routed["handler"]), ctx: callctx} }
+  result["slot"] = int(routed["slot"])
+  result["module"] = str(routed["module"])
+  result["handler"] = str(routed["handler"])
+  return result
+
+F26 a2i_switch_modes d:any -> map ; текущие режимы мягких переключателей как регистр контекста
+  modes = {}
+  for row in db_query(d, "SELECT name FROM rita_a2_switch ORDER BY name", []) {
+  name = str(row["name"])
+  modes[name] = a2i_switch(d, name)
+  }
+  return modes
+
+F27 a2i_context_modes d:any ctx:map -> map ; прикрепить режимы устройств к живому контексту карты
+  routed = {}
+  for k in ctx.keys() { routed[str(k)] = ctx[k] }
+  modes = a2i_switch_modes(d)
+  routed["modes"] = modes
+  for k in modes.keys() { routed[str(k)] = modes[k] }
+  return routed
+
+F17 a2i_irq_raise d:any kind:str -> bool ; поднять ожидающее устройство-прерывание по имени вектора
+  rows = db_query(d, "SELECT kind FROM rita_a2_irq WHERE kind = ? LIMIT 1", [kind.lower()])
+  if rows.len == 0 { return false }
+  return a2i_reg_set(d, "io.irq." + kind.lower(), true)
+
+F18 a2i_irq_take d:any -> str ; выбрать и подтвердить старшее незамаскированное прерывание схемой
+  kind = a2i_pending(d)
+  if kind == "none" { return kind }
+  a2i_reg_set(d, "io.irq." + kind, false)
+  return kind
+
+F19 a2i_irq d:any kind:str -> int ; адрес вектора прерывания
+  rows = db_query(d, "SELECT vector FROM rita_a2_irq WHERE kind = ? LIMIT 1", [kind.lower()])
+  if rows.len == 0 { return 0 }
+  vector = int(rows[0]["vector"])
+  lo = a2i_bus_read(d, vector)
+  hi = a2i_bus_read(d, vector + 1)
+  return lo + hi * 256
+
+F22 a2i_slot_command d:any text:str ctx:map -> map ; живой текстовый вход к подтверждённой карте компетенции
+  rows = db_query(d, "SELECT module, reply FROM rita_a2_slot_command WHERE command = ? LIMIT 1", [text])
+  if rows.len == 0 { return {} }
+  routed = a2i_slot_dispatch(d, str(rows[0]["module"]), ctx)
+  if !routed.get_or("ok", false) { return {reply: str(rows[0]["reply"]).replace("{module}", str(rows[0]["module"])), final: true} }
+  if ctx.get_or("invoke", false) == true { return a2i_slot_invoke(d, str(rows[0]["module"]), ctx) }
+  reply = str(rows[0]["reply"]).replace("{module}", str(routed["module"])).replace("{slot}", str(routed["slot"])).replace("{handler}", str(routed["handler"]))
+  return {reply: reply, note: "a2.slot.route", final: true}
+
+F20 a2i_reset d:any -> bool ; новый разговор: очистить нулевую страницу через адресную память
+  a2i_init(d)
+  db_exec(d, "UPDATE rita_a2_mem SET val = 0 WHERE addr >= 0 AND addr <= 255", [])
+  return true
+
+F21 a2i_pending d:any -> str ; выбрать старшее ожидающее прерывание схемой priority4 с маской I
+  nmi = a2i_reg_get(d, "io.irq.nmi")
+  reset = a2i_reg_get(d, "io.irq.reset")
+  irq = a2i_reg_get(d, "io.irq.irq")
+  masked = a2c_flag(d, "I")
+  allowed = irq and !masked
+  sig = ck_eval(d, "priority4", {I0: nmi, I1: reset, I2: allowed, I3: false}, {})
+  if sig.get_or("S0", false) { return "nmi" }
+  if sig.get_or("S1", false) { return "reset" }
+  if sig.get_or("S2", false) { return "irq" }
+  return "none"
+
+F20 m_a2i_io ctx:map -> map ; адресные устройства Apple II и маршрут слота к обработчику
+  dbp = str(ctx.get_or("db", ""))
+  if dbp == "" { return {} }
+  d = db_open(dbp)
+  requested = str(ctx.get_or("module", ""))
+  if requested != "" { return a2i_slot_invoke(d, requested, ctx) }
+  text = str(ctx.get_or("text", "")).lower()
+  routed = a2i_slot_command(d, text, ctx)
+  if routed.len > 0 { return routed }
+  commands = db_query(d, "SELECT command, reply FROM rita_a2_io_command WHERE command = ? LIMIT 1", [text])
+  if commands.len > 0 {
+  reply = str(commands[0]["reply"])
+  if text == "шина: прочитай c000" { reply = reply.replace("{value}", str(a2i_io_read(d, 49152))) }
+  if str(reply).index("{map}") >= 0 {
+  areas = []
+  for row in db_query(d, "SELECT lo, hi, meaning FROM rita_a2_map ORDER BY lo", []) { areas.push(a2i_hex4(int(row["lo"])) + "–" + a2i_hex4(int(row["hi"])) + " — " + str(row["meaning"]).lower()) }
+  reply = reply.replace("{map}", areas.join("; "))
+  }
+  if text == "шина: слоты" {
+  names = []
+  for item in a2i_slot_scan(d) {
+  mm = db_query(d, "SELECT meaning FROM rita_a2_slot WHERE slot = ?", [int(item["slot"])])
+  w = str(item["module"])
+  if mm.len > 0 { w = str(mm[0]["meaning"]).lower() }
+  names.push(str(item["slot"]) + " — " + w)
+  }
+  reply = reply.replace("{slots}", names.join(", "))
+  }
+  if str(reply).index("{enabled}") >= 0 {
+  status = a2i_bank_status(d)
+  enabled = db_query(d, "SELECT word FROM rita_a2_bank_status WHERE enabled = ? LIMIT 1", [int(status["enabled"])])
+  word = ""
+  if enabled.len > 0 { word = str(enabled[0]["word"]) }
+  reply = reply.replace("{enabled}", word).replace("{bank}", str(status["bank"]))
+  }
+  return {reply: reply, final: true}
+  }
+  mode_rows = db_query(d, "SELECT command, reply FROM rita_a2_io_mode_command WHERE command = ? LIMIT 1", [text])
+  if mode_rows.len > 0 {
+  modes = a2i_switch_modes(d)
+  reply = str(mode_rows[0]["reply"])
+  for k in modes.keys() {
+  value = "off"
+  if modes[str(k)] == true { value = "on" }
+  reply = reply.replace("{" + str(k) + "}", value)
+  }
+  return {reply: reply, modes: modes, final: true}
+  }
+  op = str(ctx.get_or("op", "read"))
+  addr = int(ctx.get_or("addr", 0))
+  if op == "write" { return {ok: a2i_io_write(d, addr, int(ctx.get_or("val", 0))), value: a2i_io_read(d, addr)} }
+  return {value: a2i_io_read(d, addr), pending: a2i_pending(d)}
+F40 a2i_hex4 n:int -> str ; адрес четырьмя шестнадцатеричными цифрами со знаком $ («$C000»)
+  digits = "0123456789ABCDEF"
+  out = ""
+  x = n
+  for i in 0..4 {
+  out = digits.slice(x % 16, x % 16 + 1) + out
+  x = int(x / 16)
+  }
+  return "$" + out
+

@@ -1,0 +1,67 @@
+@ mind_ling_r_lit.php
+
+F1 lr_lit_norm text:str -> str ; нормализация художественного текста для поиска признаков
+  return str(text).lower().replace("ё", "е").trim()
+T F1("Басня о Вороне и Лисице") = "басня о вороне и лисице"
+T F1("Тихий вечер") = "тихий вечер"
+
+F2 lr_lit_kind d:any text:str -> map ; определить род и жанр по признакам текста и вернуть найденные признаки жанра
+  normalized = F1(text)
+  if normalized == "" { return {genus: "unknown", genre: "unknown", signs: []} }
+  candidates = {}
+  for row in db_query(d, "SELECT genus, genre, pattern, priority FROM rita_ling_r_genre_sign ORDER BY priority DESC, id", []) {
+  if regex_find(str(row["pattern"]), normalized) == "" { continue }
+  key = str(row["genus"]) + "|" + str(row["genre"])
+  current = candidates.get_or(key, {genus: str(row["genus"]), genre: str(row["genre"]), score: 0})
+  current["score"] = int(current["score"]) + int(row["priority"])
+  candidates[key] = current
+  }
+  best = {}
+  for key in candidates.keys() {
+  candidate = candidates[key]
+  if best.len == 0 or int(candidate["score"]) > int(best["score"]) { best = candidate }
+  }
+  if best.len == 0 { return {genus: "unknown", genre: "unknown", signs: []} }
+  signs = []
+  for row in db_query(d, "SELECT id, sign, pattern, evidence, effect FROM rita_ling_r_genre_sign WHERE genus = ? AND genre = ? ORDER BY id", [str(best["genus"]), str(best["genre"])]) {
+  if regex_find(str(row["pattern"]), normalized) != "" { signs.push({id: str(row["id"]), sign: str(row["sign"]), evidence: str(row["evidence"]), effect: str(row["effect"])}) }
+  }
+  return {genus: str(best["genus"]), genre: str(best["genre"]), signs: signs}
+; EXAMPLE F2(db, "Лисица сказала Вороне: спой. Мораль этой басни ясна.") = {genus: "эпос", genre: "басня", signs: [{id: "lit.fable.moral", sign: "мораль", evidence: "мораль", effect: "сюжет завершается поучительным выводом"}]}
+; EXAMPLE F2(db, "Я помню чудное мгновенье: передо мной явилась ты.") = {genus: "лирика", genre: "лирическое стихотворение", signs: [{id: "lit.lyric.voice", sign: "лирический субъект", evidence: "я", effect: "переживание передано голосом субъекта"}]}
+
+F3 lr_lit_code d:any unit:map -> list ; выдать ассемблерные строки литературного рода, жанра и поэтики
+  text = str(unit.get_or("text", ""))
+  label = str(unit.get_or("label", "t1"))
+  result = F2(d, text)
+  if str(result["genre"]) == "unknown" { return [] }
+  out = [label + ": LIT " + str(result["genus"]) + ", " + str(result["genre"])]
+   for sign in result["signs"] { out.push(label + ": POE " + str(sign["sign"]) + ", " + str(sign["effect"])) }
+    structure = F4(d, text)
+    for item in structure["findings"] { out.push(label + ": POE " + str(item["name"]) + ", " + str(item["effect"])) }
+    direction = F5(d, text)
+    if str(direction["direction"]) != "unknown" { out.push(label + ": POE направление, " + str(direction["direction"]) + ", " + str(direction["epoch"])) }
+    return out
+
+F4 lr_lit_narrative d:any text:str -> map ; различить фабулу, сюжет и композиционный приём по проверяемым признакам текста
+  normalized = F1(text)
+  findings = []
+  if normalized == "" { return {findings: findings} }
+  for row in db_query(d, "SELECT id, name, effect, regex_pattern FROM rita_ling_r_narrative WHERE regex_pattern != '' ORDER BY priority DESC, id", []) {
+  if regex_find(str(row["regex_pattern"]), normalized) == "" { continue }
+  findings.push({id: str(row["id"]), name: str(row["name"]), effect: str(row["effect"])})
+  }
+  return {findings: findings}
+; EXAMPLE F4(db, "Сначала герой уехал, потом получил письмо.") = {findings: [{id: "lit.narrative.fabula", name: "фабула", effect: "события восстановлены в причинно-временной последовательности"}]}
+; EXAMPLE F4(db, "Рассказ начинается с конца, затем возвращается в прошлое.") = {findings: [{id: "lit.narrative.plot", name: "сюжет", effect: "порядок подачи событий отличается от их предполагаемого хода"}]}
+
+F5 lr_lit_direction d:any text:str -> map ; определить литературное направление и эпоху по совокупности признаков
+  normalized = F1(text)
+  if normalized == "" { return {direction: "unknown", epoch: "unknown", method: "unknown", findings: []} }
+  for row in db_query(d, "SELECT id, direction, epoch, method, pattern, effect, priority FROM rita_ling_r_direction ORDER BY priority DESC, id", []) {
+  if regex_find(str(row["pattern"]), normalized) == "" { continue }
+  return {direction: str(row["direction"]), epoch: str(row["epoch"]), method: str(row["method"]), findings: [{id: str(row["id"]), effect: str(row["effect"])}]}
+  }
+  return {direction: "unknown", epoch: "unknown", method: "unknown", findings: []}
+; EXAMPLE F5(db, "Герой свободен, одинок и бросает вызов судьбе; природа отражает его страсть.") = {direction: "романтизм", epoch: "конец XVIII — первая половина XIX века", method: "романтический", findings: [{id: "lit.direction.romanticism", effect: "конфликт исключительного героя с миром выражен через контраст и символическую природу"}]}
+; EXAMPLE F5(db, "Автор подробно описывает быт семьи, среду и социальные причины поступков.") = {direction: "реализм", epoch: "XIX век", method: "реалистический", findings: [{id: "lit.direction.realism", effect: "характеры и события объясняются конкретной средой и социальными связями"}]}

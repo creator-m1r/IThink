@@ -1,0 +1,75 @@
+@ mind_ling_p_morph.php
+
+F1 lp_morphs d:any word:str -> map ; морфемный разбор: перебор словарных членений с проверкой каждой части по справочнику дорожки p и общей таблице морфем; результат содержит prefix, root, suffix, ending, postfix, stem, alternations и строки MRF
+  w = word.lower().trim()
+  if w == "" { return {prefix: [], root: "", suffix: [], ending: "", postfix: [], stem: "", alternations: [], code: []} }
+  rows = db_query(d, "SELECT word, prefix, root, suffix, ending, postfix, stem FROM rita_ling_p_morpheme_word ORDER BY length(word) DESC", [])
+  row = {}
+  for candidate in rows {
+  assembled = str(candidate["prefix"]).replace("|", "") + str(candidate["root"]) + str(candidate["suffix"]).replace("|", "") + str(candidate["ending"]) + str(candidate["postfix"]).replace("|", "")
+  if assembled == w { row = candidate; break }
+  }
+  if row.len == 0 { return {prefix: [], root: "", suffix: [], ending: "", postfix: [], stem: w, alternations: [], code: []} }
+  prefixes = str(row["prefix"]).split("|")
+  suffixes = str(row["suffix"]).split("|")
+  postfixes = str(row["postfix"]).split("|")
+  if str(row["prefix"]) == "" { prefixes = [] }
+  if str(row["suffix"]) == "" { suffixes = [] }
+  if str(row["postfix"]) == "" { postfixes = [] }
+  parts = []
+  for x in prefixes { if x != "" { parts.push(x) } }
+  if str(row["root"]) != "" { parts.push(str(row["root"])) }
+  for x in suffixes { if x != "" { parts.push(x) } }
+  if str(row["ending"]) != "" { parts.push(str(row["ending"])) }
+  for x in postfixes { if x != "" { parts.push(x) } }
+  valid = true
+  for x in parts {
+  hit = db_query(d, "SELECT id FROM rita_ling_p_morpheme WHERE morpheme = ? UNION SELECT id FROM rita_comm_morpheme WHERE morpheme = ? LIMIT 1", [x, x])
+  if hit.len == 0 { valid = false }
+  }
+  if !valid { return {prefix: [], root: "", suffix: [], ending: "", postfix: [], stem: w, alternations: [], code: []} }
+  chain = parts.join("-")
+  ending = str(row["ending"])
+  if ending == "" { ending = "ноль" }
+  alternations = F3(d, w)
+  return {prefix: prefixes, root: str(row["root"]), suffix: suffixes, ending: ending, postfix: postfixes, stem: str(row["stem"]), alternations: alternations, code: ["MRF " + w + ", " + chain]}
+
+F3 lp_morph_alternations d:any word:str -> list ; подтверждённые словарные свидетельства чередования корня для точной словоформы
+  rows = db_query(d, "SELECT rule_id, family, variant, condition, effect, examples, counter, source FROM rita_ling_p_morpheme_alternation WHERE word = ? AND status = 'ready'", [word.lower().trim()])
+  out = []
+  for r in rows {
+  out.push({rule: str(r["rule_id"]), family: str(r["family"]), variant: str(r["variant"]), condition: str(r["condition"]), effect: str(r["effect"]), examples: str(r["examples"]), counter: str(r["counter"]), source: str(r["source"])})
+  }
+  return out
+
+F4 lp_morpheme_evidence d:any word:str -> map ; готовое пословное свидетельство морфемного членения с источником и строкой MRF; неизвестное слово не угадывается
+  w = word.lower().trim()
+  if w == "" { return {status: "unknown", word: "", parts: [], source: "", code: []} }
+  rows = db_query(d, "SELECT word, prefix, root, suffix, ending, postfix, source, status FROM rita_ling_p_morpheme_word WHERE word = ? AND status = 'ready' LIMIT 1", [w])
+  if rows.len == 0 { return {status: "unknown", word: w, parts: [], source: "", code: []} }
+  r = rows[0]
+  parts = []
+  for field in ["prefix", "root", "suffix", "ending", "postfix"] {
+  value = str(r[field])
+  if value == "" { continue }
+  for part in value.split("|") { if part != "" { parts.push(part) } }
+  }
+  return {status: str(r["status"]), word: str(r["word"]), parts: parts, source: str(r["source"]), code: ["MRF " + str(r["word"]) + ", " + parts.join("-")]}
+
+F2 lp_morph_code unit:map -> list ; строка ассемблера морфемного слоя для отдельного слова; получает разбор из unit.parts
+  w = str(unit.get_or("text", ""))
+  p = unit.get_or("parts", {})
+  if p.len == 0 { return [] }
+  chain = []
+  for x in p.get_or("prefix", []) { if str(x) != "" { chain.push(str(x)) } }
+  if str(p.get_or("root", "")) != "" { chain.push(str(p["root"])) }
+  for x in p.get_or("suffix", []) { if str(x) != "" { chain.push(str(x)) } }
+  if str(p.get_or("ending", "")) != "" { chain.push(str(p["ending"])) }
+  for x in p.get_or("postfix", []) { if str(x) != "" { chain.push(str(x)) } }
+  if chain.len == 0 { return [] }
+  return ["MRF " + w + ", " + chain.join("-")]
+
+T lp_morphs(db_open(":memory:"), "подоконник") = {"prefix":["под"],"root":"окон","suffix":["ник"],"ending":"ноль","postfix":[],"stem":"подоконник","alternations":[],"code":["MRF подоконник, под-окон-ник"]}
+T lp_morphs(db_open(":memory:"), "загар") = {"prefix":["за"],"root":"гар","suffix":[],"ending":"ноль","postfix":[],"stem":"загар","alternations":[{"family":"гар/гор","variant":"гар"}],"code":["MRF загар, за-гар-ноль"]}
+T lp_morpheme_evidence(db_open(":memory:"), "лесник") = {"status":"ready","word":"лесник","parts":["лес","ник"],"source":"Тихонов, Морфемный словарь","code":["MRF лесник, лес-ник"]}
+T lp_morpheme_evidence(db_open(":memory:"), "неизвестное") = {"status":"unknown","word":"неизвестное","parts":[],"source":"","code":[]}

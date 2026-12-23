@@ -1,0 +1,209 @@
+@ mind_ling_q_code.php
+A asm_checksum
+
+F1 lq_short_sum text:str -> str ; короткая детерминированная сумма канонической программы
+  alphabet = "abcdefghijklmnopqrstuvwxyzабвгдежзийклмнопрстуфхцчшщъыьэюя0123456789|,:;[]()_-. /?"
+  value = 0
+  for ch in text.chars() {
+  index = alphabet.index(ch.lower())
+  if index < 0 { index = 0 }
+  value = (value * 33 + index + 1) % 2147483647
+  }
+  return str(value)
+; T F1("A") = "1"
+; T F1("AB") = "35"
+
+F2 lq_text_code d:any text:str -> map ; общий проход текста через дерево абзац-предложение-слово и языковые слои
+  source = str(text).trim()
+  if source == "" { return {asm: "", code: "", sense_code: "", layers: {}, ok: false} }
+  tree = lq_text_units(d, source)
+  db_path = ""
+  for dbrow in db_query(d, "PRAGMA database_list", []) { if str(dbrow.get_or("name", "")) == "main" { db_path = str(dbrow.get_or("file", "")) } }
+  paragraph_count = tree.get_or("paragraphs", []).len
+  total_sentences = 0
+  for paragraph in tree.get_or("paragraphs", []) { total_sentences = total_sentences + paragraph.get_or("sentences", []).len }
+  source_line = source.replace("\n", " ")
+  lines = [".SRC " + source_line, "t1: TXT " + str(total_sentences) + ", " + str(paragraph_count)]
+  layers = {p: [], n: [], o: [], q: [], r: []}
+  seen_rows = {}
+  phrase_map = {}
+  phrase_n = 0
+  sentence_count = 0
+  paragraph_number = 0
+  word_count = 0
+  for paragraph in tree.get_or("paragraphs", []) {
+  paragraph_number = paragraph_number + 1
+  sentence_rows = paragraph.get_or("sentences", [])
+  first_sentence = sentence_count + 1
+  paragraph_label = "a" + str(paragraph_number)
+  paragraph_refs = []
+  paragraph_index = 0
+  while paragraph_index < sentence_rows.len {
+  paragraph_refs.push("s" + str(first_sentence + paragraph_index))
+  paragraph_index = paragraph_index + 1
+  }
+  lines.push(paragraph_label + ": PAR " + paragraph_refs.join(", "))
+  for row in sentence_rows {
+  sentence_count = sentence_count + 1
+  label = "s" + str(sentence_count)
+  sentence = str(row.get_or("sentence", ""))
+   sentence_line = sentence.replace("\n", " / ")
+   lines.push(label + ": SNT " + sentence_line)
+  words = []
+  words = lq_words(sentence)
+  for word in words {
+  word_count = word_count + 1
+  word_label = "w" + str(word_count)
+  lines.push(word_label + ": WRD " + str(word))
+   unit = {kind: "word", label: word_label, text: str(word), parts: rita_port("word", {word: str(word)})}
+  for rendered in lp_code(d, unit) { lines.push(str(rendered)); layers["p"].push(str(rendered)) }
+  for rendered in ln_code(d, unit) { lines.push(str(rendered)); layers["n"].push(str(rendered)) }
+   for rendered in lo_code(d, {kind: "word", label: word_label, text: str(word), parts: rita_port("word", {word: str(word)})}) {
+    oop = str(rendered).split(" ")[0]
+    if oop == "MBR" or oop == "PHR" or oop == "LNK" { continue }
+    oline = str(rendered)
+   if oline.index(word_label + ": ") == 0 { oline = oline.slice(word_label.len() + 2, oline.len) }
+   lines.push(oline); layers["o"].push(oline)
+   }
+  }
+  complex = lq_complex(d, sentence)
+  if str(complex.get_or("kind", "simple")) != "simple" {
+  cls = "CLS " + label + ", " + str(complex.get_or("kind", "complex"))
+  if complex.get_or("links", []).len > 0 { cls = cls + ", " + str(complex.get_or("links", [])[0].get_or("means", "")) }
+  lines.push(cls)
+  layers["q"].push(cls)
+   link_index = 0
+   for link in complex.get_or("links", []) {
+   link_index = link_index + 1
+   left_label = "c" + str(link_index)
+   right_label = "c" + str(link_index + 1)
+   chn = "CHN " + left_label + ", " + right_label + ", " + str(link.get_or("means", ""))
+   sem = "SEM " + left_label + ", " + str(link.get_or("meaning", ""))
+  lines.push(chn); lines.push(sem); layers["q"].push(chn); layers["q"].push(sem)
+  }
+  }
+  semantic = lq_sem(d, sentence)
+  for semline in semantic {
+  rendered_sem = str(semline).replace("s1", label)
+  lines.push(rendered_sem); layers["q"].push(rendered_sem)
+  }
+  for punct in lq_punct_check(d, sentence) {
+  need = lq_sign_word(d, str(punct.get_or("need", "none")))
+  have = lq_sign_word(d, str(punct.get_or("have", "none")))
+   pnc = "PNC " + label + ", " + str(punct.get_or("position", 0))
+   pnc = pnc + ", " + need + ", " + have + ", " + str(punct.get_or("rule", ""))
+  lines.push(pnc); layers["q"].push(pnc)
+  }
+  theme = row.get_or("theme", {})
+   if theme.len > 0 {
+   thm = "THM " + label + ", " + str(theme.get_or("theme", "")) + " / " + str(theme.get_or("rheme", ""))
+  lines.push(thm); layers["q"].push(thm)
+   }
+     for rendered in lo_code(d, {kind: "sentence", label: label, text: sentence, lines: sentence.split("\n"), parts: rita_port("sentence", {text: sentence})}) {
+    oline = str(rendered)
+   if oline.index(label + ": ") == 0 { oline = oline.slice(label.len() + 2, oline.len) }
+   oop = oline.split(" ")[0]
+   if oop == "PHR" or oop == "LNK" {
+   parts = oline.split(", ")
+   local = str(parts[0]).slice(4, str(parts[0]).len)
+   key = oop + "|" + parts.slice(1, parts.len).join("|")
+   if seen_rows.has(key) { continue }
+   seen_rows[key] = true
+   if !phrase_map.has(label + "|" + local) {
+   phrase_n = phrase_n + 1
+   phrase_map[label + "|" + local] = "f" + str(phrase_n)
+   }
+   oline = oop + " " + str(phrase_map[label + "|" + local]) + ", " + parts.slice(1, parts.len).join(", ")
+   }
+   if oop == "MBR" {
+   if seen_rows.has(oline) { continue }
+   seen_rows[oline] = true
+   }
+   lines.push(oline); layers["o"].push(oline)
+   }
+   for nrow in ln_code(d, {kind: "sentence", label: label, text: sentence}) { lines.push(str(nrow)); layers["n"].push(str(nrow)) }
+   context = {db: db_path, text: sentence}
+  rcode = []
+   if db_path != "" { rcode = lr_code({kind: "sentence", label: label, text: sentence, lines: sentence.split("\n"), parts: rita_port("sentence", {text: sentence}), context: context}) }
+   for rendered in rcode {
+   rline = str(rendered)
+   if rline.index("SPA") >= 0 { continue }
+   if rline.index(label + ": ") == 0 {
+   rline = rline.slice(label.len() + 2, rline.len)
+   op = rline.split(" ")[0]
+   rline = op + " " + label + rline.slice(op.len, rline.len)
+   }
+   lines.push(rline); layers["r"].push(rline)
+   }
+   act = lr_act(d, sentence, context)
+   if str(act.get_or("class", "unknown")) == "unknown" {
+   fallback = db_query(d, "SELECT id, effect FROM rita_ling_r_act WHERE id = ?", ["representative"])
+   if fallback.len > 0 { act["class"] = str(fallback[0]["id"]); act["purpose"] = str(fallback[0]["effect"]) }
+   }
+   cls = str(act.get_or("class", "unknown"))
+   purpose = str(act.get_or("purpose", ""))
+   if purpose.index(cls + ", ") == 0 { purpose = purpose.slice(cls.len + 2, purpose.len) }
+   mode = "direct"
+   if !act.get_or("direct", true) { mode = "indirect" }
+   spa = "SPA " + label + ", " + cls + ", " + mode + ", " + purpose.replace(",", ";")
+   lines.push(spa); layers["r"].push(spa)
+  previous = row.get_or("link", {})
+  if previous.len > 0 {
+  link_kind = str(previous.get_or("kind", "parallel"))
+  link_means = previous.get_or("means", [])
+  chn = "CHN s" + str(sentence_count - 1) + ", " + label + ", " + link_kind
+  if link_means.len > 0 { chn = chn + ", " + link_means.join("/") }
+  lines.push(chn); layers["q"].push(chn)
+  cpx = "CPX " + str(previous.get_or("kind", "parallel"))
+  lines.push(cpx); layers["q"].push(cpx)
+   }
+   }
+   }
+  for composition in lq_sem_text(d, tree) {
+  lines.push(str(composition)); layers["q"].push(str(composition))
+  }
+  lines.push(".END")
+  asm = lines.join("\n")
+  file = "text:" + str(source.len)
+  built = asm_build(d, file, asm)
+  code = ""
+   if built.get_or("ok", false) { code = F1(asm_checksum(d, file)) }
+  sense = []
+  for line in lines {
+  if str(line).index("SEM ") == 0 or str(line).index("SPA ") == 0 or str(line).index("PRD ") == 0 { sense.push(str(line)) }
+  }
+  sense_code = ""
+  if sense.len > 0 {
+  sense_asm = ".SRC sense\n" + sense.join("\n") + "\n.END"
+  sense_file = "sense:" + str(source.len)
+  sense_build = asm_build(d, sense_file, sense_asm)
+   if sense_build.get_or("ok", false) { sense_code = F1(sense.join("\n")) }
+  }
+  return {asm: asm, code: code, sense_code: sense_code, layers: layers, ok: built.get_or("ok", false), build: built}
+T F1("Кошка ловит мышь.") = {ok: true}
+T F1("Если идёт дождь, мастер закрывает цех.") = {ok: true}
+
+F3 m_lq_code ctx:map -> map ; разговорный вход «разбери текст: …»: команда снимается, ответ — программа ассемблера всех слоёв и оба кода (подписи — данные rita_ling_m_say)
+  dbp = str(ctx.get_or("db", ""))
+  text = str(ctx.get_or("text", ""))
+  if dbp == "" or text == "" { return {} }
+  d = db_open(dbp)
+  c = text.index(":")
+  if c >= 0 { text = text.slice(c + 1, text.len).trim() }
+  if text == "" { return {} }
+  result = lq_text_code(d, text)
+  label_code = "code"
+  label_sense = "sense_code"
+  if db_query(d, "SELECT name FROM sqlite_master WHERE name = 'rita_ling_m_say'", []).len > 0 {
+  for r in db_query(d, "SELECT key, text FROM rita_ling_m_say WHERE key IN ('code', 'sense_code')", []) { if str(r["key"]) == "code" { label_code = str(r["text"]) } else { label_sense = str(r["text"]) } }
+  }
+  result["reply"] = str(result.get_or("asm", "")) + "\n" + label_code + ": " + str(result.get_or("code", "")) + "\n" + label_sense + ": " + str(result.get_or("sense_code", ""))
+  result["final"] = true
+  return result
+F4 lq_sign_word d:any sign:str -> str ; знак препинания для операнда строки кода — словом из rita_ling_q_sign (знак «,» делил строку ассемблера); незнакомый знак — «знак»
+  t = sign.trim()
+  if db_query(d, "SELECT name FROM sqlite_master WHERE name = 'rita_ling_q_sign'", []).len == 0 { return "знак" }
+  q = db_query(d, "SELECT name FROM rita_ling_q_sign WHERE sign = ?", [t])
+  if q.len > 0 { return str(q[0]["name"]) }
+  if t.chars().len > 1 { return t }
+  return "знак"

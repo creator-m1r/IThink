@@ -1,0 +1,118 @@
+@ mind_worldcheck.php
+A lc_head
+A dl_say
+F1 wc_trusted source:str -> bool ; проверенный источник знания (база мира world:…, исходная kb); выученное из разговоров (alice, dialog, self, claude) — непроверенное
+  return source.index("world:") == 0 or source.index("kb") == 0
+F2 wc_vol d:any id:str -> int ; объём понятия для сравнения родов в цикле — число его прямых видов (полный объём в цикле у обоих одинаков: каждый — вид другого)
+  return db_query(d, "SELECT 1 FROM rita_relation WHERE obj = ? AND rel = 'is_a' AND status IN ('kb', 'confirmed', 'given', 'self')", [id]).len
+F3 wc_cycles d:any -> list ; самопроверка законом антисимметричности рода (D-626m): пара «A — вид B» и «B — вид A»; неверной считается связь от большего объёма к меньшему (род не бывает видом своего вида); строка «subj|obj|source|reason»
+  out = []
+  for r in db_query(d, "SELECT a.subj AS s1, a.obj AS o1, a.source AS src1, b.source AS src2 FROM rita_relation a JOIN rita_relation b ON a.subj = b.obj AND a.obj = b.subj WHERE a.rel = 'is_a' AND b.rel = 'is_a' AND a.subj < a.obj AND a.status IN ('kb', 'confirmed', 'given', 'self') AND b.status IN ('kb', 'confirmed', 'given', 'self')", []) {
+  x = str(r["s1"])
+  y = str(r["o1"])
+  sx = str(r["src1"])
+  sy = str(r["src2"])
+  wrong_s = x
+  wrong_o = y
+  wrong_src = sx
+  if F1(sx) and !F1(sy) {
+  wrong_s = y
+  wrong_o = x
+  wrong_src = sy
+  } else {
+  if !(F1(sy) and !F1(sx)) {
+  if F2(d, y) > F2(d, x) {
+  wrong_s = y
+  wrong_o = x
+  wrong_src = sy
+  }
+  }
+  }
+  out.push(wrong_s + "|" + wrong_o + "|" + wrong_src + "|cycle")
+  }
+  return out
+F4 wc_adjective d:any -> list ; самопроверка: выученная связь «признак — вид предмета» («смертный — вид человека»): имя понятия-вида по словарю только прилагательное, а рода — существительное; признак не бывает видом вещи
+  out = []
+  for r in db_query(d, "SELECT r.subj, r.obj, r.source, c.head AS sh, p.head AS oh FROM rita_relation r JOIN rita_concept c ON c.id = r.subj JOIN rita_concept p ON p.id = r.obj WHERE r.rel = 'is_a' AND r.status IN ('confirmed', 'given', 'self')", []) {
+  if !F1(str(r["source"])) {
+  sh = str(r["sh"])
+  rs = rita_port("word", {word: sh})
+  if rs.len > 0 {
+  adj = true
+  for a in rs {
+  if str(a.get_or("pos", "")) != "ADJ" { adj = false }
+  }
+  if adj { out.push(str(r["subj"]) + "|" + str(r["obj"]) + "|" + str(r["source"]) + "|adjective") }
+  }
+  }
+  }
+  return out
+F5 wc_disjoint d:any -> list ; самопроверка законом несовместимости: предмет — вид двух несовместимых родов (disjoint); слой других значений слова из Викиданных (n ≥ homonym_layer_n) — не нарушение; одна выученная — она под сомнение; обе выученные — обе; обе из базы — только отчёт
+  out = []
+  for r in db_query(d, "SELECT x.subj AS s, x.obj AS a, y.obj AS b, x.source AS sa, y.source AS sb, x.n AS na, y.n AS nb FROM rita_relation x JOIN rita_relation y ON x.subj = y.subj AND x.obj < y.obj JOIN rita_relation dj ON dj.rel = 'disjoint' AND ((dj.subj = x.obj AND dj.obj = y.obj) OR (dj.subj = y.obj AND dj.obj = x.obj)) WHERE x.rel = 'is_a' AND y.rel = 'is_a' AND x.status IN ('kb', 'confirmed', 'given', 'self') AND y.status IN ('kb', 'confirmed', 'given', 'self')", []) {
+  sa = str(r["sa"])
+  sb = str(r["sb"])
+  layer = 5
+  for lv in db_query(d, "SELECT val FROM rita_mind_level WHERE name = 'homonym_layer_n'", []) { layer = int(lv["val"]) }
+  homo = (sa.index("world:wikidata") == 0 and int(r["na"]) >= layer) or (sb.index("world:wikidata") == 0 and int(r["nb"]) >= layer)
+  if homo { continue }
+  if !F1(sa) and !F1(sb) {
+  out.push(str(r["s"]) + "|" + str(r["a"]) + "|" + sa + "|disjoint")
+  out.push(str(r["s"]) + "|" + str(r["b"]) + "|" + sb + "|disjoint")
+  continue
+  }
+  if !F1(sa) and F1(sb) { out.push(str(r["s"]) + "|" + str(r["a"]) + "|" + sa + "|disjoint") } else {
+  if F1(sa) and !F1(sb) { out.push(str(r["s"]) + "|" + str(r["b"]) + "|" + sb + "|disjoint") } else { out.push(str(r["s"]) + "|" + str(r["a"]) + "/" + str(r["b"]) + "|" + sa + "|disjoint_report") }
+  }
+  }
+  return out
+F10 wc_veto d:any -> list ; известные ошибки знаний, найденные разбором (данные rita_world_veto: связь и причина) — например, «смертный — вид человека», записанное наоборот
+  out = []
+  if db_query(d, "SELECT name FROM sqlite_master WHERE name = 'rita_world_veto'", []).len == 0 { return out }
+  for r in db_query(d, "SELECT v.subj, v.obj, r.source FROM rita_world_veto v JOIN rita_relation r ON r.subj = v.subj AND r.obj = v.obj AND r.rel = v.rel WHERE r.status IN ('kb', 'confirmed', 'given', 'self')", []) { out.push(str(r["subj"]) + "|" + str(r["obj"]) + "|" + str(r["source"]) + "|veto") }
+  return out
+F6 wc_all d:any -> list ; все находки самопроверки: циклы рода, признак как вид, несовместимые роды, известные ошибки из данных
+  out = []
+  for x in F10(d) { out.push(str(x)) }
+  for x in F3(d) { out.push(str(x)) }
+  for x in F4(d) { out.push(str(x)) }
+  for x in F5(d) { out.push(str(x)) }
+  return out
+F7 wc_apply d:any found:list -> int ; под сомнение (статус conflict — в рассуждениях не участвует, но не удаляется) только выученные связи; находки в проверенной базе — только в отчёте
+  n = 0
+  for f in found {
+  p = str(f).split("|")
+  if p.len >= 4 and !F1(str(p[2])) and str(p[3]) != "disjoint_report" and str(p[1]).index("/") < 0 {
+  db_exec(d, "UPDATE rita_relation SET status = 'conflict' WHERE subj = ? AND rel = 'is_a' AND obj = ? AND source = ?", [str(p[0]), str(p[1]), str(p[2])])
+  n = n + 1
+  }
+  }
+  return n
+F8 wc_words d:any f:str -> str ; находка словами: «смертный — вид „человек“ (выучено: alice)»
+  p = f.split("|")
+  if p.len < 4 { return f }
+  objw = str(p[1])
+  if objw.index("/") > 0 {
+  ab = objw.split("/")
+  objw = lc_head(d, str(ab[0])) + " и " + lc_head(d, str(ab[1]))
+  } else { objw = lc_head(d, objw) }
+  src = str(p[2])
+  k = src.index(":")
+  if k > 0 { src = src.slice(0, k) }
+  return lc_head(d, str(p[0])) + " → " + objw + " (" + dl_say(d, "wc.r." + str(p[3])) + "; " + src + ")"
+F9 m_wc_ask ctx:map -> map ; модуль разговора: «проверь картину мира» — отчёт самопроверки законами логики; «исправь картину мира» — выученные нарушения под сомнение (в копии разговора; в основной памяти — инструмент Rita/tools/world-logic-check.php)
+  dbp = str(ctx.get_or("db", ""))
+  if dbp == "" { return {} }
+  d = db_open(dbp)
+  low = str(ctx.get_or("text", "")).trim().lower().replace("ё", "е")
+  if regex_find("^(проверь|самопроверка|исправь) (картину мира|знания)", low) == "" { return {} }
+  found = F6(d)
+  if found.len == 0 { return {reply: dl_say(d, "wc.clean"), note: "самопроверка знаний", final: true} }
+  ws = []
+  for f in found.slice(0, 8) { ws.push(F8(d, str(f))) }
+  out = dl_say(d, "wc.found").replace("{n}", str(found.len)).replace("{r}", ws.join("; "))
+  if low.index("исправь") == 0 {
+  n = F7(d, found)
+  out = out + " " + dl_say(d, "wc.applied").replace("{n}", str(n))
+  }
+  return {reply: out, note: "самопроверка знаний", final: true}

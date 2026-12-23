@@ -1,0 +1,30 @@
+@ wlearn_sleep.php
+A sql_text
+F1 w_rows d:any table:str key:str id:str src:str -> str ; строки таблицы о понятии — текстом SQL (источник — книга)
+  out = ""
+  for r in db_query(d, "SELECT * FROM " + table + " WHERE " + key + " = ?", [id]) {
+  cols = []
+  vals = []
+  for c in r.keys() {
+  cols.push(c)
+  if c == "source" {
+  vals.push(sql_text(src))
+  } else {
+  if r[c] == nil { vals.push("NULL") } else { vals.push(sql_text(str(r[c]))) }
+  }
+  }
+  out = out + "REPLACE INTO " + table + " (" + cols.join(", ") + ") VALUES (" + vals.join(", ") + ");\n"
+  }
+  return out
+F2 w_export db:str path:str src:str -> int ; выученные понятия — файлом SQL для супервизора (постоянную память пополняет владелец или Claude)
+  d = db_open(db)
+  db_exec(d, "CREATE TABLE IF NOT EXISTS learn_cand (id TEXT PRIMARY KEY, tag TEXT, verdict TEXT, note TEXT)", [])
+  out = "-- Выучено петлёй картины мира (Rita/docs/90, 4б): кандидат для постоянной памяти, решает супервизор.\n"
+  n = 0
+  for l in db_query(d, "SELECT id, note FROM learn_cand WHERE verdict = 'learned'", []) {
+  c = str(l["id"])
+  out = out + "-- " + c + ": " + str(l["note"]) + "\n" + F1(d, "rita_concept", "id", c, src) + F1(d, "rita_essence", "concept", c, src) + F1(d, "rita_relation", "subj", c, src)
+  n += 1
+  }
+  write_text(path, out)
+  return n

@@ -1,0 +1,36 @@
+prog word.split_ending 1 ; основа и граммема формы: самое длинное окончание парадигмы, которым кончается форма
+kind language
+in   form:str paradigm:str
+out  stem:str gram:str
+reads rita_ending
+writes -
+budget 5000 256
+        scan  r1 rita_ending paradigm paradigm  ; окончания парадигмы (и парадигм с тем же началом имени)
+        len   r2 r1
+        mov   r3 0              ; индекс в списке
+        mov   r4 -1             ; длина лучшего окончания; −1 — не найдено
+loop:   cmp   r3 r2
+        jz    done
+        char  r5 r1 r3          ; ссылка на строку окончания
+        add   r3 r3 1
+        load  r6 r5.paradigm
+        cmp   r6 paradigm
+        jnz   loop              ; другая парадигма с тем же началом имени
+        load  r7 r5.ending
+        ends  r8 form r7
+        cmp   r8 1
+        jnz   loop
+        len   r9 r7
+        cmp   r9 r4
+        jgt   better            ; при равной длине остаётся первое по ключу
+        jmp   loop
+better: mov   r4 r9
+        load  gram r5.gram
+        jmp   loop
+done:   cmp   r4 0
+        jlt   none
+        len   r10 form
+        sub   r10 r10 r4
+        slice stem form 0 r10
+        ret
+none:   fail  "no_ending"

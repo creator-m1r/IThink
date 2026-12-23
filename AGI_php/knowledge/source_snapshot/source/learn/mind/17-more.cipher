@@ -1,0 +1,82 @@
+@ mind_more.php
+A c_fail
+F1 mo_ask text:str -> bool ; просьба продолжить (план 93, 1.2.11): «да», «продолжай», «ещё», «расскажи подробнее», «интересно», «а дальше?»
+  t = text.lower().replace("ё", "е").trim()
+  return regex_find("^(да|ага|угу|давай|конечно|продолжай|продолжи|дальше|еще|ещё|подробнее|интересно|хочу|и что|а дальше|что еще|расскажи (еще|больше|подробнее)|расскажи о (нем|ней) (еще|больше|подробнее)|давай (еще|подробнее|дальше))[ .!?,]*(пожалуйста)?[ .!?]*$", t) != ""
+T F1("да") = true
+T F1("Расскажи подробнее!") = true
+T F1("а дальше?") = true
+T F1("да, вода кипит") = false
+F2 mo_subject reply:str -> str ; предмет прошлого ответа: то, что стоит до « — » в первой фразе
+  r = reply.trim()
+  if regex_find("^Как я уже говорила, ", r) != "" { r = r.slice(20, r.len) }
+  s = regex_find("^[^—.!?]{2,60} — ", r)
+  if s == "" { return "" }
+  s = s.slice(0, s.len - 3).trim()
+  return s.slice(0, 1).upper() + s.slice(1, s.len)
+T F2("Север — сторона света по направлению к Северному полюсу.") = "Север"
+T F2("Дмитрий Иванович Менделеев — русский учёный.") = "Дмитрий Иванович Менделеев"
+T F2("Не знаю.") = ""
+F3 mo_names g:any q:str p:str back:bool -> str ; названия связанных объектов через запятую: связь от объекта (back = false) или к нему (back = true)
+  sql = "SELECT it.label FROM rel JOIN item it ON it.q = rel.o WHERE rel.q = ? AND rel.p = ? LIMIT 4"
+  if back { sql = "SELECT it.label FROM rel JOIN item it ON it.q = rel.q WHERE rel.o = ? AND rel.p = ? ORDER BY (SELECT count(*) FROM rel r2 WHERE r2.q = it.q) DESC LIMIT 4" }
+  ls = []
+  for x in db_query(g, sql, [q, p]) {
+  l = str(x["label"])
+  if regex_find("^Категория:| / |^Шаблон:", l) == "" and l != "человек" { ls.push(l) }
+  }
+  return ls.join(", ")
+F4 mo_facts g:any subj:str -> list ; что ещё известно о предмете: фразы из связей своей базы Викиданных по порядку важности
+  r = db_query(g, "SELECT i.q FROM item i WHERE i.label = ? OR i.label = ? ORDER BY EXISTS (SELECT 1 FROM rel WHERE rel.q = i.q AND rel.p = 'is_a' AND rel.o = 'Q5') DESC, (SELECT count(*) FROM rel WHERE rel.q = i.q) DESC LIMIT 1", [subj, subj.lower()])
+  out = []
+  if r.len == 0 { return out }
+  q = str(r[0]["q"])
+  b = db_query(g, "SELECT y FROM yr WHERE q = ? AND p = 'born' LIMIT 1", [q])
+  bp = F3(g, q, "born_in", false)
+  if b.len > 0 and bp != "" { out.push("Родился в " + str(b[0]["y"]) + " году, место рождения — " + bp + ".") }
+  d = db_query(g, "SELECT y FROM yr WHERE q = ? AND p = 'died' LIMIT 1", [q])
+  dp = F3(g, q, "died_in", false)
+  if d.len > 0 and dp != "" { out.push("Умер в " + str(d[0]["y"]) + " году, место смерти — " + dp + ".") }
+  pairs = [["occupation", "Род занятий: "], ["field", "Область занятий: "], ["discoverer", "Открыл: "], ["is_a", "Это: "], ["subclass", "Разновидность: "], ["part_of", "Входит в: "], ["has_part", "Состоит из: "], ["made_of", "Из чего сделано: "], ["used_for", "Для чего: "], ["opposite_of", "Противоположность — "], ["has_cause", "Причина: "], ["has_effect", "Следствие: "], ["country", "Страна: "], ["located_in", "Находится: "], ["named_after", "Назван в честь: "], ["influenced_by", "На него повлияли: "]]
+  for pr in pairs {
+  s = F3(g, q, str(pr[0]), false)
+  if s != "" { out.push(str(pr[1]) + s + ".") }
+  }
+  w = F3(g, q, "discoverer", true)
+  if w != "" { out.push("Открытия: " + w + ".") }
+  a = F3(g, q, "author", true)
+  if a != "" { out.push("Произведения: " + a + ".") }
+  k = F3(g, q, "subclass", true)
+  if k != "" { out.push("Разновидности: " + k + ".") }
+  return out
+F5 m_more ctx:map -> map ; модуль мышления стадии reply: «да / продолжай / ещё» после ответа, который ядро не продолжило, — следующие две фразы о предмете прошлого ответа, без уже сказанного в разговоре
+  text = str(ctx.get_or("text", ""))
+  reply = str(ctx.get_or("reply", ""))
+  if !F1(text) { return {} }
+  if !c_fail(reply) { return {} }
+  dbp = str(ctx.get_or("db", ""))
+  path = rita_var() + "wikidata-ru.sqlite"
+  if dbp == "" or !file_exists(path) { return {} }
+  said = db_query(db_open(dbp), "SELECT reply FROM rita_episode WHERE session = ? ORDER BY turn DESC LIMIT 8 OFFSET 1", [str(ctx.get_or("session", ""))])
+  subj = ""
+  all = ""
+  for x in said {
+  if subj == "" { subj = F2(str(x["reply"])) }
+  all = all + " " + str(x["reply"])
+  }
+  if subj == "" { return {} }
+  fs = F4(db_open(path), subj)
+  left = []
+  for f in fs {
+  if all.lower().index(f.lower()) < 0 { left.push(f) }
+  }
+  if left.len == 0 { return {reply: "Больше о предмете «" + subj + "» я пока ничего не знаю. Спроси о другом — расскажу, что знаю.", note: "продолжение: нечего"} }
+  n = 2
+  if left.len < 2 { n = left.len }
+  out = subj + ": "
+  for i in 0..n {
+  s = str(left[i])
+  if i == 0 { out = out + s.slice(0, 1).lower() + s.slice(1, s.len) } else { out = out + " " + s }
+  }
+  if left.len > n { out = out + " Продолжить?" }
+  return {reply: out, note: "продолжение: " + subj}

@@ -1,0 +1,121 @@
+-- Музыка: новые базовые понятия — приёмы, нотная запись, вокальные типы и семейства инструментов.
+-- Метка строк — source = 'world:music/360'.
+-- Источники сведений: Большая российская энциклопедия, статьи «Фермата», «Трель», «Глиссандо»,
+-- «Арпеджио», «Музыкальная нотация», «Музыкальные жанры», «Музыкальные инструменты» и «Певческие голоса».
+
+DELETE FROM rita_concept WHERE source = 'world:music/360';
+DELETE FROM rita_relation WHERE source = 'world:music/360';
+DELETE FROM rita_essence WHERE source = 'world:music/360';
+DELETE FROM rita_domain_member WHERE source = 'world:music/360';
+
+REPLACE INTO rita_wordform_exception (lemma, gram, form, note_ru) VALUES
+  ('арпеджио', 'gen_sg', 'арпеджио', NULL),
+  ('глиссандо', 'gen_sg', 'глиссандо', NULL);
+
+REPLACE INTO rita_concept (id, class, head, mods, tail, gender, status, source, rev, note_ru) VALUES
+  ('obj:fermata', 'object', 'фермата', '', '', 'f', 'kb', 'world:music/360', 'kb', NULL),
+  ('obj:trill', 'object', 'трель', '', '', 'f', 'kb', 'world:music/360', 'kb', NULL),
+  ('obj:glissando', 'object', 'глиссандо', '', '', 'n', 'kb', 'world:music/360', 'kb', NULL),
+  ('obj:arpeggio', 'object', 'арпеджио', '', '', 'n', 'kb', 'world:music/360', 'kb', NULL),
+  ('obj:ornament', 'object', 'украшение', 'музыкальный', '', 'n', 'kb', 'world:music/360', 'kb', NULL),
+  ('obj:musical_notation', 'object', 'нотация', 'музыкальный', '', 'f', 'kb', 'world:music/360', 'kb', NULL),
+  ('obj:note_value', 'object', 'длительность', 'нотный', '', 'f', 'kb', 'world:music/360', 'kb', NULL),
+  ('obj:vocal_music', 'object', 'музыка', 'вокальный', '', 'f', 'kb', 'world:music/360', 'kb', NULL),
+  ('obj:instrumental_music', 'object', 'музыка', 'инструментальный', '', 'f', 'kb', 'world:music/360', 'kb', NULL),
+  ('obj:music_genre', 'object', 'жанр', 'музыкальный', '', 'm', 'kb', 'world:music/360', 'kb', NULL),
+  ('obj:string_family', 'object', 'группа', 'струнный', '', 'f', 'kb', 'world:music/360', 'kb', NULL),
+  ('obj:woodwind_family', 'object', 'группа', 'деревянный духовой', '', 'f', 'kb', 'world:music/360', 'kb', NULL),
+  ('obj:brass_family', 'object', 'группа', 'медный духовой', '', 'f', 'kb', 'world:music/360', 'kb', NULL),
+  ('obj:percussion_family', 'object', 'группа', 'ударный', '', 'f', 'kb', 'world:music/360', 'kb', NULL),
+  ('obj:soprano', 'object', 'сопрано', '', '', 'n', 'kb', 'world:music/360', 'kb', NULL),
+  ('obj:alto_voice', 'object', 'альт', '', '', 'm', 'kb', 'world:music/360', 'kb', NULL),
+  ('obj:tenor_voice', 'object', 'тенор', '', '', 'm', 'kb', 'world:music/360', 'kb', NULL),
+  ('obj:bass_voice', 'object', 'бас', '', '', 'm', 'kb', 'world:music/360', 'kb', NULL),
+  ('obj:musicologist', 'object', 'музыковед', '', '', 'm', 'kb', 'world:music/360', 'kb', NULL),
+  ('obj:music_listener', 'object', 'слушатель', '', '', 'm', 'kb', 'world:music/360', 'kb', NULL);
+
+REPLACE INTO rita_relation (subj, rel, obj, qty, n, status, source, rev) VALUES
+  ('obj:fermata', 'is_a', 'obj:music_element', NULL, 1, 'kb', 'world:music/360', 'kb'),
+  ('obj:trill', 'is_a', 'obj:music_element', NULL, 1, 'kb', 'world:music/360', 'kb'),
+  ('obj:glissando', 'is_a', 'obj:music_element', NULL, 1, 'kb', 'world:music/360', 'kb'),
+  ('obj:arpeggio', 'is_a', 'obj:music_element', NULL, 1, 'kb', 'world:music/360', 'kb'),
+  ('obj:ornament', 'is_a', 'obj:music_element', NULL, 1, 'kb', 'world:music/360', 'kb'),
+  ('obj:musical_notation', 'is_a', 'obj:music_element', NULL, 1, 'kb', 'world:music/360', 'kb'),
+  ('obj:note_value', 'is_a', 'obj:music_element', NULL, 1, 'kb', 'world:music/360', 'kb'),
+  ('obj:vocal_music', 'is_a', 'obj:music_work', NULL, 1, 'kb', 'world:music/360', 'kb'),
+  ('obj:instrumental_music', 'is_a', 'obj:music_work', NULL, 1, 'kb', 'world:music/360', 'kb'),
+  ('obj:music_genre', 'is_a', 'obj:notion', NULL, 1, 'kb', 'world:music/360', 'kb'),
+  ('obj:string_family', 'is_a', 'obj:musical_instrument', NULL, 1, 'kb', 'world:music/360', 'kb'),
+  ('obj:woodwind_family', 'is_a', 'obj:musical_instrument', NULL, 1, 'kb', 'world:music/360', 'kb'),
+  ('obj:brass_family', 'is_a', 'obj:musical_instrument', NULL, 1, 'kb', 'world:music/360', 'kb'),
+  ('obj:percussion_family', 'is_a', 'obj:musical_instrument', NULL, 1, 'kb', 'world:music/360', 'kb'),
+  ('obj:soprano', 'is_a', 'obj:musician', NULL, 1, 'kb', 'world:music/360', 'kb'),
+  ('obj:alto_voice', 'is_a', 'obj:musician', NULL, 1, 'kb', 'world:music/360', 'kb'),
+  ('obj:tenor_voice', 'is_a', 'obj:musician', NULL, 1, 'kb', 'world:music/360', 'kb'),
+  ('obj:bass_voice', 'is_a', 'obj:musician', NULL, 1, 'kb', 'world:music/360', 'kb'),
+  ('obj:musicologist', 'is_a', 'obj:specialist', NULL, 1, 'kb', 'world:music/360', 'kb'),
+  ('obj:music_listener', 'is_a', 'obj:human', NULL, 1, 'kb', 'world:music/360', 'kb');
+
+REPLACE INTO rita_essence (concept, n, kind, rel, obj, note_ru, source) VALUES
+  ('obj:fermata', 1, 'essential', 'is_a', 'obj:music_element', 'фермата — музыкальный знак, который требует продлить звук или паузу сверх обычной длительности', 'world:music/360'),
+  ('obj:fermata', 2, 'fact', 'fact', '', 'Фермату ставят над или под нотой и знаком паузы.', 'world:music/360'),
+  ('obj:trill', 1, 'essential', 'is_a', 'obj:music_element', 'трель — музыкальное украшение, основанное на быстром чередовании основного звука и соседнего звука', 'world:music/360'),
+  ('obj:trill', 2, 'fact', 'fact', '', 'Трель обозначают специальным знаком над нотой.', 'world:music/360'),
+  ('obj:glissando', 1, 'essential', 'is_a', 'obj:music_element', 'глиссандо — плавное скольжение от одного звука к другому', 'world:music/360'),
+  ('obj:glissando', 2, 'fact', 'fact', '', 'Глиссандо можно исполнять на голосе и на разных музыкальных инструментах.', 'world:music/360'),
+  ('obj:arpeggio', 1, 'essential', 'is_a', 'obj:music_element', 'арпеджио — последовательное исполнение звуков аккорда, а не одновременное', 'world:music/360'),
+  ('obj:arpeggio', 2, 'fact', 'fact', '', 'Арпеджио часто используют в сопровождении мелодии.', 'world:music/360'),
+  ('obj:ornament', 1, 'essential', 'is_a', 'obj:music_element', 'музыкальное украшение — короткий приём, который делает основную мелодию более выразительной', 'world:music/360'),
+  ('obj:ornament', 2, 'fact', 'fact', '', 'К музыкальным украшениям относят трель, форшлаг и мордент.', 'world:music/360'),
+  ('obj:musical_notation', 1, 'essential', 'is_a', 'obj:music_element', 'музыкальная нотация — система знаков для записи высоты, длительности и других свойств звуков', 'world:music/360'),
+  ('obj:musical_notation', 2, 'fact', 'fact', '', 'Музыкальная нотация позволяет сохранять произведение и передавать его исполнителям.', 'world:music/360'),
+  ('obj:note_value', 1, 'essential', 'is_a', 'obj:music_element', 'нотная длительность — обозначение продолжительности звука или паузы в записи', 'world:music/360'),
+  ('obj:note_value', 2, 'fact', 'fact', '', 'Нотные длительности соотносятся друг с другом по времени звучания.', 'world:music/360'),
+  ('obj:vocal_music', 1, 'essential', 'is_a', 'obj:music_work', 'вокальная музыка — музыкальное произведение, предназначенное для исполнения голосом', 'world:music/360'),
+  ('obj:vocal_music', 2, 'fact', 'fact', '', 'Вокальная музыка может исполняться солистом, ансамблем или хором.', 'world:music/360'),
+  ('obj:instrumental_music', 1, 'essential', 'is_a', 'obj:music_work', 'инструментальная музыка — музыкальное произведение, предназначенное для исполнения на инструментах без ведущей вокальной партии', 'world:music/360'),
+  ('obj:instrumental_music', 2, 'fact', 'fact', '', 'Инструментальная музыка бывает сольной, ансамблевой и оркестровой.', 'world:music/360'),
+  ('obj:music_genre', 1, 'essential', 'is_a', 'obj:notion', 'музыкальный жанр — исторически сложившийся вид музыкальных произведений с общими признаками содержания и формы', 'world:music/360'),
+  ('obj:music_genre', 2, 'fact', 'fact', '', 'К музыкальным жанрам относят песню, симфонию, оперу и концерт.', 'world:music/360'),
+  ('obj:string_family', 1, 'essential', 'is_a', 'obj:musical_instrument', 'струнная группа — семейство музыкальных инструментов, в которых звук создают колебания струн', 'world:music/360'),
+  ('obj:string_family', 2, 'fact', 'fact', '', 'К струнной группе относят скрипку, виолончель, арфу и гитару.', 'world:music/360'),
+  ('obj:woodwind_family', 1, 'essential', 'is_a', 'obj:musical_instrument', 'деревянная духовая группа — семейство духовых инструментов, в которых звук создаёт колеблющийся столб воздуха', 'world:music/360'),
+  ('obj:woodwind_family', 2, 'fact', 'fact', '', 'К деревянной духовой группе относят флейту, гобой и фагот.', 'world:music/360'),
+  ('obj:brass_family', 1, 'essential', 'is_a', 'obj:musical_instrument', 'медная духовая группа — семейство духовых инструментов, в которых звук возбуждают губы исполнителя', 'world:music/360'),
+  ('obj:brass_family', 2, 'fact', 'fact', '', 'К медной духовой группе относят валторну, трубу и тромбон.', 'world:music/360'),
+  ('obj:percussion_family', 1, 'essential', 'is_a', 'obj:musical_instrument', 'ударная группа — семейство инструментов, на которых звук получают ударом, встряхиванием или трением', 'world:music/360'),
+  ('obj:percussion_family', 2, 'fact', 'fact', '', 'К ударной группе относят барабан, колокол, гонг и маримбу.', 'world:music/360'),
+  ('obj:soprano', 1, 'essential', 'is_a', 'obj:musician', 'сопрано — самый высокий певческий голос', 'world:music/360'),
+  ('obj:soprano', 2, 'fact', 'fact', '', 'Сопрано часто исполняет верхнюю мелодическую линию в хоре.', 'world:music/360'),
+  ('obj:alto_voice', 1, 'essential', 'is_a', 'obj:musician', 'альт — низкий женский или детский певческий голос', 'world:music/360'),
+  ('obj:alto_voice', 2, 'fact', 'fact', '', 'В смешанном хоре альт обычно звучит ниже сопрано.', 'world:music/360'),
+  ('obj:tenor_voice', 1, 'essential', 'is_a', 'obj:musician', 'тенор — высокий мужской певческий голос', 'world:music/360'),
+  ('obj:tenor_voice', 2, 'fact', 'fact', '', 'В смешанном хоре тенор обычно исполняет верхнюю мужскую партию.', 'world:music/360'),
+  ('obj:bass_voice', 1, 'essential', 'is_a', 'obj:musician', 'бас — самый низкий мужской певческий голос', 'world:music/360'),
+  ('obj:bass_voice', 2, 'fact', 'fact', '', 'В смешанном хоре бас образует нижнюю вокальную линию.', 'world:music/360'),
+  ('obj:musicologist', 1, 'essential', 'is_a', 'obj:specialist', 'музыковед — специалист, который исследует музыку, её историю и закономерности', 'world:music/360'),
+  ('obj:musicologist', 2, 'fact', 'fact', '', 'Музыковед изучает музыкальные произведения и развитие музыкальной культуры.', 'world:music/360'),
+  ('obj:music_listener', 1, 'essential', 'is_a', 'obj:human', 'слушатель — человек, который воспринимает музыкальное исполнение или запись', 'world:music/360'),
+  ('obj:music_listener', 2, 'fact', 'fact', '', 'Слушатель может воспринимать музыку на концерте или через запись.', 'world:music/360');
+
+REPLACE INTO rita_domain_member (domain, concept, source) VALUES
+  ('dom:culture.music', 'obj:fermata', 'world:music/360'),
+  ('dom:culture.music', 'obj:trill', 'world:music/360'),
+  ('dom:culture.music', 'obj:glissando', 'world:music/360'),
+  ('dom:culture.music', 'obj:arpeggio', 'world:music/360'),
+  ('dom:culture.music', 'obj:ornament', 'world:music/360'),
+  ('dom:culture.music', 'obj:musical_notation', 'world:music/360'),
+  ('dom:culture.music', 'obj:note_value', 'world:music/360'),
+  ('dom:culture.music', 'obj:vocal_music', 'world:music/360'),
+  ('dom:culture.music', 'obj:instrumental_music', 'world:music/360'),
+  ('dom:culture.music', 'obj:music_genre', 'world:music/360'),
+  ('dom:culture.music', 'obj:string_family', 'world:music/360'),
+  ('dom:culture.music', 'obj:woodwind_family', 'world:music/360'),
+  ('dom:culture.music', 'obj:brass_family', 'world:music/360'),
+  ('dom:culture.music', 'obj:percussion_family', 'world:music/360'),
+  ('dom:culture.music', 'obj:soprano', 'world:music/360'),
+  ('dom:culture.music', 'obj:alto_voice', 'world:music/360'),
+  ('dom:culture.music', 'obj:tenor_voice', 'world:music/360'),
+  ('dom:culture.music', 'obj:bass_voice', 'world:music/360'),
+  ('dom:culture.music', 'obj:musicologist', 'world:music/360'),
+  ('dom:culture.music', 'obj:music_listener', 'world:music/360');

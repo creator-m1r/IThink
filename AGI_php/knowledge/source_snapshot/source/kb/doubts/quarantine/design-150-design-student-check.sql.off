@@ -1,0 +1,97 @@
+-- Дизайн: числа учебной проверки и понятия, по которым ученик проверяет решение.
+-- Метка строк — source = 'world:design/150'. Договор — Rita/docs/24-WORLD-DOMAINS.md, раздел 7.
+
+DELETE FROM rita_concept WHERE source = 'world:design/150';
+DELETE FROM rita_relation WHERE source = 'world:design/150';
+DELETE FROM rita_essence WHERE source = 'world:design/150';
+DELETE FROM rita_domain_member WHERE source = 'world:design/150';
+DELETE FROM rita_measure WHERE source LIKE 'world:design/150%';
+
+REPLACE INTO rita_concept (id, class, head, mods, tail, gender, status, source, rev, note_ru) VALUES
+  ('obj:design_student', 'object', 'ученик', 'проектный', '', 'm', 'kb', 'world:design/150', 'kb', NULL),
+  ('obj:design_assignment', 'object', 'задание', 'учебный', '', 'n', 'kb', 'world:design/150', 'kb', NULL),
+  ('obj:design_rubric', 'object', 'рубрика', 'оценочный', '', 'f', 'kb', 'world:design/150', 'kb', NULL),
+  ('obj:design_score', 'object', 'балл', 'оценочный', '', 'm', 'kb', 'world:design/150', 'kb', NULL),
+  ('obj:design_answer', 'object', 'ответ', 'проектный', '', 'm', 'kb', 'world:design/150', 'kb', NULL),
+  ('obj:design_error', 'object', 'ошибка', 'проектный', '', 'f', 'kb', 'world:design/150', 'kb', NULL),
+  ('obj:design_attempt', 'object', 'попытка', 'учебный', '', 'f', 'kb', 'world:design/150', 'kb', NULL),
+  ('obj:design_checklist', 'object', 'список', 'проверочный', '', 'm', 'kb', 'world:design/150', 'kb', NULL),
+  ('obj:design_evidence', 'object', 'доказательство', 'проектный', '', 'n', 'kb', 'world:design/150', 'kb', NULL),
+  ('obj:design_progress', 'object', 'прогресс', 'учебный', '', 'm', 'kb', 'world:design/150', 'kb', NULL),
+  ('obj:design_accuracy', 'object', 'точность', 'оценочная', '', 'f', 'kb', 'world:design/150', 'kb', NULL),
+  ('obj:design_completion', 'object', 'завершённость', 'проектная', '', 'f', 'kb', 'world:design/150', 'kb', NULL);
+
+REPLACE INTO rita_relation (subj, rel, obj, qty, n, status, source, rev) VALUES
+  ('obj:design_student', 'is_a', 'obj:human', NULL, 1, 'kb', 'world:design/150', 'kb'),
+  ('obj:design_student', 'used_for', 'act:learn', NULL, 1, 'kb', 'world:design/150', 'kb'),
+  ('obj:design_assignment', 'is_a', 'obj:task', NULL, 1, 'kb', 'world:design/150', 'kb'),
+  ('obj:design_assignment', 'has_part', 'obj:design_criterion', NULL, 1, 'kb', 'world:design/150', 'kb'),
+  ('obj:design_assignment', 'used_for', 'act:design', NULL, 2, 'kb', 'world:design/150', 'kb'),
+  ('obj:design_rubric', 'is_a', 'obj:notion', NULL, 1, 'kb', 'world:design/150', 'kb'),
+  ('obj:design_rubric', 'has_part', 'obj:quiz_criterion_design', NULL, 1, 'kb', 'world:design/150', 'kb'),
+  ('obj:design_rubric', 'used_for', 'act:check', NULL, 2, 'kb', 'world:design/150', 'kb'),
+  ('obj:design_score', 'is_a', 'obj:quantity', NULL, 1, 'kb', 'world:design/150', 'kb'),
+  ('obj:design_score', 'used_for', 'act:check', NULL, 1, 'kb', 'world:design/150', 'kb'),
+  ('obj:design_answer', 'is_a', 'obj:notion', NULL, 1, 'kb', 'world:design/150', 'kb'),
+  ('obj:design_answer', 'used_for', 'act:check', NULL, 1, 'kb', 'world:design/150', 'kb'),
+  ('obj:design_error', 'is_a', 'obj:feature', NULL, 1, 'kb', 'world:design/150', 'kb'),
+  ('obj:design_error', 'used_for', 'act:check', NULL, 2, 'kb', 'world:design/150', 'kb'),
+  ('obj:design_attempt', 'is_a', 'obj:activity', NULL, 1, 'kb', 'world:design/150', 'kb'),
+  ('obj:design_attempt', 'has_part', 'obj:design_answer', NULL, 1, 'kb', 'world:design/150', 'kb'),
+  ('obj:design_attempt', 'used_for', 'act:design', NULL, 1, 'kb', 'world:design/150', 'kb'),
+  ('obj:design_checklist', 'is_a', 'obj:notion', NULL, 1, 'kb', 'world:design/150', 'kb'),
+  ('obj:design_checklist', 'has_part', 'obj:design_criterion', NULL, 1, 'kb', 'world:design/150', 'kb'),
+  ('obj:design_checklist', 'used_for', 'act:check', NULL, 1, 'kb', 'world:design/150', 'kb'),
+  ('obj:design_evidence', 'is_a', 'obj:notion', NULL, 1, 'kb', 'world:design/150', 'kb'),
+  ('obj:design_evidence', 'used_for', 'act:check', NULL, 1, 'kb', 'world:design/150', 'kb'),
+  ('obj:design_progress', 'is_a', 'obj:quantity', NULL, 1, 'kb', 'world:design/150', 'kb'),
+  ('obj:design_progress', 'used_for', 'act:learn', NULL, 1, 'kb', 'world:design/150', 'kb'),
+  ('obj:design_accuracy', 'is_a', 'obj:quantity', NULL, 1, 'kb', 'world:design/150', 'kb'),
+  ('obj:design_accuracy', 'used_for', 'act:check', NULL, 1, 'kb', 'world:design/150', 'kb'),
+  ('obj:design_completion', 'is_a', 'obj:feature', NULL, 1, 'kb', 'world:design/150', 'kb'),
+  ('obj:design_completion', 'used_for', 'act:check', NULL, 1, 'kb', 'world:design/150', 'kb');
+
+REPLACE INTO rita_essence (concept, n, kind, rel, obj, note_ru, source) VALUES
+  ('obj:design_student', 1, 'essential', 'is_a', 'obj:human', 'проектный ученик — человек, который осваивает способы проектирования и проверяет собственные решения', 'world:design/150 — методика обучения проектированию'),
+  ('obj:design_assignment', 1, 'essential', 'is_a', 'obj:task', 'учебное задание — задача, по которой ученик создаёт или анализирует проектное решение', 'world:design/150 — методика обучения проектированию'),
+  ('obj:design_rubric', 1, 'essential', 'is_a', 'obj:notion', 'оценочная рубрика — таблица признаков и уровней, по которой проверяют учебную работу', 'world:design/150 — методика оценивания проектных работ'),
+  ('obj:design_score', 1, 'essential', 'is_a', 'obj:quantity', 'оценочный балл — числовое значение, показывающее результат проверки работы', 'world:design/150 — методика оценивания проектных работ'),
+  ('obj:design_answer', 1, 'essential', 'is_a', 'obj:notion', 'проектный ответ — объяснение или решение, которое ученик даёт по учебному заданию', 'world:design/150 — методика обучения проектированию'),
+  ('obj:design_error', 1, 'essential', 'is_a', 'obj:feature', 'проектная ошибка — несоответствие ответа заданию, критерию или ограничению проекта', 'world:design/150 — учебник проектирования'),
+  ('obj:design_attempt', 1, 'essential', 'is_a', 'obj:activity', 'учебная попытка — один завершённый проход ученика от задания к ответу', 'world:design/150 — методика обучения проектированию'),
+  ('obj:design_checklist', 1, 'essential', 'is_a', 'obj:notion', 'проверочный список — упорядоченный перечень признаков, которые нужно проверить в решении', 'world:design/150 — учебник проектирования'),
+  ('obj:design_evidence', 1, 'essential', 'is_a', 'obj:notion', 'проектное доказательство — наблюдение или результат, подтверждающий соответствие решения критерию', 'world:design/150 — методика оценивания проектных работ'),
+  ('obj:design_progress', 1, 'essential', 'is_a', 'obj:quantity', 'учебный прогресс — измеряемое изменение знаний и умений ученика в ходе обучения', 'world:design/150 — методика обучения проектированию'),
+  ('obj:design_accuracy', 1, 'essential', 'is_a', 'obj:quantity', 'оценочная точность — доля проверенных ответов, совпавших с требуемым решением или критерием', 'world:design/150 — методика оценивания проектных работ'),
+  ('obj:design_completion', 1, 'essential', 'is_a', 'obj:feature', 'проектная завершённость — степень выполнения всех существенных частей задания', 'world:design/150 — учебник проектирования'),
+  ('obj:design_rubric', 2, 'fact', 'fact', '', 'Оценочная рубрика делает требования к проектной работе видимыми для ученика и проверяющего.', 'world:design/150 — методика оценивания проектных работ'),
+  ('obj:design_checklist', 2, 'fact', 'fact', '', 'Проверочный список помогает не пропустить повторяющийся критерий при проверке макета.', 'world:design/150 — учебник проектирования'),
+  ('obj:design_evidence', 2, 'fact', 'fact', '', 'Проектное доказательство связывает вывод о качестве решения с наблюдаемым результатом.', 'world:design/150 — методика оценивания проектных работ');
+
+REPLACE INTO rita_measure (concept, param, title_ru, num, den, unit, note_ru, status, source) VALUES
+  ('obj:design_rubric', 'levels', 'число уровней оценочной рубрики', 4, 1, 'уровень', 'пример простой рубрики: четыре уровня от начального до отличного выполнения', 'kb', 'world:design/150 — методика оценивания проектных работ'),
+  ('obj:design_score', 'maximum', 'максимальный оценочный балл', 100, 1, 'балл', 'процентная шкала, в которой сто баллов означают полный результат', 'kb', 'world:design/150 — методика оценивания проектных работ'),
+  ('obj:design_score', 'pass_mark', 'порог успешного результата', 70, 1, 'балл', 'пример порога: результат от семидесяти баллов считается выполненным', 'kb', 'world:design/150 — методика оценивания проектных работ'),
+  ('obj:design_assignment', 'duration', 'рекомендуемая длительность учебного задания', 30, 1, 'мин', 'ориентир для короткого задания на анализ или исправление макета', 'kb', 'world:design/150 — методика обучения проектированию'),
+  ('obj:design_checklist', 'items', 'примерное число пунктов проверочного списка', 10, 1, 'пункт', 'десять пунктов позволяют проверить небольшой макет без лишнего повторения', 'kb', 'world:design/150 — учебник проектирования'),
+  ('obj:design_attempt', 'maximum', 'рекомендуемое число попыток', 3, 1, 'попытка', 'три попытки дают возможность получить отклик, исправить ошибку и проверить решение снова', 'kb', 'world:design/150 — методика обучения проектированию'),
+  ('obj:design_evidence', 'minimum', 'минимальное число подтверждений критерия', 2, 1, 'подтверждение', 'для важного вывода полезно иметь два независимых наблюдения или результата', 'kb', 'world:design/150 — методика оценивания проектных работ'),
+  ('obj:design_progress', 'lesson_step', 'единица прогресса за один учебный шаг', 1, 1, 'шаг', 'один шаг означает освоение одной проверяемой части темы', 'kb', 'world:design/150 — методика обучения проектированию'),
+  ('obj:design_accuracy', 'target', 'целевой уровень точности', 80, 1, '%', 'ориентир обучения: не менее четырёх правильных ответов из пяти', 'kb', 'world:design/150 — методика оценивания проектных работ'),
+  ('obj:design_completion', 'target', 'целевой уровень завершённости', 1, 1, '%', 'для принятого решения должны быть выполнены все существенные части задания', 'kb', 'world:design/150 — учебник проектирования'),
+  ('obj:design_student', 'feedback_delay', 'рекомендуемый срок отклика ученику', 24, 1, 'ч', 'быстрый отклик в течение суток сохраняет связь между попыткой и исправлением', 'kb', 'world:design/150 — методика обучения проектированию'),
+  ('obj:design_answer', 'maximum_length', 'примерная максимальная длина письменного ответа', 200, 1, 'слово', 'короткое объяснение до двухсот слов удобно проверять по отдельным критериям', 'kb', 'world:design/150 — методика оценивания проектных работ');
+
+REPLACE INTO rita_domain_member (domain, concept, source) VALUES
+  ('dom:culture.design', 'obj:design_student', 'world:design/150'),
+  ('dom:culture.design', 'obj:design_assignment', 'world:design/150'),
+  ('dom:culture.design', 'obj:design_rubric', 'world:design/150'),
+  ('dom:culture.design', 'obj:design_score', 'world:design/150'),
+  ('dom:culture.design', 'obj:design_answer', 'world:design/150'),
+  ('dom:culture.design', 'obj:design_error', 'world:design/150'),
+  ('dom:culture.design', 'obj:design_attempt', 'world:design/150'),
+  ('dom:culture.design', 'obj:design_checklist', 'world:design/150'),
+  ('dom:culture.design', 'obj:design_evidence', 'world:design/150'),
+  ('dom:culture.design', 'obj:design_progress', 'world:design/150'),
+  ('dom:culture.design', 'obj:design_accuracy', 'world:design/150'),
+  ('dom:culture.design', 'obj:design_completion', 'world:design/150');

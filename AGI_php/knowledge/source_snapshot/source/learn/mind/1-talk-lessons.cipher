@@ -1,0 +1,25 @@
+@ mind_lessons.php
+F1 m_correction text:str -> bool ; реплика — поправка собеседника («нет», «неверно», «ошибаешься», «не так»)
+  return regex_find("^(нет[,.! ]|неверно|неправильно|ошибаешься|ошибка|не так|это не так)", text.lower().trim() + " ") != ""
+F2 m_lessons ctx:map -> map ; учиться на неудаче (Memento-Skills): поправку собеседника — уроком к прошлому вопросу; на тот же вопрос — напомнить себе поправку
+  db = str(ctx.get_or("db", ""))
+  if db == "" { return {} }
+  d = db_open(db)
+  db_exec(d, "CREATE TABLE IF NOT EXISTS rita_talk_lesson (question TEXT PRIMARY KEY, wrong TEXT, correction TEXT, n INTEGER, at TEXT)", [])
+  text = str(ctx.get_or("text", ""))
+  reply = str(ctx.get_or("reply", "")).trim()
+  if reply != "" and regex_find("[.!?…]$", reply) == "" { reply = reply + "." }
+  if F1(text) {
+  prev = db_query(d, "SELECT input, reply FROM rita_episode WHERE session = ? AND input <> ? ORDER BY turn DESC LIMIT 1", [str(ctx.get_or("session", "")), text])
+  if prev.len > 0 {
+  q = str(prev[0]["input"]).lower().trim()
+  db_exec(d, "INSERT INTO rita_talk_lesson (question, wrong, correction, n, at) VALUES (?, ?, ?, 1, datetime('now')) ON CONFLICT (question) DO UPDATE SET correction = excluded.correction, wrong = excluded.wrong, n = n + 1, at = excluded.at", [q, str(prev[0]["reply"]), text])
+  return {reply: reply + " Запомнила поправку к вопросу «" + str(prev[0]["input"]) + "»."}
+  }
+  return {}
+  }
+  l = db_query(d, "SELECT correction FROM rita_talk_lesson WHERE question = ?", [text.lower().trim()])
+  if l.len > 0 {
+  return {reply: reply + " В прошлый раз меня поправили: «" + str(l[0]["correction"]) + "» — учти это."}
+  }
+  return {}

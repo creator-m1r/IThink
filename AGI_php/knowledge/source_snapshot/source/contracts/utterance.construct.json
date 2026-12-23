@@ -1,0 +1,37 @@
+{
+ "name": "utterance.construct",
+ "version": 1,
+ "provider": "RitaUtterance::build",
+ "consumers": [
+  "RitaThink"
+ ],
+ "about": "Конструкция любой реплики rita-utterance/1: о ком (self — сама Рита, speaker — собеседник, other), вид (alt — выбор из двух, yesno, structure, faculty, promise, presup, define_act, clock, other), фокус, варианты, предпосылки со сверкой по картине мира; устойчивый ход (idiom), повтор сказанного (echo), время по часам (clock).",
+ "shape": {
+  "type": "object",
+  "fields": {
+   "format": {"type": "string"},
+   "about": {"type": "string", "nullable": true},
+   "form": {"type": "string"},
+   "focus": {"type": "string", "nullable": true},
+   "options": {"type": "list", "items": {"type": "string"}},
+   "presup": {
+    "type": "list",
+    "items": {
+     "type": "object",
+     "fields": {
+      "subj": {"type": "string"},
+      "rel": {"type": "string"},
+      "obj": {"type": "string"},
+      "holds": {"type": "bool"},
+      "genus": {"type": "string", "nullable": true}
+     }
+    }
+   },
+   "qword": {"type": "string", "nullable": true},
+   "qmark": {"type": "bool"},
+   "verbs": {"type": "list", "items": {"type": "string"}},
+   "text": {"type": "string"}
+  },
+  "optional": ["idiom", "echo", "move", "clock"]
+ }
+}

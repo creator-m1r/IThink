@@ -1,0 +1,29 @@
+prog math.gcd 1          ; наибольший общий делитель — алгоритм Евклида
+kind base
+in   a:int b:int
+out  g:int
+reads -
+writes -
+budget 10000 16
+        mov   r1 a
+        cmp   r1 0
+        jgt   pa
+        sub   r1 0 r1           ; знак не важен
+pa:     mov   r2 b
+        cmp   r2 0
+        jgt   loop
+        sub   r2 0 r2
+loop:   cmp   r2 0
+        jz    done
+        mod   r3 r1 r2
+        mov   r1 r2
+        mov   r2 r3
+        jmp   loop
+done:   mov   g r1
+        ret
+test t48_18 {"a":48,"b":18}
+expect t48_18 {"g":6}
+test tneg {"a":-21,"b":14}
+expect tneg {"g":7}
+test tzero {"a":0,"b":9}
+expect tzero {"g":9}

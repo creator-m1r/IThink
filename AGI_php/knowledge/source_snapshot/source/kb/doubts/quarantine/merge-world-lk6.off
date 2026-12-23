@@ -1,0 +1,4 @@
+-- merge-lane world/lk6: нет понятий obj:element, obj:pencil (L-86)
+-- Rita/kb/world/links/lk6/70-links.sql: ('obj:compass', 'needs', 'obj:pencil', NULL, 1, 'kb', 'world:lk6/70', 'kb'),
+-- Rita/kb/world/links/lk6/90-links.sql: ('obj:design_balance', 'needs', 'obj:element', NULL, 2, 'kb', 'world:lk6/90', 'kb'),
+-- Rita/kb/world/links/lk6/90-links.sql: ('obj:design_hierarchy', 'needs', 'obj:element', NULL, 2, 'kb', 'world:lk6/90', 'kb'),

@@ -1,0 +1,68 @@
+{
+  "name": "solver.shaft",
+  "version": 4,
+  "provider": "RitaShaftSolver::solve",
+  "area": "решатели",
+  "consumers": ["RitaConsciousness", "RitaDesigner"],
+  "about": "Расчёт ступенчатого вала: сцена со ступенями, опорами, нагрузками и материалом → реакции опор, эквивалентное напряжение по Мизесу, запас по текучести, опасное сечение, эпюры Mz, My, T и упругая линия (прогибы под венцами, углы перекоса в опорах); многоопорный вал (3+) решается методом перемещений; при блоке fatigue — усталостный запас опасного сечения по ГОСТ 25.504 (концентраторы K_sigma, K_tau, масштабный фактор epsilon и поверхность beta из кривых картины мира); при блоке bearings — ресурс подшипников L10h по ГОСТ 18855 с автоподбором типоразмера из справочника под диаметр шейки (эквивалентная динамическая нагрузка P = X·Fr + Y·Fa и статическая P0 по коэффициентам картины мира).",
+  "shape": {
+    "type": "object",
+    "fields": {
+      "ok": {"type": "bool"},
+      "reactions": {"type": "list", "items": {"type": "object", "fields": {
+        "at": {"type": "number"},
+        "Fy": {"type": "number"},
+        "Fz": {"type": "number"},
+        "Mz": {"type": "number"},
+        "My": {"type": "number"}
+      }, "optional": ["Mz", "My"]}},
+      "max_stress": {"type": "number"},
+      "safety": {"type": "number", "nullable": true},
+      "critical_section": {"type": "number", "nullable": true},
+      "diagrams": {"type": "object", "fields": {
+        "stations": {"type": "list", "items": {"type": "number"}},
+        "Mz": {"type": "list", "items": {"type": "number"}},
+        "My": {"type": "list", "items": {"type": "number"}},
+        "T": {"type": "list", "items": {"type": "number"}}
+      }},
+      "deflections": {"type": "list", "items": {"type": "object", "fields": {
+        "at": {"type": "number"},
+        "uy": {"type": "number"},
+        "uz": {"type": "number"},
+        "deflection": {"type": "number"}
+      }}},
+      "misalignment": {"type": "list", "items": {"type": "object", "fields": {
+        "at": {"type": "number"},
+        "theta_y": {"type": "number"},
+        "theta_z": {"type": "number"},
+        "theta": {"type": "number"}
+      }}},
+      "checks": {"type": "list", "items": {"type": "any"}},
+      "wheels": {"type": "list", "items": {"type": "any"}},
+      "fatigue": {"type": "object", "fields": {
+        "ok": {"type": "bool"},
+        "material": {"type": "string", "nullable": true},
+        "sigma_1": {"type": "number"},
+        "tau_1": {"type": "number"},
+        "psi_sigma": {"type": "number"},
+        "psi_tau": {"type": "number"},
+        "torque_cycle": {"type": "string"},
+        "required_safety": {"type": "number", "nullable": true},
+        "min_safety": {"type": "number", "nullable": true},
+        "governing": {"type": "int", "nullable": true},
+        "sites": {"type": "list", "items": {"type": "any"}},
+        "error": {"type": "string", "nullable": true}
+      }, "optional": ["material", "sigma_1", "tau_1", "psi_sigma", "psi_tau", "torque_cycle", "required_safety", "min_safety", "governing", "sites", "error"]},
+      "bearings": {"type": "object", "fields": {
+        "ok": {"type": "bool"},
+        "rpm": {"type": "number"},
+        "required_hours": {"type": "number"},
+        "kind": {"type": "string", "nullable": true},
+        "items": {"type": "list", "items": {"type": "any"}},
+        "error": {"type": "string", "nullable": true}
+      }, "optional": ["kind", "error"]},
+      "error": {"type": "string", "nullable": true}
+    },
+    "optional": ["deflections", "misalignment", "checks", "wheels", "fatigue", "bearings"]
+  }
+}

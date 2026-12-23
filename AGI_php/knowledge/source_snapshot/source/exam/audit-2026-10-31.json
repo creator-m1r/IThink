@@ -1,0 +1,809 @@
+{
+ "about": "Независимая проверка (D-188m): 100 случайных подтверждённых связей лаборатории, оценил Claude 31.10.2026. Верно 57, неверно 20, пусто или сомнительно 23 (чаще всего род «понятие», «предмет», «общее понятие»). Самооценка Алисы по тем же правилам — около 85%.",
+ "date": "2026-10-31",
+ "ok": 57,
+ "wrong": 20,
+ "weak": 23,
+ "items": [
+  {
+   "subj": "obj:compartment_section",
+   "rel": "is_a",
+   "obj": "obj:device",
+   "source": "alice:story-2026-10-31T00-36-04-11028",
+   "n": 1,
+   "verdict": "неверно"
+  },
+  {
+   "subj": "obj:armor_suit",
+   "rel": "made_from",
+   "obj": "obj:laty",
+   "source": "alice:parse:parse-2026-10-31T11-25-12:recheck",
+   "n": 2,
+   "verdict": "верно"
+  },
+  {
+   "subj": "obj:equator",
+   "rel": "part_of",
+   "obj": "obj:general_notions",
+   "source": "alice:parse:course-2026-10-31T18-47-36:recheck",
+   "n": 3,
+   "verdict": "неверно"
+  },
+  {
+   "subj": "obj:color_tone",
+   "rel": "has_part",
+   "obj": "obj:shade_of_color",
+   "source": "alice:story-2026-10-31T03-52-37-15293",
+   "n": 4,
+   "verdict": "верно"
+  },
+  {
+   "subj": "obj:pharmacist_assistant",
+   "rel": "works_in",
+   "obj": "obj:first_aid_kit",
+   "source": "alice:parse:parse-2026-10-31T11-25-12:recheck",
+   "n": 5,
+   "verdict": "неверно"
+  },
+  {
+   "subj": "obj:uncertainty",
+   "rel": "works_in",
+   "obj": "obj:theory",
+   "source": "alice:parse:course-2026-10-31T19-16-42:recheck",
+   "n": 6,
+   "verdict": "пусто или сомнительно"
+  },
+  {
+   "subj": "obj:delete_operation",
+   "rel": "used_for",
+   "obj": "obj:elimination",
+   "source": "alice:story-2026-10-31T09-29-46-84777",
+   "n": 7,
+   "verdict": "пусто или сомнительно"
+  },
+  {
+   "subj": "obj:film",
+   "rel": "made_from",
+   "obj": "obj:plot",
+   "source": "alice:parse:parse-2026-10-31T11-46-12:recheck",
+   "n": 8,
+   "verdict": "верно"
+  },
+  {
+   "subj": "obj:payment",
+   "rel": "has_part",
+   "obj": "obj:money",
+   "source": "alice:story-2026-10-31T04-10-29-20165",
+   "n": 9,
+   "verdict": "верно"
+  },
+  {
+   "subj": "obj:serial_show",
+   "rel": "has_quality",
+   "obj": "obj:duration",
+   "source": "alice:parse:parse-2026-10-31T11-46-12",
+   "n": 10,
+   "verdict": "верно"
+  },
+  {
+   "subj": "obj:magnolia",
+   "rel": "has_part",
+   "obj": "obj:shrub",
+   "source": "alice:parse:parse-2026-10-31T17-41-23:recheck",
+   "n": 11,
+   "verdict": "неверно"
+  },
+  {
+   "subj": "obj:drop_rain",
+   "rel": "lives_in",
+   "obj": "obj:atmosphere",
+   "source": "alice:parse:parse-2026-10-31T11-46-12",
+   "n": 12,
+   "verdict": "неверно"
+  },
+  {
+   "subj": "obj:pianino",
+   "rel": "is_a",
+   "obj": "obj:musical_instrument",
+   "source": "alice:parse-2026-10-31T11-46-12-cipher",
+   "n": 13,
+   "verdict": "верно"
+  },
+  {
+   "subj": "obj:change_notion",
+   "rel": "has_part",
+   "obj": "obj:row",
+   "source": "alice:parse:course-2026-10-31T19-16-42",
+   "n": 14,
+   "verdict": "неверно"
+  },
+  {
+   "subj": "obj:chloride",
+   "rel": "part_of",
+   "obj": "obj:mineral",
+   "source": "alice:parse:parse-2026-10-31T11-46-12:recheck",
+   "n": 15,
+   "verdict": "верно"
+  },
+  {
+   "subj": "obj:predotvraschenie",
+   "rel": "has_part",
+   "obj": "obj:control",
+   "source": "alice:parse:course-2026-10-31T21-10-42",
+   "n": 16,
+   "verdict": "пусто или сомнительно"
+  },
+  {
+   "subj": "obj:sotsialnye_izmeneniya",
+   "rel": "is_a",
+   "obj": "obj:general_notions",
+   "source": "alice:parse-2026-10-31T11-46-12-cipher",
+   "n": 17,
+   "verdict": "неверно"
+  },
+  {
+   "subj": "obj:sohranyat_tekuschee_sostoyanie",
+   "rel": "has_quality",
+   "obj": "obj:stability",
+   "source": "alice:parse-2026-10-31T11-46-12-cipher",
+   "n": 18,
+   "verdict": "неверно"
+  },
+  {
+   "subj": "obj:period_of_time",
+   "rel": "is_a",
+   "obj": "obj:notion",
+   "source": "alice:story-2026-10-30T21-54-48-6383",
+   "n": 19,
+   "verdict": "пусто или сомнительно"
+  },
+  {
+   "subj": "obj:razrabotka",
+   "rel": "uses_tool",
+   "obj": "obj:programming",
+   "source": "alice:parse:course-2026-10-31T20-48-12:recheck",
+   "n": 20,
+   "verdict": "верно"
+  },
+  {
+   "subj": "obj:power_of_authority",
+   "rel": "part_of",
+   "obj": "obj:vnutrennie_reglamenty",
+   "source": "alice:parse:parse-2026-10-31T17-41-23:recheck",
+   "n": 21,
+   "verdict": "верно"
+  },
+  {
+   "subj": "obj:economic_process",
+   "rel": "has_part",
+   "obj": "obj:exchange",
+   "source": "alice:parse:parse-2026-10-31T11-46-12:recheck",
+   "n": 22,
+   "verdict": "верно"
+  },
+  {
+   "subj": "obj:perestroika",
+   "rel": "part_of",
+   "obj": "obj:history",
+   "source": "alice:parse:parse-2026-10-31T10-51-13:recheck",
+   "n": 23,
+   "verdict": "верно"
+  },
+  {
+   "subj": "obj:tempo",
+   "rel": "has_quality",
+   "obj": "obj:growth",
+   "source": "alice:parse:course-2026-10-31T21-10-42",
+   "n": 24,
+   "verdict": "неверно"
+  },
+  {
+   "subj": "obj:swift_swallow",
+   "rel": "is_a",
+   "obj": "obj:bird",
+   "source": "alice:story-2026-10-31T09-00-42-79814",
+   "n": 25,
+   "verdict": "верно"
+  },
+  {
+   "subj": "obj:islam",
+   "rel": "is_a",
+   "obj": "obj:denomination_of_religion",
+   "source": "alice:parse-2026-10-31T11-46-12-cipher",
+   "n": 26,
+   "verdict": "верно"
+  },
+  {
+   "subj": "obj:air_space",
+   "rel": "made_from",
+   "obj": "obj:air",
+   "source": "alice:parse:parse-2026-10-31T11-46-12:recheck",
+   "n": 27,
+   "verdict": "верно"
+  },
+  {
+   "subj": "obj:casket_box",
+   "rel": "made_of",
+   "obj": "obj:ceramic",
+   "source": "alice:parse:parse-2026-10-31T10-51-13:recheck",
+   "n": 28,
+   "verdict": "верно"
+  },
+  {
+   "subj": "obj:clearing_area",
+   "rel": "is_a",
+   "obj": "obj:work",
+   "source": "alice:story-2026-10-31T08-18-18-70512",
+   "n": 29,
+   "verdict": "верно"
+  },
+  {
+   "subj": "obj:resemblance_to",
+   "rel": "works_in",
+   "obj": "obj:geometry",
+   "source": "alice:parse:course-2026-10-31T19-16-42:recheck",
+   "n": 30,
+   "verdict": "верно"
+  },
+  {
+   "subj": "obj:priobretenie",
+   "rel": "uses_tool",
+   "obj": "obj:imuschestvo",
+   "source": "alice:parse:course-2026-10-31T21-18-07:recheck",
+   "n": 31,
+   "verdict": "пусто или сомнительно"
+  },
+  {
+   "subj": "obj:scientific_and_technical_revolution",
+   "rel": "part_of",
+   "obj": "obj:economy",
+   "source": "alice:parse:parse-2026-10-31T17-41-23:recheck",
+   "n": 32,
+   "verdict": "неверно"
+  },
+  {
+   "subj": "obj:learning_process",
+   "rel": "used_for",
+   "obj": "obj:development",
+   "source": "alice:story-2026-10-30T21-00-37-86949",
+   "n": 33,
+   "verdict": "верно"
+  },
+  {
+   "subj": "obj:clothing",
+   "rel": "used_for",
+   "obj": "act:carry",
+   "source": "alice:parse:parse-2026-10-31T17-41-23:recheck",
+   "n": 34,
+   "verdict": "верно"
+  },
+  {
+   "subj": "obj:intuitivnost",
+   "rel": "is_a",
+   "obj": "prop:property",
+   "source": "alice:parse-2026-10-31T11-46-12-cipher",
+   "n": 35,
+   "verdict": "верно"
+  },
+  {
+   "subj": "obj:etiquette",
+   "rel": "lives_in",
+   "obj": "obj:environment_day_wednesday",
+   "source": "alice:parse:parse-2026-10-31T11-46-12:recheck",
+   "n": 36,
+   "verdict": "пусто или сомнительно"
+  },
+  {
+   "subj": "obj:kitchen_stove",
+   "rel": "used_for",
+   "obj": "obj:cooking_food",
+   "source": "alice:story-2026-10-31T06-17-20-66148",
+   "n": 37,
+   "verdict": "верно"
+  },
+  {
+   "subj": "obj:antenna",
+   "rel": "is_a",
+   "obj": "obj:device",
+   "source": "alice:story-2026-10-30T21-54-48-6371",
+   "n": 38,
+   "verdict": "верно"
+  },
+  {
+   "subj": "obj:spetsializatsiya",
+   "rel": "is_a",
+   "obj": "obj:chast_part",
+   "source": "alice:parse-2026-10-31T11-46-12-cipher",
+   "n": 39,
+   "verdict": "неверно"
+  },
+  {
+   "subj": "obj:poiskovye_sistemy",
+   "rel": "is_a",
+   "obj": "obj:general_notions",
+   "source": "alice:parse-2026-10-31T11-46-12-cipher",
+   "n": 40,
+   "verdict": "неверно"
+  },
+  {
+   "subj": "obj:hero",
+   "rel": "is_a",
+   "obj": "obj:human",
+   "source": "alice:story-2026-10-31T03-52-37-15299",
+   "n": 41,
+   "verdict": "верно"
+  },
+  {
+   "subj": "obj:furniture_decorative_elements",
+   "rel": "is_a",
+   "obj": "obj:part",
+   "source": "alice:story-2026-10-31T05-12-16-50501",
+   "n": 42,
+   "verdict": "верно"
+  },
+  {
+   "subj": "obj:gamma_radiation",
+   "rel": "lives_in",
+   "obj": "obj:radioactive_decay",
+   "source": "alice:story-2026-10-30T20-57-58",
+   "n": 43,
+   "verdict": "пусто или сомнительно"
+  },
+  {
+   "subj": "obj:tone_level",
+   "rel": "lives_in",
+   "obj": "obj:fashion",
+   "source": "alice:parse:parse-2026-10-31T17-41-23",
+   "n": 44,
+   "verdict": "неверно"
+  },
+  {
+   "subj": "obj:delimoe",
+   "rel": "works_in",
+   "obj": "obj:division",
+   "source": "alice:parse-2026-10-31T11-46-12-cipher",
+   "n": 45,
+   "verdict": "верно"
+  },
+  {
+   "subj": "obj:nosik",
+   "rel": "part_of",
+   "obj": "obj:wash_basin",
+   "source": "alice:parse-2026-10-31T11-46-12-cipher",
+   "n": 46,
+   "verdict": "верно"
+  },
+  {
+   "subj": "obj:parovoy_dvigatel_steam_engine",
+   "rel": "uses_tool",
+   "obj": "obj:universe_expansion",
+   "source": "alice:parse:parse-2026-10-31T11-46-12",
+   "n": 47,
+   "verdict": "верно"
+  },
+  {
+   "subj": "obj:hand_axe",
+   "rel": "used_for",
+   "obj": "obj:labor",
+   "source": "alice:chronicle-2026-10-31T10-00-24",
+   "n": 48,
+   "verdict": "пусто или сомнительно"
+  },
+  {
+   "subj": "obj:cancer",
+   "rel": "has_part",
+   "obj": "obj:cell",
+   "source": "alice:parse:parse-2026-10-31T11-46-12:recheck",
+   "n": 49,
+   "verdict": "пусто или сомнительно"
+  },
+  {
+   "subj": "obj:geyser",
+   "rel": "made_from",
+   "obj": "obj:water",
+   "source": "alice:parse:parse-2026-10-31T17-41-23:recheck",
+   "n": 50,
+   "verdict": "верно"
+  },
+  {
+   "subj": "obj:lawn",
+   "rel": "is_a",
+   "obj": "obj:thing",
+   "source": "alice:story-2026-10-31T07-57-45-69742",
+   "n": 51,
+   "verdict": "пусто или сомнительно"
+  },
+  {
+   "subj": "obj:sovereign_ty",
+   "rel": "is_a",
+   "obj": "obj:notion",
+   "source": "alice:story-2026-10-31T00-36-04-11025",
+   "n": 52,
+   "verdict": "пусто или сомнительно"
+  },
+  {
+   "subj": "obj:molt",
+   "rel": "part_of",
+   "obj": "obj:adaptation",
+   "source": "alice:parse:course-2026-10-31T21-18-07:recheck",
+   "n": 53,
+   "verdict": "пусто или сомнительно"
+  },
+  {
+   "subj": "obj:firewood",
+   "rel": "is_a",
+   "obj": "obj:thing",
+   "source": "alice:story-2026-10-31T10-29-17-95124",
+   "n": 54,
+   "verdict": "неверно"
+  },
+  {
+   "subj": "obj:natural_number",
+   "rel": "works_in",
+   "obj": "obj:science",
+   "source": "alice:parse:course-2026-10-31T19-16-42:recheck",
+   "n": 55,
+   "verdict": "пусто или сомнительно"
+  },
+  {
+   "subj": "obj:limit_of_function",
+   "rel": "is_a",
+   "obj": "obj:concept",
+   "source": "alice:story-2026-10-30T21-00-37-86952",
+   "n": 56,
+   "verdict": "верно"
+  },
+  {
+   "subj": "obj:bed_sheet",
+   "rel": "made_of",
+   "obj": "obj:cotton",
+   "source": "alice:story-2026-10-31T06-48-00-67185",
+   "n": 57,
+   "verdict": "верно"
+  },
+  {
+   "subj": "obj:server_farm",
+   "rel": "has_part",
+   "obj": "obj:server",
+   "source": "alice:story-2026-10-31T09-14-48-83545",
+   "n": 58,
+   "verdict": "верно"
+  },
+  {
+   "subj": "obj:poster_board",
+   "rel": "is_a",
+   "obj": "obj:thing",
+   "source": "alice:story-2026-10-31T06-48-00-67197",
+   "n": 59,
+   "verdict": "пусто или сомнительно"
+  },
+  {
+   "subj": "obj:utrata",
+   "rel": "works_in",
+   "obj": "obj:psychology",
+   "source": "alice:parse:course-2026-10-31T21-18-07:recheck",
+   "n": 60,
+   "verdict": "неверно"
+  },
+  {
+   "subj": "obj:substitute",
+   "rel": "is_a",
+   "obj": "obj:thing",
+   "source": "alice:story-2026-10-30T21-54-48-6377",
+   "n": 61,
+   "verdict": "пусто или сомнительно"
+  },
+  {
+   "subj": "obj:still_life",
+   "rel": "made_from",
+   "obj": "obj:vesch_thing",
+   "source": "alice:parse:course-2026-10-31T19-16-42:recheck",
+   "n": 62,
+   "verdict": "верно"
+  },
+  {
+   "subj": "obj:spectacle_show",
+   "rel": "has_part",
+   "obj": "obj:predstavlenie_presentation",
+   "source": "alice:story-2026-10-30T21-54-48-6377",
+   "n": 63,
+   "verdict": "пусто или сомнительно"
+  },
+  {
+   "subj": "obj:raw_material",
+   "rel": "part_of",
+   "obj": "obj:product_name",
+   "source": "alice:parse:parse-2026-10-31T11-46-12:recheck",
+   "n": 64,
+   "verdict": "верно"
+  },
+  {
+   "subj": "obj:maya",
+   "rel": "is_a",
+   "obj": "obj:ancient_egypt",
+   "source": "alice:parse:parse-2026-10-31T11-46-12:recheck",
+   "n": 65,
+   "verdict": "верно"
+  },
+  {
+   "subj": "obj:beach_sand",
+   "rel": "has_part",
+   "obj": "obj:sand",
+   "source": "alice:story-2026-10-31T06-17-20-66148",
+   "n": 66,
+   "verdict": "верно"
+  },
+  {
+   "subj": "obj:religioznye_relikvii",
+   "rel": "part_of",
+   "obj": "obj:monasteries_of",
+   "source": "alice:parse-2026-10-31T11-46-12-cipher",
+   "n": 67,
+   "verdict": "пусто или сомнительно"
+  },
+  {
+   "subj": "obj:solar_wind",
+   "rel": "can",
+   "obj": "act:move",
+   "source": "alice:parse:parse-2026-10-31T11-13-12:recheck",
+   "n": 68,
+   "verdict": "верно"
+  },
+  {
+   "subj": "obj:demographic_characteristics",
+   "rel": "uses_tool",
+   "obj": "obj:opros",
+   "source": "alice:parse:course-2026-10-31T19-16-42:recheck",
+   "n": 69,
+   "verdict": "верно"
+  },
+  {
+   "subj": "obj:frikadelki",
+   "rel": "made_of",
+   "obj": "obj:minced_meat",
+   "source": "alice:parse-2026-10-31T17-41-23-cipher",
+   "n": 70,
+   "verdict": "верно"
+  },
+  {
+   "subj": "obj:pattern_regularity",
+   "rel": "is_a",
+   "obj": "obj:trend_analysis",
+   "source": "alice:parse:parse-2026-10-31T11-46-12:recheck",
+   "n": 71,
+   "verdict": "пусто или сомнительно"
+  },
+  {
+   "subj": "obj:housewares",
+   "rel": "lives_in",
+   "obj": "obj:household",
+   "source": "alice:parse:parse-2026-10-31T11-46-12:recheck",
+   "n": 72,
+   "verdict": "верно"
+  },
+  {
+   "subj": "obj:appearance_of",
+   "rel": "made_from",
+   "obj": "obj:color",
+   "source": "alice:parse:course-2026-10-31T21-10-42:recheck",
+   "n": 73,
+   "verdict": "пусто или сомнительно"
+  },
+  {
+   "subj": "obj:tambourine",
+   "rel": "is_a",
+   "obj": "obj:tool",
+   "source": "alice:story-2026-10-31T05-12-16-50504",
+   "n": 74,
+   "verdict": "верно"
+  },
+  {
+   "subj": "obj:vremennost",
+   "rel": "is_a",
+   "obj": "obj:notion",
+   "source": "alice:parse-2026-10-31T11-46-12-cipher",
+   "n": 75,
+   "verdict": "пусто или сомнительно"
+  },
+  {
+   "subj": "obj:land",
+   "rel": "part_of",
+   "obj": "obj:surface",
+   "source": "alice:story-2026-10-30T21-54-48-6374",
+   "n": 76,
+   "verdict": "верно"
+  },
+  {
+   "subj": "obj:deck_board",
+   "rel": "lives_in",
+   "obj": "obj:terrace",
+   "source": "alice:parse:parse-2026-10-31T11-46-12:recheck",
+   "n": 77,
+   "verdict": "верно"
+  },
+  {
+   "subj": "obj:communication_operator",
+   "rel": "is_a",
+   "obj": "obj:activity",
+   "source": "alice:story-2026-10-31T04-28-50-29052",
+   "n": 78,
+   "verdict": "неверно"
+  },
+  {
+   "subj": "obj:deck_board",
+   "rel": "lives_in",
+   "obj": "obj:veranda_roof",
+   "source": "alice:parse:parse-2026-10-31T11-46-12:recheck",
+   "n": 79,
+   "verdict": "верно"
+  },
+  {
+   "subj": "obj:selskaya_mestnost",
+   "rel": "part_of",
+   "obj": "obj:settlement",
+   "source": "alice:parse-2026-10-31T17-41-23-cipher",
+   "n": 80,
+   "verdict": "неверно"
+  },
+  {
+   "subj": "obj:kinematograf",
+   "rel": "uses_tool",
+   "obj": "obj:kadr_frame",
+   "source": "alice:parse-2026-10-31T11-46-12-cipher",
+   "n": 81,
+   "verdict": "верно"
+  },
+  {
+   "subj": "obj:stand_for_holder",
+   "rel": "made_of",
+   "obj": "obj:wood",
+   "source": "alice:parse:parse-2026-10-31T11-46-12:recheck",
+   "n": 82,
+   "verdict": "верно"
+  },
+  {
+   "subj": "obj:razrabotka",
+   "rel": "part_of",
+   "obj": "obj:improvement_rate",
+   "source": "alice:parse:course-2026-10-31T20-48-12:recheck",
+   "n": 83,
+   "verdict": "неверно"
+  },
+  {
+   "subj": "obj:cake_pastry",
+   "rel": "used_for",
+   "obj": "act:eat",
+   "source": "alice:parse:parse-2026-10-31T11-46-12:recheck",
+   "n": 84,
+   "verdict": "верно"
+  },
+  {
+   "subj": "obj:median",
+   "rel": "has_quality",
+   "obj": "obj:average",
+   "source": "alice:parse:parse-2026-10-31T11-46-12:recheck",
+   "n": 85,
+   "verdict": "верно"
+  },
+  {
+   "subj": "obj:udalennoe_mestopolozhenie",
+   "rel": "lives_in",
+   "obj": "obj:enterprise",
+   "source": "alice:parse-2026-10-31T17-41-23-cipher",
+   "n": 86,
+   "verdict": "неверно"
+  },
+  {
+   "subj": "obj:redkost",
+   "rel": "is_a",
+   "obj": "prop:property",
+   "source": "alice:parse-2026-10-31T11-46-12-cipher",
+   "n": 87,
+   "verdict": "верно"
+  },
+  {
+   "subj": "obj:ritual_ritual",
+   "rel": "is_a",
+   "obj": "act:action",
+   "source": "alice:parse:parse-2026-10-31T11-46-12:recheck",
+   "n": 88,
+   "verdict": "верно"
+  },
+  {
+   "subj": "obj:emotion",
+   "rel": "made_from",
+   "obj": "obj:reaction",
+   "source": "alice:parse:course-2026-10-31T19-16-42:recheck",
+   "n": 89,
+   "verdict": "пусто или сомнительно"
+  },
+  {
+   "subj": "obj:artistizm",
+   "rel": "has_quality",
+   "obj": "obj:vyrazitelnost",
+   "source": "alice:parse-2026-10-31T11-46-12-cipher",
+   "n": 90,
+   "verdict": "верно"
+  },
+  {
+   "subj": "obj:success",
+   "rel": "made_from",
+   "obj": "obj:goal",
+   "source": "alice:parse:parse-2026-10-31T11-46-12:recheck",
+   "n": 91,
+   "verdict": "неверно"
+  },
+  {
+   "subj": "obj:species_extinction",
+   "rel": "is_a",
+   "obj": "obj:natural_phenomenon",
+   "source": "alice:story-2026-10-31T08-18-18-70509",
+   "n": 92,
+   "verdict": "верно"
+  },
+  {
+   "subj": "obj:duet",
+   "rel": "is_a",
+   "obj": "obj:music_work",
+   "source": "alice:story-2026-10-31T07-37-38-68949",
+   "n": 93,
+   "verdict": "верно"
+  },
+  {
+   "subj": "obj:fastener_corner",
+   "rel": "is_a",
+   "obj": "obj:part",
+   "source": "alice:story-2026-10-31T04-28-50-29058",
+   "n": 94,
+   "verdict": "верно"
+  },
+  {
+   "subj": "obj:napkin_towel",
+   "rel": "made_of",
+   "obj": "obj:paper",
+   "source": "alice:story-2026-10-31T00-36-04-11034",
+   "n": 95,
+   "verdict": "верно"
+  },
+  {
+   "subj": "obj:upholstered_furniture",
+   "rel": "made_of",
+   "obj": "obj:wood",
+   "source": "alice:parse:course-2026-10-31T19-16-42:recheck",
+   "n": 96,
+   "verdict": "верно"
+  },
+  {
+   "subj": "obj:akademiya",
+   "rel": "works_in",
+   "obj": "obj:science",
+   "source": "alice:parse-2026-10-31T11-46-12-cipher",
+   "n": 97,
+   "verdict": "верно"
+  },
+  {
+   "subj": "obj:population",
+   "rel": "part_of",
+   "obj": "obj:sovokupnost",
+   "source": "alice:story-2026-10-31T06-48-00-67194",
+   "n": 98,
+   "verdict": "пусто или сомнительно"
+  },
+  {
+   "subj": "obj:marine_style",
+   "rel": "has_quality",
+   "obj": "obj:trait",
+   "source": "alice:parse:parse-2026-10-31T11-46-12:recheck",
+   "n": 99,
+   "verdict": "пусто или сомнительно"
+  },
+  {
+   "subj": "obj:climber",
+   "rel": "lives_in",
+   "obj": "obj:mountain",
+   "source": "alice:parse:parse-2026-10-31T17-41-23:recheck",
+   "n": 100,
+   "verdict": "верно"
+  }
+ ]
+}

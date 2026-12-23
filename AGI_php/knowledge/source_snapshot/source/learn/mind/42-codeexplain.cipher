@@ -1,0 +1,39 @@
+@ mind_codeexplain.php
+F1 ce_parse text:str -> map ; «что делает функция X», «объясни функцию X», «покажи код X (на питоне)» → {kind: what|show, name, lang}
+  t = text.trim().replace("?", "").trim()
+  a = regex_find("^(?i)(что делает|объясни|расскажи про|как работает) (функци[яюи]|алгоритм|метод) [a-z_][a-z0-9_]*", t)
+  if a != "" { return {kind: "what", name: regex_find("[a-z_][a-z0-9_]*$", a), lang: ""} }
+  b = regex_find("^(?i)покажи (код|исходник|функцию) [a-z_][a-z0-9_]*", t)
+  if b != "" {
+  lg = "python"
+  if regex_find("(?i)(php|пхп)", t) != "" { lg = "php" }
+  if regex_find("(?i)(javascript|js|джаваскрипт)", t) != "" { lg = "javascript" }
+  if regex_find("(?i)(c\\+\\+|плюсах)", t) != "" { lg = "cpp" }
+  if regex_find("(?i)(swift|свифт)", t) != "" { lg = "swift" }
+  return {kind: "show", name: regex_find("[a-z_][a-z0-9_]*$", b), lang: lg}
+  }
+  return {}
+T F1("что делает функция binary_search?") = {kind: "what", name: "binary_search", lang: ""}
+F2 m_codeexplain ctx:map -> map ; модуль мышления стадии reply (объяснение кода, как у код-моделей): назначение, входы и итог, примеры из тестов — по библиотеке Риты; «покажи код» — перевод в язык навыком кода
+  q = F1(str(ctx.get_or("text", "")))
+  if !q.has("kind") { return {} }
+  dbp = str(ctx.get_or("db", ""))
+  if dbp == "" { return {} }
+  r = db_query(db_open(dbp), "SELECT id, title_ru, about_ru, body, tests FROM rc_code_algo WHERE id = ?", [str(q["name"])])
+  if r.len == 0 { return {reply: "Функции «" + str(q["name"]) + "» в моей библиотеке нет.", note: "код: нет"} }
+  x = r[0]
+  if str(q["kind"]) == "show" {
+  src = str(rita_port("code", {ask: "show", text: str(q["name"]), lang: str(q["lang"])}).get_or("result", ""))
+  if src == "" { return {} }
+  return {reply: str(q["lang"]) + ":\n" + src, note: "код: показан"}
+  }
+  sig = regex_find("fn [a-z_][a-z0-9_]*\\([^)]*\\)( -> [^ {]+)?", str(x["body"]))
+  ex = []
+  for t in str(x["tests"]).split("\n") {
+  e = regex_find("assert_eq\\(.*\\)", str(t))
+  if e != "" and ex.len < 2 { ex.push(e.replace("assert_eq(", "").slice(0, e.len - 11)) }
+  }
+  out = str(x["title_ru"]) + ". Вид: " + sig.replace("fn ", "") + "."
+  if str(x["about_ru"]) != "" { out = out + " " + regex_find("^[^.]+[.]", str(x["about_ru"])) }
+  if ex.len > 0 { out = out + " Примеры (вызов, ответ): " + ex.join("; ") + "." }
+  return {reply: out, note: "код: объяснён"}

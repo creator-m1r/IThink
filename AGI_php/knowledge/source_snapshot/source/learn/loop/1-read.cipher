@@ -1,0 +1,23 @@
+@ learn_read.php
+F1 known_list db:str -> str
+  d = db_open(db)
+  out = "Известные величины (обозначение — название [род, единица], порядок n):\n"
+  for r in db_query(d, "SELECT id, name_ru, dim, unit, n FROM rita_phys_qty ORDER BY n", []) {
+  out = out + str(r["id"]) + " — " + str(r["name_ru"]) + " [" + str(r["dim"]) + ", " + str(r["unit"]) + "], n=" + str(r["n"]) + "\n"
+  }
+  out = out + "Известные единицы:"
+  for u in db_query(d, "SELECT sym FROM rita_phys_unit ORDER BY sym", []) {
+  out = out + " " + str(u["sym"])
+  }
+  out = out + "\nИзвестные законы:\n"
+  for l in db_query(d, "SELECT id, expr FROM rita_phys_law WHERE status <> 'off' ORDER BY n", []) {
+  out = out + str(l["id"]) + ": " + str(l["expr"]) + "\n"
+  }
+  return out
+F2 json_part text:str -> str
+  return regex_find("\\{[\\s\\S]*\\}", text)
+F3 propose chapter:str fails:str db:str rules:str -> str
+  prompt = "Глава учебника:\n" + read_text(chapter) + "\n\n" + F1(db) + "\nЗадачи главы, которые Рита пока решает неверно (ответ учебника в скобках):\n" + fails + "\n\n" + read_text(rules)
+  return F2(ask_model("Ты — учитель физики. Отвечай только JSON.", prompt))
+T F2 "ответ: {\"a\": 1} конец" = "{\"a\": 1}"
+T F2 "нет" = ""

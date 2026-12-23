@@ -1,0 +1,107 @@
+-- Математический анализ: понятия второго уровня, связи функции и интеграла.
+-- Метка строк — source = 'world:calculus/20'. Сведения: учебник математики для 10–11 классов;
+-- Большая российская энциклопедия, статьи «Математический анализ», «Производная», «Интеграл».
+
+DELETE FROM rita_concept WHERE source = 'world:calculus/20';
+DELETE FROM rita_relation WHERE source = 'world:calculus/20';
+DELETE FROM rita_essence WHERE source = 'world:calculus/20';
+DELETE FROM rita_domain_member WHERE source = 'world:calculus/20';
+
+REPLACE INTO rita_concept (id, class, head, mods, tail, gender, status, source, rev, note_ru) VALUES
+  ('obj:function_graph', 'object', 'график', '', 'функция:gen_sg', 'm', 'kb', 'world:calculus/20', 'kb', NULL),
+  ('obj:curve_tangent', 'object', 'касательная', '', '', 'f', 'kb', 'world:calculus/20', 'kb', NULL),
+  ('obj:definite_integral', 'object', 'интеграл', 'определённый', '', 'm', 'kb', 'world:calculus/20', 'kb', NULL),
+  ('obj:area_under_graph', 'object', 'площадь', '', 'под график:ins_sg', 'f', 'kb', 'world:calculus/20', 'kb', NULL),
+  ('obj:increasing', 'object', 'возрастание', '', '', 'n', 'kb', 'world:calculus/20', 'kb', NULL),
+  ('obj:decreasing', 'object', 'убывание', '', '', 'n', 'kb', 'world:calculus/20', 'kb', NULL),
+  ('obj:critical_point', 'object', 'точка', 'критический', '', 'f', 'kb', 'world:calculus/20', 'kb', NULL),
+  ('obj:local_extremum', 'object', 'экстремум', 'локальный', '', 'm', 'kb', 'world:calculus/20', 'kb', NULL),
+  ('obj:convergence', 'object', 'сходимость', '', '', 'f', 'kb', 'world:calculus/20', 'kb', NULL),
+  ('obj:partial_sum', 'object', 'сумма', 'частичный', '', 'f', 'kb', 'world:calculus/20', 'kb', NULL),
+  ('obj:infinite_series', 'object', 'ряд', 'бесконечный', '', 'm', 'kb', 'world:calculus/20', 'kb', NULL),
+  ('obj:function_domain', 'object', 'область', '', 'определение:gen_sg', 'f', 'kb', 'world:calculus/20', 'kb', NULL),
+  ('obj:function_value', 'object', 'значение', '', 'функция:gen_sg', 'n', 'kb', 'world:calculus/20', 'kb', NULL),
+  ('obj:integrand', 'object', 'функция', 'подынтегральный', '', 'f', 'kb', 'world:calculus/20', 'kb', NULL),
+  ('obj:inflection_point', 'object', 'точка', '', 'перегиб:gen_sg', 'f', 'kb', 'world:calculus/20', 'kb', NULL);
+
+REPLACE INTO rita_relation (subj, rel, obj, qty, n, status, source, rev) VALUES
+  ('obj:function_graph', 'is_a', 'obj:graph', NULL, 1, 'kb', 'world:calculus/20', 'kb'),
+  ('obj:curve_tangent', 'is_a', 'obj:line', NULL, 1, 'kb', 'world:calculus/20', 'kb'),
+  ('obj:definite_integral', 'is_a', 'obj:integral', NULL, 1, 'kb', 'world:calculus/20', 'kb'),
+  ('obj:area_under_graph', 'is_a', 'obj:area', NULL, 1, 'kb', 'world:calculus/20', 'kb'),
+  ('obj:increasing', 'is_a', 'obj:concept', NULL, 1, 'kb', 'world:calculus/20', 'kb'),
+  ('obj:decreasing', 'is_a', 'obj:concept', NULL, 1, 'kb', 'world:calculus/20', 'kb'),
+  ('obj:critical_point', 'is_a', 'obj:point', NULL, 1, 'kb', 'world:calculus/20', 'kb'),
+  ('obj:local_extremum', 'is_a', 'obj:extremum', NULL, 1, 'kb', 'world:calculus/20', 'kb'),
+  ('obj:convergence', 'is_a', 'obj:concept', NULL, 1, 'kb', 'world:calculus/20', 'kb'),
+  ('obj:partial_sum', 'is_a', 'obj:quantity', NULL, 1, 'kb', 'world:calculus/20', 'kb'),
+  ('obj:infinite_series', 'is_a', 'obj:series', NULL, 1, 'kb', 'world:calculus/20', 'kb'),
+  ('obj:function_domain', 'is_a', 'obj:set', NULL, 1, 'kb', 'world:calculus/20', 'kb'),
+  ('obj:function_value', 'is_a', 'obj:quantity', NULL, 1, 'kb', 'world:calculus/20', 'kb'),
+  ('obj:integrand', 'is_a', 'obj:function', NULL, 1, 'kb', 'world:calculus/20', 'kb'),
+  ('obj:inflection_point', 'is_a', 'obj:point', NULL, 1, 'kb', 'world:calculus/20', 'kb'),
+  ('obj:calculus', 'has_part', 'obj:function_graph', NULL, 15, 'kb', 'world:calculus/20', 'kb'),
+  ('obj:calculus', 'has_part', 'obj:definite_integral', NULL, 16, 'kb', 'world:calculus/20', 'kb'),
+  ('obj:calculus', 'has_part', 'obj:increasing', NULL, 17, 'kb', 'world:calculus/20', 'kb'),
+  ('obj:calculus', 'has_part', 'obj:decreasing', NULL, 18, 'kb', 'world:calculus/20', 'kb'),
+  ('obj:calculus', 'has_part', 'obj:critical_point', NULL, 19, 'kb', 'world:calculus/20', 'kb'),
+  ('obj:calculus', 'has_part', 'obj:local_extremum', NULL, 20, 'kb', 'world:calculus/20', 'kb'),
+  ('obj:calculus', 'has_part', 'obj:convergence', NULL, 21, 'kb', 'world:calculus/20', 'kb'),
+  ('obj:calculus', 'has_part', 'obj:partial_sum', NULL, 22, 'kb', 'world:calculus/20', 'kb'),
+  ('obj:calculus', 'has_part', 'obj:infinite_series', NULL, 23, 'kb', 'world:calculus/20', 'kb'),
+  ('obj:function_graph', 'part_of', 'obj:calculus', NULL, 1, 'kb', 'world:calculus/20', 'kb'),
+  ('obj:curve_tangent', 'part_of', 'obj:function_graph', NULL, 1, 'kb', 'world:calculus/20', 'kb'),
+  ('obj:area_under_graph', 'part_of', 'obj:function_graph', NULL, 2, 'kb', 'world:calculus/20', 'kb'),
+  ('obj:function_graph', 'used_for', 'act:understand_essence', NULL, 1, 'kb', 'world:calculus/20', 'kb'),
+  ('obj:definite_integral', 'used_for', 'act:solve_tasks', NULL, 1, 'kb', 'world:calculus/20', 'kb'),
+  ('obj:curve_tangent', 'has_quality', 'obj:rate_of_change', NULL, 1, 'kb', 'world:calculus/20', 'kb'),
+  ('obj:area_under_graph', 'has_quality', 'obj:area', NULL, 1, 'kb', 'world:calculus/20', 'kb');
+
+REPLACE INTO rita_essence (concept, n, kind, rel, obj, note_ru, source) VALUES
+  ('obj:function_graph', 1, 'essential', 'is_a', 'obj:graph', 'график функции — изображение всех пар значений аргумента и функции на координатной плоскости', 'world:calculus/20'),
+  ('obj:function_graph', 2, 'fact', 'fact', '', 'По графику функции можно исследовать её возрастание, убывание и экстремумы.', 'world:calculus/20'),
+  ('obj:curve_tangent', 1, 'essential', 'is_a', 'obj:line', 'касательная — прямая, имеющая с графиком функции общую точку и совпадающее направление в этой точке', 'world:calculus/20'),
+  ('obj:curve_tangent', 2, 'fact', 'fact', '', 'Угловой коэффициент касательной к графику функции равен значению производной в точке касания.', 'world:calculus/20'),
+  ('obj:definite_integral', 1, 'essential', 'is_a', 'obj:integral', 'определённый интеграл — интеграл функции на заданном отрезке с нижним и верхним пределами', 'world:calculus/20'),
+  ('obj:definite_integral', 2, 'fact', 'fact', '', 'Определённый интеграл непрерывной неотрицательной функции равен площади под её графиком на отрезке.', 'world:calculus/20'),
+  ('obj:area_under_graph', 1, 'essential', 'is_a', 'obj:area', 'площадь под графиком — площадь области между графиком функции и осью на заданном отрезке', 'world:calculus/20'),
+  ('obj:area_under_graph', 2, 'fact', 'fact', '', 'Площадь под графиком неотрицательной функции вычисляют определённым интегралом.', 'world:calculus/20'),
+  ('obj:increasing', 1, 'essential', 'is_a', 'obj:concept', 'возрастание — свойство функции увеличивать значение при увеличении аргумента', 'world:calculus/20'),
+  ('obj:increasing', 2, 'fact', 'fact', '', 'На промежутке возрастания большему аргументу соответствует большее значение функции.', 'world:calculus/20'),
+  ('obj:decreasing', 1, 'essential', 'is_a', 'obj:concept', 'убывание — свойство функции уменьшать значение при увеличении аргумента', 'world:calculus/20'),
+  ('obj:decreasing', 2, 'fact', 'fact', '', 'На промежутке убывания большему аргументу соответствует меньшее значение функции.', 'world:calculus/20'),
+  ('obj:critical_point', 1, 'essential', 'is_a', 'obj:point', 'критическая точка — внутренняя точка области определения, в которой производная равна нулю или не существует', 'world:calculus/20'),
+  ('obj:critical_point', 2, 'fact', 'fact', '', 'Критические точки исследуют при поиске локальных экстремумов функции.', 'world:calculus/20'),
+  ('obj:local_extremum', 1, 'essential', 'is_a', 'obj:extremum', 'локальный экстремум — максимум или минимум функции в некоторой окрестности точки', 'world:calculus/20'),
+  ('obj:local_extremum', 2, 'fact', 'fact', '', 'Локальный экстремум может не быть наибольшим или наименьшим значением функции на всей области.', 'world:calculus/20'),
+  ('obj:convergence', 1, 'essential', 'is_a', 'obj:concept', 'сходимость — свойство последовательности или ряда иметь конечный предел', 'world:calculus/20'),
+  ('obj:convergence', 2, 'fact', 'fact', '', 'Сходимость ряда проверяют по поведению последовательности его частичных сумм.', 'world:calculus/20'),
+  ('obj:partial_sum', 1, 'essential', 'is_a', 'obj:quantity', 'частичная сумма — сумма первых членов последовательности, образующей ряд', 'world:calculus/20'),
+  ('obj:partial_sum', 2, 'fact', 'fact', '', 'Последовательность частичных сумм сходящегося ряда имеет конечный предел.', 'world:calculus/20'),
+  ('obj:infinite_series', 1, 'essential', 'is_a', 'obj:series', 'бесконечный ряд — сумма бесконечного числа членов последовательности', 'world:calculus/20'),
+  ('obj:infinite_series', 2, 'fact', 'fact', '', 'Бесконечный ряд считают сходящимся, если его частичные суммы стремятся к конечному пределу.', 'world:calculus/20'),
+  ('obj:function_domain', 1, 'essential', 'is_a', 'obj:set', 'область определения — множество всех допустимых значений аргумента функции', 'world:calculus/20'),
+  ('obj:function_domain', 2, 'fact', 'fact', '', 'Значения, при которых выражение функции не имеет смысла, не входят в область определения.', 'world:calculus/20'),
+  ('obj:function_value', 1, 'essential', 'is_a', 'obj:quantity', 'значение функции — число, которое функция ставит в соответствие выбранному аргументу', 'world:calculus/20'),
+  ('obj:function_value', 2, 'fact', 'fact', '', 'Значение функции в точке задаёт вертикальную координату соответствующей точки графика.', 'world:calculus/20'),
+  ('obj:integrand', 1, 'essential', 'is_a', 'obj:function', 'подынтегральная функция — функция, которую интегрируют в выражении интеграла', 'world:calculus/20'),
+  ('obj:integrand', 2, 'fact', 'fact', '', 'Подынтегральная функция записывается под знаком интеграла.', 'world:calculus/20'),
+  ('obj:inflection_point', 1, 'essential', 'is_a', 'obj:point', 'точка перегиба — точка графика, в которой меняется направление его выпуклости', 'world:calculus/20'),
+  ('obj:inflection_point', 2, 'fact', 'fact', '', 'Точка перегиба относится к локальным особенностям графика функции.', 'world:calculus/20');
+
+REPLACE INTO rita_domain_member (domain, concept, source) VALUES
+  ('dom:science.mathematics.calculus', 'obj:function_graph', 'world:calculus/20'),
+  ('dom:science.mathematics.calculus', 'obj:curve_tangent', 'world:calculus/20'),
+  ('dom:science.mathematics.calculus', 'obj:definite_integral', 'world:calculus/20'),
+  ('dom:science.mathematics.calculus', 'obj:area_under_graph', 'world:calculus/20'),
+  ('dom:science.mathematics.calculus', 'obj:increasing', 'world:calculus/20'),
+  ('dom:science.mathematics.calculus', 'obj:decreasing', 'world:calculus/20'),
+  ('dom:science.mathematics.calculus', 'obj:critical_point', 'world:calculus/20'),
+  ('dom:science.mathematics.calculus', 'obj:local_extremum', 'world:calculus/20'),
+  ('dom:science.mathematics.calculus', 'obj:convergence', 'world:calculus/20'),
+  ('dom:science.mathematics.calculus', 'obj:partial_sum', 'world:calculus/20'),
+  ('dom:science.mathematics.calculus', 'obj:infinite_series', 'world:calculus/20'),
+  ('dom:science.mathematics.calculus', 'obj:function_domain', 'world:calculus/20'),
+  ('dom:science.mathematics.calculus', 'obj:function_value', 'world:calculus/20'),
+  ('dom:science.mathematics.calculus', 'obj:integrand', 'world:calculus/20'),
+  ('dom:science.mathematics.calculus', 'obj:inflection_point', 'world:calculus/20');

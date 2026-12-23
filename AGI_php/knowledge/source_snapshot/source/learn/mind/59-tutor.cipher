@@ -1,0 +1,61 @@
+@ mind_tutor.php
+A an_id
+A qn_head
+A c_payload
+F1 tu_kind text:str -> map ; приёмы тьютора: simple — «объясни простыми словами / как ребёнку / как пятилетнему X», hint — «подскажи, как решить / с чего начать: задача», example — «приведи пример X», antonym — «антоним / противоположность слова X»
+  t = text.trim().replace("?", "").trim()
+  m = regex_find("^(?i)(объясни|расскажи)( мне)?,? (простыми словами|как ребенку|как ребёнку|как пятилетнему|попроще|просто),? (что такое |про |о )?", t)
+  if m != "" { return {kind: "simple", x: t.slice(m.len, t.len).trim()} }
+  m = regex_find("^(?i)(дай подсказку|подскажи,? (как решить|с чего начать)|намекни)[^:]*:\\s*", t)
+  if m != "" { return {kind: "hint", x: t.slice(m.len, t.len).trim()} }
+  m = regex_find("^(?i)(приведи|назови|дай) (пример|примеры)( для)? ", t)
+  if m != "" { return {kind: "example", x: t.slice(m.len, t.len).trim()} }
+  m = regex_find("^(?i)(какой )?(антоним|противоположность|противоположное)( к| для)?( слова| слову)? ", t)
+  if m != "" { return {kind: "antonym", x: t.slice(m.len, t.len).replace("«", "").replace("»", "").trim()} }
+  return {}
+T F1("Объясни простыми словами, что такое ускорение") = {kind: "simple", x: "ускорение"}
+T F1("приведи пример птицы") = {kind: "example", x: "птицы"}
+T F1("антоним слова горячий") = {kind: "antonym", x: "горячий"}
+F2 m_tutor ctx:map -> map ; модуль мышления стадии reply (приёмы обучающих моделей): простое объяснение из фактов картины мира, подсказка первым шагом решения, примеры-разновидности, противоположность
+  text = str(ctx.get_or("text", ""))
+  q = F1(text)
+  if !q.has("kind") { return {} }
+  dbp = str(ctx.get_or("db", ""))
+  if dbp == "" { return {} }
+  d = db_open(dbp)
+  k = str(q["kind"])
+  x = str(q["x"])
+  if k == "hint" {
+  r = str(ctx.get_or("reply", ""))
+  st = regex_find("Решение:[^;.]*[;.]", r)
+  if st == "" { return {reply: "Подсказка: выпиши, что дано и что нужно найти, и вспомни, какой закон связывает эти величины. Попробуй — я проверю.", note: "тьютор: общая подсказка"} }
+  return {reply: "Подсказка — первый шаг: " + st.replace("Решение:", "").trim() + " Дальше попробуй сам, я проверю ответ.", note: "тьютор: подсказка"}
+  }
+  id = an_id(d, x)
+  if id == "" { return {} }
+  nm = qn_head(d, id)
+  if k == "example" {
+  ex = []
+  for r in db_query(d, "SELECT subj FROM rita_relation WHERE rel = 'is_a' AND obj = ? ORDER BY n LIMIT 4", [id]) { ex.push(qn_head(d, str(r["subj"]))) }
+  if ex.len == 0 { return {} }
+  return {reply: "Например: " + ex.join(", ") + " — это всё " + nm + ".", note: "тьютор: примеры"}
+  }
+  if k == "antonym" {
+  r = db_query(d, "SELECT obj FROM rita_relation WHERE subj = ? AND rel IN ('opposite', 'opposite_of', 'antonym') LIMIT 1 UNION SELECT subj FROM rita_relation WHERE obj = ? AND rel IN ('opposite', 'opposite_of', 'antonym') LIMIT 1", [id, id])
+  if r.len == 0 { return {reply: "Противоположность слова «" + x + "» в моей картине мира пока не записана.", note: "тьютор: антонима нет"} }
+  return {reply: "Противоположность слова «" + x + "» — " + qn_head(d, str(r[0]["obj"])) + ".", note: "тьютор: антоним"}
+  }
+  par = ""
+  for r in db_query(d, "SELECT obj FROM rita_relation WHERE subj = ? AND rel = 'is_a' ORDER BY n LIMIT 1", [id]) { par = qn_head(d, str(r["obj"])) }
+  cans = []
+  for r in db_query(d, "SELECT obj FROM rita_relation WHERE subj = ? AND rel = 'can' ORDER BY n LIMIT 2", [id]) { cans.push(qn_head(d, str(r["obj"]))) }
+  parts = []
+  for r in db_query(d, "SELECT obj FROM rita_relation WHERE subj = ? AND rel = 'has_part' ORDER BY n LIMIT 3", [id]) { parts.push(qn_head(d, str(r["obj"]))) }
+  uses = []
+  for r in db_query(d, "SELECT obj FROM rita_relation WHERE subj = ? AND rel = 'used_for' ORDER BY n LIMIT 2", [id]) { uses.push(qn_head(d, str(r["obj"]))) }
+  out = nm.slice(0, 1).upper() + nm.slice(1, nm.len)
+  if par != "" { out = out + " — это такой " + par + "." } else { out = out + " — это понятие." }
+  if cans.len > 0 { out = out + " Он умеет " + cans.join(" и ") + "." }
+  if parts.len > 0 { out = out + " У него есть " + parts.join(", ") + "." }
+  if uses.len > 0 { out = out + " Он нужен, чтобы " + uses.join(" и ") + "." }
+  return {reply: out, note: "тьютор: просто"}

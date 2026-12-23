@@ -1,0 +1,162 @@
+-- Математика, задача 30: логика и структуры математики — формула, переменная, алгебра, арифметика,
+-- математическая модель, теория вероятностей, случайное событие, частота, среднее значение, выборка, данные,
+-- зависимость, измерение; связи с действиями. События и причины: доказательство делает знание надёжным,
+-- измерение даёт число, повторение опыта приближает частоту к вероятности, формула и уравнение решают задачу,
+-- выборка и данные дают среднее, график показывает зависимость.
+-- Метка строк — source = 'world:mathematics/30'. Договор данных — Rita/docs/24-WORLD-DOMAINS.md, раздел 7.
+-- Сведения: школьный курс математики (5–9 классы), «Математический энциклопедический словарь»,
+-- «Теория вероятностей и математическая статистика» (учебник для вузов).
+
+DELETE FROM rita_concept WHERE source = 'world:mathematics/30';
+DELETE FROM rita_relation WHERE source = 'world:mathematics/30';
+DELETE FROM rita_essence WHERE source = 'world:mathematics/30';
+DELETE FROM rita_domain_member WHERE source = 'world:mathematics/30';
+DELETE FROM rita_event WHERE source = 'world:mathematics/30';
+DELETE FROM rita_causal WHERE source = 'world:mathematics/30';
+
+REPLACE INTO rita_concept (id, class, head, mods, tail, gender, status, source, rev, note_ru) VALUES
+  ('obj:formula', 'object', 'формула', '', '', 'f', 'kb', 'world:mathematics/30', 'kb', NULL),
+  ('obj:variable', 'object', 'величина', 'переменный', '', 'f', 'kb', 'world:mathematics/30', 'kb', NULL),
+  ('obj:algebra', 'object', 'алгебра', '', '', 'f', 'kb', 'world:mathematics/30', 'kb', NULL),
+  ('obj:arithmetic', 'object', 'арифметика', '', '', 'f', 'kb', 'world:mathematics/30', 'kb', NULL),
+  ('obj:mathematical_model', 'object', 'модель', 'математический', '', 'f', 'kb', 'world:mathematics/30', 'kb', NULL),
+  ('obj:probability_theory', 'object', 'теория', '', 'вероятность:gen_pl', 'f', 'kb', 'world:mathematics/30', 'kb', NULL),
+  ('obj:random_event', 'object', 'событие', 'случайный', '', 'n', 'kb', 'world:mathematics/30', 'kb', NULL),
+  ('obj:frequency', 'object', 'частота', '', '', 'f', 'kb', 'world:mathematics/30', 'kb', NULL),
+  ('obj:average', 'object', 'значение', 'средний', '', 'n', 'kb', 'world:mathematics/30', 'kb', NULL),
+  ('obj:sample', 'object', 'выборка', '', '', 'f', 'kb', 'world:mathematics/30', 'kb', NULL),
+  ('obj:data', 'object', 'данные', '', '', 'n', 'kb', 'world:mathematics/30', 'kb', NULL),
+  ('obj:dependence', 'object', 'зависимость', '', '', 'f', 'kb', 'world:mathematics/30', 'kb', NULL),
+  ('obj:measurement', 'object', 'измерение', '', '', 'n', 'kb', 'world:mathematics/30', 'kb', NULL),
+  ('act:measure', 'action', 'измерять', '', '', NULL, 'kb', 'world:mathematics/30', 'kb', NULL);
+
+REPLACE INTO rita_relation (subj, rel, obj, qty, n, status, source, rev) VALUES
+  ('obj:formula', 'is_a', 'obj:concept', NULL, 1, 'kb', 'world:mathematics/30', 'kb'),
+  ('obj:variable', 'is_a', 'obj:quantity', NULL, 1, 'kb', 'world:mathematics/30', 'kb'),
+  ('obj:algebra', 'is_a', 'obj:mathematics', NULL, 1, 'kb', 'world:mathematics/30', 'kb'),
+  ('obj:arithmetic', 'is_a', 'obj:mathematics', NULL, 1, 'kb', 'world:mathematics/30', 'kb'),
+  ('obj:mathematical_model', 'is_a', 'obj:concept', NULL, 1, 'kb', 'world:mathematics/30', 'kb'),
+  ('obj:probability_theory', 'is_a', 'obj:mathematics', NULL, 1, 'kb', 'world:mathematics/30', 'kb'),
+  ('obj:random_event', 'is_a', 'obj:concept', NULL, 1, 'kb', 'world:mathematics/30', 'kb'),
+  ('obj:frequency', 'is_a', 'obj:quantity', NULL, 1, 'kb', 'world:mathematics/30', 'kb'),
+  ('obj:average', 'is_a', 'obj:quantity', NULL, 1, 'kb', 'world:mathematics/30', 'kb'),
+  ('obj:sample', 'is_a', 'obj:set', NULL, 1, 'kb', 'world:mathematics/30', 'kb'),
+  ('obj:data', 'is_a', 'obj:knowledge', NULL, 1, 'kb', 'world:mathematics/30', 'kb'),
+  ('obj:dependence', 'is_a', 'obj:concept', NULL, 1, 'kb', 'world:mathematics/30', 'kb'),
+  ('obj:measurement', 'is_a', 'act:action', NULL, 1, 'kb', 'world:mathematics/30', 'kb'),
+  ('act:measure', 'is_a', 'act:action', NULL, 1, 'kb', 'world:mathematics/30', 'kb'),
+  ('obj:probability_theory', 'has_part', 'obj:random_event', NULL, 1, 'kb', 'world:mathematics/30', 'kb'),
+  ('obj:probability_theory', 'has_part', 'obj:probability', NULL, 2, 'kb', 'world:mathematics/30', 'kb'),
+  ('obj:statistics', 'has_part', 'obj:sample', NULL, 1, 'kb', 'world:mathematics/30', 'kb'),
+  ('obj:statistics', 'has_part', 'obj:average', NULL, 2, 'kb', 'world:mathematics/30', 'kb'),
+  ('obj:statistics', 'has_part', 'obj:data', NULL, 3, 'kb', 'world:mathematics/30', 'kb'),
+  ('obj:statistics', 'has_part', 'obj:frequency', NULL, 4, 'kb', 'world:mathematics/30', 'kb'),
+  ('obj:function', 'has_part', 'obj:variable', NULL, 1, 'kb', 'world:mathematics/30', 'kb'),
+  ('obj:equation', 'has_part', 'obj:variable', NULL, 1, 'kb', 'world:mathematics/30', 'kb'),
+  ('obj:formula', 'has_part', 'obj:variable', NULL, 1, 'kb', 'world:mathematics/30', 'kb'),
+  ('obj:theorem', 'has_part', 'obj:proof', NULL, 1, 'kb', 'world:mathematics/30', 'kb'),
+  ('obj:function', 'has_quality', 'obj:dependence', NULL, 1, 'kb', 'world:mathematics/30', 'kb'),
+  ('obj:formula', 'used_for', 'act:solve_tasks', NULL, 1, 'kb', 'world:mathematics/30', 'kb'),
+  ('obj:formula', 'used_for', 'act:understand_essence', NULL, 2, 'kb', 'world:mathematics/30', 'kb'),
+  ('obj:variable', 'used_for', 'act:solve_tasks', NULL, 1, 'kb', 'world:mathematics/30', 'kb'),
+  ('obj:theorem', 'used_for', 'act:reason', NULL, 1, 'kb', 'world:mathematics/30', 'kb'),
+  ('obj:proof', 'used_for', 'act:reason', NULL, 1, 'kb', 'world:mathematics/30', 'kb'),
+  ('obj:proof', 'used_for', 'act:understand_essence', NULL, 2, 'kb', 'world:mathematics/30', 'kb'),
+  ('obj:axiom', 'used_for', 'act:reason', NULL, 1, 'kb', 'world:mathematics/30', 'kb'),
+  ('obj:equation', 'used_for', 'act:solve_tasks', NULL, 1, 'kb', 'world:mathematics/30', 'kb'),
+  ('obj:function', 'used_for', 'act:understand_essence', NULL, 1, 'kb', 'world:mathematics/30', 'kb'),
+  ('obj:set', 'used_for', 'act:count', NULL, 1, 'kb', 'world:mathematics/30', 'kb'),
+  ('obj:probability', 'used_for', 'act:solve_tasks', NULL, 1, 'kb', 'world:mathematics/30', 'kb'),
+  ('obj:statistics', 'used_for', 'act:think', NULL, 1, 'kb', 'world:mathematics/30', 'kb'),
+  ('obj:statistics', 'used_for', 'act:learn_new', NULL, 2, 'kb', 'world:mathematics/30', 'kb'),
+  ('obj:graph', 'used_for', 'act:understand_essence', NULL, 1, 'kb', 'world:mathematics/30', 'kb'),
+  ('obj:graph', 'used_for', 'act:learn_new', NULL, 2, 'kb', 'world:mathematics/30', 'kb'),
+  ('obj:geometry', 'used_for', 'act:measure', NULL, 1, 'kb', 'world:mathematics/30', 'kb'),
+  ('obj:arithmetic', 'used_for', 'act:count', NULL, 1, 'kb', 'world:mathematics/30', 'kb'),
+  ('obj:algebra', 'used_for', 'act:solve_tasks', NULL, 1, 'kb', 'world:mathematics/30', 'kb'),
+  ('obj:mathematical_model', 'used_for', 'act:design', NULL, 1, 'kb', 'world:mathematics/30', 'kb'),
+  ('obj:mathematical_model', 'used_for', 'act:understand_essence', NULL, 2, 'kb', 'world:mathematics/30', 'kb'),
+  ('obj:probability_theory', 'used_for', 'act:solve_tasks', NULL, 1, 'kb', 'world:mathematics/30', 'kb'),
+  ('obj:frequency', 'used_for', 'act:count', NULL, 1, 'kb', 'world:mathematics/30', 'kb'),
+  ('obj:average', 'used_for', 'act:count', NULL, 1, 'kb', 'world:mathematics/30', 'kb'),
+  ('obj:sample', 'used_for', 'act:count', NULL, 1, 'kb', 'world:mathematics/30', 'kb'),
+  ('obj:data', 'used_for', 'act:think', NULL, 1, 'kb', 'world:mathematics/30', 'kb'),
+  ('obj:data', 'used_for', 'act:learn_new', NULL, 2, 'kb', 'world:mathematics/30', 'kb'),
+  ('obj:dependence', 'used_for', 'act:understand_essence', NULL, 1, 'kb', 'world:mathematics/30', 'kb'),
+  ('obj:measurement', 'used_for', 'act:learn_new', NULL, 1, 'kb', 'world:mathematics/30', 'kb');
+
+REPLACE INTO rita_essence (concept, n, kind, rel, obj, note_ru, source) VALUES
+  ('obj:formula', 1, 'essential', 'is_a', 'obj:concept', 'формула — запись математического утверждения или правила с помощью знаков и переменных', 'world:mathematics/30'),
+  ('obj:formula', 2, 'fact', 'fact', '', 'Формула коротко и точно записывает зависимость между величинами.', 'world:mathematics/30'),
+  ('obj:variable', 1, 'essential', 'is_a', 'obj:quantity', 'переменная величина — величина, которая может принимать разные значения и обозначается буквой', 'world:mathematics/30'),
+  ('obj:variable', 2, 'fact', 'fact', '', 'Значение переменной величины находят из уравнения или задают условием задачи.', 'world:mathematics/30'),
+  ('obj:algebra', 1, 'essential', 'is_a', 'obj:mathematics', 'алгебра — раздел математики о действиях с буквенными выражениями и об уравнениях', 'world:mathematics/30'),
+  ('obj:algebra', 2, 'fact', 'fact', '', 'Название «алгебра» происходит от арабского слова «аль-джебр».', 'world:mathematics/30'),
+  ('obj:arithmetic', 1, 'essential', 'is_a', 'obj:mathematics', 'арифметика — раздел математики о числах и простейших действиях над ними', 'world:mathematics/30'),
+  ('obj:arithmetic', 2, 'fact', 'fact', '', 'Сложение, вычитание, умножение и деление называют арифметическими действиями.', 'world:mathematics/30'),
+  ('obj:mathematical_model', 1, 'essential', 'is_a', 'obj:concept', 'математическая модель — описание предмета или явления на языке математики', 'world:mathematics/30'),
+  ('obj:mathematical_model', 2, 'fact', 'fact', '', 'Математическую модель проверяют сравнением её выводов с наблюдениями.', 'world:mathematics/30'),
+  ('obj:probability_theory', 1, 'essential', 'is_a', 'obj:mathematics', 'теория вероятностей — раздел математики о случайных событиях и их вероятностях', 'world:mathematics/30'),
+  ('obj:probability_theory', 2, 'fact', 'fact', '', 'Теория вероятностей выросла из задач об азартных играх.', 'world:mathematics/30'),
+  ('obj:random_event', 1, 'essential', 'is_a', 'obj:concept', 'случайное событие — исход опыта, который может произойти или не произойти', 'world:mathematics/30'),
+  ('obj:random_event', 2, 'fact', 'fact', '', 'Вероятность случайного события принимает значения от нуля до единицы.', 'world:mathematics/30'),
+  ('obj:frequency', 1, 'essential', 'is_a', 'obj:quantity', 'частота — отношение числа появлений случайного события к числу всех испытаний', 'world:mathematics/30'),
+  ('obj:frequency', 2, 'fact', 'fact', '', 'При большом числе испытаний частота приближается к вероятности события.', 'world:mathematics/30'),
+  ('obj:average', 1, 'essential', 'is_a', 'obj:quantity', 'среднее значение — число, полученное делением суммы величин на их количество', 'world:mathematics/30'),
+  ('obj:average', 2, 'fact', 'fact', '', 'Среднее значение показывает общий уровень ряда данных.', 'world:mathematics/30'),
+  ('obj:sample', 1, 'essential', 'is_a', 'obj:set', 'выборка — часть данных, отобранная из всей совокупности для изучения', 'world:mathematics/30'),
+  ('obj:sample', 2, 'fact', 'fact', '', 'По выборке судят о всей совокупности, если выборка достаточно велика.', 'world:mathematics/30'),
+  ('obj:data', 1, 'essential', 'is_a', 'obj:knowledge', 'данные — сведения, записанные для обработки и изучения', 'world:mathematics/30'),
+  ('obj:data', 2, 'fact', 'fact', '', 'Данные собирают, упорядочивают и представляют в виде таблиц и графиков.', 'world:mathematics/30'),
+  ('obj:dependence', 1, 'essential', 'is_a', 'obj:concept', 'зависимость — связь между величинами, при которой изменение одной влияет на другую', 'world:mathematics/30'),
+  ('obj:dependence', 2, 'fact', 'fact', '', 'Зависимость одной величины от другой изображают графиком.', 'world:mathematics/30'),
+  ('obj:measurement', 1, 'essential', 'is_a', 'act:action', 'измерение — нахождение значения величины сравнением с единицей измерения', 'world:mathematics/30'),
+  ('obj:measurement', 2, 'fact', 'fact', '', 'Измерение всегда сравнивает величину с выбранной единицей.', 'world:mathematics/30'),
+  ('act:measure', 1, 'essential', 'is_a', 'act:action', 'измерять — находить значение величины сравнением с единицей измерения', 'world:mathematics/30');
+
+REPLACE INTO rita_domain_member (domain, concept, source) VALUES
+  ('dom:science.mathematics', 'obj:formula', 'world:mathematics/30'),
+  ('dom:science.mathematics', 'obj:variable', 'world:mathematics/30'),
+  ('dom:science.mathematics', 'obj:algebra', 'world:mathematics/30'),
+  ('dom:science.mathematics', 'obj:arithmetic', 'world:mathematics/30'),
+  ('dom:science.mathematics', 'obj:mathematical_model', 'world:mathematics/30'),
+  ('dom:science.mathematics', 'obj:probability_theory', 'world:mathematics/30'),
+  ('dom:science.mathematics', 'obj:random_event', 'world:mathematics/30'),
+  ('dom:science.mathematics', 'obj:frequency', 'world:mathematics/30'),
+  ('dom:science.mathematics', 'obj:average', 'world:mathematics/30'),
+  ('dom:science.mathematics', 'obj:sample', 'world:mathematics/30'),
+  ('dom:science.mathematics', 'obj:data', 'world:mathematics/30'),
+  ('dom:science.mathematics', 'obj:dependence', 'world:mathematics/30'),
+  ('dom:science.mathematics', 'obj:measurement', 'world:mathematics/30'),
+  ('dom:science.mathematics', 'act:measure', 'world:mathematics/30');
+
+REPLACE INTO rita_event (id, subj, num, verb, tail, vfirst, state, source) VALUES
+  ('ev:proof_built', 'obj:proof', 'sg', 'строиться/построиться', '', 0, NULL, 'world:mathematics/30'),
+  ('ev:theorem_proved', 'word:математик', 'sg', 'доказывать/доказать', 'теорема:acc_sg', 0, NULL, 'world:mathematics/30'),
+  ('ev:knowledge_reliable', 'obj:knowledge', 'sg', 'становиться/стать', 'надёжный:ins_sg_n', 0, 'надёжный', 'world:mathematics/30'),
+  ('ev:formula_applied', 'obj:formula', 'sg', 'применяться/примениться', '', 0, NULL, 'world:mathematics/30'),
+  ('ev:equation_solved', 'obj:equation', 'sg', 'решаться/решиться', '', 0, NULL, 'world:mathematics/30'),
+  ('ev:problem_solved', 'obj:task', 'sg', 'решаться/решиться', '', 0, NULL, 'world:mathematics/30'),
+  ('ev:measurement_done', 'obj:measurement', 'sg', 'происходить/произойти', '', 1, NULL, 'world:mathematics/30'),
+  ('ev:number_appears', 'obj:number', 'sg', 'появляться/появиться', '', 0, NULL, 'world:mathematics/30'),
+  ('ev:experiment_repeated', 'word:опыт', 'sg', 'повторяться/повториться', '', 0, NULL, 'world:mathematics/30'),
+  ('ev:frequency_approaches_probability', 'obj:frequency', 'sg', 'приближаться', 'к вероятность:dat_sg', 0, NULL, 'world:mathematics/30'),
+  ('ev:sample_taken', 'obj:sample', 'sg', 'браться/взяться', '', 0, NULL, 'world:mathematics/30'),
+  ('ev:average_calculated', 'obj:average', 'sg', 'получаться/получиться', '', 0, NULL, 'world:mathematics/30'),
+  ('ev:data_collected', 'obj:data', 'pl', 'собираться/собраться', '', 0, NULL, 'world:mathematics/30'),
+  ('ev:graph_built', 'obj:graph', 'sg', 'строиться/построиться', '', 0, NULL, 'world:mathematics/30'),
+  ('ev:dependence_appears', 'obj:dependence', 'sg', 'появляться/появиться', '', 0, NULL, 'world:mathematics/30');
+
+REPLACE INTO rita_causal (cause, effect, n, source) VALUES
+  ('ev:proof_built', 'ev:theorem_proved', 1, 'world:mathematics/30'),
+  ('ev:theorem_proved', 'ev:knowledge_reliable', 1, 'world:mathematics/30'),
+  ('ev:formula_applied', 'ev:equation_solved', 1, 'world:mathematics/30'),
+  ('ev:equation_solved', 'ev:problem_solved', 1, 'world:mathematics/30'),
+  ('ev:measurement_done', 'ev:number_appears', 1, 'world:mathematics/30'),
+  ('ev:experiment_repeated', 'ev:frequency_approaches_probability', 1, 'world:mathematics/30'),
+  ('ev:sample_taken', 'ev:average_calculated', 1, 'world:mathematics/30'),
+  ('ev:data_collected', 'ev:average_calculated', 2, 'world:mathematics/30'),
+  ('ev:graph_built', 'ev:dependence_appears', 1, 'world:mathematics/30');
+
+REPLACE INTO rita_wordform_exception (lemma, gram, form, note_ru) VALUES
+  ('данные', 'gen_sg', 'данных', NULL);

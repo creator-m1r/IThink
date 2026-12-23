@@ -1,0 +1,102 @@
+{
+  "format": "rita-meaning-bench/1",
+  "note": "Эталон смысла (RitaMeaning, Rita/docs/27-UNDERSTANDING.md). Ожидания — по смыслу текста, а не по нынешнему выводу Риты: расхождения — честные пробелы. kinds — вид смысла по предложениям (fact, statement, scope, question, hearsay, about_other, unclear); facts — связи [rel, subj, obj], где subj/obj — идентификаторы картины мира; topic — о чём текст.",
+  "passages": [
+    {
+      "id": "p01-facts-and-kind",
+      "group": "факты",
+      "sentences": ["Кошка живёт в доме.", "Кошка — это животное.", "Кошка не живёт в лесу."],
+      "kinds": ["fact", "fact", "scope"],
+      "facts": [["lives_in", "obj:cat", "obj:house"], ["is_a", "obj:cat", "obj:animal"]],
+      "topic": "obj:cat"
+    },
+    {
+      "id": "p02-parts",
+      "group": "части",
+      "sentences": ["Велосипед имеет колёса.", "У велосипеда есть рама."],
+      "kinds": ["fact", "fact"],
+      "facts": [["has_part", "obj:bicycle", "obj:wheel"], ["has_part", "obj:bicycle", "obj:frame"]],
+      "topic": "obj:bicycle"
+    },
+    {
+      "id": "p03-material",
+      "group": "материал",
+      "sentences": ["Стол сделан из дерева.", "Стол стоит в комнате."],
+      "kinds": ["fact", "fact"],
+      "facts": [["made_of", "obj:table", "obj:wood"], ["lives_in", "obj:table", "obj:room"]],
+      "topic": "obj:table"
+    },
+    {
+      "id": "p04-pronoun",
+      "group": "местоимения",
+      "sentences": ["Кошка живёт в доме.", "Она ест рыбу."],
+      "kinds": ["fact", "fact"],
+      "facts": [["lives_in", "obj:cat", "obj:house"], ["eats", "obj:cat", "obj:fish"]],
+      "topic": "obj:cat"
+    },
+    {
+      "id": "p05-question",
+      "group": "вопросы",
+      "sentences": ["Кошка живёт в доме.", "Живёт ли кошка в лесу?"],
+      "kinds": ["fact", "question"],
+      "facts": [["lives_in", "obj:cat", "obj:house"]],
+      "topic": "obj:cat"
+    },
+    {
+      "id": "p06-condition",
+      "group": "условия",
+      "sentences": ["Если кошка голодна, то она ест рыбу."],
+      "kinds": ["scope"],
+      "facts": [],
+      "topic": null
+    },
+    {
+      "id": "p07-hearsay",
+      "group": "слухи",
+      "sentences": ["Рассказывают, что собака умеет считать."],
+      "kinds": ["hearsay"],
+      "facts": [],
+      "topic": null
+    },
+    {
+      "id": "p08-mixed-negation",
+      "group": "отрицания",
+      "sentences": ["Кошка живёт в доме, но собака не живёт в доме."],
+      "kinds": ["scope"],
+      "facts": [],
+      "topic": null
+    },
+    {
+      "id": "p09-unknown-subject",
+      "group": "чужое подлежащее",
+      "sentences": ["Олька пришла домой."],
+      "kinds": ["about_other"],
+      "facts": [],
+      "topic": null
+    },
+    {
+      "id": "p10-topic-by-mentions",
+      "group": "тема",
+      "sentences": ["Птица живёт в лесу.", "Птица поёт.", "Лес большой."],
+      "kinds": ["fact", "statement", "statement"],
+      "facts": [["lives_in", "obj:bird", "obj:forest"]],
+      "topic": "obj:bird"
+    },
+    {
+      "id": "p11-definition",
+      "group": "определения",
+      "sentences": ["Машина — это транспорт.", "Машина ездит по дороге."],
+      "kinds": ["fact", "statement"],
+      "facts": [["is_a", "obj:car", "obj:vehicle"]],
+      "topic": "obj:car"
+    },
+    {
+      "id": "p12-nonsense",
+      "group": "непонятное",
+      "sentences": ["Зелёная глубина шепчет сегодня."],
+      "kinds": ["unclear"],
+      "facts": [],
+      "topic": null
+    }
+  ]
+}

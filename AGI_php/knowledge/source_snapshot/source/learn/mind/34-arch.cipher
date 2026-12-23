@@ -1,0 +1,63 @@
+@ mind_arch.php
+F1 ar_target text:str -> str ; просьба перестроить программу в другую архитектуру → слова этой архитектуры для навыка кода; нет просьбы — пусто
+  t = text.lower().replace("ё", "е")
+  if regex_find("(перестро|переделай|переведи|перепиши|сделай то же|сделай это|а теперь|собери то же|конвертируй)", t) == "" { return "" }
+  if regex_find("(порт|адаптер|гексагон|hexagonal)", t) != "" { return "на портах и адаптерах" }
+  if regex_find("(одн(ом|им) (модул|файл)|crud|круд|прост)", t) != "" { return "простой одним модулем" }
+  if regex_find("(слоист|по слоям|слои)", t) != "" { return "по слоям" }
+  return ""
+T F1("Перестрой в порты и адаптеры") = "на портах и адаптерах"
+T F1("а теперь сделай одним модулем") = "простой одним модулем"
+T F1("перестрой обратно по слоям") = "по слоям"
+T F1("что такое порт") = ""
+F2 ar_strip req:str -> str ; прежняя просьба без слов архитектуры (модель сущностей остаётся той же)
+  r = " " + req + " "
+  for w in ["на портах и адаптерах", "порты и адаптеры", "портах и адаптерах", "простой", "одним модулем", "в одном модуле", "в одном файле", "по слоям", "слоистая", "слоистый"] { r = r.replace(" " + w, "") }
+  return r.trim()
+T F2("простой учёт книг одним модулем: название, автор") = "учёт книг: название, автор"
+F3 m_arch ctx:map -> map ; модуль мышления стадии reply: перестроение последней программы в другую архитектуру (та же модель сущностей — другие роли: слоистая, порты и адаптеры, CRUD одним модулем) и перечень архитектур
+  text = str(ctx.get_or("text", ""))
+  dbp = str(ctx.get_or("db", ""))
+  if dbp == "" { return {} }
+  d = db_open(dbp)
+  if regex_find("(?i)(какие|каких) (ты )?(знаешь |умеешь )?архитектур", text) != "" {
+  ls = []
+  for r in db_query(d, "SELECT title_ru, about_ru FROM rc_code_arch WHERE entity = 'c:architecture' ORDER BY id", []) { ls.push(str(r["title_ru"]) + " — " + regex_find("^[^.]+", str(r["about_ru"])) + ".") }
+  return {reply: "Строю программы в таких архитектурах: " + ls.join(" ") + " По умолчанию для учёта записей — слоистая (модель, хранилище, служба, командная строка); перестроить можно просьбой «перестрой в порты и адаптеры» или «одним модулем».", note: "архитектуры: перечень"}
+  }
+  w = F1(text)
+  if w == "" { return {} }
+  db_exec(d, "CREATE TABLE IF NOT EXISTS rita_talk_code (session TEXT PRIMARY KEY, request TEXT, at TEXT)", [])
+  p = db_query(d, "SELECT request FROM rita_talk_code WHERE session = ?", [str(ctx.get_or("session", ""))])
+  if p.len == 0 { return {reply: "Перестраивать пока нечего: сначала попроси программу, например «напиши учёт книг: название, автор».", note: "архитектура: нет программы"} }
+  base = F2(str(p[0]["request"]))
+  req = base
+  if w == "по слоям" { req = base + " по слоям" } else {
+  if w == "простой одним модулем" { req = "простой " + base + " одним модулем" } else { req = base + " " + w }
+  }
+  lang = "javascript"
+  lw = regex_find("(?i)(python|питон|php|пхп|javascript|джаваскрипт|c\\+\\+|swift|свифт)", req).lower()
+  if lw == "python" or lw == "питон" { lang = "python" }
+  if lw == "php" or lw == "пхп" { lang = "php" }
+  if lw == "c++" { lang = "cpp" }
+  if lw == "swift" or lw == "свифт" { lang = "swift" }
+  r = rita_port("code", {ask: "make", text: req, lang: lang}).get_or("result", {})
+  ps = r.get_or("projects", [])
+  if ps.len == 0 { return {reply: "Не смогла перестроить: навык кода не понял просьбу «" + req + "».", note: "архитектура: сбой"} }
+  pr = ps[0]
+  files = []
+  for f in pr.get_or("files", []) {
+  fp = ""
+  if regex_find("^\"", syn_key(f)) != "" { fp = str(f) } else { fp = str(f.get_or("path", "")) }
+  if regex_find("^src/", fp) != "" and regex_find("runtime", fp) == "" { files.push(fp.replace("src/", "")) }
+  }
+  ck = pr.get_or("check", {})
+  ok = ck.get_or("syntax_ok", false) and ck.get_or("tests_ok", false)
+  st = "тесты прошли"
+  if !ok { st = "тесты НЕ прошли" }
+  db_exec(d, "REPLACE INTO rita_talk_code (session, request, at) VALUES (?, ?, datetime('now'))", [str(ctx.get_or("session", "")), req])
+  an = r.get_or("plan", {}).get_or("arch", [])
+  title = "слоистая"
+  if w == "на портах и адаптерах" { title = "порты и адаптеры" }
+  if w == "простой одним модулем" { title = "простой CRUD одним модулем" }
+  return {reply: "Перестроила в архитектуру «" + title + "» (" + lang + ") — та же модель сущностей, другие роли: " + files.join(", ") + "; " + st + ". Где: " + str(pr.get_or("dir", "")) + ".", note: "архитектура: " + json_encode(an)}

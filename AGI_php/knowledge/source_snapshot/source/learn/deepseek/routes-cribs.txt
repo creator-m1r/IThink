@@ -1,0 +1,23 @@
+# Шпаргалки книги маршрутов (D-597m-6): тема | текст. Темы — то, по чему ищутся эксперты; текст короткий.
+code-python | def fib(n):\n    if n < 2:\n        return n\n    return fib(n - 1) + fib(n - 2)
+code-python | import json\nwith open("data.json") as f:\n    data = json.load(f)
+code-php | <?php\nfunction add(int $a, int $b): int { return $a + $b; }
+code-php | $rows = $db->query("SELECT id, name FROM users")->fetchAll();
+code-js | const sum = (xs) => xs.reduce((a, b) => a + b, 0);
+code-js | document.getElementById("btn").addEventListener("click", () => alert("ok"));
+code-sql | SELECT name, COUNT(*) FROM orders GROUP BY name HAVING COUNT(*) > 5;
+code-sql | CREATE TABLE users (id INTEGER PRIMARY KEY, email TEXT UNIQUE);
+math | Решите уравнение: 2x + 5 = 17. Найдите x.
+math | The derivative of x^3 + 2x is 3x^2 + 2.
+math | Сумма углов треугольника равна 180 градусам.
+math | 12 * 7 = 84, а 144 / 12 = 12.
+ru-prose | Утром мы пошли в лес собирать грибы и ягоды.
+ru-prose | Кошка спала на тёплом подоконнике и смотрела на снег.
+ru-prose | Привет! Как у тебя дела? Что нового?
+ru-fact | Москва — столица России, город на реке Москве.
+en-prose | The weather was cold, so we stayed at home and read books.
+en-prose | Hello! How are you doing today?
+en-fact | Paris is the capital of France and lies on the Seine.
+en-fact | Water boils at 100 degrees Celsius at sea level.
+zh-prose | 今天天气很好，我们去公园散步。
+zh-fact | 北京是中国的首都。

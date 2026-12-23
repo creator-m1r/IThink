@@ -1,0 +1,79 @@
+@ mind_ling_p_deriv.php
+A lp_morphs
+
+F1 lp_deriv_way d:any id:str -> map ; способ словообразования из справочника дорожки p
+  rows = db_query(d, "SELECT name, id FROM rita_ling_p_deriv_way WHERE id = ? LIMIT 1", [id])
+  if rows.len == 0 { return {id: id, name: id} }
+  return {id: str(rows[0]["id"]), name: str(rows[0]["name"])}
+
+F2 lp_deriv_chain d:any word:str -> list ; цепочка от исходного слова к производному по словарным рёбрам
+  out = [word]
+  current = word
+  seen = [word]
+  for i in 1..24 {
+  rows = db_query(d, "SELECT base_word FROM rita_comm_wordform_edge WHERE result_word = ? LIMIT 1", [current])
+  if rows.len == 0 { rows = db_query(d, "SELECT base FROM rita_deriv WHERE derived = ? LIMIT 1", [current]) }
+  if rows.len == 0 { break }
+  base = str(rows[0].get_or("base_word", rows[0].get_or("base", "")))
+  if base == "" or seen.has(base) { break }
+  out.push(base)
+  seen.push(base)
+  current = base
+  }
+  result = []
+  for i in 0..out.len { result.push(out[out.len - 1 - i]) }
+  return result
+
+F3 lp_derive d:any word:str -> map ; словообразовательный разбор: ребро 99-comm-wordform, затем словарь случаев и морфемный fallback; возвращает производящую основу, способ, формант, цепочку и DRV
+  w = word.lower().trim()
+  if w == "" { return {base: "", way: "", formant: "", chain: [], code: []} }
+  edge = db_query(d, "SELECT base_word, model_id, stem, result_word FROM rita_comm_wordform_edge WHERE result_word = ? LIMIT 1", [w])
+  if edge.len > 0 {
+  e = edge[0]
+  model = db_query(d, "SELECT method, prefix, suffix, interfix, ending FROM rita_comm_wordform_model WHERE id = ? LIMIT 1", [str(e["model_id"])])
+  method = str(e["model_id"])
+  if model.len > 0 { method = str(model[0]["method"]) }
+  if method == "suffix" { method = "suffixal" }
+  if method == "prefix" { method = "prefixal" }
+  if method == "conversion" { method = "conversion" }
+  way = F1(d, method)
+  formant = str(e.get_or("stem", ""))
+  if model.len > 0 {
+  if str(model[0].get_or("prefix", "")) != "" { formant = str(model[0]["prefix"]) + "-" }
+  if str(model[0].get_or("suffix", "")) != "" { formant = "-" + str(model[0]["suffix"]) }
+  if str(model[0].get_or("interfix", "")) != "" { formant = "-" + str(model[0]["interfix"]) + "-" }
+  if str(model[0].get_or("ending", "")) != "" { formant = str(model[0]["ending"]) }
+  }
+  affix = db_query(d, "SELECT affix FROM rita_deriv WHERE derived = ? AND base = ? LIMIT 1", [w, str(e["base_word"])])
+  if affix.len > 0 { formant = str(affix[0]["affix"]) }
+  chain = F2(d, w)
+  return {base: str(e["base_word"]), way: way["name"], formant: formant, chain: chain, code: ["DRV " + w + ", " + str(e["base_word"]) + ", " + way["name"] + ", " + formant]}
+  }
+  morph = lp_morphs(d, w)
+  fallback = db_query(d, "SELECT base, way, formant, chain, morph_pattern FROM rita_ling_p_deriv_case WHERE word = ? LIMIT 1", [w])
+  if fallback.len > 0 {
+  f = fallback[0]
+  fw = F1(d, str(f["way"]))
+  return {base: str(f["base"]), way: fw["name"], formant: str(f["formant"]), chain: str(f["chain"]).split(" → "), code: ["DRV " + w + ", " + str(f["base"]) + ", " + str(fw["name"]) + ", " + str(f["formant"])]}
+  }
+  if morph.len > 0 and (morph.get_or("prefix", []).len > 0 or morph.get_or("suffix", []).len > 0) {
+  formant = morph.get_or("prefix", []).join("+") + morph.get_or("suffix", []).join("+")
+  return {base: str(morph.get_or("root", "")), way: "по морфемному правилу", formant: formant, chain: [str(morph.get_or("root", "")), w], code: ["DRV " + w + ", " + str(morph.get_or("root", "")) + ", по морфемному правилу, " + formant]}
+  }
+  return {base: "", way: "", formant: "", chain: [], code: []}
+
+F4 lp_nest d:any root:str -> list ; словообразовательное гнездо: все рёбра общего словаря и строка NST
+  r = root.lower().trim()
+  nests = db_query(d, "SELECT id, head_word FROM rita_comm_wordform_nest WHERE root = ? OR head_word = ? LIMIT 1", [r, r])
+  if nests.len == 0 { return [] }
+  nest = str(nests[0]["id"])
+  words = []
+  for e in db_query(d, "SELECT base_word, result_word FROM rita_comm_wordform_edge WHERE nest_id = ? ORDER BY base_word, result_word", [nest]) {
+  pair = str(e["base_word"]) + " → " + str(e["result_word"])
+  if !words.has(pair) { words.push(pair) }
+  }
+  if words.len == 0 { return [] }
+  return ["NST " + r + ", " + words.join("; ")]
+
+T lp_derive(db_open(":memory:"), "учитель") = {base: "учить", way: "суффиксальный", formant: "-тель", chain: ["учить", "учитель"], code: ["DRV учитель, учить, суффиксальный, -тель"]}
+T lp_derive(db_open(":memory:"), "подоконник") = {base: "окно", way: "приставочно-суффиксальный", formant: "под- + -ник", chain: ["окно", "подоконник"], code: ["DRV подоконник, окно, приставочно-суффиксальный, под- + -ник"]}

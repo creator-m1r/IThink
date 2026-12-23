@@ -32,7 +32,7 @@ php -r 'json_decode(file_get_contents("knowledge/knowledge_base.json"), true); e
 ## 4. Запуск тестов AGI_php
 
 ```bash
-cd /Users/sergejstepovoj/Desktop/IThink/AGI_php
+cd AGI_php
 php tests/run.php
 ```
 

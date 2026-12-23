@@ -1,0 +1,15 @@
+{
+  "provider": "manufacturer-catalog",
+  "recorded_at": "2026-11-14",
+  "queries": {
+    "клапан": [
+      {"title": "Клапаны запорные, каталог изготовителя", "locator": "https://catalog.example/valves/ru", "snippet": "Технические характеристики и типоразмеры клапанов.", "kind": "catalog"}
+    ],
+    "valve": [
+      {"title": "Industrial valves catalogue", "locator": "https://catalog.example/valves/en", "snippet": "Technical data and dimensions of industrial valves.", "kind": "catalog"}
+    ],
+    "default": [
+      {"title": "Industrial valves catalogue", "locator": "https://catalog.example/valves/en", "snippet": "Technical data and dimensions of industrial valves.", "kind": "catalog"}
+    ]
+  }
+}

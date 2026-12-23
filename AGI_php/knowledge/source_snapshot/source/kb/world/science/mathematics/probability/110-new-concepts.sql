@@ -1,0 +1,111 @@
+-- Теория вероятностей и статистика: задача 110 — новые понятия следующего учебного слоя.
+-- Добавлены операции над событиями, функции вероятностного описания, типовые распределения и методы статистики.
+-- Метка строк — source = 'world:probability/110'. Договор данных — Rita/docs/24-WORLD-DOMAINS.md, раздел 7.
+-- Сведения: учебник «Теория вероятностей и математическая статистика» и школьный курс математики.
+
+DELETE FROM rita_concept WHERE source = 'world:probability/110';
+DELETE FROM rita_relation WHERE source = 'world:probability/110';
+DELETE FROM rita_essence WHERE source = 'world:probability/110';
+DELETE FROM rita_domain_member WHERE source = 'world:probability/110';
+
+REPLACE INTO rita_concept (id, class, head, mods, tail, gender, status, source, rev, note_ru) VALUES
+  ('obj:random_process', 'object', 'процесс', 'случайный', '', 'm', 'kb', 'world:probability/110', 'kb', NULL),
+  ('obj:event_union', 'object', 'объединение', '', 'событие:gen_pl', 'n', 'kb', 'world:probability/110', 'kb', NULL),
+  ('obj:event_intersection', 'object', 'пересечение', '', 'событие:gen_pl', 'n', 'kb', 'world:probability/110', 'kb', NULL),
+  ('obj:event_complement', 'object', 'событие', 'противоположный', '', 'n', 'kb', 'world:probability/110', 'kb', NULL),
+  ('obj:continuous_random_variable', 'object', 'величина', 'непрерывный случайный', '', 'f', 'kb', 'world:probability/110', 'kb', NULL),
+  ('obj:probability_mass_function', 'object', 'функция', '', 'вероятность:gen_sg', 'f', 'kb', 'world:probability/110', 'kb', NULL),
+  ('obj:probability_density', 'object', 'плотность', '', 'вероятность:gen_sg', 'f', 'kb', 'world:probability/110', 'kb', NULL),
+  ('obj:cumulative_distribution_function', 'object', 'функция', '', 'распределение:gen_sg', 'f', 'kb', 'world:probability/110', 'kb', NULL),
+  ('obj:uniform_distribution', 'object', 'распределение', 'равномерный', '', 'n', 'kb', 'world:probability/110', 'kb', NULL),
+  ('obj:poisson_distribution', 'object', 'распределение', 'пуассоновский', '', 'n', 'kb', 'world:probability/110', 'kb', NULL),
+  ('obj:geometric_distribution', 'object', 'распределение', 'геометрический', '', 'n', 'kb', 'world:probability/110', 'kb', NULL),
+  ('obj:exponential_distribution', 'object', 'распределение', 'экспоненциальный', '', 'n', 'kb', 'world:probability/110', 'kb', NULL),
+  ('obj:total_probability_theorem', 'object', 'теорема', '', 'полная вероятность:gen_sg', 'f', 'kb', 'world:probability/110', 'kb', NULL),
+  ('obj:markov_chain', 'object', 'цепь', 'марковский', '', 'f', 'kb', 'world:probability/110', 'kb', NULL),
+  ('obj:maximum_likelihood', 'object', 'метод', '', 'максимального правдоподобия:gen_sg', 'm', 'kb', 'world:probability/110', 'kb', NULL),
+  ('obj:outlier', 'object', 'выброс', '', '', 'm', 'kb', 'world:probability/110', 'kb', NULL),
+  ('obj:interquartile_range', 'object', 'размах', 'межквартильный', '', 'm', 'kb', 'world:probability/110', 'kb', NULL),
+  ('obj:coefficient_of_variation', 'object', 'коэффициент', '', 'вариация:gen_sg', 'm', 'kb', 'world:probability/110', 'kb', NULL);
+
+REPLACE INTO rita_relation (subj, rel, obj, qty, n, status, source, rev) VALUES
+  ('obj:random_process', 'is_a', 'obj:concept', NULL, 1, 'kb', 'world:probability/110', 'kb'),
+  ('obj:event_union', 'is_a', 'obj:random_event', NULL, 1, 'kb', 'world:probability/110', 'kb'),
+  ('obj:event_intersection', 'is_a', 'obj:random_event', NULL, 1, 'kb', 'world:probability/110', 'kb'),
+  ('obj:event_complement', 'is_a', 'obj:random_event', NULL, 1, 'kb', 'world:probability/110', 'kb'),
+  ('obj:continuous_random_variable', 'is_a', 'obj:random_variable', NULL, 1, 'kb', 'world:probability/110', 'kb'),
+  ('obj:probability_mass_function', 'is_a', 'obj:concept', NULL, 1, 'kb', 'world:probability/110', 'kb'),
+  ('obj:probability_density', 'is_a', 'obj:concept', NULL, 1, 'kb', 'world:probability/110', 'kb'),
+  ('obj:cumulative_distribution_function', 'is_a', 'obj:concept', NULL, 1, 'kb', 'world:probability/110', 'kb'),
+  ('obj:uniform_distribution', 'is_a', 'obj:distribution', NULL, 1, 'kb', 'world:probability/110', 'kb'),
+  ('obj:poisson_distribution', 'is_a', 'obj:distribution', NULL, 1, 'kb', 'world:probability/110', 'kb'),
+  ('obj:geometric_distribution', 'is_a', 'obj:distribution', NULL, 1, 'kb', 'world:probability/110', 'kb'),
+  ('obj:exponential_distribution', 'is_a', 'obj:distribution', NULL, 1, 'kb', 'world:probability/110', 'kb'),
+  ('obj:total_probability_theorem', 'is_a', 'obj:concept', NULL, 1, 'kb', 'world:probability/110', 'kb'),
+  ('obj:markov_chain', 'is_a', 'obj:concept', NULL, 1, 'kb', 'world:probability/110', 'kb'),
+  ('obj:maximum_likelihood', 'is_a', 'obj:concept', NULL, 1, 'kb', 'world:probability/110', 'kb'),
+  ('obj:outlier', 'is_a', 'obj:concept', NULL, 1, 'kb', 'world:probability/110', 'kb'),
+  ('obj:interquartile_range', 'is_a', 'obj:quantity', NULL, 1, 'kb', 'world:probability/110', 'kb'),
+  ('obj:coefficient_of_variation', 'is_a', 'obj:quantity', NULL, 1, 'kb', 'world:probability/110', 'kb'),
+  ('obj:probability_theory', 'has_part', 'obj:random_process', NULL, 11, 'kb', 'world:probability/110', 'kb'),
+  ('obj:probability_theory', 'has_part', 'obj:event_union', NULL, 12, 'kb', 'world:probability/110', 'kb'),
+  ('obj:probability_theory', 'has_part', 'obj:event_intersection', NULL, 13, 'kb', 'world:probability/110', 'kb'),
+  ('obj:probability_theory', 'has_part', 'obj:event_complement', NULL, 14, 'kb', 'world:probability/110', 'kb'),
+  ('obj:probability_theory', 'has_part', 'obj:continuous_random_variable', NULL, 15, 'kb', 'world:probability/110', 'kb'),
+  ('obj:probability_theory', 'has_part', 'obj:probability_mass_function', NULL, 16, 'kb', 'world:probability/110', 'kb'),
+  ('obj:probability_theory', 'has_part', 'obj:probability_density', NULL, 17, 'kb', 'world:probability/110', 'kb'),
+  ('obj:probability_theory', 'has_part', 'obj:cumulative_distribution_function', NULL, 18, 'kb', 'world:probability/110', 'kb'),
+  ('obj:probability_theory', 'has_part', 'obj:uniform_distribution', NULL, 19, 'kb', 'world:probability/110', 'kb'),
+  ('obj:probability_theory', 'has_part', 'obj:poisson_distribution', NULL, 20, 'kb', 'world:probability/110', 'kb'),
+  ('obj:probability_theory', 'has_part', 'obj:geometric_distribution', NULL, 21, 'kb', 'world:probability/110', 'kb'),
+  ('obj:probability_theory', 'has_part', 'obj:exponential_distribution', NULL, 22, 'kb', 'world:probability/110', 'kb'),
+  ('obj:probability_theory', 'has_part', 'obj:total_probability_theorem', NULL, 23, 'kb', 'world:probability/110', 'kb'),
+  ('obj:probability_theory', 'has_part', 'obj:markov_chain', NULL, 24, 'kb', 'world:probability/110', 'kb'),
+  ('obj:statistics', 'has_part', 'obj:maximum_likelihood', NULL, 22, 'kb', 'world:probability/110', 'kb'),
+  ('obj:statistics', 'has_part', 'obj:outlier', NULL, 23, 'kb', 'world:probability/110', 'kb'),
+  ('obj:statistics', 'has_part', 'obj:interquartile_range', NULL, 24, 'kb', 'world:probability/110', 'kb'),
+  ('obj:statistics', 'has_part', 'obj:coefficient_of_variation', NULL, 25, 'kb', 'world:probability/110', 'kb');
+
+REPLACE INTO rita_essence (concept, n, kind, rel, obj, note_ru, source) VALUES
+  ('obj:random_process', 1, 'essential', 'is_a', 'obj:concept', 'случайный процесс — процесс, развитие которого зависит от случайных факторов и описывается вероятностями', 'world:probability/110'),
+  ('obj:random_process', 2, 'fact', 'fact', '', 'Случайный процесс можно изучать по последовательности его состояний во времени.', 'world:probability/110'),
+  ('obj:event_union', 1, 'essential', 'is_a', 'obj:random_event', 'объединение событий — событие, состоящее в наступлении хотя бы одного из данных событий', 'world:probability/110'),
+  ('obj:event_intersection', 1, 'essential', 'is_a', 'obj:random_event', 'пересечение событий — событие, состоящее в одновременном наступлении всех данных событий', 'world:probability/110'),
+  ('obj:event_complement', 1, 'essential', 'is_a', 'obj:random_event', 'противоположное событие — событие, состоящее в ненаступлении данного события', 'world:probability/110'),
+  ('obj:continuous_random_variable', 1, 'essential', 'is_a', 'obj:random_variable', 'непрерывная случайная величина — случайная величина, которая может принимать значения из непрерывного промежутка', 'world:probability/110'),
+  ('obj:probability_mass_function', 1, 'essential', 'is_a', 'obj:concept', 'функция вероятности — функция, сопоставляющая каждому значению дискретной случайной величины вероятность этого значения', 'world:probability/110'),
+  ('obj:probability_density', 1, 'essential', 'is_a', 'obj:concept', 'плотность вероятности — функция, по которой находят вероятность попадания непрерывной случайной величины в интервал', 'world:probability/110'),
+  ('obj:cumulative_distribution_function', 1, 'essential', 'is_a', 'obj:concept', 'функция распределения — функция, задающая вероятность того, что случайная величина не превосходит заданного значения', 'world:probability/110'),
+  ('obj:uniform_distribution', 1, 'essential', 'is_a', 'obj:distribution', 'равномерное распределение — распределение, при котором значения на заданном промежутке имеют одинаковую плотность вероятности', 'world:probability/110'),
+  ('obj:poisson_distribution', 1, 'essential', 'is_a', 'obj:distribution', 'пуассоновское распределение — распределение числа редких событий на заданном интервале при постоянной средней интенсивности', 'world:probability/110'),
+  ('obj:geometric_distribution', 1, 'essential', 'is_a', 'obj:distribution', 'геометрическое распределение — распределение числа испытаний до первого успеха в независимых испытаниях Бернулли', 'world:probability/110'),
+  ('obj:exponential_distribution', 1, 'essential', 'is_a', 'obj:distribution', 'экспоненциальное распределение — распределение времени ожидания до события при постоянной интенсивности', 'world:probability/110'),
+  ('obj:total_probability_theorem', 1, 'essential', 'is_a', 'obj:concept', 'теорема полная вероятности — правило вычисления вероятности события через разбиение пространства исходов на несовместимые случаи', 'world:probability/110'),
+  ('obj:markov_chain', 1, 'essential', 'is_a', 'obj:concept', 'марковская цепь — случайный процесс, в котором будущее состояние зависит от прошлого только через текущее состояние', 'world:probability/110'),
+  ('obj:maximum_likelihood', 1, 'essential', 'is_a', 'obj:concept', 'метод максимального правдоподобия — способ оценивания параметров по наиболее правдоподобным наблюдаемым данным', 'world:probability/110'),
+  ('obj:outlier', 1, 'essential', 'is_a', 'obj:concept', 'выброс — наблюдение, заметно удалённое от основной части данных', 'world:probability/110'),
+  ('obj:interquartile_range', 1, 'essential', 'is_a', 'obj:quantity', 'межквартильный размах — разность между третьим и первым квартилями ряда данных', 'world:probability/110'),
+  ('obj:coefficient_of_variation', 1, 'essential', 'is_a', 'obj:quantity', 'коэффициент вариации — отношение стандартного отклонения к среднему значению, выраженное обычно в процентах', 'world:probability/110'),
+  ('obj:event_union', 2, 'fact', 'fact', '', 'Вероятность объединения несовместимых событий равна сумме их вероятностей.', 'world:probability/110'),
+  ('obj:poisson_distribution', 2, 'fact', 'fact', '', 'Распределение Пуассона применяют для подсчёта числа событий за фиксированное время или на фиксированном участке.', 'world:probability/110'),
+  ('obj:outlier', 2, 'fact', 'fact', '', 'Выброс может быть результатом ошибки измерения или редкого реального наблюдения.', 'world:probability/110');
+
+REPLACE INTO rita_domain_member (domain, concept, source) VALUES
+  ('dom:science.mathematics.probability', 'obj:random_process', 'world:probability/110'),
+  ('dom:science.mathematics.probability', 'obj:event_union', 'world:probability/110'),
+  ('dom:science.mathematics.probability', 'obj:event_intersection', 'world:probability/110'),
+  ('dom:science.mathematics.probability', 'obj:event_complement', 'world:probability/110'),
+  ('dom:science.mathematics.probability', 'obj:continuous_random_variable', 'world:probability/110'),
+  ('dom:science.mathematics.probability', 'obj:probability_mass_function', 'world:probability/110'),
+  ('dom:science.mathematics.probability', 'obj:probability_density', 'world:probability/110'),
+  ('dom:science.mathematics.probability', 'obj:cumulative_distribution_function', 'world:probability/110'),
+  ('dom:science.mathematics.probability', 'obj:uniform_distribution', 'world:probability/110'),
+  ('dom:science.mathematics.probability', 'obj:poisson_distribution', 'world:probability/110'),
+  ('dom:science.mathematics.probability', 'obj:geometric_distribution', 'world:probability/110'),
+  ('dom:science.mathematics.probability', 'obj:exponential_distribution', 'world:probability/110'),
+  ('dom:science.mathematics.probability', 'obj:total_probability_theorem', 'world:probability/110'),
+  ('dom:science.mathematics.probability', 'obj:markov_chain', 'world:probability/110'),
+  ('dom:science.mathematics.probability', 'obj:maximum_likelihood', 'world:probability/110'),
+  ('dom:science.mathematics.probability', 'obj:outlier', 'world:probability/110'),
+  ('dom:science.mathematics.probability', 'obj:interquartile_range', 'world:probability/110'),
+  ('dom:science.mathematics.probability', 'obj:coefficient_of_variation', 'world:probability/110');

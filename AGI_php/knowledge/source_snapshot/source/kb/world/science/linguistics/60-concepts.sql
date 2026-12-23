@@ -1,0 +1,112 @@
+-- Языкознание, задача 60: основные единицы и разделы науки о русском языке — фонетика,
+-- фонема, морфема, корень, аффикс, суффикс, приставка, морфология, синтаксис, семантика,
+-- лексикология, фразеология, этимология, диалект, литературный язык, языковая норма,
+-- омоним, синоним, антоним, словообразование и сложное слово.
+-- Метка строк — source = 'world:linguistics/60'. Договор данных — Rita/docs/24-WORLD-DOMAINS.md, раздел 7.
+-- Сведения: Большая российская энциклопедия, статьи «Фонетика», «Фонема», «Морфема»,
+-- «Морфология», «Синтаксис», «Семантика», «Лексикология», «Фразеология», «Этимология»,
+-- «Диалект», «Литературный язык», «Языковая норма», «Омонимы», «Синонимы», «Антонимы»;
+-- учебник русского языка для средней школы.
+
+DELETE FROM rita_concept WHERE source = 'world:linguistics/60';
+DELETE FROM rita_relation WHERE source = 'world:linguistics/60';
+DELETE FROM rita_essence WHERE source = 'world:linguistics/60';
+DELETE FROM rita_domain_member WHERE source = 'world:linguistics/60';
+
+REPLACE INTO rita_concept (id, class, head, mods, tail, gender, status, source, rev, note_ru) VALUES
+  ('obj:language_unit', 'object', 'единица', 'языковой', '', 'f', 'kb', 'world:linguistics/60', 'kb', NULL),
+  ('obj:phonetics', 'object', 'фонетика', '', '', 'f', 'kb', 'world:linguistics/60', 'kb', NULL),
+  ('obj:phoneme', 'object', 'фонема', '', '', 'f', 'kb', 'world:linguistics/60', 'kb', NULL),
+  ('obj:morpheme', 'object', 'морфема', '', '', 'f', 'kb', 'world:linguistics/60', 'kb', NULL),
+  ('obj:ling_root', 'object', 'корень', 'языковой', '', 'm', 'kb', 'world:linguistics/60', 'kb', NULL),
+  ('obj:affix', 'object', 'аффикс', '', '', 'm', 'kb', 'world:linguistics/60', 'kb', NULL),
+  ('obj:ling_suffix', 'object', 'суффикс', 'словообразовательный', '', 'm', 'kb', 'world:linguistics/60', 'kb', NULL),
+  ('obj:ling_prefix', 'object', 'приставка', 'словообразовательный', '', 'f', 'kb', 'world:linguistics/60', 'kb', NULL),
+  ('obj:morphology', 'object', 'морфология', '', '', 'f', 'kb', 'world:linguistics/60', 'kb', NULL),
+  ('obj:syntax', 'object', 'синтаксис', '', '', 'm', 'kb', 'world:linguistics/60', 'kb', NULL),
+  ('obj:semantics', 'object', 'семантика', '', '', 'f', 'kb', 'world:linguistics/60', 'kb', NULL),
+  ('obj:lexicology', 'object', 'лексикология', '', '', 'f', 'kb', 'world:linguistics/60', 'kb', NULL),
+  ('obj:phraseology', 'object', 'фразеология', '', '', 'f', 'kb', 'world:linguistics/60', 'kb', NULL),
+  ('obj:etymology', 'object', 'этимология', '', '', 'f', 'kb', 'world:linguistics/60', 'kb', NULL),
+  ('obj:dialect', 'object', 'диалект', '', '', 'm', 'kb', 'world:linguistics/60', 'kb', NULL),
+  ('obj:literary_language', 'object', 'язык', 'литературный', '', 'm', 'kb', 'world:linguistics/60', 'kb', NULL),
+  ('obj:linguistic_norm', 'object', 'норма', 'языковой', '', 'f', 'kb', 'world:linguistics/60', 'kb', NULL),
+  ('obj:homonym', 'object', 'омоним', '', '', 'm', 'kb', 'world:linguistics/60', 'kb', NULL),
+  ('obj:synonym', 'object', 'синоним', '', '', 'm', 'kb', 'world:linguistics/60', 'kb', NULL),
+  ('obj:antonym', 'object', 'антоним', '', '', 'm', 'kb', 'world:linguistics/60', 'kb', NULL),
+  ('obj:word_formation', 'object', 'словообразование', '', '', 'n', 'kb', 'world:linguistics/60', 'kb', NULL),
+  ('obj:compound_word', 'object', 'слово', 'сложный', '', 'n', 'kb', 'world:linguistics/60', 'kb', NULL);
+
+REPLACE INTO rita_relation (subj, rel, obj, qty, n, status, source, rev) VALUES
+  ('obj:language_unit', 'is_a', 'obj:notion', NULL, 1, 'kb', 'world:linguistics/60', 'kb'),
+  ('obj:phonetics', 'is_a', 'obj:science', NULL, 1, 'kb', 'world:linguistics/60', 'kb'),
+  ('obj:phoneme', 'is_a', 'obj:language_unit', NULL, 1, 'kb', 'world:linguistics/60', 'kb'),
+  ('obj:morpheme', 'is_a', 'obj:language_unit', NULL, 1, 'kb', 'world:linguistics/60', 'kb'),
+  ('obj:ling_root', 'is_a', 'obj:morpheme', NULL, 1, 'kb', 'world:linguistics/60', 'kb'),
+  ('obj:affix', 'is_a', 'obj:morpheme', NULL, 1, 'kb', 'world:linguistics/60', 'kb'),
+  ('obj:ling_suffix', 'is_a', 'obj:affix', NULL, 1, 'kb', 'world:linguistics/60', 'kb'),
+  ('obj:ling_prefix', 'is_a', 'obj:affix', NULL, 1, 'kb', 'world:linguistics/60', 'kb'),
+  ('obj:morphology', 'is_a', 'obj:science', NULL, 1, 'kb', 'world:linguistics/60', 'kb'),
+  ('obj:syntax', 'is_a', 'obj:science', NULL, 1, 'kb', 'world:linguistics/60', 'kb'),
+  ('obj:semantics', 'is_a', 'obj:science', NULL, 1, 'kb', 'world:linguistics/60', 'kb'),
+  ('obj:lexicology', 'is_a', 'obj:science', NULL, 1, 'kb', 'world:linguistics/60', 'kb'),
+  ('obj:phraseology', 'is_a', 'obj:science', NULL, 1, 'kb', 'world:linguistics/60', 'kb'),
+  ('obj:etymology', 'is_a', 'obj:science', NULL, 1, 'kb', 'world:linguistics/60', 'kb'),
+  ('obj:dialect', 'is_a', 'obj:language', NULL, 1, 'kb', 'world:linguistics/60', 'kb'),
+  ('obj:literary_language', 'is_a', 'obj:language', NULL, 1, 'kb', 'world:linguistics/60', 'kb'),
+  ('obj:linguistic_norm', 'is_a', 'obj:notion', NULL, 1, 'kb', 'world:linguistics/60', 'kb'),
+  ('obj:homonym', 'is_a', 'obj:word', NULL, 1, 'kb', 'world:linguistics/60', 'kb'),
+  ('obj:synonym', 'is_a', 'obj:word', NULL, 1, 'kb', 'world:linguistics/60', 'kb'),
+  ('obj:antonym', 'is_a', 'obj:word', NULL, 1, 'kb', 'world:linguistics/60', 'kb'),
+  ('obj:word_formation', 'is_a', 'obj:science', NULL, 1, 'kb', 'world:linguistics/60', 'kb'),
+  ('obj:compound_word', 'is_a', 'obj:word', NULL, 1, 'kb', 'world:linguistics/60', 'kb'),
+  ('obj:phonetics', 'has_part', 'obj:phoneme', NULL, 1, 'kb', 'world:linguistics/60', 'kb'),
+  ('obj:morphology', 'has_part', 'obj:morpheme', NULL, 1, 'kb', 'world:linguistics/60', 'kb');
+
+REPLACE INTO rita_essence (concept, n, kind, rel, obj, note_ru, source) VALUES
+  ('obj:language_unit', 1, 'essential', 'is_a', 'obj:notion', 'языковая единица — понятие или форма, из которых строится язык и речь', 'world:linguistics/60 — учебник русского языка, 5 класс'),
+  ('obj:phonetics', 1, 'essential', 'is_a', 'obj:science', 'фонетика — раздел языкознания, изучающий звуки речи и их сочетания', 'world:linguistics/60 — Большая российская энциклопедия, статья «Фонетика»'),
+  ('obj:phoneme', 1, 'essential', 'is_a', 'obj:language_unit', 'фонема — минимальная единица звукового строя языка, способная различать значения слов', 'world:linguistics/60 — Большая российская энциклопедия, статья «Фонема»'),
+  ('obj:morpheme', 1, 'essential', 'is_a', 'obj:language_unit', 'морфема — минимальная значимая часть слова', 'world:linguistics/60 — Большая российская энциклопедия, статья «Морфема»'),
+  ('obj:ling_root', 1, 'essential', 'is_a', 'obj:morpheme', 'языковой корень — главная значимая часть слова, общая для родственных слов', 'world:linguistics/60 — учебник русского языка, 5 класс'),
+  ('obj:affix', 1, 'essential', 'is_a', 'obj:morpheme', 'аффикс — морфема, которая присоединяется к корню или другой основе и изменяет или уточняет значение слова', 'world:linguistics/60 — Большая российская энциклопедия, статья «Аффикс»'),
+  ('obj:ling_suffix', 1, 'essential', 'is_a', 'obj:affix', 'словообразовательный суффикс — аффикс после корня, который образует новое слово или его форму', 'world:linguistics/60 — учебник русского языка, 5 класс'),
+  ('obj:ling_prefix', 1, 'essential', 'is_a', 'obj:affix', 'словообразовательная приставка — аффикс перед корнем, который образует новое слово или уточняет его значение', 'world:linguistics/60 — учебник русского языка, 5 класс'),
+  ('obj:morphology', 1, 'essential', 'is_a', 'obj:science', 'морфология — раздел грамматики, изучающий формы слов и части речи', 'world:linguistics/60 — Большая российская энциклопедия, статья «Морфология»'),
+  ('obj:syntax', 1, 'essential', 'is_a', 'obj:science', 'синтаксис — раздел грамматики, изучающий словосочетания, предложения и связи между ними', 'world:linguistics/60 — Большая российская энциклопедия, статья «Синтаксис»'),
+  ('obj:semantics', 1, 'essential', 'is_a', 'obj:science', 'семантика — раздел языкознания, изучающий значения языковых единиц и высказываний', 'world:linguistics/60 — Большая российская энциклопедия, статья «Семантика»'),
+  ('obj:lexicology', 1, 'essential', 'is_a', 'obj:science', 'лексикология — раздел языкознания, изучающий словарный состав языка и значения слов', 'world:linguistics/60 — Большая российская энциклопедия, статья «Лексикология»'),
+  ('obj:phraseology', 1, 'essential', 'is_a', 'obj:science', 'фразеология — раздел языкознания, изучающий устойчивые сочетания слов', 'world:linguistics/60 — Большая российская энциклопедия, статья «Фразеология»'),
+  ('obj:etymology', 1, 'essential', 'is_a', 'obj:science', 'этимология — раздел языкознания, изучающий происхождение и историю слов', 'world:linguistics/60 — Большая российская энциклопедия, статья «Этимология»'),
+  ('obj:dialect', 1, 'essential', 'is_a', 'obj:language', 'диалект — разновидность языка, распространённая на определённой территории или среди определённой группы людей', 'world:linguistics/60 — Большая российская энциклопедия, статья «Диалект»'),
+  ('obj:literary_language', 1, 'essential', 'is_a', 'obj:language', 'литературный язык — обработанная и нормированная форма общенародного языка, используемая в образовании и официальном общении', 'world:linguistics/60 — Большая российская энциклопедия, статья «Литературный язык»'),
+  ('obj:linguistic_norm', 1, 'essential', 'is_a', 'obj:notion', 'языковая норма — общепринятый образец употребления языковой единицы', 'world:linguistics/60 — Большая российская энциклопедия, статья «Языковая норма»'),
+  ('obj:homonym', 1, 'essential', 'is_a', 'obj:word', 'омоним — слово, совпадающее с другим словом по звучанию или написанию, но отличающееся значением', 'world:linguistics/60 — Большая российская энциклопедия, статья «Омонимы»'),
+  ('obj:synonym', 1, 'essential', 'is_a', 'obj:word', 'синоним — слово, близкое другому слову по значению', 'world:linguistics/60 — Большая российская энциклопедия, статья «Синонимы»'),
+  ('obj:antonym', 1, 'essential', 'is_a', 'obj:word', 'антоним — слово с противоположным значением по отношению к другому слову', 'world:linguistics/60 — Большая российская энциклопедия, статья «Антонимы»'),
+  ('obj:word_formation', 1, 'essential', 'is_a', 'obj:science', 'словообразование — раздел языкознания, изучающий способы образования новых слов', 'world:linguistics/60 — учебник русского языка, 6 класс'),
+  ('obj:compound_word', 1, 'essential', 'is_a', 'obj:word', 'сложное слово — слово, образованное соединением двух или более основ', 'world:linguistics/60 — учебник русского языка, 6 класс');
+
+REPLACE INTO rita_domain_member (domain, concept, source) VALUES
+  ('dom:science.linguistics', 'obj:language_unit', 'world:linguistics/60'),
+  ('dom:science.linguistics', 'obj:phonetics', 'world:linguistics/60'),
+  ('dom:science.linguistics', 'obj:phoneme', 'world:linguistics/60'),
+  ('dom:science.linguistics', 'obj:morpheme', 'world:linguistics/60'),
+  ('dom:science.linguistics', 'obj:ling_root', 'world:linguistics/60'),
+  ('dom:science.linguistics', 'obj:affix', 'world:linguistics/60'),
+  ('dom:science.linguistics', 'obj:ling_suffix', 'world:linguistics/60'),
+  ('dom:science.linguistics', 'obj:ling_prefix', 'world:linguistics/60'),
+  ('dom:science.linguistics', 'obj:morphology', 'world:linguistics/60'),
+  ('dom:science.linguistics', 'obj:syntax', 'world:linguistics/60'),
+  ('dom:science.linguistics', 'obj:semantics', 'world:linguistics/60'),
+  ('dom:science.linguistics', 'obj:lexicology', 'world:linguistics/60'),
+  ('dom:science.linguistics', 'obj:phraseology', 'world:linguistics/60'),
+  ('dom:science.linguistics', 'obj:etymology', 'world:linguistics/60'),
+  ('dom:science.linguistics', 'obj:dialect', 'world:linguistics/60'),
+  ('dom:science.linguistics', 'obj:literary_language', 'world:linguistics/60'),
+  ('dom:science.linguistics', 'obj:linguistic_norm', 'world:linguistics/60'),
+  ('dom:science.linguistics', 'obj:homonym', 'world:linguistics/60'),
+  ('dom:science.linguistics', 'obj:synonym', 'world:linguistics/60'),
+  ('dom:science.linguistics', 'obj:antonym', 'world:linguistics/60'),
+  ('dom:science.linguistics', 'obj:word_formation', 'world:linguistics/60'),
+  ('dom:science.linguistics', 'obj:compound_word', 'world:linguistics/60');

@@ -1,0 +1,34 @@
+@ wagent_doctor.php
+F1 a_fix id:str -> str ; доктор навыков (OpenSpace): агент переписывает шифр модуля по его ошибкам, Рита собирает; собралось — модуль снова включён
+  d = db_open("Rita/var/brain.sqlite")
+  h = db_query(d, "SELECT file, fn FROM rita_mind_hook WHERE id = ?", [id])
+  if h.len == 0 { return id + ": нет модуля" }
+  file = str(h[0]["file"])
+  src = read_text("Rita/var/code/cipher/" + file + ".cipher")
+  errs = ""
+  for e in db_query(d, "SELECT err FROM rita_mind_hook_err WHERE id = ? ORDER BY at DESC LIMIT 5", [id]) {
+  errs = errs + "- " + str(e["err"]) + "\n"
+  }
+  a = ask_model("Ты — программист Риты. Отвечай только шифром.", "Шифр модуля мышления Риты:\n" + src + "\nОшибки при работе:\n" + errs + "\nИсправь ошибки. Верни шифр целиком в том же формате, первая строка — «@ " + file + "». Имена функций и число входов не меняй.")
+  i = a.index("@ " + file)
+  if i < 0 { return id + ": агент не вернул шифр" }
+  r = rita_port("code", {ask: "cipher", text: a.slice(i, a.len)})
+  res = r.get_or("result", {})
+  if res.get_or("ok", false) {
+  db_exec(d, "UPDATE rita_mind_hook SET status = 'on', errs = 0 WHERE id = ?", [id])
+  db_exec(d, "DELETE FROM rita_mind_hook_err WHERE id = ?", [id])
+  return id + ": исправлен и включён — " + str(res.get_or("brief", ""))
+  }
+  return id + ": исправление не собралось " + json_encode(res.get_or("errors", []))
+F2 a_doctor path:str -> str ; обход модулей: сломанные — чинить агентом, бесполезные (50 вызовов без пользы) — списать; отчёт файлом
+  d = db_open("Rita/var/brain.sqlite")
+  out = "# Доктор навыков мышления\n\n"
+  for h in db_query(d, "SELECT id FROM rita_mind_hook WHERE status = 'off' OR errs > 0", []) {
+  out = out + "- " + F1(str(h["id"])) + "\n"
+  }
+  for h in db_query(d, "SELECT id FROM rita_mind_hook WHERE status = 'on' AND n >= 50 AND wp = 0", []) {
+  db_exec(d, "UPDATE rita_mind_hook SET status = 'off' WHERE id = ?", [str(h["id"])])
+  out = out + "- " + str(h["id"]) + ": списан — 50 вызовов без пользы\n"
+  }
+  write_text(path, out)
+  return out

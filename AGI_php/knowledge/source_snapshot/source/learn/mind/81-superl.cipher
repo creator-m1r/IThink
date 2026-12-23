@@ -1,0 +1,104 @@
+@ mind_superl.php
+A un_r
+F1 su_parse text:str -> map ; «самая высокая гора (в Европе)», «самый населённый город России» → {adj, type, loc}
+  t = " " + text.lower().replace("ё", "е").replace("?", " ").replace(",", " ") + " "
+  m = regex_find(" сам(ая|ый|ое|ые|ую|ого|ой|ом|ых) (высок|длинн|больш|крупн|маленьк|мал|коротк|населенн|многолюдн|тяжел|легк|старш|стар|молод|древн|нов)[а-я]* [а-я-]+", t)
+  if m == "" { return {} }
+  ws = m.trim().split(" ")
+  adj = str(ws[1])
+  typ = str(ws[2])
+  rest = t.slice(t.index(m) + m.len, t.len).trim()
+  loc = ""
+  lm = regex_find("^(в|во|на|из|среди|мира|земли|россии|европы|азии|африки|америки|[а-я-]+и)( [а-я-]+)?", rest)
+  if lm != "" {
+  if regex_find("^(в|во|на|из|среди) ", lm) != "" { loc = lm.slice(lm.index(" ") + 1, lm.len) } else { loc = lm }
+  }
+  if regex_find("^(мира|земли|на земле|в мире)$", loc) != "" { loc = "" }
+  return {adj: adj, type: typ, loc: loc}
+T F1("Какая самая высокая гора в Европе?") = {adj: "высокая", type: "гора", loc: "европе"}
+T F1("самый населённый город России") = {adj: "населенный", type: "город", loc: "россии"}
+F2 su_prop adj:str typ:str -> list ; свойство и порядок по прилагательному: [число, по убыванию, единица]; «большой» город — по населению, остальное — по площади; «старый» — по году основания
+  if regex_find("^высок", adj) != "" { return ["elevation", true, " м"] }
+  if regex_find("^длинн", adj) != "" { return ["length", true, ""] }
+  if regex_find("^коротк", adj) != "" { return ["length", false, ""] }
+  if regex_find("^(населенн|многолюдн)", adj) != "" { return ["population", true, " чел."] }
+  if regex_find("^(больш|крупн)", adj) != "" {
+  if regex_find("^(город|столиц|страна|государств)", typ) != "" and regex_find("^город", typ) != "" { return ["population", true, " чел."] }
+  return ["area", true, " км²"]
+  }
+  if regex_find("^(маленьк|мал)", adj) != "" { return ["area", false, " км²"] }
+  if regex_find("^тяжел", adj) != "" { return ["mass", true, ""] }
+  if regex_find("^легк", adj) != "" { return ["mass", false, ""] }
+  if regex_find("^(стар|древн)", adj) != "" { return ["yr:founded", false, ""] }
+  if regex_find("^(молод|нов)", adj) != "" { return ["yr:founded", true, ""] }
+  return []
+F3 su_types g:any w:str -> list ; род по слову (начальная форма) и его прямые разновидности
+  m = rita_port("morph", {word: w})
+  l = str(m.get_or("lemma", w))
+  ts = []
+  for r in db_query(g, "SELECT q FROM item WHERE label = ? ORDER BY (SELECT COUNT(*) FROM rel WHERE rel.o = item.q AND rel.p = 'is_a') DESC LIMIT 1", [l]) {
+  ts.push(str(r["q"]))
+  for c in db_query(g, "SELECT q FROM rel WHERE o = ? AND p = 'subclass' LIMIT 60", [str(r["q"])]) { ts.push(str(c["q"])) }
+  }
+  return ts
+F4 m_superl ctx:map -> map ; модуль мышления стадии reply (превосходная степень — упорядочивание по числам офлайн-базы, как запросы с сортировкой): «самая высокая гора», «самый населённый город в Италии», «самая длинная река России»
+  p = F1(str(ctx.get_or("text", "")))
+  if !p.has("adj") { return {} }
+  pr = F2(str(p["adj"]), str(p["type"]))
+  if pr.len == 0 { return {} }
+  path = rita_var() + "wikidata-ru.sqlite"
+  if !file_exists(path) { return {} }
+  g = db_open(path)
+  ts = F3(g, str(p["type"]))
+  if ts.len == 0 { return {} }
+  ph = []
+  for x in ts { ph.push("?") }
+  args = []
+  for x in ts { args.push(x) }
+  lf = ""
+  locn = ""
+  if str(p["loc"]) != "" {
+  lw = str(p["loc"]).split(" ")[0]
+  m = rita_port("morph", {word: lw})
+  ll = str(m.get_or("lemma", lw))
+  lq = db_query(g, "SELECT q, label FROM item WHERE label IN (?, ?, ?) ORDER BY (SELECT COUNT(*) FROM rel WHERE rel.o = item.q) DESC LIMIT 1", [ll.slice(0, 1).upper() + ll.slice(1, ll.len), lw.slice(0, 1).upper() + lw.slice(1, lw.len), ll])
+  if lq.len > 0 {
+  lf = " AND (EXISTS (SELECT 1 FROM rel z WHERE z.q = it.q AND z.p IN ('located_in', 'country', 'continent', 'part_of', 'location') AND z.o = ?) OR EXISTS (SELECT 1 FROM rel z JOIN rel c ON c.q = z.o AND c.p = 'continent' WHERE z.q = it.q AND z.p = 'country' AND c.o = ?))"
+  args.push(str(lq[0]["q"]))
+  args.push(str(lq[0]["q"]))
+  locn = " (" + str(lq[0]["label"]) + ")"
+  }
+  }
+  dir = "DESC"
+  if !pr[1] { dir = "ASC" }
+  pp = str(pr[0])
+  rows = []
+  if pp.index("yr:") == 0 {
+  args2 = [pp.slice(3, pp.len)]
+  for a in args { args2.push(a) }
+  rows = db_query(g, "SELECT it.label AS l, MIN(n.y) AS v FROM rel t JOIN yr n ON n.q = t.q AND n.p = ? JOIN item it ON it.q = t.q WHERE t.p = 'is_a' AND t.o IN (" + ph.join(", ") + ")" + lf + " GROUP BY it.q ORDER BY v " + dir + " LIMIT 6", args2)
+  } else {
+  args2 = [pp]
+  for a in args { args2.push(a) }
+  cap = ""
+  if pp == "elevation" { cap = " AND n.v <= 8849" }
+  if pp == "population" { cap = " AND n.v <= 1500000000" }
+  rows = db_query(g, "SELECT it.label AS l, MAX(n.v) AS v FROM rel t JOIN num n ON n.q = t.q AND n.p = ?" + cap + " JOIN item it ON it.q = t.q WHERE t.p = 'is_a' AND t.o IN (" + ph.join(", ") + ")" + lf + " GROUP BY it.q ORDER BY v " + dir + " LIMIT 6", args2)
+  }
+  if rows.len == 0 { return {reply: "Сравнить не по чему: у «" + str(p["type"]) + "»" + locn + " в моей базе нет нужных чисел.", note: "превосходная: нет данных", final: true} }
+  drop = ""
+  while pp.index("yr:") != 0 and rows.len >= 3 and float(rows[0]["v"]) > 3.0 * float(rows[1]["v"]) and pr[1] {
+  drop = drop + " Отбросила явный выброс: " + str(rows[0]["l"]) + " (" + un_r(float(rows[0]["v"])) + ") — втрое больше следующего, вероятно, другая единица."
+  nr = []
+  for i in 1..rows.len { nr.push(rows[i]) }
+  rows = nr
+  }
+  vs = []
+  for r in rows {
+  if pp.index("yr:") == 0 { vs.push(str(r["l"]) + " (" + str(r["v"]) + ")") } else { vs.push(str(r["l"]) + " (" + un_r(float(r["v"])) + str(pr[2]) + ")") }
+  }
+  nx = ""
+  if vs.len > 1 { nx = " Следом: " + vs.slice(1, vs.len).join(", ") + "." }
+  lim = ""
+  if pp == "elevation" { lim = " Считаю только горы Земли (до 8849 м)." }
+  return {reply: "По моей базе" + locn + ": " + str(vs[0]) + "." + nx + drop + lim + " (Офлайн-база загружена не полностью — список может быть неполным.)", note: "превосходная: " + pp, final: true}

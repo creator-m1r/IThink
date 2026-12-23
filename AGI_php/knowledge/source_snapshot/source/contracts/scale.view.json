@@ -1,0 +1,87 @@
+{
+ "name": "scale.view",
+ "version": 1,
+ "provider": "RitaScale::view",
+ "consumers": [
+  "RitaThink",
+  "инструменты"
+ ],
+ "about": "Контейнер сущности в слое масштаба контекста: свой слой, связи слоя и крупнее, скрытое мелкое с прибором, параметры.",
+ "shape": {
+  "type": "object",
+  "fields": {
+   "id": {
+    "type": "string"
+   },
+   "name": {
+    "type": "string"
+   },
+   "scale": {
+    "type": "string"
+   },
+   "context": {
+    "type": "string"
+   },
+   "deep": {
+    "type": "bool"
+   },
+   "here": {
+    "type": "list",
+    "items": {
+     "type": "object",
+     "fields": {
+      "rel": {
+       "type": "string"
+      },
+      "obj": {
+       "type": "string"
+      },
+      "scale": {
+       "type": "string"
+      }
+     },
+     "optional": [
+      "name",
+      "qty",
+      "from",
+      "status"
+     ]
+    }
+   },
+   "hidden": {
+    "type": "list",
+    "items": {
+     "type": "object",
+     "fields": {
+      "scale": {
+       "type": "string"
+      },
+      "title": {
+       "type": "string"
+      },
+      "tool": {
+       "type": "string"
+      },
+      "facts": {
+       "type": "int"
+      }
+     }
+    }
+   },
+   "measures": {
+    "type": "list",
+    "items": {
+     "type": "any"
+    }
+   }
+  },
+  "optional": [
+   "scale_title",
+   "scale_basis",
+   "genus",
+   "genus_name",
+   "essence",
+   "coarser"
+  ]
+ }
+}

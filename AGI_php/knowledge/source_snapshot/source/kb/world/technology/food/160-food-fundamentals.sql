@@ -1,0 +1,110 @@
+-- Пищевые материалы, свойства и операции: базовые понятия пищевой технологии.
+-- Метка строк — source = 'world:food/160'.
+-- Источники: FAO, Codex Alimentarius и учебные руководства по пищевой технологии.
+
+DELETE FROM rita_concept WHERE source = 'world:food/160';
+DELETE FROM rita_relation WHERE source = 'world:food/160';
+DELETE FROM rita_essence WHERE source = 'world:food/160';
+DELETE FROM rita_domain_member WHERE source = 'world:food/160';
+DELETE FROM rita_measure WHERE source LIKE 'world:food/160%';
+
+REPLACE INTO rita_concept (id, class, head, mods, tail, gender, status, source, rev, note_ru) VALUES
+  ('obj:food_ingredient', 'object', 'ингредиент', 'пищевой', '', 'm', 'kb', 'world:food/160', 'kb', NULL),
+  ('obj:food_recipe', 'object', 'рецептура', 'пищевая', '', 'f', 'kb', 'world:food/160', 'kb', NULL),
+  ('obj:food_nutrient', 'object', 'вещество', 'питательный', '', 'n', 'kb', 'world:food/160', 'kb', NULL),
+  ('obj:food_sensory_quality', 'object', 'качество', 'органолептический пищевой', '', 'n', 'kb', 'world:food/160', 'kb', NULL),
+  ('obj:food_microbiology', 'object', 'микробиология', 'пищевая', '', 'f', 'kb', 'world:food/160', 'kb', NULL),
+  ('obj:food_pathogen', 'object', 'микроорганизм', 'патогенный пищевой', '', 'm', 'kb', 'world:food/160', 'kb', NULL),
+  ('obj:food_packaging_material', 'object', 'материал', 'упаковочный пищевой', '', 'm', 'kb', 'world:food/160', 'kb', NULL),
+  ('obj:food_thermal_process', 'object', 'процесс', 'тепловой пищевой', '', 'm', 'kb', 'world:food/160', 'kb', NULL),
+  ('obj:food_water_activity', 'object', 'активность', 'водный пищевой', 'воды:gen_sg', 'f', 'kb', 'world:food/160', 'kb', NULL),
+  ('obj:food_acidity', 'object', 'кислотность', 'пищевой', '', 'f', 'kb', 'world:food/160', 'kb', NULL),
+  ('obj:food_protein', 'object', 'белок', 'пищевой', '', 'm', 'kb', 'world:food/160', 'kb', NULL),
+  ('obj:food_carbohydrate', 'object', 'углевод', 'пищевой', '', 'm', 'kb', 'world:food/160', 'kb', NULL),
+  ('obj:food_fat', 'object', 'жир', 'пищевой', '', 'm', 'kb', 'world:food/160', 'kb', NULL),
+  ('obj:food_preservative', 'object', 'консервант', 'пищевой', '', 'm', 'kb', 'world:food/160', 'kb', NULL),
+  ('obj:food_colorant', 'object', 'краситель', 'пищевой', '', 'm', 'kb', 'world:food/160', 'kb', NULL),
+  ('obj:food_flavor', 'object', 'ароматизатор', 'пищевой', '', 'm', 'kb', 'world:food/160', 'kb', NULL),
+  ('obj:food_refrigeration', 'object', 'охлаждение', 'пищевой', '', 'n', 'kb', 'world:food/160', 'kb', NULL),
+  ('obj:food_supply_chain', 'object', 'цепь', 'поставочный пищевой', 'поставки:gen_sg', 'f', 'kb', 'world:food/160', 'kb', NULL);
+
+REPLACE INTO rita_relation (subj, rel, obj, qty, n, status, source, rev) VALUES
+  ('obj:food_ingredient', 'is_a', 'obj:food', NULL, 1, 'kb', 'world:food/160', 'kb'),
+  ('obj:food_recipe', 'is_a', 'obj:notion', NULL, 1, 'kb', 'world:food/160', 'kb'),
+  ('obj:food_nutrient', 'is_a', 'obj:substance', NULL, 1, 'kb', 'world:food/160', 'kb'),
+  ('obj:food_sensory_quality', 'is_a', 'obj:food_quality', NULL, 1, 'kb', 'world:food/160', 'kb'),
+  ('obj:food_microbiology', 'is_a', 'obj:notion', NULL, 1, 'kb', 'world:food/160', 'kb'),
+  ('obj:food_pathogen', 'is_a', 'obj:bacteria', NULL, 1, 'kb', 'world:food/160', 'kb'),
+  ('obj:food_packaging_material', 'is_a', 'obj:artifact', NULL, 1, 'kb', 'world:food/160', 'kb'),
+  ('obj:food_thermal_process', 'is_a', 'obj:food_process', NULL, 1, 'kb', 'world:food/160', 'kb'),
+  ('obj:food_water_activity', 'is_a', 'obj:physical_quantity', NULL, 1, 'kb', 'world:food/160', 'kb'),
+  ('obj:food_acidity', 'is_a', 'obj:physical_quantity', NULL, 1, 'kb', 'world:food/160', 'kb'),
+  ('obj:food_protein', 'is_a', 'obj:food_nutrient', NULL, 1, 'kb', 'world:food/160', 'kb'),
+  ('obj:food_carbohydrate', 'is_a', 'obj:food_nutrient', NULL, 1, 'kb', 'world:food/160', 'kb'),
+  ('obj:food_fat', 'is_a', 'obj:food_nutrient', NULL, 1, 'kb', 'world:food/160', 'kb'),
+  ('obj:food_preservative', 'is_a', 'obj:food_additive', NULL, 1, 'kb', 'world:food/160', 'kb'),
+  ('obj:food_colorant', 'is_a', 'obj:food_additive', NULL, 1, 'kb', 'world:food/160', 'kb'),
+  ('obj:food_flavor', 'is_a', 'obj:food_additive', NULL, 1, 'kb', 'world:food/160', 'kb'),
+  ('obj:food_refrigeration', 'is_a', 'obj:food_process', NULL, 1, 'kb', 'world:food/160', 'kb'),
+  ('obj:food_supply_chain', 'is_a', 'obj:notion', NULL, 1, 'kb', 'world:food/160', 'kb'),
+  ('obj:food_recipe', 'has_part', 'obj:food_ingredient', NULL, 1, 'kb', 'world:food/160', 'kb'),
+  ('obj:food_recipe', 'used_for', 'act:process', NULL, 1, 'kb', 'world:food/160', 'kb'),
+  ('obj:food_thermal_process', 'used_for', 'act:process', NULL, 1, 'kb', 'world:food/160', 'kb'),
+  ('obj:food_refrigeration', 'used_for', 'act:process', NULL, 1, 'kb', 'world:food/160', 'kb');
+
+REPLACE INTO rita_essence (concept, n, kind, rel, obj, note_ru, source) VALUES
+  ('obj:food_ingredient', 1, 'essential', 'is_a', 'obj:food', 'пищевой ингредиент — пищевой компонент, входящий в состав продукта по рецептуре', 'world:food/160'),
+  ('obj:food_recipe', 1, 'essential', 'is_a', 'obj:notion', 'пищевая рецептура — описание состава продукта и соотношения его ингредиентов', 'world:food/160'),
+  ('obj:food_nutrient', 1, 'essential', 'is_a', 'obj:substance', 'питательное вещество — вещество пищи, необходимое организму для энергии, построения или регуляции', 'world:food/160'),
+  ('obj:food_sensory_quality', 1, 'essential', 'is_a', 'obj:food_quality', 'органолептическое пищевое качество — свойство продукта, воспринимаемое органами чувств', 'world:food/160'),
+  ('obj:food_microbiology', 1, 'essential', 'is_a', 'obj:notion', 'пищевая микробиология — область знания о микроорганизмах в пищевых продуктах и процессах', 'world:food/160'),
+  ('obj:food_pathogen', 1, 'essential', 'is_a', 'obj:bacteria', 'патогенный пищевой микроорганизм — микроорганизм, способный вызвать заболевание при попадании с пищей', 'world:food/160'),
+  ('obj:food_packaging_material', 1, 'essential', 'is_a', 'obj:artifact', 'упаковочный пищевой материал — материал, предназначенный для изготовления упаковки, контактирующей с пищей', 'world:food/160'),
+  ('obj:food_thermal_process', 1, 'essential', 'is_a', 'obj:food_process', 'тепловой пищевой процесс — обработка продукта теплом для изменения свойств или снижения числа микроорганизмов', 'world:food/160'),
+  ('obj:food_water_activity', 1, 'essential', 'is_a', 'obj:physical_quantity', 'водная пищевая активность воды — показатель доступности воды в продукте для химических и микробиологических процессов', 'world:food/160'),
+  ('obj:food_acidity', 1, 'essential', 'is_a', 'obj:physical_quantity', 'пищевая кислотность — мера кислотных свойств пищевого продукта', 'world:food/160'),
+  ('obj:food_protein', 1, 'essential', 'is_a', 'obj:food_nutrient', 'пищевой белок — питательное вещество, состоящее из цепей аминокислот', 'world:food/160'),
+  ('obj:food_carbohydrate', 1, 'essential', 'is_a', 'obj:food_nutrient', 'пищевой углевод — питательное вещество, включающее сахара, крахмал и пищевые волокна', 'world:food/160'),
+  ('obj:food_fat', 1, 'essential', 'is_a', 'obj:food_nutrient', 'пищевой жир — питательное вещество, состоящее главным образом из липидов', 'world:food/160'),
+  ('obj:food_preservative', 1, 'essential', 'is_a', 'obj:food_additive', 'пищевой консервант — пищевая добавка, замедляющая порчу продукта микроорганизмами', 'world:food/160'),
+  ('obj:food_colorant', 1, 'essential', 'is_a', 'obj:food_additive', 'пищевой краситель — пищевая добавка, придающая продукту цвет или восстанавливающая его', 'world:food/160'),
+  ('obj:food_flavor', 1, 'essential', 'is_a', 'obj:food_additive', 'пищевой ароматизатор — пищевая добавка, предназначенная для придания или изменения аромата продукта', 'world:food/160'),
+  ('obj:food_refrigeration', 1, 'essential', 'is_a', 'obj:food_process', 'пищевое охлаждение — процесс снижения температуры продукта без его полного замораживания', 'world:food/160'),
+  ('obj:food_supply_chain', 1, 'essential', 'is_a', 'obj:notion', 'поставочная пищевая цепь поставки — последовательность организаций и операций от сырья до потребителя продукта', 'world:food/160'),
+  ('obj:food_recipe', 2, 'fact', 'fact', '', 'Пищевая рецептура задаёт количество ингредиентов и порядок их внесения.', 'world:food/160'),
+  ('obj:food_nutrient', 2, 'fact', 'fact', '', 'Питательные вещества поступают в организм с пищей.', 'world:food/160'),
+  ('obj:food_sensory_quality', 2, 'fact', 'fact', '', 'Органолептическое качество оценивают по внешнему виду, запаху, вкусу и консистенции продукта.', 'world:food/160'),
+  ('obj:food_microbiology', 2, 'fact', 'fact', '', 'Пищевая микробиология изучает полезные, безвредные и вредные микроорганизмы пищи.', 'world:food/160'),
+  ('obj:food_pathogen', 2, 'fact', 'fact', '', 'Патогенный пищевой микроорганизм может присутствовать в продукте без заметного изменения его вида.', 'world:food/160'),
+  ('obj:food_packaging_material', 2, 'fact', 'fact', '', 'Упаковочный пищевой материал не должен передавать продукту опасные количества веществ.', 'world:food/160'),
+  ('obj:food_thermal_process', 2, 'fact', 'fact', '', 'Тепловой пищевой процесс изменяет температуру продукта во времени.', 'world:food/160'),
+  ('obj:food_water_activity', 2, 'fact', 'fact', '', 'Водная активность влияет на рост микроорганизмов и скорость химических реакций в продукте.', 'world:food/160'),
+  ('obj:food_acidity', 2, 'fact', 'fact', '', 'Кислотность влияет на вкус продукта и устойчивость многих микроорганизмов.', 'world:food/160'),
+  ('obj:food_protein', 2, 'fact', 'fact', '', 'Пищевые белки участвуют в формировании структуры и текстуры многих продуктов.', 'world:food/160'),
+  ('obj:food_carbohydrate', 2, 'fact', 'fact', '', 'Углеводы могут служить источником энергии и формировать сладость или структуру продукта.', 'world:food/160'),
+  ('obj:food_fat', 2, 'fact', 'fact', '', 'Пищевые жиры участвуют в формировании вкуса, аромата и текстуры продукта.', 'world:food/160'),
+  ('obj:food_preservative', 2, 'fact', 'fact', '', 'Применение пищевого консерванта регулируют требования безопасности и маркировки.', 'world:food/160'),
+  ('obj:food_colorant', 2, 'fact', 'fact', '', 'Пищевой краситель используют только в случаях, разрешённых требованиями к пищевым добавкам.', 'world:food/160'),
+  ('obj:food_flavor', 2, 'fact', 'fact', '', 'Пищевой ароматизатор изменяет воспринимаемый аромат продукта.', 'world:food/160'),
+  ('obj:food_refrigeration', 2, 'fact', 'fact', '', 'Охлаждение обычно замедляет рост многих микроорганизмов и химические изменения продукта.', 'world:food/160'),
+  ('obj:food_supply_chain', 2, 'fact', 'fact', '', 'Пищевая цепь включает производство, обработку, хранение и транспортирование продукта.', 'world:food/160');
+
+REPLACE INTO rita_domain_member (domain, concept, source) VALUES
+  ('dom:technology.food', 'obj:food_ingredient', 'world:food/160'),
+  ('dom:technology.food', 'obj:food_recipe', 'world:food/160'),
+  ('dom:technology.food', 'obj:food_nutrient', 'world:food/160'),
+  ('dom:technology.food', 'obj:food_sensory_quality', 'world:food/160'),
+  ('dom:technology.food', 'obj:food_microbiology', 'world:food/160'),
+  ('dom:technology.food', 'obj:food_pathogen', 'world:food/160'),
+  ('dom:technology.food', 'obj:food_packaging_material', 'world:food/160'),
+  ('dom:technology.food', 'obj:food_thermal_process', 'world:food/160'),
+  ('dom:technology.food', 'obj:food_water_activity', 'world:food/160'),
+  ('dom:technology.food', 'obj:food_acidity', 'world:food/160'),
+  ('dom:technology.food', 'obj:food_protein', 'world:food/160'),
+  ('dom:technology.food', 'obj:food_carbohydrate', 'world:food/160'),
+  ('dom:technology.food', 'obj:food_fat', 'world:food/160'),
+  ('dom:technology.food', 'obj:food_preservative', 'world:food/160'),
+  ('dom:technology.food', 'obj:food_colorant', 'world:food/160'),
+  ('dom:technology.food', 'obj:food_flavor', 'world:food/160'),
+  ('dom:technology.food', 'obj:food_refrigeration', 'world:food/160'),
+  ('dom:technology.food', 'obj:food_supply_chain', 'world:food/160');

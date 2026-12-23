@@ -1,0 +1,132 @@
+-- Электроника: новые понятия радиотрактов, усилителей и печатных плат.
+-- Метка строк — source = 'world:electronics/520'.
+
+DELETE FROM rita_concept WHERE source = 'world:electronics/520';
+DELETE FROM rita_relation WHERE source = 'world:electronics/520';
+DELETE FROM rita_essence WHERE source = 'world:electronics/520';
+DELETE FROM rita_domain_member WHERE source = 'world:electronics/520';
+
+REPLACE INTO rita_concept (id, class, head, mods, tail, gender, status, source, rev, note_ru) VALUES
+  ('obj:antenna_array', 'object', 'решётка', 'антенный', '', 'f', 'kb', 'world:electronics/520', 'kb', NULL),
+  ('obj:demodulator', 'object', 'демодулятор', '', '', 'm', 'kb', 'world:electronics/520', 'kb', NULL),
+  ('obj:phase_detector', 'object', 'детектор', 'фазовый', '', 'm', 'kb', 'world:electronics/520', 'kb', NULL),
+  ('obj:common_emitter_amplifier', 'object', 'усилитель', 'эмиттерный', '', 'm', 'kb', 'world:electronics/520', 'kb', NULL),
+  ('obj:class_d_amplifier', 'object', 'усилитель', 'импульсный', '', 'm', 'kb', 'world:electronics/520', 'kb', NULL),
+  ('obj:voltage_follower', 'object', 'повторитель', 'напряжения', '', 'm', 'kb', 'world:electronics/520', 'kb', NULL),
+  ('obj:sample_hold_circuit', 'object', 'схема', 'выборка хранение', '', 'f', 'kb', 'world:electronics/520', 'kb', NULL),
+  ('obj:tri_state_buffer', 'object', 'буфер', 'трёхсостояний', '', 'm', 'kb', 'world:electronics/520', 'kb', NULL),
+  ('obj:thermal_interface_material', 'object', 'материал', 'теплопроводящий интерфейсный', '', 'm', 'kb', 'world:electronics/520', 'kb', NULL),
+  ('obj:contact_pad', 'object', 'площадка', 'контактный', '', 'f', 'kb', 'world:electronics/520', 'kb', NULL),
+  ('obj:surface_mount_device', 'object', 'устройство', 'поверхностный монтажный', '', 'n', 'kb', 'world:electronics/520', 'kb', NULL),
+  ('obj:through_hole_component', 'object', 'компонент', 'выводной', '', 'm', 'kb', 'world:electronics/520', 'kb', NULL),
+  ('obj:component_package', 'object', 'корпус', 'компонентный', '', 'm', 'kb', 'world:electronics/520', 'kb', NULL),
+  ('obj:grounding_plane', 'object', 'плоскость', 'заземляющий', 'плоскости:gen_sg', 'f', 'kb', 'world:electronics/520', 'kb', NULL),
+  ('obj:impedance_matching_network', 'object', 'цепь', 'согласующая', 'импеданс:gen_sg', 'f', 'kb', 'world:electronics/520', 'kb', NULL),
+  ('obj:antenna_tuner', 'object', 'устройство', 'антенный настроечный', '', 'n', 'kb', 'world:electronics/520', 'kb', NULL),
+  ('obj:frequency_divider', 'object', 'делитель', 'частота:gen_sg', 'частота:gen_sg', 'm', 'kb', 'world:electronics/520', 'kb', NULL),
+  ('obj:power_management_ic', 'object', 'микросхема', 'управляющий питание', '', 'f', 'kb', 'world:electronics/520', 'kb', NULL);
+
+REPLACE INTO rita_relation (subj, rel, obj, qty, n, status, source, rev) VALUES
+  ('obj:antenna_array', 'is_a', 'obj:device', NULL, 1, 'kb', 'world:electronics/520', 'kb'),
+  ('obj:demodulator', 'is_a', 'obj:device', NULL, 1, 'kb', 'world:electronics/520', 'kb'),
+  ('obj:phase_detector', 'is_a', 'obj:device', NULL, 1, 'kb', 'world:electronics/520', 'kb'),
+  ('obj:common_emitter_amplifier', 'is_a', 'obj:amplifier', NULL, 1, 'kb', 'world:electronics/520', 'kb'),
+  ('obj:class_d_amplifier', 'is_a', 'obj:amplifier', NULL, 1, 'kb', 'world:electronics/520', 'kb'),
+  ('obj:voltage_follower', 'is_a', 'obj:amplifier', NULL, 1, 'kb', 'world:electronics/520', 'kb'),
+  ('obj:sample_hold_circuit', 'is_a', 'obj:electrical_circuit', NULL, 1, 'kb', 'world:electronics/520', 'kb'),
+  ('obj:tri_state_buffer', 'is_a', 'obj:logic_gate', NULL, 1, 'kb', 'world:electronics/520', 'kb'),
+  ('obj:thermal_interface_material', 'is_a', 'obj:material', NULL, 1, 'kb', 'world:electronics/520', 'kb'),
+  ('obj:contact_pad', 'is_a', 'obj:part', NULL, 1, 'kb', 'world:electronics/520', 'kb'),
+  ('obj:surface_mount_device', 'is_a', 'obj:electronic_component', NULL, 1, 'kb', 'world:electronics/520', 'kb'),
+  ('obj:through_hole_component', 'is_a', 'obj:electronic_component', NULL, 1, 'kb', 'world:electronics/520', 'kb'),
+  ('obj:component_package', 'is_a', 'obj:part', NULL, 1, 'kb', 'world:electronics/520', 'kb'),
+  ('obj:grounding_plane', 'is_a', 'obj:part', NULL, 1, 'kb', 'world:electronics/520', 'kb'),
+  ('obj:impedance_matching_network', 'is_a', 'obj:electrical_circuit', NULL, 1, 'kb', 'world:electronics/520', 'kb'),
+  ('obj:antenna_tuner', 'is_a', 'obj:device', NULL, 1, 'kb', 'world:electronics/520', 'kb'),
+  ('obj:frequency_divider', 'is_a', 'obj:device', NULL, 1, 'kb', 'world:electronics/520', 'kb'),
+  ('obj:power_management_ic', 'is_a', 'obj:electronic_component', NULL, 1, 'kb', 'world:electronics/520', 'kb'),
+  ('obj:antenna_array', 'has_part', 'obj:antenna', 2, 2, 'kb', 'world:electronics/520', 'kb'),
+  ('obj:sample_hold_circuit', 'used_for', 'act:measure', NULL, 2, 'kb', 'world:electronics/520', 'kb'),
+  ('obj:antenna_tuner', 'used_for', 'act:process', NULL, 2, 'kb', 'world:electronics/520', 'kb'),
+  ('obj:frequency_divider', 'used_for', 'act:process', NULL, 2, 'kb', 'world:electronics/520', 'kb'),
+  ('obj:power_management_ic', 'used_for', 'act:process', NULL, 2, 'kb', 'world:electronics/520', 'kb');
+
+REPLACE INTO rita_essence (concept, n, kind, rel, obj, note_ru, source) VALUES
+  ('obj:antenna_array', 1, 'essential', 'is_a', 'obj:device', 'антенная решётка — устройство из нескольких согласованно работающих антенн.', 'world:electronics/520'),
+  ('obj:demodulator', 1, 'essential', 'is_a', 'obj:device', 'демодулятор — устройство, выделяющее информационный сигнал из модулированного сигнала.', 'world:electronics/520'),
+  ('obj:phase_detector', 1, 'essential', 'is_a', 'obj:device', 'фазовый детектор — устройство, сравнивающее фазы двух периодических сигналов.', 'world:electronics/520'),
+  ('obj:common_emitter_amplifier', 1, 'essential', 'is_a', 'obj:amplifier', 'эмиттерный усилитель — усилитель на транзисторе с общим эмиттером для входной и выходной цепей.', 'world:electronics/520'),
+  ('obj:class_d_amplifier', 1, 'essential', 'is_a', 'obj:amplifier', 'импульсный усилитель — усилитель, преобразующий сигнал в импульсную форму для повышения эффективности.', 'world:electronics/520'),
+  ('obj:voltage_follower', 1, 'essential', 'is_a', 'obj:amplifier', 'повторитель напряжения — усилитель с коэффициентом передачи, близким к единице, и высоким входным сопротивлением.', 'world:electronics/520'),
+  ('obj:sample_hold_circuit', 1, 'essential', 'is_a', 'obj:electrical_circuit', 'схема выборки и хранения — электрическая цепь, запоминающая мгновенное значение аналогового сигнала.', 'world:electronics/520'),
+  ('obj:tri_state_buffer', 1, 'essential', 'is_a', 'obj:logic_gate', 'буфер трёх состояний — логический элемент с состояниями нуля, единицы и высокого импеданса.', 'world:electronics/520'),
+  ('obj:thermal_interface_material', 1, 'essential', 'is_a', 'obj:material', 'теплопроводящий интерфейсный материал — материал, заполняющий неровности между нагревающейся деталью и радиатором.', 'world:electronics/520'),
+  ('obj:contact_pad', 1, 'essential', 'is_a', 'obj:part', 'контактная площадка — проводящая часть платы для присоединения вывода компонента.', 'world:electronics/520'),
+  ('obj:surface_mount_device', 1, 'essential', 'is_a', 'obj:electronic_component', 'устройство поверхностного монтажа — электронный компонент, устанавливаемый на поверхность платы без прохода выводов через отверстия.', 'world:electronics/520'),
+  ('obj:through_hole_component', 1, 'essential', 'is_a', 'obj:electronic_component', 'выводной компонент — электронный компонент с выводами, проходящими через отверстия платы.', 'world:electronics/520'),
+  ('obj:component_package', 1, 'essential', 'is_a', 'obj:part', 'компонентный корпус — конструкция, защищающая кристалл или другой компонент и обеспечивающая его выводы.', 'world:electronics/520'),
+  ('obj:grounding_plane', 1, 'essential', 'is_a', 'obj:part', 'заземляющая плоскость — проводящая часть платы, соединённая с общим проводом для снижения помех и отвода токов.', 'world:electronics/520'),
+  ('obj:impedance_matching_network', 1, 'essential', 'is_a', 'obj:electrical_circuit', 'согласующая цепь — электрическая цепь, уменьшающая рассогласование импедансов источника и нагрузки.', 'world:electronics/520'),
+  ('obj:antenna_tuner', 1, 'essential', 'is_a', 'obj:device', 'антенный согласователь — устройство, изменяющее реактивные параметры цепи между передатчиком и антенной.', 'world:electronics/520'),
+  ('obj:frequency_divider', 1, 'essential', 'is_a', 'obj:device', 'делитель частоты — устройство, формирующее сигнал с частотой, кратно меньшей частоты входного сигнала.', 'world:electronics/520'),
+  ('obj:power_management_ic', 1, 'essential', 'is_a', 'obj:electronic_component', 'микросхема управления питанием — электронный компонент, распределяющий и регулирующий электрическую энергию в системе.', 'world:electronics/520');
+
+REPLACE INTO rita_essence (concept, n, kind, rel, obj, note_ru, source) VALUES
+  ('obj:antenna_array', 2, 'fact', 'fact', '', 'Антенная решётка может формировать направленную диаграмму излучения.', 'world:electronics/520'),
+  ('obj:demodulator', 2, 'fact', 'fact', '', 'Демодулятор применяют в радиоприёмниках для восстановления переданной информации.', 'world:electronics/520'),
+  ('obj:phase_detector', 2, 'fact', 'fact', '', 'Фазовый детектор вырабатывает сигнал, зависящий от разности фаз.', 'world:electronics/520'),
+  ('obj:common_emitter_amplifier', 2, 'fact', 'fact', '', 'Эмиттерный усилитель обычно инвертирует фазу напряжения.', 'world:electronics/520'),
+  ('obj:class_d_amplifier', 2, 'fact', 'fact', '', 'Импульсный усилитель применяют в аудиотехнике для уменьшения потерь мощности.', 'world:electronics/520'),
+  ('obj:voltage_follower', 2, 'fact', 'fact', '', 'Повторитель напряжения передаёт напряжение источника на нагрузку с малым влиянием нагрузки.', 'world:electronics/520'),
+  ('obj:sample_hold_circuit', 2, 'fact', 'fact', '', 'Схема выборки и хранения удерживает выбранное значение во время преобразования.', 'world:electronics/520'),
+  ('obj:tri_state_buffer', 2, 'fact', 'fact', '', 'Буфер трёх состояний отключает выход от линии в состоянии высокого импеданса.', 'world:electronics/520'),
+  ('obj:thermal_interface_material', 2, 'fact', 'fact', '', 'Теплопроводящий интерфейсный материал уменьшает тепловое сопротивление контакта.', 'world:electronics/520'),
+  ('obj:contact_pad', 2, 'fact', 'fact', '', 'Контактные площадки печатной платы соединяют компоненты с проводниками.', 'world:electronics/520'),
+  ('obj:surface_mount_device', 2, 'fact', 'fact', '', 'Устройство поверхностного монтажа закрепляют пайкой на контактных площадках.', 'world:electronics/520'),
+  ('obj:through_hole_component', 2, 'fact', 'fact', '', 'Выводной компонент закрепляют выводами, пропущенными через отверстия платы.', 'world:electronics/520'),
+  ('obj:component_package', 2, 'fact', 'fact', '', 'Компонентный корпус защищает внутренние части от механических и внешних воздействий.', 'world:electronics/520'),
+  ('obj:grounding_plane', 2, 'fact', 'fact', '', 'Заземляющая плоскость уменьшает взаимные электромагнитные помехи между цепями платы.', 'world:electronics/520'),
+  ('obj:impedance_matching_network', 2, 'fact', 'fact', '', 'Согласующая цепь повышает передачу мощности между источником и нагрузкой.', 'world:electronics/520'),
+  ('obj:antenna_tuner', 2, 'fact', 'fact', '', 'Антенный согласователь настраивают по измеренному входному импедансу антенны.', 'world:electronics/520'),
+  ('obj:frequency_divider', 2, 'fact', 'fact', '', 'Делитель частоты может быть построен на счётчике или триггере.', 'world:electronics/520'),
+  ('obj:power_management_ic', 2, 'fact', 'fact', '', 'Микросхема управления питанием может содержать преобразователь и стабилизатор напряжения.', 'world:electronics/520');
+
+REPLACE INTO rita_essence (concept, n, kind, rel, obj, note_ru, source) VALUES
+  ('obj:antenna_array', 3, 'fact', 'fact', '', 'Фазовые сдвиги между элементами антенной решётки влияют на направление главного лепестка.', 'world:electronics/520'),
+  ('obj:demodulator', 3, 'fact', 'fact', '', 'Демодулятор работает совместно с входным фильтром и усилителем в радиотракте.', 'world:electronics/520'),
+  ('obj:phase_detector', 3, 'fact', 'fact', '', 'Фазовый детектор является частью некоторых систем автоматической подстройки частоты.', 'world:electronics/520'),
+  ('obj:common_emitter_amplifier', 3, 'fact', 'fact', '', 'Рабочую точку эмиттерного усилителя задают постоянным смещением транзистора.', 'world:electronics/520'),
+  ('obj:class_d_amplifier', 3, 'fact', 'fact', '', 'Выходной сигнал импульсного усилителя восстанавливают фильтром перед нагрузкой.', 'world:electronics/520'),
+  ('obj:voltage_follower', 3, 'fact', 'fact', '', 'Повторитель напряжения используют для развязки источника сигнала и нагрузки.', 'world:electronics/520'),
+  ('obj:sample_hold_circuit', 3, 'fact', 'fact', '', 'Схема выборки и хранения обычно содержит ключ и конденсатор хранения.', 'world:electronics/520'),
+  ('obj:tri_state_buffer', 3, 'fact', 'fact', '', 'Буферы трёх состояний позволяют нескольким устройствам по очереди использовать общую цифровую линию.', 'world:electronics/520'),
+  ('obj:thermal_interface_material', 3, 'fact', 'fact', '', 'Теплопроводящий интерфейсный материал бывает пастой, прокладкой или фазопереходным слоем.', 'world:electronics/520'),
+  ('obj:contact_pad', 3, 'fact', 'fact', '', 'Размер контактной площадки согласуют с типом корпуса и способом монтажа компонента.', 'world:electronics/520'),
+  ('obj:surface_mount_device', 3, 'fact', 'fact', '', 'Устройства поверхностного монтажа позволяют размещать компоненты с высокой плотностью.', 'world:electronics/520'),
+  ('obj:through_hole_component', 3, 'fact', 'fact', '', 'Выводной монтаж обеспечивает механическое крепление компонента к плате.', 'world:electronics/520'),
+  ('obj:component_package', 3, 'fact', 'fact', '', 'Тип компонентного корпуса определяет способ установки и расположение выводов.', 'world:electronics/520'),
+  ('obj:grounding_plane', 3, 'fact', 'fact', '', 'Заземляющую плоскость размещают на одном или нескольких слоях многослойной платы.', 'world:electronics/520'),
+  ('obj:impedance_matching_network', 3, 'fact', 'fact', '', 'Согласующую цепь часто устанавливают между усилителем и антенной.', 'world:electronics/520'),
+  ('obj:antenna_tuner', 3, 'fact', 'fact', '', 'Антенный согласователь не изменяет частоту передаваемого сигнала.', 'world:electronics/520'),
+  ('obj:frequency_divider', 3, 'fact', 'fact', '', 'Коэффициент деления частоты задаёт отношение входной частоты к выходной.', 'world:electronics/520'),
+  ('obj:power_management_ic', 3, 'fact', 'fact', '', 'Микросхема управления питанием может контролировать последовательность включения узлов.', 'world:electronics/520');
+
+REPLACE INTO rita_domain_member (domain, concept, source) VALUES
+  ('dom:technology.electronics', 'obj:antenna_array', 'world:electronics/520'),
+  ('dom:technology.electronics', 'obj:demodulator', 'world:electronics/520'),
+  ('dom:technology.electronics', 'obj:phase_detector', 'world:electronics/520'),
+  ('dom:technology.electronics', 'obj:common_emitter_amplifier', 'world:electronics/520'),
+  ('dom:technology.electronics', 'obj:class_d_amplifier', 'world:electronics/520'),
+  ('dom:technology.electronics', 'obj:voltage_follower', 'world:electronics/520'),
+  ('dom:technology.electronics', 'obj:sample_hold_circuit', 'world:electronics/520'),
+  ('dom:technology.electronics', 'obj:tri_state_buffer', 'world:electronics/520'),
+  ('dom:technology.electronics', 'obj:thermal_interface_material', 'world:electronics/520'),
+  ('dom:technology.electronics', 'obj:contact_pad', 'world:electronics/520'),
+  ('dom:technology.electronics', 'obj:surface_mount_device', 'world:electronics/520'),
+  ('dom:technology.electronics', 'obj:through_hole_component', 'world:electronics/520'),
+  ('dom:technology.electronics', 'obj:component_package', 'world:electronics/520'),
+  ('dom:technology.electronics', 'obj:grounding_plane', 'world:electronics/520'),
+  ('dom:technology.electronics', 'obj:impedance_matching_network', 'world:electronics/520'),
+  ('dom:technology.electronics', 'obj:antenna_tuner', 'world:electronics/520'),
+  ('dom:technology.electronics', 'obj:frequency_divider', 'world:electronics/520'),
+  ('dom:technology.electronics', 'obj:power_management_ic', 'world:electronics/520');

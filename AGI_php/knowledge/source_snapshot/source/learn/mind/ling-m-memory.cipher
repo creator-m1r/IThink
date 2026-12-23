@@ -1,0 +1,794 @@
+@ mind_ling_m_memory.php
+A lp_morphs
+A ln_lex_fallback
+
+F1 lm_number grams:list -> str ; число по граммемам существительного: окончание _pl — мн., иначе ед.
+  for g in grams { if str(g).index("_pl") >= 0 { return "pl" } }
+  return "sg"
+T F1(["nom_sg"]) = "sg"
+T F1(["acc_pl", "gen_pl"]) = "pl"
+
+F2 lm_tense grams:list -> str ; время и наклонение глагола по граммемам: past — прошедшее, inf — инфинитив, imper — повелительное, иначе nonpast (настоящее или простое будущее)
+  for g in grams {
+  t = str(g)
+  if t.index("past") == 0 { return "past" }
+  if t == "inf" { return "inf" }
+  if t.index("imper") == 0 { return "imper" }
+  }
+  return "nonpast"
+T F2(["past_f"]) = "past"
+T F2(["3s"]) = "nonpast"
+T F2(["inf"]) = "inf"
+
+F3 lm_pos_of readings:list lemma:str -> int ; место слова в предложении: номер первого чтения с этой леммой (−1 — нет)
+  i = 0
+  for r in readings {
+  if str(r.get_or("lemma", "")) == lemma { return i }
+  i = i + 1
+  }
+  return -1
+
+F4 lm_letter d:any role:str -> str ; буква роли группы в шифре по данным rita_ling_m_role; незнакомая роль — X
+  q = db_query(d, "SELECT letter FROM rita_ling_m_role WHERE role = ?", [role])
+  if q.len > 0 { return str(q[0]["letter"]) }
+  return "X"
+
+F5 lm_root d:any lemma:str -> str ; корень леммы по морфемному разбору слоя p; нет разбора — пусто
+  m = lp_morphs(d, lemma)
+  return str(m.get_or("root", ""))
+
+F6 lm_encode d:any text:str -> map ; шифр предложения без окончаний (D-637m): группы по порядку слов — буква роли, предлог и падеж предложной группы, лемма/корень, число (у глагола — время), определения «+лемма»; конструкция — тот же шифр без слов
+  parsed = rita_port("sentence", {text: text})
+  readings = parsed.get_or("readings", [])
+  slots = []
+  for np in parsed.get_or("nps", []) {
+  head = str(np.get_or("head", ""))
+  if head == "" { continue }
+  num = "sg"
+  for r in readings { if str(r.get_or("lemma", "")) == head { num = lm_number(r.get_or("gram", [])) } }
+  pn = db_query(d, "SELECT number FROM rita_ling_m_person WHERE lemma = ?", [head])
+  if pn.len > 0 { num = str(pn[0]["number"]) }
+  cases = np.get_or("cases", [])
+  prep = str(np.get_or("prep", ""))
+  pcase = ""
+  if prep != "" and cases.len > 0 { pcase = str(cases[0]) }
+  mods = []
+  for m in np.get_or("mods", []) { if str(m.get_or("lemma", "")) != "" { mods.push(str(m["lemma"])) } }
+  slots.push({letter: lm_letter(d, str(np.get_or("role", "other"))), lemma: head, root: lm_root(d, head), num: num, prep: prep, pcase: pcase, mods: mods, pos: lm_pos_of(readings, head), kind: "noun"})
+  }
+  for v in parsed.get_or("verbs", []) {
+  lemma = str(v.get_or("lemma", ""))
+  if lemma == "" { continue }
+  slots.push({letter: "P", lemma: lemma, root: lm_root(d, lemma), num: lm_tense(v.get_or("grams", [])), prep: "", pcase: "", mods: [], pos: lm_pos_of(readings, lemma), kind: "verb"})
+  }
+  ordered = []
+  while slots.len > 0 {
+  best = 0
+  for i in 0..slots.len { if int(slots[i]["pos"]) < int(slots[best]["pos"]) { best = i } }
+  ordered.push(slots[best])
+  rest = []
+  for i in 0..slots.len { if i != best { rest.push(slots[i]) } }
+  slots = rest
+  }
+  parts = []
+  keys = []
+  for s in ordered {
+  head = str(s["letter"])
+  khead = str(s["letter"])
+  if str(s["prep"]) != "" { head = head + "@" + str(s["prep"]) + "." + str(s["pcase"]); khead = khead + "@" + str(s["prep"]) + "." + str(s["pcase"]) }
+  word = str(s["lemma"])
+  if str(s["root"]) != "" { word = word + "/" + str(s["root"]) }
+  item = head + ":" + word + "." + str(s["num"])
+  for m in s["mods"] { item = item + "+" + str(m); khead = khead + "+A" }
+  if str(s["kind"]) == "verb" { khead = khead + "." + str(s["num"]) }
+  parts.push(item)
+  keys.push(khead)
+  }
+  return {cipher: parts.join(" "), ckey: keys.join(" "), slots: ordered}
+
+F7 lm_parse_cipher cipher:str -> list ; шифр обратно в группы: буква, предлог, падеж, лемма, корень, число или время, определения
+  out = []
+  for item in cipher.split(" ") {
+  t = str(item).trim()
+  if t == "" { continue }
+  c = t.index(":")
+  if c < 0 { continue }
+  head = t.slice(0, c)
+  body = t.slice(c + 1, t.len)
+  letter = head
+  prep = ""
+  pcase = ""
+  a = head.index("@")
+  if a >= 0 {
+  letter = head.slice(0, a)
+  pp = head.slice(a + 1, head.len).split(".")
+  prep = str(pp[0])
+  if pp.len > 1 { pcase = str(pp[1]) }
+  }
+  pieces = body.split("+")
+  main = str(pieces[0])
+  mods = []
+  for i in 1..pieces.len { mods.push(str(pieces[i])) }
+  dot = main.index(".")
+  num = ""
+  word = main
+  if dot >= 0 { num = main.slice(dot + 1, main.len); word = main.slice(0, dot) }
+  root = ""
+  sl = word.index("/")
+  lemma = word
+  if sl >= 0 { lemma = word.slice(0, sl); root = word.slice(sl + 1, word.len) }
+  out.push({letter: letter, prep: prep, pcase: pcase, lemma: lemma, root: root, num: num, mods: mods})
+  }
+  return out
+
+F8 lm_gender d:any lemma:str -> str ; род существительного по разбору порта word (m, f, n); местоимение — по rita_ling_m_pron_gender (он, она, оно); иначе m
+  if db_query(d, "SELECT name FROM sqlite_master WHERE name = 'rita_ling_m_pron_gender'", []).len > 0 {
+  pg = db_query(d, "SELECT gender FROM rita_ling_m_pron_gender WHERE lemma = ?", [lemma])
+  if pg.len > 0 { return str(pg[0]["gender"]) }
+  }
+  for r in rita_port("word", {word: lemma}) {
+  g = str(r.get_or("gender", ""))
+  if g == "m" or g == "f" or g == "n" { return g }
+  }
+  return "m"
+
+F9 lm_case d:any slot:map verb:str -> str ; падеж группы по её месту: у предложной группы — сохранённый падеж (он несёт смысл: где / куда), у дополнения — управление глагола (rita_comm_govern), иначе падеж роли по умолчанию (rita_ling_m_role)
+  if str(slot["pcase"]) != "" { return str(slot["pcase"]) }
+  letter = str(slot["letter"])
+  if letter == "O" and verb != "" {
+  g = db_query(d, "SELECT gram FROM rita_comm_govern WHERE head = ? AND prep = '' ORDER BY ord LIMIT 1", [verb])
+  if g.len > 0 { return str(g[0]["gram"]) }
+  }
+  q = db_query(d, "SELECT case_code FROM rita_ling_m_role WHERE letter = ?", [letter])
+  if q.len > 0 { return str(q[0]["case_code"]) }
+  return "nom"
+
+F10 lm_verb_gram d:any tense:str subj:map -> str ; граммема глагола по подлежащему: прошедшее — род и число подлежащего, настоящее и будущее — лицо и число (местоимение — по rita_ling_m_person, иначе 3-е лицо)
+  if tense == "inf" { return "inf" }
+  num = "sg"
+  lemma = ""
+  if subj.len > 0 { num = str(subj["num"]); lemma = str(subj["lemma"]) }
+  person = 3
+  if lemma != "" {
+  p = db_query(d, "SELECT person, number FROM rita_ling_m_person WHERE lemma = ?", [lemma])
+  if p.len > 0 { person = int(p[0]["person"]); num = str(p[0]["number"]) }
+  }
+  if tense == "imper" {
+  if num == "pl" { return "imper_pl" }
+  return "imper_sg"
+  }
+  if tense == "past" {
+  if num == "pl" { return "past_pl" }
+  if lemma == "" { return "past_n" }
+  return "past_" + lm_gender(d, lemma)
+  }
+  if num == "pl" { return str(person) + "p" }
+  return str(person) + "s"
+
+F11 lm_inflect lemma:str gram:str -> str ; форма слова правилами словоизменения Риты (порт word: лемма и граммема → форма); нет формы — лемма
+  f = str(rita_port("word", {word: "", lemma: lemma, gram: gram}).get_or("form", ""))
+  if f == "" { return lemma }
+  return f
+
+F12 lm_decode d:any cipher:str -> str ; извлечение из памяти: каждая группа шифра получает форму по месту — подлежащее в им. п., глагол согласуется с подлежащим, определение — с существительным по падежу, числу и роду, дополнение — падеж по управлению глагола, предложная группа — свой падеж
+  slots = lm_parse_cipher(cipher)
+  subj = {}
+  verb = ""
+  for s in slots {
+  if str(s["letter"]) == "S" and subj.len == 0 { subj = s }
+  if str(s["letter"]) == "P" and verb == "" { verb = str(s["lemma"]) }
+  }
+  words = []
+  for s in slots {
+  if str(s["letter"]) == "P" {
+  words.push(lm_inflect(str(s["lemma"]), lm_verb_gram(d, str(s["num"]), subj)))
+  continue
+  }
+  case = lm_case(d, s, verb)
+  num = str(s["num"])
+  if num != "pl" { num = "sg" }
+  if str(s["prep"]) != "" { words.push(str(s["prep"])) }
+  agr = case + "_" + num
+  if num == "sg" { agr = agr + "_" + lm_gender(d, str(s["lemma"])) }
+  for m in s["mods"] { words.push(lm_inflect(str(m), agr)) }
+  words.push(lm_inflect(str(s["lemma"]), case + "_" + num))
+  }
+  if words.len == 0 { return "" }
+  text = words.join(" ")
+  return text.slice(0, 1).upper() + text.slice(1, text.len) + "."
+
+F13 lm_style d:any text:str -> str ; стилистика предложения по окраске слов слоя n (ln_lex_fallback): больше всего слов какой окраски — та и стиль; все нейтральные — нейтральное
+  t = text.lower()
+  for mark in ".,!?;:—«»\"" { t = t.replace(mark, " ") }
+  counts = {}
+  for token in t.split(" ") {
+  w = str(token).trim()
+  if w == "" { continue }
+  lemma = w
+  pr = rita_port("word", {word: w})
+  if pr.len > 0 { lemma = str(pr[0].get_or("lemma", w)) }
+  reg = str(ln_lex_fallback(d, lemma).get_or("register", ""))
+  if reg == "" or reg == "?" or reg.index("нейтр") >= 0 { continue }
+  counts[reg] = int(counts.get_or(reg, 0)) + 1
+  }
+  best = ""
+  n = 0
+  for k in counts.keys() { if int(counts[k]) > n { n = int(counts[k]); best = k } }
+  if best == "" { return "нейтральное" }
+  return best
+
+F14 lm_remember d:any session:str text:str source:str -> map ; запомнить предложение шифром второго поколения (lm2_encode, восстановление дословное): запись в rita_ling_m_memory и счёт конструкции в rita_ling_m_construction (временная память Риты)
+  e = lm2_encode(d, text)
+  if str(e["cipher"]) == "" { return e }
+  style = lm_style(d, text)
+  db_exec(d, "INSERT INTO rita_ling_m_memory (session, cipher, ckey, style, source) VALUES (?, ?, ?, ?, ?)", [session, str(e["cipher"]), str(e["ckey"]), style, source])
+  old = db_query(d, "SELECT seen FROM rita_ling_m_construction WHERE ckey = ?", [str(e["ckey"])])
+  if old.len > 0 { db_exec(d, "UPDATE rita_ling_m_construction SET seen = seen + 1 WHERE ckey = ?", [str(e["ckey"])]) }
+  else { db_exec(d, "INSERT INTO rita_ling_m_construction (ckey, seen, example, style) VALUES (?, 1, ?, ?)", [str(e["ckey"]), str(e["cipher"]), style]) }
+  e["style"] = style
+  e["restored"] = lm2_decode(d, str(e["cipher"]))
+  return e
+
+F15 lm_similar d:any ckey:str limit:int -> list ; предложения той же конструкции из памяти, восстановленные правилами
+  out = []
+  for row in db_query(d, "SELECT DISTINCT cipher FROM rita_ling_m_memory WHERE ckey = ? ORDER BY id DESC LIMIT ?", [ckey, limit]) { out.push(lm2_decode(d, str(row["cipher"]))) }
+  return out
+
+F16 lm_vary d:any cipher:str letter:str lemma:str -> str ; та же конструкция с другим словом в группе letter: слово разбирается (лемма и число — «дети» → ребёнок, мн.), окончания всех согласованных слов подстраиваются правилами (старая кошка ловила → старый кот ловил, старые дети ловили)
+  out = []
+  done = false
+  for item in cipher.split(" ") {
+  t = str(item)
+  c = t.index(":")
+  if !done and c >= 0 {
+  head = t.slice(0, c)
+  hl = head
+  if head.index("@") >= 0 { hl = head.slice(0, head.index("@")) }
+  if hl == letter {
+  body = t.slice(c + 1, t.len)
+  dot = body.index(".")
+  tail = ""
+  if dot >= 0 { tail = body.slice(dot, body.len) }
+  given = rita_port("word", {word: lemma})
+  newlemma = lemma
+  if given.len > 0 and str(given[0].get_or("pos", "")) == "NOUN" {
+  newlemma = str(given[0].get_or("lemma", lemma))
+  num = lm_number([str(given[0].get_or("gram", ""))])
+  plus = tail.index("+")
+  mods = ""
+  if plus >= 0 { mods = tail.slice(plus, tail.len) }
+  if letter != "P" { tail = "." + num + mods }
+  }
+  t = head + ":" + newlemma + tail
+  done = true
+  }
+  }
+  out.push(t)
+  }
+  return lm_decode(d, out.join(" "))
+
+F17 lm_say d:any key:str -> str ; слово ответа из rita_ling_m_say
+  q = db_query(d, "SELECT text FROM rita_ling_m_say WHERE key = ?", [key])
+  if q.len > 0 { return str(q[0]["text"]) }
+  return key
+
+F18 m_lm_memory ctx:map -> map ; разговорный вход памяти конструкций: «запомни: предложение» — шифр, конструкция, стиль, восстановление и похожие из памяти; «замени: предложение; S=лемма» — та же конструкция с другим словом; «придумай: предложение» — свои предложения той же конструкции с близкими словами картины мира
+  dbp = str(ctx.get_or("db", ""))
+  text = str(ctx.get_or("text", "")).trim()
+  if dbp == "" or text == "" { return {} }
+  low = text.lower()
+  d = db_open(dbp)
+  if db_query(d, "SELECT name FROM sqlite_master WHERE name = 'rita_ling_m_say'", []).len == 0 { return {} }
+  c = text.index(":")
+  if c < 0 { return {} }
+  cmd = low.slice(0, c).trim()
+  body = text.slice(c + 1, text.len).trim()
+  if db_query(d, "SELECT key FROM rita_ling_m_say WHERE key = 'cmd_remember' AND text = ?", [cmd]).len > 0 {
+  e = lm_remember(d, str(ctx.get_or("session", "chat")), body, "chat")
+  if str(e.get_or("cipher", "")) == "" { return {reply: lm_say(d, "none"), final: true} }
+  lines = [lm_say(d, "cipher") + ": " + str(e["cipher"]), lm_say(d, "construction") + ": " + str(e["ckey"]), lm_say(d, "restored") + ": " + str(e["restored"]), lm_say(d, "rules") + ": " + str(e["derived"]) + " / " + str(int(e["derived"]) + int(e["explicit"])), lm_say(d, "style") + ": " + str(e["style"])]
+  same = lm_similar(d, str(e["ckey"]), 3)
+  if same.len > 1 { lines.push(lm_say(d, "same") + ": " + same.join(" / ")) }
+  return {reply: lines.join("\n"), final: true}
+  }
+  if db_query(d, "SELECT key FROM rita_ling_m_say WHERE key = 'cmd_invent' AND text = ?", [cmd]).len > 0 {
+  e = lm2_encode(d, body)
+  inv = lm2_invent(d, str(e["cipher"]), 3)
+  if inv.len == 0 { return {reply: lm_say(d, "none"), final: true} }
+  return {reply: lm_say(d, "invent") + ":\n" + inv.join("\n"), final: true}
+  }
+  if db_query(d, "SELECT key FROM rita_ling_m_say WHERE key = 'cmd_vary' AND text = ?", [cmd]).len > 0 {
+  sc = body.index(";")
+  if sc < 0 { return {} }
+  sentence = body.slice(0, sc).trim()
+  spec = body.slice(sc + 1, body.len).trim()
+  eq = spec.index("=")
+  if eq < 0 { return {} }
+  e = lm2_encode(d, sentence)
+  return {reply: lm_say(d, "vary") + ": " + lm2_vary(d, str(e["cipher"]), spec.slice(0, eq).trim().upper(), spec.slice(eq + 1, spec.len).trim()), final: true}
+  }
+  return {}
+
+F19 lm2_tokens text:str -> list ; предложение на слова и знаки по порядку: буквы, цифры и дефис внутри слова — слово; пробел — граница; любой другой знак — отдельный элемент
+  out = []
+  cur = ""
+  for ch in text.chars() {
+  low = ch.lower()
+  if "абвгдеёжзийклмнопрстуфхцчшщъыьэюяabcdefghijklmnopqrstuvwxyz0123456789".index(low) >= 0 or (ch == "-" and cur != "") {
+  cur = cur + ch
+  } else {
+  if cur != "" { out.push(cur); cur = "" }
+  if ch.trim() != "" { out.push(ch) }
+  }
+  }
+  if cur != "" { out.push(cur) }
+  return out
+T F19("Кошка, ловит мышь.") = ["Кошка", ",", "ловит", "мышь", "."]
+T F19("Мороз-воевода идёт") = ["Мороз-воевода", "идёт"]
+
+F20 lm2_kind d:any pos:str -> str ; вид места по части речи (rita_ling_m_pos): noun, adj, verb или fixed
+  q = db_query(d, "SELECT kind FROM rita_ling_m_pos WHERE pos = ?", [pos])
+  if q.len > 0 { return str(q[0]["kind"]) }
+  return "fixed"
+
+F21 lm2_case_of gram:str -> str ; падеж из граммемы (acc_pl → acc); глагольная — пусто
+  i = gram.index("_")
+  if i <= 0 { return "" }
+  c = gram.slice(0, i)
+  if "nom gen dat acc ins prep".split(" ").has(c) { return c }
+  return ""
+
+F22 lm2_num_of gram:str -> str ; число из граммемы: _pl — pl, иначе sg
+  if gram.index("_pl") >= 0 { return "pl" }
+  return "sg"
+
+F23 lm2_tense_of gram:str -> str ; время глагола из граммемы: past, np (настоящее или простое будущее), inf, иначе сама граммема
+  if gram.index("past") == 0 { return "past" }
+  if gram == "inf" { return "inf" }
+  if "1s 2s 3s 1p 2p 3p".split(" ").has(gram) { return "np" }
+  return gram
+
+F24 lm2_noun_rule d:any toks:list i:int -> str ; падеж существительного или местоимения по правилам места: подлежащее — им.; после предлога (через определения и наречия) — падеж управления предлога (у предлога с двумя падежами: группа места L — предложный, а после в/на — второй предложный, если у слова есть особая форма: в лесу; иначе первый); дополнение — управление ближайшего глагола, иначе вин.; адресат — дат.; без роли: после глагола (в пределах клаузы) — управление глагола или вин., перед глаголом — им.; иначе пусто (правило может ошибиться без вреда: тогда граммема пишется явно)
+  t = toks[i]
+  role = str(t["role"])
+  if role == "S" { return "nom" }
+  j = i - 1
+  while j >= 0 and j >= i - 3 {
+  u = toks[j]
+  k = str(u["kind"])
+  if k == "punct" or k == "verb" or k == "noun" { break }
+  if k == "fixed" {
+  g = db_query(d, "SELECT gram FROM rita_comm_govern WHERE head = ? AND prep = '' ORDER BY ord, gram", [str(u["text"]).lower()])
+  if g.len > 0 {
+  if role == "L" {
+  for row in g {
+  if str(row["gram"]) == "prep" {
+  if db_query(d, "SELECT prep FROM rita_ling_m_loc_prep WHERE prep = ?", [str(u["text"]).lower()]).len > 0 {
+  lf = lm_inflect(str(t["lemma"]), "loc_sg")
+  if lf != "" and lf != str(t["lemma"]) and lf != lm_inflect(str(t["lemma"]), "prep_sg") { return "loc" }
+  }
+  return "prep"
+  }
+  }
+  }
+  return str(g[0]["gram"])
+  }
+  }
+  j = j - 1
+  }
+  if role == "O" {
+  for k in 1..6 {
+  for jj in [i - k, i + k] {
+  if jj >= 0 and jj < toks.len and str(toks[jj]["kind"]) == "verb" {
+  g = db_query(d, "SELECT gram FROM rita_comm_govern WHERE head = ? AND prep = '' ORDER BY ord LIMIT 1", [str(toks[jj]["lemma"])])
+  if g.len > 0 { return str(g[0]["gram"]) }
+  return "acc"
+  }
+  }
+  }
+  return "acc"
+  }
+  if role == "D" { return "dat" }
+  for k in 1..5 {
+  jl = i - k
+  if jl >= 0 and str(toks[jl]["kind"]) == "punct" { break }
+  if jl >= 0 and str(toks[jl]["kind"]) == "verb" {
+  g = db_query(d, "SELECT gram FROM rita_comm_govern WHERE head = ? AND prep = '' ORDER BY ord LIMIT 1", [str(toks[jl]["lemma"])])
+  if g.len > 0 { return str(g[0]["gram"]) }
+  return "acc"
+  }
+  }
+  for k in 1..5 {
+  jr = i + k
+  if jr >= toks.len or str(toks[jr]["kind"]) == "punct" { break }
+  if str(toks[jr]["kind"]) == "verb" { return "nom" }
+  }
+  return ""
+
+F25 lm2_head d:any toks:list i:int -> int ; существительное, с которым согласуется прилагательное: ближайшее справа (до трёх слов, не через знак и глагол), иначе ближайшее слева (до двух); нет — −1
+  for k in 1..4 {
+  j = i + k
+  if j >= toks.len { break }
+  kd = str(toks[j]["kind"])
+  if kd == "punct" or kd == "verb" { break }
+  if kd == "noun" { return j }
+  }
+  for k in 1..3 {
+  j = i - k
+  if j < 0 { break }
+  kd = str(toks[j]["kind"])
+  if kd == "punct" or kd == "verb" { break }
+  if kd == "noun" { return j }
+  }
+  return -1
+
+F26 lm2_adj_rule d:any toks:list i:int -> str ; граммема прилагательного по его существительному: падеж и число, в ед. ч. ещё род существительного; винительный при одушевлённом мужского рода и во мн. ч. — форма родительного (увидел старого волка); без существительного (слепой и глухой пошли) — как существительное: падеж по правилам места, ед. ч. муж. р.
+  h = lm2_head(d, toks, i)
+  if h < 0 {
+  c0 = lm2_noun_rule(d, toks, i)
+  if c0 == "" { return "" }
+  if str(toks[i].get_or("num", "sg")) == "pl" { return c0 + "_pl" }
+  return c0 + "_sg_m"
+  }
+  hg = str(toks[h].get_or("gram", ""))
+  c = lm2_case_of(hg)
+  if c == "" { return "" }
+  n = lm2_num_of(hg)
+  g = lm_gender(d, str(toks[h]["lemma"]))
+  if c == "acc" and (n == "pl" or g == "m") and lm2_animate(str(toks[h]["lemma"])) { c = "gen" }
+  if n == "pl" { return c + "_pl" }
+  return c + "_sg_" + g
+
+F27 lm2_subject toks:list i:int -> int ; подлежащее глагола: ближайшее слово с ролью S слева, иначе справа; нет такого — ближайшее существительное или местоимение в им. п. слева в пределах клаузы (до знака), затем справа; нет — −1
+  j = i - 1
+  while j >= 0 { if str(toks[j]["role"]) == "S" { return j }; j = j - 1 }
+  for j2 in (i + 1)..toks.len { if str(toks[j2]["role"]) == "S" { return j2 } }
+  j = i - 1
+  while j >= 0 {
+  if str(toks[j]["kind"]) == "punct" and str(toks[j]["text"]) != "—" { break }
+  if str(toks[j]["kind"]) == "noun" and str(toks[j].get_or("gram", "")).index("nom_") == 0 { return j }
+  j = j - 1
+  }
+  for j3 in (i + 1)..toks.len {
+  if str(toks[j3]["kind"]) == "punct" { break }
+  if str(toks[j3]["kind"]) == "noun" and str(toks[j3].get_or("gram", "")).index("nom_") == 0 { return j3 }
+  }
+  return -1
+
+F28 lm2_verb_rule d:any toks:list i:int -> str ; граммема глагола по времени и подлежащему: прошедшее — род и число подлежащего, настоящее и будущее — лицо и число (местоимение — rita_ling_m_person), инфинитив — inf
+  t = toks[i]
+  tense = str(t["tense"])
+  if tense == "inf" { return "inf" }
+  s = lm2_subject(toks, i)
+  if s < 0 { return "" }
+  sg = str(toks[s].get_or("gram", ""))
+  num = lm2_num_of(sg)
+  lemma = str(toks[s]["lemma"])
+  person = 3
+  p = db_query(d, "SELECT person, number FROM rita_ling_m_person WHERE lemma = ?", [lemma])
+  if p.len > 0 { person = int(p[0]["person"]); num = str(p[0]["number"]) }
+  if tense == "past" {
+  if num == "pl" { return "past_pl" }
+  return "past_" + lm_gender(d, lemma)
+  }
+  if tense == "np" {
+  if num == "pl" { return str(person) + "p" }
+  return str(person) + "s"
+  }
+  return ""
+
+F29 lm2_rule d:any toks:list i:int -> str ; предсказание граммемы места по правилам его вида (существительное — падеж и число, прилагательное — согласование, глагол — по подлежащему)
+  k = str(toks[i]["kind"])
+  if k == "noun" {
+  c = lm2_noun_rule(d, toks, i)
+  if c == "" { return "" }
+  return c + "_" + str(toks[i].get_or("num", "sg"))
+  }
+  if k == "adj" { return lm2_adj_rule(d, toks, i) }
+  if k == "verb" { return lm2_verb_rule(d, toks, i) }
+  return ""
+
+F30 lm2_encode d:any text:str -> map ; шифр второго поколения: каждое слово — место (роль:лемма, число .pl, прилагательное .a, время .past/.np/.inf, явная граммема !… только если правило её не выводит, !граммема=форма — форма, которую правила словоизменения не строят, ^ — заглавная буква, и у первого слова: восстановление дословное), неизменяемые слова =слово, знаки как есть; derived — сколько граммем вывели правила, explicit — сколько записано явно; ckey — скелет конструкции: роли главных групп (S, P, O, D, L, X …) и предлоги по порядку, без определений, наречий, частиц и знаков, повторы подряд сливаются
+  parsed = rita_port("sentence", {text: text})
+  readings = parsed.get_or("readings", [])
+  roles = {}
+  for np in parsed.get_or("nps", []) {
+  h = str(np.get_or("head", ""))
+  if h != "" and !roles.has(h) { roles[h] = lm_letter(d, str(np.get_or("role", "other"))) }
+  }
+  toks = []
+  ri = 0
+  first = true
+  for w in lm2_tokens(text) {
+  low = str(w).lower()
+  if low.chars().len == 1 and "абвгдеёжзийклмнопрстуфхцчшщъыьэюяabcdefghijklmnopqrstuvwxyz0123456789".index(low) < 0 {
+  toks.push({kind: "punct", text: w, role: "", lemma: ""})
+  continue
+  }
+  rd = {}
+  k2 = ri
+  while k2 < readings.len {
+  if str(readings[k2].get_or("word", "")).lower() == low { rd = readings[k2]; ri = k2 + 1; break }
+  k2 = k2 + 1
+  }
+  pos = str(rd.get_or("pos", ""))
+  kind = lm2_kind(d, pos)
+  lemma = str(rd.get_or("lemma", low)).lower()
+  cap = str(w).slice(0, 1) != str(w).slice(0, 1).lower()
+  first = false
+  if kind == "fixed" or rd.len == 0 { toks.push({kind: "fixed", text: w, role: "", lemma: low}); continue }
+  grams = rd.get_or("gram", [])
+  role = "-"
+  if roles.has(lemma) and str(roles[lemma]) != "" { role = str(roles[lemma]); roles[lemma] = "" }
+  if kind == "verb" { role = "P" }
+  g0 = ""
+  if grams.len > 0 { g0 = str(grams[0]) }
+  toks.push({kind: kind, text: w, role: role, lemma: lemma, grams: grams, gram: g0, num: lm2_num_of(g0), tense: lm2_tense_of(g0), cap: cap})
+  }
+  derived = 0
+  explicit = 0
+  for phase in ["noun", "adj", "verb"] {
+  for i in 0..toks.len {
+  if str(toks[i]["kind"]) != phase { continue }
+  preds = []
+  if phase == "noun" {
+  cn = lm2_noun_rule(d, toks, i)
+  if cn != "" { preds = [cn + "_" + str(toks[i]["num"]), cn + "_sg", cn + "_pl"] }
+  } else {
+  p1 = lm2_rule(d, toks, i)
+  if p1 != "" { preds = [p1] }
+  }
+  ok = false
+  for pred in preds {
+  if ok { break }
+  if toks[i]["grams"].has(pred) and lm2_same(lm2_form(d, toks, i, pred), str(toks[i]["text"])) {
+  ok = true
+  toks[i]["gram"] = pred
+  }
+  }
+  if !ok and toks[i]["grams"].len > 0 { toks[i]["gram"] = str(toks[i]["grams"][0]) }
+  toks[i]["explicit"] = !ok
+  if ok { derived = derived + 1 } else { explicit = explicit + 1 }
+  if phase == "noun" { toks[i]["num"] = lm2_num_of(str(toks[i]["gram"])) }
+  }
+  }
+  parts = []
+  keys = []
+  for t in toks {
+  k = str(t["kind"])
+  if k == "punct" { parts.push(str(t["text"])); continue }
+  if k == "fixed" {
+  parts.push("=" + str(t["text"]))
+  if db_query(d, "SELECT head FROM rita_comm_govern WHERE head = ? AND prep = '' LIMIT 1", [str(t["text"]).lower()]).len > 0 { keys.push(str(t["text"]).lower()) }
+  continue
+  }
+  item = str(t["role"]) + ":" + str(t["lemma"])
+  if (k == "noun" or k == "adj") and lm2_num_of(str(t["gram"])) == "pl" { item = item + ".pl" }
+  if k == "adj" { item = item + ".a" }
+  if k == "verb" { item = item + "." + str(t["tense"]) }
+  if t["explicit"] and !lm2_same(lm_inflect(str(t["lemma"]), str(t["gram"])), str(t["text"])) { item = item + "!" + str(t["gram"]) + "=" + str(t["text"]).lower() }
+  else { if t["explicit"] { item = item + "!" + str(t["gram"]) } }
+  if t["cap"] { item = item + "^" }
+  parts.push(item)
+  if k == "verb" { keys.push("P") }
+  else { if k == "noun" and str(t["role"]) != "-" { keys.push(str(t["role"])) } }
+  }
+  skel = []
+  for kk in keys { if skel.len == 0 or str(skel[skel.len - 1]) != str(kk) { skel.push(kk) } }
+  return {cipher: parts.join(" "), ckey: skel.join(" "), derived: derived, explicit: explicit}
+
+F31 lm2_decode d:any cipher:str -> str ; извлечение шифра второго поколения: места по порядку; граммемы, которых нет в шифре, выводят правила (сначала существительные, затем прилагательные по ним, затем глаголы по подлежащему); знаки — слитно по rita_ling_m_glue
+  toks = []
+  for item in cipher.split(" ") {
+  it = str(item)
+  if it == "" { continue }
+  if str(it).slice(0, 1) == "=" { toks.push({kind: "fixed", text: it.slice(1, it.len), role: "", lemma: it.slice(1, it.len).lower()}); continue }
+  c = it.index(":")
+  if c <= 0 { toks.push({kind: "punct", text: it, role: "", lemma: ""}); continue }
+  role = it.slice(0, c)
+  body = it.slice(c + 1, it.len)
+  cap = false
+  if body.slice(body.len - 1, body.len) == "^" { cap = true; body = body.slice(0, body.len - 1) }
+  literal = ""
+  gram = ""
+  b = body.index("!")
+  if b >= 0 {
+  ex = body.slice(b + 1, body.len)
+  body = body.slice(0, b)
+  eq = ex.index("=")
+  if eq >= 0 { literal = ex.slice(eq + 1, ex.len); gram = ex.slice(0, eq) } else { gram = ex }
+  }
+  parts = body.split(".")
+  lemma = str(parts[0])
+  num = "sg"
+  tense = ""
+  kind = "noun"
+  if role == "P" { kind = "verb" }
+  for pi in 1..parts.len {
+  x = str(parts[pi])
+  if x == "pl" { num = "pl" } else { if x == "a" { kind = "adj" } else { tense = x } }
+  }
+  toks.push({kind: kind, text: literal, role: role, lemma: lemma, num: num, tense: tense, gram: gram, cap: cap, given: gram != "" or literal != ""})
+  }
+  for phase in ["noun", "adj", "verb"] {
+  for i in 0..toks.len {
+  if str(toks[i]["kind"]) != phase or toks[i]["given"] { continue }
+  toks[i]["gram"] = lm2_rule(d, toks, i)
+  }
+  }
+  out = ""
+  glue_next = false
+  first = true
+  ti = -1
+  for t in toks {
+  ti = ti + 1
+  k = str(t["kind"])
+  word = str(t["text"])
+  if k != "punct" and k != "fixed" and word == "" {
+  if t["given"] { word = lm_inflect(str(t["lemma"]), str(t["gram"])) } else { word = lm2_form(d, toks, ti, str(t["gram"])) }
+  }
+  if k != "punct" and k != "fixed" and t["cap"] { word = word.slice(0, 1).upper() + word.slice(1, word.len) }
+  if k != "punct" { first = false }
+  side = ""
+  if k == "punct" {
+  q = db_query(d, "SELECT side FROM rita_ling_m_glue WHERE sign = ?", [word])
+  if q.len > 0 { side = str(q[0]["side"]) }
+  }
+  if out == "" or side == "left" or glue_next { out = out + word } else { out = out + " " + word }
+  glue_next = side == "right"
+  }
+  return out
+
+F32 lm2_sentences text:str -> list ; текст книги на предложения: конец — . ! ? или … (знак остаётся в предложении); заголовки без знака в конце строки отбрасываются; переносы строк внутри абзаца — пробел
+  out = []
+  for para in text.replace("\r", "").split("\n\n") {
+  p = str(para).replace("\n", " ").trim()
+  if p == "" { continue }
+  cur = ""
+  for ch in p.chars() {
+  cur = cur + ch
+  if ".!?…".index(ch) >= 0 {
+  s = cur.trim()
+  if s.chars().len > 3 { out.push(s) }
+  cur = ""
+  }
+  }
+  }
+  return out
+
+F33 lm2_animate lemma:str -> bool ; одушевлённое ли существительное (признак anim разбора порта word)
+  for r in rita_port("word", {word: lemma}) { if str(r.get_or("anim", "")) == "1" { return true } }
+  return false
+
+F34 lm2_form d:any toks:list i:int gram:str -> str ; форма места по лемме и граммеме правилами словоизменения; местоимение третьего лица сразу после предлога получает н- (rita_ling_m_n_pron: к нему, за ним, от неё)
+  f = lm_inflect(str(toks[i]["lemma"]), gram)
+  if i > 0 and str(toks[i - 1]["kind"]) == "fixed" and db_query(d, "SELECT lemma FROM rita_ling_m_n_pron WHERE lemma = ?", [str(toks[i]["lemma"])]).len > 0 {
+  pq = db_query(d, "SELECT gram FROM rita_comm_govern WHERE head = ? AND prep = '' LIMIT 1", [str(toks[i - 1]["text"]).lower()])
+  if pq.len > 0 and str(gram).index("nom") != 0 and f.slice(0, 1) != "н" { f = "н" + f }
+  }
+  return f
+
+F35 lm2_same a:str b:str -> bool ; одна ли форма: без учёта регистра, ё = е
+  return a.lower().replace("ё", "е") == b.lower().replace("ё", "е")
+
+F36 lm2_vary d:any cipher:str letter:str word:str -> str ; та же конструкция с другим словом в первом месте с ролью letter: слово разбирается (лемма, число), его граммема выводится правилами места, а все согласованные с ним слова (прилагательные, глагол) перестраиваются при извлечении
+  given = rita_port("word", {word: word})
+  lemma = word.lower()
+  num = "sg"
+  if given.len > 0 {
+  lemma = str(given[0].get_or("lemma", lemma)).lower()
+  num = lm2_num_of(str(given[0].get_or("gram", "")))
+  }
+  out = []
+  done = false
+  for item in cipher.split(" ") {
+  it = str(item)
+  c = it.index(":")
+  if !done and c > 0 and it.slice(0, c) == letter {
+  body = it.slice(c + 1, it.len)
+  cap = ""
+  if body.slice(body.len - 1, body.len) == "^" { cap = "^" }
+  marks = ""
+  if body.index(".a") >= 0 { marks = ".a" }
+  if letter == "P" {
+  dot = body.index(".")
+  tense = "np"
+  if dot >= 0 {
+  rest = body.slice(dot + 1, body.len)
+  e2 = rest.index("!")
+  if e2 >= 0 { rest = rest.slice(0, e2) }
+  if rest.slice(rest.len - 1, rest.len) == "^" { rest = rest.slice(0, rest.len - 1) }
+  tense = rest
+  }
+  out.push(letter + ":" + lemma + "." + tense + cap)
+  } else {
+  pl = ""
+  if num == "pl" { pl = ".pl" }
+  out.push(letter + ":" + lemma + pl + marks + cap)
+  }
+  done = true
+  continue
+  }
+  out.push(it)
+  }
+  return lm2_decode(d, out.join(" "))
+
+F37 lm2_read_book d:any dir:str session:str limit:int -> map ; чтение книги в память конструкций: файлы .txt по порядку → предложения → шифры второго поколения (lm_remember, источник book:<файл>); limit — предел предложений (0 — все); итог — предложения, конструкции, доля граммем по правилам
+  n = 0
+  der = 0
+  expl = 0
+  for name in list_dir(dir).sorted() {
+  f = str(name)
+  if f.index(".txt") < 0 { continue }
+  for snt in lm2_sentences(read_text(dir + "/" + f)) {
+  if limit > 0 and n >= limit { break }
+  e = lm_remember(d, session, str(snt), "book:" + f)
+  der = der + int(e.get_or("derived", 0))
+  expl = expl + int(e.get_or("explicit", 0))
+  n = n + 1
+  }
+  }
+  kinds = db_query(d, "SELECT count(*) AS c FROM rita_ling_m_construction", [])
+  return {sentences: n, constructions: int(kinds[0]["c"]), derived: der, explicit: expl}
+
+F38 lm2_siblings d:any lemma:str -> list ; близкие слова по картине мира: имена понятий с общим родом (is_a, кроме слишком общих rita_ling_m_generic) того же рода и одушевлённости; до 30
+  ids = []
+  for c in db_query(d, "SELECT id FROM rita_concept WHERE head = ? AND mods = ''", [lemma]) { ids.push(str(c["id"])) }
+  if ids.len == 0 { return [] }
+  g0 = lm_gender(d, lemma)
+  a0 = lm2_animate(lemma)
+  out = []
+  seen = {}
+  for id in ids {
+  for r in db_query(d, "SELECT obj FROM rita_relation WHERE subj = ? AND rel = 'is_a'", [id]) {
+  genus = str(r["obj"])
+  if db_query(d, "SELECT genus FROM rita_ling_m_generic WHERE genus = ?", [genus]).len > 0 { continue }
+  for row in db_query(d, "SELECT DISTINCT c.head FROM rita_relation r2 JOIN rita_concept c ON c.id = r2.subj WHERE r2.rel = 'is_a' AND r2.obj = ? AND c.mods = '' LIMIT 80", [genus]) {
+  h = str(row["head"]).lower()
+  if h == lemma or seen.has(h) or h.index(" ") >= 0 { continue }
+  seen[h] = true
+  pr = rita_port("word", {word: h})
+  if pr.len == 0 or str(pr[0].get_or("pos", "")) != "NOUN" { continue }
+  if lm_gender(d, h) != g0 or lm2_animate(h) != a0 { continue }
+  out.push(h)
+  if out.len >= 30 { return out }
+  }
+  }
+  }
+  return out
+
+F39 lm2_invent d:any cipher:str limit:int -> list ; свои предложения по конструкции: в шифре по очереди заменяются подлежащее, дополнение и место близкими словами картины мира (lm2_siblings: тот же род, одушевлённость, общий род понятий); окончания всех согласованных слов выводят правила при извлечении; слово, которое уже есть в предложении, не подставляется (заяц увидел зайца); повторы и исходное отбрасываются
+  original = lm2_decode(d, cipher)
+  present = {}
+  for item in cipher.split(" ") {
+  it = str(item)
+  c0 = it.index(":")
+  if c0 > 0 {
+  b0 = it.slice(c0 + 1, it.len)
+  st0 = b0.len
+  for mark in [".", "!", "^"] { m0 = b0.index(mark); if m0 >= 0 and m0 < st0 { st0 = m0 } }
+  present[b0.slice(0, st0)] = true
+  }
+  }
+  out = []
+  for letter in ["S", "O", "L", "D"] {
+  lemma = ""
+  for item in cipher.split(" ") {
+  it = str(item)
+  c = it.index(":")
+  if lemma == "" and c > 0 and it.slice(0, c) == letter {
+  body = it.slice(c + 1, it.len)
+  stop = body.len
+  for mark in [".", "!", "^"] { m = body.index(mark); if m >= 0 and m < stop { stop = m } }
+  lemma = body.slice(0, stop)
+  }
+  }
+  if lemma == "" { continue }
+  for sib in lm2_siblings(d, lemma) {
+  if present.has(str(sib)) { continue }
+  v = lm2_vary(d, cipher, letter, str(sib))
+  if v != original and !out.has(v) { out.push(v) }
+  if out.len >= limit { return out }
+  }
+  }
+  return out

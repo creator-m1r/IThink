@@ -1,0 +1,37 @@
+-- Начальные формы предметов учёта для речи («запись: книга», а не «книг»).
+UPDATE rc_code_word SET label = 'книга' WHERE stem = 'книг' AND kind = 'noun';
+UPDATE rc_code_word SET label = 'задача' WHERE stem = 'задач' AND kind = 'noun';
+UPDATE rc_code_word SET label = 'дело' WHERE stem = 'дел=' AND kind = 'noun';
+UPDATE rc_code_word SET label = 'дело' WHERE stem = 'дела=' AND kind = 'noun';
+UPDATE rc_code_word SET label = 'контакт' WHERE stem = 'контакт' AND kind = 'noun';
+UPDATE rc_code_word SET label = 'товар' WHERE stem = 'товар' AND kind = 'noun';
+UPDATE rc_code_word SET label = 'заказ' WHERE stem = 'заказ' AND kind = 'noun';
+UPDATE rc_code_word SET label = 'студент' WHERE stem = 'студент' AND kind = 'noun';
+UPDATE rc_code_word SET label = 'сотрудник' WHERE stem = 'сотрудник' AND kind = 'noun';
+UPDATE rc_code_word SET label = 'фильм' WHERE stem = 'фильм' AND kind = 'noun';
+UPDATE rc_code_word SET label = 'заметка' WHERE stem = 'заметк' AND kind = 'noun';
+UPDATE rc_code_word SET label = 'покупка' WHERE stem = 'покупк' AND kind = 'noun';
+UPDATE rc_code_word SET label = 'расход' WHERE stem = 'расход' AND kind = 'noun';
+UPDATE rc_code_word SET label = 'клиент' WHERE stem = 'клиент' AND kind = 'noun';
+UPDATE rc_code_word SET label = 'автомобиль' WHERE stem = 'автомобил' AND kind = 'noun';
+UPDATE rc_code_word SET label = 'машина' WHERE stem = 'машин' AND kind = 'noun';
+UPDATE rc_code_word SET label = 'рецепт' WHERE stem = 'рецепт' AND kind = 'noun';
+UPDATE rc_code_word SET label = 'событие' WHERE stem = 'событи' AND kind = 'noun';
+UPDATE rc_code_word SET label = 'проект' WHERE stem = 'проект' AND kind = 'noun';
+UPDATE rc_code_word SET label = 'деталь' WHERE stem = 'детал' AND kind = 'noun';
+UPDATE rc_code_word SET label = 'пользователь' WHERE stem = 'пользовател' AND kind = 'noun';
+UPDATE rc_code_word SET label = 'песня' WHERE stem = 'песн' AND kind = 'noun';
+UPDATE rc_code_word SET label = 'игра' WHERE stem = 'игр' AND kind = 'noun';
+UPDATE rc_code_word SET label = 'оборудование' WHERE stem = 'оборудовани' AND kind = 'noun';
+UPDATE rc_code_word SET label = 'инструмент' WHERE stem = 'инструмент' AND kind = 'noun';
+-- Слова вида проекта в начальной форме: название проекта — «Учёт книг», а не «Учёта книг».
+UPDATE rc_code_word SET label = 'учёт' WHERE stem IN ('учёт', 'учет') AND kind = 'arch';
+UPDATE rc_code_word SET label = 'каталог' WHERE stem = 'каталог' AND kind = 'arch';
+UPDATE rc_code_word SET label = 'менеджер' WHERE stem = 'менеджер' AND kind = 'arch';
+UPDATE rc_code_word SET label = 'журнал' WHERE stem = 'журнал' AND kind = 'arch';
+UPDATE rc_code_word SET label = 'реестр' WHERE stem = 'реестр' AND kind = 'arch';
+UPDATE rc_code_word SET label = 'картотека' WHERE stem = 'картотек' AND kind = 'arch';
+UPDATE rc_code_word SET label = 'трекер' WHERE stem = 'трекер' AND kind = 'arch';
+UPDATE rc_code_word SET label = 'органайзер' WHERE stem = 'органайзер' AND kind = 'arch';
+UPDATE rc_code_word SET label = 'записная книжка:' WHERE stem = 'записн' AND kind = 'arch';
+UPDATE rc_code_word SET label = 'ежедневник:' WHERE stem = 'ежедневник' AND kind = 'arch';

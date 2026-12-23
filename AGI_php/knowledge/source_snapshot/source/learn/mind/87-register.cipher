@@ -1,0 +1,86 @@
+@ mind_register_reply.php
+A dl_register_of
+F1 rg_tokens text:str -> list ; текст → части по порядку: слова (буквы и дефис внутри) и промежутки между ними; склейка частей даёт исходный текст
+  out = []
+  cur = ""
+  word = false
+  for ch in text.chars() {
+  isw = regex_find("[а-яёА-ЯЁa-zA-Z]", ch) != "" or (ch == "-" and word and cur != "")
+  if isw != word and cur != "" {
+  out.push(cur)
+  cur = ""
+  }
+  word = isw
+  cur = cur + ch
+  }
+  if cur != "" { out.push(cur) }
+  return out
+F2 rg_case w:str form:str -> str ; написание как у исходного слова: заглавная первая буква сохраняется
+  if form == "" { return w }
+  f = w.slice(0, 1)
+  if f != f.lower() { return form.slice(0, 1).upper() + form.slice(1, form.len) }
+  return form
+F3 rg_word w:str prev:str prevprev:str lem:map grm:map past:map prepc:map -> str ; слово ответа → форма на «вы» по данным rita_talk_register_map: местоимение — та же граммема у парной леммы (после предлога из prep_case — предложный падеж), глагол — парная граммема, прошедшее время после «ты» — множественное число; не меняется — пусто
+  rs = rita_port("word", {word: w.lower()})
+  if rs.len == 0 { return "" }
+  for r in rs {
+  l = str(r.get_or("lemma", ""))
+  g = str(r.get_or("gram", ""))
+  if lem.has(l) {
+  gg = g
+  if prepc.has(prev.lower()) {
+  for r2 in rs {
+  if str(r2.get_or("gram", "")).index("prep") == 0 { gg = str(r2.get_or("gram", "")) }
+  }
+  }
+  f = str(rita_port("word", {word: "", lemma: str(lem[l]), gram: gg}).get_or("form", ""))
+  if f != "" { return f }
+  }
+  if str(r.get_or("pos", "")) == "VERB" and grm.has(g) {
+  f = str(rita_port("word", {word: "", lemma: l, gram: str(grm[g])}).get_or("form", ""))
+  if f != "" { return f }
+  }
+  if str(r.get_or("pos", "")) == "VERB" and g.index("past_") == 0 and (past.has(prev.lower()) or past.has(prevprev.lower())) {
+  key = prev.lower()
+  if !past.has(key) { key = prevprev.lower() }
+  f = str(rita_port("word", {word: "", lemma: l, gram: str(past[key])}).get_or("form", ""))
+  if f != "" { return f }
+  }
+  }
+  return ""
+F4 m_zzr_register ctx:map -> map ; проверяющий стадии reply (D-608m): собеседник выбрал обращение на «вы» (rita_talk_register = formal) — ответ Риты переводится на «вы» по словам; иначе не трогает
+  dbp = str(ctx.get_or("db", ""))
+  if dbp == "" { return {} }
+  d = db_open(dbp)
+  if dl_register_of(d, str(ctx.get_or("session", ""))) != "formal" { return {} }
+  if db_query(d, "SELECT name FROM sqlite_master WHERE name = 'rita_talk_register_map'", []).len == 0 { return {} }
+  lem = {}
+  grm = {}
+  past = {}
+  prepc = {}
+  for r in db_query(d, "SELECT kind, a, b FROM rita_talk_register_map", []) {
+  k = str(r["kind"])
+  if k == "lemma" { lem[str(r["a"])] = str(r["b"]) }
+  if k == "gram" { grm[str(r["a"])] = str(r["b"]) }
+  if k == "past_subject" { past[str(r["a"])] = str(r["b"]) }
+  if k == "prep_case" { prepc[str(r["a"])] = "1" }
+  }
+  reply = str(ctx.get_or("reply", ""))
+  ts = F1(reply)
+  out = []
+  prev = ""
+  prevprev = ""
+  n = 0
+  for t in ts {
+  if regex_find("[а-яёА-ЯЁ]", t) != "" {
+  f = F3(t, prev, prevprev, lem, grm, past, prepc)
+  if f != "" {
+  out.push(F2(t, f))
+  n = n + 1
+  } else { out.push(t) }
+  prevprev = prev
+  prev = t
+  } else { out.push(t) }
+  }
+  if n == 0 { return {} }
+  return {reply: out.join(""), note: "на «вы»: слов " + str(n)}

@@ -1,0 +1,39 @@
+@ mind_ling_n_origin.php
+
+F1 ln_origin_norm word:str -> str ; нормализовать слово для поиска происхождения
+  out = str(word).lower().trim().replace("ё", "е")
+  while out.len > 0 and ".,!?;:()[]{}«»\"'".index(out.slice(out.len - 1, out.len)) >= 0 { out = out.slice(0, out.len - 1) }
+  while out.len > 0 and ".,!?;:()[]{}«»\"'".index(out.slice(0, 1)) >= 0 { out = out.slice(1, out.len) }
+  return out
+
+F2 ln_origin d:any word:str -> map ; происхождение слова и признаки заимствования из собственного справочника
+  w = F1(word)
+  if w == "" { return {word: "", origin: "unknown", lang: "", signs: [], usage: {}} }
+  rows = db_query(d, "SELECT word, origin, lang, signs, example FROM rita_ling_n_origin WHERE word = ? LIMIT 1", [w])
+  if rows.len == 0 { return {word: w, origin: "unknown", lang: "", signs: [], usage: {}} }
+  row = rows[0]
+  signs = []
+  for sign in str(row["signs"]).split(";") { if str(sign).trim() != "" { signs.push(str(sign).trim()) } }
+  usage = {}
+  usages = db_query(d, "SELECT sphere, register, example FROM rita_ling_n_usage WHERE word = ? LIMIT 1", [w])
+  if usages.len > 0 { usage = {sphere: str(usages[0]["sphere"]), register: str(usages[0]["register"]), example: str(usages[0]["example"])} }
+  return {word: str(row["word"]), origin: str(row["origin"]), lang: str(row["lang"]), signs: signs, example: str(row["example"]), usage: usage}
+T ln_origin(db_open(":memory:"), "град") = {word: "град", origin: "старославянизм", lang: "старославянский", signs: ["неполногласие"], example: "древний град", usage: {}}
+T ln_origin(db_open(":memory:"), "экран") = {word: "экран", origin: "заимствованное", lang: "французский", signs: ["начальное э"], example: "экран монитора", usage: {}}
+
+F3 ln_origin_code d:any unit:map -> list ; строка ассемблера происхождения слова с языком и признаками
+  if str(unit.get_or("kind", "word")) != "word" { return [] }
+  label = str(unit.get_or("label", "w1"))
+  info = F2(d, str(unit.get_or("text", "")))
+  if str(info.get_or("origin", "unknown")) == "unknown" { return [] }
+  signs = str(info.get_or("signs", []).join("; "))
+  return ["LEX " + label + ", " + str(info["word"]) + ", " + str(info["origin"]) + ", " + str(info["lang"]) + ", " + signs]
+T ln_origin_code(db_open(":memory:"), {kind: "word", label: "w1", text: "град"}) = ["LEX w1, град, старославянизм, старославянский, неполногласие"]
+T ln_origin_code(db_open(":memory:"), {kind: "word", label: "w1", text: "изба"}) = ["LEX w1, изба, исконное, восточнославянский, " ]
+
+F4 m_ln_origin ctx:map -> map ; разговорный вход для происхождения и сферы употребления слова
+  dbp = str(ctx.get_or("db", ""))
+  if dbp == "" { return {} }
+  d = db_open(dbp)
+  word = str(ctx.get_or("word", ctx.get_or("text", "")))
+  return {origin: F2(d, word), code: F3(d, {kind: "word", label: str(ctx.get_or("label", "w1")), text: word})}

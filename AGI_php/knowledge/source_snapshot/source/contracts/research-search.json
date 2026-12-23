@@ -1,0 +1,60 @@
+{
+  "name": "research-search",
+  "version": 1,
+  "provider": "RitaSearchGateway::search",
+  "area": "исследование",
+  "consumers": ["ResearchSearchPort"],
+  "about": "Результат шлюза исследовательского поиска research-search/1 (Rita/ai-engineer/37 §2, f10-2-1): рамка вопроса, запросы на русском и английском, состояние провайдеров, найденные результаты с провайдером, доверием и местоположением, признак кэша и израсходованный бюджет. Провайдеры и пределы — строки rita_search_provider и rita_order, ответы кэшируются в rita_search_cache, вызовы пишутся в rita_search_call и rita_search_result.",
+  "shape": {
+    "type": "object",
+    "fields": {
+      "schema": {"type": "string"},
+      "id": {"type": "string"},
+      "frame": {"type": "object", "fields": {
+        "question": {"type": "string"},
+        "subject": {"type": "string"},
+        "predicate": {"type": "string"},
+        "terms": {"type": "list", "items": {"type": "string"}},
+        "langs": {"type": "list", "items": {"type": "string"}}
+      }},
+      "queries": {"type": "list", "items": {"type": "object", "fields": {
+        "lang": {"type": "string"},
+        "text": {"type": "string"},
+        "concept": {"type": "string"},
+        "pattern": {"type": "string"}
+      }}},
+      "providers": {"type": "list", "items": {"type": "object", "fields": {
+        "id": {"type": "string"},
+        "kind": {"type": "string"},
+        "trust": {"type": "number"},
+        "langs": {"type": "list", "items": {"type": "string"}},
+        "status": {"type": "enum", "values": ["ok", "skipped"]},
+        "reason": {"type": "string"},
+        "queries": {"type": "int"},
+        "results": {"type": "int"},
+        "cached": {"type": "bool"}
+      }}},
+      "results": {"type": "list", "items": {"type": "object", "fields": {
+        "provider_id": {"type": "string"},
+        "lang": {"type": "string"},
+        "query": {"type": "string"},
+        "title": {"type": "string"},
+        "locator": {"type": "string"},
+        "snippet": {"type": "string"},
+        "kind": {"type": "string"},
+        "trust": {"type": "number"},
+        "rank": {"type": "int"}
+      }}},
+      "found": {"type": "int"},
+      "cached": {"type": "bool"},
+      "budget": {"type": "object", "fields": {
+        "requests": {"type": "int"},
+        "cached_calls": {"type": "int"},
+        "max_queries": {"type": "int"},
+        "limit": {"type": "int"},
+        "minute_window_s": {"type": "int"}
+      }},
+      "at": {"type": "string"}
+    }
+  }
+}

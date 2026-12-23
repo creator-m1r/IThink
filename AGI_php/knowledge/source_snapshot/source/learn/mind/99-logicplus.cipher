@@ -1,0 +1,244 @@
+@ mind_logicplus.php
+A tl_lem
+A lc_cid
+A lc_head
+A wp_solve
+A tm_solve
+A tm_reply
+A dl_say
+A tl_judg
+A lc_truth
+F1 lp_neg p:str -> str ; отрицание простого высказывания словами: «не» снимается, если есть; иначе ставится перед сказуемым (первым глаголом или кратким прилагательным по словарю: «вода не кипит», «квадрат не круглый»); сказуемого нет — «неверно, что …»
+  t = p.trim()
+  if t.lower().index("не ") == 0 { return t.slice(3, t.len).trim() }
+  k = (" " + t.lower() + " ").index(" не ")
+  if k >= 0 { return (t.slice(0, k) + " " + t.slice(k + 3, t.len)).trim() }
+  ws = t.split(" ")
+  for i in 0..ws.len {
+  rs = rita_port("word", {word: str(ws[i]).lower()})
+  if rs.len > 0 {
+  pos = str(rs[0].get_or("pos", ""))
+  if pos == "VERB" or (pos == "ADJ" and i > 0) {
+  out = []
+  for j in 0..ws.len {
+  if j == i { out.push("не") }
+  out.push(str(ws[j]))
+  }
+  return out.join(" ")
+  }
+  }
+  }
+  return "неверно, что " + t
+F2 lp_modal d:any text:str -> map ; модальное суждение (Ивин «Строгий мир логики»): слово модальности из данных rita_logic_modal (необходимо, возможно, невозможно, случайно) и само высказывание; {ok, mode, p}
+  t = text.trim()
+  low = t.lower().replace("ё", "е")
+  for r in db_query(d, "SELECT word, mode FROM rita_logic_modal ORDER BY length(word) DESC", []) {
+  w = str(r["word"])
+  if low.index(w) == 0 {
+  rest = t.slice(w.len, t.len).trim()
+  if regex_find("^[,:]", rest) != "" { rest = rest.slice(1, rest.len).trim() }
+  if regex_find("(?i)^что ", rest) != "" { rest = rest.slice(4, rest.len).trim() }
+  if regex_find("[.?!]$", rest) != "" { rest = rest.slice(0, rest.len - 1) }
+  if rest != "" { return {ok: true, mode: str(r["mode"]), prop: rest} }
+  }
+  }
+  return {ok: false}
+F3 lp_down d:any id:str -> list ; все виды понятия вниз по is_a (обход в ширину, не глубже 4 ступеней и не больше 300 понятий)
+  seen = {}
+  out = []
+  front = [id]
+  depth = 0
+  while front.len > 0 and depth < 4 and out.len < 300 {
+  nf = []
+  for x in front {
+  for r in db_query(d, "SELECT subj FROM rita_relation WHERE obj = ? AND rel = 'is_a' AND polarity = '+' LIMIT 200", [str(x)]) {
+  s = str(r["subj"])
+  if !seen.has(s) {
+  seen[s] = 1
+  out.push(s)
+  nf.push(s)
+  }
+  }
+  }
+  front = nf
+  depth = depth + 1
+  }
+  return out
+F4 lp_has d:any id:str prop:str -> str ; есть ли у понятия признак или умение по картине мира: «1» — да (can, has_quality, has_part), «0» — нет (cannot или отрицательная связь), «?» — неизвестно
+  if db_query(d, "SELECT 1 FROM rita_relation WHERE subj = ? AND obj = ? AND rel = 'cannot' LIMIT 1", [id, prop]).len > 0 { return "0" }
+  if db_query(d, "SELECT 1 FROM rita_relation WHERE subj = ? AND obj = ? AND rel IN ('can', 'has_quality', 'has_part', 'has_prop') AND polarity = '-' LIMIT 1", [id, prop]).len > 0 { return "0" }
+  if db_query(d, "SELECT 1 FROM rita_relation WHERE subj = ? AND obj = ? AND rel IN ('can', 'has_quality', 'has_part', 'has_prop') AND polarity = '+' LIMIT 1", [id, prop]).len > 0 { return "1" }
+  return "?"
+F5 lp_induction d:any genus:str prop:str -> map ; индукция по картине мира (Виноградов, гл. «Индукция»; Ивин): виды рода, у которых признак есть / нет / неизвестен; полная — признак есть у всех известных видов и неизвестных нет; неполная (популярная) — есть у многих, противоречащих нет; опровергнута — есть противоречащий случай; {ok, kind, yes, no, unknown, yesw:list, now:list}
+  g = lc_cid(d, genus)
+  p = lc_cid(d, prop)
+  if g == "" or p == "" { return {ok: false} }
+  yes = 0
+  no = 0
+  unk = 0
+  yw = []
+  nw = []
+  for x in F3(d, g) {
+  v = F4(d, str(x), p)
+  if v == "1" {
+  yes = yes + 1
+  h = lc_head(d, str(x))
+  if yw.len < 5 and !yw.has(h) { yw.push(h) }
+  }
+  if v == "0" {
+  no = no + 1
+  h = lc_head(d, str(x))
+  if nw.len < 5 and !nw.has(h) { nw.push(h) }
+  }
+  if v == "?" { unk = unk + 1 }
+  }
+  kind = "none"
+  if yes > 0 and no == 0 and unk == 0 { kind = "complete" }
+  if yes > 0 and no == 0 and unk > 0 { kind = "popular" }
+  if no > 0 { kind = "refuted" }
+  return {ok: true, kind: kind, yes: yes, no: no, unknown: unk, yesw: yw, now: nw}
+F6 lp_words text:str -> list ; значимые слова высказывания начальными формами (не короче трёх букв, без служебных слов из короткого списка)
+  out = []
+  for w in text.lower().replace("ё", "е").replace(",", " ").replace(".", " ").replace("?", " ").replace("!", " ").split(" ") {
+  x = str(w).trim()
+  if x.len >= 3 and regex_find("^(что|это|как|так|для|или|все|она|оно|они|его|её|еге|тот|там|тут|уже|был|была|были|быть|есть|нет|потому|только|очень)$", x) == "" {
+  l = tl_lem(x)
+  if !out.has(l) { out.push(l) }
+  }
+  }
+  return out
+F7 lp_thesis d:any thesis:str answer:str -> map ; подмена тезиса (Виноградов, правила доказательства: тезис должен оставаться тем же): в ответе нет ни одного значимого слова тезиса (по начальным формам) — ответ о другом; порог общих слов — rita_mind_level thesis_overlap
+  ta = F6(thesis)
+  tb = F6(answer)
+  common = []
+  for x in ta {
+  if tb.has(str(x)) { common.push(str(x)) }
+  }
+  need = 1
+  for r in db_query(d, "SELECT val FROM rita_mind_level WHERE name = 'thesis_overlap'", []) { need = int(r["val"]) }
+  return {ok: ta.len > 0 and tb.len > 0, swapped: common.len < need, common: common}
+F8 lp_numbers text:str -> list ; данные задачи: числа со словом после них по порядку («3 пачки», «6 яиц»)
+  out = []
+  t = text
+  guard = 0
+  m = regex_find("[0-9]+( [а-яёА-ЯЁ]+)?", t)
+  while m != "" and guard < 12 {
+  out.push(m)
+  k = t.index(m)
+  t = t.slice(k + m.len, t.len)
+  m = regex_find("[0-9]+( [а-яёА-ЯЁ]+)?", t)
+  guard = guard + 1
+  }
+  return out
+F9 lp_question text:str -> str ; требование задачи: предложение с вопросом («сколько», «найди», «чему равно», «какой», «во сколько») или со знаком вопроса
+  best = ""
+  for s in text.replace("!", ".").split(".") {
+  x = str(s).trim()
+  if regex_find("(?i)(сколько|найди|найдите|чему равн|какой|какая|какое|во сколько|на сколько|\\?)", x) != "" { best = x.replace("?", "").trim() }
+  }
+  return best
+F10 lp_type d:any text:str -> map ; вид задачи и план решения по данным rita_task_type (образец, вид, план) — первый подходящий по порядку
+  low = text.lower().replace("ё", "е")
+  for r in db_query(d, "SELECT pattern, kind, plan, solve FROM rita_task_type ORDER BY ord", []) {
+  if regex_find(str(r["pattern"]), low) != "" { return {ok: true, kind: str(r["kind"]), plan: str(r["plan"]), solve: int(r["solve"]) == 1} }
+  }
+  return {ok: false}
+F11 lp_solve_plan d:any text:str -> str ; разбор задачи по Фридману («Как научиться решать задачи»): анализ условия (данные и требование), вид задачи, план, решение, проверка; каждый шаг — строкой
+  lines = []
+  nums = F8(text)
+  q = F9(text)
+  lines.push(dl_say(d, "lp.task.given").replace("{r}", nums.join(", ")))
+  if q != "" { lines.push(dl_say(d, "lp.task.asked").replace("{r}", q)) }
+  ty = F10(d, text)
+  if ty.get_or("ok", false) == true {
+  lines.push(dl_say(d, "lp.task.kind").replace("{r}", str(ty["kind"])))
+  lines.push(dl_say(d, "lp.task.plan").replace("{r}", str(ty["plan"])))
+  } else { lines.push(dl_say(d, "lp.task.nokind")) }
+  sol = ""
+  tr = tm_solve(d, text)
+  if tr.get_or("ok", false) == true { sol = tm_reply(d, tr) }
+  if sol == "" and (ty.get_or("ok", false) != true or ty.get_or("solve", false) == true) { sol = wp_solve(text) }
+  if sol != "" {
+  lines.push(dl_say(d, "lp.task.solution").replace("{r}", sol))
+  lines.push(dl_say(d, "lp.task.check"))
+  } else { lines.push(dl_say(d, "lp.task.nosolution")) }
+  return lines.join("\n")
+F12 lp_ls x:list -> list ; список из словаря ответа (для типа значения)
+  return x
+F13 m_lp_ask ctx:map -> map ; модуль разговора: «модальность: необходимо, что …», «индукция: род, признак», «подмена тезиса: тезис | ответ», «разбор задачи: текст задачи»
+  dbp = str(ctx.get_or("db", ""))
+  if dbp == "" { return {} }
+  d = db_open(dbp)
+  text = str(ctx.get_or("text", "")).trim()
+  k = text.index(":")
+  if k < 0 { return {} }
+  cmd = text.slice(0, k).trim().lower().replace("ё", "е")
+  arg = text.slice(k + 1, text.len).trim()
+  if regex_find("^модальн", cmd) != "" {
+  m = F2(d, arg)
+  if m.get_or("ok", false) != true { return {reply: dl_say(d, "lp.modal.bad"), final: true} }
+  p = str(m["prop"])
+  return {reply: dl_say(d, "lp.modal." + str(m["mode"])).replace("{p}", p).replace("{np}", F1(p)), note: "логика: модальность", final: true}
+  }
+  if regex_find("^индукци", cmd) != "" {
+  ps = arg.split(",")
+  if ps.len < 2 { return {reply: dl_say(d, "lp.ind.bad"), final: true} }
+  g = str(ps[0]).trim()
+  pr = str(ps[1]).trim()
+  r = F5(d, g, pr)
+  if r.get_or("ok", false) != true { return {reply: dl_say(d, "lp.ind.nodata").replace("{g}", g).replace("{p}", pr), final: true} }
+  yw = F12(r["yesw"])
+  nw = F12(r["now"])
+  return {reply: dl_say(d, "lp.ind." + str(r["kind"])).replace("{g}", g).replace("{p}", pr).replace("{yes}", str(r["yes"])).replace("{no}", str(r["no"])).replace("{unk}", str(r["unknown"])).replace("{yw}", yw.join(", ")).replace("{nw}", nw.join(", ")), note: "логика: индукция", final: true}
+  }
+  if regex_find("^подмен", cmd) != "" {
+  ps = arg.split("|")
+  if ps.len < 2 { return {reply: dl_say(d, "lp.thesis.bad"), final: true} }
+  r = F7(d, str(ps[0]), str(ps[1]))
+  if r.get_or("ok", false) != true { return {reply: dl_say(d, "lp.thesis.bad"), final: true} }
+  if r.get_or("swapped", false) == true { return {reply: dl_say(d, "lp.thesis.swapped"), note: "логика: подмена тезиса", final: true} }
+  return {reply: dl_say(d, "lp.thesis.same").replace("{r}", F12(r["common"]).join(", ")), note: "логика: подмена тезиса", final: true}
+  }
+  if regex_find("^(разбор задачи|разбери задачу|как решать|как решить)", cmd) != "" {
+  return {reply: F11(d, arg), note: "логика: разбор задачи", final: true}
+  }
+  return {}
+F14 m_lp_general ctx:map -> map ; общий вопрос с квантором в обычной реплике (логика в мышлении, D-623m): «все птицы летают?», «все ли кошки — животные?» — сказуемое-глагол проверяется индукцией по видам рода (контрпримеры называются), сказуемое-имя — истинностью суждения по картине мира; не знает — молчит
+  dbp = str(ctx.get_or("db", ""))
+  if dbp == "" { return {} }
+  d = db_open(dbp)
+  text = str(ctx.get_or("text", "")).trim()
+  if regex_find("[?]\\s*$", text) == "" { return {} }
+  low = text.lower().replace("ё", "е").replace("?", "").trim()
+  q = regex_find("^(все ли|каждый ли|любой ли|все|всякий|каждый|любой) ", low)
+  if q == "" { return {} }
+  rest = low.slice(q.len, low.len).trim()
+  ws = rest.replace("—", " ").replace(",", " ").split(" ")
+  parts = []
+  for w in ws {
+  if str(w).trim() != "" { parts.push(str(w).trim()) }
+  }
+  if parts.len < 2 { return {} }
+  subj = str(parts[0])
+  pw = str(parts[1])
+  if pw == "умеют" or pw == "могут" or pw == "умеет" or pw == "может" {
+  if parts.len < 3 { return {} }
+  pw = str(parts[2])
+  }
+  rs = rita_port("word", {word: pw})
+  if rs.len > 0 and str(rs[0].get_or("pos", "")) == "VERB" {
+  verb = str(rs[0].get_or("lemma", pw))
+  r = F5(d, subj, verb)
+  if r.get_or("ok", false) != true { return {} }
+  kind = str(r["kind"])
+  if kind == "none" { return {} }
+  yw = F12(r["yesw"])
+  nw = F12(r["now"])
+  return {reply: dl_say(d, "lp.gen." + kind).replace("{g}", subj).replace("{p}", verb).replace("{yw}", yw.join(", ")).replace("{nw}", nw.join(", ")), note: "логика: общий вопрос — индукция", final: true}
+  }
+  j = tl_judg("все " + rest)
+  if j.get_or("ok", false) != true { return {} }
+  tv = lc_truth(d, j)
+  if tv == "?" { return {} }
+  return {reply: dl_say(d, "lp.gen.truth." + tv).replace("{g}", str(j["subj"])).replace("{p}", str(j["pred"])), note: "логика: общий вопрос — картина мира", final: true}
+

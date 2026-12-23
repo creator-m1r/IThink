@@ -1,0 +1,307 @@
+{
+ "about": "Мерило сортировки знаний (RitaKnow, D-393p, E-112): текст → база знаний; проверка — запрос к базе и ожидаемые значения. Запуск: php Rita/tools/know.php --eval=Rita/exam/know-sort.json. Рабочий набор: на нём писались правила.",
+ "texts": [
+  {
+   "id": "архимед",
+   "text": "Архимед родился в Сиракузах в 287 году до нашей эры. Он был греческим учёным. Царь Гиерон поручил Архимеду проверить корону. Однажды Архимед погрузился в ванну и увидел, что вода вылилась через край. Он понял, что тело вытесняет воду. Так Архимед открыл закон выталкивающей силы. Архимед умер в 212 году до нашей эры.",
+   "checks": [
+    {
+     "what": "лица названы",
+     "sql": "SELECT label FROM rita_know_entity WHERE kind = 'person' AND scope = 'named' AND id IN (SELECT entity FROM rita_know_role WHERE source = '{src}' UNION SELECT agent FROM rita_know_event WHERE source = '{src}' UNION SELECT entity FROM rita_know_prop WHERE source = '{src}')",
+     "has": [
+      "Архимед",
+      "Гиерон"
+     ]
+    },
+    {
+     "what": "место в начальной форме",
+     "sql": "SELECT label FROM rita_know_entity WHERE kind = 'place' AND scope = 'named' AND id IN (SELECT entity FROM rita_know_role WHERE source = '{src}' UNION SELECT agent FROM rita_know_event WHERE source = '{src}' UNION SELECT entity FROM rita_know_prop WHERE source = '{src}')",
+     "has": [
+      "Сиракузы"
+     ]
+    },
+    {
+     "what": "свойства лица: годы жизни, кто, какой, откуда",
+     "sql": "SELECT attr || '=' || value FROM rita_know_prop WHERE entity = 'ke:архимед' AND source = '{src}'",
+     "has": [
+      "born=-287",
+      "died=-212",
+      "is_a=obj:scientist",
+      "trait=греческий",
+      "born_in=Сиракузы"
+     ]
+    },
+    {
+     "what": "звание при имени",
+     "sql": "SELECT attr || '=' || value FROM rita_know_prop WHERE entity = 'ke:гиерон' AND source = '{src}'",
+     "has": [
+      "title=obj:tsar"
+     ]
+    },
+    {
+     "what": "идея названа целиком",
+     "sql": "SELECT label FROM rita_know_entity WHERE kind = 'idea' AND scope = 'named' AND id IN (SELECT entity FROM rita_know_role WHERE source = '{src}' UNION SELECT agent FROM rita_know_event WHERE source = '{src}' UNION SELECT entity FROM rita_know_prop WHERE source = '{src}')",
+     "has": [
+      "закон выталкивающей силы"
+     ]
+    },
+    {
+     "what": "кто открыл",
+     "sql": "SELECT (SELECT label FROM rita_know_entity WHERE id = l.a) || '>' || (SELECT label FROM rita_know_entity WHERE id = l.b) FROM rita_know_link l WHERE l.rel = 'discovered' AND l.source = '{src}'",
+     "has": [
+      "Архимед>закон выталкивающей силы"
+     ]
+    },
+    {
+     "what": "кто кому поручил",
+     "sql": "SELECT (SELECT label FROM rita_know_entity WHERE id = l.a) || '>' || (SELECT label FROM rita_know_entity WHERE id = l.b) FROM rita_know_link l WHERE l.rel = 'ordered' AND l.source = '{src}'",
+     "has": [
+      "Гиерон>Архимед"
+     ]
+    },
+    {
+     "what": "понятое — утверждение-закон",
+     "sql": "SELECT kind || ': ' || text FROM rita_know_statement WHERE source = '{src}'",
+     "has": [
+      "law: Тело вытесняет воду."
+     ]
+    },
+    {
+     "what": "закон гласит понятое",
+     "sql": "SELECT (SELECT label FROM rita_know_entity WHERE id = l.a) || '>' || s.text FROM rita_know_link l JOIN rita_know_statement s ON s.id = l.b WHERE l.rel = 'states' AND l.source = '{src}'",
+     "has": [
+      "закон выталкивающей силы>Тело вытесняет воду."
+     ]
+    },
+    {
+     "what": "путь к знанию",
+     "sql": "SELECT a.class || '>' || b.class FROM rita_know_link l JOIN rita_know_event a ON a.id = l.a JOIN rita_know_event b ON b.id = l.b WHERE l.rel = 'led_to' AND l.source = '{src}'",
+     "has": [
+      "order>motion",
+      "motion>perception",
+      "perception>insight",
+      "insight>discovery"
+     ]
+    },
+    {
+     "what": "шкала начинается рождением",
+     "sql": "SELECT class FROM rita_know_event WHERE source = '{src}' AND 1 = 1 ORDER BY ord LIMIT 1",
+     "has": [
+      "birth"
+     ]
+    },
+    {
+     "what": "шкала кончается смертью",
+     "sql": "SELECT class FROM rita_know_event WHERE source = '{src}' AND 1 = 1 ORDER BY ord DESC LIMIT 1",
+     "has": [
+      "death"
+     ]
+    },
+    {
+     "what": "время открытия — по годам жизни",
+     "sql": "SELECT time_by || ':' || y_from || ':' || y_to FROM rita_know_event WHERE source = '{src}' AND class = 'discovery'",
+     "has": [
+      "life:-287:-212"
+     ]
+    },
+    {
+     "what": "слова времени — не участники",
+     "sql": "SELECT entity FROM rita_know_role WHERE source = '{src}'",
+     "has": [],
+     "not": [
+      "kinds:эра",
+      "obj:year"
+     ]
+    },
+    {
+     "what": "увиденное — событие в режиме seen",
+     "sql": "SELECT text FROM rita_know_event WHERE source = '{src}' AND mode = 'seen'",
+     "has": [
+      "Вода вылилась через край."
+     ]
+    },
+    {
+     "what": "область источника",
+     "sql": "SELECT domain FROM rita_know_source WHERE id = '{src}'",
+     "has": [
+      "dom:science.physics"
+     ]
+    },
+    {
+     "what": "рождение — история",
+     "sql": "SELECT value FROM rita_know_sort WHERE source = '{src}' AND axis = 'domain' AND item IN (SELECT id FROM rita_know_event WHERE class = 'birth')",
+     "has": [
+      "dom:science.history"
+     ]
+    },
+    {
+     "what": "всё разложено",
+     "sql": "SELECT why FROM rita_know_unsorted WHERE source = '{src}'",
+     "count": 0
+    }
+   ]
+  },
+  {
+   "id": "ньютон",
+   "text": "Исаак Ньютон родился в Англии в 1643 году. Он был английским физиком. Однажды Ньютон сидел в саду и заметил, что яблоко упало на землю. Он понял, что Земля притягивает все тела. В 1687 году Ньютон сформулировал закон всемирного тяготения.",
+   "checks": [
+    {
+     "what": "составное имя — одно лицо",
+     "sql": "SELECT label FROM rita_know_entity WHERE kind = 'person' AND scope = 'named' AND id IN (SELECT entity FROM rita_know_role WHERE source = '{src}' UNION SELECT agent FROM rita_know_event WHERE source = '{src}' UNION SELECT entity FROM rita_know_prop WHERE source = '{src}')",
+     "has": [
+      "Исаак Ньютон"
+     ],
+     "not": [
+      "Исаак",
+      "Ньютон"
+     ]
+    },
+    {
+     "what": "свойства лица",
+     "sql": "SELECT attr || '=' || value FROM rita_know_prop WHERE entity = 'ke:исаак_ньютон' AND source = '{src}'",
+     "has": [
+      "born=1643",
+      "is_a=obj:physicist",
+      "trait=английский",
+      "born_in=Англия"
+     ]
+    },
+    {
+     "what": "идея названа целиком",
+     "sql": "SELECT label FROM rita_know_entity WHERE kind = 'idea' AND scope = 'named' AND id IN (SELECT entity FROM rita_know_role WHERE source = '{src}' UNION SELECT agent FROM rita_know_event WHERE source = '{src}' UNION SELECT entity FROM rita_know_prop WHERE source = '{src}')",
+     "has": [
+      "закон всемирного тяготения"
+     ]
+    },
+    {
+     "what": "кто открыл",
+     "sql": "SELECT (SELECT label FROM rita_know_entity WHERE id = l.a) || '>' || (SELECT label FROM rita_know_entity WHERE id = l.b) FROM rita_know_link l WHERE l.rel = 'discovered' AND l.source = '{src}'",
+     "has": [
+      "Исаак Ньютон>закон всемирного тяготения"
+     ]
+    },
+    {
+     "what": "год открытия из текста",
+     "sql": "SELECT time_by || ':' || y_from FROM rita_know_event WHERE source = '{src}' AND class = 'discovery'",
+     "has": [
+      "text:1687"
+     ]
+    },
+    {
+     "what": "область источника",
+     "sql": "SELECT domain FROM rita_know_source WHERE id = '{src}'",
+     "has": [
+      "dom:science.physics"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "менделеев и кюри",
+   "text": "Дмитрий Менделеев родился в Тобольске в 1834 году. Он был русским химиком. В 1869 году Менделеев открыл периодический закон. Менделеев умер в 1907 году.\n\nМария Кюри родилась в Варшаве в 1867 году. Она открыла радий.",
+   "checks": [
+    {
+     "what": "два лица",
+     "sql": "SELECT label FROM rita_know_entity WHERE kind = 'person' AND scope = 'named' AND id IN (SELECT entity FROM rita_know_role WHERE source = '{src}' UNION SELECT agent FROM rita_know_event WHERE source = '{src}' UNION SELECT entity FROM rita_know_prop WHERE source = '{src}')",
+     "has": [
+      "Дмитрий Менделеев",
+      "Мария Кюри"
+     ],
+     "not": [
+      "Дмитрий",
+      "Менделеев",
+      "Мария"
+     ]
+    },
+    {
+     "what": "свойства первого лица",
+     "sql": "SELECT attr || '=' || value FROM rita_know_prop WHERE entity = 'ke:дмитрий_менделеев' AND source = '{src}'",
+     "has": [
+      "born=1834",
+      "died=1907",
+      "born_in=Тобольск",
+      "trait=русский"
+     ]
+    },
+    {
+     "what": "свойства второго лица",
+     "sql": "SELECT attr || '=' || value FROM rita_know_prop WHERE entity = 'ke:мария_кюри' AND source = '{src}'",
+     "has": [
+      "born=1867",
+      "born_in=Варшава"
+     ]
+    },
+    {
+     "what": "идея с признаком",
+     "sql": "SELECT label FROM rita_know_entity WHERE kind = 'idea' AND scope = 'named' AND id IN (SELECT entity FROM rita_know_role WHERE source = '{src}' UNION SELECT agent FROM rita_know_event WHERE source = '{src}' UNION SELECT entity FROM rita_know_prop WHERE source = '{src}')",
+     "has": [
+      "периодический закон"
+     ]
+    },
+    {
+     "what": "кто что открыл",
+     "sql": "SELECT (SELECT label FROM rita_know_entity WHERE id = l.a) || '>' || (SELECT label FROM rita_know_entity WHERE id = l.b) FROM rita_know_link l WHERE l.rel = 'discovered' AND l.source = '{src}'",
+     "has": [
+      "Дмитрий Менделеев>периодический закон",
+      "Мария Кюри>радий"
+     ]
+    },
+    {
+     "what": "общая шкала: рождение Кюри раньше открытия Менделеева",
+     "sql": "SELECT a.ord < b.ord FROM rita_know_event a, rita_know_event b WHERE a.source = '{src}' AND b.source = '{src}' AND a.y_from = 1867 AND b.y_from = 1869",
+     "has": [
+      "1"
+     ]
+    },
+    {
+     "what": "равные области — выбор не сделан",
+     "sql": "SELECT domain FROM rita_know_source WHERE id = '{src}'",
+     "has": [
+      ""
+     ]
+    }
+   ]
+  },
+  {
+   "id": "басня",
+   "text": "Ворона нашла сыр и села на дерево. Лиса увидела сыр и захотела его съесть. Она сказала вороне, что у неё красивый голос. Ворона каркнула, и сыр упал. Лиса схватила сыр и убежала.",
+   "checks": [
+    {
+     "what": "безымянный зверь — участник источника",
+     "sql": "SELECT label FROM rita_know_entity WHERE scope = 'instance' AND source = '{src}'",
+     "has": [
+      "лиса"
+     ]
+    },
+    {
+     "what": "растение — понятие, не участник",
+     "sql": "SELECT kind || ':' || scope FROM rita_know_entity WHERE id = 'obj:tree'",
+     "has": [
+      "plant:concept"
+     ]
+    },
+    {
+     "what": "события рассказа",
+     "sql": "SELECT class FROM rita_know_event WHERE source = '{src}' AND 1 = 1",
+     "has": [
+      "perception",
+      "speech",
+      "action"
+     ]
+    },
+    {
+     "what": "утверждений нет",
+     "sql": "SELECT kind || ': ' || text FROM rita_know_statement WHERE source = '{src}'",
+     "count": 0
+    },
+    {
+     "what": "обстановка не называет область",
+     "sql": "SELECT domain FROM rita_know_source WHERE id = '{src}'",
+     "has": [
+      ""
+     ]
+    }
+   ]
+  }
+ ]
+}

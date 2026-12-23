@@ -1,0 +1,183 @@
+@ mind_chem.php
+A al_gcd
+A un_r
+F1 ch_table -> list ; таблица Менделеева — данные: «номер символ масса название» (стандартные атомные массы ИЮПАК, для нестабильных — массовое число долгоживущего изотопа)
+  s = "1 H 1.008 водород|2 He 4.0026 гелий|3 Li 6.94 литий|4 Be 9.0122 бериллий|5 B 10.81 бор|6 C 12.011 углерод|7 N 14.007 азот|8 O 15.999 кислород|9 F 18.998 фтор|10 Ne 20.18 неон|11 Na 22.99 натрий|12 Mg 24.305 магний|13 Al 26.982 алюминий|14 Si 28.085 кремний|15 P 30.974 фосфор|16 S 32.06 сера|17 Cl 35.45 хлор|18 Ar 39.948 аргон|19 K 39.098 калий|20 Ca 40.078 кальций|21 Sc 44.956 скандий|22 Ti 47.867 титан|23 V 50.942 ванадий|24 Cr 51.996 хром|25 Mn 54.938 марганец|26 Fe 55.845 железо|27 Co 58.933 кобальт|28 Ni 58.693 никель|29 Cu 63.546 медь|30 Zn 65.38 цинк|31 Ga 69.723 галлий|32 Ge 72.63 германий|33 As 74.922 мышьяк|34 Se 78.971 селен|35 Br 79.904 бром|36 Kr 83.798 криптон|37 Rb 85.468 рубидий|38 Sr 87.62 стронций|39 Y 88.906 иттрий|40 Zr 91.224 цирконий|41 Nb 92.906 ниобий|42 Mo 95.95 молибден|43 Tc 98 технеций|44 Ru 101.07 рутений|45 Rh 102.91 родий|46 Pd 106.42 палладий|47 Ag 107.87 серебро|48 Cd 112.41 кадмий|49 In 114.82 индий|50 Sn 118.71 олово|51 Sb 121.76 сурьма|52 Te 127.6 теллур|53 I 126.9 иод|54 Xe 131.29 ксенон|55 Cs 132.91 цезий|56 Ba 137.33 барий|57 La 138.91 лантан|58 Ce 140.12 церий|59 Pr 140.91 празеодим|60 Nd 144.24 неодим|61 Pm 145 прометий|62 Sm 150.36 самарий|63 Eu 151.96 европий|64 Gd 157.25 гадолиний|65 Tb 158.93 тербий|66 Dy 162.5 диспрозий|67 Ho 164.93 гольмий|68 Er 167.26 эрбий|69 Tm 168.93 тулий|70 Yb 173.05 иттербий|71 Lu 174.97 лютеций|72 Hf 178.49 гафний|73 Ta 180.95 тантал|74 W 183.84 вольфрам|75 Re 186.21 рений|76 Os 190.23 осмий|77 Ir 192.22 иридий|78 Pt 195.08 платина|79 Au 196.97 золото|80 Hg 200.59 ртуть|81 Tl 204.38 таллий|82 Pb 207.2 свинец|83 Bi 208.98 висмут|84 Po 209 полоний|85 At 210 астат|86 Rn 222 радон|87 Fr 223 франций|88 Ra 226 радий|89 Ac 227 актиний|90 Th 232.04 торий|91 Pa 231.04 протактиний|92 U 238.03 уран"
+  out = []
+  for r in s.split("|") { out.push(str(r).split(" ")) }
+  return out
+F2 ch_mass -> map ; символ → атомная масса
+  out = {}
+  for r in F1() { out[str(r[1])] = float(r[2]) }
+  return out
+F3 ch_parse s:str -> map ; формула → число атомов каждого элемента: скобки любой вложенности с множителем, кристаллогидраты через «·» или «*» с коэффициентом (CuSO4·5H2O)
+  out = {}
+  parts = s.replace("*", "·").split("·")
+  for p0 in parts {
+  p = str(p0).trim()
+  k = regex_find("^[0-9]+", p)
+  mul = 1
+  if k != "" {
+  mul = int(k)
+  p = p.slice(k.len, p.len)
+  }
+  i = 0
+  while i < p.len {
+  c = p.slice(i, i + 1)
+  if c == "(" or c == "[" {
+  dep = 0
+  j = i
+  stop = -1
+  while j < p.len and stop < 0 {
+  x = p.slice(j, j + 1)
+  if x == "(" or x == "[" { dep = dep + 1 }
+  if x == ")" or x == "]" {
+  dep = dep - 1
+  if dep == 0 { stop = j }
+  }
+  j = j + 1
+  }
+  if stop < 0 { return {} }
+  inner = F3(p.slice(i + 1, stop))
+  n = regex_find("^[0-9]+", p.slice(stop + 1, p.len))
+  m = 1
+  if n != "" { m = int(n) }
+  for e in inner.keys() { out[str(e)] = int(out.get_or(str(e), 0)) + int(inner[e]) * m * mul }
+  i = stop + 1 + n.len
+  } else {
+  if regex_find("[A-Z]", c) != "" {
+  el = c
+  if i + 1 < p.len and regex_find("[a-z]", p.slice(i + 1, i + 2)) != "" { el = p.slice(i, i + 2) }
+  n = regex_find("^[0-9]+", p.slice(i + el.len, p.len))
+  m = 1
+  if n != "" { m = int(n) }
+  out[el] = int(out.get_or(el, 0)) + m * mul
+  i = i + el.len + n.len
+  } else { i = i + 1 }
+  }
+  }
+  }
+  return out
+T F3("H2SO4") = {H: 2, S: 1, O: 4}
+T F3("Ca(OH)2") = {Ca: 1, O: 2, H: 2}
+T F3("CuSO4·5H2O") = {Cu: 1, S: 1, O: 9, H: 10}
+F4 ch_molar f:str -> str ; молярная масса и массовые доли элементов; неизвестный символ — честно
+  ats = F3(f)
+  if ats.len == 0 { return "" }
+  ms = F2()
+  tot = 0.0
+  terms = []
+  for e in ats.keys() {
+  if !ms.has(str(e)) { return "В формуле " + f + " неизвестный символ элемента: " + str(e) + "." }
+  tot = tot + float(ms[e]) * int(ats[e])
+  if int(ats[e]) == 1 { terms.push(un_r(float(ms[e]))) } else { terms.push(str(ats[e]) + "·" + un_r(float(ms[e]))) }
+  }
+  sh = []
+  for e in ats.keys() { sh.push(str(e) + " " + un_r(round(float(ms[e]) * int(ats[e]) / tot * 10000.0) / 100.0) + "%") }
+  return "M(" + f + ") = " + terms.join(" + ") + " = " + un_r(round(tot * 1000.0) / 1000.0) + " г/моль. Массовые доли: " + sh.join(", ") + "."
+T F4("H2O") = "M(H2O) = 2·1,008 + 15,999 = 18,015 г/моль. Массовые доли: H 11,19%, O 88,81%."
+F5 ch_balance eq:str -> str ; уравнивание реакции перебором коэффициентов (до 6 веществ): сохраняется число атомов каждого элемента; решение делится на общий делитель
+  t = eq.replace("→", "=").replace("->", "=").replace("=>", "=").replace("⟶", "=")
+  if t.index("=") < 0 { return "" }
+  sides = t.split("=")
+  if sides.len != 2 { return "" }
+  sp = []
+  side = []
+  for si in 0..2 {
+  for x in str(sides[si]).split("+") {
+  f = regex_find("[A-Z][A-Za-z0-9()\\[\\]·*]*", str(x).trim())
+  if f != "" {
+  sp.push(f)
+  side.push(si)
+  }
+  }
+  }
+  n = sp.len
+  if n < 2 or n > 6 { return "" }
+  ats = []
+  els = {}
+  for f in sp {
+  a = F3(str(f))
+  ats.push(a)
+  for e in a.keys() { els[str(e)] = 1 }
+  }
+  for e in els.keys() {
+  l = 0
+  r = 0
+  for i in 0..n {
+  if int(side[i]) == 0 { l = l + int(ats[i].get_or(str(e), 0)) } else { r = r + int(ats[i].get_or(str(e), 0)) }
+  }
+  if l == 0 or r == 0 { return "Не уравнять: элемент " + str(e) + " есть только в одной части." }
+  }
+  top = 12
+  if n == 5 { top = 9 }
+  if n == 6 { top = 6 }
+  co = []
+  for i in 0..n { co.push(1) }
+  found = false
+  guard = 0
+  while !found and guard < 600000 {
+  ok = true
+  for e in els.keys() {
+  if ok {
+  bal = 0
+  for i in 0..n {
+  v = int(co[i]) * int(ats[i].get_or(str(e), 0))
+  if int(side[i]) == 0 { bal = bal + v } else { bal = bal - v }
+  }
+  if bal != 0 { ok = false }
+  }
+  }
+  if ok { found = true } else {
+  k = 0
+  carry = true
+  while carry and k < n {
+  co[k] = int(co[k]) + 1
+  if int(co[k]) > top {
+  co[k] = 1
+  k = k + 1
+  } else { carry = false }
+  }
+  if carry { guard = 600000 }
+  }
+  guard = guard + 1
+  }
+  if !found { return "Коэффициенты до " + str(top) + " не подошли — проверь формулы веществ." }
+  g = int(co[0])
+  for c in co { g = al_gcd(g, int(c)) }
+  l = []
+  r = []
+  for i in 0..n {
+  c = int(int(co[i]) / g)
+  s = str(sp[i])
+  if c > 1 { s = str(c) + s }
+  if int(side[i]) == 0 { l.push(s) } else { r.push(s) }
+  }
+  return l.join(" + ") + " = " + r.join(" + ")
+T F5("H2 + O2 = H2O") = "2H2 + O2 = 2H2O"
+T F5("Fe + O2 -> Fe2O3") = "4Fe + 3O2 = 2Fe2O3"
+T F5("C3H8 + O2 = CO2 + H2O") = "C3H8 + 5O2 = 3CO2 + 4H2O"
+F6 ch_element text:str -> str ; справка об элементе по символу или названию (в любом падеже по основе): номер, символ, масса
+  t = text.lower().replace("ё", "е")
+  for r in F1() {
+  nm = str(r[3])
+  st = nm.slice(0, nm.len - 1)
+  if nm.len <= 4 { st = nm }
+  hit = regex_find("(^|[^а-я])" + st + "[а-я]{0,3}([^а-я]|$)", t) != ""
+  if regex_find("(^|[^A-Za-z])" + str(r[1]) + "([^A-Za-z0-9]|$)", text) != "" and regex_find("элемент|символ|масс|номер", t) != "" { hit = true }
+  if hit { return nm.slice(0, 1).upper() + nm.slice(1, nm.len) + " — химический элемент № " + str(r[0]) + ", символ " + str(r[1]) + ", атомная масса " + un_r(float(r[2])) + "." }
+  }
+  return ""
+T F6("какая атомная масса железа?") = "Железо — химический элемент № 26, символ Fe, атомная масса 55,845."
+F7 m_chem ctx:map -> map ; модуль мышления стадии reply (химия по данным и перебору): уравнять реакцию, молярная масса и доли, справка об элементе
+  text = str(ctx.get_or("text", ""))
+  t = text.lower()
+  r = ""
+  if regex_find("[A-Z][A-Za-z0-9()]*\\s*\\+.*(=|→|->)|(=|→|->)\\s*[A-Z]", text) != "" and regex_find("уравн|коэффициент|расставь|реакци|^[A-Z]", text) != "" { r = F5(text.slice(text.index(regex_find("[A-Z0-9]", text)), text.len).replace("?", "")) }
+  if r == "" and regex_find("молярн|молекулярн|масс[аы] (вещества|молекулы|соединения)|г/моль|доли", t) != "" {
+  f = regex_find("[A-Z][A-Za-z0-9()\\[\\]·*]*", text)
+  if f != "" { r = F4(f) }
+  }
+  if r == "" and regex_find("элемент|атомн[а-я]* (масс|номер)|порядков[а-я]* номер|таблиц[а-я]* менделеева", t) != "" { r = F6(text) }
+  if r == "" { return {} }
+  return {reply: r, note: "химия"}

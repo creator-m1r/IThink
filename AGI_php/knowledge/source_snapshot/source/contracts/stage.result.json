@@ -1,0 +1,21 @@
+{
+ "name": "stage.result",
+ "version": 1,
+ "provider": "RitaStage",
+ "consumers": [
+  "alice-stage.mjs",
+  "учителя"
+ ],
+ "about": "Ответ песочницы учителя: вид запроса и результат (контекст слова, итог записи с проверкой, сводка).",
+ "shape": {
+  "type": "object",
+  "fields": {
+   "ask": {
+    "type": "string"
+   },
+   "result": {
+    "type": "any"
+   }
+  }
+ }
+}

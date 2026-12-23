@@ -1,0 +1,82 @@
+-- Строительство, задача lw-construction-5: перекрёстные связи с картиной мира.
+-- Источники: СП 20.13330.2016, СП 63.13330.2018 и учебные материалы по строительству.
+
+DELETE FROM rita_relation WHERE source = 'world:construction/430';
+DELETE FROM rita_essence WHERE source = 'world:construction/430';
+DELETE FROM rita_domain_member WHERE source = 'world:construction/430';
+
+REPLACE INTO rita_relation (subj, rel, obj, qty, n, status, source, rev) VALUES
+  ('obj:construction_anchor_bolt', 'made_of', 'obj:steel', NULL, 1, 'kb', 'world:construction/430', 'kb'),
+  ('obj:construction_geotextile', 'is_a', 'obj:material', NULL, 2, 'kb', 'world:construction/430', 'kb'),
+  ('obj:construction_rebar_cage', 'made_of', 'obj:steel', NULL, 1, 'kb', 'world:construction/430', 'kb'),
+  ('obj:construction_concrete_grade', 'has_quality', 'obj:strength', NULL, 1, 'kb', 'world:construction/430', 'kb'),
+  ('obj:construction_dead_load', 'has_quality', 'obj:force', NULL, 1, 'kb', 'world:construction/430', 'kb'),
+  ('obj:construction_live_load', 'has_quality', 'obj:force', NULL, 2, 'kb', 'world:construction/430', 'kb'),
+  ('obj:construction_shoring', 'made_of', 'obj:steel', NULL, 2, 'kb', 'world:construction/430', 'kb'),
+  ('obj:construction_mortar', 'made_of', 'obj:water', NULL, 1, 'kb', 'world:construction/430', 'kb'),
+  ('obj:construction_cold_joint', 'part_of', 'obj:building', NULL, 1, 'kb', 'world:construction/430', 'kb'),
+  ('obj:construction_400_arch', 'part_of', 'obj:building', NULL, 1, 'kb', 'world:construction/430', 'kb'),
+  ('obj:construction_400_column', 'part_of', 'obj:building', NULL, 2, 'kb', 'world:construction/430', 'kb'),
+  ('obj:construction_400_column', 'has_quality', 'obj:strength', NULL, 3, 'kb', 'world:construction/430', 'kb'),
+  ('obj:construction_400_brick', 'made_of', 'obj:clay', NULL, 1, 'kb', 'world:construction/430', 'kb'),
+  ('obj:construction_400_glass_unit', 'made_of', 'obj:glass', NULL, 1, 'kb', 'world:construction/430', 'kb'),
+  ('obj:construction_400_foundation_beam', 'part_of', 'obj:building', NULL, 3, 'kb', 'world:construction/430', 'kb'),
+  ('obj:construction_400_roof_tile', 'made_of', 'obj:clay', NULL, 2, 'kb', 'world:construction/430', 'kb'),
+  ('obj:construction_400_total_station', 'is_a', 'obj:tool', NULL, 2, 'kb', 'world:construction/430', 'kb'),
+  ('obj:construction_400_construction_lift', 'is_a', 'obj:machine', NULL, 2, 'kb', 'world:construction/430', 'kb'),
+  ('obj:construction_400_safety_net', 'made_of', 'obj:material', NULL, 2, 'kb', 'world:construction/430', 'kb'),
+  ('obj:construction_400_drainage_layer', 'part_of', 'obj:building', NULL, 4, 'kb', 'world:construction/430', 'kb'),
+  ('obj:construction_400_quality_control', 'used_for', 'act:measure', NULL, 3, 'kb', 'world:construction/430', 'kb'),
+  ('obj:construction_400_survey_marker', 'is_a', 'obj:artifact', NULL, 2, 'kb', 'world:construction/430', 'kb'),
+  ('obj:construction_400_welding_joint', 'part_of', 'obj:building', NULL, 5, 'kb', 'world:construction/430', 'kb'),
+  ('obj:construction_400_masonry', 'used_for', 'act:build_houses', NULL, 9, 'kb', 'world:construction/430', 'kb'),
+  ('obj:construction_400_concreting', 'used_for', 'act:build_houses', NULL, 10, 'kb', 'world:construction/430', 'kb');
+
+REPLACE INTO rita_essence (concept, n, kind, rel, obj, note_ru, source) VALUES
+  ('obj:construction_anchor_bolt', 4, 'fact', 'fact', '', 'Анкерный болт передаёт усилие от закрепляемой детали в основание.', 'world:construction/430'),
+  ('obj:construction_geotextile', 4, 'fact', 'fact', '', 'Геотекстиль разделяет грунт и дренирующий материал, пропуская воду.', 'world:construction/430'),
+  ('obj:construction_rebar_cage', 4, 'fact', 'fact', '', 'Арматурный каркас воспринимает растягивающие усилия в железобетоне.', 'world:construction/430'),
+  ('obj:construction_mortar', 4, 'fact', 'fact', '', 'Строительный раствор содержит воду и связывает элементы кладки после твердения.', 'world:construction/430'),
+  ('obj:construction_400_brick', 4, 'fact', 'fact', '', 'Строительный кирпич делают из обожжённой глины.', 'world:construction/430'),
+  ('obj:construction_400_glass_unit', 4, 'fact', 'fact', '', 'Стеклопакет состоит из нескольких стёкол, соединённых герметично.', 'world:construction/430'),
+  ('obj:construction_400_column', 4, 'fact', 'fact', '', 'Строительная колонна передаёт нагрузку от верхних конструкций на основание.', 'world:construction/430'),
+  ('obj:construction_400_construction_lift', 4, 'fact', 'fact', '', 'Строительный подъёмник вертикально перемещает людей или грузы.', 'world:construction/430');
+
+REPLACE INTO rita_domain_member (domain, concept, source) VALUES
+  ('dom:technology.construction', 'obj:construction_anchor_bolt', 'world:construction/430'),
+  ('dom:technology.construction', 'obj:construction_geotextile', 'world:construction/430'),
+  ('dom:technology.construction', 'obj:construction_rebar_cage', 'world:construction/430'),
+  ('dom:technology.construction', 'obj:construction_concrete_grade', 'world:construction/430'),
+  ('dom:technology.construction', 'obj:construction_dead_load', 'world:construction/430'),
+  ('dom:technology.construction', 'obj:construction_live_load', 'world:construction/430'),
+  ('dom:technology.construction', 'obj:construction_shoring', 'world:construction/430'),
+  ('dom:technology.construction', 'obj:construction_mortar', 'world:construction/430'),
+  ('dom:technology.construction', 'obj:construction_cold_joint', 'world:construction/430'),
+  ('dom:technology.construction', 'obj:construction_400_arch', 'world:construction/430'),
+  ('dom:technology.construction', 'obj:construction_400_column', 'world:construction/430'),
+  ('dom:technology.construction', 'obj:construction_400_brick', 'world:construction/430'),
+  ('dom:technology.construction', 'obj:construction_400_glass_unit', 'world:construction/430'),
+  ('dom:technology.construction', 'obj:construction_400_foundation_beam', 'world:construction/430'),
+  ('dom:technology.construction', 'obj:construction_400_roof_tile', 'world:construction/430'),
+  ('dom:technology.construction', 'obj:construction_400_total_station', 'world:construction/430'),
+  ('dom:technology.construction', 'obj:construction_400_construction_lift', 'world:construction/430'),
+  ('dom:technology.construction', 'obj:construction_400_safety_net', 'world:construction/430'),
+  ('dom:technology.construction', 'obj:construction_400_drainage_layer', 'world:construction/430'),
+  ('dom:technology.construction', 'obj:construction_400_quality_control', 'world:construction/430'),
+  ('dom:technology.construction', 'obj:construction_400_survey_marker', 'world:construction/430'),
+  ('dom:technology.construction', 'obj:construction_400_welding_joint', 'world:construction/430'),
+  ('dom:technology.construction', 'obj:construction_400_masonry', 'world:construction/430'),
+  ('dom:technology.construction', 'obj:construction_400_concreting', 'world:construction/430'),
+  ('dom:technology.construction', 'obj:steel', 'world:construction/430'),
+  ('dom:technology.construction', 'obj:material', 'world:construction/430'),
+  ('dom:technology.construction', 'obj:strength', 'world:construction/430'),
+  ('dom:technology.construction', 'obj:force', 'world:construction/430'),
+  ('dom:technology.construction', 'obj:water', 'world:construction/430'),
+  ('dom:technology.construction', 'obj:building', 'world:construction/430'),
+  ('dom:technology.construction', 'obj:clay', 'world:construction/430'),
+  ('dom:technology.construction', 'obj:glass', 'world:construction/430'),
+  ('dom:technology.construction', 'obj:tool', 'world:construction/430'),
+  ('dom:technology.construction', 'obj:machine', 'world:construction/430'),
+  ('dom:technology.construction', 'obj:artifact', 'world:construction/430'),
+  ('dom:technology.construction', 'act:measure', 'world:construction/430'),
+  ('dom:technology.construction', 'act:build_houses', 'world:construction/430');

@@ -1,0 +1,4 @@
+-- Сомнение дорожки сельского хозяйства: неточность в прежней сути понятия.
+DELETE FROM rita_doubt WHERE source = 'world:doubts/agriculture';
+REPLACE INTO rita_doubt (id, kind, subject, why, action, now_at, layer, status, decision, found_by, found_on, source) VALUES
+  ('d:agriculture:crop-monitoring-essence', 'concept', 'obj:crop_monitoring — «посев мониторинг»', 'Суть понятия составлена с нарушением порядка слов: в русском языке это «мониторинг посевов», а не «посев мониторинг».', 'changed', 'Rita/kb/world/technology/agriculture/120-advanced-farming-concepts.sql', 'суть понятия и словоформы', 'decided', 'имя: «мониторинг» + дополнение «посевов» (tail посев:gen_pl), суть начинается с «Мониторинг посевов» — правило «существительное в признаках → дополнение» (D-291r)', 'agriculture', '2026-11-02', 'world:doubts/agriculture');

@@ -1,0 +1,137 @@
+@ mind_define.php
+A c_softmax
+A c_context
+A c_rel
+A c_stems
+A c_fail
+F1 df_find g:any w:str -> map ; объект офлайн-базы по названию (как написано, с заглавной, со строчной): без служебных (страница значений, фамилия, имя, категория, шаблон); у кого больше связей — тот; фамилия — человек по последнему слову названия
+  bad = "AND i.descr NOT LIKE '%страница значений%' AND i.descr NOT LIKE 'фамилия%' AND i.descr NOT LIKE '%мужское имя%' AND i.descr NOT LIKE '%женское имя%' AND i.descr NOT LIKE 'категория%' AND i.descr NOT LIKE 'шаблон%' AND i.descr NOT LIKE '%Викимедиа%'"
+  vs = [w, w.slice(0, 1).upper() + w.slice(1, w.len), w.lower()]
+  if w == w.lower() { vs = [w] }
+  for v in vs {
+  r = db_query(g, "SELECT i.label, i.descr FROM item i WHERE i.label = ? AND i.descr IS NOT NULL AND i.descr <> '' " + bad + " AND NOT (i.descr GLOB '*ильм*' OR i.descr GLOB '*ериал*' OR i.descr GLOB '*ерсонаж*' OR i.descr GLOB '*тихотворение*' OR i.descr GLOB '*тихи *' OR i.descr GLOB '*артина*' OR i.descr GLOB '*роман*' OR i.descr GLOB '*есня*' OR i.descr GLOB '*льбом*' OR i.descr GLOB '*еренаправление*' OR i.descr GLOB '*компьютерная игра*' OR i.descr GLOB '*видеоигра*' OR i.descr GLOB '*ультфильм*' OR i.descr GLOB '*книга*' OR i.descr GLOB '*урнал*' OR i.descr GLOB '*азета*' OR i.descr GLOB '*группа*' OR i.descr GLOB '*ингл*' OR i.descr GLOB '*ассказ*' OR i.descr GLOB '*ьеса*' OR i.descr GLOB '*пера *' OR i.descr GLOB '*кульптура*' OR i.descr GLOB '*аселённый пункт*' OR i.descr GLOB '*еревня*' OR i.descr GLOB '*село*' OR i.descr GLOB '*посёлок*' OR i.descr GLOB '*река в*' OR i.descr GLOB '*приток*' OR i.descr GLOB '*река на*' OR i.descr GLOB '*гора в*' OR i.descr GLOB '*остров в*' OR i.descr GLOB '*озеро в*' OR i.descr GLOB '*улица*' OR i.descr GLOB '*станция*' OR i.descr GLOB '*эпизод*' OR i.descr GLOB '*повесть*' OR i.descr GLOB '*сборник*' OR i.descr GLOB '*рок-*' OR i.descr GLOB '*телепередача*' OR i.descr GLOB '*спектакль*' OR i.descr GLOB '*балет*' OR i.descr GLOB '*мюзикл*' OR i.descr GLOB '*комикс*' OR i.descr GLOB '*манга*' OR i.descr GLOB '*аниме*' OR i.descr GLOB '*фотография*') ORDER BY EXISTS (SELECT 1 FROM rel WHERE rel.q = i.q AND rel.p = 'is_a' AND rel.o = 'Q5') DESC, (i.label = lower(i.label) OR substr(i.label,1,1) NOT GLOB '[А-ЯЁ]') DESC, EXISTS (SELECT 1 FROM rel WHERE rel.q = i.q AND rel.p = 'subclass') DESC, (SELECT count(*) FROM rel WHERE rel.q = i.q) DESC LIMIT 1", [v])
+  if r.len > 0 { return r[0] }
+  }
+  if regex_find(" ", w) == "" and w != w.lower() {
+  cap = w.slice(0, 1).upper() + w.slice(1, w.len)
+  r = db_query(g, "SELECT i.label, i.descr FROM item i WHERE i.label LIKE ? AND i.descr IS NOT NULL " + bad + " AND EXISTS (SELECT 1 FROM rel WHERE rel.q = i.q AND rel.p = 'is_a' AND rel.o = 'Q5') ORDER BY (SELECT count(*) FROM rel WHERE rel.q = i.q) DESC LIMIT 1", ["% " + cap])
+  if r.len > 0 { return r[0] }
+  }
+  return {}
+F5 df_pick ctx:map -> map ; ответ на уточнение значения: номер («второе», «2») или слова из описания значения — это значение; иначе уточнение снимается
+  dbp = str(ctx.get_or("db", ""))
+  if dbp == "" { return {} }
+  d = db_open(dbp)
+  if db_query(d, "SELECT name FROM sqlite_master WHERE name = 'rita_talk_sense'", []).len == 0 { return {} }
+  ses = str(ctx.get_or("session", ""))
+  p = db_query(d, "SELECT label, options FROM rita_talk_sense WHERE session = ?", [ses])
+  if p.len == 0 { return {} }
+  db_exec(d, "DELETE FROM rita_talk_sense WHERE session = ?", [ses])
+  t = str(ctx.get_or("text", "")).lower().replace("ё", "е").trim()
+  if t.split(" ").len > 6 { return {} }
+  ds = json_decode(str(p[0]["options"]))
+  pick = -1
+  nums = [["^(1|перв)", 0], ["^(2|втор)", 1], ["^(3|трет)", 2], ["^(4|четв)", 3]]
+  for x in nums {
+  if regex_find(str(x[0]), t.replace("про ", "").replace("о ", "")) != "" and int(x[1]) < ds.len { pick = int(x[1]) }
+  }
+  if pick < 0 {
+  cx = {}
+  for y in c_stems(t) { cx[y] = 1.0 }
+  bs = 0.0
+  for i in 0..ds.len {
+  v = c_rel(str(ds[i]), cx)
+  if v > bs {
+  bs = v
+  pick = i
+  }
+  }
+  }
+  if pick < 0 { return {} }
+  l = str(p[0]["label"])
+  return {reply: l.slice(0, 1).upper() + l.slice(1, l.len) + " — " + str(ds[pick]) + ".", note: "уточнение: выбрано " + str(pick + 1)}
+F2 m_define ctx:map -> map ; «что такое X?», «что значит X?» — определение из своей офлайн-базы Викиданных, если своего понятия нет (план 93, 1.2.1: всегда по делу)
+  reply = str(ctx.get_or("reply", ""))
+  pk = F5(ctx)
+  if pk.has("reply") { return pk }
+  path = rita_var() + "wikidata-ru.sqlite"
+  if !file_exists(path) { return {} }
+  t = str(ctx.get_or("text", "")).trim().replace("?", "").trim()
+  pre = regex_find("(?i)^(что так(ое|ая|ой)|что значит|что означает|что за|объясни,? что так(ое|ая|ой)|объясни|расскажи,? что так(ое|ая|ой))(\\s+(слово|термин|понятие|выражение))?\\s+", t)
+  if pre == "" { return {} }
+  name = t.slice(pre.len, t.len).trim()
+  name = name.slice(0, name.len - regex_find(",? *(коротко|кратко|подробно|подробнее|в двух словах|пожалуйста)$", name).len).trim()
+  if name == "" { return {} }
+  subj = regex_find("^[^—.!?]{1,60} — ", reply).lower().replace("ё", "е")
+  nm = name.lower().replace("ё", "е")
+  k4 = nm.slice(0, 4)
+  if nm.len < 4 { k4 = nm }
+  miss = subj != "" and subj.index(k4) < 0
+  if regex_find(" ", nm) != "" and subj != "" and subj.index(nm) < 0 { miss = true }
+  if regex_find("^(?i)(объясни|расскажи)", t) != "" { miss = true }
+  if !c_fail(reply) and regex_find("(читаю «)", reply) == "" and !miss { return {} }
+  g = db_open(path)
+  e = F1(g, name)
+  if !e.has("descr") and regex_find(" ", name) == "" {
+  m = rita_port("morph", {word: name})
+  if m.get_or("found", false) { e = F1(g, str(m.get_or("lemma", name))) }
+  }
+  if !e.has("descr") and regex_find(" ", name) != "" {
+  w0 = regex_find("^[^ ]+", name)
+  m = rita_port("morph", {word: w0})
+  if m.get_or("found", false) { e = F1(g, str(m.get_or("lemma", w0)) + name.slice(w0.len, name.len)) }
+  }
+  if !e.has("descr") { return {} }
+  if reply.lower().index(str(e["label"]).lower() + " — ") >= 0 { return {} }
+  l = str(e["label"])
+  main = str(e["descr"])
+  if l != l.lower() { return {reply: l.slice(0, 1).upper() + l.slice(1, l.len) + " — " + main + "."} }
+  ds = [main]
+  for r in db_query(g, "SELECT descr FROM item WHERE label = ? AND descr IS NOT NULL AND descr <> '' AND descr <> ? AND descr NOT LIKE '%Викимедиа%' AND descr NOT LIKE '%страница значений%' AND descr NOT LIKE '%фильм%' AND descr NOT LIKE '%перенаправление%' LIMIT 3", [l, main]) { ds.push(str(r["descr"])) }
+  cx = c_context(str(ctx.get_or("db", "")), str(ctx.get_or("session", "")))
+  best = 0
+  bs = 0.0
+  for i in 0..ds.len {
+  v = c_rel(str(ds[i]), cx)
+  if v > bs {
+  bs = v
+  best = i
+  }
+  }
+  dbq = str(ctx.get_or("db", ""))
+  sc = []
+  for i in 0..ds.len { sc.push(c_rel(str(ds[i]), cx) * 3.0) }
+  pr = c_softmax(sc)
+  if ds.len >= 2 and float(pr[best]) < 0.6 and dbq != "" {
+  dd = db_open(dbq)
+  db_exec(dd, "CREATE TABLE IF NOT EXISTS rita_talk_sense (session TEXT PRIMARY KEY, label TEXT, options TEXT)", [])
+  db_exec(dd, "REPLACE INTO rita_talk_sense (session, label, options) VALUES (?, ?, ?)", [str(ctx.get_or("session", "")), l, json_encode(ds)])
+  opts = []
+  for i in 0..ds.len { opts.push(str(i + 1) + ") " + str(ds[i])) }
+  return {reply: "У слова «" + l + "» несколько значений: " + opts.join("; ") + ". О каком рассказать?", note: "уточнение: значения"}
+  }
+  out = l.slice(0, 1).upper() + l.slice(1, l.len) + " — " + str(ds[best]) + "."
+  others = []
+  for i in 0..ds.len {
+  if i != best { others.push(str(ds[i])) }
+  }
+  if others.len > 0 { out = out + " Другие значения слова «" + l + "»: " + others.join("; ") + "." }
+  return {reply: out, note: "значение по контексту: " + str(best)}
+F3 df_ctx dbp:str session:str -> map ; основы слов последних реплик разговора (контекст для выбора значения, по образцу контекстных векторов)
+  out = {}
+  if dbp == "" { return out }
+  for r in db_query(db_open(dbp), "SELECT input, reply FROM rita_episode WHERE session = ? ORDER BY turn DESC LIMIT 4", [session]) {
+  for w in (str(r["input"]) + " " + str(r["reply"])).lower().replace("ё", "е").split(" ") {
+  x = regex_find("[а-я]+", w)
+  if x.len >= 4 { out[x.slice(0, 4)] = 1 }
+  }
+  }
+  return out
+F4 df_overlap descr:str cx:map -> int ; сколько основ описания встречается в контексте
+  n = 0
+  for w in descr.lower().replace("ё", "е").split(" ") {
+  x = regex_find("[а-я]+", w)
+  if x.len >= 4 and cx.has(x.slice(0, 4)) { n = n + 1 }
+  }
+  return n
+T F4("узкая полоса суши у берега", {суши: 1, бере: 1}) = 2

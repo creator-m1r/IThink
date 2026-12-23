@@ -1,0 +1,88 @@
+@ mind_voice_live.php
+A dl_say
+F1 vc_participle d:any verb:str -> map ; глагол → страдательное причастие: полная форма по окончаниям rita_talk_passive_suffix (длинное первым), основа краткой — rita_talk_passive_short; подтверждение — краткие формы встречаются в частотном словаре Риты (Rita/var/lang.sqlite) не меньше двух раз (правило разбора принимает и несуществующие слова, корпус — нет); нет подтверждения — пусто
+  ends = {}
+  bases = db_query(d, "SELECT a, b FROM rita_talk_passive_short WHERE kind = 'base'", [])
+  for en in db_query(d, "SELECT a, b FROM rita_talk_passive_short WHERE kind = 'end'", []) { ends[str(en["a"])] = str(en["b"]) }
+  for r in db_query(d, "SELECT verb_end, part_end FROM rita_talk_passive_suffix ORDER BY length(verb_end) DESC", []) {
+  e = str(r["verb_end"])
+  if verb.len > e.len and verb.slice(verb.len - e.len, verb.len) == e {
+  full = verb.slice(0, verb.len - e.len) + str(r["part_end"])
+  for b in bases {
+  fe = str(b["a"])
+  if full.len > fe.len and full.slice(full.len - fe.len, full.len) == fe {
+  base = full.slice(0, full.len - fe.len) + str(b["b"])
+  if !file_exists("Rita/var/lang.sqlite") { return {} }
+  lg = db_open("Rita/var/lang.sqlite")
+  n = 0
+  for g in ends.keys() {
+  q = db_query(lg, "SELECT n FROM uni WHERE w = ?", [base + str(ends[g])])
+  if q.len > 0 { n = n + int(q[0]["n"]) }
+  }
+  if n >= 2 { return {full: full, base: base, ends: ends} }
+  return {}
+  }
+  }
+  return {}
+  }
+  }
+  return {}
+F2 vc_form lemma:str gram:str -> str ; форма слова по лемме и граммеме (порт word); нет — пусто
+  return str(rita_port("word", {word: "", lemma: lemma, gram: gram}).get_or("form", ""))
+F3 m_vc_passive ctx:map -> map ; действительный залог → страдательный (дорожка s-07, преобразование voice): «кто — сделал (прошедшее) — что» без определений → «что (им. п.) — краткое причастие по роду и числу предмета — кем (тв. п.)»; причастие — по данным с проверкой разбором; условия не выполнены — честный отказ
+  dbp = str(ctx.get_or("db", ""))
+  if dbp == "" { return {} }
+  d = db_open(dbp)
+  if db_query(d, "SELECT name FROM sqlite_master WHERE name = 'rita_talk_passive_suffix'", []).len == 0 { return {} }
+  text = str(ctx.get_or("text", ""))
+  i = text.index(":")
+  if i < 0 { return {} }
+  body = text.slice(i + 1, text.len).trim()
+  r = rita_port("sentence", {text: body})
+  vs = r.get_or("verbs", [])
+  if vs.len != 1 or str(r.get_or("neg", "no")) != "no" { return {reply: dl_say(d, "voice.none"), note: "залог: не простое предложение", final: true} }
+  g = ""
+  for x in vs[0].get_or("grams", []) { g = str(x) }
+  if g.index("past") != 0 { return {reply: dl_say(d, "voice.none"), note: "залог: не прошедшее время", final: true} }
+  subj = {}
+  obj = {}
+  for np in r.get_or("nps", []) {
+  if str(np.get_or("role", "")) == "subj" { subj = np }
+  if str(np.get_or("role", "")) == "obj" { obj = np }
+  if np.get_or("mods", []).len > 0 { return {reply: dl_say(d, "voice.none"), note: "залог: есть определения", final: true} }
+  }
+  if !subj.has("head") or !obj.has("head") { return {reply: dl_say(d, "voice.none"), note: "залог: нет деятеля или предмета", final: true} }
+  verb = str(vs[0].get_or("lemma", ""))
+  pt = F1(d, verb)
+  if !pt.has("base") { return {reply: dl_say(d, "voice.form").replace("{verb}", verb), note: "залог: нет причастия", final: true} }
+  ow = ""
+  for a in rita_port("word", {word: str(obj["head"])}) {
+  if ow == "" { ow = str(a.get_or("gender", "")) }
+  }
+  onum = "sg"
+  sw = body.lower()
+  for a in r.get_or("readings", []) {
+  if str(a.get_or("lemma", "")) == str(obj["head"]) {
+  for gg in a.get_or("gram", []) {
+  if str(gg).index("acc_pl") == 0 { onum = "pl" }
+  }
+  }
+  }
+  snum = "sg"
+  for a in r.get_or("readings", []) {
+  if str(a.get_or("lemma", "")) == str(subj["head"]) {
+  for gg in a.get_or("gram", []) {
+  if str(gg).index("nom_pl") == 0 { snum = "pl" }
+  }
+  }
+  }
+  gk = ow
+  if onum == "pl" { gk = "pl" }
+  if gk == "" { gk = "m" }
+  ends = pt["ends"]
+  o = F2(str(obj["head"]), "nom_" + onum)
+  p = str(pt["base"]) + str(ends.get_or(gk, ""))
+  s = F2(str(subj["head"]), "ins_" + snum)
+  if o == "" or p == "" or s == "" { return {reply: dl_say(d, "voice.form").replace("{verb}", verb), note: "залог: нет формы", final: true} }
+  out = o.slice(0, 1).upper() + o.slice(1, o.len) + " " + p + " " + s + "."
+  return {reply: dl_say(d, "voice.result").replace("{text}", out), note: "залог: " + verb + " → " + str(pt["full"]), final: true}

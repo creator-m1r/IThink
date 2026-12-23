@@ -1,0 +1,318 @@
+@ mind_meaning_live.php
+A dl_say
+A ck_eval
+A ck_bits
+F1 mn_key c:str lemma:str -> str ; ключ смысловой сущности: понятие Риты; понятия нет или оно словарное (lex:) — лемма
+  if c != "" and c.index("lex:") != 0 { return c }
+  return lemma
+F2 mn_tables d:any -> bool ; смысловая память разговора: наблюдения (кто, действие, что, где — понятия и слова) и переходы «за этим действием следует то» с числом случаев и последним примером
+  db_exec(d, "CREATE TABLE IF NOT EXISTS rita_talk_meaning (id INTEGER PRIMARY KEY AUTOINCREMENT, session TEXT, actor TEXT, act TEXT, obj TEXT, place TEXT, text TEXT, at TEXT)", [])
+  db_exec(d, "CREATE TABLE IF NOT EXISTS rita_talk_meaning_next (prev_act TEXT, next_act TEXT, n INTEGER, example TEXT, at TEXT, PRIMARY KEY (prev_act, next_act))", [])
+  db_exec(d, "CREATE TABLE IF NOT EXISTS rita_talk_meaning_chain (actor TEXT, prev_act TEXT, next_act TEXT, n INTEGER, example TEXT, at TEXT, PRIMARY KEY (actor, prev_act, next_act))", [])
+  db_exec(d, "CREATE TABLE IF NOT EXISTS rita_talk_meaning_objchain (prev_act TEXT, prev_obj TEXT, next_act TEXT, n INTEGER, example TEXT, at TEXT, PRIMARY KEY (prev_act, prev_obj, next_act))", [])
+  return true
+F3 mn_extract text:str -> map ; смысловая модель высказывания через разбор Риты (порт sentence): действие — понятие сказуемого, деятель — подлежащее, предмет — дополнение, место — обстоятельство места; нет сказуемого — пусто
+  r = rita_port("sentence", {text: text})
+  vs = r.get_or("verbs", [])
+  if vs.len == 0 { return {} }
+  out = {act: F1(str(vs[0].get_or("concept", "")), str(vs[0].get_or("lemma", ""))), actor: "", obj: "", place: "", pointer: "0", act_w: str(vs[0].get_or("lemma", "")), actor_w: "", obj_w: ""}
+  for np in r.get_or("nps", []) {
+  k = F1(str(np.get_or("concept", "")), str(np.get_or("head", "")))
+  role = str(np.get_or("role", ""))
+  if role == "subj" and out["actor"] == "" {
+  out["actor"] = k
+  out["actor_w"] = str(np.get_or("head", ""))
+  if str(np.get_or("class", "")) == "pointer" { out["pointer"] = "1" }
+  for wr in rita_port("word", {word: str(np.get_or("head", ""))}) {
+  if str(out.get_or("par", "")) == "" { out["par"] = str(wr.get_or("paradigm", "")) }
+  if str(out.get_or("g", "")) == "" { out["g"] = str(wr.get_or("gender", "")) }
+  }
+  for cs in np.get_or("cases", []) {
+  if str(cs) == "nom" and str(np.get_or("pos", "")) == "NOUN" and str(np.get_or("num", "")) == "pl" { out["g"] = "pl" }
+  }
+  }
+  if role == "obj" and out["obj"] == "" {
+  out["obj"] = k
+  out["obj_w"] = str(np.get_or("head", ""))
+  }
+  if role == "location" and out["place"] == "" { out["place"] = k }
+  }
+  return out
+F4 mn_sentences text:str -> list ; текст книги → предложения: конец — «.», «!», «?» или пустая строка; переносы строк внутри абзаца — пробел; короче 8 знаков — отбрасываются
+  out = []
+  for para in text.replace("\r", "").split("\n\n") {
+  cur = ""
+  for ch in para.replace("\n", " ").chars() {
+  cur = cur + ch
+  if ch == "." or ch == "!" or ch == "?" {
+  if cur.trim().len >= 8 { out.push(cur.trim()) }
+  cur = ""
+  }
+  }
+  if cur.trim().len >= 8 { out.push(cur.trim()) }
+  }
+  return out
+F5 mn_record d:any ses:str m:map text:str -> map ; записать наблюдение (связность и сценарии, дорожка u + s-08): деятель-местоимение («он», «она» — указатель разбора) → последний названный деятель этого разговора или книги; наблюдение — в rita_talk_meaning; переход от прошлого наблюдения — rita_talk_meaning_next; переход от прошлого действия того же деятеля — сценарий деятеля rita_talk_meaning_chain
+  actor = str(m["actor"])
+  actor_w = str(m.get_or("actor_w", ""))
+  actor_g = str(m.get_or("g", ""))
+  if str(m.get_or("pointer", "0")) == "1" {
+  pg = ""
+  if db_query(d, "SELECT name FROM sqlite_master WHERE name = 'rita_talk_pronoun_gender'", []).len > 0 {
+  q = db_query(d, "SELECT g FROM rita_talk_pronoun_gender WHERE paradigm = ?", [str(m.get_or("par", ""))])
+  if q.len > 0 { pg = str(q[0]["g"]) }
+  }
+  la = []
+  if pg != "" { la = db_query(d, "SELECT actor, actor_w, actor_g FROM rita_talk_meaning WHERE session = ? AND actor != '' AND pointer = '0' AND actor_g = ? ORDER BY id DESC LIMIT 1", [ses, pg]) }
+  if la.len == 0 { la = db_query(d, "SELECT actor, actor_w, actor_g FROM rita_talk_meaning WHERE session = ? AND actor != '' AND pointer = '0' ORDER BY id DESC LIMIT 1", [ses]) }
+  if la.len > 0 {
+  actor = str(la[0]["actor"])
+  actor_w = str(la[0]["actor_w"])
+  actor_g = str(la[0]["actor_g"])
+  }
+  }
+  prev = db_query(d, "SELECT act, obj FROM rita_talk_meaning WHERE session = ? ORDER BY id DESC LIMIT 1", [ses])
+  same = []
+  if actor != "" { same = db_query(d, "SELECT act FROM rita_talk_meaning WHERE session = ? AND actor = ? ORDER BY id DESC LIMIT 1", [ses, actor]) }
+  db_exec(d, "INSERT INTO rita_talk_meaning (session, actor, act, obj, place, text, pointer, actor_g, actor_w, act_w, obj_w, at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, datetime('now'))", [ses, actor, str(m["act"]), str(m["obj"]), str(m["place"]), text, str(m.get_or("pointer", "0")), actor_g, actor_w, str(m.get_or("act_w", "")), str(m.get_or("obj_w", ""))])
+  links = 0
+  if prev.len > 0 {
+  db_exec(d, "INSERT INTO rita_talk_meaning_next (prev_act, next_act, n, example, at) VALUES (?, ?, 1, ?, datetime('now')) ON CONFLICT (prev_act, next_act) DO UPDATE SET n = n + 1, example = excluded.example, at = excluded.at", [str(prev[0]["act"]), str(m["act"]), text])
+  links = 1
+  if str(prev[0]["obj"]) != "" {
+  db_exec(d, "INSERT INTO rita_talk_meaning_objchain (prev_act, prev_obj, next_act, n, example, at) VALUES (?, ?, ?, 1, ?, datetime('now')) ON CONFLICT (prev_act, prev_obj, next_act) DO UPDATE SET n = n + 1, example = excluded.example, at = excluded.at", [str(prev[0]["act"]), str(prev[0]["obj"]), str(m["act"]), text])
+  }
+  }
+  if same.len > 0 {
+  db_exec(d, "INSERT INTO rita_talk_meaning_chain (actor, prev_act, next_act, n, example, at) VALUES (?, ?, ?, 1, ?, datetime('now')) ON CONFLICT (actor, prev_act, next_act) DO UPDATE SET n = n + 1, example = excluded.example, at = excluded.at", [actor, str(same[0]["act"]), str(m["act"]), text])
+  }
+  code = "деятель=" + actor + " · действие=" + str(m["act"]) + " · предмет=" + str(m["obj"]) + " · место=" + str(m["place"])
+  db_exec(d, "UPDATE rita_talk_meaning SET code = ? WHERE id = (SELECT MAX(id) FROM rita_talk_meaning WHERE session = ?)", [code, ses])
+  return {actor: actor, links: links, code: code}
+F6 mn_ready d:any -> bool ; таблицы смысловой памяти и колонка «деятель — местоимение» (память, созданная до неё, догоняет схему)
+  F2(d)
+  if db_query(d, "SELECT name FROM pragma_table_info('rita_talk_meaning') WHERE name = 'pointer'", []).len == 0 { db_exec(d, "ALTER TABLE rita_talk_meaning ADD COLUMN pointer TEXT DEFAULT '0'", []) }
+  if db_query(d, "SELECT name FROM pragma_table_info('rita_talk_meaning') WHERE name = 'actor_g'", []).len == 0 { db_exec(d, "ALTER TABLE rita_talk_meaning ADD COLUMN actor_g TEXT DEFAULT ''", []) }
+  for c in ["code", "actor_w", "act_w", "obj_w"] {
+  if db_query(d, "SELECT name FROM pragma_table_info('rita_talk_meaning') WHERE name = ?", [c]).len == 0 { db_exec(d, "ALTER TABLE rita_talk_meaning ADD COLUMN " + c + " TEXT DEFAULT ''", []) }
+  }
+  db_exec(d, "CREATE TABLE IF NOT EXISTS rita_talk_meaning_light (id INTEGER PRIMARY KEY AUTOINCREMENT, session TEXT, code TEXT, at TEXT)", [])
+  return true
+F7 m_mn_observe ctx:map -> map ; наблюдение (дорожка u-01…u-05): повествовательная реплика собеседника → смысловая модель → смысловая память (связность, переходы, сценарий деятеля); ответ не меняет
+  dbp = str(ctx.get_or("db", ""))
+  text = str(ctx.get_or("text", "")).trim()
+  if dbp == "" or text.len < 8 or text.index("?") >= 0 { return {} }
+  m = F3(text)
+  if !m.has("act") { return {} }
+  d = db_open(dbp)
+  F6(d)
+  r = F5(d, str(ctx.get_or("session", "")), m, text)
+  return {note: "смысл: " + str(r["code"])}
+F8 mn_next d:any actor:str act:str obj:str -> list ; следующее действие схемой логических элементов (слой O — «действие + предмет», D-615m: что следует за этим действием с этим предметом) (D-612m, D-613m: схема meaning_choose — данные rita_circuit_gate, вычисление — ck_eval шифра 92-circuit), без арифметики. Слои: A — сценарий этого деятеля после действия, C — сценарии всех деятелей, H — привычка деятеля, P — частое действие. Сигналы слоя: U — единственный победитель (второй строго реже), F — победитель встречался не реже порога min_n (данные rita_talk_meaning_rule); выбран слой = U И F. E — A и C выбрали одно и то же. Схема: уверенно = (A И C И E) ИЛИ (A ИСКЛ-ИЛИ C); противоречие = A И C И НЕ E; приоритет (мультиплексор из И/НЕ): A, иначе C, иначе H, иначе P. Итог — до трёх кандидатов (первый — от выбранного слоя) и сигналы светофора bits
+  rule = {}
+  if db_query(d, "SELECT name FROM sqlite_master WHERE name = 'rita_talk_meaning_rule'", []).len > 0 {
+  for r in db_query(d, "SELECT layer, min_n FROM rita_talk_meaning_rule", []) { rule[str(r["layer"])] = int(r["min_n"]) }
+  }
+  ro = []
+  if obj != "" { ro = db_query(d, "SELECT next_act AS k, n, example FROM rita_talk_meaning_objchain WHERE prev_act = ? AND prev_obj = ? ORDER BY n DESC, at DESC LIMIT 5", [act, obj]) }
+  ra = []
+  if actor != "" { ra = db_query(d, "SELECT next_act AS k, n, example FROM rita_talk_meaning_chain WHERE actor = ? AND prev_act = ? ORDER BY n DESC, at DESC LIMIT 5", [actor, act]) }
+  rc = db_query(d, "SELECT next_act AS k, SUM(n) AS n, MAX(example) AS example FROM rita_talk_meaning_chain WHERE prev_act = ? GROUP BY next_act ORDER BY SUM(n) DESC LIMIT 5", [act])
+  rh = []
+  if actor != "" { rh = db_query(d, "SELECT act AS k, COUNT(*) AS n, MAX(text) AS example FROM rita_talk_meaning WHERE actor = ? GROUP BY act ORDER BY COUNT(*) DESC LIMIT 5", [actor]) }
+  rp = db_query(d, "SELECT act AS k, COUNT(*) AS n, MAX(text) AS example FROM rita_talk_meaning GROUP BY act ORDER BY COUNT(*) DESC LIMIT 5", [])
+  o = F16(ro, int(rule.get_or("object", 3)))
+  a = F16(ra, int(rule.get_or("actor", 2)))
+  c = F16(rc, int(rule.get_or("chain", 2)))
+  h = F16(rh, int(rule.get_or("habit", 3)))
+  e = a and c and str(ra[0]["k"]) == str(rc[0]["k"])
+  sig = ck_eval(d, "meaning_choose", {O: o, A: a, C: c, H: h, E: e}, {})
+  if !sig.has("SURE") {
+  sig["SEL_O"] = o
+  sig["SEL_A"] = a
+  sig["SEL_C"] = c and !a
+  sig["SEL_H"] = h and !a and !c
+  sig["SURE"] = a != c
+  sig["CONFLICT"] = false
+  }
+  sure = sig.get_or("SURE", false) == true
+  conflict = sig.get_or("CONFLICT", false) == true
+  sel_o = sig.get_or("SEL_O", false) == true
+  sel_a = sig.get_or("SEL_A", false) == true
+  sel_c = sig.get_or("SEL_C", false) == true
+  sel_h = sig.get_or("SEL_H", false) == true
+  bits = "O=" + F15(o) + " A=" + F15(a) + " C=" + F15(c) + " H=" + F15(h) + " E=" + F15(e) + " · схема meaning_choose: " + ck_bits(sig, "SEL_O,SEL_A,SEL_C,SEL_H,SEL_P,SURE,CONFLICT")
+  names = ["object", "actor", "chain", "habit", "prior"]
+  datas = [ro, ra, rc, rh, rp]
+  start = 4
+  if sel_h { start = 3 }
+  if sel_c { start = 2 }
+  if sel_a { start = 1 }
+  if sel_o { start = 0 }
+  out = []
+  seen = {}
+  for li in start..names.len {
+  for r in datas[li] {
+  k = str(r["k"])
+  if out.len < 3 and !seen.has(k) {
+  seen[k] = 1
+  out.push({next_act: k, n: int(r["n"]), example: str(r["example"]), layer: str(names[li]), sure: sure and out.len == 0, conflict: conflict, bits: bits})
+  }
+  }
+  }
+  return out
+F9 m_mn_predict ctx:map -> map ; предсказание следующей смысловой сущности (дорожка u-06): последнее наблюдение разговора (деятель, действие) → кандидаты из памяти разговора, нет — из памяти книг; доля лучшего ≥ 0,6 — уверенно, с примером; иначе два варианта и вопрос; ничего — просьба рассказать
+  dbp = str(ctx.get_or("db", ""))
+  if dbp == "" { return {} }
+  d = db_open(dbp)
+  F6(d)
+  ses = str(ctx.get_or("session", ""))
+  last = db_query(d, "SELECT actor, act, actor_w, actor_g, obj_w, obj FROM rita_talk_meaning WHERE session = ? ORDER BY id DESC LIMIT 1", [ses])
+  if last.len == 0 { return {reply: dl_say(d, "predict.empty"), note: "предсказание: нет наблюдений", final: true} }
+  actor = str(last[0]["actor"])
+  act = str(last[0]["act"])
+  src = d
+  cs = F8(d, actor, act, str(last[0]["obj"]))
+  local_prior = cs.len == 0 or str(cs[0]["layer"]) == "prior"
+  if local_prior and file_exists("Rita/var/learn/meaning-books.sqlite") {
+  b = db_open("Rita/var/learn/meaning-books.sqlite")
+  F6(b)
+  cb = F8(b, actor, act, str(last[0]["obj"]))
+  if cb.len > 0 {
+  cs = cb
+  src = b
+  }
+  }
+  if cs.len == 0 { return {reply: dl_say(d, "predict.none"), note: "предсказание: переходов нет", final: true} }
+  lay = str(cs[0]["layer"])
+  nk = str(cs[0]["next_act"])
+  verb = ""
+  vw = db_query(src, "SELECT act_w FROM rita_talk_meaning WHERE act = ? AND act_w != '' LIMIT 1", [nk])
+  if vw.len > 0 { verb = str(vw[0]["act_w"]) }
+  obj = str(last[0]["obj_w"])
+  light = "деятель=" + actor + " · действие=" + act + " · " + str(cs[0]["bits"]) + " · слой=" + lay + " · следующее=" + nk + " · предмет=" + obj
+  db_exec(d, "INSERT INTO rita_talk_meaning_light (session, code, at) VALUES (?, ?, datetime('now'))", [ses, light])
+  F13(d, ses, light)
+  said = F14(str(last[0]["actor_w"]), str(last[0]["actor_g"]), verb, obj)
+  if said == "" { said = str(cs[0]["example"]) }
+  if cs[0].get_or("sure", false) and !cs[0].get_or("conflict", false) { return {reply: dl_say(d, "predict.sure").replace("{next}", said), note: "светофор: " + light, final: true} }
+  ls = ["«" + said + "»"]
+  if cs.len > 1 { ls.push("«" + str(cs[1]["example"]) + "»") }
+  return {reply: dl_say(d, "predict.maybe").replace("{list}", ls.join(" или ")), note: "светофор (не уверена или противоречие): " + light, final: true}
+F10 mn_files dir:str -> list ; файлы .txt папки по алфавиту
+  files = []
+  for f in list_dir(dir) {
+  if str(f).index(".txt") > 0 { files.push(str(f)) }
+  }
+  return files.sorted()
+F11 mn_read_book dir:str dbp:str limit:int -> map ; чтение книги (дорожка u-07): файлы .txt по порядку → предложения → смысловые модели (порт sentence) → память книг dbp через общую запись (сессия book:<файл>: связность и переходы — внутри файла); limit — предел предложений (0 — без предела)
+  d = db_open(dbp)
+  F6(d)
+  seen = 0
+  got = 0
+  links = 0
+  foreign = []
+  if db_query(d, "SELECT name FROM sqlite_master WHERE name = 'rita_talk_foreign_letter'", []).len > 0 {
+  for r in db_query(d, "SELECT letter FROM rita_talk_foreign_letter", []) { foreign.push(str(r["letter"])) }
+  }
+  for f in F10(dir) {
+  for s0 in F4(read_text(dir + "/" + f)) {
+  s = str(s0)
+  if limit > 0 and seen >= limit { return {read: seen, understood: got, links: links} }
+  seen = seen + 1
+  low = s.lower()
+  alien = false
+  for fl in foreign {
+  if low.index(str(fl)) >= 0 { alien = true }
+  }
+  if s.index("?") < 0 and !alien {
+  m = F3(s)
+  if m.has("act") {
+  got = got + 1
+  r = F5(d, "book:" + f, m, s)
+  links = links + int(r["links"])
+  }
+  }
+  }
+  }
+  return {read: seen, understood: got, links: links}
+F12 mn_eval dir:str dbp:str -> map ; мерило предсказания (дорожка u-08): отложенные тексты (не читанные в память dbp) — по порядку; на каждое понятое предложение после первого скрыть его действие и предсказать по прошлому (деятель, действие) из памяти dbp; верно с первой попытки (hit1), в тройке (hit3), охват (есть кандидаты); основа сравнения — самое частое действие памяти (base)
+  d = db_open(dbp)
+  F6(d)
+  top = db_query(d, "SELECT act, COUNT(*) AS c FROM rita_talk_meaning GROUP BY act ORDER BY c DESC LIMIT 1", [])
+  base_act = ""
+  if top.len > 0 { base_act = str(top[0]["act"]) }
+  n = 0
+  hit1 = 0
+  hit3 = 0
+  cover = 0
+  base = 0
+  lay_n = {}
+  lay_hit = {}
+  for f in F10(dir) {
+  pa = ""
+  pact = ""
+  pobj = ""
+  last = {}
+  for s0 in F4(read_text(dir + "/" + f)) {
+  s = str(s0)
+  if s.index("?") < 0 {
+  m = F3(s)
+  if m.has("act") {
+  actor = str(m["actor"])
+  if str(m["pointer"]) == "1" { actor = str(last.get_or("actor", actor)) }
+  if pact != "" {
+  n = n + 1
+  cs = F8(d, pa, pact, pobj)
+  if cs.len > 0 {
+  cover = cover + 1
+  ln = str(cs[0]["layer"])
+  lay_n[ln] = int(lay_n.get_or(ln, 0)) + 1
+  if str(cs[0]["next_act"]) == str(m["act"]) { lay_hit[ln] = int(lay_hit.get_or(ln, 0)) + 1 }
+  }
+  k = 0
+  for c in cs.slice(0, min(3, cs.len)) {
+  if str(c["next_act"]) == str(m["act"]) {
+  hit3 = hit3 + 1
+  if k == 0 { hit1 = hit1 + 1 }
+  }
+  k = k + 1
+  }
+  if base_act == str(m["act"]) { base = base + 1 }
+  }
+  pa = actor
+  pact = str(m["act"])
+  pobj = str(m["obj"])
+  if str(m["pointer"]) == "0" and actor != "" { last = {actor: actor} }
+  }
+  }
+  }
+  }
+  lays = []
+  for ln in lay_n.keys() { lays.push(str(ln) + " " + str(lay_hit.get_or(ln, 0)) + "/" + str(lay_n[ln])) }
+  return {n: n, hit1: hit1, hit3: hit3, cover: cover, base: base, layers: lays.join(", ")}
+F13 mn_light_keep d:any ses:str light:str -> bool ; светофор хода — запись (общий шифр выбранных значений слоёв понимания)
+  return true
+F14 mn_say actor:str g:str verb:str obj:str -> str ; фраза из светофора: деятель (им. п.) + действие в прошедшем времени по роду деятеля + тот же предмет (вин. п.); формы — порт word; нет формы — пусто
+  if actor == "" or verb == "" { return "" }
+  gram = "past_m"
+  if g == "f" { gram = "past_f" }
+  if g == "n" { gram = "past_n" }
+  if g == "pl" { gram = "past_pl" }
+  v = str(rita_port("word", {word: "", lemma: verb, gram: gram}).get_or("form", ""))
+  if v == "" { return "" }
+  out = actor.slice(0, 1).upper() + actor.slice(1, actor.len) + " " + v
+  if obj != "" {
+  o = str(rita_port("word", {word: "", lemma: obj, gram: "acc_sg"}).get_or("form", ""))
+  if o != "" { out = out + " " + o }
+  }
+  return out + "."
+F15 g_bit a:bool -> str ; сигнал → знак светофора: 1 или 0
+  if a { return "1" }
+  return "0"
+F16 mn_chosen rows:list min_n:int -> bool ; сигнал «слой выбран» = U И F: единственный победитель (второй строго реже) И встречался не реже порога
+  if rows.len == 0 { return false }
+  first = int(rows[0]["n"])
+  u = rows.len == 1 or int(rows[1]["n"]) < first
+  f = first >= min_n
+  return u and f

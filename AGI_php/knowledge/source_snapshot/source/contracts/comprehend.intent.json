@@ -1,0 +1,61 @@
+{
+ "name": "comprehend.intent",
+ "version": 1,
+ "provider": "RitaComprehend::intent",
+ "consumers": [
+  "RitaComprehend::solve",
+  "RitaThink"
+ ],
+ "about": "Намерение реплики: исправленный текст, суть без оболочки, оболочка, глагол намерения, вид, исправления.",
+ "shape": {
+  "type": "object",
+  "fields": {
+   "text": {
+    "type": "string"
+   },
+   "fixed": {
+    "type": "string"
+   },
+   "core": {
+    "type": "string"
+   },
+   "wrapper": {
+    "type": "list",
+    "items": {
+     "type": "string"
+    }
+   },
+   "intent": {
+    "type": "string",
+    "nullable": true
+   },
+   "kind": {
+    "type": "enum",
+    "values": [
+     "solve",
+     "ask",
+     "learn",
+     "command",
+     "talk"
+    ]
+   },
+   "corrections": {
+    "type": "list",
+    "items": {
+     "type": "object",
+     "fields": {
+      "from": {
+       "type": "string"
+      },
+      "to": {
+       "type": "string"
+      }
+     }
+    }
+   },
+   "question": {
+    "type": "bool"
+   }
+  }
+ }
+}

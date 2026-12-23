@@ -1,0 +1,27 @@
+{
+  "name": "quality.comparison",
+  "version": 1,
+  "provider": "RitaQuality::compare",
+  "consumers": ["RitaHeart"],
+  "about": "Сопоставление представленных прогонов по отдельным случаям; происхождение отчётов отдельно не подтверждено.",
+  "shape": {
+    "type": "object",
+    "fields": {
+      "format": {"type": "string"},
+      "verdict": {"type": "enum", "values": ["improved", "regressed", "equal", "insufficient_evidence", "not_comparable", "inconsistent"]},
+      "reason": {"type": "string"},
+      "suite": {"type": "object"},
+      "baseline_artifact": {"type": "string"},
+      "candidate_artifact": {"type": "string"},
+      "improved": {"type": "list", "items": {"type": "string"}},
+      "regressed": {"type": "list", "items": {"type": "string"}},
+      "incomplete": {"type": "list", "items": {"type": "string"}},
+      "baseline_passed": {"type": "int", "nullable": true},
+      "candidate_passed": {"type": "int", "nullable": true},
+      "total": {"type": "int"},
+      "source": {"type": "string"},
+      "verified": {"type": "bool"},
+      "activation_allowed": {"type": "bool"}
+    }
+  }
+}

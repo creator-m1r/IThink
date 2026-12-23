@@ -1,0 +1,70 @@
+@ learn_check.php
+F1 law_check expr:str known:list -> str ; проверка закона: одно равенство, только известные обозначения и постоянные g, pi
+  if expr.split("=").len != 2 { return "не одно равенство" }
+  if regex_find("^[A-Za-z0-9_+*/^(). =-]+$", expr) == "" { return "чужие знаки" }
+  t = expr
+  for c in ["+", "-", "*", "/", "^", "(", ")", "="] {
+  t = t.replace(c, " ")
+  }
+  for w in t.split(" ") {
+  if w != "" and regex_find("^[A-Za-z_]", w) != "" and !known.has(w) and w != "g" and w != "pi" { return "неизвестная величина " + w }
+  }
+  return ""
+F2 qty_check id:str cue:str dim:str unit:str known:list -> str ; проверка новой величины: имя, признаки-регулярка, род и единица
+  if regex_find("^[A-Za-z][A-Za-z0-9_]*$", id) == "" { return "плохое обозначение " + id }
+  if known.has(id) { return "уже известна " + id }
+  if !regex_ok(cue) { return "признаки не читаются: " + cue }
+  if dim == "" or (unit == "" and dim != "1") { return "нет рода или единицы" }
+  return ""
+F3 accept db:str proposal:str tag:str -> str ; принять предложение учителя во временную память кандидатами, отказы — с причиной
+  p = json_decode(proposal)
+  if p == nil { return "{\"added\": 0, \"rejected\": [\"не JSON\"]}" }
+  d = db_open(db)
+  known = []
+  for r in db_query(d, "SELECT id FROM rita_phys_qty", []) {
+  known.push(str(r["id"]))
+  }
+  added = 0
+  bad = []
+  for u in p.get_or("unit", []) {
+  if str(u.get_or("sym", "")) != "" and str(u.get_or("dim", "")) != "" {
+  db_exec(d, "INSERT OR IGNORE INTO rita_phys_unit (sym, dim, factor, source) VALUES (?, ?, ?, ?)", [str(u["sym"]), str(u["dim"]), str(u.get_or("factor", "1")), tag])
+  }
+  }
+  for q in p.get_or("qty", []) {
+  why = F2(str(q.get_or("id", "")), str(q.get_or("cue", "")), str(q.get_or("dim", "")), str(q.get_or("unit", "")), known)
+  if why == "" {
+  db_exec(d, "INSERT INTO rita_phys_qty (id, n, name_ru, cue, dim, unit, source) VALUES (?, ?, ?, ?, ?, ?, ?)", [str(q["id"]), int(q.get_or("n", 99)), str(q.get_or("name_ru", "")), str(q["cue"]), str(q["dim"]), str(q["unit"]), tag])
+  known.push(str(q["id"]))
+  added += 1
+  } else {
+  bad.push("величина: " + why)
+  }
+  }
+  for l in p.get_or("law", []) {
+  id = "learn_" + str(l.get_or("id", "x"))
+  why = F1(str(l.get_or("expr", "")), known)
+  if why == "" and db_query(d, "SELECT id FROM rita_phys_law WHERE id = ? OR expr = ?", [id, str(l["expr"])]).len > 0 { why = "закон уже есть" }
+  if why == "" {
+  db_exec(d, "INSERT INTO rita_phys_law (id, n, name_ru, expr, note_ru, status, source) VALUES (?, 900, ?, ?, ?, 'cand', ?)", [id, str(l.get_or("name_ru", "")), str(l["expr"]), "", tag])
+  added += 1
+  } else {
+  bad.push("закон " + id + ": " + why)
+  }
+  }
+  for c in p.get_or("const", []) {
+  if str(c.get_or("stem", "")) != "" and known.has(str(c.get_or("qty", ""))) and regex_find("^-?[0-9.]+(/[0-9.]+)?$", str(c.get_or("value", ""))) != "" {
+  db_exec(d, "INSERT OR IGNORE INTO rita_phys_material (name, qty, value, title, source) VALUES (?, ?, ?, ?, ?)", [str(c["stem"]), str(c["qty"]), str(c["value"]), str(c.get_or("title", "")), tag])
+  added += 1
+  } else {
+  bad.push("постоянная: " + str(c.get_or("stem", "")) + " — неизвестная величина или не число")
+  }
+  }
+  return json_encode({added: added, rejected: bad})
+T F1 "Mf = F*d" ["Mf", "F", "d"] = ""
+T F1 "Mf = F*q" ["Mf", "F"] = "неизвестная величина q"
+T F1 "a = b = c" ["a"] = "не одно равенство"
+T F2 "Mf" "момент\\w*" "Mo" "Н·м" ["F"] = ""
+T F2 "F" "сил\\w*" "F" "Н" ["F"] = "уже известна F"
+T F2 "kb" "выигрыш\\w*" "1" "" ["F"] = ""
+T F2 "zz" "x" "L" "" ["F"] = "нет рода или единицы"

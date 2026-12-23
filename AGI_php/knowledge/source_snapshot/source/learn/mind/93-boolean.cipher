@@ -1,0 +1,235 @@
+@ mind_boolean.php
+A lg_norm
+A lg_rpn
+A lg_eval
+A dl_say
+A ck_eval
+F1 bl_vars rpn:list -> list ; переменные формулы (одна буква) по алфавиту, без повторов
+  seen = {}
+  out = []
+  for x in rpn {
+  c = str(x)
+  if regex_find("^[A-ZА-ЯЁ]$", c) != "" and !seen.has(c) {
+  seen[c] = 1
+  out.push(c)
+  }
+  }
+  return out.sorted()
+F2 bl_sets vars:list -> list ; все наборы значений — удвоением списка (каждой переменной: копия с 0 и копия с 1), без арифметики; набор — словарь переменная → 0/1
+  sets = [{}]
+  for v in vars {
+  nx = []
+  for s0 in sets {
+  a = {}
+  b = {}
+  for k in s0.keys() {
+  a[str(k)] = s0[k]
+  b[str(k)] = s0[k]
+  }
+  a[str(v)] = 0
+  b[str(v)] = 1
+  nx.push(a)
+  nx.push(b)
+  }
+  sets = nx
+  }
+  return sets
+F3 bl_pattern s:map vars:list -> str ; набор → строка разрядов по порядку переменных: «101»
+  out = ""
+  for v in vars { out = out + str(s.get_or(str(v), 0)) }
+  return out
+F4 bl_merge a:str b:str -> str ; склейка двух наборов (закон склеивания x·y + x·¬y = x): различаются ровно в одном разряде и прочерки на тех же местах — этот разряд → «-»; иначе пусто
+  diff = -1
+  for i in 0..a.len {
+  ca = a.slice(i, i + 1)
+  cb = b.slice(i, i + 1)
+  if ca != cb {
+  if ca == "-" or cb == "-" or diff >= 0 { return "" }
+  diff = i
+  }
+  }
+  if diff < 0 { return "" }
+  return a.slice(0, diff) + "-" + a.slice(diff + 1, a.len)
+F5 bl_primes terms:list -> list ; простые импликанты (Квайн — Мак-Класки): склеивать, пока склеивается; не склеившиеся — простые
+  cur = []
+  for t in terms { cur.push(str(t)) }
+  primes = []
+  pseen = {}
+  while cur.len > 0 {
+  used = {}
+  nx = []
+  nseen = {}
+  for i in 0..cur.len {
+  for j in 0..cur.len {
+  if j > i {
+  m = F4(str(cur[i]), str(cur[j]))
+  if m != "" {
+  used[str(cur[i])] = 1
+  used[str(cur[j])] = 1
+  if !nseen.has(m) {
+  nseen[m] = 1
+  nx.push(m)
+  }
+  }
+  }
+  }
+  }
+  for t in cur {
+  if !used.has(str(t)) and !pseen.has(str(t)) {
+  pseen[str(t)] = 1
+  primes.push(str(t))
+  }
+  }
+  cur = nx
+  }
+  return primes
+F6 bl_covers p:str m:str -> bool ; импликанта покрывает набор: в каждом разряде прочерк или то же значение
+  for i in 0..p.len {
+  c = p.slice(i, i + 1)
+  if c != "-" and c != m.slice(i, i + 1) { return false }
+  }
+  return true
+F7 bl_cover primes:list mins:list -> list ; покрытие наборов импликантами: сначала существенные (единственные для какого-то набора), затем — покрывающая больше непокрытых
+  chosen = []
+  cseen = {}
+  for m in mins {
+  only = []
+  for p in primes {
+  if F6(str(p), str(m)) { only.push(str(p)) }
+  }
+  if only.len == 1 and !cseen.has(str(only[0])) {
+  cseen[str(only[0])] = 1
+  chosen.push(str(only[0]))
+  }
+  }
+  left = []
+  for m in mins {
+  hit = false
+  for p in chosen {
+  if F6(str(p), str(m)) { hit = true }
+  }
+  if !hit { left.push(str(m)) }
+  }
+  while left.len > 0 {
+  best = ""
+  bn = 0
+  for p in primes {
+  k = 0
+  for m in left {
+  if F6(str(p), str(m)) { k = k + 1 }
+  }
+  if k > bn {
+  best = str(p)
+  bn = k
+  }
+  }
+  if best == "" { return chosen }
+  chosen.push(best)
+  nl = []
+  for m in left {
+  if !F6(best, str(m)) { nl.push(str(m)) }
+  }
+  left = nl
+  }
+  return chosen
+F8 bl_term p:str vars:list -> str ; импликанта → произведение: 1 — переменная, 0 — её отрицание, прочерк — нет
+  parts = []
+  for i in 0..p.len {
+  c = p.slice(i, i + 1)
+  if c == "1" { parts.push(str(vars[i])) }
+  if c == "0" { parts.push("!" + str(vars[i])) }
+  }
+  if parts.len == 0 { return "1" }
+  return parts.join("&")
+F9 bl_simplify e:str -> map ; упростить формулу: наборы, где она истинна → простые импликанты → покрытие → сумма произведений; проверка — равносильность исходной; {ok, simple, same, const}
+  rpn = lg_rpn(lg_norm(e))
+  if rpn.len == 0 { return {ok: false} }
+  vars = F1(rpn)
+  mins = []
+  all = 0
+  for s in F2(vars) {
+  all = all + 1
+  v = lg_eval(rpn, s)
+  if v < 0 { return {ok: false} }
+  if v == 1 { mins.push(F3(s, vars)) }
+  }
+  if mins.len == 0 { return {ok: true, simple: "0", same: true, const: "0"} }
+  if mins.len == all { return {ok: true, simple: "1", same: true, const: "1"} }
+  ts = []
+  for p in F7(F5(mins), mins) { ts.push(F8(str(p), vars)) }
+  simple = ts.join("|")
+  return {ok: true, simple: simple, same: F10(e, simple), const: ""}
+F10 bl_equiv a:str b:str -> bool ; равносильность двух формул: совпадение значений на всех наборах их общих переменных
+  ra = lg_rpn(lg_norm(a))
+  rb = lg_rpn(lg_norm(b))
+  if ra.len == 0 or rb.len == 0 { return false }
+  vs = F1(ra)
+  for v in F1(rb) {
+  if !vs.has(v) { vs.push(v) }
+  }
+  for s in F2(vs) {
+  if lg_eval(ra, s) != lg_eval(rb, s) { return false }
+  }
+  return true
+F11 bl_words e:str -> str ; формула знаками → словами для ответа: ! — «не », & — « и », | — « или », ^ — « искл. или »
+  return e.replace("!", "не ").replace("&", " и ").replace("|", " или ").replace("^", " искл. или ")
+F12 bl_check d:any id:str -> list ; булева проверка схемы: каждый выход с формулой rita_circuit_formula — провода (ck_eval) против формулы на всех наборах входов; итог по выходу: равносильна ли, упрощённая формула
+  out = []
+  for f in db_query(d, "SELECT out, expr FROM rita_circuit_formula WHERE circuit = ? ORDER BY out", [id]) {
+  e = str(f["expr"])
+  rpn = lg_rpn(lg_norm(e))
+  same = rpn.len > 0
+  vars = F1(rpn)
+  for s in F2(vars) {
+  ins = {}
+  for k in s.keys() { ins[str(k)] = int(s[k]) == 1 }
+  sig = ck_eval(d, id, ins, {})
+  wire = 0
+  if sig.get_or(str(f["out"]), false) == true { wire = 1 }
+  if wire != lg_eval(rpn, s) { same = false }
+  }
+  simp = F9(e)
+  mark = "провода ≠ формуле"
+  if same { mark = "провода = формуле" }
+  out.push(str(f["out"]) + " = " + F11(e) + " — " + mark + ", упрощённо: " + F11(str(simp.get_or("simple", e))))
+  }
+  return out
+F13 m_bl_ask ctx:map -> map ; модуль разговора (булева алгебра): «упрости: формула» — минимальная сумма произведений с проверкой; «равносильны: формула; формула» — сверка по всем наборам; «проверь схему <название>» — провода против формул и упрощение
+  dbp = str(ctx.get_or("db", ""))
+  if dbp == "" { return {} }
+  d = db_open(dbp)
+  text = str(ctx.get_or("text", ""))
+  low = text.lower()
+  i = text.index(":")
+  if low.index("провер") >= 0 and low.index("схем") >= 0 {
+  for c in db_query(d, "SELECT id, title FROM rita_circuit", []) {
+  if low.index(str(c["title"]).lower()) >= 0 or low.index(str(c["id"])) >= 0 {
+  ls = F12(d, str(c["id"]))
+  if ls.len > 0 { return {reply: dl_say(d, "bool.check").replace("{title}", str(c["title"])).replace("{lines}", ls.join("; ")), note: "булева проверка схемы", final: true} }
+  }
+  }
+  return {}
+  }
+  if i < 0 { return {} }
+  body = text.slice(i + 1, text.len).trim()
+  if low.index("равносильн") >= 0 {
+  ps = body.split(";")
+  if ps.len != 2 { return {reply: dl_say(d, "bool.bad"), note: "булева: нужно две формулы через «;»", final: true} }
+  r1 = lg_rpn(lg_norm(str(ps[0])))
+  r2 = lg_rpn(lg_norm(str(ps[1])))
+  if r1.len == 0 or r2.len == 0 { return {reply: dl_say(d, "bool.bad"), note: "булева: не разобрала", final: true} }
+  vs = F1(r1)
+  for v in F1(r2) {
+  if !vs.has(v) { vs.push(v) }
+  }
+  yes = "не "
+  if F10(str(ps[0]), str(ps[1])) { yes = "" }
+  return {reply: dl_say(d, "bool.equiv").replace("{yes}", yes).replace("{n}", str(F2(vs).len)), note: "булева равносильность", final: true}
+  }
+  r = F9(body)
+  if !r.get_or("ok", false) { return {reply: dl_say(d, "bool.bad"), note: "булева: не разобрала", final: true} }
+  if str(r.get_or("const", "")) == "1" { return {reply: dl_say(d, "bool.const").replace("{value}", "тождественно истинна"), note: "булева: константа", final: true} }
+  if str(r.get_or("const", "")) == "0" { return {reply: dl_say(d, "bool.const").replace("{value}", "тождественно ложна"), note: "булева: константа", final: true} }
+  same = "не совпала"
+  if r.get_or("same", false) { same = "совпадает с исходной" }
+  return {reply: dl_say(d, "bool.simple").replace("{simple}", F11(str(r["simple"]))).replace("{same}", same), note: "булева: упрощение", final: true}

@@ -1,0 +1,74 @@
+@ mind_argue_live.php
+A dl_flat
+A dl_say
+F1 ar_body text:str -> str ; рассуждение из просьбы: после первого двоеточия; нет двоеточия — вся реплика
+  i = text.index(":")
+  if i >= 0 { return text.slice(i + 1, text.len).trim() }
+  return text.trim()
+F2 ar_split d:any body:str -> map ; тезис и довод по связкам rita_dialog_argument_cue: исключение («не потому что») — разбора нет; reason — тезис слева, довод справа; conclusion — довод слева, тезис справа; самая длинная связка первой
+  t = dl_flat(body)
+  for c in db_query(d, "SELECT form FROM rita_dialog_argument_cue WHERE kind = 'exception'", []) {
+  if t.index(dl_flat(str(c["form"]))) >= 0 { return {} }
+  }
+  low = body.lower().replace("ё", "е")
+  for c in db_query(d, "SELECT kind, form FROM rita_dialog_argument_cue WHERE kind IN ('reason', 'conclusion') ORDER BY length(form) DESC", []) {
+  f = str(c["form"]).lower()
+  i = low.index(" " + f + " ")
+  if i < 0 { i = low.index(", " + f + " ") }
+  if i < 0 { i = low.index(", " + f + ", ") }
+  if i >= 0 {
+  left = body.slice(0, i).trim()
+  right = body.slice(i + f.len + 2, body.len).trim()
+  while left.len > 0 and (left.slice(left.len - 1, left.len) == "," or left.slice(left.len - 1, left.len) == ".") { left = left.slice(0, left.len - 1) }
+  while right.len > 0 and (right.slice(0, 1) == "," or right.slice(0, 1) == " ") { right = right.slice(1, right.len) }
+  while right.len > 0 and right.slice(right.len - 1, right.len) == "." { right = right.slice(0, right.len - 1) }
+  if left != "" and right != "" {
+  if str(c["kind"]) == "reason" { return {thesis: left, ground: right, cue: f} }
+  return {thesis: right, ground: left, cue: f}
+  }
+  }
+  }
+  return {}
+F3 ar_frame d:any id:str content:str -> str ; рамка изложения из rita_dialog_argument_frame с подстановкой содержания
+  rs = db_query(d, "SELECT text FROM rita_dialog_argument_frame WHERE id = ?", [id])
+  if rs.len == 0 { return "" }
+  return str(rs[0]["text"]).replace("{content}", content)
+F4 m_dl_argue ctx:map -> map ; разбор рассуждения (дорожка t, аргументация): тезис и довод по связкам, рамки rita_dialog_argument_frame; довод из реплики не проверен — вывод «есть основания, но нужна проверка»; связки нет — просьба уточнить основание
+  dbp = str(ctx.get_or("db", ""))
+  if dbp == "" { return {} }
+  d = db_open(dbp)
+  if db_query(d, "SELECT name FROM sqlite_master WHERE name = 'rita_dialog_argument_cue'", []).len == 0 { return {} }
+  body = F1(str(ctx.get_or("text", "")))
+  a = F2(d, body)
+  if !a.has("thesis") { return {reply: F3(d, "clarify", ""), note: "довод: связки нет", final: true} }
+  lines = [F3(d, "thesis", str(a["thesis"])), F3(d, "ground", str(a["ground"])), F3(d, "conclusion.qualified", "")]
+  return {reply: lines.join("\n"), note: "довод: связка «" + str(a["cue"]) + "»", final: true}
+F5 m_cm_restyle ctx:map -> map ; та же мысль в другом стиле (дорожка s-07, преобразование style): целевой стиль — основа названия стиля rita_comm_style в просьбе; фраза должна совпасть с одним из вариантов параллельного примера rita_comm_style_example — тогда ответ — вариант целевого стиля; иначе честный отказ (по аналогии не переписывает)
+  dbp = str(ctx.get_or("db", ""))
+  if dbp == "" { return {} }
+  d = db_open(dbp)
+  if db_query(d, "SELECT name FROM sqlite_master WHERE name = 'rita_comm_style_example'", []).len == 0 { return {} }
+  text = str(ctx.get_or("text", ""))
+  i = text.index(":")
+  if i < 0 { return {} }
+  head = text.slice(0, i).lower()
+  sample = dl_flat(text.slice(i + 1, text.len)).trim()
+  target = ""
+  tname = ""
+  for s in db_query(d, "SELECT id, name FROM rita_comm_style", []) {
+  stem = str(s["name"]).lower().slice(0, 5)
+  if head.index(stem) >= 0 {
+  target = str(s["id"])
+  tname = str(s["name"]).lower()
+  }
+  }
+  if target == "" { return {} }
+  cols = ["meaning", "scientific", "official", "publicistic", "literary", "colloquial"]
+  for r in db_query(d, "SELECT * FROM rita_comm_style_example", []) {
+  for c in cols {
+  if dl_flat(str(r.get_or(c, ""))).trim() == sample and str(r.get_or(target, "")) != "" {
+  return {reply: dl_say(d, "restyle.found").replace("{style}", tname).replace("{text}", str(r[target])), note: "стиль → " + target, final: true}
+  }
+  }
+  }
+  return {reply: dl_say(d, "restyle.none"), note: "стиль: примера нет", final: true}

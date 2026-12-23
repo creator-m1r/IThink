@@ -1,0 +1,111 @@
+-- Философия, задача 110: этические понятия и современные философские направления.
+-- Новые понятия: добродетель, порок, воля, достоинство, дилемма, норма, автономия,
+-- трансцендентность, имманентность, герменевтика, структурализм, постмодернизм,
+-- неопозитивизм, апория, абсурд, отчуждение, подлинность и противоречие.
+-- Источники: Большая российская энциклопедия, статьи «Добродетель», «Порок», «Воля»,
+-- «Достоинство», «Герменевтика», «Структурализм», «Постмодернизм», «Неопозитивизм»,
+-- «Апория», «Абсурд», «Отчуждение»; учебник обществознания для средней школы.
+-- Метка строк — world:philosophy/110.
+
+DELETE FROM rita_concept WHERE source = 'world:philosophy/110';
+DELETE FROM rita_relation WHERE source = 'world:philosophy/110';
+DELETE FROM rita_essence WHERE source = 'world:philosophy/110';
+DELETE FROM rita_domain_member WHERE source = 'world:philosophy/110';
+
+REPLACE INTO rita_concept (id, class, head, mods, tail, gender, status, source, rev, note_ru) VALUES
+  ('obj:virtue', 'object', 'добродетель', '', '', 'f', 'kb', 'world:philosophy/110', 'kb', NULL),
+  ('obj:vice', 'object', 'порок', '', '', 'm', 'kb', 'world:philosophy/110', 'kb', NULL),
+  ('obj:will_phil', 'object', 'воля', '', '', 'f', 'kb', 'world:philosophy/110', 'kb', NULL),
+  ('obj:dignity', 'object', 'достоинство', '', '', 'n', 'kb', 'world:philosophy/110', 'kb', NULL),
+  ('obj:moral_dilemma', 'object', 'дилемма', 'моральный', '', 'f', 'kb', 'world:philosophy/110', 'kb', NULL),
+  ('obj:norm_ethics', 'object', 'норма', 'нравственный', '', 'f', 'kb', 'world:philosophy/110', 'kb', NULL),
+  ('obj:autonomy_phil', 'object', 'автономия', '', '', 'f', 'kb', 'world:philosophy/110', 'kb', NULL),
+  ('obj:transcendence', 'object', 'трансцендентность', '', '', 'f', 'kb', 'world:philosophy/110', 'kb', NULL),
+  ('obj:immanence', 'object', 'имманентность', '', '', 'f', 'kb', 'world:philosophy/110', 'kb', NULL),
+  ('obj:hermeneutics', 'object', 'герменевтика', '', '', 'f', 'kb', 'world:philosophy/110', 'kb', NULL),
+  ('obj:structuralism', 'object', 'структурализм', '', '', 'm', 'kb', 'world:philosophy/110', 'kb', NULL),
+  ('obj:postmodernism', 'object', 'постмодернизм', '', '', 'm', 'kb', 'world:philosophy/110', 'kb', NULL),
+  ('obj:neopositivism', 'object', 'неопозитивизм', '', '', 'm', 'kb', 'world:philosophy/110', 'kb', NULL),
+  ('obj:aporia', 'object', 'апория', '', '', 'f', 'kb', 'world:philosophy/110', 'kb', NULL),
+  ('obj:absurdity', 'object', 'абсурд', '', '', 'm', 'kb', 'world:philosophy/110', 'kb', NULL),
+  ('obj:alienation_phil', 'object', 'отчуждение', '', '', 'n', 'kb', 'world:philosophy/110', 'kb', NULL),
+  ('obj:authenticity', 'object', 'подлинность', '', '', 'f', 'kb', 'world:philosophy/110', 'kb', NULL),
+  ('obj:contradiction_phil', 'object', 'противоречие', '', '', 'n', 'kb', 'world:philosophy/110', 'kb', NULL);
+
+REPLACE INTO rita_relation (subj, rel, obj, qty, n, status, source, rev) VALUES
+  ('obj:virtue', 'is_a', 'obj:notion', NULL, 1, 'kb', 'world:philosophy/110', 'kb'),
+  ('obj:vice', 'is_a', 'obj:notion', NULL, 1, 'kb', 'world:philosophy/110', 'kb'),
+  ('obj:will_phil', 'is_a', 'obj:notion', NULL, 1, 'kb', 'world:philosophy/110', 'kb'),
+  ('obj:dignity', 'is_a', 'obj:notion', NULL, 1, 'kb', 'world:philosophy/110', 'kb'),
+  ('obj:moral_dilemma', 'is_a', 'obj:notion', NULL, 1, 'kb', 'world:philosophy/110', 'kb'),
+  ('obj:norm_ethics', 'is_a', 'obj:notion', NULL, 1, 'kb', 'world:philosophy/110', 'kb'),
+  ('obj:autonomy_phil', 'is_a', 'obj:philosophy', NULL, 1, 'kb', 'world:philosophy/110', 'kb'),
+  ('obj:transcendence', 'is_a', 'obj:notion', NULL, 1, 'kb', 'world:philosophy/110', 'kb'),
+  ('obj:immanence', 'is_a', 'obj:notion', NULL, 1, 'kb', 'world:philosophy/110', 'kb'),
+  ('obj:hermeneutics', 'is_a', 'obj:philosophy', NULL, 1, 'kb', 'world:philosophy/110', 'kb'),
+  ('obj:structuralism', 'is_a', 'obj:philosophy', NULL, 1, 'kb', 'world:philosophy/110', 'kb'),
+  ('obj:postmodernism', 'is_a', 'obj:philosophy', NULL, 1, 'kb', 'world:philosophy/110', 'kb'),
+  ('obj:neopositivism', 'is_a', 'obj:philosophy', NULL, 1, 'kb', 'world:philosophy/110', 'kb'),
+  ('obj:aporia', 'is_a', 'obj:notion', NULL, 1, 'kb', 'world:philosophy/110', 'kb'),
+  ('obj:absurdity', 'is_a', 'obj:notion', NULL, 1, 'kb', 'world:philosophy/110', 'kb'),
+  ('obj:alienation_phil', 'is_a', 'obj:notion', NULL, 1, 'kb', 'world:philosophy/110', 'kb'),
+  ('obj:authenticity', 'is_a', 'obj:notion', NULL, 1, 'kb', 'world:philosophy/110', 'kb'),
+  ('obj:contradiction_phil', 'is_a', 'obj:notion', NULL, 1, 'kb', 'world:philosophy/110', 'kb');
+
+REPLACE INTO rita_essence (concept, n, kind, rel, obj, note_ru, source) VALUES
+  ('obj:virtue', 1, 'essential', 'is_a', 'obj:notion', 'добродетель — нравственное качество человека, выражающее устойчивую готовность поступать хорошо', 'world:philosophy/110'),
+  ('obj:virtue', 2, 'fact', 'fact', '', 'В античной этике добродетели связывали с воспитанием характера и разумным выбором.', 'world:philosophy/110'),
+  ('obj:vice', 1, 'essential', 'is_a', 'obj:notion', 'порок — устойчивое нравственное качество или привычка, которые оценивают как дурные', 'world:philosophy/110'),
+  ('obj:vice', 2, 'fact', 'fact', '', 'Порок в этике рассматривают как противоположность добродетели.', 'world:philosophy/110'),
+  ('obj:will_phil', 1, 'essential', 'is_a', 'obj:notion', 'воля — способность человека сознательно выбирать цель и направлять действия к её достижению', 'world:philosophy/110'),
+  ('obj:will_phil', 2, 'fact', 'fact', '', 'Проблему свободы воли обсуждают в связи с ответственностью и причинной обусловленностью поступков.', 'world:philosophy/110'),
+  ('obj:dignity', 1, 'essential', 'is_a', 'obj:notion', 'достоинство — признание ценности человека и его права на уважение', 'world:philosophy/110'),
+  ('obj:dignity', 2, 'fact', 'fact', '', 'Понятие человеческого достоинства используется в этике и праве.', 'world:philosophy/110'),
+  ('obj:moral_dilemma', 1, 'essential', 'is_a', 'obj:notion', 'моральная дилемма — ситуация выбора между двумя нравственными требованиями, которые трудно выполнить одновременно', 'world:philosophy/110'),
+  ('obj:moral_dilemma', 2, 'fact', 'fact', '', 'Разбор моральной дилеммы требует сравнить основания и последствия возможных поступков.', 'world:philosophy/110'),
+  ('obj:norm_ethics', 1, 'essential', 'is_a', 'obj:notion', 'нравственная норма — правило поведения, выражающее представление о должном поступке', 'world:philosophy/110'),
+  ('obj:norm_ethics', 2, 'fact', 'fact', '', 'Нравственные нормы поддерживаются убеждениями, воспитанием и общественной оценкой.', 'world:philosophy/110'),
+  ('obj:autonomy_phil', 1, 'essential', 'is_a', 'obj:philosophy', 'автономия — философское понятие о способности самому устанавливать основания и правила своих действий', 'world:philosophy/110'),
+  ('obj:autonomy_phil', 2, 'fact', 'fact', '', 'В этике автономию связывают с разумным самоопределением и ответственностью.', 'world:philosophy/110'),
+  ('obj:transcendence', 1, 'essential', 'is_a', 'obj:notion', 'трансцендентность — выход за пределы данного опыта, знания или предметной области', 'world:philosophy/110'),
+  ('obj:transcendence', 2, 'fact', 'fact', '', 'В философии трансцендентность противопоставляют имманентности.', 'world:philosophy/110'),
+  ('obj:immanence', 1, 'essential', 'is_a', 'obj:notion', 'имманентность — нахождение явления внутри данной области опыта или системы', 'world:philosophy/110'),
+  ('obj:immanence', 2, 'fact', 'fact', '', 'Понятие имманентности помогает отличать внутренние основания системы от внешних.', 'world:philosophy/110'),
+  ('obj:hermeneutics', 1, 'essential', 'is_a', 'obj:philosophy', 'герменевтика — философское направление и метод толкования текстов, действий и явлений культуры', 'world:philosophy/110'),
+  ('obj:hermeneutics', 2, 'fact', 'fact', '', 'Герменевтика учитывает связь части с целым и исторический контекст понимания.', 'world:philosophy/110'),
+  ('obj:structuralism', 1, 'essential', 'is_a', 'obj:philosophy', 'структурализм — философское и научное направление, объясняющее явления через устойчивые отношения внутри системы', 'world:philosophy/110'),
+  ('obj:structuralism', 2, 'fact', 'fact', '', 'Структурализм применяли к языку, культуре, мифам и общественным отношениям.', 'world:philosophy/110'),
+  ('obj:postmodernism', 1, 'essential', 'is_a', 'obj:philosophy', 'постмодернизм — направление мысли, критикующее единые универсальные объяснения культуры и общества', 'world:philosophy/110'),
+  ('obj:postmodernism', 2, 'fact', 'fact', '', 'Постмодернизм обращает внимание на множественность интерпретаций и роль языка.', 'world:philosophy/110'),
+  ('obj:neopositivism', 1, 'essential', 'is_a', 'obj:philosophy', 'неопозитивизм — философское направление, связывающее осмысленность высказывания с логическим анализом и возможностью проверки', 'world:philosophy/110'),
+  ('obj:neopositivism', 2, 'fact', 'fact', '', 'Неопозитивизм развивался в первой половине двадцатого века вокруг Венского кружка.', 'world:philosophy/110'),
+  ('obj:aporia', 1, 'essential', 'is_a', 'obj:notion', 'апория — затруднение в рассуждении, возникающее из-за равносильных оснований или противоречивых требований', 'world:philosophy/110'),
+  ('obj:aporia', 2, 'fact', 'fact', '', 'Апории Зенона стали известными примерами философского анализа движения и бесконечности.', 'world:philosophy/110'),
+  ('obj:absurdity', 1, 'essential', 'is_a', 'obj:notion', 'абсурд — несообразность между ожиданием смысла и отсутствием понятного основания или порядка', 'world:philosophy/110'),
+  ('obj:absurdity', 2, 'fact', 'fact', '', 'Проблема абсурда занимает важное место в философии существования двадцатого века.', 'world:philosophy/110'),
+  ('obj:alienation_phil', 1, 'essential', 'is_a', 'obj:notion', 'отчуждение — превращение созданного человеком или принадлежащего ему в чужую и отделённую силу', 'world:philosophy/110'),
+  ('obj:alienation_phil', 2, 'fact', 'fact', '', 'Понятие отчуждения использовали для анализа труда, собственности, культуры и отношений человека с обществом.', 'world:philosophy/110'),
+  ('obj:authenticity', 1, 'essential', 'is_a', 'obj:notion', 'подлинность — соответствие жизни и поступков собственным осознанным основаниям человека', 'world:philosophy/110'),
+  ('obj:authenticity', 2, 'fact', 'fact', '', 'В экзистенциальной философии подлинность связывают с личным выбором и ответственностью.', 'world:philosophy/110'),
+  ('obj:contradiction_phil', 1, 'essential', 'is_a', 'obj:notion', 'противоречие — несовместимость двух утверждений, свойств или требований в одном отношении', 'world:philosophy/110'),
+  ('obj:contradiction_phil', 2, 'fact', 'fact', '', 'Диалектика рассматривает противоречия как источник изменения и развития рассуждения.', 'world:philosophy/110');
+
+REPLACE INTO rita_domain_member (domain, concept, source) VALUES
+  ('dom:science.philosophy', 'obj:virtue', 'world:philosophy/110'),
+  ('dom:science.philosophy', 'obj:vice', 'world:philosophy/110'),
+  ('dom:science.philosophy', 'obj:will_phil', 'world:philosophy/110'),
+  ('dom:science.philosophy', 'obj:dignity', 'world:philosophy/110'),
+  ('dom:science.philosophy', 'obj:moral_dilemma', 'world:philosophy/110'),
+  ('dom:science.philosophy', 'obj:norm_ethics', 'world:philosophy/110'),
+  ('dom:science.philosophy', 'obj:autonomy_phil', 'world:philosophy/110'),
+  ('dom:science.philosophy', 'obj:transcendence', 'world:philosophy/110'),
+  ('dom:science.philosophy', 'obj:immanence', 'world:philosophy/110'),
+  ('dom:science.philosophy', 'obj:hermeneutics', 'world:philosophy/110'),
+  ('dom:science.philosophy', 'obj:structuralism', 'world:philosophy/110'),
+  ('dom:science.philosophy', 'obj:postmodernism', 'world:philosophy/110'),
+  ('dom:science.philosophy', 'obj:neopositivism', 'world:philosophy/110'),
+  ('dom:science.philosophy', 'obj:aporia', 'world:philosophy/110'),
+  ('dom:science.philosophy', 'obj:absurdity', 'world:philosophy/110'),
+  ('dom:science.philosophy', 'obj:alienation_phil', 'world:philosophy/110'),
+  ('dom:science.philosophy', 'obj:authenticity', 'world:philosophy/110'),
+  ('dom:science.philosophy', 'obj:contradiction_phil', 'world:philosophy/110');

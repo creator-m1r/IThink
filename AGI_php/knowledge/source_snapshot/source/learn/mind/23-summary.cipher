@@ -1,0 +1,74 @@
+@ mind_summary.php
+F1 su_text text:str -> str ; текст для пересказа: после «перескажи / кратко / суть / сократи / о чём текст …:»; без просьбы — пусто
+  t = text.trim()
+  p = regex_find("^(?i)(перескажи|расскажи коротко|кратко|коротко|сократи|резюмируй|выдели (главное|суть)|о ч[её]м (этот |данный )?текст|в ч[её]м суть|суть)[^:]{0,40}:", t)
+  if p == "" { return "" }
+  return t.slice(p.len, t.len).trim()
+T F1("Перескажи кратко: Вода кипит. Лёд тает.") = "Вода кипит. Лёд тает."
+T F1("что такое вода") = ""
+F2 su_split t:str -> list ; предложения текста по точке, вопросительному и восклицательному знаку
+  s = t.replace("! ", "!\n").replace("? ", "?\n").replace(". ", ".\n").replace("…", "…\n")
+  out = []
+  for x in s.split("\n") {
+  y = x.trim()
+  if y != "" { out.push(y) }
+  }
+  return out
+T F2("Вода кипит. Лёд тает! Почему?") = ["Вода кипит.", "Лёд тает!", "Почему?"]
+F3 su_stems s:str -> list ; основы значимых слов предложения (от четырёх букв, основа — первые пять букв)
+  out = []
+  for w in s.lower().replace("ё", "е").split(" ") {
+  x = regex_find("[а-яa-z]+", w)
+  if x.len >= 4 and regex_find("^(этот|эта|это|этого|также|тоже|когда|потому|чтобы|который|которая|которые|было|были|была|есть|быть|очень|если|после|перед|через|между|только)$", x) == "" {
+  if x.len > 5 { x = x.slice(0, 5) }
+  out.push(x)
+  }
+  }
+  return out
+F4 su_pick t:str k:int -> list ; номера k главных предложений (метод Луна и TextRank): частоты основ по всему тексту, деленные на корень длины; первое предложение и предложения с основами первого — выше
+  ss = F2(t)
+  fr = {}
+  for s in ss {
+  for x in F3(s) { fr[x] = float(fr.get_or(x, 0.0)) + 1.0 }
+  }
+  head = {}
+  if ss.len > 0 {
+  for x in F3(str(ss[0])) { head[x] = 1 }
+  }
+  sc = []
+  for i in 0..ss.len {
+  st = F3(str(ss[i]))
+  v = 0.0
+  for x in st {
+  v = v + float(fr[x]) - 1.0
+  if head.has(x) and i > 0 { v = v + 0.5 }
+  }
+  if st.len > 0 { v = v / sqrt(float(st.len)) }
+  if i == 0 { v = v + 2.0 }
+  sc.push(v)
+  }
+  picked = {}
+  for r in 0..k {
+  b = -1
+  for i in 0..ss.len {
+  if !picked.has(str(i)) and (b < 0 or float(sc[i]) > float(sc[b])) { b = i }
+  }
+  if b >= 0 { picked[str(b)] = 1 }
+  }
+  out = []
+  for i in 0..ss.len {
+  if picked.has(str(i)) { out.push(i) }
+  }
+  return out
+T F4("Кошка спит. Собака лает. Кошка любит молоко, кошка мурлычет.", 2) = [0, 2]
+F5 m_summary ctx:map -> map ; модуль мышления стадии reply (пересказ, план 93, 1.2.6): по просьбе — треть главных предложений текста в исходном порядке (не меньше одного, не больше пяти)
+  t = F1(str(ctx.get_or("text", "")))
+  if t == "" { return {} }
+  ss = F2(t)
+  if ss.len < 2 { return {} }
+  k = int((ss.len + 2) / 3)
+  if k < 1 { k = 1 }
+  if k > 5 { k = 5 }
+  out = []
+  for i in F4(t, k) { out.push(str(ss[i])) }
+  return {reply: "Коротко: " + out.join(" "), note: "пересказ: " + str(k) + " из " + str(ss.len)}

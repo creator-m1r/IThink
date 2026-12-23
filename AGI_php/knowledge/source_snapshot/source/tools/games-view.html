@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Рита учится</title>
+<style>
+  :root { --bg: #f6f5f1; --panel: #ffffff; --ink: #1d1d1b; --muted: #6b6a64; --line: #e3e1da; --ball: #d9480f; --pad: #1c7ed6; --field: #fbfaf7; --ok: #2b8a3e; --bad: #c92a2a; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #141413; --panel: #1f1f1d; --ink: #ecebe6; --muted: #9b9a93; --line: #34332f; --ball: #ff8a4c; --pad: #4dabf7; --field: #181817; --ok: #51cf66; --bad: #ff6b6b; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.45 -apple-system, system-ui, sans-serif; }
+  main { display: grid; grid-template-columns: minmax(280px, 1fr) minmax(300px, 460px); gap: 16px; padding: 16px; max-width: 1200px; margin: 0 auto; }
+  @media (max-width: 800px) { main { grid-template-columns: 1fr; } }
+  section { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px; min-width: 0; }
+  h1 { font-size: 16px; margin: 0 0 8px; } h2 { font-size: 13px; margin: 14px 0 6px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+  canvas { width: 100%; display: block; border-radius: 6px; background: var(--field); }
+  .row { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 10px; color: var(--muted); }
+  .row b { color: var(--ink); font-variant-numeric: tabular-nums; }
+  pre { white-space: pre-wrap; margin: 0; font: 13px/1.5 ui-monospace, Menlo, monospace; }
+  ol { margin: 0; padding-left: 18px; color: var(--muted); max-height: 320px; overflow: auto; } li { margin: 4px 0; }
+  .ok { color: var(--ok); } .bad { color: var(--bad); }
+  .phase { margin-top: 10px; padding: 8px 10px; border-radius: 6px; background: var(--field); border: 1px solid var(--line); min-height: 2.9em; }
+  button { font: inherit; padding: 3px 10px; border-radius: 6px; border: 1px solid var(--line); background: var(--field); color: var(--ink); cursor: pointer; }
+  button.on { border-color: var(--pad); color: var(--pad); }
+  .muted { color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <h1 id="title">Рита учится</h1>
+    <p class="muted" style="margin:0 0 8px">Каждый мяч на экране — тот, на котором Рита учится: взгляд, опыт, проверка гипотезы «с правилом / без», мера. Она видит только числа (величины) и исход: успех или неудача.</p>
+    <canvas id="game" width="800" height="600"></canvas>
+    <div class="row">
+      <span>отбито <b id="hits">0</b></span><span>пропущено <b id="misses">0</b></span>
+      <span>ход: <b id="action">—</b></span><span>эпоха <b id="epoch">0</b></span><span>версия алгоритма <b id="version">0</b></span>
+      <span>сыграно попыток <b id="balls">0</b></span>
+    </div>
+    <div class="phase" id="phase">—</div>
+    <div class="row">скорость показа: <span id="speeds"></span></div>
+    <h2>Блоки-условия, которые Рита собрала сама</h2>
+    <div id="blocks" class="muted">—</div>
+  </section>
+  <section>
+    <h2>Алгоритм, который Рита построила сама</h2>
+    <pre id="algo">—</pre>
+    <h2>Доля успехов на новых попытках по эпохам</h2>
+    <canvas id="chart" width="860" height="260"></canvas>
+    <div class="row"><span><b id="training">—</b></span></div>
+    <h2>Ход рассуждения</h2>
+    <ol id="log"></ol>
+  </section>
+</main>
+<script>
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const g = document.getElementById('game').getContext('2d');
+let flash = 0, flashOk = true;
+function draw(f) {
+  const c = g.canvas, k = c.width / f.w;
+  g.clearRect(0, 0, c.width, c.height);
+  if (f.kind === 'shapes') {
+    // Общая разметка новых игр (RitaWorlds.php): прямоугольники, круги, линии в единицах поля.
+    const ky = c.height / f.h, col = n => css('--' + n);
+    if (flash > 0) { g.fillStyle = flashOk ? css('--ok') : css('--bad'); g.globalAlpha = flash / 20; g.fillRect(0, c.height - 10, c.width, 10); g.globalAlpha = 1; flash--; }
+    for (const s of f.items) {
+      g.fillStyle = g.strokeStyle = col(s.c);
+      if (s.t === 'rect') g.fillRect(s.x * k, s.y * ky, s.w * k, s.h * ky);
+      else if (s.t === 'circle') { g.beginPath(); g.arc(s.x * k, s.y * ky, Math.max(4, s.r * k), 0, 7); g.fill(); }
+      else if (s.t === 'line') { g.lineWidth = 6; g.beginPath(); g.moveTo(s.x * k, s.y * ky); g.lineTo(s.x2 * k, s.y2 * ky); g.stroke(); }
+    }
+    return;
+  }
+  if (f.kind === 'lander') {
+    const y = f.y * c.height / f.h;
+    g.fillStyle = css('--line'); g.fillRect(0, c.height - 8, c.width, 8);
+    if (flash > 0) { g.fillStyle = flashOk ? css('--ok') : css('--bad'); g.globalAlpha = flash / 20; g.fillRect(0, c.height - 14, c.width, 14); g.globalAlpha = 1; flash--; }
+    g.fillStyle = css('--pad'); g.fillRect(f.x * k - 18, y - 30, 36, 30);
+    if (f.thrust) { g.fillStyle = css('--ball'); g.beginPath(); g.moveTo(f.x * k - 10, y); g.lineTo(f.x * k + 10, y); g.lineTo(f.x * k, y + 26); g.fill(); }
+    return;
+  }
+  if (flash > 0) { g.fillStyle = flashOk ? css('--ok') : css('--bad'); g.globalAlpha = flash / 20; g.fillRect(0, c.height - 14, c.width, 14); g.globalAlpha = 1; flash--; }
+  g.fillStyle = css('--pad'); g.fillRect((f.px - f.half) * k, f.py * k * c.height / (f.h * k) , f.half * 2 * k, 10);
+  g.fillStyle = css('--ball'); g.beginPath(); g.arc(f.x * k, f.y * c.height / f.h, 9, 0, 7); g.fill();
+}
+const es = new EventSource('/events');
+es.onmessage = ev => {
+  const f = JSON.parse(ev.data);
+  if (f.event) { flash = 20; flashOk = f.event === 'success'; }
+  draw(f);
+  for (const k of ['hits', 'misses', 'epoch', 'version', 'balls']) document.getElementById(k).textContent = f[k];
+  document.getElementById('phase').textContent = f.phase || '—';
+  document.getElementById('action').textContent = f.action + (f.rule ? ' (по правилу)' : ' (наугад)');
+};
+function chart(epochs) {
+  const c = document.getElementById('chart'), x = c.getContext('2d'), W = c.width, H = c.height, p = 30;
+  x.clearRect(0, 0, W, H); x.font = '20px system-ui'; x.fillStyle = css('--muted'); x.strokeStyle = css('--line');
+  for (const v of [0, 50, 100]) { const y = H - p - (H - 2 * p) * v / 100; x.beginPath(); x.moveTo(p + 30, y); x.lineTo(W - 10, y); x.stroke(); x.fillText(v + '%', 0, y + 6); }
+  if (!epochs.length) return;
+  const n = Math.max(2, epochs.length), sx = i => p + 30 + (W - p - 40) * i / (n - 1), sy = r => H - p - (H - 2 * p) * r;
+  x.strokeStyle = css('--pad'); x.lineWidth = 3; x.beginPath();
+  epochs.forEach((e, i) => i ? x.lineTo(sx(i), sy(e.rate)) : x.moveTo(sx(i), sy(e.rate))); x.stroke();
+  x.fillStyle = css('--pad'); epochs.forEach((e, i) => { x.beginPath(); x.arc(sx(i), sy(e.rate), 4, 0, 7); x.fill(); });
+  x.fillStyle = css('--muted'); x.fillText('эпоха ' + epochs[0].epoch, p + 30, H - 4); x.fillText(String(epochs[epochs.length - 1].epoch), W - 40, H - 4);
+}
+async function state() {
+  try {
+    const r = await (await fetch('/state')).json();
+    document.getElementById('algo').textContent = r.text;
+    document.getElementById('training').textContent = r.self_confirmed + ' правил выведено Ритой, ' + r.hand_confirmed + ' задано руками';
+    document.getElementById('title').textContent = 'Рита учится: ' + r.env;
+    document.getElementById('blocks').textContent = (r.blocks.kept.join(' · ') || '—') + (r.blocks.dropped.length ? `  (отброшено как неменяющиеся: ${r.blocks.dropped.length})` : '');
+    speeds(r.speed);
+    chart(r.epochs.map(e => ({ epoch: e.epoch, rate: +e.rate })));
+    const log = document.getElementById('log'); log.innerHTML = '';
+    for (const l of r.log.slice().reverse()) {
+      const li = document.createElement('li'); li.textContent = `[${l.epoch}] ${l.text}`;
+      if (/Принимаю/.test(l.text)) li.className = 'ok'; else if (/Отвергаю|снимаю/.test(l.text)) li.className = 'bad';
+      log.appendChild(li);
+    }
+  } catch {}
+}
+function speeds(cur) {
+  const box = document.getElementById('speeds'); box.innerHTML = '';
+  for (const x of [1, 4, 16, 64]) { const b = document.createElement('button'); b.textContent = x + '×'; if (x === cur) b.className = 'on'; b.onclick = () => fetch('/speed?x=' + x).then(state); box.appendChild(b); box.append(' '); }
+}
+state(); setInterval(state, 3000);
+</script>
+</body>
+</html>

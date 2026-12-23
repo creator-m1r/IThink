@@ -1,0 +1,42 @@
+@ mind_interest.php
+A c_stems
+A c_idf
+F1 m_interest ctx:map -> map ; модуль мышления стадии input (общий слой контекста, D-570m): полная запись реплик человека (rita_talk_said — модель видит весь разговор, а не только эпизоды ядра) и профиль интересов человека — основы слов его реплик копятся по всем разговорам (вес растёт с каждым упоминанием); профиль читает c_context
+  dbp = str(ctx.get_or("db", ""))
+  if dbp == "" { return {} }
+  d = db_open(dbp)
+  db_exec(d, "CREATE TABLE IF NOT EXISTS rita_talk_interest (person TEXT, stem TEXT, w REAL, n INTEGER, at TEXT, PRIMARY KEY (person, stem))", [])
+  ses = str(ctx.get_or("session", ""))
+  person = "person:" + ses
+  db_exec(d, "CREATE TABLE IF NOT EXISTS rita_talk_said (session TEXT, n INTEGER, text TEXT, at TEXT, PRIMARY KEY (session, n))", [])
+  db_exec(d, "INSERT INTO rita_talk_said (session, n, text, at) VALUES (?, (SELECT COALESCE(MAX(n), 0) + 1 FROM rita_talk_said WHERE session = ?), ?, datetime('now'))", [ses, ses, str(ctx.get_or("text", ""))])
+  F2(d, ses)
+  for s in c_stems(str(ctx.get_or("text", ""))) {
+  db_exec(d, "INSERT INTO rita_talk_interest (person, stem, w, n, at) VALUES (?, ?, 1.0, 1, datetime('now')) ON CONFLICT (person, stem) DO UPDATE SET w = w + 1.0, n = n + 1, at = excluded.at", [person, s])
+  }
+  return {}
+F2 in_summary d:any ses:str -> int ; сводка давнего разговора (скользящее окно и сжатие дальнего, по образцу MemGPT и длинного контекста Mistral): каждые 10 реплик всё, что старше последних 10, сжимается в 12 главных основ с весами (частота × редкость); модель контекста читает сводку отдельным каналом
+  n = int(db_query(d, "SELECT COALESCE(MAX(n), 0) AS m FROM rita_talk_said WHERE session = ?", [ses])[0]["m"])
+  if n < 20 or n % 10 != 0 { return 0 }
+  db_exec(d, "CREATE TABLE IF NOT EXISTS rita_talk_summary (session TEXT, stem TEXT, w REAL, upto INTEGER, PRIMARY KEY (session, stem))", [])
+  cnt = {}
+  for r in db_query(d, "SELECT text FROM rita_talk_said WHERE session = ? AND n <= ?", [ses, n - 10]) {
+  for s in c_stems(str(r["text"])) { cnt[s] = float(cnt.get_or(s, 0.0)) + 1.0 }
+  }
+  ks = []
+  for k in cnt.keys() {
+  w = str(int(float(cnt[k]) * c_idf(str(k)) * 1000.0))
+  while w.len < 9 { w = "0" + w }
+  ks.push(w + "|" + str(k))
+  }
+  ks.sort()
+  ks.reverse()
+  db_exec(d, "DELETE FROM rita_talk_summary WHERE session = ?", [ses])
+  m = 0
+  for x in ks {
+  if m < 12 {
+  db_exec(d, "INSERT INTO rita_talk_summary (session, stem, w, upto) VALUES (?, ?, ?, ?)", [ses, regex_find("[^|]+$", str(x)), float(int(regex_find("^[0-9]+", str(x)))) / 1000.0, n - 10])
+  m = m + 1
+  }
+  }
+  return m

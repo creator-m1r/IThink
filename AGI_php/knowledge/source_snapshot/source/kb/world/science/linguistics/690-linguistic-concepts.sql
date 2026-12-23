@@ -1,0 +1,100 @@
+-- Языкознание, задача 690: новые понятия о языке, речи и языковом сообществе.
+-- Метка строк — source = 'world:linguistics/690'.
+
+DELETE FROM rita_concept WHERE source = 'world:linguistics/690';
+DELETE FROM rita_relation WHERE source = 'world:linguistics/690';
+DELETE FROM rita_essence WHERE source = 'world:linguistics/690';
+DELETE FROM rita_domain_member WHERE source = 'world:linguistics/690';
+
+REPLACE INTO rita_concept (id, class, head, mods, tail, gender, status, source, rev, note_ru) VALUES
+  ('obj:language_ecology', 'object', 'экология', 'языковой', '', 'f', 'kb', 'world:linguistics/690', 'kb', NULL),
+  ('obj:linguistic_repertoire', 'object', 'репертуар', 'языковой', '', 'm', 'kb', 'world:linguistics/690', 'kb', NULL),
+  ('obj:sign_language', 'object', 'язык', 'жестовый', '', 'm', 'kb', 'world:linguistics/690', 'kb', NULL),
+  ('obj:gesture_linguistic', 'object', 'жест', 'языковой', '', 'm', 'kb', 'world:linguistics/690', 'kb', NULL),
+  ('obj:language_socialization', 'object', 'социализация', 'языковая', '', 'f', 'kb', 'world:linguistics/690', 'kb', NULL),
+  ('obj:phonological_awareness', 'object', 'осознанность', 'фонологический', '', 'f', 'kb', 'world:linguistics/690', 'kb', NULL),
+  ('obj:metaphor_linguistic', 'object', 'метафора', 'языковой', '', 'f', 'kb', 'world:linguistics/690', 'kb', NULL),
+  ('obj:metonymy_linguistic', 'object', 'метонимия', 'языковой', '', 'f', 'kb', 'world:linguistics/690', 'kb', NULL),
+  ('obj:semantic_primitive', 'object', 'примитив', 'семантический', '', 'm', 'kb', 'world:linguistics/690', 'kb', NULL),
+  ('obj:construction_linguistic', 'object', 'конструкция', 'языковой', '', 'f', 'kb', 'world:linguistics/690', 'kb', NULL),
+  ('obj:translation_equivalence', 'object', 'эквивалентность', 'переводческий', '', 'f', 'kb', 'world:linguistics/690', 'kb', NULL),
+  ('obj:linguistic_relativity', 'object', 'относительность', 'лингвистический', '', 'f', 'kb', 'world:linguistics/690', 'kb', NULL),
+  ('obj:sociophonetics', 'object', 'фонетика', 'социальный', '', 'f', 'kb', 'world:linguistics/690', 'kb', NULL),
+  ('obj:linguistic_identity', 'object', 'идентичность', 'языковой', '', 'f', 'kb', 'world:linguistics/690', 'kb', NULL),
+  ('obj:grammatical_marker', 'object', 'маркер', 'грамматический', '', 'm', 'kb', 'world:linguistics/690', 'kb', NULL),
+  ('obj:discourse_particle', 'object', 'частица', 'дискурсивный', '', 'f', 'kb', 'world:linguistics/690', 'kb', NULL),
+  ('obj:linguistic_innovation', 'object', 'инновация', 'языковой', '', 'f', 'kb', 'world:linguistics/690', 'kb', NULL);
+
+REPLACE INTO rita_relation (subj, rel, obj, qty, n, status, source, rev) VALUES
+  ('obj:language_ecology', 'is_a', 'obj:science', NULL, 1, 'kb', 'world:linguistics/690', 'kb'),
+  ('obj:linguistic_repertoire', 'is_a', 'obj:notion', NULL, 1, 'kb', 'world:linguistics/690', 'kb'),
+  ('obj:sign_language', 'is_a', 'obj:language', NULL, 1, 'kb', 'world:linguistics/690', 'kb'),
+  ('obj:gesture_linguistic', 'is_a', 'obj:sign', NULL, 1, 'kb', 'world:linguistics/690', 'kb'),
+  ('obj:language_socialization', 'is_a', 'obj:activity', NULL, 1, 'kb', 'world:linguistics/690', 'kb'),
+  ('obj:phonological_awareness', 'is_a', 'obj:notion', NULL, 1, 'kb', 'world:linguistics/690', 'kb'),
+  ('obj:metaphor_linguistic', 'is_a', 'obj:phenomenon', NULL, 1, 'kb', 'world:linguistics/690', 'kb'),
+  ('obj:metonymy_linguistic', 'is_a', 'obj:phenomenon', NULL, 1, 'kb', 'world:linguistics/690', 'kb'),
+  ('obj:semantic_primitive', 'is_a', 'obj:term', NULL, 1, 'kb', 'world:linguistics/690', 'kb'),
+  ('obj:construction_linguistic', 'is_a', 'obj:language_unit', NULL, 1, 'kb', 'world:linguistics/690', 'kb'),
+  ('obj:translation_equivalence', 'is_a', 'obj:notion', NULL, 1, 'kb', 'world:linguistics/690', 'kb'),
+  ('obj:linguistic_relativity', 'is_a', 'obj:notion', NULL, 1, 'kb', 'world:linguistics/690', 'kb'),
+  ('obj:sociophonetics', 'is_a', 'obj:science', NULL, 1, 'kb', 'world:linguistics/690', 'kb'),
+  ('obj:linguistic_identity', 'is_a', 'obj:notion', NULL, 1, 'kb', 'world:linguistics/690', 'kb'),
+  ('obj:grammatical_marker', 'is_a', 'obj:language_unit', NULL, 1, 'kb', 'world:linguistics/690', 'kb'),
+  ('obj:discourse_particle', 'is_a', 'obj:part_of_speech', NULL, 1, 'kb', 'world:linguistics/690', 'kb'),
+  ('obj:linguistic_innovation', 'is_a', 'obj:phenomenon', NULL, 1, 'kb', 'world:linguistics/690', 'kb');
+
+REPLACE INTO rita_essence (concept, n, kind, rel, obj, note_ru, source) VALUES
+  ('obj:language_ecology', 1, 'essential', 'is_a', 'obj:science', 'языковая экология — раздел языкознания о взаимодействии языков между собой и со средой их употребления.', 'world:linguistics/690'),
+  ('obj:linguistic_repertoire', 1, 'essential', 'is_a', 'obj:notion', 'языковой репертуар — совокупность языков и языковых вариантов, которыми располагает человек или сообщество.', 'world:linguistics/690'),
+  ('obj:sign_language', 1, 'essential', 'is_a', 'obj:language', 'жестовый язык — язык, выражающий значения преимущественно зрительными жестовыми средствами.', 'world:linguistics/690'),
+  ('obj:gesture_linguistic', 1, 'essential', 'is_a', 'obj:sign', 'языковой жест — движение тела или рук, используемое для передачи значения в общении.', 'world:linguistics/690'),
+  ('obj:language_socialization', 1, 'essential', 'is_a', 'obj:activity', 'языковая социализация — деятельность по усвоению человеком способов общения и норм употребления языка.', 'world:linguistics/690'),
+  ('obj:phonological_awareness', 1, 'essential', 'is_a', 'obj:notion', 'фонологическая осознанность — понимание говорящим звуковой структуры и фонологических единиц языка.', 'world:linguistics/690'),
+  ('obj:metaphor_linguistic', 1, 'essential', 'is_a', 'obj:phenomenon', 'языковая метафора — переносное употребление слова на основе сходства явлений.', 'world:linguistics/690'),
+  ('obj:metonymy_linguistic', 1, 'essential', 'is_a', 'obj:phenomenon', 'языковая метонимия — переносное употребление слова на основе смежности связанных явлений.', 'world:linguistics/690'),
+  ('obj:semantic_primitive', 1, 'essential', 'is_a', 'obj:term', 'семантический примитив — элементарное значение, используемое для описания более сложных значений.', 'world:linguistics/690'),
+  ('obj:construction_linguistic', 1, 'essential', 'is_a', 'obj:language_unit', 'языковая конструкция — устойчивая связь формы и значения, используемая в языке.', 'world:linguistics/690'),
+  ('obj:translation_equivalence', 1, 'essential', 'is_a', 'obj:notion', 'переводческая эквивалентность — соответствие между единицами исходного текста и перевода по значению или функции.', 'world:linguistics/690'),
+  ('obj:linguistic_relativity', 1, 'essential', 'is_a', 'obj:notion', 'лингвистическая относительность — положение о связи языковых различий с различиями в мышлении и восприятии.', 'world:linguistics/690'),
+  ('obj:sociophonetics', 1, 'essential', 'is_a', 'obj:science', 'социальная фонетика — раздел языкознания о связи звуковых вариантов речи с социальными факторами.', 'world:linguistics/690'),
+  ('obj:linguistic_identity', 1, 'essential', 'is_a', 'obj:notion', 'языковая идентичность — осознание человеком или группой принадлежности к языковому сообществу.', 'world:linguistics/690'),
+  ('obj:grammatical_marker', 1, 'essential', 'is_a', 'obj:language_unit', 'грамматический маркер — языковая единица, выражающая грамматическое значение.', 'world:linguistics/690'),
+  ('obj:discourse_particle', 1, 'essential', 'is_a', 'obj:part_of_speech', 'дискурсивная частица — служебная единица, выражающая отношение говорящего к высказыванию или организующая разговор.', 'world:linguistics/690'),
+  ('obj:linguistic_innovation', 1, 'essential', 'is_a', 'obj:phenomenon', 'языковая инновация — новое языковое средство или новое употребление, возникшее в языке.', 'world:linguistics/690'),
+  ('obj:language_ecology', 2, 'fact', 'fact', '', 'Языковая экология учитывает многоязычие и положение языков в сообществе.', 'world:linguistics/690'),
+  ('obj:linguistic_repertoire', 2, 'fact', 'fact', '', 'Языковой репертуар человека может включать несколько языков и регистров.', 'world:linguistics/690'),
+  ('obj:sign_language', 2, 'fact', 'fact', '', 'Жестовый язык имеет собственную грамматику, а не является набором жестов устного языка.', 'world:linguistics/690'),
+  ('obj:gesture_linguistic', 2, 'fact', 'fact', '', 'Языковой жест может сопровождать речь или заменять её часть.', 'world:linguistics/690'),
+  ('obj:language_socialization', 2, 'fact', 'fact', '', 'Языковая социализация начинается во взаимодействии ребёнка с другими людьми.', 'world:linguistics/690'),
+  ('obj:phonological_awareness', 2, 'fact', 'fact', '', 'Фонологическая осознанность помогает различать и преобразовывать звуковые единицы речи.', 'world:linguistics/690'),
+  ('obj:metaphor_linguistic', 2, 'fact', 'fact', '', 'Языковая метафора создаёт новое образное описание без буквального тождества явлений.', 'world:linguistics/690'),
+  ('obj:metonymy_linguistic', 2, 'fact', 'fact', '', 'Языковая метонимия переносит название между смежными понятиями.', 'world:linguistics/690'),
+  ('obj:semantic_primitive', 2, 'fact', 'fact', '', 'Семантические примитивы используют для разложения сложных значений на простые компоненты.', 'world:linguistics/690'),
+  ('obj:construction_linguistic', 2, 'fact', 'fact', '', 'Языковая конструкция может быть словом, сочетанием слов или схемой предложения.', 'world:linguistics/690'),
+  ('obj:translation_equivalence', 2, 'fact', 'fact', '', 'Переводческая эквивалентность может сохранять значение при изменении формы выражения.', 'world:linguistics/690'),
+  ('obj:linguistic_relativity', 2, 'fact', 'fact', '', 'Лингвистическая относительность не означает, что язык полностью определяет мышление.', 'world:linguistics/690'),
+  ('obj:sociophonetics', 2, 'fact', 'fact', '', 'Социофонетика исследует произносительные варианты с учётом социальных характеристик говорящих.', 'world:linguistics/690'),
+  ('obj:linguistic_identity', 2, 'fact', 'fact', '', 'Языковая идентичность может проявляться в выборе языка, диалекта или регистра.', 'world:linguistics/690'),
+  ('obj:grammatical_marker', 2, 'fact', 'fact', '', 'Грамматический маркер может выражать время, число, падеж или другое грамматическое значение.', 'world:linguistics/690'),
+  ('obj:discourse_particle', 2, 'fact', 'fact', '', 'Дискурсивная частица может показывать уверенность, сомнение или связь реплик.', 'world:linguistics/690'),
+  ('obj:linguistic_innovation', 2, 'fact', 'fact', '', 'Языковая инновация распространяется в сообществе не сразу и может остаться единичной.', 'world:linguistics/690');
+
+REPLACE INTO rita_domain_member (domain, concept, source) VALUES
+  ('dom:science.linguistics', 'obj:language_ecology', 'world:linguistics/690'),
+  ('dom:science.linguistics', 'obj:linguistic_repertoire', 'world:linguistics/690'),
+  ('dom:science.linguistics', 'obj:sign_language', 'world:linguistics/690'),
+  ('dom:science.linguistics', 'obj:gesture_linguistic', 'world:linguistics/690'),
+  ('dom:science.linguistics', 'obj:language_socialization', 'world:linguistics/690'),
+  ('dom:science.linguistics', 'obj:phonological_awareness', 'world:linguistics/690'),
+  ('dom:science.linguistics', 'obj:metaphor_linguistic', 'world:linguistics/690'),
+  ('dom:science.linguistics', 'obj:metonymy_linguistic', 'world:linguistics/690'),
+  ('dom:science.linguistics', 'obj:semantic_primitive', 'world:linguistics/690'),
+  ('dom:science.linguistics', 'obj:construction_linguistic', 'world:linguistics/690'),
+  ('dom:science.linguistics', 'obj:translation_equivalence', 'world:linguistics/690'),
+  ('dom:science.linguistics', 'obj:linguistic_relativity', 'world:linguistics/690'),
+  ('dom:science.linguistics', 'obj:sociophonetics', 'world:linguistics/690'),
+  ('dom:science.linguistics', 'obj:linguistic_identity', 'world:linguistics/690'),
+  ('dom:science.linguistics', 'obj:grammatical_marker', 'world:linguistics/690'),
+  ('dom:science.linguistics', 'obj:discourse_particle', 'world:linguistics/690'),
+  ('dom:science.linguistics', 'obj:linguistic_innovation', 'world:linguistics/690');

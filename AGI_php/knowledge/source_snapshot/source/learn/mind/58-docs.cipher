@@ -1,0 +1,54 @@
+@ mind_docs.php
+A c_stems
+A c_idf
+F1 dc_ask text:str -> str ; вопрос о проекте: «что решили про X», «найди в решениях X», «что в документах про X», «какое решение о X»
+  t = text.trim().replace("?", "").trim()
+  m = regex_find("^(?i)(что (мы )?решили (про|о|об|насчет|насчёт)|найди в (решениях|документах|журнале)|что в (решениях|документах) (про|о|об)|какое решение (про|о|об)|где записано (про|о|об)) ", t)
+  if m == "" { return "" }
+  return t.slice(m.len, t.len).trim()
+T F1("что решили про эллипсис") = "эллипсис"
+F2 m_docs ctx:map -> map ; модуль мышления стадии reply (поиск по своим документам, RAG с ранжированием BM25): журнал решений и документы Риты — три лучших абзаца по уместности основ с учётом редкости, с номером решения
+  q = F1(str(ctx.get_or("text", "")))
+  if q == "" { return {} }
+  qs = {}
+  for s in c_stems(q) { qs[s] = c_idf(s) }
+  if qs.len == 0 {
+  for w in q.lower().split(" ") { qs[str(w)] = 1.0 }
+  }
+  root = rita_var().replace("/Rita/var/", "")
+  files = [root + "/docs/ai-cad/autonomous/13-DECISIONS.md"]
+  for f in list_dir(root + "/Rita/docs") {
+  if regex_find("[.]md$", str(f)) != "" { files.push(root + "/Rita/docs/" + str(f)) }
+  }
+  best = []
+  for f in files {
+  if file_exists(str(f)) {
+  for p in read_text(str(f)).split("\n\n") {
+  para = str(p).trim()
+  if para.len > 40 {
+  low = para.lower()
+  v = 0.0
+  for k in qs.keys() {
+  if low.index(str(k)) >= 0 { v = v + float(qs[k]) }
+  }
+  if v > 0.0 {
+  sc = str(int(v * 1000.0))
+  while sc.len < 9 { sc = "0" + sc }
+  best.push(sc + "|" + regex_find("[^/]+$", str(f)) + "|" + para.slice(0, 260).replace("|", "/"))
+  }
+  }
+  }
+  }
+  }
+  if best.len == 0 { return {reply: "В решениях и документах про «" + q + "» ничего не нашла.", note: "документы: нет"} }
+  best.sort()
+  best.reverse()
+  out = []
+  for i in 0..3 {
+  if i < best.len {
+  x = str(best[i])
+  ps = x.split("|")
+  out.push("— " + str(ps[1]) + ": " + str(ps[2]))
+  }
+  }
+  return {reply: "Нашла в документах про «" + q + "»:\n" + out.join("\n"), note: "документы: " + str(best.len)}

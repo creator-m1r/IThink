@@ -1,0 +1,82 @@
+[
+    {
+        "id": "dg7-2-008",
+        "subject": "линия контура",
+        "param": "назначение",
+        "unit": "",
+        "cond": "",
+        "standard": "ISO 128-24"
+    },
+    {
+        "id": "dg7-2-009",
+        "subject": "вспомогательная линия",
+        "param": "назначение",
+        "unit": "",
+        "cond": "",
+        "standard": "ISO 128-24"
+    },
+    {
+        "id": "dg7-2-010",
+        "subject": "осевая линия",
+        "param": "назначение",
+        "unit": "",
+        "cond": "",
+        "standard": "ISO 128-24"
+    },
+    {
+        "id": "dg7-3-023",
+        "subject": "обычный проходной диаметр",
+        "param": "рекомендуемый ряд",
+        "unit": "mm",
+        "cond": "feature=hole",
+        "standard": "ISO 273"
+    },
+    {
+        "id": "dg7-3-035",
+        "subject": "литейный уклон",
+        "param": "рекомендуемый диапазон",
+        "unit": "deg",
+        "cond": "part=housing",
+        "standard": "ГОСТ 26645-85"
+    },
+    {
+        "id": "dg7-3-037",
+        "subject": "ряд радиусов",
+        "param": "рекомендуемый ряд",
+        "unit": "mm",
+        "cond": "feature=fillet",
+        "standard": "ISO 1101"
+    },
+    {
+        "id": "dg7-3-040",
+        "subject": "ряд фасок",
+        "param": "рекомендуемый ряд",
+        "unit": "mm",
+        "cond": "feature=chamfer",
+        "standard": "ISO 13715"
+    },
+    {
+        "id": "dg7-3-042",
+        "subject": "толщина стенки оболочки",
+        "param": "рекомендуемый диапазон",
+        "unit": "mm",
+        "cond": "op=shell",
+        "standard": "ISO 2768-1"
+    },
+    {
+        "id": "dg7-3-045",
+        "subject": "число элементов массива",
+        "param": "типовой ряд",
+        "unit": "count",
+        "cond": "op=pattern",
+        "standard": "ISO 1101"
+    },
+    {
+        "id": "dg7-3-046",
+        "subject": "угол кругового массива",
+        "param": "типовой ряд",
+        "unit": "deg",
+        "cond": "op=pattern",
+        "standard": "ISO 1101"
+    }
+]

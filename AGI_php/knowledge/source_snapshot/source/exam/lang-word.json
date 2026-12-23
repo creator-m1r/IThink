@@ -1,0 +1,52 @@
+{
+  "about": "Слово: свои примеры подорожки Ф9-L1 (f9-1-1, f9-1-2) — словоформы с леммой и граммемами, незнакомые слова для догадки по аналогии парадигмы, морфемные связи, словообразование правилами rita_wf_rule_value (значение производного из корня и аффиксов) и догадка об ударении. Это насыщаемый набор разработки; отложенное мерило (300 словоформ, 100 неизвестных слов, 150 опечаток, порог 97 %) — файл lang-word-holdout.json, тест rita-lang-word (f9-1-4).",
+  "holdout": {"file": "lang-word-holdout.json", "sizes": {"wordforms": 300, "unknown": 100, "typos": 150}, "threshold": 0.97},
+  "wordforms": [
+    {"word": "полками", "lemma": "полка", "pos": "NOUN", "gram": "ins_pl", "grammemes": {"case": "ins", "number": "pl"}, "stress_vowel": 1},
+    {"word": "столами", "lemma": "стол", "pos": "NOUN", "gram": "ins_pl", "grammemes": {"case": "ins", "number": "pl"}, "stress_vowel": 1},
+    {"word": "деталь", "lemma": "деталь", "pos": "NOUN", "gram": "acc_sg", "grammemes": {"case": "acc", "number": "sg", "gender": "f"}, "stress_vowel": 2},
+    {"word": "подшипника", "lemma": "подшипник", "pos": "NOUN", "gram": "gen_sg", "grammemes": {"case": "gen", "number": "sg", "gender": "m"}, "stress_vowel": 2},
+    {"word": "материала", "lemma": "материал", "pos": "NOUN", "gram": "gen_sg", "grammemes": {"case": "gen", "number": "sg"}, "stress_vowel": 4},
+    {"word": "скорость", "lemma": "скорость", "pos": "NOUN", "gram": "acc_sg", "grammemes": {"case": "acc", "gender": "f"}, "stress_vowel": 1},
+    {"word": "сверлить", "lemma": "сверлить", "pos": "VERB", "gram": "inf", "grammemes": {"form": "inf", "aspect": "imperf"}, "stress_vowel": 2},
+    {"word": "бежит", "lemma": "бежать", "pos": "VERB", "gram": "3s", "grammemes": {"person": "3", "number": "sg", "mood": "indic"}},
+    {"word": "решил", "lemma": "решить", "pos": "VERB", "gram": "past_m", "grammemes": {"tense": "past", "gender": "m", "aspect": "perf"}},
+    {"word": "работает", "lemma": "работать", "pos": "VERB", "gram": "3s", "grammemes": {"person": "3", "number": "sg", "mood": "indic"}},
+    {"word": "нового", "lemma": "новый", "pos": "ADJ", "gram": "gen_sg_m", "grammemes": {"case": "gen", "number": "sg", "gender": "m", "form": "full"}},
+    {"word": "быстрее", "lemma": "быстрый", "pos": "ADJ", "gram": "comp", "grammemes": {"degree": "comp"}}
+  ],
+  "unknown": [
+    {"word": "банкетками", "lemma": "банкетка", "pos": "NOUN", "min_confidence": 0.3},
+    {"word": "опорниками", "lemma": "опорник", "pos": "NOUN", "min_confidence": 0.3}
+  ],
+  "morphemes": [
+    {"word": "сверление", "base": "сверлить", "model": "suffixal", "suffix": "ение"},
+    {"word": "рассверлить", "base": "сверлить", "model": "prefixal", "prefix": "рас"}
+  ],
+  "word_formation": [
+    {"word": "пересверлить", "model": "prefixal", "prefix": "пере", "root": "сверл", "known": false, "meaning_has": ["чрезмерность", "сверление"], "min_confidence": 0.5},
+    {"word": "перегрев", "model": "prefixal", "prefix": "пере", "root": "гре", "meaning_has": ["нагрев"], "min_confidence": 0.5},
+    {"word": "сверлильщик", "model": "suffixal", "suffix": "щик", "root": "сверл", "meaning_has": ["деятель", "сверление"], "min_confidence": 0.5},
+    {"word": "непрочность", "model": "prefixal-suffixal", "prefix": "не", "suffix": "ость", "root": "прочн", "meaning_has": ["отрицание", "прочность"], "min_confidence": 0.4},
+    {"word": "сверление", "model": "suffixal", "base": "сверлить", "derived": true, "meaning_has": ["процесс", "результат"], "min_confidence": 0.7}
+  ],
+  "stress_rules": [
+    {"word": "непонятность", "source": "rule", "vowel": 3}
+  ],
+  "normalize": [
+    {"word": "gjkrf", "fixed": "полка", "kind": "latin"},
+    {"word": "Gjkrf", "fixed": "Полка", "kind": "latin"},
+    {"word": "дкталь", "fixed": "деталь", "kind": "keyboard"},
+    {"word": "скока", "fixed": "сколько", "kind": "colloquial"},
+    {"word": "Скока", "fixed": "Сколько", "kind": "colloquial"},
+    {"word": "зделать", "fixed": "сделать", "kind": "sound"},
+    {"word": "полками", "fixed": "полками", "kind": null}
+  ],
+  "phrases": [
+    {"text": "на пример полка", "fixed": "например полка", "kind": "join"},
+    {"text": "во первых деталь", "fixed": "во-первых деталь", "kind": "join"},
+    {"text": "помоему болт", "fixed": "по-моему болт", "kind": "split"},
+    {"text": "найди gjkrf", "fixed": "найди полка", "kind": "latin"},
+    {"text": "деталь на месте", "fixed": "деталь на месте", "kind": null}
+  ]
+}

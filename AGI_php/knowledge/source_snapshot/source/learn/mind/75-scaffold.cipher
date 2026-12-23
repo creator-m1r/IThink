@@ -1,0 +1,72 @@
+@ mind_scaffold.php
+F1 sc_kind text:str -> map ; просьба собрать проект: вид (сайт, магазин, блог, список дел, калькулятор) и тема («сайт для пекарни» → «пекарни»)
+  t = text.trim().replace("?", "").replace("!", "").replace(".", "")
+  m = regex_find("(?i)^(напиши|сделай|создай|сверстай|собери|разработай|нужен|нужна|хочу)( мне| нам)?( простой| простую| небольшой| небольшую| красивый| красивую)? (сайт-визитк[ауи]|сайт|лендинг|одностраничник|страниц[ауы]|интернет-магазин|онлайн[ -]магазин|магазин|блог|список дел|todo|туду|планировщик|калькулятор)", t)
+  if m == "" { return {} }
+  k = "site"
+  if regex_find("(?i)магазин", m) != "" { k = "shop" }
+  if regex_find("(?i)блог", m) != "" { k = "blog" }
+  if regex_find("(?i)список дел|todo|туду|планировщик", m) != "" { k = "todo" }
+  if regex_find("(?i)калькулятор", m) != "" { k = "calc" }
+  rest = t.slice(m.len, t.len).trim()
+  rest = rest.slice(regex_find("(?i)^(для|про|о|об|по|с|на тему)? ?", rest).len, rest.len).trim()
+  return {kind: k, topic: rest}
+T F1("Напиши сайт для пекарни") = {kind: "site", topic: "пекарни"}
+T F1("Напиши онлайн магазин") = {kind: "shop", topic: ""}
+T F1("что такое сайт") = {}
+F2 sc_title topic:str kind:str -> str ; название проекта: начальная форма первого слова темы с заглавной; без темы — по виду
+  if topic == "" {
+  d = {site: "Моя компания", shop: "Мой магазин", blog: "Мой блог", todo: "Мои дела", calc: "Калькулятор"}
+  return str(d[kind])
+  }
+  w = topic.split(" ")
+  m = rita_port("morph", {word: str(w[0]).lower()})
+  l = str(m.get_or("lemma", str(w[0]).lower()))
+  rest = ""
+  if w.len > 1 { rest = " " + w.slice(1, w.len).join(" ") }
+  return l.slice(0, 1).upper() + l.slice(1, l.len) + rest
+F3 sc_css -> str ; общий стиль: светлая и тёмная тема, сетка карточек, адаптивность
+  return ":root{--bg:#fafaf7;--fg:#1d1d1b;--muted:#6b6b66;--card:#fff;--line:#e4e4de;--accent:#2f6f4f}\n@media (prefers-color-scheme:dark){:root{--bg:#141413;--fg:#f0efe9;--muted:#a3a29b;--card:#1e1e1c;--line:#33332f;--accent:#7cc39d}}\n*{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui,sans-serif;background:var(--bg);color:var(--fg)}\nheader,main,footer{max-width:1040px;margin:0 auto;padding:16px}\nheader{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}\nnav a{color:var(--fg);margin-right:14px;text-decoration:none}nav a:hover{color:var(--accent)}\n.hero{padding:48px 0}.hero h1{font-size:clamp(28px,5vw,48px);margin:0 0 8px}\n.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}\n.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}\nbutton,.btn{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:8px 14px;cursor:pointer;font:inherit}\ninput,textarea{width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);font:inherit}\n.muted{color:var(--muted)}footer{color:var(--muted);border-top:1px solid var(--line);margin-top:32px}\n"
+F4 sc_page title:str body:str js:bool -> str ; HTML-страница: заголовок, стиль, тело, скрипт
+  s = "<!doctype html>\n<html lang='ru'>\n<head>\n<meta charset='utf-8'>\n<meta name='viewport' content='width=device-width, initial-scale=1'>\n<title>" + title + "</title>\n<link rel='stylesheet' href='style.css'>\n</head>\n<body>\n" + body + "\n"
+  if js { s = s + "<script src='script.js'></script>\n" }
+  return s + "</body>\n</html>\n"
+F5 sc_files kind:str title:str -> list ; файлы проекта по виду — шаблоны-данные: [имя, язык, текст]
+  head = "<header><strong>" + title + "</strong><nav><a href='#about'>О нас</a><a href='#items'>Каталог</a><a href='#contacts'>Контакты</a></nav></header>"
+  foot = "<footer><p>© " + title + "</p></footer>"
+  if kind == "site" {
+  b = head + "\n<main>\n<section class='hero'><h1>" + title + "</h1><p class='muted'>Коротко о главном: чем мы полезны и почему нам доверяют.</p><a class='btn' href='#contacts'>Связаться</a></section>\n<section id='about'><h2>О нас</h2><p>Расскажите здесь историю, опыт и преимущества.</p></section>\n<section id='items'><h2>Услуги</h2><div class='grid'><div class='card'><h3>Услуга 1</h3><p class='muted'>Описание.</p></div><div class='card'><h3>Услуга 2</h3><p class='muted'>Описание.</p></div><div class='card'><h3>Услуга 3</h3><p class='muted'>Описание.</p></div></div></section>\n<section id='contacts'><h2>Контакты</h2><form class='card' onsubmit='event.preventDefault();this.reset();alert(\"Спасибо! Мы свяжемся с вами.\")'><p><input required placeholder='Имя'></p><p><input required type='tel' placeholder='Телефон'></p><p><textarea placeholder='Сообщение'></textarea></p><button>Отправить</button></form></section>\n</main>\n" + foot
+  return [["index.html", "html", F4(title, b, false)], ["style.css", "css", F3()]]
+  }
+  if kind == "shop" {
+  b = head + "\n<main>\n<section class='hero'><h1>" + title + "</h1><p class='muted'>Выберите товар и добавьте в корзину.</p></section>\n<section id='items'><h2>Каталог</h2><div id='products' class='grid'></div></section>\n<section id='cart' class='card'><h2>Корзина</h2><ul id='cart-list'></ul><p>Итого: <strong id='total'>0</strong> ₽</p><button id='checkout'>Оформить заказ</button></section>\n<section id='contacts'><h2>Контакты</h2><p class='muted'>Телефон, адрес, часы работы.</p></section>\n</main>\n" + foot
+  js = "// Каталог — данные: добавьте свои товары\nconst products = [\n  { id: 1, name: 'Товар 1', price: 500 },\n  { id: 2, name: 'Товар 2', price: 1200 },\n  { id: 3, name: 'Товар 3', price: 890 },\n];\n// Корзина хранится в браузере покупателя\nlet cart = JSON.parse(localStorage.getItem('cart') || '{}');\nconst $ = (id) => document.getElementById(id);\nfunction save() { localStorage.setItem('cart', JSON.stringify(cart)); render(); }\nfunction add(id) { cart[id] = (cart[id] || 0) + 1; save(); }\nfunction remove(id) { if (--cart[id] <= 0) delete cart[id]; save(); }\nfunction render() {\n  $('products').innerHTML = products.map(p => `<div class='card'><h3>${p.name}</h3><p>${p.price} ₽</p><button onclick='add(${p.id})'>В корзину</button></div>`).join('');\n  let total = 0;\n  $('cart-list').innerHTML = Object.entries(cart).map(([id, n]) => {\n    const p = products.find(x => x.id == id); total += p.price * n;\n    return `<li>${p.name} × ${n} — ${p.price * n} ₽ <button onclick='remove(${p.id})'>−</button></li>`;\n  }).join('') || '<li class=muted>Пусто</li>';\n  $('total').textContent = total;\n}\n$('checkout').onclick = () => { if (!Object.keys(cart).length) return alert('Корзина пуста'); alert('Заказ принят!'); cart = {}; save(); };\nrender();\n"
+  return [["index.html", "html", F4(title, b, true)], ["style.css", "css", F3()], ["script.js", "javascript", js]]
+  }
+  if kind == "blog" {
+  b = "<header><strong>" + title + "</strong><nav><a href='#' onclick='show()'>Все записи</a></nav></header>\n<main id='app'></main>\n" + foot
+  js = "// Записи — данные: добавляйте новые сверху\nconst posts = [\n  { id: 1, date: '2026-11-17', title: 'Первая запись', text: 'Здравствуйте! Это первая запись блога.' },\n  { id: 2, date: '2026-11-10', title: 'О блоге', text: 'Здесь будут заметки и новости.' },\n];\nconst app = document.getElementById('app');\nfunction show(id) {\n  if (id) { const p = posts.find(x => x.id === id); app.innerHTML = `<article class='card'><p class='muted'>${p.date}</p><h1>${p.title}</h1><p>${p.text}</p><a href='#' onclick='show()'>← Назад</a></article>`; return; }\n  app.innerHTML = posts.map(p => `<article class='card'><p class='muted'>${p.date}</p><h2><a href='#' onclick='show(${p.id})'>${p.title}</a></h2><p>${p.text.slice(0, 120)}</p></article>`).join('');\n}\nshow();\n"
+  return [["index.html", "html", F4(title, b, true)], ["style.css", "css", F3()], ["script.js", "javascript", js]]
+  }
+  if kind == "todo" {
+  b = "<header><strong>" + title + "</strong></header>\n<main><form id='f' class='card'><p><input id='t' placeholder='Новое дело' required></p><button>Добавить</button></form><ul id='list'></ul><p class='muted' id='left'></p></main>\n" + foot
+  js = "let items = JSON.parse(localStorage.getItem('todo') || '[]');\nconst $ = (id) => document.getElementById(id);\nfunction save() { localStorage.setItem('todo', JSON.stringify(items)); render(); }\nfunction render() {\n  $('list').innerHTML = items.map((x, i) => `<li><label><input type='checkbox' ${x.done ? 'checked' : ''} onchange='items[${i}].done=!items[${i}].done;save()'> ${x.done ? '<s>' + x.text + '</s>' : x.text}</label> <button onclick='items.splice(${i},1);save()'>×</button></li>`).join('');\n  $('left').textContent = 'Осталось: ' + items.filter(x => !x.done).length;\n}\n$('f').onsubmit = (e) => { e.preventDefault(); items.push({ text: $('t').value.trim(), done: false }); $('t').value = ''; save(); };\nrender();\n"
+  return [["index.html", "html", F4(title, b, true)], ["style.css", "css", F3()], ["script.js", "javascript", js]]
+  }
+  b = "<header><strong>" + title + "</strong></header>\n<main><div class='card' style='max-width:320px'><input id='screen' readonly><div id='keys' class='grid' style='grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px'></div></div></main>\n" + foot
+  js = "const keys = ['7','8','9','/','4','5','6','*','1','2','3','-','0','.','=','+','C'];\nconst screen = document.getElementById('screen');\n// Разбор выражения без eval: числа и + − × ÷ с приоритетами\nfunction calc(s) {\n  const t = s.match(/\\d+(\\.\\d+)?|[-+*/]/g) || [];\n  const out = [], ops = [], pr = { '+': 1, '-': 1, '*': 2, '/': 2 };\n  for (const x of t) { if (pr[x]) { while (ops.length && pr[ops[ops.length - 1]] >= pr[x]) out.push(ops.pop()); ops.push(x); } else out.push(+x); }\n  while (ops.length) out.push(ops.pop());\n  const st = [];\n  for (const x of out) { if (typeof x === 'number') st.push(x); else { const b = st.pop(), a = st.pop(); st.push(x === '+' ? a + b : x === '-' ? a - b : x === '*' ? a * b : a / b); } }\n  return st.pop();\n}\nfor (const k of keys) {\n  const b = document.createElement('button'); b.textContent = k;\n  b.onclick = () => { if (k === 'C') screen.value = ''; else if (k === '=') screen.value = calc(screen.value); else screen.value += k; };\n  document.getElementById('keys').appendChild(b);\n}\n"
+  return [["index.html", "html", F4(title, b, true)], ["style.css", "css", F3()], ["script.js", "javascript", js]]
+F6 m_scaffold ctx:map -> map ; модуль мышления стадии reply (сборка проекта по шаблонам, как каркасы у моделей): просьба «напиши сайт / магазин / блог / список дел / калькулятор [для …]» — готовые файлы с понятной структурой; данные (товары, записи) вынесены отдельно, чтобы их менять без правки кода
+  f = F1(str(ctx.get_or("text", "")))
+  if !f.has("kind") { return {} }
+  k = str(f["kind"])
+  title = F2(str(f["topic"]), k)
+  fs = F5(k, title)
+  names = {site: "сайт", shop: "интернет-магазин", blog: "блог", todo: "список дел", calc: "калькулятор"}
+  ls = []
+  for x in fs { ls.push(str(x[0])) }
+  out = "Готово: " + str(names[k]) + " «" + title + "» — " + str(fs.len) + " файла: " + ls.join(", ") + ". Открой index.html в браузере; всё работает без сервера."
+  if k == "shop" { out = out + " Товары — массив products в script.js, корзина хранится в браузере." }
+  if k == "blog" { out = out + " Записи — массив posts в script.js." }
+  for x in fs { out = out + "\n\n" + str(x[0]) + "\n```" + str(x[1]) + "\n" + str(x[2]) + "```" }
+  return {reply: out, note: "каркас проекта: " + k, final: true}

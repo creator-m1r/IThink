@@ -1,0 +1,83 @@
+{
+ "name": "think.reply",
+ "version": 1,
+ "provider": "RitaThink::think",
+ "consumers": [
+  "RitaApi",
+  "rita-chat",
+  "страница чата",
+  "MCP"
+ ],
+ "about": "Ответ мышления на реплику: текст, речевой акт, компетенция, вопрос, ход, утверждения, план, след; при задаче — решение; лист разбора.",
+ "shape": {
+  "type": "object",
+  "fields": {
+   "reply": {
+    "type": "string"
+   },
+   "act": {
+    "type": "string"
+   },
+   "competence": {
+    "type": "string"
+   },
+   "query": {
+    "type": "string"
+   },
+   "move": {
+    "type": "string"
+   },
+   "claims": {
+    "type": "list",
+    "items": {
+     "type": "any"
+    }
+   },
+   "plan": {
+    "type": "list",
+    "items": {
+     "type": "any"
+    }
+   },
+   "learned": {
+    "type": "list",
+    "items": {
+     "type": "any"
+    }
+   },
+   "defects": {
+    "type": "list",
+    "items": {
+     "type": "any"
+    }
+   },
+   "turn": {
+    "type": "int"
+   },
+   "revision": {
+    "type": "string"
+   },
+   "trace": {
+    "type": "list",
+    "items": {
+     "type": "any"
+    }
+   }
+  },
+  "optional": [
+   "solution",
+   "board",
+   "intents",
+   "levels",
+   "scale",
+   "reflection",
+   "parts",
+   "input_kind",
+   "depth",
+   "imagine",
+   "trace_text",
+   "values",
+   "domain"
+  ]
+ }
+}

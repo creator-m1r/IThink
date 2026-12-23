@@ -1,0 +1,85 @@
+{
+ "name": "rita-answer",
+ "version": 1,
+ "provider": "RitaAnswer::build",
+ "consumers": [
+  "RitaApi",
+  "страница /rita",
+  "МИР 4D",
+  "MCP",
+  "голос (деградация)"
+ ],
+ "area": "богатый ответ",
+ "about": "Ответ Риты документом из блоков: текст, список, таблица, график, формула, 3D-модель, код, источники и свёрнутый ход мысли; собирается из результата мышления (Rita/ai-engineer/36 §4).",
+ "shape": {
+  "type": "object",
+  "fields": {
+   "schema": {
+    "type": "string"
+   },
+   "blocks": {
+    "type": "list",
+    "items": {
+     "type": "object",
+     "fields": {
+      "kind": {
+       "type": "enum",
+       "values": [
+        "text",
+        "list",
+        "table",
+        "chart",
+        "formula",
+        "model3d",
+        "code",
+        "sources",
+        "thought"
+       ]
+      }
+     },
+     "optional": [
+      "md",
+      "items",
+      "ordered",
+      "columns",
+      "rows",
+      "caption",
+      "title",
+      "type",
+      "x",
+      "series",
+      "tex",
+      "explain",
+      "rcl",
+      "placements",
+      "lang",
+      "text",
+      "steps",
+      "collapsed"
+     ]
+    }
+   },
+   "provenance": {
+    "type": "enum",
+    "values": [
+     "verified",
+     "derived",
+     "found",
+     "model_proposal",
+     "none"
+    ]
+   },
+   "confidence": {
+    "type": "number"
+   }
+  },
+  "optional": [
+   "form",
+   "text",
+   "query",
+   "competence",
+   "turn",
+   "counts"
+  ]
+ }
+}

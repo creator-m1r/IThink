@@ -1,0 +1,68 @@
+@ mind_ling_o_phrase.php
+
+F1 lo_phrase_link d:any head:map dep:map -> map ; choose a stored subordinate link for two analyzed words
+  hp = str(head.get_or("pos", ""))
+  dp = str(dep.get_or("pos", ""))
+  if (hp == "NOUN" or hp == "PRON") and (dp == "ADJ" or dp == "PRON" or dp == "NUM") { q = db_query(d, "SELECT id, name, question FROM rita_ling_o_link WHERE id = 'link.agreement.full'", []); if q.len > 0 { return q[0] } }
+  if hp == "VERB" and (dp == "NOUN" or dp == "PRON" or dp == "NUM") {
+  cases = dep.get_or("cases", [])
+  for g in db_query(d, "SELECT head, gram, role FROM rita_comm_govern WHERE head = ? ORDER BY ord", [str(head.get_or("lemma", ""))]) { if cases.has(str(g["gram"])) { q = db_query(d, "SELECT id, name, question FROM rita_ling_o_link WHERE id = 'link.govern.strong'", []); if q.len > 0 { return q[0] } } }
+  }
+  if dp == "ADV" or dp == "PART" or dp == "VERB" { q = db_query(d, "SELECT id, name, question FROM rita_ling_o_link WHERE id = 'link.adjunction.adverb'", []); if q.len > 0 { return q[0] } }
+  return {}
+
+F2 lo_phrase_item d:any head:map dep:map -> map ; create one phrase result with type and question from stored knowledge
+  link = F1(d, head, dep)
+  if link.len == 0 { return {} }
+  hp = str(head.get_or("pos", ""))
+  rid = "phrase.head.noun"
+  if hp == "VERB" { rid = "phrase.head.verb" }
+  if hp == "ADV" { rid = "phrase.head.adverb" }
+  tr = db_query(d, "SELECT name FROM rita_ling_o_phrase_rule WHERE id = ?", [rid])
+  typ = ""
+  if tr.len > 0 { typ = str(tr[0]["name"]) }
+  return {head: str(head.get_or("lemma", head.get_or("head", ""))), dep: str(dep.get_or("lemma", dep.get_or("head", ""))), link: str(link["name"]), question: str(link.get_or("question", "")), type: typ}
+
+F3 lo_phrases d:any sentence:str -> list ; extract subordinate phrases from the real sentence port and its nominal groups
+  sit = rita_port("sentence", {text: sentence})
+  out = []
+  pred_pairs = {}
+  for np in sit.get_or("nps", []) {
+  head = str(np.get_or("head", ""))
+  for pm in np.get_or("pred_mods", []) { pred_pairs[head + "|" + str(pm.get_or("lemma", ""))] = true }
+  }
+  reads = sit.get_or("readings", [])
+  for w in sit.get_or("tree", {}).get_or("words", []) {
+  hi = w.get_or("head", -1)
+  wi = w.get_or("i", -1)
+  if hi < 0 or wi < 0 or hi >= reads.len or wi >= reads.len { continue }
+  hr = reads[hi]
+  dr = reads[wi]
+  if pred_pairs.has(str(hr.get_or("lemma", "")) + "|" + str(dr.get_or("lemma", ""))) { continue }
+  if str(hr.get_or("pos", "")) == "VERB" and str(dr.get_or("pos", "")) == "VERB" {
+  if w.get_or("link", "") == "clause" or dr.get_or("gram", []).has("inf") { continue }
+  }
+  hf = w.get_or("feats", {})
+  h = {lemma: str(hr.get_or("lemma", "")), pos: str(hr.get_or("pos", "")), cases: hf.get_or("case", [])}
+  dep = {lemma: str(dr.get_or("lemma", "")), pos: str(dr.get_or("pos", "")), cases: hf.get_or("case", [])}
+  x = {}
+  if str(hr.get_or("pos", "")) == "ADV" and str(dr.get_or("pos", "")) == "ADV" { x = F2(d, dep, h) }
+  else { x = F2(d, h, dep) }
+  if x.len > 0 { out.push(x) }
+  }
+  readings = sit.get_or("readings", [])
+  if readings.len >= 2 {
+  for i in 0..readings.len - 2 {
+  left = readings[i]
+  right = readings[i + 1]
+  if str(left.get_or("pos", "")) == "ADJ" and str(right.get_or("pos", "")) == "NOUN" {
+  x = F2(d, right, left)
+  if x.len > 0 { key = str(x.get_or("head", "")) + "|" + str(x.get_or("dep", "")); if !pred_pairs.has(key) { out.push(x); pred_pairs[key] = true } }
+  }
+  }
+  }
+  return out
+
+F4 lo_phrase_kind pos:str -> str = ? ; preserve the machine part-of-speech key for a phrase type lookup
+T F4("NOUN") = "NOUN"
+T F4("VERB") = "VERB"

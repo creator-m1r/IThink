@@ -1,0 +1,47 @@
+@ learn_loop.php
+A propose
+A accept
+A solve_all
+A share
+A judge
+A tidy
+A export
+F1 fails_text res:list book:str chapter:int -> str ; учебные задачи главы, которые Рита решила неверно, с ответом учебника (экзамен не показывается)
+  b = json_decode(read_text(book))
+  bad = []
+  for x in res {
+  if int(x["ok"]) == 0 { bad.push(str(x["id"])) }
+  }
+  out = ""
+  for t in b["tasks"] {
+  if str(t["split"]) == "train" and int(t["chapter"]) == chapter and bad.has(str(t["id"])) {
+  out = out + "- " + str(t["q"]) + " (ответ: " + str(t["answer"]) + " " + str(t["unit"]) + ")\n"
+  }
+  }
+  return out
+F2 run dir:str work:str base:str rounds:int -> str ; петля «Рита-ученица»: копия памяти, замер, по кругам — нерешённое → учитель → проверка → закрепление → сон; итог и выученное для супервизора
+  db = work + "/student.sqlite"
+  copy_file(base, db)
+  book = dir + "/tasks.json"
+  b = json_decode(read_text(book))
+  before = solve_all(db, book, "all")
+  log = []
+  for r in 0..rounds {
+  for ch in b["chapters"].keys() {
+  fails = F1(solve_all(db, book, "train"), book, int(ch))
+  if fails != "" {
+  prop = propose(dir + "/" + str(b["chapters"][ch]), fails, db, dir + "/../teacher-format.txt")
+  write_text(work + "/r" + str(r) + "-ch" + str(ch) + ".json", prop)
+  log.push("r" + str(r) + " ch" + str(ch) + " " + accept(db, prop, "learn:r" + str(r) + "ch" + str(ch)))
+  }
+  }
+  for line in judge(db, book, 0.6, 1.0) {
+  log.push("r" + str(r) + " " + line)
+  }
+  log.push("r" + str(r) + " tidy " + str(tidy(db, "learn:")))
+  }
+  after = solve_all(db, book, "all")
+  n = export(db, "learn:", work + "/learned.sql", "learn:" + dir)
+  rep = "train " + str(share(before, "train")) + " -> " + str(share(after, "train")) + "; exam " + str(share(before, "exam")) + " -> " + str(share(after, "exam")) + "; control " + str(share(before, "control")) + " -> " + str(share(after, "control")) + "; learned rows " + str(n)
+  write_text(work + "/report.txt", rep + "\n" + log.join("\n") + "\n")
+  return rep

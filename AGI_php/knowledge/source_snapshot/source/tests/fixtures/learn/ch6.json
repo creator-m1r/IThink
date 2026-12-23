@@ -1,0 +1,3 @@
+{"concept":[{"id":"obj:barkhan","head":"бархан","gender":"m","is_a":"obj:hill","essence":"бархан — подвижный песчаный холм в пустыне в форме полумесяца, который передвигает ветер"},
+ {"id":"obj:oasis","head":"оазис","gender":"m","is_a":"obj:place","essence":"оазис — место в пустыне, где есть вода из подземного источника и растут растения"}],
+ "relation":[{"subj":"obj:barkhan","rel":"made_of","obj":"obj:sand"},{"subj":"obj:barkhan","rel":"lives_in","obj":"obj:desert"},{"subj":"obj:oasis","rel":"lives_in","obj":"obj:desert"}]}

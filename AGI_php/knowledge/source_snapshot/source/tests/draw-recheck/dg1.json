@@ -1,0 +1,498 @@
+[
+    {
+        "id": "dg1-1-001",
+        "subject": "лист А0",
+        "param": "ширина",
+        "unit": "mm",
+        "cond": "format=A0",
+        "standard": "ГОСТ 2.301"
+    },
+    {
+        "id": "dg1-1-002",
+        "subject": "лист А0",
+        "param": "высота",
+        "unit": "mm",
+        "cond": "format=A0",
+        "standard": "ГОСТ 2.301"
+    },
+    {
+        "id": "dg1-1-003",
+        "subject": "лист А0",
+        "param": "ширина",
+        "unit": "mm",
+        "cond": "format=A0",
+        "standard": "ISO 216"
+    },
+    {
+        "id": "dg1-1-004",
+        "subject": "лист А0",
+        "param": "высота",
+        "unit": "mm",
+        "cond": "format=A0",
+        "standard": "ISO 216"
+    },
+    {
+        "id": "dg1-1-005",
+        "subject": "лист А1",
+        "param": "ширина",
+        "unit": "mm",
+        "cond": "format=A1",
+        "standard": "ГОСТ 2.301"
+    },
+    {
+        "id": "dg1-1-006",
+        "subject": "лист А1",
+        "param": "высота",
+        "unit": "mm",
+        "cond": "format=A1",
+        "standard": "ГОСТ 2.301"
+    },
+    {
+        "id": "dg1-1-007",
+        "subject": "лист А1",
+        "param": "ширина",
+        "unit": "mm",
+        "cond": "format=A1",
+        "standard": "ISO 216"
+    },
+    {
+        "id": "dg1-1-008",
+        "subject": "лист А1",
+        "param": "высота",
+        "unit": "mm",
+        "cond": "format=A1",
+        "standard": "ISO 216"
+    },
+    {
+        "id": "dg1-1-009",
+        "subject": "лист А2",
+        "param": "ширина",
+        "unit": "mm",
+        "cond": "format=A2",
+        "standard": "ГОСТ 2.301"
+    },
+    {
+        "id": "dg1-1-010",
+        "subject": "лист А2",
+        "param": "высота",
+        "unit": "mm",
+        "cond": "format=A2",
+        "standard": "ГОСТ 2.301"
+    },
+    {
+        "id": "dg1-1-011",
+        "subject": "лист А2",
+        "param": "ширина",
+        "unit": "mm",
+        "cond": "format=A2",
+        "standard": "ISO 216"
+    },
+    {
+        "id": "dg1-1-012",
+        "subject": "лист А2",
+        "param": "высота",
+        "unit": "mm",
+        "cond": "format=A2",
+        "standard": "ISO 216"
+    },
+    {
+        "id": "dg1-1-013",
+        "subject": "лист А3",
+        "param": "ширина",
+        "unit": "mm",
+        "cond": "format=A3",
+        "standard": "ГОСТ 2.301"
+    },
+    {
+        "id": "dg1-1-014",
+        "subject": "лист А3",
+        "param": "высота",
+        "unit": "mm",
+        "cond": "format=A3",
+        "standard": "ГОСТ 2.301"
+    },
+    {
+        "id": "dg1-1-015",
+        "subject": "лист А3",
+        "param": "ширина",
+        "unit": "mm",
+        "cond": "format=A3",
+        "standard": "ISO 216"
+    },
+    {
+        "id": "dg1-1-016",
+        "subject": "лист А3",
+        "param": "высота",
+        "unit": "mm",
+        "cond": "format=A3",
+        "standard": "ISO 216"
+    },
+    {
+        "id": "dg1-1-017",
+        "subject": "лист А4",
+        "param": "ширина",
+        "unit": "mm",
+        "cond": "format=A4",
+        "standard": "ГОСТ 2.301"
+    },
+    {
+        "id": "dg1-1-018",
+        "subject": "лист А4",
+        "param": "высота",
+        "unit": "mm",
+        "cond": "format=A4",
+        "standard": "ГОСТ 2.301"
+    },
+    {
+        "id": "dg1-1-019",
+        "subject": "лист А4",
+        "param": "ширина",
+        "unit": "mm",
+        "cond": "format=A4",
+        "standard": "ISO 216"
+    },
+    {
+        "id": "dg1-1-020",
+        "subject": "лист А4",
+        "param": "высота",
+        "unit": "mm",
+        "cond": "format=A4",
+        "standard": "ISO 216"
+    },
+    {
+        "id": "dg1-1-021",
+        "subject": "лист А5",
+        "param": "ширина",
+        "unit": "mm",
+        "cond": "format=A5",
+        "standard": "ГОСТ 2.301"
+    },
+    {
+        "id": "dg1-1-022",
+        "subject": "лист А5",
+        "param": "высота",
+        "unit": "mm",
+        "cond": "format=A5",
+        "standard": "ГОСТ 2.301"
+    },
+    {
+        "id": "dg1-1-023",
+        "subject": "лист А5",
+        "param": "ширина",
+        "unit": "mm",
+        "cond": "format=A5",
+        "standard": "ISO 216"
+    },
+    {
+        "id": "dg1-1-024",
+        "subject": "лист А5",
+        "param": "высота",
+        "unit": "mm",
+        "cond": "format=A5",
+        "standard": "ISO 216"
+    },
+    {
+        "id": "dg1-1-025",
+        "subject": "дополнительный формат А0х2",
+        "param": "множитель длинной стороны",
+        "unit": "ratio",
+        "cond": "format=A0X2",
+        "standard": "ГОСТ 2.301"
+    },
+    {
+        "id": "dg1-1-026",
+        "subject": "дополнительный формат А0х3",
+        "param": "множитель длинной стороны",
+        "unit": "ratio",
+        "cond": "format=A0X3",
+        "standard": "ГОСТ 2.301"
+    },
+    {
+        "id": "dg1-1-027",
+        "subject": "дополнительный формат А1х3",
+        "param": "множитель длинной стороны",
+        "unit": "ratio",
+        "cond": "format=A1X3",
+        "standard": "ГОСТ 2.301"
+    },
+    {
+        "id": "dg1-1-028",
+        "subject": "дополнительный формат А1х4",
+        "param": "множитель длинной стороны",
+        "unit": "ratio",
+        "cond": "format=A1X4",
+        "standard": "ГОСТ 2.301"
+    },
+    {
+        "id": "dg1-1-029",
+        "subject": "дополнительный формат А2х3",
+        "param": "множитель длинной стороны",
+        "unit": "ratio",
+        "cond": "format=A2X3",
+        "standard": "ГОСТ 2.301"
+    },
+    {
+        "id": "dg1-1-030",
+        "subject": "дополнительный формат А2х4",
+        "param": "множитель длинной стороны",
+        "unit": "ratio",
+        "cond": "format=A2X4",
+        "standard": "ГОСТ 2.301"
+    },
+    {
+        "id": "dg1-1-031",
+        "subject": "дополнительный формат А2х5",
+        "param": "множитель длинной стороны",
+        "unit": "ratio",
+        "cond": "format=A2X5",
+        "standard": "ГОСТ 2.301"
+    },
+    {
+        "id": "dg1-1-032",
+        "subject": "дополнительный формат А3х3",
+        "param": "множитель длинной стороны",
+        "unit": "ratio",
+        "cond": "format=A3X3",
+        "standard": "ГОСТ 2.301"
+    },
+    {
+        "id": "dg1-1-033",
+        "subject": "дополнительный формат А3х4",
+        "param": "множитель длинной стороны",
+        "unit": "ratio",
+        "cond": "format=A3X4",
+        "standard": "ГОСТ 2.301"
+    },
+    {
+        "id": "dg1-1-034",
+        "subject": "дополнительный формат А3х5",
+        "param": "множитель длинной стороны",
+        "unit": "ratio",
+        "cond": "format=A3X5",
+        "standard": "ГОСТ 2.301"
+    },
+    {
+        "id": "dg1-1-035",
+        "subject": "дополнительный формат А3х6",
+        "param": "множитель длинной стороны",
+        "unit": "ratio",
+        "cond": "format=A3X6",
+        "standard": "ГОСТ 2.301"
+    },
+    {
+        "id": "dg1-1-036",
+        "subject": "дополнительный формат А3х7",
+        "param": "множитель длинной стороны",
+        "unit": "ratio",
+        "cond": "format=A3X7",
+        "standard": "ГОСТ 2.301"
+    },
+    {
+        "id": "dg1-1-037",
+        "subject": "дополнительный формат А4х3",
+        "param": "множитель длинной стороны",
+        "unit": "ratio",
+        "cond": "format=A4X3",
+        "standard": "ГОСТ 2.301"
+    },
+    {
+        "id": "dg1-1-038",
+        "subject": "дополнительный формат А4х4",
+        "param": "множитель длинной стороны",
+        "unit": "ratio",
+        "cond": "format=A4X4",
+        "standard": "ГОСТ 2.301"
+    },
+    {
+        "id": "dg1-1-039",
+        "subject": "дополнительный формат А4х5",
+        "param": "множитель длинной стороны",
+        "unit": "ratio",
+        "cond": "format=A4X5",
+        "standard": "ГОСТ 2.301"
+    },
+    {
+        "id": "dg1-1-040",
+        "subject": "дополнительный формат А4х6",
+        "param": "множитель длинной стороны",
+        "unit": "ratio",
+        "cond": "format=A4X6",
+        "standard": "ГОСТ 2.301"
+    },
+    {
+        "id": "dg1-1-041",
+        "subject": "дополнительный формат А4х7",
+        "param": "множитель длинной стороны",
+        "unit": "ratio",
+        "cond": "format=A4X7",
+        "standard": "ГОСТ 2.301"
+    },
+    {
+        "id": "dg1-1-042",
+        "subject": "дополнительный формат А4х8",
+        "param": "множитель длинной стороны",
+        "unit": "ratio",
+        "cond": "format=A4X8",
+        "standard": "ГОСТ 2.301"
+    },
+    {
+        "id": "dg1-1-043",
+        "subject": "дополнительный формат А4х9",
+        "param": "множитель длинной стороны",
+        "unit": "ratio",
+        "cond": "format=A4X9",
+        "standard": "ГОСТ 2.301"
+    },
+    {
+        "id": "dg1-1-044",
+        "subject": "лист",
+        "param": "ориентация",
+        "unit": "",
+        "cond": "",
+        "standard": "ГОСТ 2.301 \/ ISO 5457"
+    },
+    {
+        "id": "dg1-1-045",
+        "subject": "лист",
+        "param": "ориентация",
+        "unit": "",
+        "cond": "orient=landscape",
+        "standard": "ГОСТ 2.301 \/ ISO 5457"
+    },
+    {
+        "id": "dg1-1-046",
+        "subject": "рамка листа",
+        "param": "левое поле",
+        "unit": "mm",
+        "cond": "",
+        "standard": "ГОСТ 2.301"
+    },
+    {
+        "id": "dg1-1-047",
+        "subject": "рамка листа",
+        "param": "верхнее поле",
+        "unit": "mm",
+        "cond": "",
+        "standard": "ГОСТ 2.301"
+    },
+    {
+        "id": "dg1-1-048",
+        "subject": "рамка листа",
+        "param": "правое поле",
+        "unit": "mm",
+        "cond": "",
+        "standard": "ГОСТ 2.301"
+    },
+    {
+        "id": "dg1-1-049",
+        "subject": "рамка листа",
+        "param": "нижнее поле",
+        "unit": "mm",
+        "cond": "",
+        "standard": "ГОСТ 2.301"
+    },
+    {
+        "id": "dg1-1-050",
+        "subject": "зона подшивки",
+        "param": "ширина",
+        "unit": "mm",
+        "cond": "",
+        "standard": "ГОСТ 2.301"
+    },
+    {
+        "id": "dg1-1-058",
+        "subject": "координатные зоны",
+        "param": "число по горизонтали",
+        "unit": "count",
+        "cond": "",
+        "standard": "ГОСТ 2.104 \/ ISO 5457"
+    },
+    {
+        "id": "dg1-1-059",
+        "subject": "координатные зоны",
+        "param": "число по вертикали",
+        "unit": "count",
+        "cond": "",
+        "standard": "ГОСТ 2.104 \/ ISO 5457"
+    },
+    {
+        "id": "dg1-1-063",
+        "subject": "центрирующие метки",
+        "param": "число",
+        "unit": "count",
+        "cond": "",
+        "standard": "ГОСТ 2.301 \/ ISO 5457"
+    },
+    {
+        "id": "dg1-1-070",
+        "subject": "поля рамки",
+        "param": "единица",
+        "unit": "",
+        "cond": "",
+        "standard": "ГОСТ 2.301 \/ ISO 5457"
+    },
+    {
+        "id": "dg1-3-001",
+        "subject": "уменьшающий масштаб",
+        "param": "ряд",
+        "unit": "ratio",
+        "cond": "",
+        "standard": "ГОСТ 2.302-68"
+    },
+    {
+        "id": "dg1-3-002",
+        "subject": "увеличивающий масштаб",
+        "param": "ряд",
+        "unit": "ratio",
+        "cond": "",
+        "standard": "ГОСТ 2.302-68"
+    },
+    {
+        "id": "dg1-3-003",
+        "subject": "уменьшающий масштаб",
+        "param": "ряд",
+        "unit": "ratio",
+        "cond": "",
+        "standard": "ISO 5455:1979"
+    },
+    {
+        "id": "dg1-3-004",
+        "subject": "увеличивающий масштаб",
+        "param": "ряд",
+        "unit": "ratio",
+        "cond": "",
+        "standard": "ISO 5455:1979"
+    },
+    {
+        "id": "dg1-3-005",
+        "subject": "натуральный масштаб",
+        "param": "обозначение",
+        "unit": "ratio",
+        "cond": "",
+        "standard": "ГОСТ 2.302-68"
+    },
+    {
+        "id": "dg1-3-006",
+        "subject": "натуральный масштаб",
+        "param": "обозначение",
+        "unit": "ratio",
+        "cond": "",
+        "standard": "ISO 5455:1979"
+    },
+    {
+        "id": "dg1-3-039",
+        "subject": "положение листа",
+        "param": "ориентация",
+        "unit": "",
+        "cond": "orient=portrait",
+        "standard": "ГОСТ 2.301-68 \/ ISO 5457:1999"
+    },
+    {
+        "id": "dg1-3-040",
+        "subject": "положение листа",
+        "param": "ориентация",
+        "unit": "",
+        "cond": "orient=landscape",
+        "standard": "ГОСТ 2.301-68 \/ ISO 5457:1999"
+    }
+]

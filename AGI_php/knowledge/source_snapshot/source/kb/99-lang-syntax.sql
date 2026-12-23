@@ -1,0 +1,395 @@
+-- Рита: дерево сложного предложения (Ф9-L2, f9-2-1). Подчинительные союзы и относительные слова → вид придаточной
+-- части и вид связи; вводные слова → разряд; концы причастий и сочинительные союзы для однородных членов и обособлений.
+-- Код — Rita/brain/language/understanding/RitaClause.php: применяет строки по порядку и не держит русских слов.
+-- Настоящий путь: RitaSyntax::tree (порт syntax, RitaSentence::understand).
+
+-- Вид части сложного предложения и его русское название (для следа и человека).
+CREATE TABLE IF NOT EXISTS rita_clause_kind (
+  kind     VARCHAR(20) PRIMARY KEY,   -- main explanatory attributive adverbial conditional concessive causal purpose time place comparative coordinate
+  title_ru VARCHAR(40) NOT NULL
+);
+
+-- Подчинительный союз или относительное слово → вид придаточной части и вид связи (Universal Dependencies).
+-- Ключ — форма слова или его лемма (ё и регистр не значимы): «котором» находит строку «который», «чем» — свою.
+CREATE TABLE IF NOT EXISTS rita_clause_marker (
+  form    VARCHAR(40) NOT NULL PRIMARY KEY,
+  kind    VARCHAR(20) NOT NULL,       -- explanatory attributive conditional concessive causal purpose time place comparative
+  rel     VARCHAR(12) NOT NULL,       -- ccomp (изъяснительное) | acl (определительное) | advcl (обстоятельственное)
+  note_ru TEXT
+);
+
+-- Вводное слово или оборот → разряд (вводные не члены предложения: связь discourse при сказуемом).
+CREATE TABLE IF NOT EXISTS rita_intro_word (
+  form    VARCHAR(40) NOT NULL PRIMARY KEY,
+  kind    VARCHAR(20) NOT NULL,       -- certainty doubt possibility source order attention emotion style
+  note_ru TEXT
+);
+
+REPLACE INTO rita_clause_kind (kind, title_ru) VALUES
+  ('main',        'главная часть'),
+  ('explanatory', 'изъяснительное'),
+  ('attributive', 'определительное'),
+  ('adverbial',   'обстоятельственное'),
+  ('conditional', 'условное'),
+  ('concessive',  'уступительное'),
+  ('causal',      'причинное'),
+  ('purpose',     'целевое'),
+  ('time',        'временное'),
+  ('place',       'местное'),
+  ('comparative', 'сравнительное'),
+  ('coordinate',  'сочинительная часть');
+
+REPLACE INTO rita_clause_marker (form, kind, rel, note_ru) VALUES
+  ('что',       'explanatory', 'ccomp', 'изъяснительное: называет содержание'),
+  ('кто',       'explanatory', 'ccomp', 'изъяснительное об участнике'),
+  ('который',   'attributive', 'acl',   'определительное: называет признак предмета'),
+  ('чей',       'attributive', 'acl',   'определительное о принадлежности'),
+  ('какой',     'attributive', 'acl',   'определительное о качестве'),
+  ('если',      'conditional', 'advcl', 'условное'),
+  ('ежели',     'conditional', 'advcl', 'условное'),
+  ('коли',      'conditional', 'advcl', 'условное'),
+  ('хотя',      'concessive',  'advcl', 'уступительное'),
+  ('хоть',      'concessive',  'advcl', 'уступительное'),
+  ('несмотря',  'concessive',  'advcl', 'уступительное'),
+  ('потому',    'causal',      'advcl', 'причинное'),
+  ('поскольку', 'causal',      'advcl', 'причинное'),
+  ('оттого',    'causal',      'advcl', 'причинное'),
+  ('ибо',       'causal',      'advcl', 'причинное'),
+  ('ведь',      'causal',      'advcl', 'причинное'),
+  ('почему',    'causal',      'advcl', 'причинное'),
+  ('чтобы',     'purpose',     'advcl', 'целевое'),
+  ('чтоб',      'purpose',     'advcl', 'целевое'),
+  ('дабы',      'purpose',     'advcl', 'целевое'),
+  ('когда',     'time',        'advcl', 'временное'),
+  ('пока',      'time',        'advcl', 'временное'),
+  ('где',       'place',       'advcl', 'местное'),
+  ('куда',      'place',       'advcl', 'местное'),
+  ('откуда',    'place',       'advcl', 'местное'),
+  ('чем',       'comparative', 'advcl', 'сравнительное'),
+  ('будто',     'comparative', 'advcl', 'сравнительное'),
+  ('словно',    'comparative', 'advcl', 'сравнительное');
+
+REPLACE INTO rita_intro_word (form, kind, note_ru) VALUES
+  ('конечно',      'certainty',   'уверенность говорящего'),
+  ('разумеется',   'certainty',   'уверенность говорящего'),
+  ('безусловно',   'certainty',   'уверенность говорящего'),
+  ('несомненно',   'certainty',   'уверенность говорящего'),
+  ('действительно', 'certainty',  'уверенность говорящего'),
+  ('правда',       'certainty',   'уверенность говорящего'),
+  ('наверное',     'doubt',       'неуверенность, предположение'),
+  ('наверно',      'doubt',       'неуверенность, предположение'),
+  ('вероятно',     'doubt',       'неуверенность, предположение'),
+  ('возможно',     'doubt',       'неуверенность, предположение'),
+  ('видимо',       'doubt',       'неуверенность, предположение'),
+  ('кажется',      'doubt',       'неуверенность, предположение'),
+  ('по-видимому',  'doubt',       'неуверенность, предположение'),
+  ('пожалуй',      'possibility', 'смягчённое предположение'),
+  ('говорят',      'source',      'ссылка на чужой источник'),
+  ('по-моему',     'source',      'ссылка на своё мнение'),
+  ('по-твоему',    'source',      'ссылка на чужое мнение'),
+  ('во-первых',    'order',       'порядок изложения'),
+  ('во-вторых',    'order',       'порядок изложения'),
+  ('в-третьих',    'order',       'порядок изложения'),
+  ('наконец',      'order',       'порядок изложения'),
+  ('итак',         'order',       'итог изложения'),
+  ('значит',       'order',       'вывод изложения'),
+  ('следовательно', 'order',      'вывод изложения'),
+  ('далее',        'order',       'порядок изложения'),
+  ('напротив',     'order',       'противопоставление в изложении'),
+  ('наоборот',     'order',       'противопоставление в изложении'),
+  ('впрочем',      'order',       'оговорка в изложении'),
+  ('кстати',       'order',       'попутное замечание'),
+  ('например',     'order',       'пример в изложении'),
+  ('именно',       'order',       'уточнение в изложении'),
+  ('увы',          'emotion',     'чувство говорящего'),
+  ('послушай',     'attention',   'привлечение внимания'),
+  ('слушай',       'attention',   'привлечение внимания'),
+  ('знаешь',       'attention',   'привлечение внимания'),
+  ('пойми',        'attention',   'привлечение внимания'),
+  ('представь',    'attention',   'привлечение внимания'),
+  ('короче',       'style',       'оценка речи'),
+  ('словом',       'style',       'оценка речи'),
+  ('вообще',       'style',       'оценка речи'),
+  ('собственно',   'style',       'оценка речи');
+
+-- Сочинительные союзы: однородные члены и сочинительные части. dir — роль (coord).
+DELETE FROM rita_order WHERE tbl = 'syntax.coord' AND version = 1;
+REPLACE INTO rita_order (tbl, version, n, key_name, dir, note_ru) VALUES
+  ('syntax.coord', 1, 1, 'и', 'coord', 'яблоки и груши'),
+  ('syntax.coord', 1, 2, 'а', 'coord', 'не сад, а лес'),
+  ('syntax.coord', 1, 3, 'но', 'coord', 'быстро, но осторожно'),
+  ('syntax.coord', 1, 4, 'или', 'coord', 'чай или кофе'),
+  ('syntax.coord', 1, 5, 'либо', 'coord', 'чай либо кофе'),
+  ('syntax.coord', 1, 6, 'да', 'coord', 'дни да ночи'),
+  ('syntax.coord', 1, 7, 'тоже', 'coord', 'он тоже пришёл'),
+  ('syntax.coord', 1, 8, 'также', 'coord', 'он также пришёл'),
+  ('syntax.coord', 1, 9, 'зато', 'coord', 'мал, зато удал');
+
+-- Концы причастий: основа причастия без адъективного окончания. Признак без своего глагола с такой основой и частью
+-- речи «прилагательное» (или незнакомой) — причастие (причастный оборот). dir — part.
+DELETE FROM rita_order WHERE tbl = 'syntax.participle_ending' AND version = 1;
+REPLACE INTO rita_order (tbl, version, n, key_name, dir, note_ru) VALUES
+  ('syntax.participle_ending', 1, 1, 'вш', 'part', 'читавший'),
+  ('syntax.participle_ending', 1, 2, 'ющ', 'part', 'читающий'),
+  ('syntax.participle_ending', 1, 3, 'ущ', 'part', 'ведущий'),
+  ('syntax.participle_ending', 1, 4, 'ащ', 'part', 'лежащий'),
+  ('syntax.participle_ending', 1, 5, 'ящ', 'part', 'спящий'),
+  ('syntax.participle_ending', 1, 6, 'енн', 'part', 'сделанный'),
+  ('syntax.participle_ending', 1, 7, 'ённ', 'part', 'зажжённый'),
+  ('syntax.participle_ending', 1, 8, 'анн', 'part', 'написанный'),
+  ('syntax.participle_ending', 1, 9, 'янн', 'part', 'связанный'),
+  ('syntax.participle_ending', 1, 10, 'ем', 'part', 'читаемый'),
+  ('syntax.participle_ending', 1, 11, 'им', 'part', 'любимый');
+
+-- Адъективное окончание: чтобы получить основу причастия, снимается с конца слова (порядок — от длинного к короткому).
+DELETE FROM rita_order WHERE tbl = 'syntax.adj_inflection' AND version = 1;
+REPLACE INTO rita_order (tbl, version, n, key_name, dir, note_ru) VALUES
+  ('syntax.adj_inflection', 1, 1, 'ыми', 'end', 'красивыми'),
+  ('syntax.adj_inflection', 1, 2, 'ими', 'end', 'синими'),
+  ('syntax.adj_inflection', 1, 3, 'ого', 'end', 'красивого'),
+  ('syntax.adj_inflection', 1, 4, 'его', 'end', 'синего'),
+  ('syntax.adj_inflection', 1, 5, 'ому', 'end', 'красивому'),
+  ('syntax.adj_inflection', 1, 6, 'ему', 'end', 'синему'),
+  ('syntax.adj_inflection', 1, 7, 'ых', 'end', 'красивых'),
+  ('syntax.adj_inflection', 1, 8, 'их', 'end', 'синих'),
+  ('syntax.adj_inflection', 1, 9, 'ыми', 'end', NULL),
+  ('syntax.adj_inflection', 1, 10, 'ей', 'end', 'синей'),
+  ('syntax.adj_inflection', 1, 11, 'ею', 'end', 'синею'),
+  ('syntax.adj_inflection', 1, 12, 'ую', 'end', 'красивую'),
+  ('syntax.adj_inflection', 1, 13, 'юю', 'end', 'синюю'),
+  ('syntax.adj_inflection', 1, 14, 'ый', 'end', 'красивый'),
+  ('syntax.adj_inflection', 1, 15, 'ий', 'end', 'синий'),
+  ('syntax.adj_inflection', 1, 16, 'ой', 'end', 'простой'),
+  ('syntax.adj_inflection', 1, 17, 'ая', 'end', 'красивая'),
+  ('syntax.adj_inflection', 1, 18, 'яя', 'end', 'синяя'),
+  ('syntax.adj_inflection', 1, 19, 'ое', 'end', 'красивое'),
+  ('syntax.adj_inflection', 1, 20, 'ее', 'end', 'синее'),
+  ('syntax.adj_inflection', 1, 21, 'ые', 'end', 'красивые'),
+  ('syntax.adj_inflection', 1, 22, 'ие', 'end', 'синие'),
+  ('syntax.adj_inflection', 1, 23, 'ым', 'end', 'красивым'),
+  ('syntax.adj_inflection', 1, 24, 'им', 'end', 'синим'),
+  ('syntax.adj_inflection', 1, 25, 'ом', 'end', 'простом'),
+  ('syntax.adj_inflection', 1, 26, 'ем', 'end', 'синем');
+
+-- Смысловые роли и рамки (Ф9-L2, f9-2-2; контракт rita-dialogue-semantics/1): роль участника по предлогу и падежу.
+-- Код — Rita/brain/language/understanding/RitaClauseSemantics.php: применяет строки и не держит русских слов.
+CREATE TABLE IF NOT EXISTS rita_frame_role (
+  prep    VARCHAR(16) NOT NULL,
+  gram    VARCHAR(8)  NOT NULL,
+  role    VARCHAR(16) NOT NULL,      -- agent patient recipient instrument place time source goal cause result owner topic path without together attribute
+  n       INTEGER NOT NULL DEFAULT 1,
+  note_ru TEXT,
+  PRIMARY KEY (prep, gram)
+);
+DELETE FROM rita_frame_role WHERE 1 = 1;
+REPLACE INTO rita_frame_role (prep, gram, role, n, note_ru) VALUES
+  ('', 'nom', 'agent', 1, 'подлежащее без предлога'),
+  ('', 'acc', 'patient', 1, 'предмет действия без предлога'),
+  ('', 'gen', 'owner', 2, 'родительный принадлежности'),
+  ('', 'dat', 'recipient', 1, 'адресат без предлога'),
+  ('', 'ins', 'instrument', 1, 'орудие без предлога'),
+  ('', 'prep', 'topic', 3, 'предметный падеж без предлога'),
+  ('в', 'prep', 'place', 9, 'место'),
+  ('в', 'acc', 'goal', 9, 'направление внутрь'),
+  ('во', 'prep', 'place', 9, 'место'),
+  ('во', 'acc', 'goal', 9, 'направление внутрь'),
+  ('на', 'prep', 'place', 9, 'место'),
+  ('на', 'acc', 'goal', 9, 'направление'),
+  ('из', 'gen', 'source', 9, 'откуда'),
+  ('изо', 'gen', 'source', 9, 'откуда'),
+  ('от', 'gen', 'source', 9, 'откуда, от кого'),
+  ('с', 'gen', 'source', 9, 'сверху вниз, откуда'),
+  ('с', 'ins', 'together', 9, 'вместе с кем или чем'),
+  ('к', 'dat', 'goal', 9, 'направление к'),
+  ('ко', 'dat', 'goal', 9, 'направление к'),
+  ('до', 'gen', 'goal', 9, 'предел направления'),
+  ('у', 'gen', 'owner', 9, 'владелец'),
+  ('для', 'gen', 'goal', 9, 'цель, назначение'),
+  ('ради', 'gen', 'goal', 9, 'цель'),
+  ('из-за', 'gen', 'cause', 9, 'причина'),
+  ('благодаря', 'dat', 'cause', 9, 'причина благоприятная'),
+  ('о', 'prep', 'topic', 9, 'предмет речи'),
+  ('об', 'prep', 'topic', 9, 'предмет речи'),
+  ('обо', 'prep', 'topic', 9, 'предмет речи'),
+  ('про', 'acc', 'topic', 9, 'предмет речи'),
+  ('над', 'ins', 'place', 9, 'положение выше'),
+  ('под', 'ins', 'place', 9, 'положение ниже'),
+  ('перед', 'ins', 'place', 9, 'положение впереди'),
+  ('между', 'ins', 'place', 9, 'положение между'),
+  ('за', 'ins', 'place', 9, 'положение позади'),
+  ('без', 'gen', 'without', 9, 'отсутствие'),
+  ('при', 'prep', 'time', 9, 'время при обстоятельстве'),
+  ('через', 'acc', 'time', 1, 'через промежуток'),
+  ('после', 'gen', 'time', 1, 'после срока'),
+  ('по', 'dat', 'source', 1, 'источник сведений'),
+  ('согласно', 'dat', 'source', 9, 'источник сведений');
+
+-- Смысловые слова-маркеры (Ф9-L2, f9-2-2): отрицание, квантор, модальность, время, вид. Ключ — форма слова
+-- (ё и регистр не значимы). feature — вид признака контракта rita-dialogue-semantics/1.
+CREATE TABLE IF NOT EXISTS rita_semantic_marker (
+  feature VARCHAR(16) NOT NULL,      -- negation quantifier modality tense aspect
+  form    VARCHAR(40) NOT NULL,
+  value   VARCHAR(20) NOT NULL,
+  note_ru TEXT,
+  PRIMARY KEY (feature, form)
+);
+DELETE FROM rita_semantic_marker WHERE 1 = 1;
+REPLACE INTO rita_semantic_marker (feature, form, value, note_ru) VALUES
+  ('negation', 'не', 'negate', 'отрицание при слове'),
+  ('negation', 'ни', 'negate', 'усилительное отрицание'),
+  ('negation', 'нет', 'negate', 'отрицание бытия'),
+  ('negation', 'нельзя', 'negate', 'запрет или невозможность'),
+  ('negation', 'никто', 'negate', 'отрицательное местоимение'),
+  ('negation', 'ничто', 'negate', 'отрицательное местоимение'),
+  ('negation', 'ничего', 'negate', 'отрицательное местоимение'),
+  ('negation', 'никакой', 'negate', 'отрицательное местоимение'),
+  ('negation', 'нигде', 'negate', 'отрицательное наречие места'),
+  ('negation', 'никогда', 'negate', 'отрицательное наречие времени'),
+  ('negation', 'нисколько', 'negate', 'отрицательное количество'),
+  ('quantifier', 'весь', 'universal', 'всё множество'),
+  ('quantifier', 'все', 'universal', 'всё множество'),
+  ('quantifier', 'вся', 'universal', 'всё множество'),
+  ('quantifier', 'каждый', 'universal', 'каждый по отдельности'),
+  ('quantifier', 'каждая', 'universal', 'каждый по отдельности'),
+  ('quantifier', 'любой', 'universal', 'любой из множества'),
+  ('quantifier', 'любая', 'universal', 'любой из множества'),
+  ('quantifier', 'всякий', 'universal', 'любой из множества'),
+  ('quantifier', 'некоторые', 'existential', 'часть множества'),
+  ('quantifier', 'несколько', 'existential', 'небольшая часть'),
+  ('quantifier', 'многие', 'existential', 'значительная часть'),
+  ('quantifier', 'кто-то', 'existential', 'неизвестный участник'),
+  ('quantifier', 'что-то', 'existential', 'неизвестный предмет'),
+  ('quantifier', 'какой-то', 'existential', 'неизвестный признак'),
+  ('quantifier', 'никто', 'negative', 'пустое множество деятелей'),
+  ('quantifier', 'ничто', 'negative', 'пустое множество предметов'),
+  ('quantifier', 'ничего', 'negative', 'пустое множество предметов'),
+  ('quantifier', 'никакой', 'negative', 'ни один из множества'),
+  ('quantifier', 'всегда', 'frequency', 'повтор во времени'),
+  ('quantifier', 'обычно', 'frequency', 'повтор обычный'),
+  ('quantifier', 'часто', 'frequency', 'повтор частый'),
+  ('quantifier', 'иногда', 'frequency', 'повтор редкий'),
+  ('quantifier', 'редко', 'frequency', 'повтор редкий'),
+  ('quantifier', 'никогда', 'frequency', 'повтора нет'),
+  ('modality', 'могу', 'possibility', 'возможность деятеля'),
+  ('modality', 'можешь', 'possibility', 'возможность деятеля'),
+  ('modality', 'может', 'possibility', 'возможность деятеля'),
+  ('modality', 'можем', 'possibility', 'возможность деятеля'),
+  ('modality', 'можете', 'possibility', 'возможность деятеля'),
+  ('modality', 'могут', 'possibility', 'возможность деятеля'),
+  ('modality', 'можно', 'possibility', 'возможность без деятеля'),
+  ('modality', 'нужно', 'necessity', 'необходимость'),
+  ('modality', 'надо', 'necessity', 'необходимость'),
+  ('modality', 'должен', 'necessity', 'долг или необходимость'),
+  ('modality', 'должна', 'necessity', 'долг или необходимость'),
+  ('modality', 'должно', 'necessity', 'долг или необходимость'),
+  ('modality', 'должны', 'necessity', 'долг или необходимость'),
+  ('modality', 'обязан', 'necessity', 'обязанность'),
+  ('modality', 'нельзя', 'prohibition', 'запрет'),
+  ('modality', 'хочу', 'desire', 'желание деятеля'),
+  ('modality', 'хочешь', 'desire', 'желание деятеля'),
+  ('modality', 'хочет', 'desire', 'желание деятеля'),
+  ('modality', 'хотим', 'desire', 'желание деятеля'),
+  ('modality', 'хотите', 'desire', 'желание деятеля'),
+  ('modality', 'хотят', 'desire', 'желание деятеля'),
+  ('modality', 'желаю', 'desire', 'желание'),
+  ('modality', 'собираюсь', 'intention', 'намерение'),
+  ('modality', 'собирается', 'intention', 'намерение'),
+  ('modality', 'намерен', 'intention', 'намерение'),
+  ('modality', 'умею', 'ability', 'способность'),
+  ('modality', 'умеешь', 'ability', 'способность'),
+  ('modality', 'умеет', 'ability', 'способность'),
+  ('modality', 'умеют', 'ability', 'способность'),
+  ('modality', 'разрешено', 'permission', 'разрешение'),
+  ('modality', 'позволено', 'permission', 'разрешение'),
+  ('tense', 'буду', 'future', 'вспомогательный глагол будущего'),
+  ('tense', 'будешь', 'future', 'вспомогательный глагол будущего'),
+  ('tense', 'будет', 'future', 'вспомогательный глагол будущего'),
+  ('tense', 'будем', 'future', 'вспомогательный глагол будущего'),
+  ('tense', 'будете', 'future', 'вспомогательный глагол будущего'),
+  ('tense', 'будут', 'future', 'вспомогательный глагол будущего'),
+  ('tense', 'был', 'past', 'прошедшее время связки'),
+  ('tense', 'была', 'past', 'прошедшее время связки'),
+  ('tense', 'было', 'past', 'прошедшее время связки'),
+  ('tense', 'были', 'past', 'прошедшее время связки'),
+  ('aspect', 'часто', 'iterative', 'повтор'),
+  ('aspect', 'редко', 'iterative', 'повтор'),
+  ('aspect', 'иногда', 'iterative', 'повтор'),
+  ('aspect', 'обычно', 'iterative', 'повтор'),
+  ('aspect', 'всегда', 'iterative', 'повтор'),
+  ('aspect', 'снова', 'iterative', 'повтор'),
+  ('aspect', 'опять', 'iterative', 'повтор'),
+  ('aspect', 'долго', 'durative', 'длительность'),
+  ('focus', 'только', 'focus', 'выделение, а не обычное отрицание'),
+  ('focus', 'лишь', 'focus', 'выделение'),
+  ('focus', 'именно', 'focus', 'уточнение');
+
+-- Вид глагола (Ф9-L2, f9-2-2): лемма → совершенный (завершённость) или несовершенный (длительность, повтор).
+CREATE TABLE IF NOT EXISTS rita_verb_aspect (
+  lemma   VARCHAR(40) NOT NULL PRIMARY KEY,
+  aspect  VARCHAR(16) NOT NULL,      -- perfective imperfective
+  note_ru TEXT
+);
+DELETE FROM rita_verb_aspect WHERE 1 = 1;
+REPLACE INTO rita_verb_aspect (lemma, aspect, note_ru) VALUES
+  ('сделать', 'perfective', 'завершить дело'),
+  ('делать', 'imperfective', 'заниматься делом'),
+  ('прочитать', 'perfective', 'прочесть до конца'),
+  ('читать', 'imperfective', 'заниматься чтением'),
+  ('написать', 'perfective', 'завершить письмо'),
+  ('писать', 'imperfective', 'заниматься письмом'),
+  ('приехать', 'perfective', 'достигнуть места'),
+  ('ехать', 'imperfective', 'двигаться к месту'),
+  ('поехать', 'perfective', 'отправиться'),
+  ('прийти', 'perfective', 'достигнуть места пешком'),
+  ('идти', 'imperfective', 'двигаться пешком'),
+  ('пойти', 'perfective', 'отправиться пешком'),
+  ('ходить', 'imperfective', 'двигаться туда и обратно'),
+  ('взять', 'perfective', 'взять однажды'),
+  ('брать', 'imperfective', 'брать вообще'),
+  ('дать', 'perfective', 'передать однажды'),
+  ('давать', 'imperfective', 'передавать вообще'),
+  ('купить', 'perfective', 'приобрести'),
+  ('покупать', 'imperfective', 'приобретать'),
+  ('решить', 'perfective', 'найти ответ'),
+  ('решать', 'imperfective', 'искать ответ'),
+  ('сказать', 'perfective', 'произнести'),
+  ('говорить', 'imperfective', 'произносить речь'),
+  ('найти', 'perfective', 'обнаружить'),
+  ('искать', 'imperfective', 'стараться найти'),
+  ('съесть', 'perfective', 'съесть до конца'),
+  ('есть', 'imperfective', 'принимать пищу'),
+  ('узнать', 'perfective', 'получить знание'),
+  ('знать', 'imperfective', 'обладать знанием'),
+  ('ответить', 'perfective', 'дать ответ'),
+  ('отвечать', 'imperfective', 'давать ответ'),
+  ('увидеть', 'perfective', 'заметить'),
+  ('видеть', 'imperfective', 'обладать зрением'),
+  ('услышать', 'perfective', 'уловить звук'),
+  ('слышать', 'imperfective', 'обладать слухом'),
+  ('понять', 'perfective', 'уяснить'),
+  ('понимать', 'imperfective', 'уяснять'),
+  ('открыть', 'perfective', 'сделать открытым'),
+  ('открывать', 'imperfective', 'делать открытым'),
+  ('построить', 'perfective', 'возвести'),
+  ('строить', 'imperfective', 'возводить'),
+  ('решить', 'perfective', 'завершить задачу'),
+  ('встретить', 'perfective', 'увидеть при встрече'),
+  ('встречать', 'imperfective', 'видеть при встрече'),
+  ('резать', 'imperfective', 'делить на части'),
+  ('сдать', 'perfective', 'выполнить и передать'),
+  ('сдавать', 'imperfective', 'выполнять и передавать'),
+  ('жить', 'imperfective', 'находиться в жизни'),
+  ('любить', 'imperfective', 'питать приязнь'),
+  ('полюбить', 'perfective', 'начать любить'),
+  ('пить', 'imperfective', 'принимать питьё'),
+  ('выпить', 'perfective', 'выпить до конца'),
+  ('учиться', 'imperfective', 'получать знание'),
+  ('научиться', 'perfective', 'получить умение'),
+  ('плавать', 'imperfective', 'держаться на воде'),
+  ('работать', 'imperfective', 'заниматься делом'),
+  ('спать', 'imperfective', 'быть в сне'),
+  ('играть', 'imperfective', 'заниматься игрой'),
+  ('смотреть', 'imperfective', 'направлять взгляд'),
+  ('посмотреть', 'perfective', 'взглянуть'),
+  ('слушать', 'imperfective', 'воспринимать слухом'),
+  ('послушать', 'perfective', 'выслушать');

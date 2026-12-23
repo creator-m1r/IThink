@@ -1,0 +1,361 @@
+@ tl_model.php
+F1 tl_head bin:str -> map ; заголовок файла llama2.c: 7 целых — ширина, ширина MLP, слоёв, голов, голов ключей, словарь (меньше нуля — своя голова словаря), длина текста
+  h = i32_list(read_bytes(bin, 0, 28))
+  return {"dim": h[0], "hidden_dim": h[1], "n_layers": h[2], "n_heads": h[3], "n_kv_heads": h[4], "vocab_size": abs(h[5]), "shared": h[5] > 0, "seq_len": h[6], "head_size": h[0] // h[3], "norm_eps": 0.00001}
+F2 tl_db out:str -> any ; база знаний модели out/tl.sqlite: настройки, нейроны частей (строка — нейрон, значения float32), значения без входов (нормировки), словарь с очками слияния, листинг исполнения, программа, шаблоны PHP
+  make_dir(out)
+  d = db_open(out + "/tl.sqlite")
+  db_exec(d, "CREATE TABLE IF NOT EXISTS tl_config (k TEXT PRIMARY KEY, v TEXT)", [])
+  db_exec(d, "CREATE TABLE IF NOT EXISTS tl_part (name TEXT PRIMARY KEY, kind TEXT, layer INTEGER, neurons INTEGER, inputs INTEGER, sha256 TEXT)", [])
+  db_exec(d, "CREATE TABLE IF NOT EXISTS tl_neuron (part TEXT, idx INTEGER, w BLOB, PRIMARY KEY (part, idx))", [])
+  db_exec(d, "CREATE TABLE IF NOT EXISTS tl_value (name TEXT PRIMARY KEY, data BLOB)", [])
+  db_exec(d, "CREATE TABLE IF NOT EXISTS tl_vocab (id INTEGER PRIMARY KEY, piece BLOB, score REAL)", [])
+  db_exec(d, "CREATE TABLE IF NOT EXISTS tl_trace (step INTEGER PRIMARY KEY, pos INTEGER, layer INTEGER, op TEXT, dst TEXT, src TEXT, src2 TEXT, part TEXT, n INTEGER, sum REAL)", [])
+  db_exec(d, "CREATE TABLE IF NOT EXISTS tl_program (seq INTEGER PRIMARY KEY, scope TEXT, op TEXT, dst TEXT, src TEXT, src2 TEXT, part TEXT)", [])
+  db_exec(d, "CREATE TABLE IF NOT EXISTS tl_template (op TEXT PRIMARY KEY, php TEXT)", [])
+  return d
+F3 tl_put_rows d:any src:str at:int rows:int cols:int part:str kind:str layer:int -> int ; часть сети → нейроны: строка весов (cols чисел float32) — нейрон своей строкой, байты без изменений
+  hh = hash_new()
+  rb = cols * 4
+  for i in 0..rows {
+  row = read_bytes(src, at + i * rb, rb)
+  hash_add(hh, row)
+  db_exec(d, "INSERT OR REPLACE INTO tl_neuron (part, idx, w) VALUES (?, ?, CAST(? AS BLOB))", [part, i, row])
+  }
+  db_exec(d, "REPLACE INTO tl_part (name, kind, layer, neurons, inputs, sha256) VALUES (?, ?, ?, ?, ?, ?)", [part, kind, layer, rows, cols, hash_end(hh)])
+  return rows * rb
+F4 tl_put_value d:any src:str at:int n:int name:str layer:int -> int ; значения без входов (n чисел float32) — одной записью
+  data = read_bytes(src, at, n * 4)
+  db_exec(d, "REPLACE INTO tl_value (name, data) VALUES (?, CAST(? AS BLOB))", [name, data])
+  db_exec(d, "REPLACE INTO tl_part (name, kind, layer, neurons, inputs, sha256) VALUES (?, 'norm', ?, 0, ?, '')", [name, layer, n])
+  return n * 4
+F5 tl_convert bin:str out:str -> str ; файл весов llama2.c → база знаний: части по порядку run.c (вложения, нормы внимания, wq, wk, wv, wo, нормы MLP, w1, w2, w3, итоговая норма, пропуск старых частот, голова словаря); сверка — прочитаны все байты файла
+  c = F1(bin)
+  d = F2(out)
+  db_exec(d, "BEGIN", [])
+  for k in c.keys() { db_exec(d, "REPLACE INTO tl_config (k, v) VALUES (?, ?)", [k, json_encode(c[k])]) }
+  dim = int(c["dim"])
+  hid = int(c["hidden_dim"])
+  nl = int(c["n_layers"])
+  kvd = int(c["n_kv_heads"]) * int(c["head_size"])
+  voc = int(c["vocab_size"])
+  at = 28
+  at += F3(d, bin, at, voc, dim, "tok_embeddings", "embed", -1)
+  for l in 0..nl { at += F4(d, bin, at, dim, "layers." + str(l) + ".rms_att", l) }
+  for l in 0..nl { at += F3(d, bin, at, dim, dim, "layers." + str(l) + ".wq", "weight", l) }
+  for l in 0..nl { at += F3(d, bin, at, kvd, dim, "layers." + str(l) + ".wk", "weight", l) }
+  for l in 0..nl { at += F3(d, bin, at, kvd, dim, "layers." + str(l) + ".wv", "weight", l) }
+  for l in 0..nl { at += F3(d, bin, at, dim, dim, "layers." + str(l) + ".wo", "weight", l) }
+  for l in 0..nl { at += F4(d, bin, at, dim, "layers." + str(l) + ".rms_ffn", l) }
+  for l in 0..nl { at += F3(d, bin, at, hid, dim, "layers." + str(l) + ".w1", "weight", l) }
+  for l in 0..nl { at += F3(d, bin, at, dim, hid, "layers." + str(l) + ".w2", "weight", l) }
+  for l in 0..nl { at += F3(d, bin, at, hid, dim, "layers." + str(l) + ".w3", "weight", l) }
+  at += F4(d, bin, at, dim, "norm", -1)
+  at += int(c["seq_len"]) * int(c["head_size"]) * 4
+  if !c["shared"] { at += F3(d, bin, at, voc, dim, "output", "weight", -1) }
+  db_exec(d, "COMMIT", [])
+  size = file_size(bin)
+  if at != size { return "fail: прочитано " + str(at) + " из " + str(size) }
+  return "ok: " + str(size) + " байт, слоёв " + str(nl)
+F6 tl_vocab tok:str out:str -> int ; словарь llama2.c (tokenizer.bin): наибольшая длина, затем на каждый токен — очко слияния float32, длина, байты
+  d = F2(out)
+  all = read_bytes(tok, 0, file_size(tok))
+  at = 4
+  id = 0
+  db_exec(d, "BEGIN", [])
+  while at < byte_len(all) {
+  score = f32_floats(byte_slice(all, at, 4))[0]
+  ln = i32_list(byte_slice(all, at + 4, 4))[0]
+  db_exec(d, "REPLACE INTO tl_vocab (id, piece, score) VALUES (?, CAST(? AS BLOB), ?)", [id, byte_slice(all, at + 8, ln), score])
+  at += 8 + ln
+  id += 1
+  }
+  db_exec(d, "COMMIT", [])
+  return id
+F7 tl_cfg out:str -> map ; настройки из базы знаний
+  m = {}
+  for r in db_query(F2(out), "SELECT k, v FROM tl_config", []) { m[str(r["k"])] = json_decode(str(r["v"])) }
+  return m
+F8 tl_load out:str -> map ; все части в память один раз: нейроны — списки чисел, нормировки — списки; голова словаря общая с вложениями, если shared
+  d = F2(out)
+  w = {}
+  for p in db_query(d, "SELECT name, neurons FROM tl_part WHERE neurons > 0", []) {
+  rows = []
+  for r in db_query(d, "SELECT w FROM tl_neuron WHERE part = ? ORDER BY idx", [str(p["name"])]) { rows.push(f32_floats(str(r["w"]))) }
+  w[str(p["name"])] = rows
+  }
+  for r in db_query(d, "SELECT name, data FROM tl_value", []) { w[str(r["name"])] = f32_floats(str(r["data"])) }
+  if !w.has("output") { w["output"] = w["tok_embeddings"] }
+  return w
+F9 tl_mv rows:list x:list -> list ; работа нейронов части: y[i] = Σ_j row_i[j] · x[j]
+  y = []
+  n = x.len
+  for row in rows {
+  acc = 0.0
+  for j in 0..n { acc += row[j] * x[j] }
+  y.push(acc)
+  }
+  return y
+F10 tl_rms x:list g:list eps:float -> list ; нормировка RMS
+  ss = 0.0
+  for v in x { ss += v * v }
+  r = 1.0 / sqrt(ss / x.len + eps)
+  y = []
+  for i in 0..x.len { y.push(x[i] * r * g[i]) }
+  return y
+F11 tl_rope v:list pos:int hs:int -> list ; поворот соседних пар (i, i+1) на угол pos / 10000^((i mod hs) / hs)
+  y = v
+  i = 0
+  while i < v.len {
+  ang = pos * exp(0.0 - log(10000.0) * float(i % hs) / float(hs))
+  y[i] = v[i] * cos(ang) - v[i + 1] * sin(ang)
+  y[i + 1] = v[i] * sin(ang) + v[i + 1] * cos(ang)
+  i += 2
+  }
+  return y
+F12 tl_attn q:list kc:list vc:list c:map -> list ; внимание каждой головы: сходство запроса с ключами всех прошлых мест / sqrt(hs), softmax, смесь значений; голова ключей — h / (голов / голов ключей)
+  hs = int(c["head_size"])
+  nh = int(c["n_heads"])
+  rep = nh // int(c["n_kv_heads"])
+  sc = 1.0 / sqrt(float(hs))
+  res = []
+  for h in 0..nh {
+  kb = (h // rep) * hs
+  ws = []
+  top = -1000000000.0
+  for t in 0..kc.len {
+  d = 0.0
+  for j in 0..hs { d += q[h * hs + j] * kc[t][kb + j] }
+  ws.push(d * sc)
+  top = max(top, d * sc)
+  }
+  z = 0.0
+  for t in 0..ws.len {
+  ws[t] = exp(ws[t] - top)
+  z += ws[t]
+  }
+  for j in 0..hs {
+  acc = 0.0
+  for t in 0..ws.len { acc += ws[t] * vc[t][kb + j] }
+  res.push(acc / z)
+  }
+  }
+  return res
+F13 tl_add a:list b:list -> list ; поэлементная сумма (остаточная связь)
+  y = []
+  for i in 0..a.len { y.push(a[i] + b[i]) }
+  return y
+F14 tl_silu_mul a:list b:list -> list ; SiLU(a) · b
+  y = []
+  for i in 0..a.len { y.push(a[i] / (1.0 + exp(0.0 - a[i])) * b[i]) }
+  return y
+F15 tl_argmax v:list -> int ; номер наибольшего
+  best = 0
+  for i in 0..v.len { if v[i] > v[best] { best = i } }
+  return best
+F16 tl_sum v:list -> float ; сумма — отпечаток данных в листинге
+  s = 0.0
+  for x in v { s += x }
+  return s
+F17 tl_run w:map c:map prompt:list steps:int trace:str -> list ; исполнение модели с листингом: на каждом месте текста — вложение, слои (норма, wq wk wv, поворот, кэш, внимание, wo, сложение, норма, w1 w3, SiLU, w2, сложение), итоговая норма, голова словаря; первое место пишется в листинг tl_trace (команда, куда, откуда, часть, отпечаток); дальше подсказка, затем наибольший счёт (детерминированно)
+  nl = int(c["n_layers"])
+  hs = int(c["head_size"])
+  eps = float(c["norm_eps"])
+  kc = []
+  vc = []
+  for l in 0..nl {
+  kc.push([])
+  vc.push([])
+  }
+  res = []
+  tok = int(prompt[0])
+  lst = []
+  for pos in 0..steps {
+  x = w["tok_embeddings"][tok]
+  if pos == 0 { lst.push(["EMBED", -1, "x", "tok", "", "tok_embeddings", x.len, F16(x)]) }
+  for l in 0..nl {
+  p = "layers." + str(l) + "."
+  xb = F10(x, w[p + "rms_att"], eps)
+  q = F11(F9(w[p + "wq"], xb), pos, hs)
+  k = F11(F9(w[p + "wk"], xb), pos, hs)
+  v = F9(w[p + "wv"], xb)
+  kc[l].push(k)
+  vc[l].push(v)
+  att = F12(q, kc[l], vc[l], c)
+  ao = F9(w[p + "wo"], att)
+  x = F13(x, ao)
+  hb = F10(x, w[p + "rms_ffn"], eps)
+  h1 = F9(w[p + "w1"], hb)
+  h3 = F9(w[p + "w3"], hb)
+  hm = F14(h1, h3)
+  fo = F9(w[p + "w2"], hm)
+  x = F13(x, fo)
+  if pos == 0 {
+  lst.push(["RMS", l, "xb", "x", "", p + "rms_att", xb.len, F16(xb)])
+  lst.push(["MV", l, "q", "xb", "", p + "wq", q.len, F16(q)])
+  lst.push(["MV", l, "k", "xb", "", p + "wk", k.len, F16(k)])
+  lst.push(["MV", l, "v", "xb", "", p + "wv", v.len, F16(v)])
+  lst.push(["ROPE", l, "q", "q", "", "", q.len, F16(q)])
+  lst.push(["ROPE", l, "k", "k", "", "", k.len, F16(k)])
+  lst.push(["KV", l, "cache", "k", "v", "", k.len, F16(k)])
+  lst.push(["ATTN", l, "att", "q", "cache", "", att.len, F16(att)])
+  lst.push(["MV", l, "ao", "att", "", p + "wo", ao.len, F16(ao)])
+  lst.push(["ADD", l, "x", "x", "ao", "", x.len, 0.0])
+  lst.push(["RMS", l, "hb", "x", "", p + "rms_ffn", hb.len, F16(hb)])
+  lst.push(["MV", l, "h1", "hb", "", p + "w1", h1.len, F16(h1)])
+  lst.push(["MV", l, "h3", "hb", "", p + "w3", h3.len, F16(h3)])
+  lst.push(["GATE", l, "hm", "h1", "h3", "", hm.len, F16(hm)])
+  lst.push(["MV", l, "fo", "hm", "", p + "w2", fo.len, F16(fo)])
+  lst.push(["ADD", l, "x", "x", "fo", "", x.len, F16(x)])
+  }
+  }
+  xf = F10(x, w["norm"], eps)
+  lg = F9(w["output"], xf)
+  if pos == 0 {
+  lst.push(["RMS", -1, "xf", "x", "", "norm", xf.len, F16(xf)])
+  lst.push(["MV", -1, "logits", "xf", "", "output", lg.len, F16(lg)])
+  lst.push(["PICK", -1, "tok", "logits", "", "", 1, 0.0])
+  }
+  if pos < prompt.len - 1 {
+  tok = int(prompt[pos + 1])
+  } else {
+  tok = F15(lg)
+  res.push(tok)
+  if tok == 1 { break }
+  }
+  }
+  if trace != "" {
+  tdb = db_open(trace)
+  db_exec(tdb, "BEGIN", [])
+  db_exec(tdb, "DELETE FROM tl_trace", [])
+  for i in 0..lst.len { db_exec(tdb, "INSERT INTO tl_trace (step, pos, layer, op, dst, src, src2, part, n, sum) VALUES (?, 0, ?, ?, ?, ?, ?, ?, ?, ?)", [i + 1, lst[i][1], lst[i][0], lst[i][2], lst[i][3], lst[i][4], lst[i][5], lst[i][6], lst[i][7]]) }
+  db_exec(tdb, "COMMIT", [])
+  }
+  return res
+F18 tl_encode out:str text:str -> list ; текст → номера (по encode из run.c): начало текста 1, пробел-приставка, символы UTF-8 по словарю (нет — байты +3), затем слияния пар с наибольшим очком
+  d = F2(out)
+  ids = {}
+  sc = []
+  pieces = []
+  for r in db_query(d, "SELECT id, piece, score FROM tl_vocab ORDER BY id", []) {
+  ids[str(r["piece"])] = int(r["id"])
+  pieces.push(str(r["piece"]))
+  sc.push(float(r["score"]))
+  }
+  toks = []
+  if text != "" { toks.push(F20(ids, " ")) }
+  for ch in text.chars() {
+  t = F20(ids, ch)
+  if t >= 0 {
+  toks.push(t)
+  } else {
+  for b in u8_list(ch) { toks.push(b + 3) }
+  }
+  }
+  while true {
+  best = -10000000000.0
+  bi = -1
+  bid = -1
+  for i in 0..toks.len - 1 {
+  m = F20(ids, pieces[toks[i]] + pieces[toks[i + 1]])
+  if m >= 0 and sc[m] > best {
+  best = sc[m]
+  bi = i
+  bid = m
+  }
+  }
+  if bi < 0 { break }
+  nt = []
+  for i in 0..toks.len {
+  if i == bi { nt.push(bid) }
+  if i != bi and i != bi + 1 { nt.push(toks[i]) }
+  }
+  toks = nt
+  }
+  return [1] + toks
+F19 tl_decode out:str ids:list -> str ; номера → текст: кусок словаря (служебные 0–2 не печатаются); <0xXX> — байт; пробел после начала текста убирается
+  d = F2(out)
+  res = ""
+  prev = 1
+  for id in ids {
+  p = ""
+  if int(id) > 2 { p = str(db_query(d, "SELECT piece FROM tl_vocab WHERE id = ?", [int(id)])[0]["piece"]) }
+  if prev == 1 and p.starts(" ") { p = p.slice(1, p.len) }
+  if p.len == 6 and p.starts("<0x") { p = bytes_str([int(json_decode(str(F21(p.slice(3, 5)))))]) }
+  res += p
+  prev = int(id)
+  }
+  return res
+F20 tl_id ids:map piece:str -> int ; номер куска словаря или -1
+  if ids.has(piece) { return int(ids[piece]) }
+  return -1
+F21 tl_hex h:str -> int ; две шестнадцатеричные цифры → число
+  digits = "0123456789ABCDEF"
+  return digits.index(h.slice(0, 1).upper()) * 16 + digits.index(h.slice(1, 2).upper())
+F22 tl_fold out:str -> str ; декомпиляция листинга: команды слоя l с именами частей layers.l.* → шаблон layers.{L}.*; если блоки всех слоёв одинаковы — один блок в цикле по слоям; итог — программа tl_program (до слоёв, слой, после слоёв)
+  d = F2(out)
+  db_exec(d, "DELETE FROM tl_program", [])
+  blocks = {}
+  for r in db_query(d, "SELECT layer, op, dst, src, src2, part FROM tl_trace ORDER BY step", []) {
+  key = str(r["layer"])
+  line = str(r["op"]) + "|" + str(r["dst"]) + "|" + str(r["src"]) + "|" + str(r["src2"]) + "|" + str(r["part"]).replace("layers." + key + ".", "layers.{L}.")
+  if !blocks.has(key) { blocks[key] = [] }
+  blocks[key].push(line)
+  }
+  ref = ""
+  same = 0
+  diff = 0
+  for k in blocks.keys() {
+  if k != "-1" {
+  sig = blocks[k].join("\n")
+  if ref == "" { ref = sig }
+  if sig == ref {
+  same += 1
+  } else {
+  diff += 1
+  }
+  }
+  }
+  seq = 0
+  pre = []
+  post = []
+  for r in db_query(d, "SELECT step, op, dst, src, src2, part FROM tl_trace WHERE layer = -1 ORDER BY step", []) {
+  if int(r["step"]) == 1 {
+  pre.push(r)
+  } else {
+  post.push(r)
+  }
+  }
+  for r in pre {
+  seq += 1
+  db_exec(d, "INSERT INTO tl_program (seq, scope, op, dst, src, src2, part) VALUES (?, 'pre', ?, ?, ?, ?, ?)", [seq, str(r["op"]), str(r["dst"]), str(r["src"]), str(r["src2"]), str(r["part"])])
+  }
+  for line in ref.split("\n") {
+  f = line.split("|")
+  seq += 1
+  db_exec(d, "INSERT INTO tl_program (seq, scope, op, dst, src, src2, part) VALUES (?, 'layer', ?, ?, ?, ?, ?)", [seq, f[0], f[1], f[2], f[3], f[4]])
+  }
+  for r in post {
+  seq += 1
+  db_exec(d, "INSERT INTO tl_program (seq, scope, op, dst, src, src2, part) VALUES (?, 'post', ?, ?, ?, ?, ?)", [seq, str(r["op"]), str(r["dst"]), str(r["src"]), str(r["src2"]), str(r["part"])])
+  }
+  return "одинаковых блоков слоёв: " + str(same) + ", отличных: " + str(diff) + ", команд программы: " + str(seq)
+F23 tl_codegen out:str file:str -> int ; PHP из программы по шаблонам tl_template (команда → строка кода): {dst} {src} {src2} — переменные, {part} — часть, {L} в части — номер слоя; голова, цикл мест, цикл слоёв, хвост — тоже шаблоны; итог — строк кода
+  d = F2(out)
+  tp = {}
+  for r in db_query(d, "SELECT op, php FROM tl_template", []) { tp[str(r["op"])] = str(r["php"]) }
+  code = str(tp["__head"]) + "\n"
+  n = 0
+  scope = "pre"
+  for r in db_query(d, "SELECT scope, op, dst, src, src2, part FROM tl_program ORDER BY seq", []) {
+  sc = str(r["scope"])
+  if sc != scope and sc == "layer" { code += str(tp["__layer_open"]) + "\n" }
+  if sc != scope and sc == "post" { code += str(tp["__layer_close"]) + "\n" }
+  scope = sc
+  line = str(tp[str(r["op"])]).replace("{dst}", str(r["dst"])).replace("{src}", str(r["src"])).replace("{src2}", str(r["src2"])).replace("{part}", str(r["part"]).replace("{L}", "$l"))
+  code += "            " + line + "\n"
+  n += 1
+  }
+  code += str(tp["__tail"]) + "\n"
+  write_bytes(file, code)
+  return n

@@ -1,0 +1,196 @@
+-- Профессии: связи и события области — чем занимаются мастера дела, науки и искусства, части областей
+-- и события их труда с причинами и следствиями.
+-- Метка строк — source = 'world:society/230'. Номера 110–150 в папке заняты дорожкой «Семья и праздники»,
+-- 210–220 — первыми задачами дорожки «Профессии», поэтому третья задача пишет в свободный номер 230.
+-- Понятия профессий уже заведены в 210-professions.sql, 220-professions-links.sql и ветвях-владельцах
+-- (музыкант, писатель, портной, повар, пилот, программист). Здесь только связи, новые действия ремесла
+-- (act:*), события и причины.
+-- Договор данных — Rita/docs/24-WORLD-DOMAINS.md, раздел 7.
+-- Сведения: Большая российская энциклопедия (статьи «Профессия», «Сварка», «Хлебопечение», «Архитектура»,
+-- «Ветеринария», «Пожарная охрана», «Библиотечное дело»); толковые словари русского языка;
+-- обществознание, 6–8 класс. Связи нейтральны: без политики, оценок государств и религий (Rita/docs/23-SAFETY.md).
+
+DELETE FROM rita_concept WHERE source = 'world:society/230';
+DELETE FROM rita_relation WHERE source = 'world:society/230';
+DELETE FROM rita_essence WHERE source = 'world:society/230';
+DELETE FROM rita_event WHERE source = 'world:society/230';
+DELETE FROM rita_causal WHERE source = 'world:society/230';
+DELETE FROM rita_domain_member WHERE source = 'world:society/230';
+
+REPLACE INTO rita_concept (id, class, head, mods, tail, gender, status, source, rev, note_ru) VALUES
+  ('act:bake', 'action', 'печь', '', 'хлеб:acc_sg', NULL, 'kb', 'world:society/230', 'kb', NULL),
+  ('act:weld', 'action', 'сваривать', '', 'деталь:acc_pl', NULL, 'kb', 'world:society/230', 'kb', NULL),
+  ('act:sell', 'action', 'продавать', '', 'товар:acc_pl', NULL, 'kb', 'world:society/230', 'kb', NULL),
+  ('act:treat_animals', 'action', 'лечить', '', 'животное:acc_pl', NULL, 'kb', 'world:society/230', 'kb', NULL),
+  ('act:put_out_fire', 'action', 'тушить', '', 'огонь:acc_sg', NULL, 'kb', 'world:society/230', 'kb', NULL),
+  ('act:keep_order', 'action', 'охранять', '', 'порядок:acc_sg', NULL, 'kb', 'world:society/230', 'kb', NULL),
+  ('act:sail', 'action', 'управлять', '', 'судно:ins_sg', NULL, 'kb', 'world:society/230', 'kb', NULL),
+  ('act:design_buildings', 'action', 'проектировать', '', 'здание:acc_pl', NULL, 'kb', 'world:society/230', 'kb', NULL),
+  ('act:play_music', 'action', 'играть', '', 'музыка:acc_sg', NULL, 'kb', 'world:society/230', 'kb', NULL);
+
+REPLACE INTO rita_relation (subj, rel, obj, qty, n, status, source, rev) VALUES
+  -- Новые действия — род «действие».
+  ('act:bake', 'is_a', 'act:action', NULL, 1, 'kb', 'world:society/230', 'kb'),
+  ('act:weld', 'is_a', 'act:action', NULL, 1, 'kb', 'world:society/230', 'kb'),
+  ('act:sell', 'is_a', 'act:action', NULL, 1, 'kb', 'world:society/230', 'kb'),
+  ('act:treat_animals', 'is_a', 'act:action', NULL, 1, 'kb', 'world:society/230', 'kb'),
+  ('act:put_out_fire', 'is_a', 'act:action', NULL, 1, 'kb', 'world:society/230', 'kb'),
+  ('act:keep_order', 'is_a', 'act:action', NULL, 1, 'kb', 'world:society/230', 'kb'),
+  ('act:sail', 'is_a', 'act:action', NULL, 1, 'kb', 'world:society/230', 'kb'),
+  ('act:design_buildings', 'is_a', 'act:action', NULL, 1, 'kb', 'world:society/230', 'kb'),
+  ('act:play_music', 'is_a', 'act:action', NULL, 1, 'kb', 'world:society/230', 'kb'),
+  -- Действия ремесла и дела: кто что умеет.
+  ('obj:baker', 'can', 'act:bake', NULL, 1, 'kb', 'world:society/230', 'kb'),
+  ('obj:baker', 'can', 'act:measure', NULL, 2, 'kb', 'world:society/230', 'kb'),
+  ('obj:welder', 'can', 'act:weld', NULL, 1, 'kb', 'world:society/230', 'kb'),
+  ('obj:welder', 'can', 'act:cut', NULL, 2, 'kb', 'world:society/230', 'kb'),
+  ('obj:turner', 'can', 'act:cut', NULL, 1, 'kb', 'world:society/230', 'kb'),
+  ('obj:turner', 'can', 'act:measure', NULL, 2, 'kb', 'world:society/230', 'kb'),
+  ('obj:design_engineer', 'can', 'act:design', NULL, 1, 'kb', 'world:society/230', 'kb'),
+  ('obj:design_engineer', 'can', 'act:measure', NULL, 2, 'kb', 'world:society/230', 'kb'),
+  ('obj:design_engineer', 'can', 'act:write', NULL, 3, 'kb', 'world:society/230', 'kb'),
+  ('obj:architect', 'can', 'act:design_buildings', NULL, 1, 'kb', 'world:society/230', 'kb'),
+  ('obj:architect', 'can', 'act:write', NULL, 2, 'kb', 'world:society/230', 'kb'),
+  ('obj:tailor', 'can', 'act:sew', NULL, 1, 'kb', 'world:society/230', 'kb'),
+  ('obj:tailor', 'can', 'act:cut', NULL, 2, 'kb', 'world:society/230', 'kb'),
+  ('obj:tailor', 'can', 'act:measure', NULL, 3, 'kb', 'world:society/230', 'kb'),
+  ('obj:cook', 'can', 'act:measure', NULL, 1, 'kb', 'world:society/230', 'kb'),
+  ('obj:pilot', 'can', 'act:measure', NULL, 1, 'kb', 'world:society/230', 'kb'),
+  ('obj:mariner', 'can', 'act:sail', NULL, 1, 'kb', 'world:society/230', 'kb'),
+  ('obj:mariner', 'can', 'act:measure', NULL, 2, 'kb', 'world:society/230', 'kb'),
+  ('obj:farmer', 'can', 'act:sell', NULL, 1, 'kb', 'world:society/230', 'kb'),
+  ('obj:farmer', 'can', 'act:measure', NULL, 2, 'kb', 'world:society/230', 'kb'),
+  ('obj:veterinarian', 'can', 'act:treat_animals', NULL, 1, 'kb', 'world:society/230', 'kb'),
+  ('obj:veterinarian', 'can', 'act:help_people', NULL, 2, 'kb', 'world:society/230', 'kb'),
+  ('obj:firefighter', 'can', 'act:put_out_fire', NULL, 1, 'kb', 'world:society/230', 'kb'),
+  ('obj:firefighter', 'can', 'act:help_people', NULL, 2, 'kb', 'world:society/230', 'kb'),
+  ('obj:police_officer', 'can', 'act:keep_order', NULL, 1, 'kb', 'world:society/230', 'kb'),
+  ('obj:police_officer', 'can', 'act:help_people', NULL, 2, 'kb', 'world:society/230', 'kb'),
+  ('obj:salesperson', 'can', 'act:sell', NULL, 1, 'kb', 'world:society/230', 'kb'),
+  ('obj:salesperson', 'can', 'act:count', NULL, 2, 'kb', 'world:society/230', 'kb'),
+  ('obj:librarian', 'can', 'act:learn_new', NULL, 1, 'kb', 'world:society/230', 'kb'),
+  ('obj:librarian', 'can', 'act:help_people', NULL, 2, 'kb', 'world:society/230', 'kb'),
+  ('obj:programmer', 'can', 'act:solve_tasks', NULL, 1, 'kb', 'world:society/230', 'kb'),
+  ('obj:programmer', 'can', 'act:think', NULL, 2, 'kb', 'world:society/230', 'kb'),
+  ('obj:translator', 'can', 'act:talk', NULL, 1, 'kb', 'world:society/230', 'kb'),
+  ('obj:translator', 'can', 'act:write', NULL, 2, 'kb', 'world:society/230', 'kb'),
+  -- Действия науки и искусства.
+  ('obj:scientist', 'can', 'act:reason', NULL, 1, 'kb', 'world:society/230', 'kb'),
+  ('obj:scientist', 'can', 'act:learn_new', NULL, 2, 'kb', 'world:society/230', 'kb'),
+  ('obj:scientist', 'can', 'act:write', NULL, 3, 'kb', 'world:society/230', 'kb'),
+  ('obj:artist', 'can', 'act:draw', NULL, 1, 'kb', 'world:society/230', 'kb'),
+  ('obj:artist', 'can', 'act:see', NULL, 2, 'kb', 'world:society/230', 'kb'),
+  ('obj:musician', 'can', 'act:play_music', NULL, 1, 'kb', 'world:society/230', 'kb'),
+  ('obj:writer', 'can', 'act:read', NULL, 1, 'kb', 'world:society/230', 'kb'),
+  -- Профессия входит в область деятельности.
+  ('obj:scientist', 'part_of', 'obj:science', NULL, 1, 'kb', 'world:society/230', 'kb'),
+  ('obj:artist', 'part_of', 'obj:art', NULL, 1, 'kb', 'world:society/230', 'kb'),
+  ('obj:musician', 'part_of', 'obj:music', NULL, 1, 'kb', 'world:society/230', 'kb'),
+  ('obj:writer', 'part_of', 'obj:literature', NULL, 1, 'kb', 'world:society/230', 'kb'),
+  ('obj:translator', 'part_of', 'obj:linguistics', NULL, 1, 'kb', 'world:society/230', 'kb'),
+  ('obj:architect', 'part_of', 'obj:architecture', NULL, 1, 'kb', 'world:society/230', 'kb'),
+  ('obj:programmer', 'part_of', 'obj:engineering', NULL, 1, 'kb', 'world:society/230', 'kb'),
+  ('obj:design_engineer', 'part_of', 'obj:engineering', NULL, 1, 'kb', 'world:society/230', 'kb'),
+  ('obj:turner', 'part_of', 'obj:craft', NULL, 1, 'kb', 'world:society/230', 'kb'),
+  ('obj:welder', 'part_of', 'obj:craft', NULL, 1, 'kb', 'world:society/230', 'kb'),
+  ('obj:tailor', 'part_of', 'obj:craft', NULL, 1, 'kb', 'world:society/230', 'kb'),
+  ('obj:baker', 'part_of', 'obj:cooking', NULL, 1, 'kb', 'world:society/230', 'kb'),
+  ('obj:cook', 'part_of', 'obj:cooking', NULL, 1, 'kb', 'world:society/230', 'kb'),
+  ('obj:farmer', 'part_of', 'obj:agriculture', NULL, 1, 'kb', 'world:society/230', 'kb'),
+  ('obj:veterinarian', 'part_of', 'obj:agriculture', NULL, 1, 'kb', 'world:society/230', 'kb'),
+  ('obj:pilot', 'part_of', 'obj:aviation', NULL, 1, 'kb', 'world:society/230', 'kb'),
+  ('obj:mariner', 'part_of', 'obj:society', NULL, 1, 'kb', 'world:society/230', 'kb'),
+  ('obj:librarian', 'part_of', 'obj:society', NULL, 1, 'kb', 'world:society/230', 'kb'),
+  ('obj:firefighter', 'part_of', 'obj:service', NULL, 1, 'kb', 'world:society/230', 'kb'),
+  ('obj:police_officer', 'part_of', 'obj:service', NULL, 1, 'kb', 'world:society/230', 'kb'),
+  ('obj:salesperson', 'part_of', 'obj:trade', NULL, 1, 'kb', 'world:society/230', 'kb');
+
+REPLACE INTO rita_essence (concept, n, kind, rel, obj, note_ru, source) VALUES
+  ('act:bake', 1, 'essential', 'is_a', 'act:action', 'печь хлеб — готовить хлеб и хлебобулочные изделия в печи при высокой температуре', 'world:society/230'),
+  ('act:bake', 2, 'fact', 'fact', '', 'Перед выпечкой тесто замешивают и дают ему подняться.', 'world:society/230'),
+  ('act:weld', 1, 'essential', 'is_a', 'act:action', 'сваривать детали — соединять металлические детали нагревом до плавления', 'world:society/230'),
+  ('act:weld', 2, 'fact', 'fact', '', 'Сварное соединение делают расплавлением кромок деталей или присадочного металла.', 'world:society/230'),
+  ('act:sell', 1, 'essential', 'is_a', 'act:action', 'продавать товары — передавать товар покупателю за деньги', 'world:society/230'),
+  ('act:sell', 2, 'fact', 'fact', '', 'Продавец называет цену, принимает оплату и передаёт покупку.', 'world:society/230'),
+  ('act:treat_animals', 1, 'essential', 'is_a', 'act:action', 'лечить животных — помогать больным животным и заботиться об их здоровье', 'world:society/230'),
+  ('act:treat_animals', 2, 'fact', 'fact', '', 'Ветеринар осматривает животное, ставит диагноз и объясняет владельцу уход.', 'world:society/230'),
+  ('act:put_out_fire', 1, 'essential', 'is_a', 'act:action', 'тушить огонь — прекращать горение огня', 'world:society/230'),
+  ('act:put_out_fire', 2, 'fact', 'fact', '', 'Огонь тушат водой, пеной или перекрытием доступа кислорода.', 'world:society/230'),
+  ('act:keep_order', 1, 'essential', 'is_a', 'act:action', 'охранять порядок — следить за соблюдением правил и помогать людям', 'world:society/230'),
+  ('act:keep_order', 2, 'fact', 'fact', '', 'Полицейский прибывает на место происшествия и помогает восстановить порядок.', 'world:society/230'),
+  ('act:sail', 1, 'essential', 'is_a', 'act:action', 'управлять судном — вести судно по курсу и выполнять манёвры', 'world:society/230'),
+  ('act:sail', 2, 'fact', 'fact', '', 'Моряки несут вахту и следят за курсом, машинами и безопасностью на борту.', 'world:society/230'),
+  ('act:design_buildings', 1, 'essential', 'is_a', 'act:action', 'проектировать здания — придумывать устройство и облик зданий и готовить чертежи', 'world:society/230'),
+  ('act:design_buildings', 2, 'fact', 'fact', '', 'Архитектор учитывает назначение здания, прочность конструкции и удобство для людей.', 'world:society/230'),
+  ('act:play_music', 1, 'essential', 'is_a', 'act:action', 'играть музыку — исполнять музыкальное произведение на инструменте', 'world:society/230'),
+  ('act:play_music', 2, 'fact', 'fact', '', 'Музыкант может играть один, в ансамбле или в оркестре.', 'world:society/230');
+
+REPLACE INTO rita_event (id, subj, num, verb, tail, vfirst, state, source) VALUES
+  ('ev:soc230_human_orders_goods', 'word:кто-то', 'sg', 'заказывать/заказать', 'товар:acc_sg', 0, NULL, 'world:society/230'),
+  ('ev:soc230_turner_makes_part', 'obj:turner', 'sg', 'обрабатывать/обработать', 'заготовка:acc_sg', 0, NULL, 'world:society/230'),
+  ('ev:soc230_part_ready', 'obj:part', 'sg', 'появляться/появиться', '', 0, 'готовый', 'world:society/230'),
+  ('ev:soc230_welder_joins_parts', 'obj:welder', 'sg', 'соединять/соединить', 'деталь:acc_pl', 0, NULL, 'world:society/230'),
+  ('ev:soc230_baker_bakes_bread', 'obj:baker', 'sg', 'выпекать/выпечь', 'хлеб:acc_sg', 0, NULL, 'world:society/230'),
+  ('ev:soc230_architect_designs_building', 'obj:architect', 'sg', 'проектировать/спроектировать', 'здание:acc_sg', 0, NULL, 'world:society/230'),
+  ('ev:soc230_builder_builds_house', 'obj:builder', 'sg', 'строить/построить', 'дом:acc_sg', 0, NULL, 'world:society/230'),
+  ('ev:soc230_artist_paints_picture', 'obj:artist', 'sg', 'рисовать/нарисовать', 'картина:acc_sg', 0, NULL, 'world:society/230'),
+  ('ev:soc230_musician_plays_music', 'obj:musician', 'sg', 'играть/сыграть', 'музыка:acc_sg', 0, NULL, 'world:society/230'),
+  ('ev:soc230_writer_writes_book', 'obj:writer', 'sg', 'писать/написать', 'книга:acc_sg', 0, NULL, 'world:society/230'),
+  ('ev:soc230_farmer_harvests', 'obj:farmer', 'sg', 'собирать/собрать', 'урожай:acc_sg', 0, NULL, 'world:society/230'),
+  ('ev:soc230_animal_gets_sick', 'obj:animal', 'sg', 'болеть', '', 0, 'больной', 'world:society/230'),
+  ('ev:soc230_vet_treats_animal', 'obj:veterinarian', 'sg', 'лечить/вылечить', 'животное:acc_sg', 0, NULL, 'world:society/230'),
+  ('ev:soc230_firefighter_puts_out_fire', 'obj:firefighter', 'sg', 'тушить/потушить', 'огонь:acc_sg', 0, NULL, 'world:society/230'),
+  ('ev:soc230_human_breaks_law', 'word:кто-то', 'sg', 'нарушать/нарушить', 'закон:acc_sg', 0, NULL, 'world:society/230'),
+  ('ev:soc230_police_keeps_order', 'obj:police_officer', 'sg', 'охранять', 'порядок:acc_sg', 0, NULL, 'world:society/230'),
+  ('ev:soc230_human_asks_book', 'word:кто-то', 'sg', 'просить/попросить', 'книга:acc_sg', 0, NULL, 'world:society/230'),
+  ('ev:soc230_librarian_gives_book', 'obj:librarian', 'sg', 'выдавать/выдать', 'книга:acc_pl', 0, NULL, 'world:society/230'),
+  ('ev:soc230_human_comes_shop', 'word:кто-то', 'sg', 'приходить/прийти', 'в магазин:acc_sg', 0, NULL, 'world:society/230'),
+  ('ev:soc230_salesperson_sells_goods', 'obj:salesperson', 'sg', 'продавать/продать', 'товар:acc_pl', 0, NULL, 'world:society/230'),
+  ('ev:soc230_pilot_controls_plane', 'obj:pilot', 'sg', 'управлять', 'самолёт:ins_sg', 0, NULL, 'world:society/230'),
+  ('ev:soc230_plane_lands', 'obj:airplane', 'sg', 'приземляться/приземлиться', '', 0, NULL, 'world:society/230'),
+  ('ev:soc230_mariner_controls_ship', 'obj:mariner', 'sg', 'управлять', 'судно:ins_sg', 0, NULL, 'world:society/230'),
+  ('ev:soc230_ship_arrives', 'obj:ship', 'sg', 'прибывать/прибыть', 'в порт:acc_sg', 0, NULL, 'world:society/230'),
+  ('ev:soc230_task_appears', 'obj:task', 'pl', 'появляться/появиться', '', 0, NULL, 'world:society/230'),
+  ('ev:soc230_programmer_writes_program', 'obj:programmer', 'sg', 'писать/написать', 'программа:acc_sg', 0, NULL, 'world:society/230'),
+  ('ev:soc230_tailor_sews_clothes', 'obj:tailor', 'sg', 'шить/сшить', 'одежда:acc_sg', 0, NULL, 'world:society/230'),
+  ('ev:soc230_scientist_studies_nature', 'obj:scientist', 'sg', 'изучать/изучить', 'природа:acc_sg', 0, NULL, 'world:society/230'),
+  ('ev:soc230_translator_translates_text', 'obj:translator', 'sg', 'переводить/перевести', 'текст:acc_sg', 0, NULL, 'world:society/230');
+
+REPLACE INTO rita_causal (cause, effect, n, source) VALUES
+  ('ev:soc230_human_orders_goods', 'ev:soc230_turner_makes_part', 1, 'world:society/230'),
+  ('ev:soc230_turner_makes_part', 'ev:soc230_part_ready', 1, 'world:society/230'),
+  ('ev:tech80_metal_heats', 'ev:soc230_welder_joins_parts', 1, 'world:society/230'),
+  ('ev:food_dough_rises', 'ev:soc230_baker_bakes_bread', 1, 'world:society/230'),
+  ('ev:cities_appear', 'ev:soc230_architect_designs_building', 1, 'world:society/230'),
+  ('ev:soc230_architect_designs_building', 'ev:soc230_builder_builds_house', 1, 'world:society/230'),
+  ('ev:soc230_human_orders_goods', 'ev:soc230_artist_paints_picture', 2, 'world:society/230'),
+  ('ev:soc130_guests_come', 'ev:soc230_musician_plays_music', 1, 'world:society/230'),
+  ('ev:interest_appears', 'ev:soc230_writer_writes_book', 1, 'world:society/230'),
+  ('ev:soc230_writer_writes_book', 'ev:books_available', 1, 'world:society/230'),
+  ('ev:grain_ripens', 'ev:soc230_farmer_harvests', 1, 'world:society/230'),
+  ('ev:soc230_animal_gets_sick', 'ev:soc230_vet_treats_animal', 1, 'world:society/230'),
+  ('ev:fire_starts', 'ev:soc230_firefighter_puts_out_fire', 1, 'world:society/230'),
+  ('ev:soc230_human_breaks_law', 'ev:soc230_police_keeps_order', 1, 'world:society/230'),
+  ('ev:soc230_human_asks_book', 'ev:soc230_librarian_gives_book', 1, 'world:society/230'),
+  ('ev:soc230_librarian_gives_book', 'ev:human_reads', 1, 'world:society/230'),
+  ('ev:soc230_human_comes_shop', 'ev:soc230_salesperson_sells_goods', 1, 'world:society/230'),
+  ('ev:soc230_pilot_controls_plane', 'ev:soc230_plane_lands', 1, 'world:society/230'),
+  ('ev:soc230_mariner_controls_ship', 'ev:soc230_ship_arrives', 1, 'world:society/230'),
+  ('ev:soc230_task_appears', 'ev:soc230_programmer_writes_program', 1, 'world:society/230'),
+  ('ev:soc230_programmer_writes_program', 'ev:program_runs', 1, 'world:society/230'),
+  ('ev:soc230_human_orders_goods', 'ev:soc230_tailor_sews_clothes', 3, 'world:society/230'),
+  ('ev:interest_appears', 'ev:soc230_scientist_studies_nature', 2, 'world:society/230'),
+  ('ev:writing_appears', 'ev:soc230_translator_translates_text', 1, 'world:society/230');
+
+REPLACE INTO rita_domain_member (domain, concept, source) VALUES
+  ('dom:society', 'act:bake', 'world:society/230'),
+  ('dom:society', 'act:weld', 'world:society/230'),
+  ('dom:society', 'act:sell', 'world:society/230'),
+  ('dom:society', 'act:treat_animals', 'world:society/230'),
+  ('dom:society', 'act:put_out_fire', 'world:society/230'),
+  ('dom:society', 'act:keep_order', 'world:society/230'),
+  ('dom:society', 'act:sail', 'world:society/230'),
+  ('dom:society', 'act:design_buildings', 'world:society/230'),
+  ('dom:society', 'act:play_music', 'world:society/230'),
+  ('dom:society', 'act:draw', 'world:society/230'),
+  ('dom:society', 'act:sew', 'world:society/230');

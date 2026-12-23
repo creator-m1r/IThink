@@ -1,0 +1,44 @@
+prog speak.count_form 1  ; грамматическая форма существительного после целого числа: 1 болт, 2 болта, 5 болтов
+kind speak
+in   n:int
+out  gram:str
+reads -
+writes -
+budget 64 16
+        mod   r1 n 100          ; две последние цифры
+        cmp   r1 0
+        jgt   pos
+        sub   r1 0 r1           ; отрицательное число — по модулю
+pos:    cmp   r1 11
+        jlt   units
+        cmp   r1 14
+        jgt   units
+        mov   gram "gen_pl"     ; 11…14 — «болтов»
+        ret
+units:  mod   r2 r1 10          ; последняя цифра
+        cmp   r2 1
+        jnz   few
+        mov   gram "nom_sg"     ; 1, 21, 101 — «болт»
+        ret
+few:    cmp   r2 2
+        jlt   many
+        cmp   r2 4
+        jgt   many
+        mov   gram "gen_sg"     ; 2…4 — «болта»
+        ret
+many:   mov   gram "gen_pl"     ; 0, 5…9 — «болтов»
+        ret
+test n1 {"n":1}
+expect n1 {"gram":"nom_sg"}
+test n2 {"n":2}
+expect n2 {"gram":"gen_sg"}
+test n5 {"n":5}
+expect n5 {"gram":"gen_pl"}
+test n11 {"n":11}
+expect n11 {"gram":"gen_pl"}
+test n21 {"n":21}
+expect n21 {"gram":"nom_sg"}
+test n104 {"n":104}
+expect n104 {"gram":"gen_sg"}
+test n112 {"n":112}
+expect n112 {"gram":"gen_pl"}

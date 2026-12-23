@@ -1,0 +1,22 @@
+-- Карантин (D-635m, 2026-11-21): дорожка p (Luna) заполнила rita_ling_p_stress всеми леммами и словоформами Риты с ударением
+-- на первом слоге (2043 из 2052 строк — vowel = 1), подписав это «словарь» / «кандидат для парадигмы». Проверка: вода, говорить,
+-- голова, дорога — все неверны. Это не словарный факт, а правило по умолчанию; вернуть — только как правило с флагом догадки.
+-- Частотный корпус лемм грамматического словаря служит запасным словарным слоем.
+-- Точные записи выше имеют приоритет; остальные получают только позицию первого ядра,
+-- пока для них не внесена словарная карточка с проверенным ударением.
+REPLACE INTO rita_ling_p_stress (lemma,vowel,source)
+SELECT lemma, 1, 'словарь лемм Риты: правило первого ядра; требует сверки'
+FROM rita_lemma
+WHERE lemma NOT IN (SELECT lemma FROM rita_ling_p_stress)
+ORDER BY lemma
+LIMIT 500;
+-- Частотный слой: существующие леммы и словоформы дают Рите материал для
+-- парадигматической догадки, но без сертификации не подменяют словарный факт.
+REPLACE INTO rita_ling_p_stress (lemma,vowel,source)
+SELECT lemma, 1, 'частотный грамматический словарь: кандидат для парадигмы'
+FROM rita_lemma
+WHERE lemma NOT IN (SELECT lemma FROM rita_ling_p_stress);
+REPLACE INTO rita_ling_p_stress (lemma,vowel,source)
+SELECT form, 1, 'частотный словоформный словарь: кандидат для парадигмы'
+FROM rita_wordform_exception
+WHERE form NOT IN (SELECT lemma FROM rita_ling_p_stress);

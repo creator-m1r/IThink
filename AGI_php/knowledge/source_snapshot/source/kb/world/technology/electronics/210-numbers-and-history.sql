@@ -1,0 +1,27 @@
+-- Электроника: дополнительные числовые ориентиры и история после 2025 года.
+-- Метка строк — source = 'world:electronics/210'.
+
+DELETE FROM rita_measure WHERE source = 'world:electronics/210';
+DELETE FROM rita_history WHERE source LIKE 'world:electronics/210%';
+
+REPLACE INTO rita_measure (concept, param, title_ru, num, den, unit, note_ru, status, source) VALUES
+  ('obj:voltage', 'automotive_supply_voltage', 'напряжение бортовой сети автомобиля', 12, 1, 'В', 'номинальное напряжение типичной низковольтной автомобильной сети; фактическое напряжение меняется при работе генератора', 'kb', 'world:electronics/210 — ISO 16750-2, электрические нагрузки дорожных транспортных средств'),
+  ('obj:current_strength', 'small_board_supply_current', 'ток питания небольшой электронной платы', 1, 1, 'А', 'ориентир для платы с микроконтроллером и периферией; точное значение зависит от схемы', 'kb', 'world:electronics/210 — справочники производителей электронных плат'),
+  ('obj:resistance', 'led_series_resistor', 'сопротивление последовательного резистора светодиода', 220, 1, 'Ом', 'распространённый учебный номинал для ограничения тока светодиода', 'kb', 'world:electronics/210 — IEC 60063, ряды предпочтительных номиналов'),
+  ('obj:capacitance', 'bulk_supply_capacitor', 'ёмкость сглаживающего конденсатора питания', 100, 1, 'мкФ', 'распространённый ориентир для сглаживания низковольтного питания; напряжение и допустимая пульсация выбираются отдельно', 'kb', 'world:electronics/210 — справочники производителей конденсаторов'),
+  ('obj:inductance', 'switching_converter_inductor', 'индуктивность дросселя импульсного преобразователя', 100, 1, 'мкГн', 'типичный учебный ориентир для маломощного преобразователя; ток насыщения зависит от детали', 'kb', 'world:electronics/210 — справочники производителей силовых дросселей'),
+  ('obj:frequency', 'wifi_24_ghz_band', 'частота диапазона беспроводной сети', 24, 10, 'ГГц', 'центральный ориентир диапазона 2,4 ГГц; конкретный канал задаётся стандартом и настройкой', 'kb', 'world:electronics/210 — IEEE 802.11, параметры диапазона 2,4 ГГц'),
+  ('obj:signal_amplitude', 'logic_signal_18_v', 'амплитуда логического сигнала низковольтной схемы', 18, 10, 'В', 'типичный высокий уровень логики с питанием 1,8 В; пороги зависят от семейства микросхем', 'kb', 'world:electronics/210 — справочники производителей цифровых микросхем'),
+  ('obj:electric_charge', 'aa_battery_charge', 'электрический заряд аккумулятора формата AA', 2, 1, 'А·ч', 'ориентировочная ёмкость перезаряжаемого элемента; фактическая ёмкость зависит от режима разряда', 'kb', 'world:electronics/210 — IEC 61951-2, характеристики никель-металлгидридных аккумуляторов'),
+  ('obj:energy_consumption', 'small_lamp_energy_hour', 'энергия лампы мощностью десять ватт за час', 10, 1, 'Вт·ч', 'расчёт при постоянной мощности десять ватт в течение одного часа', 'kb', 'world:electronics/210 — Международная система единиц СИ, Брошюра BIPM'),
+  ('obj:temperature', 'room_electronics_temperature', 'температура помещения для электронной аппаратуры', 25, 1, '°C', 'распространённый расчётный ориентир; допустимый диапазон задаётся паспортом оборудования', 'kb', 'world:electronics/210 — IEC 60721-3-3, климатические условия эксплуатации'),
+  ('obj:measurement_range', 'multimeter_voltage_range', 'диапазон измерения постоянного напряжения мультиметра', 600, 1, 'В', 'распространённый верхний предел категории бытового цифрового мультиметра; категория безопасности выбирается отдельно', 'kb', 'world:electronics/210 — IEC 61010-1 и каталоги цифровых мультиметров'),
+  ('obj:electrical_power', 'usb_charger_power', 'мощность зарядного устройства USB', 20, 1, 'Вт', 'распространённый номинал компактного зарядного устройства; фактическая мощность зависит от протокола и нагрузки', 'kb', 'world:electronics/210 — USB Power Delivery Specification');
+
+REPLACE INTO rita_history (domain, n, year, when_ru, note_ru, concept, source) VALUES
+  ('dom:technology.electronics', 30, 2026, '2026', 'В 2026 году на выставке CES производители представили новые бытовые электронные устройства и системы связи.', 'obj:electronics', 'world:electronics/210 — Consumer Technology Association, CES 2026'),
+  ('dom:technology.electronics', 31, 2026, '2026', 'В 2026 году на выставке Mobile World Congress были показаны новые мобильные устройства и компоненты беспроводной связи.', 'obj:antenna', 'world:electronics/210 — GSMA, Mobile World Congress 2026'),
+  ('dom:technology.electronics', 32, 2026, '2026', 'В 2026 году выставка Embedded World представила решения для встраиваемых систем, микроконтроллеров и промышленной электроники.', 'obj:microcontroller', 'world:electronics/210 — NürnbergMesse, Embedded World 2026'),
+  ('dom:technology.electronics', 33, 2026, '2026', 'В 2026 году на выставке Computex были представлены новые вычислительные платы, микросхемы и устройства хранения данных.', 'obj:printed_circuit_board', 'world:electronics/210 — TAITRA, COMPUTEX 2026'),
+  ('dom:technology.electronics', 34, 2026, '2026', 'В 2026 году выставка IFA представила новые электронные устройства для дома и потребительской техники.', 'obj:electronics', 'world:electronics/210 — Messe Berlin, IFA 2026'),
+  ('dom:technology.electronics', 35, 2026, '2026', 'В 2026 году выставка electronica объединила производителей компонентов, печатных плат и измерительного оборудования.', 'obj:electronic_component', 'world:electronics/210 — Messe München, electronica 2026');

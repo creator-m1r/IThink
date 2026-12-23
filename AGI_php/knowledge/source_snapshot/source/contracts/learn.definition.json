@@ -1,0 +1,20 @@
+{
+ "name": "learn.definition",
+ "version": 1,
+ "provider": "RitaSelfLearn::lookup",
+ "consumers": [
+  "RitaThink"
+ ],
+ "about": "Определение, которое Рита сама вычитала в тексте выведенной конструкцией (rita_learn_knowledge): термин словами текста, определение, название лекции, адрес предложения; null — не вычитано.",
+ "shape": {
+  "type": "object",
+  "nullable": true,
+  "fields": {
+   "term": {"type": "string"},
+   "def": {"type": "string"},
+   "lecture": {"type": "string"},
+   "source": {"type": "string"},
+   "quote": {"type": "string"}
+  }
+ }
+}

@@ -1,0 +1,112 @@
+@ mind_ling_q_punct.php
+A lq_complex
+
+F1 lq_punct_check d:any sentence:str -> list ; check punctuation at boundaries found by the complex-sentence parser and configured surface constructions
+  text = str(sentence).trim()
+  if text == "" { return [] }
+  parsed = lq_complex(d, text)
+  out = []
+  rules = db_query(d, "SELECT id FROM rita_ling_q_punct_rule WHERE status = 'planned' OR status = 'ready' ORDER BY id", [])
+  ids = []
+  for row in rules { ids.push(str(row["id"])) }
+  links = parsed.get_or("links", [])
+  parts = parsed.get_or("parts", [])
+  if links.len == 0 {
+  low = text.lower().replace("ё", "е")
+  for cr in db_query(d, "SELECT marker, link_kind FROM rita_ling_q_complex_rule WHERE status = 'ready' AND link_kind = 'subordinate' ORDER BY LENGTH(marker) DESC", []) {
+  marker = str(cr["marker"])
+  if low.slice(0, marker.len + 1) == marker + " " {
+  comma = text.index(",")
+  have = ""
+  if comma >= 0 { have = "," }
+  position = comma
+  if position < 0 {
+  boundary = regex_find(" (я|мы|он|она|они|вы|ты) ", text)
+  if boundary != "" { position = text.index(boundary) + 1 }
+  }
+  if position < 0 { position = text.len }
+  out.push({position: position, need: ",", have: have, rule: "q-punct-sub-before"})
+  break
+  }
+  }
+  }
+  if parts.len >= 2 and links.len > 0 {
+  link_index = 0
+  for link in links {
+  link_index = link_index + 1
+  marker = str(link.get_or("means", ""))
+  kind = str(link.get_or("kind", ""))
+  if kind == "coordinate" {
+  at = text.lower().replace("ё", "е").index(marker)
+  before = text.slice(0, at).trim()
+  have = ""
+  if before.len > 0 and before.slice(before.len - 1, before.len) == "," { have = "," }
+  shared = regex_find("(?i)(^|[,.!? ])(к вечеру|вскоре|утром|вчера) [^,.!?]+$", before) != ""
+  need = ","
+  rule = "q-punct-coord"
+  if shared { need = ""; rule = "q-punct-shared" }
+  repeated = regex_find("(?i)(^| )(и|ни) [а-яё]+,? (и|ни) ", text) != ""
+  if (marker == "и" or marker == "или" or marker == "либо" or marker == "а" or marker == "но" or marker == "зато") and repeated == false { out.push({position: at, need: need, have: have, rule: rule}) }
+  }
+  if kind == "subordinate" {
+  marker_at = text.lower().replace("ё", "е").index(str(link.get_or("means", "")))
+  comma = text.index(",")
+  have = ""
+  position = marker_at
+  rule = "q-punct-sub-after"
+  if marker_at == 0 and comma >= 0 { position = comma; have = ","; rule = "q-punct-sub-before" }
+  if marker_at == 0 and comma < 0 { position = text.len; rule = "q-punct-sub-before" }
+  if marker_at > 0 and comma == marker_at - 1 { have = "," }
+  if marker_at > 0 and comma < marker_at {
+  following = text.index(",", marker_at)
+  if following >= 0 { position = following; have = ","; rule = "q-punct-sub-before" }
+  }
+  out.push({position: position, need: ",", have: have, rule: rule})
+  }
+  if kind == "asyndetic" and text.index("«") < 0 {
+  marker = str(link.get_or("means", ""))
+  at = text.index(marker)
+  have = marker
+  rule = "q-punct-asyndetic-dash"
+  if marker == ":" { rule = "q-punct-asyndetic-colon" }
+  out.push({position: at, need: marker, have: have, rule: rule})
+  }
+  }
+  }
+  if regex_find("(?i),? (и|или) [а-яё]+[, ]", text) != "" and regex_find("(?i), [а-яё]+, [а-яё]+", text) != "" { out.push({position: 0, need: ",", have: ",", rule: "q-punct-homogeneous-list"}) }
+  if regex_find("(?i)(^| )и [^,]+, и ", text) != "" or regex_find("(?i)(^| )ни [^,]+, ни ", text) != "" { out.push({position: 0, need: ",", have: ",", rule: "q-punct-homogeneous-repeat"}) }
+  repeat = regex_find("(?i)(^| )(и|ни) [а-яё]+ (и|ни) [а-яё]+", text)
+  if repeat != "" and regex_find("(?i)(и смех и грех|ни свет ни заря)", text) == "" {
+  at = text.index(repeat)
+  comma = text.index(",", at)
+  have = ""
+  if comma >= 0 and comma < at + repeat.len { have = "," }
+  out.push({position: at, need: ",", have: have, rule: "q-punct-homogeneous-repeat"})
+  }
+  if regex_find("(?i)(и смех и грех|ни свет ни заря)", text) != "" { out.push({position: 0, need: "", have: "", rule: "q-punct-phraseological"}) }
+  participle = regex_find("(?i), [а-яё]+нн?ый [а-яё]+,|, [а-яё]+вш[ийаяое] [а-яё]+,", text)
+  if participle != "" { out.push({position: text.index(participle), need: ",,", have: ",,", rule: "q-punct-isolate-participle"}) }
+  address = regex_find("(?i)^[А-ЯЁа-яё]+,|, [А-ЯЁа-яё]+[.!?]$", text)
+  if address != "" and participle == "" and regex_find("(?i)^(он|она|они|мы|вы|ты|я),", text) == "" { out.push({position: text.index(address), need: ",", have: ",", rule: "q-punct-isolate-address"}) }
+  if regex_find("(?i)(конечно|вероятно|несомненно)", text) != "" {
+  at = text.index(regex_find("(?i)(конечно|вероятно|несомненно)", text))
+  left = text.slice(0, at).trim()
+  right = text.slice(at + regex_find("(?i)(конечно|вероятно|несомненно)", text).len, text.len).trim()
+  have = ""
+  if left.len > 0 and left.slice(left.len - 1, left.len) == "," and right.slice(0, 1) == "," { have = ",," }
+  out.push({position: at, need: ",,", have: have, rule: "q-punct-isolate-intro"})
+  }
+  if regex_find("^«[^»]+»[ ,—-]*(сказал|спросил|ответил)", text) != "" {
+  at = text.index("»") + 1
+  have = ""
+  if text.slice(at, at + 1) == "," { have = ",—" }
+  out.push({position: at, need: ",—", have: have, rule: "q-punct-direct-after"})
+  }
+  if regex_find("(сказал|спросил|ответил)[^«]*«", text) != "" {
+  at = text.index("«")
+  have = ""
+  before_quote = text.slice(0, at).trim()
+  if before_quote.len > 0 and before_quote.slice(before_quote.len - 1, before_quote.len) == ":" { have = ":" }
+  out.push({position: at, need: ":", have: have, rule: "q-punct-direct-before"})
+  }
+  return out

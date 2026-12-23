@@ -1,0 +1,33 @@
+@ mind_vary.php
+F1 m_vary ctx:map -> map ; разнообразие без повторов (по образцу штрафа за повтор, план 93, 1.2.4): концовка-предложение чередуется по номеру реплики; дословный повтор прошлого ответа — «Как я уже говорила»
+  r = str(ctx.get_or("reply", ""))
+  if r == "" { return {} }
+  dbp = str(ctx.get_or("db", ""))
+  out = r
+  if dbp != "" {
+  p = db_query(db_open(dbp), "SELECT reply FROM rita_episode WHERE session = ? ORDER BY turn DESC LIMIT 2 OFFSET 1", [str(ctx.get_or("session", ""))])
+  for x in p {
+  if r.len > 60 and str(x["reply"]).trim() == r.trim() and regex_find("^(Как я уже говорила|Я уже говорила)", r) == "" {
+  out = "Как я уже говорила, " + r.slice(0, 1).lower() + r.slice(1, r.len)
+  }
+  }
+  }
+  ps = out.replace("! ", "!\n").replace(". ", ".\n").replace("? ", "?\n").split("\n")
+  keep = []
+  seen = " "
+  for x in ps {
+  k = x.lower().replace("!", "").replace(".", "").replace("?", "").replace("—", "").replace(",", "").trim()
+  if k == "" or regex_find("[|] " + k.replace(" ", "  *") + "( |$)", seen) == "" {
+  keep.push(x)
+  seen = seen + "| " + k + " "
+  }
+  }
+  out = keep.join(" ")
+  tail = regex_find("(Рассказать подробнее|Рассказать о н[её]м подробнее|Рассказать о ней подробнее)\\?$", out)
+  if tail != "" {
+  v = ["Рассказать подробнее?", "Хочешь, расскажу больше?", "Продолжить?", "Интересно узнать больше?"]
+  out = out.slice(0, out.len - tail.len) + v[int(ctx.get_or("turn", 0)) % 4]
+  }
+  if out == r { return {} }
+  return {reply: out}
+T F1({reply: "До встречи! Буду рада поговорить ещё! До встречи!"}) = {reply: "До встречи! Буду рада поговорить ещё!"}

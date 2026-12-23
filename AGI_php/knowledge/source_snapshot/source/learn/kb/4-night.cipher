@@ -1,0 +1,53 @@
+@ kb_night.php
+A w_topics
+F1 nt_item g:any w:str -> map ; объект офлайн-базы по слову: с описанием, без служебных, у кого больше связей; плюс его род (что это)
+  cap = w.slice(0, 1).upper() + w.slice(1, w.len)
+  r = db_query(g, "SELECT i.q, i.label, i.descr FROM item i WHERE i.label = ? AND i.descr IS NOT NULL AND i.descr <> '' AND i.descr NOT LIKE '%страница значений%' AND i.descr NOT LIKE 'фамилия%' AND i.descr NOT LIKE '%имя%' AND i.descr NOT LIKE '%Викимедиа%' AND NOT (i.descr GLOB '*ильм*' OR i.descr GLOB '*ериал*' OR i.descr GLOB '*ерсонаж*' OR i.descr GLOB '*тихотворение*' OR i.descr GLOB '*тихи *' OR i.descr GLOB '*артина*' OR i.descr GLOB '*роман*' OR i.descr GLOB '*есня*' OR i.descr GLOB '*льбом*' OR i.descr GLOB '*еренаправление*' OR i.descr GLOB '*компьютерная игра*' OR i.descr GLOB '*видеоигра*' OR i.descr GLOB '*ультфильм*' OR i.descr GLOB '*книга*' OR i.descr GLOB '*урнал*' OR i.descr GLOB '*азета*' OR i.descr GLOB '*группа*' OR i.descr GLOB '*ингл*' OR i.descr GLOB '*ассказ*' OR i.descr GLOB '*ьеса*' OR i.descr GLOB '*пера *' OR i.descr GLOB '*кульптура*' OR i.descr GLOB '*аселённый пункт*' OR i.descr GLOB '*еревня*' OR i.descr GLOB '*село*' OR i.descr GLOB '*посёлок*' OR i.descr GLOB '*река в*' OR i.descr GLOB '*приток*' OR i.descr GLOB '*река на*' OR i.descr GLOB '*гора в*' OR i.descr GLOB '*остров в*' OR i.descr GLOB '*озеро в*' OR i.descr GLOB '*улица*' OR i.descr GLOB '*станция*' OR i.descr GLOB '*эпизод*' OR i.descr GLOB '*повесть*' OR i.descr GLOB '*сборник*' OR i.descr GLOB '*рок-*' OR i.descr GLOB '*телепередача*' OR i.descr GLOB '*спектакль*' OR i.descr GLOB '*балет*' OR i.descr GLOB '*мюзикл*' OR i.descr GLOB '*комикс*' OR i.descr GLOB '*манга*' OR i.descr GLOB '*аниме*' OR i.descr GLOB '*картина*' OR i.descr GLOB '*фотография*') ORDER BY (i.label = lower(i.label) OR substr(i.label,1,1) NOT GLOB '[А-ЯЁ]') DESC, EXISTS (SELECT 1 FROM rel WHERE rel.q = i.q AND rel.p = 'subclass') DESC, (SELECT count(*) FROM rel WHERE rel.q = i.q) DESC LIMIT 1", [w])
+  if r.len == 0 { return {} }
+  x = r[0]
+  isa = db_query(g, "SELECT it.label FROM rel JOIN item it ON it.q = rel.o WHERE rel.q = ? AND rel.p IN ('is_a', 'subclass') LIMIT 3", [str(x["q"])])
+  ls = []
+  for y in isa {
+  ls.push(str(y["label"]).lower())
+  }
+  return {label: str(x["label"]).lower(), descr: str(x["descr"]), isa: ls}
+F2 nt_id w:str -> str ; адрес нового понятия: obj: и транслит названия
+  lat = {а: "a", б: "b", в: "v", г: "g", д: "d", е: "e", ё: "e", ж: "zh", з: "z", и: "i", й: "y", к: "k", л: "l", м: "m", н: "n", о: "o", п: "p", р: "r", с: "s", т: "t", у: "u", ф: "f", х: "h", ц: "ts", ч: "ch", ш: "sh", щ: "sch", ъ: "", ы: "y", ь: "", э: "e", ю: "yu", я: "ya"}
+  out = ""
+  for c in w.lower().chars() {
+  if lat.has(c) { out = out + str(lat[c]) } else { if regex_find("[a-z0-9]", c) != "" { out = out + c } else { out = out + "_" } }
+  }
+  return "obj:" + out
+F3 nt_learn main:str n:int path:str -> str ; ночная учёба без учителя (план 93, 2.10): свои пробелы → офлайн-база → новые понятия (название, суть из описания, род — если род есть в картине мира); кандидаты — файлом для супервизора
+  d = db_open(main)
+  g = db_open(rita_var() + "wikidata-ru.sqlite")
+  txt = "-- Ночная учёба Риты по офлайн-базе Викиданных (CC0): кандидаты новых понятий для супервизора.\n"
+  k = 0
+  miss = 0
+  for w in w_topics(main, n) {
+  x = F1(g, str(w))
+  if x.has("descr") {
+  par = ""
+  for c in x["isa"] {
+  if par == "" {
+  r = db_query(d, "SELECT id FROM rita_concept WHERE head = ? AND id LIKE 'obj:%' LIMIT 1", [str(c)])
+  if r.len > 0 { par = str(r[0]["id"]) }
+  }
+  }
+  id = F2(str(x["label"]))
+  head = str(x["label"]).replace("'", "''")
+  ess = (str(x["label"]) + " — " + str(x["descr"])).replace("'", "''")
+  txt = txt + "REPLACE INTO rita_concept (id, class, head, mods, tail, gender, status, source, rev) VALUES ('" + id + "', 'object', '" + head + "', '', '', 'm', 'self', 'self:night', 'kb');\n"
+  if par != "" {
+  txt = txt + "REPLACE INTO rita_essence (concept, n, kind, rel, obj, note_ru, source) VALUES ('" + id + "', 1, 'essential', 'is_a', '" + par + "', '" + ess + "', 'self:night');\n"
+  txt = txt + "INSERT OR IGNORE INTO rita_relation (subj, rel, obj, n, status, source, rev) VALUES ('" + id + "', 'is_a', '" + par + "', 1, 'self', 'self:night', 'kb');\n"
+  } else {
+  txt = txt + "REPLACE INTO rita_essence (concept, n, kind, rel, obj, note_ru, source) VALUES ('" + id + "', 1, 'fact', '', '', '" + ess + "', 'self:night');\n"
+  }
+  k += 1
+  } else {
+  miss += 1
+  }
+  }
+  write_text(path, txt)
+  return "понятий: " + str(k) + ", не найдено в базе: " + str(miss)

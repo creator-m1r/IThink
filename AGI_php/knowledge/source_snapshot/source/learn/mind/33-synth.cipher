@@ -1,0 +1,86 @@
+@ mind_synth.php
+A sy_make
+A sy_tree
+F1 sn_val s:str -> str ; значение примера в JSON: число как есть, «да / нет» — логическое, остальное — строка без кавычек
+  t = s.trim()
+  if regex_find("^-?[0-9]+([.,][0-9]+)?$", t) != "" { return t.replace(",", ".") }
+  if regex_find("^(?i)(да|true|истина)$", t) != "" { return "true" }
+  if regex_find("^(?i)(нет|false|ложь)$", t) != "" { return "false" }
+  t = t.replace("«", "").replace("»", "").replace("\"", "")
+  return syn_key(t)
+T F1("3") = "3"
+T F1("2,5") = "2.5"
+T F1("иван") = "\"иван\""
+F2 sn_parse text:str -> map ; «напиши функцию (имя) по примерам: 3, 4 -> 7; 10, 5 -> 15» → {name, examples (JSON)}; входы — через запятую (дробные — с точкой), примеры — через «;»
+  t = text.trim()
+  p = regex_find("^(?i)(напиши|сделай|составь|придумай|найди)( мне)? (функцию|программу|формулу)( [a-z_][a-z0-9_]*)?,? (по примерам|по образцам|которая)[^:]*:", t)
+  if p == "" { return {} }
+  name = regex_find(" [a-z_][a-z0-9_]* ", regex_find("(функцию|программу|формулу)( [a-z_][a-z0-9_]*)?", p) + " ").trim()
+  body = t.slice(p.len, t.len).trim()
+  exs = []
+  for part in body.replace("\n", ";").split(";") {
+  x = str(part).trim()
+  if x != "" {
+  arrow = regex_find("(->|→|=>| = )", x)
+  if arrow == "" { return {} }
+  at = x.index(arrow)
+  lhs = x.slice(0, at)
+  rhs = x.slice(at + arrow.len, x.len).replace(".", "").trim()
+  if regex_find("^-?[0-9]+[.][0-9]+$", x.slice(at + arrow.len, x.len).trim()) != "" { rhs = x.slice(at + arrow.len, x.len).trim() }
+  ins = []
+  for v in lhs.split(", ") { ins.push(F1(str(v))) }
+  exs.push("{\"in\": [" + ins.join(", ") + "], \"out\": " + F1(rhs) + "}")
+  }
+  }
+  if exs.len < 2 { return {} }
+  return {name: name, examples: "[" + exs.join(", ") + "]"}
+T F2("напиши функцию по примерам: 3, 4 -> 7; 10, 5 -> 15") = {name: "", examples: "[{\"in\": [3, 4], \"out\": 7}, {\"in\": [10, 5], \"out\": 15}]"}
+T F2("что такое функция") = {}
+F4 sn_more dbp:str ses:str text:str -> map ; ответ на уточняющий вопрос синтеза: значение собеседника — новый пример к прежним, синтез заново
+  if dbp == "" { return {} }
+  d = db_open(dbp)
+  db_exec(d, "CREATE TABLE IF NOT EXISTS rita_talk_synth (session TEXT PRIMARY KEY, name TEXT, examples TEXT, q_in TEXT, q_a TEXT, q_b TEXT)", [])
+  p = db_query(d, "SELECT name, examples, q_in, q_a, q_b FROM rita_talk_synth WHERE session = ?", [ses])
+  if p.len == 0 { return {} }
+  t = text.trim().replace("?", "").replace("!", "").trim()
+  if t.split(" ").len > 4 { return {} }
+  v = ""
+  if regex_find("^(?i)(первое|первый|первая|1-е|1)$", t) != "" { v = str(p[0]["q_a"]) }
+  if regex_find("^(?i)(второе|второй|вторая|2-е)$", t) != "" { v = str(p[0]["q_b"]) }
+  if v == "" { v = F1(t.replace(".", "").trim()) }
+  if regex_find("^-?[0-9]+[.,][0-9]+$", t) != "" { v = t.replace(",", ".") }
+  db_exec(d, "DELETE FROM rita_talk_synth WHERE session = ?", [ses])
+  ex = str(p[0]["examples"])
+  ex = ex.slice(0, ex.len - 1) + ", {\"in\": " + str(p[0]["q_in"]) + ", \"out\": " + v + "}]"
+  return {name: str(p[0]["name"]), examples: ex}
+F3 m_synth ctx:map -> map ; модуль мышления стадии reply: функция по примерам из разговора — синтез перебором, сборка навыком кода с тестами из примеров, ответ: найденная программа и честное предупреждение о переобучении на малом числе примеров
+  dbp = str(ctx.get_or("db", ""))
+  ses = str(ctx.get_or("session", ""))
+  tx = str(ctx.get_or("text", ""))
+  tp = regex_find("^(?i)(напиши|сделай|составь)( мне)? (программу|функцию) по частям:\\s*", tx)
+  if tp != "" {
+  tr = sy_tree(tx.slice(tp.len, tx.len), 4)
+  if tr.get_or("ok", false) { return {reply: "Готово, собрала по частям снизу вверх: " + tr["done"].join("; ") + ". Каждая часть проверена на своих примерах.", note: "синтез: разбиение"} }
+  return {reply: "Собрала часть: " + tr["done"].join("; ") + ". Не нашлось: " + tr["fails"].join(", ") + " — раздели эти части мельче или дай примеры разнообразнее.", note: "синтез: разбиение не до конца"}
+  }
+  q0 = F2(tx)
+  if !q0.has("examples") { q0 = F4(dbp, ses, str(ctx.get_or("text", ""))) }
+  if !q0.has("examples") { return {} }
+  name = str(q0["name"])
+  if name == "" { name = "syn_f" + str(syn_key(q0["examples"]).len * 7 + int(ctx.get_or("turn", 0))) }
+  r = sy_make(name, "функция по примерам из разговора", str(q0["examples"]), 3, [], [])
+  n = json_decode(str(q0["examples"])).len
+  if !r.get_or("ok", false) {
+  if str(r.get_or("why", "")) != "" { return {reply: "Не нашла программу, которая даёт все эти ответы: перебрала сочетания действий до трёх шагов. Дай ещё примеры или подскажи, какое действие нужно.", note: "синтез: не найдено"} }
+  return {reply: "Программу нашла — " + str(r.get_or("expr", "")) + ", — но собрать код не получилось: " + json_encode(r.get_or("errors", [])), note: "синтез: сборка"}
+  }
+  warn = ""
+  if str(r.get_or("question", "")) != "" and dbp != "" {
+  d = db_open(dbp)
+  db_exec(d, "CREATE TABLE IF NOT EXISTS rita_talk_synth (session TEXT PRIMARY KEY, name TEXT, examples TEXT, q_in TEXT, q_a TEXT, q_b TEXT)", [])
+  db_exec(d, "REPLACE INTO rita_talk_synth (session, name, examples, q_in, q_a, q_b) VALUES (?, ?, ?, ?, ?, ?)", [ses, name, str(q0["examples"]), str(r["q_in"]), str(r["q_a"]), str(r["q_b"])])
+  warn = " Но примеры допускают и другую закономерность. " + str(r["question"])
+  } else {
+  if n < 4 { warn = " Примеров мало (" + str(n) + ") — могу угадать не ту закономерность; добавь разные примеры, и я проверю." }
+  }
+  return {reply: "Готово: функция " + name + " = " + str(r["expr"]) + ". Собрала код и проверила на всех " + str(n) + " примерах." + warn, note: "синтез: " + name}

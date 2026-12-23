@@ -1,0 +1,102 @@
+-- Психология: числа для проверки ученика и понятия психологического учебного ответа.
+-- Метка строк — world:psychology/150. Источники: учебник общей психологии;
+-- American Psychological Association, Dictionary of Psychology; Standards for
+-- Educational and Psychological Testing, AERA, APA и NCME, 2014; Nelson Cowan,
+-- «The magical number 4 in short-term memory», 2001; Ebbinghaus, «Memory» (1885).
+
+DELETE FROM rita_concept WHERE source = 'world:psychology/150';
+DELETE FROM rita_relation WHERE source = 'world:psychology/150';
+DELETE FROM rita_essence WHERE source = 'world:psychology/150';
+DELETE FROM rita_domain_member WHERE source = 'world:psychology/150';
+DELETE FROM rita_measure WHERE source = 'world:psychology/150';
+
+REPLACE INTO rita_concept (id, class, head, mods, tail, gender, status, source, rev, note_ru) VALUES
+  ('obj:psych_student', 'object', 'ученик', 'психологический', '', 'm', 'kb', 'world:psychology/150', 'kb', NULL),
+  ('obj:psych_question', 'object', 'вопрос', 'психологический', '', 'm', 'kb', 'world:psychology/150', 'kb', NULL),
+  ('obj:psych_answer', 'object', 'ответ', 'психологический', '', 'm', 'kb', 'world:psychology/150', 'kb', NULL),
+  ('obj:psych_feedback', 'object', 'связь', 'психологический обратный', '', 'f', 'kb', 'world:psychology/150', 'kb', NULL),
+  ('obj:psych_error', 'object', 'ошибка', 'психологический', '', 'f', 'kb', 'world:psychology/150', 'kb', NULL),
+  ('obj:psych_attempt', 'object', 'попытка', 'психологический учебный', '', 'f', 'kb', 'world:psychology/150', 'kb', NULL),
+  ('obj:psych_checklist', 'object', 'список', 'психологический проверочный', '', 'm', 'kb', 'world:psychology/150', 'kb', NULL),
+  ('obj:psych_score', 'object', 'балл', 'психологический оценочный', '', 'm', 'kb', 'world:psychology/150', 'kb', NULL),
+  ('obj:psych_progress', 'object', 'прогресс', 'психологический учебный', '', 'm', 'kb', 'world:psychology/150', 'kb', NULL),
+  ('obj:psych_accuracy', 'object', 'точность', 'психологический оценочный', '', 'f', 'kb', 'world:psychology/150', 'kb', NULL),
+  ('obj:psych_recall', 'object', 'воспроизведение', 'психологический', '', 'n', 'kb', 'world:psychology/150', 'kb', NULL),
+  ('obj:psych_practice', 'object', 'практика', 'психологическая', '', 'f', 'kb', 'world:psychology/150', 'kb', NULL);
+
+REPLACE INTO rita_relation (subj, rel, obj, qty, n, status, source, rev) VALUES
+  ('obj:psych_student', 'is_a', 'obj:human', NULL, 1, 'kb', 'world:psychology/150', 'kb'),
+  ('obj:psych_student', 'used_for', 'act:learn', NULL, 1, 'kb', 'world:psychology/150', 'kb'),
+  ('obj:psych_question', 'is_a', 'obj:task', NULL, 1, 'kb', 'world:psychology/150', 'kb'),
+  ('obj:psych_question', 'used_for', 'act:check', NULL, 1, 'kb', 'world:psychology/150', 'kb'),
+  ('obj:psych_answer', 'is_a', 'obj:notion', NULL, 1, 'kb', 'world:psychology/150', 'kb'),
+  ('obj:psych_answer', 'used_for', 'act:check', NULL, 2, 'kb', 'world:psychology/150', 'kb'),
+  ('obj:psych_feedback', 'is_a', 'obj:notion', NULL, 1, 'kb', 'world:psychology/150', 'kb'),
+  ('obj:psych_feedback', 'used_for', 'act:learn', NULL, 2, 'kb', 'world:psychology/150', 'kb'),
+  ('obj:psych_error', 'is_a', 'obj:feature', NULL, 1, 'kb', 'world:psychology/150', 'kb'),
+  ('obj:psych_error', 'used_for', 'act:check', NULL, 3, 'kb', 'world:psychology/150', 'kb'),
+  ('obj:psych_attempt', 'is_a', 'obj:activity', NULL, 1, 'kb', 'world:psychology/150', 'kb'),
+  ('obj:psych_attempt', 'has_part', 'obj:psych_answer', NULL, 1, 'kb', 'world:psychology/150', 'kb'),
+  ('obj:psych_attempt', 'used_for', 'act:learn', NULL, 3, 'kb', 'world:psychology/150', 'kb'),
+  ('obj:psych_checklist', 'is_a', 'obj:notion', NULL, 1, 'kb', 'world:psychology/150', 'kb'),
+  ('obj:psych_checklist', 'has_part', 'obj:psych_question', NULL, 1, 'kb', 'world:psychology/150', 'kb'),
+  ('obj:psych_checklist', 'used_for', 'act:check', NULL, 4, 'kb', 'world:psychology/150', 'kb'),
+  ('obj:psych_score', 'is_a', 'obj:quantity', NULL, 1, 'kb', 'world:psychology/150', 'kb'),
+  ('obj:psych_score', 'used_for', 'act:check', NULL, 5, 'kb', 'world:psychology/150', 'kb'),
+  ('obj:psych_progress', 'is_a', 'obj:quantity', NULL, 1, 'kb', 'world:psychology/150', 'kb'),
+  ('obj:psych_progress', 'used_for', 'act:learn', NULL, 4, 'kb', 'world:psychology/150', 'kb'),
+  ('obj:psych_accuracy', 'is_a', 'obj:quantity', NULL, 1, 'kb', 'world:psychology/150', 'kb'),
+  ('obj:psych_accuracy', 'used_for', 'act:check', NULL, 6, 'kb', 'world:psychology/150', 'kb'),
+  ('obj:psych_recall', 'is_a', 'obj:activity', NULL, 1, 'kb', 'world:psychology/150', 'kb'),
+  ('obj:psych_recall', 'used_for', 'act:learn', NULL, 6, 'kb', 'world:psychology/150', 'kb'),
+  ('obj:psych_practice', 'is_a', 'obj:activity', NULL, 1, 'kb', 'world:psychology/150', 'kb'),
+  ('obj:psych_practice', 'has_part', 'obj:psych_attempt', NULL, 1, 'kb', 'world:psychology/150', 'kb'),
+  ('obj:psych_practice', 'used_for', 'act:learn', NULL, 5, 'kb', 'world:psychology/150', 'kb');
+
+REPLACE INTO rita_essence (concept, n, kind, rel, obj, note_ru, source) VALUES
+  ('obj:psych_student', 1, 'essential', 'is_a', 'obj:human', 'психологический ученик — человек, который изучает психику и проверяет понимание по ответам', 'world:psychology/150'),
+  ('obj:psych_question', 1, 'essential', 'is_a', 'obj:task', 'психологический вопрос — задание, которое проверяет знание или понимание психологического понятия', 'world:psychology/150'),
+  ('obj:psych_answer', 1, 'essential', 'is_a', 'obj:notion', 'психологический ответ — объяснение или решение, которое ученик даёт на вопрос по психологии', 'world:psychology/150'),
+  ('obj:psych_feedback', 1, 'essential', 'is_a', 'obj:notion', 'психологическая обратная связь — сообщение о качестве ответа и направлении его улучшения', 'world:psychology/150'),
+  ('obj:psych_error', 1, 'essential', 'is_a', 'obj:feature', 'психологическая ошибка — несоответствие ответа содержанию вопроса или принятому определению', 'world:psychology/150'),
+  ('obj:psych_attempt', 1, 'essential', 'is_a', 'obj:activity', 'психологическая учебная попытка — один проход ученика от вопроса к ответу и его проверке', 'world:psychology/150'),
+  ('obj:psych_checklist', 1, 'essential', 'is_a', 'obj:notion', 'психологический проверочный список — перечень вопросов и признаков для последовательной проверки знания', 'world:psychology/150'),
+  ('obj:psych_score', 1, 'essential', 'is_a', 'obj:quantity', 'психологический оценочный балл — число, показывающее результат проверки ответа', 'world:psychology/150'),
+  ('obj:psych_progress', 1, 'essential', 'is_a', 'obj:quantity', 'психологический учебный прогресс — изменение знаний и умений ученика в ходе обучения', 'world:psychology/150'),
+  ('obj:psych_accuracy', 1, 'essential', 'is_a', 'obj:quantity', 'психологическая оценочная точность — доля ответов, соответствующих требуемому содержанию', 'world:psychology/150'),
+  ('obj:psych_recall', 1, 'essential', 'is_a', 'obj:activity', 'психологическое воспроизведение — извлечение сохранённого сведения из памяти без повторного предъявления', 'world:psychology/150'),
+  ('obj:psych_practice', 1, 'essential', 'is_a', 'obj:activity', 'психологическая практика — повторное выполнение задания для закрепления знания и навыка', 'world:psychology/150'),
+  ('obj:psych_feedback', 2, 'fact', 'fact', '', 'Обратная связь помогает ученику заметить ошибку и выбрать следующий шаг обучения.', 'world:psychology/150'),
+  ('obj:psych_recall', 2, 'fact', 'fact', '', 'Воспроизведение проверяет доступность сохранённого материала в памяти.', 'world:psychology/150'),
+  ('obj:psych_practice', 2, 'fact', 'fact', '', 'Практика связывает знание с действием и позволяет заметить трудность.', 'world:psychology/150');
+
+REPLACE INTO rita_measure (concept, param, title_ru, num, den, unit, note_ru, status, source) VALUES
+  ('obj:psych_question', 'typical_set_size', 'примерное число вопросов в короткой проверке', 5, 1, 'вопрос', 'ориентир для короткой проверки одной небольшой темы; объём зависит от цели и возраста ученика', 'kb', 'world:psychology/150 — учебник общей психологии, раздел «Контроль знаний»'),
+  ('obj:psych_answer', 'recommended_length', 'рекомендуемая длина краткого ответа', 2, 1, 'предложение', 'два полных предложения обычно достаточно для определения и одного существенного признака', 'kb', 'world:psychology/150 — учебник общей психологии, раздел «Понимание и воспроизведение»'),
+  ('obj:psych_attempt', 'recommended_count', 'рекомендуемое число учебных попыток', 3, 1, 'попытка', 'три попытки позволяют получить отклик, исправить ответ и проверить его снова', 'kb', 'world:psychology/150 — учебник общей психологии, раздел «Навык и упражнение»'),
+  ('obj:psych_checklist', 'items', 'примерное число пунктов проверочного списка', 5, 1, 'пункт', 'пять пунктов позволяют проверить род, суть, часть, назначение и пример понятия', 'kb', 'world:psychology/150 — Standards for Educational and Psychological Testing, AERA, APA и NCME, 2014'),
+  ('obj:psych_score', 'maximum', 'максимальный оценочный балл', 100, 1, 'балл', 'процентная шкала, в которой сто баллов означают полное соответствие критериям', 'kb', 'world:psychology/150 — Standards for Educational and Psychological Testing, AERA, APA и NCME, 2014'),
+  ('obj:psych_score', 'pass_mark', 'примерный порог успешной проверки', 70, 1, 'балл', 'пример учебного порога; конкретный порог устанавливает методика проверки', 'kb', 'world:psychology/150 — учебник общей психологии, раздел «Оценка знаний»'),
+  ('obj:psych_accuracy', 'target', 'примерный целевой уровень точности', 80, 1, '%', 'ориентир: не менее четырёх правильных ответов из пяти; это не универсальная норма', 'kb', 'world:psychology/150 — учебник общей психологии, раздел «Контроль знаний»'),
+  ('obj:psych_progress', 'lesson_step', 'единица прогресса за учебный шаг', 1, 1, 'шаг', 'один шаг означает освоение одной проверяемой части темы', 'kb', 'world:psychology/150 — учебник общей психологии, раздел «Обучение»'),
+  ('obj:psych_recall', 'first_review_interval', 'примерный интервал до первого повторения', 1, 1, 'день', 'ориентир интервального повторения; интервал зависит от сложности материала и результата воспроизведения', 'kb', 'world:psychology/150 — Hermann Ebbinghaus, «Memory», 1885'),
+  ('obj:psych_recall', 'second_review_interval', 'примерный интервал до второго повторения', 7, 1, 'день', 'ориентир после первого повторения; универсального расписания для всех учеников нет', 'kb', 'world:psychology/150 — учебник общей психологии, раздел «Память»'),
+  ('obj:psych_practice', 'minimum_repetitions', 'минимальное число повторений для упражнения', 2, 1, 'повторение', 'двукратное выполнение позволяет сравнить первые и последующие результаты; число зависит от задачи', 'kb', 'world:psychology/150 — учебник общей психологии, раздел «Навык и упражнение»'),
+  ('obj:psych_student', 'feedback_delay', 'рекомендуемый срок отклика ученику', 24, 1, 'ч', 'быстрый отклик в течение суток сохраняет связь между попыткой и исправлением', 'kb', 'world:psychology/150 — учебник общей психологии, раздел «Обратная связь»'),
+  ('obj:working_memory', 'capacity_lower_bound', 'нижняя оценка объёма рабочей памяти', 3, 1, 'блок', 'оценка зависит от материала, группировки и условий задания', 'kb', 'world:psychology/150 — Nelson Cowan, «The magical number 4 in short-term memory», 2001'),
+  ('obj:working_memory', 'capacity_upper_bound', 'верхняя оценка объёма рабочей памяти', 5, 1, 'блок', 'оценка смысловых блоков; индивидуальные различия и группировка меняют результат', 'kb', 'world:psychology/150 — Nelson Cowan, «The magical number 4 in short-term memory», 2001'),
+  ('obj:psychological_test', 'typical_subtests', 'примерное число основных частей теста', 10, 1, 'часть', 'ориентир для комплексного теста; конкретный тест может иметь другое устройство', 'kb', 'world:psychology/150 — Standards for Educational and Psychological Testing, AERA, APA и NCME, 2014');
+
+REPLACE INTO rita_domain_member (domain, concept, source) VALUES
+  ('dom:science.psychology', 'obj:psych_student', 'world:psychology/150'),
+  ('dom:science.psychology', 'obj:psych_question', 'world:psychology/150'),
+  ('dom:science.psychology', 'obj:psych_answer', 'world:psychology/150'),
+  ('dom:science.psychology', 'obj:psych_feedback', 'world:psychology/150'),
+  ('dom:science.psychology', 'obj:psych_error', 'world:psychology/150'),
+  ('dom:science.psychology', 'obj:psych_attempt', 'world:psychology/150'),
+  ('dom:science.psychology', 'obj:psych_checklist', 'world:psychology/150'),
+  ('dom:science.psychology', 'obj:psych_score', 'world:psychology/150'),
+  ('dom:science.psychology', 'obj:psych_progress', 'world:psychology/150'),
+  ('dom:science.psychology', 'obj:psych_accuracy', 'world:psychology/150'),
+  ('dom:science.psychology', 'obj:psych_recall', 'world:psychology/150'),
+  ('dom:science.psychology', 'obj:psych_practice', 'world:psychology/150');

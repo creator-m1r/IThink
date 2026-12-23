@@ -1,0 +1,35 @@
+@ wagent_talk.php
+F1 a_lines n:int -> list ; агент-собеседник сочиняет живые реплики разного вида — как пишут люди, с опечатками и разговорными словами
+  a = ask_model_json("Ты — собеседник, проверяющий разговорного робота. Отвечай только JSON по схеме.", "Придумай " + str(n) + " разных коротких реплик, которые человек пишет собеседнику по-русски: вопросы о мире и науке, бытовые вопросы, приветствия и болтовня, просьбы, реплики с опечатками и без знаков препинания, уточнения. Разнообразь темы.", "{\"type\":\"object\",\"properties\":{\"items\":{\"type\":\"array\",\"maxItems\":40,\"items\":{\"type\":\"object\",\"properties\":{\"text\":{\"type\":\"string\",\"minLength\":2,\"maxLength\":160},\"kind\":{\"type\":\"string\",\"enum\":[\"знание\",\"быт\",\"болтовня\",\"просьба\",\"опечатки\",\"уточнение\"]}},\"required\":[\"text\",\"kind\"],\"additionalProperties\":false}}},\"required\":[\"items\"],\"additionalProperties\":false}")
+  p = json_decode(a)
+  if p == nil { return [] }
+  return p.get_or("items", [])
+F2 a_judge text:str reply:str -> map ; агент оценивает ответ Риты: понят ли смысл, по делу ли, верно ли; оценка 0–5 и короткая причина
+  a = ask_model_json("Ты — строгий проверяющий ответов разговорного робота. Отвечай только JSON по схеме.", "Реплика человека: «" + text + "»\nОтвет робота: «" + reply + "»\nОцени ответ: понял ли робот смысл, ответил ли по делу и верно, естественно ли звучит. score: 5 — отлично, 3 — терпимо, 0 — мимо. why — одна короткая причина по-русски; kind — главный вид недостатка.", "{\"type\":\"object\",\"properties\":{\"score\":{\"type\":\"integer\",\"minimum\":0,\"maximum\":5},\"kind\":{\"type\":\"string\",\"enum\":[\"нет\",\"не понял\",\"не знает\",\"не по теме\",\"неверно\",\"неестественно\",\"слишком сухо\"]},\"why\":{\"type\":\"string\",\"maxLength\":200}},\"required\":[\"score\",\"kind\",\"why\"],\"additionalProperties\":false}")
+  p = json_decode(a)
+  if p == nil { return {score: -1, kind: "нет оценки", why: ""} }
+  return p
+F3 a_talk_test db:str n:int path:str -> str ; проверка разговора: реплики агента → ответы Риты (на копии памяти) → оценки агента; отчёт по видам недостатков
+  rita_use(db)
+  lines = F1(n)
+  rows = ""
+  kinds = {}
+  total = 0.0
+  k = 0
+  for it in lines {
+  t = str(it.get_or("text", ""))
+  if t != "" {
+  k += 1
+  r = rita_port("think", {session: "talk-test-" + str(k), text: t})
+  rep = str(r.get_or("reply", ""))
+  j = F2(t, rep)
+  sc = float(j.get_or("score", -1))
+  kd = str(j.get_or("kind", ""))
+  total += max(0.0, sc)
+  kinds[kd] = kinds.get_or(kd, 0.0) + 1.0
+  rows = rows + "| " + str(it.get_or("kind", "")) + " | " + t.replace("|", "/") + " | " + rep.replace("|", "/").replace("\n", " ") + " | " + str(sc) + " | " + kd + " — " + str(j.get_or("why", "")).replace("|", "/") + " |\n"
+  }
+  }
+  head = "# Проверка разговора агентом\n\nРеплик: " + str(k) + ", средняя оценка: " + str(round(total / max(1.0, float(k)) * 100.0) / 100.0) + " из 5\n\nВиды недостатков: " + json_encode(kinds) + "\n\n| вид | реплика | ответ Риты | оценка | недостаток |\n| --- | --- | --- | --- | --- |\n"
+  write_text(path, head + rows)
+  return head

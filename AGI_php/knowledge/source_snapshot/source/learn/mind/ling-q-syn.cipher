@@ -1,0 +1,95 @@
+@ mind_ling_q_syn.php
+A asm_build
+
+F1 lq_norm text:str -> str ; normalize text for marker matching
+  return text.lower().replace("ё", "е").trim()
+
+F2 lq_parts text:str -> list ; split a sentence at terminal punctuation or an asyndetic dash
+  out = []
+  cur = ""
+  for ch in text.chars() {
+  cur = cur + ch
+  if ch == "." or ch == "!" or ch == "?" {
+  if cur.trim() != "" { out.push(cur.trim()) }
+  cur = ""
+  }
+  }
+  if cur.trim() != "" { out.push(cur.trim()) }
+  return out
+
+F3 lq_link d:any text:str -> map ; find the earliest configured conjunction or asyndetic boundary
+  source = F1(text)
+  low = source.replace(",", " ").replace(";", " ")
+  best = {}
+  for r in db_query(d, "SELECT marker, link_kind, meaning FROM rita_ling_q_complex_rule WHERE status = 'ready' ORDER BY LENGTH(marker) DESC", []) {
+  marker = str(r["marker"])
+  pos = low.index(" " + marker + " ")
+  if pos < 0 and low.index(marker + " ") == 0 { pos = 0 }
+  if marker == "—" { pos = low.index("—") }
+  if marker == ":" { pos = low.index(":") }
+  if pos >= 0 and (best.len == 0 or pos < int(best["pos"])) {
+  best = {marker: marker, kind: str(r["link_kind"]), meaning: str(r["meaning"]), pos: pos}
+  }
+  }
+  if best.len == 0 { return {} }
+  marker = str(best["marker"])
+  cut = int(best["pos"])
+  left = ""
+  right = ""
+  if cut == 0 and marker != "—" and marker != ":" {
+  boundary = source.index(",")
+  if boundary < 0 { boundary = source.index(";") }
+  if boundary >= 0 { left = text.slice(0, boundary).trim(); right = text.slice(boundary + 1, text.len).trim() }
+  }
+  if left == "" and right == "" {
+  start = cut + marker.len
+  if cut > 0 and low.slice(cut, cut + 1) == " " { start = start + 1 }
+  left = text.slice(0, cut).trim()
+  right = text.slice(start, text.len).trim()
+  while right.slice(0, 1) == "," or right.slice(0, 1) == ";" or right.slice(0, 1) == ":" or right.slice(0, 1) == "—" { right = right.slice(1, right.len).trim() }
+  }
+  return {left: left, right: right, marker: marker, kind: best["kind"], meaning: best["meaning"]}
+
+F4 lq_asm text:str parts:list links:list -> str ; make the q-layer assembler source
+  lines = [".SRC " + text, "TXT t1, " + str(parts.len)]
+  i = 0
+  for part in parts {
+  i = i + 1
+  lines.push("s" + str(i) + ": SNT " + str(part))
+  }
+  if links.len > 0 {
+  lines.push("CLS " + str(links[0].get_or("kind", "complex")))
+  link_index = 0
+  for link in links {
+  link_index = link_index + 1
+  if parts.len >= link_index + 1 { lines.push("CHN c" + str(link_index) + ", c" + str(link_index + 1) + ", " + str(link.get_or("means", link.get_or("marker", "")))) }
+  lines.push("SEM c" + str(link_index) + ", " + str(link.get_or("meaning", "")))
+  }
+  }
+  lines.push(".END")
+  return lines.join("\n")
+
+F5 lq_complex d:any sentence:str -> map ; classify complex sentence and return parts, links, and assembled code
+  text = str(sentence).trim()
+  if text == "" { return {parts: [], links: [], kind: "unknown", asm: ""} }
+  parsed = rita_port("sentence", {text: text})
+  all = F2(text)
+  parts = []
+  links = []
+  for item in all {
+  pending = [str(item)]
+  while pending.len > 0 {
+  current = str(pending[0]); pending = pending.slice(1, pending.len)
+  found = F3(d, current)
+  if found.len > 0 and str(found.get_or("left", "")) != "" and str(found.get_or("right", "")) != "" {
+  parts.push(str(found["left"]))
+  pending.push(str(found["right"]))
+  links.push({kind: str(found["kind"]), means: str(found["marker"]), meaning: str(found["meaning"])})
+  } else { parts.push(current) }
+  }
+  }
+  kind = "simple"
+  if links.len > 0 { kind = str(links[0].get_or("kind", "complex")) }
+  asm = F4(text, parts, links)
+  built = asm_build(d, "text:" + str(text.len), asm)
+  return {parts: parts, links: links, kind: kind, sentence: parsed, asm: asm, code: built}

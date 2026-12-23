@@ -1,0 +1,26 @@
+@ mind_el_counter.php
+A ck_eval
+
+F1 el_counter2 d:any key:str pulse:bool -> map ; двухразрядный счётчик на двух T-триггерах: импульс переключает Q0 и переносит его в Q1; состояние хранится в rita_el_counter
+  db_exec(d, "CREATE TABLE IF NOT EXISTS rita_el_counter (key VARCHAR(80) PRIMARY KEY, q0 INTEGER NOT NULL, q1 INTEGER NOT NULL, at TEXT NOT NULL)", [])
+  rows = db_query(d, "SELECT q0, q1 FROM rita_el_counter WHERE key = ?", [key])
+  q0 = false
+  q1 = false
+  if rows.len > 0 {
+  q0 = int(rows[0]["q0"]) == 1
+  q1 = int(rows[0]["q1"]) == 1
+  }
+  next = ck_eval(d, "a2_w_counter2", {T: pulse, A: q0, B: q1}, {})
+  n0 = next.get_or("D", false) == true
+  n1 = next.get_or("E", false) == true
+  db_exec(d, "REPLACE INTO rita_el_counter (key, q0, q1, at) VALUES (?, ?, ?, datetime('now'))", [key, int(n0), int(n1)])
+  bits = "0"
+  if n1 { bits = "1" }
+  bits = bits + "0"
+  if n0 { bits = bits.slice(0, 1) + "1" }
+  return {ok: true, key: key, q0: n0, q1: n1, bits: bits}
+
+F2 el_counter2_reset d:any key:str -> bool ; сбросить один двухразрядный счётчик в нулевое состояние
+  db_exec(d, "CREATE TABLE IF NOT EXISTS rita_el_counter (key VARCHAR(80) PRIMARY KEY, q0 INTEGER NOT NULL, q1 INTEGER NOT NULL, at TEXT NOT NULL)", [])
+  db_exec(d, "REPLACE INTO rita_el_counter (key, q0, q1, at) VALUES (?, 0, 0, datetime('now'))", [key])
+  return true

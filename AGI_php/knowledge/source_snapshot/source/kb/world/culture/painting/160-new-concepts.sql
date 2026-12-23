@@ -1,0 +1,112 @@
+-- Живопись: новые понятия по рисунку, графике и основам композиции.
+-- Договор — Rita/docs/24-WORLD-DOMAINS.md, раздел 7. Метка строк — source = 'world:painting/160'.
+-- Сведения: Большая российская энциклопедия, статьи «Графика», «Гравюра», «Литография»;
+-- учебник изобразительного искусства, разделы «Рисунок», «Композиция» и «Материалы художника».
+
+DELETE FROM rita_concept WHERE source = 'world:painting/160';
+DELETE FROM rita_relation WHERE source = 'world:painting/160';
+DELETE FROM rita_essence WHERE source = 'world:painting/160';
+DELETE FROM rita_domain_member WHERE source = 'world:painting/160';
+
+REPLACE INTO rita_concept (id, class, head, mods, tail, gender, status, source, rev, note_ru) VALUES
+  ('obj:drawing_art', 'object', 'рисунок', 'изобразительный', '', 'm', 'kb', 'world:painting/160', 'kb', NULL),
+  ('obj:graphic_art', 'object', 'графика', '', '', 'f', 'kb', 'world:painting/160', 'kb', NULL),
+  ('obj:sketch_art', 'object', 'эскиз', 'художественный', '', 'm', 'kb', 'world:painting/160', 'kb', NULL),
+  ('obj:study_drawing', 'object', 'рисунок', 'учебный', '', 'm', 'kb', 'world:painting/160', 'kb', NULL),
+  ('obj:illustrative_drawing', 'object', 'рисунок', 'иллюстративный', '', 'm', 'kb', 'world:painting/160', 'kb', NULL),
+  ('obj:engraving_art', 'object', 'гравюра', '', '', 'f', 'kb', 'world:painting/160', 'kb', NULL),
+  ('obj:etching_art', 'object', 'офорт', '', '', 'm', 'kb', 'world:painting/160', 'kb', NULL),
+  ('obj:lithography_art', 'object', 'литография', '', '', 'f', 'kb', 'world:painting/160', 'kb', NULL),
+  ('obj:woodcut_art', 'object', 'ксилография', '', '', 'f', 'kb', 'world:painting/160', 'kb', NULL),
+  ('obj:charcoal_material', 'object', 'уголь', 'художественный', '', 'm', 'kb', 'world:painting/160', 'kb', NULL),
+  ('obj:graphite_pencil', 'object', 'карандаш', 'графитный', '', 'm', 'kb', 'world:painting/160', 'kb', NULL),
+  ('obj:ink_material', 'object', 'тушь', '', '', 'f', 'kb', 'world:painting/160', 'kb', NULL),
+  ('obj:composition_center', 'object', 'центр', '', 'композиция:gen_sg', 'm', 'kb', 'world:painting/160', 'kb', NULL),
+  ('obj:rhythm_art', 'object', 'ритм', 'композиционный', '', 'm', 'kb', 'world:painting/160', 'kb', NULL),
+  ('obj:contrast_art', 'object', 'контраст', 'художественный', '', 'm', 'kb', 'world:painting/160', 'kb', NULL),
+  ('obj:balance_art', 'object', 'равновесие', 'композиционный', '', 'n', 'kb', 'world:painting/160', 'kb', NULL),
+  ('obj:volume_art', 'object', 'объём', 'изобразительный', '', 'm', 'kb', 'world:painting/160', 'kb', NULL),
+  ('obj:space_art', 'object', 'пространство', 'изобразительный', '', 'n', 'kb', 'world:painting/160', 'kb', NULL);
+
+REPLACE INTO rita_relation (subj, rel, obj, qty, n, status, source, rev) VALUES
+  ('obj:drawing_art', 'is_a', 'obj:art', NULL, 1, 'kb', 'world:painting/160', 'kb'),
+  ('obj:graphic_art', 'is_a', 'obj:art', NULL, 1, 'kb', 'world:painting/160', 'kb'),
+  ('obj:sketch_art', 'is_a', 'obj:art', NULL, 1, 'kb', 'world:painting/160', 'kb'),
+  ('obj:study_drawing', 'is_a', 'obj:drawing_art', NULL, 1, 'kb', 'world:painting/160', 'kb'),
+  ('obj:illustrative_drawing', 'is_a', 'obj:drawing_art', NULL, 1, 'kb', 'world:painting/160', 'kb'),
+  ('obj:engraving_art', 'is_a', 'obj:graphic_art', NULL, 1, 'kb', 'world:painting/160', 'kb'),
+  ('obj:etching_art', 'is_a', 'obj:engraving_art', NULL, 1, 'kb', 'world:painting/160', 'kb'),
+  ('obj:lithography_art', 'is_a', 'obj:graphic_art', NULL, 1, 'kb', 'world:painting/160', 'kb'),
+  ('obj:woodcut_art', 'is_a', 'obj:engraving_art', NULL, 1, 'kb', 'world:painting/160', 'kb'),
+  ('obj:charcoal_material', 'is_a', 'obj:material', NULL, 1, 'kb', 'world:painting/160', 'kb'),
+  ('obj:graphite_pencil', 'is_a', 'obj:tool', NULL, 1, 'kb', 'world:painting/160', 'kb'),
+  ('obj:ink_material', 'is_a', 'obj:material', NULL, 1, 'kb', 'world:painting/160', 'kb'),
+  ('obj:composition_center', 'is_a', 'obj:notion', NULL, 1, 'kb', 'world:painting/160', 'kb'),
+  ('obj:rhythm_art', 'is_a', 'obj:notion', NULL, 1, 'kb', 'world:painting/160', 'kb'),
+  ('obj:contrast_art', 'is_a', 'obj:notion', NULL, 1, 'kb', 'world:painting/160', 'kb'),
+  ('obj:balance_art', 'is_a', 'obj:notion', NULL, 1, 'kb', 'world:painting/160', 'kb'),
+  ('obj:volume_art', 'is_a', 'obj:notion', NULL, 1, 'kb', 'world:painting/160', 'kb'),
+  ('obj:space_art', 'is_a', 'obj:notion', NULL, 1, 'kb', 'world:painting/160', 'kb'),
+  ('obj:drawing_art', 'used_for', 'act:make_things', NULL, 1, 'kb', 'world:painting/160', 'kb'),
+  ('obj:graphic_art', 'used_for', 'act:make_things', NULL, 1, 'kb', 'world:painting/160', 'kb'),
+  ('obj:charcoal_material', 'used_for', 'act:make_things', NULL, 1, 'kb', 'world:painting/160', 'kb'),
+  ('obj:graphite_pencil', 'used_for', 'act:make_things', NULL, 1, 'kb', 'world:painting/160', 'kb'),
+  ('obj:ink_material', 'used_for', 'act:make_things', NULL, 1, 'kb', 'world:painting/160', 'kb');
+
+REPLACE INTO rita_essence (concept, n, kind, rel, obj, note_ru, source) VALUES
+  ('obj:drawing_art', 1, 'essential', 'is_a', 'obj:art', 'изобразительный рисунок — произведение искусства, в котором форму передают линией, пятном и тоном на плоскости', 'world:painting/160 — учебник изобразительного искусства, раздел «Рисунок»'),
+  ('obj:drawing_art', 2, 'fact', 'fact', '', 'Рисунок может быть самостоятельным произведением или основой для живописной работы.', 'world:painting/160 — учебник изобразительного искусства, раздел «Рисунок»'),
+  ('obj:graphic_art', 1, 'essential', 'is_a', 'obj:art', 'графика — вид изобразительного искусства, в котором основными средствами служат линия, пятно и тон', 'world:painting/160 — Большая российская энциклопедия, статья «Графика»'),
+  ('obj:graphic_art', 2, 'fact', 'fact', '', 'К графике относят рисунок, эстамп и книжную иллюстрацию.', 'world:painting/160 — Большая российская энциклопедия, статья «Графика»'),
+  ('obj:sketch_art', 1, 'essential', 'is_a', 'obj:art', 'художественный эскиз — предварительное изображение замысла будущего произведения', 'world:painting/160 — учебник изобразительного искусства, раздел «Композиция»'),
+  ('obj:sketch_art', 2, 'fact', 'fact', '', 'Эскиз помогает проверить композицию, движение и соотношение частей до создания законченной работы.', 'world:painting/160 — учебник изобразительного искусства, раздел «Композиция»'),
+  ('obj:study_drawing', 1, 'essential', 'is_a', 'obj:drawing_art', 'учебный рисунок — рисунок, выполненный для изучения формы, пропорций и светотени предмета', 'world:painting/160 — учебник изобразительного искусства, раздел «Учебный рисунок»'),
+  ('obj:study_drawing', 2, 'fact', 'fact', '', 'В учебном рисунке часто изучают геометрические тела, предметы и фигуру человека.', 'world:painting/160 — учебник изобразительного искусства, раздел «Учебный рисунок»'),
+  ('obj:illustrative_drawing', 1, 'essential', 'is_a', 'obj:drawing_art', 'иллюстративный рисунок — рисунок, который поясняет текст, событие или художественный замысел', 'world:painting/160 — Большая российская энциклопедия, статья «Иллюстрация»'),
+  ('obj:illustrative_drawing', 2, 'fact', 'fact', '', 'Иллюстративный рисунок может дополнять литературное произведение и выделять его героев или события.', 'world:painting/160 — Большая российская энциклопедия, статья «Иллюстрация»'),
+  ('obj:engraving_art', 1, 'essential', 'is_a', 'obj:graphic_art', 'гравюра — графическое произведение, отпечатанное с обработанной печатной формы', 'world:painting/160 — Большая российская энциклопедия, статья «Гравюра»'),
+  ('obj:engraving_art', 2, 'fact', 'fact', '', 'Печатную форму гравюры обрабатывают резцом, кислотой или другим способом.', 'world:painting/160 — Большая российская энциклопедия, статья «Гравюра»'),
+  ('obj:etching_art', 1, 'essential', 'is_a', 'obj:engraving_art', 'офорт — вид гравюры на металле, в котором углубления для печати получают действием кислоты', 'world:painting/160 — Большая российская энциклопедия, статья «Офорт»'),
+  ('obj:etching_art', 2, 'fact', 'fact', '', 'На покрытую защитным грунтом металлическую пластину наносят рисунок, а затем протравливают открытые линии.', 'world:painting/160 — Большая российская энциклопедия, статья «Офорт»'),
+  ('obj:lithography_art', 1, 'essential', 'is_a', 'obj:graphic_art', 'литография — способ печати с плоской каменной или металлической формы, основанный на различии свойств жира и воды', 'world:painting/160 — Большая российская энциклопедия, статья «Литография»'),
+  ('obj:lithography_art', 2, 'fact', 'fact', '', 'Литография позволяет получать отпечатки с мягкими тональными переходами.', 'world:painting/160 — Большая российская энциклопедия, статья «Литография»'),
+  ('obj:woodcut_art', 1, 'essential', 'is_a', 'obj:engraving_art', 'ксилография — гравюра на дереве, в которой печатающими остаются выступающие части доски', 'world:painting/160 — Большая российская энциклопедия, статья «Ксилография»'),
+  ('obj:woodcut_art', 2, 'fact', 'fact', '', 'Ксилографию печатают с деревянной доски после удаления участков, которые не должны принимать краску.', 'world:painting/160 — Большая российская энциклопедия, статья «Ксилография»'),
+  ('obj:charcoal_material', 1, 'essential', 'is_a', 'obj:material', 'художественный уголь — материал для рисунка, получаемый обугливанием древесины и оставляющий матовый чёрный след', 'world:painting/160 — учебник изобразительного искусства, раздел «Материалы рисунка»'),
+  ('obj:charcoal_material', 2, 'fact', 'fact', '', 'Уголь легко растушёвывается и позволяет получать широкий диапазон тонов.', 'world:painting/160 — учебник изобразительного искусства, раздел «Материалы рисунка»'),
+  ('obj:graphite_pencil', 1, 'essential', 'is_a', 'obj:tool', 'графитный карандаш — инструмент для рисунка со стержнем из графита и связующего вещества', 'world:painting/160 — учебник изобразительного искусства, раздел «Материалы рисунка»'),
+  ('obj:graphite_pencil', 2, 'fact', 'fact', '', 'Твёрдость графитного карандаша влияет на светлоту и насыщенность линии.', 'world:painting/160 — учебник изобразительного искусства, раздел «Материалы рисунка»'),
+  ('obj:ink_material', 1, 'essential', 'is_a', 'obj:material', 'тушь — жидкий художественный материал для линий и пятен, обычно чёрного цвета', 'world:painting/160 — учебник изобразительного искусства, раздел «Материалы рисунка»'),
+  ('obj:ink_material', 2, 'fact', 'fact', '', 'Тушью работают пером, кистью или другим инструментом на бумаге.', 'world:painting/160 — учебник изобразительного искусства, раздел «Материалы рисунка»'),
+  ('obj:composition_center', 1, 'essential', 'is_a', 'obj:notion', 'центр композиции — часть изображения, которая привлекает главное внимание зрителя', 'world:painting/160 — учебник изобразительного искусства, раздел «Композиция»'),
+  ('obj:composition_center', 2, 'fact', 'fact', '', 'Центр композиции выделяют размером, контрастом, цветом, светом или положением в изображении.', 'world:painting/160 — учебник изобразительного искусства, раздел «Композиция»'),
+  ('obj:rhythm_art', 1, 'essential', 'is_a', 'obj:notion', 'композиционный ритм — закономерное повторение или чередование элементов изображения', 'world:painting/160 — учебник изобразительного искусства, раздел «Композиция»'),
+  ('obj:rhythm_art', 2, 'fact', 'fact', '', 'Ритм направляет движение взгляда и связывает повторяющиеся формы в единое целое.', 'world:painting/160 — учебник изобразительного искусства, раздел «Композиция»'),
+  ('obj:contrast_art', 1, 'essential', 'is_a', 'obj:notion', 'художественный контраст — заметное различие между элементами изображения по цвету, тону, размеру или форме', 'world:painting/160 — учебник изобразительного искусства, раздел «Композиция»'),
+  ('obj:contrast_art', 2, 'fact', 'fact', '', 'Контраст помогает выделить главный элемент и усилить выразительность изображения.', 'world:painting/160 — учебник изобразительного искусства, раздел «Композиция»'),
+  ('obj:balance_art', 1, 'essential', 'is_a', 'obj:notion', 'композиционное равновесие — такое распределение элементов изображения, при котором его части воспринимаются устойчиво', 'world:painting/160 — учебник изобразительного искусства, раздел «Композиция»'),
+  ('obj:balance_art', 2, 'fact', 'fact', '', 'Равновесие зависит от размера, цвета, тона и положения элементов на плоскости.', 'world:painting/160 — учебник изобразительного искусства, раздел «Композиция»'),
+  ('obj:volume_art', 1, 'essential', 'is_a', 'obj:notion', 'изобразительный объём — переданное в изображении ощущение трёхмерности предмета', 'world:painting/160 — учебник изобразительного искусства, раздел «Светотень»'),
+  ('obj:volume_art', 2, 'fact', 'fact', '', 'Объём в рисунке и живописи передают формой, перспективой и распределением света и тени.', 'world:painting/160 — учебник изобразительного искусства, раздел «Светотень»'),
+  ('obj:space_art', 1, 'essential', 'is_a', 'obj:notion', 'изобразительное пространство — переданное на плоскости соотношение близких, удалённых и окружающих форм', 'world:painting/160 — учебник изобразительного искусства, раздел «Перспектива»'),
+  ('obj:space_art', 2, 'fact', 'fact', '', 'Пространство в изображении создают перспективой, масштабом, перекрытием форм и изменением тона.', 'world:painting/160 — учебник изобразительного искусства, раздел «Перспектива»');
+
+REPLACE INTO rita_domain_member (domain, concept, source) VALUES
+  ('dom:culture.painting', 'obj:drawing_art', 'world:painting/160'),
+  ('dom:culture.painting', 'obj:graphic_art', 'world:painting/160'),
+  ('dom:culture.painting', 'obj:sketch_art', 'world:painting/160'),
+  ('dom:culture.painting', 'obj:study_drawing', 'world:painting/160'),
+  ('dom:culture.painting', 'obj:illustrative_drawing', 'world:painting/160'),
+  ('dom:culture.painting', 'obj:engraving_art', 'world:painting/160'),
+  ('dom:culture.painting', 'obj:etching_art', 'world:painting/160'),
+  ('dom:culture.painting', 'obj:lithography_art', 'world:painting/160'),
+  ('dom:culture.painting', 'obj:woodcut_art', 'world:painting/160'),
+  ('dom:culture.painting', 'obj:charcoal_material', 'world:painting/160'),
+  ('dom:culture.painting', 'obj:graphite_pencil', 'world:painting/160'),
+  ('dom:culture.painting', 'obj:ink_material', 'world:painting/160'),
+  ('dom:culture.painting', 'obj:composition_center', 'world:painting/160'),
+  ('dom:culture.painting', 'obj:rhythm_art', 'world:painting/160'),
+  ('dom:culture.painting', 'obj:contrast_art', 'world:painting/160'),
+  ('dom:culture.painting', 'obj:balance_art', 'world:painting/160'),
+  ('dom:culture.painting', 'obj:volume_art', 'world:painting/160'),
+  ('dom:culture.painting', 'obj:space_art', 'world:painting/160');

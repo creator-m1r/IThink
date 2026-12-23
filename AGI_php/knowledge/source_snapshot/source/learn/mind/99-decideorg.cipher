@@ -1,0 +1,245 @@
+@ mind_decide_org.php
+A dc_ls
+A dc_mp
+A dc_feas
+A dc_cname
+A dc_val
+A dc_name
+A dl_say
+F1 do_votes text:str -> list ; ранжирования участников из реплики: «голосование: a>b>c, b>c>a; c>a>b» — каждое — список вариантов от лучшего; «2: a>b>c» — два одинаковых голоса
+  low = text.lower().replace("ё", "е")
+  k = low.index(":")
+  body = low
+  if k >= 0 { body = low.slice(k + 1, low.len) }
+  out = []
+  for ch in body.replace(";", ",").split(",") {
+  c = str(ch).trim().replace("?", "").replace(".", "")
+  if c.index(">") > 0 {
+  times = 1
+  m = regex_find("^[0-9]+ ?(раз|голос[а-я]*|человек[а-я]*)?[: ]", c)
+  if m != "" {
+  times = int(regex_find("^[0-9]+", m))
+  c = c.slice(m.len, c.len).trim()
+  }
+  r = []
+  for x in c.split(">") {
+  t = str(x).trim()
+  if t != "" { r.push(t) }
+  }
+  if r.len >= 2 {
+  for q in 0..times { out.push(r.join(">")) }
+  }
+  }
+  }
+  return out
+F2 do_pairwise votes:list -> map ; попарные большинства: {alts, win — строки «i>j», где i побеждает j у большинства, ties — пары поровну}
+  alts = []
+  for v in votes {
+  for x in str(v).split(">") {
+  if !alts.has(str(x)) { alts.push(str(x)) }
+  }
+  }
+  n = alts.len
+  win = []
+  ties = []
+  for i in 0..n {
+  for j in 0..n {
+  if i < j {
+  a = 0
+  b = 0
+  for v in votes {
+  r = str(v).split(">")
+  pi = -1
+  pj = -1
+  for q in 0..r.len {
+  if str(r[q]) == str(alts[i]) { pi = q }
+  if str(r[q]) == str(alts[j]) { pj = q }
+  }
+  if pi >= 0 and (pj < 0 or pi < pj) { a = a + 1 }
+  if pj >= 0 and (pi < 0 or pj < pi) { b = b + 1 }
+  }
+  if a > b { win.push(str(i) + ">" + str(j)) }
+  if b > a { win.push(str(j) + ">" + str(i)) }
+  if a == b { ties.push(str(i) + "=" + str(j)) }
+  }
+  }
+  }
+  return {alts: alts, win: win, ties: ties}
+F3 do_beats pw:map i:int j:int -> bool ; бит «i побеждает j большинством»
+  return dc_ls(pw["win"]).has(str(i) + ">" + str(j))
+F4 do_cycle pw:map -> list ; цикл большинств (парадокс Кондорсе) — поиском достижимости, как поиск циклов в самопроверке рода: замыкание отношения «побеждает»; вершина достигает сама себя — есть цикл; итог — путь цикла по номерам или пусто
+  n = dc_ls(pw["alts"]).len
+  reach = {}
+  for i in 0..n {
+  for j in 0..n {
+  if F3(pw, i, j) { reach[str(i) + "|" + str(j)] = true }
+  }
+  }
+  for k in 0..n {
+  for i in 0..n {
+  for j in 0..n {
+  if reach.has(str(i) + "|" + str(k)) and reach.has(str(k) + "|" + str(j)) { reach[str(i) + "|" + str(j)] = true }
+  }
+  }
+  }
+  start = -1
+  for i in 0..n {
+  if start < 0 and reach.has(str(i) + "|" + str(i)) { start = i }
+  }
+  if start < 0 { return [] }
+  path = [start]
+  cur = start
+  guard = 0
+  done = false
+  while !done and guard < n {
+  guard = guard + 1
+  nx = -1
+  for j in 0..n {
+  if nx < 0 and F3(pw, cur, j) and (j == start or (!path.has(j) and reach.has(str(j) + "|" + str(start)))) { nx = j }
+  }
+  if nx < 0 or nx == start { done = true } else {
+  path.push(nx)
+  cur = nx
+  }
+  }
+  return path
+F5 do_condorcet pw:map -> int ; победитель Кондорсе: побеждает каждого большинством; нет — -1
+  n = dc_ls(pw["alts"]).len
+  for i in 0..n {
+  okw = true
+  for j in 0..n {
+  if j != i and !F3(pw, i, j) { okw = false }
+  }
+  if okw { return i }
+  }
+  return -1
+F6 do_vote d:any text:str -> map ; групповой выбор по ранжированиям (D-638m, Э6): победитель Кондорсе или цикл большинств; при трёх и больше вариантах — напоминание об Эрроу; {reply, kind}
+  votes = F1(text)
+  if votes.len < 2 { return {} }
+  pw = F2(votes)
+  alts = dc_ls(pw["alts"])
+  if alts.len < 2 { return {} }
+  w = F5(pw)
+  if w >= 0 {
+  s = dl_say(d, "do.condorcet").replace("{a}", "«" + str(alts[w]) + "»").replace("{n}", str(votes.len))
+  if alts.len >= 3 { s = s + " " + dl_say(d, "do.arrow") }
+  return {reply: s, kind: "condorcet", pick: w}
+  }
+  cyc = F4(pw)
+  if cyc.len > 0 {
+  ws = []
+  for i in cyc { ws.push("«" + str(alts[int(i)]) + "»") }
+  ws.push("«" + str(alts[int(cyc[0])]) + "»")
+  return {reply: dl_say(d, "do.cycle").replace("{r}", ws.join(" > ")) + " " + dl_say(d, "do.arrow"), kind: "cycle", pick: -1}
+  }
+  return {reply: dl_say(d, "do.tie"), kind: "vote_tie", pick: -1}
+F7 do_count d:any text:str -> map ; голосование «да/нет»: «голосование: за 5, против 3, воздержались 1; правило — две трети» — единогласие ∧, вето ¬∨, простое большинство MAJ, квалифицированное — порог суммы (данные rita_decide_quorum)
+  low = text.lower().replace("ё", "е")
+  yes = regex_find("за [0-9]+", low)
+  no = regex_find("против [0-9]+", low)
+  if yes == "" or no == "" { return {} }
+  y = int(regex_find("[0-9]+", yes))
+  nn = int(regex_find("[0-9]+", no))
+  ab = 0
+  am = regex_find("воздерж[а-я]* [0-9]+", low)
+  if am != "" { ab = int(regex_find("[0-9]+", am)) }
+  vt = 0
+  vm = regex_find("вето [0-9]+", low)
+  if vm != "" { vt = int(regex_find("[0-9]+", vm)) }
+  rule = "simple"
+  share = 0.5
+  strict = true
+  rname = ""
+  for r in db_query(d, "SELECT stem, rule, share, strict, name FROM rita_decide_quorum ORDER BY length(stem) DESC", []) {
+  if rname == "" and low.index(str(r["stem"])) >= 0 {
+  rule = str(r["rule"])
+  share = float(r["share"])
+  strict = int(r["strict"]) == 1
+  rname = str(r["name"])
+  }
+  }
+  if rname == "" { rname = dl_say(d, "do.rule.simple") }
+  total = y + nn + ab
+  pass = false
+  if rule == "unanimous" { pass = nn == 0 and ab == 0 and y > 0 }
+  if rule == "veto" { pass = vt == 0 and y > nn }
+  if rule == "share" {
+  need = share * float(total)
+  if strict { pass = float(y) > need } else { pass = float(y) >= need }
+  }
+  if rule == "simple" { pass = y > nn }
+  key = "do.fail"
+  if pass { key = "do.pass" }
+  return {reply: dl_say(d, key).replace("{y}", str(y)).replace("{n}", str(nn)).replace("{b}", str(ab)).replace("{r}", rname), kind: "count", pick: -1}
+F8 do_subgoals d:any task:map -> str ; квазиразрешение конфликта (Сайерт и Марч): когда вместе цели несовместимы, подцели удовлетворяются по очереди — для каждой цели свои подходящие варианты
+  out = []
+  vals = dc_mp(task["vals"])
+  n = dc_ls(task["alts"]).len
+  for b in dc_ls(task["bounds"]) {
+  p = str(b).split("|")
+  xs = []
+  for i in 0..n {
+  key = str(i) + "|" + str(p[0])
+  if vals.has(key) {
+  v = float(vals[key])
+  lim = float(p[2])
+  if (str(p[1]) == "le" and v <= lim) or (str(p[1]) == "ge" and v >= lim) { xs.push(dc_name(task, i)) }
+  }
+  }
+  if xs.len > 0 { out.push(dc_cname(d, str(p[0])) + " — " + xs.join(", ")) }
+  }
+  if out.len == 0 { return "" }
+  return dl_say(d, "do.subgoals").replace("{r}", out.join("; "))
+F9 do_neg low:str k:int -> bool ; отрицание у слова потока: «нет», «не было», «без», «не» в трёх словах перед словом или «нет» в трёх словах после
+  before = low.slice(0, k)
+  bw = before.trim().split(" ")
+  st0 = bw.len - 3
+  if st0 < 0 { st0 = 0 }
+  for q in st0..bw.len {
+  w = str(bw[q])
+  if w == "нет" or w == "не" or w == "без" or w == "никакой" or w == "никаких" or w == "ни" { return true }
+  }
+  after = low.slice(k, low.len).split(" ")
+  lim = 4
+  if after.len < lim { lim = after.len }
+  for q in 1..lim {
+  w = str(after[q]).replace(",", "").replace(".", "")
+  if w == "нет" or w == "не" { return true }
+  }
+  return false
+F10 do_story d:any text:str -> map ; «мусорная корзина» (Коэн, Марч, Олсен): решение случается, когда сходятся четыре потока — проблема, решение, участник, подходящий момент; DECIDE = P ∧ S ∧ U ∧ C; слова потоков — данные rita_decide_stream; отрицание у слова — поток отсутствует; {reply, kind}
+  low = " " + text.lower().replace("ё", "е") + " "
+  have = {}
+  miss = {}
+  for r in db_query(d, "SELECT stem, stream FROM rita_decide_stream ORDER BY length(stem) DESC", []) {
+  st = str(r["stream"])
+  k = low.index(" " + str(r["stem"]))
+  if k >= 0 {
+  if F9(low, k + 1) { miss[st] = true } else { have[st] = true }
+  }
+  }
+  if have.len + miss.len < 2 { return {} }
+  ps = []
+  ms = []
+  for s in ["problem", "solution", "participant", "chance"] {
+  if have.has(s) and !miss.has(s) { ps.push(dl_say(d, "do.stream." + str(s))) } else { ms.push(dl_say(d, "do.stream." + str(s))) }
+  }
+  okp = have.has("problem") and !miss.has("problem")
+  oks = have.has("solution") and !miss.has("solution")
+  key = "do.gc.partial"
+  if oks and !okp { key = "do.gc.nosolve" }
+  if okp and !oks { key = "do.gc.noanswer" }
+  if ms.len == 0 { key = "do.gc.all" }
+  return {reply: dl_say(d, key).replace("{h}", ps.join(", ")).replace("{m}", ms.join(", ")), kind: "garbage_can", pick: -1}
+F11 do_sop d:any text:str -> map ; стандартные процедуры (Марч и Саймон): PROG = ∨ (COND_i ∧ prog_i), первая по приоритету (данные rita_decide_sop); нет готовой — проблемный поиск; {reply, kind}
+  low = text.lower().replace("ё", "е")
+  for r in db_query(d, "SELECT pat, name, prog FROM rita_decide_sop ORDER BY prio", []) {
+  if regex_find(str(r["pat"]), low) != "" { return {reply: dl_say(d, "do.sop").replace("{s}", str(r["name"])).replace("{p}", str(r["prog"])), kind: "sop", pick: -1} }
+  }
+  return {reply: dl_say(d, "do.nosop"), kind: "search", pick: -1}
+F12 do_bias d:any text:str -> map ; ошибки суждения у собеседника (Канеман и Тверски): невозвратные затраты, якорь, статус-кво, рамка, доступность, ошибка игрока — по образцам данных rita_decide_bias; {reply, kind}
+  low = text.lower().replace("ё", "е")
+  for r in db_query(d, "SELECT pat, name, hint FROM rita_decide_bias ORDER BY prio", []) {
+  if regex_find(str(r["pat"]), low) != "" { return {reply: dl_say(d, "do.bias").replace("{b}", str(r["name"])).replace("{h}", str(r["hint"])), kind: "bias", pick: -1} }
+  }
+  return {}

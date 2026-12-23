@@ -1,0 +1,62 @@
+@ kb_wikidata.php
+F1 k_query heads:list -> list ; связи понятий из Викиданных (CC0) по русским названиям: подкласс и экземпляр → is_a, часть → part_of, состоит из → has_part, материал → made_of, назначение → used_for
+  vals = ""
+  for h in heads {
+  vals = vals + " \"" + str(h).replace("\"", "") + "\"@ru"
+  }
+  q = "SELECT ?h ?p ?ol WHERE { VALUES ?h {" + vals + " } ?item rdfs:label ?h . VALUES (?pp ?p) { (wdt:P279 \"is_a\") (wdt:P31 \"is_a\") (wdt:P361 \"part_of\") (wdt:P527 \"has_part\") (wdt:P186 \"made_of\") (wdt:P366 \"used_for\") } ?item ?pp ?o . ?o rdfs:label ?ol . FILTER(lang(?ol) = \"ru\") } LIMIT 3000"
+  j = json_decode(http_get("https://query.wikidata.org/sparql?format=json&query=" + url_encode(q)))
+  if j == nil { return [] }
+  out = []
+  for b in j["results"]["bindings"] {
+  out.push({h: str(b["h"]["value"]).lower(), p: str(b["p"]["value"]), o: str(b["ol"]["value"]).lower()})
+  }
+  return out
+F2 k_compare main:str out:str limit:int -> str ; сверить картину мира с Викиданными: совпадает, новая связь между известными понятиями, новое понятие, противоречие (несовместимые роды); итог — таблица сверки
+  d = db_open(main)
+  o = db_open(out)
+  db_exec(o, "CREATE TABLE IF NOT EXISTS kb_compare (kind TEXT, s TEXT, rel TEXT, obj TEXT, s_id TEXT, o_id TEXT, src TEXT)", [])
+  db_exec(o, "CREATE TABLE IF NOT EXISTS kb_seen (head TEXT PRIMARY KEY)", [])
+  ids = {}
+  heads = []
+  for r in db_query(d, "SELECT id, head FROM rita_concept WHERE id LIKE 'obj:%' AND (tail IS NULL OR tail = '') AND (mods IS NULL OR mods = '') ORDER BY id", []) {
+  h = str(r["head"]).lower()
+  if !ids.has(h) {
+  ids[h] = str(r["id"])
+  if heads.len < limit and db_query(o, "SELECT 1 FROM kb_seen WHERE head = ?", [h]).len == 0 { heads.push(h) }
+  }
+  }
+  cnt = {}
+  i = 0
+  while i < heads.len {
+  part = heads.slice(i, min(i + 40, heads.len))
+  for e in F1(part) {
+  si = str(ids.get_or(e["h"], ""))
+  oi = str(ids.get_or(e["o"], ""))
+  kind = "новое понятие"
+  if si != "" and oi != "" and si != oi {
+  if db_query(d, "SELECT 1 FROM rita_relation WHERE subj = ? AND rel = ? AND obj = ?", [si, e["p"], oi]).len > 0 {
+  kind = "совпадает"
+  } else {
+  if db_query(d, "SELECT 1 FROM rita_relation WHERE subj = ? AND rel = 'disjoint' AND obj = ?", [si, oi]).len > 0 { kind = "противоречие" } else { kind = "новая связь" }
+  }
+  }
+  cnt[kind] = cnt.get_or(kind, 0.0) + 1.0
+  db_exec(o, "INSERT INTO kb_compare (kind, s, rel, obj, s_id, o_id, src) VALUES (?, ?, ?, ?, ?, ?, 'wikidata')", [kind, e["h"], e["p"], e["o"], si, oi])
+  }
+  for h in part {
+  db_exec(o, "INSERT OR IGNORE INTO kb_seen (head) VALUES (?)", [h])
+  }
+  i += 40
+  }
+  return "названий " + str(heads.len) + ": " + json_encode(cnt)
+F3 k_export out:str path:str -> int ; кандидаты для супервизора: новые связи между известными понятиями — файлом SQL (в постоянную память переносит владелец или Claude)
+  o = db_open(out)
+  txt = "-- Связи из Викиданных (CC0), сверенные Ритой с картиной мира: новые связи между известными понятиями.\n"
+  n = 0
+  for r in db_query(o, "SELECT DISTINCT s_id, rel, o_id, s, obj FROM kb_compare WHERE kind = 'новая связь' ORDER BY s_id", []) {
+  txt = txt + "INSERT OR IGNORE INTO rita_relation (subj, rel, obj, n, status, source, rev) VALUES ('" + str(r["s_id"]) + "', '" + str(r["rel"]) + "', '" + str(r["o_id"]) + "', 1, 'kb', 'wikidata', 'kb');  -- " + str(r["s"]) + " " + str(r["rel"]) + " " + str(r["obj"]) + "\n"
+  n += 1
+  }
+  write_text(path, txt)
+  return n

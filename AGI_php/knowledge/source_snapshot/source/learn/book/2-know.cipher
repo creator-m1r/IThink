@@ -1,0 +1,122 @@
+@ book_know.cc
+A bk_markers
+A bk_page_sense
+A bk_nominal
+A bk_named
+A bk_np
+A bk_norm
+A bk_agrees
+A bk_case
+A bk_base
+F1 bk_init db:str -> bool ; временная память прочитанного (не постоянная, П-246): источники, знания с пометками (кто проверил и чем), связи знаний, журнал критического слоя, внешние проверки
+  d = db_open(db)
+  db_exec(d, "CREATE TABLE IF NOT EXISTS bk_source (id INTEGER PRIMARY KEY, path TEXT UNIQUE, title TEXT, pages INTEGER, mode TEXT, sents INTEGER, knows INTEGER, about TEXT, read_at REAL)", [])
+  db_exec(d, "CREATE TABLE IF NOT EXISTS bk_know (id INTEGER PRIMARY KEY, rel TEXT, term TEXT, obj TEXT, ohead TEXT DEFAULT '', say TEXT, why TEXT, text TEXT, src INTEGER, page INTEGER, gen INTEGER, neg INTEGER, origin TEXT DEFAULT 'book', deps TEXT DEFAULT '', status TEXT DEFAULT 'unverified', self_mark TEXT DEFAULT 'unchecked', self_score REAL DEFAULT 0, self_run INTEGER DEFAULT 0, checked_by TEXT DEFAULT '', checked_at REAL, note TEXT DEFAULT '', concept TEXT DEFAULT '', place TEXT DEFAULT '', place_path TEXT DEFAULT '', place_via TEXT DEFAULT '', place_mark TEXT DEFAULT '', UNIQUE (rel, term, obj, src))", [])
+  db_exec(d, "CREATE TABLE IF NOT EXISTS bk_link (a INTEGER, b INTEGER, kind TEXT, PRIMARY KEY (a, b, kind))", [])
+  db_exec(d, "CREATE TABLE IF NOT EXISTS bk_critic (id INTEGER PRIMARY KEY, know INTEGER, run INTEGER, question TEXT, source TEXT, verdict TEXT, evidence TEXT, at REAL)", [])
+  db_exec(d, "CREATE TABLE IF NOT EXISTS bk_check (id INTEGER PRIMARY KEY, know INTEGER, by_who TEXT, verdict TEXT, note TEXT, at REAL)", [])
+  return true
+F2 bk_say kb:str -> map ; шаблоны записи знания словами и вопроса «почему» (rita_book_say)
+  out = {}
+  for r in db_query(db_open(kb), "SELECT rel, phrase, why FROM rita_book_say", []) { out[str(r["rel"])] = r }
+  return out
+F3 bk_fill ph:str t:str o:str -> str ; шаблон: {t} — термин, {o} — другая часть
+  return ph.replace("{t}", t).replace("{o}", o)
+T F3("{t} — это {o}.", "куб", "тело") = "куб — это тело."
+F4 bk_read kb:str db:str dir:str title:str -> map ; прочитать книгу (папка страниц NNNN.txt от book-text.sh): утверждения каждой страницы → знания с пометкой «не проверено», источник и страница; нераспознанные утверждения — тоже (вид undecoded), чтобы разобрать группами
+  F1(db)
+  d = db_open(db)
+  mk = bk_markers(kb)
+  say = F2(kb)
+  src = str(read_text(dir + "/.source")).split("\n")
+  pages = 0
+  if src.len > 2 { pages = int(src[2]) }
+  mode = ""
+  if src.len > 1 { mode = str(src[1]) }
+  db_exec(d, "INSERT OR IGNORE INTO bk_source (path, title, pages, mode) VALUES (?, ?, ?, ?)", [dir, title, pages, mode])
+  sid = int(db_query(d, "SELECT id FROM bk_source WHERE path = ?", [dir])[0]["id"])
+  db_exec(d, "BEGIN", [])
+  db_exec(d, "DELETE FROM bk_know WHERE src = ? AND origin = 'book'", [sid])
+  n = 0
+  sents = 0
+  for p in 1..(pages + 1) {
+  f = dir + "/" + str(10000 + p).slice(1, 5) + ".txt"
+  if file_exists(f) {
+  for x in bk_page_sense(str(read_text(f)), mk) {
+  sents += 1
+  rel = str(x["rel"])
+  ph = ""
+  wy = ""
+  if say.has(rel) {
+  ph = F3(str(say[rel]["phrase"]), str(x["term"]), str(x["obj"]))
+  wy = F3(str(say[rel]["why"]), str(x["term"]), str(x["obj"]))
+  }
+  g = 0
+  if x["gen"] { g = 1 }
+  ng = 0
+  if x["neg"] {
+  ng = 1
+  if ph != "" { ph = F3(str(say["_neg"]["phrase"]), ph.lower(), "") }
+  }
+  db_exec(d, "INSERT OR IGNORE INTO bk_know (rel, term, obj, ohead, say, why, text, src, page, gen, neg) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", [rel, str(x["term"]), str(x["obj"]), str(x.get_or("ohead", "")), ph, wy, str(x["text"]), sid, p, g, ng])
+  n += 1
+  }
+  }
+  }
+  db_exec(d, "COMMIT", [])
+  F5(db)
+  inf = F6(kb, db)
+  ab = F8(db, sid)
+  db_exec(d, "UPDATE bk_source SET sents = ?, knows = ?, about = ?, read_at = ? WHERE id = ?", [sents, n, json_encode(ab), time_s(), sid])
+  return {source: sid, title: title, pages: pages, statements: n, inferred: inf, about: ab}
+F5 bk_links db:str -> int ; связи знаний: «same» — то же знание из другой книги (тот же термин и вид, та же другая часть или та же голова рода; подкрепление), «chain» — род одного знания есть термин другого (цепочка понятий), «conflict» — то же знание с отрицанием и без
+  d = db_open(db)
+  db_exec(d, "DELETE FROM bk_link", [])
+  db_exec(d, "INSERT OR IGNORE INTO bk_link (a, b, kind) SELECT x.id, y.id, 'same' FROM bk_know x JOIN bk_know y ON x.rel = y.rel AND x.term = y.term AND (x.obj = y.obj OR (x.ohead <> '' AND x.ohead = y.ohead)) AND x.src <> y.src AND x.neg = y.neg WHERE x.rel <> 'undecoded'", [])
+  db_exec(d, "INSERT OR IGNORE INTO bk_link (a, b, kind) SELECT x.id, y.id, 'chain' FROM bk_know x JOIN bk_know y ON y.term = x.ohead AND x.id <> y.id WHERE x.rel IN ('def', 'isa') AND x.ohead <> '' AND y.rel <> 'undecoded'", [])
+  db_exec(d, "INSERT OR IGNORE INTO bk_link (a, b, kind) SELECT x.id, y.id, 'conflict' FROM bk_know x JOIN bk_know y ON x.rel = y.rel AND x.term = y.term AND (x.obj = y.obj OR (x.ohead <> '' AND x.ohead = y.ohead)) AND x.neg <> y.neg WHERE x.rel <> 'undecoded'", [])
+  return int(db_query(d, "SELECT COUNT(*) AS n FROM bk_link", [])[0]["n"])
+F6 bk_infer kb:str db:str -> int ; вывод через род (Рита думает сама): «X — это Y» и «Y обозначает / имеет / состоит из / изменяется по Z» → «X … Z» с происхождением infer и зависимостями; пометка «не проверено», как у всего выведенного Ритой
+  d = db_open(db)
+  say = F2(kb)
+  db_exec(d, "DELETE FROM bk_know WHERE origin = 'infer'", [])
+  n = 0
+  for r in db_query(d, "SELECT x.id AS a, y.id AS b, x.term AS t, CASE WHEN y.rel IN ('def', 'isa') THEN 'isa' ELSE y.rel END AS rel, CASE WHEN y.rel IN ('def', 'isa') THEN y.ohead ELSE y.obj END AS o, x.src AS src, x.page AS page FROM bk_know x JOIN bk_know y ON y.term = x.ohead WHERE x.rel IN ('def', 'isa') AND x.ohead <> '' AND x.neg = 0 AND y.neg = 0 AND ((y.rel IN ('means', 'has', 'part', 'changes', 'purpose', 'answers') AND LENGTH(y.obj) - LENGTH(REPLACE(y.obj, ' ', '')) < 6) OR (y.rel IN ('def', 'isa') AND y.ohead <> '' AND y.ohead <> x.term)) AND x.term <> y.obj AND x.term <> y.term AND x.origin = 'book' AND y.origin = 'book'", []) {
+  rel = str(r["rel"])
+  t = str(r["t"])
+  o = str(r["o"])
+  ph = ""
+  if say.has(rel) { ph = F3(str(say[rel]["phrase"]), t, o) + " (выведено через род)" }
+  wy = F3(str(say["inherit"]["why"]), t, o)
+  db_exec(d, "INSERT OR IGNORE INTO bk_know (rel, term, obj, say, why, text, src, page, gen, neg, origin, deps) VALUES (?, ?, ?, ?, ?, '', ?, ?, 0, 0, 'infer', ?)", [rel, t, o, ph, wy, int(r["src"]), int(r["page"]), str(r["a"]) + "," + str(r["b"])])
+  n += 1
+  }
+  return n
+F7 bk_ask db:str q:str -> map ; поиск по своей системе знаний (как RAG): знания о термине (точно и начало), связанные по цепочке, с пометками проверки, местом в картине мира (сущность, область) и источником — книга и страница
+  d = db_open(db)
+  t = q.lower().trim()
+  rows = db_query(d, "SELECT k.id, k.rel, k.term, k.obj, k.say, k.status, k.self_mark, k.self_score, k.checked_by, k.origin, k.concept, k.place_path, k.place_mark, s.title, k.page FROM bk_know k LEFT JOIN bk_source s ON s.id = k.src WHERE (k.term = ? OR k.term LIKE ?) AND k.rel <> 'undecoded' ORDER BY k.term = ? DESC, k.rel, k.id LIMIT 40", [t, t + " %", t])
+  ids = []
+  for r in rows { ids.push(str(r["id"])) }
+  rel = []
+  if ids.len > 0 {
+  rel = db_query(d, "SELECT l.kind, k.id, k.say, k.self_mark, s.title FROM bk_link l JOIN bk_know k ON k.id = l.b LEFT JOIN bk_source s ON s.id = k.src WHERE l.a IN (" + ids.join(",") + ") AND l.kind IN ('chain', 'conflict') LIMIT 30", [])
+  }
+  return {q: t, knows: rows, linked: rel}
+F8 bk_about db:str sid:int -> map ; о чём книга: термины, которым даны определения, и чаще всего встречающиеся термины, доли видов знания
+  d = db_open(db)
+  defs = []
+  for r in db_query(d, "SELECT term FROM bk_know WHERE src = ? AND rel IN ('def', 'isa') GROUP BY term ORDER BY COUNT(*) DESC, MIN(page) LIMIT 15", [sid]) { defs.push(str(r["term"])) }
+  top = []
+  for r in db_query(d, "SELECT term, COUNT(*) AS n FROM bk_know WHERE src = ? AND rel <> 'undecoded' GROUP BY term ORDER BY n DESC, term LIMIT 15", [sid]) { top.push(str(r["term"])) }
+  rels = {}
+  for r in db_query(d, "SELECT rel, COUNT(*) AS n FROM bk_know WHERE src = ? GROUP BY rel ORDER BY n DESC", [sid]) { rels[str(r["rel"])] = int(r["n"]) }
+  return {defined: defs, frequent: top, kinds: rels}
+F9 bk_mark db:str id:int who:str verdict:str note:str -> map ; внешняя проверка знания (Claude или владелец): пометка и запись в историю; знание не удаляется — неверное остаётся с пометкой
+  d = db_open(db)
+  st = "checked_ok"
+  if verdict == "wrong" { st = "checked_wrong" }
+  if verdict == "unsure" { st = "unverified" }
+  db_exec(d, "UPDATE bk_know SET status = ?, checked_by = ?, checked_at = ?, note = ? WHERE id = ?", [st, who, time_s(), note, id])
+  db_exec(d, "INSERT INTO bk_check (know, by_who, verdict, note, at) VALUES (?, ?, ?, ?, ?)", [id, who, verdict, note, time_s()])
+  return {id: id, status: st, by: who}

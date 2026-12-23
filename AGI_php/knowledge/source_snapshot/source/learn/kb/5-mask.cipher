@@ -1,0 +1,30 @@
+@ kb_mask.php
+A qn_anc
+A qn_head
+F1 mk_infer d:any s:str act:str -> str ; вывод без самого факта: по родам понятия (ближние первыми) — «+» умеет, «-» не умеет, пусто — не выводится
+  for a in qn_anc(d, s).keys() {
+  for r in db_query(d, "SELECT rel, polarity FROM rita_relation WHERE subj = ? AND obj = ? AND rel IN ('can', 'cannot')", [str(a), act]) {
+  if str(r["rel"]) == "cannot" or str(r["polarity"]) == "-" { return "-" }
+  return "+"
+  }
+  }
+  return ""
+F2 mk_check db:str limit:int out:str -> str ; самопроверка скрытием (план 93, 2.11; по образцу маскированного обучения): каждый факт «умеет / не умеет» прячется и выводится из родов; совпало — повтор (выводимо), обратное без пометки исключения — противоречие для сомнений, не выводится — своё знание
+  d = db_open(db)
+  same = 0
+  own = 0
+  bad = []
+  n = 0
+  for r in db_query(d, "SELECT subj, rel, obj, polarity, quant FROM rita_relation WHERE rel IN ('can', 'cannot') AND subj LIKE 'obj:%' LIMIT ?", [limit]) {
+  n = n + 1
+  v = "+"
+  if str(r["rel"]) == "cannot" or str(r["polarity"]) == "-" { v = "-" }
+  g = F1(d, str(r["subj"]), str(r["obj"]))
+  if g == "" { own = own + 1 } else {
+  if g == v { same = same + 1 } else {
+  if v == "+" { bad.push(qn_head(d, str(r["subj"])) + " умеет «" + qn_head(d, str(r["obj"])) + "», а по роду — нет (" + str(r["subj"]) + " " + str(r["rel"]) + " " + str(r["obj"]) + ")") }
+  }
+  }
+  }
+  write_text(out, "проверено фактов: " + str(n) + "\nвыводимы из родов (повтор): " + str(same) + "\nсвоё знание: " + str(own) + "\nпротиворечия роду (род говорит «не умеет», а факт — «умеет»): " + str(bad.len) + "\n\n" + bad.join("\n") + "\n")
+  return "фактов " + str(n) + ": повтор " + str(same) + ", своё " + str(own) + ", противоречий " + str(bad.len)

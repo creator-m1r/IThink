@@ -1,0 +1,3 @@
+-- Из Rita/kb/world/links/lk5/100-links.sql: виды мебели записаны как части (сомнение d:exam:furniture-kinds).
+('obj:furniture', 'has_part', 'obj:table', NULL, 1, 'kb', 'world:lk5/100', 'kb'),
+('obj:furniture', 'has_part', 'obj:chair', NULL, 2, 'kb', 'world:lk5/100', 'kb'),

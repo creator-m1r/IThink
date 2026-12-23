@@ -1,0 +1,131 @@
+@ mind_classify.php
+A an_id
+F1 cl_parse text:str -> map ; классификация без обучения: «к какой группе относится X: A, B или C», «X — это A или B?»; «что лишнее: A, B, C, D» → {mode, x, opts}
+  t = text.trim().replace("?", "").replace("«", "").replace("»", "").replace("!", "")
+  low = t.lower().replace("ё", "е")
+  m = regex_find("^(что|какое слово|какой предмет|кто) (здесь |тут )?лишн[а-я]*[:,]? ", low)
+  if m != "" {
+  os = []
+  for w in t.slice(m.len, t.len).replace(" или ", ",").replace(" и ", ",").split(",") {
+  if str(w).trim() != "" { os.push(str(w).trim().lower()) }
+  }
+  if os.len < 3 { return {} }
+  return {mode: "odd", x: "", opts: os}
+  }
+  m = regex_find("^к как[а-я]+ (категории|группе|классу|роду|типу|виду) (относится|принадлежит|отнести) ", low)
+  x = ""
+  rest = ""
+  if m != "" {
+  r = t.slice(m.len, t.len)
+  at = r.index(":")
+  if at < 0 { at = r.index(" — ") }
+  if at < 0 { return {} }
+  x = r.slice(0, at).trim()
+  rest = r.slice(at + 1, r.len).replace("—", "").trim()
+  } else {
+  at = t.index(" — это ")
+  sl = 7
+  if at < 0 {
+  at = t.index(" это ")
+  sl = 5
+  }
+  if at < 0 or low.index(" или ") < 0 { return {} }
+  x = t.slice(0, at).trim()
+  rest = t.slice(at + sl, t.len).trim()
+  }
+  os = []
+  for w in rest.replace(" или ", ",").split(",") {
+  if str(w).trim() != "" { os.push(str(w).trim().lower()) }
+  }
+  if os.len < 2 or x == "" or x.split(" ").len > 3 { return {} }
+  return {mode: "pick", x: x.lower(), opts: os}
+T F1("Кит — это рыба или млекопитающее?") = {mode: "pick", x: "кит", opts: ["рыба", "млекопитающее"]}
+T F1("Что лишнее: кошка, собака, стол, корова") = {mode: "odd", x: "", opts: ["кошка", "собака", "стол", "корова"]}
+F2 cl_up d:any id:str -> map ; все роды понятия до пяти ступеней (по связям is_a картины мира): род → ступень
+  out = {}
+  cur = [id]
+  for st in 1..6 {
+  nx = []
+  for c in cur {
+  for r in db_query(d, "SELECT obj FROM rita_relation WHERE subj = ? AND rel = 'is_a' AND COALESCE(trust_level, 2) >= 0", [str(c)]) {
+  o = str(r["obj"])
+  if !out.has(o) {
+  out[o] = st
+  nx.push(o)
+  }
+  }
+  }
+  cur = nx
+  }
+  return out
+F3 cl_head d:any id:str -> str ; название понятия
+  r = db_query(d, "SELECT head FROM rita_concept WHERE id = ?", [id])
+  if r.len == 0 { return id }
+  return str(r[0]["head"])
+F4 m_classify ctx:map -> map ; модуль мышления стадии reply (классификация без обучения и «что лишнее», как у моделей): вариант — среди родов предмета в картине мира; лишнее — то, что не входит в самый близкий общий род остальных
+  p = F1(str(ctx.get_or("text", "")))
+  if !p.has("mode") { return {} }
+  dbp = str(ctx.get_or("db", ""))
+  if dbp == "" { return {} }
+  d = db_open(dbp)
+  if str(p["mode"]) == "pick" {
+  xid = an_id(d, str(p["x"]))
+  if xid == "" { return {} }
+  up = F2(d, xid)
+  best = ""
+  bst = 99
+  for o in p["opts"] {
+  oid = an_id(d, str(o))
+  if oid != "" and up.has(oid) and int(up[oid]) < bst {
+  best = str(o)
+  bst = int(up[oid])
+  }
+  }
+  if best != "" { return {reply: str(p["x"]).slice(0, 1).upper() + str(p["x"]).slice(1, 80) + " — " + best + ": так по родам в моей картине мира.", note: "классификация: " + best, final: true} }
+  g = ""
+  for k in up.keys() {
+  if g == "" and int(up[k]) == 1 { g = F3(d, str(k)) }
+  }
+  if g == "" { return {} }
+  return {reply: "Ни один из вариантов не нашла среди родов «" + str(p["x"]) + "»: по моей картине мира это " + g + ".", note: "классификация: нет варианта", final: true}
+  }
+  ids = []
+  ups = []
+  for o in p["opts"] {
+  oid = an_id(d, str(o))
+  if oid == "" { return {} }
+  ids.push(oid)
+  ups.push(F2(d, oid))
+  }
+  odd = -1
+  bestc = ""
+  bests = 99
+  for i in 0..ids.len {
+  com = {}
+  first = true
+  for j in 0..ids.len {
+  if j != i {
+  nw = {}
+  for k in ups[j].keys() {
+  if first or com.has(str(k)) { nw[str(k)] = 1 }
+  }
+  com = nw
+  first = false
+  }
+  }
+  for k in com.keys() {
+  if !ups[i].has(str(k)) {
+  sc = 0
+  for j in 0..ids.len {
+  if j != i { sc = sc + int(ups[j][str(k)]) }
+  }
+  if sc < bests {
+  bests = sc
+  odd = i
+  bestc = str(k)
+  }
+  }
+  }
+  }
+  if odd < 0 { return {reply: "Лишнее не вижу: по моей картине мира у всех есть общий род.", note: "лишнее: нет", final: true} }
+  return {reply: "Лишнее — " + str(p["opts"][odd]) + ": остальные — " + F3(d, bestc) + ", а " + str(p["opts"][odd]) + " — нет.", note: "лишнее: " + str(p["opts"][odd]), final: true}

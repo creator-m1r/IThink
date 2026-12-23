@@ -1,0 +1,16 @@
+-- Генетика, раунд 20, задача 4: продолжение истории геномики и редактирования генома.
+-- Продолжает историю после шага n = 24; новых понятий, связей, событий и параметров нет.
+-- Метка строк — source = 'world:genetics/190'. Договор данных — Rita/docs/24-WORLD-DOMAINS.md, раздел 7.
+-- Источники: Nature, Science, NIH All of Us Research Program, Nobel Prize и New England Journal of Medicine.
+
+DELETE FROM rita_history WHERE source LIKE 'world:genetics/190%';
+
+REPLACE INTO rita_history (domain, n, year, when_ru, note_ru, concept, source) VALUES
+  ('dom:science.biology.genetics', 25, 2025, 'в 2025 году', 'В 2025 году модель AlphaFold 3 применяли для изучения взаимодействий белков с нуклеиновыми кислотами и другими молекулами.', 'obj:gene_expression', 'world:genetics/190 — Abramson et al., «Accurate structure prediction of biomolecular interactions with AlphaFold 3», Nature, 2024'),
+  ('dom:science.biology.genetics', 26, 2025, 'в 2025 году', 'В 2025 году проект All of Us продолжил расширять набор геномных данных для изучения генетического разнообразия и здоровья людей.', 'obj:genetic_variation', 'world:genetics/190 — National Institutes of Health, All of Us Research Program, материалы о геномных данных, 2024'),
+  ('dom:science.biology.genetics', 27, 2025, 'в 2025 году', 'В 2025 году работы Дэвида Бейкера, Демиса Хассабиса и Джона Джампера продолжили связывать вычислительное проектирование белков с изучением генетической информации.', 'obj:gene_expression', 'world:genetics/190 — Nobel Prize, «The Nobel Prize in Chemistry 2024», 2024'),
+  ('dom:science.biology.genetics', 28, 2025, 'в 2025 году', 'В 2025 году исследования больших наборов последовательностей продолжили уточнять связи между генетическими вариантами и признаками человека.', 'obj:genetic_variant', 'world:genetics/190 — UK Biobank, материалы о геномных данных и научных исследованиях, 2024'),
+  ('dom:science.biology.genetics', 29, 2025, 'в мае 2025 года', 'В мае 2025 года исследователи сообщили о применении персонализированного редактирования генома у младенца с редким наследственным нарушением обмена веществ.', 'obj:gene_editing', 'world:genetics/190 — «Patient-Specific In Vivo Gene Editing to Treat a Rare Genetic Disease», New England Journal of Medicine, 2025'),
+  ('dom:science.biology.genetics', 30, 2025, 'в 2025 году', 'В 2025 году этот клинический случай показал, что редактирование генома можно проектировать под конкретный генетический вариант пациента.', 'obj:gene_editing', 'world:genetics/190 — «Patient-Specific In Vivo Gene Editing to Treat a Rare Genetic Disease», New England Journal of Medicine, 2025'),
+  ('dom:science.biology.genetics', 31, 2025, 'в 2025 году', 'В 2025 году сравнительный анализ геномов продолжил использовать пангеномные представления для описания разнообразия последовательностей человека.', 'obj:genome', 'world:genetics/190 — Human Pangenome Reference Consortium, публикации о человеческом пангеноме, 2025'),
+  ('dom:science.biology.genetics', 32, 2025, 'в 2025 году', 'В 2025 году развитие методов секвенирования и анализа генома расширило возможности поиска наследственных вариантов и их функциональной интерпретации.', 'obj:genome_sequencing', 'world:genetics/190 — National Human Genome Research Institute, материалы о секвенировании и анализе генома, 2025');

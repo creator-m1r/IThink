@@ -1,0 +1,56 @@
+{
+  "name": "eng.spec",
+  "version": 3,
+  "provider": "RitaSpec::parse",
+  "area": "инженерия",
+  "consumers": ["RitaConsciousness", "RitaHeart"],
+  "about": "Разбор инженерного задания: свободная речь → rita-spec/1 (цель, величины в СИ, границы, рабочее вещество из rita_measure, среда с требованиями) вместе с противоречиями, вопросами и объяснённым. Слова и обороты — данные rita_spec_cue, среды и требования — rita_env_requirement.",
+  "shape": {
+    "type": "object",
+    "fields": {
+      "spec": {"type": "object", "fields": {
+        "schema": {"type": "string"},
+        "domain_match": {"type": "string", "nullable": true},
+        "title": {"type": "string", "nullable": true},
+        "goal": {"type": "object", "fields": {
+          "act": {"type": "string", "nullable": true},
+          "obj": {"type": "string", "nullable": true},
+          "dir": {"type": "string", "nullable": true}
+        }},
+        "targets": {"type": "list", "items": {"type": "object", "fields": {
+          "concept": {"type": "string"},
+          "sym": {"type": "string"},
+          "val_si": {"type": "number", "nullable": true},
+          "unit": {"type": "string"},
+          "raw": {"type": "string"},
+          "status": {"type": "enum", "values": ["given", "choice", "text", "assumed"]}
+        }}},
+        "bounds": {"type": "list", "items": {"type": "object", "fields": {
+          "concept": {"type": "string"},
+          "sym": {"type": "string"},
+          "op": {"type": "enum", "values": ["<=", ">=", "==", "in"]},
+          "val_si": {"type": "number"},
+          "raw": {"type": "string"},
+          "hard": {"type": "bool"}
+        }}},
+        "substance": {"type": "string", "nullable": true},
+        "substance_props": {"type": "object"},
+        "environment": {"type": "object", "nullable": true, "fields": {
+          "id": {"type": "string"},
+          "derived_reqs": {"type": "list", "items": {"type": "object", "fields": {
+            "code": {"type": "string"},
+            "op": {"type": "string"},
+            "val": {"type": "string"},
+            "standard": {"type": "string"}
+          }}}
+        }},
+        "assumed": {"type": "list", "items": {"type": "any"}},
+        "conflicts": {"type": "list", "items": {"type": "any"}},
+        "questions": {"type": "list", "items": {"type": "any"}}
+      }},
+      "conflicts": {"type": "list", "items": {"type": "any"}},
+      "questions": {"type": "list", "items": {"type": "any"}},
+      "explained": {"type": "list", "items": {"type": "string"}}
+    }
+  }
+}

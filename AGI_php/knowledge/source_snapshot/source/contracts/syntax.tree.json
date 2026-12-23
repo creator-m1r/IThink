@@ -1,0 +1,68 @@
+{
+ "name": "syntax.tree",
+ "version": 1,
+ "provider": "RitaSyntax::tree",
+ "consumers": [
+  "RitaSentence",
+  "RitaComprehend"
+ ],
+ "about": "Дерево связей слов по правилам rita_syntax_rule: у каждого слова главное слово (индекс) и вид связи; несвязанные — в loose.",
+ "shape": {
+  "type": "object",
+  "fields": {
+   "root": {
+    "type": "int",
+    "nullable": true
+   },
+   "words": {
+    "type": "list",
+    "items": {
+     "type": "object",
+     "fields": {
+      "i": {
+       "type": "int"
+      },
+      "r": {
+       "type": "int",
+       "nullable": true
+      },
+      "word": {
+       "type": "string"
+      },
+      "lemma": {
+       "type": "string",
+       "nullable": true
+      },
+      "pos": {
+       "type": "string"
+      },
+      "head": {
+       "type": "int",
+       "nullable": true
+      },
+      "link": {
+       "type": "string",
+       "nullable": true
+      },
+      "rule": {
+       "type": "int",
+       "nullable": true
+      },
+      "feats": {
+       "type": "object"
+      }
+     }
+    }
+   },
+   "loose": {
+    "type": "list",
+    "items": {
+     "type": "int"
+    }
+   },
+   "links": {
+    "type": "int"
+   }
+  }
+ }
+}

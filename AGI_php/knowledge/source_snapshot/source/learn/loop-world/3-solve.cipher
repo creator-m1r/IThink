@@ -1,0 +1,16 @@
+@ wlearn_solve.php
+F1 w_solve_all db:str book:str split:str -> list ; ответить своей памятью на вопросы задачника; верно — ответ подходит под образец учебника; learn — учебные и контрольные
+  rita_use(db)
+  b = json_decode(read_text(book))
+  nonce = str(round(random() * 1000000.0))
+  out = []
+  for t in b["tasks"] {
+  if split == "all" or str(t["split"]) == split or (split == "learn" and str(t["split"]) != "exam") {
+  r = rita_port("think", {session: "learn-" + nonce + "-" + str(t["id"]), text: str(t["q"])})
+  a = str(r.get_or("reply", ""))
+  ok = 0
+  if regex_find(str(t["a"]), a) != "" { ok = 1 }
+  out.push({id: str(t["id"]), split: str(t["split"]), chapter: int(t["chapter"]), ok: ok, text: a})
+  }
+  }
+  return out

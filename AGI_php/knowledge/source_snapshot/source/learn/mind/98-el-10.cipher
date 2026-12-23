@@ -1,0 +1,31 @@
+@ mind_el_counter3.php
+A ck_eval
+
+F1 el_counter3 d:any key:str pulse:bool -> map ; трехразрядный счетчик на цепочке T-триггеров: импульс переключает младший разряд и переносится через вентили
+  db_exec(d, "CREATE TABLE IF NOT EXISTS rita_el_counter3 (key VARCHAR(80) PRIMARY KEY, q0 INTEGER NOT NULL, q1 INTEGER NOT NULL, q2 INTEGER NOT NULL, at TEXT NOT NULL)", [])
+  rows = db_query(d, "SELECT q0, q1, q2 FROM rita_el_counter3 WHERE key = ?", [key])
+  q0 = false
+  q1 = false
+  q2 = false
+  if rows.len > 0 {
+  q0 = int(rows[0]["q0"]) == 1
+  q1 = int(rows[0]["q1"]) == 1
+  q2 = int(rows[0]["q2"]) == 1
+  }
+  next = ck_eval(d, "a2_w_counter3", {T: pulse, A: q0, B: q1, C: q2}, {})
+  n0 = next.get_or("D", false) == true
+  n1 = next.get_or("E", false) == true
+  n2 = next.get_or("F", false) == true
+  db_exec(d, "REPLACE INTO rita_el_counter3 (key, q0, q1, q2, at) VALUES (?, ?, ?, ?, datetime('now'))", [key, int(n0), int(n1), int(n2)])
+  bits = "0"
+  if n2 { bits = "1" }
+  bits = bits + "0"
+  if n1 { bits = bits.slice(0, 1) + "1" }
+  bits = bits + "0"
+  if n0 { bits = bits.slice(0, 2) + "1" }
+  return {ok: true, key: key, q0: n0, q1: n1, q2: n2, bits: bits}
+
+F2 el_counter3_reset d:any key:str -> bool ; сбросить один трехразрядный счетчик в нулевое состояние
+  db_exec(d, "CREATE TABLE IF NOT EXISTS rita_el_counter3 (key VARCHAR(80) PRIMARY KEY, q0 INTEGER NOT NULL, q1 INTEGER NOT NULL, q2 INTEGER NOT NULL, at TEXT NOT NULL)", [])
+  db_exec(d, "REPLACE INTO rita_el_counter3 (key, q0, q1, q2, at) VALUES (?, 0, 0, 0, datetime('now'))", [key])
+  return true

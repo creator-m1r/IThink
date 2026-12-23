@@ -1,0 +1,115 @@
+-- Экология: сама наука и её основные понятия — среда обитания, загрязнение, отходы, переработка отходов, вторичное
+-- сырьё, заповедник, охрана природы, Красная книга, вымирание вида, парниковый эффект, озоновый слой, кислотный дождь,
+-- очистные сооружения, компост, круговорот веществ, биоразнообразие, лесовосстановление, раздельный сбор мусора.
+-- Метка строк — source = 'world:ecology/10'.
+-- Источники: Большая российская энциклопедия, статьи «Экология», «Загрязнение окружающей среды», «Заповедник»,
+-- «Красная книга», «Парниковый эффект», «Озоновый слой», «Кислотные дожди», «Биоразнообразие», «Круговорот веществ»;
+-- учебник биологии для 9 класса, разделы об экологии и охране природы.
+
+DELETE FROM rita_concept WHERE source = 'world:ecology/10';
+DELETE FROM rita_relation WHERE source = 'world:ecology/10';
+DELETE FROM rita_essence WHERE source = 'world:ecology/10';
+DELETE FROM rita_domain_member WHERE source = 'world:ecology/10';
+
+REPLACE INTO rita_concept (id, class, head, mods, tail, gender, status, source, rev, note_ru) VALUES
+  ('obj:ecology', 'object', 'экология', '', '', 'f', 'kb', 'world:ecology/10', 'kb', NULL),
+  ('obj:habitat', 'object', 'среда', '', 'обитание:gen_sg', 'f', 'kb', 'world:ecology/10', 'kb', NULL),
+  ('obj:pollution', 'object', 'загрязнение', '', '', 'n', 'kb', 'world:ecology/10', 'kb', NULL),
+  ('obj:waste', 'object', 'отход', '', '', 'm', 'kb', 'world:ecology/10', 'kb', NULL),
+  ('obj:recycling', 'object', 'переработка', '', 'отход:gen_pl', 'f', 'kb', 'world:ecology/10', 'kb', NULL),
+  ('obj:secondary_raw_material', 'object', 'сырьё', 'вторичный', '', 'n', 'kb', 'world:ecology/10', 'kb', NULL),
+  ('obj:nature_reserve', 'object', 'заповедник', '', '', 'm', 'kb', 'world:ecology/10', 'kb', NULL),
+  ('obj:nature_protection', 'object', 'охрана', '', 'природа:gen_sg', 'f', 'kb', 'world:ecology/10', 'kb', NULL),
+  ('obj:red_book', 'object', 'книга', 'красный', '', 'f', 'kb', 'world:ecology/10', 'kb', NULL),
+  ('obj:extinction', 'object', 'вымирание', '', 'вид:gen_sg', 'n', 'kb', 'world:ecology/10', 'kb', NULL),
+  ('obj:greenhouse_effect', 'object', 'эффект', 'парниковый', '', 'm', 'kb', 'world:ecology/10', 'kb', NULL),
+  ('obj:ozone_layer', 'object', 'слой', 'озоновый', '', 'm', 'kb', 'world:ecology/10', 'kb', NULL),
+  ('obj:acid_rain', 'object', 'дождь', 'кислотный', '', 'm', 'kb', 'world:ecology/10', 'kb', NULL),
+  ('obj:treatment_facility', 'object', 'сооружение', 'очистной', '', 'n', 'kb', 'world:ecology/10', 'kb', NULL),
+  ('obj:compost', 'object', 'компост', '', '', 'm', 'kb', 'world:ecology/10', 'kb', NULL),
+  ('obj:substance_cycle', 'object', 'круговорот', '', 'вещество:gen_pl', 'm', 'kb', 'world:ecology/10', 'kb', NULL),
+  ('obj:biodiversity', 'object', 'биоразнообразие', '', '', 'n', 'kb', 'world:ecology/10', 'kb', NULL),
+  ('obj:reforestation', 'object', 'лесовосстановление', '', '', 'n', 'kb', 'world:ecology/10', 'kb', NULL),
+  ('obj:waste_sorting', 'object', 'сбор', 'раздельный', 'мусор:gen_sg', 'm', 'kb', 'world:ecology/10', 'kb', NULL);
+
+REPLACE INTO rita_relation (subj, rel, obj, qty, n, status, source, rev) VALUES
+  ('obj:ecology', 'is_a', 'obj:science', NULL, 1, 'kb', 'world:ecology/10', 'kb'),
+  ('obj:habitat', 'is_a', 'obj:place', NULL, 1, 'kb', 'world:ecology/10', 'kb'),
+  ('obj:pollution', 'is_a', 'obj:natural_phenomenon', NULL, 1, 'kb', 'world:ecology/10', 'kb'),
+  ('obj:waste', 'is_a', 'obj:substance', NULL, 1, 'kb', 'world:ecology/10', 'kb'),
+  ('obj:recycling', 'is_a', 'obj:activity', NULL, 1, 'kb', 'world:ecology/10', 'kb'),
+  ('obj:secondary_raw_material', 'is_a', 'obj:material', NULL, 1, 'kb', 'world:ecology/10', 'kb'),
+  ('obj:nature_reserve', 'is_a', 'obj:place', NULL, 1, 'kb', 'world:ecology/10', 'kb'),
+  ('obj:nature_protection', 'is_a', 'obj:activity', NULL, 1, 'kb', 'world:ecology/10', 'kb'),
+  ('obj:red_book', 'is_a', 'obj:book', NULL, 1, 'kb', 'world:ecology/10', 'kb'),
+  ('obj:extinction', 'is_a', 'obj:natural_phenomenon', NULL, 1, 'kb', 'world:ecology/10', 'kb'),
+  ('obj:greenhouse_effect', 'is_a', 'obj:natural_phenomenon', NULL, 1, 'kb', 'world:ecology/10', 'kb'),
+  ('obj:ozone_layer', 'is_a', 'obj:natural_phenomenon', NULL, 1, 'kb', 'world:ecology/10', 'kb'),
+  ('obj:acid_rain', 'is_a', 'obj:rain', NULL, 1, 'kb', 'world:ecology/10', 'kb'),
+  ('obj:treatment_facility', 'is_a', 'obj:building', NULL, 1, 'kb', 'world:ecology/10', 'kb'),
+  ('obj:compost', 'is_a', 'obj:substance', NULL, 1, 'kb', 'world:ecology/10', 'kb'),
+  ('obj:substance_cycle', 'is_a', 'obj:natural_phenomenon', NULL, 1, 'kb', 'world:ecology/10', 'kb'),
+  ('obj:biodiversity', 'is_a', 'obj:feature', NULL, 1, 'kb', 'world:ecology/10', 'kb'),
+  ('obj:reforestation', 'is_a', 'obj:activity', NULL, 1, 'kb', 'world:ecology/10', 'kb'),
+  ('obj:waste_sorting', 'is_a', 'obj:activity', NULL, 1, 'kb', 'world:ecology/10', 'kb');
+
+REPLACE INTO rita_essence (concept, n, kind, rel, obj, note_ru, source) VALUES
+  ('obj:ecology', 1, 'essential', 'is_a', 'obj:science', 'экология — наука о связях живых организмов между собой и со средой обитания, а также о том, как человек влияет на природу', 'world:ecology/10'),
+  ('obj:ecology', 2, 'fact', 'fact', '', 'Экология изучает и отдельные организмы, и целые сообщества — от луга до океана.', 'world:ecology/10'),
+  ('obj:habitat', 1, 'essential', 'is_a', 'obj:place', 'среда обитания — совокупность условий, в которых живёт организм: воздух, вода, почва и другие живые существа', 'world:ecology/10'),
+  ('obj:habitat', 2, 'fact', 'fact', '', 'Одни организмы живут в воде, другие — на суше, а некоторые — в почве.', 'world:ecology/10'),
+  ('obj:pollution', 1, 'essential', 'is_a', 'obj:natural_phenomenon', 'загрязнение — поступление в окружающую среду веществ или энергии, которые вредят живым организмам и ухудшают качество среды', 'world:ecology/10'),
+  ('obj:pollution', 2, 'fact', 'fact', '', 'Загрязнять среду могут промышленные выбросы, сточные воды, транспорт и бытовой мусор.', 'world:ecology/10'),
+  ('obj:waste', 1, 'essential', 'is_a', 'obj:substance', 'отход — остатки производства и потребления, которые нельзя сразу использовать по назначению', 'world:ecology/10'),
+  ('obj:waste', 2, 'fact', 'fact', '', 'Отходы бывают бытовыми, промышленными и сельскохозяйственными.', 'world:ecology/10'),
+  ('obj:recycling', 1, 'essential', 'is_a', 'obj:activity', 'переработка отходов — возвращение отходов в хозяйственный оборот, когда из них получают новые материалы и изделия', 'world:ecology/10'),
+  ('obj:recycling', 2, 'fact', 'fact', '', 'Из макулатуры делают бумагу, а из старых металлических изделий выплавляют металл.', 'world:ecology/10'),
+  ('obj:secondary_raw_material', 1, 'essential', 'is_a', 'obj:material', 'вторичное сырьё — материалы, полученные из отходов и снова используемые для производства', 'world:ecology/10'),
+  ('obj:secondary_raw_material', 2, 'fact', 'fact', '', 'К вторичному сырью относятся макулатура, стеклобой, металлолом и некоторые виды пластика.', 'world:ecology/10'),
+  ('obj:nature_reserve', 1, 'essential', 'is_a', 'obj:place', 'заповедник — участок природы, охраняемый государством, где хозяйственная деятельность ограничена или запрещена ради сохранения природы', 'world:ecology/10'),
+  ('obj:nature_reserve', 2, 'fact', 'fact', '', 'В заповедниках ведут научные наблюдения и сохраняют редкие виды.', 'world:ecology/10'),
+  ('obj:nature_protection', 1, 'essential', 'is_a', 'obj:activity', 'охрана природы — деятельность, направленная на сохранение природы, её богатств и разнообразия живого', 'world:ecology/10'),
+  ('obj:nature_protection', 2, 'fact', 'fact', '', 'Охрана природы включает создание заповедников, восстановление лесов и очистку загрязнённых земель и вод.', 'world:ecology/10'),
+  ('obj:red_book', 1, 'essential', 'is_a', 'obj:book', 'Красная книга — список редких и находящихся под угрозой исчезновения видов животных, растений и грибов с описанием их состояния и мер охраны', 'world:ecology/10'),
+  ('obj:red_book', 2, 'fact', 'fact', '', 'Красные книги бывают международными, национальными и региональными.', 'world:ecology/10'),
+  ('obj:extinction', 1, 'essential', 'is_a', 'obj:natural_phenomenon', 'вымирание вида — полное исчезновение всех особей вида, после которого вид больше не существует', 'world:ecology/10'),
+  ('obj:extinction', 2, 'fact', 'fact', '', 'Вымирание может вызывать утрата местообитаний, чрезмерная охота и изменение климата.', 'world:ecology/10'),
+  ('obj:greenhouse_effect', 1, 'essential', 'is_a', 'obj:natural_phenomenon', 'парниковый эффект — удержание частью атмосферы теплового излучения Земли, из-за которого температура у поверхности планеты выше, чем была бы без атмосферы', 'world:ecology/10'),
+  ('obj:greenhouse_effect', 2, 'fact', 'fact', '', 'Без парникового эффекта средняя температура на Земле была бы значительно ниже нуля.', 'world:ecology/10'),
+  ('obj:ozone_layer', 1, 'essential', 'is_a', 'obj:natural_phenomenon', 'озоновый слой — часть атмосферы с повышенным содержанием озона, которая защищает живые организмы от жёсткого ультрафиолетового излучения', 'world:ecology/10'),
+  ('obj:ozone_layer', 2, 'fact', 'fact', '', 'Озоновый слой расположен в стратосфере на высоте примерно от пятнадцати до тридцати километров.', 'world:ecology/10'),
+  ('obj:acid_rain', 1, 'essential', 'is_a', 'obj:rain', 'кислотный дождь — дождь с повышенной кислотностью, который образуется, когда в атмосфере растворяются оксиды серы и азота', 'world:ecology/10'),
+  ('obj:acid_rain', 2, 'fact', 'fact', '', 'Кислотные дожди вредят лесам, почвам и водоёмам.', 'world:ecology/10'),
+  ('obj:treatment_facility', 1, 'essential', 'is_a', 'obj:building', 'очистное сооружение — комплекс построек и устройств, где очищают сточные воды или воздух перед выпуском в окружающую среду', 'world:ecology/10'),
+  ('obj:treatment_facility', 2, 'fact', 'fact', '', 'На очистных сооружениях загрязнения задерживают, осаждают и обеззараживают.', 'world:ecology/10'),
+  ('obj:compost', 1, 'essential', 'is_a', 'obj:substance', 'компост — органическое удобрение, которое получают, когда растительные и пищевые остатки перегнивают под действием микроорганизмов', 'world:ecology/10'),
+  ('obj:compost', 2, 'fact', 'fact', '', 'Компостирование уменьшает количество отходов и возвращает почве питательные вещества.', 'world:ecology/10'),
+  ('obj:substance_cycle', 1, 'essential', 'is_a', 'obj:natural_phenomenon', 'круговорот веществ — повторяющееся перемещение химических элементов и веществ между живыми организмами, почвой, водой и воздухом', 'world:ecology/10'),
+  ('obj:substance_cycle', 2, 'fact', 'fact', '', 'В круговороте веществ участвуют фотосинтез, дыхание и разложение остатков.', 'world:ecology/10'),
+  ('obj:biodiversity', 1, 'essential', 'is_a', 'obj:feature', 'биоразнообразие — разнообразие живых организмов на Земле: видов, их генов и сообществ, в которых они живут', 'world:ecology/10'),
+  ('obj:biodiversity', 2, 'fact', 'fact', '', 'Чем выше биоразнообразие, тем устойчивее сообщество живых организмов к изменениям среды.', 'world:ecology/10'),
+  ('obj:reforestation', 1, 'essential', 'is_a', 'obj:activity', 'лесовосстановление — выращивание леса на месте вырубок, пожарищ и пустошей', 'world:ecology/10'),
+  ('obj:reforestation', 2, 'fact', 'fact', '', 'Лесовосстановление помогает сберечь почвы, воду и местообитания лесных животных.', 'world:ecology/10'),
+  ('obj:waste_sorting', 1, 'essential', 'is_a', 'obj:activity', 'раздельный сбор мусора — сбор отходов по видам, например бумаги, стекла, пластика и пищевых остатков, чтобы их было легче переработать', 'world:ecology/10'),
+  ('obj:waste_sorting', 2, 'fact', 'fact', '', 'Раздельный сбор уменьшает количество отходов, которые попадают на свалки.', 'world:ecology/10');
+
+REPLACE INTO rita_domain_member (domain, concept, source) VALUES
+  ('dom:science.biology.ecology', 'obj:ecology', 'world:ecology/10'),
+  ('dom:science.biology.ecology', 'obj:habitat', 'world:ecology/10'),
+  ('dom:science.biology.ecology', 'obj:pollution', 'world:ecology/10'),
+  ('dom:science.biology.ecology', 'obj:waste', 'world:ecology/10'),
+  ('dom:science.biology.ecology', 'obj:recycling', 'world:ecology/10'),
+  ('dom:science.biology.ecology', 'obj:secondary_raw_material', 'world:ecology/10'),
+  ('dom:science.biology.ecology', 'obj:nature_reserve', 'world:ecology/10'),
+  ('dom:science.biology.ecology', 'obj:nature_protection', 'world:ecology/10'),
+  ('dom:science.biology.ecology', 'obj:red_book', 'world:ecology/10'),
+  ('dom:science.biology.ecology', 'obj:extinction', 'world:ecology/10'),
+  ('dom:science.biology.ecology', 'obj:greenhouse_effect', 'world:ecology/10'),
+  ('dom:science.biology.ecology', 'obj:ozone_layer', 'world:ecology/10'),
+  ('dom:science.biology.ecology', 'obj:acid_rain', 'world:ecology/10'),
+  ('dom:science.biology.ecology', 'obj:treatment_facility', 'world:ecology/10'),
+  ('dom:science.biology.ecology', 'obj:compost', 'world:ecology/10'),
+  ('dom:science.biology.ecology', 'obj:substance_cycle', 'world:ecology/10'),
+  ('dom:science.biology.ecology', 'obj:biodiversity', 'world:ecology/10'),
+  ('dom:science.biology.ecology', 'obj:reforestation', 'world:ecology/10'),
+  ('dom:science.biology.ecology', 'obj:waste_sorting', 'world:ecology/10');

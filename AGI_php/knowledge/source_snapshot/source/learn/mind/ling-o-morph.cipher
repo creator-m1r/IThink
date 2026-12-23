@@ -1,0 +1,117 @@
+@ mind_ling_o_morph.php
+
+F1 lo_morph_pos r:map d:any -> map ; enrich one word reading with the morphology knowledge tables
+  p = str(r.get_or("pos", ""))
+  rows = db_query(d, "SELECT code, kind, meaning, questions, constant_features, variable_features, syntax_role FROM rita_ling_o_pos WHERE code = ? LIMIT 1", [p])
+  if rows.len == 0 { return r }
+  q = rows[0]
+  r["pos_kind"] = str(q["kind"])
+  r["meaning"] = str(q["meaning"])
+  r["questions"] = str(q["questions"])
+  r["constant_features"] = str(q["constant_features"])
+  r["variable_features"] = str(q["variable_features"])
+  r["syntax_role"] = str(q["syntax_role"])
+  ranks = []
+  for x in db_query(d, "SELECT id, name, condition, effect, examples, counterexamples FROM rita_ling_o_rank WHERE pos = ? ORDER BY id", [p]) { ranks.push(x) }
+  r["ranks"] = ranks
+  return r
+
+F2 lo_morph_rules d:any pos:str -> list ; return rules for a part of speech and universal school-plan rules
+  out = []
+  for x in db_query(d, "SELECT id, name, condition, effect, example, counter, source, status FROM rita_ling_o_rule WHERE layer = 'morph' AND (pos = '' OR pos = ?) ORDER BY id", [pos]) { out.push(x) }
+  return out
+
+F3 lo_morph_code label:str r:map -> str ; emit the morphology assembler line from data returned by the word port
+  a = [label, str(r.get_or("lemma", "")), str(r.get_or("pos", "")), str(r.get_or("gram", ""))]
+  gm = r.get_or("grammemes", {})
+  for k in gm.keys() { a.push(str(k) + "=" + str(gm[k])) }
+  if r.get_or("uncertain", false) { a.push("uncertain") }
+  return label + ": GRM " + a.join(", ")
+
+F4 lo_morph_parse d:any word:str context:str -> map ; school-plan morphology: lemma, part of speech, constant and variable features, rank, role and assembler code
+  exact = db_query(d, "SELECT word, lemma, pos, gram, case_code, number_code, gender_code, form_code, rank_name FROM rita_ling_o_form WHERE word = ? ORDER BY priority DESC LIMIT 1", [word])
+  if exact.len > 0 {
+  x = exact[0]
+  gm = {}
+  if str(x["case_code"]) != "" { gm["case"] = str(x["case_code"]) }
+  if str(x["number_code"]) != "" { gm["number"] = str(x["number_code"]) }
+  if str(x["gender_code"]) != "" { gm["gender"] = str(x["gender_code"]) }
+  if str(x["form_code"]) != "" { gm["form"] = str(x["form_code"]) }
+  raw = {lemma: str(x["lemma"]), pos: str(x["pos"]), gram: str(x["gram"]), grammemes: gm, exact: true, rank_name: str(x["rank_name"])}
+  r = F1(raw, d)
+  r["selected"] = true
+  out = {schema: "ling-o-morph/1", word: word, context: context, found: true, best: 0, readings: [r], rules: F2(d, str(x["pos"])), code: [F3("w1", r)]}
+  if context != "" { out["sentence"] = rita_port("sentence", {text: context}) }
+  return out
+  }
+  base = rita_port("word", {word: word})
+  found = base.len > 0
+  best = -1
+  if found { best = 0 }
+  out = {schema: "ling-o-morph/1", word: word, context: context, found: found, best: best, readings: [], rules: [], code: []}
+  n = 0
+  for raw in base {
+  r = F1(raw, d)
+  r["selected"] = n == best
+  out["readings"].push(r)
+  out["code"].push(F3("w" + str(n + 1), r))
+  n = n + 1
+  }
+  if !found {
+  low = word.lower().replace("ё", "е")
+  for rule in db_query(d, "SELECT ending, pos, gram FROM rita_ling_o_guess_rule ORDER BY priority DESC, LENGTH(ending) DESC", []) {
+  ending = str(rule["ending"])
+  if ending.len > 0 and low.len >= ending.len and low.slice(low.len - ending.len, low.len) == ending {
+  guessed = {lemma: low, pos: str(rule["pos"]), gram: str(rule["gram"]), grammemes: {}, uncertain: true, guessed: true}
+  guessed["grammemes"]["guess"] = ending
+  guessed = F1(guessed, d)
+  out["found"] = true
+  out["best"] = 0
+  out["readings"].push(guessed)
+  out["code"].push(F3("w1", guessed))
+  out["rules"] = F2(d, str(rule["pos"]))
+  return out
+  }
+  }
+  low = word.lower().replace("ё", "е")
+  guessed = {lemma: low, pos: "NOUN", gram: "unknown", grammemes: {}, uncertain: true, guessed: true}
+  guessed["grammemes"]["guess"] = "default"
+  out["found"] = true
+  out["best"] = 0
+  out["readings"].push(guessed)
+  out["code"].push(F3("w1", guessed))
+  return out
+  }
+  pos = ""
+  if best >= 0 and best < out["readings"].len { pos = str(out["readings"][best].get_or("pos", "")) }
+  out["rules"] = F2(d, pos)
+  if context != "" { out["sentence"] = rita_port("sentence", {text: context}) }
+  return out
+
+F5 m_lo_morph_parse ctx:map -> map ; conversation adapter for the word morphology layer
+  d = ctx.get_or("db", "")
+  if str(d) == "" { return {} }
+  q = db_open(str(d))
+  return F4(q, str(ctx.get_or("word", "")), str(ctx.get_or("context", "")))
+
+F6 lo_forms d:any lemma:str -> list ; enumerate every grammatical slot for the lemma through the word port; an absent form stays a question mark and carries the applicable rule ids
+  analyses = rita_port("word", {word: lemma})
+  pos = ""
+  if analyses.len > 0 { pos = str(analyses[0].get_or("pos", "")) }
+  if pos == "" { return [{lemma: lemma, status: "unknown", form: "?", forms: []}] }
+  slots = db_query(d, "SELECT gram, name FROM rita_ling_o_infl_slot WHERE pos = ? ORDER BY n", [pos])
+  out = []
+  for slot in slots {
+  gram = str(slot["gram"])
+  answer = rita_port("word", {lemma: lemma, gram: gram})
+  form = ""
+  if answer.has("form") { form = str(answer["form"]) }
+  rules = []
+  for rule in db_query(d, "SELECT id, gram FROM rita_ling_o_infl_rule WHERE (pos = '' OR pos = ?) ORDER BY id", [pos]) {
+  rg = str(rule["gram"])
+  if rg == "" or rg == gram or (rg.len > 0 and gram.slice(0, rg.len) == rg) { rules.push(str(rule["id"])) }
+  }
+  if str(form) == "" { out.push({lemma: lemma, pos: pos, gram: gram, name: str(slot["name"]), form: "?", status: "missing", rules: rules}) }
+  else { out.push({lemma: lemma, pos: pos, gram: gram, name: str(slot["name"]), form: str(form), status: "port", rules: rules}) }
+  }
+  return out

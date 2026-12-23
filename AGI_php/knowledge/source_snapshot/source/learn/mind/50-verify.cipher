@@ -1,0 +1,40 @@
+@ mind_verify.php
+A c_pick
+A c_context
+F1 vf_claims reply:str -> list ; проверяемые утверждения ответа о годах: «X родился в Y году», «X умер в Y году» (цепочка проверки CoVe: выделить факты ответа)
+  out = []
+  m = regex_find("[А-ЯЁ][а-яё]+( [А-ЯЁ][а-яё]+)* (родил(ся|ась)|умер(ла)?) в [0-9]{3,4}", reply)
+  if m != "" {
+  nm = regex_find("^[А-ЯЁ][а-яё]+( [А-ЯЁ][а-яё]+)*", m)
+  p = "born"
+  if regex_find("умер", m) != "" { p = "died" }
+  out.push({name: nm, p: p, y: int(regex_find("[0-9]{3,4}$", m))})
+  }
+  return out
+T F1("Михаил Юрьевич Лермонтов родился в 1814 году.") = [{name: "Михаил Юрьевич Лермонтов", p: "born", y: 1814}]
+F2 m_verify ctx:map -> map ; модуль мышления стадии reply (Chain-of-Verification): год в ответе — и в утверждении собеседника — сверяется с офлайн-базой; расхождение — честная пометка или поправка
+  r = str(ctx.get_or("reply", ""))
+  tx = str(ctx.get_or("text", ""))
+  mine = false
+  cs = F1(r)
+  if regex_find("[?]", tx) == "" and F1(tx).len > 0 {
+  cs = F1(tx)
+  mine = true
+  }
+  if cs.len == 0 { return {} }
+  path = rita_var() + "wikidata-ru.sqlite"
+  if !file_exists(path) { return {} }
+  g = db_open(path)
+  cx = c_context(str(ctx.get_or("db", "")), str(ctx.get_or("session", "")))
+  for c in cs {
+  it = c_pick(g, [str(c["name"])], cx)
+  if it.has("q") {
+  y = db_query(g, "SELECT y FROM yr WHERE q = ? AND p = ? LIMIT 1", [str(it["q"]), str(c["p"])])
+  if y.len > 0 and int(y[0]["y"]) != int(c["y"]) {
+  if mine { return {reply: "Не совсем: по моей базе " + str(c["name"]) + " — " + str(y[0]["y"]) + " год, а не " + str(c["y"]) + ".", note: "проверка: утверждение собеседника"} }
+  return {reply: r + " (Проверила по базе: там указан " + str(y[0]["y"]) + " год — возможно, ошибка в одном из источников.)", note: "проверка: расхождение"}
+  }
+  if y.len > 0 and mine { return {reply: "Верно: по моей базе тоже " + str(y[0]["y"]) + " год.", note: "проверка: подтверждено"} }
+  }
+  }
+  return {note: "проверка: совпало"}

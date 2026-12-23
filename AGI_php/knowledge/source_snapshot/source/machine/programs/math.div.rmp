@@ -1,0 +1,25 @@
+prog math.div 1          ; целое деление вычитанием — эталон команды div (a ≥ 0, b > 0)
+kind base
+in   a:int b:int
+out  q:int
+reads -
+writes -
+budget 1000000 8
+        cmp   b 0
+        jgt   go
+        fail  "b_not_positive"
+go:     cmp   a 0
+        jlt   neg
+        mov   q 0
+        mov   r1 a
+loop:   cmp   r1 b
+        jlt   done
+        sub   r1 r1 b
+        add   q q 1
+        jmp   loop
+done:   ret
+neg:    fail  "a_negative"
+test t17_5 {"a":17,"b":5}
+expect t17_5 {"q":3}
+test t4_9 {"a":4,"b":9}
+expect t4_9 {"q":0}

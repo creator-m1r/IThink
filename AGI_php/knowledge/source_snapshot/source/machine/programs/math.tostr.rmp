@@ -1,0 +1,34 @@
+prog math.tostr 1        ; десятичная запись целого — эталон команды tostr
+kind base
+in   v:int
+out  s:str
+reads -
+writes -
+budget 2000 64
+        mov   s ""
+        mov   r1 v
+        cmp   r1 0
+        jnz   sign
+        mov   s "0"
+        ret
+sign:   mov   r3 0              ; 1 — число отрицательное (признак сравнения ещё от cmp r1 0)
+        jgt   digits
+        mov   r3 1
+        sub   r1 0 r1
+digits: mod   r2 r1 10
+        add   r2 r2 48          ; код цифры «0» — 48
+        chr   r4 r2
+        concat s r4 s
+        div   r1 r1 10
+        cmp   r1 0
+        jgt   digits
+        cmp   r3 1
+        jnz   end
+        concat s "-" s
+end:    ret
+test t0 {"v":0}
+expect t0 {"s":"0"}
+test t507 {"v":507}
+expect t507 {"s":"507"}
+test tneg {"v":-42}
+expect tneg {"s":"-42"}

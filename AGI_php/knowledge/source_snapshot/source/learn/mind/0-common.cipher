@@ -1,0 +1,158 @@
+@ mind_common.php
+F1 c_fail reply:str -> bool ; общая проверка (свёртка библиотеки, D-558m): ответ ядра — неудача (не знает, не поняла, не хватает смысла, такого нет, не её задача, не умеет, не может представить)
+  return regex_find("(не знаю|не поняла|не хватает|такого нет|что именно нужно понять|не моя задача|не умею|не могу это представить|пока не знаю)", reply.lower()) != ""
+T F1("Этого я пока не знаю: в моей картине мира такого нет.") = true
+T F1("Не знаю: это не моя задача.") = true
+T F1("Север — сторона света.") = false
+F2 c_stems text:str -> list ; основы значимых слов (общий слой контекста, D-570m): слова от четырёх букв без служебных, основа — первые пять букв
+  stop = " этот этого этой эти это такое такой такая когда потому чтобы который которая которые было были была есть быть очень если после перед через между только тоже также можно нужно надо сейчас теперь где куда откуда почему зачем сколько какой какая какое какие расскажи скажи напиши знаешь пожалуйста привет спасибо "
+  out = []
+  for w in text.lower().replace("ё", "е").split(" ") {
+  x = regex_find("[а-яa-z]+", w)
+  if x.len >= 4 and stop.index(" " + x + " ") < 0 {
+  if x.len > 5 { x = x.slice(0, 5) }
+  out.push(x)
+  }
+  }
+  return out
+T F2("Мы гуляли по берегу моря") = ["гулял", "берег", "моря"]
+F3 c_context db:str session:str -> map ; модель контекста (общий слой, по образцу многоголового внимания по всему окну, ALiBi и KV-кэша): каналы-головы — сказанное человеком (rita_talk_said, затухание ×0,85), ответы Риты, сводка давнего разговора, профиль интересов, увлечения и работа, соседи по графу — с весами голов из rita_ctx_head; считается один раз на реплику (кэш rita_talk_ctx)
+  out = {}
+  if db == "" { return out }
+  d = db_open(db)
+  db_exec(d, "CREATE TABLE IF NOT EXISTS rita_talk_ctx (session TEXT PRIMARY KEY, n INTEGER, ctx TEXT)", [])
+  said = db_query(d, "SELECT name FROM sqlite_master WHERE name = 'rita_talk_said'", []).len > 0
+  nsaid = 0
+  if said { nsaid = int(db_query(d, "SELECT COALESCE(MAX(n), 0) AS m FROM rita_talk_said WHERE session = ?", [session])[0]["m"]) }
+  cc = db_query(d, "SELECT n, ctx FROM rita_talk_ctx WHERE session = ?", [session])
+  if cc.len > 0 and int(cc[0]["n"]) == nsaid and nsaid > 0 { return json_decode(str(cc[0]["ctx"])) }
+  hw = F9(d)
+  f = 1.0
+  if said {
+  for r in db_query(d, "SELECT text FROM rita_talk_said WHERE session = ? ORDER BY n DESC LIMIT 40 OFFSET 1", [session]) {
+  for s in F2(str(r["text"])) { out[s] = float(out.get_or(s, 0.0)) + f * float(hw["said"]) }
+  f = f * 0.85
+  }
+  }
+  f = 1.0
+  for r in db_query(d, "SELECT input, reply FROM rita_episode WHERE session = ? ORDER BY turn DESC LIMIT 40", [session]) {
+  if !said {
+  for s in F2(str(r["input"])) { out[s] = float(out.get_or(s, 0.0)) + f * float(hw["said"]) }
+  }
+  for s in F2(str(r["reply"])) { out[s] = float(out.get_or(s, 0.0)) + f * float(hw["reply"]) }
+  f = f * 0.85
+  }
+  if db_query(d, "SELECT name FROM sqlite_master WHERE name = 'rita_talk_summary'", []).len > 0 {
+  for r in db_query(d, "SELECT stem, w FROM rita_talk_summary WHERE session = ?", [session]) { out[str(r["stem"])] = float(out.get_or(str(r["stem"]), 0.0)) + float(hw["summary"]) * float(r["w"]) }
+  }
+  person = "person:" + session
+  if db_query(d, "SELECT name FROM sqlite_master WHERE name = 'rita_talk_interest'", []).len > 0 {
+  top = db_query(d, "SELECT stem, w FROM rita_talk_interest WHERE person = ? ORDER BY w DESC LIMIT 60", [person])
+  mx = 1.0
+  if top.len > 0 { mx = float(top[0]["w"]) }
+  for r in top { out[str(r["stem"])] = float(out.get_or(str(r["stem"]), 0.0)) + float(hw["profile"]) * float(r["w"]) / mx }
+  }
+  for r in db_query(d, "SELECT k, v FROM rita_personal WHERE person = ?", [person]) {
+  v = str(r["v"])
+  if str(r["k"]) == "likes" {
+  for c in json_decode(v) {
+  for h in db_query(d, "SELECT c.head FROM rita_concept c WHERE c.id = ? UNION SELECT p.head FROM rita_relation rl JOIN rita_concept p ON p.id = rl.obj WHERE rl.subj = ? AND rl.rel = 'is_a'", [str(c), str(c)]) {
+  for s in F2(str(h["head"])) { out[s] = float(out.get_or(s, 0.0)) + float(hw["likes"]) }
+  }
+  }
+  } else {
+  if str(r["k"]) == "job" {
+  for s in F2(v) { out[s] = float(out.get_or(s, 0.0)) + float(hw["job"]) }
+  }
+  }
+  }
+  out = F7(d, out, float(hw["graph"]))
+  db_exec(d, "REPLACE INTO rita_talk_ctx (session, n, ctx) VALUES (?, ?, ?)", [session, nsaid, json_encode(out)])
+  return out
+F9 c_heads d:any -> map ; веса голов модели контекста — данные (rita_ctx_head), не код: их можно учить по исходам
+  db_exec(d, "CREATE TABLE IF NOT EXISTS rita_ctx_head (head TEXT PRIMARY KEY, w REAL)", [])
+  db_exec(d, "INSERT OR IGNORE INTO rita_ctx_head (head, w) VALUES ('said', 1.0), ('reply', 0.4), ('summary', 0.6), ('profile', 0.8), ('likes', 2.0), ('job', 1.5), ('graph', 0.5)", [])
+  out = {}
+  for r in db_query(d, "SELECT head, w FROM rita_ctx_head", []) { out[str(r["head"])] = float(r["w"]) }
+  return out
+F4 c_rel text:str ctx:map -> float ; уместность варианта в контексте (общий слой; по образцу Леска/GlossBERT и BM25): сумма весов его основ в контексте, умноженных на редкость основы (IDF), каждая основа один раз
+  seen = {}
+  v = 0.0
+  for s in F2(text) {
+  if !seen.has(s) and ctx.has(s) {
+  seen[s] = 1
+  v = v + float(ctx[s]) * F6(s)
+  }
+  }
+  return v
+T F4("узкая полоса суши у берега", {}) = 0.0
+F5 c_pick g:any names:list ctx:map -> map ; объект офлайн-базы среди одноимённых (общий слой): известность (число связей) и уместность описания и рода в контексте разговора и интересов; без служебных и перенаправлений
+  best = {}
+  bs = -1.0
+  for nm in names {
+  for r in db_query(g, "SELECT i.q, i.label, i.descr, (SELECT count(*) FROM rel WHERE rel.q = i.q) AS n FROM item i WHERE i.label = ? AND i.descr IS NOT NULL AND i.descr <> '' AND i.descr NOT LIKE '%Викимедиа%' AND i.descr NOT LIKE '%страница значений%' AND i.descr NOT LIKE '%перенаправление%' ORDER BY n DESC LIMIT 8", [str(nm)]) {
+  isa = ""
+  for x in db_query(g, "SELECT it.label FROM rel JOIN item it ON it.q = rel.o WHERE rel.q = ? AND rel.p IN ('is_a', 'subclass') LIMIT 3", [str(r["q"])]) { isa = isa + " " + str(x["label"]) }
+  sc = log(1.0 + float(r["n"])) * 0.3 + F4(str(r["descr"]) + " " + isa, ctx)
+  if sc > bs {
+  bs = sc
+  best = {q: str(r["q"]), label: str(r["label"]), descr: str(r["descr"]), rel: F4(str(r["descr"]) + " " + isa, ctx)}
+  }
+  }
+  }
+  return best
+F6 c_idf s:str -> float ; редкость основы (IDF, как в BM25; внимание моделей так же гасит частые слова): log(N / частота слов с этой основой) по языковой модели Риты, от 0,1 до 1
+  path = rita_var() + "lang.sqlite"
+  if !file_exists(path) { return 1.0 }
+  r = db_query(db_open(path), "SELECT COALESCE(SUM(n), 0) AS f FROM uni WHERE w >= ? AND w < ?", [s, s + "я"])
+  f = float(r[0]["f"])
+  v = log(600000.0 / (f + 1.0)) / log(600000.0)
+  if v < 0.1 { v = 0.1 }
+  return v
+F7 c_expand d:any ctx:map gw:float -> map ; расширение контекста соседями по картине мира (аналог эмбеддингов: «парикмахер» близок к «ножницы», «салон»): для 15 самых весомых основ — понятия с этой основой и их соседи по связям, с половинным весом
+  ks = []
+  for k in ctx.keys() {
+  w = str(int(float(ctx[k]) * 1000.0))
+  while w.len < 9 { w = "0" + w }
+  ks.push(w + "|" + str(k))
+  }
+  ks.sort()
+  ks.reverse()
+  out = ctx
+  n = 0
+  for x in ks {
+  if n < 15 {
+  st = regex_find("[^|]+$", str(x))
+  wt = float(ctx[st]) * gw
+  for c in db_query(d, "SELECT id FROM rita_concept WHERE head >= ? AND head < ? AND id LIKE 'obj:%' LIMIT 2", [st, st + "я"]) {
+  for nb in db_query(d, "SELECT DISTINCT p.head FROM rita_relation r JOIN rita_concept p ON p.id = r.obj WHERE r.subj = ? AND r.rel IN ('is_a', 'has_part', 'part_of', 'uses_tool', 'works_in', 'used_for', 'made_of', 'has_quality', 'needs', 'lives_in') LIMIT 12", [str(c["id"])]) {
+  for s2 in F2(str(nb["head"])) {
+  if float(out.get_or(s2, 0.0)) < wt { out[s2] = wt }
+  }
+  }
+  }
+  n = n + 1
+  }
+  }
+  return out
+F8 c_softmax xs:list -> list ; оценки вариантов → вероятности (softmax, как нормировка внимания): уверенность лучшего — для решения «отвечать или уточнить»
+  if xs.len == 0 { return [] }
+  mx = float(xs[0])
+  for x in xs {
+  if float(x) > mx { mx = float(x) }
+  }
+  es = []
+  sm = 0.0
+  for x in xs {
+  e = exp(float(x) - mx)
+  es.push(e)
+  sm = sm + e
+  }
+  out = []
+  for e in es { out.push(float(e) / sm) }
+  return out
+T F8([0.0, 0.0]) = [0.5, 0.5]
+F10 c_payload text:str -> bool ; реплика — команда над данными после двоеточия («исправь ошибки: …», «Текст: … Вопрос: …», «напиши функцию по примерам: …»): слова данных — не речь собеседника, модули реплики их не толкуют
+  return regex_find("^(?i)(исправь|поправь|выдели|найди|назови|определи|оцени|сколько|расставь|отсортируй|упорядочь|расположи|перескажи|кратко|коротко|текст|продолжи|допиши|напиши функци|напиши программ|сделай функци|составь план|о ч[её]м (этот )?текст)[^:]{0,60}:", text) != ""
+T F10("Исправь ошибки: превет как дила") = true
+T F10("привет, как дела") = false

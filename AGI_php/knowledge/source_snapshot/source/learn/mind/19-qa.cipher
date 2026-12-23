@@ -1,0 +1,63 @@
+@ mind_qa.php
+F1 qa_stems text:str -> map ; основы значимых слов реплики (буквы от трёх, без служебных): основа — слово без двух последних букв, не короче четырёх
+  stop = " что кто где когда как какой какая какое какие почему зачем сколько это такое такой такая ли ты мне меня тебя тебе мой твой его её она они был была было или для при над под без про через если чтобы потому также тоже уже ещё еще очень "
+  out = {}
+  for w in text.lower().replace("ё", "е").split(" ") {
+  x = regex_find("[а-яa-z0-9]+", w)
+  if x.len >= 3 and stop.index(" " + x + " ") < 0 {
+  st = x
+  if x.len > 5 { st = x.slice(0, x.len - 2) } else { if x.len == 5 { st = x.slice(0, 4) } }
+  out[st] = 1
+  }
+  }
+  return out
+T F1("Сколько лап у кошки?") = {лап: 1, кошк: 1}
+T F1("сколько лап у кошка") = {лап: 1, кошк: 1}
+F2 qa_sim a:map b:map -> float ; сходство вопросов (Жаккар по основам): общих основ к объединению
+  if a.len == 0 or b.len == 0 { return 0.0 }
+  common = 0
+  for k in a.keys() {
+  if b.has(k) { common = common + 1 }
+  }
+  return float(common) / float(a.len + b.len - common)
+T F2({a: 1, b: 1}, {a: 1, b: 1}) = 1.0
+T F2({a: 1, b: 1}, {a: 1, c: 1}) = 0.333
+F3 qa_fail reply:str -> bool ; ответ Риты — неудача (не знает или не поняла)
+  return regex_find("(не знаю|не поняла|не хватает части смысла|такого нет|Что именно нужно понять|пока не знаю)", reply) != ""
+F4 qa_statement text:str -> bool ; реплика — объяснение, а не вопрос, не поправка и не вежливость: без вопроса, от трёх слов
+  t = text.trim()
+  if regex_find("[?]$", t) != "" { return false }
+  if regex_find("^(?i)(кто|что|где|когда|как|почему|зачем|сколько|какой|какая|какое|какие|чем|чей|откуда|куда|ли|разве|нет|да|спасибо|привет|пока|ладно|хорошо|ок)([ ,.!]|$)", t) != "" { return false }
+  if regex_find("^(?i)(назови|расскажи|скажи|напиши|переведи|придумай|посоветуй|объясни|покажи|найди|посчитай|сделай|помоги|перечисли|приведи|опиши|сравни|дай|давай|можешь|могла бы|пожалуйста|продолжай|перескажи)([ ,.!]|$)", t) != "" { return false }
+  return t.split(" ").len >= 3
+T F4("Юг — сторона света, противоположная северу") = true
+T F4("что такое юг?") = false
+T F4("да, верно") = false
+T F4("назови синоним слова большой") = false
+F5 m_qa ctx:map -> map ; модуль мышления стадии reply (instruction tuning по образцу Alpaca/Self-Instruct, план 93, 2.3): после неудачи объяснение собеседника — пара «вопрос → ответ»; похожий вопрос (сходство основ ≥ 0,6) при неудаче ядра — выученный ответ
+  dbp = str(ctx.get_or("db", ""))
+  if dbp == "" { return {} }
+  d = db_open(dbp)
+  db_exec(d, "CREATE TABLE IF NOT EXISTS rita_talk_qa (question TEXT PRIMARY KEY, answer TEXT, n INTEGER, wp INTEGER DEFAULT 0, wn INTEGER DEFAULT 0, source TEXT, at TEXT)", [])
+  text = str(ctx.get_or("text", ""))
+  reply = str(ctx.get_or("reply", ""))
+  prev = db_query(d, "SELECT input, reply FROM rita_episode WHERE session = ? AND input <> ? ORDER BY turn DESC LIMIT 1", [str(ctx.get_or("session", "")), text])
+  if prev.len > 0 and F3(str(prev[0]["reply"])) and F4(text) and !F4(str(prev[0]["input"])) and str(prev[0]["input"]).split(" ").len >= 2 {
+  q = str(prev[0]["input"]).trim()
+  db_exec(d, "INSERT INTO rita_talk_qa (question, answer, n, source, at) VALUES (?, ?, 1, 'talk', datetime('now')) ON CONFLICT (question) DO UPDATE SET answer = excluded.answer, n = n + 1, at = excluded.at", [q, text.trim()])
+  if F3(reply) { return {reply: "Спасибо, запомнила: на вопрос «" + q + "» — «" + text.trim() + "».", note: "пара вопрос-ответ"} }
+  return {note: "пара вопрос-ответ"}
+  }
+  if !F3(reply) { return {} }
+  s = F1(text)
+  best = ""
+  bs = 0.0
+  for r in db_query(d, "SELECT question, answer FROM rita_talk_qa WHERE wn <= wp + 1 ORDER BY at DESC LIMIT 500", []) {
+  v = F2(s, F1(str(r["question"])))
+  if v > bs {
+  bs = v
+  best = str(r["answer"])
+  }
+  }
+  if bs < 0.6 { return {} }
+  return {reply: "Мне объясняли так: «" + best + "»", note: "ответ из пар вопрос-ответ"}

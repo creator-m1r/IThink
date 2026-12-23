@@ -1,0 +1,40 @@
+@ mind_star.php
+A st_solve
+A st_nums
+F1 sr_task text:str reply:str -> bool ; реплика — задача (не меньше двух чисел с единицами и вопрос «найдите / какова / чему равна …»), а ядро не дало ответа
+  if regex_find("(?i)(найди|найдите|определи|определите|каков|какова|каково|какую|какой|сколько|чему рав|вычисли)", text) == "" { return false }
+  n = 0
+  for x in st_nums(text) {
+  if str(x["u"]) != "" { n = n + 1 }
+  }
+  if n < 2 { return false }
+  return regex_find("^Ответ", reply) == ""
+T F1("Сила 40 Н на плече 0,3 м уравновешена силой на плече 0,6 м. Найдите эту силу.", "Нет, рычаг — не сила") = true
+T F1("Какова сила?", "Ответ: 3 Н") = false
+F2 m_star ctx:map -> map ; модуль мышления стадии reply (самообучение по задачнику, STaR, план 93, 2.6): задачу, которую ядро не решило, решить по правилу, выученному из учебных задач с ответами (подпись — единицы данных и искомой)
+  text = str(ctx.get_or("text", ""))
+  reply = str(ctx.get_or("reply", ""))
+  if !F1(text, reply) {
+  sc = F3(ctx, text, reply)
+  return sc
+  }
+  dbp = str(ctx.get_or("db", ""))
+  if dbp == "" { return {} }
+  r = st_solve(dbp, text)
+  if !r.has("v") { return {} }
+  v = float(r["v"])
+  s = str(round(v * 1000.0) / 1000.0).replace(".", ",")
+  if v == float(int(v)) { s = str(int(v)) }
+  return {reply: "Ответ: " + s + " " + str(r["unit"]) + ". Решила по правилу, которое вывела сама из задачника по ответам учебных задач (" + str(r["sig"]) + ": " + str(r["expr"]) + ", где x — числа задачи по порядку единиц).", note: "STaR: " + str(r["sig"])}
+F3 sr_consist ctx:map text:str reply:str -> map ; самосогласованность (по образцу self-consistency: ответ разными путями): ядро решило задачу — сверить с выученным правилом; расхождение — честная пометка, совпадение — без изменений
+  if regex_find("^Ответ", reply) == "" { return {} }
+  dbp = str(ctx.get_or("db", ""))
+  if dbp == "" { return {} }
+  r = st_solve(dbp, text)
+  if !r.has("v") { return {} }
+  core = regex_find("-?[0-9]+([,.][0-9]+)?", regex_find("^Ответ[^0-9-]*-?[0-9]+([,.][0-9]+)?", reply)).replace(",", ".")
+  if core == "" { return {} }
+  a = float(core)
+  b = float(r["v"])
+  if abs(a - b) <= abs(b) * 0.03 + 0.001 { return {note: "самосогласованность: совпало"} }
+  return {reply: reply + " (Другим путём — по правилу, выученному из задачника, — получается " + str(b).replace(".", ",") + " " + str(r["unit"]) + ": ответы расходятся, проверь условие.)", note: "самосогласованность: расхождение"}

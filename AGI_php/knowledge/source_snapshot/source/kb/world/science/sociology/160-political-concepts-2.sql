@@ -1,0 +1,107 @@
+-- Политология: демократия, политические процессы и формы участия.
+-- Метка строк — source = 'world:sociology/160'. События, история и параметры не добавляются.
+-- Источники: Большая российская энциклопедия, статьи «Демократия», «Конституционализм»,
+-- «Правовое государство», «Политический плюрализм», «Политический протест»; учебник обществознания, 9 класс.
+
+DELETE FROM rita_concept WHERE source = 'world:sociology/160';
+DELETE FROM rita_relation WHERE source = 'world:sociology/160';
+DELETE FROM rita_essence WHERE source = 'world:sociology/160';
+DELETE FROM rita_domain_member WHERE source = 'world:sociology/160';
+
+REPLACE INTO rita_concept (id, class, head, mods, tail, gender, status, source, rev, note_ru) VALUES
+  ('obj:democratic_regime', 'object', 'режим', 'демократический', '', 'm', 'kb', 'world:sociology/160', 'kb', NULL),
+  ('obj:constitutionalism', 'object', 'конституционализм', '', '', 'm', 'kb', 'world:sociology/160', 'kb', NULL),
+  ('obj:rule_of_law', 'object', 'верховенство', '', 'закон:gen_sg', 'n', 'kb', 'world:sociology/160', 'kb', NULL),
+  ('obj:nation_state', 'object', 'государство', 'национальный', '', 'n', 'kb', 'world:sociology/160', 'kb', NULL),
+  ('obj:political_pluralism', 'object', 'плюрализм', 'политический', '', 'm', 'kb', 'world:sociology/160', 'kb', NULL),
+  ('obj:political_ideology', 'object', 'идеология', 'политический', '', 'f', 'kb', 'world:sociology/160', 'kb', NULL),
+  ('obj:political_agitation', 'object', 'агитация', 'политический', '', 'f', 'kb', 'world:sociology/160', 'kb', NULL),
+  ('obj:political_protest', 'object', 'протест', 'политический', '', 'm', 'kb', 'world:sociology/160', 'kb', NULL),
+  ('obj:civil_disobedience', 'object', 'неповиновение', 'гражданский', '', 'n', 'kb', 'world:sociology/160', 'kb', NULL),
+  ('obj:political_polarization', 'object', 'поляризация', 'политический', '', 'f', 'kb', 'world:sociology/160', 'kb', NULL),
+  ('obj:political_consensus', 'object', 'консенсус', 'политический', '', 'm', 'kb', 'world:sociology/160', 'kb', NULL),
+  ('obj:political_compromise', 'object', 'компромисс', 'политический', '', 'm', 'kb', 'world:sociology/160', 'kb', NULL),
+  ('obj:political_crisis', 'object', 'кризис', 'политический', '', 'm', 'kb', 'world:sociology/160', 'kb', NULL),
+  ('obj:political_revolution', 'object', 'революция', 'политический', '', 'f', 'kb', 'world:sociology/160', 'kb', NULL),
+  ('obj:political_violence', 'object', 'насилие', 'политический', '', 'n', 'kb', 'world:sociology/160', 'kb', NULL),
+  ('obj:political_patronage', 'object', 'патронаж', 'политический', '', 'm', 'kb', 'world:sociology/160', 'kb', NULL),
+  ('obj:political_corruption', 'object', 'коррупция', 'политический', '', 'f', 'kb', 'world:sociology/160', 'kb', NULL),
+  ('obj:political_public_sphere', 'object', 'сфера', 'публичный политический', '', 'f', 'kb', 'world:sociology/160', 'kb', NULL);
+
+REPLACE INTO rita_relation (subj, rel, obj, qty, n, status, source, rev) VALUES
+  ('obj:democratic_regime', 'is_a', 'obj:political_regime', NULL, 1, 'kb', 'world:sociology/160', 'kb'),
+  ('obj:constitutionalism', 'is_a', 'obj:notion', NULL, 1, 'kb', 'world:sociology/160', 'kb'),
+  ('obj:rule_of_law', 'is_a', 'obj:order', NULL, 1, 'kb', 'world:sociology/160', 'kb'),
+  ('obj:nation_state', 'is_a', 'obj:state', NULL, 1, 'kb', 'world:sociology/160', 'kb'),
+  ('obj:political_pluralism', 'is_a', 'obj:notion', NULL, 1, 'kb', 'world:sociology/160', 'kb'),
+  ('obj:political_ideology', 'is_a', 'obj:ideology', NULL, 1, 'kb', 'world:sociology/160', 'kb'),
+  ('obj:political_agitation', 'is_a', 'obj:activity', NULL, 1, 'kb', 'world:sociology/160', 'kb'),
+  ('obj:political_protest', 'is_a', 'obj:activity', NULL, 1, 'kb', 'world:sociology/160', 'kb'),
+  ('obj:civil_disobedience', 'is_a', 'obj:activity', NULL, 1, 'kb', 'world:sociology/160', 'kb'),
+  ('obj:political_polarization', 'is_a', 'obj:notion', NULL, 1, 'kb', 'world:sociology/160', 'kb'),
+  ('obj:political_consensus', 'is_a', 'obj:notion', NULL, 1, 'kb', 'world:sociology/160', 'kb'),
+  ('obj:political_compromise', 'is_a', 'obj:notion', NULL, 1, 'kb', 'world:sociology/160', 'kb'),
+  ('obj:political_crisis', 'is_a', 'obj:notion', NULL, 1, 'kb', 'world:sociology/160', 'kb'),
+  ('obj:political_revolution', 'is_a', 'obj:activity', NULL, 1, 'kb', 'world:sociology/160', 'kb'),
+  ('obj:political_violence', 'is_a', 'obj:activity', NULL, 1, 'kb', 'world:sociology/160', 'kb'),
+  ('obj:political_patronage', 'is_a', 'obj:notion', NULL, 1, 'kb', 'world:sociology/160', 'kb'),
+  ('obj:political_corruption', 'is_a', 'obj:activity', NULL, 1, 'kb', 'world:sociology/160', 'kb'),
+  ('obj:political_public_sphere', 'is_a', 'obj:notion', NULL, 1, 'kb', 'world:sociology/160', 'kb');
+
+REPLACE INTO rita_essence (concept, n, kind, rel, obj, note_ru, source) VALUES
+  ('obj:democratic_regime', 1, 'essential', 'is_a', 'obj:political_regime', 'демократический режим — политический порядок, при котором граждане участвуют в формировании и контроле публичной власти', 'world:sociology/160 — Большая российская энциклопедия, статья «Демократия»'),
+  ('obj:democratic_regime', 2, 'fact', 'fact', '', 'Для демократического режима характерны политический плюрализм, выборы и признание политических прав граждан.', 'world:sociology/160 — учебник обществознания, 9 класс'),
+  ('obj:constitutionalism', 1, 'essential', 'is_a', 'obj:notion', 'конституционализм — политико-правовой принцип ограничения публичной власти конституцией и правами человека', 'world:sociology/160 — Большая российская энциклопедия, статья «Конституционализм»'),
+  ('obj:constitutionalism', 2, 'fact', 'fact', '', 'Конституционализм предполагает разделение властей и связанность органов власти правом.', 'world:sociology/160 — учебник обществознания, 9 класс'),
+  ('obj:rule_of_law', 1, 'essential', 'is_a', 'obj:order', 'верховенство закона — правовой порядок, при котором государственные органы и граждане действуют в пределах закона', 'world:sociology/160 — Большая российская энциклопедия, статья «Правовое государство»'),
+  ('obj:rule_of_law', 2, 'fact', 'fact', '', 'Верховенство закона требует равенства всех перед законом и судебной защиты прав.', 'world:sociology/160 — учебник обществознания, 9 класс'),
+  ('obj:nation_state', 1, 'essential', 'is_a', 'obj:state', 'национальное государство — государство, которое связывает политическую организацию территории с общей национальной идентичностью населения', 'world:sociology/160 — Большая российская энциклопедия, статья «Национальное государство»'),
+  ('obj:nation_state', 2, 'fact', 'fact', '', 'Национальное государство может включать людей разных этнических и культурных групп.', 'world:sociology/160 — учебник обществознания, 9 класс'),
+  ('obj:political_pluralism', 1, 'essential', 'is_a', 'obj:notion', 'политический плюрализм — признание многообразия политических интересов, организаций и взглядов', 'world:sociology/160 — Большая российская энциклопедия, статья «Политический плюрализм»'),
+  ('obj:political_pluralism', 2, 'fact', 'fact', '', 'Политический плюрализм допускает конкуренцию партий и общественных объединений в рамках закона.', 'world:sociology/160 — учебник обществознания, 9 класс'),
+  ('obj:political_ideology', 1, 'essential', 'is_a', 'obj:ideology', 'политическая идеология — система идей и ценностей, объясняющая политическую жизнь и предлагающая цели общественного развития', 'world:sociology/160 — Большая российская энциклопедия, статья «Политическая идеология»'),
+  ('obj:political_ideology', 2, 'fact', 'fact', '', 'Политическая идеология может влиять на программы партий и политические решения.', 'world:sociology/160 — учебник обществознания, 9 класс'),
+  ('obj:political_agitation', 1, 'essential', 'is_a', 'obj:activity', 'политическая агитация — деятельность по распространению идей и призывов для убеждения людей в политических вопросах', 'world:sociology/160 — учебник обществознания, 9 класс'),
+  ('obj:political_agitation', 2, 'fact', 'fact', '', 'Политическая агитация может проводиться во время избирательных кампаний.', 'world:sociology/160 — учебник обществознания, 9 класс'),
+  ('obj:political_protest', 1, 'essential', 'is_a', 'obj:activity', 'политический протест — публичное выражение несогласия с решениями или курсом органов власти', 'world:sociology/160 — Большая российская энциклопедия, статья «Политический протест»'),
+  ('obj:political_protest', 2, 'fact', 'fact', '', 'Политический протест может проходить в форме собраний, шествий, петиций или забастовок в рамках закона.', 'world:sociology/160 — учебник обществознания, 9 класс'),
+  ('obj:civil_disobedience', 1, 'essential', 'is_a', 'obj:activity', 'гражданское неповиновение — сознательный публичный отказ выполнять отдельные требования власти для выражения протеста против них', 'world:sociology/160 — Большая российская энциклопедия, статья «Гражданское неповиновение»'),
+  ('obj:civil_disobedience', 2, 'fact', 'fact', '', 'Гражданское неповиновение обычно описывают как ненасильственную форму политического протеста.', 'world:sociology/160 — учебник обществознания, 9 класс'),
+  ('obj:political_polarization', 1, 'essential', 'is_a', 'obj:notion', 'политическая поляризация — усиление идейного и политического разделения общества на противостоящие группы', 'world:sociology/160 — учебник обществознания, 9 класс'),
+  ('obj:political_polarization', 2, 'fact', 'fact', '', 'Политическая поляризация может затруднять достижение согласия между участниками политики.', 'world:sociology/160 — учебник обществознания, 9 класс'),
+  ('obj:political_consensus', 1, 'essential', 'is_a', 'obj:notion', 'политический консенсус — согласие участников политики по основным правилам или решениям', 'world:sociology/160 — учебник обществознания, 9 класс'),
+  ('obj:political_consensus', 2, 'fact', 'fact', '', 'Политический консенсус не требует полного совпадения взглядов по всем вопросам.', 'world:sociology/160 — учебник обществознания, 9 класс'),
+  ('obj:political_compromise', 1, 'essential', 'is_a', 'obj:notion', 'политический компромисс — соглашение участников политики, основанное на взаимных уступках', 'world:sociology/160 — учебник обществознания, 9 класс'),
+  ('obj:political_compromise', 2, 'fact', 'fact', '', 'Политический компромисс позволяет согласовать частично различающиеся интересы.', 'world:sociology/160 — учебник обществознания, 9 класс'),
+  ('obj:political_crisis', 1, 'essential', 'is_a', 'obj:notion', 'политический кризис — острое состояние политической системы, при котором нарушается обычное принятие и исполнение решений', 'world:sociology/160 — учебник обществознания, 9 класс'),
+  ('obj:political_crisis', 2, 'fact', 'fact', '', 'Политический кризис может сопровождаться конфликтом институтов и снижением доверия к власти.', 'world:sociology/160 — учебник обществознания, 9 класс'),
+  ('obj:political_revolution', 1, 'essential', 'is_a', 'obj:activity', 'политическая революция — глубокое и быстрое преобразование политического строя, сопровождаемое сменой основных институтов власти', 'world:sociology/160 — Большая российская энциклопедия, статья «Революция»'),
+  ('obj:political_revolution', 2, 'fact', 'fact', '', 'Политическая революция изменяет устройство власти и может приводить к смене политического режима.', 'world:sociology/160 — учебник обществознания, 9 класс'),
+  ('obj:political_violence', 1, 'essential', 'is_a', 'obj:activity', 'политическое насилие — применение физической силы или угрозы ею для достижения политической цели', 'world:sociology/160 — Большая российская энциклопедия, статья «Политическое насилие»'),
+  ('obj:political_violence', 2, 'fact', 'fact', '', 'Политическое насилие может использоваться государственными и негосударственными участниками.', 'world:sociology/160 — учебник обществознания, 9 класс'),
+  ('obj:political_patronage', 1, 'essential', 'is_a', 'obj:notion', 'политический патронаж — покровительство, при котором политическая поддержка обменивается на персональные услуги или доступ к ресурсам', 'world:sociology/160 — Большая российская энциклопедия, статья «Патронаж»'),
+  ('obj:political_patronage', 2, 'fact', 'fact', '', 'Политический патронаж строится на неформальной зависимости между покровителем и зависимым участником.', 'world:sociology/160 — учебник обществознания, 9 класс'),
+  ('obj:political_corruption', 1, 'essential', 'is_a', 'obj:activity', 'политическая коррупция — использование публичной власти или должности в личных или групповых интересах вопреки праву', 'world:sociology/160 — Большая российская энциклопедия, статья «Коррупция»'),
+  ('obj:political_corruption', 2, 'fact', 'fact', '', 'Политическая коррупция подрывает равенство граждан и доверие к публичным институтам.', 'world:sociology/160 — учебник обществознания, 9 класс'),
+  ('obj:political_public_sphere', 1, 'essential', 'is_a', 'obj:notion', 'публичная политическая сфера — пространство открытого обсуждения общественных проблем и действий власти', 'world:sociology/160 — учебник обществознания, 9 класс'),
+  ('obj:political_public_sphere', 2, 'fact', 'fact', '', 'В политической публичной сфере граждане и организации формулируют интересы и обсуждают общие решения.', 'world:sociology/160 — учебник обществознания, 9 класс');
+
+REPLACE INTO rita_domain_member (domain, concept, source) VALUES
+  ('dom:science.sociology', 'obj:democratic_regime', 'world:sociology/160'),
+  ('dom:science.sociology', 'obj:constitutionalism', 'world:sociology/160'),
+  ('dom:science.sociology', 'obj:rule_of_law', 'world:sociology/160'),
+  ('dom:science.sociology', 'obj:nation_state', 'world:sociology/160'),
+  ('dom:science.sociology', 'obj:political_pluralism', 'world:sociology/160'),
+  ('dom:science.sociology', 'obj:political_ideology', 'world:sociology/160'),
+  ('dom:science.sociology', 'obj:political_agitation', 'world:sociology/160'),
+  ('dom:science.sociology', 'obj:political_protest', 'world:sociology/160'),
+  ('dom:science.sociology', 'obj:civil_disobedience', 'world:sociology/160'),
+  ('dom:science.sociology', 'obj:political_polarization', 'world:sociology/160'),
+  ('dom:science.sociology', 'obj:political_consensus', 'world:sociology/160'),
+  ('dom:science.sociology', 'obj:political_compromise', 'world:sociology/160'),
+  ('dom:science.sociology', 'obj:political_crisis', 'world:sociology/160'),
+  ('dom:science.sociology', 'obj:political_revolution', 'world:sociology/160'),
+  ('dom:science.sociology', 'obj:political_violence', 'world:sociology/160'),
+  ('dom:science.sociology', 'obj:political_patronage', 'world:sociology/160'),
+  ('dom:science.sociology', 'obj:political_corruption', 'world:sociology/160'),
+  ('dom:science.sociology', 'obj:political_public_sphere', 'world:sociology/160');

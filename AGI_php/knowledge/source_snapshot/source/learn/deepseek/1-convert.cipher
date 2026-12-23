@@ -1,0 +1,241 @@
+@ ds_convert.php
+F1 ds_header path:str -> map ; заголовок файла safetensors: 8 байт длины (little-endian), затем JSON «имя тензора → тип, форма, смещения»; поле __base — где начинаются данные
+  n = u64le(read_bytes(path, 0, 8), 0)
+  h = json_decode(read_bytes(path, 8, n))
+  h["__base"] = 8 + n
+  return h
+F2 ds_layer name:str -> int ; номер слоя из имени тензора model.layers.N.…; вне слоёв — -1
+  p = name.split(".")
+  if p.len > 2 and p[1] == "layers" { return int(p[2]) }
+  return -1
+F3 ds_kind name:str -> str ; роль тензора: веса, множители блоков FP8 (scale), поправка маршрутизатора (bias), нормировка (norm)
+  if name.ends("weight_scale_inv") { return "scale" }
+  if name.ends("bias") { return "bias" }
+  if name.has("layernorm") or name.ends("norm.weight") { return "norm" }
+  return "weight"
+F4 ds_expert name:str -> int ; номер эксперта MoE из имени …mlp.experts.N.…; общий и плотный слой — -1
+  p = name.split(".")
+  i = 0
+  while i < p.len - 1 {
+  if p[i] == "experts" { return int(p[i + 1]) }
+  i += 1
+  }
+  return -1
+F5 ds_main out:str -> any ; главная база знаний out/ds.sqlite: настройки, словарь, слияния BPE, части сети (в какой базе их нейроны), связи частей, перенесённые файлы
+  make_dir(out)
+  d = db_open(out + "/ds.sqlite")
+  db_exec(d, "CREATE TABLE IF NOT EXISTS ds_config (k TEXT PRIMARY KEY, v TEXT)", [])
+  db_exec(d, "CREATE TABLE IF NOT EXISTS ds_vocab (id INTEGER PRIMARY KEY, token TEXT)", [])
+  db_exec(d, "CREATE TABLE IF NOT EXISTS ds_merge (rank INTEGER PRIMARY KEY, pair TEXT)", [])
+  db_exec(d, "CREATE TABLE IF NOT EXISTS ds_pretok (step INTEGER PRIMARY KEY, pattern TEXT, behavior TEXT)", [])
+  db_exec(d, "CREATE TABLE IF NOT EXISTS ds_special (id INTEGER PRIMARY KEY, content TEXT)", [])
+  db_exec(d, "CREATE TABLE IF NOT EXISTS ds_part (name TEXT PRIMARY KEY, layer INTEGER, expert INTEGER, kind TEXT, dtype TEXT, neurons INTEGER, inputs INTEGER, bytes INTEGER, sha256 TEXT, scale_sha256 TEXT, db TEXT, shard TEXT)", [])
+  db_exec(d, "CREATE TABLE IF NOT EXISTS ds_link (parent TEXT, role TEXT, child TEXT, PRIMARY KEY (parent, role))", [])
+  db_exec(d, "CREATE TABLE IF NOT EXISTS ds_shard (name TEXT PRIMARY KEY, bytes INTEGER, sha256 TEXT, tensors INTEGER, data_bytes INTEGER, db TEXT)", [])
+  return d
+F6 ds_know out:str dbname:str -> any ; база нейронов одного файла out/<dbname>: нейрон — строка (часть, номер, его значения по входам, его множители FP8); значения без входов (нормировки, поправки) — ds_value
+  make_dir(out + "/db")
+  b = db_open(out + "/" + dbname)
+  db_exec(b, "CREATE TABLE IF NOT EXISTS ds_neuron (part TEXT, idx INTEGER, w BLOB, s BLOB, PRIMARY KEY (part, idx))", [])
+  db_exec(b, "CREATE TABLE IF NOT EXISTS ds_value (name TEXT PRIMARY KEY, dtype TEXT, data BLOB)", [])
+  return b
+F7 ds_links d:any name:str -> int ; связи частей сети по имени: model —layers→ model.layers —3→ model.layers.3 —mlp→ … (как связи понятий у Риты: родитель, роль, потомок)
+  p = name.split(".")
+  cur = p[0]
+  n = 0
+  for i in 1..p.len {
+  nxt = cur + "." + p[i]
+  db_exec(d, "REPLACE INTO ds_link (parent, role, child) VALUES (?, ?, ?)", [cur, p[i], nxt])
+  cur = nxt
+  n += 1
+  }
+  return n
+F8 ds_neurons d:any b:any dbname:str name:str dtype:str shape:list src:str at:int nbytes:int sat:int sbytes:int shard:str -> int ; часть сети → нейроны: каждая строка весов — свой нейрон со своими значениями и своей строкой множителей блоков 128 (байты без изменений); часть — имя без «.weight»
+  part = name.replace(".weight", "")
+  rows = int(shape[0])
+  rb = nbytes // rows
+  srow = 0
+  if sbytes > 0 { srow = sbytes // ((rows + 127) // 128) }
+  hh = hash_new()
+  sh = hash_new()
+  sc = ""
+  if sbytes > 0 {
+  sc = read_bytes(src, sat, sbytes)
+  hash_add(sh, sc)
+  }
+  step = max(1, 16777216 // rb)
+  r = 0
+  while r < rows {
+  cnt = min(step, rows - r)
+  chunk = read_bytes(src, at + r * rb, cnt * rb)
+  hash_add(hh, chunk)
+  for i in 0..cnt {
+  srw = ""
+  if sbytes > 0 { srw = byte_slice(sc, ((r + i) // 128) * srow, srow) }
+  db_exec(b, "INSERT OR REPLACE INTO ds_neuron (part, idx, w, s) VALUES (?, ?, CAST(? AS BLOB), CAST(? AS BLOB))", [part, r + i, byte_slice(chunk, i * rb, rb), srw])
+  }
+  r += cnt
+  }
+  ssum = ""
+  if sbytes > 0 { ssum = hash_end(sh) }
+  db_exec(d, "REPLACE INTO ds_part (name, layer, expert, kind, dtype, neurons, inputs, bytes, sha256, scale_sha256, db, shard) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", [part, F2(name), F4(name), F3(name), dtype, rows, int(shape[1]), nbytes, hash_end(hh), ssum, dbname, shard])
+  F7(d, part)
+  return nbytes + sbytes
+F9 ds_value d:any b:any dbname:str name:str dtype:str shape:list src:str at:int nbytes:int shard:str -> int ; значения без входов (нормировка RMS, поправка маршрутизатора) — одной записью ds_value
+  data = read_bytes(src, at, nbytes)
+  db_exec(b, "REPLACE INTO ds_value (name, dtype, data) VALUES (?, ?, CAST(? AS BLOB))", [name, dtype, data])
+  db_exec(d, "REPLACE INTO ds_part (name, layer, expert, kind, dtype, neurons, inputs, bytes, sha256, scale_sha256, db, shard) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", [name, F2(name), F4(name), F3(name), dtype, 0, int(shape[0]), nbytes, hash_end(F10(data)), "", dbname, shard])
+  F7(d, name)
+  return nbytes
+F10 ds_hash_of data:str -> any ; хэш SHA-256 по части — для значений одной записью
+  hh = hash_new()
+  hash_add(hh, data)
+  return hh
+F11 ds_convert shard:str out:str -> str ; один файл Hugging Face → база знаний: нейроны частей с их значениями и множителями (тензор 3D/4D — строка на первый индекс, например на эксперта: запись меньше предела SQLite 1 ГБ), значения нормировок, связи частей; сверка: все байты файла учтены
+  name = base_name(shard)
+  dbname = "db/" + name.replace(".safetensors", "") + ".sqlite"
+  d = F5(out)
+  b = F6(out, dbname)
+  h = F1(shard)
+  base = int(h["__base"])
+  total = 0
+  count = 0
+  db_exec(b, "BEGIN", [])
+  db_exec(d, "BEGIN", [])
+  for k in h.keys() {
+  if k.ends("weight_scale_inv") and !h.has(k.replace("_scale_inv", "")) {
+  st = h[k]
+  sa = int(st["data_offsets"][0])
+  total += F9(d, b, dbname, k, str(st["dtype"]), st["shape"], shard, base + sa, int(st["data_offsets"][1]) - sa, name)
+  count += 1
+  }
+  if k != "__base" and k != "__metadata__" and !k.ends("weight_scale_inv") {
+  t = h[k]
+  a = int(t["data_offsets"][0])
+  nb = int(t["data_offsets"][1]) - a
+  got = 0
+  if t["shape"].len >= 2 {
+  sat = 0
+  sb = 0
+  if h.has(k + "_scale_inv") {
+  st = h[k + "_scale_inv"]
+  sat = base + int(st["data_offsets"][0])
+  sb = int(st["data_offsets"][1]) - int(st["data_offsets"][0])
+  count += 1
+  }
+  got = F8(d, b, dbname, k, str(t["dtype"]), t["shape"], shard, base + a, nb, sat, sb, name)
+  if got != nb + sb { return "fail " + k }
+  } else {
+  got = F9(d, b, dbname, k, str(t["dtype"]), t["shape"], shard, base + a, nb, name)
+  }
+  total += got
+  count += 1
+  }
+  }
+  size = file_size(shard)
+  if total != size - base { return "fail " + name + ": " + str(total) + " != " + str(size - base) }
+  db_exec(d, "REPLACE INTO ds_shard (name, bytes, sha256, tensors, data_bytes, db) VALUES (?, ?, ?, ?, ?, ?)", [name, size, sha256_file(shard), count, total, dbname])
+  db_exec(b, "COMMIT", [])
+  db_exec(d, "COMMIT", [])
+  fixed = F15(out)
+  return name + ": " + str(count) + " tensors, " + str(total) + " bytes, scales joined across files: " + str(fixed)
+F12 ds_config cfg:str out:str -> int ; настройки модели (config.json) → строки ds_config: устройство сети — данные, а не код
+  c = json_decode(read_text(cfg))
+  d = F5(out)
+  n = 0
+  for k in c.keys() {
+  db_exec(d, "REPLACE INTO ds_config (k, v) VALUES (?, ?)", [k, json_encode(c[k])])
+  n += 1
+  }
+  return n
+F13 ds_vocab tok:str out:str -> int ; правила токенизатора как данные: словарь (токен → номер), слияния BPE по рангу, особые токены, образцы разбиения текста по порядку
+  j = json_decode(read_text(tok))
+  v = j["model"]["vocab"]
+  d = F5(out)
+  db_exec(d, "BEGIN", [])
+  n = 0
+  for t in v.keys() {
+  db_exec(d, "REPLACE INTO ds_vocab (id, token) VALUES (?, ?)", [int(v[t]), str(t)])
+  n += 1
+  }
+  for a in j["added_tokens"] {
+  db_exec(d, "REPLACE INTO ds_vocab (id, token) VALUES (?, ?)", [int(a["id"]), str(a["content"])])
+  db_exec(d, "REPLACE INTO ds_special (id, content) VALUES (?, ?)", [int(a["id"]), str(a["content"])])
+  n += 1
+  }
+  st = 0
+  for pt in j["pre_tokenizer"]["pretokenizers"] {
+  if str(pt["type"]) == "Split" {
+  db_exec(d, "REPLACE INTO ds_pretok (step, pattern, behavior) VALUES (?, ?, ?)", [st, str(pt["pattern"]["Regex"]), str(pt["behavior"])])
+  st += 1
+  }
+  }
+  r = 0
+  for m in j["model"]["merges"] {
+  mt = json_encode(m)
+  txt = str(m)
+  if mt.starts("[") { txt = F16(json_decode(mt)) }
+  db_exec(d, "REPLACE INTO ds_merge (rank, pair) VALUES (?, ?)", [r, txt])
+  r += 1
+  }
+  db_exec(d, "COMMIT", [])
+  return n
+F14 ds_from_blocks old:str out:str tmp:str -> str ; перенос уже записанного блоками файла (old/ds.sqlite + old/db) в нейроны: байты части собираются во временный файл и идут тем же путём, что из Hugging Face
+  o = db_open(old + "/ds.sqlite")
+  d = F5(out)
+  total = 0
+  count = 0
+  for sh in db_query(o, "SELECT name, bytes, sha256, tensors, data_bytes, db FROM ds_shard", []) {
+  shard = str(sh["name"])
+  dbname = str(sh["db"])
+  ob = db_open(old + "/" + dbname)
+  b = F6(out, dbname)
+  db_exec(b, "BEGIN", [])
+  db_exec(d, "BEGIN", [])
+  for t in db_query(o, "SELECT name, dtype, shape, bytes FROM ds_tensor WHERE shard = ? AND kind != 'scale'", [shard]) {
+  nm = str(t["name"])
+  write_bytes(tmp, "")
+  for r in db_query(ob, "SELECT data FROM ds_block WHERE name = ? ORDER BY row0", [nm]) { append_bytes(tmp, str(r["data"])) }
+  shape = json_decode(str(t["shape"]))
+  got = 0
+  if shape.len == 2 {
+  sb = 0
+  for s in db_query(o, "SELECT bytes FROM ds_tensor WHERE name = ?", [nm + "_scale_inv"]) { sb = int(s["bytes"]) }
+  if sb > 0 {
+  for r in db_query(ob, "SELECT data FROM ds_block WHERE name = ? ORDER BY row0", [nm + "_scale_inv"]) { append_bytes(tmp, str(r["data"])) }
+  count += 1
+  }
+  got = F8(d, b, dbname, nm, str(t["dtype"]), shape, tmp, 0, int(t["bytes"]), int(t["bytes"]), sb, shard)
+  } else {
+  got = F9(d, b, dbname, nm, str(t["dtype"]), shape, tmp, 0, int(t["bytes"]), shard)
+  }
+  total += got
+  count += 1
+  }
+  db_exec(d, "REPLACE INTO ds_shard (name, bytes, sha256, tensors, data_bytes, db) VALUES (?, ?, ?, ?, ?, ?)", [shard, int(sh["bytes"]), str(sh["sha256"]), int(sh["tensors"]), int(sh["data_bytes"]), dbname])
+  db_exec(b, "COMMIT", [])
+  db_exec(d, "COMMIT", [])
+  }
+  remove_file(tmp)
+  return str(count) + " tensors, " + str(total) + " bytes"
+F15 ds_join_scales out:str -> int ; множители FP8, оказавшиеся в другом файле, чем их нейроны: когда в базе есть и часть FP8 без множителей, и значение <часть>.weight_scale_inv — строка множителей своего блока 128 дописывается каждому нейрону; итог — сколько частей соединено
+  d = F5(out)
+  n = 0
+  for p in db_query(d, "SELECT name, neurons, db FROM ds_part WHERE dtype = 'F8_E4M3' AND neurons > 0 AND scale_sha256 = ''", []) {
+  sc = db_query(d, "SELECT db FROM ds_part WHERE name = ?", [str(p["name"]) + ".weight_scale_inv"])
+  if sc.len > 0 {
+  sv = db_query(db_open(out + "/" + str(sc[0]["db"])), "SELECT data FROM ds_value WHERE name = ?", [str(p["name"]) + ".weight_scale_inv"])
+  data = str(sv[0]["data"])
+  rows = int(p["neurons"])
+  srow = byte_len(data) // ((rows + 127) // 128)
+  b = db_open(out + "/" + str(p["db"]))
+  db_exec(b, "BEGIN", [])
+  for i in 0..rows { db_exec(b, "UPDATE ds_neuron SET s = CAST(? AS BLOB) WHERE part = ? AND idx = ?", [byte_slice(data, (i // 128) * srow, srow), str(p["name"]), i]) }
+  db_exec(b, "COMMIT", [])
+  db_exec(d, "UPDATE ds_part SET scale_sha256 = ? WHERE name = ?", [hash_end(F10(data)), str(p["name"])])
+  n += 1
+  }
+  }
+  return n
+F16 ds_pair m:list -> str ; слияние BPE, записанное парой-списком ["a", "b"] (новый формат tokenizer.json) → строка «a b»
+  return m.join(" ")

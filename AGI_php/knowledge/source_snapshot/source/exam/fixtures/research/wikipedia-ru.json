@@ -1,0 +1,17 @@
+{
+  "provider": "wikipedia-ru",
+  "recorded_at": "2026-11-14",
+  "queries": {
+    "клапан": [
+      {"title": "Клапан", "locator": "https://ru.wikipedia.org/wiki/Клапан", "snippet": "Клапан — устройство для управления потоком среды.", "kind": "wiki"},
+      {"title": "Обратный клапан", "locator": "https://ru.wikipedia.org/wiki/Обратный_клапан", "snippet": "Обратный клапан пропускает среду в одном направлении.", "kind": "wiki"}
+    ],
+    "клапан характеристики": [
+      {"title": "Клапан", "locator": "https://ru.wikipedia.org/wiki/Клапан", "snippet": "Клапан — устройство для управления потоком среды.", "kind": "wiki"},
+      {"title": "Запорная арматура", "locator": "https://ru.wikipedia.org/wiki/Запорная_арматура", "snippet": "Запорная арматура: виды, параметры и применение.", "kind": "wiki"}
+    ],
+    "default": [
+      {"title": "Арматура трубопроводная", "locator": "https://ru.wikipedia.org/wiki/Арматура_трубопроводная", "snippet": "Трубопроводная арматура и её виды.", "kind": "wiki"}
+    ]
+  }
+}

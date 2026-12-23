@@ -1,0 +1,39 @@
+@ ds_routes.php
+F1 rb_open out:str -> any ; книга маршрутов out/routes.sqlite: шпаргалки (тема, текст), слова шпаргалки, маршрут каждого слова в каждом слое экспертов (8 экспертов по порядку силы)
+  b = db_open(out + "/routes.sqlite")
+  db_exec(b, "CREATE TABLE IF NOT EXISTS ds_crib (sess TEXT PRIMARY KEY, topic TEXT, text TEXT, tokens INTEGER)", [])
+  db_exec(b, "CREATE TABLE IF NOT EXISTS ds_crib_tok (sess TEXT, pos INTEGER, token INTEGER, PRIMARY KEY (sess, pos))", [])
+  db_exec(b, "CREATE TABLE IF NOT EXISTS ds_route (sess TEXT, layer INTEGER, pos INTEGER, rank INTEGER, expert INTEGER, weight REAL, PRIMARY KEY (sess, layer, pos, rank))", [])
+  return b
+F2 rb_crib out:str sess:str topic:str text:str ids:list -> int ; записать шпаргалку и её слова до прохода сети
+  b = F1(out)
+  db_exec(b, "REPLACE INTO ds_crib (sess, topic, text, tokens) VALUES (?, ?, ?, ?)", [sess, topic, text, ids.len])
+  for i in 0..ids.len { db_exec(b, "REPLACE INTO ds_crib_tok (sess, pos, token) VALUES (?, ?, ?)", [sess, i, int(ids[i])]) }
+  return ids.len
+F3 rb_topics out:str minlift:float -> int ; связи «эксперт — тема» из книги: доля выборов эксперта в теме против его доли во всех темах (подъём); подъём ≥ minlift — связь в базу знаний ds_route_link (слой, эксперт, тема, выборов, подъём)
+  b = F1(out)
+  d = db_open(out + "/ds.sqlite")
+  db_exec(d, "CREATE TABLE IF NOT EXISTS ds_route_link (layer INTEGER, expert INTEGER, topic TEXT, picks INTEGER, share REAL, lift REAL, PRIMARY KEY (layer, expert, topic))", [])
+  db_exec(d, "DELETE FROM ds_route_link", [])
+  n = 0
+  for r in db_query(b, "SELECT r.layer AS layer, r.expert AS expert, c.topic AS topic, count(*) AS picks, (SELECT count(*) FROM ds_route r2 JOIN ds_crib c2 ON c2.sess = r2.sess WHERE r2.layer = r.layer AND c2.topic = c.topic) AS topic_all, (SELECT count(*) FROM ds_route r3 WHERE r3.layer = r.layer AND r3.expert = r.expert) AS expert_all, (SELECT count(*) FROM ds_route r4 WHERE r4.layer = r.layer) AS layer_all FROM ds_route r JOIN ds_crib c ON c.sess = r.sess GROUP BY r.layer, r.expert, c.topic", []) {
+  share = float(r["picks"]) / float(r["topic_all"])
+  base = float(r["expert_all"]) / float(r["layer_all"])
+  lift = share / base
+  if lift >= minlift and int(r["picks"]) >= 3 {
+  db_exec(d, "REPLACE INTO ds_route_link (layer, expert, topic, picks, share, lift) VALUES (?, ?, ?, ?, ?, ?)", [int(r["layer"]), int(r["expert"]), str(r["topic"]), int(r["picks"]), share, lift])
+  n += 1
+  }
+  }
+  return n
+F4 rb_report out:str k:int -> str ; кратко: по каждой теме и слою — k экспертов с наибольшим подъёмом
+  d = db_open(out + "/ds.sqlite")
+  res = ""
+  for t in db_query(d, "SELECT DISTINCT topic, layer FROM ds_route_link ORDER BY layer, topic", []) {
+  line = "слой " + str(t["layer"]) + " · " + str(t["topic"]) + ":"
+  for r in db_query(d, "SELECT expert, lift, picks FROM ds_route_link WHERE topic = ? AND layer = ? ORDER BY lift DESC LIMIT ?", [str(t["topic"]), int(t["layer"]), k]) {
+  line += " e" + str(r["expert"]) + " ×" + str(round(float(r["lift"]) * 10) / 10.0) + " (" + str(r["picks"]) + ")"
+  }
+  res += line + "\n"
+  }
+  return res

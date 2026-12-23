@@ -1,0 +1,147 @@
+CREATE TABLE IF NOT EXISTS rita_rule_link (
+  id       VARCHAR(40) PRIMARY KEY,
+  from_code VARCHAR(60) NOT NULL,
+  relation VARCHAR(12) NOT NULL,
+  to_code  VARCHAR(60) NOT NULL,
+  cond     VARCHAR(200) NOT NULL DEFAULT '',
+  why      VARCHAR(200) NOT NULL DEFAULT '',
+  standard VARCHAR(60) NOT NULL DEFAULT '',
+  sure     INTEGER NOT NULL DEFAULT 0,
+  verified INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE TABLE IF NOT EXISTS rita_design_domain (
+  domain VARCHAR(40) PRIMARY KEY,
+  kind VARCHAR(12) NOT NULL,
+  title VARCHAR(120) NOT NULL,
+  goals VARCHAR(200) NOT NULL,
+  note VARCHAR(300) NOT NULL DEFAULT ''
+);
+CREATE TABLE IF NOT EXISTS rita_design_var (
+  domain VARCHAR(40) NOT NULL,
+  var VARCHAR(30) NOT NULL,
+  kind VARCHAR(8) NOT NULL,
+  title VARCHAR(120) NOT NULL,
+  unit VARCHAR(12) NOT NULL DEFAULT '',
+  options VARCHAR(200) NOT NULL DEFAULT '',
+  dflt VARCHAR(30) NOT NULL DEFAULT '',
+  PRIMARY KEY (domain, var)
+);
+CREATE TABLE IF NOT EXISTS rita_design_calc (
+  id VARCHAR(40) PRIMARY KEY,
+  domain VARCHAR(40) NOT NULL,
+  var VARCHAR(30) NOT NULL,
+  n INTEGER NOT NULL DEFAULT 0,
+  expr VARCHAR(300) NOT NULL DEFAULT '',
+  code VARCHAR(60) NOT NULL DEFAULT '',
+  part VARCHAR(8) NOT NULL DEFAULT '',
+  snap VARCHAR(60) NOT NULL DEFAULT '',
+  cond VARCHAR(200) NOT NULL DEFAULT '',
+  why VARCHAR(200) NOT NULL,
+  source VARCHAR(120) NOT NULL,
+  sure INTEGER NOT NULL DEFAULT 0,
+  verified INTEGER NOT NULL DEFAULT 0
+);
+CREATE TABLE IF NOT EXISTS rita_design_limit (
+  id VARCHAR(40) PRIMARY KEY,
+  domain VARCHAR(40) NOT NULL,
+  lhs VARCHAR(200) NOT NULL,
+  op VARCHAR(2) NOT NULL,
+  rhs VARCHAR(200) NOT NULL,
+  cond VARCHAR(200) NOT NULL DEFAULT '',
+  why VARCHAR(200) NOT NULL,
+  source VARCHAR(120) NOT NULL
+);
+CREATE TABLE IF NOT EXISTS rita_design_child (
+  domain VARCHAR(40) NOT NULL,
+  n INTEGER NOT NULL,
+  child VARCHAR(40) NOT NULL,
+  prefix VARCHAR(20) NOT NULL,
+  map VARCHAR(300) NOT NULL DEFAULT '',
+  cond VARCHAR(200) NOT NULL DEFAULT '',
+  why VARCHAR(200) NOT NULL DEFAULT '',
+  PRIMARY KEY (domain, n)
+);
+CREATE TABLE IF NOT EXISTS rita_design_emit (
+  domain VARCHAR(40) NOT NULL,
+  n INTEGER NOT NULL,
+  cond VARCHAR(200) NOT NULL DEFAULT '',
+  each VARCHAR(40) NOT NULL DEFAULT '',
+  line VARCHAR(400) NOT NULL,
+  PRIMARY KEY (domain, n)
+);
+CREATE TABLE IF NOT EXISTS rita_design_probe (
+  domain VARCHAR(40) NOT NULL,
+  n INTEGER NOT NULL,
+  given VARCHAR(400) NOT NULL,
+  expect VARCHAR(400) NOT NULL,
+  tol REAL NOT NULL DEFAULT 0.02,
+  why VARCHAR(200) NOT NULL DEFAULT '',
+  PRIMARY KEY (domain, n)
+);
+
+REPLACE INTO rita_rule_link (id, from_code, relation, to_code, cond, why, standard, sure) VALUES
+('dl1-1-001','format.base_series','requires','format.preserve_ratio','','Базовый ряд нельзя искажать при размещении','ГОСТ 2.301 / ISO 216',1),
+('dl1-1-002','format.preserve_ratio','requires','format.no_stretch','','Единый масштаб сохраняет пропорции изображения','ГОСТ 2.302 / ISO 5455',1),
+('dl1-1-003','format.margin_reserve','requires','frame.keep_inside','','Поля должны оставаться внутри рабочей области','ГОСТ 2.301 / ISO 5457',1),
+('dl1-1-004','frame.visible_bounds','requires','frame.keep_inside','','Рабочие границы не могут выйти за рамку','ГОСТ 2.301 / ISO 5457',1),
+('dl1-1-005','frame.title_block_reserved','requires','frame.keep_inside','','Надпись не должна пересекать внутреннюю рамку','ГОСТ 2.104 / ISO 5457',1),
+('dl1-1-006','format.title_block_position','requires','frame.title_block_reserved','','Положение надписи требует зарезервированной области','ГОСТ 2.104',1),
+('dl1-1-007','format.single_sheet','requires','frame.title_block_reserved','count=1','Один лист должен вместить надпись','ГОСТ 2.301 / ISO 5457',0),
+('dl1-1-008','format.rotate','requires','format.preserve_ratio','','Поворот меняет положение, но не пропорции','ГОСТ 2.301 / ISO 216',1),
+('dl1-1-009','format.landscape','overrides','format.portrait','orient=landscape','Альбомная ориентация заменяет книжную','ГОСТ 2.301 / ISO 5457',1),
+('dl1-1-010','format.portrait','overrides','format.landscape','orient=portrait','Книжная ориентация заменяет альбомную','ГОСТ 2.301 / ISO 5457',1),
+('dl1-1-011','format.landscape','conflicts','format.portrait','orient=landscape','Две ориентации листа несовместимы','ГОСТ 2.301 / ISO 5457',1),
+('dl1-1-012','format.portrait','conflicts','format.landscape','orient=portrait','Две ориентации листа несовместимы','ГОСТ 2.301 / ISO 5457',1),
+('dl1-1-013','scale.designation','requires','scale.retain','scale<1:1','Запись масштаба не меняет действительные размеры','ГОСТ 2.302 / ГОСТ 2.307',1),
+('dl1-1-014','scale.designation','requires','scale.retain','scale>1:1','Запись масштаба не меняет действительные размеры','ГОСТ 2.302 / ГОСТ 2.307',1),
+('dl1-1-015','scale.separate_for_detail','requires','scale.designation','view=detail','Отдельный масштаб должен быть обозначен','ГОСТ 2.302 / ISO 5455',1),
+('dl1-1-016','scale.same_for_views','requires','format.no_stretch','count>1','Общие виды сохраняют единое соотношение','ГОСТ 2.302 / ISO 5455',1),
+('dl1-1-017','scale.choose_smallest','requires','scale.full','size<=210;format=A4','Выбор начинается с натурального масштаба','ГОСТ 2.302',0),
+('dl1-1-018','scale.choose_smallest','requires','scale.full','size<=297;format=A3','Выбор начинается с натурального масштаба','ГОСТ 2.302',0),
+('dl1-1-019','scale.fit_views','requires','format.margin_reserve','count=1','Компоновка учитывает рабочее поле листа','ГОСТ 2.301 / ISO 5457',0),
+('dl1-1-020','scale.prefer_format','requires','format.margin_reserve','scale<1:1;format=A4','Новый формат также требует полей','ГОСТ 2.301 / ISO 5457',0),
+('dl1-1-021','scale.full','conflicts','scale.reduce','','Натуральный и уменьшающий масштабы не выбираются вместе','ГОСТ 2.302',1),
+('dl1-1-022','scale.full','conflicts','scale.enlarge','','Натуральный и увеличивающий масштабы не выбираются вместе','ГОСТ 2.302',1),
+('dl1-1-023','scale.reduce','conflicts','scale.enlarge','','Уменьшение и увеличение являются разными режимами','ГОСТ 2.302',1),
+('dl1-1-024','line.dimension','requires','line.thickness.thin','','Размерная линия должна быть тонкой','ГОСТ 2.303 / ISO 128-2',1),
+('dl1-1-025','line.extension','requires','line.dimension','','Выносная линия относится к размерной записи','ГОСТ 2.307 / ISO 129-1',1),
+('dl1-1-026','line.leader','requires','line.thickness.thin','','Выноска выполняется тонкой линией','ГОСТ 2.303 / ISO 128-2',1),
+('dl1-1-027','line.center','requires','line.thickness.thin','','Осевая линия относится к тонкой графике','ГОСТ 2.303 / ISO 128-2',1),
+('dl1-1-028','line.shaft_axis','requires','line.center','','Ось вала строится осевой линией','ГОСТ 2.303 / ISO 128-2',1),
+('dl1-1-029','line.circle_center','requires','line.center','','Центр окружности задаётся осевыми линиями','ГОСТ 2.303 / ISO 128-2',1),
+('dl1-1-030','line.symmetry','requires','line.center','symmetric=yes','Плоскость симметрии показывается осевой линией','ГОСТ 2.303 / ISO 128-2',1),
+('dl1-1-031','line.section_contour','requires','line.thick.continuous','view=section|cut','Контур разреза остаётся основной линией','ГОСТ 2.303 / ISO 128-2',1),
+('dl1-1-032','line.hatch_boundary','requires','line.thin.continuous','','Граница штриховки выполняется тонко','ГОСТ 2.306 / ISO 128-2',0),
+('dl1-1-033','line.sheet_border','requires','frame.visible_bounds','place=title_block','Рамка определяет границу рабочего поля','ГОСТ 2.301 / ISO 5457',1),
+('dl1-1-034','line.thickness.thin','requires','line.thickness.base','','Тонкая толщина вычисляется от основной S','ГОСТ 2.303 / ISO 128-2',1),
+('dl1-1-035','line.thickness.same_object','requires','line.thickness.base','','Одна деталь использует один ряд S','ГОСТ 2.303 / ISO 128-2',1),
+('dl1-1-036','font.dimension_numbers','requires','font.sizes','place=dimension','Размерное число выбирается из ряда высот','ГОСТ 2.304 / ISO 3098',1),
+('dl1-1-037','font.dimension_numbers','requires','font.dimension_orientation','place=dimension','Высота и ориентация образуют одну надпись','ГОСТ 2.307 / ISO 129-1',0),
+('dl1-1-038','font.title_block_main','requires','font.sizes','place=title_block','Основная запись использует нормированный ряд','ГОСТ 2.304 / ISO 3098',1),
+('dl1-1-039','font.title_block_secondary','requires','font.sizes','place=title_block','Вторичная запись также выбирается из ряда','ГОСТ 2.304 / ISO 3098',1),
+('dl1-1-040','font.title_block_reduced_scale','requires','font.scale_independence','scale<1:1;place=title_block','Масштаб модели не уменьшает текст на листе','ГОСТ 2.304 / ISO 3098',1),
+('dl1-1-041','font.title_block_enlarged_scale','requires','font.scale_independence','scale>1:1;place=title_block','Масштаб модели не увеличивает текст на листе','ГОСТ 2.304 / ISO 3098',1),
+('dl1-1-042','font.sheet_consistency','requires','font.type','','Все надписи документа используют выбранный тип','ГОСТ 2.304 / ISO 3098',1),
+('dl1-1-043','font.single_fragment','requires','font.baseline','','Единый фрагмент выравнивается по базовой линии','ГОСТ 2.304 / ISO 3098',1),
+('dl1-1-044','font.title_block_a4','overrides','font.title_block_large','format=A4;place=title_block','Для A4 действует компактный подбор, не крупноформатный','ГОСТ 2.104 / ГОСТ 2.304',0),
+('dl1-1-045','font.stroke.type_a','conflicts','font.stroke.type_b','','В одном фрагменте выбирается один тип штриха','ГОСТ 2.304 / ISO 3098',1),
+('dl1-1-046','font.stroke.type_b','conflicts','font.stroke.type_a','','В одном фрагменте выбирается один тип штриха','ГОСТ 2.304 / ISO 3098',1),
+('dl1-1-047','hatch.line_type','requires','line.thin.continuous','','Линии штриховки являются тонкими сплошными','ГОСТ 2.306 / ISO 128-2',1),
+('dl1-1-048','hatch.line_crossing','requires','hatch.boundary','','Обрезка штриховки сохраняет контур области','ГОСТ 2.306 / ISO 128-50',1),
+('dl1-1-049','hatch.spacing_uniform','requires','hatch.spacing','','Равномерность требует выбранного шага','ГОСТ 2.306 / ISO 128-50',1),
+('dl1-1-050','hatch.same_part','requires','hatch.direction','','Согласованность детали требует общего направления','ГОСТ 2.306 / ISO 128-50',1),
+('dl1-1-051','hatch.same_part','requires','hatch.spacing','','Согласованность детали требует общего шага','ГОСТ 2.306 / ISO 128-50',1),
+('dl1-1-052','hatch.adjacent_direction','requires','hatch.direction','','Различие соседних деталей строится от направления','ГОСТ 2.306',1),
+('dl1-1-053','hatch.assembly','requires','hatch.adjacent_direction','doc=assembly','В разрезе сборки соседние детали различают штриховкой','ГОСТ 2.306 / ISO 128-50',1),
+('dl1-1-054','hatch.hole','requires','hatch.line_crossing','feature=hole','У отверстия штриховка обрывается по пустоте','ГОСТ 2.306 / ISO 128-50',1),
+('dl1-1-055','hatch.cavity','requires','hatch.line_crossing','feature=groove','Полость требует обрезки линий материала','ГОСТ 2.306 / ISO 128-50',1),
+('dl1-1-056','hatch.material_boundary','requires','hatch.boundary','','Граница материалов должна оставаться видимой','ГОСТ 2.306 / ISO 128-50',1),
+('dl1-1-057','hatch.scale','requires','hatch.spacing','scale<1:1','Шаг уменьшенного изображения проверяется на бумаге','ГОСТ 2.306 / ISO 128-50',1),
+('dl1-1-058','hatch.scale_enlarged','requires','hatch.spacing','scale>1:1','Шаг увеличенного изображения проверяется на бумаге','ГОСТ 2.306 / ISO 128-50',1),
+('dl1-1-059','hatch.format_small','requires','hatch.spacing','format=A4','Малый формат требует выбранного читаемого шага','ГОСТ 2.306 / ISO 128-50',1),
+('dl1-1-060','hatch.narrow_black','overrides','hatch.line_type','size<2','Чёрное упрощение заменяет обычные линии в узкой области','ГОСТ 2.306 / ISO 128-50',0),
+('dl1-1-061','hatch.rib_longitudinal','overrides','hatch.line_type','feature=rib;view=section','Непересечённое продольное ребро не штрихуется','ГОСТ 2.306',0),
+('dl1-1-062','hatch.shaft_longitudinal','overrides','hatch.line_type','part=shaft;view=section','Продольный вал оформляется без обычной штриховки','ГОСТ 2.306',0),
+('dl1-1-063','hatch.rib_longitudinal','conflicts','hatch.rib_transverse','feature=rib;view=section','Продольное и поперечное представления ребра взаимоисключаются','ГОСТ 2.306',0),
+('dl1-1-064','hatch.shaft_longitudinal','conflicts','hatch.shaft_transverse','part=shaft;view=section','Продольное и поперечное представления вала взаимоисключаются','ГОСТ 2.306',0);

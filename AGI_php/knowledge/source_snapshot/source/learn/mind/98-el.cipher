@@ -1,0 +1,221 @@
+@ mind_el.php
+A lg_norm
+A lg_rpn
+A bl_vars
+A bl_term
+A bl_equiv
+F1 el_norm signal:str -> str ; нормализовать трёхзначный сигнал: допустимы только 0, 1 и Z
+  s = str(signal).upper().trim()
+  if s == "0" { return "0" }
+  if s == "1" { return "1" }
+  return "Z"
+F2 el_gate3 op:str a:str b:str -> str ; трёхзначный вентиль по логике Клини: AND, OR, NOT, XOR, BUF
+  x = F1(a)
+  y = F1(b)
+  name = str(op).upper()
+  if name == "NOT" {
+  if x == "0" { return "1" }
+  if x == "1" { return "0" }
+  return "Z"
+  }
+  if name == "BUF" { return x }
+  if name == "AND" {
+  if x == "0" or y == "0" { return "0" }
+  if x == "1" and y == "1" { return "1" }
+  return "Z"
+  }
+  if name == "OR" {
+  if x == "1" or y == "1" { return "1" }
+  if x == "0" and y == "0" { return "0" }
+  return "Z"
+  }
+  if name == "XOR" {
+  if x == "Z" or y == "Z" { return "Z" }
+  if x == y { return "0" }
+  return "1"
+  }
+  return "Z"
+F3 el_pullup signal:str fallback:str -> str ; вход без сигнала читает заданное подтягивающее значение
+  if str(signal).trim() == "" { return F1(fallback) }
+  return F1(signal)
+F4 el_default d:any id:str name:str -> str ; значение подтяжки входа схемы из таблицы данных
+  rows = db_query(d, "SELECT pullup FROM rita_circuit_input WHERE circuit = ? AND name = ?", [id, name])
+  if rows.len > 0 { return F1(str(rows[0]["pullup"])) }
+  return "Z"
+F5 el_eval3 d:any id:str ins:map -> map ; вычислить схему rita_circuit с сигналами 0, 1, Z, не используя ck_eval
+  sig = {}
+  circuit = db_query(d, "SELECT inputs FROM rita_circuit WHERE id = ?", [id])
+  names = []
+  if circuit.len > 0 { names = str(circuit[0]["inputs"]).split(",") }
+  for name0 in names {
+  name = str(name0).trim()
+  sig[name] = el_pullup(str(ins.get_or(name, "")), F4(d, id, name))
+  }
+  for name0 in ins.keys() {
+  name = str(name0)
+  if !sig.has(name) { sig[name] = el_pullup(str(ins[name]), F4(d, id, name)) }
+  }
+  gates = db_query(d, "SELECT out, op, a, b FROM rita_circuit_gate WHERE circuit = ? ORDER BY ord", [id])
+  changed = true
+  pass = 0
+  while changed and pass < 16 {
+  changed = false
+  pass = pass + 1
+  for gate in gates {
+  a = el_pullup(str(sig.get_or(str(gate["a"]), "")), "Z")
+  b = el_pullup(str(sig.get_or(str(gate["b"]), "")), "Z")
+  value = el_gate3(str(gate["op"]), a, b)
+  output = str(gate["out"])
+  if !sig.has(output) or str(sig[output]) != value {
+  sig[output] = value
+  changed = true
+  }
+  }
+  }
+  return sig
+F6 el_schmitt d:any name:str level:int on:int off:int -> bool ; триггер Шмитта: включить на пороге on, выключить на пороге off, между ними удерживать состояние в rita_el_state
+  rows = db_query(d, "SELECT state FROM rita_el_state WHERE name = ?", [name])
+  state = false
+  if rows.len > 0 { state = int(rows[0]["state"]) == 1 }
+  if state and level <= off { state = false }
+  if !state and level >= on { state = true }
+  db_exec(d, "REPLACE INTO rita_el_state (name, state, level, at) VALUES (?, ?, ?, datetime('now'))", [name, int(state), level])
+  return state
+F7 el_debounce d:any key:str value:str -> bool ; подавить дребезг: первое значение или изменение создаёт событие, повтор подряд не создаёт
+  rows = db_query(d, "SELECT value FROM rita_el_debounce WHERE key = ?", [key])
+  fresh = rows.len == 0
+  if !fresh { fresh = str(rows[0]["value"]) != value }
+  db_exec(d, "REPLACE INTO rita_el_debounce (key, value, at) VALUES (?, ?, datetime('now'))", [key, value])
+  return fresh
+F8 el_watchdog d:any key:str progress:bool limit:int -> str ; сторож: продвижение сбрасывает счётчик, limit шагов без продвижения возвращают reset и начинают новый цикл
+  rows = db_query(d, "SELECT stalled FROM rita_el_watchdog WHERE key = ?", [key])
+  stalled = 0
+  if rows.len > 0 { stalled = int(rows[0]["stalled"]) }
+  if progress {
+  stalled = 0
+  db_exec(d, "REPLACE INTO rita_el_watchdog (key, stalled, at) VALUES (?, ?, datetime('now'))", [key, stalled])
+  return "ok"
+  }
+  stalled = stalled + 1
+  if stalled >= limit {
+  db_exec(d, "REPLACE INTO rita_el_watchdog (key, stalled, at) VALUES (?, ?, datetime('now'))", [key, 0])
+  return "reset"
+  }
+  db_exec(d, "REPLACE INTO rita_el_watchdog (key, stalled, at) VALUES (?, ?, datetime('now'))", [key, stalled])
+  return "ok"
+F9 el_byte_bits d:any symbol:str -> str ; восемь разрядов кода символа из таблицы байтов
+  rows = db_query(d, "SELECT bits FROM rita_el_byte WHERE symbol = ?", [symbol])
+  if rows.len > 0 { return str(rows[0]["bits"]) }
+  return "00000000"
+F10 el_parity d:any s:str -> str ; разряд чётности каждого байта схемой a2_w_parity8
+  out = []
+  for symbol in s.chars() {
+  bits = F9(d, str(symbol))
+  p = false
+  for i in 0..8 {
+  bit = "0"
+  if p { bit = "1" }
+  p = el_gate3("XOR", bit, bits.slice(i, i + 1)) == "1"
+  }
+  if p { out.push("1") } else { out.push("0") }
+  }
+  return out.join("")
+F11 el_xor_bytes left:str right:str -> str ; сложение байтов контрольной суммы восемью XOR-цепочками
+  out = ""
+  for i in 0..8 { out = out + el_gate3("XOR", left.slice(i, i + 1), right.slice(i, i + 1)) }
+  return out
+F12 el_check_block d:any text:str -> str ; восьмиразрядная XOR-контрольная сумма блока
+  checksum = "00000000"
+  for symbol in text.chars() { checksum = F11(checksum, F9(d, str(symbol))) }
+  return checksum
+F13 el_veto votes:list -> bool ; монтажное И: ноль любого голоса запрещает, Z не голосует
+  for vote in votes { if F1(str(vote)) == "0" { return false } }
+  return true
+F14 el_shift d:any key:str item:str width:int -> list ; сдвиговый регистр последних событий FIFO
+  rows = db_query(d, "SELECT events FROM rita_el_shift WHERE key = ?", [key])
+  events = []
+  if rows.len > 0 { events = json_decode(str(rows[0]["events"])) }
+  events.push(item)
+  if width < 1 { width = 1 }
+  if events.len > width { events = events.slice(events.len - width, events.len) }
+  db_exec(d, "REPLACE INTO rita_el_shift (key, events, at) VALUES (?, ?, datetime('now'))", [key, json_encode(events)])
+  return events
+F15 el_hazard e:str -> map ; статический риск гонки в сумме произведений и консенсусные термы с доказательством bl_equiv
+  normalized = lg_norm(e)
+  rpn = lg_rpn(normalized)
+  if rpn.len == 0 { return {ok: false, hazard: false, risk: false, formula: e, consensus: "", equiv: false} }
+  vars = bl_vars(rpn)
+  plain = normalized.replace("(", "").replace(")", "").replace(" ", "")
+  terms = plain.split("|")
+  patterns = []
+  for raw in terms {
+  term = str(raw)
+  pattern = ""
+  for v in vars {
+  name = str(v)
+  if term.index("!" + name) >= 0 { pattern = pattern + "0" }
+  else if term.index(name) >= 0 { pattern = pattern + "1" }
+  else { pattern = pattern + "-" }
+  }
+  patterns.push(pattern)
+  }
+  added = []
+  added_seen = {}
+  hazard = false
+  for i in 0..patterns.len {
+  for j in 0..patterns.len {
+  if j > i {
+  left = str(patterns[i])
+  right = str(patterns[j])
+  diff = -1
+  compatible = true
+  for k in 0..left.len {
+  a = left.slice(k, k + 1)
+  b = right.slice(k, k + 1)
+  if a != "-" and b != "-" and a != b {
+  if diff >= 0 { compatible = false }
+  else { diff = k }
+  }
+  }
+  if compatible and diff >= 0 {
+  consensus_pattern = ""
+  for k in 0..left.len {
+  a = left.slice(k, k + 1)
+  b = right.slice(k, k + 1)
+  if k == diff { consensus_pattern = consensus_pattern + "-" }
+  else if a != "-" { consensus_pattern = consensus_pattern + a }
+  else { consensus_pattern = consensus_pattern + b }
+  }
+  covered = false
+  for candidate in patterns {
+  cp = str(candidate)
+  contains = true
+  for k in 0..consensus_pattern.len {
+  want = consensus_pattern.slice(k, k + 1)
+  got = cp.slice(k, k + 1)
+  if want == "-" {
+  if got != "-" { contains = false }
+  } else if got != "-" and got != want { contains = false }
+  }
+  if contains { covered = true }
+  }
+  if !covered {
+  hazard = true
+  term = bl_term(consensus_pattern, vars)
+  if !added_seen.has(term) { added_seen[term] = 1; added.push(term) }
+  }
+  }
+  }
+  }
+  }
+  safe = plain
+  for term in added { safe = safe + "|" + str(term) }
+  equiv = bl_equiv(e, safe)
+  return {ok: true, hazard: hazard, risk: hazard, formula: safe, consensus: added.join("|"), equiv: equiv, same: equiv}
+F16 el_reset d:any -> map ; сброс при включении: все известные состояния Шмитта получают нулевой уровень и выключенный выход
+  db_exec(d, "CREATE TABLE IF NOT EXISTS rita_el_state (name VARCHAR(80) PRIMARY KEY, state INTEGER NOT NULL, level INTEGER NOT NULL, at TEXT NOT NULL)", [])
+  rows = db_query(d, "SELECT name FROM rita_el_state ORDER BY name", [])
+  for row in rows {
+  db_exec(d, "UPDATE rita_el_state SET state = 0, level = 0, at = datetime('now') WHERE name = ?", [str(row["name"])])
+  }
+  return {ok: true, names: rows.len, state: false}

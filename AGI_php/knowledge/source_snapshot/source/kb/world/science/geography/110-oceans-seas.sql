@@ -1,0 +1,110 @@
+-- Океаны и моря: понятия о водах Мирового океана — наука океанология, Мировой океан, движения воды
+-- (течение, прилив, отлив, волна, шторм, цунами), льды и рифы, подводная окраина материка, солёность и морская вода,
+-- части океана (пролив, залив, бухта) и маяк. Метка строк — source = 'world:geography/110'.
+-- Договор данных — Rita/docs/24-WORLD-DOMAINS.md, раздел 7.
+-- Сведения: Большая российская энциклопедия, статьи «Океанология», «Мировой океан», «Морские течения», «Приливы и отливы»,
+-- «Волны морские», «Шторм», «Цунами», «Айсберг», «Коралловые рифы», «Шельф», «Солёность вод», «Пролив», «Залив», «Бухта»,
+-- «Маяк», «Морская вода»; школьные учебники географии.
+
+DELETE FROM rita_concept WHERE source = 'world:geography/110';
+DELETE FROM rita_relation WHERE source = 'world:geography/110';
+DELETE FROM rita_essence WHERE source = 'world:geography/110';
+DELETE FROM rita_domain_member WHERE source = 'world:geography/110';
+
+REPLACE INTO rita_concept (id, class, head, mods, tail, gender, status, source, rev, note_ru) VALUES
+  ('obj:oceanology', 'object', 'океанология', '', '', 'f', 'kb', 'world:geography/110', 'kb', NULL),
+  ('obj:world_ocean', 'object', 'океан', 'мировой', '', 'm', 'kb', 'world:geography/110', 'kb', NULL),
+  ('obj:sea_current', 'object', 'течение', 'морской', '', 'n', 'kb', 'world:geography/110', 'kb', NULL),
+  ('obj:tide', 'object', 'прилив', '', '', 'm', 'kb', 'world:geography/110', 'kb', NULL),
+  ('obj:ebb', 'object', 'отлив', '', '', 'm', 'kb', 'world:geography/110', 'kb', NULL),
+  ('obj:sea_wave', 'object', 'волна', 'морской', '', 'f', 'kb', 'world:geography/110', 'kb', NULL),
+  ('obj:sea_storm', 'object', 'шторм', '', '', 'm', 'kb', 'world:geography/110', 'kb', NULL),
+  ('obj:tsunami', 'object', 'цунами', '', '', 'n', 'kb', 'world:geography/110', 'kb', NULL),
+  ('obj:iceberg', 'object', 'айсберг', '', '', 'm', 'kb', 'world:geography/110', 'kb', NULL),
+  ('obj:coral_reef', 'object', 'риф', 'коралловый', '', 'm', 'kb', 'world:geography/110', 'kb', NULL),
+  ('obj:sea_shelf', 'object', 'шельф', '', '', 'm', 'kb', 'world:geography/110', 'kb', NULL),
+  ('obj:salinity', 'object', 'солёность', '', '', 'f', 'kb', 'world:geography/110', 'kb', NULL),
+  ('obj:strait', 'object', 'пролив', '', '', 'm', 'kb', 'world:geography/110', 'kb', NULL),
+  ('obj:gulf', 'object', 'залив', '', '', 'm', 'kb', 'world:geography/110', 'kb', NULL),
+  ('obj:bay', 'object', 'бухта', '', '', 'f', 'kb', 'world:geography/110', 'kb', NULL),
+  ('obj:lighthouse', 'object', 'маяк', '', '', 'm', 'kb', 'world:geography/110', 'kb', NULL),
+  ('obj:sea_water', 'object', 'вода', 'морской', '', 'f', 'kb', 'world:geography/110', 'kb', NULL);
+
+REPLACE INTO rita_relation (subj, rel, obj, qty, n, status, source, rev) VALUES
+  ('obj:oceanology', 'is_a', 'obj:science', NULL, 1, 'kb', 'world:geography/110', 'kb'),
+  ('obj:world_ocean', 'is_a', 'obj:water_body', NULL, 1, 'kb', 'world:geography/110', 'kb'),
+  ('obj:sea_current', 'is_a', 'obj:natural_phenomenon', NULL, 1, 'kb', 'world:geography/110', 'kb'),
+  ('obj:tide', 'is_a', 'obj:natural_phenomenon', NULL, 1, 'kb', 'world:geography/110', 'kb'),
+  ('obj:ebb', 'is_a', 'obj:natural_phenomenon', NULL, 1, 'kb', 'world:geography/110', 'kb'),
+  ('obj:sea_wave', 'is_a', 'obj:natural_phenomenon', NULL, 1, 'kb', 'world:geography/110', 'kb'),
+  ('obj:sea_storm', 'is_a', 'obj:natural_phenomenon', NULL, 1, 'kb', 'world:geography/110', 'kb'),
+  ('obj:tsunami', 'is_a', 'obj:natural_phenomenon', NULL, 1, 'kb', 'world:geography/110', 'kb'),
+  ('obj:iceberg', 'is_a', 'obj:ice', NULL, 1, 'kb', 'world:geography/110', 'kb'),
+  ('obj:coral_reef', 'is_a', 'obj:landform', NULL, 1, 'kb', 'world:geography/110', 'kb'),
+  ('obj:sea_shelf', 'is_a', 'obj:landform', NULL, 1, 'kb', 'world:geography/110', 'kb'),
+  ('obj:salinity', 'is_a', 'obj:physical_quantity', NULL, 1, 'kb', 'world:geography/110', 'kb'),
+  ('obj:strait', 'is_a', 'obj:water_body', NULL, 1, 'kb', 'world:geography/110', 'kb'),
+  ('obj:gulf', 'is_a', 'obj:water_body', NULL, 1, 'kb', 'world:geography/110', 'kb'),
+  ('obj:bay', 'is_a', 'obj:water_body', NULL, 1, 'kb', 'world:geography/110', 'kb'),
+  ('obj:lighthouse', 'is_a', 'obj:building', NULL, 1, 'kb', 'world:geography/110', 'kb'),
+  ('obj:sea_water', 'is_a', 'obj:water', NULL, 1, 'kb', 'world:geography/110', 'kb'),
+  ('obj:world_ocean', 'has_part', 'obj:ocean', 4, 1, 'kb', 'world:geography/110', 'kb'),
+  ('obj:world_ocean', 'has_part', 'obj:sea', NULL, 1, 'kb', 'world:geography/110', 'kb'),
+  ('obj:sea_water', 'has_part', 'obj:salt', 1, 1, 'kb', 'world:geography/110', 'kb'),
+  ('obj:sea_shelf', 'part_of', 'obj:continent', NULL, 1, 'kb', 'world:geography/110', 'kb'),
+  ('obj:tsunami', 'is_a', 'obj:sea_wave', NULL, 2, 'kb', 'world:geography/110', 'kb');
+
+REPLACE INTO rita_essence (concept, n, kind, rel, obj, note_ru, source) VALUES
+  ('obj:oceanology', 1, 'essential', 'is_a', 'obj:science', 'океанология — наука о Мировом океане, его водах, движениях, дне, организмах и связях с атмосферой', 'world:geography/110'),
+  ('obj:oceanology', 2, 'fact', 'fact', '', 'Океанология опирается на данные судовых экспедиций, буёв и спутников.', 'world:geography/110'),
+  ('obj:world_ocean', 1, 'essential', 'is_a', 'obj:water_body', 'Мировой океан — непрерывная водная оболочка Земли, которая окружает материки и острова и связывает все моря между собой', 'world:geography/110'),
+  ('obj:world_ocean', 2, 'fact', 'fact', '', 'Мировой океан делят на Тихий, Атлантический, Индийский и Северный Ледовитый океаны.', 'world:geography/110'),
+  ('obj:sea_current', 1, 'essential', 'is_a', 'obj:natural_phenomenon', 'морское течение — перемещение масс воды в океане или море в определённом направлении, вызванное ветром и различием плотности воды', 'world:geography/110'),
+  ('obj:sea_current', 2, 'fact', 'fact', '', 'Тёплые течения переносят воду из низких широт в высокие, а холодные — из высоких широт к экватору.', 'world:geography/110'),
+  ('obj:tide', 1, 'essential', 'is_a', 'obj:natural_phenomenon', 'прилив — периодический подъём уровня воды в море или океане под действием притяжения Луны и Солнца', 'world:geography/110'),
+  ('obj:tide', 2, 'fact', 'fact', '', 'На большинстве берегов прилив и отлив повторяются дважды в сутки.', 'world:geography/110'),
+  ('obj:ebb', 1, 'essential', 'is_a', 'obj:natural_phenomenon', 'отлив — периодическое понижение уровня воды в море или океане после прилива, когда вода отступает от берега', 'world:geography/110'),
+  ('obj:ebb', 2, 'fact', 'fact', '', 'Отлив наступает после прилива, когда уровень воды у берега понижается.', 'world:geography/110'),
+  ('obj:sea_wave', 1, 'essential', 'is_a', 'obj:natural_phenomenon', 'морская волна — колебательное движение воды на поверхности моря или океана, чаще всего вызванное ветром', 'world:geography/110'),
+  ('obj:sea_wave', 2, 'fact', 'fact', '', 'Высота волны зависит от силы ветра, времени его действия и длины разгона.', 'world:geography/110'),
+  ('obj:sea_storm', 1, 'essential', 'is_a', 'obj:natural_phenomenon', 'шторм — сильная буря на море с очень сильным ветром и высокими волнами, при которой суда испытывают опасные нагрузки', 'world:geography/110'),
+  ('obj:sea_storm', 2, 'fact', 'fact', '', 'Силу ветра на море оценивают по шкале Бофорта.', 'world:geography/110'),
+  ('obj:tsunami', 1, 'essential', 'is_a', 'obj:natural_phenomenon', 'цунами — длинная морская волна, которая возникает при сильном подводном землетрясении, оползне или извержении вулкана', 'world:geography/110'),
+  ('obj:tsunami', 2, 'fact', 'fact', '', 'В открытом океане волна цунами невысока, но у берега она резко вырастает.', 'world:geography/110'),
+  ('obj:iceberg', 1, 'essential', 'is_a', 'obj:ice', 'айсберг — крупная плавучая масса льда, отколовшаяся от ледника или ледяного покрова', 'world:geography/110'),
+  ('obj:iceberg', 2, 'fact', 'fact', '', 'Большая часть айсберга находится под водой.', 'world:geography/110'),
+  ('obj:coral_reef', 1, 'essential', 'is_a', 'obj:landform', 'коралловый риф — подводное или надводное образование из известковых скелетов кораллов и других морских организмов', 'world:geography/110'),
+  ('obj:coral_reef', 2, 'fact', 'fact', '', 'Коралловые рифы растут в тёплых мелких водах тропических морей.', 'world:geography/110'),
+  ('obj:sea_shelf', 1, 'essential', 'is_a', 'obj:landform', 'шельф — подводная окраина материка с небольшими глубинами, которая переходит в склон к ложу океана', 'world:geography/110'),
+  ('obj:sea_shelf', 2, 'fact', 'fact', '', 'На шельфе добывают нефть и газ и ведут основной морской рыбный промысел.', 'world:geography/110'),
+  ('obj:salinity', 1, 'essential', 'is_a', 'obj:physical_quantity', 'солёность — количество растворённых солей в воде, которое обычно выражают в промилле, то есть в граммах солей на килограмм воды', 'world:geography/110'),
+  ('obj:salinity', 2, 'fact', 'fact', '', 'Средняя солёность вод Мирового океана — около тридцати пяти промилле.', 'world:geography/110'),
+  ('obj:strait', 1, 'essential', 'is_a', 'obj:water_body', 'пролив — узкая полоса воды, которая разделяет участки суши и соединяет соседние водоёмы', 'world:geography/110'),
+  ('obj:strait', 2, 'fact', 'fact', '', 'Через проливы проходят морские пути между морями и океанами.', 'world:geography/110'),
+  ('obj:gulf', 1, 'essential', 'is_a', 'obj:water_body', 'залив — часть моря или океана, которая вдаётся в сушу и соединяется с ним широким входом', 'world:geography/110'),
+  ('obj:gulf', 2, 'fact', 'fact', '', 'Самый большой залив Мирового океана — Бенгальский.', 'world:geography/110'),
+  ('obj:bay', 1, 'essential', 'is_a', 'obj:water_body', 'бухта — небольшая часть моря или залива, защищённая от волн и ветра берегами и удобная для стоянки судов', 'world:geography/110'),
+  ('obj:bay', 2, 'fact', 'fact', '', 'В бухтах устраивают порты и укрытия для судов.', 'world:geography/110'),
+  ('obj:lighthouse', 1, 'essential', 'is_a', 'obj:building', 'маяк — башня с сигнальным огнём, которая указывает судам путь и предупреждает об опасности у берега', 'world:geography/110'),
+  ('obj:lighthouse', 2, 'fact', 'fact', '', 'Ночью маяк светит постоянным или проблесковым огнём, а днём его узнают по окраске башни.', 'world:geography/110'),
+  ('obj:sea_water', 1, 'essential', 'is_a', 'obj:water', 'морская вода — вода Мирового океана с растворёнными в ней солями и газами', 'world:geography/110'),
+  ('obj:sea_water', 2, 'fact', 'fact', '', 'Морская вода замерзает при более низкой температуре, чем пресная.', 'world:geography/110');
+
+REPLACE INTO rita_domain_member (domain, concept, source) VALUES
+  ('dom:science.geography', 'obj:oceanology', 'world:geography/110'),
+  ('dom:science.geography', 'obj:world_ocean', 'world:geography/110'),
+  ('dom:science.geography', 'obj:sea_current', 'world:geography/110'),
+  ('dom:science.geography', 'obj:tide', 'world:geography/110'),
+  ('dom:science.geography', 'obj:ebb', 'world:geography/110'),
+  ('dom:science.geography', 'obj:sea_wave', 'world:geography/110'),
+  ('dom:science.geography', 'obj:sea_storm', 'world:geography/110'),
+  ('dom:science.geography', 'obj:tsunami', 'world:geography/110'),
+  ('dom:science.geography', 'obj:iceberg', 'world:geography/110'),
+  ('dom:science.geography', 'obj:coral_reef', 'world:geography/110'),
+  ('dom:science.geography', 'obj:sea_shelf', 'world:geography/110'),
+  ('dom:science.geography', 'obj:salinity', 'world:geography/110'),
+  ('dom:science.geography', 'obj:strait', 'world:geography/110'),
+  ('dom:science.geography', 'obj:gulf', 'world:geography/110'),
+  ('dom:science.geography', 'obj:bay', 'world:geography/110'),
+  ('dom:science.geography', 'obj:lighthouse', 'world:geography/110'),
+  ('dom:science.geography', 'obj:sea_water', 'world:geography/110');

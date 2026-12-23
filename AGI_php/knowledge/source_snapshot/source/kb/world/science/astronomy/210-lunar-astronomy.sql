@@ -1,0 +1,106 @@
+-- Астрономия: Луна и связанные с ней понятия. Метка строк — world:astronomy/210.
+-- Сведения: Большая российская энциклопедия, статьи «Луна», «Затмения», «Небесная механика»;
+-- NASA Solar System Exploration; Encyclopaedia Britannica, статьи «Moon» и «Parallax».
+
+DELETE FROM rita_concept WHERE source = 'world:astronomy/210';
+DELETE FROM rita_relation WHERE source = 'world:astronomy/210';
+DELETE FROM rita_essence WHERE source = 'world:astronomy/210';
+DELETE FROM rita_domain_member WHERE source = 'world:astronomy/210';
+
+REPLACE INTO rita_concept (id, class, head, mods, tail, gender, status, source, rev, note_ru) VALUES
+  ('obj:lunar_crater', 'object', 'кратер', 'лунный', '', 'm', 'kb', 'world:astronomy/210', 'kb', NULL),
+  ('obj:lunar_maria', 'object', 'море', 'лунный', '', 'n', 'kb', 'world:astronomy/210', 'kb', NULL),
+  ('obj:lunar_regolith', 'object', 'реголит', 'лунный', '', 'm', 'kb', 'world:astronomy/210', 'kb', NULL),
+  ('obj:libration', 'object', 'либрация', '', '', 'f', 'kb', 'world:astronomy/210', 'kb', NULL),
+  ('obj:tidal_locking', 'object', 'захват', 'приливный', '', 'm', 'kb', 'world:astronomy/210', 'kb', NULL),
+  ('obj:synodic_month', 'object', 'месяц', 'синодический', '', 'm', 'kb', 'world:astronomy/210', 'kb', NULL),
+  ('obj:sidereal_month', 'object', 'месяц', 'сидерический', '', 'm', 'kb', 'world:astronomy/210', 'kb', NULL),
+  ('obj:apogee', 'object', 'апогей', '', '', 'm', 'kb', 'world:astronomy/210', 'kb', NULL),
+  ('obj:perigee', 'object', 'перигей', '', '', 'm', 'kb', 'world:astronomy/210', 'kb', NULL),
+  ('obj:umbra', 'object', 'тень', 'полный', '', 'f', 'kb', 'world:astronomy/210', 'kb', NULL),
+  ('obj:penumbra', 'object', 'тень', 'полутеневой', '', 'f', 'kb', 'world:astronomy/210', 'kb', NULL),
+  ('obj:terminator_line', 'object', 'линия', 'терминаторный', '', 'f', 'kb', 'world:astronomy/210', 'kb', NULL),
+  ('obj:stellar_parallax', 'object', 'параллакс', 'звёздный', '', 'm', 'kb', 'world:astronomy/210', 'kb', NULL),
+  ('obj:planetary_nebula', 'object', 'туманность', 'планетарный', '', 'f', 'kb', 'world:astronomy/210', 'kb', NULL),
+  ('obj:event_horizon', 'object', 'горизонт', 'событийный', '', 'm', 'kb', 'world:astronomy/210', 'kb', NULL);
+
+REPLACE INTO rita_relation (subj, rel, obj, qty, n, status, source, rev) VALUES
+  ('obj:lunar_crater', 'is_a', 'obj:thing', NULL, 1, 'kb', 'world:astronomy/210', 'kb'),
+  ('obj:lunar_maria', 'is_a', 'obj:thing', NULL, 1, 'kb', 'world:astronomy/210', 'kb'),
+  ('obj:lunar_regolith', 'is_a', 'obj:substance', NULL, 1, 'kb', 'world:astronomy/210', 'kb'),
+  ('obj:libration', 'is_a', 'obj:natural_phenomenon', NULL, 1, 'kb', 'world:astronomy/210', 'kb'),
+  ('obj:tidal_locking', 'is_a', 'obj:natural_phenomenon', NULL, 1, 'kb', 'world:astronomy/210', 'kb'),
+  ('obj:synodic_month', 'is_a', 'obj:physical_quantity', NULL, 1, 'kb', 'world:astronomy/210', 'kb'),
+  ('obj:sidereal_month', 'is_a', 'obj:physical_quantity', NULL, 1, 'kb', 'world:astronomy/210', 'kb'),
+  ('obj:apogee', 'is_a', 'obj:thing', NULL, 1, 'kb', 'world:astronomy/210', 'kb'),
+  ('obj:perigee', 'is_a', 'obj:thing', NULL, 1, 'kb', 'world:astronomy/210', 'kb'),
+  ('obj:umbra', 'is_a', 'obj:space', NULL, 1, 'kb', 'world:astronomy/210', 'kb'),
+  ('obj:penumbra', 'is_a', 'obj:space', NULL, 1, 'kb', 'world:astronomy/210', 'kb'),
+  ('obj:terminator_line', 'is_a', 'obj:space', NULL, 1, 'kb', 'world:astronomy/210', 'kb'),
+  ('obj:stellar_parallax', 'is_a', 'obj:natural_phenomenon', NULL, 1, 'kb', 'world:astronomy/210', 'kb'),
+  ('obj:planetary_nebula', 'is_a', 'obj:nebula', NULL, 1, 'kb', 'world:astronomy/210', 'kb'),
+  ('obj:event_horizon', 'is_a', 'obj:space', NULL, 1, 'kb', 'world:astronomy/210', 'kb');
+
+REPLACE INTO rita_essence (concept, n, kind, rel, obj, note_ru, source) VALUES
+  ('obj:lunar_crater', 1, 'essential', 'is_a', 'obj:thing', 'лунный кратер — углубление на поверхности Луны, обычно образованное ударом космического тела', 'world:astronomy/210'),
+  ('obj:lunar_crater', 2, 'fact', 'fact', '', 'Большинство крупных лунных кратеров возникло при столкновениях с астероидами и метеороидами.', 'world:astronomy/210'),
+  ('obj:lunar_crater', 3, 'fact', 'fact', '', 'На Луне кратеры сохраняются очень долго, потому что там почти нет атмосферы и жидкой воды.', 'world:astronomy/210'),
+  ('obj:lunar_maria', 1, 'essential', 'is_a', 'obj:thing', 'лунное море — тёмная равнина на Луне, образованная древними потоками базальтовой лавы', 'world:astronomy/210'),
+  ('obj:lunar_maria', 2, 'fact', 'fact', '', 'Лунные моря покрывают около шестнадцати процентов поверхности Луны.', 'world:astronomy/210'),
+  ('obj:lunar_maria', 3, 'fact', 'fact', '', 'Большинство лунных морей находится на обращённой к Земле стороне Луны.', 'world:astronomy/210'),
+  ('obj:lunar_regolith', 1, 'essential', 'is_a', 'obj:substance', 'лунный реголит — рыхлый слой пыли и обломков, покрывающий поверхность Луны', 'world:astronomy/210'),
+  ('obj:lunar_regolith', 2, 'fact', 'fact', '', 'Лунный реголит образуется главным образом при ударах метеороидов по поверхности.', 'world:astronomy/210'),
+  ('obj:lunar_regolith', 3, 'fact', 'fact', '', 'В лунном реголите обнаружены частицы, принесённые солнечным ветром.', 'world:astronomy/210'),
+  ('obj:libration', 1, 'essential', 'is_a', 'obj:natural_phenomenon', 'либрация — видимое медленное покачивание Луны, из-за которого с Земли со временем видна немного больше половины её поверхности', 'world:astronomy/210'),
+  ('obj:libration', 2, 'fact', 'fact', '', 'Лунная либрация бывает по долготе, по широте и суточной.', 'world:astronomy/210'),
+  ('obj:libration', 3, 'fact', 'fact', '', 'Либрация позволяет наблюдать с Земли около пятидесяти девяти процентов поверхности Луны.', 'world:astronomy/210'),
+  ('obj:tidal_locking', 1, 'essential', 'is_a', 'obj:natural_phenomenon', 'приливный захват — состояние обращения, при котором период вращения тела равен его периоду обращения вокруг другого тела', 'world:astronomy/210'),
+  ('obj:tidal_locking', 2, 'fact', 'fact', '', 'Луна находится в приливном захвате относительно Земли.', 'world:astronomy/210'),
+  ('obj:tidal_locking', 3, 'fact', 'fact', '', 'Из-за приливного захвата Луна постоянно обращена к Земле одной и той же стороной.', 'world:astronomy/210'),
+  ('obj:synodic_month', 1, 'essential', 'is_a', 'obj:physical_quantity', 'синодический месяц — промежуток между двумя последовательными одинаковыми фазами Луны, видимыми с Земли', 'world:astronomy/210'),
+  ('obj:synodic_month', 2, 'fact', 'fact', '', 'Средняя продолжительность синодического месяца составляет около двадцати девяти с половиной суток.', 'world:astronomy/210'),
+  ('obj:synodic_month', 3, 'fact', 'fact', '', 'Синодический месяц длиннее сидерического из-за движения Земли вокруг Солнца.', 'world:astronomy/210'),
+  ('obj:sidereal_month', 1, 'essential', 'is_a', 'obj:physical_quantity', 'сидерический месяц — период обращения Луны вокруг Земли относительно далёких звёзд', 'world:astronomy/210'),
+  ('obj:sidereal_month', 2, 'fact', 'fact', '', 'Сидерический месяц длится примерно двадцать семь с третью суток.', 'world:astronomy/210'),
+  ('obj:sidereal_month', 3, 'fact', 'fact', '', 'За один сидерический месяц Луна совершает один оборот вокруг Земли относительно звёздного неба.', 'world:astronomy/210'),
+  ('obj:apogee', 1, 'essential', 'is_a', 'obj:thing', 'апогей — самая удалённая от Земли точка орбиты Луны или искусственного спутника Земли', 'world:astronomy/210'),
+  ('obj:apogee', 2, 'fact', 'fact', '', 'Расстояние от Луны до Земли в апогее больше, чем в перигее.', 'world:astronomy/210'),
+  ('obj:apogee', 3, 'fact', 'fact', '', 'Лунный апогей повторяется примерно раз в месяц, но его расстояние меняется.', 'world:astronomy/210'),
+  ('obj:perigee', 1, 'essential', 'is_a', 'obj:thing', 'перигей — ближайшая к Земле точка орбиты Луны или искусственного спутника Земли', 'world:astronomy/210'),
+  ('obj:perigee', 2, 'fact', 'fact', '', 'В перигее Луна движется по орбите быстрее, чем в апогее.', 'world:astronomy/210'),
+  ('obj:perigee', 3, 'fact', 'fact', '', 'Полнолуние около перигея называют суперлунием.', 'world:astronomy/210'),
+  ('obj:umbra', 1, 'essential', 'is_a', 'obj:space', 'полная тень — область пространства, в которой источник света полностью закрыт непрозрачным телом', 'world:astronomy/210'),
+  ('obj:umbra', 2, 'fact', 'fact', '', 'Наблюдатель в полной тени не видит прямого света от источника.', 'world:astronomy/210'),
+  ('obj:umbra', 3, 'fact', 'fact', '', 'Во время полного лунного затмения Луна проходит через полную тень Земли.', 'world:astronomy/210'),
+  ('obj:penumbra', 1, 'essential', 'is_a', 'obj:space', 'полутеневая тень — область пространства, в которой источник света закрыт непрозрачным телом только частично', 'world:astronomy/210'),
+  ('obj:penumbra', 2, 'fact', 'fact', '', 'В полутени наблюдатель видит часть прямого света от источника.', 'world:astronomy/210'),
+  ('obj:penumbra', 3, 'fact', 'fact', '', 'Прохождение Луны через полутень Земли вызывает полутеневое лунное затмение.', 'world:astronomy/210'),
+  ('obj:terminator_line', 1, 'essential', 'is_a', 'obj:space', 'терминаторная линия — граница между освещённой и неосвещённой частью поверхности небесного тела', 'world:astronomy/210'),
+  ('obj:terminator_line', 2, 'fact', 'fact', '', 'На Луне терминаторная линия перемещается по поверхности по мере смены фаз.', 'world:astronomy/210'),
+  ('obj:terminator_line', 3, 'fact', 'fact', '', 'Рельеф возле терминаторной линии заметнее из-за длинных теней.', 'world:astronomy/210'),
+  ('obj:stellar_parallax', 1, 'essential', 'is_a', 'obj:natural_phenomenon', 'звёздный параллакс — видимое смещение близкой звезды относительно далёких звёзд при движении Земли по орбите', 'world:astronomy/210'),
+  ('obj:stellar_parallax', 2, 'fact', 'fact', '', 'Чем ближе звезда к Солнцу, тем больше её годичный параллакс.', 'world:astronomy/210'),
+  ('obj:stellar_parallax', 3, 'fact', 'fact', '', 'По звёздному параллаксу определяют расстояния до ближайших звёзд.', 'world:astronomy/210'),
+  ('obj:planetary_nebula', 1, 'essential', 'is_a', 'obj:nebula', 'планетарная туманность — оболочка газа, сброшенная старой звездой малой или средней массы', 'world:astronomy/210'),
+  ('obj:planetary_nebula', 2, 'fact', 'fact', '', 'Планетарная туманность не связана с планетами, несмотря на своё название.', 'world:astronomy/210'),
+  ('obj:planetary_nebula', 3, 'fact', 'fact', '', 'В центре планетарной туманности обычно остаётся горячий белый карлик.', 'world:astronomy/210'),
+  ('obj:event_horizon', 1, 'essential', 'is_a', 'obj:space', 'событийный горизонт — граница вокруг чёрной дыры, за которой никакой сигнал не может выйти наружу', 'world:astronomy/210'),
+  ('obj:event_horizon', 2, 'fact', 'fact', '', 'Свет, пересёкший горизонт событий, не возвращается к далёкому наблюдателю.', 'world:astronomy/210'),
+  ('obj:event_horizon', 3, 'fact', 'fact', '', 'Радиус горизонта событий невращающейся чёрной дыры определяется её массой.', 'world:astronomy/210');
+
+REPLACE INTO rita_domain_member (domain, concept, source) VALUES
+  ('dom:science.astronomy', 'obj:lunar_crater', 'world:astronomy/210'),
+  ('dom:science.astronomy', 'obj:lunar_maria', 'world:astronomy/210'),
+  ('dom:science.astronomy', 'obj:lunar_regolith', 'world:astronomy/210'),
+  ('dom:science.astronomy', 'obj:libration', 'world:astronomy/210'),
+  ('dom:science.astronomy', 'obj:tidal_locking', 'world:astronomy/210'),
+  ('dom:science.astronomy', 'obj:synodic_month', 'world:astronomy/210'),
+  ('dom:science.astronomy', 'obj:sidereal_month', 'world:astronomy/210'),
+  ('dom:science.astronomy', 'obj:apogee', 'world:astronomy/210'),
+  ('dom:science.astronomy', 'obj:perigee', 'world:astronomy/210'),
+  ('dom:science.astronomy', 'obj:umbra', 'world:astronomy/210'),
+  ('dom:science.astronomy', 'obj:penumbra', 'world:astronomy/210'),
+  ('dom:science.astronomy', 'obj:terminator_line', 'world:astronomy/210'),
+  ('dom:science.astronomy', 'obj:stellar_parallax', 'world:astronomy/210'),
+  ('dom:science.astronomy', 'obj:planetary_nebula', 'world:astronomy/210'),
+  ('dom:science.astronomy', 'obj:event_horizon', 'world:astronomy/210');

@@ -1,0 +1,10 @@
+{
+  "name": "eng-synth",
+  "version": 1,
+  "provider": "RitaFuncTree and RitaPrincipleMatcher",
+  "area": "engineering.synthesis",
+  "shape": {"type": "object", "fields": {
+    "schema": {"type": "string"}, "nodes": {"type": "list"}, "edges": {"type": "list"},
+    "missing": {"type": "list"}, "complete": {"type": "bool"}
+  }}
+}

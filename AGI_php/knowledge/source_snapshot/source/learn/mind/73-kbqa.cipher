@@ -1,0 +1,431 @@
+@ mind_kbqa.php
+A c_fail
+A c_payload
+A c_pick
+A c_context
+A mo_names
+A un_r
+A f_famous
+F1 qa_rules -> list ; типы вопросов — данные: [образец, вид, свойства по порядку (rel: связь, yr: год, num: число, descr: определение), как назвать свойство]; первая совпавшая строка — вид вопроса (как семантический разбор вопроса в KBQA)
+  return [["в какой стране (?:[а-яёa-z0-9-]+ ){0,3}(родил|появил)|страна рождения", "birth_country", "path:born_in>country rel:citizen_of", "страна рождения"], ["в какой стране (?:[а-яёa-z0-9-]+ ){0,3}(умер|скончал|погиб)", "death_country", "path:died_in>country", "страна смерти"], ["сколько (книг|произведений|романов|рассказов|стихов|стихотворений|пьес|песен|картин|фильмов) (он |она )?(написал|создал|снял|сочинил)", "count_works", "cnt:author cnt:creator", "число произведений"], ["что (он |она )?(написал|сочинил)|какие (книги|произведения|романы|рассказы|стихи|пьесы) (он |она )?(написал|у)|произведения ", "works", "inv:author rel:notable_work", "произведения"], ["что (он |она )?(создал|изобр[её]л|придумал|построил|снял)", "created", "inv:creator inv:maker rel:notable_work", "созданное"], ["что (он |она )?открыл", "found_by", "inv:discoverer", "открытия"], ["кто (родил|появил)[а-я]* (в|во) ", "natives", "inv:born_in", "родились здесь"], ["кто (умер|скончал)[а-я]* (в|во) ", "died_here", "inv:died_in", "умерли здесь"], ["кто (учил|обучал)[а-я]* (в|во) ", "alumni", "inv:educated_at", "учились здесь"], ["какие (города|реки|озёра|озера|горы|районы|объекты|страны|острова|музеи|здания) (есть |находятся |расположены )?(в|на|во) ", "contains", "inv:located_in inv:country inv:continent inv:part_of", "что там находится"], ["из каких (частей|элементов)|какие части", "parts2", "rel:has_part", "части"], ["откуда взял|как (появил|возник|зародил)|происхожд|откуда (произош|пош[её]л|появил)", "origin", "descr yr:founded yr:start yr:time rel:origin_country rel:country rel:named_after rel:creator rel:part_of", "происхождение"], ["кто (автор|написал|сочинил)|чей (роман|рассказ|стих|роман)|автор[а-я]* ", "author", "rel:author rel:creator", "автор"], ["кто (создал|изобр[её]л|придумал|сделал|построил|разработал)", "creator", "rel:creator rel:maker rel:author rel:discoverer", "создатель"], ["кто (открыл|обнаружил)|кем (открыт|обнаружен)", "discoverer", "rel:discoverer yr:discovered", "кто открыл"], ["столиц", "capital", "rel:capital rel:capital_of", "столица"], ["валют|какие деньги", "currency", "rel:currency", "валюта"], ["на каком языке|какой язык|язык[а-я]* (в|на) ", "language", "rel:language", "язык"], ["в честь|назван[а-я]* (в честь|по)", "named", "rel:named_after", "назван в честь"], ["где (?:[а-яёa-z0-9-]+ ){0,3}(учил|обучал)|какой (вуз|университет)|окончил", "edu", "rel:educated_at", "где учился"], ["наград|преми", "award", "rel:award", "награды"], ["жанр", "genre", "rel:genre", "жанр"], ["кем (был|работал)|чем занимал|професси|род занятий", "occupation", "rel:occupation rel:field", "род занятий"], ["гражданств|гражданин|из какой страны|какой страны|откуда (он|она|родом)", "citizen", "rel:citizen_of rel:origin_country rel:country rel:born_in", "откуда"], ["где (?:[а-яёa-z0-9-]+ ){0,3}(родил|появил[а-я]* на свет)|место рождения", "birthplace", "rel:born_in", "место рождения"], ["где (?:[а-яёa-z0-9-]+ ){0,3}(умер|скончал|погиб|похорон)|место смерти", "deathplace", "rel:died_in", "место смерти"], ["когда (?:[а-яёa-z0-9-]+ ){0,3}(родил|появил[а-я]* на свет)|год[а-я]* рождени|в каком году родил", "born", "yr:born", "год рождения"], ["когда (?:[а-яёa-z0-9-]+ ){0,3}(умер|скончал|погиб)|год[а-я]* смерти|в каком году (?:[а-яёa-z0-9-]+ ){0,3}(умер|погиб)", "died", "yr:died", "год смерти"], ["когда (?:[а-яёa-z0-9-]+ ){0,3}(основ|построен|постро|создан|возник|появил|образован)|в каком году (?:[а-яёa-z0-9-]+ ){0,3}(основ|построен|создан|образован)|год основани", "founded", "yr:founded yr:start yr:time", "год основания"], ["когда (?:[а-яёa-z0-9-]+ ){0,3}(открыт|обнаруж)|в каком году (?:[а-яёa-z0-9-]+ ){0,3}(открыт|обнаруж)", "discovered", "yr:discovered", "год открытия"], ["(когда|в каком году|в каком веке|какого года) (?:[а-яёa-z0-9-]+ ){0,3}(закончил|кончил|завершил|окончил|прекратил)|когда был[а-яё]* конец", "end", "yr:end", "год окончания"], ["когда|в каком году|в каком веке|какого года", "when", "yr:start yr:time yr:founded yr:born yr:discovered", "время"], ["населени|сколько (жител|людей|человек) (живет|живёт|прожива)", "population", "num:population", "население"], ["площад", "area", "num:area", "площадь"], ["высот|какой высоты|насколько высок", "height", "num:elevation num:height", "высота"], ["длин|протяж", "length", "num:length", "длина"], ["масс[аыу]|сколько весит|вес ", "mass", "num:mass", "масса"], ["диаметр|радиус", "diameter", "num:diameter num:radius", "диаметр"], ["температур[а-я]* плавл|при какой температуре плав", "melting", "num:melting", "температура плавления"], ["температур[а-я]* кип|при какой температуре кип", "boiling", "num:boiling", "температура кипения"], ["плотност", "density", "num:density", "плотность"], ["из чего (состоит|сделан|изготов|делают)|состав|из каких частей|какие части", "parts", "rel:has_part rel:made_of", "состав"], ["частью чего|часть чего|куда входит|во что входит", "part_of", "rel:part_of", "часть чего"], ["для чего|зачем (нуж|он|она|оно)|как (использ|примен)|назначени|чем полез", "use", "rel:used_for", "назначение"], ["почему|из-за чего|причин", "cause", "rel:has_cause descr", "причина"], ["к чему (привод|вед)|последстви|что вызыва", "effect", "rel:has_effect", "последствия"], ["противоположн|антоним", "opposite", "rel:opposite_of", "противоположность"], ["у какого (моря|озера|реки)|на берегу|на какой реке", "water", "rel:near_water", "у воды"], ["на каком континенте|какой континент|в какой части света", "continent", "rel:continent", "континент"], ["где (?:[а-яёa-z0-9-]+ ){0,3}(находит|располож|стоит|лежит|это)|в какой стране|в каком (городе|регионе)|^где ", "where", "rel:located_in rel:location rel:country rel:continent", "где"], ["что (такое|это|значит|за|известно)|кто (такой|такая|такие|это)|расскажи (о|об|про)|^кто |^что ", "what", "descr rel:is_a rel:subclass rel:occupation", "что это"]]
+F2 qa_intent text:str -> list ; вид вопроса: строка правил или пусто
+  t = " " + text.lower().replace("ё", "е").replace("?", " ").replace(",", " ") + " "
+  for pr in [" он ", " она ", " оно ", " они ", " там ", " тут ", " же ", " вообще ", " примерно ", " точно "] {
+  for i in 0..3 { t = t.replace(pr, " ") }
+  }
+  for r in F1() {
+  if regex_find(str(r[0]).replace("ё", "е"), t.trim()) != "" { return r }
+  }
+  return []
+F3 qa_stop w:str -> bool ; служебное слово вопроса: не может начинать или кончать название
+  return regex_find("^(кто|что|где|когда|как|почему|зачем|откуда|сколько|какой|какая|какое|какие|каков|какова|каково|чей|чья|чье|чем|кем|ли|же|в|во|на|о|об|про|из|у|с|со|к|по|для|и|или|а|это|такое|такой|такая|за|был|была|было|были|есть|ты|мне|расскажи|скажи|назови|подскажи|знаешь|году|год|века|веке|взялся|взялась|взялось|появился|появилась|возник|возникла|родился|родилась|умер|умерла|находится|расположен|живет|живёт|состоит|сделан|нужен|нужна|нужно|используют|написал|создал|открыл|основан|основана|построен|население|площадь|высота|длина|масса|столица|автор|частью|часть|причина|значит|известно|чего|чему|какого|каком|какую|кого|кому|кем|чей|чья|чьё|чье)$", w.lower()) != ""
+T F3("кто") = true
+T F3("Пушкин") = false
+F4 qa_link g:any text:str cx:map ps:list block:str -> map ; объект реплики (распознавание и привязка сущностей, с учётом вопроса — как модели выбирают значение по смыслу вопроса): отрезки слов от длинных к коротким, без служебных на краях и без слов самого вопроса (block); варианты — как написано, с заглавной, каждое слово с заглавной, начальные формы; среди всех одноимённых побеждает тот, у кого есть спрашиваемое свойство (раньше в списке — важнее), затем известность и контекст
+  ws = []
+  for w in text.replace("?", " ").replace(",", " ").replace("«", " ").replace("»", " ").replace("\"", " ").replace("!", " ").replace(".", " ").split(" ") {
+  if str(w).trim() != "" { ws.push(str(w).trim()) }
+  }
+  bl = " " + block.lower().replace("ё", "е") + " "
+  lem = []
+  vb = []
+  for w in ws {
+  m = rita_port("morph", {word: str(w).lower()})
+  lem.push(str(m.get_or("lemma", str(w).lower())))
+  rd = m.get_or("readings", [])
+  ps0 = ""
+  if rd.len > 0 { ps0 = str(rd[0].get_or("pos", "")) }
+  vb.push(regex_find("^(VERB|INFN|GRND|PRTF|PRTS|ADVB|ADV|PREP|CONJ|PRCL|PART|NPRO|PRON|INTJ)$", ps0) != "")
+  }
+  famx = {}
+  dom = cx.get_or("domain", [])
+  dwm = cx.get_or("domain_words", {})
+  n = 4
+  while n >= 1 {
+  i = 0
+  while i + n <= ws.len {
+  a = str(ws[i])
+  b = str(ws[i + n - 1])
+  inq = false
+  for k in i..i + n {
+  if bl.index(" " + str(ws[k]).lower().replace("ё", "е") + " ") >= 0 { inq = true }
+  if vb[k] and str(ws[k]).slice(0, 1) == str(ws[k]).slice(0, 1).lower() { inq = true }
+  if dwm.has(str(ws[k]).lower()) { inq = true }
+  }
+  if !F3(a) and !F3(b) and !inq {
+  sp = []
+  lp = []
+  tp = []
+  for k in i..i + n {
+  x = str(ws[k])
+  sp.push(x)
+  lp.push(str(lem[k]))
+  tp.push(x.slice(0, 1).upper() + x.slice(1, x.len))
+  }
+  s = sp.join(" ")
+  l = lp.join(" ")
+  names = [s, s.slice(0, 1).upper() + s.slice(1, s.len), tp.join(" "), l, l.slice(0, 1).upper() + l.slice(1, l.len)]
+  if n == 2 { names.push(str(lem[i]) + " " + str(ws[i + 1])) }
+  od = {"первый": "I", "второй": "II", "третий": "III", "четвёртый": "IV", "четвертый": "IV", "пятый": "V", "шестой": "VI", "седьмой": "VII", "восьмой": "VIII"}
+  ov = []
+  ow = []
+  hasord = false
+  for k in i..i + n {
+  lk = str(lem[k])
+  if od.has(lk) {
+  ov.push(str(od[lk]))
+  ow.push(str(od[lk]))
+  hasord = true
+  } else {
+  ov.push(lk.slice(0, 1).upper() + lk.slice(1, lk.len))
+  ow.push(str(tp[k - i]))
+  }
+  }
+  if hasord {
+  names.push(ov.join(" "))
+  names.push(ow.join(" "))
+  }
+  if n <= 3 and a.slice(0, 1) != a.slice(0, 1).lower() {
+  fam = f_famous(l, cx)
+  if !fam.has("label") { fam = f_famous(s, cx) }
+  if !fam.has("label") and n == 1 {
+  e2 = regex_find("(ым|ом|ой|ому|ого)$", a)
+  e1 = regex_find("[ауе]$", a)
+  if e2 != "" { fam = f_famous(a.slice(0, a.len - e2.len), cx) }
+  if !fam.has("label") and e1 != "" { fam = f_famous(a.slice(0, a.len - 1), cx) }
+  }
+  if fam.has("label") {
+  names.push(str(fam["label"]))
+  famx = fam
+  }
+  }
+  best = {}
+  bs = -1.0
+  anyd = false
+  bh = false
+  bf = 0.0
+  top = {}
+  tf = -1.0
+  pk = c_pick(g, names, cx)
+  seen = {}
+  for nm in names {
+  for r in db_query(g, "SELECT q, label, descr FROM item WHERE label = ? ORDER BY (SELECT COUNT(*) FROM rel WHERE rel.q = item.q) DESC LIMIT 25", [str(nm)]) {
+  q = str(r["q"])
+  if !seen.has(q) and regex_find("(?i)дубликат|страница значений|неоднозначн|^Категория|^Шаблон|^Википедия", str(r["descr"]) + " " + str(r["label"])) == "" {
+  seen[q] = 1
+  sc = 0.0
+  hit = false
+  for j in 0..ps.len {
+  if !hit and str(ps[j]) != "descr" and F6(g, q, str(ps[j])) != "" {
+  sc = sc + 100.0 - float(j) * 5.0
+  hit = true
+  }
+  }
+  fm = float(db_query(g, "SELECT COUNT(*) AS n FROM rel WHERE q = ?", [q])[0]["n"])
+  sc = sc + 20.0 * log(1.0 + fm)
+  if pk.has("q") and str(pk["q"]) == q { sc = sc + 3.0 }
+  if dom.len > 0 {
+  tx = (str(r["descr"]) + " " + F6(g, q, "rel:is_a") + " " + F6(g, q, "rel:subclass")).lower().replace("ё", "е")
+  dh = false
+  for st in dom {
+  if tx.index(str(st)) >= 0 { dh = true }
+  }
+  if dh {
+  sc = sc + 1000.0
+  anyd = true
+  }
+  }
+  if sc > bs {
+  bs = sc
+  bh = hit
+  bf = fm
+  best = {q: q, label: str(r["label"]), descr: str(r["descr"])}
+  }
+  if fm > tf {
+  tf = fm
+  top = {q: q, label: str(r["label"]), descr: str(r["descr"])}
+  }
+  }
+  }
+  }
+  if dom.len > 0 and (best.has("q") or famx.has("label")) and !anyd { return {miss: "domain"} }
+  if best.has("q") and !bh and famx.has("label") and str(best["label"]) != str(famx["label"]) and !anyd { return {q: "", label: str(famx["label"]), descr: str(famx["descr"])} }
+  if best.has("q") and top.has("q") and str(top["q"]) != str(best["q"]) and (bf * 5.0 < tf or (str(best["descr"]) == "" and str(top["descr"]) != "" and bf * 2.0 < tf)) and !anyd { return top }
+  if best.has("q") { return best }
+  if famx.has("label") { return {q: "", label: str(famx["label"]), descr: str(famx["descr"])} }
+  }
+  i = i + 1
+  }
+  n = n - 1
+  }
+  return {}
+F13 qa_domain dbp:str text:str -> map ; область вопроса («Что такое Cargo в программировании?»): «предлог области + имя» (rita_order kbqa.domain_prep), лемма имени — понятие картины мира, чей род по is_a (до четырёх ступеней) — род области (kbqa.domain_genus) → основы слова области (kbqa.domain_stem) и сами слова; как модели берут значение слова из окружения, а не самое частое
+  d = db_open(dbp)
+  preps = {}
+  for r in db_query(d, "SELECT key_name FROM rita_order WHERE tbl = 'kbqa.domain_prep' AND version = 1", []) { preps[str(r["key_name"])] = 1 }
+  gen = {}
+  for r in db_query(d, "SELECT key_name FROM rita_order WHERE tbl = 'kbqa.domain_genus' AND version = 1", []) { gen[str(r["key_name"])] = 1 }
+  smin = 4
+  smax = 7
+  scut = 2
+  for r in db_query(d, "SELECT key_name, dir FROM rita_order WHERE tbl = 'kbqa.domain_stem' AND version = 1", []) {
+  if str(r["key_name"]) == "min" { smin = int(r["dir"]) }
+  if str(r["key_name"]) == "max" { smax = int(r["dir"]) }
+  if str(r["key_name"]) == "cut" { scut = int(r["dir"]) }
+  }
+  ws = []
+  for w in text.replace("?", " ").replace(",", " ").replace("!", " ").replace(".", " ").split(" ") {
+  if str(w).trim() != "" { ws.push(str(w).trim()) }
+  }
+  stems = []
+  words = {}
+  i = 0
+  while i + 1 < ws.len {
+  if preps.has(str(ws[i]).lower()) {
+  w = str(ws[i + 1]).lower()
+  m = rita_port("morph", {word: w})
+  lem = str(m.get_or("lemma", w)).replace("ё", "е")
+  hit = false
+  for c in db_query(d, "SELECT id FROM rita_concept WHERE head = ? AND (mods IS NULL OR mods = '')", [lem]) {
+  if F14(d, str(c["id"]), gen) { hit = true }
+  }
+  if hit {
+  k = lem.len - scut
+  if k > smax { k = smax }
+  if k < smin { k = smin }
+  stems.push(lem.slice(0, k))
+  words[w] = 1
+  words[str(ws[i]).lower()] = 1
+  }
+  }
+  i = i + 1
+  }
+  return {stems: stems, words: words}
+F14 qa_area d:any id:str gen:map -> bool ; понятие — область знания: оно само или его род по is_a (до четырёх ступеней) есть среди родов областей
+  cur = [id]
+  step = 0
+  while step < 4 and cur.len > 0 {
+  nxt = []
+  for c in cur {
+  if gen.has(str(c)) { return true }
+  for r in db_query(d, "SELECT obj FROM rita_relation WHERE subj = ? AND rel = 'is_a'", [str(c)]) { nxt.push(str(r["obj"])) }
+  }
+  cur = nxt
+  step = step + 1
+  }
+  return false
+F5 qa_year y:int -> str ; год по-человечески: до нашей эры — «N год до н. э.»
+  if y < 0 { return str(0 - y) + " год до н. э." }
+  return str(y) + " год"
+T F5(-500) = "500 год до н. э."
+F6 qa_value g:any q:str p:str -> str ; значение свойства: rel — названия связанных, yr — первый год, num — число, descr — описание
+  if p == "descr" {
+  r = db_query(g, "SELECT descr FROM item WHERE q = ?", [q])
+  if r.len > 0 { return str(r[0]["descr"]) }
+  return ""
+  }
+  k = p.slice(p.index(":") + 1, p.len)
+  if p.index("rel:") == 0 { return mo_names(g, q, k, false) }
+  if p.index("inv:") == 0 { return mo_names(g, q, k, true) }
+  if p.index("cnt:") == 0 {
+  c = int(db_query(g, "SELECT COUNT(*) AS n FROM rel WHERE o = ? AND p = ?", [q, k])[0]["n"])
+  if c > 0 { return str(c) }
+  return ""
+  }
+  if p.index("path:") == 0 {
+  hp = k.split(">")
+  r = db_query(g, "SELECT rel.o AS o FROM rel JOIN item ON item.q = rel.o WHERE rel.q = ? AND rel.p = ? LIMIT 1", [q, str(hp[0])])
+  if r.len == 0 { return "" }
+  return F6(g, str(r[0]["o"]), "rel:" + str(hp[1]))
+  }
+  if p.index("yr:") == 0 {
+  r = db_query(g, "SELECT min(y) AS y FROM yr WHERE q = ? AND p = ?", [q, k])
+  if r.len > 0 and str(r[0]["y"]) != "" { return F5(int(r[0]["y"])) }
+  return ""
+  }
+  if p.index("num:") == 0 {
+  r = db_query(g, "SELECT v FROM num WHERE q = ? AND p = ? LIMIT 1", [q, k])
+  if r.len > 0 { return un_r(float(r[0]["v"])) }
+  }
+  return ""
+F10 qa_typed g:any q:str tw:str -> str ; обратный список с родом: «какие реки есть в России» — объекты, связанные с q местом или страной, у которых род — «река» или её прямая разновидность; по известности
+  m = rita_port("morph", {word: tw})
+  l = str(m.get_or("lemma", tw))
+  ts = []
+  for r in db_query(g, "SELECT q FROM item WHERE label = ? ORDER BY (SELECT COUNT(*) FROM rel WHERE rel.o = item.q) DESC LIMIT 2", [l]) {
+  ts.push(str(r["q"]))
+  for c in db_query(g, "SELECT q FROM rel WHERE o = ? AND p = 'subclass' LIMIT 40", [str(r["q"])]) { ts.push(str(c["q"])) }
+  }
+  if ts.len == 0 { return "" }
+  ph = []
+  for x in ts { ph.push("?") }
+  args = [q]
+  for x in ts { args.push(x) }
+  out = []
+  for r in db_query(g, "SELECT DISTINCT it.label AS l, (SELECT COUNT(*) FROM rel z WHERE z.q = it.q) AS f FROM rel r JOIN item it ON it.q = r.q WHERE r.o = ? AND r.p IN ('located_in', 'country', 'continent', 'part_of', 'location') AND EXISTS (SELECT 1 FROM rel t WHERE t.q = r.q AND t.p = 'is_a' AND t.o IN (" + ph.join(", ") + ")) ORDER BY f DESC LIMIT 8", args) { out.push(str(r["l"])) }
+  return out.join(", ")
+F7 qa_answer text:str dbp:str ses:str -> map ; ответ на вопрос по офлайн-базе: вид вопроса → объект → свойства по порядку; происхождение — несколько свойств сразу; нужного свойства нет — честно и что известно о предмете
+  path = rita_var() + "wikidata-ru.sqlite"
+  if !file_exists(path) { return {} }
+  ru = F2(text)
+  if ru.len == 0 { return {} }
+  g = db_open(path)
+  cx = c_context(dbp, ses)
+  t0 = text.lower().replace("ё", "е").replace("?", " ").replace(",", " ")
+  blk = regex_find(str(ru[0]).replace("ё", "е"), t0)
+  bw = []
+  for w in t0.split(" ") {
+  if str(w) != "" and blk.index(str(w)) >= 0 { bw.push(str(w)) }
+  }
+  for bt in blk.split(" ") {
+  if str(bt).len >= 4 {
+  for w in t0.split(" ") {
+  if str(w).index(str(bt)) == 0 { bw.push(str(w)) }
+  }
+  }
+  }
+  dm = F13(dbp, text)
+  cx["domain"] = dm.get_or("stems", [])
+  cx["domain_words"] = dm.get_or("words", {})
+  it = F4(g, text, cx, str(ru[2]).split(" "), bw.join(" "))
+  if it.has("miss") { return {} }
+  d = db_open(dbp)
+  db_exec(d, "CREATE TABLE IF NOT EXISTS rita_talk_focus (session TEXT PRIMARY KEY, q TEXT, label TEXT, descr TEXT, at TEXT)", [])
+  if !it.has("label") and regex_find("(?i)(^| )(он|она|оно|они|его|её|ее|ему|ей|им|ней|нём|нем|них|там|тут|туда|оттуда|этот|эта|это|этого|этой)( |[?.!,]|$)", text) != "" {
+  fr = db_query(d, "SELECT q, label, descr FROM rita_talk_focus WHERE session = ?", [ses])
+  if fr.len > 0 { it = {q: str(fr[0]["q"]), label: str(fr[0]["label"]), descr: str(fr[0]["descr"])} }
+  }
+  if it.has("label") { db_exec(d, "REPLACE INTO rita_talk_focus (session, q, label, descr, at) VALUES (?, ?, ?, ?, datetime('now'))", [ses, str(it.get_or("q", "")), str(it["label"]), str(it.get_or("descr", ""))]) }
+  if !it.has("label") { return {} }
+  q = str(it.get_or("q", ""))
+  x = str(it["label"])
+  kind = str(ru[1])
+  if q == "" {
+  d0 = str(it["descr"])
+  ys = regex_find("[0-9]{3,4} ?[–—-] ?[0-9]{3,4}", d0)
+  if kind == "born" and ys != "" { return {reply: x + ": год рождения — " + regex_find("^[0-9]{3,4}", ys) + " (по моей базе людей).", note: "вопрос по базе людей: born, " + x, hit: regex_find("^[0-9]{3,4}", ys), ent: x, q: q, asked: str(ru[2])} }
+  if kind == "died" and ys != "" { return {reply: x + ": год смерти — " + regex_find("[0-9]{3,4}$", ys) + " (по моей базе людей).", note: "вопрос по базе людей: died, " + x, hit: regex_find("[0-9]{3,4}$", ys), ent: x, q: q, asked: str(ru[2])} }
+  if d0 == "" { return {} }
+  if kind == "what" or kind == "occupation" or kind == "origin" { return {reply: x + " — " + d0 + ".", note: "вопрос по базе людей: what, " + x, ent: x, q: q, asked: str(ru[2])} }
+  return {reply: "Точно не знаю (" + str(ru[3]) + " у «" + x + "» в моей базе не записано). Что знаю: " + x + " — " + d0 + ".", note: "вопрос по базе людей: нет свойства, " + x, ent: x, q: q, asked: str(ru[2])}
+  }
+  nm = {"rel:is_a": "это", "rel:subclass": "разновидность", "rel:occupation": "род занятий", "yr:founded": "основание", "yr:start": "начало", "yr:time": "время", "rel:origin_country": "страна происхождения", "rel:country": "страна", "rel:named_after": "назван в честь", "rel:creator": "создатель", "rel:part_of": "часть", "rel:has_cause": "причина", "yr:born": "год рождения", "yr:discovered": "открытие"}
+  ps = str(ru[2]).split(" ")
+  if kind == "contains" and q != "" {
+  tw = regex_find("(города|реки|озёра|озера|горы|районы|объекты|страны|острова|музеи|здания)", text.lower())
+  v = F10(g, q, tw)
+  if v != "" { return {reply: x + ": " + tw + " — " + v + ".", note: "вопрос по базе: contains, " + x, ent: x, hit: v} }
+  }
+  if kind == "origin" or kind == "what" {
+  out = []
+  for p in ps {
+  v = F6(g, q, str(p))
+  if v != "" {
+  if str(p) == "descr" { out.push(x + " — " + v + ".") } else { out.push(str(nm.get_or(str(p), str(p))).slice(0, 1).upper() + str(nm.get_or(str(p), str(p))).slice(1, 60) + ": " + v + ".") }
+  }
+  }
+  if out.len == 0 { return {} }
+  return {reply: out.join("\n"), note: "вопрос по базе: " + kind + ", " + x, ent: x, q: q, asked: str(ru[2])}
+  }
+  for p in ps {
+  v = F6(g, q, str(p))
+  if v != "" and str(p) != "descr" { return {reply: x + ": " + str(ru[3]) + " — " + v + ".", note: "вопрос по базе: " + kind + ", " + x, hit: v, ent: x, q: q, asked: str(ru[2])} }
+  }
+  d = F6(g, q, "descr")
+  if d == "" { return {reply: "Про «" + x + "» в моей базе нет сведений о том, что ты спрашиваешь (" + str(ru[3]) + ").", note: "вопрос по базе: нет свойства", ent: x, q: q, asked: str(ru[2])} }
+  return {reply: "Точно не знаю (" + str(ru[3]) + " у «" + x + "» в моей базе не записано). Что знаю: " + x + " — " + d + ".", note: "вопрос по базе: нет свойства, " + x, ent: x, q: q, asked: str(ru[2])}
+F9 qa_yesno text:str dbp:str ses:str -> map ; вопрос «да или нет» с утверждением внутри (проверка утверждения, как fact verification у моделей): «Пушкин родился в Москве?», «Париж — столица Франции?» — значение связи объекта названо в вопросе — «да»; год в вопросе — сверка с годами объекта; глагол узнан, а значение другое — «нет» и как в базе
+  t = text.trim()
+  if regex_find("[?]$", t) == "" or regex_find("(?i)^(а |и )?(кто|что|где|когда|как|почему|зачем|откуда|сколько|какой|какая|какое|какие|чей|чья|чем|кем|куда)( |$)", t) != "" { return {} }
+  path = rita_var() + "wikidata-ru.sqlite"
+  if !file_exists(path) { return {} }
+  g = db_open(path)
+  cx = c_context(dbp, ses)
+  it = F4(g, t, cx, [], "")
+  if !it.has("q") or str(it["q"]) == "" { return {} }
+  q = str(it["q"])
+  x = str(it["label"])
+  low = " " + t.lower().replace("ё", "е") + " "
+  xl = x.lower().replace("ё", "е")
+  pn = {born_in: "место рождения", died_in: "место смерти", capital: "столица", capital_of: "столица страны", country: "страна", located_in: "где", author: "автор", creator: "создатель", citizen_of: "гражданство", occupation: "род занятий", is_a: "это", educated_at: "учился", continent: "континент", part_of: "часть", currency: "валюта", language: "язык", discoverer: "открыл", genre: "жанр", award: "награда"}
+  for r in db_query(g, "SELECT rel.p AS p, item.label AS l FROM rel JOIN item ON item.q = rel.o WHERE rel.q = ? LIMIT 400", [q]) {
+  l = str(r["l"]).lower().replace("ё", "е")
+  k = 4
+  if l.len - 2 > k { k = l.len - 2 }
+  if l.len >= 4 and xl.index(l) < 0 and low.index(" " + l.slice(0, k)) >= 0 { return {reply: "Да: по моей базе " + x + " — " + str(pn.get_or(str(r["p"]), str(r["p"]))) + ": " + str(r["l"]) + ".", note: "проверка утверждения: да, " + x, ent: x} }
+  }
+  ys = regex_find("[0-9]{3,4}", t)
+  pm = [["родил", "rel:born_in", "yr:born"], ["умер|скончал|погиб", "rel:died_in", "yr:died"], ["столиц", "rel:capital", "rel:capital_of"], ["написал|автор", "rel:author", "rel:creator"], ["основ|построен|создан", "yr:founded", "yr:start"], ["наход|располож|стоит", "rel:located_in", "rel:country"], ["граждан", "rel:citizen_of", "rel:country"], ["учил", "rel:educated_at", "rel:educated_at"], ["открыл|открыт", "rel:discoverer", "yr:discovered"]]
+  for pr in pm {
+  if regex_find(str(pr[0]), low) != "" {
+  for pp in [str(pr[1]), str(pr[2])] {
+  v = F6(g, q, pp)
+  if v != "" {
+  if pp.index("yr:") == 0 {
+  if ys == "" { continue }
+  if v.index(ys) == 0 { return {reply: "Да: по моей базе " + x + " — " + v + ".", note: "проверка утверждения: да, год", ent: x} }
+  }
+  return {reply: "Нет, по моей базе иначе: " + x + " — " + v + ".", note: "проверка утверждения: нет, " + x, ent: x, hit: v}
+  }
+  }
+  }
+  }
+  return {}
+F11 qa_more g:any q:str asked:str -> list ; что ещё можно рассказать о предмете (проактивное продолжение, как предложения моделей): до двух свойств, у которых есть значение и которых не спрашивали
+  out = []
+  nm = {"yr:born": "год рождения", "yr:died": "год смерти", "rel:born_in": "где родился", "inv:author": "произведения", "rel:occupation": "род занятий", "rel:capital": "столица", "num:population": "население", "num:area": "площадь", "rel:has_part": "из чего состоит", "rel:used_for": "для чего нужен", "yr:founded": "когда основан", "rel:country": "страна", "rel:award": "награды", "rel:notable_work": "известные работы", "rel:named_after": "в честь кого назван"}
+  for p in ["yr:born", "yr:died", "rel:occupation", "inv:author", "rel:notable_work", "rel:born_in", "rel:capital", "num:population", "num:area", "yr:founded", "rel:country", "rel:has_part", "rel:used_for", "rel:award", "rel:named_after"] {
+  if out.len < 2 and asked.index(str(p)) < 0 and F6(g, q, str(p)) != "" { out.push([str(p), str(nm[str(p)])]) }
+  }
+  return out
+F12 qa_note dbp:str ses:str q:str x:str kind:str asked:str -> str ; запомнить тему разговора (для «о чём мы говорили») и предложить продолжение; строка предложения для ответа
+  d = db_open(dbp)
+  db_exec(d, "CREATE TABLE IF NOT EXISTS rita_talk_topics (session TEXT, label TEXT, kind TEXT, at TEXT)", [])
+  db_exec(d, "INSERT INTO rita_talk_topics (session, label, kind, at) VALUES (?, ?, ?, datetime('now'))", [ses, x, kind])
+  db_exec(d, "CREATE TABLE IF NOT EXISTS rita_talk_offer (session TEXT PRIMARY KEY, q TEXT, label TEXT, props TEXT, at TEXT)", [])
+  if q == "" { return "" }
+  path = rita_var() + "wikidata-ru.sqlite"
+  g = db_open(path)
+  ms = F11(g, q, asked)
+  if ms.len == 0 {
+  db_exec(d, "DELETE FROM rita_talk_offer WHERE session = ?", [ses])
+  return ""
+  }
+  ps = []
+  ns = []
+  for m in ms {
+  ps.push(str(m[0]))
+  ns.push(str(m[1]))
+  }
+  db_exec(d, "REPLACE INTO rita_talk_offer (session, q, label, props, at) VALUES (?, ?, ?, ?, datetime('now'))", [ses, q, x, ps.join(" ")])
+  return "Могу рассказать ещё: " + ns.join(" и ") + "."
+F8 m_kbqa ctx:map -> map ; модуль мышления стадии reply (страховочный слой понимания вопросов и проверка ответа фактом, по образцу KBQA и RAG): ядро и модули не ответили — общий разбор вопроса и ответ по базе вместо «не поняла»; ответили, но в базе есть прямое значение спрошенного свойства, а в ответе его нет, или ответ не о предмете — найденный факт главнее догадки; «да или нет» — проверка утверждения; любой ответ слоя запоминает тему и предлагает продолжение
+  rep = str(ctx.get_or("reply", ""))
+  failing = c_fail(rep) or regex_find("(?i)^(Точно не знаю, что такое|Я не поняла|Не поняла)", rep) != ""
+  text = str(ctx.get_or("text", ""))
+  if c_payload(text) or text.split(" ").len > 16 { return {} }
+  dbp = str(ctx.get_or("db", ""))
+  ses = str(ctx.get_or("session", ""))
+  r = F7(text, dbp, ses)
+  out = {}
+  if !r.has("reply") {
+  yn = F9(text, dbp, ses)
+  if yn.has("reply") and (failing or regex_find("(?i)^(да|нет|верно|не совсем|неверно)", rep) == "") { out = yn }
+  } else {
+  if failing { out = r } else {
+  hv = str(r.get_or("hit", ""))
+  key = regex_find("[0-9]{2,}|[А-ЯЁA-Zа-яёa-z]{3,}", hv)
+  if hv != "" and key != "" and rep.lower().index(key.lower()) < 0 { out = {reply: str(r["reply"]), note: str(r["note"]) + "; ответ заменён фактом базы (" + key + ")", q: r.get_or("q", ""), ent: r.get_or("ent", ""), asked: r.get_or("asked", "")} }
+  if !out.has("reply") {
+  ent = str(r.get_or("ent", "")).lower().replace("ё", "е")
+  st = regex_find("[а-яa-z0-9]{1,5}", regex_find("[а-яa-z0-9-]{3,}", ent))
+  kd = regex_find("вопрос по базе: [a-z_]+", str(r["note"]))
+  okk = hv != "" or kd.index("origin") >= 0 or kd.index("what") >= 0
+  if okk and st != "" and rep.lower().replace("ё", "е").index(st) < 0 { out = {reply: str(r["reply"]), note: str(r["note"]) + "; ответ ядра не о предмете вопроса — заменён", q: r.get_or("q", ""), ent: r.get_or("ent", ""), asked: r.get_or("asked", "")} }
+  }
+  }
+  }
+  if !out.has("reply") { return {} }
+  of = F12(dbp, ses, regex_find("^Q[0-9]+$", str(out.get_or("q", ""))), str(out.get_or("ent", "")), regex_find("[a-z_]+$", regex_find("вопрос по базе: [a-z_]+", str(out.get_or("note", "")))), str(out.get_or("asked", "")))
+  if of != "" { out["reply"] = str(out["reply"]) + "\n" + of }
+  return {reply: str(out["reply"]), note: str(out["note"])}

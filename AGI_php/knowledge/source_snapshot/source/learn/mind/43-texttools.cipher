@@ -1,0 +1,196 @@
+@ mind_texttools.php
+A c_stems
+A c_idf
+A s_fix
+F1 tt_parse text:str -> map ; задача над данным текстом (классические задачи языковых моделей): fix — исправь ошибки, keys — ключевые слова, ner — имена, места, даты, tone — тон, qa — ответ по тексту, stat — сколько слов и предложений; {kind, body, q}
+  t = text.trim()
+  m = regex_find("^(?i)(исправь|поправь) (ошибки|опечатки|текст)( в тексте)?:\\s*", t)
+  if m != "" { return {kind: "fix", body: t.slice(m.len, t.len), q: ""} }
+  m = regex_find("^(?i)(выдели|найди|назови) (ключевые слова|главные слова)( в тексте)?:\\s*", t)
+  if m != "" { return {kind: "keys", body: t.slice(m.len, t.len), q: ""} }
+  m = regex_find("^(?i)(найди|выдели) (в тексте )?(имена|людей|города|места|даты|имена и места|сущности)( в тексте)?:\\s*", t)
+  if m != "" { return {kind: "ner", body: t.slice(m.len, t.len), q: ""} }
+  m = regex_find("^(?i)(какой|определи|оцени) (тон|настроение)( у)?( текста| в тексте)?:\\s*", t)
+  if m != "" { return {kind: "tone", body: t.slice(m.len, t.len), q: ""} }
+  m = regex_find("^(?i)(расставь|отсортируй|упорядочь|расположи)( по алфавиту| по возрастанию| по убыванию)?:?\\s*", t)
+  if m != "" { return {kind: "sort", body: t.slice(m.len, t.len), q: m.lower()} }
+  m = regex_find("^(?i)сколько (слов|предложений)( в тексте)?:\\s*", t)
+  if m != "" { return {kind: "stat", body: t.slice(m.len, t.len), q: ""} }
+  a = regex_find("^(?i)текст:\\s*", t)
+  qi = t.lower().index("вопрос:")
+  if a != "" and qi > 0 { return {kind: "qa", body: t.slice(a.len, qi).trim(), q: t.slice(qi + 7, t.len).trim()} }
+  return {}
+T F1("Исправь ошибки: превет как дила") = {kind: "fix", body: "превет как дила", q: ""}
+T F1("Текст: Кит живёт в океане. Вопрос: где живёт кит?") = {kind: "qa", body: "Кит живёт в океане.", q: "где живёт кит?"}
+T F1("что такое север") = {}
+F2 tt_sentences t:str -> list ; предложения текста
+  out = []
+  for x in t.replace("! ", "!\n").replace("? ", "?\n").replace(". ", ".\n").split("\n") {
+  y = str(x).trim()
+  if y != "" { out.push(y) }
+  }
+  return out
+F3 tt_keys body:str n:int -> list ; ключевые слова (по образцу TF-IDF): слова с основами, частыми в тексте и редкими в языке, — первые n
+  cnt = {}
+  word = {}
+  for w in body.split(" ") {
+  x = regex_find("[А-Яа-яЁёA-Za-z-]{4,}", w)
+  if x != "" {
+  st = c_stems(x)
+  if st.len > 0 {
+  s = str(st[0])
+  cnt[s] = float(cnt.get_or(s, 0.0)) + 1.0
+  if !word.has(s) { word[s] = x.lower() }
+  }
+  }
+  }
+  ks = []
+  for k in cnt.keys() {
+  v = str(int(float(cnt[k]) * c_idf(str(k)) * 1000.0))
+  while v.len < 9 { v = "0" + v }
+  ks.push(v + "|" + str(k))
+  }
+  ks.sort()
+  ks.reverse()
+  out = []
+  for x in ks {
+  if out.len < n { out.push(str(word[regex_find("[^|]+$", str(x))])) }
+  }
+  return out
+F4 tt_ner body:str -> map ; имена, места и даты в тексте (распознавание сущностей): слова с заглавной не в начале предложения — по базе людей и мест; даты и годы — по образцу «число месяц год», «в 1812 году»
+  path = rita_var() + "entities.sqlite"
+  ppl = []
+  plc = []
+  if file_exists(path) {
+  e = db_open(path)
+  ws = body.replace(",", " ").replace(".", " ").replace("!", " ").replace("?", " ").replace(";", " ").split(" ")
+  for i in 0..ws.len {
+  w = str(ws[i]).trim()
+  if w.len >= 3 and regex_find("^[А-ЯЁ][а-яё-]+$", w) != "" {
+  lw = w.lower()
+  two = ""
+  if i + 1 < ws.len { two = (w + " " + str(ws[i + 1])).lower() }
+  r = db_query(e, "SELECT label, kind FROM entity WHERE lower = ? OR lower = ? OR lower LIKE ? ORDER BY (lower = ?) DESC, n DESC LIMIT 1", [lw, two, "% " + lw, lw])
+  if r.len > 0 {
+  k = str(r[0]["kind"])
+  if k == "человек" and ppl.join("|").index(str(r[0]["label"])) < 0 { ppl.push(str(r[0]["label"])) }
+  if (k == "город" or k == "страна") and plc.join("|").index(str(r[0]["label"])) < 0 { plc.push(str(r[0]["label"])) }
+  }
+  }
+  }
+  }
+  dates = []
+  rest = body
+  for i in 0..10 {
+  d = regex_find("([0-9]{1,2} (января|февраля|марта|апреля|мая|июня|июля|августа|сентября|октября|ноября|декабря)( [0-9]{3,4})?|[0-9]{3,4} год[ау]?|[0-9]{1,2}[.][0-9]{1,2}[.][0-9]{2,4})", rest)
+  if d != "" {
+  dates.push(d)
+  rest = rest.slice(rest.index(d) + d.len, rest.len)
+  }
+  }
+  return {people: ppl, places: plc, dates: dates}
+F5 tt_qa body:str q:str -> str ; ответ на вопрос по данному тексту (извлекающий, по образцу BM25 и чтения с пониманием): предложение текста с наибольшей уместностью основ вопроса с учётом редкости
+  qs = {}
+  for s in c_stems(q) { qs[s] = 1.0 }
+  best = ""
+  bs = 0.0
+  for x in F2(body) {
+  v = 0.0
+  seen = {}
+  for s in c_stems(str(x)) {
+  if qs.has(s) and !seen.has(s) {
+  seen[s] = 1
+  v = v + c_idf(s)
+  }
+  }
+  if v > bs {
+  bs = v
+  best = str(x)
+  }
+  }
+  return best
+F6 m_texttools ctx:map -> map ; модуль мышления стадии reply: задачи над данным текстом — исправление ошибок, ключевые слова, имена-места-даты, тон, ответ на вопрос по тексту, счёт слов и предложений
+  q0 = F1(str(ctx.get_or("text", "")))
+  if !q0.has("kind") { return {} }
+  k = str(q0["kind"])
+  b = str(q0["body"])
+  if b.trim() == "" { return {} }
+  if k == "fix" {
+  lang = rita_var() + "lang.sqlite"
+  if !file_exists(lang) { return {} }
+  f = s_fix(b, lang)
+  if f == b { return {reply: "Ошибок не нашла: «" + b + "».", note: "текст: без ошибок"} }
+  return {reply: "Исправила: «" + f + "».", note: "текст: исправлен"}
+  }
+  if k == "keys" { return {reply: "Ключевые слова: " + F3(b, 6).join(", ") + ".", note: "текст: ключевые слова"} }
+  if k == "ner" {
+  r = F4(b)
+  parts = []
+  if r["people"].len > 0 { parts.push("люди — " + r["people"].join(", ")) }
+  if r["places"].len > 0 { parts.push("места — " + r["places"].join(", ")) }
+  if r["dates"].len > 0 { parts.push("даты — " + r["dates"].join(", ")) }
+  if parts.len == 0 { return {reply: "Имён, мест и дат, известных мне, в тексте не нашла.", note: "текст: сущностей нет"} }
+  return {reply: "Нашла: " + parts.join("; ") + ".", note: "текст: сущности"}
+  }
+  if k == "tone" { return {reply: "Тон текста: " + F7(b) + ".", note: "текст: тон"} }
+  if k == "sort" {
+  xs = []
+  for x in b.replace(";", ",").split(",") {
+  y = str(x).trim()
+  if y != "" { xs.push(y) }
+  }
+  nums = true
+  for x in xs {
+  if regex_find("^-?[0-9]+([.,][0-9]+)?$", str(x)) == "" { nums = false }
+  }
+  if nums {
+  vs = []
+  for x in xs { vs.push(float(str(x).replace(",", "."))) }
+  vs.sort()
+  if str(q0["q"]).index("убыв") >= 0 { vs.reverse() }
+  ws = []
+  for v in vs {
+  if v == float(int(v)) { ws.push(str(int(v))) } else { ws.push(str(v).replace(".", ",")) }
+  }
+  return {reply: "По порядку: " + ws.join(", ") + ".", note: "текст: упорядочено"}
+  }
+  xs.sort()
+  if str(q0["q"]).index("убыв") >= 0 { xs.reverse() }
+  return {reply: "По порядку: " + xs.join(", ") + ".", note: "текст: упорядочено"}
+  }
+  if k == "stat" {
+  w = 0
+  for x in b.split(" ") {
+  if regex_find("[А-Яа-яЁёA-Za-z0-9]", str(x)) != "" { w = w + 1 }
+  }
+  return {reply: "В тексте " + str(w) + " слов и " + str(F2(b).len) + " предложений.", note: "текст: счёт"}
+  }
+  a = F5(b, str(q0["q"]))
+  if a == "" { return {reply: "В тексте ответа на этот вопрос не нашла.", note: "текст: нет ответа"} }
+  return {reply: "По тексту: «" + a + "»", note: "текст: ответ"}
+F7 tt_tone body:str -> str ; тон текста (классификация чувства по словарю, как разметка тональности): радость, грусть, тревога, злость — по числу слов каждого чувства; поровну или нет — нейтральный; отрицание «не» перед словом меняет знак радости и грусти
+  t = " " + body.lower().replace("ё", "е") + " "
+  lex = [["радостный", "(рад|радост|счаст|весел|отличн|прекрасн|люблю|нравит|восторг|ура|здорово|чудесн|улыб)"], ["грустный", "(груст|печал|тоск|жаль|плач|одинок|скуч|потер|горе)"], ["тревожный", "(страх|страшн|боюсь|тревог|волну|опасн|беспоко|паник)"], ["злой", "(злю|злост|бесит|ненавиж|раздраж|возмут|ужасн|отврат)"]]
+  best = "нейтральный, без явных чувств"
+  bn = 0
+  for x in lex {
+  n = 0
+  rest = t
+  for i in 0..20 {
+  m = regex_find(str(x[1]), rest)
+  if m != "" {
+  at = rest.index(m)
+  pre = rest.slice(0, at)
+  if regex_find(" не *$", pre) == "" { n = n + 1 }
+  rest = rest.slice(at + m.len, rest.len)
+  }
+  }
+  if n > bn {
+  bn = n
+  best = str(x[0])
+  }
+  }
+  return best
+T F7("Я очень рад, это прекрасный день!") = "радостный"
+T F7("Мне грустно и одиноко") = "грустный"
+T F7("Поезд пришёл в шесть") = "нейтральный, без явных чувств"

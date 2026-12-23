@@ -21,7 +21,7 @@ knowledge/
 ### 1. Базовые тесты
 
 ```bash
-cd /Users/sergejstepovoj/Desktop/IThink/AGI_php
+cd AGI_php
 php tests/run.php
 ```
 

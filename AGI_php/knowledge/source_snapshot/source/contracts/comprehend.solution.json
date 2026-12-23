@@ -1,0 +1,80 @@
+{
+ "name": "comprehend.solution",
+ "version": 1,
+ "provider": "RitaComprehend::solve",
+ "consumers": [
+  "RitaThink"
+ ],
+ "about": "Решение просьбы: ответ, шаги, выбранный алгоритм, объяснённые числа, «как поняла», намерение, подпись конструкции, замечания самопроверки, все испробованные решения.",
+ "shape": {
+  "type": "object",
+  "fields": {
+   "ok": {
+    "type": "bool"
+   },
+   "answer": {
+    "type": "string"
+   },
+   "steps": {
+    "type": "list",
+    "items": {
+     "type": "string"
+    }
+   },
+   "solver": {
+    "type": "string"
+   },
+   "used": {
+    "type": "int"
+   },
+   "numbers": {
+    "type": "int"
+   },
+   "understood": {
+    "type": "list",
+    "items": {
+     "type": "string"
+    }
+   },
+   "intent": {
+    "type": "object"
+   },
+   "signature": {
+    "type": "string"
+   },
+   "issues": {
+    "type": "list",
+    "items": {
+     "type": "any"
+    }
+   },
+   "tried": {
+    "type": "list",
+    "items": {
+     "type": "object",
+     "fields": {
+      "id": {
+       "type": "string"
+      },
+      "ok": {
+       "type": "bool"
+      },
+      "used": {
+       "type": "int"
+      },
+      "answer": {
+       "type": "string"
+      },
+      "issues": {
+       "type": "list",
+       "items": {
+        "type": "string"
+       }
+      }
+     }
+    }
+   }
+  },
+  "nullable": true
+ }
+}

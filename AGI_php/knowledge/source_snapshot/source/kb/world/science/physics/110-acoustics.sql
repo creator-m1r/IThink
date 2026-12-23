@@ -1,0 +1,160 @@
+-- Физика: звук и колебания — акустика, колебание, частота колебаний, амплитуда, громкость, высота звука, эхо,
+-- резонанс, ультразвук, инфразвук, шум, децибел, камертон, звуковая волна, звукоизоляция, микрофон, громкоговоритель;
+-- связи с уже существующим понятием «звук». Метка строк — source = 'world:physics/110'.
+-- Частота колебаний записана отдельным адресом obj:oscillation_frequency: адрес obj:frequency занят математикой
+-- (частота случайного события), а слово одно — два значения, значит два адреса (24-WORLD-DOMAINS, раздел 9, правило 6).
+-- Договор данных — Rita/docs/24-WORLD-DOMAINS.md, раздел 7.
+-- Сведения: А. В. Перышкин, «Физика. 9 класс»; Большая российская энциклопедия, статьи «Акустика», «Звук»,
+-- «Эхо», «Резонанс», «Ультразвук», «Инфразвук», «Децибел», «Камертон», «Микрофон», «Громкоговоритель».
+
+DELETE FROM rita_concept WHERE source = 'world:physics/110';
+DELETE FROM rita_relation WHERE source = 'world:physics/110';
+DELETE FROM rita_essence WHERE source = 'world:physics/110';
+DELETE FROM rita_domain_member WHERE source = 'world:physics/110';
+DELETE FROM rita_event WHERE source = 'world:physics/110';
+DELETE FROM rita_causal WHERE source = 'world:physics/110';
+
+REPLACE INTO rita_concept (id, class, head, mods, tail, gender, status, source, rev, note_ru) VALUES
+  ('obj:acoustics', 'object', 'акустика', '', '', 'f', 'kb', 'world:physics/110', 'kb', NULL),
+  ('obj:oscillation', 'object', 'колебание', '', '', 'n', 'kb', 'world:physics/110', 'kb', NULL),
+  ('obj:oscillation_frequency', 'object', 'частота', '', 'колебание:gen_pl', 'f', 'kb', 'world:physics/110', 'kb', NULL),
+  ('obj:amplitude', 'object', 'амплитуда', '', '', 'f', 'kb', 'world:physics/110', 'kb', NULL),
+  ('obj:loudness', 'object', 'громкость', '', '', 'f', 'kb', 'world:physics/110', 'kb', NULL),
+  ('obj:pitch', 'object', 'высота', '', 'звук:gen_sg', 'f', 'kb', 'world:physics/110', 'kb', NULL),
+  ('obj:echo', 'object', 'эхо', '', '', 'n', 'kb', 'world:physics/110', 'kb', NULL),
+  ('obj:resonance', 'object', 'резонанс', '', '', 'm', 'kb', 'world:physics/110', 'kb', NULL),
+  ('obj:ultrasound', 'object', 'ультразвук', '', '', 'm', 'kb', 'world:physics/110', 'kb', NULL),
+  ('obj:infrasound', 'object', 'инфразвук', '', '', 'm', 'kb', 'world:physics/110', 'kb', NULL),
+  ('obj:noise', 'object', 'шум', '', '', 'm', 'kb', 'world:physics/110', 'kb', NULL),
+  ('obj:decibel', 'object', 'децибел', '', '', 'm', 'kb', 'world:physics/110', 'kb', NULL),
+  ('obj:tuning_fork', 'object', 'камертон', '', '', 'm', 'kb', 'world:physics/110', 'kb', NULL),
+  ('obj:sound_wave', 'object', 'волна', 'звуковой', '', 'f', 'kb', 'world:physics/110', 'kb', NULL),
+  ('obj:soundproofing', 'object', 'звукоизоляция', '', '', 'f', 'kb', 'world:physics/110', 'kb', NULL),
+  ('obj:microphone', 'object', 'микрофон', '', '', 'm', 'kb', 'world:physics/110', 'kb', NULL),
+  ('obj:loudspeaker', 'object', 'громкоговоритель', '', '', 'm', 'kb', 'world:physics/110', 'kb', NULL);
+
+REPLACE INTO rita_relation (subj, rel, obj, qty, n, status, source, rev) VALUES
+  ('obj:acoustics', 'is_a', 'obj:science', NULL, 1, 'kb', 'world:physics/110', 'kb'),
+  ('obj:oscillation', 'is_a', 'obj:motion', NULL, 1, 'kb', 'world:physics/110', 'kb'),
+  ('obj:oscillation_frequency', 'is_a', 'obj:physical_quantity', NULL, 1, 'kb', 'world:physics/110', 'kb'),
+  ('obj:amplitude', 'is_a', 'obj:physical_quantity', NULL, 1, 'kb', 'world:physics/110', 'kb'),
+  ('obj:loudness', 'is_a', 'obj:physical_quantity', NULL, 1, 'kb', 'world:physics/110', 'kb'),
+  ('obj:pitch', 'is_a', 'obj:physical_quantity', NULL, 1, 'kb', 'world:physics/110', 'kb'),
+  ('obj:echo', 'is_a', 'obj:natural_phenomenon', NULL, 1, 'kb', 'world:physics/110', 'kb'),
+  ('obj:resonance', 'is_a', 'obj:natural_phenomenon', NULL, 1, 'kb', 'world:physics/110', 'kb'),
+  ('obj:ultrasound', 'is_a', 'obj:sound', NULL, 1, 'kb', 'world:physics/110', 'kb'),
+  ('obj:infrasound', 'is_a', 'obj:sound', NULL, 1, 'kb', 'world:physics/110', 'kb'),
+  ('obj:noise', 'is_a', 'obj:sound', NULL, 1, 'kb', 'world:physics/110', 'kb'),
+  ('obj:decibel', 'is_a', 'obj:measurement_unit', NULL, 1, 'kb', 'world:physics/110', 'kb'),
+  ('obj:tuning_fork', 'is_a', 'obj:device', NULL, 1, 'kb', 'world:physics/110', 'kb'),
+  ('obj:sound_wave', 'is_a', 'obj:wave', NULL, 1, 'kb', 'world:physics/110', 'kb'),
+  ('obj:soundproofing', 'is_a', 'obj:activity', NULL, 1, 'kb', 'world:physics/110', 'kb'),
+  ('obj:microphone', 'is_a', 'obj:device', NULL, 1, 'kb', 'world:physics/110', 'kb'),
+  ('obj:loudspeaker', 'is_a', 'obj:device', NULL, 1, 'kb', 'world:physics/110', 'kb'),
+  ('obj:oscillation', 'has_quality', 'obj:oscillation_frequency', NULL, 1, 'kb', 'world:physics/110', 'kb'),
+  ('obj:oscillation', 'has_quality', 'obj:amplitude', NULL, 2, 'kb', 'world:physics/110', 'kb'),
+  ('obj:sound', 'has_quality', 'obj:oscillation_frequency', NULL, 1, 'kb', 'world:physics/110', 'kb'),
+  ('obj:sound', 'has_quality', 'obj:amplitude', NULL, 2, 'kb', 'world:physics/110', 'kb'),
+  ('obj:sound', 'has_quality', 'obj:loudness', NULL, 3, 'kb', 'world:physics/110', 'kb'),
+  ('obj:sound', 'has_quality', 'obj:pitch', NULL, 4, 'kb', 'world:physics/110', 'kb'),
+  ('obj:sound_wave', 'has_quality', 'obj:oscillation_frequency', NULL, 1, 'kb', 'world:physics/110', 'kb'),
+  ('obj:sound_wave', 'has_quality', 'obj:amplitude', NULL, 2, 'kb', 'world:physics/110', 'kb'),
+  ('obj:pitch', 'has_quality', 'obj:oscillation_frequency', NULL, 1, 'kb', 'world:physics/110', 'kb'),
+  ('obj:loudness', 'has_quality', 'obj:amplitude', NULL, 1, 'kb', 'world:physics/110', 'kb'),
+  ('obj:resonance', 'has_quality', 'obj:amplitude', NULL, 1, 'kb', 'world:physics/110', 'kb'),
+  ('obj:resonance', 'has_quality', 'obj:oscillation_frequency', NULL, 2, 'kb', 'world:physics/110', 'kb'),
+  ('obj:tuning_fork', 'has_quality', 'obj:oscillation_frequency', NULL, 1, 'kb', 'world:physics/110', 'kb'),
+  ('obj:acoustics', 'used_for', 'act:learn_new', NULL, 1, 'kb', 'world:physics/110', 'kb'),
+  ('obj:tuning_fork', 'used_for', 'act:measure', NULL, 1, 'kb', 'world:physics/110', 'kb'),
+  ('obj:microphone', 'used_for', 'act:talk', NULL, 1, 'kb', 'world:physics/110', 'kb'),
+  ('obj:loudspeaker', 'used_for', 'act:talk', NULL, 1, 'kb', 'world:physics/110', 'kb'),
+  ('obj:decibel', 'used_for', 'act:measure', NULL, 1, 'kb', 'world:physics/110', 'kb'),
+  ('obj:soundproofing', 'used_for', 'act:help_people', NULL, 1, 'kb', 'world:physics/110', 'kb');
+
+REPLACE INTO rita_essence (concept, n, kind, rel, obj, note_ru, source) VALUES
+  ('obj:acoustics', 1, 'essential', 'is_a', 'obj:science', 'акустика — раздел физики, который изучает звук, его возникновение, распространение и восприятие', 'world:physics/110'),
+  ('obj:acoustics', 2, 'fact', 'fact', '', 'Акустика изучает колебания в газах, жидкостях и твёрдых телах.', 'world:physics/110'),
+  ('obj:acoustics', 3, 'fact', 'fact', '', 'Акустические методы применяют для измерения расстояний и исследования материалов.', 'world:physics/110'),
+  ('obj:oscillation', 1, 'essential', 'is_a', 'obj:motion', 'колебание — повторяющееся движение тела или изменение состояния среды около положения равновесия', 'world:physics/110'),
+  ('obj:oscillation', 2, 'fact', 'fact', '', 'Колебания бывают свободными, вынужденными и автоколебаниями.', 'world:physics/110'),
+  ('obj:oscillation', 3, 'fact', 'fact', '', 'Маятник и струна совершают колебания.', 'world:physics/110'),
+  ('obj:oscillation', 4, 'fact', 'fact', '', 'Период колебаний — время одного полного колебания, а частота — число колебаний за секунду.', 'world:physics/110'),
+  ('obj:amplitude', 1, 'essential', 'is_a', 'obj:physical_quantity', 'амплитуда — наибольшее отклонение колеблющейся величины от положения равновесия', 'world:physics/110'),
+  ('obj:amplitude', 2, 'fact', 'fact', '', 'Амплитуда колебаний измеряется в единицах той величины, которая колеблется.', 'world:physics/110'),
+  ('obj:amplitude', 3, 'fact', 'fact', '', 'При увеличении амплитуды звука громкость растёт.', 'world:physics/110'),
+  ('obj:loudness', 1, 'essential', 'is_a', 'obj:physical_quantity', 'громкость — характеристика звука, которая отражает силу его восприятия и зависит от амплитуды и частоты колебаний', 'world:physics/110'),
+  ('obj:loudness', 2, 'fact', 'fact', '', 'Уровень звука измеряют в децибелах по звуковому давлению, а громкость отражает восприятие этого уровня слухом.', 'world:physics/110'),
+  ('obj:loudness', 3, 'fact', 'fact', '', 'Один и тот же звук может казаться громче или тише в зависимости от частоты.', 'world:physics/110'),
+  ('obj:pitch', 1, 'essential', 'is_a', 'obj:physical_quantity', 'высота звука — характеристика звука, которая определяется частотой колебаний: чем больше частота, тем выше звук', 'world:physics/110'),
+  ('obj:pitch', 2, 'fact', 'fact', '', 'Человеческое ухо воспринимает звуки с частотой примерно от двадцати герц до двадцати тысяч герц.', 'world:physics/110'),
+  ('obj:pitch', 3, 'fact', 'fact', '', 'Низкие звуки имеют малую частоту, а высокие — большую.', 'world:physics/110'),
+  ('obj:echo', 1, 'essential', 'is_a', 'obj:natural_phenomenon', 'эхо — звук, который возвращается к слушателю после отражения от препятствия', 'world:physics/110'),
+  ('obj:echo', 2, 'fact', 'fact', '', 'Эхо слышно, когда отражённый звук приходит с заметной задержкой.', 'world:physics/110'),
+  ('obj:echo', 3, 'fact', 'fact', '', 'По времени задержки эха можно оценить расстояние до препятствия.', 'world:physics/110'),
+  ('obj:resonance', 1, 'essential', 'is_a', 'obj:natural_phenomenon', 'резонанс — резкое возрастание амплитуды колебаний системы, когда частота внешнего воздействия совпадает с её собственной частотой', 'world:physics/110'),
+  ('obj:resonance', 2, 'fact', 'fact', '', 'Резонанс учитывают при расчёте мостов, зданий и машин.', 'world:physics/110'),
+  ('obj:resonance', 3, 'fact', 'fact', '', 'На резонансе основана работа музыкальных инструментов и колебательных контуров.', 'world:physics/110'),
+  ('obj:ultrasound', 1, 'essential', 'is_a', 'obj:sound', 'ультразвук — звук с частотой выше верхней границы слышимости человека, то есть выше примерно двадцати тысяч герц', 'world:physics/110'),
+  ('obj:ultrasound', 2, 'fact', 'fact', '', 'Ультразвук применяют в медицине для обследования органов.', 'world:physics/110'),
+  ('obj:ultrasound', 3, 'fact', 'fact', '', 'Летучие мыши и дельфины ориентируются с помощью ультразвука.', 'world:physics/110'),
+  ('obj:infrasound', 1, 'essential', 'is_a', 'obj:sound', 'инфразвук — звук с частотой ниже нижней границы слышимости человека, то есть ниже примерно двадцати герц', 'world:physics/110'),
+  ('obj:infrasound', 2, 'fact', 'fact', '', 'Инфразвук возникает при землетрясениях, взрывах и сильном ветре.', 'world:physics/110'),
+  ('obj:infrasound', 3, 'fact', 'fact', '', 'Инфразвук слабо поглощается средой и распространяется на большие расстояния.', 'world:physics/110'),
+  ('obj:noise', 1, 'essential', 'is_a', 'obj:sound', 'шум — неупорядоченный набор звуков разной частоты и амплитуды, который не имеет ясной музыкальной высоты', 'world:physics/110'),
+  ('obj:noise', 2, 'fact', 'fact', '', 'Уровень шума измеряют в децибелах.', 'world:physics/110'),
+  ('obj:noise', 3, 'fact', 'fact', '', 'Длительный сильный шум утомляет и может повредить слух.', 'world:physics/110'),
+  ('obj:decibel', 1, 'essential', 'is_a', 'obj:measurement_unit', 'децибел — единица измерения уровня звука и отношения величин, равная одной десятой бела', 'world:physics/110'),
+  ('obj:decibel', 2, 'fact', 'fact', '', 'Уровень звука при тихом шёпоте около тридцати децибел, а при громкой речи — около шестидесяти.', 'world:physics/110'),
+  ('obj:decibel', 3, 'fact', 'fact', '', 'Рост уровня звука на десять децибел соответствует увеличению интенсивности звука в десять раз.', 'world:physics/110'),
+  ('obj:tuning_fork', 1, 'essential', 'is_a', 'obj:device', 'камертон — устройство в виде металлической вилки на ножке, которое издаёт звук определённой частоты при ударе', 'world:physics/110'),
+  ('obj:tuning_fork', 2, 'fact', 'fact', '', 'Камертон служит эталоном высоты звука при настройке музыкальных инструментов.', 'world:physics/110'),
+  ('obj:tuning_fork', 3, 'fact', 'fact', '', 'Камертон для ноты ля первой октавы обычно имеет частоту четыреста сорок герц.', 'world:physics/110'),
+  ('obj:sound_wave', 1, 'essential', 'is_a', 'obj:wave', 'звуковая волна — упругая волна, в которой колебания частиц среды распространяются в виде сжатий и разрежений', 'world:physics/110'),
+  ('obj:sound_wave', 2, 'fact', 'fact', '', 'Звуковая волна может распространяться в газах, жидкостях и твёрдых телах.', 'world:physics/110'),
+  ('obj:sound_wave', 3, 'fact', 'fact', '', 'В воздухе звуковая волна является продольной.', 'world:physics/110'),
+  ('obj:sound_wave', 4, 'fact', 'fact', '', 'Скорость звука в воздухе около трёхсот сорока метров в секунду.', 'world:physics/110'),
+  ('obj:soundproofing', 1, 'essential', 'is_a', 'obj:activity', 'звукоизоляция — меры и материалы, которые уменьшают передачу звука между помещениями и в окружающую среду', 'world:physics/110'),
+  ('obj:soundproofing', 2, 'fact', 'fact', '', 'Для звукоизоляции применяют плотные массивные преграды, а пористые материалы поглощают звук.', 'world:physics/110'),
+  ('obj:soundproofing', 3, 'fact', 'fact', '', 'Звукоизоляция отличается от звукопоглощения: она мешает звуку проходить через преграду.', 'world:physics/110'),
+  ('obj:microphone', 1, 'essential', 'is_a', 'obj:device', 'микрофон — устройство, которое преобразует звуковые колебания в электрический сигнал', 'world:physics/110'),
+  ('obj:microphone', 2, 'fact', 'fact', '', 'Микрофоны есть в телефонах, компьютерах и студиях звукозаписи.', 'world:physics/110'),
+  ('obj:microphone', 3, 'fact', 'fact', '', 'Разные микрофоны рассчитаны на разные условия и направления звука.', 'world:physics/110'),
+  ('obj:loudspeaker', 1, 'essential', 'is_a', 'obj:device', 'громкоговоритель — устройство, которое преобразует электрический сигнал в звуковые колебания', 'world:physics/110'),
+  ('obj:loudspeaker', 2, 'fact', 'fact', '', 'Громкоговоритель есть в радиоприёмнике, телевизоре и телефоне.', 'world:physics/110'),
+  ('obj:loudspeaker', 3, 'fact', 'fact', '', 'Корпус громкоговорителя влияет на качество звука.', 'world:physics/110'),
+  ('obj:oscillation_frequency', 1, 'essential', 'is_a', 'obj:physical_quantity', 'частота колебаний — физическая величина, равная числу колебаний за единицу времени', 'world:physics/110'),
+  ('obj:oscillation_frequency', 2, 'fact', 'fact', '', 'Частота колебаний измеряется в герцах: одно колебание в секунду равно одному герцу.', 'world:physics/110'),
+  ('obj:oscillation_frequency', 3, 'fact', 'fact', '', 'Частота колебаний обратна периоду: чем короче период, тем больше частота.', 'world:physics/110');
+
+REPLACE INTO rita_domain_member (domain, concept, source) VALUES
+  ('dom:science.physics', 'obj:acoustics', 'world:physics/110'),
+  ('dom:science.physics', 'obj:oscillation', 'world:physics/110'),
+  ('dom:science.physics', 'obj:amplitude', 'world:physics/110'),
+  ('dom:science.physics', 'obj:loudness', 'world:physics/110'),
+  ('dom:science.physics', 'obj:pitch', 'world:physics/110'),
+  ('dom:science.physics', 'obj:echo', 'world:physics/110'),
+  ('dom:science.physics', 'obj:resonance', 'world:physics/110'),
+  ('dom:science.physics', 'obj:ultrasound', 'world:physics/110'),
+  ('dom:science.physics', 'obj:infrasound', 'world:physics/110'),
+  ('dom:science.physics', 'obj:noise', 'world:physics/110'),
+  ('dom:science.physics', 'obj:decibel', 'world:physics/110'),
+  ('dom:science.physics', 'obj:tuning_fork', 'world:physics/110'),
+  ('dom:science.physics', 'obj:sound_wave', 'world:physics/110'),
+  ('dom:science.physics', 'obj:soundproofing', 'world:physics/110'),
+  ('dom:science.physics', 'obj:microphone', 'world:physics/110'),
+  ('dom:science.physics', 'obj:loudspeaker', 'world:physics/110'),
+  ('dom:science.physics', 'obj:oscillation_frequency', 'world:physics/110');
+
+REPLACE INTO rita_event (id, subj, num, verb, tail, vfirst, state, source) VALUES
+  ('ev:sound_reflects', 'obj:sound', 'sg', 'отражаться/отразиться', 'от препятствие:gen_sg', 0, NULL, 'world:physics/110'),
+  ('ev:echo_appears', 'obj:echo', 'sg', 'возникать/возникнуть', '', 0, NULL, 'world:physics/110'),
+  ('ev:oscillation_repeats', 'obj:oscillation', 'sg', 'повторяться/повториться', '', 0, NULL, 'world:physics/110'),
+  ('ev:frequency_matches', 'obj:oscillation_frequency', 'sg', 'совпадать/совпасть', 'с частота:ins_sg система:gen_sg', 0, NULL, 'world:physics/110'),
+  ('ev:resonance_appears', 'obj:resonance', 'sg', 'возникать/возникнуть', '', 0, NULL, 'world:physics/110');
+
+REPLACE INTO rita_causal (cause, effect, n, source) VALUES
+  ('ev:sound_spreads', 'ev:sound_reflects', 1, 'world:physics/110'),
+  ('ev:sound_reflects', 'ev:echo_appears', 1, 'world:physics/110'),
+  ('ev:body_vibrates', 'ev:oscillation_repeats', 1, 'world:physics/110'),
+  ('ev:oscillation_repeats', 'ev:frequency_matches', 1, 'world:physics/110'),
+  ('ev:frequency_matches', 'ev:resonance_appears', 1, 'world:physics/110');

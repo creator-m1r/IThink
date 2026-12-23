@@ -1,0 +1,378 @@
+[
+ {
+  "name": "игры-испытания: кроссворд по связям и роду, восстановление пропуска по роли, признаку и конкретности",
+  "file": "Rita/tests/rita-brain.test.mjs",
+  "why": "AssertionError [ERR_ASSERTION]: вид точнее рода — «автопилот» проигрывает роду «компьютер» после раунда Luna 21 (L-40)",
+  "at": "2026-11-02",
+  "by": "r",
+  "group": "AssertionError: вид точнее рода"
+ },
+ {
+  "name": "шахматы: правила ходов по ответам судьи Sjeng",
+  "file": "Rita/tests/rita-games.test.mjs",
+  "why": "угадано 0,617 при пороге 0,7 (L-2, сессия игр D-266t)",
+  "group": "порог меры обучения игре",
+  "at": "2026-11-02",
+  "by": "r"
+ },
+ {
+  "name": "HTTP: POST /api/v1/rita/think — ответ по запросу и проверка входа",
+  "file": "Rita/tests/rita-brain.test.mjs",
+  "why": "SyntaxError: Unexpected end of JSON input",
+  "group": "SyntaxError: Unexpected end of JSON input",
+  "at": "2026-11-02",
+  "by": "r"
+ },
+ {
+  "name": "дерево областей: данные Rita/kb/world проходят проверку, вопросы ветвей — ответы Риты, маршрут по папкам",
+  "file": "Rita/tests/rita-brain.test.mjs",
+  "why": "AssertionError [ERR_ASSERTION]: проверка дерева областей",
+  "group": "AssertionError [ERR_ASSERTION]: проверка дерева областей",
+  "at": "2026-11-02",
+  "by": "r"
+ },
+ {
+  "name": "HTTP ставит сравнение владельца в круг, не допускает чужой сеанс",
+  "file": "Rita/tests/rita-quality.test.mjs",
+  "why": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+  "group": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+  "at": "2026-11-02",
+  "by": "r"
+ },
+ {
+  "name": "HTTP: POST /rita/solution — развёрнутое решение сразу или вопрос о недостающем; прежний /rita/solve не тронут",
+  "file": "Rita/tests/rita-solution.test.mjs",
+  "why": "SyntaxError: Unexpected end of JSON input",
+  "group": "SyntaxError: Unexpected end of JSON input",
+  "at": "2026-11-02",
+  "by": "r"
+ },
+ {
+  "name": "стороны явления и намерение в контексте: род в ответе по сущности, природное остаётся природным, источник сильнее правила; «в экологии лес считают»",
+  "file": "Rita/tests/rita-aspect.test.mjs",
+  "why": "AssertionError [ERR_ASSERTION]: The input did not match the regular expression /^В учёбе орфографическую ошибку проверяют\\./. Input:",
+  "group": "AssertionError [ERR_ASSERTION]: The input did not match the regular expression /^В учёбе орфографиче",
+  "at": "2026-11-04",
+  "by": "r"
+ },
+ {
+  "name": "разложение до неделимого и «да» — глубже",
+  "file": "Rita/tests/rita-brain-mind.test.mjs",
+  "why": "AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Протон и нейтрон — из кварков\\..*Дальше делить нечего: электроны и кварки — элементарные частицы/s. Input:",
+  "group": "AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Протон и нейтрон — и",
+  "at": "2026-11-04",
+  "by": "r"
+ },
+ {
+  "name": "слабые места: отказ, причина, средство, материал сильнее; повтор — без повторения",
+  "file": "Rita/tests/rita-brain-mind.test.mjs",
+  "why": "AssertionError [ERR_ASSERTION]: повтор — ещё не названное",
+  "group": "AssertionError [ERR_ASSERTION]: повтор — ещё не названное",
+  "at": "2026-11-04",
+  "by": "r"
+ },
+ {
+  "name": "система: что будет без элемента (по сущности) и как работает (цепь передачи действия)",
+  "file": "Rita/tests/rita-brain-mind.test.mjs",
+  "why": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+  "group": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+  "at": "2026-11-04",
+  "by": "r"
+ },
+ {
+  "name": "вычисление по закону: точные дроби, единицы в СИ, выражение искомого, честно — чего не хватает",
+  "file": "Rita/tests/rita-brain-mind.test.mjs",
+  "why": "AssertionError [ERR_ASSERTION]: искомое выражено из закона Ома",
+  "group": "AssertionError [ERR_ASSERTION]: искомое выражено из закона Ома",
+  "at": "2026-11-04",
+  "by": "r"
+ },
+ {
+  "name": "внесистемные единицы переводятся в СИ точной дробью",
+  "file": "Rita/tests/rita-brain-mind.test.mjs",
+  "why": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+  "group": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+  "at": "2026-11-04",
+  "by": "r"
+ },
+ {
+  "name": "эталонный диалог: ответы собраны из смысла, формы слов согласованы",
+  "file": "Rita/tests/rita-brain.test.mjs",
+  "why": "AssertionError [ERR_ASSERTION]: реплика «Что есть у стола?»",
+  "group": "AssertionError [ERR_ASSERTION]: реплика …",
+  "at": "2026-11-04",
+  "by": "r"
+ },
+ {
+  "name": "рассуждения по сложным вопросам: перечень видов, где находится, сравнение, параметры, история, связь событий, формы",
+  "file": "Rita/tests/rita-brain.test.mjs",
+  "why": "AssertionError [ERR_ASSERTION]: The input did not match the regular expression /^И стол, и стул — мебель\\./. Input:",
+  "group": "AssertionError [ERR_ASSERTION]: The input did not match the regular expression /^И стол, и стул — ме",
+  "at": "2026-11-04",
+  "by": "r"
+ },
+ {
+  "name": "вывод: обратные связи, материал по роду, без общих корней; цепочки-кандидаты не применяются",
+  "file": "Rita/tests/rita-infer.test.mjs",
+  "why": "AssertionError [ERR_ASSERTION]: у каждой части «есть у» — и «входит в»",
+  "group": "AssertionError [ERR_ASSERTION]: у каждой части … — и …",
+  "at": "2026-11-04",
+  "by": "r"
+ },
+ {
+  "name": "сквозной путь: постановка → законы → проверка → исследование → ответ из вопроса с пониманием области",
+  "file": "Rita/tests/rita-problem.test.mjs",
+  "why": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+  "group": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+  "at": "2026-11-04",
+  "by": "r"
+ },
+ {
+  "name": "неполное условие — вопрос о недостающем, противоречивое — гипотеза, избыточное — второй путь",
+  "file": "Rita/tests/rita-problem.test.mjs",
+  "why": "AssertionError [ERR_ASSERTION]: The \"string\" argument must be of type string. Received type undefined (undefined)",
+  "group": "AssertionError [ERR_ASSERTION]: The … argument must be of type string. Received type undefined (unde",
+  "at": "2026-11-04",
+  "by": "r"
+ },
+ {
+  "name": "постановка с оглядкой на путь: роль числа без названия и искомое по единице — допущения",
+  "file": "Rita/tests/rita-problem.test.mjs",
+  "why": "AssertionError [ERR_ASSERTION]: The input did not match the regular expression /200 Дж/. Input:",
+  "group": "AssertionError [ERR_ASSERTION]: The input did not match the regular expression /N Дж/. Input:",
+  "at": "2026-11-04",
+  "by": "r"
+ },
+ {
+  "name": "обучение на решённом: проверенный путь — рецепт, три проверки — путь из опыта без поиска",
+  "file": "Rita/tests/rita-problem.test.mjs",
+  "why": "TypeError: Cannot read properties of null (reading 'state')",
+  "group": "TypeError: Cannot read properties of null (reading …)",
+  "at": "2026-11-04",
+  "by": "r"
+ },
+ {
+  "name": "мерило: основной и отложенный наборы решаются полностью",
+  "file": "Rita/tests/rita-problem.test.mjs",
+  "why": "SyntaxError: Unexpected token 'W', \"",
+  "group": "SyntaxError: Unexpected token …, \"",
+  "at": "2026-11-04",
+  "by": "r"
+ },
+ {
+  "name": "задача о величинах: Дано, Найти, способы с выводом формулы, проверка, алгоритм, блок-схема, ход мысли",
+  "file": "Rita/tests/rita-solution.test.mjs",
+  "why": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+  "group": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+  "at": "2026-11-04",
+  "by": "r"
+ },
+ {
+  "name": "формулы этажами (MathML) и уровни объяснения: простое «почему» для школьника, размерность для учёного",
+  "file": "Rita/tests/rita-solution.test.mjs",
+  "why": "AssertionError [ERR_ASSERTION]: дробь в два этажа, индекс внизу",
+  "group": "AssertionError [ERR_ASSERTION]: дробь в два этажа, индекс внизу",
+  "at": "2026-11-04",
+  "by": "r"
+ },
+ {
+  "name": "«реши сам»: Рита проверяет шаг человека и называет его ошибку",
+  "file": "Rita/tests/rita-solution.test.mjs",
+  "why": "AssertionError [ERR_ASSERTION]: PHP Fatal error:  Uncaught InvalidArgumentException: Закон не решается относительно искомого на положительных значениях. in /Users/sergejstepovoj/Desktop/mir_web/Rita/brain/reasoning/RitaProblem.php:673",
+  "group": "AssertionError [ERR_ASSERTION]: PHP Fatal error:  Uncaught InvalidArgumentException: Закон не решает",
+  "at": "2026-11-04",
+  "by": "r"
+ },
+ {
+  "name": "разбор чужого решения: первая ошибка найдена и объяснена, дальнейшие строки — следствие",
+  "file": "Rita/tests/rita-solution.test.mjs",
+  "why": "AssertionError [ERR_ASSERTION]: PHP Fatal error:  Uncaught InvalidArgumentException: Закон не решается относительно искомого на положительных значениях. in /Users/sergejstepovoj/Desktop/mir_web/Rita/brain/reasoning/RitaProblem.php:673",
+  "group": "AssertionError [ERR_ASSERTION]: PHP Fatal error:  Uncaught InvalidArgumentException: Закон не решает",
+  "at": "2026-11-04",
+  "by": "r"
+ },
+ {
+  "name": "Алиса пишет в песочницу, картина мира не тронута до переноса; перенос — понятия, род, определение, правила",
+  "file": "Rita/tests/rita-stage.test.mjs",
+  "why": "AssertionError [ERR_ASSERTION]: {\"concepts\":[],\"relations\":[],\"rules\":[],\"check\":[]}",
+  "group": "AssertionError [ERR_ASSERTION]: {…:[],…:[],…:[],…:[]}",
+  "at": "2026-11-04",
+  "by": "r"
+ },
+ {
+  "name": "организационная модель учреждения: роли и поток; перенос без кирпичей; та же основа — другая модель",
+  "file": "Rita/tests/rita-systems.test.mjs",
+  "why": "AssertionError [ERR_ASSERTION]: The input did not match the regular expression /^Основа остаётся: .*здание и люди\\. Меняется организационная модель\\. Роли были: кассир.* Станут: судья/. Input:",
+  "group": "AssertionError [ERR_ASSERTION]: The input did not match the regular expression /^Основа остаётся: .*",
+  "at": "2026-11-04",
+  "by": "r"
+ },
+ {
+  "name": "слой совместного назначения: стол и стул работают вместе; ситуация выбирает значение слова",
+  "file": "Rita/tests/rita-systems.test.mjs",
+  "why": "AssertionError [ERR_ASSERTION]: слой рода остаётся",
+  "group": "AssertionError [ERR_ASSERTION]: слой рода остаётся",
+  "at": "2026-11-04",
+  "by": "r"
+ },
+ {
+  "name": "значение слова по роли в ситуации: «пишет ручкой» — ручка, которой пишут; дальше Рита знает её назначение",
+  "file": "Rita/tests/rita-systems.test.mjs",
+  "why": "AssertionError [ERR_ASSERTION]: не «мебельная ручка»",
+  "group": "AssertionError [ERR_ASSERTION]: не …",
+  "at": "2026-11-04",
+  "by": "r"
+ },
+ {
+  "name": "что с вещью делают (undergoes): выбор значения по дополнению и страдательному причастию; учёба из рассказа",
+  "file": "Rita/tests/rita-systems.test.mjs",
+  "why": "AssertionError [ERR_ASSERTION]: дополнение уже в имени действия",
+  "group": "AssertionError [ERR_ASSERTION]: дополнение уже в имени действия",
+  "at": "2026-11-04",
+  "by": "r"
+ },
+ {
+  "name": "вопросы о том, что с вещью делают: «что жарят?», «что можно резать?», «что делают с рыбой?»",
+  "file": "Rita/tests/rita-systems.test.mjs",
+  "why": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+  "group": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+  "at": "2026-11-04",
+  "by": "r"
+ },
+ {
+  "name": "кто живёт и работает в месте; где живёт род — по видам",
+  "file": "Rita/tests/rita-systems.test.mjs",
+  "why": "AssertionError [ERR_ASSERTION]: The input did not match the regular expression /^Смотря какой медведь: бурый медведь — в лесу и тайге; белый медведь — в тундре\\.$/. Input:",
+  "group": "AssertionError [ERR_ASSERTION]: The input did not match the regular expression /^Смотря какой медвед",
+  "at": "2026-11-04",
+  "by": "r"
+ },
+ {
+  "name": "куда ходят ради цели: из рассказа, по цели клиентов, по назначению места",
+  "file": "Rita/tests/rita-systems.test.mjs",
+  "why": "AssertionError [ERR_ASSERTION]: назначение места",
+  "group": "AssertionError [ERR_ASSERTION]: назначение места",
+  "at": "2026-11-04",
+  "by": "r"
+ },
+ {
+  "name": "следствия в системе: потеря роли или части — что выпадет, что встанет, что делать; «зачем роль?»; очередь — узкое место",
+  "file": "Rita/tests/rita-systems.test.mjs",
+  "why": "AssertionError [ERR_ASSERTION]: The input did not match the regular expression /^Без печника выпадет шаг «печник печёт хлеб»\\. Дальше поток встанет: шаг «продавец продаёт хлеб» останется без того, что ему передают\\./. Input:",
+  "group": "AssertionError [ERR_ASSERTION]: The input did not match the regular expression /^Без печника выпадет",
+  "at": "2026-11-04",
+  "by": "r"
+ },
+ {
+  "name": "процесс от действия: «что будет, если нагреть лёд / охладить воду?» — события по причинам, дальше по цепочке, почему",
+  "file": "Rita/tests/rita-systems.test.mjs",
+  "why": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+  "group": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+  "at": "2026-11-04",
+  "by": "r"
+ },
+ {
+  "name": "план для цели без рассказанных шагов: шаблон, заполненный из картины мира; рассказанные шаги — важнее",
+  "file": "Rita/tests/rita-systems.test.mjs",
+  "why": "AssertionError [ERR_ASSERTION]: The input did not match the regular expression /^Чтобы починить стол, сначала осмотреть стол и найти, что сломалось: столешница или ножка, потом приготовить клей, отвёртку и молоток, .* проверить, что стол снова цел и можно работать\\. Так обычно делают/. Input:",
+  "group": "AssertionError [ERR_ASSERTION]: The input did not match the regular expression /^Чтобы починить стол",
+  "at": "2026-11-04",
+  "by": "r"
+ },
+ {
+  "name": "последствие своего действия: назначение вещи и результат, выученное решение; «кто я?» — не «что такое я»",
+  "file": "Rita/tests/rita-systems.test.mjs",
+  "why": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+  "group": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+  "at": "2026-11-04",
+  "by": "r"
+ },
+ {
+  "name": "семейства процессов шире: намочить, ударить; только узкий род вещи",
+  "file": "Rita/tests/rita-systems.test.mjs",
+  "why": "AssertionError [ERR_ASSERTION]: не «ржаветь» от рода «деталь»",
+  "group": "AssertionError [ERR_ASSERTION]: не … от рода …",
+  "at": "2026-11-04",
+  "by": "r"
+ },
+ {
+  "name": "причина и следствие из рассказа: «если нагреть масло, оно начнёт дымиться», «когда хлеб лежит, он черствеет»; совет — не следствие",
+  "file": "Rita/tests/rita-systems.test.mjs",
+  "why": "AssertionError [ERR_ASSERTION]: выученное — в рассуждении о процессе",
+  "group": "AssertionError [ERR_ASSERTION]: выученное — в рассуждении о процессе",
+  "at": "2026-11-04",
+  "by": "r"
+ },
+ {
+  "name": "пищевые связи: один вид исчезнет — добыча, хищники, равновесие; вся роль (грибы) — по потоку",
+  "file": "Rita/tests/rita-systems.test.mjs",
+  "why": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+  "group": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+  "at": "2026-11-04",
+  "by": "r"
+ },
+ {
+  "name": "рост числа вида: обратное рассуждение по пищевым связям и возврат равновесия",
+  "file": "Rita/tests/rita-systems.test.mjs",
+  "why": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+  "group": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+  "at": "2026-11-04",
+  "by": "r"
+ },
+ {
+  "name": "таксономия: SQL собран из таблицы, классы COCO и ImageNet отнесены к понятиям",
+  "file": "Rita/tests/rita-taxonomy.test.mjs",
+  "why": "AssertionError [ERR_ASSERTION]: vision.tsv:473: «таз» уже есть — obj:pelvis (пометь =)",
+  "group": "AssertionError [ERR_ASSERTION]: vision.tsv:N: … уже есть — obj:pelvis (пометь =)",
+  "at": "2026-11-04",
+  "by": "r"
+ },
+ {
+  "name": "текст в сущности: разбор, признаки, действия, общее имя видов",
+  "file": "Rita/tests/rita-text-entities.test.mjs",
+  "why": "AssertionError [ERR_ASSERTION]: «Греческий» — признак по связи: относящийся к греку.",
+  "group": "AssertionError [ERR_ASSERTION]: … — признак по связи: относящийся к греку.",
+  "at": "2026-11-04",
+  "by": "r"
+ },
+ {
+  "name": "готовый результат чтения: граф сущностей текста, оборот, числа, обороты, указания",
+  "file": "Rita/tests/rita-text-entities.test.mjs",
+  "why": "AssertionError [ERR_ASSERTION]: имя с признаком — точное понятие, не другая «ошибка»",
+  "group": "AssertionError [ERR_ASSERTION]: имя с признаком — точное понятие, не другая …",
+  "at": "2026-11-04",
+  "by": "r"
+ },
+ {
+  "name": "«без» отменяет унаследованную часть; умение и орудие из глагола",
+  "file": "Rita/tests/rita-text-learn.test.mjs",
+  "why": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+  "group": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+  "at": "2026-11-04",
+  "by": "r"
+ },
+ {
+  "name": "личное — о собеседнике, не о мире, и в SQL-ветку не уходит; выученное о мире переносится на другую машину",
+  "file": "Rita/tests/rita-text-learn.test.mjs",
+  "why": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+  "group": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+  "at": "2026-11-04",
+  "by": "r"
+ },
+ {
+  "name": "нужное: орудие по родству слов, двухшаговые цепочки, цель с действием — честное «не знаю» и учёба из фразы",
+  "file": "Rita/tests/rita-thinking-roles.test.mjs",
+  "why": "AssertionError [ERR_ASSERTION]: действия строителя — что им служит, род — инструмент",
+  "group": "AssertionError [ERR_ASSERTION]: действия строителя — что им служит, род — инструмент",
+  "at": "2026-11-04",
+  "by": "r"
+ },
+ {
+  "name": "все примеры базы знаний и образцы команд разбираются верно",
+  "file": "Rita/tests/rita.test.mjs",
+  "why": "AssertionError [ERR_ASSERTION]: образец elbow",
+  "group": "AssertionError [ERR_ASSERTION]: образец elbow",
+  "at": "2026-11-04",
+  "by": "r"
+ }
+]

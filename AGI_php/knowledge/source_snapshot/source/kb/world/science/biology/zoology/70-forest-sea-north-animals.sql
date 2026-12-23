@@ -1,0 +1,306 @@
+-- Зоология: животные лесов, морей и Севера — понятия, их место в группах биологии и зоологии, части, умения
+-- и места обитания (source = 'world:zoology/70'). Метка строк — world:zoology/70.
+-- Договор данных — Rita/docs/24-WORLD-DOMAINS.md, раздел 7.
+-- Понятия из общего списка дорожки (осьминог, медуза, морская звезда, краб, тюлень, морж, белый медведь, пингвин,
+-- сова, дятел, ёж, белка, бобр) уже созданы в файлах 20 и 60, поэтому здесь не повторяются — только связи к ним.
+-- Новые понятия этой задачи — другие животные лесов, морей и Севера.
+-- Сведения: Большая российская энциклопедия (статьи о рыси, лосе, кабане, выдре, кроте, барсуке, кунице, горностае,
+-- росомахе, ондатре, песце, северном олене, морском котике, чайке, глухаре, нарвале, белухе, косатке и кальмаре),
+-- учебник биологии, раздел о млекопитающих, птицах и беспозвоночных.
+
+DELETE FROM rita_concept WHERE source = 'world:zoology/70';
+DELETE FROM rita_relation WHERE source = 'world:zoology/70';
+DELETE FROM rita_essence WHERE source = 'world:zoology/70';
+DELETE FROM rita_domain_member WHERE source = 'world:zoology/70';
+
+REPLACE INTO rita_concept (id, class, head, mods, tail, gender, status, source, rev, note_ru) VALUES
+  ('obj:lynx', 'object', 'рысь', '', '', 'f', 'kb', 'world:zoology/70', 'kb', NULL),
+  ('obj:moose', 'object', 'лось', '', '', 'm', 'kb', 'world:zoology/70', 'kb', NULL),
+  ('obj:boar', 'object', 'кабан', '', '', 'm', 'kb', 'world:zoology/70', 'kb', NULL),
+  ('obj:otter', 'object', 'выдра', '', '', 'f', 'kb', 'world:zoology/70', 'kb', NULL),
+  ('obj:mole', 'object', 'крот', '', '', 'm', 'kb', 'world:zoology/70', 'kb', NULL),
+  ('obj:badger', 'object', 'барсук', '', '', 'm', 'kb', 'world:zoology/70', 'kb', NULL),
+  ('obj:marten', 'object', 'куница', '', '', 'f', 'kb', 'world:zoology/70', 'kb', NULL),
+  ('obj:stoat', 'object', 'горностай', '', '', 'm', 'kb', 'world:zoology/70', 'kb', NULL),
+  ('obj:wolverine', 'object', 'росомаха', '', '', 'f', 'kb', 'world:zoology/70', 'kb', NULL),
+  ('obj:muskrat', 'object', 'ондатра', '', '', 'f', 'kb', 'world:zoology/70', 'kb', NULL),
+  ('obj:arctic_fox', 'object', 'песец', '', '', 'm', 'kb', 'world:zoology/70', 'kb', NULL),
+  ('obj:reindeer', 'object', 'олень', 'северный', '', 'm', 'kb', 'world:zoology/70', 'kb', NULL),
+  ('obj:fur_seal', 'object', 'котик', 'морской', '', 'm', 'kb', 'world:zoology/70', 'kb', NULL),
+  ('obj:gull', 'object', 'чайка', '', '', 'f', 'kb', 'world:zoology/70', 'kb', NULL),
+  ('obj:capercaillie', 'object', 'глухарь', '', '', 'm', 'kb', 'world:zoology/70', 'kb', NULL),
+  ('obj:narwhal', 'object', 'нарвал', '', '', 'm', 'kb', 'world:zoology/70', 'kb', NULL),
+  ('obj:beluga', 'object', 'белуха', '', '', 'f', 'kb', 'world:zoology/70', 'kb', NULL),
+  ('obj:orca', 'object', 'косатка', '', '', 'f', 'kb', 'world:zoology/70', 'kb', NULL),
+  ('obj:squid', 'object', 'кальмар', '', '', 'm', 'kb', 'world:zoology/70', 'kb', NULL);
+
+REPLACE INTO rita_relation (subj, rel, obj, qty, n, status, source, rev) VALUES
+  ('obj:lynx', 'is_a', 'obj:mammal', NULL, 1, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:lynx', 'is_a', 'obj:predator', NULL, 2, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:lynx', 'is_a', 'obj:wild_animal', NULL, 3, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:lynx', 'has_part', 'obj:paw', 4, 1, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:lynx', 'has_part', 'obj:fur', NULL, 2, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:lynx', 'has_part', 'obj:eye', 2, 3, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:lynx', 'can', 'act:eat', NULL, 1, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:lynx', 'can', 'act:sleep', NULL, 2, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:lynx', 'lives_in', 'obj:forest', NULL, 1, 'kb', 'world:zoology/70', 'kb'),
+
+  ('obj:moose', 'is_a', 'obj:mammal', NULL, 1, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:moose', 'is_a', 'obj:herbivore', NULL, 2, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:moose', 'is_a', 'obj:wild_animal', NULL, 3, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:moose', 'has_part', 'obj:leg', 4, 1, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:moose', 'has_part', 'obj:fur', NULL, 2, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:moose', 'has_part', 'obj:eye', 2, 3, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:moose', 'can', 'act:eat', NULL, 1, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:moose', 'can', 'act:swim', NULL, 2, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:moose', 'lives_in', 'obj:forest', NULL, 1, 'kb', 'world:zoology/70', 'kb'),
+
+  ('obj:boar', 'is_a', 'obj:mammal', NULL, 1, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:boar', 'is_a', 'obj:wild_animal', NULL, 2, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:boar', 'has_part', 'obj:paw', 4, 1, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:boar', 'has_part', 'obj:fur', NULL, 2, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:boar', 'has_part', 'obj:eye', 2, 3, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:boar', 'can', 'act:eat', NULL, 1, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:boar', 'can', 'act:swim', NULL, 2, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:boar', 'lives_in', 'obj:forest', NULL, 1, 'kb', 'world:zoology/70', 'kb'),
+
+  ('obj:otter', 'is_a', 'obj:mammal', NULL, 1, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:otter', 'is_a', 'obj:predator', NULL, 2, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:otter', 'is_a', 'obj:wild_animal', NULL, 3, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:otter', 'has_part', 'obj:paw', 4, 1, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:otter', 'has_part', 'obj:fur', NULL, 2, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:otter', 'has_part', 'obj:eye', 2, 3, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:otter', 'can', 'act:swim', NULL, 1, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:otter', 'can', 'act:eat', NULL, 2, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:otter', 'lives_in', 'obj:river', NULL, 1, 'kb', 'world:zoology/70', 'kb'),
+
+  ('obj:mole', 'is_a', 'obj:mammal', NULL, 1, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:mole', 'is_a', 'obj:wild_animal', NULL, 2, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:mole', 'has_part', 'obj:paw', 4, 1, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:mole', 'has_part', 'obj:fur', NULL, 2, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:mole', 'has_part', 'obj:eye', 2, 3, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:mole', 'can', 'act:eat', NULL, 1, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:mole', 'lives_in', 'obj:soil', NULL, 1, 'kb', 'world:zoology/70', 'kb'),
+
+  ('obj:badger', 'is_a', 'obj:mammal', NULL, 1, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:badger', 'is_a', 'obj:wild_animal', NULL, 2, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:badger', 'has_part', 'obj:paw', 4, 1, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:badger', 'has_part', 'obj:fur', NULL, 2, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:badger', 'has_part', 'obj:eye', 2, 3, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:badger', 'can', 'act:eat', NULL, 1, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:badger', 'can', 'act:sleep', NULL, 2, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:badger', 'lives_in', 'obj:forest', NULL, 1, 'kb', 'world:zoology/70', 'kb'),
+
+  ('obj:marten', 'is_a', 'obj:mammal', NULL, 1, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:marten', 'is_a', 'obj:predator', NULL, 2, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:marten', 'is_a', 'obj:wild_animal', NULL, 3, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:marten', 'has_part', 'obj:paw', 4, 1, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:marten', 'has_part', 'obj:fur', NULL, 2, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:marten', 'has_part', 'obj:eye', 2, 3, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:marten', 'can', 'act:eat', NULL, 1, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:marten', 'lives_in', 'obj:forest', NULL, 1, 'kb', 'world:zoology/70', 'kb'),
+
+  ('obj:stoat', 'is_a', 'obj:mammal', NULL, 1, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:stoat', 'is_a', 'obj:predator', NULL, 2, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:stoat', 'is_a', 'obj:wild_animal', NULL, 3, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:stoat', 'has_part', 'obj:paw', 4, 1, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:stoat', 'has_part', 'obj:fur', NULL, 2, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:stoat', 'has_part', 'obj:eye', 2, 3, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:stoat', 'can', 'act:eat', NULL, 1, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:stoat', 'lives_in', 'obj:forest', NULL, 1, 'kb', 'world:zoology/70', 'kb'),
+
+  ('obj:wolverine', 'is_a', 'obj:mammal', NULL, 1, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:wolverine', 'is_a', 'obj:predator', NULL, 2, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:wolverine', 'is_a', 'obj:wild_animal', NULL, 3, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:wolverine', 'has_part', 'obj:paw', 4, 1, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:wolverine', 'has_part', 'obj:fur', NULL, 2, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:wolverine', 'has_part', 'obj:eye', 2, 3, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:wolverine', 'can', 'act:eat', NULL, 1, 'kb', 'world:zoology/70', 'kb'),
+
+  ('obj:muskrat', 'is_a', 'obj:mammal', NULL, 1, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:muskrat', 'is_a', 'obj:herbivore', NULL, 2, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:muskrat', 'is_a', 'obj:wild_animal', NULL, 3, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:muskrat', 'has_part', 'obj:paw', 4, 1, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:muskrat', 'has_part', 'obj:fur', NULL, 2, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:muskrat', 'has_part', 'obj:eye', 2, 3, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:muskrat', 'can', 'act:swim', NULL, 1, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:muskrat', 'can', 'act:eat', NULL, 2, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:muskrat', 'lives_in', 'obj:river', NULL, 1, 'kb', 'world:zoology/70', 'kb'),
+
+  ('obj:arctic_fox', 'is_a', 'obj:mammal', NULL, 1, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:arctic_fox', 'is_a', 'obj:predator', NULL, 2, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:arctic_fox', 'is_a', 'obj:wild_animal', NULL, 3, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:arctic_fox', 'has_part', 'obj:paw', 4, 1, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:arctic_fox', 'has_part', 'obj:fur', NULL, 2, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:arctic_fox', 'has_part', 'obj:eye', 2, 3, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:arctic_fox', 'can', 'act:eat', NULL, 1, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:arctic_fox', 'can', 'act:sleep', NULL, 2, 'kb', 'world:zoology/70', 'kb'),
+
+  ('obj:reindeer', 'is_a', 'obj:deer', NULL, 1, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:reindeer', 'is_a', 'obj:herbivore', NULL, 2, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:reindeer', 'is_a', 'obj:wild_animal', NULL, 3, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:reindeer', 'has_part', 'obj:leg', 4, 1, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:reindeer', 'has_part', 'obj:fur', NULL, 2, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:reindeer', 'has_part', 'obj:eye', 2, 3, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:reindeer', 'can', 'act:eat', NULL, 1, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:reindeer', 'can', 'act:swim', NULL, 2, 'kb', 'world:zoology/70', 'kb'),
+
+  ('obj:fur_seal', 'is_a', 'obj:mammal', NULL, 1, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:fur_seal', 'is_a', 'obj:predator', NULL, 2, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:fur_seal', 'is_a', 'obj:wild_animal', NULL, 3, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:fur_seal', 'has_part', 'obj:fur', NULL, 1, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:fur_seal', 'has_part', 'obj:eye', 2, 2, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:fur_seal', 'can', 'act:swim', NULL, 1, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:fur_seal', 'can', 'act:eat', NULL, 2, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:fur_seal', 'lives_in', 'obj:sea', NULL, 1, 'kb', 'world:zoology/70', 'kb'),
+
+  ('obj:gull', 'is_a', 'obj:bird', NULL, 1, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:gull', 'is_a', 'obj:wild_animal', NULL, 2, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:gull', 'has_part', 'obj:wing', 2, 1, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:gull', 'has_part', 'obj:eye', 2, 2, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:gull', 'can', 'act:fly', NULL, 1, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:gull', 'can', 'act:swim', NULL, 2, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:gull', 'can', 'act:eat', NULL, 3, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:gull', 'lives_in', 'obj:sea', NULL, 1, 'kb', 'world:zoology/70', 'kb'),
+
+  ('obj:capercaillie', 'is_a', 'obj:bird', NULL, 1, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:capercaillie', 'is_a', 'obj:herbivore', NULL, 2, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:capercaillie', 'is_a', 'obj:wild_animal', NULL, 3, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:capercaillie', 'has_part', 'obj:wing', 2, 1, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:capercaillie', 'has_part', 'obj:eye', 2, 2, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:capercaillie', 'can', 'act:fly', NULL, 1, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:capercaillie', 'can', 'act:eat', NULL, 2, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:capercaillie', 'lives_in', 'obj:forest', NULL, 1, 'kb', 'world:zoology/70', 'kb'),
+
+  ('obj:narwhal', 'is_a', 'obj:mammal', NULL, 1, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:narwhal', 'is_a', 'obj:wild_animal', NULL, 2, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:narwhal', 'has_part', 'obj:eye', 2, 1, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:narwhal', 'can', 'act:swim', NULL, 1, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:narwhal', 'can', 'act:eat', NULL, 2, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:narwhal', 'lives_in', 'obj:ocean', NULL, 1, 'kb', 'world:zoology/70', 'kb'),
+
+  ('obj:beluga', 'is_a', 'obj:mammal', NULL, 1, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:beluga', 'is_a', 'obj:predator', NULL, 2, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:beluga', 'is_a', 'obj:wild_animal', NULL, 3, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:beluga', 'has_part', 'obj:eye', 2, 1, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:beluga', 'can', 'act:swim', NULL, 1, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:beluga', 'can', 'act:eat', NULL, 2, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:beluga', 'lives_in', 'obj:ocean', NULL, 1, 'kb', 'world:zoology/70', 'kb'),
+
+  ('obj:orca', 'is_a', 'obj:mammal', NULL, 1, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:orca', 'is_a', 'obj:predator', NULL, 2, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:orca', 'is_a', 'obj:wild_animal', NULL, 3, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:orca', 'has_part', 'obj:eye', 2, 1, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:orca', 'can', 'act:swim', NULL, 1, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:orca', 'can', 'act:eat', NULL, 2, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:orca', 'lives_in', 'obj:ocean', NULL, 1, 'kb', 'world:zoology/70', 'kb'),
+
+  ('obj:squid', 'is_a', 'obj:invertebrate', NULL, 1, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:squid', 'is_a', 'obj:predator', NULL, 2, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:squid', 'is_a', 'obj:wild_animal', NULL, 3, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:squid', 'has_part', 'obj:eye', 2, 1, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:squid', 'can', 'act:swim', NULL, 1, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:squid', 'can', 'act:eat', NULL, 2, 'kb', 'world:zoology/70', 'kb'),
+
+  ('obj:starfish', 'lives_in', 'obj:sea', NULL, 1, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:jellyfish', 'lives_in', 'obj:sea', NULL, 1, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:octopus', 'lives_in', 'obj:sea', NULL, 1, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:crab', 'lives_in', 'obj:sea', NULL, 1, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:seal', 'lives_in', 'obj:sea', NULL, 1, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:walrus', 'lives_in', 'obj:sea', NULL, 1, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:owl', 'lives_in', 'obj:forest', NULL, 1, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:woodpecker', 'lives_in', 'obj:forest', NULL, 1, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:hedgehog', 'lives_in', 'obj:forest', NULL, 1, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:squirrel', 'lives_in', 'obj:forest', NULL, 1, 'kb', 'world:zoology/70', 'kb'),
+  ('obj:beaver', 'lives_in', 'obj:river', NULL, 1, 'kb', 'world:zoology/70', 'kb');
+
+REPLACE INTO rita_essence (concept, n, kind, rel, obj, note_ru, source) VALUES
+  ('obj:lynx', 1, 'essential', 'is_a', 'obj:mammal', 'рысь — хищное млекопитающее семейства кошачьих с коротким хвостом и длинными лапами', 'world:zoology/70 — Большая российская энциклопедия, статья «Рысь»'),
+  ('obj:lynx', 2, 'fact', 'fact', '', 'Рысь хорошо лазает по деревьям и плавает, а её окраска помогает маскироваться в лесу.', 'world:zoology/70 — учебник биологии, раздел о млекопитающих'),
+
+  ('obj:moose', 1, 'essential', 'is_a', 'obj:mammal', 'лось — крупный лесной олень с длинными ногами и широкими рогами у самцов', 'world:zoology/70 — Большая российская энциклопедия, статья «Лось»'),
+  ('obj:moose', 2, 'fact', 'fact', '', 'Лось хорошо плавает и может переплывать широкие реки.', 'world:zoology/70 — Большая российская энциклопедия, статья «Лось»'),
+  ('obj:moose', 3, 'fact', 'fact', '', 'Лось питается ветками, листьями и водными растениями.', 'world:zoology/70 — учебник биологии, раздел о млекопитающих'),
+
+  ('obj:boar', 1, 'essential', 'is_a', 'obj:mammal', 'кабан — дикое всеядное млекопитающее семейства свиных с тёмной щетиной и клыками', 'world:zoology/70 — Большая российская энциклопедия, статья «Кабан»'),
+  ('obj:boar', 2, 'fact', 'fact', '', 'Кабан рылом роет землю в поисках кореньев и желудей.', 'world:zoology/70 — учебник биологии, раздел о млекопитающих'),
+  ('obj:boar', 3, 'fact', 'fact', '', 'Кабаны хорошо плавают и любят купаться в грязи.', 'world:zoology/70 — Большая российская энциклопедия, статья «Кабан»'),
+
+  ('obj:otter', 1, 'essential', 'is_a', 'obj:mammal', 'выдра — хищное млекопитающее семейства куньих с вытянутым телом, которое живёт у воды и хорошо плавает', 'world:zoology/70 — Большая российская энциклопедия, статья «Выдра»'),
+  ('obj:otter', 2, 'fact', 'fact', '', 'Выдра питается рыбой и другими водными животными.', 'world:zoology/70 — учебник биологии, раздел о млекопитающих'),
+
+  ('obj:mole', 1, 'essential', 'is_a', 'obj:mammal', 'крот — небольшое млекопитающее с лопатообразными передними лапами, которое живёт под землёй и роет ходы', 'world:zoology/70 — Большая российская энциклопедия, статья «Крот»'),
+  ('obj:mole', 2, 'fact', 'fact', '', 'Крот почти не видит, но хорошо чувствует запахи и колебания почвы.', 'world:zoology/70 — учебник биологии, раздел о млекопитающих'),
+
+  ('obj:badger', 1, 'essential', 'is_a', 'obj:mammal', 'барсук — млекопитающее семейства куньих с плотным телом, которое живёт в норе', 'world:zoology/70 — Большая российская энциклопедия, статья «Барсук»'),
+  ('obj:badger', 2, 'fact', 'fact', '', 'Барсук роет глубокие норы с несколькими выходами.', 'world:zoology/70 — учебник биологии, раздел о млекопитающих'),
+  ('obj:badger', 3, 'fact', 'fact', '', 'Барсук всеяден и питается кореньями, насекомыми и мелкими животными.', 'world:zoology/70 — Большая российская энциклопедия, статья «Барсук»'),
+
+  ('obj:marten', 1, 'essential', 'is_a', 'obj:mammal', 'куница — хищное млекопитающее семейства куньих с гибким телом и пушистым хвостом, которое живёт в лесу', 'world:zoology/70 — Большая российская энциклопедия, статья «Куница»'),
+  ('obj:marten', 2, 'fact', 'fact', '', 'Куница хорошо лазает по деревьям и охотится на белок и птиц.', 'world:zoology/70 — учебник биологии, раздел о млекопитающих'),
+
+  ('obj:stoat', 1, 'essential', 'is_a', 'obj:mammal', 'горностай — небольшой хищный зверёк семейства куньих с длинным телом и короткими лапами', 'world:zoology/70 — Большая российская энциклопедия, статья «Горностай»'),
+  ('obj:stoat', 2, 'fact', 'fact', '', 'Зимой мех горностая становится белым, а кончик хвоста остаётся чёрным.', 'world:zoology/70 — Большая российская энциклопедия, статья «Горностай»'),
+
+  ('obj:wolverine', 1, 'essential', 'is_a', 'obj:mammal', 'росомаха — крупный хищный зверь семейства куньих с крепким телом и густым мехом, который живёт в северных лесах и тундре', 'world:zoology/70 — Большая российская энциклопедия, статья «Росомаха»'),
+  ('obj:wolverine', 2, 'fact', 'fact', '', 'Росомаха может проходить большие расстояния в поисках пищи.', 'world:zoology/70 — Большая российская энциклопедия, статья «Росомаха»'),
+  ('obj:wolverine', 3, 'fact', 'fact', '', 'Росомаха питается падалью, грызунами и птицами.', 'world:zoology/70 — учебник биологии, раздел о млекопитающих'),
+
+  ('obj:muskrat', 1, 'essential', 'is_a', 'obj:mammal', 'ондатра — полуводный грызун с густым мехом и длинным хвостом, который живёт у водоёмов', 'world:zoology/70 — Большая российская энциклопедия, статья «Ондатра»'),
+  ('obj:muskrat', 2, 'fact', 'fact', '', 'Ондатра строит норы или хатки у воды и питается водными растениями.', 'world:zoology/70 — учебник биологии, раздел о млекопитающих'),
+
+  ('obj:arctic_fox', 1, 'essential', 'is_a', 'obj:mammal', 'песец — небольшой хищный зверь семейства псовых с пушистым мехом, который живёт в тундре и Арктике', 'world:zoology/70 — Большая российская энциклопедия, статья «Песец»'),
+  ('obj:arctic_fox', 2, 'fact', 'fact', '', 'Зимой мех песца становится белым, а летом — буроватым.', 'world:zoology/70 — Большая российская энциклопедия, статья «Песец»'),
+  ('obj:arctic_fox', 3, 'fact', 'fact', '', 'Песец охотится на леммингов и других мелких животных.', 'world:zoology/70 — учебник биологии, раздел о млекопитающих'),
+
+  ('obj:reindeer', 1, 'essential', 'is_a', 'obj:deer', 'северный олень — парнокопытное млекопитающее семейства оленевых, которое живёт в тундре и тайге', 'world:zoology/70 — Большая российская энциклопедия, статья «Северный олень»'),
+  ('obj:reindeer', 2, 'fact', 'fact', '', 'Северный олень питается лишайниками, травой и побегами кустарников.', 'world:zoology/70 — учебник биологии, раздел о млекопитающих'),
+  ('obj:reindeer', 3, 'fact', 'fact', '', 'У северного оленя рога растут и у самцов, и у самок.', 'world:zoology/70 — Большая российская энциклопедия, статья «Северный олень»'),
+
+  ('obj:fur_seal', 1, 'essential', 'is_a', 'obj:mammal', 'морской котик — морское млекопитающее семейства ушастых тюленей с густым мехом и ластами', 'world:zoology/70 — Большая российская энциклопедия, статья «Морские котики»'),
+  ('obj:fur_seal', 2, 'fact', 'fact', '', 'Морские котики большую часть жизни проводят в море, а на берегу отдыхают и размножаются.', 'world:zoology/70 — учебник биологии, раздел о млекопитающих'),
+  ('obj:fur_seal', 3, 'fact', 'fact', '', 'Морские котики питаются рыбой и головоногими моллюсками.', 'world:zoology/70 — Большая российская энциклопедия, статья «Морские котики»'),
+
+  ('obj:gull', 1, 'essential', 'is_a', 'obj:bird', 'чайка — птица с длинными крыльями и светлым оперением, которая живёт у воды', 'world:zoology/70 — Большая российская энциклопедия, статья «Чайки»'),
+  ('obj:gull', 2, 'fact', 'fact', '', 'Чайки хорошо летают и плавают, а кормятся рыбой и мелкими животными.', 'world:zoology/70 — учебник биологии, раздел о птицах'),
+
+  ('obj:capercaillie', 1, 'essential', 'is_a', 'obj:bird', 'глухарь — крупная лесная птица семейства тетеревиных с тёмным оперением', 'world:zoology/70 — Большая российская энциклопедия, статья «Глухарь»'),
+  ('obj:capercaillie', 2, 'fact', 'fact', '', 'Глухарь живёт в хвойных лесах и питается хвоей, ягодами и побегами.', 'world:zoology/70 — учебник биологии, раздел о птицах'),
+  ('obj:capercaillie', 3, 'fact', 'fact', '', 'Весной самцы глухаря токуют, исполняя брачные песни.', 'world:zoology/70 — Большая российская энциклопедия, статья «Глухарь»'),
+
+  ('obj:narwhal', 1, 'essential', 'is_a', 'obj:mammal', 'нарвал — морское млекопитающее семейства нарваловых, у самца которого есть длинный спиральный бивень', 'world:zoology/70 — Большая российская энциклопедия, статья «Нарвал»'),
+  ('obj:narwhal', 2, 'fact', 'fact', '', 'Бивень нарвала — это видоизменённый зуб.', 'world:zoology/70 — Большая российская энциклопедия, статья «Нарвал»'),
+  ('obj:narwhal', 3, 'fact', 'fact', '', 'Нарвал живёт в северных морях и питается рыбой и головоногими моллюсками.', 'world:zoology/70 — учебник биологии, раздел о млекопитающих'),
+
+  ('obj:beluga', 1, 'essential', 'is_a', 'obj:mammal', 'белуха — морское млекопитающее семейства нарваловых с белой кожей, которое живёт в северных морях', 'world:zoology/70 — Большая российская энциклопедия, статья «Белуха»'),
+  ('obj:beluga', 2, 'fact', 'fact', '', 'Белуха издаёт разнообразные звуки и ориентируется с помощью эхолокации.', 'world:zoology/70 — Большая российская энциклопедия, статья «Белуха»'),
+  ('obj:beluga', 3, 'fact', 'fact', '', 'Белуха питается рыбой.', 'world:zoology/70 — учебник биологии, раздел о млекопитающих'),
+
+  ('obj:orca', 1, 'essential', 'is_a', 'obj:mammal', 'косатка — крупное хищное морское млекопитающее семейства дельфиновых с чёрно-белой окраской', 'world:zoology/70 — Большая российская энциклопедия, статья «Косатка»'),
+  ('obj:orca', 2, 'fact', 'fact', '', 'Косатка — самое крупное животное семейства дельфиновых.', 'world:zoology/70 — Большая российская энциклопедия, статья «Косатка»'),
+  ('obj:orca', 3, 'fact', 'fact', '', 'Косатки охотятся стаями на рыбу, тюленей и других морских животных.', 'world:zoology/70 — учебник биологии, раздел о млекопитающих'),
+
+  ('obj:squid', 1, 'essential', 'is_a', 'obj:invertebrate', 'кальмар — головоногий моллюск с длинным телом, восемью руками и двумя ловчими щупальцами', 'world:zoology/70 — Большая российская энциклопедия, статья «Кальмары»'),
+  ('obj:squid', 2, 'fact', 'fact', '', 'Кальмар плавает, выбрасывая воду из мантийной полости.', 'world:zoology/70 — Большая российская энциклопедия, статья «Кальмары»'),
+  ('obj:squid', 3, 'fact', 'fact', '', 'Кальмары питаются рыбой и мелкими морскими животными.', 'world:zoology/70 — учебник биологии, раздел о беспозвоночных');
+
+REPLACE INTO rita_domain_member (domain, concept, source) VALUES
+  ('dom:science.biology.zoology', 'obj:lynx', 'world:zoology/70'),
+  ('dom:science.biology.zoology', 'obj:moose', 'world:zoology/70'),
+  ('dom:science.biology.zoology', 'obj:boar', 'world:zoology/70'),
+  ('dom:science.biology.zoology', 'obj:otter', 'world:zoology/70'),
+  ('dom:science.biology.zoology', 'obj:mole', 'world:zoology/70'),
+  ('dom:science.biology.zoology', 'obj:badger', 'world:zoology/70'),
+  ('dom:science.biology.zoology', 'obj:marten', 'world:zoology/70'),
+  ('dom:science.biology.zoology', 'obj:stoat', 'world:zoology/70'),
+  ('dom:science.biology.zoology', 'obj:wolverine', 'world:zoology/70'),
+  ('dom:science.biology.zoology', 'obj:muskrat', 'world:zoology/70'),
+  ('dom:science.biology.zoology', 'obj:arctic_fox', 'world:zoology/70'),
+  ('dom:science.biology.zoology', 'obj:reindeer', 'world:zoology/70'),
+  ('dom:science.biology.zoology', 'obj:fur_seal', 'world:zoology/70'),
+  ('dom:science.biology.zoology', 'obj:gull', 'world:zoology/70'),
+  ('dom:science.biology.zoology', 'obj:capercaillie', 'world:zoology/70'),
+  ('dom:science.biology.zoology', 'obj:narwhal', 'world:zoology/70'),
+  ('dom:science.biology.zoology', 'obj:beluga', 'world:zoology/70'),
+  ('dom:science.biology.zoology', 'obj:orca', 'world:zoology/70'),
+  ('dom:science.biology.zoology', 'obj:squid', 'world:zoology/70');

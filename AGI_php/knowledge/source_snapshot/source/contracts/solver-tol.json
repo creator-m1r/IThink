@@ -1,0 +1,66 @@
+{
+  "name": "solver.tol",
+  "version": 4,
+  "provider": "RitaToleranceChain::extract",
+  "area": "решатели",
+  "consumers": ["RitaConsciousness", "RitaDesigner", "RitaDesignRepair"],
+  "about": "Размерные цепи 1D вдоль осей сборки: грани деталей с номинальным положением at и отклонениями es/ei — узлы, размер детали и сопряжение coincident/distance/offset/flush — рёбра; цепь — замкнутый контур графа. Замыкающее звено физически: номинал A_Δ = Σ ξᵢ Aᵢ, середина поля E_cΔ = Σ ξᵢ E_ci, допуск T_Δ = Σ Tᵢ (максимум-минимум) либо T_Δ = t·√(Σ ξᵢ²kᵢ²(Tᵢ/3)²) (вероятностный метод, ГОСТ 16320), откуда es = E_cΔ + T_Δ/2, ei = E_cΔ − T_Δ/2. Проверка наименьшего и наибольшего зазора по абсолютным пределам target_gap_min/target_gap_max; в вероятностном режиме — доля выхода за поле. Автоподбор посадки ГОСТ 25346/25347 по функции сопряжения. Действие robust_sweep (RitaRobustSweep, f6-2-3) — матрица чувствительностей ∂g_k/∂x_i зазора к размерам и отклонениям звеньев и тест перегрузки ±20 %. Единицы мм, числа кратны 1e-9 мм. Плоский вход документа 10 (f6-2-4): {chain_links, target_gap_min, target_gap_max, mode} — готовая цепь звеньев без сборки идёт прямо в solve; каждая посадка несёт имена сторон (hole/shaft) для разметки ЕСКД (assets/js/cad/fits.mjs, cad-gdt.mjs).",
+  "shape": {
+    "type": "object",
+    "fields": {
+      "ok": {"type": "bool"},
+      "error": {"type": "string", "nullable": true},
+      "axes": {"type": "list", "items": {"type": "string"}},
+      "warnings": {"type": "list", "items": {"type": "string"}},
+      "mode": {"type": "string"},
+      "chain_count": {"type": "int"},
+      "gap_min": {"type": "number", "nullable": true},
+      "gap_max": {"type": "number", "nullable": true},
+      "passed": {"type": "int"},
+      "failed": {"type": "int"},
+      "fits": {"type": "list", "items": {"type": "any"}},
+      "prob_reject": {"type": "number", "nullable": true},
+      "count": {"type": "int"},
+      "variables": {"type": "list", "items": {"type": "any"}},
+      "jacobian": {"type": "list", "items": {"type": "list", "items": {"type": "number"}}},
+      "gradients": {"type": "list", "items": {"type": "any"}},
+      "loads": {"type": "list", "items": {"type": "string"}},
+      "overload": {"type": "any", "nullable": true},
+      "robustness": {"type": "any", "nullable": true},
+      "chains": {"type": "list", "items": {
+        "type": "object",
+        "fields": {
+          "axis": {"type": "string"},
+          "nominal": {"type": "number"},
+          "es": {"type": "number"},
+          "ei": {"type": "number"},
+          "tolerance": {"type": "number"},
+          "min_abs": {"type": "number"},
+          "max_abs": {"type": "number"},
+          "link_count": {"type": "int"},
+          "parts": {"type": "list", "items": {"type": "string"}},
+          "links": {"type": "list", "items": {
+            "type": "object",
+            "fields": {
+              "kind": {"type": "string"},
+              "part": {"type": "string"},
+              "from": {"type": "string"},
+              "to": {"type": "string"},
+              "nominal": {"type": "number"},
+              "es": {"type": "number"},
+              "ei": {"type": "number"},
+              "sign": {"type": "int"}
+            }
+          }},
+          "target_gap_min": {"type": "number", "nullable": true},
+          "target_gap_max": {"type": "number", "nullable": true},
+          "pass": {"type": "bool", "nullable": true},
+          "mode": {"type": "string"},
+          "prob_reject": {"type": "number", "nullable": true}
+        },
+        "optional": ["mode", "prob_reject"]
+      }}
+    },
+    "optional": ["axes", "warnings", "mode", "chain_count", "gap_min", "gap_max", "passed", "failed", "fits", "prob_reject", "count", "variables", "jacobian", "gradients", "loads", "overload", "robustness"]
+  }
+}

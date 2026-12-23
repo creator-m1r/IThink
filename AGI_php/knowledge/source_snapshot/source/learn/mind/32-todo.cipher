@@ -1,0 +1,48 @@
+@ mind_todo.php
+F1 td_parse text:str -> map ; список дел (как у ассистентов): «напомни (мне) X», «запиши в дела X», «добавь в список X» → {kind: add, what}; «что мне нужно сделать», «мои дела», «список дел» → {kind: list}; «сделал X», «удали из списка X», «X сделано» → {kind: done, what}; «очисти список» → {kind: clear}
+  t = text.trim().replace("?", "").replace("!", "").trim()
+  a = regex_find("^(?i)(напомни( мне)?,?( что)?( нужно| надо)?|запиши( в дела| в список)?|добавь в (список|дела)|не забудь( мне)?)\\s+", t)
+  if a != "" { return {kind: "add", what: t.slice(a.len, t.len).trim()} }
+  if regex_find("^(?i)(что (мне )?(нужно|надо) (сделать|не забыть)|мои дела|список дел|какие у меня дела|что в списке|о ч[её]м (ты )?(мне )?напоминаешь)$", t) != "" { return {kind: "list"} }
+  if regex_find("^(?i)(очисти|удали|сотри) (весь )?(список|дела)$", t) != "" { return {kind: "clear"} }
+  d = regex_find("^(?i)(сделал[а]?|выполнил[а]?|готово:?|удали из (списка|дел)|вычеркни)\\s+", t)
+  if d != "" { return {kind: "done", what: t.slice(d.len, t.len).trim()} }
+  return {}
+T F1("Напомни мне купить хлеб") = {kind: "add", what: "купить хлеб"}
+T F1("что мне нужно сделать?") = {kind: "list"}
+T F1("сделал купить хлеб") = {kind: "done", what: "купить хлеб"}
+T F1("что такое хлеб") = {}
+F2 m_todo ctx:map -> map ; модуль мышления стадии reply: список дел собеседника в его памяти (таблица rita_talk_todo по разговору): добавить, показать, отметить сделанным, очистить
+  q0 = F1(str(ctx.get_or("text", "")))
+  if !q0.has("kind") { return {} }
+  dbp = str(ctx.get_or("db", ""))
+  if dbp == "" { return {} }
+  d = db_open(dbp)
+  db_exec(d, "CREATE TABLE IF NOT EXISTS rita_talk_todo (session TEXT, what TEXT, at TEXT, done INTEGER DEFAULT 0)", [])
+  ses = str(ctx.get_or("session", ""))
+  k = str(q0["kind"])
+  if k == "add" {
+  w = str(q0["what"])
+  if w == "" { return {} }
+  db_exec(d, "INSERT INTO rita_talk_todo (session, what, at) VALUES (?, ?, datetime('now'))", [ses, w])
+  n = db_query(d, "SELECT count(*) AS c FROM rita_talk_todo WHERE session = ? AND done = 0", [ses])
+  return {reply: "Записала: «" + w + "». Дел в списке: " + str(n[0]["c"]) + ". Спроси «что мне нужно сделать?» — напомню.", note: "дела: добавлено"}
+  }
+  if k == "list" {
+  ls = []
+  for r in db_query(d, "SELECT what FROM rita_talk_todo WHERE session = ? AND done = 0 ORDER BY at", [ses]) { ls.push(str(r["what"])) }
+  if ls.len == 0 { return {reply: "Список дел пуст — ничего не записано.", note: "дела: пусто"} }
+  return {reply: "Твои дела: " + ls.join("; ") + ".", note: "дела: список"}
+  }
+  if k == "clear" {
+  db_exec(d, "UPDATE rita_talk_todo SET done = 1 WHERE session = ?", [ses])
+  return {reply: "Список дел очищен.", note: "дела: очищено"}
+  }
+  w = str(q0["what"]).lower()
+  for r in db_query(d, "SELECT rowid AS id, what FROM rita_talk_todo WHERE session = ? AND done = 0", [ses]) {
+  if str(r["what"]).lower().index(w) >= 0 or w.index(str(r["what"]).lower()) >= 0 {
+  db_exec(d, "UPDATE rita_talk_todo SET done = 1 WHERE rowid = ?", [int(r["id"])])
+  return {reply: "Отметила как сделанное: «" + str(r["what"]) + "». Молодец!", note: "дела: сделано"}
+  }
+  }
+  return {reply: "Такого дела в списке нет.", note: "дела: не найдено"}

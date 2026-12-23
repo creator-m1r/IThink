@@ -1,0 +1,262 @@
+[
+    {
+        "id": "synth-circumference-1",
+        "kind": "circumference",
+        "split": "hidden",
+        "turns": [
+            "Чему равна длина окружности радиуса 1?"
+        ],
+        "expect": "(?<![0-9])6[.,]2832(?![0-9])",
+        "source": "synth\/circumference",
+        "note": "значения: {\"r\":1}",
+        "value": "6.2832",
+        "tol": 0.01
+    },
+    {
+        "id": "synth-circumference-2",
+        "kind": "circumference",
+        "split": "hidden",
+        "turns": [
+            "Чему равна длина окружности радиуса 6?"
+        ],
+        "expect": "(?<![0-9])37[.,]6991(?![0-9])",
+        "source": "synth\/circumference",
+        "note": "значения: {\"r\":6}",
+        "value": "37.6991",
+        "tol": 0.01
+    },
+    {
+        "id": "synth-circumference-3",
+        "kind": "circumference",
+        "split": "hidden",
+        "turns": [
+            "Чему равна длина окружности радиуса 5?"
+        ],
+        "expect": "(?<![0-9])31[.,]4159(?![0-9])",
+        "source": "synth\/circumference",
+        "note": "значения: {\"r\":5}",
+        "value": "31.4159",
+        "tol": 0.01
+    },
+    {
+        "id": "synth-circumference-4",
+        "kind": "circumference",
+        "split": "hidden",
+        "turns": [
+            "Чему равна длина окружности радиуса 2?"
+        ],
+        "expect": "(?<![0-9])12[.,]5664(?![0-9])",
+        "source": "synth\/circumference",
+        "note": "значения: {\"r\":2}",
+        "value": "12.5664",
+        "tol": 0.01
+    },
+    {
+        "id": "synth-surface_sphere-1",
+        "kind": "surface_sphere",
+        "split": "hidden",
+        "turns": [
+            "Чему равна площадь поверхности сферы радиуса 7?"
+        ],
+        "expect": "(?<![0-9])615[.,]7522(?![0-9])",
+        "source": "synth\/surface_sphere",
+        "note": "значения: {\"r\":7}",
+        "value": "615.7522",
+        "tol": 0.01
+    },
+    {
+        "id": "synth-surface_sphere-2",
+        "kind": "surface_sphere",
+        "split": "hidden",
+        "turns": [
+            "Чему равна площадь поверхности сферы радиуса 2?"
+        ],
+        "expect": "(?<![0-9])50[.,]2655(?![0-9])",
+        "source": "synth\/surface_sphere",
+        "note": "значения: {\"r\":2}",
+        "value": "50.2655",
+        "tol": 0.01
+    },
+    {
+        "id": "synth-surface_sphere-3",
+        "kind": "surface_sphere",
+        "split": "hidden",
+        "turns": [
+            "Чему равна площадь поверхности сферы радиуса 9?"
+        ],
+        "expect": "(?<![0-9])1017[.,]876(?![0-9])",
+        "source": "synth\/surface_sphere",
+        "note": "значения: {\"r\":9}",
+        "value": "1017.876",
+        "tol": 0.01
+    },
+    {
+        "id": "synth-surface_sphere-4",
+        "kind": "surface_sphere",
+        "split": "hidden",
+        "turns": [
+            "Чему равна площадь поверхности сферы радиуса 2?"
+        ],
+        "expect": "(?<![0-9])50[.,]2655(?![0-9])",
+        "source": "synth\/surface_sphere",
+        "note": "значения: {\"r\":2}",
+        "value": "50.2655",
+        "tol": 0.01
+    },
+    {
+        "id": "synth-volume_cone-1",
+        "kind": "volume_cone",
+        "split": "hidden",
+        "turns": [
+            "Чему равен объём конуса с радиусом 7 и высотой 10?"
+        ],
+        "expect": "(?<![0-9])513[.,]1268(?![0-9])",
+        "source": "synth\/volume_cone",
+        "note": "значения: {\"r\":7,\"h\":10}",
+        "value": "513.1268",
+        "tol": 0.01
+    },
+    {
+        "id": "synth-volume_cone-2",
+        "kind": "volume_cone",
+        "split": "hidden",
+        "turns": [
+            "Чему равен объём конуса с радиусом 9 и высотой 19?"
+        ],
+        "expect": "(?<![0-9])1611[.,]637(?![0-9])",
+        "source": "synth\/volume_cone",
+        "note": "значения: {\"r\":9,\"h\":19}",
+        "value": "1611.637",
+        "tol": 0.01
+    },
+    {
+        "id": "synth-volume_cone-3",
+        "kind": "volume_cone",
+        "split": "hidden",
+        "turns": [
+            "Чему равен объём конуса с радиусом 3 и высотой 14?"
+        ],
+        "expect": "(?<![0-9])131[.,]9469(?![0-9])",
+        "source": "synth\/volume_cone",
+        "note": "значения: {\"r\":3,\"h\":14}",
+        "value": "131.9469",
+        "tol": 0.01
+    },
+    {
+        "id": "synth-volume_cone-4",
+        "kind": "volume_cone",
+        "split": "hidden",
+        "turns": [
+            "Чему равен объём конуса с радиусом 9 и высотой 8?"
+        ],
+        "expect": "(?<![0-9])678[.,]584(?![0-9])",
+        "source": "synth\/volume_cone",
+        "note": "значения: {\"r\":9,\"h\":8}",
+        "value": "678.584",
+        "tol": 0.01
+    },
+    {
+        "id": "synth-volume_cylinder-1",
+        "kind": "volume_cylinder",
+        "split": "hidden",
+        "turns": [
+            "Чему равен объём цилиндра с радиусом 3 и высотой 16?"
+        ],
+        "expect": "(?<![0-9])452[.,]3893(?![0-9])",
+        "source": "synth\/volume_cylinder",
+        "note": "значения: {\"r\":3,\"h\":16}",
+        "value": "452.3893",
+        "tol": 0.01
+    },
+    {
+        "id": "synth-volume_cylinder-2",
+        "kind": "volume_cylinder",
+        "split": "hidden",
+        "turns": [
+            "Чему равен объём цилиндра с радиусом 9 и высотой 5?"
+        ],
+        "expect": "(?<![0-9])1272[.,]345(?![0-9])",
+        "source": "synth\/volume_cylinder",
+        "note": "значения: {\"r\":9,\"h\":5}",
+        "value": "1272.345",
+        "tol": 0.01
+    },
+    {
+        "id": "synth-volume_cylinder-3",
+        "kind": "volume_cylinder",
+        "split": "hidden",
+        "turns": [
+            "Чему равен объём цилиндра с радиусом 3 и высотой 2?"
+        ],
+        "expect": "(?<![0-9])56[.,]5487(?![0-9])",
+        "source": "synth\/volume_cylinder",
+        "note": "значения: {\"r\":3,\"h\":2}",
+        "value": "56.5487",
+        "tol": 0.01
+    },
+    {
+        "id": "synth-volume_cylinder-5",
+        "kind": "volume_cylinder",
+        "split": "hidden",
+        "turns": [
+            "Чему равен объём цилиндра с радиусом 3 и высотой 2?"
+        ],
+        "expect": "(?<![0-9])56[.,]5487(?![0-9])",
+        "source": "synth\/volume_cylinder",
+        "note": "значения: {\"r\":3,\"h\":2}",
+        "value": "56.5487",
+        "tol": 0.01
+    },
+    {
+        "id": "synth-volume_sphere-1",
+        "kind": "volume_sphere",
+        "split": "hidden",
+        "turns": [
+            "Чему равен объём шара радиуса 9?"
+        ],
+        "expect": "(?<![0-9])3053[.,]6281(?![0-9])",
+        "source": "synth\/volume_sphere",
+        "note": "значения: {\"r\":9}",
+        "value": "3053.6281",
+        "tol": 0.01
+    },
+    {
+        "id": "synth-volume_sphere-2",
+        "kind": "volume_sphere",
+        "split": "hidden",
+        "turns": [
+            "Чему равен объём шара радиуса 10?"
+        ],
+        "expect": "(?<![0-9])4188[.,]7902(?![0-9])",
+        "source": "synth\/volume_sphere",
+        "note": "значения: {\"r\":10}",
+        "value": "4188.7902",
+        "tol": 0.01
+    },
+    {
+        "id": "synth-volume_sphere-3",
+        "kind": "volume_sphere",
+        "split": "hidden",
+        "turns": [
+            "Чему равен объём шара радиуса 5?"
+        ],
+        "expect": "(?<![0-9])523[.,]5988(?![0-9])",
+        "source": "synth\/volume_sphere",
+        "note": "значения: {\"r\":5}",
+        "value": "523.5988",
+        "tol": 0.01
+    },
+    {
+        "id": "synth-volume_sphere-4",
+        "kind": "volume_sphere",
+        "split": "hidden",
+        "turns": [
+            "Чему равен объём шара радиуса 4?"
+        ],
+        "expect": "(?<![0-9])268[.,]0826(?![0-9])",
+        "source": "synth\/volume_sphere",
+        "note": "значения: {\"r\":4}",
+        "value": "268.0826",
+        "tol": 0.01
+    }
+]

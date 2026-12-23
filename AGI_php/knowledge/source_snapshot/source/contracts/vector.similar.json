@@ -1,0 +1,8 @@
+{
+ "name": "vector.similar",
+ "version": 1,
+ "provider": "RitaVector::similar",
+ "consumers": ["вектор", "RitaTeach (что похоже)"],
+ "about": "Самые похожие понятия: адрес, сходство 0..1 и общие значимые значения по осям вектора.",
+ "shape": {"type": "object", "fields": {"similar": {"type": "list"}}}
+}

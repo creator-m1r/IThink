@@ -1,0 +1,36 @@
+@ mind_overview.php
+A c_pick
+A c_context
+A mo_names
+F1 ov_ask text:str -> str ; «расскажи подробно / всё про X», «обзор X», «что известно о X» → X
+  t = text.trim().replace("?", "").trim()
+  m = regex_find("^(?i)(расскажи (подробно|подробнее|всё|все|побольше) (про|о|об)|сделай обзор|обзор|что (тебе )?известно (про|о|об)|что ты знаешь (про|о|об)) ", t)
+  if m == "" { return "" }
+  return t.slice(m.len, t.len).trim()
+T F1("Расскажи подробно про Байкал") = "Байкал"
+F2 m_overview ctx:map -> map ; модуль мышления стадии reply (развёрнутый ответ по разделам, как у ассистентов): определение, что это, из чего состоит, часть чего, назначение, годы, где — из офлайн-базы с выбором по контексту и из картины мира
+  x = F1(str(ctx.get_or("text", "")))
+  if x == "" { return {} }
+  path = rita_var() + "wikidata-ru.sqlite"
+  if !file_exists(path) { return {} }
+  g = db_open(path)
+  cx = c_context(str(ctx.get_or("db", "")), str(ctx.get_or("session", "")))
+  m = rita_port("morph", {word: x})
+  it = c_pick(g, [x, x.slice(0, 1).upper() + x.slice(1, x.len), str(m.get_or("lemma", x))], cx)
+  if !it.has("q") { return {} }
+  q = str(it["q"])
+  out = [str(it["label"]) + " — " + str(it["descr"]) + "."]
+  for pr in [["is_a", "Что это"], ["subclass", "Разновидность"], ["part_of", "Часть"], ["has_part", "Состоит из"], ["made_of", "Из чего"], ["used_for", "Назначение"], ["country", "Страна"], ["located_in", "Где"], ["continent", "Континент"], ["occupation", "Род занятий"], ["field", "Область"], ["notable_work", "Известные работы"], ["award", "Награды"]] {
+  s = mo_names(g, q, str(pr[0]), false)
+  if s != "" { out.push(str(pr[1]) + ": " + s + ".") }
+  }
+  ys = []
+  for r in db_query(g, "SELECT p, y FROM yr WHERE q = ? ORDER BY y LIMIT 4", [q]) {
+  nm = {born: "рождение", died: "смерть", founded: "основание", start: "начало", end: "конец", time: "время", discovered: "открытие"}
+  ys.push(str(nm.get_or(str(r["p"]), str(r["p"]))) + " — " + str(r["y"]))
+  }
+  if ys.len > 0 { out.push("Годы: " + ys.join(", ") + ".") }
+  ns = []
+  for r in db_query(g, "SELECT p, v FROM num WHERE q = ? LIMIT 4", [q]) { ns.push(str(r["p"]) + " " + str(r["v"])) }
+  if ns.len > 0 { out.push("Числа: " + ns.join(", ") + ".") }
+  return {reply: out.join("\n"), note: "обзор: " + str(out.len) + " разделов"}

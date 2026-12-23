@@ -1,0 +1,50 @@
+@ mind_ling_p_dict.php
+
+F1 lp_morph_card d:any morph:str -> map ; статья справочника Риты: значение морфемы, сочетаемость, продуктивность, примеры и источник; неизвестная морфема возвращает unknown
+  m = morph.lower().trim()
+  if m == "" { return {status: "unknown", morph: "", meaning: "", compatibility: "", productivity: "", examples: [], counter: "", source: ""} }
+  rows = db_query(d, "SELECT morph, meaning, compatibility, productivity, examples, counter, source, status FROM rita_ling_p_morph_use WHERE morph = ? LIMIT 1", [m])
+  if rows.len == 0 { return {status: "unknown", morph: m, meaning: "", compatibility: "", productivity: "", examples: [], counter: "", source: ""} }
+  r = rows[0]
+  examples = []
+  for x in str(r["examples"]).split("; ") { if x != "" { examples.push(x) } }
+  return {status: str(r["status"]), morph: str(r["morph"]), meaning: str(r["meaning"]), compatibility: str(r["compatibility"]), productivity: str(r["productivity"]), examples: examples, counter: str(r["counter"]), source: str(r["source"]), code: ["MUS " + str(r["morph"]) + ", " + str(r["meaning"]) + ", " + str(r["compatibility"])]}
+
+F2 lp_word_card d:any word:str -> map ; комплексная статья слова: транскрипция, ударение, морфемы, производность и гнездо из словаря Риты
+  w = word.lower().trim()
+  if w == "" { return {status: "unknown", word: "", transcription: "", stress: "", morphemes: [], derivation: {}, nest: [], code: []} }
+  rows = db_query(d, "SELECT word, transcription, stress, morphemes, derivation, nest, source, status FROM rita_ling_p_word_card WHERE word = ? LIMIT 1", [w])
+  if rows.len == 0 { return {status: "unknown", word: w, transcription: "", stress: "?", morphemes: [], derivation: {}, nest: [], code: []} }
+  r = rows[0]
+  ms = []
+  for x in str(r["morphemes"]).split("-") { if x != "" { ms.push(x) } }
+  chain = []
+  for x in str(r["nest"]).split(" → ") { if x != "" { chain.push(x) } }
+  return {status: str(r["status"]), word: str(r["word"]), transcription: str(r["transcription"]), stress: str(r["stress"]), morphemes: ms, derivation: str(r["derivation"]), nest: chain, source: str(r["source"]), code: ["WCR " + str(r["word"]) + ", " + str(r["transcription"]) + ", " + str(r["morphemes"])]}
+
+F3 lp_dict_kinds d:any -> list ; перечень видов словарей слоя p с автором и назначением статьи
+  return db_query(d, "SELECT kind, author, title, contents, usage, source, status FROM rita_ling_p_dict ORDER BY kind", [])
+
+F4 lp_morph_candidates d:any pos:str -> list ; готовые статьи морфемного словаря, совместимые с частью речи основы или результата
+  wanted = pos.upper().trim()
+  if wanted == "" { return [] }
+  rows = db_query(d, "SELECT morph, meaning, compatibility, productivity, examples, counter, source, status FROM rita_ling_p_morph_use WHERE status = 'ready' ORDER BY morph", [])
+  out = []
+  for r in rows {
+  compatibility = str(r["compatibility"])
+  if compatibility.upper().index(wanted) < 0 { continue }
+  examples = []
+  for x in str(r["examples"]).split("; ") { if x != "" { examples.push(x) } }
+  out.push({morph: str(r["morph"]), meaning: str(r["meaning"]), compatibility: compatibility, productivity: str(r["productivity"]), examples: examples, counter: str(r["counter"]), source: str(r["source"]), status: str(r["status"]), code: ["MUS " + str(r["morph"]) + ", " + str(r["meaning"]) + ", " + compatibility]})
+  }
+  return out
+
+T lp_dict_kinds(db_open(":memory:")) = []
+T lp_dict_kinds(db_open(":memory:")) = []
+T lp_morph_candidates(db_open(":memory:"), "NOUN") = []
+T lp_morph_candidates(db_open(":memory:"), "") = []
+
+T lp_morph_card(db_open(":memory:"), "ик") = {status: "ready", morph: "ик", meaning: "уменьшительность или название лица и предмета", compatibility: "суффикс; присоединяется главным образом к именным основам", productivity: "высокая", examples: ["домик", "ёжик"], counter: "ик в корне или исторически закреплённой основе не доказывает суффиксацию", source: "Шанский, словообразование", code: ["MUS ик, уменьшительность или название лица и предмета, суффикс; присоединяется главным образом к именным основам"]}
+T lp_morph_card(db_open(":memory:"), "неизвестная") = {status: "unknown", morph: "неизвестная", meaning: "", compatibility: "", productivity: "", examples: [], counter: "", source: ""}
+T lp_word_card(db_open(":memory:"), "подоконник") = {status: "ready", word: "подоконник", transcription: "[пъдокон’ник]", stress: "3", morphemes: ["под", "окон", "ник"], derivation: "окно → подоконник; приставочно-суффиксальный; под- + -ник", nest: ["окно", "подоконник"], source: "Тихонов, Кузнецова и Ефремова", code: ["WCR подоконник, [пъдокон’ник], под-окон-ник"]}
+T lp_word_card(db_open(":memory:"), "ёжик") = {status: "ready", word: "ёжик", transcription: "[йо́жык]", stress: "1", morphemes: ["ёж", "ик"], derivation: "ёж → ёжик; суффиксальный; -ик", nest: ["ёж", "ёжик"], source: "Кузнецова и Ефремова, Шанский", code: ["WCR ёжик, [йо́жык], ёж-ик"]}

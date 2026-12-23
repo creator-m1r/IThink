@@ -1,0 +1,101 @@
+-- Геология: новые базовые понятия — строение литосферы, процессы, минералы и формы рельефа.
+-- Метка строк — source = 'world:geology/60'. Сведения: Большая российская энциклопедия,
+-- статьи «Литосфера», «Астеносфера», «Разломы», «Выветривание», «Эрозия», «Стратиграфия»,
+-- «Месторождение», «Алмаз», «Кальцит», «Пирит», «Карст»; школьный учебник географии.
+
+DELETE FROM rita_concept WHERE source = 'world:geology/60';
+DELETE FROM rita_relation WHERE source = 'world:geology/60';
+DELETE FROM rita_essence WHERE source = 'world:geology/60';
+DELETE FROM rita_domain_member WHERE source = 'world:geology/60';
+
+REPLACE INTO rita_concept (id, class, head, mods, tail, gender, status, source, rev, note_ru) VALUES
+  ('obj:lithosphere', 'object', 'литосфера', '', '', 'f', 'kb', 'world:geology/60', 'kb', NULL),
+  ('obj:asthenosphere', 'object', 'астеносфера', '', '', 'f', 'kb', 'world:geology/60', 'kb', NULL),
+  ('obj:subduction_zone', 'object', 'зона', '', 'субдукция:gen_sg', 'f', 'kb', 'world:geology/60', 'kb', NULL),
+  ('obj:mid_ocean_ridge', 'object', 'хребет', 'срединно-океанический', '', 'm', 'kb', 'world:geology/60', 'kb', NULL),
+  ('obj:fault', 'object', 'разлом', '', '', 'm', 'kb', 'world:geology/60', 'kb', NULL),
+  ('obj:fold', 'object', 'складка', '', '', 'f', 'kb', 'world:geology/60', 'kb', NULL),
+  ('obj:sediment', 'object', 'осадок', '', '', 'm', 'kb', 'world:geology/60', 'kb', NULL),
+  ('obj:weathering', 'object', 'выветривание', '', '', 'n', 'kb', 'world:geology/60', 'kb', NULL),
+  ('obj:erosion', 'object', 'эрозия', '', '', 'f', 'kb', 'world:geology/60', 'kb', NULL),
+  ('obj:geologic_time', 'object', 'время', 'геологический', '', 'n', 'kb', 'world:geology/60', 'kb', NULL),
+  ('obj:stratigraphy', 'object', 'стратиграфия', '', '', 'f', 'kb', 'world:geology/60', 'kb', NULL),
+  ('obj:mineral_deposit', 'object', 'месторождение', '', '', 'n', 'kb', 'world:geology/60', 'kb', NULL),
+  ('obj:geode', 'object', 'жеода', '', '', 'f', 'kb', 'world:geology/60', 'kb', NULL),
+  ('obj:diamond', 'object', 'алмаз', '', '', 'm', 'kb', 'world:geology/60', 'kb', NULL),
+  ('obj:calcite', 'object', 'кальцит', '', '', 'm', 'kb', 'world:geology/60', 'kb', NULL),
+  ('obj:pyrite', 'object', 'пирит', '', '', 'm', 'kb', 'world:geology/60', 'kb', NULL),
+  ('obj:karst', 'object', 'карст', '', '', 'm', 'kb', 'world:geology/60', 'kb', NULL),
+  ('obj:cave', 'object', 'пещера', '', '', 'f', 'kb', 'world:geology/60', 'kb', NULL),
+  ('obj:plateau', 'object', 'плато', '', '', 'n', 'kb', 'world:geology/60', 'kb', NULL),
+  ('obj:hill', 'object', 'холм', '', '', 'm', 'kb', 'world:geology/60', 'kb', NULL);
+
+REPLACE INTO rita_relation (subj, rel, obj, qty, n, status, source, rev) VALUES
+  ('obj:lithosphere', 'is_a', 'obj:part_notion', NULL, 1, 'kb', 'world:geology/60', 'kb'),
+  ('obj:asthenosphere', 'is_a', 'obj:part_notion', NULL, 1, 'kb', 'world:geology/60', 'kb'),
+  ('obj:subduction_zone', 'is_a', 'obj:natural_phenomenon', NULL, 1, 'kb', 'world:geology/60', 'kb'),
+  ('obj:mid_ocean_ridge', 'is_a', 'obj:landform', NULL, 1, 'kb', 'world:geology/60', 'kb'),
+  ('obj:fault', 'is_a', 'obj:part_notion', NULL, 1, 'kb', 'world:geology/60', 'kb'),
+  ('obj:fold', 'is_a', 'obj:part_notion', NULL, 1, 'kb', 'world:geology/60', 'kb'),
+  ('obj:sediment', 'is_a', 'obj:substance', NULL, 1, 'kb', 'world:geology/60', 'kb'),
+  ('obj:weathering', 'is_a', 'obj:natural_phenomenon', NULL, 1, 'kb', 'world:geology/60', 'kb'),
+  ('obj:erosion', 'is_a', 'obj:natural_phenomenon', NULL, 1, 'kb', 'world:geology/60', 'kb'),
+  ('obj:geologic_time', 'is_a', 'obj:time', NULL, 1, 'kb', 'world:geology/60', 'kb'),
+  ('obj:stratigraphy', 'is_a', 'obj:science', NULL, 1, 'kb', 'world:geology/60', 'kb'),
+  ('obj:mineral_deposit', 'is_a', 'obj:mineral_resources', NULL, 1, 'kb', 'world:geology/60', 'kb'),
+  ('obj:geode', 'is_a', 'obj:mineral', NULL, 1, 'kb', 'world:geology/60', 'kb'),
+  ('obj:diamond', 'is_a', 'obj:mineral', NULL, 1, 'kb', 'world:geology/60', 'kb'),
+  ('obj:calcite', 'is_a', 'obj:mineral', NULL, 1, 'kb', 'world:geology/60', 'kb'),
+  ('obj:pyrite', 'is_a', 'obj:mineral', NULL, 1, 'kb', 'world:geology/60', 'kb'),
+  ('obj:karst', 'is_a', 'obj:natural_phenomenon', NULL, 1, 'kb', 'world:geology/60', 'kb'),
+  ('obj:cave', 'is_a', 'obj:landform', NULL, 1, 'kb', 'world:geology/60', 'kb'),
+  ('obj:plateau', 'is_a', 'obj:landform', NULL, 1, 'kb', 'world:geology/60', 'kb'),
+  ('obj:hill', 'is_a', 'obj:landform', NULL, 1, 'kb', 'world:geology/60', 'kb');
+
+REPLACE INTO rita_essence (concept, n, kind, rel, obj, note_ru, source) VALUES
+  ('obj:lithosphere', 1, 'essential', 'is_a', 'obj:part_notion', 'литосфера — твёрдая оболочка Земли, включающая земную кору и верхнюю часть мантии', 'world:geology/60'),
+  ('obj:asthenosphere', 1, 'essential', 'is_a', 'obj:part_notion', 'астеносфера — пластичный слой верхней мантии, по которому перемещаются литосферные плиты', 'world:geology/60'),
+  ('obj:subduction_zone', 1, 'essential', 'is_a', 'obj:natural_phenomenon', 'зона субдукции — область, где одна тектоническая плита погружается под другую', 'world:geology/60'),
+  ('obj:mid_ocean_ridge', 1, 'essential', 'is_a', 'obj:landform', 'срединно-океанический хребет — подводная горная цепь в зоне расхождения литосферных плит', 'world:geology/60'),
+  ('obj:fault', 1, 'essential', 'is_a', 'obj:part_notion', 'разлом — трещина в земной коре, по которой блоки пород смещаются друг относительно друга', 'world:geology/60'),
+  ('obj:fold', 1, 'essential', 'is_a', 'obj:part_notion', 'складка — изгиб слоёв горных пород, возникший при деформации земной коры', 'world:geology/60'),
+  ('obj:sediment', 1, 'essential', 'is_a', 'obj:substance', 'осадок — рыхлый материал, накопившийся на поверхности Земли или на дне водоёма', 'world:geology/60'),
+  ('obj:weathering', 1, 'essential', 'is_a', 'obj:natural_phenomenon', 'выветривание — разрушение и изменение горных пород на поверхности Земли под действием воды, воздуха и перепадов температуры', 'world:geology/60'),
+  ('obj:erosion', 1, 'essential', 'is_a', 'obj:natural_phenomenon', 'эрозия — разрушение и перенос почвы или горной породы текучей водой, ветром или льдом', 'world:geology/60'),
+  ('obj:geologic_time', 1, 'essential', 'is_a', 'obj:time', 'геологическое время — огромный промежуток, в котором развивалась Земля и менялась её природа', 'world:geology/60'),
+  ('obj:stratigraphy', 1, 'essential', 'is_a', 'obj:science', 'стратиграфия — раздел геологии, изучающий последовательность, возраст и распространение слоёв горных пород', 'world:geology/60'),
+  ('obj:mineral_deposit', 1, 'essential', 'is_a', 'obj:mineral_resources', 'месторождение — природное скопление полезного ископаемого, пригодное для разработки', 'world:geology/60'),
+  ('obj:geode', 1, 'essential', 'is_a', 'obj:mineral', 'жеода — округлая полость в породе, внутренняя поверхность которой покрыта кристаллами', 'world:geology/60'),
+  ('obj:diamond', 1, 'essential', 'is_a', 'obj:mineral', 'алмаз — минерал, состоящий из кристаллического углерода и отличающийся очень высокой твёрдостью', 'world:geology/60'),
+  ('obj:calcite', 1, 'essential', 'is_a', 'obj:mineral', 'кальцит — распространённый минерал, состоящий из карбоната кальция', 'world:geology/60'),
+  ('obj:pyrite', 1, 'essential', 'is_a', 'obj:mineral', 'пирит — минерал, состоящий из сульфида железа и часто имеющий металлический блеск', 'world:geology/60'),
+  ('obj:karst', 1, 'essential', 'is_a', 'obj:natural_phenomenon', 'карст — совокупность форм рельефа и процессов, возникающих при растворении водой растворимых горных пород', 'world:geology/60'),
+  ('obj:cave', 1, 'essential', 'is_a', 'obj:landform', 'пещера — естественная полость в земной коре, соединённая с поверхностью одним или несколькими входами', 'world:geology/60'),
+  ('obj:plateau', 1, 'essential', 'is_a', 'obj:landform', 'плато — обширный участок возвышенной равнины с относительно ровной поверхностью', 'world:geology/60'),
+  ('obj:hill', 1, 'essential', 'is_a', 'obj:landform', 'холм — небольшое округлое возвышение земной поверхности', 'world:geology/60'),
+  ('obj:diamond', 2, 'fact', 'fact', '', 'Алмаз и графит состоят из углерода, но имеют разное строение кристаллической решётки.', 'world:geology/60'),
+  ('obj:calcite', 2, 'fact', 'fact', '', 'Кальцит является главным минералом известняка и мрамора.', 'world:geology/60'),
+  ('obj:pyrite', 2, 'fact', 'fact', '', 'Пирит часто называют золотом дураков из-за его золотистого металлического блеска.', 'world:geology/60'),
+  ('obj:karst', 2, 'fact', 'fact', '', 'В карстовых областях образуются пещеры, воронки и подземные реки.', 'world:geology/60');
+
+REPLACE INTO rita_domain_member (domain, concept, source) VALUES
+  ('dom:science.geology', 'obj:lithosphere', 'world:geology/60'),
+  ('dom:science.geology', 'obj:asthenosphere', 'world:geology/60'),
+  ('dom:science.geology', 'obj:subduction_zone', 'world:geology/60'),
+  ('dom:science.geology', 'obj:mid_ocean_ridge', 'world:geology/60'),
+  ('dom:science.geology', 'obj:fault', 'world:geology/60'),
+  ('dom:science.geology', 'obj:fold', 'world:geology/60'),
+  ('dom:science.geology', 'obj:sediment', 'world:geology/60'),
+  ('dom:science.geology', 'obj:weathering', 'world:geology/60'),
+  ('dom:science.geology', 'obj:erosion', 'world:geology/60'),
+  ('dom:science.geology', 'obj:geologic_time', 'world:geology/60'),
+  ('dom:science.geology', 'obj:stratigraphy', 'world:geology/60'),
+  ('dom:science.geology', 'obj:mineral_deposit', 'world:geology/60'),
+  ('dom:science.geology', 'obj:geode', 'world:geology/60'),
+  ('dom:science.geology', 'obj:diamond', 'world:geology/60'),
+  ('dom:science.geology', 'obj:calcite', 'world:geology/60'),
+  ('dom:science.geology', 'obj:pyrite', 'world:geology/60'),
+  ('dom:science.geology', 'obj:karst', 'world:geology/60'),
+  ('dom:science.geology', 'obj:cave', 'world:geology/60'),
+  ('dom:science.geology', 'obj:plateau', 'world:geology/60'),
+  ('dom:science.geology', 'obj:hill', 'world:geology/60');

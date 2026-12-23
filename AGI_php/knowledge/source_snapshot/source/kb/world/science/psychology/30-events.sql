@@ -1,0 +1,80 @@
+-- Психология: события и причины — как повторение закрепляет навык, интерес удерживает внимание, недосып рассеивает
+-- внимание, похвала растит мотивацию и уверенность, новое и непонятное будит любопытство, чувства помогают или мешают
+-- учению, напряжение сужает внимание, отдых его восстанавливает. Понятия созданы в 10-concepts.sql, часть событий и
+-- причин уже записана в 20-connections.sql и Rita/kb/89-brain-world-picture.sql. Метка строк — world:psychology/30.
+-- Договор данных — Rita/docs/24-WORLD-DOMAINS.md, раздел 7.
+-- Сведения: Большая российская энциклопедия, статьи «Психология», «Внимание», «Мышление», «Память», «Мотивация»,
+-- «Навык», «Любопытство», «Стресс»; учебник психологии для средней школы; И. П. Павлов, работы об условных рефлексах.
+
+DELETE FROM rita_event WHERE source = 'world:psychology/30';
+DELETE FROM rita_causal WHERE source = 'world:psychology/30';
+
+REPLACE INTO rita_event (id, subj, num, verb, tail, vfirst, state, source) VALUES
+  ('ev:psy_action_repeats', 'obj:human', 'sg', 'повторять/повторить', 'действие:acc_sg', 0, NULL, 'world:psychology/30'),
+  ('ev:psy_skill_strengthens', 'obj:skill', 'sg', 'укрепляться', '', 0, NULL, 'world:psychology/30'),
+  ('ev:psy_skill_eases', 'obj:skill', 'sg', 'выполняться', 'легче', 0, NULL, 'world:psychology/30'),
+  ('ev:psy_interest_holds_attention', 'obj:interest', 'sg', 'удерживать', 'внимание:acc_sg', 0, NULL, 'world:psychology/30'),
+  ('ev:psy_attention_holds', 'obj:attention', 'sg', 'держаться', '', 0, NULL, 'world:psychology/30'),
+  ('ev:psy_sleep_short', 'obj:human', 'sg', 'спать', 'мало', 0, NULL, 'world:psychology/30'),
+  ('ev:psy_attention_scatters', 'obj:attention', 'sg', 'рассеиваться', '', 0, NULL, 'world:psychology/30'),
+  ('ev:psy_praise_given', 'word:кто-то', 'sg', 'хвалить/похвалить', 'человек:acc_sg', 0, NULL, 'world:psychology/30'),
+  ('ev:psy_motivation_grows', 'obj:motivation', 'sg', 'расти', '', 0, NULL, 'world:psychology/30'),
+  ('ev:psy_unknown_appears', 'word:неизвестное', 'sg', 'появляться/появиться', '', 1, NULL, 'world:psychology/30'),
+  ('ev:psy_curiosity_grows', 'obj:curiosity', 'sg', 'расти', '', 0, NULL, 'world:psychology/30'),
+  ('ev:psy_question_asked', 'obj:human', 'sg', 'задавать', 'вопрос:acc_pl', 0, NULL, 'world:psychology/30'),
+  ('ev:psy_emotion_helps_memory', 'obj:emotion', 'sg', 'усиливать', 'память:acc_sg', 0, NULL, 'world:psychology/30'),
+  ('ev:psy_fear_hinders_thinking', 'obj:fear', 'sg', 'мешать', 'мышление:dat_sg', 0, NULL, 'world:psychology/30'),
+  ('ev:psy_joy_helps_learn', 'obj:joy', 'sg', 'помогать', 'учение:dat_sg', 0, NULL, 'world:psychology/30'),
+  ('ev:psy_stress_narrows_attention', 'obj:stress', 'sg', 'сужать', 'внимание:acc_sg', 0, NULL, 'world:psychology/30'),
+  ('ev:psy_rest_restores_attention', 'act:rest', 'sg', 'восстанавливать', 'внимание:acc_sg', 0, NULL, 'world:psychology/30'),
+  ('ev:psy_habit_forms', 'obj:habit', 'sg', 'складываться', '', 0, NULL, 'world:psychology/30'),
+  ('ev:psy_habit_saves_energy', 'obj:habit', 'sg', 'экономить', 'сила:acc_pl', 0, NULL, 'world:psychology/30'),
+  ('ev:psy_will_holds_goal', 'obj:will', 'sg', 'удерживать', 'цель:acc_sg', 0, NULL, 'world:psychology/30'),
+  ('ev:psy_confidence_helps_act', 'obj:confidence', 'sg', 'помогать', 'действие:dat_sg', 0, NULL, 'world:psychology/30'),
+  ('ev:psy_temperament_shows', 'obj:temperament', 'sg', 'проявляться', 'в поведение:prep_sg', 0, NULL, 'world:psychology/30'),
+  ('ev:psy_character_forms', 'obj:character', 'sg', 'формироваться', '', 0, NULL, 'world:psychology/30'),
+  ('ev:psy_perception_relies_experience', 'obj:perception', 'sg', 'опираться', 'на опыт:acc_sg', 0, NULL, 'world:psychology/30'),
+  ('ev:psy_thinking_solves', 'obj:thinking', 'sg', 'решать', 'задача:acc_pl', 0, NULL, 'world:psychology/30'),
+  ('ev:psy_imagination_creates_images', 'obj:imagination', 'sg', 'создавать', 'образ:acc_pl', 0, NULL, 'world:psychology/30'),
+  ('ev:psy_creativity_finds_solution', 'obj:creativity', 'sg', 'находить', 'решение:acc_sg', 0, NULL, 'world:psychology/30'),
+  ('ev:psy_concentration_grows', 'obj:concentration', 'sg', 'расти', 'от упражнение:gen_sg', 0, NULL, 'world:psychology/30'),
+  ('ev:psy_failure_lowers_confidence', 'word:неудача', 'sg', 'снижать', 'уверенность:acc_sg', 0, NULL, 'world:psychology/30');
+
+REPLACE INTO rita_causal (cause, effect, n, source) VALUES
+  ('ev:psy_action_repeats', 'ev:psy_skill_strengthens', 1, 'world:psychology/30'),
+  ('ev:psy_skill_strengthens', 'ev:psy_skill_eases', 1, 'world:psychology/30'),
+  ('ev:psy_action_repeats', 'ev:psy_habit_forms', 2, 'world:psychology/30'),
+  ('ev:interest_appears', 'ev:psy_interest_holds_attention', 1, 'world:psychology/30'),
+  ('ev:psy_interest_holds_attention', 'ev:psy_attention_holds', 1, 'world:psychology/30'),
+  ('ev:psy_sleep_short', 'ev:psy_attention_scatters', 1, 'world:psychology/30'),
+  ('ev:psy_sleep_short', 'ev:stress_arises', 2, 'world:psychology/30'),
+  ('ev:stress_arises', 'ev:psy_stress_narrows_attention', 2, 'world:psychology/30'),
+  ('ev:psy_stress_narrows_attention', 'ev:psy_attention_scatters', 2, 'world:psychology/30'),
+  ('ev:psy_praise_given', 'ev:psy_motivation_grows', 1, 'world:psychology/30'),
+  ('ev:psy_praise_given', 'ev:confidence_grows', 2, 'world:psychology/30'),
+  ('ev:psy_praise_given', 'ev:joy_appears', 3, 'world:psychology/30'),
+  ('ev:psy_motivation_grows', 'ev:tasks_solved', 1, 'world:psychology/30'),
+  ('ev:psy_unknown_appears', 'ev:psy_curiosity_grows', 1, 'world:psychology/30'),
+  ('ev:psy_curiosity_grows', 'ev:psy_question_asked', 1, 'world:psychology/30'),
+  ('ev:psy_question_asked', 'ev:human_learns_new', 1, 'world:psychology/30'),
+  ('ev:fear_appears', 'ev:psy_fear_hinders_thinking', 1, 'world:psychology/30'),
+  ('ev:psy_fear_hinders_thinking', 'ev:concentration_falls', 1, 'world:psychology/30'),
+  ('ev:joy_appears', 'ev:psy_joy_helps_learn', 2, 'world:psychology/30'),
+  ('ev:psy_emotion_helps_memory', 'ev:memory_keeps', 1, 'world:psychology/30'),
+  ('ev:human_rests', 'ev:psy_rest_restores_attention', 1, 'world:psychology/30'),
+  ('ev:human_sleeps', 'ev:psy_rest_restores_attention', 2, 'world:psychology/30'),
+  ('ev:psy_rest_restores_attention', 'ev:psy_concentration_grows', 1, 'world:psychology/30'),
+  ('ev:psy_habit_forms', 'ev:psy_habit_saves_energy', 1, 'world:psychology/30'),
+  ('ev:psy_habit_saves_energy', 'ev:psy_concentration_grows', 2, 'world:psychology/30'),
+  ('ev:psy_will_holds_goal', 'ev:tasks_solved', 2, 'world:psychology/30'),
+  ('ev:confidence_grows', 'ev:psy_confidence_helps_act', 2, 'world:psychology/30'),
+  ('ev:psy_confidence_helps_act', 'ev:tasks_solved', 3, 'world:psychology/30'),
+  ('ev:psy_temperament_shows', 'ev:psy_character_forms', 1, 'world:psychology/30'),
+  ('ev:memory_keeps', 'ev:psy_perception_relies_experience', 2, 'world:psychology/30'),
+  ('ev:psy_perception_relies_experience', 'ev:psy_thinking_solves', 1, 'world:psychology/30'),
+  ('ev:psy_thinking_solves', 'ev:tasks_solved', 4, 'world:psychology/30'),
+  ('ev:psy_imagination_creates_images', 'ev:creativity_arises', 1, 'world:psychology/30'),
+  ('ev:psy_creativity_finds_solution', 'ev:joy_appears', 4, 'world:psychology/30'),
+  ('ev:psy_concentration_grows', 'ev:tasks_solved', 5, 'world:psychology/30'),
+  ('ev:psy_failure_lowers_confidence', 'ev:sadness_appears', 1, 'world:psychology/30'),
+  ('ev:human_tired', 'ev:psy_attention_scatters', 3, 'world:psychology/30');

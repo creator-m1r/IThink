@@ -1,0 +1,92 @@
+{"subj": "obj:rail", "имя": "рельс", "rel": "has_part", "текст": "нога", "obj": "obj:leg_body", "вид": "new"}
+{"subj": "obj:rail", "имя": "рельс", "rel": "has_part", "текст": "головка", "obj": "obj:head", "вид": "new"}
+{"subj": "obj:rail", "имя": "рельс", "rel": "has_part", "текст": "подушка", "obj": "obj:pillow", "вид": "new"}
+{"subj": "obj:banana", "имя": "банан", "rel": "has_part", "текст": "стебель", "obj": "obj:stem", "вид": "new"}
+{"subj": "obj:amplifier", "имя": "звуковой усилитель", "rel": "made_of", "текст": "металл", "obj": "obj:metal", "вид": "new"}
+{"subj": "obj:amplifier", "имя": "звуковой усилитель", "rel": "made_of", "текст": "стекло", "obj": "obj:glass", "вид": "new"}
+{"subj": "obj:amplifier", "имя": "звуковой усилитель", "rel": "made_of", "текст": "пластик", "obj": "obj:adhesive_plaster", "вид": "new"}
+{"subj": "obj:amplifier", "имя": "звуковой усилитель", "rel": "has_part", "текст": "фильтр", "obj": "obj:filter", "вид": "new"}
+{"subj": "obj:amplifier", "имя": "звуковой усилитель", "rel": "made_of", "текст": "кремний", "obj": "obj:silicon", "вид": "new"}
+{"subj": "obj:vessel_swimming", "имя": "плавание судна", "rel": "has_part", "текст": "двигатель", "obj": "act:move", "вид": "new"}
+{"subj": "obj:vessel_swimming", "имя": "плавание судна", "rel": "has_part", "текст": "корпус", "obj": null, "вид": "unknown"}
+{"subj": "obj:vessel_swimming", "имя": "плавание судна", "rel": "has_part", "текст": "руль", "obj": "obj:steering_wheel", "вид": "new"}
+{"subj": "obj:crop_monitoring", "имя": "Мониторинг посевов", "rel": "is_a", "текст": "агрономический контроль", "obj": null, "вид": "unknown"}
+{"subj": "obj:salt_shaker", "имя": "солонка", "rel": "made_of", "текст": "металл", "obj": "obj:metal", "вид": "new"}
+{"subj": "obj:salt_shaker", "имя": "солонка", "rel": "made_of", "текст": "стекло", "obj": "obj:glass", "вид": "new"}
+{"subj": "obj:salt_shaker", "имя": "солонка", "rel": "made_of", "текст": "пластик", "obj": "obj:adhesive_plaster", "вид": "new"}
+{"subj": "obj:salt_shaker", "имя": "солонка", "rel": "has_part", "текст": "крышка", "obj": "obj:lid", "вид": "new"}
+{"subj": "obj:salt_shaker", "имя": "солонка", "rel": "is_a", "текст": "сосуд", "obj": "obj:vessel", "вид": "new"}
+{"subj": "obj:parchment", "имя": "пергамент", "rel": "made_of", "текст": "кожа", "obj": "obj:skin", "вид": "new"}
+{"subj": "obj:husky", "имя": "хаски", "rel": "has_part", "текст": "лапы", "obj": null, "вид": "unknown"}
+{"subj": "obj:hydraulic_pressure_sensor", "имя": "датчик давления", "rel": "made_of", "текст": "металл", "obj": "obj:metal", "вид": "new"}
+{"subj": "obj:hydraulic_pressure_sensor", "имя": "датчик давления", "rel": "made_of", "текст": "пластик", "obj": "obj:adhesive_plaster", "вид": "new"}
+{"subj": "obj:hydraulic_pressure_sensor", "имя": "датчик давления", "rel": "has_part", "текст": "корпус", "obj": null, "вид": "unknown"}
+{"subj": "obj:hydraulic_pressure_sensor", "имя": "датчик давления", "rel": "made_of", "текст": "керамика", "obj": "obj:ceramic", "вид": "new"}
+{"subj": "obj:brass_family", "имя": "медная духовая группа", "rel": "made_of", "текст": "медь", "obj": "obj:copper", "вид": "new"}
+{"subj": "obj:first_aid_kit", "имя": "аптечка", "rel": "made_of", "текст": "металл", "obj": "obj:metal", "вид": "new"}
+{"subj": "obj:first_aid_kit", "имя": "аптечка", "rel": "used_for", "текст": "первая помощь", "obj": "obj:first_aid", "вид": "new"}
+{"subj": "obj:first_aid_kit", "имя": "аптечка", "rel": "has_part", "текст": "корпус", "obj": null, "вид": "unknown"}
+{"subj": "obj:threaded_joint", "имя": "резьбовое соединение", "rel": "used_for", "текст": "фиксация", "obj": "obj:fixation", "вид": "new"}
+{"subj": "obj:threaded_joint", "имя": "резьбовое соединение", "rel": "made_of", "текст": "металл", "obj": "obj:metal", "вид": "new"}
+{"subj": "obj:threaded_joint", "имя": "резьбовое соединение", "rel": "has_part", "текст": "винт", "obj": "obj:screw_mech", "вид": "new"}
+{"subj": "obj:threaded_joint", "имя": "резьбовое соединение", "rel": "made_of", "текст": "пластик", "obj": "obj:adhesive_plaster", "вид": "new"}
+{"subj": "obj:threaded_joint", "имя": "резьбовое соединение", "rel": "has_part", "текст": "гайка", "obj": "obj:nut", "вид": "new"}
+{"subj": "obj:stalagmite", "имя": "сталагмит", "rel": "made_of", "текст": "известняк", "obj": "obj:limestone", "вид": "new"}
+{"subj": "obj:stalagmite", "имя": "сталагмит", "rel": "has_part", "текст": "камень", "obj": "obj:stone", "вид": "new"}
+{"subj": "obj:stalagmite", "имя": "сталагмит", "rel": "made_of", "текст": "доломит", "obj": null, "вид": "unknown"}
+{"subj": "obj:range_hood", "имя": "вытяжка", "rel": "has_part", "текст": "корпус", "obj": null, "вид": "unknown"}
+{"subj": "obj:tent", "имя": "палатка", "rel": "made_of", "текст": "металл", "obj": "obj:metal", "вид": "new"}
+{"subj": "obj:tent", "имя": "палатка", "rel": "has_part", "текст": "пол", "obj": "obj:floor", "вид": "new"}
+{"subj": "obj:tent", "имя": "палатка", "rel": "made_of", "текст": "пластик", "obj": "obj:adhesive_plaster", "вид": "new"}
+{"subj": "obj:tent", "имя": "палатка", "rel": "has_part", "текст": "крыша", "obj": "obj:roof", "вид": "new"}
+{"subj": "obj:tent", "имя": "палатка", "rel": "has_part", "текст": "стены", "obj": null, "вид": "unknown"}
+{"subj": "obj:argument_phil", "имя": "аргумент", "rel": "is_a", "текст": "существительное", "obj": "obj:living", "вид": "new"}
+{"subj": "obj:gear_rack", "имя": "зубчатая рейка", "rel": "used_for", "текст": "передача движения", "obj": null, "вид": "unknown"}
+{"subj": "obj:gear_rack", "имя": "зубчатая рейка", "rel": "made_of", "текст": "пластик", "obj": "obj:adhesive_plaster", "вид": "new"}
+{"subj": "obj:gear_rack", "имя": "зубчатая рейка", "rel": "has_part", "текст": "зубья", "obj": null, "вид": "unknown"}
+{"subj": "obj:skeletal_muscle", "имя": "скелетная мышца", "rel": "made_of", "текст": "миозин", "obj": null, "вид": "unknown"}
+{"subj": "obj:skeletal_muscle", "имя": "скелетная мышца", "rel": "made_of", "текст": "актин", "obj": "obj:sea_anemone", "вид": "new"}
+{"subj": "obj:skeletal_muscle", "имя": "скелетная мышца", "rel": "made_of", "текст": "тропомиозин", "obj": null, "вид": "unknown"}
+{"subj": "obj:machine_test", "имя": "машинное испытание", "rel": "is_a", "текст": "существительное", "obj": "obj:living", "вид": "new"}
+{"subj": "obj:tall_cabinet", "имя": "кухонный пенал", "rel": "made_of", "текст": "металл", "obj": "obj:metal", "вид": "new"}
+{"subj": "obj:tall_cabinet", "имя": "кухонный пенал", "rel": "made_of", "текст": "дерево", "obj": "obj:tree", "вид": "new"}
+{"subj": "obj:tall_cabinet", "имя": "кухонный пенал", "rel": "made_of", "текст": "пластик", "obj": "obj:adhesive_plaster", "вид": "new"}
+{"subj": "obj:tall_cabinet", "имя": "кухонный пенал", "rel": "has_part", "текст": "дверцы", "obj": null, "вид": "unknown"}
+{"subj": "obj:tall_cabinet", "имя": "кухонный пенал", "rel": "has_part", "текст": "полки", "obj": null, "вид": "unknown"}
+{"subj": "obj:tall_cabinet", "имя": "кухонный пенал", "rel": "used_for", "текст": "хранение кухонной утвари", "obj": null, "вид": "unknown"}
+{"subj": "obj:lipstick", "имя": "помада", "rel": "made_of", "текст": "воск", "obj": "obj:wax", "вид": "new"}
+{"subj": "obj:lipstick", "имя": "помада", "rel": "made_of", "текст": "спирт", "obj": null, "вид": "unknown"}
+{"subj": "obj:lipstick", "имя": "помада", "rel": "used_for", "текст": "создание объема", "obj": null, "вид": "unknown"}
+{"subj": "obj:lipstick", "имя": "помада", "rel": "made_of", "текст": "масло", "obj": null, "вид": "unknown"}
+{"subj": "obj:lipstick", "имя": "помада", "rel": "used_for", "текст": "фиксация прически", "obj": null, "вид": "unknown"}
+{"subj": "obj:stretcher", "имя": "подрамник", "rel": "has_part", "текст": "картон", "obj": "obj:cartographer", "вид": "new"}
+{"subj": "obj:stretcher", "имя": "подрамник", "rel": "made_of", "текст": "картон", "obj": "obj:cartographer", "вид": "new"}
+{"subj": "obj:embroidery", "имя": "вышивка", "rel": "has_part", "текст": "игла", "obj": "obj:needle", "вид": "new"}
+{"subj": "obj:photography", "имя": "фотография", "rel": "has_part", "текст": "сенсор", "obj": null, "вид": "unknown"}
+{"subj": "obj:photography", "имя": "фотография", "rel": "has_part", "текст": "объектив", "obj": "obj:obekt", "вид": "new"}
+{"subj": "obj:discussion_method", "имя": "дискуссионный метод", "rel": "has_part", "текст": "обсуждение", "obj": null, "вид": "unknown"}
+{"subj": "obj:discussion_method", "имя": "дискуссионный метод", "rel": "has_part", "текст": "анализ", "obj": "obj:analysis", "вид": "new"}
+{"subj": "obj:fiber_composite", "имя": "волокнистый композит", "rel": "has_part", "текст": "матрица", "obj": null, "вид": "unknown"}
+{"subj": "obj:fiber_composite", "имя": "волокнистый композит", "rel": "is_a", "текст": "композитный материал", "obj": null, "вид": "unknown"}
+{"subj": "obj:comedy", "имя": "комедия", "rel": "used_for", "текст": "развлечение", "obj": "obj:entertainment", "вид": "new"}
+{"subj": "obj:comedy", "имя": "комедия", "rel": "has_part", "текст": "кульминация", "obj": "obj:climax", "вид": "new"}
+{"subj": "obj:comedy", "имя": "комедия", "rel": "has_part", "текст": "развитие действия", "obj": "obj:action_development", "вид": "new"}
+{"subj": "obj:comedy", "имя": "комедия", "rel": "has_part", "текст": "развязка", "obj": "obj:denouement", "вид": "new"}
+{"subj": "obj:agri_feed_storage", "имя": "кормовое хранилище", "rel": "made_of", "текст": "металл", "obj": "obj:metal", "вид": "new"}
+{"subj": "obj:agri_feed_storage", "имя": "кормовое хранилище", "rel": "has_part", "текст": "двери", "obj": null, "вид": "unknown"}
+{"subj": "obj:agri_feed_storage", "имя": "кормовое хранилище", "rel": "made_of", "текст": "дерево", "obj": "obj:tree", "вид": "new"}
+{"subj": "obj:agri_feed_storage", "имя": "кормовое хранилище", "rel": "made_of", "текст": "пластик", "obj": "obj:adhesive_plaster", "вид": "new"}
+{"subj": "obj:agri_feed_storage", "имя": "кормовое хранилище", "rel": "made_of", "текст": "бетон", "obj": "obj:concrete", "вид": "new"}
+{"subj": "obj:agri_feed_storage", "имя": "кормовое хранилище", "rel": "has_part", "текст": "стены", "obj": null, "вид": "unknown"}
+{"subj": "obj:agri_feed_storage", "имя": "кормовое хранилище", "rel": "has_part", "текст": "система вентиляции", "obj": null, "вид": "unknown"}
+{"subj": "obj:mechanical_stop", "имя": "механический упор", "rel": "made_of", "текст": "пластик", "obj": "obj:adhesive_plaster", "вид": "new"}
+{"subj": "obj:mechanical_stop", "имя": "механический упор", "rel": "has_part", "текст": "пружина", "obj": "obj:spring_mech", "вид": "new"}
+{"subj": "obj:mechanical_stop", "имя": "механический упор", "rel": "has_part", "текст": "корпус", "obj": null, "вид": "unknown"}
+{"subj": "obj:self_driving_car", "имя": "беспилотный автомобиль", "rel": "made_of", "текст": "металл", "obj": "obj:metal", "вид": "new"}
+{"subj": "obj:self_driving_car", "имя": "беспилотный автомобиль", "rel": "made_of", "текст": "стекло", "obj": "obj:glass", "вид": "new"}
+{"subj": "obj:self_driving_car", "имя": "беспилотный автомобиль", "rel": "made_of", "текст": "пластик", "obj": "obj:adhesive_plaster", "вид": "new"}
+{"subj": "obj:nuclear_reactor", "имя": "атомный реактор", "rel": "has_part", "текст": "ядро", "obj": null, "вид": "unknown"}
+{"subj": "obj:nuclear_reactor", "имя": "атомный реактор", "rel": "has_part", "текст": "система охлаждения", "obj": null, "вид": "unknown"}
+{"subj": "obj:legal_event", "имя": "юридическое событие", "rel": "used_for", "текст": "юридические последствия", "obj": "obj:legal_consequence", "вид": "new"}
+{"subj": "obj:legal_event", "имя": "юридическое событие", "rel": "used_for", "текст": "изменение", "obj": "obj:change_notion", "вид": "new"}
+{"subj": "obj:legal_event", "имя": "юридическое событие", "rel": "used_for", "текст": "прекращение", "obj": null, "вид": "unknown"}

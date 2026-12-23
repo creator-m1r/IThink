@@ -1,0 +1,28 @@
+-- Генетика, раунд 26: числа и история области.
+-- Метка строк — source = 'world:genetics/260'.
+-- Источники: Campbell Biology, 12th ed.; OpenStax Biology 2e; Alberts et al., Molecular Biology of the Cell, 7th ed.; NHGRI.
+
+DELETE FROM rita_measure WHERE source LIKE 'world:genetics/260%';
+DELETE FROM rita_history WHERE source LIKE 'world:genetics/260%';
+
+REPLACE INTO rita_measure (concept, param, title_ru, num, den, unit, note_ru, status, source) VALUES
+  ('obj:genetic_code', 'codon_count_260', 'число кодонов генетического кода', 64, 1, 'шт.', 'стандартный генетический код использует шестьдесят четыре триплета нуклеотидов', 'kb', 'world:genetics/260 — Campbell Biology, 12th ed., раздел «The Genetic Code»'),
+  ('obj:genetic_code', 'amino_acid_count_260', 'число основных аминокислот генетического кода', 20, 1, 'шт.', 'стандартный генетический код кодирует двадцать основных аминокислот', 'kb', 'world:genetics/260 — Campbell Biology, 12th ed., раздел «The Genetic Code»'),
+  ('obj:genetic_code', 'stop_codon_count_260', 'число стоп-кодонов генетического кода', 3, 1, 'шт.', 'три кодона не кодируют аминокислоту и завершают трансляцию', 'kb', 'world:genetics/260 — OpenStax Biology 2e, раздел «The Genetic Code»'),
+  ('obj:chromosome', 'human_chromosome_pair_count_260', 'число пар хромосом у человека', 23, 1, 'пар', 'диплоидный набор хромосом человека включает двадцать три пары', 'kb', 'world:genetics/260 — OpenStax Biology 2e, раздел «The Chromosomal Basis of Inheritance»'),
+  ('obj:chromosome', 'human_chromosome_count_260', 'число хромосом в соматической клетке человека', 46, 1, 'шт.', 'соматическая клетка человека обычно имеет сорок шесть хромосом', 'kb', 'world:genetics/260 — OpenStax Biology 2e, раздел «The Chromosomal Basis of Inheritance»'),
+  ('obj:genome', 'human_haploid_base_pair_count_260', 'число пар оснований в гаплоидном геноме человека', 3200000000, 1, 'пар осн.', 'гаплоидный геном человека содержит примерно три миллиарда двести миллионов пар оснований', 'kb', 'world:genetics/260 — National Human Genome Research Institute, «Human Genome»'),
+  ('obj:genome', 'human_coding_fraction_260', 'доля белок-кодирующей части генома человека', 3, 200, '%', 'белок-кодирующие последовательности занимают примерно полтора процента генома человека', 'kb', 'world:genetics/260 — National Human Genome Research Institute, «Human Genome»'),
+  ('obj:gene', 'human_protein_coding_gene_count_260', 'число белок-кодирующих генов человека', 19000, 1, 'шт.', 'аннотировано примерно девятнадцать тысяч белок-кодирующих генов человека', 'kb', 'world:genetics/260 — National Human Genome Research Institute, материалы о геноме человека'),
+  ('obj:dna', 'base_pair_spacing_260', 'расстояние между соседними парами оснований ДНК', 34, 100, 'нм', 'вдоль оси B-ДНК соседние пары оснований разделены примерно на тридцать четыре сотых нанометра', 'kb', 'world:genetics/260 — Alberts et al., Molecular Biology of the Cell, 7th ed., раздел «The Structure of DNA»'),
+  ('obj:dna', 'base_pairs_per_turn_260', 'число пар оснований на виток B-ДНК', 21, 2, 'пар осн./виток', 'один виток B-ДНК содержит примерно десять с половиной пар оснований', 'kb', 'world:genetics/260 — Alberts et al., Molecular Biology of the Cell, 7th ed., раздел «The Structure of DNA»'),
+  ('obj:meiosis', 'haploid_cell_count_260', 'число гаплоидных клеток после мейоза', 4, 1, 'шт.', 'одно завершённое мейотическое деление обычно образует четыре гаплоидные клетки', 'kb', 'world:genetics/260 — OpenStax Biology 2e, раздел «Meiosis»'),
+  ('obj:mutation', 'germline_base_substitution_rate_260', 'частота новых замен оснований в зародышевой линии человека', 12, 1000000000, 'на основание/поколение', 'приближённая оценка частоты новых однонуклеотидных замен в поколении', 'kb', 'world:genetics/260 — Campbell Biology, 12th ed., раздел «Mutations»');
+
+REPLACE INTO rita_history (domain, n, year, when_ru, note_ru, concept, source) VALUES
+  ('dom:science.biology.genetics', 33, 2026, 'в 2026 году', 'В 2026 году геномные исследования продолжили уточнять связь наследственных вариантов с признаками человека.', 'obj:genetic_variant', 'world:genetics/260 — National Human Genome Research Institute, материалы о геномных исследованиях, 2026'),
+  ('dom:science.biology.genetics', 34, 2026, 'в 2026 году', 'В 2026 году пангеномные представления продолжили расширять описание разнообразия последовательностей человека.', 'obj:genome', 'world:genetics/260 — Human Pangenome Reference Consortium, материалы о пангеноме, 2026'),
+  ('dom:science.biology.genetics', 35, 2026, 'в 2026 году', 'В 2026 году методы секвенирования продолжили улучшать поиск наследственных вариантов.', 'obj:genome_sequencing', 'world:genetics/260 — National Human Genome Research Institute, материалы о секвенировании генома, 2026'),
+  ('dom:science.biology.genetics', 36, 2026, 'в 2026 году', 'В 2026 году анализ экспрессии генов продолжил связывать регуляцию генов с функциями клеток.', 'obj:gene_expression', 'world:genetics/260 — Alberts et al., Molecular Biology of the Cell, 7th ed., материалы о регуляции генов'),
+  ('dom:science.biology.genetics', 37, 2026, 'в 2026 году', 'В 2026 году исследования популяций продолжили измерять генетическое разнообразие и частоты вариантов.', 'obj:genetic_variation', 'world:genetics/260 — Campbell Biology, 12th ed., раздел «Population Genetics»'),
+  ('dom:science.biology.genetics', 38, 2026, 'в 2026 году', 'В 2026 году генетические базы данных продолжили использовать для изучения наследственных заболеваний и вариантов.', 'obj:genetic_variant', 'world:genetics/260 — National Human Genome Research Institute, материалы о генетических базах данных, 2026');

@@ -1,0 +1,10 @@
+{
+  "about": "Разработческий набор для адаптера документа 88; примеры взяты из существующего sense-eval dev, это не отложенный экзамен.",
+  "items": [
+    {"text": "Что такое стол?", "intents": ["question"], "primary": 0},
+    {"text": "Напиши стих про осень.", "intents": ["request"], "primary": 0},
+    {"text": "Страус не летает.", "intents": ["statement"], "primary": 0, "neg_detected": true},
+    {"text": "Спасибо!", "intents": ["reaction"], "primary": 0},
+    {"text": "Страус не летает. Что он умеет?", "intents": ["statement", "question"], "primary": 1}
+  ]
+}

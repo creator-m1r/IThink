@@ -1,0 +1,61 @@
+-- Дополнительные перекрёстные связи пищевой технологии с общей картиной мира.
+-- Метка строк — source = 'world:food/500'.
+
+DELETE FROM rita_relation WHERE source = 'world:food/500';
+DELETE FROM rita_domain_member WHERE source = 'world:food/500';
+
+REPLACE INTO rita_relation (subj, rel, obj, qty, n, status, source, rev) VALUES
+  ('obj:food_ingredient', 'made_of', 'obj:substance', NULL, 1, 'kb', 'world:food/500', 'kb'),
+  ('obj:food_ingredient', 'used_for', 'act:process', NULL, 2, 'kb', 'world:food/500', 'kb'),
+  ('obj:food_nutrient', 'part_of', 'obj:food', NULL, 3, 'kb', 'world:food/500', 'kb'),
+  ('obj:food_packaging_material', 'is_a', 'obj:material', NULL, 4, 'kb', 'world:food/500', 'kb'),
+  ('obj:food_packaging_material', 'made_of', 'obj:plastic', NULL, 5, 'kb', 'world:food/500', 'kb'),
+  ('obj:food_packaging_material', 'made_of', 'obj:glass', NULL, 6, 'kb', 'world:food/500', 'kb'),
+  ('obj:food_pathogen', 'is_a', 'obj:bacteria', NULL, 7, 'kb', 'world:food/500', 'kb'),
+  ('obj:food_heat_exchanger', 'is_a', 'obj:machine', NULL, 8, 'kb', 'world:food/500', 'kb'),
+  ('obj:food_conveyor', 'is_a', 'obj:machine', NULL, 9, 'kb', 'world:food/500', 'kb'),
+  ('obj:food_conveyor', 'used_for', 'act:move', NULL, 10, 'kb', 'world:food/500', 'kb'),
+  ('obj:food_process', 'is_a', 'obj:process', NULL, 11, 'kb', 'world:food/500', 'kb'),
+  ('obj:food_thermal_process', 'is_a', 'obj:process', NULL, 12, 'kb', 'world:food/500', 'kb'),
+  ('obj:food_refrigeration', 'is_a', 'obj:process', NULL, 13, 'kb', 'world:food/500', 'kb'),
+  ('obj:food_batch', 'is_a', 'obj:food', NULL, 14, 'kb', 'world:food/500', 'kb'),
+  ('obj:food_inspection', 'used_for', 'act:measure', NULL, 15, 'kb', 'world:food/500', 'kb'),
+  ('obj:food_dosing', 'used_for', 'act:measure', NULL, 16, 'kb', 'world:food/500', 'kb'),
+  ('obj:food_dosing', 'has_quality', 'obj:mass', NULL, 17, 'kb', 'world:food/500', 'kb'),
+  ('obj:food_dosing', 'has_quality', 'obj:volume', NULL, 18, 'kb', 'world:food/500', 'kb'),
+  ('obj:food_washing', 'used_for', 'act:process', NULL, 19, 'kb', 'world:food/500', 'kb'),
+  ('obj:food_water_activity', 'measured_in', 'obj:percent', NULL, 20, 'kb', 'world:food/500', 'kb'),
+  ('obj:food_retort', 'is_a', 'obj:machine', NULL, 21, 'kb', 'world:food/500', 'kb'),
+  ('obj:food_extruder', 'is_a', 'obj:machine', NULL, 22, 'kb', 'world:food/500', 'kb'),
+  ('obj:food_steam_generator', 'is_a', 'obj:machine', NULL, 23, 'kb', 'world:food/500', 'kb'),
+  ('obj:food_cutting_knife', 'is_a', 'obj:tool', NULL, 24, 'kb', 'world:food/500', 'kb'),
+  ('obj:food_screw', 'part_of', 'obj:food_extruder', NULL, 25, 'kb', 'world:food/500', 'kb'),
+  ('obj:food_deaerator', 'is_a', 'obj:machine', NULL, 26, 'kb', 'world:food/500', 'kb'),
+  ('obj:food_deaeration', 'is_a', 'obj:process', NULL, 27, 'kb', 'world:food/500', 'kb'),
+  ('obj:food_vacuum_drying', 'is_a', 'obj:process', NULL, 28, 'kb', 'world:food/500', 'kb'),
+  ('obj:food_microwave_heating', 'is_a', 'obj:process', NULL, 29, 'kb', 'world:food/500', 'kb'),
+  ('obj:food_enzymatic_hydrolysis', 'is_a', 'obj:process', NULL, 30, 'kb', 'world:food/500', 'kb'),
+  ('obj:food_microwave_heating', 'has_quality', 'obj:temperature', NULL, 31, 'kb', 'world:food/500', 'kb'),
+  ('obj:food_high_pressure_homogenization', 'has_quality', 'obj:pressure', NULL, 32, 'kb', 'world:food/500', 'kb'),
+  ('obj:food_steam_generator', 'made_of', 'obj:material', NULL, 33, 'kb', 'world:food/500', 'kb'),
+  ('obj:food_heat_exchanger', 'has_quality', 'obj:temperature', NULL, 34, 'kb', 'world:food/500', 'kb'),
+  ('obj:food_thermal_process', 'has_quality', 'obj:temperature', NULL, 35, 'kb', 'world:food/500', 'kb');
+
+REPLACE INTO rita_domain_member (domain, concept, source) VALUES
+  ('dom:technology.food', 'obj:substance', 'world:food/500'),
+  ('dom:technology.food', 'act:process', 'world:food/500'),
+  ('dom:technology.food', 'obj:food', 'world:food/500'),
+  ('dom:technology.food', 'obj:material', 'world:food/500'),
+  ('dom:technology.food', 'obj:plastic', 'world:food/500'),
+  ('dom:technology.food', 'obj:glass', 'world:food/500'),
+  ('dom:technology.food', 'obj:bacteria', 'world:food/500'),
+  ('dom:technology.food', 'obj:machine', 'world:food/500'),
+  ('dom:technology.food', 'act:move', 'world:food/500'),
+  ('dom:technology.food', 'obj:process', 'world:food/500'),
+  ('dom:technology.food', 'act:measure', 'world:food/500'),
+  ('dom:technology.food', 'obj:mass', 'world:food/500'),
+  ('dom:technology.food', 'obj:volume', 'world:food/500'),
+  ('dom:technology.food', 'obj:percent', 'world:food/500'),
+  ('dom:technology.food', 'obj:tool', 'world:food/500'),
+  ('dom:technology.food', 'obj:temperature', 'world:food/500'),
+  ('dom:technology.food', 'obj:pressure', 'world:food/500');

@@ -1,0 +1,210 @@
+@ mind_decide_unc.php
+A cr_level
+A dc_ls
+A dc_mp
+A dc_fmt
+A dc_pareto
+A dl_say
+F1 du_num s:str -> float ; число исхода: «-10», «минус 10», «+5», «4,5»
+  t = s.trim().replace(",", ".").replace("−", "-")
+  neg = false
+  if t.index("минус") == 0 or t.index("-") == 0 { neg = true }
+  m = regex_find("[0-9]+([.][0-9]+)?", t)
+  if m == "" { return 0.0 }
+  v = float(m)
+  if neg { v = 0.0 - v }
+  return v
+F2 du_parse text:str -> map ; матрица «вариант × состояние среды» из реплики: «…: взять зонт — дождь 5, сухо 3; не брать — дождь -10, сухо 10; вероятности: дождь 30%, сухо 70%»; {ok, alts, states, vals — «i|j» → исход, probs — «j» → доля (если названы все)}
+  low = text.trim().lower().replace("ё", "е")
+  k = low.index(":")
+  if k < 0 { return {ok: false} }
+  body = low.slice(k + 1, low.len).replace("?", "").replace("!", "")
+  alts = []
+  states = []
+  vals = {}
+  praw = {}
+  for chunk in body.split(";") {
+  c = str(chunk).trim()
+  if c.index("вероятност") == 0 {
+  j = c.index(":")
+  if j < 0 { j = c.index(" ") }
+  for pp in c.slice(j + 1, c.len).split(",") {
+  pr = str(pp).trim()
+  num = regex_find("[0-9]+([.,][0-9]+)?", pr)
+  if num != "" {
+  nm = pr.slice(0, pr.index(num)).trim()
+  x = float(num.replace(",", "."))
+  if pr.index("%") >= 0 or x > 1.0 { x = x / 100.0 }
+  praw[nm] = x
+  }
+  }
+  } else {
+  cut = -1
+  for sep in [" — ", " - ", ": "] {
+  j = c.index(str(sep))
+  if j > 0 and (cut < 0 or j < cut) { cut = j }
+  }
+  if cut > 0 {
+  name = c.slice(0, cut).trim()
+  rest = c.slice(cut, c.len).replace(" — ", " ").replace(": ", " ").trim()
+  if rest.index("- ") == 0 { rest = rest.slice(2, rest.len) }
+  i = alts.len
+  alts.push(name)
+  for pp in rest.split(",") {
+  pr = str(pp).trim()
+  num = regex_find("(минус |[-+−])?[0-9]+([.,][0-9]+)?", pr)
+  if num != "" {
+  st = pr.slice(0, pr.index(num)).trim()
+  if st != "" {
+  if !states.has(st) { states.push(st) }
+  sj = 0
+  for q in 0..states.len {
+  if str(states[q]) == st { sj = q }
+  }
+  vals[str(i) + "|" + str(sj)] = F1(num)
+  }
+  }
+  }
+  }
+  }
+  }
+  probs = {}
+  for j in 0..states.len {
+  sn = str(states[j])
+  for nm in praw.keys() {
+  pn = str(nm)
+  pre = sn
+  if pre.len > 4 { pre = pre.slice(0, 4) }
+  if pn.index(pre) >= 0 { probs[str(j)] = float(praw[nm]) }
+  }
+  }
+  if probs.len != states.len { probs = {} }
+  full = true
+  for i in 0..alts.len {
+  for j in 0..states.len {
+  if !vals.has(str(i) + "|" + str(j)) { full = false }
+  }
+  }
+  return {ok: alts.len >= 2 and states.len >= 2 and full, alts: alts, states: states, vals: vals, probs: probs}
+F3 du_row m:map i:int -> list ; исходы варианта по состояниям
+  out = []
+  vals = dc_mp(m["vals"])
+  for j in 0..dc_ls(m["states"]).len { out.push(float(vals[str(i) + "|" + str(j)])) }
+  return out
+F4 du_argbest xs:list -> int ; номер единственного наибольшего; равенство — -1 (компаратор с ничьей)
+  best = -1
+  bv = 0.0
+  ties = 0
+  for i in 0..xs.len {
+  v = float(xs[i])
+  if best < 0 or v > bv + 0.000001 {
+  best = i
+  bv = v
+  ties = 0
+  } else {
+  if v > bv - 0.000001 { ties = ties + 1 }
+  }
+  }
+  if ties > 0 { return -1 }
+  return best
+F5 du_scores m:map rule:str alpha:float -> list ; оценка каждого варианта по правилу: wald — худший исход, maximax — лучший, hurwicz — α·лучший + (1−α)·худший, laplace — средний, eu — ожидаемая полезность, savage — минус наибольшее сожаление
+  n = dc_ls(m["alts"]).len
+  ns = dc_ls(m["states"]).len
+  vals = dc_mp(m["vals"])
+  probs = dc_mp(m["probs"])
+  colmax = []
+  for j in 0..ns {
+  cm = float(vals["0|" + str(j)])
+  for i in 0..n {
+  v = float(vals[str(i) + "|" + str(j)])
+  if v > cm { cm = v }
+  }
+  colmax.push(cm)
+  }
+  out = []
+  for i in 0..n {
+  row = F3(m, i)
+  lo = float(row[0])
+  hi = float(row[0])
+  sum = 0.0
+  eu = 0.0
+  reg = 0.0
+  for j in 0..ns {
+  v = float(row[j])
+  if v < lo { lo = v }
+  if v > hi { hi = v }
+  sum = sum + v
+  eu = eu + v * float(probs.get_or(str(j), 0.0))
+  rg = float(colmax[j]) - v
+  if rg > reg { reg = rg }
+  }
+  s = lo
+  if rule == "maximax" { s = hi }
+  if rule == "hurwicz" { s = alpha * hi + (1.0 - alpha) * lo }
+  if rule == "laplace" { s = sum / float(ns) }
+  if rule == "eu" { s = eu }
+  if rule == "savage" { s = 0.0 - reg }
+  out.push(s)
+  }
+  return out
+F6 du_shift m:map dv:float -> map ; та же матрица со сдвигом всех исходов (выигрыш, пересказанный как потеря от лучшего исхода): сторож рамки — выбор не должен меняться
+  vals = dc_mp(m["vals"])
+  nv = {}
+  for k in vals.keys() { nv[str(k)] = float(vals[k]) - dv }
+  return {ok: true, alts: dc_ls(m["alts"]), states: dc_ls(m["states"]), vals: nv, probs: dc_mp(m["probs"])}
+F7 du_domstate m:map -> list ; доминирование по состояниям: матрица как задача, где состояния — критерии «больше — лучше»; недоминируемые по Парето (булево ядро до всяких чисел)
+  crits = []
+  dirs = {}
+  vals = dc_mp(m["vals"])
+  tv = {}
+  for j in 0..dc_ls(m["states"]).len {
+  crits.push("s" + str(j))
+  dirs["s" + str(j)] = "max"
+  }
+  for k in vals.keys() {
+  p = str(k).split("|")
+  tv[str(p[0]) + "|s" + str(p[1])] = float(vals[k])
+  }
+  return dc_pareto({ok: true, alts: dc_ls(m["alts"]), vals: tv, crits: crits, dirs: dirs, bounds: [], main: ""})
+F8 du_run d:any text:str -> map ; решение при неопределённости (D-638m): доминирование по состояниям; правила Вальда, максимакса, Гурвица, Сэвиджа, Лапласа и ожидаемой полезности (если названы вероятности); все согласны — ответ твёрдый (K), расходятся — сказано, от чего зависит (U); сторож рамки — сдвиг исходов не меняет выбор; {reply, kind, pick, split, inv}
+  m = F2(text)
+  if m.get_or("ok", false) != true { return {} }
+  alts = dc_ls(m["alts"])
+  alpha = cr_level(d, "hurwicz_alpha", 0.5)
+  ndom = F7(m)
+  parts = []
+  if ndom.len == 1 {
+  parts.push(dl_say(d, "du.dom").replace("{a}", "«" + str(alts[int(ndom[0])]) + "»"))
+  return {reply: parts.join(" "), kind: "dom", pick: int(ndom[0]), split: false, inv: true}
+  }
+  rules = ["wald", "maximax", "hurwicz", "savage", "laplace"]
+  if dc_mp(m["probs"]).len > 0 { rules.push("eu") }
+  rs = []
+  picks = []
+  inv = true
+  hi = 0.0
+  for k in dc_mp(m["vals"]).keys() {
+  if float(dc_mp(m["vals"])[k]) > hi { hi = float(dc_mp(m["vals"])[k]) }
+  }
+  sh = F6(m, hi)
+  for r in rules {
+  pk = F4(F5(m, str(r), alpha))
+  pk2 = F4(F5(sh, str(r), alpha))
+  if pk != pk2 { inv = false }
+  nm = dl_say(d, "du.rule." + str(r)).replace("{al}", dc_fmt(alpha))
+  if pk >= 0 {
+  rs.push(nm + " — «" + str(alts[pk]) + "»")
+  if !picks.has(pk) { picks.push(pk) }
+  } else { rs.push(nm + " — " + dl_say(d, "dh.undecided")) }
+  }
+  parts.push(dl_say(d, "du.rules").replace("{r}", rs.join("; ")))
+  split = picks.len != 1
+  pick = -1
+  if !split {
+  pick = int(picks[0])
+  parts.push(dl_say(d, "du.same").replace("{a}", "«" + str(alts[pick]) + "»"))
+  } else {
+  if dc_mp(m["probs"]).len > 0 { parts.push(dl_say(d, "du.split.p")) } else { parts.push(dl_say(d, "du.split")) }
+  }
+  if !inv { parts.push(dl_say(d, "du.noinv")) }
+  return {reply: parts.join(" "), kind: "uncert", pick: pick, split: split, inv: inv}

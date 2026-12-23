@@ -1,0 +1,100 @@
+-- Математика: недостающие базовые понятия чисел, алгебры и логики.
+-- Метка строк: world:mathematics/210. Написано руководителем по поручению владельца (D-372r); определения — школьный и вузовский курс.
+
+DELETE FROM rita_concept WHERE source = 'world:mathematics/210';
+DELETE FROM rita_relation WHERE source = 'world:mathematics/210';
+DELETE FROM rita_essence WHERE source = 'world:mathematics/210';
+DELETE FROM rita_domain_member WHERE source = 'world:mathematics/210';
+
+REPLACE INTO rita_concept (id, class, head, mods, tail, gender, status, source, rev, note_ru) VALUES
+  ('obj:rational_number', 'object', 'число', 'рациональный', '', 'n', 'kb', 'world:mathematics/210', 'kb', NULL),
+  ('obj:irrational_number', 'object', 'число', 'иррациональный', '', 'n', 'kb', 'world:mathematics/210', 'kb', NULL),
+  ('obj:real_number', 'object', 'число', 'действительный', '', 'n', 'kb', 'world:mathematics/210', 'kb', NULL),
+  ('obj:complex_number', 'object', 'число', 'комплексный', '', 'n', 'kb', 'world:mathematics/210', 'kb', NULL),
+  ('obj:subset', 'object', 'подмножество', '', '', 'n', 'kb', 'world:mathematics/210', 'kb', NULL),
+  ('obj:determinant', 'object', 'определитель', '', '', 'm', 'kb', 'world:mathematics/210', 'kb', NULL),
+  ('obj:scalar', 'object', 'скаляр', '', '', 'm', 'kb', 'world:mathematics/210', 'kb', NULL),
+  ('obj:inequality_math', 'object', 'неравенство', '', '', 'n', 'kb', 'world:mathematics/210', 'kb', NULL),
+  ('obj:lemma_math', 'object', 'лемма', '', '', 'f', 'kb', 'world:mathematics/210', 'kb', NULL),
+  ('obj:polynomial', 'object', 'многочлен', '', '', 'm', 'kb', 'world:mathematics/210', 'kb', NULL),
+  ('obj:graph_math', 'object', 'граф', '', '', 'm', 'kb', 'world:mathematics/210', 'kb', NULL),
+  ('obj:logical_operation', 'object', 'операция', 'логический', '', 'f', 'kb', 'world:mathematics/210', 'kb', NULL),
+  ('obj:implication', 'object', 'импликация', '', '', 'f', 'kb', 'world:mathematics/210', 'kb', NULL),
+  ('obj:conjunction_logic', 'object', 'конъюнкция', '', '', 'f', 'kb', 'world:mathematics/210', 'kb', NULL),
+  ('obj:disjunction', 'object', 'дизъюнкция', '', '', 'f', 'kb', 'world:mathematics/210', 'kb', NULL),
+  ('obj:tautology', 'object', 'тавтология', '', '', 'f', 'kb', 'world:mathematics/210', 'kb', NULL),
+  ('obj:quantifier', 'object', 'квантор', '', '', 'm', 'kb', 'world:mathematics/210', 'kb', NULL);
+
+REPLACE INTO rita_relation (subj, rel, obj, qty, n, status, source, rev) VALUES
+  ('obj:rational_number', 'is_a', 'obj:number', NULL, 1, 'kb', 'world:mathematics/210', 'kb'),
+  ('obj:irrational_number', 'is_a', 'obj:number', NULL, 1, 'kb', 'world:mathematics/210', 'kb'),
+  ('obj:real_number', 'is_a', 'obj:number', NULL, 1, 'kb', 'world:mathematics/210', 'kb'),
+  ('obj:complex_number', 'is_a', 'obj:number', NULL, 1, 'kb', 'world:mathematics/210', 'kb'),
+  ('obj:subset', 'is_a', 'obj:set', NULL, 1, 'kb', 'world:mathematics/210', 'kb'),
+  ('obj:determinant', 'is_a', 'obj:number', NULL, 1, 'kb', 'world:mathematics/210', 'kb'),
+  ('obj:scalar', 'is_a', 'obj:quantity', NULL, 1, 'kb', 'world:mathematics/210', 'kb'),
+  ('obj:inequality_math', 'is_a', 'obj:statement', NULL, 1, 'kb', 'world:mathematics/210', 'kb'),
+  ('obj:lemma_math', 'is_a', 'obj:statement', NULL, 1, 'kb', 'world:mathematics/210', 'kb'),
+  ('obj:polynomial', 'is_a', 'obj:function', NULL, 1, 'kb', 'world:mathematics/210', 'kb'),
+  ('obj:graph_math', 'is_a', 'obj:set', NULL, 1, 'kb', 'world:mathematics/210', 'kb'),
+  ('obj:logical_operation', 'is_a', 'obj:logic', NULL, 1, 'kb', 'world:mathematics/210', 'kb'),
+  ('obj:implication', 'is_a', 'obj:logical_operation', NULL, 1, 'kb', 'world:mathematics/210', 'kb'),
+  ('obj:conjunction_logic', 'is_a', 'obj:logical_operation', NULL, 1, 'kb', 'world:mathematics/210', 'kb'),
+  ('obj:disjunction', 'is_a', 'obj:logical_operation', NULL, 1, 'kb', 'world:mathematics/210', 'kb'),
+  ('obj:tautology', 'is_a', 'obj:statement', NULL, 1, 'kb', 'world:mathematics/210', 'kb'),
+  ('obj:quantifier', 'is_a', 'obj:logic', NULL, 1, 'kb', 'world:mathematics/210', 'kb');
+
+REPLACE INTO rita_essence (concept, n, kind, rel, obj, note_ru, source) VALUES
+  ('obj:rational_number', 1, 'essential', 'is_a', 'obj:number', 'рациональное число — число, которое можно записать дробью с целыми числителем и знаменателем', 'world:mathematics/210'),
+  ('obj:rational_number', 2, 'fact', 'fact', '', 'Десятичная запись рационального числа конечна или периодична.', 'world:mathematics/210'),
+  ('obj:irrational_number', 1, 'essential', 'is_a', 'obj:number', 'иррациональное число — действительное число, которое нельзя записать обыкновенной дробью', 'world:mathematics/210'),
+  ('obj:irrational_number', 2, 'fact', 'fact', '', 'Корень из двух и число π иррациональны.', 'world:mathematics/210'),
+  ('obj:real_number', 1, 'essential', 'is_a', 'obj:number', 'действительное число — рациональное или иррациональное число, точка числовой прямой', 'world:mathematics/210'),
+  ('obj:real_number', 2, 'fact', 'fact', '', 'Действительные числа заполняют числовую прямую без пропусков.', 'world:mathematics/210'),
+  ('obj:complex_number', 1, 'essential', 'is_a', 'obj:number', 'комплексное число — число вида a + bi, где i в квадрате равно минус единице', 'world:mathematics/210'),
+  ('obj:complex_number', 2, 'fact', 'fact', '', 'Всякий многочлен имеет комплексный корень.', 'world:mathematics/210'),
+  ('obj:subset', 1, 'essential', 'is_a', 'obj:set', 'подмножество — множество, все элементы которого входят в другое множество', 'world:mathematics/210'),
+  ('obj:subset', 2, 'fact', 'fact', '', 'Пустое множество — подмножество любого множества.', 'world:mathematics/210'),
+  ('obj:determinant', 1, 'essential', 'is_a', 'obj:number', 'определитель — число, которое по определённому правилу сопоставляется квадратной матрице', 'world:mathematics/210'),
+  ('obj:determinant', 2, 'fact', 'fact', '', 'Матрица обратима, только если её определитель не равен нулю.', 'world:mathematics/210'),
+  ('obj:scalar', 1, 'essential', 'is_a', 'obj:quantity', 'скаляр — величина, которая задаётся одним числом и не имеет направления', 'world:mathematics/210'),
+  ('obj:scalar', 2, 'fact', 'fact', '', 'Масса и температура — скаляры.', 'world:mathematics/210'),
+  ('obj:inequality_math', 1, 'essential', 'is_a', 'obj:statement', 'неравенство — утверждение о том, что одно выражение больше или меньше другого', 'world:mathematics/210'),
+  ('obj:inequality_math', 2, 'fact', 'fact', '', 'При умножении на отрицательное число знак неравенства меняется.', 'world:mathematics/210'),
+  ('obj:lemma_math', 1, 'essential', 'is_a', 'obj:statement', 'лемма — вспомогательная теорема, которая нужна для доказательства другого утверждения', 'world:mathematics/210'),
+  ('obj:lemma_math', 2, 'fact', 'fact', '', 'Лемма Цорна применяется в алгебре.', 'world:mathematics/210'),
+  ('obj:polynomial', 1, 'essential', 'is_a', 'obj:function', 'многочлен — сумма одночленов, то есть произведений чисел и степеней переменных', 'world:mathematics/210'),
+  ('obj:polynomial', 2, 'fact', 'fact', '', 'Степень многочлена — наибольшая степень его одночленов.', 'world:mathematics/210'),
+  ('obj:graph_math', 1, 'essential', 'is_a', 'obj:set', 'граф — множество вершин вместе с рёбрами, соединяющими их пары', 'world:mathematics/210'),
+  ('obj:graph_math', 2, 'fact', 'fact', '', 'Сумма степеней вершин графа чётна.', 'world:mathematics/210'),
+  ('obj:logical_operation', 1, 'essential', 'is_a', 'obj:logic', 'логическая операция — действие над высказываниями, дающее новое высказывание', 'world:mathematics/210'),
+  ('obj:logical_operation', 2, 'fact', 'fact', '', 'Значение логической операции определяет таблица истинности.', 'world:mathematics/210'),
+  ('obj:implication', 1, 'essential', 'is_a', 'obj:logical_operation', 'импликация — логическая операция «если A, то B», ложная только при истинном A и ложном B', 'world:mathematics/210'),
+  ('obj:implication', 2, 'fact', 'fact', '', 'Из лжи следует что угодно.', 'world:mathematics/210'),
+  ('obj:conjunction_logic', 1, 'essential', 'is_a', 'obj:logical_operation', 'конъюнкция — логическая операция «и», истинная только когда истинны оба высказывания', 'world:mathematics/210'),
+  ('obj:conjunction_logic', 2, 'fact', 'fact', '', 'Конъюнкцию обозначают знаком ∧.', 'world:mathematics/210'),
+  ('obj:disjunction', 1, 'essential', 'is_a', 'obj:logical_operation', 'дизъюнкция — логическая операция «или», ложная только когда ложны оба высказывания', 'world:mathematics/210'),
+  ('obj:disjunction', 2, 'fact', 'fact', '', 'Дизъюнкцию обозначают знаком ∨.', 'world:mathematics/210'),
+  ('obj:tautology', 1, 'essential', 'is_a', 'obj:statement', 'тавтология — логическая формула, истинная при любых значениях переменных', 'world:mathematics/210'),
+  ('obj:tautology', 2, 'fact', 'fact', '', '«A или не A» — тавтология.', 'world:mathematics/210'),
+  ('obj:quantifier', 1, 'essential', 'is_a', 'obj:logic', 'квантор — знак логики, говорящий «для всех» или «существует»', 'world:mathematics/210'),
+  ('obj:quantifier', 2, 'fact', 'fact', '', 'Квантор общности обозначают знаком ∀.', 'world:mathematics/210');
+
+REPLACE INTO rita_domain_member (domain, concept, source) VALUES
+  ('dom:science.mathematics', 'obj:rational_number', 'world:mathematics/210'),
+  ('dom:science.mathematics', 'obj:irrational_number', 'world:mathematics/210'),
+  ('dom:science.mathematics', 'obj:real_number', 'world:mathematics/210'),
+  ('dom:science.mathematics', 'obj:complex_number', 'world:mathematics/210'),
+  ('dom:science.mathematics', 'obj:subset', 'world:mathematics/210'),
+  ('dom:science.mathematics', 'obj:determinant', 'world:mathematics/210'),
+  ('dom:science.mathematics', 'obj:scalar', 'world:mathematics/210'),
+  ('dom:science.mathematics', 'obj:inequality_math', 'world:mathematics/210'),
+  ('dom:science.mathematics', 'obj:lemma_math', 'world:mathematics/210'),
+  ('dom:science.mathematics', 'obj:polynomial', 'world:mathematics/210'),
+  ('dom:science.mathematics', 'obj:graph_math', 'world:mathematics/210'),
+  ('dom:science.mathematics', 'obj:logical_operation', 'world:mathematics/210'),
+  ('dom:science.mathematics', 'obj:implication', 'world:mathematics/210'),
+  ('dom:science.mathematics', 'obj:conjunction_logic', 'world:mathematics/210'),
+  ('dom:science.mathematics', 'obj:disjunction', 'world:mathematics/210'),
+  ('dom:science.mathematics', 'obj:tautology', 'world:mathematics/210'),
+  ('dom:science.mathematics', 'obj:quantifier', 'world:mathematics/210');

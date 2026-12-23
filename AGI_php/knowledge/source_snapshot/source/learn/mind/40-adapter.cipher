@@ -1,0 +1,39 @@
+@ mind_adapter.php
+F1 ad_pref text:str -> map ; просьба о манере речи (адаптер человека, по образцу LoRA — малая добавка поверх общих правил): коротко / подробно / без встречных вопросов / с вопросами
+  t = text.lower().replace("ё", "е")
+  if regex_find("(отвечай|говори|пиши)[^.]{0,20}(короче|кратко|коротко|покороче)|(всегда|давай) коротко", t) != "" { return {k: "length", v: "short"} }
+  if regex_find("(отвечай|говори|пиши|объясняй)[^.]{0,20}(подробнее|подробно|развернуто)", t) != "" { return {k: "length", v: "long"} }
+  if regex_find("(не задавай|без) (встречных )?вопрос|не спрашивай,? (рассказать|подробнее)", t) != "" { return {k: "ask", v: "no"} }
+  if regex_find("(задавай|можешь задавать) вопросы", t) != "" { return {k: "ask", v: "yes"} }
+  return {}
+T F1("Отвечай короче, пожалуйста") = {k: "length", v: "short"}
+T F1("не задавай встречных вопросов") = {k: "ask", v: "no"}
+T F1("что такое север") = {}
+F2 m_adapter_in ctx:map -> map ; модуль мышления стадии input: запомнить манеру речи человека (rita_talk_pref) — действует во всех его разговорах
+  p = F1(str(ctx.get_or("text", "")))
+  if !p.has("k") { return {} }
+  dbp = str(ctx.get_or("db", ""))
+  if dbp == "" { return {} }
+  d = db_open(dbp)
+  db_exec(d, "CREATE TABLE IF NOT EXISTS rita_talk_pref (person TEXT, k TEXT, v TEXT, at TEXT, PRIMARY KEY (person, k))", [])
+  db_exec(d, "REPLACE INTO rita_talk_pref (person, k, v, at) VALUES (?, ?, ?, datetime('now'))", ["person:" + str(ctx.get_or("session", "")), str(p["k"]), str(p["v"])])
+  return {note: "адаптер: " + str(p["k"]) + "=" + str(p["v"])}
+F3 m_adapter ctx:map -> map ; модуль мышления стадии reply: применить манеру человека к ответу — коротко (две первые фразы), без встречных вопросов в конце; на саму просьбу — подтверждение
+  dbp = str(ctx.get_or("db", ""))
+  if dbp == "" { return {} }
+  d = db_open(dbp)
+  text = str(ctx.get_or("text", ""))
+  p0 = F1(text)
+  if p0.has("k") { return {reply: "Хорошо, запомнила: буду так отвечать и дальше.", note: "адаптер: принято"} }
+  if db_query(d, "SELECT name FROM sqlite_master WHERE name = 'rita_talk_pref'", []).len == 0 { return {} }
+  r = str(ctx.get_or("reply", ""))
+  out = r
+  for x in db_query(d, "SELECT k, v FROM rita_talk_pref WHERE person = ?", ["person:" + str(ctx.get_or("session", ""))]) {
+  if str(x["k"]) == "ask" and str(x["v"]) == "no" { out = out.slice(0, out.len - regex_find(" ?[^.!]*[?]$", out).len).trim() }
+  if str(x["k"]) == "length" and str(x["v"]) == "short" {
+  f = regex_find("^[^.!?]+[.!?]( [^.!?]+[.!?])?", out)
+  if f != "" { out = f }
+  }
+  }
+  if out == r or out == "" { return {} }
+  return {reply: out, note: "адаптер: применён"}

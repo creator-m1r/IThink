@@ -1,0 +1,65 @@
+@ mind_flow.php
+A c_fail
+A qa_value
+A qa_more
+F1 fl_yes text:str -> bool ; короткое согласие или просьба продолжить: «да», «давай», «расскажи», «а ещё?», «что ещё»
+  return regex_find("(?i)^(да|давай|ага|угу|конечно|хочу|ну давай|расскажи|расскажи ещё|расскажи еще|продолжай|дальше|ещё|еще|а ещё|а еще|что ещё|что еще|интересно|можно)[!.?, ]*$", text.trim()) != ""
+T F1("Давай!") = true
+T F1("давай поговорим о погоде") = false
+F2 fl_recap text:str -> bool ; просьба напомнить, о чём шёл разговор
+  return regex_find("(?i)о ч[её]м мы (говорили|разговаривали|беседовали)|напомни,? (о ч[её]м|тему)|что я (спрашивал|спрашивала)|какие темы мы", text) != ""
+T F2("О чём мы говорили?") = true
+F3 m_flow ctx:map -> map ; модуль мышления стадии reply (течение разговора, как у ассистентов): «да / давай / а ещё?» после предложения — рассказать предложенное о предмете и предложить следующее; «о чём мы говорили?» — темы разговора по порядку
+  text = str(ctx.get_or("text", ""))
+  dbp = str(ctx.get_or("db", ""))
+  ses = str(ctx.get_or("session", ""))
+  if dbp == "" { return {} }
+  d = db_open(dbp)
+  if F2(text) {
+  if db_query(d, "SELECT name FROM sqlite_master WHERE name = 'rita_talk_topics'", []).len == 0 { return {reply: "Мы пока ни о чём не говорили по существу.", note: "течение: нет тем"} }
+  ts = []
+  seen = {}
+  for r in db_query(d, "SELECT label FROM rita_talk_topics WHERE session = ? ORDER BY rowid", [ses]) {
+  if !seen.has(str(r["label"])) {
+  seen[str(r["label"])] = 1
+  ts.push(str(r["label"]))
+  }
+  }
+  if ts.len == 0 { return {reply: "Мы пока ни о чём не говорили по существу.", note: "течение: нет тем"} }
+  return {reply: "Мы говорили о: " + ts.join(", ") + ".", note: "течение: темы"}
+  }
+  if !F1(text) { return {} }
+  rep = str(ctx.get_or("reply", ""))
+  pv = db_query(d, "SELECT reply FROM rita_episode WHERE session = ? AND input <> ? ORDER BY turn DESC LIMIT 1", [ses, text])
+  mine = pv.len > 0 and regex_find("(Могу рассказать ещё|Ещё могу рассказать)", str(pv[0]["reply"])) != ""
+  if !mine and !c_fail(rep) and regex_find("[?]$", rep.trim()) == "" { return {} }
+  if db_query(d, "SELECT name FROM sqlite_master WHERE name = 'rita_talk_offer'", []).len == 0 { return {} }
+  o = db_query(d, "SELECT q, label, props FROM rita_talk_offer WHERE session = ? AND at >= datetime('now', '-30 minutes')", [ses])
+  if o.len == 0 { return {} }
+  q = str(o[0]["q"])
+  x = str(o[0]["label"])
+  ps = str(o[0]["props"]).split(" ")
+  g = db_open(rita_var() + "wikidata-ru.sqlite")
+  nm = {"yr:born": "год рождения", "yr:died": "год смерти", "rel:born_in": "родился в", "inv:author": "произведения", "rel:occupation": "род занятий", "rel:capital": "столица", "num:population": "население", "num:area": "площадь", "rel:has_part": "состоит из", "rel:used_for": "нужен для", "yr:founded": "основан", "rel:country": "страна", "rel:award": "награды", "rel:notable_work": "известные работы", "rel:named_after": "назван в честь"}
+  out = []
+  for p in ps {
+  v = qa_value(g, q, str(p))
+  if v != "" { out.push(str(nm.get_or(str(p), str(p))).slice(0, 1).upper() + str(nm.get_or(str(p), str(p))).slice(1, 80) + ": " + v + ".") }
+  }
+  if out.len == 0 { return {} }
+  asked = str(o[0]["props"])
+  for r in db_query(d, "SELECT kind FROM rita_talk_topics WHERE session = ? AND label = ?", [ses, x]) { asked = asked + " " + str(r["kind"]) }
+  ms = qa_more(g, q, asked + " yr:born yr:died rel:occupation")
+  db_exec(d, "DELETE FROM rita_talk_offer WHERE session = ?", [ses])
+  tail = ""
+  if ms.len > 0 {
+  pp = []
+  nn = []
+  for m in ms {
+  pp.push(str(m[0]))
+  nn.push(str(m[1]))
+  }
+  db_exec(d, "REPLACE INTO rita_talk_offer (session, q, label, props, at) VALUES (?, ?, ?, ?, datetime('now'))", [ses, q, x, pp.join(" ")])
+  tail = "\nЕщё могу рассказать: " + nn.join(" и ") + "."
+  }
+  return {reply: x + ". " + out.join(" ") + tail, note: "течение: продолжение о " + x}

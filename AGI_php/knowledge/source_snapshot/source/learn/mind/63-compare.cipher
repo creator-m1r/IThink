@@ -1,0 +1,86 @@
+@ mind_compare.php
+A c_pick
+A c_context
+A mo_names
+A un_r
+F1 cm_pair text:str -> list ; два предмета сравнения: «сравни X и Y», «чем отличается X от Y», «в чём разница между X и Y», «X или Y — что больше»; с цифрами — не сюда (это вычисление)
+  t = text.trim().replace("?", "").replace("ё", "е").trim()
+  m = regex_find("^(?i)(сравни|сопоставь|чем отличается|чем отличаются|в чем разница между|разница между|чем различаются) ", t)
+  if m == "" { return [] }
+  rest = t.slice(m.len, t.len).trim()
+  sep = " и "
+  if rest.index(" от ") > 0 { sep = " от " }
+  if rest.index(" с ") > 0 and rest.index(sep) < 0 { sep = " с " }
+  at = rest.index(sep)
+  if at < 0 { return [] }
+  a = rest.slice(0, at).trim()
+  b = rest.slice(at + sep.len, rest.len).trim()
+  if a == "" or b == "" or regex_find("[0-9]", a + b) != "" { return [] }
+  return [a, b]
+T F1("Сравни Москву и Санкт-Петербург") = ["Москву", "Санкт-Петербург"]
+T F1("чем отличается кит от акулы?") = ["кит", "акулы"]
+T F1("сравни 2^10 и 1000") = []
+F2 cm_item g:any w:str cx:map -> map ; объект офлайн-базы по слову в любом падеже: как написано, с заглавной, начальная форма (и с заглавной) — выбор по контексту разговора
+  m = rita_port("morph", {word: w})
+  l = str(m.get_or("lemma", w))
+  return c_pick(g, [w, w.slice(0, 1).upper() + w.slice(1, w.len), l, l.slice(0, 1).upper() + l.slice(1, l.len)], cx)
+F3 m_compare ctx:map -> map ; модуль мышления стадии reply (сравнение бок о бок, как таблицы сравнения у ассистентов): по разделам — что это, страна, место, род занятий, годы, числа; где у обоих есть число — во сколько раз больше
+  pr = F1(str(ctx.get_or("text", "")))
+  if pr.len == 0 { return {} }
+  path = rita_var() + "wikidata-ru.sqlite"
+  if !file_exists(path) { return {} }
+  g = db_open(path)
+  cx = c_context(str(ctx.get_or("db", "")), str(ctx.get_or("session", "")))
+  ia = F2(g, str(pr[0]), cx)
+  ib = F2(g, str(pr[1]), cx)
+  if !ia.has("q") or !ib.has("q") {
+  miss = str(pr[0])
+  if ia.has("q") { miss = str(pr[1]) }
+  return {reply: "Сравнить не могу: о «" + miss + "» в моей базе нет записи.", note: "сравнение: нет объекта"}
+  }
+  qa = str(ia["q"])
+  qb = str(ib["q"])
+  na = str(ia["label"])
+  nb = str(ib["label"])
+  out = ["Сравнение: " + na + " и " + nb + ".", na + " — " + str(ia["descr"]) + ".", nb + " — " + str(ib["descr"]) + "."]
+  for p in [["is_a", "Что это"], ["country", "Страна"], ["located_in", "Где"], ["continent", "Континент"], ["occupation", "Род занятий"], ["field", "Область"], ["made_of", "Из чего"], ["used_for", "Назначение"]] {
+  x = mo_names(g, qa, str(p[0]), false)
+  y = mo_names(g, qb, str(p[0]), false)
+  if x != "" or y != "" {
+  if x == "" { x = "—" }
+  if y == "" { y = "—" }
+  s = str(p[1]) + ": " + x + " | " + y
+  if x == y { s = str(p[1]) + ": у обоих — " + x }
+  out.push(s + ".")
+  }
+  }
+  nm = {born: "Год рождения", died: "Год смерти", founded: "Основание", start: "Начало", end: "Конец", time: "Время", discovered: "Открытие"}
+  for k in ["born", "died", "founded", "start", "end", "time", "discovered"] {
+  x = db_query(g, "SELECT min(y) AS y FROM yr WHERE q = ? AND p = ?", [qa, k])
+  y = db_query(g, "SELECT min(y) AS y FROM yr WHERE q = ? AND p = ?", [qb, k])
+  vx = str(x[0]["y"])
+  vy = str(y[0]["y"])
+  if vx != "" and vy != "" {
+  s = str(nm[k]) + ": " + vx + " | " + vy
+  if int(vx) < int(vy) { s = s + " — раньше " + na }
+  if int(vy) < int(vx) { s = s + " — раньше " + nb }
+  out.push(s + ".")
+  }
+  }
+  un = {population: "Население", elevation: "Высота над уровнем моря", area: "Площадь", height: "Высота", mass: "Масса", length: "Длина", diameter: "Диаметр", width: "Ширина", radius: "Радиус", melting: "Температура плавления", density: "Плотность", boiling: "Температура кипения"}
+  for k in ["population", "area", "elevation", "height", "length", "mass", "diameter", "width", "radius", "density", "melting", "boiling"] {
+  x = db_query(g, "SELECT v FROM num WHERE q = ? AND p = ? LIMIT 1", [qa, k])
+  y = db_query(g, "SELECT v FROM num WHERE q = ? AND p = ? LIMIT 1", [qb, k])
+  if x.len > 0 and y.len > 0 {
+  a = float(x[0]["v"])
+  b = float(y[0]["v"])
+  s = str(un[k]) + ": " + un_r(a) + " | " + un_r(b)
+  if a > 0.0 and b > 0.0 and k != "melting" and k != "boiling" {
+  if a > b { s = s + " — у " + na + " больше в " + un_r(a / b) + " раза" }
+  if b > a { s = s + " — у " + nb + " больше в " + un_r(b / a) + " раза" }
+  }
+  out.push(s + ".")
+  }
+  }
+  if out.len == 3 { out.push("Общих свойств для сравнения в моей базе не нашла — только определения.") }
+  return {reply: out.join("\n"), note: "сравнение: " + str(out.len - 3) + " свойств"}

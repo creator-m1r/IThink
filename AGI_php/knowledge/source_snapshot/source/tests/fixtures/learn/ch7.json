@@ -1,0 +1,3 @@
+{"concept":[{"id":"obj:atoll","head":"атолл","gender":"m","is_a":"obj:island","essence":"атолл — коралловый остров в форме кольца с мелкой лагуной внутри"},
+ {"id":"obj:hummock","head":"торос","gender":"m","is_a":"obj:sea_ice","essence":"торос — нагромождение обломков льда на морском льду, которое возникает при сжатии льдин"}],
+ "relation":[{"subj":"obj:atoll","rel":"made_of","obj":"obj:limestone"},{"subj":"obj:atoll","rel":"lives_in","obj":"obj:ocean"},{"subj":"obj:hummock","rel":"lives_in","obj":"obj:arctic"},{"subj":"obj:hummock","rel":"made_of","obj":"obj:sea_ice"}]}

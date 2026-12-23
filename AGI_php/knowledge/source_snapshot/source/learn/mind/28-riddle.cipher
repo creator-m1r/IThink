@@ -1,0 +1,85 @@
+@ mind_riddle.php
+A qn_head
+A qn_anc
+F1 rd_ask text:str -> bool ; просьба загадать загадку
+  return regex_find("(?i)(загадай|придумай|задай|скажи|расскажи|давай)( мне)?( ещ[её])? загадк|^загадка[?!.]*$|поиграем в загадки", text) != ""
+T F1("Придумай загадку") = true
+T F1("загадай мне ещё загадку!") = true
+T F1("что такое загадка") = false
+F2 rd_make d:any n:int -> map ; загадка из картины мира (по образцу порождения текста моделью, но из фактов): понятие с родом, умениями и частями; подсказки — без его имени; выбор по номеру
+  cs = db_query(d, "SELECT c.id, c.head FROM rita_concept c WHERE c.id LIKE 'obj:%' AND length(c.head) >= 3 AND (SELECT count(*) FROM rita_relation r WHERE r.subj = c.id AND r.rel IN ('can', 'cannot')) >= 2 AND EXISTS (SELECT 1 FROM rita_relation r WHERE r.subj = c.id AND r.rel = 'is_a') AND EXISTS (SELECT 1 FROM rita_relation r WHERE r.subj = c.id AND r.rel = 'has_part') ORDER BY c.id", [])
+  if cs.len == 0 { return {} }
+  k = (n * 7919 + 13) % cs.len
+  id = ""
+  name = ""
+  tries = 0
+  while id == "" and tries < 60 {
+  c = cs[(k + tries * 31) % cs.len]
+  an = qn_anc(d, str(c["id"]))
+  if an.has("obj:animal") or an.has("obj:plant") or an.has("obj:device") or an.has("obj:tool") or an.has("obj:vehicle") or an.has("obj:machine") {
+  id = str(c["id"])
+  name = str(c["head"])
+  }
+  tries = tries + 1
+  }
+  if id == "" { return {} }
+  st = name.slice(0, name.len - 1)
+  clues = []
+  for r in db_query(d, "SELECT obj FROM rita_relation WHERE subj = ? AND rel = 'is_a' AND polarity = '+' ORDER BY n LIMIT 1", [id]) { clues.push("Я — " + qn_head(d, str(r["obj"])) + ".") }
+  for r in db_query(d, "SELECT rel, obj, polarity FROM rita_relation WHERE subj = ? AND rel IN ('can', 'cannot') AND obj NOT IN ('act:eat', 'act:breathe', 'act:live', 'act:grow', 'act:move', 'act:work', 'act:process') ORDER BY n LIMIT 3", [id]) {
+  v = qn_head(d, str(r["obj"]))
+  if str(r["rel"]) == "cannot" or str(r["polarity"]) == "-" { clues.push("Не умею " + v + ".") } else { clues.push("Умею " + v + ".") }
+  }
+  ps = []
+  for r in db_query(d, "SELECT obj FROM rita_relation WHERE subj = ? AND rel = 'has_part' ORDER BY n LIMIT 2", [id]) { ps.push(qn_head(d, str(r["obj"]))) }
+  if ps.len > 0 { clues.push("У меня есть " + ps.join(" и ") + ".") }
+  out = []
+  for x in clues {
+  if x.lower().index(st.lower()) < 0 { out.push(x) }
+  }
+  if out.len < 2 { return {} }
+  return {text: out.join(" ") + " Кто я?", answer: name}
+F3 m_riddle ctx:map -> map ; модуль мышления стадии reply: загадать загадку из картины мира; следующая реплика — ответ: верно, неверно (подсказка), «сдаюсь» — разгадка
+  dbp = str(ctx.get_or("db", ""))
+  if dbp == "" { return {} }
+  d = db_open(dbp)
+  db_exec(d, "CREATE TABLE IF NOT EXISTS rita_talk_riddle (session TEXT PRIMARY KEY, answer TEXT, tries INTEGER)", [])
+  ses = str(ctx.get_or("session", ""))
+  text = str(ctx.get_or("text", ""))
+  yes = false
+  if regex_find("^(да|давай|ага|конечно|еще|ещё|хочу)[ !.]*$", text.lower().trim()) != "" {
+  lp = db_query(d, "SELECT reply FROM rita_episode WHERE session = ? AND input <> ? ORDER BY turn DESC LIMIT 1", [ses, text])
+  if lp.len > 0 and regex_find("Загадать ещё[?]$", str(lp[0]["reply"])) != "" { yes = true }
+  }
+  if F1(text) or yes {
+  r = F2(d, int(ctx.get_or("turn", 0)) + text.len)
+  if !r.has("text") { return {} }
+  db_exec(d, "REPLACE INTO rita_talk_riddle (session, answer, tries) VALUES (?, ?, 0)", [ses, str(r["answer"])])
+  return {reply: "Загадка: " + str(r["text"]), note: "загадка"}
+  }
+  p = db_query(d, "SELECT answer, tries FROM rita_talk_riddle WHERE session = ?", [ses])
+  if p.len == 0 { return {} }
+  a = str(p[0]["answer"])
+  t = text.lower().replace("ё", "е").replace("?", "").replace("!", "").replace(".", "").trim()
+  if t.split(" ").len > 4 or regex_find("^(кто|что|где|когда|как|почему|зачем|сколько|какой|какая|какое|какие|назови|расскажи|переведи|привет|пока|спасибо)( |$)", t) != "" {
+  db_exec(d, "DELETE FROM rita_talk_riddle WHERE session = ?", [ses])
+  return {}
+  }
+  if regex_find("^(сдаюсь|не знаю|скажи ответ|какой ответ|ответ)$", t) != "" {
+  db_exec(d, "DELETE FROM rita_talk_riddle WHERE session = ?", [ses])
+  return {reply: "Это " + a + "! Загадать ещё?", note: "загадка: ответ"}
+  }
+  st = a.lower().replace("ё", "е")
+  if st.len > 4 { st = st.slice(0, st.len - 1) }
+  if t.index(st) >= 0 {
+  db_exec(d, "DELETE FROM rita_talk_riddle WHERE session = ?", [ses])
+  return {reply: "Верно, это " + a + "! Загадать ещё?", note: "загадка: угадал"}
+  }
+  if regex_find("^(да|нет|ага|ну|хм|ок|хорошо|давай)$", t) != "" { return {reply: "Жду ответ: кто это? Подсказка: начинается на «" + a.slice(0, 1).upper() + "». Или скажи «сдаюсь».", note: "загадка: ждёт"} }
+  n = int(p[0]["tries"]) + 1
+  if n >= 3 {
+  db_exec(d, "DELETE FROM rita_talk_riddle WHERE session = ?", [ses])
+  return {reply: "Не угадал. Это " + a + ". Загадать ещё?", note: "загадка: ответ"}
+  }
+  db_exec(d, "UPDATE rita_talk_riddle SET tries = ? WHERE session = ?", [n, ses])
+  return {reply: "Нет, не " + t + ". Подсказка: начинается на «" + a.slice(0, 1).upper() + "». Попробуй ещё!", note: "загадка: подсказка"}

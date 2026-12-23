@@ -1,0 +1,44 @@
+{
+ "name": "morph.analysis",
+ "version": 1,
+ "provider": "RitaMorphAnalysis::analyze",
+ "consumers": [
+  "RitaSentence",
+  "RitaSyntax",
+  "RitaComprehend"
+ ],
+ "about": "Полный морфологический разбор словоформы: лемма, часть речи (код и название), парадигма, все граммемы категориями (код и русское название), ударение; незнакомое слово — разбор по морфемам и аналогии парадигмы с пометкой guess и уверенностью.",
+ "shape": {
+  "type": "object",
+  "fields": {
+   "schema": {
+    "type": "string"
+   },
+   "word": {
+    "type": "string"
+   },
+   "found": {
+    "type": "bool"
+   },
+   "lemma": {
+    "type": "string",
+    "nullable": true
+   },
+   "best": {
+    "type": "int"
+   },
+   "guess": {
+    "type": "bool"
+   },
+   "confidence": {
+    "type": "number"
+   },
+   "readings": {
+    "type": "list",
+    "items": {
+     "type": "any"
+    }
+   }
+  }
+ }
+}

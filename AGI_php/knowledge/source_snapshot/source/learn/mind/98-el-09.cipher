@@ -1,0 +1,21 @@
+@ mind_el_watchdog_latch.php
+A ck_eval
+
+F1 el_watchdog_latch d:any key:str timeout:bool reset:bool -> map ; защёлка сторожа: аварийный таймаут удерживается до явного сброса
+  db_exec(d, "CREATE TABLE IF NOT EXISTS rita_el_watchdog_latch (key VARCHAR(80) PRIMARY KEY, tripped INTEGER NOT NULL, at TEXT NOT NULL)", [])
+  q = false
+  rows = db_query(d, "SELECT tripped FROM rita_el_watchdog_latch WHERE key = ?", [key])
+  if rows.len > 0 { q = int(rows[0]["tripped"]) == 1 }
+  sig = ck_eval(d, "a2_w_watchdog_latch", {T: timeout, R: reset, Q: q}, {})
+  tripped = sig.get_or("TRIP", false) == true
+  safe = sig.get_or("SAFE", false) == true
+  db_exec(d, "REPLACE INTO rita_el_watchdog_latch (key, tripped, at) VALUES (?, ?, datetime('now'))", [key, int(tripped)])
+  action = "hold"
+  if reset and !timeout { action = "clear" }
+  if timeout { action = "trip" }
+  return {key: key, previous: q, tripped: tripped, safe: safe, action: action}
+
+F2 el_watchdog_latch_reset d:any key:str -> bool ; явный безопасный сброс защёлки сторожа
+  db_exec(d, "CREATE TABLE IF NOT EXISTS rita_el_watchdog_latch (key VARCHAR(80) PRIMARY KEY, tripped INTEGER NOT NULL, at TEXT NOT NULL)", [])
+  db_exec(d, "REPLACE INTO rita_el_watchdog_latch (key, tripped, at) VALUES (?, 0, datetime('now'))", [key])
+  return true

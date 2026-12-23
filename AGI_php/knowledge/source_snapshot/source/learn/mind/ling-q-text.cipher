@@ -1,0 +1,95 @@
+@ mind_ling_q_text.php
+
+F1 lq_sentences text:str -> list ; split text into complete sentences, retaining terminal punctuation
+  out = []
+  cur = ""
+  for ch in str(text).chars() {
+  cur = cur + ch
+  if ch == "." or ch == "!" or ch == "?" { if cur.trim() != "" { out.push(cur.trim()) }; cur = "" }
+  }
+  if cur.trim() != "" { out.push(cur.trim()) }
+  return out
+T F1("Снег идёт. Ветер стих.") = ["Снег идёт.", "Ветер стих."]
+T F1("Когда рассвело, мы вышли! Было тихо?") = ["Когда рассвело, мы вышли!", "Было тихо?"]
+
+F2 lq_paragraphs text:str -> list ; split text at blank lines and discard empty paragraphs
+  out = []
+  for part in str(text).split("\n\n") { if part.trim() != "" { out.push(part.trim()) } }
+  return out
+T F2("Первый абзац.\n\nВторой абзац.") = ["Первый абзац.", "Второй абзац."]
+T F2("Один абзац.\nПродолжение.") = ["Один абзац.\nПродолжение."]
+
+F3 lq_words text:str -> list ; collect normalized word tokens without punctuation
+  out = []
+  word = ""
+  for ch in str(text).lower().replace("ё", "е").chars() {
+  if "абвгдежзийклмнопрстуфхцчшщъыьэюяabcdefghijklmnopqrstuvwxyz".index(ch) >= 0 { word = word + ch }
+  else { if word != "" { out.push(word); word = "" } }
+  }
+  if word != "" { out.push(word) }
+  return out
+
+F4 lq_theme_rheme d:any sentence:str context:map -> map ; identify the theme from the sentence and carry a pronominal theme from the preceding sentence
+  text = str(sentence).trim()
+  words = F3(text)
+  if words.len == 0 { return {theme: "", rheme: "", basis: "empty"} }
+  rules = db_query(d, "SELECT marker, theme_kind FROM rita_ling_q_theme_rule WHERE status = 'ready' ORDER BY LENGTH(marker) DESC", [])
+  theme = str(words[0])
+  basis = "initial_topic"
+  prior_theme = str(context.get_or("theme", ""))
+  if prior_theme != "" {
+  for r in rules {
+  marker = str(r["marker"]).lower().replace("ё", "е").trim()
+  kind = str(r["theme_kind"])
+  if kind == "context_pronoun" and words[0] == marker {
+  theme = prior_theme
+  basis = "context_pronoun"
+  }
+  }
+  }
+  for r in rules {
+  marker = str(r["marker"]).lower().replace("ё", "е")
+  if basis != "context_pronoun" and text.lower().replace("ё", "е").index(marker) == 0 {
+  theme = marker
+  basis = str(r["theme_kind"])
+  }
+  }
+  rheme = ""
+  if words.len > 1 { rheme = words.slice(1, words.len).join(" ") }
+  return {theme: theme, rheme: rheme, basis: basis, code: ["THM " + str(theme) + ", " + str(rheme)]}
+
+F5 lq_chain d:any s1:str s2:str -> map ; classify the link between adjacent sentences using configured lexical evidence
+  left = F3(s1)
+  right = F3(s2)
+  if left.len == 0 or right.len == 0 { return {kind: "none", means: [], confidence: 0} }
+  last = str(left[left.len - 1])
+  first = str(right[0])
+  norm = str(s1).lower().replace("ё", "е") + " " + str(s2).lower().replace("ё", "е")
+  for r in db_query(d, "SELECT kind, marker, evidence FROM rita_ling_q_chain_rule WHERE status = 'ready' ORDER BY priority DESC", []) {
+  marker = str(r["marker"]).lower().replace("ё", "е")
+  if (marker == "" and last == first) or (marker != "" and norm.index(marker) >= 0) {
+  return {kind: str(r["kind"]), means: [str(r["evidence"])], from: last, to: first, confidence: 1}
+  }
+  }
+  if last == first { return {kind: "chain", means: ["lexical_repeat"], from: last, to: first, confidence: 1} }
+  return {kind: "parallel", means: ["order"], from: last, to: first, confidence: 0}
+
+F6 lq_text_units d:any text:str -> map ; make paragraph, sentence, contextual theme-rheme and chain structures for a short text
+  paragraphs = F2(text)
+  all = []
+  for paragraph in paragraphs {
+  sentences = F1(paragraph)
+  rows = []
+  previous = ""
+  previous_theme = {}
+  for sentence in sentences {
+  tr = F4(d, sentence, previous_theme)
+   row = {sentence: sentence, lines: sentence.split("\n"), theme: tr}
+  if previous != "" { row["link"] = F5(d, previous, sentence) }
+  rows.push(row)
+  previous = sentence
+  previous_theme = tr
+  }
+  all.push({paragraph: paragraph, sentences: rows})
+  }
+  return {paragraphs: all}

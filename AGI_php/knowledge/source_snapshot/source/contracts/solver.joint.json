@@ -1,0 +1,68 @@
+{
+  "name": "solver.joint",
+  "version": 1,
+  "provider": "RitaJointSolver::solve",
+  "area": "решатели",
+  "consumers": ["RitaConsciousness", "RitaDesigner", "RitaDesignRepair"],
+  "about": "Расчёт стыка: группа болтов в плоскости стыка под пространственной силой и моментом (поперечная сила и отрыв наиболее нагруженного болта, требуемая затяжка по нераскрытию и несдвигу, расчётное напряжение стержня и запас) и произвольный контур углового сварного шва (площадь, центр тяжести, осевые и полярный моменты инерции, напряжение в вершинах контура, запас по R_wf·γ_c). Числа норм (площадь по резьбе, предел текучести болта, коэффициент трения, β_f, R_wf, коэффициенты затяжки) берутся из картины мира; единицы мм, Н, Н·мм, МПа.",
+  "shape": {
+    "type": "object",
+    "fields": {
+      "ok": {"type": "bool"},
+      "error": {"type": "string", "nullable": true},
+      "bolt_group": {"type": "object", "nullable": true, "fields": {
+        "ok": {"type": "bool"},
+        "count": {"type": "int"},
+        "centroid": {"type": "list", "items": {"type": "number"}},
+        "r2_sum": {"type": "number"},
+        "y2_sum": {"type": "number"},
+        "z2_sum": {"type": "number"},
+        "bolts": {"type": "list", "items": {"type": "object", "fields": {
+          "y": {"type": "number"},
+          "z": {"type": "number"},
+          "shear": {"type": "number"},
+          "tension": {"type": "number"}
+        }}},
+        "max_shear": {"type": "object", "fields": {"index": {"type": "int"}, "value": {"type": "number"}}},
+        "max_tension": {"type": "object", "fields": {"index": {"type": "int"}, "value": {"type": "number"}}},
+        "area_s": {"type": "number"},
+        "bolt_class": {"type": "string", "nullable": true},
+        "yield": {"type": "number"},
+        "allowable": {"type": "number"},
+        "preload": {"type": "number"},
+        "sigma": {"type": "number"},
+        "safety": {"type": "number", "nullable": true},
+        "shear_stress": {"type": "number", "nullable": true},
+        "mu": {"type": "number", "nullable": true},
+        "checks": {"type": "list", "items": {"type": "any"}},
+        "error": {"type": "string", "nullable": true}
+      }},
+      "weld": {"type": "object", "nullable": true, "fields": {
+        "ok": {"type": "bool"},
+        "area": {"type": "number"},
+        "centroid": {"type": "list", "items": {"type": "number"}},
+        "I_wy": {"type": "number"},
+        "I_wz": {"type": "number"},
+        "J_w": {"type": "number"},
+        "length": {"type": "number"},
+        "leg": {"type": "number"},
+        "throat": {"type": "number"},
+        "beta_f": {"type": "number"},
+        "Rwf": {"type": "number"},
+        "gamma_c": {"type": "number"},
+        "crater": {"type": "number"},
+        "closed": {"type": "bool"},
+        "points": {"type": "list", "items": {"type": "object", "fields": {
+          "y": {"type": "number"},
+          "z": {"type": "number"},
+          "stress": {"type": "number"}
+        }}},
+        "max_stress": {"type": "number"},
+        "safety": {"type": "number", "nullable": true},
+        "checks": {"type": "list", "items": {"type": "any"}},
+        "error": {"type": "string", "nullable": true}
+      }}
+    },
+    "optional": ["bolt_group", "weld"]
+  }
+}

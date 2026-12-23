@@ -69,7 +69,7 @@ The unified tick runs 13 phases per cycle (recipes 00, 01, 03, 04, 07, 09, 11, 1
 ## Installation
 
 ```bash
-cd /Users/sergejstepovoj/Desktop/IThink/AGI_php
+cd AGI_php
 composer install  # installs php dependencies (mbstring)
 ```
 
@@ -581,3 +581,42 @@ $impact = $dependencies->analyzeAndStoreImpact(
 The analyzer is breadth-first, deterministic, cycle-aware and explicitly bounded. A versioned root follows only edges with the exact source version; null is not a wildcard. Truncated reports are marked INCOMPLETE. The report and its ordered provenance paths are immutable. Reachable dependents receive `RECHECK_REQUIRED` review events; no lifecycle status, truth value, algorithm availability or skill authorization is changed.
 
 Contract: [ALG-LOGIC-005](../docs/architecture/15_KNOWLEDGE_DEPENDENCY_AND_IMPACT_PROPAGATION.md). Manual validation: [EXP-105](../docs/experiments/105_KNOWLEDGE_DEPENDENCY_IMPACT_VALIDATION_PLAN.md), 48 scenarios, all NOT_STARTED. Smoke harness: `php tests/knowledge_dependency_impact.php` (not yet executed). GitHub Actions (CL) must not be used without explicit owner approval.
+
+
+## Unified mind capability runtime
+
+The new parallel version integrates all transferred capabilities into one cognitive runtime without project-origin modules:
+
+- `src/Brain/` organizes code by functional brain departments; see [src/Brain/README.md](src/Brain/README.md) and [docs/brain/README.md](../docs/brain/README.md).
+- `bin/unified-cycle.php` and `tests/` use relative repository paths; documentation links are relative.
+- `src/Brain/Brainstem/UnifiedMindRuntime.php` owns one Cognitive Identity, one versioned `UnifiedWorkingState`, one goal hierarchy and one accountability trace.
+- `src/Brain/Thalamus/InternalProcedureCatalog.php` exposes 91 built-in capabilities by procedure ID/version: interpretation, quantitative analysis, essence classification, graph rings, corpus partition, candidate package validation, passive SQL snapshot scan/stage, temporal reasoning, claim consistency, knowledge inference and law matching, snapshot reasoning (question answering, explanation, comparison, analogy, reachability, transitive inference), entity ambiguity resolution, symbolic multi-turn dialogue, quantity extraction and unit dimension checks, engineering method library selection/calculation, method determinization with binding and dimensional check, section properties, helical spring, bearing life, thermal stress, buckling, fatigue, beam mode frequency, weld joint, key joint, vibration isolation, bolted joint, spur gear, Hertz contact, rolled-section profile picker, stress concentration/fatigue safety, elastic foundation beam, dense matrix, robustness sweep, dimensional tolerance chain/fit selection solvers, dimensional analysis (basic dimensional check plus full SI analysis with backward inference and domain audit), formal mathematics (propositional logic parsing/truth tables/entailment, exact rational arithmetic and symbolic polynomial normal forms with trigonometric reduction, exact rational linear algebra, formal claim verification with proved/refuted/open outcomes and prime factorisation), algebraic formula trees (parse, human/ASCII/MathML notation, step-by-step isolation and degree-two polynomial recognition), knowledge-gap question planning, task plan parsing, adaptive depth budget, memory shelf classification, value-rule evaluation, motive resolution, concept decomposition, mechanism chains, counterfactual part removal, prototype readiness, prototype slot alignment, prototype slot binding, superposition collapse, prototype mutation, epistemic calibration, self reliability, decision authority, decision revision planning, structural analogy, weakness remedies, hypothesis meta review, purpose role matching, dynamics scene simulation, abductive explanation, reflection lines, teacher self-check, hypothesis loop, counterfactual experiments, self-model, global workspace, experiment design, silhouette recognition, visual scene interpretation, exact fraction arithmetic, safe expression evaluation, creative transform, inner council review, evaluation run comparison, impasse resolution, intuition ranking, contract shape validation, memory consent policy, shape core averaging and algorithm chain validation.
+- `src/Brain/Hippocampus/UnifiedMemoryGateway.php` is the only write path to shared long-term memory (`namespace unified_memory`); it stores only candidate records/checkpoints, rejects non-candidate admission, preserves idempotency and reports conflicts without overwrite.
+- `src/Brain/FrontalLobe/`, `ParietalLobe/`, `TemporalLobe/`, `OccipitalLobe/`, `Hippocampus/`, `Cerebellum/`, `LimbicSystem/` hold pure capability implementations with no separate memory or identity; `OccipitalLobe/` contains explicit silhouette recognition and visual scene interpretation procedures.
+- `bin/unified-cycle.php` runs a demonstration cycle (or `--request=FILE.json`).
+
+```bash
+php bin/unified-cycle.php
+php tests/unified_mind_runtime.php
+php tests/extended_brain_capabilities.php
+php tests/structural_and_prototype_capabilities.php
+php tests/calibration_and_decision_capabilities.php
+php tests/analogy_weakness_review_bind_capabilities.php
+php tests/planning_motive_consistency_revision_capabilities.php
+php tests/perception_fraction_transform_capabilities.php
+php tests/council_quality_impasse_intuition_capabilities.php
+php tests/contract_consent_shapecore_chain_capabilities.php
+php tests/expression_purpose_inference_dynamics_capabilities.php
+php tests/abduction_reflection_teacher_hypothesis_capabilities.php
+php tests/counterfactual_selfmode_workspace_design_capabilities.php
+php tests/snapshot_reason_ambiguity_dialogue_capabilities.php
+php tests/engineering_methods_capabilities.php
+php tests/engineering_mechanics_capabilities.php
+php tests/engineering_core_capabilities.php
+php tests/tolerance_chain_capabilities.php
+php tests/dimensions_capabilities.php
+php tests/formal_mathematics_capabilities.php
+php tests/formula_algebra_capabilities.php
+```
+
+Specification: [UNIFIED_BRAIN_CAPABILITY_RUNTIME.md](../docs/brain/Brainstem/UNIFIED_BRAIN_CAPABILITY_RUNTIME.md). Local validation reports: [EXP-111](../docs/brain/Brainstem/EXP-111_UNIFIED_MIND_CAPABILITY_RUNTIME_VALIDATION.md), [EXP-112](../docs/brain/FrontalLobe/EXP-112_STRUCTURAL_AND_PROTOTYPE_VALIDATION.md), [EXP-113](../docs/brain/FrontalLobe/EXP-113_CALIBRATION_AND_DECISION_VALIDATION.md), [EXP-114](../docs/brain/FrontalLobe/EXP-114_ANALOGY_WEAKNESS_META_BIND_VALIDATION.md), [EXP-115](../docs/brain/FrontalLobe/EXP-115_PLANNING_MOTIVE_CONSISTENCY_REVISION_VALIDATION.md), [EXP-116](../docs/brain/FrontalLobe/EXP-116_PERCEPTION_FRACTION_TRANSFORM_VALIDATION.md), [EXP-117](../docs/brain/FrontalLobe/EXP-117_COUNCIL_QUALITY_IMPASSE_INTUITION_VALIDATION.md), [EXP-118](../docs/brain/FrontalLobe/EXP-118_CONTRACT_CONSENT_SHAPECORE_CHAIN_VALIDATION.md), [EXP-119](../docs/brain/FrontalLobe/EXP-119_EXPRESSION_PURPOSE_INFERENCE_DYNAMICS_VALIDATION.md), [EXP-120](../docs/brain/FrontalLobe/EXP-120_ABDUCTION_REFLECTION_TEACHER_HYPOTHESIS_VALIDATION.md), [EXP-121](../docs/brain/FrontalLobe/EXP-121_COUNTERFACTUAL_SELFMODEL_WORKSPACE_DESIGN_VALIDATION.md), [EXP-122](../docs/brain/TemporalLobe/EXP-122_SNAPSHOT_REASONING_AMBIGUITY_DIALOGUE_VALIDATION.md), [EXP-123](../docs/brain/Cerebellum/EXP-123_QUANTITY_METHOD_DETERMINIZE_VALIDATION.md), [EXP-124](../docs/brain/Cerebellum/EXP-124_ENGINEERING_SOLVERS_VALIDATION.md), [EXP-125](../docs/brain/Cerebellum/EXP-125_ENGINEERING_CORE_VALIDATION.md), [EXP-126](../docs/brain/Cerebellum/EXP-126_TOLERANCE_CHAIN_VALIDATION.md), [EXP-127](../docs/brain/Cerebellum/EXP-127_DIMENSIONS_VALIDATION.md), [EXP-128](../docs/brain/Cerebellum/EXP-128_FORMAL_MATH_VALIDATION.md), [EXP-129](../docs/brain/Cerebellum/EXP-129_FORMULA_ALGEBRA_VALIDATION.md). Section map: [docs/brain/README.md](../docs/brain/README.md). Local test suite: `php tests/run.php` passes 402 checks; all 41 capability/unified and helper tests pass locally. GitHub Actions are not used without explicit owner approval.

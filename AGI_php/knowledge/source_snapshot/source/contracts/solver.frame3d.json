@@ -1,0 +1,27 @@
+{
+  "name": "solver.frame3d",
+  "version": 1,
+  "provider": "RitaFrame3DSolver::solve",
+  "area": "решатели",
+  "consumers": ["RitaConsciousness", "RitaDesigner"],
+  "about": "Расчёт пространственной стержневой рамы методом перемещений: сцена с узлами [x, y, z] → перемещения и повороты узлов, реакции опор, усилия и моменты стержней; вместо ответа при механизме — узел и незакреплённая степень свободы.",
+  "shape": {
+    "type": "object",
+    "fields": {
+      "ok": {"type": "bool"},
+      "mechanism": {"type": "object", "nullable": true, "fields": {
+        "node": {"type": "int"},
+        "dof": {"type": "enum", "values": ["ux", "uy", "uz", "rx", "ry", "rz"]}
+      }},
+      "displacements": {"type": "list", "items": {"type": "list", "items": {"type": "number"}}},
+      "reactions": {"type": "list", "items": {"type": "list", "items": {"type": "number"}}},
+      "forces": {"type": "list", "items": {"type": "object", "fields": {
+        "N": {"type": "list", "items": {"type": "number"}},
+        "My": {"type": "list", "items": {"type": "number"}},
+        "Mz": {"type": "list", "items": {"type": "number"}},
+        "T": {"type": "list", "items": {"type": "number"}}
+      }}},
+      "error": {"type": "string", "nullable": true}
+    }
+  }
+}

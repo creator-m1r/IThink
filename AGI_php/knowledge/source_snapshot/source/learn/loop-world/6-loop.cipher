@@ -1,0 +1,49 @@
+@ wlearn_loop.php
+A w_propose
+A w_accept
+A w_solve_all
+A share
+A w_judge
+A w_export
+A l_note
+F1 w_fails res:list book:str chapter:int -> str ; учебные вопросы главы, на которые Рита ответила неверно (экзамен не показывается)
+  b = json_decode(read_text(book))
+  bad = []
+  for x in res {
+  if int(x["ok"]) == 0 { bad.push(str(x["id"])) }
+  }
+  out = ""
+  for t in b["tasks"] {
+  if str(t["split"]) == "train" and int(t["chapter"]) == chapter and bad.has(str(t["id"])) {
+  out = out + "- " + str(t["q"]) + "\n"
+  }
+  }
+  return out
+F2 w_run dir:str work:str base:str rounds:int -> str ; петля картины мира: копия памяти, замер, по кругам — неотвеченное → учитель → проверка → закрепление; итог и выученное для супервизора
+  db = work + "/student.sqlite"
+  copy_file(base, db)
+  book = dir + "/tasks.json"
+  b = json_decode(read_text(book))
+  before = w_solve_all(db, book, "all")
+  log = []
+  for r in 0..rounds {
+  cur = w_solve_all(db, book, "train")
+  for ch in b["chapters"].keys() {
+  fails = F1(cur, book, int(ch))
+  if fails != "" {
+  prop = w_propose(dir + "/" + str(b["chapters"][ch]), fails, db, dir + "/../teacher-format-world.txt")
+  write_text(work + "/r" + str(r) + "-ch" + str(ch) + ".json", prop)
+  acc = w_accept(db, prop, "learn:r" + str(r) + "ch" + str(ch))
+  l_note(acc)
+  log.push("r" + str(r) + " ch" + str(ch) + " " + acc)
+  }
+  }
+  for line in w_judge(db, book, 0.6, 1.0) {
+  log.push("r" + str(r) + " " + line)
+  }
+  }
+  after = w_solve_all(db, book, "all")
+  n = w_export(db, work + "/learned.sql", "learn:" + dir)
+  rep = "train " + str(share(before, "train")) + " -> " + str(share(after, "train")) + "; exam " + str(share(before, "exam")) + " -> " + str(share(after, "exam")) + "; control " + str(share(before, "control")) + " -> " + str(share(after, "control")) + "; learned " + str(n)
+  write_text(work + "/report.txt", rep + "\n" + log.join("\n") + "\n")
+  return rep

@@ -1,0 +1,77 @@
+{
+ "name": "person.map",
+ "version": 1,
+ "provider": "RitaPersonMap::reflect",
+ "consumers": [
+  "RitaThink (контекст)",
+  "RitaHeart"
+ ],
+ "about": "Карта человека из рефлексии: кто, когда, потребности, темы, стиль, понимание, ожидания (hypothesis).",
+ "shape": {
+  "type": "object",
+  "fields": {
+   "who": {
+    "type": "object"
+   },
+   "times": {
+    "type": "object"
+   },
+   "needs": {
+    "type": "object",
+    "fields": {
+     "intents": {
+      "type": "object"
+     },
+     "tasks": {
+      "type": "object"
+     }
+    }
+   },
+   "topics": {
+    "type": "list",
+    "items": {
+     "type": "object",
+     "fields": {
+      "concept": {
+       "type": "string"
+      },
+      "name": {
+       "type": "string"
+      },
+      "n": {
+       "type": "int"
+      }
+     }
+    }
+   },
+   "style": {
+    "type": "object"
+   },
+   "understood": {
+    "type": "object"
+   },
+   "expect": {
+    "type": "list",
+    "items": {
+     "type": "object",
+     "fields": {
+      "what": {
+       "type": "string"
+      },
+      "status": {
+       "type": "enum",
+       "values": [
+        "hypothesis"
+       ]
+      }
+     },
+     "optional": [
+      "about",
+      "basis",
+      "near"
+     ]
+    }
+   }
+  }
+ }
+}

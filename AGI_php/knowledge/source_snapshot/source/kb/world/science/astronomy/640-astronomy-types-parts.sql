@@ -1,0 +1,95 @@
+-- Астрономия: новые виды и части небесных объектов, приборов и методов. Метка world:astronomy/640.
+
+DELETE FROM rita_concept WHERE source = 'world:astronomy/640';
+DELETE FROM rita_relation WHERE source = 'world:astronomy/640';
+DELETE FROM rita_essence WHERE source = 'world:astronomy/640';
+DELETE FROM rita_domain_member WHERE source = 'world:astronomy/640';
+
+REPLACE INTO rita_concept (id, class, head, mods, tail, gender, status, source, rev, note_ru) VALUES
+  ('obj:spectral_line', 'object', 'линия', 'спектральный', '', 'f', 'kb', 'world:astronomy/640', 'kb', NULL),
+  ('obj:emission_line', 'object', 'линия', 'эмиссионный', '', 'f', 'kb', 'world:astronomy/640', 'kb', NULL),
+  ('obj:absorption_line', 'object', 'линия', 'поглощательный', '', 'f', 'kb', 'world:astronomy/640', 'kb', NULL),
+  ('obj:spectral_class', 'object', 'класс', 'спектральный', '', 'm', 'kb', 'world:astronomy/640', 'kb', NULL),
+  ('obj:radio_galaxy', 'object', 'радиогалактика', '', '', 'f', 'kb', 'world:astronomy/640', 'kb', NULL),
+  ('obj:lenticular_galaxy', 'object', 'галактика', 'линзовидный', '', 'f', 'kb', 'world:astronomy/640', 'kb', NULL),
+  ('obj:planetary_system', 'object', 'система', 'планетный', '', 'f', 'kb', 'world:astronomy/640', 'kb', NULL),
+  ('obj:stellar_atmosphere', 'object', 'атмосфера', 'звёздный', '', 'f', 'kb', 'world:astronomy/640', 'kb', NULL),
+  ('obj:stellar_core', 'object', 'ядро', 'звёздный', '', 'n', 'kb', 'world:astronomy/640', 'kb', NULL),
+  ('obj:galactic_bulge', 'object', 'утолщение', 'галактический', '', 'n', 'kb', 'world:astronomy/640', 'kb', NULL),
+  ('obj:spiral_arm', 'object', 'рукав', 'спиральный', '', 'm', 'kb', 'world:astronomy/640', 'kb', NULL),
+  ('obj:galaxy_disk', 'object', 'диск', 'галактический', '', 'm', 'kb', 'world:astronomy/640', 'kb', NULL),
+  ('obj:exoplanet_atmosphere', 'object', 'атмосфера', 'экзопланетный', '', 'f', 'kb', 'world:astronomy/640', 'kb', NULL),
+  ('obj:primary_mirror', 'object', 'зеркало', 'главный телескопический', '', 'n', 'kb', 'world:astronomy/640', 'kb', NULL),
+  ('obj:astronomical_detector', 'object', 'детектор', 'астрономический', '', 'm', 'kb', 'world:astronomy/640', 'kb', NULL),
+  ('obj:stellar_interferometry', 'object', 'метод', 'интерферометрический звёздный', '', 'm', 'kb', 'world:astronomy/640', 'kb', NULL);
+
+REPLACE INTO rita_relation (subj, rel, obj, qty, n, status, source, rev) VALUES
+  ('obj:spectral_line', 'is_a', 'obj:phenomenon', NULL, 1, 'kb', 'world:astronomy/640', 'kb'),
+  ('obj:spectral_line', 'used_for', 'act:measure', NULL, 2, 'kb', 'world:astronomy/640', 'kb'),
+  ('obj:emission_line', 'is_a', 'obj:spectral_line', NULL, 1, 'kb', 'world:astronomy/640', 'kb'),
+  ('obj:absorption_line', 'is_a', 'obj:spectral_line', NULL, 1, 'kb', 'world:astronomy/640', 'kb'),
+  ('obj:spectral_class', 'is_a', 'obj:concept', NULL, 1, 'kb', 'world:astronomy/640', 'kb'),
+  ('obj:radio_galaxy', 'is_a', 'obj:galaxy', NULL, 1, 'kb', 'world:astronomy/640', 'kb'),
+  ('obj:lenticular_galaxy', 'is_a', 'obj:galaxy', NULL, 1, 'kb', 'world:astronomy/640', 'kb'),
+  ('obj:planetary_system', 'is_a', 'obj:system', NULL, 1, 'kb', 'world:astronomy/640', 'kb'),
+  ('obj:planetary_system', 'has_part', 'obj:star', NULL, 2, 'kb', 'world:astronomy/640', 'kb'),
+  ('obj:stellar_atmosphere', 'is_a', 'obj:space', NULL, 1, 'kb', 'world:astronomy/640', 'kb'),
+  ('obj:stellar_atmosphere', 'part_of', 'obj:star', NULL, 2, 'kb', 'world:astronomy/640', 'kb'),
+  ('obj:stellar_core', 'is_a', 'obj:space', NULL, 1, 'kb', 'world:astronomy/640', 'kb'),
+  ('obj:stellar_core', 'part_of', 'obj:star', NULL, 2, 'kb', 'world:astronomy/640', 'kb'),
+  ('obj:galactic_bulge', 'is_a', 'obj:space', NULL, 1, 'kb', 'world:astronomy/640', 'kb'),
+  ('obj:galactic_bulge', 'part_of', 'obj:galaxy', NULL, 2, 'kb', 'world:astronomy/640', 'kb'),
+  ('obj:spiral_arm', 'is_a', 'obj:space', NULL, 1, 'kb', 'world:astronomy/640', 'kb'),
+  ('obj:spiral_arm', 'part_of', 'obj:galaxy', NULL, 2, 'kb', 'world:astronomy/640', 'kb'),
+  ('obj:galaxy_disk', 'is_a', 'obj:space', NULL, 1, 'kb', 'world:astronomy/640', 'kb'),
+  ('obj:galaxy_disk', 'part_of', 'obj:galaxy', NULL, 2, 'kb', 'world:astronomy/640', 'kb'),
+  ('obj:exoplanet_atmosphere', 'is_a', 'obj:space', NULL, 1, 'kb', 'world:astronomy/640', 'kb'),
+  ('obj:exoplanet_atmosphere', 'part_of', 'obj:exoplanet', NULL, 2, 'kb', 'world:astronomy/640', 'kb'),
+  ('obj:primary_mirror', 'is_a', 'obj:device', NULL, 1, 'kb', 'world:astronomy/640', 'kb'),
+  ('obj:primary_mirror', 'part_of', 'obj:telescope', NULL, 2, 'kb', 'world:astronomy/640', 'kb'),
+  ('obj:astronomical_detector', 'is_a', 'obj:device', NULL, 1, 'kb', 'world:astronomy/640', 'kb'),
+  ('obj:astronomical_detector', 'part_of', 'obj:telescope', NULL, 2, 'kb', 'world:astronomy/640', 'kb'),
+  ('obj:astronomical_detector', 'used_for', 'act:measure', NULL, 3, 'kb', 'world:astronomy/640', 'kb'),
+  ('obj:stellar_interferometry', 'is_a', 'obj:method', NULL, 1, 'kb', 'world:astronomy/640', 'kb'),
+  ('obj:stellar_interferometry', 'used_for', 'act:measure', NULL, 2, 'kb', 'world:astronomy/640', 'kb');
+
+REPLACE INTO rita_essence (concept, n, kind, rel, obj, note_ru, source) VALUES
+  ('obj:spectral_line', 1, 'essential', 'is_a', 'obj:phenomenon', 'спектральная линия — узкий участок спектра, соответствующий определённой длине волны излучения или поглощения', 'world:astronomy/640'),
+  ('obj:emission_line', 1, 'essential', 'is_a', 'obj:spectral_line', 'эмиссионная линия — спектральная линия, возникающая при излучении света атомами или ионами', 'world:astronomy/640'),
+  ('obj:absorption_line', 1, 'essential', 'is_a', 'obj:spectral_line', 'поглощательная линия — спектральная линия, возникающая при поглощении света веществом', 'world:astronomy/640'),
+  ('obj:spectral_class', 1, 'essential', 'is_a', 'obj:concept', 'спектральный класс — класс звёзд, выделенный по особенностям их спектров и температуре', 'world:astronomy/640'),
+  ('obj:radio_galaxy', 1, 'essential', 'is_a', 'obj:galaxy', 'радиогалактика — галактика, испускающая особенно мощное радиоизлучение', 'world:astronomy/640'),
+  ('obj:lenticular_galaxy', 1, 'essential', 'is_a', 'obj:galaxy', 'линзовидная галактика — галактика с диском и центральным утолщением без заметных спиральных рукавов', 'world:astronomy/640'),
+  ('obj:planetary_system', 1, 'essential', 'is_a', 'obj:system', 'планетная система — система звезды и небесных тел, обращающихся вокруг неё', 'world:astronomy/640'),
+  ('obj:stellar_atmosphere', 1, 'essential', 'is_a', 'obj:space', 'звёздная атмосфера — внешний слой звезды, из которого выходит наблюдаемое излучение', 'world:astronomy/640'),
+  ('obj:stellar_core', 1, 'essential', 'is_a', 'obj:space', 'звёздное ядро — центральная область звезды, где происходят основные ядерные реакции', 'world:astronomy/640'),
+  ('obj:galactic_bulge', 1, 'essential', 'is_a', 'obj:space', 'галактическое утолщение — плотная центральная часть галактического диска', 'world:astronomy/640'),
+  ('obj:spiral_arm', 1, 'essential', 'is_a', 'obj:space', 'спиральный рукав — изогнутая область диска спиральной галактики с повышенной плотностью вещества', 'world:astronomy/640'),
+  ('obj:galaxy_disk', 1, 'essential', 'is_a', 'obj:space', 'галактический диск — плоская вращающаяся часть галактики, содержащая звёзды, газ и пыль', 'world:astronomy/640'),
+  ('obj:exoplanet_atmosphere', 1, 'essential', 'is_a', 'obj:space', 'экзопланетная атмосфера — газовая оболочка планеты, обращающейся вокруг другой звезды', 'world:astronomy/640'),
+  ('obj:primary_mirror', 1, 'essential', 'is_a', 'obj:device', 'главное телескопическое зеркало — оптическая часть телескопа, собирающая и фокусирующая излучение', 'world:astronomy/640'),
+  ('obj:astronomical_detector', 1, 'essential', 'is_a', 'obj:device', 'астрономический детектор — прибор, преобразующий принимаемое излучение в измеряемый сигнал', 'world:astronomy/640'),
+  ('obj:stellar_interferometry', 1, 'essential', 'is_a', 'obj:method', 'интерферометрический звёздный метод — метод измерения характеристик звёзд по интерференции сигналов нескольких телескопов', 'world:astronomy/640'),
+  ('obj:radio_galaxy', 2, 'fact', 'fact', '', 'Радиогалактики часто имеют протяжённые радиоисточники по обе стороны от галактики.', 'world:astronomy/640'),
+  ('obj:planetary_system', 2, 'fact', 'fact', '', 'Планетные системы могут содержать планеты, карликовые планеты, астероиды и кометы.', 'world:astronomy/640'),
+  ('obj:spectral_class', 2, 'fact', 'fact', '', 'Спектральные классы звёзд обычно обозначают буквами от горячих к холодным.', 'world:astronomy/640'),
+  ('obj:stellar_core', 2, 'fact', 'fact', '', 'В звёздном ядре выделяется энергия термоядерных реакций.', 'world:astronomy/640'),
+  ('obj:spiral_arm', 2, 'fact', 'fact', '', 'В спиральных рукавах часто образуются молодые звёзды.', 'world:astronomy/640');
+
+REPLACE INTO rita_domain_member (domain, concept, source) VALUES
+  ('dom:science.astronomy', 'obj:spectral_line', 'world:astronomy/640'),
+  ('dom:science.astronomy', 'obj:emission_line', 'world:astronomy/640'),
+  ('dom:science.astronomy', 'obj:absorption_line', 'world:astronomy/640'),
+  ('dom:science.astronomy', 'obj:spectral_class', 'world:astronomy/640'),
+  ('dom:science.astronomy', 'obj:radio_galaxy', 'world:astronomy/640'),
+  ('dom:science.astronomy', 'obj:lenticular_galaxy', 'world:astronomy/640'),
+  ('dom:science.astronomy', 'obj:planetary_system', 'world:astronomy/640'),
+  ('dom:science.astronomy', 'obj:stellar_atmosphere', 'world:astronomy/640'),
+  ('dom:science.astronomy', 'obj:stellar_core', 'world:astronomy/640'),
+  ('dom:science.astronomy', 'obj:galactic_bulge', 'world:astronomy/640'),
+  ('dom:science.astronomy', 'obj:spiral_arm', 'world:astronomy/640'),
+  ('dom:science.astronomy', 'obj:galaxy_disk', 'world:astronomy/640'),
+  ('dom:science.astronomy', 'obj:exoplanet_atmosphere', 'world:astronomy/640'),
+  ('dom:science.astronomy', 'obj:primary_mirror', 'world:astronomy/640'),
+  ('dom:science.astronomy', 'obj:astronomical_detector', 'world:astronomy/640'),
+  ('dom:science.astronomy', 'obj:stellar_interferometry', 'world:astronomy/640');

@@ -1,0 +1,158 @@
+@ mind_wordprob.php
+F1 wp_num w:str -> int ; число цифрами или словом (до ста): «пять», «двенадцать», «двадцать три»; не число — -1
+  if regex_find("^[0-9]+$", w) != "" { return int(w) }
+  m = {"один": 1, "одна": 1, "одно": 1, "одну": 1, "два": 2, "две": 2, "три": 3, "четыре": 4, "пять": 5, "шесть": 6, "семь": 7, "восемь": 8, "девять": 9, "десять": 10, "одиннадцать": 11, "двенадцать": 12, "тринадцать": 13, "четырнадцать": 14, "пятнадцать": 15, "шестнадцать": 16, "семнадцать": 17, "восемнадцать": 18, "девятнадцать": 19, "двадцать": 20, "тридцать": 30, "сорок": 40, "пятьдесят": 50, "шестьдесят": 60, "семьдесят": 70, "восемьдесят": 80, "девяносто": 90, "сто": 100}
+  if m.has(w) { return int(m[w]) }
+  return -1
+T F1("двенадцать") = 12
+T F1("кот") = -1
+F2 wp_norm text:str -> list ; текст задачи → слова: составные числа словами склеиваются («двадцать три» → 23)
+  ws = []
+  for w in text.lower().replace("ё", "е").replace(",", " , ").replace(".", " . ").replace("?", " ? ").replace("!", " . ").split(" ") {
+  if str(w) != "" { ws.push(str(w)) }
+  }
+  out = []
+  i = 0
+  while i < ws.len {
+  a = F1(str(ws[i]))
+  if a >= 20 and a % 10 == 0 and a < 100 and i + 1 < ws.len and F1(str(ws[i + 1])) > 0 and F1(str(ws[i + 1])) < 10 {
+  out.push(str(a + F1(str(ws[i + 1]))))
+  i = i + 2
+  } else {
+  if a >= 0 { out.push(str(a)) } else { out.push(str(ws[i])) }
+  i = i + 1
+  }
+  }
+  return out
+T F2("У Маши двадцать три яблока") = ["у", "маши", "23", "яблока"]
+F3 wp_solve text:str -> str ; текстовая задача (по образцу решений моделей шаг за шагом, но вычислением): у кого сколько («у Маши 5»), «N предметов по M» — умножение, действия «отдала, съела, потеряла» — минус, «купила, нашла, получила» — плюс, «в N раз больше / меньше», «на N больше / меньше», «поровну между N», «каждому по N»; вопрос — у кого, сколько осталось, сколько всего
+  ws = F2(text)
+  vals = {}
+  order = []
+  seen = {}
+  cur = ""
+  steps = []
+  minus = "^(отдал|отдала|отдали|съел|съела|съели|потерял|потеряла|потеряли|продал|продала|продали|подарил|подарила|подарили|израсходовал|израсходовала|выпил|выпила|сломал|сломала|улетел|улетели|уехал|уехали|убежал|убежали|забрал|забрала|забрали|истратил|истратила|потратил|потратила|отрезал|отрезала|вычел|ушли|ушел|ушла|сорвал|сорвала|отнял|отняла)$"
+  plus = "^(купил|купила|купили|получил|получила|получили|нашел|нашла|нашли|добавил|добавила|добавили|принес|принесла|принесли|пришли|пришел|прилетел|прилетели|собрал|собрала|собрали|положил|положила|положили|заработал|заработала|поймал|поймала|прибавил|еще|ещё|дали|дал|дала|подарили|вырастил|вырастила|сорвал)$"
+  i = 0
+  while i < ws.len {
+  w = str(ws[i])
+  if w == "у" and i + 1 < ws.len and regex_find("^[а-я]+$", str(ws[i + 1])) != "" and regex_find("^(него|нее|неё|них|меня|тебя|нас|вас)$", str(ws[i + 1])) == "" {
+  cur = str(ws[i + 1])
+  if !seen.has(cur) {
+  seen[cur] = 1
+  order.push(cur)
+  }
+  i = i + 2
+  continue
+  }
+  if regex_find("^[0-9]+$", w) != "" {
+  n = int(w)
+  pv = ""
+  if i > 0 { pv = str(ws[i - 1]) }
+  nx = ""
+  if i + 1 < ws.len { nx = str(ws[i + 1]) }
+  if pv == "в" and regex_find("^раз", nx) != "" {
+  nn = ""
+  if i + 2 < ws.len { nn = str(ws[i + 2]) }
+  base = 0
+  if order.len >= 2 { base = int(vals.get_or(str(order[order.len - 2]), 0)) } else { base = int(vals.get_or(cur, 0)) }
+  if regex_find("^больш", nn) != "" {
+  vals[cur] = base * n
+  steps.push(str(base) + " × " + str(n) + " = " + str(base * n))
+  }
+  if regex_find("^меньш", nn) != "" and n != 0 {
+  vals[cur] = int(base / n)
+  steps.push(str(base) + " ÷ " + str(n) + " = " + str(int(base / n)))
+  }
+  i = i + 3
+  continue
+  }
+  if pv == "на" and regex_find("^(больш|меньш)", nx) != "" {
+  base = 0
+  if order.len >= 2 { base = int(vals.get_or(str(order[order.len - 2]), 0)) }
+  if regex_find("^больш", nx) != "" {
+  vals[cur] = base + n
+  steps.push(str(base) + " + " + str(n) + " = " + str(base + n))
+  } else {
+  vals[cur] = base - n
+  steps.push(str(base) + " − " + str(n) + " = " + str(base - n))
+  }
+  i = i + 2
+  continue
+  }
+  if regex_find("^(поровну|между|на)$", pv) != "" and i >= 2 and regex_find("^(раздел|подел|поровну)", str(ws[i - 2]) + " " + pv) != "" and n != 0 {
+  b = int(vals.get_or(cur, 0))
+  rs = ""
+  if b % n != 0 { rs = " (остаток " + str(b % n) + ")" }
+  steps.push(str(b) + " ÷ " + str(n) + " = " + str(int(b / n)) + rs)
+  vals[cur] = int(b / n)
+  i = i + 1
+  continue
+  }
+  act = ""
+  j = i - 1
+  while j >= 0 and j >= i - 3 and act == "" {
+  if regex_find(minus, str(ws[j])) != "" { act = "-" }
+  if regex_find(plus, str(ws[j])) != "" { act = "+" }
+  if str(ws[j]) == "." or str(ws[j]) == "?" { j = -1 }
+  j = j - 1
+  }
+  mul = false
+  if i + 3 < ws.len and str(ws[i + 2]) == "по" and regex_find("^[0-9]+$", str(ws[i + 3])) != "" {
+  m = int(str(ws[i + 3]))
+  steps.push(str(n) + " × " + str(m) + " = " + str(n * m))
+  n = n * m
+  mul = true
+  i = i + 3
+  }
+  if cur == "" {
+  cur = "всего"
+  order.push(cur)
+  }
+  b = int(vals.get_or(cur, 0))
+  if !vals.has(cur) and (act == "" or (mul and act == "+")) {
+  vals[cur] = n
+  if !mul { steps.push("было " + str(n)) }
+  } else {
+  if act == "-" {
+  vals[cur] = b - n
+  steps.push(str(b) + " − " + str(n) + " = " + str(b - n))
+  } else {
+  vals[cur] = b + n
+  steps.push(str(b) + " + " + str(n) + " = " + str(b + n))
+  }
+  }
+  }
+  i = i + 1
+  }
+  if steps.len == 0 { return "" }
+  q = text.lower().replace("ё", "е")
+  if regex_find("сколько[^.?]*(всего|вместе|у них|у обоих|у двоих)", q) != "" and order.len >= 2 {
+  s = 0
+  ps = []
+  for k in order {
+  s = s + int(vals.get_or(str(k), 0))
+  ps.push(str(vals.get_or(str(k), 0)))
+  }
+  steps.push(ps.join(" + ") + " = " + str(s))
+  return "Решение: " + steps.join("; ") + ". Ответ: " + str(s) + "."
+  }
+  who = regex_find("сколько[^.?]* у ([а-я]+)", q)
+  if who != "" {
+  nm = regex_find("[а-я]+$", who)
+  for k in order {
+  if str(k).slice(0, 3) == nm.slice(0, 3) { return "Решение: " + steps.join("; ") + ". Ответ: " + str(vals[str(k)]) + "." }
+  }
+  }
+  return "Решение: " + steps.join("; ") + ". Ответ: " + str(vals.get_or(cur, 0)) + "."
+T F3("У Маши было 5 яблок. Она отдала 2 яблока. Сколько яблок осталось?") = "Решение: было 5; 5 − 2 = 3. Ответ: 3."
+T F3("У Маши 5 яблок, а у Пети на 3 больше. Сколько яблок у Пети?") = "Решение: было 5; 5 + 3 = 8. Ответ: 8."
+T F3("У Коли 4 марки, а у Оли в 3 раза больше. Сколько марок у них вместе?") = "Решение: было 4; 4 × 3 = 12; 4 + 12 = 16. Ответ: 16."
+T F3("Я купил 3 пачки по 6 яиц. Сколько всего яиц?") = "Решение: 3 × 6 = 18. Ответ: 18."
+F4 m_wordprob ctx:map -> map ; модуль мышления стадии reply (текстовые задачи: разбор действий и вычисление по шагам)
+  t = str(ctx.get_or("text", ""))
+  if regex_find("(?i)сколько", t) == "" or regex_find("(?i)(у [А-ЯЁа-яё]+|было|стало|осталось|отдал|купил|съел|нашл)", t) == "" { return {} }
+  r = F3(t)
+  if r == "" { return {} }
+  return {reply: r, note: "текстовая задача", final: true}

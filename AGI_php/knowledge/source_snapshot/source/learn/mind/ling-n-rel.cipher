@@ -1,0 +1,65 @@
+@ mind_ling_n_rel.php
+-T F4
+
+F1 lnr_norm word:str -> str ; нормализовать слово для поиска отношения
+  out = str(word).lower().trim().replace("ё", "е")
+  while out.len > 0 and ".,!?;:()[]{}«»\"'".index(out.slice(out.len - 1, out.len)) >= 0 { out = out.slice(0, out.len - 1) }
+  while out.len > 0 and ".,!?;:()[]{}«»\"'".index(out.slice(0, 1)) >= 0 { out = out.slice(1, out.len) }
+  return out
+
+F2 lnr_lemma word:str -> str ; получить лемму через настоящий порт разбора слова
+  w = F1(str(word))
+  if w == "" { return "" }
+  r = rita_port("word", {word: w})
+  lemma = str(r.get_or("lemma", ""))
+  if lemma == "" { return w }
+  return F1(lemma)
+
+F3 ln_relations d:any word:str -> list ; отношения слова из таблицы в обоих направлениях: вид, слово, связанное слово, различие и пример
+  w = F2(str(word))
+  if w == "" { return [] }
+  rows = db_query(d, "SELECT kind, word1, word2, distinction, example FROM rita_ling_n_rel WHERE word1 = ? OR word2 = ? ORDER BY id", [w, w])
+  out = []
+  for row in rows {
+  out.push({kind: str(row["kind"]), word1: str(row["word1"]), word2: str(row["word2"]), distinction: str(row["distinction"]), example: str(row["example"])})
+  }
+  return out
+
+F4 ln_rel_kind a:str b:str -> str ; вид отношения для пары по словарю отношений, направление пары не важно
+  d = db_open("Rita/var/ling.sqlite")
+  result = ""
+  if db_query(d, "SELECT name FROM sqlite_master WHERE name = 'rita_ling_n_rel'", []).len > 0 { result = F5(d, a, b) }
+  return result
+
+F5 lnr_kind d:any a:str b:str -> str ; найти вид отношения в собственной базе, сначала в прямом направлении, затем в обратном
+  left = F2(str(a))
+  right = F2(str(b))
+  if left == "" or right == "" { return "" }
+  rows = db_query(d, "SELECT kind FROM rita_ling_n_rel WHERE word1 = ? AND word2 = ? ORDER BY id LIMIT 1", [left, right])
+  if rows.len > 0 { return str(rows[0]["kind"]) }
+  rows = db_query(d, "SELECT kind FROM rita_ling_n_rel WHERE word1 = ? AND word2 = ? ORDER BY id LIMIT 1", [right, left])
+  if rows.len > 0 { return str(rows[0]["kind"]) }
+  return ""
+
+F6 lnr_code d:any unit:map -> list ; строки ассемблера отношений для слова
+  if str(unit.get_or("kind", "word")) != "word" { return [] }
+  label = str(unit.get_or("label", "w1"))
+  word = str(unit.get_or("text", ""))
+  rows = F3(d, word)
+  out = []
+  for row in rows {
+  other = str(row["word2"])
+  if str(row["word1"]) == F2(word) { other = str(row["word2"]) }
+  else { other = str(row["word1"]) }
+  out.push("REL " + label + ", " + str(row["kind"]) + ", " + other + ", " + str(row["distinction"]))
+  }
+  return out
+
+F7 m_ln_rel ctx:map -> map ; разговорный вход для отношений слова или пары слов
+  dbp = str(ctx.get_or("db", ""))
+  if dbp == "" { return {} }
+  d = db_open(dbp)
+  a = str(ctx.get_or("word", ctx.get_or("a", "")))
+  b = str(ctx.get_or("other", ctx.get_or("b", "")))
+  if b != "" { return {kind: F5(d, a, b), relations: F3(d, a), code: F6(d, {kind: "word", label: str(ctx.get_or("label", "w1")), text: a})} }
+  return {relations: F3(d, a), code: F6(d, {kind: "word", label: str(ctx.get_or("label", "w1")), text: a})}

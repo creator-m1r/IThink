@@ -1,0 +1,30 @@
+prog speak.count_noun 1  ; число и существительное в нужной форме: «5 болтов», «2 плиты»
+kind speak
+in   n:int lemma:str
+out  text:str
+reads rita_lemma rita_ending
+writes -
+budget 400 256
+        find  r1 rita_lemma lemma
+        cmp   r1 nil
+        jnz   known
+        fail  "unknown_lemma"   ; слова нет в словаре — сказать об этом, а не угадывать
+known:  call  speak.count_form n -> r2 else broken
+        load  r3 r1.paradigm
+        concat r4 r3 "/"
+        concat r4 r4 r2
+        find  r5 rita_ending r4
+        cmp   r5 nil
+        jnz   form
+        fail  "no_ending"       ; у парадигмы нет такой формы — дефект таблиц
+form:   load  r6 r1.stem
+        cmp   r6 nil
+        jnz   stem
+        fail  "no_stem"         ; у леммы не записана основа — дефект словаря
+stem:   load  r7 r5.ending
+        concat r8 r6 r7
+        tostr r9 n
+        concat text r9 " "
+        concat text text r8
+        ret
+broken: fail  "count_form_failed"

@@ -1,0 +1,9 @@
+@ mind_length.php
+F1 m_length ctx:map -> map ; длина по просьбе (план 93, 1.2.5): «коротко», «кратко», «в двух словах», «одним словом» — только первая фраза ответа
+  t = str(ctx.get_or("text", "")).lower()
+  if regex_find("(коротко|кратко|в двух словах|одним словом|в двух-трех словах|без подробностей)", t) == "" { return {} }
+  r = str(ctx.get_or("reply", ""))
+  if regex_find("^Коротко: ", r) != "" or regex_find("^[^:]{0,60}:.{40,}", t) != "" { return {} }
+  f = regex_find("^[^.!?]+[.!?]", r)
+  if f == "" or f == r { return {} }
+  return {reply: f}

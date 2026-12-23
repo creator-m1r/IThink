@@ -1,0 +1,303 @@
+@ mind_decide_heur.php
+A dc_ls
+A dc_mp
+A dc_ge
+A dc_feas
+A dc_cname
+A dc_better
+A dc_name
+A dc_utility
+A dl_say
+F1 dh_order d:any text:str task:map -> list ; порядок важности признаков: «по порядку важности: цена, время, оценка» / «сначала цена, потом время» — слова → критерии (данные rita_decide_word); затем главный, затем прочие по порядку названия
+  low = text.lower().replace("ё", "е")
+  out = []
+  m = regex_find("(по (порядку )?важности|важнее всего|сначала|в первую очередь)[^.?!;]*", low)
+  if m != "" {
+  for w in m.replace(",", " ").replace(":", " ").replace("—", " ").split(" ") {
+  t = str(w).trim()
+  if t.len >= 3 {
+  for r in db_query(d, "SELECT crit FROM rita_decide_word WHERE ? LIKE stem || '%' ORDER BY length(stem) DESC LIMIT 1", [t]) {
+  if !out.has(str(r["crit"])) and dc_ls(task["crits"]).has(str(r["crit"])) { out.push(str(r["crit"])) }
+  }
+  }
+  }
+  }
+  if str(task.get_or("main", "")) != "" {
+  rest = out
+  out = []
+  for mc in str(task.get_or("main", "")).split(",") {
+  if dc_ls(task["crits"]).has(str(mc)) and !out.has(str(mc)) { out.push(str(mc)) }
+  }
+  for c in rest {
+  if !out.has(str(c)) { out.push(str(c)) }
+  }
+  }
+  for c in dc_ls(task["crits"]) {
+  if !out.has(str(c)) { out.push(str(c)) }
+  }
+  return out
+F2 dh_bin task:map i:int c:str -> int ; бит признака x_c(i) для эвристик: есть ограничение по c — выполняет ли его; нет — не хуже середины известных значений (медианы); нет значения — Z (-1)
+  vals = dc_mp(task["vals"])
+  key = str(i) + "|" + c
+  if !vals.has(key) { return -1 }
+  v = float(vals[key])
+  hasb = false
+  okb = 1
+  for b in dc_ls(task["bounds"]) {
+  p = str(b).split("|")
+  if str(p[0]) == c {
+  hasb = true
+  lim = float(p[2])
+  if str(p[1]) == "le" and v > lim { okb = 0 }
+  if str(p[1]) == "ge" and v < lim { okb = 0 }
+  }
+  }
+  if hasb { return okb }
+  xs = []
+  for j in 0..dc_ls(task["alts"]).len {
+  kj = str(j) + "|" + c
+  if vals.has(kj) { xs.push(float(vals[kj])) }
+  }
+  xs = xs.sorted()
+  med = float(xs[int(xs.len / 2)])
+  if xs.len % 2 == 0 { med = (float(xs[int(xs.len / 2) - 1]) + float(xs[int(xs.len / 2)])) / 2.0 }
+  dirs = dc_mp(task["dirs"])
+  if str(dirs.get_or(c, "min")) == "max" {
+  if v >= med { return 1 }
+  return 0
+  }
+  if v <= med { return 1 }
+  return 0
+F3 dh_pool task:map -> list ; допустимые варианты (не отсечённые твёрдо ограничениями) — исходная маска эвристик
+  out = []
+  for i in 0..dc_ls(task["alts"]).len {
+  if dc_feas(task, i) != 0 { out.push(i) }
+  }
+  return out
+F4 dh_lex task:map order:list -> map ; лексикографическое правило: лучшие по первому признаку, среди них — по второму…; каскад шифраторов приоритета с ранним выходом; {pick, by — решивший признак}
+  pool = F3(task)
+  by = ""
+  for c in order {
+  if pool.len > 1 {
+  keep = []
+  for i in pool {
+  top = true
+  for j in pool {
+  if int(j) != int(i) and dc_ge(task, int(i), int(j), str(c)) == 0 { top = false }
+  }
+  if top { keep.push(int(i)) }
+  }
+  if keep.len > 0 and keep.len < pool.len { by = str(c) }
+  if keep.len > 0 { pool = keep }
+  }
+  }
+  if pool.len == 1 { return {pick: int(pool[0]), by: by} }
+  return {pick: -1, by: by}
+F5 dh_eba task:map order:list -> map ; удаление по признакам (Тверски, 1972): маска A ← A ∧ x_c на каждом признаке по важности; обнулилась бы — шаг отменяется; стоп при одном; {pick, steps — строки «признак|отсеянные через запятую» или «признак|-» для пропуска}
+  pool = F3(task)
+  steps = []
+  for c in order {
+  if pool.len > 1 {
+  keep = []
+  drop = []
+  for i in pool {
+  if F2(task, int(i), str(c)) == 1 { keep.push(int(i)) } else { drop.push(str(i)) }
+  }
+  if keep.len == 0 {
+  steps.push(str(c) + "|-")
+  } else {
+  if drop.len > 0 { steps.push(str(c) + "|" + drop.join(",")) }
+  pool = keep
+  }
+  }
+  }
+  if pool.len == 1 { return {pick: int(pool[0]), steps: steps} }
+  return {pick: -1, steps: steps}
+F6 dh_ttb task:map order:list -> map ; «бери лучшее» (Гигеренцер, Голдстейн): признаки по валидности; DIFF = x(a) ⊕ x(b) — первый различающий признак решает, остальные не смотрятся; для многих — маска по первому различающему, потом по следующему; {pick, cue — первый решивший признак, looked — сколько признаков смотрела}
+  pool = F3(task)
+  cue = ""
+  looked = 0
+  for c in order {
+  if pool.len > 1 {
+  looked = looked + 1
+  ones = []
+  for i in pool {
+  if F2(task, int(i), str(c)) == 1 { ones.push(int(i)) }
+  }
+  if ones.len > 0 and ones.len < pool.len {
+  if cue == "" { cue = str(c) }
+  pool = ones
+  }
+  }
+  }
+  if pool.len == 1 { return {pick: int(pool[0]), cue: cue, looked: looked} }
+  return {pick: -1, cue: cue, looked: looked}
+F7 dh_tally task:map -> map ; подсчёт доводов (tallying): T(a) = сумма битов x_c(a) без весов; единственный максимум — выбор; {pick, counts — строки «i|плюсы»}
+  pool = F3(task)
+  best = -1
+  bv = -1
+  ties = 0
+  out = []
+  for i in pool {
+  t = 0
+  for c in dc_ls(task["crits"]) {
+  if F2(task, int(i), str(c)) == 1 { t = t + 1 }
+  }
+  out.push(str(i) + "|" + str(t))
+  if t > bv {
+  best = int(i)
+  bv = t
+  ties = 0
+  } else {
+  if t == bv { ties = ties + 1 }
+  }
+  }
+  if ties > 0 { best = -1 }
+  return {pick: best, counts: out}
+F8 dh_conj task:map -> list ; конъюнктивное правило Доуза (отсев): все биты признаков равны 1 — ни одного провала
+  out = []
+  for i in 0..dc_ls(task["alts"]).len {
+  ok = true
+  for c in dc_ls(task["crits"]) {
+  if F2(task, i, str(c)) != 1 { ok = false }
+  }
+  if ok { out.push(i) }
+  }
+  return out
+F9 dh_disj task:map -> list ; дизъюнктивное правило Доуза (отбор выдающихся): хотя бы один бит равен 1 и вариант строго лучший по этому признаку
+  out = []
+  n = dc_ls(task["alts"]).len
+  for i in 0..n {
+  star = false
+  for c in dc_ls(task["crits"]) {
+  top = true
+  for j in 0..n {
+  if j != i and dc_ge(task, j, i, str(c)) != 0 { top = false }
+  }
+  if top { star = true }
+  }
+  if star { out.push(i) }
+  }
+  return out
+F10 dh_recog d:any task:map -> list ; эвристика узнавания: бит R(a) — имя варианта есть понятием в картине мира (rita_concept, голова совпадает); R(a) ∧ ¬R(b) → a
+  out = []
+  alts = dc_ls(task["alts"])
+  for i in 0..alts.len {
+  w = str(alts[i]).split(" ")[0]
+  if db_query(d, "SELECT id FROM rita_concept WHERE head = ? LIMIT 1", [str(w)]).len > 0 { out.push(i) }
+  }
+  return out
+F11 dh_tree d:any task:map tree:str -> map ; быстрое экономное дерево (данные rita_decide_tree: уровень, признак, выход на 1 и на 0 — take, drop или next): цепочка вентилей с ранним выходом; {take — принятые, path — строки «вариант|признак|выход»}
+  rows = db_query(d, "SELECT crit, on1, on0 FROM rita_decide_tree WHERE tree = ? ORDER BY lvl", [tree])
+  take = []
+  path = []
+  for i in 0..dc_ls(task["alts"]).len {
+  state = "next"
+  for r in rows {
+  if state == "next" and dc_ls(task["crits"]).has(str(r["crit"])) {
+  x = F2(task, i, str(r["crit"]))
+  if x == 1 { state = str(r["on1"]) } else { state = str(r["on0"]) }
+  if state != "next" { path.push(str(i) + "|" + str(r["crit"]) + "|" + state) }
+  }
+  }
+  if state == "take" { take.push(i) }
+  }
+  return {take: take, path: path}
+F12 dh_names task:map xs:list -> str ; имена вариантов списком
+  ws = []
+  for i in xs { ws.push(dc_name(task, int(i))) }
+  return ws.join(", ")
+F13 dh_run d:any task:map rule:str order:list -> map ; ответ по эвристике с объяснением хода: каждое правило говорит, какой признак решил и что отсеяно; «all» — все правила на одной матрице и согласны ли они; {reply, kind, pick}
+  ocn = []
+  for c in order { ocn.push(dc_cname(d, str(c))) }
+  if rule == "lex" {
+  r = F4(task, order)
+  if int(r["pick"]) < 0 { return {reply: dl_say(d, "dh.nopick").replace("{h}", dl_say(d, "dh.name.lex")), kind: "lex", pick: -1} }
+  return {reply: dl_say(d, "dh.lex").replace("{o}", ocn.join(", ")).replace("{a}", dc_name(task, int(r["pick"]))).replace("{c}", dc_cname(d, str(r["by"]))), kind: "lex", pick: int(r["pick"])}
+  }
+  if rule == "eba" {
+  r = F5(task, order)
+  st = []
+  for s in dc_ls(r["steps"]) {
+  p = str(s).split("|")
+  if str(p[1]) == "-" { st.push(dl_say(d, "dh.eba.skip").replace("{c}", dc_cname(d, str(p[0])))) } else {
+  xs = []
+  for x in str(p[1]).split(",") { xs.push(int(x)) }
+  st.push(dl_say(d, "dh.eba.step").replace("{c}", dc_cname(d, str(p[0]))).replace("{r}", F12(task, xs)))
+  }
+  }
+  if int(r["pick"]) < 0 { return {reply: dl_say(d, "dh.nopick").replace("{h}", dl_say(d, "dh.name.eba")) + " " + st.join("; "), kind: "eba", pick: -1} }
+  return {reply: dl_say(d, "dh.eba").replace("{s}", st.join("; ")).replace("{a}", dc_name(task, int(r["pick"]))), kind: "eba", pick: int(r["pick"])}
+  }
+  if rule == "take_best" {
+  r = F6(task, order)
+  if int(r["pick"]) < 0 { return {reply: dl_say(d, "dh.nopick").replace("{h}", dl_say(d, "dh.name.ttb")), kind: "take_best", pick: -1} }
+  return {reply: dl_say(d, "dh.ttb").replace("{c}", dc_cname(d, str(r["cue"]))).replace("{a}", dc_name(task, int(r["pick"]))).replace("{k}", str(int(r["looked"]))).replace("{n}", str(order.len)), kind: "take_best", pick: int(r["pick"])}
+  }
+  if rule == "tally" {
+  r = F7(task)
+  cs = []
+  for s in dc_ls(r["counts"]) {
+  p = str(s).split("|")
+  cs.push(dc_name(task, int(p[0])) + " — " + str(p[1]))
+  }
+  if int(r["pick"]) < 0 { return {reply: dl_say(d, "dh.tally.tie").replace("{r}", cs.join(", ")), kind: "tally", pick: -1} }
+  return {reply: dl_say(d, "dh.tally").replace("{r}", cs.join(", ")).replace("{a}", dc_name(task, int(r["pick"]))), kind: "tally", pick: int(r["pick"])}
+  }
+  if rule == "conj" {
+  xs = F8(task)
+  if xs.len == 0 { return {reply: dl_say(d, "dh.conj.none"), kind: "conj", pick: -1} }
+  pk = -1
+  if xs.len == 1 { pk = int(xs[0]) }
+  return {reply: dl_say(d, "dh.conj").replace("{r}", F12(task, xs)), kind: "conj", pick: pk}
+  }
+  if rule == "disj" {
+  xs = F9(task)
+  pk = -1
+  if xs.len == 1 { pk = int(xs[0]) }
+  return {reply: dl_say(d, "dh.disj").replace("{r}", F12(task, xs)), kind: "disj", pick: pk}
+  }
+  if rule == "recog" {
+  xs = F10(d, task)
+  if xs.len == 1 { return {reply: dl_say(d, "dh.recog").replace("{a}", dc_name(task, int(xs[0]))), kind: "recog", pick: int(xs[0])} }
+  return {reply: dl_say(d, "dh.recog.no"), kind: "recog", pick: -1}
+  }
+  if rule == "tree" {
+  r = F11(d, task, "default")
+  st = []
+  for s in dc_ls(r["path"]) {
+  p = str(s).split("|")
+  st.push(dc_name(task, int(p[0])) + ": " + dc_cname(d, str(p[1])) + " → " + dl_say(d, "dh.tree." + str(p[2])))
+  }
+  xs = dc_ls(r["take"])
+  pk = -1
+  if xs.len == 1 { pk = int(xs[0]) }
+  return {reply: dl_say(d, "dh.tree").replace("{s}", st.join("; ")).replace("{r}", F12(task, xs)), kind: "tree", pick: pk}
+  }
+  if rule == "utility" {
+  r = dc_utility(task, order)
+  if int(r["pick"]) < 0 { return {reply: dl_say(d, "dh.nopick").replace("{h}", dl_say(d, "dh.name.util")), kind: "utility", pick: -1} }
+  return {reply: dl_say(d, "dh.util").replace("{o}", ocn.join(", ")).replace("{a}", dc_name(task, int(r["pick"]))), kind: "utility", pick: int(r["pick"])}
+  }
+  rs = []
+  picks = []
+  for h in ["lex", "eba", "take_best", "tally", "utility"] {
+  pk = -1
+  if h == "lex" { pk = int(F4(task, order)["pick"]) }
+  if h == "eba" { pk = int(F5(task, order)["pick"]) }
+  if h == "take_best" { pk = int(F6(task, order)["pick"]) }
+  if h == "tally" { pk = int(F7(task)["pick"]) }
+  if h == "utility" { pk = int(dc_utility(task, order)["pick"]) }
+  nm = dl_say(d, "dh.short." + str(h))
+  if pk >= 0 {
+  rs.push(nm + " — " + dc_name(task, pk))
+  if !picks.has(pk) { picks.push(pk) }
+  } else { rs.push(nm + " — " + dl_say(d, "dh.undecided")) }
+  }
+  tail = dl_say(d, "dh.all.split")
+  pk = -1
+  if picks.len == 1 {
+  pk = int(picks[0])
+  tail = dl_say(d, "dh.all.same").replace("{a}", dc_name(task, pk))
+  }
+  return {reply: dl_say(d, "dh.all").replace("{o}", ocn.join(", ")).replace("{r}", rs.join("; ")) + " " + tail, kind: "all", pick: pk}

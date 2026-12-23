@@ -1,0 +1,106 @@
+-- Строительство и архитектура, задача 2 раунда 21: узлы, процессы, машины и инструмент.
+-- Метка строк — source = 'world:construction/350'. Договор — Rita/docs/24-WORLD-DOMAINS.md, раздел 7.
+-- Сведения: Большая российская энциклопедия, статьи «Ростверк», «Перекрытие», «Лестница»,
+-- «Лесá строительные», «Котлован», «Геодезическая разбивка»; СП 45.13330.2017,
+-- СП 70.13330.2012 и учебник «Технология» для основной школы, раздел «Строительство».
+
+DELETE FROM rita_concept WHERE source = 'world:construction/350';
+DELETE FROM rita_relation WHERE source = 'world:construction/350';
+DELETE FROM rita_essence WHERE source = 'world:construction/350';
+DELETE FROM rita_domain_member WHERE source = 'world:construction/350';
+
+REPLACE INTO rita_concept (id, class, head, mods, tail, gender, status, source, rev, note_ru) VALUES
+  ('obj:construction_pile_cap', 'object', 'ростверк', '', '', 'm', 'kb', 'world:construction/350', 'kb', NULL),
+  ('obj:construction_floor_slab', 'object', 'перекрытие', 'плитный', '', 'n', 'kb', 'world:construction/350', 'kb', NULL),
+  ('obj:construction_stair_flight', 'object', 'марш', 'лестничный', '', 'm', 'kb', 'world:construction/350', 'kb', NULL),
+  ('obj:construction_skylight', 'object', 'фонарь', 'зенитный', '', 'm', 'kb', 'world:construction/350', 'kb', NULL),
+  ('obj:construction_chimney', 'object', 'труба', 'дымовой', '', 'f', 'kb', 'world:construction/350', 'kb', NULL),
+  ('obj:construction_elevator_shaft', 'object', 'шахта', 'лифтовый', '', 'f', 'kb', 'world:construction/350', 'kb', NULL),
+  ('obj:construction_scaffold', 'object', 'леса', 'строительный', '', 'pl', 'kb', 'world:construction/350', 'kb', NULL),
+  ('obj:construction_screed', 'object', 'стяжка', 'строительный', '', 'f', 'kb', 'world:construction/350', 'kb', NULL),
+  ('obj:construction_excavation', 'object', 'котлован', 'строительный', '', 'm', 'kb', 'world:construction/350', 'kb', NULL),
+  ('obj:construction_trench', 'object', 'траншея', 'строительный', '', 'f', 'kb', 'world:construction/350', 'kb', NULL),
+  ('obj:construction_surveying', 'object', 'разбивка', 'геодезический', '', 'f', 'kb', 'world:construction/350', 'kb', NULL),
+  ('obj:construction_site_plan', 'object', 'план', 'генеральный', '', 'm', 'kb', 'world:construction/350', 'kb', NULL),
+  ('obj:construction_pile_driver', 'object', 'установка', 'копровый', '', 'f', 'kb', 'world:construction/350', 'kb', NULL),
+  ('obj:construction_concrete_mixer', 'object', 'смеситель', 'бетонный', '', 'm', 'kb', 'world:construction/350', 'kb', NULL),
+  ('obj:construction_vibrator', 'object', 'вибратор', 'строительный', '', 'm', 'kb', 'world:construction/350', 'kb', NULL),
+  ('obj:construction_insulation_layer', 'object', 'слой', 'теплоизоляционный', '', 'm', 'kb', 'world:construction/350', 'kb', NULL),
+  ('obj:construction_fire_partition', 'object', 'перегородка', 'противопожарный', '', 'f', 'kb', 'world:construction/350', 'kb', NULL),
+  ('obj:construction_seismic_joint', 'object', 'шов', 'сейсмический', '', 'm', 'kb', 'world:construction/350', 'kb', NULL);
+
+REPLACE INTO rita_relation (subj, rel, obj, qty, n, status, source, rev) VALUES
+  ('obj:construction_pile_cap', 'is_a', 'obj:building_part', NULL, 1, 'kb', 'world:construction/350', 'kb'),
+  ('obj:construction_floor_slab', 'is_a', 'obj:building_part', NULL, 1, 'kb', 'world:construction/350', 'kb'),
+  ('obj:construction_stair_flight', 'is_a', 'obj:building_part', NULL, 1, 'kb', 'world:construction/350', 'kb'),
+  ('obj:construction_skylight', 'is_a', 'obj:building_part', NULL, 1, 'kb', 'world:construction/350', 'kb'),
+  ('obj:construction_chimney', 'is_a', 'obj:building_part', NULL, 1, 'kb', 'world:construction/350', 'kb'),
+  ('obj:construction_elevator_shaft', 'is_a', 'obj:building_part', NULL, 1, 'kb', 'world:construction/350', 'kb'),
+  ('obj:construction_scaffold', 'is_a', 'obj:building_part', NULL, 1, 'kb', 'world:construction/350', 'kb'),
+  ('obj:construction_screed', 'is_a', 'obj:building_part', NULL, 1, 'kb', 'world:construction/350', 'kb'),
+  ('obj:construction_excavation', 'is_a', 'obj:place', NULL, 1, 'kb', 'world:construction/350', 'kb'),
+  ('obj:construction_trench', 'is_a', 'obj:place', NULL, 1, 'kb', 'world:construction/350', 'kb'),
+  ('obj:construction_surveying', 'is_a', 'obj:activity', NULL, 1, 'kb', 'world:construction/350', 'kb'),
+  ('obj:construction_site_plan', 'is_a', 'obj:notion', NULL, 1, 'kb', 'world:construction/350', 'kb'),
+  ('obj:construction_pile_driver', 'is_a', 'obj:machine', NULL, 1, 'kb', 'world:construction/350', 'kb'),
+  ('obj:construction_concrete_mixer', 'is_a', 'obj:machine', NULL, 1, 'kb', 'world:construction/350', 'kb'),
+  ('obj:construction_vibrator', 'is_a', 'obj:tool', NULL, 1, 'kb', 'world:construction/350', 'kb'),
+  ('obj:construction_insulation_layer', 'is_a', 'obj:building_part', NULL, 1, 'kb', 'world:construction/350', 'kb'),
+  ('obj:construction_fire_partition', 'is_a', 'obj:building_part', NULL, 1, 'kb', 'world:construction/350', 'kb'),
+  ('obj:construction_seismic_joint', 'is_a', 'obj:building_part', NULL, 1, 'kb', 'world:construction/350', 'kb'),
+  ('obj:construction_pile_cap', 'part_of', 'obj:building', NULL, 1, 'kb', 'world:construction/350', 'kb'),
+  ('obj:construction_floor_slab', 'part_of', 'obj:building', NULL, 2, 'kb', 'world:construction/350', 'kb'),
+  ('obj:construction_stair_flight', 'part_of', 'obj:stairwell', NULL, 1, 'kb', 'world:construction/350', 'kb'),
+  ('obj:construction_skylight', 'part_of', 'obj:roofing', NULL, 1, 'kb', 'world:construction/350', 'kb'),
+  ('obj:construction_chimney', 'part_of', 'obj:building', NULL, 3, 'kb', 'world:construction/350', 'kb'),
+  ('obj:construction_elevator_shaft', 'part_of', 'obj:building', NULL, 4, 'kb', 'world:construction/350', 'kb'),
+  ('obj:construction_scaffold', 'used_for', 'act:build_houses', NULL, 1, 'kb', 'world:construction/350', 'kb'),
+  ('obj:construction_screed', 'part_of', 'obj:building', NULL, 5, 'kb', 'world:construction/350', 'kb'),
+  ('obj:construction_surveying', 'used_for', 'act:measure', NULL, 1, 'kb', 'world:construction/350', 'kb'),
+  ('obj:construction_site_plan', 'used_for', 'act:design', NULL, 1, 'kb', 'world:construction/350', 'kb'),
+  ('obj:construction_pile_driver', 'used_for', 'act:build_houses', NULL, 2, 'kb', 'world:construction/350', 'kb'),
+  ('obj:construction_concrete_mixer', 'used_for', 'act:build_houses', NULL, 3, 'kb', 'world:construction/350', 'kb'),
+  ('obj:construction_vibrator', 'used_for', 'act:build_houses', NULL, 4, 'kb', 'world:construction/350', 'kb'),
+  ('obj:construction_insulation_layer', 'part_of', 'obj:building', NULL, 6, 'kb', 'world:construction/350', 'kb'),
+  ('obj:construction_fire_partition', 'part_of', 'obj:building', NULL, 7, 'kb', 'world:construction/350', 'kb'),
+  ('obj:construction_seismic_joint', 'part_of', 'obj:building', NULL, 8, 'kb', 'world:construction/350', 'kb');
+
+REPLACE INTO rita_essence (concept, n, kind, rel, obj, note_ru, source) VALUES
+  ('obj:construction_pile_cap', 1, 'essential', 'is_a', 'obj:building_part', 'ростверк — конструкция, объединяющая оголовки свай и передающая на них нагрузку здания', 'world:construction/350'),
+  ('obj:construction_floor_slab', 1, 'essential', 'is_a', 'obj:building_part', 'плитное перекрытие — горизонтальный несущий элемент, разделяющий этажи здания', 'world:construction/350'),
+  ('obj:construction_stair_flight', 1, 'essential', 'is_a', 'obj:building_part', 'лестничный марш — наклонная часть лестницы с рядом ступеней между площадками', 'world:construction/350'),
+  ('obj:construction_skylight', 1, 'essential', 'is_a', 'obj:building_part', 'зенитный фонарь — светопрозрачная конструкция в покрытии здания для верхнего освещения', 'world:construction/350'),
+  ('obj:construction_chimney', 1, 'essential', 'is_a', 'obj:building_part', 'дымовая труба — вертикальный канал для отвода продуктов сгорания наружу', 'world:construction/350'),
+  ('obj:construction_elevator_shaft', 1, 'essential', 'is_a', 'obj:building_part', 'лифтовая шахта — вертикальное пространство здания, в котором движется кабина лифта', 'world:construction/350'),
+  ('obj:construction_scaffold', 1, 'essential', 'is_a', 'obj:building_part', 'строительные леса — временная многоярусная конструкция для размещения рабочих и материалов', 'world:construction/350'),
+  ('obj:construction_screed', 1, 'essential', 'is_a', 'obj:building_part', 'строительная стяжка — выравнивающий слой пола, уложенный по основанию', 'world:construction/350'),
+  ('obj:construction_excavation', 1, 'essential', 'is_a', 'obj:place', 'строительный котлован — выемка в грунте для устройства подземной части здания', 'world:construction/350'),
+  ('obj:construction_trench', 1, 'essential', 'is_a', 'obj:place', 'строительная траншея — длинная узкая выемка в грунте для фундамента или подземной сети', 'world:construction/350'),
+  ('obj:construction_surveying', 1, 'essential', 'is_a', 'obj:activity', 'геодезическая разбивка — перенос проектных осей и отметок здания на местность', 'world:construction/350'),
+  ('obj:construction_site_plan', 1, 'essential', 'is_a', 'obj:notion', 'генеральный план — чертёж размещения зданий, дорог, сетей и благоустройства на участке', 'world:construction/350'),
+  ('obj:construction_pile_driver', 1, 'essential', 'is_a', 'obj:machine', 'копровая установка — машина для подъёма и погружения свай в грунт', 'world:construction/350'),
+  ('obj:construction_concrete_mixer', 1, 'essential', 'is_a', 'obj:machine', 'бетонный смеситель — машина для перемешивания компонентов бетонной смеси', 'world:construction/350'),
+  ('obj:construction_vibrator', 1, 'essential', 'is_a', 'obj:tool', 'строительный вибратор — инструмент для уплотнения бетонной смеси колебаниями', 'world:construction/350'),
+  ('obj:construction_insulation_layer', 1, 'essential', 'is_a', 'obj:building_part', 'теплоизоляционный слой — часть ограждающей конструкции, уменьшающая передачу тепла', 'world:construction/350'),
+  ('obj:construction_fire_partition', 1, 'essential', 'is_a', 'obj:building_part', 'противопожарная перегородка — ограждающая конструкция, ограничивающая распространение огня и дыма', 'world:construction/350'),
+  ('obj:construction_seismic_joint', 1, 'essential', 'is_a', 'obj:building_part', 'сейсмический шов — промежуток, разделяющий части здания для уменьшения передачи сейсмических деформаций', 'world:construction/350');
+
+REPLACE INTO rita_domain_member (domain, concept, source) VALUES
+  ('dom:technology.construction', 'obj:construction_pile_cap', 'world:construction/350'),
+  ('dom:technology.construction', 'obj:construction_floor_slab', 'world:construction/350'),
+  ('dom:technology.construction', 'obj:construction_stair_flight', 'world:construction/350'),
+  ('dom:technology.construction', 'obj:construction_skylight', 'world:construction/350'),
+  ('dom:technology.construction', 'obj:construction_chimney', 'world:construction/350'),
+  ('dom:technology.construction', 'obj:construction_elevator_shaft', 'world:construction/350'),
+  ('dom:technology.construction', 'obj:construction_scaffold', 'world:construction/350'),
+  ('dom:technology.construction', 'obj:construction_screed', 'world:construction/350'),
+  ('dom:technology.construction', 'obj:construction_excavation', 'world:construction/350'),
+  ('dom:technology.construction', 'obj:construction_trench', 'world:construction/350'),
+  ('dom:technology.construction', 'obj:construction_surveying', 'world:construction/350'),
+  ('dom:technology.construction', 'obj:construction_site_plan', 'world:construction/350'),
+  ('dom:technology.construction', 'obj:construction_pile_driver', 'world:construction/350'),
+  ('dom:technology.construction', 'obj:construction_concrete_mixer', 'world:construction/350'),
+  ('dom:technology.construction', 'obj:construction_vibrator', 'world:construction/350'),
+  ('dom:technology.construction', 'obj:construction_insulation_layer', 'world:construction/350'),
+  ('dom:technology.construction', 'obj:construction_fire_partition', 'world:construction/350'),
+  ('dom:technology.construction', 'obj:construction_seismic_joint', 'world:construction/350');

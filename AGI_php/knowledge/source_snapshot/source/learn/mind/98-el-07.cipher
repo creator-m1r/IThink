@@ -1,0 +1,23 @@
+@ mind_el_ground.php
+
+F1 el_ground_signal signal:any -> str ; привести общий сигнал к 0, 1 или Z
+  s = str(signal).upper().trim()
+  if s == "1" or s == "TRUE" { return "1" }
+  if s == "0" or s == "FALSE" { return "0" }
+  return "Z"
+
+F2 el_ground_key d:any domain:str alias:str -> str ; общий провод: локальное имя сигнала → каноническое имя
+  raw = str(alias).trim()
+  rows = db_query(d, "SELECT canonical FROM rita_el_ground WHERE (domain = ? OR domain = 'common') AND lower(alias) = lower(?) ORDER BY domain DESC", [domain, raw])
+  if rows.len > 0 { return str(rows[0]["canonical"]) }
+  return raw
+
+F3 el_ground d:any domain:str signals:map -> map ; соединить карту сигналов с общим словарём; конфликт значений становится Z
+  out = {}
+  for alias in signals.keys() {
+  name = F2(d, domain, str(alias))
+  value = F1(signals[alias])
+  if out.has(name) and str(out[name]) != value { out[name] = "Z" }
+  else { out[name] = value }
+  }
+  return out

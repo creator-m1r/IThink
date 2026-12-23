@@ -1,0 +1,49 @@
+@ wlearn_read.php
+A l_advice
+F1 w_known chapter:str db:str -> str ; известные понятия, чьи названия встречаются в главе: учитель берёт из них род и связи
+  d = db_open(db)
+  t = read_text(chapter).lower()
+  for c in [".", ",", ";", ":", "—", "(", ")", "«", "»", "\n", "!", "?"] {
+  t = t.replace(c, " ")
+  }
+  seen = {}
+  out = "Известные понятия (адрес — название):\n"
+  n = 0
+  for w in t.split(" ") {
+  if w.len >= 4 and !seen.has(w) and n < 120 {
+  seen[w] = 1.0
+  stem = regex_find("^.{4,}?(?=.{1,2}$)", w)
+  if stem == "" { stem = w }
+  for r in db_query(d, "SELECT id, head FROM rita_concept WHERE id LIKE 'obj:%' AND (head = ? OR head LIKE ?) LIMIT 3", [w, stem + "%"]) {
+  out = out + str(r["id"]) + " — " + str(r["head"]) + "\n"
+  n += 1
+  }
+  }
+  }
+  return out
+F2 w_propose chapter:str fails:str db:str rules:str -> str ; спросить учителя строго по схеме: род и второе понятие связи — только выбор из известных рядом с главой, название — кириллицей, вид связи — из словаря; уроки прошлых ошибок (Reflexion)
+  prompt = "Глава учебника:\n" + read_text(chapter) + "\n\n" + F1(chapter, db) + "\nВопросы главы, на которые Рита пока отвечает неверно:\n" + fails + "\n\n" + read_text(rules) + "\n\n" + l_advice(8)
+  return ask_model_json("Ты — учитель. Отвечай только JSON по схеме.", prompt, F4(F3(chapter, db)))
+F3 w_known_ids chapter:str db:str -> list ; адреса известных понятий рядом с главой — перечень для выбора рода и связей
+  d = db_open(db)
+  t = read_text(chapter).lower()
+  for c in [".", ",", ";", ":", "—", "(", ")", "«", "»", "\n", "!", "?"] {
+  t = t.replace(c, " ")
+  }
+  ids = []
+  for w in t.split(" ") {
+  if w.len >= 4 and ids.len < 120 {
+  stem = regex_find("^.{4,}?(?=.{1,2}$)", w)
+  if stem == "" { stem = w }
+  for r in db_query(d, "SELECT id FROM rita_concept WHERE id LIKE 'obj:%' AND (head = ? OR head LIKE ?) LIMIT 3", [w, stem + "%"]) {
+  if !ids.has(str(r["id"])) { ids.push(str(r["id"])) }
+  }
+  }
+  }
+  for g in ["obj:object", "obj:place", "obj:phenomenon", "obj:process", "obj:living", "obj:substance", "obj:part_notion", "obj:device", "obj:property"] {
+  if !ids.has(g) { ids.push(g) }
+  }
+  return ids
+F4 w_schema ids:list -> str ; JSON-схема перевода главы: понятия (адрес, название кириллицей, род m/f/n, род-понятие из перечня, суть) и связи (вид из словаря, второе понятие из перечня)
+  e = json_encode(ids)
+  return "{\"type\":\"object\",\"properties\":{\"concept\":{\"type\":\"array\",\"maxItems\":6,\"items\":{\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"string\",\"pattern\":\"^obj:[a-z][a-z0-9_]*$\"},\"head\":{\"type\":\"string\",\"pattern\":\"^[а-яё][а-яё -]*[а-яё]$\"},\"gender\":{\"type\":\"string\",\"enum\":[\"m\",\"f\",\"n\"]},\"is_a\":{\"type\":\"string\",\"enum\":" + e + "},\"essence\":{\"type\":\"string\",\"minLength\":20,\"maxLength\":300}},\"required\":[\"id\",\"head\",\"gender\",\"is_a\",\"essence\"],\"additionalProperties\":false}},\"relation\":{\"type\":\"array\",\"maxItems\":12,\"items\":{\"type\":\"object\",\"properties\":{\"subj\":{\"type\":\"string\",\"pattern\":\"^obj:[a-z][a-z0-9_]*$\"},\"rel\":{\"type\":\"string\",\"enum\":[\"made_of\",\"lives_in\",\"has_part\",\"part_of\",\"used_for\",\"needs\",\"has_quality\"]},\"obj\":{\"type\":\"string\",\"enum\":" + e + "}},\"required\":[\"subj\",\"rel\",\"obj\"],\"additionalProperties\":false}}},\"required\":[\"concept\",\"relation\"],\"additionalProperties\":false}"

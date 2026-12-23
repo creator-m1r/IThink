@@ -1,0 +1,29 @@
+-- Генетика, задача lw-genetics-36: полезные числа и поздние этапы истории области.
+-- Метка строк — source = 'world:genetics/560'.
+-- Источники: Campbell Biology, 12th ed.; OpenStax Biology 2e; Alberts et al., Molecular Biology of the Cell, 7th ed.; NHGRI.
+
+DELETE FROM rita_measure WHERE source LIKE 'world:genetics/560%';
+DELETE FROM rita_history WHERE source LIKE 'world:genetics/560%';
+
+REPLACE INTO rita_measure (concept, param, title_ru, num, den, unit, note_ru, status, source) VALUES
+  ('obj:genetic_code', 'codon_amino_acid_count_560', 'число аминокислот, кодируемых стандартным кодом', 20, 1, 'аминокислот', 'стандартный генетический код кодирует двадцать основных аминокислот', 'kb', 'world:genetics/560 — Campbell Biology, 12th ed., раздел «The Genetic Code»'),
+  ('obj:genetic_code', 'sense_codon_count_560', 'число смысловых кодонов', 61, 1, 'кодон', 'в стандартном коде шестьдесят один кодон задаёт аминокислоту', 'kb', 'world:genetics/560 — OpenStax Biology 2e, раздел «RNA and Protein Synthesis»'),
+  ('obj:genetic_code', 'stop_codon_count_560', 'число стоп-кодонов', 3, 1, 'кодон', 'три кодона стандартного генетического кода завершают трансляцию', 'kb', 'world:genetics/560 — OpenStax Biology 2e, раздел «RNA and Protein Synthesis»'),
+  ('obj:chromosome', 'human_chromosome_pair_count_560', 'число пар хромосом человека', 23, 1, 'пара', 'в диплоидном наборе человека двадцать три пары хромосом', 'kb', 'world:genetics/560 — OpenStax Biology 2e, раздел «The Chromosomal Basis of Inheritance»'),
+  ('obj:chromosome', 'human_autosome_count_560', 'число аутосом человека', 44, 1, 'хромосома', 'в диплоидном наборе человека сорок четыре хромосомы являются аутосомами', 'kb', 'world:genetics/560 — OpenStax Biology 2e, раздел «The Chromosomal Basis of Inheritance»'),
+  ('obj:chromosome', 'human_sex_chromosome_count_560', 'число половых хромосом человека', 2, 1, 'хромосома', 'в диплоидном наборе человека две хромосомы относятся к половым', 'kb', 'world:genetics/560 — OpenStax Biology 2e, раздел «The Chromosomal Basis of Inheritance»'),
+  ('obj:dna', 'dna_base_pair_distance_560', 'расстояние между соседними парами оснований ДНК', 34, 100, 'нм', 'расстояние между соседними парами оснований в двойной спирали ДНК примерно равно ноль целых тридцати четырём нанометра', 'kb', 'world:genetics/560 — Alberts et al., Molecular Biology of the Cell, 7th ed., раздел «The Structure of DNA»'),
+  ('obj:dna', 'dna_base_diameter_560', 'диаметр двойной спирали ДНК', 2, 1, 'нм', 'диаметр двойной спирали ДНК примерно равен двум нанометрам', 'kb', 'world:genetics/560 — Alberts et al., Molecular Biology of the Cell, 7th ed., раздел «The Structure of DNA»'),
+  ('obj:genome', 'human_genome_protein_coding_fraction_560', 'доля белок-кодирующих последовательностей генома человека', 15, 1000, '%', 'белок-кодирующие экзоны занимают примерно полтора процента генома человека', 'kb', 'world:genetics/560 — National Human Genome Research Institute, «Human Genome»'),
+  ('obj:gene', 'human_gene_count_560', 'примерное число генов человека', 20000, 1, 'ген', 'в геноме человека около двадцати тысяч белок-кодирующих генов', 'kb', 'world:genetics/560 — National Human Genome Research Institute, «Human Genome»'),
+  ('obj:genome_sequencing', 'human_genome_project_year_count_560', 'продолжительность проекта «Геном человека»', 13, 1, 'год', 'международный проект «Геном человека» проходил с 1990 по 2003 год', 'kb', 'world:genetics/560 — National Human Genome Research Institute, «Human Genome Project»'),
+  ('obj:mutation', 'human_de_novo_variant_count_560', 'примерное число новых вариантов у ребёнка', 60, 1, 'вариант', 'у ребёнка обычно обнаруживают несколько десятков новых однонуклеотидных вариантов', 'kb', 'world:genetics/560 — Campbell Biology, 12th ed., раздел «Mutations»'),
+  ('obj:replication', 'replication_error_rate_560', 'частота ошибки репликации после исправления', 1, 1000000000, 'ошибка на пару оснований', 'после исправления ошибок частота ошибки репликации может быть около одной на миллиард пар оснований', 'kb', 'world:genetics/560 — Alberts et al., Molecular Biology of the Cell, 7th ed., раздел «DNA Replication»');
+
+REPLACE INTO rita_history (domain, n, year, when_ru, note_ru, concept, source) VALUES
+  ('dom:science.biology.genetics', 51, 2026, 'в 2026 году', 'В 2026 году пангеномные ресурсы продолжили добавлять разнообразные последовательности человеческих популяций.', 'obj:genome', 'world:genetics/560 — Human Pangenome Reference Consortium, материалы о пангеноме'),
+  ('dom:science.biology.genetics', 52, 2026, 'в 2026 году', 'В 2026 году чтение длинных фрагментов продолжило улучшать сборку повторяющихся участков генома.', 'obj:genome_sequencing', 'world:genetics/560 — National Human Genome Research Institute, материалы о секвенировании генома'),
+  ('dom:science.biology.genetics', 53, 2026, 'в 2026 году', 'В 2026 году исследования регуляторных участков продолжили уточнять управление активностью генов.', 'obj:gene_regulation', 'world:genetics/560 — Alberts et al., Molecular Biology of the Cell, 7th ed., материалы о регуляции генов'),
+  ('dom:science.biology.genetics', 54, 2026, 'в 2026 году', 'В 2026 году популяционные базы вариантов продолжили объединять данные о генетическом разнообразии.', 'obj:genetic_variant', 'world:genetics/560 — National Human Genome Research Institute, материалы о генетических вариантах'),
+  ('dom:science.biology.genetics', 55, 2026, 'в 2026 году', 'В 2026 году методы редактирования генома продолжили оценивать точность и побочные изменения последовательности.', 'obj:gene_editing', 'world:genetics/560 — National Human Genome Research Institute, материалы о редактировании генома'),
+  ('dom:science.biology.genetics', 56, 2026, 'в 2026 году', 'В 2026 году одноклеточные методы продолжили связывать варианты активности генов с типами клеток.', 'obj:gene', 'world:genetics/560 — Alberts et al., Molecular Biology of the Cell, 7th ed., материалы о генах и клетках');

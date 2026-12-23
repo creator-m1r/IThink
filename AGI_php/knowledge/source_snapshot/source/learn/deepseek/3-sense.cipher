@@ -1,0 +1,98 @@
+@ ds_sense.php
+F1 ds_bytemap -> list ; соответствие байт → символ словаря byte-level BPE (как в GPT-2): печатные байты — сами собой, остальные — 256 + номер по порядку
+  m = []
+  for b in 0..256 { m.push(-1) }
+  for b in 33..127 { m[b] = b }
+  for b in 161..173 { m[b] = b }
+  for b in 174..256 { m[b] = b }
+  n = 0
+  for b in 0..256 {
+  if m[b] < 0 {
+  m[b] = 256 + n
+  n += 1
+  }
+  }
+  return m
+F2 ds_to_vocab word:str -> str ; слово → запись в словаре модели: каждый байт UTF-8 своим символом
+  m = F1()
+  res = ""
+  for b in u8_list(word) { res += chr_u(m[b]) }
+  return res
+F3 ds_from_vocab tok:str -> str ; запись словаря → обычный текст: символы обратно в байты
+  m = F1()
+  back = {}
+  for b in 0..256 { back[str(m[b])] = b }
+  bs = []
+  for ch in tok.chars() {
+  k = str(ord_u(ch))
+  if back.has(k) { bs.push(back[k]) }
+  }
+  return bytes_str(bs)
+F4 ds_word_id out:str word:str -> int ; номер слова в словаре: сначала с пробелом впереди (так слово стоит в тексте), затем без него; нет — -1
+  d = db_open(out + "/ds.sqlite")
+  for w in [" " + word, word] {
+  r = db_query(d, "SELECT id FROM ds_vocab WHERE token = ?", [F2(w)])
+  if r.len > 0 { return int(r[0]["id"]) }
+  }
+  return -1
+F5 ds_near out:str id:int k:int -> list ; смысловые соседи слова: косинус вектора его нейрона вложений со всеми 129 280 нейронами вложений из базы знаний; итог — [номер, сходство, …] по убыванию
+  cat = db_query(db_open(out + "/ds.sqlite"), "SELECT db FROM ds_part WHERE name = ?", ["model.embed_tokens"])
+  know = db_open(out + "/" + str(cat[0]["db"]))
+  base = bf16_floats(str(db_query(know, "SELECT w FROM ds_neuron WHERE part = ? AND idx = ?", ["model.embed_tokens", id])[0]["w"]))
+  bn = 0.0
+  for v in base { bn += v * v }
+  bn = sqrt(bn)
+  top = []
+  for r in db_query(know, "SELECT idx, w FROM ds_neuron WHERE part = ? ORDER BY idx", ["model.embed_tokens"]) {
+  vec = bf16_floats(str(r["w"]))
+  dot = 0.0
+  nn = 0.0
+  for j in 0..vec.len {
+  dot += vec[j] * base[j]
+  nn += vec[j] * vec[j]
+  }
+  sim = 0.0
+  if nn > 0.0 { sim = dot / (sqrt(nn) * bn) }
+  if top.len < 2 * k or sim > top[top.len - 1] {
+  top.push(int(r["idx"]))
+  top.push(sim)
+  p = top.len - 2
+  while p >= 2 and top[p + 1] > top[p - 1] {
+  ti = top[p - 2]
+  ts = top[p - 1]
+  top[p - 2] = top[p]
+  top[p - 1] = top[p + 1]
+  top[p] = ti
+  top[p + 1] = ts
+  p -= 2
+  }
+  if top.len > 2 * k {
+  top.pop()
+  top.pop()
+  }
+  }
+  }
+  return top
+F6 ds_sense out:str words:list k:int -> str ; для каждого слова — k ближайших по смыслу в таблице вложений модели; связи «слово — близко к — слово» пишутся в ds_sense (источник embed)
+  d = db_open(out + "/ds.sqlite")
+  db_exec(d, "CREATE TABLE IF NOT EXISTS ds_sense (a INTEGER, b INTEGER, rel TEXT, score REAL, source TEXT, PRIMARY KEY (a, b, rel, source))", [])
+  res = ""
+  for w in words {
+  id = F4(out, str(w))
+  if id < 0 {
+  res += str(w) + ": нет в словаре\n"
+  } else {
+  near = F5(out, id, k + 1)
+  line = str(w) + " →"
+  for i in 0..near.len // 2 {
+  b = int(near[2 * i])
+  if b != id {
+  db_exec(d, "REPLACE INTO ds_sense (a, b, rel, score, source) VALUES (?, ?, 'near', ?, 'embed')", [id, b, near[2 * i + 1]])
+  tk = db_query(d, "SELECT token FROM ds_vocab WHERE id = ?", [b])
+  line += " " + F3(str(tk[0]["token"])).trim() + " (" + str(round(near[2 * i + 1] * 100)) + ")"
+  }
+  }
+  res += line + "\n"
+  }
+  }
+  return res

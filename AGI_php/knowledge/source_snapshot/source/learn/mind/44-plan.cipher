@@ -1,0 +1,56 @@
+@ mind_plan.php
+F1 pl_goal text:str -> str ; цель из просьбы о плане: «составь план: X», «как сделать X», «с чего начать X», «по шагам: X»
+  t = text.trim().replace("?", "").trim()
+  m = regex_find("^(?i)(составь|напиши|сделай|придумай|дай) (мне )?(план|пошаговый план|шаги)( (как|для|по))?:?\\s*", t)
+  if m == "" { m = regex_find("^(?i)(как (мне )?(сделать|построить|собрать|изготовить|приготовить|организовать|научиться)|с чего начать|по шагам:?)\\s*", t) }
+  if m == "" { return "" }
+  return t.slice(m.len, t.len).trim()
+T F1("Составь план: построить сарай") = "построить сарай"
+T F1("как сделать скворечник") = "скворечник"
+T F1("что такое план") = ""
+F2 pl_steps d:any goal:str -> list ; шаги плана (по образцу Plan-and-Execute: цель → подзадачи с исполнением): предмет цели в картине мира — что нужно (needs), из каких частей (has_part), из чего сделан (made_of), чем делают (uses_tool); затем сборка и проверка; предмета нет — общий инженерный порядок
+  ws = goal.lower().split(" ")
+  obj = ""
+  for w in ws {
+  if obj == "" and str(w).len >= 4 {
+  m = rita_port("morph", {word: str(w)})
+  l = str(m.get_or("lemma", w))
+  r = db_query(d, "SELECT id FROM rita_concept WHERE head = ? AND id LIKE 'obj:%' ORDER BY (SELECT count(*) FROM rita_relation WHERE subj = rita_concept.id) DESC LIMIT 1", [l])
+  if r.len > 0 and db_query(d, "SELECT 1 FROM rita_relation WHERE subj = ? AND rel IN ('has_part', 'made_of', 'needs') LIMIT 1", [str(r[0]["id"])]).len > 0 { obj = str(r[0]["id"]) }
+  }
+  }
+  steps = ["Уточнить цель и условия: для чего, размеры, сроки, бюджет."]
+  if obj != "" {
+  hd = db_query(d, "SELECT head FROM rita_concept WHERE id = ?", [obj])[0]["head"]
+  nd = []
+  for r in db_query(d, "SELECT p.head FROM rita_relation x JOIN rita_concept p ON p.id = x.obj WHERE x.subj = ? AND x.rel = 'needs' LIMIT 5", [obj]) { nd.push(str(r["head"])) }
+  mt = []
+  for r in db_query(d, "SELECT p.head FROM rita_relation x JOIN rita_concept p ON p.id = x.obj WHERE x.subj = ? AND x.rel IN ('made_of', 'made_from') LIMIT 5", [obj]) { mt.push(str(r["head"])) }
+  pt = []
+  for r in db_query(d, "SELECT p.head FROM rita_relation x JOIN rita_concept p ON p.id = x.obj WHERE x.subj = ? AND x.rel = 'has_part' ORDER BY x.n LIMIT 8", [obj]) { pt.push(str(r["head"])) }
+  tl = []
+  for r in db_query(d, "SELECT DISTINCT p.head FROM rita_relation x JOIN rita_concept p ON p.id = x.obj WHERE x.subj IN (SELECT obj FROM rita_relation WHERE subj = ? AND rel = 'has_part') AND x.rel = 'uses_tool' LIMIT 5", [obj]) { tl.push(str(r["head"])) }
+  if nd.len > 0 { steps.push("Обеспечить необходимое: " + nd.join(", ") + ".") }
+  if mt.len > 0 { steps.push("Подобрать материалы: " + mt.join(", ") + ".") }
+  if pt.len > 0 { steps.push("Сделать части по очереди: " + pt.join(", ") + ".") }
+  if tl.len > 0 { steps.push("Инструменты: " + tl.join(", ") + ".") }
+  steps.push("Собрать " + str(hd) + " из частей и проверить, что работает как задумано.")
+  } else {
+  steps.push("Собрать данные и требования: что уже есть, чего не хватает.")
+  steps.push("Рассчитать главное: размеры, нагрузки, количество материалов.")
+  steps.push("Составить проект или схему, разбить работу на части.")
+  steps.push("Сделать части по очереди, проверяя каждую.")
+  steps.push("Собрать целое и проверить на деле; записать, что улучшить.")
+  }
+  return steps
+F3 m_plan ctx:map -> map ; модуль мышления стадии reply: план задачи шагами по картине мира, если ядро не составило его само
+  g0 = F1(str(ctx.get_or("text", "")))
+  if g0 == "" { return {} }
+  r = str(ctx.get_or("reply", ""))
+  if regex_find("(1[.)]|Шаг 1|Первое)", r) != "" { return {} }
+  dbp = str(ctx.get_or("db", ""))
+  if dbp == "" { return {} }
+  st = F2(db_open(dbp), g0)
+  ls = []
+  for i in 0..st.len { ls.push(str(i + 1) + ". " + str(st[i])) }
+  return {reply: "План — «" + g0 + "»:\n" + ls.join("\n"), note: "план: " + str(st.len) + " шагов"}

@@ -1,0 +1,285 @@
+@ book_sense.cc
+A ind_split
+F1 bk_clean t:str -> str ; страница → сплошной текст: перенос слова по строкам склеивается, строки — в одну, двойные пробелы убираются
+  s = t.replace("-\n", "").replace("¬\n", "").replace("\n", " ").replace("\t", " ")
+  while s.has("  ") { s = s.replace("  ", " ") }
+  return s.trim()
+T F1("сущест-\nвительное  есть\nслово") = "существительное есть слово"
+F2 bk_markers kb:str -> list ; маркеры утверждений учебника из данных (rita_book_marker) по порядку проверки
+  return db_query(db_open(kb), "SELECT id, kind, rel, marker, side FROM rita_book_marker ORDER BY ord, id", [])
+F3 bk_mk_words mk:list kind:str -> list ; слова маркеров одного вида (задание, общность, отрицание)
+  out = []
+  for m in mk {
+  if str(m["kind"]) == kind { out.push(str(m["marker"])) }
+  }
+  return out
+T F3([{kind: "task", marker: "спиши"}, {kind: "gen", marker: "все"}], "task") = ["спиши"]
+F4 bk_strip s:str -> str ; края фразы без знаков препинания, кавычек и скобок
+  p = " ,.;:!?«»()\"'—–-…"
+  a = 0
+  b = s.len
+  while a < b and p.has(s.slice(a, a + 1)) { a += 1 }
+  while b > a and p.has(s.slice(b - 1, b)) { b -= 1 }
+  return s.slice(a, b)
+T F4(" «часть речи», ") = "часть речи"
+F5 bk_term ph:str -> str ; термин из части предложения по разбору Риты (порт sentence): последняя часть после запятой; спереди отбрасываются союзы, частицы, наречия, указательные слова перед существительным; сзади — всё, что не существительное и не прилагательное; предложная группа, глагол или число внутри — не термин (пусто); одно местоимение — ссылка на предыдущее (@pron); существительные до главного — в начальной форме, после главного — зависимые как в тексте (до трёх)
+  s = F4(ph)
+  while s.has(", ") { s = F4(s.slice(s.index(", ") + 2, s.len)) }
+  ws = s.split(" ")
+  if s == "" or ws.len > 7 or regex_find("[0-9]", s) != "" { return "" }
+  rd = rita_port("sentence", {text: s}).get_or("readings", [])
+  if rd.len != ws.len { return "" }
+  a = 0
+  b = rd.len
+  while a < b and ["CONJ", "PART", "ADV", "INTJ"].has(str(rd[a].get_or("pos", ""))) { a += 1 }
+  while a + 1 < b and str(rd[a].get_or("pos", "")) == "PRON" and ["NOUN", "ADJ"].has(str(rd[a + 1].get_or("pos", ""))) { a += 1 }
+  while b > a and !["NOUN", "ADJ"].has(str(rd[b - 1].get_or("pos", ""))) and !(b - a == 1 and str(rd[b - 1].get_or("pos", "")) == "PRON") { b -= 1 }
+  if a >= b { return "" }
+  if b - a == 1 and str(rd[a].get_or("pos", "")) == "PRON" { return "@pron" }
+  for i in a..b {
+  p = str(rd[i].get_or("pos", ""))
+  if p == "PREP" or p == "VERB" or p == "PRON" or p == "NUM" { return "" }
+  }
+  return F13(ws.slice(a, b))
+F6 bk_rc d:str -> map ; описание → род и признаки: часть до «, который…» — род, придаточное — признаки определяемого; признаки через «и» делятся, если часть начинается глаголом (разбор Риты)
+  i = -1
+  for c in [", который ", ", которая ", ", которое ", ", которые ", ", которых ", ", которым "] {
+  j = d.index(c)
+  if j >= 0 and (i < 0 or j < i) { i = j }
+  }
+  if i < 0 {
+  h = d
+  for c in [", ", "; ", ": ", " – ", " — ", " - "] {
+  if h.index(c) > 0 { h = h.slice(0, h.index(c)) }
+  }
+  return {head: F4(h), props: []}
+  }
+  rest = d.slice(i + 2, d.len)
+  rest = rest.slice(rest.index(" ") + 1, rest.len)
+  props = []
+  cur = ""
+  for part in rest.split(" и ") {
+  rd = rita_port("sentence", {text: part}).get_or("readings", [])
+  isv = rd.len > 0 and str(rd[0].get_or("pos", "")) == "VERB"
+  if isv and cur != "" {
+  props.push(F4(cur))
+  cur = part
+  } else {
+  if cur == "" { cur = part } else { cur = cur + " и " + part }
+  }
+  }
+  if cur != "" { props.push(F4(cur)) }
+  return {head: F4(d.slice(0, i)), props: props}
+F7 bk_obj o:str -> str ; другая часть утверждения: вопросы «кто? что?» — через запятую, края без знаков, не длиннее 14 слов
+  s = F4(o.replace("?", ",").replace("«", "").replace("»", ""))
+  while s.has(",,") { s = s.replace(",,", ",") }
+  ws = s.split(" ")
+  if ws.len > 14 { s = ws.slice(0, 14).join(" ") }
+  return F4(s)
+T F7("кто? что?") = "кто, что"
+F8 bk_sense sent:str mk:list deep:bool prev:str -> list ; утверждения одного предложения: условие «если …, то …»; иначе первый подошедший маркер делит предложение на термин и другую часть; у определения и рода придаточное «который» даёт признаки термина (разбираются тем же способом, вложенно один раз); у видов — список; термин не найден — «undecoded» (разбор группами потом); общность — пометка; отрицание — только при самом утверждении («не является», «— это не», «не бывают»); «бывает» с творительным («бывает членом») — род, а не виды; местоимение на месте термина («он», «это») — термин предыдущего утверждения (prev: связь предложений в тексте); порядок и причина — части-предложения целиком (не термины); тире и «бывают» — только если вторая часть начинается именем; род определения начинается именем (F17), иначе — обрывок другого предложения; условие с обращением к читателю («если вы…») — совет читателю (advice), а не правило предмета
+  low = " " + F4(sent.lower()) + " "
+  ws = low.trim().split(" ")
+  gen = false
+  neg = false
+  for w in ws {
+  if F3(mk, "gen").has(F4(w)) { gen = true }
+  }
+  out = []
+  ci = low.index(" если ")
+  ti = low.index(", то ")
+  if ci >= 0 and ti > ci {
+  cr = "cond"
+  for w in low.slice(ci + 6, ti).split(" ") {
+  if F3(mk, "addr").has(F4(w)) { cr = "advice" }
+  }
+  out.push({rel: cr, term: F7(low.slice(ti + 5, low.len)), obj: F7(low.slice(ci + 6, ti)), gen: gen, neg: neg})
+  return out
+  }
+  for m in mk {
+  if str(m["kind"]) == "split" {
+  mm = str(m["marker"])
+  i = low.index(mm)
+  if i > 0 and ((!str(m["id"]).starts("isa_dash") and !str(m["id"]).starts("kinds")) or bk_nominal(low.slice(i + mm.len, low.len))) {
+  left = low.slice(0, i)
+  right = low.slice(i + mm.len, low.len)
+  rel = str(m["rel"])
+  neg = false
+  for nw in F3(mk, "neg") {
+  if low.has(" " + nw + mm) or right.starts(nw + " ") or left.ends(" " + nw) { neg = true }
+  }
+  if rel == "kinds" and F11(right, mk) { rel = "isa" }
+  if rel == "order" or rel == "cause" {
+  if F7(left) != "" and F7(right) != "" { out.push({rel: rel, term: F7(left), obj: F7(right), gen: gen, neg: neg}) }
+  return out
+  }
+  t = ""
+  d = right
+  if str(m["side"]) == "right" or (str(m["id"]) == "def_nazyv3" and F11(right, mk)) {
+  t = F5(right)
+  d = left
+  } else {
+  if left.has(", котор") { left = left.slice(0, left.index(", котор")) }
+  t = F5(left)
+  if t != "" and t != "@pron" and !F15(left, "nom") { t = "" }
+  }
+  if t == "@pron" { t = prev }
+  if t == "" {
+  out.push({rel: "undecoded", term: "", obj: F7(sent), gen: gen, neg: neg, marker: str(m["id"])})
+  return out
+  }
+  if rel == "def" or rel == "isa" {
+  r = F6(d)
+  np = F12(str(r["head"]))
+  ob = F7(str(r["head"]))
+  oh = F5(np)
+  cs = "nom"
+  if str(m["id"]).starts("isa_yavl") { cs = "ins" }
+  if np == "" or oh == "" or !F17(str(r["head"])) or oh == t or F16(oh) == F16(t) or ((str(m["id"]).starts("isa_") or rel == "def") and !F15(np, cs) and !(str(m["id"]).starts("def_nazyv") or str(m["id"]) == "def_est")) {
+  out.push({rel: "undecoded", term: t, obj: F7(sent), gen: gen, neg: neg, marker: str(m["id"])})
+  return out
+  }
+  if str(m["id"]).starts("isa_dash") and np != "" { ob = np }
+  out.push({rel: rel, term: t, obj: ob, ohead: oh, gen: gen, neg: neg})
+  if deep {
+  for p in r["props"] {
+  for x in F8(t + " " + str(p), mk, false, t) {
+  if str(x["rel"]) != "undecoded" and str(x["rel"]) != "isa" { out.push(x) }
+  }
+  }
+  }
+  } else {
+  if F7(d) == "" or F12(d) == "" and rel != "answers" and rel != "cond" {
+  out.push({rel: "undecoded", term: t, obj: F7(sent), gen: gen, neg: neg, marker: str(m["id"])})
+  return out
+  }
+  out.push({rel: rel, term: t, obj: F7(d), gen: gen, neg: neg})
+  }
+  return out
+  }
+  }
+  }
+  return out
+F9 bk_page_sense txt:str mk:list -> list ; страница → утверждения: текст склеивается и делится на предложения; задание (начинается словом задания) и короче четырёх или длиннее шестидесяти слов — не знание; → [{rel, term, obj, gen, neg, text}]
+  out = []
+  prev = ""
+  tasks = F3(mk, "task")
+  for s in ind_split(F1(txt)) {
+  n = s.split(" ").len
+  w1 = F4(s.split(" ")[0].lower())
+  if n >= 4 and n <= 60 and !tasks.has(w1) {
+  for x in F8(s, mk, true, prev) {
+  x["text"] = s
+  if str(x["rel"]) != "undecoded" and str(x["rel"]) != "cond" and str(x["rel"]) != "advice" and str(x["term"]) != "" { prev = str(x["term"]) }
+  out.push(x)
+  }
+  }
+  }
+  return out
+F10 bk_nominal d:str -> bool ; вторая часть начинается словом-именем (существительное, прилагательное, числительное) — так у рода после тире и у видов после «бывают»; иначе маркер в этом предложении значит другое
+  w = F4(d).split(" ")
+  if w.len == 0 { return false }
+  rd = rita_port("sentence", {text: F4(w.slice(0, min(3, w.len)).join(" "))}).get_or("readings", [])
+  return rd.len > 0 and ["NOUN", "ADJ", "NUM"].has(str(rd[0].get_or("pos", "")))
+F11 bk_named d:str mk:list -> bool ; «X называют Y»: имя — та часть, что в творительном падеже (разбор Риты: падежи первой именной группы; слова нет в словаре — окончание творительного из данных у короткой части); имя справа — термин справа
+  s = F4(d)
+  ps = rita_port("sentence", {text: s}).get_or("nps", [])
+  if ps.len > 0 and ps[0].get_or("cases", []).has("ins") { return true }
+  ws = s.split(" ")
+  if ws.len > 3 { return false }
+  for e in F3(mk, "ins_end") {
+  if str(ws[ws.len - 1]).ends(e) { return true }
+  }
+  return false
+F12 bk_np d:str -> str ; первая именная группа части: от первого имени (существительное, прилагательное) до первого слова другой части речи после существительного (голова рода для цепочек понятий)
+  ws = F4(d).split(" ")
+  rd = rita_port("sentence", {text: F4(d)}).get_or("readings", [])
+  if rd.len != ws.len { return "" }
+  out = []
+  seen = false
+  for i in 0..rd.len {
+  p = str(rd[i].get_or("pos", ""))
+  if p == "NOUN" or p == "ADJ" {
+  out.push(str(ws[i]))
+  if p == "NOUN" { seen = true }
+  } else {
+  if seen { return out.join(" ") }
+  if out.len > 0 { out = [] }
+  }
+  }
+  if seen { return out.join(" ") }
+  return ""
+
+F13 bk_norm ws:list -> str ; именная группа → начальная форма по разбору Риты (порты morph и word): главное существительное и согласованные с ним слова (общий падеж и число) — в именительном единственного, прилагательные — в роде главного; зависимые после группы (род. падеж) — как в тексте, до трёх; нет существительного — пусто
+  an = []
+  for w in ws { an.push(rita_port("morph", {word: str(w).lower()}).get_or("readings", [])) }
+  h = -1
+  for i in 0..an.len {
+  for r in an[i] {
+  if h < 0 and str(r.get_or("pos", "")) == "NOUN" { h = i }
+  }
+  }
+  if h < 0 { return "" }
+  cn = []
+  for r in an[h] {
+  if str(r.get_or("pos", "")) == "NOUN" { cn.push(str(r["grammemes"].get_or("case", "")) + "_" + str(r["grammemes"].get_or("number", ""))) }
+  }
+  e = h
+  while e + 1 < an.len and F14(an[e + 1], cn) { e += 1 }
+  g = "m"
+  for i in 0..(e + 1) {
+  for r in an[i] {
+  if str(r.get_or("pos", "")) == "NOUN" and str(r["grammemes"].get_or("gender", "")) != "" { g = str(r["grammemes"]["gender"]) }
+  }
+  }
+  out = []
+  for i in 0..an.len {
+  w = str(ws[i]).lower()
+  if i <= e {
+  for r in an[i] {
+  if str(r.get_or("pos", "")) == "NOUN" { w = str(r["lemma"]) }
+  if str(r.get_or("pos", "")) == "ADJ" {
+  f = rita_port("word", {lemma: str(r["lemma"]), gram: "nom_sg_" + g}).get_or("form", "")
+  if f != "" and f != nil { w = str(f) } else { w = str(r["lemma"]) }
+  }
+  }
+  out.push(F4(w))
+  } else {
+  if i - e <= 3 { out.push(F4(w)) }
+  }
+  }
+  return out.join(" ")
+F14 bk_agrees rs:list cn:list -> bool ; слово согласовано с главным: существительное или прилагательное с тем же падежом и числом (хотя бы в одном разборе)
+  for r in rs {
+  p = str(r.get_or("pos", ""))
+  if (p == "NOUN" or p == "ADJ") and cn.has(str(r["grammemes"].get_or("case", "")) + "_" + str(r["grammemes"].get_or("number", ""))) { return true }
+  }
+  return false
+F15 bk_case d:str c:str -> bool ; первая именная группа части стоит в падеже c (разбор Риты, падежи группы); слова нет в словаре (падежей нет) — не запрещать
+  s = F4(d)
+  while s.has(", ") { s = s.slice(s.index(", ") + 2, s.len) }
+  ps = rita_port("sentence", {text: s}).get_or("nps", [])
+  if ps.len == 0 { return true }
+  cs = ps[0].get_or("cases", [])
+  return cs.len == 0 or cs.has(c)
+F16 bk_base t:str -> str ; основа термина для сравнения с родом (без окончаний каждого слова): «окно» и «окна» — одно
+  out = []
+  for w in t.split(" ") {
+  x = str(w)
+  if x.len >= 4 { x = x.slice(0, x.len - 1) }
+  out.push(x)
+  }
+  return out.join(" ")
+F17 bk_np_lead d:str -> bool ; часть начинается именем: первое существительное или прилагательное — первым словом или вторым после местоимения или числительного («этот признак», «один из видов»); союз, наречие, предлог или глагол впереди («однако этот…», «по этой причине…», «её можно…») — обрывок, не род
+  ws = F4(d).split(" ")
+  rd = rita_port("sentence", {text: F4(d)}).get_or("readings", [])
+  if rd.len != ws.len or rd.len == 0 { return false }
+  for i in 0..rd.len {
+  p = str(rd[i].get_or("pos", ""))
+  if p == "NOUN" or p == "ADJ" {
+  if i == 0 { return true }
+  if i == 1 { return ["PRON", "NUM"].has(str(rd[0].get_or("pos", ""))) }
+  return false
+  }
+  }
+  return false

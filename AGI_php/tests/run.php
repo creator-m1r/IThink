@@ -935,8 +935,9 @@ $negationResult = $interpretHandler->execute(new ProcessorInvocation(
     ['lemmas' => [['id' => 'L-I2', 'formulation' => 'Датчик не передаёт сигнал.', 'type' => 'O']]]
 ));
 check('Interpret detects negation marker without guessing its scope', ($negationResult->output['records'][0]['interpretation_layer']['negation']['status'] ?? '') === 'SCOPE_UNRESOLVED');
-check('Interpret does not assign a negation boolean from a lexical marker', ($negationResult->output['records'][0]['interpretation_layer']['negation']['value'] ?? 'not-null') === null);
-check('Interpret does not invent a paraphrase for incomplete lemma', ($negationResult->output['records'][0]['interpretation_layer']['paraphrase'] ?? 'not-null') === null);
+$negationLayer = $negationResult->output['records'][0]['interpretation_layer'] ?? [];
+check('Interpret does not assign a negation boolean from a lexical marker', array_key_exists('negation', $negationLayer) && array_key_exists('value', $negationLayer['negation']) && $negationLayer['negation']['value'] === null);
+check('Interpret does not invent a paraphrase for incomplete lemma', array_key_exists('paraphrase', $negationLayer) && $negationLayer['paraphrase'] === null);
 
 $termResult = $interpretHandler->execute(new ProcessorInvocation(
     'test:interpret:term',
@@ -2115,6 +2116,7 @@ if (!in_array('sqlite', PDO::getAvailableDrivers(), true)) {
     $hkLaterRelation['relation_id'] = 'rel-001-v3';
     $hkLaterRelation['logical_relation_id'] = 'rel-001';
     $hkLaterRelation['supersedes_relation_id'] = 'rel-001-v2';
+    $hkLaterRelation['from_record_id'] = 'src-002';
     $hkLaterRelation['created_at'] = '2026-12-21T00:00:00Z';
     $hkLaterAppend = $hkRepository->appendGraph([], [$hkLaterRelation], [
         'created_by' => 'test-suite',
@@ -2166,6 +2168,7 @@ if (!in_array('sqlite', PDO::getAvailableDrivers(), true)) {
     $hkPdo->exec("UPDATE hk_records SET logical_id = 'tampered-logical' WHERE record_id = 'src-001'");
     $hkRecordIndexTamper = $hkRepository->integrityCheck();
     check('Historical repository detects logical-id index tampering', in_array('record_logical_id_column_mismatch:src-001', $hkRecordIndexTamper['errors'], true));
+    $hkPdo->exec('DROP TRIGGER hk_relations_no_update');
     $hkPdo->exec("UPDATE hk_relations SET relation_type = 'tampered-relation' WHERE relation_id = 'rel-001'");
     $hkRelationIndexTamper = $hkRepository->integrityCheck();
     check('Historical repository detects relation index tampering', in_array('relation_relation_type_column_mismatch:rel-001', $hkRelationIndexTamper['errors'], true));

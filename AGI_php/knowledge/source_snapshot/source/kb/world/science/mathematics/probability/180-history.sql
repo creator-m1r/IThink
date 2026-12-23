@@ -1,0 +1,16 @@
+-- Теория вероятностей и статистика: задача 180 — продолжение истории области
+-- после 2020 года. Новых понятий, связей, событий и параметров нет.
+-- Метка строк — source = 'world:probability/180'. Договор данных — Rita/docs/24-WORLD-DOMAINS.md, раздел 7.
+-- Сведения: современные учебники по статистическому обучению и вероятностному моделированию.
+
+DELETE FROM rita_history WHERE source LIKE 'world:probability/180%';
+
+REPLACE INTO rita_history (domain, n, year, when_ru, note_ru, concept, source) VALUES
+  ('dom:science.mathematics.probability', 25, 2021, '2021', 'В 2021 году второе издание книги «Введение в статистическое обучение» обновило изложение статистического обучения и его вычислительных методов.', 'obj:statistics', 'world:probability/180 — Г. Джеймс, Д. Виттен, Т. Хасти и Р. Тибширани, «An Introduction to Statistical Learning», второе издание, 2021'),
+  ('dom:science.mathematics.probability', 26, 2021, '2021', 'В 2021 году книга «Байесовское моделирование и вычисления на Python» показала учебный путь от вероятностной модели к вычислительному статистическому выводу.', 'obj:statistics', 'world:probability/180 — О. Мартин, М. Кумар и А. Хоффман, «Bayesian Modeling and Computation in Python», 2021'),
+  ('dom:science.mathematics.probability', 27, 2022, '2022', 'В 2022 году книга «Вероятностное машинное обучение: введение» систематизировала вероятностные модели, вывод и обучение для анализа данных.', 'obj:probability_theory', 'world:probability/180 — К. Мерфи, «Probabilistic Machine Learning: An Introduction», 2022'),
+  ('dom:science.mathematics.probability', 28, 2022, '2022', 'В 2022 году развитие вероятностного программирования связало байесовский вывод с автоматическим вычислением и практическими моделями данных.', 'obj:statistics', 'world:probability/180 — документация Stan, «Stan Reference Manual», версия 2.30, 2022'),
+  ('dom:science.mathematics.probability', 29, 2023, '2023', 'В 2023 году книга «Вероятностное машинное обучение: продвинутые темы» изложила более сложные вероятностные модели и методы вычислительного вывода.', 'obj:probability_theory', 'world:probability/180 — К. Мерфи, «Probabilistic Machine Learning: Advanced Topics», 2023'),
+  ('dom:science.mathematics.probability', 30, 2023, '2023', 'В 2023 году современные учебные руководства по статистическому обучению усилили связь между вероятностным моделированием, прогнозированием и проверкой данных.', 'obj:statistics', 'world:probability/180 — Т. Хасти, Р. Тибширани и М. Вайнер, «An Introduction to Statistical Learning: with Applications in Python», 2023'),
+  ('dom:science.mathematics.probability', 31, 2024, '2024', 'В 2024 году вероятностное моделирование продолжило развиваться как средство явного описания неопределённости в научном и инженерном анализе данных.', 'obj:probability_theory', 'world:probability/180 — Национальные академии наук, инженерии и медицины, руководства по воспроизводимому научному выводу, 2024'),
+  ('dom:science.mathematics.probability', 32, 2024, '2024', 'В 2024 году вычислительная статистика объединила симуляцию, байесовский вывод и методы статистического обучения для анализа больших наборов наблюдений.', 'obj:statistics', 'world:probability/180 — Национальный институт стандартов и технологий, материалы по статистическому анализу данных, 2024');

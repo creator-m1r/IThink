@@ -1,0 +1,32 @@
+@ mind_continue.php
+F1 ct_next g:any w:str seen:map -> str ; следующее слово (предсказание следующего токена по языковой модели пар слов): самое частое продолжение, не повторяя уже сказанное
+  for r in db_query(g, "SELECT b, n FROM bi WHERE a = ? ORDER BY n DESC LIMIT 8", [w]) {
+  b = str(r["b"])
+  if !seen.has(b) and b.len >= 2 { return b }
+  }
+  return ""
+F2 m_continue ctx:map -> map ; модуль мышления стадии reply: «продолжи фразу …» — жадное продолжение по парам слов языковой модели Риты (до восьми слов), как генерация текста моделью, но по частотам её собственных текстов
+  t = str(ctx.get_or("text", "")).trim()
+  p = regex_find("^(?i)(продолжи|допиши|закончи)( фразу| предложение| мысль)?:?\\s*", t)
+  if p == "" { return {} }
+  ph = t.slice(p.len, t.len).replace("«", "").replace("»", "").replace("…", "").replace("...", "").trim()
+  if ph == "" { return {} }
+  path = rita_var() + "lang.sqlite"
+  if !file_exists(path) { return {} }
+  g = db_open(path)
+  w = regex_find("[а-яёa-z]+$", ph.lower())
+  seen = {}
+  for x in ph.lower().split(" ") { seen[regex_find("[а-яёa-z]+", str(x))] = 1 }
+  add = []
+  for i in 0..8 {
+  nx = F1(g, w, seen)
+  if nx == "" { break_now = true } else {
+  if add.len == i {
+  add.push(nx)
+  seen[nx] = 1
+  w = nx
+  }
+  }
+  }
+  if add.len == 0 { return {reply: "Не знаю, чем продолжить: таких слов в моих текстах рядом нет.", note: "продолжение: нет"} }
+  return {reply: ph + " " + add.join(" ") + "…", note: "продолжение: " + str(add.len)}

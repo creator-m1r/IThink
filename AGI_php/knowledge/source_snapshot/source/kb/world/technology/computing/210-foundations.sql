@@ -1,0 +1,106 @@
+-- Информатика и вычислительная техника: новые базовые понятия раунда 21.
+-- Метка строк — source = 'world:computing/210'. Сведения: школьный учебник информатики;
+-- Большая российская энциклопедия, статьи «Компьютер», «Программирование», «Микропроцессор».
+
+DELETE FROM rita_concept WHERE source = 'world:computing/210';
+DELETE FROM rita_relation WHERE source = 'world:computing/210';
+DELETE FROM rita_essence WHERE source = 'world:computing/210';
+DELETE FROM rita_domain_member WHERE source = 'world:computing/210';
+
+REPLACE INTO rita_concept (id, class, head, mods, tail, gender, status, source, rev, note_ru) VALUES
+  ('obj:information_system', 'object', 'система', 'информационный', '', 'f', 'kb', 'world:computing/210', 'kb', NULL),
+  ('obj:hardware', 'object', 'обеспечение', 'аппаратный', '', 'n', 'kb', 'world:computing/210', 'kb', NULL),
+  ('obj:software', 'object', 'обеспечение', 'программный', '', 'n', 'kb', 'world:computing/210', 'kb', NULL),
+  ('obj:binary_digit', 'object', 'разряд', 'двоичный', '', 'm', 'kb', 'world:computing/210', 'kb', NULL),
+  ('obj:byte', 'object', 'байт', '', '', 'm', 'kb', 'world:computing/210', 'kb', NULL),
+  ('obj:data_encoding', 'object', 'кодирование', '', 'данные:gen_pl', 'n', 'kb', 'world:computing/210', 'kb', NULL),
+  ('obj:character_encoding', 'object', 'кодировка', '', 'символ:gen_pl', 'f', 'kb', 'world:computing/210', 'kb', NULL),
+  ('obj:compiler', 'object', 'компилятор', '', '', 'm', 'kb', 'world:computing/210', 'kb', NULL),
+  ('obj:interpreter', 'object', 'интерпретатор', '', '', 'm', 'kb', 'world:computing/210', 'kb', NULL),
+  ('obj:computer_architecture', 'object', 'архитектура', 'компьютерный', '', 'f', 'kb', 'world:computing/210', 'kb', NULL),
+  ('obj:input_device', 'object', 'устройство', '', 'ввод:gen_sg', 'n', 'kb', 'world:computing/210', 'kb', NULL),
+  ('obj:output_device', 'object', 'устройство', '', 'вывод:gen_sg', 'n', 'kb', 'world:computing/210', 'kb', NULL),
+  ('obj:storage_device', 'object', 'устройство', '', 'хранение:gen_sg', 'n', 'kb', 'world:computing/210', 'kb', NULL),
+  ('obj:central_processor', 'object', 'процессор', 'центральный', '', 'm', 'kb', 'world:computing/210', 'kb', NULL),
+  ('obj:random_access_memory', 'object', 'память', 'оперативный', '', 'f', 'kb', 'world:computing/210', 'kb', NULL),
+  ('obj:solid_state_drive', 'object', 'накопитель', 'твердотельный', '', 'm', 'kb', 'world:computing/210', 'kb', NULL),
+  ('obj:graphics_processor', 'object', 'процессор', 'графический', '', 'm', 'kb', 'world:computing/210', 'kb', NULL),
+  ('obj:virtual_machine', 'object', 'машина', 'виртуальный', '', 'f', 'kb', 'world:computing/210', 'kb', NULL);
+
+REPLACE INTO rita_relation (subj, rel, obj, qty, n, status, source, rev) VALUES
+  ('obj:information_system', 'is_a', 'obj:artifact', NULL, 1, 'kb', 'world:computing/210', 'kb'),
+  ('obj:hardware', 'is_a', 'obj:artifact', NULL, 1, 'kb', 'world:computing/210', 'kb'),
+  ('obj:software', 'is_a', 'obj:program', NULL, 1, 'kb', 'world:computing/210', 'kb'),
+  ('obj:binary_digit', 'is_a', 'obj:data', NULL, 1, 'kb', 'world:computing/210', 'kb'),
+  ('obj:byte', 'is_a', 'obj:quantity', NULL, 1, 'kb', 'world:computing/210', 'kb'),
+  ('obj:data_encoding', 'is_a', 'obj:process', NULL, 1, 'kb', 'world:computing/210', 'kb'),
+  ('obj:character_encoding', 'is_a', 'obj:data_encoding', NULL, 1, 'kb', 'world:computing/210', 'kb'),
+  ('obj:compiler', 'is_a', 'obj:program', NULL, 1, 'kb', 'world:computing/210', 'kb'),
+  ('obj:interpreter', 'is_a', 'obj:program', NULL, 1, 'kb', 'world:computing/210', 'kb'),
+  ('obj:computer_architecture', 'is_a', 'obj:notion', NULL, 1, 'kb', 'world:computing/210', 'kb'),
+  ('obj:input_device', 'is_a', 'obj:device', NULL, 1, 'kb', 'world:computing/210', 'kb'),
+  ('obj:output_device', 'is_a', 'obj:device', NULL, 1, 'kb', 'world:computing/210', 'kb'),
+  ('obj:storage_device', 'is_a', 'obj:device', NULL, 1, 'kb', 'world:computing/210', 'kb'),
+  ('obj:central_processor', 'is_a', 'obj:processor', NULL, 1, 'kb', 'world:computing/210', 'kb'),
+  ('obj:random_access_memory', 'is_a', 'obj:computer_memory', NULL, 1, 'kb', 'world:computing/210', 'kb'),
+  ('obj:solid_state_drive', 'is_a', 'obj:storage_device', NULL, 1, 'kb', 'world:computing/210', 'kb'),
+  ('obj:graphics_processor', 'is_a', 'obj:processor', NULL, 1, 'kb', 'world:computing/210', 'kb'),
+  ('obj:virtual_machine', 'is_a', 'obj:computing_machine', NULL, 1, 'kb', 'world:computing/210', 'kb');
+
+REPLACE INTO rita_essence (concept, n, kind, rel, obj, note_ru, source) VALUES
+  ('obj:information_system', 1, 'essential', 'is_a', 'obj:artifact', 'информационная система — изделие и совокупность средств для сбора, хранения, обработки и передачи данных', 'world:computing/210 — школьный учебник информатики'),
+  ('obj:information_system', 2, 'fact', 'fact', '', 'Информационная система включает данные, программы, устройства и людей, которые с ними работают.', 'world:computing/210 — школьный учебник информатики'),
+  ('obj:hardware', 1, 'essential', 'is_a', 'obj:artifact', 'аппаратное обеспечение — физические устройства и детали компьютерной системы', 'world:computing/210 — школьный учебник информатики'),
+  ('obj:hardware', 2, 'fact', 'fact', '', 'К аппаратному обеспечению относят процессор, память, устройства ввода и устройства вывода.', 'world:computing/210 — школьный учебник информатики'),
+  ('obj:software', 1, 'essential', 'is_a', 'obj:program', 'программное обеспечение — совокупность программ и связанных с ними данных для работы компьютера', 'world:computing/210 — школьный учебник информатики'),
+  ('obj:software', 2, 'fact', 'fact', '', 'Программное обеспечение управляет аппаратными устройствами и помогает решать задачи.', 'world:computing/210 — школьный учебник информатики'),
+  ('obj:binary_digit', 1, 'essential', 'is_a', 'obj:data', 'двоичный разряд — единица записи данных, которая принимает одно из двух значений', 'world:computing/210 — школьный учебник информатики'),
+  ('obj:binary_digit', 2, 'fact', 'fact', '', 'Двоичный разряд обычно обозначают словом «бит».', 'world:computing/210 — школьный учебник информатики'),
+  ('obj:byte', 1, 'essential', 'is_a', 'obj:quantity', 'байт — единица количества информации, состоящая из восьми двоичных разрядов', 'world:computing/210 — школьный учебник информатики'),
+  ('obj:byte', 2, 'fact', 'fact', '', 'Байт используют для выражения размера данных и ёмкости памяти.', 'world:computing/210 — школьный учебник информатики'),
+  ('obj:data_encoding', 1, 'essential', 'is_a', 'obj:process', 'кодирование данных — процесс представления данных с помощью знаков или чисел по заданному правилу', 'world:computing/210 — школьный учебник информатики'),
+  ('obj:data_encoding', 2, 'fact', 'fact', '', 'Кодирование позволяет хранить, передавать и обрабатывать данные в выбранном представлении.', 'world:computing/210 — школьный учебник информатики'),
+  ('obj:character_encoding', 1, 'essential', 'is_a', 'obj:data_encoding', 'кодировка символов — правило, которое сопоставляет символам числовые коды', 'world:computing/210 — школьный учебник информатики'),
+  ('obj:character_encoding', 2, 'fact', 'fact', '', 'Одинаковая кодировка нужна, чтобы разные программы одинаково показывали текст.', 'world:computing/210 — школьный учебник информатики'),
+  ('obj:compiler', 1, 'essential', 'is_a', 'obj:program', 'компилятор — программа, которая переводит исходный код в форму, исполняемую компьютером', 'world:computing/210 — школьный учебник информатики'),
+  ('obj:compiler', 2, 'fact', 'fact', '', 'Компилятор обычно проверяет исходный код до запуска полученной программы.', 'world:computing/210 — школьный учебник информатики'),
+  ('obj:interpreter', 1, 'essential', 'is_a', 'obj:program', 'интерпретатор — программа, которая анализирует и выполняет исходный код во время работы', 'world:computing/210 — школьный учебник информатики'),
+  ('obj:interpreter', 2, 'fact', 'fact', '', 'Интерпретатор выполняет программу последовательно, разбирая её команды.', 'world:computing/210 — школьный учебник информатики'),
+  ('obj:computer_architecture', 1, 'essential', 'is_a', 'obj:notion', 'компьютерная архитектура — описание устройства компьютера, его частей и способов их взаимодействия', 'world:computing/210 — Большая российская энциклопедия, статья «Компьютер»'),
+  ('obj:computer_architecture', 2, 'fact', 'fact', '', 'Архитектура компьютера определяет, как процессор, память и устройства обмениваются данными.', 'world:computing/210 — школьный учебник информатики'),
+  ('obj:input_device', 1, 'essential', 'is_a', 'obj:device', 'устройство ввода — устройство, с помощью которого данные поступают в компьютер', 'world:computing/210 — школьный учебник информатики'),
+  ('obj:input_device', 2, 'fact', 'fact', '', 'К устройствам ввода относят клавиатуру, мышь, микрофон и сканер.', 'world:computing/210 — школьный учебник информатики'),
+  ('obj:output_device', 1, 'essential', 'is_a', 'obj:device', 'устройство вывода — устройство, которое передаёт человеку или другому устройству результат работы компьютера', 'world:computing/210 — школьный учебник информатики'),
+  ('obj:output_device', 2, 'fact', 'fact', '', 'К устройствам вывода относят экран, принтер и громкоговоритель.', 'world:computing/210 — школьный учебник информатики'),
+  ('obj:storage_device', 1, 'essential', 'is_a', 'obj:device', 'устройство хранения — устройство для хранения данных', 'world:computing/210 — школьный учебник информатики'),
+  ('obj:storage_device', 2, 'fact', 'fact', '', 'Запоминающее устройство сохраняет данные временно или постоянно.', 'world:computing/210 — школьный учебник информатики'),
+  ('obj:central_processor', 1, 'essential', 'is_a', 'obj:processor', 'центральный процессор — процессор, который исполняет основные команды программ и управляет вычислениями компьютера', 'world:computing/210 — Большая российская энциклопедия, статья «Микропроцессор»'),
+  ('obj:central_processor', 2, 'fact', 'fact', '', 'Центральный процессор обрабатывает данные и координирует работу компонентов компьютера.', 'world:computing/210 — школьный учебник информатики'),
+  ('obj:random_access_memory', 1, 'essential', 'is_a', 'obj:computer_memory', 'оперативная память — память компьютера, в которой временно хранятся работающие программы и их данные', 'world:computing/210 — школьный учебник информатики'),
+  ('obj:random_access_memory', 2, 'fact', 'fact', '', 'Содержимое оперативной памяти обычно исчезает после выключения компьютера.', 'world:computing/210 — школьный учебник информатики'),
+  ('obj:solid_state_drive', 1, 'essential', 'is_a', 'obj:storage_device', 'твердотельный накопитель — запоминающее устройство, которое хранит данные во флеш-памяти без движущихся деталей', 'world:computing/210 — школьный учебник информатики'),
+  ('obj:solid_state_drive', 2, 'fact', 'fact', '', 'Твердотельный накопитель сохраняет данные без постоянного питания.', 'world:computing/210 — школьный учебник информатики'),
+  ('obj:graphics_processor', 1, 'essential', 'is_a', 'obj:processor', 'графический процессор — процессор, предназначенный главным образом для обработки изображений и других параллельных вычислений', 'world:computing/210 — Большая российская энциклопедия, статья «Графический процессор»'),
+  ('obj:graphics_processor', 2, 'fact', 'fact', '', 'Графический процессор быстро выполняет много однотипных операций над данными изображения.', 'world:computing/210 — школьный учебник информатики'),
+  ('obj:virtual_machine', 1, 'essential', 'is_a', 'obj:computing_machine', 'виртуальная машина — программно созданная вычислительная машина, работающая внутри другой компьютерной системы', 'world:computing/210 — школьный учебник информатики'),
+  ('obj:virtual_machine', 2, 'fact', 'fact', '', 'Виртуальная машина использует ресурсы физического компьютера и изолирует выполняемую систему.', 'world:computing/210 — школьный учебник информатики');
+
+REPLACE INTO rita_domain_member (domain, concept, source) VALUES
+  ('dom:technology.computing', 'obj:information_system', 'world:computing/210'),
+  ('dom:technology.computing', 'obj:hardware', 'world:computing/210'),
+  ('dom:technology.computing', 'obj:software', 'world:computing/210'),
+  ('dom:technology.computing', 'obj:binary_digit', 'world:computing/210'),
+  ('dom:technology.computing', 'obj:byte', 'world:computing/210'),
+  ('dom:technology.computing', 'obj:data_encoding', 'world:computing/210'),
+  ('dom:technology.computing', 'obj:character_encoding', 'world:computing/210'),
+  ('dom:technology.computing', 'obj:compiler', 'world:computing/210'),
+  ('dom:technology.computing', 'obj:interpreter', 'world:computing/210'),
+  ('dom:technology.computing', 'obj:computer_architecture', 'world:computing/210'),
+  ('dom:technology.computing', 'obj:input_device', 'world:computing/210'),
+  ('dom:technology.computing', 'obj:output_device', 'world:computing/210'),
+  ('dom:technology.computing', 'obj:storage_device', 'world:computing/210'),
+  ('dom:technology.computing', 'obj:central_processor', 'world:computing/210'),
+  ('dom:technology.computing', 'obj:random_access_memory', 'world:computing/210'),
+  ('dom:technology.computing', 'obj:solid_state_drive', 'world:computing/210'),
+  ('dom:technology.computing', 'obj:graphics_processor', 'world:computing/210'),
+  ('dom:technology.computing', 'obj:virtual_machine', 'world:computing/210');

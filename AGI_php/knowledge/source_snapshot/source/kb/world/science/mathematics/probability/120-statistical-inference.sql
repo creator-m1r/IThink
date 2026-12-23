@@ -1,0 +1,113 @@
+-- Теория вероятностей и статистика: задача 120 — понятия статистического вывода и выборочного исследования.
+-- Добавлены параметры совокупности, статистики выборки, гипотезы, ошибки решений, виды выборки и распределения.
+-- Метка строк — source = 'world:probability/120'. Договор данных — Rita/docs/24-WORLD-DOMAINS.md, раздел 7.
+-- Сведения: учебник «Теория вероятностей и математическая статистика» и школьный курс математики.
+
+DELETE FROM rita_concept WHERE source = 'world:probability/120';
+DELETE FROM rita_relation WHERE source = 'world:probability/120';
+DELETE FROM rita_essence WHERE source = 'world:probability/120';
+DELETE FROM rita_domain_member WHERE source = 'world:probability/120';
+
+REPLACE INTO rita_concept (id, class, head, mods, tail, gender, status, source, rev, note_ru) VALUES
+  ('obj:population_parameter', 'object', 'параметр', '', 'генеральный:gen_sg_f совокупность:gen_sg', 'm', 'kb', 'world:probability/120', 'kb', NULL),
+  ('obj:sample_statistic', 'object', 'характеристика', 'статистический', 'выборка:gen_sg', 'f', 'kb', 'world:probability/120', 'kb', NULL),
+  ('obj:point_estimate', 'object', 'оценка', 'точечный', '', 'f', 'kb', 'world:probability/120', 'kb', NULL),
+  ('obj:interval_estimate', 'object', 'оценка', 'интервальный', '', 'f', 'kb', 'world:probability/120', 'kb', NULL),
+  ('obj:null_hypothesis', 'object', 'гипотеза', 'нулевой', '', 'f', 'kb', 'world:probability/120', 'kb', NULL),
+  ('obj:alternative_hypothesis', 'object', 'гипотеза', 'альтернативный', '', 'f', 'kb', 'world:probability/120', 'kb', NULL),
+  ('obj:critical_value', 'object', 'значение', 'критический', '', 'n', 'kb', 'world:probability/120', 'kb', NULL),
+  ('obj:rejection_region', 'object', 'область', 'критический', '', 'f', 'kb', 'world:probability/120', 'kb', NULL),
+  ('obj:type_one_error', 'object', 'ошибка', '', 'первый:gen_sg_m род:gen_sg', 'f', 'kb', 'world:probability/120', 'kb', NULL),
+  ('obj:type_two_error', 'object', 'ошибка', '', 'второй:gen_sg_m род:gen_sg', 'f', 'kb', 'world:probability/120', 'kb', NULL),
+  ('obj:test_power', 'object', 'мощность', 'статистический', '', 'f', 'kb', 'world:probability/120', 'kb', NULL),
+  ('obj:randomized_experiment', 'object', 'эксперимент', 'рандомизированный', '', 'm', 'kb', 'world:probability/120', 'kb', NULL),
+  ('obj:cluster_sample', 'object', 'выборка', 'кластерный', '', 'f', 'kb', 'world:probability/120', 'kb', NULL),
+  ('obj:systematic_sample', 'object', 'выборка', 'систематический', '', 'f', 'kb', 'world:probability/120', 'kb', NULL),
+  ('obj:frequency_distribution', 'object', 'распределение', 'частотный', '', 'n', 'kb', 'world:probability/120', 'kb', NULL),
+  ('obj:conditional_distribution', 'object', 'распределение', 'условный', '', 'n', 'kb', 'world:probability/120', 'kb', NULL),
+  ('obj:posterior_distribution', 'object', 'распределение', 'апостериорный', '', 'n', 'kb', 'world:probability/120', 'kb', NULL),
+  ('obj:prior_distribution', 'object', 'распределение', 'априорный', '', 'n', 'kb', 'world:probability/120', 'kb', NULL);
+
+REPLACE INTO rita_relation (subj, rel, obj, qty, n, status, source, rev) VALUES
+  ('obj:population_parameter', 'is_a', 'obj:quantity', NULL, 1, 'kb', 'world:probability/120', 'kb'),
+  ('obj:sample_statistic', 'is_a', 'obj:quantity', NULL, 1, 'kb', 'world:probability/120', 'kb'),
+  ('obj:point_estimate', 'is_a', 'obj:estimator', NULL, 1, 'kb', 'world:probability/120', 'kb'),
+  ('obj:interval_estimate', 'is_a', 'obj:estimator', NULL, 1, 'kb', 'world:probability/120', 'kb'),
+  ('obj:null_hypothesis', 'is_a', 'obj:statistical_hypothesis', NULL, 1, 'kb', 'world:probability/120', 'kb'),
+  ('obj:alternative_hypothesis', 'is_a', 'obj:statistical_hypothesis', NULL, 1, 'kb', 'world:probability/120', 'kb'),
+  ('obj:critical_value', 'is_a', 'obj:quantity', NULL, 1, 'kb', 'world:probability/120', 'kb'),
+  ('obj:rejection_region', 'is_a', 'obj:concept', NULL, 1, 'kb', 'world:probability/120', 'kb'),
+  ('obj:type_one_error', 'is_a', 'obj:concept', NULL, 1, 'kb', 'world:probability/120', 'kb'),
+  ('obj:type_two_error', 'is_a', 'obj:concept', NULL, 1, 'kb', 'world:probability/120', 'kb'),
+  ('obj:test_power', 'is_a', 'obj:quantity', NULL, 1, 'kb', 'world:probability/120', 'kb'),
+  ('obj:randomized_experiment', 'is_a', 'obj:experiment', NULL, 1, 'kb', 'world:probability/120', 'kb'),
+  ('obj:cluster_sample', 'is_a', 'obj:sample', NULL, 1, 'kb', 'world:probability/120', 'kb'),
+  ('obj:systematic_sample', 'is_a', 'obj:sample', NULL, 1, 'kb', 'world:probability/120', 'kb'),
+  ('obj:frequency_distribution', 'is_a', 'obj:distribution', NULL, 1, 'kb', 'world:probability/120', 'kb'),
+  ('obj:conditional_distribution', 'is_a', 'obj:distribution', NULL, 1, 'kb', 'world:probability/120', 'kb'),
+  ('obj:posterior_distribution', 'is_a', 'obj:distribution', NULL, 1, 'kb', 'world:probability/120', 'kb'),
+  ('obj:prior_distribution', 'is_a', 'obj:distribution', NULL, 1, 'kb', 'world:probability/120', 'kb'),
+  ('obj:statistics', 'has_part', 'obj:population_parameter', NULL, 26, 'kb', 'world:probability/120', 'kb'),
+  ('obj:statistics', 'has_part', 'obj:sample_statistic', NULL, 27, 'kb', 'world:probability/120', 'kb'),
+  ('obj:statistics', 'has_part', 'obj:point_estimate', NULL, 28, 'kb', 'world:probability/120', 'kb'),
+  ('obj:statistics', 'has_part', 'obj:interval_estimate', NULL, 29, 'kb', 'world:probability/120', 'kb'),
+  ('obj:statistics', 'has_part', 'obj:null_hypothesis', NULL, 30, 'kb', 'world:probability/120', 'kb'),
+  ('obj:statistics', 'has_part', 'obj:alternative_hypothesis', NULL, 31, 'kb', 'world:probability/120', 'kb'),
+  ('obj:statistics', 'has_part', 'obj:critical_value', NULL, 32, 'kb', 'world:probability/120', 'kb'),
+  ('obj:statistics', 'has_part', 'obj:rejection_region', NULL, 33, 'kb', 'world:probability/120', 'kb'),
+  ('obj:statistics', 'has_part', 'obj:type_one_error', NULL, 34, 'kb', 'world:probability/120', 'kb'),
+  ('obj:statistics', 'has_part', 'obj:type_two_error', NULL, 35, 'kb', 'world:probability/120', 'kb'),
+  ('obj:statistics', 'has_part', 'obj:test_power', NULL, 36, 'kb', 'world:probability/120', 'kb'),
+  ('obj:statistics', 'has_part', 'obj:cluster_sample', NULL, 37, 'kb', 'world:probability/120', 'kb'),
+  ('obj:statistics', 'has_part', 'obj:systematic_sample', NULL, 38, 'kb', 'world:probability/120', 'kb'),
+  ('obj:statistics', 'has_part', 'obj:frequency_distribution', NULL, 39, 'kb', 'world:probability/120', 'kb'),
+  ('obj:probability_theory', 'has_part', 'obj:conditional_distribution', NULL, 25, 'kb', 'world:probability/120', 'kb'),
+  ('obj:probability_theory', 'has_part', 'obj:posterior_distribution', NULL, 26, 'kb', 'world:probability/120', 'kb'),
+  ('obj:probability_theory', 'has_part', 'obj:prior_distribution', NULL, 27, 'kb', 'world:probability/120', 'kb'),
+  ('obj:point_estimate', 'used_for', 'act:solve_tasks', NULL, 1, 'kb', 'world:probability/120', 'kb'),
+  ('obj:interval_estimate', 'used_for', 'act:solve_tasks', NULL, 1, 'kb', 'world:probability/120', 'kb'),
+  ('obj:randomized_experiment', 'used_for', 'act:understand_essence', NULL, 1, 'kb', 'world:probability/120', 'kb'),
+  ('obj:frequency_distribution', 'used_for', 'act:understand_essence', NULL, 1, 'kb', 'world:probability/120', 'kb');
+
+REPLACE INTO rita_essence (concept, n, kind, rel, obj, note_ru, source) VALUES
+  ('obj:population_parameter', 1, 'essential', 'is_a', 'obj:quantity', 'параметр генеральной совокупности — числовая характеристика всей совокупности, которую изучают по выборке', 'world:probability/120'),
+  ('obj:sample_statistic', 1, 'essential', 'is_a', 'obj:quantity', 'статистическая характеристика выборки — числовая величина, вычисленная по наблюдениям выборки', 'world:probability/120'),
+  ('obj:point_estimate', 1, 'essential', 'is_a', 'obj:estimator', 'точечная оценка — одно число, используемое для приближённого определения неизвестного параметра', 'world:probability/120'),
+  ('obj:interval_estimate', 1, 'essential', 'is_a', 'obj:estimator', 'интервальная оценка — диапазон значений, используемый для приближённого определения неизвестного параметра', 'world:probability/120'),
+  ('obj:null_hypothesis', 1, 'essential', 'is_a', 'obj:statistical_hypothesis', 'нулевая гипотеза — проверяемое предположение об отсутствии различия или эффекта', 'world:probability/120'),
+  ('obj:alternative_hypothesis', 1, 'essential', 'is_a', 'obj:statistical_hypothesis', 'альтернативная гипотеза — проверяемое предположение, противоположное нулевой гипотезе', 'world:probability/120'),
+  ('obj:critical_value', 1, 'essential', 'is_a', 'obj:quantity', 'критическое значение — граница, по которой результат сравнивают с областью отклонения гипотезы', 'world:probability/120'),
+  ('obj:rejection_region', 1, 'essential', 'is_a', 'obj:concept', 'критическая область — множество значений статистики, при которых нулевую гипотезу отвергают', 'world:probability/120'),
+  ('obj:type_one_error', 1, 'essential', 'is_a', 'obj:concept', 'ошибка первого рода — ошибочное отклонение верной нулевой гипотезы', 'world:probability/120'),
+  ('obj:type_two_error', 1, 'essential', 'is_a', 'obj:concept', 'ошибка второго рода — неотклонение нулевой гипотезы, когда она неверна', 'world:probability/120'),
+  ('obj:test_power', 1, 'essential', 'is_a', 'obj:quantity', 'мощность статистического теста — вероятность отклонить неверную нулевую гипотезу', 'world:probability/120'),
+  ('obj:randomized_experiment', 1, 'essential', 'is_a', 'obj:experiment', 'рандомизированный эксперимент — эксперимент, в котором распределение объектов по условиям проводят случайным образом', 'world:probability/120'),
+  ('obj:cluster_sample', 1, 'essential', 'is_a', 'obj:sample', 'кластерная выборка — выборка, полученная отбором целых групп объектов из совокупности', 'world:probability/120'),
+  ('obj:systematic_sample', 1, 'essential', 'is_a', 'obj:sample', 'систематическая выборка — выборка, в которой объекты отбирают через постоянный интервал после случайного начала', 'world:probability/120'),
+  ('obj:frequency_distribution', 1, 'essential', 'is_a', 'obj:distribution', 'частотное распределение — описание того, сколько наблюдений приходится на каждое значение или группу значений', 'world:probability/120'),
+  ('obj:conditional_distribution', 1, 'essential', 'is_a', 'obj:distribution', 'условное распределение — распределение величины при заданном условии или значении другой величины', 'world:probability/120'),
+  ('obj:posterior_distribution', 1, 'essential', 'is_a', 'obj:distribution', 'апостериорное распределение — распределение параметра после учёта наблюдённых данных', 'world:probability/120'),
+  ('obj:prior_distribution', 1, 'essential', 'is_a', 'obj:distribution', 'априорное распределение — распределение параметра до учёта текущих наблюдений', 'world:probability/120'),
+  ('obj:type_one_error', 2, 'fact', 'fact', '', 'Вероятность ошибки первого рода задают уровнем значимости теста.', 'world:probability/120'),
+  ('obj:test_power', 2, 'fact', 'fact', '', 'При прочих равных условиях увеличение объёма выборки обычно повышает мощность теста.', 'world:probability/120'),
+  ('obj:frequency_distribution', 2, 'fact', 'fact', '', 'Частотное распределение можно представить таблицей или графиком.', 'world:probability/120');
+
+REPLACE INTO rita_domain_member (domain, concept, source) VALUES
+  ('dom:science.mathematics.probability', 'obj:population_parameter', 'world:probability/120'),
+  ('dom:science.mathematics.probability', 'obj:sample_statistic', 'world:probability/120'),
+  ('dom:science.mathematics.probability', 'obj:point_estimate', 'world:probability/120'),
+  ('dom:science.mathematics.probability', 'obj:interval_estimate', 'world:probability/120'),
+  ('dom:science.mathematics.probability', 'obj:null_hypothesis', 'world:probability/120'),
+  ('dom:science.mathematics.probability', 'obj:alternative_hypothesis', 'world:probability/120'),
+  ('dom:science.mathematics.probability', 'obj:critical_value', 'world:probability/120'),
+  ('dom:science.mathematics.probability', 'obj:rejection_region', 'world:probability/120'),
+  ('dom:science.mathematics.probability', 'obj:type_one_error', 'world:probability/120'),
+  ('dom:science.mathematics.probability', 'obj:type_two_error', 'world:probability/120'),
+  ('dom:science.mathematics.probability', 'obj:test_power', 'world:probability/120'),
+  ('dom:science.mathematics.probability', 'obj:randomized_experiment', 'world:probability/120'),
+  ('dom:science.mathematics.probability', 'obj:cluster_sample', 'world:probability/120'),
+  ('dom:science.mathematics.probability', 'obj:systematic_sample', 'world:probability/120'),
+  ('dom:science.mathematics.probability', 'obj:frequency_distribution', 'world:probability/120'),
+  ('dom:science.mathematics.probability', 'obj:conditional_distribution', 'world:probability/120'),
+  ('dom:science.mathematics.probability', 'obj:posterior_distribution', 'world:probability/120'),
+  ('dom:science.mathematics.probability', 'obj:prior_distribution', 'world:probability/120');

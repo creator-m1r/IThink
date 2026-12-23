@@ -1,0 +1,2767 @@
+@ mind_ling_s_sense.php
+A dr_need
+
+F28 ls_mp x:map -> map ; словарь как словарь (для вывода типа значения из литерала)
+  return x
+
+F29 ls_ls x:list -> list ; список как список (для вывода типа значения из литерала)
+  return x
+
+F1 ls_low s:str -> str ; строчные, ё → е
+  return s.lower().replace("ё", "е")
+
+F2 ls_load d:any -> map ; данные смыслового слоя S (Rita/kb/99-ling-s-sense.sql) одним проходом: классы глаголов, предлоги, роли и правила ролей (булевы формулы), наречия, вопросительные слова, связи частей, модальность, кореференция, местоимения, граммемы глагола, служебные слова, конверсивы, причастия, слова ответов
+  vc = {}
+  for r in db_query(d, "SELECT lemma, vclass FROM rita_ling_s_vclass", []) {
+  k = str(r["lemma"])
+  vc[k] = str(vc.get_or(k, "")) + "," + str(r["vclass"])
+  }
+  wrap = {}
+  for r in db_query(d, "SELECT vclass, flag FROM rita_ling_s_wrap", []) { wrap[str(r["vclass"])] = str(r["flag"]) }
+  prep = {}
+  alias = {}
+  for r in db_query(d, "SELECT prep, cases, alias FROM rita_ling_s_prep", []) {
+  p = str(r["prep"])
+  prep[p] = str(r["cases"])
+  alias[p] = p
+  if str(r["alias"]) != "" { alias[p] = str(r["alias"]) }
+  }
+  single = {}
+  rcase = {}
+  for r in db_query(d, "SELECT role, single, case_code FROM rita_ling_s_role", []) {
+  single[str(r["role"])] = int(r["single"]) == 1
+  rcase[str(r["role"])] = str(r["case_code"])
+  }
+  adv = {}
+  for r in db_query(d, "SELECT lemma, role FROM rita_ling_s_adv", []) { adv[ls_low(str(r["lemma"]))] = str(r["role"]) }
+  qw = {}
+  for r in db_query(d, "SELECT lemma, kind, role FROM rita_ling_s_qword", []) { qw[str(r["lemma"])] = str(r["kind"]) + ":" + str(r["role"]) }
+  pron = {}
+  for r in db_query(d, "SELECT lemma, gender, num, person FROM rita_ling_s_pron", []) { pron[str(r["lemma"])] = str(r["gender"]) + ":" + str(r["num"]) + ":" + str(r["person"]) }
+  vg = {}
+  for r in db_query(d, "SELECT gram, gender, num FROM rita_ling_s_vgram", []) { vg[str(r["gram"])] = str(r["gender"]) + ":" + str(r["num"]) }
+  mark = {}
+  for r in db_query(d, "SELECT lemma, flag FROM rita_ling_s_mark", []) { mark[str(r["lemma"])] = str(r["flag"]) }
+  pv = {}
+  for r in db_query(d, "SELECT lemma FROM rita_ling_s_proverb", []) { pv[str(r["lemma"])] = true }
+  say = {}
+  for r in db_query(d, "SELECT key, text FROM rita_ling_s_say", []) { say[str(r["key"])] = str(r["text"]) }
+  out = {}
+  out["vclass"] = vc
+  out["wrap"] = wrap
+  out["prep"] = prep
+  out["alias"] = alias
+  out["single"] = single
+  out["rcase"] = rcase
+  out["adv"] = adv
+  out["qword"] = qw
+  out["pron"] = pron
+  out["vgram"] = vg
+  out["mark"] = mark
+  out["proverb"] = pv
+  out["say"] = say
+  out["roles"] = db_query(d, "SELECT need, role FROM rita_ling_s_role_rule ORDER BY prio", [])
+  out["links"] = db_query(d, "SELECT marker, at, rel, src, split FROM rita_ling_s_link", [])
+  out["status"] = db_query(d, "SELECT need, mode FROM rita_ling_s_status ORDER BY prio", [])
+  out["coref"] = db_query(d, "SELECT kind, need FROM rita_ling_s_coref ORDER BY kind, prio", [])
+  out["conv"] = db_query(d, "SELECT lemma, need, pred, remap FROM rita_ling_s_conv ORDER BY lemma, prio", [])
+  out["part"] = db_query(d, "SELECT suffix, repl FROM rita_ling_s_part ORDER BY prio", [])
+  out["appos"] = db_query(d, "SELECT need FROM rita_ling_s_appos ORDER BY prio", [])
+  vp = {}
+  for r in db_query(d, "SELECT gram, pron FROM rita_ling_s_vperson", []) { vp[str(r["gram"])] = str(r["pron"]) }
+  out["vperson"] = vp
+  asp = {}
+  for r in db_query(d, "SELECT lemma, aspect FROM rita_verb_aspect", []) {
+  if str(r["aspect"]) == "perfective" { asp[str(r["lemma"])] = "perf" }
+  if str(r["aspect"]) == "imperfective" { asp[str(r["lemma"])] = "impf" }
+  }
+  for r in db_query(d, "SELECT lemma, aspect FROM rita_ling_s_aspect", []) { asp[str(r["lemma"])] = str(r["aspect"]) }
+  out["aspect"] = asp
+  vpx = []
+  for r in db_query(d, "SELECT prefix FROM rita_ling_s_vprefix ORDER BY length(prefix) DESC", []) { vpx.push(str(r["prefix"])) }
+  out["vprefix"] = vpx
+  ind = {}
+  for r in db_query(d, "SELECT lemma FROM rita_ling_s_indet", []) { ind[str(r["lemma"])] = true }
+  out["indet"] = ind
+  out["asp_rule"] = db_query(d, "SELECT need, aspect FROM rita_ling_s_asp_rule ORDER BY prio", [])
+  tn = {}
+  for r in db_query(d, "SELECT gram, tense FROM rita_ling_s_tense", []) { tn[str(r["gram"])] = str(r["tense"]) }
+  out["tense"] = tn
+  out["torder"] = db_query(d, "SELECT need, ord FROM rita_ling_s_torder ORDER BY prio", [])
+  out["tq"] = db_query(d, "SELECT marker, kind FROM rita_ling_s_tq ORDER BY length(marker) DESC", [])
+  tr = {}
+  for r in db_query(d, "SELECT head FROM rita_govern WHERE gram = 'acc' AND prep = '' UNION SELECT head FROM rita_comm_govern WHERE gram = 'acc' AND prep = '' UNION SELECT lemma FROM rita_ling_s_trans", []) { tr[str(r["head"])] = true }
+  out["trans"] = tr
+  ar = {}
+  for r in db_query(d, "SELECT concept FROM rita_ling_s_animroot", []) { ar[str(r["concept"])] = true }
+  out["animroot"] = ar
+  out["animc"] = {}
+  out["db"] = d
+  nr = {}
+  for r in db_query(d, "SELECT concept FROM rita_ling_s_natroot", []) { nr[str(r["concept"])] = true }
+  out["natroot"] = nr
+  out["natc"] = {}
+  out["icause"] = db_query(d, "SELECT need FROM rita_ling_s_icause ORDER BY prio", [])
+  out["obstacle"] = db_query(d, "SELECT need FROM rita_ling_s_obstacle ORDER BY prio", [])
+  out["step"] = db_query(d, "SELECT need FROM rita_ling_s_step ORDER BY prio", [])
+  out["achieve"] = db_query(d, "SELECT goal, fact, remap FROM rita_ling_s_achieve", [])
+  out["gq"] = db_query(d, "SELECT marker, kind FROM rita_ling_s_gq ORDER BY length(marker) DESC", [])
+  out["posfix"] = db_query(d, "SELECT need FROM rita_ling_s_posfix ORDER BY prio", [])
+  out["contra"] = db_query(d, "SELECT need, verdict FROM rita_ling_s_contra ORDER BY prio", [])
+  out["deceive"] = db_query(d, "SELECT need FROM rita_ling_s_deceive ORDER BY prio", [])
+  out["imper"] = db_query(d, "SELECT suffix, repl FROM rita_ling_s_imper ORDER BY prio, length(suffix) DESC", [])
+  pz = {}
+  for r in db_query(d, "SELECT lemma FROM rita_ling_s_praise", []) { pz[str(r["lemma"])] = true }
+  out["praise"] = pz
+  out["moral"] = db_query(d, "SELECT need, moral, keys, proverb, roles FROM rita_ling_s_moral ORDER BY prio", [])
+  alg = {}
+  for r in db_query(d, "SELECT lemma, image FROM rita_ling_s_allegory", []) { alg[str(r["lemma"])] = str(r["image"]) }
+  out["allegory"] = alg
+  out["figrows"] = []
+  out["linkfix"] = db_query(d, "SELECT rel, leftpat, newrel, newsrc FROM rita_ling_s_linkfix", [])
+  nm = {}
+  for r in db_query(d, "SELECT lemma FROM rita_ling_s_naming", []) { nm[str(r["lemma"])] = true }
+  out["naming"] = nm
+  out["namecase"] = db_query(d, "SELECT suffix, base, cases, gender FROM rita_ling_s_namecase ORDER BY length(suffix) DESC", [])
+  ps = {}
+  for r in db_query(d, "SELECT lemma FROM rita_ling_s_possessive", []) { ps[str(r["lemma"])] = true }
+  out["possessive"] = ps
+  en = {}
+  for r in db_query(d, "SELECT ask, fact FROM rita_ling_s_entail", []) { en[str(r["ask"]) + "|" + str(r["fact"])] = true }
+  out["entail"] = en
+  out["tdur"] = db_query(d, "SELECT pat, kind FROM rita_ling_s_tdur", [])
+  out["script"] = db_query(d, "SELECT script, ord, pred FROM rita_ling_s_script ORDER BY script, ord", [])
+  out["script_step"] = db_query(d, "SELECT script, ord, pred FROM rita_ling_s_script_step ORDER BY script, ord", [])
+  nmk = {}
+  for r in db_query(d, "SELECT lemma FROM rita_ling_s_newmark", []) { nmk[str(r["lemma"])] = true }
+  out["newmark"] = nmk
+  rmk = {}
+  for r in db_query(d, "SELECT lemma FROM rita_ling_s_realmark", []) { rmk[str(r["lemma"])] = true }
+  out["realmark"] = rmk
+  acl = {}
+  for r in db_query(d, "SELECT lemma, cls, split FROM rita_ling_s_adjclass", []) { acl[str(r["lemma"])] = str(r["cls"]) + ":" + str(r["split"]) }
+  out["adjclass"] = acl
+  ocl = {}
+  for r in db_query(d, "SELECT vclass FROM rita_ling_s_ownclass", []) { ocl[str(r["vclass"])] = true }
+  out["ownclass"] = ocl
+  out["claim"] = db_query(d, "SELECT need, verdict FROM rita_ling_s_claim ORDER BY prio", [])
+  out["breach"] = db_query(d, "SELECT need, verdict FROM rita_ling_s_breach ORDER BY prio", [])
+  out["coord"] = db_query(d, "SELECT need FROM rita_ling_s_coord ORDER BY prio", [])
+  cj = {}
+  for r in db_query(d, "SELECT lemma FROM rita_ling_s_conj", []) { cj[str(r["lemma"])] = true }
+  out["conj"] = cj
+  fm = {}
+  for r in db_query(d, "SELECT word, lemma, pos, cases FROM rita_ling_s_form", []) { fm[str(r["word"])] = str(r["lemma"]) + ":" + str(r["pos"]) + ":" + str(r["cases"]) }
+  out["form"] = fm
+  return out
+
+F3 ls_sentences text:str -> list ; текст → предложения: конец — «.», «!», «?», «…»; переносы строк — пробел; знак конца остаётся при предложении
+  out = []
+  cur = ""
+  for ch in text.replace("\n", " ").chars() {
+  cur = cur + ch
+  if ch == "." or ch == "!" or ch == "?" or ch == "…" {
+  t = cur.trim()
+  if t.len > 2 { out.push(t) }
+  cur = ""
+  }
+  }
+  if cur.trim().len > 2 { out.push(cur.trim()) }
+  return out
+
+F4 ls_split kb:map sent:str -> list ; предложение → части по связям rita_ling_s_link (теория риторической структуры): маркер начала предложения (Если X, Y — придаточное до первой запятой; Поэтому, Но — связь с прошлым предложением) и маркеры внутри (, потому что; , чтобы; , что; и); часть — {text, rel — связь с предыдущей частью, src — какая часть источник (left, right), prev — связь с прошлым предложением, sep — маркер}
+  s = sent.trim()
+  while s.len > 0 and ".!?…".index(s.slice(s.len - 1, s.len)) >= 0 { s = s.slice(0, s.len - 1).trim() }
+  out = []
+  rel = ""
+  src = ""
+  prev = false
+  sep = ""
+  low = ls_low(s)
+  for r in kb["links"] {
+  m = str(r["marker"])
+  if str(r["at"]) != "start" or low.index(m) != 0 { continue }
+  if str(r["split"]) == "comma" {
+  k = low.index(", ")
+  if k > m.len {
+  out.push({text: s.slice(m.len, k).trim(), rel: "", src: "", prev: false, sep: ""})
+  s = s.slice(k + 2, s.len)
+  rel = str(r["rel"])
+  src = str(r["src"])
+  sep = ", "
+  }
+  } else {
+  s = s.slice(m.len, s.len)
+  rel = str(r["rel"])
+  src = str(r["src"])
+  prev = true
+  }
+  break
+  }
+  t = s
+  guard = 0
+  while guard < 30 {
+  guard = guard + 1
+  lt = ls_low(t)
+  best = -1
+  bm = ""
+  brel = ""
+  bsrc = ""
+  for r in kb["links"] {
+  if str(r["at"]) != "mid" { continue }
+  m = str(r["marker"])
+  k = lt.index(m)
+  if k > 0 and (best < 0 or k < best or (k == best and m.len > bm.len)) {
+  best = k
+  bm = m
+  brel = str(r["rel"])
+  bsrc = str(r["src"])
+  }
+  }
+  if best < 0 {
+  out.push({text: t.trim(), rel: rel, src: src, prev: prev, sep: sep})
+  break
+  }
+  out.push({text: t.slice(0, best).trim(), rel: rel, src: src, prev: prev, sep: sep})
+  lft = ls_low(t.slice(0, best))
+  for fx in kb["linkfix"] {
+  if str(fx["rel"]) == brel and regex_find(str(fx["leftpat"]), lft) != "" {
+  brel = str(fx["newrel"])
+  bsrc = str(fx["newsrc"])
+  }
+  }
+  rel = brel
+  src = bsrc
+  prev = false
+  sep = bm
+  t = t.slice(best + bm.len, t.len)
+  }
+  return out
+
+F5 ls_alts kb:map word:str prep:str -> list ; чтения существительного или местоимения (порт word): одно чтение — лемма и падеж; после предлога остаются только падежи его управления (rita_ling_s_prep), без предлога предложный падеж отпадает; ничего не осталось — все чтения
+  out = []
+  raw = []
+  allowed = ""
+  if prep != "" { allowed = "," + str(kb["prep"].get_or(prep, "")) + "," }
+  for a in rita_port("word", {word: word.lower()}) {
+  pos = str(a.get_or("pos", ""))
+  if pos != "NOUN" and pos != "PRON" { continue }
+  g = str(a.get_or("gram", ""))
+  cs = g
+  num = "sg"
+  k = g.index("_")
+  if k > 0 {
+  cs = g.slice(0, k)
+  num = g.slice(k + 1, g.len)
+  }
+  alt = {lemma: ls_low(str(a.get_or("lemma", ""))), cs: cs, num: num, gender: str(a.get_or("gender", "")), anim: ls_anim(kb, ls_low(str(a.get_or("lemma", ""))), str(a.get_or("anim", ""))), pos: pos, name: false, sure: ls_onelemma(ls_low(str(a.get_or("lemma", ""))))}
+  raw.push(alt)
+  if prep == "" and cs == "prep" { continue }
+  if prep != "" and allowed.index("," + cs + ",") < 0 { continue }
+  out.push(alt)
+  }
+  if out.len == 0 { return raw }
+  return out
+
+F30 ls_onelemma lemma:str -> bool ; однозначна ли лемма как слово: все чтения её формы — она сама (коля — да; кола — нет, это ещё и «кол»)
+  for a in rita_port("word", {word: lemma}) { if ls_low(str(a.get_or("lemma", ""))) != lemma { return false } }
+  return true
+
+F33 ls_csame a:map b:map -> bool ; есть ли у двух групп общий падеж среди чтений (однородные члены и приложение стоят в одном падеже)
+  for x in a["alts"] {
+  for y in b["alts"] { if str(x["cs"]) == str(y["cs"]) { return true } }
+  }
+  return false
+
+F34 ls_strip s:str -> str ; убрать знаки в начале и конце куска (запятая, тире, двоеточие после кавычек прямой речи)
+  t = s.trim()
+  while t.len > 0 and ",;:—–- ".index(t.slice(0, 1)) >= 0 { t = t.slice(1, t.len).trim() }
+  while t.len > 0 and ",;:—–- ".index(t.slice(t.len - 1, t.len)) >= 0 { t = t.slice(0, t.len - 1).trim() }
+  return t
+
+F35 ls_segments kb:map text:str -> list ; текст → куски повествования и прямой речи: «…» и строка диалога, начатая тире; {text, speech}; строка без знака конца (заголовок) и пустая строка — граница куска
+  out = []
+  cur = ""
+  inq = false
+  dash = false
+  dashl = 0
+  bol = true
+  for ch in text.chars() {
+  if bol and ch != " " and ch != "\n" {
+  bol = false
+  if (ch == "—" or ch == "–") and not inq {
+  dashl = dashl + 1
+  t = ls_strip(cur)
+  if t != "" { out.push({text: t, speech: false}) }
+  cur = ""
+  dash = true
+  continue
+  }
+  }
+  if ch == "\n" and dash {
+  for dp in ls_dashparts(kb, cur) {
+  dp["line"] = dashl
+  out.push(dp)
+  }
+  cur = ""
+  dash = false
+  bol = true
+  continue
+  }
+  if ch == "\n" { bol = true }
+  if ch == "«" or ch == "»" {
+  t = ls_strip(cur)
+  if t != "" { out.push({text: t, speech: inq}) }
+  cur = ""
+  inq = ch == "«"
+  continue
+  }
+  if ch == "\n" {
+  t = cur.trim()
+  if t != "" and ".!?…,:;—-".index(t.slice(t.len - 1, t.len)) < 0 {
+  out.push({text: ls_strip(t), speech: inq})
+  cur = ""
+  continue
+  }
+  cur = cur + " "
+  continue
+  }
+  cur = cur + ch
+  }
+  if dash {
+  for dp in ls_dashparts(kb, cur) {
+  dp["line"] = dashl
+  out.push(dp)
+  }
+  return out
+  }
+  if ls_strip(cur) != "" { out.push({text: ls_strip(cur), speech: inq}) }
+  return out
+
+F36 ls_group st:map ids:list -> str ; однородные члены → сущность-группа (члены по порядку; та же группа — та же сущность): на неё указывает «они»
+  key = ids.join("+")
+  ents = st["ents"]
+  for id in ents.keys() {
+  if str(ls_mp(ents[id]).get_or("key", "")) == key { return str(id) }
+  }
+  gid = "e" + str(ents.len + 1)
+  ents[gid] = {id: gid, lemma: key, gender: "", num: "pl", anim: true, name: false, alias: [], mods: [], last: 0, members: ids, key: key}
+  st["ents"] = ents
+  return gid
+
+F37 ls_hit model:map vals:list v:str -> bool ; значение роли пропозиции подходит к значениям вопроса: то же или группа, где есть одно из них
+  if vals.has(v) { return true }
+  ents = model["ents"]
+  if not ents.has(v) { return false }
+  for m in ls_mp(ents[v]).get_or("members", []) { if vals.has(str(m)) { return true } }
+  return false
+
+F6 ls_isname lemma:str -> bool ; имя собственное ли лемма (признак kind = name разбора порта word)
+  for a in rita_port("word", {word: lemma}) { if str(a.get_or("kind", "")) == "name" { return true } }
+  return false
+
+F7 ls_part_verb kb:map part:str -> str ; страдательное причастие → глагол по окончаниям rita_ling_s_part (пойманный → поймать, построенный → построить); глагол проверяется словарём
+  for r in kb["part"] {
+  sfx = str(r["suffix"])
+  if part.ends(sfx) {
+  v = part.slice(0, part.len - sfx.len) + str(r["repl"])
+  for a in rita_port("word", {word: v}) { if str(a.get_or("pos", "")) == "VERB" { return v } }
+  }
+  }
+  return ""
+
+F8 ls_clause kb:map text:str -> map ; часть предложения → группы (чтения, предлог, определения, место), личный глагол и инфинитив, наречия с ролью, флаги (NEG, IRR, QY, PASS, NOVERB, WISH, ABLE, V_<класс>, L_<лемма>); сказуемое пропозиции: «быть» + причастие — глагол причастия и PASS; хотеть, мочь + инфинитив — инфинитив, а модальность — флагом
+  p = rita_port("sentence", {text: text})
+  nps = []
+  verbs = []
+  advs = []
+  flags = {}
+  qadv = ""
+  prep = ""
+  mods = []
+  part = ""
+  i = 0
+  low = ls_low(text)
+  cur = 0
+  linkc = false
+  rd = ls_imperfix(kb, ls_ls(p.get_or("readings", [])))
+  gers = []
+  for r in rd {
+  w = str(r.get_or("word", ""))
+  lw = ls_low(w)
+  comma = false
+  cafter = false
+  kk = low.slice(cur, low.len).index(lw)
+  if kk >= 0 {
+  comma = low.slice(0, cur + kk).trim().ends(",")
+  cur = cur + kk + lw.len
+  cafter = low.slice(cur, low.len).trim().index(",") == 0
+  }
+  if str(r.get_or("pos", "")) == "CONJ" and kb["conj"].has(lw) {
+  linkc = true
+  i = i + 1
+  continue
+  }
+  lem = ls_low(str(r.get_or("lemma", "")))
+  pos = str(r.get_or("pos", ""))
+  gl = r.get_or("gram", [])
+  g0 = ""
+  if gl.len > 0 { g0 = str(gl[0]) }
+  if kb["mark"].has(lw) {
+  flags[str(kb["mark"][lw])] = true
+  i = i + 1
+  continue
+  }
+  if pos == "PREP" {
+  prep = str(kb["alias"].get_or(lw, lw))
+  i = i + 1
+  continue
+  }
+  if kb["qword"].has(lem) and str(kb["qword"][lem]).index("np:") != 0 {
+  qadv = str(kb["qword"][lem])
+  i = i + 1
+  continue
+  }
+  if kb["form"].has(lw) {
+  fp = str(kb["form"][lw]).split(":")
+  lem = str(fp[0])
+  pos = str(fp[1])
+  }
+  if pos == "VERB" and verbs.len > 0 {
+  pf2 = {}
+  pf2["HASVERB"] = true
+  pf2["INF"] = g0 == "inf"
+  pf2["NOUNALT"] = false
+  for a in rita_port("word", {word: lw}) { if str(a.get_or("pos", "")) == "NOUN" { pf2["NOUNALT"] = true } }
+  for rr in kb["posfix"] { if dr_need(pf2, str(rr["need"])) { pos = "NOUN" } }
+  }
+  if kb["possessive"].has(lem) {
+  mods.push(lem)
+  i = i + 1
+  continue
+  }
+  unkname = false
+  if pos == "" and w.len > 1 and w.slice(0, 1) != w.slice(0, 1).lower() and regex_find("^[а-яё-]+$", lw) != "" and (i > 0 or regex_find("(ин|ов|ев|ина|ова|ева|ину|ову|еву)$", lw) != "") { unkname = true }
+  if unkname { pos = "NOUN" }
+  if pos == "NOUN" or pos == "PRON" {
+  al = []
+  if unkname {
+  al = ls_namealts(kb, lw)
+  lem = str(al[0]["lemma"])
+  } else {
+  if kb["form"].has(lw) {
+  fp = str(kb["form"][lw]).split(":")
+  for c in str(fp[2]).split(",") { al.push({lemma: lem, cs: str(c), num: "", gender: "", anim: true, pos: pos, name: false, sure: true}) }
+  } else {
+  al = ls_alts(kb, w, prep)
+  }
+  }
+  if al.len == 0 {
+  for gg in gl {
+  g = str(gg)
+  k = g.index("_")
+  if k > 0 { al.push({lemma: lem, cs: g.slice(0, k), num: g.slice(k + 1, g.len), gender: "", anim: false, pos: pos, name: false}) }
+  }
+  }
+  cap = w.slice(0, 1) != w.slice(0, 1).lower()
+  if cap and pos == "NOUN" {
+  names = []
+  for a in al {
+  if ls_isname(str(a["lemma"])) {
+  a["name"] = true
+  names.push(a)
+  }
+  }
+  if names.len > 0 { al = names }
+  }
+  nps.push({word: w, lemma: lem, alts: al, prep: prep, mods: mods, idx: i, q: kb["qword"].has(lem) and pos == "PRON", pos: pos, conj: linkc, comma: comma, coord: false, grp: false, cafter: cafter, voc: false})
+  prep = ""
+  mods = []
+  linkc = false
+  }
+  if pos == "ADJ" {
+  if g0.index("short") == 0 { part = lem } else { mods.push(lem) }
+  }
+  if pos == "VERB" and g0 == "ger" {
+  gers.push({lemma: lem, idx: i})
+  i = i + 1
+  continue
+  }
+  if pos == "VERB" {
+  verbs.push({lemma: lem, gram: g0, idx: i})
+  linkc = false
+  }
+  if pos == "ADV" and kb["adv"].has(lem) { advs.push({lemma: lem, role: str(kb["adv"][lem])}) }
+  i = i + 1
+  }
+  for j in 1..nps.len {
+  na = ls_mp(nps[j - 1])
+  nb = ls_mp(nps[j])
+  f = {}
+  f["CONJ"] = nb["conj"] == true
+  f["COMMA"] = nb["comma"] == true
+  f["SAMECASE"] = ls_csame(na, nb)
+  f["P1"] = str(na["prep"]) != ""
+  f["P2"] = str(nb["prep"]) != ""
+  f["NAME1"] = false
+  f["NAME2"] = false
+  f["PRON2"] = str(nb["pos"]) == "PRON"
+  co = false
+  for rr in kb["coord"] { if not co and dr_need(f, str(rr["need"])) { co = true } }
+  nb["coord"] = co
+  nps[j] = nb
+  }
+  for j in 0..nps.len {
+  if j + 1 < nps.len and ls_mp(nps[j + 1])["coord"] == true and not ls_mp(nps[j])["coord"] == true {
+  h = ls_mp(nps[j])
+  h["grp"] = true
+  nps[j] = h
+  }
+  }
+  pred = ""
+  wrapl = ""
+  vgram = ""
+  vidx = 999
+  fin = []
+  infs = []
+  for v in verbs {
+  if str(v["gram"]) == "inf" { infs.push(v) } else { fin.push(v) }
+  }
+  if fin.len > 0 {
+  vgram = str(fin[0]["gram"])
+  vidx = int(fin[0]["idx"])
+  pred = str(fin[0]["lemma"])
+  if pred == "быть" and part != "" {
+  pv = ls_part_verb(kb, part)
+  if pv != "" {
+  pred = pv
+  flags["PASS"] = true
+  }
+  }
+  if pred == "быть" and fin.len > 1 {
+  pred = str(fin[1]["lemma"])
+  flags["PASS"] = true
+  }
+  if pred == "быть" and infs.len > 0 and vgram.index("past") != 0 {
+  pred = str(infs[0]["lemma"])
+  flags["FUTAUX"] = true
+  }
+  if infs.len > 0 and wrapl == "" and not flags.has("FUTAUX") {
+  for c in str(kb["vclass"].get_or(pred, "")).split(",") {
+  if str(c) != "" and kb["wrap"].has(str(c)) and wrapl == "" {
+  flags[str(kb["wrap"][str(c)])] = true
+  wrapl = pred
+  }
+  }
+  if wrapl != "" { pred = str(infs[0]["lemma"]) }
+  }
+  } else {
+  if infs.len > 0 {
+  pred = str(infs[0]["lemma"])
+  vidx = int(infs[0]["idx"])
+  flags["NOVERB"] = true
+  }
+  }
+  for c in str(kb["vclass"].get_or(pred, "")).split(",") {
+  if str(c) != "" { flags["V_" + str(c)] = true }
+  }
+  if pred != "" and ls_trans(kb, pred) { flags["V_TRANS"] = true }
+  for np in nps {
+  for a in np["alts"] { flags["L_" + str(a["lemma"])] = true }
+  }
+  infidx = -1
+  if infs.len > 0 { infidx = int(infs[0]["idx"]) }
+  return {text: text, nps: nps, advs: advs, flags: flags, pred: pred, wrap: wrapl, vgram: vgram, vidx: vidx, qadv: qadv, infidx: infidx, gers: gers, mtail: mods}
+
+F9 ls_vgn kb:map vgram:str -> list ; граммема личного глагола → [род, число] подлежащего (rita_ling_s_vgram); нет — пусто
+  pr = str(kb["vgram"].get_or(vgram, ":")).split(":")
+  if pr.len < 2 { return ["", ""] }
+  return [str(pr[0]), str(pr[1])]
+
+F10 ls_agree kb:map alt:map g:str n:str -> bool ; согласуется ли чтение группы с родом и числом сказуемого: местоимение — по таблице местоимений; во множественном числе род не важен; неизвестное согласуется
+  ag = str(alt["gender"])
+  an = str(alt["num"])
+  if kb["pron"].has(str(alt["lemma"])) {
+  pr = str(kb["pron"][str(alt["lemma"])]).split(":")
+  ag = str(pr[0])
+  an = str(pr[1])
+  }
+  if n != "" and an != "" and an != n { return false }
+  if n == "pl" { return true }
+  if g != "" and ag != "" and ag != g { return false }
+  return true
+
+F11 ls_flags kb:map cl:map np:map -> list ; флаги группы для правил ролей — отдельно для каждого чтения (признаки разных чтений не смешиваются: «рака» — не «одушевлённое в именительном»): флаги предложения, C_<падеж>, ANIM, PRON, NAME, AGR этого чтения; общие флаги группы — P, P_<предлог>, Q, BEFORE, AFTERINF, ACCALT (есть чтение в винительном)
+  base = {}
+  for k in cl["flags"].keys() { base[str(k)] = true }
+  if str(np["prep"]) != "" {
+  base["P"] = true
+  base["P_" + str(np["prep"])] = true
+  }
+  if np["q"] == true { base["Q"] = true }
+  if int(np["idx"]) < int(cl["vidx"]) { base["BEFORE"] = true }
+  if int(cl.get_or("infidx", -1)) >= 0 and int(np["idx"]) > int(cl.get_or("infidx", -1)) { base["AFTERINF"] = true }
+  for a in np["alts"] {
+  if str(a["cs"]) == "acc" { base["ACCALT"] = true }
+  if str(a["cs"]) == "prep" { base["PREPALT"] = true }
+  }
+  gn = ls_vgn(kb, str(cl["vgram"]))
+  out = []
+  for a in np["alts"] {
+  f = {}
+  for k in base.keys() { f[str(k)] = true }
+  f["C_" + str(a["cs"])] = true
+  if a["anim"] == true { f["ANIM"] = true }
+  if str(a["pos"]) == "PRON" { f["PRON"] = true }
+  if a["name"] == true { f["NAME"] = true }
+  if str(cl["vgram"]) != "" and str(a["cs"]) == "nom" and ls_agree(kb, a, str(gn[0]), str(gn[1])) { f["AGR"] = true }
+  if np.get_or("grp", false) == true and str(a["cs"]) == "nom" and str(gn[1]) != "sg" { f["AGR"] = true }
+  out.push(f)
+  }
+  if out.len == 0 { out.push(base) }
+  return out
+
+F12 ls_roles kb:map cl:map -> list ; смысловые роли групп: правила rita_ling_s_role_rule по порядку (булевы формулы над флагами группы, dr_need); первая истинная формула даёт роль, занятая одиночная роль (деятель, предмет, адресат, орудие) пропускается; без роли — пусто
+  n = cl["nps"].len
+  fl = []
+  got = []
+  for np in cl["nps"] {
+  fl.push(ls_flags(kb, cl, np))
+  got.push("")
+  }
+  taken = {}
+  for r in kb["roles"] {
+  role = str(r["role"])
+  for i in 0..n {
+  if str(got[i]) != "" { continue }
+  if ls_mp(cl["nps"][i]).get_or("coord", false) == true { continue }
+  if ls_mp(cl["nps"][i]).get_or("voc", false) == true { continue }
+  if kb["single"].get_or(role, false) == true and taken.has(role) { continue }
+  hit = false
+  for fa in ls_ls(fl[i]) { if dr_need(fa, str(r["need"])) { hit = true } }
+  if hit {
+  got[i] = role
+  taken[role] = true
+  }
+  }
+  }
+  for i in 1..n {
+  if ls_mp(cl["nps"][i]).get_or("coord", false) == true { got[i] = str(got[i - 1]) }
+  }
+  return got
+
+F13 ls_pick kb:map np:map role:str cl:map -> map ; чтение группы по её роли: падеж роли (rita_ling_s_role.case_code), согласование деятеля со сказуемым, имя собственное, лемма разбора предложения (ворона, а не ворон; Коля, а не кола)
+  al = np["alts"]
+  if al.len == 0 { return {} }
+  want = "," + str(kb["rcase"].get_or(role, "")) + ","
+  gn = ls_vgn(kb, str(cl["vgram"]))
+  pass = cl["flags"].get_or("PASS", false) == true
+  if pass and role == "agent" { want = ",ins," }
+  if pass and role == "patient" { want = ",nom," }
+  best = al[0]
+  bs = -1
+  for a in al {
+  s = 0
+  if want != ",," and want.index("," + str(a["cs"]) + ",") >= 0 { s = s + 4 }
+  if (role == "agent" and not pass) or (role == "patient" and pass) {
+  if ls_agree(kb, a, str(gn[0]), str(gn[1])) { s = s + 2 }
+  }
+  if a["name"] == true { s = s + 1 }
+  if a.get_or("sure", false) == true { s = s + 1 }
+  if str(a["lemma"]) == str(np["lemma"]) { s = s + 1 }
+  if s > bs {
+  bs = s
+  best = a
+  }
+  }
+  return best
+
+F14 ls_coref kb:map st:map kind:str g:str n:str role:str -> str ; кореференция (kind pron — местоимение третьего лица, zero — пропущенное подлежащее): флаги каждой известной сущности — G, NUM, ANIM, LOCAL, SAMEROLE, PREVAGENT, R_<роль>; правила rita_ling_s_coref по порядку, по первой истинной формуле — последний упомянутый кандидат; нет — пусто
+  ents = st["ents"]
+  prev = st["prev"]
+  local = st["local"]
+  for r in kb["coref"] {
+  if str(r["kind"]) != kind { continue }
+  best = ""
+  bl = -1
+  for id in ents.keys() {
+  e = ents[id]
+  eg = str(e["gender"])
+  en = str(e["num"])
+  f = {}
+  f["G"] = g == "" or eg == "" or eg == g or en == "pl"
+  f["NUM"] = n == "" or en == "" or en == n
+  f["ANIM"] = e["anim"] == true
+  f["LOCAL"] = local.has(str(id))
+  f["SAMEROLE"] = str(prev.get_or(role, "")) == str(id)
+  f["PREVAGENT"] = str(prev.get_or("agent", "")) == str(id)
+  f["R_" + role] = true
+  if dr_need(f, str(r["need"])) and int(e["last"]) > bl {
+  bl = int(e["last"])
+  best = str(id)
+  }
+  }
+  if best != "" { return best }
+  }
+  return ""
+
+F15 ls_ent kb:map st:map alt:map np:map -> str ; упоминание-существительное → сущность: та же лемма или другое имя известной сущности — она (последняя упомянутая), иначе новая; «другой», «один» (rita_ling_s_newmark) — новая; прилагательное различающего класса (rita_ling_s_adjclass, split = 1: материал) при сущности без него или с другим — новая (золотой топор ≠ топор); «настоящий» (rita_ling_s_realmark) — самая первая сущность леммы; определения копятся в карточке
+  lem = str(alt["lemma"])
+  ents = st["ents"]
+  newm = false
+  real = false
+  mcls = {}
+  for m in np["mods"] {
+  mm = str(m)
+  if kb["newmark"].has(mm) { newm = true }
+  if kb["realmark"].has(mm) { real = true }
+  if kb["adjclass"].has(mm) {
+  pr = str(kb["adjclass"][mm]).split(":")
+  if str(pr[1]) == "1" { mcls[str(pr[0])] = mm }
+  }
+  }
+  best = ""
+  bl = -1
+  first = ""
+  fn0 = 999999
+  for id in ents.keys() {
+  e = ents[id]
+  if str(e["lemma"]) == lem or e["alias"].has(lem) {
+  idn = int(str(id).slice(1, str(id).len))
+  if idn < fn0 {
+  fn0 = idn
+  first = str(id)
+  }
+  clash = false
+  for c in mcls.keys() {
+  have = ""
+  for em in e["mods"] {
+  if kb["adjclass"].has(str(em)) {
+  ep = str(kb["adjclass"][str(em)]).split(":")
+  if str(ep[0]) == str(c) { have = str(em) }
+  }
+  }
+  if have != str(mcls[c]) { clash = true }
+  }
+  if not clash and int(e["last"]) > bl {
+  bl = int(e["last"])
+  best = str(id)
+  }
+  }
+  }
+  if real and first != "" { best = first }
+  if newm and ents.len > 0 {
+  anyl = false
+  for id in ents.keys() { if str(ents[id]["lemma"]) == lem { anyl = true } }
+  if anyl { best = "" }
+  }
+  if best == "" {
+  best = "e" + str(ents.len + 1)
+  ents[best] = {id: best, lemma: lem, gender: str(alt["gender"]), num: str(alt["num"]), anim: alt["anim"] == true, name: alt["name"] == true, alias: [], mods: [], last: 0}
+  }
+  e = ents[best]
+  ml = e["mods"]
+  for m in np["mods"] { if not ml.has(str(m)) and not kb["realmark"].has(str(m)) and not kb["newmark"].has(str(m)) { ml.push(str(m)) } }
+  e["mods"] = ml
+  ents[best] = e
+  st["ents"] = ents
+  return best
+
+F16 ls_touch st:map id:str -> bool ; отметить упоминание сущности (счётчик упоминаний — для «последнего упомянутого»)
+  ents = st["ents"]
+  if not ents.has(id) { return false }
+  st["n"] = int(st["n"]) + 1
+  e = ents[id]
+  e["last"] = int(st["n"])
+  ents[id] = e
+  st["ents"] = ents
+  return true
+
+F17 ls_conv kb:map pred:str roles:map cflags:map -> map ; конверсив или синоним (rita_ling_s_conv, лексические функции Conv и Syn): первая строка глагола с истинной формулой флагов предложения даёт общее сказуемое и перестановку ролей «из>в» (получить от X → X дать); нет строки — как есть; {pred, roles}
+  for r in kb["conv"] {
+  if str(r["lemma"]) != pred { continue }
+  if not dr_need(cflags, str(r["need"])) { continue }
+  mp = {}
+  for pair in str(r["remap"]).split(";") {
+  k = str(pair).index(">")
+  if k > 0 { mp[str(pair).slice(0, k)] = str(pair).slice(k + 1, str(pair).len) }
+  }
+  out = {}
+  for role in roles.keys() {
+  to = str(role)
+  if mp.has(to) { to = str(mp[to]) }
+  if to != "" { out[to] = roles[role] }
+  }
+  return {pred: str(r["pred"]), roles: out}
+  }
+  return {pred: pred, roles: roles}
+
+F18 ls_mode kb:map flags:map -> str ; модальность пропозиции — первая истинная формула rita_ling_s_status (вопрос, ирреальное, предположение, мнение, желание, возможность, факт)
+  for r in kb["status"] { if dr_need(flags, str(r["need"])) { return str(r["mode"]) } }
+  return "fact"
+
+F19 ls_merge kb:map pieces:list -> list ; части с разобранным предложением; часть после «и» (или запятой) без глагола или с частью без глагола перед ней — одна часть с ней (Мальчик и девочка пошли — не две части)
+  out = []
+  for pc in pieces {
+  cl = ls_clause(kb, str(pc["text"]))
+  if out.len > 0 and str(pc["rel"]) == "SEQ" and not pc["prev"] == true {
+  last = out[out.len - 1]
+  if str(cl["pred"]) == "" or str(last["cl"]["pred"]) == "" {
+  t = str(last["text"]) + str(pc["sep"]) + str(pc["text"])
+  last["text"] = t
+  last["cl"] = ls_clause(kb, t)
+  out[out.len - 1] = last
+  continue
+  }
+  }
+  pc["cl"] = cl
+  out.push(pc)
+  }
+  return out
+
+F20 ls_read kb:map text:str -> map ; смысл текста: предложения → части → роли групп → сущности (кореференция местоимений и пропущенного подлежащего) → пропозиции с общим сказуемым (конверсивы) → связи частей (причина, цель, условие, содержание мнения, последовательность) → модальность по флагам (мнение персонажа и желание — не факты мира); {ents, props, rels, refs}
+  st = {ents: {}, prev: {}, local: [], n: 0}
+  props = []
+  rels = []
+  refs = []
+  si = 0
+  lastp = ""
+  speaker = ""
+  sayp = ""
+  addr = ""
+  spch = []
+  curline = -1
+  linepids = []
+  lastspk = ""
+  prevspk = ""
+  prevlinespk = ""
+  lastdash = false
+  spksay = {}
+  lastcop = ""
+  st["owns"] = {}
+  for sg in ls_segments(kb, text) {
+  sq = sg["speech"] == true
+  first = true
+  addr = ""
+  if sq and sayp != "" { addr = str(ls_mp(ls_mp(props[int(sayp.slice(1, sayp.len)) - 1])["roles"]).get_or("recipient", "")) }
+  ln = int(ls_mp(sg).get_or("line", 0))
+  if ln > 0 and ln != curline {
+  if sq and lastdash and prevlinespk != "" {
+  cand = lastspk
+  if prevlinespk == lastspk { cand = prevspk }
+  if cand != "" {
+  speaker = cand
+  sayp = str(spksay.get_or(cand, sayp))
+  addr = prevlinespk
+  }
+  }
+  curline = ln
+  linepids = []
+  }
+  if ln == 0 { lastdash = false }
+  for s in ls_sentences(str(sg["text"])) {
+  si = si + 1
+  sp = []
+  if sq { spch.push({say: sayp, text: s}) }
+  for pc in ls_merge(kb, ls_split(kb, s)) {
+  cl = ls_mp(pc["cl"])
+  cf = ls_mp(cl["flags"])
+  pid = "p" + str(props.len + 1)
+  st["local"] = []
+  if sq {
+  vn = ls_ls(cl["nps"])
+  found = false
+  for vk in 0..vn.len {
+  v0 = ls_mp(vn[vk])
+  if not found and vk < 2 and int(v0["idx"]) < int(cl["vidx"]) and v0.get_or("cafter", false) == true and not (vn.len > vk + 1 and ls_mp(vn[vk + 1]).get_or("coord", false) == true) {
+  hasnom = false
+  for a in v0["alts"] { if str(a["cs"]) == "nom" and (a["anim"] == true or vk == 0) { hasnom = true } }
+  if vk > 0 {
+  hasnom2 = false
+  for a in v0["alts"] { if str(a["cs"]) == "nom" and a["anim"] == true { hasnom2 = true } }
+  hasnom = hasnom2
+  }
+  if hasnom {
+  v0["voc"] = true
+  vn[vk] = v0
+  cl["nps"] = vn
+  found = true
+  }
+  }
+  }
+  }
+  roles = ls_roles(kb, cl)
+  rmap = {}
+  nps = cl["nps"]
+  z = ""
+  if str(cl["pred"]) != "" and not roles.has("agent") and not cf.get_or("PASS", false) == true and not cf.get_or("V_EXPER", false) == true {
+  gn = ls_vgn(kb, str(cl["vgram"]))
+  if kb["vperson"].has(str(cl["vgram"])) {
+  z = "=" + str(kb["vperson"][str(cl["vgram"])])
+  if z == "=я" and sq and speaker != "" { z = speaker }
+  if (z == "=ты" or z == "=вы") and sq and addr != "" { z = addr }
+  } else {
+  z = ls_coref(kb, st, "zero", str(gn[0]), str(gn[1]), "agent")
+  }
+  if z != "" and z.index("=") != 0 { st["local"] = [z] }
+  }
+  palt = {}
+  pnp = {}
+  peid = ""
+  mem = {}
+  oth = []
+  ownp = []
+  for i in 0..nps.len {
+  np = nps[i]
+  role = str(roles[i])
+  if role == "" { role = "other" }
+  alt = ls_pick(kb, np, role, cl)
+  if alt.len == 0 { continue }
+  lem = str(alt["lemma"])
+  eid = ""
+  if np.get_or("voc", false) == true {
+  va = alt
+  for a in np["alts"] { if str(a["cs"]) == "nom" and str(va["cs"]) != "nom" { va = a } }
+  addr = ls_ent(kb, st, va, np)
+  ls_touch(st, addr)
+  if sayp != "" {
+  si0 = int(sayp.slice(1, sayp.len)) - 1
+  sp0 = ls_mp(props[si0])
+  r0 = ls_mp(sp0["roles"])
+  if not r0.has("recipient") {
+  r0["recipient"] = addr
+  sp0["roles"] = r0
+  props[si0] = sp0
+  }
+  }
+  continue
+  }
+  if kb["naming"].has(str(cl["pred"])) and alt["name"] == true and rmap.has("patient") {
+  ls_alias(st, str(rmap["patient"]), alt)
+  continue
+  }
+  ap = {}
+  if peid != "" {
+  for a2 in np["alts"] { if ap.len == 0 and ls_appos(kb, palt, pnp, a2, np) { ap = a2 } }
+  }
+  if ap.len > 0 {
+  ls_alias(st, peid, ap)
+  pnp = np
+  palt = ap
+  continue
+  }
+  if kb["pron"].has(lem) {
+  pr = str(kb["pron"][lem]).split(":")
+  if str(pr[2]) == "3" {
+  eid = ls_coref(kb, st, "pron", str(pr[0]), str(pr[1]), role)
+  if eid != "" { refs.push({p: pid, word: str(np["word"]), e: eid}) }
+  } else {
+  eid = "=" + lem
+  if str(pr[2]) == "1" and sq and speaker != "" { eid = speaker }
+  if str(pr[2]) == "2" and sq and addr != "" { eid = addr }
+  if str(pr[2]) == "4" {
+  eid = z
+  if eid == "" { eid = str(rmap.get_or("agent", "")) }
+  }
+  if eid != "" and eid.index("=") != 0 { refs.push({p: pid, word: str(np["word"]), e: eid}) }
+  }
+  } else {
+  eid = ls_ent(kb, st, alt, np)
+  }
+  if eid == "" { continue }
+  ls_touch(st, eid)
+  if role == "other" and eid.index("=") != 0 { oth.push(eid) }
+  for m in np["mods"] { if kb["possessive"].has(str(m)) and eid.index("=") != 0 { ownp.push({e: eid, m: str(m)}) } }
+  palt = alt
+  pnp = np
+  peid = eid
+  loc = ls_ls(st["local"])
+  loc.push(eid)
+  st["local"] = loc
+  if role != "other" {
+  if np.get_or("coord", false) == true and mem.has(role) {
+  ml = ls_ls(mem[role])
+  ml.push(eid)
+  mem[role] = ml
+  } else {
+  if not rmap.has(role) {
+  rmap[role] = eid
+  mem[role] = [eid]
+  }
+  }
+  }
+  }
+  for rk in mem.keys() {
+  if ls_ls(mem[rk]).len > 1 {
+  gid = ls_group(st, ls_ls(mem[rk]))
+  rmap[str(rk)] = gid
+  ls_touch(st, gid)
+  }
+  }
+  for a in cl["advs"] {
+  if not rmap.has(str(a["role"])) { rmap[str(a["role"])] = "=" + str(a["lemma"]) }
+  }
+  qs = s.trim().ends("?")
+  if not sq {
+  ow = ls_mp(st["owns"])
+  for op in ownp {
+  who = ""
+  if str(op["m"]) == "свой" { who = str(rmap.get_or("agent", z)) }
+  if who != "" and who.index("=") != 0 and not ow.has(str(op["e"])) { ow[str(op["e"])] = who }
+  }
+  st["owns"] = ow
+  }
+  if str(cl["pred"]) == "" {
+  th = ""
+  for x in oth { if th == "" { th = str(x) } }
+  pos2 = ""
+  for op in ownp { if pos2 == "" { pos2 = str(op["m"]) } }
+  for m in cl["mtail"] { if pos2 == "" and kb["possessive"].has(str(m)) { pos2 = str(m) } }
+  if th == "" and pos2 != "" { th = lastcop }
+  if th != "" and (pos2 != "" or sq) {
+  cro = {}
+  cro["theme"] = th
+  pw = ""
+  if pos2 == "мой" or pos2 == "наш" { pw = speaker }
+  if pos2 == "твой" or pos2 == "ваш" { pw = addr }
+  if pos2 == "свой" { pw = speaker }
+  if pw != "" { cro["possessor"] = pw }
+  cpf = {}
+  if cf.get_or("NEG", false) == true { cpf["NEG"] = true }
+  if sq { cpf["SPEECH"] = true }
+  if qs { cpf["Q"] = true }
+  hd = ""
+  if sq { hd = speaker }
+  props.push({id: pid, pred: "быть", verb: "быть", wrap: "", roles: cro, flags: cpf, text: str(pc["text"]), si: si, holder: hd, mode: "", tense: "pres", asp: "impf", rank: 0, addr: addr, say: ls_sayof(sq, sayp)})
+  lastcop = th
+  if sq and ln > 0 { linepids.push(pid) }
+  sp.push(pid)
+  first = false
+  continue
+  }
+  sp.push("")
+  continue
+  }
+  if sq and addr != "" and (z == "=ты" or z == "=вы") { z = addr }
+  if z != "" and not rmap.has("agent") {
+  rmap["agent"] = z
+  if z.index("=") != 0 {
+  refs.push({p: pid, word: "0", e: z})
+  ls_touch(st, z)
+  }
+  }
+  st["prev"] = rmap
+  if str(kb["vclass"].get_or(str(cl["pred"]), "")).index("DESIRE") >= 0 and not rmap.has("patient") and rmap.has("possessor") {
+  rmap["patient"] = rmap["possessor"]
+  }
+  cv = ls_conv(kb, str(cl["pred"]), rmap, cf)
+  pf = {}
+  for k in ["NEG", "IRR", "WISH", "ABLE", "PHASE", "QY", "NOVERB", "FUTAUX", "SECRET", "DELIB", "PROPOSE", "OBLIG"] { if cf.get_or(k, false) == true { pf[k] = true } }
+  if pf.has("PROPOSE") { pf["OBLIG"] = true }
+  if qs { pf["Q"] = true }
+  parties = []
+  if pf.has("OBLIG") {
+  for x in [speaker, addr, str(rmap.get_or("agent", "")), str(rmap.get_or("recipient", ""))] {
+  if str(x) != "" and str(x).index("=") != 0 and not parties.has(str(x)) and (pf.has("PROPOSE") or str(x) == str(rmap.get_or("agent", "")) or str(x) == str(rmap.get_or("recipient", ""))) { parties.push(str(x)) }
+  }
+  if parties.len < 2 {
+  for bk in 0..props.len {
+  bp = ls_mp(props[props.len - 1 - bk])
+  br = ls_mp(bp["roles"])
+  if parties.len < 2 and br.has("comit") and br.has("agent") {
+  parties = [str(br["agent"]), str(br["comit"])]
+  }
+  }
+  }
+  }
+  av = str(cl["pred"])
+  if str(cl["wrap"]) != "" { av = str(cl["wrap"]) }
+  asp = ls_aspect(kb, av)
+  tns = str(kb["tense"].get_or(str(cl["vgram"]), ""))
+  if tns == "pres" and asp == "perf" { tns = "fut" }
+  if cf.get_or("FUTAUX", false) == true { tns = "fut" }
+  if str(cl["wrap"]) == "" and str(kb["vclass"].get_or(str(cl["pred"]), "")).index("DESIRE") >= 0 and (rmap.has("patient") or rmap.has("possessor")) { pf["WISH"] = true }
+  holder = ""
+  if pf.has("WISH") {
+  holder = str(rmap.get_or("agent", ""))
+  if holder == "" { holder = str(rmap.get_or("recipient", "")) }
+  }
+  if sq {
+  pf["SPEECH"] = true
+  holder = speaker
+  if pf.has("WISH") and str(rmap.get_or("agent", "")) != "" and str(rmap.get_or("agent", "")).index("=") != 0 { holder = str(rmap["agent"]) }
+  }
+  props.push({id: pid, pred: str(cv["pred"]), verb: str(cl["pred"]), wrap: str(cl["wrap"]), roles: cv["roles"], flags: pf, text: str(pc["text"]), si: si, holder: holder, mode: "", tense: tns, asp: asp, rank: 0, addr: addr, say: ls_sayof(sq, sayp), parties: parties})
+  for gv in cl["gers"] {
+  gid = "p" + str(props.len + 1)
+  gro = {}
+  if rmap.has("agent") { gro["agent"] = rmap["agent"] }
+  gpf = {}
+  if pf.has("SPEECH") { gpf["SPEECH"] = true }
+  props.push({id: gid, pred: str(gv["lemma"]), verb: str(gv["lemma"]), wrap: "", roles: gro, flags: gpf, text: "", si: si, holder: holder, mode: "", tense: tns, asp: ls_aspect(kb, str(gv["lemma"])), rank: 0, addr: addr, say: ls_sayof(sq, sayp)})
+  rels.push({rel: "T_GER", from: gid, to: pid})
+  gp0 = lastp
+  for x in sp { if str(x) != "" { gp0 = str(x) } }
+  if gp0 != "" { rels.push({rel: "SEQ", from: gp0, to: gid}) }
+  }
+  rel = str(pc["rel"])
+  if rel != "" {
+  hp = ""
+  if pc["prev"] == true { hp = lastp }
+  if pc["prev"] != true {
+  for x in sp { if str(x) != "" { hp = str(x) } }
+  }
+  if hp != "" {
+  if str(pc["src"]) == "right" { rels.push({rel: rel, from: pid, to: hp}) } else { rels.push({rel: rel, from: hp, to: pid}) }
+  }
+  } else {
+  if sp.len == 0 and sq and first and sayp != "" {
+  rels.push({rel: "CONTENT", from: pid, to: sayp})
+  } else {
+  if sp.len == 0 and lastp != "" { rels.push({rel: "SEQ", from: lastp, to: pid}) }
+  }
+  }
+  if not sq and str(kb["vclass"].get_or(str(cl["pred"]), "")).index("SAY") >= 0 {
+  speaker = str(rmap.get_or("agent", ""))
+  sayp = pid
+  if speaker != "" {
+  spksay[speaker] = pid
+  if speaker != lastspk {
+  prevspk = lastspk
+  lastspk = speaker
+  }
+  }
+  if ln > 0 and ln == curline {
+  for lp in linepids {
+  li = int(str(lp).slice(1, str(lp).len)) - 1
+  q = ls_mp(props[li])
+  if ls_mp(q["flags"]).get_or("SPEECH", false) == true {
+  q["holder"] = speaker
+  q["say"] = pid
+  props[li] = q
+  }
+  }
+  }
+  }
+  if sq and ln > 0 { linepids.push(pid) }
+  sp.push(pid)
+  first = false
+  }
+  for x in sp { if str(x) != "" { lastp = str(x) } }
+  }
+  if ln > 0 {
+  lastdash = true
+  prevlinespk = speaker
+  }
+  }
+  for r in rels {
+  fi = int(str(r["from"]).slice(1, str(r["from"]).len)) - 1
+  ti = int(str(r["to"]).slice(1, str(r["to"]).len)) - 1
+  fp = ls_mp(props[fi])
+  tp = ls_mp(props[ti])
+  ff = ls_mp(fp["flags"])
+  tf = ls_mp(tp["flags"])
+  rl = str(r["rel"])
+  cls = str(kb["vclass"].get_or(str(tp["verb"]), ""))
+  if rl == "CONTENT" {
+  if cls.index("KNOW") >= 0 { ff["FACTIVE"] = true }
+  if (cls.index("THINK") >= 0 or cls.index("SAY") >= 0) and not ff.get_or("SPEECH", false) == true { ff["BEL"] = true }
+  fp["holder"] = str(ls_mp(tp["roles"]).get_or("agent", ""))
+  }
+  if rl == "COND" {
+  ff["COND"] = true
+  tf["CONSEQ"] = true
+  }
+  if (rl == "PURPOSE" or rl == "T_BEFORE" or rl == "T_AFTER") and ff.get_or("NOVERB", false) == true {
+  fr = ls_mp(fp["roles"])
+  if not fr.has("agent") and ls_mp(tp["roles"]).has("agent") {
+  fr["agent"] = ls_mp(tp["roles"])["agent"]
+  fp["roles"] = fr
+  }
+  }
+  if rl == "PURPOSE" {
+  ff["PURPOSE"] = true
+  fp["holder"] = str(ls_mp(tp["roles"]).get_or("agent", ""))
+  }
+  fp["flags"] = ff
+  tp["flags"] = tf
+  props[fi] = fp
+  props[ti] = tp
+  }
+  for i in 0..props.len {
+  p = ls_mp(props[i])
+  p["mode"] = ls_mode(kb, ls_mp(p["flags"]))
+  props[i] = p
+  }
+  tl = ls_tlinks(kb, props, rels)
+  props = ls_ranks(props, tl)
+  m = {ents: st["ents"], props: props, rels: rels, refs: refs, tlinks: tl, goals: [], speech: spch, figs: [], story: {}}
+  props = ls_tdur(kb, props)
+  m["props"] = props
+  fa = ls_figapply(kb, m)
+  props = fa["props"]
+  m["props"] = props
+  m["figs"] = fa["figs"]
+  rels = ls_icause(kb, m)
+  m["rels"] = rels
+  gl = ls_goals(kb, m)
+  m["goals"] = gl
+  for g in gl {
+  for sp2 in g["steps"] { rels.push({rel: "PURPOSE", from: str(g["w"]), to: str(sp2), inf: true}) }
+  }
+  m["rels"] = rels
+  mm = ls_mind(kb, m)
+  m["props"] = mm["props"]
+  m["minds"] = mm["minds"]
+  for mi in mm["minds"] {
+  if str(ls_mp(mi).get_or("rel", "")) != "" { rels.push({rel: "CAUSE", from: str(mi["p"]), to: str(mi["rel"]), inf: true}) }
+  }
+  m["rels"] = rels
+  m["owns"] = st["owns"]
+  hn = ls_honesty(kb, m)
+  m["props"] = hn["props"]
+  m["minds"] = hn["minds"]
+  m["owns"] = hn["owns"]
+  ag2 = ls_agree(kb, m)
+  m["props"] = ag2["props"]
+  m["minds"] = ag2["minds"]
+  m["obls"] = ag2["obls"]
+  sc = ls_scripts(kb, m)
+  m["props"] = sc["props"]
+  m["scripts"] = sc["scripts"]
+  m["story"] = ls_story(kb, m)
+  return m
+
+F31 ls_appos kb:map a1:map n1:map a2:map n2:map -> bool ; приложение ли пара соседних групп (rita_ling_s_appos, булевы формулы над флагами пары ADJ, SAMECASE, NAME1, NAME2, P2, PRON1, PRON2): девочка Маша — одна сущность
+  f = {}
+  f["ADJ"] = int(n2["idx"]) == int(n1["idx"]) + 1
+  f["SAMECASE"] = str(a1["cs"]) == str(a2["cs"])
+  f["NAME1"] = a1["name"] == true
+  f["NAME2"] = a2["name"] == true
+  f["P2"] = str(n2["prep"]) != ""
+  f["PRON1"] = str(a1["pos"]) == "PRON"
+  f["PRON2"] = str(a2["pos"]) == "PRON"
+  f["ANIM1"] = a1["anim"] == true
+  f["ANIM2"] = a2["anim"] == true
+  f["COMMA2"] = n2.get_or("comma", false) == true
+  f["CONJ2"] = n2.get_or("conj", false) == true
+  for r in kb["appos"] { if dr_need(f, str(r["need"])) { return true } }
+  return false
+
+F32 ls_alias st:map id:str alt:map -> bool ; второе имя сущности (приложение): лемма — в другие имена; имя собственное — имя сущности для ответов
+  ents = st["ents"]
+  if not ents.has(id) { return false }
+  e = ents[id]
+  al = e["alias"]
+  if not al.has(str(alt["lemma"])) { al.push(str(alt["lemma"])) }
+  e["alias"] = al
+  if alt["name"] == true { e["nick"] = str(alt["lemma"]) }
+  ents[id] = e
+  st["ents"] = ents
+  return true
+
+F38 ls_aspect kb:map lemma:str -> str ; вид глагола: словарь, иначе правила rita_ling_s_asp_rule — булевы формулы флагов формы DICT_P, DICT_I, YVA, AVA, NUT, PREF (приставка + существующий глагол), INDET (приставка + ненаправленное движение)
+  base = lemma
+  if base.ends("ся") or base.ends("сь") { base = base.slice(0, base.len - 2) }
+  f = {}
+  a = str(kb["aspect"].get_or(lemma, kb["aspect"].get_or(base, "")))
+  f["DICT_P"] = a == "perf"
+  f["DICT_I"] = a == "impf"
+  f["YVA"] = base.ends("ывать") or base.ends("ивать")
+  f["AVA"] = base.ends("авать")
+  f["NUT"] = base.ends("нуть")
+  f["PREF"] = false
+  f["INDET"] = false
+  if a == "" {
+  for px in kb["vprefix"] {
+  pre = str(px)
+  if not f["PREF"] == true and base.index(pre) == 0 and base.len - pre.len >= 3 {
+  rest = base.slice(pre.len, base.len)
+  if kb["indet"].has(rest) { f["INDET"] = true }
+  for w in rita_port("word", {word: rest}) {
+  if str(w.get_or("pos", "")) == "VERB" and ls_low(str(w.get_or("lemma", ""))) == rest { f["PREF"] = true }
+  }
+  }
+  }
+  }
+  for r in kb["asp_rule"] { if dr_need(f, str(r["need"])) { return str(r["aspect"]) } }
+  return "impf"
+
+F47 ls_anim kb:map lemma:str given:str -> bool ; одушевлённость: отметка словаря (1, 0), иначе картина мира — понятия слова (rita_concept.head) и цепочка is_a до 6 шагов до корня rita_ling_s_animroot; понятие найдено без корня — неодушевлено; понятия нет — возможно одушевлено; итог по лемме запоминается
+  if given == "1" { return true }
+  if given == "0" { return false }
+  cache = kb["animc"]
+  if cache.has(lemma) { return cache[lemma] == true }
+  d = kb["db"]
+  front = []
+  for r in db_query(d, "SELECT id FROM rita_concept WHERE head = ? AND class = 'object'", [lemma]) { front.push(str(r["id"])) }
+  res = true
+  if front.len > 0 {
+  res = false
+  seen = {}
+  depth = 0
+  while front.len > 0 and depth < 6 and not res {
+  nxt = []
+  for c in front {
+  if kb["animroot"].has(str(c)) { res = true }
+  if not seen.has(str(c)) {
+  seen[str(c)] = true
+  for r in db_query(d, "SELECT obj FROM rita_relation WHERE subj = ? AND rel = 'is_a'", [str(c)]) { nxt.push(str(r["obj"])) }
+  }
+  }
+  front = nxt
+  depth = depth + 1
+  }
+  }
+  cache[lemma] = res
+  kb["animc"] = cache
+  return res
+
+F48 ls_nat kb:map lemma:str -> bool ; явление природы ли (дождь, снег, ветер): понятие слова и цепочка is_a до корня rita_ling_s_natroot; итог запоминается
+  cache = kb["natc"]
+  if cache.has(lemma) { return cache[lemma] == true }
+  d = kb["db"]
+  front = []
+  for r in db_query(d, "SELECT id FROM rita_concept WHERE head = ? AND class = 'object'", [lemma]) { front.push(str(r["id"])) }
+  res = false
+  seen = {}
+  depth = 0
+  while front.len > 0 and depth < 6 and not res {
+  nxt = []
+  for c in front {
+  if kb["natroot"].has(str(c)) { res = true }
+  if not seen.has(str(c)) {
+  seen[str(c)] = true
+  for r in db_query(d, "SELECT obj FROM rita_relation WHERE subj = ? AND rel = 'is_a'", [str(c)]) { nxt.push(str(r["obj"])) }
+  }
+  }
+  front = nxt
+  depth = depth + 1
+  }
+  cache[lemma] = res
+  kb["natc"] = cache
+  return res
+
+F49 ls_elemma model:map eid:str -> str ; лемма сущности по её номеру (для проверки по картине мира); не сущность — пусто
+  ents = model["ents"]
+  if not ents.has(eid) { return "" }
+  return str(ls_mp(ents[eid])["lemma"])
+
+F50 ls_icause kb:map model:map -> list ; неявные причины: для соседних событий без союза (связь SEQ) флаги пары — FV_, TV_ (классы глаголов), PF, PT, SAMEAG, AFFECT (затронутый становится деятелем), FANIM, FNAT (явление природы), FNEG, TNEG, TFACT; первая истинная формула rita_ling_s_icause добавляет связь CAUSE с признаком «выведена»
+  rels = ls_ls(model["rels"])
+  props = ls_ls(model["props"])
+  ents = model["ents"]
+  add = []
+  for r in rels {
+  if str(r["rel"]) != "SEQ" { continue }
+  fp = ls_mp(props[int(str(r["from"]).slice(1, str(r["from"]).len)) - 1])
+  tp = ls_mp(props[int(str(r["to"]).slice(1, str(r["to"]).len)) - 1])
+  if str(fp.get_or("say", "")) != "" { fp = ls_mp(props[int(str(fp["say"]).slice(1, str(fp["say"]).len)) - 1]) }
+  fr = ls_mp(fp["roles"])
+  tr = ls_mp(tp["roles"])
+  f = {}
+  for c in str(kb["vclass"].get_or(str(fp["verb"]), "")).split(",") { if str(c) != "" { f["FV_" + str(c)] = true } }
+  for c in str(kb["vclass"].get_or(str(tp["verb"]), "")).split(",") { if str(c) != "" { f["TV_" + str(c)] = true } }
+  f["PF"] = str(fp["asp"]) == "perf"
+  f["PT"] = str(tp["asp"]) == "perf"
+  fa = str(fr.get_or("agent", ""))
+  ta = str(tr.get_or("agent", ""))
+  f["SAMEAG"] = fa != "" and fa == ta
+  f["AFFECT"] = ta != "" and (str(fr.get_or("patient", "")) == ta or str(fr.get_or("recipient", "")) == ta)
+  f["FANIM"] = ents.has(fa) and ls_mp(ents[fa])["anim"] == true
+  f["FNAT"] = fa != "" and ls_nat(kb, ls_elemma(model, fa))
+  f["FNEG"] = ls_mp(fp["flags"]).get_or("NEG", false) == true
+  f["TNEG"] = ls_mp(tp["flags"]).get_or("NEG", false) == true
+  f["TFACT"] = str(tp["mode"]) == "fact"
+  for c in kb["icause"] {
+  if dr_need(f, str(c["need"])) {
+  add.push({rel: "CAUSE", from: str(fp["id"]), to: str(tp["id"]), inf: true})
+  break
+  }
+  }
+  }
+  for a in add { rels.push(a) }
+  return rels
+
+F51 ls_gmatch kb:map w:map f:map -> bool ; достигает ли факт f цели w: то же сказуемое или глагол из rita_ling_s_achieve с переносом ролей; каждая роль цели, которая есть у факта, — та же сущность
+  fr = ls_mp(f["roles"])
+  wr = ls_mp(w["roles"])
+  ok = str(f["pred"]) == str(w["pred"])
+  if not ok {
+  for a in kb["achieve"] {
+  if not ok and str(a["goal"]) == str(w["pred"]) and str(a["fact"]) == str(f["verb"]) {
+  mp = {}
+  for pair in str(a["remap"]).split(";") {
+  k = str(pair).index(">")
+  if k > 0 { mp[str(pair).slice(0, k)] = str(pair).slice(k + 1, str(pair).len) }
+  }
+  nr = {}
+  for rk in fr.keys() {
+  to = str(rk)
+  if mp.has(to) { to = str(mp[to]) }
+  nr[to] = fr[rk]
+  }
+  fr = nr
+  ok = true
+  }
+  }
+  }
+  if not ok { return false }
+  for rk in wr.keys() {
+  if fr.has(str(rk)) and str(fr[str(rk)]) != str(wr[str(rk)]) { return false }
+  }
+  return true
+
+F52 ls_goals kb:map model:map -> list ; цели персонажей: каждое желание (wish: хотел, собирался, чтобы) с хозяином → исход: achieved — позже есть факт достижения (ls_gmatch, без отрицания), failed — факт с отрицанием или препятствие (rita_ling_s_obstacle: GA, GP_AG, GA_SRC, FNEG, FMOTION), open — ни того ни другого; шаги — факты хозяина между желанием и исходом (rita_ling_s_step); {w, holder, status, by, obstacle, steps}
+  props = ls_ls(model["props"])
+  out = []
+  for i in 0..props.len {
+  w = ls_mp(props[i])
+  if str(w["mode"]) != "wish" or str(w["holder"]) == "" { continue }
+  ga = str(w["holder"])
+  wr = ls_mp(w["roles"])
+  gp = str(wr.get_or("patient", ""))
+  status = "open"
+  by = ""
+  obst = ""
+  oi = props.len
+  for j in (i + 1)..props.len {
+  f = ls_mp(props[j])
+  if str(f["mode"]) != "fact" or by != "" { continue }
+  neg = ls_mp(f["flags"]).get_or("NEG", false) == true
+  if ls_gmatch(kb, w, f) {
+  by = str(f["id"])
+  oi = j
+  if neg { status = "failed" } else { status = "achieved" }
+  continue
+  }
+  if obst == "" {
+  fr = ls_mp(f["roles"])
+  fl = {}
+  inv = false
+  for rk in fr.keys() { if str(fr[rk]) == ga { inv = true } }
+  fl["GA"] = inv
+  fl["GP_AG"] = gp != "" and str(fr.get_or("agent", "")) == gp
+  fl["GA_SRC"] = str(fr.get_or("source", "")) == ga
+  fl["FNEG"] = neg
+  fl["FMOTION"] = str(kb["vclass"].get_or(str(f["verb"]), "")).index("MOTION") >= 0
+  for o in kb["obstacle"] {
+  if obst == "" and dr_need(fl, str(o["need"])) {
+  obst = str(f["id"])
+  if j < oi { oi = j }
+  }
+  }
+  }
+  }
+  if status == "open" and obst != "" { status = "failed" }
+  steps = []
+  for j in (i + 1)..props.len {
+  f = ls_mp(props[j])
+  fl = {}
+  fl["SAMEAG"] = str(ls_mp(f["roles"]).get_or("agent", "")) == ga
+  fl["AFTERW"] = true
+  fl["BEFOREOUT"] = j < oi
+  fl["FACT"] = str(f["mode"]) == "fact"
+  fl["NEG"] = ls_mp(f["flags"]).get_or("NEG", false) == true
+  fl["OUT"] = str(f["id"]) == by or str(f["id"]) == obst
+  for o in kb["step"] { if dr_need(fl, str(o["need"])) { steps.push(str(f["id"])) } }
+  }
+  out.push({w: str(w["id"]), holder: ga, status: status, by: by, obstacle: obst, steps: steps})
+  }
+  return out
+
+F53 ls_ids model:map kb:map text:str -> list ; сущности текста, названные в куске вопроса (по лемме и другим именам)
+  out = []
+  cl = ls_clause(kb, text)
+  ents = model["ents"]
+  for np in cl["nps"] {
+  for a in np["alts"] {
+  for id in ents.keys() {
+  e = ls_mp(ents[id])
+  if (str(e["lemma"]) == str(a["lemma"]) or e["alias"].has(str(a["lemma"]))) and not out.has(str(id)) { out.push(str(id)) }
+  }
+  }
+  }
+  return out
+
+F54 ls_gqa kb:map model:map q:str -> map ; вопросы о целях: «удалось ли X сделать Y» (дательный — тот, кто хочет) — исход цели: да, нет, неизвестно; нет цели — по факту; «чего хотел X» — желание хозяина X; не вопрос о цели — пусто
+  low = ls_low(q)
+  kind = ""
+  mk = ""
+  for r in kb["gq"] {
+  if kind == "" and low.index(str(r["marker"])) >= 0 {
+  kind = str(r["kind"])
+  mk = str(r["marker"])
+  }
+  }
+  if kind == "" { return {} }
+  k = low.index(mk)
+  rest = (q.slice(0, k) + q.slice(k + mk.len, q.len)).replace("?", "").trim()
+  yes = str(kb["say"].get_or("yes", ""))
+  no = str(kb["say"].get_or("no", ""))
+  unk = str(kb["say"].get_or("unknown", ""))
+  props = ls_ls(model["props"])
+  if kind == "honest" or kind == "liar" or kind == "kept" or kind == "breach" {
+  ids = ls_ids(model, kb, rest)
+  hasl = false
+  hast = false
+  hask = false
+  hasb = false
+  for mi in model.get_or("minds", []) {
+  if ids.has(str(mi["holder"])) {
+  if str(mi["kind"]) == "lie" { hasl = true }
+  if str(mi["kind"]) == "truth" { hast = true }
+  if str(mi["kind"]) == "kept" { hask = true }
+  if str(mi["kind"]) == "breach" { hasb = true }
+  }
+  }
+  if kind == "honest" and hasl { return {answer: no, lemmas: [no]} }
+  if kind == "honest" and hast { return {answer: yes, lemmas: [yes]} }
+  if kind == "liar" and hasl { return {answer: yes, lemmas: [yes]} }
+  if kind == "liar" and hast { return {answer: no, lemmas: [no]} }
+  if kind == "kept" and hasb { return {answer: no, lemmas: [no]} }
+  if kind == "kept" and hask { return {answer: yes, lemmas: [yes]} }
+  if kind == "breach" and hasb { return {answer: yes, lemmas: [yes]} }
+  if kind == "breach" and hask { return {answer: no, lemmas: [no]} }
+  return {answer: unk, lemmas: [unk]}
+  }
+  if kind == "dur" or kind == "freq" {
+  qp = ls_qparse(kb, model, rest)
+  b = ls_best(model, qp, false)
+  if b.len == 0 or str(b.get_or(kind, "")) == "" { return {answer: unk, lemmas: [unk]} }
+  return {answer: str(b[kind]), lemmas: ls_words(str(b[kind]))}
+  }
+  if kind == "moral" or kind == "proverb" {
+  sto = ls_mp(model.get_or("story", {}))
+  if str(sto.get_or("moral", "")) == "" { return {answer: unk, lemmas: [unk]} }
+  if kind == "proverb" { return {answer: str(sto["proverb"]), lemmas: ls_words(str(sto["proverb"]))} }
+  lm = ls_words(str(sto["moral"]))
+  for x in str(sto["keys"]).split(",") { lm.push(str(x)) }
+  return {answer: str(sto["moral"]), lemmas: lm}
+  }
+  if kind == "image" {
+  ids = ls_ids(model, kb, rest)
+  sto = ls_mp(model.get_or("story", {}))
+  imgs = ls_mp(sto.get_or("images", {}))
+  for id in ids { if imgs.has(str(id)) { return {answer: str(imgs[str(id)]), lemmas: ls_words(str(imgs[str(id)]))} } }
+  for w in ls_lemmas(rest) { if kb["allegory"].has(str(w)) { return {answer: str(kb["allegory"][str(w)]), lemmas: ls_words(str(kb["allegory"][str(w)]))} } }
+  return {answer: unk, lemmas: [unk]}
+  }
+  if kind == "fig" {
+  fs = ls_figs(kb, rest)
+  if fs.len == 0 { return {answer: unk, lemmas: [unk]} }
+  mean = str(fs[0]["meaning"])
+  return {answer: mean, lemmas: ls_words(mean)}
+  }
+  if kind == "want" and str(ls_clause(kb, rest)["pred"]) != "" { return {} }
+  if kind == "think" {
+  ids = ls_ids(model, kb, rest)
+  for p in props {
+  pp = ls_mp(p)
+  if str(pp["mode"]) == "belief" and ids.has(str(pp["holder"])) { return ls_vans(pp) }
+  }
+  return {answer: unk, lemmas: [unk]}
+  }
+  if kind == "truth" {
+  qp = ls_qparse(kb, model, rest)
+  qcl = ls_clause(kb, rest)
+  qneg = ls_mp(qcl["flags"]).get_or("NEG", false) == true
+  bestf = {}
+  bs = -999
+  for p in props {
+  pp = ls_mp(p)
+  if str(pp["mode"]) != "fact" or ls_mp(pp["flags"]).get_or("INF", false) == true { continue }
+  sc = ls_score(model, qp, pp, false)
+  if sc > bs {
+  bs = sc
+  bestf = pp
+  }
+  }
+  if bestf.len > 0 {
+  fneg = ls_mp(bestf["flags"]).get_or("NEG", false) == true
+  if fneg != qneg { return {answer: no, lemmas: [no]} }
+  return {answer: yes, lemmas: [yes]}
+  }
+  bp = ls_best(model, qp, false)
+  if bp.len > 0 {
+  for mi in model["minds"] {
+  if str(mi["p"]) == str(bp["id"]) {
+  if str(mi["kind"]) == "false_belief" or str(mi["kind"]) == "lie" { return {answer: no, lemmas: [no]} }
+  if str(mi["kind"]) == "true_belief" { return {answer: yes, lemmas: [yes]} }
+  }
+  }
+  }
+  return {answer: unk, lemmas: [unk]}
+  }
+  if kind == "want" {
+  ids = ls_ids(model, kb, rest)
+  for g in model["goals"] {
+  if ids.has(str(g["holder"])) {
+  w = ls_mp(props[int(str(g["w"]).slice(1, str(g["w"]).len)) - 1])
+  wr = ls_mp(w["roles"])
+  if str(kb["vclass"].get_or(str(w["verb"]), "")).index("DESIRE") >= 0 and wr.has("patient") {
+  nm = ls_ename(model, str(wr["patient"]))
+  return {answer: nm, lemmas: [nm.lower()]}
+  }
+  return ls_vans(w)
+  }
+  }
+  return {answer: unk, lemmas: [unk]}
+  }
+  qp = ls_qparse(kb, model, rest)
+  qr = ls_mp(qp["roles"])
+  if qr.has("recipient") and not qr.has("agent") {
+  q2 = {}
+  for rk in qr.keys() {
+  if str(rk) == "recipient" { q2["agent"] = qr[rk] } else { q2[str(rk)] = qr[rk] }
+  }
+  qa = {pred: str(qp["pred"]), roles: q2, want: "", alts: qp.get_or("alts", [])}
+  for g in model["goals"] {
+  w = ls_mp(props[int(str(g["w"]).slice(1, str(g["w"]).len)) - 1])
+  if ls_score(model, qa, w, false) > -999 or ls_score(model, qp, w, false) > -999 {
+  if str(g["status"]) == "achieved" { return {answer: yes, lemmas: [yes]} }
+  if str(g["status"]) == "failed" { return {answer: no, lemmas: [no]} }
+  return {answer: unk, lemmas: [unk]}
+  }
+  }
+  qp = qa
+  }
+  for g in model["goals"] {
+  w = ls_mp(props[int(str(g["w"]).slice(1, str(g["w"]).len)) - 1])
+  if ls_score(model, qp, w, false) > -999 {
+  if str(g["status"]) == "achieved" { return {answer: yes, lemmas: [yes]} }
+  if str(g["status"]) == "failed" { return {answer: no, lemmas: [no]} }
+  return {answer: unk, lemmas: [unk]}
+  }
+  }
+  b = ls_best(model, qp, false)
+  if b.len > 0 and str(b["mode"]) == "fact" {
+  if ls_mp(b["flags"]).get_or("NEG", false) == true { return {answer: no, lemmas: [no]} }
+  return {answer: yes, lemmas: [yes]}
+  }
+  return {answer: unk, lemmas: [unk]}
+
+F55 ls_sayof sq:bool sayp:str -> str ; номер пропозиции «сказал», к которой относится прямая речь (вне речи — пусто)
+  if sq { return sayp }
+  return ""
+
+F56 ls_cflags kb:map p:map q:map -> map ; флаги пары «мнение или слова p — факт q»: SAMEPRED, OPPNEG, SAMEROLES (общие роли — те же сущности), SAMEAG, PAWAY, PSTATIC, QAWAY, QSTATIC
+  f = {}
+  pr = ls_mp(p["roles"])
+  qr = ls_mp(q["roles"])
+  f["SAMEPRED"] = str(p["pred"]) == str(q["pred"])
+  pn = ls_mp(p["flags"]).get_or("NEG", false) == true
+  qn = ls_mp(q["flags"]).get_or("NEG", false) == true
+  f["OPPNEG"] = pn != qn
+  same = true
+  for rk in pr.keys() { if qr.has(str(rk)) and str(qr[str(rk)]) != str(pr[str(rk)]) { same = false } }
+  f["SAMEROLES"] = same
+  f["SAMEAG"] = str(pr.get_or("agent", "")) != "" and str(pr.get_or("agent", "")) == str(qr.get_or("agent", ""))
+  pc = str(kb["vclass"].get_or(str(p["verb"]), ""))
+  qc = str(kb["vclass"].get_or(str(q["verb"]), ""))
+  f["PAWAY"] = pc.index("AWAY") >= 0
+  f["PSTATIC"] = pc.index("STATIC") >= 0
+  f["QAWAY"] = qc.index("AWAY") >= 0
+  f["QSTATIC"] = qc.index("STATIC") >= 0
+  return f
+
+F57 ls_iprop props:list pred:str roles:map neg:bool rank:int -> map ; выведенная пропозиция (смысл, которого нет словами в тексте): факт с признаком INF
+  fl = {}
+  fl["INF"] = true
+  if neg { fl["NEG"] = true }
+  return {id: "p" + str(props.len + 1), pred: pred, verb: pred, wrap: "", roles: roles, flags: fl, text: "", si: 0, holder: "", mode: "fact", tense: "past", asp: "perf", rank: rank, addr: "", say: ""}
+
+F58 ls_mind kb:map model:map -> map ; мнения и обман: мнение (belief) и слова (said) против более поздних фактов повествователя — формулы rita_ling_s_contra: ложное мнение → «X ошибался», верное → «X не ошибался», ложь → «X обманул»; манипуляция (rita_ling_s_deceive: SPEECHSTEP, BACT, CHAIN, LOSS, ACHIEVED) → «X обманул Y», «Y поверил X»; {props — с выведенными, minds — kind, holder, p, q}
+  props = ls_ls(model["props"])
+  n0 = props.len
+  minds = []
+  for i in 0..n0 {
+  p = ls_mp(props[i])
+  md = str(p["mode"])
+  if (md != "belief" and md != "said") or str(p["holder"]) == "" { continue }
+  verdict = ""
+  qid = ""
+  for j in (i + 1)..n0 {
+  q = ls_mp(props[j])
+  if verdict != "" or str(q["mode"]) != "fact" { continue }
+  f = ls_cflags(kb, p, q)
+  for c in kb["contra"] {
+  if verdict == "" and dr_need(f, str(c["need"])) {
+  verdict = str(c["verdict"])
+  qid = str(q["id"])
+  }
+  }
+  }
+  if verdict == "" { continue }
+  h = str(p["holder"])
+  if md == "belief" {
+  ro = {}
+  ro["agent"] = h
+  props.push(ls_iprop(props, str(kb["say"].get_or("p_mistake", "")), ro, verdict == "true", int(p["rank"])))
+  kind = "true_belief"
+  if verdict == "false" { kind = "false_belief" }
+  minds.push({kind: kind, holder: h, p: str(p["id"]), q: qid})
+  }
+  if md == "said" and verdict == "false" {
+  ro = {}
+  ro["agent"] = h
+  if str(p["addr"]) != "" { ro["patient"] = str(p["addr"]) }
+  props.push(ls_iprop(props, str(kb["say"].get_or("p_deceive", "")), ro, false, int(p["rank"])))
+  minds.push({kind: "lie", holder: h, p: str(p["id"]), q: qid})
+  }
+  }
+  for g in model["goals"] {
+  a = str(g["holder"])
+  w = ls_mp(props[int(str(g["w"]).slice(1, str(g["w"]).len)) - 1])
+  gobj = str(ls_mp(w["roles"]).get_or("patient", ""))
+  wi = int(str(g["w"]).slice(1, str(g["w"]).len)) - 1
+  bi = n0
+  if str(g["by"]) != "" { bi = int(str(g["by"]).slice(1, str(g["by"]).len)) - 1 }
+  for sid in g["steps"] {
+  si = int(str(sid).slice(1, str(sid).len)) - 1
+  sp = ls_mp(props[si])
+  b = str(ls_mp(sp["roles"]).get_or("recipient", ""))
+  if b == "" or b == a or str(kb["vclass"].get_or(str(sp["verb"]), "")).index("SAY") < 0 { continue }
+  f = {}
+  f["SPEECHSTEP"] = true
+  f["ACHIEVED"] = str(g["status"]) == "achieved"
+  f["BACT"] = false
+  f["CHAIN"] = false
+  f["LOSS"] = false
+  f["VHARM"] = false
+  for j in (si + 1)..bi {
+  bp = ls_mp(props[j])
+  if str(bp["mode"]) == "fact" and str(ls_mp(bp["roles"]).get_or("agent", "")) == b {
+  f["BACT"] = true
+  front = [str(bp["id"])]
+  hops = 0
+  while front.len > 0 and hops < 4 {
+  nxt = []
+  for x in front {
+  if str(x) == str(g["by"]) { f["CHAIN"] = true }
+  xp = ls_mp(props[int(str(x).slice(1, str(x).len)) - 1])
+  xr = ls_mp(xp["roles"])
+  for rv in xr.keys() { if gobj != "" and str(xr[rv]) == gobj { f["CHAIN"] = true } }
+  for r in model["rels"] { if str(r["rel"]) == "CAUSE" and str(r["from"]) == str(x) { nxt.push(str(r["to"])) } }
+  }
+  front = nxt
+  hops = hops + 1
+  }
+  }
+  }
+  for j in (si + 1)..n0 {
+  hp = ls_mp(props[j])
+  hr = ls_mp(hp["roles"])
+  if f["BACT"] == true and str(hp["mode"]) == "fact" and str(hr.get_or("agent", "")) == a and str(hr.get_or("patient", "")) == b { f["VHARM"] = true }
+  }
+  for j in 0..wi {
+  op = ls_mp(props[j])
+  orl = ls_mp(op["roles"])
+  if gobj != "" and str(orl.get_or("patient", "")) == gobj and (str(orl.get_or("agent", "")) == b or str(orl.get_or("recipient", "")) == b) { f["LOSS"] = true }
+  }
+  done = false
+  for c in kb["deceive"] {
+  if not done and dr_need(f, str(c["need"])) {
+  done = true
+  ro = {}
+  ro["agent"] = a
+  ro["patient"] = b
+  props.push(ls_iprop(props, str(kb["say"].get_or("p_deceive", "")), ro, false, int(sp["rank"])))
+  rt = {}
+  rt["agent"] = b
+  rt["recipient"] = a
+  props.push(ls_iprop(props, str(kb["say"].get_or("p_trust", "")), rt, false, int(sp["rank"])))
+  minds.push({kind: "deceive", holder: a, p: str(sp["id"]), q: b})
+  }
+  }
+  }
+  }
+  for i in 0..n0 {
+  sp = ls_mp(props[i])
+  if str(sp["mode"]) != "fact" or str(kb["vclass"].get_or(str(sp["verb"]), "")).index("SAY") < 0 { continue }
+  spr = ls_mp(sp["roles"])
+  sa = str(spr.get_or("agent", ""))
+  b = str(spr.get_or("recipient", ""))
+  if sa == "" or b == "" or sa == b { continue }
+  dup = false
+  for mi in minds { if str(mi["kind"]) == "deceive" and str(mi["holder"]) == sa and str(mi["q"]) == b { dup = true } }
+  if dup { continue }
+  f = {}
+  f["SPEECHTO"] = true
+  f["BACT"] = false
+  f["RELEASE"] = false
+  rid = ""
+  for j in (i + 1)..n0 {
+  q = ls_mp(props[j])
+  qr = ls_mp(q["roles"])
+  qc = str(kb["vclass"].get_or(str(q["verb"]), ""))
+  if str(q["mode"]) == "fact" and str(qr.get_or("agent", "")) == b { f["BACT"] = true }
+  if str(q["mode"]) == "fact" and str(qr.get_or("agent", "")) == b and str(qr.get_or("patient", "")) == sa and qc.index("RELEASE") >= 0 {
+  f["RELEASE"] = true
+  rid = str(q["id"])
+  }
+  if str(q["mode"]) == "fact" and str(qr.get_or("agent", "")) == sa and qc.index("AWAY") >= 0 and f["BACT"] == true { f["RELEASE"] = true }
+  }
+  done = false
+  for c in kb["deceive"] {
+  if not done and str(c["need"]).index("SPEECHTO") >= 0 and dr_need(f, str(c["need"])) {
+  done = true
+  ro = {}
+  ro["agent"] = sa
+  ro["patient"] = b
+  props.push(ls_iprop(props, str(kb["say"].get_or("p_deceive", "")), ro, false, int(sp["rank"])))
+  rt = {}
+  rt["agent"] = b
+  rt["recipient"] = sa
+  props.push(ls_iprop(props, str(kb["say"].get_or("p_trust", "")), rt, false, int(sp["rank"])))
+  minds.push({kind: "deceive", holder: sa, p: str(sp["id"]), q: b, rel: rid})
+  }
+  }
+  }
+  return {props: props, minds: minds}
+
+F59 ls_imper kb:map w:str -> str ; повелительная форма → глагол: без -те, окончание по таблице rita_ling_s_imper, глагол проверяется словарём; нет — пусто
+  base = w
+  if base.ends("те") and base.len > 4 { base = base.slice(0, base.len - 2) }
+  for r in kb["imper"] {
+  sfx = str(r["suffix"])
+  if base.ends(sfx) and base.len > sfx.len + 1 {
+  v = base.slice(0, base.len - sfx.len) + str(r["repl"])
+  for a in rita_port("word", {word: v}) {
+  if str(a.get_or("pos", "")) == "VERB" and ls_low(str(a.get_or("lemma", ""))) == v { return v }
+  }
+  }
+  }
+  return ""
+
+F60 ls_imperfix kb:map rd:list -> list ; часть без глагола: первая форма (существительное, наречие, неизвестное), которая читается повелительным наклонением глагола словаря, становится глаголом imper_sg (с -те — imper_pl)
+  for r in rd { if str(r.get_or("pos", "")) == "VERB" { return rd } }
+  out = []
+  done = false
+  for r in rd {
+  q = ls_mp(r)
+  pos = str(q.get_or("pos", ""))
+  w = ls_low(str(q.get_or("word", "")))
+  if not done and (pos == "NOUN" or pos == "ADV" or pos == "") {
+  v = ls_imper(kb, w)
+  if v != "" {
+  q["pos"] = "VERB"
+  q["lemma"] = v
+  g = "imper_sg"
+  if w.ends("те") { g = "imper_pl" }
+  q["gram"] = [g]
+  done = true
+  }
+  }
+  out.push(q)
+  }
+  return out
+
+F61 ls_head model:map p:map rl:str -> map ; причина и цель общие у однородных действий одного деятеля в одном предложении (разинул рот и заорал): нет своей связи — первое действие цепочки «и», у которого она есть
+  cur = p
+  guard = 0
+  while guard < 4 {
+  guard = guard + 1
+  for r in model["rels"] { if str(r["rel"]) == rl and str(r["to"]) == str(cur["id"]) { return cur } }
+  prev = {}
+  for r in model["rels"] {
+  if str(r["rel"]) == "SEQ" and str(r["to"]) == str(cur["id"]) {
+  q = ls_mp(model["props"][int(str(r["from"]).slice(1, str(r["from"]).len)) - 1])
+  if int(q["si"]) == int(cur["si"]) and str(ls_mp(q["roles"]).get_or("agent", "")) == str(ls_mp(cur["roles"]).get_or("agent", "")) { prev = q }
+  }
+  }
+  if prev.len == 0 { return p }
+  cur = prev
+  }
+  return p
+
+F62 ls_lemmas text:str -> list ; леммы слов текста по порядку (первая лемма порта word; знаки — разделители) — тот же вид, что кэш выражений rita_ling_n_paremia_lem
+  t = text.lower().replace("ё", "е")
+  for mark in ".,!?;:()[]{}«»\"'—–" { t = t.replace(mark, " ") }
+  out = []
+  for token in t.split(" ") {
+  w = str(token).trim()
+  if w == "" { continue }
+  lemma = w
+  parsed = rita_port("word", {word: w})
+  if parsed.len > 0 and str(parsed[0].get_or("lemma", "")) != "" { lemma = str(parsed[0]["lemma"]).lower().replace("ё", "е") }
+  out.push(lemma)
+  }
+  return out
+
+F63 ls_seq have:list want:list gap:int -> bool ; леммы выражения идут в тексте по порядку, между соседними — не больше gap вставленных слов
+  if want.len == 0 { return false }
+  for start in 0..have.len {
+  if str(have[start]) != str(want[0]) { continue }
+  pos = start
+  ok = true
+  for k in 1..want.len {
+  found = -1
+  limit = pos + gap + 1
+  if limit >= have.len { limit = have.len - 1 }
+  for j in (pos + 1)..(limit + 1) { if found < 0 and str(have[j]) == str(want[k]) { found = j } }
+  if found < 0 { ok = false }
+  if found >= 0 { pos = found }
+  }
+  if ok { return true }
+  }
+  return false
+
+F64 ls_figs kb:map text:str -> list ; фразеологизмы, пословицы и образы куска текста (rita_ling_n_paremia; леммы выражений — кэш rita_ling_n_paremia_lem, строится один раз): {expr, kind, meaning}, длинные выражения первыми
+  d = kb["db"]
+  out = []
+  if db_query(d, "SELECT name FROM sqlite_master WHERE name = 'rita_ling_n_paremia'", []).len == 0 { return out }
+  db_exec(d, "CREATE TABLE IF NOT EXISTS rita_ling_n_paremia_lem (id TEXT PRIMARY KEY, expression TEXT NOT NULL, lemmas TEXT NOT NULL)", [])
+  if db_query(d, "SELECT p.id FROM rita_ling_n_paremia p LEFT JOIN rita_ling_n_paremia_lem l ON l.id = p.id AND l.expression = p.expression WHERE l.id IS NULL LIMIT 1", []).len > 0 {
+  for row in db_query(d, "SELECT id, expression FROM rita_ling_n_paremia", []) {
+  db_exec(d, "REPLACE INTO rita_ling_n_paremia_lem (id, expression, lemmas) VALUES (?, ?, ?)", [str(row["id"]), str(row["expression"]), ls_lemmas(str(row["expression"])).join(" ")])
+  }
+  }
+  rows = ls_ls(kb["figrows"])
+  if rows.len == 0 {
+  rows = db_query(d, "SELECT p.expression, p.kind, p.meaning, l.lemmas FROM rita_ling_n_paremia p JOIN rita_ling_n_paremia_lem l ON l.id = p.id ORDER BY LENGTH(p.expression) DESC", [])
+  kb["figrows"] = rows
+  }
+  have = ls_lemmas(text)
+  seen = {}
+  for row in rows {
+  want = []
+  for x in str(row["lemmas"]).split(" ") { if str(x) != "" { want.push(str(x)) } }
+  if want.len < 2 or seen.has(str(row["lemmas"])) { continue }
+  if ls_seq(have, want, 2) {
+  seen[str(row["lemmas"])] = true
+  out.push({expr: str(row["expression"]), kind: str(row["kind"]), meaning: str(row["meaning"])})
+  }
+  }
+  return out
+
+F65 ls_figapply kb:map model:map -> map ; переносный смысл в пропозициях: фразеологизм или образ в тексте пропозиции → значение; значение — один глагол (бездельничать) или начинается с глагола (потерять всё) — выведенная пропозиция с тем же деятелем, буквальная помечается FIGLIT; значение кончается наречием (работать небрежно) — роль образа действия; {props, figs}
+  props = ls_ls(model["props"])
+  figs = []
+  n0 = props.len
+  for i in 0..n0 {
+  p = ls_mp(props[i])
+  if str(p["text"]) == "" { continue }
+  for fg in ls_figs(kb, str(p["text"])) {
+  k = str(fg["kind"])
+  if k != "фразеологизм" and k != "крылатое" { continue }
+  mean = ls_low(str(fg["meaning"])).replace(".", "").replace(",", " ").trim()
+  ws = []
+  for x in mean.split(" ") { if str(x).trim() != "" { ws.push(str(x).trim()) } }
+  if ws.len == 0 { continue }
+  first = str(ws[0])
+  last = str(ws[ws.len - 1])
+  isv = false
+  for a in rita_port("word", {word: first}) { if str(a.get_or("pos", "")) == "VERB" and ls_low(str(a.get_or("lemma", ""))) == first { isv = true } }
+  isadv = false
+  if ws.len >= 2 {
+  for a in rita_port("word", {word: last}) { if str(a.get_or("pos", "")) == "ADV" { isadv = true } }
+  }
+  pr = ls_mp(p["roles"])
+  if isadv {
+  pr["manner"] = "=" + last
+  p["roles"] = pr
+  props[i] = p
+  figs.push({p: str(p["id"]), expr: str(fg["expr"]), meaning: mean})
+  continue
+  }
+  if isv {
+  ro = {}
+  if pr.has("agent") { ro["agent"] = pr["agent"] }
+  np2 = ls_iprop(props, first, ro, false, int(p["rank"]))
+  np2["mode"] = str(p["mode"])
+  fl = ls_mp(np2["flags"])
+  fl["FIG"] = true
+  np2["flags"] = fl
+  props.push(np2)
+  pf = ls_mp(p["flags"])
+  pf["FIGLIT"] = true
+  p["flags"] = pf
+  props[i] = p
+  figs.push({p: str(p["id"]), expr: str(fg["expr"]), meaning: mean})
+  }
+  }
+  }
+  return {props: props, figs: figs}
+
+F66 ls_story kb:map model:map -> map ; схема сюжета и мораль: признаки сюжета (DECEIVE, FLATTERY — похвала адресату в словах обманщика, MULTIWISH, ENDLOSS, HAVE, WANTSAME, OBJLOST, IDLE, WORK, NEED, WORKWIN) и персонажи ролей; первая истинная формула rita_ling_s_moral даёт мораль, пословицу и образы персонажей; {moral, keys, proverb, images — сущность → образ}
+  props = ls_ls(model["props"])
+  f = {}
+  who = {}
+  for mi in model.get_or("minds", []) {
+  if str(mi["kind"]) == "deceive" {
+  f["DECEIVE"] = true
+  who["deceiver"] = str(mi["holder"])
+  who["victim"] = str(mi["q"])
+  for sx in model["speech"] {
+  if str(sx["say"]) == str(mi["p"]) {
+  for lm in ls_lemmas(str(sx["text"])) { if kb["praise"].has(str(lm)) { f["FLATTERY"] = true } }
+  }
+  }
+  }
+  }
+  cnt = {}
+  firstg = {}
+  for g in model["goals"] {
+  h = str(g["holder"])
+  cnt[h] = int(cnt.get_or(h, 0)) + 1
+  if not firstg.has(h) { firstg[h] = int(str(g["w"]).slice(1, str(g["w"]).len)) }
+  }
+  for h in cnt.keys() {
+  if int(cnt[h]) >= 2 {
+  f["MULTIWISH"] = true
+  who["greedy"] = str(h)
+  for p in props {
+  pp = ls_mp(p)
+  if str(pp["mode"]) == "fact" and str(ls_mp(pp["roles"]).get_or("agent", "")) == str(h) and str(kb["vclass"].get_or(str(pp["verb"]), "")).index("LOSE") >= 0 and int(str(pp["id"]).slice(1, str(pp["id"]).len)) > int(firstg[h]) { f["ENDLOSS"] = true }
+  }
+  }
+  }
+  for i in 0..props.len {
+  pp = ls_mp(props[i])
+  pr = ls_mp(pp["roles"])
+  cls = str(kb["vclass"].get_or(str(pp["verb"]), ""))
+  ag = str(pr.get_or("agent", ""))
+  if str(pp["mode"]) == "fact" and cls.index("HAVE") >= 0 and ag != "" and pr.has("patient") {
+  obj = str(pr["patient"])
+  for g in model["goals"] {
+  w = ls_mp(props[int(str(g["w"]).slice(1, str(g["w"]).len)) - 1])
+  wr = ls_mp(w["roles"])
+  if str(g["holder"]) == ag and str(wr.get_or("patient", "")) == obj {
+  f["HAVE"] = true
+  f["WANTSAME"] = true
+  who["greedy"] = ag
+  }
+  }
+  for j in (i + 1)..props.len {
+  qq = ls_mp(props[j])
+  qc = str(kb["vclass"].get_or(str(qq["verb"]), ""))
+  if str(ls_mp(qq["roles"]).get_or("agent", "")) == obj and qc.index("CHANGE") >= 0 { f["OBJLOST"] = true }
+  }
+  }
+  if str(pp["mode"]) == "fact" and cls.index("IDLE") >= 0 and ag != "" and not who.has("idle") {
+  f["IDLE"] = true
+  who["idle"] = ag
+  }
+  }
+  for i in 0..props.len {
+  pp = ls_mp(props[i])
+  pr = ls_mp(pp["roles"])
+  cls = str(kb["vclass"].get_or(str(pp["verb"]), ""))
+  ag = str(pr.get_or("agent", ""))
+  if who.has("idle") and str(pp["mode"]) == "fact" and cls.index("WORK") >= 0 and ag != "" and ag != str(who["idle"]) {
+  f["WORK"] = true
+  who["worker"] = ag
+  }
+  if who.has("idle") and ag == str(who["idle"]) and cls.index("NEED") >= 0 { f["NEED"] = true }
+  if who.has("idle") and str(pp["pred"]) == "дать" and str(pr.get_or("recipient", "")) == str(who["idle"]) and ls_mp(pp["flags"]).get_or("NEG", false) == true { f["NEED"] = true }
+  }
+  for g in model["goals"] {
+  if str(g["status"]) == "achieved" and g["steps"].len >= 1 {
+  for sid in g["steps"] {
+  sp = ls_mp(props[int(str(sid).slice(1, str(sid).len)) - 1])
+  if ls_mp(sp["flags"]).get_or("PHASE", false) == true or g["steps"].len >= 2 {
+  f["WORKWIN"] = true
+  who["achiever"] = str(g["holder"])
+  }
+  }
+  }
+  }
+  liar = ""
+  hon = ""
+  for mi in model.get_or("minds", []) {
+  if str(mi["kind"]) == "lie" { liar = str(mi["holder"]) }
+  if str(mi["kind"]) == "breach" {
+  f["BREACH"] = true
+  who["breaker"] = str(mi["holder"])
+  }
+  }
+  for mi in model.get_or("minds", []) {
+  if str(mi["kind"]) == "truth" and str(mi["holder"]) != liar and hon == "" { hon = str(mi["holder"]) }
+  }
+  for ob in model.get_or("obls", []) {
+  for pa in ob["parties"] { if who.has("breaker") and str(pa) != str(who["breaker"]) { who["partner"] = str(pa) } }
+  }
+  if hon != "" {
+  f["HONEST"] = true
+  who["honest"] = hon
+  for p in props {
+  pp = ls_mp(p)
+  pr = ls_mp(pp["roles"])
+  if str(pp["mode"]) == "fact" and str(kb["vclass"].get_or(str(pp["verb"]), "")).index("GIVE") >= 0 and str(pr.get_or("recipient", "")) == hon and not ls_mp(pp["flags"]).has("NEG") { f["REWARD"] = true }
+  }
+  }
+  if liar != "" {
+  f["LIE"] = true
+  who["liar"] = liar
+  for p in props {
+  pp = ls_mp(p)
+  pr = ls_mp(pp["roles"])
+  if str(pp["mode"]) != "fact" { continue }
+  if str(pr.get_or("recipient", "")) == liar and ls_mp(pp["flags"]).has("NEG") { f["LIARLOSS"] = true }
+  if str(pr.get_or("agent", "")) == liar and str(kb["vclass"].get_or(str(pp["verb"]), "")).index("LOSE") >= 0 { f["LIARLOSS"] = true }
+  }
+  }
+  for r in kb["moral"] {
+  if dr_need(f, str(r["need"])) {
+  imgs = {}
+  for part in str(r["roles"]).split(";") {
+  k = str(part).index("=")
+  if k > 0 {
+  rn = str(part).slice(0, k)
+  if who.has(rn) { imgs[str(who[rn])] = str(part).slice(k + 1, str(part).len) }
+  }
+  }
+  return {moral: str(r["moral"]), keys: str(r["keys"]), proverb: str(r["proverb"]), images: imgs}
+  }
+  }
+  return {moral: "", keys: "", proverb: "", images: {}}
+
+F67 ls_words s:str -> list ; слова строки строчными (для сверки ответа): знаки — разделители
+  t = ls_low(s)
+  for mark in ".,!?;:()«»—–" { t = t.replace(mark, " ") }
+  out = []
+  for w in t.split(" ") { if str(w).trim() != "" { out.push(str(w).trim()) } }
+  return out
+
+F68 ls_dashparts kb:map line:str -> list ; строка диалога через тире → речь и слова автора («— Угу! — ответила ворона, не раскрывая рта.»): кусок между тире — слова автора, только если в нём глагол речи (rita_ling_s_vclass SAY), иначе тире — внутри реплики; {text, speech}
+  out = []
+  t = line.replace(" – ", " — ")
+  cur = ""
+  k = 0
+  for part in t.split(" — ") {
+  x = str(part)
+  au = false
+  if k > 0 {
+  for lm in ls_lemmas(x) { if str(kb["vclass"].get_or(str(lm), "")).index("SAY") >= 0 { au = true } }
+  }
+  if au {
+  if ls_strip(cur) != "" { out.push({text: ls_strip(cur), speech: true}) }
+  out.push({text: ls_strip(x), speech: false})
+  cur = ""
+  } else {
+  if cur != "" { cur = cur + " — " }
+  cur = cur + x
+  }
+  k = k + 1
+  }
+  if ls_strip(cur) != "" { out.push({text: ls_strip(cur), speech: true}) }
+  return out
+
+F69 ls_namealts kb:map w:str -> list ; имя или фамилия вне словаря (с заглавной буквы): окончание падежа по rita_ling_s_namecase → основа (лемма) и падежи; одушевлено, имя собственное
+  out = []
+  for r in kb["namecase"] {
+  sfx = str(r["suffix"])
+  if out.len == 0 and w.ends(sfx) and w.len > sfx.len + 1 {
+  lem = w.slice(0, w.len - sfx.len) + str(r["base"])
+  for c in str(r["cases"]).split(",") { out.push({lemma: lem, cs: str(c), num: "sg", gender: str(r["gender"]), anim: true, pos: "NOUN", name: true, sure: true}) }
+  }
+  }
+  if out.len == 0 { out.push({lemma: w, cs: "nom", num: "sg", gender: "", anim: true, pos: "NOUN", name: true, sure: true}) }
+  return out
+
+F70 ls_tdur kb:map props:list -> list ; длительность и повторяемость события по тексту пропозиции (rita_ling_s_tdur: «целый день», «всё лето», «долго» — dur; «каждый день», «часто», «трижды» — freq): найденный кусок текста — в поле dur или freq
+  out = []
+  for p in props {
+  q = ls_mp(p)
+  low = ls_low(str(q.get_or("text", "")))
+  q["dur"] = ""
+  q["freq"] = ""
+  for r in kb["tdur"] {
+  hit = regex_find(str(r["pat"]), low)
+  if hit != "" and str(q[str(r["kind"])]) == "" { q[str(r["kind"])] = hit }
+  }
+  out.push(q)
+  }
+  return out
+
+F71 ls_scripts kb:map model:map -> map ; сценарии (здравый смысл): для каждого сценария rita_ling_s_script — названные в тексте шаги (факты, сказуемое или глагол — шаг); два и больше шагов — пропущенные шаги между самым ранним и самым поздним названными подразумеваются: выведенная пропозиция (INF, IMPL) с деятелем ближайшего названного шага и рангом между соседями; {props, scripts — name, seen, impl}
+  props = ls_ls(model["props"])
+  n0 = props.len
+  names = []
+  for r in kb["script"] { if not names.has(str(r["script"])) { names.push(str(r["script"])) } }
+  scripts = []
+  for nm in names {
+  seen = {}
+  for i in 0..n0 {
+  p = ls_mp(props[i])
+  if str(p["mode"]) != "fact" or ls_mp(p["flags"]).get_or("INF", false) == true { continue }
+  for r in kb["script"] {
+  if str(r["script"]) == nm and (str(r["pred"]) == str(p["pred"]) or str(r["pred"]) == str(p["verb"])) {
+  k = str(r["ord"])
+  if not seen.has(k) { seen[k] = str(p["id"]) }
+  }
+  }
+  }
+  if seen.len < 2 { continue }
+  lo = 99
+  hi = 0
+  for k in seen.keys() {
+  if int(k) < lo { lo = int(k) }
+  if int(k) > hi { hi = int(k) }
+  }
+  impl = []
+  for o in (lo + 1)..hi {
+  if seen.has(str(o)) { continue }
+  near = ""
+  for k in seen.keys() { if int(k) < o { near = str(seen[k]) } }
+  if near == "" { continue }
+  np2 = ls_mp(props[int(near.slice(1, near.len)) - 1])
+  ro = {}
+  ag = str(ls_mp(np2["roles"]).get_or("agent", ""))
+  if ag != "" { ro["agent"] = ag }
+  step = ""
+  for st2 in kb["script_step"] { if str(st2["script"]) == nm and int(st2["ord"]) == o { step = str(st2["pred"]) } }
+  if step == "" { continue }
+  ip = ls_iprop(props, step, ro, false, int(np2["rank"]))
+  fl = ls_mp(ip["flags"])
+  fl["IMPL"] = true
+  ip["flags"] = fl
+  props.push(ip)
+  impl.push(str(ip["id"]))
+  }
+  sl = []
+  for k in seen.keys() { sl.push(str(seen[k])) }
+  scripts.push({name: nm, seen: sl, impl: impl})
+  }
+  return {props: props, scripts: scripts}
+
+F72 ls_honesty kb:map model:map -> map ; честность: исходный хозяин каждого предмета — деятель глагола владения (rita_ling_s_ownclass: уронил, бросил, нашёл) или притяжательное «свой» в повествовании; слова «это мой / не мой» (связочная пропозиция в речи, не вопрос) против владения по формулам rita_ling_s_claim (OWNX, OWNOTHER, NEG) → правда (truth) или ложь (lie, выведено «солгать», «обмануть» адресата); {props, minds, owns}
+  props = ls_ls(model["props"])
+  minds = ls_ls(model.get_or("minds", []))
+  ents = model["ents"]
+  ow = ls_mp(model.get_or("owns", {}))
+  n0 = props.len
+  for i in 0..n0 {
+  p = ls_mp(props[i])
+  if str(p["mode"]) != "fact" or ls_mp(p["flags"]).get_or("SPEECH", false) == true { continue }
+  pr = ls_mp(p["roles"])
+  cls = str(kb["vclass"].get_or(str(p["verb"]), ""))
+  own = false
+  for c in cls.split(",") { if kb["ownclass"].has(str(c)) { own = true } }
+  ag = str(pr.get_or("agent", ""))
+  pt = str(pr.get_or("patient", ""))
+  if own and ag != "" and pt != "" and ag.index("=") != 0 and pt.index("=") != 0 and not ow.has(pt) { ow[pt] = ag }
+  }
+  for i in 0..n0 {
+  p = ls_mp(props[i])
+  pr = ls_mp(p["roles"])
+  fl = ls_mp(p["flags"])
+  if str(p["pred"]) != "быть" or not fl.has("SPEECH") or fl.has("Q") or not pr.has("possessor") or not pr.has("theme") { continue }
+  x = str(pr["possessor"])
+  t = str(pr["theme"])
+  lem = ""
+  if ents.has(t) { lem = str(ls_mp(ents[t])["lemma"]) }
+  f = {}
+  f["OWNX"] = str(ow.get_or(t, "")) == x
+  f["OWNOTHER"] = false
+  for oid in ow.keys() {
+  if str(oid) != t and str(ow[oid]) == x and ents.has(str(oid)) and str(ls_mp(ents[str(oid)])["lemma"]) == lem { f["OWNOTHER"] = true }
+  }
+  f["NEG"] = fl.get_or("NEG", false) == true
+  verdict = ""
+  for c in kb["claim"] { if verdict == "" and dr_need(f, str(c["need"])) { verdict = str(c["verdict"]) } }
+  if verdict == "" { continue }
+  h = str(p["holder"])
+  if h == "" { h = x }
+  if verdict == "true" { minds.push({kind: "truth", holder: h, p: str(p["id"]), q: t}) }
+  if verdict == "false" {
+  minds.push({kind: "lie", holder: h, p: str(p["id"]), q: t})
+  ro = {}
+  ro["agent"] = h
+  props.push(ls_iprop(props, str(kb["say"].get_or("p_lie", "")), ro, false, int(p["rank"])))
+  if str(p["addr"]) != "" {
+  rd = {}
+  rd["agent"] = h
+  rd["patient"] = str(p["addr"])
+  props.push(ls_iprop(props, str(kb["say"].get_or("p_deceive", "")), rd, false, int(p["rank"])))
+  }
+  }
+  }
+  return {props: props, minds: minds, owns: ow}
+
+F73 ls_agree kb:map model:map -> map ; уговор и обещание: обязательство (OBLIG — «давай …», пообещал …) со сторонами; для каждой стороны более поздние факты — формулы rita_ling_s_breach (PARTY, SECRET, SAMEPRED, NEG, CONTRA): нарушение — выведено «нарушить», «обмануть» другую сторону; иначе исполнение — «сдержать»; {props, minds, obls — o, parties, kept, breach}
+  props = ls_ls(model["props"])
+  minds = ls_ls(model.get_or("minds", []))
+  n0 = props.len
+  obls = []
+  for i in 0..n0 {
+  o = ls_mp(props[i])
+  if not ls_mp(o["flags"]).has("OBLIG") { continue }
+  parties = ls_ls(o.get_or("parties", []))
+  if parties.len == 0 { continue }
+  kept = []
+  brk = []
+  for pa in parties {
+  verdict = ""
+  qid = ""
+  for j in (i + 1)..n0 {
+  q = ls_mp(props[j])
+  if str(q["mode"]) != "fact" or ls_mp(q["flags"]).get_or("INF", false) == true { continue }
+  qr = ls_mp(q["roles"])
+  qa = str(qr.get_or("agent", ""))
+  f = {}
+  f["PARTY"] = qa == str(pa) or ls_hit(model, [str(pa)], qa)
+  f["SECRET"] = ls_mp(q["flags"]).get_or("SECRET", false) == true
+  f["SAMEPRED"] = str(q["pred"]) == str(o["pred"])
+  f["NEG"] = ls_mp(q["flags"]).get_or("NEG", false) == true
+  cv = ""
+  cf2 = ls_cflags(kb, o, q)
+  for c in kb["contra"] { if cv == "" and dr_need(cf2, str(c["need"])) { cv = str(c["verdict"]) } }
+  f["CONTRA"] = cv == "false"
+  for b in kb["breach"] {
+  if dr_need(f, str(b["need"])) {
+  if str(b["verdict"]) == "breach" {
+  verdict = "breach"
+  qid = str(q["id"])
+  }
+  if str(b["verdict"]) == "kept" and verdict == "" {
+  verdict = "kept"
+  qid = str(q["id"])
+  }
+  break
+  }
+  }
+  }
+  if verdict == "breach" {
+  brk.push(str(pa))
+  minds.push({kind: "breach", holder: str(pa), p: str(o["id"]), q: qid})
+  ro = {}
+  ro["agent"] = str(pa)
+  props.push(ls_iprop(props, str(kb["say"].get_or("p_breach", "")), ro, false, int(o["rank"])))
+  for other in parties {
+  if str(other) != str(pa) {
+  rd = {}
+  rd["agent"] = str(pa)
+  rd["patient"] = str(other)
+  props.push(ls_iprop(props, str(kb["say"].get_or("p_deceive", "")), rd, false, int(o["rank"])))
+  }
+  }
+  }
+  if verdict == "kept" {
+  kept.push(str(pa))
+  minds.push({kind: "kept", holder: str(pa), p: str(o["id"]), q: qid})
+  ro = {}
+  ro["agent"] = str(pa)
+  props.push(ls_iprop(props, str(kb["say"].get_or("p_keep", "")), ro, false, int(o["rank"])))
+  }
+  }
+  obls.push({o: str(o["id"]), parties: parties, kept: kept, breach: brk})
+  }
+  return {props: props, minds: minds, obls: obls}
+
+F46 ls_trans kb:map lemma:str -> bool ; переходный ли глагол: возвратный — нет; управление с винительным (rita_govern, rita_comm_govern, rita_ling_s_trans) у самого глагола или у него без приставки
+  if lemma.ends("ся") or lemma.ends("сь") { return false }
+  if kb["trans"].has(lemma) { return true }
+  for px in kb["vprefix"] {
+  pre = str(px)
+  if lemma.index(pre) == 0 and lemma.len - pre.len >= 3 and kb["trans"].has(lemma.slice(pre.len, lemma.len)) { return true }
+  }
+  return false
+
+F39 ls_tlinks kb:map props:list rels:list -> list ; порядок двух связанных пропозиций: флаги пары R_<связь>, PF, PT (совершенный вид), FPAST, FFUT, TPAST, TFUT → первая истинная формула rita_ling_s_torder: lt (from раньше), gt (позже), sim (одновременно); связь содержания мысли порядка не задаёт
+  out = []
+  for r in rels {
+  fi = int(str(r["from"]).slice(1, str(r["from"]).len)) - 1
+  ti = int(str(r["to"]).slice(1, str(r["to"]).len)) - 1
+  fp = ls_mp(props[fi])
+  tp = ls_mp(props[ti])
+  f = {}
+  f["R_" + str(r["rel"])] = true
+  f["PF"] = str(fp["asp"]) == "perf"
+  f["PT"] = str(tp["asp"]) == "perf"
+  f["FPAST"] = str(fp["tense"]) == "past"
+  f["FFUT"] = str(fp["tense"]) == "fut"
+  f["TPAST"] = str(tp["tense"]) == "past"
+  f["TFUT"] = str(tp["tense"]) == "fut"
+  if str(r["rel"]) == "CONTENT" { continue }
+  for o in kb["torder"] {
+  if dr_need(f, str(o["need"])) {
+  out.push({a: str(r["from"]), b: str(r["to"]), ord: str(o["ord"])})
+  break
+  }
+  }
+  }
+  return out
+
+F40 ls_ranks props:list tl:list -> list ; место каждой пропозиции на шкале рассказа: lt — следующее на шаг позже, gt — наоборот, sim — один шаг; распространение до устойчивости (не больше 40 проходов)
+  rk = {}
+  for p in props { rk[str(ls_mp(p)["id"])] = 0 }
+  guard = 0
+  ch = true
+  while ch and guard < 40 {
+  ch = false
+  guard = guard + 1
+  for t in tl {
+  a = str(t["a"])
+  b = str(t["b"])
+  o = str(t["ord"])
+  if o == "gt" {
+  a = str(t["b"])
+  b = str(t["a"])
+  o = "lt"
+  }
+  if o == "lt" and int(rk[b]) <= int(rk[a]) {
+  rk[b] = int(rk[a]) + 1
+  ch = true
+  }
+  if o == "sim" and int(rk[a]) != int(rk[b]) {
+  m = int(rk[a])
+  if int(rk[b]) > m { m = int(rk[b]) }
+  rk[a] = m
+  rk[b] = m
+  ch = true
+  }
+  }
+  }
+  out = []
+  for p in props {
+  q = ls_mp(p)
+  q["rank"] = int(rk[str(q["id"])])
+  out.push(q)
+  }
+  return out
+
+F21 ls_ename model:map eid:str -> str ; имя значения роли: сущность — её лемма (имя собственное — с заглавной), «=слово» — само слово
+  if eid.index("=") == 0 { return eid.slice(1, eid.len) }
+  ents = model["ents"]
+  if not ents.has(eid) { return eid }
+  e = ents[eid]
+  ms = []
+  for m in e.get_or("members", []) { ms.push(ls_ename(model, str(m))) }
+  if ms.len > 0 { return ms.join(", ") }
+  lem = str(e["lemma"])
+  if str(e.get_or("nick", "")) != "" { lem = str(e["nick"]) }
+  if e["name"] == true or str(e.get_or("nick", "")) != "" { return lem.slice(0, 1).upper() + lem.slice(1, lem.len) }
+  return lem
+
+F22 ls_ptext model:map p:map -> str ; пропозиция словами (леммы): деятель, «не», глагол-модальность, глагол, остальные роли
+  w = []
+  roles = p["roles"]
+  if roles.has("agent") { w.push(ls_ename(model, str(roles["agent"]))) }
+  if p["flags"].get_or("NEG", false) == true { w.push("не") }
+  if str(p["wrap"]) != "" { w.push(str(p["wrap"])) }
+  w.push(str(p["verb"]))
+  for k in roles.keys() { if str(k) != "agent" { w.push(ls_ename(model, str(roles[k]))) } }
+  return w.join(" ")
+
+F23 ls_code kb:map model:map -> list ; смысловой код текста строками ассемблера: ENT — сущности (карточки), CRF — кореференция, PRP — пропозиции с ролями, FCT — модальность, DRL — связи частей, MNT — мнения и желания персонажей
+  out = []
+  ents = model["ents"]
+  for id in ents.keys() {
+  e = ents[id]
+  an = "inanim"
+  if e["anim"] == true { an = "anim" }
+  line = "ENT " + str(id) + ", " + str(e["lemma"]) + ", " + str(e["gender"]) + ", " + str(e["num"]) + ", " + an
+  if e["name"] == true { line = line + ", name" }
+  if e["alias"].len > 0 { line = line + ", =" + e["alias"].join(" =") }
+  if e["mods"].len > 0 { line = line + ", " + e["mods"].join(" ") }
+  out.push(line)
+  }
+  for r in model["refs"] { out.push("CRF " + str(r["p"]) + ", " + str(r["word"]) + ", " + str(r["e"])) }
+  for p in model["props"] {
+  line = "PRP " + str(p["id"]) + ", " + str(p["pred"])
+  roles = p["roles"]
+  for k in roles.keys() { line = line + ", " + str(k) + "=" + str(roles[k]) }
+  out.push(line)
+  f = "FCT " + str(p["id"]) + ", " + str(p["mode"])
+  if ls_mp(p["flags"]).get_or("INF", false) == true { f = f + ", inferred" }
+  if p["flags"].get_or("NEG", false) == true { f = f + ", neg" }
+  if str(p["holder"]) != "" { f = f + ", holder=" + str(p["holder"]) }
+  out.push(f)
+  }
+  for r in model["rels"] {
+  mk = ""
+  if ls_mp(r).get_or("inf", false) == true { mk = "?" }
+  out.push("DRL " + str(r["rel"]) + mk + ", " + str(r["from"]) + ", " + str(r["to"]))
+  }
+  ow = ls_mp(model.get_or("owns", {}))
+  for oid in ow.keys() { out.push("OWN " + str(oid) + ", " + str(ow[oid])) }
+  for ob in model.get_or("obls", []) {
+  line = "OBL " + str(ob["o"]) + ", " + ls_ls(ob["parties"]).join("+")
+  if ls_ls(ob["kept"]).len > 0 { line = line + ", kept=" + ls_ls(ob["kept"]).join(" ") }
+  if ls_ls(ob["breach"]).len > 0 { line = line + ", breach=" + ls_ls(ob["breach"]).join(" ") }
+  out.push(line)
+  }
+  for sc in model.get_or("scripts", []) {
+  line = "SCR " + str(sc["name"]) + ", " + ls_ls(sc["seen"]).join(" ")
+  if ls_ls(sc["impl"]).len > 0 { line = line + ", impl=" + ls_ls(sc["impl"]).join(" ") }
+  out.push(line)
+  }
+  for fg in model.get_or("figs", []) { out.push("FIG " + str(fg["p"]) + ", " + str(fg["expr"]) + ", " + str(fg["meaning"])) }
+  sto = ls_mp(model.get_or("story", {}))
+  if str(sto.get_or("moral", "")) != "" {
+  line = "MRL " + ls_words(str(sto["keys"]).replace(",", " "))[0] + ", " + str(sto["proverb"])
+  im = ls_mp(sto["images"])
+  for id in im.keys() { line = line + ", " + str(id) + "=" + str(im[id]) }
+  out.push(line)
+  }
+  for mi in model.get_or("minds", []) { out.push("MND " + str(mi["holder"]) + ", " + str(mi["kind"]) + ", " + str(mi["p"]) + ", " + str(mi["q"])) }
+  for g in model["goals"] {
+  line = "GOL " + str(g["w"]) + ", " + str(g["holder"]) + ", " + str(g["status"])
+  if str(g["by"]) != "" { line = line + ", by=" + str(g["by"]) }
+  if str(g["obstacle"]) != "" { line = line + ", obstacle=" + str(g["obstacle"]) }
+  if g["steps"].len > 0 { line = line + ", steps=" + g["steps"].join(" ") }
+  out.push(line)
+  }
+  for p in model["props"] {
+  tl = "TMP " + str(p["id"]) + ", " + str(p["tense"]) + ", " + str(p["asp"]) + ", " + str(p["rank"])
+  if str(ls_mp(p).get_or("dur", "")) != "" { tl = tl + ", dur=" + str(p["dur"]) }
+  if str(ls_mp(p).get_or("freq", "")) != "" { tl = tl + ", freq=" + str(p["freq"]) }
+  out.push(tl)
+  }
+  for t in model["tlinks"] { out.push("TMP " + str(t["a"]) + " " + str(t["ord"]) + " " + str(t["b"])) }
+  for p in model["props"] {
+  if str(p["holder"]) != "" and str(p["mode"]) != "fact" { out.push("MNT " + str(p["holder"]) + ", " + str(p["mode"]) + ", " + str(p["id"])) }
+  }
+  return out
+
+F24 ls_pkey model:map p:map -> str ; ключ пропозиции для сравнения пересказов: сказуемое, роли по алфавиту с именами сущностей, модальность, отрицание
+  rs = []
+  roles = p["roles"]
+  for k in roles.keys() { rs.push(str(k) + "=" + ls_ename(model, str(roles[k])).lower()) }
+  neg = ""
+  if p["flags"].get_or("NEG", false) == true { neg = "!" }
+  return neg + str(p["pred"]) + "(" + rs.sorted().join(",") + ")" + str(p["mode"])
+
+F25 ls_canon model:map -> str ; канонический смысл текста (условие «пересказ не меняет смысла»): ключи пропозиций и связей по алфавиту — у двух пересказов одного смысла они совпадают
+  ks = []
+  props = model["props"]
+  for p in props { ks.push(ls_pkey(model, p)) }
+  for r in model["rels"] {
+  fi = int(str(r["from"]).slice(1, str(r["from"]).len)) - 1
+  ti = int(str(r["to"]).slice(1, str(r["to"]).len)) - 1
+  ks.push(str(r["rel"]) + "[" + ls_pkey(model, props[fi]) + ">" + ls_pkey(model, props[ti]) + "]")
+  }
+  return ks.sorted().join(" ")
+
+F41 ls_qparse kb:map model:map text:str -> map ; вопрос (или часть вопроса) → {pred — общее сказуемое или «*», roles — роль → список сущностей текста, want — искомое: роль, PRED (само действие), REL:<связь>, пусто — да/нет}: вопросительное слово получает роль теми же правилами, что обычная группа; сущности — по лемме и другим именам
+  cl = ls_clause(kb, text)
+  roles = ls_roles(kb, cl)
+  ents = model["ents"]
+  want = ""
+  qr = {}
+  nps = cl["nps"]
+  for i in 0..nps.len {
+  np = nps[i]
+  role = str(roles[i])
+  if role == "" { continue }
+  if np["q"] == true {
+  want = role
+  qr[role] = ["?Q"]
+  continue
+  }
+  alt = ls_pick(kb, np, role, cl)
+  if alt.len == 0 { continue }
+  lem = str(alt["lemma"])
+  if kb["pron"].has(lem) and str(kb["pron"][lem]).split(":")[2] == "3" { continue }
+  ids = []
+  if kb["pron"].has(lem) { ids.push("=" + lem) }
+  for id in ents.keys() {
+  e = ents[id]
+  if str(e["lemma"]) == lem or e["alias"].has(lem) { ids.push(str(id)) }
+  }
+  if ids.len == 0 { ids.push("?" + lem) }
+  qr[role] = ids
+  }
+  for a in cl["advs"] { qr[str(a["role"])] = ["=" + str(a["lemma"])] }
+  if str(cl["qadv"]) != "" {
+  pr = str(cl["qadv"]).split(":")
+  if str(pr[0]) == "adv" {
+  want = str(pr[1])
+  qr[want] = ["?Q"]
+  }
+  if str(pr[0]) == "rel" { want = "REL:" + str(pr[1]) }
+  }
+  pred = str(cl["pred"])
+  if kb["proverb"].has(pred) and str(cl["qadv"]) == "" {
+  pred = "*"
+  want = "PRED"
+  q2 = {}
+  for k in qr.keys() { if not qr[k].has("?Q") { q2[k] = qr[k] } }
+  qr = q2
+  }
+  cv = ls_conv(kb, pred, qr, cl["flags"])
+  croles = cv["roles"]
+  for k in croles.keys() { if croles[k].has("?Q") { want = str(k) } }
+  alts = []
+  for ek in kb["entail"].keys() {
+  e2 = str(ek)
+  if e2.index(str(cv["pred"]) + "|") == 0 or e2.index(str(cl["pred"]) + "|") == 0 { alts.push(e2.slice(e2.index("|") + 1, e2.len)) }
+  }
+  return {pred: str(cv["pred"]), roles: croles, want: want, alts: alts}
+
+F42 ls_score model:map qp:map p:map need:bool -> int ; насколько пропозиция подходит к вопросу: другое сказуемое или другая сущность в известной роли — -1000; совпавшая роль +2, роль вопроса, которой нет в пропозиции, -1, факт +1; need — искомая роль должна быть заполнена
+  want = str(qp["want"])
+  qal = ls_ls(qp.get_or("alts", []))
+  if str(qp["pred"]) != "*" and str(p["pred"]) != str(qp["pred"]) and not qal.has(str(p["pred"])) and not qal.has(str(p["verb"])) { return -1000 }
+  proles = ls_mp(p["roles"])
+  plain = want != "" and want != "PRED" and want.index("REL:") != 0
+  if need and plain and not proles.has(want) { return -1000 }
+  s = 0
+  croles = ls_mp(qp["roles"])
+  for k in croles.keys() {
+  if str(k) == want { continue }
+  if proles.has(str(k)) {
+  if ls_hit(model, ls_ls(croles[k]), str(proles[str(k)])) { s = s + 2 } else { return -1000 }
+  } else {
+  s = s - 1
+  }
+  }
+  if str(p["mode"]) == "fact" { s = s + 1 }
+  if str(p["mode"]) == "said" { s = s - 3 }
+  if ls_mp(p["flags"]).get_or("FIGLIT", false) == true { s = s - 2 }
+  return s
+
+F43 ls_best model:map qp:map need:bool -> map ; лучшая пропозиция для вопроса (первая при равенстве); нет подходящей — пусто
+  best = {}
+  bs = -999
+  for p in model["props"] {
+  sc = ls_score(model, qp, ls_mp(p), need)
+  if sc > bs {
+  bs = sc
+  best = ls_mp(p)
+  }
+  }
+  return best
+
+F44 ls_vans p:map -> map ; ответ-действие: глагол пропозиции (и глагол модальности)
+  return {answer: str(p["verb"]), lemmas: [str(p["verb"]), str(p["wrap"])]}
+
+F45 ls_tqa kb:map model:map q:str -> map ; вопросы о времени по шкале рассказа (rank пропозиций, слой TMP): «что было раньше: A или B» — меньший ранг (равные — одновременно); «сначала», «в конце» — первое и последнее действие подходящих пропозиций; «…, после того как X», «…, перед тем как X», «…, пока X» — ближайшее после, до, одновременно с X; не вопрос о времени — пусто
+  low = ls_low(q)
+  kind = ""
+  mk = ""
+  for r in kb["tq"] {
+  if kind == "" and low.index(str(r["marker"])) >= 0 {
+  kind = str(r["kind"])
+  mk = str(r["marker"])
+  }
+  }
+  if kind == "earlier" or kind == "later" {
+  k = q.index(":")
+  if k < 0 { return {} }
+  body = q.slice(k + 1, q.len).replace("?", "").trim()
+  j = ls_low(body).index(" или ")
+  if j < 0 { return {} }
+  pa = ls_best(model, ls_qparse(kb, model, body.slice(0, j)), false)
+  pb = ls_best(model, ls_qparse(kb, model, body.slice(j + 5, body.len)), false)
+  if pa.len == 0 or pb.len == 0 { return {answer: str(kb["say"].get_or("unknown", "")), lemmas: []} }
+  if int(pa["rank"]) == int(pb["rank"]) { return {answer: str(kb["say"].get_or("same_time", "")), lemmas: [str(kb["say"].get_or("same_time", ""))]} }
+  first = pa
+  last = pb
+  if int(pb["rank"]) < int(pa["rank"]) {
+  first = pb
+  last = pa
+  }
+  if kind == "earlier" { return ls_vans(first) }
+  return ls_vans(last)
+  }
+  if kind == "first" or kind == "last" {
+  k = low.index(mk)
+  rest = q.slice(0, k) + q.slice(k + mk.len, q.len)
+  qp = ls_qparse(kb, model, rest)
+  best = {}
+  for p in model["props"] {
+  pp = ls_mp(p)
+  if ls_score(model, qp, pp, false) <= -999 or (str(pp["mode"]) != "fact" and str(pp["mode"]) != "said") { continue }
+  if best.len == 0 or (kind == "first" and int(pp["rank"]) < int(best["rank"])) or (kind == "last" and int(pp["rank"]) >= int(best["rank"])) { best = pp }
+  }
+  if best.len == 0 { return {} }
+  return ls_vans(best)
+  }
+  pieces = ls_split(kb, q)
+  if pieces.len < 2 { return {} }
+  rl = str(pieces[1]["rel"])
+  if rl != "T_AFTER" and rl != "T_IMMED" and rl != "T_BEFORE" and rl != "T_WHILE" { return {} }
+  an = ls_best(model, ls_qparse(kb, model, str(pieces[1]["text"])), false)
+  if an.len == 0 { return {} }
+  ar = int(an["rank"])
+  qp = ls_qparse(kb, model, str(pieces[0]["text"]))
+  best = {}
+  for p in model["props"] {
+  pp = ls_mp(p)
+  if str(pp["id"]) == str(an["id"]) or ls_score(model, qp, pp, false) <= -999 { continue }
+  ps1 = str(pp["mode"]) == "said"
+  ps2 = str(an["mode"]) == "said"
+  if ps1 != ps2 { continue }
+  r = int(pp["rank"])
+  if (rl == "T_AFTER" or rl == "T_IMMED") and r > ar and (best.len == 0 or r < int(best["rank"])) { best = pp }
+  if rl == "T_BEFORE" and r < ar and (best.len == 0 or r >= int(best["rank"])) { best = pp }
+  if rl == "T_WHILE" and r == ar and best.len == 0 { best = pp }
+  }
+  if best.len == 0 { return {answer: str(kb["say"].get_or("unknown", "")), lemmas: []} }
+  return ls_vans(best)
+
+F26 ls_ask kb:map model:map q:str -> map ; ответ на вопрос по смысловому коду, без текста: вопросы о времени — по шкале рассказа (ls_tqa); иначе вопрос разбирается теми же правилами (ls_qparse), ищется пропозиция с тем же сказуемым и теми же сущностями в известных ролях (ls_best); почему, зачем — связанная пропозиция причины или цели; когда — роль времени, иначе временное придаточное; «ли» — да, нет или неизвестно по модальности; {answer, lemmas}
+  unk = str(kb["say"].get_or("unknown", ""))
+  gq = ls_gqa(kb, model, q)
+  if gq.len > 0 { return gq }
+  tq = ls_tqa(kb, model, q)
+  if tq.len > 0 { return tq }
+  pieces = ls_split(kb, q)
+  if pieces.len == 0 { return {answer: unk, lemmas: [unk]} }
+  qp = ls_qparse(kb, model, str(pieces[0]["text"]))
+  want = str(qp["want"])
+  best = ls_best(model, qp, true)
+  if best.len == 0 and want == "time" { best = ls_best(model, qp, false) }
+  if best.len == 0 { return {answer: unk, lemmas: [unk]} }
+  if want == "" {
+  if str(best["mode"]) != "fact" { return {answer: unk, lemmas: [unk]} }
+  if ls_mp(best["flags"]).get_or("NEG", false) == true { return {answer: str(kb["say"].get_or("no", "")), lemmas: [str(kb["say"].get_or("no", ""))]} }
+  return {answer: str(kb["say"].get_or("yes", "")), lemmas: [str(kb["say"].get_or("yes", ""))]}
+  }
+  if want == "PRED" { return ls_vans(best) }
+  rl = ""
+  if want.index("REL:") == 0 { rl = want.slice(4, want.len) }
+  if want == "time" and not ls_mp(best["roles"]).has("time") { rl = "T" }
+  if rl == "CAUSE" or rl == "PURPOSE" { best = ls_head(model, best, rl) }
+  if rl != "" {
+  for r in model["rels"] {
+  ok = str(r["rel"]) == rl or (rl == "T" and (str(r["rel"]) == "TIME" or str(r["rel"]).index("T_") == 0))
+  if ok and str(r["to"]) == str(best["id"]) {
+  fp = ls_mp(model["props"][int(str(r["from"]).slice(1, str(r["from"]).len)) - 1])
+  return {answer: ls_ptext(model, fp), lemmas: [str(fp["verb"]), str(fp["wrap"]), str(fp["pred"])]}
+  }
+  }
+  if rl == "CAUSE" {
+  for g in model["goals"] {
+  if str(g["w"]) == str(best["id"]) and str(g["obstacle"]) != "" {
+  op = ls_mp(model["props"][int(str(g["obstacle"]).slice(1, str(g["obstacle"]).len)) - 1])
+  return {answer: ls_ptext(model, op), lemmas: [str(op["verb"]), str(op["wrap"]), str(op["pred"])]}
+  }
+  }
+  }
+  return {answer: unk, lemmas: [unk]}
+  }
+  v = str(ls_mp(best["roles"])[want])
+  nm = ls_ename(model, v)
+  lm = []
+  for part in nm.lower().split(", ") { lm.push(str(part)) }
+  return {answer: nm, lemmas: lm}
+
+F27 m_ls_sense ctx:map -> map ; модуль разговора смыслового слоя (D-643m): «смысл текста: …» — смысловой код (сущности, кореференция, пропозиции, модальность, связи, мнения) и текст во временную память разговора; «по тексту: вопрос» — ответ по смысловому коду последнего текста
+  dbp = str(ctx.get_or("db", ""))
+  if dbp == "" { return {} }
+  d = db_open(dbp)
+  if db_query(d, "SELECT name FROM sqlite_master WHERE name = 'rita_ling_s_role_rule'", []).len == 0 { return {} }
+  kb = ls_load(d)
+  text = str(ctx.get_or("text", ""))
+  low = ls_low(text)
+  k = low.index(":")
+  if k < 0 { return {} }
+  head = low.slice(0, k).trim()
+  body = text.slice(k + 1, text.len).trim()
+  ses = str(ctx.get_or("session", ""))
+  if head == str(kb["say"].get_or("cmd_read", "")) {
+  db_exec(d, "REPLACE INTO rita_ling_s_text (session, text) VALUES (?, ?)", [ses, body])
+  m = ls_read(kb, body)
+  return {reply: str(kb["say"].get_or("code", "")) + ":\n" + ls_code(kb, m).join("\n"), final: true}
+  }
+  if head == str(kb["say"].get_or("cmd_ask", "")) {
+  rows = db_query(d, "SELECT text FROM rita_ling_s_text WHERE session = ?", [ses])
+  if rows.len == 0 { return {reply: str(kb["say"].get_or("none", "")), final: true} }
+  m = ls_read(kb, str(rows[0]["text"]))
+  return {reply: str(ls_ask(kb, m, body)["answer"]), final: true}
+  }
+  return {}

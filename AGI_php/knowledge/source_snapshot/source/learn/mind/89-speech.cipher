@@ -1,0 +1,151 @@
+@ mind_speech_live.php
+A dl_say
+A rg_tokens
+F1 sp_shift d:any g:str -> map ; таблица сдвига лица для рода говорящего g: {lemma: {}, fixed: {}, gram: {}, conj: «что», n: {буква: «н»}}; строки с «*» подходят любому роду
+  lem = {}
+  fix = {}
+  grm = {}
+  np = {}
+  pb = {}
+  qw = {}
+  part = ""
+  conj = ""
+  for r in db_query(d, "SELECT kind, a, b FROM rita_talk_speech_shift WHERE g = ? OR g = '*'", [g]) {
+  k = str(r["kind"])
+  if k == "lemma" { lem[str(r["a"])] = str(r["b"]) }
+  if k == "fixed" { fix[str(r["a"])] = str(r["b"]) }
+  if k == "gram" { grm[str(r["a"])] = str(r["b"]) }
+  if k == "n_prefix" { np[str(r["a"])] = str(r["b"]) }
+  if k == "prep_base" { pb[str(r["a"])] = str(r["b"]) }
+  if k == "qword" { qw[str(r["a"])] = "1" }
+  if k == "particle" { part = str(r["b"]) }
+  if k == "conj" { conj = str(r["b"]) }
+  }
+  return {lemma: lem, fixed: fix, gram: grm, n: np, pb: pb, qw: qw, part: part, conj: conj}
+F2 sp_gender verb:str -> str ; род говорящего по глаголу речи в прошедшем времени: past_f — f, past_pl — pl, иначе m
+  for r in rita_port("word", {word: verb.lower()}) {
+  g = str(r.get_or("gram", ""))
+  if g == "past_f" { return "f" }
+  if g == "past_pl" { return "pl" }
+  }
+  return "m"
+F3 sp_word w:str prevprep:bool lem:map fix:map grm:map np:map -> str ; слово чужой речи → слово косвенной: личное местоимение — парная лемма при той же граммеме (после предлога — с «н»), притяжательное — неизменяемое слово, глагол 1-го лица — 3-е; не меняется — пусто
+  for r in rita_port("word", {word: w.lower()}) {
+  l = str(r.get_or("lemma", ""))
+  g = str(r.get_or("gram", ""))
+  if lem.has(l) {
+  f = str(rita_port("word", {word: "", lemma: str(lem[l]), gram: g}).get_or("form", ""))
+  if f != "" and prevprep and np.has(f.slice(0, 1)) { f = str(np[f.slice(0, 1)]) + f }
+  if f != "" { return f }
+  }
+  if fix.has(l) { return str(fix[l]) }
+  if str(r.get_or("pos", "")) == "VERB" and grm.has(g) {
+  f = str(rita_port("word", {word: "", lemma: l, gram: str(grm[g])}).get_or("form", ""))
+  if f != "" { return f }
+  }
+  }
+  return ""
+F4 sp_parse text:str -> map ; прямая речь: «Кто глагол: «речь»» или ««речь», — глагол кто»; кавычки «» или "; итог {speaker, verb, quote}; не найдено — пусто
+  t = text
+  i = t.index(":")
+  if i >= 0 and regex_find("(?i)косвенн", t.slice(0, i)) != "" { t = t.slice(i + 1, t.len).trim() }
+  t = t.replace("\"", "«")
+  q1 = t.index("«")
+  if q1 < 0 { return {} }
+  rest = t.slice(q1 + 1, t.len)
+  q2 = rest.index("»")
+  if q2 < 0 { q2 = rest.index("«") }
+  if q2 < 0 { return {} }
+  quote = rest.slice(0, q2).trim()
+  if q1 > 0 {
+  head = t.slice(0, q1).trim()
+  while head.len > 0 and (head.slice(head.len - 1, head.len) == ":" or head.slice(head.len - 1, head.len) == ",") { head = head.slice(0, head.len - 1).trim() }
+  ws = head.split(" ")
+  if ws.len < 2 { return {} }
+  verb = str(ws[ws.len - 1])
+  return {speaker: ws.slice(0, ws.len - 1).join(" "), verb: verb, quote: quote}
+  }
+  tail = rest.slice(q2 + 1, rest.len).replace("—", " ").replace("-", " ").replace(",", " ").replace(".", " ").trim()
+  ws = []
+  for w in tail.split(" ") {
+  if str(w) != "" { ws.push(str(w)) }
+  }
+  if ws.len < 2 { return {} }
+  return {speaker: ws.slice(1, ws.len).join(" "), verb: str(ws[0]), quote: quote}
+F5 m_sp_indirect ctx:map -> map ; прямая речь → косвенная (дорожка s-07, преобразование speech): говорящий и глагол речи сохраняются, вводится союз из данных, лицо сдвигается по роду говорящего (rita_talk_speech_shift), время не сдвигается (русская норма); вопрос: с вопросительным словом — без союза, без слова — сказуемое вперёд и частица «ли» (данные)
+  dbp = str(ctx.get_or("db", ""))
+  if dbp == "" { return {} }
+  d = db_open(dbp)
+  if db_query(d, "SELECT name FROM sqlite_master WHERE name = 'rita_talk_speech_shift'", []).len == 0 { return {} }
+  p = F4(str(ctx.get_or("text", "")))
+  if !p.has("quote") { return {reply: dl_say(d, "speech.none"), note: "косвенная речь: прямой нет", final: true} }
+  quote = str(p["quote"])
+  ask = quote.index("?") >= 0
+  while quote.len > 0 and (quote.slice(quote.len - 1, quote.len) == "." or quote.slice(quote.len - 1, quote.len) == "!" or quote.slice(quote.len - 1, quote.len) == "," or quote.slice(quote.len - 1, quote.len) == "?") { quote = quote.slice(0, quote.len - 1) }
+  sh = F1(d, F2(str(p["verb"])))
+  lem = sh["lemma"]
+  fix = sh["fixed"]
+  grm = sh["gram"]
+  np = sh["n"]
+  pb = sh["pb"]
+  qw = sh["qw"]
+  out = []
+  prevprep = false
+  pi = -1
+  vi = -1
+  firstw = ""
+  subjfirst = false
+  fpi = -1
+  for t in rg_tokens(quote) {
+  if regex_find("[а-яёА-ЯЁ]", t) != "" {
+  f = F3(t, prevprep, lem, fix, grm, np)
+  if f == "" { out.push(t) } else {
+  out.push(f)
+  if prevprep and pi >= 0 and pb.has(str(out[pi]).lower()) { out[pi] = str(pb[str(out[pi]).lower()]) }
+  }
+  pi = out.len - 1
+  fi = false
+  if firstw == "" {
+  firstw = t.lower()
+  fi = true
+  }
+  prevprep = false
+  known = false
+  isname = false
+  if fi { fpi = pi }
+  for r in rita_port("word", {word: t.lower()}) {
+  known = true
+  if str(r.get_or("kind", "")) == "name" { isname = true }
+  if str(r.get_or("pos", "")) == "PREP" { prevprep = true }
+  if str(r.get_or("pos", "")) == "VERB" and vi < 0 { vi = pi }
+  if fi and (str(r.get_or("pos", "")) == "PRON" or str(r.get_or("pos", "")) == "NOUN") { subjfirst = true }
+  }
+  if fi and known and !isname { out[pi] = str(out[pi]).lower() }
+  } else { out.push(t) }
+  }
+  conj = str(sh["conj"]) + " "
+  if ask and !qw.has(firstw) and !subjfirst and fpi >= 0 {
+  out[fpi] = str(out[fpi]) + " " + str(sh["part"])
+  }
+  if ask and !qw.has(firstw) and subjfirst and vi < 0 {
+  li = -1
+  for k in 0..out.len {
+  if regex_find("[а-яёА-ЯЁ]", str(out[k])) != "" { li = k }
+  }
+  if li > fpi { vi = li }
+  }
+  if ask and !qw.has(firstw) and subjfirst and vi >= 0 {
+  v = str(out[vi])
+  rest = []
+  for k in 0..out.len {
+  if k != vi { rest.push(str(out[k])) }
+  }
+  r2 = rest.join("").trim()
+  while r2.index("  ") >= 0 { r2 = r2.replace("  ", " ") }
+  out = [v + " " + str(sh["part"]) + " " + r2]
+  }
+  if ask { conj = "" }
+  body = out.join("").trim()
+  s = str(p["speaker"]) + " " + str(p["verb"]) + ", " + conj + body + "."
+  s = s.slice(0, 1).upper() + s.slice(1, s.len)
+  return {reply: dl_say(d, "speech.result").replace("{text}", s), note: "косвенная речь: род " + F2(str(p["verb"])), final: true}

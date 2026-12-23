@@ -1,0 +1,56 @@
+-- Город, задача 560: перекрёстные связи городской среды с веществами, природой и техникой.
+
+DELETE FROM rita_relation WHERE source = 'world:city/560';
+DELETE FROM rita_domain_member WHERE source = 'world:city/560';
+
+REPLACE INTO rita_relation (subj, rel, obj, qty, n, status, source, rev) VALUES
+  ('obj:city_hall', 'made_of', 'obj:concrete', NULL, 1, 'kb', 'world:city/560', 'kb'),
+  ('obj:city_hall', 'has_part', 'obj:computer', NULL, 1, 'kb', 'world:city/560', 'kb'),
+  ('obj:fire_station', 'made_of', 'obj:brick', NULL, 1, 'kb', 'world:city/560', 'kb'),
+  ('obj:fire_station', 'has_part', 'obj:computer', NULL, 1, 'kb', 'world:city/560', 'kb'),
+  ('obj:metro_station', 'made_of', 'obj:concrete', NULL, 1, 'kb', 'world:city/560', 'kb'),
+  ('obj:metro_station', 'has_part', 'obj:sensor', NULL, 1, 'kb', 'world:city/560', 'kb'),
+  ('obj:tram_stop', 'made_of', 'obj:steel', NULL, 1, 'kb', 'world:city/560', 'kb'),
+  ('obj:tram_stop', 'is_a', 'obj:building_part', NULL, 2, 'kb', 'world:city/560', 'kb'),
+  ('obj:street_lamp', 'made_of', 'obj:steel', NULL, 1, 'kb', 'world:city/560', 'kb'),
+  ('obj:street_lamp', 'has_part', 'obj:electricity', NULL, 1, 'kb', 'world:city/560', 'kb'),
+  ('obj:waste_container', 'made_of', 'obj:steel', NULL, 1, 'kb', 'world:city/560', 'kb'),
+  ('obj:water_treatment_plant', 'has_part', 'obj:water', NULL, 1, 'kb', 'world:city/560', 'kb'),
+  ('obj:water_treatment_plant', 'has_part', 'obj:computer', NULL, 1, 'kb', 'world:city/560', 'kb'),
+  ('obj:sewage_treatment_plant', 'has_part', 'obj:water', NULL, 1, 'kb', 'world:city/560', 'kb'),
+  ('obj:sewage_treatment_plant', 'has_part', 'obj:sensor', NULL, 1, 'kb', 'world:city/560', 'kb'),
+  ('obj:urban_forest', 'has_part', 'obj:tree', NULL, 1, 'kb', 'world:city/560', 'kb'),
+  ('obj:urban_forest', 'has_part', 'obj:plant', NULL, 2, 'kb', 'world:city/560', 'kb'),
+  ('obj:green_corridor', 'has_part', 'obj:plant', NULL, 1, 'kb', 'world:city/560', 'kb'),
+  ('obj:green_corridor', 'has_part', 'obj:tree', NULL, 2, 'kb', 'world:city/560', 'kb'),
+  ('obj:noise_barrier', 'made_of', 'obj:concrete', NULL, 1, 'kb', 'world:city/560', 'kb'),
+  ('obj:traffic_detector', 'is_a', 'obj:sensor', NULL, 2, 'kb', 'world:city/560', 'kb'),
+  ('obj:air_quality_sensor', 'is_a', 'obj:sensor', NULL, 2, 'kb', 'world:city/560', 'kb'),
+  ('obj:noise_monitor', 'is_a', 'obj:sensor', NULL, 2, 'kb', 'world:city/560', 'kb'),
+  ('obj:street_network', 'has_part', 'obj:road', NULL, 1, 'kb', 'world:city/560', 'kb'),
+  ('obj:city_square', 'made_of', 'obj:stone', NULL, 1, 'kb', 'world:city/560', 'kb'),
+  ('obj:apartment_building', 'made_of', 'obj:concrete', NULL, 1, 'kb', 'world:city/560', 'kb'),
+  ('obj:pedestrian_bridge', 'made_of', 'obj:steel', NULL, 1, 'kb', 'world:city/560', 'kb'),
+  ('obj:bridge', 'made_of', 'obj:steel', NULL, 1, 'kb', 'world:city/560', 'kb'),
+  ('obj:rain_garden', 'has_part', 'obj:soil', NULL, 1, 'kb', 'world:city/560', 'kb'),
+  ('obj:rain_garden', 'has_part', 'obj:water', NULL, 2, 'kb', 'world:city/560', 'kb'),
+  ('obj:roof_garden', 'has_part', 'obj:plant', NULL, 1, 'kb', 'world:city/560', 'kb'),
+  ('obj:solar_canopy', 'has_part', 'obj:solar_panel', NULL, 1, 'kb', 'world:city/560', 'kb'),
+  ('obj:district_cooling', 'has_part', 'obj:pipe', NULL, 1, 'kb', 'world:city/560', 'kb');
+
+REPLACE INTO rita_domain_member (domain, concept, source) VALUES
+  ('dom:society.city', 'obj:concrete', 'world:city/560'),
+  ('dom:society.city', 'obj:computer', 'world:city/560'),
+  ('dom:society.city', 'obj:brick', 'world:city/560'),
+  ('dom:society.city', 'obj:sensor', 'world:city/560'),
+  ('dom:society.city', 'obj:steel', 'world:city/560'),
+  ('dom:society.city', 'obj:building_part', 'world:city/560'),
+  ('dom:society.city', 'obj:electricity', 'world:city/560'),
+  ('dom:society.city', 'obj:water', 'world:city/560'),
+  ('dom:society.city', 'obj:tree', 'world:city/560'),
+  ('dom:society.city', 'obj:plant', 'world:city/560'),
+  ('dom:society.city', 'obj:road', 'world:city/560'),
+  ('dom:society.city', 'obj:stone', 'world:city/560'),
+  ('dom:society.city', 'obj:soil', 'world:city/560'),
+  ('dom:society.city', 'obj:solar_panel', 'world:city/560'),
+  ('dom:society.city', 'obj:pipe', 'world:city/560');

@@ -1,0 +1,62 @@
+@ mind_list.php
+F1 ls_num w:str -> int ; число словом или цифрой: «пять» → 5; «несколько» → 5; нет — 0
+  m = {один: 1, одну: 1, два: 2, две: 2, три: 3, четыре: 4, пять: 5, шесть: 6, семь: 7, восемь: 8, девять: 9, десять: 10, несколько: 5, парочку: 2}
+  x = w.lower()
+  if m.has(x) { return int(m[x]) }
+  if regex_find("^[0-9]{1,2}$", x) != "" { return int(x) }
+  return 0
+T F1("пять") = 5
+T F1("12") = 12
+T F1("планет") = 0
+F2 ls_parse text:str -> map ; «назови пять планет», «перечисли 3 реки», «приведи несколько примеров композиторов» → {n, what}
+  t = text.lower().replace("ё", "е").replace("?", "").replace(".", "").trim()
+  p = regex_find("^(назови|перечисли|приведи|напиши|скажи)( мне)? [^ ]+( примеров| примера)? ", t)
+  if p == "" { return {} }
+  n = F1(regex_find("[^ ]+$", regex_find("^(назови|перечисли|приведи|напиши|скажи)( мне)? [^ ]+", t)))
+  if n == 0 { return {} }
+  w = t.slice(p.len, t.len).trim()
+  if w == "" { return {} }
+  return {n: n, what: w}
+T F2("Назови пять планет") = {n: 5, what: "планет"}
+T F2("приведи несколько примеров композиторов") = {n: 5, what: "композиторов"}
+T F2("назови столицу Франции") = {}
+F3 ls_class g:any what:str -> str ; класс в своей базе по словам просьбы: начальные формы слов (морфология), как написано, первое слово отдельно
+  ws = what.split(" ")
+  lem = []
+  for w in ws {
+  m = rita_port("morph", {word: w})
+  l = str(m.get_or("lemma", w))
+  if l == "" { l = w }
+  lem.push(l)
+  }
+  for v in [lem.join(" "), what, str(lem[0])] {
+  r = db_query(g, "SELECT q FROM item WHERE label = ? ORDER BY (SELECT count(*) FROM rel WHERE rel.o = item.q AND rel.p = 'is_a') DESC LIMIT 1", [v])
+  if r.len > 0 { return str(r[0]["q"]) }
+  }
+  return ""
+F4 m_list ctx:map -> map ; модуль мышления стадии reply: «назови N X» — N самых связанных экземпляров класса X из своей базы Викиданных (ядро держит разновидности, но не число)
+  q0 = F2(str(ctx.get_or("text", "")))
+  if !q0.has("n") { return {} }
+  n = int(q0["n"])
+  kind = ""
+  if regex_find("^город", str(q0["what"])) != "" { kind = "город" }
+  if regex_find("^стран|^государств", str(q0["what"])) != "" { kind = "страна" }
+  ep = rita_var() + "entities.sqlite"
+  if kind != "" and file_exists(ep) {
+  er = db_query(db_open(ep), "SELECT label FROM entity WHERE kind = ? ORDER BY n DESC LIMIT ?", [kind, n])
+  if er.len == n {
+  el = []
+  for r in er { el.push(str(r["label"])) }
+  return {reply: "Например: " + el.join(", ") + ".", note: "список: " + kind}
+  }
+  }
+  path = rita_var() + "wikidata-ru.sqlite"
+  if !file_exists(path) { return {} }
+  g = db_open(path)
+  c = F3(g, str(q0["what"]))
+  if c == "" { return {} }
+  rows = db_query(g, "SELECT i.label FROM rel JOIN item i ON i.q = rel.q WHERE rel.p = 'is_a' AND rel.o = ? AND i.label NOT LIKE 'Категория:%' AND i.label NOT GLOB '*[0-9]*' ORDER BY (SELECT count(*) FROM rel r2 WHERE r2.q = i.q) DESC LIMIT ?", [c, n])
+  if rows.len < n { return {} }
+  ls = []
+  for r in rows { ls.push(str(r["label"])) }
+  return {reply: "Например: " + ls.join(", ") + ".", note: "список: " + str(q0["what"])}

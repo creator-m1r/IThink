@@ -1,0 +1,50 @@
+@ mind_ling_n_operative.php
+
+F1 ln_oper_tokens text:str -> list ; выделить нормализованные слова реплики для оперативного слоя
+  raw = str(text).lower().replace("ё", "е")
+  for mark in ".,!?;:()[]{}«»\"'—–-" { raw = raw.replace(mark, " ") }
+  while raw.index("  ") >= 0 { raw = raw.replace("  ", " ") }
+  raw = raw.trim()
+  if raw == "" { return [] }
+  out = []
+  for token in raw.split(" ") {
+  word = str(token).trim()
+  if word != "" { out.push(word) }
+  }
+  return out
+; Examples: F1("Кафтан, вебинар!") = ["кафтан", "вебинар"]
+; Examples: F1("  ГРАД — дом  ") = ["град", "дом"]
+
+F2 ln_oper_context d:any unit:map -> map ; отметить известные слова реплики и вернуть их оперативный LEX-код
+  text = str(unit.get_or("text", ""))
+  session = str(unit.get_or("session", "")).trim()
+  label = str(unit.get_or("label", "s1"))
+  tokens = F1(text)
+  seen = {}
+  rows = []
+  for token in tokens {
+  if seen.has(token) { continue }
+  seen[token] = true
+  known = db_query(d, "SELECT lemma AS word FROM rita_ling_n_lexeme WHERE lemma = ? UNION SELECT word FROM rita_ling_n_layer WHERE word = ? UNION SELECT word FROM rita_ling_n_origin WHERE word = ? UNION SELECT word FROM rita_ling_n_sense WHERE word = ?", [token, token, token, token])
+  if known.len == 0 { continue }
+  if session != "" {
+  db_exec(d, "REPLACE INTO rita_ling_n_operative (session, word, hits, last_turn) VALUES (?, ?, COALESCE((SELECT hits FROM rita_ling_n_operative WHERE session = ? AND word = ?), 0) + 1, COALESCE((SELECT MAX(last_turn) FROM rita_ling_n_operative WHERE session = ?), 0) + 1)", [session, token, session, token, session])
+  }
+  hits = 0
+  if session != "" {
+  touched = db_query(d, "SELECT hits FROM rita_ling_n_operative WHERE session = ? AND word = ? LIMIT 1", [session, token])
+  if touched.len > 0 { hits = int(touched[0]["hits"]) }
+  }
+  rows.push({word: token, hits: hits, session: session})
+  }
+  code = []
+  for row in rows { code.push("LEX " + label + ", " + str(row["word"]) + ", " + str(row["hits"])) }
+  return {session: session, words: rows, code: code}
+; Examples: F2(db, {text: "кафтан вебинар", session: "s1", label: "s1"}) returns two words and two LEX rows
+; Examples: F2(db, {text: "неизвестное кафтан", session: "s2", label: "s2"}) returns only кафтан and ignores the unknown word
+
+F3 m_ln_oper ctx:map -> map ; оперативный вход реплики с отдельным идентификатором разговора
+  dbp = str(ctx.get_or("db", ""))
+  if dbp == "" { return {} }
+  d = db_open(dbp)
+  return F2(d, {text: str(ctx.get_or("text", "")), session: str(ctx.get_or("session", "")), label: str(ctx.get_or("label", "s1"))})

@@ -1,0 +1,40 @@
+@ learn_sleep.php
+F1 tidy db:str tag:str -> int ; сон: новые величины, не вошедшие ни в один действующий закон, убрать (их признаки могли бы перехватывать чужие задачи)
+  d = db_open(db)
+  laws = " "
+  for l in db_query(d, "SELECT expr FROM rita_phys_law WHERE status <> 'off'", []) {
+  laws = laws + str(l["expr"]) + " "
+  }
+  n = 0
+  for q in db_query(d, "SELECT id FROM rita_phys_qty WHERE source LIKE ?", [tag + "%"]) {
+  if regex_find("[^A-Za-z0-9_]" + str(q["id"]) + "[^A-Za-z0-9_]", laws) == "" {
+  db_exec(d, "DELETE FROM rita_phys_qty WHERE id = ?", [str(q["id"])])
+  db_exec(d, "DELETE FROM rita_phys_material WHERE qty = ? AND source LIKE ?", [str(q["id"]), tag + "%"])
+  n += 1
+  }
+  }
+  return n
+F2 sql_text s:str -> str ; строка для SQL в кавычках
+  return "'" + s.replace("'", "''") + "'"
+F3 export db:str tag:str path:str src:str -> int ; выученное — файлом SQL для супервизора: в постоянную память переносит владелец или Claude
+  d = db_open(db)
+  out = "-- Выучено петлёй «Рита-ученица» (Rita/docs/90): кандидат для постоянной памяти, решает супервизор.\n"
+  n = 0
+  for u in db_query(d, "SELECT sym, dim, factor FROM rita_phys_unit WHERE source LIKE ?", [tag + "%"]) {
+  out = out + "INSERT OR IGNORE INTO rita_phys_unit (sym, dim, factor, source) VALUES (" + F2(str(u["sym"])) + ", " + F2(str(u["dim"])) + ", " + F2(str(u["factor"])) + ", " + F2(src) + ");\n"
+  }
+  for q in db_query(d, "SELECT id, n, name_ru, cue, dim, unit FROM rita_phys_qty WHERE source LIKE ?", [tag + "%"]) {
+  out = out + "REPLACE INTO rita_phys_qty (id, n, name_ru, cue, dim, unit, source) VALUES (" + F2(str(q["id"])) + ", " + str(q["n"]) + ", " + F2(str(q["name_ru"])) + ", " + F2(str(q["cue"])) + ", " + F2(str(q["dim"])) + ", " + F2(str(q["unit"])) + ", " + F2(src) + ");\n"
+  n += 1
+  }
+  for c in db_query(d, "SELECT name, qty, value, title FROM rita_phys_material WHERE source LIKE ?", [tag + "%"]) {
+  out = out + "REPLACE INTO rita_phys_material (name, qty, value, title, source) VALUES (" + F2(str(c["name"])) + ", " + F2(str(c["qty"])) + ", " + F2(str(c["value"])) + ", " + F2(str(c["title"])) + ", " + F2(src) + ");\n"
+  n += 1
+  }
+  for l in db_query(d, "SELECT id, name_ru, expr, note_ru FROM rita_phys_law WHERE status = 'learned'", []) {
+  out = out + "REPLACE INTO rita_phys_law (id, n, name_ru, expr, note_ru, status, source) VALUES (" + F2(str(l["id"])) + ", 900, " + F2(str(l["name_ru"])) + ", " + F2(str(l["expr"])) + ", " + F2(str(l["note_ru"])) + ", 'kb', " + F2(src) + ");\n"
+  n += 1
+  }
+  write_text(path, out)
+  return n
+T F2 "it's" = "'it''s'"

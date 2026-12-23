@@ -1,0 +1,43 @@
+@ mind_ling_n_oper_phrase.php
+
+F1 ln_oper_phrase_norm text:str -> str ; нормализовать реплику или выражение для поиска устойчивой единицы
+  out = str(text).lower().replace("ё", "е")
+  for mark in ".,!?;:()[]{}«»\"'—–-" { out = out.replace(mark, " ") }
+  while out.index("  ") >= 0 { out = out.replace("  ", " ") }
+  return out.trim()
+; Examples: F1("  Без труда не вытащишь и рыбку из пруда! ") = "без труда не вытащишь и рыбку из пруда"
+; Examples: F1("Как с гуся вода.") = "как с гуся вода"
+
+F2 ln_oper_phrase_context d:any unit:map -> map ; отметить найденные устойчивые выражения текущей сессии и вернуть их оперативные коды
+  text = F1(str(unit.get_or("text", "")))
+  session = str(unit.get_or("session", "")).trim()
+  label = str(unit.get_or("label", "s1"))
+  if text == "" { return {session: session, phrases: [], code: []} }
+  rows = []
+  seen = {}
+  for card in db_query(d, "SELECT expression, kind, meaning, asm_mnem FROM rita_ling_n_paremia ORDER BY LENGTH(expression) DESC", []) {
+  expression = F1(str(card["expression"]))
+  if expression == "" or seen.has(expression) { continue }
+  if (" " + text + " ").index(" " + expression + " ") < 0 { continue }
+  seen[expression] = true
+  if session != "" {
+  db_exec(d, "REPLACE INTO rita_ling_n_operative_phrase (session, expression, hits, last_turn) VALUES (?, ?, COALESCE((SELECT hits FROM rita_ling_n_operative_phrase WHERE session = ? AND expression = ?), 0) + 1, COALESCE((SELECT MAX(last_turn) FROM rita_ling_n_operative_phrase WHERE session = ?), 0) + 1)", [session, expression, session, expression, session])
+  }
+  hits = 0
+  if session != "" {
+  touched = db_query(d, "SELECT hits FROM rita_ling_n_operative_phrase WHERE session = ? AND expression = ? LIMIT 1", [session, expression])
+  if touched.len > 0 { hits = int(touched[0]["hits"]) }
+  }
+  rows.push({expression: expression, kind: str(card["kind"]), meaning: str(card["meaning"]), mnem: str(card["asm_mnem"]), hits: hits})
+  }
+  code = []
+  for row in rows { code.push(str(row["mnem"]) + " " + label + ", " + str(row["expression"]) + ", hits=" + str(row["hits"])) }
+  return {session: session, phrases: rows, code: code}
+; Examples: F2(db, {text: "неизвестная реплика", session: "s1", label: "s1"}) = {session: "s1", phrases: [], code: []}
+; Examples: F2(db, {text: "Без труда не вытащишь и рыбку из пруда", session: "s1", label: "s1"}) = {session: "s1"}
+
+F3 m_ln_oper_phrase ctx:map -> map ; оперативный вход для фразеологизмов и паремий с отдельной сессией разговора
+  dbp = str(ctx.get_or("db", ""))
+  if dbp == "" { return {} }
+  d = db_open(dbp)
+  return F2(d, {text: str(ctx.get_or("text", "")), session: str(ctx.get_or("session", "")), label: str(ctx.get_or("label", "s1"))})

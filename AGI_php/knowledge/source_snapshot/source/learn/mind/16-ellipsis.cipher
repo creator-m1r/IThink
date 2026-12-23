@@ -1,0 +1,40 @@
+@ mind_ellipsis.php
+F1 el_fill prev:str text:str -> str ; эллипсис (план 93, 1.1.5; по образцу внимания к прошлой реплике): «а X?» после вопроса — тот же вопрос о X; предмет с предлогом («а в Германии?») меняет то же место с предлогом; местоимения и вопросительные слова — не предмет
+  t = text.trim()
+  t = regex_find("^.*[^?!. ]", t)
+  if regex_find("^[Аа] ", t) == "" { return "" }
+  x = t.slice(2, t.len).trim()
+  if x == "" or x.split(" ").len > 3 { return "" }
+  if regex_find("^(ты|вы|я|он|она|оно|они|мы|как|почему|зачем|где|когда|что|кто|это|там|тут|потом|дальше|ещё|еще|если|сколько|какой|какая|какое|какие|чем|то|так|да|нет|ну|теперь|давай|сделай|перестрой|напиши|покажи)( |$)", x.lower()) != "" { return "" }
+  p = prev.trim()
+  p = regex_find("^.*[^?!. ]", p)
+  if p == "" or p.split(" ").len < 2 { return "" }
+  pr = regex_find("^(у|в|во|на|о|об|про|из|для|с|со|по|от|до) ", x.lower())
+  if pr != "" {
+  seg = regex_find(" " + pr.trim() + " [^ ]+$", p)
+  if seg != "" { return p.slice(0, p.len - seg.len) + " " + x + "?" }
+  x = x.slice(pr.len, x.len)
+  }
+  nm = regex_find("[А-ЯЁ][а-яё]+( [А-ЯЁ][а-яё]+)*", p.slice(1, p.len))
+  if nm != "" and x.slice(0, 1) != x.slice(0, 1).lower() and x.split(" ").len <= 3 {
+  at = p.index(nm)
+  return p.slice(0, at) + x + p.slice(at + nm.len, p.len) + "?"
+  }
+  last = regex_find("[^ ]+$", p)
+  return p.slice(0, p.len - last.len) + x + "?"
+T F1("когда родился Пушкин", "а Лермонтов?") = "когда родился Лермонтов?"
+T F1("какая столица Франции?", "а Германии?") = "какая столица Германии?"
+T F1("какая погода в Москве", "а в Париже?") = "какая погода в Париже?"
+T F1("что такое север", "а ты?") = ""
+T F1("что такое север", "а юг") = "что такое юг?"
+T F1("привет", "а Лермонтов?") = ""
+F2 m_ellipsis ctx:map -> map ; модуль мышления стадии input: короткое «а X?» достраивается по прошлой реплике собеседника в этом разговоре
+  text = str(ctx.get_or("text", ""))
+  dbp = str(ctx.get_or("db", ""))
+  if dbp == "" or regex_find("^\\s*[Аа] ", text) == "" { return {} }
+  r = db_query(db_open(dbp), "SELECT input FROM rita_episode WHERE session = ? ORDER BY turn DESC LIMIT 1", [str(ctx.get_or("session", ""))])
+  if r.len == 0 { return {} }
+  f = F1(str(r[0]["input"]), text)
+  if f == "" { return {} }
+  return {text: f, note: "эллипсис: " + text + " → " + f}
+T F1("когда Александр Сергеевич Пушкин родился", "а Лермонтов?") = "когда Лермонтов родился?"

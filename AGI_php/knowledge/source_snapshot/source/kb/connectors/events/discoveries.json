@@ -1,0 +1,32 @@
+{
+ "system": "es:discoveries",
+ "source": "connector:discoveries — Encyclopaedia Britannica: статьи Isaac Newton, Calculus, James Watt, Sadi Carnot, Michael Faraday, Conservation of energy, Cell theory, Charles Darwin, Dmitri Mendeleev, Henri Becquerel, Alexander Fleming, DNA, Transistor; собрал Claude 08.11.2026",
+ "events": [
+  {"id": "disc:universal_gravitation", "when": "1687", "concept": "obj:gravity", "domains": ["dom:science.physics", "dom:science.astronomy", "dom:science.mathematics"],
+   "note": "В 1687 году Исаак Ньютон в «Математических началах натуральной философии» изложил закон всемирного тяготения: одна и та же сила держит Луну на орбите и заставляет падать яблоко."},
+  {"id": "disc:calculus", "when": "1684", "concept": "obj:calculus", "domains": ["dom:science.mathematics", "dom:science.physics"],
+   "note": "В 1684 году Готфрид Лейбниц опубликовал дифференциальное исчисление; Исаак Ньютон пришёл к нему раньше, в 1665–1666 годах, но опубликовал позже."},
+  {"id": "disc:watt_condenser", "when": "1769", "domains": ["dom:technology.engineering", "dom:science.physics"],
+   "note": "В 1769 году Джеймс Уатт получил патент на паровую машину с отдельным конденсатором — она тратила намного меньше топлива."},
+  {"id": "disc:carnot_cycle", "when": "1824", "concept": "obj:thermodynamics", "domains": ["dom:science.physics", "dom:technology.engineering"], "causes": ["disc:watt_condenser"],
+   "note": "В 1824 году Сади Карно в «Размышлениях о движущей силе огня» показал, что работа тепловой машины зависит от разности температур нагревателя и холодильника; так началась термодинамика."},
+  {"id": "disc:em_induction", "when": "1831", "domains": ["dom:science.physics", "dom:technology.electronics"],
+   "note": "В 1831 году Майкл Фарадей открыл электромагнитную индукцию — на ней работают генераторы и трансформаторы."},
+  {"id": "disc:energy_conservation", "when": "1840-е годы", "domains": ["dom:science.physics", "dom:science.chemistry", "dom:science.biology"], "causes": ["disc:carnot_cycle"],
+   "note": "В 1840-е годы Юлиус Майер, Джеймс Джоуль и Герман Гельмгольц установили закон сохранения энергии — общий для механики, теплоты, химии и живых организмов."},
+  {"id": "disc:cell_theory", "when": "1839", "domains": ["dom:science.biology", "dom:science.medicine"],
+   "note": "В 1838–1839 годах Маттиас Шлейден и Теодор Шванн сформулировали клеточную теорию: растения и животные состоят из клеток."},
+  {"id": "disc:natural_selection", "when": "1859", "domains": ["dom:science.biology", "dom:science.geology"],
+   "note": "В 1859 году Чарлз Дарвин в книге «Происхождение видов» объяснил эволюцию естественным отбором, опираясь и на геологию — на долгую историю Земли."},
+  {"id": "disc:periodic_law", "when": "1869", "concept": "obj:periodic_system", "domains": ["dom:science.chemistry", "dom:science.physics"],
+   "note": "В 1869 году Дмитрий Менделеев открыл периодический закон и составил периодическую систему химических элементов."},
+  {"id": "disc:radioactivity", "when": "1896", "concept": "obj:radioactivity", "domains": ["dom:science.physics", "dom:science.chemistry", "dom:science.medicine"],
+   "note": "В 1896 году Анри Беккерель открыл радиоактивность солей урана."},
+  {"id": "disc:penicillin", "when": "1928", "domains": ["dom:science.medicine", "dom:science.biology", "dom:science.chemistry"],
+   "note": "В 1928 году Александр Флеминг открыл пенициллин — первый антибиотик."},
+  {"id": "disc:dna_structure", "when": "1953", "domains": ["dom:science.biology.genetics", "dom:science.chemistry", "dom:science.physics"],
+   "note": "В 1953 году Джеймс Уотсон и Фрэнсис Крик описали двойную спираль ДНК, опираясь на рентгеновские снимки Розалинд Франклин."},
+  {"id": "disc:transistor", "when": "1947", "concept": "obj:transistor", "domains": ["dom:science.physics", "dom:technology.electronics", "dom:technology.computing"],
+   "note": "В 1947 году Джон Бардин, Уолтер Браттейн и Уильям Шокли создали транзистор — основу электроники и компьютеров."}
+ ]
+}

@@ -1,0 +1,43 @@
+{
+  "name": "solver.frame",
+  "version": 3,
+  "provider": "RitaFrameSolver::solve",
+  "area": "решатели",
+  "consumers": ["RitaConsciousness", "RitaDesigner"],
+  "about": "Расчёт плоской стержневой рамы методом перемещений: сцена → перемещения узлов, реакции опор, усилия в стержнях, высший момент и прогиб; вместо ответа при механизме — узел и незакреплённая степень свободы. При данных о сечении и материале — проверки Мизеса, прогиба и устойчивости по СП 16.13330, первая частота f₁.",
+  "shape": {
+    "type": "object",
+    "fields": {
+      "ok": {"type": "bool"},
+      "mechanism": {"type": "object", "nullable": true, "fields": {
+        "node": {"type": "int"},
+        "dof": {"type": "enum", "values": ["ux", "uy", "rz"]}
+      }},
+      "displacements": {"type": "list", "items": {"type": "list", "items": {"type": "number"}}},
+      "reactions": {"type": "list", "items": {"type": "list", "items": {"type": "number"}}},
+      "forces": {"type": "list", "items": {"type": "object", "fields": {
+        "N": {"type": "number"},
+        "M": {"type": "list", "items": {"type": "number"}},
+        "Q": {"type": "list", "items": {"type": "number"}}
+      }}},
+      "max_moment": {"type": "number"},
+      "max_deflection": {"type": "number"},
+      "frequency": {"type": "number", "nullable": true},
+      "checks": {"type": "list", "items": {"type": "object", "fields": {
+        "id": {"type": "string"},
+        "kind": {"type": "enum", "values": ["stress_mises", "buckling", "deflection", "resonance"]},
+        "target_ref": {"type": "string"},
+        "have": {"type": "number"},
+        "limit": {"type": "number"},
+        "safety_factor": {"type": "number", "nullable": true},
+        "required_safety": {"type": "number"},
+        "passed": {"type": "bool"},
+        "governing_vars": {"type": "list", "items": {"type": "string"}},
+        "standard": {"type": "string"},
+        "formula_tex": {"type": "string"}
+      }}},
+      "error": {"type": "string", "nullable": true}
+    },
+    "optional": ["frequency", "checks"]
+  }
+}

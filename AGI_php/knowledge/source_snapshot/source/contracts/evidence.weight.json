@@ -1,0 +1,22 @@
+{
+ "name": "evidence.weight",
+ "version": 1,
+ "provider": "RitaEvidence::explain",
+ "consumers": [
+  "RitaWorld (ответ по весу)",
+  "вес"
+ ],
+ "about": "Вес строки памяти: подтверждения и опровержения (с доверием источникам), независимых источников, вес Лапласа, статус и события по порядку.",
+ "shape": {
+  "type": "object",
+  "fields": {
+   "addr": {"type": "string"},
+   "support": {"type": "number"},
+   "refute": {"type": "number"},
+   "sources": {"type": "int"},
+   "weight": {"type": "number"},
+   "status": {"type": "string"},
+   "events": {"type": "list"}
+  }
+ }
+}

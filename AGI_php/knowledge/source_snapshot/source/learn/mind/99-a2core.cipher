@@ -1,0 +1,63 @@
+@ mind_a2core.php
+A ck_eval
+A ck_bits
+F1 cr_zp_load d:any session:str -> map ; нулевая страница разговора (D-617m, по образцу нулевой страницы 6502): общие рабочие регистры сессии — тема, действие, последний модуль, счёт «не знаю» подряд; каждый модуль видит их в ctx.zp
+  db_exec(d, "CREATE TABLE IF NOT EXISTS rita_mind_zp (session TEXT NOT NULL, reg TEXT NOT NULL, val TEXT NOT NULL, at TEXT NOT NULL, PRIMARY KEY (session, reg))", [])
+  zp = {}
+  for r in db_query(d, "SELECT reg, val FROM rita_mind_zp WHERE session = ?", [session]) { zp[str(r["reg"])] = str(r["val"]) }
+  return zp
+F2 cr_zp_save d:any session:str zp:map -> int ; записать регистры нулевой страницы сессии; итог — сколько регистров
+  cnt = 0
+  for k in zp.keys() {
+  db_exec(d, "REPLACE INTO rita_mind_zp (session, reg, val, at) VALUES (?, ?, ?, datetime('now'))", [session, str(k), str(zp[k])])
+  cnt = cnt + 1
+  }
+  return cnt
+F3 cr_fail d:any reply:str -> bool ; ответ — честный отказ: оборот из данных rita_mind_fail_phrase стоит в первом предложении ответа (упоминание своего предела в следующем предложении — часть содержательного ответа, а не отказ)
+  low = reply.lower().trim()
+  if low == "" { return true }
+  if db_query(d, "SELECT name FROM sqlite_master WHERE name = 'rita_mind_fail_phrase'", []).len == 0 { return false }
+  parts = low.replace("! ", "!|").replace("? ", "?|").replace(". ", ".|").replace(": ", ":|").split("|")
+  head = parts[0]
+  for r in db_query(d, "SELECT phrase FROM rita_mind_fail_phrase", []) {
+  if head.index(str(r["phrase"])) >= 0 { return true }
+  }
+  return false
+F4 cr_level d:any name:str dflt:float -> float ; порог из данных rita_mind_level (уровень срабатывания, как порог входа логического элемента); нет строки — значение по умолчанию
+  if db_query(d, "SELECT name FROM sqlite_master WHERE name = 'rita_mind_level'", []).len == 0 { return dflt }
+  rs = db_query(d, "SELECT val FROM rita_mind_level WHERE name = ?", [name])
+  if rs.len == 0 { return dflt }
+  return float(rs[0]["val"])
+F5 cr_flags d:any reply:str solid:bool fin:bool ncand:int best:float -> map ; регистр флагов хода (по образцу регистра P): K — ответ ядра твёрдый, U — ответа нет или он «не знаю», F — модуль дал окончательный ответ, C — есть кандидаты, H — лучший кандидат уверен (не ниже уровня cand_high)
+  u = reply.trim() == "" or F3(d, reply)
+  h = ncand > 0 and best >= F4(d, "cand_high", 0.7)
+  return {K: solid, U: u, F: fin, C: ncand > 0, H: h}
+F6 cr_arbiter d:any flags:map -> map ; арбитр шины ответа — схема mind_arbiter (данные rita_circuit_gate): TAKE — лучший кандидат заменяет ответ, ASK — ответа нет и кандидатов нет (честно сказать, чего не хватает); схемы нет — те же формулы TAKE = C&(U|H), ASK = U&!C
+  if db_query(d, "SELECT circuit FROM rita_circuit_gate WHERE circuit = 'mind_arbiter' LIMIT 1", []).len == 0 {
+  c = flags.get_or("C", false) == true
+  u = flags.get_or("U", false) == true
+  h = flags.get_or("H", false) == true
+  return {take: c and (u or h), ask: u and !c, via: "формула"}
+  }
+  sig = ck_eval(d, "mind_arbiter", flags, {})
+  return {take: sig.get_or("TAKE", false) == true, ask: sig.get_or("ASK", false) == true, via: "схема"}
+F7 cr_zp_next zp:map query:str act:str by:str flags:map turn:int -> map ; регистры после хода: тема и действие — из разбора ядра (пустое не затирает прежнее), последний модуль, ход, счёт «не знаю» подряд (флаг U) — для сторожа разговора
+  out = {}
+  for k in zp.keys() { out[str(k)] = str(zp[k]) }
+  if query.trim() != "" { out["topic"] = query }
+  if act.trim() != "" { out["act"] = act }
+  if by != "" { out["module"] = by }
+  out["turn"] = str(turn)
+  streak = 0
+  if out.has("unknown") { streak = int(out["unknown"]) }
+  if flags.get_or("U", false) == true and flags.get_or("C", false) != true { streak = streak + 1 } else { streak = 0 }
+  out["unknown"] = str(streak)
+  return out
+F8 cr_monitor flags:map arb:map zp:map -> str ; строка монитора хода: флаги, решение арбитра, регистры нулевой страницы — для журнала мысли и объяснения
+  fl = ck_bits(flags, "K,U,F,C,H")
+  a = "TAKE=0"
+  if arb.get_or("take", false) == true { a = "TAKE=1" }
+  if arb.get_or("ask", false) == true { a = a + " ASK=1" } else { a = a + " ASK=0" }
+  regs = []
+  for k in zp.keys() { regs.push(str(k) + "=" + str(zp[k])) }
+  return "P[" + fl + "] " + a + " ZP[" + regs.join(" ") + "]"

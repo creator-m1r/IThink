@@ -1,0 +1,193 @@
+@ self_repair.php
+A sy_codet
+F1 rp_lev a:str b:str -> int ; расстояние правки между словами (Левенштейн)
+  n = a.len
+  m = b.len
+  prev = []
+  for j in 0..m + 1 { prev.push(j) }
+  for i in 1..n + 1 {
+  cur = [i]
+  for j in 1..m + 1 {
+  c = 1
+  if a.slice(i - 1, i) == b.slice(j - 1, j) { c = 0 }
+  v = int(prev[j]) + 1
+  if int(cur[j - 1]) + 1 < v { v = int(cur[j - 1]) + 1 }
+  if int(prev[j - 1]) + c < v { v = int(prev[j - 1]) + c }
+  cur.push(v)
+  }
+  prev = cur
+  }
+  return int(prev[m])
+T F1("totl", "total") = 1
+T F1("c_fai", "c_fail") = 1
+F2 rp_word text:str from:str to:str -> str ; заменить слово целиком (не часть другого имени и не внутри кавычек)
+  out = ""
+  i = 0
+  q = false
+  while i < text.len {
+  ch = text.slice(i, i + 1)
+  if ch == "\"" { q = !q }
+  if !q and text.slice(i, i + from.len) == from {
+  before = ""
+  if i > 0 { before = text.slice(i - 1, i) }
+  after = text.slice(i + from.len, i + from.len + 1)
+  if regex_find("[A-Za-z0-9_]", before) == "" and regex_find("[A-Za-z0-9_]", after) == "" {
+  out = out + to
+  i = i + from.len
+  } else {
+  out = out + ch
+  i = i + 1
+  }
+  } else {
+  out = out + ch
+  i = i + 1
+  }
+  }
+  return out
+T F2("total = totl + totl2", "totl", "total") = "total = total + totl2"
+T F2("x = \"fn\" + fn", "fn", "fn_v") = "x = \"fn\" + fn_v"
+F3 rp_snake w:str -> str ; имя из кода обратно в имя шифра: cFail → c_fail
+  out = ""
+  for i in 0..w.len {
+  ch = w.slice(i, i + 1)
+  if ch != ch.lower() and i > 0 { out = out + "_" + ch.lower() } else { out = out + ch.lower() }
+  }
+  return out
+T F3("cFail") = "c_fail"
+F4 rp_fline text:str k:str -> str ; строка функции Fk в шифре
+  for l in text.split("\n") {
+  if regex_find("^" + k + " ", str(l)) != "" { return str(l) }
+  }
+  return ""
+F5 rp_names text:str -> list ; имена шифра: входы функций, переменные с присваиванием, переменные циклов
+  out = []
+  for l in text.split("\n") {
+  s = str(l).trim()
+  if regex_find("^F[0-9]+ ", s) != "" {
+  for t in s.split(" ") {
+  a = regex_find("^[a-z_][a-z0-9_]*:", str(t))
+  if a != "" { out.push(a.slice(0, a.len - 1)) }
+  }
+  }
+  v = regex_find("^[a-z_][a-z0-9_]* =[^=]", s)
+  if v != "" { out.push(regex_find("^[a-z_][a-z0-9_]*", v)) }
+  f = regex_find("^for [a-z_][a-z0-9_]* in", s)
+  if f != "" { out.push(regex_find("[a-z_][a-z0-9_]* in$", f).replace(" in", "")) }
+  }
+  return out
+F6 rp_rule text:str errs:str db:str -> map ; одна правка по тексту ошибки (по образцу Self-Debugging, AlphaCodium): тип итога, тип входа, опечатка в имени переменной, служебное слово вместо имени, неизвестная функция — ближайшая из библиотеки, неверные ответы — пересинтез выражения по тестам функции
+  k = regex_find("F[0-9]+", regex_find("F[0-9]+ #", errs))
+  if k == "" { k = "F1" }
+  fl = F4(text, k)
+  rv = regex_find("Return value must be of type [a-z]+, [a-z]+ returned", errs)
+  if rv != "" {
+  got = regex_find("[a-z]+ returned", rv).replace(" returned", "")
+  nt = ""
+  if got == "float" { nt = "float" }
+  if got == "int" { nt = "int" }
+  if got == "string" { nt = "str" }
+  if got == "true" or got == "false" or got == "bool" { nt = "bool" }
+  if got == "array" { nt = "list" }
+  old = regex_find("-> [A-Za-z<>,\\[\\]]+", fl)
+  if nt != "" and old != "" and old != "-> " + nt {
+  return {text: text.replace(fl, fl.replace(old, "-> " + nt)), rule: k + ": итог " + old.replace("-> ", "") + " → " + nt}
+  }
+  }
+  am = regex_find("Argument #[0-9]+ \\(\\$[A-Za-z_]+\\) must be of type int, float given", errs)
+  if am != "" and fl != "" {
+  n = int(regex_find("[0-9]+", am))
+  ts = []
+  for t in fl.split(" ") {
+  if regex_find(":", str(t)) != "" { ts.push(str(t)) }
+  }
+  if n >= 1 and n <= ts.len and str(ts[n - 1]).index(":int") >= 0 {
+  t0 = str(ts[n - 1])
+  return {text: text.replace(fl, fl.replace(t0, t0.replace(":int", ":float"))), rule: k + ": вход №" + str(n) + " int → float"}
+  }
+  }
+  uv = regex_find("Undefined variable \\$[A-Za-z_][A-Za-z0-9_]*", errs)
+  if uv != "" {
+  w = rp_snake(regex_find("[A-Za-z_][A-Za-z0-9_]*$", uv))
+  best = ""
+  bd = 3
+  for x in F5(text) {
+  d = F1(w, str(x))
+  if str(x) != w and d < bd {
+  bd = d
+  best = str(x)
+  }
+  }
+  if best != "" { return {text: F2(text, w, best), rule: "опечатка: " + w + " → " + best} }
+  }
+  kw = regex_find("встретилось «(fn|if|else|for|while|in|return|and|or|not|true|false|null|test|struct|class|let|var|const|break|continue|match|type)»", errs)
+  if kw != "" {
+  w = regex_find("«[a-z]+»", kw).replace("«", "").replace("»", "")
+  return {text: F2(text, w, w + "_v"), rule: "служебное слово: " + w + " → " + w + "_v"}
+  }
+  uf = regex_find("(не знаю функцию [A-Za-z_][A-Za-z0-9_]*|undefined function [A-Za-z_][A-Za-z0-9_]*)", errs)
+  if uf != "" and db != "" {
+  w = regex_find("[A-Za-z_][A-Za-z0-9_]*$", uf)
+  sw = rp_snake(w)
+  best = ""
+  bd = 3
+  for r in db_query(db_open(db), "SELECT id FROM rc_code_algo WHERE status = 'learned' AND length(id) BETWEEN ? AND ?", [sw.len - 2, sw.len + 2]) {
+  d = F1(sw, str(r["id"]))
+  if d < bd {
+  bd = d
+  best = str(r["id"])
+  }
+  }
+  if best != "" {
+  t2 = F2(text, w, best)
+  if t2 == text { t2 = F2(text, sw, best) }
+  h = regex_find("^@ [^\n]*", t2)
+  if t2.index("\nA " + best + "\n") < 0 { t2 = t2.replace(h, h + "\nA " + best) }
+  return {text: t2, rule: "функция: " + w + " → " + best + " (из библиотеки)"}
+  }
+  }
+  if regex_find("(ожидалось|СБОЙ)", errs) != "" and fl != "" {
+  body = []
+  tests = []
+  inF = false
+  for l in text.split("\n") {
+  s = str(l)
+  if regex_find("^F[0-9]+ ", s) != "" { inF = regex_find("^" + k + " ", s) != "" } else {
+  if inF and regex_find("^  ", s) != "" { body.push(s.trim()) }
+  }
+  if regex_find("^T " + k + "\\(", s) != "" { tests.push(s) }
+  }
+  if body.len == 1 and regex_find("^return ", str(body[0])) != "" and tests.len >= 2 {
+  names = []
+  for t in fl.split(" ") {
+  a = regex_find("^[a-z_][a-z0-9_]*:", str(t))
+  if a != "" { names.push(a.slice(0, a.len - 1)) }
+  }
+  ins = []
+  outs = []
+  for t in tests {
+  call = regex_find("\\(.*\\) = ", str(t))
+  args = call.slice(1, call.len - 4)
+  want = str(t).slice(str(t).index(") = ") + 4, str(t).len)
+  ins.push(json_decode("[" + args + "]"))
+  outs.push(json_decode(want))
+  }
+  ct = sy_codet(ins, outs, names, 3, [])
+  e = str(ct.get_or("e", ""))
+  if e != "" { return {text: text.replace("  " + str(body[0]), "  return " + e), rule: k + ": неверные ответы — выражение заново по тестам: " + e} }
+  }
+  }
+  return {}
+F7 rp_loop text:str db:str max:int -> map ; петля самоисправления: сборка навыком кода → текст ошибки → правка → сборка, до max кругов; правки — в журнал
+  rules = []
+  t = text
+  for r in 0..max + 1 {
+  res = rita_port("code", {ask: "cipher", text: t}).get_or("result", {})
+  if res.get_or("ok", false) { return {ok: true, text: t, rules: rules, rounds: r} }
+  errs = json_encode(res.get_or("errors", [])) + " " + str(res.get_or("check", {}).get_or("out", ""))
+  if r == max { return {ok: false, text: t, rules: rules, rounds: r, error: errs} }
+  f = F6(t, errs, db)
+  if !f.has("text") or str(f["text"]) == t { return {ok: false, text: t, rules: rules, rounds: r, error: errs} }
+  t = str(f["text"])
+  rules.push(str(f["rule"]))
+  }
+  return {ok: false, text: t, rules: rules, rounds: max}

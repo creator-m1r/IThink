@@ -1,0 +1,105 @@
+-- Геология: стратиграфические единицы, датировка, наблюдения и осадочные процессы.
+-- Метка строк — source = 'world:geology/160'. Источники: Большая российская
+-- энциклопедия, статьи «Стратиграфия», «Геохронология», «Геологическая карта»,
+-- «Бурение» и «Осадочные породы»; учебник геологии, разделы о слоях и возрасте пород.
+
+DELETE FROM rita_concept WHERE source = 'world:geology/160';
+DELETE FROM rita_relation WHERE source = 'world:geology/160';
+DELETE FROM rita_essence WHERE source = 'world:geology/160';
+DELETE FROM rita_domain_member WHERE source = 'world:geology/160';
+
+REPLACE INTO rita_concept (id, class, head, mods, tail, gender, status, source, rev, note_ru) VALUES
+  ('obj:stratigraphic_layer', 'object', 'слой', 'стратиграфический', '', 'm', 'kb', 'world:geology/160', 'kb', NULL),
+  ('obj:stratigraphic_unit', 'object', 'подразделение', 'стратиграфический', '', 'n', 'kb', 'world:geology/160', 'kb', NULL),
+  ('obj:geologic_period', 'object', 'период', 'геологический', '', 'm', 'kb', 'world:geology/160', 'kb', NULL),
+  ('obj:geologic_epoch', 'object', 'эпоха', 'геологический', '', 'f', 'kb', 'world:geology/160', 'kb', NULL),
+  ('obj:geologic_eon', 'object', 'эон', 'геологический', '', 'm', 'kb', 'world:geology/160', 'kb', NULL),
+  ('obj:index_fossil', 'object', 'окаменелость', 'руководящий', '', 'f', 'kb', 'world:geology/160', 'kb', NULL),
+  ('obj:relative_dating', 'object', 'метод', 'относительный', 'датировка:gen_sg', 'm', 'kb', 'world:geology/160', 'kb', NULL),
+  ('obj:radiometric_dating', 'object', 'метод', 'радиометрический', 'датировка:gen_sg', 'm', 'kb', 'world:geology/160', 'kb', NULL),
+  ('obj:core_sample', 'object', 'образец', 'керновый', '', 'm', 'kb', 'world:geology/160', 'kb', NULL),
+  ('obj:rock_sample', 'object', 'образец', 'горный', 'порода:gen_sg', 'm', 'kb', 'world:geology/160', 'kb', NULL),
+  ('obj:outcrop', 'object', 'обнажение', 'геологический', '', 'n', 'kb', 'world:geology/160', 'kb', NULL),
+  ('obj:geological_drilling', 'object', 'бурение', 'геологический', '', 'n', 'kb', 'world:geology/160', 'kb', NULL),
+  ('obj:seismic_station', 'object', 'станция', 'сейсмический', '', 'f', 'kb', 'world:geology/160', 'kb', NULL),
+  ('obj:seismogram', 'object', 'сейсмограмма', '', '', 'f', 'kb', 'world:geology/160', 'kb', NULL),
+  ('obj:sedimentation', 'object', 'накопление', 'осадочный', '', 'n', 'kb', 'world:geology/160', 'kb', NULL),
+  ('obj:deposition', 'object', 'отложение', 'осадочный', '', 'n', 'kb', 'world:geology/160', 'kb', NULL),
+  ('obj:soil_profile', 'object', 'профиль', 'почвенный', '', 'm', 'kb', 'world:geology/160', 'kb', NULL);
+
+REPLACE INTO rita_relation (subj, rel, obj, qty, n, status, source, rev) VALUES
+  ('obj:stratigraphic_layer', 'is_a', 'obj:part_notion', NULL, 1, 'kb', 'world:geology/160', 'kb'),
+  ('obj:stratigraphic_unit', 'is_a', 'obj:part_notion', NULL, 1, 'kb', 'world:geology/160', 'kb'),
+  ('obj:geologic_period', 'is_a', 'obj:time', NULL, 1, 'kb', 'world:geology/160', 'kb'),
+  ('obj:geologic_epoch', 'is_a', 'obj:time', NULL, 1, 'kb', 'world:geology/160', 'kb'),
+  ('obj:geologic_eon', 'is_a', 'obj:time', NULL, 1, 'kb', 'world:geology/160', 'kb'),
+  ('obj:index_fossil', 'is_a', 'obj:fossil', NULL, 1, 'kb', 'world:geology/160', 'kb'),
+  ('obj:relative_dating', 'is_a', 'obj:activity', NULL, 1, 'kb', 'world:geology/160', 'kb'),
+  ('obj:radiometric_dating', 'is_a', 'obj:activity', NULL, 1, 'kb', 'world:geology/160', 'kb'),
+  ('obj:core_sample', 'is_a', 'obj:thing', NULL, 1, 'kb', 'world:geology/160', 'kb'),
+  ('obj:rock_sample', 'is_a', 'obj:thing', NULL, 1, 'kb', 'world:geology/160', 'kb'),
+  ('obj:outcrop', 'is_a', 'obj:place', NULL, 1, 'kb', 'world:geology/160', 'kb'),
+  ('obj:geological_drilling', 'is_a', 'obj:activity', NULL, 1, 'kb', 'world:geology/160', 'kb'),
+  ('obj:seismic_station', 'is_a', 'obj:device', NULL, 1, 'kb', 'world:geology/160', 'kb'),
+  ('obj:seismogram', 'is_a', 'obj:thing', NULL, 1, 'kb', 'world:geology/160', 'kb'),
+  ('obj:sedimentation', 'is_a', 'obj:natural_phenomenon', NULL, 1, 'kb', 'world:geology/160', 'kb'),
+  ('obj:deposition', 'is_a', 'obj:natural_phenomenon', NULL, 1, 'kb', 'world:geology/160', 'kb'),
+  ('obj:soil_profile', 'is_a', 'obj:part_notion', NULL, 1, 'kb', 'world:geology/160', 'kb'),
+  ('obj:stratigraphic_unit', 'has_part', 'obj:stratigraphic_layer', NULL, 1, 'kb', 'world:geology/160', 'kb'),
+  ('obj:stratigraphic_layer', 'part_of', 'obj:stratigraphic_unit', NULL, 1, 'kb', 'world:geology/160', 'kb'),
+  ('obj:geological_map', 'has_part', 'obj:stratigraphic_unit', NULL, 2, 'kb', 'world:geology/160', 'kb'),
+  ('obj:geologic_period', 'has_part', 'obj:geologic_epoch', NULL, 1, 'kb', 'world:geology/160', 'kb'),
+  ('obj:geologic_eon', 'has_part', 'obj:geologic_period', NULL, 1, 'kb', 'world:geology/160', 'kb'),
+  ('obj:index_fossil', 'used_for', 'obj:relative_dating', NULL, 1, 'kb', 'world:geology/160', 'kb'),
+  ('obj:radiometric_dating', 'used_for', 'act:learn', NULL, 1, 'kb', 'world:geology/160', 'kb'),
+  ('obj:relative_dating', 'used_for', 'act:learn', NULL, 2, 'kb', 'world:geology/160', 'kb'),
+  ('obj:geological_drilling', 'used_for', 'act:learn', NULL, 3, 'kb', 'world:geology/160', 'kb'),
+  ('obj:geological_drilling', 'has_part', 'obj:core_sample', NULL, 1, 'kb', 'world:geology/160', 'kb'),
+  ('obj:outcrop', 'has_part', 'obj:rock_sample', NULL, 1, 'kb', 'world:geology/160', 'kb'),
+  ('obj:seismic_station', 'has_part', 'obj:seismogram', NULL, 1, 'kb', 'world:geology/160', 'kb'),
+  ('obj:sedimentation', 'has_part', 'obj:deposition', NULL, 1, 'kb', 'world:geology/160', 'kb'),
+  ('obj:soil_profile', 'has_part', 'obj:soil_horizon', NULL, 1, 'kb', 'world:geology/160', 'kb');
+
+REPLACE INTO rita_essence (concept, n, kind, rel, obj, note_ru, source) VALUES
+  ('obj:stratigraphic_layer', 1, 'essential', 'is_a', 'obj:part_notion', 'стратиграфический слой — слой горной породы, ограниченный поверхностями напластования и отличающийся составом или строением', 'world:geology/160'),
+  ('obj:stratigraphic_unit', 1, 'essential', 'is_a', 'obj:part_notion', 'стратиграфическое подразделение — выделенный по общим признакам объём горных пород, занимающий определённое место в последовательности слоёв', 'world:geology/160'),
+  ('obj:geologic_period', 1, 'essential', 'is_a', 'obj:time', 'геологический период — отрезок геологического времени, входящий в состав эры', 'world:geology/160'),
+  ('obj:geologic_epoch', 1, 'essential', 'is_a', 'obj:time', 'геологическая эпоха — отрезок геологического времени, входящий в состав периода', 'world:geology/160'),
+  ('obj:geologic_eon', 1, 'essential', 'is_a', 'obj:time', 'геологический эон — крупнейший отрезок геологического времени, объединяющий большие этапы развития Земли', 'world:geology/160'),
+  ('obj:index_fossil', 1, 'essential', 'is_a', 'obj:fossil', 'руководящая окаменелость — остаток древнего организма, который помогает сопоставлять и датировать слои горных пород', 'world:geology/160'),
+  ('obj:relative_dating', 1, 'essential', 'is_a', 'obj:activity', 'относительный метод датировки — определение того, какая горная порода или геологическое событие старше другого без назначения точного возраста', 'world:geology/160'),
+  ('obj:radiometric_dating', 1, 'essential', 'is_a', 'obj:activity', 'радиометрический метод датировки — определение возраста породы по распаду радиоактивных изотопов', 'world:geology/160'),
+  ('obj:core_sample', 1, 'essential', 'is_a', 'obj:thing', 'керновый образец — цилиндрический фрагмент породы, извлечённый из скважины', 'world:geology/160'),
+  ('obj:rock_sample', 1, 'essential', 'is_a', 'obj:thing', 'горный образец породы — небольшой фрагмент породы, взятый для описания и исследования', 'world:geology/160'),
+  ('obj:outcrop', 1, 'essential', 'is_a', 'obj:place', 'геологическое обнажение — участок, где горные породы выходят на поверхность и доступны для наблюдения', 'world:geology/160'),
+  ('obj:geological_drilling', 1, 'essential', 'is_a', 'obj:activity', 'геологическое бурение — проходка скважин для изучения состава и строения недр', 'world:geology/160'),
+  ('obj:seismic_station', 1, 'essential', 'is_a', 'obj:device', 'сейсмическая станция — устройство или комплекс устройств для регистрации колебаний земной поверхности', 'world:geology/160'),
+  ('obj:seismogram', 1, 'essential', 'is_a', 'obj:thing', 'сейсмограмма — запись колебаний, полученная сейсмическим прибором', 'world:geology/160'),
+  ('obj:sedimentation', 1, 'essential', 'is_a', 'obj:natural_phenomenon', 'осадочное накопление — накопление частиц вещества на поверхности суши или на дне водоёма', 'world:geology/160'),
+  ('obj:deposition', 1, 'essential', 'is_a', 'obj:natural_phenomenon', 'осадочное отложение — слой или масса материала, оставшаяся после осаждения частиц', 'world:geology/160'),
+  ('obj:soil_profile', 1, 'essential', 'is_a', 'obj:part_notion', 'почвенный профиль — вертикальная последовательность почвенных горизонтов от поверхности вниз', 'world:geology/160'),
+  ('obj:stratigraphic_layer', 2, 'fact', 'fact', '', 'Последовательность стратиграфических слоёв помогает восстановить порядок геологических событий.', 'world:geology/160'),
+  ('obj:index_fossil', 2, 'fact', 'fact', '', 'Хорошая руководящая окаменелость широко распространена, но существовала в сравнительно короткий геологический промежуток.', 'world:geology/160'),
+  ('obj:radiometric_dating', 2, 'fact', 'fact', '', 'Радиометрическая датировка даёт численную оценку возраста при известных условиях сохранности изотопной системы.', 'world:geology/160'),
+  ('obj:core_sample', 2, 'fact', 'fact', '', 'Керновые образцы сохраняют последовательность пород, пересечённых скважиной.', 'world:geology/160'),
+  ('obj:seismogram', 2, 'fact', 'fact', '', 'По форме сейсмограммы определяют время прихода и свойства сейсмических волн.', 'world:geology/160'),
+  ('obj:sedimentation', 2, 'fact', 'fact', '', 'Осадочное накопление может происходить в реках, озёрах, морях, океанах и на суше.', 'world:geology/160');
+
+REPLACE INTO rita_domain_member (domain, concept, source) VALUES
+  ('dom:science.geology', 'obj:stratigraphic_layer', 'world:geology/160'),
+  ('dom:science.geology', 'obj:stratigraphic_unit', 'world:geology/160'),
+  ('dom:science.geology', 'obj:geologic_period', 'world:geology/160'),
+  ('dom:science.geology', 'obj:geologic_epoch', 'world:geology/160'),
+  ('dom:science.geology', 'obj:geologic_eon', 'world:geology/160'),
+  ('dom:science.geology', 'obj:index_fossil', 'world:geology/160'),
+  ('dom:science.geology', 'obj:relative_dating', 'world:geology/160'),
+  ('dom:science.geology', 'obj:radiometric_dating', 'world:geology/160'),
+  ('dom:science.geology', 'obj:core_sample', 'world:geology/160'),
+  ('dom:science.geology', 'obj:rock_sample', 'world:geology/160'),
+  ('dom:science.geology', 'obj:outcrop', 'world:geology/160'),
+  ('dom:science.geology', 'obj:geological_drilling', 'world:geology/160'),
+  ('dom:science.geology', 'obj:seismic_station', 'world:geology/160'),
+  ('dom:science.geology', 'obj:seismogram', 'world:geology/160'),
+  ('dom:science.geology', 'obj:sedimentation', 'world:geology/160'),
+  ('dom:science.geology', 'obj:deposition', 'world:geology/160'),
+  ('dom:science.geology', 'obj:soil_profile', 'world:geology/160');

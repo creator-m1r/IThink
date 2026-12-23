@@ -1,0 +1,48 @@
+@ mind_ling_n_phrase.php
+-T F1
+-T F2
+-T F3
+-T F4
+
+F1 ln_phrase_norm text:str -> str ; нормализовать выражение для сравнения без изменения слов
+  out = str(text).lower().trim().replace("ё", "е")
+  for mark in ".,!?;:()[]{}«»\"'—–-" { out = out.replace(mark, " ") }
+  while out.index("  ") >= 0 { out = out.replace("  ", " ") }
+  return out.trim()
+; Examples: F1("Как с гуся вода!") = "как с гуся вода"; F1("Без труда не выловишь и рыбку из пруда") = "без труда не выловишь и рыбку из пруда"
+
+F2 ln_paremia_kind text:str -> map ; найти самый длинный фразеологизм или паремию и вернуть вид и признак из SQL
+  d = db_open("Rita/var/ling-n.sqlite")
+  t = F1(text)
+  best = {}
+  best_len = 0
+  for row in db_query(d, "SELECT expression, kind, feature, meaning FROM rita_ling_n_paremia ORDER BY id", []) {
+  e = F1(str(row["expression"]))
+  if e != "" and (" " + t + " ").index(" " + e + " ") >= 0 and e.len > best_len {
+  best = {expression: str(row["expression"]), kind: str(row["kind"]), why: str(row["feature"]), meaning: str(row["meaning"])}
+  best_len = e.len
+  }
+  }
+  return best
+; Examples: F2("как с гуся вода") = {kind: "фразеологизм"}; F2("Без труда не выловишь и рыбку из пруда") = {kind: "пословица"}
+
+F3 ln_find_phrase d:any text:str -> list ; найти все размеченные устойчивые выражения, встречающиеся в тексте
+  t = F1(text)
+  out = []
+  for row in db_query(d, "SELECT expression, kind, meaning, feature, asm_mnem FROM rita_ling_n_paremia ORDER BY id", []) {
+  e = F1(str(row["expression"]))
+  if e != "" and (" " + t + " ").index(" " + e + " ") >= 0 {
+  out.push({expression: str(row["expression"]), kind: str(row["kind"]), meaning: str(row["meaning"]), why: str(row["feature"]), mnem: str(row["asm_mnem"])})
+  }
+  }
+  return out
+; Examples: F3(d, "как с гуся вода") finds one FRZ row; F3(d, "Без труда не вытащишь и рыбку из пруда") finds one PRV row
+
+F4 ln_phrase_code d:any unit:map -> list ; строки ассемблера для устойчивых выражений и паремий в единице текста
+  if str(unit.get_or("kind", "sentence")) != "sentence" and str(unit.get_or("kind", "phrase")) != "phrase" and str(unit.get_or("kind", "text")) != "text" { return [] }
+  label = str(unit.get_or("label", "s1"))
+  out = []
+  for row in F3(d, str(unit.get_or("text", ""))) {
+  out.push(str(row["mnem"]) + " " + label + ", " + str(row["expression"]) + ", " + str(row["kind"]) + ", " + str(row["meaning"]))
+  }
+  return out

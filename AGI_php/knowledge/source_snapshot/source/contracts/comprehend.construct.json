@@ -1,0 +1,149 @@
+{
+ "name": "comprehend.construct",
+ "version": 1,
+ "provider": "RitaComprehend::construct",
+ "consumers": [
+  "RitaComprehend::remember",
+  "RitaThink",
+  "RitaBoard"
+ ],
+ "about": "Конструкция текста: предложения с назначением каждого слова и деревом, сущности, величины, связи, связность, подпись без чисел и имён.",
+ "shape": {
+  "type": "object",
+  "fields": {
+   "schema": {
+    "type": "enum",
+    "values": [
+     "rita-construct/1"
+    ]
+   },
+   "sentences": {
+    "type": "list",
+    "items": {
+     "type": "object",
+     "fields": {
+      "text": {
+       "type": "string"
+      },
+      "words": {
+       "type": "list",
+       "items": {
+        "type": "object",
+        "fields": {
+         "word": {
+          "type": "string"
+         },
+         "fn": {
+          "type": "string"
+         }
+        },
+        "optional": [
+         "lemma",
+         "pos",
+         "concept",
+         "known",
+         "role",
+         "head",
+         "link"
+        ]
+       }
+      },
+      "tree": {
+       "type": "string"
+      }
+     },
+     "optional": [
+      "act",
+      "action",
+      "polarity",
+      "ask",
+      "relations",
+      "shape"
+     ]
+    }
+   },
+   "entities": {
+    "type": "list",
+    "items": {
+     "type": "object",
+     "fields": {
+      "id": {
+       "type": "string"
+      },
+      "roles": {
+       "type": "list",
+       "items": {
+        "type": "string"
+       }
+      }
+     },
+     "optional": [
+      "head",
+      "known",
+      "mentions",
+      "qty"
+     ]
+    }
+   },
+   "quantities": {
+    "type": "list",
+    "items": {
+     "type": "object",
+     "fields": {
+      "value": {
+       "type": "string"
+      },
+      "src": {
+       "type": "string"
+      }
+     },
+     "optional": [
+      "means",
+      "unit",
+      "counts"
+     ]
+    }
+   },
+   "relations": {
+    "type": "list",
+    "items": {
+     "type": "any"
+    }
+   },
+   "coverage": {
+    "type": "object",
+    "fields": {
+     "words": {
+      "type": "int"
+     },
+     "explained": {
+      "type": "int"
+     },
+     "linked": {
+      "type": "number"
+     },
+     "loose": {
+      "type": "list",
+      "items": {
+       "type": "any"
+      }
+     }
+    },
+    "optional": [
+     "known",
+     "ratio",
+     "unexplained"
+    ]
+   },
+   "signature": {
+    "type": "string"
+   },
+   "shape": {
+    "type": "string"
+   },
+   "template": {
+    "type": "string"
+   }
+  }
+ }
+}

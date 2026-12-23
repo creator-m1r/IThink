@@ -1,0 +1,61 @@
+@ mind_advice.php
+A c_fail
+A df_overlap
+F1 ad_parse text:str -> map ; «что лучше: X или Y?», «X или Y — что лучше?» → {kind: cmp, a, b}; «посоветуй, что почитать / книгу / роман» → {kind: read}
+  t = text.lower().replace("ё", "е").replace("?", "").replace("!", "").trim()
+  if regex_find("(посоветуй|порекомендуй|подскажи|что (бы )?почитать)[^.]{0,30}(почитать|книг|роман)", t) != "" { return {kind: "read"} }
+  m = regex_find("^(что|кто) (лучше|полезнее|вкуснее|сильнее|быстрее|интереснее|важнее)[:,]? [а-я-]+ или [а-я-]+$", t)
+  if m != "" {
+  ws = t.replace(":", "").replace(",", "").split(" ")
+  return {kind: "cmp", a: str(ws[ws.len - 3]), b: str(ws[ws.len - 1]), how: str(ws[1])}
+  }
+  return {}
+T F1("Что лучше: чай или кофе?") = {kind: "cmp", a: "чай", b: "кофе", how: "лучше"}
+T F1("посоветуй, что почитать") = {kind: "read"}
+T F1("что такое чай") = {}
+F2 ad_descrs g:any w:str -> list ; описания всех значений слова из своей базы (без служебных и произведений)
+  out = []
+  for r in db_query(g, "SELECT descr FROM item WHERE label = ? AND descr IS NOT NULL AND descr <> '' AND descr NOT LIKE '%Викимедиа%' AND descr NOT LIKE '%страница значений%' AND descr NOT GLOB '*фильм*' AND descr NOT GLOB '*песня*' AND descr NOT GLOB '*альбом*' LIMIT 6", [w]) { out.push(str(r["descr"])) }
+  return out
+F3 ad_cmp g:any a:str b:str how:str -> str ; взвешенное сравнение (как отвечают модели): оба предмета — в одном смысле (пара значений с наибольшим совпадением основ), выбор — от цели, встречный вопрос
+  da = F2(g, a)
+  db = F2(g, b)
+  if da.len == 0 or db.len == 0 { return "" }
+  ba = str(da[0])
+  bb = str(db[0])
+  bs = -1
+  for x in da {
+  m = {}
+  for w in str(x).lower().split(" ") {
+  y = regex_find("[а-я]+", w)
+  if y.len >= 4 { m[y.slice(0, 4)] = 1 }
+  }
+  for y2 in db {
+  v = df_overlap(str(y2), m)
+  if v > bs {
+  bs = v
+  ba = str(x)
+  bb = str(y2)
+  }
+  }
+  }
+  return "Смотря для чего. " + a.slice(0, 1).upper() + a.slice(1, a.len) + " — " + ba + "; " + b + " — " + bb + ". Однозначно " + how + " ни то ни другое: всё зависит от цели и вкуса. А тебе для чего?"
+F4 m_advice ctx:map -> map ; модуль мышления стадии reply: совет книги (известные романы своей базы по очереди) и взвешенное «что лучше: X или Y» — если ядро не ответило
+  reply = str(ctx.get_or("reply", ""))
+  q0 = F1(str(ctx.get_or("text", "")))
+  if !q0.has("kind") { return {} }
+  if !c_fail(reply) and regex_find("(действие: читать)", reply) == "" { return {} }
+  path = rita_var() + "wikidata-ru.sqlite"
+  if !file_exists(path) { return {} }
+  g = db_open(path)
+  if str(q0["kind"]) == "cmp" {
+  s = F3(g, str(q0["a"]), str(q0["b"]), str(q0["how"]))
+  if s == "" { return {} }
+  return {reply: s, note: "сравнение"}
+  }
+  bs = db_query(g, "SELECT label, descr FROM item WHERE descr GLOB 'роман *' AND descr GLOB '*([0-9][0-9][0-9][0-9]*' AND label NOT IN ('Лолита') ORDER BY (SELECT count(*) FROM rel WHERE rel.q = item.q) DESC LIMIT 20", [])
+  if bs.len == 0 { return {} }
+  k = (int(ctx.get_or("turn", 0)) * 7) % bs.len
+  x = bs[k]
+  y = bs[(k + 1) % bs.len]
+  return {reply: ("Попробуй «" + str(x["label"]) + "» — " + str(x["descr"]) + ". Или «" + str(y["label"]) + "» — " + str(y["descr"]) + ". Что тебе ближе: приключения, история или фантастика?").replace("  ", " "), note: "совет: книга"}

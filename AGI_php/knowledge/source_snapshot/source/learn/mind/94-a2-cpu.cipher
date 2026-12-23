@@ -1,0 +1,492 @@
+@ mind_a2_cpu.php
+A ck_eval
+A a2g_decode
+A a2b_read
+A a2b_write
+A a2i_irq
+A a2i_reset
+A a2i_bus_read
+A a2i_init
+A a2i_reg_get
+F1 a2c_codes -> list ; байтовый код: удвоение списка префиксов, без арифметики над значением
+  codes = [""]
+  for i in 0..8 {
+  grown = []
+  for prefix in codes {
+  grown.push(str(prefix) + "0")
+  grown.push(str(prefix) + "1")
+  }
+  codes = grown
+  }
+  return codes
+F2 a2c_bits n:int -> str ; число от нуля до 255 в восемь разрядов, старший слева; вне байта — пустая строка
+  codes = F1()
+  if n < 0 or n >= codes.len { return "" }
+  return str(codes[n])
+F3 a2c_byte s:str -> int ; восемь разрядов в байт выбором кода; неверный формат — минус один
+  if s.len != 8 { return -1 }
+  pos = 0
+  for code in F1() {
+  if str(code) == s { return pos }
+  pos = pos + 1
+  }
+  return -1
+F4 a2c_reg_get d:any name:str -> int ; регистр по имени из справочника; отсутствующее состояние — ноль, неизвестный регистр — минус один
+  db_exec(d, "CREATE TABLE IF NOT EXISTS rita_a2_reg (name TEXT PRIMARY KEY, val INTEGER)", [])
+  key = name.upper()
+  defs = db_query(d, "SELECT name FROM rita_a2_regdef WHERE name = ?", [key])
+  if defs.len == 0 { return -1 }
+  rows = db_query(d, "SELECT val FROM rita_a2_reg WHERE name = ?", [key])
+  if rows.len == 0 { return 0 }
+  return int(rows[0]["val"])
+F5 a2c_latch d:any bits:str old:str -> str ; запись разрядов через защёлку; прежнее состояние подаётся сигналом Q, разрешение E поднято
+  out = ""
+  for i in 0..bits.len {
+  sig = ck_eval(d, "a2_s_dlatch", {D: bits.slice(i, i + 1) == "1", E: true}, {Q: old.slice(i, i + 1) == "1"})
+  digit = "0"
+  if sig.get_or("Q", false) == true { digit = "1" }
+  out = out + digit
+  }
+  return out
+F6 a2c_reg_set d:any name:str val:int -> bool ; запись регистра через защёлки; PC — шестнадцатиразрядный адрес из двух байтов, остальные — байты; переполнение отвергается
+  db_exec(d, "CREATE TABLE IF NOT EXISTS rita_a2_reg (name TEXT PRIMARY KEY, val INTEGER)", [])
+  key = name.upper()
+  defs = db_query(d, "SELECT width FROM rita_a2_regdef WHERE name = ?", [key])
+  if defs.len == 0 or val < 0 { return false }
+  width = int(defs[0]["width"])
+  before = F4(d, key)
+  bits = ""
+  old = ""
+  if width == 8 {
+  bits = F2(val)
+  old = F2(before)
+  }
+  if width == 16 and val < 65536 and before >= 0 and before < 65536 {
+  bits = F2(int(val / 256)) + F2(val % 256)
+  old = F2(int(before / 256)) + F2(before % 256)
+  }
+  if bits == "" or old == "" { return false }
+  latched = F5(d, bits, old)
+  stored = F3(latched)
+  if width == 16 { stored = F3(latched.slice(0, 8)) * 256 + F3(latched.slice(8, 16)) }
+  db_exec(d, "REPLACE INTO rita_a2_reg (name, val) VALUES (?, ?)", [key, stored])
+  return true
+F7 a2c_flag d:any bit:str -> bool ; флаг P по имени, расположение разряда берётся из SQL; неизвестное имя — ложь
+  rows = db_query(d, "SELECT pos FROM rita_a2_flagdef WHERE name = ?", [bit.upper()])
+  if rows.len == 0 { return false }
+  bits = F2(F4(d, "P"))
+  pos = int(rows[0]["pos"])
+  return bits.slice(pos, pos + 1) == "1"
+F8 a2c_flag_set d:any bit:str val:bool -> bool ; установить флаг P через защёлки, остальные разряды не меняются; неизвестное имя — отказ
+  rows = db_query(d, "SELECT pos FROM rita_a2_flagdef WHERE name = ?", [bit.upper()])
+  if rows.len == 0 { return false }
+  bits = F2(F4(d, "P"))
+  if bits == "" { return false }
+  pos = int(rows[0]["pos"])
+  digit = "0"
+  if val { digit = "1" }
+ changed = bits.slice(0, pos) + digit + bits.slice(pos + 1, bits.len)
+ return F6(d, "P", F3(changed))
+F9 a2c_gate d:any id:str ord:int out:str op:str a:str b:str -> bool ; записать один вентиль схемы
+  db_exec(d, "REPLACE INTO rita_circuit_gate (circuit, ord, out, op, a, b) VALUES (?, ?, ?, ?, ?, ?)", [id, ord, out, op, a, b])
+  return true
+F10 a2c_gen_alu d:any -> bool ; развернуть восьмиразрядный АЛУ из вентилей и полных сумматоров
+  id = "a2_s_alu8"
+  db_exec(d, "CREATE TABLE IF NOT EXISTS rita_circuit_gate (circuit VARCHAR(32) NOT NULL, ord INTEGER NOT NULL, out VARCHAR(24) NOT NULL, op VARCHAR(6) NOT NULL, a VARCHAR(24) NOT NULL, b VARCHAR(24) NOT NULL DEFAULT '', PRIMARY KEY (circuit, ord))", [])
+  db_exec(d, "CREATE TABLE IF NOT EXISTS rita_circuit_formula (circuit VARCHAR(32) NOT NULL, out VARCHAR(24) NOT NULL, expr TEXT NOT NULL, PRIMARY KEY (circuit, out))", [])
+  ord = 1
+  c0 = "CI"
+  for i in 0..8 {
+   bit = str(i)
+  x = "ADC_X1_" + bit
+  y = "ADC_X2_" + bit
+  p = "ADC_A1_" + bit
+  q = "ADC_A2_" + bit
+  c1 = "ADC_C" + str(i)
+  c2 = "ADC_C" + str(i + 1)
+  a2c_gate(d, id, ord, x, "XOR", "A" + bit, "B" + bit); ord = ord + 1
+  a2c_gate(d, id, ord, y, "XOR", x, c0); ord = ord + 1
+  a2c_gate(d, id, ord, p, "AND", "A" + bit, "B" + bit); ord = ord + 1
+  a2c_gate(d, id, ord, q, "AND", x, c0); ord = ord + 1
+  a2c_gate(d, id, ord, c1, "OR", p, q); ord = ord + 1
+  a2c_gate(d, id, ord, "ADC" + bit, "BUF", y, ""); ord = ord + 1
+  c0 = c1
+  }
+   a2c_gate(d, id, ord, "ADC_CO", "BUF", "ADC_C7", ""); ord = ord + 1
+   c0 = "CI_CMP"
+  for i in 0..8 {
+   bit = str(i)
+  x = "CMP_X1_" + bit
+  y = "CMP_X2_" + bit
+  p = "CMP_A1_" + bit
+  q = "CMP_A2_" + bit
+  c1 = "CMP_C" + str(i)
+  a2c_gate(d, id, ord, "CMP_B_" + bit, "NOT", "B" + bit, ""); ord = ord + 1
+  a2c_gate(d, id, ord, x, "XOR", "A" + bit, "CMP_B_" + bit); ord = ord + 1
+  a2c_gate(d, id, ord, y, "XOR", x, c0); ord = ord + 1
+  a2c_gate(d, id, ord, p, "AND", "A" + bit, "CMP_B_" + bit); ord = ord + 1
+  a2c_gate(d, id, ord, q, "AND", x, c0); ord = ord + 1
+  a2c_gate(d, id, ord, c1, "OR", p, q); ord = ord + 1
+  a2c_gate(d, id, ord, "CMP" + bit, "BUF", y, ""); ord = ord + 1
+  c0 = c1
+  }
+   a2c_gate(d, id, ord, "CMP_CO", "BUF", "CMP_C7", ""); ord = ord + 1
+  for i in 0..8 {
+  bit = str(i)
+  a2c_gate(d, id, ord, "AND" + bit, "AND", "A" + bit, "B" + bit); ord = ord + 1
+  a2c_gate(d, id, ord, "OR" + bit, "OR", "A" + bit, "B" + bit); ord = ord + 1
+  a2c_gate(d, id, ord, "XOR" + bit, "XOR", "A" + bit, "B" + bit); ord = ord + 1
+   if i == 0 {
+   a2c_gate(d, id, ord, "ASL" + bit, "BUF", "ZERO", ""); ord = ord + 1
+   a2c_gate(d, id, ord, "ROL" + bit, "BUF", "CI", ""); ord = ord + 1
+   } else {
+   a2c_gate(d, id, ord, "ASL" + bit, "BUF", "A" + str(i - 1), ""); ord = ord + 1
+   a2c_gate(d, id, ord, "ROL" + bit, "BUF", "A" + str(i - 1), ""); ord = ord + 1
+   }
+   if i == 7 {
+   a2c_gate(d, id, ord, "LSR" + bit, "BUF", "ZERO", ""); ord = ord + 1
+   a2c_gate(d, id, ord, "ROR" + bit, "BUF", "CI", ""); ord = ord + 1
+   } else {
+   a2c_gate(d, id, ord, "LSR" + bit, "BUF", "A" + str(i + 1), ""); ord = ord + 1
+   a2c_gate(d, id, ord, "ROR" + bit, "BUF", "A" + str(i + 1), ""); ord = ord + 1
+   }
+  }
+  a2c_gate(d, id, ord, "N0", "NOT", "OP0", ""); ord = ord + 1
+  a2c_gate(d, id, ord, "N1", "NOT", "OP1", ""); ord = ord + 1
+  a2c_gate(d, id, ord, "N2", "NOT", "OP2", ""); ord = ord + 1
+  a2c_gate(d, id, ord, "D0A", "AND", "N0", "N1"); ord = ord + 1
+  a2c_gate(d, id, ord, "D0", "AND", "D0A", "N2"); ord = ord + 1
+  a2c_gate(d, id, ord, "D1A", "AND", "OP0", "N1"); ord = ord + 1
+  a2c_gate(d, id, ord, "D1", "AND", "D1A", "N2"); ord = ord + 1
+  a2c_gate(d, id, ord, "D2A", "AND", "N0", "OP1"); ord = ord + 1
+  a2c_gate(d, id, ord, "D2", "AND", "D2A", "N2"); ord = ord + 1
+  a2c_gate(d, id, ord, "D3A", "AND", "OP0", "OP1"); ord = ord + 1
+  a2c_gate(d, id, ord, "D3", "AND", "D3A", "N2"); ord = ord + 1
+  a2c_gate(d, id, ord, "D4A", "AND", "N0", "N1"); ord = ord + 1
+  a2c_gate(d, id, ord, "D4", "AND", "D4A", "OP2"); ord = ord + 1
+  a2c_gate(d, id, ord, "D5A", "AND", "OP0", "N1"); ord = ord + 1
+  a2c_gate(d, id, ord, "D5", "AND", "D5A", "OP2"); ord = ord + 1
+  a2c_gate(d, id, ord, "D6A", "AND", "N0", "OP1"); ord = ord + 1
+  a2c_gate(d, id, ord, "D6", "AND", "D6A", "OP2"); ord = ord + 1
+  a2c_gate(d, id, ord, "D7A", "AND", "OP0", "OP1"); ord = ord + 1
+  a2c_gate(d, id, ord, "D7", "AND", "D7A", "OP2"); ord = ord + 1
+  a2c_gate(d, id, ord, "NCMP", "NOT", "CMP", ""); ord = ord + 1
+   for i in 0..8 {
+  bit = str(i)
+  a2c_gate(d, id, ord, "T" + bit + "A", "AND", "ADC" + bit, "D0"); ord = ord + 1
+  a2c_gate(d, id, ord, "T" + bit + "B", "AND", "AND" + bit, "D1"); ord = ord + 1
+  a2c_gate(d, id, ord, "T" + bit + "C", "AND", "OR" + bit, "D2"); ord = ord + 1
+  a2c_gate(d, id, ord, "T" + bit + "D", "AND", "XOR" + bit, "D3"); ord = ord + 1
+  a2c_gate(d, id, ord, "T" + bit + "E", "AND", "ASL" + bit, "D4"); ord = ord + 1
+  a2c_gate(d, id, ord, "T" + bit + "F", "AND", "LSR" + bit, "D5"); ord = ord + 1
+  a2c_gate(d, id, ord, "T" + bit + "G", "AND", "ROL" + bit, "D6"); ord = ord + 1
+  a2c_gate(d, id, ord, "T" + bit + "H", "AND", "ROR" + bit, "D7"); ord = ord + 1
+  a2c_gate(d, id, ord, "M" + bit, "OR", "T" + bit + "A", "T" + bit + "B"); ord = ord + 1
+  a2c_gate(d, id, ord, "M" + bit, "OR", "M" + bit, "T" + bit + "C"); ord = ord + 1
+  a2c_gate(d, id, ord, "M" + bit, "OR", "M" + bit, "T" + bit + "D"); ord = ord + 1
+  a2c_gate(d, id, ord, "M" + bit, "OR", "M" + bit, "T" + bit + "E"); ord = ord + 1
+  a2c_gate(d, id, ord, "M" + bit, "OR", "M" + bit, "T" + bit + "F"); ord = ord + 1
+  a2c_gate(d, id, ord, "M" + bit, "OR", "M" + bit, "T" + bit + "G"); ord = ord + 1
+  a2c_gate(d, id, ord, "M" + bit, "OR", "M" + bit, "T" + bit + "H"); ord = ord + 1
+  a2c_gate(d, id, ord, "TN" + bit, "AND", "M" + bit, "NCMP"); ord = ord + 1
+  a2c_gate(d, id, ord, "TC" + bit, "AND", "CMP" + bit, "CMP"); ord = ord + 1
+  a2c_gate(d, id, ord, "R" + bit, "OR", "TN" + bit, "TC" + bit); ord = ord + 1
+  }
+  a2c_gate(d, id, ord, "C0A", "AND", "ADC_CO", "D0"); ord = ord + 1
+  a2c_gate(d, id, ord, "C0B", "AND", "CI", "D1"); ord = ord + 1
+  a2c_gate(d, id, ord, "C0C", "AND", "CI", "D2"); ord = ord + 1
+  a2c_gate(d, id, ord, "C0D", "AND", "CI", "D3"); ord = ord + 1
+  a2c_gate(d, id, ord, "C0E", "AND", "A7", "D4"); ord = ord + 1
+  a2c_gate(d, id, ord, "C0F", "AND", "A0", "D5"); ord = ord + 1
+  a2c_gate(d, id, ord, "C0G", "AND", "A7", "D6"); ord = ord + 1
+  a2c_gate(d, id, ord, "C0H", "AND", "A0", "D7"); ord = ord + 1
+  a2c_gate(d, id, ord, "C0", "OR", "C0A", "C0B"); ord = ord + 1
+  a2c_gate(d, id, ord, "C0", "OR", "C0", "C0C"); ord = ord + 1
+  a2c_gate(d, id, ord, "C0", "OR", "C0", "C0D"); ord = ord + 1
+  a2c_gate(d, id, ord, "C0", "OR", "C0", "C0E"); ord = ord + 1
+  a2c_gate(d, id, ord, "C0", "OR", "C0", "C0F"); ord = ord + 1
+  a2c_gate(d, id, ord, "C0", "OR", "C0", "C0G"); ord = ord + 1
+  a2c_gate(d, id, ord, "C0", "OR", "C0", "C0H"); ord = ord + 1
+  a2c_gate(d, id, ord, "CN", "AND", "C0", "NCMP"); ord = ord + 1
+  a2c_gate(d, id, ord, "CC", "AND", "CMP_CO", "CMP"); ord = ord + 1
+  a2c_gate(d, id, ord, "CO", "OR", "CN", "CC"); ord = ord + 1
+  a2c_gate(d, id, ord, "R", "BUF", "R7", ""); ord = ord + 1
+  a2c_gate(d, id, ord, "E01", "OR", "R0", "R1"); ord = ord + 1
+  a2c_gate(d, id, ord, "E23", "OR", "R2", "R3"); ord = ord + 1
+  a2c_gate(d, id, ord, "E45", "OR", "R4", "R5"); ord = ord + 1
+  a2c_gate(d, id, ord, "E67", "OR", "R6", "R7"); ord = ord + 1
+  a2c_gate(d, id, ord, "E", "OR", "E01", "E23"); ord = ord + 1
+  a2c_gate(d, id, ord, "E", "OR", "E", "E45"); ord = ord + 1
+  a2c_gate(d, id, ord, "E", "OR", "E", "E67"); ord = ord + 1
+  a2c_gate(d, id, ord, "A", "BUF", "A7", ""); ord = ord + 1
+  a2c_gate(d, id, ord, "B", "BUF", "B7", ""); ord = ord + 1
+  a2c_gate(d, id, ord, "K", "BUF", "CO", ""); ord = ord + 1
+  a2c_gate(d, id, ord, "C", "BUF", "CO", ""); ord = ord + 1
+  a2c_gate(d, id, ord, "N", "BUF", "R7", ""); ord = ord + 1
+  a2c_gate(d, id, ord, "Z0", "NOT", "E", ""); ord = ord + 1
+  a2c_gate(d, id, ord, "Z", "BUF", "Z0", ""); ord = ord + 1
+  a2c_gate(d, id, ord, "V0", "XNOR", "A", "B"); ord = ord + 1
+  a2c_gate(d, id, ord, "V1", "XOR", "A", "R"); ord = ord + 1
+  a2c_gate(d, id, ord, "V", "AND", "V0", "V1"); ord = ord + 1
+   db_exec(d, "REPLACE INTO rita_circuit_formula (circuit, out, expr) VALUES (?, ?, ?)", [id, "N", "R7"])
+   db_exec(d, "REPLACE INTO rita_circuit_formula (circuit, out, expr) VALUES (?, ?, ?)", [id, "Z", "!(R0|R1|R2|R3|R4|R5|R6|R7)"])
+   db_exec(d, "REPLACE INTO rita_circuit_formula (circuit, out, expr) VALUES (?, ?, ?)", [id, "C", "CO"])
+   db_exec(d, "REPLACE INTO rita_circuit_formula (circuit, out, expr) VALUES (?, ?, ?)", [id, "V", "((A7&B7)|(!A7&!B7))&(A7^R7)"])
+  return true
+F11 a2c_alu d:any op:str a:int b:int c:bool -> map ; восьмиразрядная операция АЛУ и флаги
+  if a < 0 or a >= 256 or b < 0 or b >= 256 { return {} }
+  rows = db_query(d, "SELECT code, cmp FROM rita_a2_alu_op WHERE name = ?", [op.upper()])
+  if rows.len == 0 { return {} }
+  db_exec(d, "CREATE TABLE IF NOT EXISTS rita_a2_alu_cache (circuit TEXT NOT NULL, op TEXT NOT NULL, a INTEGER NOT NULL, b INTEGER NOT NULL, carry INTEGER NOT NULL, val INTEGER NOT NULL, n INTEGER NOT NULL, z INTEGER NOT NULL, c INTEGER NOT NULL, v INTEGER NOT NULL, PRIMARY KEY (circuit, op, a, b, carry))", [])
+  circuit = "a2_s_alu8"
+  gate_rows = db_query(d, "SELECT ord, out, op, a, b FROM rita_circuit_gate WHERE circuit = ? ORDER BY ord", [circuit])
+  if gate_rows.len == 0 { a2c_gen_alu(d); gate_rows = db_query(d, "SELECT ord, out, op, a, b FROM rita_circuit_gate WHERE circuit = ? ORDER BY ord", [circuit]) }
+  fingerprint = circuit + "|"
+  for gate_row in gate_rows {
+  fingerprint = fingerprint + str(gate_row["ord"]) + "|" + str(gate_row["out"]) + "|" + str(gate_row["op"]) + "|" + str(gate_row["a"]) + "|" + str(gate_row["b"]) + ";"
+  }
+  cached = db_query(d, "SELECT val, n, z, c, v FROM rita_a2_alu_cache WHERE circuit = ? AND op = ? AND a = ? AND b = ? AND carry = ?", [fingerprint, op.upper(), a, b, int(c)])
+  if cached.len > 0 {
+  row = cached[0]
+  return {val: int(row["val"]), n: int(row["n"]) == 1, z: int(row["z"]) == 1, "c": int(row["c"]) == 1, v: int(row["v"]) == 1}
+  }
+  a2c_gen_alu(d)
+  code = str(rows[0]["code"])
+  ins = {}
+  ab = a2c_bits(a)
+  bb = a2c_bits(b)
+  for i in 0..8 {
+  bit = str(i)
+   ins["A" + bit] = ab.slice(7 - i, 8 - i) == "1"
+   ins["B" + bit] = bb.slice(7 - i, 8 - i) == "1"
+  }
+  ins["CI"] = c == true
+  ins["CI_CMP"] = true
+   ins["OP0"] = code.slice(2, 3) == "1"
+   ins["OP1"] = code.slice(1, 2) == "1"
+   ins["OP2"] = code.slice(0, 1) == "1"
+  ins["CMP"] = int(rows[0]["cmp"]) == 1
+  sig = ck_eval(d, "a2_s_alu8", ins, {})
+  val = 0
+  bits = ""
+  for i in 0..8 {
+  digit = "0"
+   if sig.get_or("R" + str(7 - i), false) == true { digit = "1" }
+  bits = bits + digit
+  }
+  val = a2c_byte(bits)
+  result = {val: val, n: sig.get_or("N", false), z: sig.get_or("Z", false), "c": sig.get_or("C", false), v: sig.get_or("V", false)}
+  db_exec(d, "REPLACE INTO rita_a2_alu_cache (circuit, op, a, b, carry, val, n, z, c, v) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", [fingerprint, op.upper(), a, b, int(c), result["val"], int(result["n"]), int(result["z"]), int(result["c"]), int(result["v"])])
+  return result
+F12 a2c_set_nz d:any val:int -> bool ; записать N и Z результата через флаги АЛУ
+  r = a2c_flag_set(d, "N", val >= 128)
+  z = a2c_flag_set(d, "Z", val == 0)
+  return r and z
+F13 a2c_hex_digit d:any digit:str -> int ; разряд шестнадцатеричного числа из таблицы данных
+  rows = db_query(d, "SELECT val FROM rita_a2_hex WHERE digit = ?", [digit.upper()])
+  if rows.len == 0 { return -1 }
+  return int(rows[0]["val"])
+F14 a2c_load d:any addr:int hex:str -> bool ; загрузить последовательность байтов в память через шину
+  if addr < 0 or addr > 65535 { return false }
+  text = hex.upper().replace(" ", "").replace("\n", "").replace("\t", "")
+  if text.len == 0 or text.len % 2 != 0 { return false }
+  pos = 0
+  at = addr
+  good = true
+  while pos < text.len and at <= 65535 {
+  hi = a2c_hex_digit(d, text.slice(pos, pos + 1))
+  lo = a2c_hex_digit(d, text.slice(pos + 1, pos + 2))
+  if hi < 0 or lo < 0 or !a2b_write(d, at, hi * 16 + lo) { good = false }
+  pos = pos + 2
+  at = at + 1
+  }
+  if pos < text.len { return false }
+  return good
+F15 a2c_operand d:any pc:int mode:str -> map ; получить операнд и эффективный адрес режима команды
+   if mode == "implied" { return {value: 0, next: pc + 1} }
+   if mode == "accumulator" { return {value: a2c_reg_get(d, "A"), next: pc + 1} }
+  if mode == "immediate" { return {value: a2b_read(d, pc + 1), next: pc + 2} }
+  if mode == "zero_page" {
+  ad = a2b_read(d, pc + 1)
+  return {address: ad, value: a2b_read(d, ad), next: pc + 2}
+  }
+  if mode == "absolute" {
+  lo = a2b_read(d, pc + 1)
+  hi = a2b_read(d, pc + 2)
+  ad = lo + hi * 256
+  return {address: ad, value: a2b_read(d, ad), next: pc + 3}
+  }
+  if mode == "indexed_x" {
+  lo = a2b_read(d, pc + 1)
+  hi = a2b_read(d, pc + 2)
+  ad = lo + hi * 256 + a2c_reg_get(d, "X")
+  if ad >= 65536 { ad = ad - 65536 }
+  return {address: ad, value: a2b_read(d, ad), next: pc + 3}
+  }
+  if mode == "relative" {
+  off = a2b_read(d, pc + 1)
+  if off >= 128 { off = off - 256 }
+  return {offset: off, next: pc + 2}
+  }
+  return {}
+F16 a2c_push d:any val:int -> bool ; положить байт в стек страницы 0100
+  s = a2c_reg_get(d, "S")
+  ok = a2b_write(d, 256 + s, val)
+  if ok { a2c_reg_set(d, "S", s - 1) }
+  return ok
+F17 a2c_pop d:any -> int ; снять байт со стека страницы 0100
+  s = a2c_reg_get(d, "S")
+  if s >= 255 { return -1 }
+  s = s + 1
+  a2c_reg_set(d, "S", s)
+  return a2b_read(d, 256 + s)
+F18 a2c_step d:any -> map ; выборка, дешифрация и исполнение одной команды
+   pc = a2c_reg_get(d, "PC")
+   code = a2b_read(d, pc)
+   dec = a2g_decode(d, code)
+   if dec.len == 0 {
+   ext = db_query(d, "SELECT mnem, mode FROM rita_a2_cpu_ext WHERE code = ?", [code])
+   if ext.len > 0 { dec = {mnem: str(ext[0]["mnem"]), mode: str(ext[0]["mode"]), signals: "FETCH,STACK"} }
+   }
+   if dec.len == 0 { a2c_flag_set(d, "B", true); return {pc: pc, code: code, halted: true, trace: "bad"} }
+  mnem = str(dec["mnem"])
+  mode = str(dec["mode"])
+  arg = a2c_operand(d, pc, mode)
+  if arg.len == 0 { a2c_flag_set(d, "B", true); return {pc: pc, code: code, halted: true, trace: "operand"} }
+  pc_next = int(arg["next"])
+  target = pc_next
+  val = int(arg.get_or("value", 0))
+  halted = false
+  if mnem == "LDA" { a2c_reg_set(d, "A", val); a2c_set_nz(d, val) }
+  if mnem == "LDX" { a2c_reg_set(d, "X", val); a2c_set_nz(d, val) }
+  if mnem == "LDY" { a2c_reg_set(d, "Y", val); a2c_set_nz(d, val) }
+  if mnem == "STA" { a2b_write(d, int(arg["address"]), a2c_reg_get(d, "A")) }
+  if mnem == "STX" { a2b_write(d, int(arg["address"]), a2c_reg_get(d, "X")) }
+  if mnem == "STY" { a2b_write(d, int(arg["address"]), a2c_reg_get(d, "Y")) }
+  if mnem == "AND" or mnem == "ORA" or mnem == "EOR" or mnem == "ADC" or mnem == "CMP" {
+  carry = a2c_flag(d, "C")
+  alu = a2c_alu(d, mnem, a2c_reg_get(d, "A"), val, carry)
+  if mnem != "CMP" { a2c_reg_set(d, "A", int(alu["val"])) }
+  a2c_flag_set(d, "N", alu.get_or("n", false)); a2c_flag_set(d, "Z", alu.get_or("z", false)); a2c_flag_set(d, "C", alu.get_or("c", false)); a2c_flag_set(d, "V", alu.get_or("v", false))
+  }
+   if mnem == "ASL" or mnem == "LSR" or mnem == "ROL" or mnem == "ROR" {
+  alu = a2c_alu(d, mnem, val, 0, a2c_flag(d, "C")); a2c_flag_set(d, "C", alu.get_or("c", false)); a2c_flag_set(d, "N", alu.get_or("n", false)); a2c_flag_set(d, "Z", alu.get_or("z", false))
+   if mode == "immediate" or mode == "accumulator" { a2c_reg_set(d, "A", int(alu["val"])) } else { a2b_write(d, int(arg["address"]), int(alu["val"])) }
+  }
+  if mnem == "TAX" { a2c_reg_set(d, "X", a2c_reg_get(d, "A")); a2c_set_nz(d, a2c_reg_get(d, "X")) }
+  if mnem == "TXA" { a2c_reg_set(d, "A", a2c_reg_get(d, "X")); a2c_set_nz(d, a2c_reg_get(d, "A")) }
+  if mnem == "CLC" { a2c_flag_set(d, "C", false) }
+  if mnem == "SEC" { a2c_flag_set(d, "C", true) }
+  if mnem == "PHA" { a2c_push(d, a2c_reg_get(d, "A")) }
+  if mnem == "PLA" { popped = a2c_pop(d); if popped >= 0 { a2c_reg_set(d, "A", popped); a2c_set_nz(d, popped) } }
+  if mnem == "JMP" { target = int(arg["address"]) }
+  if mnem == "JSR" { ret = pc + 2; a2c_push(d, int(ret / 256)); a2c_push(d, ret % 256); target = int(arg["address"]) }
+   if mnem == "RTS" { lo = a2c_pop(d); hi = a2c_pop(d); if lo >= 0 and hi >= 0 { target = lo + hi * 256 + 1 } }
+   if mnem == "RTI" {
+   restored = a2c_pop(d)
+   lo = a2c_pop(d)
+   hi = a2c_pop(d)
+   if restored >= 0 and lo >= 0 and hi >= 0 {
+   a2c_reg_set(d, "P", restored)
+   target = lo + hi * 256
+   }
+   }
+  take = false
+  if mnem == "BEQ" { take = a2c_flag(d, "Z") }
+  if mnem == "BNE" { take = !a2c_flag(d, "Z") }
+  if mnem == "BCS" { take = a2c_flag(d, "C") }
+  if mnem == "BCC" { take = !a2c_flag(d, "C") }
+  if mnem == "BMI" { take = a2c_flag(d, "N") }
+  if mnem == "BPL" { take = !a2c_flag(d, "N") }
+  if mode == "relative" and take { target = pc_next + int(arg["offset"]) }
+   if mnem == "BRK" {
+   a2c_reg_set(d, "PC", pc_next + 1)
+   event = a2c_interrupt(d, "brk")
+   if event.get_or("ok", false) {
+   target = int(event["vector"])
+   a2c_flag_set(d, "B", false)
+   }
+   if !event.get_or("ok", false) { a2c_flag_set(d, "B", true); halted = true }
+   }
+   a2c_reg_set(d, "PC", target)
+   return {pc: pc, code: code, mnem: mnem, mode: mode, next: target, halted: halted, trace: mnem + "@" + str(pc)}
+F19 a2c_interrupt d:any kind:str -> map ; принять RESET, NMI, IRQ или BRK через таблицу векторов и сохранить контекст
+   event = kind.lower()
+   if event == "reset" {
+   a2i_reset(d)
+   vector = a2i_irq(d, "reset")
+   if vector <= 0 { return {ok: false, kind: event} }
+   a2c_reg_set(d, "PC", vector)
+   a2c_flag_set(d, "B", false)
+   return {ok: true, kind: event, vector: vector, saved: false}
+   }
+   if event != "nmi" and event != "irq" and event != "brk" { return {ok: false, kind: event} }
+   vector_kind = "irq"
+   if event == "nmi" { vector_kind = "nmi" }
+   vector = a2i_irq(d, vector_kind)
+   if vector <= 0 { return {ok: false, kind: event} }
+   old_pc = a2c_reg_get(d, "PC")
+   old_p = a2c_reg_get(d, "P")
+   pushed = a2c_push(d, int(old_pc / 256))
+   pushed = a2c_push(d, old_pc % 256) and pushed
+   if event == "brk" { a2c_flag_set(d, "B", true) }
+   pushed = a2c_push(d, a2c_reg_get(d, "P")) and pushed
+   if !pushed { return {ok: false, kind: event} }
+   a2c_flag_set(d, "I", true)
+   a2c_reg_set(d, "PC", vector)
+   return {ok: true, kind: event, vector: vector, saved_pc: old_pc, saved_p: old_p}
+F20 a2c_service d:any -> map ; выбрать и принять ожидающее устройство прерывания
+   nmi = a2i_reg_get(d, "io.irq.nmi")
+   reset = a2i_reg_get(d, "io.irq.reset")
+   irq = a2i_reg_get(d, "io.irq.irq") and !a2c_flag(d, "I")
+   priority = ck_eval(d, "a2_h_priority", {I0: nmi, I1: reset, I2: irq, I3: false}, {})
+   kind = "none"
+   if priority.get_or("S0", false) { kind = "nmi" }
+   if priority.get_or("S1", false) { kind = "reset" }
+   if priority.get_or("S2", false) { kind = "irq" }
+   if kind == "none" { return {ok: false, kind: kind} }
+   result = a2c_interrupt(d, kind)
+   if result.get_or("ok", false) { db_exec(d, "REPLACE INTO rita_a2_reg (name, val) VALUES (?, ?)", ["io.irq." + kind, 0]) }
+   return result
+F21 a2c_run d:any pc:int limit:int -> map ; выполнить программу до BRK, прерывания или предела шагов
+   a2c_reg_set(d, "PC", pc)
+   a2c_flag_set(d, "B", false)
+  steps = 0
+  trace = []
+   halted = false
+   while steps < limit and !halted {
+   service = a2c_service(d)
+   one = a2c_step(d)
+   trace.push(one)
+   steps = steps + 1
+   halted = one.get_or("halted", false) or a2c_flag(d, "B")
+   }
+    return {steps: steps, a: a2c_reg_get(d, "A"), x: a2c_reg_get(d, "X"), y: a2c_reg_get(d, "Y"), p: a2c_reg_get(d, "P"), pc: a2c_reg_get(d, "PC"), halted: halted, trace: trace}
+F22 a2c_trace rows:list -> str ; трасса процессора в компактной строке для ответа
+   out = []
+   for row in rows {
+   item = str(row.get_or("trace", ""))
+   if item != "" { out.push(item) }
+   }
+   return out.join(", ")
+F23 m_a2c_think ctx:map -> map ; живой вход процессора: загрузить hex и выполнить его настоящим циклом
+   dbp = str(ctx.get_or("db", ""))
+   if dbp == "" { return {} }
+   if !ctx.has("hex") and !ctx.has("pc") { return {} }
+   d = db_open(dbp)
+   hex = str(ctx.get_or("hex", ""))
+   pc = int(ctx.get_or("pc", 0))
+   limit = int(ctx.get_or("limit", 32))
+   if limit < 1 { return {} }
+   if hex != "" and !a2c_load(d, pc, hex) {
+   bad = db_query(d, "SELECT text FROM rita_a2_cpu_dialog WHERE id = ?", ["bad"])
+   if bad.len == 0 { return {} }
+   return {reply: str(bad[0]["text"]), note: "a2c.cpu", final: true}
+   }
+   result = a2c_run(d, pc, limit)
+   rows = db_query(d, "SELECT text FROM rita_a2_cpu_dialog WHERE id = ?", ["result"])
+   if rows.len == 0 { return result }
+   reply = str(rows[0]["text"])
+   reply = reply.replace("{a}", str(result.get_or("a", 0))).replace("{x}", str(result.get_or("x", 0))).replace("{y}", str(result.get_or("y", 0)))
+   reply = reply.replace("{pc}", str(result.get_or("pc", 0))).replace("{steps}", str(result.get_or("steps", 0))).replace("{trace}", F22(result.get_or("trace", [])))
+   return {reply: reply, note: "a2c.cpu", final: true, result: result}

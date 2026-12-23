@@ -1,0 +1,90 @@
+@ mind_analogy.php
+F1 an_parse text:str -> map ; примеры и вопрос в одной реплике (обучение в контексте, как few-shot у моделей): «кошка — животное, роза — растение, дуб — ?» или «кошка : животное = роза : ?» → {pairs, query}
+  t = text.replace(":", " — ").replace(" = ", ", ").replace("→", " — ").replace("->", " — ").replace(";", ",").trim()
+  pairs = []
+  q = ""
+  for part in t.split(",") {
+  p = str(part).trim()
+  if p.index(" — ") > 0 {
+  a = p.slice(0, p.index(" — ")).trim().lower()
+  b = p.slice(p.index(" — ") + 3, p.len).trim().lower().replace("?", "").trim()
+  if b == "" or b == "что" or b == "кто" { q = a } else { pairs.push([a, b]) }
+  }
+  }
+  if q == "" or pairs.len == 0 { return {} }
+  return {pairs: pairs, query: q}
+T F1("кошка — животное, роза — растение, дуб — ?") = {pairs: [["кошка", "животное"], ["роза", "растение"]], query: "дуб"}
+T F1("что такое север") = {}
+F2 an_id d:any w:str -> str ; понятие картины мира по слову (начальная форма, у кого больше связей)
+  m = rita_port("morph", {word: w})
+  for v in [w, str(m.get_or("lemma", w))] {
+  r = db_query(d, "SELECT id FROM rita_concept WHERE head = ? AND id LIKE 'obj:%' ORDER BY (SELECT count(*) FROM rita_relation WHERE subj = rita_concept.id) DESC LIMIT 1", [v])
+  if r.len > 0 { return str(r[0]["id"]) }
+  }
+  return ""
+F3 an_rels d:any a:str b:str -> list ; связи, которые ведут от a к b в картине мира: прямо или через род (до трёх ступеней is_a)
+  out = []
+  for r in db_query(d, "SELECT DISTINCT rel FROM rita_relation WHERE subj = ? AND obj = ?", [a, b]) { out.push(str(r["rel"])) }
+  cur = [a]
+  for step in 0..3 {
+  nx = []
+  for c in cur {
+  for r in db_query(d, "SELECT obj FROM rita_relation WHERE subj = ? AND rel = 'is_a'", [str(c)]) {
+  if str(r["obj"]) == b and out.join("|").index("is_a") < 0 { out.push("is_a") }
+  nx.push(str(r["obj"]))
+  }
+  }
+  cur = nx
+  }
+  return out
+F4 m_analogy ctx:map -> map ; модуль мышления стадии reply (обучение в контексте по примерам): общая для всех примеров связь картины мира применяется к вопросу; для рода — ближайший род вопроса из того же уровня, что у примеров
+  q0 = F1(str(ctx.get_or("text", "")))
+  if !q0.has("query") { return {} }
+  dbp = str(ctx.get_or("db", ""))
+  if dbp == "" { return {} }
+  d = db_open(dbp)
+  common = {}
+  first = true
+  for p in q0["pairs"] {
+  a = F2(d, str(p[0]))
+  b = F2(d, str(p[1]))
+  if a == "" or b == "" { return {} }
+  rs = F3(d, a, b)
+  nw = {}
+  for r in rs {
+  if first or common.has(r) { nw[r] = 1 }
+  }
+  common = nw
+  first = false
+  }
+  if common.len == 0 { return {reply: "Общей связи между примерами в моей картине мира не нашла — подскажи, по какому признаку они связаны.", note: "аналогия: нет связи"} }
+  qid = F2(d, str(q0["query"]))
+  if qid == "" { return {} }
+  rel = str(common.keys()[0])
+  if common.has("is_a") { rel = "is_a" }
+  ans = ""
+  if rel == "is_a" {
+  targets = {}
+  for p in q0["pairs"] { targets[F2(d, str(p[1]))] = 1 }
+  cur = [qid]
+  for step in 0..4 {
+  nx = []
+  for c in cur {
+  for r in db_query(d, "SELECT obj FROM rita_relation WHERE subj = ? AND rel = 'is_a' ORDER BY n", [str(c)]) {
+  if ans == "" and (targets.has(str(r["obj"])) or db_query(d, "SELECT 1 FROM rita_relation WHERE subj IN (SELECT obj FROM rita_relation WHERE subj = ? AND rel = 'is_a') AND rel = 'is_a' AND obj IN (SELECT obj FROM rita_relation WHERE subj = ? AND rel = 'is_a') LIMIT 1", [str(r["obj"]), F2(d, str(q0["pairs"][0][1]))]).len > 0) { ans = str(r["obj"]) }
+  nx.push(str(r["obj"]))
+  }
+  }
+  cur = nx
+  }
+  if ans == "" {
+  r = db_query(d, "SELECT obj FROM rita_relation WHERE subj = ? AND rel = 'is_a' ORDER BY n LIMIT 1", [qid])
+  if r.len > 0 { ans = str(r[0]["obj"]) }
+  }
+  } else {
+  r = db_query(d, "SELECT obj FROM rita_relation WHERE subj = ? AND rel = ? ORDER BY n LIMIT 1", [qid, rel])
+  if r.len > 0 { ans = str(r[0]["obj"]) }
+  }
+  if ans == "" { return {reply: "Связь поняла, но для «" + str(q0["query"]) + "» такой записи у меня нет.", note: "аналогия: нет ответа"} }
+  h = db_query(d, "SELECT head FROM rita_concept WHERE id = ?", [ans])
+  return {reply: str(q0["query"]) + " — " + str(h[0]["head"]) + ". Поняла по примерам: та же связь, что у них.", note: "аналогия: " + rel}

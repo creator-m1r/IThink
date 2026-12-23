@@ -1,0 +1,34 @@
+@ mind_reflect.php
+F1 rf_ask text:str -> str ; вопрос о себе самом собеседника: интересы — «что меня интересует», знание о нём — «что ты обо мне знаешь»
+  t = text.lower().replace("ё", "е")
+  if regex_find("(что|чем) меня (интересует|увлекает)|какие у меня интересы|чем я увлекаюсь", t) != "" { return "interests" }
+  if regex_find("что ты (знаешь|помнишь) (обо мне|про меня)|что ты (обо мне|про меня) (знаешь|помнишь)", t) != "" { return "about" }
+  return ""
+T F1("Что меня интересует?") = "interests"
+T F1("что ты обо мне знаешь") = "about"
+F2 rf_topics d:any person:str -> list ; рефлексия по памяти (по образцу Generative Agents: выводы высокого уровня из воспоминаний): самые весомые темы человека из профиля интересов — слово целиком из его реплик, по весу и редкости
+  out = []
+  if db_query(d, "SELECT name FROM sqlite_master WHERE name = 'rita_talk_interest'", []).len == 0 { return out }
+  for r in db_query(d, "SELECT stem, w FROM rita_talk_interest WHERE person = ? AND n >= 1 ORDER BY w DESC LIMIT 30", [person]) {
+  st = str(r["stem"])
+  if out.len < 6 and st.len >= 4 {
+  w = db_query(d, "SELECT text FROM rita_talk_said WHERE session = ? AND lower(text) LIKE ? LIMIT 1", [person.replace("person:", ""), "%" + st + "%"])
+  word = st
+  if w.len > 0 { word = regex_find(st + "[а-яё]*", str(w[0]["text"]).lower()) }
+  if word != "" and out.join("|").index(word) < 0 { out.push(word) }
+  }
+  }
+  return out
+F3 m_reflect ctx:map -> map ; модуль мышления стадии reply: «что меня интересует?» — темы из профиля; «что ты обо мне знаешь?» — к ответу ядра добавляются темы разговоров
+  k = F1(str(ctx.get_or("text", "")))
+  if k == "" { return {} }
+  dbp = str(ctx.get_or("db", ""))
+  if dbp == "" { return {} }
+  tp = F2(db_open(dbp), "person:" + str(ctx.get_or("session", "")))
+  if k == "interests" {
+  if tp.len == 0 { return {reply: "Пока мало знаю: мы говорили недолго. Расскажи, чем увлекаешься, — запомню.", note: "рефлексия: мало"} }
+  return {reply: "Судя по нашим разговорам, тебя интересует: " + tp.join(", ") + ".", note: "рефлексия: интересы"}
+  }
+  if tp.len == 0 { return {} }
+  r = str(ctx.get_or("reply", ""))
+  return {reply: r + " По разговорам вижу твои интересы: " + tp.join(", ") + ".", note: "рефлексия: дополнено"}

@@ -1,0 +1,9 @@
+{
+  "id": "q-ling-04",
+  "layer": "semantics",
+  "cases": [
+    {"text": "Кошка не поймала мышь.", "contains": ["ACT", "NEG", "кош"], "absent": ["MOD"]},
+    {"text": "Все птицы умеют летать?", "contains": ["QNT", "ALL", "птиц", "LIVING"], "absent": ["NEG"]},
+    {"text": "Наверное, завтра будет дождь.", "contains": ["MOD", "MAYBE", "WEATHER"], "absent": ["QNT"]}
+  ]
+}

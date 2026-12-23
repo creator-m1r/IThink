@@ -1,0 +1,185 @@
+@ mind_a2_prog.php
+A ck_eval
+
+F1 a2g_program d:any id:str -> map ; программа процессора: имя, адрес, hex-код и шаги из постоянной таблицы
+  ps = db_query(d, "SELECT id, name, address, code_hex, meaning FROM rita_a2_prog WHERE id = ?", [id])
+  if ps.len == 0 { return {} }
+  steps = []
+  for r in db_query(d, "SELECT ord, op, operand, note FROM rita_a2_prog_step WHERE program = ? ORDER BY ord", [id]) {
+  steps.push({ord: int(r["ord"]), op: str(r["op"]), operand: str(r["operand"]), note: str(r["note"])})
+  }
+  p = ps[0]
+  return {id: str(p["id"]), name: str(p["name"]), address: int(p["address"]), code_hex: str(p["code_hex"]), meaning: str(p["meaning"]), steps: steps}
+
+F2 a2g_reduce d:any id:str bits:list -> bool ; пропустить восемь сигналов через схему свёртки
+  ins = {}
+  names = ["A", "B", "C", "D", "E", "F", "G", "H"]
+  for i in 0..bits.len { ins[names[i]] = str(bits[i]) == "1" }
+  sig = ck_eval(d, id, ins, {})
+  return sig.get_or("Q", false) == true
+
+F3 a2g_relation d:any kind:str s:str p:str -> map ; A/E/I-суждение над двумя байтами признаков, все решения через схемы
+  if s.len != 8 or p.len != 8 { return {} }
+  meet = []
+  equal = []
+  for i in 0..8 {
+  a = str(s.slice(i, i + 1)) == "1"
+  b = str(p.slice(i, i + 1)) == "1"
+  x = ck_eval(d, "a2_g_bit_and", {A: a, B: b}, {})
+  y = ck_eval(d, "a2_g_bit_eq", {A: a, B: b}, {})
+  if x.get_or("Q", false) { meet.push("1") } else { meet.push("0") }
+  if y.get_or("Q", false) { equal.push("1") } else { equal.push("0") }
+  }
+  yes = false
+  if kind == "all" {
+  same = []
+  for i in 0..8 {
+  x = ck_eval(d, "a2_g_bit_eq", {A: str(meet[i]) == "1", B: str(s.slice(i, i + 1)) == "1"}, {})
+  if x.get_or("Q", false) { same.push("1") } else { same.push("0") }
+  }
+  yes = a2g_reduce(d, "a2_g_all", same)
+  }
+  if kind == "none" { yes = a2g_reduce(d, "a2_g_none", meet) }
+  if kind == "some" { yes = a2g_reduce(d, "a2_g_any", meet) }
+  if kind == "some_not" {
+  opposite = []
+  for i in 0..8 {
+  n = ck_eval(d, "a2_g_bit_not", {A: str(p.slice(i, i + 1)) == "1"}, {})
+  x = ck_eval(d, "a2_g_bit_and", {A: str(s.slice(i, i + 1)) == "1", B: n.get_or("Q", false) == true}, {})
+  if x.get_or("Q", false) { opposite.push("1") } else { opposite.push("0") }
+  }
+  meet = opposite
+  yes = a2g_reduce(d, "a2_g_any", opposite)
+  }
+  return {yes: yes, meet: meet.join(""), equal: equal.join("")}
+
+F4 a2g_barbara d:any minor:str middle:str major:str -> map ; Barbara: все средние есть большие и все малые есть средние
+  first = F3(d, "all", middle, major)
+  second = F3(d, "all", minor, middle)
+  conclusion = F3(d, "all", minor, major)
+  return {major: first, minor: second, conclusion: conclusion, yes: first.get_or("yes", false) and second.get_or("yes", false) and conclusion.get_or("yes", false)}
+
+F5 a2g_word_byte d:any word:str -> map ; слово понятия → байт восьми признаков из SQL
+  w = word.lower().replace("ё", "е").trim()
+  rows = db_query(d, "SELECT word, concept, bits FROM rita_a2_word WHERE word = ? OR alias = ? ORDER BY word LIMIT 1", [w, w])
+  if rows.len == 0 { return {} }
+  r = rows[0]
+  return {word: str(r["word"]), concept: str(r["concept"]), bits: str(r["bits"])}
+
+F6 a2g_phrase d:any text:str -> map ; процессор: выделить вид суждения и два или три слова понятия по таблице cues
+  low = text.lower().replace("ё", "е")
+  kind = ""
+  for c in db_query(d, "SELECT kind, cue FROM rita_a2_cue ORDER BY priority DESC, length(cue) DESC", []) {
+  cue = str(c["cue"])
+  matched = low.index(cue) >= 0
+  parts = cue.split(" ")
+  if !matched and parts.len == 2 {
+  first_at = low.index(str(parts[0]))
+  second_at = low.index(str(parts[1]))
+  matched = first_at >= 0 and second_at > first_at
+  }
+  if matched { kind = str(c["kind"]); break }
+  }
+  first = ""
+  second = ""
+  third = ""
+  p1 = 100000
+  p2 = 100000
+  p3 = 100000
+  for r in db_query(d, "SELECT word, alias FROM rita_a2_word ORDER BY length(word) DESC", []) {
+  w = str(r["word"])
+  a = str(r["alias"])
+  at = low.index(w)
+  if at < 0 and a != "" { at = low.index(a) }
+  if at >= 0 and at < p1 { third = second; p3 = p2; second = first; p2 = p1; first = w; p1 = at }
+  else if at >= 0 and at < p2 { third = second; p3 = p2; second = w; p2 = at }
+  else if at >= 0 and at < p3 { third = w; p3 = at }
+  }
+  words = [first, second]
+  if third != "" { words.push(third) }
+  if kind == "" or first == "" or second == "" { return {} }
+  return {kind: kind, words: words}
+
+F7 a2g_say d:any key:str -> str ; ответ и короткая строка регистров находятся в данных
+  rows = db_query(d, "SELECT text FROM rita_a2_say WHERE id = ? LIMIT 1", [key])
+  if rows.len == 0 { return "" }
+  return str(rows[0]["text"])
+
+F8 a2g_run d:any program:str s:str p:str middle:str -> map ; выполнить шаги программы из SQL и вернуть Z,N,C,V,I,B,D
+  steps = db_query(d, "SELECT ord, op, operand FROM rita_a2_prog_step WHERE program = ? ORDER BY ord", [program])
+  if steps.len == 0 { return {} }
+  meet = ""
+  compared = false
+  yes = false
+  branch = false
+  calls = true
+  trace = []
+  for step in steps {
+  op = str(step["op"])
+  operand = str(step["operand"])
+  if op == "AND" {
+  relation = "some"
+  if operand == "S,NOT P" { relation = "some_not" }
+  r = F3(d, relation, s, p)
+  meet = str(r.get_or("meet", ""))
+  trace.push(str(step["ord"]) + ":AND=" + meet)
+  }
+  if op == "CMP" {
+  r = {}
+  if operand == "S" { r = F3(d, "all", meet, s) }
+  if operand == "0" { r = F3(d, "all", meet, "00000000") }
+  compared = r.get_or("yes", false) == true
+  trace.push(str(step["ord"]) + ":CMP=" + str(int(compared)))
+  }
+  if op == "BNE" {
+  yes = !compared
+  branch = true
+  trace.push(str(step["ord"]) + ":BNE=" + str(int(yes)))
+  }
+  if op == "BEQ" {
+  yes = compared
+  branch = true
+  trace.push(str(step["ord"]) + ":BEQ=" + str(int(yes)))
+  }
+  if op == "JSR" {
+  child = F8(d, operand, s, p, middle)
+  calls = calls and child.get_or("yes", false) == true
+  trace.push(str(step["ord"]) + ":JSR=" + operand + ":" + str(int(child.get_or("yes", false))))
+  }
+  if op == "RTS" {
+  yes = calls
+  branch = true
+  trace.push(str(step["ord"]) + ":RTS=" + str(int(yes)))
+  }
+  }
+  if !branch { return {} }
+  flags = {Z: yes, N: !yes, C: yes, V: false, I: true, B: true, D: false}
+  fs = "Z=" + str(int(flags["Z"])) + " N=" + str(int(flags["N"])) + " C=" + str(int(flags["C"])) + " V=" + str(int(flags["V"])) + " I=" + str(int(flags["I"])) + " B=" + str(int(flags["B"])) + " D=" + str(int(flags["D"]))
+  return {yes: yes, meet: meet, flags: flags, registers: "A=" + s + " X=" + p + " Y=" + middle + " P=" + fs, trace: trace}
+
+F9 m_a2g_think ctx:map -> map ; живой вход «процессор: все кошки есть животные?» → байты, программа, регистры и флаги
+  dbp = str(ctx.get_or("db", ""))
+  if dbp == "" { return {} }
+  d = db_open(dbp)
+  text = str(ctx.get_or("text", ""))
+  q = a2g_phrase(d, text)
+  if q.len == 0 { return {} }
+  ws = q["words"]
+  left = a2g_word_byte(d, str(ws[0]))
+  right = a2g_word_byte(d, str(ws[1]))
+  if left.len == 0 or right.len == 0 { return {} }
+  kind = str(q["kind"])
+  program = kind + "_is"
+  if kind == "not_all" { program = "not_all_is" }
+  if kind == "barbara" { program = "barbara" }
+  middle = ""
+  if program == "barbara" and ws.len > 2 {
+  middle = str(a2g_word_byte(d, str(ws[1]))["bits"])
+  right = a2g_word_byte(d, str(ws[2]))
+  }
+  run = F8(d, program, str(left["bits"]), str(right["bits"]), middle)
+  if run.len == 0 { return {} }
+  key = kind + ".no"
+  if run.get_or("yes", false) { key = kind + ".yes" }
+  reply = a2g_say(d, key).replace("{s}", str(ws[0])).replace("{p}", str(ws[ws.len - 1])).replace("{a}", str(left["bits"])).replace("{b}", str(right["bits"])).replace("{r}", str(run["registers"]))
+  return {reply: reply, program: a2g_program(d, program), words: [left, right], registers: str(run["registers"]), flags: run["flags"], trace: "PLA>FETCH>" + program + ">" + run.get_or("trace", []).join(">").replace(":", "=") + ">Z" + str(int(run.get_or("yes", false))), final: true}

@@ -1,0 +1,111 @@
+-- Город, задача 110: общественные учреждения, элементы уличной сети и городские территории.
+-- Новые понятия размещены в dom:society.city; события, история и параметры этой задачей не добавляются.
+-- Метка строк — source = 'world:city/110'. Договор данных — Rita/docs/24-WORLD-DOMAINS.md, раздел 7.
+-- Сведения: Большая российская энциклопедия; СП 42.13330.2016; Правила дорожного движения Российской Федерации.
+
+DELETE FROM rita_concept WHERE source = 'world:city/110';
+DELETE FROM rita_relation WHERE source = 'world:city/110';
+DELETE FROM rita_essence WHERE source = 'world:city/110';
+DELETE FROM rita_domain_member WHERE source = 'world:city/110';
+
+REPLACE INTO rita_concept (id, class, head, mods, tail, gender, status, source, rev, note_ru) VALUES
+  ('obj:kindergarten', 'object', 'сад', 'детский', '', 'm', 'kb', 'world:city/110', 'kb', NULL),
+  ('obj:clinic', 'object', 'поликлиника', '', '', 'f', 'kb', 'world:city/110', 'kb', NULL),
+  ('obj:city_block', 'object', 'квартал', 'городской', '', 'm', 'kb', 'world:city/110', 'kb', NULL),
+  ('obj:city_quarter', 'object', 'квартал', 'жилой городской', '', 'm', 'kb', 'world:city/110', 'kb', NULL),
+  ('obj:land_plot', 'object', 'участок', 'земельный', '', 'm', 'kb', 'world:city/110', 'kb', NULL),
+  ('obj:carriageway', 'object', 'часть', '', 'дорога:gen_sg', 'f', 'kb', 'world:city/110', 'kb', NULL),
+  ('obj:traffic_lane', 'object', 'полоса', '', 'движение:gen_sg', 'f', 'kb', 'world:city/110', 'kb', NULL),
+  ('obj:traffic_sign', 'object', 'знак', 'дорожный', '', 'm', 'kb', 'world:city/110', 'kb', NULL),
+  ('obj:street_network', 'object', 'сеть', 'уличный', '', 'f', 'kb', 'world:city/110', 'kb', NULL),
+  ('obj:transport_route', 'object', 'маршрут', 'транспортный', '', 'm', 'kb', 'world:city/110', 'kb', NULL),
+  ('obj:public_toilet', 'object', 'туалет', 'общественный', '', 'm', 'kb', 'world:city/110', 'kb', NULL),
+  ('obj:cemetery', 'object', 'кладбище', '', '', 'n', 'kb', 'world:city/110', 'kb', NULL),
+  ('obj:memorial', 'object', 'мемориал', '', '', 'm', 'kb', 'world:city/110', 'kb', NULL),
+  ('obj:recreation_area', 'object', 'зона', 'рекреационный', '', 'f', 'kb', 'world:city/110', 'kb', NULL),
+  ('obj:urban_agriculture', 'object', 'земледелие', 'городской', '', 'n', 'kb', 'world:city/110', 'kb', NULL),
+  ('obj:rain_garden', 'object', 'сад', 'дождевой', '', 'm', 'kb', 'world:city/110', 'kb', NULL),
+  ('obj:stormwater_drain', 'object', 'водоотвод', 'ливневый', '', 'm', 'kb', 'world:city/110', 'kb', NULL),
+  ('obj:utility_tunnel', 'object', 'тоннель', 'инженерный', '', 'm', 'kb', 'world:city/110', 'kb', NULL);
+
+REPLACE INTO rita_relation (subj, rel, obj, qty, n, status, source, rev) VALUES
+  ('obj:kindergarten', 'is_a', 'obj:building', NULL, 1, 'kb', 'world:city/110', 'kb'),
+  ('obj:clinic', 'is_a', 'obj:building', NULL, 1, 'kb', 'world:city/110', 'kb'),
+  ('obj:city_block', 'is_a', 'obj:place', NULL, 1, 'kb', 'world:city/110', 'kb'),
+  ('obj:city_quarter', 'is_a', 'obj:place', NULL, 1, 'kb', 'world:city/110', 'kb'),
+  ('obj:land_plot', 'is_a', 'obj:place', NULL, 1, 'kb', 'world:city/110', 'kb'),
+  ('obj:carriageway', 'is_a', 'obj:building_part', NULL, 1, 'kb', 'world:city/110', 'kb'),
+  ('obj:traffic_lane', 'is_a', 'obj:building_part', NULL, 1, 'kb', 'world:city/110', 'kb'),
+  ('obj:traffic_sign', 'is_a', 'obj:thing', NULL, 1, 'kb', 'world:city/110', 'kb'),
+  ('obj:street_network', 'is_a', 'obj:network', NULL, 1, 'kb', 'world:city/110', 'kb'),
+  ('obj:transport_route', 'is_a', 'obj:notion', NULL, 1, 'kb', 'world:city/110', 'kb'),
+  ('obj:public_toilet', 'is_a', 'obj:building', NULL, 1, 'kb', 'world:city/110', 'kb'),
+  ('obj:cemetery', 'is_a', 'obj:place', NULL, 1, 'kb', 'world:city/110', 'kb'),
+  ('obj:memorial', 'is_a', 'obj:artifact', NULL, 1, 'kb', 'world:city/110', 'kb'),
+  ('obj:recreation_area', 'is_a', 'obj:place', NULL, 1, 'kb', 'world:city/110', 'kb'),
+  ('obj:urban_agriculture', 'is_a', 'obj:activity', NULL, 1, 'kb', 'world:city/110', 'kb'),
+  ('obj:rain_garden', 'is_a', 'obj:place', NULL, 1, 'kb', 'world:city/110', 'kb'),
+  ('obj:stormwater_drain', 'is_a', 'obj:building_part', NULL, 1, 'kb', 'world:city/110', 'kb'),
+  ('obj:utility_tunnel', 'is_a', 'obj:building_part', NULL, 1, 'kb', 'world:city/110', 'kb'),
+  ('obj:city', 'has_part', 'obj:kindergarten', NULL, 56, 'kb', 'world:city/110', 'kb'),
+  ('obj:city', 'has_part', 'obj:clinic', NULL, 57, 'kb', 'world:city/110', 'kb'),
+  ('obj:city', 'has_part', 'obj:city_block', NULL, 58, 'kb', 'world:city/110', 'kb'),
+  ('obj:city', 'has_part', 'obj:city_quarter', NULL, 59, 'kb', 'world:city/110', 'kb'),
+  ('obj:city', 'has_part', 'obj:land_plot', NULL, 60, 'kb', 'world:city/110', 'kb'),
+  ('obj:city', 'has_part', 'obj:carriageway', NULL, 61, 'kb', 'world:city/110', 'kb'),
+  ('obj:city', 'has_part', 'obj:traffic_lane', NULL, 62, 'kb', 'world:city/110', 'kb'),
+  ('obj:city', 'has_part', 'obj:road_marking', NULL, 63, 'kb', 'world:city/110', 'kb'),
+  ('obj:city', 'has_part', 'obj:traffic_sign', NULL, 64, 'kb', 'world:city/110', 'kb'),
+  ('obj:city', 'has_part', 'obj:street_network', NULL, 65, 'kb', 'world:city/110', 'kb'),
+  ('obj:city', 'has_part', 'obj:transport_route', NULL, 66, 'kb', 'world:city/110', 'kb'),
+  ('obj:city', 'has_part', 'obj:public_toilet', NULL, 67, 'kb', 'world:city/110', 'kb'),
+  ('obj:city', 'has_part', 'obj:cemetery', NULL, 68, 'kb', 'world:city/110', 'kb'),
+  ('obj:city', 'has_part', 'obj:memorial', NULL, 69, 'kb', 'world:city/110', 'kb'),
+  ('obj:city', 'has_part', 'obj:recreation_area', NULL, 70, 'kb', 'world:city/110', 'kb'),
+  ('obj:city', 'has_part', 'obj:urban_agriculture', NULL, 71, 'kb', 'world:city/110', 'kb'),
+  ('obj:city', 'has_part', 'obj:rain_garden', NULL, 72, 'kb', 'world:city/110', 'kb'),
+  ('obj:city', 'has_part', 'obj:stormwater_drain', NULL, 73, 'kb', 'world:city/110', 'kb'),
+  ('obj:city', 'has_part', 'obj:construction_site', NULL, 74, 'kb', 'world:city/110', 'kb'),
+  ('obj:city', 'has_part', 'obj:utility_tunnel', NULL, 75, 'kb', 'world:city/110', 'kb');
+
+REPLACE INTO rita_essence (concept, n, kind, rel, obj, note_ru, source) VALUES
+  ('obj:kindergarten', 1, 'essential', 'is_a', 'obj:building', 'детский сад — учреждение и здание, где дети дошкольного возраста находятся под присмотром и получают развитие', 'world:city/110 — Большая российская энциклопедия, статья «Дошкольное образование»'),
+  ('obj:clinic', 1, 'essential', 'is_a', 'obj:building', 'поликлиника — медицинское учреждение, где принимают пациентов без круглосуточного пребывания', 'world:city/110 — Большая российская энциклопедия, статья «Поликлиника»'),
+  ('obj:city_block', 1, 'essential', 'is_a', 'obj:place', 'городской квартал — часть застроенной территории, ограниченная улицами или проездами', 'world:city/110 — СП 42.13330.2016'),
+  ('obj:city_quarter', 1, 'essential', 'is_a', 'obj:place', 'жилой городской квартал — часть города с жилыми домами и обслуживающими их объектами', 'world:city/110 — СП 42.13330.2016'),
+  ('obj:land_plot', 1, 'essential', 'is_a', 'obj:place', 'земельный участок — часть земной поверхности с установленными границами', 'world:city/110 — Земельный кодекс Российской Федерации'),
+  ('obj:carriageway', 1, 'essential', 'is_a', 'obj:building_part', 'часть дороги — проезжая часть дороги, предназначенная для движения безрельсовых транспортных средств', 'world:city/110 — Правила дорожного движения Российской Федерации'),
+  ('obj:traffic_lane', 1, 'essential', 'is_a', 'obj:building_part', 'полоса движения — продольная полоса проезжей части, ширина которой достаточна для движения одного ряда автомобилей', 'world:city/110 — Правила дорожного движения Российской Федерации'),
+  ('obj:traffic_sign', 1, 'essential', 'is_a', 'obj:thing', 'дорожный знак — графическое обозначение, сообщающее участникам движения правило, предупреждение или направление', 'world:city/110 — Правила дорожного движения Российской Федерации'),
+  ('obj:street_network', 1, 'essential', 'is_a', 'obj:network', 'уличная сеть — совокупность улиц, дорог и проездов, соединяющих части города', 'world:city/110 — СП 42.13330.2016'),
+  ('obj:transport_route', 1, 'essential', 'is_a', 'obj:notion', 'транспортный маршрут — установленный путь движения транспортного средства между остановками', 'world:city/110 — Большая российская энциклопедия, статья «Городской транспорт»'),
+  ('obj:public_toilet', 1, 'essential', 'is_a', 'obj:building', 'общественный туалет — помещение или небольшое здание санитарного назначения, доступное посетителям', 'world:city/110 — СП 42.13330.2016'),
+  ('obj:cemetery', 1, 'essential', 'is_a', 'obj:place', 'кладбище — специально отведённая территория для погребения умерших', 'world:city/110 — Большая российская энциклопедия, статья «Кладбище»'),
+  ('obj:memorial', 1, 'essential', 'is_a', 'obj:artifact', 'мемориал — сооружение или комплекс сооружений в память о человеке или событии', 'world:city/110 — Большая российская энциклопедия, статья «Мемориал»'),
+  ('obj:recreation_area', 1, 'essential', 'is_a', 'obj:place', 'рекреационная зона — территория для отдыха, прогулок и восстановления сил', 'world:city/110 — СП 42.13330.2016'),
+  ('obj:urban_agriculture', 1, 'essential', 'is_a', 'obj:activity', 'городское земледелие — выращивание растений и получение сельскохозяйственной продукции в городе', 'world:city/110 — Продовольственная и сельскохозяйственная организация ООН, Urban agriculture'),
+  ('obj:rain_garden', 1, 'essential', 'is_a', 'obj:place', 'дождевой сад — озеленённое понижение, которое собирает и постепенно впитывает дождевую воду', 'world:city/110 — учебник по устойчивому управлению ливневыми стоками'),
+  ('obj:stormwater_drain', 1, 'essential', 'is_a', 'obj:building_part', 'ливневый водоотвод — система сооружений для сбора и отвода дождевой и талой воды', 'world:city/110 — СП 32.13330.2018'),
+  ('obj:utility_tunnel', 1, 'essential', 'is_a', 'obj:building_part', 'инженерный тоннель — подземное сооружение для размещения и обслуживания городских сетей', 'world:city/110 — СП 31.13330.2021');
+
+REPLACE INTO rita_domain_member (domain, concept, source) VALUES
+  ('dom:society.city', 'obj:kindergarten', 'world:city/110'),
+  ('dom:society.city', 'obj:clinic', 'world:city/110'),
+  ('dom:society.city', 'obj:city_block', 'world:city/110'),
+  ('dom:society.city', 'obj:city_quarter', 'world:city/110'),
+  ('dom:society.city', 'obj:land_plot', 'world:city/110'),
+  ('dom:society.city', 'obj:carriageway', 'world:city/110'),
+  ('dom:society.city', 'obj:traffic_lane', 'world:city/110'),
+  ('dom:society.city', 'obj:road_marking', 'world:city/110'),
+  ('dom:society.city', 'obj:traffic_sign', 'world:city/110'),
+  ('dom:society.city', 'obj:street_network', 'world:city/110'),
+  ('dom:society.city', 'obj:transport_route', 'world:city/110'),
+  ('dom:society.city', 'obj:public_toilet', 'world:city/110'),
+  ('dom:society.city', 'obj:cemetery', 'world:city/110'),
+  ('dom:society.city', 'obj:memorial', 'world:city/110'),
+  ('dom:society.city', 'obj:recreation_area', 'world:city/110'),
+  ('dom:society.city', 'obj:urban_agriculture', 'world:city/110'),
+  ('dom:society.city', 'obj:rain_garden', 'world:city/110'),
+  ('dom:society.city', 'obj:stormwater_drain', 'world:city/110'),
+  ('dom:society.city', 'obj:construction_site', 'world:city/110'),
+  ('dom:society.city', 'obj:utility_tunnel', 'world:city/110');

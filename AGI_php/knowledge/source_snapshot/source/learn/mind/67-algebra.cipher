@@ -1,0 +1,259 @@
+@ mind_algebra.php
+A tc_all
+A un_r
+F1 al_term s:str -> map ; одна часть уравнения → коэффициенты {x2, x, y, c}: члены через + и −, множитель перед x², x, y (пусто — 1, «−» — −1); чужое — {err}
+  out = {x2: 0.0, x: 0.0, y: 0.0, c: 0.0}
+  t = s.replace("--", "+").replace("+-", "-").replace("-", "+-")
+  for p in t.split("+") {
+  m = str(p).replace("*", "")
+  if m != "" {
+  if regex_find("^-?[0-9.]*(x\\^2|x|y)?$", m) == "" { return {err: m} }
+  k = "c"
+  co = m
+  if regex_find("x\\^2$", m) != "" {
+  k = "x2"
+  co = m.slice(0, m.len - 3)
+  } else {
+  if regex_find("[xy]$", m) != "" {
+  k = m.slice(m.len - 1, m.len)
+  co = m.slice(0, m.len - 1)
+  }
+  }
+  v = 0.0
+  if co == "" { v = 1.0 } else {
+  if co == "-" { v = -1.0 } else { v = float(co) }
+  }
+  out[k] = float(out[k]) + v
+  }
+  }
+  return out
+T F1("2x^2-3x+1") = {x2: 2.0, x: -3.0, y: 0.0, c: 1.0}
+T F1("-x+4y-7") = {x2: 0.0, x: -1.0, y: 4.0, c: -7.0}
+F2 al_eqs text:str -> list ; уравнения из реплики: знаки к одному виду (х → x, у → y, ² → ^2, − → -), разделители систем «;», «, », « и »; каждое — коэффициенты «левая минус правая»
+  t = " " + text.lower().replace("х", "x").replace("²", "^2").replace("−", "-").replace("–", "-").replace("**", "^").replace("·", "*") + " "
+  t = t.replace("у", "y")
+  for sep in [";", ", ", " и ", "\n"] { t = t.replace(sep, "§") }
+  t = t.replace(" ", "")
+  out = []
+  for e in tc_all("[-+0-9xy.,^*]+=[-+0-9xy.,^*]+", t) {
+  ps = str(e).replace(",", ".").split("=")
+  a = F1(str(ps[0]))
+  b = F1(str(ps[1]))
+  if a.has("err") or b.has("err") { return [] }
+  out.push({x2: float(a["x2"]) - float(b["x2"]), x: float(a["x"]) - float(b["x"]), y: float(a["y"]) - float(b["y"]), c: float(a["c"]) - float(b["c"])})
+  }
+  return out
+T F2("реши: x^2 - 5x + 6 = 0") = [{x2: 1.0, x: -5.0, y: 0.0, c: 6.0}]
+T F2("2x + 3у = 7; x - у = 1") = [{x2: 0.0, x: 2.0, y: 3.0, c: -7.0}, {x2: 0.0, x: 1.0, y: -1.0, c: -1.0}]
+F3 al_solve es:list -> str ; решение: линейное, квадратное (дискриминант, комплексные корни), система двух линейных (Крамер); каждый корень проверяется подстановкой
+  if es.len == 1 and float(es[0]["y"]) == 0.0 {
+  a = float(es[0]["x2"])
+  b = float(es[0]["x"])
+  c = float(es[0]["c"])
+  if a == 0.0 {
+  if b == 0.0 {
+  if c == 0.0 { return "Верно при любом x." }
+  return "Решений нет: получается " + un_r(c) + " = 0."
+  }
+  x = 0.0 - c / b
+  return "Линейное уравнение: x = " + un_r(x) + ". Проверка подстановкой: " + un_r(b * x + c) + " = 0."
+  }
+  d = b * b - 4.0 * a * c
+  s = "Квадратное уравнение: дискриминант D = " + un_r(d)
+  if d > 0.0 {
+  x1 = (0.0 - b - sqrt(d)) / (2.0 * a)
+  x2 = (0.0 - b + sqrt(d)) / (2.0 * a)
+  if x1 > x2 {
+  q = x1
+  x1 = x2
+  x2 = q
+  }
+  return s + ", два корня: x₁ = " + un_r(x1) + ", x₂ = " + un_r(x2) + ". Проверка: " + un_r(a * x1 * x1 + b * x1 + c) + " и " + un_r(a * x2 * x2 + b * x2 + c) + "; по Виету x₁ + x₂ = " + un_r(x1 + x2) + ", x₁·x₂ = " + un_r(x1 * x2) + "."
+  }
+  if d == 0.0 {
+  x = 0.0 - b / (2.0 * a)
+  return s + ", один корень: x = " + un_r(x) + ". Проверка: " + un_r(a * x * x + b * x + c) + " = 0."
+  }
+  re = 0.0 - b / (2.0 * a)
+  im = sqrt(0.0 - d) / (2.0 * a)
+  if im < 0.0 { im = 0.0 - im }
+  return s + " < 0 — действительных корней нет; комплексные: x = " + un_r(re) + " ± " + un_r(im) + "i."
+  }
+  if es.len == 2 and float(es[0]["x2"]) == 0.0 and float(es[1]["x2"]) == 0.0 {
+  a1 = float(es[0]["x"])
+  b1 = float(es[0]["y"])
+  c1 = 0.0 - float(es[0]["c"])
+  a2 = float(es[1]["x"])
+  b2 = float(es[1]["y"])
+  c2 = 0.0 - float(es[1]["c"])
+  det = a1 * b2 - a2 * b1
+  if det == 0.0 {
+  if a1 * c2 - a2 * c1 == 0.0 and c1 * b2 - c2 * b1 == 0.0 { return "Система имеет бесконечно много решений: уравнения равносильны." }
+  return "Система не имеет решений: прямые параллельны."
+  }
+  x = (c1 * b2 - c2 * b1) / det
+  y = (a1 * c2 - a2 * c1) / det
+  return "Система (метод Крамера, определитель " + un_r(det) + "): x = " + un_r(x) + ", y = " + un_r(y) + ". Проверка: " + un_r(a1 * x + b1 * y) + " = " + un_r(c1) + ", " + un_r(a2 * x + b2 * y) + " = " + un_r(c2) + "."
+  }
+  return ""
+T F3([{x2: 1.0, x: -5.0, y: 0.0, c: 6.0}]) = "Квадратное уравнение: дискриминант D = 1, два корня: x₁ = 2, x₂ = 3. Проверка: 0 и 0; по Виету x₁ + x₂ = 5, x₁·x₂ = 6."
+F4 al_num s:str -> float ; число из записи с запятой или точкой
+  return float(s.replace(",", ".").replace(" ", ""))
+F5 al_percent text:str -> str ; проценты: N% от M; сколько процентов A от B; на сколько процентов A больше / меньше B; увеличить / уменьшить на N%; сложный процент — вклад под N% на K лет
+  t = text.lower().replace("ё", "е").replace(" процентов", "%").replace(" процента", "%").replace(" процент", "%").replace(" %", "%")
+  n = "([0-9]+([.,][0-9]+)?)"
+  m = regex_find(n + " под " + n + "%( годовых)? на [0-9]+ (лет|год|года)", t)
+  if m != "" {
+  xs = tc_all("[0-9]+([.,][0-9]+)?", m)
+  x = F4(str(xs[0]))
+  p = F4(str(xs[1]))
+  k = int(str(xs[xs.len - 1]))
+  v = x
+  for i in 0..k { v = v * (1.0 + p / 100.0) }
+  return "Сложный процент: " + un_r(x) + " · (1 + " + un_r(p) + "/100)^" + str(k) + " = " + un_r(round(v * 100.0) / 100.0) + " (прирост " + un_r(round((v - x) * 100.0) / 100.0) + ")."
+  }
+  m = regex_find("на сколько% " + n + " (больше|меньше) " + n, t)
+  if m != "" {
+  xs = tc_all("[0-9]+([.,][0-9]+)?", m)
+  a = F4(str(xs[0]))
+  b = F4(str(xs[1]))
+  if b == 0.0 { return "От нуля проценты не считаются." }
+  return un_r(a) + " отличается от " + un_r(b) + " на " + un_r((a - b) / b * 100.0) + "% (от " + un_r(b) + " как от 100%)."
+  }
+  m = regex_find("сколько% (составляет |это |занимает )?" + n + " от " + n, t)
+  if m != "" {
+  xs = tc_all("[0-9]+([.,][0-9]+)?", m)
+  a = F4(str(xs[0]))
+  b = F4(str(xs[1]))
+  if b == 0.0 { return "От нуля проценты не считаются." }
+  return un_r(a) + " от " + un_r(b) + " — это " + un_r(a / b * 100.0) + "%."
+  }
+  m = regex_find("(увелич[а-я]*|прибав[а-я]*|уменьш[а-я]*|сниз[а-я]*|скинь|скидк[а-я]*) " + n + " на " + n + "%", t)
+  if m == "" { m = regex_find(n + " (плюс|минус|\\+|-) " + n + "%", t) }
+  if m != "" {
+  xs = tc_all("[0-9]+([.,][0-9]+)?", m)
+  x = F4(str(xs[0]))
+  p = F4(str(xs[1]))
+  sg = 1.0
+  if regex_find("уменьш|сниз|скин|скидк|минус|-", m) != "" { sg = -1.0 }
+  return un_r(x) + " → " + un_r(x * (1.0 + sg * p / 100.0)) + " (" + un_r(x * p / 100.0) + " — это " + un_r(p) + "%)."
+  }
+  m = regex_find(n + "% от " + n, t)
+  if m != "" {
+  xs = tc_all("[0-9]+([.,][0-9]+)?", m)
+  p = F4(str(xs[0]))
+  x = F4(str(xs[1]))
+  return un_r(p) + "% от " + un_r(x) + " = " + un_r(x * p / 100.0) + "."
+  }
+  return ""
+T F5("сколько будет 15% от 200?") = "15% от 200 = 30."
+T F5("сколько процентов составляет 30 от 120") = "30 от 120 — это 25%."
+F6 al_prime n:int -> bool ; простое ли число: деление на 2, 3 и числа вида 6k ± 1 до корня
+  if n < 2 { return false }
+  if n < 4 { return true }
+  if n % 2 == 0 or n % 3 == 0 { return false }
+  i = 5
+  while i * i <= n {
+  if n % i == 0 or n % (i + 2) == 0 { return false }
+  i = i + 6
+  }
+  return true
+T F6(97) = true
+T F6(91) = false
+F7 al_factor n:int -> list ; разложение на простые множители перебором делителей до корня
+  out = []
+  x = n
+  d = 2
+  while d * d <= x {
+  while x % d == 0 {
+  out.push(d)
+  x = int(x / d)
+  }
+  d = d + 1
+  }
+  if x > 1 { out.push(x) }
+  return out
+T F7(360) = [2, 2, 2, 3, 3, 5]
+F8 al_gcd a:int b:int -> int ; наибольший общий делитель — алгоритм Евклида
+  x = a
+  y = b
+  while y != 0 {
+  r = x % y
+  x = y
+  y = r
+  }
+  return x
+T F8(84, 36) = 12
+F9 al_nt text:str -> str ; теория чисел: разложение на множители, простота, НОД и НОК, факториал, число Фибоначчи, делители
+  t = text.lower().replace("ё", "е")
+  ns = tc_all("[0-9]+", t)
+  if ns.len == 0 { return "" }
+  n = int(str(ns[0]))
+  if regex_find("множител|разлож", t) != "" {
+  if n < 2 { return "Раскладывают числа от 2." }
+  fs = F7(n)
+  if fs.len == 1 { return str(n) + " — простое число, раскладывается только на само себя." }
+  return str(n) + " = " + fs.join(" · ") + "."
+  }
+  if regex_find("прост", t) != "" {
+  if F6(n) { return "Да, " + str(n) + " — простое число." }
+  if n < 2 { return "Нет: простые числа начинаются с 2." }
+  return "Нет, " + str(n) + " — составное: " + str(n) + " = " + F7(n).join(" · ") + "."
+  }
+  if regex_find("нод|наибольш[а-я]* общ", t) != "" and ns.len >= 2 {
+  g = n
+  for x in ns { g = F8(g, int(str(x))) }
+  return "НОД(" + ns.join(", ") + ") = " + str(g) + " (алгоритм Евклида)."
+  }
+  if regex_find("нок|наименьш[а-я]* общ", t) != "" and ns.len >= 2 {
+  l = n
+  for x in ns { l = int(l / F8(l, int(str(x)))) * int(str(x)) }
+  return "НОК(" + ns.join(", ") + ") = " + str(l) + "."
+  }
+  if regex_find("факториал|[0-9]+!", t) != "" {
+  if n > 20 { return "Факториал " + str(n) + " больше 20! не помещается в целое число без потери точности; 20! = 2432902008176640000." }
+  f = 1
+  for i in 1..n + 1 { f = f * i }
+  return str(n) + "! = " + str(f) + "."
+  }
+  if regex_find("фибоначч", t) != "" {
+  if n > 90 { return "Числа Фибоначчи после 90-го не помещаются в целое число без потери точности." }
+  a = 0
+  b = 1
+  for i in 0..n {
+  c = a + b
+  a = b
+  b = c
+  }
+  return str(n) + "-е число Фибоначчи: " + str(a) + " (F₀ = 0, F₁ = 1)."
+  }
+  if regex_find("делител", t) != "" {
+  if n > 100000000 { return "Делители ищу для чисел до ста миллионов." }
+  ds = []
+  for i in 1..n + 1 {
+  if i * i <= n and n % i == 0 {
+  ds.push(i)
+  }
+  }
+  out = []
+  for d in ds { out.push(int(d)) }
+  k = ds.len - 1
+  while k >= 0 {
+  q = int(n / int(ds[k]))
+  if q != int(ds[k]) { out.push(q) }
+  k = k - 1
+  }
+  return "Делители " + str(n) + " (" + str(out.len) + "): " + out.join(", ") + "."
+  }
+  return ""
+T F9("разложи 360 на простые множители") = "360 = 2 · 2 · 2 · 3 · 3 · 5."
+T F9("НОД 84 и 36") = "НОД(84, 36) = 12 (алгоритм Евклида)."
+T F9("делители числа 12") = "Делители 12 (6): 1, 2, 3, 4, 6, 12."
+F10 m_algebra ctx:map -> map ; модуль мышления стадии reply (математика программой, с проверкой подстановкой — как Program-of-Thought и самопроверка у моделей)
+  text = str(ctx.get_or("text", ""))
+  r = ""
+  if regex_find("=", text) != "" and regex_find("(?i)[xхyу]", text) != "" { r = F3(F2(text)) }
+  if r == "" and regex_find("%|процент", text) != "" { r = F5(text) }
+  if r == "" { r = F9(text) }
+  if r == "" { return {} }
+  return {reply: r, note: "математика"}

@@ -1,0 +1,142 @@
+@ mind_ling_r_poetics.php
+A lp_stress_info
+A lp_is_clitic
+
+F1 lr_tropes d:any text:str -> list ; найти тропы и фигуры по признакам текста из SQL, вернуть доказательства
+  normalized = str(text).lower().replace("ё", "е")
+  out = []
+  if normalized.trim() == "" { return out }
+  for row in db_query(d, "SELECT id, layer, name, pattern, condition, effect, example, counter, source FROM rita_ling_r_trope ORDER BY id", []) {
+  if regex_find(str(row["pattern"]), normalized) == "" { continue }
+  out.push({id: str(row["id"]), layer: str(row["layer"]), name: str(row["name"]), condition: str(row["condition"]), effect: str(row["effect"]), example: str(row["example"]), counter: str(row["counter"]), source: str(row["source"])})
+  }
+  return out
+T F1("", "") = []
+T F1("", "   ") = []
+
+F3 lr_meter d:any line:str -> map ; стихотворный размер (Томашевский, Гаспаров): ударения слов — из слоя p (lp_stress_info; служебные односложные — безударные клитики); односложные знаменательные, многосложные предлоги (в стихе обычно безударны: передо мной) и слова с неоднозначным ударением (красоты) не учитываются; строка подходит размеру, если ударения многосложных слов падают на сильные места схемы (пропуск ударения на сильном месте — пиррихий — допустим); выбирается размер, которому подходит больше строк, при равенстве — с меньшим числом пропущенных сильных мест
+  text = str(line).lower().replace("ё", "е").replace("\r", "")
+  if text.trim() == "" { return {meter: "unknown", pattern: "", syllables: 0, known: false} }
+  line_patterns = []
+  pattern = ""
+  syllables = 0
+  known = true
+  for raw_line in text.split("\n") {
+  line_pattern = ""
+  for token in str(raw_line).replace(",", " ").replace(".", " ").replace("!", " ").replace("?", " ").replace(";", " ").replace(":", " ").replace("—", " ").replace("-", " ").split(" ") {
+  word = str(token).trim()
+  if word == "" { continue }
+  vowels = 0
+  for ch in word.chars() { if "аеёиоуыэюя".index(ch) >= 0 { vowels = vowels + 1 } }
+  if vowels == 0 { continue }
+  if vowels == 1 {
+  if lp_is_clitic(d, word) { line_pattern = line_pattern + "0" } else { line_pattern = line_pattern + "x" }
+  syllables = syllables + 1
+  continue
+  }
+  info = lp_stress_info(d, word, 0)
+  stress = int(info.get_or("position", 0))
+  if str(info.get_or("basis", "")) == "default" { known = false }
+  free = str(info.get_or("source", "")) == "ambiguous"
+  for r in rita_port("word", {word: word}) { if str(r.get_or("pos", "")).upper() == "PREP" { free = true } }
+  if free {
+  i = 1
+  while i <= vowels { line_pattern = line_pattern + "x"; i = i + 1 }
+  syllables = syllables + vowels
+  continue
+  }
+  i = 1
+  while i <= vowels { if i == stress { line_pattern = line_pattern + "1" } else { line_pattern = line_pattern + "0" }; i = i + 1 }
+  syllables = syllables + vowels
+  }
+  if line_pattern != "" { line_patterns.push(line_pattern); if pattern != "" { pattern = pattern + "|" }; pattern = pattern + line_pattern }
+  }
+  if line_patterns.len < 2 { return {meter: "unknown", pattern: pattern, syllables: syllables, known: known} }
+  best = "unknown"
+  best_fit = 0
+  best_miss = 1000000
+  for row in db_query(d, "SELECT name, stress_pattern FROM rita_ling_r_meter ORDER BY priority DESC, id", []) {
+  base = str(row["stress_pattern"])
+  if base == "" { continue }
+  fit = 0
+  miss = 0
+  for current in line_patterns {
+  ok = true
+  for i in 0..current.len {
+  actual = str(current.slice(i, i + 1))
+  expected = str(base.slice(i % base.len, (i % base.len) + 1))
+  if actual == "1" and expected == "0" { ok = false }
+  if expected == "1" and actual == "0" { miss = miss + 1 }
+  }
+  if ok { fit = fit + 1 }
+  }
+  if fit > best_fit or (fit == best_fit and fit > 0 and miss < best_miss) { best = str(row["name"]); best_fit = fit; best_miss = miss }
+  }
+  if best_fit * 2 < line_patterns.len { best = "unknown" }
+  return {meter: best, pattern: pattern, syllables: syllables, known: known, votes: best_fit, lines: line_patterns.len}
+T F3("", "") = {meter: "unknown", pattern: "", syllables: 0, known: false}
+T F3("", "   ") = {meter: "unknown", pattern: "", syllables: 0, known: false}
+
+F4 lr_rhyme d:any text:str -> map ; определить схему конечной рифмы строк, сохраняя неопределённость без словаря ударений
+  lines = str(text).split("\n")
+  endings = []
+  for line in lines {
+  words = str(line).lower().replace("ё", "е").replace(",", " ").replace(".", " ").replace("!", " ").replace("?", " ").trim().split(" ")
+  last = ""
+  for word in words { if str(word).trim() != "" { last = str(word).trim() } }
+  if last == "" { continue }
+  chars = last.chars()
+  ending = last
+  if chars.len >= 2 { ending = chars.slice(chars.len - 2, chars.len).join("") }
+  endings.push(ending)
+  }
+  if endings.len < 2 { return {scheme: "", endings: endings, known: false} }
+  scheme = []
+  labels = {}
+  next = 0
+  alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+  for ending in endings {
+  key = str(ending)
+  if labels.has(key) == false { labels[key] = alphabet.slice(next, next + 1); next = next + 1 }
+  scheme.push(str(labels[key]))
+  }
+  rows = db_query(d, "SELECT name, condition, effect FROM rita_ling_r_rhyme WHERE id = ?", ["rhyme.end"])
+  name = "концевая рифма"
+  condition = "совпадает конечный фрагмент двух или более строк"
+  effect = "звуковой повтор связывает строки"
+  if rows.len > 0 { name = str(rows[0]["name"]); condition = str(rows[0]["condition"]); effect = str(rows[0]["effect"]) }
+  return {name: name, condition: condition, effect: effect, scheme: scheme.join(""), endings: endings, known: true}
+T F4("", "") = {scheme: "", endings: [], known: false}
+T F4("", "дом") = {scheme: "", endings: ["ом"], known: false}
+
+F5 lr_stanza d:any text:str -> map ; определить строфу по числу непустых строк и правилам композиции
+  lines = str(text).split("\n")
+  count = 0
+  for line in lines { if str(line).trim() != "" { count = count + 1 } }
+  if count < 2 { return {name: "строфа без установленного типа", line_count: count, known: false} }
+  rows = db_query(d, "SELECT name, condition, effect FROM rita_ling_r_stanza WHERE line_count = ?", [count])
+  if rows.len == 0 { return {name: "строфа без установленного типа", line_count: count, known: false} }
+  return {name: str(rows[0]["name"]), line_count: count, condition: str(rows[0]["condition"]), effect: str(rows[0]["effect"]), known: true}
+T F5("", "") = {name: "строфа без установленного типа", line_count: 0, known: false}
+T F5("", "одна") = {name: "строфа без установленного типа", line_count: 1, known: false}
+
+F6 lr_poetics_code d:any unit:map -> list ; выдать строки TRP, MTR и POE для размера, рифмы и строфы
+  text = str(unit.get_or("text", ""))
+  label = str(unit.get_or("label", "s1"))
+  out = []
+  for trope in F1(d, text) { out.push(label + ": TRP " + str(trope["name"]) + ", " + str(trope["effect"])) }
+  line_count = 0
+  for candidate in text.split("\n") { if str(candidate).trim() != "" { line_count = line_count + 1 } }
+  if str(unit.get_or("kind", "")) == "line" or line_count >= 2 {
+  meter = F3(d, text)
+  if str(meter["meter"]) != "unknown" { out.push(label + ": MTR " + str(meter["meter"]) + ", " + str(meter["pattern"])) }
+  }
+  if str(unit.get_or("kind", "")) == "text" or str(unit.get_or("kind", "")) == "stanza" {
+  rhyme = F4(d, text)
+  if rhyme["known"] { out.push(label + ": POE рифма, " + str(rhyme["scheme"])) }
+  stanza = F5(d, text)
+  if stanza["known"] { out.push(label + ": POE " + str(stanza["name"]) + ", " + str(stanza["line_count"])) }
+  }
+   return out
+T F6("", {text: "", label: "s1", kind: "sentence"}) = []
+T F6("", {text: " ", label: "s2", kind: "line"}) = []

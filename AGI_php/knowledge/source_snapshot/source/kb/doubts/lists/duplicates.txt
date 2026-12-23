@@ -1,0 +1,16 @@
+# Понятия с одинаковым именем у разных дорожек (дубли на слияние, D-281r, 02.11.2026)
+учебный группа: obj:study_group, obj:student_group
+дорожный знак: obj:traffic_sign, obj:road_sign
+контактный коррозия: obj:contact_corrosion, obj:galvanic_corrosion
+лестничный марш: obj:construction_stair_flight, obj:stair_flight
+механический обработка: obj:mechanical_processing, obj:material_machining
+червячный передача: obj:worm_drive, obj:worm_transmission
+пешеходный переход: obj:crosswalk, obj:pedestrian_crossing
+генеральный план: obj:master_plan, obj:construction_site_plan
+механический привод: obj:mechanical_drive, obj:mechanical_actuator
+качественный признак: obj:qualitative_trait, obj:qualitative_variable
+количественный признак: obj:quantitative_trait, obj:quantitative_variable
+социальный роль: obj:role_social, obj:social_role
+болтовой соединение: obj:bolt_joint, obj:steel_bolted_joint
+сварной соединение: obj:weld_joint, obj:steel_welded_joint
+электрический фильтр: obj:electrical_filter, obj:filter_circuit

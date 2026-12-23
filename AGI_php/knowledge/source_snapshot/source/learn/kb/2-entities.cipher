@@ -1,0 +1,28 @@
+@ kb_entities.php
+F1 e_fetch kind:str cls:str minlinks:int prop:str -> list ; известные люди (по роду занятий — поэт, писатель, физик, математик, философ, космонавт, композитор, художник, изобретатель, химик, учёный, журналист, политик, монарх, режиссёр, актёр, певец, футболист, военный, преподаватель), страны, города из Викиданных (CC0): русское название, описание, страна и регион (для мест)
+  q = "SELECT ?label ?desc ?country ?region ?n WHERE { ?item wdt:" + prop + " wd:" + cls + "; wikibase:sitelinks ?n. FILTER(?n > " + str(minlinks) + ") ?item rdfs:label ?label FILTER(lang(?label)=\"ru\") ?item schema:description ?desc FILTER(lang(?desc)=\"ru\") OPTIONAL { ?item wdt:P17 ?c. ?c rdfs:label ?country FILTER(lang(?country)=\"ru\") } OPTIONAL { ?item wdt:P131 ?r. ?r rdfs:label ?region FILTER(lang(?region)=\"ru\") } } LIMIT 20000"
+  j = json_decode(http_get("https://query.wikidata.org/sparql?format=json&query=" + url_encode(q)))
+  if j == nil { return [] }
+  out = []
+  for b in j["results"]["bindings"] {
+  out.push({label: str(b["label"]["value"]), desc: str(b["desc"]["value"]), country: str(b.get_or("country", {}).get_or("value", "")), region: str(b.get_or("region", {}).get_or("value", "")), n: int(b["n"]["value"]), kind: kind})
+  }
+  return out
+F2 e_import path:str -> str ; локальная память Риты о людях и местах: таблица entity (название, описание, вид, страна, регион, известность); отвечает она из неё сама, без сети
+  g = db_open(path)
+  db_exec(g, "CREATE TABLE IF NOT EXISTS entity (label TEXT, lower TEXT, descr TEXT, kind TEXT, country TEXT, region TEXT, n INTEGER, PRIMARY KEY (lower, kind))", [])
+  cnt = {}
+  specs = [["страна", "Q6256", 30, "P31"], ["город", "Q5119", 20, "P31"], ["город", "Q1549591", 25, "P31"], ["город", "Q515", 60, "P31"]]
+  for occ in ["Q49757", "Q36180", "Q169470", "Q170790", "Q4964182", "Q11631", "Q36834", "Q1028181", "Q205375", "Q593644", "Q901", "Q1930187", "Q82955", "Q116", "Q2526255", "Q33999", "Q177220", "Q937857", "Q189290", "Q1622272"] {
+  specs.push(["человек", occ, 40, "P106"])
+  }
+  for spec in specs {
+  rows = F1(str(spec[0]), str(spec[1]), int(spec[2]), str(spec[3]))
+  db_exec(g, "BEGIN", [])
+  for e in rows {
+  db_exec(g, "INSERT INTO entity (label, lower, descr, kind, country, region, n) VALUES (?, ?, ?, ?, ?, ?, ?) ON CONFLICT (lower, kind) DO UPDATE SET n = max(n, excluded.n)", [e["label"], str(e["label"]).lower(), e["desc"], e["kind"], e["country"], e["region"], e["n"]])
+  }
+  db_exec(g, "COMMIT", [])
+  cnt[str(spec[0]) + " " + str(spec[1]) + ">" + str(spec[2])] = rows.len
+  }
+  return json_encode(cnt)

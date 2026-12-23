@@ -1,0 +1,107 @@
+-- Ботаника: дополнительные части листа, корня, стебля, хвойных и споровых растений.
+-- Метка строк — source = 'world:botany/380'.
+-- Источники: Большая российская энциклопедия, статьи «Лист», «Корень», «Стебель», «Хвойные», «Папоротники», «Мхи».
+
+DELETE FROM rita_concept WHERE source = 'world:botany/380';
+DELETE FROM rita_relation WHERE source = 'world:botany/380';
+DELETE FROM rita_essence WHERE source = 'world:botany/380';
+DELETE FROM rita_domain_member WHERE source = 'world:botany/380';
+
+REPLACE INTO rita_concept (id, class, head, mods, tail, gender, status, source, rev, note_ru) VALUES
+  ('obj:petiole', 'object', 'черешок', '', '', 'm', 'kb', 'world:botany/380', 'kb', NULL),
+  ('obj:lamina', 'object', 'пластинка', 'листовая', '', 'f', 'kb', 'world:botany/380', 'kb', NULL),
+  ('obj:root_apex', 'object', 'верхушка', 'корневая', '', 'f', 'kb', 'world:botany/380', 'kb', NULL),
+  ('obj:root_zone', 'object', 'зона', 'корневая', '', 'f', 'kb', 'world:botany/380', 'kb', NULL),
+  ('obj:internode', 'object', 'междоузлие', '', '', 'n', 'kb', 'world:botany/380', 'kb', NULL),
+  ('obj:stem_node', 'object', 'узел', 'стеблевой', '', 'm', 'kb', 'world:botany/380', 'kb', NULL),
+  ('obj:thorn', 'object', 'шип', '', '', 'm', 'kb', 'world:botany/380', 'kb', NULL),
+  ('obj:starch_grain', 'object', 'зерно', 'крахмальное', '', 'n', 'kb', 'world:botany/380', 'kb', NULL),
+  ('obj:resin_duct', 'object', 'канал', 'смоляной', '', 'm', 'kb', 'world:botany/380', 'kb', NULL),
+  ('obj:needle_leaf', 'object', 'хвоя', '', '', 'f', 'kb', 'world:botany/380', 'kb', NULL),
+  ('obj:male_cone', 'object', 'шишка', 'мужская', '', 'f', 'kb', 'world:botany/380', 'kb', NULL),
+  ('obj:female_cone', 'object', 'шишка', 'женская', '', 'f', 'kb', 'world:botany/380', 'kb', NULL),
+  ('obj:spore_bearing_leaf', 'object', 'лист', 'спороносный', '', 'm', 'kb', 'world:botany/380', 'kb', NULL),
+  ('obj:rhizoid', 'object', 'ризоид', '', '', 'm', 'kb', 'world:botany/380', 'kb', NULL),
+  ('obj:leaf_base', 'object', 'основание', 'листовое', '', 'n', 'kb', 'world:botany/380', 'kb', NULL);
+
+REPLACE INTO rita_relation (subj, rel, obj, qty, n, status, source, rev) VALUES
+  ('obj:petiole', 'is_a', 'obj:plant_organ', NULL, 1, 'kb', 'world:botany/380', 'kb'),
+  ('obj:petiole', 'part_of', 'obj:leaf', NULL, 1, 'kb', 'world:botany/380', 'kb'),
+  ('obj:lamina', 'is_a', 'obj:plant_organ', NULL, 1, 'kb', 'world:botany/380', 'kb'),
+  ('obj:lamina', 'part_of', 'obj:leaf', NULL, 1, 'kb', 'world:botany/380', 'kb'),
+  ('obj:root_apex', 'is_a', 'obj:plant_organ', NULL, 1, 'kb', 'world:botany/380', 'kb'),
+  ('obj:root_apex', 'part_of', 'obj:root', NULL, 1, 'kb', 'world:botany/380', 'kb'),
+  ('obj:root_zone', 'is_a', 'obj:plant_organ', NULL, 1, 'kb', 'world:botany/380', 'kb'),
+  ('obj:root_zone', 'part_of', 'obj:root', NULL, 1, 'kb', 'world:botany/380', 'kb'),
+  ('obj:internode', 'is_a', 'obj:plant_organ', NULL, 1, 'kb', 'world:botany/380', 'kb'),
+  ('obj:internode', 'part_of', 'obj:stem', NULL, 1, 'kb', 'world:botany/380', 'kb'),
+  ('obj:stem_node', 'is_a', 'obj:plant_organ', NULL, 1, 'kb', 'world:botany/380', 'kb'),
+  ('obj:stem_node', 'part_of', 'obj:stem', NULL, 1, 'kb', 'world:botany/380', 'kb'),
+  ('obj:thorn', 'is_a', 'obj:plant_organ', NULL, 1, 'kb', 'world:botany/380', 'kb'),
+  ('obj:thorn', 'part_of', 'obj:stem', NULL, 1, 'kb', 'world:botany/380', 'kb'),
+  ('obj:starch_grain', 'is_a', 'obj:material', NULL, 1, 'kb', 'world:botany/380', 'kb'),
+  ('obj:starch_grain', 'part_of', 'obj:plant', NULL, 1, 'kb', 'world:botany/380', 'kb'),
+  ('obj:resin_duct', 'is_a', 'obj:tissue', NULL, 1, 'kb', 'world:botany/380', 'kb'),
+  ('obj:resin_duct', 'part_of', 'obj:pine', NULL, 1, 'kb', 'world:botany/380', 'kb'),
+  ('obj:needle_leaf', 'is_a', 'obj:plant_organ', NULL, 1, 'kb', 'world:botany/380', 'kb'),
+  ('obj:needle_leaf', 'part_of', 'obj:pine', NULL, 1, 'kb', 'world:botany/380', 'kb'),
+  ('obj:needle_leaf', 'part_of', 'obj:spruce', NULL, 2, 'kb', 'world:botany/380', 'kb'),
+  ('obj:male_cone', 'is_a', 'obj:plant_organ', NULL, 1, 'kb', 'world:botany/380', 'kb'),
+  ('obj:male_cone', 'part_of', 'obj:pine', NULL, 1, 'kb', 'world:botany/380', 'kb'),
+  ('obj:female_cone', 'is_a', 'obj:plant_organ', NULL, 1, 'kb', 'world:botany/380', 'kb'),
+  ('obj:female_cone', 'part_of', 'obj:pine', NULL, 1, 'kb', 'world:botany/380', 'kb'),
+  ('obj:spore_bearing_leaf', 'is_a', 'obj:plant_organ', NULL, 1, 'kb', 'world:botany/380', 'kb'),
+  ('obj:spore_bearing_leaf', 'part_of', 'obj:fern', NULL, 1, 'kb', 'world:botany/380', 'kb'),
+  ('obj:rhizoid', 'is_a', 'obj:plant_organ', NULL, 1, 'kb', 'world:botany/380', 'kb'),
+  ('obj:rhizoid', 'part_of', 'obj:moss', NULL, 1, 'kb', 'world:botany/380', 'kb'),
+  ('obj:leaf_base', 'is_a', 'obj:plant_organ', NULL, 1, 'kb', 'world:botany/380', 'kb'),
+  ('obj:leaf_base', 'part_of', 'obj:leaf', NULL, 1, 'kb', 'world:botany/380', 'kb');
+
+REPLACE INTO rita_essence (concept, n, kind, rel, obj, note_ru, source) VALUES
+  ('obj:petiole', 1, 'essential', 'is_a', 'obj:plant_organ', 'черешок — часть листа, которая соединяет листовую пластинку со стеблем', 'world:botany/380'),
+  ('obj:petiole', 2, 'fact', 'fact', '', 'По черешку проходят проводящие пучки листа.', 'world:botany/380'),
+  ('obj:lamina', 1, 'essential', 'is_a', 'obj:plant_organ', 'листовая пластинка — расширенная плоская часть листа, в которой обычно происходит фотосинтез', 'world:botany/380'),
+  ('obj:lamina', 2, 'fact', 'fact', '', 'Листовая пластинка улавливает свет и обменивается газами.', 'world:botany/380'),
+  ('obj:root_apex', 1, 'essential', 'is_a', 'obj:plant_organ', 'корневая верхушка — концевой участок корня, в котором находится зона роста', 'world:botany/380'),
+  ('obj:root_apex', 2, 'fact', 'fact', '', 'Корневую верхушку защищает корневой чехлик.', 'world:botany/380'),
+  ('obj:root_zone', 1, 'essential', 'is_a', 'obj:plant_organ', 'корневая зона — участок корня с определённым строением и функцией', 'world:botany/380'),
+  ('obj:root_zone', 2, 'fact', 'fact', '', 'В зоне всасывания корня находятся корневые волоски.', 'world:botany/380'),
+  ('obj:internode', 1, 'essential', 'is_a', 'obj:plant_organ', 'междоузлие — участок стебля между двумя соседними узлами', 'world:botany/380'),
+  ('obj:internode', 2, 'fact', 'fact', '', 'Длина междоузлий влияет на расстояние между листьями.', 'world:botany/380'),
+  ('obj:stem_node', 1, 'essential', 'is_a', 'obj:plant_organ', 'стеблевой узел — участок стебля, от которого отходят листья или боковые побеги', 'world:botany/380'),
+  ('obj:stem_node', 2, 'fact', 'fact', '', 'В узлах стебля могут находиться растительные почки.', 'world:botany/380'),
+  ('obj:thorn', 1, 'essential', 'is_a', 'obj:plant_organ', 'шип — острый вырост растения, который может защищать его от поедания', 'world:botany/380'),
+  ('obj:thorn', 2, 'fact', 'fact', '', 'Шипы встречаются на стеблях некоторых кустарников.', 'world:botany/380'),
+  ('obj:starch_grain', 1, 'essential', 'is_a', 'obj:material', 'крахмальное зерно — частица запаса крахмала внутри растительной клетки', 'world:botany/380'),
+  ('obj:starch_grain', 2, 'fact', 'fact', '', 'Крахмальные зёрна особенно многочисленны в клубнях и семенах.', 'world:botany/380'),
+  ('obj:resin_duct', 1, 'essential', 'is_a', 'obj:tissue', 'смоляной канал — полость в ткани растения, в которой накапливается смола', 'world:botany/380'),
+  ('obj:resin_duct', 2, 'fact', 'fact', '', 'Смоляные каналы характерны для многих хвойных растений.', 'world:botany/380'),
+  ('obj:needle_leaf', 1, 'essential', 'is_a', 'obj:plant_organ', 'хвоя — узкий игловидный или чешуевидный лист хвойного растения', 'world:botany/380'),
+  ('obj:needle_leaf', 2, 'fact', 'fact', '', 'Хвоя уменьшает испарение воды по сравнению с широкой листовой пластинкой.', 'world:botany/380'),
+  ('obj:male_cone', 1, 'essential', 'is_a', 'obj:plant_organ', 'мужская шишка — спороносный орган хвойного растения, образующий пыльцу', 'world:botany/380'),
+  ('obj:male_cone', 2, 'fact', 'fact', '', 'Мужские шишки обычно мельче женских шишек.', 'world:botany/380'),
+  ('obj:female_cone', 1, 'essential', 'is_a', 'obj:plant_organ', 'женская шишка — орган хвойного растения, на чешуях которого развиваются семязачатки', 'world:botany/380'),
+  ('obj:female_cone', 2, 'fact', 'fact', '', 'После опыления женская шишка может одревеснеть.', 'world:botany/380'),
+  ('obj:spore_bearing_leaf', 1, 'essential', 'is_a', 'obj:plant_organ', 'спороносный лист — лист папоротника, на котором образуются спорангии', 'world:botany/380'),
+  ('obj:spore_bearing_leaf', 2, 'fact', 'fact', '', 'Спорангии папоротника часто собраны группами на нижней стороне листа.', 'world:botany/380'),
+  ('obj:rhizoid', 1, 'essential', 'is_a', 'obj:plant_organ', 'ризоид — нитевидный вырост мха, который прикрепляет растение к субстрату', 'world:botany/380'),
+  ('obj:rhizoid', 2, 'fact', 'fact', '', 'Ризоиды мхов не являются настоящими корнями.', 'world:botany/380'),
+  ('obj:leaf_base', 1, 'essential', 'is_a', 'obj:plant_organ', 'листовое основание — нижняя часть листа, которой лист прикрепляется к стеблю', 'world:botany/380'),
+  ('obj:leaf_base', 2, 'fact', 'fact', '', 'У некоторых растений листовое основание охватывает стебель.', 'world:botany/380');
+
+REPLACE INTO rita_domain_member (domain, concept, source) VALUES
+  ('dom:science.biology.botany', 'obj:petiole', 'world:botany/380'),
+  ('dom:science.biology.botany', 'obj:lamina', 'world:botany/380'),
+  ('dom:science.biology.botany', 'obj:root_apex', 'world:botany/380'),
+  ('dom:science.biology.botany', 'obj:root_zone', 'world:botany/380'),
+  ('dom:science.biology.botany', 'obj:internode', 'world:botany/380'),
+  ('dom:science.biology.botany', 'obj:stem_node', 'world:botany/380'),
+  ('dom:science.biology.botany', 'obj:thorn', 'world:botany/380'),
+  ('dom:science.biology.botany', 'obj:starch_grain', 'world:botany/380'),
+  ('dom:science.biology.botany', 'obj:resin_duct', 'world:botany/380'),
+  ('dom:science.biology.botany', 'obj:needle_leaf', 'world:botany/380'),
+  ('dom:science.biology.botany', 'obj:male_cone', 'world:botany/380'),
+  ('dom:science.biology.botany', 'obj:female_cone', 'world:botany/380'),
+  ('dom:science.biology.botany', 'obj:spore_bearing_leaf', 'world:botany/380'),
+  ('dom:science.biology.botany', 'obj:rhizoid', 'world:botany/380'),
+  ('dom:science.biology.botany', 'obj:leaf_base', 'world:botany/380');

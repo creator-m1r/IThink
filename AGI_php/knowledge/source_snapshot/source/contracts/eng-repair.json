@@ -1,0 +1,63 @@
+{
+  "name": "eng.repair",
+  "version": 1,
+  "provider": "RitaDesignRepair::repair",
+  "area": "решатели",
+  "consumers": [
+    "RitaChiefEngineer"
+  ],
+  "about": "Трёхуровневый ремонт отказов конструкции. Уровень 1 (f7-1-1): совместный конус эластичностей по рядам сортамента — логарифмические чувствительности нарушенных предельных состояний к управляемым переменным (правила — rita_repair_elasticity), обратный шаг r = util^(-1/p), проверка зажатых соседних ограничений и выбор следующего номера профиля, диаметра вала или шага по ряду. Выход — уровень ремонта (1|2|3|0), исправленный кандидат и след ходов; если ряд исчерпан, честный level 0 и next_level 2. Доказательство несовместности ТЗ (proof_infeasible) заводит f7-1-4.",
+  "shape": {
+    "type": "object",
+    "fields": {
+      "schema": {
+        "type": "string"
+      },
+      "level": {
+        "type": "int"
+      },
+      "patched_candidate": {
+        "type": "object",
+        "nullable": true
+      },
+      "proof_infeasible": {
+        "type": "object",
+        "nullable": true
+      },
+      "next_level": {
+        "type": "int",
+        "nullable": true
+      },
+      "moves": {
+        "type": "list",
+        "items": {
+          "type": "any"
+        }
+      },
+      "cone": {
+        "type": "object"
+      },
+      "notes": {
+        "type": "list",
+        "items": {
+          "type": "string"
+        }
+      },
+      "elasticities": {
+        "type": "list",
+        "items": {
+          "type": "any"
+        }
+      }
+    },
+    "optional": [
+      "patched_candidate",
+      "proof_infeasible",
+      "next_level",
+      "moves",
+      "cone",
+      "notes",
+      "elasticities"
+    ]
+  }
+}

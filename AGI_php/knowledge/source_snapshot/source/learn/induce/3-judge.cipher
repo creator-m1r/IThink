@@ -1,0 +1,137 @@
+@ induce_judge.cc
+A ind_fires
+A ind_body_narrows
+F1 ind_body_text body:list -> str ; тело правила одной строкой: литералы через « & » (так же записаны правила людей)
+  return body.join(" & ")
+T F1(["end:а", "last:v"]) = "end:а & last:v"
+F2 ind_body_of s:str -> list ; строка тела → список литералов
+  out = []
+  for x in s.split("&") {
+  if x.trim() != "" { out.push(x.trim()) }
+  }
+  return out
+T F2("end:а & last:v") = ["end:а", "last:v"]
+F3 ind_status pe:int ne:int conf:float cprec:float cmin:int -> str ; сортировка правила по отложенной проверке (слова, которых правило не видело): подтверждено — покрыло не меньше cmin, точность не ниже cprec и уверенность по обучению от 0,7; опровергнуто — покрыло не меньше cmin и точность ниже ½; иначе — гипотеза
+  if pe + ne >= cmin {
+  pr = float(pe) / float(pe + ne)
+  if pr >= cprec and conf >= 0.7 { return "confirmed" }
+  if pr < 0.5 { return "refuted" }
+  }
+  return "hypothesis"
+T F3(5, 0, 0.9, 0.8, 2) = "confirmed"
+T F3(0, 3, 0.9, 0.8, 2) = "refuted"
+T F3(1, 0, 0.9, 0.8, 2) = "hypothesis"
+F4 ind_deps rules:list -> list ; связи правил: «уточняет» — тело строго уже тела правила того же класса; «исключение» — тело строго уже тела правила другого класса (частное перекрывает общее)
+  out = []
+  for i in 0..rules.len {
+  for j in 0..rules.len {
+  if i != j and ind_body_narrows(rules[i]["body"], rules[j]["body"]) and !ind_body_narrows(rules[j]["body"], rules[i]["body"]) {
+  kind = "narrows"
+  if str(rules[i]["cls"]) != str(rules[j]["cls"]) { kind = "except" }
+  out.push({from: i, to: j, kind: kind})
+  }
+  }
+  }
+  return out
+F5 ind_mrank m:str -> int ; сила совпадения с правилом людей: то же — 4, противоречие — 3, шире — 2, уже — 1, нет — 0
+  if m == "same" { return 4 }
+  if m == "conflict" { return 3 }
+  if m == "broader" { return 2 }
+  if m == "narrower" { return 1 }
+  return 0
+T F5("same") = 4
+T F5("") = 0
+F6 ind_human hum:list rules:list rows:list minsup:int -> list ; сверка с правилами людей: правило людей проверяется на словах (держится — покрыло не меньше minsup и точность от 0,8; слабое; не встретилось) и ищется у Риты — то же тело и класс, уже (частный случай), шире (обобщение), то же тело с другим классом (противоречие); ничего — пропущено
+  out = []
+  for h in hum {
+  hb = F2(str(h["body"]))
+  hc = str(h["cls"])
+  p = 0
+  n = 0
+  for r in rows {
+  if ind_fires(hb, r["lits"]) {
+  if str(r["cls"]) == hc { p += 1 } else { n += 1 }
+  }
+  }
+  truth = "unseen"
+  if p + n > 0 {
+  truth = "weak"
+  if p >= minsup and float(p) / float(p + n) >= 0.8 { truth = "holds" }
+  }
+  match = "missed"
+  rid = -1
+  best = 0
+  for i in 0..rules.len {
+  rb = rules[i]["body"]
+  same = ind_body_narrows(rb, hb) and ind_body_narrows(hb, rb)
+  m = ""
+  if str(rules[i]["cls"]) == hc {
+  if same {
+  m = "same"
+  } else {
+  if ind_body_narrows(rb, hb) {
+  m = "narrower"
+  } else {
+  if ind_body_narrows(hb, rb) { m = "broader" }
+  }
+  }
+  } else {
+  if same { m = "conflict" }
+  }
+  if F5(m) > best {
+  best = F5(m)
+  match = m
+  rid = i
+  }
+  }
+  out.push({id: str(h["id"]), cls: hc, body: str(h["body"]), p: p, n: n, truth: truth, match: match, rule: rid})
+  }
+  return out
+F7 ind_next_run db:str task:str -> int ; временная база правил (не постоянная память): таблицы правил, истории, связей и прогонов; → номер нового прогона задачи
+  d = db_open(db)
+  db_exec(d, "CREATE TABLE IF NOT EXISTS rita_ind_rule (task TEXT, id TEXT, cls TEXT, body TEXT, say TEXT, p INTEGER, n INTEGER, conf REAL, w REAL, pe INTEGER, ne INTEGER, status TEXT, human TEXT, first_run INTEGER, last_run INTEGER, PRIMARY KEY (task, id))", [])
+  db_exec(d, "CREATE TABLE IF NOT EXISTS rita_ind_hist (task TEXT, id TEXT, run INTEGER, event TEXT, p INTEGER, n INTEGER, conf REAL, w REAL, status TEXT)", [])
+  db_exec(d, "CREATE TABLE IF NOT EXISTS rita_ind_dep (task TEXT, id TEXT, dep TEXT, kind TEXT, run INTEGER)", [])
+  db_exec(d, "CREATE TABLE IF NOT EXISTS rita_ind_run (task TEXT, run INTEGER, report TEXT, PRIMARY KEY (task, run))", [])
+  r = db_query(d, "SELECT COALESCE(MAX(run), 0) AS m FROM rita_ind_run WHERE task = ?", [task])
+  return int(r[0]["m"]) + 1
+F8 ind_save db:str task:str run:int rules:list -> map ; сохранить правила прогона с историей: нового правила не было — «new», изменились случаи, вес или статус — «changed», иначе — «same»; правило прежних прогонов, которого нет теперь, — «gone», статус «retired»; → счёт событий
+  d = db_open(db)
+  ev = {changed: 0, same: 0, gone: 0}
+  ev["new"] = 0
+  seen = {}
+  db_exec(d, "BEGIN", [])
+  for r in rules {
+  id = str(r["id"])
+  seen[id] = true
+  old = db_query(d, "SELECT p, n, w, status, first_run FROM rita_ind_rule WHERE task = ? AND id = ?", [task, id])
+  e = "new"
+  first = run
+  if old.len > 0 {
+  first = int(old[0]["first_run"])
+  e = "same"
+  if int(old[0]["p"]) != int(r["p"]) or int(old[0]["n"]) != int(r["n"]) or str(old[0]["status"]) != str(r["status"]) or abs(float(old[0]["w"]) - float(r["w"])) > 0.0001 { e = "changed" }
+  }
+  ev[e] = int(ev[e]) + 1
+  db_exec(d, "REPLACE INTO rita_ind_rule (task, id, cls, body, say, p, n, conf, w, pe, ne, status, human, first_run, last_run) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", [task, id, str(r["cls"]), str(r["body_text"]), str(r["say"]), int(r["p"]), int(r["n"]), float(r["conf"]), float(r["w"]), int(r["pe"]), int(r["ne"]), str(r["status"]), str(r["human"]), first, run])
+  db_exec(d, "INSERT INTO rita_ind_hist (task, id, run, event, p, n, conf, w, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)", [task, id, run, e, int(r["p"]), int(r["n"]), float(r["conf"]), float(r["w"]), str(r["status"])])
+  }
+  for o in db_query(d, "SELECT id FROM rita_ind_rule WHERE task = ? AND status != 'retired'", [task]) {
+  oid = str(o["id"])
+  if !seen.has(oid) {
+  db_exec(d, "UPDATE rita_ind_rule SET status = 'retired', last_run = ? WHERE task = ? AND id = ?", [run, task, oid])
+  db_exec(d, "INSERT INTO rita_ind_hist (task, id, run, event, p, n, conf, w, status) VALUES (?, ?, ?, 'gone', 0, 0, 0, 0, 'retired')", [task, oid, run])
+  ev["gone"] = int(ev["gone"]) + 1
+  }
+  }
+  db_exec(d, "COMMIT", [])
+  return ev
+F9 ind_save_deps db:str task:str run:int deps:list rules:list -> int ; связи правил прогона: прежние связи задачи заменяются новыми (история правил — в rita_ind_hist)
+  d = db_open(db)
+  db_exec(d, "BEGIN", [])
+  db_exec(d, "DELETE FROM rita_ind_dep WHERE task = ?", [task])
+  for x in deps {
+  db_exec(d, "INSERT INTO rita_ind_dep (task, id, dep, kind, run) VALUES (?, ?, ?, ?, ?)", [task, str(rules[int(x["from"])]["id"]), str(rules[int(x["to"])]["id"]), str(x["kind"]), run])
+  }
+  db_exec(d, "COMMIT", [])
+  return deps.len

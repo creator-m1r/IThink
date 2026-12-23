@@ -1,0 +1,125 @@
+{
+  "schema": "parity-luna/data-manifest/1",
+  "created_utc": "2026-11-20T12:19:12Z",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "license": "apache-2.0",
+  "paths": {
+    "model_root": {
+      "path": "/Users/sergejstepovoj/mir-models/qwen--qwen2.5-0.5b-instruct",
+      "allowed_read": true,
+      "external": true,
+      "exists": true,
+      "format": "directory"
+    },
+    "tokenizer_json": {
+      "path": "/Users/sergejstepovoj/mir-models/qwen--qwen2.5-0.5b-instruct/raw/tokenizer.json",
+      "allowed_read": true,
+      "external": true,
+      "exists": true,
+      "format": "file",
+      "bytes": 7031645,
+      "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+    },
+    "config_json": {
+      "path": "/Users/sergejstepovoj/mir-models/qwen--qwen2.5-0.5b-instruct/raw/config.json",
+      "allowed_read": true,
+      "external": true,
+      "exists": true,
+      "format": "file",
+      "bytes": 659,
+      "sha256": "18e18afcaccafade98daf13a54092927904649e1dd4eba8299ab717d5d94ff45"
+    },
+    "port_json": {
+      "path": "/Users/sergejstepovoj/mir-models/qwen--qwen2.5-0.5b-instruct/port.json",
+      "allowed_read": true,
+      "external": true,
+      "exists": true,
+      "format": "file",
+      "bytes": 505,
+      "sha256": "57fef6b09d4ebbb0fd236a73f8c4b19723d51a6280ef79791b06e3ab6366c83a"
+    },
+    "weights_sql": {
+      "path": "/Users/sergejstepovoj/mir-models/qwen--qwen2.5-0.5b-instruct/out/ds.sqlite",
+      "allowed_read": true,
+      "external": true,
+      "exists": true,
+      "format": "file",
+      "bytes": 5804032,
+      "sha256": "f0d05a0ee48a0cbf02371cf683c8c35f012e20ca40f3891054cebe9bd3c9153f"
+    },
+    "unpacked_model_sqlite": {
+      "path": "/Users/sergejstepovoj/Desktop/mir_web/Rita/var/graph/qwen--qwen2.5-0.5b-instruct/unpacked/model.sqlite",
+      "allowed_read": true,
+      "external": false,
+      "exists": true,
+      "format": "file",
+      "bytes": 9732096,
+      "sha256": "3a5bb1c4fa44570822314c1643e2c10758c3d9a1b9a37da837d91b6f145235ed"
+    },
+    "unpacked_logic_php": {
+      "path": "/Users/sergejstepovoj/Desktop/mir_web/Rita/var/graph/qwen--qwen2.5-0.5b-instruct/unpacked/logic.php",
+      "allowed_read": true,
+      "external": false,
+      "exists": true,
+      "format": "file",
+      "bytes": 5710,
+      "sha256": "f790f36eac3740ff146d3fcefd5ae2dd85435d16e0a4f880a4ccaa1fd80efdad"
+    },
+    "unpacked_tokenizer_php": {
+      "path": "/Users/sergejstepovoj/Desktop/mir_web/Rita/var/graph/qwen--qwen2.5-0.5b-instruct/unpacked/tokenize.php",
+      "allowed_read": true,
+      "external": false,
+      "exists": true,
+      "format": "file",
+      "bytes": 47944,
+      "sha256": "37e67d5c9c0f58d6741b75ad9d5cc3101ac78a359189eb57306ebd061d717865"
+    },
+    "generated_graph_sqlite": {
+      "path": "Rita/var/graph/luna-parity/qwen-graph.sqlite",
+      "allowed_read": true,
+      "external": false,
+      "exists": true,
+      "format": "file",
+      "bytes": 266240,
+      "sha256": "36bd64de6e641036a4f2e41b3995d62566b5e43ca68d0cf3dc9edc9ea43d0bd4"
+    },
+    "generated_model_sqlite": {
+      "path": "Rita/var/graph/luna-parity/unpacked/model.sqlite",
+      "allowed_read": true,
+      "external": false,
+      "exists": true,
+      "format": "file",
+      "bytes": 9703424,
+      "sha256": "11174645b22fb052587ca02ad790ffe60bc440664888798aaba670a2e1b6a21a"
+    },
+    "generated_model_sql": {
+      "path": "Rita/var/graph/luna-parity/unpacked/model.sql",
+      "allowed_read": true,
+      "external": false,
+      "exists": true,
+      "format": "file",
+      "bytes": 11280895,
+      "sha256": "b99ff41965f03e1af03595e2ef810a4ae05f6e7e3244f5df8044eacbf71e8315"
+    },
+    "generated_tokenize_php": {
+      "path": "Rita/var/graph/luna-parity/unpacked/tokenize.php",
+      "allowed_read": true,
+      "external": false,
+      "exists": true,
+      "format": "file",
+      "bytes": 47944,
+      "sha256": "37e67d5c9c0f58d6741b75ad9d5cc3101ac78a359189eb57306ebd061d717865"
+    }
+  },
+  "sql_provenance": {
+    "external_source": "out/ds.sqlite",
+    "project_sql": "unpacked/model.sqlite",
+    "morph_note": "morph does not receive a model.sqlite from the external port directory; project unpacked/model.sqlite is the read-only SQL export. It can be reproduced with graph/unpack.php from the graph DB, without copying weights."
+  },
+  "unknown": [
+    "raw/model.safetensors",
+    "raw/training_corpus",
+    "provider_original_runtime"
+  ],
+  "copied_files": []
+}

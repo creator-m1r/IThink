@@ -1,0 +1,34 @@
+{
+  "name": "rita-plan",
+  "version": 1,
+  "provider": "RitaThinkPlanCatalog::compose",
+  "area": "мышление",
+  "consumers": ["RitaThink", "ThinkPort"],
+  "about": "Паспорт плана мысли rita-plan/1 (Rita/ai-engineer/37 §1, задача f10-1-1): цель, вид задачи, шаги с видом из rita_plan_step_kind, зависимостями needs, условиями if и признаком optional, бюджет времени и запросов, причины перепланирования replan_on. Виды шагов и шаблоны планов — строки данных rita_plan_step_kind и rita_plan_template; в PHP только порядок проверки и сборки. Простой вопрос — короткий план, сложная задача — глубже.",
+  "shape": {
+    "type": "object",
+    "fields": {
+      "schema": {"type": "string"},
+      "goal": {"type": "string"},
+      "task_kind": {"type": "enum", "values": ["question", "engineering", "comparison", "design", "research"]},
+      "steps": {"type": "list", "items": {"type": "object", "fields": {
+        "id": {"type": "string"},
+        "kind": {"type": "string"},
+        "what": {"type": "string"},
+        "uses": {"type": "string"},
+        "needs": {"type": "list", "items": {"type": "string"}},
+        "if": {"type": "string"},
+        "optional": {"type": "bool"},
+        "status": {"type": "enum", "values": ["pending", "running", "done", "failed", "skipped"]}
+      }}},
+      "budget": {"type": "object", "fields": {
+        "seconds": {"type": "int"},
+        "requests": {"type": "int"},
+        "steps": {"type": "int"}
+      }},
+      "replan_on": {"type": "list", "items": {"type": "string"}},
+      "depth": {"type": "int"},
+      "source": {"type": "string"}
+    }
+  }
+}

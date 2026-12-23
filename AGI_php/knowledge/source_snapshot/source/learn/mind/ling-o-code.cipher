@@ -1,0 +1,85 @@
+@ mind_ling_o_code.php
+A lo_morph_parse
+A lo_morph_code
+A lo_phrases
+A lo_clause
+
+F1 lo_o_label unit:map -> str ; return the assembler address of a language unit
+  label = str(unit.get_or("label", ""))
+  if label != "" { return label }
+  kind = str(unit.get_or("kind", ""))
+  if kind == "word" { return "w1" }
+  if kind == "phrase" { return "f1" }
+  return "s1"
+T F1({kind: "word", label: "w7"}) = "w7"
+T F1({kind: "sentence"}) = "s1"
+
+F2 lo_o_phrase_code d:any unit:map -> list ; render phrase relations as assembler rows
+  text = str(unit.get_or("text", ""))
+  pairs = lo_phrases(d, text)
+  out = []
+  n = 0
+  for pair in pairs {
+  n = n + 1
+  phrase_label = "f" + str(n)
+  out.push("PHR " + phrase_label + ", " + str(pair.get_or("head", "")) + ", " + str(pair.get_or("dep", "")) + ", " + str(pair.get_or("type", "")))
+  out.push("LNK " + phrase_label + ", " + str(pair.get_or("head", "")) + ", " + str(pair.get_or("dep", "")) + ", " + str(pair.get_or("link", "")))
+  }
+  return out
+
+F3 lo_code d:any unit:map -> list ; dispatch one word, phrase, or simple sentence to the o language layer
+  kind = str(unit.get_or("kind", ""))
+  label = F1(unit)
+  text = str(unit.get_or("text", ""))
+  if kind == "word" {
+  parsed = lo_morph_parse(d, text, str(unit.get_or("context", "")))
+  out = []
+  readings = parsed.get_or("readings", [])
+  best = parsed.get_or("best", -1)
+  if best >= 0 and best < readings.len { out.push(lo_morph_code(label, readings[best])) }
+  return out
+  }
+  if kind == "phrase" { return F2(d, unit) }
+  if kind == "sentence" {
+  clause = lo_clause(d, text)
+  out = []
+  for row in clause.get_or("code", []) { out.push(str(row).replace("s1", label)) }
+  for row in F2(d, unit) { out.push(row) }
+  return out
+  }
+  return []
+
+F4 m_lo_gram ctx:map -> map ; conversation entry for word morphology, sentence syntax, and phrases in a sentence
+  dbp = str(ctx.get_or("db", ""))
+  text = str(ctx.get_or("text", "")).trim()
+  if dbp == "" or text == "" { return {} }
+  d = db_open(dbp)
+  normalized = text.lower().replace("ё", "е")
+  route = {}
+  for row in db_query(d, "SELECT marker, kind FROM rita_ling_o_dialog WHERE enabled = 1 ORDER BY priority DESC, marker", []) {
+  marker = str(row["marker"])
+  if normalized.index(marker) == 0 { route = row; break }
+  }
+  if route.len == 0 { return {} }
+  marker = str(route["marker"])
+  payload = text.slice(marker.len, text.len).trim()
+  kind = str(route["kind"])
+  if kind == "word" {
+  result = lo_morph_parse(d, payload, "")
+  result["code"] = lo_code(d, {kind: "word", label: "w1", text: payload})
+  result["reply"] = "morphology"
+  result["final"] = true
+  return result
+  }
+  if kind == "phrase" {
+  result = {schema: "ling-o-phrase/1", text: payload, phrases: lo_phrases(d, payload)}
+  result["code"] = lo_code(d, {kind: "phrase", label: "f1", text: payload})
+  result["reply"] = "phrases"
+  result["final"] = true
+  return result
+  }
+  result = lo_clause(d, payload)
+  result["code"] = lo_code(d, {kind: "sentence", label: "s1", text: payload})
+  result["reply"] = "syntax"
+  result["final"] = true
+  return result

@@ -1,0 +1,42 @@
+@ mind_translate.php
+F1 tr_parse text:str -> map ; «переведи на английский (слово) X», «как по-английски X», «X по-английски» → {to: en, w}; «что значит cat», «переведи cat» → {to: ru, w}
+  t = text.lower().replace("?", "").replace("«", "").replace("»", "").trim()
+  a = regex_find("^(переведи|перевод|как будет|как сказать)( мне)?( на английский| по-английски| на английском)( язык)?( слово)? ", t)
+  if a != "" { return {to: "en", w: t.slice(a.len, t.len).trim()} }
+  b = regex_find("^как (по-английски|на английском)( будет)?( слово)? ", t)
+  if b != "" { return {to: "en", w: t.slice(b.len, t.len).trim()} }
+  c = regex_find("^(что значит|как переводится|переведи)( слово)? [a-z]+( [a-z]+)?$", t)
+  if c != "" { return {to: "ru", w: regex_find("[a-z]+( [a-z]+)?$", t)} }
+  return {}
+T F1("переведи на английский слово кошка") = {to: "en", w: "кошка"}
+T F1("Как по-английски собака?") = {to: "en", w: "собака"}
+T F1("что значит cat") = {to: "ru", w: "cat"}
+T F1("что такое север") = {}
+F2 tr_en d:any w:str -> str ; английское слово из имени понятия картины мира (obj:cat → cat), у кого больше связей; начальная форма слова — морфологией
+  m = rita_port("morph", {word: w})
+  ws = [w]
+  l = str(m.get_or("lemma", ""))
+  if l != "" and l != w { ws.push(l) }
+  for x in ws {
+  r = db_query(d, "SELECT id FROM rita_concept WHERE head = ? AND (id LIKE 'obj:%' OR id LIKE 'act:%') ORDER BY (SELECT count(*) FROM rita_relation WHERE subj = rita_concept.id) DESC LIMIT 1", [x])
+  if r.len > 0 {
+  e = regex_find("[a-z_]+$", str(r[0]["id"]))
+  if regex_find("^(obj|act):[a-z_]+$", str(r[0]["id"])) != "" { return e.replace("_", " ") }
+  }
+  }
+  return ""
+F3 m_translate ctx:map -> map ; модуль мышления стадии reply: перевод слова русский ↔ английский по именам понятий своей картины мира
+  q0 = F1(str(ctx.get_or("text", "")))
+  if !q0.has("to") { return {} }
+  dbp = str(ctx.get_or("db", ""))
+  if dbp == "" { return {} }
+  d = db_open(dbp)
+  w = str(q0["w"])
+  if str(q0["to"]) == "en" {
+  e = F2(d, w)
+  if e == "" { return {reply: "Перевода слова «" + w + "» я пока не знаю.", note: "перевод: нет"} }
+  return {reply: "«" + w + "» по-английски — " + e + ".", note: "перевод"}
+  }
+  r = db_query(d, "SELECT head FROM rita_concept WHERE id = ? OR id = ? LIMIT 1", ["obj:" + w.replace(" ", "_"), "act:" + w.replace(" ", "_")])
+  if r.len == 0 { return {reply: "Слова «" + w + "» я пока не знаю.", note: "перевод: нет"} }
+  return {reply: "«" + w + "» по-русски — " + str(r[0]["head"]) + ".", note: "перевод"}

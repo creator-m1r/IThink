@@ -1,0 +1,130 @@
+-- Общие понятия: понятия области и понятия отношения (изменение, влияние, причина, следствие, условие,
+-- результат, способ, цель, сходство, различие, часть, польза, вред, защита, правило, ошибка).
+-- «Целое» уже есть как obj:whole у математики — здесь только членство в области и ссылка, своё понятие не создаётся.
+-- Формат — Rita/docs/24-WORLD-DOMAINS.md, раздел 7. Метка строк — source = 'world:ideas/10'.
+-- Область dom:ideas объявлена здесь же строкой rita_domain: в каркасе Rita/kb/world/00-domains.sql её пока нет.
+
+DELETE FROM rita_concept WHERE source = 'world:ideas/10';
+DELETE FROM rita_relation WHERE source = 'world:ideas/10';
+DELETE FROM rita_essence WHERE source = 'world:ideas/10';
+DELETE FROM rita_domain_member WHERE source = 'world:ideas/10';
+DELETE FROM rita_domain WHERE source = 'world:ideas/10';
+
+REPLACE INTO rita_domain (id, parent, n, path, class, concept, source) VALUES
+  ('dom:ideas', 'dom:world', 6, 'ideas', 'RitaDomain', 'obj:general_notions', 'world:ideas/10');
+
+REPLACE INTO rita_concept (id, class, head, mods, tail, gender, status, source, rev, note_ru) VALUES
+  ('obj:general_notions', 'object', 'понятие', 'общий', '', 'n', 'kb', 'world:ideas/10', 'kb', NULL),
+  ('obj:change_notion', 'object', 'изменение', '', '', 'n', 'kb', 'world:ideas/10', 'kb', NULL),
+  ('obj:influence', 'object', 'влияние', '', '', 'n', 'kb', 'world:ideas/10', 'kb', NULL),
+  ('obj:advantage', 'object', 'преимущество', '', '', 'n', 'kb', 'world:ideas/10', 'kb', NULL),
+  ('obj:drawback', 'object', 'недостаток', '', '', 'm', 'kb', 'world:ideas/10', 'kb', NULL),
+  ('obj:goal_notion', 'object', 'цель', '', '', 'f', 'kb', 'world:ideas/10', 'kb', NULL),
+  ('obj:cause_notion', 'object', 'причина', '', '', 'f', 'kb', 'world:ideas/10', 'kb', NULL),
+  ('obj:consequence', 'object', 'следствие', '', '', 'n', 'kb', 'world:ideas/10', 'kb', NULL),
+  ('obj:method', 'object', 'способ', '', '', 'm', 'kb', 'world:ideas/10', 'kb', NULL),
+  ('obj:result_notion', 'object', 'результат', '', '', 'm', 'kb', 'world:ideas/10', 'kb', NULL),
+  ('obj:condition', 'object', 'условие', '', '', 'n', 'kb', 'world:ideas/10', 'kb', NULL),
+  ('obj:part_notion', 'object', 'часть', '', '', 'f', 'kb', 'world:ideas/10', 'kb', NULL),
+  ('obj:similarity', 'object', 'сходство', '', '', 'n', 'kb', 'world:ideas/10', 'kb', NULL),
+  ('obj:difference', 'object', 'различие', '', '', 'n', 'kb', 'world:ideas/10', 'kb', NULL),
+  ('obj:chance', 'object', 'случай', '', '', 'm', 'kb', 'world:ideas/10', 'kb', NULL),
+  ('obj:benefit', 'object', 'польза', '', '', 'f', 'kb', 'world:ideas/10', 'kb', NULL),
+  ('obj:harm_notion', 'object', 'вред', '', '', 'm', 'kb', 'world:ideas/10', 'kb', NULL),
+  ('obj:protection_notion', 'object', 'защита', '', '', 'f', 'kb', 'world:ideas/10', 'kb', NULL),
+  ('obj:rule_notion', 'object', 'правило', '', '', 'n', 'kb', 'world:ideas/10', 'kb', NULL),
+  ('obj:error_notion', 'object', 'ошибка', '', '', 'f', 'kb', 'world:ideas/10', 'kb', NULL);
+
+REPLACE INTO rita_relation (subj, rel, obj, qty, n, status, source, rev) VALUES
+  ('obj:general_notions', 'is_a', 'obj:notion', NULL, 1, 'kb', 'world:ideas/10', 'kb'),
+  ('obj:change_notion', 'is_a', 'obj:notion', NULL, 1, 'kb', 'world:ideas/10', 'kb'),
+  ('obj:influence', 'is_a', 'obj:notion', NULL, 1, 'kb', 'world:ideas/10', 'kb'),
+  ('obj:advantage', 'is_a', 'obj:notion', NULL, 1, 'kb', 'world:ideas/10', 'kb'),
+  ('obj:drawback', 'is_a', 'obj:notion', NULL, 1, 'kb', 'world:ideas/10', 'kb'),
+  ('obj:goal_notion', 'is_a', 'obj:notion', NULL, 1, 'kb', 'world:ideas/10', 'kb'),
+  ('obj:cause_notion', 'is_a', 'obj:notion', NULL, 1, 'kb', 'world:ideas/10', 'kb'),
+  ('obj:consequence', 'is_a', 'obj:notion', NULL, 1, 'kb', 'world:ideas/10', 'kb'),
+  ('obj:method', 'is_a', 'obj:notion', NULL, 1, 'kb', 'world:ideas/10', 'kb'),
+  ('obj:result_notion', 'is_a', 'obj:notion', NULL, 1, 'kb', 'world:ideas/10', 'kb'),
+  ('obj:condition', 'is_a', 'obj:notion', NULL, 1, 'kb', 'world:ideas/10', 'kb'),
+  ('obj:part_notion', 'is_a', 'obj:notion', NULL, 1, 'kb', 'world:ideas/10', 'kb'),
+  ('obj:similarity', 'is_a', 'obj:notion', NULL, 1, 'kb', 'world:ideas/10', 'kb'),
+  ('obj:difference', 'is_a', 'obj:notion', NULL, 1, 'kb', 'world:ideas/10', 'kb'),
+  ('obj:chance', 'is_a', 'obj:notion', NULL, 1, 'kb', 'world:ideas/10', 'kb'),
+  ('obj:benefit', 'is_a', 'obj:notion', NULL, 1, 'kb', 'world:ideas/10', 'kb'),
+  ('obj:harm_notion', 'is_a', 'obj:notion', NULL, 1, 'kb', 'world:ideas/10', 'kb'),
+  ('obj:protection_notion', 'is_a', 'obj:notion', NULL, 1, 'kb', 'world:ideas/10', 'kb'),
+  ('obj:rule_notion', 'is_a', 'obj:notion', NULL, 1, 'kb', 'world:ideas/10', 'kb'),
+  ('obj:error_notion', 'is_a', 'obj:notion', NULL, 1, 'kb', 'world:ideas/10', 'kb'),
+  ('obj:cause_notion', 'part_of', 'obj:change_notion', NULL, 2, 'kb', 'world:ideas/10', 'kb'),
+  ('obj:consequence', 'part_of', 'obj:change_notion', NULL, 3, 'kb', 'world:ideas/10', 'kb'),
+  ('obj:part_notion', 'part_of', 'obj:whole', NULL, 4, 'kb', 'world:ideas/10', 'kb'),
+  ('obj:method', 'used_for', 'act:solve_tasks', NULL, 5, 'kb', 'world:ideas/10', 'kb');
+
+REPLACE INTO rita_essence (concept, n, kind, rel, obj, note_ru, source) VALUES
+  ('obj:general_notions', 1, 'essential', 'is_a', 'obj:notion', 'общее понятие — понятие о том, что свойственно многим предметам и явлениям сразу: изменение, причина, цель, правило', 'world:ideas/10'),
+  ('obj:general_notions', 2, 'fact', 'fact', '', 'Общие понятия связывают области знания: причину и следствие ищут и в физике, и в истории.', 'world:ideas/10'),
+  ('obj:change_notion', 1, 'essential', 'is_a', 'obj:notion', 'изменение — переход предмета или явления из одного состояния в другое', 'world:ideas/10'),
+  ('obj:change_notion', 2, 'fact', 'fact', '', 'Лёд при нагревании тает — это пример изменения состояния вещества.', 'world:ideas/10'),
+  ('obj:influence', 1, 'essential', 'is_a', 'obj:notion', 'влияние — воздействие одного на другое, из-за которого другое меняется', 'world:ideas/10'),
+  ('obj:influence', 2, 'fact', 'fact', '', 'Луна вызывает приливы и отливы — это пример её влияния на Землю.', 'world:ideas/10'),
+  ('obj:advantage', 1, 'essential', 'is_a', 'obj:notion', 'преимущество — свойство или обстоятельство, которое делает один предмет или вариант лучше другого', 'world:ideas/10'),
+  ('obj:advantage', 2, 'fact', 'fact', '', 'Прочность стали даёт ей преимущество перед деревом в несущих конструкциях.', 'world:ideas/10'),
+  ('obj:drawback', 1, 'essential', 'is_a', 'obj:notion', 'недостаток — свойство или обстоятельство, которое делает предмет или вариант хуже другого', 'world:ideas/10'),
+  ('obj:drawback', 2, 'fact', 'fact', '', 'Железо ржавеет во влажном воздухе — это его недостаток как материала.', 'world:ideas/10'),
+  ('obj:goal_notion', 1, 'essential', 'is_a', 'obj:notion', 'цель — то, к чему направлено действие и чего хотят достичь', 'world:ideas/10'),
+  ('obj:goal_notion', 2, 'fact', 'fact', '', 'Цель обработки дерева рубанком — ровная поверхность.', 'world:ideas/10'),
+  ('obj:cause_notion', 1, 'essential', 'is_a', 'obj:notion', 'причина — то, из-за чего происходит событие или изменение', 'world:ideas/10'),
+  ('obj:cause_notion', 2, 'fact', 'fact', '', 'Причина луж на земле — дождь.', 'world:ideas/10'),
+  ('obj:consequence', 1, 'essential', 'is_a', 'obj:notion', 'следствие — то, что происходит из-за другого события или изменения', 'world:ideas/10'),
+  ('obj:consequence', 2, 'fact', 'fact', '', 'Следствие сильного нагрева металла — его расширение.', 'world:ideas/10'),
+  ('obj:method', 1, 'essential', 'is_a', 'obj:notion', 'способ — порядок действий, которым выполняют работу или достигают цели', 'world:ideas/10'),
+  ('obj:method', 2, 'fact', 'fact', '', 'Сложение в столбик — способ найти сумму чисел.', 'world:ideas/10'),
+  ('obj:result_notion', 1, 'essential', 'is_a', 'obj:notion', 'результат — то, что получается в конце действия', 'world:ideas/10'),
+  ('obj:result_notion', 2, 'fact', 'fact', '', 'Результат умножения называют произведением.', 'world:ideas/10'),
+  ('obj:condition', 1, 'essential', 'is_a', 'obj:notion', 'условие — обстоятельство, при котором что-то происходит или возможно', 'world:ideas/10'),
+  ('obj:condition', 2, 'fact', 'fact', '', 'Лёд тает при условии, что температура поднимается выше нуля.', 'world:ideas/10'),
+  ('obj:part_notion', 1, 'essential', 'is_a', 'obj:notion', 'часть — то, из чего состоит целое', 'world:ideas/10'),
+  ('obj:part_notion', 2, 'fact', 'fact', '', 'Стена — часть дома.', 'world:ideas/10'),
+  ('obj:similarity', 1, 'essential', 'is_a', 'obj:notion', 'сходство — совпадение свойств или признаков у разных предметов', 'world:ideas/10'),
+  ('obj:similarity', 2, 'fact', 'fact', '', 'У квадрата и прямоугольника есть сходство: все углы у них прямые.', 'world:ideas/10'),
+  ('obj:difference', 1, 'essential', 'is_a', 'obj:notion', 'различие — несовпадение свойств или признаков у предметов', 'world:ideas/10'),
+  ('obj:difference', 2, 'fact', 'fact', '', 'Различие квадрата и прямоугольника в том, что у квадрата все стороны равны.', 'world:ideas/10'),
+  ('obj:chance', 1, 'essential', 'is_a', 'obj:notion', 'случай — событие, которое может произойти, а может не произойти', 'world:ideas/10'),
+  ('obj:chance', 2, 'fact', 'fact', '', 'Выпадение орла при подбрасывании монеты — случай, который может и не произойти.', 'world:ideas/10'),
+  ('obj:benefit', 1, 'essential', 'is_a', 'obj:notion', 'польза — то, что помогает и приносит хороший результат', 'world:ideas/10'),
+  ('obj:benefit', 2, 'fact', 'fact', '', 'Деревья приносят пользу: дают тень и древесину, а листья обогащают воздух кислородом.', 'world:ideas/10'),
+  ('obj:harm_notion', 1, 'essential', 'is_a', 'obj:notion', 'вред — то, что ухудшает состояние предмета, человека или природы', 'world:ideas/10'),
+  ('obj:harm_notion', 2, 'fact', 'fact', '', 'Дым от пожара приносит вред здоровью и природе.', 'world:ideas/10'),
+  ('obj:protection_notion', 1, 'essential', 'is_a', 'obj:notion', 'защита — действие, которое не даёт навредить или повредить', 'world:ideas/10'),
+  ('obj:protection_notion', 2, 'fact', 'fact', '', 'Покрытие краской защищает металл от ржавчины.', 'world:ideas/10'),
+  ('obj:rule_notion', 1, 'essential', 'is_a', 'obj:notion', 'правило — указание, как действовать в похожих случаях', 'world:ideas/10'),
+  ('obj:rule_notion', 2, 'fact', 'fact', '', 'Правила дорожного движения разрешают переходить дорогу на зелёный сигнал пешеходного светофора.', 'world:ideas/10'),
+  ('obj:error_notion', 1, 'essential', 'is_a', 'obj:notion', 'ошибка — неверное действие или неверный результат, который расходится с правилом или замыслом', 'world:ideas/10'),
+  ('obj:error_notion', 2, 'fact', 'fact', '', 'Ошибка в расчёте приводит к неверному результату.', 'world:ideas/10');
+
+REPLACE INTO rita_domain_member (domain, concept, source) VALUES
+  ('dom:ideas', 'obj:general_notions', 'world:ideas/10'),
+  ('dom:ideas', 'obj:change_notion', 'world:ideas/10'),
+  ('dom:ideas', 'obj:influence', 'world:ideas/10'),
+  ('dom:ideas', 'obj:advantage', 'world:ideas/10'),
+  ('dom:ideas', 'obj:drawback', 'world:ideas/10'),
+  ('dom:ideas', 'obj:goal_notion', 'world:ideas/10'),
+  ('dom:ideas', 'obj:cause_notion', 'world:ideas/10'),
+  ('dom:ideas', 'obj:consequence', 'world:ideas/10'),
+  ('dom:ideas', 'obj:method', 'world:ideas/10'),
+  ('dom:ideas', 'obj:result_notion', 'world:ideas/10'),
+  ('dom:ideas', 'obj:condition', 'world:ideas/10'),
+  ('dom:ideas', 'obj:part_notion', 'world:ideas/10'),
+  ('dom:ideas', 'obj:whole', 'world:ideas/10'),
+  ('dom:ideas', 'obj:similarity', 'world:ideas/10'),
+  ('dom:ideas', 'obj:difference', 'world:ideas/10'),
+  ('dom:ideas', 'obj:chance', 'world:ideas/10'),
+  ('dom:ideas', 'obj:benefit', 'world:ideas/10'),
+  ('dom:ideas', 'obj:harm_notion', 'world:ideas/10'),
+  ('dom:ideas', 'obj:protection_notion', 'world:ideas/10'),
+  ('dom:ideas', 'obj:rule_notion', 'world:ideas/10'),
+  ('dom:ideas', 'obj:error_notion', 'world:ideas/10'),
+  ('dom:ideas', 'prop:property', 'world:ideas/10'),
+  ('dom:ideas', 'obj:order', 'world:ideas/10'),
+  ('dom:ideas', 'obj:probability', 'world:ideas/10');

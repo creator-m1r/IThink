@@ -1,0 +1,22 @@
+prog math.mod 1          ; остаток от деления неотрицательных целых вычитанием — эталон команды mod
+kind base
+in   a:int b:int
+out  r:int
+reads -
+writes -
+budget 1000000 8
+        cmp   b 0
+        jgt   go
+        fail  "b_not_positive"   ; делитель должен быть больше нуля
+go:     mov   r a
+loop:   cmp   r b
+        jlt   done
+        sub   r r b
+        jmp   loop
+done:   ret
+test t7_3 {"a":7,"b":3}
+expect t7_3 {"r":1}
+test t0_5 {"a":0,"b":5}
+expect t0_5 {"r":0}
+test t12_4 {"a":12,"b":4}
+expect t12_4 {"r":0}

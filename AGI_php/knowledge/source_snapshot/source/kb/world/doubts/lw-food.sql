@@ -1,0 +1,5 @@
+-- Сомнение дорожки food-310: причинная цепочка требует проверки предметных ограничений.
+DELETE FROM rita_doubt WHERE source = 'world:doubts/lw-food';
+REPLACE INTO rita_doubt (id, kind, subject, why, action, now_at, layer, status, decision, found_by, found_on, source) VALUES
+  ('d:food:causal-chain-310', 'link', 'ev:food310_product_fermented -> ev:food310_product_smoked', 'Копчение может следовать за созреванием в некоторых технологиях, но порядок не является универсальным для всех пищевых продуктов.', 'kept', 'Rita/kb/world/technology/food/310-links-causes.sql', 'причинность пищевого процесса', 'open', NULL, 'lw-food', '2026-11-10', 'world:doubts/lw-food'),
+  ('d:food:causal-chain-550', 'link', 'ev:food550_product_heated -> ev:food550_spoilage_slowed', 'Нагревание не всегда замедляет порчу: эффект зависит от режима обработки, состава продукта и последующего загрязнения.', 'kept', 'Rita/kb/world/technology/food/550-links-causes.sql', 'причинность пищевого процесса', 'open', NULL, 'lw-food', '2026-11-11', 'world:doubts/lw-food');

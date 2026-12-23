@@ -1,0 +1,37 @@
+@ mind_subword.php
+F1 sw_word reply:str -> str ; слово, которое Рита не знает, — из её ответа «знаю слово «X», но не знаю» / «не поняла слово «X»»
+  if regex_find("(пока не знаю|не поняла слово|не знаю, что это|не знаю, кто это)", reply) == "" { return "" }
+  w = regex_find("«[а-яё-]{4,30}»", reply.lower())
+  if w == "" { return "" }
+  return w.slice(1, w.len - 1)
+F2 sw_parse db:any w:str -> str ; состав слова (по образцу подсловных токенов): готовая пара «производное — основа»; иначе — самый длинный известный суффикс или приставка и основа из словаря; итог — объяснение или пусто
+  d = db_query(db, "SELECT d.base, d.affix, a.meaning FROM rita_deriv d LEFT JOIN rita_affix a ON a.affix = d.affix WHERE d.derived = ? LIMIT 1", [w])
+  if d.len > 0 {
+  m = str(d[0]["meaning"])
+  s = "образовано от слова «" + str(d[0]["base"]) + "»"
+  if m != "" { s = s + " с частью «" + str(d[0]["affix"]) + "» — " + m }
+  return s
+  }
+  for a in db_query(db, "SELECT affix, kind, meaning FROM rita_affix WHERE kind IN ('suffix', 'prefix') AND meaning <> '' ORDER BY length(affix) DESC", []) {
+  af = str(a["affix"]).replace("-", "")
+  if af.len >= 2 and w.len > af.len + 3 {
+  stem = ""
+  if str(a["kind"]) == "suffix" and w.ends(af) { stem = w.slice(0, w.len - af.len) }
+  if str(a["kind"]) == "prefix" and w.starts(af) { stem = w.slice(af.len, w.len) }
+  if stem.len >= 3 {
+  b = db_query(db, "SELECT lemma FROM rita_lex WHERE lemma LIKE ? AND kind = 'common' ORDER BY length(lemma) LIMIT 1", [stem + "%"])
+  if b.len > 0 and str(b[0]["lemma"]) != w {
+  return "похоже, образовано от слова «" + str(b[0]["lemma"]) + "» с частью «" + str(a["affix"]) + "» — " + str(a["meaning"])
+  }
+  }
+  }
+  }
+  return ""
+F3 m_subword ctx:map -> map ; незнакомое слово — по частям: честно «точно не знаю», но что говорит состав слова
+  w = F1(str(ctx.get_or("reply", "")))
+  if w == "" { return {} }
+  dbp = str(ctx.get_or("db", ""))
+  if dbp == "" { return {} }
+  p = F2(db_open(dbp), w)
+  if p == "" { return {} }
+  return {reply: "Точно не знаю, что такое «" + w + "», но по составу слова: " + p + "."}

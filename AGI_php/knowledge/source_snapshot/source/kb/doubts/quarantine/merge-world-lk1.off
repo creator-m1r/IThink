@@ -1,0 +1,4 @@
+-- merge-lane world/lk1: нет понятий obj:classification (L-86)
+-- Rita/kb/world/links/lk1/160-links.sql: ('obj:taxon', 'part_of', 'obj:classification', NULL, 2, 'kb', 'world:lk1/160', 'kb');
+-- merge-lane world/lk1: нет понятий obj:reproduction (L-86)
+-- Rita/kb/world/links/lk1/220-links.sql: ('obj:inbreeding', 'part_of', 'obj:reproduction', NULL, 2, 'kb', 'world:lk1/220', 'kb'),

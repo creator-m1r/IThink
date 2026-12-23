@@ -1,0 +1,63 @@
+@ mind_where.php
+A c_context
+A c_fail
+A wy_item
+A mo_names
+F1 wh_parse text:str -> map ; «где находится X», «где расположен X», «в какой стране X» → {kind: where}; «какая столица X», «столица X» → {kind: capital}; «столицей чего является X» → {kind: capital_of}
+  t = text.trim().replace("?", "").trim()
+  a = regex_find("^(?i)(где (находится|находятся|расположен[аоы]?|стоит|протекает|течёт|течет)|в какой стране (находится|расположен[аоы]?)?|на каком континенте (находится)?)\\s*", t)
+  if a != "" { return {kind: "where", what: t.slice(a.len, t.len).trim()} }
+  b = regex_find("^(?i)(какая |назови )?столица( у)? ", t)
+  if b != "" { return {kind: "capital", what: t.slice(b.len, t.len).trim()} }
+  c = regex_find("^(?i)столицей (какой страны|чего) (является )?", t)
+  if c != "" { return {kind: "capital_of", what: t.slice(c.len, t.len).trim()} }
+  return {}
+T F1("где находится Эйфелева башня?") = {kind: "where", what: "Эйфелева башня"}
+T F1("Какая столица Японии") = {kind: "capital", what: "Японии"}
+T F1("что такое север") = {}
+F2 wh_item g:any w:str cx:map -> str ; объект по названию: как написано, начальная форма последнего слова («Японии» → «Япония»), начальные формы всех слов
+  q = wy_item(g, w, cx)
+  if q != "" { return q }
+  ws = w.split(" ")
+  all = []
+  for x in ws {
+  y = str(x)
+  m = rita_port("morph", {word: y})
+  l = str(m.get_or("lemma", y))
+  if l == "" { l = y }
+  if y.slice(0, 1) != y.slice(0, 1).lower() { l = l.slice(0, 1).upper() + l.slice(1, l.len) }
+  all.push(l)
+  }
+  return wy_item(g, all.join(" "), cx)
+F3 m_where ctx:map -> map ; модуль мышления стадии reply: где находится (место, регион, страна, континент), столица и столицей чего является — из своей базы, если ядро не ответило или ответило не о том
+  q0 = F1(str(ctx.get_or("text", "")))
+  if !q0.has("kind") { return {} }
+  reply = str(ctx.get_or("reply", ""))
+  w = str(q0["what"])
+  st = w.lower().slice(0, 4)
+  if !c_fail(reply) and reply.lower().index(st) >= 0 { return {} }
+  path = rita_var() + "wikidata-ru.sqlite"
+  if !file_exists(path) { return {} }
+  g = db_open(path)
+  q = F2(g, w, c_context(str(ctx.get_or("db", "")), str(ctx.get_or("session", ""))))
+  if q == "" { return {} }
+  lab = str(db_query(g, "SELECT label FROM item WHERE q = ?", [q])[0]["label"])
+  k = str(q0["kind"])
+  if k == "capital" {
+  c = mo_names(g, q, "capital", false)
+  if c == "" { return {} }
+  return {reply: "Столица — " + c + " (" + lab + ").", note: "столица"}
+  }
+  if k == "capital_of" {
+  c = mo_names(g, q, "capital_of", false)
+  if c == "" { c = mo_names(g, q, "capital", true) }
+  if c == "" { return {} }
+  return {reply: lab + " — столица: " + c + ".", note: "столица чего"}
+  }
+  parts = []
+  for p in ["located_in", "location", "country", "continent"] {
+  s = mo_names(g, q, p, false)
+  if s != "" and parts.join(", ").index(s) < 0 { parts.push(s) }
+  }
+  if parts.len == 0 { return {} }
+  return {reply: lab + " находится: " + parts.join(", ") + ".", note: "где"}

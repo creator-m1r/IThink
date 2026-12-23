@@ -1,0 +1,636 @@
+@ mind_a2_rom.php
+A bl_sets
+A bl_pattern
+A bl_term
+A bl_simplify
+A bl_check
+A ck_eval
+F1 a2r_seq_spec d:any id:str -> map ; проверить ПЗУ автомата: адрес до восьми разрядов, двоичные коды, определённые состояния и одинаковая ширина выходов; противоречивые маски обнаруживаются при выборе
+  ms = db_query(d, "SELECT * FROM rita_a2_seq_machine WHERE id = ?", [id])
+  if ms.len != 1 { return {ok: false, error: "unknown_machine"} }
+  meta = ms[0]
+  states = db_query(d, "SELECT state, code FROM rita_a2_seq_state WHERE machine = ? ORDER BY code", [id])
+  codes = {}
+  width = 0
+  for row in states {
+  code = str(row["code"])
+  if regex_find("^[01]+$", code) == "" { return {ok: false, error: "bad_code"} }
+  if width == 0 { width = code.len }
+  if width != code.len { return {ok: false, error: "code_width"} }
+  codes[str(row["state"])] = code
+  }
+  ni = str(meta["inputs"]).split(",").len
+  no = str(meta["outputs"]).split(",").len
+  if width == 0 or width + ni > 8 or !codes.has(str(meta["start"])) { return {ok: false, error: "bad_address"} }
+  rows = db_query(d, "SELECT state, mask, new_state, outs FROM rita_a2_seq WHERE machine = ? ORDER BY state, mask", [id])
+  for row in rows {
+  mask = str(row["mask"])
+  outs = str(row["outs"])
+  if !codes.has(str(row["state"])) or !codes.has(str(row["new_state"])) { return {ok: false, error: "unknown_state"} }
+  if mask.len != ni or regex_find("^[01x]+$", mask) == "" { return {ok: false, error: "bad_mask"} }
+  if outs.len != no or regex_find("^[01]+$", outs) == "" { return {ok: false, error: "bad_outputs"} }
+  }
+  return {ok: true, meta: meta, codes: codes, width: width, ni: ni, no: no, rows: rows}
+F2 a2r_seq_pick spec:map state:str ins:str -> map ; выбрать слово ПЗУ по состоянию и входу; x — безразличный разряд, несовместимые перекрытия отклоняются, отсутствие строки удерживает состояние с нулевыми выходами
+  codes = spec["codes"]
+  if str(codes.get_or(state, "")) == "" { return {ok: false, state: state, outs: "", error: "unknown_state"} }
+  if ins.len != int(spec["ni"]) or regex_find("^[01]+$", ins) == "" { return {ok: false, state: state, outs: "", error: "bad_input"} }
+  zeros = ""
+  for z in 0..int(spec["no"]) { zeros = zeros + "0" }
+  chosen = {ok: true, state: state, outs: zeros, matched: false}
+  found = false
+  for row in spec["rows"] {
+  if str(row["state"]) == state {
+  hit = true
+  mask = str(row["mask"])
+  for i in 0..ins.len {
+  bit = mask.slice(i, i + 1)
+  if bit != "x" and bit != ins.slice(i, i + 1) { hit = false }
+  }
+  if hit {
+  dest = str(row["new_state"])
+  outs = str(row["outs"])
+  if found and (str(chosen["state"]) != dest or str(chosen["outs"]) != outs) { return {ok: false, state: state, outs: "", error: "ambiguous_transition"} }
+  chosen = {ok: true, state: dest, outs: outs, matched: true}
+  found = true
+  }
+  }
+  }
+  return chosen
+F3 a2r_seq d:any id:str state:str ins:str -> map ; один такт общего исполнителя SQL-ПЗУ: новое состояние и строка выходных разрядов; ошибки явно в ok/error
+  spec = F1(d, id)
+  if !spec.get_or("ok", false) { return {ok: false, state: state, outs: "", error: str(spec.get_or("error", "invalid_rom"))} }
+  return F2(spec, state, ins)
+F4 a2r_seq_run d:any id:str ins:list -> list ; запустить поток входных слов из начального состояния SQL; список результатов тактов, на ошибке остановиться и включить её в результат
+  spec = F1(d, id)
+  out = []
+  if !spec.get_or("ok", false) {
+  out.push(spec)
+  return out
+  }
+  meta = spec["meta"]
+  state = str(meta["start"])
+  for word in ins {
+  step = F2(spec, state, str(word))
+  out.push(step)
+  if !step.get_or("ok", false) { return out }
+   state = str(step["state"])
+   }
+   return out
+F18 a2r_seq_trace d:any id:str ins:list -> str ; человекочитаемый след ПЗУ: вход, состояние до и после, выход и признак совпавшей строки; ошибки не скрываются
+  spec = F1(d, id)
+  if !spec.get_or("ok", false) { return "TRACE_ERROR " + str(spec.get_or("error", "invalid_rom")) }
+  state = str(spec["meta"]["start"])
+  lines = []
+  tick = 0
+  for word in ins {
+  before = state
+  step = F2(spec, state, str(word))
+  if !step.get_or("ok", false) { lines.push(str(tick) + " input=" + str(word) + " error=" + str(step.get_or("error", "invalid_step"))); return lines.join("\n") }
+  matched = "no"
+  if step.get_or("matched", false) { matched = "yes" }
+  lines.push(str(tick) + " input=" + str(word) + " state=" + before + ">" + str(step["state"]) + " outs=" + str(step["outs"]) + " matched=" + matched)
+  state = str(step["state"])
+  tick = tick + 1
+  }
+  return lines.join("\n")
+F19 a2r_seq_explain d:any id:str state:str ins:str -> str ; объяснить один выбор ПЗУ: перечислить проверенные маски, совпадения и выбранный переход
+  spec = F1(d, id)
+   if !spec.get_or("ok", false) { return "EXPLAIN_ERROR " + str(spec.get_or("error", "invalid_rom")) }
+   step = F2(spec, state, ins)
+   if !step.get_or("ok", false) { return "EXPLAIN_ERROR " + str(step.get_or("error", "invalid_step")) }
+   rows = []
+   selected = "none"
+   for row in spec["rows"] {
+   if str(row["state"]) == state {
+   hit = true
+   mask = str(row["mask"])
+   for i in 0..ins.len {
+   bit = mask.slice(i, i + 1)
+   if bit != "x" and bit != ins.slice(i, i + 1) { hit = false }
+   }
+   mark = "no"
+   if hit {
+   mark = "yes"
+   selected = mask + ">" + str(row["new_state"]) + "/" + str(row["outs"])
+   }
+   rows.push(mask + "=" + mark)
+    }
+    }
+    return "state=" + state + " input=" + ins + " masks=" + rows.join(",") + " selected=" + selected
+F20 a2r_seq_audit d:any id:str -> map ; полный аудит ПЗУ: для каждого состояния и входного слова найти непокрытые и неоднозначные адреса тем же выбором, что использует исполнитель
+   spec = F1(d, id)
+   if !spec.get_or("ok", false) { return {ok: false, error: str(spec.get_or("error", "invalid_rom"))} }
+   ivars = []
+   alphabet = "ABCDEFGH"
+   for i in 0..int(spec["ni"]) { ivars.push(alphabet.slice(i, i + 1)) }
+   uncovered = []
+   ambiguous = []
+   total = 0
+   for state in spec["codes"].keys() {
+   for assignment in bl_sets(ivars) {
+   input = bl_pattern(assignment, ivars)
+   step = F2(spec, str(state), input)
+   total = total + 1
+   if !step.get_or("ok", false) {
+   ambiguous.push({state: str(state), input: input, error: str(step.get_or("error", "invalid_step"))})
+   } else if !step.get_or("matched", false) {
+   uncovered.push({state: str(state), input: input})
+   }
+   }
+    }
+    return {ok: true, complete: uncovered.len == 0 and ambiguous.len == 0, total: total, uncovered: uncovered, ambiguous: ambiguous}
+F21 a2r_seq_context d:any id:str zp:map -> map ; прогнать автомат по карте нулевой страницы: состояние берётся из state, входы — по именам SQL inputs, отсутствующий вход равен нулю
+    spec = F1(d, id)
+    if !spec.get_or("ok", false) { return {ok: false, error: str(spec.get_or("error", "invalid_rom"))} }
+    state = str(zp.get_or("state", str(spec["meta"]["start"])))
+    ins = ""
+    for name in str(spec["meta"]["inputs"]).split(",") {
+    key = str(name).trim()
+    value = str(zp.get_or(key, "0")).upper()
+    bit = "0"
+    if value == "1" or value == "TRUE" or value == "YES" { bit = "1" }
+    ins = ins + bit
+    }
+    step = F2(spec, state, ins)
+    if !step.get_or("ok", false) { return {ok: false, machine: id, state: state, ins: ins, error: str(step.get_or("error", "invalid_step"))} }
+     return {ok: true, machine: id, state: state, ins: ins, next: str(step["state"]), outs: str(step["outs"]), matched: step.get_or("matched", false), explain: F19(d, id, state, ins)}
+F22 a2r_seq_context_next d:any id:str zp:map -> map ; продолжить автомат по ctx.zp и вернуть обновлённую карту: state получает новое состояние, выходы получают разряды текущего такта
+  result = F21(d, id, zp)
+  if !result.get_or("ok", false) { return result }
+  next_zp = {}
+  for k in zp.keys() { next_zp[str(k)] = zp[k] }
+  next_zp["state"] = str(result["next"])
+  meta = db_query(d, "SELECT outputs FROM rita_a2_seq_machine WHERE id = ?", [id])
+  if meta.len > 0 {
+  names = str(meta[0]["outputs"]).split(",")
+  outs = str(result["outs"])
+  for i in 0..names.len {
+  next_zp[str(names[i]).trim()] = outs.slice(i, i + 1)
+  }
+   }
+   return {ok: true, machine: id, state: str(result["state"]), ins: str(result["ins"]), next: str(result["next"]), outs: str(result["outs"]), matched: result.get_or("matched", false), zp: next_zp, explain: str(result["explain"])}
+F23 a2r_seq_context_trace d:any id:str zp:map limit:int -> map ; выполнить несколько тактов по ctx.zp: каждый следующий такт получает карту предыдущего, результат сохраняет след и последнюю карту
+   current = {}
+   for k in zp.keys() { current[str(k)] = zp[k] }
+   steps = []
+   if limit < 0 { return {ok: false, machine: id, error: "bad_limit", steps: steps, zp: current} }
+   for tick in 0..limit {
+   step = F22(d, id, current)
+   if !step.get_or("ok", false) { return {ok: false, machine: id, error: str(step.get_or("error", "invalid_step")), steps: steps, zp: current} }
+   steps.push({tick: tick, state: str(step["state"]), ins: str(step["ins"]), next: str(step["next"]), outs: str(step["outs"]), matched: step.get_or("matched", false), explain: str(step["explain"])})
+   current = step["zp"]
+   }
+    return {ok: true, machine: id, count: steps.len, steps: steps, zp: current}
+F25 a2r_seq_context_report d:any id:str zp:map limit:int -> str ; человекочитаемый отчёт хода автомата по ctx.zp; исполнитель и состояние продолжаются через F23
+   trace = F23(d, id, zp, limit)
+   if !trace.get_or("ok", false) {
+   rows = db_query(d, "SELECT text FROM rita_a2_monitor_text WHERE id = ?", ["a2r.report.error"])
+   if rows.len > 0 { return str(rows[0]["text"]).replace("{error}", str(trace.get_or("error", "invalid_step"))) }
+   return "REPORT_ERROR " + str(trace.get_or("error", "invalid_step"))
+   }
+   title = id
+   machine = db_query(d, "SELECT title FROM rita_a2_seq_machine WHERE id = ?", [id])
+   if machine.len > 0 { title = str(machine[0]["title"]) }
+   header = db_query(d, "SELECT text FROM rita_a2_monitor_text WHERE id = ?", ["a2r.report.header"])
+   line = db_query(d, "SELECT text FROM rita_a2_monitor_text WHERE id = ?", ["a2r.report.line"])
+   yes_text = db_query(d, "SELECT text FROM rita_a2_monitor_text WHERE id = ?", ["a2r.report.yes"])
+   no_text = db_query(d, "SELECT text FROM rita_a2_monitor_text WHERE id = ?", ["a2r.report.no"])
+   out = title
+   if header.len > 0 { out = str(header[0]["text"]).replace("{title}", title) }
+   for step in trace["steps"] {
+   before = str(step["state"])
+   after = str(step["next"])
+   labels = db_query(d, "SELECT state, label FROM rita_a2_seq_state_text WHERE machine = ? AND state IN (?, ?)", [id, before, after])
+   before_label = before
+   after_label = after
+   for item in labels {
+   if str(item["state"]) == before { before_label = str(item["label"]) }
+   if str(item["state"]) == after { after_label = str(item["label"]) }
+   }
+   matched = "no"
+   if step.get_or("matched", false) and yes_text.len > 0 { matched = str(yes_text[0]["text"]) }
+   if !step.get_or("matched", false) and no_text.len > 0 { matched = str(no_text[0]["text"]) }
+   text = "step " + str(step["tick"]) + ": " + before_label + " -> " + after_label + " input " + str(step["ins"]) + " output " + str(step["outs"]) + " matched " + matched
+   if line.len > 0 { text = str(line[0]["text"]).replace("{tick}", str(step["tick"])).replace("{state}", before_label).replace("{next}", after_label).replace("{ins}", str(step["ins"])).replace("{outs}", str(step["outs"])).replace("{matched}", matched) }
+   out = out + "\n" + text
+   }
+    return out
+F26 a2r_seq_audit_report d:any id:str -> str ; человекочитаемый отчёт покрытия ПЗУ; данные аудита получает от общего F20
+    audit = F20(d, id)
+    if !audit.get_or("ok", false) {
+    rows = db_query(d, "SELECT text FROM rita_a2_monitor_text WHERE id = ?", ["a2r.audit.error"])
+    if rows.len > 0 { return str(rows[0]["text"]).replace("{error}", str(audit.get_or("error", "invalid_rom"))) }
+    return "AUDIT_ERROR " + str(audit.get_or("error", "invalid_rom"))
+    }
+    title = id
+    machine = db_query(d, "SELECT title FROM rita_a2_seq_machine WHERE id = ?", [id])
+    if machine.len > 0 { title = str(machine[0]["title"]) }
+    complete = "нет"
+    if audit.get_or("complete", false) { complete = "да" }
+    header = db_query(d, "SELECT text FROM rita_a2_monitor_text WHERE id = ?", ["a2r.audit.header"])
+    summary = db_query(d, "SELECT text FROM rita_a2_monitor_text WHERE id = ?", ["a2r.audit.summary"])
+    uncovered_text = db_query(d, "SELECT text FROM rita_a2_monitor_text WHERE id = ?", ["a2r.audit.uncovered"])
+    ambiguous_text = db_query(d, "SELECT text FROM rita_a2_monitor_text WHERE id = ?", ["a2r.audit.ambiguous"])
+    out = "AUDIT " + title
+    if header.len > 0 { out = str(header[0]["text"]).replace("{title}", title).replace("{complete}", complete) }
+    if summary.len > 0 {
+    out = out + "\n" + str(summary[0]["text"]).replace("{total}", str(audit["total"])).replace("{uncovered}", str(audit["uncovered"].len)).replace("{ambiguous}", str(audit["ambiguous"].len))
+    }
+    for item in audit["uncovered"] {
+    if uncovered_text.len > 0 { out = out + "\n" + str(uncovered_text[0]["text"]).replace("{state}", str(item["state"])).replace("{input}", str(item["input"])) }
+    }
+    for item in audit["ambiguous"] {
+    if ambiguous_text.len > 0 { out = out + "\n" + str(ambiguous_text[0]["text"]).replace("{state}", str(item["state"])).replace("{input}", str(item["input"])).replace("{error}", str(item["error"])) }
+    }
+     return out
+F27 a2r_seq_logic_check d:any id:str -> map ; проверить развёрнутую булеву схему ПЗУ против SQL-исполнителя на всех состояниях и входах
+     made = F6(d, id)
+     if !made.get_or("ok", false) { return {ok: false, error: str(made.get_or("error", "invalid_rom"))} }
+     spec = F1(d, id)
+     circuit = str(made["circuit"])
+     width = int(spec["width"])
+     ni = int(spec["ni"])
+     ivars = []
+     alphabet = "ABCDEFGH"
+     for i in width..(width + ni) { ivars.push(alphabet.slice(i, i + 1)) }
+     mismatches = []
+     total = 0
+     for state in spec["codes"].keys() {
+     code = str(spec["codes"][str(state)])
+     for assignment in bl_sets(ivars) {
+     input = bl_pattern(assignment, ivars)
+     step = F2(spec, str(state), input)
+     if !step.get_or("ok", false) { return {ok: false, error: str(step.get_or("error", "invalid_step"))} }
+     signals = {}
+     for i in 0..width { signals[alphabet.slice(i, i + 1)] = code.slice(i, i + 1) == "1" }
+     for key in assignment.keys() { signals[str(key)] = int(assignment[key]) == 1 }
+     signals_out = ck_eval(d, circuit, signals, {})
+     expected = str(spec["codes"][str(step["state"])]) + str(step["outs"])
+     outputs = []
+     for i in 0..(width + int(spec["no"])) {
+     name = "Q" + str(i)
+     if i >= width { name = "Y" + str(i - width) }
+     want = expected.slice(i, i + 1) == "1"
+     got = signals_out.get_or(name, false) == true
+     if want != got { outputs.push(name + "=" + str(int(got)) + "/" + str(int(want))) }
+     }
+     total = total + 1
+     if outputs.len > 0 { mismatches.push({state: str(state), input: input, outputs: outputs.join(",")}) }
+     }
+     }
+     return {ok: true, circuit: circuit, total: total, mismatches: mismatches, same: mismatches.len == 0}
+F28 a2r_seq_logic_report d:any id:str -> str ; человекочитаемый отчёт проверки булевой схемы ПЗУ
+     result = F27(d, id)
+     if !result.get_or("ok", false) {
+     rows = db_query(d, "SELECT text FROM rita_a2_monitor_text WHERE id = ?", ["a2r.logic.error"])
+     if rows.len > 0 { return str(rows[0]["text"]).replace("{error}", str(result.get_or("error", "invalid_rom"))) }
+     return "LOGIC_ERROR " + str(result.get_or("error", "invalid_rom"))
+     }
+     title = id
+     machine = db_query(d, "SELECT title FROM rita_a2_seq_machine WHERE id = ?", [id])
+     if machine.len > 0 { title = str(machine[0]["title"]) }
+     same = "нет"
+     if result.get_or("same", false) { same = "да" }
+     header = db_query(d, "SELECT text FROM rita_a2_monitor_text WHERE id = ?", ["a2r.logic.header"])
+     summary = db_query(d, "SELECT text FROM rita_a2_monitor_text WHERE id = ?", ["a2r.logic.summary"])
+     mismatch = db_query(d, "SELECT text FROM rita_a2_monitor_text WHERE id = ?", ["a2r.logic.mismatch"])
+     out = "LOGIC " + title
+     if header.len > 0 { out = str(header[0]["text"]).replace("{title}", title).replace("{same}", same) }
+     if summary.len > 0 { out = out + "\n" + str(summary[0]["text"]).replace("{total}", str(result["total"])).replace("{count}", str(result["mismatches"].len)) }
+     for item in result["mismatches"] {
+     if mismatch.len > 0 { out = out + "\n" + str(mismatch[0]["text"]).replace("{state}", str(item["state"])).replace("{input}", str(item["input"])).replace("{outputs}", str(item["outputs"])) }
+     }
+     return out
+F24 a2r_monitor_why d:any session:str turn:str -> str ; прочитать запись reply из журнала хода мысли и объяснить выбранные модули, основания и ошибки
+   exists = db_query(d, "SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'rita_think_log'", [])
+   empty = db_query(d, "SELECT text FROM rita_a2_monitor_text WHERE id = ?", ["a2r.why.empty"])
+   if exists.len == 0 { if empty.len > 0 { return str(empty[0]["text"]) } return "" }
+   rows = []
+   if turn == "" { rows = db_query(d, "SELECT turn, at, log FROM rita_think_log WHERE session = ? AND stage = 'reply' ORDER BY turn DESC, rowid DESC LIMIT 1", [session]) }
+   else { rows = db_query(d, "SELECT turn, at, log FROM rita_think_log WHERE session = ? AND stage = 'reply' AND turn = ? ORDER BY rowid DESC LIMIT 1", [session, int(turn)]) }
+   if rows.len == 0 { if empty.len > 0 { return str(empty[0]["text"]) } return "" }
+   item = rows[0]
+   events = json_decode(str(item["log"]))
+   header = db_query(d, "SELECT text FROM rita_a2_monitor_text WHERE id = ?", ["a2r.why.header"])
+   line = db_query(d, "SELECT text FROM rita_a2_monitor_text WHERE id = ?", ["a2r.why.item"])
+   error_line = db_query(d, "SELECT text FROM rita_a2_monitor_text WHERE id = ?", ["a2r.why.error"])
+   out = ""
+   if header.len > 0 { out = str(header[0]["text"]).replace("{session}", session).replace("{turn}", str(item["turn"])).replace("{at}", str(item["at"])) }
+   for event in events {
+   module = str(event.get_or("module", ""))
+   if module == "" { module = str(event.get_or("stage", "")) }
+   note = str(event.get_or("note", ""))
+   err = str(event.get_or("err", ""))
+   text = ""
+   if err != "" and error_line.len > 0 { text = str(error_line[0]["text"]).replace("{module}", module).replace("{error}", err) }
+   else if line.len > 0 { text = str(line[0]["text"]).replace("{module}", module).replace("{note}", note) }
+   if text != "" { if out != "" { out = out + "\n" } out = out + text }
+   }
+   if out == "" and empty.len > 0 { return str(empty[0]["text"]) }
+   return out
+F5 a2r_seq_wire d:any circuit:str output:str expr:str order:int -> int ; собрать упрощённую сумму произведений вентилями NOT AND OR; константы — XOR или XNOR одного входа; возвращает следующий номер вентиля
+  if expr == "0" or expr == "1" {
+  op = "XOR"
+  if expr == "1" { op = "XNOR" }
+  db_exec(d, "REPLACE INTO rita_circuit_gate (circuit, ord, out, op, a, b) VALUES (?, ?, ?, ?, ?, ?)", [circuit, order, output, op, "A", "A"])
+  return order + 1
+  }
+  sum = ""
+  for term in expr.split("|") {
+  product = ""
+  for literal in str(term).split("&") {
+  source = str(literal)
+  if source.slice(0, 1) == "!" {
+  source = source.slice(1, source.len)
+  negated = "g" + str(order)
+  db_exec(d, "REPLACE INTO rita_circuit_gate (circuit, ord, out, op, a, b) VALUES (?, ?, ?, 'NOT', ?, '')", [circuit, order, negated, source])
+  order = order + 1
+  source = negated
+  }
+  if product == "" { product = source } else {
+  wire = "g" + str(order)
+  db_exec(d, "REPLACE INTO rita_circuit_gate (circuit, ord, out, op, a, b) VALUES (?, ?, ?, 'AND', ?, ?)", [circuit, order, wire, product, source])
+  order = order + 1
+  product = wire
+  }
+  }
+  if sum == "" { sum = product } else {
+  wire = "g" + str(order)
+  db_exec(d, "REPLACE INTO rita_circuit_gate (circuit, ord, out, op, a, b) VALUES (?, ?, ?, 'OR', ?, ?)", [circuit, order, wire, sum, product])
+  order = order + 1
+  sum = wire
+  }
+  }
+  db_exec(d, "REPLACE INTO rita_circuit_gate (circuit, ord, out, op, a, b) VALUES (?, ?, ?, 'BUF', ?, '')", [circuit, order, output, sum])
+  return order + 1
+F6 a2r_seq_formulas d:any id:str -> map ; ПЗУ становится схемой a2_u_id: A и далее — старшие биты состояния, затем входы; Q — новое состояние, Y — выходы; неиспользуемые коды дают нули; формулы упрощаются bl_simplify и реализуются вентилями
+  spec = F1(d, id)
+  if !spec.get_or("ok", false) { return spec }
+  meta = spec["meta"]
+  codes = spec["codes"]
+  width = int(spec["width"])
+  ni = int(spec["ni"])
+  no = int(spec["no"])
+  alphabet = "ABCDEFGH"
+  vars = []
+  ivars = []
+  for i in 0..width { vars.push(alphabet.slice(i, i + 1)) }
+  for i in width..(width + ni) {
+  v = alphabet.slice(i, i + 1)
+  vars.push(v)
+  ivars.push(v)
+  }
+  names = []
+  terms = {}
+  for i in 0..width { names.push("Q" + str(i)) }
+  for i in 0..no { names.push("Y" + str(i)) }
+  for name in names { terms[str(name)] = [] }
+  for state in codes.keys() {
+  for assignment in bl_sets(ivars) {
+  input = bl_pattern(assignment, ivars)
+  step = F2(spec, str(state), input)
+  if !step.get_or("ok", false) { return step }
+  bits = str(codes[str(step["state"])]) + str(step["outs"])
+  address = str(codes[state]) + input
+  term = bl_term(address, vars)
+  for j in 0..names.len {
+  if bits.slice(j, j + 1) == "1" {
+  bucket = terms[str(names[j])]
+  bucket.push(term)
+  terms[str(names[j])] = bucket
+  }
+  }
+  }
+  }
+  formulas = {}
+  for name in names {
+  bucket = terms[str(name)]
+  expr = "0"
+  if bucket.len > 0 { expr = bucket.join("|") }
+  simplified = bl_simplify(expr)
+  if !simplified.get_or("ok", false) or !simplified.get_or("same", false) { return {ok: false, error: "simplify_failed"} }
+  formulas[str(name)] = str(simplified["simple"])
+  }
+  circuit = "a2_u_" + id
+  db_exec(d, "REPLACE INTO rita_circuit (id, title, inputs, outputs, note) VALUES (?, ?, ?, ?, ?)", [circuit, str(meta["title"]), vars.join(","), names.join(","), str(meta["note"])])
+  db_exec(d, "DELETE FROM rita_circuit_formula WHERE circuit = ?", [circuit])
+  db_exec(d, "DELETE FROM rita_circuit_gate WHERE circuit = ?", [circuit])
+  order = 1
+  for name in names {
+  expr = str(formulas[str(name)])
+  db_exec(d, "REPLACE INTO rita_circuit_formula (circuit, out, expr) VALUES (?, ?, ?)", [circuit, str(name), expr])
+  order = F5(d, circuit, str(name), expr, order)
+  }
+  return {ok: true, circuit: circuit, formulas: formulas, codes: codes, inputs: vars, outputs: names, gates: order - 1}
+F7 a2r_monitor d:any line:str -> str ; Монитор Apple II: просмотр, запись, запуск, разбор и регистры; старые команды секвенсора сохраняются
+  parts = str(line).trim().split(" ")
+  clean = []
+  for part in parts { if str(part).trim() != "" { clean.push(str(part).trim()) } }
+  if clean.len == 0 { return F30(d, "a2r.empty") }
+  command = str(clean[0]).upper()
+  if command == "R" { return a2r_registers(d) }
+  if command.slice(command.len - 1, command.len) == "G" and command.len == 5 { return a2r_go(d, command.slice(0, 4)) }
+  if command.slice(command.len - 1, command.len) == "L" and command.len == 5 { return a2r_list(d, command.slice(0, 4)) }
+  if command.index(":") >= 0 { return a2r_write_line(d, str(line).trim()) }
+  if command.index(".") >= 0 { return a2r_dump(d, command) }
+  if regex_find("^[0-9A-Fa-f]{4}$", command) != "" { return a2r_dump(d, command) }
+   if command == "HELP" { return "HELP R 0300 0300.030F 0300: A9 01 8D 0300G 0300L SPEC STEP RUN TRACE EXPLAIN AUDIT LOGIC ZP ZPNEXT ZPTRACE REPORT WHY FORMULAS CHECK" }
+  if command == "SPEC" and clean.len >= 2 { return json_encode(F1(d, str(clean[1]))) }
+  if command == "STEP" and clean.len >= 4 { return json_encode(F3(d, str(clean[1]), str(clean[2]), str(clean[3]))) }
+  if command == "RUN" and clean.len >= 3 {
+  words = []
+   for word in str(clean[2]).split(",") { if str(word).trim() != "" { words.push(str(word).trim()) } }
+   return json_encode(F4(d, str(clean[1]), words))
+   }
+   if command == "TRACE" and clean.len >= 3 {
+   words = []
+   for word in str(clean[2]).split(",") { if str(word).trim() != "" { words.push(str(word).trim()) } }
+    return F18(d, str(clean[1]), words)
+    }
+   if command == "EXPLAIN" and clean.len >= 4 { return F19(d, str(clean[1]), str(clean[2]), str(clean[3])) }
+     if command == "AUDIT" and clean.len >= 2 { return F26(d, str(clean[1])) }
+     if command == "LOGIC" and clean.len >= 2 { return F28(d, str(clean[1])) }
+    if command == "ZP" and clean.len >= 2 {
+   zp = {}
+   for i in 2..clean.len {
+   pair = str(clean[i])
+   mark = pair.index("=")
+   if mark > 0 { zp[pair.slice(0, mark)] = pair.slice(mark + 1, pair.len) }
+   }
+    return json_encode(F21(d, str(clean[1]), zp))
+    }
+    if command == "ZPNEXT" and clean.len >= 2 {
+    zp = {}
+    for i in 2..clean.len {
+    pair = str(clean[i])
+    mark = pair.index("=")
+    if mark > 0 { zp[pair.slice(0, mark)] = pair.slice(mark + 1, pair.len) }
+    }
+     return json_encode(F22(d, str(clean[1]), zp))
+     }
+     if command == "ZPTRACE" and clean.len >= 3 {
+     limit = int(clean[2])
+     zp = {}
+     for i in 3..clean.len {
+     pair = str(clean[i])
+     mark = pair.index("=")
+     if mark > 0 { zp[pair.slice(0, mark)] = pair.slice(mark + 1, pair.len) }
+     }
+       return json_encode(F23(d, str(clean[1]), zp, limit))
+       }
+     if command == "REPORT" and clean.len >= 3 {
+     limit = int(clean[2])
+     zp = {}
+     for i in 3..clean.len {
+     pair = str(clean[i])
+     mark = pair.index("=")
+     if mark > 0 { zp[pair.slice(0, mark)] = pair.slice(mark + 1, pair.len) }
+     }
+     return F25(d, str(clean[1]), zp, limit)
+     }
+    if command == "WHY" and clean.len >= 2 {
+    turn = ""
+    if clean.len >= 3 { turn = str(clean[2]) }
+    return F24(d, str(clean[1]), turn)
+    }
+   if command == "FORMULAS" and clean.len >= 2 { return json_encode(F6(d, str(clean[1]))) }
+  if command == "CHECK" and clean.len >= 2 {
+  circuit = "a2_u_" + str(clean[1])
+  found = db_query(d, "SELECT id FROM rita_circuit WHERE id = ?", [circuit])
+  if found.len == 0 { made = F6(d, str(clean[1])); if !made.get_or("ok", false) { return json_encode(made) } }
+  return json_encode({ok: true, circuit: circuit, lines: bl_check(d, circuit)})
+  }
+  return "BAD_COMMAND"
+
+F8 a2r_hex4 d:any value:int -> str ; адрес монитора в четырёх шестнадцатеричных разрядах
+  first = int(value / 256)
+  second = value % 256
+  a = int(first / 16)
+  b = first % 16
+  c = int(second / 16)
+  e = second % 16
+  ra = db_query(d, "SELECT digit FROM rita_a2_hex WHERE val = ?", [a])
+  rb = db_query(d, "SELECT digit FROM rita_a2_hex WHERE val = ?", [b])
+  rc = db_query(d, "SELECT digit FROM rita_a2_hex WHERE val = ?", [c])
+  re = db_query(d, "SELECT digit FROM rita_a2_hex WHERE val = ?", [e])
+  if ra.len == 0 or rb.len == 0 or rc.len == 0 or re.len == 0 { return "" }
+  return str(ra[0]["digit"]) + str(rb[0]["digit"]) + str(rc[0]["digit"]) + str(re[0]["digit"])
+
+F9 a2r_address d:any token:str -> int ; разобрать шестнадцатеричный адрес
+  if regex_find("^[0-9A-Fa-f]{4}$", token) == "" { return -1 }
+  upper = token.upper()
+  total = 0
+  for i in 0..4 {
+  digit = upper.slice(i, i + 1)
+  rows = db_query(d, "SELECT val FROM rita_a2_hex WHERE digit = ?", [digit])
+  if rows.len == 0 { return -1 }
+  total = total * 16 + int(rows[0]["val"])
+  }
+  return total
+
+F10 a2r_read d:any address:int -> int ; прочитать шину или временную память
+  db_exec(d, "CREATE TABLE IF NOT EXISTS rita_a2_mem (addr INTEGER PRIMARY KEY, val INTEGER)", [])
+  rows = db_query(d, "SELECT val FROM rita_a2_mem WHERE addr = ?", [address])
+  if rows.len == 0 { return 0 }
+  return int(rows[0]["val"])
+
+F11 a2r_write d:any address:int value:int -> bool ; записать байт через шину или временную память
+  if address < 0 or address > 65535 or value < 0 or value > 255 { return false }
+  db_exec(d, "CREATE TABLE IF NOT EXISTS rita_a2_mem (addr INTEGER PRIMARY KEY, val INTEGER)", [])
+  db_exec(d, "REPLACE INTO rita_a2_mem (addr, val) VALUES (?, ?)", [address, value])
+  return true
+
+F12 a2r_dump d:any span:str -> str ; вывести один байт или диапазон байтов
+  dot = span.index(".")
+  first = span
+  last = span
+  if dot >= 0 { first = span.slice(0, dot); last = span.slice(dot + 1, span.len) }
+  lo = F9(d, first)
+  hi = F9(d, last)
+  if lo < 0 or hi < lo { return "BAD_ADDRESS" }
+  out = ""
+  at = lo
+  while at <= hi {
+  if out != "" { out = out + " " }
+  byte = F10(d, at)
+  byte_high = int(byte / 16)
+  byte_low = byte % 16
+  hs = db_query(d, "SELECT digit FROM rita_a2_hex WHERE val = ?", [byte_high])
+  ls = db_query(d, "SELECT digit FROM rita_a2_hex WHERE val = ?", [byte_low])
+  out = out + F8(d, at) + ":" + str(hs[0]["digit"]) + str(ls[0]["digit"])
+  at = at + 1
+  }
+  return out
+
+F13 a2r_write_line d:any text:str -> str ; записать последовательность байтов после двоеточия
+  colon = text.index(":")
+  address = F9(d, text.slice(0, colon))
+  if address < 0 { return "BAD_ADDRESS" }
+  bytes = text.slice(colon + 1, text.len).trim().split(" ")
+  written = 0
+  for token in bytes {
+  if str(token).trim() == "" { continue }
+  if regex_find("^[0-9A-Fa-f]{2}$", str(token)) == "" { return "BAD_BYTE" }
+  rows = db_query(d, "SELECT val FROM rita_a2_hex WHERE digit = ?", [str(token).upper().slice(0, 1)])
+  rows2 = db_query(d, "SELECT val FROM rita_a2_hex WHERE digit = ?", [str(token).upper().slice(1, 2)])
+  if rows.len == 0 or rows2.len == 0 { return "BAD_BYTE" }
+  value = int(rows[0]["val"]) * 16 + int(rows2[0]["val"])
+  if !F11(d, address, value) { return "WRITE_PROTECTED" }
+  written = written + 1
+  address = address + 1
+  }
+  return "OK " + str(written)
+
+F14 a2r_go d:any token:str -> str ; передать запуск процессору, если он загружен
+  address = F9(d, token)
+  if address < 0 { return "BAD_ADDRESS" }
+  rows = db_query(d, "SELECT text FROM rita_a2_monitor_text WHERE id = ?", ["a2r.no_cpu"])
+  if rows.len > 0 { return str(rows[0]["text"]) }
+  return "NO_CPU"
+
+F15 a2r_list d:any token:str -> str ; разобрать десять команд через PLA или временную таблицу
+  address = F9(d, token)
+  if address < 0 { return "BAD_ADDRESS" }
+  lines = []
+  for i in 0..10 {
+  code = F10(d, address + i)
+  decoded = {}
+  decoded = {}
+  if decoded.len == 0 {
+  rows = db_query(d, "SELECT mnem, mode FROM rita_a2_monitor_op WHERE code = ?", [code])
+  if rows.len > 0 { decoded = {mnem: str(rows[0]["mnem"]), mode: str(rows[0]["mode"])} }
+  }
+  if decoded.len == 0 { lines.push(F8(d, address + i) + " " + F8(d, code).slice(2, 4) + " ???") }
+  else { lines.push(F8(d, address + i) + " " + F8(d, code).slice(2, 4) + " " + str(decoded["mnem"]) + " " + str(decoded.get_or("mode", ""))) }
+  }
+  return lines.join("\n")
+
+F16 a2r_registers d:any -> str ; показать регистры процессора
+  db_exec(d, "CREATE TABLE IF NOT EXISTS rita_a2_reg (name TEXT PRIMARY KEY, val INTEGER)", [])
+  rows = db_query(d, "SELECT name, val FROM rita_a2_reg ORDER BY name", [])
+  if rows.len == 0 { return F30(d, "a2r.regs.empty") }
+  out = []
+  db_exec(d, "CREATE TABLE IF NOT EXISTS rita_a2_regdef (name TEXT PRIMARY KEY, width INTEGER, meaning TEXT)", [])
+  for row in rows {
+  nm = str(row["name"])
+  mm = db_query(d, "SELECT meaning FROM rita_a2_regdef WHERE name = ?", [nm])
+  w = nm + " = " + str(row["val"])
+  if mm.len > 0 and str(mm[0]["meaning"]) != "" { w = w + " (" + str(mm[0]["meaning"]) + ")" }
+  out.push(w)
+  }
+  return F30(d, "a2r.regs.head") + " " + out.join("; ") + "."
+
+F17 m_a2r_monitor ctx:map -> map ; разговорный вход монитора: «монитор: команда»
+  dbp = str(ctx.get_or("db", ""))
+  if dbp == "" { return {} }
+  d = db_open(dbp)
+  text = str(ctx.get_or("text", "")).trim()
+  marker = text.index(":")
+  if marker >= 0 { text = text.slice(marker + 1, text.len).trim() }
+  return {reply: F7(d, text), note: "a2r_monitor", final: true}
+F30 a2r_say d:any id:str -> str ; фраза монитора из данных rita_a2_monitor_text; нет строки — пусто
+  rs = db_query(d, "SELECT text FROM rita_a2_monitor_text WHERE id = ?", [id])
+  if rs.len == 0 { return "" }
+  return str(rs[0]["text"])
+

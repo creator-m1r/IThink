@@ -1,0 +1,24 @@
+{
+ "name": "teach.result",
+ "version": 1,
+ "provider": "RitaTeach::handle",
+ "consumers": [
+  "RitaThink (обучение)",
+  "обучение"
+ ],
+ "about": "Ответ учителя: текст для человека, вид шага (map, course, lesson, quiz, quiz_end, unknown, stop, none) и состояние урока для следующей реплики (null — урок окончен).",
+ "shape": {
+  "type": "object",
+  "fields": {
+   "reply": {
+    "type": "string"
+   },
+   "kind": {
+    "type": "string"
+   },
+   "state": {
+    "type": "any"
+   }
+  }
+ }
+}

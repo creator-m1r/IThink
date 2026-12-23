@@ -1,0 +1,714 @@
+@ mind_logicai.php
+A lg_norm
+A lg_rpn
+A tl_clause
+A dl_say
+F1 la_neg l:str -> str ; противоположный литерал: A ↔ !A
+  if l.index("!") == 0 { return l.slice(1, l.len) }
+  return "!" + l
+F2 la_tseitin e:str start:int -> map ; формула → дизъюнкты по Цейтину (D-628m; приём всех SAT-решателей: каждой связке — новая переменная и три-четыре дизъюнкта её определения, размер растёт линейно): {ok, clauses — строки литералов через запятую, root — литерал всей формулы, next — следующий номер}
+  rpn = lg_rpn(lg_norm(e))
+  if rpn.len == 0 { return {ok: false} }
+  st = []
+  cl = []
+  n = start
+  for x in rpn {
+  c = str(x)
+  if regex_find("^[A-ZА-ЯЁ]$", c) != "" { st.push(c) } else {
+  n = n + 1
+  t = "T" + str(n)
+  if c == "!" {
+  if st.len < 1 { return {ok: false} }
+  a = str(st.pop())
+  cl.push(F1(t) + "," + F1(a))
+  cl.push(t + "," + a)
+  } else {
+  if st.len < 2 { return {ok: false} }
+  b = str(st.pop())
+  a = str(st.pop())
+  if c == "&" {
+  cl.push(F1(t) + "," + a)
+  cl.push(F1(t) + "," + b)
+  cl.push(t + "," + F1(a) + "," + F1(b))
+  }
+  if c == "|" {
+  cl.push(F1(t) + "," + a + "," + b)
+  cl.push(t + "," + F1(a))
+  cl.push(t + "," + F1(b))
+  }
+  if c == ">" {
+  cl.push(F1(t) + "," + F1(a) + "," + b)
+  cl.push(t + "," + a)
+  cl.push(t + "," + F1(b))
+  }
+  if c == "=" {
+  cl.push(F1(t) + "," + F1(a) + "," + b)
+  cl.push(F1(t) + "," + a + "," + F1(b))
+  cl.push(t + "," + a + "," + b)
+  cl.push(t + "," + F1(a) + "," + F1(b))
+  }
+  if c == "^" {
+  cl.push(F1(t) + "," + a + "," + b)
+  cl.push(F1(t) + "," + F1(a) + "," + F1(b))
+  cl.push(t + "," + F1(a) + "," + b)
+  cl.push(t + "," + a + "," + F1(b))
+  }
+  }
+  st.push(t)
+  }
+  }
+  if st.len != 1 { return {ok: false} }
+  return {ok: true, clauses: cl, root: str(st[0]), next: n}
+F3 la_assign clauses:list lit:str -> list ; присвоить литерал истину: дизъюнкты с ним выбрасываются, противоположный литерал из остальных вычёркивается; пустой дизъюнкт — строка «#» (противоречие)
+  out = []
+  nl = F1(lit)
+  for c in clauses {
+  ls = str(c).split(",")
+  if !ls.has(lit) {
+  keep = []
+  for l in ls {
+  if str(l) != nl and str(l) != "" { keep.push(str(l)) }
+  }
+  if keep.len == 0 { out.push("#") } else { out.push(keep.join(",")) }
+  }
+  }
+  return out
+F4 la_dpll clauses:list -> map ; алгоритм DPLL (Дэвис, Патнэм, Логеман, Лавленд — основа SAT-решателей): распространение единичных дизъюнктов, чистые литералы, ветвление по литералу с откатом; {sat, model — истинные литералы через запятую}
+  stack_c = [clauses.join(";")]
+  stack_m = [""]
+  guard = 0
+  while stack_c.len > 0 and guard < 20000 {
+  guard = guard + 1
+  cs = str(stack_c.pop())
+  model = str(stack_m.pop())
+  cur = []
+  if cs != "" { cur = cs.split(";") }
+  changed = true
+  bad = false
+  while changed and !bad {
+  changed = false
+  if cur.has("#") { bad = true } else {
+  unit = ""
+  for c in cur {
+  if unit == "" and str(c).index(",") < 0 { unit = str(c) }
+  }
+  if unit != "" {
+  cur = F3(cur, unit)
+  model = model + "," + unit
+  changed = true
+  } else {
+  seen = {}
+  for c in cur {
+  for l in str(c).split(",") { seen[str(l)] = 1 }
+  }
+  pure = ""
+  for k in seen.keys() {
+  if pure == "" and !seen.has(F1(str(k))) { pure = str(k) }
+  }
+  if pure != "" {
+  cur = F3(cur, pure)
+  model = model + "," + pure
+  changed = true
+  }
+  }
+  }
+  }
+  if !bad {
+  if cur.len == 0 { return {sat: true, model: model} }
+  pick = str(str(cur[0]).split(",")[0])
+  stack_c.push(F3(cur, F1(pick)).join(";"))
+  stack_m.push(model + "," + F1(pick))
+  stack_c.push(F3(cur, pick).join(";"))
+  stack_m.push(model + "," + pick)
+  }
+  }
+  return {sat: false, model: ""}
+F5 la_sat e:str -> map ; выполнимость формулы при любом числе переменных (Цейтин + DPLL); модель — значения исходных переменных (буквы без T-номеров)
+  t = F2(e, 0)
+  if t.get_or("ok", false) != true { return {ok: false} }
+  cl = F6(t["clauses"])
+  cl.push(str(t["root"]))
+  r = F4(cl)
+  if r.get_or("sat", false) != true { return {ok: true, sat: false, model: ""} }
+  vals = []
+  for l in str(r["model"]).split(",") {
+  x = str(l)
+  if x != "" and regex_find("^!?[A-ZА-ЯЁ]$", x) != "" and !vals.has(x) { vals.push(x) }
+  }
+  return {ok: true, sat: true, model: vals.sorted().join(", ")}
+F6 la_ls x:list -> list ; список из словаря ответа (для типа значения)
+  return x
+F7 la_entails prem:list concl:str -> map ; следование через невыполнимость (как в доказателях): посылки и отрицание вывода вместе невыполнимы — вывод следует; иначе контрпример — модель
+  cl = []
+  n = 0
+  for p in prem {
+  t = F2(str(p), n)
+  if t.get_or("ok", false) != true { return {ok: false} }
+  for c in F6(t["clauses"]) { cl.push(str(c)) }
+  cl.push(str(t["root"]))
+  n = int(t["next"])
+  }
+  tc = F2(concl, n)
+  if tc.get_or("ok", false) != true { return {ok: false} }
+  for c in F6(tc["clauses"]) { cl.push(str(c)) }
+  cl.push(F1(str(tc["root"])))
+  r = F4(cl)
+  if r.get_or("sat", false) == true {
+  vals = []
+  for l in str(r["model"]).split(",") {
+  x = str(l)
+  if x != "" and regex_find("^!?[A-ZА-ЯЁ]$", x) != "" and !vals.has(x) { vals.push(x) }
+  }
+  return {ok: true, follows: false, counter: vals.sorted().join(", ")}
+  }
+  return {ok: true, follows: true, counter: ""}
+F8 la_clause_of e:str -> str ; простая посылка → дизъюнкт для читаемой резолюции: литерал; дизъюнкция литералов; «A>B» → «!A,B»; «A&B>C» → «!A,!B,C»; иначе пусто (тогда доказательство без шагов)
+  s = lg_norm(e).replace("(", "").replace(")", "")
+  k = s.index(">")
+  if k > 0 {
+  left = s.slice(0, k)
+  right = s.slice(k + 1, s.len)
+  if regex_find("^!?[A-ZА-ЯЁ](&!?[A-ZА-ЯЁ])*$", left) == "" or regex_find("^!?[A-ZА-ЯЁ](\\|!?[A-ZА-ЯЁ])*$", right) == "" { return "" }
+  ls = []
+  for l in left.split("&") { ls.push(F1(str(l))) }
+  for l in right.split("|") { ls.push(str(l)) }
+  return ls.join(",")
+  }
+  if regex_find("^!?[A-ZА-ЯЁ](\\|!?[A-ZА-ЯЁ])*$", s) != "" { return s.replace("|", ",") }
+  return ""
+F9 la_resolution prem:list concl:str -> map ; доказательство методом резолюций (Робинсон, 1965): к дизъюнктам посылок добавляется отрицание вывода; пары с противоположными литералами дают резольвенты; пустой дизъюнкт — противоречие, вывод доказан; в ответ идут только шаги, ведущие к противоречию (обратный проход по родителям)
+  cls = []
+  pa = []
+  pb = []
+  for p in prem {
+  c = F8(str(p))
+  if c == "" { return {ok: false} }
+  cls.push(c)
+  pa.push(-1)
+  pb.push(-1)
+  }
+  nc = F8(concl)
+  if nc == "" or nc.index(",") >= 0 { return {ok: false} }
+  cls.push(F1(nc))
+  pa.push(-1)
+  pb.push(-1)
+  seen = {}
+  for c in cls { seen[F10(str(c))] = 1 }
+  i = 0
+  while i < cls.len and cls.len < 200 {
+  j = 0
+  while j < i {
+  a = str(cls[i]).split(",")
+  b = str(cls[j]).split(",")
+  for l in a {
+  if b.has(F1(str(l))) {
+  rs = []
+  for x in a {
+  if str(x) != str(l) and !rs.has(str(x)) { rs.push(str(x)) }
+  }
+  for x in b {
+  if str(x) != F1(str(l)) and !rs.has(str(x)) { rs.push(str(x)) }
+  }
+  key = F10(rs.join(","))
+  if !seen.has(key) {
+  seen[key] = 1
+  cls.push(rs.join(","))
+  pa.push(j)
+  pb.push(i)
+  if rs.len == 0 {
+  need = {}
+  todo = [cls.len - 1]
+  while todo.len > 0 {
+  k = int(todo.pop())
+  if int(pa[k]) >= 0 and !need.has(str(k)) {
+  need[str(k)] = 1
+  todo.push(int(pa[k]))
+  todo.push(int(pb[k]))
+  }
+  }
+  steps = []
+  for q in 0..cls.len {
+  if need.has(str(q)) {
+  rsq = []
+  if str(cls[q]) != "" { rsq = str(cls[q]).split(",") }
+  steps.push("(" + str(cls[int(pa[q])]).replace(",", " ∨ ") + ") и (" + str(cls[int(pb[q])]).replace(",", " ∨ ") + ") → " + F11(rsq))
+  }
+  }
+  return {ok: true, proved: true, steps: steps}
+  }
+  }
+  }
+  }
+  j = j + 1
+  }
+  i = i + 1
+  }
+  return {ok: true, proved: false, steps: []}
+F10 la_key c:str -> str ; ключ дизъюнкта без повторов и порядка
+  return c.split(",").sorted().join(",")
+F11 la_show ls:list -> str ; резольвента для ответа: пустая — «□ (противоречие)»
+  if ls.len == 0 { return "□" }
+  return "(" + ls.join(" ∨ ") + ")"
+F12 la_kb d:any text:str -> map ; база правил и фактов словами (продукционная система, как в экспертных системах): «если X и Y, то Z» — правило; «X» — факт; «не X» — отрицательный факт; вопрос — «верно ли Z?», «почему Z?», «что следует?», «чем объяснить Z?»; высказывания узнаются по начальным формам слов (tl_clause)
+  keys = {}
+  texts = {}
+  rules = []
+  facts = []
+  nots = []
+  goal = ""
+  mode = "derive"
+  for raw in text.replace("!", ".").replace(";", ".").replace("?", "?.").split(".") {
+  part = str(raw).trim()
+  if part != "" {
+  low = part.lower().replace("ё", "е")
+  q = regex_find("^(верно ли,? что|верно ли|правда ли,? что|правда ли|следует ли,? что|следует ли|почему|чем объяснить,? что|чем объяснить|что следует|что из этого следует)", low)
+  if q != "" {
+  body = low.slice(q.len, low.len).replace("?", "").trim()
+  if q.index("почему") == 0 { mode = "why" } else {
+  if q.index("чем объяснить") == 0 { mode = "abduce" } else {
+  if q.index("что") == 0 { mode = "derive" } else { mode = "check" }
+  }
+  }
+  if body != "" {
+  c = tl_clause(body)
+  goal = F13(keys, texts, str(c["key"]), body)
+  keys = F15(goal)
+  texts = F16(goal)
+  goal = str(F17(goal))
+  }
+  } else {
+  if regex_find("^если ", low) != "" and low.index(" то ") > 0 {
+  k = low.index(" то ")
+  conds = []
+  for cp in low.slice(5, k).replace(",", " ").split(" и ") {
+  ct = str(cp).trim()
+  if ct != "" {
+  cc = tl_clause(ct)
+  rr = F13(keys, texts, str(cc["key"]), ct)
+  keys = F15(rr)
+  texts = F16(rr)
+  conds.push(str(F17(rr)))
+  }
+  }
+  ht = low.slice(k + 4, low.len).trim()
+  hc = tl_clause(ht)
+  hr = F13(keys, texts, str(hc["key"]), ht)
+  keys = F15(hr)
+  texts = F16(hr)
+  rules.push(conds.join("&") + ">" + str(F17(hr)))
+  } else {
+  fc = tl_clause(low)
+  ft = low
+  if fc.get_or("neg", false) == true { ft = (" " + low + " ").replace(" не ", " ").trim() }
+  fr = F13(keys, texts, str(fc["key"]), ft)
+  keys = F15(fr)
+  texts = F16(fr)
+  if fc.get_or("neg", false) == true { nots.push(str(F17(fr))) } else { facts.push(str(F17(fr))) }
+  }
+  }
+  }
+  }
+  return {rules: rules, facts: facts, nots: nots, goal: goal, mode: mode, texts: texts}
+F13 la_atom keys:map texts:map key:str txt:str -> map ; номер высказывания по ключу смысла (одинаковый смысл — один номер) и его первый текст для ответа
+  nk = {}
+  for k in keys.keys() { nk[str(k)] = str(keys[k]) }
+  nt = {}
+  for k in texts.keys() { nt[str(k)] = str(texts[k]) }
+  if !nk.has(key) {
+  id = "P" + str(nk.len + 1)
+  nk[key] = id
+  nt[id] = txt
+  }
+  return {id: str(nk[key]), keys: nk, texts: nt}
+F15 la_k r:map -> map ; словарь ключей из ответа la_atom
+  return r["keys"]
+F16 la_t r:map -> map ; словарь текстов из ответа la_atom
+  return r["texts"]
+F17 la_i r:map -> str ; номер высказывания из ответа la_atom
+  return str(r["id"])
+F18 la_forward rules:list facts:list -> map ; прямой вывод (forward chaining, как в продукционных системах и Datalog): правило срабатывает, когда все условия известны; до неподвижной точки; для каждого выведенного — правило, по которому он выведен
+  known = {}
+  for f in facts { known[str(f)] = "дано" }
+  changed = true
+  guard = 0
+  while changed and guard < 50 {
+  changed = false
+  guard = guard + 1
+  for r in rules {
+  lr = str(r).split(">")
+  head = str(lr[1])
+  if !known.has(head) {
+  ok = true
+  for c in str(lr[0]).split("&") {
+  if !known.has(str(c)) { ok = false }
+  }
+  if ok {
+  known[head] = str(lr[0])
+  changed = true
+  }
+  }
+  }
+  }
+  return known
+F19 la_explain known:map texts:map id:str depth:int -> str ; объяснение вывода деревом (как ответ Пролога на «почему»): «Z, потому что X (дано) и Y, потому что W (дано)»
+  t = str(texts.get_or(id, id))
+  why = str(known.get_or(id, ""))
+  if why == "дано" or why == "" or depth > 5 { return t }
+  parts = []
+  for c in why.split("&") { parts.push(F19(known, texts, str(c), depth + 1)) }
+  return t + " (потому что " + parts.join(" и ") + ")"
+F20 la_abduce rules:list facts:list nots:list goal:str -> list ; абдукция — вывод к лучшему объяснению (как в диагностике): какие недостающие исходные факты (не следствия правил) вместе с данными выводят наблюдение; объяснения, из которых следует отвергнутый факт, отбрасываются; сначала наименьшие
+  heads = {}
+  for r in rules { heads[str(str(r).split(">")[1])] = 1 }
+  cands = []
+  for r in rules {
+  for c in str(str(r).split(">")[0]).split("&") {
+  x = str(c)
+  if !heads.has(x) and !facts.has(x) and !cands.has(x) { cands.push(x) }
+  }
+  }
+  out = []
+  for size in [1, 2] {
+  sets = []
+  if size == 1 {
+  for a in cands { sets.push(str(a)) }
+  } else {
+  for i in 0..cands.len {
+  for j in 0..cands.len {
+  if i < j { sets.push(str(cands[i]) + "|" + str(cands[j])) }
+  }
+  }
+  }
+  for s in sets {
+  hyp = str(s).split("|")
+  covered = false
+  for o in out {
+  oo = str(o).split("|")
+  sub = true
+  for x in oo {
+  if !hyp.has(str(x)) { sub = false }
+  }
+  if sub { covered = true }
+  }
+  if !covered {
+  base = []
+  for f in facts { base.push(str(f)) }
+  for h in hyp { base.push(str(h)) }
+  kn = F18(rules, base)
+  if kn.has(goal) {
+  clash = false
+  for nf in nots {
+  if kn.has(str(nf)) { clash = true }
+  }
+  if !clash { out.push(str(s)) }
+  }
+  }
+  }
+  }
+  return out
+F21 la_rules_answer d:any text:str -> map ; ответ по базе правил словами: проверка цели прямым выводом, объяснение «почему» деревом, абдукция «чем объяснить», список всего выведенного
+  kb = F12(d, text)
+  rules = F6(kb["rules"])
+  if rules.len == 0 { return {ok: false} }
+  facts = F6(kb["facts"])
+  nots = F6(kb["nots"])
+  texts = F22(kb["texts"])
+  goal = str(kb["goal"])
+  mode = str(kb["mode"])
+  known = F18(rules, facts)
+  if mode == "abduce" and goal != "" {
+  ex = F20(rules, facts, nots, goal)
+  if ex.len == 0 { return {ok: true, reply: dl_say(d, "la.abd.none")} }
+  ws = []
+  for e in ex.slice(0, 4) {
+  ps = []
+  for x in str(e).split("|") { ps.push(str(texts.get_or(str(x), str(x)))) }
+  ws.push(ps.join(" и "))
+  }
+  return {ok: true, reply: dl_say(d, "la.abd").replace("{r}", ws.join("; или "))}
+  }
+  if goal != "" {
+  if known.has(goal) {
+  if mode == "why" {
+  why = str(known[goal])
+  if why == "дано" { return {ok: true, reply: dl_say(d, "la.given").replace("{g}", str(texts.get_or(goal, goal)))} }
+  ps = []
+  for c in why.split("&") { ps.push(F19(known, texts, str(c), 0)) }
+  gt = str(texts.get_or(goal, goal))
+  gt = gt.slice(0, 1).upper() + gt.slice(1, gt.len)
+  return {ok: true, reply: dl_say(d, "la.why").replace("{g}", gt).replace("{r}", ps.join(" и "))}
+  }
+  return {ok: true, reply: dl_say(d, "la.yes").replace("{r}", F19(known, texts, goal, 0))}
+  }
+  return {ok: true, reply: dl_say(d, "la.no").replace("{g}", str(texts.get_or(goal, goal)))}
+  }
+  ws = []
+  for k in known.keys() {
+  if str(known[k]) != "дано" { ws.push(F19(known, texts, str(k), 0)) }
+  }
+  if ws.len == 0 { return {ok: true, reply: dl_say(d, "la.nothing")} }
+  return {ok: true, reply: dl_say(d, "la.derived").replace("{r}", ws.join("; "))}
+F22 la_mp x:map -> map ; словарь из словаря ответа (для типа значения)
+  return x
+F23 m_la_ask ctx:map -> map ; модуль разговора (методы автоматического доказательства): «выполнима ли: формула» — DPLL при любом числе переменных; «следует ли: посылка; посылка ⊢ вывод» — невыполнимость с контрпримером; «докажи резолюцией: посылка; посылка ⊢ вывод» — шаги резолюции; «правила: если …, то …. факт. вопрос» — вывод по правилам
+  dbp = str(ctx.get_or("db", ""))
+  if dbp == "" { return {} }
+  d = db_open(dbp)
+  text = str(ctx.get_or("text", "")).trim()
+  k = text.index(":")
+  if k < 0 { return {} }
+  cmd = text.slice(0, k).trim().lower().replace("ё", "е")
+  arg = text.slice(k + 1, text.len).trim()
+  if regex_find("^выполним", cmd) != "" {
+  r = F5(arg)
+  if r.get_or("ok", false) != true { return {reply: dl_say(d, "lm.bad"), final: true} }
+  if r.get_or("sat", false) == true { return {reply: dl_say(d, "la.sat").replace("{m}", str(r["model"])), note: "логика: DPLL", final: true} }
+  return {reply: dl_say(d, "la.unsat"), note: "логика: DPLL", final: true}
+  }
+  if regex_find("^(следует ли|проверь следование)", cmd) != "" or regex_find("^(докажи|доказать)", cmd) != "" {
+  parts = arg.replace("⊢", "|-").split("|-")
+  if parts.len < 2 { return {reply: dl_say(d, "la.ent.bad"), final: true} }
+  prem = []
+  for p in str(parts[0]).split(";") {
+  if str(p).trim() != "" { prem.push(str(p).trim()) }
+  }
+  concl = str(parts[1]).trim()
+  if regex_find("^(докажи|доказать)", cmd) != "" {
+  rs = F9(prem, concl)
+  if rs.get_or("ok", false) == true and rs.get_or("proved", false) == true {
+  return {reply: dl_say(d, "la.res").replace("{r}", F6(rs["steps"]).join("; ")), note: "логика: резолюция", final: true}
+  }
+  }
+  en = F7(prem, concl)
+  if en.get_or("ok", false) != true { return {reply: dl_say(d, "lm.bad"), final: true} }
+  if en.get_or("follows", false) == true { return {reply: dl_say(d, "la.ent.yes"), note: "логика: следование", final: true} }
+  return {reply: dl_say(d, "la.ent.no").replace("{m}", str(en["counter"])), note: "логика: следование", final: true}
+  }
+  if regex_find("^правила", cmd) != "" {
+  r = F21(d, arg)
+  if r.get_or("ok", false) != true { return {reply: dl_say(d, "la.rules.bad"), final: true} }
+  return {reply: str(r["reply"]), note: "логика: вывод по правилам", final: true}
+  }
+  return {}
+F24 m_la_rules ctx:map -> map ; вывод по правилам в обычной реплике: в ней не меньше двух правил «если …, то …» и вопрос («верно ли», «почему», «чем объяснить», «что следует») — прямой вывод, дерево объяснения или абдукция; не разобрала — молчит
+  dbp = str(ctx.get_or("db", ""))
+  if dbp == "" { return {} }
+  d = db_open(dbp)
+  text = str(ctx.get_or("text", "")).trim()
+  low = text.lower()
+  n = 0
+  rest = low
+  guard = 0
+  while rest.index("если ") >= 0 and guard < 10 {
+  n = n + 1
+  rest = rest.slice(rest.index("если ") + 5, rest.len)
+  guard = guard + 1
+  }
+  if n < 2 { return {} }
+  if regex_find("(верно ли|правда ли|следует ли|почему|чем объяснить|что следует|что из этого следует)", low) == "" { return {} }
+  r = F21(d, text)
+  if r.get_or("ok", false) != true { return {} }
+  return {reply: str(r["reply"]), note: "логика: вывод по правилам", final: true}
+F25 la_tkey w:str -> str ; ключ события по его имени: начальные формы значимых слов (завтрак = завтрака = завтраком)
+  out = []
+  for x in w.trim().lower().replace("ё", "е").split(" ") {
+  t = str(x).trim()
+  if t.len >= 3 and regex_find("^(был|была|было|были|будет|будут|есть)$", t) == "" { out.push(t) }
+  }
+  if out.len == 0 { return "" }
+  return tl_clause(out.join(" "))["key"]
+F26 la_tparse d:any s:str -> map ; утверждение о времени двух событий: «X до / раньше / перед Y» — b, «после / позже» — a, «во время / в течение» — d, «включает / охватывает» — di, «одновременно с» — e (слова — данные rita_logic_time_word)
+  low = " " + s.trim().lower().replace("ё", "е") + " "
+  for r in db_query(d, "SELECT word, rel FROM rita_logic_time_word ORDER BY length(word) DESC", []) {
+  w = " " + str(r["word"]) + " "
+  k = low.index(w)
+  if k > 0 {
+  left = low.slice(0, k).replace(" был ", " ").replace(" была ", " ").replace(" было ", " ").replace(" были ", " ").trim()
+  right = low.slice(k + w.len, low.len).trim()
+  if left != "" and right != "" { return {ok: true, x: left, y: right, rel: str(r["rel"])} }
+  }
+  }
+  return {ok: false}
+F27 la_tinv r:str -> str ; обратное отношение интервалов: до ↔ после, во время ↔ включает, одновременно ↔ одновременно
+  if r == "b" { return "a" }
+  if r == "a" { return "b" }
+  if r == "d" { return "di" }
+  if r == "di" { return "d" }
+  return "e"
+F28 la_tcomp d:any r1:str r2:str -> list ; композиция отношений интервалов Аллена по таблице данных rita_logic_time_comp (X r1 Y, Y r2 Z → возможные X ? Z)
+  rs = db_query(d, "SELECT res FROM rita_logic_time_comp WHERE r1 = ? AND r2 = ?", [r1, r2])
+  if rs.len == 0 { return ["b", "a", "d", "di", "e"] }
+  return str(rs[0]["res"]).split(",")
+F29 la_time d:any text:str -> map ; рассуждение о времени по алгебре интервалов Аллена (1983; планирование, разбор текстов): сеть событий, у каждой пары — множество возможных отношений; распространение ограничений (согласование путей) сужает множества; вопрос — отношение двух событий
+  ev = []
+  net = {}
+  qx = ""
+  qy = ""
+  nx = ""
+  ny = ""
+  for raw in text.replace("?", "?.").replace(";", ".").split(".") {
+  part = str(raw).trim()
+  if part != "" {
+  low = part.lower().replace("ё", "е")
+  if low.index("?") >= 0 {
+  m = regex_find("(что|какое событие|что из этого) (было |случилось |произошло )?(раньше|позже|сначала|первым)[:,]? ", low)
+  if m != "" {
+  body = low.slice(low.index(m) + m.len, low.len).replace("?", "").trim()
+  ab = body.split(" или ")
+  if ab.len == 2 {
+  qx = F25(str(ab[0]))
+  qy = F25(str(ab[1]))
+  nx = str(ab[0]).trim()
+  ny = str(ab[1]).trim()
+  }
+  } else {
+  tq = F26(d, low.replace("?", ""))
+  if tq.get_or("ok", false) == true {
+  qx = F25(str(tq["x"]))
+  qy = F25(str(tq["y"]))
+  nx = str(tq["x"]).trim()
+  ny = str(tq["y"]).trim()
+  }
+  }
+  } else {
+  t = F26(d, part)
+  if t.get_or("ok", false) == true {
+  x = F25(str(t["x"]))
+  y = F25(str(t["y"]))
+  if x != "" and y != "" {
+  if !ev.has(x) { ev.push(x) }
+  if !ev.has(y) { ev.push(y) }
+  net[x + "|" + y] = str(t["rel"])
+  net[y + "|" + x] = F27(str(t["rel"]))
+  }
+  }
+  }
+  }
+  }
+  if ev.len < 3 or qx == "" or qy == "" { return {ok: false} }
+  all = "b,a,d,di,e"
+  changed = true
+  guard = 0
+  while changed and guard < 30 {
+  changed = false
+  guard = guard + 1
+  for i in ev {
+  for j in ev {
+  if str(i) != str(j) {
+  cur = str(net.get_or(str(i) + "|" + str(j), all)).split(",")
+  for k in ev {
+  if str(k) != str(i) and str(k) != str(j) {
+  ik = str(net.get_or(str(i) + "|" + str(k), all)).split(",")
+  kj = str(net.get_or(str(k) + "|" + str(j), all)).split(",")
+  if ik.len < 5 and kj.len < 5 {
+  poss = []
+  for r1 in ik {
+  for r2 in kj {
+  for r in F28(d, str(r1), str(r2)) {
+  if !poss.has(str(r)) { poss.push(str(r)) }
+  }
+  }
+  }
+  nw = []
+  for r in cur {
+  if poss.has(str(r)) { nw.push(str(r)) }
+  }
+  if nw.len < cur.len and nw.len > 0 {
+  net[str(i) + "|" + str(j)] = nw.join(",")
+  inv = []
+  for r in nw { inv.push(F27(str(r))) }
+  net[str(j) + "|" + str(i)] = inv.join(",")
+  cur = nw
+  changed = true
+  }
+  }
+  }
+  }
+  }
+  }
+  }
+  }
+  return {ok: true, rel: str(net.get_or(qx + "|" + qy, all)), x: nx, y: ny}
+F30 la_dung text:str -> map ; абстрактная аргументация Дунга (1995): доводы и атаки «A атакует B»; обоснованное расширение — довод принят, если все его атакующие отвергнуты; отвергнут, если его атакует принятый; итерация до неподвижной точки; остальные — не решено
+  args = []
+  att = []
+  for raw in text.replace(";", ".").replace("\n", ".").split(".") {
+  low = str(raw).trim().lower()
+  m = regex_find("^[а-яёa-z0-9]+ (атакует|опровергает|возражает) [а-яёa-z0-9]+$", low)
+  if m != "" {
+  ws = low.split(" ")
+  a = str(ws[0])
+  b = str(ws[2])
+  if !args.has(a) { args.push(a) }
+  if !args.has(b) { args.push(b) }
+  att.push(a + ">" + b)
+  }
+  }
+  if att.len == 0 { return {ok: false} }
+  lab = {}
+  changed = true
+  guard = 0
+  while changed and guard < 50 {
+  changed = false
+  guard = guard + 1
+  for x in args {
+  if !lab.has(str(x)) {
+  allout = true
+  anyin = false
+  for e in att {
+  ab = str(e).split(">")
+  if str(ab[1]) == str(x) {
+  st = str(lab.get_or(str(ab[0]), ""))
+  if st != "out" { allout = false }
+  if st == "in" { anyin = true }
+  }
+  }
+  if anyin {
+  lab[str(x)] = "out"
+  changed = true
+  } else {
+  if allout {
+  lab[str(x)] = "in"
+  changed = true
+  }
+  }
+  }
+  }
+  }
+  ins = []
+  outs = []
+  und = []
+  for x in args {
+  st = str(lab.get_or(str(x), ""))
+  if st == "in" { ins.push(str(x)) } else {
+  if st == "out" { outs.push(str(x)) } else { und.push(str(x)) }
+  }
+  }
+  return {ok: true, ins: ins, outs: outs, und: und}
+F31 la_time_answer d:any rel:str x:str y:str -> str ; отношение событий словами с их именами: одно — уверенно, несколько — «точно не сказать»
+  ws = []
+  for r in rel.split(",") { ws.push(dl_say(d, "la.t." + str(r))) }
+  if ws.len == 1 { return dl_say(d, "la.time.one").replace("{r}", str(ws[0])).replace("{x}", x).replace("{y}", y) }
+  if ws.len >= 5 { return dl_say(d, "la.time.any") }
+  return dl_say(d, "la.time.many").replace("{r}", ws.join(" или ")).replace("{x}", x).replace("{y}", y)
+F32 m_la_time ctx:map -> map ; рассуждение о времени в обычной реплике (алгебра интервалов Аллена): три и больше утверждения «до / после / во время» и вопрос о двух событиях; иначе — молчит
+  dbp = str(ctx.get_or("db", ""))
+  if dbp == "" { return {} }
+  d = db_open(dbp)
+  r = F29(d, str(ctx.get_or("text", "")))
+  if r.get_or("ok", false) != true { return {} }
+  return {reply: F31(d, str(r["rel"]), str(r["x"]), str(r["y"])), note: "логика времени: Аллен", final: true}
+F33 m_la_argue ctx:map -> map ; модуль разговора: «аргументы: A атакует B. C атакует A» — какие доводы устояли (обоснованное расширение Дунга)
+  dbp = str(ctx.get_or("db", ""))
+  if dbp == "" { return {} }
+  d = db_open(dbp)
+  text = str(ctx.get_or("text", "")).trim()
+  k = text.index(":")
+  if k < 0 or regex_find("(?i)^\\s*(аргументы|доводы|спор)\\s*:", text) == "" { return {} }
+  r = F30(text.slice(k + 1, text.len))
+  if r.get_or("ok", false) != true { return {reply: dl_say(d, "la.arg.bad"), final: true} }
+  out = dl_say(d, "la.arg.in").replace("{r}", F6(r["ins"]).join(", "))
+  if F6(r["outs"]).len > 0 { out = out + " " + dl_say(d, "la.arg.out").replace("{r}", F6(r["outs"]).join(", ")) }
+  if F6(r["und"]).len > 0 { out = out + " " + dl_say(d, "la.arg.und").replace("{r}", F6(r["und"]).join(", ")) }
+  return {reply: out, note: "логика: аргументация Дунга", final: true}
+

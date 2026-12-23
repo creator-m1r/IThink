@@ -1,0 +1,132 @@
+-- Ботаника: дополнительные структуры, сообщества и размножение растений.
+-- Метка строк — source = 'world:botany/670'.
+
+DELETE FROM rita_concept WHERE source = 'world:botany/670';
+DELETE FROM rita_relation WHERE source = 'world:botany/670';
+DELETE FROM rita_essence WHERE source = 'world:botany/670';
+DELETE FROM rita_domain_member WHERE source = 'world:botany/670';
+
+REPLACE INTO rita_concept (id, class, head, mods, tail, gender, status, source, rev, note_ru) VALUES
+  ('obj:lenticel', 'object', 'чечевичка', '', '', 'f', 'kb', 'world:botany/670', 'kb', NULL),
+  ('obj:rhizosphere', 'object', 'ризосфера', '', '', 'f', 'kb', 'world:botany/670', 'kb', NULL),
+  ('obj:root_nodule', 'object', 'клубень', 'корневой', '', 'm', 'kb', 'world:botany/670', 'kb', NULL),
+  ('obj:seed_bank', 'object', 'фонд', 'семенной', '', 'm', 'kb', 'world:botany/670', 'kb', NULL),
+  ('obj:plant_community', 'object', 'сообщество', 'растительный', '', 'n', 'kb', 'world:botany/670', 'kb', NULL),
+  ('obj:pollinator', 'object', 'опылитель', '', '', 'm', 'kb', 'world:botany/670', 'kb', NULL),
+  ('obj:nectar', 'object', 'нектар', '', '', 'm', 'kb', 'world:botany/670', 'kb', NULL),
+  ('obj:sapwood', 'object', 'заболонь', '', '', 'f', 'kb', 'world:botany/670', 'kb', NULL),
+  ('obj:heartwood', 'object', 'древесина', 'ядровый', '', 'f', 'kb', 'world:botany/670', 'kb', NULL),
+  ('obj:latex', 'object', 'латекс', '', '', 'm', 'kb', 'world:botany/670', 'kb', NULL),
+  ('obj:sporophyll', 'object', 'спорофилл', '', '', 'm', 'kb', 'world:botany/670', 'kb', NULL),
+  ('obj:archegonium', 'object', 'архегоний', '', '', 'm', 'kb', 'world:botany/670', 'kb', NULL),
+  ('obj:antheridium', 'object', 'антеридий', '', '', 'm', 'kb', 'world:botany/670', 'kb', NULL),
+  ('obj:megaspore', 'object', 'мегаспора', '', '', 'f', 'kb', 'world:botany/670', 'kb', NULL),
+  ('obj:microspore', 'object', 'микроспора', '', '', 'f', 'kb', 'world:botany/670', 'kb', NULL),
+  ('obj:embryo_sac', 'object', 'мешок', 'зародышевый', '', 'm', 'kb', 'world:botany/670', 'kb', NULL),
+  ('obj:leaf_sheath', 'object', 'влагалище', 'листовой', '', 'n', 'kb', 'world:botany/670', 'kb', NULL),
+  ('obj:root_nodule_bacterium', 'object', 'бактерия', 'клубеньковый', '', 'f', 'kb', 'world:botany/670', 'kb', NULL);
+
+REPLACE INTO rita_relation (subj, rel, obj, qty, n, status, source, rev) VALUES
+  ('obj:lenticel', 'is_a', 'obj:plant_organ', NULL, 1, 'kb', 'world:botany/670', 'kb'),
+  ('obj:rhizosphere', 'is_a', 'obj:place', NULL, 1, 'kb', 'world:botany/670', 'kb'),
+  ('obj:root_nodule', 'is_a', 'obj:plant_organ', NULL, 1, 'kb', 'world:botany/670', 'kb'),
+  ('obj:seed_bank', 'is_a', 'obj:place', NULL, 1, 'kb', 'world:botany/670', 'kb'),
+  ('obj:plant_community', 'is_a', 'obj:ecosystem', NULL, 1, 'kb', 'world:botany/670', 'kb'),
+  ('obj:pollinator', 'is_a', 'obj:organism', NULL, 1, 'kb', 'world:botany/670', 'kb'),
+  ('obj:nectar', 'is_a', 'obj:substance', NULL, 1, 'kb', 'world:botany/670', 'kb'),
+  ('obj:sapwood', 'is_a', 'obj:tissue', NULL, 1, 'kb', 'world:botany/670', 'kb'),
+  ('obj:heartwood', 'is_a', 'obj:tissue', NULL, 1, 'kb', 'world:botany/670', 'kb'),
+  ('obj:latex', 'is_a', 'obj:substance', NULL, 1, 'kb', 'world:botany/670', 'kb'),
+  ('obj:sporophyll', 'is_a', 'obj:plant_organ', NULL, 1, 'kb', 'world:botany/670', 'kb'),
+  ('obj:archegonium', 'is_a', 'obj:plant_organ', NULL, 1, 'kb', 'world:botany/670', 'kb'),
+  ('obj:antheridium', 'is_a', 'obj:plant_organ', NULL, 1, 'kb', 'world:botany/670', 'kb'),
+  ('obj:megaspore', 'is_a', 'obj:spore', NULL, 1, 'kb', 'world:botany/670', 'kb'),
+  ('obj:microspore', 'is_a', 'obj:spore', NULL, 1, 'kb', 'world:botany/670', 'kb'),
+  ('obj:embryo_sac', 'is_a', 'obj:plant_organ', NULL, 1, 'kb', 'world:botany/670', 'kb'),
+  ('obj:leaf_sheath', 'is_a', 'obj:plant_organ', NULL, 1, 'kb', 'world:botany/670', 'kb'),
+  ('obj:root_nodule_bacterium', 'is_a', 'obj:microbe', NULL, 1, 'kb', 'world:botany/670', 'kb'),
+  ('obj:lenticel', 'part_of', 'obj:stem', NULL, 2, 'kb', 'world:botany/670', 'kb'),
+  ('obj:rhizosphere', 'part_of', 'obj:root', NULL, 2, 'kb', 'world:botany/670', 'kb'),
+  ('obj:root_nodule', 'part_of', 'obj:root', NULL, 2, 'kb', 'world:botany/670', 'kb'),
+  ('obj:sporophyll', 'part_of', 'obj:plant', NULL, 2, 'kb', 'world:botany/670', 'kb'),
+  ('obj:leaf_sheath', 'part_of', 'obj:leaf', NULL, 2, 'kb', 'world:botany/670', 'kb');
+
+REPLACE INTO rita_essence (concept, n, kind, rel, obj, note_ru, source) VALUES
+  ('obj:lenticel', 1, 'essential', 'is_a', 'obj:plant_organ', 'чечевичка — участок покровной ткани стебля с межклетниками для газообмена', 'world:botany/670'),
+  ('obj:rhizosphere', 1, 'essential', 'is_a', 'obj:place', 'ризосфера — прилегающая к корню область почвы, изменённая жизнедеятельностью корня и микроорганизмов', 'world:botany/670'),
+  ('obj:root_nodule', 1, 'essential', 'is_a', 'obj:plant_organ', 'корневой клубень — утолщение корня бобового растения, содержащее азотфиксирующие бактерии', 'world:botany/670'),
+  ('obj:seed_bank', 1, 'essential', 'is_a', 'obj:collection', 'семенной фонд — совокупность сохраняемых семян растений для воспроизводства и изучения', 'world:botany/670'),
+  ('obj:plant_community', 1, 'essential', 'is_a', 'obj:ecosystem', 'растительное сообщество — совокупность совместно растущих видов растений на участке территории', 'world:botany/670'),
+  ('obj:pollinator', 1, 'essential', 'is_a', 'obj:organism', 'опылитель — организм, переносящий пыльцу с одного цветка на другой', 'world:botany/670'),
+  ('obj:nectar', 1, 'essential', 'is_a', 'obj:substance', 'нектар — сахаристая жидкость, выделяемая нектарниками цветка', 'world:botany/670'),
+  ('obj:sapwood', 1, 'essential', 'is_a', 'obj:tissue', 'заболонь — наружная молодая часть древесины ствола, проводящая воду и растворённые вещества', 'world:botany/670'),
+  ('obj:heartwood', 1, 'essential', 'is_a', 'obj:tissue', 'ядровая древесина — внутренняя часть древесины ствола, утратившая проводящую функцию', 'world:botany/670'),
+  ('obj:latex', 1, 'essential', 'is_a', 'obj:substance', 'латекс — млечный сок растения, содержащий смесь органических веществ', 'world:botany/670'),
+  ('obj:sporophyll', 1, 'essential', 'is_a', 'obj:plant_organ', 'спорофилл — лист растения, несущий спорангии', 'world:botany/670'),
+  ('obj:archegonium', 1, 'essential', 'is_a', 'obj:plant_organ', 'архегоний — женский орган полового размножения мхов, папоротников и некоторых других растений', 'world:botany/670'),
+  ('obj:antheridium', 1, 'essential', 'is_a', 'obj:plant_organ', 'антеридий — мужской орган полового размножения споровых растений, образующий мужские гаметы', 'world:botany/670'),
+  ('obj:megaspore', 1, 'essential', 'is_a', 'obj:spore', 'мегаспора — крупная спора, из которой развивается женский гаметофит разноспорового растения', 'world:botany/670'),
+  ('obj:microspore', 1, 'essential', 'is_a', 'obj:spore', 'микроспора — мелкая спора, из которой развивается мужской гаметофит разноспорового растения', 'world:botany/670'),
+  ('obj:embryo_sac', 1, 'essential', 'is_a', 'obj:plant_organ', 'зародышевый мешок — женский гаметофит цветкового растения внутри семязачатка', 'world:botany/670'),
+  ('obj:leaf_sheath', 1, 'essential', 'is_a', 'obj:plant_organ', 'листовое влагалище — нижняя часть листа, охватывающая стебель', 'world:botany/670'),
+  ('obj:root_nodule_bacterium', 1, 'essential', 'is_a', 'obj:bacterium', 'клубеньковая бактерия — бактерия, живущая в клубеньке корня бобового растения и связывающая атмосферный азот', 'world:botany/670');
+
+REPLACE INTO rita_essence (concept, n, kind, rel, obj, note_ru, source) VALUES
+  ('obj:lenticel', 2, 'fact', 'fact', '', 'Чечевички особенно заметны на коре древесных стеблей.', 'world:botany/670'),
+  ('obj:rhizosphere', 2, 'fact', 'fact', '', 'В ризосфере корни выделяют вещества, которыми пользуются микроорганизмы.', 'world:botany/670'),
+  ('obj:root_nodule', 2, 'fact', 'fact', '', 'Корневые клубеньки бобовых растений связаны с фиксацией атмосферного азота.', 'world:botany/670'),
+  ('obj:seed_bank', 2, 'fact', 'fact', '', 'Семена в семенном фонде хранят при низкой влажности и подходящей температуре.', 'world:botany/670'),
+  ('obj:plant_community', 2, 'fact', 'fact', '', 'Состав растительного сообщества зависит от света, влаги и свойств почвы.', 'world:botany/670'),
+  ('obj:pollinator', 2, 'fact', 'fact', '', 'К опылителям относятся многие насекомые, птицы и летучие мыши.', 'world:botany/670'),
+  ('obj:nectar', 2, 'fact', 'fact', '', 'Нектар привлекает животных, которые могут переносить пыльцу.', 'world:botany/670'),
+  ('obj:sapwood', 2, 'fact', 'fact', '', 'В заболони находятся живые клетки и проводящие элементы древесины.', 'world:botany/670'),
+  ('obj:heartwood', 2, 'fact', 'fact', '', 'Ядровая древесина обычно темнее заболони.', 'world:botany/670'),
+  ('obj:latex', 2, 'fact', 'fact', '', 'Латекс выделяется при повреждении тканей некоторых растений.', 'world:botany/670'),
+  ('obj:sporophyll', 2, 'fact', 'fact', '', 'Спорофиллы образуют спороносные зоны у папоротников и некоторых других растений.', 'world:botany/670'),
+  ('obj:archegonium', 2, 'fact', 'fact', '', 'В архегонии формируется яйцеклетка.', 'world:botany/670'),
+  ('obj:antheridium', 2, 'fact', 'fact', '', 'Антеридии образуют мужские гаметы или клетки, дающие им начало.', 'world:botany/670'),
+  ('obj:megaspore', 2, 'fact', 'fact', '', 'У семенных растений мегаспора развивается внутри семязачатка.', 'world:botany/670'),
+  ('obj:microspore', 2, 'fact', 'fact', '', 'У семенных растений микроспора развивается в пыльцевое зерно.', 'world:botany/670'),
+  ('obj:embryo_sac', 2, 'fact', 'fact', '', 'После оплодотворения из зародышевого мешка развивается семя.', 'world:botany/670'),
+  ('obj:leaf_sheath', 2, 'fact', 'fact', '', 'Листовые влагалища особенно характерны для злаков.', 'world:botany/670'),
+  ('obj:root_nodule_bacterium', 2, 'fact', 'fact', '', 'Клубеньковые бактерии получают от растения органические вещества.', 'world:botany/670');
+
+REPLACE INTO rita_essence (concept, n, kind, rel, obj, note_ru, source) VALUES
+  ('obj:lenticel', 3, 'fact', 'fact', '', 'Через чечевички происходит обмен газами между внутренними тканями стебля и воздухом.', 'world:botany/670'),
+  ('obj:rhizosphere', 3, 'fact', 'fact', '', 'В ризосфере состав микроорганизмов отличается от состава почвы вне влияния корней.', 'world:botany/670'),
+  ('obj:root_nodule', 3, 'fact', 'fact', '', 'Корневой клубень образуется в результате взаимодействия корня с бактериями.', 'world:botany/670'),
+  ('obj:seed_bank', 3, 'fact', 'fact', '', 'Семенной фонд помогает сохранять генетическое разнообразие культурных растений.', 'world:botany/670'),
+  ('obj:plant_community', 3, 'fact', 'fact', '', 'Растительное сообщество включает растения разных видов, взаимодействующие на одной территории.', 'world:botany/670'),
+  ('obj:pollinator', 3, 'fact', 'fact', '', 'Перенос пыльцы опылителем может привести к оплодотворению цветкового растения.', 'world:botany/670'),
+  ('obj:nectar', 3, 'fact', 'fact', '', 'Нектар содержит воду и растворённые сахара.', 'world:botany/670'),
+  ('obj:sapwood', 3, 'fact', 'fact', '', 'Наружная часть заболони ежегодно сменяется новыми слоями древесины.', 'world:botany/670'),
+  ('obj:heartwood', 3, 'fact', 'fact', '', 'Ядровая древесина придаёт стволу механическую прочность.', 'world:botany/670'),
+  ('obj:latex', 3, 'fact', 'fact', '', 'Состав латекса различается у разных видов растений.', 'world:botany/670'),
+  ('obj:sporophyll', 3, 'fact', 'fact', '', 'Спорангии спорофилла образуют споры.', 'world:botany/670'),
+  ('obj:archegonium', 3, 'fact', 'fact', '', 'Для оплодотворения в архегонии у многих споровых растений нужна вода.', 'world:botany/670'),
+  ('obj:antheridium', 3, 'fact', 'fact', '', 'Антеридий относится к органам гаметофита.', 'world:botany/670'),
+  ('obj:megaspore', 3, 'fact', 'fact', '', 'Мегаспора крупнее микроспоры того же вида разноспорового растения.', 'world:botany/670'),
+  ('obj:microspore', 3, 'fact', 'fact', '', 'Микроспора образуется в микроспорангии.', 'world:botany/670'),
+  ('obj:embryo_sac', 3, 'fact', 'fact', '', 'В зародышевом мешке находятся яйцеклетка и другие клетки женского гаметофита.', 'world:botany/670'),
+  ('obj:leaf_sheath', 3, 'fact', 'fact', '', 'Листовое влагалище защищает нижнюю часть стебля у многих злаков.', 'world:botany/670'),
+  ('obj:root_nodule_bacterium', 3, 'fact', 'fact', '', 'Клубеньковые бактерии живут с бобовыми растениями в симбиозе.', 'world:botany/670');
+
+REPLACE INTO rita_domain_member (domain, concept, source) VALUES
+  ('dom:science.biology.botany', 'obj:lenticel', 'world:botany/670'),
+  ('dom:science.biology.botany', 'obj:rhizosphere', 'world:botany/670'),
+  ('dom:science.biology.botany', 'obj:root_nodule', 'world:botany/670'),
+  ('dom:science.biology.botany', 'obj:seed_bank', 'world:botany/670'),
+  ('dom:science.biology.botany', 'obj:plant_community', 'world:botany/670'),
+  ('dom:science.biology.botany', 'obj:pollinator', 'world:botany/670'),
+  ('dom:science.biology.botany', 'obj:nectar', 'world:botany/670'),
+  ('dom:science.biology.botany', 'obj:sapwood', 'world:botany/670'),
+  ('dom:science.biology.botany', 'obj:heartwood', 'world:botany/670'),
+  ('dom:science.biology.botany', 'obj:latex', 'world:botany/670'),
+  ('dom:science.biology.botany', 'obj:sporophyll', 'world:botany/670'),
+  ('dom:science.biology.botany', 'obj:archegonium', 'world:botany/670'),
+  ('dom:science.biology.botany', 'obj:antheridium', 'world:botany/670'),
+  ('dom:science.biology.botany', 'obj:megaspore', 'world:botany/670'),
+  ('dom:science.biology.botany', 'obj:microspore', 'world:botany/670'),
+  ('dom:science.biology.botany', 'obj:embryo_sac', 'world:botany/670'),
+  ('dom:science.biology.botany', 'obj:leaf_sheath', 'world:botany/670'),
+  ('dom:science.biology.botany', 'obj:root_nodule_bacterium', 'world:botany/670');

@@ -1,0 +1,21 @@
+{
+  "name": "solver.section",
+  "version": 1,
+  "provider": "RitaSection::of",
+  "area": "решатели",
+  "consumers": ["RitaConsciousness", "RitaDesigner"],
+  "about": "Геометрические характеристики простого сечения (мм): прямоугольник, круг, кольцо или двутавр → площадь, моменты инерции Iy и Iz, моменты сопротивления Wy и Wz, полярный момент для круглых сечений; отказ — кодом.",
+  "shape": {
+    "type": "object",
+    "fields": {
+      "ok": {"type": "bool"},
+      "area": {"type": "number", "nullable": true},
+      "iy": {"type": "number", "nullable": true},
+      "iz": {"type": "number", "nullable": true},
+      "wy": {"type": "number", "nullable": true},
+      "wz": {"type": "number", "nullable": true},
+      "iy_torsion": {"type": "number", "nullable": true},
+      "error": {"type": "string", "nullable": true}
+    }
+  }
+}

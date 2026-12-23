@@ -1,0 +1,5 @@
+-- Сомнение дорожки electronics-510: прогнозы записаны в историческую шкалу.
+DELETE FROM rita_doubt WHERE source = 'world:doubts/lw-electronics';
+REPLACE INTO rita_doubt (id, kind, subject, why, action, now_at, layer, status, decision, found_by, found_on, source) VALUES
+  ('d:electronics:future-history-510', 'data', 'rita_history 2027–2032', 'Записи описывают ожидаемые события, а не завершённые исторические факты.', 'kept', 'Rita/kb/world/technology/electronics/510-numbers-history.sql', 'история области', 'open', 'Требуется решение владельца о допустимости прогнозов в rita_history.', 'lw-electronics', '2026-11-11', 'world:doubts/lw-electronics'),
+  ('d:electronics:future-history-690', 'data', 'rita_history 2045–2050', 'Новые записи также описывают ожидаемые события, а не завершённые исторические факты.', 'kept', 'Rita/kb/world/technology/electronics/690-numbers-history.sql', 'история области', 'open', 'Требуется решение владельца о допустимости прогнозов в rita_history.', 'lw-electronics', '2026-11-11', 'world:doubts/lw-electronics');

@@ -1,0 +1,1 @@
+{"name":"mask.guess","version":1,"provider":"RitaMask::predict","consumers":["предобучение"],"about":"Догадки о скрытом значении связи: значение, вес голосов, адреса строк-голосов.","shape":{"type":"object","fields":{"guess":{"type":"list"}}}}

@@ -1,0 +1,39 @@
+@ mind_temporal.php
+A c_pick
+A c_context
+A wh_item
+F1 tm_parse text:str -> map ; временное сравнение: «что было раньше: X или Y», «кто старше: X или Y», «что позже …», «кто моложе …»
+  t = text.trim().replace("?", "").trim()
+  m = regex_find("^(?i)(что|кто|какое событие)( было| случилось| родился)? (раньше|позже|старше|моложе|младше|древнее)[:,]? ", t)
+  if m == "" { return {} }
+  rest = t.slice(m.len, t.len)
+  at = rest.lower().index(" или ")
+  if at < 0 { return {} }
+  dir = "early"
+  if regex_find("(позже|моложе|младше)", m.lower()) != "" { dir = "late" }
+  return {a: rest.slice(0, at).trim(), b: rest.slice(at + 5, rest.len).trim(), dir: dir}
+T F1("Что было раньше: Первая мировая война или Великая французская революция?") = {a: "Первая мировая война", b: "Великая французская революция", dir: "early"}
+F2 tm_year g:any name:str cx:map -> int ; год предмета из своей базы: рождение, основание, начало, время, открытие (первое найденное)
+  it = c_pick(g, [name, name.slice(0, 1).upper() + name.slice(1, name.len)], cx)
+  if !it.has("q") { return -100000 }
+  for p in ["born", "start", "founded", "time", "discovered"] {
+  y = db_query(g, "SELECT y FROM yr WHERE q = ? AND p = ? LIMIT 1", [str(it["q"]), p])
+  if y.len > 0 { return int(y[0]["y"]) }
+  }
+  return -100000
+F3 m_temporal ctx:map -> map ; модуль мышления стадии reply (временные рассуждения): сравнение по годам из своей базы с годами в ответе
+  q0 = F1(str(ctx.get_or("text", "")))
+  if !q0.has("a") { return {} }
+  path = rita_var() + "wikidata-ru.sqlite"
+  if !file_exists(path) { return {} }
+  g = db_open(path)
+  cx = c_context(str(ctx.get_or("db", "")), str(ctx.get_or("session", "")))
+  ya = F2(g, str(q0["a"]), cx)
+  yb = F2(g, str(q0["b"]), cx)
+  if ya == -100000 or yb == -100000 { return {} }
+  first = str(q0["a"])
+  if yb < ya { first = str(q0["b"]) }
+  last = str(q0["b"])
+  if first == str(q0["b"]) { last = str(q0["a"]) }
+  if str(q0["dir"]) == "late" { return {reply: "Позже — " + last + " (" + str(ya) + " и " + str(yb) + " — годы по моей базе).", note: "время: позже"} }
+  return {reply: "Раньше — " + first + " (" + str(ya) + " и " + str(yb) + " — годы по моей базе).", note: "время: раньше"}

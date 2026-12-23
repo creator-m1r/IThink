@@ -1,0 +1,103 @@
+@ book_import.cc
+A bk_markers
+A bk_sense
+A bk_nominal
+A bk_named
+A bk_np
+A bk_norm
+A bk_agrees
+A bk_case
+A bk_base
+A bk_say
+A bk_fill
+A bk_init
+A bk_links
+A bk_infer
+F1 bk_rows path:str -> list ; таблица TSV → строки-словари по заголовку (первая строка); пустые строки пропускаются; порядок — как в файле (детерминированно)
+  ls = str(read_text(path)).split("\n")
+  out = []
+  if ls.len == 0 { return out }
+  hd = str(ls[0]).split("\t")
+  for i in 1..ls.len {
+  if str(ls[i]).trim() != "" {
+  c = str(ls[i]).split("\t")
+  r = {}
+  for j in 0..hd.len {
+  v = ""
+  if j < c.len { v = str(c[j]) }
+  r[str(hd[j])] = v
+  }
+  out.push(r)
+  }
+  }
+  return out
+F2 bk_ext_init db:str -> bool ; внешние извлечения (чужой конвейер): сырые строки, связи блоков, правила — отдельно от знаний Риты, все со статусом «не проверено» и именем того, кто извлёк
+  d = db_open(db)
+  db_exec(d, "CREATE TABLE IF NOT EXISTS bk_ext (id INTEGER PRIMARY KEY, who TEXT, book TEXT, discipline TEXT, kind TEXT, rule_id TEXT, block TEXT, text TEXT, decoded INTEGER DEFAULT 0, status TEXT DEFAULT 'unverified', UNIQUE (who, book, kind, block, text))", [])
+  db_exec(d, "CREATE TABLE IF NOT EXISTS bk_ext_link (who TEXT, book TEXT, a TEXT, b TEXT, kind TEXT, status TEXT DEFAULT 'unverified', PRIMARY KEY (who, book, a, b, kind))", [])
+  db_exec(d, "CREATE TABLE IF NOT EXISTS bk_ext_rule (who TEXT, id TEXT, discipline TEXT, layer TEXT, feature TEXT, op TEXT, threshold TEXT, action TEXT, confidence TEXT, source TEXT, status TEXT DEFAULT 'unverified', PRIMARY KEY (who, id))", [])
+  return true
+F3 bk_import kb:str db:str dir:str who:str -> map ; записать Рите чужие извлечения из папки dir: sense.tsv (определения, законы, правила, теоремы, нормы, примеры) — сырая строка в bk_ext, текст декодирует сама Рита своим декодером (bk_sense) в знания с происхождением who; закон, правило, теорема, норма, которые не разобрались, — знание «как в книге» целиком; semantic_layer.tsv — сырые пары; relations_grouped.tsv — связи блоков; rules_grouped.tsv — правила вёрстки; всё — «не проверено»; затем связи и вывод через род
+  bk_init(db)
+  F2(db)
+  d = db_open(db)
+  mk = bk_markers(kb)
+  say = bk_say(kb)
+  srcs = {}
+  n = {raw: 0, knows: 0, kept: 0, sem: 0, links: 0, rules: 0}
+  db_exec(d, "BEGIN", [])
+  db_exec(d, "DELETE FROM bk_know WHERE origin = ?", [who])
+  for r in F1(dir + "/sense.tsv") {
+  bk = str(r.get_or("relpath", ""))
+  if !srcs.has(bk) {
+  db_exec(d, "INSERT OR IGNORE INTO bk_source (path, title, pages, mode) VALUES (?, ?, 0, ?)", [who + ":" + bk, bk, who])
+  srcs[bk] = int(db_query(d, "SELECT id FROM bk_source WHERE path = ?", [who + ":" + bk])[0]["id"])
+  }
+  sid = int(srcs[bk])
+  kind = str(r.get_or("kind", ""))
+  txt = str(r.get_or("surface", "")).replace("¬", "").trim()
+  db_exec(d, "INSERT OR IGNORE INTO bk_ext (who, book, discipline, kind, rule_id, block, text) VALUES (?, ?, ?, ?, ?, ?, ?)", [who, bk, str(r.get_or("discipline", "")), kind, str(r.get_or("rule_id", "")), str(r.get_or("block", "")), txt])
+  n["raw"] = int(n["raw"]) + 1
+  got = 0
+  for x in bk_sense(txt, mk, true, "") {
+  rel = str(x["rel"])
+  if rel != "undecoded" {
+  ph = ""
+  wy = ""
+  if say.has(rel) {
+  ph = bk_fill(str(say[rel]["phrase"]), str(x["term"]), str(x["obj"]))
+  wy = bk_fill(str(say[rel]["why"]), str(x["term"]), str(x["obj"]))
+  }
+  ng = 0
+  if x["neg"] { ng = 1 }
+  db_exec(d, "INSERT OR IGNORE INTO bk_know (rel, term, obj, ohead, say, why, text, src, page, gen, neg, origin) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 0, 0, ?, ?)", [rel, str(x["term"]), str(x["obj"]), str(x.get_or("ohead", "")), ph, wy, txt, sid, ng, who])
+  got += 1
+  }
+  }
+  lk = kind.lower()
+  if got == 0 and say.has(lk) and txt.split(" ").len >= 4 {
+  db_exec(d, "INSERT OR IGNORE INTO bk_know (rel, term, obj, say, why, text, src, page, gen, neg, origin) VALUES (?, '', ?, ?, ?, ?, ?, 0, 0, 0, ?)", [lk, txt, bk_fill(str(say[lk]["phrase"]), "", txt), bk_fill(str(say[lk]["why"]), "", txt), txt, sid, who])
+  n["kept"] = int(n["kept"]) + 1
+  }
+  if got > 0 { db_exec(d, "UPDATE bk_ext SET decoded = ? WHERE who = ? AND book = ? AND kind = ? AND block = ? AND text = ?", [got, who, bk, kind, str(r.get_or("block", "")), txt]) }
+  n["knows"] = int(n["knows"]) + got
+  }
+  for r in F1(dir + "/semantic_layer.tsv") {
+  db_exec(d, "INSERT OR IGNORE INTO bk_ext (who, book, discipline, kind, rule_id, block, text) VALUES (?, ?, ?, ?, '', '', ?)", [who, str(r.get_or("book_id", "")), str(r.get_or("discipline", "")), str(r.get_or("semantic_role", "")), str(r.get_or("subject", "")) + " => " + str(r.get_or("object", ""))])
+  n["sem"] = int(n["sem"]) + 1
+  }
+  for r in F1(dir + "/relations_grouped.tsv") {
+  ab = str(r.get_or("surface", "")).split("->")
+  if ab.len == 2 {
+  db_exec(d, "INSERT OR IGNORE INTO bk_ext_link (who, book, a, b, kind) VALUES (?, ?, ?, ?, ?)", [who, str(r.get_or("relpath", "")), str(ab[0]), str(ab[1]), str(r.get_or("value", ""))])
+  n["links"] = int(n["links"]) + 1
+  }
+  }
+  for r in F1(dir + "/rules_grouped.tsv") {
+  db_exec(d, "INSERT OR REPLACE INTO bk_ext_rule (who, id, discipline, layer, feature, op, threshold, action, confidence, source) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", [who, str(r.get_or("rule_id", "")), str(r.get_or("discipline", "")), str(r.get_or("layer", "")), str(r.get_or("feature", "")), str(r.get_or("op", "")), str(r.get_or("threshold", "")), str(r.get_or("action", "")), str(r.get_or("confidence", "")), str(r.get_or("source", ""))])
+  n["rules"] = int(n["rules"]) + 1
+  }
+  db_exec(d, "COMMIT", [])
+  n["link_all"] = bk_links(db)
+  n["inferred"] = bk_infer(kb, db)
+  return n

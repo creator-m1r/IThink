@@ -1,0 +1,73 @@
+@ wlearn_explore.php
+A w_learn_library
+A l_db
+F1 w_topics db:str n:int -> list ; темы для исследования (уже пройденные — пропустить, они в базе опыта): слова-существительные в начальной форме (морфология Риты), которыми она объясняет другие понятия в своей сути, но сами в картине мира не записаны (чаще встречаются — раньше); затем пробелы разговоров
+  d = db_open(db)
+  e = db_open(l_db())
+  db_exec(e, "CREATE TABLE IF NOT EXISTS learn_topic (topic TEXT PRIMARY KEY, at TEXT)", [])
+  tried = []
+  for r in db_query(e, "SELECT topic FROM learn_topic", []) {
+  tried.push(str(r["topic"]))
+  }
+  cnt = {}
+  for r in db_query(d, "SELECT note_ru FROM rita_essence WHERE kind = 'essential'", []) {
+  t = str(r["note_ru"]).lower()
+  for c in [".", ",", ";", ":", "—", "(", ")", "«", "»"] {
+  t = t.replace(c, " ")
+  }
+  for w in t.split(" ") {
+  if w.len >= 5 {
+  cnt[w] = cnt.get_or(w, 0.0) + 1.0
+  }
+  }
+  }
+  words = []
+  for w in cnt.keys() {
+  if cnt[w] >= 3.0 { words.push(w) }
+  }
+  out = []
+  best = 1000.0
+  while out.len < n and best >= 3.0 {
+  best = 0.0
+  pick = ""
+  for w in words {
+  if cnt[w] > best and !out.has(w) { best = cnt[w]
+  pick = w }
+  }
+  if pick == "" { best = 0.0 } else {
+  cnt[pick] = 0.0
+  m = rita_port("morph", {word: pick})
+  if m.get_or("found", false) and !m.get_or("guess", false) { pick = str(m.get_or("lemma", pick)).lower() }
+  if regex_find("(ая|яя|ой|ый|ий|ое|ее|ые|ие|ого|его)$", pick) == "" and db_query(d, "SELECT lemma FROM rita_lex WHERE lemma = ? AND pos = 'NOUN' AND kind = 'common'", [pick]).len > 0 and db_query(d, "SELECT lemma FROM rita_lex WHERE lemma = ? AND (pos = 'ADJ' OR kind = 'name')", [pick]).len == 0 and db_query(d, "SELECT id FROM rita_concept WHERE head = ?", [pick]).len == 0 and !tried.has(pick) and !out.has(pick) { out.push(pick) }
+  }
+  }
+  for r in db_query(d, "SELECT DISTINCT lower(subject) AS s FROM rita_research_gap", []) {
+  s = str(r["s"]).trim()
+  if out.len < n and db_query(d, "SELECT lemma FROM rita_lex WHERE lemma = ? AND pos = 'NOUN'", [s]).len > 0 and db_query(d, "SELECT id FROM rita_concept WHERE head = ?", [s]).len == 0 and !out.has(s) and !tried.has(s) { out.push(s) }
+  }
+  return out
+F2 w_write_chapter topic:str num:int -> str ; учитель пишет короткую главу о теме: что это, из чего состоит, где встречается, для чего нужно
+  t = ask_model("Ты — автор школьного учебника. Пиши точно, простыми предложениями, без выдумок.", "Напиши короткую главу учебника (6–9 предложений) о понятии «" + topic + "»: что это такое (род и отличительный признак), из чего состоит, где встречается, для чего нужно или чем важно. Начни строкой «Глава " + str(num) + ". " + topic + ".» Если такого понятия нет или ты его не знаешь, ответь одним словом: НЕТ.")
+  if t.trim() == "" or t.trim().upper() == "НЕТ" { return "" }
+  return t
+F3 w_explore base:str work:str n:int rounds:int -> str ; исследовать: темы из пробелов → главы учителя → учёба по главам без задачника; всё — файлами в рабочей папке
+  topics = F1(base, n)
+  e = db_open(l_db())
+  for tp in topics {
+  db_exec(e, "INSERT OR IGNORE INTO learn_topic (topic, at) VALUES (?, datetime('now'))", [tp])
+  }
+  names = []
+  i = 0
+  for tp in topics {
+  i += 1
+  ch = F2(tp, i)
+  if ch != "" {
+  name = "ch" + str(100 + i).slice(1, 3) + ".txt"
+  write_text(work + "/chapters/" + name, ch + "\n")
+  names.push(name)
+  }
+  }
+  write_text(work + "/chapters/chapters.json", json_encode(names))
+  write_text(work + "/topics.json", json_encode({topics: topics, chapters: names}))
+  if names.len == 0 { return "нет глав" }
+  return w_learn_library(work + "/chapters", work + "/self", base, rounds)

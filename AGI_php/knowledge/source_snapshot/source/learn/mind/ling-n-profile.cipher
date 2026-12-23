@@ -1,0 +1,69 @@
+@ mind_ling_n_profile.php
+
+F1 ln_profile_norm word:str -> str ; нормализовать слово для объединённого лексического профиля
+  out = str(word).lower().trim().replace("ё", "е")
+  while out.len > 0 and ".,!?;:()[]{}«»\"'".index(out.slice(out.len - 1, out.len)) >= 0 { out = out.slice(0, out.len - 1) }
+  while out.len > 0 and ".,!?;:()[]{}«»\"'".index(out.slice(0, 1)) >= 0 { out = out.slice(1, out.len) }
+  return out
+
+F2 ln_profile d:any word:str session:str -> map ; объединить сведения существующих подслоёв без догадки о неизвестном слове
+  w = F1(word)
+  empty = {word: w, found: false, lexeme: {}, senses: [], relations: [], vocabulary: {}, origin: {}, usage: {}, operative: {}}
+  if w == "" { return empty }
+  lex = db_query(d, "SELECT lemma, form, content, functions, stock, origin, sphere, register FROM rita_ling_n_lexeme WHERE lemma = ? LIMIT 1", [w])
+  layer = db_query(d, "SELECT word, layer, feature, replacement, example FROM rita_ling_n_layer WHERE word = ? LIMIT 1", [w])
+  origin = db_query(d, "SELECT word, origin, lang, signs, example FROM rita_ling_n_origin WHERE word = ? LIMIT 1", [w])
+  senses = db_query(d, "SELECT sense_no, type, gloss, example FROM rita_ling_n_sense WHERE word = ? ORDER BY sense_no", [w])
+  relations = db_query(d, "SELECT kind, word1, word2, distinction, example FROM rita_ling_n_rel WHERE word1 = ? OR word2 = ? ORDER BY id", [w, w])
+  usage = db_query(d, "SELECT sphere, register, example FROM rita_ling_n_usage WHERE word = ? LIMIT 1", [w])
+  operative = {}
+  if str(session).trim() != "" {
+  hits = db_query(d, "SELECT session, word, hits, last_turn FROM rita_ling_n_operative WHERE session = ? AND word = ? LIMIT 1", [str(session).trim(), w])
+  if hits.len > 0 { operative = hits[0] }
+  }
+  found = lex.len > 0 or layer.len > 0 or origin.len > 0 or senses.len > 0 or relations.len > 0
+  lexeme = {}
+  vocabulary = {}
+  origin_card = {}
+  usage_card = {}
+  if lex.len > 0 { lexeme = lex[0] }
+  if layer.len > 0 { vocabulary = layer[0] }
+  if origin.len > 0 { origin_card = origin[0] }
+  if usage.len > 0 { usage_card = usage[0] }
+  return {word: w, found: found, lexeme: lexeme, senses: senses, relations: relations, vocabulary: vocabulary, origin: origin_card, usage: usage_card, operative: operative}
+; Examples: F2(db, "кафтан", "s1") возвращает found=true и vocabulary.layer="историзм", если загружена карточка слоя
+; Examples: F2(db, "неизвестное", "s1") возвращает found=false и пустые списки, не создавая сведения
+
+F3 ln_profile_code d:any unit:map -> list ; выдать одну каноническую LEX-строку с признаками всех найденных подслоёв
+  if str(unit.get_or("kind", "word")) != "word" { return [] }
+  label = str(unit.get_or("label", "w1"))
+  session = str(unit.get_or("session", ""))
+  p = F2(d, str(unit.get_or("text", "")), session)
+  if not p.get_or("found", false) { return [] }
+  fields = [str(p["word"])]
+  lex = p.get_or("lexeme", {})
+  if lex.len > 0 { fields.push("лексема=" + str(lex.get_or("lemma", "")) + ";запас=" + str(lex.get_or("stock", "")) + ";происхождение=" + str(lex.get_or("origin", ""))) }
+  vocabulary = p.get_or("vocabulary", {})
+  if vocabulary.len > 0 { fields.push("слой=" + str(vocabulary.get_or("layer", "")) + ";признак=" + str(vocabulary.get_or("feature", ""))) }
+  origin = p.get_or("origin", {})
+  if origin.len > 0 { fields.push("язык=" + str(origin.get_or("lang", "")) + ";признаки=" + str(origin.get_or("signs", ""))) }
+  if p.get_or("senses", []).len > 0 { fields.push("значений=" + str(p["senses"].len)) }
+  if p.get_or("relations", []).len > 0 { fields.push("отношений=" + str(p["relations"].len)) }
+  operative = p.get_or("operative", {})
+  if operative.len > 0 { fields.push("оперативных_касаний=" + str(operative.get_or("hits", 0))) }
+  return ["LEX " + label + ", " + fields.join(", ")]
+; Examples: F3(db, {kind: "word", label: "w1", text: "кафтан"}) возвращает одну строку LEX с запасом и происхождением
+; Examples: F3(db, {kind: "sentence", label: "s1", text: "кафтан"}) возвращает [] и не кодирует слово как предложение
+
+F4 m_ln_profile ctx:map -> map ; разговорный вход объединённого профиля с необязательной оперативной сессией
+  dbp = str(ctx.get_or("db", ""))
+  if dbp == "" { return {} }
+  d = db_open(dbp)
+  word = str(ctx.get_or("word", ctx.get_or("text", "")))
+  session = str(ctx.get_or("session", ""))
+  if session != "" {
+  w = F1(word)
+  if w != "" { db_exec(d, "REPLACE INTO rita_ling_n_operative (session, word, hits, last_turn) VALUES (?, ?, COALESCE((SELECT hits FROM rita_ling_n_operative WHERE session = ? AND word = ?), 0) + 1, COALESCE((SELECT MAX(last_turn) FROM rita_ling_n_operative WHERE session = ?), 0) + 1)", [session, w, session, w, session]) }
+  }
+  unit = {kind: "word", label: str(ctx.get_or("label", "w1")), text: word, session: session}
+  return {profile: F2(d, word, session), code: F3(d, unit)}

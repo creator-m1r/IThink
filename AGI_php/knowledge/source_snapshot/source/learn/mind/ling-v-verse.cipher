@@ -1,0 +1,508 @@
+@ mind_ling_v_verse.php
+A lp_stress_info
+A lp_is_clitic
+A lm_remember
+A lm_encode
+A lm_style
+A lm_decode
+A lm_number
+A lm_letter
+A lm_root
+A lm_pos_of
+A lm_tense
+A lm_parse_cipher
+A lm_gender
+A lm_case
+A lm_verb_gram
+A lm_inflect
+A lp_morphs
+A ln_lex_fallback
+
+F1 vs_vowels word:str -> int ; число гласных — слогов слова
+  n = 0
+  for ch in word.lower().chars() { if "аеёиоуыэюя".index(ch) >= 0 { n = n + 1 } }
+  return n
+T F1("мороз") = 2
+T F1("красавица") = 4
+
+F2 vs_words line:str -> list ; слова строки по порядку: строчные, без знаков; составное через дефис — два слова (мороз-воевода)
+  t = line.lower()
+  for mark in ".,!?;:—–«»\"()…-" { t = t.replace(mark, " ") }
+  out = []
+  for token in t.split(" ") { if str(token).trim() != "" { out.push(str(token).trim()) } }
+  return out
+T F2("Мороз и солнце; день чудесный!") = ["мороз", "и", "солнце", "день", "чудесный"]
+T F2("Мороз-воевода дозором") = ["мороз", "воевода", "дозором"]
+
+F3 vs_word_info d:any word:str -> map ; слог и ударение слова: n — слогов, pos — ударный слог, known — ударение известно (словарь, ё, выучено из стихов), clitic — служебное односложное
+  n = vs_vowels(word)
+  if n == 0 { return {word: word, n: 0, pos: 0, known: false, clitic: false} }
+  if n == 1 { return {word: word, n: 1, pos: 1, known: true, clitic: lp_is_clitic(d, word)} }
+  info = lp_stress_info(d, word, 0)
+  src = str(info.get_or("source", ""))
+  for r in rita_port("word", {word: word}) { if str(r.get_or("pos", "")).upper() == "PREP" { src = "free" } }
+  return {word: word, n: n, pos: int(info.get_or("position", 0)), known: src == "fact" or src == "learned" or str(info.get_or("basis", "")) == "lemma", clitic: false, basis: str(info.get_or("basis", src))}
+
+F4 vs_line_info d:any line:str -> map ; строка как ряд слогов: слова с началом (номер первого слога), числом слогов и ударением; total — слогов в строке
+  words = []
+  start = 0
+  for w in vs_words(line) {
+  info = vs_word_info(d, w)
+  if int(info["n"]) == 0 { continue }
+  info["start"] = start
+  words.push(info)
+  start = start + int(info["n"])
+  }
+  return {line: line, words: words, total: start}
+
+F5 vs_strong base:str i:int -> bool ; сильное ли место i в схеме размера (ямб 01, хорей 10, дактиль 100, амфибрахий 010, анапест 001)
+  k = i % base.len
+  return base.slice(k, k + 1) == "1"
+T F5("01", 1) = true
+T F5("100", 4) = false
+
+F6 vs_meter_score d:any infos:list base:str -> map ; согласие строк со схемой: hits — известные ударения многосложных слов на сильных местах, conflicts — на слабых, impossible — многосложное слово без сильного места внутри (в этом размере не встанет); односложные не учитываются
+  hits = 0
+  conflicts = 0
+  impossible = 0
+  misses = 0
+  for info in infos {
+  for w in info["words"] {
+  n = int(w["n"])
+  st = int(w["start"])
+  if n == 1 {
+  if w["clitic"] and vs_strong(base, st) { misses = misses + 1 }
+  continue
+  }
+  if w["known"] {
+  if vs_strong(base, st + int(w["pos"]) - 1) { hits = hits + 1 } else { conflicts = conflicts + 1 }
+  for k in 0..n { if k + 1 != int(w["pos"]) and vs_strong(base, st + k) { misses = misses + 1 } }
+  } else {
+  strong = 0
+  for k in 0..n { if vs_strong(base, st + k) { strong = strong + 1 } }
+  if strong == 0 { impossible = impossible + 1 }
+  }
+  }
+  }
+  return {score: hits * 2 - conflicts * 3 - impossible * 2, hits: hits, conflicts: conflicts, impossible: impossible, misses: misses}
+
+F7 vs_meter d:any infos:list -> map ; размер стиха — схема из rita_ling_r_meter с наибольшим согласием (при равенстве — с меньшим числом пропусков ударения на сильных местах: «Ты и убогая» — дактиль, не ямб) (Томашевский: размер — закон чередования сильных и слабых мест; известные ударения не падают на слабые места, незнакомые слова должны вмещать сильное место)
+  best = {name: "", base: "", score: -1000000, hits: 0, conflicts: 0, impossible: 0, second: -1000000}
+  second = -1000000
+  for row in db_query(d, "SELECT name, stress_pattern FROM rita_ling_r_meter ORDER BY priority DESC, id", []) {
+  base = str(row["stress_pattern"])
+  if base == "" { continue }
+  sc = vs_meter_score(d, infos, base)
+  better = int(sc["score"]) > int(best["score"])
+  if int(sc["score"]) == int(best["score"]) and int(sc["misses"]) < int(best.get_or("misses", 1000000)) { better = true }
+  if better {
+  if int(sc["score"]) > int(best["score"]) { second = int(best["score"]) }
+  best = {name: str(row["name"]), base: base, score: int(sc["score"]), hits: int(sc["hits"]), conflicts: int(sc["conflicts"]), impossible: int(sc["impossible"]), misses: int(sc["misses"])}
+  } else { if int(sc["score"]) > second { second = int(sc["score"]) } }
+  }
+  best["second"] = second
+  return best
+
+F8 vs_feet base:str total:int -> int ; число стоп строки — сильных мест в её слогах
+  n = 0
+  for i in 0..total { if vs_strong(base, i) { n = n + 1 } }
+  return n
+
+F9 vs_clausula base:str total:int -> int ; клаузула — безударные слоги после последнего сильного места (0 мужская, 1 женская, 2 дактилическая)
+  last = -1
+  for i in 0..total { if vs_strong(base, i) { last = i } }
+  if last < 0 { return 0 }
+  return total - 1 - last
+
+F10 vs_rhyme_key d:any line:str -> map ; рифменная часть строки: последнее слово от ударной гласной до конца (ё читается как о); word — само слово
+  ws = vs_words(line)
+  if ws.len == 0 { return {key: "", word: ""} }
+  w = str(ws[ws.len - 1])
+  info = vs_word_info(d, w)
+  pos = int(info["pos"])
+  if pos < 1 { pos = 1 }
+  k = 0
+  idx = 0
+  chars = w.chars()
+  for i in 0..chars.len {
+  if "аеёиоуыэюя".index(str(chars[i])) >= 0 {
+  k = k + 1
+  if k == pos { idx = i }
+  }
+  }
+  known = info["known"] or int(info["n"]) == 1
+  return {key: w.slice(idx, w.len).replace("ё", "о"), word: w, known: known}
+
+F11 vs_rhymes a:map b:map -> bool ; рифмуются ли две строки: совпала рифменная часть; открытый ударный слог (рифменная часть — одна гласная: ты — красоты) — совпали две последние буквы слов; при известных ударениях — та же ударная гласная со следующей буквой и та же последняя буква, йотированные равны простым (ядрёный — студёной, жемчужною — южную рифма; богатый — печальный нет); ударение не выучено — совпали три последние буквы; одно и то же слово — не рифма
+  if str(a["word"]) == "" or str(b["word"]) == "" { return false }
+  if str(a["word"]) == str(b["word"]) { return false }
+  if str(a["key"]) == str(b["key"]) and str(a["key"]) != "" { return true }
+  ka = vs_rnorm(str(a["key"]))
+  kb = vs_rnorm(str(b["key"]))
+  wa0 = str(a["word"]).replace("ё", "е")
+  wb0 = str(b["word"]).replace("ё", "е")
+  if (ka.chars().len == 1 or kb.chars().len == 1) and wa0.chars().len >= 2 and wb0.chars().len >= 2 {
+  return wa0.slice(wa0.len - 2, wa0.len) == wb0.slice(wb0.len - 2, wb0.len)
+  }
+  if a.get_or("known", false) and b.get_or("known", false) {
+  if ka.chars().len >= 2 and kb.chars().len >= 2 and ka.slice(0, 2) == kb.slice(0, 2) and ka.slice(ka.len - 1, ka.len) == kb.slice(kb.len - 1, kb.len) { return true }
+  return false
+  }
+  wa = str(a["word"]).replace("ё", "е")
+  wb = str(b["word"]).replace("ё", "е")
+  if wa.chars().len >= 3 and wb.chars().len >= 3 and wa.slice(wa.len - 3, wa.len) == wb.slice(wb.len - 3, wb.len) { return true }
+  return false
+
+F12 vs_scheme d:any lines:list -> str ; схема рифмовки: строка получает букву первой рифмующейся с ней прежней строки, иначе новую
+  letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+  keys = []
+  out = ""
+  used = 0
+  marks = []
+  for line in lines {
+  k = vs_rhyme_key(d, str(line))
+  mark = ""
+  for j in 0..keys.len { if mark == "" and vs_rhymes(keys[j], k) { mark = str(marks[j]) } }
+  if mark == "" { mark = letters.slice(used, used + 1); used = used + 1 }
+  keys.push(k)
+  marks.push(mark)
+  out = out + mark
+  }
+  return out
+
+F13 vs_lines text:str -> list ; строки стиха без заголовка «#» и пустых
+  out = []
+  for raw in text.replace("\r", "").split("\n") {
+  t = str(raw).trim()
+  if t == "" or t.slice(0, 1) == "#" { continue }
+  out.push(t)
+  }
+  return out
+
+F14 vs_say d:any key:str -> str ; слово ответа из rita_ling_v_say
+  q = db_query(d, "SELECT text FROM rita_ling_v_say WHERE key = ?", [key])
+  if q.len > 0 { return str(q[0]["text"]) }
+  return key
+
+F15 vs_understand d:any text:str -> map ; понимание стиха: размер, число стоп, клаузулы, рифмовка и её название, строфа
+  lines = vs_lines(text)
+  infos = []
+  for l in lines { infos.push(vs_line_info(d, l)) }
+  m = vs_meter(d, infos)
+  base = str(m["base"])
+  feetc = {}
+  clas = []
+  for info in infos {
+  if base == "" { continue }
+  f = str(vs_feet(base, int(info["total"])))
+  feetc[f] = int(feetc.get_or(f, 0)) + 1
+  tail = vs_clausula(base, int(info["total"]))
+  q = db_query(d, "SELECT name FROM rita_ling_v_clausula WHERE tail = ?", [tail])
+  if q.len > 0 { clas.push(str(q[0]["name"])) } else { clas.push(str(tail)) }
+  }
+  feet = 0
+  fcount = 0
+  for k in feetc.keys() { if int(feetc[k]) > fcount { fcount = int(feetc[k]); feet = int(k) } }
+  scheme = vs_scheme(d, lines)
+  sname = ""
+  probe = scheme
+  if probe.len > 4 and probe.slice(0, 4) == "ABAB" { probe = "ABAB" }
+  sq = db_query(d, "SELECT name FROM rita_ling_v_scheme WHERE scheme = ?", [probe])
+  if sq.len > 0 { sname = str(sq[0]["name"]) }
+  stq = db_query(d, "SELECT name FROM rita_ling_v_stanza WHERE lines = ?", [lines.len])
+  stanza = str(lines.len)
+  if stq.len > 0 { stanza = str(stq[0]["name"]) }
+  return {lines: lines, infos: infos, meter: str(m["name"]), base: base, score: int(m["score"]), margin: int(m["score"]) - int(m["second"]), conflicts: int(m["conflicts"]), hits: int(m["hits"]), feet: feet, clausulas: clas, scheme: scheme, scheme_name: sname, stanza: stanza}
+
+F16 vs_learn d:any u:map source:str -> list ; самообучение ударениям по стиху: если размер согласован (нет конфликтов, не меньше трёх попаданий, отрыв от второго размера не меньше 4), у многосложного слова с неизвестным ударением ровно одно сильное место внутри — оно и есть ударение; пишется в rita_ling_v_stress (форма; и лемма, если число слогов то же)
+  out = []
+  base = str(u["base"])
+  if base == "" or int(u["conflicts"]) > 0 or int(u["hits"]) < 3 or int(u.get_or("margin", 0)) < 4 { return out }
+  for info in u["infos"] {
+  for w in info["words"] {
+  n = int(w["n"])
+  if n < 2 or w["known"] { continue }
+  st = int(w["start"])
+  strong = []
+  for k in 0..n { if vs_strong(base, st + k) { strong.push(k + 1) } }
+  if strong.len != 1 { continue }
+  pos = int(strong[0])
+  word = str(w["word"])
+  names = [word]
+  pr = rita_port("word", {word: word})
+  if pr.len > 0 {
+  lemma = str(pr[0].get_or("lemma", "")).lower()
+  if lemma != "" and lemma != word and vs_vowels(lemma) == n { names.push(lemma) }
+  }
+  for nm in names {
+  if db_query(d, "SELECT seen FROM rita_ling_v_stress WHERE word = ? AND vowel = ?", [nm, pos]).len > 0 {
+  db_exec(d, "UPDATE rita_ling_v_stress SET seen = seen + 1 WHERE word = ? AND vowel = ?", [nm, pos])
+  } else { db_exec(d, "INSERT INTO rita_ling_v_stress (word, vowel, seen, source) VALUES (?, ?, 1, ?)", [nm, pos, source]) }
+  }
+  out.push(word + ":" + str(pos))
+  }
+  }
+  return out
+
+F17 vs_read_dir d:any dir:str -> list ; чтение папки стихов: два прохода самообучения ударениям по всем файлам, затем понимание каждого стиха — в rita_ling_v_poem, строки — в память конструкций (lm_remember, источник poem:<файл>)
+  files = []
+  for name in list_dir(dir).sorted() { if str(name).index(".txt") > 0 { files.push(str(name)) } }
+  for pass in [1, 2] {
+  for f in files { vs_learn(d, vs_understand(d, read_text(dir + "/" + f)), "poem:" + f) }
+  }
+  out = []
+  for f in files {
+  text = read_text(dir + "/" + f)
+  u = vs_understand(d, text)
+  title = ""
+  for raw in text.split("\n") { if title == "" and str(raw).trim().slice(0, 1) == "#" { title = str(raw).trim().slice(1, str(raw).trim().len).trim() } }
+  db_exec(d, "REPLACE INTO rita_ling_v_poem (file, title, meter, feet, scheme, clausulas, stanza) VALUES (?, ?, ?, ?, ?, ?, ?)", [f, title, str(u["meter"]), int(u["feet"]), str(u["scheme"]), u["clausulas"].join(","), str(u["stanza"])])
+  if db_query(d, "SELECT ckey FROM rita_ling_m_memory WHERE source = ? LIMIT 1", ["poem:" + f]).len == 0 {
+  for l in u["lines"] { lm_remember(d, "poem", str(l), "poem:" + f) }
+  }
+  out.push({file: f, title: title, meter: str(u["meter"]), feet: int(u["feet"]), scheme: str(u["scheme"]), stanza: str(u["stanza"])})
+  }
+  return out
+
+F18 vs_forms_same lemma:str grams:list -> str ; одна ли форма у леммы при всех возможных граммемах исходного слова (тогда замена грамматически безопасна); да — эта форма, нет — пусто
+  form = ""
+  for g in grams {
+  f = str(rita_port("word", {word: "", lemma: lemma, gram: str(g)}).get_or("form", ""))
+  if f == "" { return "" }
+  if form == "" { form = f } else { if f != form { return "" } }
+  }
+  return form
+
+F19 vs_slot d:any word:str -> map ; заменяемое место строки: существительное или прилагательное с леммой, родом, одушевлённостью и всеми его возможными граммемами; иное — пустая карта
+  pr = rita_port("word", {word: word})
+  if pr.len == 0 { return {} }
+  pos = str(pr[0].get_or("pos", ""))
+  if pos != "NOUN" and pos != "ADJ" { return {} }
+  grams = []
+  for r in pr { if str(r.get_or("pos", "")) == pos and !grams.has(str(r.get_or("gram", ""))) { grams.push(str(r.get_or("gram", ""))) } }
+  return {pos: pos, lemma: str(pr[0].get_or("lemma", "")).lower(), gender: str(pr[0].get_or("gender", "")), anim: str(pr[0].get_or("anim", "")), grams: grams}
+
+F20 vs_pool d:any pos:str gender:str -> list ; запас слов для замены: выученные из стихов и проверенные словарные (rita_ling_p_stress_cert) — леммы той же части речи (у существительных — того же рода), ударение которых известно
+  out = []
+  seen = {}
+  for row in db_query(d, "SELECT DISTINCT word FROM rita_ling_v_stress UNION SELECT lemma AS word FROM rita_ling_p_stress_cert", []) {
+  w = str(row["word"])
+  s = vs_slot(d, w)
+  if s.len == 0 { continue }
+  if str(s["pos"]) != pos { continue }
+  if pos == "NOUN" and str(s["gender"]) != gender { continue }
+  lm = str(s["lemma"])
+  if seen.has(lm) { continue }
+  seen[lm] = true
+  out.push(lm)
+  }
+  return out
+
+F21 vs_fits d:any line:str base:str total:int -> bool ; строка ложится в размер: столько же слогов, у каждого многосложного слова ударение известно (словарь, выучено, ударение леммы) и стоит на сильном месте
+  info = vs_line_info(d, line)
+  if int(info["total"]) != total { return false }
+  for w in info["words"] {
+  if int(w["n"]) < 2 { continue }
+  if !w["known"] and str(w.get_or("basis", "")) != "lemma" { return false }
+  if !vs_strong(base, int(w["start"]) + int(w["pos"]) - 1) { return false }
+  }
+  return true
+
+F22 vs_variants d:any line:str base:str theme:str -> list ; новые строки той же конструкции: в строке-образце заменяется одно существительное или прилагательное другим словом той же части речи и рода (существительное — той же одушевлённости и близкое по смыслу: общий род в картине мира, vs_genera; слово без понятия — только на слово тоже без понятия); форма — правилами словоизменения, только если она однозначна; остаются строки, которые ложатся в размер
+  words = line.split(" ")
+  total = int(vs_line_info(d, line)["total"])
+  out = []
+  for i in 0..words.len {
+  raw = str(words[i])
+  core = raw
+  for mark in ".,!?;:—–«»\"()…" { core = core.replace(mark, "") }
+  if core == "" { continue }
+  s = vs_slot(d, core.lower())
+  if s.len == 0 { continue }
+  orig = vs_genera(d, str(s["lemma"]))
+  pool = vs_pool(d, str(s["pos"]), str(s["gender"]))
+  if str(s["pos"]) == "NOUN" and orig.len > 0 { pool = vs_siblings(d, str(s["lemma"]), str(s["gender"])) + pool }
+  if theme != "" { pool = [theme] + pool }
+  for cand in pool {
+  if str(cand) == str(s["lemma"]) { continue }
+  if str(s["pos"]) == "NOUN" and str(cand) != theme and str(s["anim"]) != "" {
+  cs = vs_slot(d, str(cand))
+  if cs.len > 0 and str(cs.get_or("anim", "")) != "" and str(cs["anim"]) != str(s["anim"]) { continue }
+  }
+  if str(s["pos"]) == "NOUN" and orig.len == 0 and str(cand) != theme and vs_genera(d, str(cand)).len > 0 { continue }
+  if str(s["pos"]) == "NOUN" and orig.len > 0 and str(cand) != theme {
+  cg = vs_genera(d, str(cand))
+  close = false
+  for g in cg { if orig.has(g) { close = true } }
+  if !close { continue }
+  }
+  form = vs_forms_same(str(cand), s["grams"])
+  if form == "" { continue }
+  if core.slice(0, 1) != core.slice(0, 1).lower() { form = form.slice(0, 1).upper() + form.slice(1, form.len) }
+  nw = []
+  for j in 0..words.len { if j == i { nw.push(str(words[j]).replace(core, form)) } else { nw.push(str(words[j])) } }
+  candidate = nw.join(" ")
+  if vs_fits(d, candidate, base, total) { out.push(candidate) }
+  }
+  }
+  return out
+
+F25 vs_variants2 d:any line:str base:str theme:str -> list ; варианты строки с двумя заменами (сначала) и с одной: чем больше замен, тем дальше строка от образца
+  one = vs_variants(d, line, base, theme)
+  two = []
+  k = 0
+  for v in one {
+  k = k + 1
+  if k > 12 { break }
+  for w in vs_variants(d, v, base, "") { if w != line and !two.has(w) and !one.has(w) { two.push(w) } }
+  }
+  return two + one
+
+F26 vs_same_end a:map b:map -> bool ; совпадает ли конец двух строк для запрета (то же слово или рифма) — строка новой буквы не должна рифмоваться с прежними
+  if str(a["word"]) != "" and str(a["word"]) == str(b["word"]) { return true }
+  return vs_rhymes(a, b)
+
+F23 vs_compose d:any meter:str scheme:str theme:str -> list ; сочинить стих: размер по имени, схема рифмовки (ABAB, AABB, ABBA); строки — варианты строк прочитанных стихов этого размера (только стихи с уверенно определённым размером, все строки с одним числом стоп; варианты с сохранённым рифменным словом — первыми) (до двух замен слов той же части речи и рода, формы — правилами, ударения — известные), каждый образец один раз, образцы из разных стихов по кругу; строка образца без изменений допустима, но не больше чем в половине строк (центон); строка той же буквы рифмуется с первой строкой этой буквы, строка новой буквы не совпадает концом ни с одной прежней
+  bq = db_query(d, "SELECT stress_pattern FROM rita_ling_r_meter WHERE name = ?", [meter])
+  if bq.len == 0 { return [] }
+  base = str(bq[0]["stress_pattern"])
+  if db_query(d, "SELECT file FROM rita_ling_v_poem LIMIT 1", []).len == 0 { vs_read_dir(d, "Rita/learn/poems") }
+  templates = []
+  for row in db_query(d, "SELECT file FROM rita_ling_v_poem WHERE meter = ? ORDER BY file", [meter]) {
+  text = read_text("Rita/learn/poems/" + str(row["file"]))
+  u = vs_understand(d, text)
+  if str(u["meter"]) != meter or int(u["margin"]) < 4 { continue }
+  for l in vs_lines(text) { templates.push(str(l)) }
+  }
+  if templates.len == 0 { return [] }
+  result = []
+  firsts = {}
+  ends = []
+  used = {}
+  usedt = {}
+  unchanged = 0
+  feet = 0
+  for p in 0..scheme.len {
+  letter = scheme.slice(p, p + 1)
+  found = ""
+  ft = ""
+  for step in 0..templates.len {
+  if found != "" { break }
+  t = str(templates[(p * 5 + step) % templates.len])
+  if usedt.has(t) { continue }
+  th = ""
+  if p == 0 { th = theme }
+  raw = vs_variants2(d, t, base, th)
+  tend = str(vs_rhyme_key(d, t)["word"])
+  cands = []
+  for v in raw { if str(vs_rhyme_key(d, v)["word"]) == tend { cands.push(v) } }
+  if (unchanged + 1) * 2 <= scheme.len { cands.push(t) }
+  for v in raw { if !cands.has(v) { cands.push(v) } }
+  for v in cands {
+  if found != "" { break }
+  if used.has(v) { continue }
+  if feet > 0 and vs_feet(base, int(vs_line_info(d, v)["total"])) != feet { continue }
+  k = vs_rhyme_key(d, v)
+  if firsts.has(letter) {
+  if !vs_rhymes(firsts[letter], k) { continue }
+  } else {
+  clash = false
+  for e in ends { if vs_same_end(e, k) { clash = true } }
+  if clash { continue }
+  }
+  found = v
+  ft = t
+  }
+  }
+  if found == "" { return result }
+  used[found] = true
+  usedt[ft] = true
+  if feet == 0 { feet = vs_feet(base, int(vs_line_info(d, found)["total"])) }
+  if found == ft { unchanged = unchanged + 1 }
+  k2 = vs_rhyme_key(d, found)
+  ends.push(k2)
+  if !firsts.has(letter) { firsts[letter] = k2 }
+  result.push(found)
+  }
+  return result
+
+F24 m_vs_verse ctx:map -> map ; разговорный вход: «разбери стих: …» — размер, стопы, клаузулы, рифмовка, строфа и выученные ударения; «напиши стих: размер, схема[, тема]» — стих из строк прочитанной классики с заменой слов по размеру и рифме
+  dbp = str(ctx.get_or("db", ""))
+  text = str(ctx.get_or("text", ""))
+  if dbp == "" or text.trim() == "" { return {} }
+  d = db_open(dbp)
+  if db_query(d, "SELECT name FROM sqlite_master WHERE name = 'rita_ling_v_say'", []).len == 0 { return {} }
+  c = text.index(":")
+  if c < 0 { return {} }
+  cmd = text.slice(0, c).trim().lower()
+  body = text.slice(c + 1, text.len).trim()
+  if cmd == vs_say(d, "cmd_read") {
+  u = vs_understand(d, body)
+  learned = vs_learn(d, u, "chat")
+  meter = str(u["meter"])
+  if meter == "" { meter = vs_say(d, "unknown") }
+  lines = [vs_say(d, "meter") + ": " + meter + ", " + str(u["feet"]) + " " + vs_count_word(vs_say(d, "feet_lemma"), int(u["feet"])), vs_say(d, "scheme") + ": " + str(u["scheme"]) + " " + str(u["scheme_name"]), vs_say(d, "clausula") + ": " + u["clausulas"].join(", "), vs_say(d, "stanza") + ": " + str(u["stanza"])]
+  if learned.len > 0 { lines.push(vs_say(d, "learned") + ": " + learned.join(", ")) }
+  return {reply: lines.join("\n"), final: true}
+  }
+  if cmd == vs_say(d, "cmd_write") {
+  parts = body.split(",")
+  meter = str(parts[0]).trim().lower()
+  scheme = "ABAB"
+  if parts.len > 1 { scheme = str(parts[1]).trim().upper() }
+  theme = ""
+  if parts.len > 2 { theme = str(parts[2]).trim().lower() }
+  poem = vs_compose(d, meter, scheme, theme)
+  if poem.len < scheme.len { return {reply: vs_say(d, "cant"), final: true} }
+  return {reply: poem.join("\n"), final: true}
+  }
+  return {}
+
+F27 vs_genera d:any lemma:str -> list ; роды понятия слова в картине мира на две ступени вверх (is_a), без слишком общих (rita_ling_v_generic); слово без понятия — пустой список
+  out = []
+  ids = []
+  for c in db_query(d, "SELECT id FROM rita_concept WHERE head = ? AND mods = ''", [lemma]) { ids.push(str(c["id"])) }
+  level = ids
+  for step in [1, 2] {
+  nxt = []
+  for id in level {
+  for r in db_query(d, "SELECT obj FROM rita_relation WHERE subj = ? AND rel = 'is_a'", [id]) {
+  g = str(r["obj"])
+  if db_query(d, "SELECT genus FROM rita_ling_v_generic WHERE genus = ?", [g]).len > 0 { continue }
+  if !out.has(g) { out.push(g); nxt.push(g) }
+  }
+  }
+  level = nxt
+  }
+  return out
+
+F28 vs_count_word lemma:str n:int -> str ; существительное при числе (правило согласования с числительным): 1, 21, 31… — им. п. ед. ч.; 2–4, 22–24… — род. п. ед. ч.; остальные и 11–14 — род. п. мн. ч.; форма — правилами словоизменения
+  m10 = n % 10
+  m100 = n % 100
+  gram = "gen_pl"
+  if m10 == 1 and m100 != 11 { gram = "nom_sg" }
+  if m10 >= 2 and m10 <= 4 and (m100 < 12 or m100 > 14) { gram = "gen_sg" }
+  f = str(rita_port("word", {word: "", lemma: lemma, gram: gram}).get_or("form", ""))
+  if f == "" { return lemma }
+  return f
+
+F29 vs_rnorm key:str -> str ; рифменная часть для сравнения звучания: ю = у, я = а, ё = о, е = э
+  return key.replace("ю", "у").replace("я", "а").replace("ё", "о").replace("е", "э")
+T F29("южную") = "ужнуу"
+T F29("ёный") = "оный"
+
+F30 vs_siblings d:any lemma:str gender:str -> list ; соседи слова по картине мира: имена понятий с общим родом (is_a, не слишком общим), того же рода; до 40 слов
+  out = []
+  seen = {}
+  for g in vs_genera(d, lemma) {
+  for row in db_query(d, "SELECT DISTINCT c.head FROM rita_relation r JOIN rita_concept c ON c.id = r.subj WHERE r.rel = 'is_a' AND r.obj = ? AND c.mods = '' LIMIT 60", [g]) {
+  h = str(row["head"]).lower()
+  if h == lemma or seen.has(h) or h.index(" ") >= 0 { continue }
+  seen[h] = true
+  s = vs_slot(d, h)
+  if s.len == 0 or str(s["pos"]) != "NOUN" or str(s["gender"]) != gender { continue }
+  out.push(h)
+  if out.len >= 40 { return out }
+  }
+  }
+  return out

@@ -1,0 +1,54 @@
+@ mind_coref.php
+A c_payload
+F1 cr_subject reply:str input:str -> str ; предмет прошлого шага разговора: то, что стоит до « — » в ответе Риты, иначе имя с заглавной из реплики человека, иначе последнее существительное-основа его вопроса после «что такое / кто такой»
+  r = reply.trim()
+  if regex_find("^(Как я уже говорила, )", r) != "" { r = r.slice(20, r.len) }
+  s = regex_find("^[А-ЯЁA-Z][^—.!?]{1,50} — ", r)
+  if s != "" { return s.slice(0, s.len - 3).trim() }
+  n = regex_find("[А-ЯЁ][а-яё]+( [А-ЯЁ][а-яё]+)*[^А-Яа-яЁё]*$", " " + input.trim())
+  n = regex_find("[А-ЯЁ][а-яё]+( [А-ЯЁ][а-яё]+)*", n)
+  if n != "" and input.trim().index(n) > 0 { return n }
+  q = regex_find("(?i)(что такое|кто такой|кто такая|что за) [а-яё -]+", input)
+  if q != "" { return q.slice(regex_find("(?i)(что такое|кто такой|кто такая|что за) ", q).len, q.len).replace("?", "").trim() }
+  return ""
+T F1("Александр Сергеевич Пушкин — русский поэт.", "кто такой Пушкин") = "Александр Сергеевич Пушкин"
+T F1("Не знаю.", "что такое север") = "север"
+F2 cr_fill text:str subj:str place:str -> str ; заменить в вопросе местоимение предметом (именительный падеж: он, она, оно, они, это; «там» — местом); притяжательные и косвенные формы не трогаются — их без склонения не заменить
+  if subj == "" and place == "" { return "" }
+  t = " " + text.trim().replace("?", " ?").replace("!", " !").replace(",", " ,").replace(".", " .") + " "
+  out = t
+  if subj != "" {
+  for p in [" он ", " она ", " оно ", " они ", " это "] {
+  if out.lower().index(p) >= 0 and out == t {
+  at = out.lower().index(p)
+  out = out.slice(0, at) + " " + subj + " " + out.slice(at + p.len, out.len)
+  }
+  }
+  }
+  if place != "" and out.lower().index(" там ") >= 0 {
+  at = out.lower().index(" там ")
+  out = out.slice(0, at) + " в " + place + " " + out.slice(at + 5, out.len)
+  }
+  if out == t { return "" }
+  return out.replace(" ?", "?").replace(" !", "!").replace(" ,", ",").replace(" .", ".").replace("  ", " ").trim()
+T F2("Когда он родился?", "Пушкин", "") = "Когда Пушкин родился?"
+T F2("а что это?", "север", "") = "а что север?"
+T F2("Какая погода там?", "", "Париже") = "Какая погода в Париже?"
+T F2("Сколько ему лет?", "Пушкин", "") = ""
+F3 m_coref ctx:map -> map ; модуль мышления стадии input (разрешение местоимений, по образцу внимания к прежним упоминаниям): короткий вопрос с «он / она / оно / это / там» дополняется предметом и местом прошлого шага разговора
+  text = str(ctx.get_or("text", ""))
+  if c_payload(text) { return {} }
+  if text.split(" ").len > 8 { return {} }
+  if regex_find("(?i)([?]\\s*$|^(а |и )?(кто|что|где|когда|как|почему|зачем|сколько|какой|какая|какое|какие|чем|куда|откуда|расскажи|покажи))", text.trim()) == "" { return {} }
+  if regex_find("(?i)(^| )(он|она|оно|они|это|там)( |[?.!,]|$)", text) == "" { return {} }
+  if regex_find("(?i)^(это |он |она )?(я|ты|мы)( |$)|кто ты|что это значит|это правда|это так", text) != "" { return {} }
+  dbp = str(ctx.get_or("db", ""))
+  if dbp == "" { return {} }
+  d = db_open(dbp)
+  r = db_query(d, "SELECT input, reply FROM rita_episode WHERE session = ? AND input <> ? ORDER BY turn DESC LIMIT 1", [str(ctx.get_or("session", "")), text])
+  if r.len == 0 { return {} }
+  subj = F1(str(r[0]["reply"]), str(r[0]["input"]))
+  place = regex_find(" в [А-ЯЁ][а-яё]+", " " + str(r[0]["input"])).replace(" в ", "")
+  f = F2(text, subj, place)
+  if f == "" { return {} }
+  return {text: f, note: "местоимение: " + text + " → " + f}

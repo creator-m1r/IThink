@@ -1,0 +1,258 @@
+@ ml_tribes.cc
+A ind_params
+A ind_p
+A ind_load
+A ind_split_exam
+A ind_cover
+A ind_nars
+A ind_weigh
+A ind_decide
+F1 ml_count rows:list -> map ; сколько примеров каждого класса
+  out = {}
+  for r in rows { out[str(r["cls"])] = int(out.get_or(str(r["cls"]), 0)) + 1 }
+  return out
+F2 ml_major cnt:map -> str ; самый частый класс; равенство — раньше по алфавиту
+  best = ""
+  for c in cnt.keys().sorted() {
+  if best == "" or int(cnt[c]) > int(cnt[best]) { best = c }
+  }
+  return best
+F3 ml_ent ns:list tot:float -> float ; энтропия Шеннона в битах по числам классов (Флах, Домингос: прирост информации)
+  h = 0.0
+  if tot <= 0.0 { return 0.0 }
+  for n in ns {
+  p = float(n) / tot
+  if p > 0.0 { h = h - p * log(p) / log(2.0) }
+  }
+  return h
+T F3([2, 2], 4.0) = 1.0
+T F3([4, 0], 4.0) = 0.0
+F4 ml_tree rows:list classes:list minsup:int depth:int gain:float -> list ; дерево решений по приросту информации (ID3 Куинлана, «символисты» Домингоса): узел делится по литералу с наибольшим приростом, у обеих ветвей не меньше minsup примеров; лист — частый класс; равенство прироста — литерал раньше по алфавиту; после — обрезка: узел, у которого оба листа дают один класс, сам становится листом; обход очередью — итог детерминирован
+  nodes = [{lit: "", yes: -1, no: -1, cls: "", n: rows.len}]
+  all = []
+  for i in 0..rows.len { all.push(i) }
+  q = [{node: 0, idx: all, d: 0}]
+  qi = 0
+  while qi < q.len {
+  it = q[qi]
+  qi += 1
+  idx = it["idx"]
+  ni = int(it["node"])
+  cnt = {}
+  for i in idx { cnt[str(rows[i]["cls"])] = int(cnt.get_or(str(rows[i]["cls"]), 0)) + 1 }
+  nd = nodes[ni]
+  nd["cls"] = F2(cnt)
+  nodes[ni] = nd
+  if int(it["d"]) >= depth or idx.len < 2 * minsup or cnt.keys().len < 2 { continue }
+  pc = []
+  for c in classes { pc.push(int(cnt.get_or(c, 0))) }
+  tot = float(idx.len)
+  h0 = F3(pc, tot)
+  ny = {}
+  cy = {}
+  for i in idx {
+  c = str(rows[i]["cls"])
+  for l in rows[i]["lits"].keys() {
+  ny[l] = int(ny.get_or(l, 0)) + 1
+  cy[l + "\t" + c] = int(cy.get_or(l + "\t" + c, 0)) + 1
+  }
+  }
+  best = ""
+  bg = gain
+  for l in ny.keys().sorted() {
+  y = int(ny[l])
+  if y >= minsup and idx.len - y >= minsup {
+  ys = []
+  ns = []
+  for k in 0..classes.len {
+  v = int(cy.get_or(l + "\t" + str(classes[k]), 0))
+  ys.push(v)
+  ns.push(int(pc[k]) - v)
+  }
+  g = h0 - (float(y) / tot) * F3(ys, float(y)) - (float(idx.len - y) / tot) * F3(ns, float(idx.len - y))
+  if g > bg {
+  bg = g
+  best = l
+  }
+  }
+  }
+  if best == "" { continue }
+  yi = []
+  no = []
+  for i in idx {
+  if rows[i]["lits"].has(best) { yi.push(i) } else { no.push(i) }
+  }
+  a = nodes.len
+  nodes.push({lit: "", yes: -1, no: -1, cls: "", n: yi.len})
+  nodes.push({lit: "", yes: -1, no: -1, cls: "", n: no.len})
+  nd = nodes[ni]
+  nd["lit"] = best
+  nd["yes"] = a
+  nd["no"] = a + 1
+  nodes[ni] = nd
+  q.push({node: a, idx: yi, d: int(it["d"]) + 1})
+  q.push({node: a + 1, idx: no, d: int(it["d"]) + 1})
+  }
+  for j in 0..nodes.len {
+  i = nodes.len - 1 - j
+  nd = nodes[i]
+  if str(nd["lit"]) != "" {
+  y = nodes[int(nd["yes"])]
+  o = nodes[int(nd["no"])]
+  if str(y["lit"]) == "" and str(o["lit"]) == "" and str(y["cls"]) == str(o["cls"]) {
+  nd["lit"] = ""
+  nodes[i] = nd
+  }
+  }
+  }
+  return nodes
+F5 ml_tree_cls nodes:list lits:map -> str ; класс по дереву: от корня по литералам до листа
+  i = 0
+  while str(nodes[i]["lit"]) != "" {
+  if lits.has(str(nodes[i]["lit"])) { i = int(nodes[i]["yes"]) } else { i = int(nodes[i]["no"]) }
+  }
+  return str(nodes[i]["cls"])
+F6 ml_tree_rules nodes:list -> list ; дерево → правила Риты словами путей: каждый лист — «если литералы (и «нет литерала») — то класс», с числом примеров; дерево становится набором проверяемых правил
+  out = []
+  st = [{i: 0, path: []}]
+  si = 0
+  while si < st.len {
+  e = st[si]
+  si += 1
+  nd = nodes[int(e["i"])]
+  if str(nd["lit"]) == "" {
+  out.push({body: e["path"], cls: str(nd["cls"]), n: int(nd["n"])})
+  continue
+  }
+  py = []
+  pn = []
+  for x in e["path"] {
+  py.push(x)
+  pn.push(x)
+  }
+  py.push(str(nd["lit"]))
+  pn.push("!" + str(nd["lit"]))
+  st.push({i: int(nd["yes"]), path: py})
+  st.push({i: int(nd["no"]), path: pn})
+  }
+  return out
+F7 ml_nb rows:list -> map ; наивный Байес («байесовцы» Домингоса, Флах, Мюллер): частоты классов и пар «литерал — класс»
+  pr = {}
+  cn = {}
+  for r in rows {
+  c = str(r["cls"])
+  pr[c] = int(pr.get_or(c, 0)) + 1
+  for l in r["lits"].keys() { cn[l + "\t" + c] = int(cn.get_or(l + "\t" + c, 0)) + 1 }
+  }
+  return {prior: pr, cnt: cn, n: rows.len}
+F8 ml_nb_cls m:map lits:map alpha:float -> str ; класс по Байесу: log P(класс) + сумма log P(литерал | класс) по литералам примера, сглаживание Лапласа alpha; равенство — раньше по алфавиту
+  pr = m["prior"]
+  cn = m["cnt"]
+  ks = pr.keys().sorted()
+  best = ""
+  bs = 0.0
+  for c in ks {
+  nc = float(pr[c])
+  s = log((nc + alpha) / (float(m["n"]) + alpha * float(ks.len)))
+  for l in lits.keys() { s = s + log((float(cn.get_or(l + "\t" + c, 0)) + alpha) / (nc + 2.0 * alpha)) }
+  if best == "" or s > bs {
+  best = c
+  bs = s
+  }
+  }
+  return best
+F9 ml_knn rows:list lits:map k:int -> str ; вывод по аналогии («аналогисты» Домингоса, k ближайших соседей): сходство Жаккара множеств литералов, голос соседа — его сходство; равные — раньше в списке; соседей нет — пусто
+  nx = lits.keys().len
+  sims = []
+  for r in rows {
+  rl = r["lits"]
+  inter = 0
+  for l in lits.keys() {
+  if rl.has(l) { inter += 1 }
+  }
+  u = nx + rl.keys().len - inter
+  s = 0.0
+  if u > 0 { s = float(inter) / float(u) }
+  sims.push(s)
+  }
+  used = {}
+  votes = {}
+  for j in 0..k {
+  bi = -1
+  for i in 0..rows.len {
+  if !used.has(str(i)) and float(sims[i]) > 0.0 and (bi < 0 or float(sims[i]) > float(sims[bi])) { bi = i }
+  }
+  if bi < 0 { break }
+  used[str(bi)] = true
+  c = str(rows[bi]["cls"])
+  votes[c] = float(votes.get_or(c, 0.0)) + float(sims[bi])
+  }
+  best = ""
+  for c in votes.keys().sorted() {
+  if best == "" or float(votes[c]) > float(votes[best]) { best = c }
+  }
+  return best
+F10 ml_fit kb:str task:str rows:list -> map ; обучить все методы на одних примерах: покрытие правилами с весами (уже у Риты), дерево, Байес, соседи
+  prm = ind_params(kb)
+  cnt = F1(rows)
+  classes = cnt.keys().sorted()
+  dflt = F2(cnt)
+  minsup = int(ind_p(prm, task, "minsup", 3.0))
+  rules = ind_cover(rows, classes, minsup, ind_p(prm, task, "prec", 0.95), int(ind_p(prm, task, "maxlen", 2.0)), int(ind_p(prm, task, "maxrules", 30.0)))
+  cs = []
+  for r in rules { cs.push(ind_nars(float(r["p"]), float(r["n"]), ind_p(prm, task, "k", 1.0))) }
+  ws = ind_weigh(rules, cs, rows, dflt, ind_p(prm, task, "alpha", 1.0), int(ind_p(prm, task, "epochs", 3.0)))
+  tree = F4(rows, classes, minsup, int(ind_p(prm, task, "ml_depth", 6.0)), ind_p(prm, task, "ml_gain", 0.01))
+  return {rules: rules, cs: cs, ws: ws, dflt: dflt, tree: tree, nb: F7(rows), rows: rows, alpha: ind_p(prm, task, "ml_alpha", 1.0), k: int(ind_p(prm, task, "ml_k", 5.0))}
+F11 ml_preds m:map lits:map -> map ; решения всех методов для одного примера и голосование («верховный алгоритм» Домингоса — союз племён): большинство, равенство — порядок методов cover, tree, bayes, knn
+  p = {}
+  p["cover"] = str(ind_decide(m["rules"], m["cs"], m["ws"], lits, str(m["dflt"]))["cls"])
+  p["tree"] = F5(m["tree"], lits)
+  p["bayes"] = F8(m["nb"], lits, float(m["alpha"]))
+  kn = F9(m["rows"], lits, int(m["k"]))
+  if kn == "" { kn = str(m["dflt"]) }
+  p["knn"] = kn
+  v = {}
+  for nm in ["cover", "tree", "bayes", "knn"] { v[str(p[nm])] = int(v.get_or(str(p[nm]), 0)) + 1 }
+  best = ""
+  for nm in ["cover", "tree", "bayes", "knn"] {
+  c = str(p[nm])
+  if best == "" or int(v[c]) > int(v[best]) { best = c }
+  }
+  p["vote"] = best
+  return p
+F12 ml_score m:map rows:list -> map ; точность каждого метода на примерах: имя → доля верных
+  ok = {}
+  names = ["cover", "tree", "bayes", "knn", "vote"]
+  for nm in names { ok[nm] = 0 }
+  for x in rows {
+  p = F11(m, x["lits"])
+  for nm in names {
+  if str(p[nm]) == str(x["cls"]) { ok[nm] = int(ok[nm]) + 1 }
+  }
+  }
+  out = {}
+  for nm in names {
+  a = 0.0
+  if rows.len > 0 { a = float(ok[nm]) / float(rows.len) }
+  out[nm] = round(a * 1000.0) / 1000.0
+  }
+  return out
+F13 ml_run kb:str task:str -> map ; методы из книг на задаче Риты: то же деление, что у индукции; выбор метода по внутренней проверке (часть обучения — в проверку, Мюллер и Рашка: модель выбирают не по экзамену); отчёт — точность всех методов на экзамене, выбранный метод и его итог, правила дерева
+  prm = ind_params(kb)
+  rows = ind_load(kb, task)
+  every = int(ind_p(prm, task, "exam_every", 5.0))
+  sp = ind_split_exam(rows, every)
+  train = sp["train"]
+  exam = sp["exam"]
+  inner = ind_split_exam(train, every)
+  mv = F10(kb, task, inner["train"])
+  val = F12(mv, inner["exam"])
+  pick = "cover"
+  for nm in ["cover", "tree", "bayes", "knn", "vote"] {
+  if float(val[nm]) > float(val[pick]) { pick = nm }
+  }
+  m = F10(kb, task, train)
+  ex = F12(m, exam)
+  tr = F6(m["tree"])
+  return {task: task, train: train.len, exam: exam.len, validation: val, exam_acc: ex, picked: pick, picked_exam: ex[pick], tree_nodes: m["tree"].len, tree_rules: tr}

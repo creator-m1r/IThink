@@ -1,0 +1,91 @@
+@ mind_books_split.php
+F1 bk_plain t:str -> str ; вики-разметка → чистый текст: теги <…>, шаблоны {{…}}, жирный и курсив ('''/''), ссылки [[цель|текст]] → текст, служебные [[Категория:…]] — убираются
+  out = ""
+  i = 0
+  n = t.len
+  while i < n {
+  c = t.slice(i, i + 1)
+  if c == "<" {
+  j = t.slice(i, n).index(">")
+  if j < 0 { j = 0 }
+  i = i + j + 1
+  } else {
+  if c == "{" and t.slice(i, i + 2) == "{{" {
+  j = t.slice(i, n).index("}}")
+  if j < 0 { j = n - i }
+  i = i + j + 2
+  } else {
+  if c == "[" and t.slice(i, i + 2) == "[[" {
+  j = t.slice(i, n).index("]]")
+  if j < 0 { j = n - i - 2 }
+  inner = t.slice(i + 2, i + j)
+  k = inner.index("|")
+  if k >= 0 { inner = inner.slice(k + 1, inner.len) }
+  if inner.index(":") < 0 { out = out + inner }
+  i = i + j + 2
+  } else {
+  if c != "'" { out = out + c }
+  i = i + 1
+  }
+  }
+  }
+  }
+  return out
+F2 bk_split src:str outdir:str prefix:str -> int ; книга вики-текстом → рассказы файлами: раздел — от заголовка <h2> до следующего; файл <prefix>-NNN.txt с названием первой строкой и чистым текстом; текст до первого заголовка (шапка) пропускается; итог — число рассказов
+  make_dir(outdir)
+  parts = read_text(src).split("<h2>")
+  k = 0
+  for p0 in parts.slice(1, parts.len) {
+  p = str(p0)
+  e = p.index("</h2>")
+  if e > 0 {
+  title = F1(p.slice(0, e)).trim()
+  body = F1(p.slice(e + 5, p.len)).trim()
+  if body.len > 40 {
+  k = k + 1
+  num = str(k)
+  while num.len < 3 { num = "0" + num }
+  write_text(outdir + "/" + prefix + "-" + num + ".txt", title + "\n\n" + body + "\n")
+  }
+  }
+  }
+  return k
+F3 bk_noref t:str -> str ; сноски <ref>…</ref> убираются вместе с текстом (иначе толкование слова «Лукошко, корзина» встанет в рассказ); самозакрытые <ref …/> уберёт bk_plain; знак ударения (U+0301) — тоже
+  out = ""
+  rest = t.replace("́", "")
+  while rest.index("<ref") >= 0 {
+  i = rest.index("<ref")
+  out = out + rest.slice(0, i)
+  tail = rest.slice(i, rest.len)
+  g = tail.index(">")
+  if g > 0 and tail.slice(g - 1, g) == "/" {
+  rest = tail.slice(g + 1, tail.len)
+  } else {
+  e = tail.index("</ref>")
+  if e < 0 {
+  rest = ""
+  } else { rest = tail.slice(e + 6, tail.len) }
+  }
+  }
+  return out + rest
+F4 bk_variants src:str outdir:str prefix:str -> int ; страница сказки с вариантами → варианты файлами: раздел — от заголовка «== … ==» до следующего; без заголовков — вся страница одним рассказом; файл <prefix>-<k>.txt, текст — после чистки сносок и разметки; короче 80 знаков — пропуск; итог — число вариантов
+  make_dir(outdir)
+  t = F3(read_text(src))
+  parts = ("\n" + t).split("\n== ")
+  k = 0
+  chunks = []
+  if parts.len == 1 { chunks.push(t) } else {
+  for p0 in parts.slice(1, parts.len) {
+  p = str(p0)
+  nl = p.index("\n")
+  if nl > 0 { chunks.push(p.slice(nl + 1, p.len)) }
+  }
+  }
+  for c0 in chunks {
+  body = F1(str(c0)).trim()
+  if body.len >= 80 {
+  k = k + 1
+  write_text(outdir + "/" + prefix + "-" + str(k) + ".txt", body + "\n")
+  }
+  }
+  return k

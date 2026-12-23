@@ -1,0 +1,362 @@
+@ mind_ling_p_phon.php
+A lp_phon_parse
+A lp_syllables
+A lp_morphs
+A lp_derive
+A lp_nest
+
+F1 lp_norm word:str -> str ; нормализация слова для фонетического слоя
+  return word.lower().replace("ё", "ё").replace("–", "-").trim()
+
+F2 lp_letter_rows d:any -> list ; загрузка таблицы букв с позиционными аллофонами
+  return db_query(d, "SELECT letter, initial_sound, medial_sound, final_sound, kind, note FROM rita_ling_p_letter ORDER BY length(letter) DESC", [])
+
+F3 lp_sound_rows d:any -> list ; загрузка характеристик звуков и звучности
+  return db_query(d, "SELECT id, symbol, kind, hardness, voicing, pair_id, sonority, transcription FROM rita_ling_p_sound", [])
+
+F4 lp_stress d:any word:str stress:int -> int ; номер ударной гласной из полного результата слоя
+  return int(F16(d, word, stress).get_or("position", 0))
+
+F5 lp_match_letter rows:list ch:str pos:int total:int -> map ; буква превращается в базовый идентификатор звука
+  for r in rows {
+  if str(r["letter"]) == ch {
+  k = "medial_sound"
+  if pos == 0 { k = "initial_sound" }
+  if pos == total - 1 { k = "final_sound" }
+  return {id: str(r[k]), kind: str(r["kind"]), note: str(r["note"]), letter: ch}
+  }
+  }
+  return {id: ch, kind: "unknown", note: "", letter: ch}
+
+F6 lp_base_units d:any word:str -> list ; буквы, базовые звуки и сведения об исходной позиции
+  rows = F2(d)
+  chars = word.chars()
+  out = []
+  for i in 0..chars.len {
+  ch = str(chars[i])
+  m = F5(rows, ch, i, chars.len)
+  m["pos"] = i
+  out.push(m)
+  }
+  return out
+
+F7 lp_pair d:any sound:str -> map ; характеристика фонемы по идентификатору
+  r = db_query(d, "SELECT id, symbol, kind, hardness, voicing, pair_id, sonority, transcription FROM rita_ling_p_sound WHERE id = ? LIMIT 1", [sound])
+  if r.len == 0 { return {id: sound, symbol: sound, kind: "unknown", hardness: "none", voicing: "none", pair_id: "", sonority: 0, transcription: sound} }
+  return r[0]
+
+F8 lp_apply_position d:any word:str units:list stress:int -> list ; позиционное оглушение, озвончение только перед звонким шумным, мягкость и редукция вокруг ударения
+  effective = word
+  for rule in db_query(d, "SELECT pattern, replacement FROM rita_ling_p_rule WHERE pattern != '' ORDER BY length(pattern) DESC", []) {
+  pat = str(rule["pattern"])
+  if effective.index(pat) >= 0 { effective = effective.replace(pat, str(rule["replacement"])) }
+  }
+  units = F6(d, effective)
+  out = []
+  vowels = 0
+  for i in 0..units.len {
+  u = units[i]
+  sid = str(u["id"])
+  s = F7(d, sid)
+  next = {}
+  if i + 1 < units.len { next = F7(d, str(units[i + 1]["id"])) }
+  nv = str(next.get_or("voicing", "none"))
+  nh = str(next.get_or("hardness", "none"))
+  next_obstruent = str(next.get_or("kind", "")) == "consonant" and str(next.get_or("pair_id", "")) != ""
+  if str(s["pair_id"]) != "" and str(s["voicing"]) == "voiced" and (i == units.len - 1 or nv == "voiceless") { sid = str(s["pair_id"]); s = F7(d, sid) }
+  if str(s["pair_id"]) != "" and str(s["voicing"]) == "voiceless" and nv == "voiced" and next_obstruent { sid = str(s["pair_id"]); s = F7(d, sid) }
+  prev = {}
+  if i > 0 { prev = F7(d, str(units[i - 1]["id"])) }
+  yot = sid == "ja" or sid == "je" or sid == "jo" or sid == "ju"
+   if yot and (i == 0 or str(prev.get_or("kind", "")) == "vowel" or str(prev.get_or("kind", "")) == "sign") { u["glide"] = "й" }
+   if yot and i > 0 and str(prev.get_or("kind", "")) == "consonant" and out.len > 0 { out[out.len - 1]["sound"]["hardness"] = "soft" }
+   if yot and i > 0 and str(prev.get_or("kind", "")) == "sign" and str(units[i - 1]["id"]) == "soft" and i > 1 {
+   target = out.len - 1
+   while target >= 0 and str(out[target]["sound"]["kind"]) == "sign" { target = target - 1 }
+   if target >= 0 and str(out[target]["sound"]["kind"]) == "consonant" { out[target]["sound"]["hardness"] = "soft" }
+   }
+   soft_context = nh == "soft"
+  if str(next.get_or("id", "")) == "i" { soft_context = true }
+  immutable = str(sid) == "zh"
+  if str(sid) == "sh" { immutable = true }
+  if str(sid) == "c" { immutable = true }
+  if str(s["kind"]) == "consonant" and soft_context and str(s["hardness"]) == "hard" and immutable == false { s["hardness"] = "soft" }
+  if str(s["kind"]) == "vowel" {
+  vowels = vowels + 1
+  if (sid == "a" or sid == "o") and vowels != stress {
+   side = stress - vowels
+   distance = side
+   if stress == 0 { distance = 0 }
+   if distance < 0 { distance = 0 - distance }
+   soft_after = false
+   if i > 0 and str(out[out.len - 1]["sound"].get_or("hardness", "")) == "soft" { soft_after = true }
+   if distance == 1 and side > 0 { if soft_after { s["transcription"] = "и" } else { s["transcription"] = "ʌ" } }
+   if distance == 1 and side < 0 { if soft_after { s["transcription"] = "ь" } else { s["transcription"] = "ъ" } }
+   if distance > 1 { if soft_after { s["transcription"] = "ь" } else { s["transcription"] = "ъ" } }
+  }
+  }
+  u["id"] = sid
+  u["sound"] = s
+  out.push(u)
+  }
+  return out
+
+F9 lp_transcribe d:any word:str stress:int -> str ; школьная транскрипция с ударением, редукцией и звуковыми признаками
+  w = F1(word)
+  if w == "" { return "" }
+  lexical = F15(d, w)
+  if lexical != "" { return "[" + lexical + "]" }
+  st = F4(d, w, stress)
+  units = F8(d, w, F6(d, w), st)
+  out = ""
+  vowel = 0
+  for u in units {
+  s = u["sound"]
+  if str(s["kind"]) == "sign" { continue }
+  if str(u.get_or("glide", "")) != "" { out = out + str(u["glide"]) }
+  if str(s["kind"]) == "vowel" { vowel = vowel + 1 }
+  tx = str(s["transcription"])
+  if str(s["kind"]) == "consonant" and str(s["hardness"]) == "soft" and tx != "й" and tx != "ч" and tx != "щ" { tx = tx + "'" }
+  out = out + tx
+  if str(s["kind"]) == "vowel" and st > 0 and vowel == st { out = out + "́" }
+  }
+  return "[" + out + "]"
+
+F10 lp_syllables d:any word:str -> list ; слогоделение по ядрам гласных и восходящей звучности
+  units = F6(d, F1(word))
+  out = []
+  nuclei = []
+  for i in 0..units.len { if str(units[i]["kind"]) == "vowel" { nuclei.push(i) } }
+  if nuclei.len == 0 { if word != "" { out.push(word) }; return out }
+  start = 0
+  for n in 0..nuclei.len {
+  finish = units.len
+  if n + 1 < nuclei.len {
+  next = nuclei[n + 1]
+  cluster = next - 1
+  while cluster > nuclei[n] and (str(units[cluster]["kind"]) == "sign" or str(units[cluster]["kind"]) == "consonant") { cluster = cluster - 1 }
+  finish = cluster + 1
+  }
+  text = ""
+  for j in start..finish { text = text + str(units[j]["letter"]) }
+  if text != "" { out.push(text) }
+  start = finish
+  }
+  if out.len == 0 and word != "" { out.push(word) }
+  return out
+
+F11 lp_morphemes d:any word:str -> list ; морфемный справочник: найденные корни, приставки, суффиксы и постфиксы
+  out = []
+  w = F1(word)
+  for r in db_query(d, "SELECT id, morpheme, kind, meaning, pos_from, examples FROM rita_ling_p_morpheme ORDER BY length(morpheme) DESC", []) {
+  m = str(r["morpheme"])
+  if w.index(m) >= 0 { out.push({id: str(r["id"]), morpheme: m, kind: str(r["kind"]), meaning: str(r["meaning"]), pos: str(r["pos_from"]), examples: str(r["examples"])}) }
+  }
+  return out
+
+F12 lp_phon_parse d:any word:str -> map ; полный школьный разбор: буквы, звуки, характеристики и слоги
+  w = F1(word)
+  units = F8(d, w, F6(d, w), F4(d, w, 0))
+  letters = []
+  sounds = []
+  for u in units {
+  s = u["sound"]
+  letters.push({letter: str(u["letter"]), sound: str(s["symbol"]), kind: str(s["kind"]), hardness: str(s["hardness"]), voicing: str(s["voicing"]), pair: str(s["pair_id"])})
+  if str(u.get_or("glide", "")) != "" { sounds.push({symbol: "й", transcription: "j", kind: "consonant", hardness: "soft", voicing: "voiced", pair: ""}) }
+  if str(s["kind"]) != "sign" { sounds.push({symbol: str(s["symbol"]), transcription: str(s["transcription"]), kind: str(s["kind"]), hardness: str(s["hardness"]), voicing: str(s["voicing"]), pair: str(s["pair_id"])}) }
+  }
+  vc = 0
+  for s in sounds { if str(s["kind"]) == "vowel" { vc = vc + 1 } }
+  return {word: w, letters: letters, sounds: sounds, syllables: F10(d, w), stress: F4(d, w, 0), transcription: F9(d, w, 0), morphemes: F11(d, w), vowel_count: vc}
+
+F13 lp_code d:any unit:map -> list ; строки ассемблера фонетики, морфемики и словообразования для отдельного слова
+  w = str(unit.get_or("text", ""))
+  label = str(unit.get_or("label", "w1"))
+  p = F12(d, w)
+  clitic = F19(d, F1(w))
+  tr = str(p["transcription"])
+  if clitic { tr = tr.replace("́", "") }
+  out = ["PHN " + label + ", " + tr, "SYL " + label + ", " + p["syllables"].join("-")]
+  stressMark = ""
+  stressInfo = F16(d, F1(w), 0)
+  if int(p["stress"]) > 0 { stressMark = str(p["stress"]) } else { stressMark = "?" }
+  if clitic { stressMark = "0 clitic" }
+  if str(stressInfo.get_or("source", "")) == "guess" { stressMark = stressMark + " guess" }
+  out.push("STR " + label + ", " + stressMark)
+  exact = lp_morphs(d, w)
+  ms = []
+  for x in exact.get_or("prefix", []) { if str(x) != "" { ms.push(str(x)) } }
+  if str(exact.get_or("root", "")) != "" { ms.push(str(exact["root"])) }
+  for x in exact.get_or("suffix", []) { if str(x) != "" { ms.push(str(x)) } }
+  if str(exact.get_or("ending", "")) != "" and str(exact["ending"]) != "ноль" { ms.push(str(exact["ending"])) }
+  for x in exact.get_or("postfix", []) { if str(x) != "" { ms.push(str(x)) } }
+  if ms.len > 0 { out.push("MRF " + label + ", " + ms.join("-")) }
+  deriv = lp_derive(d, w)
+  if deriv.get_or("code", []).len > 0 { out.push("DRV " + label + ", " + str(deriv["base"]) + ", " + str(deriv["way"]) + ", " + str(deriv["formant"])) }
+  nestWord = w
+  if str(deriv.get_or("base", "")) != "" { nestWord = str(deriv["base"]) }
+  nest = lp_nest(d, nestWord)
+  if nest.len > 0 {
+  nestLine = str(nest[0])
+  out.push("NST " + label + ", " + nestLine.slice(4, nestLine.len))
+  }
+  return out
+
+F14 m_lp_word ctx:map -> map ; разговорный модуль слоя p: три запроса о фонетике, морфемике и составе слова
+  dbp = str(ctx.get_or("db", ""))
+  text = str(ctx.get_or("text", "")).lower().trim()
+  if dbp == "" or text == "" { return {} }
+  d = db_open(dbp)
+  rules = db_query(d, "SELECT intent, trigger, title FROM rita_ling_p_chat_rule ORDER BY length(trigger) DESC", [])
+  intent = ""
+  title = ""
+  for rule in rules {
+  if text.index(str(rule["trigger"])) >= 0 { intent = str(rule["intent"]); title = str(rule["title"]); break }
+  }
+  if intent == "" { return {} }
+  colon = text.index(":")
+  word = ""
+  if colon >= 0 { word = text.slice(colon + 1, text.len).trim() }
+  if word == "" { return {} }
+  while word.len > 0 and ".,!?;:".index(word.slice(word.len - 1, word.len)) >= 0 { word = word.slice(0, word.len - 1).trim() }
+  if word == "" { return {} }
+  parse = F12(d, word)
+  code = F13(d, {kind: "word", label: str(ctx.get_or("label", "w1")), text: word})
+  morphology = rita_port("word", {word: word})
+  if intent == "phon" { return {reply: title + ": " + str(parse["transcription"]) + "; " + parse["syllables"].join("-"), word: word, parse: parse, morphology: morphology, code: code, final: true} }
+  if intent == "morph" {
+  mp = lp_morphs(d, word)
+  return {reply: title + ": " + str(mp.get_or("root", "")) + "; " + code.join("; "), word: word, parse: mp, morphology: morphology, code: code, final: true}
+  }
+  return {reply: title + ": " + code.join("; "), word: word, parse: parse, morphology: morphology, code: code, final: true}
+
+F15 lp_lexical_transcription d:any word:str -> str ; точная словарная транскрипция лексемных исключений перед общим алгоритмом
+  rows = db_query(d, "SELECT transcription FROM rita_ling_p_phon_lexeme WHERE word = ? AND status = 'ready' LIMIT 1", [word])
+  if rows.len == 0 { return "" }
+  return str(rows[0]["transcription"])
+
+F16 lp_stress_info d:any word:str stress:int -> map ; ударение для словоформы: факт, парадигма или проверяемая догадка
+  w = F1(word)
+  if stress > 0 { return {position: stress, source: "fact"} }
+  vowels = []
+  for ch in w.chars() { if "аеёиоуыэюя".index(ch) >= 0 { vowels.push(ch) } }
+  if vowels.len == 0 { return {position: 0, source: "none"} }
+  if vowels.len == 1 { return {position: 1, source: "fact"} }
+  dict_hit = F20(d, w)
+  if dict_hit.len > 0 { return dict_hit }
+  for row in db_query(d, "SELECT s.vowel FROM rita_ling_p_stress s JOIN rita_ling_p_stress_cert c ON c.lemma = s.lemma WHERE s.lemma = ? LIMIT 1", [w]) {
+  return {position: int(row["vowel"]), source: "fact"}
+  }
+  for row in db_query(d, "SELECT vowel FROM rita_stress WHERE lemma = ? LIMIT 1", [w]) {
+  return {position: int(row["vowel"]), source: "fact"}
+  }
+  if db_query(d, "SELECT name FROM sqlite_master WHERE name = 'rita_ling_v_stress'", []).len > 0 {
+  for row in db_query(d, "SELECT vowel FROM rita_ling_v_stress WHERE word = ? ORDER BY seen DESC LIMIT 1", [w]) {
+  if int(row["vowel"]) <= vowels.len { return {position: int(row["vowel"]), source: "learned"} }
+  }
+  }
+  for row in db_query(d, "SELECT s.lemma, s.vowel FROM rita_ling_p_stress s JOIN rita_ling_p_stress_cert c ON c.lemma = s.lemma ORDER BY length(s.lemma) DESC", []) {
+  lemma = str(row["lemma"])
+  if lemma.len > 3 and w.index(lemma.slice(0, lemma.len - 1)) == 0 and int(row["vowel"]) <= vowels.len {
+  return {position: int(row["vowel"]), source: "guess", basis: "paradigm"}
+  }
+  }
+  parsed = rita_port("word", {word: w})
+  if parsed.len > 0 {
+  lemma = str(parsed[0].get_or("lemma", ""))
+  for row in db_query(d, "SELECT vowel FROM rita_stress WHERE lemma = ? LIMIT 1", [lemma]) {
+  position = int(row["vowel"])
+  if position <= vowels.len { return {position: position, source: "guess", basis: "paradigm"} }
+  }
+  }
+  lemma_pos = F18(d, w, vowels.len)
+  if lemma_pos > 0 { return {position: lemma_pos, source: "guess", basis: "lemma"} }
+  for rule in db_query(d, "SELECT suffix, vowel_from_end, target FROM rita_ling_p_stress_rule ORDER BY length(suffix) DESC", []) {
+  suffix = str(rule["suffix"])
+  if suffix == "" or w.slice(w.len - suffix.len, w.len) != suffix { continue }
+  if str(rule["target"]) == "suffix_vowel" {
+  tail = suffix.chars()
+  for i in 0..tail.len { if "аеёиоуыэюя".index(str(tail[i])) >= 0 { before = vowels.len - suffix.chars().len + i + 1; if before > 0 { return {position: before, source: "guess", basis: "morpheme"} } } }
+  }
+  fromEnd = int(rule["vowel_from_end"])
+  position = vowels.len - fromEnd + 1
+  if position > 0 { return {position: position, source: "guess", basis: "morpheme"} }
+  }
+  for i in 0..w.chars().len { if str(w.chars()[i]) == "ё" { n = 0; for j in 0..i { if "аеёиоуыэюя".index(str(w.chars()[j])) >= 0 { n = n + 1 } }; return {position: n, source: "fact"} } }
+  by_end = F17(d, w, vowels.len)
+  if by_end > 0 { return {position: by_end, source: "guess", basis: "ending"} }
+  return {position: 1, source: "guess", basis: "default"}
+
+T m_lp_word({db: "p.sqlite", text: "фонетический разбор: ёжик"}) = {}
+T m_lp_word({db: "p.sqlite", text: "состав слова: подоконник"}) = {}
+T lp_transcribe(db_open(":memory:"), "кино", 1) = "[k’ˈino]"
+T lp_transcribe(db_open(":memory:"), "шило", 1) = "[shˈilo]"
+
+F17 lp_stress_by_ending d:any w:str nvow:int -> int ; догадка по словарю ударений Риты: среди слов rita_ling_p_stress и rita_stress с тем же окончанием (3, затем 2 буквы) берётся самое частое место ударения от конца слова; не меньше трёх слов и доля не меньше 0,6 — иначе 0
+  for k in [3, 2] {
+  if w.chars().len <= k { continue }
+  ending = w.slice(w.len - k, w.len)
+  counts = {}
+  total = 0
+  for row in db_query(d, "SELECT lemma, vowel FROM rita_ling_p_stress WHERE lemma LIKE ? UNION ALL SELECT lemma, vowel FROM rita_stress WHERE lemma LIKE ? LIMIT 400", ["%" + ending, "%" + ending]) {
+  lv = 0
+  for ch in str(row["lemma"]).chars() { if "аеёиоуыэюя".index(ch) >= 0 { lv = lv + 1 } }
+  fe = lv - int(row["vowel"]) + 1
+  if fe < 1 { continue }
+  key = str(fe)
+  counts[key] = int(counts.get_or(key, 0)) + 1
+  total = total + 1
+  }
+  best = ""
+  bestn = 0
+  for key in counts.keys() { if int(counts[key]) > bestn { bestn = int(counts[key]); best = key } }
+  if total >= 3 and bestn * 10 >= total * 6 {
+  pos = nvow - int(best) + 1
+  if pos >= 1 { return pos }
+  }
+  }
+  return 0
+
+F18 lp_stress_from_lemma d:any w:str nvow:int -> int ; ударение леммы (порт word) из rita_ling_p_stress или rita_stress переносится на словоформу с тем же числом гласных (заплачет ← заплакать); иначе 0
+  parsed = rita_port("word", {word: w})
+  if parsed.len == 0 { return 0 }
+  lemma = str(parsed[0].get_or("lemma", "")).lower().replace("ё", "е")
+  if lemma == "" or lemma == w { return 0 }
+  lv = 0
+  for ch in lemma.chars() { if "аеёиоуыэюя".index(ch) >= 0 { lv = lv + 1 } }
+  if lv != nvow { return 0 }
+  for row in db_query(d, "SELECT vowel FROM rita_ling_p_stress WHERE lemma = ? UNION ALL SELECT vowel FROM rita_stress WHERE lemma = ? LIMIT 1", [lemma, lemma]) { return int(row["vowel"]) }
+  return 0
+
+F19 lp_is_clitic d:any w:str -> bool ; служебное односложное слово (предлог, союз, частица по разбору порта word) — безударная клитика, примыкает к соседнему слову
+  n = 0
+  for ch in w.chars() { if "аеёиоуыэюя".index(ch) >= 0 { n = n + 1 } }
+  if n > 1 { return false }
+  for r in rita_port("word", {word: w}) {
+  pos = str(r.get_or("pos", "")).upper()
+  if pos == "PREP" or pos == "CONJ" or pos == "PART" or pos == "PRCL" { return true }
+  }
+  return false
+
+F20 lp_stress_dict d:any w:str -> map ; ударение словоформы по словарю ударений (rita_ling_p_stress_dict, OpenRussian, CC BY-SA): один ударный слог — факт; несколько (замок) — первый с пометкой ambiguous и всеми вариантами; форма на -ою/-ею ищется и как -ой/-ей (мглою = мглой), поэтическая на -ье, -ья, -ьи, -ьем — как -ие, -ия, -ии, -ием (мгновенье = мгновение); нет в словаре — пустая карта
+  if db_query(d, "SELECT name FROM sqlite_master WHERE name = 'rita_ling_p_stress_dict'", []).len == 0 { return {} }
+  names = [w]
+  if w.chars().len > 3 {
+  tail = w.slice(w.len - 2, w.len)
+  if tail == "ою" { names.push(w.slice(0, w.len - 2) + "ой") }
+  if tail == "ею" { names.push(w.slice(0, w.len - 2) + "ей") }
+  if tail == "ье" { names.push(w.slice(0, w.len - 2) + "ие") }
+  if tail == "ья" { names.push(w.slice(0, w.len - 2) + "ия") }
+  if tail == "ьи" { names.push(w.slice(0, w.len - 2) + "ии") }
+  if w.chars().len > 4 and w.slice(w.len - 3, w.len) == "ьем" { names.push(w.slice(0, w.len - 3) + "ием") }
+  }
+  for nm in names {
+  q = db_query(d, "SELECT vowels FROM rita_ling_p_stress_dict WHERE form = ?", [nm])
+  if q.len == 0 { continue }
+  opts = []
+  for x in str(q[0]["vowels"]).split(",") { if str(x).trim() != "" { opts.push(int(str(x).trim())) } }
+  if opts.len == 0 { continue }
+  if opts.len == 1 { return {position: int(opts[0]), source: "fact", basis: "dict"} }
+  return {position: int(opts[0]), source: "ambiguous", basis: "dict", options: opts}
+  }
+  return {}

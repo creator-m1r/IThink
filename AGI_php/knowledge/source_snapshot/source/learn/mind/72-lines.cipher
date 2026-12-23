@@ -1,0 +1,125 @@
+@ mind_lines.php
+F1 ln_words s:str -> list ; слова имени: границы — пробел, _, -, точка и переход строчной в заглавную (camelCase)
+  out = []
+  cur = ""
+  for i in 0..s.len {
+  c = s.slice(i, i + 1)
+  if regex_find("[ _.\\-]", c) != "" {
+  if cur != "" { out.push(cur.lower()) }
+  cur = ""
+  } else {
+  if cur != "" and c != c.lower() and cur.slice(cur.len - 1, cur.len) == cur.slice(cur.len - 1, cur.len).lower() {
+  out.push(cur.lower())
+  cur = ""
+  }
+  cur = cur + c
+  }
+  }
+  if cur != "" { out.push(cur.lower()) }
+  return out
+T F1("userAccountId") = ["user", "account", "id"]
+T F1("user_account-id") = ["user", "account", "id"]
+F2 ln_case s:str k:str -> str ; имя в стиле: camel, pascal, snake, kebab, const (SCREAMING_SNAKE), title
+  ws = F1(s)
+  if k == "snake" { return ws.join("_") }
+  if k == "kebab" { return ws.join("-") }
+  if k == "const" { return ws.join("_").upper() }
+  out = []
+  for i in 0..ws.len {
+  w = str(ws[i])
+  if (k == "camel" and i == 0) { out.push(w) } else { out.push(w.slice(0, 1).upper() + w.slice(1, w.len)) }
+  }
+  if k == "title" { return out.join(" ") }
+  return out.join("")
+T F2("user account id", "camel") = "userAccountId"
+T F2("userAccountId", "snake") = "user_account_id"
+T F2("userAccountId", "const") = "USER_ACCOUNT_ID"
+F3 ln_items s:str -> list ; элементы перечня: по строкам, если строк больше одной, иначе через запятую или точку с запятой
+  t = s.trim()
+  ps = t.split("\n")
+  if ps.len < 2 { ps = t.replace(";", ",").split(",") }
+  out = []
+  for p in ps {
+  x = str(p).trim()
+  if x != "" { out.push(x) }
+  }
+  return out
+F4 ln_answer text:str -> str ; операции над строками и перечнями: стиль имени, уникальные, повторы, частоты, перемешать по порядку (обратный), длиннейший, общее и разница двух перечней
+  t = text.lower().replace("ё", "е")
+  at = text.index(":")
+  if at < 0 { return "" }
+  head = t.slice(0, at)
+  body = text.slice(at + 1, text.len)
+  ks = [["camel|верблюж", "camel"], ["pascal|паскал", "pascal"], ["snake|змеин|подчеркиван", "snake"], ["kebab|кебаб|дефис", "kebab"], ["констант|screaming|заглавн[а-я]* с подчерк", "const"]]
+  for k in ks {
+  if regex_find(str(k[0]), head) != "" {
+  out = []
+  for x in F3(body) { out.push(F2(str(x), str(k[1]))) }
+  return out.join("\n")
+  }
+  }
+  xs = F3(body)
+  if xs.len == 0 { return "" }
+  if regex_find("уникальн|без повтор|убери повтор|удали дубл", head) != "" {
+  seen = {}
+  out = []
+  for x in xs {
+  if !seen.has(str(x)) {
+  seen[str(x)] = 1
+  out.push(str(x))
+  }
+  }
+  return out.join("\n") + "\n(было " + str(xs.len) + ", осталось " + str(out.len) + ")"
+  }
+  if regex_find("повтор|дубл|частот|сколько раз", head) != "" {
+  cnt = {}
+  order = []
+  for x in xs {
+  if !cnt.has(str(x)) { order.push(str(x)) }
+  cnt[str(x)] = int(cnt.get_or(str(x), 0)) + 1
+  }
+  out = []
+  for x in order { out.push(str(x) + " — " + str(cnt[x])) }
+  return out.join("\n")
+  }
+  if regex_find("переверни|обратн", head) != "" {
+  out = []
+  i = xs.len - 1
+  while i >= 0 {
+  out.push(str(xs[i]))
+  i = i - 1
+  }
+  return out.join("\n")
+  }
+  if regex_find("самое длинн|длиннейш|самая длинн", head) != "" {
+  b = str(xs[0])
+  for x in xs {
+  if str(x).len > b.len { b = str(x) }
+  }
+  return "Самое длинное: «" + b + "» (" + str(b.len) + " символов)."
+  }
+  if regex_find("общ|пересечени|разниц|чего нет", head) != "" and body.index("|") > 0 {
+  a = F3(body.slice(0, body.index("|")))
+  b = F3(body.slice(body.index("|") + 1, body.len))
+  bs = {}
+  for x in b { bs[str(x)] = 1 }
+  as = {}
+  for x in a { as[str(x)] = 1 }
+  com = []
+  onlya = []
+  onlyb = []
+  for x in a {
+  if bs.has(str(x)) { com.push(str(x)) } else { onlya.push(str(x)) }
+  }
+  for x in b {
+  if !as.has(str(x)) { onlyb.push(str(x)) }
+  }
+  return "Общее: " + com.join(", ") + ".\nТолько в первом: " + onlya.join(", ") + ".\nТолько во втором: " + onlyb.join(", ") + "."
+  }
+  return ""
+T F4("убери повторы: яблоко, груша, яблоко") = "яблоко\nгруша\n(было 3, осталось 2)"
+T F4("в snake_case: userAccountId") = "user_account_id"
+F5 m_lines ctx:map -> map ; модуль мышления стадии reply (операции над строками и перечнями — точно, посимвольно)
+  r = F4(str(ctx.get_or("text", "")))
+  if r == "" { return {} }
+  return {reply: r, note: "строки"}

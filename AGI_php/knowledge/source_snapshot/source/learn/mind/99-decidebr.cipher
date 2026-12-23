@@ -1,0 +1,274 @@
+@ mind_decide_br.php
+A cr_level
+A dc_ls
+A dc_mp
+A dc_feas
+A dc_cname
+A dc_val
+A dc_name
+A dl_say
+F1 dr_need flags:map need:str -> bool ; условие строки данных как булева формула над флагами среды: «A&!B|C» — ИЛИ термов, терм — И литералов, «!» — НЕ; пустое условие истинно
+  if need.trim() == "" { return true }
+  for term in need.split("|") {
+  ok = true
+  for lit in str(term).split("&") {
+  s = str(lit).trim()
+  want = true
+  if s.index("!") == 0 {
+  want = false
+  s = s.slice(1, s.len)
+  }
+  have = flags.get_or(s, false) == true
+  if have != want { ok = false }
+  }
+  if ok { return true }
+  }
+  return false
+F2 dr_env d:any text:str task:map -> map ; признаки среды (D-638m, «ножницы Саймона»): срочность, цена ошибки, порядок признаков, просмотр по одному, неопределённость, группа, запретная область — по образцам данных rita_decide_env; OVF — переполнение рабочей памяти, C3 — три признака и больше, MAIN — главный критерий назван
+  low = text.lower().replace("ё", "е")
+  out = {}
+  for r in db_query(d, "SELECT flag, pat FROM rita_decide_env", []) {
+  if regex_find(str(r["pat"]), low) != "" { out[str(r["flag"])] = true }
+  }
+  n = dc_ls(task.get_or("alts", [])).len
+  m = dc_ls(task.get_or("crits", [])).len
+  wm = int(cr_level(d, "wm_size", 7.0))
+  if n * m > wm { out["OVF"] = true }
+  if m >= 3 { out["C3"] = true }
+  if str(task.get_or("main", "")) != "" { out["MAIN"] = true }
+  if dc_ls(task.get_or("bounds", [])).len > 0 { out["BOUNDS"] = true }
+  return out
+F3 dr_pick_rule d:any flags:map -> map ; выбор правила решения по признакам среды: первая по приоритету строка rita_decide_rule, чьё условие истинно (шифратор приоритета); {rule, why — пояснение из данных}
+  for r in db_query(d, "SELECT need, rule, note FROM rita_decide_rule ORDER BY prio", []) {
+  if F1(flags, str(r["need"])) { return {rule: str(r["rule"]), why: str(r["note"])} }
+  }
+  return {rule: "full", why: ""}
+F4 dr_attention d:any task:map width:int -> list ; внимание — маска критериев: главный, затем те, у которых есть ограничение, затем прочие по порядку названия; на виду не больше width
+  order = []
+  for mc in str(task.get_or("main", "")).split(",") {
+  if str(mc) != "" and !order.has(str(mc)) { order.push(str(mc)) }
+  }
+  for b in dc_ls(task["bounds"]) {
+  c = str(str(b).split("|")[0])
+  if !order.has(c) { order.push(c) }
+  }
+  for c in dc_ls(task["crits"]) {
+  if !order.has(str(c)) { order.push(str(c)) }
+  }
+  out = []
+  for c in order {
+  if out.len < width { out.push(str(c)) }
+  }
+  return out
+F5 dr_memory d:any task:map -> map ; рабочая память (Миллер, Коуэн): клеток «варианты × критерии» на виду больше wm_size — бит OVF; {ovf, cells, wm}
+  cells = dc_ls(task["alts"]).len * dc_ls(task["crits"]).len
+  wm = int(cr_level(d, "wm_size", 7.0))
+  return {ovf: cells > wm, cells: cells, wm: wm}
+F6 dr_focus d:any task:map -> map ; задача, сжатая вниманием: критерии — только маска F4 ширины attention_width (ограничения остаются все — их проверка дешёвая)
+  keep = F4(d, task, int(cr_level(d, "attention_width", 2.0)))
+  return {ok: true, alts: dc_ls(task["alts"]), vals: dc_mp(task["vals"]), crits: keep, dirs: dc_mp(task["dirs"]), bounds: dc_ls(task["bounds"]), main: str(task["main"])}
+F7 dr_aspire_load d:any session:str -> map ; уровень притязаний сеанса: уступка по критерию (доля предела), накопленная после повторных неудач; таблица разговора rita_decide_aspire
+  db_exec(d, "CREATE TABLE IF NOT EXISTS rita_decide_aspire (session TEXT NOT NULL, crit TEXT NOT NULL, fails INTEGER NOT NULL DEFAULT 0, easy INTEGER NOT NULL DEFAULT 0, relax REAL NOT NULL DEFAULT 0, PRIMARY KEY (session, crit))", [])
+  out = {}
+  for r in db_query(d, "SELECT crit, relax FROM rita_decide_aspire WHERE session = ?", [session]) { out[str(r["crit"])] = float(r["relax"]) }
+  return out
+F8 dr_apply task:map relax:map -> map ; притязания с уступкой: предел сверху растёт на долю, предел снизу — падает на долю
+  bs = []
+  for b in dc_ls(task["bounds"]) {
+  p = str(b).split("|")
+  c = str(p[0])
+  lim = float(p[2])
+  r = float(relax.get_or(c, 0.0))
+  if str(p[1]) == "le" { lim = lim * (1.0 + r) } else { lim = lim * (1.0 - r) }
+  bs.push(c + "|" + str(p[1]) + "|" + str(lim))
+  }
+  return {ok: true, alts: dc_ls(task["alts"]), vals: dc_mp(task["vals"]), crits: dc_ls(task["crits"]), dirs: dc_mp(task["dirs"]), bounds: bs, main: str(task["main"])}
+F9 dr_viol task:map i:int -> float ; насколько вариант не дотягивает до притязаний: сумма относительных недоборов по ограничениям; нет значения — 1
+  vals = dc_mp(task["vals"])
+  s = 0.0
+  for b in dc_ls(task["bounds"]) {
+  p = str(b).split("|")
+  key = str(i) + "|" + str(p[0])
+  lim = float(p[2])
+  base = lim
+  if base < 1.0 { base = 1.0 }
+  if !vals.has(key) {
+  s = s + 1.0
+  } else {
+  v = float(vals[key])
+  if str(p[1]) == "le" and v > lim { s = s + (v - lim) / base }
+  if str(p[1]) == "ge" and v < lim { s = s + (lim - v) / base }
+  }
+  }
+  return s
+F10 dr_search d:any task:map budget:int -> map ; последовательный поиск Саймона со сторожем и двумя уровнями притязаний (D-641m): шаг — следующий вариант; HIT = допустим И запас до каждого порога не меньше decide_margin («достаточно хорош»), W = шагов не меньше бюджета, STOP = HIT ∨ W ∨ конец; допустимые без запаса помнятся — по остановке без HIT берётся из них тот, у кого больше средний запас; недопустимые — ближайший к порогам для предложения снизить требование; {hit, good — найден с запасом, steps, best, w, n}
+  n = dc_ls(task["alts"]).len
+  margin = cr_level(d, "decide_margin", 0.15)
+  hit = -1
+  good = false
+  steps = 0
+  best = -1
+  bv = 0.0
+  bf = -1
+  bfv = 0.0
+  for i in 0..n {
+  if !good and steps < budget {
+  steps = steps + 1
+  if dc_feas(task, i) == 1 {
+  sl = F14(task, i)
+  if float(sl["low"]) >= margin {
+  hit = i
+  good = true
+  } else {
+  if bf < 0 or float(sl["mean"]) > bfv {
+  bf = i
+  bfv = float(sl["mean"])
+  }
+  }
+  } else {
+  v = F9(task, i)
+  if best < 0 or v < bv {
+  best = i
+  bv = v
+  }
+  }
+  }
+  }
+  if !good and bf >= 0 { hit = bf }
+  return {hit: hit, good: good, steps: steps, best: best, w: hit < 0 and steps >= budget and steps < n, n: n}
+F11 dr_aspire_update d:any session:str task:map kind:str best:int -> list ; притязания как триггер Шмитта: неудача (fail) повторилась aspiration_hold раз — уступка aspiration_step по наименее важному нарушенному критерию; лёгкий успех (easy) повторился — уступка убавляется; середина (mid) — счётчики сбрасываются, состояние держится; итог — строки «критерий|новая уступка»
+  hold = int(cr_level(d, "aspiration_hold", 2.0))
+  step = cr_level(d, "aspiration_step", 0.1)
+  out = []
+  crs = []
+  for b in dc_ls(task["bounds"]) {
+  c = str(str(b).split("|")[0])
+  if !crs.has(c) { crs.push(c) }
+  }
+  if kind == "fail" and best >= 0 {
+  vals = dc_mp(task["vals"])
+  worst = ""
+  for b in dc_ls(task["bounds"]) {
+  p = str(b).split("|")
+  key = str(best) + "|" + str(p[0])
+  if vals.has(key) {
+  v = float(vals[key])
+  lim = float(p[2])
+  if (str(p[1]) == "le" and v > lim) or (str(p[1]) == "ge" and v < lim) { worst = str(p[0]) }
+  }
+  }
+  if worst != "" {
+  db_exec(d, "INSERT OR IGNORE INTO rita_decide_aspire (session, crit) VALUES (?, ?)", [session, worst])
+  db_exec(d, "UPDATE rita_decide_aspire SET fails = fails + 1, easy = 0 WHERE session = ? AND crit = ?", [session, worst])
+  for r in db_query(d, "SELECT fails, relax FROM rita_decide_aspire WHERE session = ? AND crit = ?", [session, worst]) {
+  if int(r["fails"]) >= hold {
+  nr = float(r["relax"]) + step
+  db_exec(d, "UPDATE rita_decide_aspire SET fails = 0, relax = ? WHERE session = ? AND crit = ?", [nr, session, worst])
+  out.push(worst + "|" + str(nr))
+  }
+  }
+  }
+  }
+  if kind == "easy" {
+  for c in crs {
+  db_exec(d, "INSERT OR IGNORE INTO rita_decide_aspire (session, crit) VALUES (?, ?)", [session, str(c)])
+  db_exec(d, "UPDATE rita_decide_aspire SET easy = easy + 1, fails = 0 WHERE session = ? AND crit = ?", [session, str(c)])
+  for r in db_query(d, "SELECT easy, relax FROM rita_decide_aspire WHERE session = ? AND crit = ?", [session, str(c)]) {
+  if int(r["easy"]) >= hold and float(r["relax"]) > 0.0 {
+  nr = float(r["relax"]) - step
+  if nr < 0.0 { nr = 0.0 }
+  db_exec(d, "UPDATE rita_decide_aspire SET easy = 0, relax = ? WHERE session = ? AND crit = ?", [nr, session, str(c)])
+  out.push(str(c) + "|" + str(nr))
+  }
+  }
+  }
+  }
+  if kind == "mid" { db_exec(d, "UPDATE rita_decide_aspire SET fails = 0, easy = 0 WHERE session = ?", [session]) }
+  return out
+F12 dr_pct v:float -> str ; доля словами в процентах: 0,1 → «10 %»
+  return str(int(v * 100.0 + 0.5)) + " %"
+F13 dr_run d:any task:map flags:map session:str -> map ; удовлетворительность с поиском (Саймон): притязания сеанса → поиск со сторожем (бюджет decide_budget, при срочности decide_budget_urgent) → первый подходящий или «лучшее из увиденного» с предложением снизить требование; притязания меняются по опыту; {reply, kind, pick, sat — найден удовлетворительный (S), wd — сработал сторож (W), bst — есть лучший из увиденных}
+  relax = F7(d, session)
+  t2 = F8(task, relax)
+  budget = int(cr_level(d, "decide_budget", 7.0))
+  share = int(float(dc_ls(task["alts"]).len) * cr_level(d, "decide_budget_share", 0.8) + 0.999)
+  if share > budget { budget = share }
+  if flags.get_or("URGENT", false) == true { budget = int(cr_level(d, "decide_budget_urgent", 3.0)) }
+  res = F10(d, t2, budget)
+  hit = int(res["hit"])
+  steps = int(res["steps"])
+  n = int(res["n"])
+  best = int(res["best"])
+  parts = []
+  rl = []
+  for c in relax.keys() {
+  if float(relax[c]) > 0.0 { rl.push(dc_cname(d, str(c)) + " — на " + F12(float(relax[c]))) }
+  }
+  if rl.len > 0 { parts.push(dl_say(d, "dr.relaxed").replace("{r}", rl.join(", "))) }
+  if hit >= 0 {
+  kind = "mid"
+  if steps <= int(cr_level(d, "easy_steps", 1.0)) { kind = "easy" }
+  ch = F11(d, session, t2, kind, -1)
+  hk = "dr.hit"
+  if res["good"] != true { hk = "dr.hit.best" }
+  s = dl_say(d, hk).replace("{a}", dc_name(t2, hit)).replace("{k}", str(steps)).replace("{n}", str(n))
+  parts.push(s)
+  if n - steps > 0 { parts.push(dl_say(d, "dr.unseen").replace("{u}", str(n - steps))) }
+  for x in ch {
+  p = str(x).split("|")
+  parts.push(dl_say(d, "dr.raise").replace("{c}", dc_cname(d, str(p[0]))))
+  }
+  return {reply: parts.join(" "), kind: "satisfice", pick: hit, sat: true, wd: false, bst: true, steps: steps}
+  }
+  ch = F11(d, session, t2, "fail", best)
+  if best < 0 {
+  parts.push(dl_say(d, "dr.nothing").replace("{k}", str(steps)))
+  return {reply: parts.join(" "), kind: "fail", pick: -1, sat: false, wd: res["w"] == true, bst: false, steps: steps}
+  }
+  vals = dc_mp(t2["vals"])
+  why = []
+  props = []
+  for b in dc_ls(t2["bounds"]) {
+  p = str(b).split("|")
+  key = str(best) + "|" + str(p[0])
+  if vals.has(key) {
+  v = float(vals[key])
+  lim = float(p[2])
+  if (str(p[1]) == "le" and v > lim) or (str(p[1]) == "ge" and v < lim) {
+  why.push(dc_cname(d, str(p[0])) + " " + dc_val(d, str(p[0]), v) + " при пределе " + dc_val(d, str(p[0]), lim))
+  props.push(dc_cname(d, str(p[0])) + " до " + dc_val(d, str(p[0]), v))
+  }
+  }
+  }
+  head = "dr.lower"
+  if res["w"] == true { head = "dr.watch" }
+  parts.push(dl_say(d, head).replace("{k}", str(steps)).replace("{n}", str(n)).replace("{a}", dc_name(t2, best)).replace("{w}", why.join(", ")).replace("{p}", props.join(", ")))
+  for x in ch {
+  p = str(x).split("|")
+  parts.push(dl_say(d, "dr.lowered").replace("{c}", dc_cname(d, str(p[0]))).replace("{r}", F12(float(p[1]))))
+  }
+  return {reply: parts.join(" "), kind: "lower", pick: -1, sat: false, wd: res["w"] == true, bst: true, steps: steps}
+F14 dr_slack task:map i:int -> map ; запас варианта до порогов: доля предела, на которую значение лучше порога; {low — наименьший запас, mean — средний}; порогов нет — запас 1
+  vals = dc_mp(task["vals"])
+  low = 1.0
+  sum = 0.0
+  k = 0
+  for b in dc_ls(task["bounds"]) {
+  p = str(b).split("|")
+  key = str(i) + "|" + str(p[0])
+  if vals.has(key) {
+  v = float(vals[key])
+  lim = float(p[2])
+  base = lim
+  if base < 0.0 { base = 0.0 - base }
+  if base < 1.0 { base = 1.0 }
+  x = (lim - v) / base
+  if str(p[1]) == "ge" { x = (v - lim) / base }
+  if x < low { low = x }
+  sum = sum + x
+  k = k + 1
+  }
+  }
+  mean = 1.0
+  if k > 0 { mean = sum / float(k) }
+  return {low: low, mean: mean}

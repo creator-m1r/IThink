@@ -1,0 +1,71 @@
+@ mind_recommend.php
+A mo_names
+F1 rc_parse text:str -> map ; просьба посоветовать: что (книга, фильм, музыка, игра) и на что похоже — «посоветуй книгу, похожую на X», «что почитать, если понравился X»
+  t = text.trim().replace("?", "").replace("«", "").replace("»", "").replace("\"", "")
+  low = t.lower().replace("ё", "е")
+  if regex_find("(посоветуй|порекомендуй|подскажи|что (почитать|посмотреть|послушать)|хочу (почитать|посмотреть))", low) == "" { return {} }
+  k = "work"
+  if regex_find("(книг|роман|почитать|повест|рассказ)", low) != "" { k = "book" }
+  if regex_find("(фильм|кино|посмотреть|сериал|мультфильм)", low) != "" { k = "film" }
+  like = regex_find("(похож[а-я]* на|как|вроде|в духе|если (мне )?понравил[а-я]*|после) .+$", t)
+  if like != "" { like = like.slice(regex_find("^(похож[а-я]* на|как|вроде|в духе|если (мне )?понравил[а-я]*|после) ", like).len, like.len).trim() }
+  return {kind: k, like: like}
+T F1("Посоветуй книгу, похожую на Мастер и Маргарита") = {kind: "book", like: "Мастер и Маргарита"}
+F2 rc_fame g:any q:str -> int ; известность объекта — число его связей
+  return int(db_query(g, "SELECT COUNT(*) AS n FROM rel WHERE q = ?", [q])[0]["n"])
+F3 m_recommend ctx:map -> map ; модуль мышления стадии reply (рекомендации по сходству, как у ассистентов, но объяснимо): то же жанр и род произведения, по известности; другие работы того же автора; без образца — самые известные произведения рода
+  p = F1(str(ctx.get_or("text", "")))
+  if !p.has("kind") { return {} }
+  path = rita_var() + "wikidata-ru.sqlite"
+  if !file_exists(path) { return {} }
+  g = db_open(path)
+  tl = {book: "литературное произведение", film: "фильм", work: "произведение"}
+  if str(p["like"]) == "" {
+  rows = db_query(g, "SELECT it.label AS l, it.q AS q FROM rel r JOIN item it ON it.q = r.q WHERE r.p = 'is_a' AND r.o IN (SELECT q FROM item WHERE label IN (?, 'роман')) ORDER BY (SELECT COUNT(*) FROM rel z WHERE z.q = it.q) DESC LIMIT 5", [str(tl[str(p["kind"])])])
+  if rows.len == 0 { return {} }
+  ls = []
+  for r in rows {
+  a = mo_names(g, str(r["q"]), "author", false)
+  if a == "" { a = mo_names(g, str(r["q"]), "creator", false) }
+  if a != "" { ls.push("«" + str(r["l"]) + "» (" + a + ")") } else { ls.push("«" + str(r["l"]) + "»") }
+  }
+  return {reply: "Из самых известных в моей базе: " + ls.join(", ") + ". Скажи, что тебе нравится, — подберу похожее по жанру и автору.", note: "рекомендация: известные", final: true}
+  }
+  kp = "%"
+  if str(p["kind"]) == "book" { kp = "%роман%|%произведен%|%книг%|%повест%|%поэм%" }
+  if str(p["kind"]) == "film" { kp = "%фильм%|%сериал%|%мультфильм%" }
+  kl = kp.split("|")
+  while kl.len < 5 { kl.push(str(kl[0])) }
+  x = db_query(g, "SELECT q, label FROM item WHERE label = ? OR label = ? ORDER BY EXISTS (SELECT 1 FROM rel t JOIN item k ON k.q = t.o WHERE t.q = item.q AND t.p = 'is_a' AND (k.label LIKE ? OR k.label LIKE ? OR k.label LIKE ? OR k.label LIKE ? OR k.label LIKE ?)) DESC, (SELECT COUNT(*) FROM rel WHERE rel.q = item.q) DESC LIMIT 1", [str(p["like"]), str(p["like"]).slice(0, 1).upper() + str(p["like"]).slice(1, 200), str(kl[0]), str(kl[1]), str(kl[2]), str(kl[3]), str(kl[4])])
+  if x.len == 0 { return {reply: "«" + str(p["like"]) + "» в моей базе не нашла — назови автора или жанр, подберу по ним.", note: "рекомендация: нет образца", final: true} }
+  q = str(x[0]["q"])
+  out = []
+  why = []
+  gs = db_query(g, "SELECT o FROM rel WHERE q = ? AND p = 'genre'", [q])
+  if gs.len > 0 {
+  gl = []
+  for r in gs { gl.push(str(r["o"])) }
+  ph = []
+  for v in gl { ph.push("?") }
+  args = [q]
+  for v in gl { args.push(v) }
+  args.push(q)
+  for r in db_query(g, "SELECT DISTINCT it.q AS q, it.label AS l FROM rel r JOIN item it ON it.q = r.q WHERE r.q <> ? AND r.p = 'genre' AND r.o IN (" + ph.join(", ") + ") AND EXISTS (SELECT 1 FROM rel t1 JOIN rel t2 ON t2.o = t1.o AND t2.p = 'is_a' WHERE t1.q = it.q AND t1.p = 'is_a' AND t2.q = ?) ORDER BY (SELECT COUNT(*) FROM rel z WHERE z.q = it.q) DESC LIMIT 4", args) { out.push(["«" + str(r["l"]) + "»", str(r["q"])]) }
+  why.push("тот же жанр (" + mo_names(g, q, "genre", false) + ")")
+  }
+  au = db_query(g, "SELECT o FROM rel WHERE q = ? AND p IN ('author', 'creator') LIMIT 1", [q])
+  if au.len > 0 {
+  for r in db_query(g, "SELECT it.q AS q, it.label AS l FROM rel r JOIN item it ON it.q = r.q WHERE r.o = ? AND r.p IN ('author', 'creator') AND r.q <> ? AND EXISTS (SELECT 1 FROM rel t1 JOIN rel t2 ON t2.o = t1.o AND t2.p = 'is_a' WHERE t1.q = it.q AND t1.p = 'is_a' AND t2.q = ?) ORDER BY (SELECT COUNT(*) FROM rel z WHERE z.q = it.q) DESC LIMIT 3", [str(au[0]["o"]), q, q]) { out.push(["«" + str(r["l"]) + "»", str(r["q"])]) }
+  why.push("тот же автор (" + mo_names(g, q, "author", false) + mo_names(g, q, "creator", false) + ")")
+  }
+  if out.len == 0 { return {reply: "О «" + str(x[0]["label"]) + "» в моей базе мало сведений (нет жанра и автора) — подобрать похожее не из чего.", note: "рекомендация: мало данных", final: true} }
+  ls = []
+  seen = {}
+  for o in out {
+  if !seen.has(str(o[1])) {
+  seen[str(o[1])] = 1
+  a = mo_names(g, str(o[1]), "author", false)
+  if a != "" { ls.push(str(o[0]) + " (" + a + ")") } else { ls.push(str(o[0])) }
+  }
+  }
+  return {reply: "Если понравилось «" + str(x[0]["label"]) + "», попробуй: " + ls.join(", ") + ". Почему: " + why.join("; ") + ".", note: "рекомендация: по сходству", final: true}

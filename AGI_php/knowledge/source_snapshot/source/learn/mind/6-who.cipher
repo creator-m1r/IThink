@@ -1,0 +1,32 @@
+@ mind_who.php
+A c_fail
+F1 w_store db:str -> str ; локальная память о людях и местах — рядом с памятью Риты
+  return rita_var() + "entities.sqlite"
+F2 w_find path:str name:str -> list ; найти человека или место по названию: точно, затем по фамилии (последнее слово названия), самые известные — первыми
+  if !file_exists(path) { return [] }
+  g = db_open(path)
+  n = name.lower().trim()
+  r = db_query(g, "SELECT label, descr, kind, country, region FROM entity WHERE lower = ? ORDER BY n DESC LIMIT 1", [n])
+  if r.len == 0 { r = db_query(g, "SELECT label, descr, kind, country, region FROM entity WHERE lower LIKE ? AND kind = 'человек' ORDER BY n DESC LIMIT 1", ["% " + n]) }
+  return r
+F3 m_who ctx:map -> map ; «Кто такой X?», «Где находится X?» — из своей памяти о людях и местах, вместо «не знаю»
+  reply = str(ctx.get_or("reply", ""))
+  if !c_fail(reply) { return {} }
+  t = str(ctx.get_or("text", "")).trim().replace("?", "").replace("!", "").trim()
+  pre = regex_find("(?i)^(кто так(ой|ая|ие)|кто был[аи]?|что за|расскажи (о|про))\\s+", t)
+  where = regex_find("(?i)^где (находится|расположен[аоы]?|стоит|лежит)\\s+", t)
+  if pre == "" and where == "" { return {} }
+  name = t.slice(pre.len + where.len, t.len).trim()
+  if name == "" { return {} }
+  store = F1(str(ctx.get_or("db", "")))
+  e = F2(store, name)
+  if e.len == 0 { e = F2(store, regex_find("[^ ]+$", name)) }
+  if e.len == 0 { return {} }
+  x = e[0]
+  if where != "" and str(x["kind"]) != "человек" {
+  place = str(x["country"])
+  if str(x["region"]) != "" and str(x["region"]) != place { place = str(x["region"]) + ", " + place }
+  if place == "" { return {reply: str(x["label"]) + " — " + str(x["descr"]) + "."} }
+  return {reply: str(x["label"]) + " находится: " + place + ". Это " + str(x["descr"]) + "."}
+  }
+  return {reply: str(x["label"]) + " — " + str(x["descr"]) + "."}

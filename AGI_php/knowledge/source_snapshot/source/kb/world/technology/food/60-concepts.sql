@@ -1,0 +1,113 @@
+-- Пищевое производство: новые понятия технологического процесса и контроля продукции.
+-- Метка строк — source = 'world:food/60'. Договор — Rita/docs/24-WORLD-DOMAINS.md, раздел 7.
+-- Источники: Большая российская энциклопедия, статьи «Пищевая промышленность» и «Консервирование»;
+-- учебник «Технология пищевых производств»; Codex Alimentarius, General Principles of Food Hygiene.
+
+DELETE FROM rita_concept WHERE source = 'world:food/60';
+DELETE FROM rita_relation WHERE source = 'world:food/60';
+DELETE FROM rita_essence WHERE source = 'world:food/60';
+DELETE FROM rita_domain_member WHERE source = 'world:food/60';
+
+REPLACE INTO rita_concept (id, class, head, mods, tail, gender, status, source, rev, note_ru) VALUES
+  ('obj:food_batch', 'object', 'партия', 'пищевой', '', 'f', 'kb', 'world:food/60', 'kb', NULL),
+  ('obj:food_process', 'object', 'процесс', 'пищевой', '', 'm', 'kb', 'world:food/60', 'kb', NULL),
+  ('obj:aseptic_processing', 'object', 'обработка', 'асептический', '', 'f', 'kb', 'world:food/60', 'kb', NULL),
+  ('obj:food_extrusion', 'object', 'экструзия', '', '', 'f', 'kb', 'world:food/60', 'kb', NULL),
+  ('obj:food_blanching', 'object', 'бланширование', '', '', 'n', 'kb', 'world:food/60', 'kb', NULL),
+  ('obj:spray_drying_food', 'object', 'сушка', 'распылительный', '', 'f', 'kb', 'world:food/60', 'kb', NULL),
+  ('obj:food_peeling', 'object', 'очистка', 'пищевой', '', 'f', 'kb', 'world:food/60', 'kb', NULL),
+  ('obj:food_slicing', 'object', 'нарезка', 'пищевой', '', 'f', 'kb', 'world:food/60', 'kb', NULL),
+  ('obj:food_sorting', 'object', 'сортировка', 'пищевой', '', 'f', 'kb', 'world:food/60', 'kb', NULL),
+  ('obj:food_washing', 'object', 'мойка', 'пищевой', '', 'f', 'kb', 'world:food/60', 'kb', NULL),
+  ('obj:food_inspection', 'object', 'контроль', 'пищевой', '', 'm', 'kb', 'world:food/60', 'kb', NULL),
+  ('obj:food_traceability', 'object', 'отслеживаемость', 'пищевой', '', 'f', 'kb', 'world:food/60', 'kb', NULL),
+  ('obj:food_hazard', 'object', 'опасность', 'пищевой', '', 'f', 'kb', 'world:food/60', 'kb', NULL),
+  ('obj:food_control_point', 'object', 'точка', 'контрольный', 'контроля:gen_sg', 'f', 'kb', 'world:food/60', 'kb', NULL),
+  ('obj:food_heat_exchanger', 'object', 'теплообменник', 'пищевой', '', 'm', 'kb', 'world:food/60', 'kb', NULL),
+  ('obj:food_conveyor', 'object', 'конвейер', 'пищевой', '', 'm', 'kb', 'world:food/60', 'kb', NULL),
+  ('obj:food_dosing', 'object', 'дозирование', 'пищевой', '', 'n', 'kb', 'world:food/60', 'kb', NULL),
+  ('obj:food_labeling', 'object', 'маркировка', 'пищевой', '', 'f', 'kb', 'world:food/60', 'kb', NULL);
+
+REPLACE INTO rita_relation (subj, rel, obj, qty, n, status, source, rev) VALUES
+  ('obj:food_batch', 'is_a', 'obj:food', NULL, 1, 'kb', 'world:food/60', 'kb'),
+  ('obj:food_process', 'is_a', 'obj:processing', NULL, 1, 'kb', 'world:food/60', 'kb'),
+  ('obj:aseptic_processing', 'is_a', 'obj:processing', NULL, 1, 'kb', 'world:food/60', 'kb'),
+  ('obj:food_extrusion', 'is_a', 'obj:processing', NULL, 1, 'kb', 'world:food/60', 'kb'),
+  ('obj:food_blanching', 'is_a', 'obj:processing', NULL, 1, 'kb', 'world:food/60', 'kb'),
+  ('obj:spray_drying_food', 'is_a', 'obj:processing', NULL, 1, 'kb', 'world:food/60', 'kb'),
+  ('obj:food_peeling', 'is_a', 'obj:processing', NULL, 1, 'kb', 'world:food/60', 'kb'),
+  ('obj:food_slicing', 'is_a', 'obj:processing', NULL, 1, 'kb', 'world:food/60', 'kb'),
+  ('obj:food_sorting', 'is_a', 'obj:processing', NULL, 1, 'kb', 'world:food/60', 'kb'),
+  ('obj:food_washing', 'is_a', 'obj:processing', NULL, 1, 'kb', 'world:food/60', 'kb'),
+  ('obj:food_inspection', 'is_a', 'obj:activity', NULL, 1, 'kb', 'world:food/60', 'kb'),
+  ('obj:food_traceability', 'is_a', 'obj:notion', NULL, 1, 'kb', 'world:food/60', 'kb'),
+  ('obj:food_hazard', 'is_a', 'obj:notion', NULL, 1, 'kb', 'world:food/60', 'kb'),
+  ('obj:food_control_point', 'is_a', 'obj:place', NULL, 1, 'kb', 'world:food/60', 'kb'),
+  ('obj:food_heat_exchanger', 'is_a', 'obj:machine', NULL, 1, 'kb', 'world:food/60', 'kb'),
+  ('obj:food_conveyor', 'is_a', 'obj:machine', NULL, 1, 'kb', 'world:food/60', 'kb'),
+  ('obj:food_dosing', 'is_a', 'obj:activity', NULL, 1, 'kb', 'world:food/60', 'kb'),
+  ('obj:food_labeling', 'is_a', 'obj:activity', NULL, 1, 'kb', 'world:food/60', 'kb'),
+  ('obj:food_process', 'has_part', 'obj:food_inspection', NULL, 1, 'kb', 'world:food/60', 'kb'),
+  ('obj:food_process', 'has_part', 'obj:food_dosing', NULL, 2, 'kb', 'world:food/60', 'kb'),
+  ('obj:food_process', 'has_part', 'obj:food_labeling', NULL, 3, 'kb', 'world:food/60', 'kb'),
+  ('obj:food_heat_exchanger', 'used_for', 'act:process', NULL, 1, 'kb', 'world:food/60', 'kb'),
+  ('obj:food_conveyor', 'used_for', 'act:move', NULL, 1, 'kb', 'world:food/60', 'kb'),
+  ('obj:food_batch', 'has_quality', 'obj:shelf_life', NULL, 1, 'kb', 'world:food/60', 'kb');
+
+REPLACE INTO rita_essence (concept, n, kind, rel, obj, note_ru, source) VALUES
+  ('obj:food_batch', 1, 'essential', 'is_a', 'obj:food', 'пищевая партия — количество продукта одного наименования, изготовленное за один производственный цикл', 'world:food/60'),
+  ('obj:food_batch', 2, 'fact', 'fact', '', 'Пищевую партию обозначают номером, чтобы связать продукт с сырьём и условиями производства.', 'world:food/60'),
+  ('obj:food_process', 1, 'essential', 'is_a', 'obj:processing', 'пищевой процесс — последовательность операций, в которой сырьё превращается в пищевой продукт', 'world:food/60'),
+  ('obj:food_process', 2, 'fact', 'fact', '', 'Пищевой процесс включает подготовку сырья, обработку, контроль и упаковку продукта.', 'world:food/60'),
+  ('obj:aseptic_processing', 1, 'essential', 'is_a', 'obj:processing', 'асептическая обработка — обработка продукта и тары с последующим заполнением в условиях, препятствующих повторному загрязнению', 'world:food/60'),
+  ('obj:aseptic_processing', 2, 'fact', 'fact', '', 'Асептическая обработка позволяет хранить продукт в герметичной таре без попадания новых микроорганизмов.', 'world:food/60'),
+  ('obj:food_extrusion', 1, 'essential', 'is_a', 'obj:processing', 'экструзия — обработка пищевой массы продавливанием через отверстие с получением изделия заданной формы', 'world:food/60'),
+  ('obj:food_extrusion', 2, 'fact', 'fact', '', 'Экструзией производят макаронные изделия, сухие завтраки и некоторые виды снеков.', 'world:food/60'),
+  ('obj:food_blanching', 1, 'essential', 'is_a', 'obj:processing', 'бланширование — кратковременная обработка пищевого сырья горячей водой или паром', 'world:food/60'),
+  ('obj:food_blanching', 2, 'fact', 'fact', '', 'Бланширование снижает активность ферментов и подготавливает овощи и фрукты к замораживанию.', 'world:food/60'),
+  ('obj:spray_drying_food', 1, 'essential', 'is_a', 'obj:processing', 'распылительная сушка — удаление влаги из распылённой жидкости потоком горячего воздуха', 'world:food/60'),
+  ('obj:spray_drying_food', 2, 'fact', 'fact', '', 'Распылительной сушкой получают сухое молоко, растворимый кофе и пищевые порошки.', 'world:food/60'),
+  ('obj:food_peeling', 1, 'essential', 'is_a', 'obj:processing', 'пищевая очистка — удаление кожуры, оболочки или загрязнённого слоя с сырья', 'world:food/60'),
+  ('obj:food_peeling', 2, 'fact', 'fact', '', 'Пищевую очистку выполняют вручную, ножом, абразивом или паром в зависимости от сырья.', 'world:food/60'),
+  ('obj:food_slicing', 1, 'essential', 'is_a', 'obj:processing', 'пищевая нарезка — разделение сырья или продукта на части заданной формы и размера', 'world:food/60'),
+  ('obj:food_slicing', 2, 'fact', 'fact', '', 'Пищевая нарезка облегчает последующую тепловую обработку и дозирование продукта.', 'world:food/60'),
+  ('obj:food_sorting', 1, 'essential', 'is_a', 'obj:processing', 'пищевая сортировка — разделение сырья или продукта по размеру, массе, цвету или качеству', 'world:food/60'),
+  ('obj:food_sorting', 2, 'fact', 'fact', '', 'Пищевую сортировку проводят до переработки, чтобы удалить повреждённое сырьё и выровнять состав партии.', 'world:food/60'),
+  ('obj:food_washing', 1, 'essential', 'is_a', 'obj:processing', 'пищевая мойка — удаление с сырья земли, пыли и других загрязнений водой или моющим раствором', 'world:food/60'),
+  ('obj:food_washing', 2, 'fact', 'fact', '', 'После пищевой мойки сырьё осматривают, чтобы не перенести загрязнения на следующий этап.', 'world:food/60'),
+  ('obj:food_inspection', 1, 'essential', 'is_a', 'obj:activity', 'пищевой контроль — проверка сырья, процесса и продукта на соответствие установленным требованиям', 'world:food/60'),
+  ('obj:food_inspection', 2, 'fact', 'fact', '', 'Пищевой контроль может включать измерение температуры, осмотр и лабораторный анализ образцов.', 'world:food/60'),
+  ('obj:food_traceability', 1, 'essential', 'is_a', 'obj:notion', 'пищевая отслеживаемость — возможность установить путь продукта, сырья и операций по записям производства', 'world:food/60'),
+  ('obj:food_traceability', 2, 'fact', 'fact', '', 'Пищевая отслеживаемость помогает найти затронутые партии при обнаружении несоответствия продукта.', 'world:food/60'),
+  ('obj:food_hazard', 1, 'essential', 'is_a', 'obj:notion', 'пищевая опасность — биологический, химический или физический фактор, способный причинить вред через продукт', 'world:food/60'),
+  ('obj:food_hazard', 2, 'fact', 'fact', '', 'Пищевую опасность оценивают по вероятности возникновения и тяжести возможного вреда.', 'world:food/60'),
+  ('obj:food_control_point', 1, 'essential', 'is_a', 'obj:place', 'контрольная точка контроля — этап пищевого процесса, на котором проверяют важное условие безопасности продукта', 'world:food/60'),
+  ('obj:food_control_point', 2, 'fact', 'fact', '', 'Контрольные точки пищевого производства отмечают в технологической схеме и производственных записях.', 'world:food/60'),
+  ('obj:food_heat_exchanger', 1, 'essential', 'is_a', 'obj:machine', 'пищевой теплообменник — машина, которая передаёт тепло между продуктом и другим теплоносителем через разделяющую стенку', 'world:food/60'),
+  ('obj:food_heat_exchanger', 2, 'fact', 'fact', '', 'Пищевой теплообменник используют для нагревания и охлаждения молока, напитков и других жидких продуктов.', 'world:food/60'),
+  ('obj:food_conveyor', 1, 'essential', 'is_a', 'obj:machine', 'пищевой конвейер — машина, которая непрерывно перемещает сырьё, тару или продукт между операциями', 'world:food/60'),
+  ('obj:food_conveyor', 2, 'fact', 'fact', '', 'Пищевой конвейер уменьшает ручное перемещение продукта между рабочими местами линии.', 'world:food/60'),
+  ('obj:food_dosing', 1, 'essential', 'is_a', 'obj:activity', 'пищевое дозирование — отмеривание заданного количества сырья или продукта перед следующей операцией', 'world:food/60'),
+  ('obj:food_dosing', 2, 'fact', 'fact', '', 'Пищевое дозирование выполняют по массе, объёму или числу единиц продукта.', 'world:food/60'),
+  ('obj:food_labeling', 1, 'essential', 'is_a', 'obj:activity', 'пищевая маркировка — нанесение на тару сведений о продукте, его составе, партии и сроке годности', 'world:food/60'),
+  ('obj:food_labeling', 2, 'fact', 'fact', '', 'Пищевая маркировка позволяет покупателю узнать состав продукта и его срок годности.', 'world:food/60');
+
+REPLACE INTO rita_domain_member (domain, concept, source) VALUES
+  ('dom:technology.food', 'obj:food_batch', 'world:food/60'),
+  ('dom:technology.food', 'obj:food_process', 'world:food/60'),
+  ('dom:technology.food', 'obj:aseptic_processing', 'world:food/60'),
+  ('dom:technology.food', 'obj:food_extrusion', 'world:food/60'),
+  ('dom:technology.food', 'obj:food_blanching', 'world:food/60'),
+  ('dom:technology.food', 'obj:spray_drying_food', 'world:food/60'),
+  ('dom:technology.food', 'obj:food_peeling', 'world:food/60'),
+  ('dom:technology.food', 'obj:food_slicing', 'world:food/60'),
+  ('dom:technology.food', 'obj:food_sorting', 'world:food/60'),
+  ('dom:technology.food', 'obj:food_washing', 'world:food/60'),
+  ('dom:technology.food', 'obj:food_inspection', 'world:food/60'),
+  ('dom:technology.food', 'obj:food_traceability', 'world:food/60'),
+  ('dom:technology.food', 'obj:food_hazard', 'world:food/60'),
+  ('dom:technology.food', 'obj:food_control_point', 'world:food/60'),
+  ('dom:technology.food', 'obj:food_heat_exchanger', 'world:food/60'),
+  ('dom:technology.food', 'obj:food_conveyor', 'world:food/60'),
+  ('dom:technology.food', 'obj:food_dosing', 'world:food/60'),
+  ('dom:technology.food', 'obj:food_labeling', 'world:food/60');

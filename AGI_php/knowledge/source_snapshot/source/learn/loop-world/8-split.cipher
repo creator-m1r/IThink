@@ -1,0 +1,33 @@
+@ wlearn_split.php
+F1 w_heading line:str -> bool ; строка — заголовок главы или параграфа («Глава 3», «§ 12», «ГЛАВА I», «Параграф 4»)
+  return regex_find("^\\s*(?:глава|§|параграф|урок|тема)\\s*[0-9IVXLC]+", line.lower()) != ""
+F2 w_split_book path:str out:str maxlen:int -> int ; книга целиком → главы по заголовкам; длинная глава — части по абзацам, не длиннее maxlen знаков; перечень — chapters.json
+  parts = []
+  cur = ""
+  for line in read_text(path).split("\n") {
+  if F1(line) and cur.trim() != "" {
+  parts.push(cur)
+  cur = ""
+  }
+  if cur.len + line.len > maxlen and cur.trim() != "" and line.trim() == "" {
+  parts.push(cur)
+  cur = ""
+  }
+  cur = cur + line + "\n"
+  }
+  if cur.trim() != "" { parts.push(cur) }
+  names = []
+  n = 0
+  for p in parts {
+  if p.trim().len >= 200 {
+  n += 1
+  name = "ch" + str(1000 + n).slice(1, 4) + ".txt"
+  write_text(out + "/" + name, p.trim() + "\n")
+  names.push(name)
+  }
+  }
+  write_text(out + "/chapters.json", json_encode(names))
+  return n
+T F1 "Глава 3. Пустыня" = true
+T F1 "§ 12 Сила" = true
+T F1 "Бархан — это холм" = false

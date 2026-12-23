@@ -1,0 +1,91 @@
+@ mind_stats.php
+F1 sa_nums s:str -> list ; числа из текста (запятая — десятичная, если без пробела после)
+  t = s.replace(", ", " ; ").replace(",", ".").replace(";", " ")
+  out = []
+  rest = t
+  for i in 0..500 {
+  m = regex_find("-?[0-9]+([.][0-9]+)?", rest)
+  if m != "" {
+  out.push(float(m))
+  rest = rest.slice(rest.index(m) + m.len, rest.len)
+  }
+  }
+  return out
+T F1("1, 2, 3,5") = [1.0, 2.0, 3.5]
+F2 sa_mean xs:list -> float ; среднее
+  s = 0.0
+  for x in xs { s = s + float(x) }
+  return s / float(xs.len)
+F3 sa_sd xs:list -> float ; стандартное отклонение выборки (n − 1)
+  if xs.len < 2 { return 0.0 }
+  m = F2(xs)
+  s = 0.0
+  for x in xs { s = s + (float(x) - m) * (float(x) - m) }
+  return sqrt(s / float(xs.len - 1))
+F4 sa_median xs:list -> float ; медиана
+  ys = []
+  for x in xs { ys.push(float(x)) }
+  ys.sort()
+  n = ys.len
+  if n % 2 == 1 { return float(ys[(n - 1) / 2]) }
+  return (float(ys[n / 2 - 1]) + float(ys[n / 2])) / 2.0
+T F4([3, 1, 2]) = 2
+F5 sa_fit xs:list ys:list -> map ; линейная регрессия методом наименьших квадратов: y = a·x + b, коэффициент корреляции r и R²
+  mx = F2(xs)
+  my = F2(ys)
+  sxy = 0.0
+  sxx = 0.0
+  syy = 0.0
+  for i in 0..xs.len {
+  dx = float(xs[i]) - mx
+  dy = float(ys[i]) - my
+  sxy = sxy + dx * dy
+  sxx = sxx + dx * dx
+  syy = syy + dy * dy
+  }
+  if sxx == 0.0 or syy == 0.0 { return {a: 0.0, b: my, r: 0.0} }
+  a = sxy / sxx
+  return {a: a, b: my - a * mx, r: sxy / sqrt(sxx * syy)}
+F6 sa_r x:float -> str ; число по-человечески: до трёх знаков, запятая
+  v = round(x * 1000.0) / 1000.0
+  if v == float(int(v)) { return str(int(v)) }
+  return str(v).replace(".", ",")
+F7 m_stats ctx:map -> map ; модуль мышления стадии reply (анализ данных для исследований): «посчитай статистику / среднее / медиану: числа», «корреляция / регрессия: x …; y …», «сравни выборки (t-критерий): … ; …» — по числам из реплики
+  t = str(ctx.get_or("text", ""))
+  low = t.lower()
+  if regex_find("(статистик|среднее|медиан|отклонени|разброс|корреляци|регресси|зависимость|t-критери|сравни выборки)", low) == "" or regex_find(":", t) == "" { return {} }
+  body = t.slice(t.index(":") + 1, t.len)
+  parts = body.split(";")
+  if regex_find("(корреляци|регресси|зависимость)", low) != "" and parts.len >= 2 {
+  xs = F1(str(parts[0]))
+  ys = F1(str(parts[1]))
+  if xs.len != ys.len or xs.len < 3 { return {reply: "Для зависимости нужны два ряда одинаковой длины (не меньше трёх точек): «x: …; y: …».", note: "данные: ряды"} }
+  f = F5(xs, ys)
+  r = float(f["r"])
+  sila = "слабая"
+  if abs(r) >= 0.5 { sila = "заметная" }
+  if abs(r) >= 0.8 { sila = "сильная" }
+  return {reply: "Линейная зависимость: y = " + F6(float(f["a"])) + "·x + " + F6(float(f["b"])) + "; корреляция r = " + F6(r) + " (" + sila + "), R² = " + F6(r * r) + ". Точек: " + str(xs.len) + ".", note: "данные: регрессия"}
+  }
+  if regex_find("(t-критери|сравни выборки)", low) != "" and parts.len >= 2 {
+  a = F1(str(parts[0]))
+  b = F1(str(parts[1]))
+  if a.len < 2 or b.len < 2 { return {} }
+  ma = F2(a)
+  mb = F2(b)
+  se = sqrt(F3(a) * F3(a) / float(a.len) + F3(b) * F3(b) / float(b.len))
+  if se == 0.0 { return {reply: "Разброса нет — сравнивать нечего: средние " + F6(ma) + " и " + F6(mb) + ".", note: "данные: t"} }
+  tt = (ma - mb) / se
+  verdict = "различие может быть случайным"
+  if abs(tt) >= 2.0 { verdict = "различие, скорее всего, не случайно (|t| ≥ 2, уровень около 5 %)" }
+  return {reply: "Средние: " + F6(ma) + " и " + F6(mb) + "; t = " + F6(tt) + " (Уэлч) — " + verdict + ".", note: "данные: t"}
+  }
+  xs = F1(body)
+  if xs.len == 0 { return {} }
+  mn = float(xs[0])
+  mx = float(xs[0])
+  for x in xs {
+  if float(x) < mn { mn = float(x) }
+  if float(x) > mx { mx = float(x) }
+  }
+  return {reply: "Чисел: " + str(xs.len) + "; среднее " + F6(F2(xs)) + ", медиана " + F6(F4(xs)) + ", стандартное отклонение " + F6(F3(xs)) + ", от " + F6(mn) + " до " + F6(mx) + ".", note: "данные: статистика"}

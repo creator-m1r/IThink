@@ -1,0 +1,118 @@
+-- Мебель и её производство: понятия изделий, деталей, материалов, соединений и операций.
+-- Метка строк — source = 'world:furniture/10'. Договор — Rita/docs/24-WORLD-DOMAINS.md, раздел 7.
+-- Источники: Большая российская энциклопедия, статьи «Мебель», «Древесные плиты»;
+-- ГОСТ 10632-2014 «Плиты древесно-стружечные»; ГОСТ 32274-2013 «Плиты древесноволокнистые»;
+-- учебник «Технология» для основной школы, разделы «Материалы» и «Технология обработки древесины».
+
+DELETE FROM rita_concept WHERE source = 'world:furniture/10';
+DELETE FROM rita_relation WHERE source = 'world:furniture/10';
+DELETE FROM rita_essence WHERE source = 'world:furniture/10';
+DELETE FROM rita_domain_member WHERE source = 'world:furniture/10';
+
+REPLACE INTO rita_concept (id, class, head, mods, tail, gender, status, source, rev, note_ru) VALUES
+  ('obj:furniture_making', 'object', 'производство', 'мебельный', '', 'n', 'kb', 'world:furniture/10', 'kb', NULL),
+  ('obj:cabinet_furniture', 'object', 'мебель', 'корпусный', '', 'f', 'kb', 'world:furniture/10', 'kb', NULL),
+  ('obj:upholstered_furniture', 'object', 'мебель', 'мягкий', '', 'f', 'kb', 'world:furniture/10', 'kb', NULL),
+  ('obj:furniture_facade', 'object', 'фасад', '', '', 'm', 'kb', 'world:furniture/10', 'kb', NULL),
+  ('obj:furniture_hinge', 'object', 'петля', 'мебельный', '', 'f', 'kb', 'world:furniture/10', 'kb', NULL),
+  ('obj:drawer_slide', 'object', 'деталь', 'ящичный', '', 'f', 'kb', 'world:furniture/10', 'kb', NULL),
+  ('obj:drawer', 'object', 'ящик', 'выдвижной', '', 'm', 'kb', 'world:furniture/10', 'kb', NULL),
+  ('obj:shelf', 'object', 'полка', 'мебельный', '', 'f', 'kb', 'world:furniture/10', 'kb', NULL),
+  ('obj:laminated_particleboard', 'object', 'плита', 'ламинированный древесно-стружечный', '', 'f', 'kb', 'world:furniture/10', 'kb', NULL),
+  ('obj:mdf', 'object', 'МДФ', '', '', 'n', 'kb', 'world:furniture/10', 'kb', NULL),
+  ('obj:furniture_edge', 'object', 'кромка', 'мебельный', '', 'f', 'kb', 'world:furniture/10', 'kb', NULL),
+  ('obj:confirmat', 'object', 'шуруп', 'мебельный', '', 'm', 'kb', 'world:furniture/10', 'kb', NULL),
+  ('obj:dowel', 'object', 'элемент', 'соединительный', '', 'm', 'kb', 'world:furniture/10', 'kb', NULL),
+  ('obj:cam_lock', 'object', 'стяжка', 'эксцентриковый', '', 'f', 'kb', 'world:furniture/10', 'kb', NULL),
+  ('obj:edge_banding_machine', 'object', 'станок', 'кромкооблицовочный', '', 'm', 'kb', 'world:furniture/10', 'kb', NULL),
+  ('obj:furniture_cutting', 'object', 'раскрой', '', '', 'm', 'kb', 'world:furniture/10', 'kb', NULL),
+  ('obj:furniture_drilling', 'object', 'присадка', '', '', 'f', 'kb', 'world:furniture/10', 'kb', NULL),
+  ('obj:furniture_hardware', 'object', 'фурнитура', '', '', 'f', 'kb', 'world:furniture/10', 'kb', NULL);
+
+REPLACE INTO rita_relation (subj, rel, obj, qty, n, status, source, rev) VALUES
+  ('obj:furniture_making', 'is_a', 'obj:activity', NULL, 1, 'kb', 'world:furniture/10', 'kb'),
+  ('obj:cabinet_furniture', 'is_a', 'obj:furniture', NULL, 1, 'candidate', 'world:furniture/10', 'kb'),
+  ('obj:upholstered_furniture', 'is_a', 'obj:furniture', NULL, 1, 'candidate', 'world:furniture/10', 'kb'),
+  ('obj:furniture_facade', 'is_a', 'obj:part', NULL, 1, 'kb', 'world:furniture/10', 'kb'),
+  ('obj:furniture_hinge', 'is_a', 'obj:part', NULL, 1, 'kb', 'world:furniture/10', 'kb'),
+  ('obj:drawer_slide', 'is_a', 'obj:part', NULL, 1, 'kb', 'world:furniture/10', 'kb'),
+  ('obj:drawer', 'is_a', 'obj:part', NULL, 1, 'kb', 'world:furniture/10', 'kb'),
+  ('obj:shelf', 'is_a', 'obj:part', NULL, 1, 'kb', 'world:furniture/10', 'kb'),
+  ('obj:laminated_particleboard', 'is_a', 'obj:material', NULL, 1, 'kb', 'world:furniture/10', 'kb'),
+  ('obj:mdf', 'is_a', 'obj:material', NULL, 1, 'kb', 'world:furniture/10', 'kb'),
+  ('obj:furniture_edge', 'is_a', 'obj:part', NULL, 1, 'kb', 'world:furniture/10', 'kb'),
+  ('obj:confirmat', 'is_a', 'obj:part', NULL, 1, 'kb', 'world:furniture/10', 'kb'),
+  ('obj:dowel', 'is_a', 'obj:part', NULL, 1, 'kb', 'world:furniture/10', 'kb'),
+  ('obj:cam_lock', 'is_a', 'obj:part', NULL, 1, 'kb', 'world:furniture/10', 'kb'),
+  ('obj:edge_banding_machine', 'is_a', 'obj:machine', NULL, 1, 'kb', 'world:furniture/10', 'kb'),
+  ('obj:furniture_cutting', 'is_a', 'obj:processing', NULL, 1, 'kb', 'world:furniture/10', 'kb'),
+  ('obj:furniture_drilling', 'is_a', 'obj:processing', NULL, 1, 'kb', 'world:furniture/10', 'kb'),
+  ('obj:furniture_hardware', 'is_a', 'obj:part', NULL, 1, 'kb', 'world:furniture/10', 'kb'),
+  ('obj:wardrobe', 'has_part', 'obj:shelf', NULL, 2, 'kb', 'world:furniture/10', 'kb'),
+  ('obj:wardrobe', 'has_part', 'obj:door', NULL, 3, 'kb', 'world:furniture/10', 'kb'),
+  ('obj:wardrobe', 'has_part', 'obj:furniture_hinge', NULL, 4, 'kb', 'world:furniture/10', 'kb'),
+  ('obj:drawer', 'has_part', 'obj:drawer_slide', 2, 1, 'kb', 'world:furniture/10', 'kb'),
+  ('obj:cabinet_furniture', 'has_part', 'obj:furniture_facade', NULL, 1, 'kb', 'world:furniture/10', 'kb'),
+  ('obj:cabinet_furniture', 'made_of', 'obj:laminated_particleboard', NULL, 1, 'kb', 'world:furniture/10', 'kb'),
+  ('obj:cabinet_furniture', 'made_of', 'obj:mdf', NULL, 2, 'kb', 'world:furniture/10', 'kb'),
+  ('obj:laminated_particleboard', 'made_of', 'obj:particleboard', NULL, 1, 'kb', 'world:furniture/10', 'kb'),
+  ('obj:furniture_facade', 'made_of', 'obj:mdf', NULL, 1, 'kb', 'world:furniture/10', 'kb'),
+  ('obj:furniture_hinge', 'made_of', 'obj:steel', NULL, 1, 'kb', 'world:furniture/10', 'kb'),
+  ('obj:confirmat', 'made_of', 'obj:steel', NULL, 1, 'kb', 'world:furniture/10', 'kb'),
+  ('obj:dowel', 'made_of', 'obj:wood', NULL, 1, 'kb', 'world:furniture/10', 'kb'),
+  ('obj:furniture_hardware', 'has_part', 'obj:furniture_hinge', NULL, 1, 'kb', 'world:furniture/10', 'kb'),
+  ('obj:furniture_hardware', 'has_part', 'obj:drawer_slide', NULL, 2, 'kb', 'world:furniture/10', 'kb'),
+  ('obj:furniture_hardware', 'has_part', 'obj:confirmat', NULL, 3, 'kb', 'world:furniture/10', 'kb'),
+  ('obj:furniture_hardware', 'has_part', 'obj:dowel', NULL, 4, 'kb', 'world:furniture/10', 'kb');
+
+REPLACE INTO rita_essence (concept, n, kind, rel, obj, note_ru, source) VALUES
+  ('obj:furniture_making', 1, 'essential', 'is_a', 'obj:activity', 'мебельное производство — деятельность по проектированию, изготовлению и сборке мебели', 'world:furniture/10'),
+  ('obj:cabinet_furniture', 1, 'essential', 'is_a', 'obj:furniture', 'корпусная мебель — мебель с жёсткими корпусными деталями, соединёнными в изделие', 'world:furniture/10'),
+  ('obj:upholstered_furniture', 1, 'essential', 'is_a', 'obj:furniture', 'мягкая мебель — мебель с мягкими элементами на основе наполнителя и обивки', 'world:furniture/10'),
+  ('obj:furniture_facade', 1, 'essential', 'is_a', 'obj:part', 'фасад — наружная видимая деталь корпусной мебели, закрывающая её внутреннее пространство', 'world:furniture/10'),
+  ('obj:furniture_hinge', 1, 'essential', 'is_a', 'obj:part', 'мебельная петля — деталь, соединяющая дверцу с корпусом и позволяющая ей поворачиваться', 'world:furniture/10'),
+  ('obj:drawer_slide', 1, 'essential', 'is_a', 'obj:part', 'ящичная деталь — направляющая, по которой выдвижной ящик перемещается относительно корпуса', 'world:furniture/10'),
+  ('obj:drawer', 1, 'essential', 'is_a', 'obj:part', 'выдвижной ящик — часть мебели для хранения предметов, перемещаемая по направляющим', 'world:furniture/10'),
+  ('obj:shelf', 1, 'essential', 'is_a', 'obj:part', 'мебельная полка — горизонтальная деталь мебели для размещения предметов', 'world:furniture/10'),
+  ('obj:laminated_particleboard', 1, 'essential', 'is_a', 'obj:material', 'ламинированная древесно-стружечная плита — древесно-стружечная плита с декоративным защитным покрытием', 'world:furniture/10'),
+  ('obj:mdf', 1, 'essential', 'is_a', 'obj:material', 'МДФ — древесноволокнистая плита средней плотности, изготовленная из древесных волокон со связующим', 'world:furniture/10'),
+  ('obj:furniture_edge', 1, 'essential', 'is_a', 'obj:part', 'мебельная кромка — материал или профиль для закрытия и защиты торца мебельной детали', 'world:furniture/10'),
+  ('obj:confirmat', 1, 'essential', 'is_a', 'obj:part', 'мебельный шуруп — конфирмат для соединения деталей из древесных плит', 'world:furniture/10'),
+  ('obj:dowel', 1, 'essential', 'is_a', 'obj:part', 'соединительный элемент — шкант в форме цилиндра, устанавливаемый в соосные отверстия деталей', 'world:furniture/10'),
+  ('obj:cam_lock', 1, 'essential', 'is_a', 'obj:part', 'эксцентриковая стяжка — разъёмное мебельное соединение из стяжного винта и эксцентрика', 'world:furniture/10'),
+  ('obj:edge_banding_machine', 1, 'essential', 'is_a', 'obj:machine', 'кромкооблицовочный станок — станок для приклеивания кромочного материала к торцу детали', 'world:furniture/10'),
+  ('obj:furniture_cutting', 1, 'essential', 'is_a', 'obj:processing', 'раскрой — разделение листового материала на детали заданных размеров', 'world:furniture/10'),
+  ('obj:furniture_drilling', 1, 'essential', 'is_a', 'obj:processing', 'присадка — выполнение отверстий и других мест для соединения мебельных деталей', 'world:furniture/10'),
+  ('obj:furniture_hardware', 1, 'essential', 'is_a', 'obj:part', 'фурнитура — совокупность мебельных деталей, обеспечивающих соединение, открывание или выдвижение элементов мебели', 'world:furniture/10'),
+  ('obj:furniture_making', 2, 'fact', 'fact', '', 'Мебельное производство включает подготовку материала, изготовление деталей, обработку кромок и сборку изделия.', 'world:furniture/10'),
+  ('obj:cabinet_furniture', 2, 'fact', 'fact', '', 'Корпусную мебель обычно изготавливают из древесных плит, соединяемых крепёжными деталями и фурнитурой.', 'world:furniture/10'),
+  ('obj:upholstered_furniture', 2, 'fact', 'fact', '', 'Мягкая мебель имеет несущий каркас, упругий или эластичный наполнитель и обивочный материал.', 'world:furniture/10'),
+  ('obj:laminated_particleboard', 2, 'fact', 'fact', '', 'ЛДСП применяют для изготовления корпусов и деталей корпусной мебели.', 'world:furniture/10'),
+  ('obj:mdf', 2, 'fact', 'fact', '', 'МДФ обрабатывают резанием и используют, в частности, для мебельных фасадов.', 'world:furniture/10'),
+  ('obj:drawer', 2, 'fact', 'fact', '', 'Выдвижной ящик может иметь переднюю стенку, боковые стенки, заднюю стенку и дно.', 'world:furniture/10');
+
+REPLACE INTO rita_domain_member (domain, concept, source) VALUES
+  ('dom:technology.furniture', 'obj:furniture_making', 'world:furniture/10'),
+  ('dom:technology.furniture', 'obj:furniture', 'world:furniture/10'),
+  ('dom:technology.furniture', 'obj:table', 'world:furniture/10'),
+  ('dom:technology.furniture', 'obj:chair', 'world:furniture/10'),
+  ('dom:technology.furniture', 'obj:wardrobe', 'world:furniture/10'),
+  ('dom:technology.furniture', 'obj:bed', 'world:furniture/10'),
+  ('dom:technology.furniture', 'obj:tabletop', 'world:furniture/10'),
+  ('dom:technology.furniture', 'obj:cabinet_furniture', 'world:furniture/10'),
+  ('dom:technology.furniture', 'obj:upholstered_furniture', 'world:furniture/10'),
+  ('dom:technology.furniture', 'obj:furniture_facade', 'world:furniture/10'),
+  ('dom:technology.furniture', 'obj:furniture_hinge', 'world:furniture/10'),
+  ('dom:technology.furniture', 'obj:drawer_slide', 'world:furniture/10'),
+  ('dom:technology.furniture', 'obj:drawer', 'world:furniture/10'),
+  ('dom:technology.furniture', 'obj:shelf', 'world:furniture/10'),
+  ('dom:technology.furniture', 'obj:laminated_particleboard', 'world:furniture/10'),
+  ('dom:technology.furniture', 'obj:mdf', 'world:furniture/10'),
+  ('dom:technology.furniture', 'obj:furniture_edge', 'world:furniture/10'),
+  ('dom:technology.furniture', 'obj:confirmat', 'world:furniture/10'),
+  ('dom:technology.furniture', 'obj:dowel', 'world:furniture/10'),
+  ('dom:technology.furniture', 'obj:cam_lock', 'world:furniture/10'),
+  ('dom:technology.furniture', 'obj:edge_banding_machine', 'world:furniture/10'),
+  ('dom:technology.furniture', 'obj:furniture_cutting', 'world:furniture/10'),
+  ('dom:technology.furniture', 'obj:furniture_drilling', 'world:furniture/10'),
+  ('dom:technology.furniture', 'obj:furniture_hardware', 'world:furniture/10');

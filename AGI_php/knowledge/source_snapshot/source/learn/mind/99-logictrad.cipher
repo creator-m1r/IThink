@@ -1,0 +1,515 @@
+@ mind_logictrad.php
+A lg_norm
+A lg_rpn
+A lg_eval
+A bl_vars
+A bl_sets
+A dl_say
+A a2l_syllogism_mode
+F1 tl_lem w:str -> str ; начальная форма слова по словарю Риты (порт word); незнакомое — само слово
+  rs = rita_port("word", {word: w.lower()})
+  if rs.len == 0 { return w.lower() }
+  return str(rs[0].get_or("lemma", w.lower()))
+F2 tl_norm s:str -> str ; термин → ключ смысла: начальные формы слов через пробел («люди» и «человек» — один термин, «смертны» и «смертен» — один)
+  out = []
+  for w in s.lower().replace("ё", "е").split(" ") {
+  x = str(w).trim()
+  if x != "" and x != "—" and x != "-" { out.push(F1(x)) }
+  }
+  return out.join(" ")
+F3 tl_clean s:str -> str ; суждение без вводного «значит, следовательно, поэтому, итак» и без конечного знака; регистр букв сохраняется (имена)
+  t = s.trim()
+  for i in 0..3 {
+  t = t.trim()
+  if regex_find("[.?!;,]$", t) != "" { t = t.slice(0, t.len - 1) }
+  }
+  pre = regex_find("(?i)^(значит|следовательно|поэтому|итак|стало быть|выходит)[, ]+", t)
+  if pre != "" { t = t.slice(pre.len, t.len) }
+  return t.trim()
+F4 tl_split rest:str -> list ; утвердительная часть суждения → [субъект, предикат] по связке «—», «есть», «являются», «это»; без связки — первое слово и остальное
+  for sep in [" — ", " - ", " есть ", " являются ", " является ", " это "] {
+  k = rest.index(sep)
+  if k > 0 { return [rest.slice(0, k).trim(), rest.slice(k + sep.len, rest.len).trim()] }
+  }
+  ws = rest.split(" ")
+  if ws.len < 2 { return [] }
+  return [str(ws[0]), ws.slice(1, ws.len).join(" ")]
+F5 tl_judg s:str -> map ; категорическое суждение (Виноградов, Челпанов): A — общеутвердительное «все S — P», E — общеотрицательное «ни один S не P», I — частноутвердительное «некоторые S — P», O — частноотрицательное «некоторые S не P»; единичное («Сократ — человек») — как общее; {ok, kind, s, p, sn, pn, single}
+  t = F3(s)
+  kind = ""
+  single = false
+  rest = t
+  q = regex_find("(?i)^(все|всякий|всякая|каждый|каждая|любой|любая) ", t)
+  if q != "" {
+  kind = "A"
+  rest = t.slice(q.len, t.len)
+  }
+  if kind == "" {
+  q = regex_find("(?i)^(ни один|ни одна|ни одно|никакой|никакая|никакие) ", t)
+  if q != "" {
+  kind = "E"
+  rest = t.slice(q.len, t.len)
+  }
+  }
+  if kind == "" {
+  q = regex_find("(?i)^(некоторые|некоторый|некоторая|некоторое) ", t)
+  if q != "" {
+  kind = "I"
+  rest = t.slice(q.len, t.len)
+  if rest.index(" не ") > 0 { kind = "O" }
+  }
+  }
+  if kind == "" {
+  single = true
+  kind = "A"
+  if rest.index(" не ") > 0 { kind = "E" }
+  }
+  sp = []
+  if kind == "E" or kind == "O" {
+  k = rest.index(" не ")
+  if k <= 0 { return {ok: false} }
+  pr = rest.slice(k + 4, rest.len).trim()
+  pre = regex_find("^(есть|является|являются) ", pr)
+  if pre != "" { pr = pr.slice(pre.len, pr.len).trim() }
+  sp = [rest.slice(0, k).replace(" —", "").trim(), pr]
+  } else { sp = F4(rest) }
+  if sp.len < 2 or str(sp[0]) == "" or str(sp[1]) == "" { return {ok: false} }
+  return {ok: true, kind: kind, subj: str(sp[0]), pred: str(sp[1]), sn: F2(str(sp[0])), pn: F2(str(sp[1])), single: single}
+F6 tl_dist kind:str role:str -> bool ; распределённость термина (взят во всём объёме): субъект — в общих (A, E), предикат — в отрицательных (E, O)
+  if role == "s" { return kind == "A" or kind == "E" }
+  return kind == "E" or kind == "O"
+F7 tl_text d:any kind:str s:str p:str -> str ; суждение словами по шаблону данных tl.form.<вид>; в общеотрицательном «ни один S не P» однословные термины — в начальной форме («ни один карась не птица»)
+  ss = s
+  pp = p
+  if kind == "E" {
+  if s.trim().index(" ") < 0 and s.index("не-") != 0 { ss = F1(s.trim()) }
+  if p.trim().index(" ") < 0 and p.index("не-") != 0 { pp = F1(p.trim()) }
+  }
+  q = dl_say(d, "tl.q.m")
+  if kind == "E" {
+  last = ss.trim().split(" ")
+  rs = rita_port("word", {word: str(last[last.len - 1]).lower()})
+  if rs.len > 0 {
+  g = str(rs[0].get_or("gender", ""))
+  if g == "f" { q = dl_say(d, "tl.q.f") }
+  if g == "n" { q = dl_say(d, "tl.q.n") }
+  }
+  }
+  return dl_say(d, "tl.form." + kind).replace("{q}", q).replace("{s}", ss).replace("{p}", pp)
+F8 tl_neg p:str -> str ; противоречащее понятие «не-P»; «не-не-P» → P
+  if p.index("не-") == 0 { return p.slice(3, p.len) }
+  return "не-" + p
+F9 tl_immediate d:any j:map op:str -> str ; непосредственное умозаключение (Виноградов, гл. о выводах из одного суждения): обращение (S и P меняются местами; A — с ограничением в I, O не обращается), превращение (качество меняется, предикат — на противоречащий), противопоставление предикату (превращение, затем обращение; I не противопоставляется)
+  k = str(j["kind"])
+  s = str(j["subj"])
+  p = str(j["pred"])
+  if op == "convert" {
+  if k == "A" { return F7(d, "I", p, s) }
+  if k == "E" { return F7(d, "E", p, s) }
+  if k == "I" { return F7(d, "I", p, s) }
+  return ""
+  }
+  if op == "obvert" {
+  if k == "A" { return F7(d, "E", s, F8(p)) }
+  if k == "E" { return F7(d, "A", s, F8(p)) }
+  if k == "I" { return F7(d, "O", s, F8(p)) }
+  return F7(d, "I", s, F8(p))
+  }
+  if k == "A" { return F7(d, "E", F8(p), s) }
+  if k == "E" { return F7(d, "I", F8(p), s) }
+  if k == "O" { return F7(d, "I", F8(p), s) }
+  return ""
+F10 tl_square kind:str -> map ; логический квадрат: из истинности суждения — значения трёх других с тем же S и P (противоречие A–O, E–I; противность A–E; подпротивность I–O; подчинение A–I, E–O); «?» — неопределённо
+  if kind == "A" { return {A: "1", E: "0", I: "1", O: "0"} }
+  if kind == "E" { return {A: "0", E: "1", I: "0", O: "1"} }
+  if kind == "I" { return {A: "?", E: "0", I: "1", O: "?"} }
+  return {A: "0", E: "?", I: "?", O: "1"}
+F11 tl_rules maj:map mn:map c:map m:str -> list ; правила простого категорического силлогизма (Виноградов, Горский): middle — средний термин распределён хотя бы в одной посылке; major/minor — термин, не распределённый в посылке, не распределён в заключении; neg2 — из двух отрицательных нет вывода; neg — одна отрицательная ⇔ заключение отрицательное; part2 — из двух частных нет вывода; part — одна частная → заключение частное
+  bad = []
+  mk = str(maj["kind"])
+  nk = str(mn["kind"])
+  ck = str(c["kind"])
+  rm = "p"
+  if str(maj["sn"]) == m { rm = "s" }
+  rn = "p"
+  if str(mn["sn"]) == m { rn = "s" }
+  if !F6(mk, rm) and !F6(nk, rn) { bad.push("middle") }
+  rp = "s"
+  if str(maj["pn"]) == str(c["pn"]) { rp = "p" }
+  if F6(ck, "p") and !F6(mk, rp) { bad.push("major") }
+  rs = "s"
+  if str(mn["pn"]) == str(c["sn"]) { rs = "p" }
+  if F6(ck, "s") and !F6(nk, rs) { bad.push("minor") }
+  negm = mk == "E" or mk == "O"
+  negn = nk == "E" or nk == "O"
+  negc = ck == "E" or ck == "O"
+  if negm and negn { bad.push("neg2") }
+  if (negm or negn) != negc and !(negm and negn) { bad.push("neg") }
+  partm = mk == "I" or mk == "O"
+  partn = nk == "I" or nk == "O"
+  partc = ck == "I" or ck == "O"
+  if partm and partn { bad.push("part2") }
+  if (partm or partn) and !partc and !(partm and partn) { bad.push("part") }
+  return bad
+F12 tl_figure maj:map mn:map m:str -> int ; фигура силлогизма по месту среднего термина: 1 — M-P, S-M; 2 — P-M, S-M; 3 — M-P, M-S; 4 — P-M, M-S
+  a = str(maj["sn"]) == m
+  b = str(mn["pn"]) == m
+  if a and b { return 1 }
+  if !a and b { return 2 }
+  if a and !b { return 3 }
+  return 4
+F13 tl_syllogism d:any j1:map j2:map c:map -> map ; проверка силлогизма: S и P — из заключения, большая посылка — с P, меньшая — с S, средний термин — общий для посылок; правила (F11) и, для сверки, перебор областей объёмов (a2l_syllogism_mode, дорожка i); {ok, valid, figure, mood, name, bad:list, err}
+  sn = str(c["sn"])
+  pn = str(c["pn"])
+  maj = j1
+  mn = j2
+  if str(j2["sn"]) == pn or str(j2["pn"]) == pn {
+  maj = j2
+  mn = j1
+  }
+  if str(maj["sn"]) != pn and str(maj["pn"]) != pn { return {ok: false, err: "terms"} }
+  if str(mn["sn"]) != sn and str(mn["pn"]) != sn { return {ok: false, err: "terms"} }
+  m = str(maj["sn"])
+  if m == pn { m = str(maj["pn"]) }
+  if str(mn["sn"]) != m and str(mn["pn"]) != m { return {ok: false, err: "terms"} }
+  bad = F11(maj, mn, c, m)
+  fig = F12(maj, mn, m)
+  mood = str(maj["kind"]) + str(mn["kind"]) + str(c["kind"])
+  chk = a2l_syllogism_mode(d, fig, mood, true)
+  return {ok: true, valid: bad.len == 0, figure: fig, mood: mood, name: str(chk.get_or("name", "")), bad: bad, brute: chk.get_or("valid", false) == true}
+F14 tl_conclude d:any j1:map j2:map -> map ; вывод из двух посылок: общий термин — средний, остальные — S и P; перебираются заключения A, E, I, O (сначала общие) в обоих порядках; первое, что проходит все правила, — вывод; нет — «из этих посылок вывода нет»
+  terms1 = [str(j1["sn"]), str(j1["pn"])]
+  m = ""
+  if terms1.has(str(j2["sn"])) { m = str(j2["sn"]) }
+  if terms1.has(str(j2["pn"])) { m = str(j2["pn"]) }
+  if m == "" { return {ok: false, err: "terms"} }
+  x = str(j1["sn"])
+  xr = str(j1["subj"])
+  if x == m {
+  x = str(j1["pn"])
+  xr = str(j1["pred"])
+  }
+  y = str(j2["sn"])
+  yr = str(j2["subj"])
+  ysing = j2.get_or("single", false) == true
+  if y == m {
+  y = str(j2["pn"])
+  yr = str(j2["pred"])
+  ysing = false
+  }
+  xsing = j1.get_or("single", false) == true and str(j1["sn"]) == x
+  for order in [0, 1] {
+  s = y
+  sr = yr
+  p = x
+  pr = xr
+  sing = ysing
+  if order == 1 {
+  s = x
+  sr = xr
+  p = y
+  pr = yr
+  sing = xsing
+  }
+  for k in ["A", "E", "I", "O"] {
+  c = {kind: k, sn: s, pn: p, subj: sr, pred: pr}
+  r = F13(d, j1, j2, c)
+  if r.get_or("ok", false) == true and r.get_or("valid", false) == true {
+  txt = F7(d, k, sr, pr)
+  if sing { txt = dl_say(d, "tl.form.single." + k).replace("{s}", sr).replace("{p}", p) }
+  return {ok: true, text: txt, figure: int(r["figure"]), mood: str(r["mood"]), name: str(r["name"])}
+  }
+  }
+  }
+  return {ok: true, text: "", figure: 0, mood: "", name: ""}
+F15 tl_clause s:str -> map ; простое высказывание в рассуждении → {key — начальные формы слов без «не» по алфавиту (порядок слов не важен), neg — есть ли отрицание}
+  t = " " + F3(s) + " "
+  neg = t.index(" не ") >= 0 or t.index(" нет ") >= 0
+  ws = []
+  for w in t.replace(" не ", " ").replace(" нет ", " ").split(" ") {
+  x = str(w).trim()
+  if x != "" { ws.push(F1(x)) }
+  }
+  return {key: ws.sorted().join(" "), neg: neg}
+F16 tl_letter keys:map key:str txt:str -> map ; словарь букв с добавленным высказыванием: одинаковый смысл — одна буква; новое — следующая буква; «#буква» — текст высказывания для ответа
+  out = {}
+  for kk in keys.keys() { out[str(kk)] = str(keys[kk]) }
+  if !out.has(key) {
+  abc = "ABCDEFGHJKLMNPQRSTUVWXYZ"
+  n = 0
+  for kk in keys.keys() {
+  if str(kk).index("#") != 0 { n = n + 1 }
+  }
+  l = abc.slice(n, n + 1)
+  out[key] = l
+  out["#" + l] = txt
+  }
+  return out
+F17 tl_lit keys:map s:str -> map ; высказывание → {lit — буква или её отрицание, keys — словарь букв после добавления}
+  c = F15(s)
+  t0 = " " + F3(s) + " "
+  nk = F16(keys, str(c["key"]), t0.replace(" не ", " ").replace(" нет ", " ").replace(",", " ").trim())
+  l = str(nk[str(c["key"])])
+  if c.get_or("neg", false) == true { l = "!" + l }
+  return {lit: l, keys: nk}
+F18 tl_reason d:any text:str -> map ; условные и разделительные умозаключения словами (Виноградов, Ивин): «если X, то Y», «X или Y», «либо X, либо Y», отрицание; вывод — «значит …»; следование проверяется перебором наборов; форма называется: modus ponens, modus tollens, отрицающе-утверждающий, дилемма, ошибки «утверждение следствия» и «отрицание основания»; {ok, follows, given, derived:list, form, letters}
+  keys = {}
+  prem = []
+  concl = ""
+  forms = []
+  for raw in text.replace("?", ".").replace(";", ".").split(".") {
+  part = str(raw).trim()
+  if part != "" {
+  low = part.lower().replace("ё", "е")
+  if regex_find("^(значит|следовательно|поэтому|итак|стало быть|выходит)", low) != "" {
+  body = F3(low)
+  if body != "" {
+  lr = F17(keys, body)
+  keys = F25(lr["keys"])
+  concl = str(lr["lit"])
+  }
+  } else {
+  if regex_find("^если ", low) != "" and low.index(" то ") > 0 {
+  k = low.index(" то ")
+  la = F17(keys, low.slice(5, k).replace(",", " "))
+  keys = F25(la["keys"])
+  a = str(la["lit"])
+  lb = F17(keys, low.slice(k + 4, low.len))
+  keys = F25(lb["keys"])
+  b = str(lb["lit"])
+  prem.push("(" + a + ">" + b + ")")
+  forms.push("if")
+  } else {
+  if regex_find("^либо ", low) != "" and low.index(" либо ") > 0 {
+  k = low.index(" либо ")
+  la = F17(keys, low.slice(5, k).replace(",", " "))
+  keys = F25(la["keys"])
+  a = str(la["lit"])
+  lb = F17(keys, low.slice(k + 6, low.len))
+  keys = F25(lb["keys"])
+  b = str(lb["lit"])
+  prem.push("(" + a + "^" + b + ")")
+  forms.push("xor")
+  } else {
+  if low.index(" или ") > 0 {
+  k = low.index(" или ")
+  la = F17(keys, low.slice(0, k).replace(",", " "))
+  keys = F25(la["keys"])
+  a = str(la["lit"])
+  lb = F17(keys, low.slice(k + 5, low.len))
+  keys = F25(lb["keys"])
+  b = str(lb["lit"])
+  prem.push("(" + a + "|" + b + ")")
+  forms.push("or")
+  } else {
+  ll = F17(keys, low)
+  keys = F25(ll["keys"])
+  prem.push(str(ll["lit"]))
+  forms.push("lit")
+  }
+  }
+  }
+  }
+  }
+  }
+  if prem.len == 0 { return {ok: false} }
+  pf = prem.join("&")
+  rpn = lg_rpn(lg_norm(pf))
+  if rpn.len == 0 { return {ok: false} }
+  vars = bl_vars(rpn)
+  derived = []
+  for v in vars {
+  okp = true
+  okn = true
+  sat = false
+  for s in bl_sets(vars) {
+  if lg_eval(rpn, s) == 1 {
+  sat = true
+  if int(s.get_or(str(v), 0)) == 0 { okp = false } else { okn = false }
+  }
+  }
+  if sat and okp { derived.push(str(v)) }
+  if sat and okn { derived.push("!" + str(v)) }
+  }
+  follows = false
+  if concl != "" {
+  cr = lg_rpn(lg_norm(pf + "&!(" + concl + ")"))
+  follows = true
+  for s in bl_sets(bl_vars(lg_rpn(lg_norm(pf + "&" + concl)))) {
+  if lg_eval(cr, s) == 1 { follows = false }
+  }
+  }
+  form = ""
+  if forms.has("if") and forms.has("lit") {
+  imp = ""
+  for x in prem {
+  if str(x).index(">") > 0 { imp = str(x) }
+  }
+  ka = imp.slice(1, imp.index(">"))
+  kb = imp.slice(imp.index(">") + 1, imp.len - 1)
+  for x in prem {
+  px = str(x)
+  if px == ka { form = "ponens" }
+  if px == "!" + kb or ("!" + px) == kb { form = "tollens" }
+  if px == kb and concl == ka { form = "fallacy_consequent" }
+  if (px == "!" + ka or ("!" + px) == ka) and (concl == "!" + kb or ("!" + concl) == kb) { form = "fallacy_antecedent" }
+  }
+  }
+  if (forms.has("or") or forms.has("xor")) and forms.has("lit") and form == "" { form = "disjunctive" }
+  ifs = 0
+  for f in forms {
+  if f == "if" { ifs = ifs + 1 }
+  }
+  if ifs >= 2 and (forms.has("or") or forms.has("xor")) { form = "dilemma" }
+  rev = {}
+  for kk in keys.keys() {
+  if str(kk).index("#") == 0 { rev[str(kk).slice(1, str(kk).len)] = str(keys[kk]) }
+  }
+  return {ok: true, follows: follows, given: concl != "", derived: derived, form: form, letters: rev}
+F19 tl_define text:str -> list ; правила определения через род и видовое отличие (Виноградов, Челпанов): circle — определяемое повторено в определяющем (круг), negative — определение отрицательное, narrow — нет видового отличия (одно слово рода); нарушений нет — пустой список
+  t = F3(text)
+  k = -1
+  sl = 0
+  for sep in [" — это ", " - это ", " это ", " — ", " - ", " есть "] {
+  if k < 0 {
+  i = t.index(sep)
+  if i > 0 {
+  k = i
+  sl = sep.len
+  }
+  }
+  }
+  if k < 0 { return ["parse"] }
+  dfd = F2(t.slice(0, k))
+  dfn = t.slice(k + sl, t.len).trim()
+  bad = []
+  stem = dfd.slice(0, 4)
+  for w in F2(dfn).split(" ") {
+  if stem.len >= 4 and str(w).slice(0, 4) == stem { if !bad.has("circle") { bad.push("circle") } }
+  }
+  if regex_find("^не ", dfn) != "" { bad.push("negative") }
+  if dfn.split(" ").len < 2 { bad.push("narrow") }
+  return bad
+F20 tl_literal_words d:any lit:str letters:map -> str ; буква или её отрицание → высказывание словами (ключ смысла) для ответа
+  if lit.index("!") == 0 { return dl_say(d, "tl.not").replace("{x}", str(letters.get_or(lit.slice(1, lit.len), lit))) }
+  return str(letters.get_or(lit, lit))
+F21 m_tl_ask ctx:map -> map ; модуль разговора (традиционная логика): «обращение: суждение», «превращение: …», «противопоставление: …», «квадрат: …», «силлогизм: посылка; посылка[; заключение]», «рассуждение: …», «определение: …»
+  dbp = str(ctx.get_or("db", ""))
+  if dbp == "" { return {} }
+  d = db_open(dbp)
+  text = str(ctx.get_or("text", "")).trim()
+  k = text.index(":")
+  if k < 0 { return {} }
+  cmd = text.slice(0, k).trim().lower().replace("ё", "е")
+  arg = text.slice(k + 1, text.len).trim()
+  if regex_find("^(обращени|обрати)", cmd) != "" or regex_find("^(превращени|преврати)", cmd) != "" or regex_find("^противопостав", cmd) != "" {
+  j = F5(arg)
+  if j.get_or("ok", false) != true { return {reply: dl_say(d, "tl.bad"), final: true} }
+  op = "contra"
+  if regex_find("^(обращени|обрати)", cmd) != "" { op = "convert" }
+  if regex_find("^(превращени|преврати)", cmd) != "" { op = "obvert" }
+  r = F9(d, j, op)
+  if r == "" { return {reply: dl_say(d, "tl.imm.none." + op), final: true} }
+  return {reply: dl_say(d, "tl.imm." + op).replace("{j}", arg).replace("{r}", r), note: "логика: " + op, final: true}
+  }
+  if regex_find("^квадрат", cmd) != "" {
+  j = F5(arg)
+  if j.get_or("ok", false) != true { return {reply: dl_say(d, "tl.bad"), final: true} }
+  sq = F10(str(j["kind"]))
+  parts = []
+  for kk in ["A", "E", "I", "O"] {
+  if kk != str(j["kind"]) { parts.push(F7(d, kk, str(j["subj"]), str(j["pred"])) + " — " + dl_say(d, "tl.val." + str(sq[kk]))) }
+  }
+  return {reply: dl_say(d, "tl.square").replace("{j}", arg).replace("{r}", parts.join("; ")), note: "логика: квадрат", final: true}
+  }
+  if regex_find("^силлогизм", cmd) != "" {
+  ps = []
+  for x in arg.replace(".", ";").split(";") {
+  if str(x).trim() != "" { ps.push(str(x).trim()) }
+  }
+  if ps.len < 2 { return {reply: dl_say(d, "tl.bad"), final: true} }
+  return F22(d, ps)
+  }
+  if regex_find("^рассуждени", cmd) != "" { return F23(d, arg) }
+  if regex_find("^определени", cmd) != "" {
+  bad = F19(arg)
+  if bad.has("parse") { return {} }
+  if bad.len == 0 { return {reply: dl_say(d, "tl.def.ok"), note: "логика: определение", final: true} }
+  ws = []
+  for b in bad { ws.push(dl_say(d, "tl.def." + str(b))) }
+  return {reply: dl_say(d, "tl.def.bad").replace("{r}", ws.join("; ")), note: "логика: определение", final: true}
+  }
+  return {}
+F22 tl_syl_answer d:any ps:list -> map ; ответ по силлогизму: две посылки — вывод; три — проверка заключения с названием модуса или нарушенными правилами
+  j1 = F5(str(ps[0]))
+  j2 = F5(str(ps[1]))
+  if j1.get_or("ok", false) != true or j2.get_or("ok", false) != true { return {reply: dl_say(d, "tl.bad"), final: true} }
+  if ps.len == 2 or regex_find("(?i)^(значит|следовательно|итак)[?]?$", F3(str(ps[2]))) != "" {
+  r = F14(d, j1, j2)
+  if r.get_or("ok", false) != true { return {reply: dl_say(d, "tl.syl.terms"), note: "логика: силлогизм", final: true} }
+  if str(r["text"]) == "" { return {reply: dl_say(d, "tl.syl.none"), note: "логика: силлогизм", final: true} }
+  nm = ""
+  if str(r["name"]) != "" { nm = " (" + str(r["name"]) + ")" }
+  return {reply: dl_say(d, "tl.syl.concl").replace("{r}", str(r["text"])).replace("{fig}", str(r["figure"])).replace("{mood}", str(r["mood"]) + nm), note: "логика: силлогизм", final: true}
+  }
+  c = F5(str(ps[2]))
+  if c.get_or("ok", false) != true { return {reply: dl_say(d, "tl.bad"), final: true} }
+  v = F13(d, j1, j2, c)
+  if v.get_or("ok", false) != true { return {reply: dl_say(d, "tl.syl.terms"), note: "логика: силлогизм", final: true} }
+  if v.get_or("valid", false) == true {
+  nm = ""
+  if str(v["name"]) != "" { nm = " (" + str(v["name"]) + ")" }
+  return {reply: dl_say(d, "tl.syl.valid").replace("{fig}", str(v["figure"])).replace("{mood}", str(v["mood"]) + nm), note: "логика: силлогизм", final: true}
+  }
+  ws = []
+  for b in F24(v["bad"]) { ws.push(dl_say(d, "tl.rule." + str(b))) }
+  return {reply: dl_say(d, "tl.syl.invalid").replace("{r}", ws.join("; ")), note: "логика: силлогизм", final: true}
+F23 tl_reason_answer d:any text:str -> map ; ответ по условному или разделительному рассуждению: следует ли заключение, форма вывода или ошибка; без заключения — что следует
+  r = F18(d, text)
+  if r.get_or("ok", false) != true { return {reply: dl_say(d, "tl.bad"), final: true} }
+  letters = F25(r["letters"])
+  form = str(r["form"])
+  fname = ""
+  if form != "" { fname = dl_say(d, "tl.reason." + form) }
+  if r.get_or("given", false) == true {
+  if r.get_or("follows", false) == true { return {reply: (dl_say(d, "tl.reason.yes") + " " + fname).trim(), note: "логика: рассуждение", final: true} }
+  return {reply: (dl_say(d, "tl.reason.no") + " " + fname).trim(), note: "логика: рассуждение", final: true}
+  }
+  ws = []
+  for x in F24(r["derived"]) { ws.push(F20(d, str(x), letters)) }
+  if ws.len == 0 { return {reply: dl_say(d, "tl.reason.nothing"), note: "логика: рассуждение", final: true} }
+  return {reply: (dl_say(d, "tl.reason.derived").replace("{r}", ws.join("; ")) + " " + fname).trim(), note: "логика: рассуждение", final: true}
+F24 tl_ls x:list -> list ; список из словаря ответа (для типа значения)
+  return x
+F25 tl_mp x:map -> map ; словарь из словаря ответа (для типа значения)
+  return x
+F26 m_tl_reason ctx:map -> map ; рассуждение в обычной реплике (логика в мышлении, D-618m): есть посылки и «значит / следовательно» — Рита проверяет, следует ли вывод: силлогизм (суждения со «все / ни один / некоторые» или единичные) или условное / разделительное умозаключение; не разобрала — молчит, ответ ядра остаётся
+  dbp = str(ctx.get_or("db", ""))
+  if dbp == "" { return {} }
+  d = db_open(dbp)
+  text = str(ctx.get_or("text", "")).trim()
+  low = text.lower().replace("ё", "е")
+  if regex_find("(значит|следовательно|стало быть|итак)", low) == "" { return {} }
+  ps = []
+  for x in text.replace("?", ".").replace(";", ".").split(".") {
+  if str(x).trim() != "" { ps.push(str(x).trim()) }
+  }
+  if ps.len < 2 { return {} }
+  if regex_find("(^| )(если|или|либо)( |$)", low) != "" {
+  r = F18(d, text)
+  if r.get_or("ok", false) != true or r.get_or("given", false) != true { return {} }
+  return F23(d, text)
+  }
+  if ps.len == 3 {
+  j1 = F5(str(ps[0]))
+  j2 = F5(str(ps[1]))
+  c = F5(str(ps[2]))
+  if j1.get_or("ok", false) == true and j2.get_or("ok", false) == true {
+  if c.get_or("ok", false) == true {
+  v = F13(d, j1, j2, c)
+  if v.get_or("ok", false) == true { return F22(d, ps) }
+  }
+  if regex_find("(?i)^(значит|следовательно|итак)[?]?$", F3(str(ps[2]))) != "" { return F22(d, ps) }
+  }
+  }
+  return {}

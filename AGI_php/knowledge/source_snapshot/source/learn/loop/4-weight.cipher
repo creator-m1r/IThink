@@ -1,0 +1,38 @@
+@ learn_weight.php
+A solve_all
+F1 frequency wp wn = wp/(wp+wn)
+F2 confidence wp wn k = (wp+wn)/(wp+wn+k)
+F3 expectation wp wn k = F2(wp, wn, k)*(F1(wp, wn) - 0.5) + 0.5
+F4 ok_ids res:list -> list ; номера верно решённых задач
+  out = []
+  for x in res {
+  if int(x["ok"]) == 1 { out.push(str(x["id"])) }
+  }
+  return out
+F5 judge db:str book:str thr k -> list ; закрепление: каждый закон-кандидат выключается, подтверждения — задачи, которые он чинит, опровержения — которые ломает (учебные и контрольные); ожидание NARS не ниже порога — выучен, иначе — в сомнения
+  base = F4(solve_all(db, book, "learn"))
+  d = db_open(db)
+  log = []
+  for l in db_query(d, "SELECT id FROM rita_phys_law WHERE status = 'cand'", []) {
+  id = str(l["id"])
+  db_exec(d, "UPDATE rita_phys_law SET status = 'off' WHERE id = ?", [id])
+  without = F4(solve_all(db, book, "learn"))
+  wp = 0.0
+  wn = 0.0
+  for x in base {
+  if !without.has(x) { wp += 1.0 }
+  }
+  for x in without {
+  if !base.has(x) { wn += 1.0 }
+  }
+  e = 0.5
+  if wp + wn > 0.0 { e = F3(wp, wn, k) }
+  verdict = "off"
+  if wp > 0.0 and e >= thr { verdict = "learned" }
+  note = "wp=" + str(wp) + " wn=" + str(wn) + " e=" + str(round(e * 100.0) / 100.0)
+  db_exec(d, "UPDATE rita_phys_law SET status = ?, note_ru = ? WHERE id = ?", [verdict, note, id])
+  log.push(id + " " + note + " " + verdict)
+  }
+  return log
+T F3 3 1 1 = 0.7
+T F4 [{id: "a", ok: 1}, {id: "b", ok: 0}] = ["a"]

@@ -1,0 +1,26 @@
+@ mind_recall.php
+F1 r_unknown reply:str -> str ; слово, которое Рита не знает, — из её же ответа «не знаю»: «Я знаю слово «X», но пока не знаю…», «Я не поняла слово «X»…»
+  if regex_find("(пока не знаю|не поняла слово|не знаю, что это|такого нет)", reply) == "" { return "" }
+  w = regex_find("«[^»]{2,40}»", reply)
+  if w == "" { return "" }
+  return w.slice(1, w.len - 1).lower()
+F2 r_mentions db:str w:str -> list ; где слово встречается в моих знаниях (по основе — ловит падежи): суть других понятий, самые короткие — первыми
+  d = db_open(db)
+  stem = w
+  if w.len > 5 { stem = w.slice(0, w.len - 2) }
+  out = []
+  for r in db_query(d, "SELECT note_ru FROM rita_essence WHERE kind IN ('essential', 'fact') AND note_ru LIKE ? ORDER BY length(note_ru) LIMIT 3", ["%" + stem + "%"]) {
+  out.push(str(r["note_ru"]))
+  }
+  return out
+F3 m_recall ctx:map -> map ; вместо «не знаю» — ответ из своей памяти (по образцу RAG): нет определения, но слово встречается в знаниях — сказать, где и как, честно отметив, что это не определение
+  db = str(ctx.get_or("db", ""))
+  if db == "" { return {} }
+  w = F1(str(ctx.get_or("reply", "")))
+  if w == "" or w.len < 3 { return {} }
+  m = F2(db, w)
+  if m.len == 0 { return {} }
+  s = m[0].trim()
+  s = s.slice(0, 1).upper() + s.slice(1, s.len)
+  if regex_find("[.!?]$", s) == "" { s = s + "." }
+  return {reply: "Определения «" + w + "» у меня пока нет, но в моих знаниях оно встречается так: " + s}

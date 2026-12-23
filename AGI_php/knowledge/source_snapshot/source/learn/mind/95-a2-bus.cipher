@@ -1,0 +1,209 @@
+@ mind_a2_bus.php
+A ck_eval
+A a2b_read
+F1 a2b_init d:any -> bool ; создать память и регистры машины, не меняя содержимое
+  db_exec(d, "CREATE TABLE IF NOT EXISTS rita_a2_mem (addr INTEGER PRIMARY KEY, val INTEGER)", [])
+  db_exec(d, "CREATE TABLE IF NOT EXISTS rita_a2_reg (name TEXT PRIMARY KEY, val INTEGER)", [])
+  return true
+F2 a2b_addr_bits addr:int -> str ; шестнадцать адресных линий, старший разряд слева, арифметика только адресная
+  out = ""
+  rest = addr
+  weight = 32768
+  for i in 0..16 {
+  if rest >= weight {
+  out = out + "1"
+  rest = rest - weight
+  } else { out = out + "0" }
+  weight = int(weight / 2)
+  }
+  return out
+F3 a2b_compare d:any addr:int bound:int -> map ; каскад одноразрядных компараторов от старшего адресного разряда к младшему
+  abits = F2(addr)
+  bbits = F2(bound)
+  eq = true
+  lt = false
+  for i in 0..16 {
+  sig = ck_eval(d, "a2_t_compare", {A: abits.slice(i, i + 1) == "1", B: bbits.slice(i, i + 1) == "1", E: eq, L: lt}, {})
+  eq = sig.get_or("Q", false) == true
+  lt = sig.get_or("T", false) == true
+  }
+  return {eq: eq, lt: lt}
+F4 a2b_decode d:any addr:int -> map ; выбрать область карты схемами сравнения границ и разрешения, неверный адрес не заворачивается
+  if addr < 0 or addr > 65535 { return {} }
+  abits = F2(addr)
+  bank = int(addr / 8192)
+  decoded = ck_eval(d, "a2_t_74ls138", {A: abits.slice(2, 3) == "1", B: abits.slice(1, 2) == "1", C: abits.slice(0, 1) == "1", E1: true, E2: false, E3: false}, {})
+  for row in db_query(d, "SELECT lo, hi, name, meaning, rom, writable FROM rita_a2_map ORDER BY lo", []) {
+  row_lo_bank = int(int(row["lo"]) / 8192)
+  row_hi_bank = int(int(row["hi"]) / 8192)
+  if decoded.get_or("Y" + str(bank), true) == true or bank < row_lo_bank or bank > row_hi_bank { continue }
+  low = F3(d, addr, int(row["lo"]))
+  high = F3(d, addr, int(row["hi"]))
+  sel = ck_eval(d, "a2_t_region", {A: low.get_or("lt", false) == true, B: high.get_or("lt", false) == true, C: high.get_or("eq", false) == true, R: int(row["rom"]) == 1, W: int(row["writable"]) == 1}, {})
+   if sel.get_or("S", false) == true {
+   result = {name: str(row["name"]), meaning: str(row["meaning"]), write: sel.get_or("Y", false) == true}
+   card = F23(d, addr)
+   if card.len > 0 {
+   for k in card.keys() { result[str(k)] = card[k] }
+   }
+   return result
+  }
+  }
+  return {}
+F5 a2b_region addr:int -> str ; область выбирается one-hot каскадом A15..A12 через ck_eval
+  if addr < 0 or addr > 65535 { return "" }
+  localdb = db_open(":memory:")
+  for statement in read_text("Rita/kb/99-a2-bus.sql").split(";") {
+  if str(statement).trim() != "" { db_exec(localdb, str(statement), []) }
+  }
+  bits = F2(addr)
+  sel = ck_eval(localdb, "a2_t_addrsel", {A: bits.slice(0, 1) == "1", B: bits.slice(1, 2) == "1", C: bits.slice(2, 3) == "1", G: bits.slice(3, 4) == "1"}, {})
+  for row in db_query(localdb, "SELECT selector, name FROM rita_a2_region ORDER BY selector", []) {
+  if sel.get_or(str(row["selector"]), true) == false { return str(row["name"]) }
+  }
+  return ""
+F6 a2b_read d:any addr:int -> int ; прочитать байт, незаписанная память и неверный адрес дают ноль
+   if addr < 0 or addr > 65535 { return 0 }
+   signature = F22(d, addr)
+   if signature > 0 { return signature }
+   if F19(addr) { return F20(d) }
+   if F10(d, addr) {
+  rows = db_query(d, "SELECT val FROM rita_a2_bank_mem WHERE bank = ? AND addr = ?", [F15(d), addr])
+  if rows.len == 0 { return 0 }
+  return int(rows[0]["val"])
+  }
+  F1(d)
+  cells = db_query(d, "SELECT val FROM rita_a2_mem WHERE addr = ?", [addr])
+  if cells.len == 0 { return 0 }
+  return int(cells[0]["val"])
+F7 a2b_write d:any addr:int val:int -> bool ; запись байта только в разрешённую область, ПЗУ и резерв неизменны
+   if addr < 0 or addr > 65535 or val < 0 or val > 255 { return false }
+   if F19(addr) { return F21(d, val) }
+   F1(d)
+  if F10(d, addr) { return F12(d, addr, val) }
+  region = F4(d, addr)
+  if region.get_or("write", false) != true { return false }
+   db_exec(d, "REPLACE INTO rita_a2_mem (addr, val) VALUES (?, ?)", [addr, val])
+   return true
+F22 a2b_slot_signature d:any addr:int -> int ; ROM-подпись настоящей карты слота, если реестр устройств загружен
+   if addr < 0 or addr > 65535 { return 0 }
+   tables = db_query(d, "SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'rita_a2_slot'", [])
+   if tables.len == 0 { return 0 }
+   for row in db_query(d, "SELECT slot, signature_a, signature_b, enabled FROM rita_a2_slot WHERE enabled = 1 ORDER BY slot", []) {
+   base = 49152 + int(row["slot"]) * 256
+   if addr == base + 5 { return int(row["signature_a"]) }
+   if addr == base + 7 { return int(row["signature_b"]) }
+   }
+   return 0
+F23 a2b_slot_route d:any addr:int -> map ; подтверждённая карта слота для адреса ПЗУ, с настоящим обработчиком
+   if addr < 0 or addr > 65535 { return {} }
+   tables = db_query(d, "SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'rita_a2_slot'", [])
+   if tables.len == 0 { return {} }
+   for row in db_query(d, "SELECT slot, module, signature_a, signature_b, handler, meaning, base, limit_addr FROM rita_a2_slot WHERE enabled = 1 ORDER BY slot", []) {
+   base = int(row["base"])
+   limit = int(row["limit_addr"])
+   if addr >= base and addr <= limit {
+   io = 49152 + int(row["slot"]) * 256
+   if a2b_read(d, io + 5) == int(row["signature_a"]) and a2b_read(d, io + 7) == int(row["signature_b"]) {
+   return {slot: int(row["slot"]), module: str(row["module"]), handler: str(row["handler"]), meaning: str(row["meaning"]), base: base, limit: limit}
+   }
+   }
+   }
+   return {}
+F8 a2b_bank_init d:any -> bool ; Language Card: отдельная память банка и сохранённый переключатель, без сброса состояния
+  F1(d)
+  db_exec(d, "CREATE TABLE IF NOT EXISTS rita_a2_bank (name TEXT PRIMARY KEY, val INTEGER NOT NULL)", [])
+  db_exec(d, "CREATE TABLE IF NOT EXISTS rita_a2_bank_mem (bank INTEGER NOT NULL, addr INTEGER NOT NULL, val INTEGER NOT NULL, PRIMARY KEY (bank, addr))", [])
+  rows = db_query(d, "SELECT val FROM rita_a2_bank WHERE name = ?", ["language_card"])
+  if rows.len == 0 { db_exec(d, "REPLACE INTO rita_a2_bank (name, val) VALUES (?, ?)", ["language_card", 0]) }
+  rows2 = db_query(d, "SELECT val FROM rita_a2_bank WHERE name = ?", ["language_card_bank"])
+  if rows2.len == 0 { db_exec(d, "REPLACE INTO rita_a2_bank (name, val) VALUES (?, ?)", ["language_card_bank", 1]) }
+  return true
+F9 a2b_bank_get d:any -> int ; текущее положение переключателя: нулевой банк — ROM, единичный — обученные правила
+  F8(d)
+  rows = db_query(d, "SELECT val FROM rita_a2_bank WHERE name = ?", ["language_card"])
+  if rows.len == 0 { return 0 }
+  return int(rows[0]["val"])
+F10 a2b_bank_active d:any addr:int -> bool ; схема разрешает overlay только для D000-DFFF и включённого банка
+  if addr < 0 or addr > 65535 { return false }
+  lo = F3(d, addr, 53248)
+  hi = F3(d, addr, 57343)
+  if lo.get_or("lt", false) == true or (hi.get_or("lt", false) != true and hi.get_or("eq", false) != true) { return false }
+  sig = ck_eval(d, "a2_t_bank_enable", {E: true, B: F9(d) == 1}, {})
+  return sig.get_or("S", false) == true
+F11 a2b_bank_set d:any bank:int -> bool ; включить или выключить обученный банк одним аппаратным битом
+  if bank < 0 or bank > 1 { return false }
+  F8(d)
+  db_exec(d, "REPLACE INTO rita_a2_bank (name, val) VALUES (?, ?)", ["language_card", bank])
+  return true
+F12 a2b_bank_write d:any addr:int val:int -> bool ; записать байт только в активный overlay, не трогая ROM
+  if addr < 0 or addr > 65535 or val < 0 or val > 255 or F10(d, addr) != true { return false }
+  F8(d)
+  db_exec(d, "REPLACE INTO rita_a2_bank_mem (bank, addr, val) VALUES (?, ?, ?)", [F15(d), addr, val])
+  return true
+F15 a2b_bank_selected d:any -> int ; номер выбранного обученного банка, переключаемый без смены адресов
+  F8(d)
+  rows = db_query(d, "SELECT val FROM rita_a2_bank WHERE name = ?", ["language_card_bank"])
+  if rows.len == 0 { return 1 }
+  return int(rows[0]["val"])
+F16 a2b_bank_select d:any bank:int -> bool ; выбрать один из двух обученных банков отдельным переключателем
+   if bank < 1 or bank > 2 { return false }
+   F8(d)
+   db_exec(d, "REPLACE INTO rita_a2_bank (name, val) VALUES (?, ?)", ["language_card_bank", bank])
+   return true
+F13 a2b_text_read d:any start:int limit:int -> str ; прочитать текстовую страницу через шину, нулевой байт завершает вывод
+  if start < 1024 or start > 2047 or limit < 0 { return "" }
+  end = start + limit
+  if end > 2048 { end = 2048 }
+  out = ""
+  for addr in start..end {
+  value = a2b_read(d, addr)
+  if value == 0 { return out }
+  if value == 10 or value == 13 or value >= 32 and value <= 126 {
+  chars = db_query(d, "SELECT symbol FROM rita_a2_text_char WHERE val = ? LIMIT 1", [value])
+  if chars.len > 0 { out = out + str(chars[0]["symbol"]) }
+  }
+  }
+  return out
+F14 m_a2b_text ctx:map -> map ; модуль вывода текстовой страницы в реплику
+  dbp = str(ctx.get_or("db", ""))
+  if dbp == "" { return {} }
+  d = db_open(dbp)
+  start = int(ctx.get_or("start", 1024))
+  limit = int(ctx.get_or("limit", 1024))
+   text = F13(d, start, limit)
+   return {reply: text, final: true, empty: text == "", start: start, limit: limit}
+F17 a2b_phase d:any phase:str -> map ; двухфазный такт: phi1 обслуживает мысль, phi0 — фоновый вывод
+   p = phase == "phi1" or phase == "1"
+   if phase == "" { p = F20(d) == 1 }
+   sig = ck_eval(d, "a2_t_phase", {P: p}, {})
+   return {phase: phase, thought: sig.get_or("THINK", false) == true, background: sig.get_or("BACKGROUND", false) == true}
+F18 a2b_cycle d:any phase:str addr:int limit:int -> map ; один цикл шины с выбором владельца схемой такта
+   clock = F17(d, phase)
+   if clock.get_or("thought", false) == true {
+   return {phase: "phi1", owner: "thought", value: a2b_read(d, addr)}
+   }
+   if clock.get_or("background", false) == true {
+   return {phase: "phi0", owner: "background", text: F13(d, addr, limit)}
+   }
+   return {phase: phase, owner: "idle"}
+F19 a2b_phase_soft addr:int -> bool ; адрес мягкого переключателя фазы C05E
+   return addr == 49246
+F20 a2b_phase_get d:any -> int ; состояние фазы хранится одним битом шины
+   F1(d)
+   db_exec(d, "CREATE TABLE IF NOT EXISTS rita_a2_phase_state (name TEXT PRIMARY KEY, val INTEGER NOT NULL)", [])
+   rows = db_query(d, "SELECT val FROM rita_a2_phase_state WHERE name = ?", ["phase"])
+   if rows.len == 0 {
+   db_exec(d, "REPLACE INTO rita_a2_phase_state (name, val) VALUES (?, ?)", ["phase", 1])
+   return 1
+   }
+   return int(rows[0]["val"])
+F21 a2b_phase_set d:any val:int -> bool ; запись мягкого переключателя меняет только phi1 или phi0
+   if val < 0 or val > 255 { return false }
+   current = F20(d)
+   sig = ck_eval(d, "a2_t_phase_switch", {E: true, W: true, V: val == 1, P: current == 1}, {})
+   selected = current
+   if sig.get_or("SET1", false) == true { selected = 1 }
+   if sig.get_or("SET0", false) == true { selected = 0 }
+   if selected != current { db_exec(d, "REPLACE INTO rita_a2_phase_state (name, val) VALUES (?, ?)", ["phase", selected]) }
+   return true

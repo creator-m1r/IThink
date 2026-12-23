@@ -1,0 +1,71 @@
+@ mind_ling_q_sem.php
+A mn_extract
+
+F1 lq_sem d:any sentence:str -> list ; собрать смысловые строки SEM из рамки ролей и SQL-правил семантики
+  text = str(sentence).trim()
+  if text == "" { return [] }
+  m = mn_extract(text)
+  out = []
+  actor = str(m.get_or("actor", ""))
+  act = str(m.get_or("act", ""))
+  obj = str(m.get_or("obj", ""))
+  place = str(m.get_or("place", ""))
+  if act != "" {
+  frame = "SEM s1, ACT " + actor + ", " + act
+  if obj != "" { frame = frame + ", " + obj }
+  if actor == "" { frame = "SEM s1, ACT " + act; if obj != "" { frame = frame + ", " + obj } }
+  if place != "" { frame = frame + " @" + place }
+  out.push(frame)
+  }
+  low = text.lower().replace("ё", "е")
+  for rule in db_query(d, "SELECT kind, marker, value FROM rita_ling_q_sem_rule WHERE status = 'ready' ORDER BY id", []) {
+  kind = str(rule["kind"])
+  marker = str(rule["marker"]).lower().replace("ё", "е")
+  if kind == "role" or marker == "" or low.index(marker) < 0 { continue }
+  value = str(rule["value"])
+  if kind == "negation" { out.push("SEM s1, NEG " + value + ", " + marker) }
+  if kind == "modality" { out.push("SEM s1, MOD " + value + ", " + marker) }
+  if kind == "quantifier" { out.push("SEM s1, QNT " + value + ", " + marker) }
+  if kind == "seme" {
+  lemma = str(rita_port("word", {word: marker}).get_or("lemma", ""))
+  if lemma == "" { lemma = marker }
+  out.push("SEM s1, PROP " + lemma + ", " + value)
+  }
+  }
+  return out
+
+F2 m_lq_sem ctx:map -> map ; разговорный вход для сборки семантики одного предложения
+  dbp = str(ctx.get_or("db", ""))
+  text = str(ctx.get_or("text", ctx.get_or("sentence", "")))
+  if dbp == "" or text == "" { return {} }
+ d = db_open(dbp)
+ return {sentence: text, sem: lq_sem(d, text), final: true}
+
+F3 lq_sem_text d:any tree:map -> list ; собрать межфразовую семантическую композицию из соседних предложений
+  out = []
+  number = 0
+  previous = ""
+  for paragraph in tree.get_or("paragraphs", []) {
+  for row in paragraph.get_or("sentences", []) {
+  number = number + 1
+  current = str(row.get_or("sentence", ""))
+  if previous != "" {
+  low = (previous + " " + current).lower().replace("ё", "е")
+  relation = "SEQ"
+  marker = ""
+  for rule in db_query(d, "SELECT relation, marker FROM rita_ling_q_composition_rule WHERE status = 'ready' ORDER BY priority DESC, id", []) {
+  candidate = str(rule.get_or("marker", "")).lower().replace("ё", "е")
+  if candidate != "" and low.index(candidate) >= 0 { relation = str(rule.get_or("relation", "SEQ")); marker = candidate; break }
+  }
+  left = str(number - 1)
+  right = str(number)
+  line = "SEM t1, " + relation + " s" + left + ", s" + right
+  if marker != "" { line = line + ", " + marker }
+  out.push(line)
+  }
+  previous = current
+  }
+  }
+  return out
+T F3({}, {paragraphs: [{sentences: [{sentence: "Дождь начался."}]}]}) = []
+T F3({}, {paragraphs: [{sentences: [{sentence: "Мастер проверил вал."}]}]}) = []

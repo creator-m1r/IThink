@@ -1,0 +1,36 @@
+{
+ "name": "connect.formula",
+ "version": 1,
+ "provider": "RitaConnect::formula",
+ "consumers": [
+  "RitaComprehend"
+ ],
+ "about": "Формула из речи на любом языке через коннекторы: символьная и графическая запись, есть ли равенство и неизвестное, сущности, речь ли это.",
+ "shape": {
+  "type": "object",
+  "fields": {
+   "sym": {
+    "type": "string"
+   },
+   "glyph": {
+    "type": "string"
+   },
+   "eq": {
+    "type": "bool"
+   },
+   "var": {
+    "type": "bool"
+   },
+   "concepts": {
+    "type": "list",
+    "items": {
+     "type": "string"
+    }
+   },
+   "spoken": {
+    "type": "bool"
+   }
+  },
+  "nullable": true
+ }
+}

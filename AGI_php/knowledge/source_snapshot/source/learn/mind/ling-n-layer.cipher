@@ -1,0 +1,62 @@
+@ mind_ling_n_layer.php
+
+F1 ln_layer_norm word:str -> str ; нормализовать форму для поиска карточки слоя
+  out = str(word).lower().trim()
+  while out.len > 0 and ".,!?;:()[]{}«»\"'".index(out.slice(out.len - 1, out.len)) >= 0 { out = out.slice(0, out.len - 1) }
+  while out.len > 0 and ".,!?;:()[]{}«»\"'".index(out.slice(0, 1)) >= 0 { out = out.slice(1, out.len) }
+  return out.replace("ё", "е")
+
+F2 ln_vocab d:any word:str -> map ; слой слова: сначала карточка n, затем частота словаря Риты
+  w = F1(word)
+  if w == "" { return {word: "", layer: "", why: "", replacement: "", feature: "", example: "", frequency: 0} }
+  rows = db_query(d, "SELECT word, layer, feature, replacement, example, preserve_on_rare FROM rita_ling_n_layer WHERE word = ? LIMIT 1", [w])
+  if rows.len == 0 { return {word: w, layer: "unknown", why: "not_found", replacement: "", feature: "", example: "", frequency: 0} }
+  row = rows[0]
+  frequency = 0
+  ld = db_open("Rita/var/lang.sqlite")
+  freq = db_query(ld, "SELECT n FROM uni WHERE w = ? LIMIT 1", [w])
+  if freq.len > 0 { frequency = int(freq[0]["n"]) }
+  layer = str(row["layer"])
+  why = str(row["feature"])
+  if frequency < 3 and int(row["preserve_on_rare"]) == 0 { layer = "passive" }
+  return {word: w, layer: layer, why: why, replacement: str(row["replacement"]), feature: str(row["feature"]), example: str(row["example"]), frequency: frequency}
+T ln_vocab(db_open(":memory:"), "кафтан") = {word: "кафтан", layer: "passive", why: "название старинной одежды", replacement: "современного полного аналога нет", feature: "название старинной одежды", example: "Купец надел кафтан", frequency: 1}
+T ln_vocab(db_open(":memory:"), "дом") = {word: "дом", layer: "активный", why: "общеупотребительное нейтральное слово", replacement: "не требуется", feature: "общеупотребительное нейтральное слово", example: "Дом стоит у дороги", frequency: 0}
+
+F3 ln_operative_touch d:any session:str word:str -> map ; отметить слово в оперативном слое сессии
+  s = str(session).trim()
+  w = F1(word)
+  if s == "" or w == "" { return {} }
+  old = db_query(d, "SELECT hits FROM rita_ling_n_operative WHERE session = ? AND word = ? LIMIT 1", [s, w])
+  hits = 1
+  if old.len > 0 { hits = int(old[0]["hits"]) + 1 }
+  db_exec(d, "REPLACE INTO rita_ling_n_operative (session, word, hits, last_turn) VALUES (?, ?, ?, (SELECT COALESCE(MAX(last_turn), 0) + 1 FROM rita_ling_n_operative WHERE session = ?))", [s, w, hits, s])
+  rows = db_query(d, "SELECT session, word, hits, last_turn FROM rita_ling_n_operative WHERE session = ? AND word = ?", [s, w])
+  if rows.len == 0 { return {} }
+  return rows[0]
+T ln_operative_touch(db_open(":memory:"), "s1", "кафтан") = {session: "s1", word: "кафтан", hits: 1, last_turn: 1}
+T ln_operative_touch(db_open(":memory:"), "s2", "Вебинар!") = {session: "s2", word: "вебинар", hits: 1, last_turn: 1}
+
+F4 ln_operative d:any session:str -> list ; ближайшие слова текущей сессии по времени последнего хода
+  return db_query(d, "SELECT session, word, hits, last_turn FROM rita_ling_n_operative WHERE session = ? ORDER BY last_turn DESC, word", [str(session).trim()])
+T ln_operative(db_open(":memory:"), "s1") = []
+T ln_operative(db_open(":memory:"), "") = []
+
+F5 ln_layer_code d:any unit:map -> list ; строка LEX для слоя запаса и оперативная отметка
+  if str(unit.get_or("kind", "word")) != "word" { return [] }
+  label = str(unit.get_or("label", "w1"))
+  word = str(unit.get_or("text", ""))
+  f = F2(d, word)
+  if str(f.get_or("word", "")) == "" { return [] }
+  return ["LEX " + label + ", " + str(f["word"]) + ", " + str(f["layer"]) + ", " + str(f["why"]) + ", " + str(f["replacement"]) ]
+T ln_layer_code(db_open(":memory:"), {kind: "word", label: "w1", text: "кафтан"}) = ["LEX w1, кафтан, историзм, название старинной одежды; редкое слово в словаре Риты, современного полного аналога нет"]
+T ln_layer_code(db_open(":memory:"), {kind: "sentence", label: "s1", text: "кафтан"}) = []
+
+F6 m_ln_layer ctx:map -> map ; оперативный вызов классификации словарного и ближайшего слоя
+  dbp = str(ctx.get_or("db", ""))
+  if dbp == "" { return {} }
+  d = db_open(dbp)
+  word = str(ctx.get_or("word", ctx.get_or("text", "")))
+  session = str(ctx.get_or("session", ""))
+  if session != "" { ln_operative_touch(d, session, word) }
+  return {vocab: ln_vocab(d, word), operative: ln_operative(d, session), code: ln_layer_code(d, {kind: "word", label: str(ctx.get_or("label", "w1")), text: word})}

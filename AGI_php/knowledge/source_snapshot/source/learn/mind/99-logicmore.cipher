@@ -1,0 +1,487 @@
+@ mind_logicmore.php
+A tl_lem
+A tl_judg
+A tl_text
+A tl_clause
+A tl_reason
+A dl_say
+F1 lc_cid d:any w:str -> str ; понятие картины мира по слову или сочетанию: начальная форма → понятие с этим именем, у которого больше всего связей (основное значение); сочетание («певчую птицу») — по начальным формам всех слов; нет — пусто
+  ws = []
+  for x in w.trim().lower().replace("ё", "е").split(" ") {
+  if str(x).trim() != "" { ws.push(tl_lem(str(x).trim())) }
+  }
+  if ws.len == 0 { return "" }
+  if ws.len == 1 {
+  rs = db_query(d, "SELECT c.id FROM rita_concept c WHERE c.head = ? ORDER BY (SELECT count(*) FROM rita_relation r WHERE r.subj = c.id) DESC LIMIT 1", [str(ws[0])])
+  if rs.len == 0 { return "" }
+  return str(rs[0]["id"])
+  }
+  noun = str(ws[ws.len - 1])
+  mods = ws.slice(0, ws.len - 1).join(" ")
+  rs = db_query(d, "SELECT c.id FROM rita_concept c WHERE c.head = ? AND c.mods = ? ORDER BY (SELECT count(*) FROM rita_relation r WHERE r.subj = c.id) DESC LIMIT 1", [noun, mods])
+  if rs.len == 0 { return "" }
+  return str(rs[0]["id"])
+F2 lc_head d:any id:str -> str ; имя понятия словами: признаки, согласованные с родом главного слова (порт word), и главное слово — «певчая птица»
+  rs = db_query(d, "SELECT head, mods, gender FROM rita_concept WHERE id = ?", [id])
+  if rs.len == 0 { return id }
+  h = str(rs[0]["head"])
+  md = str(rs[0]["mods"])
+  if md.trim() == "" { return h }
+  g = str(rs[0]["gender"])
+  gram = "nom_sg_m"
+  if g == "f" { gram = "nom_sg_f" }
+  if g == "n" { gram = "nom_sg_n" }
+  out = []
+  for m in md.split(" ") {
+  f = str(rita_port("word", {word: "", lemma: str(m), gram: gram}).get_or("form", ""))
+  if f == "" { out.push(str(m)) } else { out.push(f) }
+  }
+  return out.join(" ") + " " + h
+F3 lc_up d:any id:str -> list ; все роды понятия (замыкание связи is_a вверх, обход в ширину, не глубже 12 шагов) — объём понятия входит в объём каждого рода
+  seen = {}
+  out = []
+  front = [id]
+  depth = 0
+  while front.len > 0 and depth < 12 {
+  nf = []
+  for x in front {
+  for r in db_query(d, "SELECT obj FROM rita_relation WHERE subj = ? AND rel = 'is_a' AND polarity = '+'", [str(x)]) {
+  o = str(r["obj"])
+  if !seen.has(o) {
+  seen[o] = 1
+  out.push(o)
+  nf.push(o)
+  }
+  }
+  }
+  front = nf
+  depth = depth + 1
+  }
+  return out
+F4 lc_parents d:any id:str -> list ; ближайшие роды понятия
+  out = []
+  for r in db_query(d, "SELECT obj FROM rita_relation WHERE subj = ? AND rel = 'is_a' AND polarity = '+' ORDER BY n DESC", [id]) { out.push(str(r["obj"])) }
+  return out
+F23 lc_best_parent d:any id:str -> str ; ближайший содержательный род для обобщения: без служебных родов (rita_logic_meta: таксон, понятие…) и без рода с тем же именем; из оставшихся — самый узкий (больше всего своих родов выше)
+  meta = {}
+  for r in db_query(d, "SELECT head FROM rita_logic_meta", []) { meta[str(r["head"])] = 1 }
+  hd = F2(d, id)
+  best = ""
+  bn = -1
+  for p in F4(d, id) {
+  h = F2(d, str(p))
+  if !meta.has(h) and h != hd {
+  n = F3(d, str(p)).len
+  if n > bn {
+  bn = n
+  best = str(p)
+  }
+  }
+  }
+  return best
+F5 lc_children d:any id:str -> list ; ближайшие виды понятия (ограничение)
+  out = []
+  for r in db_query(d, "SELECT subj FROM rita_relation WHERE obj = ? AND rel = 'is_a' AND polarity = '+' ORDER BY n DESC LIMIT 12", [id]) { out.push(str(r["subj"])) }
+  return out
+F6 lc_disjoint d:any a:str b:str -> bool ; понятия несовместимы по картине мира: связь disjoint между ними или их родами
+  ua = F3(d, a)
+  ua.push(a)
+  ub = F3(d, b)
+  ub.push(b)
+  for x in ua {
+  for y in ub {
+  if db_query(d, "SELECT 1 FROM rita_relation WHERE rel = 'disjoint' AND ((subj = ? AND obj = ?) OR (subj = ? AND obj = ?)) LIMIT 1", [str(x), str(y), str(y), str(x)]).len > 0 { return true }
+  }
+  }
+  return false
+F7 lc_rel d:any wa:str wb:str -> map ; отношение двух понятий по объёму (круги Эйлера; Виноградов, Челпанов): same — тождество, sub — A вид B, super — A род B, coord — соподчинение (общий ближайший род, несовместимы), disjoint — несовместимы, contra — противоречие («не-A»), unknown — связи в картине мира нет
+  if wb.trim().lower().index("не-") == 0 or wb.trim().lower().index("не ") == 0 { return {rel: "contra"} }
+  a = F1(d, wa)
+  b = F1(d, wb)
+  if a == "" or b == "" { return {rel: "unknown", missing: true} }
+  if a == b { return {rel: "same"} }
+  if F3(d, a).has(b) { return {rel: "sub"} }
+  if F3(d, b).has(a) { return {rel: "super"} }
+  pa = F4(d, a)
+  for x in F4(d, b) {
+  if pa.has(str(x)) { return {rel: "coord", genus: F2(d, str(x))} }
+  }
+  if F6(d, a, b) { return {rel: "disjoint"} }
+  return {rel: "unknown", missing: false}
+F8 lc_generalize d:any w:str -> list ; обобщение понятия: цепочка ближайших родов вверх (кошка → млекопитающее → животное …), не больше 6 ступеней
+  id = F1(d, w)
+  out = []
+  if id == "" { return out }
+  cur = id
+  seen = {}
+  steps = 0
+  while steps < 6 {
+  bp = F23(d, cur)
+  if bp == "" { steps = 6 } else {
+  cur = bp
+  if seen.has(cur) { steps = 6 } else {
+  seen[cur] = 1
+  out.push(F2(d, cur))
+  steps = steps + 1
+  }
+  }
+  }
+  return out
+F9 lc_limit d:any w:str -> list ; ограничение понятия: ближайшие виды (кошка → сиамская кошка, персидская кошка …)
+  id = F1(d, w)
+  out = []
+  if id == "" { return out }
+  hd = F2(d, id)
+  for x in F5(d, id) {
+  h = F2(d, str(x))
+  if h != hd and !out.has(h) { out.push(h) }
+  }
+  return out
+F10 lc_divide d:any genus:str parts:list -> list ; правила деления понятия (Виноградов): extra — член деления не вид делимого понятия; overlap — члены не исключают друг друга (один — вид другого); jump — член не ближайший вид (скачок в делении); miss:<вид> — деление несоразмерно, пропущен известный вид; пусто — правила соблюдены (насколько знает картина мира)
+  g = F1(d, genus)
+  bad = []
+  if g == "" { return ["nogenus"] }
+  ids = []
+  for p in parts {
+  pid = F1(d, str(p))
+  ids.push(pid)
+  if pid == "" or !F3(d, pid).has(g) { bad.push("extra:" + str(p)) }
+  }
+  for i in 0..ids.len {
+  for j in 0..ids.len {
+  if i != j and str(ids[i]) != "" and str(ids[j]) != "" and F3(d, str(ids[i])).has(str(ids[j])) { bad.push("overlap:" + str(parts[i]) + ":" + str(parts[j])) }
+  }
+  }
+  kids = F5(d, g)
+  for i in 0..ids.len {
+  if str(ids[i]) != "" and !F4(d, str(ids[i])).has(g) and F3(d, str(ids[i])).has(g) { bad.push("jump:" + str(parts[i])) }
+  }
+  if bad.len == 0 and kids.len <= 12 {
+  nm = 0
+  gh = F2(d, g)
+  seenh = {}
+  for k in kids {
+  h = F2(d, str(k))
+  if !ids.has(str(k)) and h != gh and !seenh.has(h) and nm < 3 {
+  seenh[h] = 1
+  bad.push("miss:" + h)
+  nm = nm + 1
+  }
+  }
+  }
+  return bad
+F11 lc_negate j:map -> str ; отрицание суждения с квантором (Депман, Гжегорчик: ¬∀x P(x) ⇔ ∃x ¬P(x), ¬∃x P(x) ⇔ ∀x ¬P(x)) — противоречащее суждение по квадрату: A ↔ O, E ↔ I
+  k = str(j["kind"])
+  if k == "A" { return "O" }
+  if k == "O" { return "A" }
+  if k == "E" { return "I" }
+  return "E"
+F12 lc_truth d:any j:map -> str ; истинность суждения по картине мира: A «все S — P» — истинно, если P — род S; E «ни один S не P» — истинно, если понятия несовместимы; I — истинно, если A истинно или S род P; O — истинно, если несовместимы; «1», «0» или «?» (не знает)
+  r = str(F7(d, str(j["subj"]), str(j["pred"])).get_or("rel", "unknown"))
+  k = str(j["kind"])
+  if r == "unknown" { return "?" }
+  sub = r == "sub" or r == "same"
+  dis = r == "disjoint" or r == "coord" or r == "contra"
+  if k == "A" {
+  if sub { return "1" }
+  if dis or r == "super" { return "0" }
+  }
+  if k == "E" {
+  if dis { return "1" }
+  if sub or r == "super" { return "0" }
+  }
+  if k == "I" {
+  if sub or r == "super" { return "1" }
+  if dis { return "0" }
+  }
+  if k == "O" {
+  if dis or r == "super" { return "1" }
+  if sub { return "0" }
+  }
+  return "?"
+F13 lc_relprop d:any word:str -> map ; свойства отношения из данных rita_logic_relation (Гжегорчик, логика отношений): рефлексивно, симметрично, транзитивно; пример
+  rs = db_query(d, "SELECT name, reflexive, symmetric, transitive, example FROM rita_logic_relation WHERE ? LIKE name || '%' ORDER BY length(name) DESC LIMIT 1", [word.lower()])
+  if rs.len == 0 { return {ok: false} }
+  return {ok: true, name: str(rs[0]["name"]), refl: int(rs[0]["reflexive"]) == 1, sym: int(rs[0]["symmetric"]) == 1, trans: int(rs[0]["transitive"]) == 1, example: str(rs[0]["example"])}
+F14 lc_triple d:any s:str -> map ; «X отношение Y» → {x, rel, y}: отношение — первое слово из rita_logic_relation, найденное в предложении
+  t = s.trim().replace(",", " ")
+  for r in db_query(d, "SELECT name FROM rita_logic_relation ORDER BY length(name) DESC", []) {
+  nm = str(r["name"])
+  k = (" " + t.lower() + " ").index(" " + nm)
+  if k > 0 {
+  left = t.slice(0, k - 1).trim()
+  rest = t.slice(k - 1, t.len).trim()
+  sp = rest.index(" ")
+  if sp > 0 and left != "" {
+  right = rest.slice(sp + 1, rest.len).trim()
+  if regex_find("^(чем|на|у|за) ", right) != "" { right = right.slice(right.index(" ") + 1, right.len).trim() }
+  return {ok: true, x: left, rel: nm, y: right}
+  }
+  }
+  }
+  return {ok: false}
+F15 lc_relinfer d:any text:str -> map ; вывод по свойствам отношений: транзитивность (A больше B, B больше C → A больше C), симметричность (A сосед B → B сосед A); заключение «значит …» проверяется; {ok, given, follows, derived:list, prop}
+  facts = []
+  rels = []
+  concl = {}
+  for raw in text.replace("?", ".").replace(";", ".").split(".") {
+  part = str(raw).trim()
+  if part != "" {
+  low = part.lower()
+  isc = regex_find("^(значит|следовательно|итак|стало быть)", low) != ""
+  body = part
+  pre = regex_find("(?i)^(значит|следовательно|итак|стало быть)[, ]*", part)
+  if pre != "" { body = part.slice(pre.len, part.len) }
+  tr = F14(d, body)
+  if tr.get_or("ok", false) == true {
+  key = F24(str(tr["x"])) + "|" + F24(str(tr["y"]))
+  if isc { concl = tr } else {
+  facts.push(key)
+  rels.push(str(tr["rel"]))
+  }
+  }
+  }
+  }
+  if facts.len == 0 { return {ok: false} }
+  rel = str(rels[0])
+  pr = F13(d, rel)
+  if pr.get_or("ok", false) != true { return {ok: false} }
+  known = {}
+  for f in facts { known[str(f)] = 1 }
+  added = true
+  rounds = 0
+  while added and rounds < 8 {
+  added = false
+  rounds = rounds + 1
+  ks = known.keys()
+  for a in ks {
+  pa = str(a).split("|")
+  if pr.get_or("sym", false) == true {
+  rv = str(pa[1]) + "|" + str(pa[0])
+  if !known.has(rv) {
+  known[rv] = 1
+  added = true
+  }
+  }
+  if pr.get_or("trans", false) == true {
+  for b in ks {
+  pb = str(b).split("|")
+  if str(pa[1]) == str(pb[0]) and str(pa[0]) != str(pb[1]) {
+  nk = str(pa[0]) + "|" + str(pb[1])
+  if !known.has(nk) {
+  known[nk] = 1
+  added = true
+  }
+  }
+  }
+  }
+  }
+  }
+  derived = []
+  for k in known.keys() {
+  if !facts.has(str(k)) { derived.push(str(k).replace("|", " " + rel + " ")) }
+  }
+  if concl.len > 0 {
+  ck = F24(str(concl["x"])) + "|" + F24(str(concl["y"]))
+  return {ok: true, given: true, follows: known.has(ck), derived: derived, rel: rel, trans: pr.get_or("trans", false) == true, sym: pr.get_or("sym", false) == true}
+  }
+  return {ok: true, given: false, follows: false, derived: derived, rel: rel, trans: pr.get_or("trans", false) == true, sym: pr.get_or("sym", false) == true}
+F16 lc_fallacies d:any text:str -> list ; уловки и ошибки в споре по образцам данных rita_logic_trick (Ивин «Искусство правильно мыслить», Виноградов): переход на личность, к большинству, к авторитету, к жалости, ложная дилемма, «после этого — значит вследствие этого», поспешное обобщение, скользкий склон; итог — id найденных
+  out = []
+  low = " " + text.lower().replace("ё", "е") + " "
+  for r in db_query(d, "SELECT id, pattern FROM rita_logic_trick ORDER BY id", []) {
+  if regex_find(str(r["pattern"]), low) != "" { out.push(str(r["id"])) }
+  }
+  return out
+F17 lc_proof d:any text:str -> map ; проверка доказательства (тезис, аргументы, демонстрация; Виноградов, гл. «Доказательство»): «тезис, потому что / так как аргументы» или «аргументы. Значит, тезис»; circle — тезис среди аргументов (круг в доказательстве); follows — вывод тезиса из аргументов (условные и разделительные связи); уловки — lc_fallacies
+  t = text.trim()
+  low = t.lower()
+  thesis = ""
+  args = []
+  k = low.index(", потому что ")
+  sl = 13
+  if k < 0 {
+  k = low.index(" потому что ")
+  sl = 12
+  }
+  if k < 0 {
+  k = low.index(", так как ")
+  sl = 10
+  }
+  if k > 0 {
+  thesis = t.slice(0, k)
+  for a in t.slice(k + sl, t.len).replace(" и потому ", ".").replace(";", ".").split(".") {
+  if str(a).trim() != "" { args.push(str(a).trim()) }
+  }
+  } else {
+  for a in t.replace("?", ".").split(".") {
+  x = str(a).trim()
+  if x != "" {
+  if regex_find("(?i)^(значит|следовательно|итак)", x) != "" { thesis = x } else { args.push(x) }
+  }
+  }
+  }
+  if thesis == "" or args.len == 0 { return {ok: false} }
+  tk = str(tl_clause(thesis)["key"])
+  circle = false
+  for a in args {
+  if str(tl_clause(str(a))["key"]) == tk { circle = true }
+  }
+  logic = tl_reason(d, args.join(". ") + ". Значит, " + thesis.replace("(?i)^значит,? ", ""))
+  fol = logic.get_or("ok", false) == true and logic.get_or("follows", false) == true
+  return {ok: true, circle: circle, follows: fol, structured: logic.get_or("form", "") != "", tricks: F16(d, text)}
+F18 lc_features d:any id:str -> list ; признаки понятия из картины мира для аналогии: части, свойства, умения, среда, из чего сделано («связь:объект»)
+  out = []
+  for r in db_query(d, "SELECT rel, obj FROM rita_relation WHERE subj = ? AND polarity = '+' AND rel IN ('has_part', 'has_quality', 'can', 'lives_in', 'made_of', 'eats', 'needs', 'used_for') LIMIT 60", [id]) { out.push(str(r["rel"]) + ":" + str(r["obj"])) }
+  return out
+F19 lc_analogy d:any wa:str wb:str -> map ; аналогия (Виноградов, Ивин): общие и различающие признаки двух предметов по картине мира; вывод по аналогии тем надёжнее, чем больше общих существенных признаков и меньше различий; сила — по порогам данных rita_mind_level (analogy_strong, analogy_weak)
+  a = F1(d, wa)
+  b = F1(d, wb)
+  if a == "" or b == "" { return {ok: false} }
+  fa = F18(d, a)
+  fb = F18(d, b)
+  common = []
+  only = []
+  for x in fa {
+  if fb.has(str(x)) { common.push(str(x)) } else { only.push(str(x)) }
+  }
+  for x in fb {
+  if !fa.has(str(x)) { only.push(str(x)) }
+  }
+  strong = 4
+  weak = 1
+  for r in db_query(d, "SELECT name, val FROM rita_mind_level WHERE name IN ('analogy_strong', 'analogy_weak')", []) {
+  if str(r["name"]) == "analogy_strong" { strong = int(r["val"]) } else { weak = int(r["val"]) }
+  }
+  force = "none"
+  if common.len >= weak { force = "weak" }
+  if common.len >= strong and common.len >= only.len { force = "strong" }
+  cw = []
+  for x in common.slice(0, 6) {
+  sx = str(x)
+  cw.push(F2(d, sx.slice(sx.index(":") + 1, sx.len)))
+  }
+  ow = []
+  for x in only.slice(0, 6) {
+  sx = str(x)
+  ow.push(F2(d, sx.slice(sx.index(":") + 1, sx.len)))
+  }
+  return {ok: true, common: cw, diff: ow, ncommon: common.len, ndiff: only.len, force: force}
+F24 lc_key w:str -> str ; ключ участника отношения: строчные буквы без конечных гласных («Коли», «Коля», «Коле» → «кол»), чтобы падеж имени не разрывал цепочку
+  t = w.trim().lower().replace("ё", "е")
+  guard = 0
+  while t.len > 2 and regex_find("[аяоеиыуюьй]$", t) != "" and guard < 4 {
+  t = t.slice(0, t.len - 1)
+  guard = guard + 1
+  }
+  return t
+F20 lc_ls x:list -> list ; список из словаря ответа (для типа значения)
+  return x
+F21 m_lc_ask ctx:map -> map ; модуль разговора (понятия, отношения, доказательство): «отношение понятий: A, B», «обобщи: понятие», «ограничь: понятие», «деление: род на вид, вид, вид», «отрицание: суждение», «проверь суждение: суждение», «свойства отношения: слово», «доказательство: …», «уловка: …», «аналогия: A и B»
+  dbp = str(ctx.get_or("db", ""))
+  if dbp == "" { return {} }
+  d = db_open(dbp)
+  text = str(ctx.get_or("text", "")).trim()
+  k = text.index(":")
+  if k < 0 { return {} }
+  cmd = text.slice(0, k).trim().lower().replace("ё", "е")
+  arg = text.slice(k + 1, text.len).trim()
+  if regex_find("^отношени[ея] понятий", cmd) != "" {
+  ps = arg.replace(" и ", ",").split(",")
+  if ps.len < 2 { return {reply: dl_say(d, "lc.bad"), final: true} }
+  wa = str(ps[0]).trim()
+  wb = str(ps[1]).trim()
+  r = F7(d, wa, wb)
+  rel = str(r.get_or("rel", "unknown"))
+  return {reply: dl_say(d, "lc.rel." + rel).replace("{a}", wa).replace("{b}", wb).replace("{g}", str(r.get_or("genus", ""))), note: "логика: отношение понятий", final: true}
+  }
+  if regex_find("^обобщ", cmd) != "" {
+  ws = F8(d, arg)
+  if ws.len == 0 { return {reply: dl_say(d, "lc.none").replace("{a}", arg), final: true} }
+  return {reply: dl_say(d, "lc.gen").replace("{a}", arg).replace("{r}", ws.join(" → ")), note: "логика: обобщение", final: true}
+  }
+  if regex_find("^ограни", cmd) != "" {
+  ws = F9(d, arg)
+  if ws.len == 0 { return {reply: dl_say(d, "lc.none").replace("{a}", arg), final: true} }
+  return {reply: dl_say(d, "lc.lim").replace("{a}", arg).replace("{r}", ws.join(", ")), note: "логика: ограничение", final: true}
+  }
+  if regex_find("^делени", cmd) != "" {
+  i = arg.lower().index(" на ")
+  if i <= 0 { return {reply: dl_say(d, "lc.bad"), final: true} }
+  genus = arg.slice(0, i).trim()
+  parts = []
+  for pw in arg.slice(i + 4, arg.len).replace(" и ", ",").split(",") {
+  if str(pw).trim() != "" { parts.push(str(pw).trim()) }
+  }
+  bad = F10(d, genus, parts)
+  if bad.len == 0 { return {reply: dl_say(d, "lc.div.ok"), note: "логика: деление", final: true} }
+  ws = []
+  for b in bad {
+  bs = str(b).split(":")
+  w = dl_say(d, "lc.div." + str(bs[0]))
+  if bs.len > 1 { w = w.replace("{x}", str(bs[1])) }
+  if bs.len > 2 { w = w.replace("{y}", str(bs[2])) }
+  if !ws.has(w) { ws.push(w) }
+  }
+  return {reply: dl_say(d, "lc.div.bad").replace("{r}", ws.slice(0, 6).join("; ")), note: "логика: деление", final: true}
+  }
+  if regex_find("^отрицани", cmd) != "" {
+  j = tl_judg(arg)
+  if j.get_or("ok", false) != true { return {reply: dl_say(d, "lc.bad"), final: true} }
+  return {reply: dl_say(d, "lc.neg").replace("{j}", arg).replace("{r}", tl_text(d, F11(j), str(j["subj"]), str(j["pred"]))), note: "логика: отрицание", final: true}
+  }
+  if regex_find("^провер[а-я]* суждени", cmd) != "" {
+  j = tl_judg(arg)
+  if j.get_or("ok", false) != true { return {reply: dl_say(d, "lc.bad"), final: true} }
+  return {reply: dl_say(d, "lc.truth." + F12(d, j)).replace("{j}", arg), note: "логика: суждение по картине мира", final: true}
+  }
+  if regex_find("^свойства отношени", cmd) != "" {
+  rp = F13(d, arg)
+  if rp.get_or("ok", false) != true { return {reply: dl_say(d, "lc.rel.nodata").replace("{a}", arg), final: true} }
+  ws = []
+  for nm in ["refl", "sym", "trans"] {
+  if rp.get_or(nm, false) == true { ws.push(dl_say(d, "lc.prop." + nm)) } else { ws.push(dl_say(d, "lc.prop.no" + nm)) }
+  }
+  return {reply: dl_say(d, "lc.props").replace("{a}", str(rp["name"])).replace("{r}", ws.join(", ")).replace("{e}", str(rp["example"])), note: "логика отношений", final: true}
+  }
+  if regex_find("^доказательств", cmd) != "" {
+  r = F17(d, arg)
+  if r.get_or("ok", false) != true { return {reply: dl_say(d, "lc.proof.bad"), final: true} }
+  ws = []
+  if r.get_or("circle", false) == true { ws.push(dl_say(d, "lc.proof.circle")) }
+  for x in F20(r["tricks"]) { ws.push(dl_say(d, "lc.fal." + str(x))) }
+  if r.get_or("structured", false) == true {
+  if r.get_or("follows", false) == true { ws.push(dl_say(d, "lc.proof.follows")) } else { ws.push(dl_say(d, "lc.proof.nonseq")) }
+  }
+  if ws.len == 0 { return {reply: dl_say(d, "lc.proof.nothing"), note: "логика: доказательство", final: true} }
+  return {reply: ws.join(" "), note: "логика: доказательство", final: true}
+  }
+  if regex_find("^(уловк|ошибк[а-я]* в споре|какая ошибка)", cmd) != "" {
+  fs = F16(d, arg)
+  if fs.len == 0 { return {reply: dl_say(d, "lc.fal.none"), note: "логика: уловки", final: true} }
+  ws = []
+  for x in fs { ws.push(dl_say(d, "lc.fal." + str(x))) }
+  return {reply: ws.join(" "), note: "логика: уловки", final: true}
+  }
+  if regex_find("^аналоги", cmd) != "" {
+  ps = arg.replace(" и ", ",").split(",")
+  if ps.len < 2 { return {reply: dl_say(d, "lc.bad"), final: true} }
+  r = F19(d, str(ps[0]).trim(), str(ps[1]).trim())
+  if r.get_or("ok", false) != true { return {reply: dl_say(d, "lc.none").replace("{a}", arg), final: true} }
+  cw = F20(r["common"])
+  ow = F20(r["diff"])
+  return {reply: dl_say(d, "lc.an." + str(r["force"])).replace("{c}", cw.join(", ")).replace("{d}", ow.join(", ")), note: "логика: аналогия", final: true}
+  }
+  return {}
+F22 m_lc_reason ctx:map -> map ; рассуждение об отношениях в обычной реплике (логика в мышлении): «Петя старше Коли. Коля старше Оли. Значит, Петя старше Оли?» — вывод по транзитивности или симметричности; не разобрала — молчит
+  dbp = str(ctx.get_or("db", ""))
+  if dbp == "" { return {} }
+  d = db_open(dbp)
+  text = str(ctx.get_or("text", "")).trim()
+  if regex_find("(?i)(значит|следовательно|стало быть|итак)", text) == "" { return {} }
+  r = F15(d, text)
+  if r.get_or("ok", false) != true or r.get_or("given", false) != true { return {} }
+  pp = "lc.ri.trans"
+  if r.get_or("trans", false) != true { pp = "lc.ri.sym" }
+  if r.get_or("follows", false) == true { return {reply: dl_say(d, "lc.ri.yes") + " " + dl_say(d, pp).replace("{r}", str(r["rel"])), note: "логика отношений", final: true} }
+  return {reply: dl_say(d, "lc.ri.no").replace("{r}", str(r["rel"])), note: "логика отношений", final: true}

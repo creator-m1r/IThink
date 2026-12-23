@@ -1,0 +1,1888 @@
+{
+ "about": "Журнал переносов файлов Риты: что, откуда, куда и почему. Применение и починка ссылок — python3 tools/integrate/move-files.py apply --id=<M-N>; найти новое место — move-files.py where <старый путь или имя>. Ветка, созданная до переноса (исполнители), чинится той же командой apply в своей копии перед слиянием.",
+ "history": [
+  "docs/ai-cad/autonomous/13-DECISIONS.md",
+  "docs/ai-cad/autonomous/01-CURRENT-STATE.md",
+  "Rita/docs/LIMITS.md",
+  "Rita/docs/EXPERIMENTS.md",
+  "Rita/docs/DOUBTS.md",
+  "Rita/docs/17-ROADMAP.md",
+  "docs/engineering/AGENT_GAPS.md",
+  "docs/engineering/KERNEL_GAPS.md",
+  "Rita/docs/MOVES.json",
+  "rospatent/"
+ ],
+ "history_about": "журналы и снимки — история: пути в них не переписываются (старая запись говорит о том, что было тогда)",
+ "moves": [
+  {
+   "id": "M-1",
+   "date": "2026-11-03",
+   "decision": "D-296r",
+   "title": "Мозг по зонам: Rita/server и Rita/competence → Rita/brain/<зона>",
+   "reason": "Слово владельца: структура должна читаться человеком-программистом через 5–10 лет; зоны названы по нейронаукам (восприятие, понимание, речь, память, обучение, рассуждение, воображение) и программированию (ядро, инфраструктура, порты, вход). Слой файла = его папка (Rita/contracts/layers.json).",
+   "zones": {
+    "core": "Ядро: цикл мышления, стадии, сознание, такт, реестр компетенций",
+    "perception": "Восприятие (сенсорные области коры): знаки и образы → единицы",
+    "language/understanding": "Понимание речи (зона Вернике): разбор, синтаксис, смысл, суть текста",
+    "language/speech": "Порождение речи (зона Брока): реплика, ответ, рассказ",
+    "knowledge/world": "Семантическая память: граф мира, стороны явления, процессы, ценности",
+    "knowledge/lexicon": "Ментальный лексикон: слово, словообразование, признак",
+    "knowledge/rules": "Процедурное знание: таблицы ветвлений, вывод, правила, машина программ",
+    "knowledge/registry": "Реестр алгоритмов и версий: кандидат → проверка → активный",
+    "learning": "Обучение: в разговоре, по книгам, самообучение, учитель и ученик",
+    "learning/weights": "Пластичность: веса-доказательства, векторы, внимание, предсказание",
+    "reasoning": "Рассуждение (префронтальная кора): вывод, план, цель, причина, системы",
+    "imagination": "Воображение: образ, сцена, плеер процессов, динамика",
+    "competences/math": "Математика: уравнения, анализ, геометрия, развёрнутое решение",
+    "competences/physics": "Физика школьного курса",
+    "competences/engineering": "Инженерное заключение по правилам",
+    "competences/games": "Игры и незнакомые среды: Рита строит алгоритм сама",
+    "infra": "Инфраструктура: хранилище SQL, след, синхронизация, контракты, настройки, поставщики моделей",
+    "infra/mirror": "Зеркало и резервные копии базы",
+    "api": "Входы: HTTP-маршруты, служба сервера, задачи",
+    "ports": "Порты: стыки модулей по контрактам",
+    "competences/domains": "Предметные области",
+    "competences/code": "Программирование: навык-пакет со своей базой",
+    "competences": "Описание навыков"
+   },
+   "dirs": [
+    {
+     "from": "Rita/server/brain/mind/",
+     "to": "Rita/brain/",
+     "note": "папка mind разошлась по зонам — искать по имени файла",
+     "ambiguous": true
+    },
+    {
+     "from": "Rita/server/brain/games/",
+     "to": "Rita/brain/competences/games/"
+    },
+    {
+     "from": "Rita/server/brain/ports/",
+     "to": "Rita/brain/ports/"
+    },
+    {
+     "from": "Rita/server/brain/domains/",
+     "to": "Rita/brain/competences/domains/"
+    },
+    {
+     "from": "Rita/server/brain/",
+     "to": "Rita/brain/",
+     "ambiguous": true,
+     "note": "файлы разошлись по зонам — искать по имени файла (move-files.py where); новый файл в этой папке — место назначает человек"
+    },
+    {
+     "from": "Rita/server/",
+     "to": "Rita/brain/",
+     "ambiguous": true,
+     "note": "файлы разошлись по зонам — искать по имени файла (move-files.py where); новый файл в этой папке — место назначает человек"
+    },
+    {
+     "from": "Rita/server",
+     "to": "Rita/brain",
+     "ambiguous": true,
+     "note": "файлы разошлись по зонам — искать по имени файла (move-files.py where); новый файл в этой папке — место назначает человек"
+    },
+    {
+     "from": "Rita/competence/",
+     "to": "Rita/brain/competences/"
+    }
+   ],
+   "items": [
+    {
+     "from": "Rita/server/brain/ports/AlgoSolverPort.php",
+     "to": "Rita/brain/ports/AlgoSolverPort.php",
+     "zone": "ports",
+     "why": "Порты: стыки модулей по контрактам"
+    },
+    {
+     "from": "Rita/server/brain/ports/AspectPort.php",
+     "to": "Rita/brain/ports/AspectPort.php",
+     "zone": "ports",
+     "why": "Порты: стыки модулей по контрактам"
+    },
+    {
+     "from": "Rita/server/brain/ports/CodePort.php",
+     "to": "Rita/brain/ports/CodePort.php",
+     "zone": "ports",
+     "why": "Порты: стыки модулей по контрактам"
+    },
+    {
+     "from": "Rita/server/brain/ports/ComposePort.php",
+     "to": "Rita/brain/ports/ComposePort.php",
+     "zone": "ports",
+     "why": "Порты: стыки модулей по контрактам"
+    },
+    {
+     "from": "Rita/server/brain/ports/ConstructPort.php",
+     "to": "Rita/brain/ports/ConstructPort.php",
+     "zone": "ports",
+     "why": "Порты: стыки модулей по контрактам"
+    },
+    {
+     "from": "Rita/server/brain/ports/CrossPort.php",
+     "to": "Rita/brain/ports/CrossPort.php",
+     "zone": "ports",
+     "why": "Порты: стыки модулей по контрактам"
+    },
+    {
+     "from": "Rita/server/brain/ports/EvidencePort.php",
+     "to": "Rita/brain/ports/EvidencePort.php",
+     "zone": "ports",
+     "why": "Порты: стыки модулей по контрактам"
+    },
+    {
+     "from": "Rita/server/brain/ports/FormulaPort.php",
+     "to": "Rita/brain/ports/FormulaPort.php",
+     "zone": "ports",
+     "why": "Порты: стыки модулей по контрактам"
+    },
+    {
+     "from": "Rita/server/brain/ports/GamesPort.php",
+     "to": "Rita/brain/ports/GamesPort.php",
+     "zone": "ports",
+     "why": "Порты: стыки модулей по контрактам"
+    },
+    {
+     "from": "Rita/server/brain/ports/IntentPort.php",
+     "to": "Rita/brain/ports/IntentPort.php",
+     "zone": "ports",
+     "why": "Порты: стыки модулей по контрактам"
+    },
+    {
+     "from": "Rita/server/brain/ports/LearnPort.php",
+     "to": "Rita/brain/ports/LearnPort.php",
+     "zone": "ports",
+     "why": "Порты: стыки модулей по контрактам"
+    },
+    {
+     "from": "Rita/server/brain/ports/MaskPort.php",
+     "to": "Rita/brain/ports/MaskPort.php",
+     "zone": "ports",
+     "why": "Порты: стыки модулей по контрактам"
+    },
+    {
+     "from": "Rita/server/brain/ports/MindSolverPort.php",
+     "to": "Rita/brain/ports/MindSolverPort.php",
+     "zone": "ports",
+     "why": "Порты: стыки модулей по контрактам"
+    },
+    {
+     "from": "Rita/server/brain/ports/PersonMapPort.php",
+     "to": "Rita/brain/ports/PersonMapPort.php",
+     "zone": "ports",
+     "why": "Порты: стыки модулей по контрактам"
+    },
+    {
+     "from": "Rita/server/brain/ports/ProblemPort.php",
+     "to": "Rita/brain/ports/ProblemPort.php",
+     "zone": "ports",
+     "why": "Порты: стыки модулей по контрактам"
+    },
+    {
+     "from": "Rita/server/brain/ports/QualityPort.php",
+     "to": "Rita/brain/ports/QualityPort.php",
+     "zone": "ports",
+     "why": "Порты: стыки модулей по контрактам"
+    },
+    {
+     "from": "Rita/server/brain/ports/RitaPort.php",
+     "to": "Rita/brain/ports/RitaPort.php",
+     "zone": "ports",
+     "why": "Порты: стыки модулей по контрактам"
+    },
+    {
+     "from": "Rita/server/brain/ports/RitaPorts.php",
+     "to": "Rita/brain/ports/RitaPorts.php",
+     "zone": "ports",
+     "why": "Порты: стыки модулей по контрактам"
+    },
+    {
+     "from": "Rita/server/brain/ports/ScalePort.php",
+     "to": "Rita/brain/ports/ScalePort.php",
+     "zone": "ports",
+     "why": "Порты: стыки модулей по контрактам"
+    },
+    {
+     "from": "Rita/server/brain/ports/SegmentsPort.php",
+     "to": "Rita/brain/ports/SegmentsPort.php",
+     "zone": "ports",
+     "why": "Порты: стыки модулей по контрактам"
+    },
+    {
+     "from": "Rita/server/brain/ports/SentencePort.php",
+     "to": "Rita/brain/ports/SentencePort.php",
+     "zone": "ports",
+     "why": "Порты: стыки модулей по контрактам"
+    },
+    {
+     "from": "Rita/server/brain/ports/SolvePort.php",
+     "to": "Rita/brain/ports/SolvePort.php",
+     "zone": "ports",
+     "why": "Порты: стыки модулей по контрактам"
+    },
+    {
+     "from": "Rita/server/brain/ports/StagePort.php",
+     "to": "Rita/brain/ports/StagePort.php",
+     "zone": "ports",
+     "why": "Порты: стыки модулей по контрактам"
+    },
+    {
+     "from": "Rita/server/brain/ports/SyntaxPort.php",
+     "to": "Rita/brain/ports/SyntaxPort.php",
+     "zone": "ports",
+     "why": "Порты: стыки модулей по контрактам"
+    },
+    {
+     "from": "Rita/server/brain/ports/TeachPort.php",
+     "to": "Rita/brain/ports/TeachPort.php",
+     "zone": "ports",
+     "why": "Порты: стыки модулей по контрактам"
+    },
+    {
+     "from": "Rita/server/brain/ports/ThinkPort.php",
+     "to": "Rita/brain/ports/ThinkPort.php",
+     "zone": "ports",
+     "why": "Порты: стыки модулей по контрактам"
+    },
+    {
+     "from": "Rita/server/brain/ports/UtterancePort.php",
+     "to": "Rita/brain/ports/UtterancePort.php",
+     "zone": "ports",
+     "why": "Порты: стыки модулей по контрактам"
+    },
+    {
+     "from": "Rita/server/brain/ports/VectorPort.php",
+     "to": "Rita/brain/ports/VectorPort.php",
+     "zone": "ports",
+     "why": "Порты: стыки модулей по контрактам"
+    },
+    {
+     "from": "Rita/server/brain/ports/WordPort.php",
+     "to": "Rita/brain/ports/WordPort.php",
+     "zone": "ports",
+     "why": "Порты: стыки модулей по контрактам"
+    },
+    {
+     "from": "Rita/server/brain/domains/RitaDomain.php",
+     "to": "Rita/brain/competences/domains/RitaDomain.php",
+     "zone": "competences/domains",
+     "why": "Предметные области"
+    },
+    {
+     "from": "Rita/server/brain/domains/index.php",
+     "to": "Rita/brain/competences/domains/index.php",
+     "zone": "competences/domains",
+     "why": "Предметные области"
+    },
+    {
+     "from": "Rita/server/brain/domains/inner/index.php",
+     "to": "Rita/brain/competences/domains/inner/index.php",
+     "zone": "competences/domains",
+     "why": "Предметные области"
+    },
+    {
+     "from": "Rita/server/brain/domains/science/biology/index.php",
+     "to": "Rita/brain/competences/domains/science/biology/index.php",
+     "zone": "competences/domains",
+     "why": "Предметные области"
+    },
+    {
+     "from": "Rita/server/brain/domains/science/chemistry/index.php",
+     "to": "Rita/brain/competences/domains/science/chemistry/index.php",
+     "zone": "competences/domains",
+     "why": "Предметные области"
+    },
+    {
+     "from": "Rita/server/brain/domains/science/history/index.php",
+     "to": "Rita/brain/competences/domains/science/history/index.php",
+     "zone": "competences/domains",
+     "why": "Предметные области"
+    },
+    {
+     "from": "Rita/server/brain/domains/science/index.php",
+     "to": "Rita/brain/competences/domains/science/index.php",
+     "zone": "competences/domains",
+     "why": "Предметные области"
+    },
+    {
+     "from": "Rita/server/brain/domains/science/mathematics/index.php",
+     "to": "Rita/brain/competences/domains/science/mathematics/index.php",
+     "zone": "competences/domains",
+     "why": "Предметные области"
+    },
+    {
+     "from": "Rita/server/brain/domains/science/medicine/index.php",
+     "to": "Rita/brain/competences/domains/science/medicine/index.php",
+     "zone": "competences/domains",
+     "why": "Предметные области"
+    },
+    {
+     "from": "Rita/server/brain/domains/science/physics/index.php",
+     "to": "Rita/brain/competences/domains/science/physics/index.php",
+     "zone": "competences/domains",
+     "why": "Предметные области"
+    },
+    {
+     "from": "Rita/server/brain/domains/technology/index.php",
+     "to": "Rita/brain/competences/domains/technology/index.php",
+     "zone": "competences/domains",
+     "why": "Предметные области"
+    },
+    {
+     "from": "Rita/competence/code/README.md",
+     "to": "Rita/brain/competences/code/README.md",
+     "zone": "competences/code",
+     "why": "Программирование: навык-пакет со своей базой"
+    },
+    {
+     "from": "Rita/competence/code/jail.sb",
+     "to": "Rita/brain/competences/code/jail.sb",
+     "zone": "competences/code",
+     "why": "Программирование: навык-пакет со своей базой"
+    },
+    {
+     "from": "Rita/competence/code/kb/00-schema.sql",
+     "to": "Rita/brain/competences/code/kb/00-schema.sql",
+     "zone": "competences/code",
+     "why": "Программирование: навык-пакет со своей базой"
+    },
+    {
+     "from": "Rita/competence/code/kb/10-langs.sql",
+     "to": "Rita/brain/competences/code/kb/10-langs.sql",
+     "zone": "competences/code",
+     "why": "Программирование: навык-пакет со своей базой"
+    },
+    {
+     "from": "Rita/competence/code/kb/21-python.sql",
+     "to": "Rita/brain/competences/code/kb/21-python.sql",
+     "zone": "competences/code",
+     "why": "Программирование: навык-пакет со своей базой"
+    },
+    {
+     "from": "Rita/competence/code/kb/22-javascript.sql",
+     "to": "Rita/brain/competences/code/kb/22-javascript.sql",
+     "zone": "competences/code",
+     "why": "Программирование: навык-пакет со своей базой"
+    },
+    {
+     "from": "Rita/competence/code/kb/23-php.sql",
+     "to": "Rita/brain/competences/code/kb/23-php.sql",
+     "zone": "competences/code",
+     "why": "Программирование: навык-пакет со своей базой"
+    },
+    {
+     "from": "Rita/competence/code/kb/24-cpp.sql",
+     "to": "Rita/brain/competences/code/kb/24-cpp.sql",
+     "zone": "competences/code",
+     "why": "Программирование: навык-пакет со своей базой"
+    },
+    {
+     "from": "Rita/competence/code/kb/25-swift.sql",
+     "to": "Rita/brain/competences/code/kb/25-swift.sql",
+     "zone": "competences/code",
+     "why": "Программирование: навык-пакет со своей базой"
+    },
+    {
+     "from": "Rita/competence/code/kb/26-database.sql",
+     "to": "Rita/brain/competences/code/kb/26-database.sql",
+     "zone": "competences/code",
+     "why": "Программирование: навык-пакет со своей базой"
+    },
+    {
+     "from": "Rita/competence/code/kb/27-c.sql",
+     "to": "Rita/brain/competences/code/kb/27-c.sql",
+     "zone": "competences/code",
+     "why": "Программирование: навык-пакет со своей базой"
+    },
+    {
+     "from": "Rita/competence/code/kb/30-entities.sql",
+     "to": "Rita/brain/competences/code/kb/30-entities.sql",
+     "zone": "competences/code",
+     "why": "Программирование: навык-пакет со своей базой"
+    },
+    {
+     "from": "Rita/competence/code/kb/31-computing.sql",
+     "to": "Rita/brain/competences/code/kb/31-computing.sql",
+     "zone": "competences/code",
+     "why": "Программирование: навык-пакет со своей базой"
+    },
+    {
+     "from": "Rita/competence/code/kb/32-graphics3d.sql",
+     "to": "Rita/brain/competences/code/kb/32-graphics3d.sql",
+     "zone": "competences/code",
+     "why": "Программирование: навык-пакет со своей базой"
+    },
+    {
+     "from": "Rita/competence/code/kb/33-libraries.sql",
+     "to": "Rita/brain/competences/code/kb/33-libraries.sql",
+     "zone": "competences/code",
+     "why": "Программирование: навык-пакет со своей базой"
+    },
+    {
+     "from": "Rita/competence/code/kb/40-algorithms.sql",
+     "to": "Rita/brain/competences/code/kb/40-algorithms.sql",
+     "zone": "competences/code",
+     "why": "Программирование: навык-пакет со своей базой"
+    },
+    {
+     "from": "Rita/competence/code/kb/41-modules.sql",
+     "to": "Rita/brain/competences/code/kb/41-modules.sql",
+     "zone": "competences/code",
+     "why": "Программирование: навык-пакет со своей базой"
+    },
+    {
+     "from": "Rita/competence/code/kb/42-algorithms-more.sql",
+     "to": "Rita/brain/competences/code/kb/42-algorithms-more.sql",
+     "zone": "competences/code",
+     "why": "Программирование: навык-пакет со своей базой"
+    },
+    {
+     "from": "Rita/competence/code/kb/45-structures.sql",
+     "to": "Rita/brain/competences/code/kb/45-structures.sql",
+     "zone": "competences/code",
+     "why": "Программирование: навык-пакет со своей базой"
+    },
+    {
+     "from": "Rita/competence/code/kb/46-structures-more.sql",
+     "to": "Rita/brain/competences/code/kb/46-structures-more.sql",
+     "zone": "competences/code",
+     "why": "Программирование: навык-пакет со своей базой"
+    },
+    {
+     "from": "Rita/competence/code/kb/50-architectures.sql",
+     "to": "Rita/brain/competences/code/kb/50-architectures.sql",
+     "zone": "competences/code",
+     "why": "Программирование: навык-пакет со своей базой"
+    },
+    {
+     "from": "Rita/competence/code/kb/51-records-sql.sql",
+     "to": "Rita/brain/competences/code/kb/51-records-sql.sql",
+     "zone": "competences/code",
+     "why": "Программирование: навык-пакет со своей базой"
+    },
+    {
+     "from": "Rita/competence/code/kb/55-game3d.sql",
+     "to": "Rita/brain/competences/code/kb/55-game3d.sql",
+     "zone": "competences/code",
+     "why": "Программирование: навык-пакет со своей базой"
+    },
+    {
+     "from": "Rita/competence/code/kb/56-model3d.sql",
+     "to": "Rita/brain/competences/code/kb/56-model3d.sql",
+     "zone": "competences/code",
+     "why": "Программирование: навык-пакет со своей базой"
+    },
+    {
+     "from": "Rita/competence/code/kb/60-words.sql",
+     "to": "Rita/brain/competences/code/kb/60-words.sql",
+     "zone": "competences/code",
+     "why": "Программирование: навык-пакет со своей базой"
+    },
+    {
+     "from": "Rita/competence/code/kb/61-word-labels.sql",
+     "to": "Rita/brain/competences/code/kb/61-word-labels.sql",
+     "zone": "competences/code",
+     "why": "Программирование: навык-пакет со своей базой"
+    },
+    {
+     "from": "Rita/competence/code/kb/62-colors.sql",
+     "to": "Rita/brain/competences/code/kb/62-colors.sql",
+     "zone": "competences/code",
+     "why": "Программирование: навык-пакет со своей базой"
+    },
+    {
+     "from": "Rita/competence/code/kb/70-rules.sql",
+     "to": "Rita/brain/competences/code/kb/70-rules.sql",
+     "zone": "competences/code",
+     "why": "Программирование: навык-пакет со своей базой"
+    },
+    {
+     "from": "Rita/competence/code/kb/75-arch-ds1-1.sql",
+     "to": "Rita/brain/competences/code/kb/75-arch-ds1-1.sql",
+     "zone": "competences/code",
+     "why": "Программирование: навык-пакет со своей базой"
+    },
+    {
+     "from": "Rita/competence/code/src/RitaCode.php",
+     "to": "Rita/brain/competences/code/src/RitaCode.php",
+     "zone": "competences/code",
+     "why": "Программирование: навык-пакет со своей базой"
+    },
+    {
+     "from": "Rita/competence/code/src/RitaCodeCheck.php",
+     "to": "Rita/brain/competences/code/src/RitaCodeCheck.php",
+     "zone": "competences/code",
+     "why": "Программирование: навык-пакет со своей базой"
+    },
+    {
+     "from": "Rita/competence/code/src/RitaCodeEmit.php",
+     "to": "Rita/brain/competences/code/src/RitaCodeEmit.php",
+     "zone": "competences/code",
+     "why": "Программирование: навык-пакет со своей базой"
+    },
+    {
+     "from": "Rita/competence/code/src/RitaCodeLang.php",
+     "to": "Rita/brain/competences/code/src/RitaCodeLang.php",
+     "zone": "competences/code",
+     "why": "Программирование: навык-пакет со своей базой"
+    },
+    {
+     "from": "Rita/competence/code/src/RitaCodeLegacy.php",
+     "to": "Rita/brain/competences/code/src/RitaCodeLegacy.php",
+     "zone": "competences/code",
+     "why": "Программирование: навык-пакет со своей базой"
+    },
+    {
+     "from": "Rita/competence/code/src/RitaCodePlan.php",
+     "to": "Rita/brain/competences/code/src/RitaCodePlan.php",
+     "zone": "competences/code",
+     "why": "Программирование: навык-пакет со своей базой"
+    },
+    {
+     "from": "Rita/competence/code/src/RitaCodeProject.php",
+     "to": "Rita/brain/competences/code/src/RitaCodeProject.php",
+     "zone": "competences/code",
+     "why": "Программирование: навык-пакет со своей базой"
+    },
+    {
+     "from": "Rita/competence/code/src/RitaCodeStudio.php",
+     "to": "Rita/brain/competences/code/src/RitaCodeStudio.php",
+     "zone": "competences/code",
+     "why": "Программирование: навык-пакет со своей базой"
+    },
+    {
+     "from": "Rita/competence/code/src/RitaCodeUnderstand.php",
+     "to": "Rita/brain/competences/code/src/RitaCodeUnderstand.php",
+     "zone": "competences/code",
+     "why": "Программирование: навык-пакет со своей базой"
+    },
+    {
+     "from": "Rita/competence/README.md",
+     "to": "Rita/brain/competences/README.md",
+     "zone": "competences",
+     "why": "Описание навыков"
+    },
+    {
+     "from": "Rita/server/brain/RitaThink.php",
+     "to": "Rita/brain/core/RitaThink.php",
+     "zone": "core",
+     "why": "Ядро: цикл мышления, стадии, сознание, такт, реестр компетенций"
+    },
+    {
+     "from": "Rita/server/brain/RitaCore.php",
+     "to": "Rita/brain/core/RitaCore.php",
+     "zone": "core",
+     "why": "Ядро: цикл мышления, стадии, сознание, такт, реестр компетенций"
+    },
+    {
+     "from": "Rita/server/brain/RitaHeart.php",
+     "to": "Rita/brain/core/RitaHeart.php",
+     "zone": "core",
+     "why": "Ядро: цикл мышления, стадии, сознание, такт, реестр компетенций"
+    },
+    {
+     "from": "Rita/server/brain/RitaConsciousness.php",
+     "to": "Rita/brain/core/RitaConsciousness.php",
+     "zone": "core",
+     "why": "Ядро: цикл мышления, стадии, сознание, такт, реестр компетенций"
+    },
+    {
+     "from": "Rita/server/brain/RitaConsent.php",
+     "to": "Rita/brain/core/RitaConsent.php",
+     "zone": "core",
+     "why": "Ядро: цикл мышления, стадии, сознание, такт, реестр компетенций"
+    },
+    {
+     "from": "Rita/server/brain/RitaCompetence.php",
+     "to": "Rita/brain/core/RitaCompetence.php",
+     "zone": "core",
+     "why": "Ядро: цикл мышления, стадии, сознание, такт, реестр компетенций"
+    },
+    {
+     "from": "Rita/server/brain/RitaBrainMap.php",
+     "to": "Rita/brain/core/RitaBrainMap.php",
+     "zone": "core",
+     "why": "Ядро: цикл мышления, стадии, сознание, такт, реестр компетенций"
+    },
+    {
+     "from": "Rita/server/brain/RitaCell.php",
+     "to": "Rita/brain/core/RitaCell.php",
+     "zone": "core",
+     "why": "Ядро: цикл мышления, стадии, сознание, такт, реестр компетенций"
+    },
+    {
+     "from": "Rita/server/brain/mind/RitaLive.php",
+     "to": "Rita/brain/core/RitaLive.php",
+     "zone": "core",
+     "why": "Ядро: цикл мышления, стадии, сознание, такт, реестр компетенций"
+    },
+    {
+     "from": "Rita/server/brain/RitaPerceive.php",
+     "to": "Rita/brain/perception/RitaPerceive.php",
+     "zone": "perception",
+     "why": "Восприятие (сенсорные области коры): знаки и образы → единицы"
+    },
+    {
+     "from": "Rita/server/brain/RitaInput.php",
+     "to": "Rita/brain/perception/RitaInput.php",
+     "zone": "perception",
+     "why": "Восприятие (сенсорные области коры): знаки и образы → единицы"
+    },
+    {
+     "from": "Rita/server/brain/mind/RitaSee.php",
+     "to": "Rita/brain/perception/RitaSee.php",
+     "zone": "perception",
+     "why": "Восприятие (сенсорные области коры): знаки и образы → единицы"
+    },
+    {
+     "from": "Rita/server/brain/mind/RitaRecognize.php",
+     "to": "Rita/brain/perception/RitaRecognize.php",
+     "zone": "perception",
+     "why": "Восприятие (сенсорные области коры): знаки и образы → единицы"
+    },
+    {
+     "from": "Rita/server/brain/RitaSentence.php",
+     "to": "Rita/brain/language/understanding/RitaSentence.php",
+     "zone": "language/understanding",
+     "why": "Понимание речи (зона Вернике): разбор, синтаксис, смысл, суть текста"
+    },
+    {
+     "from": "Rita/server/brain/RitaParse.php",
+     "to": "Rita/brain/language/understanding/RitaParse.php",
+     "zone": "language/understanding",
+     "why": "Понимание речи (зона Вернике): разбор, синтаксис, смысл, суть текста"
+    },
+    {
+     "from": "Rita/server/brain/RitaSyntax.php",
+     "to": "Rita/brain/language/understanding/RitaSyntax.php",
+     "zone": "language/understanding",
+     "why": "Понимание речи (зона Вернике): разбор, синтаксис, смысл, суть текста"
+    },
+    {
+     "from": "Rita/server/brain/RitaComprehend.php",
+     "to": "Rita/brain/language/understanding/RitaComprehend.php",
+     "zone": "language/understanding",
+     "why": "Понимание речи (зона Вернике): разбор, синтаксис, смысл, суть текста"
+    },
+    {
+     "from": "Rita/server/brain/RitaTextEntities.php",
+     "to": "Rita/brain/language/understanding/RitaTextEntities.php",
+     "zone": "language/understanding",
+     "why": "Понимание речи (зона Вернике): разбор, синтаксис, смысл, суть текста"
+    },
+    {
+     "from": "Rita/server/brain/RitaBoard.php",
+     "to": "Rita/brain/language/understanding/RitaBoard.php",
+     "zone": "language/understanding",
+     "why": "Понимание речи (зона Вернике): разбор, синтаксис, смысл, суть текста"
+    },
+    {
+     "from": "Rita/server/brain/RitaScale.php",
+     "to": "Rita/brain/language/understanding/RitaScale.php",
+     "zone": "language/understanding",
+     "why": "Понимание речи (зона Вернике): разбор, синтаксис, смысл, суть текста"
+    },
+    {
+     "from": "Rita/server/brain/RitaConnect.php",
+     "to": "Rita/brain/language/understanding/RitaConnect.php",
+     "zone": "language/understanding",
+     "why": "Понимание речи (зона Вернике): разбор, синтаксис, смысл, суть текста"
+    },
+    {
+     "from": "Rita/server/brain/RitaCompose.php",
+     "to": "Rita/brain/language/understanding/RitaCompose.php",
+     "zone": "language/understanding",
+     "why": "Понимание речи (зона Вернике): разбор, синтаксис, смысл, суть текста"
+    },
+    {
+     "from": "Rita/server/brain/RitaExtract.php",
+     "to": "Rita/brain/language/understanding/RitaExtract.php",
+     "zone": "language/understanding",
+     "why": "Понимание речи (зона Вернике): разбор, синтаксис, смысл, суть текста"
+    },
+    {
+     "from": "Rita/server/brain/RitaRestore.php",
+     "to": "Rita/brain/language/understanding/RitaRestore.php",
+     "zone": "language/understanding",
+     "why": "Понимание речи (зона Вернике): разбор, синтаксис, смысл, суть текста"
+    },
+    {
+     "from": "Rita/server/brain/RitaRestoreCorpus.php",
+     "to": "Rita/brain/language/understanding/RitaRestoreCorpus.php",
+     "zone": "language/understanding",
+     "why": "Понимание речи (зона Вернике): разбор, синтаксис, смысл, суть текста"
+    },
+    {
+     "from": "Rita/server/brain/RitaRestoreDrill.php",
+     "to": "Rita/brain/language/understanding/RitaRestoreDrill.php",
+     "zone": "language/understanding",
+     "why": "Понимание речи (зона Вернике): разбор, синтаксис, смысл, суть текста"
+    },
+    {
+     "from": "Rita/server/brain/RitaIntentCode.php",
+     "to": "Rita/brain/language/understanding/RitaIntentCode.php",
+     "zone": "language/understanding",
+     "why": "Понимание речи (зона Вернике): разбор, синтаксис, смысл, суть текста"
+    },
+    {
+     "from": "Rita/server/brain/RitaGist.php",
+     "to": "Rita/brain/language/understanding/RitaGist.php",
+     "zone": "language/understanding",
+     "why": "Понимание речи (зона Вернике): разбор, синтаксис, смысл, суть текста"
+    },
+    {
+     "from": "Rita/server/brain/mind/RitaSense.php",
+     "to": "Rita/brain/language/understanding/RitaSense.php",
+     "zone": "language/understanding",
+     "why": "Понимание речи (зона Вернике): разбор, синтаксис, смысл, суть текста"
+    },
+    {
+     "from": "Rita/server/brain/mind/RitaMeaning.php",
+     "to": "Rita/brain/language/understanding/RitaMeaning.php",
+     "zone": "language/understanding",
+     "why": "Понимание речи (зона Вернике): разбор, синтаксис, смысл, суть текста"
+    },
+    {
+     "from": "Rita/server/brain/mind/RitaRoles.php",
+     "to": "Rita/brain/language/understanding/RitaRoles.php",
+     "zone": "language/understanding",
+     "why": "Понимание речи (зона Вернике): разбор, синтаксис, смысл, суть текста"
+    },
+    {
+     "from": "Rita/server/RitaAmbiguity.php",
+     "to": "Rita/brain/language/understanding/RitaAmbiguity.php",
+     "zone": "language/understanding",
+     "why": "Понимание речи (зона Вернике): разбор, синтаксис, смысл, суть текста"
+    },
+    {
+     "from": "Rita/server/RitaDialogue.php",
+     "to": "Rita/brain/language/understanding/RitaDialogue.php",
+     "zone": "language/understanding",
+     "why": "Понимание речи (зона Вернике): разбор, синтаксис, смысл, суть текста"
+    },
+    {
+     "from": "Rita/server/brain/RitaSpeak.php",
+     "to": "Rita/brain/language/speech/RitaSpeak.php",
+     "zone": "language/speech",
+     "why": "Порождение речи (зона Брока): реплика, ответ, рассказ"
+    },
+    {
+     "from": "Rita/server/brain/RitaUtterance.php",
+     "to": "Rita/brain/language/speech/RitaUtterance.php",
+     "zone": "language/speech",
+     "why": "Порождение речи (зона Брока): реплика, ответ, рассказ"
+    },
+    {
+     "from": "Rita/server/RitaAsk.php",
+     "to": "Rita/brain/language/speech/RitaAsk.php",
+     "zone": "language/speech",
+     "why": "Порождение речи (зона Брока): реплика, ответ, рассказ"
+    },
+    {
+     "from": "Rita/server/RitaStory.php",
+     "to": "Rita/brain/language/speech/RitaStory.php",
+     "zone": "language/speech",
+     "why": "Порождение речи (зона Брока): реплика, ответ, рассказ"
+    },
+    {
+     "from": "Rita/server/brain/RitaWorld.php",
+     "to": "Rita/brain/knowledge/world/RitaWorld.php",
+     "zone": "knowledge/world",
+     "why": "Семантическая память: граф мира, стороны явления, процессы, ценности"
+    },
+    {
+     "from": "Rita/server/brain/RitaAspect.php",
+     "to": "Rita/brain/knowledge/world/RitaAspect.php",
+     "zone": "knowledge/world",
+     "why": "Семантическая память: граф мира, стороны явления, процессы, ценности"
+    },
+    {
+     "from": "Rita/server/brain/RitaCross.php",
+     "to": "Rita/brain/knowledge/world/RitaCross.php",
+     "zone": "knowledge/world",
+     "why": "Семантическая память: граф мира, стороны явления, процессы, ценности"
+    },
+    {
+     "from": "Rita/server/brain/RitaRepr.php",
+     "to": "Rita/brain/knowledge/world/RitaRepr.php",
+     "zone": "knowledge/world",
+     "why": "Семантическая память: граф мира, стороны явления, процессы, ценности"
+    },
+    {
+     "from": "Rita/server/brain/RitaProcessAbstract.php",
+     "to": "Rita/brain/knowledge/world/RitaProcessAbstract.php",
+     "zone": "knowledge/world",
+     "why": "Семантическая память: граф мира, стороны явления, процессы, ценности"
+    },
+    {
+     "from": "Rita/server/brain/RitaArch.php",
+     "to": "Rita/brain/knowledge/world/RitaArch.php",
+     "zone": "knowledge/world",
+     "why": "Семантическая память: граф мира, стороны явления, процессы, ценности"
+    },
+    {
+     "from": "Rita/server/brain/RitaSelf.php",
+     "to": "Rita/brain/knowledge/world/RitaSelf.php",
+     "zone": "knowledge/world",
+     "why": "Семантическая память: граф мира, стороны явления, процессы, ценности"
+    },
+    {
+     "from": "Rita/server/brain/RitaValues.php",
+     "to": "Rita/brain/knowledge/world/RitaValues.php",
+     "zone": "knowledge/world",
+     "why": "Семантическая память: граф мира, стороны явления, процессы, ценности"
+    },
+    {
+     "from": "Rita/server/brain/RitaActivation.php",
+     "to": "Rita/brain/knowledge/world/RitaActivation.php",
+     "zone": "knowledge/world",
+     "why": "Семантическая память: граф мира, стороны явления, процессы, ценности"
+    },
+    {
+     "from": "Rita/server/brain/mind/RitaLineage.php",
+     "to": "Rita/brain/knowledge/world/RitaLineage.php",
+     "zone": "knowledge/world",
+     "why": "Семантическая память: граф мира, стороны явления, процессы, ценности"
+    },
+    {
+     "from": "Rita/server/brain/mind/RitaMeasure.php",
+     "to": "Rita/brain/knowledge/world/RitaMeasure.php",
+     "zone": "knowledge/world",
+     "why": "Семантическая память: граф мира, стороны явления, процессы, ценности"
+    },
+    {
+     "from": "Rita/server/RitaGraph.php",
+     "to": "Rita/brain/knowledge/world/RitaGraph.php",
+     "zone": "knowledge/world",
+     "why": "Семантическая память: граф мира, стороны явления, процессы, ценности"
+    },
+    {
+     "from": "Rita/server/brain/RitaWord.php",
+     "to": "Rita/brain/knowledge/lexicon/RitaWord.php",
+     "zone": "knowledge/lexicon",
+     "why": "Ментальный лексикон: слово, словообразование, признак"
+    },
+    {
+     "from": "Rita/server/brain/RitaAdjective.php",
+     "to": "Rita/brain/knowledge/lexicon/RitaAdjective.php",
+     "zone": "knowledge/lexicon",
+     "why": "Ментальный лексикон: слово, словообразование, признак"
+    },
+    {
+     "from": "Rita/server/brain/RitaDerive.php",
+     "to": "Rita/brain/knowledge/lexicon/RitaDerive.php",
+     "zone": "knowledge/lexicon",
+     "why": "Ментальный лексикон: слово, словообразование, признак"
+    },
+    {
+     "from": "Rita/server/RitaMorph.php",
+     "to": "Rita/brain/knowledge/lexicon/RitaMorph.php",
+     "zone": "knowledge/lexicon",
+     "why": "Ментальный лексикон: слово, словообразование, признак"
+    },
+    {
+     "from": "Rita/server/brain/RitaBranch.php",
+     "to": "Rita/brain/knowledge/rules/RitaBranch.php",
+     "zone": "knowledge/rules",
+     "why": "Процедурное знание: таблицы ветвлений, вывод, правила, машина программ"
+    },
+    {
+     "from": "Rita/server/brain/RitaInfer.php",
+     "to": "Rita/brain/knowledge/rules/RitaInfer.php",
+     "zone": "knowledge/rules",
+     "why": "Процедурное знание: таблицы ветвлений, вывод, правила, машина программ"
+    },
+    {
+     "from": "Rita/server/brain/RitaKinds.php",
+     "to": "Rita/brain/knowledge/rules/RitaKinds.php",
+     "zone": "knowledge/rules",
+     "why": "Процедурное знание: таблицы ветвлений, вывод, правила, машина программ"
+    },
+    {
+     "from": "Rita/server/brain/RitaMachine.php",
+     "to": "Rita/brain/knowledge/rules/RitaMachine.php",
+     "zone": "knowledge/rules",
+     "why": "Процедурное знание: таблицы ветвлений, вывод, правила, машина программ"
+    },
+    {
+     "from": "Rita/server/brain/RitaMachineText.php",
+     "to": "Rita/brain/knowledge/rules/RitaMachineText.php",
+     "zone": "knowledge/rules",
+     "why": "Процедурное знание: таблицы ветвлений, вывод, правила, машина программ"
+    },
+    {
+     "from": "Rita/server/brain/RitaRuleChain.php",
+     "to": "Rita/brain/knowledge/rules/RitaRuleChain.php",
+     "zone": "knowledge/rules",
+     "why": "Процедурное знание: таблицы ветвлений, вывод, правила, машина программ"
+    },
+    {
+     "from": "Rita/server/RitaInference.php",
+     "to": "Rita/brain/knowledge/rules/RitaInference.php",
+     "zone": "knowledge/rules",
+     "why": "Процедурное знание: таблицы ветвлений, вывод, правила, машина программ"
+    },
+    {
+     "from": "Rita/server/RitaExpression.php",
+     "to": "Rita/brain/knowledge/rules/RitaExpression.php",
+     "zone": "knowledge/rules",
+     "why": "Процедурное знание: таблицы ветвлений, вывод, правила, машина программ"
+    },
+    {
+     "from": "Rita/server/RitaAlgorithms.php",
+     "to": "Rita/brain/knowledge/registry/RitaAlgorithms.php",
+     "zone": "knowledge/registry",
+     "why": "Реестр алгоритмов и версий: кандидат → проверка → активный"
+    },
+    {
+     "from": "Rita/server/RitaAlgorithmCatalog.php",
+     "to": "Rita/brain/knowledge/registry/RitaAlgorithmCatalog.php",
+     "zone": "knowledge/registry",
+     "why": "Реестр алгоритмов и версий: кандидат → проверка → активный"
+    },
+    {
+     "from": "Rita/server/RitaRegistry.php",
+     "to": "Rita/brain/knowledge/registry/RitaRegistry.php",
+     "zone": "knowledge/registry",
+     "why": "Реестр алгоритмов и версий: кандидат → проверка → активный"
+    },
+    {
+     "from": "Rita/server/RitaVersions.php",
+     "to": "Rita/brain/knowledge/registry/RitaVersions.php",
+     "zone": "knowledge/registry",
+     "why": "Реестр алгоритмов и версий: кандидат → проверка → активный"
+    },
+    {
+     "from": "Rita/server/RitaCandidateValidator.php",
+     "to": "Rita/brain/knowledge/registry/RitaCandidateValidator.php",
+     "zone": "knowledge/registry",
+     "why": "Реестр алгоритмов и версий: кандидат → проверка → активный"
+    },
+    {
+     "from": "Rita/server/RitaDependencyGraph.php",
+     "to": "Rita/brain/knowledge/registry/RitaDependencyGraph.php",
+     "zone": "knowledge/registry",
+     "why": "Реестр алгоритмов и версий: кандидат → проверка → активный"
+    },
+    {
+     "from": "Rita/server/RitaExamples.php",
+     "to": "Rita/brain/knowledge/registry/RitaExamples.php",
+     "zone": "knowledge/registry",
+     "why": "Реестр алгоритмов и версий: кандидат → проверка → активный"
+    },
+    {
+     "from": "Rita/server/RitaIntegrity.php",
+     "to": "Rita/brain/knowledge/registry/RitaIntegrity.php",
+     "zone": "knowledge/registry",
+     "why": "Реестр алгоритмов и версий: кандидат → проверка → активный"
+    },
+    {
+     "from": "Rita/server/RitaHealth.php",
+     "to": "Rita/brain/knowledge/registry/RitaHealth.php",
+     "zone": "knowledge/registry",
+     "why": "Реестр алгоритмов и версий: кандидат → проверка → активный"
+    },
+    {
+     "from": "Rita/server/RitaDrift.php",
+     "to": "Rita/brain/knowledge/registry/RitaDrift.php",
+     "zone": "knowledge/registry",
+     "why": "Реестр алгоритмов и версий: кандидат → проверка → активный"
+    },
+    {
+     "from": "Rita/server/RitaTransfer.php",
+     "to": "Rita/brain/knowledge/registry/RitaTransfer.php",
+     "zone": "knowledge/registry",
+     "why": "Реестр алгоритмов и версий: кандидат → проверка → активный"
+    },
+    {
+     "from": "Rita/server/RitaBulk.php",
+     "to": "Rita/brain/knowledge/registry/RitaBulk.php",
+     "zone": "knowledge/registry",
+     "why": "Реестр алгоритмов и версий: кандидат → проверка → активный"
+    },
+    {
+     "from": "Rita/server/RitaDrafts.php",
+     "to": "Rita/brain/knowledge/registry/RitaDrafts.php",
+     "zone": "knowledge/registry",
+     "why": "Реестр алгоритмов и версий: кандидат → проверка → активный"
+    },
+    {
+     "from": "Rita/server/brain/RitaLearn.php",
+     "to": "Rita/brain/learning/RitaLearn.php",
+     "zone": "learning",
+     "why": "Обучение: в разговоре, по книгам, самообучение, учитель и ученик"
+    },
+    {
+     "from": "Rita/server/brain/RitaSelfLearn.php",
+     "to": "Rita/brain/learning/RitaSelfLearn.php",
+     "zone": "learning",
+     "why": "Обучение: в разговоре, по книгам, самообучение, учитель и ученик"
+    },
+    {
+     "from": "Rita/server/brain/RitaRead.php",
+     "to": "Rita/brain/learning/RitaRead.php",
+     "zone": "learning",
+     "why": "Обучение: в разговоре, по книгам, самообучение, учитель и ученик"
+    },
+    {
+     "from": "Rita/server/brain/RitaSort.php",
+     "to": "Rita/brain/learning/RitaSort.php",
+     "zone": "learning",
+     "why": "Обучение: в разговоре, по книгам, самообучение, учитель и ученик"
+    },
+    {
+     "from": "Rita/server/brain/RitaStage.php",
+     "to": "Rita/brain/learning/RitaStage.php",
+     "zone": "learning",
+     "why": "Обучение: в разговоре, по книгам, самообучение, учитель и ученик"
+    },
+    {
+     "from": "Rita/server/brain/RitaTeacherCheck.php",
+     "to": "Rita/brain/learning/RitaTeacherCheck.php",
+     "zone": "learning",
+     "why": "Обучение: в разговоре, по книгам, самообучение, учитель и ученик"
+    },
+    {
+     "from": "Rita/server/brain/RitaQuiz.php",
+     "to": "Rita/brain/learning/RitaQuiz.php",
+     "zone": "learning",
+     "why": "Обучение: в разговоре, по книгам, самообучение, учитель и ученик"
+    },
+    {
+     "from": "Rita/server/brain/RitaCurious.php",
+     "to": "Rita/brain/learning/RitaCurious.php",
+     "zone": "learning",
+     "why": "Обучение: в разговоре, по книгам, самообучение, учитель и ученик"
+    },
+    {
+     "from": "Rita/server/brain/RitaAlgoLearn.php",
+     "to": "Rita/brain/learning/RitaAlgoLearn.php",
+     "zone": "learning",
+     "why": "Обучение: в разговоре, по книгам, самообучение, учитель и ученик"
+    },
+    {
+     "from": "Rita/server/brain/RitaJudgeLearn.php",
+     "to": "Rita/brain/learning/RitaJudgeLearn.php",
+     "zone": "learning",
+     "why": "Обучение: в разговоре, по книгам, самообучение, учитель и ученик"
+    },
+    {
+     "from": "Rita/server/brain/mind/RitaTeach.php",
+     "to": "Rita/brain/learning/RitaTeach.php",
+     "zone": "learning",
+     "why": "Обучение: в разговоре, по книгам, самообучение, учитель и ученик"
+    },
+    {
+     "from": "Rita/server/RitaMind.php",
+     "to": "Rita/brain/learning/RitaMind.php",
+     "zone": "learning",
+     "why": "Обучение: в разговоре, по книгам, самообучение, учитель и ученик"
+    },
+    {
+     "from": "Rita/server/brain/RitaEvidence.php",
+     "to": "Rita/brain/learning/weights/RitaEvidence.php",
+     "zone": "learning/weights",
+     "why": "Пластичность: веса-доказательства, векторы, внимание, предсказание"
+    },
+    {
+     "from": "Rita/server/brain/RitaVector.php",
+     "to": "Rita/brain/learning/weights/RitaVector.php",
+     "zone": "learning/weights",
+     "why": "Пластичность: веса-доказательства, векторы, внимание, предсказание"
+    },
+    {
+     "from": "Rita/server/brain/RitaMask.php",
+     "to": "Rita/brain/learning/weights/RitaMask.php",
+     "zone": "learning/weights",
+     "why": "Пластичность: веса-доказательства, векторы, внимание, предсказание"
+    },
+    {
+     "from": "Rita/server/brain/RitaPredict.php",
+     "to": "Rita/brain/learning/weights/RitaPredict.php",
+     "zone": "learning/weights",
+     "why": "Пластичность: веса-доказательства, векторы, внимание, предсказание"
+    },
+    {
+     "from": "Rita/server/brain/RitaGuess.php",
+     "to": "Rita/brain/learning/weights/RitaGuess.php",
+     "zone": "learning/weights",
+     "why": "Пластичность: веса-доказательства, векторы, внимание, предсказание"
+    },
+    {
+     "from": "Rita/server/brain/RitaLearnStep.php",
+     "to": "Rita/brain/learning/weights/RitaLearnStep.php",
+     "zone": "learning/weights",
+     "why": "Пластичность: веса-доказательства, векторы, внимание, предсказание"
+    },
+    {
+     "from": "Rita/server/brain/RitaIntent.php",
+     "to": "Rita/brain/learning/weights/RitaIntent.php",
+     "zone": "learning/weights",
+     "why": "Пластичность: веса-доказательства, векторы, внимание, предсказание"
+    },
+    {
+     "from": "Rita/server/brain/RitaPurpose.php",
+     "to": "Rita/brain/reasoning/RitaPurpose.php",
+     "zone": "reasoning",
+     "why": "Рассуждение (префронтальная кора): вывод, план, цель, причина, системы"
+    },
+    {
+     "from": "Rita/server/brain/RitaMotive.php",
+     "to": "Rita/brain/reasoning/RitaMotive.php",
+     "zone": "reasoning",
+     "why": "Рассуждение (префронтальная кора): вывод, план, цель, причина, системы"
+    },
+    {
+     "from": "Rita/server/brain/RitaProblem.php",
+     "to": "Rita/brain/reasoning/RitaProblem.php",
+     "zone": "reasoning",
+     "why": "Рассуждение (префронтальная кора): вывод, план, цель, причина, системы"
+    },
+    {
+     "from": "Rita/server/brain/RitaPersonMap.php",
+     "to": "Rita/brain/reasoning/RitaPersonMap.php",
+     "zone": "reasoning",
+     "why": "Рассуждение (префронтальная кора): вывод, план, цель, причина, системы"
+    },
+    {
+     "from": "Rita/server/brain/RitaQuality.php",
+     "to": "Rita/brain/reasoning/RitaQuality.php",
+     "zone": "reasoning",
+     "why": "Рассуждение (префронтальная кора): вывод, план, цель, причина, системы"
+    },
+    {
+     "from": "Rita/server/brain/mind/RitaDeduce.php",
+     "to": "Rita/brain/reasoning/RitaDeduce.php",
+     "zone": "reasoning",
+     "why": "Рассуждение (префронтальная кора): вывод, план, цель, причина, системы"
+    },
+    {
+     "from": "Rita/server/brain/mind/RitaDepth.php",
+     "to": "Rita/brain/reasoning/RitaDepth.php",
+     "zone": "reasoning",
+     "why": "Рассуждение (префронтальная кора): вывод, план, цель, причина, системы"
+    },
+    {
+     "from": "Rita/server/brain/mind/RitaIntuition.php",
+     "to": "Rita/brain/reasoning/RitaIntuition.php",
+     "zone": "reasoning",
+     "why": "Рассуждение (префронтальная кора): вывод, план, цель, причина, системы"
+    },
+    {
+     "from": "Rita/server/brain/mind/RitaPlanner.php",
+     "to": "Rita/brain/reasoning/RitaPlanner.php",
+     "zone": "reasoning",
+     "why": "Рассуждение (префронтальная кора): вывод, план, цель, причина, системы"
+    },
+    {
+     "from": "Rita/server/brain/mind/RitaReflect.php",
+     "to": "Rita/brain/reasoning/RitaReflect.php",
+     "zone": "reasoning",
+     "why": "Рассуждение (префронтальная кора): вывод, план, цель, причина, системы"
+    },
+    {
+     "from": "Rita/server/brain/mind/RitaWeakness.php",
+     "to": "Rita/brain/reasoning/RitaWeakness.php",
+     "zone": "reasoning",
+     "why": "Рассуждение (префронтальная кора): вывод, план, цель, причина, системы"
+    },
+    {
+     "from": "Rita/server/brain/mind/RitaRings.php",
+     "to": "Rita/brain/reasoning/RitaRings.php",
+     "zone": "reasoning",
+     "why": "Рассуждение (префронтальная кора): вывод, план, цель, причина, системы"
+    },
+    {
+     "from": "Rita/server/brain/mind/RitaDecompose.php",
+     "to": "Rita/brain/reasoning/RitaDecompose.php",
+     "zone": "reasoning",
+     "why": "Рассуждение (префронтальная кора): вывод, план, цель, причина, системы"
+    },
+    {
+     "from": "Rita/server/brain/mind/RitaMechanism.php",
+     "to": "Rita/brain/reasoning/RitaMechanism.php",
+     "zone": "reasoning",
+     "why": "Рассуждение (префронтальная кора): вывод, план, цель, причина, системы"
+    },
+    {
+     "from": "Rita/server/brain/mind/RitaSystem.php",
+     "to": "Rita/brain/reasoning/RitaSystem.php",
+     "zone": "reasoning",
+     "why": "Рассуждение (префронтальная кора): вывод, план, цель, причина, системы"
+    },
+    {
+     "from": "Rita/server/brain/mind/RitaRemove.php",
+     "to": "Rita/brain/reasoning/RitaRemove.php",
+     "zone": "reasoning",
+     "why": "Рассуждение (префронтальная кора): вывод, план, цель, причина, системы"
+    },
+    {
+     "from": "Rita/server/RitaReason.php",
+     "to": "Rita/brain/reasoning/RitaReason.php",
+     "zone": "reasoning",
+     "why": "Рассуждение (префронтальная кора): вывод, план, цель, причина, системы"
+    },
+    {
+     "from": "Rita/server/RitaChain.php",
+     "to": "Rita/brain/reasoning/RitaChain.php",
+     "zone": "reasoning",
+     "why": "Рассуждение (префронтальная кора): вывод, план, цель, причина, системы"
+    },
+    {
+     "from": "Rita/server/RitaAssociation.php",
+     "to": "Rita/brain/reasoning/RitaAssociation.php",
+     "zone": "reasoning",
+     "why": "Рассуждение (префронтальная кора): вывод, план, цель, причина, системы"
+    },
+    {
+     "from": "Rita/server/RitaCreation.php",
+     "to": "Rita/brain/reasoning/RitaCreation.php",
+     "zone": "reasoning",
+     "why": "Рассуждение (префронтальная кора): вывод, план, цель, причина, системы"
+    },
+    {
+     "from": "Rita/server/brain/RitaScene.php",
+     "to": "Rita/brain/imagination/RitaScene.php",
+     "zone": "imagination",
+     "why": "Воображение: образ, сцена, плеер процессов, динамика"
+    },
+    {
+     "from": "Rita/server/brain/RitaSceneBuild.php",
+     "to": "Rita/brain/imagination/RitaSceneBuild.php",
+     "zone": "imagination",
+     "why": "Воображение: образ, сцена, плеер процессов, динамика"
+    },
+    {
+     "from": "Rita/server/brain/RitaProcessScene.php",
+     "to": "Rita/brain/imagination/RitaProcessScene.php",
+     "zone": "imagination",
+     "why": "Воображение: образ, сцена, плеер процессов, динамика"
+    },
+    {
+     "from": "Rita/server/brain/RitaDynamics.php",
+     "to": "Rita/brain/imagination/RitaDynamics.php",
+     "zone": "imagination",
+     "why": "Воображение: образ, сцена, плеер процессов, динамика"
+    },
+    {
+     "from": "Rita/server/brain/mind/RitaImagine.php",
+     "to": "Rita/brain/imagination/RitaImagine.php",
+     "zone": "imagination",
+     "why": "Воображение: образ, сцена, плеер процессов, динамика"
+    },
+    {
+     "from": "Rita/server/brain/mind/RitaShapeCore.php",
+     "to": "Rita/brain/imagination/RitaShapeCore.php",
+     "zone": "imagination",
+     "why": "Воображение: образ, сцена, плеер процессов, динамика"
+    },
+    {
+     "from": "Rita/server/brain/mind/RitaPlayer.php",
+     "to": "Rita/brain/imagination/RitaPlayer.php",
+     "zone": "imagination",
+     "why": "Воображение: образ, сцена, плеер процессов, динамика"
+    },
+    {
+     "from": "Rita/server/brain/mind/RitaTransform.php",
+     "to": "Rita/brain/imagination/RitaTransform.php",
+     "zone": "imagination",
+     "why": "Воображение: образ, сцена, плеер процессов, динамика"
+    },
+    {
+     "from": "Rita/server/brain/RitaAlgebra.php",
+     "to": "Rita/brain/competences/math/RitaAlgebra.php",
+     "zone": "competences/math",
+     "why": "Математика: уравнения, анализ, геометрия, развёрнутое решение"
+    },
+    {
+     "from": "Rita/server/brain/RitaSolution.php",
+     "to": "Rita/brain/competences/math/RitaSolution.php",
+     "zone": "competences/math",
+     "why": "Математика: уравнения, анализ, геометрия, развёрнутое решение"
+    },
+    {
+     "from": "Rita/server/brain/RitaReview.php",
+     "to": "Rita/brain/competences/math/RitaReview.php",
+     "zone": "competences/math",
+     "why": "Математика: уравнения, анализ, геометрия, развёрнутое решение"
+    },
+    {
+     "from": "Rita/server/brain/mind/RitaCalc.php",
+     "to": "Rita/brain/competences/math/RitaCalc.php",
+     "zone": "competences/math",
+     "why": "Математика: уравнения, анализ, геометрия, развёрнутое решение"
+    },
+    {
+     "from": "Rita/server/brain/mind/RitaCalculus.php",
+     "to": "Rita/brain/competences/math/RitaCalculus.php",
+     "zone": "competences/math",
+     "why": "Математика: уравнения, анализ, геометрия, развёрнутое решение"
+    },
+    {
+     "from": "Rita/server/brain/mind/RitaDiscrete.php",
+     "to": "Rita/brain/competences/math/RitaDiscrete.php",
+     "zone": "competences/math",
+     "why": "Математика: уравнения, анализ, геометрия, развёрнутое решение"
+    },
+    {
+     "from": "Rita/server/brain/mind/RitaEquation.php",
+     "to": "Rita/brain/competences/math/RitaEquation.php",
+     "zone": "competences/math",
+     "why": "Математика: уравнения, анализ, геометрия, развёрнутое решение"
+    },
+    {
+     "from": "Rita/server/brain/mind/RitaGeometry.php",
+     "to": "Rita/brain/competences/math/RitaGeometry.php",
+     "zone": "competences/math",
+     "why": "Математика: уравнения, анализ, геометрия, развёрнутое решение"
+    },
+    {
+     "from": "Rita/server/brain/mind/RitaMathAlgo.php",
+     "to": "Rita/brain/competences/math/RitaMathAlgo.php",
+     "zone": "competences/math",
+     "why": "Математика: уравнения, анализ, геометрия, развёрнутое решение"
+    },
+    {
+     "from": "Rita/server/brain/mind/RitaMathMind.php",
+     "to": "Rita/brain/competences/math/RitaMathMind.php",
+     "zone": "competences/math",
+     "why": "Математика: уравнения, анализ, геометрия, развёрнутое решение"
+    },
+    {
+     "from": "Rita/server/RitaMath.php",
+     "to": "Rita/brain/competences/math/RitaMath.php",
+     "zone": "competences/math",
+     "why": "Математика: уравнения, анализ, геометрия, развёрнутое решение"
+    },
+    {
+     "from": "Rita/server/RitaSolve.php",
+     "to": "Rita/brain/competences/math/RitaSolve.php",
+     "zone": "competences/math",
+     "why": "Математика: уравнения, анализ, геометрия, развёрнутое решение"
+    },
+    {
+     "from": "Rita/server/brain/mind/RitaPhysics.php",
+     "to": "Rita/brain/competences/physics/RitaPhysics.php",
+     "zone": "competences/physics",
+     "why": "Физика школьного курса"
+    },
+    {
+     "from": "Rita/server/RitaEngineer.php",
+     "to": "Rita/brain/competences/engineering/RitaEngineer.php",
+     "zone": "competences/engineering",
+     "why": "Инженерное заключение по правилам"
+    },
+    {
+     "from": "Rita/server/brain/RitaCrossword.php",
+     "to": "Rita/brain/competences/games/RitaCrossword.php",
+     "zone": "competences/games",
+     "why": "Игры и незнакомые среды: Рита строит алгоритм сама"
+    },
+    {
+     "from": "Rita/server/brain/games/RitaChess.php",
+     "to": "Rita/brain/competences/games/RitaChess.php",
+     "zone": "competences/games",
+     "why": "Игры и незнакомые среды: Рита строит алгоритм сама"
+    },
+    {
+     "from": "Rita/server/brain/games/RitaLander.php",
+     "to": "Rita/brain/competences/games/RitaLander.php",
+     "zone": "competences/games",
+     "why": "Игры и незнакомые среды: Рита строит алгоритм сама"
+    },
+    {
+     "from": "Rita/server/brain/games/RitaTennis.php",
+     "to": "Rita/brain/competences/games/RitaTennis.php",
+     "zone": "competences/games",
+     "why": "Игры и незнакомые среды: Рита строит алгоритм сама"
+    },
+    {
+     "from": "Rita/server/brain/games/RitaWorlds.php",
+     "to": "Rita/brain/competences/games/RitaWorlds.php",
+     "zone": "competences/games",
+     "why": "Игры и незнакомые среды: Рита строит алгоритм сама"
+    },
+    {
+     "from": "Rita/server/brain/RitaMemory.php",
+     "to": "Rita/brain/infra/RitaMemory.php",
+     "zone": "infra",
+     "why": "Инфраструктура: хранилище SQL, след, синхронизация, контракты, настройки, поставщики моделей"
+    },
+    {
+     "from": "Rita/server/brain/RitaTrace.php",
+     "to": "Rita/brain/infra/RitaTrace.php",
+     "zone": "infra",
+     "why": "Инфраструктура: хранилище SQL, след, синхронизация, контракты, настройки, поставщики моделей"
+    },
+    {
+     "from": "Rita/server/brain/RitaSync.php",
+     "to": "Rita/brain/infra/RitaSync.php",
+     "zone": "infra",
+     "why": "Инфраструктура: хранилище SQL, след, синхронизация, контракты, настройки, поставщики моделей"
+    },
+    {
+     "from": "Rita/server/brain/RitaContract.php",
+     "to": "Rita/brain/infra/RitaContract.php",
+     "zone": "infra",
+     "why": "Инфраструктура: хранилище SQL, след, синхронизация, контракты, настройки, поставщики моделей"
+    },
+    {
+     "from": "Rita/server/brain/RitaMachineDb.php",
+     "to": "Rita/brain/infra/RitaMachineDb.php",
+     "zone": "infra",
+     "why": "Инфраструктура: хранилище SQL, след, синхронизация, контракты, настройки, поставщики моделей"
+    },
+    {
+     "from": "Rita/server/RitaSchema.php",
+     "to": "Rita/brain/infra/RitaSchema.php",
+     "zone": "infra",
+     "why": "Инфраструктура: хранилище SQL, след, синхронизация, контракты, настройки, поставщики моделей"
+    },
+    {
+     "from": "Rita/server/RitaSecrets.php",
+     "to": "Rita/brain/infra/RitaSecrets.php",
+     "zone": "infra",
+     "why": "Инфраструктура: хранилище SQL, след, синхронизация, контракты, настройки, поставщики моделей"
+    },
+    {
+     "from": "Rita/server/RitaSettings.php",
+     "to": "Rita/brain/infra/RitaSettings.php",
+     "zone": "infra",
+     "why": "Инфраструктура: хранилище SQL, след, синхронизация, контракты, настройки, поставщики моделей"
+    },
+    {
+     "from": "Rita/server/RitaSnapshot.php",
+     "to": "Rita/brain/infra/RitaSnapshot.php",
+     "zone": "infra",
+     "why": "Инфраструктура: хранилище SQL, след, синхронизация, контракты, настройки, поставщики моделей"
+    },
+    {
+     "from": "Rita/server/RitaAudit.php",
+     "to": "Rita/brain/infra/RitaAudit.php",
+     "zone": "infra",
+     "why": "Инфраструктура: хранилище SQL, след, синхронизация, контракты, настройки, поставщики моделей"
+    },
+    {
+     "from": "Rita/server/RitaErrors.php",
+     "to": "Rita/brain/infra/RitaErrors.php",
+     "zone": "infra",
+     "why": "Инфраструктура: хранилище SQL, след, синхронизация, контракты, настройки, поставщики моделей"
+    },
+    {
+     "from": "Rita/server/RitaModel.php",
+     "to": "Rita/brain/infra/RitaModel.php",
+     "zone": "infra",
+     "why": "Инфраструктура: хранилище SQL, след, синхронизация, контракты, настройки, поставщики моделей"
+    },
+    {
+     "from": "Rita/server/RitaAccess.php",
+     "to": "Rita/brain/infra/RitaAccess.php",
+     "zone": "infra",
+     "why": "Инфраструктура: хранилище SQL, след, синхронизация, контракты, настройки, поставщики моделей"
+    },
+    {
+     "from": "Rita/server/RitaMirrorAccess.php",
+     "to": "Rita/brain/infra/mirror/RitaMirrorAccess.php",
+     "zone": "infra/mirror",
+     "why": "Зеркало и резервные копии базы"
+    },
+    {
+     "from": "Rita/server/RitaMirrorAlgorithmRestore.php",
+     "to": "Rita/brain/infra/mirror/RitaMirrorAlgorithmRestore.php",
+     "zone": "infra/mirror",
+     "why": "Зеркало и резервные копии базы"
+    },
+    {
+     "from": "Rita/server/RitaMirrorAlgorithms.php",
+     "to": "Rita/brain/infra/mirror/RitaMirrorAlgorithms.php",
+     "zone": "infra/mirror",
+     "why": "Зеркало и резервные копии базы"
+    },
+    {
+     "from": "Rita/server/RitaMirrorArtifacts.php",
+     "to": "Rita/brain/infra/mirror/RitaMirrorArtifacts.php",
+     "zone": "infra/mirror",
+     "why": "Зеркало и резервные копии базы"
+    },
+    {
+     "from": "Rita/server/RitaMirrorBackup.php",
+     "to": "Rita/brain/infra/mirror/RitaMirrorBackup.php",
+     "zone": "infra/mirror",
+     "why": "Зеркало и резервные копии базы"
+    },
+    {
+     "from": "Rita/server/RitaMirrorBootstrap.php",
+     "to": "Rita/brain/infra/mirror/RitaMirrorBootstrap.php",
+     "zone": "infra/mirror",
+     "why": "Зеркало и резервные копии базы"
+    },
+    {
+     "from": "Rita/server/RitaMirrorBudget.php",
+     "to": "Rita/brain/infra/mirror/RitaMirrorBudget.php",
+     "zone": "infra/mirror",
+     "why": "Зеркало и резервные копии базы"
+    },
+    {
+     "from": "Rita/server/RitaMirrorCanonical.php",
+     "to": "Rita/brain/infra/mirror/RitaMirrorCanonical.php",
+     "zone": "infra/mirror",
+     "why": "Зеркало и резервные копии базы"
+    },
+    {
+     "from": "Rita/server/RitaMirrorCipher.php",
+     "to": "Rita/brain/infra/mirror/RitaMirrorCipher.php",
+     "zone": "infra/mirror",
+     "why": "Зеркало и резервные копии базы"
+    },
+    {
+     "from": "Rita/server/RitaMirrorCrossDb.php",
+     "to": "Rita/brain/infra/mirror/RitaMirrorCrossDb.php",
+     "zone": "infra/mirror",
+     "why": "Зеркало и резервные копии базы"
+    },
+    {
+     "from": "Rita/server/RitaMirrorExport.php",
+     "to": "Rita/brain/infra/mirror/RitaMirrorExport.php",
+     "zone": "infra/mirror",
+     "why": "Зеркало и резервные копии базы"
+    },
+    {
+     "from": "Rita/server/RitaMirrorFaultDrill.php",
+     "to": "Rita/brain/infra/mirror/RitaMirrorFaultDrill.php",
+     "zone": "infra/mirror",
+     "why": "Зеркало и резервные копии базы"
+    },
+    {
+     "from": "Rita/server/RitaMirrorJournal.php",
+     "to": "Rita/brain/infra/mirror/RitaMirrorJournal.php",
+     "zone": "infra/mirror",
+     "why": "Зеркало и резервные копии базы"
+    },
+    {
+     "from": "Rita/server/RitaMirrorMask.php",
+     "to": "Rita/brain/infra/mirror/RitaMirrorMask.php",
+     "zone": "infra/mirror",
+     "why": "Зеркало и резервные копии базы"
+    },
+    {
+     "from": "Rita/server/RitaMirrorMetrics.php",
+     "to": "Rita/brain/infra/mirror/RitaMirrorMetrics.php",
+     "zone": "infra/mirror",
+     "why": "Зеркало и резервные копии базы"
+    },
+    {
+     "from": "Rita/server/RitaMirrorMismatchReport.php",
+     "to": "Rita/brain/infra/mirror/RitaMirrorMismatchReport.php",
+     "zone": "infra/mirror",
+     "why": "Зеркало и резервные копии базы"
+    },
+    {
+     "from": "Rita/server/RitaMirrorPointRestore.php",
+     "to": "Rita/brain/infra/mirror/RitaMirrorPointRestore.php",
+     "zone": "infra/mirror",
+     "why": "Зеркало и резервные копии базы"
+    },
+    {
+     "from": "Rita/server/RitaMirrorQuarantine.php",
+     "to": "Rita/brain/infra/mirror/RitaMirrorQuarantine.php",
+     "zone": "infra/mirror",
+     "why": "Зеркало и резервные копии базы"
+    },
+    {
+     "from": "Rita/server/RitaMirrorQuorum.php",
+     "to": "Rita/brain/infra/mirror/RitaMirrorQuorum.php",
+     "zone": "infra/mirror",
+     "why": "Зеркало и резервные копии базы"
+    },
+    {
+     "from": "Rita/server/RitaMirrorRestore.php",
+     "to": "Rita/brain/infra/mirror/RitaMirrorRestore.php",
+     "zone": "infra/mirror",
+     "why": "Зеркало и резервные копии базы"
+    },
+    {
+     "from": "Rita/server/RitaMirrorRestoreDrill.php",
+     "to": "Rita/brain/infra/mirror/RitaMirrorRestoreDrill.php",
+     "zone": "infra/mirror",
+     "why": "Зеркало и резервные копии базы"
+    },
+    {
+     "from": "Rita/server/RitaMirrorRetention.php",
+     "to": "Rita/brain/infra/mirror/RitaMirrorRetention.php",
+     "zone": "infra/mirror",
+     "why": "Зеркало и резервные копии базы"
+    },
+    {
+     "from": "Rita/server/RitaMirrorSampledVerify.php",
+     "to": "Rita/brain/infra/mirror/RitaMirrorSampledVerify.php",
+     "zone": "infra/mirror",
+     "why": "Зеркало и резервные копии базы"
+    },
+    {
+     "from": "Rita/server/RitaMirrorScheduleTarget.php",
+     "to": "Rita/brain/infra/mirror/RitaMirrorScheduleTarget.php",
+     "zone": "infra/mirror",
+     "why": "Зеркало и резервные копии базы"
+    },
+    {
+     "from": "Rita/server/RitaMirrorScheduler.php",
+     "to": "Rita/brain/infra/mirror/RitaMirrorScheduler.php",
+     "zone": "infra/mirror",
+     "why": "Зеркало и резервные копии базы"
+    },
+    {
+     "from": "Rita/server/RitaMirrorSetTarget.php",
+     "to": "Rita/brain/infra/mirror/RitaMirrorSetTarget.php",
+     "zone": "infra/mirror",
+     "why": "Зеркало и резервные копии базы"
+    },
+    {
+     "from": "Rita/server/RitaMirrorStatus.php",
+     "to": "Rita/brain/infra/mirror/RitaMirrorStatus.php",
+     "zone": "infra/mirror",
+     "why": "Зеркало и резервные копии базы"
+    },
+    {
+     "from": "Rita/server/RitaRouter.php",
+     "to": "Rita/brain/api/RitaRouter.php",
+     "zone": "api",
+     "why": "Входы: HTTP-маршруты, служба сервера, задачи"
+    },
+    {
+     "from": "Rita/server/RitaEngineRouter.php",
+     "to": "Rita/brain/api/RitaEngineRouter.php",
+     "zone": "api",
+     "why": "Входы: HTTP-маршруты, служба сервера, задачи"
+    },
+    {
+     "from": "Rita/server/RitaCodeRouter.php",
+     "to": "Rita/brain/api/RitaCodeRouter.php",
+     "zone": "api",
+     "why": "Входы: HTTP-маршруты, служба сервера, задачи"
+    },
+    {
+     "from": "Rita/server/RitaMirrorRouter.php",
+     "to": "Rita/brain/api/RitaMirrorRouter.php",
+     "zone": "api",
+     "why": "Входы: HTTP-маршруты, служба сервера, задачи"
+    },
+    {
+     "from": "Rita/server/RitaService.php",
+     "to": "Rita/brain/api/RitaService.php",
+     "zone": "api",
+     "why": "Входы: HTTP-маршруты, служба сервера, задачи"
+    },
+    {
+     "from": "Rita/server/RitaHandlers.php",
+     "to": "Rita/brain/api/RitaHandlers.php",
+     "zone": "api",
+     "why": "Входы: HTTP-маршруты, служба сервера, задачи"
+    },
+    {
+     "from": "Rita/server/RitaTasks.php",
+     "to": "Rita/brain/api/RitaTasks.php",
+     "zone": "api",
+     "why": "Входы: HTTP-маршруты, служба сервера, задачи"
+    },
+    {
+     "from": "Rita/server/RitaApi.php",
+     "to": "Rita/brain/api/RitaApi.php",
+     "zone": "api",
+     "why": "Входы: HTTP-маршруты, служба сервера, задачи"
+    },
+    {
+     "from": "Rita/server/RitaEngine.php",
+     "to": "Rita/brain/api/RitaEngine.php",
+     "zone": "api",
+     "why": "Входы: HTTP-маршруты, служба сервера, задачи"
+    }
+   ],
+   "status": "applied",
+   "runs": [
+    {
+     "date": "2026-11-03",
+     "moved": 268,
+     "rewritten_files": 486,
+     "rewritten_lines": 1347,
+     "problems": [
+      "dirname(__DIR__, N), указывавший на корень репозитория, инструмент не пересчитал (ошибка инструмента, исправлена) — правлено руками: api/RitaEngine.php drift() и integrity() 2→3, api/RitaHandlers.php $root 2→3, infra/RitaSecrets.php 2→3, language/understanding/RitaRestore.php RitaRestoreCorpus::build 3→4",
+      "пути от __DIR__ к неотслеживаемым папкам (var/, vendor/) пересчитаны от нового места верно; предупреждение было ложным (исправлено)"
+     ]
+    },
+    {
+     "date": "2026-11-03",
+     "moved": 0,
+     "rewritten_files": 25,
+     "rewritten_lines": 46,
+     "problems": [
+      "второй проход после доработки: шаблоны glob с {a,b}, точка в конце предложения, ещё не созданные файлы целиком переехавших папок (задания DeepSeek ds*: Rita/competence/code/kb/75-arch-*.sql)",
+      "руками: комментарий idForPath в infra/mirror/RitaMirrorAlgorithms.php, заголовок Rita/js/rita-machine.mjs",
+      "идентификаторы алгоритмов зеркала выводятся из пути (idForPath): server.rita.RitaX → server.rita.<зона>.RitaX",
+      "оставлено как есть: rospatent/4-site-listing (снимок для Роспатента), старые задания конвейеров о файлах, которых по тем путям не было"
+     ]
+    },
+    {
+     "date": "2026-11-03",
+     "moved": 0,
+     "rewritten_files": 7,
+     "rewritten_lines": 9,
+     "problems": []
+    },
+    {
+     "date": "2026-11-03",
+     "moved": 0,
+     "rewritten_files": 7,
+     "rewritten_lines": 9,
+     "problems": [
+      "пути в регулярных выражениях с экранированными косыми (Rita\\\\/server\\\\/…) — тесты экрана каталога и публикации, Rita/mirror/algorithms.mjs (id зеркала, пара к idForPath)",
+      "первые прогоны переписали журналы-историю (решения, состояние, ограничения, дорожная карта, AGENT_GAPS) — восстановлены из git; список history в журнале переносов, инструмент их больше не трогает"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M-2",
+   "date": "2026-11-03",
+   "decision": "D-296r",
+   "title": "Уточнение зон по фактическим зависимостям (php Rita/tools/layers.php --map)",
+   "reason": "После M-1 карта связей показала файлы не в своей зоне: обучение пользуется языком и рассуждением (слой выше), веса нужны графу мира (слой знаний).",
+   "zones": {
+    "knowledge/weights": "Веса-доказательства, векторы, внимание, предсказание — статистическая часть знаний"
+   },
+   "dirs": [
+    {
+     "from": "Rita/brain/learning/weights/",
+     "to": "Rita/brain/knowledge/weights/"
+    }
+   ],
+   "items": [
+    {
+     "from": "Rita/brain/learning/weights/RitaEvidence.php",
+     "to": "Rita/brain/knowledge/weights/RitaEvidence.php",
+     "zone": "knowledge/weights",
+     "why": "веса — статистическая часть знаний: на них опирается граф мира (RitaWorld → RitaVector)"
+    },
+    {
+     "from": "Rita/brain/learning/weights/RitaGuess.php",
+     "to": "Rita/brain/knowledge/weights/RitaGuess.php",
+     "zone": "knowledge/weights",
+     "why": "веса — статистическая часть знаний: на них опирается граф мира (RitaWorld → RitaVector)"
+    },
+    {
+     "from": "Rita/brain/learning/weights/RitaIntent.php",
+     "to": "Rita/brain/knowledge/weights/RitaIntent.php",
+     "zone": "knowledge/weights",
+     "why": "веса — статистическая часть знаний: на них опирается граф мира (RitaWorld → RitaVector)"
+    },
+    {
+     "from": "Rita/brain/learning/weights/RitaLearnStep.php",
+     "to": "Rita/brain/knowledge/weights/RitaLearnStep.php",
+     "zone": "knowledge/weights",
+     "why": "веса — статистическая часть знаний: на них опирается граф мира (RitaWorld → RitaVector)"
+    },
+    {
+     "from": "Rita/brain/learning/weights/RitaMask.php",
+     "to": "Rita/brain/knowledge/weights/RitaMask.php",
+     "zone": "knowledge/weights",
+     "why": "веса — статистическая часть знаний: на них опирается граф мира (RitaWorld → RitaVector)"
+    },
+    {
+     "from": "Rita/brain/learning/weights/RitaPredict.php",
+     "to": "Rita/brain/knowledge/weights/RitaPredict.php",
+     "zone": "knowledge/weights",
+     "why": "веса — статистическая часть знаний: на них опирается граф мира (RitaWorld → RitaVector)"
+    },
+    {
+     "from": "Rita/brain/learning/weights/RitaVector.php",
+     "to": "Rita/brain/knowledge/weights/RitaVector.php",
+     "zone": "knowledge/weights",
+     "why": "веса — статистическая часть знаний: на них опирается граф мира (RitaWorld → RitaVector)"
+    },
+    {
+     "from": "Rita/brain/core/RitaConsent.php",
+     "to": "Rita/brain/infra/RitaConsent.php",
+     "zone": "infra",
+     "why": "правило доступа к памяти о человеке, как права (RitaAccess); нужен разбору и карте человека"
+    },
+    {
+     "from": "Rita/brain/reasoning/RitaRings.php",
+     "to": "Rita/brain/knowledge/world/RitaRings.php",
+     "zone": "knowledge/world",
+     "why": "кольца близости — свойство графа мира (06-WORLD-GRAPH, раздел 10); нужны смыслу слова"
+    },
+    {
+     "from": "Rita/brain/language/understanding/RitaDialogue.php",
+     "to": "Rita/brain/reasoning/RitaDialogue.php",
+     "zone": "reasoning",
+     "why": "многоходовой диалог символического рассуждения поверх RitaReason"
+    },
+    {
+     "from": "Rita/brain/knowledge/rules/RitaKinds.php",
+     "to": "Rita/brain/competences/math/RitaKinds.php",
+     "zone": "competences/math",
+     "why": "виды задач с развёрнутым решением — часть математики, опирается на алгебру"
+    },
+    {
+     "from": "Rita/brain/infra/RitaMachineDb.php",
+     "to": "Rita/brain/knowledge/rules/RitaMachineDb.php",
+     "zone": "knowledge/rules",
+     "why": "память программ минимальной машины — рядом с самой машиной"
+    }
+   ],
+   "status": "applied",
+   "runs": [
+    {
+     "date": "2026-11-03",
+     "moved": 12,
+     "rewritten_files": 17,
+     "rewritten_lines": 31,
+     "problems": []
+    },
+    {
+     "date": "2026-11-03",
+     "moved": 0,
+     "rewritten_files": 11,
+     "rewritten_lines": 11,
+     "problems": []
+    }
+   ]
+  },
+  {
+   "id": "M-3",
+   "date": "2026-11-03",
+   "decision": "D-297r",
+   "title": "Цикл мышления — папкой: Rita/brain/core/RitaThink.php → Rita/brain/core/think/ (части по смыслу)",
+   "reason": "Слово владельца: вместо одного файла RitaThink (5638 строк) — папка с частями, каждая отвечает за своё действие и своё решение. Методы вынесены трейтами PHP целиком, без правки тел; класс RitaThink — свойства, конструктор и список частей.",
+   "zones": {
+    "core/think": "Цикл мышления: класс RitaThink и его части по подпапкам (cycle, memory, answer, reasoning, learning, perception, commands)"
+   },
+   "dirs": [],
+   "items": [
+    {
+     "from": "Rita/brain/core/RitaThink.php",
+     "to": "Rita/brain/core/think/RitaThink.php",
+     "zone": "core/think",
+     "why": "класс цикла мышления — голова папки частей"
+    },
+    {
+     "from": "Rita/brain/core/RitaThinkGist.php",
+     "to": "Rita/brain/core/think/commands/RitaThinkGist.php",
+     "zone": "core/think",
+     "why": "разговор о произведении и советчик — среди команд цикла"
+    }
+   ],
+   "status": "applied",
+   "runs": [
+    {
+     "date": "2026-11-03",
+     "moved": 2,
+     "rewritten_files": 96,
+     "rewritten_lines": 198,
+     "problems": [
+      "RitaThinkGist.php был новым (не в git): git mv отказал — перенесён руками, путь к neural/RitaNeural.php поправлен; инструмент теперь переносит такие файлы сам"
+     ]
+    }
+   ]
+  }
+ ]
+}

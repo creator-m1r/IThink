@@ -1,0 +1,17 @@
+{
+  "provider": "wikipedia-en",
+  "recorded_at": "2026-11-14",
+  "queries": {
+    "valve": [
+      {"title": "Valve", "locator": "https://en.wikipedia.org/wiki/Valve", "snippet": "A valve is a device that regulates the flow of a medium.", "kind": "wiki"},
+      {"title": "Check valve", "locator": "https://en.wikipedia.org/wiki/Check_valve", "snippet": "A check valve allows flow in one direction only.", "kind": "wiki"}
+    ],
+    "valve specifications": [
+      {"title": "Valve", "locator": "https://en.wikipedia.org/wiki/Valve", "snippet": "A valve is a device that regulates the flow of a medium.", "kind": "wiki"},
+      {"title": "Nominal pressure", "locator": "https://en.wikipedia.org/wiki/Nominal_pressure", "snippet": "Nominal pressure classes for valves and fittings.", "kind": "wiki"}
+    ],
+    "default": [
+      {"title": "Piping and plumbing fitting", "locator": "https://en.wikipedia.org/wiki/Piping_and_plumbing_fitting", "snippet": "Fittings used in piping systems.", "kind": "wiki"}
+    ]
+  }
+}

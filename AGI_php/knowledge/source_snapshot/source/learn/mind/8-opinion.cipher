@@ -1,0 +1,32 @@
+@ mind_opinion.php
+A c_fail
+F1 o_topic t:str -> str ; о чём спрашивают мнение: «что ты думаешь о кошках», «как ты относишься к музыке», «тебе нравится зима», «твоё мнение о книгах» — слово-тема
+  m = regex_find("(?i)(что ты думаешь (о|об|про)|как ты относишься к|тебе нравится|тебе нравятся|ты любишь|тво[её] мнение (о|об|про)|что скажешь (о|об|про))\\s+.+$", t)
+  if m == "" { return "" }
+  return regex_find("[^ ]+$", m).lower()
+F2 o_concept db:any w:str -> map ; понятие по слову: начальная форма морфологией Риты, затем суть и одна связь из её памяти
+  m = rita_port("morph", {word: w})
+  lemma = str(m.get_or("lemma", w)).lower()
+  c = db_query(db, "SELECT id FROM rita_concept WHERE head = ? AND id LIKE 'obj:%' ORDER BY length(id) LIMIT 1", [lemma])
+  if c.len == 0 { return {} }
+  id = str(c[0]["id"])
+  e = db_query(db, "SELECT note_ru FROM rita_essence WHERE concept = ? AND kind = 'essential' LIMIT 1", [id])
+  if e.len == 0 { return {} }
+  return {lemma: lemma, essence: str(e[0]["note_ru"])}
+F3 m_opinion ctx:map -> map ; мнение (как отвечают ассистенты): от первого лица, честно — вкусов, как у человека, нет, — но опираясь на то, что знаю о предмете; вместо «не знаю» и «не поняла»
+  reply = str(ctx.get_or("reply", ""))
+  if !c_fail(reply) { return {} }
+  t = str(ctx.get_or("text", "")).trim().replace("?", "").trim()
+  w = F1(t)
+  if w == "" { return {} }
+  dbp = str(ctx.get_or("db", ""))
+  if dbp == "" { return {} }
+  c = F2(db_open(dbp), w)
+  if !c.has("essence") { return {} }
+  e = str(c["essence"]).trim()
+  if regex_find("[.!?]$", e) == "" { e = e + "." }
+  e = e.slice(0, 1).upper() + e.slice(1, e.len)
+  if regex_find("(?i)(нравится|нравятся|любишь)", t) != "" {
+  return {reply: "Вкусов, как у человека, у меня нет, но это мне интересно как предмет знания. " + e}
+  }
+  return {reply: "Думаю, это интересная тема. Вот что я знаю: " + e + " А ты как к этому относишься?"}

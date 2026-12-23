@@ -1,0 +1,110 @@
+-- Детали машин и механика, раунд 22, задача 2: элементы приводов, соединений и направляющих.
+-- Метка строк — source = 'world:machines/170'. Договор — Rita/docs/24-WORLD-DOMAINS.md, раздел 7.
+-- Сведения: учебник «Детали машин»; учебник «Теория механизмов и машин»;
+-- ГОСТ 16530-83 «Передачи зубчатые. Термины и определения»; Большая российская энциклопедия,
+-- статьи «Передача», «Муфта», «Уплотнение».
+
+DELETE FROM rita_concept WHERE source = 'world:machines/170';
+DELETE FROM rita_relation WHERE source = 'world:machines/170';
+DELETE FROM rita_essence WHERE source = 'world:machines/170';
+DELETE FROM rita_domain_member WHERE source = 'world:machines/170';
+
+REPLACE INTO rita_concept (id, class, head, mods, tail, gender, status, source, rev, note_ru) VALUES
+  ('obj:gear_rack', 'object', 'рейка', 'зубчатый', '', 'f', 'kb', 'world:machines/170', 'kb', NULL),
+  ('obj:pinion_gear', 'object', 'шестерня', 'ведущий', '', 'f', 'kb', 'world:machines/170', 'kb', NULL),
+  ('obj:planetary_carrier', 'object', 'держатель', 'планетарный', '', 'm', 'kb', 'world:machines/170', 'kb', NULL),
+  ('obj:ball_screw', 'object', 'винт', 'шариковый', '', 'm', 'kb', 'world:machines/170', 'kb', NULL),
+  ('obj:lead_screw', 'object', 'винт', 'ходовой', '', 'm', 'kb', 'world:machines/170', 'kb', NULL),
+  ('obj:roller_screw', 'object', 'винт', 'роликовый', '', 'm', 'kb', 'world:machines/170', 'kb', NULL),
+  ('obj:guide_rail', 'object', 'рельс', 'направляющий', '', 'm', 'kb', 'world:machines/170', 'kb', NULL),
+  ('obj:linear_actuator', 'object', 'привод', 'линейный', '', 'm', 'kb', 'world:machines/170', 'kb', NULL),
+  ('obj:claw_coupling', 'object', 'муфта', 'кулачковый', '', 'f', 'kb', 'world:machines/170', 'kb', NULL),
+  ('obj:toothed_coupling', 'object', 'муфта', 'зубчатый', '', 'f', 'kb', 'world:machines/170', 'kb', NULL),
+  ('obj:overrunning_clutch', 'object', 'муфта', 'обгонный', '', 'f', 'kb', 'world:machines/170', 'kb', NULL),
+  ('obj:fluid_coupling', 'object', 'муфта', 'гидродинамический', '', 'f', 'kb', 'world:machines/170', 'kb', NULL),
+  ('obj:shaft_seal', 'object', 'уплотнение', '', 'вал:gen_sg', 'n', 'kb', 'world:machines/170', 'kb', NULL),
+  ('obj:spherical_bearing', 'object', 'подшипник', 'сферический', '', 'm', 'kb', 'world:machines/170', 'kb', NULL),
+  ('obj:linkage_mechanism', 'object', 'механизм', 'рычажный', '', 'm', 'kb', 'world:machines/170', 'kb', NULL);
+
+REPLACE INTO rita_relation (subj, rel, obj, qty, n, status, source, rev) VALUES
+  ('obj:gear_rack', 'is_a', 'obj:gear_wheel', NULL, 1, 'kb', 'world:machines/170', 'kb'),
+  ('obj:gear_rack', 'used_for', 'act:move', NULL, 2, 'kb', 'world:machines/170', 'kb'),
+  ('obj:pinion_gear', 'is_a', 'obj:gear_wheel', NULL, 1, 'kb', 'world:machines/170', 'kb'),
+  ('obj:pinion_gear', 'used_for', 'act:move', NULL, 2, 'kb', 'world:machines/170', 'kb'),
+  ('obj:planetary_carrier', 'is_a', 'obj:part', NULL, 1, 'kb', 'world:machines/170', 'kb'),
+  ('obj:planetary_carrier', 'part_of', 'obj:planetary_transmission', NULL, 2, 'kb', 'world:machines/170', 'kb'),
+  ('obj:planetary_carrier', 'used_for', 'act:move', NULL, 3, 'kb', 'world:machines/170', 'kb'),
+  ('obj:ball_screw', 'is_a', 'obj:transmission', NULL, 1, 'kb', 'world:machines/170', 'kb'),
+  ('obj:ball_screw', 'used_for', 'act:move', NULL, 2, 'kb', 'world:machines/170', 'kb'),
+  ('obj:lead_screw', 'is_a', 'obj:transmission', NULL, 1, 'kb', 'world:machines/170', 'kb'),
+  ('obj:lead_screw', 'used_for', 'act:move', NULL, 2, 'kb', 'world:machines/170', 'kb'),
+  ('obj:roller_screw', 'is_a', 'obj:transmission', NULL, 1, 'kb', 'world:machines/170', 'kb'),
+  ('obj:roller_screw', 'used_for', 'act:move', NULL, 2, 'kb', 'world:machines/170', 'kb'),
+  ('obj:guide_rail', 'is_a', 'obj:part', NULL, 1, 'kb', 'world:machines/170', 'kb'),
+  ('obj:guide_rail', 'part_of', 'obj:machine', NULL, 2, 'kb', 'world:machines/170', 'kb'),
+  ('obj:guide_rail', 'used_for', 'act:move', NULL, 3, 'kb', 'world:machines/170', 'kb'),
+  ('obj:linear_actuator', 'is_a', 'obj:device', NULL, 1, 'kb', 'world:machines/170', 'kb'),
+  ('obj:linear_actuator', 'used_for', 'act:move', NULL, 2, 'kb', 'world:machines/170', 'kb'),
+  ('obj:claw_coupling', 'is_a', 'obj:clutch_mech', NULL, 1, 'kb', 'world:machines/170', 'kb'),
+  ('obj:claw_coupling', 'used_for', 'act:move', NULL, 2, 'kb', 'world:machines/170', 'kb'),
+  ('obj:toothed_coupling', 'is_a', 'obj:coupling', NULL, 1, 'kb', 'world:machines/170', 'kb'),
+  ('obj:toothed_coupling', 'used_for', 'act:move', NULL, 2, 'kb', 'world:machines/170', 'kb'),
+  ('obj:overrunning_clutch', 'is_a', 'obj:clutch_mech', NULL, 1, 'kb', 'world:machines/170', 'kb'),
+  ('obj:overrunning_clutch', 'used_for', 'act:move', NULL, 2, 'kb', 'world:machines/170', 'kb'),
+  ('obj:fluid_coupling', 'is_a', 'obj:coupling', NULL, 1, 'kb', 'world:machines/170', 'kb'),
+  ('obj:fluid_coupling', 'used_for', 'act:move', NULL, 2, 'kb', 'world:machines/170', 'kb'),
+  ('obj:shaft_seal', 'is_a', 'obj:seal_device', NULL, 1, 'kb', 'world:machines/170', 'kb'),
+  ('obj:shaft_seal', 'used_for', 'act:work', NULL, 2, 'kb', 'world:machines/170', 'kb'),
+  ('obj:spherical_bearing', 'is_a', 'obj:bearing', NULL, 1, 'kb', 'world:machines/170', 'kb'),
+  ('obj:spherical_bearing', 'used_for', 'act:move', NULL, 2, 'kb', 'world:machines/170', 'kb'),
+  ('obj:linkage_mechanism', 'is_a', 'obj:mechanism', NULL, 1, 'kb', 'world:machines/170', 'kb'),
+  ('obj:linkage_mechanism', 'used_for', 'act:move', NULL, 2, 'kb', 'world:machines/170', 'kb');
+
+REPLACE INTO rita_essence (concept, n, kind, rel, obj, note_ru, source) VALUES
+  ('obj:gear_rack', 1, 'essential', 'is_a', 'obj:gear_wheel', 'зубчатая рейка — прямая деталь с зубьями, которая входит в зацепление с зубчатым колесом и преобразует вращение в поступательное движение', 'world:machines/170 — ГОСТ 16530-83 «Передачи зубчатые. Термины и определения»'),
+  ('obj:gear_rack', 2, 'fact', 'fact', '', 'Зубчатая рейка имеет прямолинейную начальную поверхность, вдоль которой расположены зубья.', 'world:machines/170 — учебник «Детали машин», раздел о реечных передачах'),
+  ('obj:pinion_gear', 1, 'essential', 'is_a', 'obj:gear_wheel', 'ведущая шестерня — небольшое зубчатое колесо, которое передаёт вращение ведомому колесу или рейке', 'world:machines/170 — ГОСТ 16530-83 «Передачи зубчатые. Термины и определения»'),
+  ('obj:pinion_gear', 2, 'fact', 'fact', '', 'В реечной передаче ведущая шестерня перемещает рейку при своём вращении.', 'world:machines/170 — учебник «Детали машин», раздел о реечных передачах'),
+  ('obj:planetary_carrier', 1, 'essential', 'is_a', 'obj:part', 'планетарный держатель — звено планетарной передачи, которое несёт оси сателлитов и может вращаться вокруг центральной оси', 'world:machines/170 — учебник «Детали машин», раздел о планетарных передачах'),
+  ('obj:planetary_carrier', 2, 'fact', 'fact', '', 'Водило передаёт движение сателлитам и определяет их обращение вокруг центрального колеса.', 'world:machines/170 — учебник «Теория механизмов и машин», раздел о планетарных механизмах'),
+  ('obj:ball_screw', 1, 'essential', 'is_a', 'obj:transmission', 'шариковый винт — винтовая передача, в которой шарики катятся между винтом и гайкой и передают осевое движение', 'world:machines/170 — учебник «Детали машин», раздел о винтовых передачах'),
+  ('obj:ball_screw', 2, 'fact', 'fact', '', 'Шарики в шариковом винте возвращаются по замкнутому каналу гайки.', 'world:machines/170 — учебник «Детали машин», раздел о шариковых винтовых передачах'),
+  ('obj:lead_screw', 1, 'essential', 'is_a', 'obj:transmission', 'ходовой винт — винт передачи, который преобразует вращение в поступательное перемещение гайки или другого звена', 'world:machines/170 — учебник «Детали машин», раздел о винтовых передачах'),
+  ('obj:lead_screw', 2, 'fact', 'fact', '', 'Ходовой винт применяют в приводах станков и подъёмных устройствах.', 'world:machines/170 — учебник «Детали машин», раздел о винтовых передачах'),
+  ('obj:roller_screw', 1, 'essential', 'is_a', 'obj:transmission', 'роликовый винт — винтовая передача, в которой движение между винтом и гайкой передают резьбовые ролики', 'world:machines/170 — учебник «Детали машин», раздел о винтовых передачах'),
+  ('obj:roller_screw', 2, 'fact', 'fact', '', 'Роликовый винт передаёт большую нагрузку при компактных размерах узла.', 'world:machines/170 — справочник по машиностроению, раздел о винтовых передачах'),
+  ('obj:guide_rail', 1, 'essential', 'is_a', 'obj:part', 'направляющий рельс — деталь или узел, который задаёт прямолинейную траекторию перемещения подвижной части машины', 'world:machines/170 — учебник «Детали машин», раздел о направляющих'),
+  ('obj:guide_rail', 2, 'fact', 'fact', '', 'Линейная направляющая воспринимает нагрузку и ограничивает перемещение каретки поперёк заданной траектории.', 'world:machines/170 — учебник «Детали машин», раздел о направляющих'),
+  ('obj:linear_actuator', 1, 'essential', 'is_a', 'obj:device', 'линейный привод — устройство, которое создаёт управляемое прямолинейное перемещение выходного звена', 'world:machines/170 — учебник «Детали машин», раздел о приводах'),
+  ('obj:linear_actuator', 2, 'fact', 'fact', '', 'Линейный привод может получать движение от винтовой, реечной или гидравлической передачи.', 'world:machines/170 — справочник по машиностроению, раздел о приводах'),
+  ('obj:claw_coupling', 1, 'essential', 'is_a', 'obj:clutch_mech', 'кулачковая муфта — муфта с выступами и впадинами, которые при сцеплении передают вращающий момент между валами', 'world:machines/170 — учебник «Детали машин», раздел о муфтах'),
+  ('obj:claw_coupling', 2, 'fact', 'fact', '', 'Кулачковая муфта передаёт момент без рабочего проскальзывания после полного включения.', 'world:machines/170 — учебник «Детали машин», раздел о муфтах'),
+  ('obj:toothed_coupling', 1, 'essential', 'is_a', 'obj:coupling', 'зубчатая муфта — муфта, которая передаёт момент зацеплением наружных и внутренних зубьев', 'world:machines/170 — учебник «Детали машин», раздел о муфтах'),
+  ('obj:toothed_coupling', 2, 'fact', 'fact', '', 'Зубчатая муфта допускает небольшое угловое и осевое смещение соединяемых валов.', 'world:machines/170 — учебник «Детали машин», раздел о муфтах'),
+  ('obj:overrunning_clutch', 1, 'essential', 'is_a', 'obj:clutch_mech', 'обгонная муфта — муфта, которая передаёт вращение в одном направлении и разъединяет валы при обгоне ведущего вала ведомым', 'world:machines/170 — учебник «Детали машин», раздел о муфтах'),
+  ('obj:overrunning_clutch', 2, 'fact', 'fact', '', 'Обгонная муфта позволяет ведомому валу вращаться быстрее ведущего без передачи обратного момента.', 'world:machines/170 — учебник «Детали машин», раздел о муфтах'),
+  ('obj:fluid_coupling', 1, 'essential', 'is_a', 'obj:coupling', 'гидродинамическая муфта — муфта, которая передаёт вращение потоком рабочей жидкости между насосным и турбинным колёсами', 'world:machines/170 — Большая российская энциклопедия, статья «Гидромуфта»'),
+  ('obj:fluid_coupling', 2, 'fact', 'fact', '', 'Гидродинамическая муфта сглаживает передачу момента и допускает разность частот вращения валов.', 'world:machines/170 — учебник «Детали машин», раздел о гидродинамических передачах'),
+  ('obj:shaft_seal', 1, 'essential', 'is_a', 'obj:seal_device', 'уплотнение вала — уплотнение, которое ограничивает выход смазки и проникновение загрязнений вдоль вращающегося вала', 'world:machines/170 — учебник «Детали машин», раздел об уплотнениях'),
+  ('obj:shaft_seal', 2, 'fact', 'fact', '', 'Уплотнение вала работает в зазоре между валом и корпусом машины.', 'world:machines/170 — учебник «Детали машин», раздел об уплотнениях'),
+  ('obj:spherical_bearing', 1, 'essential', 'is_a', 'obj:bearing', 'сферический подшипник — подшипник с поверхностью качения сферической формы, который допускает угловое самоустановление колец', 'world:machines/170 — учебник «Детали машин», раздел о самоустанавливающихся подшипниках'),
+  ('obj:spherical_bearing', 2, 'fact', 'fact', '', 'Сферический подшипник компенсирует небольшое угловое смещение между валом и корпусом.', 'world:machines/170 — учебник «Детали машин», раздел о подшипниках'),
+  ('obj:linkage_mechanism', 1, 'essential', 'is_a', 'obj:mechanism', 'рычажный механизм — механизм из звеньев и кинематических пар, который передаёт или преобразует движение рычагов', 'world:machines/170 — учебник «Теория механизмов и машин», раздел о рычажных механизмах'),
+  ('obj:linkage_mechanism', 2, 'fact', 'fact', '', 'Рычажный механизм может преобразовывать вращательное движение в возвратно-поступательное.', 'world:machines/170 — учебник «Теория механизмов и машин», раздел о рычажных механизмах');
+
+REPLACE INTO rita_domain_member (domain, concept, source) VALUES
+  ('dom:technology.machines', 'obj:gear_rack', 'world:machines/170'),
+  ('dom:technology.machines', 'obj:pinion_gear', 'world:machines/170'),
+  ('dom:technology.machines', 'obj:planetary_carrier', 'world:machines/170'),
+  ('dom:technology.machines', 'obj:ball_screw', 'world:machines/170'),
+  ('dom:technology.machines', 'obj:lead_screw', 'world:machines/170'),
+  ('dom:technology.machines', 'obj:roller_screw', 'world:machines/170'),
+  ('dom:technology.machines', 'obj:guide_rail', 'world:machines/170'),
+  ('dom:technology.machines', 'obj:linear_actuator', 'world:machines/170'),
+  ('dom:technology.machines', 'obj:claw_coupling', 'world:machines/170'),
+  ('dom:technology.machines', 'obj:toothed_coupling', 'world:machines/170'),
+  ('dom:technology.machines', 'obj:overrunning_clutch', 'world:machines/170'),
+  ('dom:technology.machines', 'obj:fluid_coupling', 'world:machines/170'),
+  ('dom:technology.machines', 'obj:shaft_seal', 'world:machines/170'),
+  ('dom:technology.machines', 'obj:spherical_bearing', 'world:machines/170'),
+  ('dom:technology.machines', 'obj:linkage_mechanism', 'world:machines/170');

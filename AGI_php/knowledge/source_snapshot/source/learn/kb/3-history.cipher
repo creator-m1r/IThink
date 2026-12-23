@@ -1,0 +1,45 @@
+@ kb_history.php
+F1 h_events kind:str cls:str minlinks:int -> list ; исторические события класса из Викиданных (CC0): название, описание, год, место
+  q = "SELECT ?label ?desc (YEAR(COALESCE(?p, ?s)) AS ?y) ?place ?n WHERE { ?item wdt:P31 wd:" + cls + "; wikibase:sitelinks ?n. FILTER(?n > " + str(minlinks) + ") OPTIONAL { ?item wdt:P585 ?p } OPTIONAL { ?item wdt:P580 ?s } ?item rdfs:label ?label FILTER(lang(?label)=\"ru\") OPTIONAL { ?item schema:description ?desc FILTER(lang(?desc)=\"ru\") } OPTIONAL { ?item wdt:P276 ?pl. ?pl rdfs:label ?place FILTER(lang(?place)=\"ru\") } }"
+  j = json_decode(http_get("https://query.wikidata.org/sparql?format=json&query=" + url_encode(q)))
+  if j == nil { return [] }
+  out = []
+  for b in j["results"]["bindings"] {
+  out.push({label: str(b["label"]["value"]), desc: str(b.get_or("desc", {}).get_or("value", "")), year: str(b.get_or("y", {}).get_or("value", "")), place: str(b.get_or("place", {}).get_or("value", "")), who: "", n: int(b["n"]["value"]), kind: kind})
+  }
+  return out
+F2 h_science minlinks:int -> list ; научная история: открытия и изобретения с автором и годом (первооткрыватель или изобретатель, время открытия), включая небесные тела
+  q = "SELECT ?label ?desc (YEAR(?d) AS ?y) ?who ?n WHERE { ?item wdt:P61 ?a; wdt:P575 ?d; wikibase:sitelinks ?n. FILTER(?n > " + str(minlinks) + ") ?item rdfs:label ?label FILTER(lang(?label)=\"ru\") OPTIONAL { ?item schema:description ?desc FILTER(lang(?desc)=\"ru\") } ?a rdfs:label ?who FILTER(lang(?who)=\"ru\") }"
+  j = json_decode(http_get("https://query.wikidata.org/sparql?format=json&query=" + url_encode(q)))
+  if j == nil { return [] }
+  out = []
+  for b in j["results"]["bindings"] {
+  d = str(b.get_or("desc", {}).get_or("value", ""))
+  out.push({label: str(b["label"]["value"]), desc: d, year: str(b.get_or("y", {}).get_or("value", "")), place: "", who: str(b["who"]["value"]), n: int(b["n"]["value"]), kind: "открытие"})
+  }
+  return out
+F3 h_import path:str -> str ; история в своей памяти Риты: таблица event (название, описание, год, место, автор, вид, известность) — отвечает она из неё сама
+  g = db_open(path)
+  db_exec(g, "CREATE TABLE IF NOT EXISTS event (label TEXT, lower TEXT, descr TEXT, year INTEGER, place TEXT, who TEXT, kind TEXT, n INTEGER)", [])
+  db_exec(g, "CREATE INDEX IF NOT EXISTS event_lower ON event (lower)", [])
+  db_exec(g, "CREATE INDEX IF NOT EXISTS event_year ON event (year)", [])
+  db_exec(g, "DELETE FROM event", [])
+  cnt = {}
+  specs = [["война", "Q198", 10], ["сражение", "Q178561", 12], ["революция", "Q10931", 8], ["договор", "Q131569", 8], ["восстание", "Q124734", 8], ["переворот", "Q45382", 8], ["осада", "Q188055", 8], ["экспедиция", "Q2401485", 6], ["событие", "Q13418847", 10], ["покушение", "Q3882219", 8], ["бедствие", "Q8065", 10], ["эпидемия", "Q12184", 5], ["полёт", "Q752783", 8]]
+  batches = []
+  for s in specs {
+  batches.push(F1(str(s[0]), str(s[1]), int(s[2])))
+  }
+  batches.push(F2(25))
+  for rows in batches {
+  db_exec(g, "BEGIN", [])
+  for e in rows {
+  y = 0
+  if regex_find("^-?[0-9]+$", str(e["year"])) != "" { y = int(e["year"]) }
+  db_exec(g, "INSERT INTO event (label, lower, descr, year, place, who, kind, n) VALUES (?, ?, ?, ?, ?, ?, ?, ?)", [e["label"], str(e["label"]).lower(), e["desc"], y, e["place"], e["who"], e["kind"], e["n"]])
+  if !cnt.has(str(e["kind"])) { cnt[str(e["kind"])] = 0.0 }
+  cnt[str(e["kind"])] = cnt[str(e["kind"])] + 1.0
+  }
+  db_exec(g, "COMMIT", [])
+  }
+  return json_encode(cnt)

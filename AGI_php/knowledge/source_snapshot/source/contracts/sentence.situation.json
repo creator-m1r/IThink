@@ -1,0 +1,177 @@
+{
+ "name": "sentence.situation",
+ "version": 1,
+ "provider": "RitaSentence::understand",
+ "consumers": [
+  "RitaThink",
+  "RitaExtract",
+  "RitaComprehend",
+  "RitaRead",
+  "RitaLearn"
+ ],
+ "about": "Разбор предложения: чтения слов, именные группы с ролями, сказуемое, вопрос, связка, дерево связей слов.",
+ "shape": {
+  "type": "object",
+  "fields": {
+   "words": {
+    "type": "int"
+   },
+   "qmark": {
+    "type": "yesno"
+   },
+   "qword": {
+    "type": "string",
+    "nullable": true
+   },
+   "verb": {
+    "type": "string",
+    "nullable": true
+   },
+   "neg": {
+    "type": "yesno"
+   },
+   "copula": {
+    "type": "yesno"
+   },
+   "readings": {
+    "type": "list",
+    "items": {
+     "type": "object",
+     "fields": {
+      "word": {
+       "type": "string"
+      },
+      "lemma": {
+       "type": "string",
+       "nullable": true
+      },
+      "pos": {
+       "type": "string",
+       "nullable": true
+      },
+      "gram": {
+       "type": "list",
+       "items": {
+        "type": "any"
+       }
+      },
+      "concept": {
+       "type": "string",
+       "nullable": true
+      },
+      "class": {
+       "type": "string",
+       "nullable": true
+      }
+     }
+    }
+   },
+   "nps": {
+    "type": "list",
+    "items": {
+     "type": "object",
+     "fields": {
+      "head": {
+       "type": "string"
+      },
+      "cases": {
+       "type": "list",
+       "items": {
+        "type": "any"
+       }
+      },
+      "prep": {
+       "type": "string",
+       "nullable": true
+      },
+      "mods": {
+       "type": "list",
+       "items": {
+        "type": "any"
+       }
+      },
+      "kind": {
+       "type": "string"
+      }
+     },
+     "optional": [
+      "role"
+     ]
+    }
+   },
+   "verbs": {
+    "type": "list",
+    "items": {
+     "type": "any"
+    }
+   },
+   "names": {
+    "type": "list",
+    "items": {
+     "type": "any"
+    }
+   },
+   "nums": {
+    "type": "list",
+    "items": {
+     "type": "any"
+    }
+   },
+   "unknown": {
+    "type": "list",
+    "items": {
+     "type": "any"
+    }
+   },
+   "corrections": {
+    "type": "list",
+    "items": {
+     "type": "any"
+    }
+   },
+   "tree": {
+    "type": "object",
+    "fields": {
+     "root": {
+      "type": "int",
+      "nullable": true
+     },
+     "words": {
+      "type": "list",
+      "items": {
+       "type": "object",
+       "fields": {
+        "i": {
+         "type": "int"
+        },
+        "word": {
+         "type": "string"
+        },
+        "pos": {
+         "type": "string"
+        },
+        "head": {
+         "type": "int",
+         "nullable": true
+        },
+        "link": {
+         "type": "string",
+         "nullable": true
+        }
+       }
+      }
+     },
+     "loose": {
+      "type": "list",
+      "items": {
+       "type": "int"
+      }
+     },
+     "links": {
+      "type": "int"
+     }
+    }
+   }
+  }
+ }
+}

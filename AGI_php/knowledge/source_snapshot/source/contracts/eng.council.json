@@ -1,0 +1,58 @@
+{
+  "name": "eng.council",
+  "version": 1,
+  "provider": "RitaInnerCouncil::review|rank",
+  "area": "решатели",
+  "consumers": [
+    "RitaChiefEngineer",
+    "RitaDecisionAuthority",
+    "сознание 2.0"
+  ],
+  "about": "Внутренний совет четырёх ролей над досье кандидата: изобретатель (функции ТЗ закрыты, нет лишних звеньев), прочнист (запасы и проверки решателей — абсолютное вето), технолог (коллизии, запертые детали, доступ, обрабатываемость), инспектор безопасности (открытые риски и падение груза при обесточивании — абсолютное вето). Правила — строки rita_council_rule; нет свидетельства — роль не голосует «за». Итог: accept, accept_notes, repair, reject или insufficient, вето по ролям и приёмы исправления.",
+  "shape": {
+    "type": "object",
+    "fields": {
+      "format": {
+        "type": "string"
+      },
+      "candidate": {
+        "type": "string",
+        "nullable": true
+      },
+      "verdict": {
+        "type": "string",
+        "nullable": true
+      },
+      "roles": {
+        "type": "object",
+        "nullable": true
+      },
+      "vetoes": {
+        "type": "list",
+        "items": {
+          "type": "any"
+        }
+      },
+      "fixes": {
+        "type": "list",
+        "items": {
+          "type": "string"
+        }
+      },
+      "ranked": {
+        "type": "list",
+        "items": {
+          "type": "any"
+        }
+      }
+    },
+    "optional": [
+      "candidate",
+      "verdict",
+      "roles",
+      "vetoes",
+      "fixes",
+      "ranked"
+    ]
+  }
+}

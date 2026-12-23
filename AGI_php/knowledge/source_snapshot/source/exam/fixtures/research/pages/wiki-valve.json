@@ -1,0 +1,13 @@
+{
+  "recorded_at": "2026-11-14",
+  "source": "rita-source-browser",
+  "requestedUrl": "https://ru.wikipedia.org/wiki/Клапан",
+  "finalUrl": "https://ru.wikipedia.org/wiki/Клапан",
+  "status": 200,
+  "content_type": "text/html; charset=utf-8",
+  "title": "Клапан",
+  "author": "",
+  "kind": "wiki",
+  "format": "html",
+  "body": "<html lang=\"ru\"><head><meta charset=\"utf-8\"><title>Клапан</title></head><body><p>Клапан — устройство для управления потоком среды в трубопроводе.</p><p>Запорный клапан перекрывает поток. Обратный клапан пропускает среду в одном направлении.</p></body></html>"
+}

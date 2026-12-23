@@ -1,0 +1,93 @@
+@ mind_format.php
+F1 fm_kind text:str -> map ; просьба о форме ответа (ограниченный вывод, как JSON-режим моделей): «в JSON», «таблицей», «списком / по пунктам» → {kind, rest — реплика без просьбы}
+  t = text.trim()
+  m = regex_find("(?i)[,;]? *(в виде|в формате|форматом)? *(json|джейсон|таблиц(ей|ы|у)|списком|по пунктам|пунктами|в виде списка|маркированным списком)[.!?]?$", t)
+  if m == "" { m = regex_find("(?i)^(в формате json|в виде json|таблицей|списком|по пунктам)[:,]? +", t) }
+  if m == "" { return {} }
+  k = "list"
+  if regex_find("(?i)json|джейсон", m) != "" { k = "json" }
+  if regex_find("(?i)таблиц", m) != "" { k = "table" }
+  rest = t.replace(m, " ").replace("  ", " ").trim()
+  if rest == "" { return {} }
+  return {kind: k, rest: rest}
+T F1("Расскажи о Байкале в формате JSON") = {kind: "json", rest: "Расскажи о Байкале"}
+T F1("сравни Москву и Казань таблицей") = {kind: "table", rest: "сравни Москву и Казань"}
+T F1("что такое север") = {}
+F2 fm_pairs reply:str -> list ; ответ → пары [ключ, значение]: строки «Ключ: значение», «X — Y»; остальное — предложения без ключа
+  out = []
+  for ln in reply.replace(". ", ".\n").split("\n") {
+  l = str(ln).trim()
+  if l != "" {
+  if l.slice(l.len - 1, l.len) == "." { l = l.slice(0, l.len - 1) }
+  k = regex_find("^[^:|]{1,40}: ", l)
+  if k != "" { out.push([k.slice(0, k.len - 2).trim(), l.slice(k.len, l.len).trim()]) } else {
+  at = l.index(" — ")
+  if at > 0 and at < 60 { out.push([l.slice(0, at).trim(), l.slice(at + 3, l.len).trim()]) } else { out.push(["", l]) }
+  }
+  }
+  }
+  return out
+T F2("Байкал — озеро. Глубина: 1642 м.") = [["Байкал", "озеро"], ["Глубина", "1642 м"]]
+F3 fm_q text:str -> str ; строка JSON в кавычках с экранированием
+  return "\"" + text.replace("\\", "\\\\").replace("\"", "\\\"").replace("\t", " ") + "\""
+F4 fm_render reply:str kind:str -> str ; ответ в заданной форме: JSON (ключи из пар, повтор ключа — номер), таблица (два столбца или столбцы сравнения через |), список
+  ps = F2(reply)
+  if kind == "list" {
+  ls = []
+  for p in ps {
+  if str(p[0]) == "" { ls.push("- " + str(p[1])) } else { ls.push("- " + str(p[0]) + ": " + str(p[1])) }
+  }
+  return ls.join("\n")
+  }
+  if kind == "json" {
+  seen = {}
+  ls = []
+  free = []
+  for p in ps {
+  k = str(p[0])
+  if k == "" { free.push(str(p[1])) } else {
+  kk = k
+  if seen.has(k) { kk = k + " " + str(int(seen[k]) + 1) }
+  seen[k] = int(seen.get_or(k, 0)) + 1
+  ls.push("  " + F3(kk) + ": " + F3(str(p[1])))
+  }
+  }
+  if free.len > 0 { ls.push("  " + F3("ответ") + ": " + F3(free.join(". "))) }
+  return "{\n" + ls.join(",\n") + "\n}"
+  }
+  rows = []
+  wide = false
+  for p in ps {
+  if str(p[1]).index(" | ") > 0 { wide = true }
+  }
+  if wide { rows.push("| Свойство | Первый | Второй |") } else { rows.push("| Свойство | Значение |") }
+  if wide { rows.push("| --- | --- | --- |") } else { rows.push("| --- | --- |") }
+  for p in ps {
+  v = str(p[1])
+  if wide and v.index(" | ") < 0 { v = v + " | " + v }
+  rows.push("| " + str(p[0]) + " | " + v + " |")
+  }
+  return rows.join("\n")
+T F4("Байкал — озеро. Глубина: 1642 м.", "json") = "{\n  \"Байкал\": \"озеро\",\n  \"Глубина\": \"1642 м\"\n}"
+T F4("Байкал — озеро. Глубина: 1642 м.", "list") = "- Байкал: озеро\n- Глубина: 1642 м"
+F5 m_format_in ctx:map -> map ; модуль мышления стадии input: просьба о форме снимается с реплики (ядро и модули видят чистый вопрос), форма запоминается на этот ход
+  f = F1(str(ctx.get_or("text", "")))
+  if !f.has("kind") { return {} }
+  dbp = str(ctx.get_or("db", ""))
+  if dbp == "" { return {} }
+  d = db_open(dbp)
+  db_exec(d, "CREATE TABLE IF NOT EXISTS rita_talk_format (session TEXT PRIMARY KEY, text TEXT, kind TEXT)", [])
+  db_exec(d, "REPLACE INTO rita_talk_format (session, text, kind) VALUES (?, ?, ?)", [str(ctx.get_or("session", "")), str(f["rest"]), str(f["kind"])])
+  return {text: str(f["rest"]), note: "форма ответа: " + str(f["kind"])}
+F6 m_format ctx:map -> map ; модуль мышления стадии reply (последним перед проверками): готовый ответ переводится в запрошенную форму; запись формы снимается
+  dbp = str(ctx.get_or("db", ""))
+  if dbp == "" { return {} }
+  d = db_open(dbp)
+  if db_query(d, "SELECT name FROM sqlite_master WHERE name = 'rita_talk_format'", []).len == 0 { return {} }
+  ses = str(ctx.get_or("session", ""))
+  r = db_query(d, "SELECT text, kind FROM rita_talk_format WHERE session = ?", [ses])
+  if r.len == 0 { return {} }
+  db_exec(d, "DELETE FROM rita_talk_format WHERE session = ?", [ses])
+  rep = str(ctx.get_or("reply", ""))
+  if rep == "" { return {} }
+  return {reply: F4(rep, str(r[0]["kind"])), note: "форма: " + str(r[0]["kind"])}

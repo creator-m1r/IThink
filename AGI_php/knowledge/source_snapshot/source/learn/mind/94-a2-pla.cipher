@@ -1,0 +1,78 @@
+@ mind_a2_pla.php
+A a2c_bits
+A bl_covers
+A bl_check
+A ck_eval
+F1 a2g_decode d:any code:int -> map ; декодировать код 6502 таблицей И-плоскости: первая покрывающая маска даёт команду и управляющее слово
+  bits = a2c_bits(code)
+  if bits == "" { return {} }
+  rows = db_query(d, "SELECT p.mask, p.signals, o.mnem, o.mode FROM rita_a2_pla p JOIN rita_a2_op o ON o.code = p.code ORDER BY p.ord", [])
+  for r in rows {
+  if bl_covers(str(r["mask"]), bits) {
+  ss = []
+  for x in str(r["signals"]).split(",") { ss.push(str(x).trim()) }
+  return {mnem: str(r["mnem"]), mode: str(r["mode"]), signals: ss}
+  }
+  }
+  return {}
+F2 a2g_formula_check d:any -> list ; проверить ИЛИ-плоскость схемы PLA формулами
+  return bl_check(d, "a2_g_pla")
+F3 a2g_signal_audit d:any -> map ; compare each PLA control word with the data-driven signal rules
+  missing = []
+  extra = []
+  for op in db_query(d, "SELECT code, mnem, mode FROM rita_a2_op ORDER BY code", []) {
+  expected = ["FETCH"]
+  for rule in db_query(d, "SELECT signal FROM rita_a2_signal_rule WHERE (field = 'mnem' AND value = ?) OR (field = 'mode' AND value = ?) OR field = 'always' ORDER BY signal", [str(op["mnem"]), str(op["mode"])]) {
+  if !expected.has(str(rule["signal"])) { expected.push(str(rule["signal"])) }
+  }
+  actual = []
+  rows = db_query(d, "SELECT signals FROM rita_a2_pla WHERE code = ?", [int(op["code"])])
+  if rows.len > 0 {
+  for signal in str(rows[0]["signals"]).split(",") {
+  s = str(signal).trim()
+  if s != "" and !actual.has(s) { actual.push(s) }
+  }
+  }
+  expected = expected.sorted()
+  actual = actual.sorted()
+  if expected.join(",") != actual.join(",") {
+  for signal in expected { if !actual.has(str(signal)) { missing.push(str(op["code"]) + ":" + str(signal)) } }
+  for signal in actual { if !expected.has(str(signal)) { extra.push(str(op["code"]) + ":" + str(signal)) } }
+  }
+  }
+  return {ok: missing.len == 0 and extra.len == 0, missing: missing, extra: extra}
+F4 a2g_pla_audit d:any -> map ; audit PLA: exact masks, control words, no orphaned rows, and formulas
+  ops = db_query(d, "SELECT code, mnem FROM rita_a2_op ORDER BY code", [])
+  pla = db_query(d, "SELECT ord, code, mask FROM rita_a2_pla ORDER BY ord", [])
+  covered = 0
+  missing = []
+  ambiguous = []
+  invalid = []
+  for row in pla {
+  expected = a2c_bits(int(row["code"]))
+  if expected == "" or str(row["mask"]) != expected { invalid.push(str(row["ord"]) + ":" + str(row["code"]) + ":" + str(row["mask"])) }
+  }
+  for op in ops {
+  bits = a2c_bits(int(op["code"]))
+  hits = 0
+  for row in pla {
+  if bl_covers(str(row["mask"]), bits) { hits = hits + 1 }
+  }
+  if hits == 1 { covered = covered + 1 }
+  if hits == 0 { missing.push(str(op["mnem"]) + ":" + str(op["code"])) }
+  if hits > 1 { ambiguous.push(str(op["mnem"]) + ":" + str(op["code"]) + ":" + str(hits)) }
+  }
+  orphan = []
+  for row in db_query(d, "SELECT p.code FROM rita_a2_pla p LEFT JOIN rita_a2_op o ON o.code = p.code WHERE o.code IS NULL ORDER BY p.ord", []) { orphan.push(str(row["code"])) }
+  formulas = F2(d)
+  signals = F3(d)
+  return {ok: missing.len == 0 and ambiguous.len == 0 and orphan.len == 0 and invalid.len == 0 and signals.get_or("ok", false), total: ops.len, covered: covered, missing: missing, ambiguous: ambiguous, orphan: orphan, invalid: invalid, signals: signals, formulas: formulas}
+F5 m_a2g_pla ctx:map -> map ; модуль декодирования команды по code в контексте
+  dbp = str(ctx.get_or("db", ""))
+  if dbp == "" { return {} }
+  d = db_open(dbp)
+  if ctx.get_or("audit", false) == true { return {audit: a2g_pla_audit(d), note: "a2g_pla_audit", final: true} }
+  code = int(ctx.get_or("code", -1))
+  r = F1(d, code)
+  if r.len == 0 { return {} }
+  return {decode: r, note: "a2g_decode", final: true}

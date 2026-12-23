@@ -1,0 +1,102 @@
+-- Право: понятия следующего уровня — участники процесса, формы источников и способы применения права.
+-- Метка строк — world:law/120. Источники: Большая российская энциклопедия и учебник обществознания.
+
+DELETE FROM rita_concept WHERE source = 'world:law/120';
+DELETE FROM rita_relation WHERE source = 'world:law/120';
+DELETE FROM rita_essence WHERE source = 'world:law/120';
+DELETE FROM rita_domain_member WHERE source = 'world:law/120';
+
+REPLACE INTO rita_concept (id, class, head, mods, tail, gender, status, source, rev, note_ru) VALUES
+  ('obj:legal_representative', 'object', 'представитель', 'правовой', '', 'm', 'kb', 'world:law/120', 'kb', NULL),
+  ('obj:claim_statement', 'object', 'заявление', 'исковой', '', 'n', 'kb', 'world:law/120', 'kb', NULL),
+  ('obj:legal_precedent', 'object', 'прецедент', 'правовой', '', 'm', 'kb', 'world:law/120', 'kb', NULL),
+  ('obj:legal_custom', 'object', 'обычай', 'правовой', '', 'm', 'kb', 'world:law/120', 'kb', NULL),
+  ('obj:legal_doctrine', 'object', 'доктрина', 'правовой', '', 'f', 'kb', 'world:law/120', 'kb', NULL),
+  ('obj:legal_analogy', 'object', 'аналогия', 'правовой', '', 'f', 'kb', 'world:law/120', 'kb', NULL),
+  ('obj:legal_gap', 'object', 'пробел', 'правовой', '', 'm', 'kb', 'world:law/120', 'kb', NULL),
+  ('obj:lawmaking', 'object', 'правотворчество', '', '', 'n', 'kb', 'world:law/120', 'kb', NULL),
+  ('obj:law_enforcement', 'object', 'правоприменение', '', '', 'n', 'kb', 'world:law/120', 'kb', NULL),
+  ('obj:legal_expertise', 'object', 'экспертиза', 'правовой', '', 'f', 'kb', 'world:law/120', 'kb', NULL),
+  ('obj:court_order', 'object', 'приказ', 'судебный', '', 'm', 'kb', 'world:law/120', 'kb', NULL),
+  ('obj:legal_deadline', 'object', 'срок', 'правовой', '', 'm', 'kb', 'world:law/120', 'kb', NULL),
+  ('obj:legal_consultation', 'object', 'консультация', 'юридический', '', 'f', 'kb', 'world:law/120', 'kb', NULL),
+  ('obj:legal_registration', 'object', 'регистрация', 'юридический', '', 'f', 'kb', 'world:law/120', 'kb', NULL),
+  ('obj:legal_license', 'object', 'лицензия', '', '', 'f', 'kb', 'world:law/120', 'kb', NULL),
+  ('obj:legal_person', 'object', 'лицо', 'должностной', '', 'n', 'kb', 'world:law/120', 'kb', NULL),
+  ('obj:legal_mandate', 'object', 'полномочие', 'правовой', '', 'n', 'kb', 'world:law/120', 'kb', NULL),
+  ('obj:legal_complaint', 'object', 'жалоба', 'правовой', '', 'f', 'kb', 'world:law/120', 'kb', NULL);
+
+REPLACE INTO rita_relation (subj, rel, obj, qty, n, status, source, rev) VALUES
+  ('obj:legal_representative', 'is_a', 'obj:specialist', NULL, 1, 'kb', 'world:law/120', 'kb'),
+  ('obj:legal_representative', 'used_for', 'act:help_people', NULL, 1, 'kb', 'world:law/120', 'kb'),
+  ('obj:claim_statement', 'is_a', 'obj:document', NULL, 1, 'kb', 'world:law/120', 'kb'),
+  ('obj:claim_statement', 'part_of', 'obj:legal_proceeding', NULL, 1, 'kb', 'world:law/120', 'kb'),
+  ('obj:legal_precedent', 'is_a', 'obj:notion', NULL, 1, 'kb', 'world:law/120', 'kb'),
+  ('obj:legal_precedent', 'used_for', 'act:reason', NULL, 1, 'kb', 'world:law/120', 'kb'),
+  ('obj:legal_custom', 'is_a', 'obj:law', NULL, 1, 'kb', 'world:law/120', 'kb'),
+  ('obj:legal_doctrine', 'is_a', 'obj:notion', NULL, 1, 'kb', 'world:law/120', 'kb'),
+  ('obj:legal_doctrine', 'used_for', 'act:reason', NULL, 1, 'kb', 'world:law/120', 'kb'),
+  ('obj:legal_analogy', 'is_a', 'obj:activity', NULL, 1, 'kb', 'world:law/120', 'kb'),
+  ('obj:legal_analogy', 'used_for', 'act:reason', NULL, 1, 'kb', 'world:law/120', 'kb'),
+  ('obj:legal_gap', 'is_a', 'obj:notion', NULL, 1, 'kb', 'world:law/120', 'kb'),
+  ('obj:lawmaking', 'is_a', 'obj:activity', NULL, 1, 'kb', 'world:law/120', 'kb'),
+  ('obj:lawmaking', 'used_for', 'act:design', NULL, 1, 'kb', 'world:law/120', 'kb'),
+  ('obj:law_enforcement', 'is_a', 'obj:activity', NULL, 1, 'kb', 'world:law/120', 'kb'),
+  ('obj:law_enforcement', 'used_for', 'act:reason', NULL, 1, 'kb', 'world:law/120', 'kb'),
+  ('obj:legal_expertise', 'is_a', 'obj:activity', NULL, 1, 'kb', 'world:law/120', 'kb'),
+  ('obj:legal_expertise', 'used_for', 'act:reason', NULL, 1, 'kb', 'world:law/120', 'kb'),
+  ('obj:court_order', 'is_a', 'obj:legal_act', NULL, 1, 'kb', 'world:law/120', 'kb'),
+  ('obj:court_order', 'part_of', 'obj:legal_proceeding', NULL, 1, 'kb', 'world:law/120', 'kb'),
+  ('obj:legal_deadline', 'is_a', 'obj:notion', NULL, 1, 'kb', 'world:law/120', 'kb'),
+  ('obj:legal_deadline', 'has_part', 'obj:time', NULL, 1, 'kb', 'world:law/120', 'kb'),
+  ('obj:legal_consultation', 'is_a', 'obj:activity', NULL, 1, 'kb', 'world:law/120', 'kb'),
+  ('obj:legal_consultation', 'used_for', 'act:help_people', NULL, 1, 'kb', 'world:law/120', 'kb'),
+  ('obj:legal_registration', 'is_a', 'obj:activity', NULL, 1, 'kb', 'world:law/120', 'kb'),
+  ('obj:legal_registration', 'used_for', 'act:reason', NULL, 1, 'kb', 'world:law/120', 'kb'),
+  ('obj:legal_license', 'is_a', 'obj:legal_act', NULL, 1, 'kb', 'world:law/120', 'kb'),
+  ('obj:legal_person', 'is_a', 'obj:human', NULL, 1, 'kb', 'world:law/120', 'kb'),
+  ('obj:legal_person', 'part_of', 'obj:legal_subject', NULL, 1, 'kb', 'world:law/120', 'kb'),
+  ('obj:legal_mandate', 'is_a', 'obj:notion', NULL, 1, 'kb', 'world:law/120', 'kb'),
+  ('obj:legal_mandate', 'part_of', 'obj:legal_status', NULL, 1, 'kb', 'world:law/120', 'kb'),
+  ('obj:legal_complaint', 'is_a', 'obj:document', NULL, 1, 'kb', 'world:law/120', 'kb'),
+  ('obj:legal_complaint', 'used_for', 'act:help_people', NULL, 1, 'kb', 'world:law/120', 'kb');
+
+REPLACE INTO rita_essence (concept, n, kind, rel, obj, note_ru, source) VALUES
+  ('obj:legal_representative', 1, 'essential', 'is_a', 'obj:specialist', 'правовой представитель — лицо, которое действует от имени другого участника в пределах предоставленных полномочий', 'world:law/120 — Большая российская энциклопедия, статья «Представительство»'),
+  ('obj:claim_statement', 1, 'essential', 'is_a', 'obj:document', 'исковое заявление — документ, в котором истец излагает требование к ответчику и его основания', 'world:law/120 — Большая российская энциклопедия, статья «Иск»'),
+  ('obj:legal_precedent', 1, 'essential', 'is_a', 'obj:notion', 'правовой прецедент — решение по конкретному делу, которому придают значение образца для решения сходных дел', 'world:law/120 — Большая российская энциклопедия, статья «Прецедент»'),
+  ('obj:legal_custom', 1, 'essential', 'is_a', 'obj:law', 'правовой обычай — правило поведения, сложившееся из длительного применения и признанное государством', 'world:law/120 — Большая российская энциклопедия, статья «Обычай правовой»'),
+  ('obj:legal_doctrine', 1, 'essential', 'is_a', 'obj:notion', 'правовая доктрина — система научных взглядов и идей о праве, влияющая на его понимание и развитие', 'world:law/120 — Большая российская энциклопедия, статья «Правовая доктрина»'),
+  ('obj:legal_analogy', 1, 'essential', 'is_a', 'obj:activity', 'правовая аналогия — применение к неурегулированному случаю нормы, регулирующей сходное отношение, или общих принципов права', 'world:law/120 — Большая российская энциклопедия, статья «Аналогия закона»'),
+  ('obj:legal_gap', 1, 'essential', 'is_a', 'obj:notion', 'правовой пробел — отсутствие нормы, необходимой для регулирования общественного отношения', 'world:law/120 — Большая российская энциклопедия, статья «Пробел в праве»'),
+  ('obj:lawmaking', 1, 'essential', 'is_a', 'obj:activity', 'правотворчество — деятельность по созданию, изменению и отмене правовых норм', 'world:law/120 — Большая российская энциклопедия, статья «Правотворчество»'),
+  ('obj:law_enforcement', 1, 'essential', 'is_a', 'obj:activity', 'правоприменение — деятельность уполномоченных органов по решению конкретных юридических дел на основе права', 'world:law/120 — Большая российская энциклопедия, статья «Применение права»'),
+  ('obj:legal_expertise', 1, 'essential', 'is_a', 'obj:activity', 'правовая экспертиза — исследование документа или проекта на соответствие праву и требованиям юридической техники', 'world:law/120 — учебник обществознания для средней школы'),
+  ('obj:court_order', 1, 'essential', 'is_a', 'obj:legal_act', 'судебный приказ — судебный акт, вынесенный судьёй по требованию о взыскании или истребовании имущества в установленном порядке', 'world:law/120 — Гражданский процессуальный кодекс Российской Федерации, статья 121'),
+  ('obj:legal_deadline', 1, 'essential', 'is_a', 'obj:notion', 'правовой срок — установленный законом или органом период либо момент для совершения юридического действия', 'world:law/120 — Большая российская энциклопедия, статья «Сроки в праве»'),
+  ('obj:legal_consultation', 1, 'essential', 'is_a', 'obj:activity', 'юридическая консультация — разъяснение правовых норм и возможных действий по юридическому вопросу', 'world:law/120 — учебник обществознания для средней школы'),
+  ('obj:legal_registration', 1, 'essential', 'is_a', 'obj:activity', 'юридическая регистрация — внесение сведений о лице, праве или факте в официальный реестр', 'world:law/120 — Большая российская энциклопедия, статья «Государственная регистрация»'),
+  ('obj:legal_license', 1, 'essential', 'is_a', 'obj:legal_act', 'лицензия — специальное разрешение уполномоченного органа на осуществление определённого вида деятельности', 'world:law/120 — Большая российская энциклопедия, статья «Лицензирование»'),
+  ('obj:legal_person', 1, 'essential', 'is_a', 'obj:human', 'должностное лицо — человек, который постоянно, временно или по специальному полномочию осуществляет властные полномочия или выполняет организационно-распорядительные функции', 'world:law/120 — Уголовный кодекс Российской Федерации, примечание к статье 285'),
+  ('obj:legal_mandate', 1, 'essential', 'is_a', 'obj:notion', 'правовое полномочие — предоставленное законом или актом право действовать от имени органа или другого лица', 'world:law/120 — Большая российская энциклопедия, статья «Полномочия»'),
+  ('obj:legal_complaint', 1, 'essential', 'is_a', 'obj:document', 'правовая жалоба — обращение с требованием восстановить нарушенное право или проверить решение и действие', 'world:law/120 — учебник обществознания для средней школы');
+
+REPLACE INTO rita_domain_member (domain, concept, source) VALUES
+  ('dom:science.law', 'obj:legal_representative', 'world:law/120'),
+  ('dom:science.law', 'obj:claim_statement', 'world:law/120'),
+  ('dom:science.law', 'obj:legal_precedent', 'world:law/120'),
+  ('dom:science.law', 'obj:legal_custom', 'world:law/120'),
+  ('dom:science.law', 'obj:legal_doctrine', 'world:law/120'),
+  ('dom:science.law', 'obj:legal_analogy', 'world:law/120'),
+  ('dom:science.law', 'obj:legal_gap', 'world:law/120'),
+  ('dom:science.law', 'obj:lawmaking', 'world:law/120'),
+  ('dom:science.law', 'obj:law_enforcement', 'world:law/120'),
+  ('dom:science.law', 'obj:legal_expertise', 'world:law/120'),
+  ('dom:science.law', 'obj:court_order', 'world:law/120'),
+  ('dom:science.law', 'obj:legal_deadline', 'world:law/120'),
+  ('dom:science.law', 'obj:legal_consultation', 'world:law/120'),
+  ('dom:science.law', 'obj:legal_registration', 'world:law/120'),
+  ('dom:science.law', 'obj:legal_license', 'world:law/120'),
+  ('dom:science.law', 'obj:legal_person', 'world:law/120'),
+  ('dom:science.law', 'obj:legal_mandate', 'world:law/120'),
+  ('dom:science.law', 'obj:legal_complaint', 'world:law/120');

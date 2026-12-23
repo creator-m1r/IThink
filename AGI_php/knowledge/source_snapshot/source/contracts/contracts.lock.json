@@ -1,0 +1,206 @@
+{
+    "aspect.sides": {
+        "version": 1,
+        "print": "bbd34bd2ab79917c"
+    },
+    "code.result": {
+        "version": 1,
+        "print": "dd462a738a2e47a4"
+    },
+    "compose.result": {
+        "version": 1,
+        "print": "671e6fb569dc8e2e"
+    },
+    "comprehend.construct": {
+        "version": 1,
+        "print": "26caf30f6b2b87db"
+    },
+    "comprehend.intent": {
+        "version": 1,
+        "print": "5ff3ca33958a6ee0"
+    },
+    "comprehend.segments": {
+        "version": 1,
+        "print": "dcb4a0bd5582d141"
+    },
+    "comprehend.solution": {
+        "version": 1,
+        "print": "cc364047bf3ee7d7"
+    },
+    "connect.formula": {
+        "version": 1,
+        "print": "7693e1b2396f23ba"
+    },
+    "cross.groups": {
+        "version": 1,
+        "print": "0e07906e8753f099"
+    },
+    "eng-eskd": {
+        "version": 4,
+        "print": "b73d5dfeaf4e5318"
+    },
+    "eng-synth": {
+        "version": 1,
+        "print": "754f0264e1c04446"
+    },
+    "eng.council": {
+        "version": 1,
+        "print": "12ce1bb08c402293"
+    },
+    "eng.repair": {
+        "version": 1,
+        "print": "ccb1266ca26c774a"
+    },
+    "eng.spec": {
+        "version": 3,
+        "print": "d9ddfc537bcc3bd0"
+    },
+    "evidence.weight": {
+        "version": 1,
+        "print": "5739b33d7bf847b8"
+    },
+    "games.result": {
+        "version": 1,
+        "print": "96f6758ee205e232"
+    },
+    "learn.definition": {
+        "version": 1,
+        "print": "5fb787b3d01dc699"
+    },
+    "mask.guess": {
+        "version": 1,
+        "print": "f28df5460c8232c6"
+    },
+    "morph.analysis": {
+        "version": 1,
+        "print": "e05c651ea8d8e6c3"
+    },
+    "neural.result": {
+        "version": 2,
+        "print": "c519e11839d8e531"
+    },
+    "person.map": {
+        "version": 1,
+        "print": "2d673ca9ea0d1cc5"
+    },
+    "problem.model": {
+        "version": 1,
+        "print": "7581da008256bc25"
+    },
+    "quality.comparison": {
+        "version": 1,
+        "print": "701f73cfed1d3754"
+    },
+    "research-evidence": {
+        "version": 2,
+        "print": "afbae264eafa1516"
+    },
+    "research-gap": {
+        "version": 1,
+        "print": "979ed00d7f57ea09"
+    },
+    "research-model": {
+        "version": 2,
+        "print": "0dad2a6dd72353de"
+    },
+    "research-proposal": {
+        "version": 1,
+        "print": "27de639db5351897"
+    },
+    "research-search": {
+        "version": 1,
+        "print": "24de0fe2710c49c2"
+    },
+    "research-verify": {
+        "version": 1,
+        "print": "571092aaa035b940"
+    },
+    "rita-answer": {
+        "version": 1,
+        "print": "9f61558768145555"
+    },
+    "rita-plan": {
+        "version": 1,
+        "print": "f492448684740127"
+    },
+    "scale.view": {
+        "version": 1,
+        "print": "8143452438496e30"
+    },
+    "sentence.situation": {
+        "version": 1,
+        "print": "d4d6386e3177937f"
+    },
+    "solver.flow": {
+        "version": 1,
+        "print": "8c4d031c150892a8"
+    },
+    "solver.frame": {
+        "version": 3,
+        "print": "8c1ea9ec5197ace8"
+    },
+    "solver.frame3d": {
+        "version": 1,
+        "print": "d26a536f43a87a03"
+    },
+    "solver.joint": {
+        "version": 1,
+        "print": "dd53d9e280e3aca0"
+    },
+    "solver.result": {
+        "version": 1,
+        "print": "93632bd778b5f826"
+    },
+    "solver.section": {
+        "version": 1,
+        "print": "f53abbebf7c9b62a"
+    },
+    "solver.shaft": {
+        "version": 4,
+        "print": "d74368987fb3c541"
+    },
+    "solver.tol": {
+        "version": 4,
+        "print": "49df2c62d3e8d1d7"
+    },
+    "solver.vessel": {
+        "version": 1,
+        "print": "2c2bebc22f9ec1f3"
+    },
+    "stage.result": {
+        "version": 1,
+        "print": "4101eca62162f2aa"
+    },
+    "syntax.tree": {
+        "version": 1,
+        "print": "7b176597c12bdd17"
+    },
+    "teach.result": {
+        "version": 1,
+        "print": "260395d1aee786f0"
+    },
+    "think.reply": {
+        "version": 1,
+        "print": "25df3a07a980f74c"
+    },
+    "time.events": {
+        "version": 1,
+        "print": "c807976ef5186e89"
+    },
+    "time.order": {
+        "version": 1,
+        "print": "206973d2b35d1099"
+    },
+    "utterance.construct": {
+        "version": 1,
+        "print": "f7a87409e6fd0040"
+    },
+    "vector.similar": {
+        "version": 1,
+        "print": "b4d8e0187866a516"
+    },
+    "word.analysis": {
+        "version": 1,
+        "print": "f0d7c383679678f2"
+    }
+}

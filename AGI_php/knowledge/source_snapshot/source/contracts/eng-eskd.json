@@ -1,0 +1,231 @@
+{
+  "name": "eng-eskd",
+  "version": 4,
+  "provider": "RitaBomBuilder::build + RitaCalcNote::build + RitaEskdRelease::build",
+  "area": "инженерия",
+  "consumers": ["RitaChiefEngineer"],
+  "about": "Выпуск ЕСКД: состав изделия раскладывается по разделам спецификации ГОСТ 2.106 (документация → сборочные единицы → детали → стандартные изделия → материалы), строкам присваиваются номера позиций, считается масса основной надписи и сверяется с массой тел B-Rep ΣρV. При данных задания, варианта или расчёта собирается расчётно-пояснительная записка rita-calc-note/1 (calc_note) с формулами, подстановками, эпюрами inline-SVG и сводкой норм, а её текст — в calc_note_md. При запросе выпуска (release) собирается комплект rita-eskd-release/1: чертёжный план (сборочный и детальные листы), перечень документов и выгруженные файлы — чертежи в SVG и DXF, спецификация и записка в PDF, DOCX и HTML; рядом — приёмка комплекта rita-eskd-acceptance/1 (acceptance): полнота документов и файлов, их целостность, позиции 1-в-1 со спецификацией, масса против тел B-Rep, наложения подписей на листах, разомкнутость размерных цепей и нормы записки. Порядок и названия разделов спецификации и записки — данные rita_draw_rule, плотность материала — rita_eng_material, масса покупного изделия — rita_eng_std_part, названия документов комплекта, графы спецификации, подписи листа и проверки приёмки — release.* и accept.*, размеры листов — format.sheet_size. Задачи дорожки: f6-4-2 добавила записку, f6-4-3 — чертёжный план и выгрузку комплекта, f6-4-4 — полную приёмку на 15 сборочных единицах.",
+  "shape": {
+    "type": "object",
+    "fields": {
+      "schema": {"type": "string"},
+      "designation": {"type": "string"},
+      "name": {"type": "string"},
+      "sections": {"type": "list", "items": {"type": "object", "fields": {
+        "code": {"type": "string"},
+        "title": {"type": "string"},
+        "rows": {"type": "list", "items": {"type": "object", "fields": {
+          "section": {"type": "string"},
+          "position": {"type": "int", "nullable": true},
+          "designation": {"type": "string"},
+          "name": {"type": "string"},
+          "qty": {"type": "int"},
+          "format": {"type": "string", "nullable": true},
+          "zone": {"type": "string", "nullable": true},
+          "note": {"type": "string", "nullable": true},
+          "standard": {"type": "string", "nullable": true},
+          "material": {"type": "string", "nullable": true},
+          "mass_kg": {"type": "number", "nullable": true}
+        }}}
+      }}},
+      "bom_rows": {"type": "list", "items": {"type": "object", "fields": {
+        "section": {"type": "string"},
+        "position": {"type": "int", "nullable": true},
+        "designation": {"type": "string"},
+        "name": {"type": "string"},
+        "qty": {"type": "int"},
+        "format": {"type": "string", "nullable": true},
+        "zone": {"type": "string", "nullable": true},
+        "note": {"type": "string", "nullable": true},
+        "standard": {"type": "string", "nullable": true},
+        "material": {"type": "string", "nullable": true},
+        "mass_kg": {"type": "number", "nullable": true}
+      }}},
+      "mass": {"type": "object", "fields": {
+        "parts_kg": {"type": "number"},
+        "standard_kg": {"type": "number"},
+        "materials_kg": {"type": "number"},
+        "brep_kg": {"type": "number"},
+        "title_block_kg": {"type": "number"}
+      }},
+      "mass_check": {"type": "object", "fields": {
+        "ok": {"type": "bool"},
+        "brep_kg": {"type": "number"},
+        "declared_kg": {"type": "number"},
+        "deviation_kg": {"type": "number"},
+        "deviation_pct": {"type": "number"},
+        "tolerance_pct": {"type": "number"},
+        "offenders": {"type": "list", "items": {"type": "object", "fields": {
+          "ref": {"type": "string"},
+          "kind": {"type": "string"},
+          "brep_kg": {"type": "number"},
+          "declared_kg": {"type": "number"},
+          "deviation_pct": {"type": "number"}
+        }}}
+      }},
+      "issues": {"type": "list", "items": {"type": "object", "fields": {
+        "code": {"type": "string"},
+        "severity": {"type": "enum", "values": ["error", "warn"]},
+        "ref": {"type": "string"}
+      }}},
+      "calc_note": {"type": "object", "fields": {
+        "schema": {"type": "string"},
+        "designation": {"type": "string"},
+        "name": {"type": "string"},
+        "sections": {"type": "list", "items": {"type": "object", "fields": {
+          "code": {"type": "string"},
+          "title": {"type": "string"},
+          "standard": {"type": "string"},
+          "clause": {"type": "string"},
+          "blocks": {"type": "list", "items": {"type": "object", "fields": {
+            "kind": {"type": "string"},
+            "title": {"type": "string"},
+            "text": {"type": "string", "nullable": true},
+            "columns": {"type": "list", "nullable": true, "items": {"type": "string"}},
+            "rows": {"type": "list", "nullable": true, "items": {"type": "list", "items": {"type": "string"}}},
+            "items": {"type": "list", "nullable": true, "items": {"type": "string"}},
+            "formula_id": {"type": "string", "nullable": true},
+            "diagram_id": {"type": "string", "nullable": true}
+          }}}
+        }}},
+        "formulas": {"type": "list", "items": {"type": "object", "fields": {
+          "id": {"type": "string"},
+          "check_kind": {"type": "string"},
+          "target_ref": {"type": "string"},
+          "formula_tex": {"type": "string"},
+          "substitution": {"type": "string"},
+          "have": {"type": "number"},
+          "limit": {"type": "number"},
+          "safety_factor": {"type": "number", "nullable": true},
+          "required_safety": {"type": "number"},
+          "passed": {"type": "bool"},
+          "standard": {"type": "string"},
+          "clause": {"type": "string", "nullable": true}
+        }}},
+        "diagrams": {"type": "list", "items": {"type": "object", "fields": {
+          "id": {"type": "string"},
+          "kind": {"type": "string"},
+          "title": {"type": "string"},
+          "svg": {"type": "string"}
+        }}},
+        "norms": {"type": "list", "items": {"type": "object", "fields": {
+          "standard": {"type": "string"},
+          "clause": {"type": "string", "nullable": true},
+          "title": {"type": "string"}
+        }}},
+        "checks_summary": {"type": "object", "fields": {
+          "total": {"type": "int"},
+          "passed": {"type": "int"},
+          "failed": {"type": "int"},
+          "min_safety": {"type": "number", "nullable": true}
+        }},
+        "md": {"type": "string"},
+        "issues": {"type": "list", "items": {"type": "object", "fields": {
+          "code": {"type": "string"},
+          "severity": {"type": "enum", "values": ["error", "warn"]},
+          "ref": {"type": "string"}
+        }}}
+      }},
+      "calc_note_md": {"type": "string", "nullable": true},
+      "release": {"type": "object", "fields": {
+        "schema": {"type": "string"},
+        "designation": {"type": "string"},
+        "name": {"type": "string"},
+        "title": {"type": "string"},
+        "plan": {"type": "list", "items": {"type": "object", "fields": {
+          "code": {"type": "string"},
+          "kind": {"type": "string"},
+          "title": {"type": "string"},
+          "designation": {"type": "string"},
+          "name": {"type": "string"},
+          "format": {"type": "string"},
+          "scale": {"type": "string"},
+          "zone": {"type": "string", "nullable": true},
+          "material": {"type": "string", "nullable": true},
+          "mass_kg": {"type": "number", "nullable": true},
+          "positions": {"type": "list", "items": {"type": "int"}},
+          "dimensions": {"type": "list", "items": {"type": "object", "fields": {
+            "from": {"type": "string"},
+            "to": {"type": "string"},
+            "value": {"type": "number", "nullable": true}
+          }}},
+          "sheet": {"type": "int"}
+        }}},
+        "documents": {"type": "list", "items": {"type": "object", "fields": {
+          "code": {"type": "string"},
+          "kind": {"type": "string"},
+          "title": {"type": "string"},
+          "designation": {"type": "string"},
+          "format": {"type": "string", "nullable": true},
+          "scale": {"type": "string", "nullable": true},
+          "sheet": {"type": "int", "nullable": true},
+          "files": {"type": "list", "items": {"type": "string"}}
+        }}},
+        "files": {"type": "list", "items": {"type": "object", "fields": {
+          "id": {"type": "string"},
+          "name": {"type": "string"},
+          "doc_code": {"type": "string"},
+          "kind": {"type": "string"},
+          "format": {"type": "string"},
+          "mime": {"type": "string"},
+          "encoding": {"type": "string"},
+          "bytes": {"type": "int"},
+          "sha256": {"type": "string"},
+          "content": {"type": "string"}
+        }}},
+        "totals": {"type": "object", "fields": {
+          "drawings": {"type": "int"},
+          "documents": {"type": "int"},
+          "files": {"type": "int"},
+          "sheets": {"type": "int"},
+          "bytes": {"type": "int"}
+        }},
+        "acceptance": {"type": "object", "fields": {
+          "schema": {"type": "string"},
+          "designation": {"type": "string"},
+          "name": {"type": "string"},
+          "passed": {"type": "bool"},
+          "verdict": {"type": "string"},
+          "checks": {"type": "list", "items": {"type": "object", "fields": {
+            "code": {"type": "string"},
+            "title": {"type": "string"},
+            "ok": {"type": "bool"},
+            "applicable": {"type": "bool"},
+            "checked": {"type": "int"},
+            "issues": {"type": "list", "items": {"type": "object", "fields": {
+              "code": {"type": "string"},
+              "severity": {"type": "enum", "values": ["error", "warn"]},
+              "ref": {"type": "string"},
+              "message": {"type": "string"},
+              "detail": {"type": "object", "nullable": true}
+            }}}
+          }}},
+          "issues": {"type": "list", "items": {"type": "object", "fields": {
+            "code": {"type": "string"},
+            "severity": {"type": "enum", "values": ["error", "warn"]},
+            "ref": {"type": "string"},
+            "message": {"type": "string"},
+            "detail": {"type": "object", "nullable": true}
+          }}},
+          "summary": {"type": "object", "fields": {
+            "checks": {"type": "int"},
+            "passed": {"type": "int"},
+            "failed": {"type": "int"},
+            "issues": {"type": "int"},
+            "errors": {"type": "int"},
+            "warnings": {"type": "int"},
+            "sheets": {"type": "int"},
+            "files": {"type": "int"},
+            "positions": {"type": "int"}
+          }}
+        }},
+        "issues": {"type": "list", "items": {"type": "object", "fields": {
+          "code": {"type": "string"},
+          "severity": {"type": "enum", "values": ["error", "warn"]},
+          "ref": {"type": "string"}
+        }}}
+      }}
+    },
+    "optional": ["calc_note", "calc_note_md", "release"]
+  }
+}

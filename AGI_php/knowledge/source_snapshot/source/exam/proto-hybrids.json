@@ -1,0 +1,305 @@
+{
+ "format": "rita-proto-exam/1",
+ "about": "Отложенный экзамен генеративного прототипирования (Rita/docs/79, раздел 7, П-331, П-339): известные гибриды, которые перед прогоном скрываются из замороженного снимка базы вместе со всеми упоминаниями. Движок на этом наборе не настраивается; прогон экзамена — один раз на ступень.",
+ "domain": "бытовые предметы и простые механизмы",
+ "note": "key_ru — словесный ключ: чем гибрид отличается от родителей. Машинный ключ (ожидаемые слоты) составляется до первого прогона по досье, а не по строкам базы: у самих гибридов в базе слотов мало.",
+ "items": [
+  {
+   "n": 1,
+   "hybrid": "obj:amphibian_vehicle",
+   "parents": [
+    "obj:car",
+    "obj:boat"
+   ],
+   "key_ru": "едет по суше, как автомобиль, и плывёт, как лодка"
+  },
+  {
+   "n": 2,
+   "hybrid": "obj:sofa_bed",
+   "parents": [
+    "obj:sofa",
+    "obj:bed"
+   ],
+   "key_ru": "днём на нём сидят, как на диване, ночью спят, как на кровати; раскладывается"
+  },
+  {
+   "n": 3,
+   "hybrid": "obj:rocking_chair",
+   "parents": [
+    "obj:armchair",
+    "obj:swing"
+   ],
+   "key_ru": "кресло, которое качается"
+  },
+  {
+   "n": 4,
+   "hybrid": "obj:moped",
+   "parents": [
+    "obj:bicycle",
+    "obj:engine"
+   ],
+   "key_ru": "велосипед, который везёт двигатель; педали остаются"
+  },
+  {
+   "n": 5,
+   "hybrid": "obj:trolleybus",
+   "parents": [
+    "obj:bus",
+    "obj:tram"
+   ],
+   "key_ru": "ходит по дороге на колёсах, как автобус, питается от проводов, как трамвай"
+  },
+  {
+   "n": 6,
+   "hybrid": "obj:snowmobile",
+   "parents": [
+    "obj:motorcycle",
+    "obj:sled"
+   ],
+   "key_ru": "мотоцикл на лыжах для езды по снегу"
+  },
+  {
+   "n": 7,
+   "hybrid": "obj:smartphone",
+   "parents": [
+    "obj:phone",
+    "obj:computer"
+   ],
+   "key_ru": "телефон, который выполняет программы"
+  },
+  {
+   "n": 8,
+   "hybrid": "obj:wheelbarrow",
+   "parents": [
+    "obj:crate",
+    "obj:wheel"
+   ],
+   "key_ru": "ёмкость на колесе, которую катят руками"
+  },
+  {
+   "n": 9,
+   "hybrid": "obj:motorboat",
+   "parents": [
+    "obj:boat",
+    "obj:engine"
+   ],
+   "key_ru": "лодка, которую движет двигатель"
+  },
+  {
+   "n": 10,
+   "hybrid": "obj:sailboat",
+   "parents": [
+    "obj:boat",
+    "obj:sail"
+   ],
+   "key_ru": "лодка, которую движет ветер"
+  },
+  {
+   "n": 11,
+   "hybrid": "obj:steam_locomotive",
+   "parents": [
+    "obj:steam_engine",
+    "obj:railway_car"
+   ],
+   "key_ru": "паровая машина на рельсовой тележке, тянет поезд"
+  },
+  {
+   "n": 12,
+   "hybrid": "obj:electric_locomotive",
+   "parents": [
+    "obj:locomotive",
+    "obj:electric_motor"
+   ],
+   "key_ru": "локомотив с электродвигателями, питание от сети"
+  },
+  {
+   "n": 13,
+   "hybrid": "obj:chainsaw",
+   "parents": [
+    "obj:saw",
+    "obj:engine"
+   ],
+   "key_ru": "пила, которую движет двигатель"
+  },
+  {
+   "n": 14,
+   "hybrid": "obj:bulldozer",
+   "parents": [
+    "obj:tractor",
+    "obj:shovel"
+   ],
+   "key_ru": "трактор с отвалом, сдвигает грунт"
+  },
+  {
+   "n": 15,
+   "hybrid": "obj:excavator",
+   "parents": [
+    "obj:tractor",
+    "obj:bucket"
+   ],
+   "key_ru": "самоходная машина с ковшом, копает грунт"
+  },
+  {
+   "n": 16,
+   "hybrid": "obj:robotic_vacuum_cleaner",
+   "parents": [
+    "obj:vacuum_cleaner",
+    "obj:robot"
+   ],
+   "key_ru": "пылесос, который убирает сам"
+  },
+  {
+   "n": 17,
+   "hybrid": "obj:bunk_bed",
+   "parents": [
+    "obj:bed",
+    "obj:stairs"
+   ],
+   "key_ru": "две кровати одна над другой с лестницей"
+  },
+  {
+   "n": 18,
+   "hybrid": "obj:electric_car",
+   "parents": [
+    "obj:car",
+    "obj:electric_motor"
+   ],
+   "key_ru": "автомобиль с электродвигателем и батареей вместо двигателя на топливе"
+  },
+  {
+   "n": 19,
+   "hybrid": "obj:hybrid_car",
+   "parents": [
+    "obj:electric_car",
+    "obj:internal_combustion_engine"
+   ],
+   "key_ru": "автомобиль с двумя двигателями: электрическим и на топливе"
+  },
+  {
+   "n": 20,
+   "hybrid": "obj:airship",
+   "parents": [
+    "obj:hot_air_balloon",
+    "obj:propeller"
+   ],
+   "key_ru": "аэростат, который летит туда, куда нужно"
+  },
+  {
+   "n": 21,
+   "hybrid": "obj:electric_kettle",
+   "parents": [
+    "obj:teapot",
+    "obj:heater"
+   ],
+   "key_ru": "чайник со своим нагревателем"
+  },
+  {
+   "n": 22,
+   "hybrid": "obj:laptop",
+   "parents": [
+    "obj:computer",
+    "obj:battery"
+   ],
+   "key_ru": "переносной компьютер со своим питанием"
+  },
+  {
+   "n": 23,
+   "hybrid": "obj:tablet",
+   "parents": [
+    "obj:computer",
+    "obj:touchscreen"
+   ],
+   "key_ru": "компьютер, которым управляют касанием экрана"
+  },
+  {
+   "n": 24,
+   "hybrid": "obj:combine",
+   "parents": [
+    "obj:tractor",
+    "obj:thresher"
+   ],
+   "key_ru": "самоходная машина: жнёт и молотит"
+  },
+  {
+   "n": 25,
+   "hybrid": "obj:forklift",
+   "parents": [
+    "obj:truck",
+    "obj:hoist"
+   ],
+   "key_ru": "самоходная машина, которая поднимает и возит груз"
+  },
+  {
+   "n": 26,
+   "hybrid": "obj:tank_mil",
+   "parents": [
+    "obj:tractor",
+    "obj:cannon"
+   ],
+   "key_ru": "гусеничная бронированная машина с пушкой"
+  },
+  {
+   "n": 27,
+   "hybrid": "obj:pickup",
+   "parents": [
+    "obj:car",
+    "obj:truck"
+   ],
+   "key_ru": "легковой автомобиль с открытым кузовом для груза"
+  },
+  {
+   "n": 28,
+   "hybrid": "obj:copier",
+   "parents": [
+    "obj:printer",
+    "obj:camera"
+   ],
+   "key_ru": "снимает изображение листа и печатает копию"
+  },
+  {
+   "n": 29,
+   "hybrid": "obj:bookcase",
+   "parents": [
+    "obj:wardrobe",
+    "obj:shelf"
+   ],
+   "key_ru": "шкаф с полками для книг"
+  },
+  {
+   "n": 30,
+   "hybrid": "obj:desk",
+   "parents": [
+    "obj:table",
+    "obj:drawer"
+   ],
+   "key_ru": "стол с ящиками для письма и работы"
+  },
+  {
+   "n": 31,
+   "hybrid": "obj:warplane",
+   "parents": [
+    "obj:airplane",
+    "obj:cannon"
+   ],
+   "key_ru": "самолёт с оружием"
+  },
+  {
+   "n": 32,
+   "hybrid": "obj:self_driving_car",
+   "parents": [
+    "obj:car",
+    "obj:robot"
+   ],
+   "key_ru": "автомобиль, который ведёт себя сам"
+  },
+  {
+   "n": 33,
+   "hybrid": "obj:video_camera",
+   "parents": [
+    "obj:camera",
+    "obj:microphone"
+   ],
+   "key_ru": "записывает движущееся изображение со звуком"
+  }
+ ]
+}

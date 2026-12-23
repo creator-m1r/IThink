@@ -1,0 +1,102 @@
+-- Музыка: понятия следующего уровня — музыкальная теория, выразительные средства,
+-- исполнение и аппаратура. Метка строк — source = 'world:music/320'.
+-- Источники сведений: Большая российская энциклопедия, статьи «Каденция», «Модуляция»,
+-- «Контрапункт», «Музыкальная фактура», «Динамика», «Синкопа», «Музыкальная форма»,
+-- «Репетиция» и «Метроном».
+
+DELETE FROM rita_concept WHERE source = 'world:music/320';
+DELETE FROM rita_relation WHERE source = 'world:music/320';
+DELETE FROM rita_essence WHERE source = 'world:music/320';
+DELETE FROM rita_domain_member WHERE source = 'world:music/320';
+
+REPLACE INTO rita_concept (id, class, head, mods, tail, gender, status, source, rev, note_ru) VALUES
+  ('obj:cadence', 'object', 'каденция', '', '', 'f', 'kb', 'world:music/320', 'kb', NULL),
+  ('obj:modulation', 'object', 'модуляция', '', '', 'f', 'kb', 'world:music/320', 'kb', NULL),
+  ('obj:counterpoint', 'object', 'контрапункт', '', '', 'm', 'kb', 'world:music/320', 'kb', NULL),
+  ('obj:musical_texture', 'object', 'фактура', 'музыкальный', '', 'f', 'kb', 'world:music/320', 'kb', NULL),
+  ('obj:dynamics', 'object', 'динамика', 'музыкальный', '', 'f', 'kb', 'world:music/320', 'kb', NULL),
+  ('obj:musical_accent', 'object', 'акцент', 'музыкальный', '', 'm', 'kb', 'world:music/320', 'kb', NULL),
+  ('obj:syncopation', 'object', 'синкопа', '', '', 'f', 'kb', 'world:music/320', 'kb', NULL),
+  ('obj:musical_phrase', 'object', 'фраза', 'музыкальный', '', 'f', 'kb', 'world:music/320', 'kb', NULL),
+  ('obj:musical_motif', 'object', 'мотив', 'музыкальный', '', 'm', 'kb', 'world:music/320', 'kb', NULL),
+  ('obj:musical_form', 'object', 'форма', 'музыкальный', '', 'f', 'kb', 'world:music/320', 'kb', NULL),
+  ('obj:rehearsal', 'object', 'репетиция', '', '', 'f', 'kb', 'world:music/320', 'kb', NULL),
+  ('obj:musical_performance', 'object', 'исполнение', 'музыкальный', '', 'n', 'kb', 'world:music/320', 'kb', NULL),
+  ('obj:music_recording', 'object', 'запись', 'музыкальный', '', 'f', 'kb', 'world:music/320', 'kb', NULL),
+  ('obj:metronome', 'object', 'метроном', '', '', 'm', 'kb', 'world:music/320', 'kb', NULL),
+  ('obj:music_studio', 'object', 'студия', 'звукозаписывающий', '', 'f', 'kb', 'world:music/320', 'kb', NULL);
+
+REPLACE INTO rita_relation (subj, rel, obj, qty, n, status, source, rev) VALUES
+  ('obj:cadence', 'is_a', 'obj:music_element', NULL, 1, 'kb', 'world:music/320', 'kb'),
+  ('obj:modulation', 'is_a', 'obj:music_element', NULL, 1, 'kb', 'world:music/320', 'kb'),
+  ('obj:counterpoint', 'is_a', 'obj:music_element', NULL, 1, 'kb', 'world:music/320', 'kb'),
+  ('obj:musical_texture', 'is_a', 'obj:music_element', NULL, 1, 'kb', 'world:music/320', 'kb'),
+  ('obj:dynamics', 'is_a', 'obj:music_element', NULL, 1, 'kb', 'world:music/320', 'kb'),
+  ('obj:musical_accent', 'is_a', 'obj:music_element', NULL, 1, 'kb', 'world:music/320', 'kb'),
+  ('obj:syncopation', 'is_a', 'obj:rhythm', NULL, 1, 'kb', 'world:music/320', 'kb'),
+  ('obj:musical_phrase', 'is_a', 'obj:music_element', NULL, 1, 'kb', 'world:music/320', 'kb'),
+  ('obj:musical_motif', 'is_a', 'obj:music_element', NULL, 1, 'kb', 'world:music/320', 'kb'),
+  ('obj:musical_form', 'is_a', 'obj:music_element', NULL, 1, 'kb', 'world:music/320', 'kb'),
+  ('obj:rehearsal', 'is_a', 'obj:activity', NULL, 1, 'kb', 'world:music/320', 'kb'),
+  ('obj:musical_performance', 'is_a', 'obj:activity', NULL, 1, 'kb', 'world:music/320', 'kb'),
+  ('obj:music_recording', 'is_a', 'obj:artifact', NULL, 1, 'kb', 'world:music/320', 'kb'),
+  ('obj:metronome', 'is_a', 'obj:device', NULL, 1, 'kb', 'world:music/320', 'kb'),
+  ('obj:music_studio', 'is_a', 'obj:premises', NULL, 1, 'kb', 'world:music/320', 'kb'),
+  ('obj:musical_form', 'has_part', 'obj:musical_motif', NULL, 2, 'kb', 'world:music/320', 'kb'),
+  ('obj:musical_form', 'has_part', 'obj:musical_phrase', NULL, 3, 'kb', 'world:music/320', 'kb'),
+  ('obj:music_work', 'has_part', 'obj:musical_phrase', NULL, 3, 'kb', 'world:music/320', 'kb'),
+  ('obj:musical_phrase', 'part_of', 'obj:music_work', NULL, 1, 'kb', 'world:music/320', 'kb'),
+  ('obj:musical_motif', 'part_of', 'obj:music_theme', NULL, 1, 'kb', 'world:music/320', 'kb'),
+  ('obj:rehearsal', 'used_for', 'act:learn', NULL, 1, 'kb', 'world:music/320', 'kb'),
+  ('obj:musical_performance', 'used_for', 'act:see', NULL, 1, 'kb', 'world:music/320', 'kb'),
+  ('obj:metronome', 'used_for', 'act:learn', NULL, 1, 'kb', 'world:music/320', 'kb'),
+  ('obj:music_studio', 'has_part', 'obj:microphone', NULL, 1, 'kb', 'world:music/320', 'kb');
+
+REPLACE INTO rita_essence (concept, n, kind, rel, obj, note_ru, source) VALUES
+  ('obj:cadence', 1, 'essential', 'is_a', 'obj:music_element', 'каденция — оборот, который завершает музыкальную фразу или произведение и создаёт ощущение остановки', 'world:music/320'),
+  ('obj:cadence', 2, 'fact', 'fact', '', 'Каденция может завершать музыкальную мысль полностью или временно.', 'world:music/320'),
+  ('obj:modulation', 1, 'essential', 'is_a', 'obj:music_element', 'модуляция — переход из одной тональности в другую внутри музыкального произведения', 'world:music/320'),
+  ('obj:modulation', 2, 'fact', 'fact', '', 'Модуляция изменяет тональный центр произведения.', 'world:music/320'),
+  ('obj:counterpoint', 1, 'essential', 'is_a', 'obj:music_element', 'контрапункт — сочетание самостоятельных мелодических голосов в одновременном звучании', 'world:music/320'),
+  ('obj:counterpoint', 2, 'fact', 'fact', '', 'Контрапункт используют в полифонической музыке.', 'world:music/320'),
+  ('obj:musical_texture', 1, 'essential', 'is_a', 'obj:music_element', 'музыкальная фактура — устройство музыкальной ткани и соотношение голосов в произведении', 'world:music/320'),
+  ('obj:musical_texture', 2, 'fact', 'fact', '', 'Фактура бывает одноголосной, гомофонной и полифонической.', 'world:music/320'),
+  ('obj:dynamics', 1, 'essential', 'is_a', 'obj:music_element', 'музыкальная динамика — изменение силы звучания в музыкальном произведении', 'world:music/320'),
+  ('obj:dynamics', 2, 'fact', 'fact', '', 'Динамику обозначают специальными знаками и итальянскими терминами.', 'world:music/320'),
+  ('obj:musical_accent', 1, 'essential', 'is_a', 'obj:music_element', 'музыкальный акцент — выделение отдельного звука или доли силой, длительностью или тембром', 'world:music/320'),
+  ('obj:musical_accent', 2, 'fact', 'fact', '', 'Акцент помогает подчеркнуть ритмическую или мелодическую структуру.', 'world:music/320'),
+  ('obj:syncopation', 1, 'essential', 'is_a', 'obj:rhythm', 'синкопа — ритмический приём, при котором ударение переносится с сильной доли на слабую или с паузы на звук', 'world:music/320'),
+  ('obj:syncopation', 2, 'fact', 'fact', '', 'Синкопа создаёт смещение привычного ритмического акцента.', 'world:music/320'),
+  ('obj:musical_phrase', 1, 'essential', 'is_a', 'obj:music_element', 'музыкальная фраза — относительно завершённая часть мелодии, выражающая музыкальную мысль', 'world:music/320'),
+  ('obj:musical_phrase', 2, 'fact', 'fact', '', 'Фразы часто заканчиваются каденцией.', 'world:music/320'),
+  ('obj:musical_motif', 1, 'essential', 'is_a', 'obj:music_element', 'музыкальный мотив — небольшая выразительная часть мелодии или музыкальной темы', 'world:music/320'),
+  ('obj:musical_motif', 2, 'fact', 'fact', '', 'Мотив может повторяться и изменяться в разных частях произведения.', 'world:music/320'),
+  ('obj:musical_form', 1, 'essential', 'is_a', 'obj:music_element', 'музыкальная форма — строение произведения и порядок его частей', 'world:music/320'),
+  ('obj:musical_form', 2, 'fact', 'fact', '', 'Форму произведения создают повторение, контраст и развитие музыкального материала.', 'world:music/320'),
+  ('obj:rehearsal', 1, 'essential', 'is_a', 'obj:activity', 'репетиция — подготовительное исполнение произведения для отработки его партий и согласованности', 'world:music/320'),
+  ('obj:rehearsal', 2, 'fact', 'fact', '', 'На репетиции исполнители уточняют темп, динамику и вступления.', 'world:music/320'),
+  ('obj:musical_performance', 1, 'essential', 'is_a', 'obj:activity', 'музыкальное исполнение — воспроизведение произведения голосом или на инструментах перед слушателями или записью', 'world:music/320'),
+  ('obj:musical_performance', 2, 'fact', 'fact', '', 'Исполнение может быть сольным, ансамблевым или оркестровым.', 'world:music/320'),
+  ('obj:music_recording', 1, 'essential', 'is_a', 'obj:artifact', 'музыкальная запись — зафиксированное исполнение или звучание музыкального произведения', 'world:music/320'),
+  ('obj:music_recording', 2, 'fact', 'fact', '', 'Музыкальную запись можно воспроизводить после окончания исполнения.', 'world:music/320'),
+  ('obj:metronome', 1, 'essential', 'is_a', 'obj:device', 'метроном — устройство, которое задаёт равномерные удары для определения и сохранения темпа', 'world:music/320'),
+  ('obj:metronome', 2, 'fact', 'fact', '', 'Метроном помогает исполнителю поддерживать выбранную скорость музыки.', 'world:music/320'),
+  ('obj:music_studio', 1, 'essential', 'is_a', 'obj:premises', 'звукозаписывающая студия — помещение с оборудованием для записи и обработки звука', 'world:music/320'),
+  ('obj:music_studio', 2, 'fact', 'fact', '', 'В студии записывают исполнителей и редактируют музыкальный материал.', 'world:music/320');
+
+REPLACE INTO rita_domain_member (domain, concept, source) VALUES
+  ('dom:culture.music', 'obj:cadence', 'world:music/320'),
+  ('dom:culture.music', 'obj:modulation', 'world:music/320'),
+  ('dom:culture.music', 'obj:counterpoint', 'world:music/320'),
+  ('dom:culture.music', 'obj:musical_texture', 'world:music/320'),
+  ('dom:culture.music', 'obj:dynamics', 'world:music/320'),
+  ('dom:culture.music', 'obj:musical_accent', 'world:music/320'),
+  ('dom:culture.music', 'obj:syncopation', 'world:music/320'),
+  ('dom:culture.music', 'obj:musical_phrase', 'world:music/320'),
+  ('dom:culture.music', 'obj:musical_motif', 'world:music/320'),
+  ('dom:culture.music', 'obj:musical_form', 'world:music/320'),
+  ('dom:culture.music', 'obj:rehearsal', 'world:music/320'),
+  ('dom:culture.music', 'obj:musical_performance', 'world:music/320'),
+  ('dom:culture.music', 'obj:music_recording', 'world:music/320'),
+  ('dom:culture.music', 'obj:metronome', 'world:music/320'),
+  ('dom:culture.music', 'obj:music_studio', 'world:music/320');

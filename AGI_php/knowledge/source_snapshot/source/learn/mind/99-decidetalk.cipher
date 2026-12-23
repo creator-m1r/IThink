@@ -1,0 +1,325 @@
+@ mind_decide.php
+A ck_eval
+A dl_say
+A dc_ls
+A dc_mp
+A dc_parse
+A dc_choose
+A dc_perm
+A dc_pareto
+A dr_need
+A dr_env
+A dr_memory
+A dr_focus
+A dr_pick_rule
+A dr_run
+A dh_order
+A dh_run
+A du_run
+A do_vote
+A do_count
+A do_subgoals
+A do_story
+A do_sop
+A do_bias
+A dc_vals
+F1 dt_arbiter d:any flags:map -> map ; арбитр решения — схема decide_arbiter (данные rita_circuit_gate, вычисление ck_eval): DECIDE = (N1 ∨ S) ∧ INV ∧ ¬ZE — ответить выбором; ASK = ZE ∨ (W ∧ ¬BEST) — спросить; LOWER = W ∧ ¬S ∧ BEST — предложить снизить требование; BLOCK = NF — допустимых нет; схемы нет — те же формулы
+  sig = {}
+  if db_query(d, "SELECT circuit FROM rita_circuit_gate WHERE circuit = 'decide_arbiter' LIMIT 1", []).len > 0 {
+  sig = ck_eval(d, "decide_arbiter", flags, {})
+  } else {
+  n1 = flags.get_or("N1", false) == true
+  sa = flags.get_or("S", false) == true
+  iv = flags.get_or("INV", false) == true
+  ze = flags.get_or("ZE", false) == true
+  wd = flags.get_or("W", false) == true
+  bs = flags.get_or("BEST", false) == true
+  sig["DECIDE"] = (n1 or sa) and iv and !ze
+  sig["ASK"] = ze or (wd and !bs)
+  sig["LOWER"] = wd and !sa and bs
+  sig["BLOCK"] = flags.get_or("NF", false) == true
+  }
+  out = {}
+  for k in flags.keys() { out[str(k)] = flags[k] == true }
+  for k in ["DECIDE", "ASK", "LOWER", "BLOCK"] { out[str(k)] = sig.get_or(str(k), false) == true }
+  return out
+F2 dt_level d:any sig:map -> map ; уровень полномочий A0–A4 из тех же флагов (Э7, слой RitaDecisionAuthority): первая по приоритету строка rita_decide_level, чьё условие истинно; {level, action — block, ask, experiment, act; note}
+  for r in db_query(d, "SELECT need, level, action, note FROM rita_decide_level ORDER BY prio", []) {
+  if dr_need(sig, str(r["need"])) { return {level: str(r["level"]), action: str(r["action"]), note: str(r["note"])} }
+  }
+  return {level: "A3", action: "ask", note: ""}
+F3 dt_bits sig:map -> str ; поднятые флаги строкой «N1 S INV DECIDE» — для монитора
+  out = []
+  for k in sig.keys() {
+  if sig[k] == true { out.push(str(k)) }
+  }
+  return out.join(" ")
+F4 dt_log d:any ctx:map rule:str why:str env:map kind:str sig:map lv:map choice:str reply:str -> int ; монитор решения: строка rita_decide_log (правило, причина, признаки среды, флаги, уровень) — для вопроса «почему?»; и запись в журнал решений слоя полномочий rita_decision_log, если он есть
+  session = str(ctx.get_or("session", ""))
+  turn = int(ctx.get_or("turn", 0))
+  db_exec(d, "CREATE TABLE IF NOT EXISTS rita_decide_log (session TEXT NOT NULL, turn INTEGER NOT NULL, at TEXT NOT NULL, rule TEXT NOT NULL, why TEXT NOT NULL, env TEXT NOT NULL, kind TEXT NOT NULL, flags TEXT NOT NULL, level TEXT NOT NULL, choice TEXT NOT NULL, reply TEXT NOT NULL)", [])
+  db_exec(d, "INSERT INTO rita_decide_log (session, turn, at, rule, why, env, kind, flags, level, choice, reply) VALUES (?, ?, datetime('now'), ?, ?, ?, ?, ?, ?, ?, ?)", [session, turn, rule, why, F3(env), kind, F3(sig), str(lv["level"]), choice, reply])
+  if db_query(d, "SELECT name FROM sqlite_master WHERE name = 'rita_decision_log'", []).len > 0 {
+  seq = 1
+  for r in db_query(d, "SELECT COALESCE(MAX(seq), 0) + 1 AS s FROM rita_decision_log WHERE session_id = ?", [session]) { seq = int(r["s"]) }
+  db_exec(d, "INSERT INTO rita_decision_log (session_id, seq, project_id, level, action, decision_point, chosen, rejected, grounds, assumptions, invalidation, risk, created_at, superseded_by) VALUES (?, ?, 'decide', ?, ?, ?, ?, '[]', ?, '[]', '[]', 0, CAST(strftime('%s', 'now') AS INTEGER), 0)", [session, seq, str(lv["level"]), str(lv["action"]), str(ctx.get_or("text", "")).slice(0, 160), json_encode(choice), json_encode([rule, kind, F3(sig)])])
+  }
+  return 1
+F5 dt_doubt d:any ctx:map note:str -> int ; сторож инвариантности сработал (выбор зависит от порядка или рамки): запись в журнал сомнений решений rita_decide_doubt — не удалять, разбирать
+  db_exec(d, "CREATE TABLE IF NOT EXISTS rita_decide_doubt (session TEXT NOT NULL, at TEXT NOT NULL, text TEXT NOT NULL, note TEXT NOT NULL)", [])
+  db_exec(d, "INSERT INTO rita_decide_doubt (session, at, text, note) VALUES (?, datetime('now'), ?, ?)", [str(ctx.get_or("session", "")), str(ctx.get_or("text", "")), note])
+  return 1
+F6 dt_finish d:any ctx:map rule:str why:str env:map kind:str flags:map choice:str reply:str -> map ; общий выход модуля: арбитр → уровень полномочий → монитор; уровень A1 из-за запретной области — напоминание; {reply, note, final}
+  sig = F1(d, flags)
+  lv = F2(d, sig)
+  out = reply
+  if sig.get_or("INV", true) != true and rule != "satisfice" {
+  F5(d, ctx, "выбор зависит от порядка вариантов: " + kind)
+  out = out + " " + dl_say(d, "dt.noinv")
+  }
+  F4(d, ctx, rule, why, env, kind, sig, lv, choice, out)
+  return {reply: out, note: "теория решений: " + rule + "/" + kind + ", " + str(lv["level"]), final: true}
+F7 dt_name task:map i:int -> str ; имя варианта по номеру или пусто
+  if i < 0 { return "" }
+  return str(dc_ls(task["alts"])[i])
+F8 m_dc_ask ctx:map -> map ; модуль разговора теории решений (D-638m): задача выбора из реплики → признаки среды → правило по «ножницам Саймона» (данные rita_decide_rule) → эталон (Парето), удовлетворительность с поиском, эвристика, правила неопределённости или групповой выбор → арбитр decide_arbiter → уровень A0–A4 → монитор; не разобрала — молчит
+  dbp = str(ctx.get_or("db", ""))
+  if dbp == "" { return {} }
+  d = db_open(dbp)
+  if db_query(d, "SELECT name FROM sqlite_master WHERE name = 'rita_decide_rule'", []).len == 0 { return {} }
+  text = str(ctx.get_or("text", ""))
+  low = text.lower().replace("ё", "е")
+  head = low
+  k = low.index(":")
+  if k >= 0 { head = low.slice(0, k) }
+  env0 = dr_env(d, text, {alts: [], crits: [], main: ""})
+  if regex_find("неопределенн|исход|при риске|состояни[яй] (среды|природы)", head) != "" {
+  r = du_run(d, text)
+  if r.len > 0 {
+  fl = {}
+  fl["N1"] = str(r["kind"]) == "dom"
+  fl["S"] = int(r["pick"]) >= 0
+  fl["INV"] = r["inv"] == true
+  fl["BEST"] = int(r["pick"]) >= 0
+  fl["SPLIT"] = r["split"] == true
+  fl["RESTRICTED"] = env0.get_or("RESTRICTED", false) == true
+  rep = str(r["reply"])
+  if env0.get_or("RESTRICTED", false) == true { rep = rep + " " + dl_say(d, "dt.restricted") }
+  return F6(d, ctx, "uncert", dl_say(d, "dt.why.uncert"), env0, str(r["kind"]), fl, "", rep)
+  }
+  }
+  if regex_find("голос", head) != "" {
+  r = do_vote(d, text)
+  if r.len == 0 { r = do_count(d, text) }
+  if r.len > 0 {
+  fl = {}
+  fl["GROUP"] = true
+  fl["S"] = int(r["pick"]) >= 0
+  fl["N1"] = int(r["pick"]) >= 0
+  fl["INV"] = true
+  fl["BEST"] = int(r["pick"]) >= 0
+  return F6(d, ctx, "group", dl_say(d, "dt.why.group"), env0, str(r["kind"]), fl, "", str(r["reply"]))
+  }
+  }
+  task = dc_parse(d, text)
+  if task.get_or("ok", false) != true { return {} }
+  env = dr_env(d, text, task)
+  pre = []
+  t2 = task
+  mm = dr_memory(d, task)
+  pk = dr_pick_rule(d, env)
+  rule = str(pk["rule"])
+  if mm["ovf"] == true and (rule == "full" or rule == "satisfice") {
+  t2 = dr_focus(d, task)
+  cn = []
+  for c in dc_ls(t2["crits"]) {
+  for q in db_query(d, "SELECT name FROM rita_decide_crit WHERE id = ?", [str(c)]) { cn.push(str(q["name"])) }
+  }
+  pre.push(dl_say(d, "dr.ovf").replace("{c}", str(int(mm["cells"]))).replace("{m}", str(int(mm["wm"]))).replace("{r}", cn.join(" и ")))
+  }
+  order = dh_order(d, text, t2)
+  fl = {}
+  fl["RESTRICTED"] = env.get_or("RESTRICTED", false) == true
+  fl["OVF"] = mm["ovf"] == true
+  fl["N1"] = dc_pareto(t2).len == 1
+  fl["NF"] = dc_pareto(t2).len == 0
+  r = {}
+  if dc_pareto(t2).len == 0 and rule != "satisfice" { rule = "full" }
+  if rule == "satisfice" {
+  r = dr_run(d, t2, env, str(ctx.get_or("session", "")))
+  fl["S"] = r["sat"] == true
+  fl["W"] = r["wd"] == true
+  fl["BEST"] = r["bst"] == true
+  fl["INV"] = true
+  fl["NF"] = false
+  fl["N1"] = false
+  } else {
+  if rule == "full" or rule == "restricted" {
+  mode = ""
+  if rule == "restricted" { mode = "restricted" }
+  r = dc_choose(d, t2, mode)
+  r2 = dc_choose(d, dc_perm(t2), mode)
+  fl["S"] = int(r["pick"]) >= 0 and mode == ""
+  fl["ZE"] = str(r["kind"]) == "ask"
+  fl["NF"] = str(r["kind"]) == "block"
+  fl["BEST"] = int(r["pick"]) >= 0
+  fl["INV"] = F7(t2, int(r["pick"])) == F7(dc_perm(t2), int(r2["pick"]))
+  if mode != "" { fl["N1"] = false }
+  if str(r["kind"]) == "block" {
+  sg = do_subgoals(d, t2)
+  if sg != "" { r["reply"] = str(r["reply"]) + " " + sg }
+  }
+  } else {
+  r = dh_run(d, t2, rule, order)
+  r2 = dh_run(d, dc_perm(t2), rule, order)
+  fl["S"] = int(r["pick"]) >= 0
+  fl["BEST"] = int(r["pick"]) >= 0
+  fl["INV"] = F7(t2, int(r["pick"])) == F7(dc_perm(t2), int(r2["pick"]))
+  }
+  }
+  rep = str(r["reply"])
+  if pre.len > 0 { rep = pre.join(" ") + " " + rep }
+  if fl["RESTRICTED"] == true and rule != "restricted" { rep = rep + " " + dl_say(d, "dt.restricted") }
+  ch = ""
+  if r.has("pick") { ch = F7(t2, int(r["pick"])) }
+  if (rule == "full" or rule == "restricted") and (str(r["kind"]) == "many" or str(r["kind"]) == "ask") { F12(d, ctx, text, str(t2["main"]), str(r["kind"])) } else { F12(d, ctx, "", "", "") }
+  return F6(d, ctx, rule, str(pk["why"]), env, str(r["kind"]), fl, ch, rep)
+F9 m_dc_org ctx:map -> map ; модуль разговора об организациях: «что делать по процедуре, если …» — стандартная процедура (Марч и Саймон) или проблемный поиск; рассказ о решении в организации — разбор по четырём потокам «мусорной корзины»; не разобрала — молчит
+  dbp = str(ctx.get_or("db", ""))
+  if dbp == "" { return {} }
+  d = db_open(dbp)
+  if db_query(d, "SELECT name FROM sqlite_master WHERE name = 'rita_decide_stream'", []).len == 0 { return {} }
+  text = str(ctx.get_or("text", ""))
+  low = text.lower().replace("ё", "е")
+  r = {}
+  if regex_find("процедур|регламент|по инструкции|по уставу", low) != "" { r = do_sop(d, text) } else { r = do_story(d, text) }
+  if r.len == 0 { return {} }
+  fl = {}
+  fl["INV"] = true
+  fl["S"] = str(r["kind"]) == "sop"
+  fl["GROUP"] = true
+  return F6(d, ctx, "org", dl_say(d, "dt.why.org"), {}, str(r["kind"]), fl, "", str(r["reply"]))
+F10 m_dc_bias ctx:map -> map ; модуль разговора: ошибка суждения в рассуждении собеседника (Канеман и Тверски) — название и подсказка; не нашла — молчит
+  dbp = str(ctx.get_or("db", ""))
+  if dbp == "" { return {} }
+  d = db_open(dbp)
+  if db_query(d, "SELECT name FROM sqlite_master WHERE name = 'rita_decide_bias'", []).len == 0 { return {} }
+  r = do_bias(d, str(ctx.get_or("text", "")))
+  if r.len == 0 { return {} }
+  return {reply: str(r["reply"]), note: "теория решений: ошибка суждения", final: true}
+F11 m_dc_why ctx:map -> map ; «почему так?» после решения: монитор пересказывает правило, признаки среды, флаги и уровень полномочий последнего решения сеанса (не старше трёх ходов); решения не было — молчит
+  dbp = str(ctx.get_or("db", ""))
+  if dbp == "" { return {} }
+  d = db_open(dbp)
+  if db_query(d, "SELECT name FROM sqlite_master WHERE name = 'rita_decide_log'", []).len == 0 { return {} }
+  turn = int(ctx.get_or("turn", 0))
+  rs = db_query(d, "SELECT rule, why, env, kind, flags, level FROM rita_decide_log WHERE session = ? AND turn >= ? ORDER BY rowid DESC LIMIT 1", [str(ctx.get_or("session", "")), turn - 3])
+  if rs.len == 0 { return {} }
+  r = rs[0]
+  env = []
+  for e in str(r["env"]).split(" ") {
+  for q in db_query(d, "SELECT note FROM rita_decide_env WHERE flag = ? LIMIT 1", [str(e)]) { env.push(str(q["note"])) }
+  }
+  es = dl_say(d, "dt.env.none")
+  if env.len > 0 { es = env.join(", ") }
+  s = dl_say(d, "dt.why").replace("{r}", dl_say(d, "dt.rule." + str(r["rule"]))).replace("{w}", str(r["why"])).replace("{e}", es).replace("{f}", str(r["flags"])).replace("{l}", str(r["level"]))
+  return {reply: s, note: "теория решений: почему", final: true}
+F12 dt_pend_save d:any ctx:map text:str mainc:str kind:str -> int ; незакрытая задача выбора сеанса: Рита спросила «что важнее» (many) или недостающее значение (ask) — следующая короткая реплика её продолжит; пустой текст — задача закрыта
+  db_exec(d, "CREATE TABLE IF NOT EXISTS rita_decide_pending (session TEXT PRIMARY KEY, turn INTEGER NOT NULL, text TEXT NOT NULL, main TEXT NOT NULL, kind TEXT NOT NULL, extra TEXT NOT NULL DEFAULT '')", [])
+  session = str(ctx.get_or("session", ""))
+  if text == "" {
+  db_exec(d, "DELETE FROM rita_decide_pending WHERE session = ?", [session])
+  return 0
+  }
+  db_exec(d, "REPLACE INTO rita_decide_pending (session, turn, text, main, kind, extra) VALUES (?, ?, ?, ?, ?, '')", [session, int(ctx.get_or("turn", 0)), text, mainc, kind])
+  return 1
+F13 dt_crit_of d:any text:str crits:list -> str ; критерии, названные в короткой реплике («время», «цена важнее», «сначала время, потом цена»): слова с основой из rita_decide_word, входящие в задачу, по порядку через запятую
+  low = text.lower().replace("ё", "е").replace(",", " ").replace("—", " ").replace("?", " ").replace("!", " ").replace(".", " ")
+  out = []
+  for w in low.split(" ") {
+  t = str(w).trim()
+  if t.len >= 3 {
+  for r in db_query(d, "SELECT crit FROM rita_decide_word WHERE ? LIKE stem || '%' ORDER BY length(stem) DESC LIMIT 1", [t]) {
+  if crits.has(str(r["crit"])) and !out.has(str(r["crit"])) { out.push(str(r["crit"])) }
+  }
+  }
+  }
+  return out.join(",")
+F14 m_dc_more ctx:map -> map ; продолжение задачи выбора (D-639m): после «что важнее — цена или время?» ответ «время» — лексикографический выбор по нему; после «не знаю: время у «поезд»» ответ «10 часов» или «у поезда 10 часов» — значение в пустую клетку и разбор заново; задачи нет или она старше двух ходов — молчит
+  dbp = str(ctx.get_or("db", ""))
+  if dbp == "" { return {} }
+  d = db_open(dbp)
+  if db_query(d, "SELECT name FROM sqlite_master WHERE name = 'rita_decide_pending'", []).len == 0 { return {} }
+  turn = int(ctx.get_or("turn", 0))
+  rs = db_query(d, "SELECT text, main, kind, extra FROM rita_decide_pending WHERE session = ? AND turn >= ?", [str(ctx.get_or("session", "")), turn - 2])
+  if rs.len == 0 { return {} }
+  orig = str(rs[0]["text"])
+  kind = str(rs[0]["kind"])
+  text = str(ctx.get_or("text", ""))
+  task = dc_parse(d, orig)
+  if task.get_or("ok", false) != true { return {} }
+  alts = dc_ls(task["alts"])
+  crits = dc_ls(task["crits"])
+  vals = dc_mp(task["vals"])
+  for e in str(rs[0]["extra"]).trim().split(" ") {
+  es = str(e)
+  if es.index("=") > 0 and es.index("@") > 0 {
+  kc = es.slice(0, es.index("="))
+  kv = es.slice(es.index("=") + 1, es.index("@"))
+  ki = es.slice(es.index("@") + 1, es.len)
+  vals[ki + "|" + kc] = float(kv)
+  }
+  }
+  base = {}
+  for k in vals.keys() { base[str(k)] = float(vals[k]) }
+  mainc = str(rs[0]["main"])
+  got = false
+  nc = F13(d, text, crits)
+  vs = dc_vals(d, text)
+  if vs.len > 0 {
+  low = text.lower().replace("ё", "е")
+  for c in vs.keys() {
+  holes = []
+  for i in 0..alts.len {
+  if !vals.has(str(i) + "|" + str(c)) { holes.push(i) }
+  }
+  target = -1
+  for i in holes {
+  nm = str(alts[int(i)])
+  stem = nm
+  if stem.len > 4 { stem = stem.slice(0, stem.len - 1) }
+  if low.index(stem) >= 0 { target = int(i) }
+  }
+  if target < 0 and holes.len == 1 { target = int(holes[0]) }
+  if target >= 0 {
+  vals[str(target) + "|" + str(c)] = float(vs[c])
+  got = true
+  }
+  }
+  }
+  if nc != "" and vs.len == 0 {
+  mainc = nc
+  got = true
+  }
+  if !got { return {} }
+  t2 = {ok: true, alts: alts, vals: vals, crits: crits, dirs: dc_mp(task["dirs"]), bounds: dc_ls(task["bounds"]), main: mainc}
+  r = dc_choose(d, t2, "")
+  fl = {}
+  fl["S"] = int(r["pick"]) >= 0
+  fl["ZE"] = str(r["kind"]) == "ask"
+  fl["NF"] = str(r["kind"]) == "block"
+  fl["BEST"] = int(r["pick"]) >= 0
+  fl["N1"] = int(r["nd"]) == 1
+  fl["INV"] = true
+  extra = ""
+  for c in vs.keys() {
+  for i in 0..alts.len {
+  if !base.has(str(i) + "|" + str(c)) and vals.has(str(i) + "|" + str(c)) { extra = extra + " " + str(c) + "=" + str(float(vals[str(i) + "|" + str(c)])) + "@" + str(i) }
+  }
+  }
+  if str(r["kind"]) == "many" or str(r["kind"]) == "ask" {
+  db_exec(d, "UPDATE rita_decide_pending SET turn = ?, main = ?, kind = ?, extra = extra || ? WHERE session = ?", [turn, mainc, str(r["kind"]), extra, str(ctx.get_or("session", ""))])
+  } else { F12(d, ctx, "", "", "") }
+  ch = ""
+  if int(r["pick"]) >= 0 { ch = str(alts[int(r["pick"])]) }
+  return F6(d, ctx, "full", dl_say(d, "dt.why.more"), {}, str(r["kind"]), fl, ch, str(r["reply"]))

@@ -1,0 +1,125 @@
+@ compute_sha256.php
+F1 sh_k -> list ; 64 постоянные раундов SHA-256 (FIPS 180-4, 4.2.2): дробные части кубических корней первых 64 простых чисел
+  return [1116352408, 1899447441, 3049323471, 3921009573, 961987163, 1508970993, 2453635748, 2870763221, 3624381080, 310598401, 607225278, 1426881987, 1925078388, 2162078206, 2614888103, 3248222580, 3835390401, 4022224774, 264347078, 604807628, 770255983, 1249150122, 1555081692, 1996064986, 2554220882, 2821834349, 2952996808, 3210313671, 3336571891, 3584528711, 113926993, 338241895, 666307205, 773529912, 1294757372, 1396182291, 1695183700, 1986661051, 2177026350, 2456956037, 2730485921, 2820302411, 3259730800, 3345764771, 3516065817, 3600352804, 4094571909, 275423344, 430227734, 506948616, 659060556, 883997877, 958139571, 1322822218, 1537002063, 1747873779, 1955562222, 2024104815, 2227730452, 2361852424, 2428436474, 2756734187, 3204031479, 3329325298]
+F2 sh_init -> list ; начальное состояние H0..H7 (FIPS 180-4, 5.3.3): дробные части квадратных корней первых 8 простых
+  return [1779033703, 3144134277, 1013904242, 2773480762, 1359893119, 2600822924, 528734635, 1541459225]
+F3 sh_compress h:list w16:list -> list ; сжатие одного 64-байтного блока (FIPS 180-4, 6.2.2): расписание из 64 слов, 64 раунда, сложение с прежним состоянием
+  k = F1()
+  w = []
+  for t in 0..16 { w.push(int(w16[t])) }
+  for t in 16..64 {
+  x = int(w[t - 15])
+  y = int(w[t - 2])
+  s0 = bxor(bxor(rotr32(x, 7), rotr32(x, 18)), shr(x, 3))
+  s1 = bxor(bxor(rotr32(y, 17), rotr32(y, 19)), shr(y, 10))
+  w.push(add32(add32(add32(int(w[t - 16]), s0), int(w[t - 7])), s1))
+  }
+  a = int(h[0])
+  b = int(h[1])
+  c = int(h[2])
+  d = int(h[3])
+  e = int(h[4])
+  f = int(h[5])
+  g = int(h[6])
+  hh = int(h[7])
+  for t in 0..64 {
+  S1 = bxor(bxor(rotr32(e, 6), rotr32(e, 11)), rotr32(e, 25))
+  ch = bxor(band(e, f), band(bnot32(e), g))
+  t1 = add32(add32(add32(add32(hh, S1), ch), int(k[t])), int(w[t]))
+  S0 = bxor(bxor(rotr32(a, 2), rotr32(a, 13)), rotr32(a, 22))
+  mj = bxor(bxor(band(a, b), band(a, c)), band(b, c))
+  t2 = add32(S0, mj)
+  hh = g
+  g = f
+  f = e
+  e = add32(d, t1)
+  d = c
+  c = b
+  b = a
+  a = add32(t1, t2)
+  }
+  return [add32(int(h[0]), a), add32(int(h[1]), b), add32(int(h[2]), c), add32(int(h[3]), d), add32(int(h[4]), e), add32(int(h[5]), f), add32(int(h[6]), g), add32(int(h[7]), hh)]
+F4 sh_words bs:list at:int -> list ; 16 слов блока из байтов (старший байт первым)
+  out = []
+  for i in 0..16 {
+  p = at + i * 4
+  out.push(bor(bor(shl32(int(bs[p]), 24), shl32(int(bs[p + 1]), 16)), bor(shl32(int(bs[p + 2]), 8), int(bs[p + 3]))))
+  }
+  return out
+F5 sh_bytes h:list -> list ; состояние → 32 байта хэша
+  out = []
+  for v in h {
+  x = int(v)
+  out.push(shr(x, 24))
+  out.push(band(shr(x, 16), 255))
+  out.push(band(shr(x, 8), 255))
+  out.push(band(x, 255))
+  }
+  return out
+F6 sh_pad bs:list -> list ; дополнение сообщения (FIPS 180-4, 5.1.1): байт 0x80, нули до 56 по модулю 64, длина в битах — 8 байт
+  out = []
+  for x in bs { out.push(int(x)) }
+  out.push(128)
+  while out.len % 64 != 56 { out.push(0) }
+  bits = bs.len * 8
+  for i in 0..8 { out.push(band(shr(bits, 56 - i * 8), 255)) }
+  return out
+F7 sh_digest bs:list -> list ; SHA-256 байтов → 32 байта
+  m = F6(bs)
+  h = F2()
+  i = 0
+  while i < m.len {
+  h = F3(h, F4(m, i))
+  i = i + 64
+  }
+  return F5(h)
+T F7([97, 98, 99]) = [186, 120, 22, 191, 143, 1, 207, 234, 65, 65, 64, 222, 93, 174, 34, 35, 176, 3, 97, 163, 150, 23, 122, 156, 180, 16, 255, 97, 242, 0, 21, 173]
+F8 mn_hash_hex hdr_hex:str -> str ; хэш блока биткоина: двойной SHA-256 заголовка (80 байт), байты в обратном порядке — как его пишут обозреватели блоков
+  h = F7(F7(hex_bytes(hdr_hex)))
+  r = []
+  i = 31
+  while i >= 0 {
+  r.push(int(h[i]))
+  i = i - 1
+  }
+  return bytes_hex(r)
+T F8("0100000000000000000000000000000000000000000000000000000000000000000000003ba3edfd7a7b12b27ac72c3e67768f617fc81bc3888a51323a9fb8aa4b1e5e4a29ab5f49ffff001d1dac2b7c") = "000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f"
+F9 mn_search prefix_hex:str start:int count:int zeros:int -> map ; перебор nonce (как в майнерах cpuminer/cgminer): состояние первого блока заголовка (midstate) — один раз; на каждый nonce — хвост заголовка (16 байт + дополнение) и второй SHA-256; найден — хэш с zeros нулевыми байтами в конце (у обозревателя — в начале)
+  p = hex_bytes(prefix_hex)
+  mid = F3(F2(), F4(p, 0))
+  tail = []
+  for i in 64..76 { tail.push(int(p[i])) }
+  t0 = now_ms()
+  n = start
+  found = -1
+  done = 0
+  while n < start + count and found < 0 {
+  blk = []
+  for x in tail { blk.push(x) }
+  blk.push(band(n, 255))
+  blk.push(band(shr(n, 8), 255))
+  blk.push(band(shr(n, 16), 255))
+  blk.push(shr(n, 24))
+  blk.push(128)
+  for i in 0..39 { blk.push(0) }
+  blk.push(0)
+  blk.push(0)
+  blk.push(0)
+  blk.push(0)
+  blk.push(0)
+  blk.push(0)
+  blk.push(2)
+  blk.push(128)
+  h1 = F5(F3(mid, F4(blk, 0)))
+  h2 = F7(h1)
+  ok = true
+  for z in 0..zeros {
+  if int(h2[31 - z]) != 0 { ok = false }
+  }
+  if ok { found = n }
+  n = n + 1
+  done = done + 1
+  }
+  ms = now_ms() - t0
+  if ms < 1 { ms = 1 }
+  return {found: found, hashes: done, ms: ms, rate: done * 1000 / ms}

@@ -1,0 +1,17 @@
+-- Генетика, раунд 13, задача 4: новейшая история геномики и генотерапии после 2023 года.
+-- Продолжает историю после шага n = 16; годы шагов не убывают.
+-- Метка строк — source = 'world:genetics/140'. Договор данных — Rita/docs/24-WORLD-DOMAINS.md, раздел 7.
+-- Источники: Nature и Science о последовательности Y-хромосомы и персонализированном редактировании генома;
+-- FDA и MHRA о регистрации генетических терапий; Nobel Prize, премия по физиологии и медицине 2024 года.
+
+DELETE FROM rita_history WHERE source LIKE 'world:genetics/140%';
+
+REPLACE INTO rita_history (domain, n, year, when_ru, note_ru, concept, source) VALUES
+  ('dom:science.biology.genetics', 17, 2023, '2023', 'В 2023 году международная группа исследователей опубликовала полную последовательность человеческой Y-хромосомы.', 'obj:genome_sequencing', 'world:genetics/140 — Rhie et al., «The complete sequence of a human Y chromosome», Nature, 2023'),
+  ('dom:science.biology.genetics', 18, 2023, 'в ноябре 2023 года', 'В ноябре 2023 года регулирующий орган Великобритании разрешил применение первой терапии на основе редактирования генома CRISPR-Cas9.', 'obj:gene_editing', 'world:genetics/140 — Medicines and Healthcare products Regulatory Agency, решение о Casgevy, 2023'),
+  ('dom:science.biology.genetics', 19, 2023, 'в декабре 2023 года', 'В декабре 2023 года Управление по контролю за продуктами и лекарствами США одобрило первую терапию на основе CRISPR-Cas9 для лечения серповидноклеточной болезни.', 'obj:gene_editing', 'world:genetics/140 — U.S. Food and Drug Administration, «FDA Approves First Gene Therapies to Treat Patients with Sickle Cell Disease», 2023'),
+  ('dom:science.biology.genetics', 20, 2024, 'в январе 2024 года', 'В январе 2024 года Управление по контролю за продуктами и лекарствами США одобрило применение терапии Casgevy для лечения трансфузионно-зависимой бета-талассемии.', 'obj:gene_editing', 'world:genetics/140 — U.S. Food and Drug Administration, решение о Casgevy для бета-талассемии, 2024'),
+  ('dom:science.biology.genetics', 21, 2024, 'в марте 2024 года', 'В марте 2024 года Управление по контролю за продуктами и лекарствами США одобрило первую генную терапию для лечения метахроматической лейкодистрофии.', 'obj:gene_editing', 'world:genetics/140 — U.S. Food and Drug Administration, «FDA Approves First Gene Therapy for Children with Metachromatic Leukodystrophy», 2024'),
+  ('dom:science.biology.genetics', 22, 2024, 'в октябре 2024 года', 'В октябре 2024 года Виктор Амброс и Гэри Равкан получили Нобелевскую премию по физиологии и медицине за открытие микроРНК и её роли в посттранскрипционной регуляции генов.', 'obj:gene_regulation', 'world:genetics/140 — Nobel Prize, «The Nobel Prize in Physiology or Medicine 2024», 2024'),
+  ('dom:science.biology.genetics', 23, 2025, 'в 2025 году', 'В 2025 году исследователи сообщили о первом применении персонализированного редактирования генома для лечения младенца с редким наследственным нарушением обмена веществ.', 'obj:gene_editing', 'world:genetics/140 — «Patient-Specific In Vivo Gene Editing to Treat a Rare Genetic Disease», New England Journal of Medicine, 2025'),
+  ('dom:science.biology.genetics', 24, 2025, 'в 2025 году', 'В 2025 году результаты персонализированного редактирования генома показали возможность разрабатывать однократное лечение под конкретный вариант наследственного заболевания.', 'obj:genetic_diagnosis', 'world:genetics/140 — University of Pennsylvania, сообщение о персонализированной терапии дефицита CPS1, 2025');

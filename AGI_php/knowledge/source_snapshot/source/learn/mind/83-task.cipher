@@ -1,0 +1,67 @@
+@ mind_task.php
+F1 tk_steps text:str -> list ; ТЗ → шаги: после «ТЗ:» / «выполни:» — нумерованные пункты, строки или части через «;»; пустые отбрасываются
+  t = text
+  i = t.index(":")
+  if i >= 0 { t = t.slice(i + 1, t.len) }
+  raw = []
+  for line in t.replace(";", "\n").split("\n") {
+  s = line.trim()
+  num = regex_find("^[0-9]+[.)] *", s)
+  if num != "" { s = s.slice(num.len, s.len).trim() }
+  if s.len > 2 { raw.push(s) }
+  }
+  return raw
+F2 tk_kind db:str step:str -> map ; вид шага по таблице rita_task_kind (образец → вид, порт, просьба порта): первое совпадение по порядку; нет совпадения — вопрос к мышлению
+  for r in db_query(db_open(db), "SELECT kind, port, ask, pattern FROM rita_task_kind ORDER BY ord", []) {
+  if regex_find(str(r["pattern"]), step) != "" { return {kind: str(r["kind"]), port: str(r["port"]), ask: str(r["ask"])} }
+  }
+  return {kind: "question", port: "think", ask: ""}
+F3 tk_do step:str k:map session:str -> map ; выполнить шаг умением Риты и проверить итог: код — проект собран; задача — есть ответ; вопрос — ответ без «не знаю»
+  port = str(k["port"])
+  if port == "code" {
+  r = rita_port("code", {ask: str(k["ask"]), text: step}).get_or("result", {})
+  ps = r.get_or("projects", [])
+  if ps.len > 0 { return {ok: true, out: "проект собран", why: ""} }
+  return {ok: false, out: "", why: "навык кода не собрал проект"}
+  }
+  if port == "solve" {
+  r = rita_port("solve", {text: step})
+  a = json_encode(r.get_or("result", {}))
+  if a.len > 4 { return {ok: true, out: a, why: ""} }
+  return {ok: false, out: "", why: "решатель не дал ответа"}
+  }
+  r = rita_port("think", {session: session, text: step})
+  a = str(r.get_or("reply", ""))
+  if a == "" or regex_find("(?i)не знаю|не понимаю|не могу", a) != "" { return {ok: false, out: a, why: "мышление не дало ответа"} }
+  if str(k["kind"]) == "calc" and regex_find("[0-9]", a) == "" { return {ok: false, out: a, why: "в ответе нет числа"} }
+  return {ok: true, out: a, why: ""}
+F4 m_task ctx:map -> map ; модуль мышления стадии reply — исполнитель ТЗ (Plan-and-Execute с проверкой, как у агентов LLM): шаги, вид каждого по данным, умение Риты, проверка итога, ход — в SQL (rita_task_run, rita_task_step), отчёт: сколько выполнено, что не вышло и почему
+  text = str(ctx.get_or("text", ""))
+  if regex_find("(?i)^(тз|техническое задание|выполни|задание)[^:]{0,20}:", text.trim()) == "" { return {} }
+  dbp = str(ctx.get_or("db", ""))
+  if dbp == "" { return {} }
+  steps = F1(text)
+  if steps.len == 0 { return {} }
+  d = db_open(dbp)
+  db_exec(d, "CREATE TABLE IF NOT EXISTS rita_task_run (id INTEGER PRIMARY KEY AUTOINCREMENT, text TEXT, steps INTEGER, done INTEGER, at TEXT)", [])
+  db_exec(d, "CREATE TABLE IF NOT EXISTS rita_task_step (run INTEGER, n INTEGER, step TEXT, kind TEXT, ok INTEGER, out TEXT, why TEXT, PRIMARY KEY (run, n))", [])
+  run = db_insert(d, "INSERT INTO rita_task_run (text, steps, done, at) VALUES (?, ?, 0, datetime('now'))", [text, steps.len])
+  done = 0
+  lines = []
+  for n in 0..steps.len {
+  k = F2(dbp, steps[n])
+  r = F3(steps[n], k, "task-" + str(run) + "-" + str(n))
+  ok = 0
+  if r.get_or("ok", false) {
+  ok = 1
+  done += 1
+  }
+  db_exec(d, "INSERT INTO rita_task_step (run, n, step, kind, ok, out, why) VALUES (?, ?, ?, ?, ?, ?, ?)", [run, n + 1, steps[n], str(k["kind"]), ok, str(r.get_or("out", "")), str(r.get_or("why", ""))])
+  mark = "✓"
+  if ok == 0 { mark = "✗ " + str(r.get_or("why", "")) }
+  out = str(r.get_or("out", ""))
+  if out.len > 160 { out = out.slice(0, 160) + "…" }
+  lines.push(str(n + 1) + ". " + steps[n] + " — " + mark + ". " + out)
+  }
+  db_exec(d, "UPDATE rita_task_run SET done = ? WHERE id = ?", [done, run])
+  return {reply: "ТЗ №" + str(run) + ": выполнено " + str(done) + " из " + str(steps.len) + ".\n" + lines.join("\n"), note: "тз: " + str(done) + "/" + str(steps.len), final: true}

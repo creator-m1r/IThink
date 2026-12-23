@@ -1,0 +1,134 @@
+-- Дубли процессов при слиянии дорожек динамики (2026-11-03, D-295r): определение — у владельца.
+-- Rita/kb/world/dynamics/dabs/20-dabs.sql: rita_process — владелец Rita/kb/world/dynamics/dbio/20-dbio.sql
+-- ('proc:growth','рост','life','величина увеличивается тем быстрее, чем больше достигнутое значение; форма роста — схема накопления','world:dynamics/dabs/20')
+-- Rita/kb/world/dynamics/dabs/20-dabs.sql: rita_process — владелец Rita/kb/world/dynamics/dth/20-dth.sql
+-- ('proc:melting','плавление','phase','вещество переходит из твёрдого состояния в жидкое при переходе температуры через порог плавления','world:dynamics/dabs/20')
+-- Rita/kb/world/dynamics/dabs/20-dabs.sql: rita_process — владелец Rita/kb/world/dynamics/dth/20-dth.sql
+-- ('proc:crystallization','кристаллизация','phase','вещество переходит из жидкого или растворённого состояния в упорядоченное твёрдое состояние','world:dynamics/dabs/20')
+-- Rita/kb/world/dynamics/dabs/20-dabs.sql: rita_process_role — владелец Rita/kb/world/dynamics/dbio/20-dbio.sql
+-- ('proc:growth','object','obj:thing','растущая система')
+-- Rita/kb/world/dynamics/dabs/20-dabs.sql: rita_process_role — владелец Rita/kb/world/dynamics/dth/20-dth.sql
+-- ('proc:melting','object','obj:substance','вещество')
+-- Rita/kb/world/dynamics/dabs/20-dabs.sql: rita_process_role — владелец Rita/kb/world/dynamics/dth/20-dth.sql
+-- ('proc:crystallization','object','obj:substance','вещество')
+-- Rita/kb/world/dynamics/dabs/20-dabs.sql: rita_process_rule — владелец Rita/kb/world/dynamics/dbio/20-dbio.sql
+-- ('proc:growth',1,'object.q','object.q + object.rate * object.q * dt','','прирост пропорционален достигнутому значению; модель роста Мальтуса')
+-- Rita/kb/world/dynamics/dabs/20-dabs.sql: rita_process_rule — владелец Rita/kb/world/dynamics/dth/20-dth.sql
+-- ('proc:melting',1,'object.q','object.q + object.rate * dt','','температура вещества изменяется до порога фазового перехода; учебник термодинамики')
+-- Rita/kb/world/dynamics/dabs/20-dabs.sql: rita_process_rule — владелец Rita/kb/world/dynamics/dth/20-dth.sql
+-- ('proc:crystallization',1,'object.q','object.q - object.rate * dt','','температура или степень пересыщения движется к условию кристаллизации; учебник термодинамики')
+-- Rita/kb/world/dynamics/dabs/20-dabs.sql: rita_process_trigger — владелец Rita/kb/world/dynamics/dbio/20-dbio.sql
+-- ('proc:growth',1,'object.q > object.q_limit','object','выросло','',1,'величина достигла предела роста: {object.q}')
+-- Rita/kb/world/dynamics/dabs/20-dabs.sql: rita_process_trigger — владелец Rita/kb/world/dynamics/dth/20-dth.sql
+-- ('proc:melting',1,'object.q > object.q_limit','object','жидкое','',1,'вещество перешло в жидкое состояние')
+-- Rita/kb/world/dynamics/dabs/20-dabs.sql: rita_process_trigger — владелец Rita/kb/world/dynamics/dth/20-dth.sql
+-- ('proc:crystallization',1,'object.q <= object.q_limit','object','твёрдое','',1,'вещество кристаллизовалось')
+-- Rita/kb/world/dynamics/dabs/30-dabs.sql: rita_process — владелец Rita/kb/world/dynamics/dsoc/20-dsoc.sql
+-- ('proc:population_growth','рост популяции','life','численность увеличивается рождением и уменьшается смертью; прирост зависит от достигнутой численности','world:dynamics/dabs/30')
+-- Rita/kb/world/dynamics/dabs/30-dabs.sql: rita_process — владелец Rita/kb/world/dynamics/dsoc/20-dsoc.sql
+-- ('proc:rumor_spread','распространение слуха','social','сведения переходят от носителей к новым людям через социальную сеть; распространение','world:dynamics/dabs/30')
+-- Rita/kb/world/dynamics/dabs/30-dabs.sql: rita_process — владелец Rita/kb/world/dynamics/dsoc/10-dsoc.sql
+-- ('proc:forgetting','забывание','life','доступность воспоминания уменьшается со временем и приближается к нижнему пределу; затухание','world:dynamics/dabs/30')
+-- Rita/kb/world/dynamics/dabs/30-dabs.sql: rita_process — владелец Rita/kb/world/dynamics/dch/20-dch.sql
+-- ('proc:corrosion','коррозия','chemical','химическая среда постепенно превращает материал поверхности в продукты реакции; разрушение','world:dynamics/dabs/30')
+-- Rita/kb/world/dynamics/dabs/30-dabs.sql: rita_process — владелец Rita/kb/world/dynamics/dgeo/20-dgeo.sql
+-- ('proc:avalanche','лавина','failure','связь частиц снежного массива теряется после превышения порога устойчивости; разрушение','world:dynamics/dabs/30')
+-- Rita/kb/world/dynamics/dabs/30-dabs.sql: rita_process — владелец Rita/kb/world/dynamics/dsoc/10-dsoc.sql
+-- ('proc:learning','обучение','life','сведения изменяют состояние памяти и закрепляются повторением; накопление','world:dynamics/dabs/30')
+-- Rita/kb/world/dynamics/dabs/30-dabs.sql: rita_process — владелец Rita/kb/world/dynamics/dbio/20-dbio.sql
+-- ('proc:predator_prey','взаимодействие хищника и жертвы','life','численности двух популяций изменяют друг друга через питание и конкуренцию; взаимодействие','world:dynamics/dabs/30')
+-- Rita/kb/world/dynamics/dabs/30-dabs.sql: rita_process — владелец Rita/kb/world/dynamics/dsoc/30-dsoc.sql
+-- ('proc:market_equilibrium','рыночное равновесие','social','избыток или недостаток товара меняет цену и уменьшает разницу между спросом и предложением; равновесие','world:dynamics/dabs/30')
+-- Rita/kb/world/dynamics/dabs/30-dabs.sql: rita_process — владелец Rita/kb/world/dynamics/dbio/30-dbio.sql
+-- ('proc:homeostasis','гомеостаз','life','регуляция уменьшает отклонение внутренней величины от рабочего уровня; обратная связь','world:dynamics/dabs/30')
+-- Rita/kb/world/dynamics/dabs/30-dabs.sql: rita_process — владелец Rita/kb/world/dynamics/dth/30-dth.sql
+-- ('proc:evaporation','испарение','phase','вещество переходит из жидкости в газ при уходе частиц с поверхности; смена состояния','world:dynamics/dabs/30')
+-- Rita/kb/world/dynamics/dabs/30-dabs.sql: rita_process — владелец Rita/kb/world/dynamics/dth/30-dth.sql
+-- ('proc:condensation','конденсация','phase','газ переходит в жидкость при отдаче энергии и приближении к условию насыщения; смена состояния','world:dynamics/dabs/30')
+-- Rita/kb/world/dynamics/dabs/30-dabs.sql: rita_process — владелец Rita/kb/world/dynamics/dgeo/10-dgeo.sql
+-- ('proc:rainfall','выпадение дождя','transfer','вода переносится из облака к поверхности под действием тяжести; перенос','world:dynamics/dabs/30')
+-- Rita/kb/world/dynamics/dabs/30-dabs.sql: rita_process — владелец Rita/kb/world/dynamics/dch/10-dch.sql
+-- ('proc:combustion','горение','chemical','горючее вещество превращается в продукты реакции с выделением энергии; превращение','world:dynamics/dabs/30')
+-- Rita/kb/world/dynamics/dabs/30-dabs.sql: rita_process — владелец Rita/kb/world/dynamics/dch/30-dch.sql
+-- ('proc:fermentation','брожение','chemical','вещество превращается микроорганизмами в продукты обмена; превращение','world:dynamics/dabs/30')
+-- Rita/kb/world/dynamics/dabs/30-dabs.sql: rita_process — владелец Rita/kb/world/dynamics/dbio/20-dbio.sql
+-- ('proc:digestion','пищеварение','chemical','сложные вещества разделяются на доступные организму составляющие; разделение','world:dynamics/dabs/30')
+-- Rita/kb/world/dynamics/dabs/30-dabs.sql: rita_process — владелец Rita/kb/world/dynamics/dbio/30-dbio.sql
+-- ('proc:aging','старение','life','состояние организма необратимо меняется с течением времени и приближается к прекращению жизненного цикла; жизненный цикл','world:dynamics/dabs/30')
+-- Rita/kb/world/dynamics/dabs/30-dabs.sql: rita_process_role — владелец Rita/kb/world/dynamics/dsoc/20-dsoc.sql
+-- ('proc:population_growth','object','obj:organism','популяция')
+-- Rita/kb/world/dynamics/dabs/30-dabs.sql: rita_process_role — владелец Rita/kb/world/dynamics/dsoc/20-dsoc.sql
+-- ('proc:rumor_spread','object','obj:information','слух')
+-- Rita/kb/world/dynamics/dabs/30-dabs.sql: rita_process_role — владелец Rita/kb/world/dynamics/dsoc/10-dsoc.sql
+-- ('proc:forgetting','object','obj:memory','воспоминание')
+-- Rita/kb/world/dynamics/dabs/30-dabs.sql: rita_process_role — владелец Rita/kb/world/dynamics/dch/20-dch.sql
+-- ('proc:corrosion','object','obj:material','материал')
+-- Rita/kb/world/dynamics/dabs/30-dabs.sql: rita_process_role — владелец Rita/kb/world/dynamics/dgeo/20-dgeo.sql
+-- ('proc:avalanche','object','obj:substance','снежный массив')
+-- Rita/kb/world/dynamics/dabs/30-dabs.sql: rita_process_role — владелец Rita/kb/world/dynamics/dsoc/10-dsoc.sql
+-- ('proc:learning','object','obj:memory','память')
+-- Rita/kb/world/dynamics/dabs/30-dabs.sql: rita_process_role — владелец Rita/kb/world/dynamics/dbio/20-dbio.sql
+-- ('proc:predator_prey','agent','obj:organism','хищник')
+-- Rita/kb/world/dynamics/dabs/30-dabs.sql: rita_process_role — владелец Rita/kb/world/dynamics/dbio/20-dbio.sql
+-- ('proc:predator_prey','object','obj:organism','жертва')
+-- Rita/kb/world/dynamics/dabs/30-dabs.sql: rita_process_role — владелец Rita/kb/world/dynamics/dsoc/30-dsoc.sql
+-- ('proc:market_equilibrium','object','obj:society','рынок')
+-- Rita/kb/world/dynamics/dabs/30-dabs.sql: rita_process_role — владелец Rita/kb/world/dynamics/dbio/30-dbio.sql
+-- ('proc:homeostasis','object','obj:organism','организм')
+-- Rita/kb/world/dynamics/dabs/30-dabs.sql: rita_process_role — владелец Rita/kb/world/dynamics/dth/30-dth.sql
+-- ('proc:evaporation','object','obj:water','вода')
+-- Rita/kb/world/dynamics/dabs/30-dabs.sql: rita_process_role — владелец Rita/kb/world/dynamics/dth/30-dth.sql
+-- ('proc:condensation','object','obj:water','вода')
+-- Rita/kb/world/dynamics/dabs/30-dabs.sql: rita_process_role — владелец Rita/kb/world/dynamics/dgeo/10-dgeo.sql
+-- ('proc:rainfall','object','obj:water','вода')
+-- Rita/kb/world/dynamics/dabs/30-dabs.sql: rita_process_role — владелец Rita/kb/world/dynamics/dch/10-dch.sql
+-- ('proc:combustion','object','obj:substance','горючее вещество')
+-- Rita/kb/world/dynamics/dabs/30-dabs.sql: rita_process_role — владелец Rita/kb/world/dynamics/dch/30-dch.sql
+-- ('proc:fermentation','object','obj:substance','вещество')
+-- Rita/kb/world/dynamics/dabs/30-dabs.sql: rita_process_role — владелец Rita/kb/world/dynamics/dbio/20-dbio.sql
+-- ('proc:digestion','object','obj:substance','пища')
+-- Rita/kb/world/dynamics/dabs/30-dabs.sql: rita_process_role — владелец Rita/kb/world/dynamics/dbio/30-dbio.sql
+-- ('proc:aging','object','obj:organism','организм')
+-- Rita/kb/world/dynamics/dabs/30-dabs.sql: rita_process_rule — владелец Rita/kb/world/dynamics/dgeo/10-dgeo.sql
+-- ('proc:rainfall',1,'object.q','max(0, object.q - object.flow * dt)','кг','запас воды в облаке уменьшается на поток осадков за время; материальный баланс')
+-- Rita/kb/world/dynamics/dabs/30-dabs.sql: rita_process_trigger — владелец Rita/kb/world/dynamics/dgeo/10-dgeo.sql
+-- ('proc:rainfall',1,'object.q <= 0','object','осадки исчерпаны','',1,'запас воды в облаке исчерпан')
+-- Rita/kb/world/dynamics/dgeo/10-dgeo.sql: rita_process — владелец Rita/kb/world/dynamics/dth/30-dth.sql
+-- ('proc:evaporation', 'испарение', 'phase', 'жидкая вода переходит в водяной пар с поверхности воды или почвы', 'world:dynamics/dgeo/10')
+-- Rita/kb/world/dynamics/dgeo/10-dgeo.sql: rita_process_role — владелец Rita/kb/world/dynamics/dth/30-dth.sql
+-- ('proc:evaporation', 'object', 'obj:water', 'вода')
+-- Rita/kb/world/dynamics/dgeo/10-dgeo.sql: rita_process_role — владелец Rita/kb/world/dynamics/dth/30-dth.sql
+-- ('proc:evaporation', 'medium', 'obj:air', 'воздух')
+-- Rita/kb/world/dynamics/dlink/10-dlink.sql: rita_process — владелец Rita/kb/world/dynamics/dth/20-dth.sql
+-- ('proc:sublimation', 'возгонка', 'chemical', 'Вещество переходит из твёрдого состояния в газообразное без плавления.', 'world:dynamics/dlink/10')
+-- Rita/kb/world/dynamics/dlink/10-dlink.sql: rita_process_role — владелец Rita/kb/world/dynamics/dth/20-dth.sql
+-- ('proc:sublimation', 'object', 'obj:substance', 'вещество')
+-- Rita/kb/world/dynamics/dlink/20-dlink.sql: rita_process — владелец Rita/kb/world/dynamics/dsoc/10-dsoc.sql
+-- ('proc:forgetting', 'забывание', 'social', 'Возможность воспроизвести ранее усвоенные сведения ослабевает или утрачивается.', 'world:dynamics/dlink/20')
+-- Rita/kb/world/dynamics/dlink/20-dlink.sql: rita_process_role — владелец Rita/kb/world/dynamics/dsoc/10-dsoc.sql
+-- ('proc:forgetting', 'object', 'obj:human', 'человек')
+-- Rita/kb/world/dynamics/dlink/30-dlink.sql: rita_process — владелец Rita/kb/world/dynamics/dth/10-dth.sql
+-- ('proc:convection', 'подъём тёплого воздуха', 'motion', 'Нагретый воздух поднимается.', 'world:dynamics/dlink/30')
+-- Rita/kb/world/dynamics/dlink/30-dlink.sql: rita_process — владелец Rita/kb/world/dynamics/dth/30-dth.sql
+-- ('proc:condensation', 'конденсация пара', 'phase', 'Остывающий пар образует капли на поверхности.', 'world:dynamics/dlink/30')
+-- Rita/kb/world/dynamics/dlink/30-dlink.sql: rita_process_role — владелец Rita/kb/world/dynamics/dth/10-dth.sql
+-- ('proc:convection', 'object', 'obj:thing', 'воздух')
+-- Rita/kb/world/dynamics/dlink/30-dlink.sql: rita_process_role — владелец Rita/kb/world/dynamics/dth/30-dth.sql
+-- ('proc:condensation', 'object', 'obj:thing', 'пар')
+-- Rita/kb/world/dynamics/dyn2/60-dyn2.sql: rita_process — владелец Rita/kb/world/dynamics/dth/20-dth.sql
+-- ('proc:melting', 'плавление', 'phase', 'твёрдое вещество переходит в жидкое, когда температура достигает температуры плавления', 'world:dynamics/dyn2/60')
+-- Rita/kb/world/dynamics/dyn2/60-dyn2.sql: rita_process_role — владелец Rita/kb/world/dynamics/dth/20-dth.sql
+-- ('proc:melting', 'object', 'obj:material', 'плавящееся вещество')
+-- Rita/kb/world/dynamics/dyn2/60-dyn2.sql: rita_process_rule — владелец Rita/kb/world/dynamics/dth/20-dth.sql
+-- ('proc:melting', 1, 'object.T', 'object.T', '°C', 'температура вещества сохраняется как величина состояния до перехода через температуру плавления')
+-- Rita/kb/world/dynamics/dyn2/60-dyn2.sql: rita_process_trigger — владелец Rita/kb/world/dynamics/dth/20-dth.sql
+-- ('proc:melting', 1, 'object.T >= object.T_melt', 'object', 'жидкое', '', 1, 'вещество расплавилось: температура {object.T} °C достигла температуры плавления {object.T_melt} °C')
+-- Дубли процессов при слиянии дорожек динамики (2026-11-03, D-295r): определение — у владельца.
+-- Rita/kb/world/dynamics/dk3med/20-dth.sql: rita_process — владелец Rita/kb/world/dynamics/dk2body/30-dth.sql
+-- ('proc:vaccination', 'вакцинация', 'life',
+   'введение вакцины заранее подготавливает иммунную защиту организма против определённой инфекции или болезни',
+   'world:dynamics/dk3med/20')
+-- Rita/kb/world/dynamics/dk3med/20-dth.sql: rita_process_role — владелец Rita/kb/world/dynamics/dk2body/30-dth.sql
+-- ('proc:vaccination', 'agent', 'obj:vaccine', 'вакцина')
+-- Rita/kb/world/dynamics/dk3med/20-dth.sql: rita_process_role — владелец Rita/kb/world/dynamics/dk2body/30-dth.sql
+-- ('proc:vaccination', 'object', 'obj:organism', 'организм')

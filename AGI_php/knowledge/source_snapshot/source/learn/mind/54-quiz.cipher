@@ -1,0 +1,60 @@
+@ mind_quiz.php
+A an_id
+A qn_anc
+A qn_head
+F1 qz_ask text:str -> str ; «проверь меня по теме X», «задай мне вопрос про X», «устрой мне тест по X» → X
+  t = text.trim().replace("?", "").trim()
+  m = regex_find("^(?i)(проверь меня|задай (мне )?(вопрос|вопросы)|устрой (мне )?(тест|экзамен|викторину))( по теме| по| про| о)? ", t)
+  if m == "" { return "" }
+  return t.slice(m.len, t.len).trim()
+T F1("Проверь меня по теме птицы") = "птицы"
+F2 qz_make d:any topic:str n:int -> map ; вопрос по теме из картины мира (генерация вопросов, как у обучающих моделей): разновидность темы и её факт «умеет / не умеет» → вопрос «да / нет» с ответом
+  root = an_id(d, topic)
+  if root == "" { return {} }
+  cs = db_query(d, "SELECT DISTINCT r.subj, r.rel, r.obj, r.polarity FROM rita_relation r WHERE r.rel IN ('can', 'cannot') AND r.subj IN (SELECT subj FROM rita_relation WHERE rel = 'is_a' AND obj = ?) ORDER BY r.subj, r.obj LIMIT 60", [root])
+  if cs.len == 0 { return {} }
+  c = cs[n % cs.len]
+  yes = str(c["rel"]) == "can" and str(c["polarity"]) != "-"
+  return {q: "Умеет ли " + qn_head(d, str(c["subj"])) + " " + qn_head(d, str(c["obj"])) + "?", a: yes}
+F3 m_quiz ctx:map -> map ; модуль мышления стадии reply: вопрос по теме и проверка ответа «да / нет» (вопрос хранится до ответа в rita_talk_quiz)
+  dbp = str(ctx.get_or("db", ""))
+  if dbp == "" { return {} }
+  d = db_open(dbp)
+  db_exec(d, "CREATE TABLE IF NOT EXISTS rita_talk_quiz (session TEXT PRIMARY KEY, topic TEXT, n INTEGER, answer INTEGER, score INTEGER, asked INTEGER)", [])
+  ses = str(ctx.get_or("session", ""))
+  text = str(ctx.get_or("text", ""))
+  tp = F1(text)
+  if tp != "" {
+  q = F2(d, tp, 0)
+  if !q.has("q") { return {reply: "По теме «" + tp + "» вопросов у меня пока нет — мало фактов о её разновидностях.", note: "тест: нет"} }
+  a = 0
+  if q["a"] { a = 1 }
+  db_exec(d, "REPLACE INTO rita_talk_quiz (session, topic, n, answer, score, asked) VALUES (?, ?, 1, ?, 0, 1)", [ses, tp, a])
+  return {reply: "Вопрос 1: " + str(q["q"]) + " (да / нет)", note: "тест: начат"}
+  }
+  p = db_query(d, "SELECT topic, n, answer, score, asked FROM rita_talk_quiz WHERE session = ?", [ses])
+  if p.len == 0 { return {} }
+  t = text.lower().trim()
+  yes = regex_find("^(да|умеет|конечно|ага)", t) != ""
+  no = regex_find("^(нет|не умеет|неа)", t) != ""
+  if !yes and !no {
+  db_exec(d, "DELETE FROM rita_talk_quiz WHERE session = ?", [ses])
+  return {}
+  }
+  right = (yes and int(p[0]["answer"]) == 1) or (no and int(p[0]["answer"]) == 0)
+  sc = int(p[0]["score"])
+  if right { sc = sc + 1 }
+  n = int(p[0]["n"])
+  if n >= 5 {
+  db_exec(d, "DELETE FROM rita_talk_quiz WHERE session = ?", [ses])
+  fin = "Нет. "
+  if right { fin = "Верно! " }
+  return {reply: fin + "Итог: " + str(sc) + " из 5.", note: "тест: итог"}
+  }
+  q = F2(d, str(p[0]["topic"]), n)
+  a = 0
+  if q["a"] { a = 1 }
+  db_exec(d, "UPDATE rita_talk_quiz SET n = ?, answer = ?, score = ? WHERE session = ?", [n + 1, a, sc, ses])
+  pre = "Нет. "
+  if right { pre = "Верно! " }
+  return {reply: pre + "Вопрос " + str(n + 1) + ": " + str(q["q"]) + " (да / нет)", note: "тест: вопрос"}

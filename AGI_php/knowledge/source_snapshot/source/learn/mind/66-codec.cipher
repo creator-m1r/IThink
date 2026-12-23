@@ -1,0 +1,153 @@
+@ mind_codec.php
+A tc_arg
+F1 cd_morse_tab -> map ; азбука Морзе — данные: русские и латинские буквы, цифры (международная и русская таблицы)
+  return {"а": ".-", "б": "-...", "в": ".--", "г": "--.", "д": "-..", "е": ".", "ж": "...-", "з": "--..", "и": "..", "й": ".---", "к": "-.-", "л": ".-..", "м": "--", "н": "-.", "о": "---", "п": ".--.", "р": ".-.", "с": "...", "т": "-", "у": "..-", "ф": "..-.", "х": "....", "ц": "-.-.", "ч": "---.", "ш": "----", "щ": "--.-", "ъ": "--.--", "ы": "-.--", "ь": "-..-", "э": "..-..", "ю": "..--", "я": ".-.-", "a": ".-", "b": "-...", "c": "-.-.", "d": "-..", "e": ".", "f": "..-.", "g": "--.", "h": "....", "i": "..", "j": ".---", "k": "-.-", "l": ".-..", "m": "--", "n": "-.", "o": "---", "p": ".--.", "q": "--.-", "r": ".-.", "s": "...", "t": "-", "u": "..-", "v": "...-", "w": ".--", "x": "-..-", "y": "-.--", "z": "--..", "0": "-----", "1": ".----", "2": "..---", "3": "...--", "4": "....-", "5": ".....", "6": "-....", "7": "--...", "8": "---..", "9": "----."}
+F2 cd_to_morse s:str -> str ; текст → Морзе: буквы через пробел, слова через « / »
+  tb = F1()
+  ws = []
+  for w in s.lower().replace("ё", "е").split(" ") {
+  cs = []
+  x = str(w)
+  for i in 0..x.len {
+  c = x.slice(i, i + 1)
+  if tb.has(c) { cs.push(str(tb[c])) }
+  }
+  if cs.len > 0 { ws.push(cs.join(" ")) }
+  }
+  return ws.join(" / ")
+T F2("SOS") = "... --- ..."
+F3 cd_from_morse s:str cyr:bool -> str ; Морзе → текст: русская таблица или латинская (у них общие коды)
+  tb = F1()
+  rv = {}
+  for k in tb.keys() {
+  isc = regex_find("[а-я]", str(k)) != ""
+  if isc == cyr or regex_find("[0-9]", str(k)) != "" { rv[str(tb[k])] = str(k) }
+  }
+  out = []
+  for w in s.replace("|", "/").split("/") {
+  word = ""
+  for c in str(w).trim().split(" ") {
+  if str(c) != "" { word = word + str(rv.get_or(str(c), "?")) }
+  }
+  out.push(word)
+  }
+  return out.join(" ")
+T F3("... --- ...", false) = "sos"
+F4 cd_shift s:str n:int -> str ; сдвиг Цезаря по своему алфавиту: русский (33 буквы с ё) и латинский; регистр сохраняется
+  ru = "абвгдеёжзийклмнопрстуфхцчшщъыьэюя"
+  en = "abcdefghijklmnopqrstuvwxyz"
+  out = ""
+  for i in 0..s.len {
+  c = s.slice(i, i + 1)
+  l = c.lower()
+  ab = ""
+  if ru.index(l) >= 0 { ab = ru }
+  if en.index(l) >= 0 { ab = en }
+  if ab == "" or l == "" { out = out + c } else {
+  k = ((ab.index(l) + n) % ab.len + ab.len) % ab.len
+  v = ab.slice(k, k + 1)
+  if c != l { v = v.upper() }
+  out = out + v
+  }
+  }
+  return out
+T F4("Hello", 13) = "Uryyb"
+T F4("абв", 3) = "где"
+F5 cd_atbash s:str -> str ; атбаш: буква заменяется зеркальной в своём алфавите
+  ru = "абвгдеёжзийклмнопрстуфхцчшщъыьэюя"
+  en = "abcdefghijklmnopqrstuvwxyz"
+  out = ""
+  for i in 0..s.len {
+  c = s.slice(i, i + 1)
+  l = c.lower()
+  ab = ""
+  if ru.index(l) >= 0 { ab = ru }
+  if en.index(l) >= 0 { ab = en }
+  if ab == "" or l == "" { out = out + c } else {
+  v = ab.slice(ab.len - 1 - ab.index(l), ab.len - ab.index(l))
+  if c != l { v = v.upper() }
+  out = out + v
+  }
+  }
+  return out
+T F5("abc") = "zyx"
+F6 cd_base n:int b:int -> str ; целое в систему счисления 2…36 (цифры 0-9, затем буквы A-Z)
+  ds = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+  if n == 0 { return "0" }
+  x = n
+  neg = false
+  if x < 0 {
+  neg = true
+  x = 0 - x
+  }
+  out = ""
+  while x > 0 {
+  out = ds.slice(x % b, x % b + 1) + out
+  x = int(x / b)
+  }
+  if neg { return "-" + out }
+  return out
+T F6(255, 16) = "FF"
+T F6(10, 2) = "1010"
+F7 cd_parse s:str b:int -> int ; запись в системе b → целое; чужая цифра — -1
+  ds = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+  out = 0
+  for i in 0..s.len {
+  d = ds.index(s.slice(i, i + 1).upper())
+  if d < 0 or d >= b { return -1 }
+  out = out * b + d
+  }
+  return out
+T F7("ff", 16) = 255
+F8 cd_bname w:str -> int ; основание по слову: двоичная 2, восьмеричная 8, десятичная 10, шестнадцатеричная 16, «в N-ичную» / «по основанию N»
+  t = w.lower()
+  if regex_find("шестнадцат|hex", t) != "" { return 16 }
+  if regex_find("восьмерич", t) != "" { return 8 }
+  if regex_find("двоич|бинарн", t) != "" { return 2 }
+  if regex_find("троич", t) != "" { return 3 }
+  if regex_find("десятич", t) != "" { return 10 }
+  m = regex_find("основани[а-я]* [0-9]+|[0-9]+-?ичн", t)
+  if m != "" { return int(regex_find("[0-9]+", m)) }
+  return 0
+T F8("переведи 255 в шестнадцатеричную") = 16
+F9 cd_answer text:str -> str ; кодирование и системы счисления (как у моделей «закодируй / расшифруй», но точно): Морзе туда и обратно, Цезарь со сдвигом, ROT13, атбаш, перевод чисел между системами
+  t = text.lower().replace("ё", "е")
+  a = tc_arg(text)
+  if regex_find("морзе", t) != "" {
+  if regex_find("^[.\\- /|]+$", a.trim()) != "" { return F3(a, regex_find("латин|английск", t) == "") }
+  return F2(a)
+  }
+  if regex_find("rot13|рот13|рот-13", t) != "" { return F4(a, 13) }
+  if regex_find("атбаш", t) != "" { return F5(a) }
+  if regex_find("цезар", t) != "" {
+  n = 3
+  m = regex_find("(сдвиг[а-я]*|ключ[а-я]*) [-]?[0-9]+", t)
+  if m != "" { n = int(regex_find("-?[0-9]+", m)) }
+  if regex_find("расшифр|декодир|обратно", t) != "" { n = 0 - n }
+  return F4(a, n)
+  }
+  if regex_find("систем|двоич|восьмерич|шестнадцат|троич|основани|ичн", t) != "" {
+  to = 0
+  fr = 10
+  m2 = regex_find("(в|во) [а-я0-9 -]*(ичн|основани)[а-я]*( [0-9]+)?", t)
+  if m2 != "" { to = F8(m2) }
+  m1 = regex_find("(из) [а-я0-9 -]*(ичн|основани)[а-я]*( [0-9]+)?", t)
+  if m1 != "" { fr = F8(m1) }
+  if to == 0 { to = 2 }
+  if to < 2 or to > 36 or fr < 2 or fr > 36 { return "Системы счисления — с основанием от 2 до 36." }
+  src = regex_find("-?[0-9A-Za-z]+", a)
+  if fr == 10 { src = regex_find("-?[0-9]+", text) }
+  if src == "" { return "" }
+  v = 0
+  if fr == 10 { v = int(src) } else { v = F7(src, fr) }
+  if v < 0 and fr != 10 { return "«" + src + "» — не запись в системе с основанием " + str(fr) + "." }
+  return src + " (основание " + str(fr) + ") = " + F6(v, to) + " (основание " + str(to) + ")."
+  }
+  return ""
+T F9("переведи 255 в шестнадцатеричную систему") = "255 (основание 10) = FF (основание 16)."
+T F9("переведи в азбуку Морзе: SOS") = "... --- ..."
+T F9("зашифруй шифром Цезаря со сдвигом 1: абв") = "бвг"
+F10 m_codec ctx:map -> map ; модуль мышления стадии reply (точные преобразования кодов)
+  r = F9(str(ctx.get_or("text", "")))
+  if r == "" { return {} }
+  return {reply: r, note: "кодирование"}

@@ -1,0 +1,72 @@
+-- Город, задача 620: перекрёстные связи городской среды с веществами, природой и техникой.
+
+DELETE FROM rita_relation WHERE source = 'world:city/620';
+DELETE FROM rita_domain_member WHERE source = 'world:city/620';
+
+REPLACE INTO rita_relation (subj, rel, obj, qty, n, status, source, rev) VALUES
+  ('obj:city_hall', 'made_of', 'obj:concrete', NULL, 1, 'kb', 'world:city/620', 'kb'),
+  ('obj:city_hall', 'has_part', 'obj:computer', NULL, 1, 'kb', 'world:city/620', 'kb'),
+  ('obj:fire_station', 'made_of', 'obj:brick', NULL, 1, 'kb', 'world:city/620', 'kb'),
+  ('obj:fire_station', 'has_part', 'obj:computer', NULL, 2, 'kb', 'world:city/620', 'kb'),
+  ('obj:metro_station', 'made_of', 'obj:concrete', NULL, 2, 'kb', 'world:city/620', 'kb'),
+  ('obj:metro_station', 'has_part', 'obj:sensor', NULL, 1, 'kb', 'world:city/620', 'kb'),
+  ('obj:tram_stop', 'made_of', 'obj:steel', NULL, 1, 'kb', 'world:city/620', 'kb'),
+  ('obj:tram_stop', 'is_a', 'obj:building_part', NULL, 2, 'kb', 'world:city/620', 'kb'),
+  ('obj:street_lamp', 'made_of', 'obj:steel', NULL, 2, 'kb', 'world:city/620', 'kb'),
+  ('obj:street_lamp', 'has_part', 'obj:electricity', NULL, 1, 'kb', 'world:city/620', 'kb'),
+  ('obj:waste_container', 'made_of', 'obj:steel', NULL, 3, 'kb', 'world:city/620', 'kb'),
+  ('obj:water_treatment_plant', 'has_part', 'obj:water', NULL, 1, 'kb', 'world:city/620', 'kb'),
+  ('obj:water_treatment_plant', 'has_part', 'obj:computer', NULL, 3, 'kb', 'world:city/620', 'kb'),
+  ('obj:sewage_treatment_plant', 'has_part', 'obj:water', NULL, 2, 'kb', 'world:city/620', 'kb'),
+  ('obj:sewage_treatment_plant', 'has_part', 'obj:sensor', NULL, 2, 'kb', 'world:city/620', 'kb'),
+  ('obj:urban_forest', 'has_part', 'obj:tree', NULL, 1, 'kb', 'world:city/620', 'kb'),
+  ('obj:urban_forest', 'has_part', 'obj:plant', NULL, 2, 'kb', 'world:city/620', 'kb'),
+  ('obj:green_corridor', 'has_part', 'obj:plant', NULL, 3, 'kb', 'world:city/620', 'kb'),
+  ('obj:green_corridor', 'has_part', 'obj:tree', NULL, 2, 'kb', 'world:city/620', 'kb'),
+  ('obj:noise_barrier', 'made_of', 'obj:concrete', NULL, 3, 'kb', 'world:city/620', 'kb'),
+  ('obj:traffic_detector', 'is_a', 'obj:sensor', NULL, 2, 'kb', 'world:city/620', 'kb'),
+  ('obj:air_quality_sensor', 'is_a', 'obj:sensor', NULL, 2, 'kb', 'world:city/620', 'kb'),
+  ('obj:noise_monitor', 'is_a', 'obj:sensor', NULL, 2, 'kb', 'world:city/620', 'kb'),
+  ('obj:street_network', 'has_part', 'obj:road', NULL, 1, 'kb', 'world:city/620', 'kb'),
+  ('obj:city_square', 'made_of', 'obj:stone', NULL, 3, 'kb', 'world:city/620', 'kb'),
+  ('obj:apartment_building', 'made_of', 'obj:concrete', NULL, 4, 'kb', 'world:city/620', 'kb'),
+  ('obj:pedestrian_bridge', 'made_of', 'obj:steel', NULL, 3, 'kb', 'world:city/620', 'kb'),
+  ('obj:rain_garden', 'has_part', 'obj:soil', NULL, 1, 'kb', 'world:city/620', 'kb'),
+  ('obj:rain_garden', 'has_part', 'obj:water', NULL, 3, 'kb', 'world:city/620', 'kb'),
+  ('obj:roof_garden', 'has_part', 'obj:plant', NULL, 4, 'kb', 'world:city/620', 'kb'),
+  ('obj:solar_canopy', 'has_part', 'obj:solar_panel', NULL, 1, 'kb', 'world:city/620', 'kb'),
+  ('obj:district_cooling', 'has_part', 'obj:pipe', NULL, 1, 'kb', 'world:city/620', 'kb');
+
+REPLACE INTO rita_essence (concept, n, kind, rel, obj, note_ru, source) VALUES
+  ('obj:slum_population', 1, 'essential', 'is_a', 'obj:group_people', 'население городских трущоб — совокупность людей, живущих в городских трущобах', 'world:city/620'),
+  ('obj:city_infrastructure', 1, 'essential', 'is_a', 'obj:network', 'городская инфраструктура — совокупность дорог, зданий, инженерных сетей и городских служб', 'world:city/620'),
+  ('obj:public_transport', 7, 'fact', 'fact', '', 'Городской транспорт перевозит пассажиров внутри города по общим маршрутам.', 'world:city/620'),
+  ('obj:city_indicator', 2, 'fact', 'fact', '', 'Показатель плотности населения нужен, чтобы сравнивать число жителей на единицу площади.', 'world:city/620'),
+  ('obj:urban_cooling_center', 2, 'fact', 'fact', '', 'Городской охлаждающий центр принимает людей во время опасной жары.', 'world:city/620'),
+  ('obj:stormwater_cistern', 2, 'fact', 'fact', '', 'Ливневая накопительная цистерна собирает дождевой сток и временно удерживает его, уменьшая приток воды в сеть.', 'world:city/620'),
+  ('obj:neighborhood_compost_site', 2, 'fact', 'fact', '', 'Районная компостная площадка превращает органические отходы в компост.', 'world:city/620'),
+  ('obj:apartment_building', 4, 'fact', 'fact', '', 'Городской многоквартирный дом обычно строят из бетона.', 'world:city/620'),
+  ('obj:air_quality_sensor', 1, 'essential', 'is_a', 'obj:device', 'датчик качества воздуха — измерительный прибор, который измеряет загрязнение воздуха', 'world:city/620'),
+  ('obj:air_quality_sensor', 7, 'fact', 'fact', '', 'Датчик качества воздуха измеряет загрязнение воздуха.', 'world:city/620'),
+  ('obj:urban_forest', 3, 'fact', 'fact', '', 'В городском лесу находятся деревья и другие растения.', 'world:city/620'),
+  ('obj:stormwater_retention_basin', 1, 'essential', 'is_a', 'obj:place', 'ливневый накопительный бассейн — место для временного сбора дождевой воды при сильных осадках', 'world:city/620'),
+  ('obj:accessibility_audit', 1, 'essential', 'is_a', 'obj:activity', 'городская доступность — проверка городской среды и маршрутов на возможность безопасного использования людьми с разными ограничениями', 'world:city/620'),
+  ('obj:traffic_signal_controller', 1, 'essential', 'is_a', 'obj:device', 'светофорный контроллер — прибор, управляющий последовательностью и длительностью сигналов светофора', 'world:city/620'),
+  ('obj:traffic_detector', 7, 'fact', 'fact', '', 'Транспортный детектор измеряет поток транспортных средств на улице.', 'world:city/620');
+
+REPLACE INTO rita_domain_member (domain, concept, source) VALUES
+  ('dom:society.city', 'obj:concrete', 'world:city/620'),
+  ('dom:society.city', 'obj:computer', 'world:city/620'),
+  ('dom:society.city', 'obj:brick', 'world:city/620'),
+  ('dom:society.city', 'obj:sensor', 'world:city/620'),
+  ('dom:society.city', 'obj:steel', 'world:city/620'),
+  ('dom:society.city', 'obj:building_part', 'world:city/620'),
+  ('dom:society.city', 'obj:electricity', 'world:city/620'),
+  ('dom:society.city', 'obj:water', 'world:city/620'),
+  ('dom:society.city', 'obj:tree', 'world:city/620'),
+  ('dom:society.city', 'obj:plant', 'world:city/620'),
+  ('dom:society.city', 'obj:road', 'world:city/620'),
+  ('dom:society.city', 'obj:stone', 'world:city/620'),
+  ('dom:society.city', 'obj:soil', 'world:city/620'),
+  ('dom:society.city', 'obj:solar_panel', 'world:city/620'),
+  ('dom:society.city', 'obj:pipe', 'world:city/620');

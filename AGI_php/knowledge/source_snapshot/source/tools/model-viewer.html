@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Модели Риты</title>
+<style>
+  :root { --bg:#f4f2ee; --panel:#ffffffd9; --ink:#222; --muted:#666; --ok:#2e7d32; --bad:#c62828; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#1d1f22; --panel:#2a2d31d9; --ink:#eee; --muted:#aaa; --ok:#81c784; --bad:#ef9a9a; } }
+  html,body { margin:0; height:100%; background:var(--bg); color:var(--ink); font:14px/1.4 system-ui,sans-serif; }
+  #view { position:fixed; inset:0; }
+  #side { position:fixed; top:12px; right:12px; width:min(320px,calc(100vw - 24px)); max-height:calc(100vh - 24px); overflow:auto;
+          background:var(--panel); border-radius:10px; padding:12px; backdrop-filter:blur(6px); }
+  #tip { position:fixed; pointer-events:none; background:var(--panel); padding:2px 6px; border-radius:4px; display:none; }
+  .ok { color:var(--ok); } .bad { color:var(--bad); } .muted { color:var(--muted); }
+  h1 { font-size:16px; margin:0 0 8px; }
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+ "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/",
+ "three-mesh-bvh":"https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.7.6/build/index.module.js",
+ "three-bvh-csg":"https://cdn.jsdelivr.net/npm/three-bvh-csg@0.0.16/build/index.module.js"}}</script>
+</head><body>
+<div id="view"></div><div id="tip"></div>
+<div id="side"><h1>Модели Риты</h1>
+  <input type="file" id="file" accept=".json" multiple>
+  <div id="info" class="muted">Открой файлы из Rita/var/lab/models/ (можно несколько — встанут в ряд).</div>
+</div>
+<script type="module">
+// Просмотр моделей Риты (D-489m): тела из сборщика RitaShapeComposer — box, cylinder, cone, pyramid, sphere;
+// pos — центр, size — полные размеры (м), rot — поворот в градусах (XYZ). Справа — счёт и проблемы мерила.
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { Brush, Evaluator, SUBTRACTION, ADDITION, INTERSECTION } from 'three-bvh-csg';
+const csg = new Evaluator(); csg.useGroups = false;
+
+const view = document.getElementById('view');
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(devicePixelRatio); renderer.shadowMap.enabled = true; view.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(matchMedia('(prefers-color-scheme: dark)').matches ? 0x1d1f22 : 0xdfe8ef);
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.outputColorSpace = THREE.SRGBColorSpace;
+// Отражения окружения — металл выглядит металлом (нержавейка, шлифованные валы, анодированный алюминий).
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+const camera = new THREE.PerspectiveCamera(50, 1, 0.05, 20000); camera.position.set(8, 6, 10);
+const controls = new OrbitControls(camera, renderer.domElement); controls.target.set(0, 1.5, 0);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x667766, 0.9));
+const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(10, 18, 8); sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -30, right: 30, top: 30, bottom: -30 }); scene.add(sun);
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), new THREE.MeshStandardMaterial({ color: 0x9fb48a }));
+ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+let grid = new THREE.GridHelper(40, 40, 0x557755, 0x88aa88); scene.add(grid);
+const models = new THREE.Group(); scene.add(models);
+
+// Тело по виду: единичная форма, растянутая до полных размеров части.
+function geometry(prim) {
+  switch (prim) {
+    case 'cylinder': return new THREE.CylinderGeometry(0.5, 0.5, 1, 32);
+    case 'cone': return new THREE.ConeGeometry(0.5, 1, 32);
+    case 'pyramid': return new THREE.ConeGeometry(Math.SQRT1_2, 1, 4).rotateY(Math.PI / 4); // грани вдоль осей: основание — квадрат size × size
+    case 'sphere': return new THREE.SphereGeometry(0.5, 32, 16);
+    default: return new THREE.BoxGeometry(1, 1, 1);
+  }
+}
+
+// Тела из G-кода: эскиз — THREE.Shape (первый контур — наружный, остальные — отверстия), выдавливание по Z;
+// вращение — LatheGeometry вокруг оси Y; карта высот — столбики сетки (как рельеф ArtCam, только обратно).
+// Тело для булевых: та же геометрия и то же место, что у обычного показа.
+function brushOf(p, mat) {
+  let m;
+  if (p.prim === 'extrude' || p.prim === 'revolve' || p.prim === 'loft') m = special(p, mat);
+  else { m = new THREE.Mesh(geometry(p.prim), mat); m.position.set(...p.pos); m.scale.set(...p.size);
+    const r = (p.rot || [0, 0, 0]).map((d) => THREE.MathUtils.degToRad(d)); m.rotation.set(r[0], r[1], r[2], 'XYZ'); }
+  const b = new Brush(m.geometry.index ? m.geometry.toNonIndexed() : m.geometry, mat);
+  b.position.copy(m.position); b.rotation.copy(m.rotation); b.scale.copy(m.scale); b.updateMatrixWorld();
+  return b;
+}
+function place(m, p) {
+  m.position.set(...(p.origin || [0, 0, 0]));
+  const r = (p.rot || [0, 0, 0]).map((d) => THREE.MathUtils.degToRad(d)); m.rotation.set(r[0], r[1], r[2], 'XYZ');
+  m.castShadow = m.receiveShadow = true;
+}
+function special(p, mat) {
+  if (p.prim === 'extrude') {
+    const [outer, ...holes] = p.profile; if (!outer || outer.length < 3) return null;
+    const sh = new THREE.Shape(outer.map(([x, y]) => new THREE.Vector2(x, y)));
+    for (const h of holes) sh.holes.push(new THREE.Path(h.map(([x, y]) => new THREE.Vector2(x, y))));
+    const m = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: p.depth, bevelEnabled: false, curveSegments: 1 }), mat);
+    place(m, p); return m;
+  }
+  if (p.prim === 'revolve') {
+    const z0 = Math.min(...p.profile.map((q) => q[1]));
+    const m = new THREE.Mesh(new THREE.LatheGeometry(p.profile.map(([r, z]) => new THREE.Vector2(Math.max(0, r), z - z0)), 96), mat);
+    place(m, p); return m;
+  }
+  if (p.prim === 'loft') {
+    // По сечениям: каждое сечение — кольцо точек, переразбитое на N равных по длине; кольца сшиты, торцы закрыты веером.
+    const N = 64, rings = p.sections.map((sc) => {
+      const q = sc.pts, L = [0]; for (let i = 1; i <= q.length; i++) L.push(L[i - 1] + Math.hypot(...[0, 1, 2].map((k) => q[i % q.length][k] - q[i - 1][k])));
+      const out = []; let j = 0;
+      for (let k = 0; k < N; k++) { const t = (L[L.length - 1] * k) / N; while (L[j + 1] < t) j++; const a = q[j], b = q[(j + 1) % q.length], f = (t - L[j]) / ((L[j + 1] - L[j]) || 1); out.push([0, 1, 2].map((c) => a[c] + (b[c] - a[c]) * f)); }
+      return out;
+    });
+    const pos = [], idx = [];
+    rings.forEach((r) => r.forEach((v) => pos.push(...v)));
+    for (let s = 0; s + 1 < rings.length; s++) for (let k = 0; k < N; k++) { const a = s * N + k, b = s * N + (k + 1) % N, c = a + N, d = b + N; idx.push(a, b, d, a, d, c); }
+    for (const [s, flip] of [[0, true], [rings.length - 1, false]]) {
+      const c = [0, 1, 2].map((k) => rings[s].reduce((t, v) => t + v[k], 0) / N); const ci = pos.length / 3; pos.push(...c);
+      for (let k = 0; k < N; k++) { const a = s * N + k, b = s * N + (k + 1) % N; flip ? idx.push(ci, b, a) : idx.push(ci, a, b); }
+    }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
+    const m = new THREE.Mesh(g, mat); place(m, p); return m;
+  }
+  const { nx, ny, cell, x0, y0, h } = p.map;
+  const im = new THREE.InstancedMesh(new THREE.BoxGeometry(cell, 1, cell), mat, nx * ny);
+  const o = new THREE.Object3D(); let k = 0;
+  for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
+    const z = h[j * nx + i]; if (!(z > 0)) continue;
+    o.position.set(x0 + i * cell, z / 2, -(y0 + j * cell)); o.scale.set(1, z, 1); o.updateMatrix(); im.setMatrixAt(k++, o.matrix);
+  }
+  im.count = k; im.castShadow = im.receiveShadow = true; return im;
+}
+
+// Модель Риты → группа тел; подпись части хранится для подсказки при наведении.
+function build(model) {
+  const g = new THREE.Group();
+  for (const p of model.parts || []) {
+    // Отделка детали (D-499m): цвет, металличность, шероховатость, прозрачность — палитра САПР МИР 4D.
+    const mat = new THREE.MeshStandardMaterial({ color: p.color || '#bbbbbb', roughness: p.rough ?? 0.6, metalness: p.metal ?? 0.2, side: THREE.DoubleSide,
+      transparent: (p.opacity ?? 1) < 1, opacity: p.opacity ?? 1 });
+    // Геометрия из G-кода (D-497m): выдавленный эскиз, тело вращения, карта высот остатка заготовки — уже в мм на месте.
+    // Вырезы и булевы (D-501m): инструменты — операции тела, считаются CSG (как в САПР — createCombine).
+    if (p.ops?.length && p.prim !== 'heightmap') {
+      let b = brushOf(p, mat);
+      for (const op of p.ops) b = csg.evaluate(b, brushOf(op.tool, mat), op.op === 'union' ? ADDITION : op.op === 'intersect' ? INTERSECTION : SUBTRACTION);
+      b.material = mat; b.castShadow = b.receiveShadow = true; b.userData.label = `${p.part}${p.note ? ' — ' + p.note : ''}`; g.add(b); continue;
+    }
+    if (p.prim === 'extrude' || p.prim === 'revolve' || p.prim === 'heightmap' || p.prim === 'loft') { const m = special(p, mat); if (m) { m.userData.label = `${p.part}${p.note ? ' — ' + p.note : ''}`; g.add(m); } continue; }
+    const m = new THREE.Mesh(geometry(p.prim), mat);
+    m.position.set(...p.pos); m.scale.set(...p.size);
+    const r = (p.rot || [0, 0, 0]).map((d) => THREE.MathUtils.degToRad(d)); m.rotation.set(r[0], r[1], r[2], 'XYZ');
+    m.castShadow = m.receiveShadow = true; m.userData.label = `${p.part}${p.note ? ' — ' + p.note : ''}`;
+    g.add(m);
+  }
+  return g;
+}
+
+// Сводка мерила для человека: счёт, оси, габариты, проблемы.
+function report(model) {
+  const c = model.check || {};
+  const axes = Object.entries(c.axes || {}).map(([k, v]) => `<span class="${v ? 'ok' : 'bad'}">${v ? '✓' : '✗'} ${k}</span>`).join(' ');
+  const probs = (c.problems || []).map((p) => `<div class="bad">✗ ${p}</div>`).join('');
+  const d = c.dims || {};
+  return `<p><b>${model.word || model.object}</b> <span class="muted">${model.object}</span><br>счёт мерила: <b>${c.score ?? '—'}</b><br>${axes}<br>
+    <span class="muted">габариты: ${d.height ?? '?'} × ${d.width ?? '?'} × ${d.depth ?? '?'} ${model.units === 'mm' ? 'мм' : 'м'}, частей ${model.parts?.length ?? 0}</span>${probs}</p>`;
+}
+
+// Показать список моделей в ряд: из выбранных файлов или из адреса ?src=a.json,b.json (относительно страницы).
+async function show(list) {
+  models.clear(); let x = 0; let html = '';
+  for (const model of list) {
+    const g = build(model);
+    const box = new THREE.Box3().setFromObject(g); const w = box.max.x - box.min.x;
+    g.position.x = x - box.min.x; x += w + 2; models.add(g); html += report(model);
+  }
+  const all = new THREE.Box3().setFromObject(models); const c = all.getCenter(new THREE.Vector3());
+  // Земля, сетка, тени и камера — под размер модели (метры или миллиметры), не под 40 м по умолчанию.
+  const span = Math.max(all.max.x - all.min.x, all.max.z - all.min.z, all.max.y - all.min.y, 1e-3);
+  const g = Math.pow(10, Math.ceil(Math.log10(span * 3)));
+  ground.scale.setScalar((span * 4) / 200); ground.position.set(c.x, 0, c.z);
+  scene.remove(grid); grid = new THREE.GridHelper(g, 20, 0x557755, 0x88aa88); grid.position.set(c.x, 0.0005 * span, c.z); scene.add(grid);
+  sun.position.set(c.x + span, span * 1.8, c.z + span * 0.8); sun.target.position.copy(c); scene.add(sun.target);
+  Object.assign(sun.shadow.camera, { left: -span, right: span, top: span, bottom: -span, near: 0.01 * span, far: span * 6 }); sun.shadow.camera.updateProjectionMatrix();
+  camera.near = span / 1000; camera.far = span * 50; camera.updateProjectionMatrix();
+  // Камера — на расстоянии, при котором вся модель в кадре (по размеру, в любых единицах).
+  controls.target.copy(c); camera.position.set(c.x + span * 1.0, c.y + span * 0.75, c.z + span * 1.1);
+  document.getElementById('info').innerHTML = html;
+}
+document.getElementById('file').addEventListener('change', async (e) => show(await Promise.all([...e.target.files].map(async (f) => JSON.parse(await f.text())))));
+const src = new URLSearchParams(location.search).get('src');
+if (src) show(await Promise.all(src.split(',').map(async (u) => (await fetch(u)).json())));
+
+const ray = new THREE.Raycaster(); const mouse = new THREE.Vector2(); const tip = document.getElementById('tip');
+renderer.domElement.addEventListener('pointermove', (e) => {
+  mouse.set((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); ray.setFromCamera(mouse, camera);
+  const hit = ray.intersectObjects(models.children, true)[0];
+  if (hit) { tip.style.display = 'block'; tip.style.left = e.clientX + 12 + 'px'; tip.style.top = e.clientY + 12 + 'px'; tip.textContent = hit.object.userData.label; }
+  else tip.style.display = 'none';
+});
+function resize() { renderer.setSize(innerWidth, innerHeight); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); }
+addEventListener('resize', resize); resize();
+renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, camera); });
+</script>
+</body></html>

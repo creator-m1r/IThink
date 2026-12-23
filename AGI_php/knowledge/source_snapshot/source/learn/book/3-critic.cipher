@@ -1,0 +1,211 @@
+@ book_critic.cc
+F1 bk_stem w:str -> str ; основа слова для сверки (без окончания): от шести букв — без двух последних, от четырёх — без одной
+  s = w.lower()
+  if s.len >= 6 { return s.slice(0, s.len - 2) }
+  if s.len >= 4 { return s.slice(0, s.len - 1) }
+  return s
+T F1("предметы") = "предме"
+T F1("кот") = "кот"
+F2 bk_stems s:str -> list ; основы значимых слов (от трёх букв, только буквы)
+  out = []
+  for w in s.lower().replace(",", " ").replace(".", " ").replace("«", " ").replace("»", " ").replace("(", " ").replace(")", " ").split(" ") {
+  if w.len >= 3 and regex_find("^[а-яё]+$", w) != "" and !out.has(F1(w)) { out.push(F1(w)) }
+  }
+  return out
+T F2("часть речи, предмет") = ["част", "реч", "предм"]
+F3 bk_share a:list b:list -> float ; доля основ a, найденных в b: основы равны или (обе не короче четырёх букв) одна начинается другой — «гор» не совпадает с «горяч»
+  if a.len == 0 { return 0.0 }
+  k = 0
+  for x in a {
+  hit = false
+  for y in b {
+  if str(y) == str(x) or (min(str(x).len, str(y).len) >= 4 and (str(y).starts(str(x)) or str(x).starts(str(y)))) { hit = true }
+  }
+  if hit { k += 1 }
+  }
+  return float(k) / float(a.len)
+T F3(["предм"], ["предме", "реч"]) = 1.0
+F4 bk_concepts kb:str term:str -> list ; понятия картины мира для термина: голова понятия — весь термин; у составного — одно слово термина головой, а остальные слова — в уточнениях понятия (mods, tail); по одному последнему слову не ищется (иначе «натуральное число» сошлось бы с «чётным числом»)
+  d = db_open(kb)
+  ws = term.split(" ")
+  out = []
+  for r in db_query(d, "SELECT id FROM rita_concept WHERE head = ? AND mods = '' AND tail = '' ORDER BY id LIMIT 8", [term]) { out.push(str(r["id"])) }
+  if out.len > 0 or ws.len == 1 { return out }
+  for i in 0..ws.len {
+  rest = []
+  for j in 0..ws.len {
+  if j != i { rest.push(str(ws[j])) }
+  }
+  for r in db_query(d, "SELECT id, mods, tail FROM rita_concept WHERE head = ? LIMIT 60", [str(ws[i])]) {
+  if F3(F2(rest.join(" ")), F2(str(r["mods"]) + " " + str(r["tail"]))) >= 1.0 and !out.has(str(r["id"])) { out.push(str(r["id"])) }
+  }
+  }
+  return out
+F5 bk_world_rels rel:str -> list ; какие связи картины мира отвечают виду знания из книги
+  if rel == "def" or rel == "isa" { return ["is_a"] }
+  if rel == "part" { return ["has_part", "made_of", "made_from"] }
+  if rel == "purpose" { return ["used_for"] }
+  if rel == "has" { return ["has_part", "has_quality"] }
+  if rel == "kinds" { return ["is_a"] }
+  return []
+F6 bk_ev_world kb:str k:map -> list ; «почему?» в картине мира (у утверждения с отрицанием совпадение с миром — довод «против»): понятие термина, его связи нужного вида и сущность (суть, факты); совпала другая часть знания — довод «за»; у понятия есть связь того же вида, но с другим — запись «иначе» без вердикта (родов бывает несколько); понятия нет — запись «не нашла»
+  d = db_open(kb)
+  rel = str(k["rel"])
+  obj = F2(str(k["obj"]))
+  out = []
+  cs = F4(kb, str(k["term"]))
+  if cs.len == 0 { return [{source: "world", verdict: "none", evidence: "нет понятия: " + str(k["term"])}] }
+  wr = F5(rel)
+  negs = []
+  for e in db_query(d, "SELECT marker FROM rita_book_marker WHERE kind = 'neg'", []) { negs.push(str(e["marker"])) }
+  vs = "support"
+  if int(k.get_or("neg", 0)) == 1 { vs = "against" }
+  for c in cs {
+  if rel == "kinds" {
+  for r in db_query(d, "SELECT x.subj, h.head FROM rita_relation x JOIN rita_concept h ON h.id = x.subj WHERE x.rel = 'is_a' AND x.obj = ? LIMIT 200", [c]) {
+  if F3(F2(str(r["head"])), obj) >= 1.0 { out.push({source: "world", verdict: "support", evidence: str(r["subj"]) + " is_a " + c}) }
+  }
+  }
+  for r in db_query(d, "SELECT x.rel, x.obj, COALESCE(h.head, x.obj) AS head FROM rita_relation x LEFT JOIN rita_concept h ON h.id = x.obj WHERE x.subj = ? LIMIT 200", [c]) {
+  if wr.has(str(r["rel"])) {
+  hs = F2(str(r["head"]))
+  if hs.len > 0 and F3(hs, obj) >= 1.0 {
+  out.push({source: "world", verdict: vs, evidence: c + " " + str(r["rel"]) + " " + str(r["obj"])})
+  } else {
+  ov = "other"
+  if str(r["rel"]) == "is_a" { ov = "other_isa" }
+  out.push({source: "world", verdict: ov, evidence: c + " " + str(r["rel"]) + " " + str(r["obj"])})
+  }
+  }
+  }
+  for r in db_query(d, "SELECT kind, note_ru FROM rita_essence WHERE concept = ? AND note_ru <> '' LIMIT 40", [c]) {
+  ns = F2(str(r["note_ru"]))
+  if obj.len > 0 and F3(obj, ns) >= 0.6 and F3(F2(str(k["term"])), ns) >= 1.0 and (str(r["kind"]) == "essential" or obj.len >= 2) {
+  ve = vs
+  if F13(str(r["note_ru"]), obj, negs) { if vs == "support" { ve = "against" } else { ve = "support" } }
+  out.push({source: "essence", verdict: ve, evidence: c + ": " + str(r["note_ru"])})
+  }
+  }
+  }
+  if out.len == 0 { out.push({source: "world", verdict: "none", evidence: "понятие есть (" + cs.join(",") + "), подтверждения нет"}) }
+  return out
+F7 bk_nums s:str -> list ; числа в тексте (запятая — дробная часть)
+  out = []
+  cur = ""
+  for c in (s + " ").chars() {
+  if "0123456789".has(c) or ((c == "," or c == ".") and cur != "") {
+  cur = cur + c
+  } else {
+  x = cur
+  while x.len > 0 and (x.ends(",") or x.ends(".")) { x = x.slice(0, x.len - 1) }
+  if x != "" { out.push(float(x.replace(",", "."))) }
+  cur = ""
+  }
+  }
+  return out
+T F7("при 100 градусах и 3,5 м") = [100.0, 3.5]
+F8 bk_ev_const kb:str k:map -> list ; «почему?» в известных константах: константа, все признаки которой (основы слов needs) есть в предложении, и число в предложении — совпало с её значением (до 1 %) — довод «за», не совпало ни одно — довод «против» (только если в предложении есть признак равенства из данных, rita_book_marker eq)
+  d = db_open(kb)
+  txt = str(k["text"]).lower()
+  ns = F7(txt)
+  out = []
+  if ns.len == 0 { return out }
+  for r in db_query(d, "SELECT id, value, needs, title FROM rita_sci_const", []) {
+  full = true
+  for w in str(r["needs"]).split(";") {
+  if w.trim() != "" and !txt.has(w.trim()) { full = false }
+  }
+  if full and str(r["needs"]).trim() != "" {
+  v = float(str(r["value"]))
+  ok = false
+  for x in ns {
+  if v != 0.0 and abs(x - v) <= abs(v) * 0.01 { ok = true }
+  }
+  eq = false
+  for e in db_query(d, "SELECT marker FROM rita_book_marker WHERE kind = 'eq'", []) {
+  if txt.has(str(e["marker"])) { eq = true }
+  }
+  if !ok and !eq { continue }
+  if ok { out.push({source: "const", verdict: "support", evidence: str(r["title"]) + " = " + str(r["value"])}) } else { out.push({source: "const", verdict: "against", evidence: str(r["title"]) + " = " + str(r["value"]) + ", в тексте " + json_encode(ns)}) }
+  }
+  }
+  return out
+F9 bk_ev_books db:str k:map -> list ; «почему?» в других книгах: то же знание в другой книге другими словами — довод «за», то же с отрицанием — «против»; тот же текст (повтор книги под другим путём) — не независимый довод
+  d = db_open(db)
+  out = []
+  for r in db_query(d, "SELECT l.kind, s.title, y.page FROM bk_link l JOIN bk_know y ON y.id = l.b JOIN bk_know x ON x.id = l.a LEFT JOIN bk_source s ON s.id = y.src WHERE l.a = ? AND l.kind IN ('same', 'conflict') AND y.text <> x.text", [int(k["id"])]) {
+  v = "support"
+  if str(r["kind"]) == "conflict" { v = "against" }
+  out.push({source: "books", verdict: v, evidence: str(r["title"]) + ", с. " + str(r["page"])})
+  }
+  return out
+F10 bk_ev_chain db:str k:map -> list ; знание выведено через род: его основания подтверждены — довод «за», опровергнуто хоть одно — «против»
+  out = []
+  if str(k["deps"]) == "" { return out }
+  d = db_open(db)
+  for r in db_query(d, "SELECT id, self_mark, status FROM bk_know WHERE id IN (" + str(k["deps"]) + ")", []) {
+  m = str(r["self_mark"])
+  if m == "self_confirmed" or str(r["status"]) == "checked_ok" { out.push({source: "chain", verdict: "support", evidence: "основание " + str(r["id"]) + " подтверждено"}) }
+  if m == "self_refuted" or str(r["status"]) == "checked_wrong" { out.push({source: "chain", verdict: "against", evidence: "основание " + str(r["id"]) + " опровергнуто"}) }
+  }
+  return out
+F11 bk_judge ev:list -> map ; пометка первого слоя (личная проверка Риты): доводы картины мира, сущности, констант, цепочки — сильные; другие книги — подкрепление; «за» без «против» — подтверждено, «против» без «за» — опровергнуто, оба — спорно, только книги — подкреплено; у понятия в картине мира есть свои роды, но ни один не совпал — сомнительно; ничего — нет доводов
+  s = 0
+  b = 0
+  a = 0
+  o = 0
+  for e in ev {
+  v = str(e["verdict"])
+  if v == "other_isa" { o += 1 }
+  if v == "support" and str(e["source"]) == "books" { b += 1 }
+  if v == "support" and str(e["source"]) != "books" { s += 1 }
+  if v == "against" { a += 1 }
+  }
+  m = "self_no_evidence"
+  if s > 0 and a == 0 { m = "self_confirmed" }
+  if s == 0 and b > 0 and a == 0 { m = "self_supported" }
+  if a > 0 and s + b == 0 { m = "self_refuted" }
+  if a > 0 and s + b > 0 { m = "self_contested" }
+  if m == "self_no_evidence" and o > 0 { m = "self_doubtful" }
+  return {mark: m, score: round(float(s * 2 + b + 1) / float(s * 2 + b + a * 2 + 2) * 1000.0) / 1000.0}
+T F11([{source: "world", verdict: "support"}]) = {mark: "self_confirmed", score: 0.75}
+T F11([]) = {mark: "self_no_evidence", score: 0.5}
+F12 bk_critic kb:str db:str every:bool -> map ; критический слой: для каждого знания (новые или все) вопрос «почему?» и поиск доводов в картине мира, сущностях, константах, других книгах и основаниях вывода; каждый просмотренный источник — строка журнала bk_critic; итог — пометка self_mark и доля доводов; знание не удаляется, статус внешней проверки не меняется
+  d = db_open(db)
+  run = int(db_query(d, "SELECT COALESCE(MAX(run), 0) + 1 AS r FROM bk_critic", [])[0]["r"])
+  q = "SELECT id, rel, term, obj, why, text, deps, neg FROM bk_know WHERE rel <> 'undecoded'"
+  if !every { q = q + " AND self_mark = 'unchecked'" }
+  ks = db_query(d, q + " ORDER BY origin = 'infer', id", [])
+  cnt = {}
+  db_exec(d, "BEGIN", [])
+  for k in ks {
+  ev = []
+  for e in bk_ev_world(kb, k) { ev.push(e) }
+  for e in F8(kb, k) { ev.push(e) }
+  for e in F9(db, k) { ev.push(e) }
+  for e in F10(db, k) { ev.push(e) }
+  for e in ev {
+  db_exec(d, "INSERT INTO bk_critic (know, run, question, source, verdict, evidence, at) VALUES (?, ?, ?, ?, ?, ?, ?)", [int(k["id"]), run, str(k["why"]), str(e["source"]), str(e["verdict"]), str(e["evidence"]), time_s()])
+  }
+  j = F11(ev)
+  m = str(j["mark"])
+  cnt[m] = int(cnt.get_or(m, 0)) + 1
+  db_exec(d, "UPDATE bk_know SET self_mark = ?, self_score = ?, self_run = ? WHERE id = ?", [m, float(j["score"]), run, int(k["id"])])
+  }
+  db_exec(d, "COMMIT", [])
+  return {run: run, checked: ks.len, marks: cnt}
+F13 bk_negnear note:str obj:list negs:list -> bool ; в сути понятия знание стоит с отрицанием: слово отрицания (данные rita_book_marker neg) за одно-два слова до первого слова другой части знания
+  ws = note.lower().replace(",", " ").replace(".", " ").split(" ")
+  for i in 0..ws.len {
+  hit = false
+  for x in obj {
+  if str(ws[i]).starts(str(x)) and str(x).len >= 3 { hit = true }
+  }
+  if hit {
+  for j in [i - 1, i - 2] {
+  if j >= 0 and negs.has(str(ws[j])) { return true }
+  }
+  return false
+  }
+  }
+  return false

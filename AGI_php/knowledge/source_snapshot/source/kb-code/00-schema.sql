@@ -1,0 +1,98 @@
+-- RCX: начальные таблицы базы знаний. Совместимы с SQLite и MySQL.
+CREATE TABLE IF NOT EXISTS rcx_meta (k VARCHAR(60) PRIMARY KEY, value TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS rcx_kind (
+  kind VARCHAR(1) NOT NULL, sub VARCHAR(1) NOT NULL DEFAULT '',
+  title_ru VARCHAR(60) NOT NULL, help_ru TEXT NOT NULL,
+  owner_kinds VARCHAR(20) NOT NULL, ver INTEGER NOT NULL DEFAULT 1,
+  ord INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (kind, sub)
+);
+CREATE TABLE IF NOT EXISTS rcx_error (
+  code VARCHAR(20) PRIMARY KEY, text_ru TEXT NOT NULL, text_en TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS rcx_member_map (
+  owner_type VARCHAR(12) NOT NULL, name VARCHAR(20) NOT NULL, lang VARCHAR(8) NOT NULL,
+  template VARCHAR(200) NOT NULL, imports VARCHAR(200) NULL, runtime VARCHAR(40) NULL, note TEXT NULL,
+  PRIMARY KEY (owner_type, name, lang)
+);
+CREATE TABLE IF NOT EXISTS rcx_style (
+  profile VARCHAR(20) NOT NULL, scope VARCHAR(12) NOT NULL, vis VARCHAR(4) NOT NULL DEFAULT '*',
+  case_rule VARCHAR(10) NOT NULL, prefix VARCHAR(8) NOT NULL DEFAULT '', suffix VARCHAR(8) NOT NULL DEFAULT '',
+  PRIMARY KEY (profile, scope, vis)
+);
+CREATE TABLE IF NOT EXISTS rcx_example (
+  id VARCHAR(40) PRIMARY KEY, kind VARCHAR(12) NOT NULL, input TEXT NOT NULL,
+  lang VARCHAR(8) NULL, expect TEXT NOT NULL, note TEXT NULL
+);
+CREATE TABLE IF NOT EXISTS rcx_card (
+  version INTEGER NOT NULL, lang VARCHAR(8) NOT NULL, text TEXT NOT NULL,
+  PRIMARY KEY (version, lang)
+);
+CREATE TABLE IF NOT EXISTS rcx_target (
+  lang VARCHAR(8) PRIMARY KEY, version VARCHAR(20) NOT NULL, extensions VARCHAR(100) NOT NULL,
+  ready INTEGER NOT NULL DEFAULT 0
+);
+CREATE TABLE IF NOT EXISTS rcx_type_map (
+  type VARCHAR(20) NOT NULL, lang VARCHAR(8) NOT NULL, template VARCHAR(200) NOT NULL,
+  imports VARCHAR(200) NULL, PRIMARY KEY (type, lang)
+);
+CREATE TABLE IF NOT EXISTS rcx_builtin_member (
+  owner_type VARCHAR(12) NOT NULL, name VARCHAR(20) NOT NULL, signature VARCHAR(200) NOT NULL,
+  PRIMARY KEY (owner_type, name)
+);
+CREATE TABLE IF NOT EXISTS rcx_builtin_type (
+  name VARCHAR(20) PRIMARY KEY, arity INTEGER NOT NULL, title_ru VARCHAR(100) NOT NULL
+);
+CREATE TABLE IF NOT EXISTS rcx_builtin_fn (
+  name VARCHAR(20) PRIMARY KEY, signature VARCHAR(200) NOT NULL, title_ru VARCHAR(100) NOT NULL
+);
+CREATE TABLE IF NOT EXISTS rcx_target_feature (
+  lang VARCHAR(8) NOT NULL, feature VARCHAR(40) NOT NULL, support VARCHAR(1) NOT NULL,
+  PRIMARY KEY (lang, feature)
+);
+CREATE TABLE IF NOT EXISTS rcx_cpp_profile (
+  version VARCHAR(8) NOT NULL PRIMARY KEY, standard VARCHAR(8) NOT NULL,
+  default_flag INTEGER NOT NULL DEFAULT 0, title_ru VARCHAR(60) NOT NULL
+);
+CREATE TABLE IF NOT EXISTS rcx_cpp_version (
+  version VARCHAR(8) NOT NULL, feature VARCHAR(40) NOT NULL, support VARCHAR(1) NOT NULL,
+  note_ru TEXT NULL, PRIMARY KEY (version, feature)
+);
+CREATE TABLE IF NOT EXISTS rcx_reserved (
+  lang VARCHAR(8) NOT NULL, word VARCHAR(80) NOT NULL, category VARCHAR(20) NOT NULL DEFAULT 'keyword',
+  PRIMARY KEY (lang, word)
+);
+CREATE TABLE IF NOT EXISTS rcx_rel (
+  code VARCHAR(8) PRIMARY KEY, title_ru VARCHAR(60) NOT NULL, help_ru TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS rcx_mod (
+  name VARCHAR(20) PRIMARY KEY, title_ru VARCHAR(60) NOT NULL, help_ru TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS rcx_pattern (
+  name VARCHAR(20) PRIMARY KEY, title_ru VARCHAR(60) NOT NULL, includes VARCHAR(200) NOT NULL DEFAULT ''
+);
+CREATE TABLE IF NOT EXISTS rcx_word (
+  word_ru VARCHAR(80) NOT NULL, words_en VARCHAR(64) NOT NULL,
+  PRIMARY KEY (word_ru, words_en)
+);
+CREATE TABLE IF NOT EXISTS rcx_arch (
+  id VARCHAR(40) PRIMARY KEY, title_ru VARCHAR(80) NOT NULL,
+  intents_ru VARCHAR(300) NOT NULL, intents_en VARCHAR(300) NOT NULL,
+  summary_ru TEXT NOT NULL, layers VARCHAR(400) NOT NULL,
+  langs VARCHAR(60) NOT NULL, skeleton TEXT NOT NULL, skeleton_names TEXT NOT NULL,
+  note_ru TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS rcx_algo (
+  id VARCHAR(40) PRIMARY KEY, title_ru VARCHAR(80) NOT NULL,
+  intents_ru VARCHAR(300) NOT NULL, intents_en VARCHAR(300) NOT NULL,
+  complexity_ru VARCHAR(80) NOT NULL, signature VARCHAR(200) NOT NULL,
+  body TEXT NOT NULL, local_names VARCHAR(200) NOT NULL,
+  langs VARCHAR(60) NOT NULL, insertable INTEGER NOT NULL DEFAULT 1,
+  call_example VARCHAR(200) NOT NULL, test_expect VARCHAR(200) NOT NULL,
+  note_ru TEXT NOT NULL, lang_note TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS rcx_phrase (
+  id VARCHAR(40) PRIMARY KEY, phrase VARCHAR(80) NOT NULL,
+  lang VARCHAR(8) NOT NULL DEFAULT 'ru', kind VARCHAR(16) NOT NULL,
+  target VARCHAR(40) NOT NULL, weight INTEGER NOT NULL DEFAULT 1,
+  note_ru TEXT NULL
+);

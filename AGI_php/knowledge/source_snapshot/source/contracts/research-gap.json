@@ -1,0 +1,32 @@
+{
+  "name": "research-gap",
+  "version": 1,
+  "provider": "RitaResearchIntake::open",
+  "area": "исследование",
+  "consumers": ["ResearchPort", "RitaEntityQualification"],
+  "about": "Паспорт пробела знания research-gap/1: предмет и контекст нужды, недостающие утверждения, последствия незнания, требуемая точность, время и стоимость, критерии завершения и причина открытия. Носитель — rita_research_gap, лестница состояний — rita_order tbl=research.state.map. Рита не выдумывает: незнание становится паспортом пробела.",
+  "shape": {
+    "type": "object",
+    "fields": {
+      "schema": {"type": "string"},
+      "id": {"type": "string"},
+      "subject": {"type": "string"},
+      "context": {"type": "string"},
+      "missing_claims": {"type": "list", "items": {"type": "string"}},
+      "risk_level": {"type": "enum", "values": ["low", "medium", "high"]},
+      "required_precision": {"type": "string"},
+      "budget": {"type": "object", "fields": {
+        "time_s": {"type": "int"},
+        "cost": {"type": "number"},
+        "currency": {"type": "string"}
+      }},
+      "acceptance_criteria": {"type": "list", "items": {"type": "string"}},
+      "created_from": {"type": "object", "fields": {
+        "kind": {"type": "string"},
+        "ref": {"type": "string"}
+      }},
+      "state": {"type": "enum", "values": ["E0_DISCOVERED", "E1_COLLECTING", "E2_CANDIDATE", "E3_HYPOTHESIS", "E4_VALIDATED", "E5_QUALIFIED", "E6_SUSPENDED", "E7_RETIRED"]},
+      "opened_at": {"type": "string"}
+    }
+  }
+}

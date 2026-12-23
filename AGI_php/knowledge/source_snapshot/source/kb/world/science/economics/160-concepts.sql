@@ -1,0 +1,111 @@
+-- Экономика: понятия и связи следующего уровня, раунд 21, задача 2.
+-- Источники: Большая российская энциклопедия, статьи «Экономика», «Рынок», «Инфляция»;
+-- учебник «Экономика», 10–11 классы; OECD Glossary of Statistical Terms.
+-- Метка строк — source = 'world:economics/160'.
+
+DELETE FROM rita_concept WHERE source = 'world:economics/160';
+DELETE FROM rita_relation WHERE source = 'world:economics/160';
+DELETE FROM rita_essence WHERE source = 'world:economics/160';
+DELETE FROM rita_domain_member WHERE source = 'world:economics/160';
+
+REPLACE INTO rita_concept (id, class, head, mods, tail, gender, status, source, rev, note_ru) VALUES
+  ('obj:economic_equilibrium', 'object', 'равновесие', 'экономический', '', 'n', 'kb', 'world:economics/160', 'kb', NULL),
+  ('obj:demand_elasticity', 'object', 'эластичность', '', 'спрос:gen_sg', 'f', 'kb', 'world:economics/160', 'kb', NULL),
+  ('obj:supply_elasticity', 'object', 'эластичность', '', 'предложение:gen_sg', 'f', 'kb', 'world:economics/160', 'kb', NULL),
+  ('obj:utility', 'object', 'полезность', '', '', 'f', 'kb', 'world:economics/160', 'kb', NULL),
+  ('obj:behavioral_economics', 'object', 'экономика', 'поведенческий', '', 'f', 'kb', 'world:economics/160', 'kb', NULL),
+  ('obj:econometrics', 'object', 'эконометрика', '', '', 'f', 'kb', 'world:economics/160', 'kb', NULL),
+  ('obj:economic_welfare', 'object', 'благосостояние', 'экономический', '', 'n', 'kb', 'world:economics/160', 'kb', NULL),
+  ('obj:capital_market', 'object', 'рынок', '', 'капитал:gen_sg', 'm', 'kb', 'world:economics/160', 'kb', NULL),
+  ('obj:factor_market', 'object', 'рынок', '', 'фактор:gen_pl', 'm', 'kb', 'world:economics/160', 'kb', NULL),
+  ('obj:inflation_rate', 'object', 'уровень', '', 'инфляция:gen_sg', 'm', 'kb', 'world:economics/160', 'kb', NULL),
+  ('obj:consumer_price_index', 'object', 'индекс', '', 'потребительский:gen_pl цена:gen_pl', 'm', 'kb', 'world:economics/160', 'kb', NULL),
+  ('obj:unemployment_rate', 'object', 'уровень', '', 'безработица:gen_sg', 'm', 'kb', 'world:economics/160', 'kb', NULL),
+  ('obj:aggregate_demand', 'object', 'спрос', 'совокупный', '', 'm', 'kb', 'world:economics/160', 'kb', NULL),
+  ('obj:aggregate_supply', 'object', 'предложение', 'совокупный', '', 'n', 'kb', 'world:economics/160', 'kb', NULL),
+  ('obj:economic_welfare_index', 'object', 'индекс', '', 'благосостояние:gen_sg', 'm', 'kb', 'world:economics/160', 'kb', NULL);
+
+REPLACE INTO rita_relation (subj, rel, obj, qty, n, status, source, rev) VALUES
+  ('obj:economic_equilibrium', 'is_a', 'obj:notion', NULL, 1, 'kb', 'world:economics/160', 'kb'),
+  ('obj:demand_elasticity', 'is_a', 'obj:quantity', NULL, 1, 'kb', 'world:economics/160', 'kb'),
+  ('obj:supply_elasticity', 'is_a', 'obj:quantity', NULL, 1, 'kb', 'world:economics/160', 'kb'),
+  ('obj:utility', 'is_a', 'obj:quantity', NULL, 1, 'kb', 'world:economics/160', 'kb'),
+  ('obj:behavioral_economics', 'is_a', 'obj:science', NULL, 1, 'kb', 'world:economics/160', 'kb'),
+  ('obj:econometrics', 'is_a', 'obj:science', NULL, 1, 'kb', 'world:economics/160', 'kb'),
+  ('obj:economic_welfare', 'is_a', 'obj:notion', NULL, 1, 'kb', 'world:economics/160', 'kb'),
+  ('obj:capital_market', 'is_a', 'obj:market', NULL, 1, 'kb', 'world:economics/160', 'kb'),
+  ('obj:factor_market', 'is_a', 'obj:market', NULL, 1, 'kb', 'world:economics/160', 'kb'),
+  ('obj:inflation_rate', 'is_a', 'obj:quantity', NULL, 1, 'kb', 'world:economics/160', 'kb'),
+  ('obj:consumer_price_index', 'is_a', 'obj:quantity', NULL, 1, 'kb', 'world:economics/160', 'kb'),
+  ('obj:unemployment_rate', 'is_a', 'obj:quantity', NULL, 1, 'kb', 'world:economics/160', 'kb'),
+  ('obj:aggregate_demand', 'is_a', 'obj:demand', NULL, 1, 'kb', 'world:economics/160', 'kb'),
+  ('obj:aggregate_supply', 'is_a', 'obj:supply', NULL, 1, 'kb', 'world:economics/160', 'kb'),
+  ('obj:economic_welfare_index', 'is_a', 'obj:quantity', NULL, 1, 'kb', 'world:economics/160', 'kb'),
+  ('obj:economic_equilibrium', 'part_of', 'obj:market', NULL, 1, 'kb', 'world:economics/160', 'kb'),
+  ('obj:demand_elasticity', 'part_of', 'obj:demand', NULL, 1, 'kb', 'world:economics/160', 'kb'),
+  ('obj:supply_elasticity', 'part_of', 'obj:supply', NULL, 1, 'kb', 'world:economics/160', 'kb'),
+  ('obj:utility', 'part_of', 'obj:economics', NULL, 1, 'kb', 'world:economics/160', 'kb'),
+  ('obj:behavioral_economics', 'part_of', 'obj:economics', NULL, 2, 'kb', 'world:economics/160', 'kb'),
+  ('obj:econometrics', 'part_of', 'obj:economics', NULL, 3, 'kb', 'world:economics/160', 'kb'),
+  ('obj:economic_welfare', 'part_of', 'obj:economics', NULL, 4, 'kb', 'world:economics/160', 'kb'),
+  ('obj:inflation_rate', 'part_of', 'obj:economics', NULL, 5, 'kb', 'world:economics/160', 'kb'),
+  ('obj:consumer_price_index', 'part_of', 'obj:economics', NULL, 6, 'kb', 'world:economics/160', 'kb'),
+  ('obj:unemployment_rate', 'part_of', 'obj:economics', NULL, 7, 'kb', 'world:economics/160', 'kb'),
+  ('obj:aggregate_demand', 'part_of', 'obj:economics', NULL, 8, 'kb', 'world:economics/160', 'kb'),
+  ('obj:aggregate_supply', 'part_of', 'obj:economics', NULL, 9, 'kb', 'world:economics/160', 'kb'),
+  ('obj:economic_welfare_index', 'part_of', 'obj:economic_welfare', NULL, 1, 'kb', 'world:economics/160', 'kb'),
+  ('obj:economic_equilibrium', 'has_part', 'obj:demand', NULL, 1, 'kb', 'world:economics/160', 'kb'),
+  ('obj:economic_equilibrium', 'has_part', 'obj:supply', NULL, 2, 'kb', 'world:economics/160', 'kb'),
+  ('obj:capital_market', 'used_for', 'act:buy', NULL, 1, 'kb', 'world:economics/160', 'kb'),
+  ('obj:factor_market', 'used_for', 'act:work', NULL, 1, 'kb', 'world:economics/160', 'kb'),
+  ('obj:econometrics', 'used_for', 'act:count', NULL, 1, 'kb', 'world:economics/160', 'kb'),
+  ('obj:behavioral_economics', 'used_for', 'act:plan', NULL, 1, 'kb', 'world:economics/160', 'kb');
+
+REPLACE INTO rita_essence (concept, n, kind, rel, obj, note_ru, source) VALUES
+  ('obj:economic_equilibrium', 1, 'essential', 'is_a', 'obj:notion', 'экономическое равновесие — состояние рынка, при котором объём спроса равен объёму предложения', 'world:economics/160'),
+  ('obj:economic_equilibrium', 2, 'fact', 'fact', '', 'Равновесная цена устанавливается при согласовании спроса и предложения.', 'world:economics/160'),
+  ('obj:demand_elasticity', 1, 'essential', 'is_a', 'obj:quantity', 'эластичность спроса — мера изменения величины спроса в ответ на изменение определяющего её фактора', 'world:economics/160'),
+  ('obj:demand_elasticity', 2, 'fact', 'fact', '', 'Ценовая эластичность спроса показывает реакцию спроса на изменение цены.', 'world:economics/160'),
+  ('obj:supply_elasticity', 1, 'essential', 'is_a', 'obj:quantity', 'эластичность предложения — мера изменения величины предложения в ответ на изменение определяющего её фактора', 'world:economics/160'),
+  ('obj:supply_elasticity', 2, 'fact', 'fact', '', 'Ценовая эластичность предложения показывает реакцию предложения на изменение цены.', 'world:economics/160'),
+  ('obj:utility', 1, 'essential', 'is_a', 'obj:quantity', 'полезность — способность блага удовлетворять потребность человека', 'world:economics/160'),
+  ('obj:utility', 2, 'fact', 'fact', '', 'В экономических моделях потребитель сравнивает полезность доступных наборов благ.', 'world:economics/160'),
+  ('obj:behavioral_economics', 1, 'essential', 'is_a', 'obj:science', 'поведенческая экономика — раздел экономической науки, изучающий влияние психологических факторов на экономические решения', 'world:economics/160'),
+  ('obj:behavioral_economics', 2, 'fact', 'fact', '', 'Поведенческая экономика учитывает отклонения решений людей от предположений о полной рациональности.', 'world:economics/160'),
+  ('obj:econometrics', 1, 'essential', 'is_a', 'obj:science', 'эконометрика — раздел экономической науки, применяющий статистические методы для анализа экономических данных', 'world:economics/160'),
+  ('obj:econometrics', 2, 'fact', 'fact', '', 'Эконометрика использует данные и модели для оценки экономических зависимостей.', 'world:economics/160'),
+  ('obj:economic_welfare', 1, 'essential', 'is_a', 'obj:notion', 'экономическое благосостояние — степень обеспеченности людей и общества благами, доходами и возможностями потребления', 'world:economics/160'),
+  ('obj:economic_welfare', 2, 'fact', 'fact', '', 'Экономическое благосостояние оценивают по нескольким показателям, а не только по доходу.', 'world:economics/160'),
+  ('obj:capital_market', 1, 'essential', 'is_a', 'obj:market', 'рынок капитала — рынок, на котором обращаются финансовые инструменты и предоставляются средства на длительный срок', 'world:economics/160'),
+  ('obj:capital_market', 2, 'fact', 'fact', '', 'На рынке капитала встречаются владельцы сбережений и заёмщики.', 'world:economics/160'),
+  ('obj:factor_market', 1, 'essential', 'is_a', 'obj:market', 'рынок факторов — рынок, на котором продаются и покупаются ресурсы производства', 'world:economics/160'),
+  ('obj:factor_market', 2, 'fact', 'fact', '', 'К факторам производства относят труд, землю и капитал.', 'world:economics/160'),
+  ('obj:inflation_rate', 1, 'essential', 'is_a', 'obj:quantity', 'уровень инфляции — темп изменения общего уровня цен за определённый период', 'world:economics/160'),
+  ('obj:inflation_rate', 2, 'fact', 'fact', '', 'Уровень инфляции обычно рассчитывают по изменению индекса цен.', 'world:economics/160'),
+  ('obj:consumer_price_index', 1, 'essential', 'is_a', 'obj:quantity', 'индекс потребительских цен — показатель изменения стоимости набора товаров и услуг, приобретаемых домохозяйствами', 'world:economics/160'),
+  ('obj:consumer_price_index', 2, 'fact', 'fact', '', 'Индекс потребительских цен используют для оценки изменения стоимости потребления.', 'world:economics/160'),
+  ('obj:unemployment_rate', 1, 'essential', 'is_a', 'obj:quantity', 'уровень безработицы — доля безработных в составе рабочей силы', 'world:economics/160'),
+  ('obj:unemployment_rate', 2, 'fact', 'fact', '', 'Уровень безработицы выражают как отношение числа безработных к рабочей силе.', 'world:economics/160'),
+  ('obj:aggregate_demand', 1, 'essential', 'is_a', 'obj:demand', 'совокупный спрос — общий объём спроса на конечные товары и услуги при данном уровне цен', 'world:economics/160'),
+  ('obj:aggregate_demand', 2, 'fact', 'fact', '', 'Совокупный спрос включает расходы домохозяйств, предприятий, государства и внешнего сектора.', 'world:economics/160'),
+  ('obj:aggregate_supply', 1, 'essential', 'is_a', 'obj:supply', 'совокупное предложение — общий объём конечных товаров и услуг, который производители готовы предложить при данном уровне цен', 'world:economics/160'),
+  ('obj:aggregate_supply', 2, 'fact', 'fact', '', 'Совокупное предложение связано с производственными возможностями экономики.', 'world:economics/160'),
+  ('obj:economic_welfare_index', 1, 'essential', 'is_a', 'obj:quantity', 'индекс благосостояния — составной показатель для сравнения уровня благосостояния по нескольким экономическим характеристикам', 'world:economics/160'),
+  ('obj:economic_welfare_index', 2, 'fact', 'fact', '', 'Состав индекса благосостояния зависит от выбранных показателей и метода расчёта.', 'world:economics/160');
+
+REPLACE INTO rita_domain_member (domain, concept, source) VALUES
+  ('dom:science.economics', 'obj:economic_equilibrium', 'world:economics/160'),
+  ('dom:science.economics', 'obj:demand_elasticity', 'world:economics/160'),
+  ('dom:science.economics', 'obj:supply_elasticity', 'world:economics/160'),
+  ('dom:science.economics', 'obj:utility', 'world:economics/160'),
+  ('dom:science.economics', 'obj:behavioral_economics', 'world:economics/160'),
+  ('dom:science.economics', 'obj:econometrics', 'world:economics/160'),
+  ('dom:science.economics', 'obj:economic_welfare', 'world:economics/160'),
+  ('dom:science.economics', 'obj:capital_market', 'world:economics/160'),
+  ('dom:science.economics', 'obj:factor_market', 'world:economics/160'),
+  ('dom:science.economics', 'obj:inflation_rate', 'world:economics/160'),
+  ('dom:science.economics', 'obj:consumer_price_index', 'world:economics/160'),
+  ('dom:science.economics', 'obj:unemployment_rate', 'world:economics/160'),
+  ('dom:science.economics', 'obj:aggregate_demand', 'world:economics/160'),
+  ('dom:science.economics', 'obj:aggregate_supply', 'world:economics/160'),
+  ('dom:science.economics', 'obj:economic_welfare_index', 'world:economics/160');

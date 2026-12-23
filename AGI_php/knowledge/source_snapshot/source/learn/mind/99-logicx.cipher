@@ -1,0 +1,364 @@
+@ mind_logicx.php
+A tl_lem
+A tl_judg
+A tl_text
+A tl_syllogism
+A lc_cid
+A lc_head
+A lc_up
+A lc_truth
+A lc_best_parent
+A lp_down
+A lp_has
+A dl_say
+F1 lx_kindrow d:any kind:str w:str -> bool ; признак вида понятия по данным rita_logic_concept_kind: слово (начальная форма) совпадает со строкой списка или подходит под образец (суффикс, приставка)
+  for r in db_query(d, "SELECT pattern FROM rita_logic_concept_kind WHERE kind = ?", [kind]) {
+  p = str(r["pattern"])
+  if p == w { return true }
+  if p.index("^") == 0 or p.index("$") > 0 {
+  if regex_find(p, w) != "" { return true }
+  }
+  }
+  return false
+F2 lx_kinds d:any word:str -> map ; виды понятия (Виноградов, гл. «Понятие»; Челпанов): единичное / общее (имя собственное — единичное), конкретное / абстрактное (отвлечённое имя по суффиксу), собирательное, положительное / отрицательное (приставка не-, без- при существующем положительном слове), относительное / безотносительное; содержание и объём — по картине мира
+  w = tl_lem(word.trim().lower())
+  rs = rita_port("word", {word: w})
+  single = false
+  if rs.len > 0 {
+  allname = true
+  for a in rs {
+  if str(a.get_or("kind", "")) != "name" { allname = false }
+  }
+  single = allname
+  }
+  abstract = F1(d, "abstract", w)
+  coll = F1(d, "collective", w)
+  rel = F1(d, "relative", w)
+  neg = false
+  pre = regex_find("^(не|без|бес)", w)
+  if pre != "" and w.len > pre.len + 3 {
+  pos = w.slice(pre.len, w.len)
+  if rita_port("word", {word: pos}).len > 0 { neg = true }
+  }
+  id = lc_cid(d, w)
+  feats = 0
+  vol = 0
+  genus = ""
+  if id != "" {
+  feats = db_query(d, "SELECT 1 FROM rita_relation WHERE subj = ? AND polarity = '+' AND rel IN ('has_part', 'has_quality', 'can', 'made_of', 'lives_in', 'eats')", [id]).len
+  vol = lp_down(d, id).len
+  bp = lc_best_parent(d, id)
+  if bp != "" { genus = lc_head(d, bp) }
+  }
+  return {ok: true, word: w, single: single, abstract: abstract, collective: coll, negative: neg, relative: rel, feats: feats, volume: vol, genus: genus}
+F3 lx_enthymeme d:any text:str -> map ; энтимема (Виноградов, гл. «Сокращённые силлогизмы»): «S — P, потому что S — M» (или «он M») — пропущена большая посылка «все M — P»; восстанавливается, полный силлогизм проверяется правилами, истинность восстановленной посылки — по картине мира
+  t = text.trim()
+  low = t.lower()
+  k = -1
+  sl = 0
+  for sep in [", потому что ", " потому что ", ", так как ", ", ведь ", ", поскольку "] {
+  if k < 0 {
+  i = low.index(sep)
+  if i > 0 {
+  k = i
+  sl = sep.len
+  }
+  }
+  }
+  if k < 0 { return {ok: false} }
+  cs = t.slice(0, k).trim()
+  ms = t.slice(k + sl, t.len).trim()
+  c = tl_judg(cs)
+  if c.get_or("ok", false) != true { return {ok: false} }
+  subj = str(c["subj"])
+  mw = " " + ms + " "
+  for pr in [" он ", " она ", " оно ", " они ", " Он ", " Она ", " Оно ", " Они "] { mw = mw.replace(pr, " " + subj + " ") }
+  minor = tl_judg(mw.trim())
+  if minor.get_or("ok", false) != true { return {ok: false} }
+  if str(minor["sn"]) != str(c["sn"]) { return {ok: false} }
+  mterm = str(minor["pred"])
+  major = tl_judg("все " + mterm + " — " + str(c["pred"]))
+  if major.get_or("ok", false) != true { return {ok: false} }
+  v = tl_syllogism(d, major, minor, c)
+  truth = F14(d, mterm, str(c["pred"]))
+  return {ok: true, major: F15(d, mterm, str(c["pred"])), minor: mw.trim(), concl: cs, valid: v.get_or("valid", false) == true, name: str(v.get_or("name", "")), truth: truth}
+F4 lx_sorites d:any text:str -> map ; сорит (цепь силлогизмов): все посылки общеутвердительные «все A — B», «все B — C», …; заключение «все A — Z» следует, если от A до Z есть цепочка посылок (в любом порядке)
+  prem = []
+  concl = {}
+  for raw in text.replace("?", ".").replace(";", ".").split(".") {
+  part = str(raw).trim()
+  if part != "" {
+  if regex_find("(?i)^(значит|следовательно|итак|стало быть)", part) != "" {
+  concl = tl_judg(part)
+  } else {
+  j = tl_judg(part)
+  if j.get_or("ok", false) != true { return {ok: false} }
+  if str(j["kind"]) != "A" { return {ok: false} }
+  prem.push(str(j["sn"]) + "|" + str(j["pn"]))
+  }
+  }
+  }
+  if prem.len < 3 or concl.get_or("ok", false) != true or str(concl.get_or("kind", "")) != "A" { return {ok: false} }
+  start = str(concl["sn"])
+  goal = str(concl["pn"])
+  reach = {}
+  reach[start] = 1
+  added = true
+  guard = 0
+  while added and guard < 20 {
+  added = false
+  guard = guard + 1
+  for p in prem {
+  ab = str(p).split("|")
+  if reach.has(str(ab[0])) and !reach.has(str(ab[1])) {
+  reach[str(ab[1])] = 1
+  added = true
+  }
+  }
+  }
+  return {ok: true, follows: reach.has(goal), steps: prem.len}
+F5 lx_perms items:list -> list ; все перестановки списка (не больше 6 элементов — 720 вариантов): расширением частичных перестановок неиспользованными элементами
+  out = [""]
+  n = items.len
+  if n > 6 { return [] }
+  for step in 0..n {
+  nx = []
+  for pp in out {
+  used = str(pp).split("|")
+  for i in 0..n {
+  key = str(i)
+  if !used.has(key) {
+  if str(pp) == "" { nx.push(key) } else { nx.push(str(pp) + "|" + key) }
+  }
+  }
+  }
+  out = nx
+  }
+  return out
+F6 lx_match_word w:str opts:list -> int ; номер варианта (роли), к которому относится слово, по начальной форме и общему началу (врач — врачом, учитель — учителем); нет — -1
+  lw = tl_lem(w.trim().lower())
+  for i in 0..opts.len {
+  o = tl_lem(str(opts[i]).lower())
+  if o == lw { return i }
+  n = 4
+  if o.len < n { n = o.len }
+  if n >= 3 and lw.len >= n and lw.slice(0, n) == o.slice(0, n) { return i }
+  }
+  return -1
+F7 lx_puzzle d:any text:str -> map ; логическая задача на соответствие (Николаевская, Фридман; метод таблицы): «A, B и C — X, Y и Z.» задаёт участников и роли; далее «A не X», «A не X и не Y», «A — X» / «A X»; перебор всех соответствий, подходящие по всем условиям — ответ
+  sents = []
+  for s in text.replace("?", ".").replace("!", ".").split(".") {
+  if str(s).trim() != "" { sents.push(str(s).trim()) }
+  }
+  if sents.len < 2 { return {ok: false} }
+  head = str(sents[0])
+  k = head.index(" — ")
+  if k <= 0 { return {ok: false} }
+  people = []
+  for x in head.slice(0, k).replace(" и ", ",").split(",") {
+  if str(x).trim() != "" { people.push(str(x).trim()) }
+  }
+  roles = []
+  for x in head.slice(k + 3, head.len).replace(" и ", ",").split(",") {
+  if str(x).trim() != "" { roles.push(str(x).trim()) }
+  }
+  if people.len < 2 or people.len != roles.len or people.len > 6 { return {ok: false} }
+  cons = []
+  for si in 1..sents.len {
+  s = str(sents[si])
+  low = s.lower()
+  if regex_find("^(кто|какой|какая|какие|определи|найди)", low) == "" {
+  who = -1
+  for pi in 0..people.len {
+  if low.index(str(people[pi]).lower()) == 0 { who = pi }
+  }
+  if who >= 0 {
+  rest = s.slice(str(people[who]).len, s.len).replace("—", " ").replace(",", " ").trim()
+  neg = false
+  for part in (" " + rest + " ").replace(" и не ", " | не ").replace(" и ", " | ").split("|") {
+  pw = str(part).trim()
+  if pw.lower().index("не ") == 0 {
+  neg = true
+  pw = pw.slice(3, pw.len).trim()
+  }
+  ws = pw.split(" ")
+  ri = -1
+  for x in ws {
+  if ri < 0 and str(x).trim() != "" { ri = F6(str(x), roles) }
+  }
+  if ri >= 0 {
+  sign = "+"
+  if neg { sign = "-" }
+  cons.push(str(who) + ":" + str(ri) + ":" + sign)
+  }
+  }
+  }
+  }
+  }
+  if cons.len == 0 { return {ok: false} }
+  sols = []
+  for pm in F5(roles) {
+  asg = str(pm).split("|")
+  good = true
+  for c in cons {
+  cs = str(c).split(":")
+  has = str(asg[int(cs[0])]) == str(cs[1])
+  if str(cs[2]) == "+" and !has { good = false }
+  if str(cs[2]) == "-" and has { good = false }
+  }
+  if good {
+  ws = []
+  for pi in 0..people.len { ws.push(str(people[pi]) + " — " + str(roles[int(asg[pi])])) }
+  sols.push(ws.join(", "))
+  }
+  }
+  return {ok: true, sols: sols, ncons: cons.len}
+F8 lx_presup d:any text:str -> map ; логика вопросов (Ивин «Искусство правильно мыслить»): у вопроса «почему S делает P?» есть предпосылка «S делает P»; ложна по картине мира (умение отрицается или обобщение опровергнуто) — вопрос некорректен; {ok, false_pre, subj, verb, counter}
+  low = text.trim().lower().replace("ё", "е").replace("?", "").trim()
+  if regex_find("^почему ", low) == "" { return {ok: false} }
+  rest = low.slice(7, low.len).trim()
+  allq = false
+  if rest.index("все ") == 0 {
+  allq = true
+  rest = rest.slice(4, rest.len).trim()
+  }
+  ws = rest.split(" ")
+  if ws.len < 2 { return {ok: false} }
+  subj = str(ws[0])
+  vw = str(ws[1])
+  if (vw == "умеют" or vw == "могут" or vw == "умеет" or vw == "может") and ws.len > 2 { vw = str(ws[2]) }
+  rs = rita_port("word", {word: vw})
+  if rs.len == 0 or str(rs[0].get_or("pos", "")) != "VERB" { return {ok: false} }
+  verb = str(rs[0].get_or("lemma", vw))
+  s = lc_cid(d, subj)
+  v = lc_cid(d, verb)
+  if s == "" or v == "" { return {ok: false} }
+  if lp_has(d, s, v) == "0" { return {ok: true, false_pre: true, subj: subj, verb: verb, counter: ""} }
+  if allq {
+  bad = []
+  for x in lp_down(d, s) {
+  if lp_has(d, str(x), v) == "0" and bad.len < 4 { bad.push(lc_head(d, str(x))) }
+  }
+  if bad.len > 0 { return {ok: true, false_pre: true, subj: subj, verb: verb, counter: bad.join(", ")} }
+  }
+  return {ok: true, false_pre: false}
+F9 lx_ls x:list -> list ; список из словаря ответа (для типа значения)
+  return x
+F10 m_lx_ask ctx:map -> map ; модуль разговора: «виды понятия: слово», «энтимема: …», «сорит: …», «задача на соответствие: …»
+  dbp = str(ctx.get_or("db", ""))
+  if dbp == "" { return {} }
+  d = db_open(dbp)
+  text = str(ctx.get_or("text", "")).trim()
+  k = text.index(":")
+  if k < 0 { return {} }
+  cmd = text.slice(0, k).trim().lower().replace("ё", "е")
+  arg = text.slice(k + 1, text.len).trim()
+  if regex_find("^виды? понятия", cmd) != "" {
+  r = F2(d, arg)
+  ws = []
+  if r.get_or("single", false) == true { ws.push(dl_say(d, "lx.k.single")) } else { ws.push(dl_say(d, "lx.k.general")) }
+  if r.get_or("abstract", false) == true { ws.push(dl_say(d, "lx.k.abstract")) } else { ws.push(dl_say(d, "lx.k.concrete")) }
+  if r.get_or("collective", false) == true { ws.push(dl_say(d, "lx.k.collective")) }
+  if r.get_or("negative", false) == true { ws.push(dl_say(d, "lx.k.negative")) } else { ws.push(dl_say(d, "lx.k.positive")) }
+  if r.get_or("relative", false) == true { ws.push(dl_say(d, "lx.k.relative")) } else { ws.push(dl_say(d, "lx.k.absolute")) }
+  out = dl_say(d, "lx.kinds").replace("{w}", str(r["word"])).replace("{r}", ws.join(", "))
+  if str(r["genus"]) != "" and int(r["volume"]) >= 0 { out = out + " " + dl_say(d, "lx.law").replace("{w}", str(r["word"])).replace("{g}", str(r["genus"])).replace("{f}", str(r["feats"])).replace("{v}", str(r["volume"])) }
+  return {reply: out, note: "логика: виды понятия", final: true}
+  }
+  if regex_find("^энтимем", cmd) != "" {
+  r = F3(d, arg)
+  if r.get_or("ok", false) != true { return {reply: dl_say(d, "lx.ent.bad"), final: true} }
+  return {reply: F11(d, r), note: "логика: энтимема", final: true}
+  }
+  if regex_find("^сорит", cmd) != "" {
+  r = F4(d, arg)
+  if r.get_or("ok", false) != true { return {reply: dl_say(d, "lx.sor.bad"), final: true} }
+  if r.get_or("follows", false) == true { return {reply: dl_say(d, "lx.sor.yes"), note: "логика: сорит", final: true} }
+  return {reply: dl_say(d, "lx.sor.no"), note: "логика: сорит", final: true}
+  }
+  if regex_find("^(задача на соответствие|кто кем|логическая задача)", cmd) != "" {
+  r = F7(d, arg)
+  if r.get_or("ok", false) != true { return {reply: dl_say(d, "lx.pz.bad"), final: true} }
+  sols = F9(r["sols"])
+  if sols.len == 0 { return {reply: dl_say(d, "lx.pz.none"), note: "логика: задача на соответствие", final: true} }
+  if sols.len == 1 { return {reply: dl_say(d, "lx.pz.one").replace("{r}", str(sols[0])), note: "логика: задача на соответствие", final: true} }
+  return {reply: dl_say(d, "lx.pz.many").replace("{r}", sols.slice(0, 4).join("; ")), note: "логика: задача на соответствие", final: true}
+  }
+  return {}
+F11 lx_ent_reply d:any r:map -> str ; ответ по энтимеме: восстановленная посылка, правильность вывода и истинность посылки по картине мира
+  out = dl_say(d, "lx.ent.major").replace("{m}", str(r["major"]))
+  if r.get_or("valid", false) == true {
+  nm = ""
+  if str(r["name"]) != "" { nm = " (" + str(r["name"]) + ")" }
+  out = out + " " + dl_say(d, "lx.ent.valid").replace("{n}", nm)
+  }
+  out = out + " " + dl_say(d, "lx.ent.truth." + str(r["truth"]))
+  return out
+F12 m_lx_reason ctx:map -> map ; рассуждения в обычной реплике (логика в мышлении): энтимема («Сократ смертен, потому что он человек»), сорит из трёх и более посылок, задача на соответствие с вопросом «кто кем …?»; не разобрала — молчит
+  dbp = str(ctx.get_or("db", ""))
+  if dbp == "" { return {} }
+  d = db_open(dbp)
+  text = str(ctx.get_or("text", "")).trim()
+  low = text.lower()
+  if regex_find("(потому что|так как|поскольку)", low) != "" {
+  r = F3(d, text)
+  if r.get_or("ok", false) == true { return {reply: F11(d, r), note: "логика: энтимема", final: true} }
+  }
+  if regex_find("(значит|следовательно|итак)", low) != "" {
+  r = F4(d, text)
+  if r.get_or("ok", false) == true {
+  if r.get_or("follows", false) == true { return {reply: dl_say(d, "lx.sor.yes"), note: "логика: сорит", final: true} }
+  return {reply: dl_say(d, "lx.sor.no"), note: "логика: сорит", final: true}
+  }
+  }
+  if regex_find("(кто кем|кто из них|кто какой|у кого какая|у кого какой)", low) != "" {
+  r = F7(d, text)
+  if r.get_or("ok", false) == true {
+  sols = F9(r["sols"])
+  if sols.len == 1 { return {reply: dl_say(d, "lx.pz.one").replace("{r}", str(sols[0])), note: "логика: задача на соответствие", final: true} }
+  if sols.len == 0 { return {reply: dl_say(d, "lx.pz.none"), note: "логика: задача на соответствие", final: true} }
+  return {reply: dl_say(d, "lx.pz.many").replace("{r}", sols.slice(0, 4).join("; ")), note: "логика: задача на соответствие", final: true}
+  }
+  }
+  return {}
+F13 m_lx_why ctx:map -> map ; вопрос «почему …?» с ложной предпосылкой (логика вопросов, Ивин): «почему пингвины летают?» — предпосылка ложна по картине мира, вопрос некорректен; истинна — молчит, отвечает ядро
+  dbp = str(ctx.get_or("db", ""))
+  if dbp == "" { return {} }
+  d = db_open(dbp)
+  r = F8(d, str(ctx.get_or("text", "")))
+  if r.get_or("ok", false) != true or r.get_or("false_pre", false) != true { return {} }
+  if str(r["counter"]) != "" { return {reply: dl_say(d, "lx.why.notall").replace("{s}", str(r["subj"])).replace("{v}", str(r["verb"])).replace("{c}", str(r["counter"])), note: "логика вопросов: ложная предпосылка", final: true} }
+  return {reply: dl_say(d, "lx.why.false").replace("{s}", str(r["subj"])).replace("{v}", str(r["verb"])), note: "логика вопросов: ложная предпосылка", final: true}
+F14 lx_truth_pred d:any term:str pred:str -> str ; истинность «всякий M — P» по картине мира: сказуемое-признак (прилагательное) или действие — есть ли у M такой признак или умение (lp_has); сказуемое-имя — отношение понятий (lc_truth); «1», «0», «?»
+  ws = pred.trim().split(" ")
+  rs = rita_port("word", {word: str(ws[0]).lower()})
+  pos = ""
+  lem = str(ws[0]).lower()
+  if rs.len > 0 {
+  pos = str(rs[0].get_or("pos", ""))
+  lem = str(rs[0].get_or("lemma", lem))
+  }
+  if pos == "ADJ" or pos == "VERB" {
+  m = lc_cid(d, term)
+  p = lc_cid(d, lem)
+  if m == "" or p == "" { return "?" }
+  v = lp_has(d, m, p)
+  if v != "?" { return v }
+  for g in lc_up(d, m) {
+  gv = lp_has(d, str(g), p)
+  if gv != "?" { return gv }
+  }
+  return "?"
+  }
+  return lc_truth(d, tl_judg("все " + term + " — " + pred))
+F15 lx_all_text d:any term:str pred:str -> str ; «всякий / всякая / всякое M — P» по роду слова M (данные lx.q.*)
+  ws = term.trim().split(" ")
+  q = dl_say(d, "lx.q.m")
+  rs = rita_port("word", {word: str(ws[ws.len - 1]).lower()})
+  if rs.len > 0 {
+  g = str(rs[0].get_or("gender", ""))
+  if g == "f" { q = dl_say(d, "lx.q.f") }
+  if g == "n" { q = dl_say(d, "lx.q.n") }
+  }
+  return q + " " + term + " — " + pred
+

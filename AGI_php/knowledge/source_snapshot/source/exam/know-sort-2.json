@@ -1,0 +1,163 @@
+{
+ "about": "Отложенный набор мерила сортировки знаний (E-112): написан до прогона, прогнан один раз; после прогона — рабочий.",
+ "texts": [
+  {
+   "id": "галилей",
+   "text": "Галилео Галилей родился в Пизе в 1564 году. Он был итальянским учёным. Галилей построил телескоп и увидел, что у Юпитера есть спутники. Галилей умер в 1642 году.",
+   "checks": [
+    {
+     "what": "составное имя — одно лицо",
+     "sql": "SELECT label FROM rita_know_entity WHERE kind = 'person' AND scope = 'named' AND id IN (SELECT entity FROM rita_know_role WHERE source = '{src}' UNION SELECT agent FROM rita_know_event WHERE source = '{src}' UNION SELECT entity FROM rita_know_prop WHERE source = '{src}')",
+     "has": [
+      "Галилео Галилей"
+     ],
+     "not": [
+      "Галилей",
+      "Галилео"
+     ]
+    },
+    {
+     "what": "свойства лица",
+     "sql": "SELECT attr || '=' || value FROM rita_know_prop WHERE entity = 'ke:галилео_галилей' AND source = '{src}'",
+     "has": [
+      "born=1564",
+      "died=1642",
+      "is_a=obj:scientist",
+      "trait=итальянский"
+     ]
+    },
+    {
+     "what": "место рождения",
+     "sql": "SELECT label FROM rita_know_entity WHERE kind = 'place' AND scope = 'named' AND id IN (SELECT entity FROM rita_know_role WHERE source = '{src}' UNION SELECT agent FROM rita_know_event WHERE source = '{src}' UNION SELECT entity FROM rita_know_prop WHERE source = '{src}')",
+     "has": [
+      "Пиза"
+     ]
+    },
+    {
+     "what": "события: создание и наблюдение",
+     "sql": "SELECT class FROM rita_know_event WHERE source = '{src}' AND 1 = 1",
+     "has": [
+      "birth",
+      "creation",
+      "perception",
+      "death"
+     ]
+    },
+    {
+     "what": "создал — привело к наблюдению",
+     "sql": "SELECT a.class || '>' || b.class FROM rita_know_link l JOIN rita_know_event a ON a.id = l.a JOIN rita_know_event b ON b.id = l.b WHERE l.rel = 'led_to' AND l.source = '{src}'",
+     "has": [
+      "creation>perception"
+     ]
+    },
+    {
+     "what": "шкала кончается смертью",
+     "sql": "SELECT class FROM rita_know_event WHERE source = '{src}' AND 1 = 1 ORDER BY ord DESC LIMIT 1",
+     "has": [
+      "death"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "пифагор",
+   "text": "Пифагор жил в VI веке до нашей эры. Он был греческим математиком. Пифагор доказал теорему о прямоугольном треугольнике.",
+   "checks": [
+    {
+     "what": "лицо",
+     "sql": "SELECT label FROM rita_know_entity WHERE kind = 'person' AND scope = 'named' AND id IN (SELECT entity FROM rita_know_role WHERE source = '{src}' UNION SELECT agent FROM rita_know_event WHERE source = '{src}' UNION SELECT entity FROM rita_know_prop WHERE source = '{src}')",
+     "has": [
+      "Пифагор"
+     ]
+    },
+    {
+     "what": "век до нашей эры на шкале",
+     "sql": "SELECT y_from || ':' || y_to FROM rita_know_event WHERE source = '{src}' AND time_by = 'text'",
+     "has": [
+      "-600:-501"
+     ]
+    },
+    {
+     "what": "свойства лица",
+     "sql": "SELECT attr || '=' || value FROM rita_know_prop WHERE entity = 'ke:пифагор' AND source = '{src}'",
+     "has": [
+      "trait=греческий"
+     ]
+    },
+    {
+     "what": "доказал — открытие",
+     "sql": "SELECT class FROM rita_know_event WHERE source = '{src}' AND class = 'discovery'",
+     "count": 1
+    },
+    {
+     "what": "кто открыл теорему",
+     "sql": "SELECT (SELECT label FROM rita_know_entity WHERE id = l.a) FROM rita_know_link l WHERE l.rel = 'discovered' AND l.source = '{src}'",
+     "has": [
+      "Пифагор"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "грибы",
+   "text": "Мальчик Петя пошёл в лес. Он увидел, что на поляне растут грибы. Петя собрал грибы и вернулся домой.",
+   "checks": [
+    {
+     "what": "имя при слове — одно лицо со званием",
+     "sql": "SELECT attr || '=' || value FROM rita_know_prop WHERE entity = 'ke:петя' AND source = '{src}'",
+     "has": [
+      "title=obj:boy"
+     ]
+    },
+    {
+     "what": "увидел — наблюдение с содержанием",
+     "sql": "SELECT rel FROM rita_know_link WHERE source = '{src}' AND rel = 'content'",
+     "count": 1
+    },
+    {
+     "what": "пошёл — привело к наблюдению",
+     "sql": "SELECT a.class || '>' || b.class FROM rita_know_link l JOIN rita_know_event a ON a.id = l.a JOIN rita_know_event b ON b.id = l.b WHERE l.rel = 'led_to' AND l.source = '{src}'",
+     "has": [
+      "motion>perception"
+     ]
+    },
+    {
+     "what": "всё разложено",
+     "sql": "SELECT why FROM rita_know_unsorted WHERE source = '{src}'",
+     "count": 0
+    }
+   ]
+  },
+  {
+   "id": "утверждения",
+   "text": "Магнит притягивает железо. Дерево не тонет в воде.",
+   "checks": [
+    {
+     "what": "два утверждения",
+     "sql": "SELECT kind || ': ' || text FROM rita_know_statement WHERE source = '{src}'",
+     "count": 2
+    },
+    {
+     "what": "событий нет",
+     "sql": "SELECT class FROM rita_know_event WHERE source = '{src}' AND 1 = 1",
+     "count": 0
+    },
+    {
+     "what": "отрицание сохранено",
+     "sql": "SELECT neg FROM rita_know_statement WHERE source = '{src}' ORDER BY n",
+     "has": [
+      "0",
+      "1"
+     ]
+    },
+    {
+     "what": "подлежащее — понятие",
+     "sql": "SELECT subj FROM rita_know_statement WHERE source = '{src}'",
+     "has": [
+      "obj:magnet"
+     ]
+    }
+   ]
+  }
+ ]
+}

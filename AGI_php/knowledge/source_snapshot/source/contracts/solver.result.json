@@ -1,0 +1,41 @@
+{
+ "name": "solver.result",
+ "version": 1,
+ "provider": "RitaMathAlgo::solve | RitaMathMind::solve | RitaComprehend::rule",
+ "consumers": [
+  "RitaComprehend"
+ ],
+ "about": "Решение задачи любым решателем: решено ли, вид, ответ словами, шаги, чего не хватает. Новый решатель подключается, если отдаёт эту форму.",
+ "shape": {
+  "type": "object",
+  "fields": {
+   "ok": {
+    "type": "bool"
+   },
+   "kind": {
+    "type": "string"
+   },
+   "answer": {
+    "type": "string"
+   },
+   "steps": {
+    "type": "list",
+    "items": {
+     "type": "string"
+    }
+   },
+   "missing": {
+    "type": "list",
+    "items": {
+     "type": "any"
+    }
+   },
+   "value": {
+    "type": "any"
+   }
+  },
+  "optional": [
+   "value"
+  ]
+ }
+}

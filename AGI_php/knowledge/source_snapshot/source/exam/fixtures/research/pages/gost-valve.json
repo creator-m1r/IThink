@@ -1,0 +1,13 @@
+{
+  "recorded_at": "2026-11-14",
+  "source": "rita-source-browser",
+  "requestedUrl": "https://docs.cntd.ru/document/1200001234",
+  "finalUrl": "https://docs.cntd.ru/document/1200001234",
+  "status": 200,
+  "content_type": "text/html; charset=utf-8",
+  "title": "ГОСТ 33257-2015",
+  "author": "",
+  "kind": "catalog",
+  "format": "html",
+  "body": "<html lang=\"ru\"><head><meta charset=\"utf-8\"><title>ГОСТ 33257-2015</title></head><body><p>Клапаны запорные и обратные. Условное давление PN 16.</p></body></html>"
+}

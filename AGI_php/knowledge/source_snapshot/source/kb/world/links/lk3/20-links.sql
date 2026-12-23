@@ -1,0 +1,53 @@
+-- Связи 40 беднейших понятий слоя «общество, культура, гуманитарные науки, математика».
+-- Метка строк: world:lk3/20.
+REPLACE INTO rita_concept (id, class, head, mods, tail, gender, status, source, rev, note_ru) VALUES
+  ('act:play_sport', 'action', 'играть', '', 'в спорт', NULL, 'kb', 'world:lk3/20', 'kb', 'играть в спортивную игру'),
+  ('act:catch_ball', 'action', 'ловить', '', 'мяч', NULL, 'kb', 'world:lk3/20', 'kb', 'ловить мяч');
+REPLACE INTO rita_essence (concept, n, kind, rel, obj, note_ru, source) VALUES
+  ('act:play_sport', 1, 'essential', 'is_a', 'act:action', 'играть в спортивную игру — участвовать в игре с мячом или спортивным снарядом', 'world:lk3/20'),
+  ('act:catch_ball', 1, 'essential', 'is_a', 'act:action', 'ловить мяч — останавливать и удерживать летящий мяч', 'world:lk3/20');
+DELETE FROM rita_relation WHERE source = 'world:lk3/20';
+REPLACE INTO rita_relation (subj, rel, obj, qty, n, status, source, rev) VALUES
+  ('obj:aqueduct', 'used_for', 'act:make_things', NULL, 2, 'kb', 'world:lk3/20', 'kb'),
+  ('obj:arbitrator', 'can', 'act:reason', NULL, 2, 'kb', 'world:lk3/20', 'kb'),
+  ('obj:archaeological_site', 'used_for', 'act:learn', NULL, 2, 'kb', 'world:lk3/20', 'kb'),
+  ('obj:archaeology', 'used_for', 'act:learn', NULL, 2, 'kb', 'world:lk3/20', 'kb'),
+  ('obj:archive', 'used_for', 'act:read', NULL, 2, 'kb', 'world:lk3/20', 'kb'),
+  ('obj:area', 'used_for', 'act:measure', NULL, 2, 'kb', 'world:lk3/20', 'kb'),
+  ('obj:arithmetic_mean', 'used_for', 'act:count', NULL, 2, 'kb', 'world:lk3/20', 'kb'),
+  ('obj:arpeggio', 'used_for', 'act:sing', NULL, 2, 'kb', 'world:lk3/20', 'kb'),
+  ('obj:arranger', 'can', 'act:write', NULL, 2, 'kb', 'world:lk3/20', 'kb'),
+  ('obj:art', 'used_for', 'act:make_things', NULL, 2, 'kb', 'world:lk3/20', 'kb'),
+  ('obj:art_direction', 'used_for', 'act:make_things', NULL, 2, 'kb', 'world:lk3/20', 'kb'),
+  ('obj:art_genre', 'used_for', 'act:make_things', NULL, 2, 'kb', 'world:lk3/20', 'kb'),
+  ('obj:art_style', 'used_for', 'act:make_things', NULL, 2, 'kb', 'world:lk3/20', 'kb'),
+  ('obj:asymptote', 'used_for', 'act:measure', NULL, 2, 'kb', 'world:lk3/20', 'kb'),
+  ('obj:authenticity', 'used_for', 'act:reason', NULL, 2, 'kb', 'world:lk3/20', 'kb'),
+  ('obj:authoritarian_regime', 'used_for', 'act:reason', NULL, 2, 'kb', 'world:lk3/20', 'kb'),
+  ('obj:authority', 'used_for', 'act:reason', NULL, 2, 'kb', 'world:lk3/20', 'kb'),
+  ('obj:autonomy_phil', 'used_for', 'act:reason', NULL, 2, 'kb', 'world:lk3/20', 'kb'),
+  ('obj:avant_garde', 'used_for', 'act:make_things', NULL, 2, 'kb', 'world:lk3/20', 'kb'),
+  ('obj:axiology', 'used_for', 'act:reason', NULL, 2, 'kb', 'world:lk3/20', 'kb'),
+  ('obj:aztec_civilization', 'used_for', 'act:learn', NULL, 2, 'kb', 'world:lk3/20', 'kb'),
+  ('obj:babylonia', 'used_for', 'act:learn', NULL, 2, 'kb', 'world:lk3/20', 'kb'),
+  ('obj:balance_beam', 'used_for', 'act:measure', NULL, 2, 'kb', 'world:lk3/20', 'kb'),
+  ('obj:balance_design', 'used_for', 'act:compare', NULL, 2, 'kb', 'world:lk3/20', 'kb'),
+  ('obj:ball_sport', 'used_for', 'act:play_sport', NULL, 2, 'kb', 'world:lk3/20', 'kb'),
+  ('obj:banjo', 'used_for', 'act:sing', NULL, 2, 'kb', 'world:lk3/20', 'kb'),
+  ('obj:bar', 'used_for', 'act:measure', NULL, 2, 'kb', 'world:lk3/20', 'kb'),
+  ('obj:bar_diagram', 'used_for', 'act:compare', NULL, 2, 'kb', 'world:lk3/20', 'kb'),
+  ('obj:barbell', 'used_for', 'act:measure', NULL, 2, 'kb', 'world:lk3/20', 'kb'),
+  ('obj:baroque', 'used_for', 'act:make_things', NULL, 2, 'kb', 'world:lk3/20', 'kb'),
+  ('obj:baroque_art', 'used_for', 'act:make_things', NULL, 2, 'kb', 'world:lk3/20', 'kb'),
+  ('obj:baseball_ball', 'used_for', 'act:play_sport', NULL, 2, 'kb', 'world:lk3/20', 'kb'),
+  ('obj:baseball_glove', 'used_for', 'act:catch_ball', NULL, 2, 'kb', 'world:lk3/20', 'kb'),
+  ('obj:basketball_ball', 'used_for', 'act:play_sport', NULL, 2, 'kb', 'world:lk3/20', 'kb'),
+  ('obj:bass_voice', 'part_of', 'obj:music', NULL, 1, 'kb', 'world:lk3/20', 'kb'),
+  ('obj:bass_voice', 'can', 'act:sing', NULL, 2, 'kb', 'world:lk3/20', 'kb'),
+  ('obj:bassoon', 'used_for', 'act:sing', NULL, 2, 'kb', 'world:lk3/20', 'kb'),
+  ('obj:bat', 'used_for', 'act:play_sport', NULL, 2, 'kb', 'world:lk3/20', 'kb'),
+  ('obj:bayes_theorem', 'used_for', 'act:reason', NULL, 2, 'kb', 'world:lk3/20', 'kb'),
+  ('obj:bell', 'used_for', 'act:sing', NULL, 2, 'kb', 'world:lk3/20', 'kb'),
+  ('obj:benefit', 'used_for', 'act:compare', NULL, 2, 'kb', 'world:lk3/20', 'kb'),
+  ('act:play_sport', 'is_a', 'act:action', NULL, 1, 'kb', 'world:lk3/20', 'kb'),
+  ('act:catch_ball', 'is_a', 'act:action', NULL, 1, 'kb', 'world:lk3/20', 'kb');

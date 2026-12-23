@@ -1,0 +1,38 @@
+@ learn_solve.php
+F1 near got want tol = if(abs(got - want) <= tol * abs(want) + 0.000001, 1, 0) ; совпадает ли ответ с учебником в пределах допуска
+F2 answer_num text:str -> float ; первое число ответа (запятая — десятичная, пробелы между разрядами убираются)
+  s = regex_find("-?\\d+(?:[.,]\\d+)?", text.replace(" ", "").replace(" ", ""))
+  if s == "" { return -999999999.0 }
+  return float(s.replace(",", "."))
+F3 solve_all db:str book:str split:str -> list ; решить задачи задачника своей памятью: номер, верно ли, ответ; learn — учебные и контрольные (экзамен не виден)
+  rita_use(db)
+  b = json_decode(read_text(book))
+  out = []
+  for t in b["tasks"] {
+  if split == "all" or str(t["split"]) == split or (split == "learn" and str(t["split"]) != "exam") {
+  r = rita_port("solve", {text: str(t["q"])})
+  a = str(r.get_or("answer", ""))
+  got = F2(a)
+  ok = F1(got, float(t["answer"]), 0.03)
+  out.push({id: str(t["id"]), split: str(t["split"]), chapter: int(t["chapter"]), ok: ok, got: got, text: a})
+  }
+  }
+  return out
+F4 share res:list split:str -> float ; доля верных в части задачника
+  n = 0.0
+  k = 0.0
+  for x in res {
+  if split == "all" or str(x["split"]) == split {
+  n += 1.0
+  k += float(x["ok"])
+  }
+  }
+  if n == 0.0 { return 0.0 }
+  return k / n
+T F1 40 40 0.03 = 1
+T F1 196 200 0.03 = 1
+T F1 3.6 40 0.03 = 0
+T F2 "Ответ: сила 40 Н." = 40
+T F2 "Ответ: работа 49 000 Дж." = 49000
+T F2 "Ответ: плечо силы 0,2 м." = 0.2
+T F2 "не знаю" = -999999999

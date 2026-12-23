@@ -1,0 +1,3 @@
+-- Снятая широкая основа словаря компетенции программирования: давала совпадение с другими словами.
+-- Пересмотр: d:code:date-prefix; источник исходного правила — kb/60-words.sql компетенции.
+-- REPLACE INTO rc_code_word (stem, kind, target, type, weight, source) VALUES ('дат', 'field', 'date', 'str', 8, 'kb');

@@ -1,0 +1,178 @@
+[
+    {
+        "id": "dg8-1-008",
+        "subject": "сборка",
+        "param": "зафиксированные компоненты",
+        "unit": "",
+        "cond": "doc=assembly",
+        "standard": "ISO 5459"
+    },
+    {
+        "id": "dg8-1-019",
+        "subject": "неподвижное соединение",
+        "param": "степени свободы",
+        "unit": "count",
+        "cond": "doc=assembly;joint=weld",
+        "standard": "ISO 2553"
+    },
+    {
+        "id": "dg8-1-032",
+        "subject": "сборка",
+        "param": "допустимое пересечение",
+        "unit": "",
+        "cond": "doc=assembly",
+        "standard": "ISO 10303-242"
+    },
+    {
+        "id": "dg8-1-044",
+        "subject": "сборка",
+        "param": "состояние",
+        "unit": "",
+        "cond": "doc=assembly",
+        "standard": "ISO 10303-242"
+    },
+    {
+        "id": "dg8-1-071",
+        "subject": "сборка",
+        "param": "минимальное число компонентов",
+        "unit": "count",
+        "cond": "doc=assembly",
+        "standard": "ISO 10303-242"
+    },
+    {
+        "id": "dg8-2-008",
+        "subject": "крепеж",
+        "param": "ряд номинальных диаметров",
+        "unit": "mm",
+        "cond": "doc=assembly;joint=bolt",
+        "standard": "ISO 261"
+    },
+    {
+        "id": "dg8-2-011",
+        "subject": "резьба",
+        "param": "ряд шагов",
+        "unit": "mm",
+        "cond": "doc=assembly;feature=thread",
+        "standard": "ISO 261"
+    },
+    {
+        "id": "dg8-2-012",
+        "subject": "резьбовое соединение",
+        "param": "длина зацепления",
+        "unit": "ratio",
+        "cond": "doc=assembly;joint=screw;part=housing",
+        "standard": "ISO 898-1"
+    },
+    {
+        "id": "dg8-2-015",
+        "subject": "проходное отверстие",
+        "param": "малый зазор",
+        "unit": "mm",
+        "cond": "doc=assembly;joint=bolt;feature=hole;size<12",
+        "standard": "ISO 273"
+    },
+    {
+        "id": "dg8-2-032",
+        "subject": "шпоночное соединение",
+        "param": "ширина паза",
+        "unit": "mm",
+        "cond": "doc=assembly;joint=key;feature=keyway",
+        "standard": "ISO 773"
+    },
+    {
+        "id": "dg8-2-039",
+        "subject": "штифтовое соединение",
+        "param": "ряд диаметров",
+        "unit": "mm",
+        "cond": "doc=assembly;joint=pin",
+        "standard": "ISO 2339"
+    },
+    {
+        "id": "dg8-3-007",
+        "subject": "сварной шов",
+        "param": "типы соединения",
+        "unit": "",
+        "cond": "doc=assembly;joint=weld;feature=weld",
+        "standard": "ISO 2553"
+    },
+    {
+        "id": "dg8-3-008",
+        "subject": "сварной шов",
+        "param": "форма шва",
+        "unit": "",
+        "cond": "doc=assembly;joint=weld;feature=weld",
+        "standard": "ISO 2553"
+    },
+    {
+        "id": "dg8-3-010",
+        "subject": "разделка кромок",
+        "param": "формы",
+        "unit": "",
+        "cond": "doc=assembly;joint=weld;feature=chamfer",
+        "standard": "ISO 9692-1"
+    },
+    {
+        "id": "dg8-3-020",
+        "subject": "заклёпка",
+        "param": "виды",
+        "unit": "",
+        "cond": "doc=assembly;joint=rivet",
+        "standard": "ISO 15977"
+    },
+    {
+        "id": "dg8-3-021",
+        "subject": "заклёпочное соединение",
+        "param": "диаметр",
+        "unit": "mm",
+        "cond": "doc=assembly;joint=rivet",
+        "standard": "ISO 15977"
+    },
+    {
+        "id": "dg8-3-023",
+        "subject": "заклёпочное соединение",
+        "param": "число рядов",
+        "unit": "count",
+        "cond": "doc=assembly;joint=rivet;count>1",
+        "standard": "ISO 15977"
+    },
+    {
+        "id": "dg8-3-027",
+        "subject": "заклёпка",
+        "param": "форма головки",
+        "unit": "",
+        "cond": "doc=assembly;joint=rivet",
+        "standard": "ISO 15977"
+    },
+    {
+        "id": "dg8-3-031",
+        "subject": "паяное соединение",
+        "param": "типы",
+        "unit": "",
+        "cond": "doc=assembly;joint=solder",
+        "standard": "ISO 857-2"
+    },
+    {
+        "id": "dg8-3-036",
+        "subject": "клеевое соединение",
+        "param": "схемы",
+        "unit": "",
+        "cond": "doc=assembly;joint=glue",
+        "standard": "ISO 4587"
+    },
+    {
+        "id": "dg8-3-042",
+        "subject": "соединение с натягом",
+        "param": "тип посадки",
+        "unit": "",
+        "cond": "doc=assembly;joint=press",
+        "standard": "ISO 286-1"
+    },
+    {
+        "id": "dg8-3-045",
+        "subject": "соединение с натягом",
+        "param": "способ сборки",
+        "unit": "",
+        "cond": "doc=assembly;joint=press",
+        "standard": "ISO 286-1"
+    }
+]

@@ -1,0 +1,498 @@
+@ mind_asm.php
+
+F1 asm_known op:str -> bool ; known knowledge assembler mnemonic or directive; any 2-5 Latin capitals pass the line check (language layers, D-631m), the build checks rita_asm_op
+  names = "DEF HAS PROP NAME EQ ACT SEQ JMP CAU IF BEQ BNE JSR RTS AND ORA EOR NOT IMP NOP BRK .SRC .ORG .EQU .INCLUDE .END".split(" ")
+  u = str(op).upper()
+  if names.has(u) { return true }
+  if u.len < 2 or u.len > 5 { return false }
+  for ch in u.chars() { if "ABCDEFGHIJKLMNOPQRSTUVWXYZ".index(ch) < 0 { return false } }
+  return true
+
+F2 asm_parts text:str -> map ; remove comment and split an assembler line into label, operation and body
+  raw = str(text)
+  comment = ""
+  p = raw.index(";")
+  if p >= 0 { comment = raw.slice(p + 1, raw.len).trim(); raw = raw.slice(0, p) }
+  while raw.index("  ") >= 0 { raw = raw.replace("  ", " ") }
+  raw = raw.trim()
+  label = ""
+  if raw == "" { return {label: label, op: "", body: "", comment: comment} }
+  ws = raw.split(" ")
+  first = str(ws[0])
+  if first.len > 0 and first.slice(first.len - 1, first.len) == ":" {
+  label = first.slice(0, first.len - 1)
+  raw = raw.slice(first.len, raw.len).trim()
+  }
+  if raw == "" { return {label: label, op: "", body: "", comment: comment} }
+  ws = raw.split(" ")
+  op = str(ws[0])
+  body = ""
+  if raw.len > op.len { body = raw.slice(op.len, raw.len).trim() }
+  return {label: label, op: op, body: body, comment: comment}
+
+F3 asm_operands body:str directive:bool -> map ; parse comma operands and semantic addressing roles
+  text = str(body).trim()
+  args = []
+  modes = {}
+  if text == "" { return {args: args, modes: modes} }
+  if directive { args.push(text); return {args: args, modes: modes} }
+  text = text.replace(", ", ",").replace(" ,", ",")
+  for token in text.split(" ") {
+  t = str(token).trim()
+  if t != "" and (t.slice(0, 1) == "@" or t.slice(0, 1) == "#" or t.slice(0, 1) == ">" or t.slice(0, 1) == "~" or t.slice(0, 1) == "!") {
+  modes[t.slice(0, 1)] = t.slice(1, t.len)
+  } else {
+  if t != "" and t.slice(0, 1) == "(" and t.slice(t.len - 1, t.len) == ")" {
+  modes["("] = t.slice(1, t.len - 1)
+  } else {
+  if t != "" and t.len >= 2 and t.slice(t.len - 2, t.len) == ",X" {
+  modes[",X"] = t.slice(0, t.len - 2)
+  } else {
+  if t != "" {
+  for arg in t.split(",") {
+  a = str(arg).trim()
+  if a != "" { args.push(a) }
+  }
+  }
+  }
+  }
+  }
+  }
+  return {args: args, modes: modes}
+
+F4 asm_line s:str -> map ; parse label, mnemonic, flags, operands, semantic modes and source comment
+  p = F2(str(s))
+  label = str(p.get_or("label", ""))
+  rawop = str(p.get_or("op", ""))
+  if rawop == "" { return {label: label, op: "", flags: [], args: [], modes: {}, comment: str(p.get_or("comment", "")), error: "empty"} }
+  op = rawop.upper()
+  flags = []
+  directive = op.slice(0, 1) == "."
+  parts = op.split(".")
+  if directive { op = "." + str(parts[1]).upper() }
+  else {
+  op = str(parts[0])
+  for i in 1..parts.len { if str(parts[i]) != "" { flags.push(str(parts[i])) } }
+  }
+  if !F1(op) { return {label: label, op: op, flags: flags, args: [], modes: {}, comment: str(p.get_or("comment", "")), error: "unknown_op"} }
+  q = F3(str(p.get_or("body", "")), directive)
+  if op == ".EQU" {
+  eq = str(p.get_or("body", "")).replace(" = ", "=").split("=")
+  q["args"] = []
+  for value in eq { if str(value).trim() != "" { q["args"].push(str(value).trim()) } }
+  }
+  return {label: label, op: op, flags: flags, args: q["args"], modes: q["modes"], comment: str(p.get_or("comment", "")), error: ""}
+
+F5 asm_line_dis row:map -> str ; render one machine row back to an assembler line
+  out = ""
+  if str(row.get_or("label", "")) != "" { out = str(row["label"]) + ": " }
+  out = out + str(row.get_or("op", ""))
+  for f in row.get_or("flags", []) { out = out + "." + str(f) }
+  aa = []
+  for a in row.get_or("args", []) { aa.push(str(a)) }
+  tail = []
+  mm = row.get_or("modes", {})
+  for mark in ["@", "#", ">", "~", "!", "(", ",X"] {
+  if mm.has(mark) {
+  v = str(mm[mark])
+  if mark == "(" { tail.push("(" + v + ")") } else if mark == ",X" { tail.push(v + ",X") } else { tail.push(mark + v) }
+  }
+  }
+  if aa.len > 0 {
+  if str(row.get_or("op", "")) == ".EQU" { out = out + " " + aa.join(" = ") } else { out = out + " " + aa.join(", ") }
+  }
+  if tail.len > 0 { out = out + " " + tail.join(" ") }
+  if str(row.get_or("comment", "")) != "" { out = out + " ; " + str(row["comment"]) }
+  return out
+
+F6 asm_line_roundtrip s:str -> map ; parse and render one line, preserving semantic fields
+  r = F4(str(s))
+  if str(r.get_or("error", "")) != "" { return r }
+  return {ok: F5(r) == str(s).trim(), line: F5(r), parsed: r}
+
+F7 asm_schema d:any -> bool ; machine table needed by the assembler, repeated here for isolated runs
+  db_exec(d, "CREATE TABLE IF NOT EXISTS rita_asm_code (file TEXT NOT NULL, addr INTEGER NOT NULL, label TEXT NOT NULL, mnem VARCHAR(16) NOT NULL, code INTEGER NOT NULL, flags TEXT NOT NULL, operands TEXT NOT NULL, modes TEXT NOT NULL, source TEXT NOT NULL, PRIMARY KEY (file, addr))", [])
+  db_exec(d, "CREATE TABLE IF NOT EXISTS rita_asm_block (file TEXT PRIMARY KEY, row_count INTEGER NOT NULL, checksum TEXT NOT NULL)", [])
+  db_exec(d, "CREATE TABLE IF NOT EXISTS rita_asm_source (file TEXT PRIMARY KEY, source TEXT NOT NULL, expanded TEXT NOT NULL)", [])
+  return true
+
+F8 asm_arg_rows args:list labels:map equ:map -> list ; preserve words and attach numeric references for labels and equates
+  out = []
+  for a in args {
+  word = str(a)
+  ref = ""
+  if labels.has(word) { ref = str(labels[word]) }
+  if equ.has(word) { ref = str(equ[word]) }
+  out.push({word: word, id: ref})
+  }
+  return out
+
+F24 asm_equ_value name:str labels:map equ:map stack:list -> map ; resolve an equate chain to its terminal label, address, or value
+  key = str(name)
+  if labels.has(key) { return {ok: true, value: str(labels[key])} }
+  if !equ.has(key) { return {ok: true, value: key} }
+  if stack.has(key) { return {ok: false, error: "equ_cycle:" + key} }
+  next = []
+  for item in stack { next.push(str(item)) }
+  next.push(key)
+  return F24(str(equ[key]), labels, equ, next)
+
+F25 asm_resolved_args args:list labels:map equ:map -> list ; keep source operands and attach terminal references after equate resolution
+  out = []
+  for a in args {
+  word = str(a)
+  ref = ""
+  if labels.has(word) or equ.has(word) {
+  resolved = F24(word, labels, equ, [])
+  if resolved.get_or("ok", false) { ref = str(resolved.get_or("value", "")) }
+  }
+  out.push({word: word, id: ref})
+  }
+  return out
+
+F9 asm_pointer d:any modes:map actor:str -> map ; resolve a pronoun against the latest suitable actor without losing source spelling
+  out = {}
+  for k in modes.keys() { out[str(k)] = modes[k] }
+  if modes.has("(") {
+  p = str(modes["("])
+  gender = ""
+  if db_query(d, "SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'rita_talk_pronoun_gender'", []).len > 0 {
+  g = db_query(d, "SELECT g FROM rita_talk_pronoun_gender WHERE paradigm = ?", ["pron_" + p.lower()])
+  if g.len > 0 { gender = str(g[0]["g"]) }
+  }
+  if actor != "" and (gender != "" or p != "") {
+  out["("] = actor
+  out["pointer"] = p
+  out["pointer_gender"] = gender
+  }
+  }
+  return out
+
+F23 asm_expand file:str text:str stack:list -> map ; expand nested .INCLUDE directives before the two assembler passes
+  current = str(file)
+  if stack.has(current) { return {ok: false, error: "include_cycle:" + current} }
+  chain = []
+  for item in stack { chain.push(str(item)) }
+  chain.push(current)
+  base = ""
+  parts = current.split("/")
+  if parts.len > 1 { base = parts.slice(0, parts.len - 1).join("/") }
+  out = ""
+  lineNo = 0
+  for line in str(text).split("\n") {
+  lineNo = lineNo + 1
+  p = F4(str(line))
+  if str(p.get_or("op", "")) != ".INCLUDE" {
+  out = out + str(line) + "\n"
+  } else {
+  args = p.get_or("args", [])
+  if args.len != 1 { return {ok: false, error: "line " + str(lineNo) + ": bad_include"} }
+  inc = str(args[0]).trim()
+  if inc.slice(0, 1) == "\"" and inc.slice(inc.len - 1, inc.len) == "\"" { inc = inc.slice(1, inc.len - 1) }
+  target = inc
+  if target.slice(0, 1) != "/" and base != "" { target = base + "/" + target }
+  if !file_exists(target) { return {ok: false, error: "line " + str(lineNo) + ": include_missing:" + target} }
+  nested = F23(target, read_text(target), chain)
+  if !nested.get_or("ok", false) { return {ok: false, error: "line " + str(lineNo) + ": " + str(nested.get_or("error", "include_error"))} }
+  out = out + str(nested.get_or("text", ""))
+  }
+  }
+  return {ok: true, text: out}
+
+F20 asm_ref_op op:str -> bool ; assembler operations whose operands are labels or equates
+  return ["SEQ", "JMP", "CAU", "IF", "BEQ", "BNE", "JSR", "AND", "ORA", "EOR", "NOT", "IMP"].has(str(op).upper())
+
+F10 asm_build d:any file:str text:str -> map ; two-pass assembler: labels and equates first, machine rows second
+  F7(d)
+  expanded = F23(str(file), str(text), [])
+  if !expanded.get_or("ok", false) { return {ok: false, rows: 0, errors: [str(expanded.get_or("error", "include_error"))]} }
+  rows = []
+  errors = []
+  labels = {}
+  equ = {}
+  addr = 0
+  lineNo = 0
+  for line in str(expanded.get_or("text", "")).split("\n") {
+  lineNo = lineNo + 1
+  p = F4(str(line))
+  if str(p.get_or("error", "")) == "empty" { continue }
+  if str(p.get_or("error", "")) == "unknown_op" { errors.push("line " + str(lineNo) + ": unknown_op") ; continue }
+  label = str(p.get_or("label", ""))
+  if label != "" {
+  if labels.has(label) { errors.push("line " + str(lineNo) + ": duplicate_label") }
+  else { labels[label] = addr }
+  }
+  op = str(p["op"])
+  args = p.get_or("args", [])
+  if op == ".EQU" {
+  if args.len != 2 { errors.push("line " + str(lineNo) + ": bad_equ") }
+  else { equ[str(args[0])] = str(args[1]) }
+  }
+  rows.push({line: lineNo, addr: addr, parsed: p})
+  addr = addr + 1
+  }
+  if errors.len > 0 { return {ok: false, rows: 0, errors: errors} }
+  resolvedEqu = {}
+  for name in equ.keys() {
+  resolved = F24(str(name), labels, equ, [])
+  if !resolved.get_or("ok", false) { errors.push("equ:" + str(resolved.get_or("error", "equ_error"))) }
+  else { resolvedEqu[str(name)] = str(resolved.get_or("value", "")) }
+  }
+  if errors.len > 0 { return {ok: false, rows: 0, errors: errors} }
+  for item in rows {
+  p = item["parsed"]
+  op = str(p["op"])
+  q = db_query(d, "SELECT code, operands FROM rita_asm_op WHERE mnem = ?", [op])
+  if q.len == 0 { errors.push("line " + str(item["line"]) + ": missing_op_data") ; continue }
+  expected = int(q[0]["operands"])
+  args = p.get_or("args", [])
+  if expected >= 0 and op != ".EQU" and op.slice(0, 1) != "." and args.len != expected {
+  errors.push("line " + str(item["line"]) + ": operand_count")
+  }
+   if op == ".EQU" and args.len != 2 { errors.push("line " + str(item["line"]) + ": bad_equ") }
+   if F20(op) {
+   for a in args {
+   ref = str(a)
+   if !labels.has(ref) and !equ.has(ref) { errors.push("line " + str(item["line"]) + ": unresolved_ref:" + ref) }
+   }
+   }
+   }
+  if errors.len > 0 { return {ok: false, rows: 0, errors: errors} }
+  db_exec(d, "DELETE FROM rita_asm_code WHERE file = ?", [str(file)])
+  actor = ""
+  written = 0
+  for item in rows {
+  p = item["parsed"]
+  op = str(p["op"])
+  codeRow = db_query(d, "SELECT code FROM rita_asm_op WHERE mnem = ?", [op])
+  args = p.get_or("args", [])
+  modes = F9(d, p.get_or("modes", {}), actor)
+   stored = F25(args, labels, resolvedEqu)
+  db_exec(d, "REPLACE INTO rita_asm_code (file, addr, label, mnem, code, flags, operands, modes, source) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)", [str(file), int(item["addr"]), str(p.get_or("label", "")), op, int(codeRow[0]["code"]), json_encode(p.get_or("flags", [])), json_encode(stored), json_encode(modes), str(p.get_or("comment", ""))])
+  if op == "ACT" and args.len > 0 { actor = str(args[0]) }
+   written = written + 1
+   }
+   checksum = F21(d, str(file))
+   db_exec(d, "REPLACE INTO rita_asm_block (file, row_count, checksum) VALUES (?, ?, ?)", [str(file), written, checksum])
+   db_exec(d, "REPLACE INTO rita_asm_source (file, source, expanded) VALUES (?, ?, ?)", [str(file), str(text).trim(), str(expanded.get_or("text", "")).trim()])
+   return {ok: true, rows: written, errors: []}
+
+F11 asm_dis d:any file:str -> str ; disassemble all machine rows of one source file in address order
+   F7(d)
+   original = db_query(d, "SELECT source FROM rita_asm_source WHERE file = ?", [str(file)])
+   if original.len > 0 { return str(original[0]["source"]) }
+   out = []
+  for row in db_query(d, "SELECT label, mnem, flags, operands, modes, source FROM rita_asm_code WHERE file = ? ORDER BY addr", [str(file)]) {
+  args = []
+  for a in json_decode(str(row["operands"])) { args.push(str(a.get_or("word", a))) }
+  modes = json_decode(str(row["modes"]))
+  if modes.has("pointer") { modes["("] = str(modes["pointer"]) }
+  out.push(F5({label: str(row["label"]), op: str(row["mnem"]), flags: json_decode(str(row["flags"])), args: args, modes: modes, comment: str(row["source"])}))
+  }
+  return out.join("\n")
+
+F12 asm_roundtrip d:any file:str text:str -> bool ; build and compare the canonical source after a full database round trip
+  built = F10(d, str(file), str(text))
+   if !built.get_or("ok", false) { return false }
+   integrity = F22(d, str(file))
+   if !integrity.get_or("ok", false) { return false }
+   a = []
+  for line in str(text).split("\n") { if str(line).trim() != "" { a.push(str(line).trim()) } }
+   return a.join("\n") == F11(d, str(file))
+
+F21 asm_checksum d:any file:str -> str ; canonical block checksum from ordered machine rows
+  out = ""
+  for row in db_query(d, "SELECT addr, label, mnem, code, flags, operands, modes, source FROM rita_asm_code WHERE file = ? ORDER BY addr", [str(file)]) {
+  out = out + str(row["addr"]) + "|" + str(row["label"]) + "|" + str(row["mnem"]) + "|" + str(row["code"]) + "|" + str(row["flags"]) + "|" + str(row["operands"]) + "|" + str(row["modes"]) + "|" + str(row["source"]) + "\n"
+  }
+  return out
+
+F22 asm_integrity d:any file:str -> map ; verify the stored block checksum and row count before reading it
+  F7(d)
+  saved = db_query(d, "SELECT row_count, checksum FROM rita_asm_block WHERE file = ?", [str(file)])
+  if saved.len == 0 { return {ok: false, error: "missing_checksum"} }
+  actual = F21(d, str(file))
+  count = db_query(d, "SELECT addr FROM rita_asm_code WHERE file = ? ORDER BY addr", [str(file)]).len
+  if int(saved[0]["row_count"]) != count { return {ok: false, error: "row_count"} }
+  if str(saved[0]["checksum"]) != actual { return {ok: false, error: "checksum"} }
+  return {ok: true, rows: count}
+
+F27 asm_source_files dir:str -> list ; recursively collect assembler sources below a knowledge directory
+  out = []
+  for name in list_dir(str(dir)).sorted() {
+  leaf = str(name)
+  path = str(dir) + "/" + leaf
+  if leaf.len >= 4 and leaf.slice(leaf.len - 4, leaf.len).lower() == ".asm" {
+  out.push(path)
+  } else if leaf.index(".") < 0 {
+  for nested in F27(path) { out.push(str(nested)) }
+  }
+  }
+  return out.sorted()
+
+F26 asm_load_dir d:any dir:str -> map ; lazily assemble source files recursively below a knowledge directory
+  loaded = 0
+  skipped = 0
+  errors = []
+  if !file_exists(str(dir)) { return {ok: false, loaded: 0, skipped: 0, errors: ["source_dir_missing:" + str(dir)]} }
+  F7(d)
+  for path in F27(str(dir)) {
+  path = str(path)
+  saved = db_query(d, "SELECT source FROM rita_asm_source WHERE file = ?", [path])
+  if saved.len > 0 and str(saved[0]["source"]) == read_text(path).trim() { skipped = skipped + 1 ; continue }
+  built = F10(d, path, read_text(path))
+  if built.get_or("ok", false) { loaded = loaded + 1 }
+  else {
+  for e in built.get_or("errors", []) { errors.push(path + ":" + str(e)) }
+  }
+  }
+  return {ok: errors.len == 0, loaded: loaded, skipped: skipped, errors: errors}
+
+F13 asm_book_name session:str -> str ; derive a safe source name from a book session
+  s = str(session)
+  if s.index("book:") == 0 { s = s.slice(5, s.len) }
+  s = s.replace("/", "_").replace("\\", "_")
+  if s == "" { s = "book" }
+  return s.replace(".txt", "")
+
+F14 asm_book_text d:any session:str -> str ; one meaning-memory book as assembler source: only complete events (actor and action known, no unresolved pointer, no bare action id) become ACT lines (D-624m); the block theme is the most frequent actor; SEQ links the kept events in order
+  rows = db_query(d, "SELECT id, actor, act, obj, place FROM rita_talk_meaning WHERE session = ? AND actor <> '' AND act <> '' AND actor NOT LIKE 'ptr:%' AND act NOT LIKE 'act:%' ORDER BY id", [session])
+  out = ".SRC " + str(session) + "\n"
+  if rows.len == 0 { return out + ".END\n" }
+  counts = {}
+  actors = {}
+  for r in rows {
+  a = str(r.get_or("act", ""))
+  counts[a] = int(counts.get_or(a, 0)) + 1
+  ac = str(r.get_or("actor", ""))
+  actors[ac] = int(actors.get_or(ac, 0)) + 1
+  }
+  theme = ""
+  best = 0
+  for k in actors.keys() {
+  if int(actors[k]) > best {
+  best = int(actors[k])
+  theme = str(k)
+  }
+  }
+  out = out + ".ORG " + theme + "\n"
+  i = 0
+  for r in rows {
+  i = i + 1
+  actor = str(r.get_or("actor", ""))
+  act = str(r.get_or("act", ""))
+  obj = str(r.get_or("obj", ""))
+  place = str(r.get_or("place", ""))
+  if obj == "" or obj.index("ptr:") == 0 { obj = "_" }
+  flag = ""
+  if int(counts.get_or(act, 0)) < 2 { flag = ".U" }
+  line = "s" + str(i) + ": ACT" + flag + " " + actor + ", " + act + ", " + obj
+  if place != "" and place.index("ptr:") != 0 { line = line + " @" + place }
+  out = out + line + "\n"
+  if i < rows.len { out = out + "SEQ s" + str(i + 1) + "\n" }
+  }
+  return out + ".END\n"
+
+F15 asm_from_meaning d:any src:str limit:int -> str ; export meaning-memory books to assembler files, limit is book count
+  books = db_query(d, "SELECT session FROM rita_talk_meaning GROUP BY session ORDER BY session", [])
+  made = []
+  n = 0
+  for b in books {
+  if int(limit) > 0 and n >= int(limit) { break }
+  session = str(b["session"])
+  name = asm_book_name(session)
+  path = str(src) + "/" + name + ".asm"
+  write_text(path, F14(d, session))
+  made.push(path)
+  n = n + 1
+  }
+  return json_encode({ok: true, books: made})
+
+F16 asm_to_meaning d:any file:str -> str ; assemble ACT and SEQ lines and write them back to meaning memory
+  text = read_text(str(file))
+  built = F10(d, str(file), text)
+  if !built.get_or("ok", false) { return json_encode(built) }
+  rows = db_query(d, "SELECT addr, mnem, flags, operands, modes, source FROM rita_asm_code WHERE file = ? ORDER BY addr", [str(file)])
+  parts = str(file).split("/")
+  leaf = str(parts[parts.len - 1])
+  if leaf.index(".asm") == leaf.len - 4 { leaf = leaf.slice(0, leaf.len - 4) }
+  session = "book:" + leaf + ".txt"
+  previous = ""
+  added = 0
+  for r in rows {
+  if str(r["mnem"]) != "ACT" { continue }
+  args = json_decode(str(r["operands"]))
+  if args.len < 3 { continue }
+   actor = str(args[0].get_or("word", ""))
+   act = str(args[1].get_or("word", ""))
+   obj = str(args[2].get_or("word", ""))
+   modes = json_decode(str(r["modes"]))
+   place = str(modes.get_or("@", ""))
+   flags = json_decode(str(r["flags"]))
+   code = asm_line_dis({label: '', op: 'ACT', flags: flags, args: [actor, act, obj], modes: modes, comment: str(r.get_or("source", ""))})
+   existing = db_query(d, "SELECT id FROM rita_talk_meaning WHERE session = ? AND actor = ? AND act = ? AND obj = ? AND place = ? AND code = ? LIMIT 1", [session, actor, act, obj, place, code])
+   inserted = false
+   if existing.len == 0 {
+   db_exec(d, "INSERT INTO rita_talk_meaning (session, actor, act, obj, place, text, at, pointer, actor_g, code, actor_w, act_w, obj_w) VALUES (?, ?, ?, ?, ?, ?, datetime('now'), '0', '', ?, '', ?, '')", [session, actor, act, obj, place, code, code, act])
+   inserted = true
+   added = added + 1
+   }
+   if inserted and previous != "" { db_exec(d, "INSERT INTO rita_talk_meaning_next (prev_act, next_act, n, example, at) VALUES (?, ?, 1, ?, datetime('now')) ON CONFLICT (prev_act, next_act) DO UPDATE SET n = n + 1, example = excluded.example, at = excluded.at", [previous, act, act]) }
+   previous = act
+   }
+  return json_encode({ok: true, session: session, added: added})
+
+F18 asm_say d:any key:str -> str ; response word from the SQL vocabulary
+  rows = db_query(d, "SELECT say FROM rita_mind_say WHERE key_name = ? ORDER BY n LIMIT 1", [key])
+  if rows.len == 0 { return "" }
+  return str(rows[0]["say"])
+
+F19 asm_row_has row:map term:str -> bool ; find a concept in every disassembled part of a machine row
+  q = str(term).lower()
+  if q == "" { return false }
+  for key in ["file", "label", "mnem", "operands", "modes", "source"] {
+  if str(row.get_or(str(key), "")).lower().index(q) >= 0 { return true }
+  }
+  return false
+
+F17 m_asm_ask ctx:map -> map ; разговорный шлюз: «ассемблер: понятие» показывает строки машинной памяти дизассемблером; «знание: строка» только разбирает и проверяет строку
+  dbp = str(ctx.get_or("db", ""))
+  if dbp == "" { return {} }
+  d = db_open(dbp)
+  text = str(ctx.get_or("text", ""))
+  low = text.lower().replace("ё", "е")
+  if low.index("ассемблер:") == 0 {
+  if db_query(d, "SELECT name FROM sqlite_master WHERE name = 'rita_asm_op'", []).len == 0 { return {} }
+  load = F26(d, "Rita/kb/asm")
+  if !load.get_or("ok", false) and db_query(d, "SELECT COUNT(*) AS n FROM rita_asm_code", []).len > 0 {
+  return {reply: asm_say(d, "asm.load_bad").replace("{errors}", load.get_or("errors", []).join("; ")), note: "asm: source load error", final: true}
+  }
+  term = text.slice(10, text.len).trim()
+  if term == "" { return {reply: asm_say(d, "asm.empty"), note: "asm: empty search", final: true} }
+  lines = []
+  for row in db_query(d, "SELECT file, addr, label, mnem, flags, operands, modes, source FROM rita_asm_code ORDER BY file, addr", []) {
+  if !F19(row, term) { continue }
+  args = []
+  for a in json_decode(str(row["operands"])) { args.push(str(a.get_or("word", a))) }
+  modes = json_decode(str(row["modes"]))
+  if modes.has("pointer") { modes["("] = str(modes["pointer"]) }
+  fname = str(row["file"]).replace("Rita/kb/asm/books/", "").replace("Rita/kb/asm/", "").replace(".asm", "")
+  lines.push(fname + ":" + str(row["addr"]) + " " + F5({label: str(row["label"]), op: str(row["mnem"]), flags: json_decode(str(row["flags"])), args: args, modes: modes, comment: str(row["source"])}))
+  }
+  if lines.len == 0 { return {reply: asm_say(d, "asm.none").replace("{term}", term), note: "asm: no match", final: true} }
+  return {reply: asm_say(d, "asm.found").replace("{term}", term).replace("{lines}", lines.join("; ")), note: "asm: disassemble", final: true}
+  }
+  if low.index("знание:") == 0 {
+  source = text.slice(8, text.len).trim()
+  parsed = F4(source)
+  if str(parsed.get_or("error", "")) != "" { return {reply: asm_say(d, "asm.bad").replace("{error}", str(parsed["error"])), note: "asm: invalid line", final: true} }
+  op = str(parsed.get_or("op", ""))
+  info = db_query(d, "SELECT operands FROM rita_asm_op WHERE mnem = ?", [op])
+  if info.len == 0 { return {reply: asm_say(d, "asm.bad").replace("{error}", "missing_op_data"), note: "asm: invalid line", final: true} }
+  expected = int(info[0]["operands"])
+  actual = parsed.get_or("args", []).len
+  if op != ".EQU" and op.slice(0, 1) != "." and actual != expected { return {reply: asm_say(d, "asm.bad").replace("{error}", "operand_count"), note: "asm: invalid line", final: true} }
+  if op == ".EQU" and actual != 2 { return {reply: asm_say(d, "asm.bad").replace("{error}", "bad_equ"), note: "asm: invalid line", final: true} }
+  return {reply: asm_say(d, "asm.understood").replace("{line}", F5(parsed)), note: "asm: line understood", final: true}
+  }
+  return {}

@@ -1,0 +1,224 @@
+@ mind_textcalc.php
+F1 tc_form n:int one:str few:str many:str -> str ; форма слова при числе: 1 тысяча, 2 тысячи, 5 тысяч
+  a = n % 100
+  b = n % 10
+  if a >= 11 and a <= 14 { return many }
+  if b == 1 { return one }
+  if b >= 2 and b <= 4 { return few }
+  return many
+T F1(3, "тысяча", "тысячи", "тысяч") = "тысячи"
+F2 tc_tri n:int fem:bool -> list ; слова числа до 999: сотни, десятки, единицы (женский род — одна, две)
+  hs = ["", "сто", "двести", "триста", "четыреста", "пятьсот", "шестьсот", "семьсот", "восемьсот", "девятьсот"]
+  ts = ["", "", "двадцать", "тридцать", "сорок", "пятьдесят", "шестьдесят", "семьдесят", "восемьдесят", "девяносто"]
+  tn = ["десять", "одиннадцать", "двенадцать", "тринадцать", "четырнадцать", "пятнадцать", "шестнадцать", "семнадцать", "восемнадцать", "девятнадцать"]
+  us = ["", "один", "два", "три", "четыре", "пять", "шесть", "семь", "восемь", "девять"]
+  if fem { us = ["", "одна", "две", "три", "четыре", "пять", "шесть", "семь", "восемь", "девять"] }
+  out = []
+  h = int(n / 100)
+  r = n % 100
+  if h > 0 { out.push(str(hs[h])) }
+  if r >= 10 and r < 20 { out.push(str(tn[r - 10])) } else {
+  if int(r / 10) >= 2 { out.push(str(ts[int(r / 10)])) }
+  if r % 10 > 0 { out.push(str(us[r % 10])) }
+  }
+  return out
+T F2(215, false) = ["двести", "пятнадцать"]
+F3 tc_words n:int -> str ; число прописью (до триллиона): тройки разрядов с формой слова разряда
+  if n == 0 { return "ноль" }
+  if n < 0 { return "минус " + F3(0 - n) }
+  gs = [["", "", ""], ["тысяча", "тысячи", "тысяч"], ["миллион", "миллиона", "миллионов"], ["миллиард", "миллиарда", "миллиардов"]]
+  out = []
+  k = 3
+  while k >= 0 {
+  p = 1
+  for i in 0..k { p = p * 1000 }
+  g = int(n / p) % 1000
+  if g > 0 {
+  for w in F2(g, k == 1) { out.push(w) }
+  if k > 0 { out.push(F1(g, str(gs[k][0]), str(gs[k][1]), str(gs[k][2]))) }
+  }
+  k = k - 1
+  }
+  return out.join(" ")
+T F3(2021) = "две тысячи двадцать один"
+T F3(1000000) = "один миллион"
+F4 tc_roman n:int -> str ; арабское → римское (1…3999), жадно от больших знаков
+  vs = [[1000, "M"], [900, "CM"], [500, "D"], [400, "CD"], [100, "C"], [90, "XC"], [50, "L"], [40, "XL"], [10, "X"], [9, "IX"], [5, "V"], [4, "IV"], [1, "I"]]
+  out = ""
+  x = n
+  for v in vs {
+  while x >= int(v[0]) {
+  out = out + str(v[1])
+  x = x - int(v[0])
+  }
+  }
+  return out
+T F4(1999) = "MCMXCIX"
+F5 tc_arabic s:str -> int ; римское → арабское: меньший знак перед большим вычитается
+  val = {I: 1, V: 5, X: 10, L: 50, C: 100, D: 500, M: 1000}
+  t = s.upper()
+  out = 0
+  for i in 0..t.len {
+  a = int(val.get_or(t.slice(i, i + 1), 0))
+  b = 0
+  if i + 1 < t.len { b = int(val.get_or(t.slice(i + 1, i + 2), 0)) }
+  if a < b { out = out - a } else { out = out + a }
+  }
+  return out
+T F5("MMXXVI") = 2026
+F6 tc_lat s:str -> str ; кириллица → латиница по правилам загранпаспорта (ИКАО): ж zh, х kh, ц ts, ч ch, ш sh, щ shch, ю iu, я ia, ъ ie
+  mp = {"а": "a", "б": "b", "в": "v", "г": "g", "д": "d", "е": "e", "ё": "e", "ж": "zh", "з": "z", "и": "i", "й": "i", "к": "k", "л": "l", "м": "m", "н": "n", "о": "o", "п": "p", "р": "r", "с": "s", "т": "t", "у": "u", "ф": "f", "х": "kh", "ц": "ts", "ч": "ch", "ш": "sh", "щ": "shch", "ъ": "ie", "ы": "y", "ь": "", "э": "e", "ю": "iu", "я": "ia"}
+  out = ""
+  for i in 0..s.len {
+  c = s.slice(i, i + 1)
+  l = c.lower()
+  if mp.has(l) {
+  v = str(mp[l])
+  if c != l and v != "" { v = v.slice(0, 1).upper() + v.slice(1, v.len) }
+  out = out + v
+  } else { out = out + c }
+  }
+  return out
+T F6("Щукин Юрий") = "Shchukin Iurii"
+F7 tc_cyr s:str -> str ; латиница → кириллица: сначала длинные сочетания (shch, zh, kh, ts, ch, sh, iu, ia, ya, yu, yo), потом буквы
+  mp = [["shch", "щ"], ["zh", "ж"], ["kh", "х"], ["ts", "ц"], ["ch", "ч"], ["sh", "ш"], ["iu", "ю"], ["ia", "я"], ["yu", "ю"], ["ya", "я"], ["yo", "ё"], ["a", "а"], ["b", "б"], ["v", "в"], ["g", "г"], ["d", "д"], ["e", "е"], ["z", "з"], ["i", "и"], ["y", "ы"], ["k", "к"], ["l", "л"], ["m", "м"], ["n", "н"], ["o", "о"], ["p", "п"], ["r", "р"], ["s", "с"], ["t", "т"], ["u", "у"], ["f", "ф"], ["h", "х"], ["c", "к"], ["w", "в"], ["x", "кс"], ["q", "к"], ["j", "дж"]]
+  out = ""
+  i = 0
+  while i < s.len {
+  hit = false
+  for p in mp {
+  k = str(p[0])
+  if !hit and s.slice(i, i + k.len).lower() == k {
+  v = str(p[1])
+  if s.slice(i, i + 1) != s.slice(i, i + 1).lower() { v = v.slice(0, 1).upper() + v.slice(1, v.len) }
+  out = out + v
+  i = i + k.len
+  hit = true
+  }
+  }
+  if !hit {
+  out = out + s.slice(i, i + 1)
+  i = i + 1
+  }
+  }
+  return out
+T F7("Shchukin") = "Щукин"
+F8 tc_all re:str s:str -> list ; все совпадения образца в тексте по порядку (без повторов)
+  out = []
+  rest = s
+  m = regex_find(re, rest)
+  while m != "" and out.len < 50 {
+  if out.join("\n").index(m) < 0 { out.push(m) }
+  rest = rest.slice(rest.index(m) + m.len, rest.len)
+  m = regex_find(re, rest)
+  }
+  return out
+T F8("[0-9]+", "a 12 b 7 c 12") = ["12", "7"]
+F9 tc_arg text:str -> str ; предмет команды: после двоеточия, иначе в кавычках «…» или "…", иначе последнее слово
+  t = text.trim()
+  if t.index(":") > 0 { return t.slice(t.index(":") + 1, t.len).trim() }
+  q = regex_find("«[^»]+»|\"[^\"]+\"", t)
+  if q != "" { return q.slice(1, q.len - 1) }
+  ws = t.replace("?", "").replace("!", "").replace(".", "").trim().split(" ")
+  return str(ws[ws.len - 1])
+T F9("сколько букв в слове «электричество»?") = "электричество"
+F10 tc_answer text:str -> str ; точные операции над символами, где модели ошибаются из-за токенов: прописью, римские, транслит, извлечение почты/телефонов/ссылок/чисел, счёт букв/слов/символов, разворот, палиндром
+  t = text.lower().replace("ё", "е")
+  num = regex_find("-?[0-9]+", text)
+  if regex_find("прописью|словами", t) != "" and num != "" { return num + " — " + F3(int(num)) + "." }
+  if regex_find("римск", t) != "" and num != "" {
+  n = int(num)
+  if n < 1 or n > 3999 { return "Римскими цифрами пишут числа от 1 до 3999." }
+  return num + " = " + F4(n) + "."
+  }
+  rm = regex_find("\\b[IVXLCDM]{2,}\\b|^[IVXLCDM]+$", text)
+  if rm != "" and regex_find("римск|арабск|что (значит|означает)|переведи|сколько", t) != "" {
+  v = F5(rm)
+  if F4(v) != rm { return rm + " — неправильная запись римского числа (правильно было бы " + F4(v) + " = " + str(v) + ")." }
+  return rm + " = " + str(v) + "."
+  }
+  a = F9(text)
+  if regex_find("транслит|латиниц|латинскими|как в загранпаспорте", t) != "" { return F6(a) }
+  if regex_find("кириллиц|русскими буквами", t) != "" { return F7(a) }
+  if regex_find("найди|извлеки|выпиши|вытащи", t) != "" {
+  re = ""
+  nm = ""
+  if regex_find("почт|email|e-mail|адрес", t) != "" {
+  re = "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}"
+  nm = "Адреса почты"
+  }
+  if regex_find("телефон|номер", t) != "" {
+  re = "\\+?[0-9][0-9 ()-]{8,}[0-9]"
+  nm = "Телефоны"
+  }
+  if regex_find("ссылк|адреса сайт|url", t) != "" {
+  re = "https?://[^ ,;»\"]+"
+  nm = "Ссылки"
+  }
+  if regex_find("числа|цифры", t) != "" {
+  re = "-?[0-9]+([.,][0-9]+)?"
+  nm = "Числа"
+  }
+  if re != "" {
+  xs = F8(re, a)
+  if xs.len == 0 { return nm + " в тексте не нашла." }
+  return nm + " (" + str(xs.len) + "): " + xs.join(", ") + "."
+  }
+  }
+  lm = regex_find("буква [«\"]?[а-яa-z][»\"]?( |$)|букв[ыу]? [«\"][а-яa-z][»\"]", t)
+  if regex_find("сколько", t) != "" and lm != "" {
+  ch = regex_find("[а-яa-z]", lm.replace("буквы", "").replace("буква", "").replace("букв", ""))
+  n = 0
+  for i in 0..a.len {
+  if a.slice(i, i + 1).lower().replace("ё", "е") == ch { n = n + 1 }
+  }
+  return "В «" + a + "» буква «" + ch + "» встречается " + str(n) + " " + F1(n, "раз", "раза", "раз") + "."
+  }
+  if regex_find("сколько букв", t) != "" {
+  n = 0
+  for i in 0..a.len {
+  if regex_find("[а-яёА-ЯЁa-zA-Z]", a.slice(i, i + 1)) != "" { n = n + 1 }
+  }
+  return "В «" + a + "» " + str(n) + " " + F1(n, "буква", "буквы", "букв") + "."
+  }
+  if regex_find("сколько слов", t) != "" {
+  n = 0
+  for w in a.split(" ") {
+  if regex_find("[а-яёА-ЯЁa-zA-Z0-9]", str(w)) != "" { n = n + 1 }
+  }
+  return "В тексте " + str(n) + " " + F1(n, "слово", "слова", "слов") + "."
+  }
+  if regex_find("сколько символов|сколько знаков", t) != "" { return "В тексте " + str(a.len) + " " + F1(a.len, "символ", "символа", "символов") + " вместе с пробелами." }
+  if regex_find("переверни|задом наперед|в обратном порядке", t) != "" {
+  out = ""
+  i = a.len - 1
+  while i >= 0 {
+  out = out + a.slice(i, i + 1)
+  i = i - 1
+  }
+  return out
+  }
+  if regex_find("палиндром", t) != "" {
+  c = ""
+  for i in 0..a.len {
+  x = a.slice(i, i + 1).lower().replace("ё", "е")
+  if regex_find("[а-яa-z0-9]", x) != "" { c = c + x }
+  }
+  r = ""
+  i = c.len - 1
+  while i >= 0 {
+  r = r + c.slice(i, i + 1)
+  i = i - 1
+  }
+  if c != "" and c == r { return "Да, «" + a + "» — палиндром: без пробелов и знаков читается одинаково в обе стороны." }
+  return "Нет, «" + a + "» не палиндром: наоборот выходит «" + r + "»."
+  }
+  return ""
+T F10("напиши 2021 прописью") = "2021 — две тысячи двадцать один."
+T F10("сколько букв в слове «электричество»?") = "В «электричество» 13 букв."
+T F10("сколько раз буква р в слове «кукуруза»?") = "В «кукуруза» буква «р» встречается 1 раз."
+T F10("является ли палиндромом: А роза упала на лапу Азора") = "Да, «А роза упала на лапу Азора» — палиндром: без пробелов и знаков читается одинаково в обе стороны."
+F11 m_textcalc ctx:map -> map ; модуль мышления стадии reply (точные операции над символами вместо угадывания)
+  r = F10(str(ctx.get_or("text", "")))
+  if r == "" { return {} }
+  return {reply: r, note: "операция над текстом"}

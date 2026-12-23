@@ -1,0 +1,21 @@
+{
+ "name": "time.order",
+ "version": 1,
+ "provider": "RitaTime::compare",
+ "consumers": [
+  "RitaThinkQuery (ход time_order: что было раньше)",
+  "время"
+ ],
+ "about": "Порядок двух событий или понятий на шкале времени: before, after, same, overlap, unknown; откуда порядок (dates — по промежуткам лет, causal — по цепочке причин); события сторон с промежутком и подключённые системы.",
+ "shape": {
+  "type": "object",
+  "fields": {
+   "order": {"type": "enum", "values": ["before", "after", "same", "overlap", "unknown"]},
+   "by": {"type": "enum", "values": ["dates", "causal", "none"]},
+   "a": {"type": "object", "nullable": true},
+   "b": {"type": "object", "nullable": true},
+   "chain": {"type": "list"},
+   "systems": {"type": "list"}
+  }
+ }
+}

@@ -1,0 +1,60 @@
+{
+  "name": "research-evidence",
+  "version": 2,
+  "provider": "RitaSourceGateway::intake",
+  "area": "исследование",
+  "consumers": ["ResearchPort", "RitaEvidenceEvaluator", "RitaEntityQualification"],
+  "about": "Доказательный пакет evidence-package/1: источники с точным локатором, типом и происхождением, выписки-утверждения со знаком, граф зависимости источников, принятые документы с контрольными суммами и карантином. Ответ внешней модели помечается origin_kind=model_proposal и не является доказательством утверждения — только предложением. Носители — rita_research_evidence, rita_research_document, rita_research_source_link, rita_research_claim_evidence.",
+  "shape": {
+    "type": "object",
+    "fields": {
+      "schema": {"type": "string"},
+      "id": {"type": "string"},
+      "gap_id": {"type": "string"},
+      "claims": {"type": "list", "items": {"type": "object", "fields": {
+        "claim_id": {"type": "string"},
+        "subject": {"type": "string"},
+        "predicate": {"type": "string"},
+        "sign": {"type": "enum", "values": ["support", "refute", "context"]},
+        "source_id": {"type": "string"},
+        "quote": {"type": "string"}
+      }}},
+      "sources": {"type": "list", "items": {"type": "object", "fields": {
+        "source_id": {"type": "string"},
+        "locator": {"type": "string"},
+        "kind": {"type": "string"},
+        "title": {"type": "string"},
+        "author": {"type": "string"},
+        "published_at": {"type": "string"},
+        "retrieved_at": {"type": "string"},
+        "origin_kind": {"type": "enum", "values": ["primary", "secondary", "model_proposal"]},
+        "trusted": {"type": "bool"},
+        "source_type": {"type": "string"},
+        "quarantine_status": {"type": "enum", "values": ["clean", "quarantined", "rejected"]},
+        "content_hash": {"type": "string"}
+      }, "optional": ["source_type", "quarantine_status", "content_hash"]}},
+      "documents": {"type": "list", "items": {"type": "object", "fields": {
+        "source_id": {"type": "string"},
+        "locator": {"type": "string"},
+        "source_kind": {"type": "string"},
+        "format": {"type": "string"},
+        "content_hash": {"type": "string"},
+        "raw_hash": {"type": "string"},
+        "chars": {"type": "int"},
+        "threats": {"type": "list", "items": {"type": "string"}},
+        "quarantine_status": {"type": "enum", "values": ["clean", "quarantined", "rejected"]},
+        "excerpt": {"type": "string"}
+      }}},
+      "source_dependencies": {"type": "list", "items": {"type": "object", "fields": {
+        "source_a": {"type": "string"},
+        "source_b": {"type": "string"},
+        "kind": {"type": "enum", "values": ["cites", "common_primary", "same_error", "model_family"]}
+      }}},
+      "retrieved_at": {"type": "string"},
+      "license_status": {"type": "enum", "values": ["unknown", "allowed", "restricted", "forbidden"]},
+      "integrity_hash": {"type": "string"},
+      "quarantine_status": {"type": "enum", "values": ["clean", "quarantined", "rejected"]}
+    },
+    "optional": ["documents"]
+  }
+}

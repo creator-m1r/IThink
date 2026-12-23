@@ -1,0 +1,25 @@
+@ wagent_test.php
+F1 a_tests_for file:str -> str ; локальный агент (учитель) пишет тесты к чистым функциям шифра: строки «T F1 вход = итог»; лишнее отбрасывается
+  src = read_text("Rita/var/code/cipher/" + file + ".cipher")
+  code = read_text("Rita/var/code/cipher/" + file)
+  a = ask_model("Ты — тестировщик. Отвечай только строками тестов.", "Вот шифр функций Риты:\n" + src + "\n\nВот код, который она по нему написала:\n" + code + "\n\nНапиши 1–3 теста ТОЛЬКО для функций этого шифра (номера F — из шифра выше), которые только считают (без базы, файлов, сети и портов Риты), строго в формате шифра, по одному на строку:\nT F<номер> <вход1> <вход2> ... = <итог>\nКаждая строка-значение — в двойных кавычках (\"all\", \"текст\"), список — [1, 2]. Число входов — как у функции. Итог вычисли сам точно. Ничего кроме строк T не пиши.")
+  out = []
+  for line in a.split("\n") {
+  t = line.trim()
+  if regex_find("^T F[0-9]+ .+ = .+$", t) != "" { out.push(t) }
+  }
+  return out.join("\n")
+F2 a_test_file file:str -> str ; прогнать тесты агента навыком шифра Риты: прошли — тесты остаются в шифре, нет — шифр возвращается к прежнему, итог — строкой отчёта
+  lines = F1(file)
+  if lines == "" { return file + ": агент тестов не дал" }
+  r = rita_port("code", {ask: "cipher", text: "@ " + file + "\n" + lines})
+  res = r.get_or("result", {})
+  if res.get_or("ok", false) { return file + ": ok — " + str(res.get_or("brief", "")) }
+  return file + ": не прошло " + json_encode(res.get_or("errors", [])) + "\n  тесты агента:\n  " + lines.replace("\n", "\n  ")
+F3 a_test_all files:list path:str -> str ; тестировать файлы шифров по списку; отчёт — файлом для руководителя
+  out = "# Тесты локального агента\n\n"
+  for f in files {
+  out = out + "- " + F2(str(f)) + "\n"
+  }
+  write_text(path, out)
+  return out

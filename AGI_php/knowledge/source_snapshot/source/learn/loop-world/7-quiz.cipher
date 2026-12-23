@@ -1,0 +1,53 @@
+@ wlearn_quiz.php
+A json_part
+A w_run
+F1 w_key_regex keys:list text:str q:str -> str ; образец ответа из основ: только основы, которые есть в тексте главы и которых нет в самом вопросе (иначе ответ «подходит», просто повторив вопрос); нет ни одной — пусто
+  ok = []
+  low = text.lower()
+  ql = q.lower()
+  for k in keys {
+  s = str(k).lower().trim()
+  if s.len >= 3 and low.has(s) and !ql.has(s) and regex_find("^[а-яё]+$", s) != "" { ok.push(s) }
+  }
+  if ok.len == 0 { return "" }
+  return "(?i)(" + ok.join("|") + ")"
+F2 w_self_book src:str work:str rules:str control:str -> str ; книга без задачника: учитель составляет вопросы по каждой главе, Рита отбирает те, чей ответ взят из главы, без повторов (Self-Instruct), и делит их на учебные и экзамен
+  copy_file(rules, work + "/teacher-format-world.txt")
+  ctl = json_decode(read_text(control))
+  tasks = []
+  for t in ctl["tasks"] {
+  tasks.push(t)
+  }
+  chapters = {}
+  seenq = []
+  n = 0
+  for f in json_decode(read_text(src + "/chapters.json")) {
+  n += 1
+  name = str(f)
+  copy_file(src + "/" + name, work + "/book/" + name)
+  chapters[str(n)] = name
+  text = read_text(src + "/" + name)
+  q = json_decode(ask_model_json("Ты — учитель. Отвечай только JSON по схеме.", "Глава учебника:\n" + text + "\n\n" + read_text(src + "/../teacher-quiz-world.txt"), "{\"type\":\"object\",\"properties\":{\"quiz\":{\"type\":\"array\",\"maxItems\":12,\"items\":{\"type\":\"object\",\"properties\":{\"q\":{\"type\":\"string\",\"pattern\":\"^[А-ЯЁ][^?]{5,120}\\\\?$\"},\"key\":{\"type\":\"array\",\"minItems\":1,\"maxItems\":3,\"items\":{\"type\":\"string\",\"pattern\":\"^[а-яё]{3,}$\"}}},\"required\":[\"q\",\"key\"],\"additionalProperties\":false}}},\"required\":[\"quiz\"],\"additionalProperties\":false}"))
+  i = 0
+  if q != nil {
+  for x in q.get_or("quiz", []) {
+  re = F1(x.get_or("key", []), text, str(x.get_or("q", "")))
+  qn = str(x.get_or("q", "")).lower().trim()
+  if re != "" and qn != "" and !seenq.has(qn) {
+  seenq.push(qn)
+  split = "train"
+  if i % 2 == 1 { split = "exam" }
+  tasks.push({id: "s" + str(n) + "_" + str(i), chapter: n, split: split, q: str(x["q"]), a: re})
+  i += 1
+  }
+  }
+  }
+  }
+  write_text(work + "/book/tasks.json", json_encode({about: "составлено петлёй: вопросы учителя, ответ — основы из текста главы", chapters: chapters, tasks: tasks}))
+  return work + "/book"
+F3 w_learn_library src:str work:str base:str rounds:int -> str ; учиться по главам из папки без задачника: составить книгу, затем петля картины мира
+  book = F2(src, work, src + "/../teacher-format-world.txt", src + "/../control-world.json")
+  return w_run(book, work + "/run", base, rounds)
+T F1 ["песчан", "xyz", "камн"] "Бархан — песчаный холм" "Что такое бархан?" = "(?i)(песчан)"
+T F1 ["вод"] "Сухо" "Где вода?" = ""
+T F1 ["систем"] "Системы меняют" "Что меняет системы?" = ""

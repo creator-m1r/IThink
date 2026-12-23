@@ -1,0 +1,3066 @@
+{
+    "schema": "rita-lang-holdout\/1",
+    "about": "Отложенное мерило слова Ф9-L1 (f9-1-4): 300 словоформ, 100 неизвестных слов, 150 опечаток. Словоформы построены как основа + окончание парадигмы большого словаря (ответ — лемма и граммема), незнакомые слова — словарная основа с продуктивным суффиксом (ответ — построенная лемма), опечатки — пара rita_typo_map или раскладка над словарным словом (ответ — исходное слово). Набор заморожен; пересобирается php Rita\/tests\/rita-lang-holdout-gen.php.",
+    "sizes": {
+        "wordforms": 300,
+        "unknown": 100,
+        "typos": 150
+    },
+    "threshold": 0.97,
+    "wordforms": [
+        {
+            "word": "лапники",
+            "lemma": "лапник",
+            "pos": "NOUN",
+            "gram": "acc_pl"
+        },
+        {
+            "word": "торочу",
+            "lemma": "торочить",
+            "pos": "VERB",
+            "gram": "1s"
+        },
+        {
+            "word": "выгнёте",
+            "lemma": "выгнуть",
+            "pos": "VERB",
+            "gram": "2p"
+        },
+        {
+            "word": "зверей",
+            "lemma": "зверь",
+            "pos": "NOUN",
+            "gram": "gen_pl"
+        },
+        {
+            "word": "ганаша",
+            "lemma": "ганаш",
+            "pos": "NOUN",
+            "gram": "gen_sg"
+        },
+        {
+            "word": "общеалтайской",
+            "lemma": "общеалтайский",
+            "pos": "ADJ",
+            "gram": "dat_sg_f"
+        },
+        {
+            "word": "трабекулой",
+            "lemma": "трабекула",
+            "pos": "NOUN",
+            "gram": "ins_sg"
+        },
+        {
+            "word": "слезоотделениях",
+            "lemma": "слезоотделение",
+            "pos": "NOUN",
+            "gram": "prep_pl"
+        },
+        {
+            "word": "охлократе",
+            "lemma": "охлократ",
+            "pos": "NOUN",
+            "gram": "prep_sg"
+        },
+        {
+            "word": "яблоньки",
+            "lemma": "яблонька",
+            "pos": "NOUN",
+            "gram": "acc_pl"
+        },
+        {
+            "word": "приграничного",
+            "lemma": "приграничный",
+            "pos": "ADJ",
+            "gram": "gen_sg_m"
+        },
+        {
+            "word": "торакоскопии",
+            "lemma": "торакоскопия",
+            "pos": "NOUN",
+            "gram": "dat_sg"
+        },
+        {
+            "word": "ежевик",
+            "lemma": "ежевика",
+            "pos": "NOUN",
+            "gram": "gen_pl"
+        },
+        {
+            "word": "буковицы",
+            "lemma": "буковица",
+            "pos": "NOUN",
+            "gram": "gen_sg"
+        },
+        {
+            "word": "зерновозами",
+            "lemma": "зерновоз",
+            "pos": "NOUN",
+            "gram": "ins_pl"
+        },
+        {
+            "word": "вирусологом",
+            "lemma": "вирусолог",
+            "pos": "NOUN",
+            "gram": "ins_sg"
+        },
+        {
+            "word": "притчевая",
+            "lemma": "притчевый",
+            "pos": "ADJ",
+            "gram": "nom_sg_f"
+        },
+        {
+            "word": "газометре",
+            "lemma": "газометр",
+            "pos": "NOUN",
+            "gram": "prep_sg"
+        },
+        {
+            "word": "невыводимых",
+            "lemma": "невыводимый",
+            "pos": "ADJ",
+            "gram": "prep_pl"
+        },
+        {
+            "word": "сновидениям",
+            "lemma": "сновидение",
+            "pos": "NOUN",
+            "gram": "dat_pl"
+        },
+        {
+            "word": "заполнителю",
+            "lemma": "заполнитель",
+            "pos": "NOUN",
+            "gram": "dat_sg"
+        },
+        {
+            "word": "футропов",
+            "lemma": "футроп",
+            "pos": "NOUN",
+            "gram": "gen_pl"
+        },
+        {
+            "word": "везикулита",
+            "lemma": "везикулит",
+            "pos": "NOUN",
+            "gram": "gen_sg"
+        },
+        {
+            "word": "водоразборную",
+            "lemma": "водоразборный",
+            "pos": "ADJ",
+            "gram": "acc_sg_f"
+        },
+        {
+            "word": "рулетом",
+            "lemma": "рулет",
+            "pos": "NOUN",
+            "gram": "ins_sg"
+        },
+        {
+            "word": "единодержавиях",
+            "lemma": "единодержавие",
+            "pos": "NOUN",
+            "gram": "prep_pl"
+        },
+        {
+            "word": "ассамблажисте",
+            "lemma": "ассамблажист",
+            "pos": "NOUN",
+            "gram": "prep_sg"
+        },
+        {
+            "word": "шантрели",
+            "lemma": "шантрель",
+            "pos": "NOUN",
+            "gram": "acc_pl"
+        },
+        {
+            "word": "охраноспособности",
+            "lemma": "охраноспособность",
+            "pos": "NOUN",
+            "gram": "dat_sg"
+        },
+        {
+            "word": "подкрепительному",
+            "lemma": "подкрепительный",
+            "pos": "ADJ",
+            "gram": "dat_sg_n"
+        },
+        {
+            "word": "скайсуиперов",
+            "lemma": "скайсуипер",
+            "pos": "NOUN",
+            "gram": "gen_pl"
+        },
+        {
+            "word": "полиномиальной",
+            "lemma": "полиномиальный",
+            "pos": "ADJ",
+            "gram": "gen_sg_f"
+        },
+        {
+            "word": "генотипичного",
+            "lemma": "генотипичный",
+            "pos": "ADJ",
+            "gram": "gen_sg_m"
+        },
+        {
+            "word": "наносорегулирующего",
+            "lemma": "наносорегулирующий",
+            "pos": "ADJ",
+            "gram": "gen_sg_n"
+        },
+        {
+            "word": "фырчаньях",
+            "lemma": "фырчанье",
+            "pos": "NOUN",
+            "gram": "prep_pl"
+        },
+        {
+            "word": "повороте",
+            "lemma": "поворот",
+            "pos": "NOUN",
+            "gram": "prep_sg"
+        },
+        {
+            "word": "незахваченным",
+            "lemma": "незахваченный",
+            "pos": "ADJ",
+            "gram": "ins_sg_m"
+        },
+        {
+            "word": "гидрометриям",
+            "lemma": "гидрометрия",
+            "pos": "NOUN",
+            "gram": "dat_pl"
+        },
+        {
+            "word": "луковая",
+            "lemma": "луковый",
+            "pos": "ADJ",
+            "gram": "nom_sg_f"
+        },
+        {
+            "word": "сюрвейеров",
+            "lemma": "сюрвейер",
+            "pos": "NOUN",
+            "gram": "gen_pl"
+        },
+        {
+            "word": "переутюживаю",
+            "lemma": "переутюживать",
+            "pos": "VERB",
+            "gram": "1s"
+        },
+        {
+            "word": "недоплатами",
+            "lemma": "недоплата",
+            "pos": "NOUN",
+            "gram": "ins_pl"
+        },
+        {
+            "word": "лодейнопольском",
+            "lemma": "лодейнопольский",
+            "pos": "ADJ",
+            "gram": "prep_sg_m"
+        },
+        {
+            "word": "размельчаются",
+            "lemma": "размельчаться",
+            "pos": "VERB",
+            "gram": "3p"
+        },
+        {
+            "word": "зазолотит",
+            "lemma": "зазолотить",
+            "pos": "VERB",
+            "gram": "3s"
+        },
+        {
+            "word": "гонительниц",
+            "lemma": "гонительница",
+            "pos": "NOUN",
+            "gram": "acc_pl"
+        },
+        {
+            "word": "приростку",
+            "lemma": "приросток",
+            "pos": "NOUN",
+            "gram": "dat_sg"
+        },
+        {
+            "word": "ренессансов",
+            "lemma": "ренессанс",
+            "pos": "NOUN",
+            "gram": "gen_pl"
+        },
+        {
+            "word": "информационно-поисковой",
+            "lemma": "информационно-поисковый",
+            "pos": "ADJ",
+            "gram": "dat_sg_f"
+        },
+        {
+            "word": "созерцателями",
+            "lemma": "созерцатель",
+            "pos": "NOUN",
+            "gram": "ins_pl"
+        },
+        {
+            "word": "самарцем",
+            "lemma": "самарец",
+            "pos": "NOUN",
+            "gram": "ins_sg"
+        },
+        {
+            "word": "перегибах",
+            "lemma": "перегиб",
+            "pos": "NOUN",
+            "gram": "prep_pl"
+        },
+        {
+            "word": "забучу",
+            "lemma": "забучить",
+            "pos": "VERB",
+            "gram": "1s"
+        },
+        {
+            "word": "несбытового",
+            "lemma": "несбытовой",
+            "pos": "ADJ",
+            "gram": "gen_sg_m"
+        },
+        {
+            "word": "выстругиваешься",
+            "lemma": "выстругиваться",
+            "pos": "VERB",
+            "gram": "2s"
+        },
+        {
+            "word": "пилочке",
+            "lemma": "пилочка",
+            "pos": "NOUN",
+            "gram": "dat_sg"
+        },
+        {
+            "word": "учредительской",
+            "lemma": "учредительский",
+            "pos": "ADJ",
+            "gram": "ins_sg_f"
+        },
+        {
+            "word": "письменами",
+            "lemma": "письмена",
+            "pos": "NOUN",
+            "gram": "ins_pl"
+        },
+        {
+            "word": "хрящевиками",
+            "lemma": "хрящевик",
+            "pos": "NOUN",
+            "gram": "ins_pl"
+        },
+        {
+            "word": "подзаголовочная",
+            "lemma": "подзаголовочный",
+            "pos": "ADJ",
+            "gram": "nom_sg_f"
+        },
+        {
+            "word": "намочилась",
+            "lemma": "намочиться",
+            "pos": "VERB",
+            "gram": "past_f"
+        },
+        {
+            "word": "темрюкских",
+            "lemma": "темрюкский",
+            "pos": "ADJ",
+            "gram": "prep_pl"
+        },
+        {
+            "word": "предавалось",
+            "lemma": "предаваться",
+            "pos": "VERB",
+            "gram": "past_n"
+        },
+        {
+            "word": "комплектовали",
+            "lemma": "комплектовать",
+            "pos": "VERB",
+            "gram": "past_pl"
+        },
+        {
+            "word": "перевиваемся",
+            "lemma": "перевиваться",
+            "pos": "VERB",
+            "gram": "1p"
+        },
+        {
+            "word": "начиню",
+            "lemma": "начинить",
+            "pos": "VERB",
+            "gram": "1s"
+        },
+        {
+            "word": "зороастризма",
+            "lemma": "зороастризм",
+            "pos": "NOUN",
+            "gram": "gen_sg"
+        },
+        {
+            "word": "какашками",
+            "lemma": "какашка",
+            "pos": "NOUN",
+            "gram": "ins_pl"
+        },
+        {
+            "word": "микросферой",
+            "lemma": "микросфера",
+            "pos": "NOUN",
+            "gram": "ins_sg"
+        },
+        {
+            "word": "костровским",
+            "lemma": "костровский",
+            "pos": "ADJ",
+            "gram": "dat_pl"
+        },
+        {
+            "word": "раскройщике",
+            "lemma": "раскройщик",
+            "pos": "NOUN",
+            "gram": "prep_sg"
+        },
+        {
+            "word": "плацдармы",
+            "lemma": "плацдарм",
+            "pos": "NOUN",
+            "gram": "acc_pl"
+        },
+        {
+            "word": "золотниковому",
+            "lemma": "золотниковый",
+            "pos": "ADJ",
+            "gram": "dat_sg_n"
+        },
+        {
+            "word": "нанизывала",
+            "lemma": "нанизывать",
+            "pos": "VERB",
+            "gram": "past_f"
+        },
+        {
+            "word": "лабиализовался",
+            "lemma": "лабиализоваться",
+            "pos": "VERB",
+            "gram": "past_m"
+        },
+        {
+            "word": "оптимизации",
+            "lemma": "оптимизация",
+            "pos": "NOUN",
+            "gram": "gen_sg"
+        },
+        {
+            "word": "озонировались",
+            "lemma": "озонироваться",
+            "pos": "VERB",
+            "gram": "past_pl"
+        },
+        {
+            "word": "обезвредим",
+            "lemma": "обезвредить",
+            "pos": "VERB",
+            "gram": "1p"
+        },
+        {
+            "word": "опаляю",
+            "lemma": "опалять",
+            "pos": "VERB",
+            "gram": "1s"
+        },
+        {
+            "word": "гелиоэлектрическим",
+            "lemma": "гелиоэлектрический",
+            "pos": "ADJ",
+            "gram": "ins_sg_m"
+        },
+        {
+            "word": "индифферентности",
+            "lemma": "индифферентность",
+            "pos": "NOUN",
+            "gram": "acc_pl"
+        },
+        {
+            "word": "выволокут",
+            "lemma": "выволочь",
+            "pos": "VERB",
+            "gram": "3p"
+        },
+        {
+            "word": "дизъюнкции",
+            "lemma": "дизъюнкция",
+            "pos": "NOUN",
+            "gram": "dat_sg"
+        },
+        {
+            "word": "сребритесь",
+            "lemma": "сребриться",
+            "pos": "VERB",
+            "gram": "imper_pl"
+        },
+        {
+            "word": "буквенной",
+            "lemma": "буквенный",
+            "pos": "ADJ",
+            "gram": "prep_sg_f"
+        },
+        {
+            "word": "менторском",
+            "lemma": "менторский",
+            "pos": "ADJ",
+            "gram": "prep_sg_m"
+        },
+        {
+            "word": "тысячеминутном",
+            "lemma": "тысячеминутный",
+            "pos": "ADJ",
+            "gram": "prep_sg_n"
+        },
+        {
+            "word": "пенницах",
+            "lemma": "пенница",
+            "pos": "NOUN",
+            "gram": "prep_pl"
+        },
+        {
+            "word": "протоцеребральную",
+            "lemma": "протоцеребральный",
+            "pos": "ADJ",
+            "gram": "acc_sg_f"
+        },
+        {
+            "word": "самохвалов",
+            "lemma": "самохвал",
+            "pos": "NOUN",
+            "gram": "acc_pl"
+        },
+        {
+            "word": "самоорганизовываемся",
+            "lemma": "самоорганизовываться",
+            "pos": "VERB",
+            "gram": "1p"
+        },
+        {
+            "word": "единоличнице",
+            "lemma": "единоличница",
+            "pos": "NOUN",
+            "gram": "dat_sg"
+        },
+        {
+            "word": "организовываете",
+            "lemma": "организовывать",
+            "pos": "VERB",
+            "gram": "2p"
+        },
+        {
+            "word": "андроклиния",
+            "lemma": "андроклиний",
+            "pos": "NOUN",
+            "gram": "gen_sg"
+        },
+        {
+            "word": "типографиями",
+            "lemma": "типография",
+            "pos": "NOUN",
+            "gram": "ins_pl"
+        },
+        {
+            "word": "восхищением",
+            "lemma": "восхищение",
+            "pos": "NOUN",
+            "gram": "ins_sg"
+        },
+        {
+            "word": "марафонской",
+            "lemma": "марафонский",
+            "pos": "ADJ",
+            "gram": "gen_sg_f"
+        },
+        {
+            "word": "контактёре",
+            "lemma": "контактёр",
+            "pos": "NOUN",
+            "gram": "prep_sg"
+        },
+        {
+            "word": "правоповоротного",
+            "lemma": "правоповоротный",
+            "pos": "ADJ",
+            "gram": "gen_sg_n"
+        },
+        {
+            "word": "договорила",
+            "lemma": "договорить",
+            "pos": "VERB",
+            "gram": "past_f"
+        },
+        {
+            "word": "пектазе",
+            "lemma": "пектаза",
+            "pos": "NOUN",
+            "gram": "dat_sg"
+        },
+        {
+            "word": "когнатическим",
+            "lemma": "когнатический",
+            "pos": "ADJ",
+            "gram": "ins_sg_m"
+        },
+        {
+            "word": "нешироким",
+            "lemma": "неширокий",
+            "pos": "ADJ",
+            "gram": "ins_sg_n"
+        },
+        {
+            "word": "бургомистерская",
+            "lemma": "бургомистерский",
+            "pos": "ADJ",
+            "gram": "nom_sg_f"
+        },
+        {
+            "word": "экзальтацией",
+            "lemma": "экзальтация",
+            "pos": "NOUN",
+            "gram": "ins_sg"
+        },
+        {
+            "word": "невозгораемостях",
+            "lemma": "невозгораемость",
+            "pos": "NOUN",
+            "gram": "prep_pl"
+        },
+        {
+            "word": "вспыхнешь",
+            "lemma": "вспыхнуть",
+            "pos": "VERB",
+            "gram": "2s"
+        },
+        {
+            "word": "крупноблоковом",
+            "lemma": "крупноблоковый",
+            "pos": "ADJ",
+            "gram": "prep_sg_m"
+        },
+        {
+            "word": "сверхкомплектном",
+            "lemma": "сверхкомплектный",
+            "pos": "ADJ",
+            "gram": "prep_sg_n"
+        },
+        {
+            "word": "ноевы",
+            "lemma": "ноев",
+            "pos": "ADJ",
+            "gram": "acc_pl"
+        },
+        {
+            "word": "извозную",
+            "lemma": "извозный",
+            "pos": "ADJ",
+            "gram": "acc_sg_f"
+        },
+        {
+            "word": "ранта",
+            "lemma": "рант",
+            "pos": "NOUN",
+            "gram": "gen_sg"
+        },
+        {
+            "word": "дефектоскопиями",
+            "lemma": "дефектоскопия",
+            "pos": "NOUN",
+            "gram": "ins_pl"
+        },
+        {
+            "word": "плиссировался",
+            "lemma": "плиссироваться",
+            "pos": "VERB",
+            "gram": "past_m"
+        },
+        {
+            "word": "смотрениях",
+            "lemma": "смотрение",
+            "pos": "NOUN",
+            "gram": "prep_pl"
+        },
+        {
+            "word": "крупности",
+            "lemma": "крупность",
+            "pos": "NOUN",
+            "gram": "dat_sg"
+        },
+        {
+            "word": "построимся",
+            "lemma": "построиться",
+            "pos": "VERB",
+            "gram": "1p"
+        },
+        {
+            "word": "выторговываю",
+            "lemma": "выторговывать",
+            "pos": "VERB",
+            "gram": "1s"
+        },
+        {
+            "word": "усмешечке",
+            "lemma": "усмешечка",
+            "pos": "NOUN",
+            "gram": "dat_sg"
+        },
+        {
+            "word": "невосприимчивого",
+            "lemma": "невосприимчивый",
+            "pos": "ADJ",
+            "gram": "gen_sg_m"
+        },
+        {
+            "word": "индейского",
+            "lemma": "индейский",
+            "pos": "ADJ",
+            "gram": "gen_sg_n"
+        },
+        {
+            "word": "устроениями",
+            "lemma": "устроение",
+            "pos": "NOUN",
+            "gram": "ins_pl"
+        },
+        {
+            "word": "стримом",
+            "lemma": "стрим",
+            "pos": "NOUN",
+            "gram": "ins_sg"
+        },
+        {
+            "word": "самочинностях",
+            "lemma": "самочинность",
+            "pos": "NOUN",
+            "gram": "prep_pl"
+        },
+        {
+            "word": "околевала",
+            "lemma": "околевать",
+            "pos": "VERB",
+            "gram": "past_f"
+        },
+        {
+            "word": "асептикам",
+            "lemma": "асептика",
+            "pos": "NOUN",
+            "gram": "dat_pl"
+        },
+        {
+            "word": "порядочку",
+            "lemma": "порядочек",
+            "pos": "NOUN",
+            "gram": "dat_sg"
+        },
+        {
+            "word": "межзубных",
+            "lemma": "межзубный",
+            "pos": "NOUN",
+            "gram": "gen_pl"
+        },
+        {
+            "word": "антимонополистическом",
+            "lemma": "антимонополистический",
+            "pos": "ADJ",
+            "gram": "prep_sg_m"
+        },
+        {
+            "word": "плавкам",
+            "lemma": "плавки",
+            "pos": "NOUN",
+            "gram": "dat_pl"
+        },
+        {
+            "word": "улепётыванию",
+            "lemma": "улепётывание",
+            "pos": "NOUN",
+            "gram": "dat_sg"
+        },
+        {
+            "word": "викификациях",
+            "lemma": "викификация",
+            "pos": "NOUN",
+            "gram": "prep_pl"
+        },
+        {
+            "word": "разновеске",
+            "lemma": "разновесок",
+            "pos": "NOUN",
+            "gram": "prep_sg"
+        },
+        {
+            "word": "тощенькое",
+            "lemma": "тощенький",
+            "pos": "ADJ",
+            "gram": "acc_sg_n"
+        },
+        {
+            "word": "утопывайтесь",
+            "lemma": "утопываться",
+            "pos": "VERB",
+            "gram": "imper_pl"
+        },
+        {
+            "word": "поеживания",
+            "lemma": "поеживание",
+            "pos": "NOUN",
+            "gram": "gen_sg"
+        },
+        {
+            "word": "манускриптов",
+            "lemma": "манускрипт",
+            "pos": "NOUN",
+            "gram": "gen_pl"
+        },
+        {
+            "word": "фохта",
+            "lemma": "фохт",
+            "pos": "NOUN",
+            "gram": "gen_sg"
+        },
+        {
+            "word": "ганцами",
+            "lemma": "ганец",
+            "pos": "NOUN",
+            "gram": "ins_pl"
+        },
+        {
+            "word": "пригуливало",
+            "lemma": "пригуливать",
+            "pos": "VERB",
+            "gram": "past_n"
+        },
+        {
+            "word": "намазались",
+            "lemma": "намазаться",
+            "pos": "VERB",
+            "gram": "past_pl"
+        },
+        {
+            "word": "произрастаем",
+            "lemma": "произрастать",
+            "pos": "VERB",
+            "gram": "1p"
+        },
+        {
+            "word": "незлободневными",
+            "lemma": "незлободневный",
+            "pos": "ADJ",
+            "gram": "ins_pl"
+        },
+        {
+            "word": "откормной",
+            "lemma": "откормный",
+            "pos": "ADJ",
+            "gram": "ins_sg_f"
+        },
+        {
+            "word": "сабельным",
+            "lemma": "сабельный",
+            "pos": "ADJ",
+            "gram": "ins_sg_m"
+        },
+        {
+            "word": "блошниц",
+            "lemma": "блошница",
+            "pos": "NOUN",
+            "gram": "gen_pl"
+        },
+        {
+            "word": "эдельвейса",
+            "lemma": "эдельвейс",
+            "pos": "NOUN",
+            "gram": "gen_sg"
+        },
+        {
+            "word": "познавайте",
+            "lemma": "познавать",
+            "pos": "VERB",
+            "gram": "imper_pl"
+        },
+        {
+            "word": "свойственницей",
+            "lemma": "свойственница",
+            "pos": "NOUN",
+            "gram": "ins_sg"
+        },
+        {
+            "word": "моточном",
+            "lemma": "моточный",
+            "pos": "ADJ",
+            "gram": "prep_sg_m"
+        },
+        {
+            "word": "обкрадывал",
+            "lemma": "обкрадывать",
+            "pos": "VERB",
+            "gram": "past_m"
+        },
+        {
+            "word": "приторцовывалось",
+            "lemma": "приторцовываться",
+            "pos": "VERB",
+            "gram": "past_n"
+        },
+        {
+            "word": "нежизненности",
+            "lemma": "нежизненность",
+            "pos": "NOUN",
+            "gram": "dat_sg"
+        },
+        {
+            "word": "бисмалитов",
+            "lemma": "бисмалит",
+            "pos": "NOUN",
+            "gram": "gen_pl"
+        },
+        {
+            "word": "полузасыпаю",
+            "lemma": "полузасыпать",
+            "pos": "VERB",
+            "gram": "1s"
+        },
+        {
+            "word": "пастушеским",
+            "lemma": "пастушеский",
+            "pos": "ADJ",
+            "gram": "dat_pl"
+        },
+        {
+            "word": "квазимонохроматической",
+            "lemma": "квазимонохроматический",
+            "pos": "ADJ",
+            "gram": "dat_sg_f"
+        },
+        {
+            "word": "птицеловному",
+            "lemma": "птицеловный",
+            "pos": "ADJ",
+            "gram": "dat_sg_m"
+        },
+        {
+            "word": "разоблачительнице",
+            "lemma": "разоблачительница",
+            "pos": "NOUN",
+            "gram": "prep_sg"
+        },
+        {
+            "word": "докризисных",
+            "lemma": "докризисный",
+            "pos": "ADJ",
+            "gram": "gen_pl"
+        },
+        {
+            "word": "видоизменись",
+            "lemma": "видоизмениться",
+            "pos": "VERB",
+            "gram": "imper_sg"
+        },
+        {
+            "word": "аукционеру",
+            "lemma": "аукционер",
+            "pos": "NOUN",
+            "gram": "dat_sg"
+        },
+        {
+            "word": "гусениц",
+            "lemma": "гусеница",
+            "pos": "NOUN",
+            "gram": "gen_pl"
+        },
+        {
+            "word": "перебеливания",
+            "lemma": "перебеливание",
+            "pos": "NOUN",
+            "gram": "gen_sg"
+        },
+        {
+            "word": "тетрагональной",
+            "lemma": "тетрагональный",
+            "pos": "ADJ",
+            "gram": "ins_sg_f"
+        },
+        {
+            "word": "запудрили",
+            "lemma": "запудрить",
+            "pos": "VERB",
+            "gram": "past_pl"
+        },
+        {
+            "word": "пощупываемся",
+            "lemma": "пощупываться",
+            "pos": "VERB",
+            "gram": "1p"
+        },
+        {
+            "word": "интродукционная",
+            "lemma": "интродукционный",
+            "pos": "ADJ",
+            "gram": "nom_sg_f"
+        },
+        {
+            "word": "недружное",
+            "lemma": "недружный",
+            "pos": "ADJ",
+            "gram": "nom_sg_n"
+        },
+        {
+            "word": "акупунктуре",
+            "lemma": "акупунктура",
+            "pos": "NOUN",
+            "gram": "dat_sg"
+        },
+        {
+            "word": "боярышне",
+            "lemma": "боярышня",
+            "pos": "NOUN",
+            "gram": "dat_sg"
+        },
+        {
+            "word": "галльском",
+            "lemma": "галльский",
+            "pos": "ADJ",
+            "gram": "prep_sg_m"
+        },
+        {
+            "word": "рати",
+            "lemma": "рать",
+            "pos": "NOUN",
+            "gram": "gen_sg"
+        },
+        {
+            "word": "эмигрантские",
+            "lemma": "эмигрантский",
+            "pos": "ADJ",
+            "gram": "acc_pl"
+        },
+        {
+            "word": "новопосвящённым",
+            "lemma": "новопосвящённый",
+            "pos": "NOUN",
+            "gram": "ins_sg"
+        },
+        {
+            "word": "подчерчивал",
+            "lemma": "подчерчивать",
+            "pos": "VERB",
+            "gram": "past_m"
+        },
+        {
+            "word": "словоизменения",
+            "lemma": "словоизменение",
+            "pos": "NOUN",
+            "gram": "acc_pl"
+        },
+        {
+            "word": "формообразующей",
+            "lemma": "формообразующий",
+            "pos": "ADJ",
+            "gram": "dat_sg_f"
+        },
+        {
+            "word": "арфе",
+            "lemma": "арфа",
+            "pos": "NOUN",
+            "gram": "dat_sg"
+        },
+        {
+            "word": "нащёлкаю",
+            "lemma": "нащёлкать",
+            "pos": "VERB",
+            "gram": "1s"
+        },
+        {
+            "word": "джинсовки",
+            "lemma": "джинсовка",
+            "pos": "NOUN",
+            "gram": "gen_sg"
+        },
+        {
+            "word": "позёмами",
+            "lemma": "позём",
+            "pos": "NOUN",
+            "gram": "ins_pl"
+        },
+        {
+            "word": "возместят",
+            "lemma": "возместить",
+            "pos": "VERB",
+            "gram": "3p"
+        },
+        {
+            "word": "дисхромиях",
+            "lemma": "дисхромия",
+            "pos": "NOUN",
+            "gram": "prep_pl"
+        },
+        {
+            "word": "мигалке",
+            "lemma": "мигалка",
+            "pos": "NOUN",
+            "gram": "prep_sg"
+        },
+        {
+            "word": "червогонным",
+            "lemma": "червогонный",
+            "pos": "ADJ",
+            "gram": "ins_sg_m"
+        },
+        {
+            "word": "скрофулёзу",
+            "lemma": "скрофулёз",
+            "pos": "NOUN",
+            "gram": "dat_sg"
+        },
+        {
+            "word": "репортов",
+            "lemma": "репорт",
+            "pos": "NOUN",
+            "gram": "gen_pl"
+        },
+        {
+            "word": "проконсульское",
+            "lemma": "проконсульский",
+            "pos": "ADJ",
+            "gram": "nom_sg_n"
+        },
+        {
+            "word": "докладиками",
+            "lemma": "докладик",
+            "pos": "NOUN",
+            "gram": "ins_pl"
+        },
+        {
+            "word": "учительствуем",
+            "lemma": "учительствовать",
+            "pos": "VERB",
+            "gram": "1p"
+        },
+        {
+            "word": "византинизмах",
+            "lemma": "византинизм",
+            "pos": "NOUN",
+            "gram": "prep_pl"
+        },
+        {
+            "word": "деснитском",
+            "lemma": "деснитский",
+            "pos": "ADJ",
+            "gram": "prep_sg_n"
+        },
+        {
+            "word": "гладишься",
+            "lemma": "гладиться",
+            "pos": "VERB",
+            "gram": "2s"
+        },
+        {
+            "word": "облапошиваются",
+            "lemma": "облапошиваться",
+            "pos": "VERB",
+            "gram": "3p"
+        },
+        {
+            "word": "усмотрит",
+            "lemma": "усмотреть",
+            "pos": "VERB",
+            "gram": "3s"
+        },
+        {
+            "word": "бортовщиков",
+            "lemma": "бортовщик",
+            "pos": "NOUN",
+            "gram": "gen_pl"
+        },
+        {
+            "word": "глютина",
+            "lemma": "глютин",
+            "pos": "NOUN",
+            "gram": "gen_sg"
+        },
+        {
+            "word": "новакулитами",
+            "lemma": "новакулит",
+            "pos": "NOUN",
+            "gram": "ins_pl"
+        },
+        {
+            "word": "оправила",
+            "lemma": "оправить",
+            "pos": "VERB",
+            "gram": "past_f"
+        },
+        {
+            "word": "лавливал",
+            "lemma": "лавливать",
+            "pos": "VERB",
+            "gram": "past_m"
+        },
+        {
+            "word": "скворчихе",
+            "lemma": "скворчиха",
+            "pos": "NOUN",
+            "gram": "prep_sg"
+        },
+        {
+            "word": "посвистели",
+            "lemma": "посвистеть",
+            "pos": "VERB",
+            "gram": "past_pl"
+        },
+        {
+            "word": "ситхам",
+            "lemma": "ситх",
+            "pos": "NOUN",
+            "gram": "dat_pl"
+        },
+        {
+            "word": "барабану",
+            "lemma": "барабан",
+            "pos": "NOUN",
+            "gram": "dat_sg"
+        },
+        {
+            "word": "невариантными",
+            "lemma": "невариантный",
+            "pos": "ADJ",
+            "gram": "ins_pl"
+        },
+        {
+            "word": "остеопластике",
+            "lemma": "остеопластика",
+            "pos": "NOUN",
+            "gram": "prep_sg"
+        },
+        {
+            "word": "шуге",
+            "lemma": "шуга",
+            "pos": "NOUN",
+            "gram": "dat_sg"
+        },
+        {
+            "word": "мяукнет",
+            "lemma": "мяукнуть",
+            "pos": "VERB",
+            "gram": "3s"
+        },
+        {
+            "word": "боскетах",
+            "lemma": "боскет",
+            "pos": "NOUN",
+            "gram": "prep_pl"
+        },
+        {
+            "word": "горячись",
+            "lemma": "горячиться",
+            "pos": "VERB",
+            "gram": "imper_sg"
+        },
+        {
+            "word": "автотрансформаторных",
+            "lemma": "автотрансформаторный",
+            "pos": "ADJ",
+            "gram": "prep_pl"
+        },
+        {
+            "word": "полиартритам",
+            "lemma": "полиартрит",
+            "pos": "NOUN",
+            "gram": "dat_pl"
+        },
+        {
+            "word": "невосстановленном",
+            "lemma": "невосстановленный",
+            "pos": "ADJ",
+            "gram": "prep_sg_m"
+        },
+        {
+            "word": "перемолов",
+            "lemma": "перемол",
+            "pos": "NOUN",
+            "gram": "gen_pl"
+        },
+        {
+            "word": "переносчицы",
+            "lemma": "переносчица",
+            "pos": "NOUN",
+            "gram": "gen_sg"
+        },
+        {
+            "word": "командармами",
+            "lemma": "командарм",
+            "pos": "NOUN",
+            "gram": "ins_pl"
+        },
+        {
+            "word": "завращаюсь",
+            "lemma": "завращаться",
+            "pos": "VERB",
+            "gram": "1s"
+        },
+        {
+            "word": "щёлканьях",
+            "lemma": "щёлканье",
+            "pos": "NOUN",
+            "gram": "prep_pl"
+        },
+        {
+            "word": "оскабливаешь",
+            "lemma": "оскабливать",
+            "pos": "VERB",
+            "gram": "2s"
+        },
+        {
+            "word": "подшибаются",
+            "lemma": "подшибаться",
+            "pos": "VERB",
+            "gram": "3p"
+        },
+        {
+            "word": "порфировому",
+            "lemma": "порфировый",
+            "pos": "ADJ",
+            "gram": "dat_sg_m"
+        },
+        {
+            "word": "кастелянше",
+            "lemma": "кастелянша",
+            "pos": "NOUN",
+            "gram": "dat_sg"
+        },
+        {
+            "word": "бодрись",
+            "lemma": "бодриться",
+            "pos": "VERB",
+            "gram": "imper_sg"
+        },
+        {
+            "word": "сильноцентрализующего",
+            "lemma": "сильноцентрализующий",
+            "pos": "ADJ",
+            "gram": "gen_sg_m"
+        },
+        {
+            "word": "фотомонтажником",
+            "lemma": "фотомонтажник",
+            "pos": "NOUN",
+            "gram": "ins_sg"
+        },
+        {
+            "word": "олигохромными",
+            "lemma": "олигохромный",
+            "pos": "ADJ",
+            "gram": "ins_pl"
+        },
+        {
+            "word": "пале",
+            "lemma": "пал",
+            "pos": "NOUN",
+            "gram": "prep_sg"
+        },
+        {
+            "word": "трансфинитным",
+            "lemma": "трансфинитный",
+            "pos": "ADJ",
+            "gram": "ins_sg_m"
+        },
+        {
+            "word": "термостойкостям",
+            "lemma": "термостойкость",
+            "pos": "NOUN",
+            "gram": "dat_pl"
+        },
+        {
+            "word": "космичности",
+            "lemma": "космичность",
+            "pos": "NOUN",
+            "gram": "dat_sg"
+        },
+        {
+            "word": "облетаешься",
+            "lemma": "облетаться",
+            "pos": "VERB",
+            "gram": "2s"
+        },
+        {
+            "word": "стопятидесятимиллионных",
+            "lemma": "стопятидесятимиллионный",
+            "pos": "ADJ",
+            "gram": "prep_pl"
+        },
+        {
+            "word": "гремячьей",
+            "lemma": "гремячий",
+            "pos": "ADJ",
+            "gram": "prep_sg_f"
+        },
+        {
+            "word": "оплодотворите",
+            "lemma": "оплодотворить",
+            "pos": "VERB",
+            "gram": "imper_pl"
+        },
+        {
+            "word": "маманях",
+            "lemma": "маманя",
+            "pos": "NOUN",
+            "gram": "prep_pl"
+        },
+        {
+            "word": "коопторге",
+            "lemma": "коопторг",
+            "pos": "NOUN",
+            "gram": "prep_sg"
+        },
+        {
+            "word": "аллегористическую",
+            "lemma": "аллегористический",
+            "pos": "ADJ",
+            "gram": "acc_sg_f"
+        },
+        {
+            "word": "откормкам",
+            "lemma": "откормка",
+            "pos": "NOUN",
+            "gram": "dat_pl"
+        },
+        {
+            "word": "головчинское",
+            "lemma": "головчинский",
+            "pos": "ADJ",
+            "gram": "acc_sg_n"
+        },
+        {
+            "word": "прокладывали",
+            "lemma": "прокладывать",
+            "pos": "VERB",
+            "gram": "past_pl"
+        },
+        {
+            "word": "абелевой",
+            "lemma": "абелев",
+            "pos": "ADJ",
+            "gram": "dat_sg_f"
+        },
+        {
+            "word": "вайгачскому",
+            "lemma": "вайгачский",
+            "pos": "ADJ",
+            "gram": "dat_sg_m"
+        },
+        {
+            "word": "выбронзируете",
+            "lemma": "выбронзировать",
+            "pos": "VERB",
+            "gram": "2p"
+        },
+        {
+            "word": "вертикальных",
+            "lemma": "вертикальный",
+            "pos": "ADJ",
+            "gram": "gen_pl"
+        },
+        {
+            "word": "колокольной",
+            "lemma": "колокольный",
+            "pos": "ADJ",
+            "gram": "gen_sg_f"
+        },
+        {
+            "word": "этапирует",
+            "lemma": "этапировать",
+            "pos": "VERB",
+            "gram": "3s"
+        },
+        {
+            "word": "быстромонтируемого",
+            "lemma": "быстромонтируемый",
+            "pos": "ADJ",
+            "gram": "gen_sg_n"
+        },
+        {
+            "word": "путайся",
+            "lemma": "путаться",
+            "pos": "VERB",
+            "gram": "imper_sg"
+        },
+        {
+            "word": "автолюбительской",
+            "lemma": "автолюбительский",
+            "pos": "ADJ",
+            "gram": "ins_sg_f"
+        },
+        {
+            "word": "навербовывала",
+            "lemma": "навербовывать",
+            "pos": "VERB",
+            "gram": "past_f"
+        },
+        {
+            "word": "габаритками",
+            "lemma": "габаритка",
+            "pos": "NOUN",
+            "gram": "ins_pl"
+        },
+        {
+            "word": "пиррихой",
+            "lemma": "пирриха",
+            "pos": "NOUN",
+            "gram": "ins_sg"
+        },
+        {
+            "word": "автостопах",
+            "lemma": "автостоп",
+            "pos": "NOUN",
+            "gram": "prep_pl"
+        },
+        {
+            "word": "распляшемся",
+            "lemma": "расплясаться",
+            "pos": "VERB",
+            "gram": "1p"
+        },
+        {
+            "word": "этилдихлорфосфины",
+            "lemma": "этилдихлорфосфин",
+            "pos": "NOUN",
+            "gram": "acc_pl"
+        },
+        {
+            "word": "шалфейном",
+            "lemma": "шалфейный",
+            "pos": "ADJ",
+            "gram": "prep_sg_m"
+        },
+        {
+            "word": "ристаешь",
+            "lemma": "ристать",
+            "pos": "VERB",
+            "gram": "2s"
+        },
+        {
+            "word": "дриппингов",
+            "lemma": "дриппинг",
+            "pos": "NOUN",
+            "gram": "gen_pl"
+        },
+        {
+            "word": "платообразную",
+            "lemma": "платообразный",
+            "pos": "ADJ",
+            "gram": "acc_sg_f"
+        },
+        {
+            "word": "клуби",
+            "lemma": "клубить",
+            "pos": "VERB",
+            "gram": "imper_sg"
+        },
+        {
+            "word": "желудочковым",
+            "lemma": "желудочковый",
+            "pos": "ADJ",
+            "gram": "dat_pl"
+        },
+        {
+            "word": "вазописи",
+            "lemma": "вазопись",
+            "pos": "NOUN",
+            "gram": "acc_pl"
+        },
+        {
+            "word": "рассучило",
+            "lemma": "рассучить",
+            "pos": "VERB",
+            "gram": "past_n"
+        },
+        {
+            "word": "мэрилендке",
+            "lemma": "мэрилендка",
+            "pos": "NOUN",
+            "gram": "dat_sg"
+        },
+        {
+            "word": "раструбов",
+            "lemma": "раструб",
+            "pos": "NOUN",
+            "gram": "gen_pl"
+        },
+        {
+            "word": "переморожу",
+            "lemma": "переморозить",
+            "pos": "VERB",
+            "gram": "1s"
+        },
+        {
+            "word": "бокс-офисами",
+            "lemma": "бокс-офис",
+            "pos": "NOUN",
+            "gram": "ins_pl"
+        },
+        {
+            "word": "заметанием",
+            "lemma": "заметание",
+            "pos": "NOUN",
+            "gram": "ins_sg"
+        },
+        {
+            "word": "неприязненностях",
+            "lemma": "неприязненность",
+            "pos": "NOUN",
+            "gram": "prep_pl"
+        },
+        {
+            "word": "рваным",
+            "lemma": "рваный",
+            "pos": "ADJ",
+            "gram": "ins_sg_m"
+        },
+        {
+            "word": "интернациональности",
+            "lemma": "интернациональность",
+            "pos": "NOUN",
+            "gram": "prep_sg"
+        },
+        {
+            "word": "запхай",
+            "lemma": "запхать",
+            "pos": "VERB",
+            "gram": "imper_sg"
+        },
+        {
+            "word": "распашное",
+            "lemma": "распашной",
+            "pos": "ADJ",
+            "gram": "nom_sg_n"
+        },
+        {
+            "word": "овцеводств",
+            "lemma": "овцеводство",
+            "pos": "NOUN",
+            "gram": "gen_pl"
+        },
+        {
+            "word": "вскапывании",
+            "lemma": "вскапывание",
+            "pos": "NOUN",
+            "gram": "prep_sg"
+        },
+        {
+            "word": "масконами",
+            "lemma": "маскон",
+            "pos": "NOUN",
+            "gram": "ins_pl"
+        },
+        {
+            "word": "шалинском",
+            "lemma": "шалинский",
+            "pos": "ADJ",
+            "gram": "prep_sg_n"
+        },
+        {
+            "word": "несыпучие",
+            "lemma": "несыпучий",
+            "pos": "ADJ",
+            "gram": "acc_pl"
+        },
+        {
+            "word": "шлейфную",
+            "lemma": "шлейфный",
+            "pos": "ADJ",
+            "gram": "acc_sg_f"
+        },
+        {
+            "word": "приостываете",
+            "lemma": "приостывать",
+            "pos": "VERB",
+            "gram": "2p"
+        },
+        {
+            "word": "формуешь",
+            "lemma": "формовать",
+            "pos": "VERB",
+            "gram": "2s"
+        },
+        {
+            "word": "взгреваются",
+            "lemma": "взгреваться",
+            "pos": "VERB",
+            "gram": "3p"
+        },
+        {
+            "word": "пожизненной",
+            "lemma": "пожизненный",
+            "pos": "ADJ",
+            "gram": "dat_sg_f"
+        },
+        {
+            "word": "пуантилизма",
+            "lemma": "пуантилизм",
+            "pos": "NOUN",
+            "gram": "gen_sg"
+        },
+        {
+            "word": "кардиопульмональному",
+            "lemma": "кардиопульмональный",
+            "pos": "ADJ",
+            "gram": "dat_sg_n"
+        },
+        {
+            "word": "телеспектроскопом",
+            "lemma": "телеспектроскоп",
+            "pos": "NOUN",
+            "gram": "ins_sg"
+        },
+        {
+            "word": "оттушёвывалась",
+            "lemma": "оттушёвываться",
+            "pos": "VERB",
+            "gram": "past_f"
+        },
+        {
+            "word": "читте",
+            "lemma": "читта",
+            "pos": "NOUN",
+            "gram": "prep_sg"
+        },
+        {
+            "word": "многосигнального",
+            "lemma": "многосигнальный",
+            "pos": "ADJ",
+            "gram": "gen_sg_n"
+        },
+        {
+            "word": "замирали",
+            "lemma": "замирать",
+            "pos": "VERB",
+            "gram": "past_pl"
+        },
+        {
+            "word": "бакунинской",
+            "lemma": "бакунинский",
+            "pos": "ADJ",
+            "gram": "ins_sg_f"
+        },
+        {
+            "word": "диалектов",
+            "lemma": "диалект",
+            "pos": "NOUN",
+            "gram": "gen_pl"
+        },
+        {
+            "word": "конспектируетесь",
+            "lemma": "конспектироваться",
+            "pos": "VERB",
+            "gram": "2p"
+        },
+        {
+            "word": "висцинами",
+            "lemma": "висцин",
+            "pos": "NOUN",
+            "gram": "ins_pl"
+        },
+        {
+            "word": "скромницей",
+            "lemma": "скромница",
+            "pos": "NOUN",
+            "gram": "ins_sg"
+        },
+        {
+            "word": "переупаковывает",
+            "lemma": "переупаковывать",
+            "pos": "VERB",
+            "gram": "3s"
+        },
+        {
+            "word": "зачернейте",
+            "lemma": "зачернеть",
+            "pos": "VERB",
+            "gram": "imper_pl"
+        },
+        {
+            "word": "новолатинском",
+            "lemma": "новолатинский",
+            "pos": "ADJ",
+            "gram": "prep_sg_m"
+        },
+        {
+            "word": "аргироидам",
+            "lemma": "аргироид",
+            "pos": "NOUN",
+            "gram": "dat_pl"
+        }
+    ],
+    "unknown": [
+        {
+            "word": "полицащиками",
+            "lemma": "полицащик",
+            "pos": "NOUN"
+        },
+        {
+            "word": "геомашниками",
+            "lemma": "геомашник",
+            "pos": "NOUN"
+        },
+        {
+            "word": "жантемирчиками",
+            "lemma": "жантемирчик",
+            "pos": "NOUN"
+        },
+        {
+            "word": "амперметрщиками",
+            "lemma": "амперметрщик",
+            "pos": "NOUN"
+        },
+        {
+            "word": "инокниками",
+            "lemma": "инокник",
+            "pos": "NOUN"
+        },
+        {
+            "word": "негоциантчиками",
+            "lemma": "негоциантчик",
+            "pos": "NOUN"
+        },
+        {
+            "word": "облизбиркомщиками",
+            "lemma": "облизбиркомщик",
+            "pos": "NOUN"
+        },
+        {
+            "word": "аргаяшниками",
+            "lemma": "аргаяшник",
+            "pos": "NOUN"
+        },
+        {
+            "word": "киточиками",
+            "lemma": "киточик",
+            "pos": "NOUN"
+        },
+        {
+            "word": "ладанникщиками",
+            "lemma": "ладанникщик",
+            "pos": "NOUN"
+        },
+        {
+            "word": "абдул-мажидниками",
+            "lemma": "абдул-мажидник",
+            "pos": "NOUN"
+        },
+        {
+            "word": "янисчиками",
+            "lemma": "янисчик",
+            "pos": "NOUN"
+        },
+        {
+            "word": "атабекщиками",
+            "lemma": "атабекщик",
+            "pos": "NOUN"
+        },
+        {
+            "word": "совдепниками",
+            "lemma": "совдепник",
+            "pos": "NOUN"
+        },
+        {
+            "word": "сгустителчиками",
+            "lemma": "сгустителчик",
+            "pos": "NOUN"
+        },
+        {
+            "word": "фаунистщиками",
+            "lemma": "фаунистщик",
+            "pos": "NOUN"
+        },
+        {
+            "word": "шарипниками",
+            "lemma": "шарипник",
+            "pos": "NOUN"
+        },
+        {
+            "word": "дюпренчиками",
+            "lemma": "дюпренчик",
+            "pos": "NOUN"
+        },
+        {
+            "word": "йоркщиками",
+            "lemma": "йоркщик",
+            "pos": "NOUN"
+        },
+        {
+            "word": "кристиансаннниками",
+            "lemma": "кристиансаннник",
+            "pos": "NOUN"
+        },
+        {
+            "word": "автокатализчиками",
+            "lemma": "автокатализчик",
+            "pos": "NOUN"
+        },
+        {
+            "word": "матросщиками",
+            "lemma": "матросщик",
+            "pos": "NOUN"
+        },
+        {
+            "word": "иракниками",
+            "lemma": "иракник",
+            "pos": "NOUN"
+        },
+        {
+            "word": "зерноскладчиками",
+            "lemma": "зерноскладчик",
+            "pos": "NOUN"
+        },
+        {
+            "word": "рифадщиками",
+            "lemma": "рифадщик",
+            "pos": "NOUN"
+        },
+        {
+            "word": "коштниками",
+            "lemma": "коштник",
+            "pos": "NOUN"
+        },
+        {
+            "word": "шапирографчиками",
+            "lemma": "шапирографчик",
+            "pos": "NOUN"
+        },
+        {
+            "word": "марджанбулакщиками",
+            "lemma": "марджанбулакщик",
+            "pos": "NOUN"
+        },
+        {
+            "word": "аурелиниками",
+            "lemma": "аурелиник",
+            "pos": "NOUN"
+        },
+        {
+            "word": "англоманчиками",
+            "lemma": "англоманчик",
+            "pos": "NOUN"
+        },
+        {
+            "word": "арэнщиками",
+            "lemma": "арэнщик",
+            "pos": "NOUN"
+        },
+        {
+            "word": "интаугниками",
+            "lemma": "интаугник",
+            "pos": "NOUN"
+        },
+        {
+            "word": "кавказчиками",
+            "lemma": "кавказчик",
+            "pos": "NOUN"
+        },
+        {
+            "word": "аккакищиками",
+            "lemma": "аккакищик",
+            "pos": "NOUN"
+        },
+        {
+            "word": "клённиками",
+            "lemma": "клённик",
+            "pos": "NOUN"
+        },
+        {
+            "word": "афганистанчиками",
+            "lemma": "афганистанчик",
+            "pos": "NOUN"
+        },
+        {
+            "word": "аммонитщиками",
+            "lemma": "аммонитщик",
+            "pos": "NOUN"
+        },
+        {
+            "word": "аскохитозниками",
+            "lemma": "аскохитозник",
+            "pos": "NOUN"
+        },
+        {
+            "word": "глаукофанчиками",
+            "lemma": "глаукофанчик",
+            "pos": "NOUN"
+        },
+        {
+            "word": "робинщиками",
+            "lemma": "робинщик",
+            "pos": "NOUN"
+        },
+        {
+            "word": "ладиниками",
+            "lemma": "ладиник",
+            "pos": "NOUN"
+        },
+        {
+            "word": "дальинфондчиками",
+            "lemma": "дальинфондчик",
+            "pos": "NOUN"
+        },
+        {
+            "word": "прошивальщикщиками",
+            "lemma": "прошивальщикщик",
+            "pos": "NOUN"
+        },
+        {
+            "word": "горкомниками",
+            "lemma": "горкомник",
+            "pos": "NOUN"
+        },
+        {
+            "word": "приводчикчиками",
+            "lemma": "приводчикчик",
+            "pos": "NOUN"
+        },
+        {
+            "word": "данилщиками",
+            "lemma": "данилщик",
+            "pos": "NOUN"
+        },
+        {
+            "word": "чизкейкниками",
+            "lemma": "чизкейкник",
+            "pos": "NOUN"
+        },
+        {
+            "word": "склейщикчиками",
+            "lemma": "склейщикчик",
+            "pos": "NOUN"
+        },
+        {
+            "word": "грызунщиками",
+            "lemma": "грызунщик",
+            "pos": "NOUN"
+        },
+        {
+            "word": "иммигрантниками",
+            "lemma": "иммигрантник",
+            "pos": "NOUN"
+        },
+        {
+            "word": "вагранщикчиками",
+            "lemma": "вагранщикчик",
+            "pos": "NOUN"
+        },
+        {
+            "word": "анемоскопщиками",
+            "lemma": "анемоскопщик",
+            "pos": "NOUN"
+        },
+        {
+            "word": "гониометрниками",
+            "lemma": "гониометрник",
+            "pos": "NOUN"
+        },
+        {
+            "word": "протезистчиками",
+            "lemma": "протезистчик",
+            "pos": "NOUN"
+        },
+        {
+            "word": "бережщиками",
+            "lemma": "бережщик",
+            "pos": "NOUN"
+        },
+        {
+            "word": "штаб-магазинниками",
+            "lemma": "штаб-магазинник",
+            "pos": "NOUN"
+        },
+        {
+            "word": "контаминантчиками",
+            "lemma": "контаминантчик",
+            "pos": "NOUN"
+        },
+        {
+            "word": "саровщиками",
+            "lemma": "саровщик",
+            "pos": "NOUN"
+        },
+        {
+            "word": "арбакниками",
+            "lemma": "арбакник",
+            "pos": "NOUN"
+        },
+        {
+            "word": "алчиками",
+            "lemma": "алчик",
+            "pos": "NOUN"
+        },
+        {
+            "word": "хуссейнщиками",
+            "lemma": "хуссейнщик",
+            "pos": "NOUN"
+        },
+        {
+            "word": "гилимханниками",
+            "lemma": "гилимханник",
+            "pos": "NOUN"
+        },
+        {
+            "word": "наваринчиками",
+            "lemma": "наваринчик",
+            "pos": "NOUN"
+        },
+        {
+            "word": "багщиками",
+            "lemma": "багщик",
+            "pos": "NOUN"
+        },
+        {
+            "word": "десятскниками",
+            "lemma": "десятскник",
+            "pos": "NOUN"
+        },
+        {
+            "word": "делавэрчиками",
+            "lemma": "делавэрчик",
+            "pos": "NOUN"
+        },
+        {
+            "word": "подкастщиками",
+            "lemma": "подкастщик",
+            "pos": "NOUN"
+        },
+        {
+            "word": "громобониками",
+            "lemma": "громобоник",
+            "pos": "NOUN"
+        },
+        {
+            "word": "марракешчиками",
+            "lemma": "марракешчик",
+            "pos": "NOUN"
+        },
+        {
+            "word": "сучильщикщиками",
+            "lemma": "сучильщикщик",
+            "pos": "NOUN"
+        },
+        {
+            "word": "чернобыльникниками",
+            "lemma": "чернобыльникник",
+            "pos": "NOUN"
+        },
+        {
+            "word": "бромантанчиками",
+            "lemma": "бромантанчик",
+            "pos": "NOUN"
+        },
+        {
+            "word": "бычищщиками",
+            "lemma": "бычищщик",
+            "pos": "NOUN"
+        },
+        {
+            "word": "шевиотниками",
+            "lemma": "шевиотник",
+            "pos": "NOUN"
+        },
+        {
+            "word": "дюралюминичиками",
+            "lemma": "дюралюминичик",
+            "pos": "NOUN"
+        },
+        {
+            "word": "композитщиками",
+            "lemma": "композитщик",
+            "pos": "NOUN"
+        },
+        {
+            "word": "блогерниками",
+            "lemma": "блогерник",
+            "pos": "NOUN"
+        },
+        {
+            "word": "микрофильмчиками",
+            "lemma": "микрофильмчик",
+            "pos": "NOUN"
+        },
+        {
+            "word": "пешеходщиками",
+            "lemma": "пешеходщик",
+            "pos": "NOUN"
+        },
+        {
+            "word": "титусниками",
+            "lemma": "титусник",
+            "pos": "NOUN"
+        },
+        {
+            "word": "росбалтчиками",
+            "lemma": "росбалтчик",
+            "pos": "NOUN"
+        },
+        {
+            "word": "фазилжанщиками",
+            "lemma": "фазилжанщик",
+            "pos": "NOUN"
+        },
+        {
+            "word": "полупродуктниками",
+            "lemma": "полупродуктник",
+            "pos": "NOUN"
+        },
+        {
+            "word": "фреончиками",
+            "lemma": "фреончик",
+            "pos": "NOUN"
+        },
+        {
+            "word": "нахрапщиками",
+            "lemma": "нахрапщик",
+            "pos": "NOUN"
+        },
+        {
+            "word": "цементитниками",
+            "lemma": "цементитник",
+            "pos": "NOUN"
+        },
+        {
+            "word": "нимоникчиками",
+            "lemma": "нимоникчик",
+            "pos": "NOUN"
+        },
+        {
+            "word": "вермонтщиками",
+            "lemma": "вермонтщик",
+            "pos": "NOUN"
+        },
+        {
+            "word": "коммунмонтажниками",
+            "lemma": "коммунмонтажник",
+            "pos": "NOUN"
+        },
+        {
+            "word": "элибекчиками",
+            "lemma": "элибекчик",
+            "pos": "NOUN"
+        },
+        {
+            "word": "стереографщиками",
+            "lemma": "стереографщик",
+            "pos": "NOUN"
+        },
+        {
+            "word": "синефилниками",
+            "lemma": "синефилник",
+            "pos": "NOUN"
+        },
+        {
+            "word": "электродвижчиками",
+            "lemma": "электродвижчик",
+            "pos": "NOUN"
+        },
+        {
+            "word": "антигерощиками",
+            "lemma": "антигерощик",
+            "pos": "NOUN"
+        },
+        {
+            "word": "ярыгниками",
+            "lemma": "ярыгник",
+            "pos": "NOUN"
+        },
+        {
+            "word": "октоплоидчиками",
+            "lemma": "октоплоидчик",
+            "pos": "NOUN"
+        },
+        {
+            "word": "фосфоритщиками",
+            "lemma": "фосфоритщик",
+            "pos": "NOUN"
+        },
+        {
+            "word": "органонниками",
+            "lemma": "органонник",
+            "pos": "NOUN"
+        },
+        {
+            "word": "сабаделчиками",
+            "lemma": "сабаделчик",
+            "pos": "NOUN"
+        },
+        {
+            "word": "подтёлщиками",
+            "lemma": "подтёлщик",
+            "pos": "NOUN"
+        }
+    ],
+    "typos": [
+        {
+            "word": "че",
+            "fixed": "что",
+            "kind": "colloquial"
+        },
+        {
+            "word": "чиво",
+            "fixed": "чего",
+            "kind": "colloquial"
+        },
+        {
+            "word": "чё",
+            "fixed": "что",
+            "kind": "colloquial"
+        },
+        {
+            "word": "дык",
+            "fixed": "так",
+            "kind": "colloquial"
+        },
+        {
+            "word": "хто",
+            "fixed": "кто",
+            "kind": "colloquial"
+        },
+        {
+            "word": "канеш",
+            "fixed": "конечно",
+            "kind": "colloquial"
+        },
+        {
+            "word": "конеш",
+            "fixed": "конечно",
+            "kind": "colloquial"
+        },
+        {
+            "word": "наверно",
+            "fixed": "наверное",
+            "kind": "colloquial"
+        },
+        {
+            "word": "ничо",
+            "fixed": "ничего",
+            "kind": "colloquial"
+        },
+        {
+            "word": "ничё",
+            "fixed": "ничего",
+            "kind": "colloquial"
+        },
+        {
+            "word": "щас",
+            "fixed": "сейчас",
+            "kind": "colloquial"
+        },
+        {
+            "word": "шо",
+            "fixed": "что",
+            "kind": "colloquial"
+        },
+        {
+            "word": "скока",
+            "fixed": "сколько",
+            "kind": "colloquial"
+        },
+        {
+            "word": "токо",
+            "fixed": "только",
+            "kind": "colloquial"
+        },
+        {
+            "word": "тута",
+            "fixed": "тут",
+            "kind": "colloquial"
+        },
+        {
+            "word": "ваще",
+            "fixed": "вообще",
+            "kind": "colloquial"
+        },
+        {
+            "word": "вообщем",
+            "fixed": "вообще",
+            "kind": "colloquial"
+        },
+        {
+            "word": "здрасьте",
+            "fixed": "здравствуйте",
+            "kind": "colloquial"
+        },
+        {
+            "word": "fdfkbhjdfnm",
+            "fixed": "авалировать",
+            "kind": "latin"
+        },
+        {
+            "word": "fdfkbhjdfnmcz",
+            "fixed": "авалироваться",
+            "kind": "latin"
+        },
+        {
+            "word": "fdfkbcn",
+            "fixed": "авалист",
+            "kind": "latin"
+        },
+        {
+            "word": "fdfkm",
+            "fixed": "аваль",
+            "kind": "latin"
+        },
+        {
+            "word": "fdfyufhl",
+            "fixed": "авангард",
+            "kind": "latin"
+        },
+        {
+            "word": "fdfyufhlbpv",
+            "fixed": "авангардизм",
+            "kind": "latin"
+        },
+        {
+            "word": "fdfyufhlbcn",
+            "fixed": "авангардист",
+            "kind": "latin"
+        },
+        {
+            "word": "fdfyufhlbcncrbq",
+            "fixed": "авангардистский",
+            "kind": "latin"
+        },
+        {
+            "word": "fdfyufhlysq",
+            "fixed": "авангардный",
+            "kind": "latin"
+        },
+        {
+            "word": "fdfypfk",
+            "fixed": "аванзал",
+            "kind": "latin"
+        },
+        {
+            "word": "fdfypfkmysq",
+            "fixed": "аванзальный",
+            "kind": "latin"
+        },
+        {
+            "word": "fdfyrfvthf",
+            "fixed": "аванкамера",
+            "kind": "latin"
+        },
+        {
+            "word": "fdfygjhn",
+            "fixed": "аванпорт",
+            "kind": "latin"
+        },
+        {
+            "word": "fdfygjcn",
+            "fixed": "аванпост",
+            "kind": "latin"
+        },
+        {
+            "word": "fdfygjcnysq",
+            "fixed": "аванпостный",
+            "kind": "latin"
+        },
+        {
+            "word": "fdfyghjtrn",
+            "fixed": "аванпроект",
+            "kind": "latin"
+        },
+        {
+            "word": "fdfyc",
+            "fixed": "аванс",
+            "kind": "latin"
+        },
+        {
+            "word": "fdfycbhjdfybt",
+            "fixed": "авансирование",
+            "kind": "latin"
+        },
+        {
+            "word": "fdfycbhjdfyysq",
+            "fixed": "авансированный",
+            "kind": "latin"
+        },
+        {
+            "word": "fdfycbhjdfnm",
+            "fixed": "авансировать",
+            "kind": "latin"
+        },
+        {
+            "word": "fdfycjdsq",
+            "fixed": "авансовый",
+            "kind": "latin"
+        },
+        {
+            "word": "fdfycwtyf",
+            "fixed": "авансцена",
+            "kind": "latin"
+        },
+        {
+            "word": "fdfhtw",
+            "fixed": "аварец",
+            "kind": "latin"
+        },
+        {
+            "word": "fdfhbqyjcnm",
+            "fixed": "аварийность",
+            "kind": "latin"
+        },
+        {
+            "word": "fdfhbqysq",
+            "fixed": "аварийный",
+            "kind": "latin"
+        },
+        {
+            "word": "fdfhbqobr",
+            "fixed": "аварийщик",
+            "kind": "latin"
+        },
+        {
+            "word": "fdfhbz",
+            "fixed": "авария",
+            "kind": "latin"
+        },
+        {
+            "word": "fdfhrf",
+            "fixed": "аварка",
+            "kind": "latin"
+        },
+        {
+            "word": "fdfhcrbq",
+            "fixed": "аварский",
+            "kind": "latin"
+        },
+        {
+            "word": "fdfcrekzhysq",
+            "fixed": "аваскулярный",
+            "kind": "latin"
+        },
+        {
+            "word": "fdfnfh",
+            "fixed": "аватар",
+            "kind": "latin"
+        },
+        {
+            "word": "fdfnfhf",
+            "fixed": "аватара",
+            "kind": "latin"
+        },
+        {
+            "word": "fdfxbycrbq",
+            "fixed": "авачинский",
+            "kind": "latin"
+        },
+        {
+            "word": "fdubtd",
+            "fixed": "авгиев",
+            "kind": "latin"
+        },
+        {
+            "word": "fdubn",
+            "fixed": "авгит",
+            "kind": "latin"
+        },
+        {
+            "word": "fdueh",
+            "fixed": "авгур",
+            "kind": "latin"
+        },
+        {
+            "word": "fduecn",
+            "fixed": "август",
+            "kind": "latin"
+        },
+        {
+            "word": "fduecntqibq",
+            "fixed": "августейший",
+            "kind": "latin"
+        },
+        {
+            "word": "fduecnbytw",
+            "fixed": "августинец",
+            "kind": "latin"
+        },
+        {
+            "word": "fduecnbybfycrbq",
+            "fixed": "августинианский",
+            "kind": "latin"
+        },
+        {
+            "word": "fduecnbyjdcrbq",
+            "fixed": "августиновский",
+            "kind": "latin"
+        },
+        {
+            "word": "fduecnbycrbq",
+            "fixed": "августинский",
+            "kind": "latin"
+        },
+        {
+            "word": "fduecnjdcrbq",
+            "fixed": "августовский",
+            "kind": "latin"
+        },
+        {
+            "word": "fdlttdcrbq",
+            "fixed": "авдеевский",
+            "kind": "latin"
+        },
+        {
+            "word": "fdljnrf",
+            "fixed": "авдотка",
+            "kind": "latin"
+        },
+        {
+            "word": "fdthhjbcncrbq",
+            "fixed": "аверроистский",
+            "kind": "latin"
+        },
+        {
+            "word": "fdthc",
+            "fixed": "аверс",
+            "kind": "latin"
+        },
+        {
+            "word": "fdtcnbqcrbq",
+            "fixed": "авестийский",
+            "kind": "latin"
+        },
+        {
+            "word": "fdpzycrbq",
+            "fixed": "авзянский",
+            "kind": "latin"
+        },
+        {
+            "word": "fdbffdnjnhfycgjhnysq",
+            "fixed": "авиаавтотранспортный",
+            "kind": "latin"
+        },
+        {
+            "word": "а-еонто",
+            "fixed": "а-конто",
+            "kind": "keyboard"
+        },
+        {
+            "word": "абагайтуйсеий",
+            "fixed": "абагайтуйский",
+            "kind": "keyboard"
+        },
+        {
+            "word": "абагурсеий",
+            "fixed": "абагурский",
+            "kind": "keyboard"
+        },
+        {
+            "word": "абажурчие",
+            "fixed": "абажурчик",
+            "kind": "keyboard"
+        },
+        {
+            "word": "абазинеа",
+            "fixed": "абазинка",
+            "kind": "keyboard"
+        },
+        {
+            "word": "абазинсеий",
+            "fixed": "абазинский",
+            "kind": "keyboard"
+        },
+        {
+            "word": "абайсеий",
+            "fixed": "абайский",
+            "kind": "keyboard"
+        },
+        {
+            "word": "абаеа",
+            "fixed": "абака",
+            "kind": "keyboard"
+        },
+        {
+            "word": "абансеий",
+            "fixed": "абанский",
+            "kind": "keyboard"
+        },
+        {
+            "word": "абатсеий",
+            "fixed": "абатский",
+            "kind": "keyboard"
+        },
+        {
+            "word": "аббатсеий",
+            "fixed": "аббатский",
+            "kind": "keyboard"
+        },
+        {
+            "word": "абдиеация",
+            "fixed": "абдикация",
+            "kind": "keyboard"
+        },
+        {
+            "word": "абдуетор",
+            "fixed": "абдуктор",
+            "kind": "keyboard"
+        },
+        {
+            "word": "абдуеция",
+            "fixed": "абдукция",
+            "kind": "keyboard"
+        },
+        {
+            "word": "абдулинсеий",
+            "fixed": "абдулинский",
+            "kind": "keyboard"
+        },
+        {
+            "word": "абиджанеа",
+            "fixed": "абиджанка",
+            "kind": "keyboard"
+        },
+        {
+            "word": "абинсеий",
+            "fixed": "абинский",
+            "kind": "keyboard"
+        },
+        {
+            "word": "абиссинеа",
+            "fixed": "абиссинка",
+            "kind": "keyboard"
+        },
+        {
+            "word": "абиссинсеий",
+            "fixed": "абиссинский",
+            "kind": "keyboard"
+        },
+        {
+            "word": "аблаетировать",
+            "fixed": "аблактировать",
+            "kind": "keyboard"
+        },
+        {
+            "word": "абламсеий",
+            "fixed": "абламский",
+            "kind": "keyboard"
+        },
+        {
+            "word": "аболиционистсеий",
+            "fixed": "аболиционистский",
+            "kind": "keyboard"
+        },
+        {
+            "word": "абраеадабра",
+            "fixed": "абракадабра",
+            "kind": "keyboard"
+        },
+        {
+            "word": "абрамовсеий",
+            "fixed": "абрамовский",
+            "kind": "keyboard"
+        },
+        {
+            "word": "абрамсеий",
+            "fixed": "абрамский",
+            "kind": "keyboard"
+        },
+        {
+            "word": "абриеос",
+            "fixed": "абрикос",
+            "kind": "keyboard"
+        },
+        {
+            "word": "абриеотин",
+            "fixed": "абрикотин",
+            "kind": "keyboard"
+        },
+        {
+            "word": "абросимсеий",
+            "fixed": "абросимский",
+            "kind": "keyboard"
+        },
+        {
+            "word": "абруццеий",
+            "fixed": "абруццкий",
+            "kind": "keyboard"
+        },
+        {
+            "word": "абсолютистсеий",
+            "fixed": "абсолютистский",
+            "kind": "keyboard"
+        },
+        {
+            "word": "абстрает",
+            "fixed": "абстракт",
+            "kind": "keyboard"
+        },
+        {
+            "word": "абстраетность",
+            "fixed": "абстрактность",
+            "kind": "keyboard"
+        },
+        {
+            "word": "абстраеционизм",
+            "fixed": "абстракционизм",
+            "kind": "keyboard"
+        },
+        {
+            "word": "абстраеционист",
+            "fixed": "абстракционист",
+            "kind": "keyboard"
+        },
+        {
+            "word": "абстраеция",
+            "fixed": "абстракция",
+            "kind": "keyboard"
+        },
+        {
+            "word": "абсурдистсеий",
+            "fixed": "абсурдистский",
+            "kind": "keyboard"
+        },
+        {
+            "word": "абудабийеа",
+            "fixed": "абудабийка",
+            "kind": "keyboard"
+        },
+        {
+            "word": "абхазеа",
+            "fixed": "абхазка",
+            "kind": "keyboard"
+        },
+        {
+            "word": "абхазсеий",
+            "fixed": "абхазский",
+            "kind": "keyboard"
+        },
+        {
+            "word": "абыйсеий",
+            "fixed": "абыйский",
+            "kind": "keyboard"
+        },
+        {
+            "word": "авангардистсеий",
+            "fixed": "авангардистский",
+            "kind": "keyboard"
+        },
+        {
+            "word": "зделать",
+            "fixed": "сделать",
+            "kind": "sound"
+        },
+        {
+            "word": "зделаться",
+            "fixed": "сделаться",
+            "kind": "sound"
+        },
+        {
+            "word": "а-озь",
+            "fixed": "а-ось",
+            "kind": "sound"
+        },
+        {
+            "word": "аахензкий",
+            "fixed": "аахенский",
+            "kind": "sound"
+        },
+        {
+            "word": "абабковзкий",
+            "fixed": "абабковский",
+            "kind": "sound"
+        },
+        {
+            "word": "абагайтуйзкий",
+            "fixed": "абагайтуйский",
+            "kind": "sound"
+        },
+        {
+            "word": "абагурзкий",
+            "fixed": "абагурский",
+            "kind": "sound"
+        },
+        {
+            "word": "абайзкий",
+            "fixed": "абайский",
+            "kind": "sound"
+        },
+        {
+            "word": "абакановзкий",
+            "fixed": "абакановский",
+            "kind": "sound"
+        },
+        {
+            "word": "абаканзкий",
+            "fixed": "абаканский",
+            "kind": "sound"
+        },
+        {
+            "word": "абакумовзкий",
+            "fixed": "абакумовский",
+            "kind": "sound"
+        },
+        {
+            "word": "абалаковзкий",
+            "fixed": "абалаковский",
+            "kind": "sound"
+        },
+        {
+            "word": "абанзкий",
+            "fixed": "абанский",
+            "kind": "sound"
+        },
+        {
+            "word": "абатзкий",
+            "fixed": "абатский",
+            "kind": "sound"
+        },
+        {
+            "word": "абашевзкий",
+            "fixed": "абашевский",
+            "kind": "sound"
+        },
+        {
+            "word": "аббакумовзкий",
+            "fixed": "аббакумовский",
+            "kind": "sound"
+        },
+        {
+            "word": "аббатиза",
+            "fixed": "аббатиса",
+            "kind": "sound"
+        },
+        {
+            "word": "аббатзкий",
+            "fixed": "аббатский",
+            "kind": "sound"
+        },
+        {
+            "word": "аббатзтво",
+            "fixed": "аббатство",
+            "kind": "sound"
+        },
+        {
+            "word": "абдулинзкий",
+            "fixed": "абдулинский",
+            "kind": "sound"
+        },
+        {
+            "word": "абинзкий",
+            "fixed": "абинский",
+            "kind": "sound"
+        },
+        {
+            "word": "абиотичезкий",
+            "fixed": "абиотический",
+            "kind": "sound"
+        },
+        {
+            "word": "абитуриентзкий",
+            "fixed": "абитуриентский",
+            "kind": "sound"
+        },
+        {
+            "word": "абламзкий",
+            "fixed": "абламский",
+            "kind": "sound"
+        },
+        {
+            "word": "аболиционизт",
+            "fixed": "аболиционист",
+            "kind": "sound"
+        },
+        {
+            "word": "абонентзкий",
+            "fixed": "абонентский",
+            "kind": "sound"
+        },
+        {
+            "word": "абонироватьзя",
+            "fixed": "абонироваться",
+            "kind": "sound"
+        },
+        {
+            "word": "аборигензкий",
+            "fixed": "аборигенский",
+            "kind": "sound"
+        },
+        {
+            "word": "абрамовзкий",
+            "fixed": "абрамовский",
+            "kind": "sound"
+        },
+        {
+            "word": "абрамзкий",
+            "fixed": "абрамский",
+            "kind": "sound"
+        },
+        {
+            "word": "абрамцевзкий",
+            "fixed": "абрамцевский",
+            "kind": "sound"
+        },
+        {
+            "word": "абрикоз",
+            "fixed": "абрикос",
+            "kind": "sound"
+        },
+        {
+            "word": "абрикозовка",
+            "fixed": "абрикосовка",
+            "kind": "sound"
+        },
+        {
+            "word": "абриз",
+            "fixed": "абрис",
+            "kind": "sound"
+        },
+        {
+            "word": "абзент",
+            "fixed": "абсент",
+            "kind": "sound"
+        },
+        {
+            "word": "абзида",
+            "fixed": "абсида",
+            "kind": "sound"
+        },
+        {
+            "word": "абзолют",
+            "fixed": "абсолют",
+            "kind": "sound"
+        },
+        {
+            "word": "абзолютив",
+            "fixed": "абсолютив",
+            "kind": "sound"
+        },
+        {
+            "word": "абзолюция",
+            "fixed": "абсолюция",
+            "kind": "sound"
+        },
+        {
+            "word": "абзорбент",
+            "fixed": "абсорбент",
+            "kind": "sound"
+        },
+        {
+            "word": "абзорбер",
+            "fixed": "абсорбер",
+            "kind": "sound"
+        }
+    ]
+}

@@ -1,0 +1,111 @@
+@ mind_logic.php
+F1 lg_norm s:str -> str ; логическое выражение словами и значками → знаки: ! не, & и, | или, ^ исключающее или, > следует, = равносильно; переменные — заглавные буквы
+  t = " " + s.replace("¬", " не ").replace("∧", " и ").replace("∨", " или ").replace("⊕", " xor ").replace("<->", "=").replace("<=>", "=").replace("↔", "=").replace("≡", "=").replace("->", ">").replace("=>", ">").replace("→", ">").replace("(", " ( ").replace(")", " ) ") + " "
+  for p in [[" не ", " ! "], [" НЕ ", " ! "], [" и ", " & "], [" И ", " & "], [" или ", " | "], [" ИЛИ ", " | "], [" xor ", " ^ "], [" XOR ", " ^ "], [" следует ", " > "], [" влечет ", " > "], [" влечёт ", " > "], [" равносильно ", " = "], [" and ", " & "], [" or ", " | "], [" not ", " ! "], [" AND ", " & "], [" OR ", " | "], [" NOT ", " ! "]] {
+  for i in 0..4 { t = t.replace(str(p[0]), str(p[1])) }
+  }
+  return t.replace(" ", "").replace("&&", "&").replace("||", "|").replace("~", "!")
+T F1("A и (B или не C)") = "A&(B|!C)"
+F2 lg_rpn e:str -> list ; разбор с приоритетами (сортировочная станция): ! выше &, & выше | и ^, затем >, затем =; ! и > — правые
+  pr = {"!": 5, "&": 4, "|": 3, "^": 3, ">": 2, "=": 1}
+  out = []
+  ops = []
+  for i in 0..e.len {
+  c = e.slice(i, i + 1)
+  if regex_find("[A-ZА-ЯЁ01]", c) != "" { out.push(c) } else {
+  if c == "(" { ops.push(c) } else {
+  if c == ")" {
+  while ops.len > 0 and str(ops[ops.len - 1]) != "(" { out.push(str(ops.pop())) }
+  if ops.len > 0 { ops.pop() }
+  } else {
+  if pr.has(c) {
+  while ops.len > 0 and str(ops[ops.len - 1]) != "(" and c != "!" and (int(pr[str(ops[ops.len - 1])]) > int(pr[c]) or (int(pr[str(ops[ops.len - 1])]) == int(pr[c]) and c != ">")) { out.push(str(ops.pop())) }
+  ops.push(c)
+  } else { return [] }
+  }
+  }
+  }
+  }
+  while ops.len > 0 {
+  o = str(ops.pop())
+  if o == "(" { return [] }
+  out.push(o)
+  }
+  return out
+T F2("A&(B|!C)") = ["A", "B", "C", "!", "|", "&"]
+F3 lg_eval rpn:list val:map -> int ; значение по набору (1 — истина, 0 — ложь); ошибка разбора — -1
+  st = []
+  for x in rpn {
+  c = str(x)
+  if c == "!" {
+  if st.len < 1 { return -1 }
+  st.push(1 - int(st.pop()))
+  } else {
+  if regex_find("^[&|^>=]$", c) != "" {
+  if st.len < 2 { return -1 }
+  b = int(st.pop())
+  a = int(st.pop())
+  r = 0
+  if c == "&" and a == 1 and b == 1 { r = 1 }
+  if c == "|" and (a == 1 or b == 1) { r = 1 }
+  if c == "^" and a != b { r = 1 }
+  if c == ">" and (a == 0 or b == 1) { r = 1 }
+  if c == "=" and a == b { r = 1 }
+  st.push(r)
+  } else {
+  if c == "1" or c == "0" { st.push(int(c)) } else { st.push(int(val.get_or(c, 0))) }
+  }
+  }
+  }
+  if st.len != 1 { return -1 }
+  return int(st[0])
+T F3(["A", "B", "&"], {A: 1, B: 0}) = 0
+F4 lg_table e0:str -> str ; таблица истинности (до 5 переменных) и вид формулы: тождественно истинна, противоречие или выполнима; совершенная ДНФ, если строк-истин немного
+  e = F1(e0)
+  rpn = F2(e)
+  if rpn.len == 0 { return "" }
+  vs = []
+  for x in rpn {
+  if regex_find("^[A-ZА-ЯЁ]$", str(x)) != "" and vs.join("").index(str(x)) < 0 { vs.push(str(x)) }
+  }
+  vs.sort()
+  if vs.len == 0 or vs.len > 5 { return "" }
+  sep = "|"
+  for i in 0..vs.len + 1 { sep = sep + " --- |" }
+  rows = ["| " + vs.join(" | ") + " | F |", sep]
+  n = 1
+  for i in 0..vs.len { n = n * 2 }
+  ones = 0
+  dnf = []
+  for k in 0..n {
+  val = {}
+  cells = []
+  lit = []
+  for i in 0..vs.len {
+  pw = 1
+  for j in 0..vs.len - 1 - i { pw = pw * 2 }
+  bit = int(k / pw) % 2
+  val[str(vs[i])] = bit
+  cells.push(str(bit))
+  if bit == 1 { lit.push(str(vs[i])) } else { lit.push("¬" + str(vs[i])) }
+  }
+  r = F3(rpn, val)
+  if r < 0 { return "" }
+  ones = ones + r
+  if r == 1 { dnf.push("(" + lit.join("∧") + ")") }
+  rows.push("| " + cells.join(" | ") + " | " + str(r) + " |")
+  }
+  kind = "выполнима: истинна в " + str(ones) + " из " + str(n) + " строк"
+  if ones == n { kind = "тождественно истинна (тавтология)" }
+  if ones == 0 { kind = "противоречие: ложна всегда" }
+  s = "Таблица истинности " + e + ":\n" + rows.join("\n") + "\nФормула " + kind + "."
+  if ones > 0 and ones < n and ones <= 4 { s = s + "\nСовершенная ДНФ: " + dnf.join(" ∨ ") + "." }
+  return s
+T F4("A или не A") = "Таблица истинности A|!A:\n| A | F |\n| --- | --- |\n| 0 | 1 |\n| 1 | 1 |\nФормула тождественно истинна (тавтология)."
+F5 m_logic ctx:map -> map ; модуль мышления стадии reply (логика перебором всех наборов — точно, без угадывания): «таблица истинности: …», «является ли тавтологией …», «упрости / проверь формулу …»
+  t = str(ctx.get_or("text", ""))
+  m = regex_find("(?i)^(построй |составь |дай )?(таблиц[а-я]* истинности|является ли тавтологией|тавтология ли|проверь формулу|логическая формула)( для)?[:,]? ", t)
+  if m == "" { return {} }
+  r = F4(t.slice(m.len, t.len).replace("?", "").trim())
+  if r == "" { return {reply: "Формулу не разобрала: переменные — заглавные буквы, связки — не, и, или, xor, →, ↔, скобки.", note: "логика: не разобрана"} }
+  return {reply: r, note: "логика"}

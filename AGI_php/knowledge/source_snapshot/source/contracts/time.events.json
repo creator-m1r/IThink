@@ -1,0 +1,36 @@
+{
+ "name": "time.events",
+ "version": 1,
+ "provider": "коннектор системы событий (file, cmd): Rita/kb/connectors/events/*.json, внешняя команда",
+ "consumers": [
+  "RitaEventSystems (подключение системы событий к шкале времени)",
+  "время"
+ ],
+ "about": "Система событий от коннектора: события с записью «когда» (или точными годами from, to), понятием, областями, заметкой, причинами. Подключённое живёт только в памяти хода мышления (П-246).",
+ "shape": {
+  "type": "object",
+  "optional": ["system", "source"],
+  "fields": {
+   "system": {"type": "string"},
+   "source": {"type": "string"},
+   "events": {
+    "type": "list",
+    "items": {
+     "type": "object",
+     "optional": ["from", "to", "concept", "domains", "note", "causes", "source"],
+     "fields": {
+      "id": {"type": "string"},
+      "when": {"type": "string"},
+      "from": {"type": "int"},
+      "to": {"type": "int"},
+      "concept": {"type": "string"},
+      "domains": {"type": "list"},
+      "note": {"type": "string"},
+      "causes": {"type": "list"},
+      "source": {"type": "string"}
+     }
+    }
+   }
+  }
+ }
+}

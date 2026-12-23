@@ -1,0 +1,367 @@
+@ ds_model.php
+F1 ds_cfg out:str -> map ; настройки модели из SQL (ds_config в out/ds.sqlite): устройство сети — данные, алгоритм их только читает
+  m = {}
+  for r in db_query(db_open(out + "/ds.sqlite"), "SELECT k, v FROM ds_config", []) {
+  m[str(r["k"])] = json_decode(str(r["v"]))
+  }
+  return m
+F2 ds_values_of out:str name:str -> list ; значения без входов (нормировка, поправка маршрутизатора) из базы знаний: часть → её база → ds_value
+  cat = db_query(db_open(out + "/ds.sqlite"), "SELECT db, dtype FROM ds_part WHERE name = ?", [name])
+  r = db_query(db_open(out + "/" + str(cat[0]["db"])), "SELECT data FROM ds_value WHERE name = ?", [name])
+  if str(cat[0]["dtype"]) == "F32" { return f32_floats(str(r[0]["data"])) }
+  return bf16_floats(str(r[0]["data"]))
+F3 ds_fp8_table -> list ; 256 значений FP8 E4M3: знак, порядок 4 бита со смещением 7, мантисса 3 бита; 0x7F и 0xFF — не число (0)
+  tab = []
+  for code in 0..256 {
+  sign = 1.0
+  if code >= 128 { sign = -1.0 }
+  ex = (code // 8) % 16
+  man = code % 8
+  val = sign * (1.0 + man / 8.0) * pow2(ex - 7)
+  if ex == 0 { val = sign * (man / 8.0) * pow2(-6) }
+  if ex == 15 and man == 7 { val = 0.0 }
+  tab.push(val)
+  }
+  return tab
+F4 ds_fire out:str part:str xs:list tab:list -> list ; работа всех нейронов части над векторами X: каждый нейрон — Σ вход·значение (FP8 по таблице × множитель своего блока 128 входов, или BF16), его итог — в свою ячейку выхода
+  cat = db_query(db_open(out + "/ds.sqlite"), "SELECT db, dtype, inputs FROM ds_part WHERE name = ?", [part])
+  cols = int(cat[0]["inputs"])
+  fp8 = str(cat[0]["dtype"]) == "F8_E4M3"
+  ys = []
+  for t in 0..xs.len { ys.push([]) }
+  nb = (cols + 127) // 128
+  for r in db_query(db_open(out + "/" + str(cat[0]["db"])), "SELECT w, s FROM ds_neuron WHERE part = ? ORDER BY idx", [part]) {
+  if fp8 {
+  codes = u8_list(str(r["w"]))
+  scale = f32_floats(str(r["s"]))
+  for t in 0..xs.len {
+  x = xs[t]
+  acc = 0.0
+  for jb in 0..nb {
+  part_sum = 0.0
+  j1 = min(jb * 128 + 128, cols)
+  for j in jb * 128..j1 { part_sum += tab[codes[j]] * x[j] }
+  acc += part_sum * scale[jb]
+  }
+  ys[t].push(acc)
+  }
+  } else {
+  wrow = bf16_floats(str(r["w"]))
+  for t in 0..xs.len {
+  x = xs[t]
+  acc = 0.0
+  for j in 0..cols { acc += wrow[j] * x[j] }
+  ys[t].push(acc)
+  }
+  }
+  }
+  return ys
+F7 ds_norm vec:list gain:list eps:float -> list ; нормировка RMS: v / sqrt(mean(v²) + eps) · g
+  ss = 0.0
+  for v in vec { ss += v * v }
+  r = 1.0 / sqrt(ss / vec.len + eps)
+  res = []
+  for i in 0..vec.len { res.push(vec[i] * r * gain[i]) }
+  return res
+F8 ds_norm_all out:str name:str xs:list eps:float -> list ; нормировка RMS всех векторов значениями части name
+  gain = F2(out, name)
+  res = []
+  for x in xs { res.push(F7(x, gain, eps)) }
+  return res
+F9 ds_inv_freq c:map -> list ; частоты поворота YaRN (rope_scaling): между растяжением в factor раз и родными частотами — линейный переход по границам beta_fast, beta_slow
+  rs = c["rope_scaling"]
+  dim = int(c["qk_rope_head_dim"])
+  lb = log(float(c["rope_theta"]))
+  orig = float(rs["original_max_position_embeddings"])
+  lo = floor(dim * log(orig / (float(rs["beta_fast"]) * 2.0 * pi())) / (2.0 * lb))
+  hi = 0 - floor(0 - dim * log(orig / (float(rs["beta_slow"]) * 2.0 * pi())) / (2.0 * lb))
+  lo = max(lo, 0)
+  hi = min(hi, dim - 1)
+  span = float(hi - lo)
+  if span == 0.0 { span = 0.001 }
+  inv = []
+  for i in 0..dim // 2 {
+  extra = exp(0.0 - lb * (2.0 * i) / dim)
+  inter = extra / float(rs["factor"])
+  ramp = min(max((i - lo) / span, 0.0), 1.0)
+  inv.push(inter * ramp + extra * (1.0 - ramp))
+  }
+  return inv
+F10 ds_rope vec:list pos:int inv:list -> list ; поворот пар (v[2i], v[2i+1]) на угол pos·inv[i]; выход — сначала первые половины пар, затем вторые (как перестановка в modeling_deepseek)
+  half = inv.len
+  first = []
+  second = []
+  for i in 0..half {
+  ang = pos * inv[i]
+  first.push(vec[2 * i] * cos(ang) - vec[2 * i + 1] * sin(ang))
+  second.push(vec[2 * i + 1] * cos(ang) + vec[2 * i] * sin(ang))
+  }
+  return first + second
+F11 ds_attn out:str layer:int hs:list c:map tab:list inv:list mem:list -> list ; внимание MLA с памятью прошлых мест (KV-кэш): mem = [ключи-значения прошлых мест, их повёрнутые части]; новые места считаются один раз и дописываются; запрос через q_proj или сжатие q_a → q_b, ключи и значения через сжатие kv_a → kv_b, поворот 64 знаков, причинная маска, softmax с поправкой YaRN; итог — [выход, новая память]
+  pre = "model.layers." + str(layer) + ".self_attn."
+  eps = float(c["rms_norm_eps"])
+  heads = int(c["num_attention_heads"])
+  dn = int(c["qk_nope_head_dim"])
+  dr = int(c["qk_rope_head_dim"])
+  dv = int(c["v_head_dim"])
+  dq = dn + dr
+  hid = int(c["hidden_size"])
+  kl = int(c["kv_lora_rank"])
+  q = []
+  if str(c["q_lora_rank"]) == "" {
+  q = F4(out, pre + "q_proj", hs, tab)
+  } else {
+  q = F4(out, pre + "q_b_proj", F8(out, pre + "q_a_layernorm.weight", F4(out, pre + "q_a_proj", hs, tab), eps), tab)
+  }
+  kva = F4(out, pre + "kv_a_proj_with_mqa", hs, tab)
+  gk = F2(out, pre + "kv_a_layernorm.weight")
+  kv = mem[0]
+  kpe = mem[1]
+  p0 = kv.len
+  comp = []
+  for t in 0..hs.len {
+  comp.push(F7(kva[t].slice(0, kl), gk, eps))
+  kpe.push(F10(kva[t].slice(kl, kl + dr), p0 + t, inv))
+  }
+  for r in F4(out, pre + "kv_b_proj", comp, tab) { kv.push(r) }
+  ms = 0.1 * float(c["rope_scaling"]["mscale_all_dim"]) * log(float(c["rope_scaling"]["factor"])) + 1.0
+  scl = ms * ms / sqrt(float(dq))
+  att = []
+  for t in 0..hs.len {
+  o = []
+  for h in 0..heads {
+  qb = h * dq
+  kb = h * (dn + dv)
+  qpe = F10(q[t].slice(qb + dn, qb + dq), p0 + t, inv)
+  sc = []
+  top = -1000000000.0
+  for s in 0..p0 + t + 1 {
+  d = 0.0
+  for j in 0..dn { d += q[t][qb + j] * kv[s][kb + j] }
+  for j in 0..dr { d += qpe[j] * kpe[s][j] }
+  d = d * scl
+  sc.push(d)
+  top = max(top, d)
+  }
+  z = 0.0
+  ws = []
+  for s in 0..p0 + t + 1 {
+  e = exp(sc[s] - top)
+  ws.push(e)
+  z += e
+  }
+  for j in 0..dv {
+  acc = 0.0
+  for s in 0..p0 + t + 1 { acc += ws[s] * kv[s][kb + dn + j] }
+  o.push(acc / z)
+  }
+  }
+  att.push(o)
+  }
+  return [F4(out, pre + "o_proj", att, tab), [kv, kpe]]
+F12 ds_mlp out:str pre:str inter:int hid:int hs:list tab:list -> list ; MLP SwiGLU: down(silu(gate·x) · up·x)
+  gt = F4(out, pre + "gate_proj", hs, tab)
+  up = F4(out, pre + "up_proj", hs, tab)
+  mid = []
+  for t in 0..hs.len {
+  row = []
+  for i in 0..inter {
+  a = gt[t][i]
+  row.push(a * sigmoid(a) * up[t][i])
+  }
+  mid.push(row)
+  }
+  return F4(out, pre + "down_proj", mid, tab)
+F13 ds_route c:map score:list bias:list -> list ; маршрутизатор по настройкам: noaux_tc (R1) — выбор по score + bias, 8 групп по сумме двух лучших, из них topk_group, в них лучшие эксперты; greedy (V2) — просто лучшие по score; веса — score выбранных: норма к 1 при norm_topk_prob, множитель routed_scaling_factor (R1 — после нормы, V2 — вместо неё); итог — [эксперт, вес, …]
+  ne = int(c["n_routed_experts"])
+  ng = int(c["n_group"])
+  per = ne // ng
+  greedy = str(c["topk_method"]) == "greedy"
+  ch = []
+  for e in 0..ne {
+  if greedy {
+  ch.push(score[e])
+  } else {
+  ch.push(score[e] + bias[e])
+  }
+  }
+  allow = []
+  for e in 0..ne { allow.push(1) }
+  if !greedy {
+  gs = []
+  for g in 0..ng {
+  b1 = -1000000000.0
+  b2 = -1000000000.0
+  for e in g * per..g * per + per {
+  if ch[e] > b2 { b2 = ch[e] }
+  if b2 > b1 {
+  sw = b1
+  b1 = b2
+  b2 = sw
+  }
+  }
+  gs.push(b1 + b2)
+  }
+  for e in 0..ne { allow[e] = 0 }
+  for k in 0..int(c["topk_group"]) {
+  bg = 0
+  for g in 0..ng { if gs[g] > gs[bg] { bg = g } }
+  for e in bg * per..bg * per + per { allow[e] = 1 }
+  gs[bg] = -1000000000.0
+  }
+  }
+  pick = []
+  total = 0.0
+  for k in 0..int(c["num_experts_per_tok"]) {
+  be = -1
+  for e in 0..ne { if allow[e] == 1 and (be < 0 or ch[e] > ch[be]) { be = e } }
+  allow[be] = 0
+  pick.push(be)
+  total += score[be]
+  }
+  norm = str(c["norm_topk_prob"]) == "1"
+  sf = float(c["routed_scaling_factor"])
+  res = []
+  for be in pick {
+  res.push(be)
+  w = score[be]
+  if norm { w = w / (total + 0.00000000000000000001) }
+  if norm and greedy {
+  res.push(w)
+  } else {
+  res.push(w * sf)
+  }
+  }
+  return res
+F14 ds_moe out:str layer:int hs:list c:map tab:list -> list ; слой экспертов: общий эксперт для всех + 8 выбранных маршрутизатором из 256 с весами; при сессии (c["__sess"]) маршрут каждого слова — в книгу маршрутов out/routes.sqlite
+  pre = "model.layers." + str(layer) + ".mlp."
+  hid = int(c["hidden_size"])
+  mi = int(c["moe_intermediate_size"])
+  ys = F12(out, pre + "shared_experts.", mi * int(c["n_shared_experts"]), hid, hs, tab)
+  logits = F4(out, pre + "gate", hs, tab)
+  bias = []
+  if str(c["topk_method"]) == "noaux_tc" { bias = F2(out, pre + "gate.e_score_correction_bias") }
+  for t in 0..hs.len {
+  score = []
+  if str(c["scoring_func"]) == "softmax" {
+  top = -1000000000.0
+  for v in logits[t] { top = max(top, v) }
+  z = 0.0
+  for v in logits[t] { z += exp(v - top) }
+  for v in logits[t] { score.push(exp(v - top) / z) }
+  } else {
+  for v in logits[t] { score.push(sigmoid(v)) }
+  }
+  rt = F13(c, score, bias)
+  if c.has("__sess") {
+  book = db_open(out + "/routes.sqlite")
+  for k in 0..rt.len // 2 { db_exec(book, "REPLACE INTO ds_route (sess, layer, pos, rank, expert, weight) VALUES (?, ?, ?, ?, ?, ?)", [str(c["__sess"]), layer, t, k, int(rt[2 * k]), rt[2 * k + 1]]) }
+  }
+  for k in 0..rt.len // 2 {
+  ey = F12(out, pre + "experts." + str(int(rt[2 * k])) + ".", mi, hid, [hs[t]], tab)
+  for j in 0..hid { ys[t][j] = ys[t][j] + rt[2 * k + 1] * ey[0][j] }
+  }
+  }
+  return ys
+F15 ds_decoder out:str layer:int xs:list c:map tab:list inv:list mem:list -> list ; слой декодера: x + внимание(норма(x)), затем + MLP (слои до first_k_dense_replace) или эксперты; итог — [выход, новая память внимания]
+  pre = "model.layers." + str(layer) + "."
+  eps = float(c["rms_norm_eps"])
+  ar = F11(out, layer, F8(out, pre + "input_layernorm.weight", xs, eps), c, tab, inv, mem)
+  a = ar[0]
+  mid = []
+  for t in 0..xs.len {
+  row = []
+  for j in 0..xs[t].len { row.push(xs[t][j] + a[t][j]) }
+  mid.push(row)
+  }
+  hs = F8(out, pre + "post_attention_layernorm.weight", mid, eps)
+  m = []
+  if layer < int(c["first_k_dense_replace"]) {
+  m = F12(out, pre + "mlp.", int(c["intermediate_size"]), int(c["hidden_size"]), hs, tab)
+  } else {
+  m = F14(out, layer, hs, c, tab)
+  }
+  res = []
+  for t in 0..mid.len {
+  row = []
+  for j in 0..mid[t].len { row.push(mid[t][j] + m[t][j]) }
+  res.push(row)
+  }
+  if c.has("__trace") {
+  kind = "MOE"
+  if layer < int(c["first_k_dense_replace"]) { kind = "MLP" }
+  F19(str(c["__trace"]), layer, "RMS", "h", "x", "", pre + "input_layernorm.weight", F20(xs))
+  F19(str(c["__trace"]), layer, "ATTN", "a", "h", "mem", pre + "self_attn", F20(a))
+  F19(str(c["__trace"]), layer, "ADD", "x2", "x", "a", "", F20(mid))
+  F19(str(c["__trace"]), layer, "RMS", "h2", "x2", "", pre + "post_attention_layernorm.weight", F20(hs))
+  F19(str(c["__trace"]), layer, kind, "m", "h2", "", pre + "mlp", F20(m))
+  F19(str(c["__trace"]), layer, "ADD", "x", "x2", "m", "", F20(res))
+  }
+  return [res, ar[1]]
+F16 ds_forward out:str ids:list layers:int sess:str -> list ; проход последовательности номеров токенов: строки вложений → слои 0..layers-1; sess не пуст — маршруты экспертов пишутся в книгу; итог — скрытые состояния
+  c = F1(out)
+  if sess != "" { c["__sess"] = sess }
+  tab = F3()
+  inv = F9(c)
+  hid = int(c["hidden_size"])
+  xs = []
+  for id in ids { xs.push(bf16_floats(F18(out, "model.embed_tokens", int(id)))) }
+  for layer in 0..layers {
+  r = F15(out, layer, xs, c, tab, inv, [[], []])
+  xs = r[0]
+  }
+  return xs
+F17 ds_generate out:str ids:list steps:int trace:str -> list ; ответ модели: подсказка проходит все слои один раз (память внимания каждого слоя сохраняется), затем каждое новое слово — один проход только для него; слово — наибольший счёт головы словаря (детерминированно); конец — eos из настроек
+  c = F1(out)
+  tab = F3()
+  inv = F9(c)
+  nl = int(c["num_hidden_layers"])
+  eos = int(c["eos_token_id"])
+  eps = float(c["rms_norm_eps"])
+  mems = []
+  for l in 0..nl { mems.push([[], []]) }
+  res = []
+  feed = ids
+  if trace != "" {
+  tdb = db_open(trace)
+  db_exec(tdb, "CREATE TABLE IF NOT EXISTS ds_trace (step INTEGER PRIMARY KEY AUTOINCREMENT, layer INTEGER, op TEXT, dst TEXT, src TEXT, src2 TEXT, part TEXT, sum REAL)", [])
+  db_exec(tdb, "DELETE FROM ds_trace", [])
+  }
+  for step in 0..steps {
+  if step == 0 and trace != "" { c["__trace"] = trace }
+  if step == 1 and c.has("__trace") { c.del("__trace") }
+  xs = []
+  for id in feed { xs.push(bf16_floats(F18(out, "model.embed_tokens", int(id)))) }
+  if step == 0 and trace != "" { F19(trace, -1, "EMBED", "x", "tok", "", "model.embed_tokens", F20(xs)) }
+  for l in 0..nl {
+  r = F15(out, l, xs, c, tab, inv, mems[l])
+  xs = r[0]
+  mems[l] = r[1]
+  }
+  last = F7(xs[xs.len - 1], F2(out, "model.norm.weight"), eps)
+  lg = F4(out, "lm_head", [last], tab)[0]
+  best = 0
+  for i in 0..lg.len { if lg[i] > lg[best] { best = i } }
+  if step == 0 and trace != "" {
+  F19(trace, -1, "NORM", "xf", "x", "", "model.norm.weight", F20([last]))
+  F19(trace, -1, "HEAD", "logits", "xf", "", "lm_head", F20([lg]))
+  F19(trace, -1, "PICK", "tok", "logits", "", "", 0.0)
+  }
+  res.push(best)
+  if best == eos { break }
+  feed = [best]
+  }
+  return res
+F18 ds_row out:str part:str row:int -> str ; один нейрон части запросом SQL (строка вложений токена — его вектор смысла)
+  cat = db_query(db_open(out + "/ds.sqlite"), "SELECT db FROM ds_part WHERE name = ?", [part])
+  r = db_query(db_open(out + "/" + str(cat[0]["db"])), "SELECT w FROM ds_neuron WHERE part = ? AND idx = ?", [part, row])
+  return str(r[0]["w"])
+F19 ds_trace_op trace:str layer:int op:str dst:str src:str src2:str part:str sum:float -> int ; строка листинга исполнения: слой, команда, куда, откуда, часть сети, отпечаток (сумма чисел)
+  db_exec(db_open(trace), "INSERT INTO ds_trace (layer, op, dst, src, src2, part, sum) VALUES (?, ?, ?, ?, ?, ?, ?)", [layer, op, dst, src, src2, part, sum])
+  return 1
+F20 ds_fp xs:list -> float ; отпечаток данных: сумма всех чисел последовательности векторов
+  s = 0.0
+  for x in xs {
+  for v in x { s += v }
+  }
+  return s

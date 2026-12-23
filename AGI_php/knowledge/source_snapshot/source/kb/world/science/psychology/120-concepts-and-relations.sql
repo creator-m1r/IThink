@@ -1,0 +1,106 @@
+-- Психология: понятия саморегуляции, мотивации, познания и социального поведения.
+-- Метка строк — world:psychology/120. Источники: Большая российская энциклопедия,
+-- статьи «Мотивация», «Саморегуляция», «Личность», «Социальная психология»;
+-- учебник общей психологии; American Psychological Association, Dictionary of Psychology.
+
+DELETE FROM rita_concept WHERE source = 'world:psychology/120';
+DELETE FROM rita_relation WHERE source = 'world:psychology/120';
+DELETE FROM rita_essence WHERE source = 'world:psychology/120';
+DELETE FROM rita_domain_member WHERE source = 'world:psychology/120';
+
+REPLACE INTO rita_concept (id, class, head, mods, tail, gender, status, source, rev, note_ru) VALUES
+  ('obj:emotion_regulation', 'object', 'регуляция', 'эмоциональный', '', 'f', 'kb', 'world:psychology/120', 'kb', NULL),
+  ('obj:intrinsic_motivation', 'object', 'мотивация', 'внутренний', '', 'f', 'kb', 'world:psychology/120', 'kb', NULL),
+  ('obj:extrinsic_motivation', 'object', 'мотивация', 'внешний', '', 'f', 'kb', 'world:psychology/120', 'kb', NULL),
+  ('obj:goal_setting', 'object', 'постановка', '', 'цель:gen_sg', 'f', 'kb', 'world:psychology/120', 'kb', NULL),
+  ('obj:decision_making', 'object', 'принятие', '', 'решение:gen_sg', 'n', 'kb', 'world:psychology/120', 'kb', NULL),
+  ('obj:impulse_control', 'object', 'контроль', '', 'импульс:gen_sg', 'm', 'kb', 'world:psychology/120', 'kb', NULL),
+  ('obj:cognitive_flexibility', 'object', 'гибкость', 'когнитивный', '', 'f', 'kb', 'world:psychology/120', 'kb', NULL),
+  ('obj:inhibition', 'object', 'торможение', '', '', 'n', 'kb', 'world:psychology/120', 'kb', NULL),
+  ('obj:cognitive_schema', 'object', 'схема', 'когнитивный', '', 'f', 'kb', 'world:psychology/120', 'kb', NULL),
+  ('obj:mental_representation', 'object', 'представление', 'мысленный', '', 'n', 'kb', 'world:psychology/120', 'kb', NULL),
+  ('obj:social_perception', 'object', 'восприятие', 'социальный', '', 'n', 'kb', 'world:psychology/120', 'kb', NULL),
+  ('obj:prosocial_behavior', 'object', 'поведение', 'просоциальный', '', 'n', 'kb', 'world:psychology/120', 'kb', NULL),
+  ('obj:personality_trait', 'object', 'черта', 'личностный', '', 'f', 'kb', 'world:psychology/120', 'kb', NULL),
+  ('obj:developmental_task', 'object', 'задача', 'возрастной', '', 'f', 'kb', 'world:psychology/120', 'kb', NULL),
+  ('obj:social_identity', 'object', 'идентичность', 'социальный', '', 'f', 'kb', 'world:psychology/120', 'kb', NULL);
+
+REPLACE INTO rita_relation (subj, rel, obj, qty, n, status, source, rev) VALUES
+  ('obj:emotion_regulation', 'is_a', 'obj:activity', NULL, 1, 'kb', 'world:psychology/120', 'kb'),
+  ('obj:intrinsic_motivation', 'is_a', 'obj:activity', NULL, 1, 'kb', 'world:psychology/120', 'kb'),
+  ('obj:extrinsic_motivation', 'is_a', 'obj:activity', NULL, 1, 'kb', 'world:psychology/120', 'kb'),
+  ('obj:goal_setting', 'is_a', 'obj:activity', NULL, 1, 'kb', 'world:psychology/120', 'kb'),
+  ('obj:decision_making', 'is_a', 'obj:activity', NULL, 1, 'kb', 'world:psychology/120', 'kb'),
+  ('obj:impulse_control', 'is_a', 'obj:activity', NULL, 1, 'kb', 'world:psychology/120', 'kb'),
+  ('obj:cognitive_flexibility', 'is_a', 'prop:property', NULL, 1, 'kb', 'world:psychology/120', 'kb'),
+  ('obj:inhibition', 'is_a', 'obj:activity', NULL, 1, 'kb', 'world:psychology/120', 'kb'),
+  ('obj:cognitive_schema', 'is_a', 'obj:notion', NULL, 1, 'kb', 'world:psychology/120', 'kb'),
+  ('obj:mental_representation', 'is_a', 'obj:notion', NULL, 1, 'kb', 'world:psychology/120', 'kb'),
+  ('obj:social_perception', 'is_a', 'obj:activity', NULL, 1, 'kb', 'world:psychology/120', 'kb'),
+  ('obj:prosocial_behavior', 'is_a', 'obj:behavior', NULL, 1, 'kb', 'world:psychology/120', 'kb'),
+  ('obj:personality_trait', 'is_a', 'prop:property', NULL, 1, 'kb', 'world:psychology/120', 'kb'),
+  ('obj:developmental_task', 'is_a', 'obj:notion', NULL, 1, 'kb', 'world:psychology/120', 'kb'),
+  ('obj:social_identity', 'is_a', 'prop:property', NULL, 1, 'kb', 'world:psychology/120', 'kb'),
+  ('obj:emotion_regulation', 'used_for', 'act:work', NULL, 1, 'kb', 'world:psychology/120', 'kb'),
+  ('obj:intrinsic_motivation', 'used_for', 'act:learn', NULL, 1, 'kb', 'world:psychology/120', 'kb'),
+  ('obj:extrinsic_motivation', 'used_for', 'act:learn', NULL, 1, 'kb', 'world:psychology/120', 'kb'),
+  ('obj:goal_setting', 'used_for', 'act:solve_tasks', NULL, 1, 'kb', 'world:psychology/120', 'kb'),
+  ('obj:decision_making', 'used_for', 'act:solve_tasks', NULL, 1, 'kb', 'world:psychology/120', 'kb'),
+  ('obj:impulse_control', 'used_for', 'act:work', NULL, 1, 'kb', 'world:psychology/120', 'kb'),
+  ('obj:cognitive_flexibility', 'used_for', 'act:solve_tasks', NULL, 1, 'kb', 'world:psychology/120', 'kb'),
+  ('obj:inhibition', 'has_part', 'obj:impulse_control', NULL, 1, 'kb', 'world:psychology/120', 'kb'),
+  ('obj:cognitive_schema', 'used_for', 'act:understand_essence', NULL, 1, 'kb', 'world:psychology/120', 'kb'),
+  ('obj:mental_representation', 'used_for', 'act:understand_essence', NULL, 1, 'kb', 'world:psychology/120', 'kb'),
+  ('obj:social_perception', 'used_for', 'act:talk', NULL, 1, 'kb', 'world:psychology/120', 'kb'),
+  ('obj:prosocial_behavior', 'used_for', 'act:help_people', NULL, 1, 'kb', 'world:psychology/120', 'kb'),
+  ('obj:personality_trait', 'part_of', 'obj:personality', NULL, 1, 'kb', 'world:psychology/120', 'kb'),
+  ('obj:social_identity', 'part_of', 'obj:personality', NULL, 1, 'kb', 'world:psychology/120', 'kb');
+
+REPLACE INTO rita_essence (concept, n, kind, rel, obj, note_ru, source) VALUES
+  ('obj:emotion_regulation', 1, 'essential', 'is_a', 'obj:activity', 'эмоциональная регуляция — управление возникновением, выражением и длительностью эмоциональных состояний', 'world:psychology/120'),
+  ('obj:emotion_regulation', 2, 'fact', 'fact', '', 'Эмоциональная регуляция может включать изменение ситуации, внимания и способов осмысления события.', 'world:psychology/120'),
+  ('obj:intrinsic_motivation', 1, 'essential', 'is_a', 'obj:activity', 'внутренняя мотивация — побуждение действовать из интереса к самой деятельности или её результату', 'world:psychology/120'),
+  ('obj:intrinsic_motivation', 2, 'fact', 'fact', '', 'Внутренняя мотивация поддерживается интересом, любопытством и ощущением собственной компетентности.', 'world:psychology/120'),
+  ('obj:extrinsic_motivation', 1, 'essential', 'is_a', 'obj:activity', 'внешняя мотивация — побуждение действовать ради внешнего результата, награды или требования', 'world:psychology/120'),
+  ('obj:extrinsic_motivation', 2, 'fact', 'fact', '', 'Внешняя мотивация связана с последствиями, которые находятся вне самой деятельности.', 'world:psychology/120'),
+  ('obj:goal_setting', 1, 'essential', 'is_a', 'obj:activity', 'постановка цели — определение желаемого результата и направления будущих действий', 'world:psychology/120'),
+  ('obj:goal_setting', 2, 'fact', 'fact', '', 'Постановка цели помогает выбрать действия и оценить достигнутый результат.', 'world:psychology/120'),
+  ('obj:decision_making', 1, 'essential', 'is_a', 'obj:activity', 'принятие решения — выбор одного варианта действия из нескольких возможных', 'world:psychology/120'),
+  ('obj:decision_making', 2, 'fact', 'fact', '', 'Принятие решения может учитывать цели, последствия, сведения и неопределённость.', 'world:psychology/120'),
+  ('obj:impulse_control', 1, 'essential', 'is_a', 'obj:activity', 'контроль импульса — задержка или изменение непосредственного побуждения ради цели или правила', 'world:psychology/120'),
+  ('obj:impulse_control', 2, 'fact', 'fact', '', 'Контроль импульса относится к саморегуляции поведения.', 'world:psychology/120'),
+  ('obj:cognitive_flexibility', 1, 'essential', 'is_a', 'prop:property', 'когнитивная гибкость — способность менять способ мышления или действия при изменении задачи и условий', 'world:psychology/120'),
+  ('obj:cognitive_flexibility', 2, 'fact', 'fact', '', 'Когнитивная гибкость помогает переключаться между правилами и рассматривать задачу с разных сторон.', 'world:psychology/120'),
+  ('obj:inhibition', 1, 'essential', 'is_a', 'obj:activity', 'торможение — подавление автоматической реакции, действия или отвлекающего сигнала', 'world:psychology/120'),
+  ('obj:inhibition', 2, 'fact', 'fact', '', 'Торможение помогает не выполнять действие, которое противоречит текущей цели.', 'world:psychology/120'),
+  ('obj:cognitive_schema', 1, 'essential', 'is_a', 'obj:notion', 'когнитивная схема — организованная система сведений, которая направляет понимание предметов и событий', 'world:psychology/120'),
+  ('obj:cognitive_schema', 2, 'fact', 'fact', '', 'Когнитивная схема помогает быстро предсказывать свойства ситуации, но может не учитывать её особенности.', 'world:psychology/120'),
+  ('obj:mental_representation', 1, 'essential', 'is_a', 'obj:notion', 'мысленное представление — внутреннее отражение предмета, события или отношения между ними', 'world:psychology/120'),
+  ('obj:mental_representation', 2, 'fact', 'fact', '', 'Мысленное представление может быть образным, словесным или основанным на отношениях между понятиями.', 'world:psychology/120'),
+  ('obj:social_perception', 1, 'essential', 'is_a', 'obj:activity', 'социальное восприятие — понимание людей, их состояний и отношений в процессе общения', 'world:psychology/120'),
+  ('obj:social_perception', 2, 'fact', 'fact', '', 'Социальное восприятие опирается на наблюдение, речь, контекст и прошлый опыт.', 'world:psychology/120'),
+  ('obj:prosocial_behavior', 1, 'essential', 'is_a', 'obj:behavior', 'просоциальный поведение — действия, направленные на пользу или помощь другим людям', 'world:psychology/120'),
+  ('obj:prosocial_behavior', 2, 'fact', 'fact', '', 'Просоциальное поведение включает помощь, сотрудничество и поддержку.', 'world:psychology/120'),
+  ('obj:personality_trait', 1, 'essential', 'is_a', 'prop:property', 'личностная черта — относительно устойчивое свойство человека, проявляющееся в разных ситуациях', 'world:psychology/120'),
+  ('obj:personality_trait', 2, 'fact', 'fact', '', 'Личностные черты описывают устойчивые различия людей в типичных способах переживания и действия.', 'world:psychology/120'),
+  ('obj:developmental_task', 1, 'essential', 'is_a', 'obj:notion', 'возрастная задача — важное для определённого периода развития умение или изменение, которое человек осваивает', 'world:psychology/120'),
+  ('obj:developmental_task', 2, 'fact', 'fact', '', 'Возрастные задачи зависят от развития человека, культуры и условий жизни.', 'world:psychology/120'),
+  ('obj:social_identity', 1, 'essential', 'is_a', 'prop:property', 'социальная идентичность — осознание человеком своей принадлежности к социальным группам', 'world:psychology/120'),
+  ('obj:social_identity', 2, 'fact', 'fact', '', 'Социальная идентичность влияет на самоописание и восприятие отношений между группами.', 'world:psychology/120');
+
+REPLACE INTO rita_domain_member (domain, concept, source) VALUES
+  ('dom:science.psychology', 'obj:emotion_regulation', 'world:psychology/120'),
+  ('dom:science.psychology', 'obj:intrinsic_motivation', 'world:psychology/120'),
+  ('dom:science.psychology', 'obj:extrinsic_motivation', 'world:psychology/120'),
+  ('dom:science.psychology', 'obj:goal_setting', 'world:psychology/120'),
+  ('dom:science.psychology', 'obj:decision_making', 'world:psychology/120'),
+  ('dom:science.psychology', 'obj:impulse_control', 'world:psychology/120'),
+  ('dom:science.psychology', 'obj:cognitive_flexibility', 'world:psychology/120'),
+  ('dom:science.psychology', 'obj:inhibition', 'world:psychology/120'),
+  ('dom:science.psychology', 'obj:cognitive_schema', 'world:psychology/120'),
+  ('dom:science.psychology', 'obj:mental_representation', 'world:psychology/120'),
+  ('dom:science.psychology', 'obj:social_perception', 'world:psychology/120'),
+  ('dom:science.psychology', 'obj:prosocial_behavior', 'world:psychology/120'),
+  ('dom:science.psychology', 'obj:personality_trait', 'world:psychology/120'),
+  ('dom:science.psychology', 'obj:developmental_task', 'world:psychology/120'),
+  ('dom:science.psychology', 'obj:social_identity', 'world:psychology/120');

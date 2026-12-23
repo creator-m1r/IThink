@@ -1,0 +1,13 @@
+{
+  "provider": "openalex",
+  "recorded_at": "2026-11-14",
+  "queries": {
+    "valve": [
+      {"title": "Flow characteristics of industrial control valves", "locator": "https://doi.org/10.1000/example.valve.1", "snippet": "2024", "kind": "repository"},
+      {"title": "Cavitation in control valves", "locator": "https://doi.org/10.1000/example.valve.2", "snippet": "2022", "kind": "repository"}
+    ],
+    "default": [
+      {"title": "Flow characteristics of industrial control valves", "locator": "https://doi.org/10.1000/example.valve.1", "snippet": "2024", "kind": "repository"}
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "schema": "rita-research-calibration/1",
+  "about": "Фикстуры калибровки слов уверенности (Rita/ai-engineer/37 §3–4; Ф10-L3, задача f10-3-4). Набор утверждений инженерного и справочного вида с заранее известным верным значением (truth). Каждое утверждение проходит настоящий путь сверки: свидетельства (sources) → граф → уверенность → слово rita_confidence_say. Мерило: среди ответов «почти уверена» доля верных не ниже порога calibration_min (0,9), набор — не короче calibration_min_n (8). Сеть подменена записанными источниками (37 §4): поле support — ключи независимых источников, подтверждающих найденное, refute — опровергающих. Верное значение рядом с найденным позволяет модулю самому решать, верен ли ответ, а не доверять ярлыку.",
+  "sources": {
+    "cal:s1": {"locator": "https://www.gost-journal.ru/cal/1", "kind": "standard", "title": "Справочник норм и допусков", "origin_kind": "primary"},
+    "cal:s2": {"locator": "https://www.measurement-lab.org/data/2", "kind": "measurement", "title": "Отчёт об измерении износа", "origin_kind": "primary"},
+    "cal:s3": {"locator": "https://journal.example-science.org/article/3", "kind": "publication", "title": "Статья об испытаниях узлов", "origin_kind": "primary"},
+    "cal:s4": {"locator": "https://manufacturer.example.com/catalog/4", "kind": "manufacturer", "title": "Каталог изготовителя", "origin_kind": "primary"},
+    "cal:s5": {"locator": "https://textbook.example.org/mechanics/5", "kind": "textbook", "title": "Учебник по деталям машин", "origin_kind": "primary"},
+    "cal:s6": {"locator": "https://www.nist.example.gov/ref/6", "kind": "standard", "title": "Эталонная база величин", "origin_kind": "primary"},
+    "cal:s7": {"locator": "https://data.example-science.org/set/7", "kind": "measurement", "title": "Открытые данные испытаний", "origin_kind": "primary"},
+    "cal:s8": {"locator": "https://review.example.org/paper/8", "kind": "publication", "title": "Обзор долговечности соединений", "origin_kind": "primary"},
+    "cal:s9": {"locator": "https://doc.example-manufacturer.com/manual/9", "kind": "manufacturer", "title": "Руководство по эксплуатации", "origin_kind": "primary"},
+    "cal:s10": {"locator": "https://encyclopedia.example.org/topic/10", "kind": "textbook", "title": "Энциклопедия по материаловедению", "origin_kind": "primary"}
+  },
+  "items": [
+    {"id": "k01", "subject": "obj:bearing_seal_kit", "predicate": "service_life_cycles", "value": "50000", "truth": "50000", "unit": "cycles", "kind": "measure", "support": ["cal:s1", "cal:s2", "cal:s3", "cal:s4", "cal:s5", "cal:s6", "cal:s7", "cal:s8", "cal:s9"]},
+    {"id": "k02", "subject": "obj:pump_impeller_erosion", "predicate": "salt_spray_hours", "value": "480", "truth": "480", "unit": "h", "kind": "measure", "support": ["cal:s1", "cal:s2", "cal:s3", "cal:s4", "cal:s5", "cal:s6", "cal:s7", "cal:s8", "cal:s9"]},
+    {"id": "k03", "subject": "obj:valve_packing", "predicate": "leak_rate_ml_min", "value": "0.2", "truth": "0.2", "unit": "ml/min", "kind": "measure", "support": ["cal:s1", "cal:s2", "cal:s3", "cal:s4", "cal:s5", "cal:s6", "cal:s7", "cal:s8", "cal:s9"]},
+    {"id": "k04", "subject": "obj:worm_reducer_oil", "predicate": "drain_interval_h", "value": "2500", "truth": "2500", "unit": "h", "kind": "measure", "support": ["cal:s1", "cal:s2", "cal:s3", "cal:s4", "cal:s5", "cal:s6", "cal:s7", "cal:s8", "cal:s9"]},
+    {"id": "k05", "subject": "obj:chain_drive_wear", "predicate": "elongation_percent", "value": "1.5", "truth": "1.5", "unit": "%", "kind": "measure", "support": ["cal:s1", "cal:s2", "cal:s3", "cal:s4", "cal:s5", "cal:s6", "cal:s7", "cal:s8", "cal:s9"]},
+    {"id": "k06", "subject": "obj:shaft_coupling", "predicate": "misalignment_mm", "value": "0.05", "truth": "0.05", "unit": "mm", "kind": "measure", "support": ["cal:s1", "cal:s2", "cal:s3", "cal:s4", "cal:s5", "cal:s6", "cal:s7", "cal:s8", "cal:s9"]},
+    {"id": "k07", "subject": "obj:gearbox_temp", "predicate": "steady_temp_c", "value": "80", "truth": "80", "unit": "C", "kind": "measure", "support": ["cal:s2", "cal:s3", "cal:s4", "cal:s5", "cal:s6", "cal:s7", "cal:s8", "cal:s9", "cal:s10"]},
+    {"id": "k08", "subject": "obj:hydraulic_filter", "predicate": "clogging_mpa", "value": "0.35", "truth": "0.35", "unit": "MPa", "kind": "measure", "support": ["cal:s2", "cal:s3", "cal:s4", "cal:s5", "cal:s6", "cal:s7", "cal:s8", "cal:s9", "cal:s10"]},
+    {"id": "k09", "subject": "obj:motor_winding", "predicate": "insulation_class_c", "value": "155", "truth": "155", "unit": "C", "kind": "measure", "support": ["cal:s2", "cal:s3", "cal:s4", "cal:s5", "cal:s6", "cal:s7", "cal:s8", "cal:s9", "cal:s10"]},
+    {"id": "k10", "subject": "obj:flange_gasket", "predicate": "tightening_torque_nm", "value": "45", "truth": "45", "unit": "N*m", "kind": "measure", "support": ["cal:s2", "cal:s3", "cal:s4", "cal:s5", "cal:s6", "cal:s7", "cal:s8", "cal:s9", "cal:s10"]},
+    {"id": "k11", "subject": "obj:conveyor_belt", "predicate": "splice_strength_percent", "value": "90", "truth": "90", "unit": "%", "kind": "measure", "support": ["cal:s2", "cal:s3", "cal:s4", "cal:s5", "cal:s6", "cal:s7", "cal:s8", "cal:s9", "cal:s10"]},
+    {"id": "k12", "subject": "obj:welding_seam", "predicate": "fatigue_cycles", "value": "2000000", "truth": "2000000", "unit": "cycles", "kind": "measure", "support": ["cal:s2", "cal:s3", "cal:s4", "cal:s5", "cal:s6", "cal:s7", "cal:s8", "cal:s9", "cal:s10"]},
+    {"id": "k13", "subject": "obj:bearing_seal_kit", "predicate": "contamination_ppm", "value": "55", "truth": "25", "unit": "ppm", "kind": "measure", "support": ["cal:s1", "cal:s2", "cal:s3", "cal:s4", "cal:s5", "cal:s6", "cal:s7", "cal:s8", "cal:s9"]},
+
+    {"id": "p01", "subject": "obj:paint_coating", "predicate": "adhesion_mpa", "value": "5", "truth": "5", "unit": "MPa", "kind": "measure", "support": ["cal:s1", "cal:s2", "cal:s3"]},
+    {"id": "p02", "subject": "obj:rubber_seal", "predicate": "compression_set_percent", "value": "20", "truth": "20", "unit": "%", "kind": "measure", "support": ["cal:s4", "cal:s5", "cal:s6"]},
+    {"id": "p03", "subject": "obj:pipe_wall", "predicate": "corrosion_rate_mm_year", "value": "0.5", "truth": "0.1", "unit": "mm/year", "kind": "measure", "support": ["cal:s1", "cal:s2", "cal:s3"]},
+    {"id": "p04", "subject": "obj:spring_wire", "predicate": "relaxation_percent", "value": "12", "truth": "5", "unit": "%", "kind": "measure", "support": ["cal:s7", "cal:s8", "cal:s9"]},
+
+    {"id": "o01", "subject": "obj:bearing_6205", "predicate": "rated_load_kn", "value": "14", "truth": "14", "unit": "kN", "kind": "measure", "support": ["cal:s1"]},
+    {"id": "o02", "subject": "obj:fan_blade", "predicate": "balance_grade", "value": "1.5", "truth": "2.5", "unit": "", "kind": "measure", "support": ["cal:s5"]},
+    {"id": "o03", "subject": "obj:coupling_pin", "predicate": "shear_strength_mpa", "value": "400", "truth": "300", "unit": "MPa", "kind": "measure", "support": ["cal:s9"]},
+
+    {"id": "g01", "subject": "obj:unknown_joint", "predicate": "clearance_mm", "value": "0.2", "truth": "0.15", "unit": "mm", "kind": "measure", "support": []}
+  ]
+}

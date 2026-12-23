@@ -1,0 +1,157 @@
+@ induce_learn.cc
+A ind_fires
+A ind_body_narrows
+F1 ind_nars p:float n:float k:float -> float ; ожидание NARS: уверенность (p+n)/(p+n+k) × (частота p/(p+n) − ½) + ½; случаев нет — ½
+  if p + n == 0.0 { return 0.5 }
+  return (p + n) / (p + n + k) * (p / (p + n) - 0.5) + 0.5
+T F1(3.0, 1.0, 1.0) = 0.7
+T F1(0.0, 0.0, 1.0) = 0.5
+F2 ind_count body:list cls:str rows:list -> list ; [p, n]: сколько слов тело покрывает в своём классе и в чужих
+  p = 0
+  n = 0
+  for r in rows {
+  if ind_fires(body, r["lits"]) {
+  if str(r["cls"]) == cls { p += 1 } else { n += 1 }
+  }
+  }
+  return [p, n]
+F3 ind_grow cls:str pos:list neg:list minsup:int prec:float maxlen:int -> map ; одно правило покрытием (PRISM, CN2): тело растёт литералом с лучшей точностью Лапласа (p+1)/(p+n+2) — p по ещё не покрытым словам класса, n по словам чужих классов; равенство — больше p, потом литерал по алфавиту (итог детерминирован); рост — пока точность ниже prec, тело короче maxlen и точность растёт
+  body = []
+  cp = pos
+  cn = neg
+  q0 = -1.0
+  for step in 0..maxlen {
+  cand = {}
+  for r in cp {
+  for l in r["lits"].keys() { cand[l] = true }
+  }
+  pick = ""
+  bq = -1.0
+  bp = 0
+  for l in cand.keys().sorted() {
+  if !body.has(l) {
+  pp = 0
+  for r in cp {
+  if r["lits"].has(l) { pp += 1 }
+  }
+  if pp >= minsup {
+  nn = 0
+  for r in cn {
+  if r["lits"].has(l) { nn += 1 }
+  }
+  q = float(pp + 1) / float(pp + nn + 2)
+  if q > bq or (q == bq and pp > bp) {
+  pick = l
+  bq = q
+  bp = pp
+  }
+  }
+  }
+  }
+  if pick == "" or bq <= q0 { break }
+  body.push(pick)
+  q0 = bq
+  np = []
+  for r in cp {
+  if r["lits"].has(pick) { np.push(r) }
+  }
+  cp = np
+  nn2 = []
+  for r in cn {
+  if r["lits"].has(pick) { nn2.push(r) }
+  }
+  cn = nn2
+  if bq >= prec { break }
+  }
+  return {body: body, q: q0}
+F4 ind_cover rows:list classes:list minsup:int prec:float maxlen:int maxrules:int -> list ; правила для каждого класса последовательным покрытием: правило снимает покрытые слова своего класса, следующее ищется по оставшимся; конец — слов класса не осталось, правило не набрало minsup или правил maxrules
+  rules = []
+  for c in classes {
+  pos = []
+  neg = []
+  for r in rows {
+  if str(r["cls"]) == c { pos.push(r) } else { neg.push(r) }
+  }
+  made = 0
+  while pos.len > 0 and made < maxrules {
+  g = F3(c, pos, neg, minsup, prec, maxlen)
+  body = g["body"]
+  if body.len == 0 { break }
+  st = F2(body, c, rows)
+  rules.push({cls: c, body: body, p: st[0], n: st[1]})
+  rest = []
+  for r in pos {
+  if !ind_fires(body, r["lits"]) { rest.push(r) }
+  }
+  pos = rest
+  made += 1
+  }
+  }
+  return rules
+F5 ind_decide rules:list cs:list ws:list lits:map dflt:str -> map ; решение выносит одно правило: из сработавших частное (тело строго уже) побеждает общее — исключение сильнее правила; между несвязанными — больший коэффициент (уверенность NARS × вес), равенство — раньше в списке; не сработало ни одно — самый частый класс с коэффициентом 0
+  best = -1
+  bk = -1.0
+  for i in 0..rules.len {
+  r = rules[i]
+  if ind_fires(r["body"], lits) {
+  k = float(cs[i]) * float(ws[i])
+  if best < 0 {
+  best = i
+  bk = k
+  } else {
+  bb = rules[best]["body"]
+  under = ind_body_narrows(r["body"], bb) and !ind_body_narrows(bb, r["body"])
+  over = ind_body_narrows(bb, r["body"]) and !ind_body_narrows(r["body"], bb)
+  if under or (!over and k > bk) {
+  best = i
+  bk = k
+  }
+  }
+  }
+  }
+  if best < 0 { return {cls: dflt, rule: -1, k: 0.0} }
+  return {cls: str(rules[best]["cls"]), rule: best, k: bk}
+F6 ind_weigh rules:list cs:list rows:list dflt:str alpha:float epochs:int -> list ; второй слой — веса оценки: вес правила — доля верных решений, когда решает именно оно, со сглаживанием Лапласа (верно+alpha)/(решило+2·alpha); проходов epochs — решения пересчитываются с новыми весами; порядок слов постоянный — итог детерминирован
+  ws = []
+  for r in rules { ws.push(1.0) }
+  for e in 0..epochs {
+  right = []
+  dec = []
+  for r in rules {
+  right.push(0.0)
+  dec.push(0.0)
+  }
+  for x in rows {
+  d = F5(rules, cs, ws, x["lits"], dflt)
+  bi = int(d["rule"])
+  if bi >= 0 {
+  dec[bi] = float(dec[bi]) + 1.0
+  if str(d["cls"]) == str(x["cls"]) { right[bi] = float(right[bi]) + 1.0 }
+  }
+  }
+  nw = []
+  for i in 0..rules.len { nw.push((float(right[i]) + alpha) / (float(dec[i]) + 2.0 * alpha)) }
+  ws = nw
+  }
+  return ws
+F7 ind_eval rules:list cs:list ws:list rows:list dflt:str -> map ; доля верных решений на словах: всего, верно, точность
+  ok = 0
+  for x in rows {
+  d = F5(rules, cs, ws, x["lits"], dflt)
+  if str(d["cls"]) == str(x["cls"]) { ok += 1 }
+  }
+  acc = 0.0
+  if rows.len > 0 { acc = float(ok) / float(rows.len) }
+  return {all: rows.len, ok: ok, acc: round(acc * 1000.0) / 1000.0}
+F8 ind_eval_cls rules:list cs:list ws:list rows:list dflt:str -> map ; точность по каждому классу: класс → {all, ok, acc}
+  out = {}
+  for x in rows {
+  c = str(x["cls"])
+  m = out.get_or(c, {all: 0, ok: 0, acc: 0.0})
+  d = F5(rules, cs, ws, x["lits"], dflt)
+  m["all"] = int(m["all"]) + 1
+  if str(d["cls"]) == c { m["ok"] = int(m["ok"]) + 1 }
+  m["acc"] = round(float(m["ok"]) * 1000.0 / float(m["all"])) / 1000.0
+  out[c] = m
+  }
+  return out

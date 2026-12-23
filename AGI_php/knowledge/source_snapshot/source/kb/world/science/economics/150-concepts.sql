@@ -1,0 +1,107 @@
+-- Экономика: новые базовые понятия дисциплины, раунд 21, задача 1.
+-- Источники: Большая российская энциклопедия, статьи «Потребность», «Бюджет»,
+-- «Денежная масса», «Платёжный баланс»; учебник «Обществознание», 8 класс.
+-- Метка строк — source = 'world:economics/150'.
+
+DELETE FROM rita_concept WHERE source = 'world:economics/150';
+DELETE FROM rita_relation WHERE source = 'world:economics/150';
+DELETE FROM rita_essence WHERE source = 'world:economics/150';
+DELETE FROM rita_domain_member WHERE source = 'world:economics/150';
+
+REPLACE INTO rita_concept (id, class, head, mods, tail, gender, status, source, rev, note_ru) VALUES
+  ('obj:economic_need', 'object', 'потребность', 'экономический', '', 'f', 'kb', 'world:economics/150', 'kb', NULL),
+  ('obj:economic_choice', 'object', 'выбор', 'экономический', '', 'm', 'kb', 'world:economics/150', 'kb', NULL),
+  ('obj:economic_model', 'object', 'модель', 'экономический', '', 'f', 'kb', 'world:economics/150', 'kb', NULL),
+  ('obj:economic_firm', 'object', 'фирма', 'экономический', '', 'f', 'kb', 'world:economics/150', 'kb', NULL),
+  ('obj:budget', 'object', 'бюджет', '', '', 'm', 'kb', 'world:economics/150', 'kb', NULL),
+  ('obj:money_supply', 'object', 'масса', 'денежный', '', 'f', 'kb', 'world:economics/150', 'kb', NULL),
+  ('obj:real_income', 'object', 'доход', 'реальный', '', 'm', 'kb', 'world:economics/150', 'kb', NULL),
+  ('obj:nominal_income', 'object', 'доход', 'номинальный', '', 'm', 'kb', 'world:economics/150', 'kb', NULL),
+  ('obj:price_index', 'object', 'индекс', 'ценовой', '', 'm', 'kb', 'world:economics/150', 'kb', NULL),
+  ('obj:tax_revenue', 'object', 'доход', 'налоговый', '', 'm', 'kb', 'world:economics/150', 'kb', NULL),
+  ('obj:public_finance', 'object', 'бюджет', 'государственный', '', 'm', 'kb', 'world:economics/150', 'kb', NULL),
+  ('obj:balance_of_payments', 'object', 'баланс', 'платёжный', '', 'm', 'kb', 'world:economics/150', 'kb', NULL),
+  ('obj:comparative_advantage', 'object', 'преимущество', 'сравнительный', '', 'n', 'kb', 'world:economics/150', 'kb', NULL),
+  ('obj:economic_forecast', 'object', 'прогноз', 'экономический', '', 'm', 'kb', 'world:economics/150', 'kb', NULL),
+  ('obj:economic_risk', 'object', 'риск', 'экономический', '', 'm', 'kb', 'world:economics/150', 'kb', NULL);
+
+REPLACE INTO rita_relation (subj, rel, obj, qty, n, status, source, rev) VALUES
+  ('obj:economic_need', 'is_a', 'obj:notion', NULL, 1, 'kb', 'world:economics/150', 'kb'),
+  ('obj:economic_choice', 'is_a', 'obj:notion', NULL, 1, 'kb', 'world:economics/150', 'kb'),
+  ('obj:economic_model', 'is_a', 'obj:notion', NULL, 1, 'kb', 'world:economics/150', 'kb'),
+  ('obj:economic_firm', 'is_a', 'obj:enterprise', NULL, 1, 'kb', 'world:economics/150', 'kb'),
+  ('obj:budget', 'is_a', 'obj:notion', NULL, 1, 'kb', 'world:economics/150', 'kb'),
+  ('obj:money_supply', 'is_a', 'obj:quantity', NULL, 1, 'kb', 'world:economics/150', 'kb'),
+  ('obj:real_income', 'is_a', 'obj:income', NULL, 1, 'kb', 'world:economics/150', 'kb'),
+  ('obj:nominal_income', 'is_a', 'obj:income', NULL, 1, 'kb', 'world:economics/150', 'kb'),
+  ('obj:price_index', 'is_a', 'obj:quantity', NULL, 1, 'kb', 'world:economics/150', 'kb'),
+  ('obj:tax_revenue', 'is_a', 'obj:income', NULL, 1, 'kb', 'world:economics/150', 'kb'),
+  ('obj:public_finance', 'is_a', 'obj:notion', NULL, 1, 'kb', 'world:economics/150', 'kb'),
+  ('obj:balance_of_payments', 'is_a', 'obj:quantity', NULL, 1, 'kb', 'world:economics/150', 'kb'),
+  ('obj:comparative_advantage', 'is_a', 'obj:notion', NULL, 1, 'kb', 'world:economics/150', 'kb'),
+  ('obj:economic_forecast', 'is_a', 'obj:notion', NULL, 1, 'kb', 'world:economics/150', 'kb'),
+  ('obj:economic_risk', 'is_a', 'obj:notion', NULL, 1, 'kb', 'world:economics/150', 'kb'),
+  ('obj:economic_need', 'part_of', 'obj:economics', NULL, 1, 'kb', 'world:economics/150', 'kb'),
+  ('obj:economic_choice', 'part_of', 'obj:economics', NULL, 2, 'kb', 'world:economics/150', 'kb'),
+  ('obj:economic_model', 'part_of', 'obj:economics', NULL, 3, 'kb', 'world:economics/150', 'kb'),
+  ('obj:economic_firm', 'part_of', 'obj:economics', NULL, 4, 'kb', 'world:economics/150', 'kb'),
+  ('obj:budget', 'part_of', 'obj:economics', NULL, 5, 'kb', 'world:economics/150', 'kb'),
+  ('obj:money_supply', 'part_of', 'obj:economics', NULL, 6, 'kb', 'world:economics/150', 'kb'),
+  ('obj:real_income', 'part_of', 'obj:economics', NULL, 7, 'kb', 'world:economics/150', 'kb'),
+  ('obj:nominal_income', 'part_of', 'obj:economics', NULL, 8, 'kb', 'world:economics/150', 'kb'),
+  ('obj:price_index', 'part_of', 'obj:economics', NULL, 9, 'kb', 'world:economics/150', 'kb'),
+  ('obj:tax_revenue', 'part_of', 'obj:public_finance', NULL, 1, 'kb', 'world:economics/150', 'kb'),
+  ('obj:public_finance', 'part_of', 'obj:economics', NULL, 10, 'kb', 'world:economics/150', 'kb'),
+  ('obj:balance_of_payments', 'part_of', 'obj:economics', NULL, 11, 'kb', 'world:economics/150', 'kb'),
+  ('obj:comparative_advantage', 'part_of', 'obj:trade', NULL, 5, 'kb', 'world:economics/150', 'kb'),
+  ('obj:economic_forecast', 'part_of', 'obj:economics', NULL, 12, 'kb', 'world:economics/150', 'kb'),
+  ('obj:economic_risk', 'part_of', 'obj:economics', NULL, 13, 'kb', 'world:economics/150', 'kb');
+
+REPLACE INTO rita_essence (concept, n, kind, rel, obj, note_ru, source) VALUES
+  ('obj:economic_need', 1, 'essential', 'is_a', 'obj:notion', 'экономическая потребность — нужда человека или общества в благах и услугах, которые требуют ресурсов для получения', 'world:economics/150'),
+  ('obj:economic_need', 2, 'fact', 'fact', '', 'Потребности людей побуждают производить и приобретать товары и услуги.', 'world:economics/150'),
+  ('obj:economic_choice', 1, 'essential', 'is_a', 'obj:notion', 'экономический выбор — решение о том, как использовать ограниченные ресурсы между возможными вариантами', 'world:economics/150'),
+  ('obj:economic_choice', 2, 'fact', 'fact', '', 'Экономический выбор связан с отказом от некоторых альтернатив.', 'world:economics/150'),
+  ('obj:economic_model', 1, 'essential', 'is_a', 'obj:notion', 'экономическая модель — упрощённое представление экономической системы или процесса для его анализа', 'world:economics/150'),
+  ('obj:economic_model', 2, 'fact', 'fact', '', 'Модель выделяет существенные связи и не описывает все детали реальной экономики.', 'world:economics/150'),
+  ('obj:economic_firm', 1, 'essential', 'is_a', 'obj:enterprise', 'экономическая фирма — предприятие, которое объединяет ресурсы для производства товаров или услуг', 'world:economics/150'),
+  ('obj:economic_firm', 2, 'fact', 'fact', '', 'Фирма принимает решения о выпуске продукции, затратах и использовании ресурсов.', 'world:economics/150'),
+  ('obj:budget', 1, 'essential', 'is_a', 'obj:notion', 'бюджет — план доходов и расходов на определённый период', 'world:economics/150'),
+  ('obj:budget', 2, 'fact', 'fact', '', 'Бюджет составляют семья, предприятие и государство.', 'world:economics/150'),
+  ('obj:money_supply', 1, 'essential', 'is_a', 'obj:quantity', 'денежная масса — совокупность денег, находящихся в обращении в экономике', 'world:economics/150'),
+  ('obj:money_supply', 2, 'fact', 'fact', '', 'Денежная масса включает наличные деньги и некоторые виды средств на счетах.', 'world:economics/150'),
+  ('obj:real_income', 1, 'essential', 'is_a', 'obj:income', 'реальный доход — количество товаров и услуг, которое можно приобрести на полученный доход с учётом уровня цен', 'world:economics/150'),
+  ('obj:real_income', 2, 'fact', 'fact', '', 'Рост цен при неизменном денежном доходе обычно уменьшает реальный доход.', 'world:economics/150'),
+  ('obj:nominal_income', 1, 'essential', 'is_a', 'obj:income', 'номинальный доход — сумма денег, полученная за определённый период без учёта изменения уровня цен', 'world:economics/150'),
+  ('obj:nominal_income', 2, 'fact', 'fact', '', 'Номинальный доход выражают в текущих денежных единицах.', 'world:economics/150'),
+  ('obj:price_index', 1, 'essential', 'is_a', 'obj:quantity', 'ценовой индекс — показатель изменения среднего уровня цен за определённый период', 'world:economics/150'),
+  ('obj:price_index', 2, 'fact', 'fact', '', 'Индекс цен сравнивает уровень цен в текущем периоде с уровнем цен в выбранном базовом периоде.', 'world:economics/150'),
+  ('obj:tax_revenue', 1, 'essential', 'is_a', 'obj:income', 'налоговый доход — доход государства, полученный за счёт обязательных налоговых платежей', 'world:economics/150'),
+  ('obj:tax_revenue', 2, 'fact', 'fact', '', 'Налоговые доходы используют для финансирования государственных расходов.', 'world:economics/150'),
+  ('obj:public_finance', 1, 'essential', 'is_a', 'obj:notion', 'государственный бюджет — план доходов и расходов государства на определённый период', 'world:economics/150'),
+  ('obj:public_finance', 2, 'fact', 'fact', '', 'Государственный бюджет включает доходы, расходы и источники финансирования дефицита.', 'world:economics/150'),
+  ('obj:balance_of_payments', 1, 'essential', 'is_a', 'obj:quantity', 'платёжный баланс — статистическая запись экономических операций страны с остальным миром за период', 'world:economics/150'),
+  ('obj:balance_of_payments', 2, 'fact', 'fact', '', 'Платёжный баланс отражает операции с товарами, услугами, доходами и финансовыми активами.', 'world:economics/150'),
+  ('obj:comparative_advantage', 1, 'essential', 'is_a', 'obj:notion', 'сравнительное преимущество — способность производить товар с меньшими альтернативными издержками по сравнению с другим производителем', 'world:economics/150'),
+  ('obj:comparative_advantage', 2, 'fact', 'fact', '', 'Различия в сравнительных преимуществах создают основу для взаимовыгодной торговли.', 'world:economics/150'),
+  ('obj:economic_forecast', 1, 'essential', 'is_a', 'obj:notion', 'экономический прогноз — обоснованное предположение о будущем состоянии экономических показателей и процессов', 'world:economics/150'),
+  ('obj:economic_forecast', 2, 'fact', 'fact', '', 'Прогноз строят на данных, моделях и предположениях о будущих условиях.', 'world:economics/150'),
+  ('obj:economic_risk', 1, 'essential', 'is_a', 'obj:notion', 'экономический риск — возможность отклонения фактического результата от ожидаемого в экономической деятельности', 'world:economics/150'),
+  ('obj:economic_risk', 2, 'fact', 'fact', '', 'Риск возникает из-за неопределённости будущих цен, доходов, расходов или спроса.', 'world:economics/150');
+
+REPLACE INTO rita_domain_member (domain, concept, source) VALUES
+  ('dom:science.economics', 'obj:economic_need', 'world:economics/150'),
+  ('dom:science.economics', 'obj:economic_choice', 'world:economics/150'),
+  ('dom:science.economics', 'obj:economic_model', 'world:economics/150'),
+  ('dom:science.economics', 'obj:economic_firm', 'world:economics/150'),
+  ('dom:science.economics', 'obj:budget', 'world:economics/150'),
+  ('dom:science.economics', 'obj:money_supply', 'world:economics/150'),
+  ('dom:science.economics', 'obj:real_income', 'world:economics/150'),
+  ('dom:science.economics', 'obj:nominal_income', 'world:economics/150'),
+  ('dom:science.economics', 'obj:price_index', 'world:economics/150'),
+  ('dom:science.economics', 'obj:tax_revenue', 'world:economics/150'),
+  ('dom:science.economics', 'obj:public_finance', 'world:economics/150'),
+  ('dom:science.economics', 'obj:balance_of_payments', 'world:economics/150'),
+  ('dom:science.economics', 'obj:comparative_advantage', 'world:economics/150'),
+  ('dom:science.economics', 'obj:economic_forecast', 'world:economics/150'),
+  ('dom:science.economics', 'obj:economic_risk', 'world:economics/150');

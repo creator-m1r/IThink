@@ -1,0 +1,33 @@
+@ mind_en.php
+F1 en_q w:str -> str ; вопросительные и служебные слова английского → русские
+  m = {what: "что", who: "кто", where: "где", when: "когда", why: "почему", how: "как", "many": "сколько", "much": "сколько", "is": "", "are": "", "a": "", "an": "", "the": "", "does": "", "do": "", "can": "умеет ли", "has": "", "have": "", "of": "", "legs": "ног", "eat": "ест", "eats": "ест", "live": "живёт", "lives": "живёт", "fly": "летать", "swim": "плавать"}
+  return str(m.get_or(w, "?"))
+T F1("what") = "что"
+F2 en_ru d:any text:str -> str ; английская реплика → русская по именам понятий картины мира (obj:cat → кошка) и словарю служебных слов; незнакомое слово остаётся как есть
+  out = []
+  hm = false
+  for w in text.lower().replace("?", "").replace(".", "").replace(",", "").split(" ") {
+  x = str(w).trim()
+  if x != "" {
+  q = F1(x)
+  if q != "?" {
+  if x == "how" { hm = true }
+  if q != "" { out.push(q) }
+  } else {
+  r = db_query(d, "SELECT head FROM rita_concept WHERE id = ? OR id = ? LIMIT 1", ["obj:" + x, "obj:" + regex_find("^.*[^s]", x)])
+  if r.len > 0 { out.push(str(r[0]["head"])) } else { out.push(x) }
+  }
+  }
+  }
+  s = out.join(" ").replace("как сколько", "сколько")
+  if s.slice(0, 3) == "что" and out.len == 2 { s = "что такое " + out[1] }
+  return s
+F3 m_en ctx:map -> map ; модуль мышления стадии input (многоязычие по образцу общих представлений моделей): реплика латиницей из двух и больше слов — русская по словарю и именам понятий; ответ Рита даёт по-русски
+  t = str(ctx.get_or("text", ""))
+  if regex_find("[а-яёА-ЯЁ]", t) != "" or regex_find("^[A-Za-z ,.?!'-]+$", t.trim()) == "" or t.trim().split(" ").len < 2 { return {} }
+  dbp = str(ctx.get_or("db", ""))
+  if dbp == "" { return {} }
+  r = F2(db_open(dbp), t)
+  if r == "" or r == t.lower() { return {} }
+  if regex_find("[A-Za-z]", r) != "" { return {note: "перевод неполный — вопрос оставлен как есть: " + r} }
+  return {text: r, note: "перевод вопроса: " + t + " → " + r}

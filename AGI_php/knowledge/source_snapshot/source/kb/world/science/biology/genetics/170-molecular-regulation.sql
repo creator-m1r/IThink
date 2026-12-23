@@ -1,0 +1,115 @@
+-- Генетика, раунд 20, задача 2: новые понятия молекулярной регуляции и рекомбинантной генетики.
+-- Метка строк — source = 'world:genetics/170'. Событий, истории и числовых параметров нет.
+-- Источники: Campbell Biology, 12th ed., разделы «Regulation of Gene Expression» и
+-- «Biotechnology»; OpenStax Biology 2e, разделы «Prokaryotic Gene Regulation» и
+-- «Biotechnology»; Alberts et al., Molecular Biology of the Cell, 7th ed.
+
+DELETE FROM rita_concept WHERE source = 'world:genetics/170';
+DELETE FROM rita_relation WHERE source = 'world:genetics/170';
+DELETE FROM rita_essence WHERE source = 'world:genetics/170';
+DELETE FROM rita_domain_member WHERE source = 'world:genetics/170';
+
+REPLACE INTO rita_concept (id, class, head, mods, tail, gender, status, source, rev, note_ru) VALUES
+  ('obj:enhancer', 'object', 'участок', 'усиливающий', '', 'm', 'kb', 'world:genetics/170', 'kb', NULL),
+  ('obj:silencer', 'object', 'участок', 'подавляющий', '', 'm', 'kb', 'world:genetics/170', 'kb', NULL),
+  ('obj:transcription_factor', 'object', 'фактор', 'транскрипционный', '', 'm', 'kb', 'world:genetics/170', 'kb', NULL),
+  ('obj:replication_origin', 'object', 'начало', '', 'репликации:gen_sg', 'n', 'kb', 'world:genetics/170', 'kb', NULL),
+  ('obj:replication_fork', 'object', 'вилка', 'репликационный', '', 'f', 'kb', 'world:genetics/170', 'kb', NULL),
+  ('obj:dna_polymerase', 'object', 'полимераза', '', 'ДНК', 'f', 'kb', 'world:genetics/170', 'kb', NULL),
+  ('obj:rna_polymerase', 'object', 'полимераза', '', 'РНК', 'f', 'kb', 'world:genetics/170', 'kb', NULL),
+  ('obj:reverse_transcription', 'object', 'транскрипция', 'обратный', '', 'f', 'kb', 'world:genetics/170', 'kb', NULL),
+  ('obj:reverse_transcriptase', 'object', 'фермент', 'обратнотранскрипционный', '', 'm', 'kb', 'world:genetics/170', 'kb', NULL),
+  ('obj:guide_rna', 'object', 'молекула', 'направляющий', 'РНК:gen_sg', 'f', 'kb', 'world:genetics/170', 'kb', NULL),
+  ('obj:micro_rna', 'object', 'молекула', 'микро', 'РНК:gen_sg', 'f', 'kb', 'world:genetics/170', 'kb', NULL),
+  ('obj:small_interfering_rna', 'object', 'молекула', 'малый интерферирующий', 'РНК:gen_sg', 'f', 'kb', 'world:genetics/170', 'kb', NULL),
+  ('obj:gene_cassette', 'object', 'кассета', 'генетический', '', 'f', 'kb', 'world:genetics/170', 'kb', NULL),
+  ('obj:expression_vector', 'object', 'вектор', 'экспрессионный', '', 'm', 'kb', 'world:genetics/170', 'kb', NULL),
+  ('obj:gene_library', 'object', 'библиотека', 'геномный', '', 'f', 'kb', 'world:genetics/170', 'kb', NULL),
+  ('obj:molecular_clone', 'object', 'клон', 'молекулярный', '', 'm', 'kb', 'world:genetics/170', 'kb', NULL),
+  ('obj:transgenic_organism', 'object', 'организм', 'трансгенный', '', 'm', 'kb', 'world:genetics/170', 'kb', NULL),
+  ('obj:gene_drive', 'object', 'система', 'генетический', '', 'f', 'kb', 'world:genetics/170', 'kb', NULL);
+
+REPLACE INTO rita_relation (subj, rel, obj, qty, n, status, source, rev) VALUES
+  ('obj:enhancer', 'is_a', 'obj:dna', NULL, 1, 'kb', 'world:genetics/170', 'kb'),
+  ('obj:silencer', 'is_a', 'obj:dna', NULL, 1, 'kb', 'world:genetics/170', 'kb'),
+  ('obj:transcription_factor', 'is_a', 'obj:protein', NULL, 1, 'kb', 'world:genetics/170', 'kb'),
+  ('obj:replication_origin', 'is_a', 'obj:dna', NULL, 1, 'kb', 'world:genetics/170', 'kb'),
+  ('obj:replication_fork', 'is_a', 'obj:process', NULL, 1, 'kb', 'world:genetics/170', 'kb'),
+  ('obj:dna_polymerase', 'is_a', 'obj:protein', NULL, 1, 'kb', 'world:genetics/170', 'kb'),
+  ('obj:rna_polymerase', 'is_a', 'obj:protein', NULL, 1, 'kb', 'world:genetics/170', 'kb'),
+  ('obj:reverse_transcription', 'is_a', 'obj:process', NULL, 1, 'kb', 'world:genetics/170', 'kb'),
+  ('obj:reverse_transcriptase', 'is_a', 'obj:enzyme', NULL, 1, 'kb', 'world:genetics/170', 'kb'),
+  ('obj:guide_rna', 'is_a', 'obj:rna', NULL, 1, 'kb', 'world:genetics/170', 'kb'),
+  ('obj:micro_rna', 'is_a', 'obj:rna', NULL, 1, 'kb', 'world:genetics/170', 'kb'),
+  ('obj:small_interfering_rna', 'is_a', 'obj:rna', NULL, 1, 'kb', 'world:genetics/170', 'kb'),
+  ('obj:gene_cassette', 'is_a', 'obj:dna', NULL, 1, 'kb', 'world:genetics/170', 'kb'),
+  ('obj:expression_vector', 'is_a', 'obj:vector', NULL, 1, 'kb', 'world:genetics/170', 'kb'),
+  ('obj:gene_library', 'is_a', 'obj:notion', NULL, 1, 'kb', 'world:genetics/170', 'kb'),
+  ('obj:molecular_clone', 'is_a', 'obj:dna', NULL, 1, 'kb', 'world:genetics/170', 'kb'),
+  ('obj:transgenic_organism', 'is_a', 'obj:organism', NULL, 1, 'kb', 'world:genetics/170', 'kb'),
+  ('obj:gene_drive', 'is_a', 'obj:process', NULL, 1, 'kb', 'world:genetics/170', 'kb'),
+  ('obj:gene', 'has_part', 'obj:enhancer', NULL, 6, 'kb', 'world:genetics/170', 'kb'),
+  ('obj:gene', 'has_part', 'obj:silencer', NULL, 7, 'kb', 'world:genetics/170', 'kb'),
+  ('obj:replication', 'has_part', 'obj:replication_origin', NULL, 1, 'kb', 'world:genetics/170', 'kb'),
+  ('obj:genetic_engineering', 'used_for', 'act:design', NULL, 1, 'kb', 'world:genetics/170', 'kb'),
+  ('obj:expression_vector', 'used_for', 'act:design', NULL, 2, 'kb', 'world:genetics/170', 'kb'),
+  ('obj:gene_library', 'used_for', 'act:learn', NULL, 1, 'kb', 'world:genetics/170', 'kb'),
+  ('obj:gene_cassette', 'part_of', 'obj:recombinant_dna', NULL, 1, 'kb', 'world:genetics/170', 'kb');
+
+REPLACE INTO rita_essence (concept, n, kind, rel, obj, note_ru, source) VALUES
+  ('obj:enhancer', 1, 'essential', 'is_a', 'obj:dna', 'усиливающий участок — участок ДНК, который повышает активность гена при связывании регуляторных белков', 'world:genetics/170'),
+  ('obj:enhancer', 2, 'fact', 'fact', '', 'Усиливающий участок может находиться на заметном расстоянии от регулируемого гена.', 'world:genetics/170'),
+  ('obj:silencer', 1, 'essential', 'is_a', 'obj:dna', 'подавляющий участок — участок ДНК, который снижает активность гена при связывании регуляторных белков', 'world:genetics/170'),
+  ('obj:silencer', 2, 'fact', 'fact', '', 'Подавляющий участок действует как регулятор транскрипции.', 'world:genetics/170'),
+  ('obj:transcription_factor', 1, 'essential', 'is_a', 'obj:protein', 'транскрипционный фактор — белок, который связывается с регуляторными участками ДНК и изменяет считывание гена', 'world:genetics/170'),
+  ('obj:transcription_factor', 2, 'fact', 'fact', '', 'Транскрипционные факторы могут усиливать или подавлять экспрессию генов.', 'world:genetics/170'),
+  ('obj:replication_origin', 1, 'essential', 'is_a', 'obj:dna', 'начало репликации — участок ДНК, с которого начинается её удвоение', 'world:genetics/170'),
+  ('obj:replication_origin', 2, 'fact', 'fact', '', 'В одной молекуле ДНК может быть несколько начал репликации.', 'world:genetics/170'),
+  ('obj:replication_fork', 1, 'essential', 'is_a', 'obj:process', 'репликационная вилка — область, в которой расходятся цепи ДНК и строятся их копии', 'world:genetics/170'),
+  ('obj:replication_fork', 2, 'fact', 'fact', '', 'Репликационная вилка перемещается вдоль молекулы ДНК.', 'world:genetics/170'),
+  ('obj:dna_polymerase', 1, 'essential', 'is_a', 'obj:protein', 'полимераза ДНК — фермент, который синтезирует новую цепь ДНК по матрице', 'world:genetics/170'),
+  ('obj:dna_polymerase', 2, 'fact', 'fact', '', 'Полимераза ДНК присоединяет нуклеотиды к растущей цепи.', 'world:genetics/170'),
+  ('obj:rna_polymerase', 1, 'essential', 'is_a', 'obj:protein', 'полимераза РНК — фермент, который синтезирует цепь РНК по матрице ДНК или РНК', 'world:genetics/170'),
+  ('obj:rna_polymerase', 2, 'fact', 'fact', '', 'Полимераза РНК начинает транскрипцию после распознавания регуляторного участка.', 'world:genetics/170'),
+  ('obj:reverse_transcription', 1, 'essential', 'is_a', 'obj:process', 'обратная транскрипция — синтез ДНК на матрице РНК', 'world:genetics/170'),
+  ('obj:reverse_transcription', 2, 'fact', 'fact', '', 'Обратная транскрипция характерна для ретровирусов и используется в молекулярной биологии.', 'world:genetics/170'),
+  ('obj:reverse_transcriptase', 1, 'essential', 'is_a', 'obj:enzyme', 'обратнотранскрипционный фермент — фермент, который синтезирует ДНК по матрице РНК', 'world:genetics/170'),
+  ('obj:reverse_transcriptase', 2, 'fact', 'fact', '', 'Обратнотранскрипционный фермент участвует в образовании ДНК-копии РНК.', 'world:genetics/170'),
+  ('obj:guide_rna', 1, 'essential', 'is_a', 'obj:rna', 'направляющая молекула РНК — молекула РНК, которая задаёт место связывания белкового комплекса с нуклеиновой кислотой', 'world:genetics/170'),
+  ('obj:guide_rna', 2, 'fact', 'fact', '', 'Направляющую молекулу РНК используют для адресного распознавания последовательности нуклеиновой кислоты.', 'world:genetics/170'),
+  ('obj:micro_rna', 1, 'essential', 'is_a', 'obj:rna', 'микро молекула РНК — короткая молекула РНК, регулирующая активность генов после транскрипции', 'world:genetics/170'),
+  ('obj:micro_rna', 2, 'fact', 'fact', '', 'Микро молекула РНК может уменьшать образование белка по матричной РНК.', 'world:genetics/170'),
+  ('obj:small_interfering_rna', 1, 'essential', 'is_a', 'obj:rna', 'малый интерферирующий молекула РНК — короткая двуцепочечная РНК, направляющая разрушение комплементарной матричной РНК', 'world:genetics/170'),
+  ('obj:small_interfering_rna', 2, 'fact', 'fact', '', 'Малый интерферирующий молекула РНК участвует в подавлении экспрессии выбранного гена.', 'world:genetics/170'),
+  ('obj:gene_cassette', 1, 'essential', 'is_a', 'obj:dna', 'генетическая кассета — собранный участок ДНК с геном и последовательностями, необходимыми для его работы', 'world:genetics/170'),
+  ('obj:gene_cassette', 2, 'fact', 'fact', '', 'Генетическую кассету можно включить в рекомбинантную ДНК.', 'world:genetics/170'),
+  ('obj:expression_vector', 1, 'essential', 'is_a', 'obj:vector', 'экспрессионный вектор — молекула ДНК, предназначенная для доставки гена и его работы в клетке', 'world:genetics/170'),
+  ('obj:expression_vector', 2, 'fact', 'fact', '', 'Экспрессионный вектор обычно содержит регуляторный участок и последовательность, которую переносят в клетку.', 'world:genetics/170'),
+  ('obj:gene_library', 1, 'essential', 'is_a', 'obj:notion', 'геномная библиотека — набор фрагментов ДНК, представляющий геном или его часть', 'world:genetics/170'),
+  ('obj:gene_library', 2, 'fact', 'fact', '', 'Геномную библиотеку используют для поиска и изучения последовательностей ДНК.', 'world:genetics/170'),
+  ('obj:molecular_clone', 1, 'essential', 'is_a', 'obj:dna', 'молекулярный клон — совокупность генетически одинаковых копий молекулы ДНК', 'world:genetics/170'),
+  ('obj:molecular_clone', 2, 'fact', 'fact', '', 'Молекулярный клон получают многократным копированием исходной последовательности.', 'world:genetics/170'),
+  ('obj:transgenic_organism', 1, 'essential', 'is_a', 'obj:organism', 'трансгенный организм — организм, в геном которого введён ген другого организма или искусственно созданная последовательность', 'world:genetics/170'),
+  ('obj:transgenic_organism', 2, 'fact', 'fact', '', 'Трансгенный организм сохраняет введённую последовательность в клетках или передаёт её потомкам при наследовании.', 'world:genetics/170'),
+  ('obj:gene_drive', 1, 'essential', 'is_a', 'obj:process', 'генетическая система направленного наследования — система, повышающая вероятность передачи выбранного варианта гена потомкам', 'world:genetics/170'),
+  ('obj:gene_drive', 2, 'fact', 'fact', '', 'Система направленного наследования может распространять выбранный вариант быстрее обычного наследования.', 'world:genetics/170');
+
+REPLACE INTO rita_domain_member (domain, concept, source) VALUES
+  ('dom:science.biology.genetics', 'obj:enhancer', 'world:genetics/170'),
+  ('dom:science.biology.genetics', 'obj:silencer', 'world:genetics/170'),
+  ('dom:science.biology.genetics', 'obj:transcription_factor', 'world:genetics/170'),
+  ('dom:science.biology.genetics', 'obj:replication_origin', 'world:genetics/170'),
+  ('dom:science.biology.genetics', 'obj:replication_fork', 'world:genetics/170'),
+  ('dom:science.biology.genetics', 'obj:dna_polymerase', 'world:genetics/170'),
+  ('dom:science.biology.genetics', 'obj:rna_polymerase', 'world:genetics/170'),
+  ('dom:science.biology.genetics', 'obj:reverse_transcription', 'world:genetics/170'),
+  ('dom:science.biology.genetics', 'obj:reverse_transcriptase', 'world:genetics/170'),
+  ('dom:science.biology.genetics', 'obj:guide_rna', 'world:genetics/170'),
+  ('dom:science.biology.genetics', 'obj:micro_rna', 'world:genetics/170'),
+  ('dom:science.biology.genetics', 'obj:small_interfering_rna', 'world:genetics/170'),
+  ('dom:science.biology.genetics', 'obj:gene_cassette', 'world:genetics/170'),
+  ('dom:science.biology.genetics', 'obj:expression_vector', 'world:genetics/170'),
+  ('dom:science.biology.genetics', 'obj:gene_library', 'world:genetics/170'),
+  ('dom:science.biology.genetics', 'obj:molecular_clone', 'world:genetics/170'),
+  ('dom:science.biology.genetics', 'obj:transgenic_organism', 'world:genetics/170'),
+  ('dom:science.biology.genetics', 'obj:gene_drive', 'world:genetics/170');

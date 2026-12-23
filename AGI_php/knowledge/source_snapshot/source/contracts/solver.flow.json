@@ -1,0 +1,100 @@
+{
+  "name": "solver.flow",
+  "version": 1,
+  "provider": "RitaFlowThermalSolver::solve",
+  "area": "решатели",
+  "consumers": ["RitaConsciousness", "RitaDesigner", "RitaDesignRepair"],
+  "about": "Расчёт гидравлической и тепловой сети машины: узловой метод Ньютона — Рафсона для напоров и расходов ветвей (Дарси — Вейсбах, местные сопротивления, характеристика насоса), рабочая точка насоса и кавитационный запас NPSH_a − NPSH_r, установившиеся температуры узлов при теплообмене через стенку, оребрение и рубашку (Q = k·F·ΔT_ln, противоточная эффективность). Единицы строго СИ: м, м³/с, Па, К, Вт; числа норм (плотность, вязкость, давление пара, теплоёмкость, запас NPSH, местные потери, шероховатость) берутся из картины мира.",
+  "shape": {
+    "type": "object",
+    "fields": {
+      "ok": {"type": "bool"},
+      "error": {"type": "string", "nullable": true},
+      "pressures_pa": {"type": "object", "fields": {}},
+      "flow_m3s": {"type": "object", "fields": {}},
+      "temps_K": {"type": "object", "fields": {}},
+      "npsh_margin_m": {"type": "number", "nullable": true},
+      "iterations": {"type": "int"},
+      "residual": {"type": "number"},
+      "atmosphere_pa": {"type": "number"},
+      "fluid": {"type": "string"},
+      "nodes": {"type": "list", "items": {"type": "object", "fields": {
+        "id": {"type": "string"},
+        "head_m": {"type": "number"},
+        "pressure_pa": {"type": "number"},
+        "pressure_abs_pa": {"type": "number"},
+        "demand_m3s": {"type": "number"},
+        "fixed": {"type": "bool"}
+      }}},
+      "branches": {"type": "list", "items": {"type": "object", "fields": {
+        "id": {"type": "string"},
+        "from": {"type": "string"},
+        "to": {"type": "string"},
+        "kind": {"type": "string"},
+        "flow_m3s": {"type": "number"},
+        "velocity_mps": {"type": "number"},
+        "reynolds": {"type": "number"},
+        "friction_factor": {"type": "number"},
+        "head_loss_m": {"type": "number"},
+        "pressure_drop_pa": {"type": "number"},
+        "pump_head_m": {"type": "number", "nullable": true}
+      }}},
+      "pumps": {"type": "list", "items": {"type": "object", "fields": {
+        "id": {"type": "string"},
+        "flow_m3s": {"type": "number"},
+        "head_m": {"type": "number"},
+        "efficiency": {"type": "number", "nullable": true},
+        "hydraulic_power_w": {"type": "number"},
+        "shaft_power_w": {"type": "number", "nullable": true},
+        "suction_node": {"type": "string"},
+        "npsh_a_m": {"type": "number"},
+        "npsh_r_m": {"type": "number", "nullable": true},
+        "margin_m": {"type": "number", "nullable": true},
+        "required_margin_m": {"type": "number"},
+        "passed": {"type": "bool", "nullable": true}
+      }}},
+      "npsh": {"type": "object", "nullable": true, "fields": {
+        "pump": {"type": "string"},
+        "margin_m": {"type": "number"},
+        "required_margin_m": {"type": "number"},
+        "passed": {"type": "bool"}
+      }},
+      "thermal": {"type": "object", "nullable": true, "fields": {
+        "ambient_K": {"type": "number"},
+        "nodes": {"type": "list", "items": {"type": "object", "fields": {
+          "id": {"type": "string"},
+          "temperature_K": {"type": "number", "nullable": true},
+          "power_w": {"type": "number"},
+          "fixed": {"type": "bool"}
+        }}},
+        "exchangers": {"type": "list", "items": {"type": "object", "fields": {
+          "id": {"type": "string"},
+          "hot_node": {"type": "string"},
+          "cold_node": {"type": "string"},
+          "UA_w_k": {"type": "number"},
+          "hot_capacity_w_k": {"type": "number"},
+          "cold_capacity_w_k": {"type": "number", "nullable": true},
+          "cmin_w_k": {"type": "number"},
+          "effectiveness": {"type": "number"},
+          "ntu": {"type": "number"},
+          "conductance_w_k": {"type": "number"},
+          "heat_w": {"type": "number", "nullable": true},
+          "dt_ln_K": {"type": "number", "nullable": true}
+        }}},
+        "walls": {"type": "list", "items": {"type": "object", "fields": {
+          "id": {"type": "string"},
+          "node": {"type": "string"},
+          "ambient_node": {"type": "string"},
+          "UA_w_k": {"type": "number"},
+          "heat_w": {"type": "number", "nullable": true}
+        }}},
+        "total_source_w": {"type": "number"},
+        "total_removed_w": {"type": "number"},
+        "balance_error_w": {"type": "number"},
+        "link_count": {"type": "int"}
+      }},
+      "checks": {"type": "list", "items": {"type": "any"}},
+      "warnings": {"type": "list", "items": {"type": "string"}}
+    }
+  }
+}

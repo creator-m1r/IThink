@@ -1,0 +1,17 @@
+{
+  "about": "Цикл одной реплики Риты для схемы мозга (Rita/docs/46-BRAIN-MAP.md): этапы по порядку, порт или модуль этапа, что этап читает и пишет. Новый этап — строка здесь; схема в интерфейсе строится из этого файла и реестра портов.",
+  "stages": [
+    { "id": "board", "title": "Лист разбора", "module": "RitaBoard", "about": "один разбор реплики на всех; свежая картина мира", "reads": [], "writes": ["rita_board"] },
+    { "id": "consent", "title": "Согласие на память", "module": "RitaConsent", "about": "уровень памяти о человеке, «забудь всё обо мне»", "reads": ["rita_memory_consent"], "writes": ["rita_memory_consent"] },
+    { "id": "verdict", "title": "Отзыв «неверно / верно»", "module": "RitaThink::verdict", "about": "перепроверка без ошибочного алгоритма", "reads": ["rita_wm"], "writes": ["rita_construct_issue"] },
+    { "id": "memory", "title": "Память разговора", "module": "RitaThink::quiz · aboutPerson · causeMemory", "about": "задача того же вида, о собеседнике, причины из разговора", "reads": ["rita_board", "rita_person_map"], "writes": ["rita_wm"] },
+    { "id": "intents", "title": "Намерения", "port": "segments", "about": "части сообщения по устройству: ритуал, вопрос, задача, условие", "reads": ["rita_branch"], "writes": [] },
+    { "id": "perceive", "title": "Восприятие", "port": "sentence", "about": "морфология, чтения слов, группы, роли, дерево связей", "reads": ["rita_form_index", "rita_lex", "rita_sense", "rita_syntax_rule"], "writes": [] },
+    { "id": "construct", "title": "Конструкция", "port": "construct", "about": "сущности, величины, связи, связность, подпись без чисел", "reads": ["rita_concept", "rita_relation", "rita_conj"], "writes": ["rita_construct"] },
+    { "id": "world", "title": "Картина мира", "module": "RitaWorld · RitaScale", "about": "род, связи с наследованием, слои масштаба", "reads": ["rita_concept", "rita_relation", "rita_entity_layer", "rita_scale"], "writes": [] },
+    { "id": "solve", "title": "Решение", "port": "solve", "about": "решатели через порты, самопроверка, «одна ошибка — один раз»", "reads": ["rita_math_frame", "rita_law", "rita_construct_issue"], "writes": ["rita_construct_issue"] },
+    { "id": "speak", "title": "Речь", "module": "RitaSpeak", "about": "конструкции ответа, формы слов, обратная проверка", "reads": ["rita_construction", "rita_branch"], "writes": [] },
+    { "id": "learn", "title": "Самообучение", "port": "learn", "about": "новые слова, связи, конструкции из реплик и книг", "reads": ["rita_learn"], "writes": ["rita_learn", "rita_relation", "rita_learn_proof"] },
+    { "id": "reflect", "title": "Рефлексия", "port": "person", "about": "карта человека в свободное время", "reads": ["rita_board"], "writes": ["rita_person_map"] }
+  ]
+}

@@ -1,0 +1,1001 @@
+# ImageNet-1k (ILSVRC 2012): номер класса, WordNet, название (LOC_synset_mapping), простое название (imagenet-simple-labels), гиперонимы WordNet снизу вверх
+0	n01440764	tench	tench	cyprinid|cypriniform_fish|soft-finned_fish|teleost_fish|bony_fish|fish
+1	n01443537	goldfish	goldfish	cyprinid|cypriniform_fish|soft-finned_fish|teleost_fish|bony_fish|fish
+2	n01484850	great white shark	great white shark	mackerel_shark|shark|elasmobranch|cartilaginous_fish|fish|aquatic_vertebrate
+3	n01491361	tiger shark	tiger shark	requiem_shark|shark|elasmobranch|cartilaginous_fish|fish|aquatic_vertebrate
+4	n01494475	hammerhead	hammerhead shark	shark|elasmobranch|cartilaginous_fish|fish|aquatic_vertebrate|vertebrate
+5	n01496331	electric ray	electric ray	ray|elasmobranch|cartilaginous_fish|fish|aquatic_vertebrate|vertebrate
+6	n01498041	stingray	stingray	ray|elasmobranch|cartilaginous_fish|fish|aquatic_vertebrate|vertebrate
+7	n01514668	cock	cock	bird|vertebrate|chordate|animal|organism|living_thing
+8	n01514859	hen	hen	bird|vertebrate|chordate|animal|organism|living_thing
+9	n01518878	ostrich	ostrich	ratite|bird|vertebrate|chordate|animal|organism
+10	n01530575	brambling	brambling	finch|oscine|passerine|bird|vertebrate|chordate
+11	n01531178	goldfinch	goldfinch	finch|oscine|passerine|bird|vertebrate|chordate
+12	n01532829	house finch	house finch	finch|oscine|passerine|bird|vertebrate|chordate
+13	n01534433	junco	junco	finch|oscine|passerine|bird|vertebrate|chordate
+14	n01537544	indigo bunting	indigo bunting	bunting|finch|oscine|passerine|bird|vertebrate
+15	n01558993	robin	American robin	thrush|oscine|passerine|bird|vertebrate|chordate
+16	n01560419	bulbul	bulbul	nightingale|thrush|oscine|passerine|bird|vertebrate
+17	n01580077	jay	jay	corvine_bird|oscine|passerine|bird|vertebrate|chordate
+18	n01582220	magpie	magpie	corvine_bird|oscine|passerine|bird|vertebrate|chordate
+19	n01592084	chickadee	chickadee	titmouse|oscine|passerine|bird|vertebrate|chordate
+20	n01601694	water ouzel	American dipper	oscine|passerine|bird|vertebrate|chordate|animal
+21	n01608432	kite	kite	hawk|bird_of_prey|bird|vertebrate|chordate|animal
+22	n01614925	bald eagle	bald eagle	eagle|bird_of_prey|bird|vertebrate|chordate|animal
+23	n01616318	vulture	vulture	bird_of_prey|bird|vertebrate|chordate|animal|organism
+24	n01622779	great grey owl	great grey owl	owl|bird_of_prey|bird|vertebrate|chordate|animal
+25	n01629819	European fire salamander	fire salamander	salamander|amphibian|vertebrate|chordate|animal|organism
+26	n01630670	common newt	smooth newt	newt|salamander|amphibian|vertebrate|chordate|animal
+27	n01631663	eft	newt	newt|salamander|amphibian|vertebrate|chordate|animal
+28	n01632458	spotted salamander	spotted salamander	ambystomid|salamander|amphibian|vertebrate|chordate|animal
+29	n01632777	axolotl	axolotl	ambystomid|salamander|amphibian|vertebrate|chordate|animal
+30	n01641577	bullfrog	American bullfrog	true_frog|frog|amphibian|vertebrate|chordate|animal
+31	n01644373	tree frog	tree frog	frog|amphibian|vertebrate|chordate|animal|organism
+32	n01644900	tailed frog	tailed frog	frog|amphibian|vertebrate|chordate|animal|organism
+33	n01664065	loggerhead	loggerhead sea turtle	sea_turtle|turtle|chelonian|anapsid|reptile|vertebrate
+34	n01665541	leatherback turtle	leatherback sea turtle	sea_turtle|turtle|chelonian|anapsid|reptile|vertebrate
+35	n01667114	mud turtle	mud turtle	turtle|chelonian|anapsid|reptile|vertebrate|chordate
+36	n01667778	terrapin	terrapin	turtle|chelonian|anapsid|reptile|vertebrate|chordate
+37	n01669191	box turtle	box turtle	turtle|chelonian|anapsid|reptile|vertebrate|chordate
+38	n01675722	banded gecko	banded gecko	gecko|lizard|saurian|diapsid|reptile|vertebrate
+39	n01677366	common iguana	green iguana	iguanid|lizard|saurian|diapsid|reptile|vertebrate
+40	n01682714	American chameleon	Carolina anole	iguanid|lizard|saurian|diapsid|reptile|vertebrate
+41	n01685808	whiptail	desert grassland whiptail lizard	teiid_lizard|lizard|saurian|diapsid|reptile|vertebrate
+42	n01687978	agama	agama	agamid|lizard|saurian|diapsid|reptile|vertebrate
+43	n01688243	frilled lizard	frilled-necked lizard	agamid|lizard|saurian|diapsid|reptile|vertebrate
+44	n01689811	alligator lizard	alligator lizard	anguid_lizard|lizard|saurian|diapsid|reptile|vertebrate
+45	n01692333	Gila monster	Gila monster	venomous_lizard|lizard|saurian|diapsid|reptile|vertebrate
+46	n01693334	green lizard	European green lizard	lacertid_lizard|lizard|saurian|diapsid|reptile|vertebrate
+47	n01694178	African chameleon	chameleon	chameleon|lizard|saurian|diapsid|reptile|vertebrate
+48	n01695060	Komodo dragon	Komodo dragon	monitor|lizard|saurian|diapsid|reptile|vertebrate
+49	n01697457	African crocodile	Nile crocodile	crocodile|crocodilian_reptile|diapsid|reptile|vertebrate|chordate
+50	n01698640	American alligator	American alligator	alligator|crocodilian_reptile|diapsid|reptile|vertebrate|chordate
+51	n01704323	triceratops	triceratops	ceratopsian|ornithischian|dinosaur|archosaur|diapsid|reptile
+52	n01728572	thunder snake	worm snake	colubrid_snake|snake|diapsid|reptile|vertebrate|chordate
+53	n01728920	ringneck snake	ring-necked snake	colubrid_snake|snake|diapsid|reptile|vertebrate|chordate
+54	n01729322	hognose snake	eastern hog-nosed snake	colubrid_snake|snake|diapsid|reptile|vertebrate|chordate
+55	n01729977	green snake	smooth green snake	colubrid_snake|snake|diapsid|reptile|vertebrate|chordate
+56	n01734418	king snake	kingsnake	colubrid_snake|snake|diapsid|reptile|vertebrate|chordate
+57	n01735189	garter snake	garter snake	colubrid_snake|snake|diapsid|reptile|vertebrate|chordate
+58	n01737021	water snake	water snake	colubrid_snake|snake|diapsid|reptile|vertebrate|chordate
+59	n01739381	vine snake	vine snake	colubrid_snake|snake|diapsid|reptile|vertebrate|chordate
+60	n01740131	night snake	night snake	colubrid_snake|snake|diapsid|reptile|vertebrate|chordate
+61	n01742172	boa constrictor	boa constrictor	boa|constrictor|snake|diapsid|reptile|vertebrate
+62	n01744401	rock python	African rock python	python|boa|constrictor|snake|diapsid|reptile
+63	n01748264	Indian cobra	Indian cobra	cobra|elapid|snake|diapsid|reptile|vertebrate
+64	n01749939	green mamba	green mamba	black_mamba|mamba|elapid|snake|diapsid|reptile
+65	n01751748	sea snake	sea snake	snake|diapsid|reptile|vertebrate|chordate|animal
+66	n01753488	horned viper	Saharan horned viper	viper|snake|diapsid|reptile|vertebrate|chordate
+67	n01755581	diamondback	eastern diamondback rattlesnake	rattlesnake|pit_viper|viper|snake|diapsid|reptile
+68	n01756291	sidewinder	sidewinder	rattlesnake|pit_viper|viper|snake|diapsid|reptile
+69	n01768244	trilobite	trilobite	arthropod|invertebrate|animal|organism|living_thing|whole
+70	n01770081	harvestman	harvestman	arachnid|arthropod|invertebrate|animal|organism|living_thing
+71	n01770393	scorpion	scorpion	arachnid|arthropod|invertebrate|animal|organism|living_thing
+72	n01773157	black and gold garden spider	yellow garden spider	spider|arachnid|arthropod|invertebrate|animal|organism
+73	n01773549	barn spider	barn spider	spider|arachnid|arthropod|invertebrate|animal|organism
+74	n01773797	garden spider	European garden spider	spider|arachnid|arthropod|invertebrate|animal|organism
+75	n01774384	black widow	southern black widow	spider|arachnid|arthropod|invertebrate|animal|organism
+76	n01774750	tarantula	tarantula	spider|arachnid|arthropod|invertebrate|animal|organism
+77	n01775062	wolf spider	wolf spider	spider|arachnid|arthropod|invertebrate|animal|organism
+78	n01776313	tick	tick	acarine|arachnid|arthropod|invertebrate|animal|organism
+79	n01784675	centipede	centipede	arthropod|invertebrate|animal|organism|living_thing|whole
+80	n01795545	black grouse	black grouse	grouse|game_bird|gallinaceous_bird|bird|vertebrate|chordate
+81	n01796340	ptarmigan	ptarmigan	grouse|game_bird|gallinaceous_bird|bird|vertebrate|chordate
+82	n01797886	ruffed grouse	ruffed grouse	grouse|game_bird|gallinaceous_bird|bird|vertebrate|chordate
+83	n01798484	prairie chicken	prairie grouse	grouse|game_bird|gallinaceous_bird|bird|vertebrate|chordate
+84	n01806143	peacock	peacock	peafowl|pheasant|phasianid|game_bird|gallinaceous_bird|bird
+85	n01806567	quail	quail	phasianid|game_bird|gallinaceous_bird|bird|vertebrate|chordate
+86	n01807496	partridge	partridge	phasianid|game_bird|gallinaceous_bird|bird|vertebrate|chordate
+87	n01817953	African grey	grey parrot	parrot|bird|vertebrate|chordate|animal|organism
+88	n01818515	macaw	macaw	parrot|bird|vertebrate|chordate|animal|organism
+89	n01819313	sulphur-crested cockatoo	sulphur-crested cockatoo	cockatoo|parrot|bird|vertebrate|chordate|animal
+90	n01820546	lorikeet	lorikeet	lory|parrot|bird|vertebrate|chordate|animal
+91	n01824575	coucal	coucal	cuckoo|cuculiform_bird|bird|vertebrate|chordate|animal
+92	n01828970	bee eater	bee eater	coraciiform_bird|bird|vertebrate|chordate|animal|organism
+93	n01829413	hornbill	hornbill	coraciiform_bird|bird|vertebrate|chordate|animal|organism
+94	n01833805	hummingbird	hummingbird	apodiform_bird|bird|vertebrate|chordate|animal|organism
+95	n01843065	jacamar	jacamar	piciform_bird|bird|vertebrate|chordate|animal|organism
+96	n01843383	toucan	toucan	piciform_bird|bird|vertebrate|chordate|animal|organism
+97	n01847000	drake	duck	duck|anseriform_bird|waterfowl|aquatic_bird|bird|vertebrate
+98	n01855032	red-breasted merganser	red-breasted merganser	merganser|sea_duck|duck|anseriform_bird|waterfowl|aquatic_bird
+99	n01855672	goose	goose	anseriform_bird|waterfowl|aquatic_bird|bird|vertebrate|chordate
+100	n01860187	black swan	black swan	swan|aquatic_bird|bird|vertebrate|chordate|animal
+101	n01871265	tusker	tusker	mammal|vertebrate|chordate|animal|organism|living_thing
+102	n01872401	echidna	echidna	monotreme|prototherian|mammal|vertebrate|chordate|animal
+103	n01873310	platypus	platypus	monotreme|prototherian|mammal|vertebrate|chordate|animal
+104	n01877812	wallaby	wallaby	kangaroo|marsupial|metatherian|mammal|vertebrate|chordate
+105	n01882714	koala	koala	phalanger|marsupial|metatherian|mammal|vertebrate|chordate
+106	n01883070	wombat	wombat	marsupial|metatherian|mammal|vertebrate|chordate|animal
+107	n01910747	jellyfish	jellyfish	coelenterate|invertebrate|animal|organism|living_thing|whole
+108	n01914609	sea anemone	sea anemone	anthozoan|coelenterate|invertebrate|animal|organism|living_thing
+109	n01917289	brain coral	brain coral	stony_coral|coral|anthozoan|coelenterate|invertebrate|animal
+110	n01924916	flatworm	flatworm	worm|invertebrate|animal|organism|living_thing|whole
+111	n01930112	nematode	nematode	worm|invertebrate|animal|organism|living_thing|whole
+112	n01943899	conch	conch	gastropod|mollusk|invertebrate|animal|organism|living_thing
+113	n01944390	snail	snail	gastropod|mollusk|invertebrate|animal|organism|living_thing
+114	n01945685	slug	slug	gastropod|mollusk|invertebrate|animal|organism|living_thing
+115	n01950731	sea slug	sea slug	gastropod|mollusk|invertebrate|animal|organism|living_thing
+116	n01955084	chiton	chiton	mollusk|invertebrate|animal|organism|living_thing|whole
+117	n01968897	chambered nautilus	chambered nautilus	cephalopod|mollusk|invertebrate|animal|organism|living_thing
+118	n01978287	Dungeness crab	Dungeness crab	crab|decapod_crustacean|crustacean|arthropod|invertebrate|animal
+119	n01978455	rock crab	rock crab	crab|decapod_crustacean|crustacean|arthropod|invertebrate|animal
+120	n01980166	fiddler crab	fiddler crab	crab|decapod_crustacean|crustacean|arthropod|invertebrate|animal
+121	n01981276	king crab	red king crab	crab|decapod_crustacean|crustacean|arthropod|invertebrate|animal
+122	n01983481	American lobster	American lobster	true_lobster|lobster|decapod_crustacean|crustacean|arthropod|invertebrate
+123	n01984695	spiny lobster	spiny lobster	lobster|decapod_crustacean|crustacean|arthropod|invertebrate|animal
+124	n01985128	crayfish	crayfish	decapod_crustacean|crustacean|arthropod|invertebrate|animal|organism
+125	n01986214	hermit crab	hermit crab	decapod_crustacean|crustacean|arthropod|invertebrate|animal|organism
+126	n01990800	isopod	isopod	malacostracan_crustacean|crustacean|arthropod|invertebrate|animal|organism
+127	n02002556	white stork	white stork	stork|wading_bird|aquatic_bird|bird|vertebrate|chordate
+128	n02002724	black stork	black stork	stork|wading_bird|aquatic_bird|bird|vertebrate|chordate
+129	n02006656	spoonbill	spoonbill	wading_bird|aquatic_bird|bird|vertebrate|chordate|animal
+130	n02007558	flamingo	flamingo	wading_bird|aquatic_bird|bird|vertebrate|chordate|animal
+131	n02009229	little blue heron	little blue heron	heron|wading_bird|aquatic_bird|bird|vertebrate|chordate
+132	n02009912	American egret	great egret	egret|heron|wading_bird|aquatic_bird|bird|vertebrate
+133	n02011460	bittern	bittern	heron|wading_bird|aquatic_bird|bird|vertebrate|chordate
+134	n02012849	crane	crane (bird)	wading_bird|aquatic_bird|bird|vertebrate|chordate|animal
+135	n02013706	limpkin	limpkin	wading_bird|aquatic_bird|bird|vertebrate|chordate|animal
+136	n02017213	European gallinule	common gallinule	purple_gallinule|gallinule|aquatic_bird|bird|vertebrate|chordate
+137	n02018207	American coot	American coot	coot|rail|wading_bird|aquatic_bird|bird|vertebrate
+138	n02018795	bustard	bustard	wading_bird|aquatic_bird|bird|vertebrate|chordate|animal
+139	n02025239	ruddy turnstone	ruddy turnstone	turnstone|plover|shorebird|wading_bird|aquatic_bird|bird
+140	n02027492	red-backed sandpiper	dunlin	sandpiper|shorebird|wading_bird|aquatic_bird|bird|vertebrate
+141	n02028035	redshank	common redshank	sandpiper|shorebird|wading_bird|aquatic_bird|bird|vertebrate
+142	n02033041	dowitcher	dowitcher	snipe|shorebird|wading_bird|aquatic_bird|bird|vertebrate
+143	n02037110	oystercatcher	oystercatcher	shorebird|wading_bird|aquatic_bird|bird|vertebrate|chordate
+144	n02051845	pelican	pelican	pelecaniform_seabird|seabird|aquatic_bird|bird|vertebrate|chordate
+145	n02056570	king penguin	king penguin	penguin|sphenisciform_seabird|seabird|aquatic_bird|bird|vertebrate
+146	n02058221	albatross	albatross	pelagic_bird|seabird|aquatic_bird|bird|vertebrate|chordate
+147	n02066245	grey whale	grey whale	baleen_whale|whale|cetacean|aquatic_mammal|placental|mammal
+148	n02071294	killer whale	killer whale	dolphin|toothed_whale|whale|cetacean|aquatic_mammal|placental
+149	n02074367	dugong	dugong	sea_cow|aquatic_mammal|placental|mammal|vertebrate|chordate
+150	n02077923	sea lion	sea lion	eared_seal|seal|pinniped_mammal|aquatic_mammal|placental|mammal
+151	n02085620	Chihuahua	Chihuahua	toy_dog|dog|canine|carnivore|placental|mammal
+152	n02085782	Japanese spaniel	Japanese Chin	toy_dog|dog|canine|carnivore|placental|mammal
+153	n02085936	Maltese dog	Maltese	toy_dog|dog|canine|carnivore|placental|mammal
+154	n02086079	Pekinese	Pekingese	toy_dog|dog|canine|carnivore|placental|mammal
+155	n02086240	Shih-Tzu	Shih Tzu	toy_dog|dog|canine|carnivore|placental|mammal
+156	n02086646	Blenheim spaniel	King Charles Spaniel	english_toy_spaniel|toy_spaniel|toy_dog|dog|canine|carnivore
+157	n02086910	papillon	Papillon	toy_spaniel|toy_dog|dog|canine|carnivore|placental
+158	n02087046	toy terrier	toy terrier	toy_dog|dog|canine|carnivore|placental|mammal
+159	n02087394	Rhodesian ridgeback	Rhodesian Ridgeback	hunting_dog|dog|canine|carnivore|placental|mammal
+160	n02088094	Afghan hound	Afghan Hound	hound|hunting_dog|dog|canine|carnivore|placental
+161	n02088238	basset	Basset Hound	hound|hunting_dog|dog|canine|carnivore|placental
+162	n02088364	beagle	Beagle	hound|hunting_dog|dog|canine|carnivore|placental
+163	n02088466	bloodhound	Bloodhound	hound|hunting_dog|dog|canine|carnivore|placental
+164	n02088632	bluetick	Bluetick Coonhound	hound|hunting_dog|dog|canine|carnivore|placental
+165	n02089078	black-and-tan coonhound	Black and Tan Coonhound	coonhound|hound|hunting_dog|dog|canine|carnivore
+166	n02089867	Walker hound	Treeing Walker Coonhound	foxhound|hound|hunting_dog|dog|canine|carnivore
+167	n02089973	English foxhound	English foxhound	foxhound|hound|hunting_dog|dog|canine|carnivore
+168	n02090379	redbone	Redbone Coonhound	hound|hunting_dog|dog|canine|carnivore|placental
+169	n02090622	borzoi	borzoi	wolfhound|hound|hunting_dog|dog|canine|carnivore
+170	n02090721	Irish wolfhound	Irish Wolfhound	wolfhound|hound|hunting_dog|dog|canine|carnivore
+171	n02091032	Italian greyhound	Italian Greyhound	greyhound|racer|animal|organism|living_thing|whole
+172	n02091134	whippet	Whippet	greyhound|racer|animal|organism|living_thing|whole
+173	n02091244	Ibizan hound	Ibizan Hound	hound|hunting_dog|dog|canine|carnivore|placental
+174	n02091467	Norwegian elkhound	Norwegian Elkhound	hound|hunting_dog|dog|canine|carnivore|placental
+175	n02091635	otterhound	Otterhound	hound|hunting_dog|dog|canine|carnivore|placental
+176	n02091831	Saluki	Saluki	hound|hunting_dog|dog|canine|carnivore|placental
+177	n02092002	Scottish deerhound	Scottish Deerhound	hound|hunting_dog|dog|canine|carnivore|placental
+178	n02092339	Weimaraner	Weimaraner	hound|hunting_dog|dog|canine|carnivore|placental
+179	n02093256	Staffordshire bullterrier	Staffordshire Bull Terrier	bullterrier|terrier|hunting_dog|dog|canine|carnivore
+180	n02093428	American Staffordshire terrier	American Staffordshire Terrier	bullterrier|terrier|hunting_dog|dog|canine|carnivore
+181	n02093647	Bedlington terrier	Bedlington Terrier	terrier|hunting_dog|dog|canine|carnivore|placental
+182	n02093754	Border terrier	Border Terrier	terrier|hunting_dog|dog|canine|carnivore|placental
+183	n02093859	Kerry blue terrier	Kerry Blue Terrier	terrier|hunting_dog|dog|canine|carnivore|placental
+184	n02093991	Irish terrier	Irish Terrier	terrier|hunting_dog|dog|canine|carnivore|placental
+185	n02094114	Norfolk terrier	Norfolk Terrier	terrier|hunting_dog|dog|canine|carnivore|placental
+186	n02094258	Norwich terrier	Norwich Terrier	terrier|hunting_dog|dog|canine|carnivore|placental
+187	n02094433	Yorkshire terrier	Yorkshire Terrier	terrier|hunting_dog|dog|canine|carnivore|placental
+188	n02095314	wire-haired fox terrier	Wire Fox Terrier	fox_terrier|terrier|hunting_dog|dog|canine|carnivore
+189	n02095570	Lakeland terrier	Lakeland Terrier	wirehair|terrier|hunting_dog|dog|canine|carnivore
+190	n02095889	Sealyham terrier	Sealyham Terrier	welsh_terrier|wirehair|terrier|hunting_dog|dog|canine
+191	n02096051	Airedale	Airedale Terrier	terrier|hunting_dog|dog|canine|carnivore|placental
+192	n02096177	cairn	Cairn Terrier	terrier|hunting_dog|dog|canine|carnivore|placental
+193	n02096294	Australian terrier	Australian Terrier	terrier|hunting_dog|dog|canine|carnivore|placental
+194	n02096437	Dandie Dinmont	Dandie Dinmont Terrier	terrier|hunting_dog|dog|canine|carnivore|placental
+195	n02096585	Boston bull	Boston Terrier	terrier|hunting_dog|dog|canine|carnivore|placental
+196	n02097047	miniature schnauzer	Miniature Schnauzer	schnauzer|terrier|hunting_dog|dog|canine|carnivore
+197	n02097130	giant schnauzer	Giant Schnauzer	schnauzer|terrier|hunting_dog|dog|canine|carnivore
+198	n02097209	standard schnauzer	Standard Schnauzer	schnauzer|terrier|hunting_dog|dog|canine|carnivore
+199	n02097298	Scotch terrier	Scottish Terrier	terrier|hunting_dog|dog|canine|carnivore|placental
+200	n02097474	Tibetan terrier	Tibetan Terrier	terrier|hunting_dog|dog|canine|carnivore|placental
+201	n02097658	silky terrier	Australian Silky Terrier	terrier|hunting_dog|dog|canine|carnivore|placental
+202	n02098105	soft-coated wheaten terrier	Soft-coated Wheaten Terrier	terrier|hunting_dog|dog|canine|carnivore|placental
+203	n02098286	West Highland white terrier	West Highland White Terrier	terrier|hunting_dog|dog|canine|carnivore|placental
+204	n02098413	Lhasa	Lhasa Apso	terrier|hunting_dog|dog|canine|carnivore|placental
+205	n02099267	flat-coated retriever	Flat-Coated Retriever	retriever|sporting_dog|hunting_dog|dog|canine|carnivore
+206	n02099429	curly-coated retriever	Curly-coated Retriever	retriever|sporting_dog|hunting_dog|dog|canine|carnivore
+207	n02099601	golden retriever	Golden Retriever	retriever|sporting_dog|hunting_dog|dog|canine|carnivore
+208	n02099712	Labrador retriever	Labrador Retriever	retriever|sporting_dog|hunting_dog|dog|canine|carnivore
+209	n02099849	Chesapeake Bay retriever	Chesapeake Bay Retriever	retriever|sporting_dog|hunting_dog|dog|canine|carnivore
+210	n02100236	German short-haired pointer	German Shorthaired Pointer	pointer|sporting_dog|hunting_dog|dog|canine|carnivore
+211	n02100583	vizsla	Vizsla	pointer|sporting_dog|hunting_dog|dog|canine|carnivore
+212	n02100735	English setter	English Setter	setter|sporting_dog|hunting_dog|dog|canine|carnivore
+213	n02100877	Irish setter	Irish Setter	setter|sporting_dog|hunting_dog|dog|canine|carnivore
+214	n02101006	Gordon setter	Gordon Setter	setter|sporting_dog|hunting_dog|dog|canine|carnivore
+215	n02101388	Brittany spaniel	Brittany Spaniel	spaniel|sporting_dog|hunting_dog|dog|canine|carnivore
+216	n02101556	clumber	Clumber Spaniel	spaniel|sporting_dog|hunting_dog|dog|canine|carnivore
+217	n02102040	English springer	English Springer Spaniel	springer_spaniel|spaniel|sporting_dog|hunting_dog|dog|canine
+218	n02102177	Welsh springer spaniel	Welsh Springer Spaniel	springer_spaniel|spaniel|sporting_dog|hunting_dog|dog|canine
+219	n02102318	cocker spaniel	Cocker Spaniels	spaniel|sporting_dog|hunting_dog|dog|canine|carnivore
+220	n02102480	Sussex spaniel	Sussex Spaniel	spaniel|sporting_dog|hunting_dog|dog|canine|carnivore
+221	n02102973	Irish water spaniel	Irish Water Spaniel	water_spaniel|spaniel|sporting_dog|hunting_dog|dog|canine
+222	n02104029	kuvasz	Kuvasz	watchdog|working_dog|dog|canine|carnivore|placental
+223	n02104365	schipperke	Schipperke	watchdog|working_dog|dog|canine|carnivore|placental
+224	n02105056	groenendael	Groenendael	belgian_sheepdog|shepherd_dog|working_dog|dog|canine|carnivore
+225	n02105162	malinois	Malinois	belgian_sheepdog|shepherd_dog|working_dog|dog|canine|carnivore
+226	n02105251	briard	Briard	shepherd_dog|working_dog|dog|canine|carnivore|placental
+227	n02105412	kelpie	Australian Kelpie	shepherd_dog|working_dog|dog|canine|carnivore|placental
+228	n02105505	komondor	Komondor	shepherd_dog|working_dog|dog|canine|carnivore|placental
+229	n02105641	Old English sheepdog	Old English Sheepdog	shepherd_dog|working_dog|dog|canine|carnivore|placental
+230	n02105855	Shetland sheepdog	Shetland Sheepdog	shepherd_dog|working_dog|dog|canine|carnivore|placental
+231	n02106030	collie	collie	shepherd_dog|working_dog|dog|canine|carnivore|placental
+232	n02106166	Border collie	Border Collie	shepherd_dog|working_dog|dog|canine|carnivore|placental
+233	n02106382	Bouvier des Flandres	Bouvier des Flandres	shepherd_dog|working_dog|dog|canine|carnivore|placental
+234	n02106550	Rottweiler	Rottweiler	shepherd_dog|working_dog|dog|canine|carnivore|placental
+235	n02106662	German shepherd	German Shepherd Dog	shepherd_dog|working_dog|dog|canine|carnivore|placental
+236	n02107142	Doberman	Dobermann	pinscher|watchdog|working_dog|dog|canine|carnivore
+237	n02107312	miniature pinscher	Miniature Pinscher	pinscher|watchdog|working_dog|dog|canine|carnivore
+238	n02107574	Greater Swiss Mountain dog	Greater Swiss Mountain Dog	sennenhunde|working_dog|dog|canine|carnivore|placental
+239	n02107683	Bernese mountain dog	Bernese Mountain Dog	sennenhunde|working_dog|dog|canine|carnivore|placental
+240	n02107908	Appenzeller	Appenzeller Sennenhund	sennenhunde|working_dog|dog|canine|carnivore|placental
+241	n02108000	EntleBucher	Entlebucher Sennenhund	sennenhunde|working_dog|dog|canine|carnivore|placental
+242	n02108089	boxer	Boxer	working_dog|dog|canine|carnivore|placental|mammal
+243	n02108422	bull mastiff	Bullmastiff	working_dog|dog|canine|carnivore|placental|mammal
+244	n02108551	Tibetan mastiff	Tibetan Mastiff	mastiff|working_dog|dog|canine|carnivore|placental
+245	n02108915	French bulldog	French Bulldog	bulldog|working_dog|dog|canine|carnivore|placental
+246	n02109047	Great Dane	Great Dane	working_dog|dog|canine|carnivore|placental|mammal
+247	n02109525	Saint Bernard	St. Bernard	working_dog|dog|canine|carnivore|placental|mammal
+248	n02109961	Eskimo dog	husky	working_dog|dog|canine|carnivore|placental|mammal
+249	n02110063	malamute	Alaskan Malamute	sled_dog|working_dog|dog|canine|carnivore|placental
+250	n02110185	Siberian husky	Siberian Husky	sled_dog|working_dog|dog|canine|carnivore|placental
+251	n02110341	dalmatian	Dalmatian	dog|canine|carnivore|placental|mammal|vertebrate
+252	n02110627	affenpinscher	Affenpinscher	pinscher|watchdog|working_dog|dog|canine|carnivore
+253	n02110806	basenji	Basenji	dog|canine|carnivore|placental|mammal|vertebrate
+254	n02110958	pug	pug	dog|canine|carnivore|placental|mammal|vertebrate
+255	n02111129	Leonberg	Leonberger	dog|canine|carnivore|placental|mammal|vertebrate
+256	n02111277	Newfoundland	Newfoundland	dog|canine|carnivore|placental|mammal|vertebrate
+257	n02111500	Great Pyrenees	Pyrenean Mountain Dog	dog|canine|carnivore|placental|mammal|vertebrate
+258	n02111889	Samoyed	Samoyed	spitz|dog|canine|carnivore|placental|mammal
+259	n02112018	Pomeranian	Pomeranian	spitz|dog|canine|carnivore|placental|mammal
+260	n02112137	chow	Chow Chow	spitz|dog|canine|carnivore|placental|mammal
+261	n02112350	keeshond	Keeshond	spitz|dog|canine|carnivore|placental|mammal
+262	n02112706	Brabancon griffon	Griffon Bruxellois	griffon|dog|canine|carnivore|placental|mammal
+263	n02113023	Pembroke	Pembroke Welsh Corgi	corgi|dog|canine|carnivore|placental|mammal
+264	n02113186	Cardigan	Cardigan Welsh Corgi	corgi|dog|canine|carnivore|placental|mammal
+265	n02113624	toy poodle	Toy Poodle	poodle|dog|canine|carnivore|placental|mammal
+266	n02113712	miniature poodle	Miniature Poodle	poodle|dog|canine|carnivore|placental|mammal
+267	n02113799	standard poodle	Standard Poodle	poodle|dog|canine|carnivore|placental|mammal
+268	n02113978	Mexican hairless	Mexican hairless dog	dog|canine|carnivore|placental|mammal|vertebrate
+269	n02114367	timber wolf	grey wolf	wolf|canine|carnivore|placental|mammal|vertebrate
+270	n02114548	white wolf	Alaskan tundra wolf	wolf|canine|carnivore|placental|mammal|vertebrate
+271	n02114712	red wolf	red wolf	wolf|canine|carnivore|placental|mammal|vertebrate
+272	n02114855	coyote	coyote	wolf|canine|carnivore|placental|mammal|vertebrate
+273	n02115641	dingo	dingo	wild_dog|canine|carnivore|placental|mammal|vertebrate
+274	n02115913	dhole	dhole	wild_dog|canine|carnivore|placental|mammal|vertebrate
+275	n02116738	African hunting dog	African wild dog	wild_dog|canine|carnivore|placental|mammal|vertebrate
+276	n02117135	hyena	hyena	canine|carnivore|placental|mammal|vertebrate|chordate
+277	n02119022	red fox	red fox	fox|canine|carnivore|placental|mammal|vertebrate
+278	n02119789	kit fox	kit fox	fox|canine|carnivore|placental|mammal|vertebrate
+279	n02120079	Arctic fox	Arctic fox	fox|canine|carnivore|placental|mammal|vertebrate
+280	n02120505	grey fox	grey fox	fox|canine|carnivore|placental|mammal|vertebrate
+281	n02123045	tabby	tabby cat	domestic_cat|cat|feline|carnivore|placental|mammal
+282	n02123159	tiger cat	tiger cat	domestic_cat|cat|feline|carnivore|placental|mammal
+283	n02123394	Persian cat	Persian cat	domestic_cat|cat|feline|carnivore|placental|mammal
+284	n02123597	Siamese cat	Siamese cat	domestic_cat|cat|feline|carnivore|placental|mammal
+285	n02124075	Egyptian cat	Egyptian Mau	domestic_cat|cat|feline|carnivore|placental|mammal
+286	n02125311	cougar	cougar	wildcat|cat|feline|carnivore|placental|mammal
+287	n02127052	lynx	lynx	wildcat|cat|feline|carnivore|placental|mammal
+288	n02128385	leopard	leopard	big_cat|feline|carnivore|placental|mammal|vertebrate
+289	n02128757	snow leopard	snow leopard	big_cat|feline|carnivore|placental|mammal|vertebrate
+290	n02128925	jaguar	jaguar	big_cat|feline|carnivore|placental|mammal|vertebrate
+291	n02129165	lion	lion	big_cat|feline|carnivore|placental|mammal|vertebrate
+292	n02129604	tiger	tiger	big_cat|feline|carnivore|placental|mammal|vertebrate
+293	n02130308	cheetah	cheetah	big_cat|feline|carnivore|placental|mammal|vertebrate
+294	n02132136	brown bear	brown bear	bear|carnivore|placental|mammal|vertebrate|chordate
+295	n02133161	American black bear	American black bear	bear|carnivore|placental|mammal|vertebrate|chordate
+296	n02134084	ice bear	polar bear	bear|carnivore|placental|mammal|vertebrate|chordate
+297	n02134418	sloth bear	sloth bear	bear|carnivore|placental|mammal|vertebrate|chordate
+298	n02137549	mongoose	mongoose	viverrine|carnivore|placental|mammal|vertebrate|chordate
+299	n02138441	meerkat	meerkat	viverrine|carnivore|placental|mammal|vertebrate|chordate
+300	n02165105	tiger beetle	tiger beetle	beetle|insect|arthropod|invertebrate|animal|organism
+301	n02165456	ladybug	ladybug	beetle|insect|arthropod|invertebrate|animal|organism
+302	n02167151	ground beetle	ground beetle	beetle|insect|arthropod|invertebrate|animal|organism
+303	n02168699	long-horned beetle	longhorn beetle	beetle|insect|arthropod|invertebrate|animal|organism
+304	n02169497	leaf beetle	leaf beetle	beetle|insect|arthropod|invertebrate|animal|organism
+305	n02172182	dung beetle	dung beetle	scarabaeid_beetle|lamellicorn_beetle|beetle|insect|arthropod|invertebrate
+306	n02174001	rhinoceros beetle	rhinoceros beetle	scarabaeid_beetle|lamellicorn_beetle|beetle|insect|arthropod|invertebrate
+307	n02177972	weevil	weevil	beetle|insect|arthropod|invertebrate|animal|organism
+308	n02190166	fly	fly	dipterous_insect|insect|arthropod|invertebrate|animal|organism
+309	n02206856	bee	bee	hymenopterous_insect|insect|arthropod|invertebrate|animal|organism
+310	n02219486	ant	ant	hymenopterous_insect|insect|arthropod|invertebrate|animal|organism
+311	n02226429	grasshopper	grasshopper	orthopterous_insect|insect|arthropod|invertebrate|animal|organism
+312	n02229544	cricket	cricket	orthopterous_insect|insect|arthropod|invertebrate|animal|organism
+313	n02231487	walking stick	stick insect	phasmid|insect|arthropod|invertebrate|animal|organism
+314	n02233338	cockroach	cockroach	dictyopterous_insect|insect|arthropod|invertebrate|animal|organism
+315	n02236044	mantis	mantis	dictyopterous_insect|insect|arthropod|invertebrate|animal|organism
+316	n02256656	cicada	cicada	homopterous_insect|insect|arthropod|invertebrate|animal|organism
+317	n02259212	leafhopper	leafhopper	homopterous_insect|insect|arthropod|invertebrate|animal|organism
+318	n02264363	lacewing	lacewing	neuropteron|insect|arthropod|invertebrate|animal|organism
+319	n02268443	dragonfly	dragonfly	odonate|insect|arthropod|invertebrate|animal|organism
+320	n02268853	damselfly	damselfly	odonate|insect|arthropod|invertebrate|animal|organism
+321	n02276258	admiral	red admiral	nymphalid|butterfly|lepidopterous_insect|insect|arthropod|invertebrate
+322	n02277742	ringlet	ringlet	butterfly|lepidopterous_insect|insect|arthropod|invertebrate|animal
+323	n02279972	monarch	monarch butterfly	danaid|butterfly|lepidopterous_insect|insect|arthropod|invertebrate
+324	n02280649	cabbage butterfly	small white	pierid|butterfly|lepidopterous_insect|insect|arthropod|invertebrate
+325	n02281406	sulphur butterfly	sulphur butterfly	butterfly|lepidopterous_insect|insect|arthropod|invertebrate|animal
+326	n02281787	lycaenid	gossamer-winged butterfly	butterfly|lepidopterous_insect|insect|arthropod|invertebrate|animal
+327	n02317335	starfish	starfish	echinoderm|invertebrate|animal|organism|living_thing|whole
+328	n02319095	sea urchin	sea urchin	echinoderm|invertebrate|animal|organism|living_thing|whole
+329	n02321529	sea cucumber	sea cucumber	echinoderm|invertebrate|animal|organism|living_thing|whole
+330	n02325366	wood rabbit	cottontail rabbit	rabbit|leporid|lagomorph|placental|mammal|vertebrate
+331	n02326432	hare	hare	leporid|lagomorph|placental|mammal|vertebrate|chordate
+332	n02328150	Angora	Angora rabbit	rabbit|leporid|lagomorph|placental|mammal|vertebrate
+333	n02342885	hamster	hamster	rodent|placental|mammal|vertebrate|chordate|animal
+334	n02346627	porcupine	porcupine	rodent|placental|mammal|vertebrate|chordate|animal
+335	n02356798	fox squirrel	fox squirrel	tree_squirrel|squirrel|rodent|placental|mammal|vertebrate
+336	n02361337	marmot	marmot	rodent|placental|mammal|vertebrate|chordate|animal
+337	n02363005	beaver	beaver	rodent|placental|mammal|vertebrate|chordate|animal
+338	n02364673	guinea pig	guinea pig	cavy|rodent|placental|mammal|vertebrate|chordate
+339	n02389026	sorrel	common sorrel	horse|equine|odd-toed_ungulate|ungulate|placental|mammal
+340	n02391049	zebra	zebra	equine|odd-toed_ungulate|ungulate|placental|mammal|vertebrate
+341	n02395406	hog	pig	swine|even-toed_ungulate|ungulate|placental|mammal|vertebrate
+342	n02396427	wild boar	wild boar	swine|even-toed_ungulate|ungulate|placental|mammal|vertebrate
+343	n02397096	warthog	warthog	swine|even-toed_ungulate|ungulate|placental|mammal|vertebrate
+344	n02398521	hippopotamus	hippopotamus	even-toed_ungulate|ungulate|placental|mammal|vertebrate|chordate
+345	n02403003	ox	ox	cattle|bovine|bovid|ruminant|even-toed_ungulate|ungulate
+346	n02408429	water buffalo	water buffalo	old_world_buffalo|bovid|ruminant|even-toed_ungulate|ungulate|placental
+347	n02410509	bison	bison	bovid|ruminant|even-toed_ungulate|ungulate|placental|mammal
+348	n02412080	ram	ram	sheep|bovid|ruminant|even-toed_ungulate|ungulate|placental
+349	n02415577	bighorn	bighorn sheep	mountain_sheep|wild_sheep|bovid|ruminant|even-toed_ungulate|ungulate
+350	n02417914	ibex	Alpine ibex	wild_goat|goat|bovid|ruminant|even-toed_ungulate|ungulate
+351	n02422106	hartebeest	hartebeest	antelope|bovid|ruminant|even-toed_ungulate|ungulate|placental
+352	n02422699	impala	impala	antelope|bovid|ruminant|even-toed_ungulate|ungulate|placental
+353	n02423022	gazelle	gazelle	antelope|bovid|ruminant|even-toed_ungulate|ungulate|placental
+354	n02437312	Arabian camel	dromedary	camel|even-toed_ungulate|ungulate|placental|mammal|vertebrate
+355	n02437616	llama	llama	even-toed_ungulate|ungulate|placental|mammal|vertebrate|chordate
+356	n02441942	weasel	weasel	musteline_mammal|carnivore|placental|mammal|vertebrate|chordate
+357	n02442845	mink	mink	musteline_mammal|carnivore|placental|mammal|vertebrate|chordate
+358	n02443114	polecat	European polecat	musteline_mammal|carnivore|placental|mammal|vertebrate|chordate
+359	n02443484	black-footed ferret	black-footed ferret	musteline_mammal|carnivore|placental|mammal|vertebrate|chordate
+360	n02444819	otter	otter	musteline_mammal|carnivore|placental|mammal|vertebrate|chordate
+361	n02445715	skunk	skunk	musteline_mammal|carnivore|placental|mammal|vertebrate|chordate
+362	n02447366	badger	badger	musteline_mammal|carnivore|placental|mammal|vertebrate|chordate
+363	n02454379	armadillo	armadillo	edentate|placental|mammal|vertebrate|chordate|animal
+364	n02457408	three-toed sloth	three-toed sloth	sloth|edentate|placental|mammal|vertebrate|chordate
+365	n02480495	orangutan	orangutan	great_ape|anthropoid_ape|ape|primate|placental|mammal
+366	n02480855	gorilla	gorilla	great_ape|anthropoid_ape|ape|primate|placental|mammal
+367	n02481823	chimpanzee	chimpanzee	great_ape|anthropoid_ape|ape|primate|placental|mammal
+368	n02483362	gibbon	gibbon	lesser_ape|anthropoid_ape|ape|primate|placental|mammal
+369	n02483708	siamang	siamang	lesser_ape|anthropoid_ape|ape|primate|placental|mammal
+370	n02484975	guenon	guenon	old_world_monkey|monkey|primate|placental|mammal|vertebrate
+371	n02486261	patas	patas monkey	old_world_monkey|monkey|primate|placental|mammal|vertebrate
+372	n02486410	baboon	baboon	old_world_monkey|monkey|primate|placental|mammal|vertebrate
+373	n02487347	macaque	macaque	old_world_monkey|monkey|primate|placental|mammal|vertebrate
+374	n02488291	langur	langur	old_world_monkey|monkey|primate|placental|mammal|vertebrate
+375	n02488702	colobus	black-and-white colobus	old_world_monkey|monkey|primate|placental|mammal|vertebrate
+376	n02489166	proboscis monkey	proboscis monkey	old_world_monkey|monkey|primate|placental|mammal|vertebrate
+377	n02490219	marmoset	marmoset	new_world_monkey|monkey|primate|placental|mammal|vertebrate
+378	n02492035	capuchin	white-headed capuchin	new_world_monkey|monkey|primate|placental|mammal|vertebrate
+379	n02492660	howler monkey	howler monkey	new_world_monkey|monkey|primate|placental|mammal|vertebrate
+380	n02493509	titi	titi	new_world_monkey|monkey|primate|placental|mammal|vertebrate
+381	n02493793	spider monkey	Geoffroy's spider monkey	new_world_monkey|monkey|primate|placental|mammal|vertebrate
+382	n02494079	squirrel monkey	common squirrel monkey	new_world_monkey|monkey|primate|placental|mammal|vertebrate
+383	n02497673	Madagascar cat	ring-tailed lemur	lemur|primate|placental|mammal|vertebrate|chordate
+384	n02500267	indri	indri	lemur|primate|placental|mammal|vertebrate|chordate
+385	n02504013	Indian elephant	Asian elephant	elephant|pachyderm|placental|mammal|vertebrate|chordate
+386	n02504458	African elephant	African bush elephant	elephant|pachyderm|placental|mammal|vertebrate|chordate
+387	n02509815	lesser panda	red panda	procyonid|carnivore|placental|mammal|vertebrate|chordate
+388	n02510455	giant panda	giant panda	procyonid|carnivore|placental|mammal|vertebrate|chordate
+389	n02514041	barracouta	snoek	food_fish|fish|aquatic_vertebrate|vertebrate|chordate|animal
+390	n02526121	eel	eel	soft-finned_fish|teleost_fish|bony_fish|fish|aquatic_vertebrate|vertebrate
+391	n02536864	coho	coho salmon	salmon|food_fish|fish|aquatic_vertebrate|vertebrate|chordate
+392	n02606052	rock beauty	rock beauty	butterfly_fish|percoid_fish|spiny-finned_fish|teleost_fish|bony_fish|fish
+393	n02607072	anemone fish	clownfish	damselfish|percoid_fish|spiny-finned_fish|teleost_fish|bony_fish|fish
+394	n02640242	sturgeon	sturgeon	ganoid|teleost_fish|bony_fish|fish|aquatic_vertebrate|vertebrate
+395	n02641379	gar	garfish	ganoid|teleost_fish|bony_fish|fish|aquatic_vertebrate|vertebrate
+396	n02643566	lionfish	lionfish	scorpaenid|scorpaenoid|spiny-finned_fish|teleost_fish|bony_fish|fish
+397	n02655020	puffer	pufferfish	plectognath|spiny-finned_fish|teleost_fish|bony_fish|fish|aquatic_vertebrate
+398	n02666196	abacus	abacus	calculator|machine|device|instrumentality|artifact|whole
+399	n02667093	abaya	abaya	robe|garment|clothing|covering|artifact|whole
+400	n02669723	academic gown	academic gown	gown|outerwear|clothing|covering|artifact|whole
+401	n02672831	accordion	accordion	free-reed_instrument|wind_instrument|musical_instrument|device|instrumentality|artifact
+402	n02676566	acoustic guitar	acoustic guitar	guitar|stringed_instrument|musical_instrument|device|instrumentality|artifact
+403	n02687172	aircraft carrier	aircraft carrier	warship|ship|vessel|craft|vehicle|conveyance
+404	n02690373	airliner	airliner	airplane|heavier-than-air_craft|aircraft|craft|vehicle|conveyance
+405	n02692877	airship	airship	lighter-than-air_craft|aircraft|craft|vehicle|conveyance|instrumentality
+406	n02699494	altar	altar	structure|artifact|whole|object|physical_entity|entity
+407	n02701002	ambulance	ambulance	car|motor_vehicle|self-propelled_vehicle|wheeled_vehicle|container|instrumentality
+408	n02704792	amphibian	amphibious vehicle	motor_vehicle|self-propelled_vehicle|wheeled_vehicle|container|instrumentality|artifact
+409	n02708093	analog clock	analog clock	clock|timepiece|measuring_instrument|instrument|device|instrumentality
+410	n02727426	apiary	apiary	shed|outbuilding|building|structure|artifact|whole
+411	n02730930	apron	apron	protective_garment|clothing|covering|artifact|whole|object
+412	n02747177	ashcan	waste container	bin|container|instrumentality|artifact|whole|object
+413	n02749479	assault rifle	assault rifle	automatic_rifle|machine_gun|automatic_firearm|autoloader|firearm|gun
+414	n02769748	backpack	backpack	bag|container|instrumentality|artifact|whole|object
+415	n02776631	bakery	bakery	workplace|geographic_point|point|location|object|physical_entity
+416	n02777292	balance beam	balance beam	gymnastic_apparatus|sports_equipment|equipment|instrumentality|artifact|whole
+417	n02782093	balloon	balloon	lighter-than-air_craft|aircraft|craft|vehicle|conveyance|instrumentality
+418	n02783161	ballpoint	ballpoint pen	pen|writing_implement|implement|instrumentality|artifact|whole
+419	n02786058	Band Aid	Band-Aid	adhesive_bandage|bandage|dressing|cloth_covering|covering|artifact
+420	n02787622	banjo	banjo	stringed_instrument|musical_instrument|device|instrumentality|artifact|whole
+421	n02788148	bannister	baluster	barrier|obstruction|structure|artifact|whole|object
+422	n02790996	barbell	barbell	weight|sports_equipment|equipment|instrumentality|artifact|whole
+423	n02791124	barber chair	barber chair	chair|seat|furniture|furnishing|instrumentality|artifact
+424	n02791270	barbershop	barbershop	shop|mercantile_establishment|place_of_business|establishment|structure|artifact
+425	n02793495	barn	barn	farm_building|building|structure|artifact|whole|object
+426	n02794156	barometer	barometer	measuring_instrument|instrument|device|instrumentality|artifact|whole
+427	n02795169	barrel	barrel	vessel|container|instrumentality|artifact|whole|object
+428	n02797295	barrow	wheelbarrow	handcart|wheeled_vehicle|container|instrumentality|artifact|whole
+429	n02799071	baseball	baseball	baseball_equipment|sports_equipment|equipment|instrumentality|artifact|whole
+430	n02802426	basketball	basketball	basketball_equipment|sports_equipment|equipment|instrumentality|artifact|whole
+431	n02804414	bassinet	bassinet	baby_bed|furniture|furnishing|instrumentality|artifact|whole
+432	n02804610	bassoon	bassoon	double-reed_instrument|beating-reed_instrument|woodwind|wind_instrument|musical_instrument|device
+433	n02807133	bathing cap	swimming cap	cap|headdress|clothing|covering|artifact|whole
+434	n02808304	bath towel	bath towel	bath_linen|linen|white_goods|drygoods|commodity|artifact
+435	n02808440	bathtub	bathtub	vessel|container|instrumentality|artifact|whole|object
+436	n02814533	beach wagon	station wagon	car|motor_vehicle|self-propelled_vehicle|wheeled_vehicle|container|instrumentality
+437	n02814860	beacon	lighthouse	tower|structure|artifact|whole|object|physical_entity
+438	n02815834	beaker	beaker	jar|vessel|container|instrumentality|artifact|whole
+439	n02817516	bearskin	military cap	hat|headdress|clothing|covering|artifact|whole
+440	n02823428	beer bottle	beer bottle	bottle|vessel|container|instrumentality|artifact|whole
+441	n02823750	beer glass	beer glass	glass|container|instrumentality|artifact|whole|object
+442	n02825657	bell cote	bell-cot	shelter|protective_covering|covering|artifact|whole|object
+443	n02834397	bib	bib	piece_of_cloth|fabric|artifact|whole|object|physical_entity
+444	n02835271	bicycle-built-for-two	tandem bicycle	bicycle|wheeled_vehicle|container|instrumentality|artifact|whole
+445	n02837789	bikini	bikini	swimsuit|garment|clothing|covering|artifact|whole
+446	n02840245	binder	ring binder	protective_covering|covering|artifact|whole|object|physical_entity
+447	n02841315	binoculars	binoculars	optical_instrument|instrument|device|instrumentality|artifact|whole
+448	n02843684	birdhouse	birdhouse	shelter|protective_covering|covering|artifact|whole|object
+449	n02859443	boathouse	boathouse	shed|outbuilding|building|structure|artifact|whole
+450	n02860847	bobsled	bobsleigh	sled|vehicle|conveyance|instrumentality|artifact|whole
+451	n02865351	bolo tie	bolo tie	necktie|neckwear|garment|clothing|covering|artifact
+452	n02869837	bonnet	poke bonnet	hat|headdress|clothing|covering|artifact|whole
+453	n02870880	bookcase	bookcase	furniture|furnishing|instrumentality|artifact|whole|object
+454	n02871525	bookshop	bookstore	shop|mercantile_establishment|place_of_business|establishment|structure|artifact
+455	n02877765	bottlecap	bottle cap	cap|top|covering|artifact|whole|object
+456	n02879718	bow	bow	weapon|instrument|device|instrumentality|artifact|whole
+457	n02883205	bow tie	bow tie	necktie|neckwear|garment|clothing|covering|artifact
+458	n02892201	brass	brass	memorial|structure|artifact|whole|object|physical_entity
+459	n02892767	brassiere	bra	undergarment|garment|clothing|covering|artifact|whole
+460	n02894605	breakwater	breakwater	barrier|obstruction|structure|artifact|whole|object
+461	n02895154	breastplate	breastplate	armor_plate|plate|shield|protective_covering|covering|artifact
+462	n02906734	broom	broom	cleaning_implement|implement|instrumentality|artifact|whole|object
+463	n02909870	bucket	bucket	vessel|container|instrumentality|artifact|whole|object
+464	n02910353	buckle	buckle	fastener|restraint|device|instrumentality|artifact|whole
+465	n02916936	bulletproof vest	bulletproof vest	vest|garment|clothing|covering|artifact|whole
+466	n02917067	bullet train	high-speed train	passenger_train|train|public_transport|conveyance|instrumentality|artifact
+467	n02927161	butcher shop	butcher shop	shop|mercantile_establishment|place_of_business|establishment|structure|artifact
+468	n02930766	cab	taxicab	car|motor_vehicle|self-propelled_vehicle|wheeled_vehicle|container|instrumentality
+469	n02939185	caldron	cauldron	pot|cooking_utensil|kitchen_utensil|utensil|implement|instrumentality
+470	n02948072	candle	candle	lamp|source_of_illumination|device|instrumentality|artifact|whole
+471	n02950826	cannon	cannon	gun|weapon|instrument|device|instrumentality|artifact
+472	n02951358	canoe	canoe	small_boat|boat|vessel|craft|vehicle|conveyance
+473	n02951585	can opener	can opener	opener|hand_tool|tool|implement|instrumentality|artifact
+474	n02963159	cardigan	cardigan	sweater|garment|clothing|covering|artifact|whole
+475	n02965783	car mirror	car mirror	mirror|reflector|device|instrumentality|artifact|whole
+476	n02966193	carousel	carousel	ride|mechanical_device|mechanism|device|instrumentality|artifact
+477	n02966687	carpenter's kit	tool kit	kit|gear|equipment|instrumentality|artifact|whole
+478	n02971356	carton	carton	box|container|instrumentality|artifact|whole|object
+479	n02974003	car wheel	car wheel	wheel|machine|mechanical_device|mechanism|device|instrumentality
+480	n02977058	cash machine	automated teller machine	machine|device|instrumentality|artifact|whole|object
+481	n02978881	cassette	cassette	container|instrumentality|artifact|whole|object|physical_entity
+482	n02979186	cassette player	cassette player	electronic_equipment|equipment|instrumentality|artifact|whole|object
+483	n02980441	castle	castle	fortification|defensive_structure|structure|artifact|whole|object
+484	n02981792	catamaran	catamaran	sailboat|sailing_vessel|vessel|craft|vehicle|conveyance
+485	n02988304	CD player	CD player	electronic_equipment|equipment|instrumentality|artifact|whole|object
+486	n02992211	cello	cello	bowed_stringed_instrument|stringed_instrument|musical_instrument|device|instrumentality|artifact
+487	n02992529	cellular telephone	mobile phone	radiotelephone|telephone|electronic_equipment|equipment|instrumentality|artifact
+488	n02999410	chain	chain	ligament|attachment|connection|instrumentality|artifact|whole
+489	n03000134	chainlink fence	chain-link fence	fence|barrier|obstruction|structure|artifact|whole
+490	n03000247	chain mail	chain mail	body_armor|armor|protective_covering|covering|artifact|whole
+491	n03000684	chain saw	chainsaw	power_saw|power_tool|machine|device|instrumentality|artifact
+492	n03014705	chest	chest	box|container|instrumentality|artifact|whole|object
+493	n03016953	chiffonier	chiffonier	chest_of_drawers|furniture|furnishing|instrumentality|artifact|whole
+494	n03017168	chime	chime	percussion_instrument|musical_instrument|device|instrumentality|artifact|whole
+495	n03018349	china cabinet	china cabinet	cabinet|furniture|furnishing|instrumentality|artifact|whole
+496	n03026506	Christmas stocking	Christmas stocking	stocking|hosiery|footwear|clothing|covering|artifact
+497	n03028079	church	church	place_of_worship|building|structure|artifact|whole|object
+498	n03032252	cinema	movie theater	theater|building|structure|artifact|whole|object
+499	n03041632	cleaver	cleaver	knife|edge_tool|cutter|cutting_implement|tool|implement
+500	n03042490	cliff dwelling	cliff dwelling	dwelling|housing|structure|artifact|whole|object
+501	n03045698	cloak	cloak	covering|artifact|whole|object|physical_entity|entity
+502	n03047690	clog	clogs	footwear|covering|artifact|whole|object|physical_entity
+503	n03062245	cocktail shaker	cocktail shaker	shaker|container|instrumentality|artifact|whole|object
+504	n03063599	coffee mug	coffee mug	mug|drinking_vessel|vessel|container|instrumentality|artifact
+505	n03063689	coffeepot	coffeemaker	pot|cooking_utensil|kitchen_utensil|utensil|implement|instrumentality
+506	n03065424	coil	coil	structure|artifact|whole|object|physical_entity|entity
+507	n03075370	combination lock	combination lock	lock|fastener|restraint|device|instrumentality|artifact
+508	n03085013	computer keyboard	computer keyboard	keyboard|device|instrumentality|artifact|whole|object
+509	n03089624	confectionery	confectionery store	shop|mercantile_establishment|place_of_business|establishment|structure|artifact
+510	n03095699	container ship	container ship	cargo_ship|ship|vessel|craft|vehicle|conveyance
+511	n03100240	convertible	convertible	car|motor_vehicle|self-propelled_vehicle|wheeled_vehicle|container|instrumentality
+512	n03109150	corkscrew	corkscrew	bottle_opener|opener|hand_tool|tool|implement|instrumentality
+513	n03110669	cornet	cornet	brass|wind_instrument|musical_instrument|device|instrumentality|artifact
+514	n03124043	cowboy boot	cowboy boot	boot|footwear|covering|artifact|whole|object
+515	n03124170	cowboy hat	cowboy hat	hat|headdress|clothing|covering|artifact|whole
+516	n03125729	cradle	cradle	baby_bed|furniture|furnishing|instrumentality|artifact|whole
+517	n03126707	crane	crane (machine)	lifting_device|device|instrumentality|artifact|whole|object
+518	n03127747	crash helmet	crash helmet	helmet|headdress|clothing|covering|artifact|whole
+519	n03127925	crate	crate	box|container|instrumentality|artifact|whole|object
+520	n03131574	crib	infant bed	baby_bed|furniture|furnishing|instrumentality|artifact|whole
+521	n03133878	Crock Pot	Crock Pot	cooker|cooking_utensil|kitchen_utensil|utensil|implement|instrumentality
+522	n03134739	croquet ball	croquet ball	croquet_equipment|sports_equipment|equipment|instrumentality|artifact|whole
+523	n03141823	crutch	crutch	staff|stick|implement|instrumentality|artifact|whole
+524	n03146219	cuirass	cuirass	body_armor|armor|protective_covering|covering|artifact|whole
+525	n03160309	dam	dam	barrier|obstruction|structure|artifact|whole|object
+526	n03179701	desk	desk	table|furniture|furnishing|instrumentality|artifact|whole
+527	n03180011	desktop computer	desktop computer	personal_computer|digital_computer|computer|machine|device|instrumentality
+528	n03187595	dial telephone	rotary dial telephone	telephone|electronic_equipment|equipment|instrumentality|artifact|whole
+529	n03188531	diaper	diaper	garment|clothing|covering|artifact|whole|object
+530	n03196217	digital clock	digital clock	clock|timepiece|measuring_instrument|instrument|device|instrumentality
+531	n03197337	digital watch	digital watch	watch|timepiece|measuring_instrument|instrument|device|instrumentality
+532	n03201208	dining table	dining table	table|furniture|furnishing|instrumentality|artifact|whole
+533	n03207743	dishrag	dishcloth	piece_of_cloth|fabric|artifact|whole|object|physical_entity
+534	n03207941	dishwasher	dishwasher	white_goods|home_appliance|appliance|durables|consumer_goods|commodity
+535	n03208938	disk brake	disc brake	hydraulic_brake|brake_system|brake|restraint|device|instrumentality
+536	n03216828	dock	dock	landing|structure|artifact|whole|object|physical_entity
+537	n03218198	dogsled	dog sled	sled|vehicle|conveyance|instrumentality|artifact|whole
+538	n03220513	dome	dome	roof|protective_covering|covering|artifact|whole|object
+539	n03223299	doormat	doormat	mat|floor_cover|covering|artifact|whole|object
+540	n03240683	drilling platform	drilling rig	drill_rig|rig|gear|equipment|instrumentality|artifact
+541	n03249569	drum	drum	percussion_instrument|musical_instrument|device|instrumentality|artifact|whole
+542	n03250847	drumstick	drumstick	stick|implement|instrumentality|artifact|whole|object
+543	n03255030	dumbbell	dumbbell	weight|sports_equipment|equipment|instrumentality|artifact|whole
+544	n03259280	Dutch oven	Dutch oven	oven|kitchen_appliance|home_appliance|appliance|durables|consumer_goods
+545	n03271574	electric fan	electric fan	fan|device|instrumentality|artifact|whole|object
+546	n03272010	electric guitar	electric guitar	guitar|stringed_instrument|musical_instrument|device|instrumentality|artifact
+547	n03272562	electric locomotive	electric locomotive	locomotive|self-propelled_vehicle|wheeled_vehicle|container|instrumentality|artifact
+548	n03290653	entertainment center	entertainment center	wall_unit|furniture|furnishing|instrumentality|artifact|whole
+549	n03291819	envelope	envelope	container|instrumentality|artifact|whole|object|physical_entity
+550	n03297495	espresso maker	espresso machine	coffee_maker|kitchen_appliance|home_appliance|appliance|durables|consumer_goods
+551	n03314780	face powder	face powder	makeup|cosmetic|toiletry|instrumentality|artifact|whole
+552	n03325584	feather boa	feather boa	scarf|garment|clothing|covering|artifact|whole
+553	n03337140	file	filing cabinet	office_furniture|furniture|furnishing|instrumentality|artifact|whole
+554	n03344393	fireboat	fireboat	boat|vessel|craft|vehicle|conveyance|instrumentality
+555	n03345487	fire engine	fire engine	truck|motor_vehicle|self-propelled_vehicle|wheeled_vehicle|container|instrumentality
+556	n03347037	fire screen	fire screen sheet	screen|protective_covering|covering|artifact|whole|object
+557	n03355925	flagpole	flagpole	staff|stick|implement|instrumentality|artifact|whole
+558	n03372029	flute	flute	woodwind|wind_instrument|musical_instrument|device|instrumentality|artifact
+559	n03376595	folding chair	folding chair	chair|seat|furniture|furnishing|instrumentality|artifact
+560	n03379051	football helmet	football helmet	helmet|headdress|clothing|covering|artifact|whole
+561	n03384352	forklift	forklift	self-propelled_vehicle|wheeled_vehicle|container|instrumentality|artifact|whole
+562	n03388043	fountain	fountain	structure|artifact|whole|object|physical_entity|entity
+563	n03388183	fountain pen	fountain pen	pen|writing_implement|implement|instrumentality|artifact|whole
+564	n03388549	four-poster	four-poster bed	bed|bedroom_furniture|furniture|furnishing|instrumentality|artifact
+565	n03393912	freight car	freight car	car|wheeled_vehicle|container|instrumentality|artifact|whole
+566	n03394916	French horn	French horn	brass|wind_instrument|musical_instrument|device|instrumentality|artifact
+567	n03400231	frying pan	frying pan	pan|cooking_utensil|kitchen_utensil|utensil|implement|instrumentality
+568	n03404251	fur coat	fur coat	coat|overgarment|garment|clothing|covering|artifact
+569	n03417042	garbage truck	garbage truck	truck|motor_vehicle|self-propelled_vehicle|wheeled_vehicle|container|instrumentality
+570	n03424325	gasmask	gas mask	mask|protective_covering|covering|artifact|whole|object
+571	n03425413	gas pump	gas pump	pump|mechanical_device|mechanism|device|instrumentality|artifact
+572	n03443371	goblet	goblet	glass|container|instrumentality|artifact|whole|object
+573	n03444034	go-kart	go-kart	motor_vehicle|self-propelled_vehicle|wheeled_vehicle|container|instrumentality|artifact
+574	n03445777	golf ball	golf ball	golf_equipment|sports_equipment|equipment|instrumentality|artifact|whole
+575	n03445924	golfcart	golf cart	golf_equipment|sports_equipment|equipment|instrumentality|artifact|whole
+576	n03447447	gondola	gondola	boat|vessel|craft|vehicle|conveyance|instrumentality
+577	n03447721	gong	gong	percussion_instrument|musical_instrument|device|instrumentality|artifact|whole
+578	n03450230	gown	gown	dress|woman's_clothing|clothing|covering|artifact|whole
+579	n03452741	grand piano	grand piano	piano|stringed_instrument|musical_instrument|device|instrumentality|artifact
+580	n03457902	greenhouse	greenhouse	building|structure|artifact|whole|object|physical_entity
+581	n03459775	grille	grille	grate|barrier|obstruction|structure|artifact|whole
+582	n03461385	grocery store	grocery store	marketplace|mercantile_establishment|place_of_business|establishment|structure|artifact
+583	n03467068	guillotine	guillotine	instrument_of_execution|instrument|device|instrumentality|artifact|whole
+584	n03476684	hair slide	barrette	clip|fastener|restraint|device|instrumentality|artifact
+585	n03476991	hair spray	hair spray	toiletry|instrumentality|artifact|whole|object|physical_entity
+586	n03478589	half track	half-track	military_vehicle|vehicle|conveyance|instrumentality|artifact|whole
+587	n03481172	hammer	hammer	hand_tool|tool|implement|instrumentality|artifact|whole
+588	n03482405	hamper	hamper	basket|container|instrumentality|artifact|whole|object
+589	n03483316	hand blower	hair dryer	blower|device|instrumentality|artifact|whole|object
+590	n03485407	hand-held computer	hand-held computer	portable_computer|personal_computer|digital_computer|computer|machine|device
+591	n03485794	handkerchief	handkerchief	piece_of_cloth|fabric|artifact|whole|object|physical_entity
+592	n03492542	hard disc	hard disk drive	magnetic_disk|memory_device|device|instrumentality|artifact|whole
+593	n03494278	harmonica	harmonica	free-reed_instrument|wind_instrument|musical_instrument|device|instrumentality|artifact
+594	n03495258	harp	harp	chordophone|stringed_instrument|musical_instrument|device|instrumentality|artifact
+595	n03496892	harvester	harvester	farm_machine|machine|device|instrumentality|artifact|whole
+596	n03498962	hatchet	hatchet	ax|edge_tool|cutter|cutting_implement|tool|implement
+597	n03527444	holster	holster	sheath|protective_covering|covering|artifact|whole|object
+598	n03529860	home theater	home theater	theater|building|structure|artifact|whole|object
+599	n03530642	honeycomb	honeycomb	framework|supporting_structure|structure|artifact|whole|object
+600	n03532672	hook	hook	mechanical_device|mechanism|device|instrumentality|artifact|whole
+601	n03534580	hoopskirt	hoop skirt	skirt|garment|clothing|covering|artifact|whole
+602	n03535780	horizontal bar	horizontal bar	gymnastic_apparatus|sports_equipment|equipment|instrumentality|artifact|whole
+603	n03538406	horse cart	horse-drawn vehicle	cart|wagon|wheeled_vehicle|container|instrumentality|artifact
+604	n03544143	hourglass	hourglass	sandglass|timepiece|measuring_instrument|instrument|device|instrumentality
+605	n03584254	iPod	iPod	stereo|reproducer|audio_system|electronic_equipment|equipment|instrumentality
+606	n03584829	iron	clothes iron	home_appliance|appliance|durables|consumer_goods|commodity|artifact
+607	n03590841	jack-o'-lantern	jack-o'-lantern	lantern|lamp|source_of_illumination|device|instrumentality|artifact
+608	n03594734	jean	jeans	workwear|apparel|clothing|covering|artifact|whole
+609	n03594945	jeep	jeep	car|motor_vehicle|self-propelled_vehicle|wheeled_vehicle|container|instrumentality
+610	n03595614	jersey	T-shirt	shirt|garment|clothing|covering|artifact|whole
+611	n03598930	jigsaw puzzle	jigsaw puzzle	puzzle|game|game_equipment|equipment|instrumentality|artifact
+612	n03599486	jinrikisha	pulled rickshaw	cart|wagon|wheeled_vehicle|container|instrumentality|artifact
+613	n03602883	joystick	joystick	data_input_device|peripheral|electronic_equipment|equipment|instrumentality|artifact
+614	n03617480	kimono	kimono	robe|garment|clothing|covering|artifact|whole
+615	n03623198	knee pad	knee pad	protective_garment|clothing|covering|artifact|whole|object
+616	n03627232	knot	knot	fastener|restraint|device|instrumentality|artifact|whole
+617	n03630383	lab coat	lab coat	coat|overgarment|garment|clothing|covering|artifact
+618	n03633091	ladle	ladle	vessel|container|instrumentality|artifact|whole|object
+619	n03637318	lampshade	lampshade	shade|protective_covering|covering|artifact|whole|object
+620	n03642806	laptop	laptop computer	portable_computer|personal_computer|digital_computer|computer|machine|device
+621	n03649909	lawn mower	lawn mower	garden_tool|tool|implement|instrumentality|artifact|whole
+622	n03657121	lens cap	lens cap	cap|protective_covering|covering|artifact|whole|object
+623	n03658185	letter opener	paper knife	knife|edge_tool|cutter|cutting_implement|tool|implement
+624	n03661043	library	library	building|structure|artifact|whole|object|physical_entity
+625	n03662601	lifeboat	lifeboat	sea_boat|boat|vessel|craft|vehicle|conveyance
+626	n03666591	lighter	lighter	device|instrumentality|artifact|whole|object|physical_entity
+627	n03670208	limousine	limousine	car|motor_vehicle|self-propelled_vehicle|wheeled_vehicle|container|instrumentality
+628	n03673027	liner	ocean liner	passenger_ship|ship|vessel|craft|vehicle|conveyance
+629	n03676483	lipstick	lipstick	makeup|cosmetic|toiletry|instrumentality|artifact|whole
+630	n03680355	Loafer	slip-on shoe	shoe|footwear|covering|artifact|whole|object
+631	n03690938	lotion	lotion	toiletry|instrumentality|artifact|whole|object|physical_entity
+632	n03691459	loudspeaker	speaker	electro-acoustic_transducer|transducer|electrical_device|device|instrumentality|artifact
+633	n03692522	loupe	loupe	hand_glass|light_microscope|microscope|magnifier|scientific_instrument|instrument
+634	n03697007	lumbermill	sawmill	factory|plant|building_complex|structure|artifact|whole
+635	n03706229	magnetic compass	magnetic compass	compass|navigational_instrument|instrument|device|instrumentality|artifact
+636	n03709823	mailbag	mail bag	bag|container|instrumentality|artifact|whole|object
+637	n03710193	mailbox	mailbox	box|container|instrumentality|artifact|whole|object
+638	n03710637	maillot	tights	tights|hosiery|footwear|clothing|covering|artifact
+639	n03710721	maillot	tank suit	swimsuit|garment|clothing|covering|artifact|whole
+640	n03717622	manhole cover	manhole cover	top|covering|artifact|whole|object|physical_entity
+641	n03720891	maraca	maraca	percussion_instrument|musical_instrument|device|instrumentality|artifact|whole
+642	n03721384	marimba	marimba	percussion_instrument|musical_instrument|device|instrumentality|artifact|whole
+643	n03724870	mask	mask	disguise|attire|clothing|covering|artifact|whole
+644	n03729826	matchstick	match	stick|implement|instrumentality|artifact|whole|object
+645	n03733131	maypole	maypole	post|upright|structural_member|support|device|instrumentality
+646	n03733281	maze	maze	system|instrumentality|artifact|whole|object|physical_entity
+647	n03733805	measuring cup	measuring cup	measure|container|instrumentality|artifact|whole|object
+648	n03742115	medicine chest	medicine chest	cabinet|furniture|furnishing|instrumentality|artifact|whole
+649	n03743016	megalith	megalith	memorial|structure|artifact|whole|object|physical_entity
+650	n03759954	microphone	microphone	electro-acoustic_transducer|transducer|electrical_device|device|instrumentality|artifact
+651	n03761084	microwave	microwave oven	kitchen_appliance|home_appliance|appliance|durables|consumer_goods|commodity
+652	n03763968	military uniform	military uniform	uniform|clothing|covering|artifact|whole|object
+653	n03764736	milk can	milk can	can|container|instrumentality|artifact|whole|object
+654	n03769881	minibus	minibus	bus|public_transport|conveyance|instrumentality|artifact|whole
+655	n03770439	miniskirt	miniskirt	skirt|garment|clothing|covering|artifact|whole
+656	n03770679	minivan	minivan	passenger_van|van|truck|motor_vehicle|self-propelled_vehicle|wheeled_vehicle
+657	n03773504	missile	missile	weapon|instrument|device|instrumentality|artifact|whole
+658	n03775071	mitten	mitten	glove|handwear|clothing|covering|artifact|whole
+659	n03775546	mixing bowl	mixing bowl	bowl|dish|container|instrumentality|artifact|whole
+660	n03776460	mobile home	mobile home	housing|structure|artifact|whole|object|physical_entity
+661	n03777568	Model T	Model T	car|motor_vehicle|self-propelled_vehicle|wheeled_vehicle|container|instrumentality
+662	n03777754	modem	modem	electronic_equipment|equipment|instrumentality|artifact|whole|object
+663	n03781244	monastery	monastery	religious_residence|residence|house|building|structure|artifact
+664	n03782006	monitor	monitor	electronic_equipment|equipment|instrumentality|artifact|whole|object
+665	n03785016	moped	moped	minibike|motorcycle|motor_vehicle|self-propelled_vehicle|wheeled_vehicle|container
+666	n03786901	mortar	mortar	vessel|container|instrumentality|artifact|whole|object
+667	n03787032	mortarboard	square academic cap	cap|headdress|clothing|covering|artifact|whole
+668	n03788195	mosque	mosque	place_of_worship|building|structure|artifact|whole|object
+669	n03788365	mosquito net	mosquito net	screen|protective_covering|covering|artifact|whole|object
+670	n03791053	motor scooter	scooter	wheeled_vehicle|container|instrumentality|artifact|whole|object
+671	n03792782	mountain bike	mountain bike	bicycle|wheeled_vehicle|container|instrumentality|artifact|whole
+672	n03792972	mountain tent	tent	tent|shelter|structure|artifact|whole|object
+673	n03793489	mouse	computer mouse	electronic_device|device|instrumentality|artifact|whole|object
+674	n03794056	mousetrap	mousetrap	trap|device|instrumentality|artifact|whole|object
+675	n03796401	moving van	moving van	van|truck|motor_vehicle|self-propelled_vehicle|wheeled_vehicle|container
+676	n03803284	muzzle	muzzle	restraint|device|instrumentality|artifact|whole|object
+677	n03804744	nail	nail	fastener|restraint|device|instrumentality|artifact|whole
+678	n03814639	neck brace	neck brace	brace|support|device|instrumentality|artifact|whole
+679	n03814906	necklace	necklace	jewelry|adornment|decoration|artifact|whole|object
+680	n03825788	nipple	nipple	cap|top|covering|artifact|whole|object
+681	n03832673	notebook	notebook computer	portable_computer|personal_computer|digital_computer|computer|machine|device
+682	n03837869	obelisk	obelisk	column|structure|artifact|whole|object|physical_entity
+683	n03838899	oboe	oboe	double-reed_instrument|beating-reed_instrument|woodwind|wind_instrument|musical_instrument|device
+684	n03840681	ocarina	ocarina	wind_instrument|musical_instrument|device|instrumentality|artifact|whole
+685	n03841143	odometer	odometer	meter|measuring_instrument|instrument|device|instrumentality|artifact
+686	n03843555	oil filter	oil filter	filter|device|instrumentality|artifact|whole|object
+687	n03854065	organ	organ	wind_instrument|musical_instrument|device|instrumentality|artifact|whole
+688	n03857828	oscilloscope	oscilloscope	electronic_equipment|equipment|instrumentality|artifact|whole|object
+689	n03866082	overskirt	overskirt	skirt|garment|clothing|covering|artifact|whole
+690	n03868242	oxcart	bullock cart	cart|wagon|wheeled_vehicle|container|instrumentality|artifact
+691	n03868863	oxygen mask	oxygen mask	breathing_device|device|instrumentality|artifact|whole|object
+692	n03871628	packet	packet	package|container|instrumentality|artifact|whole|object
+693	n03873416	paddle	paddle	oar|implement|instrumentality|artifact|whole|object
+694	n03874293	paddlewheel	paddle wheel	wheel|machine|mechanical_device|mechanism|device|instrumentality
+695	n03874599	padlock	padlock	lock|fastener|restraint|device|instrumentality|artifact
+696	n03876231	paintbrush	paintbrush	applicator|device|instrumentality|artifact|whole|object
+697	n03877472	pajama	pajamas	nightwear|clothing|covering|artifact|whole|object
+698	n03877845	palace	palace	residence|house|building|structure|artifact|whole
+699	n03884397	panpipe	pan flute	pipe|wind_instrument|musical_instrument|device|instrumentality|artifact
+700	n03887697	paper towel	paper towel	towel|piece_of_cloth|fabric|artifact|whole|object
+701	n03888257	parachute	parachute	rescue_equipment|equipment|instrumentality|artifact|whole|object
+702	n03888605	parallel bars	parallel bars	gymnastic_apparatus|sports_equipment|equipment|instrumentality|artifact|whole
+703	n03891251	park bench	park bench	bench|seat|furniture|furnishing|instrumentality|artifact
+704	n03891332	parking meter	parking meter	timer|timepiece|measuring_instrument|instrument|device|instrumentality
+705	n03895866	passenger car	passenger car	car|wheeled_vehicle|container|instrumentality|artifact|whole
+706	n03899768	patio	patio	area|structure|artifact|whole|object|physical_entity
+707	n03902125	pay-phone	payphone	telephone|electronic_equipment|equipment|instrumentality|artifact|whole
+708	n03903868	pedestal	pedestal	support|supporting_structure|structure|artifact|whole|object
+709	n03908618	pencil box	pencil case	box|container|instrumentality|artifact|whole|object
+710	n03908714	pencil sharpener	pencil sharpener	sharpener|implement|instrumentality|artifact|whole|object
+711	n03916031	perfume	perfume	toiletry|instrumentality|artifact|whole|object|physical_entity
+712	n03920288	Petri dish	Petri dish	dish|container|instrumentality|artifact|whole|object
+713	n03924679	photocopier	photocopier	duplicator|apparatus|equipment|instrumentality|artifact|whole
+714	n03929660	pick	plectrum	device|instrumentality|artifact|whole|object|physical_entity
+715	n03929855	pickelhaube	Pickelhaube	helmet|armor_plate|plate|shield|protective_covering|covering
+716	n03930313	picket fence	picket fence	fence|barrier|obstruction|structure|artifact|whole
+717	n03930630	pickup	pickup truck	truck|motor_vehicle|self-propelled_vehicle|wheeled_vehicle|container|instrumentality
+718	n03933933	pier	pier	support|device|instrumentality|artifact|whole|object
+719	n03935335	piggy bank	piggy bank	savings_bank|container|instrumentality|artifact|whole|object
+720	n03937543	pill bottle	pill bottle	bottle|vessel|container|instrumentality|artifact|whole
+721	n03938244	pillow	pillow	cushion|padding|artifact|whole|object|physical_entity
+722	n03942813	ping-pong ball	ping-pong ball	ball|game_equipment|equipment|instrumentality|artifact|whole
+723	n03944341	pinwheel	pinwheel	wheel|machine|mechanical_device|mechanism|device|instrumentality
+724	n03947888	pirate	pirate ship	ship|vessel|craft|vehicle|conveyance|instrumentality
+725	n03950228	pitcher	pitcher	vessel|container|instrumentality|artifact|whole|object
+726	n03954731	plane	hand plane	hand_tool|tool|implement|instrumentality|artifact|whole
+727	n03956157	planetarium	planetarium	building|structure|artifact|whole|object|physical_entity
+728	n03958227	plastic bag	plastic bag	bag|container|instrumentality|artifact|whole|object
+729	n03961711	plate rack	plate rack	rack|framework|supporting_structure|structure|artifact|whole
+730	n03967562	plow	plow	tool|implement|instrumentality|artifact|whole|object
+731	n03970156	plunger	plunger	hand_tool|tool|implement|instrumentality|artifact|whole
+732	n03976467	Polaroid camera	Polaroid camera	camera|photographic_equipment|equipment|instrumentality|artifact|whole
+733	n03976657	pole	pole	rod|implement|instrumentality|artifact|whole|object
+734	n03977966	police van	police van	van|truck|motor_vehicle|self-propelled_vehicle|wheeled_vehicle|container
+735	n03980874	poncho	poncho	cloak|overgarment|garment|clothing|covering|artifact
+736	n03982430	pool table	billiard table	table|furniture|furnishing|instrumentality|artifact|whole
+737	n03983396	pop bottle	soda bottle	bottle|vessel|container|instrumentality|artifact|whole
+738	n03991062	pot	pot	container|instrumentality|artifact|whole|object|physical_entity
+739	n03992509	potter's wheel	potter's wheel	wheel|machine|mechanical_device|mechanism|device|instrumentality
+740	n03995372	power drill	power drill	drill|tool|implement|instrumentality|artifact|whole
+741	n03998194	prayer rug	prayer rug	rug|furnishing|instrumentality|artifact|whole|object
+742	n04004767	printer	printer	peripheral|electronic_equipment|equipment|instrumentality|artifact|whole
+743	n04005630	prison	prison	correctional_institution|penal_institution|institution|establishment|structure|artifact
+744	n04008634	projectile	projectile	weapon|instrument|device|instrumentality|artifact|whole
+745	n04009552	projector	projector	optical_instrument|instrument|device|instrumentality|artifact|whole
+746	n04019541	puck	hockey puck	disk|circle|rotating_mechanism|mechanism|device|instrumentality
+747	n04023962	punching bag	punching bag	ball|game_equipment|equipment|instrumentality|artifact|whole
+748	n04026417	purse	purse	bag|container|instrumentality|artifact|whole|object
+749	n04033901	quill	quill	pen|writing_implement|implement|instrumentality|artifact|whole
+750	n04033995	quilt	quilt	bedclothes|cloth_covering|covering|artifact|whole|object
+751	n04037443	racer	race car	car|motor_vehicle|self-propelled_vehicle|wheeled_vehicle|container|instrumentality
+752	n04039381	racket	racket	sports_implement|implement|instrumentality|artifact|whole|object
+753	n04040759	radiator	radiator	mechanism|device|instrumentality|artifact|whole|object
+754	n04041544	radio	radio	communication_system|system|instrumentality|artifact|whole|object
+755	n04044716	radio telescope	radio telescope	astronomical_telescope|telescope|magnifier|scientific_instrument|instrument|device
+756	n04049303	rain barrel	rain barrel	cistern|reservoir|tank|vessel|container|instrumentality
+757	n04065272	recreational vehicle	recreational vehicle	self-propelled_vehicle|wheeled_vehicle|container|instrumentality|artifact|whole
+758	n04067472	reel	reel	winder|mechanical_device|mechanism|device|instrumentality|artifact
+759	n04069434	reflex camera	reflex camera	camera|photographic_equipment|equipment|instrumentality|artifact|whole
+760	n04070727	refrigerator	refrigerator	white_goods|home_appliance|appliance|durables|consumer_goods|commodity
+761	n04074963	remote control	remote control	device|instrumentality|artifact|whole|object|physical_entity
+762	n04081281	restaurant	restaurant	building|structure|artifact|whole|object|physical_entity
+763	n04086273	revolver	revolver	pistol|firearm|gun|weapon|instrument|device
+764	n04090263	rifle	rifle	firearm|gun|weapon|instrument|device|instrumentality
+765	n04099969	rocking chair	rocking chair	chair|seat|furniture|furnishing|instrumentality|artifact
+766	n04111531	rotisserie	rotisserie	oven|kitchen_appliance|home_appliance|appliance|durables|consumer_goods
+767	n04116512	rubber eraser	eraser	eraser|implement|instrumentality|artifact|whole|object
+768	n04118538	rugby ball	rugby ball	ball|game_equipment|equipment|instrumentality|artifact|whole
+769	n04118776	rule	ruler	measuring_stick|measuring_instrument|instrument|device|instrumentality|artifact
+770	n04120489	running shoe	running shoe	shoe|footwear|covering|artifact|whole|object
+771	n04125021	safe	safe	strongbox|box|container|instrumentality|artifact|whole
+772	n04127249	safety pin	safety pin	pin|fastener|restraint|device|instrumentality|artifact
+773	n04131690	saltshaker	salt shaker	shaker|container|instrumentality|artifact|whole|object
+774	n04133789	sandal	sandal	shoe|footwear|covering|artifact|whole|object
+775	n04136333	sarong	sarong	skirt|garment|clothing|covering|artifact|whole
+776	n04141076	sax	saxophone	single-reed_instrument|beating-reed_instrument|woodwind|wind_instrument|musical_instrument|device
+777	n04141327	scabbard	scabbard	sheath|protective_covering|covering|artifact|whole|object
+778	n04141975	scale	weighing scale	measuring_instrument|instrument|device|instrumentality|artifact|whole
+779	n04146614	school bus	school bus	bus|public_transport|conveyance|instrumentality|artifact|whole
+780	n04147183	schooner	schooner	sailing_vessel|vessel|craft|vehicle|conveyance|instrumentality
+781	n04149813	scoreboard	scoreboard	signboard|structure|artifact|whole|object|physical_entity
+782	n04152593	screen	CRT screen	display|electronic_device|device|instrumentality|artifact|whole
+783	n04153751	screw	screw	fastener|restraint|device|instrumentality|artifact|whole
+784	n04154565	screwdriver	screwdriver	hand_tool|tool|implement|instrumentality|artifact|whole
+785	n04162706	seat belt	seat belt	safety_belt|restraint|device|instrumentality|artifact|whole
+786	n04179913	sewing machine	sewing machine	textile_machine|machine|device|instrumentality|artifact|whole
+787	n04192698	shield	shield	armor|protective_covering|covering|artifact|whole|object
+788	n04200800	shoe shop	shoe store	shop|mercantile_establishment|place_of_business|establishment|structure|artifact
+789	n04201297	shoji	shoji	screen|covering|artifact|whole|object|physical_entity
+790	n04204238	shopping basket	shopping basket	basket|container|instrumentality|artifact|whole|object
+791	n04204347	shopping cart	shopping cart	handcart|wheeled_vehicle|container|instrumentality|artifact|whole
+792	n04208210	shovel	shovel	hand_tool|tool|implement|instrumentality|artifact|whole
+793	n04209133	shower cap	shower cap	cap|headdress|clothing|covering|artifact|whole
+794	n04209239	shower curtain	shower curtain	curtain|blind|protective_covering|covering|artifact|whole
+795	n04228054	ski	ski	runner|device|instrumentality|artifact|whole|object
+796	n04229816	ski mask	ski mask	face_mask|mask|protective_covering|covering|artifact|whole
+797	n04235860	sleeping bag	sleeping bag	bag|container|instrumentality|artifact|whole|object
+798	n04238763	slide rule	slide rule	analog_computer|computer|machine|device|instrumentality|artifact
+799	n04239074	sliding door	sliding door	door|movable_barrier|barrier|obstruction|structure|artifact
+800	n04243546	slot	slot machine	slot_machine|machine|device|instrumentality|artifact|whole
+801	n04251144	snorkel	snorkel	breathing_device|device|instrumentality|artifact|whole|object
+802	n04252077	snowmobile	snowmobile	tracked_vehicle|self-propelled_vehicle|wheeled_vehicle|container|instrumentality|artifact
+803	n04252225	snowplow	snowplow	motor_vehicle|self-propelled_vehicle|wheeled_vehicle|container|instrumentality|artifact
+804	n04254120	soap dispenser	soap dispenser	dispenser|container|instrumentality|artifact|whole|object
+805	n04254680	soccer ball	soccer ball	ball|game_equipment|equipment|instrumentality|artifact|whole
+806	n04254777	sock	sock	hosiery|footwear|clothing|covering|artifact|whole
+807	n04258138	solar dish	solar thermal collector	reflector|device|instrumentality|artifact|whole|object
+808	n04259630	sombrero	sombrero	hat|headdress|clothing|covering|artifact|whole
+809	n04263257	soup bowl	soup bowl	bowl|dish|container|instrumentality|artifact|whole
+810	n04264628	space bar	space bar	key|lever|bar|implement|instrumentality|artifact
+811	n04265275	space heater	space heater	heater|device|instrumentality|artifact|whole|object
+812	n04266014	space shuttle	space shuttle	spacecraft|craft|vehicle|conveyance|instrumentality|artifact
+813	n04270147	spatula	spatula	turner|cooking_utensil|kitchen_utensil|utensil|implement|instrumentality
+814	n04273569	speedboat	motorboat	motorboat|boat|vessel|craft|vehicle|conveyance
+815	n04275548	spider web	spider web	web|trap|device|instrumentality|artifact|whole
+816	n04277352	spindle	spindle	stick|implement|instrumentality|artifact|whole|object
+817	n04285008	sports car	sports car	car|motor_vehicle|self-propelled_vehicle|wheeled_vehicle|container|instrumentality
+818	n04286575	spotlight	spotlight	lamp|source_of_illumination|device|instrumentality|artifact|whole
+819	n04296562	stage	stage	platform|horizontal_surface|surface|artifact|whole|object
+820	n04310018	steam locomotive	steam locomotive	locomotive|self-propelled_vehicle|wheeled_vehicle|container|instrumentality|artifact
+821	n04311004	steel arch bridge	through arch bridge	bridge|structure|artifact|whole|object|physical_entity
+822	n04311174	steel drum	steel drum	percussion_instrument|musical_instrument|device|instrumentality|artifact|whole
+823	n04317175	stethoscope	stethoscope	medical_instrument|instrument|device|instrumentality|artifact|whole
+824	n04325704	stole	scarf	scarf|garment|clothing|covering|artifact|whole
+825	n04326547	stone wall	stone wall	fence|barrier|obstruction|structure|artifact|whole
+826	n04328186	stopwatch	stopwatch	timer|timepiece|measuring_instrument|instrument|device|instrumentality
+827	n04330267	stove	stove	heater|device|instrumentality|artifact|whole|object
+828	n04332243	strainer	strainer	filter|device|instrumentality|artifact|whole|object
+829	n04335435	streetcar	tram	self-propelled_vehicle|wheeled_vehicle|container|instrumentality|artifact|whole
+830	n04336792	stretcher	stretcher	litter|conveyance|instrumentality|artifact|whole|object
+831	n04344873	studio couch	couch	convertible|sofa|seat|furniture|furnishing|instrumentality
+832	n04346328	stupa	stupa	shrine|place_of_worship|building|structure|artifact|whole
+833	n04347754	submarine	submarine	submersible|warship|ship|vessel|craft|vehicle
+834	n04350905	suit	suit	garment|clothing|covering|artifact|whole|object
+835	n04355338	sundial	sundial	timepiece|measuring_instrument|instrument|device|instrumentality|artifact
+836	n04355933	sunglass	sunglass	converging_lens|lens|optical_device|device|instrumentality|artifact
+837	n04356056	sunglasses	sunglasses	spectacles|optical_instrument|instrument|device|instrumentality|artifact
+838	n04357314	sunscreen	sunscreen	cream|toiletry|instrumentality|artifact|whole|object
+839	n04366367	suspension bridge	suspension bridge	bridge|structure|artifact|whole|object|physical_entity
+840	n04367480	swab	mop	cleaning_implement|implement|instrumentality|artifact|whole|object
+841	n04370456	sweatshirt	sweatshirt	pullover|sweater|garment|clothing|covering|artifact
+842	n04371430	swimming trunks	swimsuit	swimsuit|garment|clothing|covering|artifact|whole
+843	n04371774	swing	swing	plaything|artifact|whole|object|physical_entity|entity
+844	n04372370	switch	switch	control|mechanism|device|instrumentality|artifact|whole
+845	n04376876	syringe	syringe	medical_instrument|instrument|device|instrumentality|artifact|whole
+846	n04380533	table lamp	table lamp	lamp|furniture|furnishing|instrumentality|artifact|whole
+847	n04389033	tank	tank	military_vehicle|vehicle|conveyance|instrumentality|artifact|whole
+848	n04392985	tape player	tape player	electronic_equipment|equipment|instrumentality|artifact|whole|object
+849	n04398044	teapot	teapot	pot|cooking_utensil|kitchen_utensil|utensil|implement|instrumentality
+850	n04399382	teddy	teddy bear	plaything|artifact|whole|object|physical_entity|entity
+851	n04404412	television	television	telecommunication_system|communication_system|system|instrumentality|artifact|whole
+852	n04409515	tennis ball	tennis ball	ball|game_equipment|equipment|instrumentality|artifact|whole
+853	n04417672	thatch	thatched roof	roof|protective_covering|covering|artifact|whole|object
+854	n04418357	theater curtain	front curtain	curtain|blind|protective_covering|covering|artifact|whole
+855	n04423845	thimble	thimble	container|instrumentality|artifact|whole|object|physical_entity
+856	n04428191	thresher	threshing machine	farm_machine|machine|device|instrumentality|artifact|whole
+857	n04429376	throne	throne	chair_of_state|chair|seat|furniture|furnishing|instrumentality
+858	n04435653	tile roof	tile roof	roof|protective_covering|covering|artifact|whole|object
+859	n04442312	toaster	toaster	kitchen_appliance|home_appliance|appliance|durables|consumer_goods|commodity
+860	n04443257	tobacco shop	tobacco shop	shop|mercantile_establishment|place_of_business|establishment|structure|artifact
+861	n04447861	toilet seat	toilet seat	seat|furniture|furnishing|instrumentality|artifact|whole
+862	n04456115	torch	torch	light|source_of_illumination|device|instrumentality|artifact|whole
+863	n04458633	totem pole	totem pole	emblem|design|decoration|artifact|whole|object
+864	n04461696	tow truck	tow truck	truck|motor_vehicle|self-propelled_vehicle|wheeled_vehicle|container|instrumentality
+865	n04462240	toyshop	toy store	shop|mercantile_establishment|place_of_business|establishment|structure|artifact
+866	n04465501	tractor	tractor	self-propelled_vehicle|wheeled_vehicle|container|instrumentality|artifact|whole
+867	n04467665	trailer truck	semi-trailer truck	truck|motor_vehicle|self-propelled_vehicle|wheeled_vehicle|container|instrumentality
+868	n04476259	tray	tray	receptacle|container|instrumentality|artifact|whole|object
+869	n04479046	trench coat	trench coat	raincoat|coat|overgarment|garment|clothing|covering
+870	n04482393	tricycle	tricycle	wheeled_vehicle|container|instrumentality|artifact|whole|object
+871	n04483307	trimaran	trimaran	sailboat|sailing_vessel|vessel|craft|vehicle|conveyance
+872	n04485082	tripod	tripod	rack|support|device|instrumentality|artifact|whole
+873	n04486054	triumphal arch	triumphal arch	memorial|structure|artifact|whole|object|physical_entity
+874	n04487081	trolleybus	trolleybus	bus|public_transport|conveyance|instrumentality|artifact|whole
+875	n04487394	trombone	trombone	brass|wind_instrument|musical_instrument|device|instrumentality|artifact
+876	n04493381	tub	tub	vessel|container|instrumentality|artifact|whole|object
+877	n04501370	turnstile	turnstile	gate|movable_barrier|barrier|obstruction|structure|artifact
+878	n04505470	typewriter keyboard	typewriter keyboard	keyboard|device|instrumentality|artifact|whole|object
+879	n04507155	umbrella	umbrella	canopy|shelter|protective_covering|covering|artifact|whole
+880	n04509417	unicycle	unicycle	wheeled_vehicle|container|instrumentality|artifact|whole|object
+881	n04515003	upright	upright piano	piano|stringed_instrument|musical_instrument|device|instrumentality|artifact
+882	n04517823	vacuum	vacuum cleaner	home_appliance|appliance|durables|consumer_goods|commodity|artifact
+883	n04522168	vase	vase	jar|vessel|container|instrumentality|artifact|whole
+884	n04523525	vault	vault	roof|protective_covering|covering|artifact|whole|object
+885	n04525038	velvet	velvet	fabric|artifact|whole|object|physical_entity|entity
+886	n04525305	vending machine	vending machine	slot_machine|machine|device|instrumentality|artifact|whole
+887	n04532106	vestment	vestment	gown|outerwear|clothing|covering|artifact|whole
+888	n04532670	viaduct	viaduct	bridge|structure|artifact|whole|object|physical_entity
+889	n04536866	violin	violin	bowed_stringed_instrument|stringed_instrument|musical_instrument|device|instrumentality|artifact
+890	n04540053	volleyball	volleyball	ball|game_equipment|equipment|instrumentality|artifact|whole
+891	n04542943	waffle iron	waffle iron	kitchen_appliance|home_appliance|appliance|durables|consumer_goods|commodity
+892	n04548280	wall clock	wall clock	clock|timepiece|measuring_instrument|instrument|device|instrumentality
+893	n04548362	wallet	wallet	case|container|instrumentality|artifact|whole|object
+894	n04550184	wardrobe	wardrobe	furniture|furnishing|instrumentality|artifact|whole|object
+895	n04552348	warplane	military aircraft	military_vehicle|vehicle|conveyance|instrumentality|artifact|whole
+896	n04553703	washbasin	sink	basin|vessel|container|instrumentality|artifact|whole
+897	n04554684	washer	washing machine	white_goods|home_appliance|appliance|durables|consumer_goods|commodity
+898	n04557648	water bottle	water bottle	bottle|vessel|container|instrumentality|artifact|whole
+899	n04560804	water jug	water jug	jug|bottle|vessel|container|instrumentality|artifact
+900	n04562935	water tower	water tower	reservoir|tank|vessel|container|instrumentality|artifact
+901	n04579145	whiskey jug	whiskey jug	jug|bottle|vessel|container|instrumentality|artifact
+902	n04579432	whistle	whistle	signaling_device|device|instrumentality|artifact|whole|object
+903	n04584207	wig	wig	hairpiece|attire|clothing|covering|artifact|whole
+904	n04589890	window screen	window screen	screen|protective_covering|covering|artifact|whole|object
+905	n04590129	window shade	window shade	window_blind|blind|protective_covering|covering|artifact|whole
+906	n04591157	Windsor tie	Windsor tie	necktie|neckwear|garment|clothing|covering|artifact
+907	n04591713	wine bottle	wine bottle	bottle|vessel|container|instrumentality|artifact|whole
+908	n04592741	wing	wing	airfoil|device|instrumentality|artifact|whole|object
+909	n04596742	wok	wok	pan|cooking_utensil|kitchen_utensil|utensil|implement|instrumentality
+910	n04597913	wooden spoon	wooden spoon	woodenware|ware|article|artifact|whole|object
+911	n04599235	wool	wool	fabric|artifact|whole|object|physical_entity|entity
+912	n04604644	worm fence	split-rail fence	rail_fence|fence|barrier|obstruction|structure|artifact
+913	n04606251	wreck	shipwreck	ship|vessel|craft|vehicle|conveyance|instrumentality
+914	n04612504	yawl	yawl	small_boat|boat|vessel|craft|vehicle|conveyance
+915	n04613696	yurt	yurt	dwelling|housing|structure|artifact|whole|object
+916	n06359193	web site	website	computer|machine|device|instrumentality|artifact|whole
+917	n06596364	comic book	comic book	magazine|press|print_media|medium|instrumentality|artifact
+918	n06785654	crossword puzzle	crossword	puzzle|game|game_equipment|equipment|instrumentality|artifact
+919	n06794110	street sign	traffic sign	sign|communication|abstraction|entity
+920	n06874185	traffic light	traffic light	light|visual_signal|signal|communication|abstraction|entity
+921	n07248320	book jacket	dust jacket	jacket|wrapping|covering|artifact|whole|object
+922	n07565083	menu	menu	fare|food|substance|matter|physical_entity|entity
+923	n07579787	plate	plate	entree|course|nutriment|food|substance|matter
+924	n07583066	guacamole	guacamole	dip|condiment|flavorer|ingredient|foodstuff|food
+925	n07584110	consomme	consomme	soup|dish|nutriment|food|substance|matter
+926	n07590611	hot pot	hot pot	stew|dish|nutriment|food|substance|matter
+927	n07613480	trifle	trifle	pudding|dessert|course|nutriment|food|substance
+928	n07614500	ice cream	ice cream	frozen_dessert|dessert|course|nutriment|food|substance
+929	n07615774	ice lolly	ice pop	frozen_dessert|dessert|course|nutriment|food|substance
+930	n07684084	French loaf	baguette	loaf_of_bread|bread|baked_goods|food|solid|matter
+931	n07693725	bagel	bagel	bun|bread|baked_goods|food|solid|matter
+932	n07695742	pretzel	pretzel	cracker|bread|baked_goods|food|solid|matter
+933	n07697313	cheeseburger	cheeseburger	hamburger|sandwich|snack_food|dish|nutriment|food
+934	n07697537	hotdog	hot dog	sandwich|snack_food|dish|nutriment|food|substance
+935	n07711569	mashed potato	mashed potato	potato|solanaceous_vegetable|vegetable|produce|food|solid
+936	n07714571	head cabbage	cabbage	cabbage|cruciferous_vegetable|vegetable|produce|food|solid
+937	n07714990	broccoli	broccoli	cruciferous_vegetable|vegetable|produce|food|solid|matter
+938	n07715103	cauliflower	cauliflower	cruciferous_vegetable|vegetable|produce|food|solid|matter
+939	n07716358	zucchini	zucchini	summer_squash|squash|vegetable|produce|food|solid
+940	n07716906	spaghetti squash	spaghetti squash	summer_squash|squash|vegetable|produce|food|solid
+941	n07717410	acorn squash	acorn squash	winter_squash|squash|vegetable|produce|food|solid
+942	n07717556	butternut squash	butternut squash	winter_squash|squash|vegetable|produce|food|solid
+943	n07718472	cucumber	cucumber	vegetable|produce|food|solid|matter|physical_entity
+944	n07718747	artichoke	artichoke	vegetable|produce|food|solid|matter|physical_entity
+945	n07720875	bell pepper	bell pepper	sweet_pepper|pepper|solanaceous_vegetable|vegetable|produce|food
+946	n07730033	cardoon	cardoon	vegetable|produce|food|solid|matter|physical_entity
+947	n07734744	mushroom	mushroom	vegetable|produce|food|solid|matter|physical_entity
+948	n07742313	Granny Smith	Granny Smith	eating_apple|apple|pome|fruit|reproductive_structure|plant_organ
+949	n07745940	strawberry	strawberry	berry|edible_fruit|fruit|reproductive_structure|plant_organ|plant_part
+950	n07747607	orange	orange	citrus|edible_fruit|fruit|reproductive_structure|plant_organ|plant_part
+951	n07749582	lemon	lemon	citrus|edible_fruit|fruit|reproductive_structure|plant_organ|plant_part
+952	n07753113	fig	fig	edible_fruit|fruit|reproductive_structure|plant_organ|plant_part|natural_object
+953	n07753275	pineapple	pineapple	edible_fruit|fruit|reproductive_structure|plant_organ|plant_part|natural_object
+954	n07753592	banana	banana	edible_fruit|fruit|reproductive_structure|plant_organ|plant_part|natural_object
+955	n07754684	jackfruit	jackfruit	edible_fruit|fruit|reproductive_structure|plant_organ|plant_part|natural_object
+956	n07760859	custard apple	custard apple	edible_fruit|fruit|reproductive_structure|plant_organ|plant_part|natural_object
+957	n07768694	pomegranate	pomegranate	edible_fruit|fruit|reproductive_structure|plant_organ|plant_part|natural_object
+958	n07802026	hay	hay	fodder|feed|food|substance|matter|physical_entity
+959	n07831146	carbonara	carbonara	spaghetti_sauce|sauce|condiment|flavorer|ingredient|foodstuff
+960	n07836838	chocolate sauce	chocolate syrup	sauce|condiment|flavorer|ingredient|foodstuff|food
+961	n07860988	dough	dough	concoction|foodstuff|food|substance|matter|physical_entity
+962	n07871810	meat loaf	meatloaf	dish|nutriment|food|substance|matter|physical_entity
+963	n07873807	pizza	pizza	dish|nutriment|food|substance|matter|physical_entity
+964	n07875152	potpie	pot pie	dish|nutriment|food|substance|matter|physical_entity
+965	n07880968	burrito	burrito	dish|nutriment|food|substance|matter|physical_entity
+966	n07892512	red wine	red wine	wine|alcohol|drug_of_abuse|drug|agent|causal_agent
+967	n07920052	espresso	espresso	coffee|beverage|liquid|fluid|substance|part
+968	n07930864	cup	cup	punch|mixed_drink|alcohol|drug_of_abuse|drug|agent
+969	n07932039	eggnog	eggnog	punch|mixed_drink|alcohol|drug_of_abuse|drug|agent
+970	n09193705	alp	alp	mountain|natural_elevation|geological_formation|object|physical_entity|entity
+971	n09229709	bubble	bubble	globule|ball|sphere|round_shape|shape|attribute
+972	n09246464	cliff	cliff	geological_formation|object|physical_entity|entity
+973	n09256479	coral reef	coral reef	reef|ridge|natural_elevation|geological_formation|object|physical_entity
+974	n09288635	geyser	geyser	spring|geological_formation|object|physical_entity|entity
+975	n09332890	lakeside	lakeshore	shore|geological_formation|object|physical_entity|entity
+976	n09399592	promontory	promontory	natural_elevation|geological_formation|object|physical_entity|entity
+977	n09421951	sandbar	shoal	bar|barrier|mechanism|natural_object|whole|object
+978	n09428293	seashore	seashore	shore|geological_formation|object|physical_entity|entity
+979	n09468604	valley	valley	natural_depression|geological_formation|object|physical_entity|entity
+980	n09472597	volcano	volcano	mountain|natural_elevation|geological_formation|object|physical_entity|entity
+981	n09835506	ballplayer	baseball player	athlete|contestant|person|causal_agent|physical_entity|entity
+982	n10148035	groom	bridegroom	participant|associate|peer|person|causal_agent|physical_entity
+983	n10565667	scuba diver	scuba diver	diver|explorer|person|causal_agent|physical_entity|entity
+984	n11879895	rapeseed	rapeseed	oilseed|seed|fruit|reproductive_structure|plant_organ|plant_part
+985	n11939491	daisy	daisy	flower|angiosperm|spermatophyte|vascular_plant|plant|organism
+986	n12057211	yellow lady's slipper	yellow lady's slipper	lady's_slipper|orchid|flower|angiosperm|spermatophyte|vascular_plant
+987	n12144580	corn	corn	kernel|grain|seed|fruit|reproductive_structure|plant_organ
+988	n12267677	acorn	acorn	fruit|reproductive_structure|plant_organ|plant_part|natural_object|whole
+989	n12620546	hip	rose hip	fruit|reproductive_structure|plant_organ|plant_part|natural_object|whole
+990	n12768682	buckeye	horse chestnut seed	seed|fruit|reproductive_structure|plant_organ|plant_part|natural_object
+991	n12985857	coral fungus	coral fungus	fungus|organism|living_thing|whole|object|physical_entity
+992	n12998815	agaric	agaric	basidiomycete|fungus|organism|living_thing|whole|object
+993	n13037406	gyromitra	gyromitra	fungus|organism|living_thing|whole|object|physical_entity
+994	n13040303	stinkhorn	stinkhorn mushroom	fungus|organism|living_thing|whole|object|physical_entity
+995	n13044778	earthstar	earth star	fungus|organism|living_thing|whole|object|physical_entity
+996	n13052670	hen-of-the-woods	hen-of-the-woods	fungus|organism|living_thing|whole|object|physical_entity
+997	n13054560	bolete	bolete	fungus|organism|living_thing|whole|object|physical_entity
+998	n13133613	ear	ear of corn	fruit|reproductive_structure|plant_organ|plant_part|natural_object|whole
+999	n15075141	toilet tissue	toilet paper	tissue|paper|material|substance|part|relation

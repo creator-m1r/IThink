@@ -1,0 +1,191 @@
+@ star_learn.php
+F1 st_nums q:str -> list ; числа задачи с единицами по порядку: {v, u}; запятая — десятичная; единица — из списка величин сразу после числа
+  out = []
+  t = q.replace(",", ".") + " "
+  alt = "(Н·м|кг/м³|кг/м3|м/с²|м/с|км/ч|кДж|Дж|кВт|Вт|кПа|Па|кН|Н|кг|км|см|мм|м3|м³|м|с|ч|%|Ом|В|А|л|т|г)"
+  k = 0
+  while k < 12 {
+  m = regex_find("[0-9]+([.][0-9]+)?", t)
+  if m == "" { return out }
+  at = t.index(m)
+  rest = t.slice(at + m.len, t.len)
+  u = regex_find(alt, regex_find("^ *" + alt + "([^а-яА-Яa-zA-Z]|$)", rest))
+  out.push({v: float(m), u: u})
+  t = rest
+  k = k + 1
+  }
+  return out
+T F1("Момент силы 12 Н·м, плечо 0,3 м. Какова сила?") = [{v: 12.0, u: "Н·м"}, {v: 0.3, u: "м"}]
+T F1("КПД 80 % и работа 400 Дж") = [{v: 80.0, u: "%"}, {v: 400.0, u: "Дж"}]
+F8 st_sorted q:str -> list ; числа задачи, упорядоченные по единице (при равных единицах — как в тексте): подпись не зависит от порядка слов
+  ns = F1(q)
+  us = []
+  for x in ns { us.push(str(x["u"])) }
+  us.sort()
+  out = []
+  used = {}
+  for u in us {
+  got = false
+  for i in 0..ns.len {
+  if !got and !used.has(str(i)) and str(ns[i]["u"]) == u {
+  out.push(ns[i])
+  used[str(i)] = 1
+  got = true
+  }
+  }
+  }
+  return out
+T F8("сила 30 Н, момент 6 Н·м") = [{v: 30.0, u: "Н"}, {v: 6.0, u: "Н·м"}]
+T F8("момент 6 Н·м, сила 30 Н") = [{v: 30.0, u: "Н"}, {v: 6.0, u: "Н·м"}]
+F9 st_cost c:map n:int -> int ; цена кандидата: не все данные задачи — дорого (в задачнике лишних данных обычно нет), постоянная — дороже, длиннее — дороже
+  k = int(c["k"])
+  r = F5(c).len
+  if k < n { r = r + 1000 }
+  if str(c["s"]) != "" { r = r + 100 }
+  return r
+F2 st_ev x:list c:map -> float ; значение кандидата-вычисления c над числами x: c.k — вид (1 — число, 2 — пара, 3 — тройка), i/j/l — номера, o/p — действия, s — постоянная
+  a = float(x[int(c["i"])])
+  r = a
+  if int(c["k"]) >= 2 { r = F3(a, float(x[int(c["j"])]), str(c["o"])) }
+  if int(c["k"]) == 3 { r = F3(r, float(x[int(c["l"])]), str(c["p"])) }
+  if str(c["s"]) != "" { r = F3(r, float(c["sv"]), str(c["s"])) }
+  return r
+F3 st_op a:float b:float o:str -> float ; действие над двумя числами: сложить, вычесть, умножить, разделить (деление на ноль — огромное число, не совпадёт)
+  if o == "+" { return a + b }
+  if o == "-" { return a - b }
+  if o == "*" { return a * b }
+  if b == 0.0 { return 1000000000000000000.0 }
+  return a / b
+T F3(6.0, 3.0, "/") = 2.0
+F4 st_cands n:int -> list ; все кандидаты-вычисления для n чисел: число, пара, тройка, каждое — без постоянной или с действием на постоянную (9,8; 100; 2)
+  base = []
+  for i in 0..n {
+  base.push({k: 1, i: i, j: 0, l: 0, o: "", p: ""})
+  for j in 0..n {
+  if j != i {
+  for o in ["+", "-", "*", "/"] {
+  base.push({k: 2, i: i, j: j, l: 0, o: o, p: ""})
+  for l in 0..n {
+  if l != i and l != j {
+  for p in ["*", "/"] { base.push({k: 3, i: i, j: j, l: l, o: o, p: p}) }
+  }
+  }
+  }
+  }
+  }
+  }
+  out = []
+  for b in base {
+  for sc in [["", 0.0], ["*", 9.8], ["/", 9.8], ["/", 100.0], ["*", 100.0], ["/", 2.0], ["*", 2.0]] {
+  c = {k: b["k"], i: b["i"], j: b["j"], l: b["l"], o: b["o"], p: b["p"], s: str(sc[0]), sv: float(sc[1])}
+  out.push(c)
+  }
+  }
+  return out
+F5 st_key c:map -> str ; запись кандидата строкой: x0*x1/9.8
+  s = "x" + str(c["i"])
+  if int(c["k"]) >= 2 { s = "(" + s + str(c["o"]) + "x" + str(c["j"]) + ")" }
+  if int(c["k"]) == 3 { s = "(" + s + str(c["p"]) + "x" + str(c["l"]) + ")" }
+  if str(c["s"]) != "" { s = s + str(c["s"]) + str(c["sv"]) }
+  return s
+F6 st_sig t:map -> str ; подпись задачи: единицы данных по порядку и единица ответа (вид задачи по образцу «вид вопроса → решатель»)
+  us = []
+  for x in F8(str(t["q"])) { us.push(str(x["u"])) }
+  return us.join(",") + "->" + str(t["unit"])
+F7 st_learn book:str out:str db:str -> str ; STaR-рационализация (план 93, 2.6): для учебных задач с ответом — все вычисления из чисел задачи, дающие ответ (3 %); у задач одной подписи остаются только общие; правило — самое простое общее; проверка — на экзамене, которого поиск не видел
+  b = json_decode(read_text(book))
+  rules = {}
+  for t in b["tasks"] {
+  if str(t["split"]) != "exam" {
+  ns = F8(str(t["q"]))
+  if ns.len >= 1 and ns.len <= 3 {
+  xs = []
+  for x in ns { xs.push(float(x["v"])) }
+  want = float(t["answer"])
+  ok = {}
+  for c in F4(xs.len) {
+  v = F2(xs, c)
+  if abs(v - want) <= abs(want) * 0.03 + 0.000000001 { ok[F5(c)] = c }
+  }
+  sg = F6(t)
+  if rules.has(sg) {
+  keep = {}
+  for kk in rules[sg].keys() {
+  if ok.has(kk) { keep[kk] = rules[sg][kk] }
+  }
+  rules[sg] = keep
+  } else { rules[sg] = ok }
+  }
+  }
+  }
+  best = {}
+  for sg in rules.keys() {
+  bk = ""
+  bc = 0
+  nn = regex_find("^[^-]*", sg).split(",").len
+  for kk in rules[sg].keys() {
+  cc = F9(rules[sg][kk], nn)
+  if bk == "" or cc < bc {
+  bk = kk
+  bc = cc
+  }
+  }
+  if bk != "" { best[sg] = rules[sg][bk] }
+  }
+  n = 0
+  hit = 0
+  lines = []
+  for t in b["tasks"] {
+  if str(t["split"]) == "exam" {
+  n = n + 1
+  sg = F6(t)
+  res = "нет правила"
+  if best.has(sg) {
+  xs = []
+  for x in F8(str(t["q"])) { xs.push(float(x["v"])) }
+  v = F2(xs, best[sg])
+  want = float(t["answer"])
+  if abs(v - want) <= abs(want) * 0.03 + 0.000000001 {
+  hit = hit + 1
+  res = "верно " + F5(best[sg])
+  } else { res = "неверно " + F5(best[sg]) + " = " + str(v) }
+  }
+  lines.push(str(t["id"]) + " " + sg + ": " + res)
+  }
+  }
+  rs = []
+  for sg in best.keys() { rs.push(sg + " : " + F5(best[sg])) }
+  write_text(out, "правила:\n" + rs.join("\n") + "\n\nэкзамен:\n" + lines.join("\n") + "\n")
+  if db != "" {
+  d = db_open(db)
+  db_exec(d, "CREATE TABLE IF NOT EXISTS rita_star_rule (sig TEXT PRIMARY KEY, rule TEXT, expr TEXT, source TEXT, at TEXT)", [])
+  for sg in best.keys() { db_exec(d, "REPLACE INTO rita_star_rule (sig, rule, expr, source, at) VALUES (?, ?, ?, ?, datetime('now'))", [sg, json_encode(best[sg]), F5(best[sg]), book]) }
+  }
+  return "правил: " + str(best.len) + ", экзамен: " + str(hit) + " из " + str(n)
+F10 st_unit q:str -> str ; единица искомой величины по слову вопроса: сила — Н, момент — Н·м, плечо и путь — м, работа и энергия — Дж, мощность — Вт, КПД — %, масса — кг, давление — Па, плотность — кг/м³, скорость — м/с, время — с
+  t = q.lower().trim().replace("!", "")
+  while t.slice(t.len - 1, t.len) == "." { t = t.slice(0, t.len - 1) }
+  m = [["момент", "Н·м"], ["плеч", "м"], ["кпд", "%"], ["полезн", "Дж"], ["затрач", "Дж"], ["работ", "Дж"], ["энерги", "Дж"], ["мощност", "Вт"], ["сил", "Н"], ["вес", "Н"], ["масс", "кг"], ["давлен", "Па"], ["плотност", "кг/м³"], ["скорост", "м/с"], ["врем", "с"], ["путь", "м"], ["высот", "м"], ["сопротивлен", "Ом"], ["напряжен", "В"]]
+  q2 = regex_find("(найди|найдите|определи|определите|каков|какова|каково|какую|какой|какая|сколько|чему рав)[^.?]*[?]?$", t)
+  if q2 == "" { q2 = t }
+  for x in m {
+  if q2.index(str(x[0])) >= 0 { return str(x[1]) }
+  }
+  return ""
+T F10("Момент силы 12 Н·м, плечо 0,3 м. Какова сила?") = "Н"
+T F10("Сила 15 Н создаёт момент 4,5 Н·м. Найдите плечо силы.") = "м"
+F11 st_solve db:str q:str -> map ; решить задачу по выученному правилу: подпись — единицы данных и единица искомой; вычисление правила над числами задачи
+  u = F10(q)
+  ns = F8(q)
+  if u == "" or ns.len == 0 { return {} }
+  us = []
+  xs = []
+  for x in ns {
+  us.push(str(x["u"]))
+  xs.push(float(x["v"]))
+  }
+  sg = us.join(",") + "->" + u
+  r = db_query(db_open(db), "SELECT rule, expr FROM rita_star_rule WHERE sig = ?", [sg])
+  if r.len == 0 { return {} }
+  v = F2(xs, json_decode(str(r[0]["rule"])))
+  return {v: v, unit: u, expr: str(r[0]["expr"]), sig: sg}

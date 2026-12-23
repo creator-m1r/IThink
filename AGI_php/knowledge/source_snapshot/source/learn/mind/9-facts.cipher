@@ -1,0 +1,106 @@
+@ mind_facts.php
+A c_context
+A c_rel
+F1 f_prev db:any session:str -> str ; о ком шла речь: имя из прошлого вопроса разговора («кто такой X», «расскажи о X»)
+  r = db_query(db, "SELECT input FROM rita_episode WHERE session = ? ORDER BY turn DESC LIMIT 4", [session])
+  for x in r {
+  m = regex_find("(?i)(кто так(ой|ая)|кто был[аи]?|расскажи (о|об|про)|что за)\\s+[^?]+", str(x["input"]))
+  if m != "" { return regex_find("[^ ?]+( [^ ?]+)?$", m) }
+  }
+  return ""
+F2 f_item g:any name:str cx:map -> str ; объект офлайн-базы по имени: точное название или фамилия (последнее слово названия); первым — человек (это человек, Q5), затем у кого больше связей
+  n = name.trim()
+  cap = n.slice(0, 1).upper() + n.slice(1, n.len)
+  fam = F5(n, cx)
+  if fam.has("label") {
+  r0 = db_query(g, "SELECT i.q FROM item i WHERE i.label = ? ORDER BY EXISTS (SELECT 1 FROM rel WHERE rel.q = i.q AND rel.p = 'is_a' AND rel.o = 'Q5') DESC, (SELECT count(*) FROM rel WHERE rel.q = i.q) DESC LIMIT 1", [str(fam["label"])])
+  if r0.len > 0 { return str(r0[0]["q"]) }
+  return ""
+  }
+  r = db_query(g, "SELECT i.q FROM item i WHERE i.label = ? OR i.label LIKE ? ORDER BY EXISTS (SELECT 1 FROM rel WHERE rel.q = i.q AND rel.p = 'is_a' AND rel.o = 'Q5') DESC, (SELECT count(*) FROM rel WHERE rel.q = i.q) DESC LIMIT 1", [cap, "% " + cap])
+  if r.len == 0 { return "" }
+  return str(r[0]["q"])
+F3 f_label g:any q:str -> str ; русское название объекта
+  r = db_query(g, "SELECT label FROM item WHERE q = ?", [q])
+  if r.len == 0 { return "" }
+  return str(r[0]["label"])
+F4 m_facts ctx:map -> map ; уточняющие вопросы по контексту (как у моделей): «когда родился / умер», «где родился», «чем известен» — о названном или о том, о ком шла речь («он», «она»); из своей офлайн-базы Викиданных; на точный вопрос — точный факт, даже если основной ответ мимо вопроса
+  path = rita_var() + "wikidata-ru.sqlite"
+  if !file_exists(path) { return {} }
+  g = db_open(path)
+  t = str(ctx.get_or("text", "")).trim().replace("?", "").trim()
+  k = regex_find("(?i)(когда родил(ся|ась)|когда умер(ла)?|где родил(ся|ась)|где умер(ла)?|чем (он |она )?(известен|известн[аы])|кем был[аи]?|кто по профессии)", t)
+  name = ""
+  if k == "" {
+  qw = regex_find("(?i)^(когда|где|в каком году|чем)( же)? ", t)
+  vb = regex_find("(?i) (родил(ся|ась)|умер(ла)?|известен|известна)$", t)
+  if qw == "" or vb == "" { return {} }
+  name = t.slice(qw.len, t.len - vb.len).trim()
+  k = qw.trim().replace("в каком году", "когда") + " " + vb.trim()
+  if regex_find("(?i)известн", vb) != "" { k = "чем известен" }
+  } else { name = t.slice(t.lower().index(k.lower()) + k.len, t.len).trim() }
+  if name == "" or regex_find("(?i)^(он|она|его|её|ее)$", name) != "" { name = F1(db_open(str(ctx.get_or("db", ""))), str(ctx.get_or("session", ""))) }
+  if name == "" { return {} }
+  cx = c_context(str(ctx.get_or("db", "")), str(ctx.get_or("session", "")))
+  q = F2(g, name, cx)
+  kl = k.lower()
+  if q == "" {
+  fam = F5(name, cx)
+  if !fam.has("label") { return {} }
+  ys = regex_find("[(][^()]*[0-9]{3,4}[^()]*[)]", str(fam["descr"]))
+  b = regex_find("[0-9]{3,4}", ys)
+  dd = regex_find("[0-9]{3,4}[)]$", ys).replace(")", "")
+  if regex_find("когда родил", kl) != "" and b != "" { return {reply: str(fam["label"]) + " родился в " + b + " году."} }
+  if regex_find("когда умер", kl) != "" and dd != "" and dd != b { return {reply: str(fam["label"]) + " умер в " + dd + " году."} }
+  return {reply: str(fam["label"]) + " — " + str(fam["descr"]) + "."}
+  }
+  who = F3(g, q)
+  if regex_find("когда (родил|умер)", kl) != "" {
+  p = "born"
+  if regex_find("умер", kl) != "" { p = "died" }
+  y = db_query(g, "SELECT y FROM yr WHERE q = ? AND p = ? LIMIT 1", [q, p])
+  if y.len == 0 { return {} }
+  verb = "родился"
+  if p == "died" { verb = "умер" }
+  return {reply: who + " " + verb + " в " + str(y[0]["y"]) + " году."}
+  }
+  if regex_find("где (родил|умер)", kl) != "" {
+  p = "born_in"
+  if regex_find("умер", kl) != "" { p = "died_in" }
+  pl = db_query(g, "SELECT o FROM rel WHERE q = ? AND p = ? LIMIT 1", [q, p])
+  if pl.len == 0 { return {} }
+  verb = "родился"
+  if p == "died_in" { verb = "умер" }
+  place = F3(g, str(pl[0]["o"]))
+  if place == "" { return {} }
+  return {reply: who + " " + verb + ": " + place + "."}
+  }
+  occ = []
+  for o in db_query(g, "SELECT o FROM rel WHERE q = ? AND p = 'occupation' LIMIT 4", [q]) {
+  l = F3(g, str(o["o"]))
+  if l != "" { occ.push(l) }
+  }
+  d = db_query(g, "SELECT descr FROM item WHERE q = ?", [q])
+  s = who
+  if d.len > 0 and str(d[0]["descr"]) != "" { s = s + " — " + str(d[0]["descr"]) }
+  if occ.len > 0 { s = s + ". Род занятий: " + occ.join(", ") }
+  return {reply: s + "."}
+F5 f_famous name:str cx:map -> map ; известный человек по имени или фамилии из своей базы людей (entities.sqlite; «имя фамилия» — и без отчества, D-590m): среди однофамильцев — по известности и уместности в контексте разговора и интересов (общий слой c_rel)
+  path = rita_var() + "entities.sqlite"
+  if !file_exists(path) { return {} }
+  n = name.trim().lower()
+  if n == "" { return {} }
+  best = {}
+  bs = -1.0
+  ws = n.split(" ")
+  fl = n
+  if ws.len == 2 { fl = str(ws[0]) + " % " + str(ws[1]) }
+  if ws.len == 1 { fl = n + " %" }
+  for r in db_query(db_open(path), "SELECT label, descr, n FROM entity WHERE kind = 'человек' AND (lower = ? OR lower LIKE ? OR lower LIKE ?) ORDER BY (lower = ?) DESC, n DESC LIMIT 6", [n, "% " + n, fl, n]) {
+  sc = log(1.0 + float(r["n"])) * 0.3 + c_rel(str(r["label"]) + " " + str(r["descr"]), cx)
+  if sc > bs {
+  bs = sc
+  best = {label: str(r["label"]), descr: str(r["descr"])}
+  }
+  }
+  return best

@@ -1,0 +1,32 @@
+@ mind_el_watchdog3.php
+A ck_eval
+
+F1 el_watchdog3 d:any key:str signal:str limit:int -> map ; трехсостоянийный сторож: только подтвержденное 1 сбрасывает застой, 0 и Z ведут к безопасному таймауту
+  value = str(signal).upper().trim()
+  if value != "0" and value != "1" { value = "Z" }
+  if limit < 1 { limit = 1 }
+  db_exec(d, "CREATE TABLE IF NOT EXISTS rita_el_watchdog3 (key VARCHAR(80) PRIMARY KEY, stalled INTEGER NOT NULL, signal VARCHAR(1) NOT NULL, at TEXT NOT NULL)", [])
+  rows = db_query(d, "SELECT stalled FROM rita_el_watchdog3 WHERE key = ?", [key])
+  stalled = 0
+  if rows.len > 0 { stalled = int(rows[0]["stalled"]) }
+  if value == "1" {
+  stalled = 0
+  db_exec(d, "REPLACE INTO rita_el_watchdog3 (key, stalled, signal, at) VALUES (?, ?, ?, datetime('now'))", [key, stalled, value])
+  return {ok: true, key: key, signal: value, stalled: stalled, state: "ok"}
+  }
+  stalled = stalled + 1
+  if stalled >= limit {
+  db_exec(d, "REPLACE INTO rita_el_watchdog3 (key, stalled, signal, at) VALUES (?, ?, ?, datetime('now'))", [key, 0, value])
+  return {ok: true, key: key, signal: value, stalled: 0, state: "reset"}
+  }
+  db_exec(d, "REPLACE INTO rita_el_watchdog3 (key, stalled, signal, at) VALUES (?, ?, ?, datetime('now'))", [key, stalled, value])
+  return {ok: true, key: key, signal: value, stalled: stalled, state: "wait"}
+
+F2 el_watchdog3_reset d:any key:str -> bool ; начальное состояние трехсостоянийного сторожа
+  db_exec(d, "CREATE TABLE IF NOT EXISTS rita_el_watchdog3 (key VARCHAR(80) PRIMARY KEY, stalled INTEGER NOT NULL, signal VARCHAR(1) NOT NULL, at TEXT NOT NULL)", [])
+  db_exec(d, "REPLACE INTO rita_el_watchdog3 (key, stalled, signal, at) VALUES (?, 0, 'Z', datetime('now'))", [key])
+  return true
+
+F3 el_watchdog3_gate d:any progress:bool timeout:bool -> map ; вентильное решение сторожа: таймаут или отсутствие продвижения опасны, безопасен только подтвержденный ход
+  sig = ck_eval(d, "a2_w_watchdog3", {P: progress, T: timeout}, {})
+  return {trip: sig.get_or("TRIP", false) == true, safe: sig.get_or("SAFE", false) == true}

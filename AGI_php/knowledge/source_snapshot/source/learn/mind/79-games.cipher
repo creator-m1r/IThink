@@ -1,0 +1,108 @@
+@ mind_games.php
+A an_id
+F1 gm_last w:str -> str ; буква, на которую называть следующее слово: последняя, кроме ь ъ ы й (тогда предпоследняя); ё — е
+  t = w.lower().replace("ё", "е").trim()
+  i = t.len - 1
+  while i > 0 and regex_find("[ьъый -]", t.slice(i, i + 1)) != "" { i = i - 1 }
+  return t.slice(i, i + 1)
+T F1("Казань") = "н"
+T F1("Чебоксары") = "р"
+F2 gm_state d:any ses:str -> map ; состояние игры разговора
+  db_exec(d, "CREATE TABLE IF NOT EXISTS rita_talk_game (session TEXT PRIMARY KEY, kind TEXT, data TEXT, at TEXT)", [])
+  r = db_query(d, "SELECT kind, data FROM rita_talk_game WHERE session = ? AND at >= datetime('now', '-2 hours')", [ses])
+  if r.len == 0 { return {} }
+  return {kind: str(r[0]["kind"]), data: json_decode(str(r[0]["data"]))}
+F3 gm_save d:any ses:str kind:str data:map -> int ; сохранить состояние
+  db_exec(d, "REPLACE INTO rita_talk_game (session, kind, data, at) VALUES (?, ?, ?, datetime('now'))", [ses, kind, json_encode(data)])
+  return 1
+F4 gm_city e:any letter:str used:list -> str ; город на букву, ещё не названный, — самый известный из своей базы городов
+  for r in db_query(e, "SELECT label FROM entity WHERE kind = 'город' AND lower LIKE ? ORDER BY n DESC LIMIT 200", [letter + "%"]) {
+  l = str(r["label"])
+  if used.join("|").lower().index(l.lower()) < 0 and l.index(" ") < 0 { return l }
+  }
+  return ""
+F5 gm_riddle d:any seed:int -> map ; загадка из картины мира: понятие с родом и двумя-тремя признаками (умеет, части, где живёт); признаки не называют само слово
+  cs = db_query(d, "SELECT c.id AS id, c.head AS head FROM rita_concept c WHERE c.id LIKE 'obj:%' AND c.head NOT LIKE '% %' AND length(c.head) BETWEEN 3 AND 10 AND (SELECT COUNT(*) FROM rita_relation r WHERE r.subj = c.id AND r.rel IN ('can', 'has_part', 'lives_in', 'made_of') AND COALESCE(r.trust_level, 2) >= 1) >= 3 AND EXISTS (SELECT 1 FROM rita_relation r WHERE r.subj = c.id AND r.rel = 'is_a') ORDER BY c.id LIMIT 400", [])
+  if cs.len == 0 { return {} }
+  i = seed % cs.len
+  id = str(cs[i]["id"])
+  h = str(cs[i]["head"])
+  parts = []
+  g = db_query(d, "SELECT k.head AS h FROM rita_relation r JOIN rita_concept k ON k.id = r.obj WHERE r.subj = ? AND r.rel = 'is_a' LIMIT 1", [id])
+  if g.len > 0 { parts.push("Это " + str(g[0]["h"]) + ".") }
+  nm = {can: "Умеет", has_part: "У него есть", lives_in: "Встречается:", made_of: "Сделано из:"}
+  for rl in ["can", "has_part", "lives_in", "made_of"] {
+  xs = []
+  for r in db_query(d, "SELECT k.head AS h FROM rita_relation r JOIN rita_concept k ON k.id = r.obj WHERE r.subj = ? AND r.rel = ? AND COALESCE(r.polarity, '+') = '+' AND COALESCE(r.trust_level, 2) >= 1 LIMIT 3", [id, rl]) {
+  w = str(r["h"])
+  if w.lower().index(h.lower().slice(0, 4)) < 0 { xs.push(w) }
+  }
+  if xs.len > 0 { parts.push(str(nm[rl]) + " " + xs.join(", ") + ".") }
+  }
+  return {answer: h, text: parts.join(" ")}
+F6 m_games ctx:map -> map ; модуль мышления стадии reply (игры в разговоре, как у ассистентов): «города» — по правилам и по своей базе городов, загадки — из фактов картины мира с подсказками
+  text = str(ctx.get_or("text", "")).trim()
+  low = text.lower().replace("ё", "е").replace("!", "").replace("?", "").replace(".", "").trim()
+  dbp = str(ctx.get_or("db", ""))
+  ses = str(ctx.get_or("session", ""))
+  if dbp == "" { return {} }
+  d = db_open(dbp)
+  st = F2(d, ses)
+  ep = rita_var() + "entities.sqlite"
+  if regex_find("(сыграем|поиграем|играть|игра|давай) в города", low) != "" {
+  if !file_exists(ep) { return {} }
+  e = db_open(ep)
+  c = F4(e, "м", [])
+  F3(d, ses, "cities", {used: [c], need: F1(c)})
+  return {reply: "Давай! Правила: называем города по очереди, следующий — на последнюю букву предыдущего (ь, ъ, ы, й пропускаем), повторять нельзя. Начинаю: " + c + ". Тебе на «" + F1(c).upper() + "».", note: "игра: города, начало", final: true}
+  }
+  if regex_find("загада[йть]+ (мне )?загадку|давай загадку|сыграем в загадки|еще загадку|ещё загадку", low) != "" {
+  rd = F5(d, (low.len * 31 + int(now_parts()[5])) % 997)
+  if !rd.has("answer") { return {reply: "Пока не из чего составить загадку: мало проверенных фактов о предметах.", note: "игра: загадка, нет"} }
+  F3(d, ses, "riddle", {answer: str(rd["answer"]), tries: 0})
+  return {reply: "Отгадай: " + str(rd["text"]) + " Что это?", note: "игра: загадка", final: true}
+  }
+  if !st.has("kind") { return {} }
+  if regex_find("^(хватит|стоп|сдаюсь|закончим|не хочу играть|конец игры)", low) != "" or (str(st["kind"]) == "riddle" and regex_find("^(не знаю|ответ|скажи ответ|какой ответ|сдаюсь)", low) != "") {
+  db_exec(d, "DELETE FROM rita_talk_game WHERE session = ?", [ses])
+  if str(st["kind"]) == "riddle" { return {reply: "Это было: " + str(st["data"]["answer"]) + ". Загадать ещё?", note: "игра: ответ", final: true} }
+  return {reply: "Хорошо, закончим. Было названо городов: " + str(st["data"]["used"].len) + ". Спасибо за игру!", note: "игра: конец", final: true}
+  }
+  if str(st["kind"]) == "riddle" {
+  if low.split(" ").len > 3 { return {} }
+  a = str(st["data"]["answer"]).lower().replace("ё", "е")
+  m = rita_port("morph", {word: regex_find("[а-яa-z-]+$", low)})
+  if low.index(a) >= 0 or str(m.get_or("lemma", "")).replace("ё", "е") == a {
+  db_exec(d, "DELETE FROM rita_talk_game WHERE session = ?", [ses])
+  return {reply: "Верно! Это " + str(st["data"]["answer"]) + ". Загадать ещё?", note: "игра: отгадано", final: true}
+  }
+  n = int(st["data"]["tries"]) + 1
+  F3(d, ses, "riddle", {answer: str(st["data"]["answer"]), tries: n})
+  hint = "Подсказка: начинается на «" + a.slice(0, 1).upper() + "»."
+  if n >= 2 { hint = hint + " В слове " + str(a.len) + " букв." }
+  if n >= 3 { hint = hint + " Первые буквы: «" + a.slice(0, 2).upper() + "…»." }
+  return {reply: "Нет, не «" + low + "». " + hint, note: "игра: подсказка", final: true}
+  }
+  if str(st["kind"]) == "cities" {
+  if low.split(" ").len > 3 or !file_exists(ep) { return {} }
+  e = db_open(ep)
+  w = low
+  r = db_query(e, "SELECT label FROM entity WHERE kind = 'город' AND lower = ? LIMIT 1", [w])
+  if r.len == 0 { return {reply: "Такого города в моей базе нет. Назови другой город на «" + str(st["data"]["need"]).upper() + "».", note: "игра: нет города", final: true} }
+  c = str(r[0]["label"])
+  used = []
+  for u in st["data"]["used"] { used.push(str(u)) }
+  need = str(st["data"]["need"])
+  if w.slice(0, 1) != need { return {reply: "Нужен город на «" + need.upper() + "», а " + c + " — на «" + w.slice(0, 1).upper() + "».", note: "игра: не та буква", final: true} }
+  if used.join("|").lower().index(w) >= 0 { return {reply: c + " уже был. Назови другой на «" + need.upper() + "».", note: "игра: повтор", final: true} }
+  used.push(c)
+  mine = F4(e, F1(c), used)
+  if mine == "" {
+  db_exec(d, "DELETE FROM rita_talk_game WHERE session = ?", [ses])
+  return {reply: c + " — принято. А я больше не знаю городов на «" + F1(c).upper() + "». Ты победил(а)! Сыграем ещё?", note: "игра: победа человека", final: true}
+  }
+  used.push(mine)
+  F3(d, ses, "cities", {used: used, need: F1(mine)})
+  return {reply: c + " — принято. Мой ход: " + mine + ". Тебе на «" + F1(mine).upper() + "».", note: "игра: ход", final: true}
+  }
+  return {}

@@ -1,0 +1,147 @@
+@ mind_dialog_live.php
+A c_fail
+F1 dl_flat text:str -> str ; реплика → строчные слова через пробел: ё → е, знаки препинания и кавычки → пробел, края с пробелом (поиск целых слов и оборотов)
+  t = " " + text.lower().replace("ё", "е") + " "
+  for p in [",", ".", "!", "?", ";", ":", "«", "»", "\"", "(", ")", "—", "–"] { t = t.replace(p, " ") }
+  while t.index("  ") >= 0 { t = t.replace("  ", " ") }
+  return t
+F2 dl_has flat:str form:str -> bool ; в реплике (после dl_flat) есть целый оборот
+  f = F1(form)
+  if f.trim() == "" { return false }
+  return flat.index(f) >= 0
+F3 dl_say d:any id:str -> str ; реплика модуля из данных rita_talk_dialog_say
+  rs = db_query(d, "SELECT text FROM rita_talk_dialog_say WHERE id = ?", [id])
+  if rs.len == 0 { return "" }
+  return str(rs[0]["text"])
+F4 dl_register_of d:any session:str -> str ; регистр собеседника (informal / formal), выбранный им раньше; не выбран — neutral
+  db_exec(d, "CREATE TABLE IF NOT EXISTS rita_talk_register (session TEXT PRIMARY KEY, register TEXT, at TEXT)", [])
+  rs = db_query(d, "SELECT register FROM rita_talk_register WHERE session = ?", [session])
+  if rs.len == 0 { return "neutral" }
+  return str(rs[0]["register"])
+F5 dl_stem w:str -> str ; основа слова для сверки падежных форм термина: без двух последних букв у слов длиннее пяти
+  if w.len > 5 { return w.slice(0, w.len - 2) }
+  return w
+F6 m_dl_explain ctx:map -> map ; объяснение на уровне собеседника (дорожка t-08): шаблоны просьб rita_dialog_explain_request («объясни {term} простыми словами / как ребёнку / по шагам»), термин — rita_dialog_explain_term по основе, части объяснения — rita_dialog_explain_part нужного уровня по порядку; нет частей этого уровня — молчит (честно не знает)
+  dbp = str(ctx.get_or("db", ""))
+  if dbp == "" { return {} }
+  d = db_open(dbp)
+  if db_query(d, "SELECT name FROM sqlite_master WHERE name = 'rita_dialog_explain_request'", []).len == 0 { return {} }
+  t = F1(str(ctx.get_or("text", ""))).trim()
+  for r in db_query(d, "SELECT form, level FROM rita_dialog_explain_request ORDER BY length(form) DESC", []) {
+  form = str(r["form"]).lower().replace("ё", "е")
+  i = form.index("{term}")
+  if i >= 0 {
+  pre = F1(form.slice(0, i)).trim()
+  suf = F1(form.slice(i + 6, form.len)).trim()
+  ok = t.index(pre + " ") == 0
+  if suf != "" { ok = ok and t.len > pre.len + suf.len + 1 and t.slice(t.len - suf.len, t.len) == suf }
+  if ok {
+  term = t.slice(pre.len, t.len).trim()
+  if suf != "" { term = t.slice(pre.len, t.len - suf.len).trim() }
+  for e in db_query(d, "SELECT id, form FROM rita_dialog_explain_term", []) {
+  if term.index(F5(str(e["form"]).lower())) == 0 {
+  ps = []
+  for p in db_query(d, "SELECT text FROM rita_dialog_explain_part WHERE term_id = ? AND level = ? ORDER BY position", [str(e["id"]), str(r["level"])]) { ps.push(str(p["text"])) }
+  if ps.len > 0 { return {reply: ps.join(" "), note: "объяснение: " + str(e["form"]) + ", уровень " + str(r["level"]), final: true} }
+  }
+  }
+  }
+  }
+  }
+  return {}
+F7 m_dl_emotion ctx:map -> map ; эмоция собеседника (дорожка t, эмоции): признаки rita_dialog_emotion_cue целым оборотом, отрицание перед признаком снимает его, степень («очень», «немного») меняет вес (rita_dialog_emotion_modifier); исключения (emotion_code unknown: «мне страшно интересно») — молчит; разные эмоции — уточняющий вопрос; ответ — rita_dialog_emotion_response через rita_talk_emotion_reply; ответ ядра сохраняется, если он не неудача и в реплике был вопрос
+  dbp = str(ctx.get_or("db", ""))
+  if dbp == "" { return {} }
+  d = db_open(dbp)
+  if db_query(d, "SELECT name FROM sqlite_master WHERE name = 'rita_dialog_emotion_cue'", []).len == 0 { return {} }
+  text = str(ctx.get_or("text", ""))
+  t = F1(text)
+  cues = db_query(d, "SELECT emotion_code, form, strength FROM rita_dialog_emotion_cue", [])
+  for c in cues {
+  if str(c["emotion_code"]) == "unknown" and F2(t, str(c["form"])) { return {} }
+  }
+  mods = db_query(d, "SELECT kind, form, factor FROM rita_dialog_emotion_modifier", [])
+  score = {}
+  for c in cues {
+  code = str(c["emotion_code"])
+  f = F1(str(c["form"])).trim()
+  w = float(c["strength"])
+  found = code != "unknown" and F2(t, f)
+  neg = false
+  for m in mods {
+  mf = str(m["form"]).lower()
+  if code != "unknown" and str(m["kind"]) == "degree" {
+  if t.index(" " + mf + " " + f + " ") >= 0 or t.index(" " + f.replace(" ", " " + mf + " ") + " ") >= 0 {
+  found = true
+  w = w * float(m["factor"])
+  }
+  }
+  if str(m["kind"]) == "negator" and t.index(" " + mf + " " + f + " ") >= 0 { neg = true }
+  }
+  if found and !neg { score[code] = float(score.get_or(code, 0.0)) + w }
+  }
+  ks = score.keys()
+  if ks.len == 0 { return {} }
+  emo = str(ks[0])
+  if ks.len > 1 { emo = "mixed" }
+  rs = db_query(d, "SELECT r.template FROM rita_talk_emotion_reply e JOIN rita_dialog_emotion_response r ON r.id = e.response_id WHERE e.emotion = ?", [emo])
+  if rs.len == 0 { return {} }
+  say = str(rs[0]["template"])
+  core = str(ctx.get_or("reply", ""))
+  if text.index("?") >= 0 and core.trim() != "" and !c_fail(core) { say = say + " " + core }
+  return {reply: say, note: "эмоция: " + emo}
+F8 m_dl_register ctx:map -> map ; обращение на «ты» / «вы» (дорожка t, вежливость): предпочтение собеседника — rita_dialog_politeness_cue kind=preference целым оборотом, исключения kind=exception («не давай на ты») сильнее; выбор запоминается в rita_talk_register и подтверждается репликой из данных
+  dbp = str(ctx.get_or("db", ""))
+  if dbp == "" { return {} }
+  d = db_open(dbp)
+  if db_query(d, "SELECT name FROM sqlite_master WHERE name = 'rita_dialog_politeness_cue'", []).len == 0 { return {} }
+  t = F1(str(ctx.get_or("text", "")))
+  for c in db_query(d, "SELECT form FROM rita_dialog_politeness_cue WHERE kind = 'exception'", []) {
+  if F2(t, str(c["form"])) { return {} }
+  }
+  for c in db_query(d, "SELECT form, register_code FROM rita_dialog_politeness_cue WHERE kind = 'preference' ORDER BY length(form) DESC", []) {
+  if F2(t, str(c["form"])) {
+  reg = str(c["register_code"])
+  ses = str(ctx.get_or("session", ""))
+  F4(d, ses)
+  db_exec(d, "REPLACE INTO rita_talk_register (session, register, at) VALUES (?, ?, datetime('now'))", [ses, reg])
+  s = F3(d, "register." + reg)
+  if s != "" { return {reply: s, note: "обращение: " + reg, final: true} }
+  }
+  }
+  return {}
+F9 m_dl_close ctx:map -> map ; завершение разговора (дорожка t, течение): реплика целиком — формула завершения rita_dialog_flow_cue move_code=finish; ответ ядра не понял — прощание по регистру собеседника из данных
+  dbp = str(ctx.get_or("db", ""))
+  if dbp == "" { return {} }
+  core = str(ctx.get_or("reply", ""))
+  if core.trim() != "" and !c_fail(core) { return {} }
+  d = db_open(dbp)
+  if db_query(d, "SELECT name FROM sqlite_master WHERE name = 'rita_dialog_flow_cue'", []).len == 0 { return {} }
+  t = F1(str(ctx.get_or("text", ""))).trim()
+  for c in db_query(d, "SELECT form FROM rita_dialog_flow_cue WHERE move_code = 'finish'", []) {
+  if F1(str(c["form"])).trim() == t {
+  s = F3(d, "close." + F4(d, str(ctx.get_or("session", ""))))
+  if s != "" { return {reply: s, note: "завершение разговора", final: true} }
+  }
+  }
+  return {}
+F10 m_dl_figure ctx:map -> map ; значение образного выражения (дорожка t, образность): фразеологизмы, пословицы, сравнения, метафоры rita_dialog_figurative_entry — самый длинный оборот, найденный в реплике целиком; ответ: вид, значение, пример (шаблон из данных)
+  dbp = str(ctx.get_or("db", ""))
+  if dbp == "" { return {} }
+  d = db_open(dbp)
+  if db_query(d, "SELECT name FROM sqlite_master WHERE name = 'rita_dialog_figurative_entry'", []).len == 0 { return {} }
+  t = F1(str(ctx.get_or("text", "")))
+  best = {}
+  bl = 0
+  for e in db_query(d, "SELECT kind, form, meaning, example FROM rita_dialog_figurative_entry", []) {
+  f = F1(str(e["form"])).trim()
+  if f.len > bl and F2(t, f) {
+  best = e
+  bl = f.len
+  }
+  }
+  if bl == 0 { return {} }
+  s = F3(d, "figure").replace("{form}", str(best["form"])).replace("{meaning}", str(best["meaning"])).replace("{example}", str(best["example"]))
+  k = F3(d, "figure.kind." + str(best["kind"]))
+  if k != "" { s = k + " " + s }
+  return {reply: s, note: "образ: " + str(best["form"]), final: true}

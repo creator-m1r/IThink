@@ -1,0 +1,29 @@
+@ mind_critic.php
+A c_fail
+F1 cr_want text:str -> str ; какой ответ ждёт вопрос (тип ответа): год — «когда / в каком году», число — «сколько», человек — «кто», место — «где / откуда / куда», да-нет — «ли», иное — пусто
+  t = text.lower().replace("ё", "е")
+  if regex_find("^(когда|в каком году|в каком веке)", t) != "" { return "year" }
+  if regex_find("^(сколько|какой длины|какой высоты|какова (длина|высота|масса|площадь))", t) != "" { return "number" }
+  if regex_find("^кто( |$)", t) != "" { return "person" }
+  if regex_find("^(где|откуда|куда)( |$)", t) != "" { return "place" }
+  return ""
+T F1("Когда родился Пушкин?") = "year"
+T F1("сколько ног у паука") = "number"
+T F1("что такое север") = ""
+F2 cr_has reply:str want:str -> bool ; в ответе есть то, чего ждёт вопрос: год или век, число, имя с заглавной, место (предлог места или слово «находится»)
+  if want == "year" { return regex_find("([0-9]{3,4}|век|года|году)", reply) != "" }
+  if want == "number" { return regex_find("([0-9]|один|два|три|четыре|пять|шесть|семь|восемь|девять|десять|сто|тысяч|нисколько|ни одн)", reply.lower()) != "" }
+  if want == "person" { return regex_find("[А-ЯЁ][а-яё]+", reply.slice(1, reply.len)) != "" or regex_find("^[А-ЯЁ][а-яё]+ [А-ЯЁ]", reply) != "" }
+  if want == "place" { return regex_find("( в | на | у |находится|расположен|столица|страна|город|река|море|мест)", reply.lower()) != "" }
+  return true
+T F2("Пушкин родился в 1799 году.", "year") = true
+T F2("Обычно у паука 8 ног", "number") = true
+F3 m_critic ctx:map -> map ; модуль мышления стадии reply (верификатор ответа, по образцу критиков и проверки черновика): ответ не того вида, что ждёт вопрос, — честная пометка и штраф модулю, давшему ответ; неудачу ядра не трогает
+  text = str(ctx.get_or("text", ""))
+  reply = str(ctx.get_or("reply", ""))
+  w = F1(text)
+  if w == "" or reply == "" or c_fail(reply) or F2(reply, w) { return {} }
+  dbp = str(ctx.get_or("db", ""))
+  if dbp != "" and str(ctx.get_or("by", "")) != "" { db_exec(db_open(dbp), "UPDATE rita_mind_hook SET bad = bad + 1 WHERE id = ?", [str(ctx["by"])]) }
+  kinds = {year: "года", number: "числа", person: "имени", place: "места"}
+  return {reply: reply + " (Сверила с вопросом: в ответе нет " + str(kinds[w]) + ", которого ты ждёшь, — возможно, я поняла вопрос не так. Уточни, пожалуйста.)", note: "критик: нет " + w}

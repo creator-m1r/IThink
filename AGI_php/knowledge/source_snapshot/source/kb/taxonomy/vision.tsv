@@ -1,0 +1,868 @@
+# Таксономии машинного зрения в картине мира: COCO (80 классов, надклассы) и ImageNet-1k (узлы WordNet с гиперонимами),
+# перевод на русский и место каждого понятия. Сборка — php Rita/tools/world-taxonomy.php; правила — Rita/docs/24-WORLD-DOMAINS.md,
+# раздел 13. Столбцы через табуляцию: id, имя, род[,роли], суть, классы сетей.
+
+@ science/biology/zoology dom:science.biology.zoology 300
+# Новые роды
+obj:poultry	домашний птица	obj:bird,obj:domestic_animal	птица, которую человек разводит ради мяса, яиц и пуха
+obj:songbird	певчий птица	obj:bird	небольшая птица, которая поёт сложными трелями
+obj:bird_of_prey	хищный птица	obj:bird,obj:predator	птица с крючковатым клювом и острыми когтями, которая охотится на других животных
+obj:waterfowl	водоплавающий птица	obj:bird	птица, которая плавает по воде на перепончатых лапах
+obj:wading_bird	болотный птица	obj:bird	птица с длинными ногами и клювом, которая добывает корм на мелководье
+obj:rodent	грызун	obj:mammal	небольшое млекопитающее с постоянно растущими резцами, которыми оно грызёт пищу
+obj:primate	примат	obj:mammal	млекопитающее с хватательными конечностями и крупным мозгом
+obj:monkey	обезьяна	obj:primate	примат с подвижными пальцами, который живёт стаями в тёплых лесах
+obj:ape	человекообразный обезьяна	obj:monkey	крупная обезьяна без хвоста, ближайший родственник человека
+obj:marsupial	сумчатый животное	obj:mammal	млекопитающее, которое вынашивает детёнышей в сумке на животе
+obj:wild_cat	дикий кошка	obj:mammal,obj:predator,obj:wild_animal	хищник семейства кошачьих с гибким телом и втяжными когтями
+obj:arthropod	членистоногий животное	obj:invertebrate	беспозвоночное животное с членистыми ногами и твёрдым наружным покровом
+obj:arachnid	паукообразный животное	obj:arthropod	членистоногое с четырьмя парами ходильных ног и без крыльев
+obj:hunting_dog	охотничий собака	obj:dog	собака, выведенная для охоты на зверя и птицу
+obj:working_dog	служебный собака	obj:dog	крупная собака, выведенная для охраны, службы и работы рядом с человеком
+obj:toy_dog	декоративный собака	obj:dog,obj:pet	маленькая собака, которую держат как компаньона
+obj:hound	гончая	obj:hunting_dog	охотничья собака, которая преследует зверя по следу с лаем
+obj:sighthound	борзая	obj:hunting_dog	быстрая охотничья собака с длинными ногами, которая догоняет зверя на глаз
+obj:terrier	терьер	obj:hunting_dog	небольшая смелая собака, выведенная для охоты на норного зверя
+obj:retriever	ретривер<слон	obj:hunting_dog	охотничья собака, которая приносит охотнику подстреленную дичь
+obj:gun_dog	легавая<борзая	obj:hunting_dog	охотничья собака, которая находит дичь и замирает в стойке
+obj:setter	сеттер	obj:gun_dog	длинношёрстная легавая собака британского происхождения
+obj:spaniel	спаниель	obj:hunting_dog	охотничья собака с длинными висячими ушами, которая выпугивает птицу
+obj:shepherd_dog	овчарка	obj:working_dog	собака, выведенная для охраны и выпаса стада
+obj:schnauzer	шнауцер<слон	obj:working_dog	собака с жёсткой шерстью, бородой и густыми бровями
+obj:pinscher	пинчер	obj:working_dog	гладкошёрстная собака с поджарым телом, сторож и охотник на крыс
+obj:mastiff	мастиф	obj:working_dog	очень крупная мощная собака-охранник с широкой головой
+obj:sennenhund	зенненхунд<слон	obj:working_dog	крупная трёхцветная пастушья собака из Альп
+obj:sled_dog	ездовой собака	obj:working_dog	выносливая собака, которая тянет упряжку по снегу
+obj:spitz	шпиц	obj:dog	собака с острой мордой, стоячими ушами и пушистым хвостом кольцом
+# Рыбы
+obj:tench	линь	obj:fish	пресноводная рыба семейства карповых с мелкой чешуёй и слизистой кожей	i:0
+obj:goldfish	золотой рыбка	obj:fish,obj:pet	аквариумная рыба, выведенная из серебряного карася	i:1
+obj:white_shark	белый акула	obj:shark	крупная хищная акула тёплых и умеренных морей	i:2
+obj:tiger_shark	тигровый акула	obj:shark	крупная акула с тёмными полосами на спине	i:3
+=obj:shark				i:4
+obj:stingray	скат	obj:fish	хрящевая рыба с плоским телом и широкими плавниками, живёт у дна	i:6
+obj:electric_ray	электрический скат	obj:stingray	скат, который оглушает добычу электрическим разрядом	i:5
+obj:eel	угорь	obj:fish	рыба с длинным змеевидным телом	i:390
+obj:salmon	лосось	obj:fish	крупная рыба, которая идёт из моря на нерест в реки	i:391
+obj:lionfish	крылатка	obj:fish	ядовитая рыба коралловых рифов с длинными иглами плавников	i:396
+=obj:sturgeon				i:394
+=obj:fish				i:389 i:392 i:393 i:395 i:397
+# Птицы
+obj:rooster	петух	obj:poultry	самец домашней курицы с гребнем и ярким хвостом	i:7
+=obj:chicken		obj:poultry		i:8
+=obj:ostrich				i:9
+obj:finch	вьюрок	obj:songbird	небольшая певчая птица с коротким толстым клювом	i:12-14
+obj:brambling	юрок	obj:finch	вьюрок с оранжевой грудью, гнездится в северных лесах	i:10
+obj:goldfinch	щегол	obj:finch	вьюрок с красной маской на голове и жёлтыми полосами на крыльях	i:11
+obj:thrush	дрозд	obj:songbird	певчая птица среднего размера, кормится на земле	i:15
+=obj:songbird				i:16
+obj:jay	сойка	obj:songbird	лесная птица семейства врановых с голубыми пятнами на крыльях	i:17
+obj:magpie	сорока	obj:songbird	чёрно-белая птица семейства врановых с длинным хвостом	i:18
+=obj:tit		obj:songbird		i:19
+obj:dipper	оляпка	obj:songbird	птица, которая ныряет и бегает по дну быстрых ручьёв	i:20
+obj:kite_bird	коршун	obj:bird_of_prey	хищная птица с вильчатым хвостом, парит кругами	i:21
+=obj:eagle		obj:bird_of_prey
+obj:sea_eagle	орлан	obj:eagle	крупный орёл, который ловит рыбу у воды	i:22
+obj:vulture	стервятник	obj:bird_of_prey	хищная птица, которая питается падалью	i:23
+=obj:owl		obj:bird_of_prey		i:24
+=obj:black_grouse				i:80 i:83
+obj:partridge	куропатка	obj:bird	птица отряда курообразных, гнездится на земле	i:86
+obj:ptarmigan	белый куропатка	obj:partridge	куропатка севера, зимой белая	i:81
+=obj:hazel_grouse				i:82
+obj:peacock	павлин	obj:bird	крупная птица, самец которой распускает пёстрый хвост веером	i:84
+obj:quail	перепел	obj:bird	маленькая птица отряда курообразных, живёт в полях	i:85
+obj:parrot	попугай	obj:bird,obj:pet	яркая птица с загнутым клювом, умеет подражать звукам	i:87 i:90
+obj:macaw	ара	obj:parrot	крупный длиннохвостый попугай тропической Америки	i:88
+obj:cockatoo	какаду	obj:parrot	попугай с хохолком на голове	i:89
+obj:cuckoo	кукушка	obj:bird	птица, которая подкладывает яйца в чужие гнёзда	i:91
+obj:bee_eater	щурка<кукушка	obj:bird	яркая птица, которая ловит пчёл и других насекомых на лету	i:92
+obj:hummingbird	колибри	obj:bird	самая маленькая птица, зависает в воздухе у цветков	i:94
+obj:toucan	тукан	obj:bird	тропическая птица с огромным ярким клювом	i:96
+=obj:bird				i:93 i:95 c:bird d:bird
+obj:duck	утка	obj:waterfowl	водоплавающая птица с плоским клювом	i:97
+obj:merganser	крохаль	obj:duck	утка с узким клювом с зубцами, ловит рыбу	i:98
+obj:goose	гусь	obj:waterfowl,obj:poultry	крупная водоплавающая птица с длинной шеей	i:99
+obj:swan	лебедь	obj:waterfowl	крупная водоплавающая птица с очень длинной шеей	i:100
+obj:stork	аист	obj:wading_bird	крупная болотная птица с длинным клювом, гнездится на крышах и деревьях	i:127 i:128
+obj:spoonbill	колпица	obj:wading_bird	болотная птица с клювом, расширенным на конце	i:129
+obj:flamingo	фламинго	obj:wading_bird	розовая болотная птица с длинной шеей и ногами	i:130
+obj:heron	цапля	obj:wading_bird	болотная птица с длинной шеей, ловит рыбу на мелководье	i:131
+obj:egret	белый цапля	obj:heron	цапля с белым оперением	i:132
+obj:bittern	выпь	obj:heron	скрытная цапля камышей, кричит низким гулом	i:133
+obj:crane_bird	журавль	obj:wading_bird	высокая птица с длинными ногами и шеей, танцует весной	i:134 i:135
+obj:coot	лысуха	obj:waterfowl	тёмная водоплавающая птица с белым пятном на лбу	i:136 i:137
+obj:bustard	дрофа	obj:bird	крупная степная птица, одна из самых тяжёлых летающих птиц	i:138
+obj:sandpiper	кулик	obj:wading_bird	птица берегов с длинным клювом и ногами	i:139-143
+obj:pelican	пеликан	obj:waterfowl	крупная водоплавающая птица с кожаным мешком под клювом	i:144
+=obj:penguin				i:145
+obj:albatross	альбатрос	obj:bird	морская птица с самыми длинными крыльями, парит над океаном	i:146
+# Земноводные и пресмыкающиеся
+obj:salamander	саламандра	obj:amphibian	хвостатое земноводное с гладкой влажной кожей	i:25 i:28
+=obj:newt				i:26 i:27
+obj:axolotl	аксолотль	obj:amphibian	личинка мексиканской амбистомы, живущая в воде всю жизнь	i:29
+=obj:frog				i:30 i:32
+obj:tree_frog	квакша	obj:frog	лягушка с присосками на пальцах, живёт на деревьях	i:31
+obj:sea_turtle	морской черепаха	obj:turtle	черепаха с ластами вместо лап, живёт в море	i:33 i:34
+=obj:turtle				i:35-37
+obj:gecko	геккон	obj:lizard	ящерица с присосками на пальцах, бегает по стенам	i:38
+obj:iguana	игуана	obj:lizard	крупная травоядная ящерица с гребнем на спине	i:39 i:40
+obj:agama	агама	obj:lizard	ящерица пустынь, которая меняет окраску	i:42 i:43
+obj:gila_monster	ядозуб	obj:lizard	ядовитая ящерица пустынь Северной Америки	i:45
+obj:chameleon	хамелеон	obj:lizard	ящерица, которая меняет цвет и ловит насекомых длинным языком	i:47
+obj:monitor_lizard	варан	obj:lizard	крупная хищная ящерица с длинной шеей и раздвоенным языком	i:48
+=obj:lizard				i:41 i:44 i:46
+=obj:crocodile				i:49
+obj:alligator	аллигатор	obj:reptile,obj:predator	пресмыкающееся отряда крокодилов с широкой мордой	i:50
+obj:triceratops	трицератопс	obj:dinosaur	растительноядный динозавр с тремя рогами и костяным воротником	i:51
+=obj:snake				i:52-60 i:64
+obj:boa	удав	obj:snake	крупная неядовитая змея, которая душит добычу	i:61
+obj:python	питон	obj:snake	очень крупная неядовитая змея тропиков, которая душит добычу	i:62
+obj:cobra	кобра	obj:snake	ядовитая змея, которая раздувает капюшон	i:63
+obj:sea_snake	морской змея	obj:snake	ядовитая змея с плоским хвостом, живёт в море	i:65
+obj:viper	гадюка	obj:snake	ядовитая змея с треугольной головой	i:66
+obj:rattlesnake	гремучий змея	obj:viper	ядовитая змея с погремушкой на конце хвоста	i:67 i:68
+# Беспозвоночные
+obj:trilobite	трилобит	obj:arthropod	вымершее морское членистоногое древних морей	i:69
+=obj:spider		obj:arachnid		i:72-74
+=obj:insect		obj:arthropod
+=obj:crustacean		obj:arthropod		i:125
+obj:harvestman	сенокосец	obj:arachnid	паукообразное с маленьким телом и очень длинными ногами	i:70
+obj:scorpion	скорпион	obj:arachnid	паукообразное с клешнями и ядовитым жалом на хвосте	i:71
+obj:karakurt	каракурт	obj:spider	ядовитый чёрный паук с красными пятнами	i:75
+obj:bird_spider	птицеед	obj:spider	крупный мохнатый паук тропиков	i:76
+obj:tarantula	тарантул	obj:spider	крупный паук из семейства пауков-волков, охотится без паутины	i:77
+obj:tick	клещ	obj:arachnid	мелкое паукообразное, которое сосёт кровь животных	i:78
+obj:centipede	многоножка	obj:arthropod	членистоногое с длинным телом из многих члеников с ногами	i:79
+=obj:jellyfish				i:107
+obj:sea_anemone	актиния	obj:invertebrate	морское животное с венчиком щупалец, прикреплено к дну	i:108
+obj:coral	коралл	obj:invertebrate	морской полип, колонии которого строят известковые рифы	i:109
+obj:flatworm	плоский червь	obj:worm	червь с плоским телом без полости	i:110
+obj:nematode	нематода	obj:worm	круглый червь, многие нематоды — паразиты	i:111
+obj:snail	улитка	obj:mollusk	моллюск со спиральной раковиной	i:112 i:113
+obj:slug	слизень	obj:mollusk	моллюск без раковины, ползает по влажной земле	i:114
+obj:sea_slug	морской слизень	obj:slug	яркий морской моллюск без раковины	i:115
+=obj:mollusk				i:116
+obj:nautilus	наутилус	obj:mollusk	головоногий моллюск с перламутровой спиральной раковиной	i:117
+=obj:crab				i:118-120
+obj:king_crab	камчатский краб	obj:crab	крупный краб северных морей	i:121
+obj:lobster	омар	obj:crustacean	крупное морское ракообразное с большими клешнями	i:122
+obj:spiny_lobster	лангуст	obj:crustacean	морское ракообразное без клешней с колючим панцирем	i:123
+obj:crayfish	речной рак	obj:crustacean	ракообразное пресных вод с клешнями	i:124
+obj:woodlouse	мокрица	obj:crustacean	маленькое наземное ракообразное, живёт во влажных местах	i:126
+=obj:beetle				i:300 i:302-304
+obj:ladybug	божий коровка	obj:beetle	маленький круглый жук с красными надкрыльями в чёрных точках	i:301
+obj:scarab	скарабей	obj:beetle	жук, который катает шарики из навоза	i:305 i:306
+obj:weevil	долгоносик	obj:beetle	жук с вытянутой головой-хоботком	i:307
+=obj:fly				i:308
+=obj:bee				i:309
+=obj:ant				i:310
+=obj:grasshopper				i:311
+obj:cricket	сверчок	obj:insect	прыгающее насекомое, которое стрекочет по ночам	i:312
+obj:stick_insect	палочник	obj:insect	насекомое, похожее на сухую веточку	i:313
+obj:cockroach	таракан	obj:insect	быстрое насекомое с плоским телом и длинными усами	i:314
+obj:mantis	богомол	obj:insect	хищное насекомое со сложенными, как для молитвы, передними ногами	i:315
+obj:cicada	цикада	obj:insect	насекомое, самец которого громко стрекочет в жару	i:316 i:317
+obj:lacewing	златоглазка	obj:insect	нежное насекомое с прозрачными крыльями и золотыми глазами	i:318
+=obj:dragonfly				i:319 i:320
+=obj:butterfly				i:321-323
+obj:cabbage_white	капустница	obj:butterfly	белая бабочка, гусеницы которой едят капусту	i:324
+obj:brimstone	лимонница	obj:butterfly	жёлтая бабочка, которая летает ранней весной	i:325
+obj:blue_butterfly	голубянка<болонка	obj:butterfly	маленькая бабочка с голубыми крыльями	i:326
+=obj:starfish				i:327
+obj:sea_urchin	морской ёж	obj:invertebrate	морское животное с шаровидным панцирем в иглах	i:328
+obj:sea_cucumber	голотурия	obj:invertebrate	морское животное с мягким вытянутым телом, живёт на дне	i:329
+# Млекопитающие
+=obj:elephant				i:101 i:385 i:386 c:elephant
+obj:echidna	ехидна	obj:mammal	яйцекладущее млекопитающее Австралии, покрытое иглами	i:102
+obj:platypus	утконос	obj:mammal	яйцекладущее млекопитающее Австралии с клювом, как у утки	i:103
+obj:kangaroo	кенгуру	obj:marsupial	сумчатое Австралии, прыгает на сильных задних ногах	i:104
+obj:koala	коала	obj:marsupial	сумчатое Австралии, живёт на эвкалиптах	i:105
+obj:wombat	вомбат	obj:marsupial	роющее сумчатое Австралии, похожее на маленького медведя	i:106
+obj:grey_whale	серый кит	obj:whale	усатый кит северной части Тихого океана	i:147
+=obj:orca				i:148
+obj:dugong	дюгонь	obj:mammal	морское травоядное млекопитающее тёплых морей	i:149
+obj:sea_lion	морской лев	obj:mammal	крупное ластоногое с ушными раковинами	i:150
+obj:chihuahua	чихуахуа<кенгуру	obj:toy_dog	самая маленькая собака, родом из Мексики	i:151
+obj:japanese_chin	хин<слон	obj:toy_dog	маленькая длинношёрстная собака, родом из Японии	i:152
+obj:maltese	мальтийский болонка	obj:toy_dog	маленькая собака с длинной белой шерстью	i:153
+obj:pekingese	пекинес	obj:toy_dog	маленькая длинношёрстная собака, родом из Китая	i:154
+obj:papillon	папильон<слон	obj:toy_dog	маленькая собака с большими ушами, похожими на крылья бабочки	i:157
+=obj:toy_dog				i:155 i:156 i:158 i:262
+obj:ridgeback	риджбек<слон	obj:hunting_dog	охотничья собака с полосой шерсти, растущей против остальной	i:159
+obj:afghan_hound	афганский борзая	obj:sighthound	борзая с длинной шелковистой шерстью	i:160
+obj:basset	бассет	obj:hound	гончая с короткими ногами и длинными ушами	i:161
+obj:beagle	бигль<соболь	obj:hound	небольшая гончая английского происхождения	i:162
+obj:bloodhound	бладхаунд<слон	obj:hound	гончая с тончайшим чутьём и складками кожи на морде	i:163
+obj:foxhound	фоксхаунд<слон	obj:hound	гончая для охоты на лису	i:167
+=obj:hound				i:164-166 i:168 i:175
+obj:borzoi	русский борзая	obj:sighthound	высокая борзая с длинной волнистой шерстью	i:169
+obj:wolfhound	ирландский волкодав	obj:sighthound	одна из самых высоких собак, охотник на волка	i:170
+obj:italian_greyhound	левретка	obj:sighthound	самая маленькая борзая	i:171
+obj:whippet	уиппет<слон	obj:sighthound	средняя гладкошёрстная борзая	i:172
+obj:saluki	салюки<кенгуру	obj:sighthound	древняя борзая Ближнего Востока	i:176
+=obj:sighthound				i:173 i:177
+obj:laika	лайка	obj:hunting_dog	северная охотничья собака с острыми ушами и хвостом кольцом	i:174
+obj:weimaraner	веймаранер<слон	obj:gun_dog	легавая серебристо-серого окраса	i:178
+obj:bull_terrier	бультерьер	obj:terrier	терьер с мощным телом и вытянутой головой	i:179 i:180
+obj:yorkshire_terrier	йоркширский терьер	obj:terrier	маленький терьер с длинной шелковистой шерстью	i:187
+obj:fox_terrier	фокстерьер	obj:terrier	небольшой терьер для охоты на лису	i:188
+obj:airedale	эрдельтерьер	obj:terrier	самый крупный терьер	i:191
+obj:scottish_terrier	шотландский терьер	obj:terrier	небольшой коренастый терьер с бородой	i:199
+obj:tibetan_terrier	тибетский терьер	obj:terrier	длинношёрстная собака с гор Тибета	i:200
+=obj:terrier				i:181-186 i:189 i:190 i:192-195 i:201-204
+obj:zwergschnauzer	цвергшнауцер<слон	obj:schnauzer	самый маленький шнауцер	i:196
+obj:riesenschnauzer	ризеншнауцер<слон	obj:schnauzer	самый крупный шнауцер, служебная собака	i:197
+=obj:schnauzer				i:198
+obj:golden_retriever	золотистый ретривер<слон	obj:retriever	ретривер с золотистой шерстью	i:207
+obj:labrador	лабрадор	obj:retriever	короткошёрстный ретривер, родом с острова Ньюфаундленд	i:208
+=obj:retriever				i:205 i:206 i:209
+obj:kurzhaar	курцхаар<слон	obj:gun_dog	короткошёрстная легавая из Германии	i:210
+obj:vizsla	выжла<выдра	obj:gun_dog	венгерская легавая рыжего окраса	i:211
+obj:english_setter	английский сеттер	obj:setter	сеттер с белой крапчатой шерстью	i:212
+obj:irish_setter	ирландский сеттер	obj:setter	сеттер с рыжей шерстью	i:213
+obj:gordon_setter	шотландский сеттер	obj:setter	чёрно-подпалый сеттер	i:214
+=obj:spaniel				i:215-221
+=obj:working_dog				i:222 i:223 i:257
+obj:belgian_shepherd	бельгийский овчарка	obj:shepherd_dog	овчарка из Бельгии, служебная собака	i:224 i:225
+obj:bobtail	бобтейл<слон	obj:shepherd_dog	лохматая пастушья собака из Англии	i:229
+obj:sheltie	шелти<кенгуру	obj:shepherd_dog	маленькая пастушья собака с Шетландских островов	i:230
+obj:collie	колли	obj:shepherd_dog	шотландская пастушья собака с узкой мордой	i:231 i:232
+=obj:shepherd_dog				i:226-228 i:233
+obj:rottweiler	ротвейлер<слон	obj:working_dog	мощная чёрно-подпалая служебная собака	i:234
+obj:german_shepherd	немецкий овчарка	obj:shepherd_dog	служебная собака, самая распространённая овчарка	i:235
+obj:doberman	доберман	obj:pinscher	высокий пинчер, служебная собака	i:236
+=obj:pinscher				i:237 i:252
+obj:bernese	бернский зенненхунд<слон	obj:sennenhund	длинношёрстный зенненхунд	i:239
+=obj:sennenhund				i:238 i:240 i:241
+obj:boxer_dog	боксёр	obj:working_dog	гладкошёрстная служебная собака с короткой мордой	i:242
+=obj:mastiff				i:243 i:244
+obj:bulldog	бульдог	obj:working_dog	коренастая собака с короткой мордой
+obj:french_bulldog	французский бульдог	obj:bulldog	маленький бульдог со стоячими ушами	i:245
+obj:great_dane	немецкий дог	obj:mastiff	одна из самых высоких собак	i:246
+obj:st_bernard	сенбернар	obj:working_dog	очень крупная собака-спасатель из Альп	i:247
+obj:husky	хаски<кенгуру	obj:sled_dog	ездовая собака с голубыми глазами	i:248 i:250
+obj:malamute	маламут<слон	obj:sled_dog	крупная ездовая собака Аляски	i:249
+obj:samoyed	самоедский собака	obj:sled_dog	белая пушистая северная собака	i:258
+obj:dalmatian	далматин<слон	obj:dog	собака с белой шерстью в чёрных пятнах	i:251
+obj:basenji	басенджи<кенгуру	obj:dog	африканская собака, которая почти не лает	i:253
+obj:pug	мопс	obj:toy_dog	маленькая собака с плоской морщинистой мордой	i:254
+obj:leonberger	леонбергер<слон	obj:working_dog	очень крупная длинношёрстная собака	i:255
+obj:newfoundland	ньюфаундленд	obj:working_dog	крупная собака-водолаз	i:256
+=obj:spitz				i:259-261
+obj:corgi	корги	obj:shepherd_dog	пастушья собака с короткими ногами из Уэльса	i:263 i:264
+obj:poodle	пудель	obj:dog	умная собака с курчавой шерстью	i:265-267
+obj:dingo	динго	obj:dog,obj:wild_animal	одичавшая собака Австралии	i:273
+=obj:dog				i:268 c:dog d:dog
+=obj:wolf				i:269-271
+obj:coyote	койот	obj:mammal,obj:predator	хищник семейства псовых, похожий на небольшого волка	i:272
+obj:dhole	красный волк	obj:wolf	хищник семейства псовых с рыжей шерстью, охотится стаями	i:274
+obj:african_wild_dog	гиеновидный собака	obj:mammal,obj:predator	хищник семейства псовых с пятнистой шерстью из Африки	i:275
+obj:hyena	гиена	obj:mammal,obj:predator	хищник саванны с мощными челюстями	i:276
+=obj:fox				i:277 i:278 i:280
+=obj:arctic_fox				i:279
+=obj:cat				i:281 i:282 i:285 c:cat d:cat
+obj:persian_cat	персидский кошка	obj:cat	кошка с длинной шерстью и плоской мордой	i:283
+obj:siamese_cat	сиамский кошка	obj:cat	кошка со светлой шерстью и тёмной мордой	i:284
+obj:puma	пума	obj:wild_cat	крупная дикая кошка Америки	i:286
+=obj:lynx		obj:wild_cat		i:287
+obj:leopard	леопард	obj:wild_cat	крупная дикая кошка с пятнистой шерстью	i:288
+=obj:snow_leopard		obj:wild_cat		i:289
+obj:jaguar	ягуар	obj:wild_cat	крупная пятнистая дикая кошка Америки	i:290
+=obj:lion		obj:wild_cat		i:291
+=obj:tiger		obj:wild_cat		i:292
+obj:cheetah	гепард	obj:wild_cat	самая быстрая дикая кошка	i:293
+=obj:brown_bear				i:294
+obj:black_bear	барибал	obj:bear	чёрный медведь Северной Америки	i:295
+=obj:polar_bear				i:296
+obj:sloth_bear	губач<ткач	obj:bear	медведь Индии с длинной мордой, ест термитов	i:297
+=obj:bear				c:bear
+obj:mongoose	мангуст	obj:mammal,obj:predator	небольшой ловкий хищник, охотится на змей	i:298
+obj:meerkat	сурикат<слон	obj:mammal	небольшой зверёк пустынь Африки, стоит столбиком	i:299
+obj:bunny	кролик	obj:mammal,obj:domestic_animal	зверёк с длинными ушами, живёт в норах	i:330 i:332
+=obj:rabbit				i:331
+obj:hamster	хомяк	obj:rodent,obj:pet	грызун с защёчными мешками	i:333
+obj:porcupine	дикобраз	obj:rodent	крупный грызун с длинными иглами	i:334
+=obj:squirrel		obj:rodent		i:335
+obj:marmot	сурок	obj:rodent	крупный грызун, впадает в долгую спячку	i:336
+=obj:beaver		obj:rodent		i:337
+=obj:mouse		obj:rodent
+obj:guinea_pig	морской свинка	obj:rodent,obj:pet	грызун без хвоста, живёт у людей	i:338
+=obj:horse				i:339 c:horse d:horse
+obj:zebra	зебра	obj:mammal	дикая лошадь Африки с чёрными и белыми полосами	i:340 c:zebra
+=obj:pig				i:341
+=obj:boar				i:342
+obj:warthog	бородавочник	obj:mammal	дикая свинья Африки с наростами на морде	i:343
+obj:hippo	бегемот	obj:mammal	огромное млекопитающее, большую часть дня проводит в воде	i:344
+obj:bull	бык	obj:mammal,obj:domestic_animal	самец коровы	i:345
+=obj:cow				c:cow d:cow
+obj:buffalo	буйвол	obj:mammal	крупный бык жарких стран с большими рогами	i:346
+obj:bison	бизон	obj:mammal	крупный дикий бык Северной Америки с горбом	i:347
+=obj:sheep				i:348 c:sheep d:sheep
+obj:goat	коза	obj:mammal,obj:domestic_animal	рогатое животное, которое даёт молоко и шерсть
+obj:mountain_sheep	горный баран	obj:mammal	дикий баран гор с огромными закрученными рогами	i:349
+obj:ibex	горный козёл	obj:goat	дикий козёл гор с длинными рогами	i:350
+obj:antelope	антилопа	obj:mammal	стройное копытное саванн и степей	i:351 i:352
+obj:gazelle	газель	obj:antelope	небольшая быстрая антилопа	i:353
+obj:camel	верблюд	obj:mammal,obj:domestic_animal	животное пустынь с горбами, где запасается жир	i:354
+obj:llama	лама	obj:mammal,obj:domestic_animal	животное Анд с густой шерстью, родственник верблюда	i:355
+obj:weasel	ласка	obj:mammal,obj:predator	самый маленький хищник с длинным гибким телом	i:356
+obj:mink	норка	obj:mammal,obj:predator	небольшой хищник с ценным мехом, живёт у воды	i:357
+obj:ferret	хорёк	obj:mammal,obj:predator	небольшой хищник с гибким телом	i:358 i:359
+=obj:otter				i:360
+obj:skunk	скунс	obj:mammal	зверёк с чёрно-белой шерстью, брызжет пахучей жидкостью	i:361
+=obj:badger				i:362
+obj:armadillo	броненосец	obj:mammal	млекопитающее Америки с костяным панцирем	i:363
+obj:sloth	ленивец	obj:mammal	медлительное млекопитающее, висит на деревьях вниз спиной	i:364
+obj:orangutan	орангутан	obj:ape	рыжая человекообразная обезьяна Калимантана и Суматры	i:365
+obj:gorilla	горилла	obj:ape	самая крупная человекообразная обезьяна	i:366
+obj:chimpanzee	шимпанзе	obj:ape	человекообразная обезьяна Африки, ближайший родственник человека	i:367
+obj:gibbon	гиббон	obj:ape	небольшая человекообразная обезьяна с длинными руками	i:368 i:369
+obj:baboon	павиан	obj:monkey	крупная обезьяна Африки с собачьей мордой	i:372
+obj:macaque	макака	obj:monkey	обезьяна Азии и Африки, живёт большими стаями	i:373
+obj:marmoset	игрунка	obj:monkey	маленькая обезьяна Южной Америки	i:377
+obj:capuchin	капуцин	obj:monkey	обезьяна Южной Америки с тёмной шапочкой на голове	i:378
+obj:howler	ревун	obj:monkey	обезьяна Америки с громким голосом	i:379
+=obj:monkey				i:370 i:371 i:374-376 i:380-382
+obj:lemur	лемур	obj:primate	примат Мадагаскара с длинным пушистым хвостом	i:383 i:384
+obj:red_panda	малый панда	obj:mammal	небольшой рыжий зверёк Гималаев с полосатым хвостом	i:387
+obj:giant_panda	большой панда	obj:bear	чёрно-белый медведь Китая, ест бамбук	i:388
+=obj:giraffe				c:giraffe
+=obj:human				c:person d:person
+
+@ science/biology/botany dom:science.biology.botany 300
+obj:houseplant	комнатный растение	obj:plant	растение, которое выращивают в горшке в доме	c:potted_plant d:potted_plant
+obj:rapeseed	рапс	obj:flowering_plant	растение с жёлтыми цветками, из семян которого получают масло	i:984
+obj:daisy	ромашка	obj:flowering_plant	растение с белыми лепестками вокруг жёлтой серединки	i:985
+obj:orchid	орхидея	obj:flowering_plant	растение с причудливыми яркими цветками	i:986
+=obj:corn				i:987 i:998
+obj:acorn	жёлудь	obj:fruit	плод дуба	i:988
+=obj:rosehip				i:989
+obj:chestnut	каштан	obj:tree	дерево с крупными листьями и блестящими орехами в колючей кожуре	i:990
+obj:fly_agaric	мухомор	obj:fungus	ядовитый гриб с красной шляпкой в белых крапинках	i:992
+obj:gyromitra	строчок	obj:fungus	весенний гриб с морщинистой шляпкой, ядовитый в сыром виде	i:993
+obj:earthstar	звездовик	obj:fungus	гриб, оболочка которого раскрывается звездой	i:995
+obj:bolete	белый гриб	obj:fungus	крупный съедобный гриб с толстой ножкой и бурой шляпкой	i:997
+=obj:fungus				i:947 i:991 i:994 i:996
+
+@ everyday/cooking dom:everyday.cooking 300
+=obj:dish				i:923 i:926 i:962 i:965
+obj:guacamole	гуакамоле<кафе	obj:dish	мексиканская закуска из растёртого авокадо	i:924
+obj:broth	бульон	obj:soup	прозрачный отвар мяса, рыбы или овощей	i:925
+obj:dessert	десерт	obj:food	сладкое блюдо в конце обеда	i:927
+obj:ice_cream	мороженое	obj:dessert	замороженное сладкое лакомство из молока или сока	i:928 i:929
+obj:baguette	багет	obj:bread	длинный узкий хлеб с хрустящей корочкой	i:930
+obj:bagel	бублик	obj:bakery_product	кольцо из заварного теста	i:931
+obj:pretzel	крендель	obj:bakery_product	сдобная выпечка в виде восьмёрки	i:932
+obj:hamburger	гамбургер	obj:food	булочка с котлетой и овощами	i:933
+obj:sandwich	бутерброд	obj:food	ломтик хлеба с колбасой, сыром или другой едой	c:sandwich
+obj:hot_dog	хот-дог<забор	obj:food	булочка с горячей сосиской	i:934 c:hot_dog
+obj:puree	пюре	obj:dish	блюдо из протёртых варёных овощей	i:935
+=obj:cabbage				i:936
+obj:broccoli	брокколи	obj:vegetable	капуста с зелёными соцветиями	i:937 c:broccoli
+obj:cauliflower	цветной капуста	obj:vegetable	капуста с белыми плотными соцветиями	i:938
+obj:zucchini	кабачок	obj:vegetable	овощ с продолговатыми зелёными плодами	i:939
+obj:pumpkin	тыква	obj:vegetable	растение с крупными круглыми плодами	i:940-942
+=obj:cucumber				i:943
+obj:artichoke	артишок	obj:vegetable	растение, нераскрывшиеся соцветия которого едят	i:944
+obj:pepper	перец	obj:vegetable	овощ с полыми сладкими или острыми плодами	i:945
+=obj:vegetable				i:946
+=obj:apple				i:948 c:apple
+=obj:strawberry				i:949
+obj:orange	апельсин	obj:fruit_food	сладкий оранжевый цитрус	i:950 c:orange
+obj:lemon	лимон	obj:fruit_food	кислый жёлтый цитрус	i:951
+obj:fig	инжир	obj:fruit_food	сладкий мягкий плод фигового дерева	i:952
+obj:pineapple	ананас	obj:fruit_food	тропический плод с колючей кожурой и пучком листьев	i:953
+obj:banana	банан	obj:fruit_food	сладкий тропический плод в жёлтой кожуре	i:954 c:banana
+obj:pomegranate	гранат	obj:fruit_food	плод с множеством сочных красных зёрен	i:957
+=obj:fruit_food				i:955 i:956
+=obj:hay				i:958
+=obj:pasta				i:959
+obj:sauce	соус	obj:food	жидкая приправа к блюду	i:960
+obj:dough	тесто	obj:food	смесь муки с водой или молоком, из которой пекут хлеб и пироги	i:961
+obj:pizza	пицца	obj:dish	открытый пирог с сыром, томатами и начинкой	i:963 c:pizza
+=obj:pie				i:964
+obj:wine	вино	obj:drink	напиток из перебродившего виноградного сока	i:966
+obj:coffee	кофе	obj:drink	напиток из обжаренных и молотых зёрен кофейного дерева	i:967
+=obj:drink				i:968 i:969
+obj:donut	пончик	obj:confectionery	жареная булочка из сдобного теста	c:donut
+obj:cake	торт	obj:confectionery	большое праздничное кондитерское изделие с кремом	c:cake
+=obj:carrot				c:carrot
+
+@ science/geography dom:science.geography 300
+=obj:mountain				i:970
+obj:bubble	пузырь	obj:thing	тонкая оболочка жидкости, наполненная воздухом	i:971
+obj:cliff	утёс	obj:landform	высокая отвесная скала	i:972
+=obj:coral_reef				i:973
+obj:geyser	гейзер	obj:landform	горячий источник, который периодически выбрасывает фонтан воды и пара	i:974
+obj:shore	берег	obj:landform	край суши у воды	i:975
+obj:seashore	морской берег	obj:shore	край суши у моря	i:978
+obj:cape	мыс	obj:landform	часть суши, которая вдаётся в море или озеро	i:976
+obj:shoal	мель	obj:landform	мелкое место в море или реке	i:977
+obj:valley	долина	obj:landform	понижение между горами или холмами	i:979
+=obj:volcano				i:980
+
+@ everyday dom:everyday 300
+=obj:athlete				i:981
+obj:groom	жених	obj:human	мужчина в день свадьбы	i:982
+obj:diver	водолаз	obj:human	человек, который работает под водой в снаряжении	i:983
+obj:headwear	головной убор	obj:clothing	одежда для головы	i:433 i:667 i:793
+obj:hat_brim	шляпа	obj:headwear	головной убор с полями	i:515 i:808
+obj:cap_military	фуражка	obj:headwear	головной убор с козырьком, часть военной формы	i:439
+obj:bonnet	чепец	obj:headwear	мягкий головной убор, завязанный под подбородком	i:452
+obj:dress	платье	obj:clothing	женская одежда из лифа и юбки	i:578
+obj:robe	халат	obj:clothing	длинная домашняя или рабочая одежда с запахом	i:399 i:617
+obj:mantle	мантия	obj:clothing	длинная широкая одежда особого покроя	i:400 i:887
+obj:skirt	юбка	obj:clothing	одежда от пояса вниз	i:601 i:655 i:689 i:775
+obj:fur_coat	шуба	obj:clothing	тёплое пальто из меха	i:568
+obj:raincoat	плащ	obj:clothing	лёгкое пальто от дождя и ветра	i:501 i:869
+obj:poncho	пончо	obj:clothing	накидка с отверстием для головы	i:735
+obj:kimono	кимоно	obj:clothing	японская одежда с широкими рукавами и поясом	i:614
+obj:jeans	джинсы	obj:clothing	брюки из джинсовой ткани	i:608
+obj:t_shirt	футболка	obj:clothing	трикотажная рубашка с короткими рукавами	i:610
+obj:sweatshirt	толстовка	obj:clothing	тёплая трикотажная рубашка с длинными рукавами	i:841
+obj:cardigan	кардиган	obj:clothing	вязаная кофта на пуговицах без воротника	i:474
+obj:suit	костюм	obj:clothing	пиджак и брюки или юбка из одной ткани	i:834
+obj:uniform	военный форма	obj:clothing	одинаковая одежда военных	i:652
+obj:swimsuit	купальник	obj:clothing	одежда для плавания	i:445 i:639 i:842
+obj:bra	бюстгальтер	obj:clothing	женское бельё, поддерживающее грудь	i:459
+obj:tights	колготки	obj:clothing	облегающая одежда для ног из тонкого трикотажа	i:638
+obj:pajamas	пижама	obj:clothing	одежда для сна	i:697
+obj:diaper	подгузник	obj:clothing	бельё младенца, впитывающее влагу	i:529
+obj:bib	нагрудник	obj:clothing	кусок ткани, который повязывают ребёнку во время еды	i:443
+obj:sock	носок	obj:clothing	короткий чулок	i:496 i:806
+obj:mitten	варежка	obj:clothing	рукавица с отделением только для большого пальца	i:658
+obj:scarf	шарф	obj:clothing	длинная полоса ткани, которую носят на шее	i:552 i:824
+obj:necktie	галстук	obj:clothing	узкая полоса ткани, которую завязывают под воротником	i:451 i:457 i:906 c:tie
+=obj:apron				i:411
+=obj:life_jacket				i:465
+obj:shoe	туфля	obj:footwear	лёгкая обувь, не закрывающая лодыжку	i:630
+obj:boot	сапог	obj:footwear	обувь с высоким голенищем	i:514
+obj:sneaker	кроссовка<ложка	obj:footwear	спортивная обувь на мягкой подошве	i:770
+obj:sandal	сандалия	obj:footwear	открытая летняя обувь с ремешками	i:774
+obj:clog	сабо	obj:footwear	обувь на толстой деревянной подошве без задника	i:502
+obj:jewelry	украшение	obj:thing	вещь, которую носят ради красоты	
+obj:necklace	ожерелье	obj:jewelry	украшение на шею	i:679
+obj:hairpin	заколка	obj:jewelry	украшение, которым скрепляют волосы	i:584
+obj:wig	парик	obj:thing	накладные волосы	i:903
+obj:mask	маска	obj:thing	накладка, закрывающая лицо	i:643 i:796
+obj:sunglasses	солнцезащитный очки	obj:glasses	очки с тёмными стёклами	i:836 i:837
+obj:umbrella	зонт	obj:thing	складной купол на ручке, защищающий от дождя	i:879 c:umbrella
+obj:wallet	кошелёк	obj:thing	маленькая сумочка для денег	i:893
+obj:cosmetics	косметика	obj:thing	средства для ухода за лицом и телом	i:551 i:585 i:631 i:838
+obj:lipstick	помада	obj:cosmetics	косметика для губ	i:629
+obj:perfume	духи	obj:cosmetics	душистая жидкость	i:711
+obj:container	ёмкость	obj:thing	предмет, в котором хранят или переносят что-либо	i:481 i:588 i:790
+obj:bag	сумка	obj:container	мягкая ёмкость с ручками для переноски вещей	i:748 c:handbag
+obj:backpack	рюкзак	obj:bag	сумка, которую носят на спине	i:414 c:backpack
+obj:suitcase	чемодан	obj:bag	дорожная ёмкость с ручкой для одежды и вещей	c:suitcase
+obj:sack	мешок	obj:bag	мягкая ёмкость из ткани	i:636 i:797
+obj:plastic_bag	пакет	obj:bag	мешочек из полиэтилена или бумаги	i:692 i:728
+obj:mail_envelope	конверт	obj:container	бумажный пакет для письма	i:549
+obj:box	коробка	obj:container	ёмкость с жёсткими стенками и крышкой	i:478 i:709
+obj:crate	ящик	obj:container	крепкая ёмкость из досок или пластика	i:519
+obj:chest	сундук	obj:container	большой ящик с крышкой для хранения вещей	i:492
+obj:safe	сейф	obj:container	несгораемый шкаф с замком для ценностей	i:771
+obj:trash_can	мусорный бак	obj:container	ёмкость для мусора	i:412
+obj:bucket	ведро	obj:container	ёмкость с ручкой для воды	i:463
+obj:barrel	бочка	obj:container	ёмкость из клёпок с обручами	i:427 i:756
+obj:milk_can	бидон	obj:container	ёмкость с крышкой для молока	i:653
+obj:bottle	бутылка	obj:container	ёмкость с узким горлом для жидкости	i:440 i:720 i:737 i:898 i:907 c:bottle
+obj:jug	кувшин	obj:container	сосуд с ручкой и носиком для жидкости	i:725 i:899 i:901
+obj:vase	ваза	obj:container	сосуд для цветов	i:883 c:vase
+obj:flowerpot	горшок	obj:container	сосуд, в котором растут цветы	i:738
+obj:tub	таз	obj:container	широкая неглубокая ёмкость для стирки и мытья	i:876
+obj:cup	чашка	obj:crockery	небольшой сосуд с ручкой для питья	c:cup
+obj:mug	кружка	obj:crockery	высокая чашка с ручкой	i:441 i:504
+obj:wine_glass	бокал	obj:crockery	стеклянный сосуд на ножке для вина	i:572 c:wine_glass
+obj:beaker	стакан	obj:crockery	сосуд для питья без ручки	i:438
+obj:bowl_dish	миска	obj:crockery	глубокая округлая посуда	i:659 i:809 c:bowl
+obj:tray	поднос	obj:crockery	плоский лист с бортиками, на котором носят посуду	i:868
+obj:teapot	заварочный чайник	obj:crockery	чайник, в котором заваривают чай	i:849
+obj:cauldron	котёл	obj:crockery	большой сосуд для варки	i:469 i:521
+=obj:pot				i:544
+=obj:pan				i:567 i:909
+obj:ladle	половник	obj:crockery	глубокая ложка с длинной ручкой	i:618
+obj:spatula	кухонный лопатка	obj:crockery	плоская кухонная лопатка для переворачивания	i:813
+obj:strainer	сито	obj:crockery	сетка в ободе для просеивания и процеживания	i:828
+obj:mortar	ступка	obj:crockery	сосуд, в котором толкут пестиком	i:666
+obj:shaker	шейкер	obj:crockery	сосуд, в котором смешивают напитки встряхиванием	i:503
+obj:salt_shaker	солонка	obj:crockery	сосуд для соли	i:773
+obj:corkscrew	штопор	obj:tool	винт с ручкой для вытаскивания пробок	i:512
+obj:opener	открывалка	obj:tool	инструмент для открывания банок и бутылок	i:473
+obj:lid	крышка	obj:thing	то, чем закрывают сосуд или ящик	i:622 i:455
+obj:pacifier	соска	obj:thing	резиновый сосок для младенца	i:680
+obj:dish_rack	сушилка	obj:thing	решётка, на которой сушат посуду	i:729
+=obj:spoon				i:910 c:spoon
+=obj:fork				c:fork
+=obj:knife				i:499 i:623 c:knife
+=obj:plate				
+obj:coffee_maker	кофеварка	obj:household_appliance	прибор для приготовления кофе	i:505 i:550
+obj:toaster	тостер	obj:household_appliance	прибор для поджаривания ломтиков хлеба	i:859 c:toaster
+obj:waffle_iron	вафельница	obj:household_appliance	прибор для выпечки вафель	i:891
+obj:grill	гриль	obj:household_appliance	прибор, в котором жарят на огне или раскалённой решётке	i:766
+obj:oven	духовка	obj:household_appliance	нагреваемый шкаф для запекания	c:oven
+=obj:microwave_oven				i:651 c:microwave
+=obj:fridge				i:760 c:refrigerator
+=obj:dishwasher				i:534
+=obj:washer				i:897
+=obj:vacuum_cleaner				i:882
+=obj:clothes_iron				i:606
+=obj:fan				i:545
+=obj:heater				i:811
+=obj:stove				i:827
+=obj:sink				i:896 c:sink
+=obj:toilet				i:861 c:toilet
+=obj:bathtub				i:435
+=obj:hair_dryer				i:589 c:hair_drier
+=obj:toothbrush				c:toothbrush
+=obj:towel				i:434 i:700
+obj:handkerchief	платок	obj:thing	небольшой кусок ткани для носа или головы	i:591
+obj:rag	тряпка	obj:thing	кусок ткани для уборки	i:533
+obj:toilet_paper	туалетный бумага	obj:thing	мягкая бумага в рулоне	i:999
+obj:soap_dispenser	дозатор	obj:device	устройство, выдающее жидкость понемногу	i:804
+obj:pillow	подушка	obj:thing	мешок с мягкой набивкой под голову	i:721
+obj:blanket	одеяло	obj:thing	покрывало, которым укрываются во сне	i:750
+obj:rug	коврик	obj:thing	небольшой ковёр	i:539 i:741
+obj:curtain	занавеска	obj:thing	полотно ткани, которым закрывают окно	i:794 i:854 i:905
+obj:mosquito_net	москитный сетка	obj:thing	сетка от комаров	i:669 i:904
+obj:lampshade	абажур	obj:thing	колпак над лампой	i:619
+obj:candle	свеча	obj:light_source	столбик воска с фитилём, который горит	i:470
+obj:matchstick	спичка	obj:thing	деревянная палочка с головкой, которая загорается при трении	i:644
+obj:lighter	зажигалка	obj:device	устройство для получения огня	i:626
+obj:torch	факел	obj:light_source	палка с горящим концом	i:862
+obj:lantern	фонарь	obj:light_source	переносной светильник	i:607
+obj:clock	часы	obj:device	прибор, показывающий время	i:409 i:530 i:892 c:clock
+obj:watch	наручный часы	obj:clock	часы на руке	i:531
+obj:hourglass	песочный часы	obj:clock	часы, в которых время отмеряет пересыпающийся песок	i:604
+=obj:stopwatch				i:826
+=obj:sundial				i:835
+obj:toy	игрушка	obj:thing	вещь для игры	
+obj:teddy_bear	плюшевый мишка	obj:toy	мягкая игрушка в виде медвежонка	i:850 c:teddy_bear
+obj:puzzle	головоломка	obj:toy	задача или игрушка, которую разгадывают	i:611 i:918
+obj:swing	качели	obj:toy	подвесное сиденье, на котором качаются	i:843
+obj:pinwheel	вертушка	obj:toy	игрушка с лопастями, которая крутится от ветра	i:723
+obj:carousel	карусель	obj:toy	вращающаяся площадка с сиденьями	i:476
+obj:piggy_bank	копилка	obj:container	ёмкость с прорезью для монет	i:719
+obj:kite_toy	воздушный змей	obj:toy	лёгкая рама с тканью, которая летает на нитке	c:kite
+obj:pen	ручка	obj:tool	принадлежность для письма чернилами	i:418 i:563 i:749
+obj:ring_binder	папка	obj:thing	обложка для хранения бумаг	i:446
+obj:eraser	ластик	obj:tool	резинка для стирания написанного	i:767
+obj:sharpener	точилка	obj:tool	приспособление для заточки карандашей	i:710
+obj:comic	комикс	obj:book	рассказ в картинках	i:917
+=obj:book				i:921 c:book
+obj:menu	меню	obj:thing	список блюд ресторана	i:922
+=obj:first_aid_kit				i:648
+=obj:adhesive_plaster				i:419
+obj:syringe	шприц	obj:medical_supply	прибор для уколов	i:845
+obj:stethoscope	стетоскоп	obj:medical_supply	прибор, через который врач слушает сердце и лёгкие	i:823
+obj:crutch	костыль	obj:medical_supply	палка с упором под мышку	i:523
+obj:stretcher_med	носилки	obj:medical_supply	приспособление, на котором переносят больного	i:830
+=obj:medical_supply				i:678
+obj:gas_mask	противогаз	obj:device	маска, защищающая дыхание от ядовитого воздуха	i:570
+obj:oxygen_mask	кислородный маска	obj:device	маска, через которую дышат кислородом	i:691
+obj:snorkel	дыхательный трубка	obj:device	трубка для дыхания под водой	i:801
+obj:muzzle	намордник	obj:thing	сетка на морду собаки	i:676
+obj:mousetrap	мышеловка	obj:device	приспособление для ловли мышей	i:674
+obj:tent	палатка	obj:thing	переносное жилище из ткани на каркасе	i:672
+obj:spider_web	паутина	obj:thing	сеть из нитей, которую плетёт паук	i:815
+obj:honeycomb	соты	obj:thing	восковые ячейки, которые строят пчёлы	i:599
+obj:parachute	парашют	obj:device	купол из ткани для мягкого спуска с высоты	i:701
+
+@ technology/furniture dom:technology.furniture 300
+=obj:chair				i:559 c:chair d:chair
+=obj:armchair				i:423 i:765
+obj:sofa	диван	obj:upholstered_furniture	мягкая мебель для сидения и лежания нескольких человек	i:831 c:couch
+=obj:bed				i:564 c:bed
+obj:cradle	колыбель	obj:bed	кроватка для младенца, которую можно качать	i:431 i:516 i:520
+obj:desk	письменный стол	obj:table	стол для письма и работы	i:526
+obj:billiard_table	бильярдный стол	obj:table	стол с бортами и лузами для игры в бильярд	i:736
+=obj:table				i:532 c:dining_table d:dining_table
+=obj:bookcase				i:453
+=obj:wardrobe				i:894
+=obj:dish_cabinet				i:495
+=obj:chest_of_drawers				i:493
+=obj:file_cabinet				i:553
+=obj:cabinet_furniture				i:548
+obj:throne	трон	obj:seat	парадное кресло правителя	i:857
+obj:bench	скамейка	obj:seat	длинное сиденье для нескольких человек	i:703 c:bench
+=obj:table_lamp				i:846
+obj:spotlight	прожектор	obj:luminaire	светильник с узким ярким лучом	i:818
+obj:folding_screen	ширма	obj:furniture	складная перегородка	i:789 i:556
+
+@ technology/transport dom:technology.transport 300
+obj:truck	грузовик	obj:car	автомобиль для перевозки грузов	c:truck
+obj:van	фургон	obj:truck	грузовик с закрытым кузовом	i:675
+obj:pickup	пикап	obj:truck	лёгкий грузовик с открытым кузовом	i:717
+obj:semi_truck	тягач	obj:truck	грузовик, который тянет прицеп	i:867
+obj:tow_truck	эвакуатор	obj:truck	грузовик, который увозит неисправные машины	i:864
+obj:garbage_truck	мусоровоз	obj:truck	грузовик для вывоза мусора	i:569
+obj:fire_engine	пожарный машина	obj:truck	машина пожарной команды с насосом и лестницей	i:555
+obj:ambulance_car	санитарный машина	obj:car	машина скорой помощи для перевозки больных	i:407
+obj:police_car	полицейский машина	obj:car	машина полиции	i:734
+obj:taxi	такси	obj:car	автомобиль, который возит пассажиров за плату	i:468
+obj:suv	внедорожник	obj:car	автомобиль повышенной проходимости	i:609
+obj:limousine	лимузин	obj:car	длинный роскошный легковой автомобиль	i:627
+obj:minibus	микроавтобус	obj:bus	небольшой автобус	i:654 i:656
+obj:race_car	гоночный автомобиль	obj:car	автомобиль для гонок	i:751
+obj:sports_car	спортивный автомобиль	obj:car	быстрый лёгкий автомобиль	i:817
+obj:convertible	кабриолет	obj:car	автомобиль со складной крышей	i:511
+obj:estate_car	универсал	obj:car	легковой автомобиль с багажником, объединённым с салоном	i:436
+=obj:car				i:661 c:car d:car
+obj:motorhome	автодом<забор	obj:car	автомобиль с жилым салоном	i:757 i:660
+obj:go_kart	карт<забор	obj:car	маленький гоночный автомобиль без кузова	i:573 i:575
+obj:amphibian_vehicle	амфибия	obj:vehicle	машина, которая ездит по суше и плавает	i:408
+obj:all_terrain	вездеход	obj:vehicle	машина, которая проходит по бездорожью	i:586
+obj:snowmobile	снегоход	obj:vehicle	машина на лыжах и гусенице для езды по снегу	i:802
+obj:snowplow	снегоуборщик	obj:machine	машина для уборки снега	i:803
+obj:forklift	погрузчик	obj:machine	машина с вилами для подъёма грузов	i:561
+=obj:bus				i:779 c:bus d:bus
+obj:trolleybus	троллейбус	obj:vehicle	электрический автобус, который берёт ток от проводов	i:874
+=obj:tram				i:829
+obj:locomotive	локомотив	obj:vehicle	машина, которая тянет поезд	
+obj:electric_locomotive	электровоз	obj:locomotive	локомотив с электрическим двигателем	i:547
+=obj:steam_locomotive				i:820
+obj:railway_car	вагон	obj:vehicle	часть поезда для пассажиров или груза	i:565 i:705
+=obj:train				i:466 c:train d:train
+=obj:bicycle				i:444 i:671 c:bicycle d:bicycle
+obj:tricycle	трицикл<забор	obj:bicycle	велосипед на трёх колёсах	i:870
+obj:unicycle	моноцикл<забор	obj:vehicle	велосипед с одним колесом	i:880
+obj:scooter	самокат	obj:vehicle	доска на колёсах с рулём	i:670
+obj:moped	мопед	obj:motorcycle	лёгкий мотоцикл с маленьким двигателем	i:665
+=obj:motorcycle				c:motorcycle d:motorbike
+obj:sled	сани	obj:vehicle	повозка на полозьях для езды по снегу	i:450 i:537
+obj:wheelbarrow	тачка	obj:vehicle	ручная тележка на одном колесе	i:428
+obj:shopping_cart	тележка	obj:vehicle	ручная повозка на колёсах для груза	i:791
+=obj:cart				i:603 i:612 i:690
+=obj:tractor				i:866
+obj:boat	лодка	obj:vehicle	небольшое судно на вёслах, парусе или моторе	c:boat d:boat
+obj:canoe	каноэ	obj:boat	лёгкая узкая лодка, на которой гребут одним веслом	i:472
+obj:catamaran	катамаран	obj:boat	судно из двух соединённых корпусов	i:484 i:871
+obj:schooner	шхуна	obj:sailboat	парусное судно с двумя мачтами и косыми парусами	i:780 i:914
+=obj:sailboat				
+obj:motorboat	катер	obj:boat	быстрое моторное судно	i:554 i:814
+obj:lifeboat	шлюпка	obj:boat	лодка на корабле для спасения людей	i:625
+obj:gondola	гондола	obj:boat	узкая лодка венецианских каналов	i:576
+obj:container_ship	контейнеровоз	obj:ship	судно для перевозки контейнеров	i:510
+obj:liner	лайнер	obj:ship	большое пассажирское судно	i:628
+obj:aircraft_carrier	авианосец	obj:ship	военный корабль с палубой для самолётов	i:403
+=obj:submarine				i:833
+=obj:ship				i:724 i:913
+obj:paddle	весло	obj:tool	шест с лопастью, которым гребут	i:693
+obj:paddle_wheel	гребной колесо	obj:device	колесо с лопастями, которое двигает пароход	i:694
+=obj:airliner				i:404
+obj:warplane	военный самолёт	obj:airplane	самолёт военно-воздушных сил	i:895
+=obj:airplane				c:airplane d:aeroplane
+=obj:wing				i:908
+obj:airship	дирижабль	obj:vehicle	управляемый летательный аппарат легче воздуха	i:405
+obj:hot_air_balloon	воздушный шар	obj:vehicle	летательный аппарат из оболочки с тёплым воздухом или газом	i:417
+obj:space_shuttle	космический челнок	obj:spacecraft	многоразовый космический корабль	i:812
+=obj:wheel				i:479
+=obj:brake				i:535
+=obj:seat_belt				i:785
+obj:car_mirror	зеркало заднего:gen_sg_m вид:gen_sg	obj:mirror	зеркало, в котором водитель видит дорогу позади	i:475
+=obj:road_sign				i:919 c:stop_sign
+=obj:traffic_light				i:920 c:traffic_light
+obj:parking_meter	паркомат<забор	obj:device	автомат для оплаты стоянки	i:704 c:parking_meter
+obj:fuel_dispenser	бензоколонка	obj:device	колонка, из которой заправляют машины топливом	i:571
+obj:fire_hydrant	пожарный гидрант	obj:device	кран на водопроводе, к которому подключают пожарный рукав	c:fire_hydrant
+
+@ technology dom:technology 300
+=obj:hammer				i:587
+=obj:screwdriver				i:784
+obj:drill	дрель	obj:tool	ручная машина для сверления	i:740
+obj:chainsaw	бензопила	obj:saw	пила с мотором и цепью	i:491
+obj:plane_tool	рубанок	obj:tool	инструмент для строгания дерева	i:726
+obj:axe	топор	obj:tool	инструмент с лезвием на рукояти для рубки дерева	i:596
+obj:shovel	лопата	obj:tool	инструмент для копания	i:792
+obj:broom	метла	obj:tool	пучок прутьев на палке для подметания	i:462
+obj:mop	швабра	obj:tool	палка с тряпкой для мытья пола	i:840
+obj:plunger	вантуз<забор	obj:tool	резиновая чаша на ручке для прочистки труб	i:731
+obj:lawn_mower	газонокосилка	obj:machine	машина для стрижки травы	i:621
+=obj:plough				i:730
+=obj:combine				i:595
+obj:thresher	молотилка	obj:machine	машина для обмолота зерна	i:856
+=obj:construction_crane				i:517
+obj:drilling_rig	буровой установка	obj:machine	машина для бурения скважин	i:540
+obj:potters_wheel	гончарный круг	obj:machine	вращающийся круг, на котором лепят посуду из глины	i:739
+=obj:sewing_machine				i:786
+=obj:tool				i:477
+=obj:brush				i:696
+=obj:pin				i:772
+obj:nail	гвоздь	obj:part	металлический стержень с острием и шляпкой	i:677
+=obj:screw_mech				i:783
+obj:lock	замок	obj:device	устройство, которое запирает дверь или крышку	i:507 i:695
+obj:chain	металлический цепь	obj:part	ряд соединённых металлических звеньев	i:488
+obj:buckle	пряжка	obj:part	застёжка ремня	i:464
+obj:knot	узел	obj:thing	место, где связаны концы верёвки	i:616
+obj:hook	крюк	obj:part	загнутый стержень, на который вешают	i:600
+obj:spiral	спираль	obj:part	кривая, которая вьётся вокруг точки или оси	i:506
+obj:spindle	веретено	obj:tool	палочка, на которую наматывают нить при прядении	i:816
+obj:reel	катушка	obj:part	цилиндр, на который наматывают нить, леску или ленту	i:758
+obj:tripod	штатив	obj:device	подставка на трёх ножках	i:872
+obj:pole_stick	шест	obj:thing	длинная круглая палка	i:733 i:557 i:645
+=obj:magnifier				i:633
+=obj:binoculars				i:447
+=obj:compass				i:635
+=obj:barometer				i:426
+=obj:scales				i:778
+=obj:measuring_cup				i:647
+=obj:ruler				i:769
+obj:slide_rule	логарифмический линейка	obj:measuring_tool	линейка для быстрых вычислений	i:798
+=obj:abacus				i:398
+obj:odometer	одометр	obj:device	прибор, считающий пройденный путь	i:685
+=obj:filter				i:686
+=obj:radiator				i:753
+=obj:solar_panel				i:807
+=obj:oscilloscope				i:688
+=obj:light_switch				i:844
+obj:smartphone	мобильный телефон	obj:phone	переносной телефон без провода	i:487 c:cell_phone
+=obj:phone				i:528 i:707
+obj:laptop	ноутбук	obj:computer	переносной компьютер с экраном и клавиатурой	i:620 i:681 c:laptop
+obj:pocket_computer	карманный компьютер	obj:computer	компьютер размером с ладонь	i:590
+=obj:computer				i:527 i:916
+obj:monitor	монитор	obj:screen	экран компьютера	i:664
+=obj:screen				i:782
+obj:printer	принтер	obj:device	устройство, печатающее на бумаге	i:742
+obj:copier	копир	obj:device	аппарат для копирования документов	i:713
+obj:modem	модем	obj:device	устройство для связи компьютеров по линии	i:662
+obj:joystick	джойстик	obj:device	рукоятка для управления игрой или машиной	i:613
+=obj:keyboard				i:508 i:810 i:878 c:keyboard
+=obj:computer_mouse				i:673 c:mouse
+=obj:remote_control				i:761 c:remote
+=obj:hard_disk				i:592
+=obj:television_set				i:851 i:598 c:tv d:tv
+obj:player	плеер	obj:device	устройство для проигрывания записей	i:482 i:485 i:605 i:848
+=obj:radio				i:754
+=obj:microphone				i:650
+=obj:loudspeaker				i:632
+=obj:projector				i:745
+=obj:camera				i:732 i:759
+=obj:radio_telescope				i:755
+obj:atm	банкомат	obj:device	автомат для выдачи наличных денег	i:480
+obj:vending_machine	торговый автомат	obj:device	автомат, который продаёт товары	i:886
+obj:slot_machine	игровой автомат	obj:device	автомат для азартной игры	i:800
+=harm:weapon				i:657 i:583
+obj:rifle	винтовка	harm:weapon	длинное ручное огнестрельное оружие	i:413 i:764
+obj:revolver	револьвер	harm:weapon	ручное оружие с вращающимся барабаном	i:763
+obj:cannon	пушка	harm:weapon	тяжёлое артиллерийское орудие	i:471
+obj:shell	снаряд	harm:weapon	то, чем стреляет орудие	i:744
+obj:war_bow	боевой лук	harm:weapon	оружие из гибкой дуги с тетивой для стрельбы стрелами	i:456
+obj:tank_mil	танк	obj:vehicle	боевая машина на гусеницах с пушкой	i:847
+obj:shield	щит	harm:weapon	защитное снаряжение воина	i:787
+obj:armor	доспех<забор	obj:clothing	защитная одежда воина из металла	i:461 i:524
+obj:chain_mail	кольчуга	obj:armor	доспехи из металлических колец	i:490
+=obj:helmet				i:518 i:560 i:715
+obj:holster	кобура	obj:container	чехол для пистолета	i:597
+obj:scabbard	ножны	obj:container	чехол для клинка	i:777
+=obj:website				
+
+@ culture/music dom:culture.music 300
+=obj:musical_instrument				i:687
+obj:accordion	аккордеон	obj:musical_instrument	клавишный инструмент с мехами	i:401
+=obj:guitar				i:402
+obj:electric_guitar	электрогитара	obj:guitar	гитара со звукоснимателями и усилителем	i:546
+obj:banjo	банджо	obj:musical_instrument	струнный инструмент с круглым корпусом	i:420
+obj:bassoon	фагот	obj:musical_instrument	низкий деревянный духовой инструмент	i:432
+obj:cello	виолончель	obj:musical_instrument	большой смычковый инструмент, на котором играют сидя	i:486
+=obj:violin				i:889
+obj:bell	колокол	obj:musical_instrument	ударный инструмент: металлическая чаша, по которой бьёт язык или молоток	i:494
+=obj:drum				i:541 i:822
+obj:drumstick	барабанный палочка	obj:tool	палочка, которой бьют по барабану	i:542
+=obj:flute				i:558
+obj:french_horn	валторна	obj:musical_instrument	медный духовой инструмент со свёрнутой трубой	i:566
+obj:cornet	корнет	obj:musical_instrument	медный духовой инструмент с клапанами	i:513
+obj:trombone	тромбон	obj:musical_instrument	медный духовой инструмент с кулисой	i:875
+obj:saxophone	саксофон	obj:musical_instrument	духовой инструмент из металла с тростью	i:776
+obj:oboe	гобой	obj:musical_instrument	деревянный духовой инструмент с двойной тростью	i:683
+obj:ocarina	окарина	obj:musical_instrument	глиняная свистковая флейта	i:684
+obj:harmonica	губной гармошка	obj:musical_instrument	маленький язычковый инструмент, в который дуют	i:593
+obj:harp	арфа	obj:musical_instrument	струнный инструмент с треугольной рамой	i:594
+obj:gong	гонг	obj:musical_instrument	ударный инструмент — металлический диск	i:577
+obj:maraca	маракас	obj:musical_instrument	погремушка с дробью внутри	i:641
+obj:marimba	маримба	obj:musical_instrument	ударный инструмент из деревянных пластин	i:642
+obj:pan_flute	панфлейта<выдра	obj:musical_instrument	ряд трубочек разной длины, в которые дуют	i:699
+=obj:piano				i:579
+obj:upright_piano	пианино	obj:piano	фортепиано с вертикальными струнами	i:881
+obj:plectrum	медиатор	obj:tool	пластинка, которой щиплют струны	i:714
+=obj:whistle				i:902
+
+@ culture/sport dom:culture.sport 300
+=obj:ball_sport				i:722 i:768 i:522
+obj:baseball_ball	бейсбольный мяч	obj:ball_sport	мяч для бейсбола	i:429 c:sports_ball
+obj:basketball_ball	баскетбольный мяч	obj:ball_sport	мяч для баскетбола	i:430
+obj:soccer_ball	футбольный мяч	obj:ball_sport	мяч для футбола	i:805
+obj:volleyball_ball	волейбольный мяч	obj:ball_sport	мяч для волейбола	i:890
+obj:tennis_ball	теннисный мяч	obj:ball_sport	мяч для тенниса	i:852
+obj:golf_ball	мяч для:gen_sg гольф:gen_sg	obj:ball_sport	маленький твёрдый мяч для гольфа	i:574
+obj:puck	хоккейный шайба	obj:sports_equipment	резиновый диск для хоккея	i:746
+obj:racket	ракетка	obj:sports_equipment	рама с натянутыми струнами для отбивания мяча	i:752 c:tennis_racket
+obj:barbell	штанга	obj:sports_equipment	гриф с дисками для поднятия тяжестей	i:422
+obj:dumbbell	гантель	obj:sports_equipment	короткий гриф с грузами для упражнений	i:543
+obj:gym_apparatus	гимнастический снаряд	obj:sports_equipment	устройство для гимнастических упражнений	i:416 i:602 i:702
+obj:punching_bag	боксёрский груша	obj:sports_equipment	тяжёлый мешок для отработки ударов	i:747
+=obj:skis				i:795 c:skis
+obj:snowboard	сноуборд	obj:sports_equipment	доска для спуска по снегу	c:snowboard
+obj:skateboard	скейтборд	obj:sports_equipment	доска на колёсиках	c:skateboard
+obj:surfboard	доска для:gen_sg сёрфинг:gen_sg	obj:sports_equipment	доска для катания на волнах	c:surfboard
+obj:frisbee	тарелка для:gen_sg фрисби:gen_sg	obj:sports_equipment	пластиковый диск, который бросают друг другу	c:frisbee
+obj:bat	бита	obj:sports_equipment	палка для отбивания мяча	c:baseball_bat
+obj:baseball_glove	бейсбольный перчатка	obj:sports_equipment	кожаная перчатка для ловли мяча	c:baseball_glove
+obj:knee_pad	наколенник	obj:sports_equipment	защитная накладка на колено	i:615
+obj:scoreboard	табло	obj:device	щит, на котором показывают счёт	i:781
+
+@ technology/construction dom:technology.construction 300
+obj:altar	алтарь	obj:construction	возвышение для обрядов в храме	i:406
+=obj:apiary				i:410
+=obj:barn				i:425
+obj:belfry	звонница	obj:construction	сооружение для колоколов	i:442
+obj:birdhouse	скворечник	obj:construction	домик для птиц	i:448
+obj:shed	сарай	obj:building	простая постройка для хранения	i:449
+# Корзина, пекарня, парикмахерская — понятия сессии полей (world-fields.php), пока не в main: классы — к роду.
+=obj:building				i:415 i:424
+=obj:shop				i:454 i:467 i:509 i:582 i:788 i:860 i:865
+obj:castle	рыцарский замок	obj:building	укреплённое жилище феодала с башнями и стенами	i:483
+obj:church	церковь	obj:building	христианский храм	i:497
+obj:movie_theater	кинотеатр	obj:building	здание для показа фильмов	i:498
+obj:dwelling	жилище	obj:building	место, где живут люди	i:500
+obj:dam	плотина	obj:construction	сооружение, которое перегораживает реку	i:525
+obj:pier	причал	obj:construction	место у берега, где пристают суда	i:536 i:718
+obj:dome	купол	obj:construction	выпуклое покрытие здания в виде полушария	i:538
+obj:fountain	фонтан	obj:construction	сооружение, которое выбрасывает струи воды	i:562
+=obj:greenhouse				i:580
+obj:grate	решётка	obj:construction	переплетение прутьев	i:581 i:421
+=obj:library				i:624
+=obj:lighthouse				i:437
+obj:monastery	монастырь	obj:building	община монахов и её здания	i:663
+obj:mosque	мечеть	obj:building	мусульманский храм	i:668
+obj:palace	дворец	obj:building	большое роскошное здание правителя	i:698
+=obj:planetarium				i:727
+obj:prison	тюрьма	obj:building	здание, где содержат осуждённых	i:743
+=obj:restaurant				i:762
+obj:stupa	буддийский ступа	obj:construction	буддийское святилище в форме купола	i:832
+obj:monument	памятник	obj:construction	сооружение в память о событии или человеке	i:458 i:649 i:863
+obj:triumphal_arch	триумфальный арка	obj:monument	арка в честь победы	i:873
+=obj:obelisk				i:682
+obj:water_tower	водонапорный башня	obj:construction	башня с баком воды для водопровода	i:900
+obj:viaduct	виадук	obj:bridge	мост через долину или дорогу	i:888
+obj:suspension_bridge	висячий мост	obj:bridge	мост, полотно которого висит на тросах	i:839
+=obj:bridge				i:821
+obj:breakwater	волнорез	obj:construction	стена в море, гасящая волны	i:460
+obj:terrace	терраса	obj:construction	открытая площадка у дома	i:706
+=obj:stage				i:819
+obj:yurt	юрта	obj:dwelling	переносное жилище кочевников	i:915
+=obj:roof				i:853 i:858
+obj:vault	свод	obj:construction	изогнутое перекрытие	i:884
+obj:fence	забор	obj:construction	ограда вокруг участка	i:489 i:716 i:912
+=obj:wall				i:825
+obj:turnstile	турникет	obj:device	вращающаяся преграда для прохода по одному	i:877
+=obj:door				i:799
+obj:manhole	люк	obj:part	закрываемое отверстие в полу, палубе или колодце	i:640
+obj:maze	лабиринт	obj:construction	запутанная сеть ходов	i:646
+obj:sawmill	лесопилка	obj:building	предприятие, где пилят брёвна на доски	i:634
+obj:mailbox	почтовый ящик	obj:container	ящик, в который опускают письма	i:637
+=obj:podium				i:708
+obj:petri_dish	чашка Петри:gen_sg	obj:crockery	плоская стеклянная чашка с крышкой для выращивания микробов	i:712
+=obj:thimble				i:855
+obj:velvet	бархат	obj:fabric	мягкая ткань с густым коротким ворсом	i:885
+=obj:wool				i:911
+=obj:scissors				c:scissors

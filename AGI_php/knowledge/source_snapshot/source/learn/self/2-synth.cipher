@@ -1,0 +1,437 @@
+@ self_synth.php
+F1 sy_prims -> list ; базовые действия синтеза: имя, число входов, шаблон на языке сущностей ({a}, {b} — части программы)
+  return [["n_add", 2, "{a} + {b}"], ["n_sub", 2, "{a} - {b}"], ["n_mul", 2, "{a} * {b}"], ["n_div", 2, "{a} / {b}"], ["n_mod", 2, "{a} % {b}"], ["n_max", 2, "max({a}, {b})"], ["n_min", 2, "min({a}, {b})"], ["n_pow", 2, "pow({a}, {b})"], ["n_abs", 1, "abs({a})"], ["n_sqrt", 1, "sqrt({a})"], ["n_round", 1, "round({a})"], ["n_floor", 1, "floor({a})"], ["n_gt", 2, "{a} > {b}"], ["n_eq", 2, "{a} == {b}"], ["s_upper", 1, "{a}.upper()"], ["s_lower", 1, "{a}.lower()"], ["s_trim", 1, "{a}.trim()"], ["s_len", 1, "{a}.len"], ["s_first", 1, "{a}.slice(0, 1)"], ["s_last", 1, "{a}.slice({a}.len - 1, {a}.len)"], ["s_cap", 1, "{a}.slice(0, 1).upper() + {a}.slice(1, {a}.len)"], ["s_words", 1, "{a}.split(\" \").len"], ["s_word1", 1, "{a}.split(\" \")[0]"], ["s_cat", 2, "{a} + {b}"], ["s_pre", 2, "{a}.slice(0, {b})"], ["s_suf", 2, "{a}.slice({a}.len - {b}, {a}.len)"], ["s_has", 2, "{a}.index({b}) >= 0"], ["s_after", 2, "{a}.split({b})[{a}.split({b}).len - 1]"], ["s_before", 2, "{a}.split({b})[0]"], ["l_len", 1, "{a}.len"], ["l_first", 1, "{a}[0]"], ["l_last", 1, "{a}[{a}.len - 1]"], ["l_sum", 1, "list_sum({a})"], ["l_max", 1, "list_max({a})"], ["l_min", 1, "list_min({a})"], ["l_sort", 1, "list_sorted({a})"], ["l_rev", 1, "list_rev({a})"], ["l_pos", 1, "list_pos({a})"], ["l_even", 1, "list_even({a})"], ["l_mul", 2, "list_mul({a}, {b})"], ["l_add", 2, "list_add({a}, {b})"], ["l_join", 2, "list_join({a}, {b})"], ["l_has", 2, "list_has({a}, {b})"], ["s_split", 2, "str_split_by({a}, {b})"], ["s_rev", 1, "str_rev({a})"], ["s_count", 2, "str_count({a}, {b})"]]
+F2 sy_render t:str a:str b:str -> str ; программа по шаблону: части подставляются, составная — в скобках
+  r = t.replace("{a}", a).replace("{b}", b)
+  return "(" + r + ")"
+T F2("{a} + {b}", "x", "1") = "(x + 1)"
+F3 sy_search ins:list outs:list names:list rounds:int -> str ; синтез по примерам (план 93, программирование; по образцу FlashFill и DreamCoder): перебор снизу вверх от входов и постоянных; программа, чьи значения на всех примерах совпали с ответами, — найдена; пусто — не найдено
+  tk = syn_key(outs)
+  pool = []
+  seen = {}
+  m = ins.len
+  for i in 0..names.len {
+  v = []
+  for j in 0..m { v.push(ins[j][i]) }
+  kk = syn_key(v)
+  if !seen.has(kk) {
+  seen[kk] = 1
+  pool.push({v: v, e: str(names[i]), sz: 1, k: kk})
+  if kk == tk { return str(names[i]) }
+  }
+  }
+  cs = [0, 1, 2, 3, 10, 100, " ", "-", ",", ", ", ".", "/", "@", "_"]
+  for x in F7(outs) { cs.push(x) }
+  for c in cs {
+  v = []
+  for j in 0..m { v.push(c) }
+  kk = syn_key(v)
+  if !seen.has(kk) {
+  seen[kk] = 1
+  pool.push({v: v, e: syn_key(c), sz: 1, k: kk})
+  if kk == tk { return syn_key(c) }
+  }
+  }
+  ps = F1()
+  for r in 0..rounds {
+  ord = []
+  for i in 0..pool.len {
+  z = str(int(pool[i]["sz"]))
+  while z.len < 3 { z = "0" + z }
+  q = str(i)
+  while q.len < 6 { q = "0" + q }
+  ord.push(z + ":" + q)
+  }
+  ord.sort()
+  idx = []
+  for o in ord { idx.push(int(regex_find("[0-9]+$", str(o)))) }
+  L = idx.len
+  B = L
+  if B > 170 { B = 170 }
+  for pr in ps {
+  op = str(pr[0])
+  if int(pr[1]) == 1 {
+  for i in 0..L {
+  v = []
+  ok = true
+  for j in 0..m {
+  if ok {
+  x = prim(op, pool[idx[i]]["v"][j], 0)
+  if syn_key(x) == "null" { ok = false } else { v.push(x) }
+  }
+  }
+  if ok {
+  e = F2(str(pr[2]), str(pool[idx[i]]["e"]), "")
+  kk = syn_key(v)
+  if !seen.has(kk) and pool.len < 60000 {
+  seen[kk] = 1
+  pool.push({v: v, e: e, sz: int(pool[idx[i]]["sz"]) + 1, k: kk})
+  if kk == tk { return e }
+  }
+  }
+  }
+  } else {
+  for i in 0..B {
+  for k in 0..B {
+  v = []
+  ok = true
+  for j in 0..m {
+  if ok {
+  x = prim(op, pool[idx[i]]["v"][j], pool[idx[k]]["v"][j])
+  if syn_key(x) == "null" { ok = false } else { v.push(x) }
+  }
+  }
+  if ok {
+  e = F2(str(pr[2]), str(pool[idx[i]]["e"]), str(pool[idx[k]]["e"]))
+  kk = syn_key(v)
+  if !seen.has(kk) and pool.len < 60000 {
+  seen[kk] = 1
+  pool.push({v: v, e: e, sz: int(pool[idx[i]]["sz"]) + int(pool[idx[k]]["sz"]) + 1, k: kk})
+  if kk == tk { return e }
+  }
+  }
+  }
+  }
+  }
+  }
+  }
+  return ""
+F4 sy_type vs:list -> str ; тип по значениям примеров: строка, логическое, целое, дробное, список
+  t = ""
+  for x in vs {
+  k = syn_key(x)
+  c = "float"
+  if regex_find("^\"", k) != "" { c = "str" }
+  if k == "true" or k == "false" { c = "bool" }
+  if regex_find("^-?[0-9]+$", k) != "" { c = "int" }
+  if regex_find("^\\[", k) != "" { c = "list<any>" }
+  if t == "" { t = c } else {
+  if t != c {
+  if (t == "int" and c == "float") or (t == "float" and c == "int") { t = "float" } else { t = "any" }
+  }
+  }
+  }
+  return t
+T F4([1, 2, 3]) = "int"
+T F4(["a", "b"]) = "str"
+F5 sy_cipher name:str note:str ins:list outs:list names:list expr:str imports:list -> str ; шифр найденной функции: входы с типами по примерам, тело — найденная программа, тесты — сами примеры
+  args = []
+  for i in 0..names.len {
+  col = []
+  for j in 0..ins.len { col.push(ins[j][i]) }
+  args.push(str(names[i]) + ":" + F4(col))
+  }
+  rt = F4(outs)
+  if rt == "int" and regex_find("( / |sqrt|round|floor|pow)", expr) != "" { rt = "float" }
+  fname = name
+  if regex_find("^syn_", name) == "" { fname = "syn_" + name }
+  out = "@ " + fname + ".php\n"
+  for im in imports {
+  if expr.index(str(im) + "(") >= 0 { out = out + "A " + str(im) + "\n" }
+  }
+  out = out + "F1 " + name + " " + args.join(" ") + " -> " + rt + " ; " + note + " (синтез по примерам)\n  return " + expr + "\n"
+  for j in 0..ins.len {
+  ls = []
+  for x in ins[j] { ls.push(syn_key(x)) }
+  out = out + "T F1(" + ls.join(", ") + ") = " + syn_key(outs[j]) + "\n"
+  }
+  return out
+F6 sy_make name:str note:str examples:str rounds:int extra:list imports:list -> map ; написать функцию по примерам: JSON [{in: [..], out: ..}] → программа перебором → шифр → сборка навыком кода Риты с тестами из примеров
+  ex = json_decode(examples)
+  ins = []
+  outs = []
+  for x in ex {
+  ins.push(x["in"])
+  outs.push(x["out"])
+  }
+  if ins.len == 0 { return {ok: false, why: "нет примеров"} }
+  names = []
+  abc = ["a", "b", "c", "d"]
+  for i in 0..ins[0].len { names.push(str(abc[i])) }
+  ct = F9(ins, outs, names, rounds, extra)
+  e = str(ct["e"])
+  if e == "" { return {ok: false, why: "программа не найдена"} }
+  c = F5(name, note, ins, outs, names, e, imports)
+  r = rita_port("code", {ask: "cipher", text: c})
+  res = r.get_or("result", {})
+  return {ok: res.get_or("ok", false), expr: e, cipher: c, errors: res.get_or("errors", []), support: ct.get_or("support", 0), clusters: ct.get_or("clusters", 0), alt: ct.get_or("alt", ""), question: ct.get_or("question", ""), q_in: ct.get_or("q_in", ""), q_a: ct.get_or("q_a", ""), q_b: ct.get_or("q_b", "")}
+F7 sy_consts outs:list -> list ; постоянные из самих ответов (как в FlashFill): общее начало и общий конец строк-ответов
+  out = []
+  if outs.len < 2 or regex_find("^\"", syn_key(outs[0])) == "" { return out }
+  a = str(outs[0])
+  pre = a
+  suf = a
+  for x in outs {
+  y = str(x)
+  while pre.len > 0 and y.slice(0, pre.len) != pre { pre = pre.slice(0, pre.len - 1) }
+  while suf.len > 0 and (y.len < suf.len or y.slice(y.len - suf.len, y.len) != suf) { suf = suf.slice(1, suf.len) }
+  }
+  if pre.len > 0 { out.push(pre) }
+  if suf.len > 0 and suf != pre { out.push(suf) }
+  return out
+T F7(["Привет, Иван", "Привет, Мария"]) = ["Привет, "]
+T F7([1, 2]) = []
+T F7(["Москва!", "Рим!"]) = ["!"]
+F8 sy_probes ins:list -> list ; пробные входы без ответов (CodeT: тесты, придуманные самой системой): соседние и составные числа, склейки и заглавные строки из примеров
+  out = []
+  n = ins[0].len
+  last = ins.len - 1
+  for t in 0..3 {
+  row = []
+  for i in 0..n {
+  x0 = ins[0][i]
+  x1 = ins[last][i]
+  k = syn_key(x0)
+  if regex_find("^-?[0-9.]+$", k) != "" and regex_find("^-?[0-9.]+$", syn_key(x1)) != "" {
+  if t == 0 { row.push(prim("n_add", x0, 1)) }
+  if t == 1 { row.push(prim("n_add", prim("n_mul", x1, 2), 3)) }
+  if t == 2 { row.push(prim("n_add", prim("n_add", x0, x1), 7)) }
+  } else {
+  if regex_find("^\"", k) != "" and regex_find("^\"", syn_key(x1)) != "" {
+  if t == 0 { row.push(prim("s_cat", x0, x1)) }
+  if t == 1 { row.push(prim("s_upper", x1, 0)) }
+  if t == 2 { row.push(prim("s_cat", prim("s_cat", x0, " "), x1)) }
+  } else { row.push(x0) }
+  }
+  }
+  out.push(row)
+  }
+  return out
+F9 sy_codet ins:list outs:list names:list rounds:int extra:list -> map ; синтез с выбором согласованного (CodeT): программы склеиваются по значениям на примерах и пробных входах; кластер поведения, совпавший с ответами, получает опору — сколько разных программ к нему пришло; лучший — по опоре, затем по простоте; соперник с заметной опорой — уточняющий вопрос по пробному входу, где они расходятся
+  m = ins.len
+  probes = F8(ins)
+  all = []
+  for x in ins { all.push(x) }
+  for x in probes { all.push(x) }
+  total = all.len
+  tk = syn_key(outs)
+  pool = []
+  seen = {}
+  sup = {}
+  ce = {}
+  csz = {}
+  cv = {}
+  cc = {}
+  for i in 0..names.len {
+  v = []
+  for j in 0..total { v.push(all[j][i]) }
+  kk = syn_key(v)
+  if !seen.has(kk) {
+  seen[kk] = 1
+  pool.push({v: v, e: str(names[i]), sz: 1, c: 0})
+  if syn_key(v.slice(0, m)) == tk {
+  sup[kk] = 1
+  ce[kk] = str(names[i])
+  csz[kk] = 1
+  cv[kk] = v
+  cc[kk] = 0
+  }
+  }
+  }
+  cs = [0, 1, 2, 3, 10, 100, " ", "-", ",", ", ", ".", "/", "@", "_"]
+  for x in F7(outs) { cs.push(x) }
+  for c in cs {
+  v = []
+  for j in 0..total { v.push(c) }
+  kk = syn_key(v)
+  if !seen.has(kk) {
+  seen[kk] = 1
+  pool.push({v: v, e: syn_key(c), sz: 1, c: 1})
+  }
+  }
+  ps = F1()
+  for x in extra { ps.push(x) }
+  stopAt = -1
+  for r in 0..rounds {
+  if stopAt < 0 or r <= stopAt {
+  ord = []
+  for i in 0..pool.len {
+  z = str(int(pool[i]["sz"]))
+  while z.len < 3 { z = "0" + z }
+  q = str(i)
+  while q.len < 6 { q = "0" + q }
+  ord.push(z + ":" + q)
+  }
+  ord.sort()
+  idx = []
+  for o in ord { idx.push(int(regex_find("[0-9]+$", str(o)))) }
+  byt = {num: [], str: [], list: [], bool: [], any: []}
+  full = {num: [], str: [], list: [], bool: [], any: []}
+  for ix in idx {
+  ty = F14(pool[ix]["v"][0])
+  full[ty].push(ix)
+  if byt[ty].len < 250 { byt[ty].push(ix) }
+  if byt["any"].len < 170 { byt["any"].push(ix) }
+  }
+  for pr in ps {
+  op = str(pr[0])
+  ar = int(pr[1])
+  la = idx
+  lb = [idx[0]]
+  if ar == 2 {
+  la = byt[F15(op, 1)]
+  lb = byt[F15(op, 2)]
+  } else {
+  if F15(op, 1) != "any" { la = full[F15(op, 1)] }
+  }
+  for i in 0..la.len {
+  for k in 0..lb.len {
+  v = []
+  ok = true
+  for j in 0..total {
+  if ok {
+  x = prim(op, pool[la[i]]["v"][j], 0)
+  if ar == 2 { x = prim(op, pool[la[i]]["v"][j], pool[lb[k]]["v"][j]) }
+  if syn_key(x) == "null" { ok = false } else { v.push(x) }
+  }
+  }
+  if ok {
+  kk = syn_key(v)
+  if sup.has(kk) { sup[kk] = int(sup[kk]) + 1 }
+  hit = false
+  if !seen.has(kk) { hit = syn_key(v.slice(0, m)) == tk }
+  if !seen.has(kk) and (pool.len < 60000 or hit) {
+  seen[kk] = 1
+  e = F2(str(pr[2]), str(pool[la[i]]["e"]), "")
+  sz = int(pool[la[i]]["sz"]) + 1
+  nc = int(pool[la[i]]["c"])
+  if ar == 2 {
+  e = F2(str(pr[2]), str(pool[la[i]]["e"]), str(pool[lb[k]]["e"]))
+  sz = int(pool[la[i]]["sz"]) + int(pool[lb[k]]["sz"]) + 1
+  nc = int(pool[la[i]]["c"]) + int(pool[lb[k]]["c"])
+  }
+  if regex_find("^f[12]:", op) != "" { sz = 1 }
+  if pool.len < 60000 { pool.push({v: v, e: e, sz: sz, c: nc}) }
+  if hit {
+  sup[kk] = 1
+  ce[kk] = e
+  csz[kk] = sz
+  cv[kk] = v
+  cc[kk] = nc
+  }
+  }
+  }
+  }
+  }
+  }
+  if sup.len > 0 and stopAt < 0 { stopAt = r + 1 }
+  }
+  }
+  if sup.len == 0 { return {e: ""} }
+  best = ""
+  for kk in sup.keys() {
+  if best == "" or int(sup[kk]) > int(sup[best]) or (int(sup[kk]) == int(sup[best]) and int(csz[kk]) < int(csz[best])) { best = kk }
+  }
+  second = ""
+  for kk in sup.keys() {
+  if kk != best and (second == "" or int(sup[kk]) > int(sup[second])) { second = kk }
+  }
+  swap = false
+  if second != "" and int(cc[best]) > 0 and int(cc[second]) == 0 {
+  t0 = best
+  best = second
+  second = t0
+  swap = true
+  }
+  qn = ""
+  qin = ""
+  qa = ""
+  qb = ""
+  if second != "" and (swap or int(sup[second]) * 100 >= int(sup[best]) * 15) {
+  for j in m..total {
+  if qn == "" and syn_key(cv[best][j]) != syn_key(cv[second][j]) {
+  ins2 = []
+  for x in all[j] { ins2.push(syn_key(x)) }
+  qn = "Уточни: для " + ins2.join(", ") + " ответ " + syn_key(cv[best][j]) + " или " + syn_key(cv[second][j]) + "?"
+  qin = "[" + ins2.join(", ") + "]"
+  qa = syn_key(cv[best][j])
+  qb = syn_key(cv[second][j])
+  }
+  }
+  }
+  return {e: str(ce[best]), support: int(sup[best]), clusters: sup.len, alt: str(ce.get_or(second, "")), alt_support: int(sup.get_or(second, 0)), question: qn, q_in: qin, q_a: qa, q_b: qb}
+F10 sy_examples body:str -> str ; примеры строкой «2 -> 4; 3, 5 -> 8» → JSON [{in, out}]: числа, да/нет, строки без кавычек
+  exs = []
+  for part in body.split(";") {
+  x = str(part).trim()
+  if x != "" {
+  arrow = regex_find("(->|→|=>)", x)
+  if arrow == "" { return "" }
+  at = x.index(arrow)
+  ins = []
+  for v in x.slice(0, at).split(", ") { ins.push(F12(str(v))) }
+  exs.push("{\"in\": [" + ins.join(", ") + "], \"out\": " + F12(x.slice(at + arrow.len, x.len)) + "}")
+  }
+  }
+  return "[" + exs.join(", ") + "]"
+T F10("2 -> 4; 3 -> 9") = "[{\"in\": [2], \"out\": 4}, {\"in\": [3], \"out\": 9}]"
+F12 sy_val s:str -> str ; значение примера в JSON
+  t = s.trim()
+  if regex_find("^-?[0-9]+([.][0-9]+)?$", t) != "" { return t }
+  if regex_find("^(?i)(да|true)$", t) != "" { return "true" }
+  if regex_find("^(?i)(нет|false)$", t) != "" { return "false" }
+  return syn_key(t.replace("«", "").replace("»", "").replace("\"", ""))
+F13 sy_camel n:str -> str ; имя функции в коде PHP: c_fail → cFail
+  out = ""
+  up = false
+  for i in 0..n.len {
+  ch = n.slice(i, i + 1)
+  if ch == "_" { up = true } else {
+  if up { out = out + ch.upper() } else { out = out + ch }
+  up = false
+  }
+  }
+  return out
+T F13("sq_diff") = "sqDiff"
+F11 sy_tree spec:str rounds:int -> map ; разбиение задачи на функции (план 93, 2.14; по образцу Parsel): дерево «имя: примеры» с отступами, дети — ниже родителя с бо́льшим отступом; синтез снизу вверх, каждая готовая функция — новое действие перебора для следующих (библиотека растёт, как в DreamCoder); итог — функции, программы и что не нашлось
+  ls = []
+  for l in spec.split("\n") {
+  t = str(l)
+  if regex_find("^ *[a-z_][a-z0-9_]* *:", t) != "" { ls.push(t) }
+  }
+  extra = []
+  imports = []
+  done = []
+  fails = []
+  i = ls.len - 1
+  while i >= 0 {
+  t = str(ls[i])
+  name = regex_find("[a-z_][a-z0-9_]*", t)
+  ex = F10(t.slice(t.index(":") + 1, t.len))
+  r = {}
+  if ex != "" and ex != "[]" { r = F6(name, "часть задачи (разбиение)", ex, rounds, extra, imports) }
+  if r.get_or("ok", false) {
+  ar = json_decode(ex)[0]["in"].len
+  fname = name
+  if regex_find("^syn_", name) == "" { fname = "syn_" + name }
+  tpl = name + "({a})"
+  if ar == 2 { tpl = name + "({a}, {b})" }
+  if ar <= 2 {
+  extra.push(["f" + str(ar) + ":" + F13(name) + "|" + rita_var() + "code/cipher/" + fname + ".php", ar, tpl])
+  imports.push(name)
+  }
+  done.push(name + " = " + str(r["expr"]))
+  } else { fails.push(name) }
+  i = i - 1
+  }
+  return {ok: fails.len == 0, done: done, fails: fails}
+F14 sy_vtype x:any -> str ; тип значения для перебора по типам: число, строка, список, логическое
+  k = syn_key(x)
+  if regex_find("^\"", k) != "" { return "str" }
+  if k == "true" or k == "false" { return "bool" }
+  if regex_find("^\\[", k) != "" { return "list" }
+  if regex_find("^-?[0-9]", k) != "" { return "num" }
+  return "any"
+T F14("а") = "str"
+T F14(3) = "num"
+F15 sy_argt op:str pos:int -> str ; тип входа действия (перебор по типам, как в типизированных синтезаторах): n_ — числа, s_ — строки (кроме длины префикса, суффикса), l_ — списки, функции библиотеки — любые
+  if regex_find("^n_", op) != "" { return "num" }
+  if regex_find("^l_(mul|add)$", op) != "" and pos == 2 { return "num" }
+  if regex_find("^l_join$", op) != "" and pos == 2 { return "str" }
+  if regex_find("^l_has$", op) != "" and pos == 2 { return "any" }
+  if regex_find("^l_", op) != "" { return "list" }
+  if regex_find("^s_(pre|suf)$", op) != "" and pos == 2 { return "num" }
+  if regex_find("^s_", op) != "" { return "str" }
+  return "any"
+T F15("s_pre", 2) = "num"
+T F15("n_add", 1) = "num"

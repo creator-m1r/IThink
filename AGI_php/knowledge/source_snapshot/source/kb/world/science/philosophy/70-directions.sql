@@ -1,0 +1,111 @@
+-- Философия, задача 70: направления и специализированные разделы философии.
+-- Новые понятия: скептицизм, рационализм, эмпиризм, прагматизм, утилитаризм, деонтология,
+-- релятивизм, детерминизм, нигилизм, стоицизм, эпикуреизм, гуманизм, социальная философия,
+-- философия науки, философия религии, философия права и космополитизм.
+-- Источник: Большая российская энциклопедия, статьи о соответствующих философских направлениях;
+-- учебник обществознания для средней школы. Метка строк — world:philosophy/70.
+
+DELETE FROM rita_concept WHERE source = 'world:philosophy/70';
+DELETE FROM rita_relation WHERE source = 'world:philosophy/70';
+DELETE FROM rita_essence WHERE source = 'world:philosophy/70';
+DELETE FROM rita_domain_member WHERE source = 'world:philosophy/70';
+
+REPLACE INTO rita_concept (id, class, head, mods, tail, gender, status, source, rev, note_ru) VALUES
+  ('obj:skepticism', 'object', 'скептицизм', '', '', 'm', 'kb', 'world:philosophy/70', 'kb', NULL),
+  ('obj:rationalism', 'object', 'рационализм', '', '', 'm', 'kb', 'world:philosophy/70', 'kb', NULL),
+  ('obj:empiricism', 'object', 'эмпиризм', '', '', 'm', 'kb', 'world:philosophy/70', 'kb', NULL),
+  ('obj:pragmatism', 'object', 'прагматизм', '', '', 'm', 'kb', 'world:philosophy/70', 'kb', NULL),
+  ('obj:utilitarianism', 'object', 'утилитаризм', '', '', 'm', 'kb', 'world:philosophy/70', 'kb', NULL),
+  ('obj:deontology', 'object', 'деонтология', '', '', 'f', 'kb', 'world:philosophy/70', 'kb', NULL),
+  ('obj:relativism', 'object', 'релятивизм', '', '', 'm', 'kb', 'world:philosophy/70', 'kb', NULL),
+  ('obj:determinism', 'object', 'детерминизм', '', '', 'm', 'kb', 'world:philosophy/70', 'kb', NULL),
+  ('obj:nihilism', 'object', 'нигилизм', '', '', 'm', 'kb', 'world:philosophy/70', 'kb', NULL),
+  ('obj:stoicism', 'object', 'стоицизм', '', '', 'm', 'kb', 'world:philosophy/70', 'kb', NULL),
+  ('obj:epicureanism', 'object', 'эпикуреизм', '', '', 'm', 'kb', 'world:philosophy/70', 'kb', NULL),
+  ('obj:humanism', 'object', 'гуманизм', '', '', 'm', 'kb', 'world:philosophy/70', 'kb', NULL),
+  ('obj:social_philosophy', 'object', 'философия', 'социальный', '', 'f', 'kb', 'world:philosophy/70', 'kb', NULL),
+  ('obj:philosophy_of_science', 'object', 'философия', 'научный', '', 'f', 'kb', 'world:philosophy/70', 'kb', NULL),
+  ('obj:philosophy_of_religion', 'object', 'философия', 'религиозный', '', 'f', 'kb', 'world:philosophy/70', 'kb', NULL),
+  ('obj:philosophy_of_law', 'object', 'философия', 'правовой', '', 'f', 'kb', 'world:philosophy/70', 'kb', NULL),
+  ('obj:cosmopolitanism', 'object', 'космополитизм', '', '', 'm', 'kb', 'world:philosophy/70', 'kb', NULL);
+
+REPLACE INTO rita_relation (subj, rel, obj, qty, n, status, source, rev) VALUES
+  ('obj:skepticism', 'is_a', 'obj:philosophy', NULL, 1, 'kb', 'world:philosophy/70', 'kb'),
+  ('obj:rationalism', 'is_a', 'obj:philosophy', NULL, 1, 'kb', 'world:philosophy/70', 'kb'),
+  ('obj:empiricism', 'is_a', 'obj:philosophy', NULL, 1, 'kb', 'world:philosophy/70', 'kb'),
+  ('obj:pragmatism', 'is_a', 'obj:philosophy', NULL, 1, 'kb', 'world:philosophy/70', 'kb'),
+  ('obj:utilitarianism', 'is_a', 'obj:philosophy', NULL, 1, 'kb', 'world:philosophy/70', 'kb'),
+  ('obj:deontology', 'is_a', 'obj:philosophy', NULL, 1, 'kb', 'world:philosophy/70', 'kb'),
+  ('obj:relativism', 'is_a', 'obj:philosophy', NULL, 1, 'kb', 'world:philosophy/70', 'kb'),
+  ('obj:determinism', 'is_a', 'obj:philosophy', NULL, 1, 'kb', 'world:philosophy/70', 'kb'),
+  ('obj:nihilism', 'is_a', 'obj:philosophy', NULL, 1, 'kb', 'world:philosophy/70', 'kb'),
+  ('obj:stoicism', 'is_a', 'obj:philosophy', NULL, 1, 'kb', 'world:philosophy/70', 'kb'),
+  ('obj:epicureanism', 'is_a', 'obj:philosophy', NULL, 1, 'kb', 'world:philosophy/70', 'kb'),
+  ('obj:humanism', 'is_a', 'obj:philosophy', NULL, 1, 'kb', 'world:philosophy/70', 'kb'),
+  ('obj:social_philosophy', 'is_a', 'obj:philosophy', NULL, 1, 'kb', 'world:philosophy/70', 'kb'),
+  ('obj:philosophy_of_science', 'is_a', 'obj:philosophy', NULL, 1, 'kb', 'world:philosophy/70', 'kb'),
+  ('obj:philosophy_of_religion', 'is_a', 'obj:philosophy', NULL, 1, 'kb', 'world:philosophy/70', 'kb'),
+  ('obj:philosophy_of_law', 'is_a', 'obj:philosophy', NULL, 1, 'kb', 'world:philosophy/70', 'kb'),
+  ('obj:cosmopolitanism', 'is_a', 'obj:philosophy', NULL, 1, 'kb', 'world:philosophy/70', 'kb'),
+  ('obj:skepticism', 'used_for', 'act:reason', NULL, 1, 'kb', 'world:philosophy/70', 'kb'),
+  ('obj:rationalism', 'used_for', 'act:reason', NULL, 1, 'kb', 'world:philosophy/70', 'kb'),
+  ('obj:empiricism', 'used_for', 'act:learn', NULL, 1, 'kb', 'world:philosophy/70', 'kb'),
+  ('obj:pragmatism', 'used_for', 'act:solve_tasks', NULL, 1, 'kb', 'world:philosophy/70', 'kb'),
+  ('obj:philosophy_of_science', 'has_part', 'obj:epistemology', NULL, 1, 'kb', 'world:philosophy/70', 'kb'),
+  ('obj:philosophy_of_law', 'has_quality', 'obj:justice', NULL, 1, 'kb', 'world:philosophy/70', 'kb'),
+  ('obj:humanism', 'has_quality', 'obj:good', NULL, 1, 'kb', 'world:philosophy/70', 'kb');
+
+REPLACE INTO rita_essence (concept, n, kind, rel, obj, note_ru, source) VALUES
+  ('obj:skepticism', 1, 'essential', 'is_a', 'obj:philosophy', 'скептицизм — философское направление, требующее проверять основания знания и воздерживаться от поспешной уверенности', 'world:philosophy/70'),
+  ('obj:skepticism', 2, 'fact', 'fact', '', 'Скептическое сомнение может служить способом проверки утверждений.', 'world:philosophy/70'),
+  ('obj:rationalism', 1, 'essential', 'is_a', 'obj:philosophy', 'рационализм — философское направление, считающее разум главным источником и критерием знания', 'world:philosophy/70'),
+  ('obj:rationalism', 2, 'fact', 'fact', '', 'Рационалисты подчёркивают роль логического вывода и общих принципов.', 'world:philosophy/70'),
+  ('obj:empiricism', 1, 'essential', 'is_a', 'obj:philosophy', 'эмпиризм — философское направление, считающее опыт главным источником знания', 'world:philosophy/70'),
+  ('obj:empiricism', 2, 'fact', 'fact', '', 'Эмпиризм требует связывать утверждения с наблюдением или опытом.', 'world:philosophy/70'),
+  ('obj:pragmatism', 1, 'essential', 'is_a', 'obj:philosophy', 'прагматизм — философское направление, связывающее значение идеи с её практическими последствиями', 'world:philosophy/70'),
+  ('obj:pragmatism', 2, 'fact', 'fact', '', 'Прагматизм оценивает идею по тому, как она помогает действовать и решать задачи.', 'world:philosophy/70'),
+  ('obj:utilitarianism', 1, 'essential', 'is_a', 'obj:philosophy', 'утилитаризм — этическое учение, оценивающее поступок по его последствиям для общего блага', 'world:philosophy/70'),
+  ('obj:utilitarianism', 2, 'fact', 'fact', '', 'Утилитаризм связывает нравственную оценку с суммарной пользой и возможным вредом.', 'world:philosophy/70'),
+  ('obj:deontology', 1, 'essential', 'is_a', 'obj:philosophy', 'деонтология — этическое учение о долге и правилах, обязательных независимо от результата', 'world:philosophy/70'),
+  ('obj:deontology', 2, 'fact', 'fact', '', 'Деонтологический подход различает допустимость поступка и его полезный результат.', 'world:philosophy/70'),
+  ('obj:relativism', 1, 'essential', 'is_a', 'obj:philosophy', 'релятивизм — философское учение, связывающее истину или ценности с условиями, точкой зрения или культурой', 'world:philosophy/70'),
+  ('obj:relativism', 2, 'fact', 'fact', '', 'Релятивизм обращает внимание на зависимость оценок от исторического и культурного контекста.', 'world:philosophy/70'),
+  ('obj:determinism', 1, 'essential', 'is_a', 'obj:philosophy', 'детерминизм — учение о закономерной обусловленности событий предшествующими причинами и условиями', 'world:philosophy/70'),
+  ('obj:determinism', 2, 'fact', 'fact', '', 'Детерминизм обсуждают вместе с вопросами о случайности и свободе воли.', 'world:philosophy/70'),
+  ('obj:nihilism', 1, 'essential', 'is_a', 'obj:philosophy', 'нигилизм — позиция, отрицающая общепринятые ценности, смыслы или основания знания', 'world:philosophy/70'),
+  ('obj:nihilism', 2, 'fact', 'fact', '', 'Нигилизм может относиться к морали, культуре, познанию или общественным нормам.', 'world:philosophy/70'),
+  ('obj:stoicism', 1, 'essential', 'is_a', 'obj:philosophy', 'стоицизм — философское учение, призывающее различать зависящее от человека и не зависящее от него', 'world:philosophy/70'),
+  ('obj:stoicism', 2, 'fact', 'fact', '', 'Стоицизм возник в Древней Греции и получил развитие в Древнем Риме.', 'world:philosophy/70'),
+  ('obj:epicureanism', 1, 'essential', 'is_a', 'obj:philosophy', 'эпикуреизм — философское учение, связывающее счастливую жизнь с разумным удовольствием, дружбой и отсутствием страданий', 'world:philosophy/70'),
+  ('obj:epicureanism', 2, 'fact', 'fact', '', 'Эпикуреизм получил название по имени древнегреческого философа Эпикура.', 'world:philosophy/70'),
+  ('obj:humanism', 1, 'essential', 'is_a', 'obj:philosophy', 'гуманизм — мировоззрение, признающее достоинство человека и ценность его способности развиваться', 'world:philosophy/70'),
+  ('obj:humanism', 2, 'fact', 'fact', '', 'Гуманистические идеи получили особое развитие в культуре Возрождения.', 'world:philosophy/70'),
+  ('obj:social_philosophy', 1, 'essential', 'is_a', 'obj:philosophy', 'социальная философия — раздел философии, изучающий общество, его устройство, изменения и отношения людей', 'world:philosophy/70'),
+  ('obj:social_philosophy', 2, 'fact', 'fact', '', 'Социальная философия рассматривает связь личности, групп и общественных институтов.', 'world:philosophy/70'),
+  ('obj:philosophy_of_science', 1, 'essential', 'is_a', 'obj:philosophy', 'научная философия — раздел философии, исследующий научное знание, его методы, основания и границы', 'world:philosophy/70'),
+  ('obj:philosophy_of_science', 2, 'fact', 'fact', '', 'Философия науки анализирует понятия теории, доказательства, объяснения и научного метода.', 'world:philosophy/70'),
+  ('obj:philosophy_of_religion', 1, 'essential', 'is_a', 'obj:philosophy', 'религиозная философия — раздел философии, исследующий понятия, основания и формы религиозного мировоззрения', 'world:philosophy/70'),
+  ('obj:philosophy_of_religion', 2, 'fact', 'fact', '', 'Философия религии рассматривает религиозный опыт и аргументы о существовании Бога без выбора одной веры.', 'world:philosophy/70'),
+  ('obj:philosophy_of_law', 1, 'essential', 'is_a', 'obj:philosophy', 'правовая философия — раздел философии, исследующий сущность права, справедливость и основания обязательности норм', 'world:philosophy/70'),
+  ('obj:philosophy_of_law', 2, 'fact', 'fact', '', 'Философия права сопоставляет право, мораль, свободу и ответственность.', 'world:philosophy/70'),
+  ('obj:cosmopolitanism', 1, 'essential', 'is_a', 'obj:philosophy', 'космополитизм — философское учение, рассматривающее человека как гражданина мира и подчёркивающее общность человечества', 'world:philosophy/70'),
+  ('obj:cosmopolitanism', 2, 'fact', 'fact', '', 'Космополитизм ставит общечеловеческие связи выше замкнутости одной политической общности.', 'world:philosophy/70');
+
+REPLACE INTO rita_domain_member (domain, concept, source) VALUES
+  ('dom:science.philosophy', 'obj:skepticism', 'world:philosophy/70'),
+  ('dom:science.philosophy', 'obj:rationalism', 'world:philosophy/70'),
+  ('dom:science.philosophy', 'obj:empiricism', 'world:philosophy/70'),
+  ('dom:science.philosophy', 'obj:pragmatism', 'world:philosophy/70'),
+  ('dom:science.philosophy', 'obj:utilitarianism', 'world:philosophy/70'),
+  ('dom:science.philosophy', 'obj:deontology', 'world:philosophy/70'),
+  ('dom:science.philosophy', 'obj:relativism', 'world:philosophy/70'),
+  ('dom:science.philosophy', 'obj:determinism', 'world:philosophy/70'),
+  ('dom:science.philosophy', 'obj:nihilism', 'world:philosophy/70'),
+  ('dom:science.philosophy', 'obj:stoicism', 'world:philosophy/70'),
+  ('dom:science.philosophy', 'obj:epicureanism', 'world:philosophy/70'),
+  ('dom:science.philosophy', 'obj:humanism', 'world:philosophy/70'),
+  ('dom:science.philosophy', 'obj:social_philosophy', 'world:philosophy/70'),
+  ('dom:science.philosophy', 'obj:philosophy_of_science', 'world:philosophy/70'),
+  ('dom:science.philosophy', 'obj:philosophy_of_religion', 'world:philosophy/70'),
+  ('dom:science.philosophy', 'obj:philosophy_of_law', 'world:philosophy/70'),
+  ('dom:science.philosophy', 'obj:cosmopolitanism', 'world:philosophy/70');

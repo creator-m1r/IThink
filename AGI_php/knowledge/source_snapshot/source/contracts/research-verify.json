@@ -1,0 +1,32 @@
+{
+  "name": "research-verify",
+  "version": 1,
+  "provider": "RitaResearchVerify::verify",
+  "area": "исследование",
+  "consumers": ["ResearchPort"],
+  "about": "Итог сверки найденного research-verify/1 (Rita/ai-engineer/37 §3, Ф10-L3, f10-3-1): каждое утверждение исследовательского контура проверено с четырёх сторон — с картиной мира (родовое знание и запись величины), с собственным расчётом Риты, с независимыми источниками и с нормами. Конфликт не усредняется: обе версии и причина сохраняются в rita_research_conflict, итог прогона — в rita_research_verify_run. Нормы — границы rita_research_norm со ссылкой на документ. Модуль в постоянную память не пишет.",
+  "shape": {
+    "type": "object",
+    "fields": {
+      "schema": {"type": "string"},
+      "gap_id": {"type": "string"},
+      "checked": {"type": "int"},
+      "verdict": {"type": "enum", "values": ["confirmed", "conflict", "refuted", "insufficient", "unknown"]},
+      "claims": {"type": "list", "items": {"type": "object", "fields": {
+        "claim_id": {"type": "string"},
+        "gap_id": {"type": "string"},
+        "subject": {"type": "string"},
+        "predicate": {"type": "string"},
+        "value": {"type": "string"},
+        "unit": {"type": "string"},
+        "kind": {"type": "string"},
+        "verdict": {"type": "enum", "values": ["confirmed", "conflict", "refuted", "insufficient", "unknown"]},
+        "checks": {"type": "any"},
+        "conflicts": {"type": "list", "items": {"type": "any"}}
+      }}},
+      "conflicts": {"type": "list", "items": {"type": "any"}},
+      "stored": {"type": "int"},
+      "at": {"type": "string"}
+    }
+  }
+}

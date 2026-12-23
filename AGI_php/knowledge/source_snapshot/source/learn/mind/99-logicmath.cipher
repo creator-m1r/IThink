@@ -1,0 +1,506 @@
+@ mind_logicmath.php
+A lg_norm
+A lg_rpn
+A lg_eval
+A bl_vars
+A bl_sets
+A bl_pattern
+A dl_say
+A ck_eval
+A bl_equiv
+F1 lm_rows e:str -> map ; таблица функции (D-618m, математическая логика: Депман, Гжегорчик, Ивин): переменные, наборы разрядами по порядку двоичного счёта и значения; ошибка разбора — {ok: false}
+  rpn = lg_rpn(lg_norm(e))
+  if rpn.len == 0 { return {ok: false} }
+  vars = bl_vars(rpn)
+  pats = []
+  vals = []
+  for s in bl_sets(vars) {
+  v = lg_eval(rpn, s)
+  if v < 0 { return {ok: false} }
+  pats.push(bl_pattern(s, vars))
+  vals.push(v)
+  }
+  return {ok: true, vars: vars, pats: pats, vals: vals}
+F15 lm_ls x:list -> list ; список из словаря таблицы (для типа значения)
+  return x
+F2 lm_lit v:str bit:str want:str -> str ; буква набора: разряд совпал с нужным — переменная, иначе её отрицание
+  if bit == want { return v }
+  return "!" + v
+F3 lm_sdnf e:str -> str ; совершенная дизъюнктивная нормальная форма: по каждому набору, где функция истинна, — конъюнкция всех переменных (1 — сама, 0 — с отрицанием); дизъюнкция их; тождественно ложная — «0»
+  t = F1(e)
+  if t.get_or("ok", false) != true { return "" }
+  vars = F15(t["vars"])
+  pats = F15(t["pats"])
+  vals = F15(t["vals"])
+  terms = []
+  for i in 0..pats.len {
+  if int(vals[i]) == 1 {
+  lits = []
+  p = str(pats[i])
+  for j in 0..vars.len { lits.push(F2(str(vars[j]), p.slice(j, j + 1), "1")) }
+  terms.push("(" + lits.join("&") + ")")
+  }
+  }
+  if terms.len == 0 { return "0" }
+  return terms.join("|")
+F4 lm_scnf e:str -> str ; совершенная конъюнктивная нормальная форма: по каждому набору, где функция ложна, — дизъюнкция всех переменных (0 — сама, 1 — с отрицанием); конъюнкция их; тождественно истинная — «1»
+  t = F1(e)
+  if t.get_or("ok", false) != true { return "" }
+  vars = F15(t["vars"])
+  pats = F15(t["pats"])
+  vals = F15(t["vals"])
+  terms = []
+  for i in 0..pats.len {
+  if int(vals[i]) == 0 {
+  lits = []
+  p = str(pats[i])
+  for j in 0..vars.len { lits.push(F2(str(vars[j]), p.slice(j, j + 1), "0")) }
+  terms.push("(" + lits.join("|") + ")")
+  }
+  }
+  if terms.len == 0 { return "1" }
+  return terms.join("&")
+F5 lm_zh_coef vals:list -> list ; коэффициенты полинома Жегалкина методом треугольника: каждая следующая строка — Исключающее ИЛИ соседних, коэффициент — первый элемент строки
+  row = []
+  for v in vals { row.push(int(v)) }
+  coef = []
+  while row.len > 0 {
+  coef.push(int(row[0]))
+  nr = []
+  for i in 1..row.len {
+  x = 0
+  if int(row[i - 1]) != int(row[i]) { x = 1 }
+  nr.push(x)
+  }
+  row = nr
+  }
+  return coef
+F6 lm_zhegalkin e:str -> map ; полином Жегалкина (сумма по модулю 2 произведений переменных): {ok, poly — запись «1 ⊕ A ⊕ A·B», degree — наибольшая степень одночлена}
+  t = F1(e)
+  if t.get_or("ok", false) != true { return {ok: false} }
+  vars = F15(t["vars"])
+  pats = F15(t["pats"])
+  coef = F5(F15(t["vals"]))
+  terms = []
+  deg = 0
+  for i in 0..coef.len {
+  if int(coef[i]) == 1 {
+  p = str(pats[i])
+  mono = []
+  for j in 0..vars.len {
+  if p.slice(j, j + 1) == "1" { mono.push(str(vars[j])) }
+  }
+  if mono.len > deg { deg = mono.len }
+  if mono.len == 0 { terms.push("1") } else { terms.push(mono.join("·")) }
+  }
+  }
+  poly = "0"
+  if terms.len > 0 { poly = terms.join(" ⊕ ") }
+  return {ok: true, poly: poly, degree: deg}
+F7 lm_inv p:str -> str ; набор с переставленными разрядами 0 ↔ 1 (противоположный набор)
+  out = ""
+  for i in 0..p.len {
+  if p.slice(i, i + 1) == "1" { out = out + "0" } else { out = out + "1" }
+  }
+  return out
+F8 lm_below a:str b:str -> bool ; набор a не больше набора b по каждому разряду (порядок для монотонности)
+  for i in 0..a.len {
+  if a.slice(i, i + 1) == "1" and b.slice(i, i + 1) == "0" { return false }
+  }
+  return true
+F9 lm_post e:str -> map ; классы Поста: T0 — сохраняет 0, T1 — сохраняет 1, S — самодвойственная (на противоположных наборах противоположна), M — монотонная, L — линейная (полином Жегалкина без произведений)
+  t = F1(e)
+  if t.get_or("ok", false) != true { return {ok: false} }
+  pats = F15(t["pats"])
+  vals = F15(t["vals"])
+  at = {}
+  for i in 0..pats.len { at[str(pats[i])] = int(vals[i]) }
+  n = pats.len
+  t0 = int(vals[0]) == 0
+  t1 = int(vals[n - 1]) == 1
+  sd = true
+  mono = true
+  for i in 0..n {
+  p = str(pats[i])
+  if int(at.get_or(F7(p), 0)) == int(vals[i]) { sd = false }
+  for j in 0..n {
+  q = str(pats[j])
+  if F8(p, q) and int(vals[i]) > int(vals[j]) { mono = false }
+  }
+  }
+  lin = int(F6(e).get_or("degree", 0)) <= 1
+  return {ok: true, T0: t0, T1: t1, S: sd, M: mono, L: lin}
+F10 lm_complete fs:list -> map ; полнота системы функций (критерий Поста): система полна, если для каждого из пяти классов в ней есть функция вне класса; {ok, complete, keep — классы, которые система не покидает}
+  names = ["T0", "T1", "S", "M", "L"]
+  out = {T0: true, T1: true, S: true, M: true, L: true}
+  for f in fs {
+  c = F9(str(f))
+  if c.get_or("ok", false) != true { return {ok: false, bad: str(f)} }
+  for k in names {
+  if c.get_or(k, false) != true { out[k] = false }
+  }
+  }
+  keep = []
+  for k in names {
+  if out.get_or(k, false) == true { keep.push(k) }
+  }
+  return {ok: true, complete: keep.len == 0, keep: keep}
+F11 lm_dual e:str -> str ; двойственная формула (принцип двойственности): И ↔ ИЛИ, 0 ↔ 1; отрицание и переменные остаются
+  s = lg_norm(e)
+  out = ""
+  for i in 0..s.len {
+  c = s.slice(i, i + 1)
+  if c == "&" { out = out + "|" } else {
+  if c == "|" { out = out + "&" } else {
+  if c == "1" { out = out + "0" } else {
+  if c == "0" { out = out + "1" } else { out = out + c }
+  }
+  }
+  }
+  }
+  return out
+F12 lm_knight_formula who:str said:str -> str ; слова жителя острова рыцарей и лжецов → формула над буквами жителей: «B лжец» → !B, «B рыцарь» → B, «я» → сам говорящий, связки — как в lg_norm
+  t = " " + said.replace(",", " ").replace(".", " ") + " "
+  t = t.replace(" я ", " " + who + " ").replace(" Я ", " " + who + " ")
+  guard = 0
+  pm = regex_find("[A-ZА-ЯЁ] и [A-ZА-ЯЁ] (лжецы|рыцари|оба лжецы|оба рыцари)", t)
+  while pm != "" and guard < 20 {
+  neg = ""
+  if pm.index("лжец") >= 0 { neg = "не " }
+  t = t.replace(pm, neg + pm.slice(0, 1) + " и " + neg + pm.slice(4, 5))
+  pm = regex_find("[A-ZА-ЯЁ] и [A-ZА-ЯЁ] (лжецы|рыцари|оба лжецы|оба рыцари)", t)
+  guard = guard + 1
+  }
+  m = regex_find("[A-ZА-ЯЁ] (лжецы|лжец|лжёт|лжет)", t)
+  while m != "" and guard < 20 {
+  t = t.replace(m, "не " + m.slice(0, 1))
+  m = regex_find("[A-ZА-ЯЁ] (лжецы|лжец|лжёт|лжет)", t)
+  guard = guard + 1
+  }
+  m = regex_find("[A-ZА-ЯЁ] (рыцари|рыцарь|честные|честный|честен|говорит правду)", t)
+  while m != "" and guard < 40 {
+  t = t.replace(m, m.slice(0, 1))
+  m = regex_find("[A-ZА-ЯЁ] (рыцари|рыцарь|честные|честный|честен|говорит правду)", t)
+  guard = guard + 1
+  }
+  return lg_norm(t.trim())
+F13 lm_knights text:str -> map ; остров рыцарей и лжецов (Николаевская, Гжегорчик): рыцарь всегда говорит правду, лжец всегда лжёт; «A: слова; B: слова» → наборы, где каждый житель — рыцарь ровно тогда, когда его слова истинны (житель ≡ его высказывание)
+  conds = []
+  people = []
+  for part in text.split(";") {
+  p = str(part).trim()
+  k = p.index(":")
+  if k > 0 {
+  who = p.slice(0, k).trim().upper()
+  said = p.slice(k + 1, p.len).trim()
+  if regex_find("^[A-ZА-ЯЁ]$", who) != "" {
+  people.push(who)
+  conds.push("(" + who + "=(" + F12(who, said) + "))")
+  }
+  }
+  }
+  if conds.len == 0 { return {ok: false} }
+  t = F1(conds.join("&"))
+  if t.get_or("ok", false) != true { return {ok: false} }
+  vars = F15(t["vars"])
+  pats = F15(t["pats"])
+  vals = F15(t["vals"])
+  sols = []
+  for i in 0..pats.len {
+  if int(vals[i]) == 1 {
+  p = str(pats[i])
+  ws = []
+  for j in 0..vars.len {
+  role = "лжец"
+  if p.slice(j, j + 1) == "1" { role = "рыцарь" }
+  ws.push(str(vars[j]) + " — " + role)
+  }
+  sols.push(ws.join(", "))
+  }
+  }
+  return {ok: true, sols: sols, formula: conds.join(" и ")}
+F16 lm_single e:str op:str -> map ; формула только через штрих Шеффера (op «nand», ↑ — И-НЕ) или стрелку Пирса (op «nor», ↓ — ИЛИ-НЕ) (пособия по булевой алгебре: базис из одной функции); {ok, disp — запись со стрелками, check — та же формула знаками для сверки, same — равносильна исходной}
+  rpn = lg_rpn(lg_norm(e))
+  if rpn.len == 0 { return {ok: false} }
+  sym = "↑"
+  if op == "nor" { sym = "↓" }
+  ds = []
+  cs = []
+  for x in rpn {
+  c = str(x)
+  if regex_find("^[A-ZА-ЯЁ]$", c) != "" {
+  ds.push(c)
+  cs.push(c)
+  } else {
+  if c == "!" {
+  if ds.len < 1 { return {ok: false} }
+  a = str(ds.pop())
+  ca = str(cs.pop())
+  ds.push(F17(a, a, sym))
+  cs.push(F18(ca, ca, op))
+  } else {
+  if ds.len < 2 { return {ok: false} }
+  b = str(ds.pop())
+  a = str(ds.pop())
+  cb = str(cs.pop())
+  ca = str(cs.pop())
+  r = F19(a, b, ca, cb, c, op)
+  ds.push(str(r["disp"]))
+  cs.push(str(r["check"]))
+  }
+  }
+  }
+  if ds.len != 1 { return {ok: false} }
+  return {ok: true, disp: str(ds[0]), check: str(cs[0]), same: bl_equiv(e, str(cs[0]))}
+F17 lm_g a:str b:str sym:str -> str ; одна операция базиса словами-знаками: (a↑b) или (a↓b)
+  return "(" + a + sym + b + ")"
+F18 lm_gc a:str b:str op:str -> str ; та же операция знаками для сверки: И-НЕ — !(a&b), ИЛИ-НЕ — !(a|b)
+  if op == "nor" { return "!(" + a + "|" + b + ")" }
+  return "!(" + a + "&" + b + ")"
+F19 lm_bin a:str b:str ca:str cb:str c:str op:str -> map ; двуместная связка через одну функцию базиса: И, ИЛИ, следование, исключающее ИЛИ, равносильность (тождества из пособий по булевой алгебре)
+  sym = "↑"
+  if op == "nor" { sym = "↓" }
+  na = F17(a, a, sym)
+  nb = F17(b, b, sym)
+  cna = F18(ca, ca, op)
+  cnb = F18(cb, cb, op)
+  if op == "nand" {
+  if c == "&" {
+  t = F17(a, b, sym)
+  ct = F18(ca, cb, op)
+  return {disp: F17(t, t, sym), check: F18(ct, ct, op)}
+  }
+  if c == "|" { return {disp: F17(na, nb, sym), check: F18(cna, cnb, op)} }
+  if c == ">" { return {disp: F17(a, nb, sym), check: F18(ca, cnb, op)} }
+  t = F17(a, b, sym)
+  ct = F18(ca, cb, op)
+  xo = F17(F17(a, t, sym), F17(b, t, sym), sym)
+  cxo = F18(F18(ca, ct, op), F18(cb, ct, op), op)
+  if c == "^" { return {disp: xo, check: cxo} }
+  return {disp: F17(xo, xo, sym), check: F18(cxo, cxo, op)}
+  }
+  if c == "|" {
+  t = F17(a, b, sym)
+  ct = F18(ca, cb, op)
+  return {disp: F17(t, t, sym), check: F18(ct, ct, op)}
+  }
+  if c == "&" { return {disp: F17(na, nb, sym), check: F18(cna, cnb, op)} }
+  if c == ">" {
+  t = F17(na, b, sym)
+  ct = F18(cna, cb, op)
+  return {disp: F17(t, t, sym), check: F18(ct, ct, op)}
+  }
+  t = F17(a, b, sym)
+  ct = F18(ca, cb, op)
+  xn = F17(F17(a, t, sym), F17(b, t, sym), sym)
+  cxn = F18(F18(ca, ct, op), F18(cb, ct, op), op)
+  if c == "=" { return {disp: xn, check: cxn} }
+  return {disp: F17(xn, xn, sym), check: F18(cxn, cxn, op)}
+F20 lm_gray n:int -> list ; код Грея на n разрядов (соседние наборы различаются одним разрядом): 0, 1 → 00, 01, 11, 10
+  out = [""]
+  for i in 0..n {
+  nx = []
+  for x in out { nx.push("0" + str(x)) }
+  rev = []
+  for x in out { rev.push(str(x)) }
+  k = rev.len - 1
+  while k >= 0 {
+  nx.push("1" + str(rev[k]))
+  k = k - 1
+  }
+  out = nx
+  }
+  return out
+F21 lm_karnaugh e:str -> str ; карта Карно (2–4 переменные): строки и столбцы в коде Грея, на пересечении — значение функции; соседние клетки различаются одной переменной — их единицы склеиваются
+  rpn = lg_rpn(lg_norm(e))
+  if rpn.len == 0 { return "" }
+  vars = bl_vars(rpn)
+  n = vars.len
+  if n < 2 or n > 4 { return "" }
+  nr = int(n / 2)
+  nc = n - nr
+  rv = vars.slice(0, nr)
+  cv = vars.slice(nr, n)
+  rows = F20(nr)
+  cols = F20(nc)
+  lines = []
+  lines.push(rv.join("") + "\\" + cv.join("") + " | " + cols.join(" "))
+  for r in rows {
+  cells = []
+  for c in cols {
+  s = {}
+  for i in 0..nr { s[str(rv[i])] = int(str(r).slice(i, i + 1)) }
+  for i in 0..nc { s[str(cv[i])] = int(str(c).slice(i, i + 1)) }
+  v = lg_eval(rpn, s)
+  pad = ""
+  for j in 1..nc { pad = pad + " " }
+  cells.push(pad + str(v))
+  }
+  lines.push(str(r) + " | " + cells.join(" "))
+  }
+  return lines.join("\n")
+F22 lm_circuit d:any e:str -> map ; схема по формуле (синтез из пособий по булевой алгебре): каждая связка — вентиль И, ИЛИ, НЕ, Исключающее ИЛИ, равносильность (И-ИЛИ для следования); схема записывается в rita_circuit под id syn_…, затем проверяется вычислителем схем ck_eval на всех наборах против формулы; {ok, id, gates:list, same}
+  rpn = lg_rpn(lg_norm(e))
+  if rpn.len == 0 { return {ok: false} }
+  vars = bl_vars(rpn)
+  db_exec(d, "CREATE TABLE IF NOT EXISTS rita_circuit (id VARCHAR(32) PRIMARY KEY, title TEXT NOT NULL, inputs TEXT NOT NULL, outputs TEXT NOT NULL, note TEXT NOT NULL DEFAULT '')", [])
+  db_exec(d, "CREATE TABLE IF NOT EXISTS rita_circuit_gate (circuit VARCHAR(32) NOT NULL, ord INTEGER NOT NULL, out VARCHAR(24) NOT NULL, op VARCHAR(6) NOT NULL, a VARCHAR(24) NOT NULL, b VARCHAR(24) NOT NULL DEFAULT '', PRIMARY KEY (circuit, ord))", [])
+  norm = lg_norm(e)
+  id = "syn_" + norm.replace("&", "a").replace("|", "o").replace("!", "n").replace("^", "x").replace(">", "i").replace("=", "e").replace("(", "l").replace(")", "r")
+  if id.len > 32 { id = id.slice(0, 32) }
+  db_exec(d, "DELETE FROM rita_circuit_gate WHERE circuit = ?", [id])
+  st = []
+  ops = []
+  outs = []
+  ins_a = []
+  ins_b = []
+  n = 0
+  for x in rpn {
+  c = str(x)
+  if regex_find("^[A-ZА-ЯЁ]$", c) != "" { st.push(c) } else {
+  if c == "!" {
+  if st.len < 1 { return {ok: false} }
+  a = str(st.pop())
+  n = n + 1
+  ops.push("NOT")
+  outs.push("T" + str(n))
+  ins_a.push(a)
+  ins_b.push("")
+  st.push("T" + str(n))
+  } else {
+  if st.len < 2 { return {ok: false} }
+  b = str(st.pop())
+  a = str(st.pop())
+  if c == ">" {
+  n = n + 1
+  ops.push("NOT")
+  outs.push("T" + str(n))
+  ins_a.push(a)
+  ins_b.push("")
+  a = "T" + str(n)
+  }
+  gop = "AND"
+  if c == "|" or c == ">" { gop = "OR" }
+  if c == "^" { gop = "XOR" }
+  if c == "=" { gop = "XNOR" }
+  n = n + 1
+  ops.push(gop)
+  outs.push("T" + str(n))
+  ins_a.push(a)
+  ins_b.push(b)
+  st.push("T" + str(n))
+  }
+  }
+  }
+  if st.len != 1 { return {ok: false} }
+  if n == 0 {
+  ops.push("BUF")
+  outs.push("Y")
+  ins_a.push(str(st[0]))
+  ins_b.push("")
+  } else {
+  last = str(outs[outs.len - 1])
+  outs[outs.len - 1] = "Y"
+  for i in 0..ins_a.len {
+  if str(ins_a[i]) == last { ins_a[i] = "Y" }
+  if str(ins_b[i]) == last { ins_b[i] = "Y" }
+  }
+  }
+  db_exec(d, "REPLACE INTO rita_circuit (id, title, inputs, outputs, note) VALUES (?, ?, ?, 'Y', ?)", [id, e, vars.join(","), "схема по формуле " + e])
+  gates = []
+  for i in 0..ops.len {
+  db_exec(d, "INSERT INTO rita_circuit_gate (circuit, ord, out, op, a, b) VALUES (?, ?, ?, ?, ?, ?)", [id, i + 1, str(outs[i]), str(ops[i]), str(ins_a[i]), str(ins_b[i])])
+  g = str(ops[i]) + "(" + str(ins_a[i])
+  if str(ins_b[i]) != "" { g = g + ", " + str(ins_b[i]) }
+  gates.push(g + ") → " + str(outs[i]))
+  }
+  same = true
+  for s in bl_sets(vars) {
+  bin = {}
+  for v in vars { bin[str(v)] = int(s.get_or(str(v), 0)) == 1 }
+  sig = ck_eval(d, id, bin, {})
+  want = lg_eval(rpn, s) == 1
+  if (sig.get_or("Y", false) == true) != want { same = false }
+  }
+  return {ok: true, id: id, gates: gates, same: same}
+F14 m_lm_ask ctx:map -> map ; модуль разговора (математическая логика): «СДНФ: формула», «СКНФ: формула», «Жегалкин: формула», «двойственная: формула», «классы Поста: формула», «полнота: формула; формула», «рыцари: A: слова; B: слова»
+  dbp = str(ctx.get_or("db", ""))
+  if dbp == "" { return {} }
+  d = db_open(dbp)
+  text = str(ctx.get_or("text", "")).trim()
+  k = text.index(":")
+  if k < 0 { return {} }
+  cmd = text.slice(0, k).trim().lower().replace("ё", "е")
+  arg = text.slice(k + 1, text.len).trim()
+  if regex_find("^(сднф|совершенная днф|совершенная дизъюнктивная)", cmd) != "" {
+  r = F3(arg)
+  if r == "" { return {reply: dl_say(d, "lm.bad"), final: true} }
+  return {reply: dl_say(d, "lm.sdnf").replace("{f}", arg).replace("{r}", r), note: "логика: СДНФ", final: true}
+  }
+  if regex_find("^(скнф|совершенная кнф|совершенная конъюнктивная)", cmd) != "" {
+  r = F4(arg)
+  if r == "" { return {reply: dl_say(d, "lm.bad"), final: true} }
+  return {reply: dl_say(d, "lm.scnf").replace("{f}", arg).replace("{r}", r), note: "логика: СКНФ", final: true}
+  }
+  if regex_find("^(жегалкин|полином жегалкина)", cmd) != "" {
+  z = F6(arg)
+  if z.get_or("ok", false) != true { return {reply: dl_say(d, "lm.bad"), final: true} }
+  return {reply: dl_say(d, "lm.zh").replace("{f}", arg).replace("{r}", str(z["poly"])), note: "логика: Жегалкин", final: true}
+  }
+  if regex_find("^двойственн", cmd) != "" {
+  return {reply: dl_say(d, "lm.dual").replace("{f}", arg).replace("{r}", F11(arg)), note: "логика: двойственность", final: true}
+  }
+  if regex_find("^(классы поста|класс поста|пост)", cmd) != "" {
+  c = F9(arg)
+  if c.get_or("ok", false) != true { return {reply: dl_say(d, "lm.bad"), final: true} }
+  ins = []
+  outs = []
+  for nm in ["T0", "T1", "S", "M", "L"] {
+  if c.get_or(nm, false) == true { ins.push(dl_say(d, "lm.class." + nm)) } else { outs.push(dl_say(d, "lm.class." + nm)) }
+  }
+  return {reply: dl_say(d, "lm.post").replace("{f}", arg).replace("{in}", ins.join(", ")).replace("{out}", outs.join(", ")), note: "логика: классы Поста", final: true}
+  }
+  if regex_find("^полнот", cmd) != "" {
+  fs = []
+  for x in arg.split(";") {
+  if str(x).trim() != "" { fs.push(str(x).trim()) }
+  }
+  c = F10(fs)
+  if c.get_or("ok", false) != true { return {reply: dl_say(d, "lm.bad"), final: true} }
+  if c.get_or("complete", false) == true { return {reply: dl_say(d, "lm.complete.yes"), note: "логика: полнота", final: true} }
+  ks = []
+  for nm in F15(c["keep"]) { ks.push(dl_say(d, "lm.class." + str(nm))) }
+  return {reply: dl_say(d, "lm.complete.no").replace("{keep}", ks.join(", ")), note: "логика: полнота", final: true}
+  }
+  if regex_find("^(шеффер|штрих шеффера|в штрихах шеффера|и-не)", cmd) != "" or regex_find("^(пирс|стрелка пирса|в стрелках пирса|или-не)", cmd) != "" {
+  op = "nand"
+  if regex_find("^(пирс|стрелка пирса|в стрелках пирса|или-не)", cmd) != "" { op = "nor" }
+  sr = F16(arg, op)
+  if sr.get_or("ok", false) != true { return {reply: dl_say(d, "lm.bad"), final: true} }
+  key = "lm.nand"
+  if op == "nor" { key = "lm.nor" }
+  chk = dl_say(d, "lm.single.same")
+  if sr.get_or("same", false) != true { chk = dl_say(d, "lm.single.diff") }
+  return {reply: dl_say(d, key).replace("{f}", arg).replace("{r}", str(sr["disp"])) + " " + chk, note: "логика: базис из одной функции", final: true}
+  }
+  if regex_find("^(карта карно|карно)", cmd) != "" {
+  km = F21(arg)
+  if km == "" { return {reply: dl_say(d, "lm.karnaugh.bad"), final: true} }
+  return {reply: dl_say(d, "lm.karnaugh").replace("{f}", arg) + "\n" + km, note: "логика: карта Карно", final: true}
+  }
+  if regex_find("^(схема по формуле|собери схему|построй схему)", cmd) != "" {
+  sr = F22(d, arg)
+  if sr.get_or("ok", false) != true { return {reply: dl_say(d, "lm.bad"), final: true} }
+  chk = dl_say(d, "lm.circuit.same")
+  if sr.get_or("same", false) != true { chk = dl_say(d, "lm.circuit.diff") }
+  return {reply: dl_say(d, "lm.circuit").replace("{f}", arg).replace("{id}", str(sr["id"])).replace("{r}", F15(sr["gates"]).join("; ")) + " " + chk, note: "логика: схема по формуле", final: true}
+  }
+  if regex_find("^(рыцари|рыцари и лжецы|лжецы)", cmd) != "" {
+  kr = F13(arg)
+  if kr.get_or("ok", false) != true { return {reply: dl_say(d, "lm.bad"), final: true} }
+  sols = F15(kr["sols"])
+  if sols.len == 0 { return {reply: dl_say(d, "lm.knights.none"), note: "логика: рыцари", final: true} }
+  if sols.len == 1 { return {reply: dl_say(d, "lm.knights.one").replace("{r}", str(sols[0])), note: "логика: рыцари", final: true} }
+  return {reply: dl_say(d, "lm.knights.many").replace("{r}", sols.join("; ")), note: "логика: рыцари", final: true}
+  }
+  return {}

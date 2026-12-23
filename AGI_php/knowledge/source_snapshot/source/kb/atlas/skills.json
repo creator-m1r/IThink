@@ -1,0 +1,45 @@
+{
+  "about": "Навыки чтения чертежа: признак, найденный на листе (kind), → шаг на языке Риты (запись RCL с местами {поле}). Признак без навыка — пробел в опыте прогона (Rita/tools/atlas-run.mjs). Новый навык — строка здесь; проверка — прогон атласа.",
+  "skills": {
+    "plate": {
+      "step": "box name={name} size={L},{W},{t}",
+      "about": "плоская деталь из листа: длина, ширина, толщина"
+    },
+    "sheet": {
+      "step": "sheet name={name} size={L},{W} t={t} h={h} edges={edges}",
+      "about": "лист с отбортовками на кромках"
+    },
+    "holes": {
+      "step": "holes body={name} d={d} layout=points count={n} points={points}",
+      "about": "отверстия в точках на грани (x, y от угла детали)"
+    },
+    "hole": {
+      "step": "holes body={name} d={d} layout=points count=1 points={x},{y}",
+      "about": "одно отверстие"
+    },
+    "edge_notch": {
+      "step": "pocket body={name} size={w},{h} pos={x},{y} through",
+      "about": "вырез с кромки (прямоугольный, насквозь): центр выреза на грани"
+    },
+    "bent_profile": {
+      "step": "sketch name={name}_сечение shape=path points={path} t={t} plane=xz\nextrude name={name} sketch={name}_сечение depth={length}",
+      "about": "гнутый профиль из листа: линия сечения по середине толщины (x,z), толщина, длина"
+    },
+    "ring_sector": {
+      "step": "sketch name={name}_контур shape=sector r={r_out} r2={r_in} angle={angle}\nextrude name={name} sketch={name}_контур depth={t}",
+      "about": "плоское кольцо или его сектор из листа: радиусы, угол, толщина"
+    },
+    "slots_arc": {
+      "step": "slots body={name} w={w} l={l} count={n} r={r} angle={arc} start={start}",
+      "about": "прорези со скруглёнными концами, равномерно по дуге, длиной к центру: ширина, длина, сколько, радиус центров, угол дуги, угол первой"
+    },
+    "bent_pipe_half": {
+      "step": "elbow name={name} d={d} t={t} r={r} angle={angle} half",
+      "about": "половина колена трубы (разрез по плоскости гиба): наружный диаметр, стенка, радиус гиба по оси, угол"
+    },
+    "bent_pipe": {
+      "step": "elbow name={name} d={d} t={t} r={r} angle={angle}",
+      "about": "колено трубы целиком"
+    }
+  }
+}

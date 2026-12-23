@@ -1,0 +1,252 @@
+@ qw_model.php
+F1 qw_cfg out:str -> map ; настройки модели из базы знаний (ds_config в out/ds.sqlite)
+  m = {}
+  for r in db_query(db_open(out + "/ds.sqlite"), "SELECT k, v FROM ds_config", []) { m[str(r["k"])] = json_decode(str(r["v"])) }
+  return m
+F2 qw_load out:str -> map ; знания в память один раз: части с нейронами — список строк байтов BF16 (раскрываются при работе), значения без входов (нормы, сдвиги) — числа; голова словаря общая с вложениями при tie_word_embeddings
+  d = db_open(out + "/ds.sqlite")
+  w = {}
+  for p in db_query(d, "SELECT name, neurons, db FROM ds_part", []) {
+  b = db_open(out + "/" + str(p["db"]))
+  name = str(p["name"])
+  if int(p["neurons"]) > 0 {
+  rows = []
+  for r in db_query(b, "SELECT w FROM ds_neuron WHERE part = ? ORDER BY idx", [name]) { rows.push(str(r["w"])) }
+  w[name] = rows
+  } else {
+  for r in db_query(b, "SELECT data FROM ds_value WHERE name = ?", [name]) { w[name] = bf16_floats(str(r["data"])) }
+  }
+  }
+  if !w.has("lm_head") { w["lm_head"] = w["model.embed_tokens"] }
+  return w
+F3 qw_mv rows:list x:list -> list ; работа нейронов части: строка BF16 → числа, y[i] = Σ_j w[i][j] · x[j]
+  y = []
+  n = x.len
+  for row in rows {
+  wr = bf16_floats(row)
+  acc = 0.0
+  for j in 0..n { acc += wr[j] * x[j] }
+  y.push(acc)
+  }
+  return y
+F4 qw_rms x:list g:list eps:float -> list ; нормировка RMS
+  ss = 0.0
+  for v in x { ss += v * v }
+  r = 1.0 / sqrt(ss / x.len + eps)
+  y = []
+  for i in 0..x.len { y.push(x[i] * r * g[i]) }
+  return y
+F5 qw_addb x:list b:list -> list ; сдвиг (bias) к выходу нейронов
+  y = []
+  for i in 0..x.len { y.push(x[i] + b[i]) }
+  return y
+F6 qw_rope v:list pos:int hd:int theta:float -> list ; поворот половинами в каждой голове: пара (i, i + hd/2) на угол pos · theta^(-2i/hd)
+  y = v
+  half = hd // 2
+  for h in 0..v.len // hd {
+  base = h * hd
+  for i in 0..half {
+  ang = pos * exp(0.0 - log(theta) * 2.0 * float(i) / float(hd))
+  a = v[base + i]
+  b = v[base + i + half]
+  y[base + i] = a * cos(ang) - b * sin(ang)
+  y[base + i + half] = b * cos(ang) + a * sin(ang)
+  }
+  }
+  return y
+F7 qw_attn q:list kc:list vc:list nh:int nkv:int hd:int -> list ; внимание GQA: голова запроса h смотрит в голову ключей h / (nh / nkv); сходство / sqrt(hd), softmax по прошлым местам, смесь значений
+  rep = nh // nkv
+  sc = 1.0 / sqrt(float(hd))
+  res = []
+  for h in 0..nh {
+  kb = (h // rep) * hd
+  ws = []
+  top = -1000000000.0
+  for t in 0..kc.len {
+  d = 0.0
+  for j in 0..hd { d += q[h * hd + j] * kc[t][kb + j] }
+  ws.push(d * sc)
+  top = max(top, d * sc)
+  }
+  z = 0.0
+  for t in 0..ws.len {
+  ws[t] = exp(ws[t] - top)
+  z += ws[t]
+  }
+  for j in 0..hd {
+  acc = 0.0
+  for t in 0..ws.len { acc += ws[t] * vc[t][kb + j] }
+  res.push(acc / z)
+  }
+  }
+  return res
+F8 qw_add a:list b:list -> list ; поэлементная сумма (остаточная связь)
+  y = []
+  for i in 0..a.len { y.push(a[i] + b[i]) }
+  return y
+F9 qw_gate a:list b:list -> list ; SiLU(a) · b
+  y = []
+  for i in 0..a.len { y.push(a[i] / (1.0 + exp(0.0 - a[i])) * b[i]) }
+  return y
+F10 qw_pick lg:list seen:map pen:float -> int ; выбор слова детерминированно: штраф повтора (уже бывшие токены: счёт > 0 делится на pen, иначе умножается), затем наибольший счёт
+  best = -1
+  bv = 0.0
+  for i in 0..lg.len {
+  v = lg[i]
+  if F15(seen, i) {
+  if v > 0.0 {
+  v = v / pen
+  } else {
+  v = v * pen
+  }
+  }
+  if best < 0 or v > bv {
+  best = i
+  bv = v
+  }
+  }
+  return best
+F11 qw_sum xs:list -> float ; отпечаток данных — сумма чисел
+  s = 0.0
+  for v in xs { s += v }
+  return s
+F12 qw_run w:map c:map prompt:list steps:int trace:str -> list ; исполнение модели с листингом первого места: вложение, слои (норма; q k v со сдвигами; поворот q k; кэш; внимание; o; сложение; норма; gate up; SiLU; down; сложение), итоговая норма, голова словаря, выбор слова со штрафом повтора; стоп — eos
+  nl = int(c["num_hidden_layers"])
+  nh = int(c["num_attention_heads"])
+  nkv = int(c["num_key_value_heads"])
+  hd = int(c["hidden_size"]) // nh
+  eps = float(c["rms_norm_eps"])
+  theta = float(c["rope_theta"])
+  kc = []
+  vc = []
+  for l in 0..nl {
+  kc.push([])
+  vc.push([])
+  }
+  seen = {}
+  for t in prompt { seen[str(t)] = 1 }
+  res = []
+  lst = []
+  tok = int(prompt[0])
+  for pos in 0..prompt.len + steps {
+  x = bf16_floats(w["model.embed_tokens"][tok])
+  if pos == 0 { lst.push(["EMBED", -1, "x", "tok", "", "model.embed_tokens", F11(x)]) }
+  for l in 0..nl {
+  p = "model.layers." + str(l) + "."
+  h = F4(x, w[p + "input_layernorm.weight"], eps)
+  q = F6(F5(F3(w[p + "self_attn.q_proj"], h), w[p + "self_attn.q_proj.bias"]), pos, hd, theta)
+  k = F6(F5(F3(w[p + "self_attn.k_proj"], h), w[p + "self_attn.k_proj.bias"]), pos, hd, theta)
+  v = F5(F3(w[p + "self_attn.v_proj"], h), w[p + "self_attn.v_proj.bias"])
+  kc[l].push(k)
+  vc[l].push(v)
+  att = F7(q, kc[l], vc[l], nh, nkv, hd)
+  ao = F3(w[p + "self_attn.o_proj"], att)
+  x = F8(x, ao)
+  h2 = F4(x, w[p + "post_attention_layernorm.weight"], eps)
+  g = F3(w[p + "mlp.gate_proj"], h2)
+  u = F3(w[p + "mlp.up_proj"], h2)
+  hm = F9(g, u)
+  fo = F3(w[p + "mlp.down_proj"], hm)
+  x = F8(x, fo)
+  if pos == 0 {
+  lst.push(["RMS", l, "h", "x", "", p + "input_layernorm.weight", F11(h)])
+  lst.push(["MVB", l, "q", "h", "", p + "self_attn.q_proj", F11(q)])
+  lst.push(["MVB", l, "k", "h", "", p + "self_attn.k_proj", F11(k)])
+  lst.push(["MVB", l, "v", "h", "", p + "self_attn.v_proj", F11(v)])
+  lst.push(["ROPE", l, "q", "q", "", "", F11(q)])
+  lst.push(["ROPE", l, "k", "k", "", "", F11(k)])
+  lst.push(["KV", l, "cache", "k", "v", "", 0.0])
+  lst.push(["ATTN", l, "att", "q", "cache", "", F11(att)])
+  lst.push(["MV", l, "ao", "att", "", p + "self_attn.o_proj", F11(ao)])
+  lst.push(["ADD", l, "x", "x", "ao", "", 0.0])
+  lst.push(["RMS", l, "h2", "x", "", p + "post_attention_layernorm.weight", F11(h2)])
+  lst.push(["MV", l, "g", "h2", "", p + "mlp.gate_proj", F11(g)])
+  lst.push(["MV", l, "u", "h2", "", p + "mlp.up_proj", F11(u)])
+  lst.push(["GATE", l, "hm", "g", "u", "", F11(hm)])
+  lst.push(["MV", l, "fo", "hm", "", p + "mlp.down_proj", F11(fo)])
+  lst.push(["ADD", l, "x", "x", "fo", "", F11(x)])
+  }
+  }
+  if pos >= prompt.len - 1 {
+  xf = F4(x, w["model.norm.weight"], eps)
+  lg = F3(w["lm_head"], xf)
+  tok = F10(lg, seen, 1.1)
+  if pos == prompt.len - 1 and trace != "" {
+  lst.push(["RMS", -1, "xf", "x", "", "model.norm.weight", F11(xf)])
+  lst.push(["MV", -1, "logits", "xf", "", "lm_head", F11(lg)])
+  lst.push(["PICK", -1, "tok", "logits", "", "", 0.0])
+  }
+  res.push(tok)
+  seen[str(tok)] = 1
+  if tok == 151645 or tok == 151643 { break }
+  } else {
+  tok = int(prompt[pos + 1])
+  }
+  }
+  if trace != "" {
+  tdb = db_open(trace)
+  db_exec(tdb, "CREATE TABLE IF NOT EXISTS qw_trace (step INTEGER PRIMARY KEY, layer INTEGER, op TEXT, dst TEXT, src TEXT, src2 TEXT, part TEXT, sum REAL)", [])
+  db_exec(tdb, "BEGIN", [])
+  db_exec(tdb, "DELETE FROM qw_trace", [])
+  for i in 0..lst.len { db_exec(tdb, "INSERT INTO qw_trace (step, layer, op, dst, src, src2, part, sum) VALUES (?, ?, ?, ?, ?, ?, ?, ?)", [i + 1, lst[i][1], lst[i][0], lst[i][2], lst[i][3], lst[i][4], lst[i][5], lst[i][6]]) }
+  db_exec(tdb, "COMMIT", [])
+  }
+  return res
+F13 qw_fold trace:str -> str ; декомпиляция листинга: части layers.N.* → layers.{L}.*; одинаковые блоки слоёв → один блок в цикле; программа qw_program (до слоёв, слой, после)
+  d = db_open(trace)
+  db_exec(d, "CREATE TABLE IF NOT EXISTS qw_program (seq INTEGER PRIMARY KEY, scope TEXT, op TEXT, dst TEXT, src TEXT, src2 TEXT, part TEXT)", [])
+  db_exec(d, "DELETE FROM qw_program", [])
+  blocks = {}
+  for r in db_query(d, "SELECT layer, op, dst, src, src2, part FROM qw_trace WHERE layer >= 0 ORDER BY step", []) {
+  key = str(r["layer"])
+  line = str(r["op"]) + "|" + str(r["dst"]) + "|" + str(r["src"]) + "|" + str(r["src2"]) + "|" + str(r["part"]).replace("model.layers." + key + ".", "model.layers.{L}.")
+  if !blocks.has(key) { blocks[key] = [] }
+  blocks[key].push(line)
+  }
+  ref = ""
+  same = 0
+  diff = 0
+  for k in blocks.keys() {
+  sig = blocks[k].join("\n")
+  if ref == "" { ref = sig }
+  if sig == ref {
+  same += 1
+  } else {
+  diff += 1
+  }
+  }
+  seq = 0
+  for r in db_query(d, "SELECT step, op, dst, src, src2, part FROM qw_trace WHERE layer = -1 ORDER BY step", []) {
+  seq += 1
+  scope = "post"
+  if int(r["step"]) == 1 { scope = "pre" }
+  if scope == "post" and seq == 2 {
+  for line in ref.split("\n") {
+  f = line.split("|")
+  db_exec(d, "INSERT INTO qw_program (seq, scope, op, dst, src, src2, part) VALUES (?, 'layer', ?, ?, ?, ?, ?)", [seq, f[0], f[1], f[2], f[3], f[4]])
+  seq += 1
+  }
+  }
+  db_exec(d, "INSERT INTO qw_program (seq, scope, op, dst, src, src2, part) VALUES (?, ?, ?, ?, ?, ?, ?)", [seq, scope, str(r["op"]), str(r["dst"]), str(r["src"]), str(r["src2"]), str(r["part"])])
+  }
+  return "одинаковых блоков слоёв: " + str(same) + ", отличных: " + str(diff) + ", команд программы: " + str(seq)
+F14 qw_codegen trace:str tpl:str file:str -> int ; PHP из программы по шаблонам (команда → строка кода; {dst} {src} {src2} {part}, {L} → $l)
+  d = db_open(trace)
+  tp = {}
+  for r in db_query(db_open(tpl), "SELECT op, php FROM qw_template", []) { tp[str(r["op"])] = str(r["php"]) }
+  code = str(tp["__head"]) + "\n"
+  n = 0
+  scope = "pre"
+  for r in db_query(d, "SELECT scope, op, dst, src, src2, part FROM qw_program ORDER BY seq", []) {
+  sc = str(r["scope"])
+  if sc != scope and sc == "layer" { code += str(tp["__layer_open"]) + "\n" }
+  if sc != scope and sc == "post" { code += str(tp["__layer_close"]) + str(tp["__post_open"]) + "\n" }
+  scope = sc
+  code += "            " + str(tp[str(r["op"])]).replace("{dst}", str(r["dst"])).replace("{src}", str(r["src"])).replace("{src2}", str(r["src2"])).replace("{part}", str(r["part"]).replace("{L}", "$l")) + "\n"
+  n += 1
+  }
+  code += str(tp["__tail"]) + "\n"
+  write_bytes(file, code)
+  return n
+F15 qw_seen seen:map t:int -> bool ; токен уже был в тексте
+  return seen.has(str(t))

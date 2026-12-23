@@ -1,0 +1,34 @@
+@ self_fold.php
+F1 fd_norm line:str -> str ; строка тела шифра без отступов и с обобщёнными именами в кавычках (строки — как есть), пустые и короткие — пусто
+  t = line.trim()
+  if t.len < 25 or regex_find("^(F[0-9]+|T |@|A |[}]|return [{][}]$)", t) != "" { return "" }
+  return t
+F2 fd_scan dir:str min:int out:str -> str ; свёртка библиотеки (план 93, 2.7; по образцу DreamCoder: сон находит частые куски решений): одинаковые строки тел шифров в нескольких файлах — кандидаты в общие функции; отчёт по убыванию числа файлов
+  files = list_dir(dir)
+  cnt = {}
+  where = {}
+  for f in files {
+  if regex_find("[.]cipher$", str(f)) != "" {
+  seen = {}
+  for l in read_text(dir + "/" + str(f)).split("\n") {
+  k = F1(str(l))
+  if k != "" and !seen.has(k) {
+  seen[k] = 1
+  cnt[k] = int(cnt.get_or(k, 0)) + 1
+  where[k] = str(where.get_or(k, "")) + " " + str(f)
+  }
+  }
+  }
+  }
+  rows = []
+  for k in cnt.keys() {
+  if int(cnt[k]) >= min {
+  c = str(cnt[k])
+  if int(cnt[k]) < 10 { c = "0" + c }
+  rows.push(c + "\t" + k + "\t" + str(where[k]).trim())
+  }
+  }
+  rows.sort()
+  rows.reverse()
+  write_text(out, "файлов\tстрока\tгде\n" + rows.join("\n") + "\n")
+  return "кандидатов в общие функции: " + str(rows.len)

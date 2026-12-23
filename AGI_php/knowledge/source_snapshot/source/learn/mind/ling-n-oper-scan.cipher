@@ -1,0 +1,21 @@
+@ mind_ling_n_oper_scan.php
+A ln_oper_context
+A ln_oper_phrase_context
+
+F1 ln_oper_scan d:any unit:map -> map ; единый оперативный проход реплики по словам и устойчивым выражениям
+  words = ln_oper_context(d, unit)
+  phrases = ln_oper_phrase_context(d, unit)
+  code = []
+  for row in words.get_or("code", []) { code.push(str(row)) }
+  for row in phrases.get_or("code", []) { code.push(str(row)) }
+  session = str(unit.get_or("session", "")).trim()
+  return {session: session, words: words.get_or("words", []), phrases: phrases.get_or("phrases", []), code: code}
+; Examples: F1(db, {text: "Кафтан: как с гуся вода", session: "s1", label: "s1"}) = {session: "s1", words: [], phrases: [], code: []}
+; Examples: F1(db, {text: "Без труда не вытащишь и рыбку из пруда", session: "s2", label: "s1"}) = {session: "s2", phrases: []}
+
+F2 m_ln_oper_scan ctx:map -> map ; разговорный вход единого оперативного слоя для текущей реплики
+  dbp = str(ctx.get_or("db", ""))
+  if dbp == "" { return {} }
+  d = db_open(dbp)
+  unit = {kind: "sentence", text: str(ctx.get_or("text", "")), session: str(ctx.get_or("session", "")), label: str(ctx.get_or("label", "s1"))}
+  return ln_oper_scan(d, unit)

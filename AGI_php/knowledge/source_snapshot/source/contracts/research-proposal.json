@@ -1,0 +1,43 @@
+{
+  "name": "research-proposal",
+  "version": 1,
+  "provider": "RitaSourceGateway::proposal",
+  "area": "исследование",
+  "consumers": ["ResearchPort", "RitaEntityModelBuilder"],
+  "about": "Предложение внешней модели model-proposal/1: ответ Алисы, Luna или другой разрешённой модели с провайдером, версией, отпечатками запроса и сырого ответа, израсходованным бюджетом и числом повторов. Всегда origin_kind=model_proposal и trusted=false — предложение, не доказательство; знак поддержки понижен до уточнения, прямая запись в картину мира запрещена. Отказ вызова (бюджет, повторы) возвращается тем же пакетом с ok=false и именованным кодом. Носители — rita_research_model_call, rita_research_evidence, rita_research_claim_evidence.",
+  "shape": {
+    "type": "object",
+    "fields": {
+      "schema": {"type": "string"},
+      "ok": {"type": "bool"},
+      "code": {"type": "string"},
+      "provider": {"type": "string"},
+      "model": {"type": "string"},
+      "model_version": {"type": "string"},
+      "package_id": {"type": "string"},
+      "call_id": {"type": "string"},
+      "source_id": {"type": "string"},
+      "evidence_id": {"type": "string"},
+      "origin_kind": {"type": "enum", "values": ["model_proposal"]},
+      "trusted": {"type": "bool"},
+      "quarantine_status": {"type": "enum", "values": ["clean", "quarantined", "rejected"]},
+      "threats": {"type": "list", "items": {"type": "string"}},
+      "claims": {"type": "list", "items": {"type": "object", "fields": {
+        "claim_id": {"type": "string"},
+        "subject": {"type": "string"},
+        "predicate": {"type": "string"},
+        "sign": {"type": "enum", "values": ["support", "refute", "context"]},
+        "source_id": {"type": "string"},
+        "quote": {"type": "string"}
+      }}},
+      "budget": {"type": "object", "fields": {
+        "cost": {"type": "number"},
+        "tokens": {"type": "int"},
+        "time_s": {"type": "int"},
+        "attempts": {"type": "int"}
+      }},
+      "detail": {"type": "object", "fields": {}}
+    },
+    "optional": ["code", "detail"]
+  }
+}

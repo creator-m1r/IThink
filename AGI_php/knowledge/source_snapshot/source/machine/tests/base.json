@@ -1,0 +1,888 @@
+{
+ "format": "rita-machine-tests/1",
+ "note": "Проверочный набор минимальной машины: одинаков для PHP, JavaScript и будущего интерпретатора на C.",
+ "memory": {
+  "rita_lemma": {
+   "болт": {
+    "stem": "болт",
+    "paradigm": "noun_m"
+   },
+   "плита": {
+    "stem": "плит",
+    "paradigm": "noun_f"
+   },
+   "шуруп": {
+    "stem": "шуруп",
+    "paradigm": "noun_x"
+   }
+  },
+  "rita_ending": {
+   "noun_f/gen_pl": {
+    "paradigm": "noun_f",
+    "gram": "gen_pl",
+    "ending": ""
+   },
+   "noun_f/gen_sg": {
+    "paradigm": "noun_f",
+    "gram": "gen_sg",
+    "ending": "ы"
+   },
+   "noun_f/nom_sg": {
+    "paradigm": "noun_f",
+    "gram": "nom_sg",
+    "ending": "а"
+   },
+   "noun_m/gen_pl": {
+    "paradigm": "noun_m",
+    "gram": "gen_pl",
+    "ending": "ов"
+   },
+   "noun_m/gen_sg": {
+    "paradigm": "noun_m",
+    "gram": "gen_sg",
+    "ending": "а"
+   },
+   "noun_m/nom_sg": {
+    "paradigm": "noun_m",
+    "gram": "nom_sg",
+    "ending": ""
+   },
+   "noun_m_soft/gen_sg": {
+    "paradigm": "noun_m_soft",
+    "gram": "gen_sg",
+    "ending": "я"
+   }
+  },
+  "rita_wm": {
+   "s1/x": {
+    "value": null
+   }
+  }
+ },
+ "programs": [
+  "prog t.ops 1 ; строки, списки и запись результатов\nkind test\nin   s:str\nout  n:int first:int tail:str joined:list starts:int ch:str\nreads -\nwrites -\nbudget 100 200\n        len    n s\n        char   first s 0\n        slice  tail s 1 n\n        push   r1 [] \"а\"\n        push   r1 r1 \"б\"\n        concat joined r1 r1\n        starts starts s \"Ри\"\n        chr    ch 1105            ; «ё»\n        emit   word tail\n        emit   count n\n        ret\n",
+  "prog t.type 1\nkind test\nin   -\nout  r:int\nreads -\nwrites -\nbudget 10 10\n        add    r \"a\" 1\n",
+  "prog t.range 1\nkind test\nin   -\nout  r:int\nreads -\nwrites -\nbudget 10 10\n        add    r 9007199254740991 1\n",
+  "prog t.mulrange 1\nkind test\nin   -\nout  r:int\nreads -\nwrites -\nbudget 10 10\n        mul    r 4294967296 4294967296\n",
+  "prog t.divmod 1 ; целое деление и остаток к нулю, как в PHP intdiv и %\nkind test\nin   a:int b:int\nout  q:int m:int\nreads -\nwrites -\nbudget 10 10\n        div    q a b\n        mod    m a b\n",
+  "prog t.forever 1\nkind test\nin   -\nout  -\nreads -\nwrites -\nbudget 50 4\nloop:   jmp    loop\n",
+  "prog t.grow 1 ; строка растёт, пока не кончится бюджет ячеек\nkind test\nin   -\nout  s:str\nreads -\nwrites -\nbudget 1000 20\n        mov    s \"\"\nloop:   concat s s \"ab\"\n        jmp    loop\n",
+  "prog t.call_else 1 ; ошибка вызванной программы ведёт на else, код — в err\nkind test\nin   a:int b:int\nout  r:int code:str\nreads -\nwrites -\nbudget 1000 32\n        call   math.mod a b -> r else bad\n        mov    code \"ok\"\n        ret\nbad:    mov    code err\n        ret\n",
+  "prog t.call_type 1\nkind test\nin   -\nout  code:str\nreads -\nwrites -\nbudget 100 32\n        call   math.mod \"семь\" 3 -> r1 else bad\n        mov    code \"ok\"\n        ret\nbad:    mov    code err\n",
+  "prog t.deep 1 ; бесконечная рекурсия: на глубине 64 вызов уходит на else\nkind test\nin   -\nout  -\nreads -\nwrites -\nbudget 100000 32\n        call   t.deep -> else bad\n        ret\nbad:    ret\n",
+  "prog t.callee_budget 1 ; у вызванной программы свой бюджет шагов\nkind test\nin   -\nout  -\nreads -\nwrites -\nbudget 1000 32\n        call   t.forever -> else bad\n        ret\nbad:    ret\n",
+  "prog t.halt 1\nkind test\nin   -\nout  r:int\nreads -\nwrites -\nbudget 100 8\n        mov    r 1\n        call   t.halt_inner -> else bad\n        mov    r 2\n        ret\nbad:    mov    r 3\n",
+  "prog t.halt_inner 1\nkind test\nin   -\nout  -\nreads -\nwrites -\nbudget 10 8\n        halt\n",
+  "prog t.ask 1\nkind test\nin   -\nout  h:int\nreads -\nwrites -\nbudget 20 16\n        ask    h \"Какая высота?\"\n        add    h h 0\n",
+  "prog t.store 1 ; запись в рабочую память\nkind test\nin   key:str v:int\nout  back:int\nreads rita_wm\nwrites rita_wm\nbudget 50 16\n        find   r1 rita_wm key\n        cmp    r1 nil\n        jnz    have\n        fail   \"no_row\"\nhave:   store  r1.value v\n        load   back r1.value\n",
+  "prog t.store_denied 1\nkind test\nin   -\nout  -\nreads rita_lemma\nwrites -\nbudget 20 16\n        find   r1 rita_lemma \"болт\"\n        store  r1.stem \"x\"\n",
+  "prog t.load_nil 1\nkind test\nin   -\nout  r:any\nreads rita_lemma\nwrites -\nbudget 20 16\n        find   r1 rita_lemma \"нет-такого\"\n        load   r r1.stem\n",
+  "prog t.link 1\nkind test\nin   -\nout  -\nreads -\nwrites -\nbudget 20 8\n        call   no.such -> else bad\nbad:    ret\n",
+  "prog t.scan 1\nkind test\nin   p:str\nout  refs:list n:int\nreads rita_ending\nwrites -\nbudget 20 64\n        scan   refs rita_ending paradigm p\n        len    n refs\n",
+  "prog t.cmp 1 ; сравнение строк по кодовым точкам и равенство списков\nkind test\nin   a:any b:any\nout  r:int\nreads -\nwrites -\nbudget 20 64\n        mov    r 0\n        cmp    a b\n        jz     eq\n        jlt    lt\n        mov    r 1\n        ret\nlt:     mov    r -1\n        ret\neq:     mov    r 0\n",
+  "prog t.callee_budget2 1 ; вызывающая сама на пределе: исчерпание бюджета не спасает else\nkind test\nin   -\nout  -\nreads -\nwrites -\nbudget 30 8\n        call   t.forever -> else bad\n        ret\nbad:    ret\n"
+ ],
+ "cases": [
+  {
+   "id": "mod_7_3",
+   "prog": "math.mod",
+   "input": {
+    "a": 7,
+    "b": 3
+   },
+   "expect": {
+    "status": "ok",
+    "outputs": {
+     "r": 1
+    },
+    "steps": 14,
+    "cells": 3
+   }
+  },
+  {
+   "id": "mod_b0",
+   "prog": "math.mod",
+   "input": {
+    "a": 7,
+    "b": 0
+   },
+   "expect": {
+    "status": "fail",
+    "error": {
+     "code": "b_not_positive",
+     "n": 3
+    },
+    "steps": 3
+   }
+  },
+  {
+   "id": "count_form_1",
+   "prog": "speak.count_form",
+   "input": {
+    "n": 1
+   },
+   "expect": {
+    "status": "ok",
+    "outputs": {
+     "gram": "nom_sg"
+    },
+    "steps": 10,
+    "cells": 10
+   }
+  },
+  {
+   "id": "count_form_neg5",
+   "prog": "speak.count_form",
+   "input": {
+    "n": -5
+   },
+   "expect": {
+    "status": "ok",
+    "outputs": {
+     "gram": "gen_pl"
+    }
+   }
+  },
+  {
+   "id": "count_noun_5",
+   "prog": "speak.count_noun",
+   "input": {
+    "n": 5,
+    "lemma": "болт"
+   },
+   "expect": {
+    "status": "ok",
+    "outputs": {
+     "text": "5 болтов"
+    }
+   }
+  },
+  {
+   "id": "count_noun_21",
+   "prog": "speak.count_noun",
+   "input": {
+    "n": 21,
+    "lemma": "болт"
+   },
+   "expect": {
+    "status": "ok",
+    "outputs": {
+     "text": "21 болт"
+    }
+   }
+  },
+  {
+   "id": "count_noun_2f",
+   "prog": "speak.count_noun",
+   "input": {
+    "n": 2,
+    "lemma": "плита"
+   },
+   "expect": {
+    "status": "ok",
+    "outputs": {
+     "text": "2 плиты"
+    }
+   }
+  },
+  {
+   "id": "count_noun_12f",
+   "prog": "speak.count_noun",
+   "input": {
+    "n": 12,
+    "lemma": "плита"
+   },
+   "expect": {
+    "status": "ok",
+    "outputs": {
+     "text": "12 плит"
+    }
+   }
+  },
+  {
+   "id": "count_noun_unknown",
+   "prog": "speak.count_noun",
+   "input": {
+    "n": 3,
+    "lemma": "гайка"
+   },
+   "expect": {
+    "status": "fail",
+    "error": {
+     "code": "unknown_lemma"
+    }
+   }
+  },
+  {
+   "id": "count_noun_no_ending",
+   "prog": "speak.count_noun",
+   "input": {
+    "n": 3,
+    "lemma": "шуруп"
+   },
+   "expect": {
+    "status": "fail",
+    "error": {
+     "code": "no_ending"
+    }
+   }
+  },
+  {
+   "id": "split_bolta",
+   "prog": "word.split_ending",
+   "input": {
+    "form": "болта",
+    "paradigm": "noun_m"
+   },
+   "expect": {
+    "status": "ok",
+    "outputs": {
+     "stem": "болт",
+     "gram": "gen_sg"
+    }
+   }
+  },
+  {
+   "id": "split_boltov",
+   "prog": "word.split_ending",
+   "input": {
+    "form": "болтов",
+    "paradigm": "noun_m"
+   },
+   "expect": {
+    "status": "ok",
+    "outputs": {
+     "stem": "болт",
+     "gram": "gen_pl"
+    }
+   }
+  },
+  {
+   "id": "split_bolt",
+   "prog": "word.split_ending",
+   "input": {
+    "form": "болт",
+    "paradigm": "noun_m"
+   },
+   "expect": {
+    "status": "ok",
+    "outputs": {
+     "stem": "болт",
+     "gram": "nom_sg"
+    }
+   }
+  },
+  {
+   "id": "split_plity",
+   "prog": "word.split_ending",
+   "input": {
+    "form": "плиты",
+    "paradigm": "noun_f"
+   },
+   "expect": {
+    "status": "ok",
+    "outputs": {
+     "stem": "плит",
+     "gram": "gen_sg"
+    }
+   }
+  },
+  {
+   "id": "split_none",
+   "prog": "word.split_ending",
+   "input": {
+    "form": "плиту",
+    "paradigm": "noun_x"
+   },
+   "expect": {
+    "status": "fail",
+    "error": {
+     "code": "no_ending"
+    }
+   }
+  },
+  {
+   "id": "ops",
+   "prog": "t.ops",
+   "input": {
+    "s": "Рита"
+   },
+   "expect": {
+    "status": "ok",
+    "outputs": {
+     "n": 4,
+     "first": 1056,
+     "tail": "ита",
+     "joined": [
+      "а",
+      "б",
+      "а",
+      "б"
+     ],
+     "starts": 1,
+     "ch": "ё"
+    },
+    "emitted": [
+     {
+      "kind": "word",
+      "value": "ита"
+     },
+     {
+      "kind": "count",
+      "value": 4
+     }
+    ]
+   }
+  },
+  {
+   "id": "ops_astral",
+   "prog": "t.ops",
+   "input": {
+    "s": "😀a"
+   },
+   "expect": {
+    "status": "ok",
+    "outputs": {
+     "n": 2,
+     "first": 128512,
+     "tail": "a"
+    }
+   }
+  },
+  {
+   "id": "type",
+   "prog": "t.type",
+   "input": {},
+   "expect": {
+    "status": "fail",
+    "error": {
+     "code": "E_TYPE",
+     "n": 1,
+     "op": "add"
+    },
+    "steps": 1
+   }
+  },
+  {
+   "id": "range",
+   "prog": "t.range",
+   "input": {},
+   "expect": {
+    "status": "fail",
+    "error": {
+     "code": "E_RANGE"
+    }
+   }
+  },
+  {
+   "id": "mulrange",
+   "prog": "t.mulrange",
+   "input": {},
+   "expect": {
+    "status": "fail",
+    "error": {
+     "code": "E_RANGE"
+    }
+   }
+  },
+  {
+   "id": "divmod_neg",
+   "prog": "t.divmod",
+   "input": {
+    "a": -7,
+    "b": 2
+   },
+   "expect": {
+    "status": "ok",
+    "outputs": {
+     "q": -3,
+     "m": -1
+    }
+   }
+  },
+  {
+   "id": "divmod_zero",
+   "prog": "t.divmod",
+   "input": {
+    "a": 7,
+    "b": 0
+   },
+   "expect": {
+    "status": "fail",
+    "error": {
+     "code": "E_DIV0"
+    }
+   }
+  },
+  {
+   "id": "forever",
+   "prog": "t.forever",
+   "input": {},
+   "expect": {
+    "status": "partial",
+    "error": {
+     "code": "E_BUDGET",
+     "n": 1
+    },
+    "steps": 50
+   }
+  },
+  {
+   "id": "forever_max",
+   "prog": "t.forever",
+   "input": {},
+   "expect": {
+    "status": "partial",
+    "error": {
+     "code": "E_BUDGET"
+    },
+    "steps": 7
+   },
+   "opts": {
+    "maxSteps": 7
+   }
+  },
+  {
+   "id": "grow",
+   "prog": "t.grow",
+   "input": {},
+   "expect": {
+    "status": "partial",
+    "error": {
+     "code": "E_BUDGET",
+     "op": "concat"
+    }
+   }
+  },
+  {
+   "id": "call_else_ok",
+   "prog": "t.call_else",
+   "input": {
+    "a": 7,
+    "b": 3
+   },
+   "expect": {
+    "status": "ok",
+    "outputs": {
+     "r": 1,
+     "code": "ok"
+    }
+   }
+  },
+  {
+   "id": "call_else_fail",
+   "prog": "t.call_else",
+   "input": {
+    "a": 7,
+    "b": 0
+   },
+   "expect": {
+    "status": "ok",
+    "outputs": {
+     "r": null,
+     "code": "b_not_positive"
+    }
+   }
+  },
+  {
+   "id": "call_type",
+   "prog": "t.call_type",
+   "input": {},
+   "expect": {
+    "status": "ok",
+    "outputs": {
+     "code": "E_TYPE"
+    },
+    "steps": 2
+   }
+  },
+  {
+   "id": "deep",
+   "prog": "t.deep",
+   "input": {},
+   "expect": {
+    "status": "ok",
+    "steps": 128
+   }
+  },
+  {
+   "id": "callee_budget",
+   "prog": "t.callee_budget",
+   "input": {},
+   "expect": {
+    "status": "ok",
+    "steps": 52
+   }
+  },
+  {
+   "id": "halt",
+   "prog": "t.halt",
+   "input": {},
+   "expect": {
+    "status": "ok",
+    "outputs": {
+     "r": 1
+    },
+    "steps": 3
+   }
+  },
+  {
+   "id": "ask",
+   "prog": "t.ask",
+   "input": {},
+   "expect": {
+    "status": "ask",
+    "question": "Какая высота?",
+    "steps": 1
+   }
+  },
+  {
+   "id": "ask_answered",
+   "prog": "t.ask",
+   "input": {},
+   "expect": {
+    "status": "ok",
+    "outputs": {
+     "h": 750
+    },
+    "steps": 2
+   },
+   "opts": {
+    "answers": {
+     "Какая высота?": 750
+    }
+   }
+  },
+  {
+   "id": "store",
+   "prog": "t.store",
+   "input": {
+    "key": "s1/x",
+    "v": 42
+   },
+   "expect": {
+    "status": "ok",
+    "outputs": {
+     "back": 42
+    }
+   },
+   "memoryAfter": true
+  },
+  {
+   "id": "store_no_row",
+   "prog": "t.store",
+   "input": {
+    "key": "s1/y",
+    "v": 1
+   },
+   "expect": {
+    "status": "fail",
+    "error": {
+     "code": "no_row"
+    }
+   }
+  },
+  {
+   "id": "store_denied",
+   "prog": "t.store_denied",
+   "input": {},
+   "expect": {
+    "status": "fail",
+    "error": {
+     "code": "E_ADDR",
+     "n": 2
+    }
+   }
+  },
+  {
+   "id": "load_nil",
+   "prog": "t.load_nil",
+   "input": {},
+   "expect": {
+    "status": "fail",
+    "error": {
+     "code": "E_TYPE",
+     "op": "load"
+    }
+   }
+  },
+  {
+   "id": "link",
+   "prog": "t.link",
+   "input": {},
+   "expect": {
+    "status": "fail",
+    "error": {
+     "code": "E_LINK"
+    },
+    "steps": 0
+   }
+  },
+  {
+   "id": "no_prog",
+   "prog": "no.prog",
+   "input": {},
+   "expect": {
+    "status": "fail",
+    "error": {
+     "code": "E_LINK"
+    }
+   }
+  },
+  {
+   "id": "input_missing",
+   "prog": "math.mod",
+   "input": {
+    "a": 1
+   },
+   "expect": {
+    "status": "fail",
+    "error": {
+     "code": "E_INPUT"
+    },
+    "steps": 0
+   }
+  },
+  {
+   "id": "input_extra",
+   "prog": "math.mod",
+   "input": {
+    "a": 1,
+    "b": 2,
+    "c": 3
+   },
+   "expect": {
+    "status": "fail",
+    "error": {
+     "code": "E_INPUT"
+    }
+   }
+  },
+  {
+   "id": "input_type",
+   "prog": "math.mod",
+   "input": {
+    "a": "1",
+    "b": 2
+   },
+   "expect": {
+    "status": "fail",
+    "error": {
+     "code": "E_INPUT"
+    }
+   }
+  },
+  {
+   "id": "input_float_int",
+   "prog": "math.mod",
+   "input": {
+    "a": 7.0,
+    "b": 3
+   },
+   "expect": {
+    "status": "ok",
+    "outputs": {
+     "r": 1
+    }
+   }
+  },
+  {
+   "id": "scan_noun_m",
+   "prog": "t.scan",
+   "input": {
+    "p": "noun_m"
+   },
+   "expect": {
+    "status": "ok",
+    "outputs": {
+     "n": 4,
+     "refs": [
+      {
+       "ref": "rita_ending:noun_m/gen_pl"
+      },
+      {
+       "ref": "rita_ending:noun_m/gen_sg"
+      },
+      {
+       "ref": "rita_ending:noun_m/nom_sg"
+      },
+      {
+       "ref": "rita_ending:noun_m_soft/gen_sg"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "cmp_str",
+   "prog": "t.cmp",
+   "input": {
+    "a": "ёж",
+    "b": "яма"
+   },
+   "expect": {
+    "status": "ok",
+    "outputs": {
+     "r": 1
+    }
+   }
+  },
+  {
+   "id": "cmp_astral",
+   "prog": "t.cmp",
+   "input": {
+    "a": "￿",
+    "b": "😀"
+   },
+   "expect": {
+    "status": "ok",
+    "outputs": {
+     "r": -1
+    }
+   }
+  },
+  {
+   "id": "cmp_list_eq",
+   "prog": "t.cmp",
+   "input": {
+    "a": [
+     1,
+     "a",
+     [
+      2
+     ]
+    ],
+    "b": [
+     1,
+     "a",
+     [
+      2
+     ]
+    ]
+   },
+   "expect": {
+    "status": "ok",
+    "outputs": {
+     "r": 0
+    }
+   }
+  },
+  {
+   "id": "cmp_mixed",
+   "prog": "t.cmp",
+   "input": {
+    "a": 1,
+    "b": "1"
+   },
+   "expect": {
+    "status": "ok",
+    "outputs": {
+     "r": 1
+    }
+   }
+  },
+  {
+   "id": "trace",
+   "prog": "math.gcd",
+   "input": {
+    "a": 12,
+    "b": 8
+   },
+   "expect": {
+    "status": "ok",
+    "outputs": {
+     "g": 4
+    }
+   },
+   "opts": {
+    "trace": true
+   }
+  },
+  {
+   "id": "math_mul",
+   "prog": "math.mul",
+   "input": {
+    "a": 123,
+    "b": 45
+   },
+   "expect": {
+    "status": "ok",
+    "outputs": {
+     "r": 5535
+    }
+   }
+  },
+  {
+   "id": "math_div",
+   "prog": "math.div",
+   "input": {
+    "a": 1000,
+    "b": 7
+   },
+   "expect": {
+    "status": "ok",
+    "outputs": {
+     "q": 142
+    }
+   }
+  },
+  {
+   "id": "math_tostr",
+   "prog": "math.tostr",
+   "input": {
+    "v": 9007199254740991
+   },
+   "expect": {
+    "status": "ok",
+    "outputs": {
+     "s": "9007199254740991"
+    }
+   }
+  },
+  {
+   "id": "math_gcd",
+   "prog": "math.gcd",
+   "input": {
+    "a": 1071,
+    "b": 462
+   },
+   "expect": {
+    "status": "ok",
+    "outputs": {
+     "g": 21
+    }
+   }
+  },
+  {
+   "id": "callee_budget_global",
+   "prog": "t.callee_budget2",
+   "input": {},
+   "expect": {
+    "status": "partial",
+    "error": {
+     "code": "E_BUDGET",
+     "prog": "t.forever@1"
+    },
+    "steps": 30
+   }
+  }
+ ],
+ "rejects": {
+  "unknown_op": "prog x.a 1\nin -\nout -\nreads -\nwrites -\nbudget 5 5\n        jump  x\n",
+  "call_no_else": "prog x.b 1\nin -\nout -\nreads -\nwrites -\nbudget 5 5\n        call  math.mod 1 2 -> r1\n",
+  "missing_label": "prog x.c 1\nin -\nout -\nreads -\nwrites -\nbudget 5 5\n        jmp   nowhere\n",
+  "literal_dest": "prog x.d 1\nin -\nout -\nreads -\nwrites -\nbudget 5 5\n        mov   5 1\n",
+  "table_not_read": "prog x.e 1\nin -\nout -\nreads -\nwrites -\nbudget 5 5\n        find  r1 rita_lemma \"a\"\n",
+  "label_only": "prog x.f 1\nin -\nout -\nreads -\nwrites -\nbudget 5 5\n        ret\nend:\n",
+  "dup_label": "prog x.g 1\nin -\nout -\nreads -\nwrites -\nbudget 5 5\na:      ret\na:      ret\n",
+  "no_header": "prog x.h 1\nin -\n        ret\n",
+  "reg_input": "prog x.i 1\nin r1:int\nout -\nreads -\nwrites -\nbudget 5 5\n        ret\n",
+  "arity": "prog x.j 1\nin -\nout -\nreads -\nwrites -\nbudget 5 5\n        add   r1 1\n",
+  "open_string": "prog x.k 1\nin -\nout -\nreads -\nwrites -\nbudget 5 5\n        mov   r1 \"abc\n",
+  "no_budget_value": "prog x.l 1\nin -\nout -\nreads -\nwrites -\nbudget 0 5\n        ret\n",
+  "big_int": "prog x.m 1\nin -\nout -\nreads -\nwrites -\nbudget 5 5\n        mov   r1 9007199254740992\n",
+  "bad_type": "prog x.n 1\nin a:float\nout -\nreads -\nwrites -\nbudget 5 5\n        ret\n",
+  "not_prog": "in -\nout -\n        ret\n",
+  "test_without_expect": "prog x.o 1\nin -\nout -\nreads -\nwrites -\nbudget 5 5\n        ret\ntest t1 {}\n"
+ }
+}

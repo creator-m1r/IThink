@@ -1,0 +1,115 @@
+@ mind_ling_r_sci.php
+
+F1 lr_sci_norm text:str -> str ; нормализовать научный текст для поиска признаков
+  return str(text).lower().replace("ё", "е").trim()
+T F1("Результаты измерений показывают снижение температуры.") = "результаты измерений показывают снижение температуры."
+T F1("Гипотеза проверена.") = "гипотеза проверена."
+
+F2 lr_sci_sentences text:str -> list ; разделить текст на предложения и убрать пустые фрагменты
+  raw = str(text).replace("!", ".").replace("?", ".").split(".")
+  out = []
+  for part in raw {
+  sentence = str(part).trim()
+  if sentence != "" { out.push(sentence) }
+  }
+  return out
+T F2("Опыт завершён. Результат получен!") = ["Опыт завершён", "Результат получен"]
+T F2("Один вывод.") = ["Один вывод"]
+
+F3 lr_sci_score d:any text:str -> map ; оценить научный стиль по SQL-признакам, вернуть балл и найденные признаки
+  normalized = F1(text)
+  score = 0
+  signs = []
+  if normalized == "" { return {score: score, signs: signs} }
+  for rule in db_query(d, "SELECT id, name, pattern, weight FROM rita_ling_r_sci ORDER BY id", []) {
+  if regex_find(str(rule["pattern"]), normalized) != "" {
+  score = score + int(rule["weight"])
+  signs.push({id: str(rule["id"]), name: str(rule["name"]), category: str(rule["id"]).split(".")[1], weight: int(rule["weight"])})
+  }
+  }
+  return {score: score, signs: signs}
+; EXAMPLE F3(db, "Результаты измерений показывают снижение температуры.") = {score: 5, signs: [{id: "s.cliche.result", name: "клише результата", category: "cliche", weight: 3}, {id: "s.morph.abstract", name: "отвлечённое существительное", category: "morph", weight: 2}]}
+; EXAMPLE F3(db, "Ну и холодина!") = {score: 0, signs: []}
+
+F4 lr_sci_matches d:any sentence:str kind:str -> list ; найти части аннотации или реферата, подтверждённые данным предложением
+  normalized = F1(sentence)
+  out = []
+  for part in db_query(d, "SELECT id, name, position, pattern, cliches FROM rita_ling_r_digest WHERE kind = ? ORDER BY position", [kind]) {
+  if regex_find(str(part["pattern"]), normalized) != "" {
+  out.push({id: str(part["id"]), name: str(part["name"]), position: int(part["position"]), sentence: str(sentence).trim(), cliches: str(part["cliches"])})
+  }
+  }
+  return out
+
+F7 lr_sci_fallback d:any sentence:str index:int total:int kind:str score:int -> list ; выбрать резервную часть дайджеста по позиции и научной насыщенности
+  out = []
+  for rule in db_query(d, "SELECT id, name, position_mode, min_total, min_score FROM rita_ling_r_digest_fallback WHERE kind = ? ORDER BY id", [kind]) {
+  if total < int(rule["min_total"]) or score < int(rule["min_score"]) { continue }
+  mode = str(rule["position_mode"])
+  matches = (mode == "first" and index == 0) or (mode == "last" and index == total - 1) or (mode == "middle" and index > 0 and index < total - 1)
+  position = 3
+  if mode == "first" { position = 1 }
+  if mode == "middle" { position = 2 }
+  if matches { out.push({id: str(rule["id"]), name: str(rule["name"]), position: position, sentence: str(sentence).trim()}) }
+  }
+  return out
+
+F5 lr_annotate d:any text:str -> str ; построить краткую аннотацию из предложений текста по теме, объекту и результату без выдумок
+  sentences = F2(text)
+  selected = {}
+  for i in 0..sentences.len {
+  sentence = str(sentences[i])
+  for match in F4(d, sentence, "annotation") {
+  pos = int(match["position"])
+  if !selected.has(pos) { selected[pos] = str(match["sentence"]) }
+  }
+  score = F3(d, sentence)
+  for match in F7(d, sentence, i, sentences.len, "annotation", int(score["score"])) {
+  pos = int(match["position"])
+  if !selected.has(pos) { selected[pos] = str(match["sentence"]) }
+  }
+  }
+  out = []
+  for part in db_query(d, "SELECT position, name FROM rita_ling_r_digest WHERE kind = 'annotation' ORDER BY position", []) {
+  pos = int(part["position"])
+  if selected.has(pos) { out.push(str(part["name"]) + ": " + str(selected[pos])) }
+  }
+  return out.join("; ")
+; EXAMPLE F5(db, "В работе рассматривается влияние давления. Результаты показывают снижение температуры.") = "тема: В работе рассматривается влияние давления; основной результат: Результаты показывают снижение температуры"
+; EXAMPLE F5(db, "Погода хорошая.") = ""
+
+F6 lr_abstract d:any text:str -> str ; построить реферат из исходных предложений по теме, ходу и выводу без добавления фактов
+  sentences = F2(text)
+  selected = {}
+  for i in 0..sentences.len {
+  sentence = str(sentences[i])
+  for match in F4(d, sentence, "abstract") {
+  pos = int(match["position"])
+  if !selected.has(pos) { selected[pos] = str(match["sentence"]) }
+  }
+  score = F3(d, sentence)
+  for match in F7(d, sentence, i, sentences.len, "abstract", int(score["score"])) {
+  pos = int(match["position"])
+  if !selected.has(pos) { selected[pos] = str(match["sentence"]) }
+  }
+  }
+  out = []
+  for part in db_query(d, "SELECT position, name FROM rita_ling_r_digest WHERE kind = 'abstract' ORDER BY position", []) {
+  pos = int(part["position"])
+  if selected.has(pos) { out.push(str(part["name"]) + ": " + str(selected[pos])) }
+  }
+  return out.join("; ")
+; EXAMPLE F6(db, "Исследование посвящено устойчивости образца. Сначала образец нагрели, затем измерили давление. Таким образом, метод подтверждает гипотезу.") = "тема реферата: Исследование посвящено устойчивости образца; ход исследования: Сначала образец нагрели, затем измерили давление; вывод реферата: Таким образом, метод подтверждает гипотезу"
+; EXAMPLE F6(db, "Образец готов.") = ""
+
+F8 lr_sci_code d:any unit:map -> list ; выдать ассемблерные строки научного стиля, аннотации и реферата для текстовой единицы
+  text = str(unit.get_or("text", ""))
+  label = str(unit.get_or("label", "t1"))
+  result = F3(d, text)
+  out = []
+  if int(result["score"]) > 0 { out.push(label + ": STY t1, scientific") }
+  annotation = F5(d, text)
+  if annotation != "" { out.push(label + ": ANN " + annotation) }
+  abstract = F6(d, text)
+  if abstract != "" { out.push(label + ": REF " + abstract) }
+  return out

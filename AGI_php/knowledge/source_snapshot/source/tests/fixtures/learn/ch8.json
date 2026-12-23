@@ -1,0 +1,2 @@
+{"concept":[{"id":"obj:mudflow","head":"сель","gender":"m","is_a":"obj:natural_phenomenon","essence":"сель — бурный поток воды, грязи и камней в горах, который возникает после ливней или таяния снега"}],
+ "relation":[{"subj":"obj:mudflow","rel":"lives_in","obj":"obj:mountain"},{"subj":"obj:mudflow","rel":"made_of","obj":"obj:water"},{"subj":"obj:mudflow","rel":"made_of","obj":"obj:stone"}]}

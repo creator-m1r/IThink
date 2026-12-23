@@ -1,0 +1,68 @@
+{
+  "name": "research-model",
+  "version": 2,
+  "provider": "RitaEntityModelBuilder::build",
+  "area": "исследование",
+  "consumers": ["ResearchPort", "RitaEntityQualification", "RitaDesignExplorer"],
+  "about": "Кандидатная модель сущности entity-model/1: определение и отличие, таксономия, свойства с единицами и диапазонами, отношения и состав, входы и выходы, законы, поведенческие правила, область применимости с противопоказаниями, режимы отказа, неизвестные, доказательная карта, план проверки, кандидатная ветвь и ревизия. Несколько несводимых кандидатов одной сущности сохраняются оба (поле conflicts), усреднение запрещено. Носители — rita_research_model, rita_research_model_relation, rita_research_model_port, rita_research_model_conflict. Допущенная модель раскладывается в готовую структуру отдельным уполномоченным переносом, не напрямую.",
+  "shape": {
+    "type": "object",
+    "fields": {
+      "schema": {"type": "string"},
+      "entity_id": {"type": "string"},
+      "revision": {"type": "int"},
+      "candidate": {"type": "string"},
+      "supersedes": {"type": "string", "nullable": true},
+      "definition": {"type": "object", "fields": {
+        "name": {"type": "string"},
+        "essence": {"type": "string"},
+        "difference": {"type": "string"}
+      }},
+      "taxonomy": {"type": "object", "fields": {
+        "parent": {"type": "string"},
+        "class_kind": {"type": "string"}
+      }},
+      "properties": {"type": "list", "items": {"type": "object", "fields": {
+        "name": {"type": "string"},
+        "kind": {"type": "string"},
+        "unit": {"type": "string"},
+        "min": {"type": "number", "nullable": true},
+        "max": {"type": "number", "nullable": true},
+        "value": {"type": "number", "nullable": true}
+      }}},
+      "relations": {"type": "list", "items": {"type": "object", "fields": {
+        "rel": {"type": "string"},
+        "target": {"type": "string"},
+        "cardinality": {"type": "string"}
+      }}},
+      "ports": {"type": "list", "items": {"type": "object", "fields": {
+        "name": {"type": "string"},
+        "direction": {"type": "enum", "values": ["in", "out"]},
+        "medium": {"type": "string"},
+        "unit": {"type": "string"}
+      }}},
+      "laws": {"type": "list", "items": {"type": "object", "fields": {
+        "name": {"type": "string"},
+        "formula": {"type": "string"},
+        "source_ref": {"type": "string"}
+      }}},
+      "behavior_rules": {"type": "list", "items": {"type": "string"}},
+      "applicability": {"type": "object", "fields": {
+        "domain": {"type": "string"},
+        "conditions": {"type": "list", "items": {"type": "string"}}
+      }},
+      "contraindications": {"type": "list", "items": {"type": "string"}},
+      "failure_modes": {"type": "list", "items": {"type": "string"}},
+      "unknowns": {"type": "list", "items": {"type": "string"}},
+      "evidence_refs": {"type": "list", "items": {"type": "string"}},
+      "validation_plan": {"type": "list", "items": {"type": "object", "fields": {
+        "test": {"type": "string"},
+        "expected": {"type": "string"},
+        "method": {"type": "string"}
+      }}},
+      "status": {"type": "enum", "values": ["E0_DISCOVERED", "E1_COLLECTING", "E2_CANDIDATE", "E3_HYPOTHESIS", "E4_VALIDATED", "E5_QUALIFIED", "E6_SUSPENDED", "E7_RETIRED"]},
+      "schema_version": {"type": "string"}
+    },
+    "optional": ["conflicts", "missing", "research_gap"]
+  }
+}

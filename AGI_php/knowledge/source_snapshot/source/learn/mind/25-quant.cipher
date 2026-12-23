@@ -1,0 +1,93 @@
+@ mind_quant.php
+F1 qn_concept d:any word:str kind:str -> str ; понятие картины мира по слову: начальная форма (морфология), понятие (obj:) или действие (act:), у кого больше связей
+  m = rita_port("morph", {word: word})
+  ws = [word.lower()]
+  l = str(m.get_or("lemma", ""))
+  if l != "" and l != word.lower() { ws.push(l) }
+  for w in ws {
+  r = db_query(d, "SELECT id FROM rita_concept WHERE head = ? AND id LIKE ? ORDER BY (SELECT count(*) FROM rita_relation WHERE subj = rita_concept.id) DESC LIMIT 1", [w, kind + ":%"])
+  if r.len > 0 { return str(r[0]["id"]) }
+  }
+  return ""
+F2 qn_anc d:any id:str -> map ; все роды понятия по цепочке «это — разновидность» (до пяти ступеней)
+  out = {}
+  cur = [id]
+  for step in 0..5 {
+  nx = []
+  for c in cur {
+  for r in db_query(d, "SELECT obj FROM rita_relation WHERE subj = ? AND rel = 'is_a' AND polarity = '+'", [str(c)]) {
+  o = str(r["obj"])
+  if !out.has(o) {
+  out[o] = 1
+  nx.push(o)
+  }
+  }
+  }
+  cur = nx
+  }
+  return out
+F3 qn_head d:any id:str -> str ; название понятия
+  r = db_query(d, "SELECT head FROM rita_concept WHERE id = ? LIMIT 1", [id])
+  if r.len == 0 { return id }
+  return str(r[0]["head"])
+F4 qn_except d:any cls:str act:str -> list ; исключения: разновидности класса, которые не умеют действие (cannot или can с минусом)
+  out = []
+  for r in db_query(d, "SELECT DISTINCT subj FROM rita_relation WHERE obj = ? AND (rel = 'cannot' OR (rel = 'can' AND polarity = '-'))", [act]) {
+  s = str(r["subj"])
+  if s != cls and F2(d, s).has(cls) and out.len < 6 { out.push(F3(d, s)) }
+  }
+  return out
+F5 qn_parse text:str -> map ; вид вопроса: all — «все (ли) X глагол?», which_not — «какие X не глагол?», neg_is — «(разве / правда, что) X не Y?»
+  t = text.lower().replace("ё", "е").replace("?", "").replace(",", "").trim()
+  a = regex_find("^(все ли|все|всегда ли|любые|любая|любой) [а-я]+ (умеют |могут )?[а-я]+$", t)
+  if a != "" {
+  ws = t.split(" ")
+  return {kind: "all", x: str(ws[ws.len - 2]) , v: str(ws[ws.len - 1])}
+  }
+  b = regex_find("^какие [а-я]+ не (умеют |могут )?[а-я]+$", t)
+  if b != "" {
+  ws = t.split(" ")
+  return {kind: "which_not", x: str(ws[1]), v: str(ws[ws.len - 1])}
+  }
+  c = regex_find("^(разве |правда что |правда ли что |неужели |а )?[а-я]+ (это )?не [а-я]+$", t)
+  if c != "" {
+  ws = t.replace("разве ", "").replace("правда ли что ", "").replace("правда что ", "").replace("неужели ", "").replace("это ", "").split(" ")
+  if ws.len == 3 and str(ws[1]) == "не" { return {kind: "neg_is", x: str(ws[0]), v: str(ws[2])} }
+  }
+  return {}
+T F5("Все птицы летают?") = {kind: "all", x: "птицы", v: "летают"}
+T F5("какие птицы не летают?") = {kind: "which_not", x: "птицы", v: "летают"}
+T F5("разве собака не млекопитающее?") = {kind: "neg_is", x: "собака", v: "млекопитающее"}
+T F5("кит не рыба?") = {kind: "neg_is", x: "кит", v: "рыба"}
+T F5("что такое север") = {}
+F6 m_quant ctx:map -> map ; модуль мышления стадии reply (план 93, 1.1.6): кванторы и отрицания по картине мира — «все» проверяется исключениями, «какие не» — список исключений, «X не Y?» — род по цепочке
+  q0 = F5(str(ctx.get_or("text", "")))
+  if !q0.has("kind") { return {} }
+  dbp = str(ctx.get_or("db", ""))
+  if dbp == "" { return {} }
+  d = db_open(dbp)
+  k = str(q0["kind"])
+  x = F1(d, str(q0["x"]), "obj")
+  if x == "" { return {} }
+  if k == "neg_is" {
+  y = F1(d, str(q0["v"]), "obj")
+  if y == "" { return {} }
+  xs = F3(d, x)
+  ys = F3(d, y)
+  if F2(d, x).has(y) { return {reply: "Нет, " + xs + " — это " + ys + ".", note: "отрицание: род есть"} }
+  par = ""
+  for r in db_query(d, "SELECT obj FROM rita_relation WHERE subj = ? AND rel = 'is_a' AND polarity = '+' ORDER BY n LIMIT 1", [x]) { par = F3(d, str(r["obj"])) }
+  if par != "" { return {reply: "Верно, " + xs + " — не " + ys + ": " + xs + " — это " + par + ".", note: "отрицание: рода нет"} }
+  return {reply: "Верно, " + xs + " — не " + ys + ".", note: "отрицание: рода нет"}
+  }
+  act = F1(d, str(q0["v"]), "act")
+  if act == "" { return {} }
+  ex = F4(d, x, act)
+  xs = F3(d, x)
+  vs = F3(d, act)
+  if k == "which_not" {
+  if ex.len == 0 { return {} }
+  return {reply: "Не умеют " + vs + ", например: " + ex.join(", ") + ".", note: "квантор: исключения"}
+  }
+  if ex.len == 0 { return {} }
+  return {reply: "Не все. Обычно " + str(q0["x"]) + " " + str(q0["v"]) + ", но есть исключения: " + ex.join(", ") + ".", note: "квантор: не все"}

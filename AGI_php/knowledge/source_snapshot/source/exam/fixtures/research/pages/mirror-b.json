@@ -1,0 +1,13 @@
+{
+  "recorded_at": "2026-11-14",
+  "source": "rita-source-browser",
+  "requestedUrl": "https://mirror-b.test/valve",
+  "finalUrl": "https://mirror-b.test/valve",
+  "status": 200,
+  "content_type": "text/html; charset=utf-8",
+  "title": "Арматура запорная по каталогу",
+  "author": "",
+  "kind": "catalog",
+  "format": "html",
+  "body": "<html lang=\"ru\"><head><meta charset=\"utf-8\"><title>Арматура запорная по каталогу</title></head><body><p>Арматура запорная: клапан, задвижка, кран. Материал корпуса — сталь.</p></body></html>"
+}

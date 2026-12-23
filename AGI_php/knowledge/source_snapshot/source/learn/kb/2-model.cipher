@@ -1,0 +1,116 @@
+@ kb_model.php
+F1 km_concept brain:any word:str -> str ; понятие Риты для русского слова: словоформа → лемма (rita_form_index), лемма → понятие (rita_concept.head); нет — пусто
+  w = word.lower()
+  lemma = w
+  for r in db_query(brain, "SELECT lemma FROM rita_form_index WHERE form = ? LIMIT 1", [w]) { lemma = str(r["lemma"]).lower() }
+  for r in db_query(brain, "SELECT id FROM rita_concept WHERE lower(head) = ? AND status != 'quarantine' ORDER BY length(id) LIMIT 1", [lemma]) { return str(r["id"]) }
+  return ""
+F2 km_script word:str -> str ; письменность слова: Latn — латиница, Cyrl — кириллица (язык внутри письменности не угадывается — честно «und»)
+  if regex_find("[a-zA-Z]", word) != "" { return "Latn" }
+  return "Cyrl"
+F3 km_open out:str -> any ; база кандидатов из нейросети (временная память, П-246): слова других языков у понятия, связи понятий, журнал
+  d = db_open(out)
+  db_exec(d, "CREATE TABLE IF NOT EXISTS km_lexeme (form TEXT, concept TEXT, script TEXT, lang TEXT, via TEXT, score REAL, source TEXT, status TEXT, PRIMARY KEY (form, concept))", [])
+  db_exec(d, "CREATE TABLE IF NOT EXISTS km_relation (subj TEXT, rel TEXT, obj TEXT, via TEXT, score REAL, source TEXT, status TEXT, PRIMARY KEY (subj, rel, obj))", [])
+  db_exec(d, "CREATE TABLE IF NOT EXISTS km_skip (word TEXT PRIMARY KEY, why TEXT)", [])
+  return d
+F4 km_harvest links:str brain:str out:str -> str ; разбор связей из таблицы вложений модели: перевод — слово другого языка к понятию русского слова (контейнер); проверенная смысловая связь двух русских слов — связь понятий «близко по смыслу»; слово без понятия Риты — в пропуски, не подменяется
+  l = db_open(links)
+  b = db_open(brain)
+  d = F3(out)
+  db_exec(d, "BEGIN", [])
+  nt = 0
+  nr = 0
+  ns = 0
+  for r in db_query(l, "SELECT a.word AS wa, b.word AS wb, n.score AS score, n.kind AS kind, n.status AS status, n.source AS source FROM lx_near n JOIN lx_word a ON a.id = n.a JOIN lx_word b ON b.id = n.b WHERE a.ru = 1 AND (n.kind = 'translation' OR (n.kind = 'semantic' AND n.status = 'verified' AND b.ru = 1))", []) {
+  c1 = F1(b, str(r["wa"]))
+  if c1 == "" {
+  db_exec(d, "INSERT OR IGNORE INTO km_skip (word, why) VALUES (?, 'нет понятия у Риты')", [str(r["wa"])])
+  ns += 1
+  } else {
+  if str(r["kind"]) == "translation" {
+  db_exec(d, "INSERT OR IGNORE INTO km_lexeme (form, concept, script, lang, via, score, source, status) VALUES (?, ?, ?, 'und', ?, ?, ?, 'candidate')", [str(r["wb"]).lower(), c1, F2(str(r["wb"])), str(r["wa"]), float(r["score"]), str(r["source"])])
+  nt += 1
+  } else {
+  c2 = F1(b, str(r["wb"]))
+  if c2 != "" and c2 != c1 {
+  db_exec(d, "INSERT OR IGNORE INTO km_relation (subj, rel, obj, via, score, source, status) VALUES (?, 'near', ?, ?, ?, ?, 'luna-verified')", [c1, c2, str(r["wa"]) + " — " + str(r["wb"]), float(r["score"]), str(r["source"])])
+  nr += 1
+  }
+  }
+  }
+  }
+  db_exec(d, "COMMIT", [])
+  return "переводы к понятиям: " + str(nt) + "; связи понятий (проверены Луной): " + str(nr) + "; слов без понятия Риты: " + str(ns)
+F5 km_context brain:any concept:str -> str ; описание понятия для сверки со смыслом: суть, имена родов, имена связанных понятий — одной строкой в нижнем регистре
+  t = ""
+  for r in db_query(brain, "SELECT note_ru, obj FROM rita_essence WHERE concept = ?", [concept]) { t += " " + str(r["note_ru"]) + " " + str(r["obj"]) }
+  for r in db_query(brain, "SELECT c.head AS head FROM rita_relation x JOIN rita_concept c ON c.id = x.obj WHERE x.subj = ? LIMIT 40", [concept]) { t += " " + str(r["head"]) }
+  return t.lower()
+F6 km_neighbors links:any word:str -> list ; соседи слова в таблице вложений модели: целые русские слова, по убыванию сходства
+  out = []
+  for r in db_query(links, "SELECT b.word AS w FROM lx_near n JOIN lx_word a ON a.id = n.a JOIN lx_word b ON b.id = n.b WHERE a.word = ? AND b.ru = 1 ORDER BY n.score DESC LIMIT 10", [word]) { out.push(str(r["w"]).lower()) }
+  return out
+F7 km_sense brain:any links:any word:str -> map ; значение слова, подтверждённое соседями: из понятий Риты с этим именем — то, чьё описание содержит больше основ соседей (первые 4 буквы); нет совпадений или ничья — значение не подтверждено (без подмены)
+  w = word.lower()
+  lemma = w
+  for r in db_query(brain, "SELECT lemma FROM rita_form_index WHERE form = ? LIMIT 1", [w]) { lemma = str(r["lemma"]).lower() }
+  nb = F6(links, word)
+  best = ""
+  bs = 0
+  tie = false
+  for r in db_query(brain, "SELECT id FROM rita_concept WHERE lower(head) = ? AND status != 'quarantine'", [lemma]) {
+  ctx = F5(brain, str(r["id"]))
+  sc = 0
+  for n in nb {
+  st = str(n)
+  if st.len >= 4 and ctx.has(st.slice(0, 4)) { sc += 1 }
+  }
+  if sc == bs and sc > 0 { tie = true }
+  if sc > bs {
+  best = str(r["id"])
+  bs = sc
+  tie = false
+  }
+  }
+  if best == "" or tie { return {concept: "", score: bs, lemma: lemma, neighbors: nb} }
+  return {concept: best, score: bs, lemma: lemma, neighbors: nb}
+F8 km_group brain:any nb:list word:str -> str ; общая группа по смысловым соседям: формы самого слова (те же первые 4 буквы) не голосуют; самый частый род (is_a) у понятий остальных соседей, если его дали не меньше двух соседей — род нового общего понятия; нет — пусто
+  cnt = {}
+  top = ""
+  stem = word.lower().slice(0, 4)
+  for n in nb {
+  if str(n).slice(0, 4) == stem { continue }
+  for r in db_query(brain, "SELECT x.obj AS g FROM rita_concept c JOIN rita_relation x ON x.subj = c.id AND x.rel = 'is_a' WHERE lower(c.head) = ? LIMIT 3", [str(n)]) {
+  g = str(r["g"])
+  if !cnt.has(g) { cnt[g] = 0 }
+  cnt[g] = cnt[g] + 1
+  if top == "" or cnt[g] > cnt[top] { top = g }
+  }
+  }
+  if top != "" and cnt[top] >= 2 { return top }
+  return ""
+F9 km_senses links:str brain:str out:str limit:int -> str ; значения по соседям для русских слов с понятием у Риты: подтверждено — запись km_sense; не подтверждено — кандидат общего понятия (km_concept_cand: слово, род по соседям, соседи) и частное понятие Риты — его вид (spec_of)
+  l = db_open(links)
+  b = db_open(brain)
+  d = F3(out)
+  db_exec(d, "CREATE TABLE IF NOT EXISTS km_sense (word TEXT PRIMARY KEY, concept TEXT, score INTEGER, neighbors TEXT, status TEXT)", [])
+  db_exec(d, "CREATE TABLE IF NOT EXISTS km_concept_cand (word TEXT PRIMARY KEY, lemma TEXT, genus TEXT, spec_of TEXT, neighbors TEXT, status TEXT)", [])
+  db_exec(d, "BEGIN", [])
+  ok = 0
+  nw = 0
+  for r in db_query(l, "SELECT DISTINCT a.word AS w FROM lx_near n JOIN lx_word a ON a.id = n.a WHERE a.ru = 1 LIMIT ?", [limit]) {
+  s = F7(b, l, str(r["w"]))
+  nbt = s["neighbors"].join(", ")
+  if str(s["concept"]) != "" {
+  db_exec(d, "REPLACE INTO km_sense (word, concept, score, neighbors, status) VALUES (?, ?, ?, ?, 'confirmed')", [str(r["w"]), str(s["concept"]), int(s["score"]), nbt])
+  ok += 1
+  } else {
+  spec = ""
+  for c in db_query(b, "SELECT id FROM rita_concept WHERE lower(head) = ? LIMIT 1", [str(s["lemma"])]) { spec = str(c["id"]) }
+  db_exec(d, "REPLACE INTO km_concept_cand (word, lemma, genus, spec_of, neighbors, status) VALUES (?, ?, ?, ?, ?, 'candidate')", [str(r["w"]), str(s["lemma"]), F8(b, s["neighbors"], str(s["lemma"])), spec, nbt])
+  nw += 1
+  }
+  }
+  db_exec(d, "COMMIT", [])
+  return "значение подтверждено соседями: " + str(ok) + "; кандидатов общего понятия: " + str(nw)

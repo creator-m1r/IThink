@@ -1,0 +1,53 @@
+@ wlearn_check.php
+F1 w_exists d:any id:str -> bool ; есть ли понятие в памяти
+  return db_query(d, "SELECT id FROM rita_concept WHERE id = ?", [id]).len > 0
+F2 w_concept_check d:any id:str head:str gender:str isa:str essence:str news:list -> str ; новое понятие: адрес латиницей, нет такого адреса и названия, род m/f/n, род-понятие известно и это не слово или часть речи, суть с названия
+  if regex_find("^obj:[a-z][a-z0-9_]*$", id) == "" { return "плохой адрес " + id }
+  if F1(d, id) { return "уже известно " + id }
+  if head == "" or db_query(d, "SELECT id FROM rita_concept WHERE head = ?", [head]).len > 0 { return "название уже есть: " + head }
+  if gender != "m" and gender != "f" and gender != "n" { return "род названия не m/f/n" }
+  if !F1(d, isa) and !news.has(isa) { return "неизвестный род " + isa }
+  if isa == "obj:word" or isa == "obj:part_of_speech" or db_query(d, "SELECT subj FROM rita_relation WHERE subj = ? AND rel = 'is_a' AND obj = 'obj:part_of_speech'", [isa]).len > 0 { return "род — слово или часть речи: вещь спутана со словом " + isa }
+  if !essence.lower().starts(head.lower() + " —") or essence.len < 20 { return "суть не с названия" }
+  return ""
+F3 w_rel_check d:any subj:str rel:str obj:str news:list -> str ; связь о новом понятии, вид из словаря, второе понятие известно
+  if !news.has(subj) { return "связь не о новом понятии " + subj }
+  if !["made_of", "lives_in", "has_part", "part_of", "used_for", "needs", "can", "has_quality"].has(rel) { return "вид связи " + rel }
+  if !F1(d, obj) and !news.has(obj) { return "неизвестное " + obj }
+  return ""
+F4 w_accept db:str proposal:str tag:str -> str ; принять перевод главы во временную память кандидатами; отказы с причиной
+  p = json_decode(proposal)
+  if p == nil { return "{\"added\": 0, \"rejected\": [\"не JSON\"]}" }
+  d = db_open(db)
+  db_exec(d, "CREATE TABLE IF NOT EXISTS learn_cand (id TEXT PRIMARY KEY, tag TEXT, verdict TEXT, note TEXT)", [])
+  news = []
+  for c in p.get_or("concept", []) {
+  news.push(str(c.get_or("id", "")))
+  }
+  ok = []
+  bad = []
+  for c in p.get_or("concept", []) {
+  id = str(c.get_or("id", ""))
+  why = F2(d, id, str(c.get_or("head", "")), str(c.get_or("gender", "")), str(c.get_or("is_a", "")), str(c.get_or("essence", "")), news)
+  if why == "" {
+  db_exec(d, "INSERT INTO rita_concept (id, class, head, mods, tail, gender, status, source, rev) VALUES (?, 'object', ?, '', '', ?, 'kb', ?, 'kb')", [id, str(c["head"]), str(c["gender"]), tag])
+  db_exec(d, "INSERT INTO rita_essence (concept, n, kind, rel, obj, note_ru, source) VALUES (?, 1, 'essential', 'is_a', ?, ?, ?)", [id, str(c["is_a"]), str(c["essence"]), tag])
+  db_exec(d, "INSERT INTO rita_relation (subj, rel, obj, n, status, source, rev) VALUES (?, 'is_a', ?, 1, 'kb', ?, 'kb')", [id, str(c["is_a"]), tag])
+  db_exec(d, "REPLACE INTO learn_cand (id, tag, verdict, note) VALUES (?, ?, 'cand', '')", [id, tag])
+  ok.push(id)
+  } else {
+  bad.push("понятие: " + why)
+  }
+  }
+  added = ok.len
+  for r in p.get_or("relation", []) {
+  s = str(r.get_or("subj", ""))
+  why = F3(d, s, str(r.get_or("rel", "")), str(r.get_or("obj", "")), ok)
+  if why == "" {
+  db_exec(d, "INSERT OR IGNORE INTO rita_relation (subj, rel, obj, n, status, source, rev) VALUES (?, ?, ?, 1, 'kb', ?, 'kb')", [s, str(r["rel"]), str(r["obj"]), tag])
+  added += 1
+  } else {
+  bad.push("связь: " + why)
+  }
+  }
+  return json_encode({added: added, rejected: bad})

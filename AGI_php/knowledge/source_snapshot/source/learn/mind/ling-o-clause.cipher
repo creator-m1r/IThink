@@ -1,0 +1,246 @@
+@ mind_ling_o_clause.php
+
+F1 lo_clause_norm text:str -> str ; normalize a sentence for configured clause markers
+  return text.lower().replace("ё", "е").trim()
+
+F2 lo_clause_purpose d:any parsed:map text:str -> str ; choose the communicative purpose from verb mood (imperative grammemes) and terminal punctuation; the port field mood is emotion, not grammatical mood (D-635m)
+  n = F1(text)
+  if n.slice(n.len - 1, n.len) == "?" { return "interrogative" }
+  for verb in parsed.get_or("verbs", []) {
+  for gram in verb.get_or("grams", []) { if str(gram).slice(0, 5) == "imper" { return "imperative" } }
+  }
+  return "declarative"
+
+F3 lo_clause_predicate d:any parsed:map text:str -> map ; classify the predicate and collect tense and mood from the sentence port
+  n = F1(text)
+  verbs = parsed.get_or("verbs", [])
+  if verbs.len == 0 {
+  for reading in parsed.get_or("readings", []) {
+  word = F1(str(reading.get_or("word", "")))
+  for rule in db_query(d, "SELECT ending, gram FROM rita_ling_o_guess_rule ORDER BY priority DESC, LENGTH(ending) DESC", []) {
+  ending = str(rule["ending"])
+  if ending.len > 0 and word.len >= ending.len and word.slice(word.len - ending.len, word.len) == ending { verbs.push({lemma: word, grams: [str(rule["gram"])]}); break }
+  }
+  if verbs.len > 0 { break }
+  }
+  }
+  ptype = "none"
+  pword = ""
+  finite = 0
+  infinitives = 0
+  for v in verbs {
+  grams = v.get_or("grams", [])
+  if grams.has("inf") { infinitives = infinitives + 1 } else { finite = finite + 1 }
+  }
+  if finite > 0 {
+  ptype = "simple_verbal"
+  if infinitives > 0 { ptype = "compound_verbal" }
+  }
+  nominal = false
+  for np in parsed.get_or("nps", []) {
+  if str(np.get_or("role", "")) == "other" { nominal = true }
+  if np.get_or("pred_mods", []).len > 0 { nominal = true }
+  }
+  if finite == 1 and infinitives == 0 and nominal { ptype = "compound_nominal" }
+  if finite == 0 and infinitives == 0 and nominal { ptype = "compound_nominal" }
+  for r in db_query(d, "SELECT value, result FROM rita_ling_o_clause_marker WHERE group_name = 'predicate_type' ORDER BY LENGTH(value) DESC", []) {
+  if n.index(str(r["value"])) >= 0 { ptype = str(r["result"]); pword = str(r["value"]); break }
+  }
+  tense = "present"
+  mood = "indicative"
+  for v in verbs {
+  for gram in v.get_or("grams", []) {
+  if str(gram).slice(0, 5) == "past_" { tense = "past" }
+  if str(gram).slice(0, 6) == "imper_" { mood = "imperative" }
+  }
+  }
+  for r in db_query(d, "SELECT value, result FROM rita_ling_o_clause_marker WHERE group_name = 'tense' ORDER BY LENGTH(value) DESC", []) {
+  if n.index(str(r["value"])) >= 0 { tense = str(r["result"]); break }
+  }
+  for r in db_query(d, "SELECT value, result FROM rita_ling_o_clause_marker WHERE group_name = 'mood' ORDER BY LENGTH(value) DESC", []) {
+  if n.index(str(r["value"])) >= 0 { mood = str(r["result"]); break }
+  }
+  return {type: ptype, tense: tense, mood: mood, verbs: verbs, word: pword}
+
+F4 lo_clause_kind d:any parsed:map text:str predicate:map -> str ; classify two-part, one-part subtype, or incomplete clause using stored evidence
+  n = F1(text)
+  inferred = F9(d, parsed, text)
+  if inferred != "" { return inferred }
+  subject = false
+  for np in parsed.get_or("nps", []) { if str(np.get_or("role", "")) == "subj" and str(np.get_or("kind", "word")) != "unknown" { subject = true } }
+  if subject and str(predicate.get_or("type", "none")) != "none" { return "two_part" }
+  if str(predicate.get_or("type", "none")) != "none" { return "one_part_definite_personal" }
+  if int(parsed.get_or("words", 0)) == 1 { return "one_part_nominative" }
+  return "incomplete"
+
+F9 lo_clause_one_part d:any parsed:map text:str -> str ; infer one-part subtype from grammatical roles, verb grammemes and predicative forms
+  n = F1(text)
+  guessed_gram = ""
+  for reading in parsed.get_or("readings", []) {
+  word = F1(str(reading.get_or("word", "")))
+  for rule in db_query(d, "SELECT ending, gram FROM rita_ling_o_guess_rule ORDER BY priority DESC, LENGTH(ending) DESC", []) {
+  ending = str(rule["ending"])
+  if ending.len > 0 and word.len >= ending.len and word.slice(word.len - ending.len, word.len) == ending { guessed_gram = str(rule["gram"]); break }
+  }
+  if guessed_gram != "" { break }
+  }
+  if guessed_gram == "imper_sg" or guessed_gram == "imper_pl" { return "one_part_definite_personal" }
+  for verb in parsed.get_or("verbs", []) { for gram in verb.get_or("grams", []) { if str(gram).slice(0, 5) == "imper" { return "one_part_definite_personal" } } }
+  for r in db_query(d, "SELECT value, result FROM rita_ling_o_clause_marker WHERE group_name = 'kind_general' ORDER BY LENGTH(value) DESC", []) {
+  if n.index(str(r["value"])) >= 0 { return str(r["result"]) }
+  }
+  subject = false
+  for np in parsed.get_or("nps", []) { if str(np.get_or("role", "")) == "subj" and str(np.get_or("kind", "word")) != "unknown" { subject = true } }
+  for tree_word in parsed.get_or("tree", {}).get_or("words", []) {
+  if str(tree_word.get_or("link", "")) == "nsubj" and str(tree_word.get_or("pos", "")) != "X" { subject = true }
+  }
+  if subject { return "two_part" }
+  if guessed_gram == "3s" or guessed_gram == "past_n" { return "one_part_impersonal" }
+  if guessed_gram == "3p" { return "one_part_indefinite_personal" }
+  verbs = parsed.get_or("verbs", [])
+  has_dative = false
+  has_predicative = false
+  has_ono = false
+  for reading in parsed.get_or("readings", []) {
+  lemma = str(reading.get_or("lemma", ""))
+  if lemma == "оно" { has_ono = true }
+  for gram in reading.get_or("gram", []) { if str(gram).slice(0, 4) == "dat_" { has_dative = true } }
+  pos = str(reading.get_or("pos", ""))
+  word = F1(str(reading.get_or("word", "")))
+  if pos == "ADV" and word.len > 0 and word.slice(word.len - 1, word.len) == "о" { has_predicative = true }
+  if F12(d, str(reading.get_or("lemma", ""))) { has_predicative = true }
+  if pos == "ADJ" {
+  for gram in reading.get_or("gram", []) { if str(gram).slice(0, 6) == "short_" { has_predicative = true } }
+  }
+  }
+  if !has_ono {
+  for v in verbs {
+  grams = v.get_or("grams", [])
+  if grams.has("3s") or grams.has("past_n") { return "one_part_impersonal" }
+  }
+  if has_predicative and (has_dative or verbs.len == 0) { return "one_part_impersonal" }
+  }
+  for v in verbs {
+  grams = v.get_or("grams", [])
+  if grams.has("1s") or grams.has("1p") or grams.has("2s") or grams.has("2p") { return "one_part_definite_personal" }
+  if grams.has("3p") or grams.has("past_pl") { return "one_part_indefinite_personal" }
+  }
+  if has_predicative and !has_ono { return "one_part_impersonal" }
+  return ""
+
+F5 lo_clause_members parsed:map predicate:map -> list ; convert sentence-port noun phrases into subject, predicate, and secondary members
+  out = []
+  for np in parsed.get_or("nps", []) {
+  role = str(np.get_or("role", ""))
+  word = str(np.get_or("head", ""))
+  if role == "subj" { out.push({word: word, role: "subject"}) }
+  else if role == "obj" { out.push({word: word, role: "object"}) }
+  else if role == "other" { out.push({word: word, role: "predicate_complement"}) }
+  else if role != "" { out.push({word: word, role: role}) }
+  for pm in np.get_or("pred_mods", []) { out.push({word: str(pm.get_or("lemma", "")), role: "predicate"}) }
+  }
+  for v in predicate.get_or("verbs", []) { out.push({word: str(v.get_or("lemma", "")), role: "predicate"}) }
+  if predicate.get_or("verbs", []).len == 0 and str(predicate.get_or("word", "")) != "" { out.push({word: str(predicate["word"]), role: "predicate"}) }
+  return out
+
+F6 lo_clause_complications d:any text:str -> list ; report stored complication markers without treating punctuation as a separate grammar member
+  n = " " + F1(text) + " "
+  out = []
+  for r in db_query(d, "SELECT value, result FROM rita_ling_o_clause_marker WHERE group_name = 'complication' ORDER BY LENGTH(value) DESC", []) {
+  result = str(r["result"])
+  if n.index(str(r["value"])) >= 0 and !out.has(result) { out.push(result) }
+  }
+  if text.index(",") >= 0 and out.len == 0 { out.push("detached_or_address") }
+  return out
+
+F7 lo_clause d:any sentence:str -> map ; analyze a simple sentence through the real sentence port and emit the o-layer assembler rows
+  text = str(sentence).trim()
+  if text == "" { return {basis: [], predicate_type: "none", purpose: "declarative", kind: "unknown", members: [], complications: [], predicativity: {tense: "unknown", mood: "unknown"}, code: []} }
+  raw = rita_port("sentence", {text: text})
+  parsed = F10(d, raw)
+  pred = F3(d, parsed, text)
+  purpose = F2(d, parsed, text)
+  kind = F4(d, parsed, text, pred)
+  members = []
+  infsubj = ""
+  for np in parsed.get_or("nps", []) { if str(np.get_or("kind", "")) == "infinitive" and str(np.get_or("role", "")) == "subj" { infsubj = str(np.get_or("head", "")) } }
+  for m in F5(parsed, pred) { if !(infsubj != "" and str(m.get_or("role", "")) == "predicate" and str(m.get_or("word", "")) == infsubj) { members.push(m) } }
+  if kind == "one_part_impersonal" {
+  kept = []
+  for m in members { if str(m.get_or("role", "")) != "subject" { kept.push(m) } }
+  members = kept
+  }
+  complications = F6(d, text)
+  if complications.has("address") {
+  kept_address = []
+  for m in members { if str(m.get_or("role", "")) != "subject" { kept_address.push(m) } }
+  members = kept_address
+  }
+  basis = []
+  for m in members { if str(m["role"]) == "subject" or str(m["role"]) == "predicate" { basis.push(m) } }
+  code = ["PRD s1, " + str(pred.get_or("type", "none")) + "." + str(pred.get_or("tense", "present")) + ", " + str(pred.get_or("mood", "indicative")), "SKD s1, " + purpose + ", " + kind]
+  for m in members { code.push("MBR s1, " + str(m.get_or("word", "")) + ", " + str(m.get_or("role", ""))) }
+  for complication in complications { code.push("MBR s1, " + str(complication) + ", complication") }
+  return {basis: basis, predicate_type: str(pred.get_or("type", "none")), purpose: purpose, kind: kind, members: members, complications: complications, predicativity: {tense: str(pred.get_or("tense", "present")), mood: str(pred.get_or("mood", "indicative"))}, code: code}
+
+F8 lo_clause_code d:any sentence:str -> list ; return only assembler rows for a simple sentence
+  return lo_clause(d, sentence).get_or("code", [])
+
+F11 lo_number_of grams:list -> str ; число по граммемам формы: окончание _sg / _pl, 3s / 3p, past_m / past_f / past_n — единственное, past_pl — множественное; нет признака — пусто
+  for g in grams {
+  t = str(g)
+  if t.index("_pl") >= 0 or t == "3p" or t == "1p" or t == "2p" { return "pl" }
+  if t.index("_sg") >= 0 or t == "3s" or t == "1s" or t == "2s" or t == "past_m" or t == "past_f" or t == "past_n" { return "sg" }
+  }
+  return ""
+
+F10 lo_clause_fix_subject d:any parsed:map -> map ; подлежащее согласуется со сказуемым по числу (Русская грамматика 1980): кандидат в им. п., который мог бы быть и вин. п., при несогласованном личном глаголе — дополнение; без подлежащего инфинитив перед связкой или предикативом — подлежащее (Розенталь: «Сделать уроки было трудно»)
+  verbs = parsed.get_or("verbs", [])
+  vnum = ""
+  for v in verbs { if vnum == "" { vnum = F11(v.get_or("grams", [])) } }
+  readings = parsed.get_or("readings", [])
+  nps = []
+  has_subj = false
+  for np in parsed.get_or("nps", []) {
+  if str(np.get_or("role", "")) == "subj" and vnum != "" {
+  nnum = ""
+  for r in readings {
+  if str(r.get_or("lemma", "")) == str(np.get_or("head", "")) {
+  nom = []
+  for g in r.get_or("gram", []) { if str(g).index("nom_") == 0 { nom.push(str(g)) } }
+  nnum = F11(nom)
+  }
+  }
+  if nnum != "" and nnum != vnum and np.get_or("cases", []).has("acc") { np["role"] = "obj" }
+  }
+  if str(np.get_or("role", "")) == "subj" and vnum == "" and np.get_or("cases", []).has("acc") {
+  pred_adv = false
+  infv = false
+  for r in readings {
+  if r.get_or("gram", []).has("inv") and str(r.get_or("pos", "")) == "ADV" { pred_adv = true }
+  if F12(d, str(r.get_or("lemma", ""))) { pred_adv = true }
+  if r.get_or("gram", []).has("inf") { infv = true }
+  }
+  if pred_adv and infv { np["role"] = "obj" }
+  }
+  if str(np.get_or("role", "")) == "subj" { has_subj = true }
+  nps.push(np)
+  }
+  if !has_subj and readings.len > 1 {
+  first = readings[0]
+  if first.get_or("gram", []).has("inf") {
+  link = false
+  for r in readings {
+  if str(r.get_or("lemma", "")) == "быть" { link = true }
+  if str(r.get_or("pos", "")) == "ADV" or r.get_or("gram", []).has("inv") or F12(d, str(r.get_or("lemma", ""))) { link = true }
+  }
+  if link { nps.push({head: str(first.get_or("lemma", "")), pos: "INF", cases: ["nom"], kind: "infinitive", role: "subj", mods: [], attrs: []}) }
+  }
+  }
+  parsed["nps"] = nps
+  return parsed
+
+F12 lo_is_predicative d:any lemma:str -> bool ; слово категории состояния по данным rita_ling_o_predicative (нужно, можно, жаль, холодно …)
+  if lemma == "" { return false }
+  if db_query(d, "SELECT name FROM sqlite_master WHERE name = 'rita_ling_o_predicative'", []).len == 0 { return false }
+  return db_query(d, "SELECT word FROM rita_ling_o_predicative WHERE word = ?", [lemma.lower()]).len > 0

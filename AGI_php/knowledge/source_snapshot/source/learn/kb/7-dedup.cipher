@@ -1,0 +1,34 @@
+@ kb_dedup.php
+F1 dd_shingles t:str -> map ; шинглы — тройки букв текста без пробелов и знаков (по образцу MinHash-дедупликации данных предобучения)
+  s = t.lower().replace("ё", "е")
+  x = ""
+  for i in 0..s.len {
+  c = s.slice(i, i + 1)
+  if regex_find("[а-яa-z0-9]", c) != "" { x = x + c }
+  }
+  out = {}
+  for i in 0..x.len - 2 { out[x.slice(i, i + 3)] = 1 }
+  return out
+F2 dd_jac a:map b:map -> float ; сходство множеств шинглов (Жаккар)
+  if a.len == 0 or b.len == 0 { return 0.0 }
+  c = 0
+  for k in a.keys() {
+  if b.has(k) { c = c + 1 }
+  }
+  return float(c) / float(a.len + b.len - c)
+T F2({abc: 1, bcd: 1}, {abc: 1, bcd: 1}) = 1.0
+F3 dd_scan db:str limit:int thr:float out:str -> str ; почти-повторы сути понятий (rita_essence) внутри одного понятия и между понятиями с одним названием — отчёт для сомнений, память не меняется
+  d = db_open(db)
+  rows = db_query(d, "SELECT e.concept, e.n, e.note_ru, c.head FROM rita_essence e JOIN rita_concept c ON c.id = e.concept WHERE e.note_ru <> '' ORDER BY c.head LIMIT ?", [limit])
+  lines = []
+  for i in 0..rows.len {
+  a = F1(str(rows[i]["note_ru"]))
+  j = i + 1
+  while j < rows.len and str(rows[j]["head"]) == str(rows[i]["head"]) {
+  v = F2(a, F1(str(rows[j]["note_ru"])))
+  if v >= thr { lines.push(str(rows[i]["concept"]) + "#" + str(rows[i]["n"]) + " ≈ " + str(rows[j]["concept"]) + "#" + str(rows[j]["n"]) + " (" + str(round(v * 100.0)) + " %): " + str(rows[i]["note_ru"]).slice(0, 80)) }
+  j = j + 1
+  }
+  }
+  write_text(out, "почти-повторы (порог " + str(thr) + "): " + str(lines.len) + "\n" + lines.join("\n") + "\n")
+  return "почти-повторов: " + str(lines.len)

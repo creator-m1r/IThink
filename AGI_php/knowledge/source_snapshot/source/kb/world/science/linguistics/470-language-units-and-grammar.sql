@@ -1,0 +1,76 @@
+-- Языкознание, задача 470: значения и связи для языковых единиц и грамматических понятий.
+-- Сведения: Большая российская энциклопедия и школьные учебники русского языка.
+DELETE FROM rita_relation WHERE source = 'world:linguistics/470';
+DELETE FROM rita_essence WHERE source = 'world:linguistics/470';
+DELETE FROM rita_domain_member WHERE source = 'world:linguistics/470';
+
+REPLACE INTO rita_relation (subj, rel, obj, qty, n, status, source, rev) VALUES
+  ('obj:phoneme', 'used_for', 'act:learn', NULL, 1, 'kb', 'world:linguistics/470', 'kb'),
+  ('obj:ling_suffix', 'can', 'act:write', NULL, 1, 'kb', 'world:linguistics/470', 'kb'),
+  ('obj:ling_prefix', 'can', 'act:write', NULL, 1, 'kb', 'world:linguistics/470', 'kb'),
+  ('obj:morphology', 'used_for', 'act:learn', NULL, 1, 'kb', 'world:linguistics/470', 'kb'),
+  ('obj:syntax', 'used_for', 'act:learn', NULL, 1, 'kb', 'world:linguistics/470', 'kb'),
+  ('obj:semantics', 'used_for', 'act:learn', NULL, 1, 'kb', 'world:linguistics/470', 'kb'),
+  ('obj:lexicology', 'used_for', 'act:learn', NULL, 1, 'kb', 'world:linguistics/470', 'kb'),
+  ('obj:phraseology', 'used_for', 'act:learn', NULL, 1, 'kb', 'world:linguistics/470', 'kb'),
+  ('obj:etymology', 'used_for', 'act:learn', NULL, 1, 'kb', 'world:linguistics/470', 'kb'),
+  ('obj:dialect', 'used_for', 'act:talk', NULL, 1, 'kb', 'world:linguistics/470', 'kb'),
+  ('obj:literary_language', 'used_for', 'act:write', NULL, 1, 'kb', 'world:linguistics/470', 'kb'),
+  ('obj:linguistic_norm', 'used_for', 'act:write', NULL, 1, 'kb', 'world:linguistics/470', 'kb'),
+  ('obj:homonym', 'disjoint', 'obj:synonym', NULL, 1, 'kb', 'world:linguistics/470', 'kb'),
+  ('obj:vowel_sound', 'disjoint', 'obj:consonant_sound', NULL, 1, 'kb', 'world:linguistics/470', 'kb'),
+  ('obj:stressed_syllable', 'disjoint', 'obj:unstressed_syllable', NULL, 1, 'kb', 'world:linguistics/470', 'kb'),
+  ('obj:direct_speech', 'disjoint', 'obj:indirect_speech', NULL, 1, 'kb', 'world:linguistics/470', 'kb'),
+  ('obj:compound_word', 'used_for', 'act:write', NULL, 1, 'kb', 'world:linguistics/470', 'kb');
+
+REPLACE INTO rita_essence (concept, n, kind, rel, obj, note_ru, source) VALUES
+  ('obj:phoneme', 2, 'fact', 'fact', '', 'Фонема различает значения слов в системе конкретного языка.', 'world:linguistics/470'),
+  ('obj:morpheme', 2, 'fact', 'fact', '', 'Морфема бывает корнем или аффиксом в составе слова.', 'world:linguistics/470'),
+  ('obj:ling_root', 2, 'fact', 'fact', '', 'Языковой корень повторяется в родственных словах.', 'world:linguistics/470'),
+  ('obj:affix', 2, 'fact', 'fact', '', 'Аффикс присоединяется к корню или к другой основе.', 'world:linguistics/470'),
+  ('obj:ling_suffix', 2, 'fact', 'fact', '', 'Словообразовательный суффикс располагается после корня или основы.', 'world:linguistics/470'),
+  ('obj:ling_prefix', 2, 'fact', 'fact', '', 'Словообразовательная приставка располагается перед корнем.', 'world:linguistics/470'),
+  ('obj:morphology', 2, 'fact', 'fact', '', 'Морфология описывает формы слов и их грамматические значения.', 'world:linguistics/470'),
+  ('obj:syntax', 2, 'fact', 'fact', '', 'Синтаксис описывает связи слов в словосочетаниях и предложениях.', 'world:linguistics/470'),
+  ('obj:semantics', 2, 'fact', 'fact', '', 'Семантика рассматривает значение языковых единиц и высказываний.', 'world:linguistics/470'),
+  ('obj:lexicology', 2, 'fact', 'fact', '', 'Лексикология изучает словарный состав языка.', 'world:linguistics/470'),
+  ('obj:phraseology', 2, 'fact', 'fact', '', 'Фразеология изучает устойчивые сочетания слов.', 'world:linguistics/470'),
+  ('obj:etymology', 2, 'fact', 'fact', '', 'Этимология устанавливает происхождение и историю слов.', 'world:linguistics/470'),
+  ('obj:dialect', 2, 'fact', 'fact', '', 'Диалект отличается от других разновидностей языка территорией или социальной группой распространения.', 'world:linguistics/470'),
+  ('obj:literary_language', 2, 'fact', 'fact', '', 'Литературный язык имеет кодифицированные нормы употребления.', 'world:linguistics/470'),
+  ('obj:linguistic_norm', 2, 'fact', 'fact', '', 'Языковая норма регулирует принятое употребление языковых единиц.', 'world:linguistics/470'),
+  ('obj:homonym', 2, 'fact', 'fact', '', 'Омонимы совпадают по звучанию или написанию, но различаются значением.', 'world:linguistics/470'),
+  ('obj:synonym', 2, 'fact', 'fact', '', 'Синонимы близки по значению и могут различаться оттенками или употреблением.', 'world:linguistics/470'),
+  ('obj:vowel_sound', 2, 'fact', 'fact', '', 'Гласный звук образует вершину слога.', 'world:linguistics/470'),
+  ('obj:consonant_sound', 2, 'fact', 'fact', '', 'Согласный звук произносится с преградой или сужением воздушной струи.', 'world:linguistics/470'),
+  ('obj:stressed_syllable', 2, 'fact', 'fact', '', 'Ударный слог выделяется в слове словесным ударением.', 'world:linguistics/470'),
+  ('obj:unstressed_syllable', 2, 'fact', 'fact', '', 'Безударный слог не получает основного словесного ударения.', 'world:linguistics/470'),
+  ('obj:direct_speech', 2, 'fact', 'fact', '', 'Прямая речь передаёт чужое высказывание с сохранением его формы.', 'world:linguistics/470'),
+  ('obj:indirect_speech', 2, 'fact', 'fact', '', 'Косвенная речь передаёт содержание чужого высказывания в составе предложения говорящего.', 'world:linguistics/470'),
+  ('obj:compound_word', 2, 'fact', 'fact', '', 'Сложное слово образуется соединением двух или более основ.', 'world:linguistics/470');
+
+REPLACE INTO rita_domain_member (domain, concept, source) VALUES
+  ('dom:science.linguistics', 'obj:phoneme', 'world:linguistics/470'),
+  ('dom:science.linguistics', 'obj:morpheme', 'world:linguistics/470'),
+  ('dom:science.linguistics', 'obj:ling_root', 'world:linguistics/470'),
+  ('dom:science.linguistics', 'obj:affix', 'world:linguistics/470'),
+  ('dom:science.linguistics', 'obj:ling_suffix', 'world:linguistics/470'),
+  ('dom:science.linguistics', 'obj:ling_prefix', 'world:linguistics/470'),
+  ('dom:science.linguistics', 'obj:morphology', 'world:linguistics/470'),
+  ('dom:science.linguistics', 'obj:syntax', 'world:linguistics/470'),
+  ('dom:science.linguistics', 'obj:semantics', 'world:linguistics/470'),
+  ('dom:science.linguistics', 'obj:lexicology', 'world:linguistics/470'),
+  ('dom:science.linguistics', 'obj:phraseology', 'world:linguistics/470'),
+  ('dom:science.linguistics', 'obj:etymology', 'world:linguistics/470'),
+  ('dom:science.linguistics', 'obj:dialect', 'world:linguistics/470'),
+  ('dom:science.linguistics', 'obj:literary_language', 'world:linguistics/470'),
+  ('dom:science.linguistics', 'obj:linguistic_norm', 'world:linguistics/470'),
+  ('dom:science.linguistics', 'obj:homonym', 'world:linguistics/470'),
+  ('dom:science.linguistics', 'obj:synonym', 'world:linguistics/470'),
+  ('dom:science.linguistics', 'obj:vowel_sound', 'world:linguistics/470'),
+  ('dom:science.linguistics', 'obj:consonant_sound', 'world:linguistics/470'),
+  ('dom:science.linguistics', 'obj:stressed_syllable', 'world:linguistics/470'),
+  ('dom:science.linguistics', 'obj:unstressed_syllable', 'world:linguistics/470'),
+  ('dom:science.linguistics', 'obj:direct_speech', 'world:linguistics/470'),
+  ('dom:science.linguistics', 'obj:indirect_speech', 'world:linguistics/470'),
+  ('dom:science.linguistics', 'obj:compound_word', 'world:linguistics/470');

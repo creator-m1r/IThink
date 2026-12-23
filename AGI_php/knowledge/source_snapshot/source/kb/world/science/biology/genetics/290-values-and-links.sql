@@ -1,0 +1,87 @@
+-- Генетика, задача lw-genetics-9: значения и связи для основных понятий ветви.
+-- Метка строк — source = 'world:genetics/290'.
+-- Источники: Campbell Biology, 12th ed.; OpenStax Biology 2e; NHGRI Talking Glossary of Genetic Terms.
+
+DELETE FROM rita_relation WHERE source = 'world:genetics/290';
+DELETE FROM rita_essence WHERE source = 'world:genetics/290';
+DELETE FROM rita_domain_member WHERE source = 'world:genetics/290';
+
+REPLACE INTO rita_relation (subj, rel, obj, qty, n, status, source, rev) VALUES
+  ('obj:gene', 'has_part', 'obj:promoter', NULL, 1, 'kb', 'world:genetics/290', 'kb'),
+  ('obj:gene', 'used_for', 'act:learn', NULL, 2, 'kb', 'world:genetics/290', 'kb'),
+  ('obj:dna', 'made_of', 'obj:nucleotide', NULL, 1, 'kb', 'world:genetics/290', 'kb'),
+  ('obj:dna', 'used_for', 'act:store', NULL, 1, 'kb', 'world:genetics/290', 'kb'),
+  ('obj:rna', 'made_of', 'obj:nucleotide', NULL, 1, 'kb', 'world:genetics/290', 'kb'),
+  ('obj:chromosome', 'made_of', 'obj:dna', NULL, 1, 'kb', 'world:genetics/290', 'kb'),
+  ('obj:chromosome', 'has_part', 'obj:gene', NULL, 2, 'kb', 'world:genetics/290', 'kb'),
+  ('obj:genome', 'made_of', 'obj:dna', NULL, 1, 'kb', 'world:genetics/290', 'kb'),
+  ('obj:genome', 'has_part', 'obj:chromosome', NULL, 1, 'kb', 'world:genetics/290', 'kb'),
+  ('obj:genotype', 'has_part', 'obj:allele', NULL, 1, 'kb', 'world:genetics/290', 'kb'),
+  ('obj:phenotype', 'has_part', 'obj:trait', NULL, 1, 'kb', 'world:genetics/290', 'kb'),
+  ('obj:allele', 'part_of', 'obj:gene', NULL, 1, 'kb', 'world:genetics/290', 'kb'),
+  ('obj:transcription', 'used_for', 'act:learn', NULL, 1, 'kb', 'world:genetics/290', 'kb'),
+  ('obj:translation', 'used_for', 'act:learn', NULL, 1, 'kb', 'world:genetics/290', 'kb'),
+  ('obj:gene_expression', 'has_part', 'obj:transcription', NULL, 1, 'kb', 'world:genetics/290', 'kb'),
+  ('obj:gene_expression', 'has_part', 'obj:translation', NULL, 2, 'kb', 'world:genetics/290', 'kb'),
+  ('obj:gene_regulation', 'has_part', 'obj:promoter', NULL, 1, 'kb', 'world:genetics/290', 'kb'),
+  ('obj:replication', 'used_for', 'act:learn', NULL, 1, 'kb', 'world:genetics/290', 'kb'),
+  ('obj:mutation', 'has_quality', 'obj:genetic_fitness', NULL, 1, 'kb', 'world:genetics/290', 'kb'),
+  ('obj:selection', 'used_for', 'act:choose', NULL, 1, 'kb', 'world:genetics/290', 'kb'),
+  ('obj:haploid_cell', 'disjoint', 'obj:diploid_cell', NULL, 1, 'kb', 'world:genetics/290', 'kb'),
+  ('obj:messenger_rna', 'disjoint', 'obj:transfer_rna', NULL, 1, 'kb', 'world:genetics/290', 'kb'),
+  ('obj:heredity', 'used_for', 'act:learn', NULL, 1, 'kb', 'world:genetics/290', 'kb'),
+  ('obj:genetics', 'has_part', 'obj:gene_expression', NULL, 21, 'kb', 'world:genetics/290', 'kb'),
+  ('obj:genetics', 'has_part', 'obj:replication', NULL, 22, 'kb', 'world:genetics/290', 'kb'),
+  ('obj:genetics', 'has_part', 'obj:genotype', NULL, 23, 'kb', 'world:genetics/290', 'kb'),
+  ('obj:genetics', 'has_part', 'obj:phenotype', NULL, 24, 'kb', 'world:genetics/290', 'kb'),
+  ('obj:genetics', 'has_part', 'obj:selection', NULL, 25, 'kb', 'world:genetics/290', 'kb');
+
+REPLACE INTO rita_essence (concept, n, kind, rel, obj, note_ru, source) VALUES
+  ('obj:genetics', 1, 'essential', 'is_a', 'obj:science', 'генетика — наука о наследственности и изменчивости живых организмов', 'world:genetics/290'),
+  ('obj:genome', 1, 'essential', 'is_a', 'obj:matter', 'геном — полный набор наследственного материала организма или вируса', 'world:genetics/290'),
+  ('obj:trait', 1, 'essential', 'is_a', 'prop:property', 'признак — особенность строения, работы или поведения организма, по которой его можно отличить от другого', 'world:genetics/290'),
+  ('obj:gene_expression', 1, 'essential', 'is_a', 'obj:process', 'генная экспрессия — процесс использования информации гена для образования функционального продукта', 'world:genetics/290'),
+  ('obj:gene_regulation', 1, 'essential', 'is_a', 'obj:process', 'генная регуляция — процесс изменения уровня активности гена в клетке', 'world:genetics/290'),
+  ('obj:gene', 3, 'fact', 'fact', '', 'Ген может определять последовательность функционального продукта или влиять на её образование.', 'world:genetics/290'),
+  ('obj:dna', 3, 'fact', 'fact', '', 'ДНК хранит наследственную информацию в последовательности нуклеотидов.', 'world:genetics/290'),
+  ('obj:dna', 4, 'fact', 'fact', '', 'Две цепи ДНК соединяются комплементарным спариванием оснований.', 'world:genetics/290'),
+  ('obj:rna', 3, 'fact', 'fact', '', 'РНК участвует в передаче, регуляции или реализации генетической информации.', 'world:genetics/290'),
+  ('obj:chromosome', 3, 'fact', 'fact', '', 'Хромосома содержит молекулу ДНК и связанные с ней белки.', 'world:genetics/290'),
+  ('obj:genome', 3, 'fact', 'fact', '', 'Геном содержит полный набор генетического материала организма или клетки.', 'world:genetics/290'),
+  ('obj:heredity', 3, 'fact', 'fact', '', 'Наследственность передаёт признаки и генетическую информацию от родителей потомкам.', 'world:genetics/290'),
+  ('obj:mutation', 3, 'fact', 'fact', '', 'Мутация изменяет последовательность или организацию генетического материала.', 'world:genetics/290'),
+  ('obj:genotype', 3, 'fact', 'fact', '', 'Генотип организма включает совокупность его генетических вариантов.', 'world:genetics/290'),
+  ('obj:phenotype', 3, 'fact', 'fact', '', 'Фенотип формируется взаимодействием генотипа и условий среды.', 'world:genetics/290'),
+  ('obj:allele', 3, 'fact', 'fact', '', 'Аллели одного гена могут различаться последовательностью и влиянием на признак.', 'world:genetics/290'),
+  ('obj:trait', 3, 'fact', 'fact', '', 'Признак может зависеть от одного гена, нескольких генов и среды.', 'world:genetics/290'),
+  ('obj:replication', 3, 'fact', 'fact', '', 'Репликация ДНК создаёт копию молекулы перед делением клетки.', 'world:genetics/290'),
+  ('obj:transcription', 3, 'fact', 'fact', '', 'Транскрипция использует одну цепь ДНК как матрицу для синтеза РНК.', 'world:genetics/290'),
+  ('obj:translation', 3, 'fact', 'fact', '', 'Трансляция использует информацию матричной РНК для сборки белка.', 'world:genetics/290'),
+  ('obj:gene_expression', 3, 'fact', 'fact', '', 'Экспрессия гена включает использование его информации для образования функционального продукта.', 'world:genetics/290'),
+  ('obj:gene_regulation', 3, 'fact', 'fact', '', 'Регуляция генов изменяет уровень или место проявления экспрессии.', 'world:genetics/290'),
+  ('obj:selection', 3, 'fact', 'fact', '', 'Естественный отбор изменяет частоты наследуемых вариантов между поколениями.', 'world:genetics/290'),
+  ('obj:haploid_cell', 3, 'fact', 'fact', '', 'Гаплоидная клетка содержит один набор хромосом.', 'world:genetics/290'),
+  ('obj:diploid_cell', 3, 'fact', 'fact', '', 'Диплоидная клетка содержит два набора хромосом.', 'world:genetics/290'),
+  ('obj:genetics', 3, 'fact', 'fact', '', 'Генетика изучает наследственность, изменчивость и генетическую информацию.', 'world:genetics/290');
+
+REPLACE INTO rita_domain_member (domain, concept, source) VALUES
+  ('dom:science.biology.genetics', 'obj:gene', 'world:genetics/290'),
+  ('dom:science.biology.genetics', 'obj:dna', 'world:genetics/290'),
+  ('dom:science.biology.genetics', 'obj:rna', 'world:genetics/290'),
+  ('dom:science.biology.genetics', 'obj:chromosome', 'world:genetics/290'),
+  ('dom:science.biology.genetics', 'obj:genome', 'world:genetics/290'),
+  ('dom:science.biology.genetics', 'obj:genotype', 'world:genetics/290'),
+  ('dom:science.biology.genetics', 'obj:phenotype', 'world:genetics/290'),
+  ('dom:science.biology.genetics', 'obj:allele', 'world:genetics/290'),
+  ('dom:science.biology.genetics', 'obj:trait', 'world:genetics/290'),
+  ('dom:science.biology.genetics', 'obj:mutation', 'world:genetics/290'),
+  ('dom:science.biology.genetics', 'obj:replication', 'world:genetics/290'),
+  ('dom:science.biology.genetics', 'obj:transcription', 'world:genetics/290'),
+  ('dom:science.biology.genetics', 'obj:translation', 'world:genetics/290'),
+  ('dom:science.biology.genetics', 'obj:gene_expression', 'world:genetics/290'),
+  ('dom:science.biology.genetics', 'obj:gene_regulation', 'world:genetics/290'),
+  ('dom:science.biology.genetics', 'obj:selection', 'world:genetics/290'),
+  ('dom:science.biology.genetics', 'obj:heredity', 'world:genetics/290'),
+  ('dom:science.biology.genetics', 'obj:haploid_cell', 'world:genetics/290'),
+  ('dom:science.biology.genetics', 'obj:diploid_cell', 'world:genetics/290'),
+  ('dom:science.biology.genetics', 'obj:genetics', 'world:genetics/290');

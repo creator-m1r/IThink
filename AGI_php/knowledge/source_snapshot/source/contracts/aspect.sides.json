@@ -1,0 +1,8 @@
+{
+ "name": "aspect.sides",
+ "version": 1,
+ "provider": "RitaAspect::of",
+ "consumers": ["мышление (род в ответе «что такое»)", "вектор (ось aspect)", "конвейер Luna (стороны явлений)"],
+ "about": "Стороны понятия: сторона → доводы (источник с примером или номер правила), главная сущность, род для ответа.",
+ "shape": {"type": "object", "fields": {"sides": {"type": "object"}, "essence": {"type": "any"}, "genus": {"type": "string"}}}
+}

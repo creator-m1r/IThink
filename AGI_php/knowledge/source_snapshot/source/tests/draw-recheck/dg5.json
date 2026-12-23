@@ -1,0 +1,282 @@
+[
+    {
+        "id": "dg5-2-021",
+        "subject": "зубчатая передача",
+        "param": "модуль",
+        "unit": "mm",
+        "cond": "part=gear;place=table",
+        "standard": "ГОСТ 2.402"
+    },
+    {
+        "id": "dg5-2-022",
+        "subject": "зубчатая передача",
+        "param": "module",
+        "unit": "mm",
+        "cond": "part=gear;place=table",
+        "standard": "ISO 2203"
+    },
+    {
+        "id": "dg5-2-023",
+        "subject": "зубчатая передача",
+        "param": "число зубьев",
+        "unit": "count",
+        "cond": "part=gear;place=table",
+        "standard": "ГОСТ 2.402"
+    },
+    {
+        "id": "dg5-2-024",
+        "subject": "зубчатая передача",
+        "param": "number of teeth",
+        "unit": "count",
+        "cond": "part=gear;place=table",
+        "standard": "ISO 2203"
+    },
+    {
+        "id": "dg5-2-025",
+        "subject": "зубчатая передача",
+        "param": "угол профиля",
+        "unit": "deg",
+        "cond": "part=gear;place=table",
+        "standard": "ГОСТ 2.402"
+    },
+    {
+        "id": "dg5-2-026",
+        "subject": "зубчатая передача",
+        "param": "pressure angle",
+        "unit": "deg",
+        "cond": "part=gear;place=table",
+        "standard": "ISO 2203"
+    },
+    {
+        "id": "dg5-2-027",
+        "subject": "зубчатая передача",
+        "param": "угол наклона зуба",
+        "unit": "deg",
+        "cond": "part=gear;place=table",
+        "standard": "ГОСТ 2.402"
+    },
+    {
+        "id": "dg5-2-028",
+        "subject": "зубчатая передача",
+        "param": "helix angle",
+        "unit": "deg",
+        "cond": "part=gear;place=table",
+        "standard": "ISO 2203"
+    },
+    {
+        "id": "dg5-2-029",
+        "subject": "зубчатая передача",
+        "param": "ширина венца",
+        "unit": "mm",
+        "cond": "part=gear;place=table",
+        "standard": "ГОСТ 2.402"
+    },
+    {
+        "id": "dg5-2-030",
+        "subject": "зубчатая передача",
+        "param": "face width",
+        "unit": "mm",
+        "cond": "part=gear;place=table",
+        "standard": "ISO 2203"
+    },
+    {
+        "id": "dg5-2-031",
+        "subject": "зубчатая передача",
+        "param": "делительный диаметр",
+        "unit": "mm",
+        "cond": "part=gear;place=table",
+        "standard": "ГОСТ 2.402"
+    },
+    {
+        "id": "dg5-2-032",
+        "subject": "зубчатая передача",
+        "param": "pitch diameter",
+        "unit": "mm",
+        "cond": "part=gear;place=table",
+        "standard": "ISO 2203"
+    },
+    {
+        "id": "dg5-2-033",
+        "subject": "зубчатая передача",
+        "param": "наружный диаметр",
+        "unit": "mm",
+        "cond": "part=gear;place=table",
+        "standard": "ГОСТ 2.402"
+    },
+    {
+        "id": "dg5-2-034",
+        "subject": "зубчатая передача",
+        "param": "outside diameter",
+        "unit": "mm",
+        "cond": "part=gear;place=table",
+        "standard": "ISO 2203"
+    },
+    {
+        "id": "dg5-2-035",
+        "subject": "зубчатая передача",
+        "param": "межосевое расстояние",
+        "unit": "mm",
+        "cond": "doc=assembly;place=table",
+        "standard": "ГОСТ 2.402"
+    },
+    {
+        "id": "dg5-2-036",
+        "subject": "зубчатая передача",
+        "param": "centre distance",
+        "unit": "mm",
+        "cond": "doc=assembly;place=table",
+        "standard": "ISO 2203"
+    },
+    {
+        "id": "dg5-2-037",
+        "subject": "зубчатая передача",
+        "param": "передаточное отношение",
+        "unit": "ratio",
+        "cond": "doc=assembly;place=table",
+        "standard": "ГОСТ 2.402"
+    },
+    {
+        "id": "dg5-2-038",
+        "subject": "зубчатая передача",
+        "param": "transmission ratio",
+        "unit": "ratio",
+        "cond": "doc=assembly;place=table",
+        "standard": "ISO 2203"
+    },
+    {
+        "id": "dg5-2-043",
+        "subject": "шлицевое соединение",
+        "param": "число шлицов",
+        "unit": "count",
+        "cond": "feature=spline;place=table",
+        "standard": "ГОСТ 2.409"
+    },
+    {
+        "id": "dg5-2-044",
+        "subject": "шлицевое соединение",
+        "param": "наружный диаметр",
+        "unit": "mm",
+        "cond": "feature=spline;place=table",
+        "standard": "ГОСТ 2.409"
+    },
+    {
+        "id": "dg5-2-045",
+        "subject": "шлицевое соединение",
+        "param": "внутренний диаметр",
+        "unit": "mm",
+        "cond": "feature=spline;place=table",
+        "standard": "ГОСТ 2.409"
+    },
+    {
+        "id": "dg5-2-054",
+        "subject": "пружина",
+        "param": "диаметр проволоки",
+        "unit": "mm",
+        "cond": "part=spring;place=table",
+        "standard": "ГОСТ 2.401"
+    },
+    {
+        "id": "dg5-2-055",
+        "subject": "пружина",
+        "param": "wire diameter",
+        "unit": "mm",
+        "cond": "part=spring;place=table",
+        "standard": "ISO 2203"
+    },
+    {
+        "id": "dg5-2-056",
+        "subject": "пружина",
+        "param": "средний диаметр",
+        "unit": "mm",
+        "cond": "part=spring;place=table",
+        "standard": "ГОСТ 2.401"
+    },
+    {
+        "id": "dg5-2-057",
+        "subject": "пружина",
+        "param": "mean diameter",
+        "unit": "mm",
+        "cond": "part=spring;place=table",
+        "standard": "ISO 2203"
+    },
+    {
+        "id": "dg5-2-058",
+        "subject": "пружина",
+        "param": "свободная длина",
+        "unit": "mm",
+        "cond": "part=spring;place=table",
+        "standard": "ГОСТ 2.401"
+    },
+    {
+        "id": "dg5-2-059",
+        "subject": "пружина",
+        "param": "free length",
+        "unit": "mm",
+        "cond": "part=spring;place=table",
+        "standard": "ISO 2203"
+    },
+    {
+        "id": "dg5-2-060",
+        "subject": "пружина",
+        "param": "число рабочих витков",
+        "unit": "count",
+        "cond": "part=spring;place=table",
+        "standard": "ГОСТ 2.401"
+    },
+    {
+        "id": "dg5-2-061",
+        "subject": "пружина",
+        "param": "active coils",
+        "unit": "count",
+        "cond": "part=spring;place=table",
+        "standard": "ISO 2203"
+    },
+    {
+        "id": "dg5-2-062",
+        "subject": "пружина",
+        "param": "шаг витка",
+        "unit": "mm",
+        "cond": "part=spring;place=table",
+        "standard": "ГОСТ 2.401"
+    },
+    {
+        "id": "dg5-2-063",
+        "subject": "пружина",
+        "param": "coil pitch",
+        "unit": "mm",
+        "cond": "part=spring;place=table",
+        "standard": "ISO 2203"
+    },
+    {
+        "id": "dg5-3-029",
+        "subject": "размер углового шва",
+        "param": "катет или размер",
+        "unit": "mm",
+        "cond": "feature=weld;place=note",
+        "standard": "ГОСТ 2.312-72"
+    },
+    {
+        "id": "dg5-3-030",
+        "subject": "weld size",
+        "param": "size",
+        "unit": "mm",
+        "cond": "feature=weld;place=note",
+        "standard": "ISO 2553:2019"
+    },
+    {
+        "id": "dg5-3-031",
+        "subject": "длина шва",
+        "param": "длина",
+        "unit": "mm",
+        "cond": "feature=weld;place=note",
+        "standard": "ГОСТ 2.312-72"
+    },
+    {
+        "id": "dg5-3-032",
+        "subject": "weld length",
+        "param": "length",
+        "unit": "mm",
+        "cond": "feature=weld;place=note",
+        "standard": "ISO 2553:2019"
+    }
+]

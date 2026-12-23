@@ -1,0 +1,156 @@
+@ induce_feat.cc
+F1 ind_norm w:str -> str ; слово к сравнению: строчные буквы, ё как е, без пробелов по краям
+  return w.lower().replace("ё", "е").trim()
+T F1("Ёлка ") = "елка"
+F2 ind_lclass ch:str -> str ; класс буквы: v — гласная, s — мягкий или твёрдый знак, c — согласная
+  if "аеиоуыэюя".index(ch) >= 0 { return "v" }
+  if "ьъ".index(ch) >= 0 { return "s" }
+  return "c"
+T F2("о") = "v"
+T F2("ь") = "s"
+T F2("т") = "c"
+F3 ind_lits w:str -> list ; булевы признаки слова (литералы): конец в 1–4 буквы (короче слова), начало в 2–3 буквы (короче слова на две), класс последней буквы
+  x = F1(w)
+  out = []
+  n = x.len
+  for k in 1..5 {
+  if n > k { out.push("end:" + x.slice(n - k, n)) }
+  }
+  for k in 2..4 {
+  if n > k + 1 { out.push("beg:" + x.slice(0, k)) }
+  }
+  if n > 0 { out.push("last:" + F2(x.slice(n - 1, n))) }
+  return out
+T F3("кот") = ["end:т", "end:от", "last:c"]
+T F3("вода") = ["end:а", "end:да", "end:ода", "beg:во", "last:v"]
+F4 ind_set xs:list -> map ; список литералов → множество (литерал → истина) для быстрой проверки
+  out = {}
+  for x in xs { out[x] = true }
+  return out
+T F4(["a"]) = {a: true}
+F5 ind_fires body:list lits:map -> bool ; конъюнкция: правило срабатывает, когда у слова есть все литералы тела
+  for l in body {
+  if !lits.has(l) { return false }
+  }
+  return true
+T F5([], {}) = true
+T F5(["a"], {}) = false
+F6 ind_lit_narrows a:str b:str -> bool ; литерал a не шире b: тот же, или длиннее конец с тем же хвостом, или длиннее начало, или конец на букву класса b
+  if a == b { return true }
+  ka = a.slice(0, a.index(":"))
+  va = a.slice(a.index(":") + 1, a.len)
+  kb = b.slice(0, b.index(":"))
+  vb = b.slice(b.index(":") + 1, b.len)
+  if ka == "end" and kb == "end" { return va.len > vb.len and va.ends(vb) }
+  if ka == "beg" and kb == "beg" { return va.len > vb.len and va.starts(vb) }
+  if ka == "end" and kb == "last" { return F2(va.slice(va.len - 1, va.len)) == vb }
+  return false
+T F6("end:ка", "end:а") = true
+T F6("end:а", "end:ка") = false
+T F6("end:ость", "last:c") = false
+T F6("end:от", "last:c") = true
+F7 ind_body_narrows a:list b:list -> bool ; тело a не шире тела b: каждый литерал b сужен каким-то литералом a (a срабатывает только там, где срабатывает b)
+  for lb in b {
+  hit = false
+  for la in a {
+  if F6(la, lb) { hit = true }
+  }
+  if !hit { return false }
+  }
+  return true
+T F7(["end:ка"], ["end:а"]) = true
+T F7(["end:а"], ["end:ка"]) = false
+T F7(["end:ость", "beg:ра"], ["end:ость"]) = true
+F8 ind_tok_lits rd:list i:int tw:list gv:map -> list ; булевы признаки слова в предложении по разбору Риты (чтения порта sentence): часть речи, возможные падежи, предлог перед словом (или «без предлога»), части речи соседей, место до или после первого глагола, форма глагола (спрягаемая или неопределённая); дерево связей tw (слова tree.words, пусто — без дерева): вид связи с главным словом и часть речи главного слова; управление gv («предлог|падеж» → истина для главного глагола): слово после предлога — gov:1, если глагол требует этот предлог с одним из падежей слова, иначе gov:0
+  out = []
+  r = rd[i]
+  pos = str(r.get_or("pos", "none"))
+  out.push("pos:" + pos)
+  for g in r.get_or("gram", []) {
+  c = str(g).split("_")[0]
+  if " nom gen dat acc ins loc ".index(" " + c + " ") >= 0 and !out.has("case:" + c) { out.push("case:" + c) }
+  }
+  pp = "none"
+  if i > 0 { pp = str(rd[i - 1].get_or("pos", "none")) }
+  out.push("prevpos:" + pp)
+  if pp == "PREP" {
+  pw = str(rd[i - 1].get_or("word", "")).lower()
+  out.push("prep:" + pw)
+  gov = "gov:0"
+  for g in r.get_or("gram", []) {
+  if gv.has(pw + "|" + str(g).split("_")[0]) { gov = "gov:1" }
+  }
+  out.push(gov)
+  } else { out.push("noprep:1") }
+  np = "none"
+  if i + 1 < rd.len { np = str(rd[i + 1].get_or("pos", "none")) }
+  out.push("nextpos:" + np)
+  vi = -1
+  for j in 0..rd.len {
+  if vi < 0 and str(rd[j].get_or("pos", "")) == "VERB" { vi = j }
+  }
+  if vi < 0 { out.push("side:none") } else {
+  if i < vi { out.push("side:left") }
+  if i > vi { out.push("side:right") }
+  }
+  if pos == "VERB" {
+  vf = "fin"
+  for g in r.get_or("gram", []) {
+  if str(g) == "inf" { vf = "inf" }
+  }
+  out.push("vform:" + vf)
+  }
+  if tw.len > i {
+  w = tw[i]
+  out.push("link:" + str(w.get_or("link", "none")))
+  h = w.get_or("head", nil)
+  if h == nil { out.push("headpos:root") } else { out.push("headpos:" + str(tw[int(h)].get_or("pos", "none"))) }
+  }
+  return out
+T F8([{pos: "NOUN", gram: ["nom_sg"], word: "кот"}, {pos: "VERB", gram: ["pres_3sg"], word: "спит"}], 0, [], {}) = ["pos:NOUN", "case:nom", "prevpos:none", "noprep:1", "nextpos:VERB", "side:left"]
+T F8([{pos: "PREP", gram: [], word: "У"}, {pos: "NOUN", gram: ["gen_sg"], word: "моря"}], 1, [], {}) = ["pos:NOUN", "case:gen", "prevpos:PREP", "prep:у", "gov:0", "nextpos:none", "side:none"]
+T F8([{pos: "PREP", gram: [], word: "на"}, {pos: "NOUN", gram: ["acc_sg", "gen_sg"], word: "кота"}], 1, [], {"на|acc": true}) = ["pos:NOUN", "case:acc", "case:gen", "prevpos:PREP", "prep:на", "gov:1", "nextpos:none", "side:none"]
+T F8([{pos: "NOUN", gram: ["nom_sg"], word: "кот"}, {pos: "VERB", gram: ["pres_3sg"], word: "спит"}], 0, [{link: "nsubj", head: 1, pos: "NOUN"}, {link: "root", head: nil, pos: "VERB"}], {}) = ["pos:NOUN", "case:nom", "prevpos:none", "noprep:1", "nextpos:VERB", "side:left", "link:nsubj", "headpos:VERB"]
+F9 ind_split text:str -> list ; текст → предложения: конец предложения — точка, восклицательный или вопросительный знак; пробелы по краям снимаются, пустые не считаются
+  out = []
+  cur = ""
+  for ch in text.chars() {
+  cur = cur + ch
+  if ".!?".index(ch) >= 0 {
+  if cur.trim() != "" { out.push(cur.trim()) }
+  cur = ""
+  }
+  }
+  if cur.trim() != "" { out.push(cur.trim()) }
+  return out
+T F9("Кот спит. Пёс лает! Кто там?") = ["Кот спит.", "Пёс лает!", "Кто там?"]
+T F9("Без точки") = ["Без точки"]
+F10 ind_sent_lits res:map place:str prevn:map -> list ; булевы признаки предложения в тексте по разбору Риты (выход порта sentence): место (first, mid, last), первое слово и первые два, служебные слова и наречия (союзы, частицы, наречия), время сказуемого (лицо и число 1s…3p — настоящее или простое будущее, past_* — прошедшее), вопрос, цепная связь — местоимение в начале и повтор существительного предыдущего предложения (prevn: лемма → истина), не меньше двух прилагательных
+  out = ["place:" + place]
+  rd = res.get_or("readings", [])
+  if rd.len > 0 {
+  w1 = str(rd[0].get_or("word", "")).lower()
+  out.push("w1:" + w1)
+  if rd.len > 1 { out.push("w12:" + w1 + " " + str(rd[1].get_or("word", "")).lower()) }
+  if str(rd[0].get_or("pos", "")) == "PRON" { out.push("anaph:1") }
+  }
+  adj = 0
+  rep = false
+  for r in rd {
+  p = str(r.get_or("pos", ""))
+  lm = str(r.get_or("lemma", "")).lower()
+  if (p == "CONJ" or p == "PART" or p == "ADV") and !out.has("fw:" + lm) { out.push("fw:" + lm) }
+  if p == "ADJ" { adj += 1 }
+  if p == "NOUN" and prevn.has(lm) { rep = true }
+  }
+  if adj >= 2 { out.push("adjs:2") }
+  if rep { out.push("rep:1") }
+  vg = str(res.get_or("verb_gram", ""))
+  t = "none"
+  if vg.starts("past") { t = "past" }
+  if vg.len == 2 and "123".has(vg.slice(0, 1)) and "sp".has(vg.slice(1, 2)) { t = "pres" }
+  if vg.starts("fut") { t = "fut" }
+  out.push("tense:" + t)
+  if str(res.get_or("qmark", "no")) == "yes" { out.push("q:1") }
+  return out
+T F10({readings: [{word: "Например", pos: "ADV", lemma: "например"}, {word: "кот", pos: "NOUN", lemma: "кот"}], verb_gram: "3s", qmark: "no"}, "mid", {"кот": true}) = ["place:mid", "w1:например", "w12:например кот", "fw:например", "rep:1", "tense:pres"]

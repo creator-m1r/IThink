@@ -1,0 +1,16 @@
+-- Теория вероятностей и статистика: задача 140 — продолжение истории области после 2001 года.
+-- Новых понятий, связей, событий и параметров нет: используются понятия предыдущих задач.
+-- Метка строк — source = 'world:probability/140'. Договор данных — Rita/docs/24-WORLD-DOMAINS.md, раздел 7.
+-- Сведения: учебники и научные публикации по вероятностным моделям и статистике.
+
+DELETE FROM rita_history WHERE source LIKE 'world:probability/140%';
+
+REPLACE INTO rita_history (domain, n, year, when_ru, note_ru, concept, source) VALUES
+  ('dom:science.mathematics.probability', 17, 2004, '2004', 'В 2004 году вышло второе издание книги «Байесовский анализ данных», объединившее вероятностное моделирование и практический статистический вывод.', 'obj:statistics', 'world:probability/140 — А. Гелман и соавторы, «Bayesian Data Analysis», второе издание, 2004'),
+  ('dom:science.mathematics.probability', 18, 2006, '2006', 'В 2006 году вышла книга «Элементы статистического обучения», систематизировавшая статистические методы анализа данных и их вычислительные реализации.', 'obj:statistics', 'world:probability/140 — Т. Хасти, Р. Тибширани и Дж. Фридман, «The Elements of Statistical Learning», второе издание, 2006'),
+  ('dom:science.mathematics.probability', 19, 2008, '2008', 'В 2008 году второе издание книги «Статистическое принятие решений» изложило вероятностные модели решений при неопределённости и неполной информации.', 'obj:statistics', 'world:probability/140 — Дж. Бергер, «Statistical Decision Theory and Bayesian Analysis», второе издание, 2008'),
+  ('dom:science.mathematics.probability', 20, 2013, '2013', 'В 2013 году вышло учебное изложение статистического обучения, связавшее вероятностные модели с анализом данных и вычислительными методами.', 'obj:statistics', 'world:probability/140 — Т. Хасти, Р. Тибширани и М. Вайнер, «An Introduction to Statistical Learning», 2013'),
+  ('dom:science.mathematics.probability', 21, 2014, '2014', 'В 2014 году вышло третье издание книги «Байесовский анализ данных», расширившее изложение иерархических моделей и вычислительных методов.', 'obj:statistics', 'world:probability/140 — А. Гелман и соавторы, «Bayesian Data Analysis», третье издание, 2014'),
+  ('dom:science.mathematics.probability', 22, 2016, '2016', 'В 2016 году Брэдли Эфрон и Тревор Хасти опубликовали книгу о крупномасштабном статистическом выводе для множества одновременно изучаемых признаков.', 'obj:statistics', 'world:probability/140 — Б. Эфрон и Т. Хасти, «Computer Age Statistical Inference», 2016'),
+  ('dom:science.mathematics.probability', 23, 2017, '2017', 'В 2017 году публикация о языке Stan описала программную среду вероятностного моделирования с автоматическим дифференцированием и выборкой методом Маркова.', 'obj:statistics', 'world:probability/140 — Б. Карпентер и соавторы, «Stan: A Probabilistic Programming Language», 2017'),
+  ('dom:science.mathematics.probability', 24, 2020, '2020', 'В 2020 году вероятностные модели и вычислительная статистика продолжили применяться для анализа неопределённости, прогнозирования и проверки научных данных.', 'obj:statistics', 'world:probability/140 — Национальные академии наук, «Reproducibility and Replicability in Science», 2019; учебные руководства по вычислительной статистике');

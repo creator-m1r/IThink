@@ -1,0 +1,68 @@
+@ mind_circuit.php
+A dl_say
+F1 ck_gate op:str a:bool b:bool -> bool ; логический элемент по имени: AND — И, OR — ИЛИ, NOT — НЕ, NAND — И-НЕ, NOR — ИЛИ-НЕ, XOR — Исключающее ИЛИ, XNOR — его отрицание (равенство), BUF — повторитель
+  if op == "AND" { return a and b }
+  if op == "OR" { return a or b }
+  if op == "NOT" { return !a }
+  if op == "NAND" { return !(a and b) }
+  if op == "NOR" { return !(a or b) }
+  if op == "XOR" { return a != b }
+  if op == "XNOR" { return a == b }
+  return a
+F2 ck_eval d:any id:str ins:map state:map -> map ; вычислить схему rita_circuit_gate: сигналы — входы и прежнее состояние (триггеры); элементы по порядку, проход за проходом, пока сигналы не устоятся (не больше 16 проходов — схема с генерацией не зависает); итог — все сигналы схемы
+  sig = {}
+  for k in state.keys() { sig[str(k)] = state[k] == true }
+  for k in ins.keys() { sig[str(k)] = ins[k] == true }
+  gates = db_query(d, "SELECT out, op, a, b FROM rita_circuit_gate WHERE circuit = ? ORDER BY ord", [id])
+  pass = 0
+  changed = true
+  while changed and pass < 16 {
+  changed = false
+  pass = pass + 1
+  for g in gates {
+  o = str(g["out"])
+  v = F1(str(g["op"]), sig.get_or(str(g["a"]), false) == true, sig.get_or(str(g["b"]), false) == true)
+  if !sig.has(o) or (sig[o] == true) != v {
+  sig[o] = v
+  changed = true
+  }
+  }
+  }
+  return sig
+F3 ck_bits sig:map names:str -> str ; выбранные сигналы строкой светофора: «A=1 B=0»
+  out = []
+  for n in names.split(",") {
+  v = "0"
+  if sig.get_or(str(n).trim(), false) == true { v = "1" }
+  out.push(str(n).trim() + "=" + v)
+  }
+  return out.join(" ")
+F4 m_ck_ask ctx:map -> map ; модуль разговора: «схема полусумматор: A=1 B=1» — вычислить схему по названию (rita_circuit.title или id) и входам; без входов — все нули; нет такой схемы — список схем
+  dbp = str(ctx.get_or("db", ""))
+  if dbp == "" { return {} }
+  d = db_open(dbp)
+  if db_query(d, "SELECT name FROM sqlite_master WHERE name = 'rita_circuit'", []).len == 0 { return {} }
+  text = str(ctx.get_or("text", "")).lower().replace("ё", "е")
+  best = {}
+  bl = 0
+  for c in db_query(d, "SELECT id, title, inputs, outputs FROM rita_circuit", []) {
+  t = str(c["title"]).lower().replace("ё", "е")
+  if t.len > bl and (text.index(t) >= 0 or text.index(str(c["id"])) >= 0) {
+  best = c
+  bl = t.len
+  }
+  }
+  if bl == 0 {
+  ls = []
+  for c in db_query(d, "SELECT title FROM rita_circuit ORDER BY id", []) { ls.push(str(c["title"])) }
+  return {reply: dl_say(d, "circuit.none").replace("{list}", ls.join(", ")), note: "схема: не найдена", final: true}
+  }
+  ins = {}
+  up = str(ctx.get_or("text", "")).upper()
+  for n in str(best["inputs"]).split(",") {
+  k = str(n).trim()
+  ins[k] = up.index(k + "=1") >= 0 or up.index(k + " = 1") >= 0
+  }
+  sig = F2(d, str(best["id"]), ins, {})
+  r = dl_say(d, "circuit.result").replace("{title}", str(best["title"])).replace("{in}", F3(sig, str(best["inputs"]))).replace("{out}", F3(sig, str(best["outputs"])))
+  return {reply: r, note: "схема: " + str(best["id"]), final: true}

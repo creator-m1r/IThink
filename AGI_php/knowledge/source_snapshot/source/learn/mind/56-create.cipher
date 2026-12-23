@@ -1,0 +1,79 @@
+@ mind_create.php
+A an_id
+A qn_head
+F1 cr_parse text:str -> map ; творческая просьба: шутка (пошути, анекдот, шутку про X), история (сочини, расскажи историю, сказку про X), стих (стих, стишок, стихотворение про X) → {kind, about}
+  t = text.trim().replace("?", "").replace("!", "").trim()
+  if regex_find("^(?i)(пошути|расскажи (анекдот|шутку)|придумай (анекдот|шутку)|шутка)", t) != "" { return {kind: "joke", about: regex_find("[а-яё]+$", regex_find("(?i)(про|о|об) [а-яё]+$", t))} }
+  if regex_find("^(?i)(сочини|придумай|расскажи|напиши) (мне )?(историю|сказку|рассказ)", t) != "" { return {kind: "story", about: regex_find("[а-яё]+$", regex_find("(?i)(про|о|об) [а-яё]+$", t))} }
+  if regex_find("^(?i)(сочини|придумай|напиши) (мне )?(стих|стишок|стихотворение|четверостишие)", t) != "" { return {kind: "poem", about: regex_find("[а-яё]+$", regex_find("(?i)(про|о|об) [а-яё]+$", t))} }
+  return {}
+T F1("Сочини историю про пингвина") = {kind: "story", about: "пингвина"}
+T F1("пошути") = {kind: "joke", about: ""}
+F2 cr_facts d:any id:str -> map ; факты героя из картины мира: род, умения, неумения, части, где живёт, что ест
+  kd = ""
+  for r in db_query(d, "SELECT obj FROM rita_relation WHERE subj = ? AND rel = 'is_a' ORDER BY n LIMIT 1", [id]) { kd = qn_head(d, str(r["obj"])) }
+  cans = []
+  cannots = []
+  for r in db_query(d, "SELECT rel, obj, polarity FROM rita_relation WHERE subj = ? AND rel IN ('can', 'cannot') AND obj NOT IN ('act:eat', 'act:breathe', 'act:live', 'act:grow', 'act:move') ORDER BY n LIMIT 5", [id]) {
+  if str(r["rel"]) == "cannot" or str(r["polarity"]) == "-" { cannots.push(qn_head(d, str(r["obj"]))) } else { cans.push(qn_head(d, str(r["obj"]))) }
+  }
+  home = ""
+  for r in db_query(d, "SELECT obj FROM rita_relation WHERE subj = ? AND rel IN ('lives_in', 'located_in') ORDER BY n LIMIT 1", [id]) { home = qn_head(d, str(r["obj"])) }
+  food = ""
+  for r in db_query(d, "SELECT obj FROM rita_relation WHERE subj = ? AND rel = 'eats' ORDER BY n LIMIT 1", [id]) { food = qn_head(d, str(r["obj"])) }
+  return {name: qn_head(d, id), kind: kd, can: cans, cannot: cannots, home: home, food: food}
+F3 cr_hero d:any about:str n:int -> str ; герой: названный предмет или животное с неумением и умением (для шутки — контраст), выбор по номеру
+  if about != "" {
+  id = an_id(d, about)
+  if id != "" { return id }
+  }
+  cs = db_query(d, "SELECT DISTINCT a.subj FROM rita_relation a JOIN rita_relation b ON b.subj = a.subj WHERE a.rel = 'cannot' AND b.rel = 'can' AND a.subj LIKE 'obj:%' ORDER BY a.subj LIMIT 80", [])
+  if cs.len == 0 { return "" }
+  return str(cs[(n * 37) % cs.len]["subj"])
+F4 cr_rhyme d:any w:str -> str ; рифма к слову из картины мира: понятие с теми же последними тремя буквами (другое слово)
+  e = w.slice(w.len - 3, w.len)
+  r = db_query(d, "SELECT head FROM rita_concept WHERE head LIKE ? AND head <> ? AND head NOT LIKE '% %' AND length(head) BETWEEN 4 AND 10 ORDER BY length(head) LIMIT 1", ["%" + e, w])
+  if r.len == 0 { return "" }
+  return str(r[0]["head"])
+F5 m_create ctx:map -> map ; модуль мышления стадии reply (творчество из фактов, по образцу генерации текста): шутка на контрасте умения и неумения, история по схеме «герой — желание — препятствие — сила — развязка», четверостишие с рифмой по окончаниям — всё из фактов картины мира, по номеру реплики разное
+  q0 = F1(str(ctx.get_or("text", "")))
+  if !q0.has("kind") { return {} }
+  dbp = str(ctx.get_or("db", ""))
+  if dbp == "" { return {} }
+  d = db_open(dbp)
+  n = int(ctx.get_or("turn", 0))
+  id = F3(d, str(q0["about"]), n)
+  if id == "" { return {} }
+  f = F2(d, id)
+  nm = str(f["name"])
+  k = str(q0["kind"])
+  cn = ""
+  if f["cannot"].len > 0 { cn = str(f["cannot"][0]) }
+  ca = ""
+  if f["can"].len > 0 { ca = str(f["can"][0]) }
+  if k == "joke" {
+  if cn != "" and ca != "" { return {reply: "Почему " + nm + " не умеет " + cn + "? Потому что занят: он умеет " + ca + ", а на всё сразу времени не хватает!", note: "творчество: шутка"} }
+  return {reply: "Встретились " + nm + " и думающая машина. Машина спрашивает: «Ты кто?» — «" + nm.slice(0, 1).upper() + nm.slice(1, nm.len) + "». — «А я думала, ты понятие из моей картины мира!»", note: "творчество: шутка"}
+  }
+  if k == "story" {
+  st = "Жил-был " + nm
+  if str(f["kind"]) != "" { st = st + " — " + str(f["kind"]) }
+  if str(f["home"]) != "" { st = st + ", и жил он в месте под названием " + str(f["home"]) }
+  st = st + "."
+  if cn != "" { st = st + " Больше всего на свете ему хотелось " + cn + ", но никак не получалось." }
+  if ca != "" { st = st + " Зато он умел " + ca + "." }
+  if str(f["food"]) != "" { st = st + " Однажды, отправившись за едой — а ел он " + str(f["food"]) + ", — он попал в беду." } else { st = st + " Однажды он попал в беду." }
+  if ca != "" { st = st + " И спасло его именно то, что он умел " + ca + "." }
+  st = st + " С тех пор " + nm + " понял: сила — в том, что умеешь ты сам."
+  return {reply: st, note: "творчество: история"}
+  }
+  w1 = nm
+  r1 = F4(d, w1)
+  l1 = "Есть на свете " + nm + ","
+  l2 = "Он умеет " + ca + "."
+  if ca == "" { l2 = "Он — " + str(f["kind"]) + "." }
+  l3 = "Не умеет он " + cn + ","
+  if cn == "" { l3 = "Всё он делает, как может," }
+  l4 = "Но о том не тужит он."
+  if r1 != "" { l4 = "Как и всякий " + r1 + "." }
+  return {reply: l1 + "\n" + l2 + "\n" + l3 + "\n" + l4, note: "творчество: стих"}

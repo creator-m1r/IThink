@@ -1,0 +1,9 @@
+;; Защищённая среда проверок компетенции «Программирование» (sandbox-exec macOS, Rita/docs/48-COMPETENCES.md, раздел 7):
+;; код, который написала Рита, компилируется и тестируется без сети и без права писать вне папки проекта.
+;; Временные папки системы открыты: компиляторам (clang, swiftc) нужны промежуточные файлы.
+(version 1)
+(allow default)
+(deny network*)
+(allow network* (local unix))
+(deny file-write*)
+(allow file-write* (subpath (param "DIR")) (subpath "/private/tmp") (subpath "/private/var/folders") (subpath "/dev"))

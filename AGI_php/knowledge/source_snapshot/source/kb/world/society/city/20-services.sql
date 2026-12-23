@@ -1,0 +1,130 @@
+-- Город, задача 20: городские службы — понятия, их место в картине мира и назначение.
+-- Общий род «городская служба» (obj:city_service) и тринадцать служб города (водоканал, электросеть, общественный
+-- транспорт, уборка улиц, теплоснабжение, газоснабжение, вывоз мусора, противопожарная служба, полиция, жилищная
+-- служба, дорожная служба, озеленение, аварийная служба); членство уже созданной службы города (скорая помощь).
+-- Почта и больница — члены области (world:city/10). Метка строк — source = 'world:city/20'.
+-- Договор данных — Rita/docs/24-WORLD-DOMAINS.md, раздел 7.
+-- Сведения: Большая российская энциклопедия (статьи «Водоснабжение», «Электроснабжение», «Городской транспорт»,
+-- «Теплоснабжение», «Газоснабжение», «Пожарная охрана», «Полиция», «Благоустройство», «Коммунальное хозяйство»);
+-- СП 30.13330.2016; Федеральный закон «О полиции».
+
+DELETE FROM rita_concept WHERE source = 'world:city/20';
+DELETE FROM rita_relation WHERE source = 'world:city/20';
+DELETE FROM rita_essence WHERE source = 'world:city/20';
+DELETE FROM rita_domain_member WHERE source = 'world:city/20';
+
+REPLACE INTO rita_concept (id, class, head, mods, tail, gender, status, source, rev, note_ru) VALUES
+  ('obj:city_service', 'object', 'служба', 'городской', '', 'f', 'kb', 'world:city/20', 'kb', NULL),
+  ('obj:water_utility', 'object', 'водоканал', '', '', 'm', 'kb', 'world:city/20', 'kb', NULL),
+  ('obj:power_grid', 'object', 'электросеть', '', '', 'f', 'kb', 'world:city/20', 'kb', NULL),
+  ('obj:public_transport', 'object', 'транспорт', 'общественный', '', 'm', 'kb', 'world:city/20', 'kb', NULL),
+  ('obj:street_cleaning', 'object', 'уборка', '', 'улица:gen_pl', 'f', 'kb', 'world:city/20', 'kb', NULL),
+  ('obj:heat_supply', 'object', 'теплоснабжение', '', '', 'n', 'kb', 'world:city/20', 'kb', NULL),
+  ('obj:gas_supply', 'object', 'газоснабжение', '', '', 'n', 'kb', 'world:city/20', 'kb', NULL),
+  ('obj:waste_removal', 'object', 'вывоз', '', 'мусор:gen_sg', 'm', 'kb', 'world:city/20', 'kb', NULL),
+  ('obj:fire_service', 'object', 'служба', 'противопожарный', '', 'f', 'kb', 'world:city/20', 'kb', NULL),
+  ('obj:police', 'object', 'полиция', '', '', 'f', 'kb', 'world:city/20', 'kb', NULL),
+  ('obj:housing_service', 'object', 'служба', 'жилищный', '', 'f', 'kb', 'world:city/20', 'kb', NULL),
+  ('obj:road_service', 'object', 'служба', 'дорожный', '', 'f', 'kb', 'world:city/20', 'kb', NULL),
+  ('obj:landscaping', 'object', 'озеленение', '', '', 'n', 'kb', 'world:city/20', 'kb', NULL),
+  ('obj:emergency_service', 'object', 'служба', 'аварийный', '', 'f', 'kb', 'world:city/20', 'kb', NULL);
+
+REPLACE INTO rita_relation (subj, rel, obj, qty, n, status, source, rev) VALUES
+  ('obj:city_service', 'is_a', 'obj:group_people', NULL, 1, 'kb', 'world:city/20', 'kb'),
+  ('obj:water_utility', 'is_a', 'obj:city_service', NULL, 1, 'kb', 'world:city/20', 'kb'),
+  ('obj:power_grid', 'is_a', 'obj:city_service', NULL, 1, 'kb', 'world:city/20', 'kb'),
+  ('obj:public_transport', 'is_a', 'obj:city_service', NULL, 1, 'kb', 'world:city/20', 'kb'),
+  ('obj:street_cleaning', 'is_a', 'obj:city_service', NULL, 1, 'kb', 'world:city/20', 'kb'),
+  ('obj:heat_supply', 'is_a', 'obj:city_service', NULL, 1, 'kb', 'world:city/20', 'kb'),
+  ('obj:gas_supply', 'is_a', 'obj:city_service', NULL, 1, 'kb', 'world:city/20', 'kb'),
+  ('obj:waste_removal', 'is_a', 'obj:city_service', NULL, 1, 'kb', 'world:city/20', 'kb'),
+  ('obj:fire_service', 'is_a', 'obj:city_service', NULL, 1, 'kb', 'world:city/20', 'kb'),
+  ('obj:police', 'is_a', 'obj:city_service', NULL, 1, 'kb', 'world:city/20', 'kb'),
+  ('obj:housing_service', 'is_a', 'obj:city_service', NULL, 1, 'kb', 'world:city/20', 'kb'),
+  ('obj:road_service', 'is_a', 'obj:city_service', NULL, 1, 'kb', 'world:city/20', 'kb'),
+  ('obj:landscaping', 'is_a', 'obj:city_service', NULL, 1, 'kb', 'world:city/20', 'kb'),
+  ('obj:emergency_service', 'is_a', 'obj:city_service', NULL, 1, 'kb', 'world:city/20', 'kb'),
+  ('obj:water_utility', 'used_for', 'act:help_people', NULL, 1, 'kb', 'world:city/20', 'kb'),
+  ('obj:power_grid', 'used_for', 'act:light', NULL, 1, 'kb', 'world:city/20', 'kb'),
+  ('obj:power_grid', 'used_for', 'act:work', NULL, 2, 'kb', 'world:city/20', 'kb'),
+  ('obj:public_transport', 'used_for', 'act:carry_people', NULL, 1, 'kb', 'world:city/20', 'kb'),
+  ('obj:public_transport', 'used_for', 'act:move', NULL, 2, 'kb', 'world:city/20', 'kb'),
+  ('obj:street_cleaning', 'used_for', 'act:help_people', NULL, 1, 'kb', 'world:city/20', 'kb'),
+  ('obj:heat_supply', 'used_for', 'act:keep_warm', NULL, 1, 'kb', 'world:city/20', 'kb'),
+  ('obj:gas_supply', 'used_for', 'act:cook_food', NULL, 1, 'kb', 'world:city/20', 'kb'),
+  ('obj:gas_supply', 'used_for', 'act:keep_warm', NULL, 2, 'kb', 'world:city/20', 'kb'),
+  ('obj:waste_removal', 'used_for', 'act:help_people', NULL, 1, 'kb', 'world:city/20', 'kb'),
+  ('obj:fire_service', 'used_for', 'act:help_people', NULL, 1, 'kb', 'world:city/20', 'kb'),
+  ('obj:police', 'used_for', 'act:help_people', NULL, 1, 'kb', 'world:city/20', 'kb'),
+  ('obj:police', 'used_for', 'act:guard_house', NULL, 2, 'kb', 'world:city/20', 'kb'),
+  ('obj:housing_service', 'used_for', 'act:help_people', NULL, 1, 'kb', 'world:city/20', 'kb'),
+  ('obj:road_service', 'used_for', 'act:move', NULL, 1, 'kb', 'world:city/20', 'kb'),
+  ('obj:road_service', 'used_for', 'act:help_people', NULL, 2, 'kb', 'world:city/20', 'kb'),
+  ('obj:landscaping', 'used_for', 'act:help_people', NULL, 1, 'kb', 'world:city/20', 'kb'),
+  ('obj:emergency_service', 'used_for', 'act:help_people', NULL, 1, 'kb', 'world:city/20', 'kb'),
+  ('obj:water_utility', 'has_part', 'obj:water_supply', NULL, 1, 'kb', 'world:city/20', 'kb'),
+  ('obj:water_utility', 'has_part', 'obj:sewage', NULL, 2, 'kb', 'world:city/20', 'kb'),
+  ('obj:power_grid', 'has_part', 'obj:power_line', NULL, 1, 'kb', 'world:city/20', 'kb'),
+  ('obj:public_transport', 'has_part', 'obj:bus', NULL, 1, 'kb', 'world:city/20', 'kb'),
+  ('obj:public_transport', 'has_part', 'obj:tram', NULL, 2, 'kb', 'world:city/20', 'kb'),
+  ('obj:public_transport', 'has_part', 'obj:metro', NULL, 3, 'kb', 'world:city/20', 'kb'),
+  ('obj:city', 'has_part', 'obj:water_utility', NULL, 19, 'kb', 'world:city/20', 'kb'),
+  ('obj:city', 'has_part', 'obj:power_grid', NULL, 20, 'kb', 'world:city/20', 'kb'),
+  ('obj:city', 'has_part', 'obj:public_transport', NULL, 21, 'kb', 'world:city/20', 'kb'),
+  ('obj:city', 'has_part', 'obj:street_cleaning', NULL, 22, 'kb', 'world:city/20', 'kb'),
+  ('obj:city', 'has_part', 'obj:heat_supply', NULL, 23, 'kb', 'world:city/20', 'kb'),
+  ('obj:city', 'has_part', 'obj:gas_supply', NULL, 24, 'kb', 'world:city/20', 'kb'),
+  ('obj:city', 'has_part', 'obj:waste_removal', NULL, 25, 'kb', 'world:city/20', 'kb'),
+  ('obj:city', 'has_part', 'obj:fire_service', NULL, 26, 'kb', 'world:city/20', 'kb'),
+  ('obj:city', 'has_part', 'obj:police', NULL, 27, 'kb', 'world:city/20', 'kb'),
+  ('obj:city', 'has_part', 'obj:housing_service', NULL, 28, 'kb', 'world:city/20', 'kb'),
+  ('obj:city', 'has_part', 'obj:road_service', NULL, 29, 'kb', 'world:city/20', 'kb'),
+  ('obj:city', 'has_part', 'obj:landscaping', NULL, 30, 'kb', 'world:city/20', 'kb'),
+  ('obj:city', 'has_part', 'obj:emergency_service', NULL, 31, 'kb', 'world:city/20', 'kb');
+
+REPLACE INTO rita_essence (concept, n, kind, rel, obj, note_ru, source) VALUES
+  ('obj:city_service', 1, 'essential', 'is_a', 'obj:group_people', 'городская служба — организация, которая обеспечивает горожан водой, теплом, электричеством, транспортом, чистотой и порядком', 'world:city/20 — Большая российская энциклопедия, статья «Коммунальное хозяйство»'),
+  ('obj:city_service', 2, 'fact', 'fact', '', 'Городские службы содержат сети, дороги, транспорт и места общего пользования за счёт платы жителей и средств города.', 'world:city/20 — Большая российская энциклопедия, статья «Коммунальное хозяйство»'),
+  ('obj:water_utility', 1, 'essential', 'is_a', 'obj:city_service', 'водоканал — городская служба, которая подаёт воду в дома и уводит сточные воды', 'world:city/20 — Большая российская энциклопедия, статья «Водоснабжение»'),
+  ('obj:water_utility', 2, 'fact', 'fact', '', 'Водоканал берёт воду из рек, озёр и подземных источников, очищает её и подаёт в город.', 'world:city/20 — Большая российская энциклопедия, статья «Водоснабжение»'),
+  ('obj:power_grid', 1, 'essential', 'is_a', 'obj:city_service', 'электросеть — городская служба, которая передаёт и распределяет электрическую энергию между домами и предприятиями', 'world:city/20 — Большая российская энциклопедия, статья «Электроснабжение»'),
+  ('obj:power_grid', 2, 'fact', 'fact', '', 'Электросеть получает энергию от электростанций и распределяет её по линиям и подстанциям.', 'world:city/20 — Большая российская энциклопедия, статья «Электроснабжение»'),
+  ('obj:public_transport', 1, 'essential', 'is_a', 'obj:city_service', 'общественный транспорт — городская служба, которая перевозит пассажиров автобусами, трамваями и метро по установленным маршрутам', 'world:city/20 — Большая российская энциклопедия, статья «Городской транспорт»'),
+  ('obj:public_transport', 2, 'fact', 'fact', '', 'Общественный транспорт работает по маршрутам и расписанию, а плату за проезд берут за поездку или по проездному билету.', 'world:city/20 — Большая российская энциклопедия, статья «Городской транспорт»'),
+  ('obj:street_cleaning', 1, 'essential', 'is_a', 'obj:city_service', 'уборка улиц — городская служба, которая очищает проезжую часть и тротуары от мусора, пыли и снега', 'world:city/20 — Большая российская энциклопедия, статья «Благоустройство»'),
+  ('obj:street_cleaning', 2, 'fact', 'fact', '', 'Уборку улиц проводят вручную и машинами: подметают, моют и убирают снег.', 'world:city/20 — Большая российская энциклопедия, статья «Благоустройство»'),
+  ('obj:heat_supply', 1, 'essential', 'is_a', 'obj:city_service', 'теплоснабжение — городская служба, которая подаёт тепло в дома и учреждения по тепловым сетям', 'world:city/20 — Большая российская энциклопедия, статья «Теплоснабжение»'),
+  ('obj:heat_supply', 2, 'fact', 'fact', '', 'Тепло в дома подают по тепловым сетям от котельных и тепловых электростанций.', 'world:city/20 — Большая российская энциклопедия, статья «Теплоснабжение»'),
+  ('obj:gas_supply', 1, 'essential', 'is_a', 'obj:city_service', 'газоснабжение — городская служба, которая подаёт горючий газ в дома и на предприятия по газовым сетям', 'world:city/20 — Большая российская энциклопедия, статья «Газоснабжение»'),
+  ('obj:gas_supply', 2, 'fact', 'fact', '', 'Газ в дома подают по газопроводам, а его подачу регулируют запорной арматурой.', 'world:city/20 — Большая российская энциклопедия, статья «Газоснабжение»'),
+  ('obj:waste_removal', 1, 'essential', 'is_a', 'obj:city_service', 'вывоз мусора — городская служба, которая собирает бытовые отходы и увозит их на полигоны и перерабатывающие предприятия', 'world:city/20 — Большая российская энциклопедия, статья «Отходы»'),
+  ('obj:waste_removal', 2, 'fact', 'fact', '', 'Вывоз мусора организуют по графику, а отходы сортируют для переработки.', 'world:city/20 — Большая российская энциклопедия, статья «Отходы»'),
+  ('obj:fire_service', 1, 'essential', 'is_a', 'obj:city_service', 'противопожарная служба — городская служба, которая тушит пожары, спасает людей и проверяет пожарную безопасность', 'world:city/20 — Большая российская энциклопедия, статья «Пожарная охрана»'),
+  ('obj:fire_service', 2, 'fact', 'fact', '', 'Противопожарная служба приезжает по вызову, тушит огонь и помогает людям выбраться из здания.', 'world:city/20 — Большая российская энциклопедия, статья «Пожарная охрана»'),
+  ('obj:police', 1, 'essential', 'is_a', 'obj:city_service', 'полиция — городская служба, которая охраняет общественный порядок и защищает людей и их имущество', 'world:city/20 — Федеральный закон «О полиции», статья 1'),
+  ('obj:police', 2, 'fact', 'fact', '', 'Полиция принимает сообщения о правонарушениях и приезжает на место происшествия.', 'world:city/20 — Федеральный закон «О полиции», статья 12'),
+  ('obj:housing_service', 1, 'essential', 'is_a', 'obj:city_service', 'жилищная служба — городская служба, которая обслуживает и ремонтирует жилые дома и их общее имущество', 'world:city/20 — Жилищный кодекс Российской Федерации, раздел об управлении многоквартирными домами'),
+  ('obj:housing_service', 2, 'fact', 'fact', '', 'Жилищная служба следит за исправностью крыш, лестниц, лифтов и инженерных сетей дома.', 'world:city/20 — Жилищный кодекс Российской Федерации, раздел об общем имуществе'),
+  ('obj:road_service', 1, 'essential', 'is_a', 'obj:city_service', 'дорожная служба — городская служба, которая строит и ремонтирует дороги, тротуары и мосты', 'world:city/20 — Большая российская энциклопедия, статья «Дорожное хозяйство»'),
+  ('obj:road_service', 2, 'fact', 'fact', '', 'Дорожная служба укладывает покрытие, ремонтирует ямы и убирает снег с дорог.', 'world:city/20 — Большая российская энциклопедия, статья «Дорожное хозяйство»'),
+  ('obj:landscaping', 1, 'essential', 'is_a', 'obj:city_service', 'озеленение — городская служба, которая сажает деревья и кустарники, разбивает газоны и ухаживает за зелёными насаждениями', 'world:city/20 — Большая российская энциклопедия, статья «Благоустройство»'),
+  ('obj:landscaping', 2, 'fact', 'fact', '', 'Озеленение сажает деревья и кустарники, разбивает газоны и ухаживает за ними.', 'world:city/20 — Большая российская энциклопедия, статья «Благоустройство»'),
+  ('obj:emergency_service', 1, 'essential', 'is_a', 'obj:city_service', 'аварийная служба — городская служба, которая устраняет аварии в сетях воды, тепла и электричества', 'world:city/20 — Большая российская энциклопедия, статья «Коммунальное хозяйство»'),
+  ('obj:emergency_service', 2, 'fact', 'fact', '', 'Аварийная служба работает круглосуточно и выезжает на порывы труб и отключения сетей.', 'world:city/20 — Большая российская энциклопедия, статья «Коммунальное хозяйство»');
+
+REPLACE INTO rita_domain_member (domain, concept, source) VALUES
+  ('dom:society.city', 'obj:city_service', 'world:city/20'),
+  ('dom:society.city', 'obj:water_utility', 'world:city/20'),
+  ('dom:society.city', 'obj:power_grid', 'world:city/20'),
+  ('dom:society.city', 'obj:public_transport', 'world:city/20'),
+  ('dom:society.city', 'obj:street_cleaning', 'world:city/20'),
+  ('dom:society.city', 'obj:heat_supply', 'world:city/20'),
+  ('dom:society.city', 'obj:gas_supply', 'world:city/20'),
+  ('dom:society.city', 'obj:waste_removal', 'world:city/20'),
+  ('dom:society.city', 'obj:fire_service', 'world:city/20'),
+  ('dom:society.city', 'obj:police', 'world:city/20'),
+  ('dom:society.city', 'obj:housing_service', 'world:city/20'),
+  ('dom:society.city', 'obj:road_service', 'world:city/20'),
+  ('dom:society.city', 'obj:landscaping', 'world:city/20'),
+  ('dom:society.city', 'obj:emergency_service', 'world:city/20'),
+  ('dom:society.city', 'obj:ambulance', 'world:city/20');

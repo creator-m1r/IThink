@@ -1,0 +1,13 @@
+{
+  "recorded_at": "2026-11-14",
+  "source": "rita-source-browser",
+  "requestedUrl": "https://ru.wikipedia.org/wiki/Обратный_клапан",
+  "finalUrl": "https://ru.wikipedia.org/wiki/Обратный_клапан",
+  "status": 200,
+  "content_type": "text/html; charset=utf-8",
+  "title": "Обратный клапан",
+  "author": "",
+  "kind": "wiki",
+  "format": "html",
+  "body": "<html lang=\"ru\"><head><meta charset=\"utf-8\"><title>Обратный клапан</title></head><body><p>Обратный клапан пропускает среду в одном направлении и не даёт обратного течения.</p></body></html>"
+}

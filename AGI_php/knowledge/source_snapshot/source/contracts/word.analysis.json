@@ -1,0 +1,31 @@
+{
+ "name": "word.analysis",
+ "version": 1,
+ "provider": "RitaWord::analyze",
+ "consumers": [
+  "RitaSentence",
+  "RitaSyntax",
+  "RitaComprehend",
+  "RitaMathAlgo",
+  "RitaProblem"
+ ],
+ "about": "Разборы словоформы морфологическим ядром: лемма, часть речи, граммема (падеж_число[_род], 3s, past_f, inf, imper).",
+ "shape": {
+  "type": "list",
+  "items": {
+   "type": "object",
+   "fields": {
+    "lemma": {
+     "type": "string"
+    },
+    "pos": {
+     "type": "string"
+    },
+    "gram": {
+     "type": "string"
+    }
+   },
+   "extra_ok": true
+  }
+ }
+}

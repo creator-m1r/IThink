@@ -1,0 +1,37 @@
+{
+ "name": "comprehend.segments",
+ "version": 1,
+ "provider": "RitaComprehend::segments",
+ "consumers": [
+  "RitaThink::think"
+ ],
+ "about": "Части-намерения сообщения по порядку: текст, вид (ritual, task, condition, question, command, statement), части.",
+ "shape": {
+  "type": "list",
+  "items": {
+   "type": "object",
+   "fields": {
+    "text": {
+     "type": "string"
+    },
+    "kind": {
+     "type": "enum",
+     "values": [
+      "ritual",
+      "task",
+      "condition",
+      "question",
+      "command",
+      "statement"
+     ]
+    },
+    "parts": {
+     "type": "list",
+     "items": {
+      "type": "string"
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,80 @@
+@ mind_calc.php
+F1 ca_norm s:str -> str ; выражение словами → знаками: «в степени», «умножить на», «плюс», «минус», «разделить на», «корень из», числа словами до тысячи
+  t = " " + s.lower().replace("ё", "е") + " "
+  for p in [[" в степени ", "^"], [" умножить на ", "*"], [" умноженное на ", "*"], [" плюс ", "+"], [" минус ", "-"], [" разделить на ", "/"], [" деленное на ", "/"], [" квадратный корень из ", " r"], [" корень из ", " r"], [" в квадрате ", "^2 "], [" в кубе ", "^3 "], [" тысяча ", " 1000 "], [" миллион ", " 1000000 "], [" сто ", " 100 "], [" десять ", " 10 "], [" десятой ", " 10 "], [" два ", " 2 "], [" три ", " 3 "], [" пять ", " 5 "]] {
+  t = t.replace(str(p[0]), str(p[1]))
+  }
+  for i in 0..4 {
+  m = regex_find(" в [0-9]+ степени", t)
+  if m != "" { t = t.replace(m, "^" + regex_find("[0-9]+", m) + " ") }
+  }
+  return t.replace(" ", "").replace(",", ".")
+T F1("2 в десятой степени") = "2^10"
+F2 ca_eval e:str -> float ; вычисление выражения (+ − × ÷ ^, скобки, корень r) разбором с приоритетами (как алгоритм сортировочной станции): без внешних модулей
+  toks = []
+  i = 0
+  while i < e.len {
+  c = e.slice(i, i + 1)
+  if regex_find("[0-9.]", c) != "" {
+  n = regex_find("^[0-9.]+", e.slice(i, e.len))
+  toks.push(n)
+  i = i + n.len
+  } else {
+  toks.push(c)
+  i = i + 1
+  }
+  }
+  out = []
+  ops = []
+  prec = {"+": 1, "-": 1, "*": 2, "/": 2, "^": 3, "r": 4}
+  for t in toks {
+  s = str(t)
+  if regex_find("^[0-9.]+$", s) != "" { out.push(s) } else {
+  if s == "(" { ops.push(s) } else {
+  if s == ")" {
+  while ops.len > 0 and str(ops[ops.len - 1]) != "(" { out.push(str(ops.pop())) }
+  if ops.len > 0 { ops.pop() }
+  } else {
+  while ops.len > 0 and str(ops[ops.len - 1]) != "(" and int(prec.get_or(str(ops[ops.len - 1]), 0)) >= int(prec.get_or(s, 0)) and s != "^" and s != "r" { out.push(str(ops.pop())) }
+  ops.push(s)
+  }
+  }
+  }
+  }
+  while ops.len > 0 { out.push(str(ops.pop())) }
+  st = []
+  for t in out {
+  s = str(t)
+  if regex_find("^[0-9.]+$", s) != "" { st.push(float(s)) } else {
+  if s == "r" { st.push(sqrt(float(st.pop()))) } else {
+  b = float(st.pop())
+  a = float(st.pop())
+  if s == "+" { st.push(a + b) }
+  if s == "-" { st.push(a - b) }
+  if s == "*" { st.push(a * b) }
+  if s == "/" { st.push(a / b) }
+  if s == "^" { st.push(pow(a, b)) }
+  }
+  }
+  }
+  return float(st[0])
+T F2("2^10") = 1024
+T F2("(1+2)*3") = 9
+F3 m_calc ctx:map -> map ; модуль мышления стадии reply (программа вместо рассуждения): «что больше: A или B», «сравни A и B» с выражениями — вычислить оба и сравнить
+  t = str(ctx.get_or("text", "")).trim().replace("?", "")
+  m = regex_find("^(?i)(что больше|что меньше|сравни)[:,]? ", t)
+  if m == "" { return {} }
+  rest = t.slice(m.len, t.len)
+  sep = " или "
+  if rest.index(sep) < 0 { sep = " и " }
+  at = rest.index(sep)
+  if at < 0 { return {} }
+  ea = F1(rest.slice(0, at))
+  eb = F1(rest.slice(at + sep.len, rest.len))
+  if regex_find("^[0-9.+*/^()r-]+$", ea) == "" or regex_find("^[0-9.+*/^()r-]+$", eb) == "" { return {} }
+  a = F2(ea)
+  b = F2(eb)
+  w = "больше первое"
+  if b > a { w = "больше второе" }
+  if a == b { w = "они равны" }
+  return {reply: "Посчитала: " + str(a).replace(".", ",") + " и " + str(b).replace(".", ",") + " — " + w + ".", note: "вычисление"}

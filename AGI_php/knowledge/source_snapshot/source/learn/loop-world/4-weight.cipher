@@ -1,0 +1,50 @@
+@ wlearn_weight.php
+A w_solve_all
+A ok_ids
+A expectation
+F1 w_hold d:any c:str -> void ; спрятать пакет понятия (понятие, суть, связи) в отложенные таблицы
+  db_exec(d, "CREATE TABLE IF NOT EXISTS learn_hold_c AS SELECT * FROM rita_concept WHERE 0", [])
+  db_exec(d, "CREATE TABLE IF NOT EXISTS learn_hold_e AS SELECT * FROM rita_essence WHERE 0", [])
+  db_exec(d, "CREATE TABLE IF NOT EXISTS learn_hold_r AS SELECT * FROM rita_relation WHERE 0", [])
+  db_exec(d, "INSERT INTO learn_hold_c SELECT * FROM rita_concept WHERE id = ?", [c])
+  db_exec(d, "INSERT INTO learn_hold_e SELECT * FROM rita_essence WHERE concept = ?", [c])
+  db_exec(d, "INSERT INTO learn_hold_r SELECT * FROM rita_relation WHERE subj = ?", [c])
+  db_exec(d, "DELETE FROM rita_concept WHERE id = ?", [c])
+  db_exec(d, "DELETE FROM rita_essence WHERE concept = ?", [c])
+  db_exec(d, "DELETE FROM rita_relation WHERE subj = ?", [c])
+F2 w_back d:any c:str -> void ; вернуть пакет понятия из отложенных таблиц
+  db_exec(d, "INSERT INTO rita_concept SELECT * FROM learn_hold_c WHERE id = ?", [c])
+  db_exec(d, "INSERT INTO rita_essence SELECT * FROM learn_hold_e WHERE concept = ?", [c])
+  db_exec(d, "INSERT INTO rita_relation SELECT * FROM learn_hold_r WHERE subj = ?", [c])
+  db_exec(d, "DELETE FROM learn_hold_c WHERE id = ?", [c])
+  db_exec(d, "DELETE FROM learn_hold_e WHERE concept = ?", [c])
+  db_exec(d, "DELETE FROM learn_hold_r WHERE subj = ?", [c])
+F3 w_judge db:str book:str thr k -> list ; закрепление: пакет понятия прячется, подтверждения — вопросы, которые без него ломаются, опровержения — которые без него чинятся; не выучено — остаётся отложенным (сомнение)
+  d = db_open(db)
+  db_exec(d, "CREATE TABLE IF NOT EXISTS learn_cand (id TEXT PRIMARY KEY, tag TEXT, verdict TEXT, note TEXT)", [])
+  base = ok_ids(w_solve_all(db, book, "learn"))
+  log = []
+  for l in db_query(d, "SELECT id FROM learn_cand WHERE verdict = 'cand'", []) {
+  c = str(l["id"])
+  F1(d, c)
+  without = ok_ids(w_solve_all(db, book, "learn"))
+  wp = 0.0
+  wn = 0.0
+  for x in base {
+  if !without.has(x) { wp += 1.0 }
+  }
+  for x in without {
+  if !base.has(x) { wn += 1.0 }
+  }
+  e = 0.5
+  if wp + wn > 0.0 { e = expectation(wp, wn, k) }
+  verdict = "off"
+  if wp > 0.0 and e >= thr {
+  verdict = "learned"
+  F2(d, c)
+  }
+  note = "wp=" + str(wp) + " wn=" + str(wn) + " e=" + str(round(e * 100.0) / 100.0)
+  db_exec(d, "UPDATE learn_cand SET verdict = ?, note = ? WHERE id = ?", [verdict, note, c])
+  log.push(c + " " + note + " " + verdict)
+  }
+  return log

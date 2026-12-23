@@ -1,0 +1,133 @@
+@ book_place.cc
+F1 bk_ents kb:str t:str -> list ; сущности картины мира для термина через коннекторы: понятие с той же головой (без уточнений), словоформа словаря (rita_lexeme), форма коннектора (rita_connector); порядок постоянный
+  d = db_open(kb)
+  out = []
+  if t == "" { return out }
+  for r in db_query(d, "SELECT id FROM rita_concept WHERE head = ? AND mods = '' AND tail = '' ORDER BY id LIMIT 6", [t]) { out.push(str(r["id"])) }
+  for r in db_query(d, "SELECT concept FROM rita_lexeme WHERE form = ? AND concept LIKE 'obj:%' ORDER BY w DESC, concept LIMIT 6", [t]) {
+  if !out.has(str(r["concept"])) { out.push(str(r["concept"])) }
+  }
+  for r in db_query(d, "SELECT concept FROM rita_connector WHERE form = ? ORDER BY n DESC, concept LIMIT 6", [t]) {
+  if !out.has(str(r["concept"])) { out.push(str(r["concept"])) }
+  }
+  return out
+F2 bk_doms kb:str c:str -> list ; области картины мира для сущности: членство в области (rita_domain_member); нет — подъём по родам (is_a) до трёх ступеней; → [{dom, depth, via}]
+  d = db_open(kb)
+  out = []
+  front = [c]
+  seen = {}
+  seen[c] = true
+  via = {}
+  via[c] = c
+  for depth in 0..4 {
+  nxt = []
+  for x in front {
+  for r in db_query(d, "SELECT domain FROM rita_domain_member WHERE concept = ? ORDER BY domain", [x]) { out.push({dom: str(r["domain"]), depth: depth, via: str(via[x])}) }
+  for r in db_query(d, "SELECT obj FROM rita_relation WHERE subj = ? AND rel = 'is_a' ORDER BY obj LIMIT 8", [x]) {
+  o = str(r["obj"])
+  if !seen.has(o) {
+  seen[o] = true
+  via[o] = str(via[x]) + ">" + o
+  nxt.push(o)
+  }
+  }
+  }
+  if out.len > 0 { return out }
+  front = nxt
+  }
+  return out
+F3 bk_best cands:list -> map ; лучшая область: больше голосов (термин — 2, род — 1), меньше ступеней, затем по алфавиту (детерминированно)
+  sc = {}
+  dp = {}
+  vi = {}
+  for c in cands {
+  k = str(c["dom"])
+  sc[k] = int(sc.get_or(k, 0)) + int(c["w"])
+  if !dp.has(k) or int(c["depth"]) < int(dp[k]) {
+  dp[k] = int(c["depth"])
+  vi[k] = str(c["via"])
+  }
+  }
+  best = ""
+  for k in sc.keys() {
+  if best == "" or int(sc[k]) > int(sc[best]) or (int(sc[k]) == int(sc[best]) and (int(dp[k]) < int(dp[best]) or (int(dp[k]) == int(dp[best]) and str(k) < best))) { best = str(k) }
+  }
+  if best == "" { return {dom: "", via: ""} }
+  return {dom: best, via: str(vi[best]), score: int(sc[best]), depth: int(dp[best])}
+F4 bk_place kb:str db:str every:bool -> map ; раскладка знаний по месту в картине мира через коннекторы сущностей: термин → сущность → область (вес 2), род → сущность → область (вес 1); у сущности из нескольких областей с равными голосами — область, чаще всего встречающаяся среди разложенных знаний той же книги (контекст); пометки: placed — по сущности, by_book — по главной области той же книги (слабо), unplaced; путь находки — в place_via; сущность термина — в concept
+  d = db_open(db)
+  k = db_open(kb)
+  cols = []
+  for r in db_query(d, "PRAGMA table_info(bk_know)", []) { cols.push(str(r["name"])) }
+  for c in ["concept", "place", "place_path", "place_via", "place_mark"] {
+  if !cols.has(c) { db_exec(d, "ALTER TABLE bk_know ADD COLUMN " + c + " TEXT DEFAULT ''", []) }
+  }
+  q = "SELECT id, term, ohead, src FROM bk_know WHERE rel <> 'undecoded'"
+  if !every { q = q + " AND place_mark = ''" }
+  ks = db_query(d, q + " ORDER BY id", [])
+  cache = {}
+  ties = []
+  cnt = {placed: 0, by_book: 0, unplaced: 0}
+  db_exec(d, "BEGIN", [])
+  for r in ks {
+  cands = []
+  ent = ""
+  for pair in [[str(r["term"]), 2], [str(r["ohead"]), 1]] {
+  t = str(pair[0])
+  if t != "" {
+  if !cache.has(t) {
+  ds = []
+  for c in F1(kb, t) {
+  for x in F2(kb, c) { ds.push(x) }
+  }
+  cache[t] = {ents: F1(kb, t), doms: ds}
+  }
+  if ent == "" and int(pair[1]) == 2 and cache[t]["ents"].len > 0 { ent = str(cache[t]["ents"][0]) }
+  for x in cache[t]["doms"] { cands.push({dom: str(x["dom"]), depth: int(x["depth"]), via: t + ":" + str(x["via"]), w: int(pair[1])}) }
+  }
+  }
+  b = F3(cands)
+  top = F5(cands, str(b["dom"]))
+  if top.len > 1 { ties.push({id: int(r["id"]), src: int(r["src"]), doms: top, ent: ent}) }
+  if str(b["dom"]) != "" {
+  pth = db_query(k, "SELECT path FROM rita_domain WHERE id = ?", [str(b["dom"])])
+  p = ""
+  if pth.len > 0 { p = str(pth[0]["path"]) }
+  db_exec(d, "UPDATE bk_know SET concept = ?, place = ?, place_path = ?, place_via = ?, place_mark = 'placed' WHERE id = ?", [ent, str(b["dom"]), p, str(b["via"]), int(r["id"])])
+  cnt["placed"] = int(cnt["placed"]) + 1
+  } else {
+  db_exec(d, "UPDATE bk_know SET concept = ?, place_mark = 'unplaced' WHERE id = ?", [ent, int(r["id"])])
+  }
+  }
+  ctx = {}
+  for c in db_query(d, "SELECT src, place, COUNT(*) AS n FROM bk_know WHERE place_mark = 'placed' GROUP BY src, place", []) { ctx[str(c["src"]) + "|" + str(c["place"])] = int(c["n"]) }
+  for t in ties {
+  best = ""
+  bn = -1
+  for dm in t["doms"] {
+  n = int(ctx.get_or(str(t["src"]) + "|" + str(dm), 0))
+  if n > bn or (n == bn and str(dm) < best) {
+  bn = n
+  best = str(dm)
+  }
+  }
+  pth = db_query(k, "SELECT path FROM rita_domain WHERE id = ?", [best])
+  if pth.len > 0 { db_exec(d, "UPDATE bk_know SET place = ?, place_path = ?, place_via = place_via || ' | book context' WHERE id = ?", [best, str(pth[0]["path"]), int(t["id"])]) }
+  }
+  for s in db_query(d, "SELECT src, place, place_path, COUNT(*) AS n FROM bk_know WHERE place_mark = 'placed' GROUP BY src, place ORDER BY src, n DESC, place", []) {
+  db_exec(d, "UPDATE bk_know SET place = ?, place_path = ?, place_via = 'book', place_mark = 'by_book' WHERE src = ? AND place_mark = 'unplaced'", [str(s["place"]), str(s["place_path"]), int(s["src"])])
+  }
+  db_exec(d, "COMMIT", [])
+  for r in db_query(d, "SELECT place_mark, COUNT(*) AS n FROM bk_know WHERE rel <> 'undecoded' GROUP BY place_mark", []) { cnt[str(r["place_mark"])] = int(r["n"]) }
+  tree = []
+  for r in db_query(d, "SELECT place_path, COUNT(*) AS n FROM bk_know WHERE place_path <> '' GROUP BY place_path ORDER BY n DESC, place_path LIMIT 25", []) { tree.push(str(r["place_path"]) + " " + str(r["n"])) }
+  return {marks: cnt, tree: tree}
+F5 bk_ties cands:list best:str -> list ; области с тем же счётом голосов, что у лучшей (равные кандидаты для выбора по контексту книги)
+  if best == "" { return [] }
+  sc = {}
+  for c in cands { sc[str(c["dom"])] = int(sc.get_or(str(c["dom"]), 0)) + int(c["w"]) }
+  out = []
+  for k in sc.keys() {
+  if int(sc[k]) == int(sc[best]) { out.push(str(k)) }
+  }
+  return out.sorted()

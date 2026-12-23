@@ -1034,7 +1034,7 @@ final class MemoryRepository
         $this->pdo->beginTransaction();
     }
 
-    public static function encodeCanonical(array $value): string
+    public static function encodeCanonical(mixed $value): string
     {
         return json_encode(
             self::normalize($value),

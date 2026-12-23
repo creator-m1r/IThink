@@ -1,0 +1,20 @@
+@ mind_feedback.php
+F1 fb_kind text:str -> int ; отклик собеседника на прошлый ответ (модель награды RLHF по реплике): 1 — одобрил, -1 — отверг, 0 — не отклик
+  t = text.lower().replace("ё", "е").trim()
+  if regex_find("^(нет|неверно|неправильно|не так|ошибаешься|ошибка|чушь|ерунда|бред|не то|мимо|глупо)([ ,.!]|$)", t) != "" { return -1 }
+  if regex_find("^(спасибо|верно|правильно|точно|да,? (верно|точно|правильно)|отлично|молодец|умница|супер|класс|здорово|понятно,? спасибо|хорошо объяснила)([ ,.!]|$)", t) != "" { return 1 }
+  return 0
+T F1("Нет, неверно") = -1
+T F1("спасибо!") = 1
+T F1("что такое север") = 0
+F2 m_feedback ctx:map -> map ; модуль мышления стадии input (награда по отклику, D-571m): одобрение или отказ собеседника засчитывается модулю, давшему прошлый ответ (след rita_mind_trace); маршрутизатор пропускает стабильно отвергаемые
+  k = F1(str(ctx.get_or("text", "")))
+  if k == 0 { return {} }
+  dbp = str(ctx.get_or("db", ""))
+  if dbp == "" { return {} }
+  d = db_open(dbp)
+  if db_query(d, "SELECT name FROM sqlite_master WHERE name = 'rita_mind_trace'", []).len == 0 { return {} }
+  r = db_query(d, "SELECT module FROM rita_mind_trace WHERE session = ? ORDER BY turn DESC LIMIT 1", [str(ctx.get_or("session", ""))])
+  if r.len == 0 { return {} }
+  if k > 0 { db_exec(d, "UPDATE rita_mind_hook SET good = good + 1 WHERE id = ?", [str(r[0]["module"])]) } else { db_exec(d, "UPDATE rita_mind_hook SET bad = bad + 1 WHERE id = ?", [str(r[0]["module"])]) }
+  return {note: "награда: " + str(r[0]["module"]) + " " + str(k)}

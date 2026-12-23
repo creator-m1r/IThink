@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "rita-algorithms-registry/1",
+  "version": "2026.10.28",
+  "roots": [
+    { "id": "server-rita", "path": "Rita/brain", "language": "php", "extensions": [".php"] },
+    { "id": "assets-rita", "path": "Rita/js", "language": "js", "extensions": [".mjs"] },
+    { "id": "mirror-core", "path": "Rita/mirror", "language": "js", "extensions": [".mjs"] }
+  ],
+  "files": [
+    { "path": "Rita/tools/mirror-backup.mjs" },
+    { "path": "Rita/tools/mirror-backup-store.mjs" },
+    { "path": "Rita/tools/mirror-quarantine.mjs" },
+    { "path": "Rita/tools/mirror-quarantine-store.mjs" },
+    { "path": "Rita/tools/mirror-restore.mjs" },
+    { "path": "Rita/tools/mirror-restore-store.mjs" },
+    { "path": "Rita/tools/mirror-algorithms.mjs" },
+    { "path": "Rita/tools/mirror-algorithms-store.mjs" },
+    { "path": "Rita/tools/mirror-artifacts.mjs" },
+    { "path": "Rita/tools/mirror-artifacts-store.mjs" },
+    { "path": "Rita/tools/mirror-algorithm-restore.mjs" },
+    { "path": "Rita/tools/mirror-algorithm-restore-store.mjs" },
+    { "path": "Rita/tools/mirror-sqlite-snapshot.mjs" },
+    { "path": "ai-cad-desktop/shell/rita-journal.mjs" },
+    { "path": "ai-cad-desktop/shell/rita-sqlite-snapshot.mjs" },
+    { "path": "ai-cad-desktop/shell/rita-tasks.mjs" }
+  ],
+  "excluded": [
+    {
+      "id": "kb-sql",
+      "kind": "knowledge",
+      "path": "Rita/kb",
+      "reason": "SQL-данные базы знаний, а не исполняемый алгоритм; версия и хеш снимка ведутся отдельно"
+    },
+    {
+      "id": "kb-code-sql",
+      "kind": "knowledge",
+      "path": "Rita/kb-code",
+      "reason": "SQL-данные режима кода; не исполнять PHP или JS из строк базы"
+    },
+    {
+      "id": "kb-snapshot",
+      "kind": "snapshot",
+      "path": "Rita/snapshot/kb.json",
+      "reason": "Производный снимок знаний для клиента, а не доверенный исходник алгоритма"
+    },
+    {
+      "id": "desktop-experience",
+      "kind": "experience",
+      "path": "profile:rita-experience.sqlite",
+      "reason": "Пользовательский опыт на устройстве; приватные данные, не алгоритм и не публикуются"
+    },
+    {
+      "id": "server-memory",
+      "kind": "experience",
+      "path": "mysql:rita_*",
+      "reason": "Серверные знания, обученное и пользовательский опыт в MySQL; не исполняемый код"
+    }
+  ]
+}

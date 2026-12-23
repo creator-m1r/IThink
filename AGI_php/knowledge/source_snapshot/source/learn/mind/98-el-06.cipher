@@ -1,0 +1,18 @@
+@ mind_el_feedback.php
+A ck_eval
+
+F1 el_feedback2 d:any key:str a:bool b:bool reset:bool -> map ; стабилизатор обратной связи: два согласных наблюдения принимаются, при расхождении удерживается прошлое решение
+  db_exec(d, "CREATE TABLE IF NOT EXISTS rita_el_feedback (key VARCHAR(80) PRIMARY KEY, q INTEGER NOT NULL, at TEXT NOT NULL)", [])
+  q = false
+  rows = db_query(d, "SELECT q FROM rita_el_feedback WHERE key = ?", [key])
+  if rows.len > 0 and !reset { q = int(rows[0]["q"]) == 1 }
+  sig = ck_eval(d, "a2_w_feedback2", {A: a, B: b, Q: q}, {})
+  next_q = sig.get_or("Y", false) == true
+  db_exec(d, "REPLACE INTO rita_el_feedback (key, q, at) VALUES (?, ?, datetime('now'))", [key, int(next_q)])
+  agree = sig.get_or("AGREE", false) == true
+  return {ok: true, key: key, previous: q, agree: agree, state: next_q}
+
+F2 el_feedback2_reset d:any key:str -> bool ; сбросить один стабилизатор обратной связи в безопасное нулевое состояние
+  db_exec(d, "CREATE TABLE IF NOT EXISTS rita_el_feedback (key VARCHAR(80) PRIMARY KEY, q INTEGER NOT NULL, at TEXT NOT NULL)", [])
+  db_exec(d, "REPLACE INTO rita_el_feedback (key, q, at) VALUES (?, 0, datetime('now'))", [key])
+  return true

@@ -1,0 +1,100 @@
+-- Астрономия: связи и причины в наблюдении Луны, комет, метеороидов и излучения. Метка world:astronomy/420.
+-- Сведения: NASA Solar System Exploration; Большая российская энциклопедия, статьи «Луна», «Комета», «Метеор» и «Спектр». 
+
+DELETE FROM rita_relation WHERE source = 'world:astronomy/420';
+DELETE FROM rita_event WHERE source = 'world:astronomy/420';
+DELETE FROM rita_causal WHERE source = 'world:astronomy/420';
+DELETE FROM rita_domain_member WHERE source = 'world:astronomy/420';
+
+REPLACE INTO rita_relation (subj, rel, obj, qty, n, status, source, rev) VALUES
+  ('obj:moon', 'is_a', 'obj:satellite', NULL, 1, 'kb', 'world:astronomy/420', 'kb'),
+  ('obj:moon', 'part_of', 'obj:earth', NULL, 2, 'kb', 'world:astronomy/420', 'kb'),
+  ('obj:sun', 'is_a', 'obj:star', NULL, 1, 'kb', 'world:astronomy/420', 'kb'),
+  ('obj:comet', 'is_a', 'obj:celestial_body', NULL, 1, 'kb', 'world:astronomy/420', 'kb'),
+  ('obj:comet', 'made_of', 'obj:ice', NULL, 2, 'kb', 'world:astronomy/420', 'kb'),
+  ('obj:comet', 'can', 'act:move', NULL, 3, 'kb', 'world:astronomy/420', 'kb'),
+  ('obj:asteroid', 'is_a', 'obj:celestial_body', NULL, 1, 'kb', 'world:astronomy/420', 'kb'),
+  ('obj:asteroid', 'made_of', 'obj:rock', NULL, 2, 'kb', 'world:astronomy/420', 'kb'),
+  ('obj:meteor', 'is_a', 'obj:phenomenon', NULL, 1, 'kb', 'world:astronomy/420', 'kb'),
+  ('obj:meteorite', 'is_a', 'obj:celestial_body', NULL, 1, 'kb', 'world:astronomy/420', 'kb'),
+  ('obj:solar_system', 'has_part', 'obj:sun', NULL, 1, 'kb', 'world:astronomy/420', 'kb'),
+  ('obj:solar_system', 'has_part', 'obj:earth', NULL, 2, 'kb', 'world:astronomy/420', 'kb'),
+  ('obj:earth', 'has_part', 'obj:atmosphere', NULL, 3, 'kb', 'world:astronomy/420', 'kb'),
+  ('obj:solar_wind', 'is_a', 'obj:substance', NULL, 1, 'kb', 'world:astronomy/420', 'kb'),
+  ('obj:aurora', 'is_a', 'obj:natural_phenomenon', NULL, 1, 'kb', 'world:astronomy/420', 'kb'),
+  ('obj:space_telescope', 'used_for', 'act:see', NULL, 1, 'kb', 'world:astronomy/420', 'kb'),
+  ('obj:spectrograph', 'used_for', 'act:measure', NULL, 1, 'kb', 'world:astronomy/420', 'kb'),
+  ('obj:spectrograph', 'has_part', 'obj:light', NULL, 2, 'kb', 'world:astronomy/420', 'kb'),
+  ('obj:radio_telescope', 'used_for', 'act:measure', NULL, 1, 'kb', 'world:astronomy/420', 'kb'),
+  ('obj:lunar_surface', 'part_of', 'obj:moon', NULL, 1, 'kb', 'world:astronomy/420', 'kb'),
+  ('obj:lunar_crater', 'part_of', 'obj:lunar_surface', NULL, 2, 'kb', 'world:astronomy/420', 'kb'),
+  ('obj:lunar_regolith', 'part_of', 'obj:lunar_surface', NULL, 3, 'kb', 'world:astronomy/420', 'kb'),
+  ('obj:lunar_ice', 'part_of', 'obj:moon', NULL, 4, 'kb', 'world:astronomy/420', 'kb'),
+  ('obj:meteor_shower', 'has_part', 'obj:meteor', NULL, 1, 'kb', 'world:astronomy/420', 'kb'),
+  ('obj:artificial_satellite', 'part_of', 'obj:orbit', NULL, 1, 'kb', 'world:astronomy/420', 'kb');
+
+REPLACE INTO rita_event (id, subj, num, verb, tail, vfirst, state, source) VALUES
+  ('ev:moon_reflects_sunlight', 'obj:moon', 'sg', 'отражать', 'солнце:gen_sg свет:acc_sg', 0, NULL, 'world:astronomy/420'),
+  ('ev:moon_phase_observed', 'obj:moon_phase', 'sg', 'изменяться/измениться', '', 0, NULL, 'world:astronomy/420'),
+  ('ev:solar_wind_reaches_earth', 'obj:solar_wind', 'sg', 'доходить/дойти', 'до атмосфера:gen_sg', 0, NULL, 'world:astronomy/420'),
+  ('ev:aurora_appears', 'obj:aurora', 'sg', 'возникать/возникнуть', '', 0, NULL, 'world:astronomy/420'),
+  ('ev:aurora_appears_420', 'obj:aurora', 'sg', 'появляться/появиться', '', 0, NULL, 'world:astronomy/420'),
+  ('ev:comet_ices_evaporate', 'obj:comet', 'pl', 'испаряться/испариться', '', 0, NULL, 'world:astronomy/420'),
+  ('ev:comet_tail_points_away', 'obj:comet', 'sg', 'направляться/направиться', 'от солнце:gen_sg', 0, NULL, 'world:astronomy/420'),
+  ('ev:asteroid_hits_moon', 'obj:asteroid', 'sg', 'сталкиваться/столкнуться', 'с луна:ins_sg', 0, NULL, 'world:astronomy/420'),
+  ('ev:asteroids_collide', 'obj:asteroid', 'pl', 'сталкиваться/столкнуться', 'друг с другом', 0, NULL, 'world:astronomy/420'),
+  ('ev:asteroid_collides', 'obj:asteroid', 'pl', 'сталкиваться/столкнуться', 'друг с другом', 0, NULL, 'world:astronomy/420'),
+  ('ev:impact_crater_forms', 'obj:lunar_crater', 'sg', 'образовываться/образоваться', '', 1, NULL, 'world:astronomy/420'),
+  ('ev:telescope_collects_light', 'obj:space_telescope', 'sg', 'собирать', 'свет:acc_sg', 0, NULL, 'world:astronomy/420'),
+  ('ev:spectrograph_splits_light', 'obj:spectrograph', 'sg', 'разлагать', 'свет:acc_sg', 0, NULL, 'world:astronomy/420'),
+  ('ev:star_spectrum_reveals_elements', 'obj:star', 'sg', 'показывать/показать', 'химический:acc_pl элемент:acc_pl', 0, NULL, 'world:astronomy/420'),
+  ('ev:space_telescope_observes', 'obj:space_telescope', 'sg', 'наблюдать/наблюсти', 'небесный:acc_pl тело:acc_pl', 0, NULL, 'world:astronomy/420');
+
+REPLACE INTO rita_causal (cause, effect, n, source) VALUES
+  ('ev:moon_reflects_sunlight', 'ev:moon_phase_observed', 1, 'world:astronomy/420'),
+  ('ev:solar_wind_reaches_earth', 'ev:aurora_appears', 1, 'world:astronomy/420'),
+  ('ev:solar_wind_reaches_earth', 'ev:aurora_appears_420', 1, 'world:astronomy/420'),
+  ('ev:jupiter_disturbs_asteroids', 'ev:asteroids_collide', 1, 'world:astronomy/420'),
+  ('ev:jupiter_disturbs_asteroids', 'ev:asteroid_collides', 1, 'world:astronomy/420'),
+  ('ev:comet_ices_evaporate', 'ev:comet_tail_points_away', 1, 'world:astronomy/420'),
+  ('ev:asteroid_hits_moon', 'ev:impact_crater_forms', 1, 'world:astronomy/420'),
+  ('ev:telescope_collects_light', 'ev:space_telescope_observes', 1, 'world:astronomy/420'),
+  ('ev:spectrograph_splits_light', 'ev:star_spectrum_reveals_elements', 1, 'world:astronomy/420'),
+  ('ev:space_telescope_observes', 'ev:star_spectrum_reveals_elements', 2, 'world:astronomy/420'),
+  ('ev:moon_orbits', 'ev:moon_phase_observed', 2, 'world:astronomy/420'),
+  ('ev:sun_attracts', 'ev:asteroid_orbits', 3, 'world:astronomy/420'),
+  ('ev:meteoroid_enters', 'ev:meteor_burns', 2, 'world:astronomy/420'),
+  ('ev:earth_passes_comet_dust', 'ev:meteor_shower_comes', 2, 'world:astronomy/420'),
+  ('ev:meteorite_hits_moon', 'ev:lunar_crater_forms', 2, 'world:astronomy/420');
+
+REPLACE INTO rita_domain_member (domain, concept, source) VALUES
+  ('dom:science.astronomy', 'obj:moon', 'world:astronomy/420'),
+  ('dom:science.astronomy', 'obj:satellite', 'world:astronomy/420'),
+  ('dom:science.astronomy', 'obj:earth', 'world:astronomy/420'),
+  ('dom:science.astronomy', 'obj:sun', 'world:astronomy/420'),
+  ('dom:science.astronomy', 'obj:star', 'world:astronomy/420'),
+  ('dom:science.astronomy', 'obj:comet', 'world:astronomy/420'),
+  ('dom:science.astronomy', 'obj:celestial_body', 'world:astronomy/420'),
+  ('dom:science.astronomy', 'obj:ice', 'world:astronomy/420'),
+  ('dom:science.astronomy', 'obj:asteroid', 'world:astronomy/420'),
+  ('dom:science.astronomy', 'obj:rock', 'world:astronomy/420'),
+  ('dom:science.astronomy', 'obj:meteor', 'world:astronomy/420'),
+  ('dom:science.astronomy', 'obj:phenomenon', 'world:astronomy/420'),
+  ('dom:science.astronomy', 'obj:meteorite', 'world:astronomy/420'),
+  ('dom:science.astronomy', 'obj:solar_system', 'world:astronomy/420'),
+  ('dom:science.astronomy', 'obj:atmosphere', 'world:astronomy/420'),
+  ('dom:science.astronomy', 'obj:solar_wind', 'world:astronomy/420'),
+  ('dom:science.astronomy', 'obj:substance', 'world:astronomy/420'),
+  ('dom:science.astronomy', 'obj:aurora', 'world:astronomy/420'),
+  ('dom:science.astronomy', 'obj:light', 'world:astronomy/420'),
+  ('dom:science.astronomy', 'obj:space_telescope', 'world:astronomy/420'),
+  ('dom:science.astronomy', 'obj:spectrograph', 'world:astronomy/420'),
+  ('dom:science.astronomy', 'obj:radio_telescope', 'world:astronomy/420'),
+  ('dom:science.astronomy', 'obj:lunar_surface', 'world:astronomy/420'),
+  ('dom:science.astronomy', 'obj:lunar_crater', 'world:astronomy/420'),
+  ('dom:science.astronomy', 'obj:lunar_regolith', 'world:astronomy/420'),
+  ('dom:science.astronomy', 'obj:lunar_ice', 'world:astronomy/420'),
+  ('dom:science.astronomy', 'obj:moon_phase', 'world:astronomy/420'),
+  ('dom:science.astronomy', 'obj:meteor_shower', 'world:astronomy/420'),
+  ('dom:science.astronomy', 'obj:orbit', 'world:astronomy/420'),
+  ('dom:science.astronomy', 'obj:artificial_satellite', 'world:astronomy/420');

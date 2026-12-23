@@ -1,0 +1,5 @@
+-- Карантин (07.11.2026, сомнение d:r:goal-duplicate): двойник понятия «цель» из world:lk4/100 — понятие уже есть,
+-- obj:goal_notion (world:ideas/10). Связь obj:problem_solving needs → переведена на obj:goal_notion.
+  ('obj:goal', 'object', 'цель', '', '', 'f', 'kb', 'world:lk4/100', 'kb', NULL),
+  ('obj:goal', 'is_a', 'obj:notion', NULL, 1, 'kb', 'world:lk4/100', 'kb'),
+  ('obj:goal', 1, 'essential', 'is_a', 'obj:notion', 'цель — мысленно представленный результат, к которому стремятся', 'world:lk4/100'),

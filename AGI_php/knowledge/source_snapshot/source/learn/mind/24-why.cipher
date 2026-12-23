@@ -1,0 +1,69 @@
+@ mind_why.php
+A c_context
+A c_pick
+A c_fail
+A mo_names
+F1 wy_parse text:str -> map ; вопрос о причине, следствии или устройстве (план 93, 1.2.7): {kind: cause|effect|how, what}
+  t = text.trim().replace("?", "").trim()
+  c = regex_find("^(?i)(почему|из-за чего|отчего|по какой причине|какие (были )?причины|каковы причины|в чем причина|в чём причина)( у)?( (началась|начался|началось|произошла|произошел|произошло|случилась|случился|была|был|было|возникла|возник|распался|распалась|пала|пал))? ", t)
+  if c != "" { return {kind: "cause", what: t.slice(c.len, t.len).trim()} }
+  e = regex_find("^(?i)(к чему привела|к чему привел|к чему привело|какие (были )?последствия( у)?|каковы последствия|чем закончилась|чем закончился|что было после)( )", t)
+  if e != "" { return {kind: "effect", what: t.slice(e.len, t.len).trim()} }
+  h = regex_find("^(?i)(как работает|как устроен|как устроена|как устроено|как действует|из чего состоит|для чего нужен|для чего нужна|для чего нужно|зачем нужен|зачем нужна) ", t)
+  if h != "" { return {kind: "how", what: t.slice(h.len, t.len).trim()} }
+  return {}
+T F1("почему началась Первая мировая война?") = {kind: "cause", what: "Первая мировая война"}
+T F1("К чему привела Великая французская революция") = {kind: "effect", what: "Великая французская революция"}
+T F1("как работает холодильник") = {kind: "how", what: "холодильник"}
+T F1("что такое север") = {}
+F2 wy_item g:any w:str cx:map -> str ; объект своей базы по названию (как написано, с заглавной, со строчной, начальная форма) — среди одноимённых по известности и уместности в контексте разговора и интересов (общий слой c_pick)
+  vs = [w, w.slice(0, 1).upper() + w.slice(1, w.len), w.lower()]
+  m = rita_port("morph", {word: w})
+  if regex_find(" ", w) == "" and str(m.get_or("lemma", "")) != "" { vs.push(str(m["lemma"])) }
+  return str(c_pick(g, vs, cx).get_or("q", ""))
+F3 wy_join a:str b:str -> str ; два перечня через запятую без повторов
+  if a == "" { return b }
+  if b == "" { return a }
+  out = a
+  for x in b.split(", ") {
+  if (", " + a + ", ").index(", " + x + ", ") < 0 { out = out + ", " + x }
+  }
+  return out
+T F3("a, b", "b, c") = "a, b, c"
+F4 m_why ctx:map -> map ; модуль мышления стадии reply: причины, следствия и устройство из связей своей базы Викиданных (has_cause, has_effect и обратные, has_part, used_for, made_of), если ядро не ответило
+  reply = str(ctx.get_or("reply", ""))
+  if !c_fail(reply) { return {} }
+  q0 = F1(str(ctx.get_or("text", "")))
+  if !q0.has("kind") { return {} }
+  path = rita_var() + "wikidata-ru.sqlite"
+  if !file_exists(path) { return {} }
+  g = db_open(path)
+  w = str(q0["what"])
+  q = F2(g, w, c_context(str(ctx.get_or("db", "")), str(ctx.get_or("session", ""))))
+  if q == "" { return {} }
+  lab = db_query(g, "SELECT label, descr FROM item WHERE q = ?", [q])
+  name = str(lab[0]["label"])
+  k = str(q0["kind"])
+  if k == "cause" {
+  c = F3(mo_names(g, q, "has_cause", false), mo_names(g, q, "has_effect", true))
+  if c != "" { return {reply: "Причины события «" + name + "» по моей базе: " + c + ".", note: "почему: причины"} }
+  e = F3(mo_names(g, q, "has_effect", false), mo_names(g, q, "has_cause", true))
+  if e != "" { return {reply: "Причины события «" + name + "» в моей базе пока не записаны. Знаю, к чему оно привело: " + e + ".", note: "почему: только следствия"} }
+  return {}
+  }
+  if k == "effect" {
+  e = F3(mo_names(g, q, "has_effect", false), mo_names(g, q, "has_cause", true))
+  if e != "" { return {reply: "Последствия события «" + name + "» по моей базе: " + e + ".", note: "следствия"} }
+  return {}
+  }
+  d = str(lab[0]["descr"])
+  out = name
+  if d != "" { out = out + " — " + d + "." } else { out = out + "." }
+  p = mo_names(g, q, "has_part", false)
+  u = mo_names(g, q, "used_for", false)
+  m = mo_names(g, q, "made_of", false)
+  if p == "" and u == "" and m == "" { return {} }
+  if p != "" { out = out + " Состоит из: " + p + "." }
+  if m != "" { out = out + " Из чего сделано: " + m + "." }
+  if u != "" { out = out + " Служит для: " + u + "." }
+  return {reply: out, note: "как устроено"}

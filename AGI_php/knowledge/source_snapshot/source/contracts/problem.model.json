@@ -1,0 +1,68 @@
+{
+ "name": "problem.model",
+ "version": 1,
+ "provider": "RitaProblem::model",
+ "consumers": [
+  "RitaComprehend",
+  "RitaCore",
+  "RitaHeart"
+ ],
+ "about": "Модель задачи о величинах: данные (понятие величины, этап, значение в СИ, исходный текст), искомое, изменения, этапы.",
+ "shape": {
+  "type": "object",
+  "fields": {
+   "given": {
+    "type": "list",
+    "items": {
+     "type": "object",
+     "fields": {
+      "id": {
+       "type": "string"
+      },
+      "concept": {
+       "type": "string"
+      },
+      "phase": {
+       "type": "any"
+      },
+      "value": {
+       "type": "number"
+      },
+      "form": {
+       "type": "string"
+      },
+      "src": {
+       "type": "string"
+      }
+     }
+    }
+   },
+   "target": {
+    "type": "object",
+    "fields": {
+     "id": {
+      "type": "string"
+     },
+     "concept": {
+      "type": "string"
+     }
+    }
+   },
+   "changes": {
+    "type": "list",
+    "items": {
+     "type": "any"
+    }
+   },
+   "phases": {
+    "type": "int"
+   },
+   "assumed": {
+    "type": "list",
+    "items": {
+     "type": "any"
+    }
+   }
+  }
+ }
+}

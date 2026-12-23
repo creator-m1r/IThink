@@ -1,0 +1,525 @@
+@ mind_decide_core.php
+A dl_say
+F1 dc_ls x:list -> list ; список из словаря задачи (для типа значения)
+  return x
+F2 dc_mp x:map -> map ; словарь из словаря задачи (для типа значения)
+  return x
+F3 dc_num s:str -> float ; число из записи «4», «4,5», «4.5»
+  return float(s.replace(",", ".").replace(" ", ""))
+F4 dc_fmt v:float -> str ; число для ответа: целое — без дробной части, иначе до сотых с запятой
+  if v == float(int(v)) { return str(int(v)) }
+  r = float(int(v * 100.0 + 0.5)) / 100.0
+  return str(r).replace(".", ",")
+F5 dc_unit d:any w:str -> map ; единица по слову после числа (данные rita_decide_unit, самая длинная основа первой): {crit — критерий, mult — множитель к основной единице, dflt — критерий множителя «тысяча» без единицы}; crit «x» — множитель
+  for r in db_query(d, "SELECT stem, crit, mult, dflt FROM rita_decide_unit ORDER BY length(stem) DESC", []) {
+  if w.index(str(r["stem"])) == 0 { return {crit: str(r["crit"]), mult: float(r["mult"]), dflt: str(r["dflt"])} }
+  }
+  return {}
+F6 dc_vals d:any text:str -> map ; значения варианта по критериям: число и слово единицы («4 тысячи» — цена 4000, «10 часов» — время 600 минут, «1 час 30 минут» — сумма); критерий — ключ, значение — в основной единице
+  out = {}
+  t = text.lower().replace("ё", "е") + " "
+  guard = 0
+  m = regex_find("[0-9]+([.,][0-9]+)?( ?[а-яa-z%]+)?( [а-яa-z]+)?", t)
+  while m != "" and guard < 20 {
+  num = regex_find("^[0-9]+([.,][0-9]+)?", m)
+  rest = m.slice(num.len, m.len).trim()
+  crit = ""
+  mult = 1.0
+  if rest != "" {
+  ws = rest.split(" ")
+  u1 = F5(d, str(ws[0]))
+  if u1.len > 0 {
+  if str(u1["crit"]) == "x" {
+  mult = float(u1["mult"])
+  crit = str(u1["dflt"])
+  if ws.len > 1 {
+  u2 = F5(d, str(ws[1]))
+  if u2.len > 0 and str(u2["crit"]) != "x" {
+  crit = str(u2["crit"])
+  mult = mult * float(u2["mult"])
+  }
+  }
+  } else {
+  crit = str(u1["crit"])
+  mult = float(u1["mult"])
+  }
+  }
+  }
+  if crit != "" { out[crit] = float(out.get_or(crit, 0.0)) + F3(num) * mult }
+  k = t.index(m)
+  t = t.slice(k + m.len, t.len)
+  m = regex_find("[0-9]+([.,][0-9]+)?( ?[а-яa-z%]+)?( [а-яa-z]+)?", t)
+  guard = guard + 1
+  }
+  return out
+F7 dc_bounds d:any text:str -> map ; ограничения задачи (D-638m): «не дороже N», «дороже N нельзя», «не больше N часов», «максимум N», «хотя бы N баллов»; слово → критерий и сторона (данные rita_decide_bound); запрет стороны «больше» — предел сверху (le), «меньше» — снизу (ge); {bounds — строки «критерий|le|значение», rest — текст без ограничений}
+  words = []
+  direct = []
+  for r in db_query(d, "SELECT word, side FROM rita_decide_bound", []) {
+  if str(r["side"]) == "le" or str(r["side"]) == "ge" { direct.push(str(r["word"])) } else { words.push(str(r["word"])) }
+  }
+  out = []
+  rest = text
+  if words.len == 0 { return {bounds: out, rest: rest} }
+  num = "[0-9]+([.,][0-9]+)?( [а-яa-z]+){0,2}"
+  pat = "(не (" + words.join("|") + ") (чем )?" + num + ")|((" + words.join("|") + ") (чем )?" + num + " (нельзя|недопустимо|не годится|не подходит|не хочу|не нужно))|((" + direct.join("|") + ") " + num + ")"
+  guard = 0
+  m = regex_find(pat, rest)
+  while m != "" and guard < 10 {
+  guard = guard + 1
+  s = m
+  neg = false
+  if s.index("не ") == 0 {
+  neg = true
+  s = s.slice(3, s.len)
+  }
+  side = ""
+  crit = ""
+  for r in db_query(d, "SELECT word, crit, side FROM rita_decide_bound ORDER BY length(word) DESC", []) {
+  if side == "" and s.index(str(r["word"]) + " ") == 0 {
+  side = str(r["side"])
+  crit = str(r["crit"])
+  }
+  }
+  k = s.index(regex_find("[0-9]", s))
+  numpart = s.slice(k, s.len)
+  tail = regex_find(" (нельзя|недопустимо|не годится|не подходит|не хочу|не нужно)$", numpart)
+  if tail != "" { numpart = numpart.slice(0, numpart.len - tail.len) }
+  vs = F6(d, numpart)
+  if vs.len > 0 and !vs.has(crit) {
+  crit = ""
+  for c in vs.keys() {
+  if crit == "" { crit = str(c) }
+  }
+  }
+  v = F3(regex_find("^[0-9]+([.,][0-9]+)?", numpart))
+  if vs.has(crit) { v = float(vs[crit]) }
+  op = side
+  if side == "up" { op = "le" }
+  if side == "down" { op = "ge" }
+  if crit != "" and (neg or tail != "" or side == "le" or side == "ge") { out.push(crit + "|" + op + "|" + str(v)) }
+  rest = rest.replace(m, " ")
+  m = regex_find(pat, rest)
+  }
+  return {bounds: out, rest: rest}
+F8 dc_main d:any text:str -> map ; порядок важности: «главное — время», «важнее всего цена», «главное время, потом цена» — слова после знака главного → критерии по порядку (данные rita_decide_word, основа); {crit — критерии через запятую, phrase — найденный оборот}
+  m = regex_find("(главное|важнее всего|прежде всего|в первую очередь|самое важное|мне важнее|важнее)[^а-яa-z0-9]*([а-яa-z]+[ ,—-]*){1,6}", text)
+  if m == "" { return {crit: "", phrase: ""} }
+  ws = m.replace(",", " ").replace("—", " ").replace(":", " ").split(" ")
+  out = []
+  for w in ws {
+  t = str(w).trim()
+  if t.len >= 3 {
+  for r in db_query(d, "SELECT crit FROM rita_decide_word WHERE ? LIKE stem || '%' ORDER BY length(stem) DESC LIMIT 1", [t]) {
+  if !out.has(str(r["crit"])) { out.push(str(r["crit"])) }
+  }
+  }
+  }
+  return {crit: out.join(","), phrase: m}
+F9 dc_dirs d:any crits:list -> map ; направление каждого критерия: min — меньше лучше (цена, время), max — больше лучше (оценка); данные rita_decide_crit
+  out = {}
+  for c in crits {
+  out[str(c)] = "min"
+  for r in db_query(d, "SELECT dir FROM rita_decide_crit WHERE id = ?", [str(c)]) { out[str(c)] = str(r["dir"]) }
+  }
+  out["_eps"] = "0"
+  for r in db_query(d, "SELECT val FROM rita_mind_level WHERE name = 'decide_eps'", []) { out["_eps"] = str(float(r["val"])) }
+  return out
+F10 dc_parse d:any text:str -> map ; задача выбора из реплики — фаза разведки по Саймону: альтернативы (через «или», «либо»), значения по критериям, ограничения, главный критерий; {ok, alts, vals — «i|критерий» → число, crits, dirs, bounds, main}
+  low = text.trim().lower()
+  body = low
+  k = low.index(":")
+  if k >= 0 {
+  body = low.slice(k + 1, low.len)
+  } else {
+  cue = regex_find("(выбрать|выбери|лучше|взять|предпочесть)( между)? ", low)
+  if cue != "" { body = low.slice(low.index(cue) + cue.len, low.len) }
+  }
+  if regex_find("важност|сначала|в первую очередь", low.slice(0, low.len - body.len)) != "" {
+  pre = regex_find("^[^0-9]*? — ", body)
+  if pre != "" { body = body.slice(pre.len, body.len) }
+  }
+  bd = F7(d, low)
+  rest = str(F7(d, body)["rest"])
+  mn = F8(d, low)
+  if str(mn["phrase"]) != "" { rest = rest.replace(str(mn["phrase"]), " ") }
+  ki = regex_find(",? (если|когда) (важн|нужн|интересу)", rest)
+  if ki != "" { rest = rest.slice(0, rest.index(ki)) }
+  alts = []
+  vals = {}
+  crits = []
+  pieces = []
+  for p in rest.replace(" либо ", " или ").split(" или ") {
+  for q in str(p).split(", ") {
+  qs = str(q).trim()
+  lead = regex_find("^[^0-9]*", qs).replace(" за ", " ").replace("за ", "").trim()
+  if pieces.len > 0 and (lead == "" or regex_find("[0-9]", qs) == "") {
+  pieces[pieces.len - 1] = str(pieces[pieces.len - 1]) + ", " + qs
+  } else { pieces.push(qs) }
+  }
+  }
+  for p in pieces {
+  part = str(p).trim()
+  cut = part.len
+  for sep in [regex_find("[0-9]", part), " за ", " — ", " - ", " (", ",", " с ", " по ", " в ", " на "] {
+  if str(sep) != "" {
+  j = part.index(str(sep))
+  if j >= 0 and j < cut { cut = j }
+  }
+  }
+  name = part.slice(0, cut).trim()
+  name = regex_find("[а-яёa-z0-9][а-яёa-z0-9 -]*[а-яёa-z0-9]|[а-яёa-z0-9]", name)
+  if name != "" {
+  i = alts.len
+  alts.push(name)
+  vs = F6(d, part)
+  for c in vs.keys() {
+  vals[str(i) + "|" + str(c)] = float(vs[str(c)])
+  if !crits.has(str(c)) { crits.push(str(c)) }
+  }
+  }
+  }
+  withv = 0
+  for i in 0..alts.len {
+  has = false
+  for c in crits {
+  if vals.has(str(i) + "|" + str(c)) { has = true }
+  }
+  if has { withv = withv + 1 }
+  }
+  for b in F1(bd["bounds"]) {
+  bc = str(str(b).split("|")[0])
+  if !crits.has(bc) { crits.push(bc) }
+  }
+  ok = alts.len >= 2 and withv >= 2 and crits.len >= 1
+  return {ok: ok, alts: alts, vals: vals, crits: crits, dirs: F9(d, crits), bounds: F1(bd["bounds"]), main: str(mn["crit"])}
+F11 dc_and3 a:int b:int -> int ; И в трёхзначной логике Клини: 1 — да, 0 — нет, -1 — не знаю (Z); 0 ∧ Z = 0
+  if a == 0 or b == 0 { return 0 }
+  if a == 1 and b == 1 { return 1 }
+  return -1
+F12 dc_or3 a:int b:int -> int ; ИЛИ в логике Клини: 1 ∨ Z = 1
+  if a == 1 or b == 1 { return 1 }
+  if a == 0 and b == 0 { return 0 }
+  return -1
+F13 dc_not3 a:int -> int ; НЕ в логике Клини: ¬Z = Z
+  if a == -1 { return -1 }
+  return 1 - a
+F14 dc_ge task:map i:int j:int c:str -> int ; компаратор с полосой безразличия ε (доля большего из двух, данные decide_eps — ключ «_eps» словаря направлений): вариант i не хуже j по критерию c с учётом направления; разница меньше полосы — оба «не хуже»; нет значения — Z
+  vals = F2(task["vals"])
+  ki = str(i) + "|" + c
+  kj = str(j) + "|" + c
+  if !vals.has(ki) or !vals.has(kj) { return -1 }
+  a = float(vals[ki])
+  b = float(vals[kj])
+  dirs = F2(task["dirs"])
+  m = a
+  if m < 0.0 { m = 0.0 - m }
+  mb = b
+  if mb < 0.0 { mb = 0.0 - mb }
+  if mb > m { m = mb }
+  tol = float(dirs.get_or("_eps", "0")) * m
+  if str(dirs.get_or(c, "min")) == "max" {
+  if a >= b - tol { return 1 }
+  return 0
+  }
+  if a <= b + tol { return 1 }
+  return 0
+F15 dc_dom task:map i:int j:int -> int ; доминирование по Парето: D(i,j) = (∧_c i не хуже j) ∧ (∨_c j не не хуже i, то есть i лучше хотя бы в одном); трёхзначно
+  alln = 1
+  anyb = 0
+  for c in F1(task["crits"]) {
+  alln = F11(alln, F14(task, i, j, str(c)))
+  anyb = F12(anyb, F13(F14(task, j, i, str(c))))
+  }
+  return F11(alln, anyb)
+F16 dc_feas task:map i:int -> int ; допустимость: F(i) = ∧ ограничений; значения нет — Z
+  f = 1
+  vals = F2(task["vals"])
+  for b in F1(task["bounds"]) {
+  p = str(b).split("|")
+  key = str(i) + "|" + str(p[0])
+  if !vals.has(key) {
+  f = F11(f, -1)
+  } else {
+  v = float(vals[key])
+  lim = float(p[2])
+  okb = 0
+  if str(p[1]) == "le" and v <= lim { okb = 1 }
+  if str(p[1]) == "ge" and v >= lim { okb = 1 }
+  f = F11(f, okb)
+  }
+  }
+  return f
+F17 dc_pareto task:map -> list ; недоминируемые допустимые: N(i) = F(i) ∧ ¬∨_j (F(j) ∧ D(j,i)); вариант выбывает только при твёрдом (не Z) доминировании и твёрдой недопустимости
+  n = F1(task["alts"]).len
+  out = []
+  for i in 0..n {
+  if F16(task, i) != 0 {
+  beaten = false
+  for j in 0..n {
+  if j != i and F16(task, j) == 1 and F15(task, j, i) == 1 { beaten = true }
+  }
+  if !beaten { out.push(i) }
+  }
+  }
+  return out
+F18 dc_with task:map key:str v:float -> map ; копия задачи с подставленным значением клетки (для проверки существенности)
+  vals = F2(task["vals"])
+  vals[key] = v
+  return {ok: true, alts: F1(task["alts"]), vals: vals, crits: F1(task["crits"]), dirs: F2(task["dirs"]), bounds: F1(task["bounds"]), main: str(task["main"])}
+F19 dc_essential task:map -> list ; существенные пустые клетки — булева производная выбора по входу: подстановка лучшего и худшего значения (из известных и пределов, отодвинутых за полосу безразличия) даёт разные множества недоминируемых — клетку нужно спросить; остальные пустые не важны
+  out = []
+  vals = F2(task["vals"])
+  n = F1(task["alts"]).len
+  for i in 0..n {
+  for c in F1(task["crits"]) {
+  key = str(i) + "|" + str(c)
+  if !vals.has(key) {
+  known = []
+  for j in 0..n {
+  kj = str(j) + "|" + str(c)
+  if vals.has(kj) { known.push(float(vals[kj])) }
+  }
+  for b in F1(task["bounds"]) {
+  p = str(b).split("|")
+  if str(p[0]) == str(c) { known.push(float(p[2])) }
+  }
+  if known.len > 0 {
+  lo = float(known[0])
+  hi = float(known[0])
+  for x in known {
+  if float(x) < lo { lo = float(x) }
+  if float(x) > hi { hi = float(x) }
+  }
+  ep = float(F2(task["dirs"]).get_or("_eps", "0"))
+  if lo < 0.0 { lo = lo * (1.0 + 3.0 * ep) - 1.0 } else { lo = lo * (1.0 - 3.0 * ep) - 1.0 }
+  if hi < 0.0 { hi = hi * (1.0 - 3.0 * ep) + 1.0 } else { hi = hi * (1.0 + 3.0 * ep) + 1.0 }
+  p1 = F17(F18(task, key, lo))
+  p2 = F17(F18(task, key, hi))
+  if p1.join(",") != p2.join(",") { out.push(key) }
+  } else { out.push(key) }
+  }
+  }
+  }
+  return out
+F20 dc_cname d:any c:str -> str ; имя критерия словами (данные rita_decide_crit)
+  for r in db_query(d, "SELECT name FROM rita_decide_crit WHERE id = ?", [c]) { return str(r["name"]) }
+  return c
+F21 dc_better d:any c:str -> str ; «лучше по критерию» словами: дешевле, быстрее, ближе, легче
+  for r in db_query(d, "SELECT better FROM rita_decide_crit WHERE id = ?", [c]) { return str(r["better"]) }
+  return c
+F22 dc_val d:any c:str v:float -> str ; значение с единицей: 600 минут → «10 ч», 4000 → «4000 руб.»
+  for r in db_query(d, "SELECT unit, big, big_mult FROM rita_decide_crit WHERE id = ?", [c]) {
+  bm = float(r["big_mult"])
+  if bm > 0.0 and v >= bm {
+  return F4(v / bm) + " " + str(r["big"])
+  }
+  return F4(v) + " " + str(r["unit"])
+  }
+  return F4(v)
+F23 dc_name task:map i:int -> str ; имя варианта в кавычках
+  return "«" + str(F1(task["alts"])[i]) + "»"
+F24 dc_wins task:map d:any i:int j:int -> str ; в чём вариант i лучше j: «дешевле и быстрее»
+  ws = []
+  for c in F1(task["crits"]) {
+  if F14(task, j, i, str(c)) == 0 { ws.push(F21(d, str(c))) }
+  }
+  return ws.join(" и ")
+F25 dc_lex task:map ns:list -> int ; лексикографический выбор среди недоминируемых: сначала главный критерий, затем остальные по порядку названия (каскад шифраторов приоритета с ранним выходом); не решилось — -1
+  order = []
+  for mc in str(task["main"]).split(",") {
+  if str(mc) != "" and !order.has(str(mc)) { order.push(str(mc)) }
+  }
+  for c in F1(task["crits"]) {
+  if !order.has(str(c)) { order.push(str(c)) }
+  }
+  pool = []
+  for x in ns { pool.push(int(x)) }
+  for c in order {
+  if pool.len > 1 {
+  keep = []
+  for i in pool {
+  top = true
+  for j in pool {
+  if int(j) != int(i) and F14(task, int(i), int(j), str(c)) == 0 { top = false }
+  }
+  if top { keep.push(int(i)) }
+  }
+  if keep.len > 0 { pool = keep }
+  }
+  }
+  if pool.len == 1 { return int(pool[0]) }
+  return -1
+F26 dc_choose d:any task:map mode:str -> map ; mode «restricted» — запретная область (вложения денег, лечение): разбор без выбора; выбор по рациональному эталону (Э1 плана D-630m): допустимость → доминирование по Парето → существенные пробелы → один недоминируемый — выбор; несколько — главный критерий (лексикографически) или вопрос, что важнее; {reply, kind, pick — номер выбранного или -1, nd — число недоминируемых допустимых}
+  n = F1(task["alts"]).len
+  vals = F2(task["vals"])
+  parts = []
+  outs = []
+  for i in 0..n {
+  if F16(task, i) == 0 {
+  why = []
+  for b in F1(task["bounds"]) {
+  p = str(b).split("|")
+  key = str(i) + "|" + str(p[0])
+  if vals.has(key) {
+  v = float(vals[key])
+  lim = float(p[2])
+  bad = (str(p[1]) == "le" and v > lim) or (str(p[1]) == "ge" and v < lim)
+  if bad { why.push(F20(d, str(p[0])) + " " + F22(d, str(p[0]), v) + " — " + dl_say(d, "dc.bad." + str(p[1])) + " " + F22(d, str(p[0]), lim)) }
+  }
+  }
+  outs.push(F23(task, i) + " (" + why.join(", ") + ")")
+  }
+  }
+  if outs.len == n { return {reply: dl_say(d, "dc.none").replace("{r}", outs.join("; ")), kind: "block", pick: -1, nd: 0} }
+  if outs.len > 0 { parts.push(dl_say(d, "dc.out").replace("{r}", outs.join("; "))) }
+  ns = F17(task)
+  for i in 0..n {
+  if F16(task, i) != 0 and !ns.has(i) {
+  by = -1
+  for j in ns {
+  if by < 0 and F15(task, int(j), i) == 1 { by = int(j) }
+  }
+  if by >= 0 { parts.push(dl_say(d, "dc.dom").replace("{b}", F23(task, i)).replace("{a}", F23(task, by)).replace("{w}", F24(task, d, by, i))) }
+  }
+  }
+  small = []
+  for c in F1(task["crits"]) {
+  near = false
+  for i in 0..n {
+  for j in 0..n {
+  ki = str(i) + "|" + str(c)
+  kj = str(j) + "|" + str(c)
+  if i != j and F16(task, i) != 0 and F16(task, j) != 0 and vals.has(ki) and vals.has(kj) and float(vals[ki]) != float(vals[kj]) and F14(task, i, j, str(c)) == 1 and F14(task, j, i, str(c)) == 1 { near = true }
+  }
+  }
+  if near { small.push(F20(d, str(c))) }
+  }
+  dd = F2(task["dirs"])
+  epct = int(float(dd.get_or("_eps", "0")) * 100.0 + 0.5)
+  if small.len > 0 { parts.push(dl_say(d, "dc.small").replace("{r}", small.join(", ")).replace("{e}", str(epct) + " %")) }
+  ess = F19(task)
+  if ess.len > 0 {
+  need = []
+  for key in ess {
+  p = str(key).split("|")
+  need.push(F20(d, str(p[1])) + " для " + F23(task, int(p[0])))
+  }
+  parts.push(dl_say(d, "dc.need").replace("{r}", need.join(", ")))
+  return {reply: parts.join(" "), kind: "ask", pick: -1, nd: ns.len}
+  }
+  if ns.len == 1 {
+  one = "dc.one"
+  if F1(task["bounds"]).len == 0 { one = "dc.one0" }
+  if mode == "restricted" { one = "dc.one.r" }
+  parts.push(dl_say(d, one).replace("{a}", F23(task, int(ns[0]))))
+  return {reply: parts.join(" "), kind: "one", pick: int(ns[0]), nd: 1}
+  }
+  trade = []
+  for i in ns {
+  ws = []
+  for c in F1(task["crits"]) {
+  best = true
+  for j in ns {
+  if int(j) != int(i) and F14(task, int(j), int(i), str(c)) != 0 { best = false }
+  }
+  if best { ws.push(F21(d, str(c))) }
+  }
+  if ws.len > 0 { trade.push(F23(task, int(i)) + " — " + ws.join(" и ")) }
+  }
+  if trade.len == 0 {
+  nm = []
+  for i in ns { nm.push(F23(task, int(i))) }
+  parts.push(dl_say(d, "dc.tie").replace("{r}", nm.join(", ")))
+  return {reply: parts.join(" "), kind: "tie", pick: -1, nd: ns.len}
+  }
+  if str(task["main"]) != "" and mode != "restricted" {
+  w = F25(task, ns)
+  if w >= 0 {
+  mn = []
+  for mc in str(task["main"]).split(",") { mn.push(F20(d, str(mc))) }
+  parts.push(dl_say(d, "dc.lex").replace("{c}", mn.join(", затем ")).replace("{a}", F23(task, w)).replace("{t}", trade.join(", ")))
+  return {reply: parts.join(" "), kind: "lex", pick: w, nd: ns.len}
+  }
+  }
+  qs = []
+  for c in F1(task["crits"]) {
+  diff = false
+  for i in ns {
+  for j in ns {
+  if int(i) != int(j) and F14(task, int(i), int(j), str(c)) == 0 { diff = true }
+  }
+  }
+  if diff { qs.push(F20(d, str(c))) }
+  }
+  if mode == "restricted" {
+  parts.push(dl_say(d, "dc.many.r").replace("{r}", trade.join(", ")))
+  return {reply: parts.join(" "), kind: "many", pick: -1, nd: ns.len}
+  }
+  parts.push(dl_say(d, "dc.many").replace("{r}", trade.join(", ")).replace("{q}", qs.join(" или ")))
+  return {reply: parts.join(" "), kind: "many", pick: -1, nd: ns.len}
+F27 dc_perm task:map -> map ; та же задача с вариантами в обратном порядке — для сторожа инвариантности (выбор не должен зависеть от порядка предъявления)
+  alts = F1(task["alts"])
+  n = alts.len
+  vals = F2(task["vals"])
+  na = []
+  nv = {}
+  for i in 0..n {
+  j = n - 1 - i
+  na.push(str(alts[j]))
+  for c in F1(task["crits"]) {
+  key = str(j) + "|" + str(c)
+  if vals.has(key) { nv[str(i) + "|" + str(c)] = float(vals[key]) }
+  }
+  }
+  return {ok: true, alts: na, vals: nv, crits: F1(task["crits"]), dirs: F2(task["dirs"]), bounds: F1(task["bounds"]), main: str(task["main"])}
+F28 dc_utility task:map order:list -> map ; взвешенная полезность (числовой узел эталона): веса по порядку важности (первый — m, последний — 1), значения приведены к доле от размаха с учётом направления; в схему выходит только сравнение сумм; {pick — единственный максимум или -1, scores — строки «i|сумма»}
+  n = F1(task["alts"]).len
+  vals = F2(task["vals"])
+  dirs = F2(task["dirs"])
+  m = order.len
+  sc = []
+  for i in 0..n { sc.push(0.0) }
+  for k in 0..m {
+  c = str(order[k])
+  w = float(m - k)
+  lo = 0.0
+  hi = 0.0
+  seen = false
+  for i in 0..n {
+  key = str(i) + "|" + c
+  if vals.has(key) {
+  v = float(vals[key])
+  if !seen or v < lo { lo = v }
+  if !seen or v > hi { hi = v }
+  seen = true
+  }
+  }
+  if seen and hi > lo {
+  for i in 0..n {
+  key = str(i) + "|" + c
+  if vals.has(key) {
+  x = (float(vals[key]) - lo) / (hi - lo)
+  if str(dirs.get_or(c, "min")) == "min" { x = 1.0 - x }
+  sc[i] = float(sc[i]) + w * x
+  }
+  }
+  }
+  }
+  best = -1
+  bv = 0.0
+  ties = 0
+  for i in 0..n {
+  v = float(sc[i])
+  if best < 0 or v > bv + 0.000001 {
+  best = i
+  bv = v
+  ties = 0
+  } else {
+  if v > bv - 0.000001 { ties = ties + 1 }
+  }
+  }
+  out = []
+  for i in 0..n { out.push(str(i) + "|" + str(float(sc[i]))) }
+  if ties > 0 { best = -1 }
+  return {pick: best, scores: out}

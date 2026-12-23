@@ -1,0 +1,15 @@
+@ mind_el_consensus3.php
+A el_norm
+A el_gate3
+
+F1 el_consensus3 a:str b:str c:str -> str ; трёхзначный консенсус: две одинаковые линии принимаются, конфликт или недостаток данных остаётся Z
+  x = el_norm(a)
+  y = el_norm(b)
+  z = el_norm(c)
+  xy = el_gate3("XOR", x, y)
+  if xy == "0" and x != "Z" { return x }
+  xz = el_gate3("XOR", x, z)
+  if xz == "0" and x != "Z" { return x }
+  yz = el_gate3("XOR", y, z)
+  if yz == "0" and y != "Z" { return y }
+  return "Z"

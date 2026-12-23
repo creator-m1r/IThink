@@ -1,0 +1,43 @@
+@ learn_group.php
+A solve_all
+A share
+A answer_num
+A near
+F1 g_round db:str book:str split:str -> str ; групповая оценка (по GRPO): на задачу отвечают все решатели, проверка по учебнику; ошибшийся решатель получает отметку на этой конструкции задачи, верный — снимает её
+  rita_use(db)
+  d = db_open(db)
+  b = json_decode(read_text(book))
+  marked = 0
+  cleared = 0
+  groups = 0
+  for t in b["tasks"] {
+  if str(t["split"]) == split {
+  r = rita_port("solve", {text: str(t["q"])})
+  sig = str(r.get_or("signature", ""))
+  tried = r.get_or("tried", [])
+  if sig != "" and tried.len > 1 {
+  groups += 1
+  for c in tried {
+  if c.get_or("ok", false) {
+  good = near(answer_num(str(c.get_or("answer", ""))), float(t["answer"]), 0.03)
+  if good == 1 {
+  db_exec(d, "DELETE FROM rita_construct_issue WHERE sig = ? AND solver = ? AND check_name = 'textbook'", [sig, str(c["id"])])
+  cleared += 1
+  } else {
+  db_exec(d, "INSERT INTO rita_construct_issue (sig, solver, check_name, n, last_at) VALUES (?, ?, 'textbook', 1, datetime('now')) ON CONFLICT (sig, solver, check_name) DO UPDATE SET n = n + 1, last_at = datetime('now')", [sig, str(c["id"])])
+  marked += 1
+  }
+  }
+  }
+  }
+  }
+  }
+  return "групп " + str(groups) + ", отмечено ошибок " + str(marked) + ", подтверждено " + str(cleared)
+F2 g_learn db:str book:str rounds:int -> str ; учиться выбирать решатель: замер, круги групповой оценки на учебных задачах, замер (экзамен и контроль не используются для отметок)
+  before = solve_all(db, book, "all")
+  log = []
+  for k in 0..rounds {
+  log.push(F1(db, book, "train"))
+  }
+  after = solve_all(db, book, "all")
+  return "train " + str(share(before, "train")) + " -> " + str(share(after, "train")) + "; exam " + str(share(before, "exam")) + " -> " + str(share(after, "exam")) + "; control " + str(share(before, "control")) + " -> " + str(share(after, "control")) + " | " + log.join("; ")

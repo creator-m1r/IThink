@@ -1,0 +1,250 @@
+[
+    {
+        "id": "dg9-1-001",
+        "subject": "вид редуктора",
+        "param": "ряд",
+        "unit": "",
+        "cond": "",
+        "standard": "ГОСТ 16530-83"
+    },
+    {
+        "id": "dg9-1-006",
+        "subject": "цилиндрический редуктор",
+        "param": "передаточное число",
+        "unit": "ratio",
+        "cond": "gearbox=cylindrical",
+        "standard": "ГОСТ 16530-83"
+    },
+    {
+        "id": "dg9-1-007",
+        "subject": "конический редуктор",
+        "param": "передаточное число",
+        "unit": "ratio",
+        "cond": "gearbox=bevel",
+        "standard": "ГОСТ 19325-73"
+    },
+    {
+        "id": "dg9-1-008",
+        "subject": "червячный редуктор",
+        "param": "передаточное число",
+        "unit": "ratio",
+        "cond": "gearbox=worm",
+        "standard": "ГОСТ 2144-76"
+    },
+    {
+        "id": "dg9-1-009",
+        "subject": "планетарный редуктор",
+        "param": "передаточное число",
+        "unit": "ratio",
+        "cond": "gearbox=planetary",
+        "standard": "ГОСТ 16530-83"
+    },
+    {
+        "id": "dg9-1-010",
+        "subject": "волновой редуктор",
+        "param": "передаточное число",
+        "unit": "ratio",
+        "cond": "gearbox=wave",
+        "standard": "ISO 6336"
+    },
+    {
+        "id": "dg9-1-011",
+        "subject": "коническо-цилиндрический редуктор",
+        "param": "передаточное число",
+        "unit": "ratio",
+        "cond": "gearbox=bevel_cylindrical",
+        "standard": "ГОСТ 19325-73"
+    },
+    {
+        "id": "dg9-1-016",
+        "subject": "цилиндрическая передача",
+        "param": "КПД",
+        "unit": "pct",
+        "cond": "gearbox=cylindrical",
+        "standard": "ISO 6336"
+    },
+    {
+        "id": "dg9-1-017",
+        "subject": "коническая передача",
+        "param": "КПД",
+        "unit": "pct",
+        "cond": "gearbox=bevel",
+        "standard": "ISO 10300"
+    },
+    {
+        "id": "dg9-1-018",
+        "subject": "червячная передача",
+        "param": "КПД",
+        "unit": "pct",
+        "cond": "gearbox=worm",
+        "standard": "ГОСТ 2144-76"
+    },
+    {
+        "id": "dg9-1-019",
+        "subject": "планетарная передача",
+        "param": "КПД",
+        "unit": "pct",
+        "cond": "gearbox=planetary",
+        "standard": "ISO 6336"
+    },
+    {
+        "id": "dg9-1-020",
+        "subject": "волновая передача",
+        "param": "КПД",
+        "unit": "pct",
+        "cond": "gearbox=wave",
+        "standard": "ISO 6336"
+    },
+    {
+        "id": "dg9-1-025",
+        "subject": "режим нагрузки",
+        "param": "коэффициент режима",
+        "unit": "",
+        "cond": "power>0",
+        "standard": "ISO 6336"
+    },
+    {
+        "id": "dg9-1-069",
+        "subject": "мощность",
+        "param": "единица",
+        "unit": "",
+        "cond": "power>0",
+        "standard": "ISO 6336"
+    },
+    {
+        "id": "dg9-1-070",
+        "subject": "частота вращения",
+        "param": "единица",
+        "unit": "",
+        "cond": "rpm>0",
+        "standard": "ISO 6336"
+    },
+    {
+        "id": "dg9-1-071",
+        "subject": "момент",
+        "param": "единица",
+        "unit": "",
+        "cond": "torque>0",
+        "standard": "ISO 6336"
+    },
+    {
+        "id": "dg9-2-003",
+        "subject": "редуктор",
+        "param": "число ступеней",
+        "unit": "count",
+        "cond": "ratio>0",
+        "standard": "ГОСТ 16530-83"
+    },
+    {
+        "id": "dg9-2-006",
+        "subject": "ступень зубчатой передачи",
+        "param": "передаточное число",
+        "unit": "ratio",
+        "cond": "stages>0",
+        "standard": "ГОСТ 16530-83"
+    },
+    {
+        "id": "dg9-2-009",
+        "subject": "зубчатая передача",
+        "param": "ряд модуля",
+        "unit": "mm",
+        "cond": "gearbox=cylindrical",
+        "standard": "ГОСТ 9563-60"
+    },
+    {
+        "id": "dg9-2-013",
+        "subject": "шестерня",
+        "param": "минимальное число зубьев",
+        "unit": "count",
+        "cond": "gearbox=cylindrical",
+        "standard": "ГОСТ 16530-83"
+    },
+    {
+        "id": "dg9-2-014",
+        "subject": "зубчатое колесо",
+        "param": "число зубьев",
+        "unit": "count",
+        "cond": "gearbox=cylindrical",
+        "standard": "ISO 6336"
+    },
+    {
+        "id": "dg9-2-021",
+        "subject": "зубчатый редуктор",
+        "param": "ряд межосевых расстояний",
+        "unit": "mm",
+        "cond": "gearbox=cylindrical",
+        "standard": "ГОСТ 2185-66"
+    },
+    {
+        "id": "dg9-2-023",
+        "subject": "цилиндрическая пара",
+        "param": "отношение ширины к модулю",
+        "unit": "",
+        "cond": "gearbox=cylindrical",
+        "standard": "ISO 6336"
+    },
+    {
+        "id": "dg9-2-027",
+        "subject": "эвольвентная передача",
+        "param": "угол профиля",
+        "unit": "deg",
+        "cond": "gearbox=cylindrical",
+        "standard": "ISO 53"
+    },
+    {
+        "id": "dg9-2-035",
+        "subject": "зубчатое колесо",
+        "param": "твёрдость",
+        "unit": "",
+        "cond": "gearbox=cylindrical",
+        "standard": "ISO 6336"
+    },
+    {
+        "id": "dg9-3-016",
+        "subject": "литой корпус",
+        "param": "толщина стенки",
+        "unit": "mm",
+        "cond": "part=housing;power>0",
+        "standard": "ГОСТ 16530-83"
+    },
+    {
+        "id": "dg9-3-017",
+        "subject": "сварной корпус",
+        "param": "толщина стенки",
+        "unit": "mm",
+        "cond": "part=housing;joint=weld",
+        "standard": "ГОСТ 14771-76"
+    },
+    {
+        "id": "dg9-3-019",
+        "subject": "ребро корпуса",
+        "param": "толщина",
+        "unit": "mm",
+        "cond": "part=housing;feature=rib",
+        "standard": "ГОСТ 16530-83"
+    },
+    {
+        "id": "dg9-3-032",
+        "subject": "крышка корпуса",
+        "param": "толщина",
+        "unit": "mm",
+        "cond": "part=housing",
+        "standard": "ГОСТ 16530-83"
+    },
+    {
+        "id": "dg9-3-043",
+        "subject": "редуктор",
+        "param": "способ смазки",
+        "unit": "",
+        "cond": "power>0",
+        "standard": "ГОСТ 2144-76"
+    },
+    {
+        "id": "dg9-3-055",
+        "subject": "корпус",
+        "param": "припуск обработки",
+        "unit": "mm",
+        "cond": "part=housing",
+        "standard": "ГОСТ 7505-89"
+    }
+]

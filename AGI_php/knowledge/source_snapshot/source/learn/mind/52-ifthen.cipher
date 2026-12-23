@@ -1,0 +1,32 @@
+@ mind_ifthen.php
+A an_id
+F1 it_parse text:str -> str ; «что будет, если X», «к чему приведёт X», «что случится, если X» → X (условие — следствие, по образцу COMET/ATOMIC)
+  t = text.trim().replace("?", "").trim()
+  m = regex_find("^(?i)(что будет|что случится|что произойдёт|что произойдет)(,)? если ", t)
+  if m == "" { m = regex_find("^(?i)к чему (приведёт|приведет|может привести) ", t) }
+  if m == "" { return "" }
+  return t.slice(m.len, t.len).trim()
+T F1("Что будет, если не поливать цветы?") = "не поливать цветы"
+F2 m_ifthen ctx:map -> map ; модуль мышления стадии reply (рассуждение «если — то» по картине мира): понятия условия → их следствия (has_effect, causes) и обратные причины; честно, если связей нет
+  x = F1(str(ctx.get_or("text", "")))
+  if x == "" { return {} }
+  dbp = str(ctx.get_or("db", ""))
+  if dbp == "" { return {} }
+  d = db_open(dbp)
+  eff = []
+  for w in x.split(" ") {
+  id = ""
+  if str(w).len >= 4 { id = an_id(d, str(w)) }
+  if id != "" {
+  for r in db_query(d, "SELECT p.head FROM rita_relation x JOIN rita_concept p ON p.id = x.obj WHERE x.subj = ? AND x.rel IN ('has_effect', 'causes', 'leads_to') LIMIT 4", [id]) {
+  if eff.join("|").index(str(r["head"])) < 0 { eff.push(str(r["head"])) }
+  }
+  for r in db_query(d, "SELECT p.head FROM rita_relation x JOIN rita_concept p ON p.id = x.subj WHERE x.obj = ? AND x.rel = 'has_cause' LIMIT 4", [id]) {
+  if eff.join("|").index(str(r["head"])) < 0 { eff.push(str(r["head"])) }
+  }
+  }
+  }
+  if eff.len == 0 { return {} }
+  neg = regex_find("(?i)(^| )не ", x) != ""
+  if neg { return {reply: "Если " + x + ", не будет того, что это даёт: " + eff.join(", ") + " — по моей картине мира.", note: "если-то: отрицание"} }
+  return {reply: "Если " + x + ", по моей картине мира это ведёт к: " + eff.join(", ") + ".", note: "если-то"}

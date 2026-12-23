@@ -1,0 +1,86 @@
+@ mind_when.php
+A c_fail
+F1 n_find name:str -> list ; событие или открытие по названию из своей памяти истории: точно, затем целым словом в названии, затем по основе первого слова (Бородинская битва → Бородинское сражение); самые известные — первыми
+  path = rita_var() + "history.sqlite"
+  if !file_exists(path) { return [] }
+  g = db_open(path)
+  n = name.lower().trim()
+  r = db_query(g, "SELECT label, descr, year, place, who, kind FROM event WHERE lower = ? ORDER BY n DESC LIMIT 1", [n])
+  if r.len == 0 { r = db_query(g, "SELECT label, descr, year, place, who, kind FROM event WHERE lower LIKE ? OR lower LIKE ? OR lower LIKE ? ORDER BY n DESC LIMIT 1", [n + " %", "% " + n, "% " + n + " %"]) }
+  if r.len == 0 {
+  w0 = regex_find("^[^ ]+", n)
+  if w0.len >= 6 { r = db_query(g, "SELECT label, descr, year, place, who, kind FROM event WHERE lower LIKE ? ORDER BY n DESC LIMIT 1", [w0.slice(0, w0.len - 3) + "%"]) }
+  }
+  return r
+F2 n_year y:int -> str ; год словами: до нашей эры — «в 49 году до н. э.»
+  if y < 0 { return str(0 - y) + " году до н. э." }
+  return str(y) + " году"
+F3 m_when ctx:map -> map ; вопросы истории и истории науки — из своей памяти: когда было, кто открыл или изобрёл, что было в году; вместо «не знаю»
+  reply = str(ctx.get_or("reply", ""))
+  if !c_fail(reply) and !(regex_find("(?i)(закончил|кончил)", str(ctx.get_or("text", ""))) != "" and regex_find("начал", reply) != "") { return {} }
+  t = str(ctx.get_or("text", "")).trim().replace("?", "").trim()
+  yq = regex_find("(?i)^что (было|произошло|случилось) в ([0-9]{1,4}) году", t)
+  if yq != "" {
+  y = int(regex_find("[0-9]{1,4}", yq))
+  path = rita_var() + "history.sqlite"
+  if !file_exists(path) { return {} }
+  rows = db_query(db_open(path), "SELECT label, MAX(descr) AS descr FROM event WHERE year = ? GROUP BY lower ORDER BY MIN(kind = 'открытие'), MAX(n) DESC LIMIT 3", [y])
+  if rows.len == 0 { return {} }
+  parts = []
+  for r in rows {
+  parts.push(str(r["label"]))
+  }
+  return {reply: "В " + F2(y) + ": " + parts.join("; ") + "."}
+  }
+  who = regex_find("(?i)^кто (открыл|изобр[её]л|придумал|создал|построил|сформулировал)\\s+", t)
+  when = regex_find("(?i)^когда (был[аио]?|произош[её]л[аио]?|началась|начался|закончилась|открыли|изобрели|подписали|состоялась|случилось)\\s+", t)
+  if when == "" { when = regex_find("(?i)^в каком году (был[аио]?|произош[её]л[аио]?|началась|начался|началось|закончилась|закончился|кончилась|открыли|изобрели|основали|основан[аоы]?|построили|появил[асьи]+|родил[аси]+|умер(ла)?)\\s+", t) }
+  if who == "" and when == "" { return {} }
+  name = t.slice(who.len + when.len, t.len).trim()
+  if regex_find("(?i)(закончил|кончил)", when) != "" {
+  z = F4(name, when)
+  if z.has("reply") { return z }
+  }
+  e = F1(name)
+  if e.len > 0 and regex_find(" ", name) != "" and str(e[0]["label"]).lower().index(regex_find("[^ ]+$", name.lower()).slice(0, 4)) < 0 { e = [] }
+  if e.len > 0 and str(e[0]["kind"]) == "открытие" and regex_find("(?i)(открыл|открыт|изобр|придума)", who + " " + when) == "" { e = [] }
+  if e.len == 0 and when != "" { return F4(name, when) }
+  if e.len == 0 { return {} }
+  x = e[0]
+  y = int(x["year"])
+  lab = str(x["label"])
+  lab = lab.slice(0, 1).upper() + lab.slice(1, lab.len)
+  if who != "" and str(x["who"]) != "" {
+  s = lab + " — " + str(x["who"])
+  if y != 0 { s = s + ", в " + F2(y) }
+  return {reply: s + "."}
+  }
+  s = lab
+  if str(x["descr"]) != "" { s = s + " — " + str(x["descr"]) }
+  if y != 0 { s = s + ". Это было в " + F2(y) }
+  if str(x["place"]) != "" { s = s + ", место — " + str(x["place"]) }
+  return {reply: s + "."}
+F4 n_wd name:str when:str -> map ; запасной путь: год из своей базы Викиданных — начало или конец (по вопросу), время события, основание, открытие
+  path = rita_var() + "wikidata-ru.sqlite"
+  if !file_exists(path) { return {} }
+  g = db_open(path)
+  cap = name.slice(0, 1).upper() + name.slice(1, name.len)
+  r = db_query(g, "SELECT q, label FROM item WHERE label = ? OR label = ? ORDER BY (SELECT count(*) FROM rel WHERE rel.q = item.q) DESC LIMIT 1", [name, cap])
+  if r.len == 0 { return {} }
+  q = str(r[0]["q"])
+  ps = ["start", "time", "founded", "discovered", "born"]
+  verb = "начало"
+  if regex_find("(?i)(закончил|кончил)", when) != "" {
+  ps = ["end", "time", "died"]
+  verb = "конец"
+  }
+  for p in ps {
+  y = db_query(g, "SELECT y FROM yr WHERE q = ? AND p = ? LIMIT 1", [q, p])
+  if y.len > 0 {
+  if p == "time" { verb = "время события" }
+  if p == "founded" { verb = "основание" }
+  if p == "discovered" { verb = "открытие" }
+  return {reply: str(r[0]["label"]) + ": " + verb + " — в " + F2(int(y[0]["y"])) + ".", note: "когда: Викиданные"}
+  }
+  }
+  return {}

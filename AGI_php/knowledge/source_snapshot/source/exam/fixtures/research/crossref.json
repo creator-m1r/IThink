@@ -1,0 +1,12 @@
+{
+  "provider": "crossref",
+  "recorded_at": "2026-11-14",
+  "queries": {
+    "valve": [
+      {"title": "A review of valve sizing methods", "locator": "https://doi.org/10.1000/example.review.1", "snippet": "Valve sizing and selection", "kind": "repository"}
+    ],
+    "default": [
+      {"title": "A review of valve sizing methods", "locator": "https://doi.org/10.1000/example.review.1", "snippet": "Valve sizing and selection", "kind": "repository"}
+    ]
+  }
+}

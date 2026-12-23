@@ -1,0 +1,371 @@
+@ mind_a2_logic.php
+A bl_equiv
+A bl_vars
+A bl_sets
+A lg_norm
+A lg_rpn
+A lg_eval
+A ck_eval
+F1 a2l_law_check d:any -> list ; проверить формулы законов мышления как тавтологии относительно P или не P
+  out = []
+  rows = db_query(d, "SELECT law, formula FROM rita_logic_law ORDER BY id", [])
+  for r in rows {
+  law = str(r["law"])
+  formula = str(r["formula"])
+  mark = "0"
+  if bl_equiv(formula, "P|!P") { mark = "1" }
+  out.push(law + "=" + mark)
+  }
+  return out
+F2 a2l_square d:any subject:str predicate:str -> map ; отношение двух общеутвердительных, общеотрицательных, частноутвердительных и частноотрицательных суждений
+  a = subject.upper()
+  b = predicate.upper()
+  rows = db_query(d, "SELECT relation, meaning FROM rita_logic_square WHERE source = ? AND target = ?", [a, b])
+  if rows.len == 0 { return {ok: false, source: a, target: b} }
+  return {ok: true, source: a, target: b, relation: str(rows[0]["relation"]), meaning: str(rows[0]["meaning"])}
+F3 a2l_syllogism d:any figure:int mood:str -> map ; проверить модус перебором всех 256 байтов областей без экзистенциального допущения
+  return F15(d, figure, mood, false)
+F4 a2l_judgement d:any mood:str -> map ; маска четырёх областей объёмов понятий: пересечение, остаток субъекта, остаток предиката, внешняя область
+  m = mood.upper()
+  rows = db_query(d, "SELECT label, region_mask, condition_mask, meaning FROM rita_logic_judgement WHERE mood = ?", [m])
+  if rows.len == 0 { return {ok: false, mood: m} }
+  return {ok: true, mood: m, label: str(rows[0]["label"]), region_mask: str(rows[0]["region_mask"]), condition_mask: str(rows[0]["condition_mask"]), meaning: str(rows[0]["meaning"])}
+F5 a2l_logic_init d:any -> bool ; создать шестнадцать регистров-суждений, не стирая их значения
+  db_exec(d, "CREATE TABLE IF NOT EXISTS rita_a2_logic_reg (name TEXT PRIMARY KEY, val TEXT NOT NULL)", [])
+  for i in 0..16 {
+  name = "R" + str(i)
+  rows = db_query(d, "SELECT name FROM rita_a2_logic_reg WHERE name = ?", [name])
+  if rows.len == 0 { db_exec(d, "INSERT INTO rita_a2_logic_reg (name, val) VALUES (?, ?)", [name, "0"]) }
+  }
+  return true
+F6 a2l_logic_reg d:any name:str -> str ; прочитать регистр R0..R15
+  F5(d)
+  n = name.upper()
+  rows = db_query(d, "SELECT val FROM rita_a2_logic_reg WHERE name = ?", [n])
+  if rows.len == 0 { return "0" }
+  return str(rows[0]["val"])
+F7 a2l_logic_put d:any name:str value:str -> bool ; записать формулу или значение в регистр
+  F5(d)
+  n = name.upper()
+  if n.len != 2 or n.slice(0, 1) != "R" { return false }
+  db_exec(d, "REPLACE INTO rita_a2_logic_reg (name, val) VALUES (?, ?)", [n, value])
+  return true
+F8 a2l_logic_formula d:any name:str -> str ; формула регистра с безопасным значением по умолчанию
+  value = F6(d, name)
+  if value == "" { return "0" }
+  return value
+F9 a2l_logic_binary d:any op:str left:str right:str -> str ; вентильная операция над двумя формулами
+  a = F8(d, left)
+  b = F8(d, right)
+  if op == "AND" { return "(" + a + ")&(" + b + ")" }
+  if op == "OR" { return "(" + a + ")|(" + b + ")" }
+  if op == "IMP" { return "!" + "(" + a + ")|(" + b + ")" }
+  return "!(" + a + ")^((" + b + "))"
+F10 a2l_logic_operand parts:list pos:int -> str ; имя регистра из списка операндов
+  if parts.len <= pos { return "R0" }
+  return str(parts[pos]).upper()
+F11 a2l_logic_result d:any op:str register:str -> map ; проверить результат логической команды
+  value = F8(d, register)
+  rpn = lg_rpn(lg_norm(value))
+  if rpn.len == 0 { return {register: register, value: value, valid: false} }
+  return {register: register, value: value, valid: true, tautology: bl_equiv(value, "P|!P")}
+F12 a2l_logic_syl d:any figure_register:str mood_register:str -> map ; силлогизм: регистр фигуры и регистр модуса
+  figure = int(F8(d, figure_register))
+  mood = F8(d, mood_register).upper()
+  return F3(d, figure, mood)
+F13 a2l_logic d:any prog:str -> map ; SWEET16-подобная машина: SET, AND, OR, NOT, IMP, EQV, TEST, PROVE, REFUTE, INFER, FALLACY, LAWS, SYL, INDUCT, BR, RTN
+  commands = prog.split(";")
+  labels = {start: 0}
+  pc = 0
+  for command in commands {
+  line = str(command).trim()
+  if line == "" { continue }
+  if line.slice(line.len - 1, line.len) == ":" { labels[line.slice(0, line.len - 1).trim()] = pc }
+  pc = pc + 1
+  }
+  F5(d)
+  trace = []
+  tests = []
+  pc = 0
+  steps = 0
+  halted = false
+  while pc < commands.len and steps < 256 and !halted {
+  line = str(commands[pc]).trim()
+  steps = steps + 1
+  if line == "" or line.slice(line.len - 1, line.len) == ":" { pc = pc + 1; continue }
+  parts = line.split(" ")
+  op = str(parts[0]).upper()
+  if op == "SET" and parts.len >= 3 {
+  formula = ""
+  for i in 2..parts.len { if formula != "" { formula = formula + " " }; formula = formula + str(parts[i]) }
+  F7(d, str(parts[1]), formula)
+  trace.push({pc: pc, op: op, register: str(parts[1]).upper(), value: formula})
+  pc = pc + 1
+  continue
+  }
+  if (op == "AND" or op == "OR" or op == "IMP" or op == "EQV") and parts.len >= 3 {
+  left = F10(parts, 1)
+  right = F10(parts, 2)
+  value = F9(d, op, left, right)
+  F7(d, left, value)
+  trace.push({pc: pc, op: op, register: left, value: value})
+  pc = pc + 1
+  continue
+  }
+  if op == "NOT" and parts.len >= 2 {
+  register = F10(parts, 1)
+  value = "!(" + F8(d, register) + ")"
+  F7(d, register, value)
+  trace.push({pc: pc, op: op, register: register, value: value})
+  pc = pc + 1
+  continue
+  }
+  if op == "TEST" and parts.len >= 2 {
+  evidence = F11(d, op, F10(parts, 1))
+  tests.push(evidence)
+  trace.push({pc: pc, op: op, result: evidence})
+  pc = pc + 1
+  continue
+  }
+  if (op == "PROVE" or op == "REFUTE") and parts.len >= 2 {
+  evidence = F20(d, F10(parts, 1))
+  if op == "REFUTE" and evidence.get_or("proven", false) { evidence["refuted"] = false }
+  if op == "REFUTE" and !evidence.get_or("proven", false) { evidence["refuted"] = true }
+  tests.push(evidence)
+  trace.push({pc: pc, op: op, result: evidence})
+  pc = pc + 1
+  continue
+  }
+  if op == "SYL" and parts.len >= 3 {
+  result = F12(d, F10(parts, 1), F10(parts, 2))
+  trace.push({pc: pc, op: op, result: result})
+  pc = pc + 1
+  continue
+  }
+  if op == "INDUCT" and parts.len >= 2 {
+  result = F22(d, str(parts[1]))
+  tests.push(result)
+  trace.push({pc: pc, op: op, result: result})
+  pc = pc + 1
+  continue
+  }
+    if op == "INFER" and parts.len >= 3 {
+   conclusion = F10(parts, 1)
+   premises = []
+   for i in 2..parts.len { premises.push(F10(parts, i)) }
+   result = F23(d, conclusion, premises)
+   tests.push(result)
+   trace.push({pc: pc, op: op, result: result})
+   pc = pc + 1
+    continue
+    }
+   if op == "FALLACY" and parts.len >= 3 {
+   conclusion = F10(parts, 1)
+   premises = []
+   for i in 2..parts.len { premises.push(F10(parts, i)) }
+   result = F24(d, conclusion, premises)
+   tests.push(result)
+     trace.push({pc: pc, op: op, result: result})
+     pc = pc + 1
+     continue
+     }
+   if op == "LAWS" {
+   result = F25(d)
+   tests.push(result)
+   trace.push({pc: pc, op: op, result: result})
+   pc = pc + 1
+   continue
+   }
+  if op == "BR" and parts.len >= 2 and labels.has(str(parts[1])) { pc = int(labels[str(parts[1])]); continue }
+  if op == "RTN" { halted = true; trace.push({pc: pc, op: op}); continue }
+  trace.push({pc: pc, op: op, valid: false})
+  pc = pc + 1
+  }
+  registers = {}
+  for i in 0..16 { registers["R" + str(i)] = F6(d, "R" + str(i)) }
+  return {ok: trace.len > 0, halted: halted, steps: steps, registers: registers, tests: tests, trace: trace}
+F14 a2l_syllogism_audit d:any -> map ; проверить все 256 сочетаний четырёх фигур и шестидесяти четырёх модусов: 15 без и 24 с существованием
+  moods = ["A", "E", "I", "O"]
+  plain = 0
+  existential = 0
+  plain_list = []
+  existential_list = []
+  for figure in [1, 2, 3, 4] {
+  for major in moods {
+  for minor in moods {
+  for conclusion in moods {
+  mood = major + minor + conclusion
+  r0 = F15(d, figure, mood, false)
+  r1 = F15(d, figure, mood, true)
+  if r0.get_or("valid", false) { plain = plain + 1; plain_list.push(str(figure) + ":" + mood) }
+  if r1.get_or("valid", false) { existential = existential + 1; existential_list.push(str(figure) + ":" + mood) }
+  }
+  }
+  }
+  }
+  return {checked: 256, plain: plain, existential: existential, plain_list: plain_list, existential_list: existential_list}
+F15 a2l_syllogism_mode d:any figure:int mood:str existential:bool -> map ; булева проверка модуса: каждая область байта — наличие непустого пересечения S M P
+  m = mood.upper()
+  if m.len != 3 { return {ok: false, figure: figure, mood: m, valid: false, why: "bad_mood"} }
+  if figure < 1 or figure > 4 { return {ok: false, figure: figure, mood: m, valid: false, why: "bad_figure"} }
+  regions = ["000", "001", "010", "011", "100", "101", "110", "111"]
+  sets = bl_sets(regions)
+  major_s = "M"
+  major_p = "P"
+  minor_s = "S"
+  minor_p = "M"
+  if figure == 2 { major_s = "P"; major_p = "M" }
+  if figure == 3 { minor_s = "M"; minor_p = "S" }
+  if figure == 4 { major_s = "P"; major_p = "M"; minor_s = "M"; minor_p = "S" }
+  for values in sets {
+  premise_major = F16(values, regions, major_s, major_p, m.slice(0, 1))
+  premise_minor = F16(values, regions, minor_s, minor_p, m.slice(1, 2))
+  if premise_major and premise_minor {
+  eligible = true
+  if existential and !F17(values, regions, "S") { eligible = false }
+  if existential and !F17(values, regions, "M") { eligible = false }
+  if existential and !F17(values, regions, "P") { eligible = false }
+  if eligible and !F16(values, regions, "S", "P", m.slice(2, 3)) {
+  rows = db_query(d, "SELECT name FROM rita_logic_syllogism WHERE figure = ? AND mood = ?", [figure, m])
+  name = ""
+  if rows.len > 0 { name = str(rows[0]["name"]) }
+  return {ok: true, figure: figure, mood: m, valid: false, name: name, why: "counterexample", region: F18(values, regions)}
+  }
+  }
+  }
+  rows = db_query(d, "SELECT name FROM rita_logic_syllogism WHERE figure = ? AND mood = ?", [figure, m])
+  name = ""
+  if rows.len > 0 { name = str(rows[0]["name"]) }
+  return {ok: true, figure: figure, mood: m, valid: true, name: name, why: "all_compatible_bytes"}
+F16 a2l_statement values:map regions:list subject:str predicate:str mood:str -> bool ; значение общественного или частного суждения на байте областей
+  overlap = false
+  outside = false
+  subject_pos = 0
+  predicate_pos = 0
+  if subject == "M" { subject_pos = 1 }
+  if predicate == "M" { predicate_pos = 1 }
+  if subject == "P" { subject_pos = 2 }
+  if predicate == "P" { predicate_pos = 2 }
+  for region in regions {
+  region_text = str(region)
+  if values.get_or(region_text, 0) == 1 {
+  s = region_text.slice(subject_pos, subject_pos + 1) == "1"
+  p = region_text.slice(predicate_pos, predicate_pos + 1) == "1"
+  if s and p { overlap = true }
+  if s and !p { outside = true }
+  }
+  }
+  if mood == "A" { return !outside }
+  if mood == "E" { return !overlap }
+  if mood == "I" { return overlap }
+  return outside
+F17 a2l_has_term values:map regions:list term:str -> bool ; наличие непустого объёма термина для экзистенциального чтения
+  pos = 0
+  if term == "M" { pos = 1 }
+  if term == "P" { pos = 2 }
+  for region in regions {
+  region_text = str(region)
+  if values.get_or(region_text, 0) == 1 and region_text.slice(pos, pos + 1) == "1" { return true }
+  }
+  return false
+F18 a2l_region_byte values:map regions:list -> str ; байт-контрпример в порядке областей S M P
+  out = ""
+  for region in regions { out = out + str(values.get_or(str(region), 0)) }
+  return out
+F19 m_a2l_logic ctx:map -> map ; модуль логической машины по программе или сохранённому примеру разговора
+  dbp = str(ctx.get_or("db", ""))
+  if dbp == "" { return {} }
+  d = db_open(dbp)
+  prog = str(ctx.get_or("prog", ""))
+  if prog != "" { return a2l_logic(d, prog) }
+  text = str(ctx.get_or("text", ""))
+  for row in db_query(d, "SELECT pattern, prog, reply FROM rita_logic_dialogue ORDER BY id", []) {
+  if text.lower().index(str(row["pattern"]).lower()) >= 0 {
+  result = a2l_logic(d, str(row["prog"]))
+  result["reply"] = str(row["reply"])
+  return result
+  }
+  }
+  return {}
+F20 a2l_logic_proof d:any register:str -> map ; доказательство или опровержение формулы полным перебором наборов; возвращает первый контрпример
+  value = F8(d, register)
+  rpn = lg_rpn(lg_norm(value))
+  if rpn.len == 0 { return {ok: false, register: register, formula: value, proven: false, reason: "bad_formula"} }
+  vars = bl_vars(rpn)
+  for assignment in bl_sets(vars) {
+  if lg_eval(rpn, assignment) != 1 {
+  return {ok: true, register: register, formula: value, proven: false, counterexample: F21(assignment, vars)}
+  }
+  }
+  return {ok: true, register: register, formula: value, proven: true, counterexample: ""}
+F21 a2l_logic_witness assignment:map vars:list -> str ; контрпример как набор сигналов в порядке переменных
+  out = []
+  for v in vars { out.push(str(v) + "=" + str(assignment.get_or(str(v), 0))) }
+  return out.join(" ")
+F22 a2l_induction d:any method:str -> map ; метод Милля как выход общей булевой схемы, входы берутся из R0..R4
+  m = method.lower()
+  rows = db_query(d, "SELECT method, formula, meaning FROM rita_logic_induction WHERE method = ?", [m])
+  if rows.len == 0 { return {ok: false, method: m, reason: "unknown_method"} }
+  ins = {}
+  names = ["C", "X", "N", "Q", "V"]
+  for i in 0..names.len {
+  value = F8(d, "R" + str(i))
+  ins[str(names[i])] = bl_equiv(value, "1")
+  }
+  sig = ck_eval(d, "a2_i_mill", ins, {})
+  valid = sig.get_or(m, false) == true
+  return {ok: true, method: m, valid: valid, signal: int(valid), formula: str(rows[0]["formula"]), meaning: str(rows[0]["meaning"]), inputs: ins}
+F23 a2l_inference d:any conclusion:str premises:list -> map ; проверить следование заключения из посылок и вернуть первый булев контрпример
+   if premises.len == 0 { return {ok: false, valid: false, reason: "no_premises"} }
+   premise_formula = ""
+   first = true
+   for p in premises {
+   value = F8(d, str(p))
+   if first { premise_formula = "(" + value + ")"; first = false } else { premise_formula = "(" + premise_formula + ")&(" + value + ")" }
+   }
+   conclusion_formula = F8(d, conclusion)
+   formula = "!(" + premise_formula + ")|(" + conclusion_formula + ")"
+   rpn = lg_rpn(lg_norm(formula))
+   if rpn.len == 0 { return {ok: false, valid: false, formula: formula, reason: "bad_formula"} }
+   vars = bl_vars(rpn)
+   for assignment in bl_sets(vars) {
+   if lg_eval(rpn, assignment) != 1 {
+   return {ok: true, valid: false, formula: formula, counterexample: F21(assignment, vars)}
+    }
+    }
+    return {ok: true, valid: true, formula: formula, counterexample: ""}
+F24 a2l_fallacy d:any conclusion:str premises:list -> map ; проверить следование и распознать две канонические ошибки условного рассуждения
+   result = F23(d, conclusion, premises)
+   if !result.get_or("ok", false) or result.get_or("valid", false) { return result }
+   kind = "unknown"
+   if premises.len == 2 {
+   conditional = F8(d, str(premises[0]))
+   second = F8(d, str(premises[1]))
+   conclusion_value = F8(d, conclusion)
+   if bl_equiv(conditional, "!P|Q") and bl_equiv(second, "Q") and bl_equiv(conclusion_value, "P") { kind = "affirm_consequent" }
+   if bl_equiv(conditional, "!P|Q") and bl_equiv(second, "!P") and bl_equiv(conclusion_value, "!Q") { kind = "deny_antecedent" }
+   }
+   rows = db_query(d, "SELECT name, meaning FROM rita_logic_fallacy WHERE id = ?", [kind])
+   if rows.len == 0 { return result }
+   result["fallacy"] = kind
+   result["name"] = str(rows[0]["name"])
+   result["meaning"] = str(rows[0]["meaning"])
+   return result
+F25 a2l_law_audit d:any -> map ; полный аудит законов: формула, смысл, доказательство или первый контрпример
+  out = []
+  for row in db_query(d, "SELECT law, formula, meaning FROM rita_logic_law ORDER BY id", []) {
+  evidence = F26(str(row["formula"]))
+  mark = "0"
+  witness = ""
+  if evidence.get_or("proven", false) { mark = "1" } else { witness = str(evidence.get_or("counterexample", "")) }
+  out.push(str(row["law"]) + "=" + mark + " formula=" + str(row["formula"]) + " meaning=" + str(row["meaning"]) + " witness=" + witness)
+  }
+  return {ok: true, laws: out}
+F26 a2l_formula_evidence formula:str -> map ; доказательство формулы без регистра
+  rpn = lg_rpn(lg_norm(formula))
+  if rpn.len == 0 { return {proven: false, counterexample: "bad_formula"} }
+  vars = bl_vars(rpn)
+  for assignment in bl_sets(vars) {
+  if lg_eval(rpn, assignment) != 1 { return {proven: false, counterexample: F21(assignment, vars)} }
+  }
+  return {proven: true, counterexample: ""}

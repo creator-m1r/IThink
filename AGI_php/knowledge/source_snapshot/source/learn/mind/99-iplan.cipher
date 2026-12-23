@@ -1,0 +1,331 @@
+@ mind_iplan.php
+A dl_say
+A cr_level
+A dr_need
+F1 ip_nums s:str -> list ; числа строки по порядку: «100, 120, 150» → [100, 120, 150]; запятая между цифрами без пробела — дробная часть
+  out = []
+  t = s.replace("−", "-")
+  guard = 0
+  m = regex_find("-?[0-9]+([.,][0-9]+)?", t)
+  while m != "" and guard < 60 {
+  out.push(float(m.replace(",", ".")))
+  k = t.index(m)
+  t = t.slice(k + m.len, t.len)
+  m = regex_find("-?[0-9]+([.,][0-9]+)?", t)
+  guard = guard + 1
+  }
+  return out
+F2 ip_fields text:str -> map ; поля задачи после двоеточия: куски через «;», ключ куска — слова до первого числа («спрос», «мощность», «запас»), значение — сам кусок
+  low = text.lower().replace("ё", "е")
+  k = low.index(":")
+  body = low
+  if k >= 0 { body = low.slice(k + 1, low.len) }
+  out = {}
+  for ch in body.replace("?", "").split(";") {
+  c = str(ch).trim()
+  if c != "" {
+  key = regex_find("^[^0-9-]*", c).trim()
+  if key == "" { key = "_" + str(out.len) }
+  out[key] = c
+  }
+  }
+  return out
+F3 ip_get f:map stem:str -> list ; числа поля, чей ключ начинается с основы stem
+  for k in f.keys() {
+  if str(k).index(stem) == 0 { return F1(str(f[k]).slice(str(k).len, str(f[k]).len)) }
+  }
+  return []
+F4 ip_fmt v:float -> str ; число для ответа: целое без дробной части, иначе до десятых с запятой
+  if v == float(int(v)) { return str(int(v)) }
+  r = float(int(v * 10.0 + 0.5)) / 10.0
+  return str(r).replace(".", ",")
+F5 ip_ceil v:float -> float ; округление вверх до целого (потребность в изделиях целая)
+  w = float(int(v))
+  if w < v { w = w + 1.0 }
+  return w
+F6 ip_sim dem:list prod:list cap:float inv0:float -> map ; балансовый метод по периодам: запас I_t = I_{t-1} + P_t − D_t; биты периода — STOCKOUT (I_t < 0) и OVER (P_t > C); план допустим = И по периодам НЕ STOCKOUT И НЕ OVER; {ok, short — периоды дефицита, over — периоды сверх мощности, hold — сумма запасов, change — сумма изменений выпуска}
+  inv = inv0
+  short = []
+  over = []
+  hold = 0.0
+  change = 0.0
+  prev = -1.0
+  for t in 0..dem.len {
+  p = float(prod[t])
+  inv = inv + p - float(dem[t])
+  if inv < 0.0 { short.push(t + 1) }
+  if p > cap + 0.000001 { over.push(t + 1) }
+  if inv > 0.0 { hold = hold + inv }
+  if prev >= 0.0 {
+  dp = p - prev
+  if dp < 0.0 { dp = 0.0 - dp }
+  change = change + dp
+  }
+  prev = p
+  }
+  return {ok: short.len == 0 and over.len == 0, short: short, over: over, hold: hold, change: change}
+F7 ip_balance d:any text:str -> map ; агрегатное планирование (балансовый метод интегрированного плана продаж и производства): «баланс: спрос 100, 120, 150; мощность 120; запас 10» — стратегия преследования (выпуск = спрос − запас, не выше мощности) и равномерная (наименьший постоянный выпуск без дефицита: max_t ⌈(ΣD₁..t − I₀)/t⌉); допустимость по битам периодов, стоимость = хранение + изменения выпуска (веса — данные); обе недопустимы — нужная постоянная мощность равна выпуску равномерной стратегии
+  f = F2(text)
+  dem = F3(f, "спрос")
+  if dem.len == 0 { dem = F3(f, "продаж") }
+  cp = F3(f, "мощност")
+  iv = F3(f, "запас")
+  if dem.len < 2 or cp.len == 0 { return {} }
+  cap = float(cp[0])
+  inv0 = 0.0
+  if iv.len > 0 { inv0 = float(iv[0]) }
+  chase = []
+  inv = inv0
+  for t in 0..dem.len {
+  p = float(dem[t]) - inv
+  if p < 0.0 { p = 0.0 }
+  if p > cap { p = cap }
+  chase.push(p)
+  inv = inv + p - float(dem[t])
+  }
+  lv = 0.0
+  cum = 0.0
+  for t in 0..dem.len {
+  cum = cum + float(dem[t])
+  q = F5((cum - inv0) / float(t + 1))
+  if q > lv { lv = q }
+  }
+  level = []
+  for t in 0..dem.len { level.push(lv) }
+  ch = F6(dem, chase, cap, inv0)
+  le = F6(dem, level, cap, inv0)
+  wh = cr_level(d, "ip_cost_hold", 1.0)
+  wc = cr_level(d, "ip_cost_change", 2.0)
+  cch = wh * float(ch["hold"]) + wc * float(ch["change"])
+  cle = wh * float(le["hold"]) + wc * float(le["change"])
+  parts = []
+  cs = []
+  for x in chase { cs.push(F4(float(x))) }
+  parts.push(dl_say(d, "ip.chase").replace("{p}", cs.join(", ")).replace("{h}", F4(float(ch["hold"]))).replace("{c}", F4(float(ch["change"]))).replace("{s}", F8(d, ch)))
+  parts.push(dl_say(d, "ip.level").replace("{p}", F4(lv)).replace("{h}", F4(float(le["hold"]))).replace("{c}", F4(float(le["change"]))).replace("{s}", F8(d, le)))
+  if ch["ok"] == true and le["ok"] == true {
+  win = "ip.win.chase"
+  if cle < cch { win = "ip.win.level" }
+  parts.push(dl_say(d, win).replace("{a}", F4(cch)).replace("{b}", F4(cle)))
+  return {reply: parts.join(" "), kind: "balance"}
+  }
+  if ch["ok"] == true { parts.push(dl_say(d, "ip.only.chase")) }
+  if le["ok"] == true { parts.push(dl_say(d, "ip.only.level")) }
+  if ch["ok"] != true and le["ok"] != true { parts.push(dl_say(d, "ip.none").replace("{n}", F4(lv)).replace("{c}", F4(cap))) }
+  return {reply: parts.join(" "), kind: "balance"}
+F8 ip_sumup d:any r:map -> str ; итог стратегии словами: допустима или в каких периодах дефицит и перегрузка
+  if r["ok"] == true { return dl_say(d, "ip.ok") }
+  ws = []
+  sh = []
+  for x in F16(r["short"]) { sh.push(str(x)) }
+  if sh.len > 0 { ws.push(dl_say(d, "ip.short").replace("{t}", sh.join(", "))) }
+  ov = []
+  for x in F16(r["over"]) { ov.push(str(x)) }
+  if ov.len > 0 { ws.push(dl_say(d, "ip.over").replace("{t}", ov.join(", "))) }
+  return ws.join(", ")
+F9 ip_mrp d:any text:str -> map ; MRP — планирование потребности в материалах: «MRP: потребность 0, 0, 50, 0, 80; запас 30; цикл 2; партия 40; поступления 0, 20» — чистая потребность N_t = max(0, G_t − запас − поступление), заказ — кратно партии (без партии — сколько нужно), запуск сдвинут на цикл; бит LATE — запуск раньше первого периода (опоздали)
+  f = F2(text)
+  g = F3(f, "потребност")
+  if g.len == 0 { g = F3(f, "валов") }
+  if g.len < 2 { return {} }
+  oh = 0.0
+  x = F3(f, "запас")
+  if x.len > 0 { oh = float(x[0]) }
+  lt = 0
+  x2 = F3(f, "цикл")
+  if x2.len == 0 { x2 = F3(f, "срок") }
+  if x2.len > 0 { lt = int(x2[0]) }
+  lot = 0.0
+  x3 = F3(f, "парти")
+  if x3.len > 0 { lot = float(x3[0]) }
+  sr = F3(f, "поступлен")
+  lines = []
+  late = []
+  for t in 0..g.len {
+  s = 0.0
+  if t < sr.len { s = float(sr[t]) }
+  avail = oh + s
+  net = float(g[t]) - avail
+  rec = 0.0
+  if net > 0.0 {
+  rec = net
+  if lot > 0.0 { rec = F5(net / lot) * lot }
+  rel = t + 1 - lt
+  ln = dl_say(d, "ip.mrp.line").replace("{t}", str(t + 1)).replace("{n}", F4(net)).replace("{q}", F4(rec)).replace("{r}", str(rel))
+  if rel < 1 {
+  late.push(str(t + 1))
+  ln = dl_say(d, "ip.mrp.lateline").replace("{t}", str(t + 1)).replace("{n}", F4(net)).replace("{q}", F4(rec)).replace("{k}", str(1 - rel))
+  }
+  lines.push(ln)
+  }
+  oh = avail + rec - float(g[t])
+  }
+  if lines.len == 0 { return {reply: dl_say(d, "ip.mrp.none").replace("{o}", F4(oh)), kind: "mrp"} }
+  s2 = dl_say(d, "ip.mrp").replace("{r}", lines.join("; ")).replace("{o}", F4(oh))
+  if late.len > 0 { s2 = s2 + " " + dl_say(d, "ip.mrp.latesum").replace("{t}", late.join(", ")) }
+  return {reply: s2, kind: "mrp"}
+F10 ip_cons d:any text:str -> map ; согласованность уровней плана (иерархия: стратегический → тактический → оперативный): «согласованность: год 1200; кварталы 300, 280, 320, 310» — бит CONS = |Σ нижнего − верхний| ≤ доля ip_tol верхнего; нижний план допустим, только если из верхнего следует (импликация)
+  f = F2(text)
+  ks = f.keys()
+  if ks.len < 2 { return {} }
+  up = F1(str(f[ks[0]]))
+  lo = F1(str(f[ks[1]]))
+  if up.len == 0 or lo.len < 2 { return {} }
+  u = float(up[0])
+  s = 0.0
+  for x in lo { s = s + float(x) }
+  tol = cr_level(d, "ip_tol", 0.02)
+  dv = s - u
+  ad = dv
+  if ad < 0.0 { ad = 0.0 - ad }
+  base = u
+  if base < 0.0 { base = 0.0 - base }
+  if base < 1.0 { base = 1.0 }
+  if ad <= tol * base { return {reply: dl_say(d, "ip.cons.ok").replace("{s}", F4(s)).replace("{u}", F4(u)), kind: "cons"} }
+  key = "ip.cons.over"
+  if dv < 0.0 { key = "ip.cons.under" }
+  pct = F4(ad / base * 100.0)
+  return {reply: dl_say(d, key).replace("{s}", F4(s)).replace("{u}", F4(u)).replace("{d}", F4(ad)).replace("{p}", pct), kind: "cons"}
+F11 ip_control d:any text:str -> map ; контроль «план — факт» и скользящее планирование: «план-факт: план 100, 120, 130; факт 95, 100, 140» — бит DEV_t = |факт − план| / план > ip_dev; перепланирование — когда DEV держится ip_hold периодов подряд (гистерезис, один выброс план не ломает)
+  f = F2(text)
+  pl = F3(f, "план")
+  fa = F3(f, "факт")
+  n = pl.len
+  if fa.len < n { n = fa.len }
+  if n < 1 { return {} }
+  tol = cr_level(d, "ip_dev", 0.05)
+  hold = int(cr_level(d, "ip_hold", 2.0))
+  run = 0
+  replan = -1
+  devs = []
+  sp = 0.0
+  sf = 0.0
+  for t in 0..n {
+  p = float(pl[t])
+  a = float(fa[t])
+  sp = sp + p
+  sf = sf + a
+  base = p
+  if base < 1.0 { base = 1.0 }
+  dv = (a - p) / base
+  ad = dv
+  if ad < 0.0 { ad = 0.0 - ad }
+  if ad > tol {
+  run = run + 1
+  sg = "+"
+  if dv < 0.0 { sg = "−" }
+  devs.push(str(t + 1) + " (" + sg + F4(ad * 100.0) + " %)")
+  } else { run = 0 }
+  if run >= hold and replan < 0 { replan = t + 1 }
+  }
+  parts = []
+  if devs.len == 0 { parts.push(dl_say(d, "ip.ctl.ok").replace("{p}", F4(tol * 100.0))) } else { parts.push(dl_say(d, "ip.ctl.dev").replace("{r}", devs.join(", ")).replace("{p}", F4(tol * 100.0))) }
+  parts.push(dl_say(d, "ip.ctl.sum").replace("{p}", F4(sp)).replace("{f}", F4(sf)))
+  if replan > 0 { parts.push(dl_say(d, "ip.ctl.replan").replace("{t}", str(replan)).replace("{h}", str(hold))) } else {
+  if devs.len > 0 { parts.push(dl_say(d, "ip.ctl.hold").replace("{h}", str(hold))) }
+  }
+  return {reply: parts.join(" "), kind: "control"}
+F12 ip_toc d:any text:str -> map ; теория ограничений (ТОС, Голдратт): «узкое место: резка 50, сварка 30, покраска 40; спрос 35» — пропускная способность = min(мощности этапов, спрос); бит CONSTRAINT = min мощности < спрос — ограничение внутри, иначе — рынок; пять шагов фокусировки и «барабан — буфер — верёвка»
+  f = F2(text)
+  dem = F3(f, "спрос")
+  names = []
+  caps = []
+  for k in f.keys() {
+  if str(k).index("спрос") != 0 {
+  for pc in str(f[k]).split(",") {
+  q = str(pc).trim()
+  num = regex_find("[0-9]+([.,][0-9]+)?", q)
+  nm = regex_find("^[^0-9]*", q).trim()
+  if num != "" and nm != "" {
+  names.push(nm)
+  caps.push(float(num.replace(",", ".")))
+  }
+  }
+  }
+  }
+  if names.len < 2 { return {} }
+  bi = 0
+  for i in 0..caps.len {
+  if float(caps[i]) < float(caps[bi]) { bi = i }
+  }
+  bc = float(caps[bi])
+  if dem.len > 0 and float(dem[0]) <= bc {
+  return {reply: dl_say(d, "ip.toc.market").replace("{d}", F4(float(dem[0]))).replace("{a}", str(names[bi])).replace("{c}", F4(bc)), kind: "toc"}
+  }
+  s = dl_say(d, "ip.toc").replace("{a}", str(names[bi])).replace("{c}", F4(bc))
+  if dem.len > 0 { s = s + " " + dl_say(d, "ip.toc.gap").replace("{d}", F4(float(dem[0]))).replace("{g}", F4(float(dem[0]) - bc)) }
+  return {reply: s + " " + dl_say(d, "ip.toc.steps").replace("{a}", str(names[bi])), kind: "toc"}
+F13 ip_sop d:any text:str -> map ; цикл S&OP (планирование продаж и операций) как цепочка ворот: шаг k можно начинать, только если готовы все шаги до него — G_k = ∧_{j<k} DONE_j; шаги — данные rita_iplan_sop; готовность по словам «готов, сделан, да, утверждён», не готов — «нет, не готов»; шаг, отмеченный готовым при неготовом предыдущем, — нарушение порядка
+  low = text.lower().replace("ё", "е")
+  k = low.index(":")
+  body = low
+  if k >= 0 { body = low.slice(k + 1, low.len) }
+  steps = db_query(d, "SELECT ord, stem, name FROM rita_iplan_sop ORDER BY ord", [])
+  if steps.len == 0 { return {} }
+  done = []
+  known = 0
+  for r in steps {
+  st = 0
+  for pc in body.replace(";", ",").split(",") {
+  q = str(pc).trim()
+  if regex_find(str(r["stem"]), q) != "" {
+  known = known + 1
+  if regex_find("(^|[^а-я])(нет|не готов|не сделан|не утвержд|не проведен)", q) != "" { st = -1 } else {
+  if regex_find("готов|сделан|(^|[^а-я])да($|[^а-я])|утвержд|проведен|есть|закончен", q) != "" { st = 1 }
+  }
+  }
+  }
+  done.push(st)
+  }
+  if known == 0 { return {} }
+  nextk = -1
+  bad = []
+  okn = []
+  for i in 0..steps.len {
+  if int(done[i]) == 1 {
+  if nextk >= 0 { bad.push(str(steps[i]["name"])) } else { okn.push(str(steps[i]["name"])) }
+  } else {
+  if nextk < 0 { nextk = i }
+  }
+  }
+  parts = []
+  if okn.len > 0 { parts.push(dl_say(d, "ip.sop.done").replace("{r}", okn.join(", "))) }
+  if nextk < 0 { parts.push(dl_say(d, "ip.sop.all")) } else { parts.push(dl_say(d, "ip.sop.next").replace("{a}", str(steps[nextk]["name"]))) }
+  if bad.len > 0 { parts.push(dl_say(d, "ip.sop.bad").replace("{r}", bad.join(", "))) }
+  return {reply: parts.join(" "), kind: "sop"}
+F14 ip_system d:any text:str -> map ; выбор системы планирования по признакам производства (гибридная система): флаги по образцам rita_iplan_env, правила rita_iplan_rule (формулы флагов, как «ножницы» выбора) — подходят все, чьи условия истинны; несколько — гибрид, каждая на свой участок
+  low = text.lower().replace("ё", "е")
+  fl = {}
+  for r in db_query(d, "SELECT flag, pat FROM rita_iplan_env", []) {
+  if regex_find(str(r["pat"]), low) != "" { fl[str(r["flag"])] = true }
+  }
+  if fl.len == 0 { return {} }
+  ss = []
+  for r in db_query(d, "SELECT need, sys, note FROM rita_iplan_rule ORDER BY prio", []) {
+  if str(r["need"]) != "" and dr_need(fl, str(r["need"])) { ss.push(str(r["sys"]) + " — " + str(r["note"])) }
+  }
+  if ss.len == 0 { return {reply: dl_say(d, "ip.sys.base"), kind: "system"} }
+  if ss.len == 1 { return {reply: dl_say(d, "ip.sys.one").replace("{r}", str(ss[0])), kind: "system"} }
+  return {reply: dl_say(d, "ip.sys.hybrid").replace("{r}", ss.join("; ")), kind: "system"}
+F15 m_ip_ask ctx:map -> map ; модуль разговора интегрированного планирования (D-642m): баланс спроса и мощности, MRP, согласованность уровней плана, «план — факт», узкое место (ТОС), цикл S&OP, выбор системы планирования; не разобрала — молчит
+  dbp = str(ctx.get_or("db", ""))
+  if dbp == "" { return {} }
+  d = db_open(dbp)
+  if db_query(d, "SELECT name FROM sqlite_master WHERE name = 'rita_iplan_sop'", []).len == 0 { return {} }
+  text = str(ctx.get_or("text", ""))
+  low = text.lower().replace("ё", "е")
+  head = low
+  k = low.index(":")
+  if k >= 0 { head = low.slice(0, k) }
+  r = {}
+  if regex_find("mrp|мрп|потребност[а-я]* в материал", head) != "" { r = F9(d, text) }
+  if r.len == 0 and regex_find("баланс|агрегатн|план продаж и производств", head) != "" { r = F7(d, text) }
+  if r.len == 0 and regex_find("согласован|согласуй|уровн[а-я]* план", head) != "" { r = F10(d, text) }
+  if r.len == 0 and regex_find("план.{0,3}факт|исполнени[ея] план|контрол[ья] план", head) != "" { r = F11(d, text) }
+  if r.len == 0 and regex_find("узк[а-я]* мест|ограничени[ея]|toc|тос", head) != "" { r = F12(d, text) }
+  if r.len == 0 and regex_find("s&op|s and op|продаж и операц|цикл планирован", head) != "" { r = F13(d, text) }
+  if r.len == 0 and regex_find("систем[а-я]* планирован|метод[а-я]* планирован", low) != "" { r = F14(d, text) }
+  if r.len == 0 { return {} }
+  return {reply: str(r["reply"]), note: "интегрированное планирование: " + str(r["kind"]), final: true}
+F16 ip_ls x:list -> list ; список из словаря итога (для типа значения)
+  return x

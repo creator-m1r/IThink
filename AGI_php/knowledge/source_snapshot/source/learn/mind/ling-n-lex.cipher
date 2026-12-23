@@ -1,0 +1,76 @@
+@ mind_ling_n_lex.php
+
+F1 ln_norm word:str -> str ; нормализовать форму слова для поиска лексемы
+  out = str(word).lower().trim().replace("ё", "е")
+  while out.len > 0 and ".,!?;:()[]{}«»\"'".index(out.slice(out.len - 1, out.len)) >= 0 { out = out.slice(0, out.len - 1) }
+  while out.len > 0 and ".,!?;:()[]{}«»\"'".index(out.slice(0, 1)) >= 0 { out = out.slice(1, out.len) }
+  return out
+
+F2 ln_lemma word:str -> str ; получить начальную форму через настоящий порт разбора слова
+  w = F1(word)
+  if w == "" { return "" }
+  r = rita_port("word", {word: w})
+  lemma = str(r.get_or("lemma", ""))
+  if lemma == "" { return w }
+  return F1(lemma)
+
+F3 ln_sense d:any word:str -> list ; значения слова: номер, прямое или переносное значение, толкование и пример
+  w = F1(word)
+  lemma = F2(w)
+  if lemma == "" { return [] }
+  rows = db_query(d, "SELECT word, sense_no, type, gloss, example FROM rita_ling_n_sense WHERE word = ? ORDER BY sense_no", [lemma])
+  out = []
+  for row in rows {
+  out.push({word: str(row["word"]), sense_no: int(row["sense_no"]), type: str(row["type"]), gloss: str(row["gloss"]), example: str(row["example"])})
+  }
+  return out
+
+F4 ln_features d:any word:str -> map ; лексикологические признаки формы и содержания из правил слоя
+  senses = F3(d, word)
+  lemma = F2(word)
+  if lemma == "" { return {word: F1(word), lemma: lemma, senses: [], rules: []} }
+  lex = db_query(d, "SELECT lemma, form, content, functions, stock, origin, sphere, register FROM rita_ling_n_lexeme WHERE lemma = ? LIMIT 1", [lemma])
+  info = {}
+  if lex.len > 0 {
+  for k in ["lemma", "form", "content", "functions", "stock", "origin", "sphere", "register"] { info[k] = str(lex[0][k]) }
+  }
+  rules = []
+  for row in db_query(d, "SELECT id, name, effect FROM rita_ling_n_rule WHERE layer = 'lexicology' ORDER BY id", []) {
+  rules.push({id: str(row["id"]), name: str(row["name"]), effect: str(row["effect"])})
+  }
+  return {word: F1(word), lemma: lemma, senses: senses, info: info, rules: rules}
+
+F5 ln_operational d:any word:str context:str -> bool ; временная оперативная отметка слова по текущей реплике без изменения словаря
+  w = F1(word)
+  c = F1(context)
+  if w == "" or c == "" { return false }
+  if c.index(w) >= 0 { return true }
+  lemma = F2(w)
+  if lemma != "" and c.index(lemma) >= 0 { return true }
+  return false
+
+F6 ln_lex_code d:any unit:map -> list ; строки ассемблера лексикологического подслоя для слова
+  if str(unit.get_or("kind", "word")) != "word" { return [] }
+  label = str(unit.get_or("label", "w1"))
+  text = str(unit.get_or("text", ""))
+  f = F4(d, text)
+  if str(f.get_or("lemma", "")) == "" { return [] }
+  i = f.get_or("info", {})
+  out = ["LEX " + label + ", " + str(f["lemma"])]
+  if i.len > 0 { out[0] = out[0] + ", " + str(i.get_or("stock", "")) + ", " + str(i.get_or("origin", "")) + ", " + str(i.get_or("register", "")) }
+  for sense in f.get_or("senses", []) {
+  out.push("SNS " + label + ", " + str(f["lemma"]) + ", " + str(sense["sense_no"]) + ", " + str(sense["type"]) + ", " + str(sense["gloss"]))
+  }
+  if i.len > 0 { out.push("REL " + label + ", " + str(i.get_or("functions", "")) + ", " + str(i.get_or("sphere", ""))) }
+  return out
+
+F7 m_ln_lex_code ctx:map -> map ; оперативный вызов лексикологического слоя по слову или карте единицы
+  dbp = str(ctx.get_or("db", ""))
+  if dbp == "" { return {} }
+  d = db_open(dbp)
+  word = str(ctx.get_or("word", ctx.get_or("text", "")))
+  senses = F3(d, word)
+  context = str(ctx.get_or("context", ctx.get_or("text", "")))
+  features = F4(d, word)
+  features["operational"] = F5(d, word, context)
+  return {lemma: F2(word), senses: senses, features: features, code: F6(d, {kind: "word", label: str(ctx.get_or("label", "w1")), text: word})}

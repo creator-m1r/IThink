@@ -1,0 +1,53 @@
+@ kb_queue.php
+A nt_item
+A nt_id
+F1 qu_topic text:str -> str ; предмет неудачного вопроса: последнее слово от четырёх букв без служебных (начальная форма — морфологией)
+  t = text.lower().replace("ё", "е").replace("?", "").replace("!", "").replace(".", "").replace(",", "").trim()
+  w = regex_find("[а-я-]{4,}$", t)
+  if w == "" or regex_find("^(такое|такой|такая|значит|означает|находится|будет|было|есть|можно|нужно|надо|сделать|делать)$", w) != "" { return "" }
+  m = rita_port("morph", {word: w})
+  l = str(m.get_or("lemma", ""))
+  if l == "" { return w }
+  return l
+F2 qu_collect db:str -> int ; очередь своих задач (план 93, 3.5; по образцу BabyAGI): неудачные ответы разговоров → задачи «узнать X», приоритет — сколько раз спрашивали
+  d = db_open(db)
+  db_exec(d, "CREATE TABLE IF NOT EXISTS rita_task_queue (topic TEXT PRIMARY KEY, kind TEXT, n INTEGER, prio REAL, status TEXT, parent TEXT, result TEXT, at TEXT)", [])
+  k = 0
+  for r in db_query(d, "SELECT input FROM rita_episode WHERE reply LIKE '%не знаю%' OR reply LIKE '%такого нет%' OR reply LIKE '%не хватает части смысла%' OR reply LIKE '%не поняла%'", []) {
+  tp = F1(str(r["input"]))
+  if tp != "" and db_query(d, "SELECT 1 FROM rita_concept WHERE head = ? LIMIT 1", [tp]).len > 0 { tp = "" }
+  if tp != "" {
+  db_exec(d, "INSERT INTO rita_task_queue (topic, kind, n, prio, status, parent, at) VALUES (?, 'learn', 1, 1.0, 'new', '', datetime('now')) ON CONFLICT (topic) DO UPDATE SET n = n + 1, prio = prio + 1.0 WHERE status = 'new'", [tp])
+  k = k + 1
+  }
+  }
+  return k
+F3 qu_run db:str wd:str limit:int out:str -> str ; выполнить limit самых важных задач: ответ из своей базы → кандидат знания (файлом для супервизора) и новые задачи — неизвестные Рите роды найденного (приоритет вдвое ниже); не найдено — задача ждёт полной базы
+  d = db_open(db)
+  g = db_open(wd)
+  lines = []
+  done = 0
+  miss = 0
+  added = 0
+  for t in db_query(d, "SELECT topic, prio FROM rita_task_queue WHERE status IN ('new', 'wait') ORDER BY status = 'wait', prio DESC, at LIMIT ?", [limit]) {
+  tp = str(t["topic"])
+  x = nt_item(g, tp)
+  if x.has("descr") {
+  lines.push("-- задача «" + tp + "» (приоритет " + str(t["prio"]) + "): " + str(x["descr"]))
+  lines.push("INSERT OR IGNORE INTO rita_essence (concept, n, kind, rel, obj, note_ru, source) VALUES ('" + nt_id(tp) + "', 1, 'fact', '', '', '" + (tp + " — " + str(x["descr"])).replace("'", "''") + "', 'self:queue');")
+  db_exec(d, "UPDATE rita_task_queue SET status = 'done', result = ? WHERE topic = ?", [str(x["descr"]), tp])
+  done = done + 1
+  for c in x["isa"] {
+  cs = str(c)
+  if db_query(d, "SELECT 1 FROM rita_concept WHERE head = ? LIMIT 1", [cs]).len == 0 {
+  db_exec(d, "INSERT OR IGNORE INTO rita_task_queue (topic, kind, n, prio, status, parent, at) VALUES (?, 'learn', 0, ?, 'new', ?, datetime('now'))", [cs, float(t["prio"]) / 2.0, tp])
+  added = added + 1
+  }
+  }
+  } else {
+  db_exec(d, "UPDATE rita_task_queue SET status = 'wait', result = 'нет в базе' WHERE topic = ?", [tp])
+  miss = miss + 1
+  }
+  }
+  write_text(out, lines.join("\n") + "\n")
+  return "выполнено: " + str(done) + ", ждут базы: " + str(miss) + ", новых задач: " + str(added)

@@ -1,0 +1,113 @@
+-- Педагогика: понятия о процессе, содержании и организации образования.
+-- Метка строк — source = 'world:pedagogy/110'. Договор — Rita/docs/24-WORLD-DOMAINS.md, раздел 7.
+-- Источники: Большая российская энциклопедия; Федеральный закон «Об образовании в Российской Федерации»;
+-- учебник педагогики для средней школы.
+
+DELETE FROM rita_concept WHERE source = 'world:pedagogy/110';
+DELETE FROM rita_relation WHERE source = 'world:pedagogy/110';
+DELETE FROM rita_essence WHERE source = 'world:pedagogy/110';
+DELETE FROM rita_domain_member WHERE source = 'world:pedagogy/110';
+
+REPLACE INTO rita_concept (id, class, head, mods, tail, gender, status, source, rev, note_ru) VALUES
+  ('obj:pedagogical_process', 'object', 'процесс', 'педагогический', '', 'm', 'kb', 'world:pedagogy/110', 'kb', NULL),
+  ('obj:educational_standard', 'object', 'стандарт', 'образовательный', '', 'm', 'kb', 'world:pedagogy/110', 'kb', NULL),
+  ('obj:educational_content', 'object', 'содержание', 'образовательный', '', 'n', 'kb', 'world:pedagogy/110', 'kb', NULL),
+  ('obj:learning_activity', 'object', 'деятельность', 'учебный', '', 'f', 'kb', 'world:pedagogy/110', 'kb', NULL),
+  ('obj:independent_work', 'object', 'работа', 'самостоятельный', '', 'f', 'kb', 'world:pedagogy/110', 'kb', NULL),
+  ('obj:group_work', 'object', 'работа', 'групповой', '', 'f', 'kb', 'world:pedagogy/110', 'kb', NULL),
+  ('obj:pedagogical_communication', 'object', 'общение', 'педагогический', '', 'n', 'kb', 'world:pedagogy/110', 'kb', NULL),
+  ('obj:pedagogical_experiment', 'object', 'эксперимент', 'педагогический', '', 'm', 'kb', 'world:pedagogy/110', 'kb', NULL),
+  ('obj:educational_technology', 'object', 'технология', 'образовательный', '', 'f', 'kb', 'world:pedagogy/110', 'kb', NULL),
+  ('obj:learning_strategy', 'object', 'стратегия', 'учебный', '', 'f', 'kb', 'world:pedagogy/110', 'kb', NULL),
+  ('obj:school_subject', 'object', 'предмет', 'школьный', '', 'm', 'kb', 'world:pedagogy/110', 'kb', NULL),
+  ('obj:educational_institution', 'object', 'организация', 'образовательный', '', 'f', 'kb', 'world:pedagogy/110', 'kb', NULL),
+  ('obj:teacher_training', 'object', 'подготовка', 'педагогический', '', 'f', 'kb', 'world:pedagogy/110', 'kb', NULL),
+  ('obj:professional_development', 'object', 'развитие', 'профессиональный', '', 'n', 'kb', 'world:pedagogy/110', 'kb', NULL),
+  ('obj:cognitive_activity', 'object', 'деятельность', 'познавательный', '', 'f', 'kb', 'world:pedagogy/110', 'kb', NULL),
+  ('obj:learning_autonomy', 'object', 'самостоятельность', 'учебный', '', 'f', 'kb', 'world:pedagogy/110', 'kb', NULL);
+
+REPLACE INTO rita_relation (subj, rel, obj, qty, n, status, source, rev) VALUES
+  ('obj:pedagogical_process', 'is_a', 'obj:activity', NULL, 1, 'kb', 'world:pedagogy/110', 'kb'),
+  ('obj:educational_standard', 'is_a', 'obj:order', NULL, 1, 'kb', 'world:pedagogy/110', 'kb'),
+  ('obj:educational_content', 'is_a', 'obj:notion', NULL, 1, 'kb', 'world:pedagogy/110', 'kb'),
+  ('obj:learning_activity', 'is_a', 'obj:activity', NULL, 1, 'kb', 'world:pedagogy/110', 'kb'),
+  ('obj:independent_work', 'is_a', 'obj:activity', NULL, 1, 'kb', 'world:pedagogy/110', 'kb'),
+  ('obj:group_work', 'is_a', 'obj:activity', NULL, 1, 'kb', 'world:pedagogy/110', 'kb'),
+  ('obj:pedagogical_communication', 'is_a', 'obj:activity', NULL, 1, 'kb', 'world:pedagogy/110', 'kb'),
+  ('obj:pedagogical_experiment', 'is_a', 'obj:activity', NULL, 1, 'kb', 'world:pedagogy/110', 'kb'),
+  ('obj:educational_technology', 'is_a', 'obj:teaching_method', NULL, 1, 'kb', 'world:pedagogy/110', 'kb'),
+  ('obj:learning_strategy', 'is_a', 'obj:teaching_method', NULL, 1, 'kb', 'world:pedagogy/110', 'kb'),
+  ('obj:school_subject', 'is_a', 'obj:notion', NULL, 1, 'kb', 'world:pedagogy/110', 'kb'),
+  ('obj:educational_institution', 'is_a', 'obj:thing', NULL, 1, 'kb', 'world:pedagogy/110', 'kb'),
+  ('obj:teacher_training', 'is_a', 'obj:learning', NULL, 1, 'kb', 'world:pedagogy/110', 'kb'),
+  ('obj:professional_development', 'is_a', 'obj:learning', NULL, 1, 'kb', 'world:pedagogy/110', 'kb'),
+  ('obj:cognitive_activity', 'is_a', 'obj:activity', NULL, 1, 'kb', 'world:pedagogy/110', 'kb'),
+  ('obj:learning_autonomy', 'is_a', 'obj:ability', NULL, 1, 'kb', 'world:pedagogy/110', 'kb'),
+  ('obj:pedagogical_process', 'has_part', 'obj:learning', NULL, 1, 'kb', 'world:pedagogy/110', 'kb'),
+  ('obj:pedagogical_process', 'has_part', 'obj:upbringing', NULL, 2, 'kb', 'world:pedagogy/110', 'kb'),
+  ('obj:educational_content', 'part_of', 'obj:education', NULL, 1, 'kb', 'world:pedagogy/110', 'kb'),
+  ('obj:educational_standard', 'has_part', 'obj:learning_result', NULL, 1, 'kb', 'world:pedagogy/110', 'kb'),
+  ('obj:school_subject', 'part_of', 'obj:educational_content', NULL, 1, 'kb', 'world:pedagogy/110', 'kb'),
+  ('obj:educational_institution', 'used_for', 'act:teach_people', NULL, 1, 'kb', 'world:pedagogy/110', 'kb'),
+  ('obj:learning_activity', 'used_for', 'act:learn', NULL, 1, 'kb', 'world:pedagogy/110', 'kb'),
+  ('obj:independent_work', 'used_for', 'act:learn', NULL, 1, 'kb', 'world:pedagogy/110', 'kb'),
+  ('obj:group_work', 'used_for', 'act:learn', NULL, 1, 'kb', 'world:pedagogy/110', 'kb'),
+  ('obj:pedagogical_communication', 'used_for', 'act:teach_people', NULL, 1, 'kb', 'world:pedagogy/110', 'kb'),
+  ('obj:educational_technology', 'used_for', 'act:teach_people', NULL, 1, 'kb', 'world:pedagogy/110', 'kb'),
+  ('obj:learning_strategy', 'used_for', 'act:learn', NULL, 1, 'kb', 'world:pedagogy/110', 'kb'),
+  ('obj:teacher_training', 'used_for', 'act:learn', NULL, 1, 'kb', 'world:pedagogy/110', 'kb'),
+  ('obj:professional_development', 'used_for', 'act:learn', NULL, 1, 'kb', 'world:pedagogy/110', 'kb'),
+  ('obj:cognitive_activity', 'used_for', 'act:understand_essence', NULL, 1, 'kb', 'world:pedagogy/110', 'kb'),
+  ('obj:learning_autonomy', 'used_for', 'act:learn', NULL, 1, 'kb', 'world:pedagogy/110', 'kb');
+
+REPLACE INTO rita_essence (concept, n, kind, rel, obj, note_ru, source) VALUES
+  ('obj:pedagogical_process', 1, 'essential', 'is_a', 'obj:activity', 'педагогический процесс — организованная деятельность по обучению, воспитанию и развитию человека', 'world:pedagogy/110 — Большая российская энциклопедия, статья «Педагогический процесс»'),
+  ('obj:pedagogical_process', 2, 'fact', 'fact', '', 'Педагогический процесс объединяет цели, содержание, деятельность педагога и деятельность ученика.', 'world:pedagogy/110 — учебник педагогики для средней школы'),
+  ('obj:educational_standard', 1, 'essential', 'is_a', 'obj:order', 'образовательный стандарт — нормативный документ, который устанавливает требования к содержанию и результатам образования', 'world:pedagogy/110 — Федеральный закон «Об образовании в Российской Федерации»'),
+  ('obj:educational_standard', 2, 'fact', 'fact', '', 'Образовательный стандарт служит основой для разработки образовательных программ.', 'world:pedagogy/110 — Федеральный закон «Об образовании в Российской Федерации»'),
+  ('obj:educational_content', 1, 'essential', 'is_a', 'obj:notion', 'образовательное содержание — система знаний, умений, навыков и способов деятельности, которую осваивает ученик', 'world:pedagogy/110 — Большая российская энциклопедия, статья «Содержание образования»'),
+  ('obj:educational_content', 2, 'fact', 'fact', '', 'Образовательное содержание отбирают в соответствии с целями и уровнем образования.', 'world:pedagogy/110 — учебник педагогики для средней школы'),
+  ('obj:learning_activity', 1, 'essential', 'is_a', 'obj:activity', 'учебная деятельность — деятельность ученика, направленная на освоение знаний, умений и способов действий', 'world:pedagogy/110 — учебник педагогики для средней школы'),
+  ('obj:learning_activity', 2, 'fact', 'fact', '', 'Учебная деятельность включает принятие задачи, выполнение действий и осмысление результата.', 'world:pedagogy/110 — учебник педагогики для средней школы'),
+  ('obj:independent_work', 1, 'essential', 'is_a', 'obj:activity', 'самостоятельная работа — учебная деятельность, которую ученик выполняет без непосредственной помощи педагога', 'world:pedagogy/110 — Большая российская энциклопедия, статья «Самостоятельная работа учащихся»'),
+  ('obj:independent_work', 2, 'fact', 'fact', '', 'Самостоятельная работа может включать чтение, решение задач, упражнение и подготовку сообщения.', 'world:pedagogy/110 — учебник педагогики для средней школы'),
+  ('obj:group_work', 1, 'essential', 'is_a', 'obj:activity', 'групповая работа — учебная деятельность, в которой несколько учеников совместно выполняют общую задачу', 'world:pedagogy/110 — учебник педагогики для средней школы'),
+  ('obj:group_work', 2, 'fact', 'fact', '', 'Групповая работа требует распределения ролей и согласования общего результата.', 'world:pedagogy/110 — учебник педагогики для средней школы'),
+  ('obj:pedagogical_communication', 1, 'essential', 'is_a', 'obj:activity', 'педагогическое общение — взаимодействие педагога и ученика, в котором передаются знания и организуется совместная работа', 'world:pedagogy/110 — Большая российская энциклопедия, статья «Педагогическое общение»'),
+  ('obj:pedagogical_communication', 2, 'fact', 'fact', '', 'Педагогическое общение включает объяснение, вопросы, ответы и обратную связь.', 'world:pedagogy/110 — учебник педагогики для средней школы'),
+  ('obj:pedagogical_experiment', 1, 'essential', 'is_a', 'obj:activity', 'педагогический эксперимент — исследование, в котором проверяют влияние специально организованных условий на обучение или воспитание', 'world:pedagogy/110 — Большая российская энциклопедия, статья «Педагогический эксперимент»'),
+  ('obj:pedagogical_experiment', 2, 'fact', 'fact', '', 'Педагогический эксперимент сравнивает результаты до и после введения исследуемого условия.', 'world:pedagogy/110 — учебник педагогики для средней школы'),
+  ('obj:educational_technology', 1, 'essential', 'is_a', 'obj:teaching_method', 'образовательная технология — система действий и средств, которая организует достижение запланированного учебного результата', 'world:pedagogy/110 — Большая российская энциклопедия, статья «Педагогическая технология»'),
+  ('obj:educational_technology', 2, 'fact', 'fact', '', 'Образовательная технология описывает последовательность действий, условия работы и способы проверки результата.', 'world:pedagogy/110 — учебник педагогики для средней школы'),
+  ('obj:learning_strategy', 1, 'essential', 'is_a', 'obj:teaching_method', 'учебная стратегия — осознанный план действий, который ученик выбирает для освоения материала и решения учебной задачи', 'world:pedagogy/110 — учебник педагогики для средней школы'),
+  ('obj:learning_strategy', 2, 'fact', 'fact', '', 'Учебная стратегия может включать планирование, выделение главного, повторение и проверку понимания.', 'world:pedagogy/110 — учебник педагогики для средней школы'),
+  ('obj:school_subject', 1, 'essential', 'is_a', 'obj:notion', 'школьный предмет — область знаний и учебной деятельности, которую изучают по образовательной программе', 'world:pedagogy/110 — учебник педагогики для средней школы'),
+  ('obj:school_subject', 2, 'fact', 'fact', '', 'Школьный предмет имеет содержание, учебные цели и ожидаемые результаты.', 'world:pedagogy/110 — учебник педагогики для средней школы'),
+  ('obj:educational_institution', 1, 'essential', 'is_a', 'obj:thing', 'образовательная организация — учреждение, которое осуществляет обучение, воспитание и развитие людей', 'world:pedagogy/110 — Федеральный закон «Об образовании в Российской Федерации»'),
+  ('obj:educational_institution', 2, 'fact', 'fact', '', 'Образовательная организация работает по образовательным программам и создаёт условия для обучения.', 'world:pedagogy/110 — Федеральный закон «Об образовании в Российской Федерации»'),
+  ('obj:teacher_training', 1, 'essential', 'is_a', 'obj:learning', 'педагогическая подготовка — обучение, которое формирует знания и умения для профессиональной работы педагога', 'world:pedagogy/110 — Большая российская энциклопедия, статья «Педагогическое образование»'),
+  ('obj:teacher_training', 2, 'fact', 'fact', '', 'Педагогическая подготовка включает изучение педагогики, психологии и методов обучения.', 'world:pedagogy/110 — учебник педагогики для средней школы'),
+  ('obj:professional_development', 1, 'essential', 'is_a', 'obj:learning', 'профессиональное развитие — изменение знаний, умений и способов работы человека в течение профессиональной деятельности', 'world:pedagogy/110 — Большая российская энциклопедия, статья «Профессиональное развитие»'),
+  ('obj:professional_development', 2, 'fact', 'fact', '', 'Профессиональное развитие поддерживается обучением, практикой и осмыслением опыта.', 'world:pedagogy/110 — учебник педагогики для средней школы'),
+  ('obj:cognitive_activity', 1, 'essential', 'is_a', 'obj:activity', 'познавательная деятельность — деятельность, направленная на получение, понимание и применение знаний', 'world:pedagogy/110 — Большая российская энциклопедия, статья «Познавательная деятельность»'),
+  ('obj:cognitive_activity', 2, 'fact', 'fact', '', 'Познавательная деятельность включает восприятие, мышление, запоминание и решение задач.', 'world:pedagogy/110 — учебник педагогики для средней школы'),
+  ('obj:learning_autonomy', 1, 'essential', 'is_a', 'obj:ability', 'учебная самостоятельность — способность ставить учебную цель, выбирать способы работы и оценивать свой результат', 'world:pedagogy/110 — учебник педагогики для средней школы'),
+  ('obj:learning_autonomy', 2, 'fact', 'fact', '', 'Учебная самостоятельность развивается при постепенной передаче ученику ответственности за работу.', 'world:pedagogy/110 — учебник педагогики для средней школы');
+
+REPLACE INTO rita_domain_member (domain, concept, source) VALUES
+  ('dom:science.pedagogy', 'obj:pedagogical_process', 'world:pedagogy/110'),
+  ('dom:science.pedagogy', 'obj:educational_standard', 'world:pedagogy/110'),
+  ('dom:science.pedagogy', 'obj:educational_content', 'world:pedagogy/110'),
+  ('dom:science.pedagogy', 'obj:learning_activity', 'world:pedagogy/110'),
+  ('dom:science.pedagogy', 'obj:independent_work', 'world:pedagogy/110'),
+  ('dom:science.pedagogy', 'obj:group_work', 'world:pedagogy/110'),
+  ('dom:science.pedagogy', 'obj:pedagogical_communication', 'world:pedagogy/110'),
+  ('dom:science.pedagogy', 'obj:pedagogical_experiment', 'world:pedagogy/110'),
+  ('dom:science.pedagogy', 'obj:educational_technology', 'world:pedagogy/110'),
+  ('dom:science.pedagogy', 'obj:learning_strategy', 'world:pedagogy/110'),
+  ('dom:science.pedagogy', 'obj:school_subject', 'world:pedagogy/110'),
+  ('dom:science.pedagogy', 'obj:educational_institution', 'world:pedagogy/110'),
+  ('dom:science.pedagogy', 'obj:teacher_training', 'world:pedagogy/110'),
+  ('dom:science.pedagogy', 'obj:professional_development', 'world:pedagogy/110'),
+  ('dom:science.pedagogy', 'obj:cognitive_activity', 'world:pedagogy/110'),
+  ('dom:science.pedagogy', 'obj:learning_autonomy', 'world:pedagogy/110');

@@ -1,0 +1,21 @@
+{
+ "name": "code.result",
+ "version": 1,
+ "provider": "RitaCode::think|make",
+ "consumers": [
+  "code.php",
+  "компетенции"
+ ],
+ "about": "Компетенция «Программирование»: вид запроса и результат — понимание и план (think), проект с проверкой по языкам (make), опыт (skills), текст алгоритма (show), реестр компетенций.",
+ "shape": {
+  "type": "object",
+  "fields": {
+   "ask": {
+    "type": "string"
+   },
+   "result": {
+    "type": "any"
+   }
+  }
+ }
+}

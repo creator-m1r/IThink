@@ -1,0 +1,3 @@
+-- merge-lane world/lk5: нет понятий obj:access, obj:balance (L-86)
+-- Rita/kb/world/links/lk5/70-links.sql: ('obj:equilibrium_mech', 'has_quality', 'obj:balance', NULL, 3, 'kb', 'world:lk5/70', 'kb'),
+-- Rita/kb/world/links/lk5/90-links.sql: ('obj:fire_escape', 'needs', 'obj:access', NULL, 3, 'kb', 'world:lk5/90', 'kb'),

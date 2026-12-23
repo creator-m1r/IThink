@@ -1,0 +1,105 @@
+-- Информатика и вычислительная техника: понятия и связи задачи 220.
+-- Метка строк — source = 'world:computing/220'. Сведения: школьный учебник информатики;
+-- Большая российская энциклопедия, статьи «Материнская плата», «Операционная система»,
+-- «Структура данных», «Облачные вычисления».
+
+DELETE FROM rita_concept WHERE source = 'world:computing/220';
+DELETE FROM rita_relation WHERE source = 'world:computing/220';
+DELETE FROM rita_essence WHERE source = 'world:computing/220';
+DELETE FROM rita_domain_member WHERE source = 'world:computing/220';
+
+REPLACE INTO rita_concept (id, class, head, mods, tail, gender, status, source, rev, note_ru) VALUES
+  ('obj:motherboard', 'object', 'плата', 'материнский', '', 'f', 'kb', 'world:computing/220', 'kb', NULL),
+  ('obj:computer_bus', 'object', 'шина', 'компьютерный', '', 'f', 'kb', 'world:computing/220', 'kb', NULL),
+  ('obj:cache_memory', 'object', 'память', 'кэш', '', 'f', 'kb', 'world:computing/220', 'kb', NULL),
+  ('obj:read_only_memory', 'object', 'память', 'постоянный', '', 'f', 'kb', 'world:computing/220', 'kb', NULL),
+  ('obj:network_card', 'object', 'карта', 'сетевой', '', 'f', 'kb', 'world:computing/220', 'kb', NULL),
+  ('obj:computer_camera', 'object', 'камера', 'компьютерный', '', 'f', 'kb', 'world:computing/220', 'kb', NULL),
+  ('obj:touchscreen', 'object', 'экран', 'сенсорный', '', 'm', 'kb', 'world:computing/220', 'kb', NULL),
+  ('obj:device_driver', 'object', 'драйвер', '', 'устройство:gen_sg', 'm', 'kb', 'world:computing/220', 'kb', NULL),
+  ('obj:operating_system_kernel', 'object', 'ядро', '', 'операционная:gen_sg система:gen_sg', 'n', 'kb', 'world:computing/220', 'kb', NULL),
+  ('obj:search_engine', 'object', 'система', 'поисковый', '', 'f', 'kb', 'world:computing/220', 'kb', NULL),
+  ('obj:data_structure', 'object', 'структура', '', 'данные:gen_pl', 'f', 'kb', 'world:computing/220', 'kb', NULL),
+  ('obj:binary_number', 'object', 'число', 'двоичный', '', 'n', 'kb', 'world:computing/220', 'kb', NULL),
+  ('obj:machine_instruction', 'object', 'команда', 'машинный', '', 'f', 'kb', 'world:computing/220', 'kb', NULL),
+  ('obj:computer_graphics', 'object', 'графика', 'компьютерный', '', 'f', 'kb', 'world:computing/220', 'kb', NULL),
+  ('obj:cloud_computing', 'object', 'вычисление', 'облачный', '', 'n', 'kb', 'world:computing/220', 'kb', NULL),
+  ('obj:version_control', 'object', 'управление', '', 'версия:gen_pl', 'n', 'kb', 'world:computing/220', 'kb', NULL),
+  ('obj:source_repository', 'object', 'хранилище', '', 'исходный:gen_sg код:gen_sg', 'n', 'kb', 'world:computing/220', 'kb', NULL),
+  ('obj:computer_network_card', 'object', 'карта', 'сетевой компьютерный', '', 'f', 'kb', 'world:computing/220', 'kb', NULL);
+
+REPLACE INTO rita_relation (subj, rel, obj, qty, n, status, source, rev) VALUES
+  ('obj:motherboard', 'is_a', 'obj:device', NULL, 1, 'kb', 'world:computing/220', 'kb'),
+  ('obj:computer_bus', 'is_a', 'obj:part', NULL, 1, 'kb', 'world:computing/220', 'kb'),
+  ('obj:cache_memory', 'is_a', 'obj:computer_memory', NULL, 1, 'kb', 'world:computing/220', 'kb'),
+  ('obj:read_only_memory', 'is_a', 'obj:computer_memory', NULL, 1, 'kb', 'world:computing/220', 'kb'),
+  ('obj:network_card', 'is_a', 'obj:device', NULL, 1, 'kb', 'world:computing/220', 'kb'),
+  ('obj:computer_camera', 'is_a', 'obj:input_device', NULL, 1, 'kb', 'world:computing/220', 'kb'),
+  ('obj:touchscreen', 'is_a', 'obj:device', NULL, 1, 'kb', 'world:computing/220', 'kb'),
+  ('obj:device_driver', 'is_a', 'obj:program', NULL, 1, 'kb', 'world:computing/220', 'kb'),
+  ('obj:operating_system_kernel', 'is_a', 'obj:program', NULL, 1, 'kb', 'world:computing/220', 'kb'),
+  ('obj:search_engine', 'is_a', 'obj:program', NULL, 1, 'kb', 'world:computing/220', 'kb'),
+  ('obj:data_structure', 'is_a', 'obj:notion', NULL, 1, 'kb', 'world:computing/220', 'kb'),
+  ('obj:binary_number', 'is_a', 'obj:quantity', NULL, 1, 'kb', 'world:computing/220', 'kb'),
+  ('obj:machine_instruction', 'is_a', 'obj:notion', NULL, 1, 'kb', 'world:computing/220', 'kb'),
+  ('obj:computer_graphics', 'is_a', 'obj:notion', NULL, 1, 'kb', 'world:computing/220', 'kb'),
+  ('obj:cloud_computing', 'is_a', 'obj:activity', NULL, 1, 'kb', 'world:computing/220', 'kb'),
+  ('obj:version_control', 'is_a', 'obj:activity', NULL, 1, 'kb', 'world:computing/220', 'kb'),
+  ('obj:source_repository', 'is_a', 'obj:artifact', NULL, 1, 'kb', 'world:computing/220', 'kb'),
+  ('obj:computer_network_card', 'is_a', 'obj:network_card', NULL, 1, 'kb', 'world:computing/220', 'kb'),
+  ('obj:computer', 'has_part', 'obj:motherboard', 1, 7, 'kb', 'world:computing/220', 'kb'),
+  ('obj:motherboard', 'has_part', 'obj:computer_bus', NULL, 1, 'kb', 'world:computing/220', 'kb'),
+  ('obj:computer_bus', 'part_of', 'obj:motherboard', NULL, 1, 'kb', 'world:computing/220', 'kb'),
+  ('obj:central_processor', 'has_part', 'obj:cache_memory', NULL, 1, 'kb', 'world:computing/220', 'kb'),
+  ('obj:cache_memory', 'part_of', 'obj:central_processor', NULL, 1, 'kb', 'world:computing/220', 'kb'),
+  ('obj:computer', 'has_part', 'obj:read_only_memory', NULL, 8, 'kb', 'world:computing/220', 'kb'),
+  ('obj:computer', 'has_part', 'obj:network_card', NULL, 9, 'kb', 'world:computing/220', 'kb'),
+  ('obj:computer', 'has_part', 'obj:computer_camera', NULL, 10, 'kb', 'world:computing/220', 'kb'),
+  ('obj:computer', 'has_part', 'obj:touchscreen', NULL, 11, 'kb', 'world:computing/220', 'kb'),
+  ('obj:device_driver', 'used_for', 'act:work', NULL, 1, 'kb', 'world:computing/220', 'kb'),
+  ('obj:search_engine', 'used_for', 'act:learn_new', NULL, 1, 'kb', 'world:computing/220', 'kb'),
+  ('obj:data_structure', 'used_for', 'act:solve_tasks', NULL, 1, 'kb', 'world:computing/220', 'kb'),
+  ('obj:computer_graphics', 'used_for', 'act:design', NULL, 1, 'kb', 'world:computing/220', 'kb'),
+  ('obj:cloud_computing', 'used_for', 'act:solve_tasks', NULL, 1, 'kb', 'world:computing/220', 'kb'),
+  ('obj:version_control', 'used_for', 'act:write_programs', NULL, 1, 'kb', 'world:computing/220', 'kb'),
+  ('obj:source_repository', 'has_part', 'obj:source_code', NULL, 1, 'kb', 'world:computing/220', 'kb');
+
+REPLACE INTO rita_essence (concept, n, kind, rel, obj, note_ru, source) VALUES
+  ('obj:motherboard', 1, 'essential', 'is_a', 'obj:device', 'материнская плата — основная плата компьютера, соединяющая процессор, память и другие устройства', 'world:computing/220 — школьный учебник информатики'),
+  ('obj:computer_bus', 1, 'essential', 'is_a', 'obj:part', 'компьютерная шина — набор линий и правил для обмена данными между частями компьютера', 'world:computing/220 — школьный учебник информатики'),
+  ('obj:cache_memory', 1, 'essential', 'is_a', 'obj:computer_memory', 'кэш память — быстрая память рядом с процессором для временного хранения часто используемых данных', 'world:computing/220 — школьный учебник информатики'),
+  ('obj:read_only_memory', 1, 'essential', 'is_a', 'obj:computer_memory', 'постоянная память — память, сохраняющая записанные данные при выключении компьютера', 'world:computing/220 — школьный учебник информатики'),
+  ('obj:network_card', 1, 'essential', 'is_a', 'obj:device', 'сетевая карта — устройство для соединения компьютера с компьютерной сетью', 'world:computing/220 — школьный учебник информатики'),
+  ('obj:computer_camera', 1, 'essential', 'is_a', 'obj:input_device', 'компьютерная камера — устройство ввода, которое передаёт в компьютер изображения и видео', 'world:computing/220 — школьный учебник информатики'),
+  ('obj:touchscreen', 1, 'essential', 'is_a', 'obj:device', 'сенсорный экран — экран, который показывает изображение и воспринимает прикосновения как ввод', 'world:computing/220 — школьный учебник информатики'),
+  ('obj:device_driver', 1, 'essential', 'is_a', 'obj:program', 'драйвер устройства — программа, через которую операционная система управляет конкретным устройством', 'world:computing/220 — школьный учебник информатики'),
+  ('obj:operating_system_kernel', 1, 'essential', 'is_a', 'obj:program', 'ядро операционная система — центральная часть операционной системы, управляющая процессором, памятью и устройствами', 'world:computing/220 — Большая российская энциклопедия, статья «Операционная система»'),
+  ('obj:search_engine', 1, 'essential', 'is_a', 'obj:program', 'поисковая система — программа и сеть служб для поиска информации по запросу пользователя', 'world:computing/220 — школьный учебник информатики'),
+  ('obj:data_structure', 1, 'essential', 'is_a', 'obj:notion', 'структура данных — способ организации данных, позволяющий хранить и обрабатывать их', 'world:computing/220 — Большая российская энциклопедия, статья «Структуры данных»'),
+  ('obj:binary_number', 1, 'essential', 'is_a', 'obj:quantity', 'двоичное число — число, записанное с помощью цифр ноль и один', 'world:computing/220 — школьный учебник информатики'),
+  ('obj:machine_instruction', 1, 'essential', 'is_a', 'obj:notion', 'машинная команда — запись операции, которую процессор может выполнить', 'world:computing/220 — школьный учебник информатики'),
+  ('obj:computer_graphics', 1, 'essential', 'is_a', 'obj:notion', 'компьютерная графика — область создания и обработки изображений с помощью компьютера', 'world:computing/220 — Большая российская энциклопедия, статья «Компьютерная графика»'),
+  ('obj:cloud_computing', 1, 'essential', 'is_a', 'obj:activity', 'облачное вычисление — использование удалённых вычислительных ресурсов через сеть', 'world:computing/220 — Большая российская энциклопедия, статья «Облачные вычисления»'),
+  ('obj:version_control', 1, 'essential', 'is_a', 'obj:activity', 'управление версий — сохранение изменений файлов и работа с разными состояниями проекта', 'world:computing/220 — школьный учебник информатики'),
+  ('obj:source_repository', 1, 'essential', 'is_a', 'obj:artifact', 'хранилище исходный кода — организованное место для исходных файлов проекта и истории их изменений', 'world:computing/220 — школьный учебник информатики'),
+  ('obj:computer_network_card', 1, 'essential', 'is_a', 'obj:network_card', 'сетевая компьютерная карта — сетевая карта, установленная внутри компьютера для передачи данных по сети', 'world:computing/220 — школьный учебник информатики');
+
+REPLACE INTO rita_domain_member (domain, concept, source) VALUES
+  ('dom:technology.computing', 'obj:motherboard', 'world:computing/220'),
+  ('dom:technology.computing', 'obj:computer_bus', 'world:computing/220'),
+  ('dom:technology.computing', 'obj:cache_memory', 'world:computing/220'),
+  ('dom:technology.computing', 'obj:read_only_memory', 'world:computing/220'),
+  ('dom:technology.computing', 'obj:network_card', 'world:computing/220'),
+  ('dom:technology.computing', 'obj:computer_camera', 'world:computing/220'),
+  ('dom:technology.computing', 'obj:touchscreen', 'world:computing/220'),
+  ('dom:technology.computing', 'obj:device_driver', 'world:computing/220'),
+  ('dom:technology.computing', 'obj:operating_system_kernel', 'world:computing/220'),
+  ('dom:technology.computing', 'obj:search_engine', 'world:computing/220'),
+  ('dom:technology.computing', 'obj:data_structure', 'world:computing/220'),
+  ('dom:technology.computing', 'obj:binary_number', 'world:computing/220'),
+  ('dom:technology.computing', 'obj:machine_instruction', 'world:computing/220'),
+  ('dom:technology.computing', 'obj:computer_graphics', 'world:computing/220'),
+  ('dom:technology.computing', 'obj:cloud_computing', 'world:computing/220'),
+  ('dom:technology.computing', 'obj:version_control', 'world:computing/220'),
+  ('dom:technology.computing', 'obj:source_repository', 'world:computing/220'),
+  ('dom:technology.computing', 'obj:computer_network_card', 'world:computing/220');

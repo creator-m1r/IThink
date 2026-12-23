@@ -1,0 +1,81 @@
+-- Значения, части и различия оборудования и процессов пищевой технологии.
+-- Метка строк — source = 'world:food/240'.
+
+DELETE FROM rita_relation WHERE source = 'world:food/240';
+DELETE FROM rita_essence WHERE source = 'world:food/240';
+DELETE FROM rita_domain_member WHERE source = 'world:food/240';
+
+REPLACE INTO rita_relation (subj, rel, obj, qty, n, status, source, rev) VALUES
+  ('obj:food_pasteurization_unit', 'has_part', 'obj:food_heat_exchanger', NULL, 1, 'kb', 'world:food/240', 'kb'),
+  ('obj:food_sterilization_autoclave', 'has_part', 'obj:food_heat_exchanger', NULL, 1, 'kb', 'world:food/240', 'kb'),
+  ('obj:food_extruder', 'has_part', 'obj:food_screw', NULL, 1, 'kb', 'world:food/240', 'kb'),
+  ('obj:food_doser', 'has_part', 'obj:food_hopper', NULL, 1, 'kb', 'world:food/240', 'kb'),
+  ('obj:food_steam_generator', 'has_part', 'obj:food_heat_exchanger', NULL, 1, 'kb', 'world:food/240', 'kb'),
+  ('obj:food_vacuum_packer', 'has_part', 'obj:packaging_machine', NULL, 1, 'kb', 'world:food/240', 'kb'),
+  ('obj:food_disc_separator', 'has_part', 'obj:food_screw', NULL, 1, 'kb', 'world:food/240', 'kb'),
+  ('obj:food_blanching_tank', 'has_part', 'obj:food_valve', NULL, 1, 'kb', 'world:food/240', 'kb'),
+  ('obj:food_filter_membrane', 'part_of', 'obj:food_filter', NULL, 2, 'kb', 'world:food/240', 'kb'),
+  ('obj:food_cutting_knife', 'made_of', 'obj:steel', NULL, 1, 'kb', 'world:food/240', 'kb'),
+  ('obj:food_screw', 'made_of', 'obj:steel', NULL, 1, 'kb', 'world:food/240', 'kb'),
+  ('obj:food_pasteurization_unit', 'has_quality', 'obj:temperature', NULL, 1, 'kb', 'world:food/240', 'kb'),
+  ('obj:food_sterilization_autoclave', 'has_quality', 'obj:pressure', NULL, 1, 'kb', 'world:food/240', 'kb'),
+  ('obj:food_extruder', 'has_quality', 'obj:pressure', NULL, 1, 'kb', 'world:food/240', 'kb'),
+  ('obj:food_doser', 'has_quality', 'obj:mass', NULL, 1, 'kb', 'world:food/240', 'kb'),
+  ('obj:food_doser', 'has_quality', 'obj:volume', NULL, 1, 'kb', 'world:food/240', 'kb'),
+  ('obj:food_steam_generator', 'has_quality', 'obj:temperature', NULL, 1, 'kb', 'world:food/240', 'kb'),
+  ('obj:food_vacuum_packer', 'has_quality', 'obj:pressure', NULL, 1, 'kb', 'world:food/240', 'kb'),
+  ('obj:food_disc_separator', 'has_quality', 'obj:pressure', NULL, 1, 'kb', 'world:food/240', 'kb'),
+  ('obj:food_blanching_tank', 'has_quality', 'obj:temperature', NULL, 1, 'kb', 'world:food/240', 'kb'),
+  ('obj:food_vacuum_drying', 'has_quality', 'obj:pressure', NULL, 1, 'kb', 'world:food/240', 'kb'),
+  ('obj:food_microwave_heating', 'has_quality', 'obj:temperature', NULL, 1, 'kb', 'world:food/240', 'kb'),
+  ('obj:food_cryogenic_freezing', 'has_quality', 'obj:temperature', NULL, 1, 'kb', 'world:food/240', 'kb'),
+  ('obj:food_high_pressure_homogenization', 'has_quality', 'obj:pressure', NULL, 1, 'kb', 'world:food/240', 'kb'),
+  ('obj:food_pasteurization_unit', 'can', 'act:process', NULL, 1, 'kb', 'world:food/240', 'kb'),
+  ('obj:food_sterilization_autoclave', 'can', 'act:process', NULL, 2, 'kb', 'world:food/240', 'kb'),
+  ('obj:food_extruder', 'can', 'act:process', NULL, 3, 'kb', 'world:food/240', 'kb'),
+  ('obj:food_vacuum_drying', 'can', 'act:process', NULL, 4, 'kb', 'world:food/240', 'kb'),
+  ('obj:food_microwave_heating', 'can', 'act:process', NULL, 5, 'kb', 'world:food/240', 'kb'),
+  ('obj:food_cryogenic_freezing', 'can', 'act:process', NULL, 6, 'kb', 'world:food/240', 'kb'),
+  ('obj:machine', 'disjoint', 'obj:food_process', NULL, 1, 'kb', 'world:food/240', 'kb'),
+  ('obj:tool', 'disjoint', 'obj:food_process', NULL, 2, 'kb', 'world:food/240', 'kb'),
+  ('obj:part', 'disjoint', 'obj:food_process', NULL, 3, 'kb', 'world:food/240', 'kb');
+
+REPLACE INTO rita_essence (concept, n, kind, rel, obj, note_ru, source) VALUES
+  ('obj:food_pasteurization_unit', 3, 'fact', 'fact', '', 'Пастеризационная установка нагревает продукт и выдерживает его при заданной температуре.', 'world:food/240'),
+  ('obj:food_sterilization_autoclave', 3, 'fact', 'fact', '', 'Автоклав создаёт давление насыщенного пара в замкнутой камере.', 'world:food/240'),
+  ('obj:food_extruder', 3, 'fact', 'fact', '', 'Экструдер формует продукт непрерывным продавливанием через матрицу.', 'world:food/240'),
+  ('obj:food_doser', 3, 'fact', 'fact', '', 'Дозатор подаёт продукт порциями заданной массы или объёма.', 'world:food/240'),
+  ('obj:food_steam_generator', 3, 'fact', 'fact', '', 'Парогенератор превращает воду в пар для технологического нагрева.', 'world:food/240'),
+  ('obj:food_vacuum_packer', 3, 'fact', 'fact', '', 'Вакуумный упаковщик удаляет воздух и герметично закрывает упаковку.', 'world:food/240'),
+  ('obj:food_deaerator', 3, 'fact', 'fact', '', 'Деаэратор удаляет из жидкого продукта растворённый и захваченный воздух.', 'world:food/240'),
+  ('obj:food_disc_separator', 3, 'fact', 'fact', '', 'Дисковый сепаратор разделяет компоненты потока вращением пакета дисков.', 'world:food/240'),
+  ('obj:food_blanching_tank', 3, 'fact', 'fact', '', 'Бланшировочная ванна кратковременно обрабатывает сырьё горячей водой или паром.', 'world:food/240'),
+  ('obj:food_cutting_knife', 3, 'fact', 'fact', '', 'Режущий нож разделяет пищевой продукт острой кромкой.', 'world:food/240'),
+  ('obj:food_screw', 3, 'fact', 'fact', '', 'Шнек перемещает пищевую массу винтовой поверхностью при вращении.', 'world:food/240'),
+  ('obj:food_filter_membrane', 3, 'fact', 'fact', '', 'Фильтрующая мембрана разделяет компоненты по проницаемости и размеру.', 'world:food/240'),
+  ('obj:food_vacuum_drying', 3, 'fact', 'fact', '', 'Вакуумная сушка удаляет влагу при пониженном давлении и более низкой температуре кипения.', 'world:food/240'),
+  ('obj:food_microwave_heating', 3, 'fact', 'fact', '', 'Микроволновый нагрев выделяет тепло внутри продукта за счёт поглощения электромагнитного поля.', 'world:food/240'),
+  ('obj:food_cryogenic_freezing', 3, 'fact', 'fact', '', 'Криогенное замораживание быстро снижает температуру продукта при контакте с криогенной средой.', 'world:food/240'),
+  ('obj:food_deaeration', 3, 'fact', 'fact', '', 'Деаэрация уменьшает содержание воздуха в жидком или вязком продукте.', 'world:food/240'),
+  ('obj:food_high_pressure_homogenization', 3, 'fact', 'fact', '', 'Высоконапорная гомогенизация дробит дисперсные капли и частицы при прохождении через узкий клапан.', 'world:food/240'),
+  ('obj:food_enzymatic_hydrolysis', 3, 'fact', 'fact', '', 'Ферментативный гидролиз расщепляет компоненты сырья водой при участии ферментов.', 'world:food/240');
+
+REPLACE INTO rita_domain_member (domain, concept, source) VALUES
+  ('dom:technology.food', 'obj:food_pasteurization_unit', 'world:food/240'),
+  ('dom:technology.food', 'obj:food_sterilization_autoclave', 'world:food/240'),
+  ('dom:technology.food', 'obj:food_extruder', 'world:food/240'),
+  ('dom:technology.food', 'obj:food_doser', 'world:food/240'),
+  ('dom:technology.food', 'obj:food_steam_generator', 'world:food/240'),
+  ('dom:technology.food', 'obj:food_vacuum_packer', 'world:food/240'),
+  ('dom:technology.food', 'obj:food_deaerator', 'world:food/240'),
+  ('dom:technology.food', 'obj:food_disc_separator', 'world:food/240'),
+  ('dom:technology.food', 'obj:food_blanching_tank', 'world:food/240'),
+  ('dom:technology.food', 'obj:food_cutting_knife', 'world:food/240'),
+  ('dom:technology.food', 'obj:food_screw', 'world:food/240'),
+  ('dom:technology.food', 'obj:food_filter_membrane', 'world:food/240'),
+  ('dom:technology.food', 'obj:food_vacuum_drying', 'world:food/240'),
+  ('dom:technology.food', 'obj:food_microwave_heating', 'world:food/240'),
+  ('dom:technology.food', 'obj:food_cryogenic_freezing', 'world:food/240'),
+  ('dom:technology.food', 'obj:food_deaeration', 'world:food/240'),
+  ('dom:technology.food', 'obj:food_high_pressure_homogenization', 'world:food/240'),
+  ('dom:technology.food', 'obj:food_enzymatic_hydrolysis', 'world:food/240');

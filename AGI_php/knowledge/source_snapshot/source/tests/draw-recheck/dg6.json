@@ -1,0 +1,154 @@
+[
+    {
+        "id": "dg6-1-005",
+        "subject": "таблица спецификации",
+        "param": "графы",
+        "unit": "",
+        "cond": "doc=bom",
+        "standard": "ГОСТ 2.106-96"
+    },
+    {
+        "id": "dg6-1-006",
+        "subject": "specification table",
+        "param": "columns",
+        "unit": "",
+        "cond": "doc=bom",
+        "standard": "ISO 7573"
+    },
+    {
+        "id": "dg6-1-017",
+        "subject": "разделы спецификации",
+        "param": "порядок",
+        "unit": "",
+        "cond": "doc=bom",
+        "standard": "ГОСТ 2.106-96"
+    },
+    {
+        "id": "dg6-1-018",
+        "subject": "specification sections",
+        "param": "order",
+        "unit": "",
+        "cond": "doc=bom",
+        "standard": "ISO 7573"
+    },
+    {
+        "id": "dg6-1-030",
+        "subject": "строки раздела",
+        "param": "ключ сортировки",
+        "unit": "",
+        "cond": "doc=bom",
+        "standard": "ГОСТ 2.106-96"
+    },
+    {
+        "id": "dg6-1-031",
+        "subject": "section rows",
+        "param": "sort key",
+        "unit": "",
+        "cond": "doc=bom",
+        "standard": "ISO 7573"
+    },
+    {
+        "id": "dg6-1-079",
+        "subject": "строка спецификации",
+        "param": "высота",
+        "unit": "mm",
+        "cond": "",
+        "standard": "ГОСТ 2.106-96"
+    },
+    {
+        "id": "dg6-2-001",
+        "subject": "виды конструкторских документов",
+        "param": "ряд",
+        "unit": "",
+        "cond": "",
+        "standard": "ГОСТ 2.102-2013"
+    },
+    {
+        "id": "dg6-2-002",
+        "subject": "types of product documentation",
+        "param": "set",
+        "unit": "",
+        "cond": "",
+        "standard": "ISO 10209:2022"
+    },
+    {
+        "id": "dg6-2-031",
+        "subject": "стадия разработки",
+        "param": "ряд",
+        "unit": "",
+        "cond": "",
+        "standard": "ГОСТ 2.103-2013"
+    },
+    {
+        "id": "dg6-2-032",
+        "subject": "design stage",
+        "param": "set",
+        "unit": "",
+        "cond": "",
+        "standard": "ISO 10209:2022"
+    },
+    {
+        "id": "dg6-2-039",
+        "subject": "литера документа",
+        "param": "ряд",
+        "unit": "",
+        "cond": "",
+        "standard": "ГОСТ 2.103-2013"
+    },
+    {
+        "id": "dg6-2-040",
+        "subject": "document phase letter",
+        "param": "set",
+        "unit": "",
+        "cond": "",
+        "standard": "ISO 7200:2004"
+    },
+    {
+        "id": "dg6-3-002",
+        "subject": "главный вид детали",
+        "param": "критерии",
+        "unit": "",
+        "cond": "doc=part",
+        "standard": "ГОСТ 2.305 \/ ISO 5456-2"
+    },
+    {
+        "id": "dg6-3-006",
+        "subject": "проецирование",
+        "param": "система",
+        "unit": "",
+        "cond": "doc=part",
+        "standard": "ГОСТ 2.305 \/ ISO 5456-2"
+    },
+    {
+        "id": "dg6-3-011",
+        "subject": "разрез",
+        "param": "вид",
+        "unit": "",
+        "cond": "doc=part",
+        "standard": "ГОСТ 2.305"
+    },
+    {
+        "id": "dg6-3-028",
+        "subject": "размерная линия",
+        "param": "первый отступ",
+        "unit": "mm",
+        "cond": "",
+        "standard": "ГОСТ 2.307"
+    },
+    {
+        "id": "dg6-3-029",
+        "subject": "размерные линии",
+        "param": "интервал",
+        "unit": "mm",
+        "cond": "",
+        "standard": "ГОСТ 2.307"
+    },
+    {
+        "id": "dg6-3-041",
+        "subject": "основная надпись",
+        "param": "реквизиты",
+        "unit": "",
+        "cond": "place=title_block",
+        "standard": "ГОСТ 2.109 \/ ISO 7200"
+    }
+]

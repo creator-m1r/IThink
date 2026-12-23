@@ -1,0 +1,61 @@
+@ mind_author.php
+F1 au_parse text:str -> str ; «кто написал X», «кто автор X», «чьё произведение X», «кто нарисовал X» → название X
+  t = text.trim().replace("?", "").trim()
+  p = regex_find("^(?i)(кто (написал|сочинил|создал|нарисовал|написала|автор)|кто является автором|чь[её] (это )?произведение|чей роман|чья картина|автор)( романа| книги| повести| поэмы| картины| пьесы| произведения| стихотворения)? ", t)
+  if p == "" { return "" }
+  w = t.slice(p.len, t.len).trim().replace("«", "").replace("»", "").replace("\"", "")
+  return w
+T F1("кто написал «Войну и мир»?") = "Войну и мир"
+T F1("Кто автор романа Евгений Онегин") = "Евгений Онегин"
+T F1("что такое север") = ""
+F2 au_find g:any w:str -> map ; произведение в своей базе: название как есть, с заглавной и в начальной форме первого слова («Войну и мир» → «Война и мир»); первыми — роман, повесть, поэма, пьеса, стихи, картина; без фильмов, сериалов, переводов, персонажей
+  ws = w.split(" ")
+  vs = [w, w.slice(0, 1).upper() + w.slice(1, w.len)]
+  m = rita_port("morph", {word: str(ws[0])})
+  l = str(m.get_or("lemma", ""))
+  if l != "" {
+  rest = w.slice(str(ws[0]).len, w.len)
+  vs.push(l.slice(0, 1).upper() + l.slice(1, l.len) + rest)
+  }
+  all = []
+  for x in ws {
+  y = str(x)
+  if y == "и" or y.len < 3 { all.push(y) } else {
+  mm = rita_port("morph", {word: y})
+  ly = str(mm.get_or("lemma", y))
+  if ly == "" { ly = y }
+  if y.slice(0, 1) != y.slice(0, 1).lower() { ly = ly.slice(0, 1).upper() + ly.slice(1, ly.len) }
+  all.push(ly)
+  }
+  }
+  vs.push(all.join(" "))
+  for v in vs {
+  r = db_query(g, "SELECT q, label, descr FROM item WHERE label = ? AND descr IS NOT NULL AND descr <> '' AND descr NOT GLOB '*фильм*' AND descr NOT GLOB '*сериал*' AND descr NOT GLOB '*перевод*' AND descr NOT GLOB '*персонаж*' AND descr NOT GLOB '*страница значений*' AND descr NOT GLOB '*экранизация*' AND descr NOT GLOB '*мюзикл*' ORDER BY (descr GLOB 'роман*' OR descr GLOB 'повесть*' OR descr GLOB 'поэма*' OR descr GLOB 'пьеса*' OR descr GLOB 'стихотворение*' OR descr GLOB 'картина*' OR descr GLOB 'рассказ*' OR descr GLOB 'книга*') DESC, (SELECT count(*) FROM rel WHERE rel.q = item.q) DESC LIMIT 1", [v])
+  if r.len > 0 { return r[0] }
+  }
+  pat = []
+  for x in ws {
+  y = str(x)
+  if y.len > 4 { pat.push(y.slice(0, y.len - 2) + "%") } else { pat.push(y) }
+  }
+  lk = pat.join(" ")
+  lk = lk.slice(0, 1).upper() + lk.slice(1, lk.len)
+  for r in db_query(g, "SELECT q, label, descr FROM item WHERE label LIKE ? AND descr IS NOT NULL AND descr <> '' ORDER BY (descr GLOB 'роман*' OR descr GLOB 'повесть*' OR descr GLOB 'поэма*' OR descr GLOB 'картина*') DESC, (SELECT count(*) FROM rel WHERE rel.q = item.q) DESC LIMIT 12", [lk]) {
+  d = str(r["descr"])
+  if regex_find("^(роман|повесть|поэма|пьеса|стихотворение|картина|рассказ|книга)", d) != "" { return r }
+  a = regex_find("(роману|роман|повести|поэме|пьесе|книге)( в стихах)? [А-ЯЁA-Z][^,;()]+$", d)
+  if a != "" { return {q: "", label: str(r["label"]), descr: a.replace("роману", "роман").replace("повести", "повесть").replace("поэме", "поэма").replace("пьесе", "пьеса").replace("книге", "книга")} }
+  }
+  return {}
+F3 m_author ctx:map -> map ; модуль мышления стадии reply: автор произведения из своей базы — связь «автор / создатель», иначе описание произведения («роман Льва Толстого (1869)»); ядро отказывало на слове «война»
+  w = F1(str(ctx.get_or("text", "")))
+  if w == "" { return {} }
+  path = rita_var() + "wikidata-ru.sqlite"
+  if !file_exists(path) { return {} }
+  g = db_open(path)
+  x = F2(g, w)
+  if !x.has("label") { return {} }
+  a = []
+  for r in db_query(g, "SELECT i.label FROM rel JOIN item i ON i.q = rel.o WHERE rel.q = ? AND rel.p IN ('author', 'creator') LIMIT 3", [str(x["q"])]) { a.push(str(r["label"])) }
+  if a.len > 0 { return {reply: "«" + str(x["label"]) + "» — автор: " + a.join(", ") + ". " + str(x["descr"]).slice(0, 1).upper() + str(x["descr"]).slice(1, str(x["descr"]).len) + ".", note: "автор"} }
+  return {reply: "«" + str(x["label"]) + "» — " + str(x["descr"]) + ".", note: "автор из описания"}

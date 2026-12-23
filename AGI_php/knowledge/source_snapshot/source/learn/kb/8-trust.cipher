@@ -1,0 +1,119 @@
+@ kb_trust.php
+F1 tr_cap w:str -> str ; слово с заглавной (названия в офлайн-базе пишутся по-разному)
+  if w == "" { return w }
+  return w.slice(0, 1).upper() + w.slice(1, w.len)
+T F1("кошка") = "Кошка"
+F2 tr_head d:any id:str -> str ; название понятия картины мира
+  r = db_query(d, "SELECT head FROM rita_concept WHERE id = ? LIMIT 1", [id])
+  if r.len == 0 { return "" }
+  return str(r[0]["head"])
+F3 tr_self db:str wd:str limit:int -> str ; самопроверка своих непроверенных связей (уровень 0 → 1), по образцу самосогласованности и маскированного вывода моделей: противоречие — остаётся 0 с пометкой (первым на проверку); совпадает с опровергнутым — −1 (отрицательный пример); выводится другим путём через подтверждённые связи, из рода или есть во втором источнике (Викиданные) — 1
+  d = db_open(db)
+  g = db_open(wd)
+  hasg = file_exists(wd)
+  db_exec(d, "CREATE TABLE IF NOT EXISTS rita_trust_refuted (tbl TEXT NOT NULL, k TEXT NOT NULL, row TEXT NOT NULL, note TEXT NOT NULL, at TEXT NOT NULL, PRIMARY KEY (tbl, k))", [])
+  n1 = 0
+  nc = 0
+  nn = 0
+  seen = 0
+  for r in db_query(d, "SELECT rowid AS id, subj, rel, obj, COALESCE(polarity, '+') AS pol FROM rita_relation WHERE COALESCE(trust_level, 0) = 0 AND COALESCE(trust_note, '') = '' LIMIT ?", [limit]) {
+  seen = seen + 1
+  id = int(r["id"])
+  s = str(r["subj"])
+  rl = str(r["rel"])
+  o = str(r["obj"])
+  pol = str(r["pol"])
+  lvl = 0
+  note = ""
+  if db_query(d, "SELECT 1 FROM rita_trust_refuted WHERE tbl = 'rita_relation' AND k = ? LIMIT 1", [s + "|" + rl + "|" + o + "|" + pol]).len > 0 {
+  lvl = -1
+  note = "совпадает с опровергнутым раньше"
+  }
+  if note == "" and db_query(d, "SELECT 1 FROM rita_relation WHERE subj = ? AND obj = ? AND rowid <> ? AND COALESCE(trust_level, 0) >= 0 AND ((rel = ? AND COALESCE(polarity, '+') <> ?) OR (rel = 'can' AND ? = 'cannot') OR (rel = 'cannot' AND ? = 'can')) LIMIT 1", [s, o, id, rl, pol, rl, rl]).len > 0 { note = "противоречие с другой связью того же предмета" }
+  if note == "" and (rl == "is_a" or rl == "part_of" or rl == "located_in") {
+  x = db_query(d, "SELECT a.obj AS via FROM rita_relation a JOIN rita_relation b ON b.subj = a.obj WHERE a.subj = ? AND a.rel = ? AND b.rel = ? AND b.obj = ? AND a.obj <> ? AND COALESCE(a.trust_level, 0) >= 1 AND COALESCE(b.trust_level, 0) >= 1 LIMIT 1", [s, rl, rl, o, o])
+  if x.len > 0 {
+  lvl = 1
+  note = "выводится через " + tr_head(d, str(x[0]["via"]))
+  }
+  }
+  if note == "" and (rl == "can" or rl == "cannot" or rl == "has_part") {
+  x = db_query(d, "SELECT g.obj AS gen FROM rita_relation g JOIN rita_relation c ON c.subj = g.obj WHERE g.subj = ? AND g.rel = 'is_a' AND c.rel = ? AND c.obj = ? AND COALESCE(c.polarity, '+') = ? AND COALESCE(c.trust_level, 0) >= 1 LIMIT 1", [s, rl, o, pol])
+  if x.len > 0 {
+  lvl = 1
+  note = "выводится из рода: " + tr_head(d, str(x[0]["gen"]))
+  }
+  }
+  if note == "" and hasg {
+  hs = tr_head(d, s)
+  ho = tr_head(d, o)
+  ps = [rl]
+  if rl == "is_a" { ps = ["is_a", "subclass"] }
+  if hs != "" and ho != "" and pol == "+" {
+  if db_query(g, "SELECT 1 FROM item a JOIN rel r ON r.q = a.q JOIN item b ON b.q = r.o WHERE a.label IN (?, ?) AND b.label IN (?, ?) AND r.p IN (?, ?) LIMIT 1", [hs, F1(hs), ho, F1(ho), str(ps[0]), str(ps[ps.len - 1])]).len > 0 {
+  lvl = 1
+  note = "есть во втором источнике (Викиданные)"
+  }
+  }
+  }
+  if note == "" { note = "самопроверка: подтверждения не нашла" }
+  db_exec(d, "UPDATE rita_relation SET trust_level = ?, trust_note = ? WHERE rowid = ?", [lvl, note, id])
+  if lvl == 1 { n1 = n1 + 1 }
+  if lvl == -1 { nn = nn + 1 }
+  if note.index("противоречие") == 0 { nc = nc + 1 }
+  }
+  return "просмотрено " + str(seen) + ": подтверждено " + str(n1) + ", противоречий " + str(nc) + ", совпало с опровергнутым " + str(nn)
+F4 tr_put d:any q:str p:str v:str lvl:int note:str -> int ; одна пометка об объекте Викиданных (повтор не пишется)
+  db_exec(d, "INSERT OR IGNORE INTO rita_trust_wd (q, p, val, trust, note, at) VALUES (?, ?, ?, ?, ?, datetime('now'))", [q, p, v, lvl, note])
+  return 1
+F5 tr_wd db:str wd:str limit:int -> str ; исследование Викиданных самой Ритой (как фильтры качества данных при обучении моделей): правила правдоподобия — смерть раньше рождения, жизнь дольше 122 лет (кроме дат с точностью до века и полувека: 100, 1000, -500 — так Викиданные пишут «I век»; урок первой проверки старшим, E-229m), даты в будущем, население и высоты вне пределов Земли, круг «род рода»; сверка страны со вторым источником (entities): совпало — подтверждено, разошлось — сомнение (уровень 0, на проверку)
+  if !file_exists(wd) { return "нет офлайн-базы" }
+  d = db_open(db)
+  g = db_open(wd)
+  now = int(now_parts()[3])
+  bad = 0
+  for r in db_query(g, "SELECT a.q AS q, a.y AS b, x.y AS e FROM yr a JOIN yr x ON x.q = a.q AND x.p = 'died' WHERE a.p = 'born' AND (x.y < a.y OR x.y - a.y > 122) AND a.y % 50 <> 0 AND x.y % 50 <> 0 LIMIT ?", [limit]) {
+  w = "смерть раньше рождения"
+  if int(r["e"]) >= int(r["b"]) { w = "прожил больше 122 лет" }
+  bad = bad + tr_put(d, str(r["q"]), "died", str(r["e"]), 0, w + ": " + str(r["b"]) + "–" + str(r["e"]))
+  }
+  for r in db_query(g, "SELECT q, p, y FROM yr WHERE p IN ('born', 'died', 'founded', 'discovered') AND y > ? LIMIT ?", [now, limit]) { bad = bad + tr_put(d, str(r["q"]), str(r["p"]), str(r["y"]), 0, "дата в будущем") }
+  for r in db_query(g, "SELECT q, p, v FROM num WHERE (p = 'population' AND (v < 0 OR v > 12000000000)) OR (p = 'elevation' AND (v > 8849 OR v < -11034)) OR (p IN ('area', 'mass', 'length', 'diameter') AND v <= 0) LIMIT ?", [limit]) { bad = bad + tr_put(d, str(r["q"]), str(r["p"]), str(r["v"]), 0, "вне пределов правдоподобия") }
+  for r in db_query(g, "SELECT r1.q AS q, r1.o AS o FROM rel r1 JOIN rel r2 ON r2.q = r1.o AND r2.o = r1.q AND r2.p IN ('is_a', 'subclass') WHERE r1.p IN ('is_a', 'subclass') AND r1.q <> r1.o LIMIT ?", [limit]) { bad = bad + tr_put(d, str(r["q"]), "is_a", str(r["o"]), 0, "круг: род рода — он сам") }
+  ok = 0
+  diff = 0
+  ep = rita_var() + "entities.sqlite"
+  if file_exists(ep) {
+  e = db_open(ep)
+  done = int(db_query(d, "SELECT COUNT(*) AS n FROM rita_trust_wd WHERE p = 'country'", [])[0]["n"])
+  for x in db_query(e, "SELECT label, country FROM entity WHERE country <> '' ORDER BY n DESC LIMIT ? OFFSET ?", [limit, done]) {
+  it = db_query(g, "SELECT q FROM item WHERE label = ? LIMIT 1", [str(x["label"])])
+  if it.len > 0 {
+  q = str(it[0]["q"])
+  cs = []
+  for c in db_query(g, "SELECT i.label FROM rel JOIN item i ON i.q = rel.o WHERE rel.q = ? AND rel.p = 'country'", [q]) { cs.push(str(c["label"])) }
+  if cs.len > 0 {
+  if cs.join("|").index(str(x["country"])) >= 0 {
+  ok = ok + tr_put(d, q, "country", str(x["country"]), 2, "подтверждено вторым источником (entities)")
+  } else { diff = diff + tr_put(d, q, "country", cs.join(", "), 0, "расхождение: во втором источнике — " + str(x["country"])) }
+  } else { tr_put(d, q, "country", "", 2, "во втором источнике страна есть, в Викиданных нет") }
+  } else { tr_put(d, "label:" + str(x["label"]), "country", str(x["country"]), 2, "нет в офлайн-базе") }
+  }
+  }
+  return "сомнительных " + str(bad) + "; страна: подтверждено " + str(ok) + ", расхождений " + str(diff)
+F6 tr_calib db:str -> str ; калибровка самопроверки (как проверка калибровки уверенности моделей): точность уровня 1 по контрольным строкам, проверенным старшим ИИ, — по способам; способ с точностью ниже 0,9 теряет право поднимать до 1
+  d = db_open(db)
+  out = []
+  for r in db_query(d, "SELECT src, checked, wrong, self_ok, self_wrong FROM rita_trust_method ORDER BY checked DESC", []) {
+  c = int(r["checked"])
+  w = int(r["wrong"])
+  so = int(r["self_ok"])
+  sw = int(r["self_wrong"])
+  p = "—"
+  if c > 0 { p = str(round((1.0 - float(w) / float(c)) * 100.0)) + "%" }
+  ps = "—"
+  if so + sw > 0 { ps = str(round(float(so) / float(so + sw) * 100.0)) + "%" }
+  out.push(str(r["src"]) + ": проверено " + str(c) + ", верно " + p + "; самопроверка верна " + ps)
+  }
+  if out.len == 0 { return "проверок старшим ещё не было" }
+  return out.join("\n")
