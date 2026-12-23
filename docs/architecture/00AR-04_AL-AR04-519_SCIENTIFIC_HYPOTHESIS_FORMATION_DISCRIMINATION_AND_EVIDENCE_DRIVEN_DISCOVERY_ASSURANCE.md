@@ -421,3 +421,8 @@ AL-525 may propose patterns, candidate rules and unresolved questions from linke
 ## AL-526 interface — scientific goals and experiment requests
 
 AL-526 may create epistemic goals and propose experiment-related subgoals. AL-519 retains hypothesis lifecycle, discriminating-test design and scientific experiment orchestration. A plan can request an experiment but cannot authorize or execute it. Test results return with provenance and uncertainty before a plan assumption is updated.
+
+
+## AL-526 interface — scientific goals and experiment requests
+
+AL-526 may create epistemic goals and propose experiment-related subgoals. AL-519 retains hypothesis lifecycle, discriminating-test design and scientific experiment orchestration. A plan can request an experiment but cannot authorize or execute it. Test results return with provenance and uncertainty before a plan assumption is updated.
