@@ -19,7 +19,7 @@ The central question is not simply “what should I learn?” but:
 - Does the improvement transfer to new tasks and remain after a delay?
 - What evidence justifies changing the shared strategy knowledge?
 
-AL-447 regulates learning episodes and proposes improvements to learning strategies. It does not become a second learner, independent mind, self-modifying agent, parallel memory or duplicate strategy database. All activity remains inside the unified AL-073 Cognitive Identity and canonical knowledge architecture.
+AL-447 regulates learning episodes and proposes improvements to learning strategies. It does not become a second learner, independent mind, self-modifying agent, parallel memory or duplicate strategy database. All activity remains inside the unified AL-073 Cognitive Identity and canonical knowledge architecture: there is one mind and one learning-to-learn capability within it, not a second learner or competing cognitive system. AL-447 creates no duplicate canonical strategy database, learning memory, curriculum store or independent learner profile; it references canonical records and emits governed episode artifacts.
 
 ## 2. Scope and non-scope
 
