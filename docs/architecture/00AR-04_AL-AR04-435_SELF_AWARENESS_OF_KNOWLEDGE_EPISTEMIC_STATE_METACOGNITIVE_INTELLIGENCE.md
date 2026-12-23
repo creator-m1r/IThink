@@ -312,3 +312,8 @@ AL-435 retains epistemic-state authority. AL-523 distinguishes what was observed
 ## AL-524 interface — knowing what is not known and whether to ask
 
 AL-524 operationalizes selected information gaps and decides whether to retrieve, observe, ask the user or accept residual uncertainty. AL-435 retains epistemic-state authority. The controller must not infer sensitive facts merely to avoid clarification, and must not equate absence from memory with falsity.
+
+
+## AL-525 interface — metacognitive awareness of memory limits
+
+AL-525 provides AL-435 with retrieval failures, uncertain traces, competing memories, reconstruction labels, stale procedures and unresolved provenance. AL-435 retains epistemic-state authority. The system must be able to state that it does not remember, distinguish a missing trace from a false event, and avoid presenting a reconstruction as exact recall.
