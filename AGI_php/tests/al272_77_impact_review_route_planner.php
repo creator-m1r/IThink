@@ -141,4 +141,24 @@ try {
 }
 al27277Check($emptyCompetencyRejected,'direct competency resolution rejects an empty requirement list');
 
-echo "AL-272-77 ImpactReviewRoutePlanner: PASS (18 assertions)\n";
+$unverifiedAssessment=$assessment;
+$unverifiedAssessment['verified_dossiers'][0]['status']='EXACT_REVISION_UNRESOLVED';
+$unverifiedRejected=false;
+try {
+    $planner->plan($unverifiedAssessment,$owners,$competencies);
+} catch(InvalidArgumentException) {
+    $unverifiedRejected=true;
+}
+al27277Check($unverifiedRejected,'unverified DID cannot enter review routing');
+
+$wrongScientificState=$assessment;
+$wrongScientificState['scientific_validation']='PERFORMED';
+$scientificStateRejected=false;
+try {
+    $planner->plan($wrongScientificState,$owners,$competencies);
+} catch(InvalidArgumentException) {
+    $scientificStateRejected=true;
+}
+al27277Check($scientificStateRejected,'planner accepts only dependency assessment without scientific truth evaluation');
+
+echo "AL-272-77 ImpactReviewRoutePlanner: PASS (20 assertions)\n";
