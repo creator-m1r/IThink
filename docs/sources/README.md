@@ -173,3 +173,5 @@
 - [84_OFF_POLICY_EVALUATION_COMPARATIVE_POLICY_EVIDENCE_EXTERNAL_VALIDATION_AND_GENERALIZATION_LIMITS.md](84_OFF_POLICY_EVALUATION_COMPARATIVE_POLICY_EVIDENCE_EXTERNAL_VALIDATION_AND_GENERALIZATION_LIMITS.md) — off-policy evaluation, behavior/target policy mismatch, support and confounding limits, adaptive policy selection, multiple comparisons, holdout independence, external validation and target-specific generalization (AL-AR04-385).
 
 - [85_EVIDENCE_TO_DECISION_GOVERNANCE_HUMAN_OVERSIGHT_AND_DEPLOYMENT_LIFECYCLE.md](85_EVIDENCE_TO_DECISION_GOVERNANCE_HUMAN_OVERSIGHT_AND_DEPLOYMENT_LIFECYCLE.md) — evidence-to-decision governance, human oversight vs operational control, residual-risk ownership, enforceable deployment guardrails, incident response and post-deployment audit (AL-AR04-386).
+
+- [86_TEMPORAL_CREDIT_ASSIGNMENT_CAUSAL_EXPERIENCE_LEARNING_AND_PERFORMATIVE_FEEDBACK.md](86_TEMPORAL_CREDIT_ASSIGNMENT_CAUSAL_EXPERIENCE_LEARNING_AND_PERFORMATIVE_FEEDBACK.md) — temporal credit assignment, causal learning from intervention and dynamics, replay, selective labels and model-induced feedback loops (AL-AR04-387).
