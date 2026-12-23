@@ -412,3 +412,8 @@ AL-526 uses AL-522 causal/action-effect semantics to estimate consequences, depe
 ## AL-527 interface — causal consequence and counterfactual semantics
 
 AL-527 uses AL-522 for causal mechanism, intervention and counterfactual interpretation. Predicted effects are conditional on model assumptions. Counterfactual alternatives are not reported as events, and decision analysis does not itself identify causal effects.
+
+
+## AL-528 interface — causal error attribution
+
+AL-528 delegates causal mechanism, intervention and counterfactual semantics to AL-522. Error recurrence, temporal order and correlation do not establish root cause. Candidate causal lessons require mechanism and identification evidence appropriate to their domain; counterfactual reconstructions remain hypothetical.
