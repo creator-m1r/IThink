@@ -1112,3 +1112,13 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - AL-250 сохраняет ownership transferability estimator meta-evaluation; AL-272-39 — научную валидацию; AL-329 — мониторинг деградации; AL-330 — управляемое изменение знания/модели; Memory Core — каноническое хранение.
 - Research 30: `docs/sources/30_CAPABILITY_CENTRIC_EVALUATION_CONTINUAL_LEARNING_RETENTION_AND_MEASUREMENT_COMPARABILITY.md`.
 - EXP-242: NOT_STARTED. Реализация, fixtures, тесты, benchmark и независимая валидация не заявляются. GitHub Actions/CI не запускались.
+
+## AL-AR04-332 — межалгоритмическая координация учебных эпизодов и типизированные handoff
+
+- Спецификация: `docs/architecture/00AR-04_AL-AR04-332_LEARNING_EPISODE_INTEROPERABILITY_TYPED_HANDOFFS_AND_LIFECYCLE_CONSISTENCY_GOVERNANCE.md`.
+- 36 алгоритмов AL332.01–AL332.36; 44 инварианта INV332-01–INV332-44; 84 сценария T243-001–T243-084 в EXP-243; 10 логических структур данных.
+- AL-332 — read-only интеграционный слой: correlation, typed contract conformance, lineage-gap detection and cross-owner reconciliation. Он не владеет собственным TeachingEpisode, session/event ledger, dispatch, retry, cancellation, consent registry, practice record или evidence store.
+- Проверенная карта владельцев: AL-104 — TeachingEpisode/consent/pedagogical stop; AL-200 — TeachingKnowledgePacket; AL-201 — learner diagnosis; AL-214 — LearningTrajectoryRecord/route; AL-019 — Skill/PracticeSession/ExecutionTrace/SkillEvidence; AL-216 — human retrieval/self-explanation; AL-023 — internal IThink memory retrieval/spacing; AL-235 — StrategyComposition; AL-230 — learner strategy experiments; AL-331 — evaluation manifests/receipts; AL-028 — dispatch/retry/pause/cancel; AL-073 — CognitiveTask/WorkingState; AL-074 — event/episode persistence and transactions; AL-050 — provenance/evidence lifecycle.
+- Важная граница: AL-332 не создаёт доменные IDs, не диспетчеризует действия, не управляет паузой/отменой, не меняет расписание, не сохраняет отдельные события и не интерпретирует компетентность. Недостающие связи остаются unresolved до подтверждения владельцами.
+- Research 31: `docs/sources/31_CONTEXT_DEPENDENT_PRACTICE_TEMPORAL_DISTRIBUTION_AND_LEARNING_SEQUENCE_MODERATORS.md`.
+- EXP-243: 84 сценария, NOT_STARTED. EXP-244 — документальный аудит контрактов: спецификации прочитаны, ownership corrections внесены; owner/API confirmation PENDING. Runtime/SQL inspection NOT_PERFORMED; fixtures/tests/benchmarks NOT_RUN. GitHub Actions/CI не запускались.
