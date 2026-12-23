@@ -57,6 +57,7 @@
 | [38_INTUITIVE_PHYSICS_CONTACT_MECHANICS_UNITS.md](38_INTUITIVE_PHYSICS_CONTACT_MECHANICS_UNITS.md) | intuitive physics, contact mechanics, physical quantities/units, mechanism interaction and solver limitations; AL-AR04-450 |
 | [39_MATERIALS_STRUCTURE_PROPERTY_TRANSFORMATIONS.md](39_MATERIALS_STRUCTURE_PROPERTY_TRANSFORMATIONS.md) | materials science, composition/structure/property relations, phases, reactions, diffusion, characterization and uncertainty; AL-AR04-451 |
 | [40_ENERGY_THERMODYNAMICS_HEAT_TRANSFER_EXERGY.md](40_ENERGY_THERMODYNAMICS_HEAT_TRANSFER_EXERGY.md) | thermodynamics, first/second laws, system boundaries, heat transfer, entropy, exergy, energy balances and sign conventions; AL-AR04-452 |
+| [41_ELECTROMAGNETIC_FIELDS_MATERIALS_MEASUREMENT.md](41_ELECTROMAGNETIC_FIELDS_MATERIALS_MEASUREMENT.md) | Maxwell equations, charge continuity, induction, electromagnetic energy, waves, radiation, dielectric metrology and material response; AL-AR04-453 |
 
 
 - [Принцип преобразования исторического опыта человечества в проверяемые созидательные знания](../principles/HUMANITY_KNOWLEDGE_CONVERSION_PRINCIPLE.md) — обязательная трассировка источника, метода и гражданского применения; оценка риска, доказательств, контрпримеров и независимая валидация.
