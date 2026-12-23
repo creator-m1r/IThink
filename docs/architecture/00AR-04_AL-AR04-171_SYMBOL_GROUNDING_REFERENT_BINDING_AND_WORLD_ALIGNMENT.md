@@ -877,3 +877,8 @@ W3C. *PROV-O: The PROV Ontology*. W3C Recommendation, 30 April 2013. https://www
 ## AL-512 interface contract — reality correspondence qualification
 
 AL-171 remains the sole owner of symbol/sense/referent grounding, grounding anchors, reference resolution and grounding status. AL-512 consumes exact AL-171 receipts and qualifies which claim-to-target correspondence relation and evidence route are admissible for the declared claim class. AL-512 must not repeat referent resolution, create a second grounding status ladder or infer grounding from multimodal agreement alone.
+
+
+## AL-513 interface contract — cross-representation identity and invariance
+
+AL-171 remains owner of symbol/sense/referent grounding and reference binding. AL-513 consumes exact grounding receipts when comparing text, diagrams, models and physical referents. It adds a scoped cross-representation correspondence assessment only; it does not resolve references, create grounding anchors or replace AL-171's uncertainty/abstention semantics.
