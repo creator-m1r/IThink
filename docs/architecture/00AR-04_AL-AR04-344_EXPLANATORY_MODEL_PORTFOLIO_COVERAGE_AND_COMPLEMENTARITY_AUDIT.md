@@ -550,7 +550,6 @@ Verdict не является рейтингом истины, качества 
 - **INV344-42:** Audit verdict не повышает epistemic status модели.
 - **INV344-43:** Portfolio map не становится второй canonical model registry.
 - **INV344-44:** Детерминированный повтор на одинаковых snapshots/taxonomy/rules даёт идентичный результат.
-- **INV344-45:** Полнота покрытия оценивается только относительно declared scope и аспектов.
 
 ## 11. Временные read-only проекции
 
