@@ -260,7 +260,7 @@ Detect changes in material, process, geometry, loading, environment, flaw state,
 ### AL410.36 — Emit failure-resistance evidence dossier
 Produce read-only per-mode/per-limit-state claim maps, applicability, conflicts, gaps, unknowns, owner referrals and explicit non-authorization.
 
-## 8. Invariants INV410-01–INV410-44
+## 8. Invariants INV410-01–INV410-45
 
 01. **INV410-01:** Failure mode, physical mechanism, damage state, limit state, consequence class and decision are separate typed entities.
 02. **INV410-02:** Every claim is pinned to an exact physical asset, configuration epoch, region and intended use.
@@ -356,6 +356,23 @@ Each projection is assessment-epoch-bound, reproducible from source receipts, an
 - `NOT_ASSESSABLE` — subject, basis or evidence is too incomplete for a scoped verdict.
 
 Verdicts are evidence-integrity judgments only. They are not fitness-for-service, fracture-control approval, design acceptance, certification, allowable-load determinations or permission to operate.
+
+### Additional specialized verdict tokens
+
+- `FAILURE_CONCEPTS_COLLAPSED` — failure mode, mechanism, damage or limit state are conflated.
+- `FAILURE_TAXONOMY_MAPPING_LOSS` — mapping omits or distorts the source-native taxonomy term.
+- `EVIDENCE_ABSENCE_MISINTERPRETED` — missing record is treated as proof that an event/control did not exist.
+- `RESISTANCE_PROPERTY_CONFLATION` — distinct strength, stiffness, toughness, ductility or related properties are conflated.
+- `LIMIT_STATE_LOAD_BASIS_INCOMPLETE` — criterion is not linked to its governing load/combination basis.
+- `FRACTURE_CONCEPT_MISMATCH` — plastic collapse, tearing, toughness or unstable fracture are incorrectly substituted.
+- `STABILITY_COVERAGE_INCOMPLETE` — instability claim lacks the required mode-specific evidence.
+- `CREEP_EVIDENCE_OUT_OF_SCOPE` — time-dependent claim lacks applicable material/exposure evidence.
+- `CORROSION_MORPHOLOGY_LOSS` — distinct corrosion morphologies were collapsed without justification.
+- `MATERIAL_DOMAIN_MISMATCH` — material evidence was transferred across incompatible material classes.
+- `LEAK_BEFORE_BREAK_EVIDENCE_INCOMPLETE` — leak path or detectability evidence is missing.
+- `PROOF_TEST_CLAIM_OVERREACH` — proof-test result is generalized beyond its demonstrated scope.
+- `DAMAGE_HISTORY_ERASURE` — repair or record transformation erased original damage history.
+- `CONSERVATISM_BASIS_UNSUPPORTED` — conservatism is asserted without an explicit, traceable basis.
 
 ## 11. Research dossier 109
 
