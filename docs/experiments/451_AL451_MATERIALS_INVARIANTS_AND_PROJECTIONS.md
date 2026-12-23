@@ -66,9 +66,7 @@ Companion to [AL-AR04-451](../architecture/00AR-04_AL-AR04-451_MATERIALS_SUBSTAN
 60. AL-417 authorizes chemical handling, synthesis, sampling, heat treatment and industrial intervention.
 61. Material model output does not authorize physical or chemical action.
 62. Qualified personnel and applicable standards remain necessary for testing and certification.
-63. All validation scenarios remain NOT_STARTED until actually executed.
-64. CI and GitHub Actions are not required or implied by this specification.
-65. Every material explanation preserves sample, method, model, condition and applicability lineage.
+63. All validation scenarios remain NOT_STARTED until actually executed; every material explanation preserves sample, method, model, condition and applicability lineage; CI and GitHub Actions are not required or implied by this specification.
 
 ## 10 read-only projections
 
