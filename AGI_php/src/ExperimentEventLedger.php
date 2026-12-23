@@ -44,6 +44,7 @@ final class ExperimentEventLedger
         'REPLICATION_LINKED',
         'DATA_WITHDRAWAL_RECORDED',
         'REVIEW_DECISION_RECORDED',
+        'RECOVERY_MANIFEST_REGISTERED',
     ];
 
     public function __construct(private readonly PDO $pdo)
