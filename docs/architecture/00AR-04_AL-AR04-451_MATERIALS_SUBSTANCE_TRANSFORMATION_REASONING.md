@@ -195,127 +195,123 @@ Represent atomic/molecular arrangement, bonding, crystal/amorphous state, grains
 
 Record temperature, pressure, atmosphere, humidity, strain, radiation, thermal history, cooling rate, deformation, curing, deposition, heat treatment, aging and prior service exposure. Do not treat nominal grade as a complete state description.
 
-### AL451.07 — Resolve properties with conditions and uncertainty
+### AL451.07 — Resolve material properties, conditions and semantic identity
 
-Bind mechanical, thermal, electrical, magnetic, optical, chemical, transport and surface properties to composition, structure, direction, temperature, pressure, rate, environment, test method and uncertainty.
+Bind mechanical, thermal, electrical, magnetic, optical, chemical, transport and surface properties to composition, structure, direction, temperature, pressure, rate, environment, test method and uncertainty. Distinguish substance, chemical species, thermodynamic phase, engineering material, manufactured material state, coating, composite architecture and finished product. A phase name does not uniquely identify a commercial material grade; a property value is not a universal constant detached from specimen and method.
 
-### AL451.08 — Distinguish substance, phase, material and product
-
-Keep chemical species, thermodynamic phase, engineering material, manufactured material state, coating, composite architecture and finished product distinct. A phase name does not uniquely identify a commercial material grade.
-
-### AL451.09 — Classify physical and chemical transformations
+### AL451.08 — Classify physical and chemical transformations
 
 Distinguish physical change, chemical reaction, phase transition, diffusion, dissolution, precipitation, adsorption, desorption, crystallization, polymerization, curing, sintering, oxidation, reduction and mechanical microstructure evolution.
 
-### AL451.10 — Represent phase identity and coexistence
+### AL451.09 — Represent phase identity and coexistence
 
 Represent phases by composition, structure, order, state variables, stability range, interfaces and measurement evidence. Permit multiphase coexistence and metastable states; do not assume one homogeneous phase.
 
-### AL451.11 — Reason about phase diagrams and thermodynamic stability
+### AL451.10 — Reason about phase diagrams and thermodynamic stability
 
 Interpret phase diagrams only with composition, pressure, temperature, equilibrium assumptions, database/model version and uncertainty. Distinguish equilibrium phase stability from kinetic accessibility and observed metastability.
 
-### AL451.12 — Analyze phase transitions and transformation pathways
+### AL451.11 — Analyze phase transitions and transformation pathways
 
 Represent transition conditions, nucleation, growth, diffusionless/diffusional pathways, hysteresis, latent heat, interface motion and competing phases. Separate equilibrium transition points from process-dependent onset and completion.
 
-### AL451.13 — Analyze chemical reactions and stoichiometry
+### AL451.12 — Analyze chemical reactions and stoichiometry
 
 Represent reactants, products, intermediates, balanced equations, reaction extent, limiting reagents, yields, selectivity and side reactions. Preserve reaction conditions and distinguish proposed mechanism from net reaction.
 
-### AL451.14 — Analyze reaction kinetics and rate limitations
+### AL451.13 — Analyze reaction kinetics and rate limitations
 
 Represent rate laws, order, activation parameters, catalysts, transport limitation, surface control, induction, inhibition and temperature dependence. Do not infer a mechanism solely from a fitted empirical rate law.
 
-### AL451.15 — Analyze diffusion and mass transport
+### AL451.14 — Analyze diffusion and mass transport
 
 Represent species, concentration/activity gradients, diffusivity, chemical/interdiffusion, vacancies, interfaces, grain boundaries, pores, convection and transport boundary conditions. Distinguish bulk diffusion from surface and interface transport.
 
-### AL451.16 — Analyze heat and coupled transport
+### AL451.15 — Analyze heat and coupled transport
 
 Represent heat capacity, conductivity, latent heat, thermal gradients, expansion, heat generation, heat flux and coupled mass/charge transport when supported. Preserve anisotropy, temperature dependence and boundary conditions.
 
-### AL451.17 — Analyze dissolution, mixing and solution behavior
+### AL451.16 — Analyze dissolution, mixing and solution behavior
 
 Represent solvent/solute identity, concentration basis, activity, saturation, solubility, mixing, miscibility, precipitation and solvent/environment conditions. Distinguish dissolution from chemical reaction and physical dispersion.
 
-### AL451.18 — Analyze oxidation, corrosion and environmental attack
+### AL451.17 — Analyze oxidation, corrosion and environmental attack
 
 Represent electrochemical/chemical environment, species, potential, pH, temperature, humidity, flow, deposits, passivation, localized/general attack and time exposure. Preserve competing mechanisms and evidence requirements.
 
-### AL451.19 — Analyze wear, aging and material degradation
+### AL451.18 — Analyze wear, aging and material degradation
 
 Represent fatigue-assisted wear, abrasion, adhesion, erosion, creep, stress corrosion, embrittlement, swelling, UV/radiation damage, hydrolysis, oxidation and biological degradation as distinct candidates with exposure history.
 
-### AL451.20 — Analyze polymers, curing and molecular-network change
+### AL451.19 — Analyze polymers, curing and molecular-network change
 
 Represent molecular weight distribution, chain architecture, crosslink density, crystallinity, glass transition, melting, curing, degradation and viscoelastic state. Avoid treating polymer grade as a single invariant property set.
 
-### AL451.21 — Analyze composites, interfaces and anisotropy
+### AL451.20 — Analyze composites, interfaces and anisotropy
 
 Represent matrix, reinforcement, orientation, volume fraction, interfaces, adhesion, porosity, delamination and scale-dependent properties. Preserve directional response and constituent/interface uncertainty.
 
-### AL451.22 — Analyze powders, porous media and granular materials
+### AL451.21 — Analyze powders, porous media and granular materials
 
 Represent particle-size distribution, morphology, packing, pore network, surface area, moisture, flowability, sintering and compaction history. Distinguish particle properties from bulk aggregate properties.
 
-### AL451.23 — Infer material identity and structure from measurements
+### AL451.22 — Infer material identity and structure from measurements
 
 Combine spectroscopy, diffraction, microscopy, thermal analysis, chromatography, electrochemical tests, mechanical tests and provenance to construct candidate identity/structure hypotheses. Preserve method-specific detection limits and ambiguity.
 
-### AL451.24 — Separate observation, measurement and material hypothesis
+### AL451.23 — Separate observation, measurement and material hypothesis
 
 Maintain distinct records for raw signals, calibrated measurements, derived features, composition estimates, phase assignments, structural interpretations, fitted parameters and causal explanations. Never turn a classifier label into verified composition.
 
-### AL451.25 — Select characterization and analytical methods
+### AL451.24 — Select characterization and analytical methods
 
 Select candidate methods based on question, sample state, spatial/temporal resolution, destructive/non-destructive constraints, sensitivity, detection limit, calibration, sample preparation and uncertainty. State method blind spots.
 
-### AL451.26 — Select model fidelity for materials reasoning
+### AL451.25 — Select model fidelity for materials reasoning
 
 Choose among qualitative chemistry/material rules, thermodynamic databases, CALPHAD, kinetic models, diffusion/reaction equations, molecular simulation, atomistic calculations, continuum models and empirical correlations according to scope, evidence and cost.
 
-### AL451.27 — Check model domain, assumptions and data provenance
+### AL451.26 — Check model domain, assumptions and data provenance
 
 Check equilibrium, ideality, homogeneity, isotropy, dilute-solution, constant-property, local-equilibrium, continuum and closed-system assumptions. Record database, parameter, software, composition range and model version.
 
-### AL451.28 — Reconcile composition, structure, process and properties
+### AL451.27 — Reconcile composition, structure, process and properties
 
 Construct traceable candidate relationships from composition and processing through structure/state to properties and performance. Separate correlation, mechanistic hypothesis and validated causal process relation.
 
-### AL451.29 — Analyze manufacturing process effects
+### AL451.28 — Analyze manufacturing process effects
 
 Represent casting, forming, machining, welding, additive manufacturing, heat treatment, coating, sintering, polymer processing and surface treatment as process histories with spatial gradients, defects and uncertainty.
 
-### AL451.30 — Analyze material compatibility and interfaces
+### AL451.29 — Analyze material compatibility and interfaces
 
 Evaluate candidate chemical, thermal, galvanic, diffusion, adhesion, swelling and mechanical compatibility among materials, coatings, fluids and environments. Preserve service conditions and interface-specific evidence.
 
-### AL451.31 — Compare material behavior against service requirements
+### AL451.30 — Compare material behavior against service requirements
 
 Compare measured/estimated properties and degradation states with load, temperature, chemical environment, lifetime, tolerances, regulatory constraints and required reliability. Separate nominal suitability from validated service performance.
 
-### AL451.32 — Diagnose transformation and degradation discrepancies
+### AL451.31 — Diagnose transformation and degradation discrepancies
 
 Classify disagreement among predicted and observed material state into composition error, sample heterogeneity, phase assignment error, process history gap, kinetic limitation, transport effect, measurement artifact, model inadequacy or unmodeled coupling.
 
-### AL451.33 — Design discriminating characterization and experiments
+### AL451.32 — Design discriminating characterization and experiments
 
 Propose measurements and controlled experiments that distinguish competing composition, phase, reaction, diffusion, corrosion or degradation hypotheses. Specify sampling, controls, calibration, safety, destructive status and AL-429 review.
 
-### AL451.34 — Learn reusable materials relations with bounded transfer
+### AL451.33 — Learn reusable materials relations with bounded transfer
 
 Extract candidate structure-property-process relations, phase/kinetic patterns and degradation signatures from validated episodes. Preserve material family, composition, scale, processing, environment and negative transfer.
 
-### AL451.35 — Explain a material state or transformation with evidence
+### AL451.34 — Explain a material state or transformation with evidence
 
 Produce a traceable explanation connecting sample identity, composition, structure, phases, state, processing, environment, transformations, properties, measurements, model assumptions, uncertainty and alternatives.
 
-### AL451.36 — Route canonical updates and enforce chemical/process safety
+### AL451.35 — Route canonical updates and enforce chemical/process safety
 
 Prepare candidate knowledge updates for AL-423/AL-413 and belief revision through AL-443. Chemical handling, synthesis, heat treatment, corrosion tests, biological processing and industrial interventions require AL-417 authorization, safety controls and qualified domain review.
 
-### AL451.37 — Audit reproducibility and close the episode
+### AL451.36 — Audit reproducibility and close the episode
 
 Record sample lineage, preparation, composition, methods, calibration, raw data, environment, model/database versions, process history, uncertainty, reviewer decisions, applicability and unresolved questions. Close only the declared scope.
 
