@@ -252,7 +252,7 @@ Supply AL-415/AL-416 with traceable relevant episodes, differences, uncertainty 
 ### AL418.36 — Audit consolidation and temporal-model evolution
 Track every transformation, merge, split, abstraction, correction, retrieval and projection update with version, actor, inputs and reproducible rule.
 
-## 13. Invariants INV418-01–INV418-50
+## 13. Invariants INV418-01–INV418-51
 
 1. **INV418-01:** Every episode has a stable identifier distinct from the identifiers of its constituent events.
 2. **INV418-02:** An episode's inclusion criteria, temporal scope and closure status are explicit.

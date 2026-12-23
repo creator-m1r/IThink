@@ -1952,7 +1952,7 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 ## AL-AR04-418 — Episodic Memory, Experience Consolidation & Temporal World-Model Evolution
 
 - Architecture: `docs/architecture/00AR-04_AL-AR04-418_EPISODIC_MEMORY_EXPERIENCE_CONSOLIDATION_AND_TEMPORAL_WORLD_MODEL_EVOLUTION.md`.
-- 36 algorithms AL418.01–AL418.36; 50 invariants INV418-01–INV418-50; 10 transient read-only projections; EXP-331 contains 84 authored scenarios T331-001–T331-084.
+- 36 algorithms AL418.01–AL418.36; 51 invariants INV418-01–INV418-51; 10 transient read-only projections; EXP-331 contains 84 authored scenarios T331-001–T331-084.
 - Research dossier 117: episodic/semantic memory distinction, event segmentation, consolidation, memory-augmented language models and W3C PROV-O provenance.
 - Scope: episode capture/segmentation, immutable event traces, epistemic typing, consolidation candidates, retrieval, experience transfer, bitemporal world-model projections, correction and lifecycle governance.
 - Non-duplication: AL-417 supervises observations/feedback; AL-418 forms episodic memory and temporal projections; AL-413 governs promotion of knowledge; AL-415 reasons over retrieved evidence; AL-416 plans using applicability-checked experience.
