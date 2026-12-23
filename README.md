@@ -1461,3 +1461,12 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Не дублирует AL-237 (conflict/anomaly detection), AL-272-59 (conflict arbitration and paraconsistent query semantics), AL-352 (consolidation-fidelity audit), AL-335 (context compatibility), AL-339 (retrieval), AL-098 (concept/transfer applicability), AL-340 (claim lineage), AL-274 (response construction), AL-129 (branch merge), AL-130 (provenance/replay), AL-131 (belief revision) or AL-356 (execution). AL-368 не создаёт logic engine, conflict registry, context store, belief updater, query broker or action authority.
 - Research 67: `docs/sources/67_PARACONSISTENT_REASONING_TRUTH_MAINTENANCE_AND_CONTEXT_BOUNDED_INFERENCE.md`.
 - EXP-281: 84 scenarios, NOT_STARTED. Owner review NOT_STARTED; runtime API/schema inspection PARTIAL; implementation, fixtures, tests and independent validation не выполнены. GitHub Actions/CI не запускались.
+
+## AL-AR04-369 — Inference Path Coverage & Explanation Verifiability Audit
+
+- Спецификация: `docs/architecture/00AR-04_AL-AR04-369_INFERENCE_PATH_COVERAGE_AND_EXPLANATION_VERIFIABILITY_AUDIT.md`.
+- 36 алгоритмов AL369.01–AL369.36; 44 инварианта INV369-01–INV369-44; 10 transient read-only projections; EXP-282 содержит 84 сценария T282-001–T282-084.
+- AL-369 проверяет claim-level path coverage от источника/наблюдения через преобразования, inference, selection и output; классифицирует прямые записи, owner-derived связи, логическое следование в заданной системе правил, реконструкции и неизвестные участки; проверяет силу warrant, точность claim binding и возможность независимой проверки объяснения конкретным reviewer.
+- Не дублирует AL-130 (canonical trace/replay/forensic reconstruction/trace-based explanation), AL-336 (retrospective decision explanation fidelity), AL-340 (claim identity/status/provenance continuity), AL-274 (live response construction and claim binding), AL-356 (execution lifecycle conformance), AL-368 (query/context/logic assurance), AL-050/074 (evidence and provenance), AL-053/054 (evidence validation/synthesis) и causal/transfer owners. AL-369 не создаёт trace, provenance graph, explanation generator, replay, causal engine или global score.
+- Research 68: `docs/sources/68_PROVENANCE_EXPLANATION_FAITHFULNESS_AND_HUMAN_VERIFIABILITY.md`.
+- EXP-282: 84 scenarios, NOT_STARTED. Owner review NOT_STARTED; runtime API/schema inspection PARTIAL; implementation, fixtures, tests and independent validation не выполнены. GitHub Actions/CI не запускались.
