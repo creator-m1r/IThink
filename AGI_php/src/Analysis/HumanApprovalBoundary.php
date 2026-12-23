@@ -53,6 +53,11 @@ final class HumanApprovalBoundary
         }
         return [
             'status'=>'REVIEW_DISPATCH_APPROVED',
+            'obligation_id'=>$obligation['obligation_id'],
+            'target_object_ref'=>$obligation['target_object_ref'],
+            'target_content_hash'=>$obligation['target_content_hash'],
+            'review_type'=>$obligation['review_type'],
+            'reviewer_ref'=>$verified['reviewer_ref'],
             'approval_record_ref'=>$verified['approval_record_ref'],
             'signature_digest'=>$verified['signature_digest'],
             'review_dispatch_authorized'=>true,
