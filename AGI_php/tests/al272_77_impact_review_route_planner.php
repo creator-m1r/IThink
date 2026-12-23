@@ -119,6 +119,11 @@ $mixedTaxonomy=$competencies;
 $mixedTaxonomy['experimental-design']['taxonomy_version']='2.0.0';
 $mixedResult=$planner->plan($assessment,$owners,$mixedTaxonomy);
 al27277Check($mixedResult['counts']['blocked_proposals']===1,'mixed competency taxonomy versions block proposal readiness');
+al27277Check($mixedResult['obligations'][0]['obligation_id']!==$result['obligations'][0]['obligation_id'],'taxonomy registry changes produce a distinct obligation identity');
+$changedOwnerDirectory=$owners;
+$changedOwnerDirectory['owner-causal-lab']['authority_ref']='registry://owners/owner-causal-lab/revision-2';
+$changedOwnerPlan=$planner->plan($assessment,$changedOwnerDirectory,$competencies);
+al27277Check($changedOwnerPlan['routing_policy_digest']!==$result['routing_policy_digest'],'owner directory snapshot is pinned by a separate routing policy digest');
 
 $emptyCompetencyRejected=false;
 try {
@@ -128,4 +133,4 @@ try {
 }
 al27277Check($emptyCompetencyRejected,'direct competency resolution rejects an empty requirement list');
 
-echo "AL-272-77 ImpactReviewRoutePlanner: PASS (16 assertions)\n";
+echo "AL-272-77 ImpactReviewRoutePlanner: PASS (18 assertions)\n";
