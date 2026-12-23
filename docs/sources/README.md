@@ -430,3 +430,8 @@ Research index registration
 ## Research 211 — Runtime assurance, monitor trust, independence and safety evidence
 
 - [Research 211](211_RUNTIME_ASSURANCE_SAFETY_MONITOR_INDEPENDENCE_TRUST_EVIDENCE.md) — 10 NASA, IEC, NIST, FAA and functional-safety sources on runtime-assurance trust, input assurance, common-cause analysis, monitor implementation and OT constraints; AL-AR04-623.
+
+
+## Research 212 — Requirement-level runtime safety evidence closure
+
+- [Research 212](212_REQUIREMENT_RUNTIME_SAFETY_EVIDENCE_CLOSURE.md) — 10 CLESA, NASA, STPA, IEC, ISO, NIST, W3C PROV-O, GSN, assurance-case engineering and ModelPlex sources; AL-AR04-624.
