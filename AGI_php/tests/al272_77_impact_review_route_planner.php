@@ -100,6 +100,11 @@ $noDeclaration['verified_dossiers'][0]['review_routing_declaration']=['status'=>
 $noRoute=$planner->plan($noDeclaration,$owners,$competencies);
 al27277Check($noRoute['counts']['unroutable_dossiers']===1 && $noRoute['obligations']===[],'undeclared routing requirements are not guessed');
 
+$invalidDeclaration=$assessment;
+$invalidDeclaration['verified_dossiers'][0]['review_routing_declaration']['declaration']['requirements'][0]['review_type']='UNCONTROLLED_REVIEW';
+$invalidRoute=$planner->plan($invalidDeclaration,$owners,$competencies);
+al27277Check($invalidRoute['counts']['unroutable_dossiers']===1 && $invalidRoute['obligations']===[],'unsupported review types are rejected at the planner boundary');
+
 $partial=$assessment;
 $partial['status']='DEPENDENCY_IMPACT_ASSESSMENT_INCOMPLETE';
 $partialResult=$planner->plan($partial,$owners,$competencies);
@@ -123,4 +128,4 @@ try {
 }
 al27277Check($emptyCompetencyRejected,'direct competency resolution rejects an empty requirement list');
 
-echo "AL-272-77 ImpactReviewRoutePlanner: PASS (15 assertions)\n";
+echo "AL-272-77 ImpactReviewRoutePlanner: PASS (16 assertions)\n";
