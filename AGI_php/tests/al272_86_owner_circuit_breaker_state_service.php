@@ -109,6 +109,17 @@ $firstFailureNewCycle86 = $breaker86->recordOutcome(
 );
 al27286Check($firstFailureNewCycle86['consecutive_failures'] === 1, 'closed recovery starts a fresh failure streak');
 
+$policyDriftRejected86 = false;
+try {
+    $breaker86->authorize(
+        'owner-alpha', 'policy-drift-request', 'test-actor', '2026-12-22T00:00:22Z',
+        ['failure_threshold' => 4]
+    );
+} catch (InvalidArgumentException $error) {
+    $policyDriftRejected86 = $error->getMessage() === 'AL27286_POLICY_CHANGED_WITHIN_STATE_HISTORY';
+}
+al27286Check($policyDriftRejected86, 'policy cannot silently change inside an existing owner history');
+
 $otherOwnerOpen86 = $breaker86->recordOutcome(
     'owner-beta', 'beta-failure-1', false, 'TIMEOUT', 'test-actor',
     '2026-12-22T00:00:21Z', $policy86
@@ -175,4 +186,4 @@ try {
 }
 al27286Check($badTimeRejected86, 'caller time must be strict UTC timestamp');
 
-echo "AL-272-86 OwnerCircuitBreakerStateService: PASS (35 assertions)\n";
+echo "AL-272-86 OwnerCircuitBreakerStateService: PASS (38 assertions)\n";
