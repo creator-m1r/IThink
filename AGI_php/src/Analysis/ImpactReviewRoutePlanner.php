@@ -44,6 +44,7 @@ final class ImpactReviewRoutePlanner
                 || preg_match('/\A[a-f0-9]{64}\z/',$dossier['content_hash'])!==1) {
                 throw new InvalidArgumentException('AL27277_VERIFIED_DOSSIER_INVALID:'.$position);
             }
+            $this->assertExactDossierRef($dossier['object_ref'],'AL27277_VERIFIED_DOSSIER_REF_INVALID:'.$position);
         }
         $digestInput=[
             'status'=>$assessment['status'],
@@ -80,8 +81,10 @@ final class ImpactReviewRoutePlanner
                 continue;
             }
             $pathIds=[];
-            foreach(($assessment['graph']['paths']??[]) as $path) {
-                if(($path['dependent_object_ref']??null)===$dossier['object_ref']) {
+            $targetRefKey=ExactDependencyIndex::objectRefKey($dossier['object_ref']);
+            foreach($assessment['graph']['paths'] as $path) {
+                if(is_array($path) && is_array($path['dependent_object_ref']??null)
+                    && ExactDependencyIndex::objectRefKey($path['dependent_object_ref'])===$targetRefKey) {
                     $pathIds[]=hash('sha256',MemoryRepository::encodeCanonical($path));
                 }
             }
@@ -129,4 +132,20 @@ final class ImpactReviewRoutePlanner
             'claim_truth_changed'=>false,
         ];
     }
+
+    /** @param array<string,mixed> $ref */
+    private function assertExactDossierRef(array $ref,string $code):void
+    {
+        $fields=['owner_id','object_type','stable_id','revision_id'];
+        if(count($ref)!==4
+            || array_diff(array_keys($ref),$fields)!==[]
+            || array_diff($fields,array_keys($ref))!==[]
+            || !is_string($ref['owner_id']??null) || trim($ref['owner_id'])===''
+            || ($ref['object_type']??null)!=='derived_insight_dossier'
+            || !is_string($ref['stable_id']??null) || trim($ref['stable_id'])===''
+            || !is_int($ref['revision_id']??null) || $ref['revision_id']<1) {
+            throw new InvalidArgumentException($code);
+        }
+    }
+
 }
