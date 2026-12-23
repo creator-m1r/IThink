@@ -110,7 +110,7 @@ A verified snapshot means that the stored assessment envelope and its declared p
 - tests/al272_81_scientific_assessment_snapshot.php
 - docs/experiments/205_AL272_81_SCIENTIFIC_ASSESSMENT_SNAPSHOT_VALIDATION_PLAN.md
 
-The focused harness contains 32 authored assertions (NOT_RUN). EXP-205 contains 25 planned scenarios (NOT_STARTED).
+The focused harness contains 32 authored assertions (NOT_RUN). EXP-205 contains 26 planned scenarios (NOT_STARTED).
 
 ## 9. Acceptance invariants
 
