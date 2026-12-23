@@ -18,7 +18,7 @@
 13. **Remembering and reconstructing episodic context: An overview of source monitoring methods and behavioral findings.** (2021). *Psychology of Learning and Motivation*, 75, 79–124. https://doi.org/10.1016/bs.plm.2021.06.002.
 14. Yüvrük, E. (2026). **Context brings back all the memories: a review of the physical context reinstatement effect on episodic memory.** *Cognitive Processing*, 27(4), 1003–1027. https://doi.org/10.1007/s10339-026-01381-1.
 15. **Brain activities of reconsolidation: Nuances in post-retrieval interference led to optimal alterations of episodic memories.** (2021). *Neurobiology of Learning and Memory*. https://doi.org/10.1016/j.nlm.2021.107531.
-16. **The cognitive neuroscience of memory retrieval and reconstruction: source monitoring, context, and representational change.** (2024). Research synthesis entry based on the Oxford Handbook chapters on content reinstatement and pattern completion. https://doi.org/10.1093/oxfordhb/9780190917982.013.37.
+16. Callaway, F., Griffiths, T. L., Norman, K. A., & Zhang, Q. (2024). **Optimal metacognitive control of memory recall.** *Psychological Review*, 131(3), 781–811. https://doi.org/10.1037/rev0000441.
 
 ## Синтезирующие записи
 17. **Синтез A — извлечение и реконструкция.** Retrieval может активировать исходные элементы, контекстные связи и семантические знания; результат должен сохранять отдельные provenance labels для каждого компонента.
