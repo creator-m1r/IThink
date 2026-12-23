@@ -3,8 +3,8 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../src/autoload.php';
 
-use IThink\\AgiPhp\\Analysis\\ReviewPlanPersistenceService;
-use IThink\\AgiPhp\\Memory\\MemoryRepository;
+use IThink\AgiPhp\Analysis\ReviewPlanPersistenceService;
+use IThink\AgiPhp\Memory\MemoryRepository;
 
 function al27278Check(bool $condition, string $message): void
 {
@@ -97,4 +97,4 @@ al27278Check($rejected, 'registry snapshot cannot be altered without updating th
 $record = $memory->getRecord($first['object_ref']['stable_id']);
 al27278Check((int) $record['current_version'] === 1, 'idempotent persistence never revises an existing plan record');
 
-echo "AL-272-78 ReviewPlanPersistenceService: PASS (11 assertions)\\n";
+echo "AL-272-78 ReviewPlanPersistenceService: PASS (11 assertions)\n";
