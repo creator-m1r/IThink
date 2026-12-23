@@ -638,3 +638,6 @@ README roadmap registration
 
 ## AL-AR04-542 — Autonomous Goal Formation, Curiosity, Intrinsic Motivation and Long-Horizon Planning
 - [AL-AR04-542 — формирование целей, любопытство и долгосрочное планирование](docs/architecture/00AR-04_AL-AR04-542_AUTONOMOUS_GOAL_FORMATION_CURIOSITY_INTRINSIC_MOTIVATION_LONG_HORIZON_PLANNING.md) — 40 процедур, 250 инвариантов, 15 read-only views, EXP-542 (84 сценария, все NOT_STARTED), Research 130 (15 источников). Цели формируются из traceable triggers; intrinsic signals разделяются; инициативность отделена от полномочий. L1 documentary specification; depends on AL-541.
+
+## AL-AR04-543 — Executive Control, Attention Allocation, Cognitive Inhibition and Task Switching
+- [AL-AR04-543 — исполнительный контроль, внимание и переключение задач](docs/architecture/00AR-04_AL-AR04-543_EXECUTIVE_CONTROL_ATTENTION_ALLOCATION_COGNITIVE_INHIBITION_TASK_SWITCHING.md) — 40 процедур, 250 инвариантов, 15 read-only views, EXP-543 (84 сценария, все NOT_STARTED), Research 131 (15 источников). Фокус отделён от приоритета; переключение требует checkpoint и revalidation; L1 documentary specification; depends on AL-542.
