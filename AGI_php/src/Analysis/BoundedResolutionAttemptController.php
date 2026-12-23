@@ -128,6 +128,24 @@ final class BoundedResolutionAttemptController
                 ];
             }
 
+            if ($attemptNo > 1) {
+                $firstIntent = $this->readVerifiedRecord($this->intentId($campaignKey, 1), self::INTENT_TYPE);
+                if ($firstIntent === null) {
+                    throw new InvalidArgumentException('AL27285_FIRST_ATTEMPT_INTENT_MISSING');
+                }
+                $startedAt = $this->parseTimestamp((string) ($firstIntent['content']['claimed_at'] ?? ''));
+                $campaignDeadline = $startedAt->modify('+' . $normalizedPolicy['max_total_window_seconds'] . ' seconds');
+                if ($nowUtc > $campaignDeadline) {
+                    return [
+                        'status' => 'RETRY_WINDOW_EXPIRED',
+                        'campaign_key' => $campaignKey,
+                        'attempt_no' => $attemptNo,
+                        'automatic_replay' => 'FORBIDDEN',
+                        'diagnostic_code' => 'TOTAL_RETRY_WINDOW_EXPIRED',
+                    ];
+                }
+            }
+
             $intent = [
                 'schema_version' => self::SCHEMA_VERSION,
                 'service_id' => self::SERVICE_ID,
