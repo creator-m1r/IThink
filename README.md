@@ -875,3 +875,13 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Important scope boundary: the worker uses direct SQL for SQLite engine-level crash verification. It deliberately does not put filesystem/process-control markers inside `MemoryRepository::transaction()` callbacks, whose contract remains local-persistence-only. AL-272-92 covers the repository wrapper in-process; AL-272-93 covers SQLite process-crash recovery against the same schema and record/event shape.
 - Added architecture specification `docs/architecture/00AR-04_AL-AR04-272-93_MEMORY_CORE_PROCESS_CRASH_RECOVERY_VERIFICATION.md` and EXP-217 with six planned DELETE/WAL scenario executions.
 - Runtime NOT_RUN; PDO SQLite extension unavailable in the inspection environment. DELETE/WAL results are not claimed. CI NOT_INVOKED; no external adapter calls or automatic replay.
+
+
+### AL-272-94 — Recovery Receipt Reconciliation Engine
+
+- Added `AGI_php/src/Memory/RecoveryReceiptReconciler.php`, a deterministic, read-only classifier for `COMMIT_CONFIRMED`, `COMMIT_NOT_OBSERVED`, `COMMIT_PARTIAL_OR_CORRUPT`, and `COMMIT_UNKNOWN`.
+- Requires exact receipt identity/version/hash, every exact participant revision and canonical content hash, and every expected event matched exactly once with a valid payload hash. Rejects unknown schema keys, duplicate identities, ambiguous event matches, malformed evidence, and inconsistent snapshots.
+- Every output hard-codes `automatic_replay=FORBIDDEN` and `release_authority=NONE`; no DB writes, retries, repair, adapter calls, or gate mutation.
+- Added 20 authored assertions in `AGI_php/tests/al272_94_recovery_receipt_reconciliation.php`, architecture contract, and EXP-218.
+- Snapshot acquisition is intentionally not implemented yet: a read-only SQLite provider must supply all evidence from one consistent read transaction. Receipt schema must persist the complete expected participant and event manifest before this can be end-to-end.
+- Runtime NOT_RUN; CI NOT_INVOKED. Authored assertions are not claimed as passed.
