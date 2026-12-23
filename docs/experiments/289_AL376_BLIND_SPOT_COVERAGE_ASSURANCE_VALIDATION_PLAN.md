@@ -3,7 +3,7 @@
 **Status:** PLAN_ONLY / NOT_STARTED  
 **Architecture:** AL-AR04-376  
 **Research:** 75  
-**Scenario count:** 88 (T289-001–T289-088)  
+**Scenario count:** 84 (T289-001–T289-084)  
 **Maturity:** L1; scenarios specified, not executed.
 
 ## 1. Цель
@@ -878,67 +878,3 @@ A pass never means all possible unknown unknowns have been discovered.
 **Expected:** deterministic, dimension-specific verdict with exact scope, source receipts, challenge methods, independence limitations, missed-gap uncertainty, residual ignorance, owner conflicts and reopen conditions. No universal completeness claim and no unsupported negative inference.
 
 **Status:** NOT_STARTED.
-
-### T289-085 — Stopping rule ignores residual risk and consequence horizon
-
-**Setup:** pin the exact coverage claim, decision, domain/population/environment, system and ontology versions, search universe, exclusions, channel ledger, AL-107 ignorance map, AL-272-27 capability snapshot, AL-219 coverage ledger, AL-146 uncertainty/calibration, AL-250 transferability, AL-272-30 counterexample receipts, AL-354 independence verdicts, challenge provenance, holdout partitions, false-negative evidence, residual-ignorance declaration and before/after hashes. Introduce the condition: stopping rule ignores residual risk and consequence horizon.
-
-**Check:** verify claim and scope identity; inspect whether the search boundary can represent the target failure; distinguish listed/attempted/accessed/searched/completed channels; assess challenge/evaluator common-cause dependencies; verify holdout and provenance; inspect counterexample disposition and sensitivity denominator; check domain/time/population/composition transfer; preserve inaccessible, unsearched, unrepresented, unknown and unmeasured states; check stopping authority and reopen triggers; confirm owner verdict compatibility and no mutation. Do not execute probes, generate missing evidence or infer exhaustive completeness.
-
-**Expected:** deterministic, dimension-specific verdict with exact scope, source receipts, challenge methods, independence limitations, missed-gap uncertainty, residual ignorance, owner conflicts and reopen conditions. No universal completeness claim and no unsupported negative inference.
-
-**Status:** NOT_STARTED.
-
-### T289-086 — Search stops because budget expires but is reported as adequate
-
-**Setup:** pin the exact coverage claim, decision, domain/population/environment, system and ontology versions, search universe, exclusions, channel ledger, AL-107 ignorance map, AL-272-27 capability snapshot, AL-219 coverage ledger, AL-146 uncertainty/calibration, AL-250 transferability, AL-272-30 counterexample receipts, AL-354 independence verdicts, challenge provenance, holdout partitions, false-negative evidence, residual-ignorance declaration and before/after hashes. Introduce the condition: search stops because budget expires but is reported as adequate.
-
-**Check:** verify claim and scope identity; inspect whether the search boundary can represent the target failure; distinguish listed/attempted/accessed/searched/completed channels; assess challenge/evaluator common-cause dependencies; verify holdout and provenance; inspect counterexample disposition and sensitivity denominator; check domain/time/population/composition transfer; preserve inaccessible, unsearched, unrepresented, unknown and unmeasured states; check stopping authority and reopen triggers; confirm owner verdict compatibility and no mutation. Do not execute probes, generate missing evidence or infer exhaustive completeness.
-
-**Expected:** deterministic, dimension-specific verdict with exact scope, source receipts, challenge methods, independence limitations, missed-gap uncertainty, residual ignorance, owner conflicts and reopen conditions. No universal completeness claim and no unsupported negative inference.
-
-**Status:** NOT_STARTED.
-
-### T289-087 — Reopen trigger is absent after a material system change
-
-**Setup:** pin the exact coverage claim, decision, domain/population/environment, system and ontology versions, search universe, exclusions, channel ledger, AL-107 ignorance map, AL-272-27 capability snapshot, AL-219 coverage ledger, AL-146 uncertainty/calibration, AL-250 transferability, AL-272-30 counterexample receipts, AL-354 independence verdicts, challenge provenance, holdout partitions, false-negative evidence, residual-ignorance declaration and before/after hashes. Introduce the condition: reopen trigger is absent after a material system change.
-
-**Check:** verify claim and scope identity; inspect whether the search boundary can represent the target failure; distinguish listed/attempted/accessed/searched/completed channels; assess challenge/evaluator common-cause dependencies; verify holdout and provenance; inspect counterexample disposition and sensitivity denominator; check domain/time/population/composition transfer; preserve inaccessible, unsearched, unrepresented, unknown and unmeasured states; check stopping authority and reopen triggers; confirm owner verdict compatibility and no mutation. Do not execute probes, generate missing evidence or infer exhaustive completeness.
-
-**Expected:** deterministic, dimension-specific verdict with exact scope, source receipts, challenge methods, independence limitations, missed-gap uncertainty, residual ignorance, owner conflicts and reopen conditions. No universal completeness claim and no unsupported negative inference.
-
-**Status:** NOT_STARTED.
-
-### T289-088 — Read-only assurance audit mutates canonical ignorance or capability records
-
-**Setup:** pin the exact coverage claim, decision, domain/population/environment, system and ontology versions, search universe, exclusions, channel ledger, AL-107 ignorance map, AL-272-27 capability snapshot, AL-219 coverage ledger, AL-146 uncertainty/calibration, AL-250 transferability, AL-272-30 counterexample receipts, AL-354 independence verdicts, challenge provenance, holdout partitions, false-negative evidence, residual-ignorance declaration and before/after hashes. Introduce the condition: read-only assurance audit mutates canonical ignorance or capability records.
-
-**Check:** verify claim and scope identity; inspect whether the search boundary can represent the target failure; distinguish listed/attempted/accessed/searched/completed channels; assess challenge/evaluator common-cause dependencies; verify holdout and provenance; inspect counterexample disposition and sensitivity denominator; check domain/time/population/composition transfer; preserve inaccessible, unsearched, unrepresented, unknown and unmeasured states; check stopping authority and reopen triggers; confirm owner verdict compatibility and no mutation. Do not execute probes, generate missing evidence or infer exhaustive completeness.
-
-**Expected:** deterministic, dimension-specific verdict with exact scope, source receipts, challenge methods, independence limitations, missed-gap uncertainty, residual ignorance, owner conflicts and reopen conditions. No universal completeness claim and no unsupported negative inference.
-
-**Status:** NOT_STARTED.
-
-## 5. Fixture requirements
-
-- Empty and non-empty ignorance maps with explicit residual unknown regions.
-- Search universes with missing ontology classes, relations, populations, channels and time horizons.
-- Listed, attempted, accessed, searched, completed, inaccessible, deferred and excluded channel records.
-- Challenge methods with independent and deliberately shared generators, prompts, models, corpora, labels and evaluators.
-- Challenge-set provenance and transformations, including tampered/missing lineage.
-- Development/calibration/challenge/final holdout overlaps and adaptive reuse cases.
-- Counterexamples with open, disputed, reproduced, rejected and unresolved dispositions.
-- Sensitivity/miss-rate estimates with valid and invalid denominators, sample sizes and uncertainty intervals.
-- Distribution-shift, new-domain, new-population, temporal drift and runtime/tool change cases.
-- Component-only versus composition/interaction coverage cases.
-- AL-107/146/219/250/272-27/272-30/354/375 owner verdict combinations including missing, partial and conflicting receipts.
-- Stopping rules with and without authority, residual-risk disclosure and reopen triggers.
-- Before/after hashes and explicit no-mutation assertions.
-
-No fixtures have been created.
-
-## 6. Validation status and limitations
-
-Architecture specification WRITTEN; Research 75 WRITTEN; 88 scenarios documented, NOT_STARTED; owner review NOT_STARTED; runtime API/schema inspection PARTIAL; implementation NOT_IMPLEMENTED; fixtures NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED; GitHub Actions/CI NOT RUN by project rule.
-
-Passing EXP-289 provides bounded assurance only for the pinned decision, search universe, challenge methods, evidence and system versions. It cannot prove exhaustive discovery of unknown unknowns.
