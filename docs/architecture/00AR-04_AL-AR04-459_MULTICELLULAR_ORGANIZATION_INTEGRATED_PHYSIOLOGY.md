@@ -226,6 +226,11 @@ Compare predicted responses with held-out, longitudinal and orthogonal evidence;
 
 Generate traceable explanations linking molecular, cellular, tissue, organ, system and organism scales. Preserve uncertainty and contradictions; route inference, belief revision, evidence calibration and durable promotion to canonical owners.
 
+
+### AL459.36 — Reconcile integrated physiological explanations and evidence
+
+Construct a traceable explanation across molecular, cellular, tissue, organ, system and organism scales; declare intermediate mechanisms, temporal alignment, measurement context, alternative models and uncertainty. Distinguish observed state, inferred latent process, model prediction and causal claim. Route updates to canonical owners and preserve unresolved conflicts rather than forcing a single narrative.
+
 ## 11. Acceptance boundary
 
 Structural completeness requires exactly 36 algorithms, 63 invariants, 10 read-only projections and 96 unique sequential scenarios in eight groups of twelve. All scenarios remain NOT_STARTED until actually executed. Documentation does not establish a validated physiological simulator, medical capability, diagnosis, treatment recommendation or empirical finding.
