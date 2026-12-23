@@ -1090,3 +1090,10 @@ The exact dossier resolver extracts the versioned `review_routing` declaration o
 Focused tests authored: `tests/al272_77_impact_review_route_planner.php` (21 assertions; NOT_RUN), `tests/al272_77_human_approval_boundary.php` (6 assertions; NOT_RUN). The resolver test now includes two routing-declaration assertions (11 total; NOT_RUN).
 
 EXP-201 defines 72 scenarios and is NOT_STARTED. The human-approval test uses a fake verifier and does not establish cryptographic signature validation. No real review-dispatch adapter or signed review-decision implementation exists yet. AL-272-78 adds immutable review-plan persistence through the existing Memory Core record/version API, including complete owner and competency registry snapshots, deterministic identity, idempotent retry, and exact-revision hash-verified read-back. `tests/al272_78_review_plan_persistence.php` contains 14 authored assertions (NOT_RUN). EXP-202 contains 14 scenarios (NOT_STARTED). PHP lint/tests NOT_RUN; GitHub Actions/CI NOT_INVOKED.
+
+
+## AL-272-79 — Historical governed review-plan catalog
+
+Added read-only `Analysis/ReviewPlanCatalogService.php`. It enumerates bounded exact-version metadata from the existing Memory Core, fetches every exact revision, independently verifies canonical body hashes and delegates full plan-envelope verification to `ReviewPlanPersistenceService::readExact`. It groups record histories, detects unexpected later revisions against the immutable version-one contract, and reports truncation explicitly. It does not choose a canonical head, mutate records, request approval, dispatch review, or change scientific truth.
+
+Focused test authored: `tests/al272_79_review_plan_catalog.php` (17 assertions; NOT_RUN). EXP-203 contains 17 scenarios (NOT_STARTED). PHP lint/tests NOT_RUN; GitHub Actions/CI NOT_INVOKED.
