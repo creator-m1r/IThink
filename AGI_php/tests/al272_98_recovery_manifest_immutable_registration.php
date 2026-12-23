@@ -319,6 +319,44 @@ try {
 }
 $assert($wrongHashRejected, 'executor lookup must reject a substituted contract hash');
 
+
+$eventUpdateRejected = false;
+try {
+    $updateEvent = $pdo->prepare('UPDATE memory_experiment_events SET event_json = event_json WHERE event_id = :id');
+    $updateEvent->execute([':id' => $registered['event_id']]);
+} catch (Throwable) {
+    $eventUpdateRejected = true;
+}
+$assert($eventUpdateRejected, 'AL-182 registration event must reject UPDATE');
+
+$eventDeleteRejected = false;
+try {
+    $deleteEvent = $pdo->prepare('DELETE FROM memory_experiment_events WHERE event_id = :id');
+    $deleteEvent->execute([':id' => $registered['event_id']]);
+} catch (Throwable) {
+    $eventDeleteRejected = true;
+}
+$assert($eventDeleteRejected, 'AL-182 registration event must reject DELETE');
+
+$duplicateContractClaims = $claims;
+$duplicateContractClaims['operation_id'] = 'operation-al27298-other';
+$duplicateContractContract = RecoveryReceiptManifestContract::create($duplicateContractClaims);
+$duplicateContractRejected = false;
+try {
+    RecoveryReceiptManifestRegistry::register(
+        $pdo,
+        'sqlite-al27298-test-db',
+        $duplicateContractContract,
+        base64_encode($rootPublic),
+        'fixture:manifest-registrar',
+        'Attempt duplicate contract identity',
+        $now->modify('+4 seconds')->format('Y-m-d\TH:i:s\Z')
+    );
+} catch (Throwable $error) {
+    $duplicateContractRejected = $error->getMessage() === 'AL27298_CONTRACT_ID_OR_OPERATION_ID_ALREADY_BOUND';
+}
+$assert($duplicateContractRejected, 'a different operation must not reuse a registered contract_id');
+
 $pdo->exec('PRAGMA query_only = OFF');
 $wrongEventClaims = $claims;
 $wrongEventClaims['contract_id'] = str_repeat('c', 32);
