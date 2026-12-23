@@ -442,3 +442,8 @@ AL-477 retains authority for scientific/mechanistic model validity and theory-ch
 ## AL-520 interface — theory and scientific model review
 
 AL-477 retains scientific reasoning, mechanistic model validity and theory-change review. AL-520 provides the cross-study evidence body, study-dependence map, heterogeneity analysis, contradiction register and robustness results. AL-477 determines whether scientific/mechanistic model implications are warranted; pooled estimates do not bypass model assumptions or domain review.
+
+
+## AL-521 interface — theory conflict and mechanistic review
+
+AL-477 retains scientific/mechanistic model validity and theory-change review. AL-521 detects incompatibilities among model assertions, assumptions, predictions and observations, and localizes the shared comparison scope. AL-477 evaluates model implications; a conflict episode or four-valued state does not establish a theory's falsity.
