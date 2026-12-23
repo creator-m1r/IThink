@@ -2080,3 +2080,13 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Scope: mathematical language, typed expressions, definitions and theories, proof obligations, proof certificates, counterexamples, symbolic/exact computation, numerical analysis, units, uncertainty propagation, SAT/SMT, optimization and algorithm verification.
 - Ownership: AL-429 owns empirical scientific inquiry; AL-430 owns formal mathematical reasoning and computational proof; AL-421 assesses claim quality; AL-413 governs durable knowledge; AL-416/AL-386 retain operational authority.
 - Owner review NOT_STARTED; production typed representation NOT_IMPLEMENTED; proof search/kernel integration NOT_IMPLEMENTED; symbolic and exact arithmetic runtimes NOT_IMPLEMENTED; numerical analysis and unit engines NOT_IMPLEMENTED; SAT/SMT and optimization integrations NOT_IMPLEMENTED; SQL schema NOT_IMPLEMENTED; evaluation corpus NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED. GitHub Actions/CI not run.
+
+
+## AL-AR04-431 — Physical Systems Intelligence, Spatial Reasoning & Engineering Simulation
+
+- Architecture: `docs/architecture/00AR-04_AL-AR04-431_PHYSICAL_SYSTEMS_SPATIAL_REASONING_AND_ENGINEERING_SIMULATION.md`.
+- 36 algorithms AL431.01–AL431.36; 61 invariants INV431-01–INV431-61; 10 transient read-only projections; EXP-344 contains 96 authored scenarios T344-001–T344-096 (8 groups × 12).
+- Research dossier 130: NIST digital-twin frameworks, ISO 23247, ASME VVUQ, NIST IR 8298, ISO 10303 kinematics/assembly resources and risk-informed V&V guidance.
+- Scope: physical system boundaries, spatial frames, geometry/topology, assemblies, constraints, kinematics, dynamics, materials, contact, multiphysics, simulation, VVUQ, uncertainty and digital-twin synchronization.
+- Ownership: AL-429 owns empirical inquiry; AL-430 owns formal mathematics; AL-431 owns physical-system representation and simulation; AL-421 assesses claims; AL-413 governs durable knowledge; AL-416/AL-386 retain operational authority.
+- Owner review NOT_STARTED; production geometry/physics/simulation engines NOT_IMPLEMENTED; VVUQ and digital-twin synchronization NOT_IMPLEMENTED; CAD/STEP validation NOT_IMPLEMENTED; SQL schema NOT_IMPLEMENTED; evaluation corpus NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED. GitHub Actions/CI not run.

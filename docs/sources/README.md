@@ -283,3 +283,6 @@
 
 
 - [129_MATHEMATICAL_INTELLIGENCE_FORMAL_SYSTEMS_AND_COMPUTATIONAL_REASONING.md](129_MATHEMATICAL_INTELLIGENCE_FORMAL_SYSTEMS_AND_COMPUTATIONAL_REASONING.md) — formal proof systems, typed mathematics, SMT theories, floating-point arithmetic and measurement uncertainty (AL-AR04-430).
+
+
+- [130_PHYSICAL_SYSTEMS_SPATIAL_REASONING_AND_ENGINEERING_SIMULATION.md](130_PHYSICAL_SYSTEMS_SPATIAL_REASONING_AND_ENGINEERING_SIMULATION.md) — digital-twin standards, kinematics and assembly exchange, verification, validation and uncertainty quantification (AL-AR04-431).
