@@ -864,287 +864,223 @@ regression suite versioned
 
 failed cases retained
 
-### INV-569-221 — Trace, explanation and governance
-
-metrics have denominator
-
-### INV-569-222 — Trace, explanation and governance
-
-quality dimensions separate
-
-### INV-569-223 — Trace, explanation and governance
-
-resource cost recorded
-
-### INV-569-224 — Trace, explanation and governance
-
-privacy and retention enforced
-
-### INV-569-225 — Trace, explanation and governance
-
-audit cannot mutate source
-
 ### INV-569-221 — Proof and semantics
-
-Proof and semantics
-
-### INV-569-222 — Proof and semantics
 
 classical and nonclassical logic assumptions declared
 
-### INV-569-223 — Proof and semantics
+### INV-569-222 — Proof and semantics
 
 open-world and closed-world assumptions distinguished
 
-### INV-569-224 — Proof and semantics
+### INV-569-223 — Proof and semantics
 
 default inference defeasible status explicit
 
-### INV-569-225 — Proof and semantics
+### INV-569-224 — Proof and semantics
 
 defeasible rule priority versioned
 
-### INV-569-226 — Proof and semantics
+### INV-569-225 — Proof and semantics
 
 proof search incompleteness declared
 
 ### INV-569-226 — Hypothesis lifecycle
 
-Hypothesis lifecycle
+candidate generation event immutable
 
 ### INV-569-227 — Hypothesis lifecycle
 
-candidate generation event immutable
+candidate admission criteria explicit
 
 ### INV-569-228 — Hypothesis lifecycle
 
-candidate admission criteria explicit
+candidate rejection reversible with new evidence
 
 ### INV-569-229 — Hypothesis lifecycle
 
-candidate rejection reversible with new evidence
-
-### INV-569-230 — Hypothesis lifecycle
-
 hypothesis scope narrowing versioned
 
-### INV-569-231 — Hypothesis lifecycle
+### INV-569-230 — Hypothesis lifecycle
 
 hypothesis split preserves parent lineage
 
 ### INV-569-231 — Alternative exploration
 
-Alternative exploration
+opposite hypothesis generated when applicable
 
 ### INV-569-232 — Alternative exploration
 
-opposite hypothesis generated when applicable
+common-cause alternative considered
 
 ### INV-569-233 — Alternative exploration
 
-common-cause alternative considered
+measurement-artifact alternative considered
 
 ### INV-569-234 — Alternative exploration
 
-measurement-artifact alternative considered
-
-### INV-569-235 — Alternative exploration
-
 selection-artifact alternative considered
 
-### INV-569-236 — Alternative exploration
+### INV-569-235 — Alternative exploration
 
 unknown-mechanism alternative retained
 
 ### INV-569-236 — Counterexample quality
 
-Counterexample quality
+counterexample identity verified
 
 ### INV-569-237 — Counterexample quality
 
-counterexample identity verified
+counterexample context compatible
 
 ### INV-569-238 — Counterexample quality
 
-counterexample context compatible
+counterexample temporal validity checked
 
 ### INV-569-239 — Counterexample quality
 
-counterexample temporal validity checked
-
-### INV-569-240 — Counterexample quality
-
 counterexample measurement uncertainty exposed
 
-### INV-569-241 — Counterexample quality
+### INV-569-240 — Counterexample quality
 
 counterexample cannot be inferred solely from missing data
 
 ### INV-569-241 — Evidence evaluation
 
-Evidence evaluation
+evidence strength not based on rhetorical detail
 
 ### INV-569-242 — Evidence evaluation
 
-evidence strength not based on rhetorical detail
+source credibility domain-specific
 
 ### INV-569-243 — Evidence evaluation
 
-source credibility domain-specific
+evidence relevance claim-specific
 
 ### INV-569-244 — Evidence evaluation
 
-evidence relevance claim-specific
-
-### INV-569-245 — Evidence evaluation
-
 evidence quality distinct from quantity
 
-### INV-569-246 — Evidence evaluation
+### INV-569-245 — Evidence evaluation
 
 contrary evidence search recorded
 
 ### INV-569-246 — Probabilistic rigor
 
-Probabilistic rigor
+prior sensitivity reported when material
 
 ### INV-569-247 — Probabilistic rigor
 
-prior sensitivity reported when material
+likelihood identifiability checked
 
 ### INV-569-248 — Probabilistic rigor
 
-likelihood identifiability checked
+posterior predictive check declared
 
 ### INV-569-249 — Probabilistic rigor
 
-posterior predictive check declared
-
-### INV-569-250 — Probabilistic rigor
-
 model averaging assumptions explicit
 
-### INV-569-251 — Probabilistic rigor
+### INV-569-250 — Probabilistic rigor
 
 Bayes factor interpretation scoped
 
 ### INV-569-251 — Causal and mechanistic rigor
 
-Causal and mechanistic rigor
+mechanism components independently evidenced
 
 ### INV-569-252 — Causal and mechanistic rigor
 
-mechanism components independently evidenced
+causal direction not inferred from chronology alone
 
 ### INV-569-253 — Causal and mechanistic rigor
 
-causal direction not inferred from chronology alone
+intervention consistency assumptions stated
 
 ### INV-569-254 — Causal and mechanistic rigor
 
-intervention consistency assumptions stated
-
-### INV-569-255 — Causal and mechanistic rigor
-
 mediator and confounder roles distinguished
 
-### INV-569-256 — Causal and mechanistic rigor
+### INV-569-255 — Causal and mechanistic rigor
 
 mechanism absence not inferred from no measurement
 
 ### INV-569-256 — Model robustness
 
-Model robustness
+out-of-domain prediction labeled
 
 ### INV-569-257 — Model robustness
 
-out-of-domain prediction labeled
+parameter uncertainty separated from structural uncertainty
 
 ### INV-569-258 — Model robustness
 
-parameter uncertainty separated from structural uncertainty
+alternative model family retained
 
 ### INV-569-259 — Model robustness
 
-alternative model family retained
-
-### INV-569-260 — Model robustness
-
 robustness threshold declared
 
-### INV-569-261 — Model robustness
+### INV-569-260 — Model robustness
 
 fragile conclusion visibly marked
 
 ### INV-569-261 — Decision separation
 
-Decision separation
+epistemic status cannot be overwritten by utility
 
 ### INV-569-262 — Decision separation
 
-epistemic status cannot be overwritten by utility
+risk owner identified
 
 ### INV-569-263 — Decision separation
 
-risk owner identified
+irreversible action requires elevated review
 
 ### INV-569-264 — Decision separation
 
-irreversible action requires elevated review
-
-### INV-569-265 — Decision separation
-
 recommendation includes conditional assumptions
 
-### INV-569-266 — Decision separation
+### INV-569-265 — Decision separation
 
 decision expiry or review trigger specified
 
 ### INV-569-266 — Explanation fidelity
 
-Explanation fidelity
+summary cannot strengthen conclusion modality
 
 ### INV-569-267 — Explanation fidelity
 
-summary cannot strengthen conclusion modality
+omitted details available in full trace
 
 ### INV-569-268 — Explanation fidelity
 
-omitted details available in full trace
+analogy in explanation labeled
 
 ### INV-569-269 — Explanation fidelity
 
-analogy in explanation labeled
-
-### INV-569-270 — Explanation fidelity
-
 hypothesis language preserved in rendering
 
-### INV-569-271 — Explanation fidelity
+### INV-569-270 — Explanation fidelity
 
 uncertainty survives translation
 
 ### INV-569-271 — Governance and replay
 
-Governance and replay
+owner decision linked to exact artifact revision
 
 ### INV-569-272 — Governance and replay
 
-owner decision linked to exact artifact revision
+replay detects unavailable source
 
 ### INV-569-273 — Governance and replay
 
-replay detects unavailable source
+replay does not silently substitute current facts
 
 ### INV-569-274 — Governance and replay
 
-replay does not silently substitute current facts
-
-### INV-569-275 — Governance and replay
-
 policy rollback preserves prior version
 
-### INV-569-276 — Governance and replay
+### INV-569-275 — Governance and replay
 
 audit export respects access labels
 
