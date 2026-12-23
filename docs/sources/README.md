@@ -127,3 +127,5 @@
 - [61_POST_RECOVERY_FORECAST_VALIDITY_PROPER_SCORING_OBSERVATION_QUALITY_AND_PREDICTION_ERROR_INTERPRETATION.md](61_POST_RECOVERY_FORECAST_VALIDITY_PROPER_SCORING_OBSERVATION_QUALITY_AND_PREDICTION_ERROR_INTERPRETATION.md) — forecast issue-time knowledge, proper scoring rules, observation error, predictive-processing evidence limits and post-recovery forecast reuse; AL-AR04-362.
 
 - [62_RESEARCH_EPISODE_CONTINUITY_PREREGISTRATION_AND_BELIEF_MAINTENANCE.md](62_RESEARCH_EPISODE_CONTINUITY_PREREGISTRATION_AND_BELIEF_MAINTENANCE.md) — reproducibility vs replicability, preregistration and amendments, assumption-based truth maintenance, research episode continuity and evidence exposure; AL-AR04-363.
+
+- [63_ACTIVE_DATA_SELECTION_BAYESIAN_EXPERIMENTAL_DESIGN_AND_DECISION_RELEVANT_INFORMATION.md](63_ACTIVE_DATA_SELECTION_BAYESIAN_EXPERIMENTAL_DESIGN_AND_DECISION_RELEVANT_INFORMATION.md) — active data selection, Bayesian experimental design, parameter vs predictive information, EIG vs VOI, candidate-set bias and computational limits; AL-AR04-364.
