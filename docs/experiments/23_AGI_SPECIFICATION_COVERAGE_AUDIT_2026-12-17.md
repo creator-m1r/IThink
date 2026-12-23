@@ -152,3 +152,10 @@
 - сохранять историю пересмотра оценок.
 
 **Заключение:** IThink имеет широкий и содержательный архитектурный фундамент, но переход от набора спецификаций к автономному общему интеллекту требует завершения семантической интеграции, предметных компетенций, работающего runtime, полного цикла приобретения навыков и длительных независимых испытаний. Оценка около 65% относится исключительно к предварительному документальному функциональному покрытию.
+
+
+## Addendum 2026-12-23 — AL-511 and coverage assurance
+
+AL-511 introduces a scoped Epistemic Coverage Contract and Boundary Statement as a coordination/assurance layer. It does not replace the earlier architecture coverage audit and does not convert documentary coverage into implementation or evidence maturity. Future audits should report specification, implementation and evidence maturity separately and attach every coverage claim to intended use, population, conditions, time horizon and immutable repository snapshot.
+
+A repository-tree inspection for AL-511 found three distinct architecture documents using identifier AL-AR04-234: curiosity-driven knowledge-gap discovery; civilian alternative-futures analysis; and early-warning/degradation forecasting. The existing AL-237 document referred to a two-document collision. The observed inventory is therefore three files at this snapshot. No file was renamed or renumbered by AL-511; exact path-and-title references are required until the owner resolves the collision.

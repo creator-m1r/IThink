@@ -1332,3 +1332,8 @@ AL-AR04-041 определяет архитектурный контракт и�
 **Физические эксперименты:** только через AL-035/AL-036 с установленными разрешениями и safety gates.  
 **Runtime-применение:** только с проверкой AL-038.  
 **Основной выход:** CalibratedConclusionPackage с явными границами применимости, неопределённостью, provenance и версионируемой историей.
+
+
+## AL-511 interface adoption — epistemic boundary assurance
+
+AL-041 remains canonical owner of model-adequacy evaluation, interpretation of research results and calibration of scientific conclusions. AL-511 consumes AL-041's model-criticism findings, discrepancy definitions, validation scope and residual limitations. AL-511 does not introduce another adequacy metric or replace scientific interpretation. A model that passes declared checks is only supported against those checks and does not thereby establish universal completeness.

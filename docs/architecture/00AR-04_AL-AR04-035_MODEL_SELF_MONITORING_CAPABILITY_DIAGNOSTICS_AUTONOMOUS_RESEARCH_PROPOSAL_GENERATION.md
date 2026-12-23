@@ -1361,3 +1361,8 @@ AL-035 задаёт механизм, при котором система мо�
 ## AL-509 interface adoption — diagnostic case resolution and owner routing
 
 AL-035 remains the owner of self-observation, capability diagnostics, diagnostic research questions and research proposal generation. AL-509 accepts references to AL-035 diagnostic episodes and coordinates cross-owner resolution: criterion validation, symptom/cause separation, competing hypothesis lineage, diagnostic sufficiency, canonical owner routing and closure obligations. AL-509 does not repeat AL-035 telemetry normalization, capability estimation or research planning. It returns unresolved evidence obligations and owner receipts to AL-035; proposed experiments remain subject to the existing authorization and execution governance.
+
+
+## AL-511 interface adoption — epistemic boundary assurance
+
+AL-035 remains owner of self-monitoring, capability diagnostics, capability-boundary estimation and research proposals derived from observed system behavior. AL-511 consumes versioned capability claims, diagnostic evidence, tested conditions and known blind spots. AL-511 does not rediagnose capability or generate a competing research proposal stream. Specification maturity, implementation, execution, validation and operational availability must remain separate in the dossier.

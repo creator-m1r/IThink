@@ -140,3 +140,5 @@
 - [Research 97 — диагностика когнитивных отказов, причинная атрибуция и проверка исправлений](97_COGNITIVE_FAILURE_DIAGNOSIS_CAUSAL_ATTRIBUTION_AND_REPAIR.md) — 13 источников; root-cause localization, causal inference, диагностические траектории, fault injection и независимая проверка исправлений.
 
 - [Research 98 — эволюция модели мира, семантические изменения и пересмотр знаний](98_WORLD_MODEL_EVOLUTION_SEMANTIC_CHANGE_AND_BELIEF_REVISION.md) — 8 источников; ontology evolution, consistent change propagation, belief revision/update и совместимость версий.
+
+- [Research 99 — эпистемические границы, неизвестные неизвестные и оценка покрытия моделей](99_EPISTEMIC_BOUNDARIES_UNKNOWN_UNKNOWNS_AND_MODEL_COVERAGE.md) — 10 источников; open-world unknown unknowns, competency questions, model criticism, external validity и intended-use coverage.
