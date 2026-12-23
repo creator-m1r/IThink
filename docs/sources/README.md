@@ -109,6 +109,7 @@
 | [89_SCIENTIFIC_THEORY_STRUCTURE_AND_ARGUMENT_RECONSTRUCTION.md](89_SCIENTIFIC_THEORY_STRUCTURE_AND_ARGUMENT_RECONSTRUCTION.md) | Scientific theory structure, document-scale argumentation and explanatory reconstruction; AL-AR04-501 supplement to AL-445/436/437/442/444 |
 | [90_THEORY_GROUNDED_CROSS_SOURCE_PRINCIPLE_SYNTHESIS.md](90_THEORY_GROUNDED_CROSS_SOURCE_PRINCIPLE_SYNTHESIS.md) | Theory-grounded cross-source synthesis, interfield integration, explanatory unification and premise-to-conclusion provenance; AL-AR04-502 |
 | [91_EXPLANATORY_ADEQUACY_AND_GAP_DIAGNOSIS.md](91_EXPLANATORY_ADEQUACY_AND_GAP_DIAGNOSIS.md) | Explanatory adequacy, explanandum/explanans, mechanistic depth, auxiliary assumptions and theory gap diagnosis; AL-AR04-503 |
+| [92_SCIENTIFIC_MODEL_INTERFACES_AND_COMPOSITIONAL_COMPATIBILITY.md](92_SCIENTIFIC_MODEL_INTERFACES_AND_COMPOSITIONAL_COMPATIBILITY.md) | Scientific model interfaces, semantic and dimensional contracts, temporal coupling, adapters and compositional compatibility; AL-AR04-504 |
 
 - [Принцип преобразования исторического опыта человечества в проверяемые созидательные знания](../principles/HUMANITY_KNOWLEDGE_CONVERSION_PRINCIPLE.md) — обязательная трассировка источника, метода и гражданского применения; оценка риска, доказательств, контрпримеров и независимая валидация.
 
