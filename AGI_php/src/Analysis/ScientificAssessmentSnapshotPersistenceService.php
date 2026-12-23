@@ -106,10 +106,10 @@ final class ScientificAssessmentSnapshotPersistenceService
         if (($verified['status'] ?? null) !== 'ASSESSMENT_SNAPSHOT_PERSISTED') {
             return $verified;
         }
-        return $verified + [
+        return array_merge($verified, [
             'created' => true,
             'record_version' => (int) ($stored['version_no'] ?? 1),
-        ];
+        ]);
     }
 
     /**
@@ -217,11 +217,27 @@ final class ScientificAssessmentSnapshotPersistenceService
             throw new InvalidArgumentException('AL27281_ASSESSMENT_ENVELOPE_INVALID');
         }
         $graph = $assessment['graph'];
-        if (count($graph['nodes']) > self::MAX_DOSSIERS
+        if (!in_array($graph['status'] ?? null, ['TRAVERSAL_COMPLETE','TRAVERSAL_INCOMPLETE','TRAVERSAL_WITH_GRAPH_FINDINGS'], true)
+            || !is_array($graph['counts'] ?? null)
+            || !is_array($graph['diagnostics'] ?? null) || !array_is_list($graph['diagnostics'])
+            || !is_array($graph['cycle_report'] ?? null)
+            || count($graph['nodes']) > self::MAX_DOSSIERS
             || count($graph['edges']) > self::MAX_EDGES
             || count($graph['paths']) > self::MAX_PATHS
-            || count($assessment['verified_dossiers']) + count($assessment['unresolved_dossiers']) !== count($graph['nodes'])) {
+            || count($assessment['verified_dossiers']) + count($assessment['unresolved_dossiers']) !== count($graph['nodes'])
+            || ($graph['counts']['nodes'] ?? null) !== count($graph['nodes'])
+            || ($graph['counts']['edges'] ?? null) !== count($graph['edges'])
+            || ($graph['counts']['paths'] ?? null) !== count($graph['paths'])
+            || ($assessment['counts']['discovered_dossiers'] ?? null) !== count($graph['nodes'])
+            || ($assessment['counts']['verified_dossiers'] ?? null) !== count($assessment['verified_dossiers'])
+            || ($assessment['counts']['unresolved_dossiers'] ?? null) !== count($assessment['unresolved_dossiers'])
+            || ($assessment['counts']['dependency_edges'] ?? null) !== count($graph['edges'])
+            || ($assessment['counts']['dependency_paths'] ?? null) !== count($graph['paths'])) {
             throw new InvalidArgumentException('AL27281_ASSESSMENT_RESOURCE_OR_CARDINALITY_INVALID');
+        }
+        $shouldBeComplete = $graph['status'] === 'TRAVERSAL_COMPLETE' && $assessment['unresolved_dossiers'] === [];
+        if (($assessment['status'] === 'DEPENDENCY_IMPACT_ASSESSMENT_COMPLETE') !== $shouldBeComplete) {
+            throw new InvalidArgumentException('AL27281_ASSESSMENT_COMPLETENESS_STATUS_MISMATCH');
         }
         $nodes = [];
         foreach ($graph['nodes'] as $node) {
@@ -265,6 +281,8 @@ final class ScientificAssessmentSnapshotPersistenceService
         if (count($classified) !== count($nodes)) {
             throw new InvalidArgumentException('AL27281_GRAPH_NODE_CLASSIFICATION_INCOMPLETE');
         }
+        $edgeIds = [];
+        $edgeById = [];
         foreach ($graph['edges'] as $edge) {
             if (!is_array($edge)
                 || !is_array($edge['from_object_ref'] ?? null)
@@ -274,9 +292,12 @@ final class ScientificAssessmentSnapshotPersistenceService
                 || !isset($nodes[ExactDependencyIndex::objectRefKey($edge['from_object_ref'])])
                 || !isset($nodes[ExactDependencyIndex::objectRefKey($edge['to_object_ref'])])
                 || !is_string($edge['edge_id'] ?? null)
-                || preg_match('/\A[a-f0-9]{64}\z/', $edge['edge_id']) !== 1) {
+                || preg_match('/\\A[a-f0-9]{64}\\z/', $edge['edge_id']) !== 1
+                || isset($edgeIds[$edge['edge_id']])) {
                 throw new InvalidArgumentException('AL27281_GRAPH_EDGE_INVALID');
             }
+            $edgeIds[$edge['edge_id']] = true;
+            $edgeById[$edge['edge_id']] = $edge;
         }
         foreach ($graph['paths'] as $path) {
             if (!is_array($path) || !is_array($path['seed_object_ref'] ?? null)
@@ -288,10 +309,22 @@ final class ScientificAssessmentSnapshotPersistenceService
                 || !is_array($path['edge_ids'] ?? null) || !array_is_list($path['edge_ids'])) {
                 throw new InvalidArgumentException('AL27281_GRAPH_PATH_INVALID');
             }
+            if ($path['edge_ids'] === []) {
+                throw new InvalidArgumentException('AL27281_GRAPH_PATH_EMPTY');
+            }
+            $expectedFrom = ExactDependencyIndex::objectRefKey($path['seed_object_ref']);
             foreach ($path['edge_ids'] as $edgeId) {
-                if (!is_string($edgeId) || preg_match('/\A[a-f0-9]{64}\z/', $edgeId) !== 1) {
+                if (!is_string($edgeId) || !isset($edgeById[$edgeId])) {
                     throw new InvalidArgumentException('AL27281_GRAPH_PATH_EDGE_ID_INVALID');
                 }
+                $edge = $edgeById[$edgeId];
+                if (ExactDependencyIndex::objectRefKey($edge['from_object_ref']) !== $expectedFrom) {
+                    throw new InvalidArgumentException('AL27281_GRAPH_PATH_DISCONNECTED');
+                }
+                $expectedFrom = ExactDependencyIndex::objectRefKey($edge['to_object_ref']);
+            }
+            if ($expectedFrom !== ExactDependencyIndex::objectRefKey($path['dependent_object_ref'])) {
+                throw new InvalidArgumentException('AL27281_GRAPH_PATH_ENDPOINT_MISMATCH');
             }
         }
     }
