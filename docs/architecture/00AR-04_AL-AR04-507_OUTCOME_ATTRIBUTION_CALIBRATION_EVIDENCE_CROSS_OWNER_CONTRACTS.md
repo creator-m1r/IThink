@@ -390,3 +390,8 @@ Change proposal: PROPOSED → OWNER_TRIAGE → APPROVED_FOR_TEST / REJECTED / DE
 AL-507 — L1 architecture/interface contract. Наличие процедур и инвариантов не доказывает работающую систему, качество прогнозов, точность причинной атрибуции или фактическое улучшение обучения. Runtime implementation, SQL schema, benchmark execution, online data collection, model training, calibration fitting and deployment are outside this stage. Требуется отдельная owner review, согласование форматов и последующая независимая эмпирическая проверка.
 
 Документ считается структурно полным, если независимый исполнитель может определить: какой прогноз был сделан; на каком основании; какой исход соответствует ему; почему исход квалифицирован; какие причины остаются гипотезами; какая метрика подходит; насколько независимы данные и evaluator; кто владеет изменением; как оно проверяется, одобряется, мониторится и откатывается; какие вопросы остались открытыми.
+
+
+## AL-509 interface adoption — diagnostic case handoff from forecast/outcome evidence
+
+AL-507 remains canonical owner of matched forecast/outcome attribution evidence, evaluator qualification, exposure lineage and calibration evidence. AL-509 consumes only the versioned evidence packages produced under AL-507 contracts and uses them as inputs to a broader diagnostic case when the discrepancy may involve multiple owners. AL-509 does not infer a cause from a forecast error alone, recompute calibration or modify forecast records. Unmatched, late, censored, dependent or evaluator-compromised evidence retains its AL-507 quality state and cannot silently become causal confirmation.
