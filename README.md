@@ -788,3 +788,7 @@ README roadmap registration
 
 ## AL-AR04-584 — Unified Cognitive Reasoning Engine
 - [AL-AR04-584 — multi-step inference, hypothesis management and proof-grounded conclusions](docs/architecture/00AR-04_AL-AR04-584_UNIFIED_COGNITIVE_REASONING_ENGINE_MULTISTEP_INFERENCE_HYPOTHESIS_MANAGEMENT_PROOF_GROUNDED_CONCLUSIONS.md) — 40 процедур, 275 инвариантов, 15 read-only views, EXP-584 (120 сценариев, все NOT_STARTED), Research 172 (28 источников). L1 documentary specification; depends on AL-583.
+
+
+## AL-AR04-585 — Unified Cognitive Decision Engine
+- [AL-AR04-585 — goals, value-based choice, risk analysis and governed action planning](docs/architecture/00AR-04_AL-AR04-585_UNIFIED_COGNITIVE_DECISION_ENGINE_GOAL_EVALUATION_VALUE_BASED_CHOICE_RISK_ANALYSIS_GOVERNED_ACTION_PLANNING.md) — 40 процедур, 275 инвариантов, 15 read-only views, EXP-585 (120 сценариев, все NOT_STARTED), Research 173 (28 источников). L1 documentary specification; depends on AL-584. Evaluation, selection, planning and authorization remain separate.
