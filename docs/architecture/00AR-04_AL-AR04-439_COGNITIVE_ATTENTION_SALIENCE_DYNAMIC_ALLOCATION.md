@@ -301,3 +301,12 @@ Known limits:
 8. How can omissions be measured when the missed target was never registered?
 9. How should internal thoughts compete with external events without creating rumination loops?
 10. Which claims about human attention can be safely abstracted into computational architecture, and which remain biological hypotheses?
+
+
+## AL-506 interface adoption — attention demand and epistemic effort
+
+AL-439 remains the sole owner of attentional selection, salience interpretation, foreground/background allocation, processing depth, interruption, deferral, fairness and attentional debt. AL-506 does not select targets or compute a competing priority score.
+
+For each eligible epistemic work item, AL-439 may emit an `AttentionDemandRequest` containing the canonical target ref, relevance vector, salience vector, urgency evidence, uncertainty-reduction potential, requested processing depth, switch cost, deferral consequence, review/reopen trigger, budget reference and policy revision. Information-value evidence from AL-468 and strategic context from AL-427 are inputs with provenance, not commands. Novelty, surprise and information gain cannot independently force interruption.
+
+AL-439 consumes AL-506's versioned cross-owner trace and AL-505 temporal validity, then returns its allocation/deferral acknowledgement. AL-046 remains global resource arbiter; AL-434 remains physical capacity owner; AL-420 remains workflow scheduler. Missing acknowledgement or stale owner revision remains UNKNOWN/BLOCKED. All deferred meaningful obligations retain debt and reopen conditions.

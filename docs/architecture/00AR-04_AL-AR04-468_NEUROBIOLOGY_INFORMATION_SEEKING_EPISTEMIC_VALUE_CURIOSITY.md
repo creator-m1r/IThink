@@ -386,3 +386,12 @@ EXP-381 содержит 96 сценариев (8 групп × 12). Все им
 - Документальная проверка не доказывает биологическую истинность, причинность, локализацию или эквивалентность программного алгоритма.
 - Не выполнялись исследования на людях/животных, нейрозаписи, стимуляции, lesion-процедуры, клинические оценки, независимые репликации, runtime, SQL-изменения, benchmarks, CI или GitHub Actions.
 - Для исследований с людьми/животными необходимы соответствующие этические и институциональные разрешения.
+
+
+## AL-506 interface adoption — evidence boundary
+
+AL-468 remains a research/evidence specification for information seeking, epistemic value, curiosity and neurobiological interpretation. It does not become a runtime curiosity controller, attention selector, task scheduler, global resource allocator or strategic decision owner.
+
+AL-506 may consume AL-468's typed evidence about gap classes, information gain, source independence, controllability, search cost, risk, learning progress and question saturation. Every evidence item retains source, design, causal strength, population/task scope, uncertainty and translation status. Neural evidence does not establish a software mechanism or consciousness. Runtime allocation decisions remain with AL-439, AL-045, AL-046, AL-427/032 and AL-434 under their respective contracts.
+
+The evidence profile must distinguish intrinsic epistemic interest from instrumental decision value. Neither one automatically authorizes acquisition, interruption, resource use or external action.

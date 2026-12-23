@@ -2213,3 +2213,12 @@ AL-045 предоставляет AL-044 утверждённый reasoning plan
 ---
 
 **Статус документа:** L1 — инженерная спецификация. Наличие процедуры, инвариантов и тестовых сценариев не означает, что AL-045 реализован, исполнен или эмпирически подтверждён.
+
+
+## AL-506 interface adoption — value-to-effort contract
+
+AL-045 remains the canonical owner of within-task strategy selection, EVC/VOI assessment, reasoning budgets, verification reserve, progressive deliberation and stop/continue decisions. AL-506 does not recalculate EVC/VOI or choose a reasoning strategy.
+
+AL-045 consumes `EpistemicWorkItem`, `DecisionContext`, `AttentionDemandRequest`, `CostVector` and AL-505 temporal constraints as references in a `DeliberationRequest`. It returns its own EVC/VOI estimates, minimum/expected/maximum effort, verification/recovery reserves, obligations, and stop conditions. It sends a task-local effort demand to AL-046 and receives portfolio admission/capacity feedback. AL-039 continues to own external acquisition; AL-427/032 owns strategic preferences and decision value.
+
+Information gain is not substituted for VOI; EVC remains the value of additional internal computation; budget exhaustion is not success. Mandatory verification gates override negative EVC. The full chain is traceable through AL-506, but AL-045 retains the final stop/continue decision.

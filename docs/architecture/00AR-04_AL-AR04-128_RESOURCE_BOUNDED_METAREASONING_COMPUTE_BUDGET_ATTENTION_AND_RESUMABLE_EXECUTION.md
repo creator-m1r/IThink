@@ -786,3 +786,10 @@ IThink не должен сводить приоритет к одному не�
 **Статус спецификации:** L1 — архитектурная спецификация.  
 **Не заявляется:** реализация, экспериментальная эффективность, доказанная универсальность, прохождение CI или независимая валидация.  
 **Обязательное продолжение:** реализация допускается только после отдельного проектирования, тестирования и governance-проверки.
+
+
+## AL-506 interface adoption — bounded metareasoning integration
+
+AL-128 is a resource-bounded metareasoning foundation. Current runtime ownership of within-task strategy selection, EVC, verification reserve and stop/continue belongs to AL-045; cross-task allocation belongs to AL-046; attentional selection belongs to AL-439; physical capacity belongs to AL-434.
+
+AL-506 provides a typed handoff and audit contract only. It must not be interpreted as a second metareasoning controller. Partial results, interruption, resume, uncertainty and cost accounting preserve their original owner contracts and AL-505 temporal provenance.
