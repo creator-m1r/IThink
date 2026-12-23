@@ -395,3 +395,8 @@ Research index registration
 ## Research 204 — Blackboard result semantics, workflow intermediates and provenance continuity
 
 - [Research 204](204_BLACKBOARD_RESULT_SEMANTICS_WORKFLOW_INTERMEDIATES_PROVENANCE.md) — 10 ETSI, W3C, OpenLineage and workflow-provenance sources on partial/alternative/completed outputs, intermediate artifacts, semantic validation and derivation lineage; AL-AR04-616.
+
+
+## Research 205 — Recovery checkpoints, provenance constraints and distributed-state reconciliation
+
+- [Research 205](205_RECOVERY_CHECKPOINTS_PROVENANCE_DISTRIBUTED_STATE_RECONCILIATION.md) — 10 sources on workflow checkpoint recovery, provenance constraints, partial-order validation, lineage, attestation evidence/appraisal and idempotent retry safety; AL-AR04-617.
