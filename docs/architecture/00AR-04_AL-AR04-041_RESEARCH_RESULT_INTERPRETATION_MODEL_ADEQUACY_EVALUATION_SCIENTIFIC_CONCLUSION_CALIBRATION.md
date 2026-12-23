@@ -1357,3 +1357,8 @@ AL-041 remains owner of scientific interpretation, engineering/practical signifi
 ## AL-520 interface — cumulative evidence and model adequacy
 
 AL-041 remains the owner of interpretation of research results, model-adequacy evaluation and calibrated scientific conclusions. AL-520 submits versioned evidence-synthesis dossiers, dependence graphs, outcome-specific certainty rationales and consolidation proposals. It MUST NOT translate study counts, pooled estimates or source prestige directly into scientific truth. AL-041 reviews whether the synthesized body of evidence warrants a change in model adequacy or conclusion, preserving scope and uncertainty.
+
+
+## AL-521 interface — contradiction and model adequacy
+
+AL-041 retains scientific conclusion calibration and model-adequacy authority. AL-521 provides scoped contradiction episodes, normalized assertions, temporal/context overlap, four-valued information state and affected inference paths. AL-041 determines whether the conflict changes scientific interpretation or model adequacy; AL-521 cannot resolve model truth by selecting one assertion.

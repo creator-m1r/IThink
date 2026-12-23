@@ -169,3 +169,8 @@ Research index registration
 ## Research index registration
 
 - [Research 108 — накопительный синтез свидетельств и консолидация научных знаний](108_CUMULATIVE_EVIDENCE_SYNTHESIS_AND_KNOWLEDGE_CONSOLIDATION.md) — 12 sources on systematic reviews, study/report identity, dependence, heterogeneity, missing evidence, certainty assessment and living evidence updates.
+
+
+## Research index registration
+
+- [Research 109 — обнаружение противоречий знаний, контекстное согласование и паранепротиворечивое рассуждение](109_KNOWLEDGE_CONTRADICTION_RECONCILIATION_AND_PARACONSISTENT_REASONING.md) — 12 sources on paraconsistent logic, belief revision, four-valued information, inconsistent knowledge bases and evolving scientific knowledge graphs.
