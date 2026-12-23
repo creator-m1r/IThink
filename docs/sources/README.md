@@ -66,6 +66,7 @@
 | [47_MULTICELLULAR_ORGANIZATION_INTEGRATED_PHYSIOLOGY.md](47_MULTICELLULAR_ORGANIZATION_INTEGRATED_PHYSIOLOGY.md) | OpenStax Anatomy & Physiology 2e; McMillen & Levin 2024; Mao & Wickström 2024; Parker 2024; Human Cell Atlas; APS multicellular tissue analysis and microphysiological systems; AL-AR04-459 |
 | [48_NEURAL_SYSTEMS_BRAIN_ORGANIZATION_NEUROPHYSIOLOGY.md](48_NEURAL_SYSTEMS_BRAIN_ORGANIZATION_NEUROPHYSIOLOGY.md) | NIH BICCN/BICAN; Allen Brain Atlas Cell Types; Rabinowitch et al. 2024; Barabási et al. 2025; homeostatic plasticity review 2024; Faust et al. 2024; multimodal neural interfaces 2025; developmental network review 2024 |
 | [49_NEUROBIOLOGY_MEMORY_LEARNING_CONSOLIDATION.md](49_NEUROBIOLOGY_MEMORY_LEARNING_CONSOLIDATION.md) | Kupke & Oliveira 2025; Ko et al. 2025; Lei et al. 2025; Zaki & Cai 2025; Lopez et al. 2024; engram dynamics 2024; sleep/replay and hippocampal-cortical consolidation |
+| [50_ATTENTION_CONSCIOUS_ACCESS_METACOGNITION.md](50_ATTENTION_CONSCIOUS_ACCESS_METACOGNITION.md) | Melloni et al. 2025; Mudrik et al. 2025; consciousness theory comparison; reportability, attention and metacognition |
 
 
 - [Принцип преобразования исторического опыта человечества в проверяемые созидательные знания](../principles/HUMANITY_KNOWLEDGE_CONVERSION_PRINCIPLE.md) — обязательная трассировка источника, метода и гражданского применения; оценка риска, доказательств, контрпримеров и независимая валидация.
