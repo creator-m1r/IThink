@@ -6,13 +6,16 @@ require_once __DIR__ . '/../src/autoload.php';
 use IThink\AgiPhp\Analysis\OwnerInFlightConcurrencyGateService;
 use IThink\AgiPhp\Memory\MemoryRepository;
 
-if (($argv[1] ?? '') !== '--worker' || count($argv) !== 8) {
+if (($argv[1] ?? '') !== '--worker' || count($argv) !== 9) {
     fwrite(STDERR, "USAGE: worker --worker DB_PATH OWNER_ID WORKER_ID REQUEST_ID BARRIER_PATH\n");
     exit(64);
 }
 
-[, , , $databasePath, $ownerId, $workerId, $requestId, $barrierPath] = $argv;
+[, , , $databasePath, $ownerId, $workerId, $requestId, $barrierPath, $readyPath] = $argv;
 try {
+    if (file_put_contents($readyPath, (string) getmypid(), LOCK_EX) === false) {
+        throw new RuntimeException('READY_MARKER_WRITE_FAILED');
+    }
     $deadline = microtime(true) + 15.0;
     while (!is_file($barrierPath)) {
         if (microtime(true) >= $deadline) {
