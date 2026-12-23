@@ -391,3 +391,8 @@ AL-527 uses AL-520 evidence synthesis, independence and source-dependence analys
 ## AL-527 interface — evidence lineage for decision premises
 
 AL-527 uses AL-520 evidence synthesis, independence and source-dependence analysis for material premises. Repeated citations or correlated sources cannot be counted as independent support. Decision review retains the evidence snapshot and its provenance.
+
+
+## AL-528 interface — evidence synthesis for lessons
+
+AL-528 relies on AL-520 for cumulative evidence synthesis, source dependence and cross-study support. Repeated incidents sharing one source or failure mechanism are not independent replications. A lesson's evidence snapshot, contradictory cases and replication status remain linked to the proposal.
