@@ -145,6 +145,11 @@ $result = RecoveryReceiptReconciler::reconcile($snapshot);
 $assert($result['status'] === 'COMMIT_PARTIAL_OR_CORRUPT', 'receipt hash mismatch must be corruption');
 
 $snapshot = $makeSnapshot();
+$snapshot['receipt']['content']['operation'] = 'TAMPERED';
+$result = RecoveryReceiptReconciler::reconcile($snapshot);
+$assert($result['status'] === 'COMMIT_PARTIAL_OR_CORRUPT', 'receipt content tampering without matching hash must be corruption');
+
+$snapshot = $makeSnapshot();
 $snapshot['participants'][0]['exact_version']['content_hash'] = str_repeat('0', 64);
 $result = RecoveryReceiptReconciler::reconcile($snapshot);
 $assert($result['status'] === 'COMMIT_PARTIAL_OR_CORRUPT', 'participant hash mismatch must be corruption');
@@ -231,6 +236,6 @@ echo json_encode([
     'test' => 'AL-272-94 Recovery Receipt Reconciliation',
     'status' => 'PASS',
     'assertions' => $assertions,
-    'runtime_execution' => 'EXECUTED_IF_THIS_SCRIPT_REACHES_OUTPUT',
+    'runtime_execution' => 'EXECUTED',
     'ci' => 'NOT_INVOKED',
 ], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) . PHP_EOL;
