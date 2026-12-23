@@ -836,3 +836,7 @@ README roadmap registration
 
 ## AL-AR04-596 — Unified Cognitive Multimodal Perception
 - [AL-AR04-596 — multimodal perception, sensory integration, attention and reality grounding](docs/architecture/00AR-04_AL-AR04-596_UNIFIED_COGNITIVE_MULTIMODAL_PERCEPTION_SENSORY_INTEGRATION_ATTENTION_REALITY_GROUNDING.md) — 40 процедур, 400 уникальных последовательных инвариантов, 40 read-only views, EXP-596 (160 сценариев, все NOT_STARTED), Research 184 (33 источника). L1 documentary specification; percepts and active-sensing proposals do not authorize external or physical actions.
+
+
+## AL-AR04-597 — Unified Cognitive Semantic Interpretation
+- [AL-AR04-597 — semantic interpretation, lexical meaning, contextual composition and concept-to-language mapping](docs/architecture/00AR-04_AL-AR04-597_UNIFIED_COGNITIVE_SEMANTIC_INTERPRETATION_LEXICAL_MEANING_CONTEXTUAL_COMPOSITION.md) — 42 procedures, 420 unique contiguous invariants, 43 read-only views, EXP-597 (168 scenarios, all NOT_STARTED), Research 185 (36 sources). L1 documentary specification; extends 00G/00R contracts without duplicating 00T-9 concept formation, 00T-10 grounding or AL-113 World Model.
