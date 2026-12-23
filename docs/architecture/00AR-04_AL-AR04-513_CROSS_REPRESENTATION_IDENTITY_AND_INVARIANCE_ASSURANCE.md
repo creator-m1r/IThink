@@ -443,3 +443,8 @@ AL-513 не вправе:
 ## AL-514 interface contract — context-dependent property significance
 
 AL-513 remains owner of scoped cross-representation identity, property correspondence, invariant profiles, loss profiles and representation-version equivalence. AL-514 consumes exact PropertyCorrespondenceRecord and CorrespondenceDecisionReceipt revisions to ensure that a property mapped across CAD, drawing, scan, measurement or simulation is the same typed property within a declared scope. AL-514 does not repeat representation matching, geometric comparison, measurement qualification or transformation lineage. If the mapping is partial, lossy, stale or unresolved, the significance dossier preserves that limitation.
+
+
+## AL-530 interface — cross-representation identity and invariance
+
+AL-513 remains owner of cross-representation identity, correspondence, invariant profiles and loss assurance for concrete artifacts/referents. AL-530 supplies composition-level semantic obligations and novel-combination tests; it must consume AL-513 receipts rather than create a competing correspondence ledger. Shared topic or structural similarity is not identity.
