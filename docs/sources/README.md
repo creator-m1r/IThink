@@ -135,3 +135,5 @@
 - [65_INVARIANT_PREDICTION_ABSTRACTION_SOUNDNESS_AND_COUNTEREXAMPLE_GUIDED_REFINEMENT.md](65_INVARIANT_PREDICTION_ABSTRACTION_SOUNDNESS_AND_COUNTEREXAMPLE_GUIDED_REFINEMENT.md) — invariant causal prediction, IRM limitations, abstract interpretation soundness, CEGAR counterexample concretization and domain validity; AL-AR04-366.
 
 - [66_TRUTH_MAINTENANCE_BELIEF_REVISION_AND_HISTORICAL_EXPOSURE.md](66_TRUTH_MAINTENANCE_BELIEF_REVISION_AND_HISTORICAL_EXPOSURE.md) — truth maintenance, dependency-directed belief revision/reconsideration, historical context and downstream exposure; AL-AR04-367.
+
+- [67_NEUROCOGNITIVE_MECHANISMS_OF_WORD_UNDERSTANDING.md](67_NEUROCOGNITIVE_MECHANISMS_OF_WORD_UNDERSTANDING.md) — нейрокогнитивные исследования семантического познания, распределённые системы представления и контроля, контекстное значение, N400 и вычислительная модель predictive coding; AL-AR04-368.
