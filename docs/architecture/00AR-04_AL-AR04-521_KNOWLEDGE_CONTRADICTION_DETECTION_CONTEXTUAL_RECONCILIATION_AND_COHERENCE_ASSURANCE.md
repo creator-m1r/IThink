@@ -362,3 +362,8 @@ AL-525 preserves conflicting memory traces, their contexts and version history a
 ## AL-526 interface — planning under contradictory knowledge
 
 AL-526 receives AL-521 contradiction states and preserves competing assumptions in candidate plans. It must not silently resolve contradictory preconditions by recency, confidence scalar or plan convenience. If a contradiction changes safety or feasibility, planning pauses, branches conditionally or requests evidence/authority review.
+
+
+## AL-526 interface — planning under contradictory knowledge
+
+AL-526 receives AL-521 contradiction states and preserves competing assumptions in candidate plans. It must not silently resolve contradictory preconditions by recency, confidence scalar or plan convenience. If a contradiction changes safety or feasibility, planning pauses, branches conditionally or requests evidence/authority review.
