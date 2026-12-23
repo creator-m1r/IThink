@@ -22,8 +22,10 @@ function al27289Assert(bool $condition, string $message): void
     }
 }
 
-function al27289Run(int $workerCount): array
+function al27289Run(int $workerCount, string $requestedJournalMode): array
 {
+    $requestedJournalMode = strtoupper($requestedJournalMode);
+    al27289Assert(in_array($requestedJournalMode, ['DELETE', 'WAL'], true), 'journal mode must be DELETE or WAL');
     if ($workerCount < 2 || $workerCount > 32) {
         throw new InvalidArgumentException('Worker count must be between 2 and 32');
     }
@@ -42,7 +44,8 @@ function al27289Run(int $workerCount): array
     $barrierPath = $directory . '/release.barrier';
     $pdo = new PDO('sqlite:' . $databasePath);
     $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-    $pdo->exec('PRAGMA journal_mode = DELETE');
+    $actualJournalMode = strtoupper((string) $pdo->query('PRAGMA journal_mode = ' . $requestedJournalMode)->fetchColumn());
+    al27289Assert($actualJournalMode === $requestedJournalMode, 'requested journal mode unavailable: ' . $requestedJournalMode . '; observed ' . $actualJournalMode);
     $pdo->exec('PRAGMA synchronous = FULL');
     $pdo->exec($schema);
     unset($pdo);
@@ -104,6 +107,7 @@ function al27289Run(int $workerCount): array
             al27289Assert($exitCode === 0, 'worker failed: ' . $workerId . ' stderr=' . $errorOutput);
             al27289Assert(($decoded['request_id'] ?? null) === $requestId, 'worker request identity mismatch');
             al27289Assert(($decoded['database_path'] ?? null) === $canonicalPath, 'worker opened a different canonical database path');
+            al27289Assert(($decoded['journal_mode'] ?? null) === $requestedJournalMode, 'worker observed a different SQLite journal mode');
             $identity = $decoded['database_identity'] ?? [];
             al27289Assert(
                 [(int) ($identity['device'] ?? -1), (int) ($identity['inode'] ?? -1)] === $parentIdentity,
@@ -148,7 +152,7 @@ function al27289Run(int $workerCount): array
             'worker_count' => $workerCount,
             'admitted_count' => count($permitted),
             'blocked_count' => $workerCount - count($permitted),
-            'journal_mode' => 'DELETE',
+            'journal_mode' => $requestedJournalMode,
             'database_path' => $canonicalPath,
             'database_identity' => ['device' => $parentIdentity[0], 'inode' => $parentIdentity[1]],
             'fencing_token' => $inspection['fencing_token'],
@@ -167,20 +171,24 @@ function al27289Run(int $workerCount): array
             @unlink($barrierPath);
             @unlink($databasePath);
             @unlink($databasePath . '-journal');
+            @unlink($databasePath . '-wal');
+            @unlink($databasePath . '-shm');
             @rmdir($directory);
         }
     }
 }
 
 $counts = $argv[1] ?? '2,4,8';
+$journalMode = strtoupper($argv[2] ?? 'DELETE');
 $workerCounts = array_values(array_unique(array_map('intval', explode(',', $counts))));
 $all = [];
 foreach ($workerCounts as $count) {
-    $all[] = al27289Run($count);
+    $all[] = al27289Run($count, $journalMode);
 }
 echo json_encode([
     'experiment' => 'EXP-213',
     'scenario_group' => 'same_host_same_file_simultaneous_acquisition',
+    'requested_journal_mode' => $journalMode,
     'runs' => $all,
     'execution_scope' => 'TEST_ONLY_NO_EXTERNAL_ADAPTER_CALL',
 ], JSON_PRETTY_PRINT | JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES) . PHP_EOL;
