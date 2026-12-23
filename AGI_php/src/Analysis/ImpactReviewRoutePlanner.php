@@ -32,8 +32,18 @@ final class ImpactReviewRoutePlanner
             || !array_is_list($assessment['verified_dossiers'])
             || !is_array($assessment['unresolved_dossiers']??null)
             || !array_is_list($assessment['unresolved_dossiers'])
+            || !is_array($assessment['graph']??null)
+            || !is_array($assessment['graph']['paths']??null)
+            || !array_is_list($assessment['graph']['paths'])
             || ($assessment['claim_truth_changed']??null)!==false) {
             throw new InvalidArgumentException('AL27277_IMPACT_ASSESSMENT_ENVELOPE_INVALID');
+        }
+        foreach($assessment['verified_dossiers'] as $position=>$dossier) {
+            if(!is_array($dossier)||!is_array($dossier['object_ref']??null)
+                || !is_string($dossier['content_hash']??null)
+                || preg_match('/\\A[a-f0-9]{64}\\z/',$dossier['content_hash'])!==1) {
+                throw new InvalidArgumentException('AL27277_VERIFIED_DOSSIER_INVALID:'.$position);
+            }
         }
         $digestInput=[
             'status'=>$assessment['status'],
