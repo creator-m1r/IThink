@@ -780,3 +780,18 @@ AL-272-77 partially implements proposal-only review routing from exact, hash-ver
 - Проверки: AGI_php/tests/al272_87_owner_resolution_admission_coordinator.php — 25 утверждений, NOT_RUN.
 
 AL-272-87 объединяет preflight AL-272-85, circuit breaker AL-272-86 и общие бюджеты владельца INITIAL / RETRY / RECOVERY_PROBE. Резервы неизменяемо хранятся в существующем Memory Core; новые SQL-таблицы не добавлялись. Только AL-272-85 выполняет повторы; один вызов координатора допускает не более одного точного чтения. PHP lint/runtime NOT_RUN; CI NOT_INVOKED.
+
+
+## AL-272-88 — Owner In-Flight Gate and Reconciliation
+
+- Architecture: docs/architecture/00AR-04_AL-AR04-272-88_OWNER_INFLIGHT_GATE_AND_ADMISSION_RECONCILIATION.md
+- EXP-212: docs/experiments/212_AL272_88_OWNER_INFLIGHT_GATE_VALIDATION_PLAN.md — 23 scenarios, NOT_STARTED.
+- Gate: AGI_php/src/Analysis/OwnerInFlightConcurrencyGateService.php.
+- Reconciliation: AGI_php/src/Analysis/OwnerResolutionAdmissionReconciliationService.php.
+- Coordinator: AGI_php/src/Analysis/OwnerResolutionAdmissionCoordinator.php.
+- Memory Core: MemoryRepository::compareAndSwapRecord() adds atomic expected-version append without new tables.
+- Attempt lifecycle: AL-272-85 emits durable intent/dispatch/outcome checkpoints.
+- Circuit integrity: CLOSED permits are persisted and required before recording outcomes.
+- Focused harness: AGI_php/tests/al272_88_owner_inflight_gate_and_reconciliation.php — 23 assertions, NOT_RUN.
+
+AL-272-88 serializes one in-flight resolution per owner for workers sharing the same SQLite Memory Core file. It uses a monotonic local fencing generation and a hash-chained CAS gate journal. There is no automatic TTL takeover: unknown remote outcomes quarantine the owner. Reconciliation may complete local bookkeeping from an exact verified outcome but never repeats network I/O. Pre-dispatch release requires human supervisor evidence. Cross-host coordination across independent SQLite files and remote enforcement of fencing tokens are NOT_IMPLEMENTED. PHP lint/runtime NOT_RUN; CI NOT_INVOKED.
