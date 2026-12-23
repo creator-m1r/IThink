@@ -87,7 +87,7 @@ These are case-local projections over owner-native records, not new canonical st
 - **SemanticContinuityDossier:** prior/new pins, owner map, consumer manifest, impact graph slice, per-consumer receipts, open frontier, notices, historical bindings, access limits and explicit non-claims.
 - **ClosureReceipt:** case_id, covered consumer scope, closure class, unresolved items, late-consumer reopen policy and historical cutoff.
 
-## 6. Thirty-eight detailed procedures
+## 6. Thirty-nine detailed procedures
 
 ### AL608.01 — Open bounded semantic continuity case
 
@@ -935,4 +935,4 @@ These are case-local projections over owner-native records, not new canonical st
 
 ## 9. Maturity and explicit non-claims
 
-L1 documentary architecture and interface contract only. The 38 procedures, 380 invariants, 38 read-only projections and 152 scenarios are specification artifacts. All scenarios are NOT_STARTED. No new semantic resolver, ontology store, lexical resource manager, global dependency graph, memory schema, cache invalidator, event broker, semantic runtime, migration, production integration or empirical test execution is implemented or claimed. No GitHub Actions workflow is added or invoked.
+L1 documentary architecture and interface contract only. The 39 procedures, 390 invariants, 39 read-only projections and 156 scenarios are specification artifacts. All scenarios are NOT_STARTED. No new semantic resolver, ontology store, lexical resource manager, global dependency graph, memory schema, cache invalidator, event broker, semantic runtime, migration, production integration or empirical test execution is implemented or claimed. No GitHub Actions workflow is added or invoked.
