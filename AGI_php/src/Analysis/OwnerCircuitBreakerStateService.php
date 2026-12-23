@@ -168,12 +168,36 @@ final class OwnerCircuitBreakerStateService
 
         if (!$success && ($diagnosticCode === null
             || !in_array($diagnosticCode, self::RETRYABLE_FAILURES, true))) {
+            $ignored = [
+                'event_kind' => 'NON_AVAILABILITY_FAILURE_IGNORED',
+                'occurred_at' => $nowUtc->format('Y-m-d\\TH:i:s\\Z'),
+                'actor' => $actor,
+                'request_id' => $requestId,
+                'state' => $state['state'],
+                'consecutive_failures' => $state['consecutive_failures'],
+                'half_open_successes' => $state['half_open_successes'],
+                'probe_claims' => $state['state'] === 'HALF_OPEN'
+                    ? $this->completeClaim($state['probe_claims'], $requestId, 'COMPLETED_NON_AVAILABILITY')
+                    : $state['probe_claims'],
+                'opened_at' => $state['opened_at'],
+                'open_until' => $state['open_until'],
+                'open_count' => $state['open_count'],
+                'diagnostic_code' => $diagnosticCode ?? 'UNCLASSIFIED_FAILURE',
+                'manual_override' => null,
+                'policy' => $p,
+                'processed_request_ids' => array_slice(
+                    array_merge($state['processed_request_ids'], [$requestId]),
+                    -self::MAX_HISTORY_EVENTS
+                ),
+            ];
+            $savedIgnored = $this->appendEvent($ownerId, $state, $ignored);
             return [
                 'status' => 'OUTCOME_NOT_COUNTED_AS_AVAILABILITY_FAILURE',
                 'owner_id' => $ownerId,
                 'request_id' => $requestId,
+                'event_id' => $savedIgnored['head_event_id'],
                 'diagnostic_code' => $diagnosticCode ?? 'UNCLASSIFIED_FAILURE',
-                'state' => $state['state'],
+                'state' => $savedIgnored['state'],
                 'availability_failure_counted' => false,
                 'scientific_validation' => 'NOT_PERFORMED',
             ];
