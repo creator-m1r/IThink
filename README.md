@@ -1625,3 +1625,13 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Scope: read-only audit from exact evidence/scope/risk review through decision-rights, human-decision binding, separate operational permit/admission, observed transition, monitoring, stop/rollback and post-deployment review.
 - Strict non-duplication: AL-257 remains canonical for signed human decisions; AL-256/258/259 for admission/controlled replay/verification; AL-071/089 for authority and safety; AL-330 for governed knowledge/model revision; AL-028/356 for orchestration/execution; AL-382 for realization; AL-329/370 for monitoring; AL-130/182 for provenance/ledger. AL-386 issues no approval, permit or deployment action.
 - EXP-299: 84 scenarios, all NOT_STARTED. Owner review NOT_STARTED; runtime API/schema inspection NOT_STARTED; implementation NOT_IMPLEMENTED; fixtures NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED. GitHub Actions/CI not run.
+
+
+## AL-AR04-387 — Experience-to-Knowledge Admission & Consequence Learning Integrity Audit
+
+- Architecture: `docs/architecture/00AR-04_AL-AR04-387_EXPERIENCE_TO_KNOWLEDGE_ADMISSION_AND_CONSEQUENCE_LEARNING_INTEGRITY_AUDIT.md`.
+- 36 algorithms AL387.01–AL387.36; 44 invariants INV387-01–INV387-44; 10 transient read-only projections; EXP-300 contains 84 scenarios T300-001–T300-084.
+- Research 86: `docs/sources/86_TEMPORAL_CREDIT_ASSIGNMENT_CAUSAL_EXPERIENCE_LEARNING_AND_PERFORMATIVE_FEEDBACK.md`.
+- Scope: read-only audit of episode identity, action/exposure, delayed and unintended outcomes, prediction/outcome alignment, temporal credit ambiguity, causal claim boundaries, evidence independence, generalization limits and routing of experience-derived candidates to canonical knowledge owners.
+- Strict non-duplication: AL-370 owns metacognitive control/feedback handoff; AL-382 owns actual intervention realization/fidelity; AL-327/214 own causal identification/counterfactual simulation; AL-131 owns belief revision; AL-243 owns candidate extraction/admission/World Model projection; AL-245 owns memory consolidation; AL-330 owns governed revision; AL-374/375 own historical as-of knowledge/self-knowledge; AL-367 owns downstream correction obligations. AL-387 admits no knowledge and updates no memory, belief, model or policy.
+- EXP-300: 84 scenarios, all NOT_STARTED. Owner review NOT_STARTED; runtime API/schema inspection NOT_STARTED; implementation NOT_IMPLEMENTED; fixtures NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED. GitHub Actions/CI not run.
