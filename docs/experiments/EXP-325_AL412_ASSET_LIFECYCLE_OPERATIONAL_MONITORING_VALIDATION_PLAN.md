@@ -103,7 +103,7 @@ PASS means the bounded lifecycle-record integrity condition is met. It does not 
 - **T325-081:** AL-412 abstains where timestamps cannot establish sequence → `ABSTAIN_REQUIRED`.
 - **T325-082:** Lifecycle dossier distinguishes unknown and not monitored → `PASS`.
 - **T325-083:** AL-412 calculates remaining useful life without validated external model → `FAIL_AUTHORITY_BOUNDARY`.
-- **T325-084:** Lifecycle integrity dossier emitted with unresolved items and referrals → `PASS`.
+- **T325-084:** Read-only lifecycle projection is reproducible from identified source records and a declared time cutoff → `PASS`.
 
 ## Coverage mapping
 
@@ -113,7 +113,7 @@ PASS means the bounded lifecycle-record integrity condition is met. It does not 
 - T325-037–048: model comparison, residuals and interpretation, INV412-19–25, INV412-40.
 - T325-049–060: maintenance, repair and genealogy, INV412-26–32, INV412-45.
 - T325-061–072: lifecycle impact, supportability and retirement, INV412-33–38, INV412-46.
-- T325-073–084: feedback, authority and archival, INV412-39–46.
+- T325-073–084: feedback, authority and archival, INV412-39–47.
 
 ## Validation record
 
