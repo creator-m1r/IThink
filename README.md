@@ -1685,3 +1685,13 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Scope: read-only audit that evidence for an exact composite competence is genuinely joint rather than a collection of isolated component results; checks versioned topology, interface semantics, dependencies, ordering/concurrency, state, timing, resources, failure propagation, pairwise/higher-order interactions, composition-level validation, uncertainty and claim scope.
 - Non-duplication: AL-121 owns composition construction/contracts/formal verification; AL-125 and AL-272-33 own algorithm synthesis; AL-272-47 owns multiscale model coupling; AL-211/135/212 own interaction analysis; AL-381 owns emergence attribution; AL-358 owns goal/plan portfolio coherence; AL-391 owns cross-domain transfer. AL-392 consumes their receipts and does not construct, verify, estimate, execute, learn, admit or authorize.
 - EXP-305: 84 scenarios, all NOT_STARTED. Owner review NOT_STARTED; runtime API/schema inspection NOT_STARTED; implementation NOT_IMPLEMENTED; fixtures NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED. GitHub Actions/CI not run.
+
+
+## AL-AR04-393 — Cognitive Overload, Graceful Degradation & Recovery Integrity Audit
+
+- Architecture: `docs/architecture/00AR-04_AL-AR04-393_COGNITIVE_OVERLOAD_GRACEFUL_DEGRADATION_AND_RECOVERY_INTEGRITY_AUDIT.md`.
+- 36 algorithms AL393.01–AL393.36; 44 invariants INV393-01–INV393-44; 10 transient read-only projections; EXP-306 contains 84 scenarios T306-001–T306-084.
+- Research 92: cognitive overload, task interruption/resumption, working-memory load, prospective goal encoding, dynamic context reconstruction and feedback-driven overload management.
+- Scope: read-only audit of cross-owner resilience under resource pressure: truthful degradation, critical-obligation continuity, deferred work and recovery debt, checkpoint/side-effect evidence, resume/reconstruction/restart distinction, dependency health and bounded recovery claims.
+- Canonical owners remain AL-109/111/112/128/219/246/272-35/272-36, runtime orchestration, AL-222/272-34, AL-121, AL-143/221 and provenance owners. AL-393 does not schedule, allocate, interrupt, checkpoint, resume, recover or update capabilities.
+- EXP-306: 84 scenarios, all NOT_STARTED. Owner review NOT_STARTED; runtime API/schema inspection NOT_STARTED; implementation NOT_IMPLEMENTED; fixtures NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED. GitHub Actions/CI not run.
