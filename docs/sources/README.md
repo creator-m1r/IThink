@@ -289,3 +289,6 @@
 
 
 - [131_MULTIMODAL_PERCEPTION_SENSOR_FUSION_AND_OBSERVATION_PROVENANCE.md](131_MULTIMODAL_PERCEPTION_SENSOR_FUSION_AND_OBSERVATION_PROVENANCE.md) — OGC/ISO observation semantics, W3C provenance and device descriptions, metrology and sensor interoperability (AL-AR04-432).
+
+
+- [132_EMBODIED_COGNITION_SENSORIMOTOR_GROUNDING_AND_SELF_MODEL.md](132_EMBODIED_COGNITION_SENSORIMOTOR_GROUNDING_AND_SELF_MODEL.md) — embodied sensorimotor control, hardware interfaces, industrial/collaborative robot safety and body-description formats (AL-AR04-433).
