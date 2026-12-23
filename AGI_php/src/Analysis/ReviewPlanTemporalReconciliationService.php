@@ -71,7 +71,7 @@ final class ReviewPlanTemporalReconciliationService
         }
 
         foreach ($revisions as $revision) {
-            if ($visited >= $maxComparisons || $truncated) {
+            if ($visited >= $maxComparisons || $bytesExamined > $maxTotalBytes) {
                 $truncated = true;
                 break;
             }
