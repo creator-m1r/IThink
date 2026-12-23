@@ -283,3 +283,5 @@ Research index registration
 | [164_EPISODIC_LEARNING_SKILL_ACQUISITION_TRANSFER.md](164_EPISODIC_LEARNING_SKILL_ACQUISITION_TRANSFER.md) | Эпизодическое обучение, приобретение навыков, перенос знаний и continual learning; AL-AR04-576 |
 
 | [165_METACOGNITION_CONFIDENCE_CALIBRATION_CAPABILITY_SELF_MODEL.md](165_METACOGNITION_CONFIDENCE_CALIBRATION_CAPABILITY_SELF_MODEL.md) | Метакогнитивный мониторинг, уверенность, калибровка и модель собственных возможностей; AL-AR04-577 |
+
+| [166_AUTOBIOGRAPHICAL_MEMORY_EVENT_HISTORY_LONGITUDINAL_CONTINUITY.md](166_AUTOBIOGRAPHICAL_MEMORY_EVENT_HISTORY_LONGITUDINAL_CONTINUITY.md) | Автобиографическая память, история событий и продольная непрерывность; AL-AR04-578 |
