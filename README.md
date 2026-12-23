@@ -665,3 +665,6 @@ README roadmap registration
 
 ## AL-AR04-551 — Multimodal Perception and Evidence-Guided Attention
 - [AL-AR04-551 — мультимодальное восприятие, внимание и активное получение свидетельств](docs/architecture/00AR-04_AL-AR04-551_MULTIMODAL_PERCEPTION_ATTENTION_ACTIVE_OBSERVATION.md) — 40 процедур, 250 инвариантов, 15 read-only views, EXP-551 (84 сценария, все NOT_STARTED), Research 139 (20 источников). Modality provenance, temporal/spatial alignment, scene hypotheses, attention control, active observation and graceful degradation; L1 documentary specification; depends on AL-550.
+
+## AL-AR04-552 — Unified Semantic Understanding and Compositional Reasoning
+- [AL-AR04-552 — формирование понятий, семантические структуры и композиционное рассуждение](docs/architecture/00AR-04_AL-AR04-552_UNIFIED_SEMANTIC_UNDERSTANDING_CONCEPT_FORMATION_COMPOSITIONAL_REASONING.md) — 40 процедур, 250 инвариантов, 15 read-only views, EXP-552 (84 сценария, все NOT_STARTED), Research 140 (15 источников). L1 documentary specification; depends on AL-551.
