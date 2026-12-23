@@ -158,6 +158,8 @@ function al27293RunScenario(string $mode, string $journalMode): array
             $expectedOutcome = 'UNCOMMITTED_TRANSACTION_ROLLED_BACK';
         }
 
+        $sqliteVersion = (string) $verifyPdo->query('SELECT sqlite_version()')->fetchColumn();
+        $pdoClientVersion = $verifyPdo->getAttribute(PDO::ATTR_CLIENT_VERSION);
         unset($verify, $verifyPdo);
         return [
             'scenario' => $mode,
@@ -170,8 +172,8 @@ function al27293RunScenario(string $mode, string $journalMode): array
             'observed_outcome' => 'VERIFIED_BY_FRESH_CONNECTION',
             'sqlite_integrity' => $integrity,
             'php_version' => PHP_VERSION,
-            'sqlite_version' => (string) $verifyPdo->query('SELECT sqlite_version()')->fetchColumn(),
-            'pdo_client_version' => $verifyPdo->getAttribute(PDO::ATTR_CLIENT_VERSION),
+            'sqlite_version' => $sqliteVersion,
+            'pdo_client_version' => $pdoClientVersion,
             'os_family' => PHP_OS_FAMILY,
             'source_revision' => getenv('GITHUB_SHA') ?: null,
             'event_count' => $eventCount,
