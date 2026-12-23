@@ -351,3 +351,8 @@ AL-520 is an L1 documentary architecture specification. Its invariants and scena
 ## AL-521 interface — cumulative evidence and contradiction episodes
 
 AL-520 retains cumulative evidence synthesis, study identity and dependence mapping. AL-521 consumes AL-520 dossiers and dependency graphs to distinguish independent disagreement from duplicate reports, overlapping cohorts or shared datasets. AL-521 returns contradiction dossiers and unresolved research needs; it does not duplicate study appraisal or meta-analysis.
+
+
+## AL-522 interface — causal evidence synthesis
+
+AL-520 retains study identity, evidence dependence, cumulative synthesis and certainty. AL-522 supplies estimand, intervention, outcome, population, context and design metadata so studies are compared only when causal targets are sufficiently aligned. AL-522 does not duplicate meta-analysis or evidence grading.

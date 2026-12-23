@@ -490,3 +490,8 @@ AL-512 retains reality correspondence and claim/evidence qualification. AL-520 s
 ## AL-521 interface — reality correspondence and claim qualification
 
 AL-512 retains claim/evidence qualification and reality correspondence. AL-521 preserves original assertions, source lineage, context and candidate incompatibilities; it cannot requalify sources or claims. Both-supporting-and-refuting evidence in one scope is an epistemic conflict state, not permission to promote either side as fact.
+
+
+## AL-522 interface — causal claim correspondence
+
+AL-512 retains reality correspondence and claim/evidence qualification. AL-522 records the causal target, intervention semantics, evidence, assumptions, identification and sensitivity. It cannot qualify its own causal claims or convert model assumptions into observed reality.

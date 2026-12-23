@@ -551,3 +551,11 @@ README roadmap registration
 ## README roadmap registration
 
 - [AL-AR04-521 — обнаружение противоречий знаний, контекстное согласование и контроль целостности](docs/architecture/00AR-04_AL-AR04-521_KNOWLEDGE_CONTRADICTION_DETECTION_CONTEXTUAL_RECONCILIATION_AND_COHERENCE_ASSURANCE.md) — 36 процедур, 110 инвариантов, 8 read-only views, EXP-521 (72 сценария), Research 109 (12 источников); classifies formal/contextual/temporal/semantic/measurement/modality/model conflicts, uses scoped four-valued information states and non-explosive inference containment, and routes revisions to canonical owners. L1; scenarios NOT_STARTED; depends on unmerged AL-520.
+
+
+## AL-AR04-522 — Causal Knowledge, Mechanism Discovery and Intervention Reasoning
+
+- Architecture: `docs/architecture/00AR-04_AL-AR04-522_CAUSAL_KNOWLEDGE_MECHANISM_DISCOVERY_AND_INTERVENTION_REASONING.md`.
+- Assurance: 36 operational procedures, 120 invariants, 8 read-only views, 72 validation scenarios (all NOT_STARTED), Research 110 (12 sources).
+- Scope: causal question and estimand, competing causal models, mechanism traceability, confounding/selection, identification before estimation, refutation and sensitivity, intervention semantics, counterfactual queries, transportability, uncertainty and domain action authorization.
+- Dependency: AL-AR04-521 branch `al-ar04-521-knowledge-contradiction-detection-contextual-reconciliation`; this PR remains documentary L1 and depends on the unmerged AL-521 chain.

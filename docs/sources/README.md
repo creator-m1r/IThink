@@ -174,3 +174,8 @@ Research index registration
 ## Research index registration
 
 - [Research 109 — обнаружение противоречий знаний, контекстное согласование и паранепротиворечивое рассуждение](109_KNOWLEDGE_CONTRADICTION_RECONCILIATION_AND_PARACONSISTENT_REASONING.md) — 12 sources on paraconsistent logic, belief revision, four-valued information, inconsistent knowledge bases and evolving scientific knowledge graphs.
+
+
+## Research 110 — Causal Knowledge, Mechanism Discovery and Intervention Reasoning
+
+- [110_CAUSAL_KNOWLEDGE_MECHANISM_DISCOVERY_AND_INTERVENTION_REASONING.md](110_CAUSAL_KNOWLEDGE_MECHANISM_DISCOVERY_AND_INTERVENTION_REASONING.md) — 12 references covering structural causal models, potential outcomes, causal graphs and discovery, confounding, estimands, identification, estimation, refutation, counterfactuals and transportability.
