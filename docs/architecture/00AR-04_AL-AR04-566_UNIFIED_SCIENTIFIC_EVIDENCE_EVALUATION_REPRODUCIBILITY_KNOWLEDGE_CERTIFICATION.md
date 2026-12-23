@@ -254,6 +254,46 @@ Prepare evidence-backed updates for AL-562, AL-564, AL-550 and canonical owners 
 
 Generate a reconstructable decision trace and support correction, supersession, suspension or revocation of a certificate when evidence changes.
 
+### AL566.31 — Source correction and retraction propagation
+
+Monitor correction, retraction, expression-of-concern and version notices; resolve affected evidence objects and initiate dependent-claim reassessment without erasing prior assessments.
+
+### AL566.32 — Evidence search completeness audit
+
+Assess search coverage, databases, date bounds, languages, grey literature, unpublished results, citation chaining and reproducible search logs.
+
+### AL566.33 — Evidence extraction and adjudication
+
+Extract outcomes, estimands, populations, methods and effect estimates with dual-review or adjudication rules; preserve disagreements and extraction provenance.
+
+### AL566.34 — Domain-specific appraisal framework registry
+
+Select and version appraisal frameworks appropriate to randomized, observational, diagnostic, qualitative, systematic-review, computational and engineering evidence.
+
+### AL566.35 — Qualitative and mechanistic evidence assessment
+
+Evaluate traceability, sampling, triangulation, negative cases, analytic reflexivity, mechanism plausibility and explanatory adequacy without forcing inappropriate numeric scoring.
+
+### AL566.36 — Diagnostic and measurement validation assessment
+
+Evaluate reference standards, sensitivity, specificity, calibration, repeatability, reproducibility, agreement and operating characteristics for measurement claims.
+
+### AL566.37 — Evidence freshness and temporal validity
+
+Determine whether evidence remains current under changes in technology, environment, population, standards, instruments and underlying processes.
+
+### AL566.38 — Certificate scope negotiation and communication
+
+Generate human-readable statements that expose what is supported, what is not, for whom, under which conditions and with what uncertainty.
+
+### AL566.39 — Independent assessor agreement analysis
+
+Measure agreement between assessors, distinguish disagreement in evidence extraction from disagreement in value judgments, and preserve adjudication rationale.
+
+### AL566.40 — Assessment method validation and calibration
+
+Validate the evaluator's own extraction, bias judgments, certainty calibration and certificate decisions against independent reviewed cases.
+
 ## 14. Выходные артефакты
 
 EvidenceAssessmentPackage, EvidenceIndependenceGraph, RiskOfBiasReport, MeasurementUncertaintyReport, ReproducibilityRecord, ReplicationAssessment, SynthesisReport, ContradictionRegister, RobustnessReport, TransportabilityAssessment, CertaintyProfile, KnowledgeCertificate, ReviewerDissentRecord, CanonicalOwnerHandoff.
