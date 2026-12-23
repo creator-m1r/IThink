@@ -586,3 +586,17 @@
 - A worldview snapshot can be reconstructed from exact input versions.
 - Canonical promotion remains governed by AL-538.
 - All scenarios remain NOT_STARTED until actually executed.
+
+### EXP-555-083
+
+- **Status:** NOT_STARTED
+- **Purpose:** Detect a false claim of theory unification where two formalisms share mathematical notation but represent different mechanisms and causal semantics.
+- **Evidence:** semantic variable mappings, mechanism descriptions, derivation assumptions, counterexamples and domain-expert review.
+- **Failure condition:** shared notation is accepted as identity, mechanism correspondence is assumed without evidence, or causal meaning is lost.
+
+### EXP-555-084
+
+- **Status:** NOT_STARTED
+- **Purpose:** Verify that a versioned unified-worldview snapshot can be reconstructed after source correction, model revision and partial contradiction resolution without rewriting historical states.
+- **Evidence:** immutable input identifiers, versioned mappings, dependency lineage, correction events, snapshot manifest and reproducible reconstruction record.
+- **Failure condition:** historical state changes silently, dependent claims are not re-evaluated, or snapshot inputs cannot be reconstructed.
