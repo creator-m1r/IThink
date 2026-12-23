@@ -499,3 +499,5 @@ AL-186: спецификация L1 и начальный PHP-срез (Environm
 - [AL-AR04-500 — нейрокогнитивные механизмы понимания языка, композиции смысла и вывода](docs/architecture/00AR-04_AL-AR04-500_NEUROCOGNITIVE_SEMANTIC_COMPREHENSION_COMPOSITION_INFERENCE.md) — 40 процедур, 120 инвариантов, 10 read-only views, EXP-414 (96 сценариев), Research 88 (16 источников).
 
 - [AL-AR04-501 — реконструкция структуры научной теории на масштабе целого документа](docs/architecture/00AR-04_AL-AR04-501_DOCUMENT_SCALE_THEORY_STRUCTURE_RECONSTRUCTION.md) — 40 процедур, 120 инвариантов, 10 read-only views, EXP-415 (96 сценариев), Research 89 (16 источников).
+
+- [AL-AR04-502 — синтез принципов на основе реконструированных теорий из нескольких источников](docs/architecture/00AR-04_AL-AR04-502_THEORY_GROUNDED_CROSS_SOURCE_PRINCIPLE_SYNTHESIS.md) — 40 процедур, 120 инвариантов, 10 read-only views, EXP-416 (96 сценариев), Research 90 (16 источников).
