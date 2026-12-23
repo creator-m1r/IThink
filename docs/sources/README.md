@@ -96,6 +96,7 @@
 | [76_NEUROSCIENCE_PROSPECTIVE_MEMORY_INTENTION.md](76_NEUROSCIENCE_PROSPECTIVE_MEMORY_INTENTION.md) | Prospective memory, intention maintenance, cue-triggered retrieval and action authorization boundaries; AL-AR04-488 |
 | [77_NEUROSCIENCE_EPISODIC_FUTURE_SIMULATION.md](77_NEUROSCIENCE_EPISODIC_FUTURE_SIMULATION.md) | Episodic future thinking, constructive simulation, counterfactual cognition and provenance; AL-AR04-489 |
 | [78_NEUROSCIENCE_PREDICTIVE_PERCEPTION_ERROR_CORRECTION.md](78_NEUROSCIENCE_PREDICTIVE_PERCEPTION_ERROR_CORRECTION.md) | Predictive perception, prediction error, sensory inference and model correction; AL-AR04-490 |
+| [79_NEUROSCIENCE_ACTIVE_INFORMATION_SEEKING_SENSING.md](79_NEUROSCIENCE_ACTIVE_INFORMATION_SEEKING_SENSING.md) | Active information seeking, information value, active sampling and sensing; AL-AR04-491 |
 
 - [Принцип преобразования исторического опыта человечества в проверяемые созидательные знания](../principles/HUMANITY_KNOWLEDGE_CONVERSION_PRINCIPLE.md) — обязательная трассировка источника, метода и гражданского применения; оценка риска, доказательств, контрпримеров и независимая валидация.
 
