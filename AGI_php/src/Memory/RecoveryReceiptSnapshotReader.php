@@ -153,6 +153,9 @@ final class RecoveryReceiptSnapshotReader
             }
             $participantIds[$participant['record_id']] = true;
         }
+        if (isset($participantIds[$receipt['record_id']])) {
+            throw new InvalidArgumentException('RECOVERY_SNAPSHOT_RECEIPT_CANNOT_BE_A_PARTICIPANT');
+        }
 
         if (!is_array($manifest['expected_events']) || $manifest['expected_events'] === []) {
             throw new InvalidArgumentException('RECOVERY_SNAPSHOT_EVENT_MANIFEST_INVALID');
