@@ -334,3 +334,6 @@ Research index registration
 
 
 | [186_FORMALIZATION_ASSURANCE_SEMANTIC_PRESERVATION_MODEL_ADEQUACY.md](186_FORMALIZATION_ASSURANCE_SEMANTIC_PRESERVATION_MODEL_ADEQUACY.md) | Formalization assurance, semantic-to-logic mapping, source/model traceability, assumptions, abstraction/refinement, proof and solver boundaries, SysML/OCL/TLA+/Alloy/SMT-LIB/TPTP/Lean/Dafny, V&V and provenance; AL-AR04-598 |
+
+
+- [Research 187 — Formal proof evidence admission, checker trust, provenance and epistemic claim binding](187_FORMAL_PROOF_EVIDENCE_ADMISSION_TRUST_AND_EPISTEMIC_BINDING.md) — 19 sources on Lean/Rocq/Isabelle proof kernels, axioms, assumptions, oracles, independent checkers, proof-carrying code and W3C provenance; AL-AR04-599.
