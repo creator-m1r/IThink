@@ -26,7 +26,8 @@ Verify that AL-272-95 builds the exact AL-272-94 evidence schema from one SQLite
 14. A same-identity event with a mismatching payload remains visible and yields COMMIT_PARTIAL_OR_CORRUPT.
 15. Externally managed transaction is rejected.
 16. A query-only connection rejects attempted writes.
-17. Identical evidence and database identity yield the same snapshot ID.
+17. Identical evidence and database identity yield the same snapshot ID;
+18. Receipt record cannot also be declared as a participant.
 
 ## Execution
 
