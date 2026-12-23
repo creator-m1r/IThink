@@ -3025,3 +3025,13 @@ README roadmap registration
 - Отличает локальную валидность представлений от межпредставительной согласованности; сохраняет конфликты и устаревшие проекции; не допускает выдачи staging за опубликованное состояние.
 - Границы ответственности: AL275/276 — представления и операции; AL272-57/58 — workspace и координация; AL129 — согласование ветвей; AL272-92 — атомарная граница хранения; AL130 — трассировка. AL275/276 находятся в отдельной незавершённой линии PR #1 и пока не включены в базовую ветку AL321.
 - CPU-first / SQL-friendly. Статус L1; EXP-232 NOT_STARTED; реализация, выполнение тестов, benchmark и независимая валидация не заявляются; CI NOT_INVOKED.
+
+## AL-AR04-322 L2 — deterministic control decision engine
+
+- Реализация: `AGI_php/src/CognitiveControlDecisionEngine.php`.
+- Адресный тест: `AGI_php/tests/al322_l2_cognitive_control_decision_engine.php`.
+- Контракт: `docs/implementation/AL-AR04-322_L2_IMPLEMENTATION_CONTRACT.md`.
+- Добавлен чистый детерминированный decision engine: hard-constraint filtering до ранжирования, явные статусы UNKNOWN, раздельные urgency/importance, resource-specific budgets, защищённый резерв, approval/permit checks, независимая проверка critical-risk вариантов, deadline checks, детерминированный digest и маршрутизация внешних эффектов только к AL-309 execution gate.
+- Существующие BudgetAllocator (AL-109), ResourceEnvelopeManager (AL-139), ControlledReplayExecutor (AL-258), AL-309 и AL-321 не заменяются и не дублируются.
+- Важное ограничение: реализация только выбирает допустимую опцию. Она не исполняет процедуру, не меняет workspace, не пишет долговременный журнал и не выдаёт разрешения. Поле `journal_persisted` всегда false до отдельного persistence adapter.
+- L2 source/test artifacts added. Local isolated mirror: PHP 8.4.24 syntax checks passed and 34 targeted assertions passed. The repository checkout itself was not executed; no integrated runtime, SQLite journal, benchmark or CI result is claimed. `pdo_sqlite` was unavailable in the local environment. GitHub Actions remain prohibited without separate explicit approval.
