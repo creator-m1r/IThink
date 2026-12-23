@@ -1379,3 +1379,12 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Не создаёт второй goal manager, planner, decision engine, authorization gate, executor, outcome evaluator, event ledger или trace database. Использует канонических владельцев AL-078/357, AL-027/079, AL-080, AL-257, AL-028/029, AL-072/130, AL-101/222, AL-272-62, AL-044, AL-356 и AL-358.
 - Research 58: `docs/sources/58_GOAL_PLAN_ACTION_EXECUTION_TRACEABILITY_AND_GOAL_COVERAGE.md`.
 - EXP-272: 84 scenarios, NOT_STARTED. Owner review, API/schema inspection, implementation, fixtures, tests and independent validation не выполнены. GitHub Actions/CI не запускались.
+
+## AL-AR04-360 — Post-Recovery Cognitive State Reconstitution & Operational Re-entry Audit
+
+- Спецификация: `docs/architecture/00AR-04_AL-AR04-360_POST_RECOVERY_COGNITIVE_STATE_RECONSTITUTION_AND_OPERATIONAL_REENTRY_AUDIT.md`.
+- 36 алгоритмов AL360.01–AL360.36; 44 инварианта INV360-01–INV360-44; 10 transient read-only projections; EXP-273 содержит 84 сценария T273-001–T273-084.
+- AL-360 проверяет семантическую согласованность восстановленного когнитивного состояния после crash/restart/snapshot restore/runtime succession: global cut, event replay, projection watermarks, goals/intents, working state, context, memory, world model, skills, policies, authority, external effects and consumer-specific re-entry readiness.
+- Не создаёт recovery executor, snapshot writer, replay engine, memory store, state repairer, lease issuer, authorization gate или runtime activation controller. Переиспользует AL-091/092, AL-073/074, AL-024/272-57, AL-093/320, AL-113/147/149, AL-178/245/272-50, AL-334/335, AL-272-90–AL-273-05 и AL-357/359.
+- Research 59: `docs/sources/59_DISTRIBUTED_STATE_RECONSTITUTION_AND_COGNITIVE_RECOVERY_READINESS.md`.
+- EXP-273: 84 scenarios, NOT_STARTED. Owner review, API/schema inspection, implementation, fixtures, tests and independent validation не выполнены. GitHub Actions/CI не запускались.
