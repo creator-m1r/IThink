@@ -28,7 +28,7 @@ An object detector, language model, embedding similarity or fused classifier pro
 
 Relevant validation includes calibration residuals, time/space alignment, modality-specific accuracy, association errors, uncertainty calibration, false positives/negatives, latency, resource use, missing/degraded channels, partial corruption, recovery, abstention and independent ground truth. Report trial denominators and domain boundaries. A benchmark score is not a safety case or evidence of reliability in a different environment.
 
-## Bibliography (32 sources)
+## Bibliography (33 sources)
 
 1. **ROS 2 sensor_msgs — ROS 2 sensor_msgs package documentation.** https://docs.ros.org/en/rolling/p/sensor_msgs/ — Standard message definitions for image, camera information, point cloud, IMU, range, temperature, fluid pressure, magnetic field and related sensor data; message definitions do not certify sensor calibration or accuracy.
 
