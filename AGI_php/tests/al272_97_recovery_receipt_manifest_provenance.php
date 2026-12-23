@@ -245,6 +245,43 @@ $assert(($verified['automatic_replay'] ?? null) === 'FORBIDDEN', 'provenance ver
 $assert(($verified['release_authority'] ?? null) === 'NONE', 'provenance verification must never grant release authority');
 $assert((int) $pdo->query('PRAGMA query_only')->fetchColumn() === 1, 'verifier must leave its dedicated connection read-only');
 
+
+$pdo->exec('PRAGMA query_only = OFF');
+$wrongEventClaims = $claims;
+$wrongEventClaims['contract_id'] = str_repeat('c', 32);
+$wrongEventClaims['human_approval']['event_hash'] = str_repeat('f', 64);
+$wrongEventContract = RecoveryReceiptManifestContract::create($wrongEventClaims);
+$wrongEventRejected = false;
+try {
+    RecoveryReceiptManifestProvenanceVerifier::verify(
+        $pdo,
+        'sqlite-al27297-test-db',
+        $wrongEventContract,
+        base64_encode($rootPublic)
+    );
+} catch (Throwable $error) {
+    $wrongEventRejected = $error->getMessage() === 'RECOVERY_PROVENANCE_APPROVAL_BINDING_MISMATCH:event_hash';
+}
+$assert($wrongEventRejected, 'manifest must reject a different AL-182 approval event hash');
+
+$pdo->exec('PRAGMA query_only = OFF');
+$wrongOriginClaims = $claims;
+$wrongOriginClaims['contract_id'] = str_repeat('d', 32);
+$wrongOriginClaims['origin']['content_hash'] = str_repeat('e', 64);
+$wrongOriginContract = RecoveryReceiptManifestContract::create($wrongOriginClaims);
+$wrongOriginRejected = false;
+try {
+    RecoveryReceiptManifestProvenanceVerifier::verify(
+        $pdo,
+        'sqlite-al27297-test-db',
+        $wrongOriginContract,
+        base64_encode($rootPublic)
+    );
+} catch (Throwable $error) {
+    $wrongOriginRejected = $error->getMessage() === 'RECOVERY_PROVENANCE_ORIGIN_CONTENT_HASH_MISMATCH';
+}
+$assert($wrongOriginRejected, 'manifest must reject an altered immutable origin digest');
+
 echo json_encode([
     'test' => 'AL-272-97 Recovery Receipt Manifest Provenance Binding',
     'status' => 'AUTHORED_NOT_EXECUTED',
