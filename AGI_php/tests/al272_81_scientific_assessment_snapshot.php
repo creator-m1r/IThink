@@ -300,6 +300,36 @@ try {
 }
 al27281Check($duplicateManifestRejected, 'duplicate manifest provenance revisions are rejected');
 
+$missingEdgeManifest = $assessment;
+unset($missingEdgeManifest['graph']['edges'][0]['manifest_revision']);
+$missingEdgeManifestRejected = false;
+try {
+    $service->persist($missingEdgeManifest, $provenance, 'al27281-test');
+} catch (InvalidArgumentException $error) {
+    $missingEdgeManifestRejected = $error->getMessage() === 'AL27281_GRAPH_EDGE_INVALID';
+}
+al27281Check($missingEdgeManifestRejected, 'dependency edge without an exact manifest revision is rejected');
+
+$unusedManifest = $provenance;
+$unusedManifest['dependency_manifests'][] = [
+    'record_id' => 'DM-UNUSED',
+    'revision_id' => 1,
+    'object_ref' => [
+        'owner_id' => 'memory_core',
+        'object_type' => 'dependency_manifest',
+        'stable_id' => 'DM-UNUSED',
+        'revision_id' => 1,
+    ],
+    'content_hash' => str_repeat('8', 64),
+];
+$unusedManifestRejected = false;
+try {
+    $service->persist($assessment, $unusedManifest, 'al27281-test');
+} catch (InvalidArgumentException $error) {
+    $unusedManifestRejected = $error->getMessage() === 'AL27281_UNUSED_DEPENDENCY_MANIFEST_PROVENANCE';
+}
+al27281Check($unusedManifestRejected, 'unreferenced dependency manifest provenance is rejected');
+
 $changedProvenance = $provenance;
 $changedProvenance['parameters']['max_depth'] = 32;
 $changed = $service->persist($assessment, $changedProvenance, 'al27281-test');
@@ -317,4 +347,4 @@ al27281Check(
     'pinned revision one remains readable after a later record revision exists'
 );
 
-echo "AL-272-81 ScientificAssessmentSnapshotPersistenceService: PASS (32 assertions)\n";
+echo "AL-272-81 ScientificAssessmentSnapshotPersistenceService: PASS (34 assertions)\n";
