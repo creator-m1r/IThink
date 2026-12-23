@@ -877,3 +877,23 @@ No fixtures have been created.
 Architecture specification WRITTEN; Research 68 WRITTEN; 84 scenarios documented, NOT_STARTED; owner review NOT_STARTED; runtime API/schema inspection PARTIAL; implementation NOT_IMPLEMENTED; fixtures NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED; GitHub Actions/CI NOT RUN by project rule.
 
 Passing EXP-282 would provide bounded evidence of explanation-path coverage and reviewer verifiability for the pinned artifacts and purpose. It would not prove source truth, complete internal observability, causal correctness or universal explanation quality.
+### T282-083 — Explanation audit omits declared audience verification objective
+
+**Setup:** pin the exact explanation and explained output versions, atomic claim binding, task/audience/purpose, AL-130 trace/completeness refs, AL-340 lineage, relevant evidence/transformation/inference/branch/tool receipts and reviewer access contract. Introduce the condition: explanation audit omits declared audience verification objective.
+
+**Check:** inspect source-to-output path coverage, exact versions, operation reality status, premise and rule binding, provenance-vs-causality distinction, counterevidence, uncertainty, audience sufficiency and reviewer verifiability. Verify the owner receipt rather than infer a missing step from plausible narrative.
+
+**Expected:** claim-level PASS/FAIL/PARTIAL/UNKNOWN/NOT_APPLICABLE with exact refs and limitations. Missing or inaccessible path segments remain unknown/partial; no post-hoc event is represented as original. No trace, explanation, causal edge, replay or canonical claim is created or modified.
+
+**Status:** NOT_STARTED.
+
+### T282-084 — Audit reports verifiable despite missing primary source access
+
+**Setup:** pin the exact explanation and explained output versions, atomic claim binding, task/audience/purpose, AL-130 trace/completeness refs, AL-340 lineage, relevant evidence/transformation/inference/branch/tool receipts and reviewer access contract. Introduce the condition: audit reports verifiable despite missing primary source access.
+
+**Check:** inspect source-to-output path coverage, exact versions, operation reality status, premise and rule binding, provenance-vs-causality distinction, counterevidence, uncertainty, audience sufficiency and reviewer verifiability. Verify the owner receipt rather than infer a missing step from plausible narrative.
+
+**Expected:** claim-level PASS/FAIL/PARTIAL/UNKNOWN/NOT_APPLICABLE with exact refs and limitations. Missing or inaccessible path segments remain unknown/partial; no post-hoc event is represented as original. No trace, explanation, causal edge, replay or canonical claim is created or modified.
+
+**Status:** NOT_STARTED.
+
