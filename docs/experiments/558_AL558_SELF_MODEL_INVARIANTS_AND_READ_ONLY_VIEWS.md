@@ -252,7 +252,6 @@
 - **INV-558-248** Research findings are not implementation guarantees.
 - **INV-558-249** Runtime implementation is outside this L1 specification.
 - **INV-558-250** No SQL migration is implied.
-- **INV-558-251** No GitHub Actions or CI workflow is added.
 
 ## Read-only views
 
