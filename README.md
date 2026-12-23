@@ -1112,3 +1112,12 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - AL-250 сохраняет ownership transferability estimator meta-evaluation; AL-272-39 — научную валидацию; AL-329 — мониторинг деградации; AL-330 — управляемое изменение знания/модели; Memory Core — каноническое хранение.
 - Research 30: `docs/sources/30_CAPABILITY_CENTRIC_EVALUATION_CONTINUAL_LEARNING_RETENTION_AND_MEASUREMENT_COMPARABILITY.md`.
 - EXP-242: NOT_STARTED. Реализация, fixtures, тесты, benchmark и независимая валидация не заявляются. GitHub Actions/CI не запускались.
+
+## AL-AR04-332 — межалгоритмическая координация учебных эпизодов и типизированные handoff
+
+- Спецификация: `docs/architecture/00AR-04_AL-AR04-332_LEARNING_EPISODE_INTEROPERABILITY_TYPED_HANDOFFS_AND_LIFECYCLE_CONSISTENCY_GOVERNANCE.md`.
+- 36 алгоритмов AL332.01–AL332.36; 44 инварианта INV332-01–INV332-44; 84 сценария T243-001–T243-084 в EXP-243; 10 логических структур данных.
+- AL-332 — интеграционный контракт, а не новый механизм обучения: единая идентичность эпизода, parent/child correlation, typed owner handoffs, immutable plan snapshots, idempotency, actual-vs-planned reconciliation, partial/pause/cancel/unknown outcomes и evidence lineage.
+- Критическая граница: AL-019 владеет acquisition/practice; AL-214 — trajectory and interval planning; AL-216 — retrieval/self-explanation; AL-235 — strategy composition/order/interference; AL-230 — strategy efficacy experiments; AL-272-28 — competency path; AL-272-56 — self-model and outcome interpretation; AL-331 — assessment instruments. AL-332 не дублирует их алгоритмы, расписания, записи или полномочия.
+- Research 31: `docs/sources/31_CONTEXT_DEPENDENT_PRACTICE_TEMPORAL_DISTRIBUTION_AND_LEARNING_SEQUENCE_MODERATORS.md`.
+- EXP-243: NOT_STARTED. Реализация, fixtures, тесты, benchmark и независимая валидация не заявляются. GitHub Actions/CI не запускались.
