@@ -331,3 +331,6 @@ Research index registration
 
 
 | [185_SEMANTIC_INTERPRETATION_LEXICAL_MEANING_DISCOURSE_KNOWLEDGE_REPRESENTATION.md](185_SEMANTIC_INTERPRETATION_LEXICAL_MEANING_DISCOURSE_KNOWLEDGE_REPRESENTATION.md) | lexical form and sense, morphology, semantic roles, compositional semantics, discourse, pragmatics, multilingual mapping, ISO terminology/LMF, RDF/OWL/SKOS/SHACL, provenance, concept theories and symbol grounding; AL-AR04-597 |
+
+
+| [186_FORMALIZATION_ASSURANCE_SEMANTIC_PRESERVATION_MODEL_ADEQUACY.md](186_FORMALIZATION_ASSURANCE_SEMANTIC_PRESERVATION_MODEL_ADEQUACY.md) | Formalization assurance, semantic-to-logic mapping, source/model traceability, assumptions, abstraction/refinement, proof and solver boundaries, SysML/OCL/TLA+/Alloy/SMT-LIB/TPTP/Lean/Dafny, V&V and provenance; AL-AR04-598 |
