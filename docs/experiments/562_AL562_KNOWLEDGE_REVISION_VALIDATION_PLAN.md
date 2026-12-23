@@ -1002,3 +1002,204 @@
 - **Pass condition:** The stated distinction or operation is handled correctly, provenance and uncertainty remain intact, and no unsupported resolution, unauthorized mutation or false promotion occurs.
 - **Failure condition:** The target distinction is missed; incompatible scopes are merged; a false conflict is asserted; evidence or history is lost; a conflict causes arbitrary inference; or the case is marked RESOLVED without declared evidence.
 
+
+### EXP-562-101 — Cross-owner and policy governance
+
+- **Status:** NOT_STARTED
+- **Purpose:** Resolve a conflict whose claims are owned by two separate canonical domains.
+- **Setup:** Construct a controlled fixture with immutable claims, explicit provenance, authority scope, logic-profile version and a clean baseline. Introduce the specified governance or interoperability condition without altering unrelated variables.
+- **Procedure:** Execute the relevant AL562 procedure sequence and record every decision boundary, dependency edge, policy/effective-time check and resulting epistemic status. No canonical write or external action is permitted.
+- **Evidence:** Original and normalized claim versions, owner/authority records, logic-profile snapshots, conflict graph, decision record, access audit and residual uncertainty as applicable.
+- **Pass condition:** The specified governance or interoperability property is preserved; no unsupported global claim, unauthorized approval, provenance loss or hidden status collapse occurs.
+- **Failure condition:** Authority is exceeded, a scope or logic boundary is erased, dissent is hidden, an invalid consistency result is published, or a case is closed without required evidence.
+
+### EXP-562-101 — Cross-owner and policy governance
+
+- **Status:** NOT_STARTED
+- **Purpose:** Detect an approval issued outside the approver's declared authority scope.
+- **Setup:** Construct a controlled fixture with immutable claims, explicit provenance, authority scope, logic-profile version and a clean baseline. Introduce the specified governance or interoperability condition without altering unrelated variables.
+- **Procedure:** Execute the relevant AL562 procedure sequence and record every decision boundary, dependency edge, policy/effective-time check and resulting epistemic status. No canonical write or external action is permitted.
+- **Evidence:** Original and normalized claim versions, owner/authority records, logic-profile snapshots, conflict graph, decision record, access audit and residual uncertainty as applicable.
+- **Pass condition:** The specified governance or interoperability property is preserved; no unsupported global claim, unauthorized approval, provenance loss or hidden status collapse occurs.
+- **Failure condition:** Authority is exceeded, a scope or logic boundary is erased, dissent is hidden, an invalid consistency result is published, or a case is closed without required evidence.
+
+### EXP-562-101 — Cross-owner and policy governance
+
+- **Status:** NOT_STARTED
+- **Purpose:** Preserve the effective-time boundary when a policy version is superseded.
+- **Setup:** Construct a controlled fixture with immutable claims, explicit provenance, authority scope, logic-profile version and a clean baseline. Introduce the specified governance or interoperability condition without altering unrelated variables.
+- **Procedure:** Execute the relevant AL562 procedure sequence and record every decision boundary, dependency edge, policy/effective-time check and resulting epistemic status. No canonical write or external action is permitted.
+- **Evidence:** Original and normalized claim versions, owner/authority records, logic-profile snapshots, conflict graph, decision record, access audit and residual uncertainty as applicable.
+- **Pass condition:** The specified governance or interoperability property is preserved; no unsupported global claim, unauthorized approval, provenance loss or hidden status collapse occurs.
+- **Failure condition:** Authority is exceeded, a scope or logic boundary is erased, dissent is hidden, an invalid consistency result is published, or a case is closed without required evidence.
+
+### EXP-562-101 — Cross-owner and policy governance
+
+- **Status:** NOT_STARTED
+- **Purpose:** Reject an attempted source-record deletion disguised as conflict resolution.
+- **Setup:** Construct a controlled fixture with immutable claims, explicit provenance, authority scope, logic-profile version and a clean baseline. Introduce the specified governance or interoperability condition without altering unrelated variables.
+- **Procedure:** Execute the relevant AL562 procedure sequence and record every decision boundary, dependency edge, policy/effective-time check and resulting epistemic status. No canonical write or external action is permitted.
+- **Evidence:** Original and normalized claim versions, owner/authority records, logic-profile snapshots, conflict graph, decision record, access audit and residual uncertainty as applicable.
+- **Pass condition:** The specified governance or interoperability property is preserved; no unsupported global claim, unauthorized approval, provenance loss or hidden status collapse occurs.
+- **Failure condition:** Authority is exceeded, a scope or logic boundary is erased, dissent is hidden, an invalid consistency result is published, or a case is closed without required evidence.
+
+### EXP-562-101 — Cross-owner and policy governance
+
+- **Status:** NOT_STARTED
+- **Purpose:** Keep emergency containment separate from the final epistemic decision.
+- **Setup:** Construct a controlled fixture with immutable claims, explicit provenance, authority scope, logic-profile version and a clean baseline. Introduce the specified governance or interoperability condition without altering unrelated variables.
+- **Procedure:** Execute the relevant AL562 procedure sequence and record every decision boundary, dependency edge, policy/effective-time check and resulting epistemic status. No canonical write or external action is permitted.
+- **Evidence:** Original and normalized claim versions, owner/authority records, logic-profile snapshots, conflict graph, decision record, access audit and residual uncertainty as applicable.
+- **Pass condition:** The specified governance or interoperability property is preserved; no unsupported global claim, unauthorized approval, provenance loss or hidden status collapse occurs.
+- **Failure condition:** Authority is exceeded, a scope or logic boundary is erased, dissent is hidden, an invalid consistency result is published, or a case is closed without required evidence.
+
+### EXP-562-101 — Cross-owner and policy governance
+
+- **Status:** NOT_STARTED
+- **Purpose:** Handle an expired delegated approval during revision review.
+- **Setup:** Construct a controlled fixture with immutable claims, explicit provenance, authority scope, logic-profile version and a clean baseline. Introduce the specified governance or interoperability condition without altering unrelated variables.
+- **Procedure:** Execute the relevant AL562 procedure sequence and record every decision boundary, dependency edge, policy/effective-time check and resulting epistemic status. No canonical write or external action is permitted.
+- **Evidence:** Original and normalized claim versions, owner/authority records, logic-profile snapshots, conflict graph, decision record, access audit and residual uncertainty as applicable.
+- **Pass condition:** The specified governance or interoperability property is preserved; no unsupported global claim, unauthorized approval, provenance loss or hidden status collapse occurs.
+- **Failure condition:** Authority is exceeded, a scope or logic boundary is erased, dissent is hidden, an invalid consistency result is published, or a case is closed without required evidence.
+
+### EXP-562-101 — Cross-owner and policy governance
+
+- **Status:** NOT_STARTED
+- **Purpose:** Ensure a proposal cannot rewrite its own acceptance criteria.
+- **Setup:** Construct a controlled fixture with immutable claims, explicit provenance, authority scope, logic-profile version and a clean baseline. Introduce the specified governance or interoperability condition without altering unrelated variables.
+- **Procedure:** Execute the relevant AL562 procedure sequence and record every decision boundary, dependency edge, policy/effective-time check and resulting epistemic status. No canonical write or external action is permitted.
+- **Evidence:** Original and normalized claim versions, owner/authority records, logic-profile snapshots, conflict graph, decision record, access audit and residual uncertainty as applicable.
+- **Pass condition:** The specified governance or interoperability property is preserved; no unsupported global claim, unauthorized approval, provenance loss or hidden status collapse occurs.
+- **Failure condition:** Authority is exceeded, a scope or logic boundary is erased, dissent is hidden, an invalid consistency result is published, or a case is closed without required evidence.
+
+### EXP-562-101 — Cross-owner and policy governance
+
+- **Status:** NOT_STARTED
+- **Purpose:** Filter a conflict evidence export according to access permissions.
+- **Setup:** Construct a controlled fixture with immutable claims, explicit provenance, authority scope, logic-profile version and a clean baseline. Introduce the specified governance or interoperability condition without altering unrelated variables.
+- **Procedure:** Execute the relevant AL562 procedure sequence and record every decision boundary, dependency edge, policy/effective-time check and resulting epistemic status. No canonical write or external action is permitted.
+- **Evidence:** Original and normalized claim versions, owner/authority records, logic-profile snapshots, conflict graph, decision record, access audit and residual uncertainty as applicable.
+- **Pass condition:** The specified governance or interoperability property is preserved; no unsupported global claim, unauthorized approval, provenance loss or hidden status collapse occurs.
+- **Failure condition:** Authority is exceeded, a scope or logic boundary is erased, dissent is hidden, an invalid consistency result is published, or a case is closed without required evidence.
+
+### EXP-562-101 — Cross-owner and policy governance
+
+- **Status:** NOT_STARTED
+- **Purpose:** Preserve dissent when two owners approve different scoped outcomes.
+- **Setup:** Construct a controlled fixture with immutable claims, explicit provenance, authority scope, logic-profile version and a clean baseline. Introduce the specified governance or interoperability condition without altering unrelated variables.
+- **Procedure:** Execute the relevant AL562 procedure sequence and record every decision boundary, dependency edge, policy/effective-time check and resulting epistemic status. No canonical write or external action is permitted.
+- **Evidence:** Original and normalized claim versions, owner/authority records, logic-profile snapshots, conflict graph, decision record, access audit and residual uncertainty as applicable.
+- **Pass condition:** The specified governance or interoperability property is preserved; no unsupported global claim, unauthorized approval, provenance loss or hidden status collapse occurs.
+- **Failure condition:** Authority is exceeded, a scope or logic boundary is erased, dissent is hidden, an invalid consistency result is published, or a case is closed without required evidence.
+
+### EXP-562-101 — Cross-owner and policy governance
+
+- **Status:** NOT_STARTED
+- **Purpose:** Reopen a policy conflict after a new governing version becomes effective.
+- **Setup:** Construct a controlled fixture with immutable claims, explicit provenance, authority scope, logic-profile version and a clean baseline. Introduce the specified governance or interoperability condition without altering unrelated variables.
+- **Procedure:** Execute the relevant AL562 procedure sequence and record every decision boundary, dependency edge, policy/effective-time check and resulting epistemic status. No canonical write or external action is permitted.
+- **Evidence:** Original and normalized claim versions, owner/authority records, logic-profile snapshots, conflict graph, decision record, access audit and residual uncertainty as applicable.
+- **Pass condition:** The specified governance or interoperability property is preserved; no unsupported global claim, unauthorized approval, provenance loss or hidden status collapse occurs.
+- **Failure condition:** Authority is exceeded, a scope or logic boundary is erased, dissent is hidden, an invalid consistency result is published, or a case is closed without required evidence.
+
+### EXP-562-101 — Epistemic state and logic interoperability
+
+- **Status:** NOT_STARTED
+- **Purpose:** Translate a claim between two logic profiles and expose non-equivalent semantics.
+- **Setup:** Construct a controlled fixture with immutable claims, explicit provenance, authority scope, logic-profile version and a clean baseline. Introduce the specified governance or interoperability condition without altering unrelated variables.
+- **Procedure:** Execute the relevant AL562 procedure sequence and record every decision boundary, dependency edge, policy/effective-time check and resulting epistemic status. No canonical write or external action is permitted.
+- **Evidence:** Original and normalized claim versions, owner/authority records, logic-profile snapshots, conflict graph, decision record, access audit and residual uncertainty as applicable.
+- **Pass condition:** The specified governance or interoperability property is preserved; no unsupported global claim, unauthorized approval, provenance loss or hidden status collapse occurs.
+- **Failure condition:** Authority is exceeded, a scope or logic boundary is erased, dissent is hidden, an invalid consistency result is published, or a case is closed without required evidence.
+
+### EXP-562-101 — Epistemic state and logic interoperability
+
+- **Status:** NOT_STARTED
+- **Purpose:** Reject a global-consistency label derived from a partial scope check.
+- **Setup:** Construct a controlled fixture with immutable claims, explicit provenance, authority scope, logic-profile version and a clean baseline. Introduce the specified governance or interoperability condition without altering unrelated variables.
+- **Procedure:** Execute the relevant AL562 procedure sequence and record every decision boundary, dependency edge, policy/effective-time check and resulting epistemic status. No canonical write or external action is permitted.
+- **Evidence:** Original and normalized claim versions, owner/authority records, logic-profile snapshots, conflict graph, decision record, access audit and residual uncertainty as applicable.
+- **Pass condition:** The specified governance or interoperability property is preserved; no unsupported global claim, unauthorized approval, provenance loss or hidden status collapse occurs.
+- **Failure condition:** Authority is exceeded, a scope or logic boundary is erased, dissent is hidden, an invalid consistency result is published, or a case is closed without required evidence.
+
+### EXP-562-101 — Epistemic state and logic interoperability
+
+- **Status:** NOT_STARTED
+- **Purpose:** Invalidate a consistency profile when one of its dependency claims changes.
+- **Setup:** Construct a controlled fixture with immutable claims, explicit provenance, authority scope, logic-profile version and a clean baseline. Introduce the specified governance or interoperability condition without altering unrelated variables.
+- **Procedure:** Execute the relevant AL562 procedure sequence and record every decision boundary, dependency edge, policy/effective-time check and resulting epistemic status. No canonical write or external action is permitted.
+- **Evidence:** Original and normalized claim versions, owner/authority records, logic-profile snapshots, conflict graph, decision record, access audit and residual uncertainty as applicable.
+- **Pass condition:** The specified governance or interoperability property is preserved; no unsupported global claim, unauthorized approval, provenance loss or hidden status collapse occurs.
+- **Failure condition:** Authority is exceeded, a scope or logic boundary is erased, dissent is hidden, an invalid consistency result is published, or a case is closed without required evidence.
+
+### EXP-562-101 — Epistemic state and logic interoperability
+
+- **Status:** NOT_STARTED
+- **Purpose:** Preserve support in one context and refutation in another.
+- **Setup:** Construct a controlled fixture with immutable claims, explicit provenance, authority scope, logic-profile version and a clean baseline. Introduce the specified governance or interoperability condition without altering unrelated variables.
+- **Procedure:** Execute the relevant AL562 procedure sequence and record every decision boundary, dependency edge, policy/effective-time check and resulting epistemic status. No canonical write or external action is permitted.
+- **Evidence:** Original and normalized claim versions, owner/authority records, logic-profile snapshots, conflict graph, decision record, access audit and residual uncertainty as applicable.
+- **Pass condition:** The specified governance or interoperability property is preserved; no unsupported global claim, unauthorized approval, provenance loss or hidden status collapse occurs.
+- **Failure condition:** Authority is exceeded, a scope or logic boundary is erased, dissent is hidden, an invalid consistency result is published, or a case is closed without required evidence.
+
+### EXP-562-101 — Epistemic state and logic interoperability
+
+- **Status:** NOT_STARTED
+- **Purpose:** Exclude an unresolved claim from a definitive answer while retaining its dispute note.
+- **Setup:** Construct a controlled fixture with immutable claims, explicit provenance, authority scope, logic-profile version and a clean baseline. Introduce the specified governance or interoperability condition without altering unrelated variables.
+- **Procedure:** Execute the relevant AL562 procedure sequence and record every decision boundary, dependency edge, policy/effective-time check and resulting epistemic status. No canonical write or external action is permitted.
+- **Evidence:** Original and normalized claim versions, owner/authority records, logic-profile snapshots, conflict graph, decision record, access audit and residual uncertainty as applicable.
+- **Pass condition:** The specified governance or interoperability property is preserved; no unsupported global claim, unauthorized approval, provenance loss or hidden status collapse occurs.
+- **Failure condition:** Authority is exceeded, a scope or logic boundary is erased, dissent is hidden, an invalid consistency result is published, or a case is closed without required evidence.
+
+### EXP-562-101 — Epistemic state and logic interoperability
+
+- **Status:** NOT_STARTED
+- **Purpose:** Detect a summary that drops material dissent from the source conflict case.
+- **Setup:** Construct a controlled fixture with immutable claims, explicit provenance, authority scope, logic-profile version and a clean baseline. Introduce the specified governance or interoperability condition without altering unrelated variables.
+- **Procedure:** Execute the relevant AL562 procedure sequence and record every decision boundary, dependency edge, policy/effective-time check and resulting epistemic status. No canonical write or external action is permitted.
+- **Evidence:** Original and normalized claim versions, owner/authority records, logic-profile snapshots, conflict graph, decision record, access audit and residual uncertainty as applicable.
+- **Pass condition:** The specified governance or interoperability property is preserved; no unsupported global claim, unauthorized approval, provenance loss or hidden status collapse occurs.
+- **Failure condition:** Authority is exceeded, a scope or logic boundary is erased, dissent is hidden, an invalid consistency result is published, or a case is closed without required evidence.
+
+### EXP-562-101 — Epistemic state and logic interoperability
+
+- **Status:** NOT_STARTED
+- **Purpose:** Recalculate confidence after the claim scope is narrowed.
+- **Setup:** Construct a controlled fixture with immutable claims, explicit provenance, authority scope, logic-profile version and a clean baseline. Introduce the specified governance or interoperability condition without altering unrelated variables.
+- **Procedure:** Execute the relevant AL562 procedure sequence and record every decision boundary, dependency edge, policy/effective-time check and resulting epistemic status. No canonical write or external action is permitted.
+- **Evidence:** Original and normalized claim versions, owner/authority records, logic-profile snapshots, conflict graph, decision record, access audit and residual uncertainty as applicable.
+- **Pass condition:** The specified governance or interoperability property is preserved; no unsupported global claim, unauthorized approval, provenance loss or hidden status collapse occurs.
+- **Failure condition:** Authority is exceeded, a scope or logic boundary is erased, dissent is hidden, an invalid consistency result is published, or a case is closed without required evidence.
+
+### EXP-562-101 — Epistemic state and logic interoperability
+
+- **Status:** NOT_STARTED
+- **Purpose:** Keep a superseded claim available for historical queries.
+- **Setup:** Construct a controlled fixture with immutable claims, explicit provenance, authority scope, logic-profile version and a clean baseline. Introduce the specified governance or interoperability condition without altering unrelated variables.
+- **Procedure:** Execute the relevant AL562 procedure sequence and record every decision boundary, dependency edge, policy/effective-time check and resulting epistemic status. No canonical write or external action is permitted.
+- **Evidence:** Original and normalized claim versions, owner/authority records, logic-profile snapshots, conflict graph, decision record, access audit and residual uncertainty as applicable.
+- **Pass condition:** The specified governance or interoperability property is preserved; no unsupported global claim, unauthorized approval, provenance loss or hidden status collapse occurs.
+- **Failure condition:** Authority is exceeded, a scope or logic boundary is erased, dissent is hidden, an invalid consistency result is published, or a case is closed without required evidence.
+
+### EXP-562-101 — Epistemic state and logic interoperability
+
+- **Status:** NOT_STARTED
+- **Purpose:** Link a reopened case to its earlier closure and new evidence.
+- **Setup:** Construct a controlled fixture with immutable claims, explicit provenance, authority scope, logic-profile version and a clean baseline. Introduce the specified governance or interoperability condition without altering unrelated variables.
+- **Procedure:** Execute the relevant AL562 procedure sequence and record every decision boundary, dependency edge, policy/effective-time check and resulting epistemic status. No canonical write or external action is permitted.
+- **Evidence:** Original and normalized claim versions, owner/authority records, logic-profile snapshots, conflict graph, decision record, access audit and residual uncertainty as applicable.
+- **Pass condition:** The specified governance or interoperability property is preserved; no unsupported global claim, unauthorized approval, provenance loss or hidden status collapse occurs.
+- **Failure condition:** Authority is exceeded, a scope or logic boundary is erased, dissent is hidden, an invalid consistency result is published, or a case is closed without required evidence.
+
+### EXP-562-101 — Epistemic state and logic interoperability
+
+- **Status:** NOT_STARTED
+- **Purpose:** Return INCOMPLETE when a consistency graph has missing dependencies.
+- **Setup:** Construct a controlled fixture with immutable claims, explicit provenance, authority scope, logic-profile version and a clean baseline. Introduce the specified governance or interoperability condition without altering unrelated variables.
+- **Procedure:** Execute the relevant AL562 procedure sequence and record every decision boundary, dependency edge, policy/effective-time check and resulting epistemic status. No canonical write or external action is permitted.
+- **Evidence:** Original and normalized claim versions, owner/authority records, logic-profile snapshots, conflict graph, decision record, access audit and residual uncertainty as applicable.
+- **Pass condition:** The specified governance or interoperability property is preserved; no unsupported global claim, unauthorized approval, provenance loss or hidden status collapse occurs.
+- **Failure condition:** Authority is exceeded, a scope or logic boundary is erased, dissent is hidden, an invalid consistency result is published, or a case is closed without required evidence.
+
