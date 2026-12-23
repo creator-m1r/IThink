@@ -961,9 +961,9 @@ No GitHub Actions workflow is added or invoked. No CI result is claimed.
 ## 15. Exit criteria
 
 The documentary stage is structurally complete only when:
-- all 37 procedures retain purpose, inputs, operations, output, failure/recovery and verification obligation;
-- all 370 invariants are unique and contiguous;
-- all 37 read-only views are unique and contiguous;
+- all 38 procedures retain purpose, inputs, operations, output, failure/recovery and verification obligation;
+- all 380 invariants are unique and contiguous;
+- all 38 read-only views are unique and contiguous;
 - all 148 scenarios are unique, contiguous and NOT_STARTED;
 - Research 190 sources and limits are registered;
 - canonical owner boundaries and integration links are explicit;
