@@ -1596,3 +1596,12 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Non-duplication: AL-211 owns interaction discovery; AL-135/212 own mechanism/feedback analysis; AL-214 owns counterfactual simulation and order comparisons; AL-327 owns causal estimands and identification; AL-382 owns member-level execution fidelity. AL-383 only audits identity/history/estimand continuity.
 - Research 82: `docs/sources/82_JOINT_INTERVENTION_STRATEGIES_TIME_VARYING_TREATMENTS_INTERACTION_SCALES_AND_INTERFERENCE.md`.
 - EXP-296: 84 scenarios, NOT_STARTED. Owner review NOT_STARTED; runtime API/schema inspection PARTIAL; implementation, fixtures, tests and independent validation not performed. GitHub Actions/CI not run.
+
+
+## AL-AR04-384 — Causal Strategy Adaptation, Sequential Decision History & Policy Revision Integrity Audit
+
+- Architecture: `docs/architecture/00AR-04_AL-AR04-384_CAUSAL_STRATEGY_ADAPTATION_SEQUENTIAL_DECISION_HISTORY_AND_POLICY_REVISION_INTEGRITY_AUDIT.md`.
+- 36 algorithms AL384.01–AL384.36; 44 invariants INV384-01–INV384-44; 10 transient read-only projections; EXP-297 contains 84 scenarios T297-001–T297-084.
+- Research 83: `docs/sources/83_ADAPTIVE_POLICIES_SEQUENTIAL_DECISIONS_AS_OF_INFORMATION_AND_REVISION_INTEGRITY.md`.
+- EXP-297: 84 scenarios, all NOT_STARTED. Owner review NOT_STARTED; runtime API/schema inspection NOT_STARTED; implementation NOT_IMPLEMENTED; fixtures NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED. GitHub Actions/CI not run.
+- Scope: cross-owner audit of policy version at decision time, as-of information availability, temporal leakage, sequential history, overrides, prospective policy activation, in-flight trajectories, revision evidence cutoffs and evaluation partition integrity. No policy learning, causal estimation, execution, authorization or second event store.
