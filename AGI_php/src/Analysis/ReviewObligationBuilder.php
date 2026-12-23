@@ -14,6 +14,7 @@ final class ReviewObligationBuilder
         array $objectRef,
         string $dossierHash,
         string $assessmentDigest,
+        string $routingPolicyDigest,
         array $requirement,
         array $owner,
         array $competencies,
@@ -28,6 +29,7 @@ final class ReviewObligationBuilder
             'target_object_ref'=>$objectRef,
             'target_content_hash'=>$dossierHash,
             'assessment_digest'=>$assessmentDigest,
+            'routing_policy_digest'=>$routingPolicyDigest,
             'requirement_id'=>$requirement['requirement_id'],
         ];
         $obligationId=hash('sha256',MemoryRepository::encodeCanonical($identity));
@@ -39,6 +41,7 @@ final class ReviewObligationBuilder
             'target_object_ref_key'=>$targetKey,
             'target_content_hash'=>$dossierHash,
             'assessment_digest'=>$assessmentDigest,
+            'routing_policy_digest'=>$routingPolicyDigest,
             'requirement_id'=>$requirement['requirement_id'],
             'review_type'=>$requirement['review_type'],
             'reason_code'=>$requirement['reason_code'],
