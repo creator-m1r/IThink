@@ -340,3 +340,8 @@ AL-517 does not implement a general psychological model, diagnose clinical condi
 ## 17. Maturity and verification boundary
 
 This is an L1 documentary architecture specification. The 100 invariants and 72 scenarios are proposed assurance obligations, not evidence of runtime correctness. No learner study, model benchmark, SQL execution, runtime integration, clinical validation, physical experiment, CI or GitHub Actions validation is claimed or introduced.
+
+
+## AL-518 interface — transfer and counterfactual probes
+
+AL-517 owns evidence-driven diagnosis and explanatory refinement. AL-518 requests transfer and counterfactual probes as target-specific assessment tasks, and returns their task envelope, support conditions, mapping receipt, model assumptions and outcomes to AL-517/AL-436. Failure to transfer MUST be routed as a candidate gap with alternatives (retrieval, mapping, prerequisite, mechanism, language, tool or task defect); it is not automatically a misconception. AL-518 does not duplicate AL-517's refinement loop.
