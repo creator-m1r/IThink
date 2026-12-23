@@ -175,6 +175,7 @@ final class CognitiveControlDecisionEngine
             'rejected_options' => $rejected,
             'reason_codes' => $reasonCodes,
             'resource_availability_after_reserve_and_consumption' => $normalizedBudget['available'],
+            'resource_availability_for_protected_obligations' => $normalizedBudget['protected_available'],
             'input_digest' => $inputDigest,
             'decision_digest' => hash('sha256', $this->encodeCanonical($decisionBody)),
             'execution_performed' => false,
@@ -220,6 +221,7 @@ final class CognitiveControlDecisionEngine
         $reserve = $this->normalizeResourceMap($budget['protected_reserve'], 'PROTECTED_RESERVE');
         $consumed = $this->normalizeResourceMap($budget['consumed'], 'CONSUMED');
         $available = [];
+        $protectedAvailable = [];
 
         foreach ($capacity as $resource => $amount) {
             $reserved = $reserve[$resource] ?? 0.0;
@@ -228,6 +230,7 @@ final class CognitiveControlDecisionEngine
                 throw new InvalidArgumentException('AL322_BUDGET_OVERCOMMITTED:' . $resource);
             }
             $available[$resource] = $amount - $reserved - $used;
+            $protectedAvailable[$resource] = $amount - $used;
         }
         foreach (array_keys($reserve + $consumed) as $resource) {
             if (!array_key_exists($resource, $capacity)) {
@@ -235,12 +238,14 @@ final class CognitiveControlDecisionEngine
             }
         }
         ksort($available, SORT_STRING);
+        ksort($protectedAvailable, SORT_STRING);
 
         return [
             'capacity' => $capacity,
             'protected_reserve' => $reserve,
             'consumed' => $consumed,
             'available' => $available,
+            'protected_available' => $protectedAvailable,
             'budget_id' => is_string($budget['budget_id'] ?? null) ? $budget['budget_id'] : null,
             'budget_version' => is_string($budget['budget_version'] ?? null) ? $budget['budget_version'] : 'UNVERSIONED',
         ];
@@ -372,6 +377,16 @@ final class CognitiveControlDecisionEngine
             throw new InvalidArgumentException('AL322_RESOURCE_COSTS_UNKNOWN');
         }
 
+        $provenanceRefs = $option['provenance_refs'] ?? [];
+        if (!is_array($provenanceRefs)) {
+            throw new InvalidArgumentException('AL322_PROVENANCE_REFS_INVALID');
+        }
+        foreach ($provenanceRefs as $reference) {
+            if (!is_string($reference) || trim($reference) === '') {
+                throw new InvalidArgumentException('AL322_PROVENANCE_REF_INVALID');
+            }
+        }
+
         return [
             'option_id' => $option['option_id'],
             'operation_type' => $option['operation_type'],
@@ -400,7 +415,7 @@ final class CognitiveControlDecisionEngine
             'estimate_confidence' => $normalizedNumbers['estimate_confidence'],
             'evaluation_basis' => is_string($evaluationBasis) ? $evaluationBasis : null,
             'resource_costs' => $resourceCosts,
-            'provenance_refs' => is_array($option['provenance_refs'] ?? null) ? array_values($option['provenance_refs']) : [],
+            'provenance_refs' => array_values($provenanceRefs),
             'requires_external_dispatch_gate' => $option['operation_class'] === 'EXTERNAL_EFFECT',
         ];
     }
@@ -457,6 +472,10 @@ final class CognitiveControlDecisionEngine
             };
         } elseif ($option['human_approval_status'] === 'DENIED') {
             $reasons[] = 'HUMAN_APPROVAL_DENIED';
+        } elseif (!$approvalRequired && !in_array($option['human_approval_status'], ['NOT_REQUIRED', 'APPROVED'], true)) {
+            $reasons[] = $option['human_approval_status'] === 'PENDING'
+                ? 'HUMAN_APPROVAL_REQUIRED'
+                : 'HUMAN_APPROVAL_UNKNOWN';
         }
 
         if ($option['operation_class'] === 'EXTERNAL_EFFECT'
@@ -467,10 +486,13 @@ final class CognitiveControlDecisionEngine
             };
         }
 
+        $availableForOption = $option['protected_obligation']
+            ? $budget['protected_available']
+            : $budget['available'];
         foreach ($option['resource_costs'] as $resource => $cost) {
-            if (!array_key_exists($resource, $budget['available'])) {
+            if (!array_key_exists($resource, $availableForOption)) {
                 $reasons[] = 'RESOURCE_CAPACITY_UNKNOWN:' . $resource;
-            } elseif ($cost > $budget['available'][$resource] + 1.0e-12) {
+            } elseif ($cost > $availableForOption[$resource] + 1.0e-12) {
                 $reasons[] = 'RESOURCE_BUDGET_INSUFFICIENT:' . $resource;
             }
         }
@@ -498,7 +520,7 @@ final class CognitiveControlDecisionEngine
             }
         }
         if ($left['deadline_at'] !== null && $right['deadline_at'] !== null) {
-            $deadlineCompare = strcmp($left['deadline_at'], $right['deadline_at']);
+            $deadlineCompare = (new DateTimeImmutable($left['deadline_at'])) <=> (new DateTimeImmutable($right['deadline_at']));
             if ($deadlineCompare !== 0) {
                 return $deadlineCompare;
             }
