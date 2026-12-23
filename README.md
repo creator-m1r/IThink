@@ -1140,3 +1140,12 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Граница ответственности: AL-092 — общая согласованность когнитивного состояния; AL-029 — distributed synchronization/recovery; AL-066/067 — knowledge transactions/conflict arbitration; AL-129 — branch merge/invariant execution checks; AL-098/120 — discovery/parameterization/applicability of invariants; AL-074/Memory Core — canonical persistence; AL-147/097/131 — belief revision; AL-221/272-56 — self-model; AL-330 — governed change lifecycle. AL-334 не создаёт собственную state machine, invariant registry, transaction, snapshot, event ledger or rollback engine.
 - Research 33: `docs/sources/33_STATE_TRANSITION_FORMAL_SEMANTICS_INVARIANTS_AND_COMPOSITIONALITY.md`.
 - EXP-246: 72 сценария, NOT_STARTED. Owner review, API/schema inspection, implementation, fixtures, tests, benchmarks and independent validation не выполнены. GitHub Actions/CI не запускались.
+
+## AL-AR04-335 — совместимость версий межсистемного контекста решения и аудит допустимости потребления
+
+- Спецификация: `docs/architecture/00AR-04_AL-AR04-335_CROSS_DOMAIN_DECISION_CONTEXT_VERSION_COMPATIBILITY_AND_CONSUMER_ELIGIBILITY_AUDIT.md`.
+- 32 алгоритма AL335.01–AL335.32; 44 инварианта INV335-01–INV335-44; 80 сценариев T247-001–T247-080 в EXP-247; 10 transient read-only projections.
+- AL-335 проверяет, можно ли использовать конкретный набор owner-issued versions в одном task/decision context: exact version pins, dependency relations, entity/task/domain/environment/time scope, schema/model/transform versions, units/coordinate frames, provenance, epistemic labels, consistency class, snapshot membership and consumer-specific eligibility.
+- Важная граница: AL-058 владеет retrieval freshness/revalidation/invalidation; AL-092 — общей когнитивной согласованностью и транзакционными snapshot; AL-113 — World Model/Situation Model synchronization; AL-074 — memory/index versions and watermarks; AL-050 — provenance/evidence; AL-129 — branch freshness/merge; AL-149/333 — event identity and causal semantics; AL-331 — assessment comparability. AL-335 не вычисляет freshness, не строит snapshot, не инвалидирует кэш, не обновляет World Model и не выдаёт разрешения.
+- Research 34: `docs/sources/34_CROSS_DOMAIN_VERSION_COMPATIBILITY_DECISION_CONTEXT_AND_SNAPSHOT_SEMANTICS.md`.
+- EXP-247: 80 сценариев, NOT_STARTED. Owner review, API/schema inspection, implementation, fixtures, tests, benchmarks and independent validation не выполнены. GitHub Actions/CI не запускались.
