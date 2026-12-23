@@ -82,6 +82,7 @@ final class RecoveryReceiptReconciler
             $participantIds = [];
             $participantsAtBefore = true;
             $participantsAtAfter = true;
+            $hasLaterParticipantHead = false;
             $verifiedParticipants = [];
 
             foreach ($snapshot['participants'] as $participant) {
@@ -134,11 +135,16 @@ final class RecoveryReceiptReconciler
                 if ($participant['current_version'] < $participant['after_version']) {
                     return self::corrupt($result, 'PARTICIPANT_CURRENT_VERSION_BEHIND_EXACT_REVISION:' . $id);
                 }
+                if ($participant['current_version'] > $participant['after_version']) {
+                    $hasLaterParticipantHead = true;
+                }
                 $participantsAtBefore = false;
                 $verifiedParticipants[] = [
                     'record_id' => $id,
                     'version_no' => $exact['version_no'],
                     'content_hash' => $exact['content_hash'],
+                    'current_version' => $participant['current_version'],
+                    'head_advanced_after_commit' => $participant['current_version'] > $participant['after_version'],
                 ];
             }
 
@@ -191,7 +197,9 @@ final class RecoveryReceiptReconciler
             if (!$participantsAtAfter || count($verifiedParticipants) !== count($snapshot['participants'])) {
                 return self::corrupt($result, 'RECEIPT_PRESENT_BUT_PARTICIPANT_SET_INCOMPLETE');
             }
-            $result['participant_state'] = 'ALL_EXACT_REVISIONS_HASH_VERIFIED';
+            $result['participant_state'] = $hasLaterParticipantHead
+                ? 'ALL_EXACT_REVISIONS_HASH_VERIFIED_WITH_LATER_HEAD_ADVANCEMENT'
+                : 'ALL_EXACT_REVISIONS_HASH_VERIFIED';
 
             if (!$allEventsMatched) {
                 return self::corrupt($result, 'RECEIPT_PRESENT_BUT_EXPECTED_EVENT_SET_INCOMPLETE_OR_AMBIGUOUS');
@@ -199,7 +207,9 @@ final class RecoveryReceiptReconciler
             $result['event_state'] = 'ALL_EXPECTED_EVENTS_HASH_VERIFIED';
             $result['verified_participants'] = $verifiedParticipants;
             $result['status'] = 'COMMIT_CONFIRMED';
-            $result['reasons'][] = 'RECEIPT_PARTICIPANTS_AND_EVENT_MANIFEST_MATCH_IN_CONSISTENT_SNAPSHOT';
+            $result['reasons'][] = $hasLaterParticipantHead
+                ? 'ORIGINAL_COMMIT_EXACT_REVISIONS_VERIFIED; CURRENT_HEADS_INCLUDE_LATER_REVISIONS'
+                : 'RECEIPT_PARTICIPANTS_AND_EVENT_MANIFEST_MATCH_IN_CONSISTENT_SNAPSHOT';
             return self::seal($result);
         } catch (InvalidArgumentException $error) {
             return self::unknown($result, $error->getMessage());
