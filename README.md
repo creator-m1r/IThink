@@ -828,3 +828,11 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Harness accepts `php AGI_php/tests/al272_89_owner_gate_multiprocess.php [2,4,8,16,32] [DELETE|WAL]`.
 - WAL is marked PASS only if SQLite activates WAL and every worker independently observes WAL; otherwise the harness fails closed.
 - Runtime remains NOT_RUN; no assertion that DELETE or WAL concurrency has passed.
+
+
+### AL-272-89 post-acquisition crash boundary
+
+- Added `AGI_php/tests/al272_89_crash_after_gate_acquire.php`.
+- Test starts an independent worker, waits for durable `OWNER_GATE_ACQUIRED`, sends POSIX SIGKILL before normal release, then reopens Memory Core and verifies the gate remains HELD with the same operation ID and fencing generation.
+- No external adapter/network call; no automatic release or takeover.
+- Test is authored only: PHP lint/runtime NOT_RUN; crash scenario NOT_RUN.
