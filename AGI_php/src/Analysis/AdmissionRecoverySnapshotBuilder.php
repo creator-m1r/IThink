@@ -145,6 +145,28 @@ final class AdmissionRecoverySnapshotBuilder
                     ? 'VERIFIED' : 'ABSENT';
             }
 
+            // Detect changes while assembling this read-only multi-record view.
+            // This is not a cross-record transaction; a mutator must re-read
+            // every identity and revision inside its own atomic boundary.
+            $gateAfter = $this->gate->inspect($ownerId);
+            $circuitAfter = $this->circuits->inspect($ownerId);
+            if (($gateAfter['status'] ?? null) !== 'GATE_STATE_VERIFIED'
+                || ($gateAfter['record_version'] ?? null) !== ($gate['record_version'] ?? null)
+                || ($gateAfter['journal_sequence'] ?? null) !== ($gate['journal_sequence'] ?? null)
+                || ($gateAfter['journal_head_hash'] ?? null) !== ($gate['journal_head_hash'] ?? null)
+                || ($gateAfter['operation_id'] ?? null) !== ($gate['operation_id'] ?? null)
+                || ($gateAfter['fencing_token'] ?? null) !== ($gate['fencing_token'] ?? null)
+                || ($circuitAfter['history_integrity'] ?? null) !== 'VERIFIED'
+                || ($circuitAfter['sequence'] ?? null) !== ($circuit['sequence'] ?? null)
+                || ($circuitAfter['head_event_id'] ?? null) !== ($circuit['head_event_id'] ?? null)
+                || ($circuitAfter['state'] ?? null) !== ($circuit['state'] ?? null)) {
+                return $this->blocked('CONCURRENT_STATE_CHANGE_DURING_SNAPSHOT', $identity);
+            }
+
+            if ($intent !== null && ($intent['content']['attempt_id'] ?? null) !== $intentId) {
+                $intentState = 'INVALID';
+            }
+
             $snapshot = [
                 'gate_integrity_verified' => true,
                 'gate_status' => (string) ($gate['gate_status'] ?? 'UNKNOWN'),
@@ -171,6 +193,7 @@ final class AdmissionRecoverySnapshotBuilder
                 'service_id' => self::SERVICE_ID,
                 'status' => 'READ_ONLY_RECOVERY_SNAPSHOT_BUILT',
                 'identity' => $identity,
+                'snapshot_consistency' => 'STABLE_DURING_READ_WINDOW_NOT_A_CROSS_RECORD_TRANSACTION',
                 'evidence' => [
                     'gate' => 'VERIFIED',
                     'intent' => $intentState,
