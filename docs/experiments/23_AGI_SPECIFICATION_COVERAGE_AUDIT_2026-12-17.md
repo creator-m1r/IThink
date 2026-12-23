@@ -159,3 +159,11 @@
 AL-511 introduces a scoped Epistemic Coverage Contract and Boundary Statement as a coordination/assurance layer. It does not replace the earlier architecture coverage audit and does not convert documentary coverage into implementation or evidence maturity. Future audits should report specification, implementation and evidence maturity separately and attach every coverage claim to intended use, population, conditions, time horizon and immutable repository snapshot.
 
 A repository-tree inspection for AL-511 found three distinct architecture documents using identifier AL-AR04-234: curiosity-driven knowledge-gap discovery; civilian alternative-futures analysis; and early-warning/degradation forecasting. The existing AL-237 document referred to a two-document collision. The observed inventory is therefore three files at this snapshot. No file was renamed or renumbered by AL-511; exact path-and-title references are required until the owner resolves the collision.
+
+## Addendum 2026-12-23 — AL-512 reality correspondence qualification
+
+AL-512 adds a typed contract for claim–target–evidence correspondence. It distinguishes physical empirical, measurement, formal mathematical, computational, model-structural, causal/mechanistic, historical, social-institutional, normative, functional-capability, fictional/virtual, counterfactual, predictive and mixed claims. Each class requires an appropriate evidence route and prohibits category substitutions such as simulation→observation, proof→empirical fact, report→fact, command→execution, or fictional→physical existence.
+
+AL-512 does not replace AL-171 referent grounding, AL-199 RealityStatus, AL-436 integrated understanding, AL-113 World Model, AL-115 multisensory fusion or AL-511 epistemic coverage. It composes their exact versioned receipts into a scope-bounded correspondence contract. It creates no canonical evidence registry, second grounding engine or world model.
+
+The new specification contains 30 procedures, 100 invariants, 8 read-only views, EXP-426 with 72 scenarios (all NOT_STARTED), and Research 100 with 10 sources. Documentary structure is not implementation or operational evidence.
