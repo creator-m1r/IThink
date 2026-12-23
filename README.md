@@ -922,4 +922,4 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Contract IDs use deterministic AL-182 event IDs; operation IDs are checked across every AL-182 stream in the SQLite database after verifying each stream's local chain integrity. Conflicting reuse is rejected; exact repeated registration is idempotent.
 - Added `assertRegistered()` for exact contract resolution by ledger, contract ID, contract SHA-256, and operation ID. It returns the contract embedded in the immutable registration event, never a reconstructed latest manifest.
 - Registration and resolution do not authorize execution, automatic replay, or release. Local database replacement by a privileged administrator, trusted time, certificate revocation, and AL-255/AL-256 source re-execution remain outside the verified boundary.
-- Added EXP-222 and 28 authored assertions. Runtime NOT_RUN because local PHP 8.4.24 lacks PDO SQLite; CI NOT_INVOKED.
+- Added EXP-222 and 31 authored assertions, including UPDATE/DELETE trigger enforcement and contract-ID collision rejection. Runtime NOT_RUN because local PHP 8.4.24 lacks PDO SQLite; CI NOT_INVOKED.
