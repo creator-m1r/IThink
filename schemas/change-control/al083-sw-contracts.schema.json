@@ -1812,7 +1812,8 @@
             "invalidationState",
             "eligibility",
             "blockers",
-            "explanationNodes"
+            "explanationNodes",
+            "policyDecisionReceipt"
           ],
           "properties": {
             "recordKind": {
@@ -1954,6 +1955,9 @@
             },
             "supersedesAssessmentRef": {
               "$ref": "#/$defs/EvidenceRef"
+            },
+            "policyDecisionReceipt": {
+              "$ref": "#/$defs/PolicyDecisionReceipt"
             }
           }
         }
@@ -2544,7 +2548,10 @@
             "precedencePolicy",
             "evaluationLimits",
             "effectiveAt",
-            "nonWaivableRuleIds"
+            "nonWaivableRuleIds",
+            "ownerReviewRefs",
+            "approvalDecisionRefs",
+            "policyDependencyRefs"
           ],
           "properties": {
             "recordKind": {
@@ -2660,6 +2667,27 @@
               "type": "array",
               "items": {
                 "type": "string"
+              }
+            },
+            "ownerReviewRefs": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/EvidenceRef"
+              }
+            },
+            "approvalDecisionRefs": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/EvidenceRef"
+              }
+            },
+            "signatureEvidenceRef": {
+              "$ref": "#/$defs/EvidenceRef"
+            },
+            "policyDependencyRefs": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/PolicyBundleRef"
               }
             }
           }
@@ -2795,6 +2823,264 @@
         }
       ],
       "unevaluatedProperties": false
+    },
+    "PolicyRuleResult": {
+      "type": "object",
+      "required": [
+        "ruleId",
+        "ruleVersion",
+        "priorityClass",
+        "effect",
+        "applicability",
+        "result",
+        "reasonCodes",
+        "blocking"
+      ],
+      "properties": {
+        "ruleId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ruleVersion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "priorityClass": {
+          "enum": [
+            "P0_CONSTITUTION_IDENTITY_SAFETY",
+            "P1_BINDING_LAW_RIGHTS",
+            "P2_CANONICAL_OWNER_GOVERNANCE",
+            "P3_PROJECT_REPOSITORY",
+            "P4_CHANGE_SPECIFIC",
+            "P5_ADVISORY"
+          ]
+        },
+        "effect": {
+          "enum": [
+            "REQUIRE_EVIDENCE",
+            "REQUIRE_CHECK",
+            "REQUIRE_OWNER_REVIEW",
+            "REQUIRE_HUMAN_DECISION",
+            "PROHIBIT",
+            "BLOCK_IF",
+            "PERMIT_IF",
+            "LIMIT",
+            "REQUIRE_COMPENSATING_CONTROL",
+            "ADVISORY"
+          ]
+        },
+        "applicability": {
+          "enum": [
+            "APPLIES",
+            "DOES_NOT_APPLY",
+            "UNKNOWN",
+            "CONFLICT"
+          ]
+        },
+        "result": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "PARTIAL",
+            "BLOCKED",
+            "UNKNOWN",
+            "NOT_RUN",
+            "STALE",
+            "REVOKED",
+            "CONFLICT",
+            "NOT_APPLICABLE_WITH_REASON"
+          ]
+        },
+        "reasonCodes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "evidenceRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EvidenceRef"
+          }
+        },
+        "blocking": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "PolicyGateResult": {
+      "type": "object",
+      "required": [
+        "gateId",
+        "result",
+        "mandatory",
+        "sourceRuleIds",
+        "reasonCodes"
+      ],
+      "properties": {
+        "gateId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "result": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "PARTIAL",
+            "BLOCKED",
+            "UNKNOWN",
+            "NOT_RUN",
+            "STALE",
+            "REVOKED",
+            "CONFLICT",
+            "NOT_APPLICABLE_WITH_REASON"
+          ]
+        },
+        "mandatory": {
+          "type": "boolean"
+        },
+        "sourceRuleIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "reasonCodes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "evidenceRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EvidenceRef"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "PolicyDecisionReceipt": {
+      "type": "object",
+      "required": [
+        "policyBundleRef",
+        "policyContextDigest",
+        "evaluatorSpecRef",
+        "evaluationAt",
+        "trustedTimeState",
+        "applicableRuleIds",
+        "ruleResults",
+        "precedenceTrace",
+        "exceptionRefs",
+        "mandatoryGates",
+        "finalOutcome",
+        "transitionEligibility",
+        "explanationNodes"
+      ],
+      "properties": {
+        "policyBundleRef": {
+          "$ref": "#/$defs/PolicyBundleRef"
+        },
+        "policyContextDigest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "evaluatorSpecRef": {
+          "$ref": "#/$defs/EvidenceRef"
+        },
+        "evaluatorImplementationDigest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "evaluationAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "trustedTimeState": {
+          "enum": [
+            "TRUSTED",
+            "UNTRUSTED",
+            "UNAVAILABLE",
+            "UNKNOWN"
+          ]
+        },
+        "applicableRuleIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "ruleResults": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PolicyRuleResult"
+          },
+          "minItems": 1
+        },
+        "precedenceTrace": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "exceptionRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EvidenceRef"
+          }
+        },
+        "mandatoryGates": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PolicyGateResult"
+          },
+          "minItems": 1
+        },
+        "finalOutcome": {
+          "enum": [
+            "ALLOW_ELIGIBILITY",
+            "DENY",
+            "BLOCKED",
+            "UNKNOWN",
+            "CONFLICT",
+            "STALE",
+            "PARTIAL"
+          ]
+        },
+        "transitionEligibility": {
+          "enum": [
+            "ELIGIBLE_FOR_OWNER_REVIEW",
+            "ELIGIBLE_FOR_HUMAN_DECISION",
+            "NOT_ELIGIBLE",
+            "BLOCKED",
+            "UNKNOWN",
+            "CONFLICT",
+            "STALE"
+          ]
+        },
+        "explanationNodes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ExplanationNode"
+          },
+          "minItems": 1
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "supersedesPolicyDecisionDigest": {
+          "$ref": "#/$defs/Digest"
+        }
+      },
+      "additionalProperties": false
     }
   }
 }
