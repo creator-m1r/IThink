@@ -155,3 +155,5 @@
 - [75_METACOGNITIVE_MEASUREMENT_UNAWARENESS_OOD_AND_RESIDUAL_IGNORANCE.md](75_METACOGNITIVE_MEASUREMENT_UNAWARENESS_OOD_AND_RESIDUAL_IGNORANCE.md) — метапознавательные ограничения измерения, различие uncertainty/unawareness, OOD detection, dataset shift, независимость challenge-методов и residual ignorance; AL-AR04-376.
 
 - [76_SEQUENTIAL_CHANGE_DETECTION_PREDICTIVE_MODEL_CRITICISM_AND_REVISION_EVIDENCE.md](76_SEQUENTIAL_CHANGE_DETECTION_PREDICTIVE_MODEL_CRITICISM_AND_REVISION_EVIDENCE.md) — Bayesian online change-point detection, false-alarm/missed-change trade-offs, concept drift, posterior predictive checks, independent validation и ограничения model revision; AL-AR04-377.
+
+- [77_CROSS_FORMALISM_COUNTERFACTUAL_SEMANTICS_EQUIVALENCE_AND_TRANSPORT.md](77_CROSS_FORMALISM_COUNTERFACTUAL_SEMANTICS_EQUIVALENCE_AND_TRANSPORT.md) — формальные различия SCM и potential outcomes, уровни контрфактической эквивалентности, cross-domain counterfactual transport и ограничения межформального преобразования; AL-AR04-378.
