@@ -116,6 +116,12 @@ final class ReviewPlanCatalogService
                 'assessment_digest' => $verified['assessment_digest'] ?? null,
                 'routing_policy_digest' => $verified['routing_policy_digest'] ?? null,
                 'plan_sha256' => $verified['plan_sha256'] ?? null,
+                'object_ref' => $ref,
+                'route_plan' => $verified['route_plan'] ?? null,
+                'routing_policy_snapshot' => $verified['routing_policy_snapshot'] ?? null,
+                'version_created_at' => $exact['version_created_at'] ?? null,
+                'version_created_by' => $exact['version_created_by'] ?? null,
+                'change_reason' => $exact['change_reason'] ?? null,
             ];
             if (!$isVerified) {
                 $diagnostics[] = [
