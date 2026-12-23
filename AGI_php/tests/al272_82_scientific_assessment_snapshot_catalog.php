@@ -153,6 +153,35 @@ al27282Check($complete['counts']['immutability_policy_violations'] === 0, 'singl
 al27282Check($complete['canonical_assessment_selection'] === 'NOT_PERFORMED', 'catalog never chooses a canonical assessment');
 al27282Check($complete['claim_truth_changed'] === false && $complete['execution_authorized'] === false, 'catalog has no truth mutation or execution authority');
 
+$repeat = $catalog->catalog(10);
+al27282Check($repeat['records'] === $complete['records'] && $repeat['revisions'] === $complete['revisions'], 'catalog ordering and projections are deterministic across repeated reads');
+
+$incompleteAssessment = $assessment;
+$incompleteAssessment['status'] = 'DEPENDENCY_IMPACT_ASSESSMENT_INCOMPLETE';
+$incompleteAssessment['graph']['status'] = 'TRAVERSAL_INCOMPLETE';
+$incompleteAssessment['graph']['nodes'][1]['content_hash'] = null;
+$incompleteAssessment['verified_dossiers'] = [$assessment['verified_dossiers'][0]];
+$incompleteAssessment['unresolved_dossiers'] = [[
+    'status' => 'EXACT_REVISION_UNRESOLVED',
+    'object_ref' => $refB,
+    'reason' => 'OWNER_REVISION_UNAVAILABLE',
+]];
+$incompleteAssessment['counts']['verified_dossiers'] = 1;
+$incompleteAssessment['counts']['unresolved_dossiers'] = 1;
+$incompleteStored = $persistence->persist($incompleteAssessment, $provenance, 'al27282-test');
+al27282Check($incompleteStored['status'] === 'ASSESSMENT_SNAPSHOT_PERSISTED', 'explicitly incomplete assessment snapshot remains catalogable');
+$withUnresolved = $catalog->catalog(10);
+$incompleteEntry = array_values(array_filter(
+    $withUnresolved['revisions'],
+    static fn(array $item): bool => $item['record_id'] === $incompleteStored['record_id']
+))[0];
+al27282Check($incompleteEntry['assessment_status'] === 'DEPENDENCY_IMPACT_ASSESSMENT_INCOMPLETE', 'catalog preserves incomplete assessment status');
+al27282Check(
+    $incompleteEntry['provenance_index']['did_revisions'][1]['status'] === 'EXACT_REVISION_UNRESOLVED'
+        || $incompleteEntry['provenance_index']['did_revisions'][0]['status'] === 'EXACT_REVISION_UNRESOLVED',
+    'catalog retains unresolved DID classification instead of hiding it'
+);
+
 $firstEntry = array_values(array_filter(
     $complete['revisions'],
     static fn(array $item): bool => $item['record_id'] === $first['record_id']
@@ -225,4 +254,4 @@ $invalidEntry = array_values(array_filter(
 ))[0];
 al27282Check($invalidEntry['verification'] === 'FAILED', 'invalid envelope never enters verified provenance index');
 
-echo "AL-272-82 ScientificAssessmentSnapshotCatalogService: PASS (32 assertions)\n";
+echo "AL-272-82 ScientificAssessmentSnapshotCatalogService: PASS (36 assertions)\n";
