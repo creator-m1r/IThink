@@ -882,6 +882,6 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Added `AGI_php/src/Memory/RecoveryReceiptReconciler.php`, a deterministic, read-only classifier for `COMMIT_CONFIRMED`, `COMMIT_NOT_OBSERVED`, `COMMIT_PARTIAL_OR_CORRUPT`, and `COMMIT_UNKNOWN`.
 - Requires exact receipt identity/version/hash, every exact participant revision and canonical content hash, and every expected event matched exactly once with a valid payload hash. Rejects unknown schema keys, duplicate identities, ambiguous event matches, malformed evidence, and inconsistent snapshots.
 - Every output hard-codes `automatic_replay=FORBIDDEN` and `release_authority=NONE`; no DB writes, retries, repair, adapter calls, or gate mutation.
-- Added 20 authored assertions in `AGI_php/tests/al272_94_recovery_receipt_reconciliation.php`, architecture contract, and EXP-218.
+- Added 28 authored assertions in `AGI_php/tests/al272_94_recovery_receipt_reconciliation.php`, architecture contract, and EXP-218.
 - Snapshot acquisition is intentionally not implemented yet: a read-only SQLite provider must supply all evidence from one consistent read transaction. Receipt schema must persist the complete expected participant and event manifest before this can be end-to-end.
 - Runtime NOT_RUN; CI NOT_INVOKED. Authored assertions are not claimed as passed.
