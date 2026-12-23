@@ -1057,3 +1057,8 @@ Architecture: docs/architecture/00AR-04_AL-AR04-272-76_DEPENDENCY_IMPACT_ANALYSI
 This stage consumes an exact, hash-verified AL-272-75 assessment and the corresponding AL-272-74 provenance manifest. It defines exact-revision dependency discovery across historical manifest versions, source-to-node-to-derivation-output reachability inside each DID, and bounded transitive traversal when one DID is an exact input to another. It preserves independent impact paths, reports incomplete closure, and derives review-route proposals from declared canonical owners (AL-272-38/40/42, AL-050 and AL-131). It does not rewrite DIDs, invalidate claims, dispatch reviews, promote knowledge or authorize execution.
 
 EXP-200: 120 individually specified scenarios, NOT_STARTED. Architecture and experiment plan only; service, repository version-enumeration query, fixtures and tests are NOT_IMPLEMENTED / NOT_STARTED. PHP lint/tests are NOT_RUN; GitHub Actions/CI are NOT_INVOKED. No SQL table or parallel registry is introduced.
+
+
+### AL-272-76 implementation progress
+
+Implemented repository foundation: MemoryRepository::listRecordVersionsByType() performs bounded, deterministic, read-only enumeration of all exact historical versions for a record type within a namespace. It returns revision metadata only; callers must load and independently rehash each exact revision. Added AGI_php/tests/al272_76_memory_version_enumeration.php (8 assertions authored; NOT_RUN). The dependency-impact service, graph traversal, review routing and full EXP-200 fixtures remain NOT_IMPLEMENTED. PHP lint/tests NOT_RUN; CI NOT_INVOKED.
