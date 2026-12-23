@@ -632,3 +632,6 @@ README roadmap registration
 
 ## AL-AR04-540 — Evidence-Grounded Reasoning, Knowledge Synthesis and Inference
 - [AL-AR04-540 — доказательное рассуждение, синтез знаний и вывод](docs/architecture/00AR-04_AL-AR04-540_EVIDENCE_GROUNDED_REASONING_KNOWLEDGE_SYNTHESIS_INFERENCE.md) — 40 процедур, 250 инвариантов, 15 read-only views, EXP-540 (84 сценария, все NOT_STARTED), Research 128 (12 источников). Определяет типизированный argument graph, дедукцию, индукцию, абдукцию, причинный и контрфактический вывод, аналогии, оценку неопределённости, поиск опровержений и версионированный пересмотр. L1 documentary specification; depends on AL-539.
+
+## AL-AR04-541 — Cognitive Inquiry, Active Learning, Experimental Design and Information Gain
+- [AL-AR04-541 — исследовательский цикл, активное обучение и ценность информации](docs/architecture/00AR-04_AL-AR04-541_COGNITIVE_INQUIRY_ACTIVE_LEARNING_EXPERIMENTAL_DESIGN_INFORMATION_GAIN.md) — 41 процедура, 250 инвариантов, 15 read-only views, EXP-541 (84 сценария, все NOT_STARTED), Research 129 (15 источников). Определяет обнаружение информационных потребностей, EIG/EVSI, проектирование исследований и экспериментов, active learning, безопасную авторизацию и обучение на ошибках. L1 documentary specification; depends on AL-540.
