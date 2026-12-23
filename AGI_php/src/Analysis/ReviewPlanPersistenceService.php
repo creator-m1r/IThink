@@ -136,6 +136,7 @@ final class ReviewPlanPersistenceService
         $content = $record['content'];
         if (($content['schema_version'] ?? null) !== self::SCHEMA_VERSION
             || ($content['plan_id'] ?? null) !== $objectRef['stable_id']
+            || ($content['plan_id'] ?? null) !== 'RRP-' . ($content['plan_sha256'] ?? '')
             || !is_array($content['route_plan'] ?? null)
             || !is_array($content['routing_policy_snapshot'] ?? null)
             || !is_string($content['plan_sha256'] ?? null)
