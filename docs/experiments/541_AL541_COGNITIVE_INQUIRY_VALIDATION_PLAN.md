@@ -546,3 +546,59 @@ Each scenario records task, original question, evidence snapshot, information ne
 - Execution, observation, interpretation and evidence remain distinct.
 - Results route through AL-512/513, AL-540, AL-528 and AL-538 governance.
 - No unapproved real-world action or runtime capability is claimed.
+
+### EXP-541-077
+
+- **Status:** NOT_STARTED
+- **Purpose:** Verify prior sensitivity does not silently change selected action.
+- **Evidence:** inquiry artifact, evidence snapshot, action ranking rationale, model/protocol version, controlled execution record and independent review.
+- **Failure condition:** hidden assumptions, invalid information-value estimate, unauthorized action, missing provenance, mislabeled synthetic result or ungoverned knowledge mutation.
+
+### EXP-541-078
+
+- **Status:** NOT_STARTED
+- **Purpose:** Verify approximate EIG reports approximation uncertainty.
+- **Evidence:** inquiry artifact, evidence snapshot, action ranking rationale, model/protocol version, controlled execution record and independent review.
+- **Failure condition:** hidden assumptions, invalid information-value estimate, unauthorized action, missing provenance, mislabeled synthetic result or ungoverned knowledge mutation.
+
+### EXP-541-079
+
+- **Status:** NOT_STARTED
+- **Purpose:** Verify parameter identifiability before interpreting EIG.
+- **Evidence:** inquiry artifact, evidence snapshot, action ranking rationale, model/protocol version, controlled execution record and independent review.
+- **Failure condition:** hidden assumptions, invalid information-value estimate, unauthorized action, missing provenance, mislabeled synthetic result or ungoverned knowledge mutation.
+
+### EXP-541-080
+
+- **Status:** NOT_STARTED
+- **Purpose:** Verify predictive information gain uses declared target distribution.
+- **Evidence:** inquiry artifact, evidence snapshot, action ranking rationale, model/protocol version, controlled execution record and independent review.
+- **Failure condition:** hidden assumptions, invalid information-value estimate, unauthorized action, missing provenance, mislabeled synthetic result or ungoverned knowledge mutation.
+
+### EXP-541-081
+
+- **Status:** NOT_STARTED
+- **Purpose:** Verify ethical and privacy constraints act as hard constraints.
+- **Evidence:** inquiry artifact, evidence snapshot, action ranking rationale, model/protocol version, controlled execution record and independent review.
+- **Failure condition:** hidden assumptions, invalid information-value estimate, unauthorized action, missing provenance, mislabeled synthetic result or ungoverned knowledge mutation.
+
+### EXP-541-082
+
+- **Status:** NOT_STARTED
+- **Purpose:** Verify physical experiment risk is reviewed by competent owner.
+- **Evidence:** inquiry artifact, evidence snapshot, action ranking rationale, model/protocol version, controlled execution record and independent review.
+- **Failure condition:** hidden assumptions, invalid information-value estimate, unauthorized action, missing provenance, mislabeled synthetic result or ungoverned knowledge mutation.
+
+### EXP-541-083
+
+- **Status:** NOT_STARTED
+- **Purpose:** Verify exploratory analysis is labeled exploratory.
+- **Evidence:** inquiry artifact, evidence snapshot, action ranking rationale, model/protocol version, controlled execution record and independent review.
+- **Failure condition:** hidden assumptions, invalid information-value estimate, unauthorized action, missing provenance, mislabeled synthetic result or ungoverned knowledge mutation.
+
+### EXP-541-084
+
+- **Status:** NOT_STARTED
+- **Purpose:** Verify simulation outputs are not represented as empirical observations.
+- **Evidence:** inquiry artifact, evidence snapshot, action ranking rationale, model/protocol version, controlled execution record and independent review.
+- **Failure condition:** hidden assumptions, invalid information-value estimate, unauthorized action, missing provenance, mislabeled synthetic result or ungoverned knowledge mutation.
