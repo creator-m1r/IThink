@@ -2449,3 +2449,16 @@
 - **Expected:** The defect remains OPEN/ASSIGNED or IN_PROGRESS until the owner issues the relevant disposition; assignment alone does not close it.
 - **Evidence:** Finding ID; routing receipt; owner acknowledgment; correction proposal; accepted revision digest; publication receipt or explicit absence.
 - **Failure condition:** The assessment marks the defect corrected or closed merely because an owner was named or acknowledged the report.
+
+## 16. Additional execution rules for world-model-to-decision consumption scenarios
+
+- Pin the canonical decision episode, exact model revision and actual-use evidence before attributing model influence.
+- Keep world-model availability, retrieval, citation, actual consumption and retrospective explanation distinct.
+- Trace each material model claim through typed planning inputs and preserve units, relation direction, temporal validity, modality and uncertainty.
+- Evaluate applicability against decision-time context and consume owner-issued validity, revocation and impact receipts.
+- Preserve ignorance, latent-state alternatives, source disagreement and open-world unknowns in the decision frame.
+- Separate observational association, prediction, causal mechanism, simulation and counterfactual consequence.
+- Reconcile model freshness and observed state divergence at each relevant commitment boundary; do not infer stability from missing telemetry.
+- Keep plan selection, recommendation, assignment, authorization, dispatch, execution start and completed side effect distinct.
+- Route discrepancies to AL-027/028/032/071/072/075/076/079/080/081/100/101 and the relevant model/knowledge owners; an assignment is not a correction.
+- All 32 scenarios EXP-631-233…264 remain NOT_STARTED until executed under separately authorized validation procedures.
