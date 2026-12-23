@@ -385,3 +385,8 @@ Research index registration
 ## Research 202 — Distributed snapshot consistency, transaction isolation and versioned context assembly
 
 - [Research 202](202_DISTRIBUTED_SNAPSHOT_CONSISTENCY_TRANSACTION_ISOLATION_CONTEXT_ASSEMBLY.md) — 10 PostgreSQL, ACM/Lamport and W3C references on transaction snapshots, consistent cuts, causal ordering, RDF dataset querying and provenance; AL-AR04-614.
+
+
+## Research 203 — Context propagation, operation-scoped provenance and consumer lineage
+
+- [Research 203](203_CONTEXT_PROPAGATION_OPERATION_PROVENANCE_CONSUMER_LINEAGE.md) — 10 W3C, OpenTelemetry and OpenLineage sources on trace-context propagation, execution-scoped context, provenance, operation lineage and exact resource targeting; AL-AR04-615. These sources inform structural contracts only and do not establish cognitive truth or reasoning validity.
