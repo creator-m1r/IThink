@@ -265,3 +265,6 @@
 
 
 - [123_CONCEPT_FORMATION_ABSTRACTION_GENERALIZATION_AND_HIERARCHICAL_KNOWLEDGE.md](123_CONCEPT_FORMATION_ABSTRACTION_GENERALIZATION_AND_HIERARCHICAL_KNOWLEDGE.md) — concept formation, flexible representations, abstraction, hierarchy semantics and generalization limits (AL-AR04-424).
+
+
+- [124_SEMANTIC_MEMORY_MEANING_COMPOSITION_AND_CONTEXTUAL_UNDERSTANDING.md](124_SEMANTIC_MEMORY_MEANING_COMPOSITION_AND_CONTEXTUAL_UNDERSTANDING.md) — compositional semantics, context-sensitive interpretation, discourse and semantic record validation (AL-AR04-425).
