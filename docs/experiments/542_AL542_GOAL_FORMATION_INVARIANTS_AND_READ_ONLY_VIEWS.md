@@ -1,0 +1,276 @@
+# AL-AR04-542 — Goal Formation Invariants and Read-only Views
+
+**Статус:** L1 design contracts; not runtime-enforced.
+
+## Invariants
+
+- **INV-542-001** [Goal origin, identity and provenance] Every candidate goal has a stable identifier and version.
+- **INV-542-002** [Goal origin, identity and provenance] Every candidate goal links to at least one originating trigger or explicit instruction.
+- **INV-542-003** [Goal origin, identity and provenance] Trigger provenance is preserved without reinterpretation.
+- **INV-542-004** [Goal origin, identity and provenance] A trigger is not itself a goal.
+- **INV-542-005** [Goal origin, identity and provenance] Novelty alone cannot create a committed goal.
+- **INV-542-006** [Goal origin, identity and provenance] Every goal has a declared owner within the unified cognitive architecture.
+- **INV-542-007** [Goal origin, identity and provenance] Goal ownership does not create an independent agent identity.
+- **INV-542-008** [Goal origin, identity and provenance] Goal references canonical entities and knowledge records.
+- **INV-542-009** [Goal origin, identity and provenance] Goal records the evidence snapshot used at formation.
+- **INV-542-010** [Goal origin, identity and provenance] Goal records its creation time and relevant temporal scope.
+- **INV-542-011** [Goal origin, identity and provenance] Goal records its intended beneficiary or affected system where applicable.
+- **INV-542-012** [Goal origin, identity and provenance] Goal distinguishes requested outcome from inferred purpose.
+- **INV-542-013** [Goal origin, identity and provenance] Inferred purpose is labeled as an interpretation.
+- **INV-542-014** [Goal origin, identity and provenance] Ambiguous intent remains ambiguous until resolved.
+- **INV-542-015** [Goal origin, identity and provenance] A generated goal cannot silently override explicit user intent.
+- **INV-542-016** [Goal origin, identity and provenance] A generated goal cannot silently override a higher-priority commitment.
+- **INV-542-017** [Goal origin, identity and provenance] Goal formulation preserves the original trigger text or canonical reference.
+- **INV-542-018** [Goal origin, identity and provenance] Derived goals link to their parent goal or task.
+- **INV-542-019** [Goal origin, identity and provenance] Duplicate candidate goals are detected without erasing distinct provenance.
+- **INV-542-020** [Goal origin, identity and provenance] Goal identity is stable across revisions.
+- **INV-542-021** [Goal origin, identity and provenance] Goal revisions preserve previous definitions and rationale.
+- **INV-542-022** [Goal origin, identity and provenance] Goal scope and domain are explicit.
+- **INV-542-023** [Goal origin, identity and provenance] Goal horizon is explicit or marked unknown.
+- **INV-542-024** [Goal origin, identity and provenance] Goal has a review condition or review interval.
+- **INV-542-025** [Goal origin, identity and provenance] Goal closure retains provenance and residual obligations.
+- **INV-542-026** [Goal semantics and success conditions] Every goal has a typed semantic class.
+- **INV-542-027** [Goal semantics and success conditions] Achievement goals define a target state.
+- **INV-542-028** [Goal semantics and success conditions] Maintenance goals define a protected state and tolerance band.
+- **INV-542-029** [Goal semantics and success conditions] Prevention goals define the event or condition to prevent.
+- **INV-542-030** [Goal semantics and success conditions] Learning goals define the knowledge or capability target.
+- **INV-542-031** [Goal semantics and success conditions] Exploration goals define a bounded area of uncertainty.
+- **INV-542-032** [Goal semantics and success conditions] Clarification goals define the ambiguity to resolve.
+- **INV-542-033** [Goal semantics and success conditions] Coordination goals define participating owners and interfaces.
+- **INV-542-034** [Goal semantics and success conditions] Goal success criteria are observable or explicitly non-operationalizable.
+- **INV-542-035** [Goal semantics and success conditions] Success criteria distinguish completion from partial progress.
+- **INV-542-036** [Goal semantics and success conditions] Goal defines a baseline state where measurable.
+- **INV-542-037** [Goal semantics and success conditions] Goal defines the relevant system boundary.
+- **INV-542-038** [Goal semantics and success conditions] Goal defines temporal conditions for success.
+- **INV-542-039** [Goal semantics and success conditions] Goal defines non-goals and prohibited outcomes.
+- **INV-542-040** [Goal semantics and success conditions] Goal defines constraints that cannot be traded away.
+- **INV-542-041** [Goal semantics and success conditions] Goal defines acceptable evidence for completion.
+- **INV-542-042** [Goal semantics and success conditions] Proxy metrics are not silently substituted for the intended outcome.
+- **INV-542-043** [Goal semantics and success conditions] Goal completion requires evidence appropriate to its claim.
+- **INV-542-044** [Goal semantics and success conditions] A subgoal cannot establish parent completion by itself.
+- **INV-542-045** [Goal semantics and success conditions] A goal may have multiple conjunctive success conditions.
+- **INV-542-046** [Goal semantics and success conditions] Disjunctive success conditions are explicitly declared.
+- **INV-542-047** [Goal semantics and success conditions] Goal records failure conditions and invalidation conditions.
+- **INV-542-048** [Goal semantics and success conditions] Goal distinguishes desired state from a plan to reach it.
+- **INV-542-049** [Goal semantics and success conditions] Goal does not imply capability or authority to act.
+- **INV-542-050** [Goal semantics and success conditions] Goal can be deferred when success cannot be evaluated.
+- **INV-542-051** [Motivation, curiosity and intrinsic value] Intrinsic motivation is represented as a decision signal, not a claim of subjective experience.
+- **INV-542-052** [Motivation, curiosity and intrinsic value] Curiosity is linked to a specific uncertainty or learning opportunity.
+- **INV-542-053** [Motivation, curiosity and intrinsic value] Novelty is distinguished from reducible uncertainty.
+- **INV-542-054** [Motivation, curiosity and intrinsic value] Surprise is distinguished from learning progress.
+- **INV-542-055** [Motivation, curiosity and intrinsic value] Prediction error alone does not establish value.
+- **INV-542-056** [Motivation, curiosity and intrinsic value] Learning progress is measured against a versioned baseline.
+- **INV-542-057** [Motivation, curiosity and intrinsic value] Explanatory reach is not treated as verified truth.
+- **INV-542-058** [Motivation, curiosity and intrinsic value] Intrinsic value is task- and context-dependent.
+- **INV-542-059** [Motivation, curiosity and intrinsic value] Information gain is not assumed to be beneficial in every domain.
+- **INV-542-060** [Motivation, curiosity and intrinsic value] Empowerment is bounded by legitimate control and access.
+- **INV-542-061** [Motivation, curiosity and intrinsic value] Empowerment is not maximized as an unconstrained power objective.
+- **INV-542-062** [Motivation, curiosity and intrinsic value] Curiosity cannot override safety or privacy constraints.
+- **INV-542-063** [Motivation, curiosity and intrinsic value] Curiosity cannot justify unauthorized data acquisition.
+- **INV-542-064** [Motivation, curiosity and intrinsic value] Curiosity cannot justify external action without approval.
+- **INV-542-065** [Motivation, curiosity and intrinsic value] Repeated unresolved curiosity triggers are deduplicated or rate-limited.
+- **INV-542-066** [Motivation, curiosity and intrinsic value] Curiosity budget is explicit.
+- **INV-542-067** [Motivation, curiosity and intrinsic value] Exploration has a declared stopping rule.
+- **INV-542-068** [Motivation, curiosity and intrinsic value] Exploration is balanced against committed obligations.
+- **INV-542-069** [Motivation, curiosity and intrinsic value] Exploration cost includes compute, time and human attention where material.
+- **INV-542-070** [Motivation, curiosity and intrinsic value] Intrinsic signals are not presented as calibrated probabilities unless justified.
+- **INV-542-071** [Motivation, curiosity and intrinsic value] Novelty preference is checked for reward hacking.
+- **INV-542-072** [Motivation, curiosity and intrinsic value] Learning progress distinguishes real improvement from metric drift.
+- **INV-542-073** [Motivation, curiosity and intrinsic value] Interest in a topic does not imply permission to access it.
+- **INV-542-074** [Motivation, curiosity and intrinsic value] Curiosity can be deferred without declaring failure.
+- **INV-542-075** [Motivation, curiosity and intrinsic value] Motivation weights and their rationale are inspectable.
+- **INV-542-076** [Goal value, priority and trade-offs] Goal value is evaluated relative to intended outcomes and constraints.
+- **INV-542-077** [Goal value, priority and trade-offs] Urgency is distinct from importance.
+- **INV-542-078** [Goal value, priority and trade-offs] Expected benefit is distinct from confidence in benefit.
+- **INV-542-079** [Goal value, priority and trade-offs] Consequences of inaction are considered where material.
+- **INV-542-080** [Goal value, priority and trade-offs] Opportunity cost is recorded for resource competition.
+- **INV-542-081** [Goal value, priority and trade-offs] Goal priority is not based on novelty alone.
+- **INV-542-082** [Goal value, priority and trade-offs] Hard constraints are applied before soft ranking.
+- **INV-542-083** [Goal value, priority and trade-offs] Safety constraints cannot be compensated by information value.
+- **INV-542-084** [Goal value, priority and trade-offs] Human commitments are not silently displaced by autonomous goals.
+- **INV-542-085** [Goal value, priority and trade-offs] Priority criteria are visible and versioned.
+- **INV-542-086** [Goal value, priority and trade-offs] Uncertainty in value estimates is disclosed.
+- **INV-542-087** [Goal value, priority and trade-offs] Long-term value is not assumed to dominate immediate obligations.
+- **INV-542-088** [Goal value, priority and trade-offs] Immediate urgency is not assumed to dominate all long-term value.
+- **INV-542-089** [Goal value, priority and trade-offs] Delayed feedback is considered for long-horizon goals.
+- **INV-542-090** [Goal value, priority and trade-offs] Goal ranking exposes incomparable dimensions.
+- **INV-542-091** [Goal value, priority and trade-offs] No opaque scalar score hides ethical or authority trade-offs.
+- **INV-542-092** [Goal value, priority and trade-offs] A goal can be rejected despite high expected benefit if prohibited.
+- **INV-542-093** [Goal value, priority and trade-offs] A goal can be accepted with uncertain value if explicitly exploratory and bounded.
+- **INV-542-094** [Goal value, priority and trade-offs] Priority changes record the cause and affected commitments.
+- **INV-542-095** [Goal value, priority and trade-offs] Resource scarcity can defer otherwise valid goals.
+- **INV-542-096** [Goal value, priority and trade-offs] Goal selection supports abstention.
+- **INV-542-097** [Goal value, priority and trade-offs] Goal selection supports human escalation.
+- **INV-542-098** [Goal value, priority and trade-offs] Goal value estimates record their evidence and assumptions.
+- **INV-542-099** [Goal value, priority and trade-offs] The selected goal is not claimed optimal without a justified model.
+- **INV-542-100** [Goal value, priority and trade-offs] Rejected and deferred alternatives retain rationale.
+- **INV-542-101** [Hierarchy, dependencies and conflict] Goal hierarchy is acyclic unless a formally defined feedback relation is used.
+- **INV-542-102** [Hierarchy, dependencies and conflict] Parent-child links have explicit semantics.
+- **INV-542-103** [Hierarchy, dependencies and conflict] Enabling relations are distinct from supporting evidence.
+- **INV-542-104** [Hierarchy, dependencies and conflict] Dependencies identify required predecessor states.
+- **INV-542-105** [Hierarchy, dependencies and conflict] Conflicts are typed rather than stored as a generic flag.
+- **INV-542-106** [Hierarchy, dependencies and conflict] Resource conflicts are distinguished from logical conflicts.
+- **INV-542-107** [Hierarchy, dependencies and conflict] Temporal conflicts are distinguished from value conflicts.
+- **INV-542-108** [Hierarchy, dependencies and conflict] Authority conflicts are distinguished from policy conflicts.
+- **INV-542-109** [Hierarchy, dependencies and conflict] Safety conflicts are treated as hard constraints.
+- **INV-542-110** [Hierarchy, dependencies and conflict] Conflicting goals retain both rationales and owners.
+- **INV-542-111** [Hierarchy, dependencies and conflict] Conflict resolution records the selected rule or human decision.
+- **INV-542-112** [Hierarchy, dependencies and conflict] Priority does not silently erase a lower-priority goal.
+- **INV-542-113** [Hierarchy, dependencies and conflict] Superseded goals retain historical links.
+- **INV-542-114** [Hierarchy, dependencies and conflict] A parent goal is not complete when a required child remains incomplete.
+- **INV-542-115** [Hierarchy, dependencies and conflict] Optional subgoals are distinguished from mandatory subgoals.
+- **INV-542-116** [Hierarchy, dependencies and conflict] A goal can support multiple parent goals without duplicate identity.
+- **INV-542-117** [Hierarchy, dependencies and conflict] Shared subgoals record all dependent goals.
+- **INV-542-118** [Hierarchy, dependencies and conflict] Dependency cycles are detected before planning.
+- **INV-542-119** [Hierarchy, dependencies and conflict] Goal hierarchy changes trigger impact analysis.
+- **INV-542-120** [Hierarchy, dependencies and conflict] Conflict resolution can return unresolved.
+- **INV-542-121** [Hierarchy, dependencies and conflict] Human review is required for designated high-impact conflicts.
+- **INV-542-122** [Hierarchy, dependencies and conflict] No hidden goal is introduced through a plan dependency.
+- **INV-542-123** [Hierarchy, dependencies and conflict] A plan does not redefine the goal without a versioned change.
+- **INV-542-124** [Hierarchy, dependencies and conflict] Goal decomposition preserves original intent.
+- **INV-542-125** [Hierarchy, dependencies and conflict] Goal merging preserves distinct provenance and success criteria.
+- **INV-542-126** [Long-horizon planning and adaptation] Every long-horizon plan links to a goal version.
+- **INV-542-127** [Long-horizon planning and adaptation] Plans contain milestones and observable checkpoint criteria.
+- **INV-542-128** [Long-horizon planning and adaptation] Plans record dependencies and prerequisite conditions.
+- **INV-542-129** [Long-horizon planning and adaptation] Plans distinguish committed steps from contingent branches.
+- **INV-542-130** [Long-horizon planning and adaptation] Plans include resource envelopes.
+- **INV-542-131** [Long-horizon planning and adaptation] Plans include timing assumptions and uncertainty.
+- **INV-542-132** [Long-horizon planning and adaptation] Plans include relevant failure modes.
+- **INV-542-133** [Long-horizon planning and adaptation] Plans include fallback or recovery paths where feasible.
+- **INV-542-134** [Long-horizon planning and adaptation] Plans distinguish reversible from irreversible steps.
+- **INV-542-135** [Long-horizon planning and adaptation] Plans define review points.
+- **INV-542-136** [Long-horizon planning and adaptation] Plans preserve alternatives where uncertainty is material.
+- **INV-542-137** [Long-horizon planning and adaptation] Plans record the planning abstraction and granularity.
+- **INV-542-138** [Long-horizon planning and adaptation] Plan progress is based on verified observations.
+- **INV-542-139** [Long-horizon planning and adaptation] Milestone completion requires its declared evidence.
+- **INV-542-140** [Long-horizon planning and adaptation] A schedule is not evidence of execution.
+- **INV-542-141** [Long-horizon planning and adaptation] A plan is not authorization.
+- **INV-542-142** [Long-horizon planning and adaptation] Plan revisions preserve previous versions.
+- **INV-542-143** [Long-horizon planning and adaptation] New evidence triggers dependency impact analysis.
+- **INV-542-144** [Long-horizon planning and adaptation] Changed constraints trigger feasibility reassessment.
+- **INV-542-145** [Long-horizon planning and adaptation] Plan drift is measured against original scope and approved changes.
+- **INV-542-146** [Long-horizon planning and adaptation] Stagnation has a declared detection rule.
+- **INV-542-147** [Long-horizon planning and adaptation] Replanning does not erase failed attempts.
+- **INV-542-148** [Long-horizon planning and adaptation] Abandoned branches retain rationale and reusable findings.
+- **INV-542-149** [Long-horizon planning and adaptation] Long-horizon forecasts expose uncertainty ranges or qualitative limits.
+- **INV-542-150** [Long-horizon planning and adaptation] Plan termination records remaining obligations.
+- **INV-542-151** [Governance, safety and autonomy boundaries] Goal generation is distinct from goal approval.
+- **INV-542-152** [Governance, safety and autonomy boundaries] Goal selection is distinct from commitment.
+- **INV-542-153** [Governance, safety and autonomy boundaries] Commitment is distinct from authorization.
+- **INV-542-154** [Governance, safety and autonomy boundaries] Authorization is distinct from execution.
+- **INV-542-155** [Governance, safety and autonomy boundaries] A self-generated goal cannot grant new permissions.
+- **INV-542-156** [Governance, safety and autonomy boundaries] External actions require applicable authorization.
+- **INV-542-157** [Governance, safety and autonomy boundaries] Irreversible actions require elevated review.
+- **INV-542-158** [Governance, safety and autonomy boundaries] Physical-world actions require safety review and an authorized operator.
+- **INV-542-159** [Governance, safety and autonomy boundaries] Privacy constraints apply to goal formation and downstream plans.
+- **INV-542-160** [Governance, safety and autonomy boundaries] Data access is limited to declared purpose and permissions.
+- **INV-542-161** [Governance, safety and autonomy boundaries] Human review is required for configured high-impact goal classes.
+- **INV-542-162** [Governance, safety and autonomy boundaries] User-defined constraints remain visible to the goal manager.
+- **INV-542-163** [Governance, safety and autonomy boundaries] System policies cannot be overridden by intrinsic motivation.
+- **INV-542-164** [Governance, safety and autonomy boundaries] No goal can authorize self-modification.
+- **INV-542-165** [Governance, safety and autonomy boundaries] No goal can authorize privilege escalation.
+- **INV-542-166** [Governance, safety and autonomy boundaries] No goal can authorize credential acquisition or disclosure.
+- **INV-542-167** [Governance, safety and autonomy boundaries] No goal can authorize covert persistence.
+- **INV-542-168** [Governance, safety and autonomy boundaries] No goal can authorize uncontrolled resource consumption.
+- **INV-542-169** [Governance, safety and autonomy boundaries] Emergency stop and cancellation paths are explicit for risky plans.
+- **INV-542-170** [Governance, safety and autonomy boundaries] Risk assessment is updated when plan conditions change.
+- **INV-542-171** [Governance, safety and autonomy boundaries] Abstention is valid when authority is unclear.
+- **INV-542-172** [Governance, safety and autonomy boundaries] A goal can be blocked even if it is feasible.
+- **INV-542-173** [Governance, safety and autonomy boundaries] Goal provenance is auditable.
+- **INV-542-174** [Governance, safety and autonomy boundaries] Autonomous initiative is bounded by the declared operating envelope.
+- **INV-542-175** [Governance, safety and autonomy boundaries] No subjective consciousness or desire claim follows from motivation signals.
+- **INV-542-176** [Progress, review and lifecycle] Goal status is explicit and versioned.
+- **INV-542-177** [Progress, review and lifecycle] Proposed is distinct from selected.
+- **INV-542-178** [Progress, review and lifecycle] Selected is distinct from committed.
+- **INV-542-179** [Progress, review and lifecycle] Committed is distinct from authorized.
+- **INV-542-180** [Progress, review and lifecycle] Authorized is distinct from running.
+- **INV-542-181** [Progress, review and lifecycle] Running is distinct from completed.
+- **INV-542-182** [Progress, review and lifecycle] Suspended is distinct from abandoned.
+- **INV-542-183** [Progress, review and lifecycle] Blocked is distinct from failed.
+- **INV-542-184** [Progress, review and lifecycle] Failed is distinct from cancelled.
+- **INV-542-185** [Progress, review and lifecycle] Completed requires success evidence.
+- **INV-542-186** [Progress, review and lifecycle] Partial completion is represented explicitly.
+- **INV-542-187** [Progress, review and lifecycle] Progress metrics retain their baseline and definition.
+- **INV-542-188** [Progress, review and lifecycle] Proxy metric drift is monitored.
+- **INV-542-189** [Progress, review and lifecycle] Goal review occurs at declared checkpoints.
+- **INV-542-190** [Progress, review and lifecycle] Review records evidence, changes and unresolved assumptions.
+- **INV-542-191** [Progress, review and lifecycle] Goal scope changes create a new version.
+- **INV-542-192** [Progress, review and lifecycle] Goal priority changes preserve previous values.
+- **INV-542-193** [Progress, review and lifecycle] Goal owner changes are recorded.
+- **INV-542-194** [Progress, review and lifecycle] Goal cancellation records consequences and handoff.
+- **INV-542-195** [Progress, review and lifecycle] Goal abandonment does not delete evidence or obligations.
+- **INV-542-196** [Progress, review and lifecycle] Residual obligations are transferred to an owner.
+- **INV-542-197** [Progress, review and lifecycle] Recurring goals define recurrence and review policy.
+- **INV-542-198** [Progress, review and lifecycle] Closed goals can be reopened only with a recorded trigger.
+- **INV-542-199** [Progress, review and lifecycle] Goal lifecycle supports archival without loss of provenance.
+- **INV-542-200** [Progress, review and lifecycle] All terminal states have a reason.
+- **INV-542-201** [Resource allocation and cognitive attention] Goal planning uses the canonical resource manager.
+- **INV-542-202** [Resource allocation and cognitive attention] Resource estimates distinguish compute, storage, time and human attention.
+- **INV-542-203** [Resource allocation and cognitive attention] Resource estimates include uncertainty where material.
+- **INV-542-204** [Resource allocation and cognitive attention] Budget exhaustion is explicit.
+- **INV-542-205** [Resource allocation and cognitive attention] Resource reservations are bounded and releasable.
+- **INV-542-206** [Resource allocation and cognitive attention] A goal cannot reserve unbounded resources.
+- **INV-542-207** [Resource allocation and cognitive attention] Parallel plans account for shared-resource contention.
+- **INV-542-208** [Resource allocation and cognitive attention] Attention switching has a recorded cost where material.
+- **INV-542-209** [Resource allocation and cognitive attention] Context-switch loops are detected.
+- **INV-542-210** [Resource allocation and cognitive attention] Curiosity does not starve committed work indefinitely.
+- **INV-542-211** [Resource allocation and cognitive attention] Resource allocation is revisited when assumptions change.
+- **INV-542-212** [Resource allocation and cognitive attention] Resource priority follows approved goal priority and constraints.
+- **INV-542-213** [Resource allocation and cognitive attention] The system can defer work under resource scarcity.
+- **INV-542-214** [Resource allocation and cognitive attention] The system records why a goal was paused for resources.
+- **INV-542-215** [Resource allocation and cognitive attention] Resource consumption is attributable to goal and plan versions.
+- **INV-542-216** [Resource allocation and cognitive attention] Energy use is considered where measurable and relevant.
+- **INV-542-217** [Resource allocation and cognitive attention] External service costs are considered before use.
+- **INV-542-218** [Resource allocation and cognitive attention] Human review effort is not assumed to be free.
+- **INV-542-219** [Resource allocation and cognitive attention] Resource allocation does not imply execution authorization.
+- **INV-542-220** [Resource allocation and cognitive attention] No goal may evade quotas by spawning duplicate subgoals.
+- **INV-542-221** [Resource allocation and cognitive attention] Shared dependencies are not double-counted without reason.
+- **INV-542-222** [Resource allocation and cognitive attention] Resource forecasts distinguish estimates from actual consumption.
+- **INV-542-223** [Resource allocation and cognitive attention] Unused reservations are released under policy.
+- **INV-542-224** [Resource allocation and cognitive attention] Resource overruns trigger review.
+- **INV-542-225** [Resource allocation and cognitive attention] No hidden background work is implied by a stored goal.
+- **INV-542-226** [Integration, explanation and audit] Goal formation consumes AL-539 retrieval references.
+- **INV-542-227** [Integration, explanation and audit] Goal rationale consumes AL-540 argument and evidence references.
+- **INV-542-228** [Integration, explanation and audit] Information-seeking goals route to AL-541.
+- **INV-542-229** [Integration, explanation and audit] Task decomposition routes through AL-534.
+- **INV-542-230** [Integration, explanation and audit] Uncertainty and abstention use AL-535.
+- **INV-542-231** [Integration, explanation and audit] Resource allocation uses AL-536.
+- **INV-542-232** [Integration, explanation and audit] Working context uses AL-537.
+- **INV-542-233** [Integration, explanation and audit] Knowledge revision uses AL-538.
+- **INV-542-234** [Integration, explanation and audit] Learning candidates use AL-528 governance.
+- **INV-542-235** [Integration, explanation and audit] Evidence validation uses AL-512/513.
+- **INV-542-236** [Integration, explanation and audit] Goal records do not create a second World Model.
+- **INV-542-237** [Integration, explanation and audit] Goal records do not create a parallel memory.
+- **INV-542-238** [Integration, explanation and audit] Goal records do not create a second ontology.
+- **INV-542-239** [Integration, explanation and audit] Goal hierarchy reuses canonical entity and relation types.
+- **INV-542-240** [Integration, explanation and audit] Goal explanations distinguish evidence, assumptions and value judgments.
+- **INV-542-241** [Integration, explanation and audit] Goal explanations identify rejected alternatives.
+- **INV-542-242** [Integration, explanation and audit] Goal explanations disclose unresolved conflicts.
+- **INV-542-243** [Integration, explanation and audit] Goal explanations expose approval requirements.
+- **INV-542-244** [Integration, explanation and audit] Audit records preserve status transitions.
+- **INV-542-245** [Integration, explanation and audit] Audit records preserve resource decisions.
+- **INV-542-246** [Integration, explanation and audit] Audit records preserve policy decisions.
+- **INV-542-247** [Integration, explanation and audit] Audit records preserve human approvals and rejections.
+- **INV-542-248** [Integration, explanation and audit] Read-only views do not mutate goal state.
+- **INV-542-249** [Integration, explanation and audit] Validation scenarios do not imply runtime capability.
+- **INV-542-250** [Integration, explanation and audit] Specification does not claim subjective motivation or consciousness.
+
+## Read-only views
+
+| View | Назначение и поля |
+|---|---|
+| goal_trigger_view | trigger, source, timestamp, context, provenance |
+| candidate_goal_view | goal candidate, type, desired state, scope, owner |
+| goal_semantics_view | success, partial, failure, invalidation, non-goals |
+| motivation_signal_view | novelty, surprise, learning progress, uncertainty, empowerment |
+| goal_value_view | benefit, inaction cost, urgency, uncertainty, opportunity cost |
+| goal_priority_view | ranking criteria, constraints, alternatives, rationale |
+| goal_hierarchy_view | parent, child, dependency, support, conflict relations |
+| goal_conflict_view | conflict type, affected goals, resolution, escalation |
+| commitment_view | owner, budget, deadline, cancellation policy, review date |
+| long_horizon_plan_view | milestones, branches, prerequisites, resource envelope |
+| plan_progress_view | baseline, verified milestones, drift, stagnation, forecasts |
+| resource_attention_view | compute, storage, energy, time, human attention |
+| goal_authorization_view | approval requirements, permissions, action boundary |
+| goal_lifecycle_view | versioned states, transitions, rationale, residual duties |
+| goal_explanation_audit_view | provenance, evidence, assumptions, rejected options, approvals |
