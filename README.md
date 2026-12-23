@@ -913,3 +913,13 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - The verifier compares the exact origin canonical-content hash with both the immutable stored revision hash and AL-272-96 contract; it also compares exact event hash, decision ID, approval status, subject, and approval-record hash.
 - Explicit non-claims: AL-255 request / AL-256 admission report source re-execution remains pending; certificate revocation remains UNKNOWN_NOT_CHECKED; trusted time is unauthenticated; local AL-182 hash-chain integrity is not external database authenticity. Execution remains unauthorized, automatic replay FORBIDDEN, release authority NONE.
 - Added a synthetic end-to-end fixture harness, architecture specification, and EXP-221 with 18 authored assertions. Runtime NOT_RUN; CI NOT_INVOKED.
+
+
+### AL-272-98 — Recovery Manifest Immutable Registration
+
+- Added AL-182 event type `RECOVERY_MANIFEST_REGISTERED` and `RecoveryReceiptManifestRegistry`.
+- Registration re-verifies AL-272-97 origin and AL-257 approval provenance, then appends the complete sealed AL-272-96 contract plus its explicit provenance limitations to the AL-182 hash-chained event stream before operation execution.
+- Contract IDs use deterministic AL-182 event IDs; operation IDs are checked across every AL-182 stream in the SQLite database after verifying each stream's local chain integrity. Conflicting reuse is rejected; exact repeated registration is idempotent.
+- Added `assertRegistered()` for exact contract resolution by ledger, contract ID, contract SHA-256, and operation ID. It returns the contract embedded in the immutable registration event, never a reconstructed latest manifest.
+- Registration and resolution do not authorize execution, automatic replay, or release. Local database replacement by a privileged administrator, trusted time, certificate revocation, and AL-255/AL-256 source re-execution remain outside the verified boundary.
+- Added EXP-222 and 28 authored assertions. Runtime NOT_RUN because local PHP 8.4.24 lacks PDO SQLite; CI NOT_INVOKED.
