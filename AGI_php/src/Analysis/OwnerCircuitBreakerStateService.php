@@ -403,9 +403,17 @@ final class OwnerCircuitBreakerStateService
         $state = $this->readState($ownerId);
         $this->assertPolicyCompatibility($state, $p);
         if ($state['state'] !== 'CLOSED'
-            || !in_array($requestId, $state['authorized_request_ids'], true)
             || in_array($requestId, $state['processed_request_ids'], true)) {
             return ['status' => 'UNUSED_AUTHORIZATION_NOT_CANCELLABLE', 'cancelled' => false];
+        }
+        if (!in_array($requestId, $state['authorized_request_ids'], true)) {
+            return [
+                'status' => 'NO_CLOSED_AUTHORIZATION_TO_CANCEL',
+                'cancelled' => true,
+                'no_op' => true,
+                'owner_id' => $ownerId,
+                'request_id' => $requestId,
+            ];
         }
         $authorized = array_values(array_filter(
             $state['authorized_request_ids'],
