@@ -107,6 +107,7 @@
 | [87_EVENT_COGNITION_SITUATION_MODEL_UPDATING.md](87_EVENT_COGNITION_SITUATION_MODEL_UPDATING.md) | Event cognition, event segmentation and situation-model updating; AL-AR04-499 |
 | [88_NEUROCOGNITIVE_SEMANTIC_COMPREHENSION_COMPOSITION_INFERENCE.md](88_NEUROCOGNITIVE_SEMANTIC_COMPREHENSION_COMPOSITION_INFERENCE.md) | Neurocognitive mechanisms of semantic comprehension, composition and inference; AL-AR04-500 supplement to AL-436/463/103/445 |
 | [89_SCIENTIFIC_THEORY_STRUCTURE_AND_ARGUMENT_RECONSTRUCTION.md](89_SCIENTIFIC_THEORY_STRUCTURE_AND_ARGUMENT_RECONSTRUCTION.md) | Scientific theory structure, document-scale argumentation and explanatory reconstruction; AL-AR04-501 supplement to AL-445/436/437/442/444 |
+| [90_THEORY_GROUNDED_CROSS_SOURCE_PRINCIPLE_SYNTHESIS.md](90_THEORY_GROUNDED_CROSS_SOURCE_PRINCIPLE_SYNTHESIS.md) | Theory-grounded cross-source synthesis, interfield integration, explanatory unification and premise-to-conclusion provenance; AL-AR04-502 |
 
 - [Принцип преобразования исторического опыта человечества в проверяемые созидательные знания](../principles/HUMANITY_KNOWLEDGE_CONVERSION_PRINCIPLE.md) — обязательная трассировка источника, метода и гражданского применения; оценка риска, доказательств, контрпримеров и независимая валидация.
 
