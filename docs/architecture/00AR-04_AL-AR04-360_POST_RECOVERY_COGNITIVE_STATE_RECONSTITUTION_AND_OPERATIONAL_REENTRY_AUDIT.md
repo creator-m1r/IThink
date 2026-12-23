@@ -404,20 +404,19 @@ Produce component-level findings, global-cut status, consumer-specific readiness
 - **INV360-29:** Conflicting records are preserved and routed; newer timestamps alone do not decide truth.
 - **INV360-30:** Stale, revoked, deprecated and superseded state cannot be silently reactivated.
 - **INV360-31:** Missing, duplicate, partial and corrupt records are separate findings and cannot be normalized away.
-- **INV360-32:** Memory indexes and caches cannot override canonical memory records or exceed their source watermark.
-- **INV360-33:** Restored attention and working-set priority cannot silently reprioritize or discard protected goals.
-- **INV360-34:** Consolidation and learning queues retain cursor, provenance and idempotency; restored hypotheses remain hypotheses.
-- **INV360-35:** Unknown or unavailable owner evidence remains visible and blocks only the consumer scopes whose contract requires it.
-- **INV360-36:** Pre-failure and restored state comparisons distinguish legitimate post-cut events from data loss or resurrection.
-- **INV360-37:** Audit projections are transient and cannot become a competing canonical state store.
-- **INV360-38:** Before/after hashes establish that AL-360 itself did not mutate canonical owner state.
-- **INV360-39:** AL-360 cannot trigger replay, repair, retry, compensation, command dispatch, lease issuance or gate release.
-- **INV360-40:** Re-entry assurance is bounded by exact manifest, snapshot, event range, owners, schemas, consumer scope and observation time.
-- **INV360-41:** Identical pinned inputs and owner receipts yield deterministic findings.
-- **INV360-42:** Storage integrity, event replay completion, projection readiness and cognitive operational readiness are separate verdict dimensions.
-- **INV360-43:** An operation may be eligible while another remains blocked; no single global READY label overrides consumer-specific constraints.
-- **INV360-44:** All exceptions, exclusions, unknowns and unavailable records are enumerated with exact reasons.
-- **INV360-45:** Successful recovery-readiness audit does not prove consciousness, subjective continuity or complete observation of the external world.
+- **INV360-32:** Restored attention and working-set priority cannot silently reprioritize or discard protected goals.
+- **INV360-33:** Consolidation and learning queues retain cursor, provenance and idempotency; restored hypotheses remain hypotheses.
+- **INV360-34:** Unknown or unavailable owner evidence remains visible and blocks only the consumer scopes whose contract requires it.
+- **INV360-35:** Pre-failure and restored state comparisons distinguish legitimate post-cut events from data loss or resurrection.
+- **INV360-36:** Audit projections are transient and cannot become a competing canonical state store.
+- **INV360-37:** Before/after hashes establish that AL-360 itself did not mutate canonical owner state.
+- **INV360-38:** AL-360 cannot trigger replay, repair, retry, compensation, command dispatch, lease issuance or gate release.
+- **INV360-39:** Re-entry assurance is bounded by exact manifest, snapshot, event range, owners, schemas, consumer scope and observation time.
+- **INV360-40:** Identical pinned inputs and owner receipts yield deterministic findings.
+- **INV360-41:** Storage integrity, event replay completion, projection readiness and cognitive operational readiness are separate verdict dimensions.
+- **INV360-42:** An operation may be eligible while another remains blocked; no single global READY label overrides consumer-specific constraints.
+- **INV360-43:** All exceptions, exclusions, unknowns and unavailable records are enumerated with exact reasons.
+- **INV360-44:** Successful recovery-readiness audit does not prove consciousness, subjective continuity or complete observation of the external world.
 
 ## 11. Десять временных read-only projections
 
