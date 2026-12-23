@@ -305,6 +305,80 @@ A transport claim MUST define source/target contexts and invariance assumptions.
 
 AL-522 is not an automatic causal truth detector, universal causal discovery engine, unrestricted experimentation agent, action authorization system, substitute for domain experts, one-graph ontology for every domain, or a mechanism that converts all correlations into causal edges. It does not assume all causal effects are identifiable, all mechanisms are deterministic, all feedback can be represented as a DAG, or all counterfactuals can be observed.
 
-## 18. Maturity and verification boundary
+## 19. Operational procedures
+
+**AL522.01 — Register causal question.** Create a versioned question record defining intervention, comparator, outcome, population, context and horizon.
+
+**AL522.02 — Define target estimand.** Specify the causal quantity, contrast, aggregation and target population before selecting an estimator.
+
+**AL522.03 — Normalize causal variables.** Resolve operational definitions, units, temporal resolution, entity identity and semantic provenance.
+
+**AL522.04 — Construct candidate causal models.** Represent alternative graphs, structural assignments, exogenous factors and disputed relations.
+
+**AL522.05 — Record edge semantics.** For each edge, state direct-cause meaning, scope, rationale, evidence class and uncertainty.
+
+**AL522.06 — Represent temporal structure.** Model lags, ordering, feedback and time-varying variables without silently forcing an invalid DAG.
+
+**AL522.07 — Build mechanism trace.** Represent entities, activities, intermediate states, flows, constraints and observable signatures.
+
+**AL522.08 — Identify candidate confounders.** Search common causes and document why each variable may confound the target relation.
+
+**AL522.09 — Identify mediators and pathways.** Represent intermediate causal pathways and distinguish total, direct and indirect effects.
+
+**AL522.10 — Identify colliders and selection.** Detect conditioning and sampling structures that may induce spurious associations.
+
+**AL522.11 — Assess reverse causation.** Evaluate alternative directionality and simultaneity explanations.
+
+**AL522.12 — Assess measurement and proxy error.** Record instrument, construct validity, proxy mapping, error process and uncertainty.
+
+**AL522.13 — Assess time-varying confounding.** Represent treatment-confounder feedback and determine whether static adjustment is inadequate.
+
+**AL522.14 — Assess interference and spillover.** Define units, clusters, network exposure and cross-unit causal influence.
+
+**AL522.15 — Assess positivity and treatment consistency.** Check overlap, treatment versions, intervention definition and support in target strata.
+
+**AL522.16 — Specify identification assumptions.** Declare causal graph assumptions and the derivation or conditions needed for identification.
+
+**AL522.17 — Determine identification status.** Classify identified, partially identified, bounded, not identified or assumption-underdetermined.
+
+**AL522.18 — Select compatible estimation method.** Only after identification, select an estimator compatible with the estimand and design.
+
+**AL522.19 — Run design-specific diagnostics.** Record balance, overlap, model fit, missingness, measurement and design-specific diagnostics.
+
+**AL522.20 — Challenge causal assumptions.** Use sensitivity analysis, negative controls, placebo tests and falsification implications where appropriate.
+
+**AL522.21 — Compare competing causal models.** Compare implications, assumptions, evidence fit, equivalence classes and unresolved structure.
+
+**AL522.22 — Generate mechanism signatures.** Derive intermediate observations that distinguish competing mechanisms.
+
+**AL522.23 — Route discriminating tests.** Submit candidate hypotheses and tests to AL-519 without taking over experiment orchestration.
+
+**AL522.24 — Represent intervention operation.** Specify variable manipulation, implementation, dose, timing, duration, adherence and co-interventions.
+
+**AL522.25 — Separate observation and intervention.** Distinguish conditioning, observing, idealized do-operation, physical action and simulation.
+
+**AL522.26 — Construct counterfactual query.** Specify factual history, alternative condition, target outcome, horizon and model assumptions.
+
+**AL522.27 — Assess counterfactual identification.** State whether the target counterfactual is identified, bounded, simulated or unresolved.
+
+**AL522.28 — Assess context transportability.** Define source/target settings, effect modifiers, invariance assumptions and target-specific evidence.
+
+**AL522.29 — Represent causal uncertainty.** Separate data, parameter, structure, confounding, measurement and transport uncertainty.
+
+**AL522.30 — Assemble causal intervention dossier.** Link question, models, assumptions, evidence, identification, estimates, tests, safety and owner receipts.
+
+**AL522.31 — Submit evidence synthesis.** Route study-level causal evidence to AL-520 with estimand and design comparability metadata.
+
+**AL522.32 — Open model contradiction episode.** Route conflicting causal structures, predictions or results to AL-521 with exact scope.
+
+**AL522.33 — Request epistemic and model review.** Submit claims to AL-512, AL-041/435 and AL-477 according to their authority.
+
+**AL522.34 — Check intervention authorization.** Require domain safety, ethics, consent, stop conditions and responsible owner approval before action.
+
+**AL522.35 — Record actual execution provenance.** Use AL-144 to distinguish executed interventions from plans, simulations and reported events.
+
+**AL522.36 — Monitor model and context revision.** Reopen causal dossiers when evidence, definitions, mechanisms, context or model assumptions change.
+
+## 20. Maturity and verification boundary
 
 AL-522 is an L1 documentary architecture specification. Invariants and scenarios are proposed assurance obligations, not runtime evidence. No causal discovery algorithm, statistical estimator, physical intervention, clinical trial, simulation run, database migration, runtime integration, CI or GitHub Actions validation is claimed or introduced.
