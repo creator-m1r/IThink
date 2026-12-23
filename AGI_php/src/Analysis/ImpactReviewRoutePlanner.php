@@ -41,7 +41,7 @@ final class ImpactReviewRoutePlanner
         foreach($assessment['verified_dossiers'] as $position=>$dossier) {
             if(!is_array($dossier)||!is_array($dossier['object_ref']??null)
                 || !is_string($dossier['content_hash']??null)
-                || preg_match('/\\A[a-f0-9]{64}\\z/',$dossier['content_hash'])!==1) {
+                || preg_match('/\A[a-f0-9]{64}\z/',$dossier['content_hash'])!==1) {
                 throw new InvalidArgumentException('AL27277_VERIFIED_DOSSIER_INVALID:'.$position);
             }
         }
