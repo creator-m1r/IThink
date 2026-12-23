@@ -365,3 +365,7 @@ Research index registration
 ## Research 197 — Provenance, derivation and versioned semantic handoff
 
 - [Research 197](197_PROVENANCE_DERIVATION_VERSIONED_SEMANTIC_HANDOFF.md) — 8 W3C standards sources on PROV, RDF and SHACL; AL-AR04-609.
+
+## Research 198 — Evidence dependence, provenance interoperability and scientific replication
+
+- [Research 198](198_EVIDENCE_DEPENDENCE_PROVENANCE_INTEROPERABILITY_SCIENTIFIC_REPLICATION.md) — 10 W3C, National Academies and Cochrane sources; AL-AR04-610.
