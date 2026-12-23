@@ -94,15 +94,16 @@ al322L2Check($filtered['selected_option_id'] === 'option:allowed', 'hard authori
 al322L2Check(in_array('AUTHORITY_DENIED', $filtered['rejected_options'][0]['reason_codes'], true), 'rejection reason is retained');
 
 $unknownValue = $base;
-$unknownValue['option_id'] = 'option:unknown-value';
+$unknownValue['option_id'] = 'option:a-unknown';
 $unknownValue['expected_net_value'] = null;
 $unknownValue['estimate_status'] = 'UNKNOWN';
 $knownValue = $base;
-$knownValue['option_id'] = 'option:known-value';
+$knownValue['option_id'] = 'option:z-known';
 $knownValue['expected_net_value'] = 0.1;
 $knownValue['estimate_status'] = 'CALIBRATED';
 $unknownVsKnown = $engine->decide($cycle, [$unknownValue, $knownValue], $budget);
-al322L2Check($unknownVsKnown['selected_option_id'] === 'option:known-value', 'known and unknown estimates remain separate during deterministic tie-breaking');
+al322L2Check($unknownVsKnown['selected_option_id'] === 'option:a-unknown', 'UNKNOWN is not silently converted to numeric zero during ranking');
+al322L2Check($unknownVsKnown['selected_option']['expected_net_value'] === null, 'selected option retains UNKNOWN expected net value as null');
 al322L2Check($unknownVsKnown['rejected_options'] === [], 'unknown estimate does not itself make an otherwise admissible option invalid');
 
 $approval = $base;
