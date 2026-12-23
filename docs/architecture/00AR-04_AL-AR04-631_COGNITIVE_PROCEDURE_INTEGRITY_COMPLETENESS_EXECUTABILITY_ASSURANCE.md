@@ -866,21 +866,134 @@ Uncertainty, novelty, model disagreement, information gain and expected model ch
 
 **Verification obligation:** A reviewer can identify why the investigation stopped, what it established, what it did not establish, which obligations remain and what event would justify reopening.
 
+
+### AL631.52 — Pin world-model assessment target, purpose and domain boundary
+
+**Purpose:** Determine whether a world-model adequacy claim is assessed against a precise task, domain, temporal interval, abstraction level and intended use rather than against an undefined notion of completeness.
+
+**Inputs:** Canonical AL-113 world-model snapshot and state-estimation references; AL-147 partially observable belief-state scope; AL-148 hierarchical model snapshot; AL-055 ontology/semantic versions; task contract and competency questions; AL-435 epistemic state; AL-600 dependency and revision snapshot.
+
+**Operations:** Pin exact model/ontology/entity/relation revisions and their owners; identify the task questions, required decisions, target domain, operating regimes, temporal validity, abstraction levels and intended consumers; distinguish representational scope from deployment scope; classify open-world, closed-world and locally closed-world assumptions per domain slice; inventory accessible and inaccessible source regions; compare stated completeness claims with actual declared coverage; preserve incompatible scope interpretations; do not create or modify a world-model snapshot.
+
+**Output:** World-model assessment manifest with immutable target references, purpose, competency-question set, domain/temporal/abstraction envelope, closure assumptions, owner map, access limits and explicit out-of-scope regions.
+
+**Failure and recovery:** Missing model identity, ambiguous purpose, unresolved ontology version or absent domain boundary yields NOT_ASSESSABLE for the affected slice; do not infer global completeness from a convenient sample or the availability of a query endpoint.
+
+**Verification obligation:** A reviewer can reproduce the assessed model version and determine exactly which questions, domains, times, abstraction levels and closure assumptions the adequacy conclusion covers.
+
+### AL631.53 — Assess entity, concept and category coverage against task requirements
+
+**Purpose:** Determine whether required entity kinds, concept categories, identity distinctions, properties and referents are represented sufficiently for the declared task without confusing absent, unresolved, inaccessible and deliberately excluded concepts.
+
+**Inputs:** AL-055 concept/entity/ontology records; AL-113 entity hypotheses and identity records; AL-132 concept candidates and category discovery; AL-170 concept-formation candidates and validation; AL-171 symbol/sense/referent grounding; AL-147 world-entity/belief-state references; pinned task competency questions and observation coverage.
+
+**Operations:** Map each competency question to required entity kinds, concept distinctions, attributes, identity criteria and referent grounding; compare those requirements with canonical owner records; distinguish missing category, missing instance, unresolved identity, ambiguous concept, ungrounded symbol, stale representation and out-of-scope type; inspect whether aliases, homonyms, part-whole structures and role changes are preserved; identify duplicate or overmerged categories; preserve counterexamples to category boundaries; do not generate or register new concepts or entities.
+
+**Output:** Entity/concept coverage assessment with requirement-to-owner-reference matrix, missing-category and missing-instance distinctions, unresolved identity cases, grounding gaps, overmerge/duplicate findings and bounded coverage estimate.
+
+**Failure and recovery:** An empty class or absent triple cannot prove that the real-world category or instance does not exist under an open-world assumption; conflicting identity evidence remains unresolved and is routed to AL-113/131/170/171 as appropriate.
+
+**Verification obligation:** A reviewer can trace every asserted coverage gap to a task requirement and distinguish schema coverage, instance coverage, identity confidence and referential grounding.
+
+### AL631.54 — Assess relation semantics, constraints and relational completeness
+
+**Purpose:** Determine whether relations required by the task have precise meaning, direction, argument roles, temporal/context conditions, cardinality or other constraints, and whether vague or conflated relations cause invalid inference.
+
+**Inputs:** AL-055 ontology properties and relation definitions; AL-132 concept relations; AL-170 proposed concept relations; AL-171 RelationKind and grounding assertions; AL-113 relation hypotheses; AL-144 causal relations; AL-147 transition relations; AL-148 cross-level composition; source evidence and task competency questions.
+
+**Operations:** Resolve each task-relevant relation to its canonical type and version; inspect domain/range, direction, roles, units, temporal interval, context, modality, cardinality and truth conditions where applicable; distinguish IS_A, PART_OF, INSTANCE_OF, MEASURES, INDICATES, CAUSES, ENABLES, PRECEDES, ANALOGOUS_TO and other semantics; detect use of generic RELATED_TO where a stronger typed relation is required; compare required relation patterns with actual coverage; inspect inverse/symmetric/transitive assumptions and their scope; identify relation cycles or contradictions without erasing them; do not author ontology axioms or causal edges.
+
+**Output:** Relation adequacy report with typed relation inventory, missing relation patterns, semantic conflation findings, constraint violations, temporal/context gaps and owner-routed evidence references.
+
+**Failure and recovery:** Unspecified relation semantics cannot be inferred from labels or graph connectivity; causal interpretation remains with AL-144 and concept/ontology correction remains with AL-055/132/170/171 owners.
+
+**Verification obligation:** A reviewer can explain which relation meaning was required, what the canonical relation actually means, and which invalid or unsupported inferences are blocked.
+
+### AL631.55 — Assess hierarchical, compositional and cross-scale model adequacy
+
+**Purpose:** Determine whether the world model preserves necessary part-whole, component-system, abstraction-level and cross-scale correspondences for the task without assuming that a connected hierarchy is a valid compositional explanation.
+
+**Inputs:** AL-133 abstraction/invariant candidates; AL-134 hierarchical world-model and recursive composition references; AL-148 compositional reality and viewpoint-specific representations; AL-113 state representations; AL-055 ontology hierarchy; AL-132 category relations; AL-144 causal mechanism composition; task decomposition and competency questions.
+
+**Operations:** Identify the levels required by the task and the canonical mappings between them; inspect entity identity across levels, part-whole and component-system semantics, interface/interaction contracts, aggregation loss, emergent properties, scale-dependent variables and cross-level causal claims; compare compositional predictions with observed system behavior where evidence exists; identify missing intermediate levels and invalid jumps from micro to macro or macro to micro; distinguish exact invariants from approximate regularities and analogies; preserve failures of compositional reconstruction; do not construct a second hierarchy or derive new abstractions.
+
+**Output:** Cross-level adequacy assessment with level coverage, mapping references, compositional contract gaps, aggregation-loss findings, emergent-property obligations and scope-bounded transfer limits.
+
+**Failure and recovery:** A missing intermediate mechanism or failed composition yields a bounded gap, not permission to invent a hidden level; analogy is not identity and an approximate invariant is not a universal law.
+
+**Verification obligation:** A reviewer can reconstruct the required levels, the mappings between them, the evidence for each composition and the exact boundary where explanation or prediction stops being supported.
+
+### AL631.56 — Assess observability, latent-state coverage and unknown-state representation
+
+**Purpose:** Determine whether the model distinguishes directly observed state, inferred latent state, prediction, unobservable state and missing evidence, and whether sensor or access limitations invalidate apparent model completeness.
+
+**Inputs:** AL-113 observation and entity-state estimates; AL-147 partial observability and belief-state management; AL-114/115 perception and multisensory integration; AL-164 observability-aware latent-state reconstruction; AL-173 sensorimotor calibration; AL-107 uncertainty/ignorance; AL-142 experience and observation records; source health, calibration and sampling lineage.
+
+**Operations:** Map task-relevant state variables to actual sensors, data sources, observation models and inference paths; inspect observability/identifiability conditions, sampling rate, aliasing, occlusion, missingness, sensor failure and calibration; distinguish observed, estimated, predicted, hypothesized and unknown state; inspect whether multiple latent states yield indistinguishable observations; assess uncertainty and time alignment; identify unsupported state variables and blind regions; do not reconstruct unobserved values as facts or add a new state estimator.
+
+**Output:** Observability adequacy report with state-to-observation mappings, unobservable/weakly observable dimensions, aliasing and missingness risks, latent-state ambiguity, source-health limits and bounded inference claims.
+
+**Failure and recovery:** Without a validated observation model or sufficient independent observations, a latent state remains ambiguous; absent observation is not evidence of absent state.
+
+**Verification obligation:** A reviewer can identify which model variables are directly observable, which are inferred, what assumptions support the inference and which states remain non-identifiable.
+
+### AL631.57 — Assess dynamic, predictive and causal model adequacy across regimes
+
+**Purpose:** Determine whether the world model's transition, prediction and causal claims are supported across the task's relevant regimes, time horizons and interventions rather than merely fitting a narrow historical sample.
+
+**Inputs:** AL-142 forecast/outcome and world-model revision records; AL-147 state-transition/belief records; AL-144 causal model and decision provenance; AL-123 robust model-misspecification and discriminating experiment assessments; AL-064 drift and calibration assessments; AL-165 mechanism invariance; AL-166 multiscale temporal causal reconstruction; AL-176/177 change-point/drift records; AL-131 contradiction/error localization.
+
+**Operations:** Pin model revision, prediction horizon, target variable, regime and pre-observation criteria; compare forecasts with actual outcomes and residual patterns; inspect calibration, systematic error, temporal dependence, delayed effects, omitted variables, feedback loops and intervention response; distinguish predictive fit, causal identification, mechanistic adequacy and counterfactual validity; test whether the model's declared invariances survive context/regime changes; account for distribution and concept drift; preserve negative and non-identifying outcomes; do not run experiments or revise the causal/world model.
+
+**Output:** Dynamic-model adequacy assessment with horizon/regime coverage, prediction-error and calibration references, misspecification candidates, causal-evidence boundary, drift state and unresolved intervention questions.
+
+**Failure and recovery:** Good in-distribution fit cannot establish causal validity or out-of-distribution performance; a suspected drift without outcome evidence remains suspected rather than confirmed concept drift.
+
+**Verification obligation:** A reviewer can identify which dynamic claims were actually tested, against which outcomes and regimes, and why conclusions do not exceed the evidence.
+
+### AL631.58 — Assess abstraction transfer, domain generalization and boundary robustness
+
+**Purpose:** Determine whether a concept, invariant, mechanism or model abstraction transfers to a new domain or regime under explicit correspondence and validation evidence, without turning analogy or source-domain success into universal applicability.
+
+**Inputs:** AL-133 invariant and generalization candidates; AL-134 abstraction composition; AL-136 interdisciplinary physical modeling and structural analogy; AL-163 structural analogy/transfer; AL-165 mechanism invariance; AL-168 causal compositional transfer; AL-142 target-domain validation; AL-064 drift; AL-123 model misspecification; source and target domain specifications.
+
+**Operations:** Pin source and target domains, task definitions, variables, causal mechanisms, units, operating envelopes and sampling conditions; inspect structural correspondences and mismatches; separate shared mechanism from surface similarity; review target-domain calibration, holdout and adverse-case evidence; inspect subgroup/regime performance and negative transfer; identify extrapolation beyond observed support; preserve context-specific exceptions and non-transferable parameters; do not infer transfer from lexical similarity, shared labels or source-domain performance alone.
+
+**Output:** Transfer adequacy report with source/target correspondence matrix, mismatch inventory, target evidence coverage, negative-transfer findings, supported transfer envelope and explicit extrapolation boundary.
+
+**Failure and recovery:** Missing target-domain evidence yields UNVALIDATED_TRANSFER; analogy without structural correspondence yields ANALOGY_ONLY; unsupported extrapolation cannot be promoted to a universal model claim.
+
+**Verification obligation:** A reviewer can reconstruct the exact source-to-target mapping, target evidence and excluded conditions for every transfer claim.
+
+### AL631.59 — Reconcile world-model adequacy discrepancies and route them to canonical owners
+
+**Purpose:** Determine whether each identified model inadequacy is classified by cause and routed to the owner capable of changing the relevant canonical artifact, while preserving unresolved conflicts and avoiding parallel model repair.
+
+**Inputs:** Findings from AL631.52–58; AL-055/064/065/113/123/131/132/133/134/142/144/147/148/163/164/170/171 owner records; AL-435 epistemic state; AL-588 learning candidate and promotion decisions; AL-600 impact analysis; AL-627 publication/recovery receipts; AL-602 assurance receipts.
+
+**Operations:** Classify each discrepancy as scope omission, missing concept/category, entity identity ambiguity, relation semantic defect, hierarchy/composition gap, observation/identifiability limit, dynamic misspecification, drift, transfer failure, stale dependency, contradictory evidence, unavailable evidence or unresolved cause; identify exact owner and artifact revision; separate assessment finding from owner-issued correction proposal and accepted change; compute no new dependency graph but consume AL-600/065 impact references; preserve competing explanations and historical model revisions; verify owner acknowledgment and later revision receipts if present; do not mutate, merge, delete, publish or activate model content.
+
+**Output:** World-model adequacy reconciliation dossier with discrepancy taxonomy, evidence and owner references, routing receipts, impact/revision status, unresolved conflicts and final scope-bounded assessment disposition.
+
+**Failure and recovery:** Owner ambiguity, missing acknowledgment or competing causes remain OPEN/UNROUTED/UNRESOLVED; no issue is marked corrected solely because it was reported or assigned.
+
+**Verification obligation:** A reviewer can trace every adequacy finding from the affected model span to evidence, canonical owner, owner decision and any resulting revision without relying on an AL-631-owned source of truth.
+
 ## 9. Assessment order and dependencies
 
-The procedures are not a mandatory single linear pipeline. Identity and provenance are prerequisites for all semantic findings. Semantic-unit extraction precedes terminology, typing, flow and invariant assessment. Control-flow reconstruction precedes reachability and progress assessment. Failure/recovery analysis depends on operation and state identification. Final disposition depends on coverage, evidence admissibility and finding status. For answer-chain assessments, AL631.28 precedes source and transformation binding; AL631.29–31 establish source use and step preservation; AL631.32–33 reconcile branches and corrections; AL631.34 determines bounded chain closure; AL631.35 checks final answer coverage. For decision-process reconstruction, AL631.36 pins the subject; AL631.37–38 establish framing and actual context; AL631.39–40 assess branches and selection; AL631.41–42 assess continuity and feedback; AL631.43 checks the resulting explanation. For research-cycle assurance, AL631.44 verifies the gap; AL631.45 assesses question discrimination; AL631.46 checks method suitability and authority; AL631.47 assesses value-policy justification; AL631.48 checks actual acquisition integrity; AL631.49 compares predictions and observations; AL631.50 checks model-change and independent-confirmation evidence; AL631.51 assesses closure and residual unknowns. These are dependency constraints, not a requirement to execute unrelated procedures or a new scheduler.
+The procedures are not a mandatory single linear pipeline. Identity and provenance are prerequisites for all semantic findings. Semantic-unit extraction precedes terminology, typing, flow and invariant assessment. Control-flow reconstruction precedes reachability and progress assessment. Failure/recovery analysis depends on operation and state identification. Final disposition depends on coverage, evidence admissibility and finding status. For answer-chain assessments, AL631.28 precedes source and transformation binding; AL631.29–31 establish source use and step preservation; AL631.32–33 reconcile branches and corrections; AL631.34 determines bounded chain closure; AL631.35 checks final answer coverage. For decision-process reconstruction, AL631.36 pins the subject; AL631.37–38 establish framing and actual context; AL631.39–40 assess branches and selection; AL631.41–42 assess continuity and feedback; AL631.43 checks the resulting explanation. For research-cycle assurance, AL631.44 verifies the gap; AL631.45 assesses question discrimination; AL631.46 checks method suitability and authority; AL631.47 assesses value-policy justification; AL631.48 checks actual acquisition integrity; AL631.49 compares predictions and observations; AL631.50 checks model-change and independent-confirmation evidence; AL631.51 assesses closure and residual unknowns. For world-model adequacy assurance, AL631.52 pins purpose and scope; AL631.53 assesses entity/concept coverage; AL631.54 checks relation semantics; AL631.55 assesses hierarchical and cross-scale composition; AL631.56 checks observability and latent-state boundaries; AL631.57 assesses dynamic/predictive/causal fit; AL631.58 checks transfer and domain boundaries; AL631.59 reconciles discrepancies and routes them to canonical owners. These are dependency constraints, not a requirement to execute unrelated procedures or a new scheduler.
 
 The assessment may revisit a procedure when a previously unresolved definition becomes available. Every revisit creates a new assessment revision linked to the prior one; it does not overwrite historical findings. AL-443/600 own knowledge revision and history semantics; AL-627 owns cross-owner publication and recovery.
 
 ## 10. Read-only projections
 
-The assessment may expose 50 read-only projections: (1) target identity; (2) provenance chain; (3) source-span inventory; (4) terminology occurrences; (5) typed-value flow; (6) atomic claim map; (7) precondition coverage; (8) postcondition observability; (9) branch inventory; (10) control-flow reachability; (11) termination obligations; (12) invariant initiation/preservation; (13) contradiction candidates; (14) assumption dependencies; (15) causal/order claims; (16) temporal/resource constraints; (17) environment boundary; (18) failure/recovery coverage; (19) information-loss map; (20) side-effect/authority boundary; (21) evidence/uncertainty map; (22) applicability envelope; (23) manual walkthrough record; (24) implementation correspondence; (25) change/coverage impact; (26) bounded integrity receipt; (27) final-answer span inventory; (28) source-use bindings; (29) transformation-path projection; (30) step-preservation findings; (31) branch/synthesis coverage; (32) correction-impact projection; (33) claim-level derivation closure; (34) final-answer traceability handoff; (35) pinned decision-process target manifest; (36) task/goal framing assessment; (37) decision-point context reconciliation; (38) candidate/alternative branch history; (39) decision-selection fidelity; (40) interruption/resume continuity; (41) outcome-feedback continuity; (42) cognitive-process reconstruction assurance handoff; (43) task-relevant knowledge-gap assessment; (44) research-question discrimination assessment; (45) acquisition-method suitability and authority; (46) information-value and exploration-policy justification; (47) observation/acquisition integrity; (48) prediction-observation and hypothesis-discrimination assessment; (49) model-change and independent-confirmation assurance; (50) research-cycle closure and residual-unknowns handoff.
+The assessment may expose 58 read-only projections: (1) target identity; (2) provenance chain; (3) source-span inventory; (4) terminology occurrences; (5) typed-value flow; (6) atomic claim map; (7) precondition coverage; (8) postcondition observability; (9) branch inventory; (10) control-flow reachability; (11) termination obligations; (12) invariant initiation/preservation; (13) contradiction candidates; (14) assumption dependencies; (15) causal/order claims; (16) temporal/resource constraints; (17) environment boundary; (18) failure/recovery coverage; (19) information-loss map; (20) side-effect/authority boundary; (21) evidence/uncertainty map; (22) applicability envelope; (23) manual walkthrough record; (24) implementation correspondence; (25) change/coverage impact; (26) bounded integrity receipt; (27) final-answer span inventory; (28) source-use bindings; (29) transformation-path projection; (30) step-preservation findings; (31) branch/synthesis coverage; (32) correction-impact projection; (33) claim-level derivation closure; (34) final-answer traceability handoff; (35) pinned decision-process target manifest; (36) task/goal framing assessment; (37) decision-point context reconciliation; (38) candidate/alternative branch history; (39) decision-selection fidelity; (40) interruption/resume continuity; (41) outcome-feedback continuity; (42) cognitive-process reconstruction assurance handoff; (43) task-relevant knowledge-gap assessment; (44) research-question discrimination assessment; (45) acquisition-method suitability and authority; (46) information-value and exploration-policy justification; (47) observation/acquisition integrity; (48) prediction-observation and hypothesis-discrimination assessment; (49) model-change and independent-confirmation assurance; (50) research-cycle closure and residual-unknowns handoff; (51) pinned world-model purpose/domain/temporal boundary; (52) entity/concept/category coverage; (53) relation semantics and constraints; (54) hierarchical/compositional/cross-scale adequacy; (55) observability and latent-state coverage; (56) dynamic/predictive/causal model adequacy; (57) abstraction transfer and domain generalization; (58) discrepancy reconciliation and canonical-owner routing.
 
 Each projection is derived from canonical source artifacts and the current assessment record. It is not a new source of truth and must retain the exact references and restrictions of its inputs. The complete 500-invariant catalogue and 50 projection identifiers are defined in [AL-631 integrity invariants and projections](../experiments/631_AL631_PROCEDURE_INTEGRITY_INVARIANTS_AND_PROJECTIONS.md); the scenario-specific validation designs are in [EXP-631](../experiments/631_AL631_COGNITIVE_PROCEDURE_INTEGRITY_VALIDATION_PLAN.md).
 
 ## 11. Explicit non-goals
 
-AL-631 does not create a second cognitive identity, verifier agent, global contradiction database, belief-revision operator, truth-maintenance system, canonical dependency graph, proof database, theorem prover, SMT solver, model checker, code generator, test runner, workflow engine, scheduler, action controller, authorization service or runtime monitor. It does not edit specifications, select which conflicting belief is true, decide stakeholder intent, invent missing environment behavior, authorize deployment or certify safety. It does not replace AL-442, AL-443, AL-599, AL-600, AL-602, AL-626, AL-629 or AL-630.
+AL-631 does not create a second cognitive identity, verifier agent, global contradiction database, belief-revision operator, truth-maintenance system, canonical dependency graph, proof database, theorem prover, SMT solver, model checker, code generator, test runner, workflow engine, scheduler, action controller, authorization service or runtime monitor. It does not edit specifications, select which conflicting belief is true, decide stakeholder intent, invent missing environment behavior, authorize deployment or certify safety. It does not replace AL-055, AL-064, AL-065, AL-113, AL-123, AL-131, AL-132, AL-133, AL-134, AL-142, AL-144, AL-147, AL-148, AL-163, AL-164, AL-170, AL-171, AL-442, AL-443, AL-599, AL-600, AL-602, AL-626, AL-629 or AL-630.
 
 ## 12. Maturity and acceptance gate
 
