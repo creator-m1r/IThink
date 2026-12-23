@@ -808,3 +808,7 @@ README roadmap registration
 
 ## AL-AR04-589 — Unified Cognitive Scientific Inquiry
 - [AL-AR04-589 — active discovery, experiment design and evidence synthesis](docs/architecture/00AR-04_AL-AR04-589_UNIFIED_COGNITIVE_SCIENTIFIC_INQUIRY_ACTIVE_DISCOVERY_EXPERIMENT_DESIGN_EVIDENCE_SYNTHESIS.md) — 40 процедур, 275 уникальных последовательных инвариантов, 15 read-only views, EXP-589 (120 сценариев, все NOT_STARTED), Research 177 (28 источников). L1 documentary specification; research protocols do not authorize execution.
+
+
+## AL-AR04-590 — Unified Cognitive Creative Synthesis
+- [AL-AR04-590 — concept formation, invention and engineering design](docs/architecture/00AR-04_AL-AR04-590_UNIFIED_COGNITIVE_CREATIVE_SYNTHESIS_CONCEPT_FORMATION_INVENTION_ENGINEERING_DESIGN.md) — 40 процедур, 275 уникальных последовательных инвариантов, 15 read-only views, EXP-590 (120 сценариев, все NOT_STARTED), Research 178 (28 источников). L1 documentary specification; design concepts and simulations do not authorize external execution.
