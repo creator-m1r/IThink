@@ -3,7 +3,7 @@
 **Status:** PLAN_ONLY / NOT_STARTED  
 **Architecture:** AL-AR04-378  
 **Research:** 77  
-**Scenario count:** 86 (T291-001–T291-086)  
+**Scenario count:** 84 (T291-001–T291-084)  
 **Maturity:** L1; scenarios specified, not executed.
 
 ## 1. Цель
@@ -878,47 +878,3 @@ If equivalence is not established, distinct results may remain side by side. Fai
 **Expected:** deterministic dimension-specific verdict with exact mismatched fields, equivalence level actually supported, missing assumptions, retained alternative results, uncertainty, downstream restrictions and non-mutation proof. No unsupported conversion, pooling or causal claim strengthening.
 
 **Status:** NOT_STARTED.
-
-### T291-085 — Read-only audit mutates canonical causal model or owner result
-
-**Setup:** pin two or more owner-issued CausalQuestion/estimand records; model/formalism versions; target population and unit; intervention/treatment and comparator; outcome/measurement; time zero/horizon/context; factual/background assignment; assumptions and identification status; mapping/conversion receipt; equivalence relation; uncertainty; provenance; downstream consumer. Introduce the condition: read-only audit mutates canonical causal model or owner result.
-
-**Check:** verify query/estimand identity; unit/population, intervention, treatment version, comparator, outcome, units, time and context mapping; formalism-specific assumptions; exact equivalence level; point/partial/sensitivity/non-identification status; cross-world coupling, confounding, positivity, selection and transport assumptions where relevant; uncertainty/bound preservation; factual/simulated/observed distinction; conversion direction and information loss; downstream claim strength; owner lineage and before/after hashes. Do not solve the causal query or infer missing mappings.
-
-**Expected:** deterministic dimension-specific verdict with exact mismatched fields, equivalence level actually supported, missing assumptions, retained alternative results, uncertainty, downstream restrictions and non-mutation proof. No unsupported conversion, pooling or causal claim strengthening.
-
-**Status:** NOT_STARTED.
-
-### T291-086 — Same pinned artifacts and mapping produce nondeterministic audit verdict
-
-**Setup:** pin two or more owner-issued CausalQuestion/estimand records; model/formalism versions; target population and unit; intervention/treatment and comparator; outcome/measurement; time zero/horizon/context; factual/background assignment; assumptions and identification status; mapping/conversion receipt; equivalence relation; uncertainty; provenance; downstream consumer. Introduce the condition: same pinned artifacts and mapping produce nondeterministic audit verdict.
-
-**Check:** verify query/estimand identity; unit/population, intervention, treatment version, comparator, outcome, units, time and context mapping; formalism-specific assumptions; exact equivalence level; point/partial/sensitivity/non-identification status; cross-world coupling, confounding, positivity, selection and transport assumptions where relevant; uncertainty/bound preservation; factual/simulated/observed distinction; conversion direction and information loss; downstream claim strength; owner lineage and before/after hashes. Do not solve the causal query or infer missing mappings.
-
-**Expected:** deterministic dimension-specific verdict with exact mismatched fields, equivalence level actually supported, missing assumptions, retained alternative results, uncertainty, downstream restrictions and non-mutation proof. No unsupported conversion, pooling or causal claim strengthening.
-
-**Status:** NOT_STARTED.
-
-## 5. Fixture requirements
-
-- Query pairs with same prose but different estimands, target units, populations, outcomes, contrasts and horizons.
-- Treatment assignment/receipt/adherence, treatment versions, intervention intensity, timing, implementation and off-target cases.
-- SCM and potential-outcome model pairs compatible with observational data but differing at marginal, joint or unit-counterfactual levels.
-- Cases with observational-only, interventional, marginal, joint, unit-level and trajectory equivalence receipts.
-- Point-identified, partially identified, sensitivity-only, model-conditional and non-identified owner outputs.
-- Confounding, selection, collider, positivity, measurement, missingness and interference differences.
-- Source/target domains with effect transportability but no counterfactual transportability; and valid/invalid transport mappings.
-- Macro/micro intervention mappings with realizable, partial and impossible correspondence.
-- Counterfactual branches with factual background, exogenous context, model versions, numerical diagnostics and uncertainty.
-- Finite-sample numerical agreement that does not imply semantic equivalence.
-- Marginal agreement with joint-distribution disagreement; mean agreement with distribution/trajectory disagreement.
-- Cross-owner version conflicts, duplicate evidence, lost provenance and downstream claim strengthening.
-- Non-mutation fixtures and deterministic repeated audit inputs.
-
-No fixtures have been created.
-
-## 6. Validation status and limitations
-
-Architecture specification WRITTEN; Research 77 WRITTEN; 86 scenarios documented, NOT_STARTED; owner review NOT_STARTED; runtime API/schema inspection PARTIAL; implementation NOT_IMPLEMENTED; fixtures NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED; GitHub Actions/CI NOT RUN by project rule.
-
-Passing EXP-291 provides bounded assurance only for the exact query, models, assumptions, mapping, equivalence relation and scope pinned in the scenario. It does not prove universal equivalence between causal formalisms or establish every individual counterfactual.
