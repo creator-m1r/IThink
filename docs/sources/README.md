@@ -143,3 +143,5 @@
 - [69_METACOGNITIVE_MONITORING_CONTROL_INFORMATION_SEEKING_AND_FEEDBACK_INTEGRITY.md](69_METACOGNITIVE_MONITORING_CONTROL_INFORMATION_SEEKING_AND_FEEDBACK_INTEGRITY.md) — metacognitive monitoring/control distinction, confidence, information seeking, human-AI reliance and selective feedback; AL-AR04-370.
 
 - [70_EPISODIC_CONTEXT_SOURCE_MONITORING_AND_WORKING_MEMORY_ADMISSION.md](70_EPISODIC_CONTEXT_SOURCE_MONITORING_AND_WORKING_MEMORY_ADMISSION.md) — episodic context reinstatement, source monitoring, working-memory gating/pointers and retrieval-induced reconstruction limits; AL-AR04-371.
+
+- [71_SELECTIVE_RETRIEVAL_MEMORY_COMPETITION_AND_ACTIVE_FORGETTING.md](71_SELECTIVE_RETRIEVAL_MEMORY_COMPETITION_AND_ACTIVE_FORGETTING.md) — selective retrieval, retrieval-induced forgetting, interference vs inhibition, competitor costs and limits of scientific transfer; AL-AR04-372.
