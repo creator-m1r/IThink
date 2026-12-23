@@ -509,3 +509,6 @@ AL-186: спецификация L1 и начальный PHP-срез (Environm
 - [AL-AR04-505 — контракты временной координации когнитивных операций и событийных потоков](docs/architecture/00AR-04_AL-AR04-505_TEMPORAL_COORDINATION_CONTRACTS_COGNITIVE_OPERATIONS_EVENT_STREAMS.md) — 42 алгоритма, 120 инвариантов, 10 read-only views, EXP-419 (96 сценариев), Research 93 (16 источников).
 
 - [AL-AR04-506 — координация эпистемических усилий: межмодульные контракты ценности информации, внимания, метарассуждения и вычислительных ресурсов](docs/architecture/00AR-04_AL-AR04-506_EPISTEMIC_EFFORT_COORDINATION_CROSS_OWNER_CONTRACTS.md) — 37 процедур, 120 инвариантов, 10 read-only views, EXP-420 (96 сценариев), Research 94 (16 источников); интерфейсная спецификация без нового когнитивного движка.
+
+
+- [AL-AR04-507 — калибровка когнитивных прогнозов и оценка эффективности рассуждения](docs/architecture/00AR-04_AL-AR04-507_COGNITIVE_FORECAST_CALIBRATION_METAREASONING_EFFICIENCY.md) — 40 процедур жизненного цикла прогноза и калибровки; 120 инвариантов; 10 read-only views; EXP-421 (96 сценариев); Research 95 (16 источников); специализированный evidence-контур без второго learner или metareasoner. AL-310 сохраняет общий learning lifecycle и governance.
