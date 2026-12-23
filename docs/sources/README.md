@@ -477,3 +477,7 @@ Research index registration
 ## Research 221 — World-Model, Ontology and Knowledge-Structure Adequacy Evaluation
 
 - [Research 221](221_WORLD_MODEL_ONTOLOGY_AND_KNOWLEDGE_STRUCTURE_ADEQUACY_EVALUATION.md) — 10 sources on ontology verification/validation, knowledge-graph completeness under open-world assumptions, competency-question evaluation, entity/relation semantics, world-model benchmarks and claim-specific generalization; AL-AR04-631 procedures AL631.52–59.
+
+## Research 222 — World-Model Consumption, Planning, Decision and Execution Assurance
+
+- [Research 222](222_WORLD_MODEL_CONSUMPTION_PLANNING_DECISION_AND_EXECUTION_ASSURANCE.md) — 9 sources on model-to-planning handoffs, descriptive versus operational action models, uncertainty-aware and closed-loop decision-making, plan executability, exogenous events, causal consequence support and semantic errors in generated planning representations; AL-AR04-631 procedures AL631.60–67.
