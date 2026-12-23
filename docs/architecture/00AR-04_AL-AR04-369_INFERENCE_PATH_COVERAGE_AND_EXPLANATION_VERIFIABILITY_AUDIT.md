@@ -338,7 +338,7 @@ For each final claim:
 7. **ProvenanceAndLineageProjection** — owner-declared provenance closure, claim identity continuity and exact version links.
 8. **UncertaintyAndObservabilityProjection** — missing/opaque steps, reconstructed elements, counterevidence, privacy and resource boundaries.
 9. **ReviewerVerificationProjection** — source accessibility, permissions, verification operations, audience and task sufficiency.
-10. **ExplanationPathCoverageReport** — claim-level coverage vector, edge classifications, failures, unknowns, owner routes and non-mutation proof.
+10. **ExplanationPathCoverageProjection** — claim-level coverage vector, edge classifications, failures, unknowns, owner routes and non-mutation proof; emits the transient ExplanationPathCoverageReport.
 
 All projections are request-scoped, transient and read-only. They do not form a new graph, registry, cache or canonical ledger.
 
