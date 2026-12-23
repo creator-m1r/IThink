@@ -671,3 +671,6 @@ README roadmap registration
 
 ## AL-AR04-553 — Algorithmic Reasoning, Mathematical Cognition and Executable Knowledge
 - [AL-AR04-553 — алгоритмическое мышление, математическая корректность и исполняемое знание](docs/architecture/00AR-04_AL-AR04-553_ALGORITHMIC_REASONING_MATHEMATICAL_COGNITION_EXECUTABLE_KNOWLEDGE.md) — 40 процедур, 250 инвариантов, 15 read-only views, EXP-553 (84 сценария, все NOT_STARTED), Research 141 (20 источников). L1 documentary specification; depends on AL-552.
+
+## AL-AR04-554 — Autonomous Scientific Inquiry, Experimental Design and Evidence Discovery
+- [AL-AR04-554 — научное исследование, экспериментальный дизайн и обнаружение свидетельств](docs/architecture/00AR-04_AL-AR04-554_AUTONOMOUS_SCIENTIFIC_INQUIRY_EXPERIMENTAL_DESIGN_EVIDENCE_DISCOVERY.md) — 40 процедур, 250 инвариантов, 15 read-only views, EXP-554 (84 сценария, все NOT_STARTED), Research 142 (24 источника). L1 documentary specification; depends on AL-553.
