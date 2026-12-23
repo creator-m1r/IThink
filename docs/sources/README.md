@@ -310,3 +310,6 @@ Research index registration
 
 
 | [178_CREATIVE_COGNITION_CONCEPT_FORMATION_INVENTION_ENGINEERING_DESIGN.md](178_CREATIVE_COGNITION_CONCEPT_FORMATION_INVENTION_ENGINEERING_DESIGN.md) | creative cognition, structured imagination, analogical mapping, functional reasoning, systematic engineering design, TRIZ, lifecycle and risk-informed design; AL-AR04-590 |
+
+
+| [179_ENGINEERING_VERIFICATION_VALIDATION_VIRTUAL_PROTOTYPING_AND_METROLOGY.md](179_ENGINEERING_VERIFICATION_VALIDATION_VIRTUAL_PROTOTYPING_AND_METROLOGY.md) | engineering verification and validation, computational model credibility, metrology, uncertainty, virtual prototyping, machinery safety and lifecycle evidence; AL-AR04-591 |
