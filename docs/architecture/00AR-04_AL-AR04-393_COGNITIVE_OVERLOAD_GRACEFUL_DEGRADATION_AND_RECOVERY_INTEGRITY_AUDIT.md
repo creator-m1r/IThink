@@ -455,6 +455,20 @@ All projections are transient and read-only. They do not create a second schedul
 - `REVALIDATION_REQUIRED`
 - `ABSTAIN_REQUIRED`
 
+Additional discrepancy and terminal classifications used in EXP-306:
+- `BUDGET_INTEGRITY_FAILURE`
+- `CAPACITY_SCARCITY`
+- `EPISTEMIC_DEGRADATION`
+- `EVIDENCE_SCOPE_MISMATCH`
+- `HANDOFF_INTEGRITY_FAILURE`
+- `CONFLICTED_EVIDENCE`
+- `RECOVERY_DEBT_UNRECONCILED`
+- `REPLAY_SCOPE_INCOMPLETE`
+- `FAIL_AUTHORITY_BOUNDARY`
+- `NOT_ASSESSABLE`
+
+In EXP-306, PASS means the stated integrity condition is satisfied within the scenario's exact scope; FAIL means a specified invariant or owner boundary is violated. Neither is a general system health rating.
+
 Verdicts are not runtime commands, health scores, permission grants or capability registry states.
 
 ## 15. Mandatory abstention conditions
