@@ -965,3 +965,14 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - The AL-182 checkpoint test demonstrates detection of local chain inconsistency only; it does not claim resistance to a privileged administrator replacing all local history and checkpoints.
 - Added architecture specification and EXP-226. Runtime NOT_RUN because pdo_sqlite is unavailable; CI NOT_INVOKED. No test pass is claimed.
 - Snapshot participant advancement, duplicate physical Memory Core events, WAL reopen cycles, per-query read-failure injection, and complete fixture extraction are explicitly deferred to AL-273-03.
+
+
+### AL-273-03 — Adversarial Snapshot and Persistence Verification
+
+- Extended RecoveryReceiptReconciler to report an exact historical committed revision separately from a later current record head. A later legitimate revision does not erase the earlier commit evidence, but it is never mislabeled as the committed revision.
+- The result now exposes current_version and head_advanced_after_commit for each verified participant and a distinct participant_state when the head has advanced.
+- Added a self-contained SQLite/WAL integration test using the production MemoryRepository, RecoveryReceiptSnapshotReader, and RecoveryReceiptReconciler.
+- Covered four WAL checkpoint/close/reopen cycles, historical revision 2 with current head 3, duplicate physical event candidates with distinct event IDs, event payload-hash corruption, and missing-event-table snapshot failure.
+- Added EXP-227 and the AL-273-03 architecture specification. 28 assertion executions are expected.
+- Runtime NOT_RUN because pdo_sqlite is unavailable. CI NOT_INVOKED. No runtime pass is claimed.
+- Signed AL-182/AL-257 fixture extraction and per-query read-fault injection remain explicitly deferred to AL-273-04.
