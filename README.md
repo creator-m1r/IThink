@@ -1851,3 +1851,13 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Scope: read-only audit of inspection target/execution identity, NDT capability and POD evidence, realized coverage, raw-data provenance, indication registration/sizing uncertainty, repeat-inspection correspondence, apparent damage progression and intervening load/environment/repair history.
 - Non-duplication: AL-145/327 own causal diagnosis and mechanism discovery; AL-380 owns feature-level mechanism evidence; AL-403/407 own genealogy and material-state continuity; AL-114/186/400 own metrology and applicability; AL-386 retains authority. AL-408 does not calculate crack growth, remaining life, fitness-for-service or inspection intervals.
 - Owner review NOT_STARTED; runtime API/schema inspection NOT_STARTED; implementation NOT_IMPLEMENTED; fixtures NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED. GitHub Actions/CI not run.
+
+
+## AL-AR04-409 — Manufacturing Structural Integrity, Load-Path & Failure-Resistance Evidence Integrity Audit
+
+- Architecture: `docs/architecture/00AR-04_AL-AR04-409_MANUFACTURING_STRUCTURAL_INTEGRITY_LOAD_PATH_AND_FAILURE_RESISTANCE_EVIDENCE_INTEGRITY_AUDIT.md`.
+- 36 algorithms AL409.01–AL409.36; 44 invariants INV409-01–INV409-44; 10 transient read-only projections; EXP-322 contains 84 scenarios T322-001–T322-084.
+- Research 108: NASA-STD-7009B; NASA-HDBK-7009B (2026); NASA-STD-5001B with Change 3; ISO 2394:2015 (confirmed 2026); JRC Eurocode stability worked examples.
+- Scope: read-only audit of exact structural configuration, assessment boundary, load-case provenance, load-path continuity, member response, joint/contact evidence, imperfections/residual state, local/global stability, deformation, model credibility and experimental correlation.
+- Non-duplication: AL-403/404 own genealogy/configuration; AL-405 manufacturing sequence; AL-406 model applicability; AL-407 material state; AL-408 damage/NDT; AL-200/272 model and V&V; AL-136/140/215 physical models; AL-386 authority. AL-409 does not solve FEA, calculate capacity/safety factors, predict failure or authorize operation.
+- Owner review NOT_STARTED; runtime API/schema inspection NOT_STARTED; implementation NOT_IMPLEMENTED; fixtures NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED. GitHub Actions/CI not run.
