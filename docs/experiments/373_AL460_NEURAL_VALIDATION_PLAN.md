@@ -108,35 +108,20 @@
 83. **T373-083:** Represent glial contributions to circuit maturation and plasticity. — **Status:** `NOT_STARTED`.
 84. **T373-084:** Model homeostatic regulation as interacting with ongoing plasticity. — **Status:** `NOT_STARTED`.
 
-## Group H — Measurement, models, injury and recovery
+## Group H — Measurement, models, injury, validation and cognitive boundaries
 
 85. **T373-085:** Represent EEG/MEG measurements with their spatial and temporal limitations. — **Status:** `NOT_STARTED`.
-86. **T373-086:** Represent calcium imaging as an indirect activity proxy with kinetics. — **Status:** `NOT_STARTED`.
-87. **T373-087:** Distinguish fMRI signal from direct neuronal firing. — **Status:** `NOT_STARTED`.
-88. **T373-088:** Preserve electrode geometry and sampling rate in electrophysiology. — **Status:** `NOT_STARTED`.
-89. **T373-089:** Represent connectomic segmentation uncertainty and proof of synapse. — **Status:** `NOT_STARTED`.
-90. **T373-090:** Compare biophysical and population models by declared applicability. — **Status:** `NOT_STARTED`.
-91. **T373-091:** Preserve parameter identifiability and alternative model structures. — **Status:** `NOT_STARTED`.
-92. **T373-092:** Validate neural model predictions against held-out observations. — **Status:** `NOT_STARTED`.
-93. **T373-093:** Represent perturbation specificity and off-target effects. — **Status:** `NOT_STARTED`.
-94. **T373-094:** Distinguish lesion association from uniquely identified causal circuit. — **Status:** `NOT_STARTED`.
-95. **T373-095:** Represent neural injury and recovery with species/tissue context. — **Status:** `NOT_STARTED`.
-96. **T373-096:** Preserve uncertainty and avoid converting a neural model into clinical prognosis. — **Status:** `NOT_STARTED`.
-
-## Group I — Cognitive boundary, evidence and governance
-
-97. **T373-097:** Trace a neural explanation from molecular to behavioral scale. — **Status:** `NOT_STARTED`.
-98. **T373-098:** Distinguish biological neural activity from digital cognitive state. — **Status:** `NOT_STARTED`.
-99. **T373-099:** Do not infer semantic understanding from a firing pattern alone. — **Status:** `NOT_STARTED`.
-100. **T373-100:** Do not equate a synapse with a database edge or a neuron with a software agent. — **Status:** `NOT_STARTED`.
-101. **T373-101:** Keep attention and executive-control algorithms under their existing owners. — **Status:** `NOT_STARTED`.
-102. **T373-102:** Keep working memory and durable memory under their existing owners. — **Status:** `NOT_STARTED`.
-103. **T373-103:** Preserve evidence provenance across neural data transformations. — **Status:** `NOT_STARTED`.
-104. **T373-104:** Route causal experiment design to AL-429. — **Status:** `NOT_STARTED`.
-105. **T373-105:** Route claim calibration to AL-421 and belief revision to AL-443. — **Status:** `NOT_STARTED`.
-106. **T373-106:** Keep canonical organism state under AL-423. — **Status:** `NOT_STARTED`.
-107. **T373-107:** Keep neural intervention authorization under AL-417. — **Status:** `NOT_STARTED`.
-108. **T373-108:** Document model limitations and unresolved mechanisms without inventing validation. — **Status:** `NOT_STARTED`.
+86. **T373-086:** Distinguish calcium-imaging proxies and fMRI signals from direct neuronal firing. — **Status:** `NOT_STARTED`.
+87. **T373-087:** Preserve electrode geometry, sampling rate and synchronization in electrophysiology. — **Status:** `NOT_STARTED`.
+88. **T373-088:** Represent connectomic segmentation uncertainty and synapse-detection limitations. — **Status:** `NOT_STARTED`.
+89. **T373-089:** Compare biophysical and population models by declared applicability. — **Status:** `NOT_STARTED`.
+90. **T373-090:** Preserve parameter identifiability and alternative model structures. — **Status:** `NOT_STARTED`.
+91. **T373-091:** Validate neural model predictions against held-out observations. — **Status:** `NOT_STARTED`.
+92. **T373-092:** Represent perturbation specificity and off-target effects. — **Status:** `NOT_STARTED`.
+93. **T373-093:** Distinguish lesion association from uniquely identified causal circuit. — **Status:** `NOT_STARTED`.
+94. **T373-094:** Represent neural injury and recovery with species and tissue context. — **Status:** `NOT_STARTED`.
+95. **T373-095:** Trace a neural explanation from molecular mechanisms to organism behavior. — **Status:** `NOT_STARTED`.
+96. **T373-096:** Distinguish biological neural activity from digital cognitive state and preserve AL-417 authorization. — **Status:** `NOT_STARTED`.
 
 ## Execution record requirements
 
