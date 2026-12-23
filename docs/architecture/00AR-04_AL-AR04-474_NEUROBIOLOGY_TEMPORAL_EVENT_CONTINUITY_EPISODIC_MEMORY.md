@@ -256,7 +256,7 @@ AL-474 не создаёт новую эпизодическую память, t
 | AL-182/183 | provenance, timestamps, event lineage and ordering integrity |
 | AL-435 | epistemic status of recalled, inferred and reconstructed content |
 
-## 8. Семьдесят два инварианта
+## 8. Семьдесят четыре инварианта
 
 1. AL-474 является documentary neuroscience evidence supplement, не новым runtime owner.
 2. AL-245 сохраняет управление иерархией эпизодов/обобщений, консолидацией и реконструкцией с provenance.
@@ -400,7 +400,7 @@ Read-only evidence-to-owner mapping for AL-245/177/178/449/247/436/441/214/423/1
 ## 10. Критерии документальной зрелости L1
 
 - 36 алгоритмов AL474.01–AL474.36.
-- 72 инварианта.
+- 74 инварианта.
 - 10 read-only evidence views.
 - EXP-387: 96 уникальных сценариев T387-001–T387-096, восемь групп по 12; все NOT_STARTED.
 - Research 62: 16 библиографических записей и 3 синтеза.
