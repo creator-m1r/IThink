@@ -251,3 +251,5 @@ Research index registration
 | [148_UNIFIED_COGNITIVE_CYCLES_GLOBAL_INTEGRATION_COHERENT_THOUGHT_EXECUTION.md](148_UNIFIED_COGNITIVE_CYCLES_GLOBAL_INTEGRATION_COHERENT_THOUGHT_EXECUTION.md) | Unified cognitive cycles, global integration, predictive processing, causal inference and verification; AL-AR04-560 |
 
 | [81_METACOGNITIVE_MONITORING_RECURSIVE_REASONING_SELF_CORRECTION.md](81_METACOGNITIVE_MONITORING_RECURSIVE_REASONING_SELF_CORRECTION.md) | Метакогнитивный мониторинг и контроль, meta-reasoning, error/conflict monitoring, belief revision, truth-maintenance, калибровка уверенности, научная фальсификация, отрицательные результаты и правила остановки; AL-AR04-561 |
+
+| [150_BELIEF_REVISION_PARACONSISTENT_REASONING_EPISTEMIC_CONSISTENCY.md](150_BELIEF_REVISION_PARACONSISTENT_REASONING_EPISTEMIC_CONSISTENCY.md) | AGM belief revision, truth-maintenance systems, paraconsistent and four-valued logic, epistemic entrenchment, dynamic epistemic logic, provenance and knowledge graphs; AL-AR04-562 |
