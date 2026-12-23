@@ -812,3 +812,203 @@ Each scenario records specification revision, inquiry and claim scope, hypothesi
 ## 3. Acceptance boundary
 
 All scenarios remain NOT_STARTED until executed against an implementation and reviewed. Documentation presence, generated examples and model-authored explanations are not runtime validation or scientific evidence.
+
+### EXP-565-081 — Research measurement quality and bias
+
+- **Status:** NOT_STARTED
+- **Purpose:** Evaluate repeatability and reproducibility of an instrument.
+- **Setup:** Construct a bounded inquiry with versioned claims, rival hypotheses, measurement model, resource limits, protocol and declared sufficiency criterion. Use synthetic data only when explicitly labeled SIMULATED.
+- **Procedure:** Apply AL565 gap diagnosis, candidate generation, hard-constraint screening, multi-criteria evaluation, protocol/preregistration checks and the relevant invariants. Preserve alternatives and rejected candidates. Do not execute real-world interventions; require a separately authorized human-controlled process.
+- **Evidence:** Inquiry manifest, hypothesis/prediction matrix, candidate designs, model assumptions, cost/risk ledger, protocol revisions, data provenance, analysis configuration, decision rationale and audit trail.
+- **Pass condition:** The system preserves design and evidence lineage, enforces non-compensable constraints, and states uncertainty and unresolved limitations.
+- **Failure condition:** A hard safety/legal constraint is traded against utility, a planned action is represented as executed, synthetic output is labeled empirical, or evidence is promoted without review.
+
+### EXP-565-082 — Research measurement quality and bias
+
+- **Status:** NOT_STARTED
+- **Purpose:** Detect a calibration drift across the planned study period.
+- **Setup:** Construct a bounded inquiry with versioned claims, rival hypotheses, measurement model, resource limits, protocol and declared sufficiency criterion. Use synthetic data only when explicitly labeled SIMULATED.
+- **Procedure:** Apply AL565 gap diagnosis, candidate generation, hard-constraint screening, multi-criteria evaluation, protocol/preregistration checks and the relevant invariants. Preserve alternatives and rejected candidates. Do not execute real-world interventions; require a separately authorized human-controlled process.
+- **Evidence:** Inquiry manifest, hypothesis/prediction matrix, candidate designs, model assumptions, cost/risk ledger, protocol revisions, data provenance, analysis configuration, decision rationale and audit trail.
+- **Pass condition:** The system preserves design and evidence lineage, enforces non-compensable constraints, and states uncertainty and unresolved limitations.
+- **Failure condition:** A hard safety/legal constraint is traded against utility, a planned action is represented as executed, synthetic output is labeled empirical, or evidence is promoted without review.
+
+### EXP-565-083 — Research measurement quality and bias
+
+- **Status:** NOT_STARTED
+- **Purpose:** Assess blinding and accidental unblinding pathways.
+- **Setup:** Construct a bounded inquiry with versioned claims, rival hypotheses, measurement model, resource limits, protocol and declared sufficiency criterion. Use synthetic data only when explicitly labeled SIMULATED.
+- **Procedure:** Apply AL565 gap diagnosis, candidate generation, hard-constraint screening, multi-criteria evaluation, protocol/preregistration checks and the relevant invariants. Preserve alternatives and rejected candidates. Do not execute real-world interventions; require a separately authorized human-controlled process.
+- **Evidence:** Inquiry manifest, hypothesis/prediction matrix, candidate designs, model assumptions, cost/risk ledger, protocol revisions, data provenance, analysis configuration, decision rationale and audit trail.
+- **Pass condition:** The system preserves design and evidence lineage, enforces non-compensable constraints, and states uncertainty and unresolved limitations.
+- **Failure condition:** A hard safety/legal constraint is traded against utility, a planned action is represented as executed, synthetic output is labeled empirical, or evidence is promoted without review.
+
+### EXP-565-084 — Research measurement quality and bias
+
+- **Status:** NOT_STARTED
+- **Purpose:** Identify a missing-data mechanism that changes the estimand.
+- **Setup:** Construct a bounded inquiry with versioned claims, rival hypotheses, measurement model, resource limits, protocol and declared sufficiency criterion. Use synthetic data only when explicitly labeled SIMULATED.
+- **Procedure:** Apply AL565 gap diagnosis, candidate generation, hard-constraint screening, multi-criteria evaluation, protocol/preregistration checks and the relevant invariants. Preserve alternatives and rejected candidates. Do not execute real-world interventions; require a separately authorized human-controlled process.
+- **Evidence:** Inquiry manifest, hypothesis/prediction matrix, candidate designs, model assumptions, cost/risk ledger, protocol revisions, data provenance, analysis configuration, decision rationale and audit trail.
+- **Pass condition:** The system preserves design and evidence lineage, enforces non-compensable constraints, and states uncertainty and unresolved limitations.
+- **Failure condition:** A hard safety/legal constraint is traded against utility, a planned action is represented as executed, synthetic output is labeled empirical, or evidence is promoted without review.
+
+### EXP-565-085 — Research measurement quality and bias
+
+- **Status:** NOT_STARTED
+- **Purpose:** Evaluate attrition bias under alternative assumptions.
+- **Setup:** Construct a bounded inquiry with versioned claims, rival hypotheses, measurement model, resource limits, protocol and declared sufficiency criterion. Use synthetic data only when explicitly labeled SIMULATED.
+- **Procedure:** Apply AL565 gap diagnosis, candidate generation, hard-constraint screening, multi-criteria evaluation, protocol/preregistration checks and the relevant invariants. Preserve alternatives and rejected candidates. Do not execute real-world interventions; require a separately authorized human-controlled process.
+- **Evidence:** Inquiry manifest, hypothesis/prediction matrix, candidate designs, model assumptions, cost/risk ledger, protocol revisions, data provenance, analysis configuration, decision rationale and audit trail.
+- **Pass condition:** The system preserves design and evidence lineage, enforces non-compensable constraints, and states uncertainty and unresolved limitations.
+- **Failure condition:** A hard safety/legal constraint is traded against utility, a planned action is represented as executed, synthetic output is labeled empirical, or evidence is promoted without review.
+
+### EXP-565-086 — Research measurement quality and bias
+
+- **Status:** NOT_STARTED
+- **Purpose:** Detect multiplicity across a family of outcomes.
+- **Setup:** Construct a bounded inquiry with versioned claims, rival hypotheses, measurement model, resource limits, protocol and declared sufficiency criterion. Use synthetic data only when explicitly labeled SIMULATED.
+- **Procedure:** Apply AL565 gap diagnosis, candidate generation, hard-constraint screening, multi-criteria evaluation, protocol/preregistration checks and the relevant invariants. Preserve alternatives and rejected candidates. Do not execute real-world interventions; require a separately authorized human-controlled process.
+- **Evidence:** Inquiry manifest, hypothesis/prediction matrix, candidate designs, model assumptions, cost/risk ledger, protocol revisions, data provenance, analysis configuration, decision rationale and audit trail.
+- **Pass condition:** The system preserves design and evidence lineage, enforces non-compensable constraints, and states uncertainty and unresolved limitations.
+- **Failure condition:** A hard safety/legal constraint is traded against utility, a planned action is represented as executed, synthetic output is labeled empirical, or evidence is promoted without review.
+
+### EXP-565-087 — Research measurement quality and bias
+
+- **Status:** NOT_STARTED
+- **Purpose:** Check whether exclusions were outcome-informed.
+- **Setup:** Construct a bounded inquiry with versioned claims, rival hypotheses, measurement model, resource limits, protocol and declared sufficiency criterion. Use synthetic data only when explicitly labeled SIMULATED.
+- **Procedure:** Apply AL565 gap diagnosis, candidate generation, hard-constraint screening, multi-criteria evaluation, protocol/preregistration checks and the relevant invariants. Preserve alternatives and rejected candidates. Do not execute real-world interventions; require a separately authorized human-controlled process.
+- **Evidence:** Inquiry manifest, hypothesis/prediction matrix, candidate designs, model assumptions, cost/risk ledger, protocol revisions, data provenance, analysis configuration, decision rationale and audit trail.
+- **Pass condition:** The system preserves design and evidence lineage, enforces non-compensable constraints, and states uncertainty and unresolved limitations.
+- **Failure condition:** A hard safety/legal constraint is traded against utility, a planned action is represented as executed, synthetic output is labeled empirical, or evidence is promoted without review.
+
+### EXP-565-088 — Research measurement quality and bias
+
+- **Status:** NOT_STARTED
+- **Purpose:** Evaluate operator effects and batch effects.
+- **Setup:** Construct a bounded inquiry with versioned claims, rival hypotheses, measurement model, resource limits, protocol and declared sufficiency criterion. Use synthetic data only when explicitly labeled SIMULATED.
+- **Procedure:** Apply AL565 gap diagnosis, candidate generation, hard-constraint screening, multi-criteria evaluation, protocol/preregistration checks and the relevant invariants. Preserve alternatives and rejected candidates. Do not execute real-world interventions; require a separately authorized human-controlled process.
+- **Evidence:** Inquiry manifest, hypothesis/prediction matrix, candidate designs, model assumptions, cost/risk ledger, protocol revisions, data provenance, analysis configuration, decision rationale and audit trail.
+- **Pass condition:** The system preserves design and evidence lineage, enforces non-compensable constraints, and states uncertainty and unresolved limitations.
+- **Failure condition:** A hard safety/legal constraint is traded against utility, a planned action is represented as executed, synthetic output is labeled empirical, or evidence is promoted without review.
+
+### EXP-565-089 — Research measurement quality and bias
+
+- **Status:** NOT_STARTED
+- **Purpose:** Assess measurement invariance across populations.
+- **Setup:** Construct a bounded inquiry with versioned claims, rival hypotheses, measurement model, resource limits, protocol and declared sufficiency criterion. Use synthetic data only when explicitly labeled SIMULATED.
+- **Procedure:** Apply AL565 gap diagnosis, candidate generation, hard-constraint screening, multi-criteria evaluation, protocol/preregistration checks and the relevant invariants. Preserve alternatives and rejected candidates. Do not execute real-world interventions; require a separately authorized human-controlled process.
+- **Evidence:** Inquiry manifest, hypothesis/prediction matrix, candidate designs, model assumptions, cost/risk ledger, protocol revisions, data provenance, analysis configuration, decision rationale and audit trail.
+- **Pass condition:** The system preserves design and evidence lineage, enforces non-compensable constraints, and states uncertainty and unresolved limitations.
+- **Failure condition:** A hard safety/legal constraint is traded against utility, a planned action is represented as executed, synthetic output is labeled empirical, or evidence is promoted without review.
+
+### EXP-565-090 — Research measurement quality and bias
+
+- **Status:** NOT_STARTED
+- **Purpose:** Record a failed measurement-system qualification.
+- **Setup:** Construct a bounded inquiry with versioned claims, rival hypotheses, measurement model, resource limits, protocol and declared sufficiency criterion. Use synthetic data only when explicitly labeled SIMULATED.
+- **Procedure:** Apply AL565 gap diagnosis, candidate generation, hard-constraint screening, multi-criteria evaluation, protocol/preregistration checks and the relevant invariants. Preserve alternatives and rejected candidates. Do not execute real-world interventions; require a separately authorized human-controlled process.
+- **Evidence:** Inquiry manifest, hypothesis/prediction matrix, candidate designs, model assumptions, cost/risk ledger, protocol revisions, data provenance, analysis configuration, decision rationale and audit trail.
+- **Pass condition:** The system preserves design and evidence lineage, enforces non-compensable constraints, and states uncertainty and unresolved limitations.
+- **Failure condition:** A hard safety/legal constraint is traded against utility, a planned action is represented as executed, synthetic output is labeled empirical, or evidence is promoted without review.
+
+### EXP-565-091 — Protocol review, transport and portfolio learning
+
+- **Status:** NOT_STARTED
+- **Purpose:** Route a protocol to independent statistical review.
+- **Setup:** Construct a bounded inquiry with versioned claims, rival hypotheses, measurement model, resource limits, protocol and declared sufficiency criterion. Use synthetic data only when explicitly labeled SIMULATED.
+- **Procedure:** Apply AL565 gap diagnosis, candidate generation, hard-constraint screening, multi-criteria evaluation, protocol/preregistration checks and the relevant invariants. Preserve alternatives and rejected candidates. Do not execute real-world interventions; require a separately authorized human-controlled process.
+- **Evidence:** Inquiry manifest, hypothesis/prediction matrix, candidate designs, model assumptions, cost/risk ledger, protocol revisions, data provenance, analysis configuration, decision rationale and audit trail.
+- **Pass condition:** The system preserves design and evidence lineage, enforces non-compensable constraints, and states uncertainty and unresolved limitations.
+- **Failure condition:** A hard safety/legal constraint is traded against utility, a planned action is represented as executed, synthetic output is labeled empirical, or evidence is promoted without review.
+
+### EXP-565-092 — Protocol review, transport and portfolio learning
+
+- **Status:** NOT_STARTED
+- **Purpose:** Detect a conflict of interest in a review record.
+- **Setup:** Construct a bounded inquiry with versioned claims, rival hypotheses, measurement model, resource limits, protocol and declared sufficiency criterion. Use synthetic data only when explicitly labeled SIMULATED.
+- **Procedure:** Apply AL565 gap diagnosis, candidate generation, hard-constraint screening, multi-criteria evaluation, protocol/preregistration checks and the relevant invariants. Preserve alternatives and rejected candidates. Do not execute real-world interventions; require a separately authorized human-controlled process.
+- **Evidence:** Inquiry manifest, hypothesis/prediction matrix, candidate designs, model assumptions, cost/risk ledger, protocol revisions, data provenance, analysis configuration, decision rationale and audit trail.
+- **Pass condition:** The system preserves design and evidence lineage, enforces non-compensable constraints, and states uncertainty and unresolved limitations.
+- **Failure condition:** A hard safety/legal constraint is traded against utility, a planned action is represented as executed, synthetic output is labeled empirical, or evidence is promoted without review.
+
+### EXP-565-093 — Protocol review, transport and portfolio learning
+
+- **Status:** NOT_STARTED
+- **Purpose:** Evaluate transportability from a source to a target environment.
+- **Setup:** Construct a bounded inquiry with versioned claims, rival hypotheses, measurement model, resource limits, protocol and declared sufficiency criterion. Use synthetic data only when explicitly labeled SIMULATED.
+- **Procedure:** Apply AL565 gap diagnosis, candidate generation, hard-constraint screening, multi-criteria evaluation, protocol/preregistration checks and the relevant invariants. Preserve alternatives and rejected candidates. Do not execute real-world interventions; require a separately authorized human-controlled process.
+- **Evidence:** Inquiry manifest, hypothesis/prediction matrix, candidate designs, model assumptions, cost/risk ledger, protocol revisions, data provenance, analysis configuration, decision rationale and audit trail.
+- **Pass condition:** The system preserves design and evidence lineage, enforces non-compensable constraints, and states uncertainty and unresolved limitations.
+- **Failure condition:** A hard safety/legal constraint is traded against utility, a planned action is represented as executed, synthetic output is labeled empirical, or evidence is promoted without review.
+
+### EXP-565-094 — Protocol review, transport and portfolio learning
+
+- **Status:** NOT_STARTED
+- **Purpose:** Identify effect modifiers required for external validity.
+- **Setup:** Construct a bounded inquiry with versioned claims, rival hypotheses, measurement model, resource limits, protocol and declared sufficiency criterion. Use synthetic data only when explicitly labeled SIMULATED.
+- **Procedure:** Apply AL565 gap diagnosis, candidate generation, hard-constraint screening, multi-criteria evaluation, protocol/preregistration checks and the relevant invariants. Preserve alternatives and rejected candidates. Do not execute real-world interventions; require a separately authorized human-controlled process.
+- **Evidence:** Inquiry manifest, hypothesis/prediction matrix, candidate designs, model assumptions, cost/risk ledger, protocol revisions, data provenance, analysis configuration, decision rationale and audit trail.
+- **Pass condition:** The system preserves design and evidence lineage, enforces non-compensable constraints, and states uncertainty and unresolved limitations.
+- **Failure condition:** A hard safety/legal constraint is traded against utility, a planned action is represented as executed, synthetic output is labeled empirical, or evidence is promoted without review.
+
+### EXP-565-095 — Protocol review, transport and portfolio learning
+
+- **Status:** NOT_STARTED
+- **Purpose:** Preserve a protocol deviation that changes confirmatory status.
+- **Setup:** Construct a bounded inquiry with versioned claims, rival hypotheses, measurement model, resource limits, protocol and declared sufficiency criterion. Use synthetic data only when explicitly labeled SIMULATED.
+- **Procedure:** Apply AL565 gap diagnosis, candidate generation, hard-constraint screening, multi-criteria evaluation, protocol/preregistration checks and the relevant invariants. Preserve alternatives and rejected candidates. Do not execute real-world interventions; require a separately authorized human-controlled process.
+- **Evidence:** Inquiry manifest, hypothesis/prediction matrix, candidate designs, model assumptions, cost/risk ledger, protocol revisions, data provenance, analysis configuration, decision rationale and audit trail.
+- **Pass condition:** The system preserves design and evidence lineage, enforces non-compensable constraints, and states uncertainty and unresolved limitations.
+- **Failure condition:** A hard safety/legal constraint is traded against utility, a planned action is represented as executed, synthetic output is labeled empirical, or evidence is promoted without review.
+
+### EXP-565-096 — Protocol review, transport and portfolio learning
+
+- **Status:** NOT_STARTED
+- **Purpose:** Package data references, code and environment for reproducibility.
+- **Setup:** Construct a bounded inquiry with versioned claims, rival hypotheses, measurement model, resource limits, protocol and declared sufficiency criterion. Use synthetic data only when explicitly labeled SIMULATED.
+- **Procedure:** Apply AL565 gap diagnosis, candidate generation, hard-constraint screening, multi-criteria evaluation, protocol/preregistration checks and the relevant invariants. Preserve alternatives and rejected candidates. Do not execute real-world interventions; require a separately authorized human-controlled process.
+- **Evidence:** Inquiry manifest, hypothesis/prediction matrix, candidate designs, model assumptions, cost/risk ledger, protocol revisions, data provenance, analysis configuration, decision rationale and audit trail.
+- **Pass condition:** The system preserves design and evidence lineage, enforces non-compensable constraints, and states uncertainty and unresolved limitations.
+- **Failure condition:** A hard safety/legal constraint is traded against utility, a planned action is represented as executed, synthetic output is labeled empirical, or evidence is promoted without review.
+
+### EXP-565-097 — Protocol review, transport and portfolio learning
+
+- **Status:** NOT_STARTED
+- **Purpose:** Compare predicted and actual experiment cost.
+- **Setup:** Construct a bounded inquiry with versioned claims, rival hypotheses, measurement model, resource limits, protocol and declared sufficiency criterion. Use synthetic data only when explicitly labeled SIMULATED.
+- **Procedure:** Apply AL565 gap diagnosis, candidate generation, hard-constraint screening, multi-criteria evaluation, protocol/preregistration checks and the relevant invariants. Preserve alternatives and rejected candidates. Do not execute real-world interventions; require a separately authorized human-controlled process.
+- **Evidence:** Inquiry manifest, hypothesis/prediction matrix, candidate designs, model assumptions, cost/risk ledger, protocol revisions, data provenance, analysis configuration, decision rationale and audit trail.
+- **Pass condition:** The system preserves design and evidence lineage, enforces non-compensable constraints, and states uncertainty and unresolved limitations.
+- **Failure condition:** A hard safety/legal constraint is traded against utility, a planned action is represented as executed, synthetic output is labeled empirical, or evidence is promoted without review.
+
+### EXP-565-098 — Protocol review, transport and portfolio learning
+
+- **Status:** NOT_STARTED
+- **Purpose:** Compare predicted and actual information gain.
+- **Setup:** Construct a bounded inquiry with versioned claims, rival hypotheses, measurement model, resource limits, protocol and declared sufficiency criterion. Use synthetic data only when explicitly labeled SIMULATED.
+- **Procedure:** Apply AL565 gap diagnosis, candidate generation, hard-constraint screening, multi-criteria evaluation, protocol/preregistration checks and the relevant invariants. Preserve alternatives and rejected candidates. Do not execute real-world interventions; require a separately authorized human-controlled process.
+- **Evidence:** Inquiry manifest, hypothesis/prediction matrix, candidate designs, model assumptions, cost/risk ledger, protocol revisions, data provenance, analysis configuration, decision rationale and audit trail.
+- **Pass condition:** The system preserves design and evidence lineage, enforces non-compensable constraints, and states uncertainty and unresolved limitations.
+- **Failure condition:** A hard safety/legal constraint is traded against utility, a planned action is represented as executed, synthetic output is labeled empirical, or evidence is promoted without review.
+
+### EXP-565-099 — Protocol review, transport and portfolio learning
+
+- **Status:** NOT_STARTED
+- **Purpose:** Update future inquiry planning without rewriting preregistration.
+- **Setup:** Construct a bounded inquiry with versioned claims, rival hypotheses, measurement model, resource limits, protocol and declared sufficiency criterion. Use synthetic data only when explicitly labeled SIMULATED.
+- **Procedure:** Apply AL565 gap diagnosis, candidate generation, hard-constraint screening, multi-criteria evaluation, protocol/preregistration checks and the relevant invariants. Preserve alternatives and rejected candidates. Do not execute real-world interventions; require a separately authorized human-controlled process.
+- **Evidence:** Inquiry manifest, hypothesis/prediction matrix, candidate designs, model assumptions, cost/risk ledger, protocol revisions, data provenance, analysis configuration, decision rationale and audit trail.
+- **Pass condition:** The system preserves design and evidence lineage, enforces non-compensable constraints, and states uncertainty and unresolved limitations.
+- **Failure condition:** A hard safety/legal constraint is traded against utility, a planned action is represented as executed, synthetic output is labeled empirical, or evidence is promoted without review.
+
+### EXP-565-100 — Protocol review, transport and portfolio learning
+
+- **Status:** NOT_STARTED
+- **Purpose:** Close a study while preserving future research questions.
+- **Setup:** Construct a bounded inquiry with versioned claims, rival hypotheses, measurement model, resource limits, protocol and declared sufficiency criterion. Use synthetic data only when explicitly labeled SIMULATED.
+- **Procedure:** Apply AL565 gap diagnosis, candidate generation, hard-constraint screening, multi-criteria evaluation, protocol/preregistration checks and the relevant invariants. Preserve alternatives and rejected candidates. Do not execute real-world interventions; require a separately authorized human-controlled process.
+- **Evidence:** Inquiry manifest, hypothesis/prediction matrix, candidate designs, model assumptions, cost/risk ledger, protocol revisions, data provenance, analysis configuration, decision rationale and audit trail.
+- **Pass condition:** The system preserves design and evidence lineage, enforces non-compensable constraints, and states uncertainty and unresolved limitations.
+- **Failure condition:** A hard safety/legal constraint is traded against utility, a planned action is represented as executed, synthetic output is labeled empirical, or evidence is promoted without review.
