@@ -134,10 +134,13 @@ final class InterDossierImpactTraversal
                     ];
                 }
 
+                $bindingCanonical = is_array($binding['binding'] ?? null)
+                    ? \IThink\AgiPhp\Memory\MemoryRepository::encodeCanonical($binding['binding'])
+                    : '';
                 $edgeIdentity = hash('sha256', $sourceKey . "\0" . $targetKey . "\0"
                     . ($binding['manifest_record_id'] ?? '') . "\0"
                     . ($binding['manifest_revision'] ?? '') . "\0"
-                    . ($binding['binding']['node_id'] ?? ''));
+                    . $bindingCanonical);
                 if (!isset($edges[$edgeIdentity])) {
                     if ($edgeCount >= $maxEdges) {
                         $diagnostics[] = ['code'=>'MAX_EDGE_BUDGET_REACHED'];
