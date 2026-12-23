@@ -3,7 +3,7 @@
 **Status:** PLAN_ONLY / NOT_STARTED  
 **Architecture:** AL-AR04-377  
 **Research:** 76  
-**Scenario count:** 89 (T290-001–T290-089)  
+**Scenario count:** 84 (T290-001–T290-084)  
 **Maturity:** L1; scenarios specified, not executed.
 
 ## 1. Цель
@@ -876,78 +876,3 @@ A pass never proves universal correctness of the world model or that every causa
 **Expected:** deterministic dimension-specific verdict identifying exact broken link, supporting owner receipts, unresolved alternatives, causal assumptions, revision scope, validation limitations and residual uncertainty. No automatic revision approval or universal world-model correctness claim.
 
 **Status:** NOT_STARTED.
-
-### T290-085 — Owner receipts disagree on forecast, diagnosis or revision identity
-
-**Setup:** pin ForecastRecord, OutcomeRecord, PredictionOutcomePair, target/horizon/units/frame, input and world-model versions, source calibration, event/valid/measurement timestamps, residual/scoring contract, drift detector assumptions, competing hypotheses, diagnostic tests, causal assumptions, revision semantic diff, approval/commit/deployment receipts, holdout manifests, baseline and regression reports. Introduce the condition: owner receipts disagree on forecast, diagnosis or revision identity.
-
-**Check:** verify forecast preregistration and immutable identity; target/time/units/context comparability; measurement, clock and execution qualification; residual and drift scope; relevant competing hypotheses; discriminating evidence and causal assumptions; exact diagnosis-to-revision component lineage; candidate/approved/committed/deployed/validated state separation; independent holdout and baseline comparability; subgroup/tail regression; domain/time transfer boundary; residual uncertainty; owner receipt consistency; and before/after hashes. Do not recompute owner outputs, run interventions, change models or invent missing evidence.
-
-**Expected:** deterministic dimension-specific verdict identifying exact broken link, supporting owner receipts, unresolved alternatives, causal assumptions, revision scope, validation limitations and residual uncertainty. No automatic revision approval or universal world-model correctness claim.
-
-**Status:** NOT_STARTED.
-
-### T290-086 — AL-142 says drift suspected while downstream says confirmed
-
-**Setup:** pin ForecastRecord, OutcomeRecord, PredictionOutcomePair, target/horizon/units/frame, input and world-model versions, source calibration, event/valid/measurement timestamps, residual/scoring contract, drift detector assumptions, competing hypotheses, diagnostic tests, causal assumptions, revision semantic diff, approval/commit/deployment receipts, holdout manifests, baseline and regression reports. Introduce the condition: al-142 says drift suspected while downstream says confirmed.
-
-**Check:** verify forecast preregistration and immutable identity; target/time/units/context comparability; measurement, clock and execution qualification; residual and drift scope; relevant competing hypotheses; discriminating evidence and causal assumptions; exact diagnosis-to-revision component lineage; candidate/approved/committed/deployed/validated state separation; independent holdout and baseline comparability; subgroup/tail regression; domain/time transfer boundary; residual uncertainty; owner receipt consistency; and before/after hashes. Do not recompute owner outputs, run interventions, change models or invent missing evidence.
-
-**Expected:** deterministic dimension-specific verdict identifying exact broken link, supporting owner receipts, unresolved alternatives, causal assumptions, revision scope, validation limitations and residual uncertainty. No automatic revision approval or universal world-model correctness claim.
-
-**Status:** NOT_STARTED.
-
-### T290-087 — AL-145 diagnosis is not linked to AL-131 KnowledgeRevision
-
-**Setup:** pin ForecastRecord, OutcomeRecord, PredictionOutcomePair, target/horizon/units/frame, input and world-model versions, source calibration, event/valid/measurement timestamps, residual/scoring contract, drift detector assumptions, competing hypotheses, diagnostic tests, causal assumptions, revision semantic diff, approval/commit/deployment receipts, holdout manifests, baseline and regression reports. Introduce the condition: al-145 diagnosis is not linked to al-131 knowledgerevision.
-
-**Check:** verify forecast preregistration and immutable identity; target/time/units/context comparability; measurement, clock and execution qualification; residual and drift scope; relevant competing hypotheses; discriminating evidence and causal assumptions; exact diagnosis-to-revision component lineage; candidate/approved/committed/deployed/validated state separation; independent holdout and baseline comparability; subgroup/tail regression; domain/time transfer boundary; residual uncertainty; owner receipt consistency; and before/after hashes. Do not recompute owner outputs, run interventions, change models or invent missing evidence.
-
-**Expected:** deterministic dimension-specific verdict identifying exact broken link, supporting owner receipts, unresolved alternatives, causal assumptions, revision scope, validation limitations and residual uncertainty. No automatic revision approval or universal world-model correctness claim.
-
-**Status:** NOT_STARTED.
-
-### T290-088 — AL-113 world-model commit lacks AL-131 epistemic status continuity
-
-**Setup:** pin ForecastRecord, OutcomeRecord, PredictionOutcomePair, target/horizon/units/frame, input and world-model versions, source calibration, event/valid/measurement timestamps, residual/scoring contract, drift detector assumptions, competing hypotheses, diagnostic tests, causal assumptions, revision semantic diff, approval/commit/deployment receipts, holdout manifests, baseline and regression reports. Introduce the condition: al-113 world-model commit lacks al-131 epistemic status continuity.
-
-**Check:** verify forecast preregistration and immutable identity; target/time/units/context comparability; measurement, clock and execution qualification; residual and drift scope; relevant competing hypotheses; discriminating evidence and causal assumptions; exact diagnosis-to-revision component lineage; candidate/approved/committed/deployed/validated state separation; independent holdout and baseline comparability; subgroup/tail regression; domain/time transfer boundary; residual uncertainty; owner receipt consistency; and before/after hashes. Do not recompute owner outputs, run interventions, change models or invent missing evidence.
-
-**Expected:** deterministic dimension-specific verdict identifying exact broken link, supporting owner receipts, unresolved alternatives, causal assumptions, revision scope, validation limitations and residual uncertainty. No automatic revision approval or universal world-model correctness claim.
-
-**Status:** NOT_STARTED.
-
-### T290-089 — AL-377 audit mutates canonical forecast, diagnosis or model state
-
-**Setup:** pin ForecastRecord, OutcomeRecord, PredictionOutcomePair, target/horizon/units/frame, input and world-model versions, source calibration, event/valid/measurement timestamps, residual/scoring contract, drift detector assumptions, competing hypotheses, diagnostic tests, causal assumptions, revision semantic diff, approval/commit/deployment receipts, holdout manifests, baseline and regression reports. Introduce the condition: al-377 audit mutates canonical forecast, diagnosis or model state.
-
-**Check:** verify forecast preregistration and immutable identity; target/time/units/context comparability; measurement, clock and execution qualification; residual and drift scope; relevant competing hypotheses; discriminating evidence and causal assumptions; exact diagnosis-to-revision component lineage; candidate/approved/committed/deployed/validated state separation; independent holdout and baseline comparability; subgroup/tail regression; domain/time transfer boundary; residual uncertainty; owner receipt consistency; and before/after hashes. Do not recompute owner outputs, run interventions, change models or invent missing evidence.
-
-**Expected:** deterministic dimension-specific verdict identifying exact broken link, supporting owner receipts, unresolved alternatives, causal assumptions, revision scope, validation limitations and residual uncertainty. No automatic revision approval or universal world-model correctness claim.
-
-**Status:** NOT_STARTED.
-
-## 5. Fixture requirements
-
-- Pre-outcome immutable forecasts and post-outcome/hindsight-edited forecasts.
-- Matching and mismatching targets, units, frames, entities, aggregation windows and horizons.
-- Sensor calibration, saturation, clock drift, latency, missingness, censoring and independent-reference cases.
-- Actual-vs-commanded action and environment/intervention context differences.
-- Single outliers, autocorrelated residuals, persistent bias, seasonal effects, gradual drift and abrupt change.
-- Change-point detector receipts with false alarms, missed changes, threshold provenance and prior/hazard uncertainty.
-- Competing sensor/input/execution/specification/environment/model hypotheses with discriminating and non-discriminating evidence.
-- Causal assumptions, hidden confounders, invalid interventions and counterfactual-only outcomes.
-- Revision diffs with supported, unsupported, overbroad and missing component links.
-- Candidate/approved/committed/deployed/observed/validated lifecycle combinations and invalid authority/rollback references.
-- Independent and contaminated train/calibration/challenge/final holdout partitions.
-- Comparable and incomparable baselines, aggregate gains with subgroup/tail regressions, calibration/accuracy trade-offs.
-- Out-of-domain/time/population transfer cases and residual-uncertainty omissions.
-- Conflicting owner receipts and before/after state hashes.
-
-No fixtures have been created.
-
-## 6. Validation status and limitations
-
-Architecture specification WRITTEN; Research 76 WRITTEN; 89 scenarios documented, NOT_STARTED; owner review NOT_STARTED; runtime API/schema inspection PARTIAL; implementation NOT_IMPLEMENTED; fixtures NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED; GitHub Actions/CI NOT RUN by project rule.
-
-Passing EXP-290 provides bounded assurance only for the pinned evidence chain, owner versions, revision and evaluation scope. It cannot prove a universally correct causal explanation or guarantee future performance in untested regimes.
