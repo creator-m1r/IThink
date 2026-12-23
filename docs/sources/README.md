@@ -293,3 +293,5 @@ Research index registration
 | [169_SENSOR_GROUNDED_PERCEPTION_DATA_ASSOCIATION_REALITY_GROUNDING.md](169_SENSOR_GROUNDED_PERCEPTION_DATA_ASSOCIATION_REALITY_GROUNDING.md) | Сенсорное восприятие, сопоставление объектов, мультимодальное объединение и grounding; AL-AR04-581 |
 
 | [170_COGNITIVE_ATTENTION_SALIENCE_SURPRISE_CONTROL_RESOURCE_ALLOCATION.md](170_COGNITIVE_ATTENTION_SALIENCE_SURPRISE_CONTROL_RESOURCE_ALLOCATION.md) | Когнитивное внимание, значимость, неожиданность, исполнительный контроль и распределение ресурсов; AL-AR04-582 |
+
+| [171_WORKING_MEMORY_CONTEXT_BINDING_INTERMEDIATE_REPRESENTATION_THOUGHT_CONTINUITY.md](171_WORKING_MEMORY_CONTEXT_BINDING_INTERMEDIATE_REPRESENTATION_THOUGHT_CONTINUITY.md) | Рабочая память, контекстные указатели, композиция, промежуточные представления и непрерывность рассуждений; AL-AR04-583 |
