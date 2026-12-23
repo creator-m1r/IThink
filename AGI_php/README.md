@@ -1097,3 +1097,12 @@ EXP-201 defines 72 scenarios and is NOT_STARTED. The human-approval test uses a 
 Added read-only `Analysis/ReviewPlanCatalogService.php`. It enumerates bounded exact-version metadata from the existing Memory Core, fetches every exact revision, independently verifies canonical body hashes and delegates full plan-envelope verification to `ReviewPlanPersistenceService::readExact`. It groups record histories, detects unexpected later revisions against the immutable version-one contract, and reports truncation explicitly. It does not choose a canonical head, mutate records, request approval, dispatch review, or change scientific truth.
 
 Focused test authored: `tests/al272_79_review_plan_catalog.php` (18 assertions; NOT_RUN). EXP-203 contains 18 scenarios (NOT_STARTED). PHP lint/tests NOT_RUN; GitHub Actions/CI NOT_INVOKED.
+
+
+## AL-272-80 — Temporal review-plan reconciliation
+
+Added read-only `Analysis/ReviewPlanTemporalReconciliationService.php`. It compares each verified exact historical route-plan revision with a newly prepared AL-272-77 route plan. It separates assessment-digest changes, owner-directory and competency-registry changes, obligation additions/removals/modifications, target content changes, owner/competency assignment changes, dependency-path changes, unroutable dossier changes and route readiness changes. Matching uses the stable target ObjectRef key plus requirement ID, not generated obligation IDs.
+
+The catalog now exposes verified exact route-plan snapshots, exact ObjectRefs and Memory Core version provenance (creation time, actor and change reason). Reconciliation enforces comparison-count and canonical-byte budgets, and refuses completeness when the catalog is truncated or historical entries cannot be verified. Differences are observations, not causal proof. No history mutation, scientific truth change, approval, dispatch or canonical promotion occurs.
+
+Focused test authored: `tests/al272_80_review_plan_temporal_reconciliation.php` (28 assertions; NOT_RUN). EXP-204 contains 26 scenarios (NOT_STARTED). PHP lint/tests NOT_RUN; GitHub Actions/CI NOT_INVOKED.
