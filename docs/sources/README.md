@@ -420,3 +420,8 @@ Research index registration
 ## Research 209 — Distributed side-effect semantics, idempotency and uncertain outcome reconciliation
 
 - [Research 209](209_DISTRIBUTED_SIDE_EFFECT_IDEMPOTENCY_UNCERTAIN_OUTCOME_RECONCILIATION.md) — 10 RFC, AWS, Google Cloud, Microsoft and distributed-systems sources on idempotency, unknown commit outcomes, duplicate delivery, retry limits and external side-effect semantics; AL-AR04-621.
+
+
+## Research 210 — TOCTOU, conditional mutation, authorization consistency and fencing
+
+- [Research 210](210_TOCTOU_CONDITIONAL_MUTATION_AUTHORIZATION_FENCING.md) — 10 MITRE, IETF, USENIX, Google Cloud, AWS and distributed-systems sources on check/use races, conditional writes, authorization consistency and receiver-enforced fencing; AL-AR04-622.
