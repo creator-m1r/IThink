@@ -322,3 +322,8 @@ AL-510 не создаёт второй генератор научных гип
 10. Какие минимальные owner adapters необходимы для первой runtime-реализации?
 
 **Итоговая граница:** AL-510 превращает подтверждённое открытие в проверяемый и управляемый межпредставительный change dossier. Семантика, evidence, promotion, dependency analysis, transactions, conflict arbitration, model updates and runtime use остаются у канонических owners.
+
+
+## AL-511 interface adoption — epistemic boundary assurance
+
+AL-510 remains owner of cross-representation change dossier coordination and reconciliation handoffs. AL-511 supplies an independently scoped coverage/boundary dossier as an input to AL-510 when a proposed discovery or model change could alter known coverage, expose a blind spot or invalidate a prior boundary statement. AL-510 coordinates semantic change; AL-511 assesses bounded coverage. Neither layer owns the other's lifecycle.
