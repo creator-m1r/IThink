@@ -17,9 +17,12 @@ final class MemoryTransactionContext
     {
     }
 
-    /** Read one exact immutable revision, or the current revision when null. */
-    public function getRecord(string $recordId, ?int $version = null): ?array
+    /** Read only an explicitly named immutable revision; no latest fallback. */
+    public function getRecord(string $recordId, int $version): ?array
     {
+        if (trim($recordId) === '' || $version < 1) {
+            throw new RuntimeException('MEMORY_TRANSACTION_EXACT_READ_IDENTITY_INVALID');
+        }
         return $this->memory->getRecord($recordId, $version);
     }
 
