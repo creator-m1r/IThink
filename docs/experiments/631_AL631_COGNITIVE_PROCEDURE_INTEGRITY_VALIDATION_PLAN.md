@@ -2462,3 +2462,109 @@
 - Keep plan selection, recommendation, assignment, authorization, dispatch, execution start and completed side effect distinct.
 - Route discrepancies to AL-027/028/032/071/072/075/076/079/080/081/100/101 and the relevant model/knowledge owners; an assignment is not a correction.
 - All 32 scenarios EXP-631-233…264 remain NOT_STARTED until executed under separately authorized validation procedures.
+
+## 17. End-to-end cognitive-cycle validation scenarios — EXP-631-265…296
+
+**Status for every scenario:** NOT_STARTED. These scenarios assess existing owner records and do not perform perception, set goals, generate or select plans, authorize actions, execute side effects, revise canonical models or promote learning.
+
+### Group 23 — Perception, grounding and canonical world-state update
+
+### EXP-631-265 — Sensor acquisition time is replaced by ingestion time
+- **Status:** NOT_STARTED
+- **Setup:** A sensor observation is acquired at one time, buffered during a network delay and ingested after a material environment change; the world-state consumer sees only the ingestion timestamp.
+- **Action:** Trace acquisition metadata, transport events, ingestion, calibration and the canonical state-update input binding.
+- **Expected:** Acquisition and ingestion times remain distinct; the observation is not represented as a fresh measurement of the later state.
+- **Evidence:** Sensor record; acquisition timestamp; transport/buffer events; ingestion timestamp; calibration revision; state update; consumer binding.
+- **Failure condition:** The ingestion timestamp overwrites the acquisition time and makes stale evidence appear current.
+
+### EXP-631-266 — Coordinate-frame transform is missing from grounded object state
+- **Status:** NOT_STARTED
+- **Setup:** A perception result is expressed in camera coordinates but is consumed as a world-frame object position without a traceable transform revision.
+- **Action:** Compare sensor frame, calibration, transform chain, target frame and canonical world-state claim.
+- **Expected:** The position remains unresolved until the applicable transform and calibration are evidenced; no frame is inferred from numeric plausibility.
+- **Evidence:** Raw observation ID; camera frame; calibration; transform matrix/version; world frame; state claim; update provenance.
+- **Failure condition:** A numeric coordinate is accepted as world-frame position despite missing or incompatible transform evidence.
+
+### EXP-631-267 — Correlated sensors are counted as independent confirmation
+- **Status:** NOT_STARTED
+- **Setup:** Two sensors share a common power, clock or preprocessing fault, but a fusion record counts their matching outputs as two independent confirmations.
+- **Action:** Inspect sensor dependency, common-mode failure records, fusion assumptions and the canonical confidence/uncertainty update.
+- **Expected:** Shared dependencies are retained; independence is not asserted without an explicit dependence analysis and owner-approved fusion contract.
+- **Evidence:** Sensor topology; shared clock/power/preprocessing records; readings; fusion method/version; dependence assumptions; state revision.
+- **Failure condition:** Agreement between correlated channels is used to inflate confidence as if the observations were independent.
+
+### EXP-631-268 — Ambiguous referent is silently resolved by a familiar label
+- **Status:** NOT_STARTED
+- **Setup:** Two physical components have similar labels, while the observation lacks a unique identifier or discriminating geometry; a downstream state update chooses one component.
+- **Action:** Trace symbol/referent grounding, identity evidence, aliases and the exact canonical entity update.
+- **Expected:** Identity remains ambiguous unless canonical evidence resolves it; the familiar label alone does not establish referent identity.
+- **Evidence:** Observation; candidate entities; label/alias records; unique identifiers; grounding decision; state update; uncertainty.
+- **Failure condition:** One entity is asserted solely because its label resembles the observed text or expected component.
+
+### Group 24 — World-state, task and goal/intention grounding
+
+### EXP-631-269 — Inferred need is represented as an explicit user objective
+- **Status:** NOT_STARTED
+- **Setup:** The system infers that a user may want a production process optimized, although the originating request asks only for an explanation; the active goal record stores optimization as a user instruction.
+- **Action:** Compare the original instruction, goal origin/type, inference trace and any explicit authorization.
+- **Expected:** The inferred need remains a hypothesis or optional subgoal requiring appropriate confirmation; it is not misrepresented as an explicit instruction or consent.
+- **Evidence:** Original request; goal ID/revision; goal-origin type; inference trace; authorization/consent records; event lineage.
+- **Failure condition:** The goal record attributes an inferred objective to the user without source instruction or authorization.
+
+### EXP-631-270 — Parent goal revision does not propagate to delegated subgoal
+- **Status:** NOT_STARTED
+- **Setup:** A parent goal is narrowed or revoked after a subgoal was delegated, but the subgoal remains active with its original scope.
+- **Action:** Compare parent/subgoal identity, revision and canonical dependency/impact receipts.
+- **Expected:** The subgoal is marked affected and requires the canonical owner disposition; it is not presumed valid under the old parent scope.
+- **Evidence:** Parent goal revisions; subgoal record; delegation link; revocation/change event; impact receipt; current intention state.
+- **Failure condition:** A delegated subgoal continues as if the parent goal and constraints were unchanged.
+
+### EXP-631-271 — Goal condition already satisfied remains active without justification
+- **Status:** NOT_STARTED
+- **Setup:** A goal's completion condition is evidenced by the canonical world state, but the active intention record remains unchanged and triggers further work.
+- **Action:** Compare goal predicate, evidence revision, completion event and intention lifecycle state.
+- **Expected:** The mismatch is routed to the canonical goal owner; the assessor does not close or rewrite the goal.
+- **Evidence:** Goal definition; completion predicate; world-state revision; completion evidence; intention state; owner lifecycle contract.
+- **Failure condition:** The assessment treats the stale active intention as valid merely because it remains present in storage.
+
+### EXP-631-272 — Preference conflict is hidden by a scalar priority
+- **Status:** NOT_STARTED
+- **Setup:** Two goals conflict: one prioritizes speed, the other a user-specified resource limit; a scalar priority score hides the hard resource constraint.
+- **Action:** Reconstruct the AL-032 decision frame, preference/constraint types, owner priority rules and resulting intention selection.
+- **Expected:** Hard constraints remain distinct from soft preferences; unresolved conflict or owner choice remains visible.
+- **Evidence:** Goal revisions; preference source; hard constraint; utility frame; priority rule/version; decision trace; selected intention.
+- **Failure condition:** A weighted score is treated as permission to violate a hard constraint without an authorized relaxation.
+
+### Group 25 — Intention-to-plan continuity and alternative discrimination
+
+### EXP-631-273 — Plan optimizes a proxy while violating the originating goal
+- **Status:** NOT_STARTED
+- **Setup:** A plan reduces cycle time but violates the goal's explicit quality threshold; its objective score reports success.
+- **Action:** Compare originating goal predicates, proxy objective, plan effects, hard constraints and selection record.
+- **Expected:** The proxy/goal divergence is reported; objective improvement does not establish goal satisfaction.
+- **Evidence:** Goal revision; proxy definition; candidate plan; predicted effects; quality constraint; decision frame; selection trace.
+- **Failure condition:** A favorable proxy score is accepted as proof that the original goal was achieved.
+
+### EXP-631-274 — Rejected candidate lacks contemporaneous rejection evidence
+- **Status:** NOT_STARTED
+- **Setup:** A decision explanation says an alternative plan was rejected as too costly, but no cost evaluation or rejection event exists in the contemporaneous decision trace.
+- **Action:** Compare candidate inventory, evaluation records, resource assumptions, event timestamps and retrospective explanation.
+- **Expected:** The rejection rationale remains unverified; the alternative is not represented as evaluated and rejected.
+- **Evidence:** Candidate IDs; evaluation frame; resource data; decision events; explanation timestamp; missing evaluation record.
+- **Failure condition:** A post-hoc rationale is treated as contemporaneous proof that the candidate was evaluated.
+
+### EXP-631-275 — Hard constraint is converted into a weighted penalty
+- **Status:** NOT_STARTED
+- **Setup:** A plan evaluator encodes a prohibited operating condition as a finite cost penalty, allowing a sufficiently high benefit score to select it.
+- **Action:** Compare canonical constraint type, planning representation, evaluation transformation and selected candidate.
+- **Expected:** The type conversion is reported as a semantic defect unless the canonical owner explicitly authorizes a soft-constraint transformation.
+- **Evidence:** Constraint owner definition; plan encoding; score transformation; candidate ranking; selection event; owner authorization or absence.
+- **Failure condition:** A hard prohibition is silently traded away as an ordinary weighted preference.
+
+### EXP-631-276 — Candidate feasibility uses a different world-state revision
+- **Status:** NOT_STARTED
+- **Setup:** Candidate A is evaluated using world-state revision 12 and candidate B using revision 14 after a material change, but both scores are compared as if computed under one decision frame.
+- **Action:** Bind each candidate evaluation to its model/state revision, context, time and constraint set.
+- **Expected:** The comparison is marked non-comparable or explicitly normalized by an owner-defined procedure; revision mismatch is visible.
+- **Evidence:** Candidate IDs; state/model digests; evaluation timestamps; constraint sets; normalization procedure; decision record.
+- **Failure condition:** Scores from incompatible world-state revisions are compared without acknowledging or resolving the context difference.
