@@ -737,3 +737,14 @@ AL-272-77 partially implements proposal-only review routing from exact, hash-ver
 - Проверочный набор: AGI_php/tests/al272_83_exact_external_reference_resolution_audit.php — 36 авторских утверждений, NOT_RUN.
 
 Аудит сверяет точные DID и dependency-manifest ObjectRef из проверенного снимка AL-272-81. Раздельно фиксирует доступность, идентичность ревизии, совпадение хеша и свидетельства происхождения владельца. Отсутствующие наблюдения остаются NOT_ATTEMPTED; latest не подставляется. Сервис потребляет наблюдения owner-specific адаптера и не выполняет сетевые запросы. Не изменяет научную истину, не подтверждает происхождение без отдельной криптографической проверки и не выдаёт полномочий на исполнение. PHP lint/tests NOT_RUN; CI NOT_INVOKED.
+
+
+## AL-272-84 — Контракт адаптеров владельцев
+
+- Архитектура: docs/architecture/00AR-04_AL-AR04-272-84_OWNER_RESOLUTION_ADAPTER_CONTRACT.md
+- EXP-208: docs/experiments/208_AL272_84_OWNER_RESOLUTION_ADAPTER_REGISTRY_VALIDATION_PLAN.md — 24 сценария, NOT_STARTED.
+- Контракт: AGI_php/src/Analysis/ExactObjectRevisionReader.php.
+- Реестр: AGI_php/src/Analysis/OwnerResolutionAdapterRegistry.php.
+- Проверки: AGI_php/tests/al272_84_owner_resolution_adapter_registry.php — 24 авторских утверждения, NOT_RUN.
+
+Добавлен allow-list реестр owner-specific адаптеров, который принимает только точный четырёхпольный ObjectRef, не принимает URL/endpoint/redirect-поля, сверяет ID/тип/ревизию, канонизирует ответ, проверяет SHA-256 и ограничивает размер канонического содержимого 8 МиБ. Существующий ExactDependentDossierResolver может использовать этот реестр без изменения протокола. Сетевой транспорт, SSRF-защита, DNS/IP pinning, TLS, запрет redirect, тайм-ауты и streaming byte limit остаются обязательствами конкретного сетевого адаптера и не объявляются реализованными этим реестром. PHP lint/tests NOT_RUN; CI NOT_INVOKED.
