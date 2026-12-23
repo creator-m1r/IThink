@@ -687,3 +687,8 @@ AL-234 сначала исключает недопустимые вариант
 **Запрещено заявлять:** «AL-234 реализован», «алгоритм доказал эффективность», «CI прошёл» или «AGI приобрёл любопытство» без соответствующих проверяемых свидетельств.
 
 **Следующий логический исследовательский шаг:** AL-AR04-235 — управление исследовательским бюджетом, насыщением поиска и своевременной остановкой познавательного цикла. Он должен опираться на AL-234, но владеть не формированием вопросов, а распределением ограниченных ресурсов между конкурирующими направлениями исследования.
+
+
+## AL-511 interface adoption — epistemic boundary assurance
+
+AL-234 remains the sole owner of its canonical question/gap lifecycle: gap detection, taxonomy, question generation, deduplication, prioritization and closure state. AL-511 consumes exact question IDs and versions, plus the owner's declared search coverage and unresolved gaps. AL-511 does not generate questions, create a second gap registry or redefine curiosity. Due to the repository's three-file AL-234 identifier collision, every reference must use this exact canonical curiosity-document path and title until the owner resolves the registry collision.
