@@ -18,7 +18,7 @@
 13. **Prospective memory: the combined impact of cognitive load and task focality.** (2023). *Brain Structure and Function*. https://doi.org/10.1007/s00429-023-02658-3.
 14. **Looking for cues over time: self-initiated monitoring in event-based and time-based prospective memory.** (2025). *Memory & Cognition*. https://doi.org/10.3758/s13421-025-01700-5.
 15. **The ventromedial prefrontal cortex and intention representation in prospective memory.** (2025). *Neuropsychologia*, 217, 109220. https://doi.org/10.1016/j.neuropsychologia.2025.109220.
-16. **Prospective memory: dynamic coordination of cue detection, intention retrieval and post-retrieval control.** (2026). Research synthesis record based on Mello et al. https://pubmed.ncbi.nlm.nih.gov/42364798/.
+16. Einstein, G. O., & McDaniel, M. A. (1990). **Normal aging and prospective memory: The influence of attentional demands, cue detection, and retrieval processes.** *Journal of Experimental Psychology: Learning, Memory, and Cognition*, 16(4), 717–726. https://doi.org/10.1037/0278-7393.16.4.717.
 
 ## Синтезирующие записи
 17. **Синтез A — двухкомпонентность намерения.** Удержание содержания намерения и обнаружение подходящего момента связаны, но не тождественны; представление хранит action и cue отдельно.
