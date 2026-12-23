@@ -440,3 +440,8 @@ Research index registration
 ## Research 213 — Runtime Assumption Validity and Context Reconciliation
 
 - [Research 213](213_RUNTIME_ASSUMPTION_VALIDITY_CONTEXT_RECONCILIATION.md) — 10 sources on safety condition monitoring, runtime safety contracts, dynamic assurance cases, evidence invalidation, operational design domains and continuous assurance; AL-AR04-625.
+
+
+## Research 214 — Cognitive Outcome Evidence Producer–Verifier Separation
+
+- [Research 214](214_COGNITIVE_OUTCOME_EVIDENCE_PRODUCER_VERIFIER_SEPARATION.md) — 10 sources on agentic outcome assurance, independent review, test-oracle limitations, lifecycle V&V, IV&V, laboratory impartiality and assurance-case evidence binding; AL-AR04-626.
