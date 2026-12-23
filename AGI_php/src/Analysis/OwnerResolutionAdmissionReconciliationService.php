@@ -173,14 +173,15 @@ final class OwnerResolutionAdmissionReconciliationService
             return ['status' => 'ATTEMPT_INTENT_EXISTS_RELEASE_FORBIDDEN', 'released' => false];
         }
         $circuit = $this->circuits->inspect($ownerId);
-        if (($gate['phase'] ?? null) === 'CIRCUIT_AUTHORIZED'
+        $preQuarantinePhase = $gate['phase_before_quarantine'] ?? $gate['phase'];
+        if ($preQuarantinePhase === 'CIRCUIT_AUTHORIZED'
             && ($circuit['state'] ?? null) === 'HALF_OPEN') {
             return [
                 'status' => 'HALF_OPEN_PROBE_REQUIRES_SEPARATE_HUMAN_CIRCUIT_RESOLUTION',
                 'released' => false,
             ];
         }
-        if (($gate['phase'] ?? null) === 'CIRCUIT_AUTHORIZED'
+        if ($preQuarantinePhase === 'CIRCUIT_AUTHORIZED'
             && ($circuit['state'] ?? null) === 'CLOSED') {
             $cancel = $this->circuits->cancelUnusedAuthorization(
                 $ownerId, $requestId, $actor,
