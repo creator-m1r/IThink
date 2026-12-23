@@ -70,6 +70,7 @@
 | [51_NEUROBIOLOGY_LANGUAGE_SEMANTIC_COGNITION.md](51_NEUROBIOLOGY_LANGUAGE_SEMANTIC_COGNITION.md) | Fedorenko et al. 2024; Annual Review of Linguistics 2025; Friederici 2025/26; semantic cognition, neural language networks and computational neurobiology |
 
 | [52_NEUROBIOLOGY_MATHEMATICAL_LOGICAL_ABSTRACT_REASONING.md](52_NEUROBIOLOGY_MATHEMATICAL_LOGICAL_ABSTRACT_REASONING.md) | Nieder 2025 *The calculating brain*; Visibelli et al. 2024 numerical learning; 2024 stimulation review; 2025 parietal lesion review; spatial–mathematical cognition; AL-AR04-464 |
+| [53_NEUROBIOLOGY_CAUSAL_PHYSICAL_REASONING.md](53_NEUROBIOLOGY_CAUSAL_PHYSICAL_REASONING.md) | Ross & Bassett 2024; Gerstenberg 2024 counterfactual simulation; intuitive physics 2024–2025; causal learning; AL-AR04-465 |
 
 - [Принцип преобразования исторического опыта человечества в проверяемые созидательные знания](../principles/HUMANITY_KNOWLEDGE_CONVERSION_PRINCIPLE.md) — обязательная трассировка источника, метода и гражданского применения; оценка риска, доказательств, контрпримеров и независимая валидация.
 

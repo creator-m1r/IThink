@@ -79,6 +79,8 @@ IThink — не утверждение, что мозг работает как 
 
 - **[AL-AR04-464 — нейробиология математического, логического и абстрактного мышления](docs/architecture/00AR-04_AL-AR04-464_NEUROBIOLOGY_MATHEMATICAL_LOGICAL_ABSTRACT_REASONING.md)** — 36 алгоритмов; [INV-464 и 10 проекций](docs/experiments/464_AL464_MATHEMATICAL_LOGICAL_INVARIANTS_AND_PROJECTIONS.md); [EXP-377](docs/experiments/377_AL464_MATHEMATICAL_LOGICAL_VALIDATION_PLAN.md) — 96 сценариев (8 × 12), все NOT_STARTED; [Research 52](docs/sources/52_NEUROBIOLOGY_MATHEMATICAL_LOGICAL_ABSTRACT_REASONING.md). Документальная спецификация L1; без реализации, эмпирических экспериментов, CI и GitHub Actions. Не создаёт отдельный математический интеллект или второй механизм доказательства.
 
+- **[AL-AR04-465 — нейробиология причинного мышления и физического понимания](docs/architecture/00AR-04_AL-AR04-465_NEUROBIOLOGY_CAUSAL_PHYSICAL_REASONING.md)** — 36 алгоритмов; [INV-465 и 10 проекций](docs/experiments/465_AL465_CAUSAL_PHYSICAL_INVARIANTS_AND_PROJECTIONS.md); [EXP-378](docs/experiments/378_AL465_CAUSAL_PHYSICAL_VALIDATION_PLAN.md) — 96 сценариев (8 × 12), все NOT_STARTED; [Research 53](docs/sources/53_NEUROBIOLOGY_CAUSAL_PHYSICAL_REASONING.md). Документальная спецификация L1; без реализации, эмпирических экспериментов, CI и GitHub Actions. Не создаёт отдельный причинный интеллект, физический симулятор или второй World Model.
+
 ## Документация
 
 - [Практическое руководство: алгоритмы человеческого мышления](docs/human-thought-algorithms/README.md)
