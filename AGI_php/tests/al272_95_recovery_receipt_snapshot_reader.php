@@ -205,6 +205,15 @@ try {
     $thrown = $error->getMessage() === 'RECOVERY_SNAPSHOT_RECEIPT_CANNOT_BE_A_PARTICIPANT';
 }
 $assert($thrown, 'receipt record must not also appear as a participant');
+$oversizedManifest = $manifest;
+$oversizedManifest['expected_events'] = array_fill(0, 1001, $events[0]);
+$thrown = false;
+try {
+    RecoveryReceiptSnapshotReader::read($makeDatabase('committed'), 'sqlite-memory:oversized-manifest', $oversizedManifest);
+} catch (Throwable $error) {
+    $thrown = $error->getMessage() === 'RECOVERY_SNAPSHOT_EVENT_MANIFEST_INVALID';
+}
+$assert($thrown, 'event manifest must be bounded before database reads');
 
 echo json_encode([
     'test' => 'AL-272-95 Recovery Receipt Snapshot Reader',
