@@ -112,14 +112,14 @@ The contract rejects:
 - unsupported schema version;
 - malformed IDs, hashes, timestamps or version values;
 - non-adjacent participant transitions;
-- overlapping origin/receipt/participant record identities;
+- overlapping origin/receipt/participant record identities, including origin/receipt identity collision;
 - duplicate participant identities;
 - duplicate complete event identities;
 - event/participant count above configured bounds;
 - approval references not explicitly marked APPROVE and APPROVED_REVOCATION_UNCHECKED;
 - any approval reference with execution_authorized=true;
 - post-seal mutation;
-- snapshot receipt, participant or event-manifest mismatch;
+- snapshot identity/consistency attestation failure;\n- snapshot receipt, participant or event-manifest mismatch;
 - participant content whose stored or recomputed hash differs from precommitted expected content.
 
 Failures raise an exception. No partial validation object is returned as valid.
@@ -130,7 +130,7 @@ Failures raise an exception. No partial validation object is returned as valid.
 - AGI_php/tests/al272_96_recovery_receipt_manifest_contract.php
 - docs/experiments/220_AL272_96_RECOVERY_RECEIPT_MANIFEST_CONTRACT.md
 
-The test script contains 27 authored assertions for envelope sealing, schema/version identity, reader projection, receipt binding, approval non-authority, exact participant hash verification independent of order, event manifest equality, tamper detection, overlap/duplicate rejection, timestamp strictness, and bounds. Assertions are authored only; PHP runtime is NOT_RUN and CI is NOT_INVOKED.
+The test script contains 29 authored assertions for envelope sealing, schema/version identity, reader projection, receipt binding, approval non-authority, exact participant hash verification independent of order, event manifest equality, tamper detection, overlap/duplicate rejection, timestamp strictness, and bounds. Assertions are authored only; PHP runtime is NOT_RUN and CI is NOT_INVOKED.
 
 ## 11. Remaining integration work
 
