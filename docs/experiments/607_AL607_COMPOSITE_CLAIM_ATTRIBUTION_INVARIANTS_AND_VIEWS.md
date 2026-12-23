@@ -1,6 +1,6 @@
 # AL-607 — Composite claim attribution invariants and read-only views
 
-**Parent:** AL-AR04-607. **Procedures:** 36. **Invariants:** 360. **Read-only projections:** 36. **Maturity:** L1 documentary specification.
+**Parent:** AL-AR04-607. **Procedures:** 38. **Invariants:** 380. **Read-only projections:** 38. **Maturity:** L1 documentary specification.
 
 The invariants constrain only span-level attribution audit and owner handoff. They do not grant AL-607 authority over canonical provenance, source content, dialogue, arguments, epistemic status, memory, evidence or actions.
 
@@ -732,4 +732,4 @@ The invariants constrain only span-level attribution audit and owner handoff. Th
 
 ## 3. Interpretation
 
-The 360 invariants are design constraints, not evidence that a runtime implementation satisfies them. The 36 projections are diagnostic and read-only. A projection cannot create an owner decision or upgrade an attribution status.
+The 380 invariants are design constraints, not evidence that a runtime implementation satisfies them. The 38 projections are diagnostic and read-only. A projection cannot create an owner decision or upgrade an attribution status.
