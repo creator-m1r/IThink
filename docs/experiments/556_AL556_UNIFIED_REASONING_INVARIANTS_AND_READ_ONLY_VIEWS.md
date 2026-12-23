@@ -1,0 +1,274 @@
+# AL-AR04-556 — Unified Reasoning Invariants and Read-only Views
+
+**Статус:** L1 documentary specification; runtime enforcement не заявляется.
+
+- **INV-556-001** Every reasoning run has a typed task contract.
+- **INV-556-002** The task contract identifies the question being answered.
+- **INV-556-003** The task contract distinguishes requested output from requested action.
+- **INV-556-004** The task contract records constraints and acceptance criteria.
+- **INV-556-005** Missing required inputs remain explicit.
+- **INV-556-006** Ambiguous terms are resolved or retained as ambiguity.
+- **INV-556-007** Context references identify exact versions.
+- **INV-556-008** Stale context is marked stale.
+- **INV-556-009** Time-sensitive premises have validity intervals.
+- **INV-556-010** The reasoning run records its start state.
+- **INV-556-011** The reasoning run records its resource budget.
+- **INV-556-012** The task scope is not silently widened.
+- **INV-556-013** The task scope is not silently narrowed.
+- **INV-556-014** A subtask retains its parent goal link.
+- **INV-556-015** Completion criteria are testable where possible.
+- **INV-556-016** A partial result is not labelled complete.
+- **INV-556-017** A refusal or blocked path records the blocking constraint.
+- **INV-556-018** A request for clarification identifies the single blocking uncertainty.
+- **INV-556-019** The task contract distinguishes facts from assumptions.
+- **INV-556-020** The task contract distinguishes desired outcome from feasibility.
+- **INV-556-021** The task contract records permitted side effects.
+- **INV-556-022** No reasoning result grants itself execution permission.
+- **INV-556-023** A changed task contract creates a new run version.
+- **INV-556-024** Every premise has a typed epistemic status.
+- **INV-556-025** Every premise has provenance or is marked assumed.
+- **INV-556-026** Premises retain domain and boundary conditions.
+- **INV-556-027** Premise contradictions are checked before inference.
+- **INV-556-028** A premise is not strengthened during paraphrase.
+- **INV-556-029** A premise's uncertainty is retained.
+- **INV-556-030** Derived propositions link to their premises.
+- **INV-556-031** Inference edges identify the rule or method used.
+- **INV-556-032** Inference steps are ordered where order matters.
+- **INV-556-033** Circular support is detected or explicitly represented.
+- **INV-556-034** A conclusion cannot be its own sole premise.
+- **INV-556-035** A missing premise is not invented silently.
+- **INV-556-036** Inference graphs preserve alternative branches.
+- **INV-556-037** Graph transformations preserve semantic identity.
+- **INV-556-038** Logical scope is explicit for quantified claims.
+- **INV-556-039** Negation scope is preserved.
+- **INV-556-040** Necessary and sufficient conditions are not conflated.
+- **INV-556-041** Default assumptions are marked defeasible.
+- **INV-556-042** Defeasible conclusions can be withdrawn by new evidence.
+- **INV-556-043** Non-monotonic revisions retain prior states.
+- **INV-556-044** An inference rule has declared semantics.
+- **INV-556-045** A rule's applicability conditions are checked.
+- **INV-556-046** A proof step records substitutions and bindings.
+- **INV-556-047** Deductive conclusions follow from premises under the declared logic.
+- **INV-556-048** The selected logic is recorded.
+- **INV-556-049** A proof distinguishes validity from premise truth.
+- **INV-556-050** Proof obligations are explicit.
+- **INV-556-051** An unproved lemma is not presented as proven.
+- **INV-556-052** Inductive generalization records its observed sample.
+- **INV-556-053** Inductive scope does not exceed justified population scope.
+- **INV-556-054** Selection bias is considered in generalization.
+- **INV-556-055** Observed regularity is not automatically a universal law.
+- **INV-556-056** Negative instances are actively considered.
+- **INV-556-057** Abductive explanations are candidates, not facts.
+- **INV-556-058** Abduction considers more than one plausible explanation.
+- **INV-556-059** Explanatory fit is distinct from causal identification.
+- **INV-556-060** An explanation identifies evidence that would discriminate alternatives.
+- **INV-556-061** The simplest explanation is not automatically true.
+- **INV-556-062** Analogy does not substitute for deduction.
+- **INV-556-063** A structural mapping is required for analogical transfer.
+- **INV-556-064** Failed analogy correspondences remain visible.
+- **INV-556-065** Compositional inference preserves subclaim conditions.
+- **INV-556-066** A conclusion inherits restrictions from its premises.
+- **INV-556-067** A theorem's proof assumptions remain attached.
+- **INV-556-068** An empirical premise cannot be upgraded by formal deduction.
+- **INV-556-069** A probabilistic premise does not yield certainty without valid conditions.
+- **INV-556-070** Probability distributions identify their modeled variables.
+- **INV-556-071** A probability is not presented without its conditioning context.
+- **INV-556-072** Prior assumptions remain inspectable.
+- **INV-556-073** Likelihood assumptions are recorded.
+- **INV-556-074** Dependence between evidence items is represented.
+- **INV-556-075** Correlated evidence is not multiplied as independent.
+- **INV-556-076** Uncertainty in model structure is distinguished from parameter uncertainty.
+- **INV-556-077** Measurement uncertainty propagates through calculations.
+- **INV-556-078** Approximation error propagates where material.
+- **INV-556-079** Intervals preserve their statistical or epistemic meaning.
+- **INV-556-080** A confidence score is not treated as a calibrated probability without validation.
+- **INV-556-081** Missing data is not treated as zero.
+- **INV-556-082** Unknown is distinct from false.
+- **INV-556-083** A point estimate does not erase uncertainty intervals.
+- **INV-556-084** Bayesian updates preserve prior and likelihood lineage.
+- **INV-556-085** Frequentist error rates are not described as posterior probabilities.
+- **INV-556-086** Model averaging retains candidate-model uncertainty.
+- **INV-556-087** A low-probability event is not treated as impossible.
+- **INV-556-088** Sensitivity to priors is examined where consequential.
+- **INV-556-089** Sensitivity to likelihood specification is examined where consequential.
+- **INV-556-090** Uncertainty aggregation states its assumptions.
+- **INV-556-091** A confidence label has explicit criteria.
+- **INV-556-092** Contradictory evidence is not averaged without a valid model.
+- **INV-556-093** Associational queries are distinguished from intervention queries.
+- **INV-556-094** Interventional queries identify the intervention variable and value.
+- **INV-556-095** Counterfactual queries identify the factual evidence and hypothetical change.
+- **INV-556-096** The causal model is versioned.
+- **INV-556-097** Causal graph edges have semantic meaning.
+- **INV-556-098** Confounding assumptions are explicit.
+- **INV-556-099** Identification is checked before estimating causal effects.
+- **INV-556-100** A non-identifiable effect is reported as non-identifiable.
+- **INV-556-101** Temporal precedence alone does not establish causation.
+- **INV-556-102** A correlation does not establish an intervention effect.
+- **INV-556-103** Counterfactual worlds are isolated from the factual world.
+- **INV-556-104** The factual world state is immutable during counterfactual simulation.
+- **INV-556-105** Only declared variables are changed by an intervention.
+- **INV-556-106** Unchanged mechanisms are preserved when required by the model.
+- **INV-556-107** Counterfactual assumptions are recorded.
+- **INV-556-108** Alternative causal graphs are retained when unresolved.
+- **INV-556-109** Causal conclusions are scoped to model assumptions.
+- **INV-556-110** Mediation and moderation are not conflated.
+- **INV-556-111** Selection and collider bias are considered where relevant.
+- **INV-556-112** Feedback loops are represented where material.
+- **INV-556-113** Causal effects are not extrapolated beyond supported populations.
+- **INV-556-114** A hypothetical action is not executed in the real environment.
+- **INV-556-115** Counterfactual predictions are labelled model-derived.
+- **INV-556-116** Temporal relations distinguish before, after, overlap and containment.
+- **INV-556-117** Durations and timestamps use explicit units and time basis.
+- **INV-556-118** Temporal order is not inferred from list order alone.
+- **INV-556-119** Time intervals preserve uncertainty bounds.
+- **INV-556-120** Events and states are distinct.
+- **INV-556-121** A process model declares temporal resolution.
+- **INV-556-122** Spatial coordinates identify reference frame and units.
+- **INV-556-123** Coordinate transforms are explicit and versioned.
+- **INV-556-124** Distance metrics are declared.
+- **INV-556-125** Topological relations are distinct from metric relations.
+- **INV-556-126** Orientation conventions are explicit.
+- **INV-556-127** Geometric calculations preserve tolerances.
+- **INV-556-128** Collision reasoning accounts for object extent and uncertainty.
+- **INV-556-129** A 2D projection is not treated as full 3D geometry.
+- **INV-556-130** Spatial model boundaries are explicit.
+- **INV-556-131** Physical quantities carry dimensions.
+- **INV-556-132** Dimensional consistency is checked before equation evaluation.
+- **INV-556-133** Conservation laws are checked only within their model assumptions.
+- **INV-556-134** Open-system flows are accounted for before applying conservation.
+- **INV-556-135** Kinematic constraints are distinct from dynamic laws.
+- **INV-556-136** Material properties include conditions and provenance.
+- **INV-556-137** Physical model parameters have validity ranges.
+- **INV-556-138** Numerical stability is considered for dynamic propagation.
+- **INV-556-139** Mathematical symbols have declared meanings.
+- **INV-556-140** Variable domains are explicit.
+- **INV-556-141** Function domains and codomains are explicit.
+- **INV-556-142** Division by zero and singularities are handled explicitly.
+- **INV-556-143** Boundary conditions are retained.
+- **INV-556-144** Initial conditions are retained.
+- **INV-556-145** Algebraic transformations preserve equivalence conditions.
+- **INV-556-146** Squaring or taking roots records extraneous-solution checks.
+- **INV-556-147** Approximation methods state error bounds or limitations.
+- **INV-556-148** Floating-point results distinguish exact and approximate values.
+- **INV-556-149** Rounding policy is explicit where consequential.
+- **INV-556-150** Overflow and underflow are considered.
+- **INV-556-151** Algorithm traces record state transitions.
+- **INV-556-152** Loop termination arguments identify a valid variant where required.
+- **INV-556-153** Loop invariants are not assumed without proof.
+- **INV-556-154** Complexity claims state input-size model.
+- **INV-556-155** Worst-case and average-case complexity are distinguished.
+- **INV-556-156** Concurrency assumptions are explicit.
+- **INV-556-157** Nondeterministic execution preserves possible outcomes.
+- **INV-556-158** Side effects are separated from pure inference.
+- **INV-556-159** A simulated execution is not silently executed on external systems.
+- **INV-556-160** Algorithm contracts include preconditions and postconditions.
+- **INV-556-161** A failed proof obligation remains visible.
+- **INV-556-162** Every model has a declared target system.
+- **INV-556-163** A model is not identical to the reality it represents.
+- **INV-556-164** Model assumptions are explicit.
+- **INV-556-165** Model versions are recorded.
+- **INV-556-166** Model calibration data is linked by provenance.
+- **INV-556-167** Validation data is distinguished from training or calibration data.
+- **INV-556-168** A model's domain of validity is explicit.
+- **INV-556-169** Extrapolation beyond the domain is labelled.
+- **INV-556-170** Model disagreement is not hidden by arbitrary averaging.
+- **INV-556-171** Cross-model comparison aligns variables and estimands.
+- **INV-556-172** A shared variable name does not prove semantic equivalence.
+- **INV-556-173** Composed models declare interfaces.
+- **INV-556-174** Units match across model interfaces.
+- **INV-556-175** Time scales are compatible or transformed explicitly.
+- **INV-556-176** Boundary conditions remain consistent across composition.
+- **INV-556-177** Coupling feedback is represented where material.
+- **INV-556-178** Emergent properties are not assigned to isolated components without derivation.
+- **INV-556-179** A model reduction records information lost.
+- **INV-556-180** A simulation result is conditional on model structure and parameters.
+- **INV-556-181** Observed reality can falsify or revise a model.
+- **INV-556-182** A mismatch triggers diagnosis of data, model and assumptions.
+- **INV-556-183** The world model owner remains AL-550.
+- **INV-556-184** Knowledge synthesis ownership remains AL-555.
+- **INV-556-185** Reasoning has explicit compute and memory budgets.
+- **INV-556-186** Budget exhaustion produces partial or inconclusive status.
+- **INV-556-187** The next step has an explicit selection rationale.
+- **INV-556-188** Expected information gain is distinct from decision utility.
+- **INV-556-189** High information value does not override safety constraints.
+- **INV-556-190** A costly proof attempt can be deferred with rationale.
+- **INV-556-191** Approximate methods are labelled approximate.
+- **INV-556-192** Heuristic pruning records discarded branches or criteria.
+- **INV-556-193** Branch pruning does not erase canonical knowledge.
+- **INV-556-194** Search depth limits are explicit.
+- **INV-556-195** Beam or candidate limits are explicit.
+- **INV-556-196** A timeout does not imply falsity.
+- **INV-556-197** A solver unknown result is distinct from unsatisfiable.
+- **INV-556-198** A resource-limited search does not claim exhaustive coverage.
+- **INV-556-199** Parallel computation does not create independent cognitive identities.
+- **INV-556-200** Shared state updates have deterministic conflict handling.
+- **INV-556-201** Branch results identify their common input snapshot.
+- **INV-556-202** A stale branch cannot overwrite newer canonical state.
+- **INV-556-203** Adaptive control preserves the original task contract.
+- **INV-556-204** A strategy switch records why the prior strategy failed.
+- **INV-556-205** A reasoning loop has a stop condition.
+- **INV-556-206** Repeated identical failure is detected.
+- **INV-556-207** Every consequential conclusion has a verification plan.
+- **INV-556-208** Verification method matches claim type.
+- **INV-556-209** Formal proof is distinguished from empirical support.
+- **INV-556-210** Static analysis is distinguished from execution.
+- **INV-556-211** Simulation is distinguished from observation.
+- **INV-556-212** A test result is scoped to its tested cases.
+- **INV-556-213** A counterexample search records search scope.
+- **INV-556-214** No counterexample found does not prove universal validity.
+- **INV-556-215** A discovered counterexample is linked to the claim it refutes.
+- **INV-556-216** A proof checker result records proof object and checker version.
+- **INV-556-217** Independent verification is distinguished from repeated same-method checks.
+- **INV-556-218** A conclusion is tested against its original task contract.
+- **INV-556-219** Alternative inference paths are compared where useful.
+- **INV-556-220** Cross-modal evidence conflicts are surfaced.
+- **INV-556-221** Predictions are stored with time and conditions.
+- **INV-556-222** Prediction error is evaluated against actual observations.
+- **INV-556-223** Calibration is measured separately from accuracy.
+- **INV-556-224** Overconfidence triggers recalibration and audit.
+- **INV-556-225** A failed verification blocks strong conclusion status.
+- **INV-556-226** A partial verification is reported as partial.
+- **INV-556-227** A reviewer can inspect the complete trace.
+- **INV-556-228** A generated explanation does not replace the proof artifact.
+- **INV-556-229** AL-556 is a reasoning specification, not a second mind.
+- **INV-556-230** AL-538 remains the sole canonical long-term memory owner.
+- **INV-556-231** AL-550 remains the unified world-model owner.
+- **INV-556-232** AL-555 remains the knowledge-synthesis owner.
+- **INV-556-233** AL-553 remains the algorithmic verification owner.
+- **INV-556-234** AL-554 remains the scientific inquiry owner.
+- **INV-556-235** AL-552 remains the semantic concept owner.
+- **INV-556-236** AL-544 remains the error and conflict owner.
+- **INV-556-237** AL-535 remains the uncertainty representation owner.
+- **INV-556-238** AL-556 creates no parallel ontology or source-of-truth graph.
+- **INV-556-239** Reasoning traces are versioned and auditable.
+- **INV-556-240** Read-only projections do not mutate canonical records.
+- **INV-556-241** New knowledge is routed to its canonical owner.
+- **INV-556-242** Corrections preserve historical trace versions.
+- **INV-556-243** Human authorization is required for external side effects.
+- **INV-556-244** No hypothetical action is executed by reasoning alone.
+- **INV-556-245** No autonomous self-modification is authorized.
+- **INV-556-246** No physical device actuation is authorized by this specification.
+- **INV-556-247** Sensitive data access follows existing governance.
+- **INV-556-248** No SQL migration is implied.
+- **INV-556-249** No CI workflow is added.
+- **INV-556-250** No runtime implementation is claimed.
+
+## Read-only views
+
+| View | Назначение |
+|---|---|
+| reasoning_run_contract_view | цели, входы, ограничения, бюджеты и критерии завершения |
+| premise_and_provenance_view | предпосылки, источники, типы и неопределённость |
+| inference_dependency_graph_view | шаги вывода, зависимости и альтернативные ветви |
+| reasoning_mode_trace_view | выбранные режимы и переходы между ними |
+| deductive_proof_obligation_view | формальные доказательства и незакрытые обязательства |
+| inductive_abductive_candidate_view | обобщения, объяснения и различающие свидетельства |
+| causal_intervention_counterfactual_view | причинные модели, вмешательства и гипотетические миры |
+| spatiotemporal_constraint_view | временные и пространственные ограничения |
+| mathematical_algorithmic_trace_view | формальные преобразования и трассы алгоритмов |
+| model_reality_consistency_view | сопоставление моделей с наблюдениями и границами |
+| uncertainty_propagation_view | распространение неопределённости по цепочке вывода |
+| counterexample_and_failure_view | контрпримеры, тупики и причины отказа |
+| adaptive_resource_budget_view | расход ресурсов и основания выбора следующего шага |
+| conclusion_calibration_view | степень поддержки, ограничения и точность выводов |
+| reasoning_audit_snapshot_view | воспроизводимый журнал рассуждения |
