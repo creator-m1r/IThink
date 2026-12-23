@@ -133,7 +133,7 @@ final class RecoveryReceiptSnapshotReader
         self::requirePositiveInt($receipt['version_no'], 'RECOVERY_SNAPSHOT_EXPECTED_RECEIPT_VERSION_INVALID');
         self::requireHash($receipt['content_hash'], 'RECOVERY_SNAPSHOT_EXPECTED_RECEIPT_HASH_INVALID');
 
-        if (!is_array($manifest['participants']) || $manifest['participants'] === []) {
+        if (!is_array($manifest['participants']) || $manifest['participants'] === [] || count($manifest['participants']) > 1000) {
             throw new InvalidArgumentException('RECOVERY_SNAPSHOT_PARTICIPANT_MANIFEST_INVALID');
         }
         $participantIds = [];
@@ -157,7 +157,7 @@ final class RecoveryReceiptSnapshotReader
             throw new InvalidArgumentException('RECOVERY_SNAPSHOT_RECEIPT_CANNOT_BE_A_PARTICIPANT');
         }
 
-        if (!is_array($manifest['expected_events']) || $manifest['expected_events'] === []) {
+        if (!is_array($manifest['expected_events']) || $manifest['expected_events'] === [] || count($manifest['expected_events']) > 1000) {
             throw new InvalidArgumentException('RECOVERY_SNAPSHOT_EVENT_MANIFEST_INVALID');
         }
         foreach ($manifest['expected_events'] as $event) {
@@ -234,7 +234,8 @@ final class RecoveryReceiptSnapshotReader
              FROM memory_events
              WHERE event_type=:event_type AND entity_type=:entity_type AND entity_id=:entity_id
                AND actor_id=:actor_id AND reason=:reason
-             ORDER BY event_sequence ASC'
+             ORDER BY event_sequence ASC
+             LIMIT 10001'
         );
         $eventsById = [];
         foreach ($expectedEvents as $expected) {
@@ -257,6 +258,9 @@ final class RecoveryReceiptSnapshotReader
                     'payload' => self::decodeContent((string) $row['payload_json'], 'EVENT'),
                     'payload_hash' => (string) $row['payload_hash'],
                 ];
+                if (count($eventsById) > 10000) {
+                    throw new RuntimeException('RECOVERY_SNAPSHOT_EVENT_CANDIDATE_LIMIT_EXCEEDED');
+                }
             }
         }
         return array_values($eventsById);
