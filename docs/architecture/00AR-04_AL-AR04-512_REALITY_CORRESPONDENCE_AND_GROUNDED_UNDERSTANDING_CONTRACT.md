@@ -480,3 +480,8 @@ AL-512 remains owner of claim–target–evidence correspondence qualification a
 ## AL-519 interface — reality correspondence and evidence qualification
 
 AL-512 retains authority over reality correspondence and claim/evidence qualification. AL-519 submits versioned hypothesis, prediction, test-design, execution and evaluation records. Observations, interpretations, simulations, reports and hypotheses remain distinct evidence classes. A generated hypothesis cannot become a factual claim without the required evidence qualification and owner receipt.
+
+
+## AL-520 interface — evidence qualification and provenance
+
+AL-512 retains reality correspondence and claim/evidence qualification. AL-520 submits traceable source artifacts, report-to-study links, result extractions, dependence edges, appraisals and synthesis proposals. A document, review, citation count or model-generated summary is not independent primary evidence by default. AL-512 decides claim qualification; AL-520 cannot promote its own synthesis into canonical factual state.
