@@ -1296,3 +1296,13 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Read-only only: no skill/model/certificate/policy mutation, training, experiment execution, physical action or runtime authorization.
 - Research 49: `docs/sources/49_CROSS_OWNER_TRANSFER_CLAIM_INTEGRITY_EVIDENCE_RECONCILIATION_AND_SAFE_DOMAIN_ADAPTATION.md`.
 - EXP-262: 84 scenarios, NOT_STARTED. Owner review, API/schema inspection, implementation, fixtures, tests and independent validation не выполнены. GitHub Actions/CI не запускались.
+
+## AL-AR04-351 — Feedback Signal Integrity & Learning-Loop Contamination Audit
+
+- Спецификация: `docs/architecture/00AR-04_AL-AR04-351_FEEDBACK_SIGNAL_INTEGRITY_AND_LEARNING_LOOP_CONTAMINATION_AUDIT.md`.
+- 36 алгоритмов AL351.01–AL351.36; 44 инварианта INV351-01–INV351-44; 10 transient read-only projections; EXP-263 содержит 84 сценария T263-001–T263-084.
+- AL-351 audits feedback-signal generation and integrity: source provenance, intended-objective/proxy separation, exposure and selection, denominator/missingness, evaluator independence, measurement integrity, system-induced/performativity effects, feedback-cycle dependence, circular evaluation, proxy gaming and post-revision metric comparability.
+- Не дублирует AL-337 (outcome attribution/readiness), AL-329 (forecast reliability/drift), AL-330 (revision lifecycle/post-change monitoring), AL-324 (experience replay), AL-050/074 (provenance), AL-333 (event semantics). AL-351 consumes their owner-issued findings and issues only a read-only feedback-integrity receipt.
+- No new feedback/event/metric/objective registry. No causal inference, selection-bias correction, forecast recalibration, reward optimization, training, model/policy mutation or runtime authorization.
+- Research 50: `docs/sources/50_FEEDBACK_SIGNAL_INTEGRITY_PERFORMATIVE_EFFECTS_PROXY_GAMING_AND_LEARNING_LOOP_CONTAMINATION.md`.
+- EXP-263: 84 scenarios, NOT_STARTED. Owner review, API/schema inspection, implementation, fixtures, tests and independent validation не выполнены. GitHub Actions/CI не запускались.

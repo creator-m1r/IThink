@@ -101,3 +101,5 @@
 - [48_CAPABILITY_GAP_DIAGNOSIS_VALIDITY_ASSESSMENT_EVIDENCE_AND_FALSE_GAP_PREVENTION.md](48_CAPABILITY_GAP_DIAGNOSIS_VALIDITY_ASSESSMENT_EVIDENCE_AND_FALSE_GAP_PREVENTION.md) — assessment validity, task decomposition, construct coverage, prerequisite uncertainty and self-directed learning assessment; AL-AR04-349.
 
 - [49_CROSS_OWNER_TRANSFER_CLAIM_INTEGRITY_EVIDENCE_RECONCILIATION_AND_SAFE_DOMAIN_ADAPTATION.md](49_CROSS_OWNER_TRANSFER_CLAIM_INTEGRITY_EVIDENCE_RECONCILIATION_AND_SAFE_DOMAIN_ADAPTATION.md) — negative transfer, structural analogy, domain adaptation validation, target holdout leakage and transfer regime boundaries; AL-AR04-350.
+
+- [50_FEEDBACK_SIGNAL_INTEGRITY_PERFORMATIVE_EFFECTS_PROXY_GAMING_AND_LEARNING_LOOP_CONTAMINATION.md](50_FEEDBACK_SIGNAL_INTEGRITY_PERFORMATIVE_EFFECTS_PROXY_GAMING_AND_LEARNING_LOOP_CONTAMINATION.md) — performative prediction, recommender feedback loops, Goodhart/reward gaming, exposure selection and delayed-feedback uncertainty; AL-AR04-351.
