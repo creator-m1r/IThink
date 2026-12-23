@@ -484,3 +484,9 @@ php AGI_php/bin/unified-cycle.php --json
 
 AL-186: спецификация L1 и начальный PHP-срез (EnvironmentManifestBuilder, EnvironmentManifestValidator, WorkflowDefinitionValidator, ExecutionRecordValidator, ReplayPlanValidator, EnvironmentIndependenceAssessor, ReproductionComparator, ReproducibilityEvidenceVerifier, ReproducibilityReportBuilder, AcceptanceCriteriaEvaluator) опубликованы; девять harness содержат 302 написанных assertions, но не запускались. Acceptance criteria теперь извлекаются из digest-проверенных output artifacts; ReplayPlan schema 1.1.0 требует sealed measurement bindings. Тесты не запускались, независимое воспроизведение не заявляется. GitHub Actions/CI не запускать без отдельного разрешения владельца.
 
+
+
+## Дополнительные архитектурные спецификации единого цифрового мозга
+
+- [AL-AR04-495 — проспекция, мысленное моделирование будущего и планирование](docs/architecture/00AR-04_AL-AR04-495_NEUROSCIENCE_PROSPECTION_FUTURE_SIMULATION_PLANNING.md) — 40 алгоритмов, 120 инвариантов, 10 read-only views, EXP-408 (96 сценариев), Research 83 (16 источников).
+- [AL-AR04-496 — формирование целей, мотивация и саморегуляция](docs/architecture/00AR-04_AL-AR04-496_NEUROSCIENCE_GOAL_FORMATION_MOTIVATION_SELF_REGULATION.md) — 40 алгоритмов, 120 инвариантов, 10 read-only views, EXP-409 (96 сценариев), Research 84 (16 источников).
