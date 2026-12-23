@@ -235,12 +235,19 @@ final class ScientificAssessmentSnapshotCatalogService
             $revisions,
             static fn(array $item): bool => $item['verification'] === 'VERIFIED'
         ));
-        $invalidRevisionCount = count($revisions) - $verifiedRevisionCount;
+        $invalidRevisionCount = count(array_filter(
+            $revisions,
+            static fn(array $item): bool => $item['verification'] === 'FAILED'
+                || $item['status'] === 'ASSESSMENT_CATALOG_EXACT_REVISION_MISSING'
+        ));
+        $unverifiedRevisionCount = count($revisions) - $verifiedRevisionCount;
         $policyViolationCount = count(array_filter(
             $recordSummaries,
             static fn(array $item): bool => $item['status'] === 'IMMUTABILITY_POLICY_VIOLATION'
         ));
-        $complete = !$truncated && $invalidRevisionCount === 0 && $policyViolationCount === 0;
+        $complete = !$truncated
+            && $unverifiedRevisionCount === 0
+            && $policyViolationCount === 0;
 
         return [
             'status' => $truncated
@@ -259,6 +266,7 @@ final class ScientificAssessmentSnapshotCatalogService
                 'revisions' => count($revisions),
                 'verified_revisions' => $verifiedRevisionCount,
                 'invalid_revisions' => $invalidRevisionCount,
+                'unverified_revisions' => $unverifiedRevisionCount,
                 'immutability_policy_violations' => $policyViolationCount,
                 'diagnostics' => count($diagnostics),
             ],
