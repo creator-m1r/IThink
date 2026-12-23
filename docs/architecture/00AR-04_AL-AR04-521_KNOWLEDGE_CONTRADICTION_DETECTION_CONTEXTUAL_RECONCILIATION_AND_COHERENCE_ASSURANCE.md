@@ -260,6 +260,80 @@ A resolution is admissible only with scope, rationale, evidence, residual uncert
 
 AL-521 is not a universal theorem prover, global consistency optimizer, source truth detector, confidence-ranking engine, automatic claim deletion system, automatic scientific consensus engine, substitute for AL-512/041/435/477/520/519, universal temporal database, or domain action authority. It does not force all knowledge into one ontology or assume all apparent contradictions can be resolved. It does not treat disagreement as proof of fraud, incompetence or deception.
 
-## 15. Maturity and verification boundary
+## 16. Operational procedures
+
+**AL521.01 — Capture candidate assertions.** Preserve original assertion text, stable identity, source and current revision.
+
+**AL521.02 — Normalize assertion envelope.** Represent subject, predicate, polarity, quantifier, modality, semantic definition and scope.
+
+**AL521.03 — Resolve entity identity.** Compare entity references, instance identity, configuration and unresolved identity candidates.
+
+**AL521.04 — Resolve predicate semantics.** Align definitions, ontology versions and operational meanings without rewriting source-native claims.
+
+**AL521.05 — Normalize polarity and quantification.** Represent negation, universal, existential, typical, statistical and bounded quantifiers explicitly.
+
+**AL521.06 — Normalize modality.** Separate actual, possible, necessary, expected, planned, simulated, counterfactual, normative and hypothetical.
+
+**AL521.07 — Resolve valid-time intervals.** Determine the interval in which each assertion is claimed to hold.
+
+**AL521.08 — Resolve transaction and event time.** Separate storage time and event occurrence from represented-world validity.
+
+**AL521.09 — Compare system and population scope.** Align system boundary, population, cohort, sample and target group.
+
+**AL521.10 — Compare spatial and operating context.** Align region, reference frame, environment, load, temperature, pressure and operating state.
+
+**AL521.11 — Compare granularity and aggregation.** Distinguish individual, subgroup, aggregate, mean, distribution and system-level statements.
+
+**AL521.12 — Compare measurement definitions.** Check dimensions, units, instrument, calibration, uncertainty and measurement procedure.
+
+**AL521.13 — Build comparable intersection.** Compute the evidence-supported overlap of semantic, contextual and temporal scope.
+
+**AL521.14 — Classify candidate conflict.** Assign one or more taxonomy classes with reasons and uncertainty.
+
+**AL521.15 — Test formal incompatibility.** Apply declared inference rule only when subject, meaning, polarity, scope and modality align.
+
+**AL521.16 — Distinguish mismatch from contradiction.** Mark contextual, semantic, temporal or underdetermined cases without declaring one side false.
+
+**AL521.17 — Create contradiction episode.** Create versioned CE with candidate assertions, comparison rule and shared scope.
+
+**AL521.18 — Trace evidence dependence.** Consume AL-520 study, dataset, source and dependency lineage.
+
+**AL521.19 — Construct four-valued information state.** Represent support, refutation, both and neither for the exact comparison scope.
+
+**AL521.20 — Localize inconsistency region.** Identify assertions, rules, graph neighborhood and inference paths affected by the conflict.
+
+**AL521.21 — Contain affected inferences.** Prevent arbitrary propagation while leaving unrelated knowledge branches usable.
+
+**AL521.22 — Generate candidate explanations.** Record context, measurement, source, model and semantic explanations as hypotheses.
+
+**AL521.23 — Request discriminating research.** Return unresolved questions and candidate tests to AL-519 without owning hypothesis generation.
+
+**AL521.24 — Request semantic and representation review.** Route definition and representation mappings to AL-436 and AL-209.
+
+**AL521.25 — Request epistemic and claim review.** Route evidence qualification and state implications to AL-512 and AL-041/435.
+
+**AL521.26 — Request scientific model review.** Route mechanistic and theory implications to AL-477.
+
+**AL521.27 — Evaluate reconciliation mapping.** Require supporting evidence, mapping version and responsible owner receipt.
+
+**AL521.28 — Prepare scope refinement proposal.** Propose narrowing or partitioning a claim while preserving the original assertion.
+
+**AL521.29 — Prepare revision alternatives.** Generate explicit accept, reject, defer, split, supersede and unresolved options.
+
+**AL521.30 — Collect owner decisions and dissent.** Preserve approvals, rejection rationales, conditions and unresolved disagreement.
+
+**AL521.31 — Publish conflict resolution dossier.** Link assertions, evidence, context, taxonomy, containment, decisions and residual uncertainty.
+
+**AL521.32 — Apply authorized state transition.** Only canonical owners may accept claim, epistemic or factual-state changes.
+
+**AL521.33 — Monitor reopening triggers.** Reopen on new evidence, correction, retraction, context or ontology changes.
+
+**AL521.34 — Preserve version and temporal history.** Maintain prior assertions, valid intervals, transaction history and supersession links.
+
+**AL521.35 — Answer queries under conflict.** Return robust, conditional, unknown or conflicting answers with snapshot and episode references.
+
+**AL521.36 — Audit resolution reconstructibility.** Verify every resolution can be reconstructed from source assertions, evidence and owner receipts.
+
+## 17. Maturity and verification boundary
 
 AL-521 is an L1 documentary architecture specification. Invariants and scenarios are proposed assurance obligations, not runtime evidence. No implementation, database migration, theorem prover, source verification, scientific experiment, model validation, runtime integration, CI or GitHub Actions validation is claimed or introduced.
