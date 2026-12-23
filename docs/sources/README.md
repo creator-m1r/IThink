@@ -75,3 +75,5 @@
 3. Указать, какие именно части модели он касается.
 4. Отметить ограничения и возможные альтернативные интерпретации.
 5. Добавить запись в соответствующий файл или создать карточку.
+
+- [37_LONGITUDINAL_RETENTION_INTERFERENCE_TRANSFER_AND_CONTINUAL_LEARNING_EVALUATION.md](37_LONGITUDINAL_RETENTION_INTERFERENCE_TRANSFER_AND_CONTINUAL_LEARNING_EVALUATION.md) — долговременное сохранение, интерференция, перенос и оценка непрерывного обучения; AL-AR04-338.
