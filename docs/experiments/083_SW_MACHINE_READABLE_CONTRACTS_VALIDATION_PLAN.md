@@ -6,7 +6,7 @@
 **Date:** 2026-12-23  
 **Status:** VALIDATION_PLAN / NOT_EXECUTED  
 **Maturity:** L1 documentary plan  
-**Scenarios:** 41, SDC-001…SDC-041  
+**Scenarios:** 46, SDC-001…SDC-046  
 **Rule:** ITHINK_NO_SIMPLIFICATION = TRUE  
 **CI boundary:** GitHub Actions/CI must not be run without separate explicit owner authorization.
 
@@ -311,9 +311,45 @@ Allowed outcomes: PASS, FAIL, PARTIAL, BLOCKED, UNKNOWN, NOT_RUN, NOT_APPLICABLE
 - **Evidence:** fixture digest, validator configuration, command/log, result and reviewer receipt.
 - **Status:** NOT_STARTED.
 
+
+### SDC-042 — Authorship contribution record
+- **Fixture:** mixed human/model/tool contribution history with partial attribution.
+- **Action:** validate contributor kinds, disclosure states, artifact scopes and provenance references.
+- **Expected:** model/tool contribution never satisfies human authorship/approval; unresolved attribution remains explicit.
+- **Evidence:** fixture digest, structural result, semantic attribution report.
+- **Status:** NOT_STARTED.
+
+### SDC-043 — Requirement trace map completeness
+- **Fixture:** requirements, changed artifact manifest, one unexplained file and one uncovered requirement.
+- **Action:** validate bidirectional requirement-to-artifact and artifact-to-requirement coverage.
+- **Expected:** unexplained paths and uncovered requirements remain OPEN; no completeness claim.
+- **Evidence:** trace matrix, manifest digest and discrepancy report.
+- **Status:** NOT_STARTED.
+
+### SDC-044 — Architecture impact closure
+- **Fixture:** direct/transitive dependency graph with an owner receipt missing and one excluded component.
+- **Action:** assess relation types, impact domains, owner routing and closure state.
+- **Expected:** exclusions require rationale; missing owner receipt or unresolved dependency keeps closure PARTIAL/OPEN/UNKNOWN.
+- **Evidence:** dependency graph, owner receipt set and closure report.
+- **Status:** NOT_STARTED.
+
+### SDC-045 — Dependency and license manifest
+- **Fixture:** direct/transitive packages with pinned and floating versions, unknown licenses, scan unavailable and SBOM subject mismatch.
+- **Action:** validate dependency identity, scope, digest, license/vulnerability states and SBOM reference.
+- **Expected:** unknown/unavailable remains UNKNOWN; mutable dependency and SBOM mismatch block relevant release claim.
+- **Evidence:** dependency manifest, source references and SBOM binding report.
+- **Status:** NOT_STARTED.
+
+### SDC-046 — Migration safety envelope
+- **Fixture:** destructive migration, backup created but restore unverified, mixed-version consumers and compensation-only recovery.
+- **Action:** validate migration identity, preconditions, backup/compatibility/recovery states and execution authorization.
+- **Expected:** created backup is not VERIFIED_RESTORABLE; compensation-only is not rollback; C7 remains blocked without L4 owner decision.
+- **Evidence:** migration digest, backup evidence, compatibility matrix and blocked transition receipt.
+- **Status:** NOT_STARTED.
+
 ## 4. Acceptance criteria
 
-1. All 41 scenarios are independently executable and have unique IDs.
+1. All 46 scenarios are independently executable and have unique IDs.
 2. Structural validation and semantic validation are reported separately.
 3. Schema validity never implies authorization, trusted identity, digest correctness, signature validity or legal transition.
 4. Unknown, stale, revoked, inaccessible and NOT_RUN states remain distinguishable.
@@ -324,7 +360,7 @@ Allowed outcomes: PASS, FAIL, PARTIAL, BLOCKED, UNKNOWN, NOT_RUN, NOT_APPLICABLE
 
 ## 5. Execution status
 
-- Scenarios: 41 / 41 NOT_STARTED.
+- Scenarios: 46 / 46 NOT_STARTED.
 - Validator implementation: NOT_IMPLEMENTED.
 - Fixtures: NOT_CREATED.
 - Schema validation run: NOT_RUN.
