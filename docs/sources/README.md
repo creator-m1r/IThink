@@ -77,6 +77,7 @@
 | [57_NEUROBIOLOGY_INTRINSIC_MOTIVATION_INTEREST_SELF_REGULATION.md](57_NEUROBIOLOGY_INTRINSIC_MOTIVATION_INTEREST_SELF_REGULATION.md) | Poli et al. 2024; Chu et al. 2024; Fujita et al. 2024; Werner & Berkman 2024; Reeve & Lee 2025/2026; intrinsic/extrinsic motivation, interest development, autonomy, metamotivation, goal commitment and disengagement; AL-AR04-469 |
 | [58_NEUROBIOLOGY_METACOGNITION_CONFIDENCE_ERROR_MONITORING.md](58_NEUROBIOLOGY_METACOGNITION_CONFIDENCE_ERROR_MONITORING.md) | Fleming 2024/2026; metacognitive confidence, calibration, sensitivity, error awareness, metric error monitoring, prediction bias, EEG/ERP and neural evidence; AL-AR04-470 |
 | [59_NEUROBIOLOGY_SENSE_OF_AGENCY_ACTION_OUTCOME_MONITORING.md](59_NEUROBIOLOGY_SENSE_OF_AGENCY_ACTION_OUTCOME_MONITORING.md) | Sense of agency, comparator and goal-based accounts, intentional binding, sensory attenuation, action-outcome attribution, shared control and neural evidence; AL-AR04-471 |
+| [60_NEUROBIOLOGY_BODY_SPATIAL_SENSORIMOTOR_MODEL.md](60_NEUROBIOLOGY_BODY_SPATIAL_SENSORIMOTOR_MODEL.md) | Body schema/image/ownership, multisensory integration, proprioception, vestibular signals, peripersonal/reaching space, coordinate frames, cognitive maps and sensorimotor adaptation; AL-AR04-472 |
 
 - [Принцип преобразования исторического опыта человечества в проверяемые созидательные знания](../principles/HUMANITY_KNOWLEDGE_CONVERSION_PRINCIPLE.md) — обязательная трассировка источника, метода и гражданского применения; оценка риска, доказательств, контрпримеров и независимая валидация.
 
