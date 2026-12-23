@@ -78,7 +78,7 @@ IThink — не утверждение, что мозг работает как 
 - [Research 16 — иерархическая память и выборочная консолидация](docs/sources/16_HIERARCHICAL_MEMORY_REPRESENTATIONS_AND_SELECTIVE_CONSOLIDATION.md) — генеративная реконструкция, приоритет повторного анализа, происхождение элементов памяти и защита от схемных искажений.
 - [Research 17 — внимание, приоритетный отбор и когнитивный контроль](docs/sources/17_ATTENTION_PRIORITY_SELECTION_AND_COGNITIVE_CONTROL.md) — распределённый контроль внимания, priority maps, переориентация, история выбора и локальная обработка.
 - [Research 18 — внутренние модели, предсказание и контрфактическое рассуждение](docs/sources/18_INTERNAL_MODELS_PREDICTION_ERROR_AND_COUNTERFACTUAL_REASONING.md) — forward/inverse models, hippocampal replay и planning, prediction error, причинные вмешательства и сценарии будущего.
-- [Research 19 — причинное активное экспериментирование и различение гипотез](docs/sources/19_CAUSAL_ACTIVE_EXPERIMENT_DESIGN_AND_HYPOTHESIS_DISCRIMINATION.md) — адаптивный выбор вмешательств, различимость моделей, причинные временные ряды и value of information.
+- [Research 19 — причинное активное экспериментирование и различение гипотез](docs/sources/19_CAUSAL_ACTIVE_EXPERIMENT_DESIGN_AND_HYPOTHESIS_DISCRIMINATION.md) — адаптивный выбор вмешательств, различимость моделей, причинные временные ряды и value of information.\n- [Research 20 — распределённая когнитивная архитектура и многомасштабное обучение](docs/sources/20_DISTRIBUTED_COGNITIVE_ARCHITECTURE_AND_MULTISCALE_LEARNING.md) — префронтальный контроль, взаимодействие рабочей и долговременной памяти, глобальная публикация и проверяемые модели предсказания.
 
 ## Документация
 
