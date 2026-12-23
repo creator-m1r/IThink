@@ -62,7 +62,12 @@ final class ExactDependentDossierResolver
             return $this->unresolved('EXACT_REVISION_IDENTITY_OR_ENVELOPE_MISMATCH', $ref);
         }
 
-        $computed=hash('sha256',MemoryRepository::encodeCanonical($read['content']));
+        try {
+            $canonicalContent=MemoryRepository::encodeCanonical($read['content']);
+        } catch (\Throwable) {
+            return $this->unresolved('CANONICAL_CONTENT_ENCODING_FAILED', $ref);
+        }
+        $computed=hash('sha256',$canonicalContent);
         if (!hash_equals($read['content_hash'],$computed)) {
             return $this->unresolved('OWNER_STORED_CONTENT_HASH_MISMATCH', $ref, [
                 'owner_reported_hash'=>$read['content_hash'],
