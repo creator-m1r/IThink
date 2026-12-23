@@ -116,7 +116,7 @@ final class RecoveryReceiptManifestProvenanceVerifier
             }
 
             return [
-                'status' => 'PROVENANCE_CRYPTOGRAPHIC_BINDINGS_VERIFIED_SCOPE_AND_REVOCATION_PENDING',
+                'status' => 'PROVENANCE_CRYPTOGRAPHIC_BINDINGS_VERIFIED_SCOPE_REVOCATION_AND_TRUSTED_TIME_PENDING',
                 'database_identity' => $databaseIdentity,
                 'contract_id' => $contract['contract_id'],
                 'contract_hash' => $contract['contract_hash'],
