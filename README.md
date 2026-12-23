@@ -1665,3 +1665,13 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Scope: read-only audit of component and capability lineage across exact versioned snapshots, including one-to-one evolution, rename, split, merge, replacement, deprecation, removal, migration semantics, evidence invalidation, regression, rollback lineage and continuity claims.
 - Canonical owners remain AL-143 (operational self-model/capability registry/runtime introspection), AL-221 (unified self-model/capability envelope), AL-330 (governed revisions/change impact), AL-217 (causal world-model evolution), AL-129 (branch reconciliation/merge), AL-130/182 (immutable provenance), AL-257/258/259 (approval/execution/verification), AL-354/375 (self-claim and historical self-knowledge), AL-356 (execution conformance), AL-367 (downstream correction). AL-390 consumes receipts and does not mutate canonical state, migrate, deploy, test or rollback.
 - EXP-303: 84 scenarios, all NOT_STARTED. Owner review NOT_STARTED; runtime API/schema inspection NOT_STARTED; implementation NOT_IMPLEMENTED; fixtures NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED. GitHub Actions/CI not run.
+
+
+## AL-AR04-391 — Cross-Domain Competence Transfer, Generalization & Applicability-Boundary Integrity Audit
+
+- Architecture: `docs/architecture/00AR-04_AL-AR04-391_CROSS_DOMAIN_COMPETENCE_TRANSFER_GENERALIZATION_AND_APPLICABILITY_BOUNDARY_INTEGRITY_AUDIT.md`.
+- 36 algorithms AL391.01–AL391.36; 44 invariants INV391-01–INV391-44; 10 transient read-only projections; EXP-304 contains 84 scenarios T304-001–T304-084.
+- Research 90: negative transfer, domain generalization, analogical mapping, heterogeneous transfer and cross-domain competence.
+- Scope: read-only audit of a specific source-to-target competence transfer claim, including atomic transfer-object decomposition, source-target mapping, assumption disposition, target evidence independence, baseline comparability, negative/null/inconclusive transfer, adaptation boundaries, safety and exact claim scope.
+- Non-duplication: AL-249 owns causal mechanism transportability; AL-250 owns transfer estimator meta-evaluation and calibration; AL-243 owns learning/admission; AL-330 owns governed revisions; AL-143/221 own capability registry and competence envelope; AL-248 owns experiment design; AL-380 owns mechanistic feature evidence. AL-391 consumes their receipts and does not score, learn, adapt, test, experiment, admit, execute or update canonical state.
+- EXP-304: 84 scenarios, all NOT_STARTED. Owner review NOT_STARTED; runtime API/schema inspection NOT_STARTED; implementation NOT_IMPLEMENTED; fixtures NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED. GitHub Actions/CI not run.
