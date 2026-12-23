@@ -1325,3 +1325,12 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Не дублирует AL-234/AL-272-63 gap generation, question prioritization and research planning; AL-107 ignorance mapping; AL-243 knowledge acquisition; AL-124 observation-quality discovery; AL-040/096 experiment design; AL-352 consolidation fidelity. Не создаёт вторую карту неизвестного, генератор вопросов или хранилище знаний.
 - Research 52: `docs/sources/52_KNOWLEDGE_GAP_EVIDENCE_ADEQUACY_OPEN_WORLD_AND_OBSERVATION_COVERAGE.md`.
 - EXP-265: 84 scenarios, NOT_STARTED. Owner review, API/schema inspection, implementation, fixtures, tests and independent validation не выполнены. GitHub Actions/CI не запускались.
+
+## AL-AR04-354 — Cross-Owner Self-Model Claim Fidelity & Independent Evidence Audit
+
+- Спецификация: `docs/architecture/00AR-04_AL-AR04-354_CROSS_OWNER_SELF_MODEL_CLAIM_FIDELITY_AND_INDEPENDENT_EVIDENCE_AUDIT.md`.
+- 36 алгоритмов AL354.01–AL354.36; 44 инварианта INV354-01–INV354-44; 10 transient read-only projections; EXP-266 содержит 84 сценария T266-001–T266-084.
+- AL-354 — read-only cross-owner audit of claims about IThink's own capabilities, limitations, knowledge, runtime, internal processes, strategy, calibration and self-correction. Verifies evidence class, system identity, scope, independence, trace fidelity, benchmark leakage, calibration transfer and version invalidation.
+- Не дублирует AL-082/105/143/221/272-56/021/220/236: не создаёт вторую самомодель или реестр возможностей, не собирает телеметрию, не реализует интроспекцию, не перекалибровывает уверенность и не меняет стратегии.
+- Research 53: `docs/sources/53_SELF_MODEL_CLAIM_FIDELITY_INTROSPECTION_LIMITS_AND_INDEPENDENT_VALIDATION.md`.
+- EXP-266: 84 scenarios, NOT_STARTED. Owner review, API/schema inspection, implementation, fixtures, tests and independent validation не выполнены. GitHub Actions/CI не запускались.
