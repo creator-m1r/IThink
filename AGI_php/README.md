@@ -1048,3 +1048,12 @@ Per-source outcomes distinguish current, superseded, unknown current head, missi
 Each assessment is persisted as a new candidate source_provenance_assessment record using the existing Memory Core storeRecord() transaction. Assessment content pins exact manifest/dossier/batch/receipt hashes and contains no source payload. Duplicate identical assessment creation is read-back verified; reusing an assessment ID for different content is rejected. Historical DID and manifest records are never revised by revalidation.
 
 Focused test source: tests/al272_75_source_provenance_revalidation.php (44 authored assertions; NOT RUN). EXP-199: 145 scenarios, NOT_STARTED. PHP lint/tests NOT_RUN; GitHub Actions/CI NOT_INVOKED.
+
+
+## AL-AR04-272-76 — Dependency Impact Analysis and Governed Revalidation Routing
+
+Architecture: docs/architecture/00AR-04_AL-AR04-272-76_DEPENDENCY_IMPACT_ANALYSIS_AND_GOVERNED_REVALIDATION_ROUTING.md.
+
+This stage consumes an exact, hash-verified AL-272-75 assessment and the corresponding AL-272-74 provenance manifest. It defines exact-revision dependency discovery across historical manifest versions, source-to-node-to-derivation-output reachability inside each DID, and bounded transitive traversal when one DID is an exact input to another. It preserves independent impact paths, reports incomplete closure, and derives review-route proposals from declared canonical owners (AL-272-38/40/42, AL-050 and AL-131). It does not rewrite DIDs, invalidate claims, dispatch reviews, promote knowledge or authorize execution.
+
+EXP-200: 120 individually specified scenarios, NOT_STARTED. Architecture and experiment plan only; service, repository version-enumeration query, fixtures and tests are NOT_IMPLEMENTED / NOT_STARTED. PHP lint/tests are NOT_RUN; GitHub Actions/CI are NOT_INVOKED. No SQL table or parallel registry is introduced.
