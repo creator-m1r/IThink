@@ -1,6 +1,6 @@
 # AL-467 — Learning and Plasticity Invariants and Read-Only Projections
 
-# 63 invariants
+# 69 invariants
 
 1. AL-467 is a neuroscience evidence specification, not a new learning runtime.
 2. AL-073 remains the sole unified cognitive identity and runtime.
