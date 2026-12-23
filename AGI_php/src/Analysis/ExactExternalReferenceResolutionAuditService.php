@@ -274,8 +274,9 @@ final class ExactExternalReferenceResolutionAuditService
         $transportStatus = $observation['transport_status'] ?? null;
 
         if (!is_string($ownerOrigin) || !in_array($ownerOrigin, ['OWNER_ASSERTED','UNCONFIRMED','NOT_ASSESSED'], true)
-            || !is_string($resolverId) || trim($resolverId) === ''
-            || !is_string($observedAt) || trim($observedAt) === '') {
+            || !is_string($resolverId) || trim($resolverId) === '' || strlen($resolverId) > 256
+            || !is_string($observedAt)
+            || preg_match('/\\A\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|[+-]\\d{2}:\\d{2})\\z/', $observedAt) !== 1) {
             throw new InvalidArgumentException('AL27283_OBSERVATION_PROVENANCE_INVALID');
         }
         if ($transportStatus !== null && (!is_int($transportStatus) || $transportStatus < 100 || $transportStatus > 599)) {
