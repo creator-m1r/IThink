@@ -795,3 +795,15 @@ AL-272-87 объединяет preflight AL-272-85, circuit breaker AL-272-86 и
 - Focused harness: AGI_php/tests/al272_88_owner_inflight_gate_and_reconciliation.php — 26 assertions, NOT_RUN.
 
 AL-272-88 serializes one in-flight resolution per owner for workers sharing the same SQLite Memory Core file. It uses a monotonic local fencing generation and a hash-chained CAS gate journal. There is no automatic TTL takeover: unknown remote outcomes quarantine the owner. Reconciliation may complete local bookkeeping from an exact verified outcome but never repeats network I/O. Pre-dispatch release requires human supervisor evidence. Cross-host coordination across independent SQLite files and remote enforcement of fencing tokens are NOT_IMPLEMENTED. PHP lint/runtime NOT_RUN; CI NOT_INVOKED.
+
+
+## AL-272-89 — независимая проверка конкурентности Owner Gate
+
+- Архитектура: docs/architecture/00AR-04_AL-AR04-272-89_INDEPENDENT_MULTIPROCESS_GATE_VERIFICATION_AND_WORKER_ATTESTATION.md
+- EXP-213: docs/experiments/213_AL272_89_MULTIPROCESS_OWNER_GATE_VERIFICATION_PLAN.md — 56 сценариев, NOT_STARTED.
+- Область: многопроцессная проверка AL-272-88 на общем постоянном SQLite-файле; проверка DELETE/WAL, CAS/SQLITE_BUSY, аварийных границ и изоляции владельцев.
+- Дополнительно: контракт проверяемого свидетельства завершения worker-процесса и строгая граница между локальным fencing token и удалённым fencing.
+- Не добавляет второй lock, новую SQL-таблицу, автоматический TTL takeover или новый retry owner.
+- Реализация harness/verifier: NOT_IMPLEMENTED; PHP lint/runtime: NOT_RUN; многопроцессные испытания: NOT_RUN; GitHub Actions/CI: NOT_INVOKED.
+
+AL-272-89 уточняет гарантию AL-272-88: single-flight может быть заявлен только для процессов, использующих один и тот же канонический SQLite-файл на одном поддерживаемом host. WAL не является межхостовой координацией. Pre-dispatch abandonment требует проверяемого доказательства идентичности и завершения процесса, отсутствия дочерних dispatch-capable процессов и отсутствия durable dispatch-start checkpoint. Неизвестный результат после dispatch-start остаётся в карантине.
