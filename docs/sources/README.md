@@ -267,3 +267,5 @@ Research index registration
 | [156_CONTEXTUAL_RETRIEVAL_KGQA_EVIDENCE_GROUNDED_ANSWERS.md](156_CONTEXTUAL_RETRIEVAL_KGQA_EVIDENCE_GROUNDED_ANSWERS.md) | Контекстное извлечение, hybrid retrieval, knowledge graph QA, multi-hop reasoning, source restoration, evidence grounding, claim attribution and retrieval evaluation; AL-AR04-568 |
 
 | [157_COGNITIVE_REASONING_HYPOTHESIS_TESTING_FALSIFICATION.md](157_COGNITIVE_REASONING_HYPOTHESIS_TESTING_FALSIFICATION.md) | Когнитивное рассуждение, проверка гипотез, контрпримеры, фальсификация, причинные и вероятностные выводы; AL-AR04-569 |
+
+| [158_EXECUTIVE_CONTROL_GOAL_DIRECTED_COGNITION_METACOGNITION.md](158_EXECUTIVE_CONTROL_GOAL_DIRECTED_COGNITION_METACOGNITION.md) | Исполнительное управление, целенаправленное мышление, внимание, рабочая память, переключение задач и метакогнитивный контроль; AL-AR04-570 |
