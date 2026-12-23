@@ -54,6 +54,7 @@
 | [35_META_LEARNING_SELF_REGULATED_LEARNING_STRATEGY_ADAPTATION.md](35_META_LEARNING_SELF_REGULATED_LEARNING_STRATEGY_ADAPTATION.md) | self-regulated learning, meta-learning, strategy selection/adaptation, monitoring, causal attribution and transfer; AL-AR04-447 |
 | [36_PREDICTIVE_PROCESSING_WORLD_MODELS_COUNTERFACTUAL_SIMULATION.md](36_PREDICTIVE_PROCESSING_WORLD_MODELS_COUNTERFACTUAL_SIMULATION.md) | predictive processing, predictive world models, counterfactual simulation, model validation and structural coherence; AL-AR04-448 |
 | [37_SPATIOTEMPORAL_REASONING_EVENT_CALCULI_DYNAMIC_SCENES.md](37_SPATIOTEMPORAL_REASONING_EVENT_CALCULI_DYNAMIC_SCENES.md) | spatiotemporal reasoning, temporal interval/event calculi, spatial relations, dynamic scenes and motion; AL-AR04-449 |
+| [38_INTUITIVE_PHYSICS_CONTACT_MECHANICS_UNITS.md](38_INTUITIVE_PHYSICS_CONTACT_MECHANICS_UNITS.md) | intuitive physics, contact mechanics, physical quantities/units, mechanism interaction and solver limitations; AL-AR04-450 |
 
 
 - [Принцип преобразования исторического опыта человечества в проверяемые созидательные знания](../principles/HUMANITY_KNOWLEDGE_CONVERSION_PRINCIPLE.md) — обязательная трассировка источника, метода и гражданского применения; оценка риска, доказательств, контрпримеров и независимая валидация.
