@@ -663,3 +663,6 @@ AL-186: спецификация L1 и начальный PHP-срез (Environm
 
 - [AL-AR04-272-76 — Dependency Impact Analysis and Governed Revalidation Routing](docs/architecture/00AR-04_AL-AR04-272-76_DEPENDENCY_IMPACT_ANALYSIS_AND_GOVERNED_REVALIDATION_ROUTING.md) — точное обнаружение прямых и транзитивных зависимостей между версиями DID, распространение затронутости по графу выводов, сохранение независимых путей влияния и маршрутизация на проверку владельцам научных компетенций без автоматического изменения знаний.
 - [EXP-200 — проверка анализа влияния и маршрутизации повторной оценки](docs/experiments/200_AL272_76_DEPENDENCY_IMPACT_VALIDATION_PLAN.md) — 120 индивидуальных сценариев; NOT_STARTED.
+
+
+AL-272-76 implementation progress: in addition to bounded historical manifest enumeration, `AGI_php/src/Analysis/ExactDependencyIndex.php` now builds a deterministic exact four-field ObjectRef index from hash-verified manifest revisions. Hash mismatches are excluded with explicit diagnostics; duplicate revision keys and malformed references fail closed. Focused test files are authored but NOT_RUN.
