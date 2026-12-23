@@ -578,6 +578,8 @@ final class OwnerCircuitBreakerStateService
             'diagnostic_code' => $eventData['diagnostic_code'],
             'manual_override' => $eventData['manual_override'],
             'processed_request_ids' => $eventData['processed_request_ids'] ?? $state['processed_request_ids'],
+            'authorized_request_ids' => $eventData['authorized_request_ids'] ?? $state['authorized_request_ids'],
+            'cancelled_request_ids' => $eventData['cancelled_request_ids'] ?? $state['cancelled_request_ids'],
             'policy' => $eventData['policy'] ?? $state['policy'],
             'automatic_owner_reassignment' => 'FORBIDDEN',
             'latest_fallback' => 'FORBIDDEN',
