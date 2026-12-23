@@ -377,3 +377,8 @@ AL-527 consumes AL-521 contradiction states and preserves competing premises in 
 ## AL-527 interface — contradiction-aware deliberation
 
 AL-527 consumes AL-521 contradiction states and preserves competing premises in alternative comparisons. It must not silently average, discard or resolve material conflicts to force a winner. If a contradiction affects safety, rights or admissibility, escalate or return unresolved status.
+
+
+## AL-528 interface — contradiction-aware learning
+
+AL-528 preserves conflicting error explanations, observations and candidate lessons through AL-521 contradiction governance. A new experience does not silently erase older claims. Contextual reconciliation must preserve both evidence lineages and may return an unresolved state.
