@@ -1841,3 +1841,13 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Scope: read-only audit of material identity, state snapshots, state-changing event continuity, specimen extraction lineage, property test scope, spatial/temporal representativeness, uncertainty and historical-versus-current property evidence across manufacturing operations.
 - Non-duplication: AL-140 owns physical state/material constitutive reasoning; AL-136/215 physical models and laws; AL-200 simulation/experiment evidence; AL-403 material genealogy and nonconformance traceability; AL-406 physical-model applicability. AL-407 consumes these owner records and audits state/property evidence continuity; it does not calculate metallurgy, create genealogy, predict properties or certify material.
 - Owner review NOT_STARTED; runtime API/schema inspection NOT_STARTED; implementation NOT_IMPLEMENTED; fixtures NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED. GitHub Actions/CI not run.
+
+
+## AL-AR04-408 — Manufacturing Damage-Indication, Inspection-Capability & Progression-Evidence Integrity Audit
+
+- Architecture: `docs/architecture/00AR-04_AL-AR04-408_MANUFACTURING_DAMAGE_INDICATION_INSPECTION_CAPABILITY_AND_PROGRESSION_EVIDENCE_INTEGRITY_AUDIT.md`.
+- 36 algorithms AL408.01–AL408.36; 44 invariants INV408-01–INV408-44; 10 transient read-only projections; EXP-321 contains 84 scenarios T321-001–T321-084.
+- Research 107: ASTM E647-24 fatigue crack-growth testing; ISO 12108:2018 and 2026 draft ISO/DIS 12108; NASA-STD-5019 fracture control; NASA fatigue crack-growth/POD laboratory; UK HSE NDT guidance; NIST stress-corrosion crack research.
+- Scope: read-only audit of inspection target/execution identity, NDT capability and POD evidence, realized coverage, raw-data provenance, indication registration/sizing uncertainty, repeat-inspection correspondence, apparent damage progression and intervening load/environment/repair history.
+- Non-duplication: AL-145/327 own causal diagnosis and mechanism discovery; AL-380 owns feature-level mechanism evidence; AL-403/407 own genealogy and material-state continuity; AL-114/186/400 own metrology and applicability; AL-386 retains authority. AL-408 does not calculate crack growth, remaining life, fitness-for-service or inspection intervals.
+- Owner review NOT_STARTED; runtime API/schema inspection NOT_STARTED; implementation NOT_IMPLEMENTED; fixtures NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED. GitHub Actions/CI not run.
