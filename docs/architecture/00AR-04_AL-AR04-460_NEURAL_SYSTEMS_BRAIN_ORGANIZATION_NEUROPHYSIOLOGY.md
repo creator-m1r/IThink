@@ -210,6 +210,11 @@ Distinguish correlation, decoding, stimulation effect, lesion evidence, pharmaco
 
 Generate traceable biological explanations from molecular and synaptic mechanisms through circuits and organism behavior. Keep cognitive algorithms under AL-439–AL-448 and canonical state under AL-423; do not create a second digital brain.
 
+
+### AL460.36 — Reconcile biological neural mechanisms with evidence and cognitive boundaries
+
+Construct a provenance-preserving explanation from molecular and synaptic events through cells, circuits, neural systems and organism behavior. Explicitly identify what is measured, inferred, modeled or hypothesized; preserve competing mechanisms and uncertainty; and keep digital cognitive operations under their existing AL owners rather than equating biological neural activity with software cognition.
+
 ## 10. Acceptance boundary
 
 Structural completeness requires exactly 36 algorithms, 63 invariants, 10 read-only projections and 96 unique sequential scenarios in eight groups of twelve. All scenarios remain NOT_STARTED until actually executed. Documentation does not establish a validated brain model, consciousness, cognition, clinical capability or empirical result.
