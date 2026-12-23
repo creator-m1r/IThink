@@ -1096,4 +1096,4 @@ EXP-201 defines 72 scenarios and is NOT_STARTED. The human-approval test uses a 
 
 Added read-only `Analysis/ReviewPlanCatalogService.php`. It enumerates bounded exact-version metadata from the existing Memory Core, fetches every exact revision, independently verifies canonical body hashes and delegates full plan-envelope verification to `ReviewPlanPersistenceService::readExact`. It groups record histories, detects unexpected later revisions against the immutable version-one contract, and reports truncation explicitly. It does not choose a canonical head, mutate records, request approval, dispatch review, or change scientific truth.
 
-Focused test authored: `tests/al272_79_review_plan_catalog.php` (17 assertions; NOT_RUN). EXP-203 contains 17 scenarios (NOT_STARTED). PHP lint/tests NOT_RUN; GitHub Actions/CI NOT_INVOKED.
+Focused test authored: `tests/al272_79_review_plan_catalog.php` (18 assertions; NOT_RUN). EXP-203 contains 18 scenarios (NOT_STARTED). PHP lint/tests NOT_RUN; GitHub Actions/CI NOT_INVOKED.
