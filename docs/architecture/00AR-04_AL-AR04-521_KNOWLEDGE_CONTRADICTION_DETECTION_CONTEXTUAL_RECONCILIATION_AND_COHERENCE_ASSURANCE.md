@@ -352,3 +352,8 @@ AL-523 supplies scope-rich temporal records to AL-521 when observations, event o
 ## AL-524 interface — information acquisition for contradiction resolution
 
 AL-521 exposes unresolved contradiction episodes, missing context dimensions and candidate discriminating evidence needs. AL-524 compares permissible acquisition options and their expected value, source dependence and cost, then routes new material back to AL-521/512/520. Attention priority does not adjudicate which assertion is true.
+
+
+## AL-525 interface — conflicting memories and revision history
+
+AL-525 preserves conflicting memory traces, their contexts and version history and routes contradiction episodes to AL-521. Retrieval ranking or consolidation cannot resolve a contradiction by frequency, recency or fluency. AL-521 retains contextual reconciliation and four-valued contradiction semantics.
