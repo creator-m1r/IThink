@@ -764,3 +764,7 @@ README roadmap registration
 
 ## AL-AR04-578 — Unified Cognitive Identity and Autobiographical Continuity
 - [AL-AR04-578 — идентичность, автобиографическая непрерывность и продольная согласованность](docs/architecture/00AR-04_AL-AR04-578_UNIFIED_COGNITIVE_IDENTITY_AUTOBIOGRAPHICAL_CONTINUITY_LONGITUDINAL_SELF_CONSISTENCY.md) — 40 процедур, 275 инвариантов, 15 read-only views, EXP-578 (120 сценариев, все NOT_STARTED), Research 166 (28 источников). L1 documentary specification; depends on AL-577.
+
+
+## AL-AR04-579 — Unified Cognitive Temporal Reasoning
+- [AL-AR04-579 — временное мышление, интеграция прошлого, настоящего и будущего](docs/architecture/00AR-04_AL-AR04-579_UNIFIED_COGNITIVE_TEMPORAL_REASONING_PAST_PRESENT_FUTURE_INTEGRATION_PROSPECTIVE_CONTINUITY.md) — 40 процедур, 275 инвариантов, 15 read-only views, EXP-579 (120 сценариев, все NOT_STARTED), Research 167 (28 источников). L1 documentary specification; depends on AL-578.
