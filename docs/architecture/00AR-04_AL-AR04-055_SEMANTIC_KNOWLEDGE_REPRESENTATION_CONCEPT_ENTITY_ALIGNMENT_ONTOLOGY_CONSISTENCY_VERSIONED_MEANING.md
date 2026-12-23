@@ -539,3 +539,8 @@ Entity resolution — задача принятия решения об иден
 - [W3C — SHACL](https://www.w3.org/TR/shacl/) — проверка RDF-графов по ограничениям формы.
 
 Это технические ориентиры, а не требование использовать только RDF/OWL/SKOS/SHACL. Конкретное хранилище выбирается по ограничениям IThink при сохранении идентификаторов, версионирования, provenance, проверяемости и переносимости.
+
+
+## AL-512 interface contract — reality correspondence qualification
+
+AL-055 remains owner of canonical semantic entities, concepts, typed relations, ontology consistency and versioned meaning. AL-512 consumes exact semantic type and ontology-version references to classify claim and target. It does not create an alternate concept/entity registry or silently redefine canonical terms.
