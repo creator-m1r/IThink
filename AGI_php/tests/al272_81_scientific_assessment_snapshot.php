@@ -28,7 +28,7 @@ $ref = [
     'revision_id' => 3,
 ];
 $hash = str_repeat('a', 64);
-$ref = [
+$ref2 = [
     'owner_id' => 'owner-two',
     'object_type' => 'derived_insight_dossier',
     'stable_id' => 'DID-AL27281-002',
