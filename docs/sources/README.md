@@ -381,3 +381,7 @@ Research index registration
 ## Research 201 — Claim-centric provenance trajectories and temporal ordering
 
 - [Research 201](201_CLAIM_CENTRIC_PROVENANCE_TRAJECTORIES_AND_TEMPORAL_ORDERING.md) — 10 W3C standards references; AL-AR04-613.
+
+## Research 202 — Distributed snapshot consistency, transaction isolation and versioned context assembly
+
+- [Research 202](202_DISTRIBUTED_SNAPSHOT_CONSISTENCY_TRANSACTION_ISOLATION_CONTEXT_ASSEMBLY.md) — 10 PostgreSQL, ACM/Lamport and W3C references on transaction snapshots, consistent cuts, causal ordering, RDF dataset querying and provenance; AL-AR04-614.
