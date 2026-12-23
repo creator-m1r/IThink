@@ -492,3 +492,8 @@ AL-527 may use scientific models to predict consequences, but AL-477 retains sci
 ## AL-528 interface — scientific validity of learning revisions
 
 AL-528 proposes scientific and mechanistic revisions with explicit evidence and scope; AL-477 retains scientific reasoning, mechanism validity and theory-change governance. Findings from human learning and neural plasticity research motivate design hypotheses but do not establish an artificial mind's learning mechanism.
+
+
+## AL-528 interface — scientific validity of learning revisions
+
+AL-528 proposes scientific and mechanistic revisions with explicit evidence and scope; AL-477 retains scientific reasoning, mechanism validity and theory-change governance. Findings from human learning and neural plasticity research motivate design hypotheses but do not establish an artificial mind's learning mechanism.
