@@ -282,3 +282,8 @@ AL-435 remains the sole owner of the integrated epistemic self-model, knowledge/
 ## AL-510 interface adoption — epistemic self-model synchronization
 
 AL-435 remains the owner of the integrated epistemic self-model and its knowledge/competence state coordination. AL-510 supplies references to approved and actually published claim/model revisions, their declared scope, unresolved conflicts and downstream limitations. AL-435 decides how these owner-confirmed states are reflected in the epistemic self-model. A proposed delta, prepared transaction or partial publication must not be represented as accepted knowledge or completed world-model evolution.
+
+
+## AL-510 interface adoption — discovery-to-world-model evolution
+
+AL-435 remains owner of the integrated epistemic self-model and its knowledge/competence state coordination. AL-510 supplies references to approved and actually published claim/model revisions, their declared scope, unresolved conflicts and downstream limitations. AL-435 decides how these owner-confirmed states are reflected in the epistemic self-model. A proposed delta, prepared transaction or partial publication must not be represented as accepted knowledge or completed world-model evolution.
