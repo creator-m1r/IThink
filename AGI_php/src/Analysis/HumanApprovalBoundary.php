@@ -21,9 +21,11 @@ final class HumanApprovalBoundary
         if(!is_string($obligation['obligation_id']??null)
             || !is_array($obligation['target_object_ref']??null)
             || !is_string($obligation['target_content_hash']??null)
+            || preg_match('/\\A[a-f0-9]{64}\\z/',$obligation['target_content_hash'])!==1
             || !is_string($obligation['review_type']??null)) {
             throw new InvalidArgumentException('AL27277_OBLIGATION_ENVELOPE_INVALID');
         }
+        $this->assertExactDossierRef($obligation['target_object_ref']);
         if(($obligation['status']??null)!=='ROUTE_PROPOSAL_READY') {
             return $this->denied('ROUTE_PROPOSAL_NOT_READY');
         }
@@ -37,9 +39,12 @@ final class HumanApprovalBoundary
             || ($verified['status']??null)!=='VERIFIED'
             || ($verified['decision']??null)!=='APPROVE'
             || ($verified['obligation_id']??null)!==$obligation['obligation_id']
-            || ($verified['target_object_ref']??null)!==$obligation['target_object_ref']
+            || !is_array($verified['target_object_ref']??null)
+            || !$this->sameExactRef($verified['target_object_ref'],$obligation['target_object_ref'])
             || ($verified['target_content_hash']??null)!==$obligation['target_content_hash']
             || ($verified['review_type']??null)!==$obligation['review_type']
+            || !is_string($verified['reviewer_ref']??null)
+            || trim($verified['reviewer_ref'])===''
             || !is_string($verified['approval_record_ref']??null)
             || trim($verified['approval_record_ref'])===''
             || !is_string($verified['signature_digest']??null)
@@ -55,6 +60,31 @@ final class HumanApprovalBoundary
             'canonical_promotion'=>'NOT_AUTHORIZED',
             'decision'=>'APPROVE',
         ];
+    }
+
+
+    /** @param array<string,mixed> $left @param array<string,mixed> $right */
+    private function sameExactRef(array $left,array $right):bool
+    {
+        try {
+            return ExactDependencyIndex::objectRefKey($left)===ExactDependencyIndex::objectRefKey($right)
+                && count($left)===4 && count($right)===4;
+        } catch(\Throwable) {
+            return false;
+        }
+    }
+
+    /** @param array<string,mixed> $ref */
+    private function assertExactDossierRef(array $ref):void
+    {
+        $fields=['owner_id','object_type','stable_id','revision_id'];
+        if(count($ref)!==4 || array_diff(array_keys($ref),$fields)!==[] || array_diff($fields,array_keys($ref))!==[]
+            || !is_string($ref['owner_id']??null) || trim($ref['owner_id'])===''
+            || ($ref['object_type']??null)!=='derived_insight_dossier'
+            || !is_string($ref['stable_id']??null) || trim($ref['stable_id'])===''
+            || !is_int($ref['revision_id']??null) || $ref['revision_id']<1) {
+            throw new InvalidArgumentException('AL27277_APPROVAL_TARGET_REF_INVALID');
+        }
     }
 
     private function denied(string $reason): array
