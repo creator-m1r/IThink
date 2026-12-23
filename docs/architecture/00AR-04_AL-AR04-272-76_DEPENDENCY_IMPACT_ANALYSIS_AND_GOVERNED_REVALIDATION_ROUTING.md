@@ -5,7 +5,7 @@
 **Version:** 1.0.0  
 **Date:** 2026-12-22  
 **Status:** architecture specification added to the existing draft branch  
-**Implementation:** PARTIAL — bounded historical manifest-version enumeration added to MemoryRepository; impact service and graph traversal NOT_IMPLEMENTED  
+**Implementation:** PARTIAL — bounded historical manifest-version enumeration and exact ObjectRef dependency index added; impact service and graph traversal NOT_IMPLEMENTED  
 **Fixtures:** NOT_STARTED  
 **Execution:** NOT_RUN
 
@@ -232,4 +232,4 @@ AL-272-76 does not decide truth, invalidate claims, revise DIDs, replace sources
 
 ## 12. Implementation and verification state
 
-Repository foundation partially implemented: MemoryRepository::listRecordVersionsByType() now provides bounded, deterministic, read-only enumeration of exact historical record versions filtered by record type and namespace. A focused repository test file has been authored. DependencyImpactAssessmentService, exact revision verification orchestration, derivation reachability, downstream DID traversal and full EXP-200 fixtures remain NOT_IMPLEMENTED. EXP-200 is NOT_STARTED. PHP lint/tests are NOT_RUN; the new repository test has NOT_RUN. GitHub Actions/CI are NOT_INVOKED.
+Repository foundation partially implemented: MemoryRepository::listRecordVersionsByType() provides bounded, deterministic, read-only enumeration of exact historical record versions filtered by record type and namespace. Analysis::ExactDependencyIndex builds a deterministic index keyed by the SHA-256 of the canonical four-field ObjectRef and independently rehashes each supplied manifest content before indexing. Hash-mismatched or structurally incomplete manifests are excluded and reported; duplicate exact manifest revisions and malformed ObjectRefs fail closed. Focused test files for enumeration and exact matching are authored. DependencyImpactAssessmentService, derivation reachability, downstream DID traversal and full EXP-200 fixtures remain NOT_IMPLEMENTED. EXP-200 is NOT_STARTED. PHP lint/tests are NOT_RUN; both focused test files have NOT_RUN. GitHub Actions/CI are NOT_INVOKED.
