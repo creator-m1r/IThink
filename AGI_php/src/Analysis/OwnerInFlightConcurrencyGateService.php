@@ -534,14 +534,52 @@ final class OwnerInFlightConcurrencyGateService
             || !is_string($record['content']['journal_head_hash'] ?? null)) {
             return false;
         }
-        $hash = hash('sha256', MemoryRepository::encodeCanonical($record['content']));
-        if (!hash_equals((string) ($record['content_hash'] ?? ''), $hash)) return false;
-        $event = $record['content']['last_event'] ?? null;
-        if (!is_array($event) || ($event['sequence'] ?? null) !== $record['content']['journal_sequence']
-            || ($event['event_hash'] ?? null) !== $record['content']['journal_head_hash']) return false;
-        $eventHash = $event['event_hash'];
-        unset($event['event_hash']);
-        return hash_equals($eventHash, hash('sha256', MemoryRepository::encodeCanonical($event)));
+
+        $versions = $this->memory->listRecordVersionsByType(self::RECORD_TYPE, self::NAMESPACE_PREFIX . $ownerId, 10000);
+        if (count($versions) < 1 || count($versions) >= 10000) return false;
+        $expectedSequence = 0;
+        $previousHash = str_repeat('0', 64);
+        $lastVersion = null;
+        foreach ($versions as $meta) {
+            if (($meta['record_id'] ?? null) !== $this->recordId($ownerId)
+                || ($meta['version_no'] ?? null) !== $expectedSequence + 1
+                || ($meta['current_version'] ?? null) !== ($record['current_version'] ?? null)) {
+                return false;
+            }
+            $version = $this->memory->getRecord($this->recordId($ownerId), (int) $meta['version_no']);
+            if ($version === null
+                || ($version['record_type'] ?? null) !== self::RECORD_TYPE
+                || ($version['namespace_key'] ?? null) !== self::NAMESPACE_PREFIX . $ownerId) {
+                return false;
+            }
+            $contentHash = hash('sha256', MemoryRepository::encodeCanonical($version['content']));
+            if (!hash_equals((string) ($meta['content_hash'] ?? ''), $contentHash)
+                || !hash_equals((string) ($version['content_hash'] ?? ''), $contentHash)) {
+                return false;
+            }
+            $event = $version['content']['last_event'] ?? null;
+            if (!is_array($event)
+                || ($event['sequence'] ?? null) !== $expectedSequence + 1
+                || ($event['previous_hash'] ?? null) !== $previousHash
+                || ($event['event_id'] ?? null) !== 'OIGE-' . hash('sha256', $ownerId . ':' . ($expectedSequence + 1))) {
+                return false;
+            }
+            $eventHash = $event['event_hash'] ?? null;
+            if (!is_string($eventHash)) return false;
+            unset($event['event_hash']);
+            $calculatedEventHash = hash('sha256', MemoryRepository::encodeCanonical($event));
+            if (!hash_equals($eventHash, $calculatedEventHash)
+                || !hash_equals((string) ($version['content']['journal_head_hash'] ?? ''), $eventHash)
+                || ($version['content']['journal_sequence'] ?? null) !== $expectedSequence + 1) {
+                return false;
+            }
+            $previousHash = $eventHash;
+            $expectedSequence++;
+            $lastVersion = $version;
+        }
+        return $lastVersion !== null
+            && ($lastVersion['content_hash'] ?? null) === ($record['content_hash'] ?? null)
+            && ($lastVersion['current_version'] ?? null) === ($record['current_version'] ?? null);
     }
 
     private function isAllowedTransition(string $from, string $to): bool
