@@ -545,3 +545,59 @@
 - New evidence causes dependency-aware revision without erasing history.
 - Explanations are auditable and do not expose hidden chain-of-thought.
 - No runtime completion is claimed from documentary specification.
+
+### EXP-540-077
+
+- **Status:** NOT_STARTED
+- **Purpose:** Verify unavailable verifier is reported as unavailable rather than passed.
+- **Evidence:** task record, immutable evidence snapshot, argument graph, rule/model versions, owner decision, execution trace and independent review.
+- **Failure condition:** false verification status, silent rule-version mixing, collapsed disagreement, missing reproducibility data, incomplete result presented as final or stale evidence reused after revocation.
+
+### EXP-540-078
+
+- **Status:** NOT_STARTED
+- **Purpose:** Verify rule version changes produce a new reasoning artifact version.
+- **Evidence:** task record, immutable evidence snapshot, argument graph, rule/model versions, owner decision, execution trace and independent review.
+- **Failure condition:** false verification status, silent rule-version mixing, collapsed disagreement, missing reproducibility data, incomplete result presented as final or stale evidence reused after revocation.
+
+### EXP-540-079
+
+- **Status:** NOT_STARTED
+- **Purpose:** Verify conflicting reviewer assessments remain visible.
+- **Evidence:** task record, immutable evidence snapshot, argument graph, rule/model versions, owner decision, execution trace and independent review.
+- **Failure condition:** false verification status, silent rule-version mixing, collapsed disagreement, missing reproducibility data, incomplete result presented as final or stale evidence reused after revocation.
+
+### EXP-540-080
+
+- **Status:** NOT_STARTED
+- **Purpose:** Verify simulation seed and boundary conditions are retained.
+- **Evidence:** task record, immutable evidence snapshot, argument graph, rule/model versions, owner decision, execution trace and independent review.
+- **Failure condition:** false verification status, silent rule-version mixing, collapsed disagreement, missing reproducibility data, incomplete result presented as final or stale evidence reused after revocation.
+
+### EXP-540-081
+
+- **Status:** NOT_STARTED
+- **Purpose:** Verify partial reasoning is labeled incomplete after budget exhaustion.
+- **Evidence:** task record, immutable evidence snapshot, argument graph, rule/model versions, owner decision, execution trace and independent review.
+- **Failure condition:** false verification status, silent rule-version mixing, collapsed disagreement, missing reproducibility data, incomplete result presented as final or stale evidence reused after revocation.
+
+### EXP-540-082
+
+- **Status:** NOT_STARTED
+- **Purpose:** Verify source-owner revocation prevents reuse of a stale derived claim.
+- **Evidence:** task record, immutable evidence snapshot, argument graph, rule/model versions, owner decision, execution trace and independent review.
+- **Failure condition:** false verification status, silent rule-version mixing, collapsed disagreement, missing reproducibility data, incomplete result presented as final or stale evidence reused after revocation.
+
+### EXP-540-083
+
+- **Status:** NOT_STARTED
+- **Purpose:** Verify recommendation utility cannot inflate factual evidence strength.
+- **Evidence:** task record, immutable evidence snapshot, argument graph, rule/model versions, owner decision, execution trace and independent review.
+- **Failure condition:** false verification status, silent rule-version mixing, collapsed disagreement, missing reproducibility data, incomplete result presented as final or stale evidence reused after revocation.
+
+### EXP-540-084
+
+- **Status:** NOT_STARTED
+- **Purpose:** Verify benchmark score is not presented as proof of general reasoning competence.
+- **Evidence:** task record, immutable evidence snapshot, argument graph, rule/model versions, owner decision, execution trace and independent review.
+- **Failure condition:** false verification status, silent rule-version mixing, collapsed disagreement, missing reproducibility data, incomplete result presented as final or stale evidence reused after revocation.
