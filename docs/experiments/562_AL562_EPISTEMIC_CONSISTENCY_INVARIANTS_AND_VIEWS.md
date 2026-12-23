@@ -480,3 +480,58 @@
 
 **V562_UNRESOLVED_CONFLICT_AUDIT — open disputes, dissent, residual uncertainty and reopening criteria**
 
+
+## Additional invariants — governance and interoperability
+
+**INV-562-225 — Operational governance:** Conflict resolution does not grant permission to execute a real-world action.
+
+**INV-562-226 — Operational governance:** A canonical owner cannot approve a change outside the owner's declared domain.
+
+**INV-562-227 — Operational governance:** Cross-domain claims retain separate owner decisions and scopes.
+
+**INV-562-228 — Operational governance:** Conflicting authority records are escalated rather than averaged.
+
+**INV-562-229 — Operational governance:** A policy update creates a new effective-time version.
+
+**INV-562-230 — Operational governance:** A historical policy remains available for audit after supersession.
+
+**INV-562-231 — Operational governance:** Emergency containment is recorded separately from epistemic resolution.
+
+**INV-562-232 — Operational governance:** A conflict case cannot authorize destructive deletion of source records.
+
+**INV-562-233 — Operational governance:** Owner review records both decision and decision rationale.
+
+**INV-562-234 — Operational governance:** Delegated authority includes its scope and expiry.
+
+**INV-562-235 — Operational governance:** A revoked authority cannot approve a later revision.
+
+**INV-562-236 — Operational governance:** A resolution proposal cannot alter its own approval criteria.
+
+**INV-562-237 — Operational governance:** External reviewers receive only evidence permitted by access policy.
+
+**INV-562-238 — Epistemic lifecycle and interoperability:** Claim translation between logic profiles records semantic loss or non-equivalence.
+
+**INV-562-239 — Epistemic lifecycle and interoperability:** A consistency profile identifies its exact claim-set snapshot.
+
+**INV-562-240 — Epistemic lifecycle and interoperability:** Partial consistency checks never imply global consistency.
+
+**INV-562-241 — Epistemic lifecycle and interoperability:** Consistency results state the domain and query scope checked.
+
+**INV-562-242 — Epistemic lifecycle and interoperability:** A new claim invalidates only profiles whose dependencies include it.
+
+**INV-562-243 — Epistemic lifecycle and interoperability:** A profile with missing dependencies is marked incomplete.
+
+**INV-562-244 — Epistemic lifecycle and interoperability:** A claim may be supported in one context and refuted in another.
+
+**INV-562-245 — Epistemic lifecycle and interoperability:** Conflicting epistemic statuses are not collapsed into a single scalar.
+
+**INV-562-246 — Epistemic lifecycle and interoperability:** A superseded claim remains queryable as historical knowledge.
+
+**INV-562-247 — Epistemic lifecycle and interoperability:** An unresolved claim is excluded from unsupported definitive summaries.
+
+**INV-562-248 — Epistemic lifecycle and interoperability:** A summary preserves material dissent and uncertainty.
+
+**INV-562-249 — Epistemic lifecycle and interoperability:** A claim's confidence is not copied unchanged after scope modification.
+
+**INV-562-250 — Epistemic lifecycle and interoperability:** A reopened case links to the prior closure and new evidence.
+
