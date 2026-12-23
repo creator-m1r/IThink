@@ -592,3 +592,8 @@ README roadmap registration
 ## AL-AR04-528 — Learning from Experience, Error Analysis and Adaptive Knowledge Refinement
 
 - [AL-AR04-528 — обучение на опыте, анализ ошибок и управляемое уточнение знаний](docs/architecture/00AR-04_AL-AR04-528_LEARNING_FROM_EXPERIENCE_ERROR_ANALYSIS_AND_ADAPTIVE_KNOWLEDGE_REFINEMENT.md) — 36 процедур, 220 инвариантов, 8 read-only views, EXP-528 (78 сценариев), Research 116 (12 источников); experience capture, discrepancy qualification, cognitive-pipeline error localization, competing root-cause hypotheses, causal attribution boundaries, candidate lessons, regression/transfer validation, stability-plasticity governance, approved knowledge revisions, monitoring and rollback. L1 documentary specification; all scenarios NOT_STARTED; depends on unmerged AL-527.
+
+
+## AL-AR04-529 — Skill Acquisition, Procedural Competence and Knowledge Transfer
+
+- [AL-AR04-529 — приобретение навыков, процедурная компетентность и перенос знаний](docs/architecture/00AR-04_AL-AR04-529_SKILL_ACQUISITION_PROCEDURAL_COMPETENCE_AND_KNOWLEDGE_TRANSFER.md) — 36 процедур, 250 инвариантов, 8 read-only views, EXP-529 (72 сценария), Research 117 (12 источников); skill ontology, competency contracts, declarative-to-procedural learning, practice curriculum, skill composition, multidimensional competence assessment, near/far/negative transfer, retention, drift and lifecycle governance. L1 documentary specification; all scenarios NOT_STARTED; depends on unmerged AL-528. Existing Rita competence artifacts are referenced as prior work and are not rewritten.
