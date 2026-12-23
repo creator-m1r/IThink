@@ -144,7 +144,7 @@ Each procedure records purpose, inputs, operations, output, failure/recovery and
 
 ### AL603.01 — Establish argument case identity
 
-**Purpose:** Establish the establish argument case identity part of a bounded argument case without changing the canonical meaning or status of its inputs.
+**Purpose:** Define the bounded representation, required state and safe handoff for establish argument case identity, while preserving canonical meaning and owner authority.
 
 **Inputs:** Request, purpose, argument ID, revision, owner and correlation references.
 
@@ -158,7 +158,7 @@ Each procedure records purpose, inputs, operations, output, failure/recovery and
 
 ### AL603.02 — Bind target claim and proposition
 
-**Purpose:** Establish the bind target claim and proposition part of a bounded argument case without changing the canonical meaning or status of its inputs.
+**Purpose:** Define the bounded representation, required state and safe handoff for bind target claim and proposition, while preserving canonical meaning and owner authority.
 
 **Inputs:** Claim reference, semantic proposition, claim revision, target and context.
 
@@ -172,7 +172,7 @@ Each procedure records purpose, inputs, operations, output, failure/recovery and
 
 ### AL603.03 — Declare argument purpose and decision context
 
-**Purpose:** Establish the declare argument purpose and decision context part of a bounded argument case without changing the canonical meaning or status of its inputs.
+**Purpose:** Define the bounded representation, required state and safe handoff for declare argument purpose and decision context, while preserving canonical meaning and owner authority.
 
 **Inputs:** Question, intended use, audience, decision context and consequence class.
 
@@ -186,7 +186,7 @@ Each procedure records purpose, inputs, operations, output, failure/recovery and
 
 ### AL603.04 — Declare scope and applicability
 
-**Purpose:** Establish the declare scope and applicability part of a bounded argument case without changing the canonical meaning or status of its inputs.
+**Purpose:** Define the bounded representation, required state and safe handoff for declare scope and applicability, while preserving canonical meaning and owner authority.
 
 **Inputs:** Population, domain, time, environment, assumptions, exclusions and intended use.
 
@@ -200,7 +200,7 @@ Each procedure records purpose, inputs, operations, output, failure/recovery and
 
 ### AL603.05 — Decompose conclusion into claims
 
-**Purpose:** Establish the decompose conclusion into claims part of a bounded argument case without changing the canonical meaning or status of its inputs.
+**Purpose:** Define the bounded representation, required state and safe handoff for decompose conclusion into claims, while preserving canonical meaning and owner authority.
 
 **Inputs:** Target proposition, subclaims, definitions and granularity rules.
 
@@ -214,7 +214,7 @@ Each procedure records purpose, inputs, operations, output, failure/recovery and
 
 ### AL603.06 — Register premises and source bindings
 
-**Purpose:** Establish the register premises and source bindings part of a bounded argument case without changing the canonical meaning or status of its inputs.
+**Purpose:** Define the bounded representation, required state and safe handoff for register premises and source bindings, while preserving canonical meaning and owner authority.
 
 **Inputs:** Premise propositions, evidence references, source revisions and provenance.
 
@@ -228,7 +228,7 @@ Each procedure records purpose, inputs, operations, output, failure/recovery and
 
 ### AL603.07 — Classify premise role
 
-**Purpose:** Establish the classify premise role part of a bounded argument case without changing the canonical meaning or status of its inputs.
+**Purpose:** Define the bounded representation, required state and safe handoff for classify premise role, while preserving canonical meaning and owner authority.
 
 **Inputs:** Premise, observation, definition, assumption, rule, value premise or contextual condition.
 
@@ -242,7 +242,7 @@ Each procedure records purpose, inputs, operations, output, failure/recovery and
 
 ### AL603.08 — Represent inference warrant
 
-**Purpose:** Establish the represent inference warrant part of a bounded argument case without changing the canonical meaning or status of its inputs.
+**Purpose:** Define the bounded representation, required state and safe handoff for represent inference warrant, while preserving canonical meaning and owner authority.
 
 **Inputs:** Premise-to-conclusion transition, rule reference, context and domain.
 
@@ -256,7 +256,7 @@ Each procedure records purpose, inputs, operations, output, failure/recovery and
 
 ### AL603.09 — Register backing for warrants
 
-**Purpose:** Establish the register backing for warrants part of a bounded argument case without changing the canonical meaning or status of its inputs.
+**Purpose:** Define the bounded representation, required state and safe handoff for register backing for warrants, while preserving canonical meaning and owner authority.
 
 **Inputs:** Warrant source, theory, rule authority, domain and revision.
 
@@ -270,7 +270,7 @@ Each procedure records purpose, inputs, operations, output, failure/recovery and
 
 ### AL603.10 — Represent qualifier and strength
 
-**Purpose:** Establish the represent qualifier and strength part of a bounded argument case without changing the canonical meaning or status of its inputs.
+**Purpose:** Define the bounded representation, required state and safe handoff for represent qualifier and strength, while preserving canonical meaning and owner authority.
 
 **Inputs:** Conclusion modality, quantifier, probability language and limitation references.
 
@@ -284,7 +284,7 @@ Each procedure records purpose, inputs, operations, output, failure/recovery and
 
 ### AL603.11 — Register explicit assumptions
 
-**Purpose:** Establish the register explicit assumptions part of a bounded argument case without changing the canonical meaning or status of its inputs.
+**Purpose:** Define the bounded representation, required state and safe handoff for register explicit assumptions, while preserving canonical meaning and owner authority.
 
 **Inputs:** Assumption text, origin, status, owner, dependencies and validity.
 
@@ -298,7 +298,7 @@ Each procedure records purpose, inputs, operations, output, failure/recovery and
 
 ### AL603.12 — Register defeaters and rebuttals
 
-**Purpose:** Establish the register defeaters and rebuttals part of a bounded argument case without changing the canonical meaning or status of its inputs.
+**Purpose:** Define the bounded representation, required state and safe handoff for register defeaters and rebuttals, while preserving canonical meaning and owner authority.
 
 **Inputs:** Potential exceptions, counterevidence, rebutting claims and source references.
 
@@ -312,7 +312,7 @@ Each procedure records purpose, inputs, operations, output, failure/recovery and
 
 ### AL603.13 — Separate rebutting from undercutting attacks
 
-**Purpose:** Establish the separate rebutting from undercutting attacks part of a bounded argument case without changing the canonical meaning or status of its inputs.
+**Purpose:** Define the bounded representation, required state and safe handoff for separate rebutting from undercutting attacks, while preserving canonical meaning and owner authority.
 
 **Inputs:** Argument graph, attack proposition, target node and attack rationale.
 
@@ -326,7 +326,7 @@ Each procedure records purpose, inputs, operations, output, failure/recovery and
 
 ### AL603.14 — Represent exceptions and boundary conditions
 
-**Purpose:** Establish the represent exceptions and boundary conditions part of a bounded argument case without changing the canonical meaning or status of its inputs.
+**Purpose:** Define the bounded representation, required state and safe handoff for represent exceptions and boundary conditions, while preserving canonical meaning and owner authority.
 
 **Inputs:** Rule, exception conditions, context facts and applicability evidence.
 
@@ -340,7 +340,7 @@ Each procedure records purpose, inputs, operations, output, failure/recovery and
 
 ### AL603.15 — Evaluate applicability of defeasible rule
 
-**Purpose:** Establish the evaluate applicability of defeasible rule part of a bounded argument case without changing the canonical meaning or status of its inputs.
+**Purpose:** Define the bounded representation, required state and safe handoff for evaluate applicability of defeasible rule, while preserving canonical meaning and owner authority.
 
 **Inputs:** Rule revision, case facts, context, exceptions and priority references.
 
@@ -354,7 +354,7 @@ Each procedure records purpose, inputs, operations, output, failure/recovery and
 
 ### AL603.16 — Represent argumentation scheme
 
-**Purpose:** Establish the represent argumentation scheme part of a bounded argument case without changing the canonical meaning or status of its inputs.
+**Purpose:** Define the bounded representation, required state and safe handoff for represent argumentation scheme, while preserving canonical meaning and owner authority.
 
 **Inputs:** Scheme identifier, premises, conclusion pattern, critical questions and domain.
 
@@ -368,7 +368,7 @@ Each procedure records purpose, inputs, operations, output, failure/recovery and
 
 ### AL603.17 — Generate critical questions
 
-**Purpose:** Establish the generate critical questions part of a bounded argument case without changing the canonical meaning or status of its inputs.
+**Purpose:** Define the bounded representation, required state and safe handoff for generate critical questions, while preserving canonical meaning and owner authority.
 
 **Inputs:** Scheme, purpose, scope, premises, warrant and domain context.
 
@@ -382,7 +382,7 @@ Each procedure records purpose, inputs, operations, output, failure/recovery and
 
 ### AL603.18 — Assess premise acceptability
 
-**Purpose:** Establish the assess premise acceptability part of a bounded argument case without changing the canonical meaning or status of its inputs.
+**Purpose:** Define the bounded representation, required state and safe handoff for assess premise acceptability, while preserving canonical meaning and owner authority.
 
 **Inputs:** Premise register and canonical epistemic/evidence statuses.
 
@@ -396,7 +396,7 @@ Each procedure records purpose, inputs, operations, output, failure/recovery and
 
 ### AL603.19 — Assess premise relevance
 
-**Purpose:** Establish the assess premise relevance part of a bounded argument case without changing the canonical meaning or status of its inputs.
+**Purpose:** Define the bounded representation, required state and safe handoff for assess premise relevance, while preserving canonical meaning and owner authority.
 
 **Inputs:** Premise, conclusion, warrant and scope.
 
@@ -410,7 +410,7 @@ Each procedure records purpose, inputs, operations, output, failure/recovery and
 
 ### AL603.20 — Assess inferential sufficiency
 
-**Purpose:** Establish the assess inferential sufficiency part of a bounded argument case without changing the canonical meaning or status of its inputs.
+**Purpose:** Define the bounded representation, required state and safe handoff for assess inferential sufficiency, while preserving canonical meaning and owner authority.
 
 **Inputs:** Premise set, warrant, burden contract and required criteria.
 
@@ -424,7 +424,7 @@ Each procedure records purpose, inputs, operations, output, failure/recovery and
 
 ### AL603.21 — Distinguish necessary and sufficient conditions
 
-**Purpose:** Establish the distinguish necessary and sufficient conditions part of a bounded argument case without changing the canonical meaning or status of its inputs.
+**Purpose:** Define the bounded representation, required state and safe handoff for distinguish necessary and sufficient conditions, while preserving canonical meaning and owner authority.
 
 **Inputs:** Claim structure, condition relations and formal owner receipts.
 
@@ -438,7 +438,7 @@ Each procedure records purpose, inputs, operations, output, failure/recovery and
 
 ### AL603.22 — Detect hidden premises
 
-**Purpose:** Establish the detect hidden premises part of a bounded argument case without changing the canonical meaning or status of its inputs.
+**Purpose:** Define the bounded representation, required state and safe handoff for detect hidden premises, while preserving canonical meaning and owner authority.
 
 **Inputs:** Argument transitions, domain conventions, background assumptions and omitted qualifiers.
 
@@ -452,7 +452,7 @@ Each procedure records purpose, inputs, operations, output, failure/recovery and
 
 ### AL603.23 — Check circular support
 
-**Purpose:** Establish the check circular support part of a bounded argument case without changing the canonical meaning or status of its inputs.
+**Purpose:** Define the bounded representation, required state and safe handoff for check circular support, while preserving canonical meaning and owner authority.
 
 **Inputs:** Support relations, premise ancestry, warrant and conclusion identity.
 
@@ -466,7 +466,7 @@ Each procedure records purpose, inputs, operations, output, failure/recovery and
 
 ### AL603.24 — Check equivocation and semantic drift
 
-**Purpose:** Establish the check equivocation and semantic drift part of a bounded argument case without changing the canonical meaning or status of its inputs.
+**Purpose:** Define the bounded representation, required state and safe handoff for check equivocation and semantic drift, while preserving canonical meaning and owner authority.
 
 **Inputs:** Term occurrences, definitions, context branches and proposition revisions.
 
@@ -480,7 +480,7 @@ Each procedure records purpose, inputs, operations, output, failure/recovery and
 
 ### AL603.25 — Check quantifier and modality preservation
 
-**Purpose:** Establish the check quantifier and modality preservation part of a bounded argument case without changing the canonical meaning or status of its inputs.
+**Purpose:** Define the bounded representation, required state and safe handoff for check quantifier and modality preservation, while preserving canonical meaning and owner authority.
 
 **Inputs:** Universal/existential claims, modal terms, temporal qualifiers and source language.
 
@@ -494,7 +494,7 @@ Each procedure records purpose, inputs, operations, output, failure/recovery and
 
 ### AL603.26 — Check causal versus correlational reasoning
 
-**Purpose:** Establish the check causal versus correlational reasoning part of a bounded argument case without changing the canonical meaning or status of its inputs.
+**Purpose:** Define the bounded representation, required state and safe handoff for check causal versus correlational reasoning, while preserving canonical meaning and owner authority.
 
 **Inputs:** Causal claim, observational evidence, design and confounder references.
 
@@ -508,7 +508,7 @@ Each procedure records purpose, inputs, operations, output, failure/recovery and
 
 ### AL603.27 — Check analogical argument boundaries
 
-**Purpose:** Establish the check analogical argument boundaries part of a bounded argument case without changing the canonical meaning or status of its inputs.
+**Purpose:** Define the bounded representation, required state and safe handoff for check analogical argument boundaries, while preserving canonical meaning and owner authority.
 
 **Inputs:** Source domain, target domain, mapped relations, similarities and disanalogies.
 
@@ -522,7 +522,7 @@ Each procedure records purpose, inputs, operations, output, failure/recovery and
 
 ### AL603.28 — Check argument from authority
 
-**Purpose:** Establish the check argument from authority part of a bounded argument case without changing the canonical meaning or status of its inputs.
+**Purpose:** Define the bounded representation, required state and safe handoff for check argument from authority, while preserving canonical meaning and owner authority.
 
 **Inputs:** Authority identity, competence scope, statement, source and conflicts.
 
@@ -536,7 +536,7 @@ Each procedure records purpose, inputs, operations, output, failure/recovery and
 
 ### AL603.29 — Check statistical and inductive support boundaries
 
-**Purpose:** Establish the check statistical and inductive support boundaries part of a bounded argument case without changing the canonical meaning or status of its inputs.
+**Purpose:** Define the bounded representation, required state and safe handoff for check statistical and inductive support boundaries, while preserving canonical meaning and owner authority.
 
 **Inputs:** Sample, population, design, uncertainty and inference claim.
 
@@ -550,7 +550,7 @@ Each procedure records purpose, inputs, operations, output, failure/recovery and
 
 ### AL603.30 — Check explanatory argument alternatives
 
-**Purpose:** Establish the check explanatory argument alternatives part of a bounded argument case without changing the canonical meaning or status of its inputs.
+**Purpose:** Define the bounded representation, required state and safe handoff for check explanatory argument alternatives, while preserving canonical meaning and owner authority.
 
 **Inputs:** Explanandum, candidate explanations, observations, predictions and alternatives.
 
@@ -564,7 +564,7 @@ Each procedure records purpose, inputs, operations, output, failure/recovery and
 
 ### AL603.31 — Model burden of justification
 
-**Purpose:** Establish the model burden of justification part of a bounded argument case without changing the canonical meaning or status of its inputs.
+**Purpose:** Define the bounded representation, required state and safe handoff for model burden of justification, while preserving canonical meaning and owner authority.
 
 **Inputs:** Argument purpose, decision stakes, roles, governing policy and standard.
 
@@ -578,7 +578,7 @@ Each procedure records purpose, inputs, operations, output, failure/recovery and
 
 ### AL603.32 — Represent opposing arguments symmetrically
 
-**Purpose:** Establish the represent opposing arguments symmetrically part of a bounded argument case without changing the canonical meaning or status of its inputs.
+**Purpose:** Define the bounded representation, required state and safe handoff for represent opposing arguments symmetrically, while preserving canonical meaning and owner authority.
 
 **Inputs:** Argument case, opposing positions, premises and scope.
 
@@ -592,7 +592,7 @@ Each procedure records purpose, inputs, operations, output, failure/recovery and
 
 ### AL603.33 — Compare competing arguments without winner scoring
 
-**Purpose:** Establish the compare competing arguments without winner scoring part of a bounded argument case without changing the canonical meaning or status of its inputs.
+**Purpose:** Define the bounded representation, required state and safe handoff for compare competing arguments without winner scoring, while preserving canonical meaning and owner authority.
 
 **Inputs:** Support, attacks, scope, unresolved questions and criteria.
 
@@ -606,7 +606,7 @@ Each procedure records purpose, inputs, operations, output, failure/recovery and
 
 ### AL603.34 — Track rebuttal lifecycle
 
-**Purpose:** Establish the track rebuttal lifecycle part of a bounded argument case without changing the canonical meaning or status of its inputs.
+**Purpose:** Define the bounded representation, required state and safe handoff for track rebuttal lifecycle, while preserving canonical meaning and owner authority.
 
 **Inputs:** Defeater, response, evidence revision, owner status and time.
 
@@ -620,7 +620,7 @@ Each procedure records purpose, inputs, operations, output, failure/recovery and
 
 ### AL603.35 — Perform defeasible withdrawal propagation
 
-**Purpose:** Establish the perform defeasible withdrawal propagation part of a bounded argument case without changing the canonical meaning or status of its inputs.
+**Purpose:** Define the bounded representation, required state and safe handoff for perform defeasible withdrawal propagation, while preserving canonical meaning and owner authority.
 
 **Inputs:** Withdrawn premise/rule, dependency references and affected arguments.
 
@@ -634,7 +634,7 @@ Each procedure records purpose, inputs, operations, output, failure/recovery and
 
 ### AL603.36 — Preserve multiple admissible explanations
 
-**Purpose:** Establish the preserve multiple admissible explanations part of a bounded argument case without changing the canonical meaning or status of its inputs.
+**Purpose:** Define the bounded representation, required state and safe handoff for preserve multiple admissible explanations, while preserving canonical meaning and owner authority.
 
 **Inputs:** Competing argument cases, unresolved attacks and context partitions.
 
@@ -648,7 +648,7 @@ Each procedure records purpose, inputs, operations, output, failure/recovery and
 
 ### AL603.37 — Explain conclusion lineage
 
-**Purpose:** Establish the explain conclusion lineage part of a bounded argument case without changing the canonical meaning or status of its inputs.
+**Purpose:** Define the bounded representation, required state and safe handoff for explain conclusion lineage, while preserving canonical meaning and owner authority.
 
 **Inputs:** Conclusion, premise paths, warrant, backing, attacks and revision history.
 
@@ -662,7 +662,7 @@ Each procedure records purpose, inputs, operations, output, failure/recovery and
 
 ### AL603.38 — Create downstream justification packet
 
-**Purpose:** Establish the create downstream justification packet part of a bounded argument case without changing the canonical meaning or status of its inputs.
+**Purpose:** Define the bounded representation, required state and safe handoff for create downstream justification packet, while preserving canonical meaning and owner authority.
 
 **Inputs:** Argument case, owner receipts, unresolved frontier, purpose and access policy.
 
@@ -676,7 +676,7 @@ Each procedure records purpose, inputs, operations, output, failure/recovery and
 
 ### AL603.39 — Revise argument after changed inputs
 
-**Purpose:** Establish the revise argument after changed inputs part of a bounded argument case without changing the canonical meaning or status of its inputs.
+**Purpose:** Define the bounded representation, required state and safe handoff for revise argument after changed inputs, while preserving canonical meaning and owner authority.
 
 **Inputs:** Changed claim, premise, warrant, rule, scope, evidence or owner receipt.
 
@@ -690,7 +690,7 @@ Each procedure records purpose, inputs, operations, output, failure/recovery and
 
 ### AL603.40 — Close or suspend argument case
 
-**Purpose:** Establish the close or suspend argument case part of a bounded argument case without changing the canonical meaning or status of its inputs.
+**Purpose:** Define the bounded representation, required state and safe handoff for close or suspend argument case, while preserving canonical meaning and owner authority.
 
 **Inputs:** Purpose completion, unresolved attacks, burden, owner receipts and unknown frontier.
 
