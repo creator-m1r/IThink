@@ -83,3 +83,5 @@
 - [39_CROSS_OWNER_CLAIM_LINEAGE_EPISTEMIC_STATUS_AND_RESEARCH_OBJECT_INTEROPERABILITY.md](39_CROSS_OWNER_CLAIM_LINEAGE_EPISTEMIC_STATUS_AND_RESEARCH_OBJECT_INTEROPERABILITY.md) — сквозная непрерывность provenance, claim lineage и машинно-читаемая интероперабельность; AL-AR04-340.
 
 - [40_INTENT_PRESERVATION_INSTRUCTION_FOLLOWING_AND_MULTITURN_DIALOGUE_COVERAGE.md](40_INTENT_PRESERVATION_INSTRUCTION_FOLLOWING_AND_MULTITURN_DIALOGUE_COVERAGE.md) — сохранение пользовательского намерения, проверяемое выполнение инструкций и структурные зависимости многоходового диалога; AL-AR04-341.
+
+- [41_COGNITIVE_LOAD_ELEMENT_INTERACTIVITY_AND_WORKLOAD_MEASUREMENT.md](41_COGNITIVE_LOAD_ELEMENT_INTERACTIVITY_AND_WORKLOAD_MEASUREMENT.md) — элементная интерактивность, многомерная когнитивная нагрузка, task complexity и ограничения измерения; AL-AR04-342.
