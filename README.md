@@ -1425,3 +1425,12 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Не создаёт curiosity engine, question manager, gap registry, EIG/VOI calculator, active-learning policy, experiment designer, search engine, source evaluator, acquisition executor, evidence store, belief updater или approval gate. Переиспользует AL-234/272-63/040/096/039/353/363/355/359/130/131.
 - Research 63: `docs/sources/63_ACTIVE_DATA_SELECTION_BAYESIAN_EXPERIMENTAL_DESIGN_AND_DECISION_RELEVANT_INFORMATION.md`.
 - EXP-277: 84 scenarios, NOT_STARTED. Owner review, implementation, fixtures, tests and independent validation не выполнены. Runtime API/schema inspection remains partial. GitHub Actions/CI не запускались.
+
+## AL-AR04-365 — Cross-Context Knowledge Transfer Fidelity Audit
+
+- Спецификация: `docs/architecture/00AR-04_AL-AR04-365_CROSS_CONTEXT_KNOWLEDGE_TRANSFER_FIDELITY_AUDIT.md`.
+- 36 алгоритмов AL365.01–AL365.36; 44 инварианта INV365-01–INV365-44; 10 transient read-only projections; EXP-278 содержит 84 сценария T278-001–T278-084.
+- AL-365 проверяет перенос знаний из source context в target context: семантическое и структурное соответствие, границы применимости, единицы/системы координат, причинные предпосылки, адаптацию процедур, целевые свидетельства и negative transfer.
+- Не создаёт второй knowledge graph, registry, analogy retrieval/mapping engine, abstraction learner, transfer-learning trainer, causal engine, evidence store, belief updater, skill executor или approval gate. Только read-only audit; неизвестные схемы направляются владельцам подсистем.
+- Research 64: `docs/sources/64_ANALOGICAL_REASONING_CROSS_DOMAIN_TRANSFER_STRUCTURAL_ALIGNMENT_AND_NEGATIVE_TRANSFER.md`.
+- EXP-278: 84 scenarios, NOT_STARTED. Owner review, implementation, fixtures, tests and independent validation не выполнены. Runtime API/schema inspection PARTIAL. GitHub Actions/CI не запускались.
