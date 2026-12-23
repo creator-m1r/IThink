@@ -720,3 +720,16 @@ No executable test engine, metrology integration, CAD/CAE solver, digital-twin r
 ## 15. Research basis
 
 Research 179 records the source map for model credibility, systems verification and validation, uncertainty, metrology, simulation and engineering lifecycle processes. Sources support specific methodological concepts; they do not prove that the IThink algorithms themselves are valid. See `docs/sources/179_ENGINEERING_VERIFICATION_VALIDATION_VIRTUAL_PROTOTYPING_AND_METROLOGY.md`.
+
+
+### AL591.40 — Operational feedback, field monitoring and post-release revalidation
+
+**Purpose:** Preserve the evidence chain after a design enters controlled operation and detect when changing conditions invalidate earlier verification or validation claims.
+
+**Required inputs:** released configuration baseline; approved operating envelope; service-life assumptions; field observations; maintenance and inspection records; failure and near-miss reports; environmental and usage history; monitoring permissions and applicable privacy constraints.
+
+**Execution contract:** (1) bind each field record to the exact asset and configuration; (2) compare actual use and environment with the validated context; (3) detect drift, degradation, configuration substitutions and previously unmodeled regimes; (4) classify each observation as measurement, operator report, maintenance finding, anomaly or confirmed failure; (5) preserve raw records and uncertainty; (6) assess whether existing verification/validation evidence remains applicable; (7) identify reinspection, recalibration, revalidation or redesign needs; (8) route new findings to AL-589 where they constitute empirical research questions, to AL-590 for design revision and to AL-588 as candidate operational knowledge; (9) request owner review and any required AL-575 authorization before external action.
+
+**Failure and abstention:** Missing asset identity, untraceable field data, unauthorized telemetry, unclear privacy basis, unknown configuration or unassessed safety-critical drift blocks any claim that the released system remains validated.
+
+**Outputs:** versioned field-evidence package, operating-envelope comparison, drift and degradation findings, revalidation triggers, candidate lessons and explicit unresolved risks.
