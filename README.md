@@ -717,3 +717,13 @@ AL-272-77 partially implements proposal-only review routing from exact, hash-ver
 - `AGI_php/tests/al272_81_scientific_assessment_snapshot.php` — 34 авторских утверждения, NOT_RUN.
 
 Реализация использует существующий Memory Core без новых таблиц и миграций. Сохраняются ObjectRef и хеши DID, а не дублируются тела внешних досье. Точная историческая ревизия читается без fallback на latest. Верификация снимка не означает научную валидацию или аутентификацию издателя. PHP lint/tests NOT_RUN; CI NOT_INVOKED.
+
+
+## AL-272-82 — Каталог снимков научных оценок
+
+- Архитектура: docs/architecture/00AR-04_AL-AR04-272-82_SCIENTIFIC_ASSESSMENT_SNAPSHOT_CATALOG.md
+- EXP-206: docs/experiments/206_AL272_82_SCIENTIFIC_ASSESSMENT_SNAPSHOT_CATALOG_VALIDATION_PLAN.md — 36 сценариев, NOT_STARTED.
+- Каталог: AGI_php/src/Analysis/ScientificAssessmentSnapshotCatalogService.php
+- Проверочный набор: AGI_php/tests/al272_82_scientific_assessment_snapshot_catalog.php — 36 авторских утверждений, NOT_RUN.
+
+Каталог выполняет точное перечисление ревизий Memory Core, независимую проверку хешей и снимков AL-272-81, формирует компактный индекс DID/манифестов/алгоритмических артефактов и явно отмечает нарушения истории неизменяемости. Не выбирает каноническую научную оценку, не разрешает внешние DID на latest и не изменяет научную истину. PHP lint/tests NOT_RUN; CI NOT_INVOKED.
