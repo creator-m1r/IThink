@@ -332,3 +332,8 @@ AL-527 reports missing alternatives, uncertain premises, unresolved value confli
 ## AL-527 interface — metacognitive awareness during deliberation
 
 AL-527 reports missing alternatives, uncertain premises, unresolved value conflicts, resource exhaustion, bias-check limitations and reasons for abstention to AL-435. The unified mind must be able to say that no defensible unique choice is currently established.
+
+
+## AL-528 interface — metacognitive error awareness
+
+AL-528 exposes uncertainty about error existence, localization, causal attribution, generalization, regression risk and learning status to AL-435. The unified mind must be able to report 'cause unknown', 'lesson unvalidated' and 'insufficient evidence' without fabricating closure.
