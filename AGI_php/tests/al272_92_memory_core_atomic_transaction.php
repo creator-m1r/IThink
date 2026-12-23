@@ -5,6 +5,7 @@ require_once __DIR__ . '/../src/autoload.php';
 
 use IThink\AgiPhp\Memory\MemoryRepository;
 use IThink\AgiPhp\Memory\MemoryTransactionContext;
+use InvalidArgumentException;
 use RuntimeException;
 
 function al27292Assert(bool $condition, string $message): void
@@ -72,6 +73,8 @@ try {
     al27292Assert($memory->getRecord('receipt-success', 1) !== null, 'receipt must commit with both record updates');
     al27292Assert(($memory->getRecord('record-a')['content']['value'] ?? null) === 2, 'first record update must be durable');
     al27292Assert(($memory->getRecord('record-b')['content']['value'] ?? null) === 2, 'second record update must be durable');
+    al27292Assert((int) $pdo->query('SELECT COUNT(*) FROM memory_events')->fetchColumn() === $beforeEvents + 3, 'both CAS events and receipt event must commit together');
+    al27292Assert(!$pdo->inTransaction(), 'successful outer transaction must close PDO transaction');
 
     $beforeRollbackEvents = (int) $pdo->query('SELECT COUNT(*) FROM memory_events')->fetchColumn();
     $thrown = false;
@@ -91,6 +94,21 @@ try {
     al27292Assert($memory->getRecord('receipt-rollback') === null, 'receipt must roll back with all other writes');
     al27292Assert($pdo->query("SELECT COUNT(*) FROM memory_namespaces WHERE namespace_key='al27292/rollback-only'")->fetchColumn() == 0, 'namespace creation must roll back with failed record creation');
     al27292Assert((int) $pdo->query('SELECT COUNT(*) FROM memory_events')->fetchColumn() === $beforeRollbackEvents, 'event ledger must roll back with failed transaction');
+    al27292Assert(!$pdo->inTransaction(), 'failed outer transaction must leave no active PDO transaction');
+
+    $savepointRecovery = $memory->transaction(static function (MemoryTransactionContext $tx) use ($makeRecord): bool {
+        try {
+            $tx->storeRecord($makeRecord('record-a', 'al27292/savepoint-rollback', ['value' => 999]));
+        } catch (InvalidArgumentException) {
+            // The failed nested write must roll back only its savepoint.
+        }
+        $tx->storeRecord($makeRecord('record-c', 'al27292/savepoint-commit', ['value' => 5]));
+        return true;
+    });
+    al27292Assert($savepointRecovery, 'outer transaction must continue after a handled nested operation failure');
+    al27292Assert($memory->getRecord('record-c') !== null, 'later valid nested write must commit');
+    al27292Assert((int) $pdo->query("SELECT COUNT(*) FROM memory_namespaces WHERE namespace_key='al27292/savepoint-rollback'")->fetchColumn() === 0, 'failed nested savepoint must roll back namespace creation');
+    al27292Assert(!method_exists(new MemoryTransactionContext($memory), 'commit'), 'transaction context must not expose commit control');
 
     $conflictThrown = false;
     try {
@@ -130,7 +148,7 @@ try {
     echo json_encode([
         'status' => 'AUTHORED_ASSERTIONS_PASS',
         'experiment' => 'AL-272-92-MEMORY-CORE-ATOMIC-TRANSACTION',
-        'assertion_count' => 20,
+        'assertion_count' => 22,
         'runtime_execution' => 'NOT_RUN',
         'ci' => 'NOT_INVOKED',
         'external_effects' => 'NOT_PERFORMED',
