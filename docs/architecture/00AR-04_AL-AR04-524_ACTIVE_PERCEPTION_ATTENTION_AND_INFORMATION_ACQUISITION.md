@@ -452,3 +452,8 @@ AL-524 determines attention and acquisition priorities; AL-525 determines what i
 ## AL-526 interface — executive allocation of attention and information requests
 
 AL-526 identifies decision-relevant information gaps in goals/plans and submits bounded acquisition requests to AL-524. AL-524 retains attention allocation and acquisition method/source/sensor choice. AL-526 may prioritize the question and deadline but cannot bypass source access, privacy, acquisition cost or authorization policy. Information acquisition results update plan assumptions only through qualified provenance.
+
+
+## AL-526 interface — executive allocation of attention and information requests
+
+AL-526 identifies decision-relevant information gaps in goals/plans and submits bounded acquisition requests to AL-524. AL-524 retains attention allocation and acquisition method/source/sensor choice. AL-526 may prioritize the question and deadline but cannot bypass source access, privacy, acquisition cost or authorization policy. Information acquisition results update plan assumptions only through qualified provenance.
