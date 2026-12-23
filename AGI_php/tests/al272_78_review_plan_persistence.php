@@ -75,6 +75,7 @@ al27278Check($read['status'] === 'REVIEW_PLAN_EXACT_REVISION_VERIFIED', 'exact p
 al27278Check($read['routing_policy_snapshot']['owner_directory'] === $owners, 'owner directory snapshot is recoverable');
 al27278Check($read['routing_policy_snapshot']['competency_registry'] === $competencies, 'competency taxonomy snapshot is recoverable');
 al27278Check($read['route_plan']['assessment_digest'] === $plan['assessment_digest'], 'original assessment identity is recoverable');
+al27278Check($read['plan_sha256'] === hash('sha256', MemoryRepository::encodeCanonical($plan)), 'recovered plan digest is independently reproducible');
 
 $wrongHash = $service->readExact($first['object_ref'], str_repeat('c', 64));
 al27278Check($wrongHash['status'] === 'REVIEW_PLAN_EXACT_REVISION_HASH_MISMATCH', 'wrong pinned hash is rejected');
@@ -97,4 +98,4 @@ al27278Check($rejected, 'registry snapshot cannot be altered without updating th
 $record = $memory->getRecord($first['object_ref']['stable_id']);
 al27278Check((int) $record['current_version'] === 1, 'idempotent persistence never revises an existing plan record');
 
-echo "AL-272-78 ReviewPlanPersistenceService: PASS (12 assertions)\n";
+echo "AL-272-78 ReviewPlanPersistenceService: PASS (13 assertions)\n";
