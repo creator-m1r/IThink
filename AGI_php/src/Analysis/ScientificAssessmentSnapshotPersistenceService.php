@@ -42,6 +42,8 @@ final class ScientificAssessmentSnapshotPersistenceService
         }
         $this->validateAssessment($assessment);
         $this->validateProvenance($assessment, $provenance);
+        usort($provenance['algorithm_manifest'], static fn(array $a, array $b): int => $a['component_id'] <=> $b['component_id']);
+        usort($provenance['dependency_manifests'], static fn(array $a, array $b): int => [$a['record_id'], $a['revision_id']] <=> [$b['record_id'], $b['revision_id']]);
 
         $assessmentJson = MemoryRepository::encodeCanonical($assessment);
         $assessmentDigest = hash('sha256', $assessmentJson);
@@ -351,10 +353,15 @@ final class ScientificAssessmentSnapshotPersistenceService
                 || !is_string($algorithm['component_id'] ?? null) || trim($algorithm['component_id']) === ''
                 || isset($algorithmIds[$algorithm['component_id']])
                 || !is_string($algorithm['version'] ?? null) || trim($algorithm['version']) === ''
-                || !is_string($algorithm['repository'] ?? null) || trim($algorithm['repository']) === ''
+                || !is_string($algorithm['repository'] ?? null)
+                || preg_match('/\A[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+\z/', $algorithm['repository']) !== 1
                 || !is_string($algorithm['commit_sha'] ?? null)
                 || preg_match('/\A[a-f0-9]{40,64}\z/', $algorithm['commit_sha']) !== 1
-                || !is_string($algorithm['path'] ?? null) || trim($algorithm['path']) === ''
+                || !is_string($algorithm['path'] ?? null)
+                || trim($algorithm['path']) === ''
+                || str_starts_with($algorithm['path'], '/')
+                || str_contains($algorithm['path'], '\\')
+                || preg_match('/(?:^|\/)\.\.(?:\/|$)/', $algorithm['path']) === 1
                 || !is_string($algorithm['source_sha256'] ?? null)
                 || preg_match('/\A[a-f0-9]{64}\z/', $algorithm['source_sha256']) !== 1) {
                 throw new InvalidArgumentException('AL27281_ALGORITHM_ARTIFACT_INVALID');
