@@ -1569,3 +1569,12 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - AL-380 не создаёт mechanism discovery, hypothesis generation, experiment design/execution, causal identification, counterfactual simulation, evidence synthesis, mechanism transfer или belief-update engine. Не дублирует AL-272-43/38/44/39, AL-248, AL-231/263, AL-266, AL-165/135/249, AL-378/379, AL-366/369/377 и AL-050/053/054/074. Его узкая ответственность — аудит feature-level evidence quality и корректности обобщения признаков в общий механизм.
 - Research 79: `docs/sources/79_MECHANISM_EVIDENCE_QUALITY_AND_FEATURE_LEVEL_CONFIRMATION.md`.
 - EXP-293: 89 сценариев, NOT_STARTED. Owner review NOT_STARTED; runtime API/schema inspection PARTIAL; implementation, fixtures, tests and independent validation не выполнены. GitHub Actions/CI не запускались.
+
+## AL-AR04-381 — Emergent Property Attribution & Cross-Owner Composition Evidence Integrity Audit
+
+- Спецификация: `docs/architecture/00AR-04_AL-AR04-381_EMERGENT_PROPERTY_ATTRIBUTION_AND_CROSS_OWNER_COMPOSITION_EVIDENCE_INTEGRITY_AUDIT.md`.
+- 36 алгоритмов AL381.01–AL381.36; 44 инварианта INV381-01–INV381-44; 10 transient read-only projections; EXP-294 содержит 84 сценария T294-001–T294-084.
+- AL-381 — read-only cross-owner assurance audit утверждений об эмерджентных свойствах. Проверяет тип и точную идентичность утверждения; версии компонентов, механизмов, композиций и межмасштабных отображений; сопоставимость изолированных/частичных базовых моделей; причинную атрибуцию взаимодействий; альтернативные объяснения и численные артефакты; семантику макро-/микроинтервенций; зависимость доказательств и сохранение границ утверждения при межсистемной передаче.
+- AL-381 не создаёт новый механизм композиции, обнаружения эмерджентности, causal emergence metrics, multiscale modeling, self-organization, causal discovery или simulation. Он использует владельцев AL-135/165/167/168/194/203/205/216/272-43/44/47/60/327/378/380 и AL-050/053/054/074/130/131/330. Его узкая ответственность — аудит корректности атрибуции и межсистемной непрерывности эмерджентного утверждения.
+- Research 80: `docs/sources/80_EMERGENT_PROPERTIES_CAUSAL_EMERGENCE_AND_COMPOSITIONAL_ATTRIBUTION.md`.
+- EXP-294: 84 сценария, NOT_STARTED. Canonical owner review NOT_STARTED; runtime API/schema inspection PARTIAL; implementation, fixtures, tests and independent validation не выполнены. GitHub Actions/CI не запускались.
