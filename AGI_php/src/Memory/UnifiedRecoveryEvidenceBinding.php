@@ -53,7 +53,7 @@ final class UnifiedRecoveryEvidenceBinding
         $manifest = RecoveryReceiptManifestContract::toReaderManifest($contract);
         try {
             $snapshot = RecoveryReceiptSnapshotReader::read($snapshotPdo, $databaseIdentity, $manifest);
-        } catch (\\Throwable) {
+        } catch (\Throwable) {
             // A failed read is not evidence that the operation did or did not
             // commit. Preserve uncertainty rather than leaking SQL details or
             // upgrading an unavailable snapshot into a negative observation.
