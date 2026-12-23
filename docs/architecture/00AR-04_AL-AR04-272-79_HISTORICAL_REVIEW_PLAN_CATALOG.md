@@ -28,7 +28,7 @@ The implementation reuses:
 
 No SQL table, migration, index, typed projection or parallel registry is introduced.
 
-The catalog requests one more metadata row than its configured maximum. If that extra row exists, it returns TRUNCATED and explicitly reports that the listing is incomplete. The maximum is 9,999 because Memory Core's enumerator accepts at most 10,000 rows.
+The catalog requests one more metadata row than its configured maximum. If that extra row exists, it returns TRUNCATED and explicitly reports that the listing is incomplete. The maximum is 9,999 because Memory Core's enumerator accepts at most 10,000 rows. The catalog also enforces a canonical payload byte budget (64 MiB by default, 512 MiB maximum); an over-budget revision is explicitly marked unprocessed and the catalog becomes TRUNCATED.
 
 ## 3. Enumeration and exact verification
 
