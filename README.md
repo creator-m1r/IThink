@@ -1980,3 +1980,13 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Non-duplication: specialist modules retain domain reasoning and state ownership; AL-420 coordinates but does not replace AL-415/416/417/418/419, AL-413 or AL-386.
 - No module consensus-as-proof, silent conflict resolution, unbounded loops, external action dispatch, self-authorization or ungoverned policy mutation.
 - Owner review NOT_STARTED; runtime registry/orchestrator NOT_IMPLEMENTED; SQL schema/runtime NOT_IMPLEMENTED; fixtures NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED. GitHub Actions/CI not run.
+
+
+## AL-AR04-421 — Metacognition, Self-Monitoring & Reasoning Quality Assessment
+
+- Architecture: `docs/architecture/00AR-04_AL-AR04-421_METACOGNITION_SELF_MONITORING_AND_REASONING_QUALITY_ASSESSMENT.md`.
+- 36 algorithms AL421.01–AL421.36; 51 invariants INV421-01–INV421-51; 10 transient read-only projections; EXP-334 contains 84 authored scenarios T334-001–T334-084.
+- Research dossier 120: metacognition and uncertainty communication in LLMs, confidence calibration, self-review bias, NIST AI RMF measurement and explanation guidance.
+- Scope: task understanding, claim/evidence audit, inference/provenance, uncertainty and calibration, independent verification, robustness, defect diagnosis, correction and readiness.
+- Non-duplication: AL-421 assesses quality; AL-420 orchestrates; specialist modules retain reasoning and memory ownership; AL-413 governs durable policy/knowledge promotion.
+- Owner review NOT_STARTED; runtime evaluator NOT_IMPLEMENTED; calibration datasets NOT_CREATED; SQL schema NOT_IMPLEMENTED; fixtures NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED. GitHub Actions/CI not run.

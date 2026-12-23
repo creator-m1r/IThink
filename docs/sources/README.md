@@ -253,3 +253,6 @@
 
 
 - [119_EXECUTIVE_CONTROL_COGNITIVE_COORDINATION_AND_REASONING_ORCHESTRATION.md](119_EXECUTIVE_CONTROL_COGNITIVE_COORDINATION_AND_REASONING_ORCHESTRATION.md) — executive control, cognitive workflow coordination, impasse handling, disagreement, verification and unified reasoning orchestration (AL-AR04-420).
+
+
+- [120_METACOGNITION_SELF_MONITORING_AND_REASONING_QUALITY_ASSESSMENT.md](120_METACOGNITION_SELF_MONITORING_AND_REASONING_QUALITY_ASSESSMENT.md) — metacognition, uncertainty communication, confidence calibration, self-review bias, evaluation and explanation fidelity (AL-AR04-421).
