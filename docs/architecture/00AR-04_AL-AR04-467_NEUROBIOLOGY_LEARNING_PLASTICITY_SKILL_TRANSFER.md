@@ -622,7 +622,7 @@ Maintain distinct evidence records for: reward prediction error; sensory/state p
 
 For each account record: target task; predicted variable; update target; temporal credit-assignment mechanism; neural/cellular substrate proposed; evidence level; assumptions; boundary conditions; behavioral predictions; causal support; counterevidence; and unresolved questions. Do not combine these into one universal learning algorithm.
 
-## 8. Sixty-three invariants
+## 8. Sixty-nine invariants
 
 1. AL-467 is a neuroscience evidence specification, not a new learning runtime.
 2. AL-073 remains the sole unified cognitive identity and runtime.
@@ -767,7 +767,7 @@ No CI, GitHub Actions, implementation, SQL changes, runtime execution, empirical
 ## 11. L1 acceptance criteria
 
 - 37 fully specified evidence-analysis algorithms AL467.01–AL467.37.
-- 63 explicit invariants.
+- 69 explicit invariants.
 - 10 read-only projections IM467-P01–P10.
 - 96 unique sequential scenarios T380-001–T380-096; eight groups of twelve; every status NOT_STARTED.
 - Research 55 with source provenance and limitations.
