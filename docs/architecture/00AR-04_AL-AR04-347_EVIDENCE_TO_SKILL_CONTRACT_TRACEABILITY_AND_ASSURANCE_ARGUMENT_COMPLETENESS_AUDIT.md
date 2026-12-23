@@ -449,8 +449,7 @@ Coverage — диагностическая метрика, не доказат�
 - **INV347-41:** AL-347 never grants execution permission or runtime eligibility.
 - **INV347-42:** All unresolved obligations remain visible in report and are not auto-resolved.
 - **INV347-43:** Every mapping edge records transformation rule and provenance.
-- **INV347-44:** Every report is scoped to exact snapshots, target skill version and audit cutoff.
-- **INV347-45:** Identical snapshots, owner verdicts and rules produce deterministic audit output.
+- **INV347-44:** Every report is scoped to exact snapshots, target skill version and audit cutoff; identical snapshots, owner verdicts and rules produce deterministic audit output.
 
 ## 12. Временные read-only projections
 
