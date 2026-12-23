@@ -31,7 +31,7 @@
 9. **Diehl & Ramirez-Amaro (2023) — A causal-based approach to explain, predict and prevent failures in robotic tasks.** https://doi.org/10.1016/j.robot.2023.104376
    - Релевантность: Причинные модели для прогнозирования и предотвращения ошибок в роботизированных задачах; требует domain-specific validation.
 
-10. **Zhou et al. (2018) — An Artificial Intelligence paradigm for troubleshooting software bugs.** https://doi.org/10.1016/j.engappai.2017.12.011
+10. **Elmishali, Stern & Kalech (2018) — An Artificial Intelligence paradigm for troubleshooting software bugs.** https://doi.org/10.1016/j.engappai.2017.12.011
    - Релевантность: Связка learning, diagnosis и planning дополнительных тестов.
 
 11. **Pei et al. (2022) — Actionable and Interpretable Fault Localization for Recurring Failures in Online Service Systems.** https://doi.org/10.1145/3540250.3549092
