@@ -287,3 +287,8 @@ AL-435 remains the owner of the integrated epistemic self-model and its knowledg
 ## AL-510 interface adoption — discovery-to-world-model evolution
 
 AL-435 remains owner of the integrated epistemic self-model and its knowledge/competence state coordination. AL-510 supplies references to approved and actually published claim/model revisions, their declared scope, unresolved conflicts and downstream limitations. AL-435 decides how these owner-confirmed states are reflected in the epistemic self-model. A proposed delta, prepared transaction or partial publication must not be represented as accepted knowledge or completed world-model evolution.
+
+
+## AL-520 interface — epistemic state and consolidation
+
+AL-435 retains authority over IThink's epistemic self-state and knowledge-state representation. AL-520 may propose a versioned update with supporting, conflicting, excluded and unresolved evidence, but the proposal is not an accepted belief or fact until canonical owners review it. Prior states and reasons for supersession remain accessible; no silent overwrite or certainty inflation is permitted.
