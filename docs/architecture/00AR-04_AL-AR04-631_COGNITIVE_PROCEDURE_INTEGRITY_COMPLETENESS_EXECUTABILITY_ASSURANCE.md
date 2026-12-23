@@ -980,7 +980,7 @@ Uncertainty, novelty, model disagreement, information gain and expected model ch
 **Verification obligation:** A reviewer can trace every adequacy finding from the affected model span to evidence, canonical owner, owner decision and any resulting revision without relying on an AL-631-owned source of truth.
 
 
-## 8. World-model-to-decision consumption assurance procedures
+### World-model-to-decision consumption assurance procedures
 
 These procedures assess how existing model artifacts are consumed by goal, planning, decision, authorization and execution owners. They do not implement a planner, utility engine, causal model, authorization mechanism or runtime controller.
 
