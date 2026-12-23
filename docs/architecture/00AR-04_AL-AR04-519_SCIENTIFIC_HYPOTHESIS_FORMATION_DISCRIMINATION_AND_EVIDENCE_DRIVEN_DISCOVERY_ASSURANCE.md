@@ -396,3 +396,8 @@ This is an L1 documentary architecture specification. The 100 invariants and 72 
 ## AL-520 interface — hypothesis and test lifecycle
 
 AL-519 owns hypothesis generation, competing explanations, predictions, test design and revision. AL-520 consumes AL-519 hypothesis/test records and evaluates the accumulated body of eligible evidence across studies and reports. When synthesis reveals unresolved contradictions, dependence uncertainty or scope gaps, AL-520 returns explicit research questions and candidate discrimination needs to AL-519; it does not duplicate hypothesis generation.
+
+
+## AL-522 interface — causal hypotheses and discriminating tests
+
+AL-519 retains hypothesis generation, discrimination and test orchestration. AL-522 supplies competing causal structures, mechanism signatures, observable implications and unresolved identification questions. AL-519 owns hypothesis/test lifecycle; AL-522 owns causal representation and query contracts.
