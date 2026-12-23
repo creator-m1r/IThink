@@ -36,6 +36,7 @@
 | [21_TRANSFERABILITY_ESTIMATION_META_CALIBRATION_AND_NEGATIVE_TRANSFER.md](21_TRANSFERABILITY_ESTIMATION_META_CALIBRATION_AND_NEGATIVE_TRANSFER.md) | transferability estimation, source-free/source-dependent постановки, метакалибровка, отрицательный перенос, task confounders и независимая оценка доменов/задач; AL-AR04-250 |
 | [22_EPISTEMIC_STATE_KNOWLEDGE_PROVENANCE_AND_METACOGNITIVE_EVALUATION.md](22_EPISTEMIC_STATE_KNOWLEDGE_PROVENANCE_AND_METACOGNITIVE_EVALUATION.md) | W3C PROV, происхождение утверждений, независимость доказательств, оценка компетенций и понимания, метакогнитивные ограничения; AL-AR04-435 |
 | [23_SEMANTIC_COGNITION_CONCEPTUAL_COMPOSITION_EVENT_MODELS_AND_FORMAL_MEANING.md](23_SEMANTIC_COGNITION_CONCEPTUAL_COMPOSITION_EVENT_MODELS_AND_FORMAL_MEANING.md) | controlled semantic cognition, контекстное значение, композиция понятий, event/situation models, формальные графовые семантики; AL-AR04-436 |
+| [24_CONCEPT_ABSTRACTION_CATEGORY_LEARNING_RELATIONAL_SCHEMAS_GENERALIZATION.md](24_CONCEPT_ABSTRACTION_CATEGORY_LEARNING_RELATIONAL_SCHEMAS_GENERALIZATION.md) | образование понятий, abstraction vs abstractness, category learning, relational schemas, rule abstraction, иерархии и negative transfer; AL-AR04-437 |
 | `03_SOURCE_CARDS/` | (будет создаваться) индивидуальные карточки источников и их связи с алгоритмами. Каталог ещё не создан, поэтому ссылка на него не оформляется как переход |
 
 ## Преобразование исторического опыта
