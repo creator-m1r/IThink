@@ -27,6 +27,7 @@ A system can select a technically effective action and still fail normatively: i
 - **AL-AR04-635** owns learning evidence, competence promotion, revision governance and lifecycle integrity.
 - **AL-AR04-636** owns temporal semantics and point-in-time reconstruction.
 - **AL-AR04-637** owns causal explanation faithfulness and explanation-to-claim alignment.
+- **AL-AR04-631** owns general cognitive procedure completeness, executability, evidence and artifact integrity; AL-638 does not repeat its generic procedure audit.
 - **AL-AR04-631** owns general procedure completeness, executability, evidence and artifact integrity.
 
 ### 2.2 Accepted assurance gap
