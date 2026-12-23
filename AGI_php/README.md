@@ -1196,9 +1196,9 @@ Added:
 - Memory/MemoryRepository::compareAndSwapRecord() for atomic expected-version appends
 - BoundedResolutionAttemptController lifecycle observer checkpoints
 - Circuit-breaker CLOSED-state persisted authorization permits
-- tests/al272_88_owner_inflight_gate_and_reconciliation.php (24 assertions, NOT_RUN)
+- tests/al272_88_owner_inflight_gate_and_reconciliation.php (25 assertions, NOT_RUN)
 - architecture 00AR-04_AL-AR04-272-88_OWNER_INFLIGHT_GATE_AND_ADMISSION_RECONCILIATION.md
-- EXP-212 (24 scenarios, NOT_STARTED)
+- EXP-212 (25 scenarios, NOT_STARTED)
 
 The owner gate permits one in-flight resolution per owner among workers sharing the same SQLite Memory Core database. Every state transition is a CAS revision with a verified event hash chain and monotonically increasing local fencing generation. No automatic TTL takeover is allowed. A verified immutable outcome can reconcile circuit bookkeeping and release the gate without network access; an intent without outcome quarantines the owner. Pre-dispatch release requires explicit supervisor attestation. CLOSED-state circuit outcomes now require a persisted admission permit.
 
