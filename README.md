@@ -904,3 +904,12 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Added exact AL-272-95 reader-manifest projection, observed-evidence verification independent of participant ordering, and a receipt-binding structure that the future receipt writer must persist before hashing.
 - Explicit trust boundary: the contract digest is not a signature. This stage records AL-257 and origin references but does not independently authenticate the AL-182 ledger, verify Ed25519 signatures, or read the origin record. Receipt-writer/reconciler integration remains pending.
 - Added `AGI_php/tests/al272_96_recovery_receipt_manifest_contract.php` with 29 authored assertions, architecture contract, and EXP-220. Runtime NOT_RUN; CI NOT_INVOKED.
+
+
+### AL-272-97 — Recovery Receipt Manifest Provenance Binding
+
+- Added read-only provenance verification for the exact Memory Core origin record/version and exact AL-257 human-approval event in the AL-182 hash-chained ledger, using one SQLite read transaction and a dedicated PDO connection left in query-only mode.
+- Added HumanApprovalRecord::verifyRecordedDecision(): rechecks local AL-182 integrity, unique event inclusion, approval-record digest, root-certified Ed25519 certificate signature, human decision signature, signed event-payload bindings, and the decision TTL/certificate validity interval at issuance.
+- The verifier compares the exact origin canonical-content hash with both the immutable stored revision hash and AL-272-96 contract; it also compares exact event hash, decision ID, approval status, subject, and approval-record hash.
+- Explicit non-claims: AL-255 request / AL-256 admission report source re-execution remains pending; certificate revocation remains UNKNOWN_NOT_CHECKED; trusted time is unauthenticated; local AL-182 hash-chain integrity is not external database authenticity. Execution remains unauthorized, automatic replay FORBIDDEN, release authority NONE.
+- Added a synthetic end-to-end fixture harness, architecture specification, and EXP-221 with 18 authored assertions. Runtime NOT_RUN; CI NOT_INVOKED.
