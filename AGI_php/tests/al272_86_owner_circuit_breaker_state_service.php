@@ -159,6 +159,22 @@ al27286Check($manual86['status'] === 'MANUAL_CLOSE_RECORDED', 'human override is
 al27286Check($manual86['health_verified'] === false, 'manual close is not represented as health proof');
 al27286Check($halfOpenFailureBreaker86->inspect('owner-gamma')['state'] === 'CLOSED', 'manual override closes only named owner circuit');
 
+$manualCloseAlpha86 = $breaker86->manualClose(
+    'owner-alpha', 'alpha-manual-close-1', 'human-reviewer',
+    'Manual review accepted a controlled circuit reset.', '2026-12-22T00:02:01Z'
+);
+al27286Check($manualCloseAlpha86['status'] === 'MANUAL_CLOSE_RECORDED', 'manual close on an owner preserves its existing event history');
+$duplicateAfterManualClose86 = false;
+try {
+    $breaker86->recordOutcome(
+        'owner-alpha', 'failure-new-1', false, 'TIMEOUT', 'test-actor',
+        '2026-12-22T00:02:02Z', $policy86
+    );
+} catch (InvalidArgumentException $error) {
+    $duplicateAfterManualClose86 = $error->getMessage() === 'AL27286_DUPLICATE_OUTCOME_REQUEST_ID';
+}
+al27286Check($duplicateAfterManualClose86, 'manual close cannot erase previously processed outcome identities');
+
 $history86 = $breaker86->inspect('owner-alpha');
 al27286Check($history86['history_integrity'] === 'VERIFIED', 'owner history exact reads and hashes verify');
 al27286Check($history86['sequence'] >= 10, 'state transitions and outcomes remain separately persisted');
@@ -187,4 +203,4 @@ try {
 }
 al27286Check($badTimeRejected86, 'caller time must be strict UTC timestamp');
 
-echo "AL-272-86 OwnerCircuitBreakerStateService: PASS (39 assertions)\n";
+echo "AL-272-86 OwnerCircuitBreakerStateService: PASS (41 assertions)\n";
