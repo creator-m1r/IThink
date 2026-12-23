@@ -377,3 +377,7 @@ Research index registration
 ## Research 200 — Epistemic lifecycle semantic interoperability, provenance and constraint validation
 
 - [Research 200](200_EPISTEMIC_LIFECYCLE_SEMANTIC_INTEROPERABILITY_PROVENANCE.md) — 10 W3C standards sources; AL-AR04-612.
+
+## Research 201 — Claim-centric provenance trajectories and temporal ordering
+
+- [Research 201](201_CLAIM_CENTRIC_PROVENANCE_TRAJECTORIES_AND_TEMPORAL_ORDERING.md) — 10 W3C standards references; AL-AR04-613.
