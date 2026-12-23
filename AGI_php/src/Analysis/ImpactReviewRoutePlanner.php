@@ -58,6 +58,10 @@ final class ImpactReviewRoutePlanner
             'unresolved_dossiers'=>$assessment['unresolved_dossiers'],
         ];
         $assessmentDigest=hash('sha256',MemoryRepository::encodeCanonical($digestInput));
+        $routingPolicyDigest=hash('sha256',MemoryRepository::encodeCanonical([
+            'owner_directory'=>$ownerDirectory,
+            'competency_registry'=>$competencyRegistry,
+        ]));
         $proposals=[];$unroutable=[];
         foreach($assessment['verified_dossiers'] as $position=>$dossier) {
             if(!is_array($dossier)||!is_array($dossier['object_ref']??null)
@@ -79,7 +83,12 @@ final class ImpactReviewRoutePlanner
             $decl=$declaration['declaration'];
             $owner=$this->owners->resolve($decl['canonical_owner_id']??'', $ownerDirectory);
             if(($owner['status']??null)!=='OWNER_RESOLVED') {
-                $unroutable[]=['object_ref'=>$dossier['object_ref'],'content_hash'=>$dossier['content_hash'],'reason'=>$owner['reason']??'OWNER_UNRESOLVED'];
+                $unroutable[]=[
+                    'object_ref'=>$dossier['object_ref'],
+                    'content_hash'=>$dossier['content_hash'],
+                    'declared_canonical_owner_id'=>$decl['canonical_owner_id'],
+                    'reason'=>$owner['reason']??'OWNER_UNRESOLVED',
+                ];
                 continue;
             }
             $pathIds=[];
@@ -96,6 +105,7 @@ final class ImpactReviewRoutePlanner
                     $dossier['object_ref'],
                     $dossier['content_hash'],
                     $assessmentDigest,
+                    $routingPolicyDigest,
                     $requirement,
                     $owner,
                     $competencies,
@@ -114,6 +124,7 @@ final class ImpactReviewRoutePlanner
         return [
             'status'=>$complete?'REVIEW_ROUTE_PLAN_COMPLETE':'REVIEW_ROUTE_PLAN_INCOMPLETE',
             'assessment_digest'=>$assessmentDigest,
+            'routing_policy_digest'=>$routingPolicyDigest,
             'obligations'=>$proposals,
             'unroutable_dossiers'=>$unroutable,
             'conflict_report'=>$conflictReport,
