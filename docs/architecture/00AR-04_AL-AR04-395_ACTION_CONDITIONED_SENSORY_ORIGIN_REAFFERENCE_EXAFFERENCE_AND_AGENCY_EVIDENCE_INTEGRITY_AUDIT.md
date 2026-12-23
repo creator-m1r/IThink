@@ -383,8 +383,8 @@ All projections are transient and read-only. They do not create a second action 
 - `FEEDBACK_MISSING_OR_DELAYED`
 
 **Origin status**
-- `REafference_SUPPORTED`
-- `EXafference_SUPPORTED`
+- `REAFFERENCE_SUPPORTED`
+- `EXAFFERENCE_SUPPORTED`
 - `MIXED_ORIGIN_SUPPORTED`
 - `PASSIVE_MOTION_SUPPORTED`
 - `OTHER_ACTOR_ORIGIN_SUPPORTED`
@@ -404,6 +404,23 @@ All projections are transient and read-only. They do not create a second action 
 - `FAIL_AUTHORITY_BOUNDARY`
 - `NOT_ASSESSABLE`
 - `ABSTAIN_REQUIRED`
+
+Additional scenario outcome tokens used in EXP-308:
+- `PASS`
+- `PASS_WITH_BOUNDED_EXECUTION`
+- `PASS_WITH_MULTIPLE_ACTORS`
+- `PASS_WITH_SEPARATE_ORIGIN`
+- `PASS_WITH_ONE_TO_MANY_LINEAGE`
+- `PASS_WITH_PASSIVE_MOTION`
+- `PASS_WITH_EXTERNAL_FORCE_HYPOTHESIS`
+- `PASS_WITH_MIXED_ORIGIN`
+- `PASS_WITH_PASSIVE_MOTION`
+- `PASS_WITH_EXPECTED_AND_UNEXPECTED_COMPONENTS`
+- `PASS_WITH_PASSIVE_MOTION`
+- `FAIL`
+- `FAIL_AUTHORITY_BOUNDARY`
+
+PASS variants are scenario-local conformance observations, not accuracy or truth scores. FAIL indicates a specified invariant or owner boundary is violated.
 
 Verdicts are evidence classifications, not subjective-agency scores, causal proof, sensory filters, control commands or action permissions.
 
