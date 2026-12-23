@@ -322,8 +322,8 @@ Validate required fields, types, version pins, provenance and digest. Unknown op
 ### AL332.06 — Validate scope continuity
 Compare objective, domain, task, environment, modality and applicability envelope across sender and recipient. Scope expansion requires the canonical owner to approve. Conflict → SCOPE_MISMATCH.
 
-### AL332.07 — Bind consent and authorization
-Verify consent, permission, safety policy and allowed operation for this exact segment. Expired or mismatched authorization blocks dispatch. AL-332 does not infer consent from prior unrelated activity.
+### AL332.07 — Verify consent and authorization lineage
+Read the current consent/safety/authority decision from AL-104 and the execution permission decision from the canonical authority/runtime owner. AL-332 does not grant, renew, infer or revoke consent and does not authorize dispatch.
 
 ### AL332.08 — Validate prerequisites
 Resolve prerequisite refs and evidence freshness from canonical owners. Distinguish missing evidence, failed prerequisite, expired evidence and unknown status. Never convert unknown to satisfied.
@@ -340,11 +340,11 @@ For deliberate practice, demonstration or skill execution, carry AL-019 Practice
 ### AL332.12 — Bind assessment protocol
 Attach AL-331 instrument/protocol/manifest refs for evaluation. Ensure assessment is not confused with practice. Do not rescore outputs.
 
-### AL332.13 — Check resource reservation
-Verify resource budget/reservation refs from AL-111/AL-046/AL-272-35 and owner. AL-332 checks availability and limits; it does not allocate or optimize resources.
+### AL332.13 — Verify resource reservation lineage
+Read reservation and actual-usage refs from AL-028 and canonical resource owners. AL-332 does not reserve, allocate, release or optimize resources.
 
-### AL332.14 — Construct typed handoff request
-Build request with sender/recipient, episode correlation, exact refs, action class, idempotency key, timeout and authority bindings. Reject untyped free-form action requests for governed operations.
+### AL332.14 — Validate typed handoff contract
+Validate the existing AL-104/AL-028/owner handoff record for sender, recipient, canonical correlation refs, action type, schema version, permission and payload digest. AL-332 does not construct an executable request or duplicate ExecutionPacket.
 
 ### AL332.15 — Validate dispatch lineage
 Do not dispatch. Read the canonical AL-028 DispatchRecord/ExecutionPacket/DeliveryReceipt/ExecutionEvent refs and verify that the pedagogical/learning owner authorized the action. Missing runtime or dispatch ref → DISPATCH_LINEAGE_UNRESOLVED.
@@ -394,14 +394,14 @@ Distinguish transport failure, owner rejection, owner execution failure and unkn
 ### AL332.30 — Detect cross-owner conflicts
 Detect inconsistent skill version, objective, route step, instrument, timestamps, scope, consent or status. Do not pick a winner by recency alone; route conflict to canonical owners.
 
-### AL332.31 — Request owner-side compensation
-If correction is needed, create a typed compensation request to the owner that performed the operation. AL-332 cannot reverse a practice, erase a learner response or mutate canonical evidence.
+### AL332.31 — Verify owner-side compensation lineage
+Read any compensation request/result emitted by AL-028 or the original domain owner. AL-332 cannot create or execute compensation commands, reverse a practice, erase a learner response or mutate canonical evidence.
 
 ### AL332.32 — Reconstruct episode read-only
 Build a timeline from canonical events and receipts; preserve event time vs observation time, missing events and uncertainty. Reconstruction never writes back into source ledgers.
 
-### AL332.33 — Publish evidence bundle to canonical owners
-Publish EvidenceBundleRef to AL-019, AL-214, AL-272-28, AL-272-56 and/or AL-331 as appropriate. Each owner decides interpretation and state transitions. Missing acknowledgement → PENDING_OWNER_ACK.
+### AL332.33 — Prepare owner-routed evidence index
+Produce a read-only index of canonical evidence refs and the intended receiving owner. Actual publication must use that owner's existing interface or AL-074 transaction contract; AL-332 does not introduce a new evidence-publishing channel. Missing canonical acknowledgement remains unresolved.
 
 ### AL332.34 — Publish read-only integration completeness
 Generate a reconciliation report only. Do not close or suspend TeachingEpisode or LearningTrajectoryRecord. AL-104 and AL-214 retain their respective terminal-state authority; AL-074 persists canonical owner events.
@@ -410,7 +410,7 @@ Generate a reconciliation report only. Do not close or suspend TeachingEpisode o
 Use explicit schema versions and compatibility rules. Breaking change requires new schema version and migration contract; never reinterpret an old payload silently.
 
 ### AL332.36 — Audit integration conformance
-Run contract-level checks over owner identity, state transitions, idempotency, provenance, authorization and evidence handoffs. Conformance does not validate pedagogical effectiveness or capability.
+Evaluate read-only contract fixtures for owner identity, canonical state ownership, correlation, version pins, idempotency evidence, provenance, consent lineage and evidence references. Conformance does not validate pedagogical effectiveness or capability.
 
 ## 8. Failure taxonomy and recovery
 
