@@ -732,3 +732,7 @@ README roadmap registration
 
 ## AL-AR04-570 — Unified Cognitive Integration and Executive Control
 - [AL-AR04-570 — единая когнитивная интеграция, исполнительное управление и целенаправленное мышление](docs/architecture/00AR-04_AL-AR04-570_UNIFIED_COGNITIVE_INTEGRATION_EXECUTIVE_CONTROL_GOAL_DIRECTED_THOUGHT.md) — 40 процедур, 275 инвариантов, 15 read-only views, EXP-570 (120 сценариев, все NOT_STARTED), Research 158 (28 источников). L1 documentary specification; depends on AL-569.
+
+
+## AL-AR04-571 — Unified Cognitive Workspace and Distributed Functional Processing
+- [AL-AR04-571 — единое когнитивное пространство, распределённая функциональная обработка и глобальная интеграция информации](docs/architecture/00AR-04_AL-AR04-571_UNIFIED_COGNITIVE_WORKSPACE_DISTRIBUTED_FUNCTIONAL_PROCESSING_GLOBAL_INTEGRATION.md) — 40 процедур, 275 инвариантов, 15 read-only views, EXP-571 (120 сценариев, все NOT_STARTED), Research 159 (28 источников). L1 documentary specification; depends on AL-570.
