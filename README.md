@@ -617,3 +617,6 @@ README roadmap registration
 
 ## AL-AR04-535 — Metacognition, Self-Monitoring and Cognitive Control
 - [AL-AR04-535 — метапознание, самонаблюдение и когнитивный контроль](docs/architecture/00AR-04_AL-AR04-535_METACOGNITION_SELF_MONITORING_COGNITIVE_CONTROL.md) — 36 процедур, 275 инвариантов в 11 группах, 15 read-only views, EXP-535 (85 сценариев, все NOT_STARTED), Research 123 (15 источников). Включает monitoring/control, confidence calibration, metacognitive sensitivity, knowledge boundaries, error detection, verification selection, resource allocation, abstention and governed policy proposals. L1 documentary specification; depends on AL-534.
+
+## AL-AR04-536 — Attention, Cognitive Resource Allocation and Dynamic Focus
+- [AL-AR04-536 — внимание, распределение когнитивных ресурсов и динамический фокус](docs/architecture/00AR-04_AL-AR04-536_ATTENTION_COGNITIVE_RESOURCE_ALLOCATION_DYNAMIC_FOCUS.md) — 36 процедур, 275 инвариантов в 11 группах, 15 read-only views, EXP-536 (89 сценариев, все NOT_STARTED), Research 124 (12 источников). Включает selective attention, relevance/priority separation, broad context and narrow focus, stability/flexibility, interruption, checkpoint/resume, context loss accounting and resource allocation. L1 documentary specification; depends on AL-535.
