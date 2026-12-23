@@ -1947,3 +1947,14 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Non-duplication: AL-414 interprets observation semantics; AL-415 reasons and predicts; AL-416 plans and authorizes; AL-417 supervises evidence and feedback; AL-413 governs learning; AL-386 retains risk acceptance/operational authority.
 - No perfect perception, no causal overclaim from anomaly, no dispatch-as-completion, no self-authorization, no autonomous physical control and no silent knowledge mutation.
 - Owner review NOT_STARTED; runtime API/schema inspection NOT_STARTED; implementation NOT_IMPLEMENTED; fixtures NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED. GitHub Actions/CI not run.
+
+
+## AL-AR04-418 — Episodic Memory, Experience Consolidation & Temporal World-Model Evolution
+
+- Architecture: `docs/architecture/00AR-04_AL-AR04-418_EPISODIC_MEMORY_EXPERIENCE_CONSOLIDATION_AND_TEMPORAL_WORLD_MODEL_EVOLUTION.md`.
+- 36 algorithms AL418.01–AL418.36; 51 invariants INV418-01–INV418-51; 10 transient read-only projections; EXP-331 contains 84 authored scenarios T331-001–T331-084.
+- Research dossier 117: episodic/semantic memory distinction, event segmentation, consolidation, memory-augmented language models and W3C PROV-O provenance.
+- Scope: episode capture/segmentation, immutable event traces, epistemic typing, consolidation candidates, retrieval, experience transfer, bitemporal world-model projections, correction and lifecycle governance.
+- Non-duplication: AL-417 supervises observations/feedback; AL-418 forms episodic memory and temporal projections; AL-413 governs promotion of knowledge; AL-415 reasons over retrieved evidence; AL-416 plans using applicability-checked experience.
+- No fabricated recollection, destructive consolidation, similarity-as-identity, unapproved generalization, silent historical rewrite or claim of consciousness.
+- Owner review NOT_STARTED; runtime API/schema inspection NOT_STARTED; SQL schema/runtime NOT_IMPLEMENTED; fixtures NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED. GitHub Actions/CI not run.
