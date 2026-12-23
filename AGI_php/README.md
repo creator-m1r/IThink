@@ -1167,7 +1167,7 @@ The service rejects requests while OPEN, enters HALF_OPEN only after the cooldow
 
 No network transport, scheduler, retries, automatic owner reassignment, latest-version fallback, SQL table or migration was added. This is an operational availability mechanism only; it does not validate scientific claims or promote knowledge.
 
-Focused harness: tests/al272_86_owner_circuit_breaker_state_service.php (41 assertions; NOT_RUN). EXP-210 has 41 scenarios (NOT_STARTED). PHP lint/runtime tests NOT_RUN; GitHub Actions/CI NOT_INVOKED.
+Focused harness: tests/al272_86_owner_circuit_breaker_state_service.php (42 assertions; NOT_RUN). EXP-210 has 42 scenarios (NOT_STARTED). PHP lint/runtime tests NOT_RUN; GitHub Actions/CI NOT_INVOKED.
 
 
 ## AL-272-87 — Owner Resolution Admission and Retry Budget Coordinator
