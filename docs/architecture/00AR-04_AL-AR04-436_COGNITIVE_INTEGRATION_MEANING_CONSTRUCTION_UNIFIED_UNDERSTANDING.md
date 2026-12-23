@@ -264,3 +264,8 @@ AL-436 remains the owner of task-conditioned meaning integration, IntegrationEpi
 ## AL-513 interface contract — cross-representation identity and invariance
 
 AL-436 remains owner of IntegratedSituationModel, semantic composition, coherence and operational understanding tests. AL-513 supplies version-pinned cross-representation correspondence receipts and explicit loss/invariant limitations for integration. It does not create a second meaning integration engine or decide overall understanding.
+
+
+## AL-514 interface contract — context-dependent property significance
+
+AL-436 remains owner of task-conditioned meaning integration, ContextFrame assembly, IntegratedSituationModel, semantic composition, coherence and operational understanding tests. AL-514 consumes the exact task/context/integration contract and qualifies the significance of individual properties for a declared task, lifecycle phase and decision scope. It does not create another ContextFrame, task-relevance engine, whole-situation integration engine or understanding evaluator. AL-436 decides how property-significance receipts contribute to the integrated interpretation; AL-514 only supplies the scoped property-level dossier and limitations.

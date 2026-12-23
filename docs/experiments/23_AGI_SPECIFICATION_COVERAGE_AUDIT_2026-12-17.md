@@ -174,3 +174,13 @@ The new specification contains 30 procedures, 109 invariants, 8 read-only views,
 AL-513 defines a scoped assurance contract for correspondence among physical referents, digital artifacts, representation versions and views. It separates referent identity from artifact/version identity, derivation from equivalence, and property-level invariance from whole-representation equivalence. It consumes AL-199 representation lineage and transformation receipts, AL-116 physical identity decisions, AL-113 state/configuration snapshots, AL-055/171 semantic/reference mappings, AL-173 calibration/transform receipts, and AL-510 change coordination. It creates no second entity registry, representation catalog, geometry engine, transform engine, digital thread database or World Model.
 
 The specification contains 30 procedures, 100 unique invariants, 8 read-only views, EXP-513 with 72 scenarios (all NOT_STARTED), and Research 101 with 10 sources. The scenario catalogue is a documentary plan only; no runtime, geometry, metrology, physical, SQL or CI validation was executed. No GitHub Actions workflow was added or run.
+
+
+
+
+## Addendum 2026-12-23 — AL-514 context-dependent property significance
+
+AL-514 defines a task- and context-scoped assurance contract for assessing the significance of properties belonging to entities, components, processes, relations and systems. It distinguishes characteristics, properties, state variables, outcomes, requirements, measurements, relevance, significance, criticality and priority. It consumes task/context and meaning integration from AL-436, context/state from AL-113, property semantics from AL-055, model/engineering significance and applicability from AL-041, causal/function receipts from the relevant owners, representation/property mapping from AL-513, and claim/evidence qualification from AL-512. It creates no second context model, property ontology, causal/sensitivity engine, decision maker, attention mechanism or resource scheduler.
+
+The specification contains 30 procedures, 100 unique invariants, 8 read-only views, EXP-514 with 72 scenarios (all NOT_STARTED), and Research 102 with 10 sources. The scenario catalogue is documentary only; no runtime, model, physical, measurement, SQL, CI or GitHub Actions validation was executed. No workflow was added or run.
+

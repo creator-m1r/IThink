@@ -1228,3 +1228,8 @@ AL-113 remains owner of observations, state estimation, situation representation
 ## AL-513 interface contract — cross-representation identity and invariance
 
 AL-113 remains owner of entity hypotheses, temporal state estimation, coordinate systems, object/relational continuity and World Model synchronization. AL-513 consumes version-pinned state/configuration snapshots and does not infer physical continuity, estimate state, transform coordinates or write WorldState. Differences between time-indexed states are routed to AL-113/AL-116 rather than normalized away.
+
+
+## AL-514 interface contract — context-dependent property significance
+
+AL-113 remains owner of ContextModel, SituationModel, state estimation, temporal validity, system/environment state, coordinate frames and World Model synchronization. AL-514 consumes exact context/state snapshots and binds properties to their declared operating conditions; it does not create or estimate context, fill missing state values, detect context changes independently or write WorldState. Any material context/state revision invalidates dependent AL-514 assessments and is signaled through the existing owner/change-governance route.
