@@ -555,7 +555,8 @@ final class CognitiveControlDecisionEngine
     {
         foreach ($codes as $code) {
             if (str_contains($code, 'SAFETY_GATE_FAILED') || str_contains($code, 'AUTHORITY_DENIED')
-                || str_contains($code, 'HUMAN_APPROVAL_DENIED') || str_contains($code, 'EXECUTION_PERMIT_INVALID')) {
+                || str_contains($code, 'HUMAN_APPROVAL_DENIED') || str_contains($code, 'EXECUTION_PERMIT_INVALID')
+                || str_contains($code, 'INDEPENDENT_REVIEW_FAILED')) {
                 return 'ABSTAINED';
             }
         }
