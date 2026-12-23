@@ -139,3 +139,5 @@
 - [67_PARACONSISTENT_REASONING_TRUTH_MAINTENANCE_AND_CONTEXT_BOUNDED_INFERENCE.md](67_PARACONSISTENT_REASONING_TRUTH_MAINTENANCE_AND_CONTEXT_BOUNDED_INFERENCE.md) — paraconsistent logic, non-explosive inference, truth maintenance, assumption-set contexts and downstream query isolation; AL-AR04-368.
 
 - [68_PROVENANCE_EXPLANATION_FAITHFULNESS_AND_HUMAN_VERIFIABILITY.md](68_PROVENANCE_EXPLANATION_FAITHFULNESS_AND_HUMAN_VERIFIABILITY.md) — PROV-DM provenance, path coverage, explanation faithfulness, transformation lineage and human verifiability; AL-AR04-369.
+
+- [69_METACOGNITIVE_MONITORING_CONTROL_INFORMATION_SEEKING_AND_FEEDBACK_INTEGRITY.md](69_METACOGNITIVE_MONITORING_CONTROL_INFORMATION_SEEKING_AND_FEEDBACK_INTEGRITY.md) — metacognitive monitoring/control distinction, confidence, information seeking, human-AI reliance and selective feedback; AL-AR04-370.
