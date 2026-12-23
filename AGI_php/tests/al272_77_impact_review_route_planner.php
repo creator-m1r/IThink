@@ -35,6 +35,7 @@ $declaration=[
 $assessment=[
     'status'=>'DEPENDENCY_IMPACT_ASSESSMENT_COMPLETE',
     'claim_truth_changed'=>false,
+    'scientific_validation'=>'NOT_PERFORMED',
     'graph'=>[
         'paths'=>[[
             'seed_object_ref'=>$ref,
@@ -44,8 +45,15 @@ $assessment=[
     ],
     'counts'=>['discovered_dossiers'=>1],
     'verified_dossiers'=>[[
+        'status'=>'EXACT_REVISION_VERIFIED',
         'object_ref'=>$ref,
         'content_hash'=>$hash,
+        'verification'=>[
+            'identity'=>'VERIFIED',
+            'owner_reported_hash'=>'MATCHES_CANONICAL_CONTENT',
+            'manifest_hash'=>'MATCHES_CANONICAL_CONTENT',
+            'revision_substitution'=>'NOT_PERFORMED',
+        ],
         'review_routing_declaration'=>$declaration,
     ]],
     'unresolved_dossiers'=>[],
