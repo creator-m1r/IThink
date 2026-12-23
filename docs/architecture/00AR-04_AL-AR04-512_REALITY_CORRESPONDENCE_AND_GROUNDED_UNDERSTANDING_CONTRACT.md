@@ -423,9 +423,9 @@ function qualify_correspondence(task, claims):
 
 Критерии структурной приёмки:
 - 30 уникальных процедур;
-- 100 уникальных инвариантов;
+- 109 уникальных инвариантов;
 - 8 read-only views;
-- 72 сценария EXP-426 с явным NOT_STARTED;
+- 81 сценарий EXP-426 с явным NOT_STARTED;
 - Research 100 с 10 источниками;
 - все evidence routes имеют claim class, owner, required fields и abstention conditions;
 - каждый статус имеет определение и запрещённые интерпретации;
