@@ -305,4 +305,12 @@ al27281Check($changed['record_id'] !== $first['record_id'], 'snapshot identity i
 $record = $memory->getRecord($first['record_id']);
 al27281Check((int) $record['current_version'] === 1, 'identical retry never appends a revision');
 
-echo "AL-272-81 ScientificAssessmentSnapshotPersistenceService: PASS (31 assertions)\n";
+$memory->reviseRecord($first['record_id'], $record['content'], 'test_historical_exact_read', 'al27281-test');
+$historicalRead = $service->readExact($first['object_ref'], $first['content_hash']);
+al27281Check(
+    $historicalRead['status'] === 'ASSESSMENT_SNAPSHOT_EXACT_REVISION_VERIFIED'
+        && $historicalRead['object_ref']['revision_id'] === 1,
+    'pinned revision one remains readable after a later record revision exists'
+);
+
+echo "AL-272-81 ScientificAssessmentSnapshotPersistenceService: PASS (32 assertions)\n";
