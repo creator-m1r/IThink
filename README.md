@@ -1093,3 +1093,12 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Граница ответственности: AL-247 — прогнозы и forecast-outcome lifecycle; AL-328 — combination/reconciliation; AL-272-37 — prediction-error learning, calibration and change-point candidates; AL-270 — model-envelope adequacy; AL-86/130 — диагностика причин discrepancy; AL-129 — governed model changes; AL-250 — transferability estimator calibration. AL-329 не дублирует их алгоритмы.
 - Research 28: `docs/sources/28_FORECAST_RELIABILITY_MONITORING_CONCEPT_DRIFT_AND_ONLINE_CALIBRATION.md`.
 - EXP-240: NOT_STARTED. Реализация, fixtures, тесты, benchmark и независимая валидация не заявляются. GitHub Actions/CI не запускались.
+
+## AL-AR04-330 — управляемый жизненный цикл пересмотра знаний и моделей
+
+- Спецификация: `docs/architecture/00AR-04_AL-AR04-330_GOVERNED_KNOWLEDGE_MODEL_REVISION_LIFECYCLE_CHANGE_IMPACT_AND_REVERSIBLE_ADAPTATION.md`.
+- 36 алгоритмов AL330.01–AL330.36; 44 инварианта INV330-01–INV330-44; 84 сценария T241-001–T241-084 в EXP-241; 10 логических структур данных.
+- AL-330 координирует ChangeRequest/ChangeCase, фиксацию baseline, impact closure, изоляцию candidate revisions, multi-hop consistency, sequential edit interference, capability retention, independent validation, approval binding, подготовку commit request, post-change verification и компенсирующую ревизию.
+- Граница ответственности: AL-131 — epistemic self-audit and KnowledgeRevision; AL-243 — extraction/candidate/admission/World Model projection; AL-129 — deterministic reconciliation/commit transaction; AL-130 — provenance/replay; AL-329 — forecast reliability and post-change monitoring; Memory Core — canonical persistence. AL-330 не выполняет каноническую запись и не переизобретает перечисленные алгоритмы.
+- Research 29: `docs/sources/29_KNOWLEDGE_EDITING_SEQUENTIAL_INTERFERENCE_CONNECTED_PRESERVATION_AND_UPDATE_OPACITY.md`.
+- EXP-241: NOT_STARTED. Реализация, fixtures, тесты, benchmark и независимая валидация не заявляются. GitHub Actions/CI не запускались.
