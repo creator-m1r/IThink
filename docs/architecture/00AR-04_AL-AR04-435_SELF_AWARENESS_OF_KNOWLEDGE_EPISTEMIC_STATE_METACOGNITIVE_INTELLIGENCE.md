@@ -317,3 +317,8 @@ AL-524 operationalizes selected information gaps and decides whether to retrieve
 ## AL-525 interface — metacognitive awareness of memory limits
 
 AL-525 provides AL-435 with retrieval failures, uncertain traces, competing memories, reconstruction labels, stale procedures and unresolved provenance. AL-435 retains epistemic-state authority. The system must be able to state that it does not remember, distinguish a missing trace from a false event, and avoid presenting a reconstruction as exact recall.
+
+
+## AL-526 interface — executive awareness of limitations
+
+AL-526 provides AL-435 with goal ambiguity, missing knowledge, planning uncertainty, resource exhaustion, unresolved conflicts, failed assumptions and confidence in outcome verification. AL-435 retains epistemic-state authority. The mind must be able to report that it cannot safely plan or verify a goal with current knowledge.
