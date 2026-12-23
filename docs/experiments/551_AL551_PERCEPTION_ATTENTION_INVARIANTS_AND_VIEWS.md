@@ -222,3 +222,53 @@
 | sensor_availability_view | available/degraded/unavailable channels and capability constraints |
 | perceptual_uncertainty_view | noise, recognition, localization, alignment and model uncertainty |
 | perception_lineage_audit_view | signal-to-feature-to-percept-to-belief trace and loss accounting |
+- **INV-551-201** [Reliability, resource and deployment evaluation] Fusion architecture declares whether fusion occurs at signal, feature, decision or state level.
+- **INV-551-202** [Reliability, resource and deployment evaluation] Early fusion does not conceal modality-specific evidence needed for audit.
+- **INV-551-203** [Reliability, resource and deployment evaluation] Late fusion exposes each modality's contribution and uncertainty.
+- **INV-551-204** [Reliability, resource and deployment evaluation] Hybrid fusion documents cross-modal interaction paths.
+- **INV-551-205** [Reliability, resource and deployment evaluation] Fusion evaluation includes modality ablation.
+- **INV-551-206** [Reliability, resource and deployment evaluation] Fusion evaluation includes complete modality removal.
+- **INV-551-207** [Reliability, resource and deployment evaluation] Fusion evaluation includes partial field-of-view loss.
+- **INV-551-208** [Reliability, resource and deployment evaluation] Fusion evaluation includes sector-specific corruption.
+- **INV-551-209** [Reliability, resource and deployment evaluation] Fusion evaluation includes timing offsets and calibration drift.
+- **INV-551-210** [Reliability, resource and deployment evaluation] Fusion evaluation includes correlated environmental degradation.
+- **INV-551-211** [Reliability, resource and deployment evaluation] Sensor reliability is estimated dynamically where supported.
+- **INV-551-212** [Reliability, resource and deployment evaluation] Reliability gating cannot suppress a modality without recording rationale.
+- **INV-551-213** [Reliability, resource and deployment evaluation] Attention weights are not treated as calibrated evidence weights.
+- **INV-551-214** [Reliability, resource and deployment evaluation] Cross-attention output retains source modality attribution.
+- **INV-551-215** [Reliability, resource and deployment evaluation] High-resolution attention cost is measured at target hardware.
+- **INV-551-216** [Reliability, resource and deployment evaluation] Streaming and batched inference are evaluated separately.
+- **INV-551-217** [Reliability, resource and deployment evaluation] Latency reports include preprocessing and synchronization overhead.
+- **INV-551-218** [Reliability, resource and deployment evaluation] Energy proxies are reported when resource efficiency is claimed.
+- **INV-551-219** [Reliability, resource and deployment evaluation] Memory and buffering limits are explicit for continuous streams.
+- **INV-551-220** [Reliability, resource and deployment evaluation] Queue overflow is represented as data loss, not silently skipped.
+- **INV-551-221** [Reliability, resource and deployment evaluation] Backpressure behavior is specified for overloaded channels.
+- **INV-551-222** [Reliability, resource and deployment evaluation] Rare-event recall is evaluated separately from aggregate accuracy.
+- **INV-551-223** [Reliability, resource and deployment evaluation] Long-tail event performance is reported with sample denominators.
+- **INV-551-224** [Reliability, resource and deployment evaluation] Ground-truth independence is assessed for sensor-derived labels.
+- **INV-551-225** [Reliability, resource and deployment evaluation] Teacher-derived labels are marked as potentially biased.
+- **INV-551-226** [Reliability, resource and deployment evaluation] Cross-modal shortcut features are tested by ablation or counterfactual controls.
+- **INV-551-227** [Reliability, resource and deployment evaluation] Modality selection includes privacy burden as a criterion.
+- **INV-551-228** [Reliability, resource and deployment evaluation] Subgroup performance is evaluated where lawful and relevant.
+- **INV-551-229** [Reliability, resource and deployment evaluation] Fusion confidence cannot erase disagreement between modalities.
+- **INV-551-230** [Reliability, resource and deployment evaluation] Generated substitute modality is labelled synthetic, never observed.
+- **INV-551-231** [Reliability, resource and deployment evaluation] Imputed modality has provenance to imputation method and inputs.
+- **INV-551-232** [Reliability, resource and deployment evaluation] Imputation uncertainty is propagated to downstream percept.
+- **INV-551-233** [Reliability, resource and deployment evaluation] All-modalities-degraded condition has an explicit abstention path.
+- **INV-551-234** [Reliability, resource and deployment evaluation] Sensor dropout recovery time is measured.
+- **INV-551-235** [Reliability, resource and deployment evaluation] Sensor re-entry is checked before restoring its influence.
+- **INV-551-236** [Reliability, resource and deployment evaluation] Reliability recovery uses hysteresis to avoid oscillation.
+- **INV-551-237** [Reliability, resource and deployment evaluation] Perceptual fallback behavior is documented per task.
+- **INV-551-238** [Reliability, resource and deployment evaluation] Sensor synchronization diagnostics are retained with raw streams.
+- **INV-551-239** [Reliability, resource and deployment evaluation] Calibration intrinsics and extrinsics have versioned lineage.
+- **INV-551-240** [Reliability, resource and deployment evaluation] Attention policy reports modality contribution to selected focus.
+- **INV-551-241** [Reliability, resource and deployment evaluation] Information gain estimates are calibrated or labelled heuristic.
+- **INV-551-242** [Reliability, resource and deployment evaluation] Task-conditioned fusion states the target decision and domain.
+- **INV-551-243** [Reliability, resource and deployment evaluation] Fusion performance is not generalized across tasks without evidence.
+- **INV-551-244** [Reliability, resource and deployment evaluation] Attention selection is evaluated against missed-event consequences.
+- **INV-551-245** [Reliability, resource and deployment evaluation] Perception metrics are connected to downstream task outcomes.
+- **INV-551-246** [Reliability, resource and deployment evaluation] Evaluation reports trial denominator, reset conditions and failures.
+- **INV-551-247** [Reliability, resource and deployment evaluation] Hardware, software and preprocessing versions are recorded for reproducibility.
+- **INV-551-248** [Reliability, resource and deployment evaluation] Robustness claims specify corruption distribution and severity.
+- **INV-551-249** [Reliability, resource and deployment evaluation] Out-of-domain sensor behavior includes safe abstention.
+- **INV-551-250** [Reliability, resource and deployment evaluation] Multimodal integration does not assume more sensors always improve reliability.
