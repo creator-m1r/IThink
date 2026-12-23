@@ -171,6 +171,7 @@ AL-AR04-257 is not reused as a generic review approval API: its current contract
 8. Storage owner and canonical review owner remain distinct.
 9. Reviewer competency is not inferred from owner identity.
 10. Every competency has an exact taxonomy version and definition reference.
+10a. All competencies within one requirement resolve against one coherent taxonomy version.
 11. Non-ACTIVE competencies block proposal readiness.
 12. Every obligation pins exact DID ObjectRef and content hash.
 13. Obligation ID is deterministic.
