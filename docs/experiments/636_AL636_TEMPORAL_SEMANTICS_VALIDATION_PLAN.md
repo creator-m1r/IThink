@@ -145,8 +145,8 @@
 ### EXP-636-017 — World-as-of and system-known-as-of answers are merged
 - **Status:** NOT_STARTED
 - **Setup:** A user asks what was true on April 1 and what the system knew on April 1; the report gives one result.
-- **Action:** Run the two queries conceptually against pinned valid-time and transaction/epistemic cutoffs and inspect the output contract.
-- **Expected:** Two separately labeled answers are produced with distinct temporal cutoffs and source references.
+- **Action:** Inspect the existing AL-600 reconstruction dossier and compare its two declared cutoffs and outputs with the cited owner snapshots; do not execute a second query or construct a replacement timeline.
+- **Expected:** The AL-600 output is verified to expose two separately labeled results with distinct temporal cutoffs and source references, or the missing distinction is reported.
 - **Evidence:** Query parameters; owner snapshots; valid-time records; transaction/epistemic history.
 - **Failure condition:** A single cutoff is used for both questions without justification.
 
