@@ -784,3 +784,7 @@ README roadmap registration
 
 ## AL-AR04-583 — Unified Cognitive Working Memory
 - [AL-AR04-583 — рабочая память, активный контекст, промежуточные представления и непрерывность мышления](docs/architecture/00AR-04_AL-AR04-583_UNIFIED_COGNITIVE_WORKING_MEMORY_ACTIVE_CONTEXT_MAINTENANCE_INTERMEDIATE_REPRESENTATION_THOUGHT_CONTINUITY.md) — 40 процедур, 275 инвариантов, 15 read-only views, EXP-583 (120 сценариев, все NOT_STARTED), Research 171 (28 источников). L1 documentary specification; depends on AL-582.
+
+
+## AL-AR04-584 — Unified Cognitive Reasoning Engine
+- [AL-AR04-584 — multi-step inference, hypothesis management and proof-grounded conclusions](docs/architecture/00AR-04_AL-AR04-584_UNIFIED_COGNITIVE_REASONING_ENGINE_MULTISTEP_INFERENCE_HYPOTHESIS_MANAGEMENT_PROOF_GROUNDED_CONCLUSIONS.md) — 40 процедур, 275 инвариантов, 15 read-only views, EXP-584 (120 сценариев, все NOT_STARTED), Research 172 (28 источников). L1 documentary specification; depends on AL-583.
