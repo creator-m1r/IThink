@@ -270,7 +270,7 @@ Explain newly supported capabilities, remaining gaps, evidence, transfer boundar
 ### AL422.36 — Replay and audit learning lifecycle
 Reconstruct source intake, extraction, candidate creation, experiments, corrections, reviews and promotion using exact versions.
 
-## 13. Invariants INV422-01–INV422-52
+## 13. Invariants INV422-01–INV422-53
 
 1. **INV422-01:** Every learning activity has a declared learning-need record and target competency.
 2. **INV422-02:** Learning objectives define observable performance, scope and acceptance criteria.
