@@ -156,6 +156,16 @@ try {
 }
 al27282Check($ownerClaimRejected, 'unverified owner confirmation claim is rejected');
 
+$invalidTimestamp = $observations;
+$invalidTimestamp[0]['observed_at'] = 'yesterday';
+$invalidTimestampRejected = false;
+try {
+    $service->audit($snapshotRef, $snapshotHash, $invalidTimestamp, 'al27283-test', 'run-invalid-timestamp');
+} catch (InvalidArgumentException $error) {
+    $invalidTimestampRejected = $error->getMessage() === 'AL27283_OBSERVATION_PROVENANCE_INVALID';
+}
+al27282Check($invalidTimestampRejected, 'observation timestamp must be timezone-qualified ISO 8601');
+
 $badTransport = $observations;
 $badTransport[0]['outcome'] = 'NOT_FOUND';
 $badTransport[0]['transport_status'] = 503;
@@ -201,4 +211,4 @@ $timeoutEntry = array_values(array_filter(
 ))[0];
 al27282Check($timeoutEntry['availability'] === 'TIMEOUT', 'gateway timeout is not misclassified as missing resource');
 
-echo "AL-272-83 ExactExternalReferenceResolutionAuditService: PASS (35 assertions)\n";
+echo "AL-272-83 ExactExternalReferenceResolutionAuditService: PASS (36 assertions)\n";
