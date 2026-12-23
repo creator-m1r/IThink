@@ -14,7 +14,7 @@ The central question is not merely how the brain recognizes a word. It is how li
 
 ## 2. One digital mind; no duplicate language or meaning engine
 
-AL-463 is a scientific capability within AL-073. It does not create a second language agent, semantic database, concept graph, lexicon, translation engine or parallel comprehension pipeline.
+AL-463 is a scientific capability within AL-073. It does not create a second language agent, semantic database, concept graph, lexicon, translation engine or parallel comprehension pipeline. The cognitive identity remains singular under AL-073.
 
 **Ownership boundaries:**
 - AL-073: one unified digital cognitive identity.
@@ -25,7 +25,9 @@ AL-463 is a scientific capability within AL-073. It does not create a second lan
 - AL-437: digital abstraction and hierarchical generalization.
 - AL-423: sole canonical World Model.
 - AL-118: retrieval; AL-119: chunking; AL-120: typing and constraints.
-- AL-439/440/441: digital attention, working memory and executive control.
+- AL-439: digital attention allocation and salience.
+- AL-440: digital working memory and active context.
+- AL-441: digital executive control and task sequencing.
 - AL-418/461: digital episodic records and biological memory mechanisms.
 - AL-460: biological neural substrates and neurophysiology.
 - AL-421: evidence quality and calibration; AL-429: scientific inquiry; AL-443: belief revision.
