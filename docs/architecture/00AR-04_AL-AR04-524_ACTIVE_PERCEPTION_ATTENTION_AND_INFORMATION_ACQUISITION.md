@@ -457,3 +457,8 @@ AL-526 identifies decision-relevant information gaps in goals/plans and submits 
 ## AL-526 interface — executive allocation of attention and information requests
 
 AL-526 identifies decision-relevant information gaps in goals/plans and submits bounded acquisition requests to AL-524. AL-524 retains attention allocation and acquisition method/source/sensor choice. AL-526 may prioritize the question and deadline but cannot bypass source access, privacy, acquisition cost or authorization policy. Information acquisition results update plan assumptions only through qualified provenance.
+
+
+## AL-527 interface — information requests during deliberation
+
+AL-527 identifies which uncertainty could change a choice and submits a bounded information request to AL-524. AL-524 retains attention and acquisition method/source selection. Decision urgency cannot bypass privacy, access, cost or authorization constraints.
