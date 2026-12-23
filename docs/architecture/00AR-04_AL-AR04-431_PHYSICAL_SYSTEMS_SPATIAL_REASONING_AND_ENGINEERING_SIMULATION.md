@@ -274,6 +274,7 @@ Version every change, preserve provenance and route durable knowledge via AL-413
 58. **INV431-58:** AL-416 retains action authorization and AL-386 retains operational risk authority.
 59. **INV431-59:** Unknown, unmodeled, not measured, not applicable and physically absent are distinct states.
 60. **INV431-60:** Model credibility is reassessed when data, asset, model or intended use changes.
+61. **INV431-61:** Sensor calibration changes, maintenance interventions and asset configuration changes create traceable state transitions and may invalidate affected model assumptions.
 
 ## 14. Transient read-only projections
 
