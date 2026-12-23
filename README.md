@@ -1194,3 +1194,13 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - AL-340 не выполняет retrieval, synthesis, scientific assessment, inference, derived-insight generation или response generation; не создаёт claim/evidence registry, provenance graph, handoff ledger, SQL tables or persistent store. Канонические владельцы сохраняют все доменные полномочия.
 - Research 39: `docs/sources/39_CROSS_OWNER_CLAIM_LINEAGE_EPISTEMIC_STATUS_AND_RESEARCH_OBJECT_INTEROPERABILITY.md`.
 - EXP-252: 84 сценария, NOT_STARTED. Owner review, API/schema inspection, implementation, fixtures, tests, benchmarks and independent validation не выполнены. GitHub Actions/CI не запускались.
+
+## AL-AR04-341 — Intent-to-Answer Completeness & Cognitive Coverage Audit
+
+- Спецификация: `docs/architecture/00AR-04_AL-AR04-341_INTENT_TO_ANSWER_COMPLETENESS_AND_COGNITIVE_COVERAGE_AUDIT.md`.
+- 36 алгоритмов AL341.01–AL341.36; 44 инварианта INV341-01–INV341-44; 10 transient read-only projections; EXP-253 содержит 84 сценария T253-001–T253-084.
+- AL-341 проверяет сохранение исходной цели, атомарных требований, ограничений, запретов, предпочтений, deliverables, действий и критериев завершения на всём пути от диалога до AnswerPlan, исполнения и финального ответа.
+- AL-341 различает исходную формулировку, интерпретацию, inferred intent, план, фактическое исполнение и ответ; учитывает уточнения, коррекции, отмены, временную актуальность, конфликты, неоднозначность и частичное выполнение.
+- AL-341 является read-only аудитором: не создаёт канонический Intent State, не меняет память, не планирует, не исполняет действия и не генерирует ответы. AL-274 остаётся владельцем ответа; AL-339 — контекстного разрешения; AL-340 — непрерывности доказательных связей.
+- Research 40: `docs/sources/40_INTENT_PRESERVATION_INSTRUCTION_FOLLOWING_AND_MULTITURN_DIALOGUE_COVERAGE.md`.
+- EXP-253: 84 сценария, NOT_STARTED. Owner review, API/schema inspection, implementation, fixtures, tests, benchmarks and independent validation не выполнены. GitHub Actions/CI не запускались.
