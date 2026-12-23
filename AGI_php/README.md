@@ -1132,4 +1132,4 @@ Added Analysis/ExactExternalReferenceResolutionAuditService.php. It requires an 
 
 The service persists a deterministic immutable audit entity in existing Memory Core. It does not perform network requests, redirects, retries, latest-version substitution, scientific validation, truth mutation, approval, dispatch, or execution authorization. No SQL tables or migrations were added.
 
-Focused test authored: tests/al272_83_exact_external_reference_resolution_audit.php (35 assertions; NOT_RUN). EXP-207 contains 35 scenarios (NOT_STARTED). PHP lint/tests NOT_RUN; GitHub Actions/CI NOT_INVOKED.
+Focused test authored: tests/al272_83_exact_external_reference_resolution_audit.php (36 assertions; NOT_RUN). EXP-207 contains 36 scenarios (NOT_STARTED). PHP lint/tests NOT_RUN; GitHub Actions/CI NOT_INVOKED.
