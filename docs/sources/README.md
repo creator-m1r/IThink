@@ -238,3 +238,6 @@
 
 
 - [114_CAUSAL_LOGICAL_AND_COUNTERFACTUAL_REASONING.md](114_CAUSAL_LOGICAL_AND_COUNTERFACTUAL_REASONING.md) — structural causal models, identification, counterfactuals, decision analysis and reasoning integrity (AL-AR04-415).
+
+
+- [115_GOAL_DIRECTED_PLANNING_STRATEGY_AND_RESOURCE_AWARE_EXECUTION.md](115_GOAL_DIRECTED_PLANNING_STRATEGY_AND_RESOURCE_AWARE_EXECUTION.md) — temporal/numeric planning, technical planning, decision analysis and authority boundaries (AL-AR04-416).
